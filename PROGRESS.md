@@ -1,5 +1,11 @@
 # Progress log
 
+## A newer picture made the ship steer worse
+
+I tested how much of the ship’s recent movement to use for steering. Across three matched Asteroid Capitalist games, the 200 ms rule earned **$3,320** and finished with **19 ships** left across the runs. The 100 ms rule earned **$2,810** and kept **13 ships**. The original won all three.
+
+At 1.4 seconds in the first game, both versions saw exactly the same pictures. The ship moved seven pixels left and seven up in the next picture. The 200 ms estimate got both right. The shorter estimate predicted six in each direction and kept the up key pressed. I kept the original steering rule. [Watch the synchronized replay](https://github.com/lucronn/sdcp/raw/refs/heads/main/media/intermediate-ship-movement.mp4) · [Recheck all 1,406 position comparisons](benchmarks/ship-motion) · [Selection rule and results](https://github.com/lucronn/sdcp/issues/13)
+
 ## Watching the VM play Freedoom
 
 I put Freedoom Phase 2 on the Linux desktop and let SDCP walk. One forward key press changed 95% of a small patch of the room. The browser received three different views of that patch in 1.62 seconds. The recorded excerpt shows the agent approach a doorway and turn. [Watch 11 seconds](https://github.com/lucronn/sdcp/raw/refs/heads/main/media/freedoom-live-excerpt.mp4) · [See the input and screen measurements](benchmarks/live-viewer)

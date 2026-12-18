@@ -1,0 +1,67 @@
+--- a/agent.py
++++ b/agent.py
+@@ -95,6 +95,19 @@
+                 return center, (rows[0][0] + rows[-1][0]) // 2
+             rows.clear()
+     return None
++
++
++def recent_ship_drift(previous, middle, current, elapsed, age, limit):
++    """Project the player's latest observed motion over one decision interval."""
++    if middle is None or not .15 <= elapsed <= .25 or not .075 <= age <= .125:
++        return None
++    first = elapsed - age
++    if first <= 0 or hypot(middle[0]-previous[0], middle[1]-previous[1]) > limit * first / elapsed:
++        return None
++    dx, dy = current[0]-middle[0], current[1]-middle[1]
++    if hypot(dx, dy) > limit * age / elapsed:
++        return None
++    return dx * elapsed / age, dy * elapsed / age
+
+
+ def player_ship(red, green, blue, white):
+@@ -5129,7 +5142,7 @@
+             return preferred
+         return min(directions, key=lambda k: cost(k)[1])
+
+-    def choose(self, jpeg, info, *, consecutive=False):
++    def choose(self, jpeg, info, *, consecutive=False, motion=None):
+         if not flight_brief(info):
+             self.reset_flight()
+             return Choice('unrecognized game')
+@@ -5149,6 +5162,15 @@
+                 dx, dy = ship[0] - self.last_ship[0], ship[1] - self.last_ship[1]
+                 if hypot(dx, dy) <= size[0] * .075:
+                     drift = (dx, dy)
++                    if motion is not None:
++                        decoded, elapsed, age = motion
++                        earlier, native = decoded.result()
++                        if earlier.size == size and native == (native_width, native_height):
++                            channels = earlier.split()
++                            middle = player_ship(*channels, white_pixels(*channels))
++                            newer = recent_ship_drift(self.last_ship, middle, ship, elapsed, age, size[0] * .075)
++                            if newer is not None:
++                                drift = newer
+             if ship is None:
+                 self.missing += 1
+                 if self.missing > 2:
+@@ -5235,7 +5257,8 @@
+             self.dungeon = DungeonNavigator()
+             self.cave = CaveManager()
+             self.unfamiliar = UnfamiliarGame()
+-        consecutive = .15 <= obs.elapsed_s - self.elapsed <= .25
++        elapsed = obs.elapsed_s - self.elapsed
++        consecutive = .15 <= elapsed <= .25
+         self.elapsed = obs.elapsed_s
+         if cave_brief(obs.info):
+             return Action(*self.cave.decide(obs))
+@@ -5252,7 +5275,8 @@
+             if dungeon_action is not None:
+                 return dungeon_action
+         decoded = self.prepare_flight_frame(obs)
+-        choice = self.choose(obs.image, obs.info, consecutive=consecutive)
++        motion = (decoded, elapsed, obs.elapsed_s - obs.frames[-3][0]) if decoded is not None and consecutive else None
++        choice = self.choose(obs.image, obs.info, consecutive=consecutive, motion=motion)
+         if choice.reason == 'unrecognized game':
+             return Action(*self.unfamiliar.decide(obs))
+         if choice.reason == 'Play':
