@@ -1,8 +1,14 @@
 # Progress log
 
+## Seven racing pictures went missing before the agent got a turn
+
+I put a clock on both sides of the practice gateway. In one Linux race, preparing a request took **1.425 seconds**. The agent needed **12 milliseconds** to decide. By the next picture, seven turns had gone by. A normal request on that machine took 1.46 milliseconds to prepare. [Both races and the timing breakdown](benchmarks/decision-timing/rpc-boundaries).
+
 ## The maze kept its stairs
 
 I kept the full-size picture and stopped resizing the parts that hadn't changed. On a typical turn, only 3.1% of the board needed the filter again. The Linux reader went from 12.67 ms to 7.44 ms of CPU per changed picture. All 269 test observations produced the same pixels on both machines. [See where the work went](benchmarks/maze-exact-reuse).
+
+I played the same two-minute maze with both notebooks. Same 599 pictures, same 599 moves, same 156 points on floor 13. Agent CPU fell from 3.26 to 2.46 seconds. The candidate missed one racing decision on Linux, so I kept the previous notebook selected. [Score picture and all eight short game runs](benchmarks/maze-exact-reuse#playing-the-same-maze-twice).
 
 ## The maze lost its stairs
 

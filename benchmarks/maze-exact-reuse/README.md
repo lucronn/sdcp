@@ -15,6 +15,14 @@ Across the five interleaved repetitions, total scene-reading CPU fell 27.4% on t
 
 Across 269 observations with 234 distinct source JPEGs, both hosts matched every normalized RGB byte, tile level, cell and HUD field from the selected reader. The comparison also checks cache invalidation on a new source or crop, retained images, missing native support and unsupported formats. The reference filter is Pillow’s two-pass bilinear resize. [Mac readback](mac-optics.json.gz) · [Linux readback](linux-optics.json.gz) · [Candidate patch](candidate.patch) · [Pillow resampling source](https://github.com/python-pillow/Pillow/blob/13.0.0/src/libImaging/Resample.c)
 
+## Playing the same maze twice
+
+The selected notebook and the candidate each played two minutes in the organizer’s practice gateway on the Mac. Both saw the same 599 pictures, made the same 599 moves and reached a pictured score of 156 on floor 13. The agent used 3.26 seconds of CPU in the first game and 2.46 in the second, a 24.7% reduction. [Selected run](old-live.json.gz) · [Candidate run](new-live.json.gz) · [Score picture](score-156.jpg)
+
+Each host also ran the candidate for 30 game seconds in each of the four games. The Mac received all 596 scheduled decisions. Linux received 595. In Off Line the reply on frame 368 took 180.705 ms, including 2.859 ms inside the agent. The next delivered picture was frame 376. It acknowledged the previous move. An earlier Linux race returned the same move on the same picture in 12.292 ms and received frame 372. The original slow exchange has no client or server timing breakdown. Both hosts kept the previously selected notebook. [Mac circuit](mac-circuit.json.gz) · [Linux circuit](linux-circuit.json.gz) · [Earlier racing turns](race-368-control.json) · [Selected notebooks](selection.json)
+
+The Linux practice recorder used an older report format. Its original per-game readings are in the circuit file. The summary leaves the standardized Linux score field blank where the recorder did not supply it. [Qualification result](results.json)
+
 ## Reproduce the comparison
 
 Run `python3 benchmarks/maze-exact-reuse/verify.py` with Pillow and a C compiler. It builds the exact candidate kernel, reopens the bundled example and archived pictures, compares every output byte with a fresh Pillow resize, and recomputes the CPU and qualification result from the recorded samples.

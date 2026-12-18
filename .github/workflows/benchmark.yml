@@ -42,6 +42,8 @@ jobs:
           python3 -m unittest discover -s benchmarks/decision-timing -p test_practice_timing.py
           python3 benchmarks/decision-timing/check.py > "$RUNNER_TEMP/decision-timing.json"
           diff -u benchmarks/decision-timing/results.json "$RUNNER_TEMP/decision-timing.json"
+      - name: Join the original client and server clocks from two organizer races
+        run: python3 benchmarks/decision-timing/rpc-boundaries/check.py
       - name: Rebuild Cavebots counter readings from original RGB strips and check the notebook choice
         run: |
           "$RUNNER_TEMP/ship-motion/bin/python" benchmarks/cave-counter-reuse/check.py > "$RUNNER_TEMP/cave-counter-reuse.json"

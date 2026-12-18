@@ -1,0 +1,365 @@
+{
+  "mac": {
+    "decisions": 149,
+    "missing": [],
+    "acknowledged_on_next_picture": 148,
+    "notebook": "06b8ce696432fa44c986e80bcb19e83191150dcdd870f0c0fab1e183eebff3ec",
+    "practice_score": 169,
+    "max_by_stage": {
+      "request_preparation": 2.946,
+      "gateway_before_predict": 0.015,
+      "client_before_send": 0.504,
+      "client_send_to_server_handler": 1.444,
+      "server_before_observation": 0.611,
+      "rebuild_observation": 0.034,
+      "before_agent": 0.076,
+      "agent": 12.441,
+      "after_agent_on_server": 0.31,
+      "server_return_to_client": 0.584,
+      "client_after_return": 0.109
+    },
+    "median_by_stage": {
+      "request_preparation": 1.278,
+      "gateway_before_predict": 0.009,
+      "client_before_send": 0.023,
+      "client_send_to_server_handler": 0.654,
+      "server_before_observation": 0.367,
+      "rebuild_observation": 0.016,
+      "before_agent": 0.012,
+      "agent": 2.638,
+      "after_agent_on_server": 0.159,
+      "server_return_to_client": 0.365,
+      "client_after_return": 0.033
+    },
+    "slowest": [
+      {
+        "frame": 4,
+        "milliseconds": {
+          "request_preparation": 1.433,
+          "gateway_before_predict": 0.008,
+          "client_before_send": 0.044,
+          "client_send_to_server_handler": 0.995,
+          "server_before_observation": 0.439,
+          "rebuild_observation": 0.034,
+          "before_agent": 0.02,
+          "agent": 12.441,
+          "after_agent_on_server": 0.145,
+          "server_return_to_client": 0.335,
+          "client_after_return": 0.033
+        },
+        "same_thread_cpu_ms": {
+          "request_preparation": 1.432,
+          "gateway_before_predict": 0.007,
+          "client_before_send": 0.044,
+          "server_before_observation": 0.438,
+          "rebuild_observation": 0.033,
+          "before_agent": 0.02,
+          "agent": 12.435,
+          "after_agent_on_server": 0.144,
+          "client_after_return": 0.033
+        },
+        "total_ms": 15.927,
+        "missing_after": [],
+        "next_receipt": {
+          "tool": "press_key",
+          "ok": true,
+          "error": null,
+          "received_frame": 5,
+          "run_frame": 5,
+          "wall_latency_s": 0.016,
+          "frame": 8
+        }
+      },
+      {
+        "frame": 12,
+        "milliseconds": {
+          "request_preparation": 1.348,
+          "gateway_before_predict": 0.01,
+          "client_before_send": 0.022,
+          "client_send_to_server_handler": 0.632,
+          "server_before_observation": 0.35,
+          "rebuild_observation": 0.015,
+          "before_agent": 0.011,
+          "agent": 6.625,
+          "after_agent_on_server": 0.164,
+          "server_return_to_client": 0.382,
+          "client_after_return": 0.037
+        },
+        "same_thread_cpu_ms": {
+          "request_preparation": 1.348,
+          "gateway_before_predict": 0.008,
+          "client_before_send": 0.023,
+          "server_before_observation": 0.35,
+          "rebuild_observation": 0.014,
+          "before_agent": 0.011,
+          "agent": 6.616,
+          "after_agent_on_server": 0.163,
+          "client_after_return": 0.036
+        },
+        "total_ms": 9.596,
+        "missing_after": [],
+        "next_receipt": {
+          "tool": "skip",
+          "ok": true,
+          "error": null,
+          "received_frame": 13,
+          "run_frame": 13,
+          "wall_latency_s": 0.01,
+          "frame": 16
+        }
+      },
+      {
+        "frame": 60,
+        "milliseconds": {
+          "request_preparation": 2.946,
+          "gateway_before_predict": 0.014,
+          "client_before_send": 0.028,
+          "client_send_to_server_handler": 1.115,
+          "server_before_observation": 0.365,
+          "rebuild_observation": 0.016,
+          "before_agent": 0.014,
+          "agent": 3.242,
+          "after_agent_on_server": 0.257,
+          "server_return_to_client": 0.449,
+          "client_after_return": 0.06
+        },
+        "same_thread_cpu_ms": {
+          "request_preparation": 1.445,
+          "gateway_before_predict": 0.013,
+          "client_before_send": 0.028,
+          "server_before_observation": 0.364,
+          "rebuild_observation": 0.015,
+          "before_agent": 0.014,
+          "agent": 2.971,
+          "after_agent_on_server": 0.256,
+          "client_after_return": 0.059
+        },
+        "total_ms": 8.505,
+        "missing_after": [],
+        "next_receipt": {
+          "tool": "sequence",
+          "ok": true,
+          "error": null,
+          "received_frame": 61,
+          "run_frame": 61,
+          "wall_latency_s": 0.009,
+          "frame": 64
+        }
+      }
+    ],
+    "gaps": []
+  },
+  "linux": {
+    "decisions": 142,
+    "missing": [
+      60,
+      64,
+      68,
+      72,
+      76,
+      80,
+      84
+    ],
+    "acknowledged_on_next_picture": 141,
+    "notebook": "06b8ce696432fa44c986e80bcb19e83191150dcdd870f0c0fab1e183eebff3ec",
+    "practice_score": null,
+    "max_by_stage": {
+      "request_preparation": 1425.074,
+      "gateway_before_predict": 1.163,
+      "client_before_send": 0.205,
+      "client_send_to_server_handler": 31.78,
+      "server_before_observation": 1.13,
+      "rebuild_observation": 1.547,
+      "before_agent": 0.145,
+      "agent": 17.399,
+      "after_agent_on_server": 2.433,
+      "server_return_to_client": 27.771,
+      "client_after_return": 0.212
+    },
+    "median_by_stage": {
+      "request_preparation": 1.458,
+      "gateway_before_predict": 0.011,
+      "client_before_send": 0.026,
+      "client_send_to_server_handler": 1.2934999999999999,
+      "server_before_observation": 0.4465,
+      "rebuild_observation": 0.022,
+      "before_agent": 0.015,
+      "agent": 2.872,
+      "after_agent_on_server": 0.1745,
+      "server_return_to_client": 0.485,
+      "client_after_return": 0.05
+    },
+    "slowest": [
+      {
+        "frame": 56,
+        "milliseconds": {
+          "request_preparation": 1425.074,
+          "gateway_before_predict": 0.018,
+          "client_before_send": 0.029,
+          "client_send_to_server_handler": 6.028,
+          "server_before_observation": 0.451,
+          "rebuild_observation": 0.033,
+          "before_agent": 0.145,
+          "agent": 11.701,
+          "after_agent_on_server": 0.191,
+          "server_return_to_client": 0.546,
+          "client_after_return": 0.063
+        },
+        "same_thread_cpu_ms": {
+          "request_preparation": 1424.844,
+          "gateway_before_predict": 0.016,
+          "client_before_send": 0.029,
+          "server_before_observation": 0.451,
+          "rebuild_observation": 0.032,
+          "before_agent": 0.145,
+          "agent": 2.702,
+          "after_agent_on_server": 0.189,
+          "client_after_return": 0.063
+        },
+        "total_ms": 1444.278,
+        "missing_after": [
+          60,
+          64,
+          68,
+          72,
+          76,
+          80,
+          84
+        ],
+        "next_receipt": {
+          "tool": "sequence",
+          "ok": true,
+          "error": null,
+          "received_frame": 85,
+          "run_frame": 58,
+          "wall_latency_s": 1.444,
+          "frame": 88
+        }
+      },
+      {
+        "frame": 136,
+        "milliseconds": {
+          "request_preparation": 98.51,
+          "gateway_before_predict": 0.017,
+          "client_before_send": 0.025,
+          "client_send_to_server_handler": 1.325,
+          "server_before_observation": 0.625,
+          "rebuild_observation": 0.025,
+          "before_agent": 0.019,
+          "agent": 5.686,
+          "after_agent_on_server": 0.201,
+          "server_return_to_client": 0.486,
+          "client_after_return": 0.064
+        },
+        "same_thread_cpu_ms": {
+          "request_preparation": 94.091,
+          "gateway_before_predict": 0.015,
+          "client_before_send": 0.025,
+          "server_before_observation": 0.625,
+          "rebuild_observation": 0.025,
+          "before_agent": 0.018,
+          "agent": 2.902,
+          "after_agent_on_server": 0.2,
+          "client_after_return": 0.064
+        },
+        "total_ms": 106.983,
+        "missing_after": [],
+        "next_receipt": {
+          "tool": "sequence",
+          "ok": true,
+          "error": null,
+          "received_frame": 139,
+          "run_frame": 139,
+          "wall_latency_s": 0.107,
+          "frame": 140
+        }
+      },
+      {
+        "frame": 396,
+        "milliseconds": {
+          "request_preparation": 85.023,
+          "gateway_before_predict": 0.019,
+          "client_before_send": 0.029,
+          "client_send_to_server_handler": 5.805,
+          "server_before_observation": 0.574,
+          "rebuild_observation": 0.045,
+          "before_agent": 0.018,
+          "agent": 3.85,
+          "after_agent_on_server": 0.196,
+          "server_return_to_client": 3.158,
+          "client_after_return": 0.06
+        },
+        "same_thread_cpu_ms": {
+          "request_preparation": 83.579,
+          "gateway_before_predict": 0.018,
+          "client_before_send": 0.029,
+          "server_before_observation": 0.578,
+          "rebuild_observation": 0.022,
+          "before_agent": 0.018,
+          "agent": 3.081,
+          "after_agent_on_server": 0.194,
+          "client_after_return": 0.06
+        },
+        "total_ms": 98.776,
+        "missing_after": [],
+        "next_receipt": {
+          "tool": "sequence",
+          "ok": true,
+          "error": null,
+          "received_frame": 398,
+          "run_frame": 398,
+          "wall_latency_s": 0.099,
+          "frame": 400
+        }
+      }
+    ],
+    "gaps": [
+      {
+        "frame": 56,
+        "milliseconds": {
+          "request_preparation": 1425.074,
+          "gateway_before_predict": 0.018,
+          "client_before_send": 0.029,
+          "client_send_to_server_handler": 6.028,
+          "server_before_observation": 0.451,
+          "rebuild_observation": 0.033,
+          "before_agent": 0.145,
+          "agent": 11.701,
+          "after_agent_on_server": 0.191,
+          "server_return_to_client": 0.546,
+          "client_after_return": 0.063
+        },
+        "same_thread_cpu_ms": {
+          "request_preparation": 1424.844,
+          "gateway_before_predict": 0.016,
+          "client_before_send": 0.029,
+          "server_before_observation": 0.451,
+          "rebuild_observation": 0.032,
+          "before_agent": 0.145,
+          "agent": 2.702,
+          "after_agent_on_server": 0.189,
+          "client_after_return": 0.063
+        },
+        "total_ms": 1444.278,
+        "missing_after": [
+          60,
+          64,
+          68,
+          72,
+          76,
+          80,
+          84
+        ],
+        "next_receipt": {
+          "tool": "sequence",
+          "ok": true,
+          "error": null,
+          "received_frame": 85,
+          "run_frame": 58,
+          "wall_latency_s": 1.444,
+          "frame": 88
+        }
+      }
+    ]
+  }
+}

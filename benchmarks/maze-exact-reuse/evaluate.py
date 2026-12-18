@@ -59,7 +59,7 @@ def evaluate(root):
             assert not any(r[k] for k in ('agent_errors','refused','dropped','wall_capped_s')) and r['game_s']==30
             missing=sorted(set(range(4,600,4))-set(frames))
             assert missing==value['missing'] and r['gateway_row'] in c['parquet']
-            circuits[host][g]=dict(steps=len(turns),missing=missing,score=r['practice_score']['value'])
+            circuits[host][g]=dict(steps=len(turns),missing=missing,score=(r.get('practice_score') or {}).get('value'))
             circuit_ok &= frames==list(range(4,600,4))
     walks=[load(root,n+'-live.json.gz') for n in ('old','new')]
     assert [r['notebook'] for r in walks]==[ref,trial]
