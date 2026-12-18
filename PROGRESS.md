@@ -1,5 +1,11 @@
 # Progress log
 
+## The car already knew its controls
+
+The racing gateway was serializing the same list of controls five times a second. I added a local practice switch to reuse it. Median preparation CPU fell from 1.48 to 0.73 ms on Mac and from 1.38 to 0.71 ms on Linux. Across four races, all 596 outgoing requests matched a fresh stock rebuild. Both drivers made the same 149 moves and scored 169 in each comparison. The median reply arrived about half a millisecond sooner. The 95th-percentile reply took slightly longer on both machines. [Races, CPU measurements and the switch](benchmarks/decision-timing/race-request-preparation) · [Issue #22](https://github.com/lucronn/sdcp/issues/22)
+
+The installed switch also ran all four games. Linux still missed one racing decision and two maze decisions. In one maze turn the agent itself used 144 ms of CPU. An earlier run of the same notebook used 43 ms on the same fifth picture, after the same four opening pictures and moves. [Original pictures and timings](benchmarks/decision-timing/race-request-preparation#all-four-games-with-the-installed-switch)
+
 ## Seven racing pictures went missing before the agent got a turn
 
 I put a clock on both sides of the practice gateway. In one Linux race, preparing a request took **1.425 seconds**. The agent needed **12 milliseconds** to decide. By the next picture, seven turns had gone by. A normal request on that machine took 1.46 milliseconds to prepare. [Both races and the timing breakdown](benchmarks/decision-timing/rpc-boundaries).
