@@ -1,0 +1,85 @@
+--- a/agent.py
++++ b/agent.py
+@@ -1739,0 +1740,33 @@
++def dungeon_stair_pair(obs, cells, state, key, radius):
++    """Only commit the final two steps of a fully priced, flower-free approach."""
++    floor, player, food, charge = state
++    info = getattr(obs, 'info', {}) or {}
++    remaining = info.get('remaining_s')
++    if (not all(type(x) is int for x in state) or min(floor, food) < 1 or not 26 <= charge <= 50
++            or info.get('fps') != 20 or info.get('grid_frames') != 4
++            or type(getattr(obs, 'frame', None)) is not int or type(remaining) not in (int, float)
++            or not isfinite(remaining) or remaining <= 3 * info['grid_frames'] / info['fps']
++            or any(type(info.get(k)) is not int or info[k] <= 0 for k in ('width', 'height'))
++            or len(cells) != DUNGEON_WIDTH * DUNGEON_HEIGHT or key not in DUNGEON_KEYS):
++        return None
++    board = ''.join(cells)
++    if board.count('@') != 1 or board.count('>') != 1 or not 0 <= player < len(board) or board[player] != '@':
++        return None
++    offsets = (-DUNGEON_WIDTH, DUNGEON_WIDTH, -1, 1)
++    middle = player + offsets[DUNGEON_KEYS.index(key)]
++    stairs = board.index('>')
++    def distance(a, b):
++        return abs(a % DUNGEON_WIDTH - b % DUNGEON_WIDTH) + abs(a // DUNGEON_WIDTH - b // DUNGEON_WIDTH)
++    if (not 0 <= middle < len(board) or board[middle] != '.' or distance(player, middle) != 1
++            or distance(middle, stairs) != 1 or set(board) - set('#.@bf>')
++            or any(ch == 'f' and distance(i, middle) <= max(radius, 4) + 1 for i, ch in enumerate(board))):
++        return None
++    batteries = tuple(i for i, ch in enumerate(board) if ch == 'b')
++    walls = bytes(ch == '#' for ch in board)
++    if (len(batteries) > 5 or _waypoint_charge(walls, batteries, player, stairs, charge)[:2] != (charge-2, 2)
++            or _waypoint_charge(walls, batteries, middle, stairs, charge-1)[:2] != (charge-2, 1)):
++        return None
++    return DungeonMovePair(obs.frame, (info['width'], info['height']), state, board, middle, stairs,
++                           DUNGEON_KEYS[offsets.index(stairs-middle)])
++
++
+@@ -2010,0 +2044,37 @@
++
++    def stair_action(self, obs, cells, hud):
++        """Witness both debits and the changed floor before using the new room."""
++        pair = self.corridor
++        frame = getattr(obs, 'frame', None)
++        info = getattr(obs, 'info', {}) or {}
++        receipt = getattr(obs, 'last_action', None) or {}
++        ran, received = receipt.get('run_frame'), receipt.get('received_frame')
++        age = frame - pair.frame if type(frame) is int else None
++        valid = (age in (4, 8, 12) and info.get('fps') == 20 and info.get('grid_frames') == 4
++                 and (info.get('width'), info.get('height')) == pair.viewport
++                 and receipt.get('ok') is True and receipt.get('frame') == frame
++                 and not any(receipt.get(k) for k in ('dropped', 'error', 'notice', 'replaced'))
++                 and type(ran) is int and type(received) is int and frame-4 < ran <= received <= frame)
++        floor, _, food, charge = pair.state
++        now_floor = hud.get('floor')
++        board = ''.join(cells)
++        valid = (valid and type(now_floor) is int and hud.get('nutrients') == food
++                 and hud.get('score') == now_floor * food and board.count('@') == board.count('>') == 1
++                 and len(board) == len(pair.board) and not set(board) - set('#.@bf>'))
++        if valid and age == 4 and not pair.sent and receipt.get('tool') == 'press_key':
++            if (now_floor == floor and hud.get('battery') == charge and board == pair.board
++                    and info.get('remaining_s') is not None and battery_landing_fits(info)):
++                pair.sent = True
++                self.pending_move = None
++                return pair.second_key
++        if valid and age == 8 and pair.sent and receipt.get('tool') == 'press_key':
++            if (now_floor == floor and hud.get('battery') == charge-1 and board[pair.middle] == '@'
++                    and board.translate(DUNGEON_STATIC) == pair.board.translate(DUNGEON_STATIC)):
++                pair.saw_middle = True
++                return 'skip'
++        self.corridor = None
++        if (valid and age == 12 and pair.saw_middle and receipt.get('tool') == 'skip' and now_floor == floor+1
++                and hud.get('battery') == charge-2 and board.translate(DUNGEON_STATIC) != pair.board.translate(DUNGEON_STATIC)):
++            return None
++        self.corridor_retry = (frame if type(frame) is int else pair.frame) + 20
++        return 'skip'
+@@ -2153,0 +2224,7 @@
++        if self.corridor is not None and self.corridor.board[self.corridor.end] == '>':
++            follow = self.stair_action(obs, cells, hud)
++            if follow == 'skip':
++                return Action('skip', {})
++            if follow:
++                self.last_move = now
++                return Action('press_key', {'key': follow})
+@@ -2252,0 +2330,2 @@
++                if self.corridor is None and self.active_charge_route and self.room_memory.reserves.target is None:
++                    self.corridor = dungeon_stair_pair(obs, pictured_cells, state, key, self.chase.radius)

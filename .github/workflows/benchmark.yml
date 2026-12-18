@@ -122,6 +122,11 @@ jobs:
           diff -u benchmarks/maze-pickup-text/standing-text/results.json "$RUNNER_TEMP/maze-standing.json"
           "$RUNNER_TEMP/sdcp-replay/bin/python" benchmarks/maze-pickup-text/check_standing.py --installed > "$RUNNER_TEMP/maze-standing-installed.json"
           diff -u benchmarks/maze-pickup-text/standing-text/installed.json "$RUNNER_TEMP/maze-standing-installed.json"
+      - name: Verify the two steps to the stairs in both dated maze games
+        run: |
+          "$RUNNER_TEMP/sdcp-replay/bin/python" benchmarks/maze-stair-arrivals/test_arrival.py
+          "$RUNNER_TEMP/sdcp-replay/bin/python" benchmarks/maze-stair-arrivals/check.py > "$RUNNER_TEMP/maze-stairs.json"
+          diff -u benchmarks/maze-stair-arrivals/results.json "$RUNNER_TEMP/maze-stairs.json"
       - name: Reproduce eight maze tile changes from full and half resolution JPEGs
         run: '"$RUNNER_TEMP/sdcp-replay/bin/python" benchmarks/maze-board-scale/verify.py'
       - name: Compare the full resolution maze kernel with fresh Pillow resizes and recompute CPU reductions

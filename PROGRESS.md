@@ -1,5 +1,9 @@
 # Progress log
 
+## Taking the stairs one turn earlier
+
+The maze agent could see the stairs two moves away. It still waited between arrows. I let it send the second arrow once the game acknowledged the first and checked its arrival from the next two pictures. It took all six matched staircases in **0.6 seconds**, down from **0.8**. The March score rose from **384 to 408**. June stayed at **312**. [See both agents at the stairs](benchmarks/maze-stair-arrivals/stairs.png) · [Practice games and checks](benchmarks/maze-stair-arrivals) · [Issue #25](https://github.com/lucronn/sdcp/issues/25)
+
 ## A battery message looked like a wall
 
 The maze printed “+5 Battery” over a floor tile. My agent read it as a wall. I taught the reader to check the part of the tile still visible under the letters. In a two-minute March game it recovered the floor on eight turns and reached the next floor 0.2 seconds sooner. The score stayed at **384**. The June game tied at **312**, with all 599 moves identical. The old pickup check now verifies all three battery pickups, including the one where charge went from 37 to 42. [Original game pictures](benchmarks/maze-adjacent-batteries/pickup-message.png) · [Games and installed readers](benchmarks/maze-pickup-text) · [Issue #24](https://github.com/lucronn/sdcp/issues/24)
