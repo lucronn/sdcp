@@ -1,5 +1,9 @@
 # Progress log
 
+## The racing screen said 167. The score file said zero.
+
+The public game kit omits the score readers. The practice report now shows when the gateway had a reading. I also tested the selected notebook in both supported Linux input layouts. Each ordinary save produced the expected placeholder. In a separate process the stock gateway ran a 30-second race, accepted 149 decisions and wrote a named game row. A hosted Kaggle rerun is still needed for a leaderboard score. [Check the files and the racing picture](benchmarks/submission-output) · [Issue #16](https://github.com/lucronn/sdcp/issues/16)
+
 ## The contest notebook starts almost a second sooner on Linux
 
 The notebook used to compile six helpers one after the other. I let three build at once. Median startup went from **3.42 s to 2.45 s on the four-vCPU Linux VM** and **1.17 s to 0.71 s on the Mac**. The new package started faster in all twelve matched pairs. In four Off Line practice races, each version made the same 149 decisions as its counterpart and scored 167 on screen. I selected the new notebook on both machines. [Run the checks](benchmarks/notebook-startup) · [Issue #15](https://github.com/lucronn/sdcp/issues/15)
