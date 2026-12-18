@@ -1,0 +1,137 @@
+{
+  "notebook": "e5f1a08187ea800db171857f0a3f55d4298381e48899a98ef732ae4322d9c493",
+  "runs": {
+    "mac-default/cavebots": {
+      "game": "cavebots",
+      "calls": 149,
+      "missing_grid_frames": [],
+      "relay_ms": {
+        "median": 4.462,
+        "p95": 8.062,
+        "max": 9.453
+      }
+    },
+    "mac-profile/cavebots": {
+      "game": "cavebots",
+      "calls": 149,
+      "missing_grid_frames": [],
+      "relay_ms": {
+        "median": 5.116,
+        "p95": 8.292,
+        "max": 9.642
+      },
+      "agent_wall_ms": {
+        "median": 2.13,
+        "p95": 4.782,
+        "max": 5.816
+      },
+      "thread_cpu_ms": {
+        "median": 2.128,
+        "p95": 4.78,
+        "max": 5.814
+      },
+      "other_relay_ms": {
+        "median": 3.062,
+        "p95": 4.003,
+        "max": 5.755
+      },
+      "slowest_relay": {
+        "frame": 512,
+        "relay_ms": 9.642,
+        "agent_wall_ms": 5.29,
+        "thread_cpu_ms": 5.251
+      },
+      "frame_484": {
+        "frame": 484,
+        "relay_ms": 2.28,
+        "agent_wall_ms": 0.012,
+        "thread_cpu_ms": 0.01
+      }
+    },
+    "linux-circuit/cavebots": {
+      "game": "cavebots",
+      "calls": 149,
+      "missing_grid_frames": [],
+      "relay_ms": {
+        "median": 9.919,
+        "p95": 20.626,
+        "max": 37.035
+      },
+      "agent_wall_ms": {
+        "median": 3.156,
+        "p95": 9.136,
+        "max": 25.777
+      },
+      "thread_cpu_ms": {
+        "median": 3.042,
+        "p95": 6.388,
+        "max": 10.468
+      },
+      "other_relay_ms": {
+        "median": 6.989,
+        "p95": 14.164,
+        "max": 33.996
+      },
+      "slowest_relay": {
+        "frame": 520,
+        "relay_ms": 37.035,
+        "agent_wall_ms": 4.196,
+        "thread_cpu_ms": 3.974
+      },
+      "frame_484": {
+        "frame": 484,
+        "relay_ms": 8.369,
+        "agent_wall_ms": 0.02,
+        "thread_cpu_ms": 0.018
+      }
+    },
+    "linux-circuit/off_line": {
+      "game": "off_line",
+      "calls": 149,
+      "missing_grid_frames": [],
+      "relay_ms": {
+        "median": 7.924,
+        "p95": 15.047,
+        "max": 25.221
+      },
+      "agent_wall_ms": {
+        "median": 3.36,
+        "p95": 7.353,
+        "max": 17.732
+      },
+      "thread_cpu_ms": {
+        "median": 3.248,
+        "p95": 4.513,
+        "max": 11.217
+      },
+      "other_relay_ms": {
+        "median": 4.264,
+        "p95": 8.436,
+        "max": 12.895
+      },
+      "slowest_relay": {
+        "frame": 112,
+        "relay_ms": 25.221,
+        "agent_wall_ms": 17.732,
+        "thread_cpu_ms": 4.021
+      },
+      "frame_484": {
+        "frame": 484,
+        "relay_ms": 7.349,
+        "agent_wall_ms": 3.658,
+        "thread_cpu_ms": 3.654
+      }
+    }
+  },
+  "mac_profile_vs_default": {
+    "shared_frames": 149,
+    "same_jpeg": 149,
+    "same_action": 149
+  },
+  "earlier_linux_run": {
+    "frame": 484,
+    "relay_ms": 159.475,
+    "next_observation": 492,
+    "agent_wall_ms": null
+  }
+}

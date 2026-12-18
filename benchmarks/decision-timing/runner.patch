@@ -1,0 +1,105 @@
+--- a/practice_notebook.py
++++ b/practice_notebook.py
+@@ -7,7 +7,7 @@
+ # ///
+ """Play a saved notebook through the organizer gateway. Use --games all for the public circuit."""
+ import argparse
+-from contextlib import contextmanager
++from contextlib import contextmanager, nullcontext
+ from datetime import date
+ import hashlib
+ import json
+@@ -75,7 +75,7 @@
+         yield extracted
+
+
+-def serve_notebook(notebook):
++def serve_notebook(notebook, *, profile=False):
+     from IPython.core.interactiveshell import InteractiveShell
+     from kaggle_evaluation.core import relay
+     from kaggle_evaluation.gga import gga_inference_server
+@@ -105,9 +105,14 @@
+     relay._Server.add_insecure_port = bind_local
+     relay._Server.start = start_local
+     shell = InteractiveShell.instance()
+-    for cell in cells:
+-        if cell['cell_type'] == 'code':
+-            shell.run_cell(''.join(cell['source'])).raise_error()
++    timer = nullcontext()
++    if profile:
++        from practice_timing import time_agent_calls
++        timer = time_agent_calls(gga_inference_server, Path('agent-timings.jsonl'))
++    with timer:
++        for cell in cells:
++            if cell['cell_type'] == 'code':
++                shell.run_cell(''.join(cell['source'])).raise_error()
+
+
+ class Observations:
+@@ -309,7 +314,7 @@
+             write_json(self.folder/'last-result.json', card)
+
+
+-def run_games(port, games, *, hash_frames=False, cave_digs=False, maze_motion=False):
++def run_games(port, games, *, timings=None, hash_frames=False, cave_digs=False, maze_motion=False):
+     from kaggle_evaluation import gga_gateway
+     from kaggle_evaluation.core import relay
+
+@@ -329,6 +334,9 @@
+                 return super()._play_episode(game, game_id, *args, **kwargs)
+             finally:
+                 self.current_observer.finish()
++                if timings is not None:
++                    from practice_timing import reconcile_calls
++                    self.current_observer.decision_timing = reconcile_calls(timings, self.current_observer.folder)
+                 self.pending_observation = None
+
+         def _observation_request(self, obs_dict, tools):
+@@ -393,13 +401,15 @@
+     os.environ.update(GGA_ROOT=str(official), GGA_HEADLESS='1', GGA_GAMES='all' if args.games == 'all' else ','.join(games), GGA_MINUTES=str(args.minutes))
+     os.environ.pop('KAGGLE_IS_COMPETITION_RERUN', None)
+     env = dict(os.environ, KAGGLE_IS_COMPETITION_RERUN='1', PYTHONPATH=str(official), PYTHONUNBUFFERED='1')
+-    command = [sys.executable, str(Path(__file__).resolve()), '--serve', str(notebook)]
++    profile = getattr(args, 'profile_decisions', False)
++    command = [sys.executable, str(Path(__file__).resolve()), '--serve-profiled' if profile else '--serve', str(notebook)]
+     with (server_dir / 'server.log').open('w') as log:
+         proc = subprocess.Popen(command, cwd=server_dir, env=env, stdout=log, stderr=subprocess.STDOUT)
+         try:
+             port, notebook_hash = wait_for_server(proc, server_dir)
+-            with practice_clock(day):
+-                observers = run_games(port, games, hash_frames=getattr(args, 'hash_frames', False),
++            timing_log = (server_dir/'agent-timings.jsonl').open(encoding='utf-8') if profile else nullcontext()
++            with timing_log as timings, practice_clock(day):
++                observers = run_games(port, games, timings=timings, hash_frames=getattr(args, 'hash_frames', False),
+                                       cave_digs=getattr(args, 'cave_digs', False),
+                                       maze_motion=getattr(args, 'maze_motion', False))
+         finally:
+@@ -428,6 +438,8 @@
+             raise RuntimeError(f'Incomplete practice episode: {run}')
+         receipt = game_receipt(game, args.minutes, run, row, witness, notebook_hash, source_hash)
+         receipt['gateway_reading'] = score['reading']
++        if profile:
++            receipt['decision_timing'] = witness.decision_timing
+         if day is not None:
+             receipt['practice_date'] = day.isoformat()
+         receipt['evidence_directory'] = str(witness.folder.relative_to(output))
+@@ -719,8 +731,8 @@
+
+
+ if __name__ == '__main__':
+-    if len(sys.argv) == 3 and sys.argv[1] == '--serve':
+-        serve_notebook(Path(sys.argv[2]))
++    if len(sys.argv) == 3 and sys.argv[1] in ('--serve', '--serve-profiled'):
++        serve_notebook(Path(sys.argv[2]), profile=sys.argv[1] == '--serve-profiled')
+     else:
+         parser = argparse.ArgumentParser(description=__doc__)
+         parser.add_argument('notebook', type=Path)
+@@ -731,6 +743,8 @@
+         parser.add_argument('--minutes', type=float, default=10)
+         parser.add_argument('--practice-date', type=practice_day, metavar='YYYY-MM-DD',
+                             help='Local practice variation that starts the browser clock at midnight UTC on this day')
++        parser.add_argument('--profile-decisions', action='store_true',
++                            help='Measure agent wall and calling-thread CPU time alongside each local gateway reply.')
+         parser.add_argument('--hash-frames', action='store_true',
+                             help='Record the SHA-256 and size of every delivered JPEG for replay comparison.')
+         parser.add_argument('--cave-digs', action='store_true',

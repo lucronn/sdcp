@@ -1,5 +1,9 @@
 # Progress log
 
+## How long did the agent actually spend deciding?
+
+Cavebots once missed a picture after the Linux practice gateway took 159 ms to return a move. That recording had one clock for the whole trip. I added a clock inside the agent. On a fresh Linux run, the slowest reply took **37.0 ms**, including **4.2 ms** in the agent. All 149 pictures arrived. On the Mac, switching the timer on produced the same 149 pictures and moves as the control. The cause of the old delay is still open. [Check the original timings](benchmarks/decision-timing) · [Issue #18](https://github.com/lucronn/sdcp/issues/18)
+
 ## A full-health car stayed on the scoring stripe longer
 
 In a ten-minute Off Line race, the new driver scored **3,537**, up from **3,490**. It left the green stripe in 49 pictures, down from 88. Both notebooks received all 2,999 decisions. The new driver also scored 700 to 681 in two minutes and won all 12 generated courses. I selected it on the Mac and Linux VM. [Watch the first obstacle](https://github.com/lucronn/sdcp/raw/refs/heads/main/media/racing-health.mp4) · [Scores throughout the ten minutes](benchmarks/racing-health/score-history.png) · [Original controls, pictures and results](benchmarks/racing-health) · [Issue #17](https://github.com/lucronn/sdcp/issues/17)

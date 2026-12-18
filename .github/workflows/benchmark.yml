@@ -37,6 +37,11 @@ jobs:
           diff -u benchmarks/racing-health/short-results.json "$RUNNER_TEMP/racing-health-short.json"
           "$RUNNER_TEMP/ship-motion/bin/python" benchmarks/racing-health/check.py > "$RUNNER_TEMP/racing-health.json"
           diff -u benchmarks/racing-health/results.json "$RUNNER_TEMP/racing-health.json"
+      - name: Pair participant timers with the original practice relay observations
+        run: |
+          python3 -m unittest discover -s benchmarks/decision-timing -p test_practice_timing.py
+          python3 benchmarks/decision-timing/check.py > "$RUNNER_TEMP/decision-timing.json"
+          diff -u benchmarks/decision-timing/results.json "$RUNNER_TEMP/decision-timing.json"
   replay:
     runs-on: ubuntu-latest
     steps:
