@@ -1,5 +1,9 @@
 # Progress log
 
+## Testing the learned budgets on fresh mazes
+
+I picked March 11 before running either notebook. Both scored **3,848 on floor 52** on their first attempt and **748 on floor 22** on their retry. All 2,999 pictures and moves matched in order. The first room where the new battery budget could have helped was floor 28 on the retry. That triggered the second date I’d picked in advance, March 12. [Score chart, pictures and receipts](benchmarks/fresh-maze) · [Experiment tracker](https://github.com/lucronn/sdcp/issues/5)
+
 ## Learning how much battery to save
 
 The April maze agent used to enter floor 14 with four moves left and a battery twelve steps away. On a retry it arrived with **15**, collected the battery and reached floor 15. A later attempt reached floor 16.
@@ -42,6 +46,8 @@ Both Cavebots agents clicked the same rock. The game printed a warning. Once the
 | Clicks still pending at the time limit | 1 | 0 |
 
 The comparison counts a dig when the game accepts the click, the block changes and two pictures in a row show the higher stone balance. The ledger covers all 219 dig clicks in the two Mac runs. [22-second replay](https://github.com/lucronn/sdcp/raw/refs/heads/main/media/cavebots-next-dig.mp4) · [Every dig click](benchmarks/cavebots/dig-attempts.csv) · [Previous agent's next dig](benchmarks/cavebots/mac-control-next-dig.png) · [Updated agent's next dig](benchmarks/cavebots/mac-printed-next-dig.png)
+
+I’m checking how many of the 66 ambiguous clicks can be settled by looking back at their original pictures. [Open investigation](https://github.com/lucronn/sdcp/issues/6)
 
 ## One notebook, four full games
 

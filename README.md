@@ -2,13 +2,13 @@
 
 I’m building a faster way for an AI agent to use a desktop. A model can spend longer looking at a screenshot than the screen spends looking like that. SDCP reads visible changes locally and gives the model measurements it can use to choose its next move.
 
-On Linux, SDCP gets window geometry and changed regions from the compositor and requests pixels when it needs to read an area. In a game that supplies only screenshots, I use the same idea one step later. A local reader measures what’s visible in the frame. The model still decides which keys to press.
+On Linux, SDCP gets window geometry and changed regions from the compositor and requests pixels when it needs to read an area. In a game that supplies only screenshots, a local reader measures what’s visible in the frame. In the racing comparison, GPT chooses the controls. In the maze and mining demos, the competition notebook chooses them with rules you can check against the replay.
 
 **Follow the project.** I track experiments in GitHub issues and publish the scores, original pictures and decisions about what shipped. [Milestone tracker](https://github.com/lucronn/sdcp/milestone/1) · [Progress log](PROGRESS.md)
 
 **A 22-second demo.** Two agents click the same unreachable rock. One reads the game's warning and starts its next dig in **1.2 seconds**. The other takes **7.2 seconds**. [Watch the side-by-side](https://github.com/lucronn/sdcp/raw/refs/heads/main/media/cavebots-next-dig.mp4) · [What counted as a dig](PROGRESS.md#when-the-rock-was-out-of-reach)
 
-**Latest experiment.** The maze agent learned how much battery to save from a failed run. On two ten-minute public mazes its best scores went from **252 to 352** and **264 to 1,504**. I selected the new notebook. [Watch the eight-second April replay](https://github.com/lucronn/sdcp/releases/download/maze-reserve-learning/april.mp4) · [Results and original pictures](PROGRESS.md#learning-how-much-battery-to-save)
+**Latest experiment.** Learning from a dead battery improved the maze agent on two earlier layouts. I picked a fresh maze to see whether that held up. Both notebooks scored **3,848** and made the same **2,999 moves and waits**. Their retries ended six floors before the new rule could help. [Held-out test and score chart](PROGRESS.md#testing-the-learned-budgets-on-fresh-mazes) · [April replay](https://github.com/lucronn/sdcp/releases/download/maze-reserve-learning/april.mp4)
 
 ## Same driver, same twelve pictures
 
