@@ -17,6 +17,8 @@ HERE = Path(__file__).resolve().parent
 
 
 class Regions:
+    number_reader = staticmethod(cave_number)
+
     def __init__(self, archive):
         self.archive = archive
 
@@ -34,7 +36,7 @@ class Regions:
 
     @lru_cache(maxsize=4096)
     def stone(self, digest, corrected=True):
-        return cave_number(cave_ink(self.image(digest,(80,28))),0,corrected=corrected)
+        return self.number_reader(cave_ink(self.image(digest,(80,28))),0,corrected=corrected)
 
     @lru_cache(maxsize=4096)
     def message(self, digest):
@@ -161,14 +163,14 @@ def window(start, after, regions, original, next_control):
                 unreadable_balance=frames(unreadable),first_broken_receipt=broken)
 
 
-def analyze(folder):
+def analyze(folder, region_type=Regions):
     with gzip.open(folder/'observations.jsonl.gz','rt') as f:
         rows = [json.loads(line) for line in f]
     assert [r['frame'] for r in rows] == sorted({r['frame'] for r in rows})
     ends = {r['finished']['click_frame']:r['finished']['outcome'] for r in rows if 'finished' in r}
     results=[]
     with ZipFile(folder/'regions.zip') as archive:
-        regions=Regions(archive)
+        regions=region_type(archive)
         for i,start in enumerate(rows):
             if 'issued' not in start:
                 continue
@@ -201,8 +203,8 @@ def csv_text(results):
     return stream.getvalue()
 
 
-def check(folder):
-    rows,results=analyze(folder)
+def check(folder, region_type=Regions):
+    rows,results=analyze(folder,region_type)
     assert (folder/'clicks.csv').read_text() == csv_text(results)
     baseline=json.loads((folder/'summary.json').read_text())
     assert summary(results)==baseline['counts']
@@ -224,7 +226,7 @@ def check(folder):
             frame=int(name.rsplit('-',1)[1].split('.')[0])
             assert sha256((folder/name).read_bytes()).hexdigest()==by_frame[frame]['hash']
         with ZipFile(folder/'regions.zip') as archive:
-            regions=Regions(archive)
+            regions=region_type(archive)
             assert purchases(rows,regions)==baseline['purchases']
             assert purchases(rows,regions,False)==baseline['legacy_purchases']
     for r in results:

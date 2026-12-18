@@ -35,3 +35,5 @@ jobs:
         run: '"$RUNNER_TEMP/sdcp-replay/bin/python" benchmarks/cavebots/refills/verify.py'
       - name: Verify held-out maze scores, original pictures and opportunities to use a learned budget
         run: '"$RUNNER_TEMP/sdcp-replay/bin/python" benchmarks/fresh-maze/check_fresh.py'
+      - name: Read touching digits from archived game pictures
+        run: '"$RUNNER_TEMP/sdcp-replay/bin/python" benchmarks/cavebots/touching-digits/verify_labels.py'
