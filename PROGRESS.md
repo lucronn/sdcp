@@ -1,5 +1,9 @@
 # Progress log
 
+## Cavebots spent less time rereading the same three numbers
+
+I kept the last strip of counter pixels. On 768 original game pictures, the agent made every move the same way and used **8.3% less decision CPU on Mac and 11.7% less on Linux**. The selected notebook also played all four public games on both machines. The comparison caught an old reading error. The game shows 13 iron and both versions read 19. [See the two game frames and check the measurements](benchmarks/cave-counter-reuse) · [Issue #19](https://github.com/lucronn/sdcp/issues/19)
+
 ## How long did the agent actually spend deciding?
 
 Cavebots once missed a picture after the Linux practice gateway took 159 ms to return a move. That recording had one clock for the whole trip. I added a clock inside the agent. On a fresh Linux run, the slowest reply took **37.0 ms**, including **4.2 ms** in the agent. All 149 pictures arrived. On the Mac, switching the timer on produced the same 149 pictures and moves as the control. The cause of the old delay is still open. [Check the original timings](benchmarks/decision-timing) · [Issue #18](https://github.com/lucronn/sdcp/issues/18)

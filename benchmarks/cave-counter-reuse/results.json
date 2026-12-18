@@ -1,0 +1,313 @@
+{
+  "replay": {
+    "mac": {
+      "pictures": 559,
+      "distinct_strips": 74,
+      "matching_strips": 485,
+      "matching_strip_different_jpeg": 483,
+      "matching_moves": 559,
+      "historical_moves_reproduced": 559,
+      "policy_balance_reads": {
+        "read": 293,
+        "hit": 225
+      },
+      "total_callback_cpu_ms": [
+        2840.886,
+        2603.862
+      ],
+      "cpu_reduction_pct": 8.34,
+      "rounds_faster": 5,
+      "round_totals_ms": [
+        [
+          580.593,
+          527.675
+        ],
+        [
+          575.038,
+          529.784
+        ],
+        [
+          566.05,
+          516.466
+        ],
+        [
+          558.61,
+          517.217
+        ],
+        [
+          560.595,
+          512.72
+        ]
+      ],
+      "callback_us": [
+        {
+          "median": 1455.79,
+          "p95": 2309.54
+        },
+        {
+          "median": 1250.96,
+          "p95": 2197.79
+        }
+      ],
+      "grouped_callback_us": {
+        "matched_strip": [
+          {
+            "median": 1847.79,
+            "p95": 2189.88
+          },
+          {
+            "median": 1648.67,
+            "p95": 1977.42
+          }
+        ],
+        "fresh_read": [
+          {
+            "median": 2059.67,
+            "p95": 3500.17
+          },
+          {
+            "median": 2077.06,
+            "p95": 3500.62
+          }
+        ],
+        "no_balance_read": [
+          {
+            "median": 2.29,
+            "p95": 5.29
+          },
+          {
+            "median": 2.25,
+            "p95": 5.25
+          }
+        ]
+      },
+      "cpu_gate": true
+    },
+    "linux": {
+      "pictures": 209,
+      "distinct_strips": 30,
+      "matching_strips": 179,
+      "matching_strip_different_jpeg": 177,
+      "matching_moves": 209,
+      "historical_moves_reproduced": 209,
+      "policy_balance_reads": {
+        "read": 117,
+        "hit": 88
+      },
+      "total_callback_cpu_ms": [
+        2172.295,
+        1917.688
+      ],
+      "cpu_reduction_pct": 11.72,
+      "rounds_faster": 5,
+      "round_totals_ms": [
+        [
+          437.292,
+          383.042
+        ],
+        [
+          436.248,
+          390.444
+        ],
+        [
+          446.792,
+          396.146
+        ],
+        [
+          431.422,
+          376.745
+        ],
+        [
+          420.541,
+          371.309
+        ]
+      ],
+      "callback_us": [
+        {
+          "median": 2620.08,
+          "p95": 5500.86
+        },
+        {
+          "median": 2115.88,
+          "p95": 5452.77
+        }
+      ],
+      "grouped_callback_us": {
+        "matched_strip": [
+          {
+            "median": 3439.63,
+            "p95": 4547.3
+          },
+          {
+            "median": 2878.32,
+            "p95": 3809.58
+          }
+        ],
+        "fresh_read": [
+          {
+            "median": 5313.35,
+            "p95": 6717.9
+          },
+          {
+            "median": 5230.69,
+            "p95": 6854.8
+          }
+        ],
+        "no_balance_read": [
+          {
+            "median": 8.93,
+            "p95": 18.5
+          },
+          {
+            "median": 8.51,
+            "p95": 18.64
+          }
+        ]
+      },
+      "cpu_gate": true
+    }
+  },
+  "practice": {
+    "mac": {
+      "episodes": {
+        "control/cavebots": {
+          "steps": 149,
+          "missing_grid": [],
+          "gateway_reading": "unavailable"
+        },
+        "circuit/cavebots": {
+          "steps": 149,
+          "missing_grid": [],
+          "gateway_reading": "unavailable"
+        },
+        "circuit/blarglike": {
+          "steps": 149,
+          "missing_grid": [],
+          "gateway_reading": "unavailable"
+        },
+        "circuit/off_line": {
+          "steps": 149,
+          "missing_grid": [],
+          "gateway_reading": "unavailable"
+        },
+        "circuit/asteroid_capitalist": {
+          "steps": 149,
+          "missing_grid": [],
+          "gateway_reading": "unavailable"
+        }
+      },
+      "cave_comparison": {
+        "common_frames": 149,
+        "same_picture": 149,
+        "same_move_on_same_picture": 149,
+        "same_move_all_shared": 149,
+        "total_agent_cpu_ms": [
+          252.842,
+          221.024
+        ],
+        "median_agent_wall_ms": [
+          1.886,
+          1.629
+        ],
+        "median_relay_ms": [
+          4.288,
+          3.977
+        ]
+      },
+      "practice_gate": true
+    },
+    "linux": {
+      "episodes": {
+        "control/cavebots": {
+          "steps": 149,
+          "missing_grid": [],
+          "gateway_reading": "unavailable"
+        },
+        "circuit/cavebots": {
+          "steps": 149,
+          "missing_grid": [],
+          "gateway_reading": "unavailable"
+        },
+        "circuit/blarglike": {
+          "steps": 149,
+          "missing_grid": [],
+          "gateway_reading": "unavailable"
+        },
+        "circuit/off_line": {
+          "steps": 149,
+          "missing_grid": [],
+          "gateway_reading": "unavailable"
+        },
+        "circuit/asteroid_capitalist": {
+          "steps": 149,
+          "missing_grid": [],
+          "gateway_reading": "unavailable"
+        }
+      },
+      "cave_comparison": {
+        "common_frames": 149,
+        "same_picture": 149,
+        "same_move_on_same_picture": 149,
+        "same_move_all_shared": 149,
+        "total_agent_cpu_ms": [
+          387.675,
+          336.497
+        ],
+        "median_agent_wall_ms": [
+          3.13,
+          2.626
+        ],
+        "median_relay_ms": [
+          10.153,
+          9.834
+        ]
+      },
+      "practice_gate": true
+    }
+  },
+  "example": {
+    "frames": [
+      1416,
+      1424
+    ],
+    "balances": [
+      3,
+      19,
+      12
+    ],
+    "moves": [
+      [
+        "click",
+        {
+          "x": 447,
+          "y": 687
+        }
+      ],
+      [
+        "skip",
+        {}
+      ]
+    ]
+  },
+  "pictured_iron": {
+    "reference_frame": 1416,
+    "reviewed_iron": 13,
+    "decoder_iron": 19,
+    "original_pictures_with_same_print": 32,
+    "corrected_reads_in_offline_replay": 16,
+    "changed_moves_in_offline_replay": 0,
+    "mask_sha256": "58d92abcbb265ceaf340e2f4569247057e1f60c5c4f8f2fee2a1ca3b26c116f8",
+    "matching_iron_masks_earlier_ten_minutes": {
+      "base": 32,
+      "split": 32,
+      "confirm": 44,
+      "digit": 44
+    },
+    "matching_iron_masks_short_replays": {
+      "mac": 32,
+      "linux": 0
+    }
+  },
+  "selected": "trial",
+  "selected_notebook": "c0e60bc61da8019c0439771dec8b14a345e7a92316f065451f841488afed65e8"
+}
