@@ -30,6 +30,19 @@ I tried collecting a nearby flower before taking the stairs on a retry. Flowers 
 
 I kept the selected notebook. The target was floor 15 in April, and the September trial missed one of 2,999 scheduled observations. The next experiment is to save enough energy in earlier rooms to reach the first battery. [Original pictures and replay instructions](benchmarks/maze-exits) · [Next experiment](https://github.com/lucronn/sdcp/issues/4)
 
+## When the rock was out of reach
+
+Both Cavebots agents clicked the same rock. The game printed a warning. Once the updated agent saw it twice, it picked another block. The next dig started **1.2 seconds** after the first click. The previous agent took **7.2 seconds** to start digging that same block. Both collected one stone.
+
+| Ten minutes on the same starting cave | Previous | Reads the warning |
+| --- | ---: | ---: |
+| Digs with a pictured change and a confirmed increase in stone | 13 | 36 |
+| Failed repeat clicks on unchanged blocks | 62 | 8 |
+| Clicks whose outcome stayed ambiguous | 26 | 66 |
+| Clicks still pending at the time limit | 1 | 0 |
+
+The comparison counts a dig when the game accepts the click, the block changes and two pictures in a row show the higher stone balance. The ledger covers all 219 dig clicks in the two Mac runs. [22-second replay](https://github.com/lucronn/sdcp/raw/refs/heads/main/media/cavebots-next-dig.mp4) · [Every dig click](benchmarks/cavebots/dig-attempts.csv) · [Previous agent's next dig](benchmarks/cavebots/mac-control-next-dig.png) · [Updated agent's next dig](benchmarks/cavebots/mac-printed-next-dig.png)
+
 ## One notebook, four full games
 
 I gave the selected notebook ten minutes per game. It made **11,995 decisions** across four independent runs. The short integration test also played all four games in sequence through one notebook server.

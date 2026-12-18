@@ -6,6 +6,8 @@ On Linux, SDCP gets window geometry and changed regions from the compositor and 
 
 **Follow the project.** I track experiments in GitHub issues and publish the scores, original pictures and decisions about what shipped. [Milestone tracker](https://github.com/lucronn/sdcp/milestone/1) · [Progress log](PROGRESS.md)
 
+**A 22-second demo.** Two agents click the same unreachable rock. One reads the game's warning and starts its next dig in **1.2 seconds**. The other takes **7.2 seconds**. [Watch the side-by-side](https://github.com/lucronn/sdcp/raw/refs/heads/main/media/cavebots-next-dig.mp4) · [What counted as a dig](PROGRESS.md#when-the-rock-was-out-of-reach)
+
 **Latest experiment.** The maze agent learned how much battery to save from a failed run. On two ten-minute public mazes its best scores went from **252 to 352** and **264 to 1,504**. I selected the new notebook. [Watch the eight-second April replay](https://github.com/lucronn/sdcp/releases/download/maze-reserve-learning/april.mp4) · [Results and original pictures](PROGRESS.md#learning-how-much-battery-to-save)
 
 ## Same driver, same twelve pictures
