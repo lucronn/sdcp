@@ -128,6 +128,14 @@ jobs:
           diff -u "$study/results.json" "$RUNNER_TEMP/cave-building-spend.json"
           "$RUNNER_TEMP/ship-motion/bin/python" "$study/site_visits.py" > "$RUNNER_TEMP/cave-site-visits.json"
           diff -u "$study/site-visits.json" "$RUNNER_TEMP/cave-site-visits.json"
+      - name: Read the printed generator prices and verify each paid purchase
+        run: |
+          study=benchmarks/cave-recipe
+          "$RUNNER_TEMP/ship-motion/bin/python" "$study/calibrate.py"
+          "$RUNNER_TEMP/ship-motion/bin/python" "$study/check.py" > "$RUNNER_TEMP/recipe-pictures.json"
+          diff -u "$study/optical.json" "$RUNNER_TEMP/recipe-pictures.json"
+          "$RUNNER_TEMP/ship-motion/bin/python" "$study/games.py" > "$RUNNER_TEMP/recipe-games.json"
+          diff -u "$study/results.json" "$RUNNER_TEMP/recipe-games.json"
   replay:
     runs-on: ubuntu-latest
     steps:

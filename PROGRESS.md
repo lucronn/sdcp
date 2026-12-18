@@ -1,5 +1,9 @@
 # Progress log
 
+## A generator paid for 26.6 seconds sooner
+
+The Cavebots agent could afford a generator on its first visit. Reading the whole offer cut the time of payment from 62.2 seconds to 35.6. With that change the construction trial paid for five buildings in 90 seconds. The selected notebook paid for three and dug two more rocks. Every run showed the same 89 seconds of survival, so I kept the selected notebook. [See the offer, the payments and all four runs](benchmarks/cave-recipe)
+
 ## The robot checked a building it had already paid for
 
 The Cavebots agent spent six stone on a generator. It read the balance as **10 → 12** and went back four times to inspect what it had bought. A trial read **18 → 12**, confirmed the payment in 0.4 seconds and made zero return visits. It paid for the next generator 1.2 seconds earlier. [See the original purchase](benchmarks/cave-building-spend/purchase.png)
