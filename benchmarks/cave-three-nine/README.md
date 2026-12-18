@@ -1,5 +1,7 @@
 # Reading the Cavebots resource counters
 
+I selected the revised notebook and its practice reader on the Mac and the VPS. [Requalification on the newer notebook](selection)
+
 Cavebots printed **13 iron**. My agent read **19** in 32 original pictures. The first fix helped with threes, then I found a counter showing **239**. The old reader said 298. The first fix said 238. The second fix got all three digits. [The 32 original pictures](../cave-counter-reuse/iron-pictures.tar.xz) · [Eleven examples from the game](earlier-prints.png)
 
 ![Original game counter beside the numbers reported by each reader. The final column reads 13, 239, 18 and 9.](counter-comparison.png)

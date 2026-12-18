@@ -102,6 +102,14 @@ jobs:
           diff -u benchmarks/cave-three-nine/optical-results.json "$RUNNER_TEMP/three-nine-optics.json"
           "$RUNNER_TEMP/ship-motion/bin/python" benchmarks/cave-three-nine/check.py > "$RUNNER_TEMP/three-nine-practice.json"
           diff -u benchmarks/cave-three-nine/practice-results.json "$RUNNER_TEMP/three-nine-practice.json"
+      - name: Recheck the Cavebots counter on both hosts and replay every qualification attempt
+        run: |
+          study=benchmarks/cave-three-nine/selection
+          "$RUNNER_TEMP/ship-motion/bin/python" "$study/verify.py" > "$RUNNER_TEMP/cave-selection.json"
+          diff -u "$study/results.json" "$RUNNER_TEMP/cave-selection.json"
+          "$RUNNER_TEMP/ship-motion/bin/python" "$study/verify_installed.py" > "$RUNNER_TEMP/cave-install.json"
+          diff -u "$study/installed.json" "$RUNNER_TEMP/cave-install.json"
+          "$RUNNER_TEMP/ship-motion/bin/python" -m unittest discover -s benchmarks/maze-title-screen -p test_select_sources.py
   replay:
     runs-on: ubuntu-latest
     steps:

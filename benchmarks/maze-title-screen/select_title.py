@@ -2,11 +2,11 @@
 
 import argparse
 import fcntl
-from hashlib import sha256
 import json
 import os
-from pathlib import Path
 import shutil
+from hashlib import sha256
+from pathlib import Path
 from tempfile import TemporaryDirectory
 
 
@@ -48,7 +48,18 @@ def select(project, notebook, proof, run, host, dry_run=False):
 
 
 def install_verified(
-    project, notebook, ids, evidence, run, host, dry_run, tests, family
+    project,
+    notebook,
+    ids,
+    evidence,
+    run,
+    host,
+    dry_run,
+    tests,
+    family,
+    *,
+    game_seconds=15,
+    extra_sources=None,
 ):
     """Install the exact tested bytes under the project registry lock."""
     payload = notebook.read_bytes()
@@ -67,9 +78,10 @@ def install_verified(
         "off_line",
         "cavebots",
     }
+    assert game_seconds > 0 and game_seconds * 5 == int(game_seconds * 5)
     assert all(
-        e["steps"] == 74
-        and e["game_s"] == 15
+        e["steps"] == game_seconds * 5 - 1
+        and e["game_s"] == game_seconds
         and e["wall_capped_s"] is None
         and e["refused"] == e["agent_errors"] == e["dropped"] == 0
         and (e["notebook_sha256"], e["source_sha256"])
@@ -79,15 +91,15 @@ def install_verified(
     registry = project / "runs/verified-notebooks"
     current = registry / "current.ipynb"
     relative = Path("by-sha256") / (ids["candidate"] + ".ipynb")
-    receipt = dict(
-        host=host,
-        notebook_sha256=ids["candidate"],
-        source_sha256=ids["candidate_agent"],
-        previous=ids["selected"],
-        evidence_sha256=digest(evidence.read_bytes()),
-        suite=tests,
-        circuit_turns=sum(e["steps"] for e in episodes),
-    )
+    receipt = {
+        "host": host,
+        "notebook_sha256": ids["candidate"],
+        "source_sha256": ids["candidate_agent"],
+        "previous": ids["selected"],
+        "evidence_sha256": digest(evidence.read_bytes()),
+        "suite": tests,
+        "circuit_turns": sum(e["steps"] for e in episodes),
+    }
     with (
         (registry / ".qualify.lock").open("a") as lock,
         TemporaryDirectory(dir=registry) as directory,
@@ -95,12 +107,20 @@ def install_verified(
         fcntl.flock(lock, fcntl.LOCK_EX)
         assert current.is_symlink() and current.readlink().parent == relative.parent
         assert digest(current.read_bytes()) in (ids["selected"], ids["candidate"])
-        editable = project / "agent.py"
+        sources = dict(extra_sources or {})
         if host == "mac":
-            assert digest(editable.read_bytes()) in (
+            sources["agent.py"] = (
                 ids["selected_agent"],
                 ids["candidate_agent"],
+                source,
             )
+        for name, (previous_hash, next_hash, content) in sources.items():
+            assert Path(name).name == name and digest(content) == next_hash
+            assert digest((project / name).read_bytes()) in (previous_hash, next_hash)
+        if extra_sources:
+            receipt["companion_sources"] = {
+                name: entry[1] for name, entry in extra_sources.items()
+            }
         if dry_run:
             return dict(preflight=True, **receipt)
         temp = Path(directory)
@@ -113,18 +133,33 @@ def install_verified(
         folder.mkdir(parents=True, exist_ok=True)
         (temp / "receipt").write_text(json.dumps(receipt, indent=2) + "\n")
         (temp / "link").symlink_to(relative)
-        if host == "mac":
-            shutil.copy2(editable, temp / "previous-source")
-            (temp / "source").write_bytes(source)
-            (temp / "source").chmod(editable.stat().st_mode & 0o777)
+        receipt_path = folder / (family + "-" + host + ".json")
+        replacements = []
+        for name, (_, _, content) in sources.items():
+            target = project / name
+            pending = temp / ("new-" + name)
+            pending.write_bytes(content)
+            pending.chmod(target.stat().st_mode & 0o777)
+            replacements.append((pending, target))
+        replacements.append((temp / "receipt", receipt_path))
+        # The selected link changes last. Keep the previous source and receipt bytes
+        # so a failed rename leaves the previous selection usable on retry.
+        restored = []
         try:
-            if host == "mac":
-                os.replace(temp / "source", editable)
-            os.replace(temp / "receipt", folder / (family + "-" + host + ".json"))
+            for pending, target in replacements:
+                backup = None
+                if target.exists():
+                    backup = temp / ("backup-" + pending.name)
+                    shutil.copy2(target, backup)
+                os.replace(pending, target)
+                restored.append((target, backup))
             os.replace(temp / "link", current)
         except BaseException:
-            if host == "mac":
-                os.replace(temp / "previous-source", editable)
+            for target, backup in reversed(restored):
+                if backup is None:
+                    target.unlink()
+                else:
+                    os.replace(backup, target)
             raise
         assert digest(current.read_bytes()) == ids["candidate"]
         return receipt

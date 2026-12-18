@@ -6,6 +6,8 @@ On Linux, SDCP gets window geometry and changed regions from the compositor and 
 
 **Follow the project.** I track experiments in GitHub issues and publish the scores, original pictures and decisions about what shipped. [Milestone tracker](https://github.com/lucronn/sdcp/milestone/1) · [Progress log](PROGRESS.md)
 
+**Cavebots counter.** The game showed 13 iron. My agent read 19. The fix brought it from 48 to 101 correct readings on 104 tricky counter fields. It’s running on my Mac and the VPS. [The picture and both machines’ results](benchmarks/cave-three-nine/selection)
+
 **Latest racing trial.** The racer can read a healing pickup with just two blue columns visible. It recovered four lost points on a saved course. The new organizer scores were **699 and 694**, against **699 and 695** for the parent. [Four pictures and the race results](benchmarks/racing-pickup-edges)
 
 **Cavebots release.** Cavebots reused a resource reading whenever the entire counter strip matched. The new notebook made all 768 replayed moves the same way and used 11.7% less decision CPU on Linux. [Pictures and timings](benchmarks/cave-counter-reuse)

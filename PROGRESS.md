@@ -1,5 +1,11 @@
 # Progress log
 
+## The iron balance was 13
+
+I checked the part of the printed digit lost when the image was shrunk. Cavebots now has a reader that gets **101 of 104** labeled balances right, up from **48**. The three misses were all fives and sixes. [Read the game picture](benchmarks/cave-three-nine/selection/iron-reading.png)
+
+In the fresh Mac game both notebooks made the same 299 moves. The VPS pair matched on 299 of 299 common turns. I selected the revised notebook and its practice reader on the Mac and the VPS. [Practice and selection](benchmarks/cave-three-nine/selection) · [Issue #20](https://github.com/lucronn/sdcp/issues/20)
+
 ## Reading the visible part of a pickup
 
 The previous candidate mistook three partly hidden healing squares for debris. I taught it to look for the board edge or an orange obstacle beside the exposed blue. It recovered all three moves and the four points lost on the old course. It still ignored the 70 blue flecks left after collection. [See the four pictures](benchmarks/racing-pickup-edges/visible-pickups.png)
