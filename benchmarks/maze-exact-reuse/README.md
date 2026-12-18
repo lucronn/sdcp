@@ -1,5 +1,7 @@
 # Keeping the stairs and skipping the repaint
 
+I also tested this filter in the later contest notebook with the revised maze opening and staircase behavior. [Sixteen identical moves and the four-game qualification](selected-notebook)
+
 The previous attempt at a cheaper maze read turned the stairs into a wall. This version decodes the original JPEG. It keeps the two stages of the resize and compares the source pixels that contribute to each 24-pixel span. It recomputes a span whenever any contributing source byte changes. The HUD is still read at full resolution.
 
 ![The same maze view with the spans that were filtered again highlighted in gold](repaint.png)

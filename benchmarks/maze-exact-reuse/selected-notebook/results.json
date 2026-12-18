@@ -1,0 +1,302 @@
+{
+  "parent": "bacada55fc092ba6327ca5be43d00954e2e3967a55b03a859b704330388d5d16",
+  "candidate": "914ad3df755c1238f22e5e2f7cbd2d455371a0a6441097731bf8dc572476336c",
+  "hosts": {
+    "mac": {
+      "replay": {
+        "parent": {
+          "total_cpu_ms": 118.52154,
+          "last_turn_cpu_ms": 8.411,
+          "last_turn_diagnostic_ms": {
+            "decode": 3.641125,
+            "read_hud": 0.513708,
+            "normalize": 3.901541,
+            "read_tiles": 0.372542,
+            "scene": 8.574209,
+            "terrain": 0.007292,
+            "chase": 0.140458
+          }
+        },
+        "candidate": {
+          "total_cpu_ms": 71.350167,
+          "last_turn_cpu_ms": 5.441959,
+          "last_turn_diagnostic_ms": {
+            "decode": 3.506375,
+            "read_hud": 0.327792,
+            "normalize": 0.771417,
+            "read_tiles": 0.312792,
+            "scene": 5.005208,
+            "terrain": 0.004166,
+            "chase": 0.12625
+          }
+        },
+        "reduction_pct": 39.8,
+        "passed": true
+      },
+      "paired": {
+        "parent": {
+          "turns": 239,
+          "scheduled": 239,
+          "missing": [],
+          "clean": true,
+          "elapsed_game_s": 48.0,
+          "median_agent_cpu_ms": 6.3106,
+          "late_replies": [],
+          "seed": 1899057164,
+          "opening_walls_sha256": "f1fba35315707a264bf319190b65ba5b50264683bb1460111ee555d2a02a730d",
+          "peak": 72,
+          "peak_frame": 948,
+          "peak_image": "1beccaed5550b38fda2b7d2ad25165cf291e27de28aa54621817ae434d86fe5d",
+          "floor_changes": [
+            268,
+            496,
+            568,
+            792,
+            932
+          ]
+        },
+        "candidate": {
+          "turns": 238,
+          "scheduled": 239,
+          "missing": [
+            184
+          ],
+          "clean": true,
+          "elapsed_game_s": 48.0,
+          "median_agent_cpu_ms": 5.0861,
+          "late_replies": [
+            {
+              "frame": 180,
+              "next_frame": 188,
+              "tool": "skip",
+              "picture": "81b3d68887bf0926b9f06a5e8213677c0527c31a99b92650378309aaa6f2f27f",
+              "relay_ms": 162.29,
+              "agent_wall_ms": 0.0896,
+              "agent_cpu_ms": 0.0699,
+              "outside_agent_ms": 162.2004,
+              "already_rendered": 1,
+              "elapsed_clock": 0,
+              "unresolved": 0
+            }
+          ],
+          "seed": 1899057164,
+          "opening_walls_sha256": "f1fba35315707a264bf319190b65ba5b50264683bb1460111ee555d2a02a730d",
+          "peak": 72,
+          "peak_frame": 952,
+          "peak_image": "1beccaed5550b38fda2b7d2ad25165cf291e27de28aa54621817ae434d86fe5d",
+          "floor_changes": [
+            272,
+            500,
+            572,
+            796,
+            936
+          ]
+        }
+      },
+      "same_frame_picture_and_action": {
+        "calls": 48,
+        "parent_cpu_ms": 6.5054,
+        "candidate_cpu_ms": 5.3653
+      },
+      "circuit": {
+        "off_line": {
+          "turns": 149,
+          "scheduled": 149,
+          "missing": [],
+          "clean": true,
+          "elapsed_game_s": 30.0,
+          "median_agent_cpu_ms": 3.278,
+          "late_replies": []
+        },
+        "blarglike": {
+          "turns": 149,
+          "scheduled": 149,
+          "missing": [],
+          "clean": true,
+          "elapsed_game_s": 30.0,
+          "median_agent_cpu_ms": 4.804,
+          "late_replies": [],
+          "seed": 1899057164,
+          "opening_walls_sha256": "f1fba35315707a264bf319190b65ba5b50264683bb1460111ee555d2a02a730d",
+          "peak": 32,
+          "peak_frame": 568,
+          "peak_image": "733613206b9bede250922433aa24a5a71e75c6e24b4867692d557ea400145135",
+          "floor_changes": [
+            268,
+            496,
+            568
+          ]
+        },
+        "cavebots": {
+          "turns": 149,
+          "scheduled": 149,
+          "missing": [],
+          "clean": true,
+          "elapsed_game_s": 30.0,
+          "median_agent_cpu_ms": 1.6341,
+          "late_replies": []
+        },
+        "asteroid_capitalist": {
+          "turns": 149,
+          "scheduled": 149,
+          "missing": [],
+          "clean": true,
+          "elapsed_game_s": 30.0,
+          "median_agent_cpu_ms": 1.2725,
+          "late_replies": []
+        }
+      },
+      "tests": 342,
+      "suite_ok": true,
+      "passed": false
+    },
+    "linux": {
+      "replay": {
+        "parent": {
+          "total_cpu_ms": 280.904917,
+          "last_turn_cpu_ms": 17.820555,
+          "last_turn_diagnostic_ms": {
+            "decode": 5.663333,
+            "read_hud": 0.774384,
+            "normalize": 10.151882,
+            "read_tiles": 0.954059,
+            "scene": 17.815036,
+            "terrain": 0.020648,
+            "chase": 0.204365
+          }
+        },
+        "candidate": {
+          "total_cpu_ms": 158.820361,
+          "last_turn_cpu_ms": 10.745395,
+          "last_turn_diagnostic_ms": {
+            "decode": 6.219455,
+            "read_hud": 1.075488,
+            "normalize": 2.528782,
+            "read_tiles": 0.913011,
+            "scene": 11.027843,
+            "terrain": 0.013926,
+            "chase": 0.224983
+          }
+        },
+        "reduction_pct": 43.46,
+        "passed": true
+      },
+      "paired": {
+        "parent": {
+          "turns": 239,
+          "scheduled": 239,
+          "missing": [],
+          "clean": true,
+          "elapsed_game_s": 48.0,
+          "median_agent_cpu_ms": 12.9517,
+          "late_replies": [],
+          "seed": 1899057164,
+          "opening_walls_sha256": "f1fba35315707a264bf319190b65ba5b50264683bb1460111ee555d2a02a730d",
+          "peak": 72,
+          "peak_frame": 948,
+          "peak_image": "d1cff1e157f38224d30a92ffb8b5746c61a10f46a077d7414208370f63756aed",
+          "floor_changes": [
+            268,
+            496,
+            568,
+            792,
+            932
+          ]
+        },
+        "candidate": {
+          "turns": 239,
+          "scheduled": 239,
+          "missing": [],
+          "clean": true,
+          "elapsed_game_s": 48.0,
+          "median_agent_cpu_ms": 8.7934,
+          "late_replies": [],
+          "seed": 1899057164,
+          "opening_walls_sha256": "f1fba35315707a264bf319190b65ba5b50264683bb1460111ee555d2a02a730d",
+          "peak": 72,
+          "peak_frame": 948,
+          "peak_image": "d1cff1e157f38224d30a92ffb8b5746c61a10f46a077d7414208370f63756aed",
+          "floor_changes": [
+            268,
+            496,
+            568,
+            792,
+            932
+          ]
+        }
+      },
+      "same_frame_picture_and_action": {
+        "calls": 239,
+        "parent_cpu_ms": 12.9517,
+        "candidate_cpu_ms": 8.7934
+      },
+      "circuit": {
+        "off_line": {
+          "turns": 149,
+          "scheduled": 149,
+          "missing": [],
+          "clean": true,
+          "elapsed_game_s": 30.0,
+          "median_agent_cpu_ms": 3.0606,
+          "late_replies": []
+        },
+        "blarglike": {
+          "turns": 149,
+          "scheduled": 149,
+          "missing": [],
+          "clean": true,
+          "elapsed_game_s": 30.0,
+          "median_agent_cpu_ms": 8.6523,
+          "late_replies": [],
+          "seed": 1899057164,
+          "opening_walls_sha256": "f1fba35315707a264bf319190b65ba5b50264683bb1460111ee555d2a02a730d",
+          "peak": 32,
+          "peak_frame": 568,
+          "peak_image": "274d5feae18550ffe06eba662a43775c53e6cea2231528ea053967c646863c3c",
+          "floor_changes": [
+            268,
+            496,
+            568
+          ]
+        },
+        "cavebots": {
+          "turns": 149,
+          "scheduled": 149,
+          "missing": [],
+          "clean": true,
+          "elapsed_game_s": 30.0,
+          "median_agent_cpu_ms": 2.328,
+          "late_replies": []
+        },
+        "asteroid_capitalist": {
+          "turns": 149,
+          "scheduled": 149,
+          "missing": [],
+          "clean": true,
+          "elapsed_game_s": 30.0,
+          "median_agent_cpu_ms": 2.8355,
+          "late_replies": []
+        }
+      },
+      "tests": 282,
+      "suite_ok": true,
+      "passed": true
+    }
+  },
+  "qualified": false,
+  "mac_frame_180": {
+    "image": "81b3d68887bf0926b9f06a5e8213677c0527c31a99b92650378309aaa6f2f27f",
+    "parent": {
+      "next_frame": 184,
+      "relay_ms": 2.977,
+      "agent_wall_ms": 0.0762,
+      "agent_cpu_ms": 0.075
+    },
+    "candidate": {
+      "next_frame": 188,
+      "relay_ms": 162.29,
+      "agent_wall_ms": 0.0896,
+      "agent_cpu_ms": 0.0699
+    }
+  }
+}

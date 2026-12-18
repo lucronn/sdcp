@@ -6,7 +6,9 @@ On Linux, SDCP gets window geometry and changed regions from the compositor and 
 
 **Follow the project.** I track experiments in GitHub issues and publish the scores, original pictures and decisions about what shipped. [Milestone tracker](https://github.com/lucronn/sdcp/milestone/1) · [Progress log](PROGRESS.md)
 
-**Latest release.** Cavebots reused a resource reading whenever the entire counter strip matched. The new notebook made all 768 replayed moves the same way and used 11.7% less decision CPU on Linux. [Pictures and timings](benchmarks/cave-counter-reuse)
+**Latest maze trial.** The agent made the same 16 moves using 43% less CPU on the VPS. Both Mac notebooks reached floor 6, but the faster reader missed a scheduled turn, so I kept the current notebook. [Timings, game pictures and release decision](benchmarks/maze-exact-reuse/selected-notebook)
+
+**Cavebots release.** Cavebots reused a resource reading whenever the entire counter strip matched. The new notebook made all 768 replayed moves the same way and used 11.7% less decision CPU on Linux. [Pictures and timings](benchmarks/cave-counter-reuse)
 
 **Racing milestone.** A full-health car can take a shorter route through a cluster of obstacles. The new contest notebook scored 3,537 to the original’s 3,490 over ten minutes. Both reached the time limit. [Watch the first obstacle](https://github.com/lucronn/sdcp/raw/refs/heads/main/media/racing-health.mp4) · [Original pictures and results](benchmarks/racing-health)
 

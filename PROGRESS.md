@@ -1,5 +1,13 @@
 # Progress log
 
+## Less CPU for the same 16 maze moves
+
+The maze agent now has a candidate reader that reuses a filtered section when every source pixel contributing to it is unchanged. On 16 saved pictures, total decision CPU fell from **281 to 159 ms on the VPS** and **119 to 71 ms on Mac**. The full agent made the same moves. Across another check of 285 observations per host, every resized board matched a fresh resize. [Original frame and timings](benchmarks/maze-exact-reuse/selected-notebook/opening-cpu.png)
+
+Both notebooks reached floor 6 and scored **72** in the fresh 48-second maze on each host. On the VPS, all 239 pictures and controls matched. Median decision CPU fell from 13.0 to 8.8 ms. On Mac the candidate received 238 and the selected notebook received 239. The candidate took 0.09 ms to choose to wait on the critical turn. The full reply took 162 ms. I kept the current notebook on both hosts. [Game journals and selection checks](benchmarks/maze-exact-reuse/selected-notebook) · [Issue #22](https://github.com/lucronn/sdcp/issues/22)
+
+The independent four-game runs each delivered **596 of 596 turns** with zero action errors. The candidate passed 342 project tests on Mac and 282 on Linux. [Mac circuit](benchmarks/maze-exact-reuse/selected-notebook/games/mac-circuit.json.gz) · [Linux circuit](benchmarks/maze-exact-reuse/selected-notebook/games/linux-circuit.json.gz)
+
 ## The maze gets its next picture in time
 
 The practice gateway was copying the game pictures through several messages before it could send a move request. I changed it to write each picture directly into the outgoing message. In a VPS maze, median CPU to prepare a request fell from **4.42 ms to 0.77 ms**. On one shared picture both agents chose to wait. Preparation took **118 ms** with the previous builder and **5.8 ms** with the new one. Both waited 52 ms for the reply. Only the new run received the next scheduled turn. [See the game picture and timings](benchmarks/decision-timing/race-request-preparation/picture-strips)
