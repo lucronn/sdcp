@@ -1,5 +1,9 @@
 # Progress log
 
+## SDCP found its way back in a browser FPS
+
+I opened Barnyard Brimstone on the VM and gave SDCP a crate to steer by. It stepped left and used the game picture to find its way back to within **one pixel** of its starting view. From the other direction it returned to the **same pixel**. I also kept the three attempts where the agent couldn’t get a stable reference and stayed put. [See both returns](benchmarks/barnyard-navigation/crate-return.png) · [Game, measurements and original crops](benchmarks/barnyard-navigation)
+
 ## When the maze agent needs the batteries
 
 The agent learned from an earlier visit to the same room. It picked up both batteries in **1.6 seconds** and reached the next floor in **7.8**. The selected agent took **4.4** and **17.6**. Linux reproduced the shortcut. [Watch the two routes at game speed](benchmarks/maze-battery-pairs/both/route-replay.gif)

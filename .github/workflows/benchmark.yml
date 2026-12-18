@@ -201,6 +201,11 @@ jobs:
           diff -u "$study/both/linux.json" "$RUNNER_TEMP/maze-both-linux.json"
           "$py" "$study/forecast_check.py" > "$RUNNER_TEMP/maze-prior-forecasts.json"
           diff -u "$study/prior-forecasts.json" "$RUNNER_TEMP/maze-prior-forecasts.json"
+      - name: Check both measured returns in the browser FPS
+        run: |
+          study=benchmarks/barnyard-navigation
+          "$RUNNER_TEMP/ship-motion/bin/python" "$study/verify.py" > "$RUNNER_TEMP/barnyard-navigation.json"
+          diff -u "$study/results.json" "$RUNNER_TEMP/barnyard-navigation.json"
   replay:
     runs-on: ubuntu-latest
     steps:
