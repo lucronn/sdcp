@@ -1,5 +1,20 @@
 # Progress log
 
+## What faster replies did in eight races
+
+On **9 new pictures** taken from live driving, GPT returned a valid move within 1.5 seconds on **2/9** screenshot turns and **7/9** turns with SDCP road measurements. Median response time was 2.12 and 1.19 seconds, respectively. All nine pictures came from the first course.
+
+| One-minute race | Screenshot peak | SDCP peak |
+| --- | ---: | ---: |
+| Seed A, pair 1 | 83 | 84 |
+| Seed A, pair 2 | 46 | 23 |
+| Seed B, pair 1 | 64 | 46 |
+| Seed B, pair 2 | 81 | 84 |
+
+Across four pairs the screenshot scores totaled **274** and the SDCP scores totaled **237**. Each won two pairs. SDCP scored fewer points on both courses.
+
+The game accepted replies after a median of 1.8 seconds with screenshots and 0.9 seconds with SDCP. One SDCP reply took 95.9 seconds. The race gave it 60. [Watch the 20-second comparison](https://github.com/lucronn/sdcp/raw/refs/heads/main/media/held-out-racing.mp4) · [Original pictures, timings and replays](benchmarks/held-out-racing) · [Next experiment](https://github.com/lucronn/sdcp/issues/10)
+
 ## Reading 57 got the robot moving again
 
 The previous reader could stare at 57 stone for over a minute. The game had even written it down. The old version of this driver last acted at **502.2 seconds**. The revised version clicked a tile at **517.8**. Stone rose from **57 to 58**, and the tile stayed changed on the next picture, at 520.0 seconds.

@@ -41,9 +41,7 @@ jobs:
         run: |
           "$RUNNER_TEMP/sdcp-replay/bin/python" benchmarks/cavebots/touching-digits/verify.py
           "$RUNNER_TEMP/sdcp-replay/bin/python" benchmarks/cavebots/touching-digits/verify_fields.py
-      - name: Rebuild paired road observations and count on-time replies
-        run: '"$RUNNER_TEMP/sdcp-replay/bin/python" benchmarks/held-out-racing/matched.py'
-      - name: Replay the first different racing programs on identical inputs
-        run: '"$RUNNER_TEMP/sdcp-replay/bin/python" benchmarks/held-out-racing/verify.py --same-picture'
-      - name: Verify the pictured steering command received after the race ended
-        run: '"$RUNNER_TEMP/sdcp-replay/bin/python" benchmarks/held-out-racing/verify.py --first-late-steer'
+      - name: Replay eight held-out races and verify the pictured scores and actual controls
+        run: |
+          "$RUNNER_TEMP/sdcp-replay/bin/python" benchmarks/held-out-racing/verify.py
+          "$RUNNER_TEMP/sdcp-replay/bin/python" benchmarks/held-out-racing/fresh.py

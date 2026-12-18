@@ -191,9 +191,32 @@ def audit_all():
     increases=sums['measurements']>sums['screenshot']
     preserves=all(v['sums']['measurements']>=v['sums']['screenshot'] for v in courses.values())
     assert len(services)==1
-    return dict(courses=courses,reference_overlap=reference_comparison(refs['a'],refs['b']),sums=sums,
+    overlap=reference_comparison(refs['a'],refs['b'])
+    assert load(HERE/'choice-results.json')==dict(reference=overlap,replays={c:r['matched_replay'] for c,r in courses.items()})
+    return dict(courses=courses,reference_overlap=overlap,sums=sums,
                 live_timing={lane:timing(v) for lane,v in times.items()},more_deadline_hits=more_hits,
                 greater_pooled_score=increases,neither_course_fell=preserves,passes_rule=more_hits and increases and preserves)
+
+
+def media(study):
+    sources=load(HERE/'score-cards.json')
+    assert [(r['course'],r['trial']) for r in sources]==[(c,f'{i}-{l}') for c in COURSES for i in (1,2) for l in LANES]
+    with Image.open(HERE/'score-cards.png') as collage:
+        for row in sources:
+            sc=study['courses'][row['course']]['trials'][row['trial']]['score']
+            assert (row['frame'],row['hash'],row['kind'])==(sc['frame'],sc['hash'],sc['source'])
+            file=HERE/'races'/row['course']/row['trial']/'pictures'/(sc['hash']+'.jpg')
+            with Image.open(file) as original:
+                part=original.crop(row['box']);x,y=row['xy']
+                assert part.tobytes()==collage.crop((x,y,x+part.width,y+part.height)).tobytes()
+    clip=load(HERE/'clip.json')
+    assert (clip['course'],clip['pair'],clip['first_frame'],clip['last_frame'])==('a',1,1,300)
+    assert clip['stream']['nb_read_frames']=='400' and float(clip['stream']['duration'])==20
+    for i,l in enumerate(LANES):
+        film=Film(HERE/'races/a'/('1-'+l))
+        assert [film.digest(n) for n in (1,300)]==[clip['source_openings'][i],clip['source_endings'][i]]
+    for base,digest in clip['files'].items():
+        assert sha256((HERE.parents[1]/'media'/base).read_bytes()).hexdigest()==digest
 
 
 if __name__=='__main__':
@@ -215,4 +238,5 @@ if __name__=='__main__':
     stale_figure()
     computed=audit_all()
     assert computed==load(HERE/'results.json')
+    media(computed)
     print(json.dumps({k:v for k,v in computed.items() if k!='courses'},indent=2))

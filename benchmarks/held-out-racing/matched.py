@@ -64,7 +64,7 @@ def validate_decision(row,jpeg,lane,turns,services,keys,program,live):
     assert 0<row['elapsed_ms']<=row['dispatch_ms']<=ready and 0<=row['projection_ms']<=row['dispatch_ms']
     parsed=parse(row['raw_action'])
     if 'format_error' in row:
-        assert row['action']==['skip',{}]
+        assert parsed is None and row['action']==['skip',{}]
         return ready,False
     assert parsed==row['action']
     return ready,True
@@ -79,6 +79,8 @@ def check_warmup(row,turns,services):
 
 
 def audit(turns=None,services=None,kind="matched"):
+    driver=load(HERE/'driver.json')
+    assert sha256(driver['driver_instructions'].encode()).hexdigest()==driver['instructions_sha256']==load(HERE/'protocol.json')['instructions_sha256']
     turns=set() if turns is None else turns
     services=set() if services is None else services
     totals={lane:[] for lane in LANES}

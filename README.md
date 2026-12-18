@@ -6,9 +6,9 @@ On Linux, SDCP gets window geometry and changed regions from the compositor and 
 
 **Follow the project.** I track experiments in GitHub issues and publish the scores, original pictures and decisions about what shipped. [Milestone tracker](https://github.com/lucronn/sdcp/milestone/1) · [Progress log](PROGRESS.md)
 
-**A 22-second demo.** Two agents click the same unreachable rock. One reads the game's warning and starts its next dig in **1.2 seconds**. The other takes **7.2 seconds**. [Watch the side-by-side](https://github.com/lucronn/sdcp/raw/refs/heads/main/media/cavebots-next-dig.mp4) · [What counted as a dig](PROGRESS.md#when-the-rock-was-out-of-reach)
+**Latest experiment.** In eight one-minute races, the game accepted the same GPT’s replies after a median of 0.9 seconds with SDCP and 1.8 seconds with screenshots. SDCP won 2 of four pairs. The four SDCP scores totaled 237, and the four screenshot scores totaled 274. [Watch the 20-second race](https://github.com/lucronn/sdcp/raw/refs/heads/main/media/held-out-racing.mp4) · [All eight scores](PROGRESS.md#what-faster-replies-did-in-eight-races)
 
-**Latest experiment.** The mining agent used to stop when the 5 and 7 in its stone counter touched. Fixing the reader took it from **41 to 46 verified digs** and **9 to 10 buildings** in ten minutes. [Original game pictures](PROGRESS.md#reading-57-got-the-robot-moving-again) · [Next racing test](https://github.com/lucronn/sdcp/issues/9)
+**A 22-second demo.** Two agents click the same unreachable rock. One reads the game's warning and starts its next dig in **1.2 seconds**. The other takes **7.2 seconds**. [Watch the side-by-side](https://github.com/lucronn/sdcp/raw/refs/heads/main/media/cavebots-next-dig.mp4) · [What counted as a dig](PROGRESS.md#when-the-rock-was-out-of-reach)
 
 ## Same driver, same twelve pictures
 

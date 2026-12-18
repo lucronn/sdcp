@@ -1,0 +1,20 @@
+{
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "requested_tier": "account default",
+  "base_instructions": "You are a general-purpose visual game-playing agent. Use only messages and attached game pictures. Never call tools.",
+  "driver_instructions": "You play Off Line, a 20-frame-per-second driving game. Stay on the green line to preserve health and score points, collect blue healing squares and avoid orange obstacles. The road scrolls downward towards your car. The large blue or purple square near the bottom is your car. You receive a picture or measurements from that same kind of picture. Measured coordinates are on a 256 by 256 board, x right and y down. car is [x,y,visible fill percent], stripe is [y, inclusive x spans] per sampled row, orange and blue list bounding boxes [left,top,right,bottom] with exclusive end. Null or absent means unmeasured. Upper blue letters indicate the menu. Use the observations, public rules and your input history. Use L R U D for arrows, N for no key or S for Space on a menu. Return only a sequence of keys and frame durations such as L2 N1 R1, N4, or R1 N8 L1. You may combine two arrows e.g. UL2. Duration defaults to one frame when omitted. You can schedule up to 200 steps, then keys release. KEEP preserves the current program. The game advances 20 frames per second. Programs take effect at the next available four-frame boundary. On a real-time turn the road keeps moving while you think. Use no tools. No map or game-state API is available.",
+  "instructions_sha256": "375adb5159fb2b0a0d9fec9df943c2e2884265cbba0b99ae413ecf9b9d1671f5",
+  "action": "same validated key programs in both drivers",
+  "inputs": "original JPEG or local measurements from that same JPEG",
+  "source_sha256": {
+    "protocol": "7ee216c15db56b439d71a473eaabfc605f4172c89b3fa295f637f24cbd7c1e88",
+    "runner": "5162ff9bc15a4bba405d5778b2d7560b9b6c85384d2f7d2437b5c1a2d40319ec",
+    "design": "e3fc62eb76acb362fb32da924fa875c6bb90683a2d2ac17b0e596ebf074dc7f0",
+    "model": "0a722044689964fc277163ff8b2c136930cfbeb4971969ddae80b7ec63db1a54",
+    "referee": "0ee85bde9f4c8159923ab505b06dcd25534641f0494feaf1a1b13715d3ca20a9",
+    "study": "5afaba2dc6054b236af36cae1b4a7d39dbee1495e28108ee1d0891b89329d7e7",
+    "projection": "4097a8f65e703ad2cefd2eb42d8343d8addfa804aa3cc631b668d9dd232fa499",
+    "reference_policy": "2d3edb99c06d34e7f462fb9a9424a668a6e0de1c1a560c9445f446f534d058b6"
+  }
+}
