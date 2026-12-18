@@ -47,7 +47,7 @@ Both Cavebots agents clicked the same rock. The game printed a warning. Once the
 
 The comparison counts a dig when the game accepts the click, the block changes and two pictures in a row show the higher stone balance. The ledger covers all 219 dig clicks in the two Mac runs. [22-second replay](https://github.com/lucronn/sdcp/raw/refs/heads/main/media/cavebots-next-dig.mp4) · [Every dig click](benchmarks/cavebots/dig-attempts.csv) · [Previous agent's next dig](benchmarks/cavebots/mac-control-next-dig.png) · [Updated agent's next dig](benchmarks/cavebots/mac-printed-next-dig.png)
 
-I’m checking how many of the 66 ambiguous clicks can be settled by looking back at their original pictures. [Open investigation](https://github.com/lucronn/sdcp/issues/6)
+I traced **9 of the 66 ambiguous clicks** to the game printing “Unreachable block” in two consecutive frames before another input. One other warning was already counted as an unchanged block. On a separate Linux run, two ambiguous clicks had the same evidence. The 36 confirmed digs still stand, and 57 Mac clicks remain unresolved. [Original warning crops and receipts](benchmarks/cavebots/warnings) · [Open investigation](https://github.com/lucronn/sdcp/issues/6)
 
 ## One notebook, four full games
 
