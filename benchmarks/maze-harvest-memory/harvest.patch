@@ -1,0 +1,175 @@
+--- a/agent.py
++++ b/agent.py
+@@ -1851,10 +1851,109 @@
+                 or self.nutrients_gained == other.nutrients_gained and self.charge_change >= other.charge_change + 4)
+ 
+ 
++class HarvestStep(NamedTuple):
++    floor: int
++    board: str
++    charge: int
++    food: int
++    frame: int
++    cadence: int
++    key: str | None = None
++
++
++class HarvestHistory:
++    """Reuse a short pictured crossing only while its receipts, tiles and balances agree."""
++    def __init__(self):
++        self.recent = deque(maxlen=32)
++        self.crossings = deque(maxlen=32)
++        self.replay = deque()
++        self.current = None
++
++    def observe(self, cells, hud, frame, cadence, receipt, clean, visible):
++        last = self.current
++        self.current = None
++        issued = last is not None and last.key is not None
++        applied, received = receipt.get('run_frame'), receipt.get('received_frame')
++        if (clean and issued and receipt.get('tool') == ('skip' if last.key == 'skip' else 'press_key')
++                and type(applied) is int and type(received) is int and last.frame < applied <= received <= frame):
++            self.recent.append(last)
++        else:
++            self.recent.clear()
++            self.replay.clear()
++        floor, charge, food = (hud.get(k) for k in ('floor', 'battery', 'nutrients')) if hud else (None, None, None)
++        if (not visible or len(cells) != 600 or not all(type(x) is int for x in (floor, charge, food, frame, cadence))
++                or min(floor, food, cadence) < 1 or not 0 < charge <= 50 or hud.get('score') != floor * food):
++            self.recent.clear()
++            self.replay.clear()
++            return
++        board = ''.join(cells)
++        if any(cell not in '#.@bf>' for cell in board):
++            self.recent.clear()
++            self.replay.clear()
++            return
++        now = HarvestStep(floor, board, charge, food, frame, cadence)
++        if self.recent:
++            old = self.recent[-1]
++            delta = charge - old.charge, food - old.food
++            if floor not in (old.floor, old.floor + 1) or delta not in ((0, 0), (-1, 0), (5, 0), (10, 1)):
++                self.recent.clear()
++                self.replay.clear()
++            elif floor == old.floor + 1:
++                if any(food > step.food and charge > step.charge for step in self.recent):
++                    self.crossings.append((*self.recent, now))
++                self.recent.clear()
++        self.current = now
++        if self.replay:
++            want = self.replay[0]
++            if want.key is None or want[:4] != now[:4] or want.cadence != cadence:
++                self.replay.clear()
++
++    def issued(self, frame, action):
++        if self.current is None or self.current.frame != frame:
++            self.replay.clear()
++            return
++        key = None
++        if action is not None:
++            if action.tool == 'skip' and not action.params:
++                key = 'skip'
++            elif action.tool == 'press_key' and action.params.get('key') in DUNGEON_KEYS:
++                key = action.params['key']
++        self.current = self.current._replace(key=key)
++        if self.replay:
++            if self.replay[0].key == key:
++                self.replay.popleft()
++            else:
++                self.replay.clear()
++
++    def begin(self, cells, budget):
++        now = self.current
++        if now is None or not self.recent or now.board != ''.join(cells):
++            return None
++        previous = self.recent[-1]
++        for tape in reversed(self.crossings):
++            goal = tape[-1]
++            if goal.floor != now.floor + 1 or goal.cadence != now.cadence:
++                continue
++            for i in range(1, len(tape) - 1):
++                old, step = tape[i-1], tape[i]
++                if (step.key not in DUNGEON_KEYS or step.board != now.board or old.board != previous.board
++                        or old.key != previous.key or goal.food <= step.food):
++                    continue
++                charge_delta, food_delta = now.charge - step.charge, now.food - step.food
++                suffix = tape[i:]
++                if (goal.charge + charge_delta <= budget or
++                        any(not (0 < p.charge < 49 and 0 < p.charge + charge_delta < 49) for p in suffix)):
++                    continue
++                self.replay.extend(p._replace(charge=p.charge + charge_delta, food=p.food + food_delta) for p in suffix)
++                return step.key
++        return None
++
++
+ class MazeReserves:
+     """Carry the cost of an observed failed room back across verified crossings."""
+     def __init__(self):
+         self.targets = {}
++        self.harvest = HarvestHistory()
+         self.successors = {}
+         self.crossings = deque(maxlen=24)
+         self.target = None
+@@ -1925,6 +2024,8 @@
+             target = required
+ 
+     def route(self, cells, player, stairs, charge, proposed, headings):
++        if self.harvest.replay and self.harvest.replay[0].key in DUNGEON_KEYS:
++            return self.harvest.replay[0].key
+         target = self.target
+         if target is None or not 0 < charge <= 50 or proposed not in DUNGEON_KEYS:
+             return None
+@@ -1937,7 +2038,8 @@
+         if adjacent:
+             return adjacent
+         budget, first, recharge = dungeon_charge_plan(walls, batteries, player, stairs, charge)
+-        if budget < target:
++        shortfall = budget < target
++        if shortfall:
+             harvest = rescue_flower(cells, player, stairs, charge, headings, minimum_chance=.35)
+             if first is None:
+                 return harvest or recharge or proposed
+@@ -1955,7 +2057,13 @@
+             future = _waypoint_charge(walls, left, dest, stairs, after)[0]
+         else:
+             future = -1
+-        return proposed if future >= target else first
++        if future >= target:
++            return proposed
++        if shortfall:
++            remembered = self.harvest.begin(cells, budget)
++            if remembered is not None:
++                return remembered
++        return first
+ 
+ 
+ class MazeRoomMemory:
+@@ -1997,6 +2105,7 @@
+                  and prior.get('ok') is True and prior.get('frame') == frame
+                  and not any(prior.get(k) for k in ('dropped', 'error', 'notice', 'replaced')))
+         self.frame, self.cadence = frame, cadence
++        self.reserves.harvest.observe(cells, hud, frame, cadence, prior, clean, board_visible)
+         if not clean:
+             self.reserves.reset_chain()
+             self.visit = self.override = self.food = self.floor = None
+@@ -2236,6 +2345,11 @@
+             self.run_peak = max(self.run_peak, hud['score'])
+ 
+     def step(self, obs, *, require_match=False):
++        reply = self._step(obs, require_match=require_match)
++        self.room_memory.reserves.harvest.issued(getattr(obs, 'frame', None), reply)
++        return reply
++
++    def _step(self, obs, *, require_match=False):
+         from gga.protocol import Action
+         info = getattr(obs, 'info', None) or {}
+         if (not require_match and self.last_image is None and self.last_menu_key < 0
+@@ -2364,7 +2478,7 @@
+             else:
+                 key = dungeon_direction(cells, player, stairs)
+         budget_move = self.room_memory.reserves.route(cells, player, stairs, charge, key, self.chase.heading)
+-        redirected = budget_move is not None and budget_move != key
++        redirected = bool(self.room_memory.reserves.harvest.replay) or (budget_move is not None and budget_move != key)
+         key = budget_move or key
+         if key and food is not None and floor is not None:
+             offset = {'ArrowUp': -DUNGEON_WIDTH, 'ArrowDown': DUNGEON_WIDTH,

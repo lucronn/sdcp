@@ -1,5 +1,11 @@
 # Progress log
 
+## The maze agent remembered a flower
+
+On its second visit to the same room, the agent repeated six moves that had worked earlier. It predicted it would reach the stairs with 17 charge. It arrived with 17 on both Mac and Linux. Taking the direct route had left it with 10. [Watch both visits side by side](benchmarks/maze-harvest-memory/harvest.gif)
+
+That April attempt scored **285**, up from **126** for the current agent on the same attempt. Across the full ten minutes the current agent still won, **352 to 285**. The trial reached **1,600** on September to the current agent’s **1,504**, with three missed decisions and zero uses of the new memory. I kept the current agent. [Both games, original pictures and the 56-decision route it forgot](benchmarks/maze-harvest-memory)
+
 ## The short flower detour paid for itself
 
 I tried saving enough charge for the next maze floor. The trial scored **224** on April to the selected notebook’s **352**. Both scored **1,504** on September. Both comparisons repeated, so I kept the selected notebook. [Scores, missed decisions and eight ten-minute games](benchmarks/maze-next-floor)

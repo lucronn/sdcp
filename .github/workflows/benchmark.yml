@@ -159,6 +159,14 @@ jobs:
           diff -u "$study/prior-visit.json" "$RUNNER_TEMP/maze-prior-visit.json"
           "$py" "$study/compare.py" > "$RUNNER_TEMP/maze-paired-scores.json"
           diff -u "$study/results.json" "$RUNNER_TEMP/maze-paired-scores.json"
+      - name: Verify the remembered maze route and both complete practice scores
+        run: |
+          study=benchmarks/maze-harvest-memory
+          py="$RUNNER_TEMP/ship-motion/bin/python"
+          "$py" "$study/results.py" > "$RUNNER_TEMP/maze-harvest-scores.json"
+          diff -u "$study/results.json" "$RUNNER_TEMP/maze-harvest-scores.json"
+          "$py" "$study/prefix.py" > "$RUNNER_TEMP/maze-harvest-linux.json"
+          diff -u "$study/linux.json" "$RUNNER_TEMP/maze-harvest-linux.json"
   replay:
     runs-on: ubuntu-latest
     steps:
