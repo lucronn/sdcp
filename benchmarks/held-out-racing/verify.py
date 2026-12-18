@@ -9,7 +9,7 @@ from statistics import median
 
 from PIL import Image
 from matched import COURSES, HERE, LANES, audit as paired_timing, load
-from replay import Film, live_trace, reference_comparison, split_points, summarize_races
+from replay import Film, live_trace, reference_comparison, split_points, summarize_races, steering_received_on_a_result_card
 from road_pixels import measure, track_image
 from race_score import read_race_score
 
@@ -52,6 +52,8 @@ def score(film):
             else:
                 assert item['kind']=='hud' and points[n-1][1:]==('racing',item['optical_hud'])
                 crop=im.crop((75,72,230,121)).resize((620,196),Image.Resampling.LANCZOS)
+                numeric=[w['text'].strip() for w in item['words'] if w['text'].strip().isdigit()]
+                assert str(item['optical_hud']) in numeric,(film.folder,n,text,item['optical_hud'])
                 hits.append((item['optical_hud'],'hud',n,item['hash']))
         assert sha256(crop.tobytes()).hexdigest()==item['crop_sha256']
     for digit,ocr in zip(hud['completed_scores'],ends,strict=True):
@@ -90,6 +92,12 @@ def choices(course,ref,first):
             else:
                 assert d['action']==['skip',{}]
         assert len([d for d in film.decisions if d['frame']==f])==1
+        steps=choice['action'][1].get('steps',[])
+        if choice['action'][0]=='sequence':
+            held=[sorted(st['keys']) for st in steps for _ in range(st['duration_frames'])]
+            for n in range(f+5,len(film.frames)+1):
+                i=n-(f+5)
+                assert sorted(film.frames[n-1][4])==(held[i] if i<len(held) else [])
         runs[lane]=film
     delta=split_points(runs['screenshot'],runs['measurements'])
     observed={}
@@ -113,6 +121,26 @@ def timing(rows):
                 valid_applied_by_game_deadline=sum(r['valid'] and r['game_ms']<=1500 for r in applied),
                 median_return_ms=mid('ready',rows),median_applied_game_ms=mid('game_ms',applied),
                 median_receipt_wall_ms=mid('ack_wall_ms',applied))
+
+
+def stale_figure():
+    folder=HERE/'stale'
+    info=load(folder/'source.json')
+    film=Film(HERE/'races'/info['course']/info['trial'])
+    first=next(r for r in steering_received_on_a_result_card(film) if r['first_arrow_on_menu'])
+    assert info['event']==first
+    for file,field in [('seen','seen'),('accepted','applied'),('held','first_arrow_on_menu'),('resumed','racing_again')]:
+        n=first[field]
+        if n is not None:
+            assert info['pictures'][file]=={'frame':n,'hash':film.digest(n)}
+            assert (folder/(file+'.jpg')).read_bytes()==film.jpeg(n)
+    with Image.open(folder/'comparison.png') as panel:
+        for i,key in enumerate(('seen','accepted')):
+            with Image.open(folder/(key+'.jpg')) as original:
+                patch=original.crop((60,60,580,580)).resize((370,370),Image.Resampling.LANCZOS)
+                x=22+443*i
+                assert panel.crop((x,108,x+370,478)).tobytes()==patch.tobytes()
+    return first
 
 
 def audit_all():
@@ -147,8 +175,11 @@ def audit_all():
                 # Both shared starts and the first model observation precede any model-chosen move.
                 assert [f[3] for f in film.frames[:12]]==[f[3] for f in ref.frames[:12]]
                 trials[name]=dict(score=score(film),timing=timing(ts),frames=len(film.frames),
+                                  steering_on_result_card=steering_received_on_a_result_card(film),
                                   missing_rendered_frames=1200-len(film.frames),
-                                  missed_input_windows=r['gateway']['skipped'],refused=r['gateway']['refused'],
+                                  decision_points=299,observations_delivered=len(film.decisions),
+                                  unsampled_points=299-len(film.decisions),skip_replies=r['gateway']['skipped'],
+                                  refused=r['gateway']['refused'],
                                   replaced=r['gateway']['replaced'],dropped=r['gateway']['dropped'])
                 pair[lane]=film
             comparisons[str(i)]=split_points(pair[LANES[0]],pair[LANES[1]])
@@ -168,7 +199,11 @@ def audit_all():
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--same-picture',action='store_true',help='Verify the matching reference pictures and the first replayed moves.')
+    parser.add_argument('--first-late-steer',action='store_true',help='Verify the original pictures of a move arriving on the result screen.')
     args=parser.parse_args()
+    if args.first_late_steer:
+        print(stale_figure())
+        raise SystemExit(0)
     if args.same_picture:
         paired=paired_timing()
         refs={c:Film(HERE/'races'/c/'reference') for c in COURSES}
@@ -177,6 +212,7 @@ if __name__=='__main__':
         assert summary==load(HERE/'choice-results.json')
         print(json.dumps(summary,indent=2))
         raise SystemExit(0)
+    stale_figure()
     computed=audit_all()
     assert computed==load(HERE/'results.json')
     print(json.dumps({k:v for k,v in computed.items() if k!='courses'},indent=2))

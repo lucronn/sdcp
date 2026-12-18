@@ -143,3 +143,36 @@ def split_points(left,right):
         excerpt=dict(frame=n,screenshot=picture(left),measurements=picture(right))
     return dict(first_different_held_keys=keys,first_different_picture=image,first_different_on_common_picture=common,
                 later_picture=excerpt)
+
+
+def steering_received_on_a_result_card(film):
+    """Find steering from a racing picture that reached two pictured result-card frames."""
+    events=[]
+    for i,row in enumerate(film.decisions):
+        ack=row['receipt']
+        if row.get('shared_start') or row.get('format_error') or row['action'][0]!='sequence' or not ack.get('ok'):
+            continue
+        keys={key for step in row['action'][1]['steps'] for key in step['keys']}
+        if 'Space' in keys or not any(k.startswith('Arrow') for k in keys):
+            continue
+        end=ack['frame']
+        if end>=len(film.frames):
+            continue
+        start_screen,_=read_race_score(track_image(film.jpeg(row['frame'])))
+        end_screen,points=read_race_score(track_image(film.jpeg(end)))
+        next_screen,next_points=read_race_score(track_image(film.jpeg(end+1)))
+        if start_screen!='racing' or end_screen!='menu' or next_screen!='menu' or points is None or next_points!=points:
+            continue
+        stopped=len(film.frames)
+        for other in film.decisions[i+1:]:
+            if other['receipt'].get('ok') and other['action'][0]!='skip':
+                stopped=other['receipt']['frame']
+                break
+        first_held=next((f for f in range(end+1,stopped+1)
+                         if any(k.startswith('Arrow') for k in film.frames[f-1][4])
+                         and read_race_score(track_image(film.jpeg(f)))[0]=='menu'),None)
+        resumed=next((f for f in range(end+2,len(film.frames)+1)
+                      if read_race_score(track_image(film.jpeg(f)))[0]=='racing'),None)
+        events.append(dict(seen=row['frame'],applied=end,score=points,first_arrow_on_menu=first_held,
+                           racing_again=resumed,decision_picture=row['photo'],application_picture=film.digest(end)))
+    return events

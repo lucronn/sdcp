@@ -45,3 +45,5 @@ jobs:
         run: '"$RUNNER_TEMP/sdcp-replay/bin/python" benchmarks/held-out-racing/matched.py'
       - name: Replay the first different racing programs on identical inputs
         run: '"$RUNNER_TEMP/sdcp-replay/bin/python" benchmarks/held-out-racing/verify.py --same-picture'
+      - name: Verify the pictured steering command received after the race ended
+        run: '"$RUNNER_TEMP/sdcp-replay/bin/python" benchmarks/held-out-racing/verify.py --first-late-steer'
