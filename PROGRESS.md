@@ -1,5 +1,13 @@
 # Progress log
 
+## What happened to 66 unaccounted-for mining clicks
+
+I went back through all 115 clicks from the mining demo. Of the 66 that had no result, the game rejected nine and the robot dug four. In those four, my reader mistook an 8 for a 0. A second reader checked every stone balance against the original pictures.
+
+That brings the verified dig count from **36 to 40**. Of the 53 clicks still unresolved, 42 first showed a changed tile and more stone just as the agent issued its next input. I’m testing what happens if it waits one more picture. [Check all 115 decisions](benchmarks/cavebots/reconciliation/historical-mac/clicks.csv) · [See the four recovered digs](benchmarks/cavebots/reconciliation/originals) · [Linux cross-check](benchmarks/cavebots/reconciliation/digit-check)
+
+![Game pictures show the stone balance at 17, then 18 twice after a dig.](benchmarks/cavebots/reconciliation/one-dig.png)
+
 ## Testing the learned budgets on fresh mazes
 
 I picked two fresh maze dates before playing them. On March 11, both notebooks scored **3,848 on floor 52**. Every picture and move matched. Their retries ended six floors before the first room where the learned battery budget could help. That triggered the second date.
@@ -54,7 +62,7 @@ Both Cavebots agents clicked the same rock. The game printed a warning. Once the
 
 The comparison counts a dig when the game accepts the click, the block changes and two pictures in a row show the higher stone balance. The ledger covers all 219 dig clicks in the two Mac runs. [22-second replay](https://github.com/lucronn/sdcp/raw/refs/heads/main/media/cavebots-next-dig.mp4) · [Every dig click](benchmarks/cavebots/dig-attempts.csv) · [Previous agent's next dig](benchmarks/cavebots/mac-control-next-dig.png) · [Updated agent's next dig](benchmarks/cavebots/mac-printed-next-dig.png)
 
-I traced **9 of the 66 ambiguous clicks** to the game printing “Unreachable block” in two consecutive frames before another input. One other warning was already counted as an unchanged block. On a separate Linux run, two ambiguous clicks had the same evidence. The 36 confirmed digs still stand, and 57 Mac clicks remain unresolved. [Original warning crops and receipts](benchmarks/cavebots/warnings) · [Open investigation](https://github.com/lucronn/sdcp/issues/6)
+The first pass traced nine ambiguous clicks to the game printing “Unreachable block” twice before another input. A separate Linux run had two more. Reading the full-size stone counter later recovered four excavations. [Warning crops and receipts](benchmarks/cavebots/warnings) · [Full investigation](#what-happened-to-66-unaccounted-for-mining-clicks)
 
 ## One notebook, four full games
 
