@@ -135,6 +135,15 @@ jobs:
           diff -u benchmarks/maze-stair-arrivals/clocks.json "$RUNNER_TEMP/maze-stairs-clocks.json"
       - name: Reproduce eight maze tile changes from full and half resolution JPEGs
         run: '"$RUNNER_TEMP/sdcp-replay/bin/python" benchmarks/maze-board-scale/verify.py'
+      - name: Verify the start prompt, timed maze openings and release decision
+        run: |
+          "$RUNNER_TEMP/sdcp-replay/bin/python" benchmarks/maze-title-screen/check_pictures.py
+          python3 benchmarks/maze-title-screen/check.py > "$RUNNER_TEMP/maze-title-timing.json"
+          diff -u benchmarks/maze-title-screen/results.json "$RUNNER_TEMP/maze-title-timing.json"
+          "$RUNNER_TEMP/sdcp-replay/bin/python" benchmarks/maze-title-screen/qualification.py > "$RUNNER_TEMP/maze-title-selection.json"
+          diff -u benchmarks/maze-title-screen/selection.json "$RUNNER_TEMP/maze-title-selection.json"
+          python3 benchmarks/maze-title-screen/check_install.py > "$RUNNER_TEMP/maze-title-installed.json"
+          diff -u benchmarks/maze-title-screen/installed.json "$RUNNER_TEMP/maze-title-installed.json"
       - name: Compare the full resolution maze kernel with fresh Pillow resizes and recompute CPU reductions
         run: '"$RUNNER_TEMP/sdcp-replay/bin/python" benchmarks/maze-exact-reuse/verify.py'
       - name: Read touching digits from archived game pictures

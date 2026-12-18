@@ -15,7 +15,7 @@ Each notebook played March 11 and February 14 for 30 game seconds on each host. 
 | Linux VM, March | 33.6 ms | 9.9 ms | 61.8 ms | 32.7 ms |
 | Linux VM, February | 32.0 ms | 9.7 ms | 62.0 ms | 33.3 ms |
 
-Two earlier Linux games missed a turn after the opening picture. All eight games here received the next picture. The older stalls also involved time outside the participant. [Earlier timing investigation](https://github.com/lucronn/sdcp/issues/22#issuecomment-7841764029)
+The Mac March game recorded Space on game frame 5 with the trial and frame 6 with the previous agent. The other three pairs recorded it on the same frame. All eight games delivered the next scheduled picture. Two earlier Linux games had missed it after a longer exchange that included time outside the participant. [Input receipts](results.json) · [Earlier timing investigation](https://github.com/lucronn/sdcp/issues/22#issuecomment-7841764029)
 
 ## Where the saving goes
 
@@ -29,7 +29,9 @@ I replayed the March pictures through the first arrow move on frame 64. Each pai
 
 Three archived opening dates matched the printed title. On 1,396 distinct playable-board JPEGs, the title reader rejected every one. Removing the credit alone or the start instruction alone also rejected the shortcut. The unchanged reader handled unsupported images, a later frame and an uncertain brief. [Optical checks](optics.json) · [Independent reader and original pictures](check_pictures.py)
 
-The Mac passed 335 project tests and delivered all 296 turns across the four public practice games. The Linux VM passed its 275 tests using the helpers built by the actual notebook. The trial is staged while its Linux four-game check runs. [Suite receipts](suites.json) · [Release thresholds set before the runs](https://github.com/lucronn/sdcp/issues/26)
+I selected the new notebook on the Mac and the Linux VM. Each delivered all 296 scheduled turns across the four public practice games. The Mac passed 335 project tests and Linux passed 275 with the helpers built by the notebook. [Four-game selection decision](selection.json) · [Suite receipts](suites.json) · [Release thresholds set before the runs](https://github.com/lucronn/sdcp/issues/26)
+
+Each host then played six seconds from its selected notebook link. All 29 pictures and moves matched that host’s earlier March trial, including the first arrow on frame 64. Rebuilding the editable Mac participant also reproduced the selected notebook byte for byte. [Installed games](installed.json) · [Registry receipts](registries.json)
 
 ## Reproduce the comparison
 

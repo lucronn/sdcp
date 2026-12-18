@@ -64,7 +64,13 @@ def compare_game(base, trial, ids, day):
         missing = sorted(set(range(4, 600, 4)) - set(frames))
         first = rows[0]
         assert (first["tool"], first["params"]) == ("press_key", {"key": "Space"})
+        receipt = rows[1]["previous"]
+        assert receipt["tool"] == "press_key" and receipt["ok"] and not receipt["error"]
+        assert receipt["frame"] == rows[1]["frame"]
+        assert 4 <= receipt["run_frame"] <= receipt["received_frame"] <= receipt["frame"]
         summaries[name] = {
+            "start_key_run_frame": receipt["run_frame"],
+            "start_key_received_frame": receipt["received_frame"],
             "first_cpu_ms": round(first["agent_cpu_ns"] / 1e6, 3),
             "first_relay_ms": first["relay_ms"],
             "first_scored_hud": floor["frame"],
