@@ -1,0 +1,85 @@
+--- a/agent.py
++++ b/agent.py
+@@ -1855,12 +1855,15 @@
+     """Carry the cost of an observed failed room back across verified crossings."""
+     def __init__(self):
+         self.targets = {}
++        self.successors = {}
+         self.crossings = deque(maxlen=24)
+         self.target = None
++        self.next_minimum = None
+ 
+     def reset_chain(self):
+         self.crossings.clear()
+         self.target = None
++        self.next_minimum = None
+ 
+     @staticmethod
+     def opening_key(opening):
+@@ -1868,10 +1871,26 @@
+         return floor, board.replace('f', '.')
+ 
+     def enter(self, opening):
+-        self.target = self.targets.get(self.opening_key(opening))
+-
+-    def complete_room(self, opening, gain):
+-        self.crossings.append((self.opening_key(opening), gain))
++        key = self.opening_key(opening)
++        self.target = self.targets.get(key)
++        self.next_minimum = self.successors.get(key, (None, None))[1]
++
++    def complete_room(self, opening, gain, successor=None):
++        key = self.opening_key(opening)
++        self.crossings.append((key, gain))
++        if successor is None or successor[0] != opening[0] + 1:
++            return
++        following = self.opening_key(successor)
++        board = following[1]
++        if board.count('@') != 1 or board.count('>') != 1:
++            return
++        if key in self.successors:
++            if self.successors[key][0] != following:
++                self.successors[key] = (None, None)
++            return
++        if len(self.successors) >= 96:
++            del self.successors[next(iter(self.successors))]
++        self.successors[key] = following, self.minimum_charge(board, 1)
+ 
+     @staticmethod
+     def minimum_charge(board, target):
+@@ -1920,11 +1939,12 @@
+         budget, first, recharge = dungeon_charge_plan(walls, batteries, player, stairs, charge)
+         if budget < target:
+             harvest = rescue_flower(cells, player, stairs, charge, headings, minimum_chance=.35)
+-            if harvest:
+-                return harvest
+             if first is None:
+-                return recharge or proposed
+-            return equal_charge_flower(cells, player, stairs, charge, batteries, walls, first)
++                return harvest or recharge or proposed
++            proposed = harvest or equal_charge_flower(cells, player, stairs, charge, batteries, walls, first)
++            target = self.next_minimum
++            if target is None or budget < target or proposed == first:
++                return proposed
+         dest = next((cell for cell, key in neighbors if key == proposed), player)
+         pickup = dest in batteries
+         after = min(49, charge + 5) if pickup else charge - 1
+@@ -1999,15 +2019,15 @@
+             self.visit = self.override = self.floor = None
+         if floor != self.floor:
+             crossing = self.floor is not None and floor == self.floor + 1 and clean
++            opening = (floor, ''.join(cells)) if crossing and set(cells) <= set('#.@fb>') else None
+             if crossing and self.visit is not None:
+-                self.reserves.complete_room(self.visit[0], charge - self.visit[3])
++                self.reserves.complete_room(self.visit[0], charge - self.visit[3], opening)
+                 self.finish(food, charge)
+             else:
+                 self.reserves.reset_chain()
+             self.reserves.target = None
+             self.visit = self.override = None
+-            if crossing and set(cells) <= set('#.@fb>'):
+-                opening = floor, ''.join(cells)
++            if opening is not None:
+                 self.reserves.enter(opening)
+                 selected = self.choose(opening, charge)
+                 self.override = selected if selected != base else None

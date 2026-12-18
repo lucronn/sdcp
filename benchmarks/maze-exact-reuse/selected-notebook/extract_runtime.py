@@ -5,7 +5,7 @@ import os
 from pathlib import Path
 import sys
 
-notebook, target = map(Path,sys.argv[1:3])
+notebook, target = (Path(arg).resolve() for arg in sys.argv[1:3])
 value=notebook.read_bytes()
 assert sha256(value).hexdigest()==sys.argv[3]
 target.mkdir(exist_ok=False)

@@ -143,6 +143,8 @@ jobs:
           diff -u "$study/results.json" "$RUNNER_TEMP/april-maze.json"
           "$RUNNER_TEMP/ship-motion/bin/python" "$study/route_replay.py" > "$RUNNER_TEMP/april-turn.json"
           diff -u "$study/decision.json" "$RUNNER_TEMP/april-turn.json"
+      - name: Extract a participant into a relative runtime directory
+        run: python3 -m unittest discover -s benchmarks/maze-exact-reuse/selected-notebook -p 'test_extract_runtime.py'
   replay:
     runs-on: ubuntu-latest
     steps:

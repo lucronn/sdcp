@@ -1,5 +1,9 @@
 # Progress log
 
+## One charge short on the next floor
+
+The April maze agent turned left toward a flower. It entered the next room with 20 charge and needed 21 to cross. A new trial turned up on that same picture and kept a route to the stairs with 22. The decision and 76 existing maze checks passed on Mac and Linux. I set a separate full-game score test for each of the two boards. [The original turn and the trial](benchmarks/maze-next-floor) · [Score criteria](https://github.com/lucronn/sdcp/issues/33#issuecomment-7849907971)
+
 ## The April maze still peaks at 352 points
 
 I ran the selected notebook for ten minutes. It matched the earlier reserve-aware notebook's 352 points on the same opening picture. On one retry, both agents chose left three steps from the stairs. The current agent did pick up another nutrient, then reached the next floor with one charge too little to cross it with power left. [The six attempts and the pictured choice](benchmarks/maze-reserves/current-april) · [Next maze experiment](https://github.com/lucronn/sdcp/issues/33)
