@@ -152,14 +152,16 @@ def summary(run, notebook, source):
 
 
 class Pictures:
-    def __init__(self, sources):
+    def __init__(self, sources, destination=None):
         self.sources = sources
+        self.destination = destination or HERE / "pictures"
         self.files = {}
 
     @lru_cache(maxsize=256)
     def get(self, digest):
         fname = digest + ".jpg"
         places = [
+            self.destination,
             HERE / "pictures",
             HERE.parent / "maze-pickup-text/pictures",
             HERE.parent / "maze-adjacent-batteries/pictures",
@@ -189,7 +191,7 @@ class Pictures:
         assert raw == row["raw"] and hud == row["hud"]
 
 
-def examine(month, before, after, idn, trace, pictures):
+def examine(month, before, after, idn, trace, pictures, *, practice_date=None):
     old = before["turns"]
     new = after["turns"]
     summaries = [
@@ -199,7 +201,7 @@ def examine(month, before, after, idn, trace, pictures):
     for key in ("practice_date", "seed", "opening_layout"):
         assert before["receipt"][key] == after["receipt"][key]
     dates = {"march": "2026-03-11", "june": "2026-06-21", "august": "2026-08-23"}
-    assert after["receipt"]["practice_date"] == dates[month]
+    assert after["receipt"]["practice_date"] == (practice_date or dates[month])
     found = next(
         (
             i

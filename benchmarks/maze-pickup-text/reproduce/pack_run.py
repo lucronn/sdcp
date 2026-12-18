@@ -15,7 +15,7 @@ def lines(p):
     return [json.loads(s) for s in p.read_bytes().splitlines()]
 
 
-def pack(project, run, output):
+def pack(project, run, output, *, participant_corrects_terrain=False):
     sys.path.insert(0, str(project))
     import agent
     import polars as pl
@@ -24,7 +24,7 @@ def pack(project, run, output):
     notebook = json_file(run / 'notebook/listening.json')['notebook_sha256']
     source = sha256((run / 'notebook/agent.py').read_bytes()).hexdigest()
     assert (notebook, source) == (receipt['notebook_sha256'], receipt['source_sha256'])
-    trial = notebook == json_file(project / 'identity.json')['candidate']
+    corrects_terrain = participant_corrects_terrain or notebook == json_file(project / 'identity.json')['candidate']
     parquet = pl.read_parquet(run / 'submission.parquet').to_dicts()
     assert parquet == [receipt['gateway_row']]
     game, = json_file(run / 'gga_run_details.json')['per_game_results']
@@ -44,14 +44,14 @@ def pack(project, run, output):
         resolved = reader.terrain.resolve(reader.terrain_view, cells, hud, frame, row['grid_frames'], row['previous'])
         elapsed = perf_counter_ns() - start
         changes = reader.terrain.changes
-        assert (changes if trial else []) == row.get('terrain_corrections', [])
+        assert (changes if corrects_terrain else []) == row.get('terrain_corrections', [])
         if row['maze_tiles'] is not None:
-            assert row['maze_tiles'] == ''.join(resolved if trial else cells) and row['hud'] == hud
+            assert row['maze_tiles'] == ''.join(resolved if corrects_terrain else cells) and row['hud'] == hud
         data = {k:row.get(k) for k in ('frame','seconds','image_sha256','hud','grid_frames','previous','tool','params','relay_ms')}
         turns.append(dict(**data, raw=''.join(cells), eligible=row['maze_tiles'] is not None,
                           corrections=changes, resolver_ns=elapsed))
     actual = [dict(frame=r['frame'],changes=r['corrections'],action=[r['tool'],r['params']])
-              for r in turns if trial and r['corrections']]
+              for r in turns if corrects_terrain and r['corrections']]
     assert actual == trace
     assert len(rows) == receipt['steps']
     picture = receipt['practice_score']['picture']
@@ -64,4 +64,11 @@ def pack(project, run, output):
 
 
 if __name__ == '__main__':
-    pack(*map(Path, sys.argv[1:]))
+    from argparse import ArgumentParser
+    parser = ArgumentParser(description=__doc__)
+    for name in ('project', 'run', 'output'):
+        parser.add_argument(name, type=Path)
+    parser.add_argument('--participant-corrects-terrain', action='store_true',
+                        help='Both compared participants use the verified pickup-text reader.')
+    args = parser.parse_args()
+    pack(args.project, args.run, args.output, participant_corrects_terrain=args.participant_corrects_terrain)

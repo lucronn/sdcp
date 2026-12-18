@@ -144,6 +144,12 @@ jobs:
           diff -u benchmarks/maze-title-screen/selection.json "$RUNNER_TEMP/maze-title-selection.json"
           python3 benchmarks/maze-title-screen/check_install.py > "$RUNNER_TEMP/maze-title-installed.json"
           diff -u benchmarks/maze-title-screen/installed.json "$RUNNER_TEMP/maze-title-installed.json"
+      - name: Verify the combined maze notebook on four games and three archived trajectories
+        run: |
+          "$RUNNER_TEMP/sdcp-replay/bin/python" benchmarks/maze-start-and-stairs/verify.py > "$RUNNER_TEMP/maze-stairs-release.json"
+          diff -u benchmarks/maze-start-and-stairs/outcome.json "$RUNNER_TEMP/maze-stairs-release.json"
+          python3 benchmarks/maze-start-and-stairs/check_installed.py > "$RUNNER_TEMP/maze-stairs-installed.json"
+          diff -u benchmarks/maze-start-and-stairs/installed.json "$RUNNER_TEMP/maze-stairs-installed.json"
       - name: Compare the full resolution maze kernel with fresh Pillow resizes and recompute CPU reductions
         run: '"$RUNNER_TEMP/sdcp-replay/bin/python" benchmarks/maze-exact-reuse/verify.py'
       - name: Read touching digits from archived game pictures

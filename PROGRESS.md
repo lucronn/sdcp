@@ -1,5 +1,11 @@
 # Progress log
 
+## The staircase update is in the competition notebook
+
+My maze agent reached floor 17 with 0.4 seconds left in a two-minute game. The previous notebook reached floor 16. The score went from **384 to 408**. On a second maze, both scored **450**. Across the two layouts the update took all eight matched staircases in **0.6 seconds** each, down from **0.8**. [See both notebooks at the same game clock](benchmarks/maze-start-and-stairs/september.png) · [Four full games](benchmarks/maze-start-and-stairs) · [Issue #27](https://github.com/lucronn/sdcp/issues/27)
+
+This version kept the faster start-screen reader. Mac and VPS each delivered **296 of 296** turns in the four-game check, so I selected the combined notebook on both. In a longer follow-up both used the new staircase move. Mac delivered 239 of 239 turns. The VPS delivered 231 of 239 while it was also showing a live desktop demo. [Release checks](benchmarks/maze-start-and-stairs/outcome.json) · [Installed games and missing turns](benchmarks/maze-start-and-stairs/installed.json)
+
 ## Reading the start prompt before the maze
 
 The Blarglike opening asks for any key. My agent read all 600 tiles before pressing Space. Checking two lines of print brought the first Linux decision down from 34 to 10 ms. Some work moved to the second picture. Through the first playable move, median CPU went from 278 to 269 ms on Linux and from 134 to 132 ms on Mac. Across two dates on both hosts, all 596 matched pictures produced identical moves and the practice scores tied. [See the two lines it reads](benchmarks/maze-title-screen/opening.png) · [Dated games and callback timings](benchmarks/maze-title-screen) · [Issue #26](https://github.com/lucronn/sdcp/issues/26)

@@ -34,6 +34,23 @@ def select(project, notebook, proof, run, host, dry_run=False):
             and data["circuit"]["decision_count"] == 296
             and data["circuit"]["clean"]
         )
+    return install_verified(
+        project,
+        notebook,
+        ids,
+        proof / "selection.json",
+        run,
+        host,
+        dry_run,
+        outcome["hosts"][host]["tests"],
+        "maze-title",
+    )
+
+
+def install_verified(
+    project, notebook, ids, evidence, run, host, dry_run, tests, family
+):
+    """Install the exact tested bytes under the project registry lock."""
     payload = notebook.read_bytes()
     assert digest(payload) == ids["candidate"]
     cell = next(cell for cell in json.loads(payload)["cells"] if cell["id"] == "agent")
@@ -67,8 +84,8 @@ def select(project, notebook, proof, run, host, dry_run=False):
         notebook_sha256=ids["candidate"],
         source_sha256=ids["candidate_agent"],
         previous=ids["selected"],
-        evidence_sha256=digest((proof / "selection.json").read_bytes()),
-        suite=outcome["hosts"][host]["tests"],
+        evidence_sha256=digest(evidence.read_bytes()),
+        suite=tests,
         circuit_turns=sum(e["steps"] for e in episodes),
     )
     with (
@@ -103,7 +120,7 @@ def select(project, notebook, proof, run, host, dry_run=False):
         try:
             if host == "mac":
                 os.replace(temp / "source", editable)
-            os.replace(temp / "receipt", folder / ("maze-title-" + host + ".json"))
+            os.replace(temp / "receipt", folder / (family + "-" + host + ".json"))
             os.replace(temp / "link", current)
         except BaseException:
             if host == "mac":
