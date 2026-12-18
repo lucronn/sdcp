@@ -7,7 +7,7 @@ I gave the selected notebook ten minutes per game. It made **11,995 decisions** 
 | Public practice game | What I could verify |
 | --- | --- |
 | Asteroid Capitalist | **$10,540** across five attempts. Four end cards showed $3,150, $2,340, $2,450 and $2,070. The fifth attempt had $530 when time expired. |
-| Blarglike | **252 points** on the April 17 maze. The best picture shows floor 14 and 18 nutrients. The battery ran out on floor 14 in four attempts. |
+| Blarglike | **252 points** on the April 17 maze. The best picture shows floor 14 and 18 nutrients. The battery ran out there in four attempts. [Depletion picture](benchmarks/four-games/pictures/7f71e248e27ff4ed67b92885fa5fe23b94a47051efc1b15c936e41192fa6955b.jpg) · [Next investigation](https://github.com/lucronn/sdcp/issues/3) |
 | Cavebots | **At least 599 seconds** of uninterrupted battle on screen, from 0.8 to 599.8 seconds. |
 | Off Line | **3,490 points** on the driving HUD. One scheduled observation was missing during the ten minutes. |
 

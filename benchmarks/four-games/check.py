@@ -108,6 +108,12 @@ def main():
             if value is not None:
                 observed=next(p for p in pictures if p['role']=='peak')['observed']
                 assert observed['floor']*observed['nutrients']==observed['score']==value
+            by_frame={r['frame']:r for r in rows}
+            for end in game['details']['depletions']:
+                p=next(p for p in pictures if p['role']=='depletion' and p['frame']==end['frame'])
+                row=by_frame[end['frame']]
+                assert p['observed']['battery']==int(row['battery'])==0
+                assert p['observed']['floor']==int(row['floor'])==end['floor']
         elif name=='cavebots':
             value,bound=cave_seconds(rows,pictures)
             assert bound==game['lower_bound']
