@@ -167,6 +167,16 @@ jobs:
           diff -u "$study/results.json" "$RUNNER_TEMP/maze-harvest-scores.json"
           "$py" "$study/prefix.py" > "$RUNNER_TEMP/maze-harvest-linux.json"
           diff -u "$study/linux.json" "$RUNNER_TEMP/maze-harvest-linux.json"
+      - name: Replay longer maze crossings and check both full-game outcomes
+        run: |
+          study=benchmarks/maze-long-crossings
+          py="$RUNNER_TEMP/ship-motion/bin/python"
+          "$py" "$study/measure.py" > "$RUNNER_TEMP/long-maze-games.json"
+          diff -u "$study/results.json" "$RUNNER_TEMP/long-maze-games.json"
+          "$py" "$study/guest.py" > "$RUNNER_TEMP/long-maze-linux.json"
+          diff -u "$study/linux.json" "$RUNNER_TEMP/long-maze-linux.json"
+          "$py" "$study/after_wait.py" > "$RUNNER_TEMP/maze-after-wait.json"
+          diff -u "$study/after-wait.json" "$RUNNER_TEMP/maze-after-wait.json"
   replay:
     runs-on: ubuntu-latest
     steps:

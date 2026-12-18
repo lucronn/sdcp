@@ -1,5 +1,11 @@
 # Progress log
 
+## The maze agent remembered 29 arrows
+
+On a return visit to floor six, the agent collected three nutrients and reached the stairs with exactly the 35 charge it predicted. Its previous trial had arrived with 14. It issued the same 29 arrows as on its earlier visit, with one extra wait. Linux reproduced the result. [See the two routes](benchmarks/maze-long-crossings/route-comparison.png)
+
+The full April game scored **270**, below the selected agent’s **352**. September tied at **1,504**. I kept the selected agent. On floor eight the experimental agent recognized the room, lost its place, and went left two steps from the stairs. Four pictures matched the earlier route again before it made that turn. [Full scores and the missed finish](benchmarks/maze-long-crossings)
+
 ## The maze agent remembered a flower
 
 On its second visit to the same room, the agent repeated six moves that had worked earlier. It predicted it would reach the stairs with 17 charge. It arrived with 17 on both Mac and Linux. Taking the direct route had left it with 10. [Watch both visits side by side](benchmarks/maze-harvest-memory/harvest.gif)

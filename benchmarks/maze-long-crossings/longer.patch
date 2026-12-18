@@ -1,0 +1,51 @@
+--- a/agent.py
++++ b/agent.py
+@@ -1864,7 +1864,7 @@
+ class HarvestHistory:
+     """Reuse a short pictured crossing only while its receipts, tiles and balances agree."""
+     def __init__(self):
+-        self.recent = deque(maxlen=32)
++        self.recent = deque(maxlen=64)
+         self.crossings = deque(maxlen=32)
+         self.replay = deque()
+         self.current = None
+@@ -1925,6 +1925,14 @@
+             else:
+                 self.replay.clear()
+ 
++    def has_return(self):
++        now = self.current
++        if now is None or not self.recent:
++            return False
++        return any(step.board == now.board for tape in self.crossings
++                   if tape[-1].floor == now.floor + 1 and tape[-1].cadence == now.cadence
++                   for step in tape[:-1])
++
+     def begin(self, cells, budget):
+         now = self.current
+         if now is None or not self.recent or now.board != ''.join(cells):
+@@ -2027,7 +2035,9 @@
+         if self.harvest.replay and self.harvest.replay[0].key in DUNGEON_KEYS:
+             return self.harvest.replay[0].key
+         target = self.target
+-        if target is None or not 0 < charge <= 50 or proposed not in DUNGEON_KEYS:
++        if not 0 < charge <= 50 or proposed not in DUNGEON_KEYS:
++            return None
++        if target is None and not self.harvest.has_return():
+             return None
+         batteries = tuple(i for i, cell in enumerate(cells) if cell == 'b')
+         if len(batteries) > 5:
+@@ -2036,8 +2046,12 @@
+         neighbors = dungeon_passages(walls)[player]
+         adjacent = next((key for cell, key in neighbors if cells[cell] == 'f'), None)
+         if adjacent:
+-            return adjacent
++            return adjacent if target is not None else None
+         budget, first, recharge = dungeon_charge_plan(walls, batteries, player, stairs, charge)
++        if target is None:
++            if budget > 0 and first == proposed:
++                return self.harvest.begin(cells, budget)
++            return None
+         shortfall = budget < target
+         if shortfall:
+             harvest = rescue_flower(cells, player, stairs, charge, headings, minimum_chance=.35)
