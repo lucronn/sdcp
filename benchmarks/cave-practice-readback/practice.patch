@@ -1,0 +1,122 @@
+--- a/cave_excavation.py
++++ b/cave_excavation.py
+@@ -6,7 +6,8 @@
+
+ from PIL import Image
+
+-from agent import CAVE_BLOCK_CENTERS, CAVE_BLOCK_PROBES, cave_image, cave_ink, cave_number, cave_rock, cave_vote
++from agent import CAVE_BLOCK_CENTERS, CAVE_BLOCK_PROBES, cave_image, cave_ink, cave_rock, cave_vote
++from cave_practice_digits import cave_number
+
+
+ def picture_size(jpeg):
+--- a/cave_practice.py
++++ b/cave_practice.py
+@@ -13,7 +13,9 @@
+ from PIL import Image
+
+ from agent import (CAVE_MENU_ROWS, CAVE_RECIPES, CAVE_SITE, CaveResourceView, cave_image, cave_ink,
+-                   cave_menu, cave_number, cave_site_rows, cave_tooltip)
++                   cave_menu, cave_site_rows, cave_tooltip)
++from cave_excavation import applied
++from cave_practice_digits import cave_number
+ from read_cave_result import read_cave_card
+
+
+@@ -39,7 +41,7 @@
+
+     def __init__(self):
+         self.pending = None
+-        self.last_frame = None
++        self.last_observation = None
+         self.last_scene = None
+         self.image_reads = {'rows_only': 0, 'rows_then_full': 0, 'full_only': 0}
+
+@@ -70,12 +72,16 @@
+         prior = packet.get('last_action') or {}
+         tool, args = reply.get('tool'), reply.get('params') or {}
+         pending = self.pending
+-        consecutive = self.last_frame is not None and frame == self.last_frame + packet.get('grid_frames', 4)
+-        self.last_frame = frame
+-        if (screen != 'battle' or not consecutive or prior.get('ok') is not True
+-                or prior.get('notice') or prior.get('dropped') or prior.get('replaced')
+-                or (pending and not 0 < now - pending['seconds'] <= 1.6)):
+-            self.pending = pending = None
++        cadence = packet.get('grid_frames')
++        previous = self.last_observation
++        self.last_observation = (frame, now, cadence)
++        if pending:
++            expected = 'skip' if 'applied_frame' in pending else 'press_key'
++            if (screen != 'battle' or type(cadence) is not int or cadence <= 0
++                    or cadence != previous[2] or frame != previous[0] + cadence
++                    or now <= previous[1] or now - pending['seconds'] > 1.6
++                    or not applied(prior, expected, previous[0], frame)):
++                self.pending = pending = None
+         offer = screen == 'battle' and tool == 'press_key' and args.get('key') == 'q'
+         if not (offer or pending):
+             return {}
+@@ -86,12 +92,8 @@
+         events = {}
+         if pending:
+             if 'applied_frame' not in pending:
+-                applies = prior.get('frame')
+-                if prior.get('tool') != 'press_key' or type(applies) is not int or not pending['frame'] <= applies <= frame:
+-                    self.pending = pending = None
+-                else:
+-                    pending['applied_frame'] = applies
+-            if pending and 'applied_frame' in pending and stone == pending['stone'] - pending['cost']:
++                pending['applied_frame'] = frame
++            if stone == pending['stone'] - pending['cost']:
+                 events['cave_build_spend'] = dict(pending, observed_frame=frame, stone_after=stone)
+                 self.pending = None
+             elif tool != 'skip':
+--- a/tests/test_cave_build_readback.py
++++ b/tests/test_cave_build_readback.py
+@@ -1,10 +1,22 @@
+ from io import BytesIO
++from pathlib import Path
+ import unittest
+ from unittest.mock import patch
+
+ from PIL import Image
+
+ from cave_practice import BuildReadback
++from cave_practice_digits import cave_number
++
++
++class PracticeCounterTests(unittest.TestCase):
++    def test_pictured_smelter_balance_and_clipped_counter(self):
++        # Original stone field on Cavebots frame 3952, before the five-stone debit.
++        with Image.open(Path(__file__).parent / 'fixtures/cave-practice-stone-18.png') as mask:
++            self.assertEqual(cave_number(mask, 0), 18)
++            clipped = Image.new('L', mask.size)
++            clipped.paste(mask, (0, -4))
++            self.assertIsNone(cave_number(clipped, 0))
+
+
+ class BuildReadbackTests(unittest.TestCase):
+@@ -24,7 +36,7 @@
+         return 'site' if offset == (8, 34) else 'power'
+
+     def read(self, at, tool='skip', previous='skip', ok=True, **previous_fields):
+-        receipt = dict(tool=previous, ok=ok, frame=at)
++        receipt = dict(tool=previous, ok=ok, frame=at, run_frame=at-3, received_frame=at-3)
+         receipt.update(previous_fields)
+         packet = dict(frame=at, elapsed_s=at / 20, image=self.jpeg, held={'pointer':[500, 527]},
+                       grid_frames=4, last_action=receipt)
+@@ -60,3 +72,15 @@
+         self.assertFalse(self.read(108))
+         self.stone = None
+         self.assertFalse(self.read(112, 'press_key'))
++
++    def test_a_delayed_spend_requires_the_receipt_for_each_skip(self):
++        for changes in ({'previous': 'move'}, {'dropped': True}, {'error': 'failed'},
++                        {'frame': 104}, {'run_frame': None}, {'received_frame': 110}):
++            with self.subTest(changes=changes):
++                self.reader = BuildReadback()
++                self.stone = 11
++                self.read(100, 'press_key')
++                self.read(104, previous='press_key')
++                self.stone = 5
++                self.assertFalse(self.read(108, **changes))
++                self.assertIsNone(self.reader.pending)

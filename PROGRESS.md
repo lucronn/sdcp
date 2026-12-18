@@ -1,5 +1,9 @@
 # Progress log
 
+## Five digs and a building were missing from the count
+
+The Cavebots recorder read 18 stone as 10. When a smelter cost five and the screen showed 13, the numbers made no sense to the recorder. I fixed the digit read and made the recorder check every input receipt leading up to the purchase. In a fresh ten-minute game it counted **46 digs and ten buildings**, up from 41 and nine. All 2,999 moves and all 2,999 game pictures matched the earlier run. [See the purchase and replay the checks](benchmarks/cave-practice-readback) · [Issue #21](https://github.com/lucronn/sdcp/issues/21).
+
 ## Cavebots spent less time rereading the same three numbers
 
 I kept the last strip of counter pixels. On 768 original game pictures, the agent made every move the same way and used **8.3% less decision CPU on Mac and 11.7% less on Linux**. The selected notebook also played all four public games on both machines. In two full ten-minute Cavebots runs it reproduced every one of the previous notebook’s 2,999 pictures and moves, including 46 digs and ten buildings. The comparison caught an old reading error. The game shows 13 iron and both versions read 19. [See the two game frames and check the measurements](benchmarks/cave-counter-reuse) · [Issue #19](https://github.com/lucronn/sdcp/issues/19)

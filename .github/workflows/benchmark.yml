@@ -48,6 +48,14 @@ jobs:
           diff -u benchmarks/cave-counter-reuse/results.json "$RUNNER_TEMP/cave-counter-reuse.json"
           "$RUNNER_TEMP/ship-motion/bin/python" benchmarks/cave-counter-reuse/full_game.py > "$RUNNER_TEMP/cave-counter-full.json"
           diff -u benchmarks/cave-counter-reuse/full-results.json "$RUNNER_TEMP/cave-counter-full.json"
+      - name: Check the Cavebots practice reader, original receipts and fresh games
+        run: |
+          "$RUNNER_TEMP/ship-motion/bin/python" benchmarks/cave-practice-readback/archive.py > "$RUNNER_TEMP/cave-readback-archive.json"
+          diff -u benchmarks/cave-practice-readback/archive-results.json "$RUNNER_TEMP/cave-readback-archive.json"
+          "$RUNNER_TEMP/ship-motion/bin/python" benchmarks/cave-practice-readback/exercise_purchase.py > "$RUNNER_TEMP/cave-purchase-controls.json"
+          diff -u benchmarks/cave-practice-readback/purchase-controls.json "$RUNNER_TEMP/cave-purchase-controls.json"
+          "$RUNNER_TEMP/ship-motion/bin/python" benchmarks/cave-practice-readback/check.py > "$RUNNER_TEMP/cave-readback-games.json"
+          diff -u benchmarks/cave-practice-readback/results.json "$RUNNER_TEMP/cave-readback-games.json"
   replay:
     runs-on: ubuntu-latest
     steps:

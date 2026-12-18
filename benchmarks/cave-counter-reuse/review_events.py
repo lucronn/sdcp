@@ -16,7 +16,7 @@ def public_reader(root):
     return study/'split',module
 
 
-def review(root, turns):
+def review(root, turns, *, region_class=None):
     old,reader=public_reader(root)
     with gzip.open(old/'observations.jsonl.gz','rt') as f:
         reference={r['frame']:r for r in map(json.loads,f)}
@@ -36,7 +36,7 @@ def review(root, turns):
     direct_builds={r['cave_build_spend']['frame'] for r in turns if 'cave_build_spend' in r}
     added=[]
     with ZipFile(old/'regions.zip') as archive:
-        regions=reader.Regions(archive)
+        regions=(region_class or reader.Regions)(archive)
         for i,start in enumerate(current):
             click=start.get('dig_click')
             if not click or start['frame'] in direct_digs:continue
