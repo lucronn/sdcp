@@ -19,8 +19,9 @@ I gave GPT-6.2 Sol twelve racing-game frames twice. On one pass it saw each scre
 | Median time to return a valid move | 1.83 s | 1.08 s |
 | Observation bytes across 12 turns | 82,926 | 3,898 |
 | Valid replies | 12/12 | 12/12 |
+| Valid moves ready within 1.5 seconds | 2/12 | 9/12 |
 
-SDCP returned a move sooner on 11 of 12 pictures. In four live races, each approach won once. Reading the road faster is apparently easier than driving on it. [Download the 26-second comparison](https://github.com/lucronn/sdcp/releases/download/race-comparison/same-model-race.mp4) · [Inspect the finish screens](media/score-cards.png)
+I counted the 1.5-second result after the original race and fixed that deadline before the next courses. SDCP returned a move sooner on 11 of 12 pictures. In four live races, each approach won once. Reading the road faster is apparently easier than driving on it. [Download the 26-second comparison](https://github.com/lucronn/sdcp/releases/download/race-comparison/same-model-race.mp4) · [Inspect the finish screens](media/score-cards.png)
 
 [![Side-by-side replay of the screenshot and SDCP drivers](media/race-preview.jpg)](https://github.com/lucronn/sdcp/releases/download/race-comparison/same-model-race.mp4)
 

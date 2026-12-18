@@ -25,13 +25,17 @@ def main():
                 raise ValueError(f'Mismatched {field} at frame {frame}')
 
     byte_counts = {}
+    on_time = {}
     for lane in lanes:
         rows = [pair[lane] for pair in pairs.values()]
         seconds = median(float(row['dispatch_ms']) for row in rows) / 1000
         legal = sum(int(row['legal']) for row in rows)
+        on_time[lane] = sum(int(row['legal']) == 1 and float(row['dispatch_ms']) <= 1500 for row in rows)
         byte_counts[lane] = sum(int(row['observation_bytes']) for row in rows)
         print(f'{lane}: {seconds:.2f} s median, {byte_counts[lane]:,} observation bytes, '
-              f'{legal}/{len(rows)} legal replies')
+              f'{legal}/{len(rows)} legal replies, {on_time[lane]} valid within 1.50 s')
+    if on_time != {'screenshot': 2, 'measurements': 9}:
+        raise ValueError(f'Published deadline counts changed: {on_time}')
     gains = [float(pair['screenshot']['dispatch_ms']) - float(pair['measurements']['dispatch_ms'])
              for pair in pairs.values()]
     reduction = 100 * (1 - byte_counts['measurements'] / byte_counts['screenshot'])
