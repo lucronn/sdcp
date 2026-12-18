@@ -56,6 +56,10 @@ jobs:
           diff -u benchmarks/cave-practice-readback/purchase-controls.json "$RUNNER_TEMP/cave-purchase-controls.json"
           "$RUNNER_TEMP/ship-motion/bin/python" benchmarks/cave-practice-readback/check.py > "$RUNNER_TEMP/cave-readback-games.json"
           diff -u benchmarks/cave-practice-readback/results.json "$RUNNER_TEMP/cave-readback-games.json"
+      - name: Read Cavebots threes and nines from original pictures
+        run: |
+          "$RUNNER_TEMP/ship-motion/bin/python" benchmarks/cave-three-nine/optics.py > "$RUNNER_TEMP/three-nine-optics.json"
+          diff -u benchmarks/cave-three-nine/optical-results.json "$RUNNER_TEMP/three-nine-optics.json"
   replay:
     runs-on: ubuntu-latest
     steps:
