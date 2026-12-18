@@ -23,3 +23,5 @@ jobs:
         run: '"$RUNNER_TEMP/sdcp-replay/bin/python" benchmarks/four-games/check.py'
       - name: Replay the paired maze runs and read the pictured battery routes
         run: '"$RUNNER_TEMP/sdcp-replay/bin/python" benchmarks/maze-exits/check.py'
+      - name: Check learned maze reserves and pictured battery pickups
+        run: '"$RUNNER_TEMP/sdcp-replay/bin/python" benchmarks/maze-reserves/verify.py'

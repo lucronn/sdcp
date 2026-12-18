@@ -1,5 +1,20 @@
 # Progress log
 
+## Learning how much battery to save
+
+The April maze agent used to enter floor 14 with four moves left and a battery twelve steps away. On a retry it arrived with **15**, collected the battery and reached floor 15. A later attempt reached floor 16.
+
+[![Two visits to the same April maze room, with the first battery depleted on the left and the retry on floor 15 on the right.](media/learned-maze-reserves.jpg)](https://github.com/lucronn/sdcp/releases/download/maze-reserve-learning/april.mp4)
+
+The agent looks back through the rooms it crossed before dying. On seeing the same room again, it can save charge for the following room or collect more food before leaving. On the September layout, its second attempt carried 28 charges into the room that had stopped its first attempt.
+
+| Public maze · ten minutes per notebook | Previous best | Learned reserves | Deepest floor |
+| --- | ---: | ---: | ---: |
+| April 17 | 252 | **352** | 14 → 16 |
+| September 16 | 264 | **1,504** | 12 → 32 |
+
+I selected the new notebook. The four runs recorded all **11,996 scheduled decisions**. The replay check reads the original pictures for the reported pickups, crossings and score peaks. Scores come from the local practice HUD. [April replay](https://github.com/lucronn/sdcp/releases/download/maze-reserve-learning/april.mp4) · [September replay](https://github.com/lucronn/sdcp/releases/download/maze-reserve-learning/september.mp4) · [Reproduce the comparison](benchmarks/maze-reserves) · [Next maze](https://github.com/lucronn/sdcp/issues/5)
+
 ## Why the maze agent stopped on floor 14
 
 The maze agent entered floor 14 with **2–4 charges** on four attempts. The nearest battery was **12 steps** away. Replaying all 2,999 decisions reproduced the original April pictures and moves.

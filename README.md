@@ -6,7 +6,7 @@ On Linux, SDCP gets window geometry and changed regions from the compositor and 
 
 **Follow the project.** I track experiments in GitHub issues and publish the scores, original pictures and decisions about what shipped. [Milestone tracker](https://github.com/lucronn/sdcp/milestone/1) · [Progress log](PROGRESS.md)
 
-**Latest experiment.** The maze agent picked up more food and raised its April score from **252 to 266**. It still ran out of battery on floor 14, so I kept the existing notebook. [See the route and results](PROGRESS.md#why-the-maze-agent-stopped-on-floor-14) · [Next experiment](https://github.com/lucronn/sdcp/issues/4)
+**Latest experiment.** The maze agent learned how much battery to save from a failed run. On two ten-minute public mazes its best scores went from **252 to 352** and **264 to 1,504**. I selected the new notebook. [Watch the eight-second April replay](https://github.com/lucronn/sdcp/releases/download/maze-reserve-learning/april.mp4) · [Results and original pictures](PROGRESS.md#learning-how-much-battery-to-save)
 
 ## Same driver, same twelve pictures
 
