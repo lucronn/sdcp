@@ -1,5 +1,20 @@
 # Progress log
 
+## Why the maze agent stopped on floor 14
+
+The maze agent entered floor 14 with **2–4 charges** on four attempts. The nearest battery was **12 steps** away. Replaying all 2,999 decisions reproduced the original April pictures and moves.
+
+![The original maze with the shortest walk to a battery marked. Four moves were available. The route takes twelve.](media/maze-battery.png)
+
+I tried collecting a nearby flower before taking the stairs on a retry. Flowers add food and recharge the battery. The trial arrived on floor 14 with **4, 4, 7 and 8 charges**.
+
+| Ten minutes per version | Selected notebook | Trial | Deepest floor |
+| --- | ---: | ---: | --- |
+| April 17 | 252 points | **266 points** | 14 in both |
+| September 16 | 264 points | 264 points | 12 in both |
+
+I kept the selected notebook. The target was floor 15 in April, and the September trial missed one of 2,999 scheduled observations. The next experiment is to save enough energy in earlier rooms to reach the first battery. [Original pictures and replay instructions](benchmarks/maze-exits) · [Next experiment](https://github.com/lucronn/sdcp/issues/4)
+
 ## One notebook, four full games
 
 I gave the selected notebook ten minutes per game. It made **11,995 decisions** across four independent runs. The short integration test also played all four games in sequence through one notebook server.
@@ -7,7 +22,7 @@ I gave the selected notebook ten minutes per game. It made **11,995 decisions** 
 | Public practice game | What I could verify |
 | --- | --- |
 | Asteroid Capitalist | **$10,540** across five attempts. Four end cards showed $3,150, $2,340, $2,450 and $2,070. The fifth attempt had $530 when time expired. |
-| Blarglike | **252 points** on the April 17 maze. The best picture shows floor 14 and 18 nutrients. The battery ran out there in four attempts. [Depletion picture](benchmarks/four-games/pictures/7f71e248e27ff4ed67b92885fa5fe23b94a47051efc1b15c936e41192fa6955b.jpg) · [Next investigation](https://github.com/lucronn/sdcp/issues/3) |
+| Blarglike | **252 points** on the April 17 maze. The best picture shows floor 14 and 18 nutrients. The battery ran out there in four attempts. [Depletion picture](benchmarks/four-games/pictures/7f71e248e27ff4ed67b92885fa5fe23b94a47051efc1b15c936e41192fa6955b.jpg) · [Battery investigation](https://github.com/lucronn/sdcp/issues/3) |
 | Cavebots | **At least 599 seconds** of uninterrupted battle on screen, from 0.8 to 599.8 seconds. |
 | Off Line | **3,490 points** on the driving HUD. One scheduled observation was missing during the ten minutes. |
 

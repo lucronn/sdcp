@@ -4,9 +4,9 @@ I’m building a faster way for an AI agent to use a desktop. A model can spend 
 
 On Linux, SDCP gets window geometry and changed regions from the compositor and requests pixels when it needs to read an area. In a game that supplies only screenshots, I use the same idea one step later. A local reader measures what’s visible in the frame. The model still decides which keys to press.
 
-**Follow the project.** The [GitHub milestone](https://github.com/lucronn/sdcp/milestone/1) tracks current experiments and links to the results of completed ones. The [progress log](PROGRESS.md) has the scores, original pictures and decisions about what shipped.
+**Follow the project.** I track experiments in GitHub issues and publish the scores, original pictures and decisions about what shipped. [Milestone tracker](https://github.com/lucronn/sdcp/milestone/1) · [Progress log](PROGRESS.md)
 
-**Latest practice run.** I gave the same notebook ten minutes in each of four public games. The maze agent ran out of battery on floor 14 four times. It entered with just 2–4 moves left. [Four-game scorecard](PROGRESS.md#one-notebook-four-full-games) · [Maze investigation](https://github.com/lucronn/sdcp/issues/3)
+**Latest experiment.** The maze agent picked up more food and raised its April score from **252 to 266**. It still ran out of battery on floor 14, so I kept the existing notebook. [See the route and results](PROGRESS.md#why-the-maze-agent-stopped-on-floor-14) · [Next experiment](https://github.com/lucronn/sdcp/issues/4)
 
 ## Same driver, same twelve pictures
 

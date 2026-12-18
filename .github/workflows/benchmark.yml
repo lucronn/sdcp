@@ -21,3 +21,5 @@ jobs:
           "$RUNNER_TEMP/sdcp-replay/bin/python" benchmarks/road_pixels.py --verify
       - name: Check the four public games and read the original racing scores
         run: '"$RUNNER_TEMP/sdcp-replay/bin/python" benchmarks/four-games/check.py'
+      - name: Replay the paired maze runs and read the pictured battery routes
+        run: '"$RUNNER_TEMP/sdcp-replay/bin/python" benchmarks/maze-exits/check.py'
