@@ -1,0 +1,68 @@
+--- a/build_submission.py
++++ b/build_submission.py
+@@ -11,27 +11,17 @@
+
+-def native_library_cell(source_name, library_name):
+-    source = Path(__file__).with_name(source_name).read_text(encoding='utf-8')
+-    return """from pathlib import Path
+-import shutil
+-import subprocess
+-import tempfile
+-
+-compiler = shutil.which('cc')
+-if compiler:
+-    with tempfile.TemporaryDirectory(dir='.') as work:
+-        library = Path(work) / LIBRARY_NAME
+-        try:
+-            built = subprocess.run(
+-                [compiler, '-std=c11', '-O3', '-fPIC', '-shared', '-x', 'c', '-', '-o', str(library)],
+-                input=RACE_SOURCE, text=True, capture_output=True, timeout=15,
+-            )
+-            if built.returncode == 0:
+-                library.replace(library.name)
+-        except (OSError, subprocess.TimeoutExpired):
+-            pass
+-""".replace('input=RACE_SOURCE,', 'input=' + repr(source) + ',').replace('LIBRARY_NAME', repr(library_name))
+-
+-
+-def native_resize_cell():
+-    return native_library_cell('race_resize.c', 'race_resize_v1.so')
++def native_build_cell():
++    folder = Path(__file__).parent
++    libraries = (
++        ('jpeg_rows.c', 'jpeg_rows_v1.so'),
++        ('mask_windows.c', 'mask_windows_v1.so'),
++        ('clear_search.c', 'clear_search_v1.so'),
++        ('merge_board.c', 'merge_board_v1.so'),
++        ('sdcp_change_grid.c', 'change_grid_v1.so'),
++        ('race_resize.c', 'race_resize_v1.so'),
++    )
++    sources = {output: (folder / source).read_text(encoding='utf-8') for source, output in libraries}
++    prepare = (folder / 'notebook_build.py').read_text(encoding='utf-8')
++    return ("from pathlib import Path\nimport sys\nsys.path.insert(0, str(Path.cwd()))\n"
++            + prepare + "\nresults = build_native_helpers(" + repr(sources) + ")\n"
++            + "print('Selected JPEG rows:', 'native' if results['jpeg_rows_v1.so'] else 'Pillow fallback')\n")
+
+@@ -47,6 +37,2 @@
+     rows = Path(__file__).with_name('jpeg_rows.py').read_text(encoding='utf-8')
+-    decoder = Path(__file__).with_name('jpeg_rows.c').read_text(encoding='utf-8')
+-    build_rows = ("from pathlib import Path\nimport sys\nsys.path.insert(0, str(Path.cwd()))\nfrom jpeg_rows import build\n"
+-                  + "print('Selected JPEG rows:', 'native' if build("
+-                  + repr(decoder) + ", Path('jpeg_rows_v1.so')) else 'Pillow fallback')\n")
+     server = """from pathlib import Path
+@@ -71,3 +57,2 @@
+             code_cell('clear-search', '%%writefile clear_search.py\n' + search),
+-            code_cell('native-clear-search', native_library_cell('clear_search.c', 'clear_search_v1.so')),
+             code_cell('group-puzzle', '%%writefile group_puzzle.py\n' + groups),
+@@ -75,10 +60,6 @@
+             code_cell('merge-board', '%%writefile merge_board.py\n' + merges),
+-            code_cell('native-merge-board', native_library_cell('merge_board.c', 'merge_board_v1.so')),
+             code_cell('change-scan', '%%writefile change_scan.py\n' + changes),
+-            code_cell('native-grid-change', native_library_cell('sdcp_change_grid.c', 'change_grid_v1.so')),
+             code_cell('grid-routes', '%%writefile grid_routes.py\n' + routes),
+-            code_cell('native-footprints', native_library_cell('mask_windows.c', 'mask_windows_v1.so')),
+-            code_cell('native-resize', native_resize_cell()),
+             code_cell('jpeg-rows-module', '%%writefile jpeg_rows.py\n' + rows),
+-            code_cell('jpeg-rows-build', build_rows),
++            code_cell('native-helpers', native_build_cell()),
+             code_cell('server', server)])

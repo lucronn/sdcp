@@ -20,6 +20,11 @@ jobs:
         run: |
           "$RUNNER_TEMP/ship-motion/bin/python" benchmarks/held-flight/check.py > "$RUNNER_TEMP/held-flight.json"
           diff -u benchmarks/held-flight/results.json "$RUNNER_TEMP/held-flight.json"
+      - name: Recalculate notebook startup times and verify the four organizer races
+        run: |
+          "$RUNNER_TEMP/ship-motion/bin/python" -m unittest discover -s benchmarks/notebook-startup -p 'test_notebook_build.py'
+          "$RUNNER_TEMP/ship-motion/bin/python" benchmarks/notebook-startup/check.py > "$RUNNER_TEMP/notebook-start.json"
+          diff -u benchmarks/notebook-startup/results.json "$RUNNER_TEMP/notebook-start.json"
   replay:
     runs-on: ubuntu-latest
     steps:

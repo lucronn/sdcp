@@ -1,5 +1,9 @@
 # Progress log
 
+## The contest notebook starts almost a second sooner on Linux
+
+The notebook used to compile six helpers one after the other. I let three build at once. Median startup went from **3.42 s to 2.45 s on the four-vCPU Linux VM** and **1.17 s to 0.71 s on the Mac**. The new package started faster in all twelve matched pairs. In four Off Line practice races, each version made the same 149 decisions as its counterpart and scored 167 on screen. I selected the new notebook on both machines. [Run the checks](benchmarks/notebook-startup) · [Issue #15](https://github.com/lucronn/sdcp/issues/15)
+
 ## Reading the held key made the ship easier to track
 
 Across three one-minute Asteroid Capitalist games, knowing which key had reached the game cut the median position error from **5.0 to 1.7 pixels** on the original agent’s runs. I then let the new rule steer. It won two games on cash, but the third cost it the lead. Total earnings fell from **3,120 to 3,050** and remaining ships fell from **19 to 17**. I kept the original notebook. [Watch the two forecasts on the same ship](https://github.com/lucronn/sdcp/raw/refs/heads/main/media/held-flight-motion.mp4) · [Recheck the six games](benchmarks/held-flight) · [Issue #14](https://github.com/lucronn/sdcp/issues/14)
