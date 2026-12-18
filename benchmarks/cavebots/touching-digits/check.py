@@ -29,3 +29,11 @@ accepted=receipts.accepted
 purchases=receipts.purchases
 csv_text=receipts.csv_text
 summary=receipts.summary
+
+
+if __name__=='__main__':
+    import argparse
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('folders',type=Path,nargs='+')
+    for folder in parser.parse_args().folders:
+        check(folder)

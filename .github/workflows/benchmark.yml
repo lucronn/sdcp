@@ -37,3 +37,7 @@ jobs:
         run: '"$RUNNER_TEMP/sdcp-replay/bin/python" benchmarks/fresh-maze/check_fresh.py'
       - name: Read touching digits from archived game pictures
         run: '"$RUNNER_TEMP/sdcp-replay/bin/python" benchmarks/cavebots/touching-digits/verify_labels.py'
+      - name: Recalculate the two completed mining candidates
+        run: |
+          cd benchmarks/cavebots/touching-digits
+          "$RUNNER_TEMP/sdcp-replay/bin/python" check.py split confirm
