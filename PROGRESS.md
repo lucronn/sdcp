@@ -1,5 +1,22 @@
 # Progress log
 
+## Reading 57 got the robot moving again
+
+The previous reader could stare at 57 stone for over a minute. The game had even written it down. The old version of this driver last acted at **502.2 seconds**. The revised version clicked a tile at **517.8**. Stone rose from **57 to 58**, and the tile stayed changed on the next picture, at 520.0 seconds.
+
+![Three original game pictures showing a dig, a changed tile, and the higher stone balance](benchmarks/cavebots/touching-digits/resumed-dig.png)
+
+| Ten minutes on the same cave | Verified digs | Buildings | Digs after its previous last input |
+| --- | ---: | ---: | ---: |
+| Previous notebook | 41 | 9 | 0 |
+| Previous + touching digits | 46 | 10 | 5 |
+| Two-picture digs + touching digits | 92 | 7 | 18 |
+| Two-picture digs + corrected 8 + touching digits | 107 | 8 | 16 |
+
+I installed the counter fix. It made five more verified digs after the old notebook stopped. At 562.0 seconds it bought another smelter, taking the stone balance from 64 to 59. The 107-dig version built eight structures, one short of the nine required to replace the previous notebook. The unchanged notebook reproduced all 2,999 pictures and moves from its earlier run. Reading its final 57 correctly recovered one old dig, which brought the baseline from 40 to 41. All four runs use that same scoring method.
+
+All **11,996 scheduled pictures** arrived, with zero game or input errors. Every run recorded at least 599 seconds of continuous battle. The practice gateway supplied no competition score. Two earlier attempts missed observations. The first baseline missed 3 pictures and the first corrected-8 run missed 1. I repeated both ten-minute runs with the same frozen notebooks and seed. The public ledger keeps both incomplete attempts. [Pictures, code and selection rules](benchmarks/cavebots/touching-digits) · [Complete results](benchmarks/cavebots/touching-digits/results.json) · [Next driving test](https://github.com/lucronn/sdcp/issues/9)
+
 ## Buying the smelter before the agent clicks away
 
 At 250.4 seconds, a smelter cost three energy and the robot had one. At 250.6 it had five. The old notebook clicked another rock. On the identical picture, the revised notebook bought the smelter. The game deducted three energy, two iron and five stone by 251.0 seconds. All earlier pictures and moves matched.

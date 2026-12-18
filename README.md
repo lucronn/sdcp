@@ -8,7 +8,7 @@ On Linux, SDCP gets window geometry and changed regions from the compositor and 
 
 **A 22-second demo.** Two agents click the same unreachable rock. One reads the game's warning and starts its next dig in **1.2 seconds**. The other takes **7.2 seconds**. [Watch the side-by-side](https://github.com/lucronn/sdcp/raw/refs/heads/main/media/cavebots-next-dig.mp4) · [What counted as a dig](PROGRESS.md#when-the-rock-was-out-of-reach)
 
-**Latest experiment.** On the same picture where the old mining agent clicked away, the new one bought a smelter. The game deducted the exact price **0.4 seconds later**. The previous notebook kept its place after the ten-minute comparison. [See the three pictures and results](PROGRESS.md#buying-the-smelter-before-the-agent-clicks-away) · [Live tracker](https://github.com/lucronn/sdcp/milestone/1)
+**Latest experiment.** The mining agent used to stop when the 5 and 7 in its stone counter touched. Fixing the reader took it from **41 to 46 verified digs** and **9 to 10 buildings** in ten minutes. [Original game pictures](PROGRESS.md#reading-57-got-the-robot-moving-again) · [Next racing test](https://github.com/lucronn/sdcp/issues/9)
 
 ## Same driver, same twelve pictures
 
