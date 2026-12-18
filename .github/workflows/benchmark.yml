@@ -44,6 +44,16 @@ jobs:
           diff -u benchmarks/decision-timing/results.json "$RUNNER_TEMP/decision-timing.json"
       - name: Join the original client and server clocks from two organizer races
         run: python3 benchmarks/decision-timing/rpc-boundaries/check.py
+      - name: Reconcile missed decision points with the organizer's two frame counts
+        run: |
+          study=benchmarks/decision-timing/decision-grid
+          python3 -m unittest discover -s "$study" -p test_grid_receipts.py
+          python3 "$study/contract.py" > "$RUNNER_TEMP/decision-grid-contract.json"
+          diff -u "$study/contract.json" "$RUNNER_TEMP/decision-grid-contract.json"
+          python3 "$study/verify.py" > "$RUNNER_TEMP/decision-grid.json"
+          diff -u "$study/results.json" "$RUNNER_TEMP/decision-grid.json"
+          python3 "$study/qualify.py" > "$RUNNER_TEMP/decision-grid-qualification.json"
+          diff -u "$study/qualification.json" "$RUNNER_TEMP/decision-grid-qualification.json"
       - name: Verify serialized racing observations, field clocks and catalog reuse
         run: |
           python3 benchmarks/decision-timing/race-request-preparation/check.py

@@ -1,5 +1,13 @@
 # Progress log
 
+## Why a 155 ms reply missed a 200 ms turn
+
+The maze asks for a move every 200 ms. On six late replies, the game had already advanced one frame when it handed over the picture. That left **150 ms** to get the reply back. The practice report now uses the organizer’s receipts to tell how many decision points the game had rendered and how many more it counted from elapsed time. All eight missed turns in the earlier VPS run came from that second count. [See where the time went](benchmarks/decision-timing/decision-grid/late-replies.png) · [Frame receipts](benchmarks/decision-timing/decision-grid)
+
+In a fresh VPS comparison, both versions saw the same image and chose to wait. The stock reply took **742 ms**. Reusing the descriptions of the available controls took **44 ms** on that turn. Their median times were both about 27 ms. The stock game scored 66 and missed four turns. Reuse scored 72 and delivered all 239. On Mac, all 239 pictures and moves matched and both games scored 72. [Four game journals](benchmarks/decision-timing/decision-grid/games) · [Issue #22](https://github.com/lucronn/sdcp/issues/22)
+
+In the longer stock check, the VPS delivered **888 of 895** turns. The race and maze had all their turns. CaveBots missed three and Asteroid Capitalist missed four. A separate one-minute CaveBots game delivered all 299. All seven misses came from the organizer’s elapsed-time rule. [Linux qualification](benchmarks/decision-timing/decision-grid/qualification.json)
+
 ## The staircase update is in the competition notebook
 
 My maze agent reached floor 17 with 0.4 seconds left in a two-minute game. The previous notebook reached floor 16. The score went from **384 to 408**. On a second maze, both scored **450**. Across the two layouts the update took all eight matched staircases in **0.6 seconds** each, down from **0.8**. [See both notebooks at the same game clock](benchmarks/maze-start-and-stairs/september.png) · [Four full games](benchmarks/maze-start-and-stairs) · [Issue #27](https://github.com/lucronn/sdcp/issues/27)

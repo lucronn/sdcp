@@ -1,0 +1,51 @@
+{
+  "gates": [
+    {
+      "phase": 1,
+      "exit": 0,
+      "manifest_sha256": "6139f068dc0015edf0ce02323ce3cd83e4ae3dd28289a2bae246c850801b469d",
+      "path": ".state/vps-evidence/phase1-30b3f779d8a3/result.json"
+    },
+    {
+      "phase": 2,
+      "exit": 0,
+      "manifest_sha256": "5e42b99877901b40c39fc6cb7672ce8de6949becbb47087b575ac8bd45e282dd",
+      "path": ".state/vps-evidence/phase2-dc8b49d3debd/result.json"
+    },
+    {
+      "phase": 3,
+      "exit": 0,
+      "manifest_sha256": "cfa5c1480bb9979de40c0406457c1918ec9ff2e2fbef7f222ccadd8422ba030a",
+      "path": ".state/vps-evidence/phase3-35d2bfbbd6ef/result.json"
+    },
+    {
+      "phase": 4,
+      "exit": 0,
+      "manifest_sha256": "7843d3515f97b4b480d6380df2766f32873570273613718718e59c081ecfd9bf",
+      "path": ".state/vps-evidence/phase4-cd5fff9d04d2/result.json"
+    },
+    {
+      "phase": 5,
+      "exit": 0,
+      "manifest_sha256": "d399bad9e0505b0c5e8563c59ed393fbd71c536449c3645aa3ff7209a5a57a1e",
+      "path": ".state/vps-evidence/phase5-be4e0ad3de94/result.json"
+    },
+    {
+      "phase": 6,
+      "exit": 0,
+      "manifest_sha256": "7e4d75d616a1607b6826635811f6d1444b72c175113db9c0c31e6d7644f70b15",
+      "path": ".state/vps-evidence/phase6-28d03de361eb/result.json"
+    }
+  ],
+  "notebook": "bacada55fc092ba6327ca5be43d00954e2e3967a55b03a859b704330388d5d16",
+  "organizer": {
+    "game": "aa9cc269215df001d8c889c0b0d3f5249b01f6578c24002021697320734b1527",
+    "clock": "070cd06303fc877f56c85b0a55d26cb6f3b56a390286b3a9aa216664e08640c2",
+    "rules": {
+      "counted_frame": "def counted_frame(run_frame: int, handed_run: int | None, latency_s: float | None, fps: int) -> int:\n    \"\"\"D2': the frame a reply counts as received at: the frames that had run, or,\n    when the game renders slower than real time, the frames a full-speed game\n    would have run since the observation was handed out (handed_run frames had\n    run then), whichever is later. Without an anchor, the frames that had run.\"\"\"\n    if handed_run is None or latency_s is None:\n        return run_frame\n    return max(run_frame, handed_run + math.floor(max(0.0, latency_s) * fps))",
+      "effect_point": "def effect_point(counted: int, boundary: int, cadence: int) -> int:\n    \"\"\"The grid point a reply takes effect at: the first one after `counted`,\n    never one the driver has already processed.\"\"\"\n    return max(boundary + 1, counted // cadence + 1)"
+    }
+  },
+  "historical_linux": "c58e5d51efef0e84f4ddeda482f51e2107a831d026dc2d50aa7623fd4fe3b5f7",
+  "historical_mac": "1658f95d26fa9e14083bbbfebe749a844982d52a33ac3d69eb1fd6827641476c"
+}
