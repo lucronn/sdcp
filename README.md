@@ -1,0 +1,27 @@
+# SDCP · Semantic Draw Call Projection
+
+I’m building a faster way for an AI agent to use a desktop. A model can spend longer looking at a screenshot than the screen spends looking like that. SDCP reads visible changes locally and gives the model measurements it can use to choose its next move.
+
+On Linux, SDCP gets window geometry and changed regions from the compositor and requests pixels when it needs to read an area. In a game that supplies only screenshots, I use the same idea one step later. A local reader measures what’s visible in the frame. The model still decides which keys to press.
+
+## Same driver, same twelve pictures
+
+I gave GPT-6.2 Sol twelve racing-game frames twice. On one pass it saw each screenshot. On the other it got the car position, lane markings and colored objects measured from those exact pixels. I kept the model, instructions, controls, service tier and reasoning setting the same.
+
+| What I measured | Screenshot | SDCP |
+| --- | ---: | ---: |
+| Median time to return a valid move | 1.83 s | 1.08 s |
+| Observation bytes across 12 turns | 82,926 | 3,898 |
+| Valid replies | 12/12 | 12/12 |
+
+SDCP returned a move sooner on 11 of 12 pictures. In four live races, each approach won once. Reading the road faster is apparently easier than driving on it. [Download the 26-second comparison](https://github.com/lucronn/sdcp/releases/download/race-comparison/same-model-race.mp4) · [Inspect the finish screens](media/score-cards.png)
+
+[![Side-by-side replay of the screenshot and SDCP drivers](media/race-preview.jpg)](https://github.com/lucronn/sdcp/releases/download/race-comparison/same-model-race.mp4)
+
+The latency includes building the observation, waiting for the model and checking its reply. The byte counts cover the observation content alone. These are local practice results from Kaggle’s Generalist Gaming Agent competition. [Individual timings](benchmarks/matched-turns.csv) · [Competition](https://www.kaggle.com/competitions/generalist-gaming-agent)
+
+## Check the numbers
+
+Download or clone this repository and run `python3 benchmarks/check_race.py`. It uses the Python standard library and pairs the two observations by their original frame and image hash.
+
+I publish measured changes here, including trials I decide to keep out of the competition notebook. [Progress log](PROGRESS.md) · [Open work](https://github.com/lucronn/sdcp/issues)
