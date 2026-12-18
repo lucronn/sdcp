@@ -145,6 +145,16 @@ jobs:
           diff -u "$study/decision.json" "$RUNNER_TEMP/april-turn.json"
       - name: Extract a participant into a relative runtime directory
         run: python3 -m unittest discover -s benchmarks/maze-exact-reuse/selected-notebook -p 'test_extract_runtime.py'
+      - name: Verify the first changed maze turn and both flower detours
+        run: |
+          study=benchmarks/maze-next-floor
+          py="$RUNNER_TEMP/ship-motion/bin/python"
+          "$py" "$study/compare.py" --initial-april > "$RUNNER_TEMP/maze-first-april.json"
+          diff -u "$study/first-april.json" "$RUNNER_TEMP/maze-first-april.json"
+          "$py" "$study/detours.py" > "$RUNNER_TEMP/maze-detours.json"
+          diff -u "$study/detours.json" "$RUNNER_TEMP/maze-detours.json"
+          "$py" "$study/cross_host.py" > "$RUNNER_TEMP/maze-linux-prefix.json"
+          diff -u "$study/cross-host.json" "$RUNNER_TEMP/maze-linux-prefix.json"
   replay:
     runs-on: ubuntu-latest
     steps:
