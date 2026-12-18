@@ -4,6 +4,8 @@ I’m building a faster way for an AI agent to use a desktop. A model can spend 
 
 On Linux, SDCP gets window geometry and changed regions from the compositor and requests pixels when it needs to read an area. In a game that supplies only screenshots, I use the same idea one step later. A local reader measures what’s visible in the frame. The model still decides which keys to press.
 
+**Latest maze result.** Remembering earlier visits raised the best retry score from **216 to 228** on an independent maze. Both notebooks peaked at 264 overall. [Scores, pictures and selection decision](PROGRESS.md#room-memory-passed-its-independent-test)
+
 ## Same driver, same twelve pictures
 
 I gave GPT-6.2 Sol twelve racing-game frames twice. On one pass it saw each screenshot. On the other it got the car position, lane markings and colored objects measured from those exact pixels. I kept the model, instructions, controls, service tier and reasoning setting the same.

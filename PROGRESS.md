@@ -1,10 +1,20 @@
 # Progress log
 
-## Remembering a maze room
+## Room memory passed its independent test
+
+On the September practice maze, each notebook played ten minutes and started six attempts. Both reached **264** overall. After two verified restarts, the best score rose from **216 to 228** with room memory, a **5.6% improvement**. Before running the test, I set the bar at a 5% retry improvement with no loss in the overall peak. I selected the room-memory notebook for local competition practice. [Test and release criteria](https://github.com/lucronn/sdcp/issues/1)
+
+The first 1,194 decisions matched. At 239 seconds, the trial pressed left while the old notebook waited. Both entered that room with 44 battery and collected three nutrients. The original left with 42 battery and the trial with 46. Across both runs, I replayed all 5,998 decisions from the original screenshots. [Scores and picture hashes](benchmarks/maze-attempts.csv) · [Original peak pictures](benchmarks/maze-peaks)
+
+![Highest visible score on each of the six attempts for the existing and room-memory notebooks](benchmarks/maze-attempts.png)
+
+Run `python3 benchmarks/check_maze.py` to check the restart sequence, the peak-picture hashes and the overall and retry scores.
+
+## First room-memory trial
 
 I tested whether the agent could use what happened on its last visit to a room. On the October practice maze, its best score in ten minutes went from **110 to 192**. On the August maze, both versions scored **1,350** in four minutes and made the same 1,199 moves. The August run never restarted, so it couldn’t test the feature I was trying to measure. [See both routes through the first affected room](media/maze-room.png)
 
-I kept the existing notebook selected. For the independent test I chose the maze order before playing. The trial needs to preserve the best overall score and improve the best score after two verified restarts by at least 5%.
+I kept the existing notebook selected at that point and chose the order of the independent mazes before playing.
 
 ## A model drives with two ways of seeing
 
