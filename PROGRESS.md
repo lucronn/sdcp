@@ -1,5 +1,9 @@
 # Progress log
 
+## Taking the battery beside the player
+
+The maze agent walked past a battery on floor 6. I tried the other arrow. On the same picture, the selected agent went up and its charge fell from 20 to 19. The trial turned right and reached 25. It arrived on the next floor 1.2 seconds earlier and scored **408 instead of 384** over two minutes. The June maze tied at **312**. The combined gain was **3.45%**, below my 5% selection threshold. [See both moves on the original screen](benchmarks/maze-adjacent-batteries/pickup.png) · [Four complete games](benchmarks/maze-adjacent-batteries) · [Issue #23](https://github.com/lucronn/sdcp/issues/23)
+
 ## The maze finished resizing before the delay
 
 I timed the maze reader while the selected agent played. The Mac and Linux VM each received all 149 maze turns and reached 35 points on floor 5. On the Linux VM, one turn used 110 ms of CPU. The two image resizes took 9 ms. In a separate run, a line-by-line clock caught 86 ms between the resize function's return event and the caller getting the image back. Linux charged 85.5 ms of that interval to kernel work. [Original turns, pictures and clocks](benchmarks/decision-timing/live-maze-reader) · [Issue #22](https://github.com/lucronn/sdcp/issues/22)

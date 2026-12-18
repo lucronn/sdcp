@@ -1,0 +1,66 @@
+--- a/agent.py
++++ b/agent.py
+@@ -1403,6 +1403,51 @@
+     return first_step or recharge_step or dungeon_direction(cells, player, stairs)
+
+
++def adjacent_charge_choice(cells, player, stairs, hud, key, obs):
++    """Take a visible neighboring battery when it improves the exit and preserves a short flower chase."""
++    charge = hud.get('battery')
++    if key not in DUNGEON_KEYS or type(charge) is not int or not 1 <= charge <= 44:
++        return key
++    neighbors = {move: player + offset for move, offset in zip(DUNGEON_KEYS, (-30, 30, -1, 1))
++                 if 0 <= player + offset < len(cells) and abs((player + offset) % 30 - player % 30) <= 1}
++    original = neighbors.get(key)
++    choices = [(dest, move) for move, dest in neighbors.items() if cells[dest] == 'b']
++    if original is None or cells[original] != '.' or not choices:
++        return key
++    prior = getattr(obs, 'last_action', None) or {}
++    frame = getattr(obs, 'frame', None)
++    if (prior.get('ok') is not True or type(frame) is not int or prior.get('frame') != frame
++            or any(prior.get(field) for field in ('dropped', 'error', 'notice', 'replaced'))):
++        return key
++    floor, food = hud.get('floor'), hud.get('nutrients')
++    if (type(floor) is not int or type(food) is not int or min(floor, food) < 1
++            or hud.get('score') != floor * food or len(cells) != DUNGEON_WIDTH * DUNGEON_HEIGHT
++            or cells.count('@') != 1 or cells.count('>') != 1 or set(cells) - set('#.@bf>')):
++        return key
++    batteries = tuple(i for i, cell in enumerate(cells) if cell == 'b')
++    if len(batteries) > 5:
++        return key
++    walls = bytes(cell == '#' for cell in cells)
++    exit_charge, length = (_waypoint_charge(walls, batteries, original, stairs, charge - 1)[:2]
++                           if charge > 1 else (-1, 0))
++    best = exit_charge, -length
++    flowers = [i for i, cell in enumerate(cells) if cell == 'f'
++               and abs(i % DUNGEON_WIDTH - player % DUNGEON_WIDTH)
++               + abs(i // DUNGEON_WIDTH - player // DUNGEON_WIDTH) <= 5]
++    if flowers:
++        blocked = tuple(2 if i == stairs else wall for i, wall in enumerate(walls))
++        _, intercept = flower_intercept_board(blocked)
++        original_chances = [intercept(original, flower, 3) for flower in flowers]
++    for dest, move in choices:
++        remaining = tuple(i for i in batteries if i != dest)
++        future, steps = _waypoint_charge(walls, remaining, dest, stairs, charge + 5)[:2]
++        if future < 0 or (future, -steps) <= best:
++            continue
++        if flowers and any(intercept(dest, flower, 3) < chance
++                           for flower, chance in zip(flowers, original_chances)):
++            continue
++        key, best = move, (future, -steps)
++    return key
+ def bloom_parity_move(cells, player, stairs, charge, radius, approach):
+     """Spend a turn at a wall to change parity with a moving flower."""
+     if charge is None or charge < 2 or not any(c == 'f' for c in cells):
+@@ -2130,8 +2175,10 @@
+                 key = dungeon_charge_route(cells, player, stairs, hud.get('battery'))
+             else:
+                 key = dungeon_direction(cells, player, stairs)
++        original_key = key
++        key = adjacent_charge_choice(pictured_cells, player, stairs, hud, key, obs)
+         budget_move = self.room_memory.reserves.route(cells, player, stairs, charge, key, self.chase.heading)
+-        redirected = budget_move is not None and budget_move != key
++        redirected = original_key != key or (budget_move is not None and budget_move != key)
+         key = budget_move or key
+         if key and food is not None and floor is not None:
+             offset = {'ArrowUp': -DUNGEON_WIDTH, 'ArrowDown': DUNGEON_WIDTH,
