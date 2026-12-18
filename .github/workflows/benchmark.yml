@@ -55,3 +55,7 @@ jobs:
         run: |
           if ! command -v ffmpeg >/dev/null; then sudo apt-get update && sudo apt-get install -y ffmpeg; fi
           "$RUNNER_TEMP/sdcp-replay/bin/python" benchmarks/race-reply-window/full_film.py
+      - name: Check the local restart on twelve archived races and delayed replies
+        run: |
+          "$RUNNER_TEMP/sdcp-replay/bin/python" benchmarks/race-local-restart/test_restart.py
+          "$RUNNER_TEMP/sdcp-replay/bin/python" benchmarks/race-local-restart/archive_check.py
