@@ -26,7 +26,7 @@ I also timed the dashboard reading a selected label in a real Linux window. From
 
 ## Check the numbers
 
-Download or clone this repository and run `python3 benchmarks/check_race.py`. It uses the Python standard library and pairs the two observations by their original frame and image hash.
+Download or clone this repository and run `python3 benchmarks/check_race.py`. It uses the Python standard library and pairs the two observations by their original frame and image hash. GitHub reruns both the timing check and the pixel reader with each update. [Benchmark runs](https://github.com/lucronn/sdcp/actions/workflows/benchmark.yml)
 
 To see what the model received, run the pixel reader on an original screenshot. Its only dependency is Pillow. The last command checks all twelve results, byte for byte, against the measurements recorded during the race benchmark. [Example screenshot](benchmarks/frames/248.jpg) · [Reader source](benchmarks/road_pixels.py)
 

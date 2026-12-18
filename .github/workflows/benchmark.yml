@@ -1,0 +1,19 @@
+name: Replay the public benchmark
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Recalculate the paired timings
+        run: python3 benchmarks/check_race.py
+      - name: Reproduce the twelve observations from the original pixels
+        run: |
+          python3 -m venv "$RUNNER_TEMP/sdcp-replay"
+          "$RUNNER_TEMP/sdcp-replay/bin/python" -m pip install Pillow
+          "$RUNNER_TEMP/sdcp-replay/bin/python" benchmarks/road_pixels.py --verify
