@@ -1,0 +1,61 @@
+--- a/agent.py
++++ b/agent.py
+@@ -691,6 +691,7 @@
+         self.squares = ()
+         self.next_car = None
+         self.next_full_health = None
++        self.next_reserve = None
+         self.speed = TRACK_SPEED
+         self.pending = None
+ 
+@@ -698,6 +699,16 @@
+         full = player is not None and .98 <= player[2] <= 1 and 1 <= cadence <= 8
+         confirmed = full and (frame, cadence) == self.next_full_health
+         self.next_full_health = (frame + cadence, cadence) if full else None
++        return confirmed
++
++    def confirm_steady_reserve(self, player, frame, cadence):
++        # At most one row's worth of the 11-by-13 sample can be unfilled.
++        fill = player[2] if player is not None else 0
++        if not (12 / 13 <= fill < .98 and 1 <= cadence <= 8):
++            self.next_reserve = None
++            return False
++        confirmed = self.next_reserve == (frame, cadence, fill)
++        self.next_reserve = (frame + cadence, cadence, fill)
+         return confirmed
+ 
+     def observe(self, mask, frame, obs=None):
+@@ -785,6 +796,7 @@
+     if image is None:
+         if scroll is not None:
+             scroll.next_full_health = None
++            scroll.next_reserve = None
+         return Action('skip', {})
+     colors = race_colors(image)
+     # Only the menu has large blue lettering across the top of the field.
+@@ -797,6 +809,8 @@
+     player = track_player(colors.car, colors.filled, near)
+     cadence = obs.info['grid_frames']
+     confirmed_full = scroll is not None and scroll.confirm_full_health(player, obs.frame, cadence)
++    steady_reserve = scroll is not None and scroll.confirm_steady_reserve(player, obs.frame, cadence)
++    can_take_contact = confirmed_full or steady_reserve
+     if scroll is not None:
+         scroll.next_car = None
+         if player and 1 <= cadence <= 8:
+@@ -815,14 +829,14 @@
+     # orange pixel can extend a confirmed core by one observed neighbor.
+     fringe = confirmed_road_edges(hazards, colors.mixed)
+     directions = track_course(line, fringe, pickups, player, obs, scroll_speed,
+-                              hit_cost=.75 if confirmed_full else 15)
++                              hit_cost=.75 if can_take_contact else 15)
+     if directions:
+         if not any(directions):
+             return Action('skip', {})
+         keys = ([], ['ArrowLeft'], ['ArrowRight'], ['ArrowUp'], ['ArrowDown'])
+         return Action('sequence', {'steps': race_key_steps(keys[direction] for direction in directions)})
+     directions = track_route(line, hazards, pickups, player, cadence, pending_track_motion(obs, cadence), scroll_speed,
+-                             hit_cost=.75 if confirmed_full else 14)
++                             hit_cost=.75 if can_take_contact else 14)
+     if not any(directions):
+         return Action('skip', {})
+     return Action('sequence', {'steps': direction_steps(directions, 'ArrowLeft', 'ArrowRight')})

@@ -1,5 +1,11 @@
 # Progress log
 
+## An early racing lead disappears
+
+I let the racer hold the scoring stripe with one row missing from its health bar. It led **47–45** after eight seconds. By 19 seconds its counter had read 94 on ten consecutive turns. The two-minute practice race ended **700–686** in favor of the current racer. Both answered all 599 turns. [See the cars and the score gap](benchmarks/racing-reserve/stripe.png)
+
+The candidate won eight of 12 generated courses and gained 30 points across them. I kept the current racer on both machines after checking the organizer run. [Game pictures, controls and scores](benchmarks/racing-reserve) · [Issue #28](https://github.com/lucronn/sdcp/issues/28)
+
 ## Less CPU for the same 16 maze moves
 
 The maze agent now has a candidate reader that reuses a filtered section when every source pixel contributing to it is unchanged. On 16 saved pictures, total decision CPU fell from **281 to 159 ms on the VPS** and **119 to 71 ms on Mac**. The full agent made the same moves. Across another check of 285 observations per host, every resized board matched a fresh resize. [Original frame and timings](benchmarks/maze-exact-reuse/selected-notebook/opening-cpu.png)

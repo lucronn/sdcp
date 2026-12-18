@@ -37,6 +37,10 @@ jobs:
           diff -u benchmarks/racing-health/short-results.json "$RUNNER_TEMP/racing-health-short.json"
           "$RUNNER_TEMP/ship-motion/bin/python" benchmarks/racing-health/check.py > "$RUNNER_TEMP/racing-health.json"
           diff -u benchmarks/racing-health/results.json "$RUNNER_TEMP/racing-health.json"
+      - name: Verify the two racing reserve trials and replay twelve pairs of generated courses
+        run: |
+          "$RUNNER_TEMP/ship-motion/bin/python" benchmarks/racing-reserve/check.py > "$RUNNER_TEMP/racing-reserve.json"
+          diff -u benchmarks/racing-reserve/results.json "$RUNNER_TEMP/racing-reserve.json"
       - name: Pair participant timers with the original practice relay observations
         run: |
           python3 -m unittest discover -s benchmarks/decision-timing -p test_practice_timing.py
