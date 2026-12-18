@@ -1,6 +1,5 @@
 """Draw two actual maze pictures and the charge measured after each flower detour."""
 
-from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 from detours import APRIL, HERE, read_picture, study, walking_distances

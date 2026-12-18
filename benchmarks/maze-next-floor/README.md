@@ -8,6 +8,8 @@ The selected agent caught both flowers in these pictures. On floor five the deto
 
 The VPS trial matched all 815 Mac actions and all 778 comparable boards and counters. Only two JPEGs had identical bytes. The Linux organizer hit its wall-time limit after 163.15 of the requested 200 game seconds. This covered the first changed turn on floor five. [Cross-host comparison](cross-host.json)
 
+The agent had seen the profitable floor-five detour before. All 600 pictured cells matched an earlier visit, including the moving flowers. On that visit it started with 20 charge, dipped to 17 and reached the next floor with 25. The later selected run started with 12, dipped to 9 and reached it with 17. The first two arrows were in a different order. The last eight replies and nine pictured boards matched. A separate 65-second Linux run reproduced all eight sampled earlier pictures as the same tiles and HUD readings. [Earlier route and action receipts](prior-visit.json) · [Original earlier picture](prior-visit/816.jpg)
+
 On one April retry the agent stood three steps from the stairs with 25 charge. It turned left toward a moving flower. That left a route to the exit with at most 20 charge from stationary pickups. It actually entered the next floor with 20. Crossing that floor with one charge left required 21. [Original April picture and receipt](../maze-reserves/current-april)
 
 I built a trial that remembers the next room it actually saw and how much charge it needed to cross it. The trial checks that amount before making a detour. It still takes a flower in an adjacent square. If the same opening leads to different rooms, it stops using that prediction. [Participant patch](reserve.patch)

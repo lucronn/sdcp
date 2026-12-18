@@ -98,8 +98,10 @@ def verify():
         and hud == first["hud"]
     )
     common = [(r, by_frame[r["frame"]]) for r in rows if r["frame"] in by_frame]
-    actions = lambda t: (t["tool"], t["params"])
-    different = [a["frame"] for a, b in common if actions(a) != actions(b)]
+    different = [
+        a["frame"] for a, b in common
+        if (a["tool"], a["params"]) != (b["tool"], b["params"])
+    ]
     boards = [
         (a, b)
         for a, b in common
