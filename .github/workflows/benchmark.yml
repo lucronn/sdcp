@@ -59,3 +59,9 @@ jobs:
         run: |
           "$RUNNER_TEMP/sdcp-replay/bin/python" benchmarks/race-local-restart/test_restart.py
           "$RUNNER_TEMP/sdcp-replay/bin/python" benchmarks/race-local-restart/archive_check.py
+      - name: Reconcile the six hosted and offline practice races
+        run: |
+          "$RUNNER_TEMP/sdcp-replay/bin/python" benchmarks/race-local-restart/verify_live.py
+          "$RUNNER_TEMP/sdcp-replay/bin/python" benchmarks/race-local-restart/score_plateaus.py
+      - name: Compare all 7,200 board pictures with the three-driver replay
+        run: '"$RUNNER_TEMP/sdcp-replay/bin/python" benchmarks/race-local-restart/verify_film.py'

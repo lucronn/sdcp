@@ -1,5 +1,22 @@
 # Progress log
 
+## Restarting while GPT is busy
+
+On course A, GPT’s first reply took **67.2 seconds**. The race lasted 60 seconds. The car reached the finish at 8.25 seconds and stayed there. With the local restart enabled, it got back on the road eight times on that course. Both versions peaked at 46 points.
+
+| Six one-minute races | GPT restart | Local restart + GPT | Competition notebook |
+| --- | ---: | ---: | ---: |
+| Course A peak | 46 | 46 | 346 |
+| Course B peak | 63 | 46 | 346 |
+| Mean finish-to-road wait, capped at 4 s | 3.36 s | 0.37 s | No finishes |
+| Finishes that returned to the road | 2 of 4 | 17 of 17 | No finishes |
+| Model calls during play | 17 | 30 | 0 |
+| Accepted inputs other than skip | 8 | 31 | 124 |
+
+The course B peak fell from 63 to 46, so I kept the local restart experimental. The offline notebook scored 346 on each course and remains the competition version. The offline runs shared 873 of 1,200 exact pictures and 298 of 299 choices. The seed change gave this notebook two very similar drives.
+
+[Watch all six races in 2:06](https://github.com/lucronn/sdcp/raw/refs/heads/main/media/restarting-a-race.mp4) · [Original pictures, model replies and controls](benchmarks/race-local-restart) · [Selection rule recorded before the races](https://github.com/lucronn/sdcp/issues/11#issuecomment-7833629782)
+
 ## When GPT steered on the finish screen
 
 In the first intercepted reply, GPT saw the road at 5s. At 6s the latest two pictures both showed a 27-point finish. The driver discarded the arrow and asked GPT for a new move. In another attempt, the game stayed on an 85-point finish for **25.35 seconds**. The offline notebook chose Space on the same original picture. The hosted driver was still waiting.
