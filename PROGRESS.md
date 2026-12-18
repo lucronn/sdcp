@@ -1,5 +1,9 @@
 # Progress log
 
+## The maze kept its stairs
+
+I kept the full-size picture and stopped resizing the parts that hadn't changed. On a typical turn, only 3.1% of the board needed the filter again. The Linux reader went from 12.67 ms to 7.44 ms of CPU per changed picture. All 269 test observations produced the same pixels on both machines. [See where the work went](benchmarks/maze-exact-reuse).
+
 ## The maze lost its stairs
 
 I tried reading maze pictures at half size. On floor 36 it turned the stairs into a wall. Same on floor 6. The HUD survived all 119 checks, but eight boards changed, so I kept the existing reader. [See both pictures and reproduce the eight differences](benchmarks/maze-board-scale).
