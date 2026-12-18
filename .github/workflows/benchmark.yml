@@ -48,6 +48,11 @@ jobs:
         run: |
           python3 benchmarks/decision-timing/race-request-preparation/check.py
           python3 benchmarks/decision-timing/race-request-preparation/opening-profile/check.py
+      - name: Reconcile clocks inside the selected notebook's live maze turns
+        run: |
+          python3 benchmarks/decision-timing/live-maze-reader/check.py
+          python3 benchmarks/decision-timing/live-maze-reader/check_lines.py
+          python3 benchmarks/decision-timing/live-maze-reader/check_blocks.py
       - name: Rebuild Cavebots counter readings from original RGB strips and check the notebook choice
         run: |
           "$RUNNER_TEMP/ship-motion/bin/python" benchmarks/cave-counter-reuse/check.py > "$RUNNER_TEMP/cave-counter-reuse.json"

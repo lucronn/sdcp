@@ -1,5 +1,11 @@
 # Progress log
 
+## The maze finished resizing before the delay
+
+I timed the maze reader while the selected agent played. The Mac and Linux VM each received all 149 maze turns and reached 35 points on floor 5. On the Linux VM, one turn used 110 ms of CPU. The two image resizes took 9 ms. In a separate run, a line-by-line clock caught 86 ms between the resize function's return event and the caller getting the image back. Linux charged 85.5 ms of that interval to kernel work. [Original turns, pictures and clocks](benchmarks/decision-timing/live-maze-reader) · [Issue #22](https://github.com/lucronn/sdcp/issues/22)
+
+I tried keeping two image buffers for reuse. The agent made the same 100 replay moves. Five moves took 1.9% more CPU on Mac and 4.7% more on Linux. I kept the default. [Allocator comparison](benchmarks/decision-timing/live-maze-reader#trying-two-reusable-image-blocks)
+
 ## The car already knew its controls
 
 The racing gateway was serializing the same list of controls five times a second. I added a local practice switch to reuse it. Median preparation CPU fell from 1.48 to 0.73 ms on Mac and from 1.38 to 0.71 ms on Linux. Across four races, all 596 outgoing requests matched a fresh stock rebuild. Both drivers made the same 149 moves and scored 169 in each comparison. The median reply arrived about half a millisecond sooner. The 95th-percentile reply took slightly longer on both machines. [Races, CPU measurements and the switch](benchmarks/decision-timing/race-request-preparation) · [Issue #22](https://github.com/lucronn/sdcp/issues/22)

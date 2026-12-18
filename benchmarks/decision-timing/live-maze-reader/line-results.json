@@ -1,0 +1,395 @@
+{
+  "games": {
+    "off_line": {
+      "received": 149,
+      "missing": []
+    },
+    "blarglike": {
+      "received": 147,
+      "missing": [
+        556,
+        560
+      ]
+    }
+  },
+  "before_gap": [
+    {
+      "frame": 552,
+      "end_ns": [
+        168037,
+        168085
+      ],
+      "relay_ms": 537.864,
+      "following_missing": [
+        556,
+        560
+      ],
+      "inclusive_cpu_ns": {
+        "participant": 168085,
+        "navigator": 69921,
+        "scene": 0,
+        "normalize": 0,
+        "read_hud": 0,
+        "read_tiles": 0,
+        "decode": 0,
+        "changed_strips": 0,
+        "resize": 0,
+        "rows": 0
+      },
+      "exclusive_cpu_ns": {
+        "participant": 98164,
+        "navigator": 69921,
+        "scene": 0,
+        "normalize": 0,
+        "read_hud": 0,
+        "read_tiles": 0,
+        "decode": 0,
+        "changed_strips": 0,
+        "resize": 0,
+        "rows": 0
+      },
+      "gc_ns": [
+        0,
+        0
+      ],
+      "gc_by_stage_cpu_ns": {}
+    }
+  ],
+  "maze_pictured_peak": 35,
+  "maze_floor_at_peak": 5,
+  "notebook": "c0e60bc61da8019c0439771dec8b14a345e7a92316f065451f841488afed65e8",
+  "same_five_opening_pictures_and_controls": true,
+  "normalizations": 117,
+  "totals": {
+    "wall_ns": 1198729195,
+    "thread_ns": 990354677,
+    "user_us": 828903,
+    "system_us": 143456,
+    "minor_faults": 4707,
+    "major_faults": 0,
+    "voluntary_switches": 1,
+    "involuntary_switches": 316
+  },
+  "top_normalizations": [
+    {
+      "frame": 44,
+      "all": {
+        "wall_ns": 103154534,
+        "thread_ns": 97081790,
+        "user_us": 10738,
+        "system_us": 85592,
+        "minor_faults": 0,
+        "major_faults": 0,
+        "voluntary_switches": 0,
+        "involuntary_switches": 3
+      },
+      "stage_cpu_ns": 97109292,
+      "measured_agent_cpu_ns": 103283062,
+      "costliest": [
+        {
+          "line": "return",
+          "text": "return",
+          "wall_ns": 90162478,
+          "thread_ns": 86298804,
+          "user_us": 0,
+          "system_us": 85541,
+          "minor_faults": 0,
+          "major_faults": 0,
+          "voluntary_switches": 0,
+          "involuntary_switches": 1
+        },
+        {
+          "line": "1029",
+          "text": "self.horizontal = full.resize((size[0], height), Image.Resampling.BILINEAR,",
+          "wall_ns": 6650044,
+          "thread_ns": 6584202,
+          "user_us": 6576,
+          "system_us": 0,
+          "minor_faults": 0,
+          "major_faults": 0,
+          "voluntary_switches": 0,
+          "involuntary_switches": 1
+        },
+        {
+          "line": "1049",
+          "text": "return self.horizontal.resize(size, Image.Resampling.BILINEAR,",
+          "wall_ns": 2636383,
+          "thread_ns": 2636374,
+          "user_us": 2590,
+          "system_us": 51,
+          "minor_faults": 0,
+          "major_faults": 0,
+          "voluntary_switches": 0,
+          "involuntary_switches": 0
+        }
+      ]
+    },
+    {
+      "frame": 40,
+      "all": {
+        "wall_ns": 25029876,
+        "thread_ns": 14403010,
+        "user_us": 6036,
+        "system_us": 8201,
+        "minor_faults": 703,
+        "major_faults": 0,
+        "voluntary_switches": 0,
+        "involuntary_switches": 6
+      },
+      "stage_cpu_ns": 14423437,
+      "measured_agent_cpu_ns": 19078641,
+      "costliest": [
+        {
+          "line": "1029",
+          "text": "self.horizontal = full.resize((size[0], height), Image.Resampling.BILINEAR,",
+          "wall_ns": 20120013,
+          "thread_ns": 9573190,
+          "user_us": 1483,
+          "system_us": 8068,
+          "minor_faults": 703,
+          "major_faults": 0,
+          "voluntary_switches": 0,
+          "involuntary_switches": 5
+        },
+        {
+          "line": "1049",
+          "text": "return self.horizontal.resize(size, Image.Resampling.BILINEAR,",
+          "wall_ns": 3321083,
+          "thread_ns": 3240429,
+          "user_us": 3245,
+          "system_us": 2,
+          "minor_faults": 0,
+          "major_faults": 0,
+          "voluntary_switches": 0,
+          "involuntary_switches": 1
+        },
+        {
+          "line": "1028",
+          "text": "full = packed.rows(0,height) if packed is not None else image",
+          "wall_ns": 1037637,
+          "thread_ns": 1037635,
+          "user_us": 941,
+          "system_us": 95,
+          "minor_faults": 0,
+          "major_faults": 0,
+          "voluntary_switches": 0,
+          "involuntary_switches": 0
+        }
+      ]
+    },
+    {
+      "frame": 4,
+      "all": {
+        "wall_ns": 14301958,
+        "thread_ns": 14075433,
+        "user_us": 6110,
+        "system_us": 7699,
+        "minor_faults": 560,
+        "major_faults": 0,
+        "voluntary_switches": 0,
+        "involuntary_switches": 4
+      },
+      "stage_cpu_ns": 14095931,
+      "measured_agent_cpu_ns": 31032881,
+      "costliest": [
+        {
+          "line": "1029",
+          "text": "self.horizontal = full.resize((size[0], height), Image.Resampling.BILINEAR,",
+          "wall_ns": 8173165,
+          "thread_ns": 8006934,
+          "user_us": 4083,
+          "system_us": 3918,
+          "minor_faults": 193,
+          "major_faults": 0,
+          "voluntary_switches": 0,
+          "involuntary_switches": 2
+        },
+        {
+          "line": "1049",
+          "text": "return self.horizontal.resize(size, Image.Resampling.BILINEAR,",
+          "wall_ns": 3806149,
+          "thread_ns": 3745839,
+          "user_us": 7,
+          "system_us": 3739,
+          "minor_faults": 337,
+          "major_faults": 0,
+          "voluntary_switches": 0,
+          "involuntary_switches": 2
+        },
+        {
+          "line": "1028",
+          "text": "full = packed.rows(0,height) if packed is not None else image",
+          "wall_ns": 1518925,
+          "thread_ns": 1518964,
+          "user_us": 1517,
+          "system_us": 0,
+          "minor_faults": 30,
+          "major_faults": 0,
+          "voluntary_switches": 0,
+          "involuntary_switches": 0
+        }
+      ]
+    },
+    {
+      "frame": 52,
+      "all": {
+        "wall_ns": 16167195,
+        "thread_ns": 13858303,
+        "user_us": 13618,
+        "system_us": 210,
+        "minor_faults": 156,
+        "major_faults": 0,
+        "voluntary_switches": 0,
+        "involuntary_switches": 4
+      },
+      "stage_cpu_ns": 13875836,
+      "measured_agent_cpu_ns": 21023484,
+      "costliest": [
+        {
+          "line": "1029",
+          "text": "self.horizontal = full.resize((size[0], height), Image.Resampling.BILINEAR,",
+          "wall_ns": 10902484,
+          "thread_ns": 8593671,
+          "user_us": 8572,
+          "system_us": 0,
+          "minor_faults": 156,
+          "major_faults": 0,
+          "voluntary_switches": 0,
+          "involuntary_switches": 4
+        },
+        {
+          "line": "1049",
+          "text": "return self.horizontal.resize(size, Image.Resampling.BILINEAR,",
+          "wall_ns": 3411876,
+          "thread_ns": 3411917,
+          "user_us": 3209,
+          "system_us": 210,
+          "minor_faults": 0,
+          "major_faults": 0,
+          "voluntary_switches": 0,
+          "involuntary_switches": 0
+        },
+        {
+          "line": "1028",
+          "text": "full = packed.rows(0,height) if packed is not None else image",
+          "wall_ns": 1267962,
+          "thread_ns": 1267978,
+          "user_us": 1266,
+          "system_us": 0,
+          "minor_faults": 0,
+          "major_faults": 0,
+          "voluntary_switches": 0,
+          "involuntary_switches": 0
+        }
+      ]
+    },
+    {
+      "frame": 12,
+      "all": {
+        "wall_ns": 20987671,
+        "thread_ns": 13826251,
+        "user_us": 10100,
+        "system_us": 3594,
+        "minor_faults": 540,
+        "major_faults": 0,
+        "voluntary_switches": 0,
+        "involuntary_switches": 7
+      },
+      "stage_cpu_ns": 13847169,
+      "measured_agent_cpu_ns": 26673848,
+      "costliest": [
+        {
+          "line": "1029",
+          "text": "self.horizontal = full.resize((size[0], height), Image.Resampling.BILINEAR,",
+          "wall_ns": 11751328,
+          "thread_ns": 7420470,
+          "user_us": 6484,
+          "system_us": 783,
+          "minor_faults": 0,
+          "major_faults": 0,
+          "voluntary_switches": 0,
+          "involuntary_switches": 3
+        },
+        {
+          "line": "1049",
+          "text": "return self.horizontal.resize(size, Image.Resampling.BILINEAR,",
+          "wall_ns": 3245061,
+          "thread_ns": 3109404,
+          "user_us": 3116,
+          "system_us": 1,
+          "minor_faults": 0,
+          "major_faults": 0,
+          "voluntary_switches": 0,
+          "involuntary_switches": 2
+        },
+        {
+          "line": "1028",
+          "text": "full = packed.rows(0,height) if packed is not None else image",
+          "wall_ns": 5452185,
+          "thread_ns": 2757726,
+          "user_us": 0,
+          "system_us": 2751,
+          "minor_faults": 540,
+          "major_faults": 0,
+          "voluntary_switches": 0,
+          "involuntary_switches": 2
+        }
+      ]
+    }
+  ],
+  "frame20": {
+    "frame": 20,
+    "all": {
+      "wall_ns": 12785108,
+      "thread_ns": 12785334,
+      "user_us": 11906,
+      "system_us": 236,
+      "minor_faults": 0,
+      "major_faults": 0,
+      "voluntary_switches": 0,
+      "involuntary_switches": 0
+    },
+    "stage_cpu_ns": 12806734,
+    "measured_agent_cpu_ns": 21094011,
+    "costliest": [
+      {
+        "line": "1029",
+        "text": "self.horizontal = full.resize((size[0], height), Image.Resampling.BILINEAR,",
+        "wall_ns": 7059147,
+        "thread_ns": 7059478,
+        "user_us": 7052,
+        "system_us": 0,
+        "minor_faults": 0,
+        "major_faults": 0,
+        "voluntary_switches": 0,
+        "involuntary_switches": 0
+      },
+      {
+        "line": "1049",
+        "text": "return self.horizontal.resize(size, Image.Resampling.BILINEAR,",
+        "wall_ns": 3354939,
+        "thread_ns": 3354891,
+        "user_us": 3358,
+        "system_us": 0,
+        "minor_faults": 0,
+        "major_faults": 0,
+        "voluntary_switches": 0,
+        "involuntary_switches": 0
+      },
+      {
+        "line": "1028",
+        "text": "full = packed.rows(0,height) if packed is not None else image",
+        "wall_ns": 1048198,
+        "thread_ns": 1048006,
+        "user_us": 1048,
+        "system_us": 0,
+        "minor_faults": 0,
+        "major_faults": 0,
+        "voluntary_switches": 0,
+        "involuntary_switches": 0
+      }
+    ]
+  },
+  "gc_turns": 24,
+  "total_gc_cpu_ns": 52509781
+}
