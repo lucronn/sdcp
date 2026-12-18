@@ -1,5 +1,22 @@
 # Progress log
 
+## One notebook, four full games
+
+I gave the selected notebook ten minutes per game. It made **11,995 decisions** across four independent runs. The short integration test also played all four games in sequence through one notebook server.
+
+| Public practice game | What I could verify |
+| --- | --- |
+| Asteroid Capitalist | **$10,540** across five attempts. Four end cards showed $3,150, $2,340, $2,450 and $2,070. The fifth attempt had $530 when time expired. |
+| Blarglike | **252 points** on the April 17 maze. The best picture shows floor 14 and 18 nutrients. The battery ran out on floor 14 in four attempts. |
+| Cavebots | **At least 599 seconds** of uninterrupted battle on screen, from 0.8 to 599.8 seconds. |
+| Off Line | **3,490 points** on the driving HUD. One scheduled observation was missing during the ten minutes. |
+
+Each game uses its own units. Kaggle’s local gateway withheld the raw competition scores. A separate OCR reader confirmed the five flight amounts, the maze score and the racing score from the original pictures. [Results and picture references](benchmarks/four-games/results.json) · [Decision readings](benchmarks/four-games/readings.csv.gz) · [Independent OCR reads](benchmarks/four-games/independent-ocr.json)
+
+I also fixed what happened when the best race came first. In the archived side-by-side demo, the agent scored **46 at 8.4 seconds**. The final driving screen showed **44**. The last result card said **45**, with **46** listed as the high score. The recorder now saves the actual scoring event. [Original 46-point finish](benchmarks/four-games/earlier-race/peak.jpg) · [Final driving screen](benchmarks/four-games/earlier-race/last-hud.jpg) · [Final result card](benchmarks/four-games/earlier-race/last-card.jpg)
+
+With Pillow installed, run `python3 benchmarks/four-games/check.py` to recalculate the four outcomes, verify the picture hashes and read the racing scores directly from their pixels.
+
 ## Room memory passed its independent test
 
 On the September practice maze, each notebook played ten minutes and started six attempts. Both reached **264** overall. After two verified restarts, the best score rose from **216 to 228** with room memory, a **5.6% improvement**. Before running the test, I set the bar at a 5% retry improvement with no loss in the overall peak. I selected the room-memory notebook for local competition practice. [Test and release criteria](https://github.com/lucronn/sdcp/issues/1)
