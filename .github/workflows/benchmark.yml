@@ -51,3 +51,7 @@ jobs:
         run: |
           "$RUNNER_TEMP/sdcp-replay/bin/python" benchmarks/race-reply-window/test_driver.py
           "$RUNNER_TEMP/sdcp-replay/bin/python" benchmarks/race-reply-window/live.py
+      - name: Check all 4,800 game pictures in the full side-by-side film
+        run: |
+          if ! command -v ffmpeg >/dev/null; then sudo apt-get update && sudo apt-get install -y ffmpeg; fi
+          "$RUNNER_TEMP/sdcp-replay/bin/python" benchmarks/race-reply-window/full_film.py

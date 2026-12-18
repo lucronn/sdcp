@@ -6,7 +6,7 @@ On Linux, SDCP gets window geometry and changed regions from the compositor and 
 
 **Follow the project.** I track experiments in GitHub issues and publish the scores, original pictures and decisions about what shipped. [Milestone tracker](https://github.com/lucronn/sdcp/milestone/1) · [Progress log](PROGRESS.md)
 
-**Latest experiment.** GPT tried to steer after the race had ended. A new check caught 2 replies on a finish screen. Across two races per version, the peak scores added to 169 with the check off and 131 with it on. [Watch the original replay](https://github.com/lucronn/sdcp/raw/refs/heads/main/media/finish-before-steering.mp4) · [Scores and restart times](PROGRESS.md#when-gpt-steered-on-the-finish-screen)
+**Latest experiment.** GPT tried to steer after the race had ended. A new check caught 2 replies on a finish screen. Across two races per version, the peak scores added to 169 with the check off and 131 with it on. [Watch both full courses side by side (2:12)](https://github.com/lucronn/sdcp/raw/refs/heads/main/media/racing-progress-full.mp4) · [Six-second example](https://github.com/lucronn/sdcp/raw/refs/heads/main/media/finish-before-steering.mp4) · [Scores and restart times](PROGRESS.md#when-gpt-steered-on-the-finish-screen)
 
 **A 22-second demo.** Two agents click the same unreachable rock. One reads the game's warning and starts its next dig in **1.2 seconds**. The other takes **7.2 seconds**. [Watch the side-by-side](https://github.com/lucronn/sdcp/raw/refs/heads/main/media/cavebots-next-dig.mp4) · [What counted as a dig](PROGRESS.md#when-the-rock-was-out-of-reach)
 

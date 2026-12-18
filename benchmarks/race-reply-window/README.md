@@ -1,5 +1,22 @@
 # When the steering reaches the finish screen
 
+## Full side-by-side replay
+
+[![Both drivers on the first course](../../media/racing-progress-full.jpg)](https://github.com/lucronn/sdcp/raw/refs/heads/main/media/racing-progress-full.mp4)
+
+The 2:12 film plays both complete one-minute courses at game speed. The left driver forwards every completed model reply. The right driver can discard an old steering command when the latest game pictures show a finish. Both use the same GPT and SDCP road measurements.
+
+| Time | In the film |
+| --- | --- |
+| 0:00 | Earlier screenshot timing test |
+| 0:05 | Course A starts |
+| 0:11 | Steering arrives on the 27-point finish screen |
+| 0:29 | The 25-second wait on the 85-point finish |
+| 1:05 | Course B starts |
+| 2:05 | Scores and restart times |
+
+With FFmpeg, Python and Pillow installed, run `python3 benchmarks/race-reply-window/full_film.py` to compare both decoded boards with all 4,800 original game pictures in order.
+
 ## Four live races
 
 The guard discarded **2** steering replies on confirmed finish screens. Stale steering reached the game 2 times with the guard switched off and 0 with it on. Mean time back to the road was **2.96 seconds** and **2.34 seconds**, respectively, using the four-second cap. Course B fell from 91 points to 46, so the candidate stays in the practice driver.

@@ -11,7 +11,7 @@ The guard discarded **2** steering replies on confirmed finish screens. Stale st
 | Course A peak | 78 | 85 |
 | Course B peak | 91 | 46 |
 
-[Watch the intercepted steering reply](https://github.com/lucronn/sdcp/raw/refs/heads/main/media/finish-before-steering.mp4) · [See the measurements and original game frames](benchmarks/race-reply-window) · [Next experiment](https://github.com/lucronn/sdcp/issues/11)
+[Watch the full 2:12 comparison](https://github.com/lucronn/sdcp/raw/refs/heads/main/media/racing-progress-full.mp4) · [See the six-second interception](https://github.com/lucronn/sdcp/raw/refs/heads/main/media/finish-before-steering.mp4) · [See the measurements and original game frames](benchmarks/race-reply-window) · [Next experiment](https://github.com/lucronn/sdcp/issues/11)
 
 ## What faster replies did in eight races
 
