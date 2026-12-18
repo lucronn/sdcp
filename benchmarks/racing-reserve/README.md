@@ -14,6 +14,8 @@ The racer samples an 11-by-13 area on the pictured car. When two consecutive tur
 
 ## Reproduce the result
 
+The first differing reply arrived when 149 frames had run. The organizer applied it at the next decision point, frame 152. An earlier version of the results labeled the arrival frame as the applied frame. The report now retains both clock readings from the original receipt. [First change](results.json)
+
 With Python, Pillow and Polars installed, run `python benchmarks/racing-reserve/check.py` from the repository root and compare its output with `benchmarks/racing-reserve/results.json`. The check rebuilds the generated course pictures, replays every control, reads the race counters from the saved JPEGs and checks each race against the organizer’s original action receipts and Parquet file. [Verification code](check.py)
 
 The scored comparison used the first parent and candidate runs on the same dated track. To inspect what happened after the recorder’s 12-second opening, I ran each notebook for 21 seconds separately. Only pictures whose SHA-256 matched the original scored turn were retained. These short runs supplied pictures only. [Matching pictures](turning-points) · [Recovery script](recover_pictures.py)

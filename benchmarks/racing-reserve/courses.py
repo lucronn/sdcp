@@ -8,12 +8,12 @@ from hashlib import sha256
 from pathlib import Path
 
 
-def play(runtime, kit, fixture, index, output):
+def play(runtime, kit, fixture, index, output, first_seed=50021, seed_step=1223):
     sys.path[:0] = [str(runtime), str(kit), str(fixture)]
     import agent
     from fast_courses import FastCourse
 
-    game = FastCourse(50021 + 1223 * index, False)
+    game = FastCourse(first_seed + seed_step * index, False)
     game.rates = ([6, 9, 12, 15, 18, 21], [12, 15, 18, 21, 24], [6])[index % 3]
     driver = agent.Agent()
     rows = []
@@ -46,7 +46,7 @@ def play(runtime, kit, fixture, index, output):
     )
 
 
-def compare(root, kit, fixture, output):
+def compare(root, kit, fixture, output, first_seed=50021, seed_step=1223):
     output.mkdir(exist_ok=False)
     for index in range(12):
         for mode in ("base", "trial") if index % 2 == 0 else ("trial", "base"):
@@ -61,6 +61,8 @@ def compare(root, kit, fixture, output):
                     fixture,
                     str(index),
                     target,
+                    str(first_seed),
+                    str(seed_step),
                 ],
                 check=True,
             )
@@ -70,6 +72,11 @@ def compare(root, kit, fixture, output):
 
 if __name__ == "__main__":
     if sys.argv[1] == "one":
-        play(*map(Path, sys.argv[2:5]), int(sys.argv[5]), Path(sys.argv[6]))
+        play(
+            *map(Path, sys.argv[2:5]),
+            int(sys.argv[5]),
+            Path(sys.argv[6]),
+            *map(int, sys.argv[7:]),
+        )
     else:
-        compare(*map(Path, sys.argv[1:]))
+        compare(*map(Path, sys.argv[1:5]), *map(int, sys.argv[5:]))

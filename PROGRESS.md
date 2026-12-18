@@ -1,5 +1,11 @@
 # Progress log
 
+## Blue fragments changed the driver’s next move
+
+After collecting a healing square, the racer could steer toward the blue fragments it left behind. I filtered them out. On the same picture the current racer moved down for four frames and the candidate waited. Adding those 70 blue pixels back made the candidate move down again. [See what counted as a pickup](benchmarks/racing-pickups/pickups.png)
+
+Across two seeded practice setups the current racer scored **702 and 691**. The candidate scored **704 and 693**. The openings matched across seeds. A separate generated course exposed a real pickup partly hidden by an obstacle. The filter missed it and lost four points. I kept the current racer on Mac and Linux. [Four practice runs and the three changed generated turns](benchmarks/racing-pickups) · [Issue #29](https://github.com/lucronn/sdcp/issues/29)
+
 ## An early racing lead disappears
 
 I let the racer hold the scoring stripe with one row missing from its health bar. It led **47–45** after eight seconds. By 19 seconds its counter had read 94 on ten consecutive turns. The two-minute practice race ended **700–686** in favor of the current racer. Both answered all 599 turns. [See the cars and the score gap](benchmarks/racing-reserve/stripe.png)

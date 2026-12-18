@@ -82,7 +82,8 @@ def archived_case():
                 photo=row["image_sha256"],
                 tool=row["tool"],
                 params=row["params"],
-                applied=receipt["run_frame"],
+                ran_at_arrival=receipt["run_frame"],
+                applied=receipt["frame"],
                 **sample,
             )
         )
@@ -91,7 +92,7 @@ def archived_case():
     return timeline
 
 
-def generated(ids):
+def generated(ids, folder=HERE / "course-runs", *, first_seed=50021, seed_step=1223):
     outcomes = []
     total = {
         mode: dict(points=0, finishes=0, contact_frames=0, pickups=0)
@@ -100,8 +101,11 @@ def generated(ids):
     for i in range(12):
         arms = {}
         for mode, source in (("base", "parent_agent"), ("trial", "candidate_agent")):
-            data = read(HERE / "course-runs" / f"{i:02d}-{mode}.json.gz")
-            assert data["source"] == ids[source] and data["seed"] == 50021 + 1223 * i
+            data = read(folder / f"{i:02d}-{mode}.json.gz")
+            assert (
+                data["source"] == ids[source]
+                and data["seed"] == first_seed + seed_step * i
+            )
             game = FastCourse(data["seed"], False)
             game.rates = ([6, 9, 12, 15, 18, 21], [12, 15, 18, 21, 24], [6])[i % 3]
             assert game.rates == data["rates"]
@@ -139,13 +143,13 @@ def generated(ids):
     return dict(totals=total, courses=outcomes, trial_wins=wins)
 
 
-def ordinary(label, ids):
-    folder = HERE / "races" / label
+def ordinary(label, ids, root=HERE / "races", *, practice_date="2026-11-03"):
+    folder = root / label
     ep = read(folder / "practice.json")
     assert ep["game"] == "off_line" and ep["minutes"] == 2 and ep["game_s"] == 120
     assert (
         ep["practice_request_builder"] == "reuse-tool-catalog"
-        and ep["practice_date"] == "2026-11-03"
+        and ep["practice_date"] == practice_date
     )
     assert (
         ep["notebook_sha256"] == ids[label]
@@ -268,7 +272,8 @@ def compare_races(ids):
                     tool=row["tool"],
                     params=row["params"],
                     score=row["race_score"],
-                    applied=after["previous"]["run_frame"],
+                    ran_at_arrival=after["previous"]["run_frame"],
+                    applied=after["previous"]["frame"],
                     confirmed=after["previous"]["ok"],
                 )
             break

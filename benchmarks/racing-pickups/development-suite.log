@@ -1,0 +1,15 @@
+Tested candidate 1ad87797f2d09d6e8004394a9949dc29e0a235a20a98e42996ff69e0acfd8958 agent f41be36ac4907ead38cf64dab0ab8197017249fc989486ef153bdda18e85e663
+...............................................................................................................................................................................................................................................................................................................E......................................
+======================================================================
+ERROR: test_planner_measures_the_square_visible_body (test_racing_footprint.RacingFootprintTests.test_planner_measures_the_square_visible_body)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "candidate-project/tests/test_racing_footprint.py", line 16, in test_planner_measures_the_square_visible_body
+    self.assertEqual(measure.call_args_list[1].args[-2:],(7,7))
+                     ~~~~~~~~~~~~~~~~~~~~~~^^^
+IndexError: list index out of range
+
+----------------------------------------------------------------------
+Ran 342 tests in 2.688s
+
+FAILED (errors=1)

@@ -41,6 +41,10 @@ jobs:
         run: |
           "$RUNNER_TEMP/ship-motion/bin/python" benchmarks/racing-reserve/check.py > "$RUNNER_TEMP/racing-reserve.json"
           diff -u benchmarks/racing-reserve/results.json "$RUNNER_TEMP/racing-reserve.json"
+      - name: Read healing pickups and replay the four scored runs and twelve generated pairs
+        run: |
+          "$RUNNER_TEMP/ship-motion/bin/python" benchmarks/racing-pickups/qualify.py > "$RUNNER_TEMP/racing-pickups.json"
+          diff -u benchmarks/racing-pickups/results.json "$RUNNER_TEMP/racing-pickups.json"
       - name: Pair participant timers with the original practice relay observations
         run: |
           python3 -m unittest discover -s benchmarks/decision-timing -p test_practice_timing.py

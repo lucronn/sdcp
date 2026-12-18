@@ -1,8 +1,8 @@
 """Rebuild the single changed cell from the pinned parent notebook and published patch."""
 
+import argparse
 import json
 import subprocess
-import sys
 from hashlib import sha256
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -10,11 +10,11 @@ from tempfile import TemporaryDirectory
 HERE = Path(__file__).resolve().parent
 
 
-def build(parent, target):
-    ids = json.loads((HERE / "identity.json").read_bytes())
+def build(parent, target, evidence=HERE, patch_name="reserve.patch"):
+    ids = json.loads((evidence / "identity.json").read_bytes())
     source = parent.read_bytes()
     assert sha256(source).hexdigest() == ids["parent"]
-    patch = (HERE / "reserve.patch").read_bytes()
+    patch = (evidence / patch_name).read_bytes()
     assert sha256(patch).hexdigest() == ids["patch"]
     notebook = json.loads(source)
     [cell] = [c for c in notebook["cells"] if c["id"] == "agent"]
@@ -38,4 +38,10 @@ def build(parent, target):
 
 
 if __name__ == "__main__":
-    build(*map(Path, sys.argv[1:]))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("parent", type=Path)
+    parser.add_argument("target", type=Path)
+    parser.add_argument("--evidence", type=Path, default=HERE)
+    parser.add_argument("--patch", default="reserve.patch")
+    args = parser.parse_args()
+    build(args.parent, args.target, args.evidence, args.patch)
