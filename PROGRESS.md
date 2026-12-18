@@ -1,5 +1,11 @@
 # Progress log
 
+## When the maze agent needs the batteries
+
+The agent learned from an earlier visit to the same room. It picked up both batteries in **1.6 seconds** and reached the next floor in **7.8**. The selected agent took **4.4** and **17.6**. Linux reproduced the shortcut. [Watch the two routes at game speed](benchmarks/maze-battery-pairs/both/route-replay.gif)
+
+On the attempt that needed the charge, the new route raised the score from **140 to 300**. When the usual route had enough charge, the agent collected less food. April’s best stayed **352** for the selected agent against **304** for the corrected trial. Both scored **1,504** in September. I kept the selected agent. [Full games, the first trial’s distance error, and the next test](benchmarks/maze-battery-pairs)
+
 ## The maze agent found its way back to the stairs
 
 The previous agent took nine arrows and 3.6 seconds to reach stairs two steps away. The new agent recognized the end of a route it had walked earlier. Two down arrows took 0.8 seconds and saved seven charge. Linux reproduced the finish. [See both paths](benchmarks/maze-rejoined-finish/finish.png)

@@ -1,0 +1,12 @@
+--- a/agent.py
++++ b/agent.py
+@@ -2084,7 +2084,8 @@
+             if (len(beyond) != 1 or distance > charge or charge - distance + 11 > 49
+                     or dest is None or board[dest] != '.' or paths[near][1] == proposed):
+                 return None
+-            if dungeon_routes(approach, dest)[near][0] <= distance:
++            after_move = dungeon_routes(approach, dest)
++            if any(after_move[b][0] <= paths[b][0] for b in (near, beyond[0])):
+                 return None
+             budget, key, recharge = dungeon_charge_plan(walls, bats, player, stairs, charge)
+             if (budget <= 0 or key != recharge or key != paths[near][1]

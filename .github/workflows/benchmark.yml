@@ -187,6 +187,20 @@ jobs:
           diff -u "$study/linux.json" "$RUNNER_TEMP/rejoined-maze-linux.json"
           "$py" "$study/one_charge.py" > "$RUNNER_TEMP/maze-battery-distance.json"
           diff -u "$study/one-charge.json" "$RUNNER_TEMP/maze-battery-distance.json"
+      - name: Verify the battery-pair choices and both full maze scores
+        run: |
+          study=benchmarks/maze-battery-pairs
+          py="$RUNNER_TEMP/ship-motion/bin/python"
+          "$py" "$study/score.py" > "$RUNNER_TEMP/maze-pair-scores.json"
+          diff -u "$study/results.json" "$RUNNER_TEMP/maze-pair-scores.json"
+          "$py" "$study/linux_check.py" > "$RUNNER_TEMP/maze-pair-linux.json"
+          diff -u "$study/linux.json" "$RUNNER_TEMP/maze-pair-linux.json"
+          "$py" "$study/score.py" --both > "$RUNNER_TEMP/maze-both-scores.json"
+          diff -u "$study/both/results.json" "$RUNNER_TEMP/maze-both-scores.json"
+          "$py" "$study/linux_check.py" --both > "$RUNNER_TEMP/maze-both-linux.json"
+          diff -u "$study/both/linux.json" "$RUNNER_TEMP/maze-both-linux.json"
+          "$py" "$study/forecast_check.py" > "$RUNNER_TEMP/maze-prior-forecasts.json"
+          diff -u "$study/prior-forecasts.json" "$RUNNER_TEMP/maze-prior-forecasts.json"
   replay:
     runs-on: ubuntu-latest
     steps:

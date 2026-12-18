@@ -1,0 +1,208 @@
+--- a/agent.py
++++ b/agent.py
+@@ -1938,11 +1938,175 @@
+         return proposed if future >= target else first
+ 
+ 
++class PairObservation(NamedTuple):
++    frame: int
++    cadence: int
++    floor: int
++    charge: int
++    food: int
++    board: str
++
++
++class BatteryPairMemory:
++    """Try a pictured battery pair after an acknowledged, costly visit to the same fork."""
++    def __init__(self):
++        self.history = {}
++        self.samples = deque(maxlen=64)
++        self.current = self.previous = self.key = self.previous_key = None
++        self.offer = None
++        self.stop()
++
++    def stop(self):
++        self.targets = ()
++        self.expected = None
++        self.terrain = None
++
++    def observe(self, cells, hud, frame, cadence, receipt, clean, visible):
++        old, sent = self.current, self.key
++        self.current = self.previous = self.key = self.previous_key = self.offer = None
++        floor, charge, food = (hud.get(k) for k in ('floor', 'battery', 'nutrients')) if hud else (None, None, None)
++        if (not visible or len(cells) != 600 or not all(type(x) is int for x in (floor, charge, food, frame, cadence))
++                or min(floor, food, cadence) < 1 or not 0 < charge <= 50 or hud.get('score') != floor * food):
++            self.samples.clear()
++            self.stop()
++            return
++        board = ''.join(cells)
++        if board.count('@') != 1 or board.count('>') != 1 or set(board) - set('#.@fb>'):
++            self.samples.clear()
++            self.stop()
++            return
++        now = self.current = PairObservation(frame, cadence, floor, charge, food, board)
++        ran, received = receipt.get('run_frame'), receipt.get('received_frame')
++        delivered = (clean and old and sent and receipt.get('tool') == ('skip' if sent == 'skip' else 'press_key')
++                     and type(ran) is int and type(received) is int and old.frame < ran <= received <= frame)
++        if not delivered:
++            self.samples.clear()
++            self.stop()
++            return
++        ordinary = food == old.food and charge in (old.charge, old.charge - 1, min(49, old.charge + 5))
++        harvest = food == old.food + 1 and charge == min(49, old.charge + 10)
++        if (not ordinary and not harvest) or floor not in (old.floor, old.floor + 1):
++            self.samples.clear()
++            self.stop()
++            return
++        if floor != old.floor:
++            for identity, start in self.samples:
++                if food > start.food and charge < start.charge:
++                    if identity not in self.history and len(self.history) == 192:
++                        del self.history[next(iter(self.history))]
++                    self.history[identity] = start.frame, frame
++                else:
++                    self.history.pop(identity, None)
++            self.samples.clear()
++            self.stop()
++            return
++        self.previous, self.previous_key = old, sent
++        if self.targets:
++            self.reconcile(now)
++
++    def reconcile(self, now):
++        if self.expected is not None:
++            origin, dest, charge, food, pickup = self.expected
++            player = now.board.index('@')
++            if (player, now.charge, now.food) == (dest, charge + (5 if pickup else -1), food):
++                self.expected = None
++                if pickup:
++                    self.targets = self.targets[1:]
++                    if not self.targets:
++                        self.stop()
++                        return
++            elif (player, now.charge, now.food) != (origin, charge, food):
++                self.stop()
++                return
++        if (now.board.index('>') != self.terrain[0] or bytes(c == '#' for c in now.board) != self.terrain[1]
++                or any(now.board[t] != 'b' for t in self.targets)):
++            self.stop()
++
++    def issued(self, frame, action):
++        if self.current is None or frame != self.current.frame:
++            self.stop()
++            return
++        key = None
++        if action is not None:
++            if action.tool == 'skip' and not action.params:
++                key = 'skip'
++            elif action.tool == 'press_key' and action.params.get('key') in DUNGEON_KEYS:
++                key = action.params['key']
++        self.key = key
++        if self.offer and self.offer[-1] == key:
++            self.samples.append((self.offer, self.current))
++        if key is None:
++            self.samples.clear()
++            self.stop()
++
++    @staticmethod
++    def balance(walls, batteries, dest, stairs, charge):
++        if dest in batteries:
++            return _waypoint_charge(walls, tuple(b for b in batteries if b != dest), dest, stairs, min(49, charge + 5))[0]
++        return _waypoint_charge(walls, batteries, dest, stairs, charge - 1)[0] if charge > 1 else -1
++
++    def route(self, cells, player, stairs, charge, proposed):
++        now = self.current
++        if (now is None or self.previous is None or proposed not in DUNGEON_KEYS
++                or now.board != ''.join(cells) or now.charge != charge):
++            self.stop()
++            return None
++        board = now.board
++        bats = tuple(i for i, c in enumerate(board) if c == 'b')
++        if not self.targets and not any(
++                a != b and abs(a % DUNGEON_WIDTH - b % DUNGEON_WIDTH) + abs(a // DUNGEON_WIDTH - b // DUNGEON_WIDTH) == 1 for a in bats for b in bats):
++            return None
++        walls = bytes(c == '#' for c in board)
++        neighbors = dungeon_passages(walls)
++        moves = {k: c for c, k in neighbors[player]}
++        if len(bats) > 5 or any(board[c] == 'f' for c in moves.values()):
++            self.stop()
++            return None
++        approach = board[:stairs] + '#' + board[stairs + 1:]
++        paths = dungeon_routes(approach, player)
++        if self.targets:
++            if self.expected is not None or self.targets[0] not in paths:
++                self.stop()
++                return None
++            distance, key = paths[self.targets[0]]
++            budget, _, _ = dungeon_charge_plan(walls, bats, player, stairs, charge)
++            if (distance > charge or charge - distance + 1 + 5 * len(self.targets) > 49 or budget <= 0
++                    or key not in moves or self.balance(walls, bats, moves[key], stairs, charge) < budget):
++                self.stop()
++                return None
++        else:
++            ordered = sorted((paths[b][0], b) for b in bats if b in paths)
++            if len(ordered) != len(bats) or len(ordered) < 2 or ordered[0][0] == ordered[1][0]:
++                return None
++            distance, near = ordered[0]
++            beyond = [b for d, b in ordered[1:] if d == distance + 1 and any(c == b for c, _ in neighbors[near])]
++            dest = moves.get(proposed)
++            if (len(beyond) != 1 or distance > charge or charge - distance + 11 > 49
++                    or dest is None or board[dest] != '.' or paths[near][1] == proposed):
++                return None
++            if dungeon_routes(approach, dest)[near][0] <= distance:
++                return None
++            budget, key, recharge = dungeon_charge_plan(walls, bats, player, stairs, charge)
++            if (budget <= 0 or key != recharge or key != paths[near][1]
++                    or self.balance(walls, bats, dest, stairs, charge) >= budget):
++                return None
++            identity = (now.floor, now.cadence, self.previous.board, self.previous_key, board, proposed)
++            self.offer = identity
++            if identity not in self.history:
++                return None
++            self.targets = (near, beyond[0])
++            self.terrain = stairs, walls
++        dest = moves[key]
++        self.expected = player, dest, charge, now.food, dest == self.targets[0]
++        return key
++
++
+ class MazeRoomMemory:
+     """Compare completed settings at an exact pictured opening within one episode."""
+     def __init__(self):
+         self.outcomes = {}
+         self.reserves = MazeReserves()
++        self.pairs = BatteryPairMemory()
+         self.visit = None
+         self.floor = None
+         self.food = None
+@@ -1977,6 +2141,7 @@
+                  and prior.get('ok') is True and prior.get('frame') == frame
+                  and not any(prior.get(k) for k in ('dropped', 'error', 'notice', 'replaced')))
+         self.frame, self.cadence = frame, cadence
++        self.pairs.observe(cells, hud, frame, cadence, prior, clean, board_visible)
+         if not clean:
+             self.reserves.reset_chain()
+             self.visit = self.override = self.food = self.floor = None
+@@ -2216,6 +2381,11 @@
+             self.run_peak = max(self.run_peak, hud['score'])
+ 
+     def step(self, obs, *, require_match=False):
++        action = self._step(obs, require_match=require_match)
++        self.room_memory.pairs.issued(getattr(obs, 'frame', None), action)
++        return action
++
++    def _step(self, obs, *, require_match=False):
+         from gga.protocol import Action
+         info = getattr(obs, 'info', None) or {}
+         if (not require_match and self.last_image is None and self.last_menu_key < 0
+@@ -2346,6 +2516,9 @@
+         budget_move = self.room_memory.reserves.route(cells, player, stairs, charge, key, self.chase.heading)
+         redirected = budget_move is not None and budget_move != key
+         key = budget_move or key
++        pair_move = self.room_memory.pairs.route(cells, player, stairs, charge, key)
++        redirected = redirected or pair_move is not None
++        key = pair_move or key
+         if key and food is not None and floor is not None:
+             offset = {'ArrowUp': -DUNGEON_WIDTH, 'ArrowDown': DUNGEON_WIDTH,
+                       'ArrowLeft': -1, 'ArrowRight': 1}.get(key)
