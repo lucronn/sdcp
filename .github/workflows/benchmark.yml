@@ -29,7 +29,7 @@ jobs:
         run: '"$RUNNER_TEMP/sdcp-replay/bin/python" benchmarks/maze-reserves/verify.py'
       - name: Recalculate Cavebots dig outcomes and time to the next dig
         run: python3 benchmarks/cavebots/check.py
-      - name: Reconcile 157 historical dig clicks from their pictured evidence
-        run: '"$RUNNER_TEMP/sdcp-replay/bin/python" benchmarks/cavebots/reconciliation/verify_study.py --historical'
+      - name: Replay the mining trials, original game pictures and notebook selection
+        run: '"$RUNNER_TEMP/sdcp-replay/bin/python" benchmarks/cavebots/reconciliation/verify_study.py'
       - name: Verify held-out maze scores, original pictures and opportunities to use a learned budget
         run: '"$RUNNER_TEMP/sdcp-replay/bin/python" benchmarks/fresh-maze/check_fresh.py'

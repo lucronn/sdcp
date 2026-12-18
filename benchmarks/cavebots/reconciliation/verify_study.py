@@ -109,12 +109,35 @@ def comparison_pictures(rows, reports):
     first_build=[b for b in reports['before']['purchases'] if b['frame']==3952]
     assert first_build==[dict(frame=3952,observed=3960,recipe='smelter',stone=18,after=13,cost=5)]
     assert 3952 not in [b['frame'] for b in reports['before']['legacy_purchases']]
+    changed={r['frame']:r for r in rows['corrected']}
+    for item in read_json('changed-counter/frames.json'):
+        f=item['frame']
+        with Image.open(HERE/'changed-counter'/f'{f}.jpg') as jpg:
+            jpg.draft('RGB',(480,270))
+            normalized=jpg.convert('RGB').resize((960,540),Image.Resampling.BILINEAR)
+        assert sha256((HERE/'changed-counter'/f'{f}.jpg').read_bytes()).hexdigest()==item['source']==changed[f]['hash']==trial[f]['hash']
+        hud=cave_ink(normalized.crop((0,498,960,526)))
+        for field,corrected in [('legacy',False),('corrected',True)]:
+            assert [cave_number(hud,x,corrected=corrected) for x in (123,416,749)]==item[field]
+        assert item['confirmation_only']==[trial[f]['tool'],trial[f]['params']]
+        assert item['combined']==[changed[f]['tool'],changed[f]['params']]
+    assert next(r['frame'] for r in rows['candidate'] if r['frame']>=4236 and r['tool']!='skip')==4336
+    assert next(r['frame'] for r in rows['corrected'] if r['frame']>=4236 and r['tool']!='skip')==4236
 
 
 def later_offer():
     rows=observations('candidate')
     trace=read_json('later-offer/frames.json')
     index={r['frame']:i for i,r in enumerate(rows)}
+    controller=read_json('later-offer/inspection.json')
+    assert controller['source']==read_json('candidate/summary.json')['source']
+    assert controller['matched_decisions']==index[controller['last_frame']]+1
+    for state in controller['observations']:
+        row=rows[index[state['frame']]]
+        assert [state['tool'],state['params']]==[row['tool'],row['params']]
+    expired=controller['observations'][1]
+    assert (expired['frame'],expired['previous_order'],expired['following_order'])==(4940,'inspect site',None)
+    assert expired['next_site_inspection']==253>5012/20
     expected={5004:1,5008:1,5012:5,5016:5}
     site={'site':0x8c00008c1030cc7c78fcfcf9fcfce1dcfcc185fcc000fc00000000000000}
     smelter={'smelter':0xf80000e80000ccf878fdfffcfffffe4ffffe0ffffcfffff8fcfff8000000}
@@ -162,6 +185,22 @@ def select():
                 controls=sum(r['tool']!='skip' for r in rows[p])) for p in POLICIES})
 
 
+def integration(winner):
+    receipt=read_json('four-game/summary.json')
+    selected=read_json(f'{winner}/summary.json')
+    assert (receipt['source'],receipt['notebook'])==(selected['source'],selected['notebook'])
+    assert {r['game'] for r in receipt['episodes']}=={'asteroid_capitalist','blarglike','cavebots','off_line'}
+    assert len(receipt['episodes'])==4
+    for r in receipt['episodes']:
+        folder=HERE/'four-game'/r['game']
+        with (folder/'frames.csv').open() as f:
+            rows=list(csv.DictReader(f))
+        assert r['seconds']==24 and r['observations']==len(rows)==119
+        assert [int(row['frame']) for row in rows]==list(range(4,480,4))
+        assert not any(r['errors'].values())
+        assert sha256((folder/'last-hud.jpg').read_bytes()).hexdigest()==r['last_picture']==rows[-1]['sha256']
+
+
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--historical',action='store_true',help='Replay the two archived runs and independent digit checks.')
@@ -174,4 +213,5 @@ if __name__=='__main__':
             check_run(HERE/name)
         decision=select()
         assert decision==read_json('decision.json')
+        integration(decision['selected'])
         print(json.dumps(decision,indent=2))

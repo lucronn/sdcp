@@ -7,6 +7,7 @@ import gzip
 from hashlib import sha256
 import json
 from pathlib import Path
+import re
 from zipfile import ZipFile
 
 from PIL import Image
@@ -207,6 +208,21 @@ def check(folder):
     assert summary(results)==baseline['counts']
     assert len(rows)==baseline['observations']
     if 'purchases' in baseline:
+        receipt=json.loads((folder/'practice.json').read_text())
+        by_frame={r['frame']:r for r in rows}
+        assert receipt['steps']==len(rows)==receipt['frame_hashes']['frames']
+        assert receipt['seed']==baseline['seed'] and receipt['game_s']==baseline['seconds']
+        assert receipt['source_sha256']==baseline['source'] and receipt['notebook_sha256']==baseline['notebook']
+        assert baseline['errors']=={k:receipt[k] for k in baseline['errors']}
+        assert receipt['raw_score'] is None and receipt['wall_capped_s'] is None
+        for a,b in zip(rows,rows[1:]):
+            ack=b['previous']
+            assert ack.get('ok') and ack.get('tool')==a['tool']
+            assert not any(ack.get(k) for k in ('error','notice','dropped','replaced'))
+            assert a['frame']<ack['run_frame']<=ack['received_frame']<=b['frame']
+        for name in set(re.findall(r'"([\w-]+\.jpg)"',json.dumps(receipt))):
+            frame=int(name.rsplit('-',1)[1].split('.')[0])
+            assert sha256((folder/name).read_bytes()).hexdigest()==by_frame[frame]['hash']
         with ZipFile(folder/'regions.zip') as archive:
             regions=Regions(archive)
             assert purchases(rows,regions)==baseline['purchases']

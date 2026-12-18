@@ -1,10 +1,24 @@
 # Progress log
 
+## One more picture after a dig
+
+The mining agent used to click another rock on the first picture that showed it had collected stone. I tried waiting one more picture, 0.2 game seconds. I also tested a reader that could tell 18 from 10.
+
+| Ten minutes on the same cave | Verified digs | Verified buildings | Ambiguous clicks |
+| --- | ---: | ---: | ---: |
+| Previous notebook | 40 | 9 | 53 |
+| Wait one picture | 68 | 5 | 5 |
+| Wait and fix the stone counter | 90 | 8 | 4 |
+
+I kept the previous notebook. Both trials verified more digs, but neither matched its 9 buildings. I set the rule before the runs. A trial had to verify more excavations, preserve construction and see every scheduled observation without errors. Across the three runs all **8,997 decisions** arrived. The local gateway supplied no competition score. [Replay all three notebooks’ decisions](benchmarks/cavebots/reconciliation) · [Selection and counts](benchmarks/cavebots/reconciliation/decision.json)
+
+In one dig, the screen showed 17 stone, then 18 twice. Fixing the counter let the notebook make its next move **five game seconds sooner**. The selected notebook also ran all four public games in sequence for 24 seconds each, with 119 observations per game. [Three original pictures](benchmarks/cavebots/reconciliation/changed-counter) · [Four-game check](benchmarks/cavebots/reconciliation/four-game) · [Next experiment](https://github.com/lucronn/sdcp/issues/7)
+
 ## What happened to 66 unaccounted-for mining clicks
 
 I went back through all 115 clicks from the mining demo. Of the 66 that had no result, the game rejected nine and the robot dug four. In those four, my reader mistook an 8 for a 0. A second reader checked every stone balance against the original pictures.
 
-That brings the verified dig count from **36 to 40**. Of the 53 clicks still unresolved, 42 first showed a changed tile and more stone just as the agent issued its next input. I’m testing what happens if it waits one more picture. [Check all 115 decisions](benchmarks/cavebots/reconciliation/historical-mac/clicks.csv) · [See the four recovered digs](benchmarks/cavebots/reconciliation/originals) · [Linux cross-check](benchmarks/cavebots/reconciliation/digit-check)
+That brings the verified dig count from **36 to 40**. Of the 53 clicks still unresolved, 42 first showed a changed tile and more stone just as the agent issued its next input. The resulting trial is measured above. [Check all 115 decisions](benchmarks/cavebots/reconciliation/historical-mac/clicks.csv) · [See the four recovered digs](benchmarks/cavebots/reconciliation/originals) · [Linux cross-check](benchmarks/cavebots/reconciliation/digit-check)
 
 ![Game pictures show the stone balance at 17, then 18 twice after a dig.](benchmarks/cavebots/reconciliation/one-dig.png)
 
