@@ -2,7 +2,7 @@
 
 ## Cavebots spent less time rereading the same three numbers
 
-I kept the last strip of counter pixels. On 768 original game pictures, the agent made every move the same way and used **8.3% less decision CPU on Mac and 11.7% less on Linux**. The selected notebook also played all four public games on both machines. The comparison caught an old reading error. The game shows 13 iron and both versions read 19. [See the two game frames and check the measurements](benchmarks/cave-counter-reuse) · [Issue #19](https://github.com/lucronn/sdcp/issues/19)
+I kept the last strip of counter pixels. On 768 original game pictures, the agent made every move the same way and used **8.3% less decision CPU on Mac and 11.7% less on Linux**. The selected notebook also played all four public games on both machines. In two full ten-minute Cavebots runs it reproduced every one of the previous notebook’s 2,999 pictures and moves, including 46 digs and ten buildings. The comparison caught an old reading error. The game shows 13 iron and both versions read 19. [See the two game frames and check the measurements](benchmarks/cave-counter-reuse) · [Issue #19](https://github.com/lucronn/sdcp/issues/19)
 
 ## How long did the agent actually spend deciding?
 
