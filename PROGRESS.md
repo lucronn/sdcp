@@ -1,5 +1,9 @@
 # Progress log
 
+## The April maze still peaks at 352 points
+
+I ran the selected notebook for ten minutes. It matched the earlier reserve-aware notebook's 352 points on the same opening picture. On one retry, both agents chose left three steps from the stairs. The current agent did pick up another nutrient, then reached the next floor with one charge too little to cross it with power left. [The six attempts and the pictured choice](benchmarks/maze-reserves/current-april) · [Next maze experiment](https://github.com/lucronn/sdcp/issues/33)
+
 ## A generator paid for 26.6 seconds sooner
 
 The Cavebots agent could afford a generator on its first visit. Reading the whole offer cut the time of payment from 62.2 seconds to 35.6. With that change the construction trial paid for five buildings in 90 seconds. The selected notebook paid for three and dug two more rocks. Every run showed the same 89 seconds of survival, so I kept the selected notebook. [See the offer, the payments and all four runs](benchmarks/cave-recipe)

@@ -136,6 +136,13 @@ jobs:
           diff -u "$study/optical.json" "$RUNNER_TEMP/recipe-pictures.json"
           "$RUNNER_TEMP/ship-motion/bin/python" "$study/games.py" > "$RUNNER_TEMP/recipe-games.json"
           diff -u "$study/results.json" "$RUNNER_TEMP/recipe-games.json"
+      - name: Check the full April maze score and the replayed floor-eight turn
+        run: |
+          study=benchmarks/maze-reserves/current-april
+          "$RUNNER_TEMP/ship-motion/bin/python" "$study/verify.py" > "$RUNNER_TEMP/april-maze.json"
+          diff -u "$study/results.json" "$RUNNER_TEMP/april-maze.json"
+          "$RUNNER_TEMP/ship-motion/bin/python" "$study/route_replay.py" > "$RUNNER_TEMP/april-turn.json"
+          diff -u "$study/decision.json" "$RUNNER_TEMP/april-turn.json"
   replay:
     runs-on: ubuntu-latest
     steps:
