@@ -2,7 +2,14 @@
 
 ## Testing the learned budgets on fresh mazes
 
-I picked March 11 before running either notebook. Both scored **3,848 on floor 52** on their first attempt and **748 on floor 22** on their retry. All 2,999 pictures and moves matched in order. The first room where the new battery budget could have helped was floor 28 on the retry. That triggered the second date I’d picked in advance, March 12. [Score chart, pictures and receipts](benchmarks/fresh-maze) · [Experiment tracker](https://github.com/lucronn/sdcp/issues/5)
+I picked two fresh maze dates before playing them. On March 11, both notebooks scored **3,848 on floor 52**. Every picture and move matched. Their retries ended six floors before the first room where the learned battery budget could help. That triggered the second date.
+
+| Ten minutes per notebook | Previous best | Learned reserves | Deepest floor |
+| --- | ---: | ---: | ---: |
+| March 11 | 3,848 | 3,848 | 52 in both |
+| March 12 | 360 | **627** | 15 → 19 |
+
+On March 12, the first different move got the revised agent to the next floor **6.6 seconds sooner** with the same charge and one fewer nutrient. That attempt finished five points behind. The higher scores came on later retries. The revised notebook remains selected. All **11,996 scheduled observations** arrived across the four local practice runs. [Every attempt, score chart and original picture](benchmarks/fresh-maze) · [Public experiment](https://github.com/lucronn/sdcp/issues/5)
 
 ## Learning how much battery to save
 

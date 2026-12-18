@@ -1,6 +1,7 @@
 """Compare saved Blarglike practice runs by their visible counters and action receipts."""
 import argparse
 import gzip
+from hashlib import sha256
 import json
 import re
 from math import isclose
@@ -24,6 +25,29 @@ def image_id(value):
 
 def snapshot(row):
     return dict(frame=row['frame'], seconds=row['seconds'], sha256=row.get('image_sha256'), **hud(row))
+
+
+def next_room(receipt, rows, focus):
+    """Read the next room's charge on this attempt after the first changed move."""
+    stop = next((a['first_observed_frame'] for a in receipt['maze_attempts']
+                 if a['first_observed_frame'] > focus['frame']),None)
+    for row in rows:
+        if row['frame'] <= focus['frame']:
+            continue
+        if stop is not None and row['frame'] >= stop:
+            break
+        counters, board = hud(row), row.get('observed_board','')
+        if not counters or len(board) != 600 or board.count('@') != 1 or board.count('>') != 1:
+            continue
+        if counters['floor'] == focus['floor'] + 1:
+            return dict(status='pictured_arrival', **snapshot(row),
+                        layout_sha256=sha256(board.replace('f','.').encode()).hexdigest(),
+                        met_exit_target=counters['battery'] >= focus['exit_target'])
+        if counters['floor'] == focus['floor'] and counters['battery'] == 0:
+            return dict(status='pictured_depletion', **snapshot(row))
+        if counters['floor'] != focus['floor']:
+            return dict(status='different_floor', **snapshot(row))
+    return dict(status='attempt_ended' if stop is not None else 'time_limit')
 
 
 def delivery(row, following):

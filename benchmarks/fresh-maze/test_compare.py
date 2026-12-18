@@ -3,7 +3,7 @@ from copy import deepcopy
 from hashlib import sha256
 import unittest
 
-from compare import attempt_results, delivery, first_difference, grid
+from compare import attempt_results, delivery, first_difference, grid, next_room
 
 
 def point(f, floor=1, food=1, charge=49, key=None):
@@ -60,3 +60,15 @@ class ComparisonTests(unittest.TestCase):
         self.assertEqual(result['missing_frames'],[4,16])
         with self.assertRaises(ValueError):
             grid(dict(game='blarglike',steps=2,minutes=1/60),rows[::-1])
+
+    def test_charge_after_divergence_cannot_be_credited_to_a_different_attempt(self):
+        rows=[point(4,3,4,10), point(8,3,4,0), point(12,4,4,40)]
+        for row in rows:
+            row['observed_board']='#'*597+'@.>'
+        focus=dict(frame=4,floor=3,exit_target=36)
+        receipt=dict(maze_attempts=[dict(first_observed_frame=4),dict(first_observed_frame=12)])
+        self.assertEqual(next_room(receipt,rows,focus)['status'],'pictured_depletion')
+        rows[1]['observed_board']=''
+        self.assertEqual(next_room(receipt,rows,focus)['status'],'attempt_ended')
+        receipt['maze_attempts'].pop()
+        self.assertTrue(next_room(receipt,rows,focus)['met_exit_target'])

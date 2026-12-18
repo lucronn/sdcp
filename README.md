@@ -8,7 +8,7 @@ On Linux, SDCP gets window geometry and changed regions from the compositor and 
 
 **A 22-second demo.** Two agents click the same unreachable rock. One reads the game's warning and starts its next dig in **1.2 seconds**. The other takes **7.2 seconds**. [Watch the side-by-side](https://github.com/lucronn/sdcp/raw/refs/heads/main/media/cavebots-next-dig.mp4) · [What counted as a dig](PROGRESS.md#when-the-rock-was-out-of-reach)
 
-**Latest experiment.** Learning from a dead battery improved the maze agent on two earlier layouts. I picked a fresh maze to see whether that held up. Both notebooks scored **3,848** and made the same **2,999 moves and waits**. Their retries ended six floors before the new rule could help. [Held-out test and score chart](PROGRESS.md#testing-the-learned-budgets-on-fresh-mazes) · [April replay](https://github.com/lucronn/sdcp/releases/download/maze-reserve-learning/april.mp4)
+**Latest experiment.** Can the maze agent learn from running out of battery? On one fresh maze both versions scored **3,848**. On the next, the revised notebook went from **360 to 627 points** and advanced from **floor 15 to 19**. Each version got ten minutes. [Scores and original pictures](PROGRESS.md#testing-the-learned-budgets-on-fresh-mazes) · [April replay](https://github.com/lucronn/sdcp/releases/download/maze-reserve-learning/april.mp4)
 
 ## Same driver, same twelve pictures
 

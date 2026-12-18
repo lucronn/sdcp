@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 import sys
 
-from compare import compare, load_run
+from compare import compare, load_run, next_room
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / 'maze-exits'))
@@ -27,13 +27,13 @@ def remember_failure(targets, chain):
         if gain is not None:
             measured = max(1, target - gain)
             required = measured if required is None else min(measured, required)
-        if required is None:
+        if required is None or required > 50:
             break
         target = required
 
 
-def find_revisit(rows, at_frame=None):
-    """Rebuild the first qualifying opening, or check one specified opening."""
+def budget_events(rows):
+    """Yield the targets a depletion teaches and each later opening that matches one."""
     targets = {}
     crossed = deque(maxlen=24)
     start_layout = visit = last_frame = last_cadence = last_floor = last_food = None
@@ -63,7 +63,15 @@ def find_revisit(rows, at_frame=None):
             continue
         if min(floor, food) < 1 or not 0 < battery <= 50 or score != floor * food:
             if clean and visit and battery == 0 and floor == last_floor and food >= 1 and score == floor * food:
-                remember_failure(targets, [*crossed, (visit[0], None)])
+                visits = [*crossed, (visit[0],None,visit[2])]
+                chain = [(key,gain) for key,gain,_ in visits]
+                earlier = targets.copy()
+                remember_failure(targets,chain)
+                origins = [dict(floor=key[0],opening_frame=opened,exit_target=targets[key],
+                                newly_learned=targets[key] > earlier.get(key,0))
+                           for key,_,opened in visits if key in targets]
+                yield 'depletion', dict(frame=frame,targets=[(key[0],targets[key]) for key,_ in chain if key in targets],
+                                        unassigned=[key[0] for key,_ in chain if key not in targets],rooms=origins)
             crossed.clear()
             visit = last_floor = last_food = None
             continue
@@ -73,18 +81,43 @@ def find_revisit(rows, at_frame=None):
         if floor != last_floor:
             crossing = clean and last_floor is not None and floor == last_floor + 1
             if crossing and visit:
-                crossed.append((visit[0], battery - visit[1]))
+                crossed.append((visit[0], battery - visit[1],visit[2]))
             else:
                 crossed.clear()
             visit = None
             if crossing and set(board) <= set('#.@fb>'):
                 key = floor, layout
-                if key in targets and (at_frame is None or frame == at_frame):
-                    return dict(frame=frame, sha256=row['image_sha256'], floor=floor,
-                                exit_target=targets[key], preceding_controls_matched=index)
-                visit = key, battery
+                if key in targets:
+                    yield 'revisit', dict(frame=frame, sha256=row['image_sha256'], floor=floor,
+                                          exit_target=targets[key], preceding_controls_matched=index)
+                visit = key, battery, frame
         last_floor, last_food = floor, food
-    return None
+
+
+def find_revisit(rows, at_frame=None):
+    return next((event for kind,event in budget_events(rows) if kind == 'revisit'
+                 and (at_frame is None or event['frame'] == at_frame)),None)
+
+
+def source_of_budget(rows, focus):
+    if not focus:
+        return None
+    frames = {r['frame']:r for r in rows}
+    opening = frames[focus['opening_frame']]['observed_board'].replace('f','.')
+    source = None
+    for kind, event in budget_events(rows):
+        if event['frame'] >= focus['opening_frame']:
+            break
+        if kind != 'depletion':
+            continue
+        for i, room in enumerate(event['rooms']):
+            board = frames[room['opening_frame']]['observed_board'].replace('f','.')
+            if (room['newly_learned'] and room['floor'] == focus['floor'] and board == opening
+                    and room['exit_target'] == focus['exit_target']):
+                source = dict(depletion_frame=event['frame'], rooms=event['rooms'][i:])
+    if source is None:
+        raise ValueError('No earlier pictured depletion accounts for the changed input budget')
+    return source
 
 
 def verify_date(folder, experiment):
@@ -135,10 +168,15 @@ def verify_date(folder, experiment):
     first = opportunities['selected']
     assert learning['first_matched_opening'] == (dict(frame=first['frame'],floor=first['floor'],target=first['exit_target']) if first else None)
     failure = learning['first_failure']
+    recorded = next((e for kind,e in budget_events(runs['selected'][1]) if kind == 'depletion'),None)
+    assert (failure is None) == (recorded is None)
     if failure:
         assert seen['selected'][failure['frame']]['image_sha256'] == failure['image']
         assert photos[failure['image']][1]['battery'] == 0
         chain = failure['chain']
+        assert recorded['frame'] == failure['frame']
+        assert recorded['targets'] == [(s['floor'],s['exit_target']) for s in chain]
+        assert recorded['unassigned'] == failure.get('earlier_floors_without_targets',[])
         assert [s['frame'] for s in chain] == sorted(set(s['frame'] for s in chain))
         assert chain[-1]['frame'] < failure['frame'] and chain[-1]['floor'] == photos[failure['image']][1]['floor']
         assert [s['floor'] for s in chain] == list(range(chain[0]['floor'],chain[-1]['floor']+1))
@@ -154,6 +192,8 @@ def verify_date(folder, experiment):
         remember_failure(targets,crossings)
         assert [targets[key] for key,_ in crossings] == [s['exit_target'] for s in chain]
     focus = learning['first_changed_decision']
+    cause = source_of_budget(runs['selected'][1],focus)
+    assert cause == report.get('source_of_changed_budget')
     if focus:
         board, counters = photos[focus['opening_image']]
         assert first and first['frame'] <= focus['opening_frame'] <= difference['frame'] == focus['frame']
@@ -161,6 +201,13 @@ def verify_date(folder, experiment):
         assert seen['selected'][focus['opening_frame']]['image_sha256'] == focus['opening_image']
         matched = find_revisit(runs['selected'][1],focus['opening_frame'])
         assert matched and matched['exit_target'] == focus['exit_target']
+        assert photos[seen['selected'][cause['depletion_frame']]['image_sha256']][1]['battery'] == 0
+        assert all(seen['selected'][r['opening_frame']]['image_sha256'] in photos for r in cause['rooms'])
+        for label,(receipt,rows) in runs.items():
+            outcome = next_room(receipt,rows,focus)
+            assert outcome == report['next_room_after_change'][label]
+            if 'sha256' in outcome:
+                assert photos[outcome['sha256']][1]['battery'] == outcome['battery']
     return any(opportunities.values())
 
 
