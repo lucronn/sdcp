@@ -1,0 +1,66 @@
+--- a/agent.py
++++ b/agent.py
+@@ -5058,6 +5058,25 @@
+         return self.roam(image, now)
+
+
++def confirmed_flight_drift(dx, dy, obs):
++    """Estimate one 200 ms step using the movement the organizer has applied."""
++    receipt = getattr(obs, 'last_action', None) or {}
++    frame = getattr(obs, 'frame', None)
++    if (type(frame) is not int or receipt.get('frame') != frame or receipt.get('ok') is not True
++            or receipt.get('tool') != 'sequence' or receipt.get('error') or receipt.get('dropped')):
++        return dx, dy
++    keys = (getattr(obs, 'held', None) or {}).get('keys')
++    if not isinstance(keys, (list, tuple)) or any(key not in ('w', 'a', 's', 'd') for key in keys):
++        return dx, dy
++    if len(keys) != len(set(keys)) or ('a' in keys and 'd' in keys) or ('w' in keys and 's' in keys):
++        return dx, dy
++    ux = int('d' in keys) - int('a' in keys)
++    uy = int('s' in keys) - int('w' in keys)
++    length = hypot(ux, uy) or 1.
++    # Calibrated in the flight reader's 200-pixel-wide coordinates.
++    return .25*dx + 7.5*ux/length, .25*dy + 7.5*uy/length
++
++
+ class Agent:
+     # The corners stay inside the visible play area, clear of the HUD and edges.
+     ROUTE = ((.11, .19), (.12, .82), (.18, .78), (.15, .22))
+@@ -5129,7 +5148,7 @@
+             return preferred
+         return min(directions, key=lambda k: cost(k)[1])
+
+-    def choose(self, jpeg, info, *, consecutive=False):
++    def choose(self, jpeg, info, *, consecutive=False, motion_observation=None):
+         if not flight_brief(info):
+             self.reset_flight()
+             return Choice('unrecognized game')
+@@ -5148,7 +5167,7 @@
+             if consecutive and ship is not None and self.last_ship is not None and self.missing == 0:
+                 dx, dy = ship[0] - self.last_ship[0], ship[1] - self.last_ship[1]
+                 if hypot(dx, dy) <= size[0] * .075:
+-                    drift = (dx, dy)
++                    drift = confirmed_flight_drift(dx, dy, motion_observation)
+             if ship is None:
+                 self.missing += 1
+                 if self.missing > 2:
+@@ -5235,7 +5254,8 @@
+             self.dungeon = DungeonNavigator()
+             self.cave = CaveManager()
+             self.unfamiliar = UnfamiliarGame()
+-        consecutive = .15 <= obs.elapsed_s - self.elapsed <= .25
++        interval = obs.elapsed_s - self.elapsed
++        consecutive = .15 <= interval <= .25
+         self.elapsed = obs.elapsed_s
+         if cave_brief(obs.info):
+             return Action(*self.cave.decide(obs))
+@@ -5252,7 +5272,8 @@
+             if dungeon_action is not None:
+                 return dungeon_action
+         decoded = self.prepare_flight_frame(obs)
+-        choice = self.choose(obs.image, obs.info, consecutive=consecutive)
++        motion_observation = obs if abs(interval - .2) < .001 else None
++        choice = self.choose(obs.image, obs.info, consecutive=consecutive, motion_observation=motion_observation)
+         if choice.reason == 'unrecognized game':
+             return Action(*self.unfamiliar.decide(obs))
+         if choice.reason == 'Play':

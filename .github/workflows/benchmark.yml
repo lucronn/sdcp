@@ -16,6 +16,10 @@ jobs:
           "$RUNNER_TEMP/ship-motion/bin/python" -m pip install Pillow
           "$RUNNER_TEMP/ship-motion/bin/python" benchmarks/ship-motion/measure.py > "$RUNNER_TEMP/flight-result.json"
           diff -u benchmarks/ship-motion/results.json "$RUNNER_TEMP/flight-result.json"
+      - name: Verify both forecasts against the next pictured ship and compare six game outcomes
+        run: |
+          "$RUNNER_TEMP/ship-motion/bin/python" benchmarks/held-flight/check.py > "$RUNNER_TEMP/held-flight.json"
+          diff -u benchmarks/held-flight/results.json "$RUNNER_TEMP/held-flight.json"
   replay:
     runs-on: ubuntu-latest
     steps:

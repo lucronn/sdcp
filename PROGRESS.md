@@ -1,5 +1,9 @@
 # Progress log
 
+## Reading the held key made the ship easier to track
+
+Across three one-minute Asteroid Capitalist games, knowing which key had reached the game cut the median position error from **5.0 to 1.7 pixels** on the original agent’s runs. I then let the new rule steer. It won two games on cash, but the third cost it the lead. Total earnings fell from **3,120 to 3,050** and remaining ships fell from **19 to 17**. I kept the original notebook. [Watch the two forecasts on the same ship](https://github.com/lucronn/sdcp/raw/refs/heads/main/media/held-flight-motion.mp4) · [Recheck the six games](benchmarks/held-flight) · [Issue #14](https://github.com/lucronn/sdcp/issues/14)
+
 ## A newer picture made the ship steer worse
 
 I tested how much of the ship’s recent movement to use for steering. Across three matched Asteroid Capitalist games, the 200 ms rule earned **$3,320** and finished with **19 ships** left across the runs. The 100 ms rule earned **$2,810** and kept **13 ships**. The original won all three.

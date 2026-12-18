@@ -1,0 +1,3 @@
+Does the previously applied movement key help steer the ship? The old policy assumes the last visible displacement continues. The candidate combines one quarter of that displacement with 7.5 pixels in the direction the game confirms it is holding.
+
+I fitted on one existing 200 ms run, then froze the rule. On three fresh Asteroid Capitalist seeds (192011, 192037 and 192053), each version gets one minute per seed. I will select the candidate only if confirmed cash rises in total and on at least two seeds, no seed loses more than 25% cash, total remaining ships holds or rises, and median next-position error drops in each policy group. Require six clean organizer runs. The release must then pass the notebook gateway and test suite.
