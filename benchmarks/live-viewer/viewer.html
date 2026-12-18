@@ -1,0 +1,178 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Asteroid Capitalist · Kaggle practice</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#13191d;color:#f3f7f8;font:16px system-ui,sans-serif}main{max-width:1200px;margin:auto;padding:10px 14px}header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;min-height:55px}h1{font-size:22px;margin:0}p{margin:2px 0;color:#b8c8cc}#status{font-variant-numeric:tabular-nums}figure{margin:6px auto;position:relative;width:fit-content;max-width:100%}img,video{display:block;max-width:100%;max-height:calc(100vh - 84px)}[hidden]{display:none}#mark{position:absolute;transform:translate(-50%,-50%);width:23px;height:23px;border-radius:50%;border:2px solid #51ffda;box-shadow:0 0 1px #000;pointer-events:none}</style>
+<style>#losses{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:2px 0 8px}#losses[hidden]{display:none}#losses button{font:inherit;font-variant-numeric:tabular-nums;color:#e7f2f4;background:#26343b;border:1px solid #526871;border-radius:4px;padding:3px 8px;cursor:pointer}#losses button:focus-visible{outline:2px solid #51ffda}#losses:not([hidden])+figure video{max-height:calc(100vh - 126px)}</style>
+<main><header><div><h1>Asteroid Capitalist</h1><p id="mode">Kaggle practice · Local harness</p></div><output id="status">Waiting for the first observation…</output></header>
+<nav id="losses" aria-label="Review ship losses" hidden><span>Ship losses</span></nav>
+<figure><img id="frame" alt="Current game observation" hidden><span id="mark" hidden></span><video id="replay" controls muted loop playsinline hidden></video></figure></main>
+<script id="recorded-run" type="application/json"></script>
+<script>
+const frame = document.querySelector('#frame');
+const mark = document.querySelector('#mark');
+const replay = document.querySelector('#replay');
+const status = document.querySelector('#status');
+const mode = document.querySelector('#mode');
+const losses = document.querySelector('#losses');
+const recorded = document.querySelector('#recorded-run').textContent;
+let observation = null;
+let expiry;
+let frameUrl;
+const freshMs = 4000;
+let displayedReplay = '';
+let replayBlob = '';
+
+// The publisher reuses eight JPEG slots. A newer picture may arrive between
+// the status request and the image request, including on a plain HTTP viewer.
+const crcTable = Uint32Array.from({length: 256}, (_, index) => {
+  let value = index;
+  for (let bit = 0; bit < 8; bit++) value = (value >>> 1) ^ ((value & 1) ? 0xedb88320 : 0);
+  return value;
+});
+function crc32(bytes) {
+  let value = 0xffffffff;
+  for (const byte of bytes) value = (value >>> 8) ^ crcTable[(value ^ byte) & 255];
+  return (value ^ 0xffffffff) >>> 0;
+}
+function endObservations() {
+  clearTimeout(expiry);
+  observation = null;
+  frame.hidden = mark.hidden = true;
+  if (frameUrl) URL.revokeObjectURL(frameUrl);
+  frameUrl = null;
+}
+function stalled() {
+  mode.textContent = 'Kaggle practice · Last received observation';
+  status.textContent = 'No new observation for 4 seconds';
+  mark.hidden = true;
+}
+
+async function loadFrame(state, signal) {
+  const response = await fetch(state.image + '?turn=' + state.turn, {cache: 'no-store', signal});
+  if (!response.ok) throw Error('Frame unavailable');
+  const bytes = await response.arrayBuffer();
+  if (state.session && (!Number.isInteger(state.image_crc32) || crc32(new Uint8Array(bytes)) !== state.image_crc32)) {
+    throw Error('Frame slot changed');
+  }
+  const url = URL.createObjectURL(new Blob([bytes], {type: 'image/jpeg'}));
+  try {
+    const probe = new Image();
+    probe.src = url;
+    await probe.decode();
+  } catch (error) {
+    URL.revokeObjectURL(url);
+    throw error;
+  }
+  frame.src = url;
+  if (frameUrl) URL.revokeObjectURL(frameUrl);
+  frameUrl = url;
+}
+
+function releaseReplay() {
+  if (replayBlob) URL.revokeObjectURL(replayBlob);
+  replayBlob = '';
+  displayedReplay = '';
+}
+
+function showLosses(events) {
+  losses.querySelectorAll('button').forEach(button => button.remove());
+  for (const event of events || []) {
+    if (!Number.isFinite(event.replay_seconds) || event.replay_seconds < 0) continue;
+    const second = Math.round(event.replay_seconds);
+    const time = Math.floor(second / 60) + ':' + String(second % 60).padStart(2, '0');
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = time;
+    button.title = 'Play from two seconds before the loss at ' + time;
+    button.setAttribute('aria-label', button.title);
+    button.addEventListener('click', () => {
+      replay.currentTime = Math.max(0, event.replay_seconds - 2);
+      replay.play().catch(() => {});
+    });
+    losses.append(button);
+  }
+  losses.hidden = !losses.querySelector('button');
+}
+
+async function update() {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), freshMs);
+  try {
+    let state;
+    if (recorded) {
+      state = JSON.parse(recorded);
+    } else {
+      const response = await fetch('status.json', {cache: 'no-store', signal: controller.signal});
+      if (!response.ok) throw Error('Status unavailable');
+      state = await response.json();
+    }
+    if (state.phase === 'Complete' && state.replay) {
+      endObservations();
+      if (replay.hidden || displayedReplay !== state.replay) {
+        mode.textContent = 'Completed Kaggle practice · Preparing session replay';
+        status.textContent = 'Loading the recording…';
+        releaseReplay();
+        // The practice server streams whole files. A local blob lets the
+        // browser seek to a loss even when the server lacks byte-range support.
+        if (state.game_fps && state.ship_losses?.length && location.protocol !== 'file:') {
+          const video = await fetch(state.replay);
+          if (!video.ok) throw Error('Replay unavailable');
+          replayBlob = URL.createObjectURL(await video.blob());
+        }
+        frame.hidden = mark.hidden = true;
+        replay.hidden = false;
+        displayedReplay = state.replay;
+        replay.src = replayBlob || state.replay;
+        showLosses(state.game_fps ? state.ship_losses : []);
+        replay.play().catch(() => {});
+      }
+      mode.textContent = state.game_fps ? 'Session replay · Game speed (' + state.game_fps + ' fps)' : 'Completed Kaggle practice · Session replay';
+      const result = [];
+      if (Number.isInteger(state.hud?.cash)) result.push('$' + state.hud.cash.toLocaleString('en-US') + ' in game');
+      if (Number.isInteger(state.hud?.ships)) result.push(state.hud.ships + (state.hud.ships === 1 ? ' ship left' : ' ships left'));
+      result.push(state.turn + ' decisions', state.errors + ' action errors');
+      status.textContent = result.join(' · ');
+      return;
+    }
+    if (!replay.hidden) {
+      replay.pause();
+      replay.hidden = true;
+      losses.hidden = true;
+      releaseReplay();
+    }
+    if (state.phase !== 'Playing') {
+      endObservations();
+      mode.textContent = 'Kaggle practice · Local harness';
+      status.textContent = state.phase === 'Encoding' ? 'Preparing the game-speed replay…' : state.phase === 'Interrupted' ? 'Practice run interrupted' : 'Starting the official harness…';
+      return;
+    }
+    const session = state.session ?? null;
+    const position = session === null ? state.seconds : state.frame;
+    if (!Number.isFinite(position) || !Number.isInteger(state.turn)) throw Error('Invalid observation');
+    const same = observation && observation.session === session;
+    if (same && position === observation.position && state.turn === observation.turn) return;
+    await loadFrame(state, controller.signal);
+    const now = performance.now();
+    const advancing = same && position > observation.position && state.turn > observation.turn
+                      && now - observation.time < freshMs;
+    observation = {session, position, turn: state.turn, time: now};
+    clearTimeout(expiry);
+    expiry = setTimeout(stalled, freshMs);
+    frame.hidden = false;
+    mark.hidden = !state.point;
+    if (state.point) {
+      mark.style.left = (100 * state.point[0] / state.width) + '%';
+      mark.style.top = (100 * state.point[1] / state.height) + '%';
+    }
+    mode.textContent = advancing ? 'Kaggle practice · Live agent observations' : 'Kaggle practice · Checking for progress';
+    const controls = [...(state.keys || []).map(key => key.toUpperCase())];
+    if (state.buttons?.includes('left')) controls.push('Firing');
+    status.textContent = state.seconds.toFixed(1) + ' s · ' + (controls.join(' + ') || state.action) + ' · ' + state.decision_ms.toFixed(1) + ' ms';
+  } catch {
+    if (!observation && replay.hidden) status.textContent = 'Waiting for a verified observation…';
+  } finally {
+    clearTimeout(timeout);
+    if (!recorded) setTimeout(update, 180);
+  }
+}
+update();
+</script></html>

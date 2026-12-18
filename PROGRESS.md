@@ -1,5 +1,11 @@
 # Progress log
 
+## Watching the VM play Freedoom
+
+I put Freedoom Phase 2 on the Linux desktop and let SDCP walk. One forward key press changed 95% of a small patch of the room. The browser received three different views of that patch in 1.62 seconds. The recorded excerpt shows the agent approach a doorway and turn. [Watch 11 seconds](https://github.com/lucronn/sdcp/raw/refs/heads/main/media/freedoom-live-excerpt.mp4) · [See the input and screen measurements](benchmarks/live-viewer)
+
+The competition practice viewer also had a bug. A dead agent could look live indefinitely. Chrome now needs two advancing observations from the same run before it says “Live.” When I froze the feed, the label expired in 4.00 seconds. [Browser test and organizer practice run](benchmarks/live-viewer) · [Issue #12](https://github.com/lucronn/sdcp/issues/12)
+
 ## Restarting while GPT is busy
 
 On course A, GPT’s first reply took **67.2 seconds**. The race lasted 60 seconds. The car reached the finish at 8.25 seconds and stayed there. With the local restart enabled, it got back on the road eight times on that course. Both versions peaked at 46 points.

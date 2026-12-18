@@ -65,3 +65,8 @@ jobs:
           "$RUNNER_TEMP/sdcp-replay/bin/python" benchmarks/race-local-restart/score_plateaus.py
       - name: Compare all 7,200 board pictures with the three-driver replay
         run: '"$RUNNER_TEMP/sdcp-replay/bin/python" benchmarks/race-local-restart/verify_film.py'
+      - name: Verify live game observations and exercise the frozen spectator in Chrome
+        run: |
+          "$RUNNER_TEMP/sdcp-replay/bin/python" -m pip install playwright
+          "$RUNNER_TEMP/sdcp-replay/bin/python" benchmarks/live-viewer/verify_receipts.py
+          "$RUNNER_TEMP/sdcp-replay/bin/python" benchmarks/live-viewer/check_spectator.py benchmarks/live-viewer/viewer.html
