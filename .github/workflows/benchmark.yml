@@ -91,6 +91,8 @@ jobs:
         run: '"$RUNNER_TEMP/sdcp-replay/bin/python" benchmarks/cavebots/refills/verify.py'
       - name: Verify held-out maze scores, original pictures and opportunities to use a learned budget
         run: '"$RUNNER_TEMP/sdcp-replay/bin/python" benchmarks/fresh-maze/check_fresh.py'
+      - name: Reproduce eight maze tile changes from full and half resolution JPEGs
+        run: '"$RUNNER_TEMP/sdcp-replay/bin/python" benchmarks/maze-board-scale/verify.py'
       - name: Read touching digits from archived game pictures
         run: '"$RUNNER_TEMP/sdcp-replay/bin/python" benchmarks/cavebots/touching-digits/verify_labels.py'
       - name: Reconcile four matched cave trials and replay every changed field

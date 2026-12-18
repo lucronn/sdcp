@@ -1,0 +1,50 @@
+--- a/agent.py
++++ b/agent.py
+@@ -1136,20 +1136,38 @@
+         top = (h - DUNGEON_HEIGHT * tile) / 2
+         crop = (left, top, left + DUNGEON_WIDTH * tile, top + DUNGEON_HEIGHT * tile)
+         target = DUNGEON_WIDTH * 24, DUNGEON_HEIGHT * 24
+-        packed = None
++        panel = board = None
+         if (readings is not None and source.format == 'JPEG' and source.mode == 'RGB'
+-                and h-target[1] <= max(0, 2*(w-target[0]))):
++                and (w, h) == (1600, 1000) and not source.info.get('progressive')
++                and not source.info.get('progression')):
+             try:
+-                from jpeg_rows import read_rgb_source
++                from jpeg_rows import read_rectangle, read_rows
+             except ImportError:
+                 pass
+             else:
+-                packed = read_rgb_source(jpeg, w, h)
+-        hud_rows = max(1, round(h*.04))
+-        panel = packed.rows(0,hud_rows) if packed is not None else image.crop((0,0,w,hud_rows))
+-        hud = readings.read_hud(panel) if readings is not None else dungeon_hud(panel)
+-        board = (readings.normalize(image, target, crop, packed=packed) if readings is not None else
+-                 image.resize(target, Image.Resampling.BILINEAR, box=crop))
++                reduced = read_rectangle(jpeg, w, h, 2, (0, 0, w // 2, h // 2))
++                if reduced is not None:
++                    panel = read_rows(jpeg, w, h, 1, 0, max(1, round(h * .04)))
++                    if panel is not None:
++                        board = reduced.resize(target, Image.Resampling.BILINEAR,
++                                               box=tuple(value / 2 for value in crop))
++        if board is not None:
++            hud = readings.read_hud(panel)
++        else:
++            packed = None
++            if (readings is not None and source.format == 'JPEG' and source.mode == 'RGB'
++                    and h-target[1] <= max(0, 2*(w-target[0]))):
++                try:
++                    from jpeg_rows import read_rgb_source
++                except ImportError:
++                    pass
++                else:
++                    packed = read_rgb_source(jpeg, w, h)
++            hud_rows = max(1, round(h*.04))
++            panel = packed.rows(0,hud_rows) if packed is not None else image.crop((0,0,w,hud_rows))
++            hud = readings.read_hud(panel) if readings is not None else dungeon_hud(panel)
++            board = (readings.normalize(image, target, crop, packed=packed) if readings is not None else
++                     image.resize(target, Image.Resampling.BILINEAR, box=crop))
+     levels = readings.read_tiles(board) if readings is not None else dungeon_tile_levels(board)
+     masks, flower_levels = levels[:5], levels[5]
+     yellow_levels, battery_levels = masks[:2]

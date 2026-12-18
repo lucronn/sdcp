@@ -1,5 +1,9 @@
 # Progress log
 
+## The maze lost its stairs
+
+I tried reading maze pictures at half size. On floor 36 it turned the stairs into a wall. Same on floor 6. The HUD survived all 119 checks, but eight boards changed, so I kept the existing reader. [See both pictures and reproduce the eight differences](benchmarks/maze-board-scale).
+
 ## Getting 239 out of 239
 
 Cavebots showed 239 iron. My agent read 298. My first fix got it to 238. I went back to the original pixels and taught the reader to check where each digit opens. That also fixed the 32 pictures where it had insisted 13 was 19. On a 35-counter review sheet, accuracy went from 30 correct to 33. [See the actual counters and both fixes](benchmarks/cave-three-nine) · [Issue #20](https://github.com/lucronn/sdcp/issues/20).
