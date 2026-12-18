@@ -2,6 +2,12 @@
 
 A click asks the robot to dig. Travel can take several seconds. To count an excavation, this checker follows the game pictures until the next input. The clicked rock must change and the stone balance must rise on two consecutive observations. One good reading on its own stays ambiguous. A rejection needs two pictures of the same rock with the game’s “Unreachable block” warning.
 
+### A ten-minute test
+
+Waiting for the second picture raised verified digs from **40 to 68** and reduced ambiguous clicks from **53 to 5**. Construction fell from **9 buildings to 5**. Both notebooks saw all 2,999 scheduled pictures. At 4.8 seconds both saw the first rock change. The old policy clicked another rock. The trial waited 0.2 game seconds and then had two readings for the first dig. [Baseline receipts](before/clicks.csv) · [Trial receipts](candidate/clicks.csv) · [Opening pictures](comparison-pictures)
+
+At 4 minutes 10.6 seconds, the trial was looking at a smelter offer that cost three energy. It had one energy in the previous picture and five in this one. It clicked another tile. The four original pictures show the offer, balance and timing for a follow-up test. [Offer and receipts](later-offer)
+
 ![The original game pictures for frame 3816 show 17 stone at the click, then 18 twice after the iron appears.](one-dig.png)
 
 The old counter mistook the last digit of this 18 for a zero. The same shape appeared in two other balances. A second text reader, Apple Vision, independently read the stone amount in all twelve pictures from four recovered excavations. The full-size JPEGs match the original frame hashes in the historical click log. [Originals and OCR](originals) · [All 115 historical Mac clicks](historical-mac/clicks.csv) · [Separate Linux run](historical-linux/clicks.csv)

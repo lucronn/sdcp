@@ -8,7 +8,7 @@ from pathlib import Path
 import re
 
 from PIL import Image
-from check import check as check_run
+from check import accepted, check as check_run, tooltip
 from pixels import cave_ink, cave_number
 
 HERE=Path(__file__).resolve().parent
@@ -92,9 +92,57 @@ def difference(left,right):
     return None
 
 
+def comparison_pictures(rows, reports):
+    baseline={r['frame']:r for r in rows['before']}
+    trial={r['frame']:r for r in rows['candidate']}
+    for item in read_json('comparison-pictures/frames.json'):
+        f=item['frame']
+        raw=(HERE/'comparison-pictures'/f'{f}.jpg').read_bytes()
+        assert sha256(raw).hexdigest()==item['source']==baseline[f]['hash']
+        assert [item['tool'],item['params']]==[baseline[f]['tool'],baseline[f]['params']]
+        if f in (80,96,100):
+            assert trial[f]['hash']==baseline[f]['hash']
+    before_click=clicks('before')[80]
+    after_click=clicks('candidate')[80]
+    assert before_click['joint_change']=='96' and before_click['next_input']=='96'
+    assert after_click['joint_change']=='96 100' and after_click['first_confirmed']=='100'
+    first_build=[b for b in reports['before']['purchases'] if b['frame']==3952]
+    assert first_build==[dict(frame=3952,observed=3960,recipe='smelter',stone=18,after=13,cost=5)]
+    assert 3952 not in [b['frame'] for b in reports['before']['legacy_purchases']]
+
+
+def later_offer():
+    rows=observations('candidate')
+    trace=read_json('later-offer/frames.json')
+    index={r['frame']:i for i,r in enumerate(rows)}
+    expected={5004:1,5008:1,5012:5,5016:5}
+    site={'site':0x8c00008c1030cc7c78fcfcf9fcfce1dcfcc185fcc000fc00000000000000}
+    smelter={'smelter':0xf80000e80000ccf878fdfffcfffffe4ffffe0ffffcfffff8fcfff8000000}
+    for t in trace:
+        f=t['frame']
+        i=index[f]
+        row=rows[i]
+        assert accepted(rows[i-1],row)
+        assert [t['tool'],t['params'],t['previous']]==[row['tool'],row['params'],row['previous']]
+        path=HERE/'later-offer'/f'{f}.jpg'
+        assert sha256(path.read_bytes()).hexdigest()==t['image_sha256']==row['hash']
+        with Image.open(path) as jpg:
+            jpg.draft('RGB',(480,270))
+            image=jpg.convert('RGB').resize((960,540),Image.Resampling.BILINEAR)
+        x,y=182,50
+        assert tooltip(image.crop((x+6,y+32,x+34,y+47)),site)=='site'
+        assert tooltip(image.crop((x+62,y+54,x+90,y+69)),smelter)=='smelter'
+        hud=cave_ink(image.crop((0,498,960,526)))
+        assert [cave_number(hud,left) for left in (123,416,749)]==[expected[f],64,30]
+    assert set(expected)=={t['frame'] for t in trace}
+    assert rows[index[5012]]['tool']=='click' and rows[index[5016]]['previous']['tool']=='click'
+
+
 def select():
     rows={p:observations(p) for p in POLICIES}
     reports={p:read_json(f'{p}/summary.json') for p in POLICIES}
+    comparison_pictures(rows,reports)
+    later_offer()
     for p in POLICIES:
         assert reports[p]['seconds']==600 and reports[p]['seed']==reports['before']['seed']
         assert rows[p][0]['hash']==rows['before'][0]['hash']
