@@ -1,0 +1,105 @@
+--- a/agent.py
++++ b/agent.py
+@@ -2713,6 +2713,11 @@
+     unreachable_frame: int | None = None
+ 
+ 
++def cave_can_build(recipe, energy, iron, stone):
++    return ((recipe == 'power' and iron >= 1 and stone >= 6) or
++            (recipe == 'smelter' and energy >= 3 and iron >= 2 and stone >= 5))
++
++
+ class CaveManager:
+     dig_wait = 5.6
+     dig_retry_delays = (4, 12, 36, 60)
+@@ -2727,6 +2732,7 @@
+         self.active = False
+         self.last_dismissal = float('-inf')
+         self.order = None
++        self.offered = None
+         self.robots = {}
+         self.counts = Counter()
+         self.retry = {}
+@@ -2742,7 +2748,8 @@
+         step = min(max(step, minimum), len(self.dig_retry_delays) - 1)
+         self.stalled[order.point] = (order.tile, step, now + self.dig_retry_delays[step])
+ 
+-    def reconcile(self, image, tiles, now, energy, iron, stone, role=None, *, unreachable=False):
++    def reconcile(self, image, tiles, now, energy, iron, stone, role=None, *, unreachable=False,
++                  observation_frame=None):
+         order = self.order
+         point = order.point
+         age = now - order.time
+@@ -2775,10 +2782,12 @@
+             hover = order.hover or point
+             if cave_tooltip(image, hover, (8, 34), CAVE_SITE):
+                 recipe = cave_tooltip(image, hover, (64, 56), CAVE_RECIPES)
+-                if ((recipe == 'power' and iron >= 1 and stone >= 6) or
+-                        (recipe == 'smelter' and energy >= 3 and iron >= 2 and stone >= 5)):
++                if cave_can_build(recipe, energy, iron, stone):
+                     self.order = CaveOrder('build', point, now, stone, recipe)
+                     return 'press_key', {'key': 'q'}
++                if recipe and observation_frame is not None:
++                    self.offered = CaveOrder('offer', point, now, tile=recipe,
++                                             frame=observation_frame, hover=hover)
+             else:
+                 # A unit standing on the building site can own the tooltip.
+                 # Change the next visit without adding more visits to this turn.
+@@ -2844,8 +2853,34 @@
+             order.delivered = True
+             order.pointer_frame = frame
+ 
++    def track_offer(self, obs):
++        offer = self.offered
++        if offer is None:
++            return None
++        self.offered = None
++        frame, grid = obs.frame, obs.info.get('grid_frames')
++        if (self.order or obs.elapsed_s >= self.sites.get(offer.point, 0)
++                or type(frame) is not int or type(grid) is not int or grid <= 0
++                or frame - offer.frame != grid):
++            return None
++        ack = obs.last_action or {}
++        ran, received = ack.get('run_frame'), ack.get('received_frame')
++        if (ack.get('tool') != 'skip' or ack.get('ok') is not True or ack.get('frame') != frame
++                or any(ack.get(k) for k in ('error', 'notice', 'replaced', 'dropped'))
++                or type(ran) is not int or type(received) is not int
++                or not offer.frame < ran <= received <= frame):
++            return None
++        x, y = offer.hover
++        target = [round(x * obs.info['width'] / 960), round(y * obs.info['height'] / 540)]
++        if (obs.held or {}).get('pointer') != target:
++            return None
++        offer.frame = frame
++        self.offered = offer
++        return offer
++
+     def decide(self, obs):
+         now = obs.elapsed_s
++        offer = self.track_offer(obs)
+         order = self.order
+         if order and order.action == 'dig' and order.frame is not None and now - order.time <= 1.6:
+             self.note_dig_receipt(obs, order)
+@@ -2902,6 +2937,12 @@
+                 order.unreachable_frame = None
+             return 'skip', {}
+         energy, iron, stone = values
++        if offer and cave_can_build(offer.tile, energy, iron, stone):
++            self.offered = None
++            if (cave_tooltip(image, offer.hover, (8, 34), CAVE_SITE)
++                    and cave_tooltip(image, offer.hover, (64, 56), CAVE_RECIPES) == offer.tile):
++                self.order = CaveOrder('build', offer.point, now, stone, offer.tile)
++                return 'press_key', {'key': 'q'}
+         if self.order:
+             # Only an increase in stone can complete the pending excavation.
+             # The other blocks are relevant once we need to select a new order.
+@@ -2937,7 +2978,8 @@
+                     order.unreachable_frame = obs.frame
+                 else:
+                     order.unreachable_frame = None
+-            action = self.reconcile(image, pending, now, energy, iron, stone, role, unreachable=unreachable)
++            action = self.reconcile(image, pending, now, energy, iron, stone, role,
++                                    unreachable=unreachable, observation_frame=getattr(obs, 'frame', None))
+             if action is not None:
+                 return action
+         tiles = cave_tiles(image)
