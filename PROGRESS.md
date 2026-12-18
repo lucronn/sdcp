@@ -1,5 +1,11 @@
 # Progress log
 
+## The same game picture took 747 ms, then 3.7 ms
+
+The VPS reproduced all 129 pictures and moves leading up to a turn where the agent had missed four decisions. In the repeat the earlier picture was already decoded. Reading it took 0.003 ms. In a separate run three turns went missing while the prepared request waited 549 ms for the agent to start. [See the exact game picture and timings](benchmarks/flight-decode-wait)
+
+I tested a fallback that reads the same picture without waiting for the background worker. It returned every move correctly. At the 95th percentile replies were 8% faster on Linux and 9% slower on the Mac, so I kept the current notebook. [Paired results and selection thresholds](benchmarks/flight-decode-wait/results.json) · [Timing issue](https://github.com/lucronn/sdcp/issues/22)
+
 ## The game waited after the agent finished
 
 The VPS agent chose to wait in **2.8 ms**. It took another **165.3 ms** for the reply to reach the gateway client after the notebook handler returned. One race turn went missing. In Cavebots a **137.1 ms** delay came before the agent even started. The regular practice log now shows which part of a reply used the time. The VPS delivered 890 of 895 scheduled decisions. [Timing chart and game receipts](benchmarks/decision-timing/ordinary-practice)

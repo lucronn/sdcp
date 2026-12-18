@@ -1,0 +1,16 @@
+--- a/agent.py
++++ b/agent.py
+@@ -5472,7 +5472,12 @@
+         if not .075 <= dt <= .125:
+             return [point]
+         width, height = obs.info['width'], obs.info['height']
+-        image = decoded.result()[0] if decoded is not None else None
++        image = None
++        if decoded is not None:
++            if decoded.done() and not decoded.cancelled():
++                image = decoded.result()[0]
++            else:
++                decoded.cancel()
+         old = previous_sprite(jpeg, point, (width, height), image=image)
+         if old is None:
+             return [point]

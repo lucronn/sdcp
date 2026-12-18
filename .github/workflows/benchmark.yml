@@ -116,6 +116,11 @@ jobs:
           PYTHONPATH=benchmarks/decision-timing/decision-grid "$RUNNER_TEMP/ship-motion/bin/python" -m unittest discover -s "$study"
           "$RUNNER_TEMP/ship-motion/bin/python" "$study/verify.py" > "$RUNNER_TEMP/ordinary-reply-clocks.json"
           diff -u "$study/results.json" "$RUNNER_TEMP/ordinary-reply-clocks.json"
+      - name: Reconcile both real flight captures and all paired decoder trials
+        run: |
+          study=benchmarks/flight-decode-wait
+          python3 "$study/verify.py" > "$RUNNER_TEMP/flight-decode-wait.json"
+          diff -u "$study/results.json" "$RUNNER_TEMP/flight-decode-wait.json"
   replay:
     runs-on: ubuntu-latest
     steps:
