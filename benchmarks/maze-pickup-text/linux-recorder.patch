@@ -1,0 +1,95 @@
+--- a/practice_notebook.py
++++ b/practice_notebook.py
+@@ -118,10 +118,11 @@
+ class Observations:
+     """Read evidence off the game thread. Bounded storage keeps one run small."""
+
+-    def __init__(self, game, folder=Path('.'), *, hash_frames=False, cave_digs=False):
++    def __init__(self, game, folder=Path('.'), *, hash_frames=False, cave_digs=False, maze_motion=False):
+         self.game = game
+         self.folder = folder
+         self.hash_frames = hash_frames
++        self.maze_motion = None
+         self.queue = Queue(maxsize=24)
+         self.overflow = 0
+         self.error = None
+@@ -132,6 +133,13 @@
+         if game == 'blarglike':
+             from dungeon_feedback import ArrowFeedback
+             self.feedback = ArrowFeedback()
++            if maze_motion:
++                from maze_motion import FlowerMotion
++                from maze_terrain_witness import WitnessReadings
++                from maze_terrain_evidence import TerrainEvidence
++                self.terrain_evidence = TerrainEvidence(folder)
++                self.maze_motion = FlowerMotion(folder)
++                self.maze_readings = WitnessReadings()
+         if game == 'cavebots':
+             from cave_practice import BattleIntervals, BuildReadback
+             self.builds = BuildReadback()
+@@ -175,6 +183,21 @@
+             from dungeon_movement import pictured_hud
+             row['grid_frames'] = packet.get('grid_frames')
+             hud = pictured_hud(jpeg)
++            if self.maze_motion is not None:
++                from maze_motion import board
++                receipt = packet.get('last_action') or {}
++                cells, scene_hud = self.maze_readings.observe(jpeg, frame, packet.get('grid_frames'), receipt)
++                if self.maze_readings.terrain.changes:
++                    row['terrain_corrections'] = self.maze_readings.terrain.changes
++                eligible = scene_hud == hud and not receipt.get('dropped') and not receipt.get('error')
++                sample = board(frame, packet.get('grid_frames'), ''.join(cells), hud, jpeg) if eligible else None
++                row['maze_tiles'] = sample.cells if sample is not None else None
++                self.maze_motion.observe(sample)
++                view = self.maze_readings.terrain_view
++                photos = self.terrain_evidence.observe(sample, view[0] if view else None, receipt,
++                                                     self.maze_readings.terrain.changes)
++                if photos:
++                    row['terrain_pictures'] = photos
+             feedback = self.feedback.observe(packet, reply, hud)
+             if feedback:
+                 row['arrow_feedback'] = feedback
+@@ -281,7 +304,7 @@
+             write_json(self.folder/'last-result.json', card)
+
+
+-def run_games(port, games, *, timings=None, hash_frames=False, cave_digs=False, reuse_tool_catalog=False):
++def run_games(port, games, *, timings=None, hash_frames=False, cave_digs=False, maze_motion=False, reuse_tool_catalog=False):
+     from kaggle_evaluation import gga_gateway
+     from kaggle_evaluation.core import relay
+
+@@ -294,7 +317,7 @@
+                 # Preserve the first attempt if the organizer retries a crashed game.
+                 folder = folder/'retry'
+             (folder/'opening').mkdir(parents=True)
+-            self.current_observer = Observations(game_id, folder, hash_frames=hash_frames, cave_digs=cave_digs)
++            self.current_observer = Observations(game_id, folder, hash_frames=hash_frames, cave_digs=cave_digs, maze_motion=maze_motion)
+             observers[game_id] = self.current_observer
+             try:
+                 return super()._play_episode(game, game_id, *args, **kwargs)
+@@ -381,6 +404,8 @@
+             timing_log = (server_dir/'agent-timings.jsonl').open(encoding='utf-8') if profile else nullcontext()
+             with timing_log as timings, practice_clock(day):
+                 client_options = {'reuse_tool_catalog': True} if getattr(args, 'reuse_tool_catalog', False) else {}
++                if getattr(args, 'maze_motion', False):
++                    client_options['maze_motion'] = True
+                 observers = run_games(port, games, timings=timings, hash_frames=getattr(args, 'hash_frames', False),
+                                       cave_digs=getattr(args, 'cave_digs', False), **client_options)
+         finally:
+@@ -612,6 +637,8 @@
+         receipt['frame_hashes'] = {'frames': len(turns), 'jpeg_bytes': sum(t['image_bytes'] for t in turns)}
+     if game == 'blarglike':
+         from dungeon_feedback import summarize_feedback
++        if getattr(witness, 'maze_motion', None) is not None:
++            receipt['maze_motion'] = witness.maze_motion.summary()
+         receipt['opening_layout'] = pictured_opening(witness.folder, turns)
+         receipt['arrow_feedback'] = summarize_feedback(turns)
+         receipt['floor_transitions'] = [turn['floor_transition'] for turn in turns if 'floor_transition' in turn]
+@@ -668,6 +695,7 @@
+                             help='Record the SHA-256 and size of every delivered JPEG for replay comparison.')
+         parser.add_argument('--cave-digs', action='store_true',
+                             help='Check Cavebots digging against input receipts and retain tile and balance pictures.')
++        parser.add_argument('--maze-motion', action='store_true', help='Record pictured maze terrain and flower turns.')
+         options = parser.parse_args()
+         with official_dataset(options.official.resolve()) as data:
+             practice(options, data)

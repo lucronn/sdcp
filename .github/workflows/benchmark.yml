@@ -106,6 +106,15 @@ jobs:
         run: |
           "$RUNNER_TEMP/sdcp-replay/bin/python" benchmarks/maze-adjacent-batteries/check.py
           "$RUNNER_TEMP/sdcp-replay/bin/python" benchmarks/maze-adjacent-batteries/terrain_levels.py
+      - name: Replay the maze pickup lettering and check the two installed practice readers
+        run: |
+          "$RUNNER_TEMP/sdcp-replay/bin/python" benchmarks/maze-pickup-text/test_terrain.py
+          "$RUNNER_TEMP/sdcp-replay/bin/python" benchmarks/maze-pickup-text/check.py > "$RUNNER_TEMP/maze-text.json"
+          diff -u benchmarks/maze-pickup-text/results.json "$RUNNER_TEMP/maze-text.json"
+          "$RUNNER_TEMP/sdcp-replay/bin/python" benchmarks/maze-pickup-text/check_installed.py > "$RUNNER_TEMP/maze-installed.json"
+          diff -u benchmarks/maze-pickup-text/installed.json "$RUNNER_TEMP/maze-installed.json"
+          "$RUNNER_TEMP/sdcp-replay/bin/python" benchmarks/maze-pickup-text/check_stall.py > "$RUNNER_TEMP/maze-stall.json"
+          diff -u benchmarks/maze-pickup-text/stall.json "$RUNNER_TEMP/maze-stall.json"
       - name: Reproduce eight maze tile changes from full and half resolution JPEGs
         run: '"$RUNNER_TEMP/sdcp-replay/bin/python" benchmarks/maze-board-scale/verify.py'
       - name: Compare the full resolution maze kernel with fresh Pillow resizes and recompute CPU reductions

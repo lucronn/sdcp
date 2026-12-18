@@ -1,5 +1,9 @@
 # Progress log
 
+## A battery message looked like a wall
+
+The maze printed “+5 Battery” over a floor tile. My agent read it as a wall. I taught the reader to check the part of the tile still visible under the letters. In a two-minute March game it recovered the floor on eight turns and reached the next floor 0.2 seconds sooner. The score stayed at **384**. The June game tied at **312**, with all 599 moves identical. The old pickup check now verifies all three battery pickups, including the one where charge went from 37 to 42. [Original game pictures](benchmarks/maze-adjacent-batteries/pickup-message.png) · [Games and installed readers](benchmarks/maze-pickup-text) · [Issue #24](https://github.com/lucronn/sdcp/issues/24)
+
 ## Taking the battery beside the player
 
 The maze agent walked past a battery on floor 6. I tried the other arrow. On the same picture, the selected agent went up and its charge fell from 20 to 19. The trial turned right and reached 25. It arrived on the next floor 1.2 seconds earlier and scored **408 instead of 384** over two minutes. The June maze tied at **312**. The combined gain was **3.45%**, below my 5% selection threshold. [See both moves on the original screen](benchmarks/maze-adjacent-batteries/pickup.png) · [Four complete games](benchmarks/maze-adjacent-batteries) · [Issue #23](https://github.com/lucronn/sdcp/issues/23)
