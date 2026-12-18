@@ -1,5 +1,18 @@
 # Progress log
 
+## When GPT steered on the finish screen
+
+In the first intercepted reply, GPT saw the road at 5s. At 6s the latest two pictures both showed a 27-point finish. The driver discarded the arrow and asked GPT for a new move. In another attempt, the game stayed on an 85-point finish for **25.35 seconds**. The offline notebook chose Space on the same original picture. The hosted driver was still waiting.
+
+The guard discarded **2** steering replies on confirmed finish screens. Stale steering reached the game 2 times with the guard switched off and 0 with it on. Mean time back to the road was **2.96 seconds** and **2.34 seconds**, respectively, using the four-second cap. Course B fell from 91 points to 46, so the candidate stays in the practice driver.
+
+| One-minute practice race | Forward reply | Check for a finish |
+| --- | ---: | ---: |
+| Course A peak | 78 | 85 |
+| Course B peak | 91 | 46 |
+
+[Watch the intercepted steering reply](https://github.com/lucronn/sdcp/raw/refs/heads/main/media/finish-before-steering.mp4) · [See the measurements and original game frames](benchmarks/race-reply-window) · [Next experiment](https://github.com/lucronn/sdcp/issues/11)
+
 ## What faster replies did in eight races
 
 On **9 new pictures** taken from live driving, GPT returned a valid move within 1.5 seconds on **2/9** screenshot turns and **7/9** turns with SDCP road measurements. Median response time was 2.12 and 1.19 seconds, respectively. All nine pictures came from the first course.

@@ -28,7 +28,7 @@ def menu_frames(points):
         yield min(start+2,points[-1][0])
 
 
-def score(film):
+def score(film, confirm_missing_hud=None):
     points=film.optical()
     hud=summarize_races(points)
     cards=load(film.folder/'printed.json')
@@ -53,7 +53,10 @@ def score(film):
                 assert item['kind']=='hud' and points[n-1][1:]==('racing',item['optical_hud'])
                 crop=im.crop((75,72,230,121)).resize((620,196),Image.Resampling.LANCZOS)
                 numeric=[w['text'].strip() for w in item['words'] if w['text'].strip().isdigit()]
-                assert str(item['optical_hud']) in numeric,(film.folder,n,text,item['optical_hud'])
+                if not numeric and confirm_missing_hud is not None:
+                    assert confirm_missing_hud(film.folder,item),(film.folder,n)
+                else:
+                    assert str(item['optical_hud']) in numeric,(film.folder,n,text,item['optical_hud'])
                 hits.append((item['optical_hud'],'hud',n,item['hash']))
         assert sha256(crop.tobytes()).hexdigest()==item['crop_sha256']
     for digit,ocr in zip(hud['completed_scores'],ends,strict=True):

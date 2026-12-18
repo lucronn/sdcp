@@ -47,3 +47,7 @@ jobs:
           "$RUNNER_TEMP/sdcp-replay/bin/python" benchmarks/held-out-racing/fresh.py
       - name: Replay delayed steering against the last available pictures
         run: '"$RUNNER_TEMP/sdcp-replay/bin/python" benchmarks/race-reply-window/archive.py'
+      - name: Replay four guarded and unguarded races, actual restarts and pending replies
+        run: |
+          "$RUNNER_TEMP/sdcp-replay/bin/python" benchmarks/race-reply-window/test_driver.py
+          "$RUNNER_TEMP/sdcp-replay/bin/python" benchmarks/race-reply-window/live.py

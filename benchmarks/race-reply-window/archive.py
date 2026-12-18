@@ -82,8 +82,29 @@ def edge_cases():
     assert not should_expire(('racing',2),['skip',{}],r['score'])
 
 
+def figure():
+    from io import BytesIO
+    from PIL import Image
+    records=load(HERE/'last-check.json')
+    cases=load(HERE/'archived.json')['receipts']
+    examples=[next(r for r in cases if r['stale'] and r['would_expire']),
+              next(r for r in cases if r['stale'] and not r['would_expire'])]
+    assert len(records)==6
+    with Image.open(HERE/'last-check.png') as panel:
+        for i,r in enumerate(examples):
+            film=Film(PRIOR/'races'/r['course']/r['trial'])
+            for j,key in enumerate(('source','grid','applied')):
+                e=records[i*3+j];n=r[key]
+                assert (e['course'],e['trial'],e['frame'],e['sha256'])==(r['course'],r['trial'],n,film.digest(n))
+                x,y=e['xy']
+                with Image.open(BytesIO(film.jpeg(n))) as original:
+                    crop=original.crop((60,60,580,580)).resize((248,248),Image.Resampling.LANCZOS)
+                assert panel.crop((x,y,x+248,y+248)).tobytes()==crop.tobytes()
+
+
 if __name__=='__main__':
     edge_cases()
+    figure()
     report=retrospective()
     assert report==load(HERE/'archived.json')
     print(json.dumps(dict(probe=probe(),**{k:v for k,v in report.items() if k!='receipts'}),indent=2))
