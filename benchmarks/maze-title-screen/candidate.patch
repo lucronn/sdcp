@@ -1,0 +1,38 @@
+--- a/agent.py
++++ b/agent.py
+@@ -832,0 +833,27 @@
++
++
++
++# Quarter-size grayscale samples from the title credit and the printed start instruction.
++MAZE_TITLE_CREDIT = bytes.fromhex(
++    '0000000000000000000000000000000000003c29035a04042100003bdec3ffc6bddb'
++    '0000218923ca84bd870800000000000400000000')
++MAZE_TITLE_PROMPT = int('2bd85621880312004bd8ee3f88171d000000040100004000', 16)
++
++
++def maze_start_prompt(jpeg):
++    try:
++        with Image.open(BytesIO(jpeg)) as image:
++            if (image.format != 'JPEG' or image.mode != 'RGB' or image.size != (1600, 1000)
++                    or image.info.get('progressive') or image.info.get('progression')):
++                return False
++            image.draft('L', (400, 250))
++            if image.mode != 'L' or image.size != (400, 250):
++                return False
++            credit = image.crop((19, 1, 86, 7)).point([0] * 50 + [255] * 206, '1')
++            if credit.tobytes() != MAZE_TITLE_CREDIT:
++                return False
++            prompt = image.crop((246, 170, 305, 174)).point([0] * 100 + [255] * 156, '1')
++            ink = int.from_bytes(prompt.tobytes(), 'big')
++            return (ink ^ MAZE_TITLE_PROMPT).bit_count() <= 6
++    except (OSError, ValueError):
++        return False
+@@ -2122,0 +2150,7 @@
++        info = getattr(obs, 'info', None) or {}
++        if (not require_match and self.last_image is None and self.last_menu_key < 0
++                and getattr(obs, 'frame', None) == info.get('grid_frames') == 4
++                and (info.get('width'), info.get('height')) == (1600, 1000)
++                and dungeon_brief(info) and maze_start_prompt(obs.image)):
++            self.last_menu_key = obs.elapsed_s
++            return Action('press_key', {'key': 'Space'})

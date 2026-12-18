@@ -1,5 +1,9 @@
 # Progress log
 
+## Reading the start prompt before the maze
+
+The Blarglike opening asks for any key. My agent read all 600 tiles before pressing Space. Checking two lines of print brought the first Linux decision down from 34 to 10 ms. Some work moved to the second picture. Through the first playable move, median CPU went from 278 to 269 ms on Linux and from 134 to 132 ms on Mac. Across two dates on both hosts, all 596 matched pictures produced identical moves and the practice scores tied. [See the two lines it reads](benchmarks/maze-title-screen/opening.png) · [Dated games and callback timings](benchmarks/maze-title-screen) · [Issue #26](https://github.com/lucronn/sdcp/issues/26)
+
 ## Taking the stairs one turn earlier
 
 The maze agent could see the stairs two moves away. It still waited between arrows. I let it send the second arrow once the game acknowledged the first and checked its arrival from the next two pictures. It took all six matched staircases in **0.6 seconds**, down from **0.8**. The March score rose from **384 to 408**. June stayed at **312**. [See both agents at the stairs](benchmarks/maze-stair-arrivals/stairs.png) · [Practice games and checks](benchmarks/maze-stair-arrivals) · [Issue #25](https://github.com/lucronn/sdcp/issues/25)
