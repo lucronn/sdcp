@@ -114,9 +114,11 @@ def choices(course,ref,first):
 
 def timing(rows):
     applied=[r for r in rows if r['applied']]
+    valid_applied=[r for r in applied if r['valid']]
     def mid(key,items):
         return round(median(r[key] for r in items),3) if items else None
     return dict(returned=len(rows),valid=sum(r['valid'] for r in rows),applied=len(applied),
+                valid_applied=len(valid_applied),median_valid_applied_game_ms=mid('game_ms',valid_applied),
                 missed_at_end=len(rows)-len(applied),valid_ready_by_deadline=sum(r['valid'] and r['ready']<=1500 for r in rows),
                 valid_applied_by_game_deadline=sum(r['valid'] and r['game_ms']<=1500 for r in applied),
                 median_return_ms=mid('ready',rows),median_applied_game_ms=mid('game_ms',applied),

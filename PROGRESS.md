@@ -13,7 +13,7 @@ On **9 new pictures** taken from live driving, GPT returned a valid move within 
 
 Across four pairs the screenshot scores totaled **274** and the SDCP scores totaled **237**. Each won two pairs. SDCP scored fewer points on both courses.
 
-The game accepted replies after a median of 1.8 seconds with screenshots and 0.9 seconds with SDCP. One SDCP reply took 95.9 seconds. The race gave it 60. [Watch the 20-second comparison](https://github.com/lucronn/sdcp/raw/refs/heads/main/media/held-out-racing.mp4) · [Original pictures, timings and replays](benchmarks/held-out-racing) · [Next experiment](https://github.com/lucronn/sdcp/issues/10)
+The game accepted legal replies after a median of 1.8 seconds with screenshots and 0.8 seconds with SDCP. One SDCP reply took 95.9 seconds. The race gave it 60. [Watch the 20-second comparison](https://github.com/lucronn/sdcp/raw/refs/heads/main/media/held-out-racing.mp4) · [Original pictures, timings and replays](benchmarks/held-out-racing) · [Next experiment](https://github.com/lucronn/sdcp/issues/10)
 
 ## Reading 57 got the robot moving again
 

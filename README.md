@@ -6,7 +6,7 @@ On Linux, SDCP gets window geometry and changed regions from the compositor and 
 
 **Follow the project.** I track experiments in GitHub issues and publish the scores, original pictures and decisions about what shipped. [Milestone tracker](https://github.com/lucronn/sdcp/milestone/1) · [Progress log](PROGRESS.md)
 
-**Latest experiment.** In eight one-minute races, the game accepted the same GPT’s replies after a median of 0.9 seconds with SDCP and 1.8 seconds with screenshots. SDCP won 2 of four pairs. The four SDCP scores totaled 237, and the four screenshot scores totaled 274. [Watch the 20-second race](https://github.com/lucronn/sdcp/raw/refs/heads/main/media/held-out-racing.mp4) · [All eight scores](PROGRESS.md#what-faster-replies-did-in-eight-races)
+**Latest experiment.** On 9 new driving pictures from the first course, the same GPT returned a valid move within 1.5 seconds 7 times with SDCP and 2 times with screenshots. In four race pairs each driver won two. The SDCP scores totaled 237, and the screenshot scores totaled 274. [Watch the 20-second race](https://github.com/lucronn/sdcp/raw/refs/heads/main/media/held-out-racing.mp4) · [All eight scores](PROGRESS.md#what-faster-replies-did-in-eight-races)
 
 **A 22-second demo.** Two agents click the same unreachable rock. One reads the game's warning and starts its next dig in **1.2 seconds**. The other takes **7.2 seconds**. [Watch the side-by-side](https://github.com/lucronn/sdcp/raw/refs/heads/main/media/cavebots-next-dig.mp4) · [What counted as a dig](PROGRESS.md#when-the-rock-was-out-of-reach)
 
