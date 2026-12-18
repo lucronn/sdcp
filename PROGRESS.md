@@ -1,5 +1,11 @@
 # Progress log
 
+## The maze agent found its way back to the stairs
+
+The previous agent took nine arrows and 3.6 seconds to reach stairs two steps away. The new agent recognized the end of a route it had walked earlier. Two down arrows took 0.8 seconds and saved seven charge. Linux reproduced the finish. [See both paths](benchmarks/maze-rejoined-finish/finish.png)
+
+That attempt rose from **117 to 143**. Over ten minutes April peaked at **247**, below the selected agent’s **352**. September scored **1,504**. I kept the selected agent. Its best April run ended one charge short of the nearest battery. [Full games and the next test](benchmarks/maze-rejoined-finish)
+
 ## The maze agent remembered 29 arrows
 
 On a return visit to floor six, the agent collected three nutrients and reached the stairs with exactly the 35 charge it predicted. Its previous trial had arrived with 14. It issued the same 29 arrows as on its earlier visit, with one extra wait. Linux reproduced the result. [See the two routes](benchmarks/maze-long-crossings/route-comparison.png)

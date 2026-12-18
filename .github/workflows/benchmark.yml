@@ -177,6 +177,16 @@ jobs:
           diff -u "$study/linux.json" "$RUNNER_TEMP/long-maze-linux.json"
           "$py" "$study/after_wait.py" > "$RUNNER_TEMP/maze-after-wait.json"
           diff -u "$study/after-wait.json" "$RUNNER_TEMP/maze-after-wait.json"
+      - name: Check the observed maze finishes after a pause
+        run: |
+          study=benchmarks/maze-rejoined-finish
+          py="$RUNNER_TEMP/ship-motion/bin/python"
+          "$py" "$study/score.py" > "$RUNNER_TEMP/rejoined-maze-scores.json"
+          diff -u "$study/results.json" "$RUNNER_TEMP/rejoined-maze-scores.json"
+          "$py" "$study/guest_check.py" > "$RUNNER_TEMP/rejoined-maze-linux.json"
+          diff -u "$study/linux.json" "$RUNNER_TEMP/rejoined-maze-linux.json"
+          "$py" "$study/one_charge.py" > "$RUNNER_TEMP/maze-battery-distance.json"
+          diff -u "$study/one-charge.json" "$RUNNER_TEMP/maze-battery-distance.json"
   replay:
     runs-on: ubuntu-latest
     steps:

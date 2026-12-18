@@ -1,0 +1,101 @@
+{
+  "observed": {
+    "matching_grids": 11,
+    "matching_controls": 10,
+    "forks": [
+      {
+        "frame": 10224,
+        "hud": {
+          "battery": 32,
+          "nutrients": 12,
+          "floor": 8,
+          "score": 96
+        },
+        "chosen": [
+          "press_key",
+          {
+            "key": "ArrowRight"
+          }
+        ],
+        "stationary_by_first_move": {
+          "ArrowLeft": 30,
+          "ArrowRight": 28,
+          "ArrowUp": 30,
+          "ArrowDown": 28
+        }
+      },
+      {
+        "frame": 3496,
+        "hud": {
+          "battery": 23,
+          "nutrients": 12,
+          "floor": 8,
+          "score": 96
+        },
+        "chosen": [
+          "press_key",
+          {
+            "key": "ArrowUp"
+          }
+        ],
+        "stationary_by_first_move": {
+          "ArrowLeft": 21,
+          "ArrowRight": 19,
+          "ArrowUp": 21,
+          "ArrowDown": 19
+        }
+      }
+    ],
+    "exits": [
+      {
+        "frame": 10552,
+        "hud": {
+          "battery": 29,
+          "nutrients": 14,
+          "floor": 9,
+          "score": 126
+        }
+      },
+      {
+        "frame": 3692,
+        "hud": {
+          "battery": 38,
+          "nutrients": 14,
+          "floor": 9,
+          "score": 126
+        }
+      }
+    ],
+    "earlier_path_first_two_pickups": [
+      {
+        "frame": 3528,
+        "charge_gained": 5,
+        "cell": 125
+      },
+      {
+        "frame": 3536,
+        "charge_gained": 5,
+        "cell": 124
+      }
+    ],
+    "selected_peak": {
+      "frame": 11688,
+      "picture": "e428df27fac24a8140622552c7a102457f3ed7ed01469a7008dee69cdf6ed2b0",
+      "battery": 2,
+      "nutrients": 22,
+      "floor": 16,
+      "score": 352,
+      "walk_to_nearest": {
+        "stairs": 20,
+        "battery": 3,
+        "flower": 5
+      }
+    }
+  },
+  "conditional": {
+    "assumption": "Apply the earlier observed charge changes from the selected fork's balance, then the selected run's observed changes from floor nine. Cap at 49. Moving flowers and later controls could change under live play.",
+    "floor_nine": 47,
+    "later_receipts": 284,
+    "floor_sixteen": 12
+  }
+}
