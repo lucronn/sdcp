@@ -1,5 +1,13 @@
 # Progress log
 
+## The maze gets its next picture in time
+
+The practice gateway was copying the game pictures through several messages before it could send a move request. I changed it to write each picture directly into the outgoing message. In a VPS maze, median CPU to prepare a request fell from **4.42 ms to 0.77 ms**. On one shared picture both agents chose to wait. Preparation took **118 ms** with the previous builder and **5.8 ms** with the new one. Both waited 52 ms for the reply. Only the new run received the next scheduled turn. [See the game picture and timings](benchmarks/decision-timing/race-request-preparation/picture-strips)
+
+The revised practice gateway delivered **895 of 895** decisions on the VPS. The four short games tied their previous results. On 32 archived race requests and 12 new samples from all four games, both builders produced the organizer’s exact bytes. [Game receipts and qualification](benchmarks/decision-timing/race-request-preparation/picture-strips/results.json) · [Timing investigation](https://github.com/lucronn/sdcp/issues/22)
+
+Both machines now use the revision with the practice option `--reuse-tool-catalog`. A subsequent nine-second maze delivered 44 of 44 turns on Mac and 43 on the VPS. The VPS agent spent 148 ms choosing a move that had taken it 21 ms on the same picture earlier. [Pictures leading up to the late move](benchmarks/decision-timing/race-request-preparation/picture-strips/linux-maze-opening.tar.gz)
+
 ## Why a 155 ms reply missed a 200 ms turn
 
 The maze asks for a move every 200 ms. On six late replies, the game had already advanced one frame when it handed over the picture. That left **150 ms** to get the reply back. The practice report now uses the organizer’s receipts to tell how many decision points the game had rendered and how many more it counted from elapsed time. All eight missed turns in the earlier VPS run came from that second count. [See where the time went](benchmarks/decision-timing/decision-grid/late-replies.png) · [Frame receipts](benchmarks/decision-timing/decision-grid)

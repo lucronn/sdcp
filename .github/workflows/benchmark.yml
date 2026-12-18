@@ -58,6 +58,11 @@ jobs:
         run: |
           python3 benchmarks/decision-timing/race-request-preparation/check.py
           python3 benchmarks/decision-timing/race-request-preparation/opening-profile/check.py
+      - name: Reconcile picture preparation against the original requests and game clocks
+        run: |
+          study=benchmarks/decision-timing/race-request-preparation/picture-strips
+          python3 "$study/check.py" > "$RUNNER_TEMP/picture-preparation.json"
+          diff -u "$study/results.json" "$RUNNER_TEMP/picture-preparation.json"
       - name: Reconcile clocks inside the selected notebook's live maze turns
         run: |
           python3 benchmarks/decision-timing/live-maze-reader/check.py
