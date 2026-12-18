@@ -28,4 +28,13 @@ I also timed the dashboard reading a selected label in a real Linux window. From
 
 Download or clone this repository and run `python3 benchmarks/check_race.py`. It uses the Python standard library and pairs the two observations by their original frame and image hash.
 
+To see what the model received, run the pixel reader on an original screenshot. Its only dependency is Pillow. The last command checks all twelve results, byte for byte, against the measurements recorded during the race benchmark. [Example screenshot](benchmarks/frames/248.jpg) · [Reader source](benchmarks/road_pixels.py)
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install Pillow
+.venv/bin/python benchmarks/road_pixels.py benchmarks/frames/248.jpg
+.venv/bin/python benchmarks/road_pixels.py --verify
+```
+
 I publish measured changes here, including trials I decide to keep out of the competition notebook. [Progress log](PROGRESS.md) · [Open work](https://github.com/lucronn/sdcp/issues)
