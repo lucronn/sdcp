@@ -61,6 +61,8 @@ The Linux racer missed frame 328 after a 150.0 ms exchange. The agent spent 4.7 
 
 I matched the first five maze pictures and moves to an earlier Linux run of the same selected notebook. On the fifth picture the earlier agent used 42.9 ms of CPU and received the next decision. This time the agent used 144.0 ms of CPU. The picture and action match gives a starting point for timing the maze reader and planner separately. [Five original JPEGs](maze-opening.tar.gz) · [Earlier selected-notebook circuit](../../cave-counter-reuse/linux/circuit.json.gz)
 
+A fresh navigator replay returned all five recorded moves on both hosts. On the fifth picture Linux used a median 16.85 ms of CPU, including 16.82 ms inside scene reading. The live 144 ms spike did not repeat in this isolated test. [Five runs on each host and the reader breakdown](opening-profile)
+
 ## Reproduce the measurements
 
 Run `python3 benchmarks/decision-timing/race-request-preparation/check.py` from the repository root to reconcile the game turns, original request hashes, field clocks, collection intervals and CPU samples. With the organizer kit and its dependencies installed, append `--official /path/to/competition-data` to decode and rebuild every saved request using the official serializer and the tested builder.
