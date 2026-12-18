@@ -10,6 +10,6 @@ The stationary run checks the reader. The two-minute March and June runs use the
 
 On both dated layouts every one of the 599 pictures and moves matched the first version. The revised notebook reached **384** on the March score display and **312** in June. It is selected on the Mac and Linux VM with SHA-256 `737ee545c6dc5272abd89ac6850a7399392747ac582cd72fbadef54673aed06e`. The project suites passed 335 tests on Mac and 275 on Linux. [Score and picture checks](results.json) · [Project suites](suites.json)
 
-In a fresh 45-second maze game on each machine, both installed readers verified two covered tiles and reached 55 points. The Mac received all 224 scheduled turns. The Linux VM received 223, missing frame 8. Across a separate 15 seconds in each of the four practice games, the Mac received all 296 scheduled turns. [Installed game records](installed.json)
+In a fresh 45-second maze game on each machine, each reader verified the same covered floor tile on two turns. Both games reached 55 points. The Mac received all 224 scheduled turns. The Linux VM received 223, missing frame 8. Across a separate 15 seconds in each of the four practice games, the Mac received all 296 scheduled turns. [Installed game records](installed.json)
 
 Run `python benchmarks/maze-pickup-text/test_standing.py`, `python benchmarks/maze-pickup-text/check_standing.py`, and `python benchmarks/maze-pickup-text/check_standing.py --installed` from the repository root with Pillow installed.
