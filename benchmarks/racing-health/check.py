@@ -153,8 +153,24 @@ def verify(bench, *, short_only=False):
         long = pair(HERE/'races/full', 600, frozen)
         a,b = long['base'],long['variant']
         report['full'] = long
+        report['short_run_repeat'] = {}
+        report['minute_scores'] = {}
+        for arm in ('base','variant'):
+            full_rows = lines(HERE/'races/full'/arm/'turns.jsonl.gz')
+            short_rows = lines(HERE/'races/short'/arm/'turns.jsonl.gz')
+            pairs = list(zip(short_rows, full_rows))
+            assert all(x['frame'] == y['frame'] for x,y in pairs)
+            report['short_run_repeat'][arm] = dict(decisions=len(pairs),
+                matching_jpegs=sum(x['image_sha256']==y['image_sha256'] for x,y in pairs),
+                matching_programs=sum((x['tool'],x['params'])==(y['tool'],y['params']) for x,y in pairs))
+            # The final callback comes 0.2 s before a ten-minute run ends.
+            report['minute_scores'][arm] = [dict(frame=t['frame'],seconds=t['seconds'],
+                screen=t['race_screen'],score=t['race_score']) for t in full_rows
+                if t['frame']%1200 == 0 or t is full_rows[-1]]
         if b['peak'] >= a['peak'] and b['finishes'] <= a['finishes']:
             report['selected'] = 'variant'
+    from circuit_check import compare
+    report['candidate_smoke'] = compare(HERE/'circuits',frozen['variant'])
     return report
 
 

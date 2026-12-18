@@ -2,7 +2,7 @@
 
 ## A full-health car stayed on the scoring stripe longer
 
-On the same two-minute Off Line course, a driver that took a shorter route at full health scored **700**, up from **681**. It stayed on the green stripe in 584 of 597 racing pictures. The original managed 564. Both finished with zero dropped or refused actions. The trial qualified for a ten-minute comparison. [Watch the first obstacle](https://github.com/lucronn/sdcp/raw/refs/heads/main/media/racing-health.mp4) · [Recheck the runs](benchmarks/racing-health) · [Issue #17](https://github.com/lucronn/sdcp/issues/17)
+In a ten-minute Off Line race, the new driver scored **3,537**, up from **3,490**. It left the green stripe in 49 pictures, down from 88. Both notebooks received all 2,999 decisions. The new driver also scored 700 to 681 in two minutes and won all 12 generated courses. I selected it on the Mac and Linux VM. [Watch the first obstacle](https://github.com/lucronn/sdcp/raw/refs/heads/main/media/racing-health.mp4) · [Scores throughout the ten minutes](benchmarks/racing-health/score-history.png) · [Original controls, pictures and results](benchmarks/racing-health) · [Issue #17](https://github.com/lucronn/sdcp/issues/17)
 
 ## The racing screen said 167. The score file said zero.
 

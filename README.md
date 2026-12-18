@@ -6,7 +6,7 @@ On Linux, SDCP gets window geometry and changed regions from the compositor and 
 
 **Follow the project.** I track experiments in GitHub issues and publish the scores, original pictures and decisions about what shipped. [Milestone tracker](https://github.com/lucronn/sdcp/milestone/1) · [Progress log](PROGRESS.md)
 
-**Latest release.** The contest notebook now starts in 2.45 seconds on the Linux VM, down from 3.42. Both versions made the same 149 decisions in the practice race. [Startup and race measurements](benchmarks/notebook-startup)
+**Latest release.** A full-health car can take a shorter route through a cluster of obstacles. The new contest notebook scored 3,537 to the original’s 3,490 over ten minutes. Both reached the time limit. [Watch the first obstacle](https://github.com/lucronn/sdcp/raw/refs/heads/main/media/racing-health.mp4) · [Original pictures and results](benchmarks/racing-health)
 
 **Driving demo.** GPT took 67 seconds to answer during a one-minute race. A small local screen reader let the car restart while it waited. Across both courses the mean wait to get driving again went from 3.36 s to 0.37 s, capped at four seconds per finish. [Watch the three drivers side by side (2:06)](https://github.com/lucronn/sdcp/raw/refs/heads/main/media/restarting-a-race.mp4) · [Six-race scorecard](PROGRESS.md#restarting-while-gpt-is-busy)
 
