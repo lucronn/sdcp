@@ -43,3 +43,5 @@ jobs:
           "$RUNNER_TEMP/sdcp-replay/bin/python" benchmarks/cavebots/touching-digits/verify_fields.py
       - name: Rebuild paired road observations and count on-time replies
         run: '"$RUNNER_TEMP/sdcp-replay/bin/python" benchmarks/held-out-racing/matched.py'
+      - name: Replay the first different racing programs on identical inputs
+        run: '"$RUNNER_TEMP/sdcp-replay/bin/python" benchmarks/held-out-racing/verify.py --same-picture'
