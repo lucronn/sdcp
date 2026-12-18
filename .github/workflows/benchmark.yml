@@ -45,3 +45,5 @@ jobs:
         run: |
           "$RUNNER_TEMP/sdcp-replay/bin/python" benchmarks/held-out-racing/verify.py
           "$RUNNER_TEMP/sdcp-replay/bin/python" benchmarks/held-out-racing/fresh.py
+      - name: Replay delayed steering against the last available pictures
+        run: '"$RUNNER_TEMP/sdcp-replay/bin/python" benchmarks/race-reply-window/archive.py'
