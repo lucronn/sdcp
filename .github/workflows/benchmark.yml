@@ -121,6 +121,13 @@ jobs:
           study=benchmarks/flight-decode-wait
           python3 "$study/verify.py" > "$RUNNER_TEMP/flight-decode-wait.json"
           diff -u "$study/results.json" "$RUNNER_TEMP/flight-decode-wait.json"
+      - name: Check pictured Cavebots spending and the actual paid-site revisits
+        run: |
+          study=benchmarks/cave-building-spend
+          "$RUNNER_TEMP/ship-motion/bin/python" "$study/verify.py" > "$RUNNER_TEMP/cave-building-spend.json"
+          diff -u "$study/results.json" "$RUNNER_TEMP/cave-building-spend.json"
+          "$RUNNER_TEMP/ship-motion/bin/python" "$study/site_visits.py" > "$RUNNER_TEMP/cave-site-visits.json"
+          diff -u "$study/site-visits.json" "$RUNNER_TEMP/cave-site-visits.json"
   replay:
     runs-on: ubuntu-latest
     steps:

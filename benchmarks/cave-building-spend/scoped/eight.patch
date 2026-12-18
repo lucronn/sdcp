@@ -1,0 +1,64 @@
+--- a/agent.py
++++ b/agent.py
+@@ -2373,6 +2373,7 @@
+     0x7cf8c0c0feffc3c3fffe, 0xff5f0307061c3870e0c0, 0x7effc3c3ffffc3c3effe,
+     0x7effc3c7ff2f037ffefc)
+ # First three letters of the tooltip words, sampled from rendered public rounds.
++CAVE_EIGHT_OFFSET = 0xfeffc7c7feffc3f7fe7e
+ CAVE_BOTS = {
+     'patrol': 0x3e00007f000c63061e631f1f7f078e7c3f8c707f8c207f0e003f07000000,
+     'harvester': 0x630000630e0c7f1f1f7f079f3f3f90233f3023ff10233f00000000,
+@@ -2711,7 +2712,7 @@
+     return digit
+
+
+-def cave_number(hud, x):
++def cave_number(hud, x, *, build_stone=False):
+     strip = hud.crop((x, 0, x + 80, hud.height))
+     columns = bytes(strip.getprojection()[0])
+     digits = []
+@@ -2737,6 +2738,10 @@
+         small = glyph.resize((8, 10), Image.Resampling.BOX)
+         bits = int.from_bytes(small.convert('1', dither=Image.Dither.NONE).tobytes(), 'big')
+         errors = [(bits ^ sample).bit_count() for sample in CAVE_DIGITS]
++        if build_stone:
++            offset_error = (bits ^ CAVE_EIGHT_OFFSET).bit_count()
++            if offset_error <= 2:
++                errors[8] = min(errors[8], offset_error)
+         digit = errors.index(min(errors))
+         if errors[digit] > 23:
+             return None
+@@ -3020,6 +3025,7 @@
+         self.active = False
+         self.hud_pixels = None
+         self.hud_balances = None
++        self.hud_build_stone = False
+         self.last_dismissal = float('-inf')
+         self.order = None
+         self.robots = {}
+@@ -3032,6 +3038,7 @@
+         self.core = (400, 282)
+
+     def read_balances(self, image):
++        build_stone = self.order is not None and self.order.action in ('inspect site', 'build')
+         pixels = None
+         if isinstance(image, CaveView) and image.source_size == (800, 450) and image.raster is None:
+             upper, lower = self.hud_source_rows
+@@ -3040,13 +3047,15 @@
+                 # Include both resampling neighbors. A matching strip proves
+                 # the label and number inputs, even when the board has moved.
+                 pixels = band.tobytes()
+-                if pixels == self.hud_pixels:
++                if pixels == self.hud_pixels and build_stone == self.hud_build_stone:
+                     return self.hud_balances
+         hud = cave_ink(image.crop((0, 498, 960, 526)))
+         balances = None
+         if all(hud.crop((x, 0, x + 62, hud.height)).histogram()[255] >= 90 for x in (14, 337, 656)):
+-            balances = tuple(cave_number(hud, x) for x in (123, 416, 749))
++            balances = (cave_number(hud, 123), cave_number(hud, 416),
++                        cave_number(hud, 749, build_stone=build_stone))
+         self.hud_pixels, self.hud_balances = pixels, balances
++        self.hud_build_stone = build_stone
+         return balances
+
+     def defer_dig(self, order, now, minimum=0):

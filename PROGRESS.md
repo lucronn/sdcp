@@ -1,5 +1,11 @@
 # Progress log
 
+## The robot checked a building it had already paid for
+
+The Cavebots agent spent six stone on a generator. It read the balance as **10 → 12** and went back four times to inspect what it had bought. A trial read **18 → 12**, confirmed the payment in 0.4 seconds and made zero return visits. It paid for the next generator 1.2 seconds earlier. [See the original purchase](benchmarks/cave-building-spend/purchase.png)
+
+The selected notebook still did more mining. In 90 seconds it finished with 12 digs and three buildings. The construction-only trial finished with nine digs and three buildings. At 35.2 seconds it could afford the third generator. The price was on the screen, but the agent missed the word “Generator” and bought it at 61.8 seconds. I kept the current notebook. [Game pictures and receipts](benchmarks/cave-building-spend) · [Selection criteria](https://github.com/lucronn/sdcp/issues/31)
+
 ## The same game picture took 747 ms, then 3.7 ms
 
 The VPS reproduced all 129 pictures and moves leading up to a turn where the agent had missed four decisions. In the repeat the earlier picture was already decoded. Reading it took 0.003 ms. In a separate run three turns went missing while the prepared request waited 549 ms for the agent to start. [See the exact game picture and timings](benchmarks/flight-decode-wait)

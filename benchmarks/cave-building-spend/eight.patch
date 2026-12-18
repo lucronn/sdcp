@@ -1,0 +1,20 @@
+--- a/agent.py
++++ b/agent.py
+@@ -2373,6 +2373,7 @@
+     0x7cf8c0c0feffc3c3fffe, 0xff5f0307061c3870e0c0, 0x7effc3c3ffffc3c3effe,
+     0x7effc3c7ff2f037ffefc)
+ # First three letters of the tooltip words, sampled from rendered public rounds.
++CAVE_EIGHT_OFFSET = 0xfeffc7c7feffc3f7fe7e
+ CAVE_BOTS = {
+     'patrol': 0x3e00007f000c63061e631f1f7f078e7c3f8c707f8c207f0e003f07000000,
+     'harvester': 0x630000630e0c7f1f1f7f079f3f3f90233f3023ff10233f00000000,
+@@ -2737,6 +2738,9 @@
+         small = glyph.resize((8, 10), Image.Resampling.BOX)
+         bits = int.from_bytes(small.convert('1', dither=Image.Dither.NONE).tobytes(), 'big')
+         errors = [(bits ^ sample).bit_count() for sample in CAVE_DIGITS]
++        offset_error = (bits ^ CAVE_EIGHT_OFFSET).bit_count()
++        if offset_error <= 2:
++            errors[8] = min(errors[8], offset_error)
+         digit = errors.index(min(errors))
+         if errors[digit] > 23:
+             return None
