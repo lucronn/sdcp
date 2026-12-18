@@ -157,6 +157,8 @@ jobs:
           diff -u "$study/cross-host.json" "$RUNNER_TEMP/maze-linux-prefix.json"
           "$py" "$study/revisit.py" > "$RUNNER_TEMP/maze-prior-visit.json"
           diff -u "$study/prior-visit.json" "$RUNNER_TEMP/maze-prior-visit.json"
+          "$py" "$study/compare.py" > "$RUNNER_TEMP/maze-paired-scores.json"
+          diff -u "$study/results.json" "$RUNNER_TEMP/maze-paired-scores.json"
   replay:
     runs-on: ubuntu-latest
     steps:

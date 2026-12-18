@@ -304,15 +304,22 @@ def compare():
             result[name] = repeated
         else:
             result[name] = original
+    assert (
+        result["april"]["selected"]["opening_layout"]
+        != result["september"]["selected"]["opening_layout"]
+    )
     result["score_criteria_met"] = (
         result["april"]["trial"]["peak"] > 352
         and result["april"]["difference"] > 0
         and result["september"]["difference"] >= 0
     )
-    result["all_games_clean"] = all(
+    result["selection_pairs_clean"] = all(
         d[k]["clean"]
         for d in (result["april"], result["september"])
         for k in ("selected", "trial")
+    )
+    result["eligible_for_promotion_checks"] = (
+        result["score_criteria_met"] and result["selection_pairs_clean"]
     )
     return result
 

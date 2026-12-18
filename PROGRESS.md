@@ -1,10 +1,10 @@
 # Progress log
 
-## One charge short on the next floor
+## The short flower detour paid for itself
 
-The April maze agent turned left toward a flower. It entered the next room with 20 charge and needed 21 to cross. A new trial turned up on that same picture and kept a route to the stairs with 22. The decision and 76 existing maze checks passed on Mac and Linux. I set a separate full-game score test for each of the two boards. [The original turn and the trial](benchmarks/maze-next-floor) · [Score criteria](https://github.com/lucronn/sdcp/issues/33#issuecomment-7849907971)
+I tried saving enough charge for the next maze floor. The trial scored **224** on April to the selected notebook’s **352**. Both scored **1,504** on September. Both comparisons repeated, so I kept the selected notebook. [Scores, missed decisions and eight ten-minute games](benchmarks/maze-next-floor)
 
-The first ten-minute trial peaked at 224 to the selected agent’s 352. The trial gave up a flower on floor five that would have left it seven charge richer. A longer chase on floor eight cost the selected agent two charge. The VPS reproduced the first changed move. [See both detours](benchmarks/maze-next-floor/flower-detours.png) · [Full April run and four missed decisions](benchmarks/maze-next-floor/first-april.json)
+The trial gave up a flower on floor five that left the selected agent seven charge richer. A longer chase on floor eight cost two charge. On floor five, the agent had already seen all 600 tiles in the same arrangement and gained five charge by the exit. [See both detours](benchmarks/maze-next-floor/flower-detours.png) · [The earlier route](benchmarks/maze-next-floor/prior-visit.json)
 
 ## The April maze still peaks at 352 points
 

@@ -99,7 +99,8 @@ def verify():
     )
     common = [(r, by_frame[r["frame"]]) for r in rows if r["frame"] in by_frame]
     different = [
-        a["frame"] for a, b in common
+        a["frame"]
+        for a, b in common
         if (a["tool"], a["params"]) != (b["tool"], b["params"])
     ]
     boards = [

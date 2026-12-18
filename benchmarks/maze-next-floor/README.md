@@ -1,6 +1,17 @@
 # Saving enough charge for the next maze floor
 
-The first ten-minute April trial peaked at **224**. The selected notebook scored **352**. They made the same first 753 moves on identical pictures. At 150.8 seconds the trial skipped a flower and went straight to floor six with 10 charge. The selected agent caught the flower and arrived with 17. Four scheduled decisions went missing later in the trial. That triggers the paired repeat. [Every attempt, both next floors and the original input receipts](first-april.json)
+I kept the selected notebook. Reserving charge for the next floor reduced the April peak by **128 points** and tied the September score. Both score comparisons repeated on the same opening pictures. Each game ran for ten minutes. [All eight games, original pictures and decision receipts](results.json)
+
+| Board | Run | Selected peak | Trial peak | Missed decisions, selected / trial |
+|---|---|---:|---:|---:|
+| April 17 | First | 352 | 224 | 0 / 4 |
+| April 17 | Repeat | 352 | 224 | 0 / 1 |
+| September 16 | First | 1,504 | 1,504 | 6 / 0 |
+| September 16 | Repeat | 1,504 | 1,504 | 1 / 0 |
+
+Each run had 2,999 scheduled decisions. The games recorded zero action errors. The table uses scores printed in the game. The organizer returned an empty raw score and wrote 0.0 in each local output row. [Criteria fixed before play](https://github.com/lucronn/sdcp/issues/33#issuecomment-7849907971)
+
+On April the agents gave the same first 753 replies on identical pictures. At 150.8 seconds the trial skipped a flower and went straight to floor six with 10 charge. The selected agent caught the flower and arrived with 17. That attempt peaked at 108 for the trial and 126 for the selected agent. [First changed move and both outcomes](first-april.json)
 
 ![Two actual maze pictures show a flower chase that gained seven charge and a longer chase that cost two.](flower-detours.png)
 
@@ -16,7 +27,14 @@ I built a trial that remembers the next room it actually saw and how much charge
 
 On the original picture, the extracted trial chose up and could leave with 22. I checked the pictured route, a broken receipt, two conflicting successors and an affordable detour. All four checks and 76 existing maze tests passed on both machines. The Mac and Linux rebuilt the same candidate notebook from the same parent. [Mac output](mac-tests.log) · [Linux output](linux-tests.log) · [Notebook identities](identity.json)
 
-The two full-game score checks are April 17 and September 16. April must beat 352, September must match or beat the selected notebook on its own board, and both runs must cover all 2,999 decisions with zero errors. [Criteria posted before play](https://github.com/lucronn/sdcp/issues/33#issuecomment-7849907971)
+To reproduce the score and receipt checks from the published files, use Python with Pillow and Polars.
+
+```sh
+python benchmarks/maze-next-floor/compare.py
+python benchmarks/maze-next-floor/detours.py
+python benchmarks/maze-next-floor/cross_host.py
+python benchmarks/maze-next-floor/revisit.py
+```
 
 To reproduce the policy check, start with the parent notebook identified in `identity.json` and a Python environment with Pillow.
 
