@@ -25,6 +25,10 @@ def select(project, stage, payload, evidence, practice, host):
     assert study['qualified'] and suites[host]['exit']==0 and suites[host]['count']>0
     assert suites[host]['source']==frozen['candidate_agent']
     assert len(study['archived_pickups'])==3 and study['games']['march']['trial']['agent_corrections']>0
+    if 'standing' in study:
+        episode=study['standing']
+        assert episode['newly_corrected'] and episode['identical_before']<episode['first']
+        assert episode['restored']>episode['newly_corrected'][-1]
     for pair in study['games'].values():
         assert pair['trial']['peak']>=pair['selected']['peak'] and not pair['trial']['receipt_errors']
     notebook=payload.read_bytes()

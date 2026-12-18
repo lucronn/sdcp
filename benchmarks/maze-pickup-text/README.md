@@ -1,5 +1,7 @@
 # Reading the maze under “+5 Battery”
 
+The selected reader now verifies the tile for as long as the lettering remains visible. The prolonged pickup test and final installation are in [Reading the floor while the player stands still](standing-text).
+
 The maze draws pickup messages across the board. In a March game, white letters crossed an empty tile and pushed its wall-color reading from 39 to 71. The wall cutoff is 65. When the message cleared, the reading went back to 39. [See the three original pictures](../maze-adjacent-batteries/pickup-message.png)
 
 The new reader checks what changed on the screen. It needs two earlier floor readings, a pictured resource gain, bright strokes across several neighboring tiles, and an exposed part of the tile that still matches the earlier floor. It drops the comparison on a broken input receipt, a different room or a changed viewport. The later picture is used only to grade the decision. [Reader patch](reader.patch) · [Real-picture and uncertainty tests](test_terrain.py)
@@ -21,7 +23,7 @@ The March 12 layout produced six more corrections over 449 turns. For the last t
 
 ## Installed readers
 
-The selected notebook has SHA-256 `c28bce2d8ea53a4187b0765ff13228df6e0a56813342bf2a4c5e0a0c9a30f7d7`. Both machines use the same participant. The Mac builds it from the editable source. The Linux VM keeps its own practice runner and loads the selected notebook through its normal registry. I added the optional maze recorder to that runner. With `--maze-motion`, it keeps a short buffer and writes original JPEGs around a correction. In the 45-second Mac run that took **2.78 MB for six JPEGs**. All distinct JPEGs delivered during that run totaled 84.47 MB. [Mac selection](mac-selection.json) · [Linux selection](linux-selection.json) · [Installed runs](installed.json)
+The first notebook in this study has SHA-256 `c28bce2d8ea53a4187b0765ff13228df6e0a56813342bf2a4c5e0a0c9a30f7d7`. Both machines use the same participant. The Mac builds it from the editable source. The Linux VM keeps its own practice runner and loads the selected notebook through its normal registry. I added the optional maze recorder to that runner. With `--maze-motion`, it keeps a short buffer and writes original JPEGs around a correction. In the 45-second Mac run that took **2.78 MB for six JPEGs**. All distinct JPEGs delivered during that run totaled 84.47 MB. [First Mac selection](mac-selection.json) · [First Linux selection](linux-selection.json) · [Installed runs](installed.json)
 
 A preliminary two-minute Linux run reached 96.55 game seconds and a pictured score of 260 before the practice wall-clock allowance expired. It delivered 475 decisions and missed seven scheduled pictures before it stopped. The round trips immediately before those gaps took 153–205 ms. Two of the decisions took under 0.2 ms inside the agent. The VM also ran regression tests during part of that preliminary run. The full paired scores above are from the Mac. [Original Linux turns and clocks](linux-trial.json.gz) · [Linux timing investigation](https://github.com/lucronn/sdcp/issues/22)
 

@@ -103,19 +103,25 @@ def check():
     other=summarize(HERE/'mac-march12-installed.json.gz',historic,day='2026-03-12')
     other['matched_archived_pictures']=other.pop('matched_mac_pictures')
     result['mac_march12']=other
-    circuit=packed(HERE/'mac-circuit.json.gz')
-    assert circuit['notebook']==result['mac']['selected'] and circuit['agent']==load(HERE/'identity.json')['candidate_agent']
+    result['mac_four_games']=four_games(HERE/'mac-circuit.json.gz',load(HERE/'identity.json'),30)
+    return result
+
+
+def four_games(path,ident,seconds):
+    circuit=packed(path)
+    assert circuit['notebook']==ident['candidate'] and circuit['agent']==ident['candidate_agent']
     assert set(circuit['games'])=={'blarglike','off_line','cavebots','asteroid_capitalist'}
     assert len(circuit['parquet'])==4 and {r['game_id'] for r in circuit['parquet']}==set(circuit['games'])
-    result['mac_four_games']={}
+    result={}
+    schedule=set(range(4,seconds*20,4))
     for game,record in circuit['games'].items():
         receipt=record['receipt'];turns=record['turns']
-        assert receipt['game_s']==30 and receipt['steps']==len(turns) and receipt['gateway_row'] in circuit['parquet']
+        assert receipt['game_s']==seconds and receipt['steps']==len(turns) and receipt['gateway_row'] in circuit['parquet']
         assert not any(receipt[k] for k in ('wall_capped_s','agent_errors','refused','dropped'))
         events=[r['frame'] for r in turns]
-        assert events==sorted(set(events)) and set(events)<=set(range(4,600,4))
-        assert record['missing']==sorted(set(range(4,600,4))-set(events))
-        result['mac_four_games'][game]=dict(decisions=len(turns),missing=record['missing'])
+        assert events==sorted(set(events)) and set(events)<=schedule
+        assert record['missing']==sorted(schedule-set(events))
+        result[game]=dict(decisions=len(turns),missing=record['missing'])
     return result
 
 

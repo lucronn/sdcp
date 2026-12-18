@@ -115,6 +115,13 @@ jobs:
           diff -u benchmarks/maze-pickup-text/installed.json "$RUNNER_TEMP/maze-installed.json"
           "$RUNNER_TEMP/sdcp-replay/bin/python" benchmarks/maze-pickup-text/check_stall.py > "$RUNNER_TEMP/maze-stall.json"
           diff -u benchmarks/maze-pickup-text/stall.json "$RUNNER_TEMP/maze-stall.json"
+      - name: Check the maze reader while pickup lettering stays on screen
+        run: |
+          "$RUNNER_TEMP/sdcp-replay/bin/python" benchmarks/maze-pickup-text/test_standing.py
+          "$RUNNER_TEMP/sdcp-replay/bin/python" benchmarks/maze-pickup-text/check_standing.py > "$RUNNER_TEMP/maze-standing.json"
+          diff -u benchmarks/maze-pickup-text/standing-text/results.json "$RUNNER_TEMP/maze-standing.json"
+          "$RUNNER_TEMP/sdcp-replay/bin/python" benchmarks/maze-pickup-text/check_standing.py --installed > "$RUNNER_TEMP/maze-standing-installed.json"
+          diff -u benchmarks/maze-pickup-text/standing-text/installed.json "$RUNNER_TEMP/maze-standing-installed.json"
       - name: Reproduce eight maze tile changes from full and half resolution JPEGs
         run: '"$RUNNER_TEMP/sdcp-replay/bin/python" benchmarks/maze-board-scale/verify.py'
       - name: Compare the full resolution maze kernel with fresh Pillow resizes and recompute CPU reductions

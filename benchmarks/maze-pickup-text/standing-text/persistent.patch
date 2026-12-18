@@ -1,0 +1,11 @@
+--- a/agent.py
++++ b/agent.py
+@@ -1064,8 +1064,6 @@
+                 for i in suspects:
+                     if i in self.covered:
+                         clean, reference = self.covered[i]
+-                        if frame - reference > 8 * cadence:
+-                            continue
+                     else:
+                         clean, _ = self.window(self.board, i)
+                         reference = self.frame
