@@ -6,13 +6,14 @@ from hashlib import sha256
 import json
 from pathlib import Path
 import sys
+from zipfile import ZipFile
 
 from PIL import Image
 
 HERE = Path(__file__).resolve().parent
 PREVIOUS = HERE.parent / 'reconciliation'
 sys.path.insert(0, str(PREVIOUS))
-from check import accepted, check as check_run, tooltip
+from check import Regions, accepted, check as check_run, tooltip
 from pixels import cave_ink, cave_number
 
 PARENTS = {'before':'before', 'refill':'before', 'confirm':'candidate', 'digit':'corrected'}
@@ -82,7 +83,7 @@ def first_purchase():
     assert prior['menu']==issue['menu']=='smelter'
     assert prior['balances']==[1,64,30] and issue['balances']==[5,64,30]
     assert [issue['tool'],issue['params']]==['press_key',{'key':'q'}]
-    assert applied['tool']=='skip' and spent['balances'][2]==issue['balances'][2]-COSTS['smelter'][2]
+    assert applied['tool']=='skip' and spent['balances']==[x-cost for x,cost in zip(issue['balances'],COSTS['smelter'])]
     print('Matched smelter purchase at 250.6 seconds, exact five-stone spend at 251.0 seconds.')
 
 
@@ -144,6 +145,13 @@ def result():
         assert report['source']==frozen[name]['source']
         assert report['notebook']==(frozen['before']['baseline'] if name=='before' else frozen[name]['notebook'])
         delta=difference(rows,observations(PREVIOUS/parent))
+        if name=='confirm':
+            assert delta['first_input']['frame']==5012 and delta['first_input']['same_picture']
+            assert delta['first_different_picture']>5012
+            for piece in read(HERE/'first-purchase.json'):
+                actual=next(r for r in rows if r['frame']==piece['frame'])
+                for key in ('hash','tool','params','previous'):
+                    assert piece[key]==actual[key]
         differences[name]=delta
         proofs=[] if name=='before' else verify_events(name,rows,report,delta['first_input'])
         events[name]=proofs
@@ -176,6 +184,79 @@ def integration(selected):
         assert sha256((folder/'last-hud.jpg').read_bytes()).hexdigest()==trace[-1]['sha256']
 
 
+def tail_evidence(name):
+    folder=HERE/name
+    rows=observations(folder)
+    tail=read(folder/'tail.json')
+    last=next(r for r in reversed(rows) if r['tool']!='skip')
+    assert last['frame']==tail['last_input'] and rows[-1]['frame']==tail['last_frame']
+    assert [r['frame'] for r in rows if r['frame']>last['frame']]==[f for f,_ in tail['strips']]
+    path=folder/'terminal.jpg'
+    assert sha256(path.read_bytes()).hexdigest()==tail['terminal_hash']==rows[-1]['hash']
+    with Image.open(path) as original_jpeg:
+        original_jpeg.draft('RGB',(480,270))
+        screen=original_jpeg.convert('RGB').resize((960,540),Image.Resampling.BILINEAR)
+    terminal=screen.crop((749,498,829,526))
+    ink=cave_ink(terminal)
+    assert cave_number(ink,0)==tail['terminal_read']
+    unreadable=matching=0
+    with ZipFile(folder/'tail.zip') as archive:
+        decoded={}
+        for _,digest in tail['strips']:
+            if digest not in decoded:
+                data=archive.read(digest)
+                assert sha256(data).hexdigest()==digest
+                patch=cave_ink(Image.frombytes('RGB',(80,28),data))
+                decoded[digest]=(cave_number(patch,0),patch.tobytes()==ink.tobytes())
+            value,same=decoded[digest]
+            unreadable+=value is None
+            matching+=same
+        if tail['strips']:
+            assert sha256(terminal.tobytes()).hexdigest()==tail['strips'][-1][1]
+    return dict(last_input_seconds=last['seconds'],seconds=round(rows[-1]['seconds']-last['seconds'],1),
+                observations=len(tail['strips']),unreadable=unreadable,matching_final_ink=matching,
+                final_ocr=tail['terminal_ocr'],final_read=tail['terminal_read'])
+
+
+def prior_terminal():
+    for expected in read(HERE/'prior-terminal.json'):
+        folder=PREVIOUS/expected['run']
+        rows=observations(folder)
+        i=max(i for i,r in enumerate(rows) if r['tool']!='skip')
+        start=rows[i]
+        terminal=folder/'cave-battle-11996.jpg'
+        assert sha256(terminal.read_bytes()).hexdigest()==expected['last_picture']==rows[-1]['hash']
+        assert start['frame']==expected['last_input'] and start['issued']==expected['pending']
+        with Image.open(terminal) as source:
+            source.draft('RGB',(480,270))
+            image=source.convert('RGB').resize((960,540),Image.Resampling.BILINEAR)
+        final_ink=cave_ink(image.crop((749,498,829,526)))
+        assert cave_number(final_ink,0)==expected['current'] and expected['terminal_ocr']=='Stone: 57'
+        point=','.join(map(str,start['issued']['point']))
+        missing,matching,changed,readable=[],[],[],set()
+        with ZipFile(folder/'regions.zip') as archive:
+            regions=Regions(archive)
+            for j in range(i+1,len(rows)):
+                r=rows[j]
+                assert r['tool']=='skip' and accepted(rows[j-1],r)
+                tile,hud,_=r['regions'][point]
+                value=regions.stone(hud)
+                if value is None:
+                    missing.append(r['frame'])
+                else:
+                    readable.add(value)
+                if cave_ink(regions.image(hud,(80,28))).tobytes()==final_ink.tobytes():
+                    matching.append(r['frame'])
+                seen,votes=regions.tile(tile)
+                if seen!=start['issued']['kind'] and votes.count(start['issued']['kind'])<3:
+                    changed.append(r['frame'])
+        assert missing==matching and len(missing)==expected['unreadable']==expected['same_terminal_ink']
+        assert len(rows)-i-1==expected['count'] and sorted(readable)==expected['readable']
+        assert missing[0]==expected['first_unreadable'] and changed[:2]==expected['tile_change']
+        assert matching[:2]==changed[:2] and changed[1]-changed[0]==start['cadence']
+        assert (changed[1]-start['frame'])/20<=5.6 and start['issued']['stone']<57
+
+
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--write-results',action='store_true')
@@ -190,5 +271,7 @@ if __name__=='__main__':
     else:
         assert computed==read(HERE/'results.json')
         integration(computed['selected'])
+        prior_terminal()
+        assert {name:tail_evidence(name) for name in PARENTS}==read(HERE/'terminal-balances.json')
     print(json.dumps(computed['runs'],indent=2))
     print('Selected',computed['selected'])

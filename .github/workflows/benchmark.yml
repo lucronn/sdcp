@@ -31,7 +31,7 @@ jobs:
         run: python3 benchmarks/cavebots/check.py
       - name: Replay the mining trials, original game pictures and notebook selection
         run: '"$RUNNER_TEMP/sdcp-replay/bin/python" benchmarks/cavebots/reconciliation/verify_study.py'
-      - name: Verify the matched smelter purchase from the original game pictures
-        run: '"$RUNNER_TEMP/sdcp-replay/bin/python" benchmarks/cavebots/refills/verify.py --first-purchase'
+      - name: Verify the matched smelter purchase, four complete trials and terminal counters
+        run: '"$RUNNER_TEMP/sdcp-replay/bin/python" benchmarks/cavebots/refills/verify.py'
       - name: Verify held-out maze scores, original pictures and opportunities to use a learned budget
         run: '"$RUNNER_TEMP/sdcp-replay/bin/python" benchmarks/fresh-maze/check_fresh.py'

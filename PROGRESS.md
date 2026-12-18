@@ -1,5 +1,22 @@
 # Progress log
 
+## Buying the smelter before the agent clicks away
+
+At 250.4 seconds, a smelter cost three energy and the robot had one. At 250.6 it had five. The old notebook clicked another rock. On the identical picture, the revised notebook bought the smelter. The game deducted three energy, two iron and five stone by 251.0 seconds. All earlier pictures and moves matched.
+
+![Original pictures of energy, iron and stone before and after the purchase](benchmarks/cavebots/refills/purchase.png)
+
+| Ten minutes on the same cave | Verified digs | Buildings | Ambiguous clicks | Verified refill purchases |
+| --- | ---: | ---: | ---: | ---: |
+| Previous notebook | 40 | 9 | 53 | 0 |
+| Previous + refill check | 40 | 9 | 53 | 0 |
+| Two-picture digs + refill check | 73 | 7 | 6 | 1 |
+| Two-picture digs + corrected counter + refill check | 90 | 8 | 4 | 0 |
+
+The notebook that bought the smelter went from **68 to 73 verified digs** and from **5 to 7 buildings** against its own previous run. I kept the previous notebook. To ship, a trial needed a verified refill purchase, more than 40 digs and at least 9 buildings. Adding the refill check never changed a move in 2 of the three policy variants. All **11,996 scheduled observations** arrived with zero game or input errors. Each notebook showed at least 599 seconds of uninterrupted battle. These are local practice measurements. [Originals and replay instructions](benchmarks/cavebots/refills) · [All four results](benchmarks/cavebots/refills/results.json) · [Experiment tracker](https://github.com/lucronn/sdcp/issues/7)
+
+The smelter trial’s last input came at 550.4 seconds. The remaining 49.4 seconds included 244 pictures where the stone counter visibly read 57 and the reader returned no value. [Final picture](benchmarks/cavebots/refills/confirm/terminal.jpg) · [Next experiment](https://github.com/lucronn/sdcp/issues/8)
+
 ## One more picture after a dig
 
 The mining agent used to click another rock on the first picture that showed it had collected stone. I tried waiting one more picture, 0.2 game seconds. I also tested a reader that could tell 18 from 10.
