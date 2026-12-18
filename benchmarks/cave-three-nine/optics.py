@@ -240,6 +240,23 @@ def pictured_archive():
                 corrected_held_out_shapes=graded["corrected_glyphs_outside_development"])
 
 
+def regression_fixture():
+    labels={r["id"]:r for r in load(HERE/"labels.json")}
+    examples=[(PUBLIC/labels[i]["path"],labels[i]["x"],labels[i]["printed"]) for i in (11,9,34,15,7,22,28)]
+    last=load(HERE/"earlier-print-sources.json")[-1]
+    examples.append((HERE/"sources"/(last["source"]+".jpg"),416,239))
+    with Image.open(HERE/"cave-three-nine.png") as fixture:
+        for i,(source,x,printed) in enumerate(examples):
+            mask=field_mask(source,x)
+            assert fixture.crop((0,i*28,80,(i+1)*28)).tobytes()==mask.tobytes()
+            clipped=Image.new("L",mask.size)
+            clipped.paste(mask,(0,-4))
+            for practice in (False,True):
+                assert read_number(mask,0,practice=practice)==printed
+                assert read_number(clipped,0,practice=practice) is None
+    return dict(pictured_fields=len(examples),clipped_fields_rejected=len(examples))
+
+
 def changed_archive(study):
     labels=archive_labels()
     assert set(study["masks"])<=labels.keys()
@@ -264,4 +281,5 @@ if __name__ == "__main__":
     earlier=past()
     print(json.dumps(dict(original_pictures=grade(load(HERE/"labels.json"),root=PUBLIC,designs=design_glyphs()),
                           reported=reported_frames(), earlier_labels=prior_labels(), earlier_games=earlier,
-                          archived_prints=changed_archive(earlier),original_colours=pictured_archive()),indent=2))
+                          archived_prints=changed_archive(earlier),original_colours=pictured_archive(),
+                          regression_fixture=regression_fixture()),indent=2))

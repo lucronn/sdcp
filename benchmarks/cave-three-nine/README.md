@@ -26,12 +26,25 @@ On the Mac, the old reader used a median 19.06 μs of thread CPU per field, and 
 
 The first candidate finished ten minutes with 46 verified digs and 10 buildings. Its 2,999 moves matched the previous notebook. [First run](first-run/practice.json)
 
+The second fix changed 242 balance checks in the same ten-minute Mac game. All 2,999 pictures and moves matched. The robot again dug 46 blocks, built 10 buildings and showed the battle screen for 599 seconds. [Recorded decisions](mac-full/turns.json.gz) · [Game receipt](mac-full/practice.json)
+
+I ran both notebooks for another two minutes with a different practice seed. Only 20 of the 599 pictures differed from the default seed. Against each other, the notebooks produced identical pictures, moves, eight digs and three buildings. The local gateway returned 0.0 for both. [Seed fixed before the comparison](holdout/protocol.json) · [Earlier notebook](holdout/before-practice.json) · [Revised notebook](mac-extra/practice.json)
+
+I labeled 104 distinct counter images from the Mac and Linux practice runs, including every changed reading and a sample of unchanged readings. The old participant got 48 right and the candidate got 101 right. This sample deliberately includes the difficult cases. The candidate retained correct readings on six distinct nine shapes and 11 eight shapes outside the development examples. [Source pictures and labels](fresh-labels.json) · [First review sheet](fresh-sheet-1.png) · [Second sheet](fresh-sheet-2.png) · [Third sheet](fresh-sheet-3.png)
+
+## Linux timing
+
+A fresh one-minute Linux control produced all 299 decisions using one software renderer thread. The revised reader changed 16 balance checks and zero moves in the replay. On the slowest turn, 125.0 ms of a 132.0 ms response went into preparing the request. The gateway thread spent 123.4 ms of CPU time there. On a different turn the RPC took 96.4 ms while the agent spent 0.38 ms deciding. [Raw per-turn timings](linux-baseline-relay.json.gz) · [Linux control](linux-base/practice.json)
+
+The four-game Mac circuit delivered 149 decisions per game. The candidate's first four-game Linux circuit missed one racing decision and three maze decisions. I kept the current notebook installed while testing the cause. [Recorded gaps](linux-additional-attempts.json) · [Linux timing investigation](https://github.com/lucronn/sdcp/issues/22)
+
 ## Reproduce the measurements
 
-From the repository root, run this command with Python 3.11 or later and Pillow installed.
+From the repository root, run these commands with Python 3.11 or later and Pillow installed.
 
 ```sh
 python3 benchmarks/cave-three-nine/optics.py
+python3 benchmarks/cave-three-nine/check.py
 ```
 
-The check verifies the original pictures, their labels and the prior counter records. [Optical results](optical-results.json)
+The first check verifies the original pictures, their labels and the prior counter records. The second checks the recorded moves, game outcomes, per-turn timings and missing decisions. [Optical results](optical-results.json) · [Practice results](practice-results.json)

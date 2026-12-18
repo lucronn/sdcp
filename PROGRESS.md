@@ -4,6 +4,8 @@
 
 Cavebots showed 239 iron. My agent read 298. My first fix got it to 238. I went back to the original pixels and taught the reader to check where each digit opens. That also fixed the 32 pictures where it had insisted 13 was 19. On a 35-counter review sheet, accuracy went from 30 correct to 33. [See the actual counters and both fixes](benchmarks/cave-three-nine) · [Issue #20](https://github.com/lucronn/sdcp/issues/20).
 
+In ten minutes, the fix changed 242 balance checks and zero moves. Both notebooks dug 46 blocks and built ten buildings. Linux also exposed a slow turn where 125 ms went into preparing the request and 2.6 ms went into the decision. I’m tracking those times separately. [Game decisions and timings](benchmarks/cave-three-nine/practice-results.json) · [Linux issue](https://github.com/lucronn/sdcp/issues/22).
+
 ## Five digs and a building were missing from the count
 
 The Cavebots recorder read 18 stone as 10. When a smelter cost five and the screen showed 13, the numbers made no sense to the recorder. I fixed the digit read and made the recorder check every input receipt leading up to the purchase. In a fresh ten-minute game it counted **46 digs and ten buildings**, up from 41 and nine. All 2,999 moves and all 2,999 game pictures matched the earlier run. [See the purchase and replay the checks](benchmarks/cave-practice-readback) · [Issue #21](https://github.com/lucronn/sdcp/issues/21).

@@ -60,6 +60,8 @@ jobs:
         run: |
           "$RUNNER_TEMP/ship-motion/bin/python" benchmarks/cave-three-nine/optics.py > "$RUNNER_TEMP/three-nine-optics.json"
           diff -u benchmarks/cave-three-nine/optical-results.json "$RUNNER_TEMP/three-nine-optics.json"
+          "$RUNNER_TEMP/ship-motion/bin/python" benchmarks/cave-three-nine/check.py > "$RUNNER_TEMP/three-nine-practice.json"
+          diff -u benchmarks/cave-three-nine/practice-results.json "$RUNNER_TEMP/three-nine-practice.json"
   replay:
     runs-on: ubuntu-latest
     steps:
