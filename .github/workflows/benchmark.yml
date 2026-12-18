@@ -110,6 +110,12 @@ jobs:
           "$RUNNER_TEMP/ship-motion/bin/python" "$study/verify_installed.py" > "$RUNNER_TEMP/cave-install.json"
           diff -u "$study/installed.json" "$RUNNER_TEMP/cave-install.json"
           "$RUNNER_TEMP/ship-motion/bin/python" -m unittest discover -s benchmarks/maze-title-screen -p test_select_sources.py
+      - name: Reconcile ordinary practice replies with the independent gateway and notebook clocks
+        run: |
+          study=benchmarks/decision-timing/ordinary-practice
+          PYTHONPATH=benchmarks/decision-timing/decision-grid "$RUNNER_TEMP/ship-motion/bin/python" -m unittest discover -s "$study"
+          "$RUNNER_TEMP/ship-motion/bin/python" "$study/verify.py" > "$RUNNER_TEMP/ordinary-reply-clocks.json"
+          diff -u "$study/results.json" "$RUNNER_TEMP/ordinary-reply-clocks.json"
   replay:
     runs-on: ubuntu-latest
     steps:

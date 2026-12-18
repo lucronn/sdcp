@@ -1,0 +1,53 @@
+--- a/practice_notebook.py
++++ b/practice_notebook.py
+@@ -77,7 +77,7 @@
+         yield extracted
+ 
+ 
+-def serve_notebook(notebook, *, profile=False):
++def serve_notebook(notebook, *, profile=False, reply_clocks=False):
+     from IPython.core.interactiveshell import InteractiveShell
+     from kaggle_evaluation.core import relay
+     from kaggle_evaluation.gga import gga_inference_server
+@@ -102,7 +102,7 @@
+         real_start(server)
+         path = Path('listening.tmp')
+         ready = {'port': server.practice_port, 'pid': os.getpid(), 'notebook_sha256': notebook_hash}
+-        if profile:
++        if reply_clocks:
+             ready['profile_clock'] = clock
+         write_json(path, ready)
+         path.replace('listening.json')
+@@ -113,8 +113,9 @@
+     timer = nullcontext()
+     if profile:
+         from practice_timing import new_clock, time_agent_calls
+-        clock = new_clock()
+-        timer = time_agent_calls(gga_inference_server, Path('agent-timings.jsonl'), session=clock['session'])
++        clock = new_clock() if reply_clocks else None
++        timer = time_agent_calls(gga_inference_server, Path('agent-timings.jsonl'),
++                                 session=clock['session'] if clock else None)
+     with timer:
+         for cell in cells:
+             if cell['cell_type'] == 'code':
+@@ -441,7 +442,7 @@
+     os.environ.pop('KAGGLE_IS_COMPETITION_RERUN', None)
+     env = dict(os.environ, KAGGLE_IS_COMPETITION_RERUN='1', PYTHONPATH=str(official), PYTHONUNBUFFERED='1')
+     profile = getattr(args, 'profile_decisions', False)
+-    command = [sys.executable, str(Path(__file__).resolve()), '--serve-profiled' if profile else '--serve', str(notebook)]
++    command = [sys.executable, str(Path(__file__).resolve()), '--serve-reply-clocks' if profile else '--serve', str(notebook)]
+     with (server_dir / 'server.log').open('w') as log:
+         proc = subprocess.Popen(command, cwd=server_dir, env=env, stdout=log, stderr=subprocess.STDOUT)
+         try:
+@@ -736,8 +737,9 @@
+ 
+ 
+ if __name__ == '__main__':
+-    if len(sys.argv) == 3 and sys.argv[1] in ('--serve', '--serve-profiled'):
+-        serve_notebook(Path(sys.argv[2]), profile=sys.argv[1] == '--serve-profiled')
++    if len(sys.argv) == 3 and sys.argv[1] in ('--serve', '--serve-profiled', '--serve-reply-clocks'):
++        serve_notebook(Path(sys.argv[2]), profile=sys.argv[1] != '--serve',
++                       reply_clocks=sys.argv[1] == '--serve-reply-clocks')
+     else:
+         parser = argparse.ArgumentParser(description=__doc__)
+         parser.add_argument('notebook', type=Path)

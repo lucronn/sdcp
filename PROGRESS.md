@@ -1,5 +1,9 @@
 # Progress log
 
+## The game waited after the agent finished
+
+The VPS agent chose to wait in **2.8 ms**. It took another **165.3 ms** for the reply to reach the gateway client after the notebook handler returned. One race turn went missing. In Cavebots a **137.1 ms** delay came before the agent even started. The regular practice log now shows which part of a reply used the time. The VPS delivered 890 of 895 scheduled decisions. [Timing chart and game receipts](benchmarks/decision-timing/ordinary-practice)
+
 ## The iron balance was 13
 
 I checked the part of the printed digit lost when the image was shrunk. Cavebots now has a reader that gets **101 of 104** labeled balances right, up from **48**. The three misses were all fives and sixes. [Read the game picture](benchmarks/cave-three-nine/selection/iron-reading.png)

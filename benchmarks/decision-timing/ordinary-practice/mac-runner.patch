@@ -1,0 +1,136 @@
+--- a/practice_notebook.py
++++ b/practice_notebook.py
+@@ -77,7 +77,7 @@
+         yield extracted
+ 
+ 
+-def serve_notebook(notebook, *, profile=False):
++def serve_notebook(notebook, *, profile=False, reply_clocks=False):
+     from IPython.core.interactiveshell import InteractiveShell
+     from kaggle_evaluation.core import relay
+     from kaggle_evaluation.gga import gga_inference_server
+@@ -101,7 +101,10 @@
+     def start_local(server):
+         real_start(server)
+         path = Path('listening.tmp')
+-        write_json(path, {'port': server.practice_port, 'pid': os.getpid(), 'notebook_sha256': notebook_hash})
++        ready = {'port': server.practice_port, 'pid': os.getpid(), 'notebook_sha256': notebook_hash}
++        if reply_clocks:
++            ready['profile_clock'] = clock
++        write_json(path, ready)
+         path.replace('listening.json')
+ 
+     relay._Server.add_insecure_port = bind_local
+@@ -109,8 +112,10 @@
+     shell = InteractiveShell.instance()
+     timer = nullcontext()
+     if profile:
+-        from practice_timing import time_agent_calls
+-        timer = time_agent_calls(gga_inference_server, Path('agent-timings.jsonl'))
++        from practice_timing import new_clock, time_agent_calls
++        clock = new_clock() if reply_clocks else None
++        timer = time_agent_calls(gga_inference_server, Path('agent-timings.jsonl'),
++                                 session=clock['session'] if clock else None)
+     with timer:
+         for cell in cells:
+             if cell['cell_type'] == 'code':
+@@ -186,6 +191,8 @@
+         row = dict(seconds=t, frame=frame, tool=reply.get('tool'),
+                    params=params, key=params.get('key'), relay_ms=round(elapsed_ms, 3),
+                    previous=packet['last_action'], grid_frames=packet.get('grid_frames'), fps=packet.get('fps'))
++        if 'gateway_clock' in packet:
++            row['gateway_clock'] = packet['gateway_clock']
+         if (reply.get('meta') or {}).get('error'):
+             row['agent_error'] = reply['meta']['error']
+         if self.game == 'blarglike':
+@@ -327,7 +334,7 @@
+             write_json(self.folder/'last-result.json', card)
+ 
+ 
+-def run_games(port, games, *, timings=None, hash_frames=False, cave_digs=False, maze_motion=False, reuse_tool_catalog=False):
++def run_games(port, games, *, timings=None, profile_session=None, hash_frames=False, cave_digs=False, maze_motion=False, reuse_tool_catalog=False):
+     from kaggle_evaluation import gga_gateway
+     from kaggle_evaluation.core import relay
+ 
+@@ -349,7 +356,9 @@
+                 self.current_observer.finish()
+                 if timings is not None:
+                     from practice_timing import reconcile_calls
+-                    self.current_observer.decision_timing = reconcile_calls(timings, self.current_observer.folder)
++                    self.current_observer.decision_timing = reconcile_calls(
++                        timings, self.current_observer.folder, expected_session=profile_session
++                    )
+                 self.pending_observation = None
+ 
+         def _observation_request(self, obs_dict, tools):
+@@ -361,13 +370,27 @@
+                                                 viewport=(obs_dict['info'].get('width'), obs_dict['info'].get('height')))
+             if self.current_observer.game == 'cavebots':
+                 self.pending_observation['held'] = obs_dict.get('held')
+-            self.started = time.perf_counter()
+-            return super()._observation_request(obs_dict, tools)
++            if profile_session is None:
++                self.started = time.perf_counter()
++                return super()._observation_request(obs_dict, tools)
++            clock = self.pending_observation['gateway_clock'] = {'session': profile_session}
++            clock['request_start_ns'] = time.perf_counter_ns()
++            cpu = time.thread_time_ns()
++            request = super()._observation_request(obs_dict, tools)
++            clock['preparation_cpu_ns'] = time.thread_time_ns() - cpu
++            clock['request_ready_ns'] = time.perf_counter_ns()
++            return request
+ 
+         def predict(self, *args, **kwargs):
+             reply = super().predict(*args, **kwargs)
+             if getattr(self, 'pending_observation', None) is not None:
+-                self.current_observer.receive(self.pending_observation, reply, 1000 * (time.perf_counter() - self.started))
++                if profile_session is None:
++                    elapsed_ms = 1000 * (time.perf_counter() - self.started)
++                else:
++                    clock = self.pending_observation['gateway_clock']
++                    clock['reply_ns'] = time.perf_counter_ns()
++                    elapsed_ms = (clock['reply_ns'] - clock['request_start_ns']) / 1_000_000
++                self.current_observer.receive(self.pending_observation, reply, elapsed_ms)
+                 self.pending_observation = None
+             return reply
+ 
+@@ -419,7 +442,7 @@
+     os.environ.pop('KAGGLE_IS_COMPETITION_RERUN', None)
+     env = dict(os.environ, KAGGLE_IS_COMPETITION_RERUN='1', PYTHONPATH=str(official), PYTHONUNBUFFERED='1')
+     profile = getattr(args, 'profile_decisions', False)
+-    command = [sys.executable, str(Path(__file__).resolve()), '--serve-profiled' if profile else '--serve', str(notebook)]
++    command = [sys.executable, str(Path(__file__).resolve()), '--serve-reply-clocks' if profile else '--serve', str(notebook)]
+     with (server_dir / 'server.log').open('w') as log:
+         proc = subprocess.Popen(command, cwd=server_dir, env=env, stdout=log, stderr=subprocess.STDOUT)
+         try:
+@@ -427,6 +450,9 @@
+             timing_log = (server_dir/'agent-timings.jsonl').open(encoding='utf-8') if profile else nullcontext()
+             with timing_log as timings, practice_clock(day):
+                 client_options = {'reuse_tool_catalog': True} if getattr(args, 'reuse_tool_catalog', False) else {}
++                if profile:
++                    from practice_timing import local_session
++                    client_options['profile_session'] = local_session(read_json(server_dir/'listening.json')['profile_clock'])
+                 observers = run_games(port, games, timings=timings, hash_frames=getattr(args, 'hash_frames', False),
+                                       cave_digs=getattr(args, 'cave_digs', False),
+                                       maze_motion=getattr(args, 'maze_motion', False), **client_options)
+@@ -711,8 +737,9 @@
+ 
+ 
+ if __name__ == '__main__':
+-    if len(sys.argv) == 3 and sys.argv[1] in ('--serve', '--serve-profiled'):
+-        serve_notebook(Path(sys.argv[2]), profile=sys.argv[1] == '--serve-profiled')
++    if len(sys.argv) == 3 and sys.argv[1] in ('--serve', '--serve-profiled', '--serve-reply-clocks'):
++        serve_notebook(Path(sys.argv[2]), profile=sys.argv[1] != '--serve',
++                       reply_clocks=sys.argv[1] == '--serve-reply-clocks')
+     else:
+         parser = argparse.ArgumentParser(description=__doc__)
+         parser.add_argument('notebook', type=Path)
+@@ -724,7 +751,7 @@
+         parser.add_argument('--practice-date', type=practice_day, metavar='YYYY-MM-DD',
+                             help='Local practice variation that starts the browser clock at midnight UTC on this day')
+         parser.add_argument('--profile-decisions', action='store_true',
+-                            help='Measure agent wall and calling-thread CPU time alongside each local gateway reply.')
++                            help='Measure request preparation, time to participant entry, the decision, and the return to the local gateway.')
+         parser.add_argument('--reuse-tool-catalog', action='store_true',
+                             help='Reuse identical serialized tool descriptions in local practice.')
+         parser.add_argument('--hash-frames', action='store_true',

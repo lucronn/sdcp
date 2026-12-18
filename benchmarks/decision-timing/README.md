@@ -1,5 +1,7 @@
 # Where a game decision spends its time
 
+Ordinary profiled games now record how long a prepared request waited before the participant started and how long its reply took to get back. [Installed runner and measured control](ordinary-practice)
+
 In an earlier Linux Cavebots run, the gateway took 159.475 ms to get a reply on frame 484. Frame 488 never reached the notebook. The only clock in that recording covered the whole exchange. [Original Linux turns](../racing-health/circuits/linux/cavebots.jsonl.gz)
 
 The new local practice flag `--profile-decisions` starts two clocks immediately before calling the notebook agent. One measures elapsed time. The other measures CPU time on the thread making the decision. The gateway still measures the entire exchange. Time outside the callback can include preparing the request, passing it between processes, the operating system scheduling work and returning the reply. The profiler writes its record after stopping the two clocks.
