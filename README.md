@@ -20,6 +20,10 @@ SDCP returned a move sooner on 11 of 12 pictures. In four live races, each appro
 
 The latency includes building the observation, waiting for the model and checking its reply. The byte counts cover the observation content alone. These are local practice results from Kaggle’s Generalist Gaming Agent competition. [Individual timings](benchmarks/matched-turns.csv) · [Competition](https://www.kaggle.com/competitions/generalist-gaming-agent)
 
+## Reading a Linux desktop
+
+I also timed the dashboard reading a selected label in a real Linux window. From opening the connection to returning verified text, the first read went from **945 ms to 471 ms** at the median over eight trials per version. The old reader found words in all eight empty boxes. The revised reader correctly left all eight blank. [All 48 desktop reads](benchmarks/desktop-reads.csv)
+
 ## Check the numbers
 
 Download or clone this repository and run `python3 benchmarks/check_race.py`. It uses the Python standard library and pairs the two observations by their original frame and image hash.
