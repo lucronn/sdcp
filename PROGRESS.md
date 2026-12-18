@@ -1,5 +1,9 @@
 # Progress log
 
+## A full-health car stayed on the scoring stripe longer
+
+On the same two-minute Off Line course, a driver that took a shorter route at full health scored **700**, up from **681**. It stayed on the green stripe in 584 of 597 racing pictures. The original managed 564. Both finished with zero dropped or refused actions. The trial qualified for a ten-minute comparison. [Watch the first obstacle](https://github.com/lucronn/sdcp/raw/refs/heads/main/media/racing-health.mp4) · [Recheck the runs](benchmarks/racing-health) · [Issue #17](https://github.com/lucronn/sdcp/issues/17)
+
 ## The racing screen said 167. The score file said zero.
 
 The public game kit omits the score readers. The practice report now shows when the gateway had a reading. I also tested the selected notebook in both supported Linux input layouts. Each ordinary save produced the expected placeholder. In a separate process the stock gateway ran a 30-second race, accepted 149 decisions and wrote a named game row. A hosted Kaggle rerun is still needed for a leaderboard score. [Check the files and the racing picture](benchmarks/submission-output) · [Issue #16](https://github.com/lucronn/sdcp/issues/16)

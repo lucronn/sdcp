@@ -1,0 +1,98 @@
+--- a/agent.py
++++ b/agent.py
+@@ -355,7 +355,7 @@
+     return distance
+
+
+-def track_route(line, hazards, pickups, player, cadence, committed_dx, scroll_speed=TRACK_SPEED):
++def track_route(line, hazards, pickups, player, cadence, committed_dx, scroll_speed=TRACK_SPEED, *, hit_cost=14):
+     x, y, health = player
+     x = min(TRACK_SIZE - 8, max(8, x + committed_dx))
+     horizon = min(18, int((y - 3) // scroll_speed) - cadence)
+@@ -386,7 +386,7 @@
+             distance = abs(px - center)
+             cost = (distance > 7) + .012 * distance
+             if hazards.crop(box).getbbox():
+-                cost += 14
++                cost += hit_cost
+             if health < .85 and pickups.crop(box).getbbox():
+                 cost -= 3 * (1 - health)
+             for direction in (0, -1, 1):
+@@ -445,7 +445,7 @@
+     return costs
+
+
+-def track_course(line, hazards, pickups, player, obs, scroll_speed=TRACK_SPEED):
++def track_course(line, hazards, pickups, player, obs, scroll_speed=TRACK_SPEED, *, hit_cost=15):
+     cadence = obs.info['grid_frames']
+     if not 1 <= cadence <= 8:
+         return ()
+@@ -483,10 +483,10 @@
+         center_cost = [.0007 * abs(py - 221) for py in ys]
+     start_x, start_y = xs.index(x), ys.index(y)
+     plan = footprint_route(blocked, healing, ys, shifts_y[1:], off_line, center_cost, start_x, start_y, cadence,
+-                           penalty_cost=15, credit_value=healing_bonus, horizontal=.045, vertical=.45)
++                           penalty_cost=hit_cost, credit_value=healing_bonus, horizontal=.045, vertical=.45)
+     if plan is not None:
+         return plan
+-    row_costs = track_cost_rows(blocked, healing, off_line, healing_bonus, 15)
++    row_costs = track_cost_rows(blocked, healing, off_line, healing_bonus, hit_cost)
+     solver = scalar_course_plan if np is None else array_course_plan
+     return solver(len(xs), ys, shifts_y, row_costs, center_cost, start_x, start_y, cadence)
+
+@@ -690,8 +690,15 @@
+         self.frame = None
+         self.squares = ()
+         self.next_car = None
++        self.next_full_health = None
+         self.speed = TRACK_SPEED
+         self.pending = None
++
++    def confirm_full_health(self, player, frame, cadence):
++        full = player is not None and .98 <= player[2] <= 1 and 1 <= cadence <= 8
++        confirmed = full and (frame, cadence) == self.next_full_health
++        self.next_full_health = (frame + cadence, cadence) if full else None
++        return confirmed
+
+     def observe(self, mask, frame, obs=None):
+         boxes = road_marks(mask)
+@@ -776,6 +783,8 @@
+     from gga.protocol import Action
+     image = track_image(obs.image)
+     if image is None:
++        if scroll is not None:
++            scroll.next_full_health = None
+         return Action('skip', {})
+     colors = race_colors(image)
+     # Only the menu has large blue lettering across the top of the field.
+@@ -786,9 +795,10 @@
+     prior = scroll.next_car if scroll is not None else None
+     near = prior[1:] if prior and prior[0] == obs.frame else None
+     player = track_player(colors.car, colors.filled, near)
++    cadence = obs.info['grid_frames']
++    confirmed_full = scroll is not None and scroll.confirm_full_health(player, obs.frame, cadence)
+     if scroll is not None:
+         scroll.next_car = None
+-        cadence = obs.info['grid_frames']
+         if player and 1 <= cadence <= 8:
+             # The earlier picture and its committed keys bound the next search.
+             # Only a square measured in the current picture can supply a center.
+@@ -804,14 +814,15 @@
+     # JPEG resampling mixes the orange edge with the tan road. A weaker
+     # orange pixel can extend a confirmed core by one observed neighbor.
+     fringe = confirmed_road_edges(hazards, colors.mixed)
+-    directions = track_course(line, fringe, pickups, player, obs, scroll_speed)
++    directions = track_course(line, fringe, pickups, player, obs, scroll_speed,
++                              hit_cost=.75 if confirmed_full else 15)
+     if directions:
+         if not any(directions):
+             return Action('skip', {})
+         keys = ([], ['ArrowLeft'], ['ArrowRight'], ['ArrowUp'], ['ArrowDown'])
+         return Action('sequence', {'steps': race_key_steps(keys[direction] for direction in directions)})
+-    cadence = obs.info['grid_frames']
+-    directions = track_route(line, hazards, pickups, player, cadence, pending_track_motion(obs, cadence), scroll_speed)
++    directions = track_route(line, hazards, pickups, player, cadence, pending_track_motion(obs, cadence), scroll_speed,
++                             hit_cost=.75 if confirmed_full else 14)
+     if not any(directions):
+         return Action('skip', {})
+     return Action('sequence', {'steps': direction_steps(directions, 'ArrowLeft', 'ArrowRight')})
