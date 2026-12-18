@@ -6,7 +6,7 @@ On Linux, SDCP gets window geometry and changed regions from the compositor and 
 
 **Follow the project.** I track experiments in GitHub issues and publish the scores, original pictures and decisions about what shipped. [Milestone tracker](https://github.com/lucronn/sdcp/milestone/1) · [Progress log](PROGRESS.md)
 
-**Latest racing trial.** A new reader stopped chasing blue fragments after a pickup, then missed a real pickup behind an obstacle. Replaying the same pictures showed which pixels changed the steering. [Pictures, controls and scores](benchmarks/racing-pickups)
+**Latest racing trial.** The racer can read a healing pickup with just two blue columns visible. It recovered four lost points on a saved course. The new organizer scores were **699 and 694**, against **699 and 695** for the parent. [Four pictures and the race results](benchmarks/racing-pickup-edges)
 
 **Cavebots release.** Cavebots reused a resource reading whenever the entire counter strip matched. The new notebook made all 768 replayed moves the same way and used 11.7% less decision CPU on Linux. [Pictures and timings](benchmarks/cave-counter-reuse)
 

@@ -1,5 +1,11 @@
 # Progress log
 
+## Reading the visible part of a pickup
+
+The previous candidate mistook three partly hidden healing squares for debris. I taught it to look for the board edge or an orange obstacle beside the exposed blue. It recovered all three moves and the four points lost on the old course. It still ignored the 70 blue flecks left after collection. [See the four pictures](benchmarks/racing-pickup-edges/visible-pickups.png)
+
+The revised racer scored **699 and 694** in two organizer practice runs. The parent scored **699 and 695**. Both finished all twelve generated courses, where the revised driver scored 2 more points in total. The original racer stays selected on Mac and on the VPS. [Runs and controls](benchmarks/racing-pickup-edges) · [Issue #30](https://github.com/lucronn/sdcp/issues/30)
+
 ## Blue fragments changed the driver’s next move
 
 After collecting a healing square, the racer could steer toward the blue fragments it left behind. I filtered them out. On the same picture the current racer moved down for four frames and the candidate waited. Adding those 70 blue pixels back made the candidate move down again. [See what counted as a pickup](benchmarks/racing-pickups/pickups.png)

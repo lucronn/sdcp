@@ -1,0 +1,73 @@
+--- a/agent.py
++++ b/agent.py
+@@ -355,6 +355,49 @@
+     return distance
+ 
+ 
++def racing_pickup_bodies(pickups, player, hazards):
++    """Keep solid pickups and compact visible pieces explained by an edge or an obstacle."""
++    x, y, _ = player
++    field = pickups.copy()
++    field.paste(0, (x - 8, y - 8, x + 9, y + 9))
++    width, height = field.size
++    core = Image.new('L', field.size)
++    if min(width, height) < 5:
++        return core
++    # The blur replicates edges. Only centers with all 25 source pixels in view qualify.
++    interior = (2, 2, width - 2, height - 2)
++    dense = field.filter(ImageFilter.BoxBlur(2)).crop(interior)
++    core.paste(track_mask(dense, 254), (2, 2))
++    supported = track_mask(core.filter(ImageFilter.BoxBlur(3)), 0)
++    result = ImageChops.darker(field, supported)
++    remainder = ImageChops.subtract(field, result)
++    bounds = remainder.getbbox()
++    if bounds is None:
++        return result
++    for left, top, right, bottom in component_boxes(remainder.crop(bounds)):
++        w, h = right - left, bottom - top
++        if not 6 <= max(w, h) <= 9 or min(w, h) < 2:
++            continue
++        left, right = left + bounds[0], right + bounds[0]
++        top, bottom = top + bounds[1], bottom + bounds[1]
++        box = (left, top, right, bottom)
++        blue = remainder.crop(box)
++        if blue.histogram()[255] * 5 < w * h * 2:
++            continue
++        at_edge = left == 0 or top == 0 or right == width or bottom == height
++        if not at_edge:
++            # Allow two pixels of JPEG color mixing between blue and solid orange.
++            area = (left - 4, top - 4, right + 4, bottom + 4)
++            orange = hazards.crop(area).filter(ImageFilter.BoxBlur(1))
++            orange = track_mask(orange, 254)
++            # The 3x3 center can be one pixel further away than its nearest edge.
++            near = track_mask(orange.filter(ImageFilter.MaxFilter(9)), 0)
++            if not ImageChops.darker(blue, near.crop((4, 4, w + 4, h + 4))).getbbox():
++                continue
++        result.paste(255, box, blue)
++    return result
++
++
+ def track_route(line, hazards, pickups, player, cadence, committed_dx, scroll_speed=TRACK_SPEED, *, hit_cost=14):
+     x, y, health = player
+     x = min(TRACK_SIZE - 8, max(8, x + committed_dx))
+@@ -369,6 +412,8 @@
+     center = next((v for v in centers if v is not None), None)
+     if center is None:
+         return ()
++    if health < .85:
++        pickups = racing_pickup_bodies(pickups, player, hazards)
+ 
+     # Keep the cheapest route to each reachable x. Only its first grid of
+     # movements is sent. By the following grid we have a fresh screenshot.
+@@ -469,10 +514,7 @@
+     shifts_y = [round(scroll_speed * (cadence + tick)) for tick in range(horizon + 1)]
+     rows = sorted({py - distance for distance in shifts_y[1:] for py in ys})
+     blocked = contact_patterns(hazards, xs, rows, 8, 8)
+-    pickups = pickups.copy()
+-    px, py, _ = player
+-    pickups.paste(0, (px - 8, py - 8, px + 9, py + 9))
+-    healing = contact_patterns(pickups, xs, rows, 7, 7)
++    healing = contact_patterns(racing_pickup_bodies(pickups, player, hazards), xs, rows, 7, 7)
+     off_line = [1.1 * (abs(px - center) > 7) + .014 * abs(px - center) for px in xs]
+     healing_bonus = 9 * (1 - health)
+     # At higher scrolling speeds, staying lower gives the car more time to
