@@ -46,10 +46,10 @@ def load(path):
     return json.loads(path.read_text())
 def lines(path):
     return list(map(json.loads,path.read_text().splitlines()))
-def main(run,output):
+def main(run,output,*,game='off_line'):
     trace=run.parent/(run.name+'-trace')
     receipt=load(run/'practice.json')
-    assert receipt['game']=='off_line' and receipt['game_s']==30 and not any(receipt[k] for k in ('agent_errors','dropped','refused','wall_capped_s'))
+    assert receipt['game']==game and receipt['game_s']==30 and not any(receipt[k] for k in ('agent_errors','dropped','refused','wall_capped_s'))
     turns=[{k:r[k] for k in ('frame','seconds','tool','params','previous','image_sha256','relay_ms')} for r in lines(run/'turns.jsonl')]
     clocks={k:load(trace/(k+'-clock.json')) for k in ('gateway','notebook')}
     assert clocks['notebook']['pid']==load(run/'notebook/listening.json')['pid']
