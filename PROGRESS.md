@@ -1,5 +1,9 @@
 # Progress log
 
+## Stopping on a mark in Barnyard Brimstone
+
+I asked SDCP to move a crate 24 pixels across the screen by stepping sideways. It went 38, caught the overshoot, and stopped at 21. It then came back to within two pixels of the start. The round trip took five keypresses and 6.23 seconds. [Watch the recorded run](benchmarks/barnyard-navigation/stop-on-a-mark/replay.gif) · [Check the original game pictures and controls](benchmarks/barnyard-navigation/stop-on-a-mark)
+
 ## Four fewer moves for the same 47 charge
 
 In April’s ten-minute maze game the selected player walked six moves through a battery. The trial took two moves straight to the stairs. Both reached floor two with 47 charge. The 1.4-second lead lasted 621 decisions. Later the trial reached floor 15 with seven charge instead of five. The next battery was 12 moves away. Both players finished at 352 points and delivered all 2,999 decisions. I kept the selected notebook. [See the two routes](benchmarks/maze-battery-distance/april-shortcut.png) · [Inspect the ten-minute results](benchmarks/maze-battery-distance/april-course.json)

@@ -216,6 +216,8 @@ jobs:
           diff -u "$study/crate-and-pillar/results.json" "$RUNNER_TEMP/barnyard-parallax.json"
           "$RUNNER_TEMP/ship-motion/bin/python" "$study/strafe-overshoot/check.py" > "$RUNNER_TEMP/barnyard-overshoot.json"
           diff -u "$study/strafe-overshoot/results.json" "$RUNNER_TEMP/barnyard-overshoot.json"
+          "$RUNNER_TEMP/ship-motion/bin/python" "$study/stop-on-a-mark/check.py" > "$RUNNER_TEMP/barnyard-stops.json"
+          diff -u "$study/stop-on-a-mark/results.json" "$RUNNER_TEMP/barnyard-stops.json"
       - name: Check the two ten-minute maze games and the witnessed charge forecasts
         run: |
           study=benchmarks/maze-charge-shortage
