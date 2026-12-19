@@ -1,0 +1,18 @@
+--- build_submission.py
++++ build_submission.py
+@@ -29,6 +29,7 @@
+ def build_notebook(agent):
+     floods = Path(__file__).with_name('flood_puzzle.py').read_text(encoding='utf-8')
+     groups = Path(__file__).with_name('group_puzzle.py').read_text(encoding='utf-8')
++    toggles = Path(__file__).with_name('tile_toggle.py').read_text(encoding='utf-8')
+     search = Path(__file__).with_name('clear_search.py').read_text(encoding='utf-8')
+     changes = Path(__file__).with_name('change_scan.py').read_text(encoding='utf-8')
+     merges = Path(__file__).with_name('merge_board.py').read_text(encoding='utf-8')
+@@ -56,6 +57,7 @@
+             code_cell('flood-puzzle', '%%writefile flood_puzzle.py\n' + floods),
+             code_cell('clear-search', '%%writefile clear_search.py\n' + search),
+             code_cell('group-puzzle', '%%writefile group_puzzle.py\n' + groups),
++            code_cell('tile-toggle', '%%writefile tile_toggle.py\n' + toggles),
+             code_cell('mask-windows', '%%writefile mask_windows.py\n' + windows),
+             code_cell('merge-board', '%%writefile merge_board.py\n' + merges),
+             code_cell('change-scan', '%%writefile change_scan.py\n' + changes),
