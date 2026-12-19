@@ -5,6 +5,7 @@ from hashlib import sha256
 from io import BytesIO
 import json
 from pathlib import Path
+from statistics import median
 import subprocess
 import tarfile
 from tempfile import TemporaryDirectory
@@ -128,6 +129,12 @@ def check_game(name, protocol, identity, folder=HERE / "games", minutes=None):
     )
     if not primary:
         result["beyond_far_paddle"] = optical["beyond_far_paddle"]
+        timings = sorted(row["relay_ms"] for row in actions)
+        result["gateway_round_trip_ms"] = {
+            "median": median(timings),
+            "p95": timings[(95 * len(timings) + 99) // 100 - 1],
+            "max": timings[-1],
+        }
     return result
 
 

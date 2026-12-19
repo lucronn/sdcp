@@ -29,6 +29,7 @@ def check():
                 turns=evidence["decisions"],
                 scheduled=599,
                 drawn_pictures_delivered=evidence["game_pictures"],
+                gateway_round_trip_ms=evidence["gateway_round_trip_ms"],
                 return_times=hits,
                 pass_times=passes if axis == "b" else None,
                 far_edge_pass_times=[r["time"] for r in evidence["beyond_far_paddle"]]

@@ -26,7 +26,7 @@ def pack(run, output):
     if (run / "pictures.json").is_file():
         files += ["pictures.json", "turns.jsonl"]
         files += [str(p.relative_to(run)) for p in (run / "pictures").glob("*.jpg")]
-    else:
+    elif "game_order" in practice:
         # Each selected score picture is saved beside its ledger. The opening
         # directory is duplicated in the per-turn hashes and is much larger.
         for game in practice["game_order"]:
@@ -37,6 +37,14 @@ def pack(run, output):
                 if p.is_file()
                 and (p.suffix in {".json", ".jpg"} or p.name == "turns.jsonl")
             ]
+    else:
+        files += [
+            p.name
+            for p in run.iterdir()
+            if p.is_file()
+            and p.name not in files
+            and (p.suffix in {".json", ".jpg"} or p.name == "turns.jsonl")
+        ]
     with tarfile.open(output, "x:xz", preset=2) as archive:
 
         def add(name, data):

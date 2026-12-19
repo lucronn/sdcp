@@ -4,6 +4,8 @@
 
 I gave the contest notebook Breakout and Pong with both game names withheld. In two minutes SDCP returned eight Breakout balls and cleared a board. The installed player returned one ball and ran out of lives twice. In Pong, the ball slipped past the installed player 29 times and SDCP once. Shortening the longest key press by one frame also cut interrupted commands from 23 to zero in the original 30-second games. [Watch the eight-second comparison](benchmarks/unfamiliar-paddle/replay.mp4) · [Watch the full two minutes](benchmarks/unfamiliar-paddle/two-minutes.mp4) · [Check the game outcomes](benchmarks/unfamiliar-paddle/)
 
+I made this the default contest player on Mac and Linux. All four public practice outcomes held or improved on both hosts. Both passed 350 tests and then played a fresh maze game from the newly selected notebook. [Six practice circuits](benchmarks/unfamiliar-paddle/circuits.json) · [Verify the two active copies](benchmarks/unfamiliar-paddle/selection.json)
+
 ## A jump and a return in live Magadeath
 
 I put SDCP in a fresh Ember Bazaar arena. It lost the first landmark, then jumped right and tracked a tower corner through landing. On the next step a stripe moved 18 pixels. SDCP used two left presses to bring it within two pixels of its starting point in 4.58 seconds. The round ended with zero points. [Watch the jump and the corrections](benchmarks/barnyard-navigation/ember-jump-and-return/replay.mp4) · [See the score and both recordings](benchmarks/barnyard-navigation/ember-jump-and-return/)
