@@ -14,6 +14,8 @@ On the Mac the flight trial preserved all 295 recorded decisions and used 46% le
 
 On Linux the same trial also returned every action, used 48% less CPU on the two clicks and finished the first ten decisions 43% sooner. Its first needed decode cost an extra 0.4–0.7 ms in the callback. [Linux timings](benchmarks/flight-title-worker/linux-summary.json)
 
+All four fresh flights delivered every turn. The two notebooks matched all 149 pictures and controls per host and earned the same game dollars. The trial’s first Play round trip took 15 ms versus 7 on Mac, and 43 ms versus 26 on Linux. I kept the selected notebook. [Mac flight](benchmarks/flight-title-worker/live-mac.json) · [Linux flight](benchmarks/flight-title-worker/live-linux.json)
+
 ## April matched all 2,999 decisions after the July maze improvement
 
 The 4,266-point July notebook reproduced every picture and action of the 352-point April game. Its Linux four-game circuit delivered 595 of 596 decisions. The one missing slot followed a 182 ms maze reply. [April score and full-game comparison](benchmarks/maze-intercept-exit/mac-april.json) · [Linux circuit](benchmarks/maze-intercept-exit/linux-circuit.json)

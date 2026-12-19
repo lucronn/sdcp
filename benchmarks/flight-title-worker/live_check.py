@@ -7,7 +7,7 @@ import sys
 import tarfile
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parent/"flight-opening-relay"))
+sys.path[:0] = [str(HERE.parent / "flight-opening-relay"), str(HERE.parent / "four-games")]
 from history import GAME
 from measure import measure
 
