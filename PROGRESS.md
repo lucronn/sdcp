@@ -24,6 +24,10 @@ Six Linux runs received the same title picture and clicked the same button. Five
 
 Two repeats of that click returned in 16.7 ms with the game on its own and 19.0 ms with it fourth. Both received the next decision on time. The full circuit delivered 596 of 596. [Standalone repeat](benchmarks/flight-opening-relay/alone.json) · [Four-game repeat](benchmarks/flight-opening-relay/fourth.json)
 
+## A spectator watches SDCP correct a right step in Magadeath
+
+SDCP moved both ladder rails nine pixels, pressed left once and found their original pixels in 5.52 seconds. The public viewer independently showed the same return and a 28-pixel jump. The replay includes the whole game view and a magnified landmark. [Watch the 24-second replay](benchmarks/barnyard-navigation/ladder-return/right-step/replay.mp4) · [Check both sets of pictures](benchmarks/barnyard-navigation/ladder-return/right-step)
+
 ## A second Magadeath arena
 
 The same controller stepped left and used the ladder to find its starting view again. The far ladder shifted ten pixels and the nearby pillar shifted 21. Both returned to their starting pixels after two corrections in 7.60 seconds. [Watch the 10-second replay](benchmarks/barnyard-navigation/ladder-return/second-arena/replay.mp4) · [Check the original observations](benchmarks/barnyard-navigation/ladder-return/second-arena)
