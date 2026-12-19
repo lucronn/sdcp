@@ -416,9 +416,11 @@ jobs:
             "$py" "$flight_study/live_check.py" "$host" "$flight_study/live/$host-parent.tar.gz" "$flight_study/live/$host-candidate.tar.gz" > "$RUNNER_TEMP/flight-live-$host.json"
             diff -u "$flight_study/live-$host.json" "$RUNNER_TEMP/flight-live-$host.json"
           done
-          "$py" benchmarks/maze-last-flower-move/check.py mac > "$RUNNER_TEMP/maze-last-flower-mac.json"
-          diff -u benchmarks/maze-last-flower-move/mac-summary.json "$RUNNER_TEMP/maze-last-flower-mac.json"
           maze_move=benchmarks/maze-last-flower-move
+          for host in mac linux; do
+            "$py" "$maze_move/check.py" "$host" > "$RUNNER_TEMP/maze-last-flower-$host.json"
+            diff -u "$maze_move/$host-summary.json" "$RUNNER_TEMP/maze-last-flower-$host.json"
+          done
           "$py" "$maze_move/read_costs.py" mac > "$RUNNER_TEMP/maze-last-flower-mac-stages.json"
           diff -u "$maze_move/mac-stage-summary.json" "$RUNNER_TEMP/maze-last-flower-mac-stages.json"
           "$py" "$maze_move/circuit.py" mac candidate "$maze_move/circuits/mac-candidate.tar.gz" > "$RUNNER_TEMP/maze-last-flower-mac-circuit.json"

@@ -6,7 +6,9 @@ I recorded a fresh 30-second July practice through the organizer's ordinary game
 
 On Mac the 23 flower decisions used **14.52% less CPU** and finished **15.93% sooner**. Running the whole navigator on all 149 turns used **2.89% more CPU** and took **3.27% longer**. The target was at least 15% less flower-decision CPU on each host. Each number is the median of seven paired comparisons with alternating run order. Each version starts in a fresh process with an empty board cache. [Target recorded before timing](https://github.com/lucronn/sdcp/issues/36#issuecomment-7862508140) · [Mac pairs](mac-pairs.json)
 
-Run `python check.py mac` with Polars installed to check the reported percentages against the raw pairs, organizer records and action hashes. [Capture](capture.py) · [Replay](verify_replay.py) · [Timing program](bench.py) · [Notebook identities](identity.json)
+On Linux the 23 flower decisions used **1.83% less CPU** and finished **8.14% sooner**. The whole navigator used **0.39% more CPU** and took **0.48% longer**. Linux reproduced all 149 controls and passed the same 32 existing tests. Both hosts missed the flower CPU target. [Linux pairs](linux-pairs.json) · [Linux tests](linux-existing.txt)
+
+Run `python check.py mac` or `python check.py linux` with Polars installed to check the reported percentages against the raw pairs, organizer records and action hashes. [Capture](capture.py) · [Replay](verify_replay.py) · [Timing program](bench.py) · [Notebook identities](identity.json)
 
 ## Where a turn spends its CPU time
 
