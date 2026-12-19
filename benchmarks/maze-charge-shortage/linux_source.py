@@ -11,6 +11,30 @@ sys.path.insert(0, str(HERE.parent / "maze-reserves/current-april"))
 from verify import accepted, read_picture
 
 
+def terminal_result(ids, frames):
+    folder = HERE / "linux-source"
+    receipt = json.loads((folder / "terminal.json").read_bytes())
+    official = (folder / "gga_run_details.json").read_bytes()
+    assert sha256(official).hexdigest() == receipt["organizer_sha256"]
+    game, = json.loads(official)["per_game_results"]
+    p = receipt["practice"]
+    assert p["notebook_sha256"] == ids["candidate"] and p["source_sha256"] == ids["candidate_agent"]
+    assert p["game"] == game["game_id"] == "blarglike" and p["seed"] == game["seed"]
+    requested = p["minutes"] * 60
+    elapsed = game["elapsed_s"]
+    assert 0 < elapsed == game["wall_capped_s"] == p["game_s"] == p["wall_capped_s"] < requested
+    assert p["agent_errors"] == game["action_errors"] == p["dropped"] == game["dropped"] == p["refused"] == 0
+    grid = p["grid"]
+    assert grid["unobserved_points"] == grid["gaps"] == 0
+    assert grid["last_frame"] // grid["grid_frames"] == p["steps"] == game["steps"] == grid["observed_points"]
+    assert grid["first_frame"] == grid["grid_frames"] and max(frames) <= grid["last_frame"]
+    render = game["render_stats"]
+    assert render["game_s"] == elapsed and abs(elapsed / render["episode_wall_s"] - render["speed"]) < 0.001
+    return dict(requested_game_s=requested, actual_game_s=elapsed, decisions=p["steps"],
+                action_errors=game["action_errors"], missing_grid_decisions=grid["unobserved_points"],
+                episode_wall_s=render["episode_wall_s"], total_wall_s=render["wall_s"], speed=render["speed"])
+
+
 def check():
     raw = json.loads((HERE / "linux-source/window.json").read_bytes())
     assert (
@@ -52,6 +76,7 @@ def check():
             r["image_sha256"] == mac[r["frame"]]["image_sha256"] for r in rows
         ),
         original_pictures=pics,
+        linux_terminal=terminal_result(json.loads((HERE / "identity.json").read_bytes()), [r["frame"] for r in rows]),
     )
 
 

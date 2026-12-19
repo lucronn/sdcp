@@ -21,6 +21,8 @@ After the battery detour, the agent reached floor 16 with one charge. The floor 
 
 ![The same square before and after the flower arrives in the separate Linux practice](linux-source/flower-step.png)
 
+The Linux practice reached the organizer’s wall-time limit at **203.35 of 600 game seconds**. It covered all 1,016 scheduled decisions up to that point with zero action errors. Software rendering ran at 0.259 times real time. Both full ten-minute scores above came from the Mac. [Original organizer report](linux-source/gga_run_details.json) · [Terminal receipt](linux-source/terminal.json)
+
 ## Reproduce
 
 From the public checkout, use Python with Pillow and Polars to check both complete games. The optional score chart uses Matplotlib. [Frozen notebook hashes](identity.json)
