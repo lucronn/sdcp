@@ -1,0 +1,17 @@
+{
+  "game": "Simon Tatham's Flip in its unmodified upstream browser window",
+  "parent": "ed44c1c22e7d204c2e011352a31a965731424e459b55f596f20c6733625e66de",
+  "candidate": "8e93d8cf83545da2d27e01df028eb1cceb1bcac4f80cc94408332c26999863e8",
+  "controls": "Click in a square to flip it and some of its neighbours.",
+  "description": "Try to light up all the squares in the grid by flipping combinations of them.",
+  "games": [
+    ["repeat-fixed", "5x5c#182101", "candidate"],
+    ["repeat-random", "5x5r#182113", "candidate"],
+    ["new-fixed-parent", "5x5c#190651", "parent"],
+    ["new-fixed-trial", "5x5c#190651", "candidate"],
+    ["new-random-trial", "5x5r#190663", "candidate"],
+    ["new-random-parent", "5x5r#190663", "parent"]
+  ],
+  "external_comparison": "Use the same 248 by 248 visible playfield, normal physical input and maximum 50 clicks. The contestant gets only the printed brief, game pictures, clock and action acknowledgements. Store the selected cell, source and whole-board prediction before physical input. Require the game to finish all four trial boards, strictly fewer moves than the recorded 36 on each repeat, fewer moves in total across the paired fresh boards, and no incorrect calibrated first-click forecast. Report every attempt, including any wait or failure. Compare the two fresh openings by tile colors and the pictured reference diagrams, allowing a different physical pointer position.",
+  "practice": "Run the candidate once in all four organizer games on both Mac and Linux at the established July 23 date, 30 game seconds each, normal deadlines, one renderer and Polars thread, --hash-frames --reuse-tool-catalog --profile-decisions. Compare 149 scheduled decisions per game, all pictured outcomes and accepted controls to the prior same-host installed circuits. The Linux circuit starts after external VM play. Keep the current contestant unless both hosts return all 596 decisions cleanly and meet the previous pictured outcomes as well as the external criteria."
+}

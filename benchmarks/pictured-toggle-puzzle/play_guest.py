@@ -111,15 +111,17 @@ async def play(args):
                         px, py = action.params["x"], action.params["y"]
                         if type(px) is not int or type(py) is not int or not (0 <= px < w and 0 <= py < h):
                             raise ValueError("Point outside the presented game picture")
-                        # Record the contestant's learned prediction before any input for
-                        # this move. The later screenshot is checked independently.
+                        # Keep the contestant's forecast before the pointer moves.
                         solver = participant.unfamiliar.toggles
                         before, cell, _, issued_frame = solver.pending
-                        if cell in solver.effects:
+                        forecast = getattr(solver, "forecast", None)
+                        if forecast is None and cell in solver.effects:
+                            effect = solver.effects[cell]
+                            forecast = {"effect": effect, "expected": before ^ effect}
+                        if forecast is not None:
                             assert issued_frame == frame
                             prediction = dict(frame=frame, made_ns=time.monotonic_ns(), cell=cell,
-                                              before=before, effect=solver.effects[cell],
-                                              expected=before ^ solver.effects[cell])
+                                              before=before, **forecast)
                             with (args.out/"predictions.jsonl").open("a") as predictions:
                                 predictions.write(json.dumps(prediction)+"\n")
                         px, py = x+px, y+py
