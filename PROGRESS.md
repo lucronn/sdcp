@@ -1,5 +1,9 @@
 # Progress log
 
+## A failed decision the contest gateway accepted
+
+Both maze players returned all 29 replies. One pressed Space on the first turn. The other threw a test error and the organizer treated it as a legal skip. At 3.6 seconds the first player had scored one point and the second was still at zero. Both gateway files reported zero action errors. The new output check finds the failed decision in the player log. [See both at 3.6 seconds](benchmarks/submission-output/public-roster/callback/two-replies.png) · [Recheck the original games](benchmarks/submission-output/public-roster/)
+
 ## A sideways jump in Obsidian Foundry
 
 I tried SDCP in Magadeath arena 210719. It jumped right. A tower corner moved 20 pixels left on screen and landed back at its starting height. The spectator and SDCP agreed within one pixel across all 17 readings. The round ended with zero points. [Watch the 10-second replay](benchmarks/barnyard-navigation/sideways-jump/obsidian-foundry/replay.mp4) · [Check the movement and the interrupted stationary recording](benchmarks/barnyard-navigation/sideways-jump/obsidian-foundry/)

@@ -59,7 +59,8 @@ def classify(rows, details=None):
             raise ValueError('Invalid gateway details')
         games = by_game(details.get('per_game_results'))
         if files.keys() != games.keys():
-            raise ValueError('Submission and details name different games')
+            raise ValueError(f'Submission and details name different games: '
+                             f'file only {sorted(files.keys() - games)}, details only {sorted(games.keys() - files)}')
         if 'per_game_scores' in details:
             totals = details['per_game_scores']
             if not isinstance(totals, dict) or totals.keys() != files.keys() or any(
@@ -82,7 +83,77 @@ def classify(rows, details=None):
     return {'kind': 'game_rows', 'rows': audited}
 
 
-def audit_file(parquet):
+def episode_coverage(game_id, seconds, row, episode):
+    """Compare a named file row with the registered game clock and native counters."""
+    cadence = episode.get('cadence_stats', {})
+    render = episode.get('render_stats', {})
+    if not isinstance(cadence, dict) or not isinstance(render, dict):
+        raise ValueError(f'Invalid cadence or rendering evidence for {game_id}')
+    replies = cadence.get('replies')
+    # The public SDK runs at 20 frames/s. Decision frames start at 4 and exclude the end.
+    end_frame = round(seconds * 20)
+    scheduled = max(0, (end_frame - 1) // 4)
+    valid_count = type(replies) is int and 0 <= replies <= scheduled
+    errors = dict(action_errors=episode.get('action_errors'), refused=cadence.get('refused'),
+                  dropped=episode.get('dropped'), cadence_dropped=cadence.get('dropped'))
+    problems = []
+    if not row:
+        problems.append('missing score row')
+    if not episode:
+        problems.append('missing game details')
+    if row and row.get('reading') not in ('measured', 'unavailable'):
+        problems.append('unverified or incomplete score reading')
+    if episode:
+        if episode.get('status') != 'ok':
+            problems.append('episode did not finish successfully')
+        if episode.get('elapsed_s') != seconds or render.get('game_s') != seconds:
+            problems.append('registered game duration not reached')
+        if 'wall_capped_s' not in render or render['wall_capped_s'] is not None or episode.get('wall_capped_s') is not None:
+            problems.append('wall cap reached or unverified')
+        if not valid_count or not replies or type(episode.get('steps')) is not int or episode['steps'] != replies:
+            problems.append('reply counts missing or inconsistent')
+        if any(type(v) is not int or v != 0 for v in errors.values()):
+            problems.append('control errors, drops or missing counters')
+    return dict(game_id=game_id, expected_s=seconds, elapsed_s=episode.get('elapsed_s'),
+                rendered_s=render.get('game_s'), wall_capped_s=render.get('wall_capped_s'),
+                status=episode.get('status'), scheduled=scheduled, steps=episode.get('steps'),
+                replies=replies, unanswered=scheduled - replies if valid_count else None,
+                file_score=row.get('score'), reading=row.get('reading'), **errors, problems=problems)
+
+
+def roster_coverage(audit, details, registry):
+    """Check membership against the registry even if both organizer outputs omit a game."""
+    games = registry.get('games') if isinstance(registry, dict) else None
+    if not isinstance(games, dict) or not games:
+        raise ValueError('Expected a nonempty organizer game registry')
+    if audit['kind'] != 'game_rows':
+        raise ValueError('A save placeholder cannot demonstrate a game run')
+    scores = by_game(audit['rows'])
+    episodes = by_game(details['per_game_results']) if details is not None else {}
+    coverage = []
+    for name, spec in games.items():
+        if not isinstance(name, str) or not name.strip() or not isinstance(spec, dict):
+            raise ValueError('Invalid organizer game record')
+        minutes = spec.get('minutes', registry.get('default_minutes', 10))
+        if type(minutes) not in (int, float) or not math.isfinite(minutes) or minutes <= 0:
+            raise ValueError(f'Invalid duration for {name}')
+        coverage.append(episode_coverage(name, minutes * 60, scores.get(name, {}), episodes.get(name, {})))
+    unexpected = sorted(scores.keys() - games)
+    return dict(kind='roster_coverage', complete=not unexpected and all(not g['problems'] for g in coverage),
+                unexpected_games=unexpected, games=coverage)
+
+
+def participant_health(path):
+    """The stock inference server logs exceptions before replacing the reply with a legal skip."""
+    loaded = errors = 0
+    with Path(path).open(encoding='utf-8', errors='replace') as log:
+        for line in log:
+            loaded += line.startswith('[GGA InferenceServer] Loaded agent:')
+            errors += line.rstrip() == '[GGA InferenceServer] Agent error:'
+    return dict(loaded_agents=loaded, callback_errors=errors, clean=loaded == 1 and errors == 0)
+
+
+def audit_file(parquet, *, registry=None, participant_log=None):
     import polars as pl
 
     parquet = Path(parquet)
@@ -92,14 +163,28 @@ def audit_file(parquet):
         details = json.loads(sibling.read_text(encoding='utf-8'))
         if not isinstance(details, dict):
             raise ValueError('Expected an object in gga_run_details.json')
-    return classify(pl.read_parquet(parquet).to_dicts(), details)
+    audit = classify(pl.read_parquet(parquet).to_dicts(), details)
+    if registry is None:
+        if participant_log is not None:
+            raise ValueError('A participant log requires a roster check')
+        return audit
+    report = roster_coverage(audit, details, json.loads(Path(registry).read_bytes()))
+    if participant_log is not None:
+        report['participant'] = participant_health(participant_log)
+        report['complete'] = report['complete'] and report['participant']['clean']
+    return report
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('parquet', type=Path)
+    parser.add_argument('--registry', type=Path, help='Check every episode against this organizer games.json.')
+    parser.add_argument('--participant-log', type=Path, help='Also check the stock inference server for fallback errors.')
     args = parser.parse_args()
     try:
-        print(json.dumps(audit_file(args.parquet), indent=2, allow_nan=False))
+        result = audit_file(args.parquet, registry=args.registry, participant_log=args.participant_log)
+        print(json.dumps(result, indent=2, allow_nan=False))
+        if result.get('complete') is False:
+            parser.exit(1)
     except (ValueError, OSError) as error:
         parser.exit(1, f'{error}\n')

@@ -2,6 +2,7 @@
 
 python3 rehearse.py NOTEBOOK PUBLIC_DATA VENV PLAYWRIGHT_BROWSERS NEW_OUTPUT
 Requires bubblewrap with user and network namespaces. The game uses a headless browser.
+Add --public-roster to use the organizer's default games, order and durations.
 """
 
 import argparse
@@ -61,9 +62,10 @@ def container(args, work, mount, *, gateway=False, rerun=False):
     if gateway:
         cmd.extend(('--ro-bind', args.data, mount, '--ro-bind', args.browsers, '/opt/browsers',
                     '--setenv', 'PLAYWRIGHT_BROWSERS_PATH', '/opt/browsers',
-                    '--setenv', 'PYTHONPATH', mount, '--setenv', 'GGA_HEADLESS', '1',
-                    '--setenv', 'GGA_GAMES', 'off_line', '--setenv', 'GGA_MINUTES', '0.5',
-                    '--', '/opt/venv/bin/python', '-m', 'kaggle_evaluation.gga_gateway'))
+                    '--setenv', 'PYTHONPATH', mount, '--setenv', 'GGA_HEADLESS', '1'))
+        if not args.public_roster:
+            cmd.extend(('--setenv', 'GGA_GAMES', 'off_line', '--setenv', 'GGA_MINUTES', '0.5'))
+        cmd.extend(('--', '/opt/venv/bin/python', '-m', 'kaggle_evaluation.gga_gateway'))
     else:
         for package in ('gga', 'kaggle_evaluation'):
             cmd.extend(('--ro-bind', args.data/package, mount/package))
@@ -113,7 +115,8 @@ def play(args):
     server.mkdir()
     gateway.mkdir()
     with participant(container(args, server, nested, rerun=True), server):
-        run_logged(container(args, gateway, nested, gateway=True, rerun=True), gateway, 165)
+        timeout = None if args.public_roster else 165
+        run_logged(container(args, gateway, nested, gateway=True, rerun=True), gateway, timeout)
     result = json.loads((gateway/'result.json').read_text())
     if result.get('Succeeded') is not True:
         raise RuntimeError(f'Public gateway failed: {result}')
@@ -124,6 +127,8 @@ def play(args):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--isolated', action='store_true')
+    parser.add_argument('--public-roster', action='store_true',
+                        help="Use the stock gateway's game selection and episode lengths.")
     for name in ('notebook', 'data', 'venv', 'browsers', 'output'):
         parser.add_argument(name, type=lambda p: Path(p).resolve())
     args = parser.parse_args()
@@ -135,8 +140,10 @@ def main():
     (args.output/'hosts').write_text('127.0.0.1 localhost inference_server gateway\n')
     cmd = ['bwrap', '--die-with-parent', '--unshare-net', '--unshare-pid', '--ro-bind', '/', '/',
            '--proc', '/proc', '--dev', '/dev', '--bind', args.output, args.output, '--',
-           sys.executable, Path(__file__).resolve(), '--isolated', args.notebook, args.data,
-           args.venv, args.browsers, args.output]
+           sys.executable, Path(__file__).resolve(), '--isolated']
+    if args.public_roster:
+        cmd.append('--public-roster')
+    cmd.extend((args.notebook, args.data, args.venv, args.browsers, args.output))
     subprocess.run(cmd, check=True)
 
 

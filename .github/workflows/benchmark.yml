@@ -18,6 +18,8 @@ jobs:
             benchmarks/growing-trail/vacated
             benchmarks/unfamiliar-paddle
             benchmarks/ship-motion
+            benchmarks/submission-output
+            benchmarks/maze-exits
       - name: Rejoin the flight clocks and verify the two practice installations
         run: |
           study=benchmarks/decision-timing/notebook-cpu
@@ -33,6 +35,13 @@ jobs:
           diff -u "$study/report-replay.json" "$RUNNER_TEMP/flight-report.json"
           "$py" "$study/verify_report.py" --installed > "$RUNNER_TEMP/installed-report.json"
           diff -u "$study/reporter/verified.json" "$RUNNER_TEMP/installed-report.json"
+      - name: Recheck a callback error that the organizer accepted as a skip
+        run: |
+          study=benchmarks/submission-output/public-roster
+          py="$RUNNER_TEMP/practice-timing/bin/python"
+          "$py" -m unittest discover -s "$study" -p 'test_*.py'
+          "$py" "$study/callback_check.py" > "$RUNNER_TEMP/two-maze-replies.json"
+          diff -u "$study/callback/verified.json" "$RUNNER_TEMP/two-maze-replies.json"
   falling-blocks:
     runs-on: ubuntu-latest
     steps:
