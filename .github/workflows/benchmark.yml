@@ -262,14 +262,14 @@ jobs:
           "$RUNNER_TEMP/ship-motion/bin/python" "$study/day.py" april > "$RUNNER_TEMP/flower-april-score.json"
           diff -u "$study/april-score.json" "$RUNNER_TEMP/flower-april-score.json"
           cmp "$study/april-mac-replay.json" "$study/april-linux-replay.json"
+          cmp "$study/normal-mac.json" "$study/normal-linux.json"
       - name: Price the actual battery detours with an independent grid search
         run: |
           study=benchmarks/maze-battery-distance
-          "$RUNNER_TEMP/ship-motion/bin/python" "$study/routes.py" > "$RUNNER_TEMP/maze-battery-distance.json"
-          diff -u "$study/routes.json" "$RUNNER_TEMP/maze-battery-distance.json"
+          "$RUNNER_TEMP/ship-motion/bin/python" "$study/routes.py" > "$RUNNER_TEMP/battery-detour-routes.json"
+          diff -u "$study/routes.json" "$RUNNER_TEMP/battery-detour-routes.json"
           cmp "$study/routes-mac.json" "$study/routes-linux.json"
           cmp "$study/prefix-mac.json" "$study/prefix-linux.json"
-          cmp "$study/normal-mac.json" "$study/normal-linux.json"
   replay:
     runs-on: ubuntu-latest
     steps:
