@@ -1,5 +1,9 @@
 # Progress log
 
+## Three moves to a battery the player used to miss
+
+The selected maze player arrived with two charge. The battery was three moves away. On the same July retry the trial arrived with four, reached the battery, and made it to floor 13. That attempt scored 182 instead of 81. The ten-minute peak stayed at 3,577. Both runs delivered all 2,999 decisions. [See the three original game pictures](benchmarks/maze-next-refill/july-refill.png) · [Check the two retries](benchmarks/maze-next-refill/july-live.json)
+
 ## The same movement test in a second Magadeath arena
 
 I asked SDCP to shift the crate 24 pixels. It reached 22, read 20 and pressed the key again. It finished at 38. Reading the outside edge directly caught a second problem. The crate could still move after key release. [Watch the latest run](benchmarks/barnyard-navigation/edge-stops/replay.gif) · [See the earlier successful return](benchmarks/barnyard-navigation/stop-on-a-mark/replay.gif) · [Check the six trials](benchmarks/barnyard-navigation/edge-stops)

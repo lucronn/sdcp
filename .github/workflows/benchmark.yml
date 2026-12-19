@@ -330,6 +330,18 @@ jobs:
           study=benchmarks/maze-flower-rescue
           "$RUNNER_TEMP/ship-motion/bin/python" "$study/check.py" > "$RUNNER_TEMP/floor-49-gambles.json"
           diff -u "$study/results.json" "$RUNNER_TEMP/floor-49-gambles.json"
+      - name: Follow the two July retries to the battery and check four-game delivery
+        run: |
+          study=benchmarks/maze-next-refill
+          py="$RUNNER_TEMP/ship-motion/bin/python"
+          "$py" "$study/live.py" "$study/july" candidate > "$RUNNER_TEMP/july-refill-live.json"
+          diff -u "$study/july-live.json" "$RUNNER_TEMP/july-refill-live.json"
+          "$py" "$study/live.py" benchmarks/maze-flower-response/july-control selected > "$RUNNER_TEMP/july-refill-selected.json"
+          diff -u "$study/july-selected.json" "$RUNNER_TEMP/july-refill-selected.json"
+          "$py" "$study/circuit.py" "$study/linux-circuit" > "$RUNNER_TEMP/july-refill-linux-circuit.json"
+          diff -u "$study/linux-circuit.json" "$RUNNER_TEMP/july-refill-linux-circuit.json"
+          "$py" "$study/circuit.py" "$study/linux-control" selected > "$RUNNER_TEMP/july-selected-linux-circuit.json"
+          diff -u "$study/linux-control.json" "$RUNNER_TEMP/july-selected-linux-circuit.json"
   replay:
     runs-on: ubuntu-latest
     steps:
