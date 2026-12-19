@@ -4,11 +4,11 @@
 
 I gave the same board to three versions of the contest player. The previous player ate nothing. The first trail controller pressed an arrow 281 times and also ate nothing. Once SDCP measured the delay between pressing a key and seeing the turn, it collected **22 pieces of food with 33 presses**. It collected 17 on the tall board and 20 on a fresh seed. [Watch all three for a minute](benchmarks/growing-trail/replay.mp4) · [See the pickups in the original pictures](benchmarks/growing-trail/timed-games.json)
 
+I made this the default contest notebook on Mac and Linux after all four public practice outcomes held or improved. Both active copies then earned a point in a fresh six-second maze. [Verify the selections and both games](benchmarks/growing-trail/selection.json)
+
 ## A one-pixel return in Brimstone Courtyard
 
-I tried SDCP in a fresh Magadeath arena. It lost the first landmark, then tracked a crate on the next step. The edge moved 16 pixels. SDCP pressed the opposite key 80 milliseconds after seeing the change and settled one pixel from its starting view. The independent spectator matched all five positions. The round ended with zero points and zero kills. [Watch the 30-second replay](benchmarks/barnyard-navigation/brimstone-courtyard/replay.mp4) · [See the original game pictures](benchmarks/barnyard-navigation/brimstone-courtyard/)
-
-I made this the default contest notebook on Mac and Linux after all four public practice outcomes held or improved. Both active copies then earned a point in a fresh six-second maze. [Verify the selections and both games](benchmarks/growing-trail/selection.json)
+I tried SDCP in a fresh Magadeath arena. It lost the first landmark, then tracked a crate on the next step. The edge moved 16 pixels. SDCP pressed the opposite key 80 milliseconds after seeing the change and settled one pixel from its starting view. The independent spectator matched all five positions. The round ended with zero points and zero kills. [Watch the 30-second replay](benchmarks/barnyard-navigation/brimstone-courtyard/replay.mp4) · [Final scoreboard](benchmarks/barnyard-navigation/brimstone-courtyard/score.jpg) · [See the original game pictures](benchmarks/barnyard-navigation/brimstone-courtyard/)
 
 ## One square late in Snake
 
