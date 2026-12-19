@@ -1,36 +1,20 @@
 """Count emergency turns while replaying every actual trial decision and its input receipt."""
 
 from collections import Counter
-from hashlib import sha256
 import json
 from pathlib import Path
 import sys
 from unittest.mock import patch
 
-from audit import HERE, contents
+from audit import HERE
+from archived_trail_player import archived_player
 
 
 def replay(runtime, kit, source):
     ids = json.loads((HERE / "identity.json").read_bytes())
-    for module, field in (("growing_trail.py", "module"), ("agent.py", "agent")):
-        assert sha256((runtime / module).read_bytes()).hexdigest() == ids[field]
-    sys.path[:0] = [str(runtime), str(kit)]
-    from agent import Agent
-    import growing_trail
-    from gga.protocol import Observation, tools
-
-    files = contents(source)
-    served = json.loads(files["served.json"])
-    assert (
-        served["notebook"] == ids["candidate"]
-        and served["growing_trail"] == ids["module"]
+    player, growing_trail, catalog, observations, served = archived_player(
+        runtime, kit, source, ids
     )
-    records = json.loads(files["pictures.json"])
-    replies = list(map(json.loads, files["turns.jsonl"].splitlines()))
-    duration = json.loads(files["practice.json"])["game_s"]
-    info = records[0]["info"]
-    catalog = tools(info["width"], info["height"])
-    player = Agent()
     original = growing_trail.escape_turn
     calls = Counter()
     changed = []
@@ -48,7 +32,7 @@ def replay(runtime, kit, source):
                 dict(
                     frame=obs.frame,
                     key=trail.keys[direction],
-                    picture=packet["image"],
+                    picture=row["image_sha256"],
                     head=trail.head,
                     from_cell=start,
                     blocked=blocked,
@@ -59,26 +43,18 @@ def replay(runtime, kit, source):
         return direction
 
     with patch.object(growing_trail, "escape_turn", observe_escape):
-        for packet, row in zip(records, replies, strict=True):
-            frames = [(t, files["pictures/" + k + ".jpg"]) for t, k in packet["recent"]]
-            obs = Observation(
-                image=frames[-1][1],
-                elapsed_s=packet["seconds"],
-                frame=packet["frame"],
-                info=dict(info, remaining_s=round(duration - packet["seconds"], 5)),
-                frames=frames,
-                held=packet["held"],
-                last_action=row["previous"],
-            )
+        count = 0
+        for obs, row in observations:
             reply = player.step(obs, catalog)
             assert (reply.tool, reply.params) == (row["tool"], row["params"]), obs.frame
+            count += 1
             if changed and changed[-1]["frame"] == obs.frame:
                 assert reply.tool == "press_key" and reply.params == {
                     "key": changed[-1]["key"]
                 }
     return dict(
         notebook=served["notebook"],
-        identical_decisions=len(replies),
+        identical_decisions=count,
         fallback_checks=calls["checked"],
         emergency_presses=len(changed),
         turns=changed,

@@ -32,22 +32,20 @@ def lengths(path, viewport):
     return times, visible
 
 
-def plot(roles):
-    protocol = json.loads((HERE / "protocol.json").read_bytes())
+def plot_recordings(settings, archives, labels, destination):
     figure, axes = plt.subplots(
         2, 1, figsize=(11.2, 6.8), sharex=True, constrained_layout=True
     )
     figure.suptitle(
         "How long the snake stayed alive", fontsize=20, x=0.06, ha="left", weight="bold"
     )
-    labels = {"control": "Installed at start", "trial": "Trial player"}
     for ax, (layout, caption) in zip(
         axes, (("wide", "Wide board"), ("fresh", "Fresh seed")), strict=True
     ):
-        for role, color in zip(roles, ("#525c69", "#00807c"), strict=False):
+        for role, color in zip(labels, ("#525c69", "#00807c"), strict=False):
             t, n = lengths(
-                HERE / f"{role}-{layout}.tar.xz",
-                protocol["settings"][layout]["viewport"],
+                archives[role][layout],
+                settings[layout]["viewport"],
             )
             ax.plot(t, n, color=color, linewidth=1.9, label=labels[role])
         ax.set_title(caption, loc="left", fontsize=13)
@@ -59,7 +57,19 @@ def plot(roles):
     axes[0].legend(frameon=False, loc="upper left")
     axes[-1].set_xlabel("Game time (minutes)")
     axes[-1].set_xticks(range(11))
-    figure.savefig(HERE / "length.png", dpi=130)
+    figure.savefig(destination, dpi=130)
+    plt.close(figure)
+
+
+def plot(roles):
+    settings = json.loads((HERE / "protocol.json").read_bytes())["settings"]
+    names = {"control": "Installed at start", "trial": "Trial player"}
+    archives = {
+        role: {k: HERE / f"{role}-{k}.tar.xz" for k in settings} for role in roles
+    }
+    plot_recordings(
+        settings, archives, {r: names[r] for r in roles}, HERE / "length.png"
+    )
 
 
 if __name__ == "__main__":

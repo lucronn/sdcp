@@ -1,5 +1,6 @@
 """Replay the first different move on the wide board and the four minutes that followed it."""
 
+import argparse
 from bisect import bisect_right
 import json
 from pathlib import Path
@@ -11,12 +12,7 @@ sys.path.insert(0, str(HERE.parent / "long-games"))
 from replay import encode, panel
 
 
-def render():
-    results = json.loads((HERE / "games.json").read_bytes())["wide"]
-    change = json.loads((HERE / "changes.json").read_bytes())["wide"]
-    cue = change["first_move_difference"]
-    assert change["same_picture_for_first_change"]
-    panels = [panel(role, results, HERE) for role in ("control", "trial")]
+def painter(panels):
     labels = ("Takes the food route", "Checks the space first")
     font = ImageFont.load_default(size=18)
     title = ImageFont.load_default(size=22)
@@ -48,6 +44,16 @@ def render():
                 pen.text((x, 160), "No delivered picture", font=font, fill="white")
         return frame
 
+    return picture
+
+
+def render():
+    results = json.loads((HERE / "games.json").read_bytes())["wide"]
+    change = json.loads((HERE / "changes.json").read_bytes())["wide"]
+    cue = change["first_move_difference"]
+    assert change["same_picture_for_first_change"]
+    panels = [panel(role, results, HERE) for role in ("control", "trial")]
+    picture = painter(panels)
     end = min(max(t) for t, _, _ in panels)
     encode(
         HERE / "first-choice.mp4",
@@ -65,5 +71,40 @@ def render():
     )
 
 
+def render_long():
+    from trajectory import plot_recordings
+
+    settings = json.loads((HERE / "protocol.json").read_bytes())["settings"]
+    previous = HERE.parent / "long-games"
+    old = json.loads((previous / "paired.json").read_bytes())["wide"]["trial"]
+    new = json.loads((HERE / "ten-minutes.json").read_bytes())["pairs"]["wide"]["trial"]
+    results = {"control": old, "trial": new}
+    archives = {
+        "control": {k: previous / f"trial-{k}.tar.xz" for k in settings},
+        "trial": {k: HERE / f"ten-{k}.tar.xz" for k in settings},
+    }
+    panels = [panel(role, results, archive=archives[role]["wide"]) for role in results]
+    picture = painter(panels)
+    end = min(max(t) for t, _, _ in panels)
+    encode(
+        HERE / "ten-minutes.mp4",
+        (
+            picture(t, "Ten minutes on the wide board  /  10x speed")
+            for t in range(1, end + 1, 10)
+        ),
+    )
+    plot_recordings(
+        settings,
+        archives,
+        {"control": "Previous player", "trial": "Checks the space first"},
+        HERE / "ten-minute-length.png",
+    )
+
+
 if __name__ == "__main__":
-    render()
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--ten-minutes", action="store_true")
+    if p.parse_args().ten_minutes:
+        render_long()
+    else:
+        render()

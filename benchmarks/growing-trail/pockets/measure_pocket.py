@@ -39,8 +39,9 @@ def measure():
     return out
 
 
-def screen():
-    games = json.loads((HERE / "games.json").read_bytes())
+def screen(games=None):
+    if games is None:
+        games = json.loads((HERE / "games.json").read_bytes())
     registered = json.loads((HERE / "protocol.json").read_bytes())["criteria"]
     better = False
     conditions = {}

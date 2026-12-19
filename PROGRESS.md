@@ -1,5 +1,9 @@
 # Progress log
 
+## Ten minutes with room to turn
+
+I tried counting empty squares before steering toward food. Across two ten-minute games the snake restarted three times instead of seven and grew to 86 and 96 squares. On the second board it needed 171 pickups to keep the change. It ate 167. The previous notebook stays in service. [Watch the wide board](benchmarks/growing-trail/pockets/ten-minutes.mp4) · [Compare both games](benchmarks/growing-trail/pockets/)
+
 ## Four minutes without losing the snake
 
 The snake was 44 squares long. Its lunch was down a passage with 18 open squares. The previous player ate and promptly died. The new one took the opening with 562 squares. It finished both four-minute games without restarting, reaching lengths of 80 and 85. It collected six and four fewer food items. [Watch the two choices](benchmarks/growing-trail/pockets/first-choice.mp4) · [Inspect the board and all four outcomes](benchmarks/growing-trail/pockets/)

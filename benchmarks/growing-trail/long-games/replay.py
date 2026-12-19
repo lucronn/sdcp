@@ -10,8 +10,10 @@ from PIL import Image, ImageDraw, ImageFont
 from audit import HERE, board, contents
 
 
-def panel(role, results, directory=HERE):
-    files = contents(directory / f"{role}-wide.tar.xz")
+def panel(role, results, directory=HERE, *, archive=None):
+    files = contents(
+        archive if archive is not None else directory / f"{role}-wide.tar.xz"
+    )
     ticks = {
         round(t * 20): key
         for p in json.loads(files["pictures.json"])
