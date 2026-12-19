@@ -14,7 +14,7 @@ Loading the picture reader before the race cut the Linux player's first move fro
 
 One left step moved a crate feature 34 pixels. SDCP read the game after each of two right corrections and settled one pixel from its starting point in 4.86 seconds. All six positions also appeared in the independent viewer. It then made a sideways jump. [Watch the 18-second round](benchmarks/barnyard-navigation/fresh-arena-return/replay.mp4) · [Check the movement](benchmarks/barnyard-navigation/fresh-arena-return/)
 
-In a different arena the player stepped right first. One correction recovered the starting view to within one pixel in 3.60 seconds. It then walked forward and the striped barrier grew from 209 to 216 pixels wide in both recordings. [Watch the 30-second round](benchmarks/barnyard-navigation/fresh-arena-return/right-and-forward/replay.mp4) · [Check the two camera views](benchmarks/barnyard-navigation/fresh-arena-return/right-and-forward/)
+In a different arena the player stepped right first. It pressed left 105 milliseconds after seeing the shift. That one correction recovered the starting view to within one pixel in 3.60 seconds. It then walked forward and the striped barrier grew from 209 to 216 pixels wide in both recordings. [Watch the 30-second round](benchmarks/barnyard-navigation/fresh-arena-return/right-and-forward/replay.mp4) · [Check the two camera views](benchmarks/barnyard-navigation/fresh-arena-return/right-and-forward/)
 
 ## A new board in 36 moves
 

@@ -82,6 +82,24 @@ def check():
         )
         moving = measured.pop("separate_patches_moving_with_step")
         measured["independent_patches_tracked"] = len(moving)
+        timings = []
+        for prev, row in zip(step["rows"], step["rows"][1:]):
+            if "key" in row:
+                timings.append(
+                    {
+                        "key": row["key"],
+                        "picture_to_key_down_ms": round(
+                            (row["input_start_ns"] - prev["observed_ns"]) / 1e6, 1
+                        ),
+                        "key_down_to_release_ms": round(
+                            (row["input_end_ns"] - row["input_start_ns"]) / 1e6, 1
+                        ),
+                        "release_to_next_picture_ms": round(
+                            (row["observed_ns"] - row["input_end_ns"]) / 1e6, 1
+                        ),
+                    }
+                )
+        measured["timing"] = timings
 
         walk = checked_move("approach", {"type": "key", "code": "KeyW"})
         settled = json.loads((HERE / "settled.json").read_bytes())
