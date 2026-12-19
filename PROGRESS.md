@@ -1,5 +1,9 @@
 # Progress log
 
+## First game with falling blocks
+
+I gave the installed notebook a falling-block game it had never played. It placed 11 pieces in three minutes and cleared zero rows. Its final pile covered 32 empty squares. It answered every one of the 899 turns. [See the first piece, sixth placement and final board](benchmarks/falling-blocks/first-game.png) · [Remeasure the game](benchmarks/falling-blocks/)
+
 ## Rehearsing the current Kaggle entry
 
 I ran all 13 cells of the selected notebook with internet access disabled. Both Kaggle input layouts produced the required save file. In a separate run the stock public gateway accepted 147 replies in a 30-second race, with zero refusals, drops or action errors. The public game supplied no score reading. [Check the notebook, both saves and the race](benchmarks/submission-output/current-trail/)

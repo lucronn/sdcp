@@ -405,6 +405,12 @@ jobs:
           done
           "$py" "$study/../long-games/check_selection.py" --pockets > "$RUNNER_TEMP/pocket-selection.json"
           diff -u "$study/selection.json" "$RUNNER_TEMP/pocket-selection.json"
+      - name: Count the first falling-block placements from the public pictures
+        run: |
+          study=benchmarks/falling-blocks
+          py="$RUNNER_TEMP/ship-motion/bin/python"
+          "$py" "$study/measure.py" > "$RUNNER_TEMP/falling-blocks.json"
+          diff -u "$study/outcome.json" "$RUNNER_TEMP/falling-blocks.json"
       - name: Replay first-click diagrams, both interrupted games and the organizer circuits
         run: |
           study=benchmarks/pictured-toggle-puzzle/tile-diagrams

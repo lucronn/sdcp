@@ -139,7 +139,17 @@ def game(path, protocol, role, layout, identity):
 
 
 def measure_run(
-    files, identity, field, size, day, seconds, description, controls, arrows_only
+    files,
+    identity,
+    field,
+    size,
+    day,
+    seconds,
+    description,
+    controls,
+    arrows_only,
+    *,
+    picture_counter=count,
 ):
     def read(name):
         return json.loads(files[name])
@@ -212,7 +222,9 @@ def measure_run(
             "p95": times[(95 * len(times) + 99) // 100 - 1],
         },
         replaced=cadence["replaced"],
-        **count(timeline, lambda key: files["pictures/" + key + ".jpg"], size),
+        **picture_counter(
+            timeline, lambda key: files["pictures/" + key + ".jpg"], size
+        ),
     )
 
 
