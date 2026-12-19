@@ -4,6 +4,10 @@
 
 SDCP stepped left until a ladder rail moved ten pixels. It took two right steps, measuring after each one, and returned both rails to exactly their starting pixels in 7.62 seconds. In the same round a jump moved the near wall twice as far as the back wall. [Watch the round](benchmarks/barnyard-navigation/ladder-return/replay.mp4) · [Check the original game pictures](benchmarks/barnyard-navigation/ladder-return)
 
+## Two equally likely flower approaches with different exits
+
+The next July trial keeps the first 1,845 recorded moves, then takes right. On that picture, down and right have the same modeled chance of catching the flower. Each can catch it on the same next square. One side can walk out with seven charge after the pickup and the other with five. [Inspect the two walks](benchmarks/maze-intercept-exit/opportunity.json) · [Follow the fresh game](https://github.com/lucronn/sdcp/issues/36#issuecomment-7861916856)
+
 ## A different July move reaches the same score
 
 After 1,833 identical pictures and decisions the trial went right where the parent went down. Six moves later both were back on the same square. Both caught the same flower, carried five charge to the next floor and reached the identical 4,056-point picture at 388.4 game seconds. The trial missed one later turn. [See the two played routes](benchmarks/maze-flower-approach/played-routes.png) · [Check the complete Mac run and the capped Linux attempt](benchmarks/maze-flower-approach#what-happened-when-the-trial-played)

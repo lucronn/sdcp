@@ -1,0 +1,67 @@
+--- a/agent.py
++++ b/agent.py
+@@ -1454,7 +1454,40 @@
+     return walks, success_after
+ 
+ 
+-def rescue_flower(cells, player, stairs, charge, headings, *, minimum_chance=0.):
++def tied_intercept_exit(cells, player, stairs, charge, flower, walks, success_after, chance, first):
++    """Among equally likely immediate catches, keep the stronger exit if the pickup happens."""
++    neighbors = dungeon_passages(tuple(cell == '#' for cell in cells))
++    if any(cells[cell] in ('b', 'f', '>') for cell, _ in neighbors[player]):
++        return first
++    origin = next((cell for cell, key in walks if key == first), player)
++    if cells[origin] != '.':
++        return first
++    drift = {cell for cell, _ in neighbors[flower] if cell != stairs}
++
++    def catch_cells(position):
++        return drift.intersection(cell for cell, _ in neighbors[position] if cell != stairs)
++
++    targets = catch_cells(origin)
++    if not targets:
++        return first
++    alternatives = [cell_key for cell_key in walks if cell_key[0] != origin and cells[cell_key[0]] == '.'
++                    and success_after(cell_key[0], flower, charge) == chance and catch_cells(cell_key[0]) == targets]
++    if not alternatives:
++        return first
++    walls = tuple(cell == '#' for cell in cells)
++    batteries = tuple(i for i, cell in enumerate(cells) if cell == 'b')
++    # The approach consumes one charge. A successful adjacent catch adds ten.
++    after_pickup = charge - 1 + 10
++    best, _, _ = dungeon_charge_plan(walls, batteries, origin, stairs, after_pickup)
++    for destination, key in alternatives:
++        reserve, _, _ = dungeon_charge_plan(walls, batteries, destination, stairs, after_pickup)
++        if reserve > max(0, best):
++            best, first = reserve, key
++    return first
++
++
++
++def rescue_flower(cells, player, stairs, charge, headings, *, minimum_chance=0., price_after_pickup=False):
+     """Choose a move that can intercept a visible flower within the remaining charge."""
+     ground = list(cells)
+     ground[stairs] = '#'
+@@ -1479,7 +1512,12 @@
+         chance = max(success_after(destination, flower, horizon) for flower in local)
+         if chance > best_value or (chance == best_value and key == fallback):
+             best_value, best_move = chance, key
+-    return best_move if best_value >= minimum_chance else None
++    if best_value < minimum_chance:
++        return None
++    if price_after_pickup and 2 <= charge <= 3 and len(local) == 1 and best_value > 0:
++        return tied_intercept_exit(cells, player, stairs, charge, local[0], walks[player],
++                                   success_after, best_value, best_move)
++    return best_move
+ 
+ 
+ 
+@@ -2381,7 +2419,7 @@
+                     # Spend a turn on a flower only when its short intercept has enough support.
+                     minimum = 0. if remaining <= 0 else 0.55
+                     rescue = rescue_flower(cells, player, stairs, charge, self.chase.heading,
+-                                           minimum_chance=minimum)
++                                           minimum_chance=minimum, price_after_pickup=remaining <= 0)
+                     if rescue is not None:
+                         key = viable_rescue_step(cells, walls, batteries, player, stairs, charge,
+                                                  remaining, first, rescue)
