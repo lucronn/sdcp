@@ -292,11 +292,15 @@ jobs:
           diff -u "$study/results.json" "$RUNNER_TEMP/contest-image-start.json"
           "$py" "$study/verify_support.py" > "$RUNNER_TEMP/contest-image-support.json"
           diff -u "$study/support.json" "$RUNNER_TEMP/contest-image-support.json"
-      - name: Reconcile the new April flower move and all 2,999 returned controls
+      - name: Reconcile the April flower, the July junction and all 5,998 returned controls
         run: |
           study=benchmarks/maze-flower-on-battery-route
           "$RUNNER_TEMP/ship-motion/bin/python" "$study/check.py" 2026-04-24 > "$RUNNER_TEMP/april-flower-route.json"
           diff -u "$study/april.json" "$RUNNER_TEMP/april-flower-route.json"
+          "$RUNNER_TEMP/ship-motion/bin/python" "$study/check.py" 2026-07-23 > "$RUNNER_TEMP/july-flower-route.json"
+          diff -u "$study/july.json" "$RUNNER_TEMP/july-flower-route.json"
+          "$RUNNER_TEMP/ship-motion/bin/python" "$study/inspect_fork.py" > "$RUNNER_TEMP/flower-junctions.json"
+          diff -u "$study/forks.json" "$RUNNER_TEMP/flower-junctions.json"
       - name: Check the two ten-minute maze games and the witnessed charge forecasts
         run: |
           study=benchmarks/maze-charge-shortage

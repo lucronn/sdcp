@@ -21,7 +21,7 @@ def digest(data):
     return sha256(data).hexdigest()
 
 
-def read_game(folder, day, notebook, agent, *, wall_capped=False):
+def read_game(folder, day, notebook, agent):
     g = json.loads(gzip.decompress((folder / "run.json.gz").read_bytes()))
     facts, turns = g["practice"], g["turns"]
     [official] = g["official"]
@@ -30,39 +30,31 @@ def read_game(folder, day, notebook, agent, *, wall_capped=False):
         notebook,
         agent,
     )
-    duration = official["elapsed_s"] if wall_capped else 600
-    if wall_capped:
-        assert 0 < duration < 600 and facts["wall_capped_s"] == official["wall_capped_s"] == duration
     assert (facts["game"], facts["practice_date"], facts["game_s"]) == (
         "blarglike",
         day,
-        duration,
+        600,
     )
     assert (
         official["game_id"],
         official["status"],
         official["elapsed_s"],
         official["seed"],
-    ) == ("blarglike", "ok", duration, facts["seed"])
+    ) == ("blarglike", "ok", 600, facts["seed"])
     assert official["score"] == facts["raw_score"]
     assert pl.read_parquet(folder / "submission.parquet").to_dicts() == [
         facts["gateway_row"]
     ]
     assert facts["gateway_row"]["game_id"] == facts["game"]
-    assert len(turns) == facts["steps"] == official["steps"]
-    replies = official["cadence_stats"]["replies"]
-    if wall_capped:
-        # The organizer can stop with the last issued move still awaiting an acknowledgement.
-        assert len(turns) - replies in (0, 1)
-    else:
-        assert replies == len(turns)
+    assert (
+        len(turns)
+        == facts["steps"]
+        == official["steps"]
+        == official["cadence_stats"]["replies"]
+    )
     frames = [r["frame"] for r in turns]
     assert frames == sorted(set(frames))
-    if wall_capped:
-        assert 4 <= frames[0] <= frames[-1] <= round(duration * 20) + 1
-        grid = set(range(frames[0], frames[-1] + 1, 4))
-    else:
-        grid = set(range(4, 12000, 4))
+    grid = set(range(4, 12000, 4))
     missing = grid.difference(frames)
     assert not set(frames).difference(grid)
     assert facts["decision_grid"]["unobserved_points"] == len(missing)

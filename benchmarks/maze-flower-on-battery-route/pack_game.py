@@ -45,6 +45,10 @@ def pack(raw, target):
                 (staged / "pictures" / (digest + ".jpg")).write_bytes(photo)
             (staged / "opening.json").write_text(json.dumps(opening, indent=2) + "\n")
             (staged / "job.json").write_bytes(job_file.read_bytes())
+            peak_photo = (raw / "best.jpg").read_bytes()
+            peak_hash = sha256(peak_photo).hexdigest()
+            (staged / "pictures" / (peak_hash + ".jpg")).write_bytes(peak_photo)
+            (staged / "best.json").write_bytes((raw / "best.json").read_bytes())
         for name in ("practice.json", "gga_run_details.json"):
             (staged / (name + ".gz")).write_bytes(
                 gzip.compress((raw / name).read_bytes(), mtime=0)

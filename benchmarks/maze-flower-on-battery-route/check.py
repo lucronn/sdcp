@@ -23,7 +23,7 @@ def read(path):
 
 def describe(game):
     summary, rows = game
-    best = max(summary["attempts"], key=lambda v: v["peak"])
+    best = summary.get("best") or max(summary["attempts"], key=lambda v: v["peak"])
     full = summary["wall_capped_s"] is None
     grid = week["GRID"] if full else range(min(rows), max(rows) + 1, 4)
     return dict(
@@ -31,7 +31,9 @@ def describe(game):
         floor=best["peak_floor"],
         food=best["peak_nutrients"],
         score_picture=best["peak_picture"],
-        attempts=[r["peak"] for r in summary["attempts"]],
+        attempts=[r["peak"] for r in summary["attempts"]]
+        if summary["attempts"] is not None
+        else None,
         game_seconds=summary["game_s"],
         full_ten_minutes=full,
         delivered=len(rows),
@@ -49,9 +51,12 @@ def load_game(folder, day, role, ids, packed):
     archive = read(folder / "run.json.gz")
     record = archive["practice"]
     cap = record["wall_capped_s"]
-    summary, ordered = read_game(
-        folder, day, ids[role], ids[role + "_agent"], wall_capped=cap is not None
-    )
+    reader = read_game
+    if cap is not None:
+        from partial import read_capped
+
+        reader = read_capped
+    summary, ordered = reader(folder, day, ids[role], ids[role + "_agent"])
     summary.update(
         game_s=record["game_s"],
         wall_capped_s=cap,
@@ -62,7 +67,7 @@ def load_game(folder, day, role, ids, packed):
         evidence = read(folder / "run.json.gz")
         raw = read(folder / "practice.json.gz")
         assert all(raw[k] == value for k, value in evidence["practice"].items())
-        assert raw["maze_attempts"] == evidence["attempts"]
+        assert raw.get("maze_attempts", []) == evidence["attempts"]
         assert raw["minutes"] == 10 and raw["wall_capped_s"] == cap
         assert raw["practice_request_builder"] == "reuse-tool-catalog"
         assert (
@@ -75,6 +80,7 @@ def load_game(folder, day, role, ids, packed):
             "end_ns"
         ]
         opening = read(folder / "opening.json")
+        summary["confirmed_walls"] = opening["walls"]
         assert day == opening["pictured_date"]
         assert (
             len(opening["frames"]) == 2
@@ -103,7 +109,10 @@ def load_game(folder, day, role, ids, packed):
 
 def comparison(reference, trial):
     assert reference[0]["seed"] == trial[0]["seed"]
-    assert reference[0]["opening_layout"] == trial[0]["opening_layout"]
+    if "confirmed_walls" in reference[0] and "confirmed_walls" in trial[0]:
+        assert reference[0]["confirmed_walls"] == trial[0]["confirmed_walls"]
+    else:
+        assert reference[0]["opening_layout"] == trial[0]["opening_layout"]
     report = compare(reference[1], trial[1])
     end = min(max(reference[1]), max(trial[1]))
     first = report["first_difference"]
@@ -180,7 +189,7 @@ def fresh(ids, folder):
     assert jobs[0]["end_ns"] <= jobs[1]["start_ns"]
     report = comparison(game["selected"], game["trial"])
     delta = report["trial_minus_reference"]
-    return dict(
+    result = dict(
         date=entry["date"],
         trial=describe(game["trial"]),
         versus_installed=report,
@@ -188,6 +197,31 @@ def fresh(ids, folder):
         and delta > 0
         and all(g[0]["clean"] for g in game.values()),
     )
+    rendering = {}
+    for role, (summary, rows) in game.items():
+        (official,) = read(folder / role / "gga_run_details.json.gz")[
+            "per_game_results"
+        ]
+        stats = official["render_stats"]
+        rendering[role] = {
+            k: stats[k] for k in ("game_s", "episode_wall_s", "wall_s", "speed")
+        }
+        assert rendering[role]["game_s"] == summary["game_s"]
+        if folder == HERE / "fresh":
+            sample = read(folder / (role + "-cpu.json"))
+            assert sample["notebook"] == summary["notebook"]
+            assert sample["first_frame"] in rows and sample["last_frame"] in rows
+            assert (
+                sample["first_frame"] <= sample["last_frame"]
+                and sample["interval_ns"] > 0
+            )
+            second = sample["interval_ns"] / 1e9
+            rendering[role]["sampled_cores"] = {
+                name: round(ticks / sample["clock_ticks_per_second"] / second, 2)
+                for name, ticks in sample["cpu_ticks"].items()
+            }
+    result["rendering"] = rendering
+    return result
 
 
 def check(only=None):

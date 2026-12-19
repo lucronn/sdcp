@@ -4,6 +4,8 @@
 
 The new player took a step that brought both a flower and a battery closer. Its charge went from 14 to 22 in 1.2 seconds. It finished the April 24 practice at 10,115 points, ahead of its parent's 7,008 and the installed player's 10,030. All 2,999 turns arrived. [See both routes on the same game picture](benchmarks/maze-flower-on-battery-route/) · [Original score display](benchmarks/maze-flower-on-battery-route/2026-04-24/pictures/bb1c5b2aec6a4f4a7e58391c4d40d0658346ac7f3002b8484b3f2632409b6288.jpg)
 
+On July 23 the same change preserved the 4,266-point run. All 2,999 game pictures and decisions matched its parent. [Both game junctions](benchmarks/maze-flower-on-battery-route/forks.json) · [July score and controls](benchmarks/maze-flower-on-battery-route/july.json)
+
 ## A faster first racing move
 
 Loading the picture reader before the race cut the Linux player's first move from 15.3 to 7.3 ms of CPU. The full reply went from 44.6 to 32.4 ms. Mac saved 18% of player CPU and 0.23 ms on the full reply. The new player matched the game outcomes on both hosts and received 596 of 596 turns on Mac and 593 on Linux. I kept the installed contestant. [All 16 starts and both four-game circuits](benchmarks/contest-image-start/) · [Paired timings](benchmarks/contest-image-start/first-move.png)
