@@ -1,5 +1,9 @@
 # Progress log
 
+## The July maze player reads the same game with less CPU
+
+Across a full 149-turn game, the 4,266-point player gave every original control and used 27% less navigator CPU on Mac and 37% less on Linux. The filter reused a resized region only when all its contributing pixels matched. Every normalized board matched a fresh resize of the original JPEG. [Seven paired runs on each host and the original pictures](benchmarks/maze-july-board-filter)
+
 ## What a faster flower decision buys in the July maze
 
 The player gave the same 149 controls on the original game pictures. Its 23 flower decisions used 14.5% less CPU on Mac and 1.8% less on Linux, below the 15% target on both. Running the whole navigator took 2.9% more CPU on Mac and 0.4% more on Linux. Reading the JPEGs and resizing the board took about 85% of the original navigator's CPU on both machines. [Paired timings and replay inputs](benchmarks/maze-last-flower-move)

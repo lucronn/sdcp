@@ -1,9 +1,9 @@
 """Apply the measured full-resolution filter to a frozen entrant and preserve every other cell."""
 
+import argparse
 import ast
 import json
 import subprocess
-import sys
 from hashlib import sha256
 from pathlib import Path
 
@@ -15,9 +15,9 @@ def digest(data):
     return sha256(data).hexdigest()
 
 
-def build(parent_path, original_patch, destination):
+def build(parent_path, original_patch, destination, parent_sha256=PARENT):
     parent = parent_path.read_bytes()
-    assert digest(parent) == PARENT
+    assert digest(parent) == parent_sha256
     payload = json.loads(parent)
     cells = {cell["id"]: cell for cell in payload["cells"]}
     assert len(cells) == len(payload["cells"])
@@ -64,7 +64,7 @@ def build(parent_path, original_patch, destination):
     ).splitlines(True)
     notebook = (json.dumps(payload, indent=1) + "\n").encode()
     identity = dict(
-        parent=PARENT,
+        parent=parent_sha256,
         candidate=digest(notebook),
         filter_patch=FILTER_PATCH,
         previous_sources={n: digest(v.encode()) for n, v in sources.items()},
@@ -84,4 +84,10 @@ def build(parent_path, original_patch, destination):
 
 
 if __name__ == "__main__":
-    build(*map(lambda s: Path(s).resolve(), sys.argv[1:]))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("parent", type=Path)
+    parser.add_argument("patch", type=Path)
+    parser.add_argument("destination", type=Path)
+    parser.add_argument("--parent-sha256", default=PARENT)
+    args = parser.parse_args()
+    build(args.parent.resolve(), args.patch.resolve(), args.destination.resolve(), args.parent_sha256)

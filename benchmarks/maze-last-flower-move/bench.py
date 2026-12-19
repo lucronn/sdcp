@@ -17,8 +17,8 @@ def digest(values):
     return sha256(json.dumps(values,sort_keys=True,separators=(",",":")).encode()).hexdigest()
 
 
-def run_one(role, mode, runtime, official, capture):
-    ids = json.loads((HERE/"identity.json").read_bytes())
+def run_one(role, mode, runtime, official, capture, identity_path=HERE/"identity.json"):
+    ids = json.loads(identity_path.read_bytes())
     assert sha256((runtime/"agent.py").read_bytes()).hexdigest() == ids[role+"_agent"]
     sys.path[:0] = [str(runtime),str(official)]
     import agent

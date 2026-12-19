@@ -427,6 +427,13 @@ jobs:
           done
           "$py" "$maze_move/circuit.py" linux parent "$maze_move/circuits/linux-parent.tar.gz" > "$RUNNER_TEMP/maze-last-flower-linux-parent.json"
           diff -u "$maze_move/circuits/linux-parent.json" "$RUNNER_TEMP/maze-last-flower-linux-parent.json"
+          july_filter=benchmarks/maze-july-board-filter
+          for host in mac linux; do
+            "$py" "$july_filter/check.py" "$host" > "$RUNNER_TEMP/july-filter-$host.json"
+            diff -u "$july_filter/$host-summary.json" "$RUNNER_TEMP/july-filter-$host.json"
+          done
+          curl --fail --location --silent --show-error --retry 3 https://github.com/lucronn/sdcp/releases/download/maze-last-flower-inputs/maze-last-flower-inputs.tar.xz -o "$RUNNER_TEMP/maze-last-flower-inputs.tar.xz"
+          "$py" "$july_filter/verify_pictures.py" "$RUNNER_TEMP/maze-last-flower-inputs.tar.xz"
           "$py" benchmarks/maze-startup-strip/live.py mac july > "$RUNNER_TEMP/maze-start-strip-july.json"
           diff -u benchmarks/maze-startup-strip/mac-july.json "$RUNNER_TEMP/maze-start-strip-july.json"
           "$py" benchmarks/maze-startup-strip/live.py mac september > "$RUNNER_TEMP/maze-start-strip-september.json"
