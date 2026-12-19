@@ -1,0 +1,122 @@
+--- a/practice_notebook.py
++++ b/practice_notebook.py
+@@ -77,7 +77,7 @@
+         yield extracted
+ 
+ 
+-def serve_notebook(notebook, *, profile=False, reply_clocks=False):
++def serve_notebook(notebook, *, profile=False, reply_clocks=False, mapped=False):
+     from IPython.core.interactiveshell import InteractiveShell
+     from kaggle_evaluation.core import relay
+     from kaggle_evaluation.gga import gga_inference_server
+@@ -114,7 +114,8 @@
+     if profile:
+         from practice_timing import new_clock, time_agent_calls
+         clock = new_clock() if reply_clocks else None
+-        timer = time_agent_calls(gga_inference_server, Path('agent-timings.jsonl'),
++        clock_path = Path('agent-timings.bin' if mapped else 'agent-timings.jsonl')
++        timer = time_agent_calls(gga_inference_server, clock_path, mapped=mapped,
+                                  session=clock['session'] if clock else None)
+     with timer:
+         for cell in cells:
+@@ -441,18 +442,28 @@
+     os.environ.update(GGA_ROOT=str(official), GGA_HEADLESS='1', GGA_GAMES='all' if args.games == 'all' else ','.join(games), GGA_MINUTES=str(args.minutes))
+     os.environ.pop('KAGGLE_IS_COMPETITION_RERUN', None)
+     env = dict(os.environ, KAGGLE_IS_COMPETITION_RERUN='1', PYTHONPATH=str(official), PYTHONUNBUFFERED='1')
+-    profile = getattr(args, 'profile_decisions', False)
+-    command = [sys.executable, str(Path(__file__).resolve()), '--serve-reply-clocks' if profile else '--serve', str(notebook)]
++    mapped = getattr(args, 'profile_decisions_mapped', False)
++    profile = getattr(args, 'profile_decisions', False) or mapped
++    serve_mode = '--serve-reply-clocks' if profile else '--serve'
++    if mapped:
++        serve_mode = '--serve-mapped-reply-clocks'
++    command = [sys.executable, str(Path(__file__).resolve()), serve_mode, str(notebook)]
+     with (server_dir / 'server.log').open('w') as log:
+         proc = subprocess.Popen(command, cwd=server_dir, env=env, stdout=log, stderr=subprocess.STDOUT)
+         try:
+             port, notebook_hash = wait_for_server(proc, server_dir)
+-            timing_log = (server_dir/'agent-timings.jsonl').open(encoding='utf-8') if profile else nullcontext()
++            timing_log = nullcontext()
++            client_options = {'reuse_tool_catalog': True} if getattr(args, 'reuse_tool_catalog', False) else {}
++            if profile:
++                from practice_timing import local_session
++                session = local_session(read_json(server_dir/'listening.json')['profile_clock'])
++                client_options['profile_session'] = session
++                if mapped:
++                    from practice_clock_file import mapped_events
++                    timing_log = mapped_events(server_dir, session)
++                else:
++                    timing_log = (server_dir/'agent-timings.jsonl').open(encoding='utf-8')
+             with timing_log as timings, practice_clock(day):
+-                client_options = {'reuse_tool_catalog': True} if getattr(args, 'reuse_tool_catalog', False) else {}
+-                if profile:
+-                    from practice_timing import local_session
+-                    client_options['profile_session'] = local_session(read_json(server_dir/'listening.json')['profile_clock'])
+                 observers = run_games(port, games, timings=timings, hash_frames=getattr(args, 'hash_frames', False),
+                                       cave_digs=getattr(args, 'cave_digs', False),
+                                       maze_motion=getattr(args, 'maze_motion', False), **client_options)
+@@ -737,9 +748,10 @@
+ 
+ 
+ if __name__ == '__main__':
+-    if len(sys.argv) == 3 and sys.argv[1] in ('--serve', '--serve-profiled', '--serve-reply-clocks'):
++    if len(sys.argv) == 3 and sys.argv[1] in ('--serve', '--serve-profiled', '--serve-reply-clocks', '--serve-mapped-reply-clocks'):
+         serve_notebook(Path(sys.argv[2]), profile=sys.argv[1] != '--serve',
+-                       reply_clocks=sys.argv[1] == '--serve-reply-clocks')
++                       reply_clocks=sys.argv[1] in ('--serve-reply-clocks', '--serve-mapped-reply-clocks'),
++                       mapped=sys.argv[1] == '--serve-mapped-reply-clocks')
+     else:
+         parser = argparse.ArgumentParser(description=__doc__)
+         parser.add_argument('notebook', type=Path)
+@@ -750,8 +762,11 @@
+         parser.add_argument('--minutes', type=float, default=10)
+         parser.add_argument('--practice-date', type=practice_day, metavar='YYYY-MM-DD',
+                             help='Local practice variation that starts the browser clock at midnight UTC on this day')
+-        parser.add_argument('--profile-decisions', action='store_true',
++        profiling = parser.add_mutually_exclusive_group()
++        profiling.add_argument('--profile-decisions', action='store_true',
+                             help='Measure request preparation, time to participant entry, the decision, and the return to the local gateway.')
++        profiling.add_argument('--profile-decisions-mapped', action='store_true',
++                               help='Record participant clocks in shared file pages and format their JSON after each episode.')
+         parser.add_argument('--reuse-tool-catalog', action='store_true',
+                             help='Reuse identical serialized tool descriptions in local practice.')
+         parser.add_argument('--hash-frames', action='store_true',
+--- a/practice_timing.py
++++ b/practice_timing.py
+@@ -27,9 +27,21 @@
+ 
+ 
+ @contextmanager
+-def time_agent_calls(server, path, *, session=None):
++def text_writer(path, session):
++    from practice_clock_file import timing_event
++    with path.open('x', encoding='utf-8', buffering=1) as events:
++        def record(frame, seconds, ok, started, ended, cpu_ns):
++            event = timing_event(frame, seconds, ok, started, ended, cpu_ns, session)
++            events.write(json.dumps(event) + '\n')
++        yield record
++
++
++@contextmanager
++def time_agent_calls(server, path, *, session=None, mapped=False):
++    from practice_clock_file import mapped_writer
+     load_agent = server._load_agent
+-    with path.open('x', encoding='utf-8', buffering=1) as events:
++    writer = mapped_writer if mapped else text_writer
++    with writer(path, session) as record:
+         def load_timed_agent(*args, **kwargs):
+             agent = load_agent(*args, **kwargs)
+ 
+@@ -45,11 +57,7 @@
+                 finally:
+                     cpu_ns = thread_time_ns() - cpu
+                     ended = perf_counter_ns()
+-                    event = dict(frame=frame, seconds=seconds, ok=ok,
+-                                 agent_wall_ns=ended-started, agent_thread_cpu_ns=cpu_ns)
+-                    if session is not None:
+-                        event['agent_clock'] = dict(session=session, start_ns=started, end_ns=ended)
+-                    events.write(json.dumps(event) + '\n')
++                    record(frame, seconds, ok, started, ended, cpu_ns)
+ 
+             return SimpleNamespace(step=step)
+ 
