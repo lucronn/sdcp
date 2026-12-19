@@ -1,5 +1,9 @@
 # Progress log
 
+## Turning the camera in a browser FPS
+
+I asked SDCP to turn until a brick wall moved 26 pixels left, then bring it back. It moved the wall **25 pixels** and returned to **the exact starting pixel** in 4.44 seconds. Its first attempt stopped when something bright crossed the wall. I changed the reader to wait for two clear views of the bricks before moving again. [Watch the turn](benchmarks/barnyard-navigation/camera-turn/turn.gif) · [Original game pictures and mouse movements](benchmarks/barnyard-navigation/camera-turn)
+
 ## Two missed catches in the maze
 
 On two visits, a flower moved into the empty square on the player’s left. SDCP tried stepping there on the next two visits. Both times the flower moved down and the player missed. I checked **181 actual pickups** across two earlier full games. Every one came from pressing toward a flower already beside the player. The trial scored 320 in April and 1,504 in September. I kept the selected notebook. [See the moves](benchmarks/maze-flower-arrivals/september-step.png) · [Scores, controls and replay correction](benchmarks/maze-flower-arrivals)
