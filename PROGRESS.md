@@ -8,6 +8,8 @@ I picked a brick pillar and asked SDCP to move its edge 16 pixels sideways, then
 
 The two players made the same first 1,767 decisions. At the floor-49 junction, the selected player went left for a flower and ran out seven moves later. The trial went down for a battery, caught the same flower and reached floor 52. The ten-minute peak rose from **3,577 to 4,056**, with all 2,999 decisions delivered in both runs. [Watch the two players](benchmarks/maze-flower-rescue/replay.gif) · [Check the original pictures and controls](benchmarks/maze-flower-rescue) · [Track qualification](https://github.com/lucronn/sdcp/issues/35)
 
+The Mac delivered every decision in the four-game check. The Linux VM delivered 594 of 596 using three renderer threads and 582 in the registered one-thread repeat. A seven-millisecond racing reply missed three turns and a 1.65-second Cavebots reply missed eight. [See both Linux runs and the Mac control](benchmarks/maze-flower-rescue#four-game-delivery)
+
 ## Three moves to a battery the player used to miss
 
 The selected maze player arrived with two charge. The battery was three moves away. On the same July retry the trial arrived with four, reached the battery, and made it to floor 13. That attempt scored 182 instead of 81. The ten-minute peak stayed at 3,577. Both runs delivered all 2,999 decisions. [See the three original game pictures](benchmarks/maze-next-refill/july-refill.png) · [Check the two retries](benchmarks/maze-next-refill/july-live.json)
