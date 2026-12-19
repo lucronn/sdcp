@@ -262,6 +262,8 @@ jobs:
           diff -u "$study/sideways-jump/ash-cathedral/results.json" "$RUNNER_TEMP/barnyard-ash-jump.json"
           "$RUNNER_TEMP/ship-motion/bin/python" "$study/two-way-return/verify.py" > "$RUNNER_TEMP/barnyard-two-way-return.json"
           diff -u "$study/two-way-return/results.json" "$RUNNER_TEMP/barnyard-two-way-return.json"
+          "$RUNNER_TEMP/ship-motion/bin/python" "$study/two-way-return/ember-bazaar/check.py" > "$RUNNER_TEMP/barnyard-ember.json"
+          diff -u "$study/two-way-return/ember-bazaar/results.json" "$RUNNER_TEMP/barnyard-ember.json"
           "$RUNNER_TEMP/ship-motion/bin/python" "$study/ladder-under-motion/verify.py" > "$RUNNER_TEMP/barnyard-moving-ladder.json"
           diff -u "$study/ladder-under-motion/results.json" "$RUNNER_TEMP/barnyard-moving-ladder.json"
           "$RUNNER_TEMP/ship-motion/bin/python" "$study/fresh-arena-return/check_round.py" > "$RUNNER_TEMP/barnyard-fresh-return.json"

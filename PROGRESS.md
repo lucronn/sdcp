@@ -1,5 +1,9 @@
 # Progress log
 
+## Two one-pixel returns in Ember Bazaar
+
+I tried SDCP in a fresh Magadeath arena. A left step shifted a landmark 21 pixels and a right step shifted it 12. SDCP watched the landmark to correct both moves. It landed within one pixel of the start each time, and the public spectator matched all eleven measurements. [Watch the 24-second replay](benchmarks/barnyard-navigation/two-way-return/ember-bazaar/replay.mp4) · [Remeasure the two returns](benchmarks/barnyard-navigation/two-way-return/ember-bazaar/)
+
 ## Reading the Cavebots counter in 0.4 seconds
 
 A building offer covered the stone counter. The old player waited 4.8 game seconds. Moving the pointer let the new player read **19 stone in 0.4 seconds**. In a full repeat it cleared all 70 obstructions and stayed in one battle for at least 9:59. The earlier smelter trial lost at 9:02. The installed player also survived 9:59 and still made more digs (38 to 32) and built more buildings (4 to 2), so I kept it. [See the three game pictures](benchmarks/cave-recipe/energy/uncover/recovery.png) · [Both Mac games and the VPS check](benchmarks/cave-recipe/energy/uncover/)
