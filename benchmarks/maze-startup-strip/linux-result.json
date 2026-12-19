@@ -1,0 +1,83 @@
+{
+  "host": "linux",
+  "pairs": 5,
+  "notebooks": {
+    "parent": "5b1da6dbd7cb1e37b49e683a80345ceb1c4f1f37cc500f7b56c6a420b57aa039",
+    "parent_agent": "c467086bdc7dabc7275951e262e605ab4fa5955120624b87ad06fb211ff8e698",
+    "candidate": "b99254bca7e418fb4681502e94a8a89c97f2551b00c9900d5b71663cf2e0ac4c",
+    "candidate_agent": "fa57cd0e8d0109fe72c50a918d6bb81313a3a5f1c3e5fc1e429033eac67fdffd",
+    "patch": "622a0290a9213350c383d4b8094674527103a6351e10eeabf76fee6864d79d60"
+  },
+  "results": {
+    "july": {
+      "first_arrow": 64,
+      "checked_turns": 24,
+      "distinct_pictures": 23,
+      "median_thread_cpu_ms": {
+        "frame_12": {
+          "parent": 22.79,
+          "candidate": 3.969,
+          "cpu_reduction_pct": 82.58
+        },
+        "through_first_arrow": {
+          "parent": 279.061,
+          "candidate": 163.225,
+          "cpu_reduction_pct": 41.51
+        },
+        "first_arrow": {
+          "parent": 18.141,
+          "candidate": 20.452,
+          "cpu_reduction_pct": -12.74
+        },
+        "through_eight_later": {
+          "parent": 364.725,
+          "candidate": 261.11,
+          "cpu_reduction_pct": 28.41
+        }
+      },
+      "met_replay_thresholds": false
+    },
+    "september": {
+      "first_arrow": 64,
+      "checked_turns": 24,
+      "distinct_pictures": 22,
+      "median_thread_cpu_ms": {
+        "frame_12": {
+          "parent": 16.74,
+          "candidate": 3.449,
+          "cpu_reduction_pct": 79.4
+        },
+        "through_first_arrow": {
+          "parent": 246.492,
+          "candidate": 131.339,
+          "cpu_reduction_pct": 46.72
+        },
+        "first_arrow": {
+          "parent": 18.913,
+          "candidate": 19.844,
+          "cpu_reduction_pct": -4.92
+        },
+        "through_eight_later": {
+          "parent": 327.264,
+          "candidate": 214.34,
+          "cpu_reduction_pct": 34.51
+        }
+      },
+      "met_replay_thresholds": true
+    },
+    "opening-check": {
+      "first_arrow": null,
+      "checked_turns": 3,
+      "distinct_pictures": 3,
+      "median_thread_cpu_ms": {
+        "frame_12": {
+          "parent": 17.433,
+          "candidate": 3.902,
+          "cpu_reduction_pct": 77.62
+        }
+      },
+      "met_replay_thresholds": true
+    }
+  },
+  "passed": false
+}

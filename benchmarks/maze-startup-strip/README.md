@@ -6,6 +6,10 @@ On the Mac, the selected player used **154 ms of CPU** to reach its first playab
 
 The previous Linux timing run lost frame 16 after a 153 ms decision on frame 12. The maze was still opening. Space had been acknowledged and the retry was two seconds away from the original keypress. During that interval, the trial reads only the top 40 rows with the existing JPEG decoder and HUD reader. If it finds no counters, it can return the ordinary skip. A valid HUD, a missing acknowledgement, an unsupported picture or a due retry calls the full reader. On both dates it handled the original retry on frame 44 and the original first arrow on frame 64. The older Linux player's 153 ms spike did not recur in these Mac replays. [Historical Linux clocks](../maze-flower-rescue/scheduler) · [Participant patch](startup.patch) · [Registered thresholds](https://github.com/lucronn/sdcp/issues/22#issuecomment-7861674860)
 
+## Five paired Linux replays
+
+On the VM the July opening took 279 ms of CPU through the first arrow in the selected notebook and 163 ms in the trial. September fell from 246 to 131 ms. The trial preserved every checked decision across all five pairs. The first July arrow itself took 20.45 ms compared with 18.14 ms, a 12.7% increase against the registered 10% limit. The notebook therefore missed its Linux replay qualification. [Inspect both dates](linux-result.json) · [Download the paired input and timing receipts](linux-pairs.json.gz)
+
 ## Ordinary Mac games
 
 In a fresh pair of 30-second July games, both players sent the first arrow at 3.2 game seconds and scored 20. The selected player used 131 ms of CPU through that arrow and the trial used 75 ms. Their first 31 game pictures and replies matched. The selected game missed frame 128. The trial received all 149 decisions. Both fresh openings matched all 24 pictures and controls used in the July replay. A separate long practice was active on this Mac during the pair. [July game receipts and both score pictures](mac-july.json)
