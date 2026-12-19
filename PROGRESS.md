@@ -8,11 +8,9 @@ Both fresh 5 × 5 puzzles finished in 36 clicks. On one board, which neighbors f
 
 The revised player finished the old 4 × 4 puzzle in 18 clicks and a fresh one in 17. Once it had tried a tile, it could predict the whole board before clicking it again. It got all 16 squares right on nine of nine predictions. Both 5 × 5 boards stopped it when the cursor covered seven pixels of a grid line. [See the predicted board beside the real one](benchmarks/pictured-toggle-puzzle/animated-flips/) · [Every result](benchmarks/pictured-toggle-puzzle/animated-flips/results.json)
 
-## A maze trial meets a fresh board
+## Six ten-minute maze games
 
-The selected player scored 10,030 on April 24. The July-tuned trial scored 7,008. Their first 2,435 pictures and moves matched. Then they faced the same corridor with 14 charge and went opposite ways. The selected player reached the next floor with 12 charge, the trial with two. Both received all 2,999 turns. [Original game pictures and the two routes](benchmarks/maze-week-later)
-
-On July 30 the two players matched on every picture and move for ten minutes. Both scored 528. On their first arrival at floor 22 they had eight charge and the nearest battery was 14 steps away. [The floor and its next eight moves](benchmarks/maze-week-later/#july-30)
+The July-tuned player lost one fresh board and tied twice. April ended 10,030 to 7,008 for the selected player. On July 30 both scored 528, and on September 23 both scored 525. On each tied board every one of the 2,999 pictures and moves matched. All six games received their full set of turns. I kept the selected player. [See all six score traces and the April turn where they parted](benchmarks/maze-week-later/)
 
 ## Learning a new puzzle from clicks
 

@@ -266,6 +266,10 @@ jobs:
           diff -u "$split/results.json" "$RUNNER_TEMP/split-games.json"
           "$py" "$split/check_spectator.py" "$split/repeat5" > "$RUNNER_TEMP/split-spectator.json"
           diff -u "$split/spectator-result.json" "$RUNNER_TEMP/split-spectator.json"
+          for board in fresh5fixed fresh5random; do
+            "$py" "$split/check_spectator.py" "$split/$board" --archive "$split/$board/spectator-ends.tar.xz" > "$RUNNER_TEMP/$board-viewer.json"
+            diff -u "$split/$board/viewer-result.json" "$RUNNER_TEMP/$board-viewer.json"
+          done
           "$py" "$toggle/check_practice.py" "$revised/linux-circuit" "$revised/identity.json" > "$RUNNER_TEMP/revised-linux-circuit.json"
           diff -u "$revised/linux-circuit/results.json" "$RUNNER_TEMP/revised-linux-circuit.json"
       - name: Check the two ten-minute maze games and the witnessed charge forecasts
@@ -278,6 +282,14 @@ jobs:
           diff -u "$study/flower-witnesses.json" "$RUNNER_TEMP/maze-next-flower.json"
           "$py" "$study/linux_source.py" > "$RUNNER_TEMP/maze-linux-flower.json"
           diff -u "$study/linux-source/results.json" "$RUNNER_TEMP/maze-linux-flower.json"
+      - name: Compare the six held-out maze practices
+        run: |
+          study=benchmarks/maze-week-later
+          py="$RUNNER_TEMP/ship-motion/bin/python"
+          "$py" "$study/check.py" > "$RUNNER_TEMP/maze-week.json"
+          diff -u "$study/results.json" "$RUNNER_TEMP/maze-week.json"
+          "$py" "$study/july_room.py" > "$RUNNER_TEMP/maze-july-room.json"
+          diff -u "$study/july-room.json" "$RUNNER_TEMP/maze-july-room.json"
       - name: Recheck the flower decisions against the original game pictures
         run: |
           study=benchmarks/maze-flower-arrivals

@@ -13,7 +13,7 @@ import tarfile
 from PIL import Image, ImageDraw, ImageFont
 
 
-def pack(source, viewport, output):
+def pack(source, viewport, output, endpoints=False):
     boxes = json.loads(viewport.read_bytes())
     board, status = boxes["board"], boxes["status"]
     x, y = min(board[0], status[0])-16, board[1]-14
@@ -22,6 +22,11 @@ def pack(source, viewport, output):
     rows = [json.loads(line) for line in (source / "frames.jsonl").read_bytes().splitlines()]
     assert len(rows) >= 2
     archive = {"crop": [x, y, right, bottom], "viewport": boxes, "frames": []}
+    if endpoints:
+        assert all(a["run_id"] == b["run_id"] and a["seq"] < b["seq"] and
+                   int(a["captured_ns"]) < int(b["captured_ns"]) for a, b in zip(rows, rows[1:]))
+        archive["recorded_frames"] = len(rows)
+        rows = [rows[0], rows[-1]]
     with TemporaryDirectory() as scratch:
         target = Path(scratch)
         for i, row in enumerate(rows):
@@ -108,6 +113,8 @@ if __name__ == "__main__":
         options = commands.add_parser(name)
         for key in fields:
             options.add_argument(key, type=Path)
+        if name == "pack":
+            options.add_argument("--endpoints", action="store_true", help="Retain only the opening and final pictures")
     args = vars(cli.parse_args())
     if args.pop("command") == "pack":
         pack(**args)

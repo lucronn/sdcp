@@ -15,8 +15,8 @@ from check_outcomes import board_state, opening
 from read_status import read_status
 
 
-def compare_viewer(folder, native_reader=None):
-    data, photos = read_archive(folder / "spectator.tar.xz")
+def compare_viewer(folder, native_reader=None, archive=None):
+    data, photos = read_archive(archive or folder / "spectator.tar.xz")
     with TemporaryDirectory() as scratch:
         frames = data["frames"]
         x, y, right, bottom = data["crop"]
@@ -40,15 +40,19 @@ def compare_viewer(folder, native_reader=None):
         assert first["moves"] == 0 and not first["completed"]
         assert (last["moves"], last["completed"]) == (moves["moves"], moves["completed"])
         assert last["completed"] == (final.bit_count() == boxes["columns"] * boxes["rows"])
-    return {"frames": len(frames), "different_crops": len({r["crop"] for r in frames}),
-            "seconds": round((frames[-1]["ns"]-frames[0]["ns"])/1e9, 2),
-            "first_lit": initial.bit_count(), "last_lit": final.bit_count(),
-            "first_counter": first["moves"], "last_counter": last["moves"],
-            "completion_visible": last["completed"]}
+    result = {"frames": len(frames), "different_crops": len(photos),
+              "seconds": round((frames[-1]["ns"]-frames[0]["ns"])/1e9, 2),
+              "first_lit": initial.bit_count(), "last_lit": final.bit_count(),
+              "first_counter": first["moves"], "last_counter": last["moves"],
+              "completion_visible": last["completed"]}
+    if "recorded_frames" in data:
+        result["original_viewer_frame_count"] = data["recorded_frames"]
+    return result
 
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("folder", type=Path)
     cli.add_argument("--native-reader", type=Path)
+    cli.add_argument("--archive", type=Path)
     print(json.dumps(compare_viewer(**vars(cli.parse_args())), indent=2))
