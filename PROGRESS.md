@@ -6,6 +6,8 @@ The new player took a step that brought both a flower and a battery closer. Its 
 
 On July 23 the same change preserved the 4,266-point run. All 2,999 game pictures and decisions matched its parent. [Both game junctions](benchmarks/maze-flower-on-battery-route/forks.json) · [July score and controls](benchmarks/maze-flower-on-battery-route/july.json)
 
+On a fresh May board the trial scored 1,700 to the installed player’s 1,632. Both finished the ten-minute Mac game with all 2,999 decisions. On Linux both hit the wall limit after about three game minutes. I kept the registered contestant on both machines. [May scores, pictures and timing](benchmarks/maze-flower-on-battery-route/#may-13-on-two-machines)
+
 ## A faster first racing move
 
 Loading the picture reader before the race cut the Linux player's first move from 15.3 to 7.3 ms of CPU. The full reply went from 44.6 to 32.4 ms. Mac saved 18% of player CPU and 0.23 ms on the full reply. The new player matched the game outcomes on both hosts and received 596 of 596 turns on Mac and 593 on Linux. I kept the installed contestant. [All 16 starts and both four-game circuits](benchmarks/contest-image-start/) · [Paired timings](benchmarks/contest-image-start/first-move.png)

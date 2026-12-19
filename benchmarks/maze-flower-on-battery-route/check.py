@@ -172,6 +172,39 @@ def known(entry, ids):
     return info
 
 
+def first_changed_walk(folder, game, difference):
+    if (
+        not difference
+        or difference["reason"] != "different control on the same picture"
+    ):
+        return None
+    frame = difference["frame"]
+    old, new = (game[role][1][frame] for role in ("selected", "trial"))
+    board = old.get("maze_tiles")
+    if not board or not old.get("hud") or any(r.get("key") is None for r in (old, new)):
+        return None
+    assert board == new["maze_tiles"] and old["hud"] == new["hud"]
+    assert old["image_sha256"] == new["image_sha256"]
+    evidence = run_path(str(HERE / "inspect_fork.py"))
+    steps = evidence["distances"](board, board.index("@"))
+    return dict(
+        frame=frame,
+        picture=old["image_sha256"],
+        retained_original_jpeg=any(
+            (folder / role / "pictures" / (old["image_sha256"] + ".jpg")).is_file()
+            for role in game
+        ),
+        starting_charge=old["hud"]["battery"],
+        trial_key=new["key"],
+        installed_key=old["key"],
+        exit_charge_by_key=evidence["first_moves"](board, old["hud"]["battery"]),
+        walking_steps_to_flowers=sorted(n for j, n in steps.items() if board[j] == "f"),
+        walking_steps_to_batteries=sorted(
+            n for j, n in steps.items() if board[j] == "b"
+        ),
+    )
+
+
 def fresh(ids, folder):
     protocol = read(HERE / "fresh/protocol.json")
     assert (protocol["trial"], protocol["selected"]) == (
@@ -204,9 +237,12 @@ def fresh(ids, folder):
         ]
         stats = official["render_stats"]
         rendering[role] = {
-            k: stats[k] for k in ("game_s", "episode_wall_s", "wall_s", "speed")
+            k: stats[k] for k in ("game_s", "episode_wall_s", "wall_s", "speed", "cpus")
         }
         assert rendering[role]["game_s"] == summary["game_s"]
+        assert stats["wall_s"] == 840
+        if summary["wall_capped_s"] is not None:
+            rendering[role]["missed_turn_timing"] = summary["gap_timing"]
         if folder == HERE / "fresh":
             sample = read(folder / (role + "-cpu.json"))
             assert sample["notebook"] == summary["notebook"]
@@ -215,11 +251,17 @@ def fresh(ids, folder):
                 sample["first_frame"] <= sample["last_frame"]
                 and sample["interval_ns"] > 0
             )
+            assert len(set(sample["available_cpus"])) == stats["cpus"]
             second = sample["interval_ns"] / 1e9
+            rendering[role]["cpu_sample_seconds"] = round(second, 3)
             rendering[role]["sampled_cores"] = {
                 name: round(ticks / sample["clock_ticks_per_second"] / second, 2)
                 for name, ticks in sample["cpu_ticks"].items()
             }
+    if folder == HERE / "fresh/mac":
+        result["first_changed_walk"] = first_changed_walk(
+            folder, game, report["first_difference"]
+        )
     result["rendering"] = rendering
     return result
 
@@ -259,6 +301,16 @@ def check(only=None):
                 "selected",
             ]
             result["fresh_mac"] = fresh(ids, HERE / "fresh/mac")
+    if only in (None, "fresh"):
+        registry = read(HERE / "registry.json")
+        installed = registry["registry_after_host_finished"]
+        assert set(installed) == {"mac", "linux"}
+        assert registry["registered_selected"] == ids["selected"]
+        for record in installed.values():
+            assert record["sha256"] == ids["selected"]
+            assert record["resolved_filename"] == ids["selected"] + ".ipynb"
+            assert record["filename"] == "current.ipynb" and record["bytes"] > 0
+        assert installed["mac"]["bytes"] == installed["linux"]["bytes"]
     if not result:
         raise ValueError("Unknown game")
     return result

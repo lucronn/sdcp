@@ -72,6 +72,29 @@ def read_capped(folder, day, notebook, agent):
         replaced=official["cadence_stats"]["replaced"],
     )
     row_by_frame = {r["frame"]: r for r in turns}
+    deadlines = []
+    accounted = []
+    for gap in facts["decision_grid"]["gap_receipts"]:
+        start, end = gap["issued_frame"], gap["next_frame"]
+        skipped = list(range(start + 4, end, 4))
+        ack = row_by_frame[end]["previous"]
+        assert gap["received_frame"] == ack["received_frame"]
+        assert gap["wall_latency_s"] == ack["wall_latency_s"]
+        assert gap["wall_clock_only"] + gap["already_rendered"] + gap[
+            "unresolved"
+        ] == len(skipped)
+        deadlines.append(
+            {
+                "after_frame": start,
+                "missing": skipped,
+                "wall_clock_only": gap["wall_clock_only"],
+                "wall_limit_ms_range": gap["wall_limit_ms_range"],
+                "acknowledgement_ms": round(1000 * ack["wall_latency_s"]),
+                "relay_ms": row_by_frame[start]["relay_ms"],
+            }
+        )
+        accounted.extend(skipped)
+    assert accounted == missing
     best = facts["displayed_peak"]
     assert best == json.loads((folder / "best.json").read_bytes())
     row = row_by_frame[best["frame"]]
@@ -110,5 +133,6 @@ def read_capped(folder, day, notebook, agent):
         clean=False,
         errors=errors,
         bad_receipts=bad,
+        gap_timing=deadlines,
         opening_layout=sha256(board.encode()).hexdigest(),
     ), turns
