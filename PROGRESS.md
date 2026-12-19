@@ -1,5 +1,9 @@
 # Progress log
 
+## Two steps short of the next July battery
+
+On floor 50, right and down put the maze player equally close to the nearest flower. It went down and left with five charge. Following the flower positions in the recording, the other approach took the same seven steps and left a route out with seven charge. The player later entered floor 52 with 11, two short of its nearest battery. [See both routes on the original board](benchmarks/maze-flower-rescue/floor-52/approaches.png) · [Check the three battery distances](benchmarks/maze-flower-rescue/floor-52)
+
 ## Finding the starting pixel again in Magadeath
 
 I picked a brick pillar and asked SDCP to move its edge 16 pixels sideways, then return. In the first arena it followed the wrong brick edge and overshot to 28. In the second it stopped at 13, then returned to exactly pixel 90 in four keypresses and 9.65 seconds. [Watch the return](benchmarks/barnyard-navigation/pillar-return/replay.gif) · [See the overshoot](benchmarks/barnyard-navigation/pillar-return/overshoot.gif) · [Check the game pictures](benchmarks/barnyard-navigation/pillar-return)

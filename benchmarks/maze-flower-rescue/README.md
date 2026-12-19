@@ -8,6 +8,8 @@ The selected player ran out after seven moves. The trial reached a battery on mo
 
 The ring marks the player in each original game image. The replay holds the selected player's final picture after depletion. Both routes are aligned by game time from the identical junction. The two battery pictures differ from the recorder’s normalized terrain at one unrelated tile. The pictured player positions and charge counters agree. Run `python live.py july candidate`, `python flower.py july` and `python figure.py` with Pillow and Polars to recheck the result and rebuild the replay.
 
+The same run ended on floor 52, two charge short of the nearest battery when it entered. An earlier approach to a floor-50 flower could have kept those two charge on the recorded flower positions. [See the two seven-step approaches](floor-52)
+
 ## Why this junction
 
 

@@ -346,6 +346,8 @@ jobs:
           diff -u "$study/mac-circuit.json" "$RUNNER_TEMP/floor-49-mac-circuit.json"
           "$py" benchmarks/maze-next-refill/circuit.py "$study/linux-one-thread" --identities "$study/identity.json" > "$RUNNER_TEMP/floor-49-one-thread-circuit.json"
           diff -u "$study/linux-one-thread.json" "$RUNNER_TEMP/floor-49-one-thread-circuit.json"
+          "$py" "$study/floor-52/routes.py" > "$RUNNER_TEMP/floor-52-routes.json"
+          diff -u "$study/floor-52/measurements.json" "$RUNNER_TEMP/floor-52-routes.json"
       - name: Follow the two July retries to the battery and check four-game delivery
         run: |
           study=benchmarks/maze-next-refill
