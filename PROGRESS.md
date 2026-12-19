@@ -1,5 +1,9 @@
 # Progress log
 
+## Rehearsing the current Kaggle entry
+
+I ran all 13 cells of the selected notebook with internet access disabled. Both Kaggle input layouts produced the required save file. In a separate run the stock public gateway accepted 147 replies in a 30-second race, with zero refusals, drops or action errors. The public game supplied no score reading. [Check the notebook, both saves and the race](benchmarks/submission-output/current-trail/)
+
 ## Ten minutes with room to turn
 
 I tried counting empty squares before steering toward food. Across two ten-minute games the snake restarted three times instead of seven and grew to 86 and 96 squares. On the second board it needed 171 pickups to keep the change. It ate 167. The previous notebook stays in service. [Watch the wide board](benchmarks/growing-trail/pockets/ten-minutes.mp4) · [Compare both games](benchmarks/growing-trail/pockets/)
