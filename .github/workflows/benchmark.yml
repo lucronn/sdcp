@@ -152,6 +152,15 @@ jobs:
           diff -u "$study/offers.json" "$RUNNER_TEMP/cave-printed-offers.json"
           "$RUNNER_TEMP/ship-motion/bin/python" "$study/visibility.py" > "$RUNNER_TEMP/cave-low-site.json"
           diff -u "$study/visibility.json" "$RUNNER_TEMP/cave-low-site.json"
+      - name: Verify the covered Cavebots counters and both ten-minute follow-ups
+        run: |
+          study=benchmarks/cave-recipe/energy/uncover
+          for game in mac-uncover mac-repeat linux-uncover; do
+            name="$game-pictures.tar.xz"
+            curl --fail --location --silent --show-error --retry 3 "https://github.com/lucronn/sdcp/releases/download/cave-counter-recovery/$name" -o "$study/games/$name"
+          done
+          "$RUNNER_TEMP/ship-motion/bin/python" "$study/verify.py" > "$RUNNER_TEMP/cave-counter-recovery.json"
+          diff -u "$study/results.json" "$RUNNER_TEMP/cave-counter-recovery.json"
       - name: Check the full April maze score and the replayed floor-eight turn
         run: |
           study=benchmarks/maze-reserves/current-april

@@ -1,5 +1,9 @@
 # Progress log
 
+## Reading the Cavebots counter in 0.4 seconds
+
+A building offer covered the stone counter. The old player waited 4.8 game seconds. Moving the pointer let the new player read **19 stone in 0.4 seconds**. In a full repeat it cleared all 70 obstructions and stayed in one battle for at least 9:59. The earlier smelter trial lost at 9:02. The installed player also survived 9:59 and still made more digs (38 to 32) and built more buildings (4 to 2), so I kept it. [See the three game pictures](benchmarks/cave-recipe/energy/uncover/recovery.png) · [Both Mac games and the VPS check](benchmarks/cave-recipe/energy/uncover/)
+
 ## Following a crate through a jump in Magadeath
 
 SDCP respawned in Ash Cathedral and jumped right. A crate moved 20 pixels down the screen and came back to the same height, 30 pixels left of where it started. The player and the public viewer measured the same movement. Six landmarks stayed still in the hands-off check. [Watch the jump](benchmarks/barnyard-navigation/sideways-jump/ash-cathedral/replay.mp4) · [Check both recordings](benchmarks/barnyard-navigation/sideways-jump/ash-cathedral/)

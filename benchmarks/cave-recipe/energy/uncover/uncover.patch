@@ -1,0 +1,37 @@
+--- a/agent.py
++++ b/agent.py
+@@ -3056,6 +3056,25 @@
+         step = min(max(step, minimum), len(self.dig_retry_delays) - 1)
+         self.stalled[order.point] = (order.tile, step, now + self.dig_retry_delays[step])
+
++    def site_covers_counters(self, obs, image):
++        order = self.order
++        if not self.active or order is None or order.action != 'inspect site':
++            return False
++        if (order.frame is None or obs.frame is None or obs.frame <= order.frame
++                or obs.elapsed_s - order.time < self.site_wait):
++            return False
++        x, y = order.hover or order.point
++        target = [round(x * obs.info['width'] / 960), round(y * obs.info['height'] / 540)]
++        if y + 90 < 498 or (getattr(obs, 'held', None) or {}).get('pointer') != target:
++            return False
++        if not cave_tooltip(image, (x, y), (8, 34), CAVE_SITE) or cave_menu(image) is not None:
++            return False
++        # A low offer can dim the counters under it. Look for the ordinary
++        # lettering still visible beside the offer before moving off the board.
++        hud = cave_ink(image.crop((0, 498, 960, 526)))
++        return any(hud.crop((left, 0, left + 62, hud.height)).histogram()[255] >= 90
++                   for left in (14, 337, 656))
++
+     def reconcile(self, image, tiles, now, energy, iron, stone, role=None, *, unreachable=False):
+         order = self.order
+         point = order.point
+@@ -3196,6 +3215,8 @@
+             return tool, {'x': round(point[0] * obs.info['width'] / 960),
+                           'y': round(point[1] * obs.info['height'] / 540)}
+         values = self.read_balances(image)
++        if (values is None or None in values) and self.site_covers_counters(obs, image):
++            return pointer('move', (480, 512))
+         if values is None:
+             if read_reach:
+                 order.unreachable_frame = None
