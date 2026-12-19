@@ -1,0 +1,5 @@
+# Comparing two ways to record the notebook timings
+
+Run four consecutive 30-second July 23 Blarglike games on the four-CPU Debian guest with the same frozen notebook, default CPU weight 100, organizer seed and deadlines. Use the first runs in this order: immediate JSON, fixed records, fixed records, immediate JSON. Compare runs 1/2 and 4/3. The sole treatment is the final notebook diagnostic record. Keep the gateway logger, ordinary player timing, response codec hooks and a lightweight garbage-collection observer in both treatments.
+
+Measure elapsed and calling-thread CPU time for formatting and storing the row separately. Each fixed record must reconstruct all six pairs of timing marks, the frame and game clock. Reconcile the original controls, reply bytes, game results and final output row. Preserve failed attempts. Use fixed records as the preferred capture method for this diagnostic only if the nearest-rank 95th percentile of writer CPU falls at least 25% in both pairs and neither pair loses delivered decisions. Report all game scores and missed turns. The contestant notebook and ordinary runner use their existing qualification process.
