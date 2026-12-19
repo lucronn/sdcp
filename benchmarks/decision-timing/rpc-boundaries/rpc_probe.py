@@ -6,12 +6,16 @@ from pathlib import Path
 from threading import local
 import time
 
-def journal(role):
+def clock_header(role):
     folder=Path(os.environ['SDCP_PRACTICE_RPC_TRACE'])
     clock=time.get_clock_info('perf_counter')
     domain=dict(session=os.environ['SDCP_PRACTICE_RPC_SESSION'],host=os.uname().nodename,
                 implementation=clock.implementation,monotonic=clock.monotonic,role=role,pid=os.getpid())
     (folder/(role+'-clock.json')).write_text(json.dumps(domain))
+    return folder
+
+def journal(role):
+    folder=clock_header(role)
     return (folder/(role+'.jsonl')).open('x',buffering=1)
 
 def stamp(row,key):
@@ -63,10 +67,16 @@ def gateway():
     GGAGateway.predict=measured_predict
     bracket(Client,'_send_with_deadline',state,'client_send','client_return')
 
-def notebook():
+def notebook(record=None):
     from kaggle_evaluation.core.relay import KaggleEvaluationServiceServicer
     from kaggle_evaluation.gga import gga_inference_server as server
-    state=local();log=journal('notebook')
+    state=local()
+    if record is None:
+        log=journal('notebook')
+        def record(row):
+            log.write(json.dumps(row,separators=(',',':'))+'\n')
+    else:
+        clock_header('notebook')
     receive=KaggleEvaluationServiceServicer.Send
     observation=server._reconstruct_observation
     loader=server._load_agent
@@ -78,7 +88,7 @@ def notebook():
             return receive(self,request,context)
         finally:
             stamp(row,'server_return')
-            if 'frame' in row:log.write(json.dumps(row,separators=(',',':'))+'\n')
+            if 'frame' in row:record(row)
             state.row=None
     @wraps(observation)
     def rebuild(obs):

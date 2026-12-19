@@ -1,5 +1,9 @@
 # Progress log
 
+## A 294-byte timing record held up a maze reply
+
+One Linux right-arrow reply spent 173 ms writing its diagnostic log. The next move was missed. Deferring the text formatting cut the logger's slow-end CPU cost by 58% and 37% across two pairs. It delivered the same 144 moves in the first pair and five fewer in the second. I kept the text writer as the reference. A separate ordinary practice run delivered all 149 moves. [Game pictures, original replies and five Linux runs](benchmarks/notebook-trace-write)
+
 ## A sideways jump in Magadeath
 
 SDCP held right for 651 ms and Space for 87 ms. A tower corner moved 14 pixels left and 18 down. It landed back on the same row, 20 pixels left of where it started. The public viewer caught the same landing. [Watch the 8-second spectator replay](benchmarks/barnyard-navigation/sideways-jump/replay.mp4) · [Check the game pictures and physical controls](benchmarks/barnyard-navigation/sideways-jump)
