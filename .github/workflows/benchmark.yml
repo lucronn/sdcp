@@ -436,6 +436,8 @@ jobs:
           "$py" "$july_filter/verify_pictures.py" "$RUNNER_TEMP/maze-last-flower-inputs.tar.xz"
           "$py" "$july_filter/filter_work.py" "$RUNNER_TEMP/maze-last-flower-inputs.tar.xz" > "$RUNNER_TEMP/july-filter-regions.json"
           diff -u "$july_filter/filter-work.json" "$RUNNER_TEMP/july-filter-regions.json"
+          "$py" "$july_filter/dated_game.py" july > "$RUNNER_TEMP/july-filter-full-game.json"
+          diff -u "$july_filter/mac-july.json" "$RUNNER_TEMP/july-filter-full-game.json"
           "$py" benchmarks/maze-startup-strip/live.py mac july > "$RUNNER_TEMP/maze-start-strip-july.json"
           diff -u benchmarks/maze-startup-strip/mac-july.json "$RUNNER_TEMP/maze-start-strip-july.json"
           "$py" benchmarks/maze-startup-strip/live.py mac september > "$RUNNER_TEMP/maze-start-strip-september.json"

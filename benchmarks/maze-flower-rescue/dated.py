@@ -19,8 +19,12 @@ def read_pair(name, folder, candidate_identity=None):
                 else HERE.parent / "maze-next-floor" / (name + "-control-repeat"))
     parent, previous = read_game(selected, day, ids["selected"], ids["selected_agent"])
     trial, played = read_game(folder, day, entrant["candidate"], entrant["candidate_agent"])
-    assert (parent["seed"], parent["opening_layout"]) == (trial["seed"], trial["opening_layout"])
     assert parent["peak"] == (minimum - 1 if name == "july" else minimum)
+    return compare_games(day, minimum, parent, previous, trial, played)
+
+
+def compare_games(day, minimum, parent, previous, trial, played):
+    assert (parent["seed"], parent["opening_layout"]) == (trial["seed"], trial["opening_layout"])
     old = {r["frame"]: r for r in previous}
     new = {r["frame"]: r for r in played}
     grid = range(4, 12000, 4)

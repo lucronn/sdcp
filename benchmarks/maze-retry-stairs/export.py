@@ -1,14 +1,14 @@
 """Keep a portable copy of the original receipt, decision ledger and requested pictures."""
 
+import argparse
 from hashlib import sha256
 import gzip
 import json
 from pathlib import Path
 import shutil
-import sys
 
 
-def export(raw, target):
+def export(raw, target, include_crossings=True):
     target.mkdir(parents=True, exist_ok=True)
     pictures = target / "pictures"
     pictures.mkdir(exist_ok=True)
@@ -61,7 +61,7 @@ def export(raw, target):
                     and item["sha256"] in digests
                 )
                 (pictures / (item["sha256"] + ".jpg")).write_bytes(data)
-    for path in (raw / "crossing").glob("*.jpg"):
+    for path in (raw / "crossing").glob("*.jpg") if include_crossings else ():
         data = path.read_bytes()
         assert path.stem == sha256(data).hexdigest() and path.stem in digests
         (pictures / path.name).write_bytes(data)
@@ -69,4 +69,9 @@ def export(raw, target):
 
 
 if __name__ == "__main__":
-    export(*(Path(p) for p in sys.argv[1:]))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("raw", type=Path)
+    parser.add_argument("target", type=Path)
+    parser.add_argument("--attempts-only", action="store_true", help="Keep the opening, peak and depletion pictures.")
+    args = parser.parse_args()
+    export(args.raw, args.target, include_crossings=not args.attempts_only)
