@@ -239,6 +239,12 @@ jobs:
           diff -u "$study/ladder-under-motion/results.json" "$RUNNER_TEMP/barnyard-moving-ladder.json"
           toggle=benchmarks/pictured-toggle-puzzle
           "$RUNNER_TEMP/ship-motion/bin/python" "$toggle/test_tile_toggle.py"
+          if ! command -v tesseract >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq tesseract-ocr
+          fi
+          "$RUNNER_TEMP/ship-motion/bin/python" "$toggle/read_status.py" "$toggle/3x3" "$toggle/4x4" "$toggle/5x5" > "$RUNNER_TEMP/tile-status.json"
+          diff -u "$toggle/status-reads.json" "$RUNNER_TEMP/tile-status.json"
           "$RUNNER_TEMP/ship-motion/bin/python" "$toggle/verify.py" > "$RUNNER_TEMP/tile-puzzle.json"
           diff -u "$toggle/external-results.json" "$RUNNER_TEMP/tile-puzzle.json"
       - name: Check the two ten-minute maze games and the witnessed charge forecasts

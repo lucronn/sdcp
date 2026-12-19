@@ -35,8 +35,8 @@ def board_state(image, n):
     return value
 
 
-def check_case(folder, n, spec, identity):
-    fixture = spec["boards"][n-3]
+def check_case(folder, n, spec, identity, *, fixture=None, controller=TogglePuzzle):
+    fixture = fixture or spec["boards"][n-3]
     assert fixture.startswith(f"{n}x{n}") and (folder/"launch-url.txt").read_text().strip() == spec["source"]+"#"+fixture
     viewport = json.loads((folder/"viewport.json").read_bytes())
     assert [viewport["columns"], viewport["rows"]] == [n, n]
@@ -56,7 +56,7 @@ def check_case(folder, n, spec, identity):
         assert (info["width"],info["height"])==(248,248) and meta["board"]==viewport["board"]
         assert meta["status"]==viewport["status"] and meta["click_limit"]==2*n*n
         assert result["observations"]==len(rows) and result["release"]["emissions"]==0 and "error" not in result
-        policy=TogglePuzzle(True)
+        policy=controller(True)
         taps=[]
         commands=[]
         images={}
@@ -114,7 +114,7 @@ def check_case(folder, n, spec, identity):
                 assert effects[cell]==changed
             effects[cell]=changed
         assert len(taps)==result["clicks"] and initial!=(1<<(n*n))-1
-        assert initial==taps[0][1] if taps else initial==end
+        assert initial==(taps[0][1] if taps else end)
         assert result["stop"] in ("participant idle","click limit")
         assert contents("status-after.png")== (folder/"status-after.png").read_bytes()
         assert contents("status-before.png")== (folder/"status-before.png").read_bytes()
@@ -141,7 +141,16 @@ def check():
     spec=json.loads((HERE/"protocol.json").read_bytes())
     identity=json.loads((HERE/"identity.json").read_bytes())
     assert identity["parent"]==spec["parent"] and sha256((HERE/"tile_toggle.py").read_bytes()).hexdigest()==identity["module"]
-    return [check_case(HERE/f"{n}x{n}",n,spec,identity) for n in (3,4,5)]
+    reported=json.loads((HERE/"status-reads.json").read_bytes())
+    results=[]
+    for n in (3,4,5):
+        folder=HERE/f"{n}x{n}"
+        result=check_case(folder,n,spec,identity)
+        label=reported[folder.name]
+        assert label["sha256"]==sha256((folder/"status-after.png").read_bytes()).hexdigest()
+        assert (label["moves"],label["completed"])==(result["clicks"],result["final_lit"]==result["cells"])
+        results.append(result)
+    return results
 
 
 if __name__ == "__main__":
