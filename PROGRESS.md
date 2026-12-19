@@ -14,6 +14,8 @@ The two players made the same first 1,767 decisions. At the floor-49 junction, t
 
 The Mac delivered every decision in the four-game check. The Linux VM delivered 594 of 596 using three renderer threads and 582 in the registered one-thread repeat. A seven-millisecond racing reply missed three turns and a 1.65-second Cavebots reply missed eight. [See both Linux runs and the Mac control](benchmarks/maze-flower-rescue#four-game-delivery)
 
+April finished at 336 against 352. The trial missed five decisions and matched the selected pictures and actions through the first 1,858. I queued an isolated repeat. [Check the April game](benchmarks/maze-flower-rescue/april-result.json)
+
 ## Three moves to a battery the player used to miss
 
 The selected maze player arrived with two charge. The battery was three moves away. On the same July retry the trial arrived with four, reached the battery, and made it to floor 13. That attempt scored 182 instead of 81. The ten-minute peak stayed at 3,577. Both runs delivered all 2,999 decisions. [See the three original game pictures](benchmarks/maze-next-refill/july-refill.png) · [Check the two retries](benchmarks/maze-next-refill/july-live.json)
