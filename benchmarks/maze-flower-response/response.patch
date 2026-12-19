@@ -1,0 +1,254 @@
+--- a/agent.py
++++ b/agent.py
+@@ -1938,10 +1938,221 @@
+         return proposed if future >= target else first
+ 
+ 
++@dataclass
++class FlowerStepView:
++    frame: int
++    visit: int
++    floor: int
++    charge: int
++    food: int
++    board: str
++    player: int
++    flowers: tuple
++    issued: str | None = None
++
++
++class LocalFlowerResponses:
++    """Learn how a single nearby flower responded to the arrow actually used."""
++
++    axes = {'ArrowRight': (1, 0), 'ArrowLeft': (-1, 0), 'ArrowDown': (0, 1), 'ArrowUp': (0, -1)}
++
++    def __init__(self):
++        self.recent = deque(maxlen=5)
++        self.history = {}
++        self.visit = 0
++        self.floor = None
++        self.last_offer = None
++
++    @staticmethod
++    def delta(a, b):
++        return a % DUNGEON_WIDTH - b % DUNGEON_WIDTH, a // DUNGEON_WIDTH - b // DUNGEON_WIDTH
++
++    @classmethod
++    def distance(cls, a, b):
++        x, y = cls.delta(a, b)
++        return abs(x) + abs(y)
++
++    @classmethod
++    def adjacent(cls, p, key):
++        x, y = cls.axes[key]
++        dest = p + x + y * DUNGEON_WIDTH
++        return dest if 0 <= dest < DUNGEON_WIDTH * DUNGEON_HEIGHT and cls.distance(p, dest) == 1 else None
++
++    @classmethod
++    def walked(cls, before, hold, after):
++        if (before.issued not in cls.axes or hold.issued != 'skip' or before.board != hold.board
++                or before.visit != after.visit or not before.food == hold.food == after.food
++                or before.charge != hold.charge):
++            return False
++        dest = cls.adjacent(before.player, before.issued)
++        if dest != after.player or before.board[dest] not in '.b':
++            return False
++        cost = 5 if before.board[dest] == 'b' else -1
++        return after.charge == min(49, before.charge + cost)
++
++    @classmethod
++    def context(cls, before, hold, now):
++        if not cls.walked(before, hold, now):
++            return None
++        nearby = [i for i in now.flowers if cls.distance(i, now.player) <= 3]
++        if len(nearby) != 1 or cls.distance(nearby[0], now.player) < 2:
++            return None
++        flower = nearby[0]
++        if any(i != flower and cls.distance(i, flower) <= 2 for i in now.flowers):
++            return None
++        previous = [i for i in before.flowers if cls.distance(i, flower) <= 1]
++        if len(previous) != 1:
++            return None
++        walls = []
++        for key, axis in cls.axes.items():
++            cell = cls.adjacent(flower, key)
++            if cell is None or now.board[cell] == '#':
++                walls.append(axis)
++        return (cls.delta(now.player, flower), cls.delta(previous[0], flower),
++                cls.axes[before.issued], walls, flower)
++
++    @staticmethod
++    def rotate(vector, axis):
++        x, y = vector
++        dx, dy = axis
++        return x * dx + y * dy, y * dx - x * dy
++
++    @classmethod
++    def signature(cls, context, key):
++        player, heading, approach, walls, flower = context
++        axis = cls.axes[key]
++        motion = [cls.rotate(v, axis) for v in (player, heading, approach)]
++        blocked = [cls.rotate(v, axis) for v in walls]
++        def reflected(sign):
++            return tuple((x, sign*y) for x, y in motion), tuple(sorted((x, sign*y) for x, y in blocked))
++        a, b = reflected(1), reflected(-1)
++        return min(a, b), 0 if a == b else (1 if a < b else -1)
++
++    def record_response(self, source, context, after):
++        flower = context[-1]
++        destinations = [i for i in after.flowers if self.distance(i, flower) <= 1]
++        if len(destinations) != 1:
++            return
++        signature, sign = self.signature(context, source.issued)
++        dx, dy = self.rotate(self.delta(destinations[0], flower), self.axes[source.issued])
++        direction = (dx, sign*dy) if sign or not dy else None
++        if signature not in self.history:
++            if len(self.history) >= 512:
++                return
++            self.history[signature] = direction, {}
++        known, visits = self.history[signature]
++        if direction is None or known != direction:
++            self.history[signature] = None, {}
++        elif len(visits) < 3:
++            visits.setdefault(source.visit, source.frame)
++
++    def observe(self, cells, hud, frame, receipt, clean, visible):
++        self.last_offer = None
++        old = self.recent[-1] if self.recent else None
++        if (not visible or not hud or len(cells) != 600 or type(frame) is not int
++                or not all(type(hud.get(k)) is int for k in ('floor', 'battery', 'nutrients'))
++                or min(hud['floor'], hud['nutrients']) < 1 or not 0 < hud['battery'] <= 50
++                or hud.get('score') != hud['floor'] * hud['nutrients']):
++            self.recent.clear()
++            return
++        board = ''.join(cells)
++        if board.count('@') != 1 or board.count('>') != 1 or set(board) - set('#.bf>@'):
++            self.recent.clear()
++            return
++        if hud['floor'] != self.floor:
++            self.floor = hud['floor']
++            self.visit += 1
++            self.recent.clear()
++        elif old is not None:
++            ran, received = receipt.get('run_frame'), receipt.get('received_frame')
++            required = 'skip' if old.issued == 'skip' else 'press_key'
++            if (not clean or old.issued is None or receipt.get('tool') != required or type(ran) is not int
++                    or type(received) is not int or not old.frame < ran <= received <= frame):
++                self.recent.clear()
++        view = FlowerStepView(frame, self.visit, self.floor, hud['battery'], hud['nutrients'], board,
++                              board.index('@'), tuple(i for i, c in enumerate(cells) if c == 'f'))
++        self.recent.append(view)
++        if len(self.recent) == 5:
++            a, h, b, hold, c = self.recent
++            if self.walked(b, hold, c):
++                context = self.context(a, h, b)
++                if context:
++                    self.record_response(b, context, c)
++
++    def issued(self, frame, action):
++        if not self.recent or self.recent[-1].frame != frame or action is None:
++            return
++        if action.tool == 'skip' and not action.params:
++            self.recent[-1].issued = 'skip'
++        elif action.tool == 'press_key' and action.params.get('key') in self.axes:
++            self.recent[-1].issued = action.params['key']
++
++    def route(self, cells, key, reserve, redirected=False):
++        if len(self.recent) < 3 or key not in self.axes or not self.history:
++            return None
++        a, h, now = tuple(self.recent)[-3:]
++        ordinary = self.adjacent(now.player, key)
++        if now.board != ''.join(cells) or ordinary is None or now.board[ordinary] not in '.b':
++            return None
++        context = self.context(a, h, now)
++        if context is None:
++            return None
++        options = []
++        flower = context[-1]
++        for candidate, (ax, ay) in self.axes.items():
++            dest = self.adjacent(now.player, candidate)
++            if dest is None or now.board[dest] not in '.b':
++                continue
++            signature, sign = self.signature(context, candidate)
++            direction, visits = self.history.get(signature, (None, {}))
++            witnesses = [frame for visit, frame in visits.items() if visit != now.visit]
++            if direction is None or len(witnesses) < 2:
++                continue
++            dx, dy = direction
++            dy *= sign
++            x, y = dx * ax - dy * ay, dx * ay + dy * ax
++            expected = flower + x + DUNGEON_WIDTH * y
++            if (0 <= expected < len(cells) and self.distance(flower, expected) <= 1
++                    and cells[expected] != '#' and self.distance(dest, expected) == 1):
++                if candidate == key:
++                    return None
++                options.append((candidate, dest, expected, witnesses[:2]))
++        if len(options) != 1:
++            return None
++        candidate, dest, expected, witnesses = options[0]
++        batteries = tuple(i for i, tile in enumerate(cells) if tile == 'b')
++        if len(batteries) > 5:
++            return None
++        walls = bytes(c == '#' for c in cells)
++        stairs = now.board.index('>')
++        def exit_after(cell):
++            pickup = cell in batteries
++            left = min(49, now.charge + 5) if pickup else now.charge - 1
++            remaining = tuple(b for b in batteries if b != cell)
++            return _waypoint_charge(walls, remaining, cell, stairs, left)[0] if left > 0 else -1
++        usual, trial = exit_after(ordinary), exit_after(dest)
++        if trial <= max(0, usual):
++            return None
++        best = None
++        if reserve is not None and trial < reserve:
++            best = dungeon_charge_plan(walls, batteries, now.player, stairs, now.charge)[0]
++            if trial != best:
++                return None
++        elif redirected:
++            return None
++        self.last_offer = dict(frame=now.frame, key=candidate, ordinary=key, witnesses=witnesses,
++                               flower=flower, destination=dest, expected=expected, ordinary_exit=usual,
++                               trial_exit=trial, best_if_short=best, reserve=reserve, visit=now.visit)
++        return candidate
++
++
++
++
+ class MazeRoomMemory:
+     """Compare completed settings at an exact pictured opening within one episode."""
+     def __init__(self):
+         self.outcomes = {}
++        self.responses = LocalFlowerResponses()
+         self.reserves = MazeReserves()
+         self.visit = None
+         self.floor = None
+@@ -1977,6 +2188,7 @@
+                  and prior.get('ok') is True and prior.get('frame') == frame
+                  and not any(prior.get(k) for k in ('dropped', 'error', 'notice', 'replaced')))
+         self.frame, self.cadence = frame, cadence
++        self.responses.observe(cells, hud, frame, prior, clean, board_visible)
+         if not clean:
+             self.reserves.reset_chain()
+             self.visit = self.override = self.food = self.floor = None
+@@ -2216,6 +2428,11 @@
+             self.run_peak = max(self.run_peak, hud['score'])
+ 
+     def step(self, obs, *, require_match=False):
++        action = self.decide_observed(obs, require_match=require_match)
++        self.room_memory.responses.issued(getattr(obs, "frame", None), action)
++        return action
++
++    def decide_observed(self, obs, *, require_match=False):
+         from gga.protocol import Action
+         info = getattr(obs, 'info', None) or {}
+         if (not require_match and self.last_image is None and self.last_menu_key < 0
+@@ -2346,6 +2563,9 @@
+         budget_move = self.room_memory.reserves.route(cells, player, stairs, charge, key, self.chase.heading)
+         redirected = budget_move is not None and budget_move != key
+         key = budget_move or key
++        response = self.room_memory.responses.route(cells, key, self.room_memory.reserves.target, redirected)
++        if response is not None:
++            key, redirected = response, True
+         if key and food is not None and floor is not None:
+             offset = {'ArrowUp': -DUNGEON_WIDTH, 'ArrowDown': DUNGEON_WIDTH,
+                       'ArrowLeft': -1, 'ArrowRight': 1}.get(key)

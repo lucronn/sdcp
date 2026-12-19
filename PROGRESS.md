@@ -1,5 +1,9 @@
 # Progress log
 
+## Remembering which arrow moved the flower
+
+On two ten-minute maze boards, a nearby flower repeated its move on **171 of 171** visits with the same pictured approach and arrow. After a different arrow it repeated on **5 of 10**. I tested what the agent could learn from just the nearby player, flower and walls. It predicted the next square on **52 of 59** comparable moves. The new notebook completed a short Linux practice and is entered for three full-game dates. [All 59 forecasts](benchmarks/maze-flower-response/local-forecasts.json) · [Linux practice and selection criteria](benchmarks/maze-flower-response)
+
 ## Turning the camera in a browser FPS
 
 I asked SDCP to turn until a brick wall moved 26 pixels left, then bring it back. It moved the wall **25 pixels** and returned to **the exact starting pixel** in 4.44 seconds. Its first attempt stopped when something bright crossed the wall. I changed the reader to wait for two clear views of the bricks before moving again. [Watch the turn](benchmarks/barnyard-navigation/camera-turn/turn.gif) · [Original game pictures and mouse movements](benchmarks/barnyard-navigation/camera-turn)
