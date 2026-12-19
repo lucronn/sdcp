@@ -25,6 +25,9 @@ def pack(run, output):
     trail = run / "notebook/growing_trail.py"
     if trail.exists():
         served["growing_trail"] = sha256(trail.read_bytes()).hexdigest()
+    blocks = run / "notebook/falling_blocks.py"
+    if blocks.exists():
+        served["falling_blocks"] = sha256(blocks.read_bytes()).hexdigest()
     files = ["practice.json", "gga_run_details.json", "submission.parquet"]
     if (run / "pictures.json").is_file():
         files += ["pictures.json", "turns.jsonl"]

@@ -33,7 +33,7 @@ def panel(role, results, directory=HERE, *, archive=None, viewport=(800, 600)):
     return ticks, events, load
 
 
-def encode(destination, frames):
+def encode(destination, frames, *, size=(840, 524)):
     command = [
         "ffmpeg",
         "-nostdin",
@@ -45,7 +45,7 @@ def encode(destination, frames):
         "-pix_fmt",
         "rgb24",
         "-s",
-        "840x524",
+        f"{size[0]}x{size[1]}",
         "-r",
         "20",
         "-i",

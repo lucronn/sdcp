@@ -130,9 +130,8 @@ def count_pile(timeline, picture, viewport):
     )
 
 
-def check():
-    rules = json.loads((HERE / "protocol.json").read_bytes())
-    files = contents(HERE / "baseline.tar.xz")
+def measure_episode(archive, rules):
+    files = contents(archive)
     desc = rules["rules"]
     row = measure_run(
         files,
@@ -166,6 +165,11 @@ def check():
         "per_game_results"
     ][0]["score"]
     return row
+
+
+def check():
+    rules = json.loads((HERE / "protocol.json").read_bytes())
+    return measure_episode(HERE / "baseline.tar.xz", rules)
 
 
 if __name__ == "__main__":

@@ -6,6 +6,19 @@ permissions:
   contents: read
 
 jobs:
+  falling-blocks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reconstruct complete rows from the four falling-block games
+        run: |
+          study=benchmarks/falling-blocks/placement
+          python3 -m venv "$RUNNER_TEMP/falling-blocks"
+          py="$RUNNER_TEMP/falling-blocks/bin/python"
+          "$py" -m pip install Pillow numpy polars
+          "$py" -m unittest discover -s "$study" -p 'test_*.py'
+          "$py" "$study/check_games.py" > "$RUNNER_TEMP/block-games.json"
+          diff -u "$study/games.json" "$RUNNER_TEMP/block-games.json"
   ship-motion:
     runs-on: ubuntu-latest
     steps:

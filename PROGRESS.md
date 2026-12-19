@@ -1,5 +1,9 @@
 # Progress log
 
+## Eight rows in three minutes
+
+I gave the contest notebook the same falling-block board again. The previous player placed 11 pieces and cleared zero rows. The new player placed 29 pieces and cleared eight. It cleared eight more on a second seed with different control wording. Both games ended with just one empty square buried under the pile. [Watch the three minutes side by side](benchmarks/falling-blocks/placement/three-minutes.mp4) · [See the green piece fill the first gap](benchmarks/falling-blocks/placement/first-row.png) · [Verify both boards](benchmarks/falling-blocks/placement/)
+
 ## Watching where the tail went
 
 At 4:32 two Snake players saw the same food. One went left and missed it. The other saw which square the tail had just left, went right and collected the food in 1.6 seconds. Across three ten-minute boards the new player restarted four times instead of nine. It collected 520 food items, down from 547. On the previously unseen tall board it grew from 109 squares to 126. [Watch both choices](benchmarks/growing-trail/vacated/food-route.mp4) · [Compare the three boards](benchmarks/growing-trail/vacated/)
