@@ -305,6 +305,16 @@ jobs:
           diff -u "$study/forks.json" "$RUNNER_TEMP/flower-junctions.json"
           "$RUNNER_TEMP/ship-motion/bin/python" "$study/check.py" fresh > "$RUNNER_TEMP/may-flower-route.json"
           diff -u "$study/fresh/results.json" "$RUNNER_TEMP/may-flower-route.json"
+      - name: Compare the four contest circuits and the two dated qualification games
+        run: |
+          study=benchmarks/maze-flower-on-battery-route/qualification
+          "$RUNNER_TEMP/ship-motion/bin/python" "$study/check.py" > "$RUNNER_TEMP/flower-qualification.json"
+          diff -u "$study/results.json" "$RUNNER_TEMP/flower-qualification.json"
+      - name: Recompute recording costs and inspect both timing modes in real organizer games
+        run: |
+          study=benchmarks/mapped-practice-clocks
+          "$RUNNER_TEMP/ship-motion/bin/python" "$study/check.py" > "$RUNNER_TEMP/mapped-clocks.json"
+          diff -u "$study/results.json" "$RUNNER_TEMP/mapped-clocks.json"
       - name: Check the two ten-minute maze games and the witnessed charge forecasts
         run: |
           study=benchmarks/maze-charge-shortage

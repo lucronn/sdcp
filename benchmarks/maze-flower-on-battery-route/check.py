@@ -50,7 +50,10 @@ def describe(game):
 def load_game(folder, day, role, ids, packed):
     archive = read(folder / "run.json.gz")
     record = archive["practice"]
-    cap = record["wall_capped_s"]
+    (official,) = archive["official"]
+    cap = official["render_stats"]["wall_capped_s"]
+    if "wall_capped_s" in record:
+        assert record["wall_capped_s"] == cap
     reader = read_game
     if cap is not None:
         from partial import read_capped

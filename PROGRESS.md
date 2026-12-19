@@ -1,5 +1,13 @@
 # Progress log
 
+## Less time logging a move
+
+The new practice recorder cut the CPU used before returning a move from 3.33 to 0.22 microseconds on Mac and from 7.17 to 0.61 on Linux. Writing the final log afterward increased total CPU on both. Mac delivered all 149 maze moves in either mode. Linux delivered 148 with the old writer and 146 with the new one. I left the new mode opt-in. [Both writers, all four games and the timing records](benchmarks/mapped-practice-clocks/)
+
+## Two more full maze games
+
+The April maze player tied the installed contestant on the two older boards, at 352 and 1,504 points. It received all 2,999 turns in each. The four-game Mac circuits delivered 596 of 596 moves both with profiling and without it. Linux delivered 592 with profiling and 593 without. I kept the installed contestant. [Game pictures, missed turns and all six runs](benchmarks/maze-flower-on-battery-route/qualification/)
+
 ## One flower takes April to 10,115
 
 The new player took a step that brought both a flower and a battery closer. Its charge went from 14 to 22 in 1.2 seconds. It finished the April 24 practice at 10,115 points, ahead of its parent's 7,008 and the installed player's 10,030. All 2,999 turns arrived. [See both routes on the same game picture](benchmarks/maze-flower-on-battery-route/) · [Original score display](benchmarks/maze-flower-on-battery-route/2026-04-24/pictures/bb1c5b2aec6a4f4a7e58391c4d40d0658346ac7f3002b8484b3f2632409b6288.jpg)

@@ -1,0 +1,231 @@
+{
+  "hosts": {
+    "mac": {
+      "tests": 350,
+      "writes": {
+        "paired_files": 12,
+        "events_per_file": 596,
+        "canonical_jsonl_sha256": "07421415af71cf0b6fb004b857388979bc6335741c14bcca487137b961d802aa",
+        "median_per_event": {
+          "text": {
+            "record_cpu_us": 3.326,
+            "record_wall_us": 3.326,
+            "export_cpu_us": 0.0,
+            "total_cpu_us": 3.478,
+            "total_wall_us": 3.477
+          },
+          "mapped": {
+            "record_cpu_us": 0.217,
+            "record_wall_us": 0.216,
+            "export_cpu_us": 4.67,
+            "total_cpu_us": 5.208,
+            "total_wall_us": 14.012
+          }
+        },
+        "lower_recording_cpu_pairs": 12,
+        "recording_cpu_reduction_pct": 93.48,
+        "met_recording_target": true
+      },
+      "games": {
+        "text": {
+          "seed": 1899057164,
+          "delivered": 149,
+          "missing": [],
+          "pictured_score": 20,
+          "floor": 4,
+          "food": 5,
+          "gateway_score": 0.0,
+          "callback_errors": 0,
+          "additional_binary_file_bytes": 0,
+          "bad_control_receipts": 0,
+          "refused": 0,
+          "dropped": 0,
+          "organizer_errors": 0,
+          "organizer_dropped": 0,
+          "replaced": 0
+        },
+        "mapped": {
+          "seed": 1899057164,
+          "delivered": 149,
+          "missing": [],
+          "pictured_score": 20,
+          "floor": 4,
+          "food": 5,
+          "gateway_score": 0.0,
+          "callback_errors": 0,
+          "additional_binary_file_bytes": 65560,
+          "bad_control_receipts": 0,
+          "refused": 0,
+          "dropped": 0,
+          "organizer_errors": 0,
+          "organizer_dropped": 0,
+          "replaced": 0
+        }
+      },
+      "paired": {
+        "shared_frames": 149,
+        "same_game_picture": 149,
+        "same_picture_and_action": 149,
+        "timings": {
+          "text": {
+            "relay_ms": {
+              "count": 149,
+              "median_ms": 6.8479,
+              "p95_ms": 10.4162,
+              "over_150_ms": 0
+            },
+            "agent_to_return_ms": {
+              "count": 149,
+              "median_ms": 0.305,
+              "p95_ms": 0.4849,
+              "over_150_ms": 0
+            },
+            "thread_cpu_ms": {
+              "count": 149,
+              "median_ms": 4.7843,
+              "p95_ms": 7.5192,
+              "over_150_ms": 0
+            }
+          },
+          "mapped": {
+            "relay_ms": {
+              "count": 149,
+              "median_ms": 7.0878,
+              "p95_ms": 10.3407,
+              "over_150_ms": 0
+            },
+            "agent_to_return_ms": {
+              "count": 149,
+              "median_ms": 0.3109,
+              "p95_ms": 0.447,
+              "over_150_ms": 0
+            },
+            "thread_cpu_ms": {
+              "count": 149,
+              "median_ms": 4.9732,
+              "p95_ms": 6.8911,
+              "over_150_ms": 0
+            }
+          }
+        }
+      }
+    },
+    "linux": {
+      "tests": 350,
+      "writes": {
+        "paired_files": 12,
+        "events_per_file": 596,
+        "canonical_jsonl_sha256": "07421415af71cf0b6fb004b857388979bc6335741c14bcca487137b961d802aa",
+        "median_per_event": {
+          "text": {
+            "record_cpu_us": 7.165,
+            "record_wall_us": 7.161,
+            "export_cpu_us": 0.0,
+            "total_cpu_us": 7.265,
+            "total_wall_us": 7.26
+          },
+          "mapped": {
+            "record_cpu_us": 0.612,
+            "record_wall_us": 0.608,
+            "export_cpu_us": 9.143,
+            "total_cpu_us": 10.155,
+            "total_wall_us": 10.151
+          }
+        },
+        "lower_recording_cpu_pairs": 12,
+        "recording_cpu_reduction_pct": 91.45,
+        "met_recording_target": true
+      },
+      "games": {
+        "text": {
+          "seed": 1899057164,
+          "delivered": 148,
+          "missing": [
+            300
+          ],
+          "pictured_score": 20,
+          "floor": 4,
+          "food": 5,
+          "gateway_score": 0.0,
+          "callback_errors": 0,
+          "additional_binary_file_bytes": 0,
+          "bad_control_receipts": 0,
+          "refused": 0,
+          "dropped": 0,
+          "organizer_errors": 0,
+          "organizer_dropped": 0,
+          "replaced": 0
+        },
+        "mapped": {
+          "seed": 1899057164,
+          "delivered": 146,
+          "missing": [
+            76,
+            260,
+            344
+          ],
+          "pictured_score": 16,
+          "floor": 4,
+          "food": 4,
+          "gateway_score": 0.0,
+          "callback_errors": 0,
+          "additional_binary_file_bytes": 65560,
+          "bad_control_receipts": 0,
+          "refused": 0,
+          "dropped": 0,
+          "organizer_errors": 0,
+          "organizer_dropped": 0,
+          "replaced": 0
+        }
+      },
+      "paired": {
+        "shared_frames": 145,
+        "same_game_picture": 30,
+        "same_picture_and_action": 19,
+        "timings": {
+          "text": {
+            "relay_ms": {
+              "count": 19,
+              "median_ms": 35.2057,
+              "p95_ms": 97.4608,
+              "over_150_ms": 0
+            },
+            "agent_to_return_ms": {
+              "count": 19,
+              "median_ms": 0.7767,
+              "p95_ms": 11.0606,
+              "over_150_ms": 0
+            },
+            "thread_cpu_ms": {
+              "count": 19,
+              "median_ms": 9.5145,
+              "p95_ms": 62.5185,
+              "over_150_ms": 0
+            }
+          },
+          "mapped": {
+            "relay_ms": {
+              "count": 19,
+              "median_ms": 28.1816,
+              "p95_ms": 197.5264,
+              "over_150_ms": 1
+            },
+            "agent_to_return_ms": {
+              "count": 19,
+              "median_ms": 0.7011,
+              "p95_ms": 5.3517,
+              "over_150_ms": 0
+            },
+            "thread_cpu_ms": {
+              "count": 19,
+              "median_ms": 10.0294,
+              "p95_ms": 23.1535,
+              "over_150_ms": 0
+            }
+          }
+        }
+      }
+    }
+  },
+  "both_recording_targets_met": true
+}
