@@ -1,0 +1,40 @@
+{
+  "parent": "ed44c1c22e7d204c2e011352a31a965731424e459b55f596f20c6733625e66de",
+  "candidate": "2b380a4d95c557b7d4a4751381aaf96506efbc72d9a18efad5fd1e3a664e71aa",
+  "date": "2026-07-23",
+  "game": "off_line",
+  "hosts": [
+    "mac",
+    "linux"
+  ],
+  "game_seconds": 6,
+  "pair_order": [
+    [
+      "trial",
+      "parent"
+    ],
+    [
+      "parent",
+      "trial"
+    ],
+    [
+      "parent",
+      "trial"
+    ],
+    [
+      "trial",
+      "parent"
+    ]
+  ],
+  "practice_flags": [
+    "--hash-frames",
+    "--profile-decisions",
+    "--reuse-tool-catalog"
+  ],
+  "renderer_threads": 1,
+  "polars_threads": 1,
+  "primary": "A first-turn CPU gain on a host requires at least 20 percent lower median participant thread CPU on frame 4 and lower CPU in at least three of the four pairs.",
+  "other_measures": "Record the practice command start, real ready marker and end, full first relay and participant times, CPU, later calls, pictured score, every missing scheduled turn and every refusal, drop and error. Pair the first JPEG bytes within each host. Keep every attempt.",
+  "ordinary": "After the pairs, run the trial once per host on all four ordinary games, 30 game seconds each, on the same date, at normal deadlines. Verify all 596 scheduled turns, both selected controls and the visible outcomes.",
+  "selection": "Consider installation only with a verified reduction in timed decisions, complete valid delivery on both full circuits, preserved external puzzle decisions and no loss on the pictured game outcomes against the installed contestant."
+}
