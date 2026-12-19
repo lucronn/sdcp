@@ -230,6 +230,9 @@ jobs:
           diff -u "$study/ladder-return/second-arena/results.json" "$RUNNER_TEMP/barnyard-second-ladder.json"
           "$RUNNER_TEMP/ship-motion/bin/python" "$study/ladder-return/right-step/verify.py" > "$RUNNER_TEMP/barnyard-right-step.json"
           diff -u "$study/ladder-return/right-step/results.json" "$RUNNER_TEMP/barnyard-right-step.json"
+          "$RUNNER_TEMP/ship-motion/bin/python" -m pip install numpy
+          "$RUNNER_TEMP/ship-motion/bin/python" "$study/sideways-jump/verify.py" > "$RUNNER_TEMP/barnyard-sideways-jump.json"
+          diff -u "$study/sideways-jump/results.json" "$RUNNER_TEMP/barnyard-sideways-jump.json"
       - name: Check the two ten-minute maze games and the witnessed charge forecasts
         run: |
           study=benchmarks/maze-charge-shortage

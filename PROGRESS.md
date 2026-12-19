@@ -1,5 +1,9 @@
 # Progress log
 
+## A sideways jump in Magadeath
+
+SDCP held right for 651 ms and Space for 87 ms. A tower corner moved 14 pixels left and 18 down. It landed back on the same row, 20 pixels left of where it started. The public viewer caught the same landing. [Watch the 8-second spectator replay](benchmarks/barnyard-navigation/sideways-jump/replay.mp4) · [Check the game pictures and physical controls](benchmarks/barnyard-navigation/sideways-jump)
+
 ## CPU sharing and missed contest moves
 
 The four-game circuit finished 103 seconds earlier with a larger CPU share and delivered 592 of 596 moves. The default delivered 593. Across two paired maze repeats the larger share cut the long reply interval by 41% and 43%, with zero and three fewer moves respectively. I kept the default. Six missing turns followed 140–174 ms measured inside the diagnostic handler's final logging interval. [Game results, original replies and timings](benchmarks/practice-cpu-share)

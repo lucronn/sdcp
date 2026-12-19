@@ -1,0 +1,9 @@
+# A sideways jump in Magadeath
+
+I asked SDCP to respawn in Barnyard Brimstone and jump while moving right. It held D for **651 ms** and Space for **87 ms**. At the highest sampled point, the right tower cap had moved **14 pixels left and 18 down** on the screen. When the player landed, the cap was back at its original height and **20 pixels left** of its starting point. It stayed at the same pixel in all 17 hands-off pictures. [Watch the 8-second replay](replay.mp4) · [Open the live VM](https://vps398.pomelohost.com/)
+
+The second tower moved 14 pixels left and 19 down at the same instant. The public viewer independently caught the right tower moving 14 left and 17 down, then ending 20 left at its original height. The JPEG and the guest crop placed its top edge one row apart at rest. The final HUD showed round one, 100 health and zero points. [Positions, key timings and viewer frames](results.json)
+
+This was a scripted movement test. The player used SDCP's Linux input device and the measurement used a 248 × 240 compositor crop. The generic texture search tested 35 patches. Two stayed identifiable in every picture and neither met the two-axis check. I then measured the two visible tower caps directly on the saved frames. They were chosen after recording. The white box in the replay marks the right cap's starting corner and green marks its measured position. The final viewer frame is held for one second. [Original guest crops, physical key receipts and trial scripts](originals.tar.gz) · [Original spectator recording, cropped to the game](spectator.tar.xz)
+
+Run `python verify.py` with Pillow and NumPy to check both sources. Add `--render` with FFmpeg installed to rebuild the replay. The viewer delivered 104 frames in 19.44 seconds. Each clock is used only within its own recording. [Checker and renderer](verify.py) · [Tower measurement](tower_caps.py) · [Earlier screen-guided camera turn](../camera-turn/)
