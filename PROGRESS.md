@@ -1,5 +1,9 @@
 # Progress log
 
+## CPU sharing and missed contest moves
+
+The four-game circuit finished 103 seconds earlier with a larger CPU share and delivered 592 of 596 moves. The default delivered 593. Across two paired maze repeats the larger share cut the long reply interval by 41% and 43%, with zero and three fewer moves respectively. I kept the default. Six missing turns followed 140–174 ms measured inside the diagnostic handler's final logging interval. [Game results, original replies and timings](benchmarks/practice-cpu-share)
+
 ## The July maze player reads the same game with less CPU
 
 Across a full 149-turn game, the 4,266-point player gave every original control and used 27% less navigator CPU on Mac and 37% less on Linux. The filter reused a resized region only when all its contributing pixels matched. Every normalized board matched a fresh resize of the original JPEG. [Seven paired runs on each host and the original pictures](benchmarks/maze-july-board-filter)

@@ -442,6 +442,8 @@ jobs:
           diff -u "$july_filter/qualification.json" "$RUNNER_TEMP/july-filter-qualification.json"
           "$py" "$july_filter/reply.py" > "$RUNNER_TEMP/july-filter-reply.json"
           diff -u "$july_filter/reply.json" "$RUNNER_TEMP/july-filter-reply.json"
+          "$py" benchmarks/practice-cpu-share/check.py > "$RUNNER_TEMP/practice-cpu-share.json"
+          diff -u benchmarks/practice-cpu-share/results.json "$RUNNER_TEMP/practice-cpu-share.json"
           "$py" benchmarks/maze-startup-strip/live.py mac july > "$RUNNER_TEMP/maze-start-strip-july.json"
           diff -u benchmarks/maze-startup-strip/mac-july.json "$RUNNER_TEMP/maze-start-strip-july.json"
           "$py" benchmarks/maze-startup-strip/live.py mac september > "$RUNNER_TEMP/maze-start-strip-september.json"
