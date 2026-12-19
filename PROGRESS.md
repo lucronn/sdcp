@@ -1,5 +1,9 @@
 # Progress log
 
+## Finding the starting pixel again in Magadeath
+
+I picked a brick pillar and asked SDCP to move its edge 16 pixels sideways, then return. In the first arena it followed the wrong brick edge and overshot to 28. In the second it stopped at 13, then returned to exactly pixel 90 in four keypresses and 9.65 seconds. [Watch the return](benchmarks/barnyard-navigation/pillar-return/replay.gif) · [See the overshoot](benchmarks/barnyard-navigation/pillar-return/overshoot.gif) · [Check the game pictures](benchmarks/barnyard-navigation/pillar-return)
+
 ## Floor 52 and 4,056 points in the July maze
 
 The two players made the same first 1,767 decisions. At the floor-49 junction, the selected player went left for a flower and ran out seven moves later. The trial went down for a battery, caught the same flower and reached floor 52. The ten-minute peak rose from **3,577 to 4,056**, with all 2,999 decisions delivered in both runs. [Watch the two players](benchmarks/maze-flower-rescue/replay.gif) · [Check the original pictures and controls](benchmarks/maze-flower-rescue) · [Track qualification](https://github.com/lucronn/sdcp/issues/35)
