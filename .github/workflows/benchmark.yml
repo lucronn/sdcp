@@ -348,6 +348,22 @@ jobs:
             "$py" "$study/${pair%:*}.py" > "$RUNNER_TEMP/paddle-$result.json"
             diff -u "$study/$result.json" "$RUNNER_TEMP/paddle-$result.json"
           done
+      - name: Remeasure the Snake pickups, turn timing and selected notebook
+        run: |
+          study=benchmarks/growing-trail
+          py="$RUNNER_TEMP/ship-motion/bin/python"
+          "$py" -m unittest discover -s "$study" -p 'test_*.py'
+          "$py" "$study/measure_trail.py" > "$RUNNER_TEMP/snake-first.json"
+          diff -u "$study/games.json" "$RUNNER_TEMP/snake-first.json"
+          "$py" "$study/measure_trail.py" --early > "$RUNNER_TEMP/snake-timed.json"
+          diff -u "$study/timed-games.json" "$RUNNER_TEMP/snake-timed.json"
+          "$py" "$study/turns.py" --first > "$RUNNER_TEMP/snake-first-turns.json"
+          diff -u "$study/first-turns.json" "$RUNNER_TEMP/snake-first-turns.json"
+          for pair in turns:turns circuits:circuits qualification:qualification selected:selection; do
+            result="${pair#*:}"
+            "$py" "$study/${pair%:*}.py" > "$RUNNER_TEMP/snake-$result.json"
+            diff -u "$study/$result.json" "$RUNNER_TEMP/snake-$result.json"
+          done
       - name: Replay first-click diagrams, both interrupted games and the organizer circuits
         run: |
           study=benchmarks/pictured-toggle-puzzle/tile-diagrams

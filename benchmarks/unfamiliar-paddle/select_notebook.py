@@ -18,8 +18,21 @@ def digest(path):
     return sha256(path.read_bytes()).hexdigest() if path.is_file() else None
 
 
-def register(project, notebook, staged, circuit, proof, host, preview):
-    ids = read(proof / "short-identity.json")
+def register(
+    project,
+    notebook,
+    staged,
+    circuit,
+    proof,
+    host,
+    preview,
+    *,
+    identity_file="short-identity.json",
+    module="paddle.py",
+    stage_file="stage.json",
+    receipt_prefix="unfamiliar-paddle",
+):
+    ids = read(proof / identity_file)
     decision = read(proof / "qualification.json")
     assert decision["selection_supported"] and all(decision["criteria"].values())
     assert ids["candidate"] == decision["candidate"] == digest(notebook)
@@ -35,24 +48,24 @@ def register(project, notebook, staged, circuit, proof, host, preview):
         read(circuit / "notebook/listening.json")["notebook_sha256"] == ids["candidate"]
     )
     assert (
-        digest(circuit / "notebook/paddle.py") == ids["module"]
+        digest(circuit / "notebook" / module) == ids["module"]
         and digest(circuit / "notebook/agent.py") == ids["agent"]
     )
     assert (
         sum(e["steps"] for e in actual["episodes"])
         == decision["hosts"][host]["all_game_turns"][1]
     )
-    stage = read(proof / "stage.json")
-    assert stage["rebuilt_notebook"] == ids["candidate"]
+    stage = read(proof / stage_file)
+    assert stage.get("rebuilt_notebook", stage.get("candidate")) == ids["candidate"]
     expected = {
         "agent.py": ids["agent"],
-        "paddle.py": ids["module"],
+        module: ids["module"],
         "build_submission.py": stage["builder_after"],
     }
     assert all(digest(staged / name) == value for name, value in expected.items())
     parents = {
         "agent.py": read(proof / "circuits.json")[host]["control"]["served"]["agent"],
-        "paddle.py": None,
+        module: None,
         "build_submission.py": stage["builder_before"],
     }
     with (registry / ".qualify.lock").open("a") as lock:
@@ -70,7 +83,7 @@ def register(project, notebook, staged, circuit, proof, host, preview):
                 for k in expected
             )
             source_files = {
-                k: staged / k for k in ("paddle.py", "agent.py", "build_submission.py")
+                k: staged / k for k in (module, "agent.py", "build_submission.py")
             }
         receipt = dict(
             host=host,
@@ -108,7 +121,7 @@ def register(project, notebook, staged, circuit, proof, host, preview):
                 )
                 writes.append((tmp / name, dest))
             writes.append(
-                (tmp / "receipt", folder / ("unfamiliar-paddle-" + host + ".json"))
+                (tmp / "receipt", folder / (receipt_prefix + "-" + host + ".json"))
             )
             changed = []
             try:

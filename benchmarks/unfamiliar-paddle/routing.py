@@ -11,13 +11,13 @@ import sys
 from PIL import Image
 
 
-def source_scope(parent, candidate):
+def source_scope(parent, candidate, added_cell="paddle"):
     def modules(path):
         cells = json.loads(path.read_bytes())["cells"]
         return {cell["id"]: "".join(cell["source"]) for cell in cells}
 
     a, b = modules(parent), modules(candidate)
-    assert set(b) - set(a) == {"paddle"} and set(a) <= set(b)
+    assert set(b) - set(a) == {added_cell} and set(a) <= set(b)
     assert [cell for cell in a if a[cell] != b[cell]] == ["agent"]
     trees = [ast.parse(modules["agent"].split("\n", 1)[1]) for modules in (a, b)]
     classes = [
