@@ -29,14 +29,17 @@ def snapshot(project, host, prefix, rebuilt=None):
     )
 
 
-def check(study=HERE, previous=HERE.parent):
+def check(study=HERE, previous=HERE.parent, *, module_name="growing_trail"):
     from circuits import circuit
 
     choice = json.loads((study / "qualification.json").read_bytes())
     frozen = json.loads((study / "identity.json").read_bytes())
     promoted = choice["selection_supported"]
     selected = frozen["candidate"] if promoted else frozen["parent"]
-    module = frozen["module"] if promoted else frozen["parent_module"]
+    module = frozen["module"] if promoted else frozen.get("parent_module")
+    if module is None:
+        module = json.loads((previous / "identity.json").read_bytes())["module"]
+    agent = frozen["agent"] if promoted else frozen.get("parent_agent", frozen["agent"])
     proof = (study if promoted else previous) / "qualification.json"
     hosts = {}
     for host in ("mac", "linux"):
@@ -56,8 +59,8 @@ def check(study=HERE, previous=HERE.parent):
             study / "selected" / (host + ".tar.xz"), selected, {"blarglike"}, 6
         )
         assert (
-            report["served"]["growing_trail"] == module
-            and report["served"]["agent"] == frozen["agent"]
+            report["served"][module_name] == module
+            and report["served"]["agent"] == agent
         )
         maze = report["games"]["blarglike"]
         assert maze["turns"] + maze["missed"] == 29 and not any(

@@ -54,11 +54,8 @@ def ordinary_measures(directory, ids, ordinary):
                         {game},
                         30,
                     )
-                    expected_module = ids[
-                        "module" if role == "trial" else "parent_module"
-                    ]
-                    assert sample["served"]["agent"] == ids["agent"]
-                    assert sample["served"]["growing_trail"] == expected_module
+                    # The first circuits already verified each role's notebook and modules.
+                    assert sample["served"] == records[role]["served"]
                     g = sample["games"][game]
                     assert g["seed"] == a["seed"] and not any(
                         g[k] for k in ("refused", "dropped", "errors")

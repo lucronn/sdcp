@@ -10,6 +10,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            benchmarks/falling-blocks
+            benchmarks/growing-trail
+            benchmarks/unfamiliar-paddle
       - name: Reconstruct complete rows from the four falling-block games
         run: |
           study=benchmarks/falling-blocks/placement
@@ -19,6 +24,16 @@ jobs:
           "$py" -m unittest discover -s "$study" -p 'test_*.py'
           "$py" "$study/check_games.py" > "$RUNNER_TEMP/block-games.json"
           diff -u "$study/games.json" "$RUNNER_TEMP/block-games.json"
+      - name: Recheck the four ordinary games and the active notebooks on both hosts
+        run: |
+          study=benchmarks/falling-blocks/placement
+          py="$RUNNER_TEMP/falling-blocks/bin/python"
+          "$py" "$study/qualify.py" ordinary > "$RUNNER_TEMP/block-ordinary.json"
+          diff -u "$study/ordinary.json" "$RUNNER_TEMP/block-ordinary.json"
+          "$py" "$study/qualify.py" decision > "$RUNNER_TEMP/block-qualification.json"
+          diff -u "$study/qualification.json" "$RUNNER_TEMP/block-qualification.json"
+          "$py" "$study/qualify.py" installed > "$RUNNER_TEMP/block-selection.json"
+          diff -u "$study/selection.json" "$RUNNER_TEMP/block-selection.json"
       - name: Reconstruct the cleared rows in the ten-minute comparison
         run: |
           study=benchmarks/falling-blocks/placement/endurance

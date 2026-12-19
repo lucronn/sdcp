@@ -13,7 +13,6 @@ def archived_player(runtime, kit, source, ids):
     sys.path[:0] = [str(runtime), str(kit)]
     from agent import Agent
     import growing_trail
-    from gga.protocol import Observation, tools
 
     files = contents(source)
     served = json.loads(files["served.json"])
@@ -22,6 +21,13 @@ def archived_player(runtime, kit, source, ids):
         and served["growing_trail"] == ids["module"]
         and served["agent"] == ids["agent"]
     )
+    catalog, records = gateway_observations(files)
+    return Agent(), growing_trail, catalog, records, served
+
+
+def gateway_observations(files):
+    from gga.protocol import Observation, tools
+
     records = json.loads(files["pictures.json"])
     replies = list(map(json.loads, files["turns.jsonl"].splitlines()))
     duration = json.loads(files["practice.json"])["game_s"]
@@ -46,4 +52,4 @@ def archived_player(runtime, kit, source, ids):
                 row,
             )
 
-    return Agent(), growing_trail, catalog, observations(), served
+    return catalog, observations()
