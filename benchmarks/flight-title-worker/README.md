@@ -1,0 +1,11 @@
+# Start the flight decoder when the game needs it
+
+The player clicked Play twice, then spent nine decisions steering. None of those eleven actions used an older picture. The selected notebook nevertheless started its background JPEG worker on the first click. The trial reads the current picture first until a decision actually needs the worker. From then on it uses the existing parallel decoder. [The small participant change](decoder.patch) · [Selection criteria recorded before timing](https://github.com/lucronn/sdcp/issues/22#issuecomment-7862256098)
+
+## Mac replay
+
+The trial reproduced all 295 complete organizer actions from the two recorded games. Across seven alternating pairs, the two title clicks used **46.41% less process CPU**. Elapsed time through the first ten decisions fell **9.22%**. Each comparison used the same frozen inputs and counted outstanding decoder work in process CPU. Twenty-seven existing flight tests also passed. [Paired results](mac-summary.json) · [All timing samples](mac.json) · [Native test output](mac-existing.txt)
+
+The first action that needed the older picture came on frame 48, at 2.4 game seconds. In a separate measurement I let the previous decoder job finish between calls. The selected player queued twelve jobs through frame 48, the trial one. Starting the worker on that turn cost time. On the Mac recording the callback took 2.64 ms instead of 1.20 ms. On the Linux recording played back on the Mac it took 2.30 ms instead of 1.34 ms. [Complete first-use timings](first-use-mac.json)
+
+Both versions were rebuilt from the frozen notebook. The input archive contains the actual tool lists, action receipts and JPEG strips from both recorded practice games. Run `python check.py mac` to reproduce the summary from the archived clocks and actions. Run `python paired.py HOST PARENT_RUNTIME TRIAL_RUNTIME ORGANIZER INPUTS` and `python first_use.py` with the same arguments to rerun native timing. The [shared notebook builder](../racing-reserve/build.py) takes this folder as `--evidence` and `--patch decoder.patch`. [Frozen identities](identity.json) · [Original observation archive](https://github.com/lucronn/sdcp/releases/download/flight-decode-inputs/flight-decode-inputs.tar.gz)

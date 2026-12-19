@@ -13,7 +13,7 @@ from history import GAME, HERE, opening
 PARTS = ("prepare_ns", "ready_to_agent_ns", "agent_ns", "agent_to_return_ns")
 
 
-def measure(path, order):
+def measure(path, order, *, participant=None, host="linux"):
     with tarfile.open(path) as records:
         def read(name):
             return records.extractfile(name).read()
@@ -29,13 +29,15 @@ def measure(path, order):
         assert [row["game_id"] for row in parquet] == names
         events = iter(rows("agent-timings.jsonl"))
         result = {"order": names, "games": {}}
-        identity = json.loads((HERE.parent / "maze-startup-strip/identity.json").read_bytes())
+        if participant is None:
+            identity = json.loads((HERE.parent / "maze-startup-strip/identity.json").read_bytes())
+            participant = (identity["candidate"], identity["candidate_agent"])
+        assert host in ("linux", "mac")
         for game, info, parquet_row in zip(names, official, parquet, strict=True):
             turns = rows(game + "/turns.jsonl")
             clocks = rows(game + "/decision-timings.jsonl")
             receipt = json.loads(read(game + "/practice.json"))
-            assert receipt["notebook_sha256"] == identity["candidate"]
-            assert receipt["source_sha256"] == identity["candidate_agent"]
+            assert (receipt["notebook_sha256"], receipt["source_sha256"]) == participant
             assert receipt["game"] == game and receipt["game_s"] == info["elapsed_s"] == 30
             assert info["status"] == "ok" and receipt["practice_date"] == "2026-07-23"
             assert info["seed"] == receipt["seed"] and parquet_row == receipt["gateway_row"]
@@ -80,11 +82,11 @@ def measure(path, order):
                 first = opening(turns, receipt, info)
                 new_hash = sha256(read("opening.jpg")).hexdigest()
                 assert new_hash == first["opening_sha256"]
-                same_photo = new_hash == sha256((HERE / "linux-opening.jpg").read_bytes()).hexdigest()
+                same_photo = new_hash == sha256((HERE / (host+"-opening.jpg")).read_bytes()).hexdigest()
                 same_click = first["tool"] == "click" and first["params"] == {"x": 796, "y": 628}
                 first_clock = clocks[0]
                 result["opening"] = dict(**first, same_picture=same_photo, same_click=same_click,
-                                         intervals_ms={k: round(first_clock["intervals"][k]/1e6, 3) for k in PARTS},
+                                         intervals_ms={k.removesuffix("_ns"): round(first_clock["intervals"][k]/1e6, 3) for k in PARTS},
                                          agent_thread_cpu_ms=round(first_clock["agent_thread_cpu_ns"]/1e6, 3),
                                          timely_repeat=same_photo and same_click and first["next_frame"] == 8 and first["relay_ms"] <= 150)
         assert next(events, None) is None

@@ -4,6 +4,10 @@
 
 After 1,845 identical decisions, the trial took the flower from the other side. It picked up a battery and two more flowers before leaving the room with 14 charge. The previous player had five. The trial reached floor 54 instead of 52, scored 4,266 instead of 4,056 and delivered all 2,999 decisions in the ten-minute practice. [Watch both runs (13 seconds)](benchmarks/maze-intercept-exit/played.mp4) · [Check the original game pictures and receipts](benchmarks/maze-intercept-exit#the-ten-minute-july-result)
 
+## Skip eleven unused flight picture jobs at startup
+
+On the Mac the flight trial preserved all 295 recorded decisions and used 46% less process CPU for the first two Play clicks. It started its decoder on the first decision that used the older picture, at 2.4 game seconds. That callback cost roughly one extra millisecond. [Full actions and paired timings](benchmarks/flight-title-worker)
+
 ## April matched all 2,999 decisions after the July maze improvement
 
 The 4,266-point July notebook reproduced every picture and action of the 352-point April game. Its Linux four-game circuit delivered 595 of 596 decisions. The one missing slot followed a 182 ms maze reply. [April score and full-game comparison](benchmarks/maze-intercept-exit/mac-april.json) · [Linux circuit](benchmarks/maze-intercept-exit/linux-circuit.json)

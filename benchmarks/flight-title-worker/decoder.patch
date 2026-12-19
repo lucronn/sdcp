@@ -1,0 +1,21 @@
+--- a/agent.py
++++ b/agent.py
+@@ -5523,7 +5523,8 @@
+             dungeon_action = self.dungeon.step(obs, require_match=True)
+             if dungeon_action is not None:
+                 return dungeon_action
+-        decoded = self.prepare_flight_frame(obs)
++        # A title click only uses the current picture. Create the worker on first use.
++        decoded = self.prepare_flight_frame(obs) if self.frame_decoder is not None else None
+         choice = self.choose(obs.image, obs.info, consecutive=consecutive)
+         if choice.reason == 'unrecognized game':
+             return Action(*self.unfamiliar.decide(obs))
+@@ -5535,6 +5536,8 @@
+             if not keys and not (obs.held.get('buttons') or obs.held.get('keys')):
+                 return Action('skip', {})
+             return Action('sequence', {'steps': [{'keys': keys, 'buttons': [], 'duration_frames': 0}]})
++        if self.frame_decoder is None:
++            decoded = self.prepare_flight_frame(obs)
+         steps = [{'keys': keys, 'buttons': ['left'], 'x': x, 'y': y, 'duration_frames': 1}
+                  for x, y in self.pointer_positions(obs, choice.point, decoded=decoded)]
+         steps[-1]['duration_frames'] = 0
