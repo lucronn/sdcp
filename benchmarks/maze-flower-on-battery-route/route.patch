@@ -1,0 +1,32 @@
+--- a/agent.py
++++ b/agent.py
+@@ -1537,0 +1538,26 @@
++def flower_on_battery_route(cells, batteries, player, destination, stairs, charge):
++    """Check whether this approach to a flower also shortens an affordable walk to a battery."""
++    if not batteries or cells[destination] != '.' or any(c not in '#.@bf>' for c in cells):
++        return False
++    ground = list(cells)
++    ground[stairs] = '#'
++    routes = dungeon_routes(ground, player)
++    affordable = {b: routes[b][0] for b in batteries if b in routes and routes[b][0] < charge}
++    if not affordable:
++        return False
++    horizon = min(5, charge)
++    drift_walls = tuple(2 if i == stairs else int(c == '#') for i, c in enumerate(cells))
++    _, success_after = flower_intercept_board(drift_walls)
++    for flower, (distance, _) in routes.items():
++        if cells[flower] != 'f' or distance > 2 * horizon - 1:
++            continue
++        from_flower = dungeon_routes(ground, flower)
++        if destination not in from_flower or from_flower[destination][0] + 1 != distance:
++            continue
++        on_route = any(b in from_flower and distance + from_flower[b][0] == length
++                       for b, length in affordable.items())
++        if on_route and success_after(destination, flower, horizon) >= .55:
++            return True
++    return False
++
++
+@@ -1547,0 +1574,2 @@
++    if after == 0 and flower_on_battery_route(cells, batteries, player, destination, stairs, charge):
++        return rescue
