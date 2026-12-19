@@ -1,0 +1,42 @@
+{
+  "parent": "5b1da6dbd7cb1e37b49e683a80345ceb1c4f1f37cc500f7b56c6a420b57aa039",
+  "parent_agent": "c467086bdc7dabc7275951e262e605ab4fa5955120624b87ad06fb211ff8e698",
+  "candidate": "d1bf3be8bcfb19681be130a302716d1fa3f416a40dd3161ca7f2bd4a52436826",
+  "candidate_agent": "b4d95e9927597302ec8e2e7cba43fc7c4ef4f928ce2eaac3d1a0bd99e6a13e46",
+  "date": "2026-07-23",
+  "game": "off_line",
+  "hosts": [
+    "mac",
+    "linux"
+  ],
+  "game_seconds": 6,
+  "pair_order": [
+    [
+      "trial",
+      "parent"
+    ],
+    [
+      "parent",
+      "trial"
+    ],
+    [
+      "parent",
+      "trial"
+    ],
+    [
+      "trial",
+      "parent"
+    ]
+  ],
+  "practice_flags": [
+    "--hash-frames",
+    "--profile-decisions",
+    "--reuse-tool-catalog"
+  ],
+  "renderer_threads": 1,
+  "polars_threads": 1,
+  "primary": "Each host must show at least 15% lower median first-title participant thread CPU and lower CPU in at least three of four pairs. The trial must also reduce the median sum of participant thread CPU over the opening through the first non-menu gameplay observation on each host. Compare pairs with the same initial frames and pictures for that sum; require at least three matched pairs. Report missing or divergent first gameplay frames separately and also show all unfiltered starts.",
+  "reproduction": "Use the normal build, official organizer and unmodified clocks. Check the strict 500/501 and 80/81 thresholds against the installed reader, restart and missing-road cases. Retain the frames and clocks across the transition and the pictured scores.",
+  "ordinary": "After the starts run the trial once per host for 30 game seconds on each of the four organizer games at normal deadlines. Compare the same-host installed July 23 control, game outcomes, accepted actions and all missing turns.",
+  "selection": "Only consider installation if both CPU tests pass on both hosts, all short runs use valid controls without a lower paired score, ordinary game outcomes meet or exceed the existing same-host outcomes, and both full circuits deliver all 596 scheduled turns with no errors, replacements or drops. Retain all first attempts."
+}

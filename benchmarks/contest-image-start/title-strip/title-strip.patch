@@ -1,0 +1,29 @@
+--- a/agent.py
++++ b/agent.py
+@@ -779,0 +780 @@
++
+@@ -780,0 +782 @@
++RACE_TITLE_BOX = (30, 8, 226, 50)
+@@ -781,0 +784,7 @@
++
++def race_title_present(image):
++    strip = image.crop(RACE_TITLE_BOX)
++    difference = ImageChops.subtract(strip.getchannel('B'), strip.getchannel('R'))
++    return sum(difference.histogram()[81:]) > 500
++
++
+@@ -789,3 +798,8 @@
+-    colors = race_colors(image)
+-    # Only the menu has large blue lettering across the top of the field.
+-    if colors.menu_blue.crop((30, 8, 226, 50)).histogram()[255] > 500:
++    # At startup there is no car to locate on a title picture.
++    colors = None
++    if scroll is None or scroll.next_car is None:
++        menu = race_title_present(image)
++    else:
++        colors = race_colors(image)
++        menu = colors.menu_blue.crop(RACE_TITLE_BOX).histogram()[255] > 500
++    if menu:
+@@ -794,0 +809,2 @@
++    if colors is None:
++        colors = race_colors(image)
