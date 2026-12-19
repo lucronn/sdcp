@@ -4,6 +4,10 @@
 
 SDCP stepped left until a ladder rail moved ten pixels. It took two right steps, measuring after each one, and returned both rails to exactly their starting pixels in 7.62 seconds. In the same round a jump moved the near wall twice as far as the back wall. [Watch the round](benchmarks/barnyard-navigation/ladder-return/replay.mp4) · [Check the original game pictures](benchmarks/barnyard-navigation/ladder-return)
 
+## A different July move reaches the same score
+
+After 1,833 identical pictures and decisions the trial went right where the parent went down. Six moves later both were back on the same square. Both caught the same flower, carried five charge to the next floor and reached the identical 4,056-point picture at 388.4 game seconds. The trial missed one later turn. [See the two played routes](benchmarks/maze-flower-approach/played-routes.png) · [Check the complete Mac run and the capped Linux attempt](benchmarks/maze-flower-approach#what-happened-when-the-trial-played)
+
 ## Reading the score strip while the maze opens
 
 The Mac player used 80 ms of CPU through its first July move, down from 154 ms in five paired replays. September went from 133 to 70 ms. Both players returned every recorded move. Two fresh July games reached 20 points, with 75 versus 131 ms of CPU through the first arrow. [See the pictures and timing](benchmarks/maze-startup-strip) · [Check the live July games](benchmarks/maze-startup-strip/mac-july.json)
@@ -29,7 +33,7 @@ The floor-49 trial reached floor 32 with 47 food, the same September score as th
 
 ## A different arrow after 1,833 identical July moves
 
-The frozen maze trial chooses right at the floor-50 flower fork. Mac and Linux replayed the same first 1,833 controls, then changed the same down arrow. April and September kept every recorded control. The ordinary July game is running. [Check the pictured fork and three replays](benchmarks/maze-flower-approach) · [Registered score test](https://github.com/lucronn/sdcp/issues/36#issuecomment-7861625218)
+The frozen maze trial chooses right at the floor-50 flower fork. Mac and Linux replayed the same first 1,833 controls, then changed the same down arrow. April and September kept every recorded control. The completed game tied the parent at 4,056. [Check the pictured fork and three replays](benchmarks/maze-flower-approach) · [Registered score test](https://github.com/lucronn/sdcp/issues/36#issuecomment-7861625218)
 
 ## Timing the six missing Linux game decisions
 

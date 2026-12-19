@@ -2,7 +2,15 @@
 
 The 4,056-point July maze player went down on floor 50. Right would have put it the same distance from every pictured flower and kept an exit worth seven charge instead of five. The new notebook takes right on the original game picture. Both native builds first change that arrow after **1,833 identical July controls**. [See the two routes](../maze-flower-rescue/floor-52/approaches.png) · [Follow the registered ordinary game](https://github.com/lucronn/sdcp/issues/36#issuecomment-7861625218)
 
-The frozen participant keeps every control on the recorded April and September histories, 2,999 and 2,997 respectively. The July replay stops at the first changed key. Continuing to feed it the old player's pictures would show what happened after the wrong key. As a separate check I let the trial suggest keys and sent the parent key each time. It suggested a different arrow at frames 7,336 and 7,344. An ordinary July run must establish whether the new move actually catches a flower or raises the score.
+The frozen participant keeps every control on the recorded April and September histories, 2,999 and 2,997 respectively. The July replay stops at the first changed key. Continuing to feed it the old player's pictures would show what happened after the wrong key. As a separate check I let the trial suggest keys and sent the parent key each time. It suggested a different arrow at frames 7,336 and 7,344. The registered July game below tests whether the new move catches a flower or raises the score.
+
+## What happened when the trial played
+
+The first 1,833 game pictures and controls matched. On the next picture the parent pressed down and the trial pressed right. The two players took different paths for six moves, then reached the same square with three charge. Both caught the same flower and entered floor 51 with five charge. Their next 407 pictures and controls matched from the reunion, including the identical 4,056-point picture on floor 52 at 388.4 game seconds. [See both played routes](played-routes.png) · [Check the full Mac game](mac-july.json)
+
+The trial received 2,998 of 2,999 scheduled turns. It missed frame 9,012 on a later attempt. Its HUD peak tied the parent, so it missed the July score and delivery thresholds. The organizer returned an empty raw score and wrote 0.0 to the Parquet row. The retained July package contains the official summary, the turn ledger, the Parquet row and the original pictures used to verify each attempt and the fork. [Mac checker](played.py) · [Original evidence](mac-july)
+
+On Linux the organizer reached its 840-second wall-clock limit after 165.8 game seconds. The VM delivered 823 turns and missed five before the cutoff. Its highest pictured score was 660 on floor 20. The run ended before the fork. [Linux report](linux-july.json) · [Wall-capped originals](linux-capped)
 
 The chooser runs inside the existing low-charge flower chase. It compares two empty first steps only when the adjacent-resource, parity and short-intercept rules have left the choice open. Every pictured flower needs the same path distance after both moves. The preferred move must keep the best positive charge remaining at the stairs. The usual reversal, reserve and input acknowledgement logic still runs. [Participant patch](approach.patch) · [Six protected cases](cases.py)
 
