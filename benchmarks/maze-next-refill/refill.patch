@@ -1,0 +1,157 @@
+--- a/agent.py
++++ b/agent.py
+@@ -1855,12 +1855,15 @@
+     """Carry the cost of an observed failed room back across verified crossings."""
+     def __init__(self):
+         self.targets = {}
++        self.successors = {}
+         self.crossings = deque(maxlen=24)
+         self.target = None
++        self.next_price = None
+ 
+     def reset_chain(self):
+         self.crossings.clear()
+         self.target = None
++        self.next_price = None
+ 
+     @staticmethod
+     def opening_key(opening):
+@@ -1869,9 +1872,44 @@
+ 
+     def enter(self, opening):
+         self.target = self.targets.get(self.opening_key(opening))
+-
+-    def complete_room(self, opening, gain):
++        prior = self.successors.get(opening)
++        self.next_price = prior[1] if prior is not None else None
++
++    @staticmethod
++    @lru_cache(maxsize=96)
++    def refill_price(board):
++        if (len(board) != 600 or board.count('@') != 1 or board.count('>') != 1
++                or board.count('b') > 5 or not set(board) <= set('#.@fb>')):
++            return None
++        player, stairs = board.index('@'), board.index('>')
++        moves = dungeon_routes(board, player)
++        if stairs not in moves:
++            return None
++        cost = moves[stairs][0]
++        for cell, (distance, _) in moves.items():
++            if board[cell] == 'b':
++                cost = min(cost, distance)
++            elif board[cell] == 'f':
++                cost = min(cost, (distance + 2) // 2)
++        if not 2 <= cost <= 50:
++            return None
++        walls = bytes(c == '#' for c in board)
++        batteries = tuple(i for i, c in enumerate(board) if c == 'b')
++        return cost if _waypoint_charge(walls, batteries, player, stairs, cost)[0] > 0 else None
++
++    def complete_room(self, opening, gain, successor=None):
+         self.crossings.append((self.opening_key(opening), gain))
++        if successor is None or successor[0] != opening[0] + 1:
++            return
++        board = successor[1]
++        entry = self.opening_key(successor), self.refill_price(board)
++        if opening in self.successors:
++            if self.successors[opening] != entry:
++                self.successors[opening] = None
++        else:
++            if len(self.successors) >= 96:
++                del self.successors[next(iter(self.successors))]
++            self.successors[opening] = entry
+ 
+     @staticmethod
+     def minimum_charge(board, target):
+@@ -1907,7 +1945,8 @@
+ 
+     def route(self, cells, player, stairs, charge, proposed, headings):
+         target = self.target
+-        if target is None or not 0 < charge <= 50 or proposed not in DUNGEON_KEYS:
++        if ((target is None and self.next_price is None) or not 0 < charge <= 50
++                or proposed not in DUNGEON_KEYS):
+             return None
+         batteries = tuple(i for i, cell in enumerate(cells) if cell == 'b')
+         if len(batteries) > 5:
+@@ -1916,15 +1955,21 @@
+         neighbors = dungeon_passages(walls)[player]
+         adjacent = next((key for cell, key in neighbors if cells[cell] == 'f'), None)
+         if adjacent:
+-            return adjacent
++            return adjacent if target is not None else None
+         budget, first, recharge = dungeon_charge_plan(walls, batteries, player, stairs, charge)
+-        if budget < target:
++        protected = self.next_price if first and self.next_price is not None and budget >= self.next_price else None
++        if target is None and protected is None:
++            return None
++        if target is not None and budget < target:
+             harvest = rescue_flower(cells, player, stairs, charge, headings, minimum_chance=.35)
+-            if harvest:
+-                return harvest
+             if first is None:
+-                return recharge or proposed
+-            return equal_charge_flower(cells, player, stairs, charge, batteries, walls, first)
++                return harvest or recharge or proposed
++            proposed = harvest or equal_charge_flower(cells, player, stairs, charge, batteries, walls, first)
++            if protected is None or proposed == first:
++                return proposed
++            target = protected
++        elif protected is not None:
++            target = max(target or 0, protected)
+         dest = next((cell for cell, key in neighbors if key == proposed), player)
+         pickup = dest in batteries
+         after = min(49, charge + 5) if pickup else charge - 1
+@@ -1948,6 +1993,8 @@
+         self.food = None
+         self.frame = None
+         self.cadence = None
++        self.trusted_crossing = False
++        self.last_hud_floor = None
+         self.override = None
+ 
+     def choose(self, opening, charge):
+@@ -1972,10 +2019,18 @@
+         frame = getattr(obs, 'frame', None)
+         cadence = (getattr(obs, 'info', None) or {}).get('grid_frames')
+         prior = getattr(obs, 'last_action', None) or {}
++        previous_hud_floor = self.last_hud_floor
++        self.last_hud_floor = hud.get('floor') if hud else None
+         clean = (type(frame) is int and type(cadence) is int and cadence > 0
+                  and self.frame is not None and cadence == self.cadence and frame == self.frame + cadence
+                  and prior.get('ok') is True and prior.get('frame') == frame
+                  and not any(prior.get(k) for k in ('dropped', 'error', 'notice', 'replaced')))
++        sent, received = prior.get('run_frame'), prior.get('received_frame')
++        timely = (clean and type(sent) is int and type(received) is int
++                  and self.frame < sent <= received <= frame)
++        if not timely:
++            self.trusted_crossing = False
++            self.reserves.next_price = None
+         self.frame, self.cadence = frame, cadence
+         if not clean:
+             self.reserves.reset_chain()
+@@ -1999,16 +2054,22 @@
+             self.visit = self.override = self.floor = None
+         if floor != self.floor:
+             crossing = self.floor is not None and floor == self.floor + 1 and clean
++            opening = (floor, ''.join(cells)) if crossing and set(cells) <= set('#.@fb>') else None
++            immediate = timely and previous_hud_floor == self.floor
+             if crossing and self.visit is not None:
+-                self.reserves.complete_room(self.visit[0], charge - self.visit[3])
++                successor = opening if self.trusted_crossing and immediate else None
++                self.reserves.complete_room(self.visit[0], charge - self.visit[3], successor)
+                 self.finish(food, charge)
+             else:
+                 self.reserves.reset_chain()
+             self.reserves.target = None
++            self.reserves.next_price = None
+             self.visit = self.override = None
+-            if crossing and set(cells) <= set('#.@fb>'):
+-                opening = floor, ''.join(cells)
++            self.trusted_crossing = bool(opening and immediate)
++            if opening is not None:
+                 self.reserves.enter(opening)
++                if not immediate:
++                    self.reserves.next_price = None
+                 selected = self.choose(opening, charge)
+                 self.override = selected if selected != base else None
+                 self.visit = opening, self.override or base, food, charge

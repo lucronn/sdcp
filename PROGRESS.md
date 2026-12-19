@@ -1,5 +1,9 @@
 # Progress log
 
+## Remembering a battery from the previous attempt
+
+In July the selected player reached a room with two charge. The nearest battery was three moves away. It had seen that room before. I built a notebook that carries the price back to the fork. After 2,233 matching July decisions, both native builds turned down where the selected player went up. I registered the full-game test and queued a fresh July run. [See the two choices](benchmarks/maze-next-refill/junctions.json) · [Follow the fresh comparison](https://github.com/lucronn/sdcp/issues/34)
+
 ## Eight moves saved on the September stairs
 
 The selected player walked nine moves to reach the next floor. The battery trial took one and arrived with two more charge. Three moves later both showed 49 charge. The next 1,356 pictures and controls matched, including the 1,504-point peak. [See the two routes](benchmarks/maze-battery-distance/september-shortcut.png) · [Check the original game evidence](benchmarks/maze-battery-distance/september-exit.json)
