@@ -1,5 +1,9 @@
 # Progress log
 
+## Catching a sideways overshoot in Barnyard Brimstone
+
+I gave the player two 0.46-second strafes. One moved the crate 16 pixels and took one correction to undo. The other moved it 34 pixels. SDCP overshot, saw the crate on the other side and reversed. That took five corrections. The crate edge started at pixel 53 and finished at 52 on both runs. [Watch the two attempts](benchmarks/barnyard-navigation/strafe-overshoot/replay.gif) · [Check the original frames and controls](benchmarks/barnyard-navigation/strafe-overshoot)
+
 ## Strafing by a crate in Barnyard Brimstone
 
 A step sideways moved a far pillar three pixels and a nearby crate edge 16 pixels. I gave SDCP the crate to steer by. It stepped right, measured the change and brought the tracked patch back within one pixel. Then it did the same from the left. I checked both returns against the crate edge in the original game pictures. [Watch both strafes](benchmarks/barnyard-navigation/crate-and-pillar/strafe.gif) · [Measurements and controls](benchmarks/barnyard-navigation/crate-and-pillar)
