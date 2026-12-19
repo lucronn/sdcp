@@ -1,0 +1,17 @@
+# Reading the maze while the title clears
+
+On the Mac, the selected player used **154 ms of CPU** to reach its first playable July move. The trial used **80 ms**. In September it went from **133 to 70 ms**. These are medians from five alternating pairs of replays. Both players returned the original controls on all 24 recorded decisions on each date, including eight decisions after the first down arrow. [Measured openings](mac-result.json) · [Original game pictures](opening-pictures.tar.gz)
+
+![Two July game pictures with the score strip outlined, and CPU time through the first playable arrow](opening.png)
+
+The previous Linux timing run lost frame 16 after a 153 ms decision on frame 12. The maze was still opening. Space had been acknowledged and the retry was two seconds away from the original keypress. During that interval, the trial reads only the top 40 rows with the existing JPEG decoder and HUD reader. If it finds no counters, it can return the ordinary skip. A valid HUD, a missing acknowledgement, an unsupported picture or a due retry calls the full reader. On both dates it handled the original retry on frame 44 and the original first arrow on frame 64. The older Linux player's 153 ms spike did not recur in these Mac replays. [Historical Linux clocks](../maze-flower-rescue/scheduler) · [Participant patch](startup.patch) · [Registered thresholds](https://github.com/lucronn/sdcp/issues/22#issuecomment-7861674860)
+
+## Ordinary Mac games
+
+In a fresh pair of 30-second July games, both players sent the first arrow at 3.2 game seconds and scored 20. The selected player used 131 ms of CPU through that arrow and the trial used 75 ms. Their first 31 game pictures and replies matched. The selected game missed frame 128. The trial received all 149 decisions. Both fresh openings matched all 24 pictures and controls used in the July replay. A separate long practice was active on this Mac during the pair. [July game receipts and both score pictures](mac-july.json)
+
+## Verification
+
+The Mac passed eight targeted cases and 76 existing maze and dungeon tests with all six notebook helpers compiled. The 48 distinct JPEGs supplied the same top 40 rows as a full decode, byte for byte. The live Linux qualification follows the earlier ten-minute July practice on the same VM. [Native cases](cases.py) · [Notebook identities](identity.json) · [Ordered Linux/KVM phase receipts](foundation.json)
+
+Run `python check.py mac-pairs.json.gz` here to check all paired controls, acknowledgements and CPU measurements. Run `python live.py mac july` to verify the new games, including the original displayed score and official Parquet row. The participant rebuilds from the pinned selected notebook with the [shared notebook builder](../racing-reserve/build.py), this folder as `--evidence`, and `--patch startup.patch`. Build the native helpers with the [extraction script](../maze-exact-reuse/selected-notebook/extract_runtime.py). The replay takes a host label, both native directories, the organizer SDK directory, the [recorded opening fields](../maze-exact-reuse/selected-notebook/opening-fields.json), and an output gzip file.

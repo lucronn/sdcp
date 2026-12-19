@@ -1,0 +1,45 @@
+--- a/agent.py
++++ b/agent.py
+@@ -2215,6 +2215,31 @@
+         if hud['score'] == hud['floor'] * hud['nutrients']:
+             self.run_peak = max(self.run_peak, hud['score'])
+ 
++    def opening_hud_is_empty(self, obs, info):
++        """Read the original HUD rows while the acknowledged start key is cooling down."""
++        if (not 0 <= self.last_menu_key <= obs.elapsed_s < self.last_menu_key + 2
++                or not dungeon_brief(info) or info.get('grid_frames') != 4 or info.get('fps') != 20
++                or (info.get('width'), info.get('height')) != (1600, 1000)):
++            return False
++        prior_frame = self.room_memory.frame
++        previous = 4 if prior_frame is None else prior_frame
++        frame = getattr(obs, 'frame', None)
++        receipt = getattr(obs, 'last_action', None)
++        if (type(frame) is not int or frame != previous + 4 or not isinstance(receipt, dict)
++                or receipt.get('frame') != frame or receipt.get('ok') is not True
++                or receipt.get('tool') != ('press_key' if prior_frame is None else 'skip')
++                or any(receipt.get(k) for k in ('error', 'dropped', 'notice', 'replaced'))):
++            return False
++        ran, received = receipt.get('run_frame'), receipt.get('received_frame')
++        if type(ran) is not int or type(received) is not int or not previous <= ran <= received <= frame:
++            return False
++        try:
++            from jpeg_rows import read_rows
++        except ImportError:
++            return False
++        strip = read_rows(obs.image, 1600, 1000, 1, 0, 40)
++        return strip is not None and not self.readings.read_hud(strip)
++
+     def step(self, obs, *, require_match=False):
+         from gga.protocol import Action
+         info = getattr(obs, 'info', None) or {}
+@@ -2224,6 +2249,10 @@
+                 and dungeon_brief(info) and maze_start_prompt(obs.image)):
+             self.last_menu_key = obs.elapsed_s
+             return Action('press_key', {'key': 'Space'})
++        if not require_match and self.last_image is None and self.opening_hud_is_empty(obs, info):
++            base = self.setting, self.use_charge_route
++            self.room_memory.observe((), {}, obs, base, False)
++            return Action('skip', {})
+         # Reuse the reading only for an identical JPEG. Timing and the next
+         # action still run on every decision, including a stalled board.
+         if obs.image != self.last_image:
