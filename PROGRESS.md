@@ -1,5 +1,9 @@
 # Progress log
 
+## Two strafes back to the same stripe in Magadeath
+
+SDCP stepped right and overshot on its way back. It saw the stripe cross its starting point, reversed, and found pixel 129 again in 6.85 seconds. A left step moved the stripe 33 pixels and took two corrections to return in 4.99 seconds. [Watch the 25-second round](benchmarks/barnyard-navigation/two-way-return/replay.mp4) · [Check the original pictures and keys](benchmarks/barnyard-navigation/two-way-return)
+
 ## A 294-byte timing record held up a maze reply
 
 One Linux right-arrow reply spent 173 ms writing its diagnostic log. The next move was missed. Deferring the text formatting cut the logger's slow-end CPU cost by 58% and 37% across two pairs. It delivered the same 144 moves in the first pair and five fewer in the second. I kept the text writer as the reference. A separate ordinary practice run delivered all 149 moves. [Game pictures, original replies and five Linux runs](benchmarks/notebook-trace-write)
