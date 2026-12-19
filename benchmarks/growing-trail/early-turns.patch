@@ -1,0 +1,96 @@
+--- a/growing_trail.py
++++ b/growing_trail.py
+@@ -195,0 +196,65 @@
++@dataclass
++class Turn:
++    frame: int
++    before: int
++    wanted: int
++    accepted: bool = False
++    straight: int = 0
++
++
++class TurnTiming:
++    def __init__(self):
++        self.samples = deque(maxlen=4)
++        self.watch = self.sent = None
++        self.moves = 0
++
++    def receive(self, frame, receipt):
++        self.moves = 0
++        sent, self.sent = self.sent, None
++        if sent is None:
++            return None
++        ran, received = receipt.get("run_frame"), receipt.get("received_frame")
++        accepted = (
++            receipt.get("tool") == "press_key"
++            and receipt.get("ok") is True
++            and not any(
++                receipt.get(k) for k in ("error", "notice", "dropped", "replaced")
++            )
++            and receipt.get("frame") == frame
++            and type(ran) is int
++            and type(received) is int
++            and sent.frame < ran <= received <= frame
++        )
++        if not accepted:
++            self.watch = None
++            return None
++        sent.accepted = True
++        return sent.wanted
++
++    def motion(self, heading):
++        self.moves += 1
++        turn = self.watch
++        if turn is None or not turn.accepted:
++            return
++        if heading == turn.before and turn.straight < 2:
++            turn.straight += 1
++            return
++        if heading == turn.wanted:
++            self.samples.append(turn.straight)
++        else:
++            self.samples.clear()
++        self.watch = None
++
++    def leads_one_cell(self):
++        return (
++            self.moves == 1
++            and len(self.samples) >= 2
++            and self.samples[-1] == self.samples[-2] == 1
++        )
++
++    def issue(self, frame, before, wanted, isolated):
++        self.sent = Turn(frame, before, wanted)
++        if isolated and self.watch is None:
++            self.watch = self.sent
++
++
+@@ -204,0 +270 @@
++        self.timing = TurnTiming()
+@@ -232,0 +299 @@
++            self.timing.motion(self.heading)
+@@ -253,0 +321 @@
++        acknowledged = self.timing.receive(obs.frame, obs.last_action or {})
+@@ -273,5 +341,16 @@
+-        direction = route(
+-            self.head, self.heading, self.body, self.food, size, self.wrap
+-        )
+-        if direction is None or direction == self.heading:
+-            return SKIP
++        start, heading, occupied = self.head, self.heading, self.body
++        if self.timing.leads_one_cell():
++            if acknowledged is not None:
++                heading = acknowledged
++            start = neighbor(self.head, heading, size, self.wrap)
++            if start is None or start in occupied or start == self.food:
++                return SKIP
++            occupied = occupied | {start}
++        elif self.timing.watch is not None:
++            return SKIP
++        direction = route(start, heading, occupied, self.food, size, self.wrap)
++        if direction is None or direction == heading:
++            return SKIP
++        self.timing.issue(
++            obs.frame, self.heading, direction, isolated=heading == self.heading
++        )

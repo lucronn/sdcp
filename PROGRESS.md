@@ -1,5 +1,9 @@
 # Progress log
 
+## One square late in Snake
+
+The new trail player pressed an arrow 281 times in a minute and ate nothing. I checked 420 turns across three games. Every time, the head moved one more square straight after the gateway accepted the turn. The next notebook measures that delay while it plays. [See the first turn](benchmarks/growing-trail/first-turn.png) · [Check the original games and measurements](benchmarks/growing-trail/)
+
 ## Returning a ball in two unfamiliar games
 
 I gave the contest notebook Breakout and Pong with both game names withheld. In two minutes SDCP returned eight Breakout balls and cleared a board. The installed player returned one ball and ran out of lives twice. In Pong, the ball slipped past the installed player 29 times and SDCP once. Shortening the longest key press by one frame also cut interrupted commands from 23 to zero in the original 30-second games. [Watch the eight-second comparison](benchmarks/unfamiliar-paddle/replay.mp4) · [Watch the full two minutes](benchmarks/unfamiliar-paddle/two-minutes.mp4) · [Check the game outcomes](benchmarks/unfamiliar-paddle/)

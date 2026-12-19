@@ -22,6 +22,9 @@ def pack(run, output):
         agent=source,
         paddle=sha256(module.read_bytes()).hexdigest() if module.exists() else None,
     )
+    trail = run / "notebook/growing_trail.py"
+    if trail.exists():
+        served["growing_trail"] = sha256(trail.read_bytes()).hexdigest()
     files = ["practice.json", "gga_run_details.json", "submission.parquet"]
     if (run / "pictures.json").is_file():
         files += ["pictures.json", "turns.jsonl"]
