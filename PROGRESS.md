@@ -1,5 +1,9 @@
 # Progress log
 
+## Reading 28 stone and paying for nine buildings
+
+In ten minutes of Cavebots the new player bought **nine buildings**, up from four, and confirmed **37 digs**, down from 38. A counter had gone from 27 to 28. The installed player read 20 and waited an extra 0.8 game seconds. I kept that player after the new one lost a dig and a building in a shorter game. I did ship the improved practice recorder on Mac and Linux. It read 281 of 285 fresh numbers correctly, up from 273. [See the dig and original counters](benchmarks/cave-counter-strokes/first-dig.png) · [Game outcomes, installation and a recovered generator](benchmarks/cave-counter-strokes/)
+
 ## Two one-pixel returns in Ember Bazaar
 
 I tried SDCP in a fresh Magadeath arena. A left step shifted a landmark 21 pixels and a right step shifted it 12. SDCP watched the landmark to correct both moves. It landed within one pixel of the start each time, and the public spectator matched all eleven measurements. [Watch the 24-second replay](benchmarks/barnyard-navigation/two-way-return/ember-bazaar/replay.mp4) · [Remeasure the two returns](benchmarks/barnyard-navigation/two-way-return/ember-bazaar/)

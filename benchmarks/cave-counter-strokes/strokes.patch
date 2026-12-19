@@ -1,0 +1,52 @@
+--- a/agent.py
++++ b/agent.py
+@@ -2711,6 +2711,40 @@
+     return digit
+
+
++def cave_counter_strokes(glyph, digit, errors):
++    """Read the left leg of six or the diagonal through a printed zero."""
++    width, height = glyph.size
++    if digit in (5, 6) and max(errors[5], errors[6]) <= 23 and abs(errors[5] - errors[6]) <= 12:
++        rows = glyph.crop((0, 5 * height // 8, width, 3 * height // 4 + 1))
++        left = rows.crop((0, 0, width // 3, rows.height)).getprojection()[1]
++        middle = rows.crop((width // 2, 0, width // 2 + 1, rows.height)).getprojection()[1]
++        right = rows.crop((2 * width // 3, 0, width, rows.height)).getprojection()[1]
++        if b"\x01\x01" in bytes(not a and c for a, c in zip(left, right)):
++            return 5
++        if b"\x01\x01" in bytes(a and not b and c for a, b, c in zip(left, middle, right)):
++            return 6
++    if digit not in (0, 8) or max(errors[0], errors[8]) > 23 or abs(errors[0] - errors[8]) > 10:
++        return digit
++    data = glyph.tobytes()
++    def gap_center_twice(y):
++        row = data[y * width:(y + 1) * width]
++        gaps = list(re.finditer(b'(?<=\xff)\x00+(?=\xff)', row))
++        if len(gaps) == 1 and gaps[0].end() - gaps[0].start() >= width // 5:
++            return gaps[0].start() + gaps[0].end() - 1
++        return None
++    shifts = []
++    for top in range(height // 4 + 1, (2 * height + 4) // 5):
++        a, b = gap_center_twice(top), gap_center_twice(height - 1 - top)
++        if a is not None and b is not None:
++            shifts.append(b - a)
++    if len(shifts) >= 2:
++        if min(shifts) * 3 >= width:
++            return 0
++        if max(map(abs, shifts)) * 6 <= width:
++            return 8
++    return digit
++
++
+ def cave_number(hud, x):
+     strip = hud.crop((x, 0, x + 80, hud.height))
+     columns = bytes(strip.getprojection()[0])
+@@ -2748,6 +2782,8 @@
+                 digit = 3
+         if digit in (8, 9) and max(errors[8], errors[9]) <= 23 and abs(errors[8] - errors[9]) <= 8:
+             digit = cave_lower_loop(glyph, digit)
++        if digit in (0, 5, 6, 8):
++            digit = cave_counter_strokes(glyph, digit, errors)
+         digits.append(str(digit))
+         previous = right
+     return int(''.join(digits)) if digits else None

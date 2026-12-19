@@ -23,20 +23,20 @@ sys.path.insert(0, str(BENCH / "cave-practice-readback"))
 from public_observer import CAVE_RECIPES, CAVE_SITE, applied, cave_tooltip, read_scene
 
 
-def check(name, assets=None):
+def check(name, assets=None, *, study=HERE, identity=None, expected_date="2026-09-06"):
     game = json.loads(
-        gzip.decompress((HERE / "games" / (name + ".json.gz")).read_bytes())
+        gzip.decompress((study / "games" / (name + ".json.gz")).read_bytes())
     )
-    ids = json.loads(
-        (
+    if identity is None:
+        identity = (
             HERE / "combined.json" if name == "mac-combined" else RECIPE / "direct.json"
-        ).read_bytes()
-    )
+        )
+    ids = json.loads(identity.read_bytes())
     practice = game["practice"]
     assert game["source"] == practice["source_sha256"] == ids["agent"]
     assert game["ready"] == practice["notebook_sha256"] == ids["candidate"]
     assert sha256((RECIPE / "generator.py").read_bytes()).hexdigest() == ids["reader"]
-    assert pl.read_parquet(HERE / "games" / (name + ".parquet")).to_dicts() == [
+    assert pl.read_parquet(study / "games" / (name + ".parquet")).to_dicts() == [
         practice["gateway_row"]
     ]
     [official] = game["official"]
@@ -45,7 +45,7 @@ def check(name, assets=None):
     )
     assert (
         official["seed"] == practice["seed"]
-        and practice["practice_date"] == "2026-09-06"
+        and practice["practice_date"] == expected_date
     )
     rows = {t["frame"]: t for t in game["turns"]}
     policy = {s["frame"]: s for s in game["policy"]}
@@ -79,7 +79,7 @@ def check(name, assets=None):
             step["picture"] == h
             and game["images"]["policy/pictures/" + h + ".jpg"] == h + ".jpg"
         )
-        path = HERE / "pictures" / (h + ".jpg")
+        path = study / "pictures" / (h + ".jpg")
         if assets is not None and not path.exists():
             data = (assets / path.name).read_bytes()
             assert sha256(data).hexdigest() == h

@@ -161,6 +161,23 @@ jobs:
           done
           "$RUNNER_TEMP/ship-motion/bin/python" "$study/verify.py" > "$RUNNER_TEMP/cave-counter-recovery.json"
           diff -u "$study/results.json" "$RUNNER_TEMP/cave-counter-recovery.json"
+      - name: Read the original Cavebots digit strokes and check game outcomes
+        run: |
+          study=benchmarks/cave-counter-strokes
+          py="$RUNNER_TEMP/ship-motion/bin/python"
+          while read -r digest name; do
+            curl --fail --location --silent --show-error --retry 3 "https://github.com/lucronn/sdcp/releases/download/cave-counter-strokes/$name" -o "$study/games/$name"
+          done < "$study/picture-archives.sha256"
+          (cd "$study/games" && sha256sum -c ../picture-archives.sha256)
+          "$py" "$study/optical.py" > "$RUNNER_TEMP/cave-stroke-archive.json"
+          diff -u "$study/archived-readings.json" "$RUNNER_TEMP/cave-stroke-archive.json"
+          "$py" "$study/games.py" > "$RUNNER_TEMP/cave-stroke-games.json"
+          diff -u "$study/results.json" "$RUNNER_TEMP/cave-stroke-games.json"
+          "$py" "$study/observer.py" > "$RUNNER_TEMP/cave-observer-strokes.json"
+          diff -u "$study/observer-results.json" "$RUNNER_TEMP/cave-observer-strokes.json"
+          "$py" "$study/generator_check.py" > "$RUNNER_TEMP/cave-stroke-generator.json"
+          diff -u "$study/generator/results.json" "$RUNNER_TEMP/cave-stroke-generator.json"
+          "$py" "$study/selection.py"
       - name: Check the full April maze score and the replayed floor-eight turn
         run: |
           study=benchmarks/maze-reserves/current-april
