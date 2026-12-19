@@ -59,6 +59,26 @@ class PublicRosterTest(unittest.TestCase):
             (29, 1, "unavailable"),
         )
         self.assertEqual((maze["scheduled"], maze["reading"]), (299, "measured"))
+        self.assertEqual(maze["raw_score"], 0)
+        self.assertIsNone(race["raw_score"])
+
+        half = game(
+            "maze",
+            elapsed_s=30,
+            steps=149,
+            cadence_stats=dict(replies=149, refused=0, dropped=0),
+            render_stats=dict(game_s=30, wall_capped_s=None),
+        )
+        partial = coverage([game(), half], registry)["games"][1]
+        self.assertEqual(
+            (
+                partial["played_grid_points"],
+                partial["unplayed_grid_points"],
+                partial["unanswered"],
+            ),
+            (149, 150, 0),
+        )
+        self.assertIn("duration differs from registry", partial["problems"])
 
     def test_shortened_skipped_and_unclean_receipts(self):
         registry = dict(default_minutes=0.1, games={"race": {}})
@@ -79,6 +99,18 @@ class PublicRosterTest(unittest.TestCase):
                 result = coverage([game(**changes)], registry)
                 self.assertFalse(result["complete"])
                 self.assertTrue(result["games"][0]["problems"])
+
+    def test_wall_cutoff_separates_gateway_steps_and_game_replies(self):
+        registry = dict(default_minutes=1, games={"race": {}})
+        stopped = game(steps=29, render_stats=dict(game_s=6, wall_capped_s=6))
+        row = coverage([stopped], registry)["games"][0]
+        self.assertEqual((row["steps_without_grid_receipt"], row["unanswered"]), (1, 1))
+        self.assertEqual(row["problems"], ["duration differs from registry", "wall cap reached or unverified"])
+        for bad in (
+            {**stopped, "steps": 30},
+            {**stopped, "render_stats": dict(game_s=6, wall_capped_s=None)},
+        ):
+            self.assertIn("reply counts missing or inconsistent", coverage([bad], registry)["games"][0]["problems"])
 
     def test_file_with_missing_or_failing_participant_log(self):
         with TemporaryDirectory() as tmp:
@@ -114,6 +146,11 @@ class PublicRosterTest(unittest.TestCase):
                     dict(loaded_agents=loaded, callback_errors=count, clean=clean),
                 )
                 self.assertEqual(report["complete"], clean)
+            registry.write_text('{"games":{"race":{},"race":{"minutes":1}}}')
+            with self.assertRaisesRegex(
+                ValueError, "Duplicate organizer registry field: race"
+            ):
+                audit_file(output, registry=registry)
 
     def test_invalid_registry_and_malformed_counters(self):
         for registry in (
@@ -128,6 +165,9 @@ class PublicRosterTest(unittest.TestCase):
                 coverage([game()], registry)
         with self.assertRaisesRegex(ValueError, "cadence"):
             coverage([game(cadence_stats=["unknown"])], self.registry)
+        partial = coverage([game(render_stats=None, cadence_stats=None)], self.registry)
+        self.assertFalse(partial["complete"])
+        self.assertIsNone(partial["games"][0]["replies"])
 
 
 if __name__ == "__main__":

@@ -83,17 +83,30 @@ def classify(rows, details=None):
     return {'kind': 'game_rows', 'rows': audited}
 
 
+def scheduled_points(seconds):
+    # The public SDK rounds game time to 20 fps. Decisions start at frame 4 and exclude the end.
+    return max(0, (round(seconds * 20) - 1) // 4)
+
+
 def episode_coverage(game_id, seconds, row, episode):
     """Compare a named file row with the registered game clock and native counters."""
-    cadence = episode.get('cadence_stats', {})
-    render = episode.get('render_stats', {})
-    if not isinstance(cadence, dict) or not isinstance(render, dict):
+    cadence = episode.get('cadence_stats')
+    render = episode.get('render_stats')
+    if any(value is not None and not isinstance(value, dict) for value in (cadence, render)):
         raise ValueError(f'Invalid cadence or rendering evidence for {game_id}')
+    cadence, render = cadence or {}, render or {}
     replies = cadence.get('replies')
-    # The public SDK runs at 20 frames/s. Decision frames start at 4 and exclude the end.
-    end_frame = round(seconds * 20)
-    scheduled = max(0, (end_frame - 1) // 4)
-    valid_count = type(replies) is int and 0 <= replies <= scheduled
+    scheduled = scheduled_points(seconds)
+    elapsed = episode.get('elapsed_s')
+    played = None
+    if type(elapsed) in (int, float) and math.isfinite(elapsed) and elapsed >= 0 and render.get('game_s') == elapsed:
+        played = scheduled_points(elapsed)
+    valid_count = type(replies) is int and played is not None and 0 <= replies <= played
+    steps = episode.get('steps')
+    gap = steps - replies if valid_count and type(steps) is int and steps >= replies else None
+    # At a wall cutoff the gateway can finish one prediction after the game's last input grid point.
+    capped = render.get('wall_capped_s') is not None and render['wall_capped_s'] == elapsed
+    consistent = gap == 0 or (gap == 1 and capped and steps <= played)
     errors = dict(action_errors=episode.get('action_errors'), refused=cadence.get('refused'),
                   dropped=episode.get('dropped'), cadence_dropped=cadence.get('dropped'))
     problems = []
@@ -107,18 +120,24 @@ def episode_coverage(game_id, seconds, row, episode):
         if episode.get('status') != 'ok':
             problems.append('episode did not finish successfully')
         if episode.get('elapsed_s') != seconds or render.get('game_s') != seconds:
-            problems.append('registered game duration not reached')
+            problems.append('duration differs from registry')
         if 'wall_capped_s' not in render or render['wall_capped_s'] is not None or episode.get('wall_capped_s') is not None:
             problems.append('wall cap reached or unverified')
-        if not valid_count or not replies or type(episode.get('steps')) is not int or episode['steps'] != replies:
+        if not valid_count or not replies or not consistent:
             problems.append('reply counts missing or inconsistent')
         if any(type(v) is not int or v != 0 for v in errors.values()):
             problems.append('control errors, drops or missing counters')
-    return dict(game_id=game_id, expected_s=seconds, elapsed_s=episode.get('elapsed_s'),
+    evidence = dict(game_id=game_id, expected_s=seconds, elapsed_s=elapsed,
                 rendered_s=render.get('game_s'), wall_capped_s=render.get('wall_capped_s'),
-                status=episode.get('status'), scheduled=scheduled, steps=episode.get('steps'),
-                replies=replies, unanswered=scheduled - replies if valid_count else None,
+                status=episode.get('status'), scheduled=scheduled, played_grid_points=played,
+                unplayed_grid_points=max(0, scheduled - played) if played is not None else None,
+                steps=steps, replies=replies, steps_without_grid_receipt=gap,
+                unanswered=played - replies if valid_count else None,
                 file_score=row.get('score'), reading=row.get('reading'), **errors, problems=problems)
+    if 'score' in episode:
+        raw = episode['score']
+        evidence['raw_score'] = raw if raw is None or math.isfinite(raw) else str(raw)
+    return evidence
 
 
 def roster_coverage(audit, details, registry):
@@ -153,6 +172,15 @@ def participant_health(path):
     return dict(loaded_agents=loaded, callback_errors=errors, clean=loaded == 1 and errors == 0)
 
 
+def registry_fields(pairs):
+    fields = {}
+    for key, value in pairs:
+        if key in fields:
+            raise ValueError(f'Duplicate organizer registry field: {key}')
+        fields[key] = value
+    return fields
+
+
 def audit_file(parquet, *, registry=None, participant_log=None):
     import polars as pl
 
@@ -168,7 +196,8 @@ def audit_file(parquet, *, registry=None, participant_log=None):
         if participant_log is not None:
             raise ValueError('A participant log requires a roster check')
         return audit
-    report = roster_coverage(audit, details, json.loads(Path(registry).read_bytes()))
+    registered = json.loads(Path(registry).read_bytes(), object_pairs_hook=registry_fields)
+    report = roster_coverage(audit, details, registered)
     if participant_log is not None:
         report['participant'] = participant_health(participant_log)
         report['complete'] = report['complete'] and report['participant']['clean']

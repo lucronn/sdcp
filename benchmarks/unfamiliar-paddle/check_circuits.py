@@ -73,7 +73,7 @@ def circuit(
         )
         assert (
             episode["game_s"] == raw[game]["elapsed_s"] == seconds
-            and episode["practice_date"] == practice_date
+            and episode.get("practice_date") == practice_date
         )
         assert raw[game]["status"] == "ok" and episode["wall_capped_s"] is None
         assert (

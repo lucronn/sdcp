@@ -20,6 +20,7 @@ jobs:
             benchmarks/ship-motion
             benchmarks/submission-output
             benchmarks/maze-exits
+            benchmarks/four-games
       - name: Rejoin the flight clocks and verify the two practice installations
         run: |
           study=benchmarks/decision-timing/notebook-cpu
@@ -42,6 +43,18 @@ jobs:
           "$py" -m unittest discover -s "$study" -p 'test_*.py'
           "$py" "$study/callback_check.py" > "$RUNNER_TEMP/two-maze-replies.json"
           diff -u "$study/callback/verified.json" "$RUNNER_TEMP/two-maze-replies.json"
+      - name: Compare the ten-minute games with the organizer registry and the Mac score pictures
+        run: |
+          study=benchmarks/submission-output/public-roster
+          py="$RUNNER_TEMP/practice-timing/bin/python"
+          "$py" "$study/stock_check.py" --earlier > "$RUNNER_TEMP/earlier.json"
+          "$py" "$study/stock_check.py" > "$RUNNER_TEMP/stock.json"
+          "$py" "$study/stock_check.py" --installed > "$RUNNER_TEMP/installed.json"
+          "$py" "$study/companion.py" > "$RUNNER_TEMP/mac.json"
+          "$py" "$study/fallback_race.py" > "$RUNNER_TEMP/fallback-race.json"
+          for report in earlier stock installed mac fallback-race; do
+            diff -u "$study/$report.json" "$RUNNER_TEMP/$report.json"
+          done
   falling-blocks:
     runs-on: ubuntu-latest
     steps:

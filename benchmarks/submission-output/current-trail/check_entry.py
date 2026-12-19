@@ -14,7 +14,7 @@ def read(path):
     return json.loads(path.read_bytes())
 
 
-def check(directory=HERE, study=HERE.parents[1] / "growing-trail/long-games"):
+def entry_modes(directory, study):
     identity = read(study / "identity.json")
     notebook = read(directory / "notebook.json")
     assert identity["candidate"] == notebook["sha256"]
@@ -48,6 +48,11 @@ def check(directory=HERE, study=HERE.parents[1] / "growing-trail/long-games"):
             modes[name]["file"] = audit["kind"]
     provenance = read(directory / "provenance.json")
     assert provenance == read(HERE.parent / "records/provenance.json")
+    return notebook, modes, provenance
+
+
+def check(directory=HERE, study=HERE.parents[1] / "growing-trail/long-games"):
+    notebook, modes, provenance = entry_modes(directory, study)
     assert read(directory / "gateway/result.json") == {"Succeeded": True}
     outcome = audit_file(directory / "gateway/submission.parquet")
     (row,) = outcome["rows"]

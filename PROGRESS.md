@@ -1,5 +1,11 @@
 # Progress log
 
+## Forty game minutes on Mac, twenty-four on the VPS
+
+The same notebook played all four public games for ten minutes apiece on Mac and answered all 11,996 turns. The screens showed 3,537 race points, 9,102 maze points, ten paid cave buildings and $10,540 earned in flight. [See all four games](benchmarks/submission-output/public-roster/four-screens.jpg)
+
+The stock contest gateway on the four-CPU VPS called every game successful. Only the race reached ten minutes. The other three stopped before five, leaving 4,727 scheduled turns unplayed. The games counted 7,265 replies in the 7,269 slots they reached, with zero refusals or drops. The output checker now distinguishes a prediction returned at cutoff from a reply the game applied. All four stock scores lacked a reading. [Game clocks and original files](benchmarks/submission-output/public-roster/) · [Track the VPS shortfall](https://github.com/lucronn/sdcp/issues/49)
+
 ## A failed decision the contest gateway accepted
 
 Both maze players returned all 29 replies. One pressed Space on the first turn. The other threw a test error and the organizer treated it as a legal skip. At 3.6 seconds the first player had scored one point and the second was still at zero. Both gateway files reported zero action errors. The new output check finds the failed decision in the player log. [See both at 3.6 seconds](benchmarks/submission-output/public-roster/callback/two-replies.png) · [Recheck the original games](benchmarks/submission-output/public-roster/)
