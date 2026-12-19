@@ -1,5 +1,9 @@
 # Progress log
 
+## Eight moves saved on the September stairs
+
+The selected player walked nine moves to reach the next floor. The battery trial took one and arrived with two more charge. Three moves later both showed 49 charge. The next 1,356 pictures and controls matched, including the 1,504-point peak. [See the two routes](benchmarks/maze-battery-distance/september-shortcut.png) · [Check the original game evidence](benchmarks/maze-battery-distance/september-exit.json)
+
 ## Stopping on a mark in Barnyard Brimstone
 
 I asked SDCP to move a crate 24 pixels across the screen by stepping sideways. It went 38, caught the overshoot, and stopped at 21. It then came back to within two pixels of the start. The round trip took five keypresses and 6.23 seconds. [Watch the recorded run](benchmarks/barnyard-navigation/stop-on-a-mark/replay.gif) · [Check the original game pictures and controls](benchmarks/barnyard-navigation/stop-on-a-mark)

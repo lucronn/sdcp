@@ -1,5 +1,7 @@
 # What did the battery trip buy?
 
+On floor 17 of the ten-minute September game the selected player walked nine moves through a battery before taking the stairs. The trial went straight down the staircase in **one move**. It saved **3.2 game seconds** and entered floor 18 with **44 charge instead of 42**. Three moves later both showed 49 charge on the same picture. The next 1,356 pictures and controls matched all the way through their common peak of **1,504 points**. The full games missed one and six scheduled decisions respectively. The floor-17 comparison starts at a byte-identical picture after an earlier gap. [See both paths](september-shortcut.png) · [Check the crossing and the next refill](september-exit.json) · [Full game receipts](september-course.json)
+
 The full ten-minute April trial took **two moves instead of six** at the first fork. Both players saw the same picture at 211.6 game seconds. The selected player went up to collect a battery. The trial went right to the stairs. They reached the same second floor with three food and **47 charge**. It took 2.2 game seconds for the selected player and 0.8 for the trial. This happened again on the fifth attempt. [Both paths on the original picture](april-shortcut.png) · [Input receipts, score and all six attempts](april-course.json)
 
 ![The six-move battery detour and the two-move exit](april-shortcut.png)

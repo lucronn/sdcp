@@ -2,6 +2,7 @@
 
 from pathlib import Path
 import json
+import sys
 
 from PIL import Image, ImageDraw
 from short_figure import font
@@ -9,7 +10,7 @@ from short_figure import font
 HERE = Path(__file__).resolve().parent
 
 
-def draw(route, photos, target):
+def draw(route, photos, target, month="April"):
     case = route["crossings"][0]
     control, trial = case["selected"], case["trial"]
     assert control["start"]["picture"] == trial["start"]["picture"]
@@ -27,7 +28,7 @@ def draw(route, photos, target):
     )
     pen.text(
         (26, 63),
-        "April maze   /   Both players start on this picture with 49 charge",
+        f"{month} maze   /   Both players start on this picture with {trial['start']['hud']['battery']} charge",
         font=font(20),
         fill="#c8d1cc",
     )
@@ -69,13 +70,16 @@ def draw(route, photos, target):
             )
         pen.text(
             (x, 425),
-            f"{len(outcome['arrows'])} moves    {outcome['elapsed_game_s']:.1f} s    {outcome['arrival']['hud']['battery']} charge left",
+            f"{len(outcome['arrows'])} {'move' if len(outcome['arrows']) == 1 else 'moves'}    {outcome['elapsed_game_s']:.1f} s    {outcome['arrival']['hud']['battery']} charge left",
             font=font(22, True),
             fill=color,
         )
     canvas.save(target)
 
 
-if __name__ == "__main__":
+if __name__ == "__main__" and sys.argv[1:] == ["september"]:
+    case = json.loads((HERE / "september-exit.json").read_bytes())
+    draw({"crossings": [case]}, HERE / "september/pictures", HERE / "september-shortcut.png", "September")
+elif __name__ == "__main__":
     report = json.loads((HERE / "april-course.json").read_bytes())
     draw(report["route"], HERE / "april/pictures", HERE / "april-shortcut.png")
