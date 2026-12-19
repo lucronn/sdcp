@@ -1,0 +1,37 @@
+--- tile_toggle.py
++++ tile_toggle.py
+@@ -38,7 +38,18 @@
+             nearby = next((key for key in groups if abs(key[0] - start) <= 3 and abs(key[1] - end) <= 3), None)
+             groups[nearby or (start, end)].append(int(pos) + 2)
+     for ends, points in groups.items():
+-        bands = np.split(points, np.flatnonzero(np.diff(points) > 3) + 1)
++        # A pointer can cover one end of an interior border. Its other end and
++        # most of the stripe must still line up with the complete borders.
++        start, end = ends
++        interior = set(points)
++        for (short_start, short_end), measured in groups.items():
++            if (short_start < start-3 or short_end > end+3 or
++                    short_end-short_start < (end-start)*.70 or
++                    min(abs(short_start-start), abs(short_end-end)) > 3):
++                continue
++            interior.update(pos for pos in measured if points[0] < pos < points[-1])
++        observed = sorted(interior)
++        bands = np.split(observed, np.flatnonzero(np.diff(observed) > 3) + 1)
+         if not 4 <= len(bands) <= 10:
+             continue
+         centers = tuple(round(float(b.mean())) for b in bands)
+@@ -171,8 +182,13 @@
+         if state is None:
+             self.seen, self.stable = None, 0
+             self.unknown_frames += 1
+-            if self.unknown_frames >= 4:
++            recent_click = (self.pending is not None and self.acknowledged
++                            and obs.elapsed_s - self.pending[2] < 2.5)
++            if self.unknown_frames >= 4 and not recent_click:
+                 self.__init__(self.want_light)
++            return idle
++        if self.unknown_frames >= 4 and self.pending is not None and obs.elapsed_s - self.pending[2] >= 2.5:
++            self.__init__(self.want_light)
+             return idle
+         self.unknown_frames = 0
+         self.stable = self.stable + 1 if state == self.seen else 1
