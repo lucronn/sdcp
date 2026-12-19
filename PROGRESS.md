@@ -1,5 +1,9 @@
 # Progress log
 
+## Six moves for a battery that saved no charge
+
+The April maze player walked six moves through a battery and reached the stairs with 47 charge. Two moves could have left it with the same 47. On another floor a longer walk picked up two flowers. The new trial skips the first detour and keeps the second in replay. Mac and Linux agree on its first changed arrow at 211.6 seconds. [Three measured routes](benchmarks/maze-battery-distance) · [Practice criteria](https://github.com/lucronn/sdcp/issues/33#issuecomment-7860277515)
+
 ## The maze player expected a flower on the stairs
 
 The trial went left. The selected player went down. They rejoined **0.8 seconds later** and picked up the same flower at exactly **172.4 seconds**. The trial had learned from two flowers that moved onto open floor. This time it expected one to land on stairs. I checked 365 earlier flower moves. All landed on open floor. The full April practice scored **352** for the trial and **352** for the selected notebook. [Ten-minute score and delivery](benchmarks/maze-flower-response/april-score.json) · [See the fork and pickup](benchmarks/maze-flower-response/first-turn.png) · [Check the original game pictures and controls](benchmarks/maze-flower-response)

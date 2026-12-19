@@ -1,0 +1,77 @@
+--- a/agent.py
++++ b/agent.py
+@@ -1317,7 +1317,7 @@
+     return grid_routes(DUNGEON_WIDTH, blocked, start, DUNGEON_KEYS)
+ 
+ 
+-def dungeon_direction(cells, player, stairs):
++def dungeon_direction(cells, player, stairs, charge=None):
+     moves = dungeon_routes(cells, player)
+     if stairs not in moves:
+         return None
+@@ -1329,8 +1329,54 @@
+             detour = distance + from_exit[cell][0] - direct
+             if detour <= 8:
+                 options.append((detour + .5 * distance, cell))
+-    destination = min(options)[1] if options else stairs
+-    return moves[destination][1]
++    if not options:
++        return moves[stairs][1]
++    target = min(options)[1]
++    battery_arrow = moves[target][1]
++    exit_arrow = moves[stairs][1]
++    if (battery_arrow == exit_arrow or type(charge) is not int or not 0 < charge <= 50
++            or len(cells) != 600 or cells.count('@') != 1 or cells.count('>') != 1
++            or not set(cells) <= set('#.@fb>')):
++        return battery_arrow
++    walls = bytes(tile == '#' for tile in cells)
++    batteries = tuple(i for i, tile in enumerate(cells) if tile == 'b')
++    if len(batteries) > 5:
++        return battery_arrow
++    neighbors = {key: dest for dest, key in dungeon_passages(walls)[player]}
++    ordinary = neighbors[battery_arrow]
++    if (from_exit[ordinary][0] < direct or cells[ordinary] not in '.b'
++            or cells[neighbors[exit_arrow]] not in '.b>'):
++        return battery_arrow
++
++    def after_first(dest):
++        energy = min(49, charge + 5) if dest in batteries else charge - 1
++        if dest == stairs:
++            return energy, 1
++        if energy <= 0:
++            return -1, 0
++        left = tuple(cell for cell in batteries if cell != dest)
++        balance, steps = _waypoint_charge(walls, left, dest, stairs, energy)[:2]
++        return balance, steps + 1
++
++    old_balance, old_length = after_first(ordinary)
++    new_balance, new_length = after_first(neighbors[exit_arrow])
++    if new_balance <= 0 or new_length != direct or new_balance < old_balance:
++        return battery_arrow
++    if direct == 1 and new_balance > old_balance:
++        return exit_arrow
++    if old_balance < 0 or new_length >= old_length:
++        return battery_arrow
++    before_exit = list(cells)
++    before_exit[stairs] = '#'
++    to_battery = dungeon_routes(before_exit, ordinary).get(target)
++    if to_battery is None:
++        return battery_arrow
++    via_battery = 1 + to_battery[0] + from_exit[target][0]
++    # Both pieces can close one grid edge per move. The final pickup uses an arrow.
++    reach = 2 * max(via_battery, old_length) - 1
++    if any(cells[cell] == 'f' and distance <= reach for cell, (distance, _) in moves.items()):
++        return battery_arrow
++    return exit_arrow
+ 
+ 
+ @lru_cache(maxsize=16)
+@@ -2342,7 +2388,7 @@
+             if self.active_charge_route:
+                 key = dungeon_charge_route(cells, player, stairs, hud.get('battery'))
+             else:
+-                key = dungeon_direction(cells, player, stairs)
++                key = dungeon_direction(cells, player, stairs, charge)
+         budget_move = self.room_memory.reserves.route(cells, player, stairs, charge, key, self.chase.heading)
+         redirected = budget_move is not None and budget_move != key
+         key = budget_move or key
