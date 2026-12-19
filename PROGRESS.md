@@ -1,5 +1,9 @@
 # Progress log
 
+## Thirteen moves for two batteries, or one move for the same charge
+
+On the July board the selected player took 13 moves through two batteries. The trial took one step straight to the stairs. Both arrived with 24 charge and seven food. The trial saved 4.8 game seconds. All three ten-minute scores tied at 352, 1,504 and 3,577. I kept the selected notebook. [See the July shortcut](benchmarks/maze-battery-distance/july-shortcut.png) · [Check the three-game results](benchmarks/maze-battery-distance/qualification.json)
+
 ## Why the July player stopped at floor 49
 
 With seven charge, going down still offered a 17-step route through two batteries. The player went left for a flower and ran out. I checked the same kind of gamble across three games. Five of eight collected food. Those five gave up an exit worth one charge, while the floor-49 decision gave up two. [See all eight outcomes](benchmarks/maze-flower-rescue) · [Follow the score test](https://github.com/lucronn/sdcp/issues/35)

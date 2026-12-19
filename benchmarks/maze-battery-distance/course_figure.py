@@ -77,9 +77,13 @@ def draw(route, photos, target, month="April"):
     canvas.save(target)
 
 
-if __name__ == "__main__" and sys.argv[1:] == ["september"]:
-    case = json.loads((HERE / "september-exit.json").read_bytes())
-    draw({"crossings": [case]}, HERE / "september/pictures", HERE / "september-shortcut.png", "September")
-elif __name__ == "__main__":
-    report = json.loads((HERE / "april-course.json").read_bytes())
-    draw(report["route"], HERE / "april/pictures", HERE / "april-shortcut.png")
+if __name__ == "__main__":
+    name = sys.argv[1] if len(sys.argv) == 2 else "april"
+    if name not in ("april", "september", "july"):
+        raise ValueError(name)
+    if name == "september":
+        case = json.loads((HERE / "september-exit.json").read_bytes())
+        route = {"crossings": [case]}
+    else:
+        route = json.loads((HERE / (name + "-course.json")).read_bytes())["route"]
+    draw(route, HERE / name / "pictures", HERE / (name + "-shortcut.png"), name.title())
