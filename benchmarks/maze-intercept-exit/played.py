@@ -68,6 +68,69 @@ def follow(turns, target, files):
     return event
 
 
+def floor_pickups(turns, event, files):
+    start = event["start"]
+    floor = start["hud"]["floor"]
+    last_hud = start["hud"]
+    last_key = None
+    key_acknowledged = False
+    gains = []
+    for index,row in enumerate(turns):
+        if row["frame"] < start["frame"]:
+            continue
+        hud = row.get("hud")
+        if not hud:
+            continue
+        if hud["floor"] != floor or hud["battery"] == 0:
+            break
+        food = hud["nutrients"] - last_hud["nutrients"]
+        charge = hud["battery"] - last_hud["battery"]
+        if charge > 0 and last_key is not None:
+            before = picture(last_key,files)
+            after = picture(row,files)
+            offset = {"ArrowDown":30,"ArrowUp":-30,"ArrowLeft":-1,"ArrowRight":1}.get(last_key["params"].get("key"))
+            assert offset is not None and before["cell"] is not None and after["cell"] is not None
+            target = before["cell"]+offset
+            prior_tiles,_ = read_picture(files/(before["picture"]+".jpg"))
+            tile = prior_tiles[target]
+            if food == 1 and tile == "f" and after["cell"] == before["cell"]:
+                kind = "flower"
+            elif food == 0 and tile == "b" and after["cell"] == target:
+                kind = "battery"
+            else:
+                kind = "unresolved gain"
+            gains.append(dict(kind=kind,approach=before,award=after,key=last_key["params"]["key"],target=target,
+                              acknowledged=key_acknowledged,
+                              delta_charge=charge,delta_food=food))
+        if row["tool"] == "press_key":
+            last_key = row
+            key_acknowledged = index+1<len(turns) and accepted(turns[index+1],row)
+        last_hud = hud
+    return gains
+
+
+def next_rooms(turns, anchor, files):
+    rooms = []
+    current = anchor["hud"]["floor"]
+    for row in turns:
+        if row["frame"] <= anchor["frame"]:
+            continue
+        hud = row.get("hud")
+        if not hud:
+            continue
+        if hud["battery"] == 0 or hud["floor"] < current:
+            break
+        board = row.get("maze_tiles")
+        if hud["floor"] <= current or not board or board.count("@") != 1 or board.count(">") != 1:
+            continue
+        if hud["floor"] > anchor["hud"]["floor"] + 3:
+            break
+        found = picture(row, files)
+        rooms.append(found)
+        current = hud["floor"]
+    return rooms
+
+
 def analyze(trial_home):
     identities=json.loads((HERE/"identity.json").read_bytes())
     prior=HERE.parent/"maze-flower-approach/mac-july"
@@ -77,6 +140,9 @@ def analyze(trial_home):
     target=next(r for r in old if r["frame"]==7384)
     prefix,first=opening_agreement(old,rows)
     events=follow(rows,target,trial_home/"pictures")
+    for event in events:
+        event["pickups_on_fork_floor"]=floor_pickups(rows,event,trial_home/"pictures")
+        event["following_entries"]=next_rooms(rows,event["start"],trial_home/"pictures")
     peak=max(trial["attempts"],key=lambda a:a["peak"])
     parent_peak=max(parent["attempts"],key=lambda a:a["peak"])
     return dict(seed=trial["seed"],notebook=identities["candidate"],parent=identities["parent"],

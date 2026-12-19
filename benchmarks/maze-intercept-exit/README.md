@@ -1,5 +1,13 @@
 # A tied flower catch from two different squares
 
+## The ten-minute July result
+
+The trial reached **4,266 points on floor 54**, up from **4,056 on floor 52**. The first 1,845 pictures and controls matched the previous player. On the next picture it stepped right, caught the same flower from above and collected a battery and two more flowers on floor 50. The previous player entered floor 51 with five charge. The trial entered with fourteen. On floor 52 the comparison was 11 and 20. [Watch the two runs on the same clock (13 seconds)](played.mp4) · [See the two original pickup pictures](played-catch.png)
+
+The trial delivered **2,999 of 2,999** scheduled decisions, with all checked acknowledgements present and zero errors, refusals, drops or replacements. The pictured peak was 54 floors × 79 food. The previous peak was 52 × 78. The organizer’s local raw score was empty and its Parquet row was 0.0. These are the visible practice scores from the public July seed. April, September and both four-game circuits are separate selection checks. [Complete July comparison](mac-july.json) · [Original score pictures, controls and organizer output](mac-july)
+
+Run `python played.py mac-july` to recheck the trial against its parent. To rebuild the video, extract [the 82 original game JPEGs](clip-originals.tar.xz) to a folder and run `python clip.py ../maze-flower-approach/mac-july mac-july FOLDER FOLDER replay.mp4` here with Pillow and FFmpeg. The renderer checks each picture against the two game ledgers and preserves the 0.2 game seconds between observations.
+
 In the 4,056-point July game, six different moves brought both players to the same square. There the actual player went down, caught the flower and took five charge to floor 51. On the picture before that down arrow, an independently reconstructed three-turn intercept gives down and right the same model probability, 0.55025. Both could catch the flower if it next moved to the same tile. From the right-hand approach, an exit walk after that pickup would leave seven charge. The player had already collected 36 uncapped flowers worth ten charge each. [Check the two exits, probabilities and original pictures](opportunity.json) · [Parent game](../maze-flower-approach/mac-july.json)
 
 The new frozen notebook limits the change to two or three charge with no positive stationary exit. A single local flower, identical best modeled chances and identical immediately catchable destinations are required. An adjacent resource, distinct chances or different capture opportunities preserve the old choice. It prices the ordinary empty movement and the charge from a possible pickup. The game still has to supply that pickup. [Participant patch](catch.patch) · [Eight focused cases](cases.py)

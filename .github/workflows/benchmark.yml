@@ -373,6 +373,8 @@ jobs:
           diff -u "$approach/linux-july.json" "$RUNNER_TEMP/flower-capped.json"
           "$py" benchmarks/maze-intercept-exit/fork.py > "$RUNNER_TEMP/maze-catch-tie.json"
           diff -u benchmarks/maze-intercept-exit/opportunity.json "$RUNNER_TEMP/maze-catch-tie.json"
+          "$py" benchmarks/maze-intercept-exit/played.py benchmarks/maze-intercept-exit/mac-july > "$RUNNER_TEMP/maze-intercept-july-played.json"
+          diff -u benchmarks/maze-intercept-exit/mac-july.json "$RUNNER_TEMP/maze-intercept-july-played.json"
           "$py" benchmarks/maze-startup-strip/check.py benchmarks/maze-startup-strip/mac-pairs.json.gz > "$RUNNER_TEMP/maze-start-strip-replay.json"
           diff -u benchmarks/maze-startup-strip/mac-result.json "$RUNNER_TEMP/maze-start-strip-replay.json"
           "$py" benchmarks/maze-startup-strip/check.py benchmarks/maze-startup-strip/linux-pairs.json.gz > "$RUNNER_TEMP/maze-start-strip-linux.json"
