@@ -350,6 +350,8 @@ jobs:
           diff -u "$study/linux-one-thread.json" "$RUNNER_TEMP/floor-49-one-thread-circuit.json"
           "$py" "$study/floor-52/routes.py" > "$RUNNER_TEMP/floor-52-routes.json"
           diff -u "$study/floor-52/measurements.json" "$RUNNER_TEMP/floor-52-routes.json"
+          "$py" benchmarks/maze-flower-approach/check.py > "$RUNNER_TEMP/approach-replays.json"
+          diff -u benchmarks/maze-flower-approach/replays.json "$RUNNER_TEMP/approach-replays.json"
           "$py" "$study/scheduler/check.py" benchmarks "$study/scheduled-circuit" "$study/scheduler/linux.json.gz" > "$RUNNER_TEMP/floor-49-scheduler.json"
           diff -u "$study/scheduler/linux-result.json" "$RUNNER_TEMP/floor-49-scheduler.json"
           "$py" "$study/dated.py" april > "$RUNNER_TEMP/floor-49-april.json"

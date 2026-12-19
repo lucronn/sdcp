@@ -4,6 +4,10 @@
 
 SDCP respawned in the live browser game and jumped. The near wall moved 29 pixels, the far wall moved 17, and both were back at their starting heights by 5.62 seconds. In the hands-off run the near wall stayed still and a character blocked the far one. [Watch the measured jump](benchmarks/barnyard-navigation/two-wall-jump/jump.gif) · [Check the original pictures](benchmarks/barnyard-navigation/two-wall-jump)
 
+## A different arrow after 1,833 identical July moves
+
+The frozen maze trial chooses right at the floor-50 flower fork. Mac and Linux replayed the same first 1,833 controls, then changed the same down arrow. April and September kept every recorded control. The ordinary July game is running. [Check the pictured fork and three replays](benchmarks/maze-flower-approach) · [Registered score test](https://github.com/lucronn/sdcp/issues/36#issuecomment-7861625218)
+
 ## Timing the six missing Linux game decisions
 
 The four games delivered 590 of 596 turns. Before one lost racing turn the gateway used 157 ms of CPU time preparing a request. Before a lost maze turn the player spent 83 ms waiting for a processor. The space game missed two turns during a 510 ms client call whose notebook handler took 14 ms. [Inspect the missing turns and all four receipts](benchmarks/maze-flower-rescue/scheduler)

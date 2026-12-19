@@ -1,0 +1,60 @@
+--- a/agent.py
++++ b/agent.py
+@@ -1494,6 +1494,39 @@
+     # A wall bump costs a turn at the current cell.
+     after, _, _ = dungeon_charge_plan(walls, batteries, destination, stairs, charge - 1)
+     return first if after <= 0 else rescue
++
++
++def equal_flower_approach(cells, walls, batteries, player, stairs, charge, exit_charge, first, proposed):
++    """Keep the best exit when two empty chase steps leave the same distances to food."""
++    if proposed is None or first is None or first == proposed or exit_charge <= 0:
++        return proposed
++    neighbors = dungeon_passages(walls)[player]
++    if any(cells[cell] in ('b', 'f', '>') for cell, _ in neighbors):
++        return proposed
++    chosen = next((cell for cell, key in neighbors if key == proposed), None)
++    if chosen is None or cells[chosen] != '.':
++        return proposed
++    after, _, _ = dungeon_charge_plan(walls, batteries, chosen, stairs, charge - 1)
++    if after >= exit_charge:
++        return proposed
++
++    safe = list(cells)
++    safe[stairs] = '#'
++    flowers = [cell for cell, tile in enumerate(cells) if tile == 'f']
++    def distances(start):
++        routes = dungeon_routes(safe, start)
++        return [routes[cell][0] if cell in routes else None for cell in flowers]
++
++    original = distances(chosen)
++    if not any(distance is not None for distance in original):
++        return proposed
++    for other, key in neighbors:
++        if other == chosen or cells[other] != '.':
++            continue
++        reserve, _, _ = dungeon_charge_plan(walls, batteries, other, stairs, charge - 1)
++        if reserve == exit_charge and distances(other) == original:
++            return key
++    return proposed
+ 
+ 
+ def equal_charge_flower(cells, player, stairs, charge, batteries, walls, first):
+@@ -2331,6 +2364,7 @@
+         self.last_move = now
+         key = self.chase.decide(cells, player, stairs, hud, now)
+         visible = (player, stairs, hud.get('battery'), tuple(i for i, c in enumerate(cells) if c == 'f'))
++        turn = None
+         if self.wall_turn is None or (visible != self.wall_turn[0] and now - self.wall_turn[1] >= 0.6):
+             turn = bloom_parity_move(cells, player, stairs, hud.get('battery'), 4, True)
+             if turn is not None:
+@@ -2351,6 +2385,9 @@
+                     if rescue is not None:
+                         key = viable_rescue_step(cells, walls, batteries, player, stairs, charge,
+                                                  remaining, first, rescue)
++                    elif turn is None:
++                        key = equal_flower_approach(cells, walls, batteries, player, stairs, charge,
++                                                    remaining, first, key)
+         key = self.reversals.route(cells, player, stairs, charge) or key
+         if key is None:
+             if self.active_charge_route:
