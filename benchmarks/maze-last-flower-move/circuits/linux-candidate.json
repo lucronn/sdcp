@@ -1,0 +1,318 @@
+{
+  "order": [
+    "off_line",
+    "blarglike",
+    "cavebots",
+    "asteroid_capitalist"
+  ],
+  "games": {
+    "off_line": {
+      "delivered": 149,
+      "missing": [],
+      "errors": 0,
+      "drops": 0,
+      "replaced": 0,
+      "refused": 0,
+      "identical_starting_pictures_and_controls": 149
+    },
+    "blarglike": {
+      "delivered": 148,
+      "missing": [
+        524
+      ],
+      "errors": 0,
+      "drops": 0,
+      "replaced": 0,
+      "refused": 0,
+      "identical_starting_pictures_and_controls": 128
+    },
+    "cavebots": {
+      "delivered": 147,
+      "missing": [
+        8,
+        16
+      ],
+      "errors": 0,
+      "drops": 0,
+      "replaced": 0,
+      "refused": 0,
+      "identical_starting_pictures_and_controls": 1
+    },
+    "asteroid_capitalist": {
+      "delivered": 149,
+      "missing": [],
+      "errors": 0,
+      "drops": 0,
+      "replaced": 0,
+      "refused": 0,
+      "identical_starting_pictures_and_controls": 149
+    }
+  },
+  "original_frame_512": {
+    "frame": 512,
+    "image_sha256": "33eab75b2b2bd07dc19a7a4414f4315823f1a3463db4bc8cdacee13b3b0427bc",
+    "tool": "press_key",
+    "params": {
+      "key": "ArrowRight"
+    },
+    "relay_ms": 181.896
+  },
+  "at_frame_512": {
+    "frame": 512,
+    "picture": "33eab75b2b2bd07dc19a7a4414f4315823f1a3463db4bc8cdacee13b3b0427bc",
+    "action": [
+      "press_key",
+      {
+        "key": "ArrowRight"
+      }
+    ],
+    "relay_ms": 41.926,
+    "intervals_ms": {
+      "prepare": 0.671,
+      "ready_to_agent": 9.881,
+      "agent": 28.604,
+      "agent_to_return": 2.77
+    },
+    "agent_thread_cpu_ms": 14.057,
+    "agent_other_ms": 14.548,
+    "next_frame": 516,
+    "next_receipt": {
+      "tool": "press_key",
+      "ok": true,
+      "error": null,
+      "received_frame": 514,
+      "run_frame": 514,
+      "wall_latency_s": 0.042,
+      "frame": 516
+    }
+  },
+  "same_picture_and_right_arrow": [
+    {
+      "frame": 512,
+      "picture": "33eab75b2b2bd07dc19a7a4414f4315823f1a3463db4bc8cdacee13b3b0427bc",
+      "action": [
+        "press_key",
+        {
+          "key": "ArrowRight"
+        }
+      ],
+      "relay_ms": 41.926,
+      "intervals_ms": {
+        "prepare": 0.671,
+        "ready_to_agent": 9.881,
+        "agent": 28.604,
+        "agent_to_return": 2.77
+      },
+      "agent_thread_cpu_ms": 14.057,
+      "agent_other_ms": 14.548,
+      "next_frame": 516,
+      "next_receipt": {
+        "tool": "press_key",
+        "ok": true,
+        "error": null,
+        "received_frame": 514,
+        "run_frame": 514,
+        "wall_latency_s": 0.042,
+        "frame": 516
+      }
+    }
+  ],
+  "bounded_gaps": [
+    {
+      "game": "blarglike",
+      "turn": {
+        "frame": 520,
+        "picture": "49836a93fdac8928be8f6c61d3ca2ac6d83c948b7fb317eec82f74f8ca147b58",
+        "action": [
+          "press_key",
+          {
+            "key": "ArrowUp"
+          }
+        ],
+        "relay_ms": 180.202,
+        "intervals_ms": {
+          "prepare": 0.942,
+          "ready_to_agent": 4.262,
+          "agent": 174.077,
+          "agent_to_return": 0.921
+        },
+        "agent_thread_cpu_ms": 69.546,
+        "agent_other_ms": 104.53,
+        "next_frame": 528,
+        "next_receipt": {
+          "tool": "press_key",
+          "ok": true,
+          "error": null,
+          "received_frame": 524,
+          "run_frame": 522,
+          "wall_latency_s": 0.18,
+          "frame": 528
+        }
+      },
+      "gap": {
+        "first": 524,
+        "last": 524,
+        "count": 1,
+        "receipt": {
+          "tool": "press_key",
+          "ok": true,
+          "error": null,
+          "received_frame": 524,
+          "run_frame": 522,
+          "wall_latency_s": 0.18,
+          "frame": 528
+        },
+        "accounting": {
+          "issued_frame": 520,
+          "next_frame": 528,
+          "already_rendered": 0,
+          "wall_clock_only": 1,
+          "unresolved": 0,
+          "handout_frame_range": [
+            521,
+            521
+          ],
+          "wall_limit_ms_range": [
+            150.0,
+            150.0
+          ],
+          "run_frame": 522,
+          "received_frame": 524,
+          "wall_latency_s": 0.18
+        }
+      }
+    },
+    {
+      "game": "cavebots",
+      "turn": {
+        "frame": 4,
+        "picture": "8c53dd4dd71a5f1d7b6dd938153642258fde74f04a08e706268f8e2f19cc6b24",
+        "action": [
+          "click",
+          {
+            "x": 800,
+            "y": 335
+          }
+        ],
+        "relay_ms": 175.429,
+        "intervals_ms": {
+          "prepare": 1.308,
+          "ready_to_agent": 1.548,
+          "agent": 2.791,
+          "agent_to_return": 169.783
+        },
+        "agent_thread_cpu_ms": 2.788,
+        "agent_other_ms": 0.003,
+        "next_frame": 12,
+        "next_receipt": {
+          "tool": "click",
+          "ok": true,
+          "error": null,
+          "received_frame": 8,
+          "run_frame": 6,
+          "wall_latency_s": 0.175,
+          "frame": 12
+        }
+      },
+      "gap": {
+        "first": 8,
+        "last": 8,
+        "count": 1,
+        "receipt": {
+          "tool": "click",
+          "ok": true,
+          "error": null,
+          "received_frame": 8,
+          "run_frame": 6,
+          "wall_latency_s": 0.175,
+          "frame": 12
+        },
+        "accounting": {
+          "issued_frame": 4,
+          "next_frame": 12,
+          "already_rendered": 0,
+          "wall_clock_only": 1,
+          "unresolved": 0,
+          "handout_frame_range": [
+            5,
+            5
+          ],
+          "wall_limit_ms_range": [
+            150.0,
+            150.0
+          ],
+          "run_frame": 6,
+          "received_frame": 8,
+          "wall_latency_s": 0.175
+        }
+      }
+    },
+    {
+      "game": "cavebots",
+      "turn": {
+        "frame": 12,
+        "picture": "8c53dd4dd71a5f1d7b6dd938153642258fde74f04a08e706268f8e2f19cc6b24",
+        "action": [
+          "click",
+          {
+            "x": 800,
+            "y": 335
+          }
+        ],
+        "relay_ms": 186.562,
+        "intervals_ms": {
+          "prepare": 0.617,
+          "ready_to_agent": 6.118,
+          "agent": 4.42,
+          "agent_to_return": 175.407
+        },
+        "agent_thread_cpu_ms": 2.092,
+        "agent_other_ms": 2.328,
+        "next_frame": 20,
+        "next_receipt": {
+          "tool": "click",
+          "ok": true,
+          "error": null,
+          "received_frame": 16,
+          "run_frame": 15,
+          "wall_latency_s": 0.187,
+          "frame": 20
+        }
+      },
+      "gap": {
+        "first": 16,
+        "last": 16,
+        "count": 1,
+        "receipt": {
+          "tool": "click",
+          "ok": true,
+          "error": null,
+          "received_frame": 16,
+          "run_frame": 15,
+          "wall_latency_s": 0.187,
+          "frame": 20
+        },
+        "accounting": {
+          "issued_frame": 12,
+          "next_frame": 20,
+          "already_rendered": 0,
+          "wall_clock_only": 1,
+          "unresolved": 0,
+          "handout_frame_range": [
+            13,
+            13
+          ],
+          "wall_limit_ms_range": [
+            150.0,
+            150.0
+          ],
+          "run_frame": 15,
+          "received_frame": 16,
+          "wall_latency_s": 0.187
+        }
+      }
+    }
+  ],
+  "delivered": 593,
+  "clean": false
+}

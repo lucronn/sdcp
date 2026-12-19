@@ -420,11 +420,11 @@ jobs:
           for host in mac linux; do
             "$py" "$maze_move/check.py" "$host" > "$RUNNER_TEMP/maze-last-flower-$host.json"
             diff -u "$maze_move/$host-summary.json" "$RUNNER_TEMP/maze-last-flower-$host.json"
+            "$py" "$maze_move/read_costs.py" "$host" > "$RUNNER_TEMP/maze-last-flower-$host-stages.json"
+            diff -u "$maze_move/$host-stage-summary.json" "$RUNNER_TEMP/maze-last-flower-$host-stages.json"
+            "$py" "$maze_move/circuit.py" "$host" candidate "$maze_move/circuits/$host-candidate.tar.gz" > "$RUNNER_TEMP/maze-last-flower-$host-circuit.json"
+            diff -u "$maze_move/circuits/$host-candidate.json" "$RUNNER_TEMP/maze-last-flower-$host-circuit.json"
           done
-          "$py" "$maze_move/read_costs.py" mac > "$RUNNER_TEMP/maze-last-flower-mac-stages.json"
-          diff -u "$maze_move/mac-stage-summary.json" "$RUNNER_TEMP/maze-last-flower-mac-stages.json"
-          "$py" "$maze_move/circuit.py" mac candidate "$maze_move/circuits/mac-candidate.tar.gz" > "$RUNNER_TEMP/maze-last-flower-mac-circuit.json"
-          diff -u "$maze_move/circuits/mac-candidate.json" "$RUNNER_TEMP/maze-last-flower-mac-circuit.json"
           "$py" "$maze_move/circuit.py" linux parent "$maze_move/circuits/linux-parent.tar.gz" > "$RUNNER_TEMP/maze-last-flower-linux-parent.json"
           diff -u "$maze_move/circuits/linux-parent.json" "$RUNNER_TEMP/maze-last-flower-linux-parent.json"
           "$py" benchmarks/maze-startup-strip/live.py mac july > "$RUNNER_TEMP/maze-start-strip-july.json"

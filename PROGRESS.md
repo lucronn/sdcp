@@ -2,7 +2,9 @@
 
 ## What a faster flower decision buys in the July maze
 
-The player gave the same 149 controls on the original game pictures. Its 23 flower decisions used 14.5% less CPU on Mac and 1.8% less on Linux, below the 15% target on both. Running the whole navigator took 2.9% more CPU on Mac and 0.4% more on Linux. Reading the JPEGs and resizing the board took up about 86% of the original player's navigator CPU on Mac. [Paired timings and replay inputs](benchmarks/maze-last-flower-move)
+The player gave the same 149 controls on the original game pictures. Its 23 flower decisions used 14.5% less CPU on Mac and 1.8% less on Linux, below the 15% target on both. Running the whole navigator took 2.9% more CPU on Mac and 0.4% more on Linux. Reading the JPEGs and resizing the board took about 85% of the original navigator's CPU on both machines. [Paired timings and replay inputs](benchmarks/maze-last-flower-move)
+
+The trial delivered 596 of 596 turns across four Mac games and 593 on Linux. The Linux right arrow that once took 182 ms came back in 42 ms on the same picture. The trial still missed a different maze turn and two Cavebots turns. I kept the selected notebook. [Matched pictures and both Linux circuits](benchmarks/maze-last-flower-move#what-happened-at-the-slow-linux-turn)
 
 ## July maze reaches 4,266 points on floor 54
 
