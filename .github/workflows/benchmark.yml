@@ -206,6 +206,8 @@ jobs:
           study=benchmarks/barnyard-navigation
           "$RUNNER_TEMP/ship-motion/bin/python" "$study/verify.py" > "$RUNNER_TEMP/barnyard-navigation.json"
           diff -u "$study/results.json" "$RUNNER_TEMP/barnyard-navigation.json"
+          "$RUNNER_TEMP/ship-motion/bin/python" "$study/cursor-trial/check.py" > "$RUNNER_TEMP/barnyard-cursor.json"
+          diff -u "$study/cursor-trial/results.json" "$RUNNER_TEMP/barnyard-cursor.json"
   replay:
     runs-on: ubuntu-latest
     steps:

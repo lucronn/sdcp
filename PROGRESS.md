@@ -1,5 +1,9 @@
 # Progress log
 
+## The mouse pointer fooled the FPS tracker
+
+SDCP stepped left in Barnyard Brimstone and reported zero movement. It was watching the pointer. Excluding the pointer revealed that the crate had moved **11 pixels**. In a fresh round, one right strafe and one left correction brought the crate’s edge back to the **same pixel**. The reverse trial lost sight of its landmark and stopped. [See the three game frames](benchmarks/barnyard-navigation/cursor-trial/crate-return.png) · [Replay the measurements](benchmarks/barnyard-navigation/cursor-trial)
+
 ## SDCP found its way back in a browser FPS
 
 I opened Barnyard Brimstone on the VM and gave SDCP a crate to steer by. It stepped left and used the game picture to find its way back to within **one pixel** of its starting view. From the other direction it returned to the **same pixel**. I also kept the three attempts where the agent couldn’t get a stable reference and stayed put. [See both returns](benchmarks/barnyard-navigation/crate-return.png) · [Game, measurements and original crops](benchmarks/barnyard-navigation)
