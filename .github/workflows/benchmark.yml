@@ -356,6 +356,8 @@ jobs:
           diff -u benchmarks/maze-startup-strip/mac-result.json "$RUNNER_TEMP/maze-start-strip-replay.json"
           "$py" benchmarks/maze-startup-strip/live.py mac july > "$RUNNER_TEMP/maze-start-strip-july.json"
           diff -u benchmarks/maze-startup-strip/mac-july.json "$RUNNER_TEMP/maze-start-strip-july.json"
+          "$py" benchmarks/maze-startup-strip/live.py mac september > "$RUNNER_TEMP/maze-start-strip-september.json"
+          diff -u benchmarks/maze-startup-strip/mac-september.json "$RUNNER_TEMP/maze-start-strip-september.json"
           "$py" "$study/scheduler/check.py" benchmarks "$study/scheduled-circuit" "$study/scheduler/linux.json.gz" > "$RUNNER_TEMP/floor-49-scheduler.json"
           diff -u "$study/scheduler/linux-result.json" "$RUNNER_TEMP/floor-49-scheduler.json"
           "$py" "$study/dated.py" april > "$RUNNER_TEMP/floor-49-april.json"

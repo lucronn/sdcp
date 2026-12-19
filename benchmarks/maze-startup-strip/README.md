@@ -10,6 +10,8 @@ The previous Linux timing run lost frame 16 after a 153 ms decision on frame 12.
 
 In a fresh pair of 30-second July games, both players sent the first arrow at 3.2 game seconds and scored 20. The selected player used 131 ms of CPU through that arrow and the trial used 75 ms. Their first 31 game pictures and replies matched. The selected game missed frame 128. The trial received all 149 decisions. Both fresh openings matched all 24 pictures and controls used in the July replay. A separate long practice was active on this Mac during the pair. [July game receipts and both score pictures](mac-july.json)
 
+The fresh September games produced all **149 identical pictures and 149 identical replies**. Both scored 36. Through the first arrow, the selected player used 120.7 ms of CPU and the trial used 75.5 ms. Each run matched all 24 opening pictures and moves in the September replay. [September receipts and scored HUD](mac-september.json)
+
 ## Verification
 
 The Mac passed eight targeted cases and 76 existing maze and dungeon tests with all six notebook helpers compiled. The 48 distinct JPEGs supplied the same top 40 rows as a full decode, byte for byte. The live Linux qualification follows the earlier ten-minute July practice on the same VM. [Native cases](cases.py) · [Notebook identities](identity.json) · [Ordered Linux/KVM phase receipts](foundation.json)

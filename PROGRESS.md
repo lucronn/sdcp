@@ -8,6 +8,8 @@ The Mac player used 80 ms of CPU through its first July move, down from 154 ms i
 
 SDCP respawned in the live browser game and jumped. The near wall moved 29 pixels, the far wall moved 17, and both were back at their starting heights by 5.62 seconds. In the hands-off run the near wall stayed still and a character blocked the far one. [Watch the measured jump](benchmarks/barnyard-navigation/two-wall-jump/jump.gif) · [Check the original pictures](benchmarks/barnyard-navigation/two-wall-jump)
 
+In a fresh September pair, all 149 pictures and all 149 moves matched. Both players scored 36. CPU through the first arrow fell from 121 to 75 ms. [Inspect both September practices](benchmarks/maze-startup-strip/mac-september.json)
+
 ## September matches 1,504 with every decision delivered
 
 The floor-49 trial reached floor 32 with 47 food, the same September score as the selected notebook. The trial received 2,999 of 2,999 turns. The selected run missed one. The three-date peaks for the trial are July 4,056, April 336 and September 1,504. April and Linux delivery are still below their thresholds. [Inspect the September game](benchmarks/maze-flower-rescue/september-result.json) · [Track qualification](https://github.com/lucronn/sdcp/issues/35)
