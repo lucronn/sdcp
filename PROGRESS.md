@@ -2,7 +2,7 @@
 
 ## Returning a ball in two unfamiliar games
 
-I gave the contest notebook Breakout and Pong with the game names withheld. The installed player missed both incoming balls. SDCP moved under the Breakout ball at 20.60 seconds and returned the Pong ball at 4.75 seconds. Shortening its longest key press by one frame cut interrupted commands from 23 to zero and kept both returns. [Watch both players](benchmarks/unfamiliar-paddle/replay.mp4) · [Check the original pictures and game outcomes](benchmarks/unfamiliar-paddle/)
+I gave the contest notebook Breakout and Pong with the game names withheld. SDCP cleared the Breakout board at 26.80 seconds with two lives left. The installed player lost a life and left one brick standing. SDCP also returned the Pong ball. Shortening its longest key press by one frame cut interrupted commands from 23 to zero and kept both returns. [Watch both players](benchmarks/unfamiliar-paddle/replay.mp4) · [See the last brick and the fresh board](benchmarks/unfamiliar-paddle/lives.png) · [Check the game outcomes](benchmarks/unfamiliar-paddle/)
 
 ## A jump and a return in live Magadeath
 

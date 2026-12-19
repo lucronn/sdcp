@@ -6,9 +6,12 @@ The installed contest player missed a ball in Breakout at 20.60 seconds. SDCP mo
 | --- | ---: | ---: | ---: |
 | Breakout returns visible at the paddle | 0 | 1 | 1 |
 | Time to see 14 bricks removed | 29.20 s | 26.45 s | 26.45 s |
+| First board cleared | Still one brick at 30 s | 26.80 s | 26.80 s |
 | Pong returns visible at the right paddle | 0 | 1 | 1 |
 | Pong balls seen beyond the right paddle | 7 | 1 | 1 |
 | Commands replaced before finishing, Breakout / Pong | 0 / 0 | 13 / 10 | 0 / 0 |
+
+The first Breakout picture already showed one point and two lives. At 20.65 seconds the installed player lost a life. Both paddle controllers kept the ball. At 26.75 seconds it touched the last brick with two lives still showing. The next picture showed zero points, three lives and a fresh board. The life counts were readable on all 596 delivered pictures in each game. [See the last brick and the next board](lives.png) · [Check every board reset](boards.json)
 
 Each notebook received all 149 decisions on each court. The installed player tried its general movement sequence. The new controller follows a moving ball between two pictures, projects its path to the paddle, and measures how far the paddle moves when it presses a key. The first version could hold a key for four frames, as long as the entire decision interval. Capping the hold at three frames gave the release time to reach the game. [Original replies and JPEGs](games/) · [Controller](paddle.py) · [Three-frame change](short-pulses.patch)
 
@@ -22,6 +25,7 @@ Install Python, Pillow, NumPy and Polars. Run these commands from this directory
 python test_uncertain.py
 python check_external.py > measured.json
 diff -u external.json measured.json
+python boards.py
 python render.py
 ```
 
@@ -33,3 +37,5 @@ python build.py /path/to/selected.ipynb /tmp/paddle-first.ipynb
 python build.py /path/to/selected.ipynb /tmp/paddle-short.ipynb --module /path/to/patched/paddle.py
 python play.py /path/to/practice-project /tmp/paddle-kit /tmp/paddle-short.ipynb /tmp/paddle-game court_b
 ```
+
+Replaying the saved strips, held keys and previous replies through the served notebooks reproduced all 894 recorded decisions. Reflecting the decoded pictures put the bottom paddle at the top and the right paddle on the left. The two paddle controllers made the same 596 decisions on these reflections. This checks how the image coordinates are handled. The six played games above provide the outcome measurements. [Replay counts](actions.json) · [Decision replay](replay_actions.py)
