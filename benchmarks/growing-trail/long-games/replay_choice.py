@@ -9,9 +9,9 @@ import sys
 from audit import HERE, contents
 
 
-def first_change(runtime, kit, archive):
+def first_change(runtime, kit, archive, identity=HERE / "identity.json"):
     files = contents(archive)
-    frozen = json.loads((HERE / "identity.json").read_bytes())
+    frozen = json.loads(identity.read_bytes())
     old = json.loads(files["served.json"])
     assert old["notebook"] == frozen["parent"] and old["agent"] == frozen["agent"]
     assert (
@@ -65,4 +65,5 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for arg in ("runtime", "kit", "archive"):
         p.add_argument(arg, type=lambda v: Path(v).resolve())
+    p.add_argument("--identity", type=Path, default=HERE / "identity.json")
     print(json.dumps(first_change(**vars(p.parse_args())), indent=2))

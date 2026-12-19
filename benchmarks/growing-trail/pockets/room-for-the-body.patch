@@ -1,0 +1,30 @@
+--- a/growing_trail.py
++++ b/growing_trail.py
+@@ -195,0 +196,24 @@
++def avoid_small_region(start, heading, intended, occupied, size, wrap, needed):
++    """Keep the food route unless only another legal direction has room for the body."""
++    def fits(direction):
++        step = neighbor(start, direction, size, wrap)
++        if step is None or step in occupied:
++            return False
++        seen, pending = {step}, [step]
++        while pending and len(seen) < needed:
++            cell = pending.pop()
++            for angle in range(4):
++                nearby = neighbor(cell, angle, size, wrap)
++                if nearby is not None and nearby not in occupied and nearby not in seen:
++                    seen.add(nearby)
++                    pending.append(nearby)
++        return len(seen) >= needed
++
++    if fits(intended):
++        return intended
++    for direction in (heading, (heading + 1) % 4, (heading - 1) % 4):
++        if direction != intended and fits(direction):
++            return direction
++    return intended
++
++
+@@ -387,0 +412,2 @@
++            if direction is not None and self.timing.measured_steps() in (0, 1):
++                direction = avoid_small_region(start, heading, direction, occupied, size, self.wrap, len(self.body))

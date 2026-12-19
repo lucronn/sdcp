@@ -1,5 +1,9 @@
 # Progress log
 
+## Four minutes without losing the snake
+
+The snake was 44 squares long. Its lunch was down a passage with 18 open squares. The previous player ate and promptly died. The new one took the opening with 562 squares. It finished both four-minute games without restarting, reaching lengths of 80 and 85. It collected six and four fewer food items. [Watch the two choices](benchmarks/growing-trail/pockets/first-choice.mp4) · [Inspect the board and all four outcomes](benchmarks/growing-trail/pockets/)
+
 ## Keeping a longer snake alive
 
 I tested the contest player for ten minutes on two boards. A change that steers around its own body grew the longest snake from 48 to 77 squares on one board and from 60 to 85 on the other. It restarted six times before the change and three times after on the wide board. It collected about 6% less food on both. [Watch the turn that saved the snake](benchmarks/growing-trail/long-games/first-turn.mp4) · [See both ten-minute results](benchmarks/growing-trail/long-games/)

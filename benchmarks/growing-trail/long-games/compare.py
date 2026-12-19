@@ -5,11 +5,11 @@ import json
 from audit import HERE, board, contents
 
 
-def study(layout):
-    protocol = json.loads((HERE / "protocol.json").read_bytes())
+def study(layout, directory=HERE):
+    protocol = json.loads((directory / "protocol.json").read_bytes())
     shape = protocol["settings"][layout]["viewport"]
     sources = {
-        role: contents(HERE / f"{role}-{layout}.tar.xz")
+        role: contents(directory / f"{role}-{layout}.tar.xz")
         for role in ("control", "trial")
     }
     replies = {
@@ -54,7 +54,7 @@ def study(layout):
             first_image_difference=earliest_image_difference,
         )
     frame = earliest_move_difference
-    replay = json.loads((HERE / f"prefix-{layout}.json").read_bytes())
+    replay = json.loads((directory / f"prefix-{layout}.json").read_bytes())
     assert replay["prior"] == len(replies["control"])
     assert replay["same_decisions_before_change"] == same
     assert (

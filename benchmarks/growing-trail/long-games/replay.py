@@ -10,8 +10,8 @@ from PIL import Image, ImageDraw, ImageFont
 from audit import HERE, board, contents
 
 
-def panel(role, results):
-    files = contents(HERE / f"{role}-wide.tar.xz")
+def panel(role, results, directory=HERE):
+    files = contents(directory / f"{role}-wide.tar.xz")
     ticks = {
         round(t * 20): key
         for p in json.loads(files["pictures.json"])
@@ -28,6 +28,46 @@ def panel(role, results):
         return crop, len(cells)
 
     return ticks, events, load
+
+
+def encode(destination, frames):
+    command = [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-f",
+        "rawvideo",
+        "-pix_fmt",
+        "rgb24",
+        "-s",
+        "840x524",
+        "-r",
+        "20",
+        "-i",
+        "pipe:0",
+        "-an",
+        "-c:v",
+        "libx264",
+        "-threads",
+        "2",
+        "-preset",
+        "veryfast",
+        "-crf",
+        "17",
+        "-pix_fmt",
+        "yuv420p",
+        "-movflags",
+        "+faststart",
+        str(destination),
+    ]
+    with subprocess.Popen(command, stdin=subprocess.PIPE) as ff:
+        for frame in frames:
+            ff.stdin.write(frame.tobytes())
+        ff.stdin.close()
+        if ff.wait():
+            raise RuntimeError("FFmpeg failed.")
 
 
 def render():
@@ -83,43 +123,7 @@ def render():
             range(1, max(max(k) for k, _, _ in panels) + 1, 10),
         ),
     ):
-        command = [
-            "ffmpeg",
-            "-nostdin",
-            "-loglevel",
-            "error",
-            "-y",
-            "-f",
-            "rawvideo",
-            "-pix_fmt",
-            "rgb24",
-            "-s",
-            "840x524",
-            "-r",
-            "20",
-            "-i",
-            "pipe:0",
-            "-an",
-            "-c:v",
-            "libx264",
-            "-threads",
-            "2",
-            "-preset",
-            "veryfast",
-            "-crf",
-            "17",
-            "-pix_fmt",
-            "yuv420p",
-            "-movflags",
-            "+faststart",
-            str(HERE / (name + ".mp4")),
-        ]
-        with subprocess.Popen(command, stdin=subprocess.PIPE) as ff:
-            for tick in frames:
-                ff.stdin.write(draw(tick, label).tobytes())
-            ff.stdin.close()
-            if ff.wait():
-                raise RuntimeError("FFmpeg failed.")
+        encode(HERE / (name + ".mp4"), (draw(tick, label) for tick in frames))
     changes = json.loads((HERE / "changes.json").read_bytes())["wide"][
         "first_changed_move"
     ]

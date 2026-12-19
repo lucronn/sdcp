@@ -17,9 +17,12 @@ def digest(path):
     return sha256(path.read_bytes()).hexdigest()
 
 
-def build(project, stage, output):
+def build(project, stage, output, *, selected=None, change=None):
     assert not output.exists()
-    selected = json.loads((HERE / "protocol.json").read_bytes())["parent"]
+    if selected is None:
+        selected = json.loads((HERE / "protocol.json").read_bytes())["parent"]
+    if change is None:
+        change = HERE / "steer-when-blocked.patch"
     copy_project(project, stage)
     builder = stage / "build_submission.py"
     module = stage / "growing_trail.py"
@@ -30,7 +33,7 @@ def build(project, stage, output):
         assert digest(original) == selected
         before = json.loads(original.read_bytes())
     subprocess.run(
-        ["patch", "-p1", "-i", str(HERE / "steer-when-blocked.patch")],
+        ["patch", "-p1", "-i", str(change)],
         cwd=stage,
         check=True,
         stdout=subprocess.DEVNULL,
