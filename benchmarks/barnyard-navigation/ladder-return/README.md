@@ -7,3 +7,5 @@ The controller looked for the spacing of the yellow rungs. Its final reading was
 Earlier in the same round a 90 ms Space press moved the near wall down 16 pixels and the far wall eight. Both returned to their original heights by the 5.00-second observation. With the controls released, both walls stayed at their starting rows in all 17 pictures of a separate 5.62-second observation. A foreground character covered the far wall in the first pre-jump picture. [Measurements](results.json) · [Original compositor crops, input receipts and VM scripts](originals.tar.gz)
 
 The replay preserves the recorded intervals inside each trial and cuts between the jump and the ladder run. Run `python check.py` with Pillow to measure the original crops and verify the order of the input receipts. Run `python render.py` with FFmpeg to rebuild the replay. [Checker](check.py) · [Renderer](render.py)
+
+In a second arena the same controller picked up a ladder in a different part of the picture. A nearer pillar moved twice as far. Both finished on their starting pixels. [Watch the second arena](second-arena/replay.mp4) · [Check both landmarks](second-arena)

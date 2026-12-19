@@ -4,6 +4,10 @@
 
 After 1,845 identical decisions, the trial took the flower from the other side. It picked up a battery and two more flowers before leaving the room with 14 charge. The previous player had five. The trial reached floor 54 instead of 52, scored 4,266 instead of 4,056 and delivered all 2,999 decisions in the ten-minute practice. [Watch both runs (13 seconds)](benchmarks/maze-intercept-exit/played.mp4) · [Check the original game pictures and receipts](benchmarks/maze-intercept-exit#the-ten-minute-july-result)
 
+## A second Magadeath arena
+
+The same controller stepped left and used the ladder to find its starting view again. The far ladder shifted ten pixels and the nearby pillar shifted 21. Both returned to their starting pixels after two corrections in 7.60 seconds. [Watch the 10-second replay](benchmarks/barnyard-navigation/ladder-return/second-arena/replay.mp4) · [Check the original observations](benchmarks/barnyard-navigation/ladder-return/second-arena)
+
 ## Returning to a ladder in Magadeath
 
 SDCP stepped left until a ladder rail moved ten pixels. It took two right steps, measuring after each one, and returned both rails to exactly their starting pixels in 7.62 seconds. In the same round a jump moved the near wall twice as far as the back wall. [Watch the round](benchmarks/barnyard-navigation/ladder-return/replay.mp4) · [Check the original game pictures](benchmarks/barnyard-navigation/ladder-return)
