@@ -1,5 +1,9 @@
 # Progress log
 
+## Strafing by a crate in Barnyard Brimstone
+
+A step sideways moved a far pillar three pixels and a nearby crate edge 16 pixels. I gave SDCP the crate to steer by. It stepped right, measured the change and brought the tracked patch back within one pixel. Then it did the same from the left. I checked both returns against the crate edge in the original game pictures. [Watch both strafes](benchmarks/barnyard-navigation/crate-and-pillar/strafe.gif) · [Measurements and controls](benchmarks/barnyard-navigation/crate-and-pillar)
+
 ## Six moves for a battery that saved no charge
 
 The April maze player walked six moves through a battery and reached the stairs with 47 charge. Two moves could have left it with the same 47. On another floor a longer walk picked up two flowers. The new trial skips the first detour and keeps the second in replay. Mac and Linux agree on its first changed arrow at 211.6 seconds. [Three measured routes](benchmarks/maze-battery-distance) · [Practice criteria](https://github.com/lucronn/sdcp/issues/33#issuecomment-7860277515)
