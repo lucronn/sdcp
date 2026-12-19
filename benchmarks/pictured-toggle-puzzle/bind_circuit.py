@@ -25,7 +25,7 @@ def bind(notebook, run, identity, output):
         assert source.encode() == (run / "notebook" / name).read_bytes()
         modules[name] = sha256(source.encode()).hexdigest()
     assert modules["agent.py"] == expected["candidate_agent"]
-    assert modules["tile_toggle.py"] == expected["module"]
+    assert modules.get("tile_toggle.py") == expected.get("module")
     data = {
         "notebook": digest,
         "modules": modules,

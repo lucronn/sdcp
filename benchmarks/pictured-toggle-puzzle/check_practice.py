@@ -17,7 +17,7 @@ def check(folder, identity):
     practice = json.loads(raw)
     assert sha256(raw).hexdigest() == participant["practice_sha256"]
     assert participant["notebook"] == practice["notebook_sha256"] == ids["candidate"]
-    assert participant["modules"]["tile_toggle.py"] == ids["module"]
+    assert participant["modules"].get("tile_toggle.py") == ids.get("module")
     assert participant["modules"]["agent.py"] == practice["source_sha256"] == ids["candidate_agent"]
     assert sha256((folder / "submission.parquet").read_bytes()).hexdigest() == participant["submission_sha256"]
     assert practice["practice_date"] == "2026-07-23"

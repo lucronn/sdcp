@@ -1,8 +1,8 @@
 """Collect original practice receipts and keep shared JPEGs only once per host."""
 
 import gzip
+import argparse
 import json
-import sys
 from hashlib import sha256
 from pathlib import Path
 from runpy import run_path
@@ -19,6 +19,8 @@ def pack(
     binder,
     four_packer,
     circuit_packer,
+    *,
+    all_opening=False,
 ):
     bind = run_path(str(binder))["bind"]
     protocol = json.loads((trial_id.parent / "protocol.json").read_bytes())
@@ -39,7 +41,9 @@ def pack(
             pictured = {}
             peak = receipt.get("racing_peak_picture")
             score_image = peak["image"] if peak else "last-hud.jpg"
-            for name in ("opening/00004.jpg", score_image):
+            frames = (sorted(p.relative_to(game).as_posix() for p in (game / "opening").glob("*.jpg"))
+                      if all_opening else ["opening/00004.jpg"])
+            for name in [*frames, score_image]:
                 image = (game / name).read_bytes()
                 digest = sha256(image).hexdigest()
                 stored = photos / (digest + ".jpg")
@@ -77,4 +81,8 @@ def pack(
 
 
 if __name__ == "__main__":
-    pack(*(Path(s).resolve() for s in sys.argv[1:]))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("paths", nargs=9, type=Path)
+    parser.add_argument("--all-opening", action="store_true")
+    args = parser.parse_args()
+    pack(*(p.resolve() for p in args.paths), all_opening=args.all_opening)

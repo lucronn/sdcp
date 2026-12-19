@@ -1,5 +1,9 @@
 # Progress log
 
+## Pressing Space sooner on Mac
+
+The trial racing agent checked the blue title lettering before looking for a car. In four paired starts per host, first-move CPU fell 48% on Mac and 32% on Linux. The complete reply reached the organizer in 10.9 ms instead of 17.1 on Mac, but took 35.9 ms instead of 19.6 on Linux. The Linux trial lost one point in a short race and missed three maze turns in the four-game circuit. I kept the installed player. [See the two pictures and both clocks](benchmarks/contest-image-start/title-strip/opening.png) · [Race scores, restart replays and selection](benchmarks/contest-image-start/title-strip/)
+
 ## A puzzle in 13 clicks
 
 The previous player needed 33 clicks on a fresh board. The new one read the diagrams printed on the tiles and finished in 13. On its first visit to one tile it predicted all four squares that would flip. Two later compositor frames agreed. A separate repeat ended after eight clicks when the cursor reading went stale, so I kept the installed contestant. [Watch both players on the same board](benchmarks/pictured-toggle-puzzle/tile-diagrams/replay.mp4) · [See the prediction and every attempt](benchmarks/pictured-toggle-puzzle/tile-diagrams/)

@@ -58,6 +58,8 @@ def serve(project, official, notebook):
         observe(Image, "open", "open image")
         observe(game, "track_image", "read road")
         observe(game, "race_colors", "measure colors")
+        if hasattr(game, "race_title_present"):
+            observe(game, "race_title_present", "read blue title strip")
         step = player.step
 
         def timed(obs, tools):

@@ -305,6 +305,14 @@ jobs:
           diff -u "$study/results.json" "$RUNNER_TEMP/contest-image-start.json"
           "$py" "$study/verify_support.py" > "$RUNNER_TEMP/contest-image-support.json"
           diff -u "$study/support.json" "$RUNNER_TEMP/contest-image-support.json"
+      - name: Follow the racing title through the first road picture and replay 21 finish cards
+        run: |
+          study=benchmarks/contest-image-start/title-strip
+          py="$RUNNER_TEMP/ship-motion/bin/python"
+          "$py" "$study/verify.py" > "$RUNNER_TEMP/race-title-strip.json"
+          diff -u "$study/results.json" "$RUNNER_TEMP/race-title-strip.json"
+          "$py" "$study/restart_replay.py" > "$RUNNER_TEMP/race-title-restarts.json"
+          diff -u "$study/restarts.json" "$RUNNER_TEMP/race-title-restarts.json"
       - name: Reconcile the April flower, the July junction and both pairs on the fresh May maze
         run: |
           study=benchmarks/maze-flower-on-battery-route

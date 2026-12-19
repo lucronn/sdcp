@@ -95,7 +95,7 @@ def race(folder, tag, role, protocol, identity):
         == binding["modules"]["agent.py"]
         == identity["candidate_agent"]
     )
-    assert binding["modules"]["tile_toggle.py"] == identity["module"]
+    assert binding["modules"].get("tile_toggle.py") == identity.get("module")
     assert (
         ep["practice_date"] == protocol["date"]
         and ep["practice_request_builder"] == "reuse-tool-catalog"
@@ -191,11 +191,11 @@ def race(folder, tag, role, protocol, identity):
     }, rows
 
 
-def host_summary(name, protocol):
-    folder = HERE / name
+def host_summary(name, protocol, *, study=HERE, parent_identity=SPLIT / "identity.json", cpu_target=20):
+    folder = study / name
     identities = {
-        "parent": read(SPLIT / "identity.json"),
-        "trial": read(HERE / "identity.json"),
+        "parent": read(parent_identity),
+        "trial": read(study / "identity.json"),
     }
     assert (
         identities["parent"]["candidate"] == protocol["parent"]
@@ -257,7 +257,7 @@ def host_summary(name, protocol):
     reduction = 100 * (1 - costs["trial"] / costs["parent"])
     wins = sum(pair["trial_cpu_delta_ms"] < 0 for pair in pairs)
     directory = folder / "ordinary"
-    full = ordinary(directory, HERE / "identity.json")
+    full = ordinary(directory, study / "identity.json")
     assert full == read(directory / "results.json")
     control = SPLIT / "selected-mac" if name == "mac" else CIRCUIT / "linux-control"
     reference = selected(control, CIRCUIT / "identity.json", "selected")
@@ -332,7 +332,7 @@ def host_summary(name, protocol):
         "arms": summary,
         "lower_cpu_pairs": wins,
         "first_cpu_reduction_percent": round(reduction, 2),
-        "passed_cpu_target": wins >= 3 and reduction >= 20,
+        "passed_cpu_target": wins >= 3 and reduction >= cpu_target,
         "pairs": pairs,
         "starts": runs,
         "circuit": {
