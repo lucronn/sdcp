@@ -356,6 +356,8 @@ jobs:
           diff -u "$study/scheduler/linux-result.json" "$RUNNER_TEMP/floor-49-scheduler.json"
           "$py" "$study/dated.py" april > "$RUNNER_TEMP/floor-49-april.json"
           diff -u "$study/april-result.json" "$RUNNER_TEMP/floor-49-april.json"
+          "$py" "$study/dated.py" september > "$RUNNER_TEMP/floor-49-september.json"
+          diff -u "$study/september-result.json" "$RUNNER_TEMP/floor-49-september.json"
       - name: Follow the two July retries to the battery and check four-game delivery
         run: |
           study=benchmarks/maze-next-refill

@@ -4,6 +4,10 @@
 
 SDCP respawned in the live browser game and jumped. The near wall moved 29 pixels, the far wall moved 17, and both were back at their starting heights by 5.62 seconds. In the hands-off run the near wall stayed still and a character blocked the far one. [Watch the measured jump](benchmarks/barnyard-navigation/two-wall-jump/jump.gif) · [Check the original pictures](benchmarks/barnyard-navigation/two-wall-jump)
 
+## September matches 1,504 with every decision delivered
+
+The floor-49 trial reached floor 32 with 47 food, the same September score as the selected notebook. The trial received 2,999 of 2,999 turns. The selected run missed one. The three-date peaks for the trial are July 4,056, April 336 and September 1,504. April and Linux delivery are still below their thresholds. [Inspect the September game](benchmarks/maze-flower-rescue/september-result.json) · [Track qualification](https://github.com/lucronn/sdcp/issues/35)
+
 ## A different arrow after 1,833 identical July moves
 
 The frozen maze trial chooses right at the floor-50 flower fork. Mac and Linux replayed the same first 1,833 controls, then changed the same down arrow. April and September kept every recorded control. The ordinary July game is running. [Check the pictured fork and three replays](benchmarks/maze-flower-approach) · [Registered score test](https://github.com/lucronn/sdcp/issues/36#issuecomment-7861625218)

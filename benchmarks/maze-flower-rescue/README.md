@@ -40,3 +40,7 @@ The registered one-thread Linux repeat delivered **582 of 596** decisions. Racin
 ## The April score check
 
 The selected notebook scored **352** on floor 16 with 22 food. The trial scored **336** on floor 16 with 21 food. It missed five of 2,999 scheduled decisions, with zero action errors. The first 1,858 pictures and actions matched. The first difference was frame 7,436, which the trial never received. The notebook had previously reproduced all 2,999 selected April controls on both native hosts. I queued a single isolated repeat once the existing Mac practice batches finish. [Full April comparison](april-result.json) · [Trial peak picture](april/pictures/6531d6e24357d3fa89659378b5c3c89eb02c2ba11841a2c9f2c4454aa0d53229.jpg)
+
+## The September score check
+
+The trial scored **1,504** on floor 32 with 47 food and received all 2,999 decisions. The selected player recorded the same score, floor and food and missed one decision at frame 4,140. Their first 1,034 pictures and actions matched. September passes the score and delivery check. April and the Linux circuit still need a clean run. [Full September comparison](september-result.json) · [Trial peak picture](september/pictures/7a12b5e84c1ba1cfaa3a33654a3fcad07554634cacf2317b57f7eeea7880ef78.jpg)
