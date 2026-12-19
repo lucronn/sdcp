@@ -1,5 +1,9 @@
 # Progress log
 
+## One correction under pressure in Magadeath
+
+I picked a ladder on the left wall after SDCP lost its floor landmark. SDCP stepped left, watched the yellow rungs move nine pixels and pressed right once. It recovered the exact starting pixel in 3.40 seconds. The public viewer caught the return with 15 health and zero points. [Watch the magnified replay](benchmarks/barnyard-navigation/ladder-under-motion/replay.mp4) · [Check all seven attempts](benchmarks/barnyard-navigation/ladder-under-motion)
+
 ## Two strafes back to the same stripe in Magadeath
 
 SDCP stepped right and overshot on its way back. It saw the stripe cross its starting point, reversed, and found pixel 129 again in 6.85 seconds. A left step moved the stripe 33 pixels and took two corrections to return in 4.99 seconds. [Watch the 25-second round](benchmarks/barnyard-navigation/two-way-return/replay.mp4) · [Check the original pictures and keys](benchmarks/barnyard-navigation/two-way-return)
