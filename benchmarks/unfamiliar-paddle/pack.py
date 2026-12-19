@@ -8,7 +8,7 @@ from pathlib import Path
 import tarfile
 
 
-def pack(run, output):
+def pack(run, output, *, timings=False):
     practice = json.loads((run / "practice.json").read_bytes())
     identity = json.loads((run / "notebook/listening.json").read_bytes())[
         "notebook_sha256"
@@ -51,6 +51,11 @@ def pack(run, output):
             and p.name not in files
             and (p.suffix in {".json", ".jpg"} or p.name == "turns.jsonl")
         ]
+    if timings:
+        files.append("notebook/agent-timings.jsonl")
+        for game in practice.get("game_order") or [None]:
+            folder = Path("games") / game if game else Path()
+            files.append(str(folder / "decision-timings.jsonl"))
     with tarfile.open(output, "x:xz", preset=2) as archive:
 
         def add(name, data):
@@ -67,5 +72,10 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("run", type=Path)
     parser.add_argument("archive", type=Path)
+    parser.add_argument(
+        "--timings",
+        action="store_true",
+        help="Retain the participant and joined decision journals.",
+    )
     args = parser.parse_args()
-    pack(args.run, args.archive)
+    pack(args.run, args.archive, timings=args.timings)

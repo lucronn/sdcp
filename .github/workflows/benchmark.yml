@@ -6,6 +6,33 @@ permissions:
   contents: read
 
 jobs:
+  practice-timing:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            benchmarks/decision-timing/notebook-cpu
+            benchmarks/decision-timing/decision-grid
+            benchmarks/falling-blocks/placement
+            benchmarks/growing-trail/vacated
+            benchmarks/unfamiliar-paddle
+            benchmarks/ship-motion
+      - name: Rejoin the flight clocks and verify the two practice installations
+        run: |
+          study=benchmarks/decision-timing/notebook-cpu
+          python3 -m venv "$RUNNER_TEMP/practice-timing"
+          py="$RUNNER_TEMP/practice-timing/bin/python"
+          "$py" -m pip install Pillow numpy polars
+          PYTHONPATH=benchmarks/decision-timing/decision-grid "$py" -m unittest discover -s "$study" -p 'test_*.py'
+          for comparison in history pairs matched; do
+            "$py" "$study/check.py" "$comparison" > "$RUNNER_TEMP/$comparison.json"
+            diff -u "$study/$comparison.json" "$RUNNER_TEMP/$comparison.json"
+          done
+          "$py" "$study/verify_report.py" > "$RUNNER_TEMP/flight-report.json"
+          diff -u "$study/report-replay.json" "$RUNNER_TEMP/flight-report.json"
+          "$py" "$study/verify_report.py" --installed > "$RUNNER_TEMP/installed-report.json"
+          diff -u "$study/reporter/verified.json" "$RUNNER_TEMP/installed-report.json"
   falling-blocks:
     runs-on: ubuntu-latest
     steps:

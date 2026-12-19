@@ -1,5 +1,11 @@
 # Progress log
 
+## Giving the contest notebook its own CPU
+
+The VPS flight game missed four turns while two requests waited about 400 milliseconds to reach the notebook. I gave the notebook one of the guest’s four CPUs. Across four flights with verified CPU assignments, the 95th-percentile wait rose from 6.2 to 88.6 milliseconds and missed turns rose from four to nine. The split earned more game cash in both pairs. Both dates produced the same seed. I kept shared scheduling. [Compare the flights](benchmarks/decision-timing/notebook-cpu/cpu-comparison.png) · [Check all six runs and the missing first CPU sample](benchmarks/decision-timing/notebook-cpu/)
+
+Practice reports now show where the eight longest replies before missed turns spent their time. On Mac and Linux the selected project passed all 353 tests. Both installations then answered all 29 turns in a fresh maze. [See the two 400-millisecond waits](benchmarks/decision-timing/notebook-cpu/late-replies.png) · [Verify the installations](benchmarks/decision-timing/notebook-cpu/reporter/verified.json)
+
 ## Seventeen rows before game over
 
 The falling-block player placed 72 pieces on a fresh board and cleared 17 rows before losing at 8:16. The previous notebook placed 14, cleared zero and lost at 3:01. The target was 20 rows. Both received all 2,999 turns. [See where the rows stopped coming](benchmarks/falling-blocks/placement/endurance/ten-minutes.png) · [Reconstruct both games](benchmarks/falling-blocks/placement/endurance/)

@@ -38,7 +38,14 @@ def visible_result(game, episode, hud):
 PUBLIC_GAMES = {"off_line", "blarglike", "cavebots", "asteroid_capitalist"}
 
 
-def circuit(path, identity, expected_games=PUBLIC_GAMES, seconds=30):
+def circuit(
+    path,
+    identity,
+    expected_games=PUBLIC_GAMES,
+    seconds=30,
+    *,
+    practice_date="2026-07-23",
+):
     files = contents(path)
 
     def read(name):
@@ -66,7 +73,7 @@ def circuit(path, identity, expected_games=PUBLIC_GAMES, seconds=30):
         )
         assert (
             episode["game_s"] == raw[game]["elapsed_s"] == seconds
-            and episode["practice_date"] == "2026-07-23"
+            and episode["practice_date"] == practice_date
         )
         assert raw[game]["status"] == "ok" and episode["wall_capped_s"] is None
         assert (

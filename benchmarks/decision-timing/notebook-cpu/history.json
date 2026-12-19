@@ -1,0 +1,113 @@
+{
+  "first": {
+    "games": {
+      "control": {
+        "seed": 708411611,
+        "dollars": 550,
+        "turns": 149,
+        "missing": 0,
+        "ready_to_agent_p95_ms": 5.691,
+        "gaps": []
+      },
+      "trial": {
+        "seed": 708411611,
+        "dollars": 510,
+        "turns": 148,
+        "missing": 1,
+        "ready_to_agent_p95_ms": 7.124,
+        "gaps": [
+          {
+            "after": 12,
+            "missing": [
+              16
+            ],
+            "next_frame": 20,
+            "rendered_at": 14,
+            "counted_at": 16,
+            "round_trip_ms": 195.59,
+            "prepare_ms": 1.244,
+            "ready_to_agent_ms": 4.715,
+            "agent_ms": 184.517,
+            "agent_thread_cpu_ms": 3.862,
+            "return_ms": 5.114
+          }
+        ]
+      }
+    },
+    "comparison": {
+      "common_turns": 148,
+      "same_opening_turns": 3,
+      "first_different_picture_frame": 20,
+      "first_different_action_frame": 28,
+      "first_different_cash_frame": 104,
+      "cash_when_first_different": [
+        20,
+        0
+      ]
+    }
+  },
+  "repeat": {
+    "games": {
+      "control": {
+        "seed": 708411611,
+        "dollars": 550,
+        "turns": 149,
+        "missing": 0,
+        "ready_to_agent_p95_ms": 7.684,
+        "gaps": []
+      },
+      "trial": {
+        "seed": 708411611,
+        "dollars": 540,
+        "turns": 145,
+        "missing": 4,
+        "ready_to_agent_p95_ms": 7.644,
+        "gaps": [
+          {
+            "after": 88,
+            "missing": [
+              92,
+              96
+            ],
+            "next_frame": 100,
+            "rendered_at": 90,
+            "counted_at": 97,
+            "round_trip_ms": 418.796,
+            "prepare_ms": 0.473,
+            "ready_to_agent_ms": 406.523,
+            "agent_ms": 3.955,
+            "agent_thread_cpu_ms": 2.811,
+            "return_ms": 7.845
+          },
+          {
+            "after": 292,
+            "missing": [
+              296,
+              300
+            ],
+            "next_frame": 304,
+            "rendered_at": 295,
+            "counted_at": 300,
+            "round_trip_ms": 399.119,
+            "prepare_ms": 0.421,
+            "ready_to_agent_ms": 386.839,
+            "agent_ms": 10.816,
+            "agent_thread_cpu_ms": 2.333,
+            "return_ms": 1.043
+          }
+        ]
+      }
+    },
+    "comparison": {
+      "common_turns": 145,
+      "same_opening_turns": 22,
+      "first_different_picture_frame": 100,
+      "first_different_action_frame": 100,
+      "first_different_cash_frame": 124,
+      "cash_when_first_different": [
+        40,
+        20
+      ]
+    }
+  }
+}
