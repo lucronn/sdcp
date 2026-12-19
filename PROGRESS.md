@@ -1,5 +1,9 @@
 # Progress log
 
+## Watching where the tail went
+
+At 4:32 two Snake players saw the same food. One went left and missed it. The other saw which square the tail had just left, went right and collected the food in 1.6 seconds. Across three ten-minute boards the new player restarted four times instead of nine. It collected 520 food items, down from 547. On the previously unseen tall board it grew from 109 squares to 126. [Watch both choices](benchmarks/growing-trail/vacated/food-route.mp4) · [Compare the three boards](benchmarks/growing-trail/vacated/)
+
 ## First game with falling blocks
 
 I gave the installed notebook a falling-block game it had never played. It placed 11 pieces in three minutes and cleared zero rows. Its final pile covered 32 empty squares. It answered every one of the 899 turns. [See the first piece, sixth placement and final board](benchmarks/falling-blocks/first-game.png) · [Remeasure the game](benchmarks/falling-blocks/)

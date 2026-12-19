@@ -1,0 +1,58 @@
+--- a/growing_trail.py
++++ b/growing_trail.py
+@@ -193,9 +193,9 @@
+     return None
+ 
+ 
+-def avoid_small_region(start, heading, intended, occupied, size, wrap, needed):
++def avoid_small_region(start, heading, intended, occupied, size, wrap, needed, vacated=None):
+     """Keep the food route unless only another legal direction has room for the body."""
+-    def fits(direction):
++    def fits(direction, include_vacated=False):
+         step = neighbor(start, direction, size, wrap)
+         if step is None or step in occupied:
+             return False
+@@ -207,9 +207,9 @@
+                 if nearby is not None and nearby not in occupied and nearby not in seen:
+                     seen.add(nearby)
+                     pending.append(nearby)
+-        return len(seen) >= needed
+-
+-    if fits(intended):
++        return len(seen) >= needed or (include_vacated and vacated in seen)
++
++    if fits(intended, include_vacated=True):
+         return intended
+     for direction in (heading, (heading + 1) % 4, (heading - 1) % 4):
+         if direction != intended and fits(direction):
+@@ -326,6 +326,7 @@
+ 
+     def clear(self):
+         self.jpeg = self.body = self.food = self.head = self.heading = None
++        self.vacated = None
+         self.timing = TurnTiming()
+ 
+     def observe(self, rgb, boxes, now):
+@@ -348,6 +349,11 @@
+                 for d in range(4)
+                 if neighbor(old, d, size, self.wrap) == new_head
+             }
++            # A single observed step can leave one empty square behind the tail.
++            self.vacated = None
++            if (self.head is not None and new_head is not None
++                    and len(directions) == 1 and len(body) == len(self.body)):
++                (self.vacated,) = self.body - body
+             self.head = new_head
+             self.heading = (
+                 next(iter(directions))
+@@ -410,7 +416,9 @@
+         if self.food is not None and self.food != start:
+             direction = route(start, heading, occupied, self.food, size, self.wrap)
+             if direction is not None and self.timing.measured_steps() in (0, 1):
+-                direction = avoid_small_region(start, heading, direction, occupied, size, self.wrap, len(self.body))
++                direction = avoid_small_region(
++                    start, heading, direction, occupied, size, self.wrap, len(self.body), self.vacated
++                )
+         if direction is None and self.timing.measured_steps() in (0, 1):
+             direction = escape_turn(start, heading, occupied, size, self.wrap)
+         if direction is None or direction == heading:

@@ -15,6 +15,9 @@ from build import early_module
 
 
 class PocketTests(unittest.TestCase):
+    study = HERE
+    extra_patches = ()
+
     @classmethod
     def setUpClass(cls):
         folder = TemporaryDirectory()
@@ -23,6 +26,7 @@ class PocketTests(unittest.TestCase):
         for delta in (
             HERE.parent / "long-games/steer-when-blocked.patch",
             HERE / "room-for-the-body.patch",
+            *cls.extra_patches,
         ):
             subprocess.run(
                 ["patch", "-p1", "-i", str(delta)],
@@ -32,10 +36,10 @@ class PocketTests(unittest.TestCase):
             )
         assert (
             sha256(source.read_bytes()).hexdigest()
-            == json.loads((HERE / "identity.json").read_bytes())["module"]
+            == json.loads((cls.study / "identity.json").read_bytes())["module"]
         )
         spec = importlib.util.spec_from_file_location(
-            "four_minute_pocket_source", source
+            "test_source_" + cls.study.name, source
         )
         mod = importlib.util.module_from_spec(spec)
         sys.modules[spec.name] = mod

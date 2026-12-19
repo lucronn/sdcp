@@ -12,8 +12,7 @@ sys.path.insert(0, str(HERE.parent / "long-games"))
 from replay import encode, panel
 
 
-def painter(panels):
-    labels = ("Takes the food route", "Checks the space first")
+def painter(panels, labels=("Takes the food route", "Checks the space first")):
     font = ImageFont.load_default(size=18)
     title = ImageFont.load_default(size=22)
 

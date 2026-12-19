@@ -1,0 +1,111 @@
+{
+  "wide": {
+    "same_picture_and_move": 2999,
+    "first_difference": null,
+    "archive_replay_matches_live_prefix": true
+  },
+  "fresh": {
+    "same_picture_and_move": 1360,
+    "first_difference": 5444,
+    "archive_replay_matches_live_prefix": true,
+    "first": {
+      "space_only": {
+        "image_sha256": "f2bbe079594d25cc192d7e88825e3157bdb37c2537a62d92de767b0be4d4f6ba",
+        "tool": "press_key",
+        "params": {
+          "key": "ArrowLeft"
+        }
+      },
+      "vacated": {
+        "image_sha256": "f2bbe079594d25cc192d7e88825e3157bdb37c2537a62d92de767b0be4d4f6ba",
+        "tool": "press_key",
+        "params": {
+          "key": "ArrowRight"
+        }
+      }
+    },
+    "original_fork": {
+      "frame": 5444,
+      "target": [
+        14,
+        17
+      ],
+      "players": {
+        "space_only": {
+          "same_fork_picture": true,
+          "decision": {
+            "tool": "press_key",
+            "params": {
+              "key": "ArrowLeft"
+            }
+          },
+          "receipt": {
+            "tool": "press_key",
+            "ok": true,
+            "error": null,
+            "received_frame": 5445,
+            "run_frame": 5445,
+            "wall_latency_s": 0.002,
+            "frame": 5448
+          },
+          "got_original_food_before_restart": false,
+          "next_confirmed_pickup": {
+            "frame": 5964,
+            "old_food": [
+              23,
+              21
+            ],
+            "before_length": 4,
+            "before": "ec6ba0b81d37239e843cf271c211dfb12c2b48af0c5e38c3d884372d408f4ed7",
+            "contact": "dedbd304dbd4ad79a31624d7a875dc0d6038d74524353e87df10b929a1725c8b",
+            "confirmed_frame": 5968,
+            "new_food": [
+              24,
+              7
+            ],
+            "length": 5,
+            "after": "4add464286d27c7a791f3ce38f415e43cdcc0c6cc12186b57974455addfc5d51"
+          },
+          "next_restart_frame": 5848
+        },
+        "vacated": {
+          "same_fork_picture": true,
+          "decision": {
+            "tool": "press_key",
+            "params": {
+              "key": "ArrowRight"
+            }
+          },
+          "receipt": {
+            "tool": "press_key",
+            "ok": true,
+            "error": null,
+            "received_frame": 5445,
+            "run_frame": 5445,
+            "wall_latency_s": 0.003,
+            "frame": 5448
+          },
+          "got_original_food_before_restart": true,
+          "next_confirmed_pickup": {
+            "frame": 5472,
+            "old_food": [
+              14,
+              17
+            ],
+            "before_length": 92,
+            "before": "1a1da058ca215ae6ec06d558edd74c278b82860a926a4dbdbb8ffc70744ece7c",
+            "contact": "91320542157cdb4b1fcc3d643f1eb29fdafbd842b5b470c88870d4a9d7a15160",
+            "confirmed_frame": 5476,
+            "new_food": [
+              24,
+              7
+            ],
+            "length": 93,
+            "after": "ba33f1c854f7215a9d84c78301dbe4431ef92b132c76d617191984ccfa3b4eb0"
+          },
+          "next_restart_frame": 5632
+        }
+      }
+    }
+  }
+}

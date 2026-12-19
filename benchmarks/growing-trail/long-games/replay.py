@@ -10,7 +10,7 @@ from PIL import Image, ImageDraw, ImageFont
 from audit import HERE, board, contents
 
 
-def panel(role, results, directory=HERE, *, archive=None):
+def panel(role, results, directory=HERE, *, archive=None, viewport=(800, 600)):
     files = contents(
         archive if archive is not None else directory / f"{role}-wide.tar.xz"
     )
@@ -24,9 +24,10 @@ def panel(role, results, directory=HERE, *, archive=None):
     @lru_cache(maxsize=16)
     def load(key):
         jpeg = files["pictures/" + key + ".jpg"]
-        cells, _ = board(jpeg, [800, 600])
+        cells, _ = board(jpeg, viewport)
+        x, y = (viewport[0] - 400) // 2, (viewport[1] - 400) // 2
         with Image.open(BytesIO(jpeg)) as im:
-            crop = im.crop((200, 100, 600, 500)).convert("RGB")
+            crop = im.crop((x, y, x + 400, y + 400)).convert("RGB")
         return crop, len(cells)
 
     return ticks, events, load

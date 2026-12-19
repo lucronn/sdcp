@@ -17,7 +17,7 @@ def digest(path):
     return sha256(path.read_bytes()).hexdigest()
 
 
-def build(project, stage, output, *, selected=None, change=None):
+def build(project, stage, output, *, selected=None, change=None, additional_changes=()):
     assert not output.exists()
     if selected is None:
         selected = json.loads((HERE / "protocol.json").read_bytes())["parent"]
@@ -32,12 +32,13 @@ def build(project, stage, output, *, selected=None, change=None):
         subprocess.run([sys.executable, builder, original], check=True)
         assert digest(original) == selected
         before = json.loads(original.read_bytes())
-    subprocess.run(
-        ["patch", "-p1", "-i", str(change)],
-        cwd=stage,
-        check=True,
-        stdout=subprocess.DEVNULL,
-    )
+    for path in (change, *additional_changes):
+        subprocess.run(
+            ["patch", "-p1", "-i", str(path)],
+            cwd=stage,
+            check=True,
+            stdout=subprocess.DEVNULL,
+        )
     subprocess.run([sys.executable, builder, output], check=True)
     after = json.loads(output.read_bytes())
     sources = [c for c in after["cells"] if c["id"] == "growing-trail"]

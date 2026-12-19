@@ -411,6 +411,16 @@ jobs:
           py="$RUNNER_TEMP/ship-motion/bin/python"
           "$py" "$study/measure.py" > "$RUNNER_TEMP/falling-blocks.json"
           diff -u "$study/outcome.json" "$RUNNER_TEMP/falling-blocks.json"
+      - name: Remeasure the tail opening and six ten-minute Snake games
+        run: |
+          study=benchmarks/growing-trail/vacated
+          py="$RUNNER_TEMP/ship-motion/bin/python"
+          "$py" -m unittest discover -s "$study" -p 'test_*.py'
+          for pair in observed_openings:openings measure_games:games fork:fork; do
+            output="${pair#*:}"
+            "$py" "$study/${pair%:*}.py" > "$RUNNER_TEMP/vacated-$output.json"
+            diff -u "$study/$output.json" "$RUNNER_TEMP/vacated-$output.json"
+          done
       - name: Replay first-click diagrams, both interrupted games and the organizer circuits
         run: |
           study=benchmarks/pictured-toggle-puzzle/tile-diagrams

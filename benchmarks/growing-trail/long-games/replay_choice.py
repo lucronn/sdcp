@@ -9,11 +9,16 @@ import sys
 from audit import HERE, contents
 
 
-def first_change(runtime, kit, archive, identity=HERE / "identity.json"):
+def first_change(
+    runtime, kit, archive, identity=HERE / "identity.json", recorded_notebook=None
+):
     files = contents(archive)
     frozen = json.loads(identity.read_bytes())
     old = json.loads(files["served.json"])
-    assert old["notebook"] == frozen["parent"] and old["agent"] == frozen["agent"]
+    assert (
+        old["notebook"] == (recorded_notebook or frozen["parent"])
+        and old["agent"] == frozen["agent"]
+    )
     assert (
         sha256((runtime / "growing_trail.py").read_bytes()).hexdigest()
         == frozen["module"]
@@ -66,4 +71,7 @@ if __name__ == "__main__":
     for arg in ("runtime", "kit", "archive"):
         p.add_argument(arg, type=lambda v: Path(v).resolve())
     p.add_argument("--identity", type=Path, default=HERE / "identity.json")
+    p.add_argument(
+        "--recorded-notebook", help="Hash of a separately frozen comparison notebook"
+    )
     print(json.dumps(first_change(**vars(p.parse_args())), indent=2))
