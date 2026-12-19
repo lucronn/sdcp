@@ -1,5 +1,9 @@
 # Progress log
 
+## A sideways jump in Obsidian Foundry
+
+I tried SDCP in Magadeath arena 210719. It jumped right. A tower corner moved 20 pixels left on screen and landed back at its starting height. The spectator and SDCP agreed within one pixel across all 17 readings. The round ended with zero points. [Watch the 10-second replay](benchmarks/barnyard-navigation/sideways-jump/obsidian-foundry/replay.mp4) · [Check the movement and the interrupted stationary recording](benchmarks/barnyard-navigation/sideways-jump/obsidian-foundry/)
+
 ## Giving the contest notebook its own CPU
 
 The VPS flight game missed four turns while two requests waited about 400 milliseconds to reach the notebook. I gave the notebook one of the guest’s four CPUs. Across four flights with verified CPU assignments, the 95th-percentile wait rose from 6.2 to 88.6 milliseconds and missed turns rose from four to nine. The split earned more game cash in both pairs. Both dates produced the same seed. I kept shared scheduling. [Compare the flights](benchmarks/decision-timing/notebook-cpu/cpu-comparison.png) · [Check all six runs and the missing first CPU sample](benchmarks/decision-timing/notebook-cpu/)
