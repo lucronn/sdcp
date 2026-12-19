@@ -1,4 +1,5 @@
 """Remeasure two masonry edges in native Magadeath compositor crops."""
+from hashlib import sha256
 from io import BytesIO
 from pathlib import Path
 import json
@@ -61,7 +62,25 @@ def measure(archive, mode):
     return result
 
 
+def entry(jump):
+    with tarfile.open(HERE / "entry.tar.gz") as archive:
+        receipt = json.loads(read(archive, "fresh-respawn-0530.json"))
+        before, after = (receipt[k] for k in ("before", "after"))
+        assert receipt["control"] == {"type":"button", "code":"left"} and receipt["down"] < receipt["up"]
+        assert before["surface"] == after["surface"] and before["view"] == after["view"] == jump["view"]
+        assert before["frame"] < after["frame"] < jump["rows"][0]["frame"]
+        assert before["timestamp_ns"] <= receipt["input_start_ns"] < receipt["input_end_ns"] < after["timestamp_ns"] < jump["rows"][0]["ns"]
+        for picture in (before,after):
+            with Image.open(BytesIO(read(archive, picture["file"]))) as image:
+                assert image.size == (250,170)
+                assert sha256(image.convert("RGBA").tobytes()).hexdigest() == picture["sha256"]
+        assert before["sha256"] != after["sha256"]
+        return {"button":receipt["control"]["code"], "before":before["frame"], "after":after["frame"],
+                "first_jump_observation":jump["rows"][0]["frame"]}
+
+
 if __name__ == "__main__":
     with tarfile.open(HERE / "originals.tar.gz") as archive:
         result = {mode: measure(archive, mode) for mode in ("jump-one", "idle")}
+        result["entry"] = entry(json.loads(read(archive,"jump-one.json")))
     print(json.dumps(result, indent=2))
