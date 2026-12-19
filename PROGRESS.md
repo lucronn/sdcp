@@ -1,5 +1,9 @@
 # Progress log
 
+## The flower took a second arrow
+
+The maze player stepped into an empty square where it had seen a flower arrive twice. The flower went the other way. **1.6 seconds later**, it was beside the player again. A new arrow collected it. The player reached the next floor with **36 charge instead of 31**, after an extra **2.4 seconds**. April’s peak stayed at 320 and September scored 1,504. I kept the selected notebook. [See the four game pictures](benchmarks/maze-flower-reserve/april-harvest.png) · [Both ten-minute games and replays](benchmarks/maze-flower-reserve)
+
 ## Remembering which arrow moved the flower
 
 On two ten-minute maze boards, a nearby flower repeated its move on **171 of 171** visits with the same pictured approach and arrow. After a different arrow it repeated on **5 of 10**. I tested what the agent could learn from just the nearby player, flower and walls. It predicted the next square on **52 of 59** comparable moves. The new notebook completed a short Linux practice and is entered for three full-game dates. [All 59 forecasts](benchmarks/maze-flower-response/local-forecasts.json) · [Linux practice and selection criteria](benchmarks/maze-flower-response)

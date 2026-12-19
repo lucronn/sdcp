@@ -1,0 +1,60 @@
+--- a/agent.py
++++ b/agent.py
+@@ -2159,6 +2159,8 @@
+         self.floor = None
+         self.visit = 0
+         self.edge = self.landing = self.pending = self.intercept = None
++        self.reserve_attempts = set()
++        self.reserve_offer = None
+ 
+     @staticmethod
+     def adjacent(cell):
+@@ -2181,6 +2183,7 @@
+ 
+     def observe(self, pairs):
+         previous_edge = self.edge
++        self.reserve_offer = None
+         self.edge = self.landing = self.intercept = None
+         old, key, now = pairs.previous, pairs.previous_key, pairs.current
+         if now and now.floor != self.floor:
+@@ -2229,6 +2232,7 @@
+         return (landing.now.floor, landing.source.board, landing.approach, landing.now.board, key)
+ 
+     def route(self, cells, ordinary, reserve):
++        self.reserve_offer = None
+         identity = self.identity(ordinary)
+         samples = self.history.get(identity)
+         if not samples or len(samples) != 2:
+@@ -2244,13 +2248,30 @@
+         if len(batteries) > 5:
+             return None
+         walls = bytes(tile == '#' for tile in board)
+-        remaining = BatteryPairMemory.balance(walls, batteries, landing.possible[key], board.index('>'), landing.now.charge)
+-        if remaining < max(1, reserve or 0):
++        stairs, charge = board.index('>'), landing.now.charge
++        alternate = landing.possible[key]
++        remaining = BatteryPairMemory.balance(walls, batteries, alternate, stairs, charge)
++        if remaining < 1:
+             return None
++        if reserve is not None and remaining < reserve:
++            if (reserve - remaining > 2 or identity in self.reserve_attempts
++                    or len(self.reserve_attempts) >= 32):
++                return None
++            ordinary_exit = BatteryPairMemory.balance(walls, batteries, landing.neighbors[ordinary], stairs, charge)
++            if ordinary_exit < reserve or ordinary_exit - remaining > 2:
++                return None
++            with_flower = BatteryPairMemory.balance(walls, batteries, alternate, stairs, min(49, charge + 10))
++            if with_flower < reserve:
++                return None
++            self.reserve_offer = (landing.now.frame, key, identity, ordinary_exit, remaining, with_flower, reserve)
+         self.intercept = (landing.now.frame, a[1], b[1], key, landing.possible[key])
+         return key
+ 
+     def issued(self, frame, key):
++        offer = self.reserve_offer
++        if offer is not None and (frame, key) == offer[:2]:
++            self.reserve_attempts.add(offer[2])
++        self.reserve_offer = None
+         if self.landing and self.landing.now.frame == frame and not self.intercept:
+             identity = self.identity(key)
+             if identity:

@@ -237,6 +237,21 @@ jobs:
           diff -u "$study/september-step.json" "$RUNNER_TEMP/flower-september-step.json"
           "$py" "$study/harvest_controls.py" > "$RUNNER_TEMP/flower-harvest-controls.json"
           diff -u "$study/harvest-controls.json" "$RUNNER_TEMP/flower-harvest-controls.json"
+      - name: Check the actual reserve spend, later harvest and both full maze scores
+        run: |
+          study=benchmarks/maze-flower-reserve
+          py="$RUNNER_TEMP/ship-motion/bin/python"
+          "$py" "$study/april_move.py" > "$RUNNER_TEMP/flower-later-harvest.json"
+          diff -u "$study/april-move.json" "$RUNNER_TEMP/flower-later-harvest.json"
+          "$py" "$study/results.py" > "$RUNNER_TEMP/flower-reserve-games.json"
+          diff -u "$study/results.json" "$RUNNER_TEMP/flower-reserve-games.json"
+          cmp "$study/mac-replay.json" "$study/linux-replay.json"
+      - name: Recheck the local flower response evidence from the selected player's games
+        run: |
+          study=benchmarks/maze-flower-response
+          "$RUNNER_TEMP/ship-motion/bin/python" "$study/survey.py" > "$RUNNER_TEMP/flower-response-survey.json"
+          diff -u "$study/survey.json" "$RUNNER_TEMP/flower-response-survey.json"
+          cmp "$study/normal-mac.json" "$study/normal-linux.json"
   replay:
     runs-on: ubuntu-latest
     steps:
