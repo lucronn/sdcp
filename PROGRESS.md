@@ -1,5 +1,13 @@
 # Progress log
 
+## A maze trial meets a fresh board
+
+The selected player scored 10,030 on April 24. The July-tuned trial scored 7,008. Their first 2,435 pictures and moves matched. Then they faced the same corridor with 14 charge and went opposite ways. The selected player reached the next floor with 12 charge, the trial with two. Both received all 2,999 turns. [Original game pictures and the two routes](benchmarks/maze-week-later)
+
+## Learning a new puzzle from clicks
+
+The selected contestant waited on a 3 × 3 light puzzle. A new trial learned what each click changed and lit all nine squares in 10 moves. A 4 × 4 animation erased its memory of 13 moves, and a cursor obscured a line on the 5 × 5. I kept both failures. [Every input and the game's own move counters](benchmarks/pictured-toggle-puzzle) · [The follow-up test](https://github.com/lucronn/sdcp/issues/37)
+
 ## One correction under pressure in Magadeath
 
 I picked a ladder on the left wall after SDCP lost its floor landmark. SDCP stepped left, watched the yellow rungs move nine pixels and pressed right once. It recovered the exact starting pixel in 3.40 seconds. The public viewer caught the return with 15 health and zero points. [Watch the magnified replay](benchmarks/barnyard-navigation/ladder-under-motion/replay.mp4) · [Check all seven attempts](benchmarks/barnyard-navigation/ladder-under-motion)
