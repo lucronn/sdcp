@@ -1,0 +1,468 @@
+{
+  "host": "linux",
+  "checks": {
+    "mac": {
+      "parent": {
+        "turns": 149,
+        "digest": "ab71a7817a78e14ec3a80f9f6ac588b85747e1e19c9e3925d4921f8d45bafe19",
+        "opening_and_worker_start": [
+          {
+            "frame": 4,
+            "tool": "click",
+            "worker": true
+          },
+          {
+            "frame": 8,
+            "tool": "click",
+            "worker": true
+          }
+        ]
+      },
+      "candidate": {
+        "turns": 149,
+        "digest": "ab71a7817a78e14ec3a80f9f6ac588b85747e1e19c9e3925d4921f8d45bafe19",
+        "opening_and_worker_start": [
+          {
+            "frame": 4,
+            "tool": "click",
+            "worker": false
+          },
+          {
+            "frame": 8,
+            "tool": "click",
+            "worker": false
+          },
+          {
+            "frame": 48,
+            "tool": "sequence",
+            "worker": true
+          }
+        ]
+      },
+      "no_earlier_image_case_frame": 48
+    },
+    "linux": {
+      "parent": {
+        "turns": 146,
+        "digest": "3c4860fabc36422524100030e6cd1fcca3f4f0f323d1213fa5a215be5a289bc3",
+        "opening_and_worker_start": [
+          {
+            "frame": 4,
+            "tool": "click",
+            "worker": true
+          },
+          {
+            "frame": 8,
+            "tool": "click",
+            "worker": true
+          }
+        ]
+      },
+      "candidate": {
+        "turns": 146,
+        "digest": "3c4860fabc36422524100030e6cd1fcca3f4f0f323d1213fa5a215be5a289bc3",
+        "opening_and_worker_start": [
+          {
+            "frame": 4,
+            "tool": "click",
+            "worker": false
+          },
+          {
+            "frame": 8,
+            "tool": "click",
+            "worker": false
+          },
+          {
+            "frame": 48,
+            "tool": "sequence",
+            "worker": true
+          }
+        ]
+      },
+      "no_earlier_image_case_frame": 48
+    }
+  },
+  "pairs": [
+    {
+      "order": [
+        "candidate",
+        "parent"
+      ],
+      "timings": {
+        "candidate": {
+          "mac": {
+            "2": {
+              "cpu_ns": 3318872,
+              "elapsed_ns": 3315773
+            },
+            "10": {
+              "cpu_ns": 14647305,
+              "elapsed_ns": 14644353
+            }
+          },
+          "linux": {
+            "2": {
+              "cpu_ns": 3412268,
+              "elapsed_ns": 3409452
+            },
+            "10": {
+              "cpu_ns": 14555713,
+              "elapsed_ns": 14552569
+            }
+          }
+        },
+        "parent": {
+          "mac": {
+            "2": {
+              "cpu_ns": 5501666,
+              "elapsed_ns": 4366746
+            },
+            "10": {
+              "cpu_ns": 24306787,
+              "elapsed_ns": 24456598
+            }
+          },
+          "linux": {
+            "2": {
+              "cpu_ns": 6882556,
+              "elapsed_ns": 6830114
+            },
+            "10": {
+              "cpu_ns": 27418954,
+              "elapsed_ns": 27696187
+            }
+          }
+        }
+      },
+      "title_cpu_ratio": 0.5435254632870761,
+      "first_ten_wall_ratio": 0.559834378931058
+    },
+    {
+      "order": [
+        "parent",
+        "candidate"
+      ],
+      "timings": {
+        "parent": {
+          "mac": {
+            "2": {
+              "cpu_ns": 6155451,
+              "elapsed_ns": 6047812
+            },
+            "10": {
+              "cpu_ns": 24848372,
+              "elapsed_ns": 41288826
+            }
+          },
+          "linux": {
+            "2": {
+              "cpu_ns": 5907206,
+              "elapsed_ns": 9827995
+            },
+            "10": {
+              "cpu_ns": 26627527,
+              "elapsed_ns": 46023399
+            }
+          }
+        },
+        "candidate": {
+          "mac": {
+            "2": {
+              "cpu_ns": 3503961,
+              "elapsed_ns": 9868462
+            },
+            "10": {
+              "cpu_ns": 15568021,
+              "elapsed_ns": 26589822
+            }
+          },
+          "linux": {
+            "2": {
+              "cpu_ns": 3384297,
+              "elapsed_ns": 11162054
+            },
+            "10": {
+              "cpu_ns": 15317374,
+              "elapsed_ns": 36560867
+            }
+          }
+        }
+      },
+      "title_cpu_ratio": 0.571039862942302,
+      "first_ten_wall_ratio": 0.7232743066620969
+    },
+    {
+      "order": [
+        "candidate",
+        "parent"
+      ],
+      "timings": {
+        "candidate": {
+          "mac": {
+            "2": {
+              "cpu_ns": 3429458,
+              "elapsed_ns": 6055084
+            },
+            "10": {
+              "cpu_ns": 18673987,
+              "elapsed_ns": 21543226
+            }
+          },
+          "linux": {
+            "2": {
+              "cpu_ns": 3435262,
+              "elapsed_ns": 3743143
+            },
+            "10": {
+              "cpu_ns": 15155026,
+              "elapsed_ns": 15427055
+            }
+          }
+        },
+        "parent": {
+          "mac": {
+            "2": {
+              "cpu_ns": 5338582,
+              "elapsed_ns": 5862781
+            },
+            "10": {
+              "cpu_ns": 24353114,
+              "elapsed_ns": 24982404
+            }
+          },
+          "linux": {
+            "2": {
+              "cpu_ns": 5338840,
+              "elapsed_ns": 5502047
+            },
+            "10": {
+              "cpu_ns": 27312757,
+              "elapsed_ns": 23806406
+            }
+          }
+        }
+      },
+      "title_cpu_ratio": 0.6429192364973493,
+      "first_ten_wall_ratio": 0.7577614826022606
+    },
+    {
+      "order": [
+        "parent",
+        "candidate"
+      ],
+      "timings": {
+        "parent": {
+          "mac": {
+            "2": {
+              "cpu_ns": 7657352,
+              "elapsed_ns": 4194479
+            },
+            "10": {
+              "cpu_ns": 27410516,
+              "elapsed_ns": 18037273
+            }
+          },
+          "linux": {
+            "2": {
+              "cpu_ns": 8906964,
+              "elapsed_ns": 4757346
+            },
+            "10": {
+              "cpu_ns": 28369546,
+              "elapsed_ns": 18407955
+            }
+          }
+        },
+        "candidate": {
+          "mac": {
+            "2": {
+              "cpu_ns": 3447456,
+              "elapsed_ns": 3407758
+            },
+            "10": {
+              "cpu_ns": 15799384,
+              "elapsed_ns": 15795735
+            }
+          },
+          "linux": {
+            "2": {
+              "cpu_ns": 3278207,
+              "elapsed_ns": 3275177
+            },
+            "10": {
+              "cpu_ns": 15609479,
+              "elapsed_ns": 15748496
+            }
+          }
+        }
+      },
+      "title_cpu_ratio": 0.4060332464075184,
+      "first_ten_wall_ratio": 0.8655243150077151
+    },
+    {
+      "order": [
+        "candidate",
+        "parent"
+      ],
+      "timings": {
+        "candidate": {
+          "mac": {
+            "2": {
+              "cpu_ns": 3438728,
+              "elapsed_ns": 3432305
+            },
+            "10": {
+              "cpu_ns": 15199491,
+              "elapsed_ns": 15194615
+            }
+          },
+          "linux": {
+            "2": {
+              "cpu_ns": 3551059,
+              "elapsed_ns": 3548025
+            },
+            "10": {
+              "cpu_ns": 15170897,
+              "elapsed_ns": 15165670
+            }
+          }
+        },
+        "parent": {
+          "mac": {
+            "2": {
+              "cpu_ns": 7707495,
+              "elapsed_ns": 6088969
+            },
+            "10": {
+              "cpu_ns": 28240083,
+              "elapsed_ns": 29009225
+            }
+          },
+          "linux": {
+            "2": {
+              "cpu_ns": 8220045,
+              "elapsed_ns": 8262618
+            },
+            "10": {
+              "cpu_ns": 24466308,
+              "elapsed_ns": 24253073
+            }
+          }
+        }
+      },
+      "title_cpu_ratio": 0.438849125477004,
+      "first_ten_wall_ratio": 0.5700145532586671
+    },
+    {
+      "order": [
+        "parent",
+        "candidate"
+      ],
+      "timings": {
+        "parent": {
+          "mac": {
+            "2": {
+              "cpu_ns": 5515763,
+              "elapsed_ns": 5448746
+            },
+            "10": {
+              "cpu_ns": 28438367,
+              "elapsed_ns": 30058845
+            }
+          },
+          "linux": {
+            "2": {
+              "cpu_ns": 7753268,
+              "elapsed_ns": 7164757
+            },
+            "10": {
+              "cpu_ns": 26078880,
+              "elapsed_ns": 29023283
+            }
+          }
+        },
+        "candidate": {
+          "mac": {
+            "2": {
+              "cpu_ns": 3434329,
+              "elapsed_ns": 3628126
+            },
+            "10": {
+              "cpu_ns": 14908965,
+              "elapsed_ns": 15095258
+            }
+          },
+          "linux": {
+            "2": {
+              "cpu_ns": 3443776,
+              "elapsed_ns": 3512927
+            },
+            "10": {
+              "cpu_ns": 15193821,
+              "elapsed_ns": 16214137
+            }
+          }
+        }
+      },
+      "title_cpu_ratio": 0.5183577459424128,
+      "first_ten_wall_ratio": 0.5299300492358704
+    },
+    {
+      "order": [
+        "candidate",
+        "parent"
+      ],
+      "timings": {
+        "candidate": {
+          "mac": {
+            "2": {
+              "cpu_ns": 3340756,
+              "elapsed_ns": 3540449
+            },
+            "10": {
+              "cpu_ns": 15695273,
+              "elapsed_ns": 16795148
+            }
+          },
+          "linux": {
+            "2": {
+              "cpu_ns": 3505152,
+              "elapsed_ns": 3814470
+            },
+            "10": {
+              "cpu_ns": 16309130,
+              "elapsed_ns": 17212310
+            }
+          }
+        },
+        "parent": {
+          "mac": {
+            "2": {
+              "cpu_ns": 7694527,
+              "elapsed_ns": 7797509
+            },
+            "10": {
+              "cpu_ns": 25688858,
+              "elapsed_ns": 48571949
+            }
+          },
+          "linux": {
+            "2": {
+              "cpu_ns": 5615403,
+              "elapsed_ns": 7980185
+            },
+            "10": {
+              "cpu_ns": 26179749,
+              "elapsed_ns": 36976985
+            }
+          }
+        }
+      },
+      "title_cpu_ratio": 0.5143459056508938,
+      "first_ten_wall_ratio": 0.3975205348555249
+    }
+  ],
+  "title_cpu_change_percent": -48.16,
+  "first_ten_wall_change_percent": -43.0,
+  "passed_timing": true
+}

@@ -405,6 +405,8 @@ jobs:
           diff -u benchmarks/flight-opening-relay/fourth.json "$RUNNER_TEMP/flight-fourth.json"
           "$py" benchmarks/flight-title-worker/check.py mac > "$RUNNER_TEMP/flight-worker-mac.json"
           diff -u benchmarks/flight-title-worker/mac-summary.json "$RUNNER_TEMP/flight-worker-mac.json"
+          "$py" benchmarks/flight-title-worker/check.py linux > "$RUNNER_TEMP/flight-worker-linux.json"
+          diff -u benchmarks/flight-title-worker/linux-summary.json "$RUNNER_TEMP/flight-worker-linux.json"
           "$py" benchmarks/maze-startup-strip/live.py mac july > "$RUNNER_TEMP/maze-start-strip-july.json"
           diff -u benchmarks/maze-startup-strip/mac-july.json "$RUNNER_TEMP/maze-start-strip-july.json"
           "$py" benchmarks/maze-startup-strip/live.py mac september > "$RUNNER_TEMP/maze-start-strip-september.json"
