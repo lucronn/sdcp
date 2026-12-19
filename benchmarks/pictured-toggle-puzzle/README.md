@@ -1,5 +1,7 @@
 # Learning what a click changes
 
+The follow-up player finished both 4 × 4 games and correctly predicted all 16 squares on nine clicks. Both 5 × 5 openings still stopped it. [Four results and a pictured prediction](animated-flips/)
+
 The selected contestant watched a real tile puzzle and waited. The trial read the game's instruction to light up every square, clicked a tile and watched which squares changed. On the first registered board it lit all nine squares in ten clicks. The game displayed “COMPLETED! Moves: 10.” [Original completion message](3x3/status-after.png) · [Every click and the pictures it saw](3x3/take1.tar.gz)
 
 | Registered board | Clicks | Squares lit at the end | Game outcome |

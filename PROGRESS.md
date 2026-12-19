@@ -1,5 +1,9 @@
 # Progress log
 
+## Predicting the next board before a click
+
+The revised player finished the old 4 × 4 puzzle in 18 clicks and a fresh one in 17. Once it had tried a tile, it could predict the whole board before clicking it again. It got all 16 squares right on nine of nine predictions. Both 5 × 5 boards stopped it when the cursor covered seven pixels of a grid line. [See the predicted board beside the real one](benchmarks/pictured-toggle-puzzle/animated-flips/) · [Every result](benchmarks/pictured-toggle-puzzle/animated-flips/results.json)
+
 ## A maze trial meets a fresh board
 
 The selected player scored 10,030 on April 24. The July-tuned trial scored 7,008. Their first 2,435 pictures and moves matched. Then they faced the same corridor with 14 charge and went opposite ways. The selected player reached the next floor with 12 charge, the trial with two. Both received all 2,999 turns. [Original game pictures and the two routes](benchmarks/maze-week-later)

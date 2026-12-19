@@ -44,6 +44,25 @@ def compare_printed_openings(a,b,n):
     return {"equal_initial_tile_states":n*n,"matching_printed_centers":count}
 
 
+def settled_state(picture, n):
+    """Require nearly uniform fills around each icon before timing confirmation."""
+    counts = np.asarray(picture.convert("L"))
+    origin = (counts.shape[0] - n * 48) // 2
+    mask = np.ones((40, 40), dtype=bool)
+    mask[9:31, 9:31] = False
+    result = 0
+    for cell in range(n * n):
+        row, col = divmod(cell, n)
+        y, x = origin + row * 48 + 4, origin + col * 48 + 4
+        fill = counts[y:y+40, x:x+40][mask]
+        if np.mean(fill <= 125) >= .93:
+            continue
+        if np.mean(fill >= 211) < .93:
+            return None
+        result |= 1 << cell
+    return result
+
+
 def check_predictions(folder, n):
     with tarfile.open(folder/"take1.tar.gz") as tape:
         members=set(tape.getnames())
@@ -52,11 +71,14 @@ def check_predictions(folder, n):
         rows=[json.loads(line) for line in read("turns.jsonl").splitlines()]
         forecasts=[json.loads(line) for line in read("predictions.jsonl").splitlines()] if "take1/predictions.jsonl" in members else []
         images={}
+        settled = {}
         def board(i):
             digest=rows[i]["image"]
             if digest not in images:
+                picture = Image.open(BytesIO(read("pictures/"+digest+".jpg")))
+                settled[digest] = settled_state(picture, n)
                 try:
-                    images[digest]=board_state(Image.open(BytesIO(read("pictures/"+digest+".jpg"))),n)
+                    images[digest]=board_state(picture,n)
                 except ValueError:
                     images[digest]=None
             return images[digest]
@@ -78,21 +100,34 @@ def check_predictions(folder, n):
                 assert row["ns"]<predicted["made_ns"]<int(row["input"]["pointer"]["start_ns"])
                 assert predicted["cell"]==cell and predicted["before"]==before and predicted["effect"]==known[cell]
                 assert predicted["expected"]==before^known[cell]
-                last=None
-                confirmed=None
+                last = None
+                confirmation = None
                 for j in range(i+1,min(next_i+1,len(rows))):
-                    state=board(j)
+                    board(j)
+                    state = settled[rows[j]["image"]]
                     if state==last==after:
-                        confirmed=rows[j]["ns"]
+                        confirmation = rows[j]
                         break
                     last=state
-                outcomes.append({"frame":row["frame"],"exact":predicted["expected"]==after,
-                                 "ahead_of_two_confirming_pictures_ms":round((confirmed-predicted["made_ns"])/1e6,1) if confirmed else None})
+                lead_ms = None
+                if confirmation is not None:
+                    lead_ms = round((confirmation["ns"] - predicted["made_ns"]) / 1e6, 1)
+                outcomes.append({
+                    "frame": row["frame"],
+                    "cell": cell,
+                    "expected": predicted["expected"],
+                    "changed_tiles": predicted["effect"].bit_count(),
+                    "exact": predicted["expected"] == after,
+                    "before_picture": row["image"],
+                    "confirmation_picture": confirmation["image"] if confirmation else None,
+                    "ahead_of_two_confirming_pictures_ms": lead_ms,
+                })
             known[cell]=before^after
         assert not by_frame
     ahead=[p["ahead_of_two_confirming_pictures_ms"] for p in outcomes
            if p["exact"] and p["ahead_of_two_confirming_pictures_ms"] is not None]
     return {"made_before_input":len(outcomes),"exact_entire_boards":sum(p["exact"] for p in outcomes),
+            "timed_confirmations":len(ahead),
             "median_lead_ms":round(median(ahead),1) if ahead else None,"moves":outcomes}
 
 

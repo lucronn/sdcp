@@ -247,6 +247,14 @@ jobs:
           diff -u "$toggle/status-reads.json" "$RUNNER_TEMP/tile-status.json"
           "$RUNNER_TEMP/ship-motion/bin/python" "$toggle/verify.py" > "$RUNNER_TEMP/tile-puzzle.json"
           diff -u "$toggle/external-results.json" "$RUNNER_TEMP/tile-puzzle.json"
+          revised="$toggle/animated-flips"
+          py="$RUNNER_TEMP/ship-motion/bin/python"
+          "$py" "$revised/regression.py" > "$RUNNER_TEMP/tile-animation.json"
+          diff -u "$revised/regression.json" "$RUNNER_TEMP/tile-animation.json"
+          "$py" "$toggle/read_status.py" "$revised/known4" "$revised/known5" "$revised/fresh4" "$revised/fresh5" > "$RUNNER_TEMP/revised-status.json"
+          diff -u "$revised/status-reads.json" "$RUNNER_TEMP/revised-status.json"
+          "$py" "$revised/check_outcomes.py" > "$RUNNER_TEMP/revised-outcomes.json"
+          diff -u "$revised/results.json" "$RUNNER_TEMP/revised-outcomes.json"
       - name: Check the two ten-minute maze games and the witnessed charge forecasts
         run: |
           study=benchmarks/maze-charge-shortage
