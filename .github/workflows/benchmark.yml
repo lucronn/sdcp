@@ -239,6 +239,8 @@ jobs:
           diff -u "$study/ladder-under-motion/results.json" "$RUNNER_TEMP/barnyard-moving-ladder.json"
           "$RUNNER_TEMP/ship-motion/bin/python" "$study/fresh-arena-return/check_round.py" > "$RUNNER_TEMP/barnyard-fresh-return.json"
           diff -u "$study/fresh-arena-return/results.json" "$RUNNER_TEMP/barnyard-fresh-return.json"
+          "$RUNNER_TEMP/ship-motion/bin/python" "$study/fresh-arena-return/right-and-forward/check.py" > "$RUNNER_TEMP/barnyard-right-forward.json"
+          diff -u "$study/fresh-arena-return/right-and-forward/results.json" "$RUNNER_TEMP/barnyard-right-forward.json"
           toggle=benchmarks/pictured-toggle-puzzle
           "$RUNNER_TEMP/ship-motion/bin/python" "$toggle/test_tile_toggle.py"
           if ! command -v tesseract >/dev/null; then

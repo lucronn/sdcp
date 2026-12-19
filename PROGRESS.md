@@ -14,6 +14,8 @@ Loading the picture reader before the race cut the Linux player's first move fro
 
 One left step moved a crate feature 34 pixels. SDCP read the game after each of two right corrections and settled one pixel from its starting point in 4.86 seconds. All six positions also appeared in the independent viewer. It then made a sideways jump. [Watch the 18-second round](benchmarks/barnyard-navigation/fresh-arena-return/replay.mp4) · [Check the movement](benchmarks/barnyard-navigation/fresh-arena-return/)
 
+In a different arena the player stepped right first. One correction recovered the starting view to within one pixel in 3.60 seconds. It then walked forward and the striped barrier grew from 209 to 216 pixels wide in both recordings. [Watch the 30-second round](benchmarks/barnyard-navigation/fresh-arena-return/right-and-forward/replay.mp4) · [Check the two camera views](benchmarks/barnyard-navigation/fresh-arena-return/right-and-forward/)
+
 ## A new board in 36 moves
 
 Both fresh 5 × 5 puzzles finished in 36 clicks. On one board, which neighbors flipped depended on the tile. Across those games and a repeat, the player predicted all 25 squares correctly on 36 clicks before pressing the button. On the repeat, the previous player had seen the exact same opening and stayed still. [Watch the live VM recording](benchmarks/pictured-toggle-puzzle/split-grid-lines/replay.mp4) · [Compare the prediction with the actual board](benchmarks/pictured-toggle-puzzle/split-grid-lines/)
