@@ -1,5 +1,9 @@
 # Progress log
 
+## Three jumps in Barnyard Brimstone
+
+SDCP pressed Space in Barnyard Brimstone. The nearby crate moved down **55 pixels** and the distant wall moved **15**. Both returned to their starting rows by **4.4 seconds** on the VM. With the keys released, the two landmarks stayed still throughout a separate 5.6-second trial. [Watch the jump](benchmarks/barnyard-navigation/arena-controls/jump.gif) · [Three jumps and two hands-off trials](benchmarks/barnyard-navigation/arena-controls)
+
 ## One charge short in the April maze
 
 At the same fork, the maze agent twice predicted it would reach the stairs with 29 charge. Both times it did. On a retry it predicted 20, one short of what the next room needed. It collected two batteries and arrived with 35. That attempt rose from **140 to 320 points**. Its next retry started 38 seconds later, and the ten-minute best fell from **352 to 320**. I kept the selected notebook. [Compare every attempt](benchmarks/maze-charge-shortage/april-scores.png) · [Game pictures, recovered routes and full scores](benchmarks/maze-charge-shortage)
