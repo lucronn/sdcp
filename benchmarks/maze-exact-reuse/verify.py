@@ -16,7 +16,7 @@ sys.dont_write_bytecode=True
 from evaluate import evaluate,load
 
 HERE=Path(__file__).resolve().parent
-def refresh_count(previous,current,box):
+def changed_spans(previous,current,box):
     def single(value):
         return unpack('f',pack('f',value))[0]
     def taps(lo,hi,count):
@@ -25,11 +25,14 @@ def refresh_count(previous,current,box):
     xs=taps(box[0],box[2],720)
     ys=taps(box[1],box[3],480)
     delta=ImageChops.difference(previous,current)
-    refreshed=0
     for x in range(0,720,24):
         changed=delta.crop((xs[x],0,xs[x+23]+4,1000)).getprojection()[1]
-        refreshed+=sum(any(changed[y:y+4]) for y in ys)
-    return refreshed
+        for output_y, source_y in enumerate(ys):
+            if any(changed[source_y:source_y+4]):
+                yield x, output_y
+
+def refresh_count(previous,current,box):
+    return sum(1 for _ in changed_spans(previous,current,box))
 
 def main(pictures):
     actual=evaluate(HERE)

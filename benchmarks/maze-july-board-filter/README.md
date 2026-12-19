@@ -8,6 +8,10 @@ Each thin line connects two runs made next to each other. The heavy line connect
 
 The filter still decodes each new JPEG. When a maze region has exactly the same contributing RGB pixels as before, it can reuse that part of the resized board. Applied to the July notebook, the existing filter reproduced all 1,036,800 normalized RGB bytes on every turn checked. All the tile readings, cells, HUD fields and controls matched. The capture contained 125 distinct pictures. The comparison covered 12 boundary and cache cases, five image-format and size cases, and 346 project tests on Mac and 286 on Linux. [Filter source](../maze-exact-reuse/maze_filter.c) · [Optical checker](../maze-exact-reuse/selected-notebook/optics.py) · [Mac tests](mac-suite.log) · [Linux tests](linux-suite.log)
 
+The navigator called the board filter 124 times. Across those calls, it reused **89.1%** of the 24-pixel strips in the final resizing pass. On the pictured move it refreshed 484 of 14,400 strips. This was the first move closest to the median of 485. [Every reached filter call](filter-calls.json) · [Recount from the original JPEGs](filter-work.json)
+
+![Two consecutive maze pictures with only the recomputed parts of the new board highlighted in orange](board-regions.png)
+
 ## Reproduce the comparison
 
 Download the July inputs, then run `python verify_pictures.py maze-last-flower-inputs.tar.xz` here with Pillow installed. It checks the archive and each original JPEG, independently resizes each picture, and compares the full board digest with both recorded runs. `python check.py mac` and `python check.py linux` verify the reported CPU changes and actions against the organizer receipts. [Original pictures and navigator inputs](https://github.com/lucronn/sdcp/releases/download/maze-last-flower-inputs/maze-last-flower-inputs.tar.xz) · [Per-turn Mac readings](mac-optics.json.gz) · [Per-turn Linux readings](linux-optics.json.gz)

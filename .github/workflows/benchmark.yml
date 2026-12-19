@@ -434,6 +434,8 @@ jobs:
           done
           curl --fail --location --silent --show-error --retry 3 https://github.com/lucronn/sdcp/releases/download/maze-last-flower-inputs/maze-last-flower-inputs.tar.xz -o "$RUNNER_TEMP/maze-last-flower-inputs.tar.xz"
           "$py" "$july_filter/verify_pictures.py" "$RUNNER_TEMP/maze-last-flower-inputs.tar.xz"
+          "$py" "$july_filter/filter_work.py" "$RUNNER_TEMP/maze-last-flower-inputs.tar.xz" > "$RUNNER_TEMP/july-filter-regions.json"
+          diff -u "$july_filter/filter-work.json" "$RUNNER_TEMP/july-filter-regions.json"
           "$py" benchmarks/maze-startup-strip/live.py mac july > "$RUNNER_TEMP/maze-start-strip-july.json"
           diff -u benchmarks/maze-startup-strip/mac-july.json "$RUNNER_TEMP/maze-start-strip-july.json"
           "$py" benchmarks/maze-startup-strip/live.py mac september > "$RUNNER_TEMP/maze-start-strip-september.json"
