@@ -2,7 +2,7 @@
 
 ## A one-pixel return in Brimstone Courtyard
 
-I tried SDCP in a fresh Magadeath arena. It lost the first landmark, then tracked a crate on the next step. The edge moved 16 pixels. SDCP pressed the opposite key 80 milliseconds after seeing the change and settled one pixel from its starting view. The independent spectator matched all five positions. The recording ended with zero points. [Watch the 30-second replay](benchmarks/barnyard-navigation/brimstone-courtyard/replay.mp4) · [See the original game pictures](benchmarks/barnyard-navigation/brimstone-courtyard/)
+I tried SDCP in a fresh Magadeath arena. It lost the first landmark, then tracked a crate on the next step. The edge moved 16 pixels. SDCP pressed the opposite key 80 milliseconds after seeing the change and settled one pixel from its starting view. The independent spectator matched all five positions. The round ended with zero points and zero kills. [Watch the 30-second replay](benchmarks/barnyard-navigation/brimstone-courtyard/replay.mp4) · [See the original game pictures](benchmarks/barnyard-navigation/brimstone-courtyard/)
 
 ## One square late in Snake
 
