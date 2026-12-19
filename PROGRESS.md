@@ -1,5 +1,9 @@
 # Progress log
 
+## Four fewer moves for the same 47 charge
+
+In April’s ten-minute maze game the selected player walked six moves through a battery. The trial took two moves straight to the stairs. Both reached floor two with 47 charge. The 1.4-second lead lasted 621 decisions. Later the trial reached floor 15 with seven charge instead of five. The next battery was 12 moves away. Both players finished at 352 points and delivered all 2,999 decisions. I kept the selected notebook. [See the two routes](benchmarks/maze-battery-distance/april-shortcut.png) · [Inspect the ten-minute results](benchmarks/maze-battery-distance/april-course.json)
+
 ## Catching a sideways overshoot in Barnyard Brimstone
 
 I gave the player two 0.46-second strafes. One moved the crate 16 pixels and took one correction to undo. The other moved it 34 pixels. SDCP overshot, saw the crate on the other side and reversed. That took five corrections. The crate edge started at pixel 53 and finished at 52 on both runs. [Watch the two attempts](benchmarks/barnyard-navigation/strafe-overshoot/replay.gif) · [Check the original frames and controls](benchmarks/barnyard-navigation/strafe-overshoot)
