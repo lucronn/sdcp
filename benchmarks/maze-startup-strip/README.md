@@ -31,3 +31,7 @@ The missed July turn came after the 130th identical picture and control. Both ag
 ## Four-game Mac circuit
 
 The trial delivered all 596 scheduled decisions across the four ordinary 30-second games, with zero refused, dropped or replaced actions. The game pictures showed 169 racing points, 20 maze points, at least 29 seconds in Cavebots battle and 540 space-game dollars. All four organizer Parquet rows were 0.0. [Verified circuit](mac-four-result.json) · [Original pictures, controls and Parquet](mac-circuit)
+
+## Four-game Linux circuit
+
+The trial delivered 546 of 596 scheduled decisions. Racing delivered 149, the maze 148, Cavebots 137 and the space game 112. The pictures and control ledgers showed 169 racing points, 20 maze points, at least 23.6 seconds in battle and 450 space-game dollars. The trial missed the Linux delivery threshold, as well as the registered CPU threshold for its first July arrow. The selected notebook stays in use. [Four-game comparison](linux-four-result.json) · [Original Linux pictures, controls and organizer output](linux-circuit)
