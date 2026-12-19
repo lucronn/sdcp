@@ -26,6 +26,8 @@ Run `python check.py mac-pairs.json.gz` here to check all paired controls, ackno
 
 Both Linux players sent their first arrow at 3.2 game seconds. July’s CPU time through that arrow fell from 289 to 172 ms. Both scored 20. The trial missed one of the 149 decisions later, at 26.2 game seconds. The selected notebook delivered all 149. September fell from 297 to 169 ms, with all 149 pictures and actions identical and a score of 36 for both. [Compare all four dated pairs](live-opening.png) · [July originals and receipts](linux-july.json) · [September originals and receipts](linux-september.json)
 
+The missed July turn came after the 130th identical picture and control. Both agents pressed up at 26 seconds. The trial’s reply took 156.1 ms against a 150 ms handoff budget. The selected reply took 121.7 ms. Of the extra 34.4 ms, 4.3 ms was additional handler-thread CPU and 29.2 ms was extra elapsed time inside the handler outside that measured CPU time. The clocks do not distinguish scheduler waits from blocking or work on other threads. [Reconcile both original timing ledgers](linux-late-turn.json)
+
 ## Four-game Mac circuit
 
 The trial delivered all 596 scheduled decisions across the four ordinary 30-second games, with zero refused, dropped or replaced actions. The game pictures showed 169 racing points, 20 maze points, at least 29 seconds in Cavebots battle and 540 space-game dollars. All four organizer Parquet rows were 0.0. [Verified circuit](mac-four-result.json) · [Original pictures, controls and Parquet](mac-circuit)
