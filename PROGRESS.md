@@ -4,6 +4,10 @@
 
 SDCP respawned in Ash Cathedral and jumped right. A crate moved 20 pixels down the screen and came back to the same height, 30 pixels left of where it started. The player and the public viewer measured the same movement. Six landmarks stayed still in the hands-off check. [Watch the jump](benchmarks/barnyard-navigation/sideways-jump/ash-cathedral/replay.mp4) · [Check both recordings](benchmarks/barnyard-navigation/sideways-jump/ash-cathedral/)
 
+## The early smelter over a full battle
+
+The Cavebots trial bought its first smelter 28 seconds sooner, then lost at 9:02. The installed contestant survived at least 9:59 and made 38 confirmed digs to the trial’s 27. Both got all 2,999 decisions. I kept the installed contestant. In separate one-minute games, reading the full generator offer let both players buy three buildings. [Compare the ten-minute runs](benchmarks/cave-recipe/energy/full-battles/) · [See the defeat screen](benchmarks/cave-recipe/energy/full-battles/pictures/e2e61507c7b02ec3e1ffe213278fee77273289c05803f52ca6197f9ab5886d23.jpg)
+
 ## A one-pixel return in Magadeath
 
 SDCP respawned in the live browser, stepped right, and saw a striped crate move 16 pixels. It pressed left 70 milliseconds after seeing the change. With the keys released, the crate settled one pixel from its original position. The public viewer caught the whole maneuver. [Watch the seven-second replay](benchmarks/barnyard-navigation/fresh-arena-return/december-repeat/replay.mp4) · [Check the game pictures and input timings](benchmarks/barnyard-navigation/fresh-arena-return/december-repeat/)

@@ -141,6 +141,17 @@ jobs:
           study=benchmarks/cave-recipe/energy
           "$RUNNER_TEMP/ship-motion/bin/python" "$study/check.py" > "$RUNNER_TEMP/smelter-revisit.json"
           diff -u "$study/results.json" "$RUNNER_TEMP/smelter-revisit.json"
+      - name: Verify full Cavebots battles, VPS wall limits and same-picture replies
+        run: |
+          study=benchmarks/cave-recipe/energy/full-battles
+          "$RUNNER_TEMP/ship-motion/bin/python" "$study/verify.py" > "$RUNNER_TEMP/full-cave-battles.json"
+          diff -u "$study/results.json" "$RUNNER_TEMP/full-cave-battles.json"
+          python3 "$study/check_replay.py" > "$RUNNER_TEMP/cave-opening-replies.json"
+          diff -u "$study/replay/results.json" "$RUNNER_TEMP/cave-opening-replies.json"
+          "$RUNNER_TEMP/ship-motion/bin/python" "$study/offers.py" > "$RUNNER_TEMP/cave-printed-offers.json"
+          diff -u "$study/offers.json" "$RUNNER_TEMP/cave-printed-offers.json"
+          "$RUNNER_TEMP/ship-motion/bin/python" "$study/visibility.py" > "$RUNNER_TEMP/cave-low-site.json"
+          diff -u "$study/visibility.json" "$RUNNER_TEMP/cave-low-site.json"
       - name: Check the full April maze score and the replayed floor-eight turn
         run: |
           study=benchmarks/maze-reserves/current-april
@@ -238,6 +249,8 @@ jobs:
           "$RUNNER_TEMP/ship-motion/bin/python" -m pip install numpy
           "$RUNNER_TEMP/ship-motion/bin/python" "$study/sideways-jump/verify.py" > "$RUNNER_TEMP/barnyard-sideways-jump.json"
           diff -u "$study/sideways-jump/results.json" "$RUNNER_TEMP/barnyard-sideways-jump.json"
+          "$RUNNER_TEMP/ship-motion/bin/python" "$study/sideways-jump/ash-cathedral/check.py" > "$RUNNER_TEMP/barnyard-ash-jump.json"
+          diff -u "$study/sideways-jump/ash-cathedral/results.json" "$RUNNER_TEMP/barnyard-ash-jump.json"
           "$RUNNER_TEMP/ship-motion/bin/python" "$study/two-way-return/verify.py" > "$RUNNER_TEMP/barnyard-two-way-return.json"
           diff -u "$study/two-way-return/results.json" "$RUNNER_TEMP/barnyard-two-way-return.json"
           "$RUNNER_TEMP/ship-motion/bin/python" "$study/ladder-under-motion/verify.py" > "$RUNNER_TEMP/barnyard-moving-ladder.json"
