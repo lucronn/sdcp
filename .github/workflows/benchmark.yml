@@ -237,6 +237,10 @@ jobs:
           diff -u "$study/two-way-return/results.json" "$RUNNER_TEMP/barnyard-two-way-return.json"
           "$RUNNER_TEMP/ship-motion/bin/python" "$study/ladder-under-motion/verify.py" > "$RUNNER_TEMP/barnyard-moving-ladder.json"
           diff -u "$study/ladder-under-motion/results.json" "$RUNNER_TEMP/barnyard-moving-ladder.json"
+          toggle=benchmarks/pictured-toggle-puzzle
+          "$RUNNER_TEMP/ship-motion/bin/python" "$toggle/test_tile_toggle.py"
+          "$RUNNER_TEMP/ship-motion/bin/python" "$toggle/verify.py" > "$RUNNER_TEMP/tile-puzzle.json"
+          diff -u "$toggle/external-results.json" "$RUNNER_TEMP/tile-puzzle.json"
       - name: Check the two ten-minute maze games and the witnessed charge forecasts
         run: |
           study=benchmarks/maze-charge-shortage
