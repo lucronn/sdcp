@@ -283,6 +283,8 @@ jobs:
           diff -u "$study/brimstone-courtyard/results.json" "$RUNNER_TEMP/barnyard-brimstone-courtyard.json"
           "$RUNNER_TEMP/ship-motion/bin/python" "$study/arena-870435/check.py" > "$RUNNER_TEMP/barnyard-870435.json"
           diff -u "$study/arena-870435/results.json" "$RUNNER_TEMP/barnyard-870435.json"
+          "$RUNNER_TEMP/ship-motion/bin/python" "$study/arena-870435/stop_windows.py" > "$RUNNER_TEMP/barnyard-stops.json"
+          diff -u "$study/arena-870435/stop-windows.json" "$RUNNER_TEMP/barnyard-stops.json"
           "$RUNNER_TEMP/ship-motion/bin/python" "$study/two-way-return/verify.py" > "$RUNNER_TEMP/barnyard-two-way-return.json"
           diff -u "$study/two-way-return/results.json" "$RUNNER_TEMP/barnyard-two-way-return.json"
           "$RUNNER_TEMP/ship-motion/bin/python" "$study/two-way-return/ember-bazaar/check.py" > "$RUNNER_TEMP/barnyard-ember.json"

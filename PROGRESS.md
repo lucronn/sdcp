@@ -18,6 +18,8 @@ I made the trial the default notebook on Mac and Linux after the ordinary-game c
 
 I stepped left and right in Obsidian Foundry and asked SDCP to steer a striped crate back to its starting point on screen. It tracked the crate correctly on all 20 pictures. Its corrections took it past the target in both directions. The two attempts finished 18 and 15 pixels off, against a four-pixel target. [Watch both attempts](benchmarks/barnyard-navigation/arena-870435/replay.mp4) · [Check the original pictures and controls](benchmarks/barnyard-navigation/arena-870435/)
 
+Between SDCP's readings the spectator saw the crate get within one pixel on one attempt and three on the other. Both were inside the four-pixel target. SDCP kept moving. [See the closest and final positions side by side](benchmarks/barnyard-navigation/arena-870435/stop-windows.png)
+
 ## Learning when to turn in Snake
 
 I gave the same board to three versions of the contest player. The previous player ate nothing. The first trail controller pressed an arrow 281 times and also ate nothing. Once SDCP measured the delay between pressing a key and seeing the turn, it collected **22 pieces of food with 33 presses**. It collected 17 on the tall board and 20 on a fresh seed. [Watch all three for a minute](benchmarks/growing-trail/replay.mp4) · [See the pickups in the original pictures](benchmarks/growing-trail/timed-games.json)
