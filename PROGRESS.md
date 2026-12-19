@@ -18,6 +18,8 @@ On the VM, CPU through the first arrow fell from 279 to 163 ms in July and from 
 
 The same notebook delivered all 596 decisions in a fresh four-game Mac circuit, with zero refusals, drops or replacements. [Four-game results](benchmarks/maze-startup-strip/mac-four-result.json)
 
+In fresh Linux games, CPU through the first arrow fell from 289 to 172 ms in July and from 297 to 169 ms in September. Everyone moved at 3.2 game seconds. All 149 September pictures and controls matched. In July the trial missed one later turn, at 26.2 seconds. [Compare the four dated pairs](benchmarks/maze-startup-strip/live-opening.png) · [See the missing turn](benchmarks/maze-startup-strip/linux-july.json)
+
 ## One Space press in Magadeath
 
 SDCP respawned in the live browser game and jumped. The near wall moved 29 pixels, the far wall moved 17, and both were back at their starting heights by 5.62 seconds. In the hands-off run the near wall stayed still and a character blocked the far one. [Watch the measured jump](benchmarks/barnyard-navigation/two-wall-jump/jump.gif) · [Check the original pictures](benchmarks/barnyard-navigation/two-wall-jump)

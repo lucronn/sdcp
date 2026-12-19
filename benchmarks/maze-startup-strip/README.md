@@ -22,6 +22,10 @@ The Mac passed eight targeted cases and 76 existing maze and dungeon tests with 
 
 Run `python check.py mac-pairs.json.gz` here to check all paired controls, acknowledgements and CPU measurements. Run `python live.py mac july` to verify the new games, including the original displayed score and official Parquet row. The participant rebuilds from the pinned selected notebook with the [shared notebook builder](../racing-reserve/build.py), this folder as `--evidence`, and `--patch startup.patch`. Build the native helpers with the [extraction script](../maze-exact-reuse/selected-notebook/extract_runtime.py). The replay takes a host label, both native directories, the organizer SDK directory, the [recorded opening fields](../maze-exact-reuse/selected-notebook/opening-fields.json), and an output gzip file.
 
+## Ordinary Linux games
+
+Both Linux players sent their first arrow at 3.2 game seconds. July’s CPU time through that arrow fell from 289 to 172 ms. Both scored 20. The trial missed one of the 149 decisions later, at 26.2 game seconds. The selected notebook delivered all 149. September fell from 297 to 169 ms, with all 149 pictures and actions identical and a score of 36 for both. [Compare all four dated pairs](live-opening.png) · [July originals and receipts](linux-july.json) · [September originals and receipts](linux-september.json)
+
 ## Four-game Mac circuit
 
 The trial delivered all 596 scheduled decisions across the four ordinary 30-second games, with zero refused, dropped or replaced actions. The game pictures showed 169 racing points, 20 maze points, at least 29 seconds in Cavebots battle and 540 space-game dollars. All four organizer Parquet rows were 0.0. [Verified circuit](mac-four-result.json) · [Original pictures, controls and Parquet](mac-circuit)
