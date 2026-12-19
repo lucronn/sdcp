@@ -31,6 +31,7 @@ def register(
     module="paddle.py",
     stage_file="stage.json",
     receipt_prefix="unfamiliar-paddle",
+    circuits_file="circuits.json",
 ):
     ids = read(proof / identity_file)
     decision = read(proof / "qualification.json")
@@ -64,8 +65,8 @@ def register(
     }
     assert all(digest(staged / name) == value for name, value in expected.items())
     parents = {
-        "agent.py": read(proof / "circuits.json")[host]["control"]["served"]["agent"],
-        module: None,
+        "agent.py": read(proof / circuits_file)[host]["control"]["served"]["agent"],
+        module: ids.get("parent_module"),
         "build_submission.py": stage["builder_before"],
     }
     with (registry / ".qualify.lock").open("a") as lock:
@@ -83,7 +84,9 @@ def register(
                 for k in expected
             )
             source_files = {
-                k: staged / k for k in (module, "agent.py", "build_submission.py")
+                k: staged / k
+                for k in (module, "agent.py", "build_submission.py")
+                if "parent_module" not in ids or parents[k] != expected[k]
             }
         receipt = dict(
             host=host,

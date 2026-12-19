@@ -2,6 +2,8 @@
 
 I gave two versions of the contest notebook the same ten minutes of Snake. On the wide board, teaching the player to turn when the next square was blocked grew its longest snake from **48 to 77 squares** and cut its restarts from **six to three**. Its longest snake on the second seed grew from **60 to 85**. It collected about 6% less food on both boards. [Watch the first saved turn in real time](first-turn.mp4) · [Watch all ten minutes in one minute](ten-minutes.mp4) · [See both growth curves](length.png)
 
+![Both players see the same food and only one keeps its 36 squares](first-turn.gif)
+
 | Board | Player | Longest snake | Restarts | Confirmed food | First restart | Longest gap between food |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
 | Wide | Installed at start | 48 | 6 | 195 | 89.0 s | 7.6 s |
@@ -15,7 +17,17 @@ I replayed every trial decision from the original pictures and input receipts. T
 
 ## Ordinary contest practice
 
-Both notebooks produced the same four practice outcomes on the Mac. On Linux the trial scored 148 against 169 in the race, earned 500 against 550 in flight, and measured 28.8 against 29.0 seconds of cave battle with two buildings in both. The maze score was 20 for both. The first Linux circuit shared the guest with a separate live desktop game for part of the run. The original study registered one paired repeat for each lower Linux outcome. The installed notebook is still serving while the repeats run. Both hosts passed all 350 existing tests with the organizer kit on the Python path. Earlier suite launches had omitted that kit and stopped on imports. [Four-game archives and first results](ordinary.json) · [Mac suite](mac-suite.txt) · [Linux suite](linux-suite.txt)
+Both notebooks produced the same four practice outcomes on the Mac. On Linux the trial scored 148 against 169 in the race, earned 500 against 550 in flight, and measured 28.8 against 29.0 seconds of cave battle with two buildings in both. The maze score was 20 for both. The first Linux circuit shared the guest with a separate live desktop game for part of the run. The original study registered one paired repeat for each lower Linux outcome. Both hosts passed all 350 existing tests with the organizer kit on the Python path. Earlier suite launches had omitted that kit and stopped on imports. [Four-game archives and first results](ordinary.json) · [Mac suite](mac-suite.txt) · [Linux suite](linux-suite.txt)
+
+## Paired Linux repeats and selection
+
+| Measure | First previous | First trial | Repeat previous | Repeat trial |
+| --- | ---: | ---: | ---: | ---: |
+| Race points | 169 | 148 | 167 | 169 |
+| Cave buildings and battle duration | 2 buildings, 29.0 s | 2 buildings, 28.8 s | 2 buildings, 29.0 s | 2 buildings, 29.0 s |
+| Flight earnings | 550 | 500 | 550 | 550 |
+
+I selected the trial notebook on the Mac and Linux after the registered comparisons. The Mac build reproduces the selected notebook from the editable contestant sources. The Linux registry serves the same bytes and its frozen source rebuild matches. Both active notebooks scored one point in a fresh six-second maze. The Mac received all 29 scheduled turns and Linux received 28. [Selection checks](qualification.json) · [All six repeated episodes](repeats/) · [Registry receipts and fresh maze games](selected/) · [Verified active notebooks](selection.json)
 
 ## How the games were run
 

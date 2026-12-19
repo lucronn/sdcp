@@ -166,6 +166,28 @@ def render():
         pen.text((16, y), label, font=face, fill="white")
         pen.text((16, y + 30), action, font=face, fill="#e6d6ae")
     sheet.save(HERE / "three-moves.png")
+    subprocess.run(
+        [
+            "ffmpeg",
+            "-nostdin",
+            "-hide_banner",
+            "-loglevel",
+            "error",
+            "-y",
+            "-ss",
+            "3",
+            "-t",
+            "7.2",
+            "-i",
+            str(HERE / "first-turn.mp4"),
+            "-filter_complex",
+            "fps=10,scale=630:-2:flags=lanczos,split[a][b];[a]palettegen=max_colors=96[p];[b][p]paletteuse=dither=none",
+            "-loop",
+            "0",
+            str(HERE / "first-turn.gif"),
+        ],
+        check=True,
+    )
 
 
 if __name__ == "__main__":
