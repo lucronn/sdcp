@@ -29,4 +29,6 @@ Rebuild the candidate with `python ../racing-reserve/build.py selected.ipynb tri
 
 ## Four-game delivery
 
-The frozen notebook finished four 30-second Linux games with zero action errors. It received 594 of 596 scheduled decisions, missing one in racing and one in the maze. It measured 169 racing points, 20 maze points, at least 29.0 seconds of continuous Cavebots HUD and 550 in-game dollars. A one-renderer-thread repeat, the Mac circuit, and the April and September score checks remain part of the registered qualification. [Linux receipts](linux-circuit.json) · [Repeat criteria](https://github.com/lucronn/sdcp/issues/35#issuecomment-7861310655)
+The frozen notebook finished four 30-second Linux games with zero action errors. It received 594 of 596 scheduled decisions, missing one in racing and one in the maze. It measured 169 racing points, 20 maze points, at least 29.0 seconds of continuous Cavebots HUD and 550 in-game dollars. The registered Linux repeat uses one renderer thread. [Linux receipts](linux-circuit.json) · [Repeat criteria](https://github.com/lucronn/sdcp/issues/35#issuecomment-7861310655)
+
+The Mac delivered all **596 of 596** decisions with zero errors. The four games showed 169 racing points, 20 maze points, at least 29.0 seconds of uninterrupted Cavebots HUD and 540 in-game dollars. The ten-minute April and September score checks are still in progress. [Mac receipts](mac-circuit.json)
