@@ -1,5 +1,9 @@
 # Progress log
 
+## Seventeen rows before game over
+
+The falling-block player placed 72 pieces on a fresh board and cleared 17 rows before losing at 8:16. The previous notebook placed 14, cleared zero and lost at 3:01. The target was 20 rows. Both received all 2,999 turns. [See where the rows stopped coming](benchmarks/falling-blocks/placement/endurance/ten-minutes.png) · [Reconstruct both games](benchmarks/falling-blocks/placement/endurance/)
+
 ## Eight rows in three minutes
 
 I gave the contest notebook the same falling-block board again. The previous player placed 11 pieces and cleared zero rows. The new player placed 29 pieces and cleared eight. It cleared eight more on a second seed with different control wording. Both games ended with just one empty square buried under the pile. [Watch the three minutes side by side](benchmarks/falling-blocks/placement/three-minutes.mp4) · [See the green piece fill the first gap](benchmarks/falling-blocks/placement/first-row.png) · [Verify both boards](benchmarks/falling-blocks/placement/)

@@ -19,6 +19,11 @@ jobs:
           "$py" -m unittest discover -s "$study" -p 'test_*.py'
           "$py" "$study/check_games.py" > "$RUNNER_TEMP/block-games.json"
           diff -u "$study/games.json" "$RUNNER_TEMP/block-games.json"
+      - name: Reconstruct the cleared rows in the ten-minute comparison
+        run: |
+          study=benchmarks/falling-blocks/placement/endurance
+          "$RUNNER_TEMP/falling-blocks/bin/python" "$study/check_long.py" > "$RUNNER_TEMP/block-endurance.json"
+          diff -u "$study/result.json" "$RUNNER_TEMP/block-endurance.json"
   ship-motion:
     runs-on: ubuntu-latest
     steps:

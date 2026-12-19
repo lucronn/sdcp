@@ -140,8 +140,8 @@ def reconstruct(timeline, read, clearing):
     )
 
 
-def check():
-    protocol = json.loads((HERE / "protocol.json").read_bytes())
+def check(directory=HERE):
+    protocol = json.loads((directory / "protocol.json").read_bytes())
     ids = json.loads((HERE / "identity.json").read_bytes())
     assert ids["parent"] == protocol["parent"]
     games, criteria = {}, {}
@@ -151,7 +151,7 @@ def check():
             ("control", ids["parent"], ids["parent_agent"]),
             ("trial", ids["candidate"], ids["agent"]),
         ):
-            path = HERE / f"{role}-{name}.tar.xz"
+            path = directory / f"{role}-{name}.tar.xz"
             rules = dict(
                 notebook=identity,
                 game=setting["id"],
