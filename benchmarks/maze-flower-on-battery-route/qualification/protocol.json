@@ -1,0 +1,52 @@
+{
+  "candidate": "8e355012115b158f84e12eb237951fbce7521c31ccda6d1086f6bb42d8e6272a",
+  "candidate_agent": "84bde47f956ecef03e5d3d8ef271ed21fdb79848241fb341aeb4e696d9961710",
+  "selected": "5b1da6dbd7cb1e37b49e683a80345ceb1c4f1f37cc500f7b56c6a420b57aa039",
+  "selected_agent": "c467086bdc7dabc7275951e262e605ab4fa5955120624b87ad06fb211ff8e698",
+  "practice_notebook": "7ce7ae75945da826836501017e49f72e972dd3d525a2f43c0ee86d919c362f01",
+  "practice_timing": "23f6685189278ae41699a8fb891ec353623b70da729faf83984dc080b55f4936",
+  "order": {
+    "mac": [
+      "ordinary",
+      "profiled",
+      "2026-04-17",
+      "2026-09-16"
+    ],
+    "linux": [
+      "profiled",
+      "ordinary"
+    ]
+  },
+  "circuits": {
+    "date": "2026-07-23",
+    "minutes": 0.5,
+    "games": [
+      "off_line",
+      "blarglike",
+      "cavebots",
+      "asteroid_capitalist"
+    ],
+    "options": [
+      "--hash-frames",
+      "--reuse-tool-catalog"
+    ],
+    "profile_option": "--profile-decisions",
+    "references": {
+      "mac": "pictured-toggle-puzzle/split-grid-lines/selected-mac",
+      "linux": "maze-next-refill/linux-control"
+    }
+  },
+  "dated": {
+    "2026-04-17": {
+      "minimum_score": 352,
+      "reference": "maze-next-floor/april-control-repeat"
+    },
+    "2026-09-16": {
+      "minimum_score": 1504,
+      "reference": "maze-next-floor/september-control-repeat"
+    }
+  },
+  "conditions": "Use the same verified notebook and practice source on both hosts, ordinary organizer deadlines, one renderer thread and one Polars thread. Preserve the first attempt in every registered slot. Keep the public desktop service running.",
+  "evaluation": "In each four-game circuit check 149 scheduled decisions per game, reply and error counts, all shared pictures and moves, and the pictured results against the installed same-host control. Report the usual profiled selection circuit and the real unprofiled path separately. Compare the same notebook across modes, retaining all missed turns. One pair per host measures these runs only.",
+  "dated_evaluation": "After the Mac circuits play the two original ten-minute qualification boards against their published controls. Require 2,999 scheduled and returned moves per board, no errors and at least the registered scores. Combine these with the April 24, May 13 and July 23 results already published. Any incomplete ordinary or profiled circuit leaves the notebook unqualified for installation."
+}
