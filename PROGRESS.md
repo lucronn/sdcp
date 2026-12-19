@@ -1,5 +1,9 @@
 # Progress log
 
+## The same movement test in a second Magadeath arena
+
+I asked SDCP to shift the crate 24 pixels. It reached 22, read 20 and pressed the key again. It finished at 38. Reading the outside edge directly caught a second problem. The crate could still move after key release. [Watch the latest run](benchmarks/barnyard-navigation/edge-stops/replay.gif) · [See the earlier successful return](benchmarks/barnyard-navigation/stop-on-a-mark/replay.gif) · [Check the six trials](benchmarks/barnyard-navigation/edge-stops)
+
 ## Thirteen moves for two batteries, or one move for the same charge
 
 On the July board the selected player took 13 moves through two batteries. The trial took one step straight to the stairs. Both arrived with 24 charge and seven food. The trial saved 4.8 game seconds. All three ten-minute scores tied at 352, 1,504 and 3,577. I kept the selected notebook. [See the July shortcut](benchmarks/maze-battery-distance/july-shortcut.png) · [Check the three-game results](benchmarks/maze-battery-distance/qualification.json)
