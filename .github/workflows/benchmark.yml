@@ -220,6 +220,21 @@ jobs:
           diff -u "$study/flower-witnesses.json" "$RUNNER_TEMP/maze-next-flower.json"
           "$py" "$study/linux_source.py" > "$RUNNER_TEMP/maze-linux-flower.json"
           diff -u "$study/linux-source/results.json" "$RUNNER_TEMP/maze-linux-flower.json"
+      - name: Recheck the flower decisions against the original game pictures
+        run: |
+          study=benchmarks/maze-flower-arrivals
+          py="$RUNNER_TEMP/ship-motion/bin/python"
+          "$py" "$study/evaluate.py" > "$RUNNER_TEMP/flower-practices.json"
+          diff -u "$study/results.json" "$RUNNER_TEMP/flower-practices.json"
+          "$py" "$study/depletions.py" > "$RUNNER_TEMP/flower-depletion-pictures.json"
+          diff -u "$study/depletion-pictures.json" "$RUNNER_TEMP/flower-depletion-pictures.json"
+          cmp "$study/restored-mac.json" "$study/restored-linux.json"
+          "$py" "$study/april_fork.py" > "$RUNNER_TEMP/flower-april-fork.json"
+          diff -u "$study/april-fork.json" "$RUNNER_TEMP/flower-april-fork.json"
+          "$py" "$study/september_step.py" > "$RUNNER_TEMP/flower-september-step.json"
+          diff -u "$study/september-step.json" "$RUNNER_TEMP/flower-september-step.json"
+          "$py" "$study/harvest_controls.py" > "$RUNNER_TEMP/flower-harvest-controls.json"
+          diff -u "$study/harvest-controls.json" "$RUNNER_TEMP/flower-harvest-controls.json"
   replay:
     runs-on: ubuntu-latest
     steps:

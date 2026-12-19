@@ -1,5 +1,9 @@
 # Progress log
 
+## Two missed catches in the maze
+
+On two visits, a flower moved into the empty square on the player’s left. SDCP tried stepping there on the next two visits. Both times the flower moved down and the player missed. I checked **181 actual pickups** across two earlier full games. Every one came from pressing toward a flower already beside the player. The trial scored 320 in April and 1,504 in September. I kept the selected notebook. [See the moves](benchmarks/maze-flower-arrivals/september-step.png) · [Scores, controls and replay correction](benchmarks/maze-flower-arrivals)
+
 ## Three jumps in Barnyard Brimstone
 
 SDCP pressed Space in Barnyard Brimstone. The nearby crate moved down **55 pixels** and the distant wall moved **15**. Both returned to their starting rows by **4.4 seconds** on the VM. With the keys released, the two landmarks stayed still throughout a separate 5.6-second trial. [Watch the jump](benchmarks/barnyard-navigation/arena-controls/jump.gif) · [Three jumps and two hands-off trials](benchmarks/barnyard-navigation/arena-controls)

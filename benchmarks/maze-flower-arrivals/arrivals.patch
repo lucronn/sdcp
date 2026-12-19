@@ -1,0 +1,160 @@
+--- a/agent.py
++++ b/agent.py
+@@ -2143,12 +2143,127 @@
+         return key
+ 
+ 
++class FlowerLanding(NamedTuple):
++    source: PairObservation
++    approach: str
++    now: PairObservation
++    player: int
++    neighbors: dict
++    possible: dict
++
++
++class FlowerArrivals:
++    """Test one neighboring landing seen on separate earlier visits in this game."""
++    def __init__(self):
++        self.history = {}
++        self.floor = None
++        self.visit = 0
++        self.edge = self.landing = self.pending = self.intercept = None
++
++    @staticmethod
++    def adjacent(cell):
++        for key, offset in zip(DUNGEON_KEYS, (-DUNGEON_WIDTH, DUNGEON_WIDTH, -1, 1)):
++            next_cell = cell + offset
++            if 0 <= next_cell < 600 and abs(next_cell % DUNGEON_WIDTH - cell % DUNGEON_WIDTH) <= 1:
++                yield key, next_cell
++
++    def remember(self, identity, frame, arrival):
++        if identity not in self.history:
++            if len(self.history) >= 512:
++                del self.history[next(iter(self.history))]
++            self.history[identity] = deque(maxlen=2)
++        samples = self.history[identity]
++        if samples and samples[-1][0] == self.visit:
++            if samples[-1][2] != arrival:
++                samples[-1] = (self.visit, frame, None)
++        else:
++            samples.append((self.visit, frame, arrival))
++
++    def observe(self, pairs):
++        previous_edge = self.edge
++        self.edge = self.landing = self.intercept = None
++        old, key, now = pairs.previous, pairs.previous_key, pairs.current
++        if now and now.floor != self.floor:
++            self.visit += 1
++            self.floor = now.floor
++        if old is None or now is None or old.floor != now.floor or now.cadence != 4:
++            self.pending = None
++            return
++        self.edge = old, key, now
++        pending = self.pending
++        if pending and now.frame >= pending[0].now.frame + 8:
++            self.pending = None
++        if not previous_edge or previous_edge[2] != old:
++            return
++        start, move, _ = previous_edge
++        if (move not in DUNGEON_KEYS or key != 'skip' or start.board != old.board
++                or start.charge != old.charge or start.food != old.food or now.food != start.food):
++            return
++        player = now.board.index('@')
++        if (dict(self.adjacent(start.board.index('@'))).get(move) != player
++                or start.board[player] not in '.b' or not 0 < now.charge < 49
++                or start.charge + (5 if start.board[player] == 'b' else -1) != now.charge):
++            return
++        terrain = start.board.translate(DUNGEON_STATIC)
++        if start.board[player] == 'b':
++            terrain = terrain[:player] + '.' + terrain[player+1:]
++        if now.board.translate(DUNGEON_STATIC) != terrain:
++            return
++        if pending and pending[0].now == start and pending[1][-1] == move:
++            earlier, identity = pending
++            arrivals = [direction for direction, tile in earlier.neighbors.items()
++                        if start.board[tile] == '.' and now.board[tile] == 'f']
++            self.remember(identity, start.frame, arrivals[0] if len(arrivals) == 1 else None)
++        neighbors = dict(self.adjacent(player))
++        if any(now.board[tile] == 'f' for tile in neighbors.values()):
++            return
++        possible = {direction: tile for direction, tile in neighbors.items()
++                    if now.board[tile] == '.' and any(now.board[other] == 'f' for _, other in self.adjacent(tile))}
++        if possible:
++            self.landing = FlowerLanding(start, move, now, player, neighbors, possible)
++
++    def identity(self, key):
++        landing = self.landing
++        if not landing or key not in landing.neighbors or landing.now.board[landing.neighbors[key]] != '.':
++            return None
++        return (landing.now.floor, landing.source.board, landing.approach, landing.now.board, key)
++
++    def route(self, cells, ordinary, reserve):
++        identity = self.identity(ordinary)
++        samples = self.history.get(identity)
++        if not samples or len(samples) != 2:
++            return None
++        a, b = samples
++        key = a[2]
++        landing = self.landing
++        if (a[0] == b[0] or b[0] == self.visit or key != b[2] or key not in landing.possible
++                or key == ordinary or landing.now.board != ''.join(cells)):
++            return None
++        board = landing.now.board
++        batteries = tuple(i for i, tile in enumerate(board) if tile == 'b')
++        if len(batteries) > 5:
++            return None
++        walls = bytes(tile == '#' for tile in board)
++        remaining = BatteryPairMemory.balance(walls, batteries, landing.possible[key], board.index('>'), landing.now.charge)
++        if remaining < max(1, reserve or 0):
++            return None
++        self.intercept = (landing.now.frame, a[1], b[1], key, landing.possible[key])
++        return key
++
++    def issued(self, frame, key):
++        if self.landing and self.landing.now.frame == frame and not self.intercept:
++            identity = self.identity(key)
++            if identity:
++                self.pending = self.landing, identity
++
++
+ class MazeRoomMemory:
+     """Compare completed settings at an exact pictured opening within one episode."""
+     def __init__(self):
+         self.outcomes = {}
+         self.reserves = MazeReserves()
+         self.pairs = BatteryPairMemory()
++        self.arrivals = FlowerArrivals()
+         self.visit = None
+         self.floor = None
+         self.food = None
+@@ -2184,6 +2299,7 @@
+                  and not any(prior.get(k) for k in ('dropped', 'error', 'notice', 'replaced')))
+         self.frame, self.cadence = frame, cadence
+         self.pairs.observe(cells, hud, frame, cadence, prior, clean, board_visible)
++        self.arrivals.observe(self.pairs)
+         if not clean:
+             self.reserves.reset_chain()
+             self.visit = self.override = self.food = self.floor = None
+@@ -2424,7 +2540,9 @@
+ 
+     def step(self, obs, *, require_match=False):
+         action = self._step(obs, require_match=require_match)
+-        self.room_memory.pairs.issued(getattr(obs, 'frame', None), action)
++        frame = getattr(obs, 'frame', None)
++        self.room_memory.pairs.issued(frame, action)
++        self.room_memory.arrivals.issued(frame, self.room_memory.pairs.key)
+         return action
+ 
+     def _step(self, obs, *, require_match=False):
+@@ -2561,6 +2679,10 @@
+         pair_move = self.room_memory.pairs.route(cells, player, stairs, charge, key)
+         redirected = redirected or pair_move is not None
+         key = pair_move or key
++        if not redirected and not self.room_memory.pairs.targets:
++            flower = self.room_memory.arrivals.route(cells, key, self.room_memory.reserves.target)
++            if flower is not None:
++                key, redirected = flower, True
+         if key and food is not None and floor is not None:
+             offset = {'ArrowUp': -DUNGEON_WIDTH, 'ArrowDown': DUNGEON_WIDTH,
+                       'ArrowLeft': -1, 'ArrowRight': 1}.get(key)
