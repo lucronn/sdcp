@@ -1,0 +1,7 @@
+# A sideways jump in Ash Cathedral
+
+SDCP respawned in [Magadeath](https://magadeath.ai.studio/) and jumped right. It held D for 652 ms and Space for 163 ms. A stripe on a nearby crate moved 22 pixels left and 20 down at the highest sampled point. When the player landed, the stripe had returned to its starting height, 30 pixels left of where it began. The spectator measured the same two positions. [Watch the replay](replay.mp4) · [Open the live VM](https://vps398.pomelohost.com/)
+
+Six of the 35 patches tested could be followed through all 34 game pictures. All six held still across the 17 hands-off pictures, moved in both directions during the jump, and settled back at their starting height. The first attempt to strafe on sight stopped before pressing a key when its second landmark reading failed. The jump itself used a preset pair of physical key presses. [Game crops and input receipts](originals.tar.gz) · [Measurements](results.json)
+
+The spectator delivered 246 frames over 41.98 seconds. The last one showed round one, 84 health and zero points in arena 691254. The replay trims the recording to the jump and plays it at original speed. The white box marks the crate’s starting position and the green box follows it. Run `python check.py` with NumPy and Pillow to remeasure both recordings. Add `--render` with FFmpeg installed to rebuild the clip. [Spectator pictures](spectator.tar.xz) · [Checker](check.py)
