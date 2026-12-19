@@ -278,6 +278,12 @@ jobs:
             "$py" "$toggle/check_practice.py" "$series/mac-circuit" "$series/identity.json" > "$RUNNER_TEMP/mac-circuit.json"
             diff -u "$series/mac-circuit/results.json" "$RUNNER_TEMP/mac-circuit.json"
           done
+          "$py" "$split/qualification.py" > "$RUNNER_TEMP/puzzle-qualification.json"
+          diff -u "$split/qualification.json" "$RUNNER_TEMP/puzzle-qualification.json"
+          for series in "$toggle" "$revised" "$split"; do
+            "$py" "$toggle/compare_practice.py" "$split/selected-mac" "$series/mac-circuit" > "$RUNNER_TEMP/mac-comparison.json"
+            diff -u "$series/mac-circuit/comparison.json" "$RUNNER_TEMP/mac-comparison.json"
+          done
       - name: Check the two ten-minute maze games and the witnessed charge forecasts
         run: |
           study=benchmarks/maze-charge-shortage

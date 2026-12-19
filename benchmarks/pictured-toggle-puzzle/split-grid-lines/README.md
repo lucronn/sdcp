@@ -29,4 +29,18 @@ These three games come from Simon Tatham's Flip. The official four-game practice
 The regular notebook builder reproduced the frozen contestant byte for byte on both hosts. All **346 tests** passed on each. I used the same project sources and fixtures on the Mac and in an isolated Linux build because the VM's existing source checkout had an older builder. Each machine used its own native libraries. [Mac build](mac-build.json) · [Linux build](linux-build.json)
 
 
-The first Linux practice delivered 591 of 596 scheduled turns. The contestant received all 149 Cavebots turns and chose the same action as the selected player on all 149 matching pictures. The organizer accepted every returned action. Racing missed two turns, the maze missed two and the flight game missed one. [Four game outcomes and original timing evidence](linux-circuit/results.json) · [Same-date, same-picture comparison](linux-circuit/comparison.json)
+## Contest selection
+
+On the Mac, all three puzzle contestants matched the selected player on **all 596 pictures and all 596 moves**. The newest player missed five scheduled turns in its first Linux circuit and seven in its one registered repeat. Every returned action was accepted. I kept the original contest notebook on both machines. [All comparisons and qualification checks](qualification.json) · [Installed notebook hashes](registry.json)
+
+| Host and player | Turns received | Racing points | Maze points | Cavebots battle display | Flight cash |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Mac, selected | 596 / 596 | 169 | 20 | ≥29 s | $540 |
+| Mac, new trial | 596 / 596 | 169 | 20 | ≥29 s | $540 |
+| Linux, selected | 594 / 596 | 169 | 20 | ≥29 s | $550 |
+| Linux, new trial | 591 / 596 | 167 | 20 | ≥29 s | $410 |
+| Linux, new trial repeat | 589 / 596 | 169 | 20 | ≥12.4 s | $510 |
+
+The Linux repeat recovered all 149 racing turns. It missed one maze turn, four Cavebots turns and two flight turns. Cavebots reports the length of its continuously observed battle display. Each game lasted 30 game seconds at its normal deadlines. The organizer's practice kit returned an unavailable score reading. The table uses what the games displayed. [First Linux run](linux-circuit/results.json) · [Complete repeat](linux-repeat/results.json) · [Mac trial](mac-circuit/results.json) · [Mac selected control](selected-mac/results.json) · [Linux selected control](../../maze-next-refill/linux-control.json)
+
+Run `python qualification.py` with Pillow, NumPy and Polars to verify all three external games and both hosts' practice results. [First puzzle notebook vs. the selected Mac player](../mac-circuit/comparison.json) · [Second notebook](../animated-flips/mac-circuit/comparison.json) · [Third notebook](mac-circuit/comparison.json)
