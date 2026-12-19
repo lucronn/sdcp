@@ -366,6 +366,20 @@ jobs:
             "$py" "$study/${pair%:*}.py" > "$RUNNER_TEMP/snake-$result.json"
             diff -u "$study/$result.json" "$RUNNER_TEMP/snake-$result.json"
           done
+      - name: Verify the ten-minute Snake games, emergency turns and ordinary practice
+        run: |
+          study=benchmarks/growing-trail/long-games
+          py="$RUNNER_TEMP/ship-motion/bin/python"
+          "$py" -m unittest discover -s "$study" -p 'test_*.py'
+          "$py" "$study/audit.py" --roles control trial > "$RUNNER_TEMP/trail-paired.json"
+          diff -u "$study/paired.json" "$RUNNER_TEMP/trail-paired.json"
+          jq 'map_values({control})' "$RUNNER_TEMP/trail-paired.json" > "$RUNNER_TEMP/trail-controls.json"
+          diff -u <(jq -S . "$study/controls.json") <(jq -S . "$RUNNER_TEMP/trail-controls.json")
+          for pair in diagnostic:diagnostic compare:changes check_emergency:emergency circuits:ordinary; do
+            output="${pair#*:}"
+            "$py" "$study/${pair%:*}.py" > "$RUNNER_TEMP/trail-$output.json"
+            diff -u "$study/$output.json" "$RUNNER_TEMP/trail-$output.json"
+          done
       - name: Replay first-click diagrams, both interrupted games and the organizer circuits
         run: |
           study=benchmarks/pictured-toggle-puzzle/tile-diagrams

@@ -107,12 +107,7 @@ def count(timeline, picture, viewport):
 def game(path, protocol, role, layout, identity):
     files = contents(path)
 
-    def read(name):
-        return json.loads(files[name])
-
-    served, run = read("served.json"), read("practice.json")
-    assert served["notebook"] == run["notebook_sha256"] == identity
-    assert served["agent"] == run["source_sha256"]
+    served = json.loads(files["served.json"])
     if role in ("trial", "early"):
         identity_file = "early-identity.json" if role == "early" else "identity.json"
         frozen = json.loads((HERE / identity_file).read_bytes())
@@ -123,6 +118,35 @@ def game(path, protocol, role, layout, identity):
         )
     else:
         assert "growing_trail" not in served
+    field = {"a": "field_a", "steer": "field_a", "b": "field_b", "fresh": "field_c"}[
+        layout
+    ]
+    size = (protocol["viewports"] | protocol["fresh_viewports"])[field]
+    controls = protocol[
+        "alternate_controls" if layout in ("steer", "fresh") else "controls"
+    ]
+    return measure_run(
+        files,
+        identity,
+        field,
+        size,
+        protocol["date"],
+        60,
+        protocol["description"],
+        controls,
+        role in ("trial", "early"),
+    )
+
+
+def measure_run(
+    files, identity, field, size, day, seconds, description, controls, arrows_only
+):
+    def read(name):
+        return json.loads(files[name])
+
+    served, run = read("served.json"), read("practice.json")
+    assert served["notebook"] == run["notebook_sha256"] == identity
+    assert served["agent"] == run["source_sha256"]
     (official,) = read("gga_run_details.json")["per_game_results"]
     assert pl.read_parquet(BytesIO(files["submission.parquet"])).to_dicts() == [
         run["gateway_row"]
@@ -130,23 +154,15 @@ def game(path, protocol, role, layout, identity):
     packets = read("pictures.json")
     replies = [json.loads(line) for line in files["turns.jsonl"].splitlines()]
     info = packets[0]["info"]
-    field = {"a": "field_a", "steer": "field_a", "b": "field_b", "fresh": "field_c"}[
-        layout
-    ]
-    size = (protocol["viewports"] | protocol["fresh_viewports"])[field]
     assert official["game_id"] == run["game"] == field and official["status"] == "ok"
-    assert official["score"] is None and official["elapsed_s"] == run["game_s"] == 60
-    assert run["practice_date"] == protocol["date"] and official["seed"] == run["seed"]
-    assert not {"title", "game_id", "genre"}.intersection(info)
-    assert [info["width"], info["height"]] == size and info["description"] == protocol[
-        "description"
-    ]
     assert (
-        info["controls"]
-        == protocol[
-            "alternate_controls" if layout in ("steer", "fresh") else "controls"
-        ]
+        official["score"] is None and official["elapsed_s"] == run["game_s"] == seconds
     )
+    assert run["wall_capped_s"] is None
+    assert run["practice_date"] == day and official["seed"] == run["seed"]
+    assert not {"title", "game_id", "genre"}.intersection(info)
+    assert [info["width"], info["height"]] == size
+    assert info["description"] == description and info["controls"] == controls
     assert len(packets) == len(replies) == official["steps"] == run["steps"]
     assert run["agent_errors"] == run["refused"] == run["dropped"] == 0
     timeline = {}
@@ -163,7 +179,7 @@ def game(path, protocol, role, layout, identity):
             tick = round(t * 20)
             assert tick not in timeline
             timeline[tick] = digest
-        if role in ("trial", "early"):
+        if arrows_only:
             assert reply["tool"] in {"skip", "press_key"}
             if reply["tool"] == "press_key":
                 assert reply["params"]["key"] in (
@@ -175,7 +191,9 @@ def game(path, protocol, role, layout, identity):
     assert len(timeline) == 4 * len(packets)
     cadence = official["cadence_stats"]
     frames = [row["frame"] for row in replies]
-    assert frames == sorted(set(frames)) and set(frames).issubset(range(4, 1200, 4))
+    assert frames == sorted(set(frames)) and set(frames).issubset(
+        range(4, seconds * 20, 4)
+    )
     times = sorted(row["relay_ms"] for row in replies)
     assert cadence["refused"] == cadence["dropped"] == 0 and cadence["replies"] == len(
         replies
@@ -184,7 +202,7 @@ def game(path, protocol, role, layout, identity):
         notebook=identity,
         seed=run["seed"],
         opening=packets[0]["recent"],
-        scheduled=299,
+        scheduled=len(range(4, seconds * 20, 4)),
         turns=len(packets),
         pictures=len(timeline),
         different_pictures=len(set(timeline.values())),

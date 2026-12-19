@@ -1,0 +1,62 @@
+--- a/growing_trail.py
++++ b/growing_trail.py
+@@ -195,0 +196,34 @@
++def escape_turn(start, heading, occupied, size, wrap):
++    """Turn only if continuing straight would enter a visibly occupied cell or wall."""
++    def open_cell(cell, direction):
++        step = neighbor(cell, direction, size, wrap)
++        return step if step is not None and step not in occupied else None
++
++    if open_cell(start, heading) is not None:
++        return None
++    choices = []
++    for direction in ((heading + 1) % 4, (heading - 1) % 4):
++        step = open_cell(start, direction)
++        if step is None:
++            continue
++        # A cul-de-sac can look just as clear as a passage for the first step.
++        seen = {step}
++        pending = [step]
++        while pending:
++            cell = pending.pop()
++            for turn in range(4):
++                nearby = open_cell(cell, turn)
++                if nearby is not None and nearby not in seen:
++                    seen.add(nearby)
++                    pending.append(nearby)
++        straight = {step}
++        ahead = open_cell(step, direction)
++        while ahead is not None and ahead not in straight:
++            straight.add(ahead)
++            ahead = open_cell(ahead, direction)
++        choices.append((len(seen), len(straight), direction))
++    if not choices:
++        return None
++    return max(choices, key=lambda item: item[:2])[2]
++
++
+@@ -247,0 +282,5 @@
++    def measured_steps(self):
++        if self.moves == 1 and len(self.samples) >= 2 and self.samples[-1] == self.samples[-2]:
++            return self.samples[-1]
++        return None
++
+@@ -249,5 +288 @@
+-        return (
+-            self.moves == 1
+-            and len(self.samples) >= 2
+-            and self.samples[-1] == self.samples[-2] == 1
+-        )
++        return self.measured_steps() == 1
+@@ -336 +370,0 @@
+-            or self.food is None
+@@ -346 +380 @@
+-            if start is None or start in occupied or start == self.food:
++            if start is None or start in occupied:
+@@ -351 +385,5 @@
+-        direction = route(start, heading, occupied, self.food, size, self.wrap)
++        direction = None
++        if self.food is not None and self.food != start:
++            direction = route(start, heading, occupied, self.food, size, self.wrap)
++        if direction is None and self.timing.measured_steps() in (0, 1):
++            direction = escape_turn(start, heading, occupied, size, self.wrap)

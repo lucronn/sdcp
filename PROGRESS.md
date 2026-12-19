@@ -1,5 +1,9 @@
 # Progress log
 
+## Keeping a longer snake alive
+
+I tested the contest player for ten minutes on two boards. A change that steers around its own body grew the longest snake from 48 to 77 squares on one board and from 60 to 85 on the other. It restarted six times before the change and three times after on the wide board. It collected about 6% less food on both. [Watch the turn that saved the snake](benchmarks/growing-trail/long-games/first-turn.mp4) · [See both ten-minute results](benchmarks/growing-trail/long-games/)
+
 ## Two missed returns in live Magadeath
 
 I stepped left and right in Obsidian Foundry and asked SDCP to steer a striped crate back to its starting point on screen. It tracked the crate correctly on all 20 pictures. Its corrections took it past the target in both directions. The two attempts finished 18 and 15 pixels off, against a four-pixel target. [Watch both attempts](benchmarks/barnyard-navigation/arena-870435/replay.mp4) · [Check the original pictures and controls](benchmarks/barnyard-navigation/arena-870435/)

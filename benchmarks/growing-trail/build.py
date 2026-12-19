@@ -30,9 +30,7 @@ def insert(path, before, addition):
     path.write_text(text.replace(before, addition + before))
 
 
-def build(project, stage, notebook, module=HERE / "growing_trail.py"):
-    assert not notebook.exists()
-    expected = json.loads((HERE / "protocol.json").read_bytes())["parent"]
+def copy_project(project, stage):
     stage.mkdir()
     for file in project.iterdir():
         if file.is_file() and file.suffix in {
@@ -50,6 +48,12 @@ def build(project, stage, notebook, module=HERE / "growing_trail.py"):
             stage / name,
             ignore=shutil.ignore_patterns("__pycache__", "*.pyc"),
         )
+
+
+def build(project, stage, notebook, module=HERE / "growing_trail.py"):
+    assert not notebook.exists()
+    expected = json.loads((HERE / "protocol.json").read_bytes())["parent"]
+    copy_project(project, stage)
     builder = stage / "build_submission.py"
     parent_builder = digest(builder)
     with TemporaryDirectory() as tmp:
