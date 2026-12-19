@@ -10,6 +10,10 @@ SDCP respawned in the live browser game and jumped. The near wall moved 29 pixel
 
 In a fresh September pair, all 149 pictures and all 149 moves matched. Both players scored 36. CPU through the first arrow fell from 121 to 75 ms. [Inspect both September practices](benchmarks/maze-startup-strip/mac-september.json)
 
+## Two more measured staircase crossings
+
+On the same April game picture the trial reached the next floor 0.2 game seconds earlier. Both ten-minute runs scored 352 and delivered every turn. The September trial also crossed in 0.6 seconds instead of 0.8, but it started later and arrived on the same frame. Both scored 1,504. [See both players at 0.6 seconds](benchmarks/maze-retry-stairs/full-stairs.png) · [Verify both dates](benchmarks/maze-retry-stairs#two-ten-minute-date-pairs)
+
 ## September matches 1,504 with every decision delivered
 
 The floor-49 trial reached floor 32 with 47 food, the same September score as the selected notebook. The trial received 2,999 of 2,999 turns. The selected run missed one. The three-date peaks for the trial are July 4,056, April 336 and September 1,504. April and Linux delivery are still below their thresholds. [Inspect the September game](benchmarks/maze-flower-rescue/september-result.json) · [Track qualification](https://github.com/lucronn/sdcp/issues/35)

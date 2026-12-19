@@ -13,3 +13,13 @@ In earlier selected games the same two-step pattern appeared on 23 fully picture
 An earlier flower study covered 2,744 moves with equal visible flower counts. Of 6,373 individually resolved flower positions, 167 began next to a battery. None landed on it. Changing that assumption in the forecast left every final control unchanged across all 2,999 April and 2,999 July inputs and the 1,034 covered September inputs. [Flower movement survey](motion.json)
 
 With Pillow and Polars installed, run `python live.py` to re-read both crossing ledgers, their original game pictures and their organizer receipts. Run `python archive.py` and `python motion.py` to reproduce the historical counts. The full comparison uses April 17, September 16 and July 23. Score floors are 352, 1,504 and 3,577. Each qualifying ten-minute run also needs all 2,999 decisions.
+
+## Two ten-minute date pairs
+
+The April pair entered the same staircase on the same picture. The trial reached floor four in **0.6 game seconds**, one decision before the selected player's 0.8-second crossing. Both arrived with six food and 26 charge, scored 352 and received all 2,999 decisions. On frame 2,748 the trial sent right while the selected notebook waited. [Full April comparison and scored pictures](full-april.json)
+
+In September the two players saw the same starting picture on different frames. The trial began four frames later, crossed in 0.6 seconds, and arrived on the same frame as the 0.8-second selected crossing. Both entered floor 12 with 21 food and 13 charge, and both scored 1,504. The trial missed frame 84 and the selected run missed frames 5,328 and 5,332. [Full September comparison](full-september.json)
+
+![Both participants 0.6 game seconds after starting the pictured April and September stair crossings](full-stairs.png)
+
+The new-floor board and all four displayed counters match within each pair. The checked windows start at the earliest matching registered approach in each ledger. The April players later encountered the same setup again outside the saved picture window. The checker records which original pictures are available. [Original score and crossing images, game ledgers and Parquet rows](full) · [Verification script](dated.py)
