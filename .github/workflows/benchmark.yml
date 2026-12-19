@@ -412,10 +412,12 @@ jobs:
           "$py" benchmarks/flight-title-worker/check.py linux > "$RUNNER_TEMP/flight-worker-linux.json"
           diff -u benchmarks/flight-title-worker/linux-summary.json "$RUNNER_TEMP/flight-worker-linux.json"
           for host in mac linux; do
-            study=benchmarks/flight-title-worker
-            "$py" "$study/live_check.py" "$host" "$study/live/$host-parent.tar.gz" "$study/live/$host-candidate.tar.gz" > "$RUNNER_TEMP/flight-live-$host.json"
-            diff -u "$study/live-$host.json" "$RUNNER_TEMP/flight-live-$host.json"
+            flight_study=benchmarks/flight-title-worker
+            "$py" "$flight_study/live_check.py" "$host" "$flight_study/live/$host-parent.tar.gz" "$flight_study/live/$host-candidate.tar.gz" > "$RUNNER_TEMP/flight-live-$host.json"
+            diff -u "$flight_study/live-$host.json" "$RUNNER_TEMP/flight-live-$host.json"
           done
+          "$py" benchmarks/maze-last-flower-move/check.py mac > "$RUNNER_TEMP/maze-last-flower-mac.json"
+          diff -u benchmarks/maze-last-flower-move/mac-summary.json "$RUNNER_TEMP/maze-last-flower-mac.json"
           "$py" benchmarks/maze-startup-strip/live.py mac july > "$RUNNER_TEMP/maze-start-strip-july.json"
           diff -u benchmarks/maze-startup-strip/mac-july.json "$RUNNER_TEMP/maze-start-strip-july.json"
           "$py" benchmarks/maze-startup-strip/live.py mac september > "$RUNNER_TEMP/maze-start-strip-september.json"

@@ -1,5 +1,9 @@
 # Progress log
 
+## What a faster flower decision buys in the July maze
+
+The player gave the same 149 controls on the original game pictures. Its 23 flower decisions used 14.5% less CPU on Mac, just short of the 15% target. Running the whole navigator took 2.9% more CPU. [Paired timings and replay inputs](benchmarks/maze-last-flower-move)
+
 ## July maze reaches 4,266 points on floor 54
 
 After 1,845 identical decisions, the trial took the flower from the other side. It picked up a battery and two more flowers before leaving the room with 14 charge. The previous player had five. The trial reached floor 54 instead of 52, scored 4,266 instead of 4,056 and delivered all 2,999 decisions in the ten-minute practice. [Watch both runs (13 seconds)](benchmarks/maze-intercept-exit/played.mp4) · [Check the original game pictures and receipts](benchmarks/maze-intercept-exit#the-ten-minute-july-result)

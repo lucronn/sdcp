@@ -13,7 +13,7 @@ from history import GAME, HERE, opening
 PARTS = ("prepare_ns", "ready_to_agent_ns", "agent_ns", "agent_to_return_ns")
 
 
-def measure(path, order, *, participant=None, host="linux"):
+def measure(path, order, *, participant=None, host="linux", include_opening=True):
     with tarfile.open(path) as records:
         def read(name):
             return records.extractfile(name).read()
@@ -78,7 +78,7 @@ def measure(path, order, *, participant=None, host="linux"):
             result["games"][game] = dict(delivered=len(turns), missing=gaps, errors=info["action_errors"],
                                           drops=info["dropped"], replaced=info["cadence_stats"]["replaced"],
                                           refused=info["cadence_stats"]["refused"])
-            if game == GAME:
+            if game == GAME and include_opening:
                 first = opening(turns, receipt, info)
                 new_hash = sha256(read("opening.jpg")).hexdigest()
                 assert new_hash == first["opening_sha256"]

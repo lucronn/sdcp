@@ -1,0 +1,31 @@
+--- a/agent.py
++++ b/agent.py
+@@ -1432,11 +1432,28 @@
+         walks.append(tuple(options))
+         drifts.append(tuple(tile for tile, _ in neighbors))
+ 
++    @lru_cache(maxsize=DUNGEON_WIDTH * DUNGEON_HEIGHT)
++    def last_catches(flower):
++        # Each drift can be caught from its open neighbors on the last move.
++        moves = drifts[flower]
++        catches = {}
++        for tile in moves:
++            for position in drifts[tile]:
++                catches[position] = catches.get(position, 0) + 1
++        # On a cardinal grid these two-step positions cannot themselves be a drift.
++        chances = {position: .93 * count / len(moves) for position, count in catches.items()}
++        if len(moves) == 1:
++            # Occupying the only exit makes the flower stay next to the player.
++            chances[moves[0]] = .93
++        return chances
++
+     def success_after(destination, flower, remaining):
+         if destination == flower:
+             return 1.0
+         if remaining == 1:
+             return 0.0
++        if remaining == 2:
++            return last_catches(flower).get(destination, 0.0)
+         possible = [tile for tile in drifts[flower] if tile != destination]
+         if not possible:
+             possible = [flower]
