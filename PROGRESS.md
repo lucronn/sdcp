@@ -2,7 +2,7 @@
 
 ## Returning a ball in two unfamiliar games
 
-I gave the contest notebook Breakout and Pong with the game names withheld. SDCP cleared the Breakout board at 26.80 seconds with two lives left. The installed player lost a life and left one brick standing. SDCP also returned the Pong ball. Shortening its longest key press by one frame cut interrupted commands from 23 to zero and kept both returns. [Watch both players](benchmarks/unfamiliar-paddle/replay.mp4) · [See the last brick and the fresh board](benchmarks/unfamiliar-paddle/lives.png) · [Check the game outcomes](benchmarks/unfamiliar-paddle/)
+I gave the contest notebook Breakout and Pong with both game names withheld. In two minutes SDCP returned eight Breakout balls and cleared a board. The installed player returned one ball and ran out of lives twice. In Pong, the ball slipped past the installed player 29 times and SDCP once. Shortening the longest key press by one frame also cut interrupted commands from 23 to zero in the original 30-second games. [Watch the eight-second comparison](benchmarks/unfamiliar-paddle/replay.mp4) · [Watch the full two minutes](benchmarks/unfamiliar-paddle/two-minutes.mp4) · [Check the game outcomes](benchmarks/unfamiliar-paddle/)
 
 ## A jump and a return in live Magadeath
 

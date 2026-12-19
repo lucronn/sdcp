@@ -66,11 +66,13 @@ def read(raw, game):
         guard = None
     ball = locate_cloud(ink[:, 530:730], 530, 0, 7, 11, 19)
     beyond = locate_cloud(ink[:, 748:795], 748, 0, 7, 11, 19)
+    far_beyond = locate_cloud(ink[:, 5:52], 5, 0, 7, 11, 19)
     return dict(
         ball=ball[::-1] if ball else None,
         guard=guard,
         bricks=None,
         passed=beyond is not None,
+        far_passed=far_beyond is not None,
     )
 
 
@@ -140,14 +142,18 @@ def referee(history, pictures, game):
                 frames=[[r["t"], r["key"]] for r in rows],
             )
         )
-    passages = []
-    for a, b in zip(seen, seen[1:]):
-        if (
-            b["passed"]
-            and not a["passed"]
-            and (not passages or b["t"] - passages[-1]["time"] > 0.35)
-        ):
-            passages.append(dict(time=b["t"], picture=b["key"]))
+
+    def passages(field):
+        crossings = []
+        for a, b in zip(seen, seen[1:]):
+            if (
+                b.get(field)
+                and not a.get(field)
+                and (not crossings or b["t"] - crossings[-1]["time"] > 0.35)
+            ):
+                crossings.append(dict(time=b["t"], picture=b["key"]))
+        return crossings
+
     brick_rows = [r for r in seen if r["bricks"] is not None]
     best = None
     if brick_rows:
@@ -166,7 +172,8 @@ def referee(history, pictures, game):
         frames=len(seen),
         distinct_pictures=len(cache),
         returns=returns,
-        beyond_paddle=passages,
+        beyond_paddle=passages("passed"),
+        beyond_far_paddle=passages("far_passed") if game == "court_b" else None,
         best_bricks=best,
     )
 

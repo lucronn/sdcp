@@ -21,10 +21,15 @@ def contents(path):
         return {member.name: archive.extractfile(member).read() for member in archive}
 
 
-def check_game(name, protocol, identity):
+def check_game(name, protocol, identity, folder=HERE / "games", minutes=None):
     role, axis = name.split("-")
     game = "court_" + axis
-    files = contents(HERE / "games" / (name + ".tar.xz"))
+    files = contents(folder / (name + ".tar.xz"))
+    primary = minutes is None
+    if primary:
+        minutes = protocol["minutes"]
+    last_tick = int(minutes * 60 * 20)
+    scheduled = set(range(4, last_tick, 4))
 
     def read(key):
         return json.loads(files[key])
@@ -45,11 +50,10 @@ def check_game(name, protocol, identity):
         assert served["paddle"] is None
     assert practice["game"] == result["game_id"] == game and result["status"] == "ok"
     assert (
-        practice["minutes"] == protocol["minutes"]
-        and practice["practice_date"] == protocol["date"]
+        practice["minutes"] == minutes and practice["practice_date"] == protocol["date"]
     )
     assert (
-        result["elapsed_s"] == practice["game_s"] == 30
+        result["elapsed_s"] == practice["game_s"] == minutes * 60
         and practice["seed"] == result["seed"]
     )
     assert result["score"] == practice["raw_score"] is None
@@ -58,10 +62,17 @@ def check_game(name, protocol, identity):
     ]
     history = read("pictures.json")
     actions = [json.loads(row) for row in files["turns.jsonl"].splitlines()]
-    assert result["steps"] == practice["steps"] == len(actions) == len(history) == 149
+    assert result["steps"] == practice["steps"] == len(actions) == len(history)
+    ticks = [packet["frame"] for packet in history]
+    assert ticks == sorted(set(ticks)) and set(ticks) <= scheduled
+    if primary:
+        assert set(ticks) == scheduled
     assert practice["agent_errors"] == result["action_errors"] == 0
     cadence = result["cadence_stats"]
-    assert cadence["replies"] == 149 and cadence["refused"] == cadence["dropped"] == 0
+    assert (
+        cadence["replies"] == len(actions)
+        and cadence["refused"] == cadence["dropped"] == 0
+    )
     assert (
         sum(bool(row["previous"].get("replaced")) for row in actions)
         == cadence["replaced"]
@@ -77,10 +88,11 @@ def check_game(name, protocol, identity):
     assert info["fps"] == 20 and info["grid_frames"] == 4
     keys = {"ArrowLeft", "ArrowRight"} if axis == "a" else {"ArrowUp", "ArrowDown"}
     for i, (packet, action) in enumerate(zip(history, actions, strict=True), 1):
-        assert packet["frame"] == action["frame"] == 4 * i
-        assert packet["seconds"] == action["seconds"] == 4 * i / 20
+        tick = action["frame"]
+        assert packet["frame"] == tick
+        assert packet["seconds"] == action["seconds"] == tick / 20
         strip = packet["recent"]
-        assert [r[0] for r in strip] == [f / 20 for f in range(4 * i - 3, 4 * i + 1)]
+        assert [r[0] for r in strip] == [f / 20 for f in range(tick - 3, tick + 1)]
         assert strip[-1][1] == packet["image"] == action["image_sha256"]
         assert (
             len(files["pictures/" + packet["image"] + ".jpg"]) == action["image_bytes"]
@@ -98,8 +110,8 @@ def check_game(name, protocol, identity):
             if action["tool"] == "wait":
                 assert action["params"]["release_inputs"] is True
     optical = referee(history, lambda key: files["pictures/" + key + ".jpg"], game)
-    assert optical["frames"] == 596
-    return dict(
+    assert optical["frames"] == 4 * len(history)
+    result = dict(
         served=served,
         seed=result["seed"],
         opening=history[0]["recent"],
@@ -114,6 +126,9 @@ def check_game(name, protocol, identity):
         game_pictures=optical["frames"],
         different_pictures=optical["distinct_pictures"],
     )
+    if not primary:
+        result["beyond_far_paddle"] = optical["beyond_far_paddle"]
+    return result
 
 
 def check():

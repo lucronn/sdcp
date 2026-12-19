@@ -17,6 +17,21 @@ Each notebook received all 149 decisions on each court. The installed player tri
 
 These are two external browser games run through the organizer’s local gateway. The fixtures use the original HTML. The participant receives the description, directional controls, held inputs, timestamps and screenshot strip. The game names are withheld. A separate picture reader checks for an incoming and outgoing ball at the paddle, including across a one-frame pause at contact. It records visible passes and bricks separately. The last partial flight in a timed game can end outside its field of view. [Test registered before play](https://github.com/lucronn/sdcp/issues/41) · [Game versions and settings](protocol.json) · [Kit verification and empty preflight](fixture-receipts.json) · [Every measured return](external.json)
 
+### Two full minutes
+
+SDCP returned eight Breakout balls, cleared a board and finished with all three lives on the next board. The installed player returned one ball. Twice it lost its last life with one brick left. Both players began with the same board and two lives. [Watch both two-minute games side by side](two-minutes.mp4) · [Check the four runs and event times](extended.json)
+
+| Visible event over 120 seconds | Installed player | Shorter key holds |
+| --- | ---: | ---: |
+| Breakout paddle returns | 1 | 8 |
+| Breakout boards cleared | 0 | 1 |
+| Breakout resets after losing the last life | 2 | 0 |
+| Pong paddle returns | 0 | 1 |
+| Pong balls past the player’s right paddle | 29 | 1 |
+| Pong balls past the opponent’s left paddle | 0 | 27 |
+
+The one Pong return at 4.75 seconds sent play toward the opponent. This game serves the next ball in the direction of the last miss, so a single return changed where the later serves went. All four runs answered 599 of 599 turns and each delivered 2,396 pictures. The playback uses the game clock and counts each event when the original pictures show it. [Plan registered before play](https://github.com/lucronn/sdcp/issues/41#issuecomment-7870334229) · [Original pictures and organizer receipts](longer/) · [Replay renderer](long_replay.py)
+
 ### Reproduce the readings
 
 Install Python, Pillow, NumPy and Polars. Run these commands from this directory. Rebuilding the video also requires FFmpeg.
@@ -26,7 +41,9 @@ python test_uncertain.py
 python check_external.py > measured.json
 diff -u external.json measured.json
 python boards.py
+python extended.py
 python render.py
+python long_replay.py
 ```
 
 To replay the participant, use the registered parent notebook whose digest appears in `identity.json`, the contest practice project, and the organizer’s public kit. The first build uses the original paddle reader. For the shorter holds, copy `paddle.py` into a separate directory, apply `short-pulses.patch` there with `patch -p1`, and supply the resulting file to `build.py --module`. Compare the emitted digests with the appropriate identity before playing. [First notebook](identity.json) · [Shorter-hold notebook](short-identity.json)
