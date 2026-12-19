@@ -1,5 +1,9 @@
 # Progress log
 
+## A one-pixel return in Brimstone Courtyard
+
+I tried SDCP in a fresh Magadeath arena. It lost the first landmark, then tracked a crate on the next step. The edge moved 16 pixels. SDCP pressed the opposite key 80 milliseconds after seeing the change and settled one pixel from its starting view. The independent spectator matched all five positions. The recording ended with zero points. [Watch the 30-second replay](benchmarks/barnyard-navigation/brimstone-courtyard/replay.mp4) · [See the original game pictures](benchmarks/barnyard-navigation/brimstone-courtyard/)
+
 ## One square late in Snake
 
 The new trail player pressed an arrow 281 times in a minute and ate nothing. I checked 420 turns across three games. Every time, the head moved one more square straight after the gateway accepted the turn. The next notebook measures that delay while it plays. [See the first turn](benchmarks/growing-trail/first-turn.png) · [Check the original games and measurements](benchmarks/growing-trail/)
