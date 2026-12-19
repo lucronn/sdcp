@@ -1,0 +1,91 @@
+--- a/agent.py
++++ b/agent.py
+@@ -1947,8 +1947,36 @@
+     board: str
+ 
+ 
++class PairChargeForecast(NamedTuple):
++    start_frame: int
++    exit_frame: int
++    change: int
++    minimum_start: int
++    ceiling: int
++    next_room_minimum: int
++
++    def exit_charge(self, charge):
++        if not self.minimum_start <= charge <= 50:
++            return None
++        return min(charge + self.change, self.ceiling)
++
++
++@dataclass
++class PairChargeSample:
++    identity: tuple
++    start: PairObservation
++    lowest_change: int = 0
++    ceiling: int = 50
++
++    def advance(self, charge, change):
++        self.lowest_change = min(self.lowest_change, charge - self.start.charge)
++        self.ceiling += change
++        if change > 0:
++            self.ceiling = min(49, self.ceiling)
++
++
+ class BatteryPairMemory:
+-    """Try a pictured battery pair after an acknowledged, costly visit to the same fork."""
++    """Try a pictured battery pair when the witnessed route would leave the next room short."""
+     def __init__(self):
+         self.history = {}
+         self.samples = deque(maxlen=64)
+@@ -1989,14 +2017,25 @@
+             self.samples.clear()
+             self.stop()
+             return
++        if self.samples:
++            change = charge - old.charge
++            if max(old.charge, charge) >= 49 or change not in (-1, 0, 5, 10):
++                self.samples.clear()
++            else:
++                for sample in self.samples:
++                    sample.advance(charge, change)
+         if floor != old.floor:
+-            for identity, start in self.samples:
+-                if food > start.food and charge < start.charge:
+-                    if identity not in self.history and len(self.history) == 192:
++            required = MazeReserves.minimum_charge(board, 1) if self.samples else None
++            for sample in self.samples:
++                start = sample.start
++                if food > start.food and charge < start.charge and required is not None:
++                    if sample.identity not in self.history and len(self.history) == 192:
+                         del self.history[next(iter(self.history))]
+-                    self.history[identity] = start.frame, frame
++                    self.history[sample.identity] = PairChargeForecast(
++                        start.frame, frame, charge - start.charge, 1 - sample.lowest_change,
++                        sample.ceiling, required)
+                 else:
+-                    self.history.pop(identity, None)
++                    self.history.pop(sample.identity, None)
+             self.samples.clear()
+             self.stop()
+             return
+@@ -2034,7 +2073,7 @@
+                 key = action.params['key']
+         self.key = key
+         if self.offer and self.offer[-1] == key:
+-            self.samples.append((self.offer, self.current))
++            self.samples.append(PairChargeSample(self.offer, self.current))
+         if key is None:
+             self.samples.clear()
+             self.stop()
+@@ -2093,7 +2132,9 @@
+                 return None
+             identity = (now.floor, now.cadence, self.previous.board, self.previous_key, board, proposed)
+             self.offer = identity
+-            if identity not in self.history:
++            witness = self.history.get(identity)
++            forecast = witness.exit_charge(charge) if witness is not None else None
++            if forecast is None or forecast >= witness.next_room_minimum:
+                 return None
+             self.targets = (near, beyond[0])
+             self.terrain = stairs, walls

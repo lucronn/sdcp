@@ -1,5 +1,9 @@
 # Progress log
 
+## One charge short in the April maze
+
+At the same fork, the maze agent twice predicted it would reach the stairs with 29 charge. Both times it did. On a retry it predicted 20, one short of what the next room needed. It collected two batteries and arrived with 35. That attempt rose from **140 to 320 points**. Its next retry started 38 seconds later, and the ten-minute best fell from **352 to 320**. I kept the selected notebook. [Compare every attempt](benchmarks/maze-charge-shortage/april-scores.png) · [Game pictures, recovered routes and full scores](benchmarks/maze-charge-shortage)
+
 ## The mouse pointer fooled the FPS tracker
 
 SDCP stepped left in Barnyard Brimstone and reported zero movement. It was watching the pointer. Excluding the pointer revealed that the crate had moved **11 pixels**. In a fresh round, one right strafe and one left correction brought the crate’s edge back to the **same pixel**. The reverse trial lost sight of its landmark and stopped. [See the three game frames](benchmarks/barnyard-navigation/cursor-trial/crate-return.png) · [Replay the measurements](benchmarks/barnyard-navigation/cursor-trial)
