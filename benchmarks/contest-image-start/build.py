@@ -1,9 +1,9 @@
 """Build the trial from an isolated copy of the ordinary contestant project."""
-from hashlib import sha256
 import json
-from pathlib import Path
 import subprocess
 import sys
+from hashlib import sha256
+from pathlib import Path
 
 PARENT = "ed44c1c22e7d204c2e011352a31a965731424e459b55f596f20c6733625e66de"
 

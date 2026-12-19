@@ -1,0 +1,138 @@
+{
+  "ordinary_tests": {
+    "mac": 346,
+    "linux": 346
+  },
+  "puzzle_replay": {
+    "repeat5": {
+      "checked_decisions": 153,
+      "clicks": 31
+    },
+    "fresh5fixed": {
+      "checked_decisions": 181,
+      "clicks": 36
+    },
+    "fresh5random": {
+      "checked_decisions": 176,
+      "clicks": 36
+    }
+  },
+  "profiles": {
+    "mac": {
+      "parent": {
+        "step_thread_cpu_ms": 6.434,
+        "nested_cpu_ms": {
+          "first decision": {
+            "standard readers": 2.472,
+            "open image": 2.547,
+            "native JPEG library lookup": 0.189,
+            "native road crop": 1.082,
+            "read road": 3.639,
+            "measure colors": 2.739
+          }
+        },
+        "formats_added": [
+          [
+            "first decision",
+            [
+              "BMP",
+              "DIB",
+              "GIF",
+              "JPEG",
+              "PNG",
+              "PPM"
+            ]
+          ]
+        ]
+      },
+      "trial": {
+        "step_thread_cpu_ms": 3.856,
+        "nested_cpu_ms": {
+          "construct": {
+            "standard readers": 2.3
+          },
+          "first decision": {
+            "standard readers": 0.001,
+            "open image": 0.071,
+            "native JPEG library lookup": 0.194,
+            "native road crop": 1.057,
+            "read road": 1.138,
+            "measure colors": 2.668
+          }
+        },
+        "formats_added": [
+          [
+            "construct",
+            [
+              "BMP",
+              "DIB",
+              "GIF",
+              "JPEG",
+              "PNG",
+              "PPM"
+            ]
+          ]
+        ]
+      }
+    },
+    "linux": {
+      "parent": {
+        "step_thread_cpu_ms": 16.499,
+        "nested_cpu_ms": {
+          "first decision": {
+            "standard readers": 7.962,
+            "open image": 8.106,
+            "native JPEG library lookup": 0.45,
+            "native road crop": 3.129,
+            "read road": 11.261,
+            "measure colors": 5.149
+          }
+        },
+        "formats_added": [
+          [
+            "first decision",
+            [
+              "BMP",
+              "DIB",
+              "GIF",
+              "JPEG",
+              "PNG",
+              "PPM"
+            ]
+          ]
+        ]
+      },
+      "trial": {
+        "step_thread_cpu_ms": 6.931,
+        "nested_cpu_ms": {
+          "construct": {
+            "standard readers": 4.167
+          },
+          "first decision": {
+            "standard readers": 0.002,
+            "open image": 0.125,
+            "native JPEG library lookup": 0.239,
+            "native road crop": 2.636,
+            "read road": 2.782,
+            "measure colors": 4.057
+          }
+        },
+        "formats_added": [
+          [
+            "construct",
+            [
+              "BMP",
+              "DIB",
+              "GIF",
+              "JPEG",
+              "PNG",
+              "PPM"
+            ]
+          ]
+        ]
+      }
+    }
+  },
+  "clean_full_circuit_on_both_hosts": false,
+  "selected_on_both_hosts": "5b1da6dbd7cb1e37b49e683a80345ceb1c4f1f37cc500f7b56c6a420b57aa039"
+}

@@ -1,5 +1,9 @@
 # Progress log
 
+## A faster first racing move
+
+Loading the picture reader before the race cut the Linux player's first move from 15.3 to 7.3 ms of CPU. The full reply went from 44.6 to 32.4 ms. Mac saved 18% of player CPU and 0.23 ms on the full reply. The new player matched the game outcomes on both hosts and received 596 of 596 turns on Mac and 593 on Linux. I kept the installed contestant. [All 16 starts and both four-game circuits](benchmarks/contest-image-start/) · [Paired timings](benchmarks/contest-image-start/first-move.png)
+
 ## A fresh Magadeath arena
 
 One left step moved a crate feature 34 pixels. SDCP read the game after each of two right corrections and settled one pixel from its starting point in 4.86 seconds. All six positions also appeared in the independent viewer. It then made a sideways jump. [Watch the 18-second round](benchmarks/barnyard-navigation/fresh-arena-return/replay.mp4) · [Check the movement](benchmarks/barnyard-navigation/fresh-arena-return/)

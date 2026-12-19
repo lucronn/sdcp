@@ -284,6 +284,14 @@ jobs:
             "$py" "$toggle/compare_practice.py" "$split/selected-mac" "$series/mac-circuit" > "$RUNNER_TEMP/mac-comparison.json"
             diff -u "$series/mac-circuit/comparison.json" "$RUNNER_TEMP/mac-comparison.json"
           done
+      - name: Recheck all sixteen fresh racing starts and the two four-game circuits
+        run: |
+          study=benchmarks/contest-image-start
+          py="$RUNNER_TEMP/ship-motion/bin/python"
+          "$py" "$study/check.py" > "$RUNNER_TEMP/contest-image-start.json"
+          diff -u "$study/results.json" "$RUNNER_TEMP/contest-image-start.json"
+          "$py" "$study/verify_support.py" > "$RUNNER_TEMP/contest-image-support.json"
+          diff -u "$study/support.json" "$RUNNER_TEMP/contest-image-support.json"
       - name: Check the two ten-minute maze games and the witnessed charge forecasts
         run: |
           study=benchmarks/maze-charge-shortage
