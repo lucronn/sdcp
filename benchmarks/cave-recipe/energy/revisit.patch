@@ -1,0 +1,34 @@
+--- a/agent.py
++++ b/agent.py
+@@ -3027,6 +3027,7 @@
+         self.retry = {}
+         self.stalled = {}
+         self.sites = {}
++        self.low_energy_smelters = set()
+         self.site_probe = {}
+         self.built = set()
+         self.core = (400, 282)
+@@ -3088,6 +3089,8 @@
+             hover = order.hover or point
+             if cave_tooltip(image, hover, (8, 34), CAVE_SITE):
+                 recipe = cave_tooltip(image, hover, (64, 56), CAVE_RECIPES)
++                if recipe == 'smelter' and energy < 3:
++                    self.low_energy_smelters.add(point)
+                 if ((recipe == 'power' and iron >= 1 and stone >= 6) or
+                         (recipe == 'smelter' and energy >= 3 and iron >= 2 and stone >= 5)):
+                     self.order = CaveOrder('build', point, now, stone, recipe)
+@@ -3253,9 +3256,13 @@
+             if action is not None:
+                 return action
+         tiles = cave_tiles(image)
+-        ready = [pt for pt, retry in self.sites.items() if retry <= now and pt not in tiles and pt not in self.built]
++        can_buy_smelter = energy >= 3 and iron >= 2 and stone >= 5
++        ready = [pt for pt, retry in self.sites.items()
++                 if (retry <= now or can_buy_smelter and pt in self.low_energy_smelters)
++                 and pt not in tiles and pt not in self.built]
+         if ready and iron >= 1 and stone >= 5:
+             point = min(ready, key=self.sites.get)
++            self.low_energy_smelters.discard(point)
+             dx, dy = CAVE_SITE_OFFSETS[self.site_probe.get(point, 0)]
+             # The three-line building menu extends below the pointer. Open it
+             # higher inside a low tile so the resource counters remain visible.

@@ -136,6 +136,11 @@ jobs:
           diff -u "$study/optical.json" "$RUNNER_TEMP/recipe-pictures.json"
           "$RUNNER_TEMP/ship-motion/bin/python" "$study/games.py" > "$RUNNER_TEMP/recipe-games.json"
           diff -u "$study/results.json" "$RUNNER_TEMP/recipe-games.json"
+      - name: Verify the early smelter visit and both Cavebots games
+        run: |
+          study=benchmarks/cave-recipe/energy
+          "$RUNNER_TEMP/ship-motion/bin/python" "$study/check.py" > "$RUNNER_TEMP/smelter-revisit.json"
+          diff -u "$study/results.json" "$RUNNER_TEMP/smelter-revisit.json"
       - name: Check the full April maze score and the replayed floor-eight turn
         run: |
           study=benchmarks/maze-reserves/current-april
@@ -241,6 +246,8 @@ jobs:
           diff -u "$study/fresh-arena-return/results.json" "$RUNNER_TEMP/barnyard-fresh-return.json"
           "$RUNNER_TEMP/ship-motion/bin/python" "$study/fresh-arena-return/right-and-forward/check.py" > "$RUNNER_TEMP/barnyard-right-forward.json"
           diff -u "$study/fresh-arena-return/right-and-forward/results.json" "$RUNNER_TEMP/barnyard-right-forward.json"
+          "$RUNNER_TEMP/ship-motion/bin/python" "$study/fresh-arena-return/december-repeat/check.py" > "$RUNNER_TEMP/barnyard-december-repeat.json"
+          diff -u "$study/fresh-arena-return/december-repeat/results.json" "$RUNNER_TEMP/barnyard-december-repeat.json"
           toggle=benchmarks/pictured-toggle-puzzle
           "$RUNNER_TEMP/ship-motion/bin/python" "$toggle/test_tile_toggle.py"
           if ! command -v tesseract >/dev/null; then

@@ -1,5 +1,13 @@
 # Progress log
 
+## A one-pixel return in Magadeath
+
+SDCP respawned in the live browser, stepped right, and saw a striped crate move 16 pixels. It pressed left 70 milliseconds after seeing the change. With the keys released, the crate settled one pixel from its original position. The public viewer caught the whole maneuver. [Watch the seven-second replay](benchmarks/barnyard-navigation/fresh-arena-return/december-repeat/replay.mp4) · [Check the game pictures and input timings](benchmarks/barnyard-navigation/fresh-arena-return/december-repeat/)
+
+## Returning for a smelter
+
+At 29 seconds both Cavebots players saw a smelter they could not afford. On the September board the trial came back when it had the money. The game showed the finished building at 33.8 seconds. Both players made three verified digs, and the installed player finished the minute with no buildings. A second board matched on all 299 pictures and moves. Both one-minute games ended before a survival score appeared. [See the price and payment](benchmarks/cave-recipe/energy/purchase.png) · [Compare both games](benchmarks/cave-recipe/energy/)
+
 ## Pressing Space sooner on Mac
 
 The trial racing agent checked the blue title lettering before looking for a car. In four paired starts per host, first-move CPU fell 48% on Mac and 32% on Linux. The complete reply reached the organizer in 10.9 ms instead of 17.1 on Mac, but took 35.9 ms instead of 19.6 on Linux. The Linux trial lost one point in a short race and missed three maze turns in the four-game circuit. I kept the installed player. [See the two pictures and both clocks](benchmarks/contest-image-start/title-strip/opening.png) · [Race scores, restart replays and selection](benchmarks/contest-image-start/title-strip/)

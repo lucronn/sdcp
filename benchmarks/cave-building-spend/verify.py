@@ -28,11 +28,14 @@ def applied(receipt, tool, previous, frame):
     )
 
 
-def summarize(name):
-    record = read(GAMES / (name + ".json.gz"))
-    family = HERE / "scoped" if "scoped" in name else HERE
-    ids = read(family / "identity.json")
-    role = "parent" if "parent" in name else "candidate"
+def summarize(name, *, games=GAMES, identity=None, role=None):
+    record = read(games / (name + ".json.gz"))
+    if identity is None:
+        family = HERE / "scoped" if "scoped" in name else HERE
+        identity = family / "identity.json"
+    ids = read(identity)
+    if role is None:
+        role = "parent" if "parent" in name else "candidate"
     practice = record["practice"]
     [official] = record["official"]
     assert practice["notebook_sha256"] == record["ready"] == ids[role]
@@ -40,7 +43,7 @@ def summarize(name):
     assert record["observer"] == ids["practice_reader"]
     assert official["status"] == "ok" and official["seed"] == practice["seed"]
     assert official["steps"] == practice["steps"] == len(record["turns"])
-    assert pl.read_parquet(GAMES / (name + ".parquet")).to_dicts() == [
+    assert pl.read_parquet(games / (name + ".parquet")).to_dicts() == [
         practice["gateway_row"]
     ]
     turns, policy, costs = {}, {}, {}
