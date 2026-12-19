@@ -222,6 +222,8 @@ jobs:
           diff -u "$study/edge-stops/results.json" "$RUNNER_TEMP/barnyard-edge-stops.json"
           "$RUNNER_TEMP/ship-motion/bin/python" "$study/pillar-return/check.py" > "$RUNNER_TEMP/barnyard-pillar.json"
           diff -u "$study/pillar-return/results.json" "$RUNNER_TEMP/barnyard-pillar.json"
+          "$RUNNER_TEMP/ship-motion/bin/python" "$study/two-wall-jump/check.py" > "$RUNNER_TEMP/barnyard-two-walls.json"
+          diff -u "$study/two-wall-jump/results.json" "$RUNNER_TEMP/barnyard-two-walls.json"
       - name: Check the two ten-minute maze games and the witnessed charge forecasts
         run: |
           study=benchmarks/maze-charge-shortage

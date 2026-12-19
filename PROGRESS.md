@@ -1,5 +1,9 @@
 # Progress log
 
+## One Space press in Magadeath
+
+SDCP respawned in the live browser game and jumped. The near wall moved 29 pixels, the far wall moved 17, and both were back at their starting heights by 5.62 seconds. In the hands-off run the near wall stayed still and a character blocked the far one. [Watch the measured jump](benchmarks/barnyard-navigation/two-wall-jump/jump.gif) · [Check the original pictures](benchmarks/barnyard-navigation/two-wall-jump)
+
 ## Two steps short of the next July battery
 
 On floor 50, right and down put the maze player equally close to the nearest flower. It went down and left with five charge. Following the flower positions in the recording, the other approach took the same seven steps and left a route out with seven charge. The player later entered floor 52 with 11, two short of its nearest battery. [See both routes on the original board](benchmarks/maze-flower-rescue/floor-52/approaches.png) · [Check the three battery distances](benchmarks/maze-flower-rescue/floor-52)
