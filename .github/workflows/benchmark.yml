@@ -387,6 +387,8 @@ jobs:
           diff -u benchmarks/maze-startup-strip/mac-four-result.json "$RUNNER_TEMP/maze-strip-four-mac.json"
           "$py" benchmarks/maze-next-refill/circuit.py benchmarks/maze-startup-strip/linux-circuit --identities benchmarks/maze-startup-strip/identity.json > "$RUNNER_TEMP/maze-strip-four-linux.json"
           diff -u benchmarks/maze-startup-strip/linux-four-result.json "$RUNNER_TEMP/maze-strip-four-linux.json"
+          "$py" benchmarks/flight-opening-relay/history.py > "$RUNNER_TEMP/flight-opening-previous.json"
+          diff -u benchmarks/flight-opening-relay/historical.json "$RUNNER_TEMP/flight-opening-previous.json"
           "$py" benchmarks/maze-startup-strip/live.py mac july > "$RUNNER_TEMP/maze-start-strip-july.json"
           diff -u benchmarks/maze-startup-strip/mac-july.json "$RUNNER_TEMP/maze-start-strip-july.json"
           "$py" benchmarks/maze-startup-strip/live.py mac september > "$RUNNER_TEMP/maze-start-strip-september.json"
