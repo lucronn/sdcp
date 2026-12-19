@@ -1,5 +1,9 @@
 # Progress log
 
+## The maze player expected a flower on the stairs
+
+The trial went left. The selected player went down. They rejoined **0.8 seconds later** and picked up the same flower at exactly **172.4 seconds**. The trial had learned from two flowers that moved onto open floor. This time it expected one to land on stairs. I checked 365 earlier flower moves. All landed on open floor. [See the fork and pickup](benchmarks/maze-flower-response/first-turn.png) · [Check the original game pictures and controls](benchmarks/maze-flower-response)
+
 ## The flower took a second arrow
 
 The maze player stepped into an empty square where it had seen a flower arrive twice. The flower went the other way. **1.6 seconds later**, it was beside the player again. A new arrow collected it. The player reached the next floor with **36 charge instead of 31**, after an extra **2.4 seconds**. April’s peak stayed at 320 and September scored 1,504. I kept the selected notebook. [See the four game pictures](benchmarks/maze-flower-reserve/april-harvest.png) · [Both ten-minute games and replays](benchmarks/maze-flower-reserve)
