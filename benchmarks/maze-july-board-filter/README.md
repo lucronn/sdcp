@@ -18,6 +18,14 @@ The filtered notebook matched the 4,266-point game on **all 2,999 pictures and c
 
 On the 2,381 turns with a new JPEG, the median round trip from the gateway to the player and back fell from **9.965 to 7.425 ms**. The 95th percentile fell from **20.072 to 10.865 ms**. On the 618 turns with a repeated JPEG, the medians were 2.461 and 2.196 ms. These are the two full games on Mac. The paired CPU experiment above timed the same recorded workload in fresh processes. [Recalculate the live timings](dated_game.py)
 
+## Why the trial stayed out of selection
+
+Across the four games Mac delivered **596 of 596** decisions. All pictures and controls matched the original circuit. Linux delivered **590 of 596**. It missed five maze turns and one Cavebots turn. Racing and asteroid flight each delivered all 149 on both machines. I kept the selected notebook on both hosts. [Mac games](mac-games.json) · [Linux games](linux-games.json) · [Selection and notebook identities](qualification.json)
+
+Four of those missing turns followed one right arrow on Linux. Frames 208 and 212 contained identical JPEGs and both returned the same arrow. On frame 212 the player needed **0.11 ms** to choose. The full round trip took **904.3 ms**, including **891.5 ms after the player finished**. The next observation was frame 232. [Original picture](linux-turn-212.jpg) · [All three gaps and their clocks](linux-clocks.json)
+
+In a separate maze run, the same pair of pictures and arrows recurred. The second reply took **5.12 ms**, and the next scheduled turn arrived. That run missed three turns elsewhere. Its slowest reply took **205.45 ms**, including **162.19 ms** between the server handler finishing and the client call returning. The extra clocks were available on this repeat. The first circuit measured the broader interval after the player. [Matched turns and timing breakdown](reply.json) · [Original RPC clocks and receipts](diagnostic)
+
 ## Reproduce the comparison
 
 Download the July inputs, then run `python verify_pictures.py maze-last-flower-inputs.tar.xz` here with Pillow installed. It checks the archive and each original JPEG, independently resizes each picture, and compares the full board digest with both recorded runs. `python check.py mac` and `python check.py linux` verify the reported CPU changes and actions against the organizer receipts. [Original pictures and navigator inputs](https://github.com/lucronn/sdcp/releases/download/maze-last-flower-inputs/maze-last-flower-inputs.tar.xz) · [Per-turn Mac readings](mac-optics.json.gz) · [Per-turn Linux readings](linux-optics.json.gz)

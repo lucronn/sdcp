@@ -13,8 +13,8 @@ sys.path.insert(0,str(HERE.parent/"flight-opening-relay"))
 from measure import measure, PARTS
 
 
-def inspect(host,role,path):
-    ids = json.loads((HERE/"identity.json").read_bytes())
+def inspect(host,role,path,identity_path=HERE/"identity.json"):
+    ids = json.loads(identity_path.read_bytes())
     report = measure(path,"fourth",participant=(ids[role],ids[role+"_agent"]),host=host,include_opening=False)
     prior = json.loads(gzip.decompress((PRIOR/(host+"-circuit")/"circuit.json.gz").read_bytes()))
     assert prior["notebook"] == ids["parent"]
@@ -69,5 +69,6 @@ if __name__=="__main__":
     parser.add_argument("host",choices=("mac","linux"))
     parser.add_argument("role",choices=("parent","candidate"))
     parser.add_argument("archive",type=Path)
+    parser.add_argument("--identity", type=Path, default=HERE/"identity.json")
     a=parser.parse_args()
-    print(json.dumps(inspect(a.host,a.role,a.archive),indent=2))
+    print(json.dumps(inspect(a.host,a.role,a.archive,a.identity),indent=2))
