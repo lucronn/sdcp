@@ -35,8 +35,14 @@ def original_event(row, pictures, fallback=None):
             assert counters(im.convert("RGB")) == hud
         evidence["photo_verified"] = True
         if board and hud["battery"] > 0:
-            assert read_picture(photo) == (board, hud)
-            evidence["player_cell"] = board.index("@")
+            cells, original_hud = read_picture(photo)
+            assert original_hud == hud and cells.index("@") == board.index("@")
+            evidence["player_cell"] = cells.index("@")
+            evidence["differing_cells"] = [
+                [i, actual, normalized]
+                for i, (actual, normalized) in enumerate(zip(cells, board, strict=True))
+                if actual != normalized
+            ]
     return evidence
 
 
@@ -45,6 +51,8 @@ def trace(rows, start, photos, plan, selected):
     source = original_event(
         initial, photos, HERE / "floor-49-junction.jpg" if selected else None
     )
+    if source["photo_verified"]:
+        assert source.get("differing_cells") == []
     record = dict(
         junction=source,
         first_key=initial["params"]["key"],
@@ -86,6 +94,10 @@ def trace(rows, start, photos, plan, selected):
             event = original_event(row, photos)
             event["previous_charge"] = last["battery"]
             event["previous_food"] = last["nutrients"]
+            if "player_cell" in event:
+                event["tile_in_junction_picture"] = initial["maze_tiles"][
+                    event["player_cell"]
+                ]
             record["events"].append(event)
             if (
                 record["meal"] is None

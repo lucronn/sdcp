@@ -1,5 +1,6 @@
 """Measure the four normal episodes from their original organizer and control ledgers."""
 
+import argparse
 import gzip
 from hashlib import sha256
 import json
@@ -215,8 +216,11 @@ def check(folder, identities, role="candidate"):
 
 
 if __name__ == "__main__":
-    print(
-        json.dumps(
-            check(Path(sys.argv[1]), HERE / "identity.json", *sys.argv[2:]), indent=2
-        )
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("folder", type=Path)
+    parser.add_argument(
+        "role", nargs="?", choices=("candidate", "selected"), default="candidate"
     )
+    parser.add_argument("--identities", type=Path, default=HERE / "identity.json")
+    args = parser.parse_args()
+    print(json.dumps(check(args.folder, args.identities, args.role), indent=2))

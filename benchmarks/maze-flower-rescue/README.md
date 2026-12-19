@@ -1,5 +1,16 @@
 # The flower that cost floor 49
 
+The July trial reached **floor 52 and 4,056 points**, up from floor 49 and 3,577. Both ten-minute runs received all 2,999 scheduled decisions with zero action errors, refusals, drops or replacements. Their first 1,767 pictures and replies matched. On the next picture one player went left and the other went down. [Watch the recorded comparison](replay.gif) · [Verify the July result](july-live.json) · [Peak game picture](july/pictures/eb188a12752ed7b7a309c6a8b0d5c80e61784892e4527e92b76165ae77cac42f.jpg)
+
+![The two players start at the same junction. The selected player depletes on floor 49 while the trial reaches floor 50.](replay.gif)
+
+The selected player ran out after seven moves. The trial reached a battery on move five. On move eleven it picked up the flower the original player had tried to catch. I followed it through 24 original pictures, from the junction until it disappeared and the food counter rose from 73 to 74. After a second battery, the trial reached floor 50 in 23 moves with seven charge left. The trial followed the first five arrows of the 17-move stationary route calculated before play, then turned back toward the flower. [Follow the flower in the original pictures](flower-history.json) · [Trace both batteries and the stairs](july-live.json)
+
+The ring marks the player in each original game image. The replay holds the selected player's final picture after depletion. Both routes are aligned by game time from the identical junction. The two battery pictures differ from the recorder’s normalized terrain at one unrelated tile. The pictured player positions and charge counters agree. Run `python live.py july candidate`, `python flower.py july` and `python figure.py` with Pillow and Polars to recheck the result and rebuild the replay.
+
+## Why this junction
+
+
 At its July high score, the selected player had **seven charge** and a choice. Down could still take it through two batteries to the stairs. Left took it toward a flower. It went left and ran out seven moves later, at **3,577 points**. I replayed all 2,999 inputs to check which part of the notebook chose left. It was the flower rescue. [Original score picture](../maze-flower-response/july-control/pictures/651e6aaf1ba08d3bb23f8666d7208a69a0b389ab071bfbdbde72a1cc30f3da88.jpg) · [Decisions before depletion](selected-trace.json)
 
 I checked every low-charge decision in three selected games where an arrow toward empty ground or a wall gave up the last stationary exit and there was no flower immediately next to the player. Eight qualified. **Five collected food and three ended in depletion.** All five productive gambles gave up a route offering just one charge on exit. On floor 49 the available route offered two. It was 17 steps long. An outside tile changed between the entry picture and the junction. All 17 steps had the same terrain in both readings. The route is a calculation. The selected player’s trip and depletion are recorded. [Routes and actual outcomes](results.json) · [Floor-49 test](https://github.com/lucronn/sdcp/issues/35)
@@ -15,3 +26,7 @@ Mac and Linux built the same notebook and first changed the July key at **353.6 
 The original selected September recording can be replayed continuously for 1,034 decisions before an optical input is missing. Another ten-minute September game retained the optical inputs for every decision it received. Both players reproduced **all 2,997 issued controls** on that recording, on both native hosts. It missed two scheduled decisions. [Selected notebook](september-selected.json) · [Trial notebook](september-candidate.json)
 
 Rebuild the candidate with `python ../racing-reserve/build.py selected.ipynb trial.ipynb --evidence . --patch rescue.patch`. On each native host extract and compile the notebook helpers, then run `python test_policy.py /path/to/trial-runtime /path/to/organizer` and `python replay_policy.py /path/to/trial-runtime /path/to/organizer /path/to/benchmarks`. Run `python september.py /path/to/runtime /path/to/organizer /path/to/benchmarks selected` or use `candidate` for the trial runtime.
+
+## Four-game delivery
+
+The frozen notebook finished four 30-second Linux games with zero action errors. It received 594 of 596 scheduled decisions, missing one in racing and one in the maze. It measured 169 racing points, 20 maze points, at least 29.0 seconds of continuous Cavebots HUD and 550 in-game dollars. A one-renderer-thread repeat, the Mac circuit, and the April and September score checks remain part of the registered qualification. [Linux receipts](linux-circuit.json) · [Repeat criteria](https://github.com/lucronn/sdcp/issues/35#issuecomment-7861310655)

@@ -1,8 +1,8 @@
 # Progress log
 
-## One different key on floor 49
+## Floor 52 and 4,056 points in the July maze
 
-I retested the eight times the maze player gave up its last exit to chase a flower. The new player keeps the five chases that collected food. In July its first change comes after 1,767 matching replies. It turns down on floor 49, where the selected player went left and ran out. Both native builds reproduced the result and matched all 2,997 controls in a separate September game. [See the original junction and the frozen trial](benchmarks/maze-flower-rescue) · [Follow the July score test](https://github.com/lucronn/sdcp/issues/35)
+The two players made the same first 1,767 decisions. At the floor-49 junction, the selected player went left for a flower and ran out seven moves later. The trial went down for a battery, caught the same flower and reached floor 52. The ten-minute peak rose from **3,577 to 4,056**, with all 2,999 decisions delivered in both runs. [Watch the two players](benchmarks/maze-flower-rescue/replay.gif) · [Check the original pictures and controls](benchmarks/maze-flower-rescue) · [Track qualification](https://github.com/lucronn/sdcp/issues/35)
 
 ## Three moves to a battery the player used to miss
 

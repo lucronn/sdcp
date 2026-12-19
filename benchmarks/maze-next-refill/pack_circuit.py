@@ -1,15 +1,23 @@
 """Archive the four ordinary organizer receipts and the original result pictures."""
 
+import argparse
 from hashlib import sha256
 import gzip
 import json
 import shutil
-import sys
 from pathlib import Path
 
-raw, out = map(Path, sys.argv[1:3])
-role = sys.argv[3] if len(sys.argv) > 3 else "candidate"
-assert role in ("selected", "candidate")
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("raw", type=Path)
+parser.add_argument("out", type=Path)
+parser.add_argument(
+    "role", nargs="?", choices=("candidate", "selected"), default="candidate"
+)
+parser.add_argument(
+    "--identities", type=Path, default=Path(__file__).with_name("identity.json")
+)
+args = parser.parse_args()
+raw, out, role = args.raw, args.out, args.role
 out.mkdir(exist_ok=True)
 photos = out / "pictures"
 photos.mkdir(exist_ok=True)
@@ -22,7 +30,7 @@ def read(path):
 run = read(raw / "practice.json")
 official = read(raw / "gga_run_details.json")
 listener = read(raw / "notebook/listening.json")
-identities = read(Path(__file__).with_name("identity.json"))
+identities = read(args.identities)
 expected = identities[role]
 assert run["source_sha256"] == identities[role + "_agent"]
 assert run["notebook_sha256"] == listener["notebook_sha256"] == expected
