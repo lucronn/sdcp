@@ -12,8 +12,12 @@ Across the two selected games I could follow 365 nearby flowers through an ackno
 
 The frozen notebook also completed a **12-second Linux organizer practice** with **59 of 59 decisions**, zero action errors and zero missing turns. This short run ended before the player had two prior visits to compare. Mac and Linux reproduced every issued action from its recorded visual readings. [Original organizer receipt](linux-organizer.json) · [Short-run replay](short-replay.json)
 
+The full April practice scored **352** for the trial and **352** for the selected notebook. On the 2,999 decision frames received by both notebooks, 2,997 controls and 2,997 original JPEGs were identical. The trial returned 2,999 of 2,999 decisions with 0 organizer action errors. Mac and Linux reproduced every returned control. [Ten-minute comparison](april-score.json) · [Original score pictures and receipts](april) · [Mac replay](april-mac-replay.json) · [Linux replay](april-linux-replay.json)
+
 The full-game comparison includes April 17, September 16, and a July 23 board fixed before either July run. Each July notebook starts the game with empty memory. [Selection criteria and notebook identity](https://github.com/lucronn/sdcp/issues/33#issuecomment-7859969210) · [Rebuildable participant change](response.patch)
 
 Run `python survey.py` with Pillow and Polars to check the same-board comparisons. With an extracted copy of the frozen participant and the organizer practice package, run `python local_forecasts.py runtime` and `python replay.py runtime linux-short` to check the local forecasts and all 59 Linux replies. [Short-practice inputs and controls](linux-short) · [Notebook identities](identity.json)
 
 Run `python first_turn.py` to verify the shared harvest and `python terrain.py` to count the observed destinations. The first-turn archive contains the original time-ordered decisions through 172.6 seconds and original JPEGs for the two earlier examples and this fork. [Original first-turn evidence](first-turn)
+
+Run `python day.py april` to check the full ten-minute score, action delivery and original peak pictures for both notebooks. The reported score is the highest number visible on the game's HUD during local practice. The local organizer returned a null raw score and wrote 0 in the submission row for both runs. [Both receipts](april-score.json)
