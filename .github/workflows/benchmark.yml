@@ -421,6 +421,15 @@ jobs:
             "$py" "$study/${pair%:*}.py" > "$RUNNER_TEMP/vacated-$output.json"
             diff -u "$study/$output.json" "$RUNNER_TEMP/vacated-$output.json"
           done
+          for pair in practice:ordinary selection:qualification; do
+            output="${pair#*:}"
+            "$py" "$study/ordinary.py" "${pair%:*}" > "$RUNNER_TEMP/vacated-$output.json"
+            diff -u "$study/$output.json" "$RUNNER_TEMP/vacated-$output.json"
+          done
+          "$py" "$study/../long-games/check_selection.py" --vacated > "$RUNNER_TEMP/vacated-selection.json"
+          diff -u "$study/selection.json" "$RUNNER_TEMP/vacated-selection.json"
+          "$py" benchmarks/submission-output/current-trail/check_entry.py --vacated > "$RUNNER_TEMP/vacated-stock.json"
+          diff -u "$study/stock-entry/result.json" "$RUNNER_TEMP/vacated-stock.json"
       - name: Replay first-click diagrams, both interrupted games and the organizer circuits
         run: |
           study=benchmarks/pictured-toggle-puzzle/tile-diagrams

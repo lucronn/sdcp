@@ -16,7 +16,13 @@ if __name__ == "__main__":
         cli.add_argument(name, type=Path)
     cli.add_argument("host", choices=("mac", "linux"))
     cli.add_argument("--check", action="store_true")
+    cli.add_argument(
+        "--vacated",
+        action="store_true",
+        help="Install the qualified vacated-square trial",
+    )
     args = cli.parse_args()
+    study = HERE.parent / "vacated" if args.vacated else HERE
     print(
         json.dumps(
             register(
@@ -24,13 +30,13 @@ if __name__ == "__main__":
                 args.notebook,
                 args.stage,
                 args.circuit,
-                HERE,
+                study,
                 args.host,
                 args.check,
                 identity_file="identity.json",
                 module="growing_trail.py",
                 stage_file="identity.json",
-                receipt_prefix="long-trail",
+                receipt_prefix="vacated-trail" if args.vacated else "long-trail",
                 circuits_file="ordinary.json",
             ),
             indent=2,

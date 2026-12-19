@@ -11,8 +11,8 @@ from circuits import circuit, compare
 from ordinary_outcomes import ordinary_measures
 
 
-def practice():
-    ids = json.loads((HERE / "identity.json").read_bytes())
+def practice(directory=HERE, controls=HERE):
+    ids = json.loads((directory / "identity.json").read_bytes())
     reports = {}
     for host in ("mac", "linux"):
         games = {}
@@ -21,7 +21,8 @@ def practice():
             ("control", ids["parent"], ids["parent_module"]),
             ("trial", ids["candidate"], ids["module"]),
         ):
-            games[role], moves[role] = circuit(HERE / f"{host}-{role}.tar.xz", book)
+            folder = controls if role == "control" else directory
+            games[role], moves[role] = circuit(folder / f"{host}-{role}.tar.xz", book)
             assert (
                 games[role]["served"]["growing_trail"] == mod
                 and games[role]["served"]["agent"] == ids["agent"]

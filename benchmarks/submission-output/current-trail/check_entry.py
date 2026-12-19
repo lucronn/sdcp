@@ -1,5 +1,6 @@
 """Check the retained contest notebook's two saves and the unmodified public gateway rerun."""
 
+import argparse
 import json
 from pathlib import Path
 import sys
@@ -13,9 +14,9 @@ def read(path):
     return json.loads(path.read_bytes())
 
 
-def check():
-    identity = read(HERE.parents[1] / "growing-trail/long-games/identity.json")
-    notebook = read(HERE / "notebook.json")
+def check(directory=HERE, study=HERE.parents[1] / "growing-trail/long-games"):
+    identity = read(study / "identity.json")
+    notebook = read(directory / "notebook.json")
     assert identity["candidate"] == notebook["sha256"]
     helpers = set(
         read(HERE.parent / "records/participant/entry.json")["compiled_helpers"]
@@ -26,7 +27,7 @@ def check():
         ("save-dataset", "generalist-gaming-agent"),
         ("participant", "competitions/generalist-gaming-agent"),
     ):
-        entry = read(HERE / name / "entry.json")
+        entry = read(directory / name / "entry.json")
         assert (
             entry["sdk_path"]
             == f"/kaggle/input/{mount}/kaggle_evaluation/gga/gga_inference_server.py"
@@ -42,15 +43,15 @@ def check():
         )
         modes[name] = {"cells": entry["cells"], "native_helpers": len(helpers)}
         if name.startswith("save-"):
-            audit = audit_file(HERE / name / "submission.parquet")
+            audit = audit_file(directory / name / "submission.parquet")
             assert audit["kind"] == "save_placeholder"
             modes[name]["file"] = audit["kind"]
-    provenance = read(HERE / "provenance.json")
+    provenance = read(directory / "provenance.json")
     assert provenance == read(HERE.parent / "records/provenance.json")
-    assert read(HERE / "gateway/result.json") == {"Succeeded": True}
-    outcome = audit_file(HERE / "gateway/submission.parquet")
+    assert read(directory / "gateway/result.json") == {"Succeeded": True}
+    outcome = audit_file(directory / "gateway/submission.parquet")
     (row,) = outcome["rows"]
-    (game,) = read(HERE / "gateway/gga_run_details.json")["per_game_results"]
+    (game,) = read(directory / "gateway/gga_run_details.json")["per_game_results"]
     assert (
         outcome["kind"] == "game_rows"
         and row["game_id"] == game["game_id"] == "off_line"
@@ -79,4 +80,15 @@ def check():
 
 
 if __name__ == "__main__":
-    print(json.dumps(check(), indent=2))
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument(
+        "--vacated",
+        action="store_true",
+        help="Recheck the vacated-square notebook's offline run",
+    )
+    if cli.parse_args().vacated:
+        study = HERE.parents[1] / "growing-trail/vacated"
+        result = check(study / "stock-entry", study)
+    else:
+        result = check()
+    print(json.dumps(result, indent=2))

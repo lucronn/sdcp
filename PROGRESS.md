@@ -4,11 +4,15 @@
 
 At 4:32 two Snake players saw the same food. One went left and missed it. The other saw which square the tail had just left, went right and collected the food in 1.6 seconds. Across three ten-minute boards the new player restarted four times instead of nine. It collected 520 food items, down from 547. On the previously unseen tall board it grew from 109 squares to 126. [Watch both choices](benchmarks/growing-trail/vacated/food-route.mp4) · [Compare the three boards](benchmarks/growing-trail/vacated/)
 
+I made this the default notebook on Mac and Linux after the ordinary four-game comparisons. In the Linux cave repeat, both bought two buildings. Each new installation then scored one point in a fresh six-second maze. Mac answered all 29 turns and Linux answered 26. [Ordinary games](benchmarks/growing-trail/vacated/qualification.json) · [Verify the installed notebooks](benchmarks/growing-trail/vacated/selection.json)
+
+Both Kaggle input layouts ran all 13 cells of the new notebook with internet access disabled. The stock gateway accepted all 149 replies in a 30-second race with zero refusals, drops or agent errors. The public game supplied no score. [Check both saves and the gateway run](benchmarks/growing-trail/vacated/stock-entry/result.json)
+
 ## First game with falling blocks
 
 I gave the installed notebook a falling-block game it had never played. It placed 11 pieces in three minutes and cleared zero rows. Its final pile covered 32 empty squares. It answered every one of the 899 turns. [See the first piece, sixth placement and final board](benchmarks/falling-blocks/first-game.png) · [Remeasure the game](benchmarks/falling-blocks/)
 
-## Rehearsing the current Kaggle entry
+## Offline rehearsal of the preceding Snake notebook
 
 I ran all 13 cells of the selected notebook with internet access disabled. Both Kaggle input layouts produced the required save file. In a separate run the stock public gateway accepted 147 replies in a 30-second race, with zero refusals, drops or action errors. The public game supplied no score reading. [Check the notebook, both saves and the race](benchmarks/submission-output/current-trail/)
 

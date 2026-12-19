@@ -83,7 +83,11 @@ if __name__ == "__main__":
     p.add_argument("--snapshot", nargs=2, metavar=("PROJECT", "HOST"))
     p.add_argument("--promoted", action="store_true")
     p.add_argument("--rebuilt", type=Path)
-    p.add_argument(
+    studies = p.add_mutually_exclusive_group()
+    studies.add_argument(
+        "--vacated", action="store_true", help="Verify the vacated-square selection"
+    )
+    studies.add_argument(
         "--pockets", action="store_true", help="Verify the follow-up space check"
     )
     args = p.parse_args()
@@ -95,9 +99,13 @@ if __name__ == "__main__":
             if args.pockets
             else ("long-trail", "growing-trail")
         )
+        if args.vacated:
+            selected, retained = "vacated-trail", "long-trail"
         output = snapshot(
             Path(project), host, selected if args.promoted else retained, args.rebuilt
         )
+    elif args.vacated:
+        output = check(HERE.parent / "vacated", HERE)
     else:
         output = check(HERE.parent / "pockets", HERE) if args.pockets else check()
     print(json.dumps(output, indent=2))
