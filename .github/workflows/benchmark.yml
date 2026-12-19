@@ -423,6 +423,8 @@ jobs:
           diff -u "$maze_move/mac-stage-summary.json" "$RUNNER_TEMP/maze-last-flower-mac-stages.json"
           "$py" "$maze_move/circuit.py" mac candidate "$maze_move/circuits/mac-candidate.tar.gz" > "$RUNNER_TEMP/maze-last-flower-mac-circuit.json"
           diff -u "$maze_move/circuits/mac-candidate.json" "$RUNNER_TEMP/maze-last-flower-mac-circuit.json"
+          "$py" "$maze_move/circuit.py" linux parent "$maze_move/circuits/linux-parent.tar.gz" > "$RUNNER_TEMP/maze-last-flower-linux-parent.json"
+          diff -u "$maze_move/circuits/linux-parent.json" "$RUNNER_TEMP/maze-last-flower-linux-parent.json"
           "$py" benchmarks/maze-startup-strip/live.py mac july > "$RUNNER_TEMP/maze-start-strip-july.json"
           diff -u benchmarks/maze-startup-strip/mac-july.json "$RUNNER_TEMP/maze-start-strip-july.json"
           "$py" benchmarks/maze-startup-strip/live.py mac september > "$RUNNER_TEMP/maze-start-strip-september.json"

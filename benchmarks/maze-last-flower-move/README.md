@@ -13,3 +13,9 @@ Run `python check.py mac` with Polars installed to check the reported percentage
 Across three fresh Mac replays of the original notebook, reading the pictured scene took **95.4%** of the navigator thread's CPU time. JPEG decoding accounted for **51.4%** and resizing the board for **34.2%**, both included in the scene total. Flower decisions accounted for **0.8%**. Each replay returned the same 149 controls. The percentages are medians of three separately instrumented runs. [Stage timings](mac-stage-summary.json) · [Individual calls](mac-stage-costs.json.gz) · [Profiler](stage_costs.py)
 
 In the fresh Mac four-game circuit the trial delivered **596 of 596** decisions. Every starting picture and control matched the earlier 4,266-point notebook through the end of all four games. [Circuit](circuits/mac-candidate.json) · [Organizer records](circuits/mac-candidate.tar.gz)
+
+## What happened at the slow Linux turn
+
+The original 4,266-point notebook once took **181.896 ms** to return a right arrow on a particular maze picture. The next turn was missing. In a fresh run of the same notebook the identical picture and right arrow appeared one turn later, at frame 516. The reply took **125.040 ms**. The player occupied 119.447 ms of that interval, including 54.692 ms on its calling thread's CPU. The next turn arrived. The older run recorded only the round trip. [Original picture and historical timings](../maze-intercept-exit/linux-frame-512.json) · [Fresh two-sided clocks](circuits/linux-parent.json)
+
+The fresh original notebook delivered **590 of 596** across four Linux games. It missed three earlier maze turns and three racing turns. The timing varied even within the racing game. Its frame 504 reply used 9.768 ms inside the player out of 173.234 ms end to end. [All six missing turns and their receipts](circuits/linux-parent.json) · [Raw organizer and callback records](circuits/linux-parent.tar.gz)

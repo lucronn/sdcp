@@ -1,0 +1,493 @@
+{
+  "order": [
+    "off_line",
+    "blarglike",
+    "cavebots",
+    "asteroid_capitalist"
+  ],
+  "games": {
+    "off_line": {
+      "delivered": 146,
+      "missing": [
+        8,
+        420,
+        508
+      ],
+      "errors": 0,
+      "drops": 0,
+      "replaced": 0,
+      "refused": 0,
+      "identical_starting_pictures_and_controls": 1
+    },
+    "blarglike": {
+      "delivered": 146,
+      "missing": [
+        16,
+        28,
+        192
+      ],
+      "errors": 0,
+      "drops": 0,
+      "replaced": 0,
+      "refused": 0,
+      "identical_starting_pictures_and_controls": 3
+    },
+    "cavebots": {
+      "delivered": 149,
+      "missing": [],
+      "errors": 0,
+      "drops": 0,
+      "replaced": 0,
+      "refused": 0,
+      "identical_starting_pictures_and_controls": 149
+    },
+    "asteroid_capitalist": {
+      "delivered": 149,
+      "missing": [],
+      "errors": 0,
+      "drops": 0,
+      "replaced": 0,
+      "refused": 0,
+      "identical_starting_pictures_and_controls": 149
+    }
+  },
+  "original_frame_512": {
+    "frame": 512,
+    "image_sha256": "33eab75b2b2bd07dc19a7a4414f4315823f1a3463db4bc8cdacee13b3b0427bc",
+    "tool": "press_key",
+    "params": {
+      "key": "ArrowRight"
+    },
+    "relay_ms": 181.896
+  },
+  "at_frame_512": {
+    "frame": 512,
+    "picture": "2e2ca1f7e59b7f7e42b1a3ac42c0502473361dc3c08c0e866d33b52a6ba2b22a",
+    "action": [
+      "skip",
+      {}
+    ],
+    "relay_ms": 19.689,
+    "intervals_ms": {
+      "prepare": 0.687,
+      "ready_to_agent": 4.212,
+      "agent": 13.973,
+      "agent_to_return": 0.817
+    },
+    "agent_thread_cpu_ms": 12.54,
+    "agent_other_ms": 1.433,
+    "next_frame": 516,
+    "next_receipt": {
+      "tool": "skip",
+      "ok": true,
+      "error": null,
+      "received_frame": 513,
+      "run_frame": 513,
+      "wall_latency_s": 0.02,
+      "frame": 516
+    }
+  },
+  "same_picture_and_right_arrow": [
+    {
+      "frame": 516,
+      "picture": "33eab75b2b2bd07dc19a7a4414f4315823f1a3463db4bc8cdacee13b3b0427bc",
+      "action": [
+        "press_key",
+        {
+          "key": "ArrowRight"
+        }
+      ],
+      "relay_ms": 125.04,
+      "intervals_ms": {
+        "prepare": 0.666,
+        "ready_to_agent": 4.337,
+        "agent": 119.447,
+        "agent_to_return": 0.59
+      },
+      "agent_thread_cpu_ms": 54.692,
+      "agent_other_ms": 64.756,
+      "next_frame": 520,
+      "next_receipt": {
+        "tool": "press_key",
+        "ok": true,
+        "error": null,
+        "received_frame": 519,
+        "run_frame": 518,
+        "wall_latency_s": 0.125,
+        "frame": 520
+      }
+    }
+  ],
+  "bounded_gaps": [
+    {
+      "game": "off_line",
+      "turn": {
+        "frame": 4,
+        "picture": "abbaf9646a4b95fb934d08f18313fcb315f0b809816163d5e53615e769b74f98",
+        "action": [
+          "press_key",
+          {
+            "key": "Space"
+          }
+        ],
+        "relay_ms": 122.026,
+        "intervals_ms": {
+          "prepare": 1.244,
+          "ready_to_agent": 7.251,
+          "agent": 111.764,
+          "agent_to_return": 1.767
+        },
+        "agent_thread_cpu_ms": 14.496,
+        "agent_other_ms": 97.268,
+        "next_frame": 12,
+        "next_receipt": {
+          "tool": "press_key",
+          "ok": true,
+          "error": null,
+          "received_frame": 8,
+          "run_frame": 8,
+          "wall_latency_s": 0.122,
+          "frame": 12
+        }
+      },
+      "gap": {
+        "first": 8,
+        "last": 8,
+        "count": 1,
+        "receipt": {
+          "tool": "press_key",
+          "ok": true,
+          "error": null,
+          "received_frame": 8,
+          "run_frame": 8,
+          "wall_latency_s": 0.122,
+          "frame": 12
+        },
+        "accounting": {
+          "issued_frame": 4,
+          "next_frame": 12,
+          "already_rendered": 1,
+          "wall_clock_only": 0,
+          "unresolved": 0,
+          "run_frame": 8,
+          "received_frame": 8,
+          "wall_latency_s": 0.122
+        }
+      }
+    },
+    {
+      "game": "off_line",
+      "turn": {
+        "frame": 416,
+        "picture": "97d930c8323f5021098b72e948b656366885b6a42ee9eb8d3b4480c7269502c9",
+        "action": [
+          "skip",
+          {}
+        ],
+        "relay_ms": 152.847,
+        "intervals_ms": {
+          "prepare": 0.346,
+          "ready_to_agent": 41.874,
+          "agent": 109.749,
+          "agent_to_return": 0.879
+        },
+        "agent_thread_cpu_ms": 3.402,
+        "agent_other_ms": 106.347,
+        "next_frame": 424,
+        "next_receipt": {
+          "tool": "skip",
+          "ok": true,
+          "error": null,
+          "received_frame": 420,
+          "run_frame": 418,
+          "wall_latency_s": 0.153,
+          "frame": 424
+        }
+      },
+      "gap": {
+        "first": 420,
+        "last": 420,
+        "count": 1,
+        "receipt": {
+          "tool": "skip",
+          "ok": true,
+          "error": null,
+          "received_frame": 420,
+          "run_frame": 418,
+          "wall_latency_s": 0.153,
+          "frame": 424
+        },
+        "accounting": {
+          "issued_frame": 416,
+          "next_frame": 424,
+          "already_rendered": 0,
+          "wall_clock_only": 1,
+          "unresolved": 0,
+          "handout_frame_range": [
+            417,
+            417
+          ],
+          "wall_limit_ms_range": [
+            150.0,
+            150.0
+          ],
+          "run_frame": 418,
+          "received_frame": 420,
+          "wall_latency_s": 0.153
+        }
+      }
+    },
+    {
+      "game": "off_line",
+      "turn": {
+        "frame": 504,
+        "picture": "880cb9f07c37eaeaad257c1094ff418f69911a07ad86cc83df2d532e42a45c8e",
+        "action": [
+          "skip",
+          {}
+        ],
+        "relay_ms": 173.234,
+        "intervals_ms": {
+          "prepare": 158.124,
+          "ready_to_agent": 4.092,
+          "agent": 9.768,
+          "agent_to_return": 1.25
+        },
+        "agent_thread_cpu_ms": 3.399,
+        "agent_other_ms": 6.37,
+        "next_frame": 512,
+        "next_receipt": {
+          "tool": "skip",
+          "ok": true,
+          "error": null,
+          "received_frame": 508,
+          "run_frame": 505,
+          "wall_latency_s": 0.173,
+          "frame": 512
+        }
+      },
+      "gap": {
+        "first": 508,
+        "last": 508,
+        "count": 1,
+        "receipt": {
+          "tool": "skip",
+          "ok": true,
+          "error": null,
+          "received_frame": 508,
+          "run_frame": 505,
+          "wall_latency_s": 0.173,
+          "frame": 512
+        },
+        "accounting": {
+          "issued_frame": 504,
+          "next_frame": 512,
+          "already_rendered": 0,
+          "wall_clock_only": 1,
+          "unresolved": 0,
+          "handout_frame_range": [
+            505,
+            505
+          ],
+          "wall_limit_ms_range": [
+            150.0,
+            150.0
+          ],
+          "run_frame": 505,
+          "received_frame": 508,
+          "wall_latency_s": 0.173
+        }
+      }
+    },
+    {
+      "game": "blarglike",
+      "turn": {
+        "frame": 12,
+        "picture": "bd079b754938968da991325438869afb1f1bb90563edabfd260526ba1c574440",
+        "action": [
+          "skip",
+          {}
+        ],
+        "relay_ms": 152.29,
+        "intervals_ms": {
+          "prepare": 0.693,
+          "ready_to_agent": 6.535,
+          "agent": 140.974,
+          "agent_to_return": 4.088
+        },
+        "agent_thread_cpu_ms": 137.371,
+        "agent_other_ms": 3.604,
+        "next_frame": 20,
+        "next_receipt": {
+          "tool": "skip",
+          "ok": true,
+          "error": null,
+          "received_frame": 16,
+          "run_frame": 14,
+          "wall_latency_s": 0.152,
+          "frame": 20
+        }
+      },
+      "gap": {
+        "first": 16,
+        "last": 16,
+        "count": 1,
+        "receipt": {
+          "tool": "skip",
+          "ok": true,
+          "error": null,
+          "received_frame": 16,
+          "run_frame": 14,
+          "wall_latency_s": 0.152,
+          "frame": 20
+        },
+        "accounting": {
+          "issued_frame": 12,
+          "next_frame": 20,
+          "already_rendered": 0,
+          "wall_clock_only": 1,
+          "unresolved": 0,
+          "handout_frame_range": [
+            13,
+            13
+          ],
+          "wall_limit_ms_range": [
+            150.0,
+            150.0
+          ],
+          "run_frame": 14,
+          "received_frame": 16,
+          "wall_latency_s": 0.152
+        }
+      }
+    },
+    {
+      "game": "blarglike",
+      "turn": {
+        "frame": 24,
+        "picture": "3d30712e0b94c15e0f0f8986fb321705e6968d63052836be66d35bac80020c6b",
+        "action": [
+          "skip",
+          {}
+        ],
+        "relay_ms": 230.037,
+        "intervals_ms": {
+          "prepare": 0.535,
+          "ready_to_agent": 14.553,
+          "agent": 72.457,
+          "agent_to_return": 142.491
+        },
+        "agent_thread_cpu_ms": 19.654,
+        "agent_other_ms": 52.803,
+        "next_frame": 32,
+        "next_receipt": {
+          "tool": "skip",
+          "ok": true,
+          "error": null,
+          "received_frame": 29,
+          "run_frame": 26,
+          "wall_latency_s": 0.23,
+          "frame": 32
+        }
+      },
+      "gap": {
+        "first": 28,
+        "last": 28,
+        "count": 1,
+        "receipt": {
+          "tool": "skip",
+          "ok": true,
+          "error": null,
+          "received_frame": 29,
+          "run_frame": 26,
+          "wall_latency_s": 0.23,
+          "frame": 32
+        },
+        "accounting": {
+          "issued_frame": 24,
+          "next_frame": 32,
+          "already_rendered": 0,
+          "wall_clock_only": 1,
+          "unresolved": 0,
+          "handout_frame_range": [
+            25,
+            25
+          ],
+          "wall_limit_ms_range": [
+            150.0,
+            150.0
+          ],
+          "run_frame": 26,
+          "received_frame": 29,
+          "wall_latency_s": 0.23
+        }
+      }
+    },
+    {
+      "game": "blarglike",
+      "turn": {
+        "frame": 188,
+        "picture": "7dbca246c04f5552507aed9f6bda84dfde1f07ee8e2010abc88b559be0db788e",
+        "action": [
+          "press_key",
+          {
+            "key": "ArrowLeft"
+          }
+        ],
+        "relay_ms": 191.173,
+        "intervals_ms": {
+          "prepare": 0.699,
+          "ready_to_agent": 10.472,
+          "agent": 41.961,
+          "agent_to_return": 138.041
+        },
+        "agent_thread_cpu_ms": 13.933,
+        "agent_other_ms": 28.028,
+        "next_frame": 196,
+        "next_receipt": {
+          "tool": "press_key",
+          "ok": true,
+          "error": null,
+          "received_frame": 192,
+          "run_frame": 190,
+          "wall_latency_s": 0.191,
+          "frame": 196
+        }
+      },
+      "gap": {
+        "first": 192,
+        "last": 192,
+        "count": 1,
+        "receipt": {
+          "tool": "press_key",
+          "ok": true,
+          "error": null,
+          "received_frame": 192,
+          "run_frame": 190,
+          "wall_latency_s": 0.191,
+          "frame": 196
+        },
+        "accounting": {
+          "issued_frame": 188,
+          "next_frame": 196,
+          "already_rendered": 0,
+          "wall_clock_only": 1,
+          "unresolved": 0,
+          "handout_frame_range": [
+            189,
+            189
+          ],
+          "wall_limit_ms_range": [
+            150.0,
+            150.0
+          ],
+          "run_frame": 190,
+          "received_frame": 192,
+          "wall_latency_s": 0.191
+        }
+      }
+    }
+  ],
+  "delivered": 590,
+  "clean": false
+}
