@@ -1,5 +1,7 @@
 # Remembering a move while the tiles flip
 
+The next revision solved the 5 × 5 on the identical opening picture and finished both fresh boards. [Replay and original results](../split-grid-lines/)
+
 The first player used 32 clicks on a 4 × 4 board and left nine squares dark. The revised player kept what it had learned during the animation and solved the same board in **18 clicks**. It solved a fresh 4 × 4 in **17**. Both games displayed “COMPLETED!” [Repeat game's message](known4/status-after.png) · [Fresh game's message](fresh4/status-after.png)
 
 | Board | Clicks | Squares lit | Whole-board predictions correct |
@@ -18,3 +20,5 @@ All nine predictions matched the observed outcomes. Five had two subsequent obse
 Both 5 × 5 games stayed still. The cursor split one grid line into two visible pieces. The reader discarded the line even though only seven pixels were hidden in the middle. I supplied the board crop after the viewer locator declined it. The contestant still had to find the grid inside that crop. The previously selected contest player also waited on all four openings. These are live games of Simon Tatham's Flip, separate from the four official practice games. [Repeat crop](known5/manual-crop.json) · [Fresh crop](fresh5/manual-crop.json) · [Seeds registered before play](protocol.json)
 
 Run `python regression.py` and `python check_outcomes.py` with NumPy and Pillow to verify the archived inputs, board readings and action receipts. Run `python ../read_status.py known4 known5 fresh4 fresh5` with Tesseract to read the game's final messages. [Frozen package identity](identity.json) · [Package and ordinary practice qualification](qualification-plan.md)
+
+In the four ordinary Linux practice games this player received 590 of 596 scheduled observations. It showed 167 racing points, 20 maze points, at least 29 seconds on the Cavebots battle display and $540 in the flight game. Six scheduled observations were missing, with zero refused, replaced or dropped actions. [Four official game receipts](linux-circuit/results.json)

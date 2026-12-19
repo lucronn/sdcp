@@ -259,6 +259,15 @@ jobs:
           diff -u "$toggle/linux-circuit/results.json" "$RUNNER_TEMP/toggle-linux-circuit.json"
           "$py" "$toggle/split-grid-lines/check_borders.py" > "$RUNNER_TEMP/toggle-split-borders.json"
           diff -u "$toggle/split-grid-lines/borders.json" "$RUNNER_TEMP/toggle-split-borders.json"
+          split="$toggle/split-grid-lines"
+          "$py" "$toggle/read_status.py" "$split/repeat5" "$split/fresh5fixed" "$split/fresh5random" > "$RUNNER_TEMP/split-status.json"
+          diff -u "$split/status-reads.json" "$RUNNER_TEMP/split-status.json"
+          "$py" "$split/check_games.py" > "$RUNNER_TEMP/split-games.json"
+          diff -u "$split/results.json" "$RUNNER_TEMP/split-games.json"
+          "$py" "$split/check_spectator.py" "$split/repeat5" > "$RUNNER_TEMP/split-spectator.json"
+          diff -u "$split/spectator-result.json" "$RUNNER_TEMP/split-spectator.json"
+          "$py" "$toggle/check_practice.py" "$revised/linux-circuit" "$revised/identity.json" > "$RUNNER_TEMP/revised-linux-circuit.json"
+          diff -u "$revised/linux-circuit/results.json" "$RUNNER_TEMP/revised-linux-circuit.json"
       - name: Check the two ten-minute maze games and the witnessed charge forecasts
         run: |
           study=benchmarks/maze-charge-shortage

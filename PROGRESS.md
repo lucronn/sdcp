@@ -1,5 +1,9 @@
 # Progress log
 
+## A new board in 36 moves
+
+Both fresh 5 × 5 puzzles finished in 36 clicks. On one board, which neighbors flipped depended on the tile. Across those games and a repeat, the player predicted all 25 squares correctly on 36 clicks before pressing the button. On the repeat, the previous player had seen the exact same opening and stayed still. [Watch the live VM recording](benchmarks/pictured-toggle-puzzle/split-grid-lines/replay.mp4) · [Compare the prediction with the actual board](benchmarks/pictured-toggle-puzzle/split-grid-lines/)
+
 ## Predicting the next board before a click
 
 The revised player finished the old 4 × 4 puzzle in 18 clicks and a fresh one in 17. Once it had tried a tile, it could predict the whole board before clicking it again. It got all 16 squares right on nine of nine predictions. Both 5 × 5 boards stopped it when the cursor covered seven pixels of a grid line. [See the predicted board beside the real one](benchmarks/pictured-toggle-puzzle/animated-flips/) · [Every result](benchmarks/pictured-toggle-puzzle/animated-flips/results.json)

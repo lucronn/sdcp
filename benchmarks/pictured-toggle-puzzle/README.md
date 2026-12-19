@@ -1,6 +1,6 @@
 # Learning what a click changes
 
-The follow-up player finished both 4 × 4 games and correctly predicted all 16 squares on nine clicks. Both 5 × 5 openings still stopped it. [Four results and a pictured prediction](animated-flips/)
+The next player solved both 4 × 4 games. A later change to the grid reader solved all three registered 5 × 5 games, including the opening on which the cursor had stopped it. [4 × 4 results](animated-flips/) · [5 × 5 replay and predictions](split-grid-lines/)
 
 The selected contestant watched a real tile puzzle and waited. The trial read the game's instruction to light up every square, clicked a tile and watched which squares changed. On the first registered board it lit all nine squares in ten clicks. The game displayed “COMPLETED! Moves: 10.” [Original completion message](3x3/status-after.png) · [Every click and the pictures it saw](3x3/take1.tar.gz)
 
