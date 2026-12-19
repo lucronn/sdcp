@@ -1,5 +1,9 @@
 # Progress log
 
+## A jump and a return in live Magadeath
+
+I put SDCP in a fresh Ember Bazaar arena. It lost the first landmark, then jumped right and tracked a tower corner through landing. On the next step a stripe moved 18 pixels. SDCP used two left presses to bring it within two pixels of its starting point in 4.58 seconds. The last recorded frame showed 100 health and zero points. [Watch the jump and the corrections](benchmarks/barnyard-navigation/ember-jump-and-return/replay.mp4) · [See the original pictures from both views](benchmarks/barnyard-navigation/ember-jump-and-return/)
+
 ## Reading 28 stone and paying for nine buildings
 
 In ten minutes of Cavebots the new player bought **nine buildings**, up from four, and confirmed **37 digs**, down from 38. A counter had gone from 27 to 28. The installed player read 20 and waited an extra 0.8 game seconds. I kept that player after the new one lost a dig and a building in a shorter game. I did ship the improved practice recorder on Mac and Linux. It read 281 of 285 fresh numbers correctly, up from 273. [See the dig and original counters](benchmarks/cave-counter-strokes/first-dig.png) · [Game outcomes, installation and a recovered generator](benchmarks/cave-counter-strokes/)
