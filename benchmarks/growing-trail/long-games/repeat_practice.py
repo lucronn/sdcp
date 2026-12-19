@@ -31,8 +31,8 @@ def results(path):
     return values
 
 
-def run(project, earlier, work):
-    before, after = results(earlier / "linux-early"), results(work / "linux-trial")
+def run_pairs(project, work, control_run, trial_run, control_book, trial_book, ids):
+    before, after = results(control_run), results(trial_run)
     games = [
         key
         for key in before
@@ -41,10 +41,9 @@ def run(project, earlier, work):
     (work / "repeat-plan.json").write_text(
         json.dumps(dict(control=before, trial=after, repeats=games), indent=2) + "\n"
     )
-    ids = json.loads((work / "identity.json").read_bytes())
     for label, book, expected in (
-        ("trial", work / "trial.ipynb", ids["candidate"]),
-        ("control", earlier / "early.ipynb", ids["parent"]),
+        ("trial", trial_book, ids["candidate"]),
+        ("control", control_book, ids["parent"]),
     ):
         assert sha256(book.read_bytes()).hexdigest() == expected
         for game in games:
@@ -86,6 +85,19 @@ def run(project, earlier, work):
                 check=True,
             )
     print(games, flush=True)
+
+
+def run(project, earlier, work):
+    ids = json.loads((work / "identity.json").read_bytes())
+    run_pairs(
+        project,
+        work,
+        earlier / "linux-early",
+        work / "linux-trial",
+        earlier / "early.ipynb",
+        work / "trial.ipynb",
+        ids,
+    )
 
 
 if __name__ == "__main__":

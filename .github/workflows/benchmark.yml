@@ -396,6 +396,13 @@ jobs:
             "$py" "$study/${pair%:*}.py" > "$RUNNER_TEMP/pocket-$output.json"
             diff -u "$study/$output.json" "$RUNNER_TEMP/pocket-$output.json"
           done
+          for pair in practice:ordinary selection:qualification; do
+            output="${pair#*:}"
+            "$py" "$study/practice_pocket.py" "${pair%:*}" > "$RUNNER_TEMP/pocket-$output.json"
+            diff -u "$study/$output.json" "$RUNNER_TEMP/pocket-$output.json"
+          done
+          "$py" "$study/../long-games/check_selection.py" --pockets > "$RUNNER_TEMP/pocket-selection.json"
+          diff -u "$study/selection.json" "$RUNNER_TEMP/pocket-selection.json"
       - name: Replay first-click diagrams, both interrupted games and the organizer circuits
         run: |
           study=benchmarks/pictured-toggle-puzzle/tile-diagrams

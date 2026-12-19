@@ -85,7 +85,15 @@ def circuit(path, identity, expected_games=PUBLIC_GAMES, seconds=30):
             == raw[game]["steps"]
             == episode["decision_grid"]["observed_points"]
         )
-        assert len(planned) - len(rows) == episode["decision_grid"]["unobserved_points"]
+        grid = episode["decision_grid"]
+        assert (grid["first_frame"], grid["last_frame"], grid["grid_frames"]) == (
+            frames[0],
+            frames[-1],
+            planned.step,
+        )
+        # The recorder counts gaps between its first and last delivered observations.
+        recorded_span = range(frames[0], frames[-1] + 1, planned.step)
+        assert len(recorded_span) - len(rows) == grid["unobserved_points"]
         turns[game] = {row["frame"]: row for row in rows}
         hud = read(directory + "last-hud.json")
         assert (
