@@ -1,0 +1,482 @@
+{
+  "kernel": "7.3.8+deb14-amd64",
+  "notebook": "8f747bbf2e8fdfae94c5c303bb1a2866305b675d2eaf49785d6566a8f10eb452",
+  "turns": 590,
+  "scheduled": 596,
+  "missing": 6,
+  "reads": 7080,
+  "read_p95_ms": 0.106,
+  "read_max_ms": 8.841,
+  "gaps": [
+    {
+      "game": "off_line",
+      "frame": 204,
+      "tool": "skip",
+      "relay_ms": 136.863,
+      "missed": [
+        208
+      ],
+      "intervals": {
+        "request_preparation": 0.418,
+        "gateway_before_predict": 0.028,
+        "client_before_send": 0.04,
+        "client_send_to_server_handler": 129.815,
+        "server_before_observation": 0.411,
+        "rebuild_observation": 0.093,
+        "before_agent": 0.031,
+        "agent": 3.158,
+        "after_agent_on_server": 0.189,
+        "server_return_to_client": 2.461,
+        "client_after_return": 0.061
+      },
+      "scheduler": {
+        "request_preparation": {
+          "wall_ms": 0.418,
+          "thread_cpu_ms": 0.417,
+          "runnable_wait_ms": 0.0,
+          "schedules": 0,
+          "boundary_read_ms": 0.13
+        },
+        "client_wait": {
+          "wall_ms": 136.159,
+          "thread_cpu_ms": 0.498,
+          "runnable_wait_ms": 1.861,
+          "schedules": 1,
+          "boundary_read_ms": 0.054
+        },
+        "server_handler": {
+          "wall_ms": 3.883,
+          "thread_cpu_ms": 3.353,
+          "runnable_wait_ms": 0.53,
+          "schedules": 1,
+          "boundary_read_ms": 0.097
+        },
+        "agent": {
+          "wall_ms": 3.158,
+          "thread_cpu_ms": 2.61,
+          "runnable_wait_ms": 0.0,
+          "schedules": 0,
+          "boundary_read_ms": 0.593
+        }
+      }
+    },
+    {
+      "game": "off_line",
+      "frame": 500,
+      "tool": "sequence",
+      "relay_ms": 187.028,
+      "missed": [
+        504
+      ],
+      "intervals": {
+        "request_preparation": 164.115,
+        "gateway_before_predict": 0.046,
+        "client_before_send": 0.047,
+        "client_send_to_server_handler": 4.602,
+        "server_before_observation": 0.483,
+        "rebuild_observation": 0.07,
+        "before_agent": 0.036,
+        "agent": 15.985,
+        "after_agent_on_server": 0.208,
+        "server_return_to_client": 0.832,
+        "client_after_return": 0.079
+      },
+      "scheduler": {
+        "request_preparation": {
+          "wall_ms": 164.115,
+          "thread_cpu_ms": 157.164,
+          "runnable_wait_ms": 5.204,
+          "schedules": 6,
+          "boundary_read_ms": 0.517
+        },
+        "client_wait": {
+          "wall_ms": 22.216,
+          "thread_cpu_ms": 0.497,
+          "runnable_wait_ms": 0.384,
+          "schedules": 1,
+          "boundary_read_ms": 0.054
+        },
+        "server_handler": {
+          "wall_ms": 16.782,
+          "thread_cpu_ms": 3.425,
+          "runnable_wait_ms": 13.357,
+          "schedules": 1,
+          "boundary_read_ms": 0.068
+        },
+        "agent": {
+          "wall_ms": 15.985,
+          "thread_cpu_ms": 2.627,
+          "runnable_wait_ms": 13.357,
+          "schedules": 1,
+          "boundary_read_ms": 0.058
+        }
+      }
+    },
+    {
+      "game": "blarglike",
+      "frame": 12,
+      "tool": "skip",
+      "relay_ms": 176.049,
+      "missed": [
+        16
+      ],
+      "intervals": {
+        "request_preparation": 0.736,
+        "gateway_before_predict": 0.038,
+        "client_before_send": 0.047,
+        "client_send_to_server_handler": 9.609,
+        "server_before_observation": 0.598,
+        "rebuild_observation": 0.043,
+        "before_agent": 0.03,
+        "agent": 163.932,
+        "after_agent_on_server": 0.25,
+        "server_return_to_client": 0.559,
+        "client_after_return": 0.066
+      },
+      "scheduler": {
+        "request_preparation": {
+          "wall_ms": 0.736,
+          "thread_cpu_ms": 0.736,
+          "runnable_wait_ms": 0.0,
+          "schedules": 0,
+          "boundary_read_ms": 0.118
+        },
+        "client_wait": {
+          "wall_ms": 175.021,
+          "thread_cpu_ms": 1.903,
+          "runnable_wait_ms": 1.452,
+          "schedules": 5,
+          "boundary_read_ms": 0.108
+        },
+        "server_handler": {
+          "wall_ms": 164.853,
+          "thread_cpu_ms": 154.316,
+          "runnable_wait_ms": 10.534,
+          "schedules": 9,
+          "boundary_read_ms": 0.105
+        },
+        "agent": {
+          "wall_ms": 163.932,
+          "thread_cpu_ms": 153.395,
+          "runnable_wait_ms": 10.534,
+          "schedules": 9,
+          "boundary_read_ms": 0.068
+        }
+      }
+    },
+    {
+      "game": "blarglike",
+      "frame": 524,
+      "tool": "skip",
+      "relay_ms": 166.152,
+      "missed": [
+        528
+      ],
+      "intervals": {
+        "request_preparation": 0.652,
+        "gateway_before_predict": 4.933,
+        "client_before_send": 0.048,
+        "client_send_to_server_handler": 11.592,
+        "server_before_observation": 0.642,
+        "rebuild_observation": 0.053,
+        "before_agent": 0.035,
+        "agent": 144.908,
+        "after_agent_on_server": 0.214,
+        "server_return_to_client": 2.89,
+        "client_after_return": 0.069
+      },
+      "scheduler": {
+        "request_preparation": {
+          "wall_ms": 0.652,
+          "thread_cpu_ms": 0.652,
+          "runnable_wait_ms": 0.0,
+          "schedules": 0,
+          "boundary_read_ms": 0.081
+        },
+        "client_wait": {
+          "wall_ms": 160.333,
+          "thread_cpu_ms": 1.857,
+          "runnable_wait_ms": 9.063,
+          "schedules": 3,
+          "boundary_read_ms": 0.064
+        },
+        "server_handler": {
+          "wall_ms": 145.851,
+          "thread_cpu_ms": 62.985,
+          "runnable_wait_ms": 82.866,
+          "schedules": 39,
+          "boundary_read_ms": 0.091
+        },
+        "agent": {
+          "wall_ms": 144.908,
+          "thread_cpu_ms": 62.042,
+          "runnable_wait_ms": 82.866,
+          "schedules": 39,
+          "boundary_read_ms": 0.121
+        }
+      }
+    },
+    {
+      "game": "asteroid_capitalist",
+      "frame": 20,
+      "tool": "sequence",
+      "relay_ms": 510.547,
+      "missed": [
+        24,
+        28
+      ],
+      "intervals": {
+        "request_preparation": 0.495,
+        "gateway_before_predict": 0.033,
+        "client_before_send": 0.04,
+        "client_send_to_server_handler": 495.076,
+        "server_before_observation": 0.424,
+        "rebuild_observation": 0.057,
+        "before_agent": 0.04,
+        "agent": 13.188,
+        "after_agent_on_server": 0.251,
+        "server_return_to_client": 0.719,
+        "client_after_return": 0.078
+      },
+      "scheduler": {
+        "request_preparation": {
+          "wall_ms": 0.495,
+          "thread_cpu_ms": 0.495,
+          "runnable_wait_ms": 0.0,
+          "schedules": 0,
+          "boundary_read_ms": 0.171
+        },
+        "client_wait": {
+          "wall_ms": 509.754,
+          "thread_cpu_ms": 0.552,
+          "runnable_wait_ms": 4.783,
+          "schedules": 4,
+          "boundary_read_ms": 0.054
+        },
+        "server_handler": {
+          "wall_ms": 13.959,
+          "thread_cpu_ms": 2.77,
+          "runnable_wait_ms": 11.102,
+          "schedules": 2,
+          "boundary_read_ms": 0.103
+        },
+        "agent": {
+          "wall_ms": 13.188,
+          "thread_cpu_ms": 1.997,
+          "runnable_wait_ms": 11.102,
+          "schedules": 2,
+          "boundary_read_ms": 0.059
+        }
+      }
+    }
+  ],
+  "slowest_by_game": {
+    "off_line": {
+      "game": "off_line",
+      "frame": 500,
+      "tool": "sequence",
+      "relay_ms": 187.028,
+      "missed": [
+        504
+      ],
+      "intervals": {
+        "request_preparation": 164.115,
+        "gateway_before_predict": 0.046,
+        "client_before_send": 0.047,
+        "client_send_to_server_handler": 4.602,
+        "server_before_observation": 0.483,
+        "rebuild_observation": 0.07,
+        "before_agent": 0.036,
+        "agent": 15.985,
+        "after_agent_on_server": 0.208,
+        "server_return_to_client": 0.832,
+        "client_after_return": 0.079
+      },
+      "scheduler": {
+        "request_preparation": {
+          "wall_ms": 164.115,
+          "thread_cpu_ms": 157.164,
+          "runnable_wait_ms": 5.204,
+          "schedules": 6,
+          "boundary_read_ms": 0.517
+        },
+        "client_wait": {
+          "wall_ms": 22.216,
+          "thread_cpu_ms": 0.497,
+          "runnable_wait_ms": 0.384,
+          "schedules": 1,
+          "boundary_read_ms": 0.054
+        },
+        "server_handler": {
+          "wall_ms": 16.782,
+          "thread_cpu_ms": 3.425,
+          "runnable_wait_ms": 13.357,
+          "schedules": 1,
+          "boundary_read_ms": 0.068
+        },
+        "agent": {
+          "wall_ms": 15.985,
+          "thread_cpu_ms": 2.627,
+          "runnable_wait_ms": 13.357,
+          "schedules": 1,
+          "boundary_read_ms": 0.058
+        }
+      }
+    },
+    "blarglike": {
+      "game": "blarglike",
+      "frame": 12,
+      "tool": "skip",
+      "relay_ms": 176.049,
+      "missed": [
+        16
+      ],
+      "intervals": {
+        "request_preparation": 0.736,
+        "gateway_before_predict": 0.038,
+        "client_before_send": 0.047,
+        "client_send_to_server_handler": 9.609,
+        "server_before_observation": 0.598,
+        "rebuild_observation": 0.043,
+        "before_agent": 0.03,
+        "agent": 163.932,
+        "after_agent_on_server": 0.25,
+        "server_return_to_client": 0.559,
+        "client_after_return": 0.066
+      },
+      "scheduler": {
+        "request_preparation": {
+          "wall_ms": 0.736,
+          "thread_cpu_ms": 0.736,
+          "runnable_wait_ms": 0.0,
+          "schedules": 0,
+          "boundary_read_ms": 0.118
+        },
+        "client_wait": {
+          "wall_ms": 175.021,
+          "thread_cpu_ms": 1.903,
+          "runnable_wait_ms": 1.452,
+          "schedules": 5,
+          "boundary_read_ms": 0.108
+        },
+        "server_handler": {
+          "wall_ms": 164.853,
+          "thread_cpu_ms": 154.316,
+          "runnable_wait_ms": 10.534,
+          "schedules": 9,
+          "boundary_read_ms": 0.105
+        },
+        "agent": {
+          "wall_ms": 163.932,
+          "thread_cpu_ms": 153.395,
+          "runnable_wait_ms": 10.534,
+          "schedules": 9,
+          "boundary_read_ms": 0.068
+        }
+      }
+    },
+    "cavebots": {
+      "game": "cavebots",
+      "frame": 304,
+      "tool": "click",
+      "relay_ms": 50.64,
+      "missed": [],
+      "intervals": {
+        "request_preparation": 0.557,
+        "gateway_before_predict": 0.032,
+        "client_before_send": 0.041,
+        "client_send_to_server_handler": 9.37,
+        "server_before_observation": 0.482,
+        "rebuild_observation": 0.04,
+        "before_agent": 0.032,
+        "agent": 38.341,
+        "after_agent_on_server": 0.203,
+        "server_return_to_client": 1.352,
+        "client_after_return": 0.066
+      },
+      "scheduler": {
+        "request_preparation": {
+          "wall_ms": 0.557,
+          "thread_cpu_ms": 0.557,
+          "runnable_wait_ms": 0.0,
+          "schedules": 0,
+          "boundary_read_ms": 0.095
+        },
+        "client_wait": {
+          "wall_ms": 49.82,
+          "thread_cpu_ms": 0.95,
+          "runnable_wait_ms": 0.339,
+          "schedules": 1,
+          "boundary_read_ms": 0.082
+        },
+        "server_handler": {
+          "wall_ms": 39.097,
+          "thread_cpu_ms": 7.427,
+          "runnable_wait_ms": 31.67,
+          "schedules": 4,
+          "boundary_read_ms": 0.092
+        },
+        "agent": {
+          "wall_ms": 38.341,
+          "thread_cpu_ms": 6.67,
+          "runnable_wait_ms": 31.67,
+          "schedules": 4,
+          "boundary_read_ms": 0.085
+        }
+      }
+    },
+    "asteroid_capitalist": {
+      "game": "asteroid_capitalist",
+      "frame": 20,
+      "tool": "sequence",
+      "relay_ms": 510.547,
+      "missed": [
+        24,
+        28
+      ],
+      "intervals": {
+        "request_preparation": 0.495,
+        "gateway_before_predict": 0.033,
+        "client_before_send": 0.04,
+        "client_send_to_server_handler": 495.076,
+        "server_before_observation": 0.424,
+        "rebuild_observation": 0.057,
+        "before_agent": 0.04,
+        "agent": 13.188,
+        "after_agent_on_server": 0.251,
+        "server_return_to_client": 0.719,
+        "client_after_return": 0.078
+      },
+      "scheduler": {
+        "request_preparation": {
+          "wall_ms": 0.495,
+          "thread_cpu_ms": 0.495,
+          "runnable_wait_ms": 0.0,
+          "schedules": 0,
+          "boundary_read_ms": 0.171
+        },
+        "client_wait": {
+          "wall_ms": 509.754,
+          "thread_cpu_ms": 0.552,
+          "runnable_wait_ms": 4.783,
+          "schedules": 4,
+          "boundary_read_ms": 0.054
+        },
+        "server_handler": {
+          "wall_ms": 13.959,
+          "thread_cpu_ms": 2.77,
+          "runnable_wait_ms": 11.102,
+          "schedules": 2,
+          "boundary_read_ms": 0.103
+        },
+        "agent": {
+          "wall_ms": 13.188,
+          "thread_cpu_ms": 1.997,
+          "runnable_wait_ms": 11.102,
+          "schedules": 2,
+          "boundary_read_ms": 0.059
+        }
+      }
+    }
+  }
+}

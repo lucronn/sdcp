@@ -350,6 +350,8 @@ jobs:
           diff -u "$study/linux-one-thread.json" "$RUNNER_TEMP/floor-49-one-thread-circuit.json"
           "$py" "$study/floor-52/routes.py" > "$RUNNER_TEMP/floor-52-routes.json"
           diff -u "$study/floor-52/measurements.json" "$RUNNER_TEMP/floor-52-routes.json"
+          "$py" "$study/scheduler/check.py" benchmarks "$study/scheduled-circuit" "$study/scheduler/linux.json.gz" > "$RUNNER_TEMP/floor-49-scheduler.json"
+          diff -u "$study/scheduler/linux-result.json" "$RUNNER_TEMP/floor-49-scheduler.json"
           "$py" "$study/dated.py" april > "$RUNNER_TEMP/floor-49-april.json"
           diff -u "$study/april-result.json" "$RUNNER_TEMP/floor-49-april.json"
       - name: Follow the two July retries to the battery and check four-game delivery
