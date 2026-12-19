@@ -4,6 +4,10 @@
 
 After 1,845 identical decisions, the trial took the flower from the other side. It picked up a battery and two more flowers before leaving the room with 14 charge. The previous player had five. The trial reached floor 54 instead of 52, scored 4,266 instead of 4,056 and delivered all 2,999 decisions in the ten-minute practice. [Watch both runs (13 seconds)](benchmarks/maze-intercept-exit/played.mp4) · [Check the original game pictures and receipts](benchmarks/maze-intercept-exit#the-ten-minute-july-result)
 
+## April matched all 2,999 decisions after the July maze improvement
+
+The 4,266-point July notebook reproduced every picture and action of the 352-point April game. Its Linux four-game circuit delivered 595 of 596 decisions. The one missing slot followed a 182 ms maze reply. [April score and full-game comparison](benchmarks/maze-intercept-exit/mac-april.json) · [Linux circuit](benchmarks/maze-intercept-exit/linux-circuit.json)
+
 ## One click accounted for 37 missing asteroid turns
 
 Six Linux runs received the same title picture and clicked the same button. Five clicks came back in 8–66 ms. One took 7.51 seconds. The next decision arrived 37 slots late. [See the picture and the six timings](benchmarks/flight-opening-relay/opening-times.png) · [Check the original organizer receipts](benchmarks/flight-opening-relay)

@@ -17,3 +17,11 @@ On the Mac the parent reproduced all 1,850 July controls through the award. The 
 Run `python fork.py` to check the original board, the two modeled probabilities and both exit walks. Rebuild the separate notebook with the [shared builder](../racing-reserve/build.py), the [parent participant](../maze-flower-approach) and `--patch catch.patch`. Use the [runtime extractor](../maze-exact-reuse/selected-notebook/extract_runtime.py) on the actual host. Run `history.py` with its native runtime, organizer SDK directory, repository benchmarks directory and role. [Notebook identities](identity.json)
 
 On Debian the notebook rebuilt to the same identity. Its eight focused tests and 53 existing tests passed. Both action histories and the floor-50 opportunity report matched the Mac files byte for byte. [Cross-host receipts](native.json) · [Original test output](native)
+
+## April and the Linux circuit
+
+The new notebook reproduced all 2,999 original game pictures and all 2,999 selected actions in April. Both finished at 352 points, floor 16 with 22 food. The April trial passed every delivery check. [Full April comparison](mac-april.json) · [Game pictures and organizer output](mac-april)
+
+The ordinary Linux four-game run delivered 595 of 596 decisions. Racing, Cavebots and Asteroid Capitalist each delivered 149. The maze received 148. The right arrow on frame 512 took 181.896 ms to return and frame 516 went missing. The pictures and ledgers showed 169 racing points, 20 maze points, at least 29 seconds of Cavebots battle and 550 asteroid dollars. The notebook has yet to meet the clean Linux circuit requirement. [Linux score and missing turn](linux-circuit.json) · [Original circuit](linux-circuit)
+
+The July peak also explains where the maze player ran out. On floor 54 it had two charge. The nearest flower and battery were each ten walking steps away, and the stairs were eleven. A stationary route to the stairs with one charge remaining required twelve at entry. The player stepped left twice and reached zero. [Both original room openings and the final HUD](last-room.json) · [Remeasure the board](last_room.py)

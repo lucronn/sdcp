@@ -11,13 +11,14 @@ from compare import action, read_game
 DATES = {"april": ("2026-04-17", 352), "september": ("2026-09-16", 1504), "july": ("2026-07-23", 3578)}
 
 
-def read_pair(name, folder):
+def read_pair(name, folder, candidate_identity=None):
     ids = json.loads((HERE / "identity.json").read_bytes())
+    entrant = json.loads(candidate_identity.read_bytes()) if candidate_identity is not None else ids
     day, minimum = DATES[name]
     selected = (HERE.parent / "maze-flower-response/july-control" if name == "july"
                 else HERE.parent / "maze-next-floor" / (name + "-control-repeat"))
     parent, previous = read_game(selected, day, ids["selected"], ids["selected_agent"])
-    trial, played = read_game(folder, day, ids["candidate"], ids["candidate_agent"])
+    trial, played = read_game(folder, day, entrant["candidate"], entrant["candidate_agent"])
     assert (parent["seed"], parent["opening_layout"]) == (trial["seed"], trial["opening_layout"])
     assert parent["peak"] == (minimum - 1 if name == "july" else minimum)
     old = {r["frame"]: r for r in previous}
@@ -62,5 +63,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("name", choices=DATES)
     parser.add_argument("folder", nargs="?", type=Path)
+    parser.add_argument("--candidate-identity", type=Path, help="Frozen notebook and agent identity for this trial.")
     args = parser.parse_args()
-    print(json.dumps(read_pair(args.name, args.folder or HERE / args.name), indent=2))
+    print(json.dumps(read_pair(args.name, args.folder or HERE / args.name, args.candidate_identity), indent=2))
