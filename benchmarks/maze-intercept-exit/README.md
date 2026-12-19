@@ -31,3 +31,5 @@ Those 148 Linux maze observations and all their actions also matched an earlier 
 ## September qualification
 
 The trial received all 2,999 decisions in ten game minutes. It reached floor 32 with 47 food, the same 1,504-point picture as the selected notebook. Their first 1,034 pictures and controls matched. On frame 4,140 the selected run missed a turn and the trial received it. July, April and September now all meet the dated practice score and delivery requirements. The Linux four-game run still has the single missing maze turn above. [Compare both full games](mac-september.json) · [Original September evidence](mac-september)
+
+The Mac four-game check delivered all 596 turns with zero errors, refused or replaced actions, or drops. It recorded 169 racing points, 20 maze points, at least 29 seconds of Cavebots battle and 540 asteroid dollars. With 595 of 596 turns on Linux, I kept the existing selected notebook. [Mac circuit and receipts](mac-circuit.json) · [Original game evidence](mac-circuit)

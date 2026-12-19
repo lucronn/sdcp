@@ -385,6 +385,8 @@ jobs:
           diff -u benchmarks/maze-intercept-exit/mac-september.json "$RUNNER_TEMP/maze-intercept-september.json"
           "$py" benchmarks/maze-next-refill/circuit.py benchmarks/maze-intercept-exit/linux-circuit --identities benchmarks/maze-intercept-exit/identity.json > "$RUNNER_TEMP/maze-intercept-linux.json"
           diff -u benchmarks/maze-intercept-exit/linux-circuit.json "$RUNNER_TEMP/maze-intercept-linux.json"
+          "$py" benchmarks/maze-next-refill/circuit.py benchmarks/maze-intercept-exit/mac-circuit --identities benchmarks/maze-intercept-exit/identity.json > "$RUNNER_TEMP/maze-intercept-mac.json"
+          diff -u benchmarks/maze-intercept-exit/mac-circuit.json "$RUNNER_TEMP/maze-intercept-mac.json"
           "$py" benchmarks/maze-intercept-exit/linux_late.py > "$RUNNER_TEMP/maze-intercept-linux-512.json"
           diff -u benchmarks/maze-intercept-exit/linux-frame-512.json "$RUNNER_TEMP/maze-intercept-linux-512.json"
           "$py" benchmarks/maze-startup-strip/check.py benchmarks/maze-startup-strip/mac-pairs.json.gz > "$RUNNER_TEMP/maze-start-strip-replay.json"

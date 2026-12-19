@@ -6,7 +6,7 @@ After 1,845 identical decisions, the trial took the flower from the other side. 
 
 ## The 4,266-point player passes all three maze dates
 
-The same notebook received all 2,999 turns in each ten-minute game. It scored 4,266 in July, 352 in April and 1,504 in September. The September finish matched the selected player’s score picture exactly. One missing turn in the Linux four-game test still holds up promotion. [September game and comparison](benchmarks/maze-intercept-exit/mac-september.json) · [The four Linux timings for that turn](benchmarks/maze-intercept-exit/linux-frame-512.json)
+The same notebook received all 2,999 turns in each ten-minute game. It scored 4,266 in July, 352 in April and 1,504 in September. The September finish matched the selected player’s score picture exactly. The four-game check delivered 596 of 596 on Mac and 595 on Linux. I kept the existing selected notebook. [Mac circuit](benchmarks/maze-intercept-exit/mac-circuit.json) [September game and comparison](benchmarks/maze-intercept-exit/mac-september.json) · [The four Linux timings for that turn](benchmarks/maze-intercept-exit/linux-frame-512.json)
 
 ## Skip eleven unused flight picture jobs at startup
 
