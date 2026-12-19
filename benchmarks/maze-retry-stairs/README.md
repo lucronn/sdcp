@@ -30,4 +30,6 @@ Both April players issued the same **1,520 keypresses** in the same order and sh
 
 The September pair issued the same 1,051 keys to the same 1,504-point picture. The trial reached it 3.4 seconds earlier. Sixteen matched staircase crossings account for 3.2 seconds. The two games also missed different scheduled decisions. The linked checks identify each crossing from consecutive decisions, accepted inputs, the charge change and the next room's board. The detailed date comparisons above retain the original pictures of the first registered crossing on each date. [September timings](september-keys.json) · [Recalculate both comparisons](keypresses.py)
 
+The July pair issued the same 1,062 keys through the identical 3,577-point picture. The trial got there at 353.0 game seconds, 0.4 seconds before the selected player. Two matched staircase crossings account for that lead. Two other 0.2-second timing changes canceled each other out. The selected notebook missed frame 1,584 and the trial missed frame 2,740. At the first measured staircase they started from the same JPEG and reached the same floor-four board in 0.8 and 0.6 seconds respectively. [July keypresses](july-keys.json) · [Original July crossings](full-july.json)
+
 ![Lead in game seconds at each corresponding keypress up to the identical peak picture](time-to-peak.png)

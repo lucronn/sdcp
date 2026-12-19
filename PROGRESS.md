@@ -35,6 +35,8 @@ On the same April game picture the trial reached the next floor 0.2 game seconds
 
 Across the whole April game both players issued the same 1,520 keys through the same 352-point picture. The trial reached it **5.4 game seconds earlier**. Twenty-three measured staircase crossings account for 4.6 seconds. On September’s 1,051-key sequence the trial reached the same 1,504-point picture 3.4 seconds earlier. [See the lead at each keypress](benchmarks/maze-retry-stairs/time-to-peak.png) · [Check the timing changes](benchmarks/maze-retry-stairs#time-to-the-same-score)
 
+In the ten-minute July pair, the same 1,062 keys reached the same 3,577-point picture 0.4 seconds earlier. Two verified staircase crossings account for the difference. Across the three dates the savings to the same peak were 5.4, 0.4 and 3.4 game seconds. [Compare the three courses](benchmarks/maze-retry-stairs/time-to-peak.png) · [Verify the July keys](benchmarks/maze-retry-stairs/july-keys.json)
+
 ## September matches 1,504 with every decision delivered
 
 The floor-49 trial reached floor 32 with 47 food, the same September score as the selected notebook. The trial received 2,999 of 2,999 turns. The selected run missed one. The three-date peaks for the trial are July 4,056, April 336 and September 1,504. April and Linux delivery are still below their thresholds. [Inspect the September game](benchmarks/maze-flower-rescue/september-result.json) · [Track qualification](https://github.com/lucronn/sdcp/issues/35)

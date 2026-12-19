@@ -10,7 +10,7 @@ HERE=Path(__file__).resolve().parent
 fig,ax=plt.subplots(figsize=(9,4.4),layout="constrained")
 fig.patch.set_facecolor("#faf8f2")
 ax.set_facecolor("#faf8f2")
-for day,color in (("april","#175d54"),("september","#825031")):
+for day,color in (("april","#175d54"),("july","#315d92"),("september","#825031")):
     r=json.loads((HERE/(day+"-keys.json")).read_bytes())
     timestamps=[0];lead=[0]
     for change in r["changes"]:

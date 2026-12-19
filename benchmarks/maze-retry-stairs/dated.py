@@ -1,4 +1,4 @@
-"""Verify the registered first staircase and the final scores in two full date pairs."""
+"""Verify the registered first staircase and the final scores in the full dated pairs."""
 import json
 from pathlib import Path
 import sys
@@ -11,10 +11,12 @@ from compare import action, read_game
 
 
 def check(name, root):
-    date={"april":"2026-04-17","september":"2026-09-16"}[name]
+    date={"april":"2026-04-17","july":"2026-07-23","september":"2026-09-16"}[name]
     ids=json.loads((HERE/"identity.json").read_bytes())
     case=json.loads((HERE/"opportunities.json").read_bytes())[name]["verified"][0]
-    historical=game(HERE.parent/"maze-next-floor"/(name+"-control-repeat"))
+    historical_folder = (HERE.parent/"maze-flower-response/july-control" if name=="july"
+                         else HERE.parent/"maze-next-floor"/(name+"-control-repeat"))
+    historical=game(historical_folder)
     source=next(r for r in historical["turns"] if r["frame"]==case["frame"])
     steps=(case["first"],case["second"])
     sides={}
