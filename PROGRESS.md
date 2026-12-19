@@ -6,9 +6,13 @@ A step sideways moved a far pillar three pixels and a nearby crate edge 16 pixel
 
 ## Six moves for a battery that saved no charge
 
+Two 220-second April practices scored 234 and 247. I checked whether the new battery rule earned the difference. On the 1,096 inputs the trial actually received, both notebooks issued **exactly the same controls**. The runs had missed different decisions. A separate Linux practice ran out of wall time at 195.2 seconds and both notebooks reproduced its 974 controls. [See both proposed changes](benchmarks/maze-battery-distance/short-decisions.png) · [Scores and delivery](benchmarks/maze-battery-distance/short-pair.json) · [Linux receipt](benchmarks/maze-battery-distance/linux-partial.json)
+
 The April maze player walked six moves through a battery and reached the stairs with 47 charge. Two moves could have left it with the same 47. On another floor a longer walk picked up two flowers. The new trial skips the first detour and keeps the second in replay. Mac and Linux agree on its first changed arrow at 211.6 seconds. [Three measured routes](benchmarks/maze-battery-distance) · [Practice criteria](https://github.com/lucronn/sdcp/issues/33#issuecomment-7860277515)
 
 ## The maze player expected a flower on the stairs
+
+On the fresh July board, both notebooks reached floor 49 with 73 food for **3,577 points**. The selected notebook delivered all 2,999 decisions. The trial missed five and its learned flower rule chose no arrows. The original score pictures match. [Compare the two July practices](benchmarks/maze-flower-response/july-score.json) · [See the score](benchmarks/maze-flower-response/july/pictures/651e6aaf1ba08d3bb23f8666d7208a69a0b389ab071bfbdbde72a1cc30f3da88.jpg)
 
 The trial went left. The selected player went down. They rejoined **0.8 seconds later** and picked up the same flower at exactly **172.4 seconds**. The trial had learned from two flowers that moved onto open floor. This time it expected one to land on stairs. I checked 365 earlier flower moves. All landed on open floor. The full April practice scored **352** for the trial and **352** for the selected notebook. [Ten-minute score and delivery](benchmarks/maze-flower-response/april-score.json) · [See the fork and pickup](benchmarks/maze-flower-response/first-turn.png) · [Check the original game pictures and controls](benchmarks/maze-flower-response)
 

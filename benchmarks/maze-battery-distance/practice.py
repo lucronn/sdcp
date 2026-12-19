@@ -1,4 +1,4 @@
-"""Keep original game pictures when the frozen battery fallback changes an issued arrow."""
+"""Keep original game pictures and the final control when the battery fallback changes its proposal."""
 
 from collections import deque
 import json
