@@ -255,6 +255,10 @@ jobs:
           diff -u "$revised/status-reads.json" "$RUNNER_TEMP/revised-status.json"
           "$py" "$revised/check_outcomes.py" > "$RUNNER_TEMP/revised-outcomes.json"
           diff -u "$revised/results.json" "$RUNNER_TEMP/revised-outcomes.json"
+          "$py" "$toggle/check_practice.py" "$toggle/linux-circuit" "$toggle/identity.json" > "$RUNNER_TEMP/toggle-linux-circuit.json"
+          diff -u "$toggle/linux-circuit/results.json" "$RUNNER_TEMP/toggle-linux-circuit.json"
+          "$py" "$toggle/split-grid-lines/check_borders.py" > "$RUNNER_TEMP/toggle-split-borders.json"
+          diff -u "$toggle/split-grid-lines/borders.json" "$RUNNER_TEMP/toggle-split-borders.json"
       - name: Check the two ten-minute maze games and the witnessed charge forecasts
         run: |
           study=benchmarks/maze-charge-shortage

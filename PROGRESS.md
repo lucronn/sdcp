@@ -8,6 +8,8 @@ The revised player finished the old 4 × 4 puzzle in 18 clicks and a fresh one i
 
 The selected player scored 10,030 on April 24. The July-tuned trial scored 7,008. Their first 2,435 pictures and moves matched. Then they faced the same corridor with 14 charge and went opposite ways. The selected player reached the next floor with 12 charge, the trial with two. Both received all 2,999 turns. [Original game pictures and the two routes](benchmarks/maze-week-later)
 
+On July 30 the two players matched on every picture and move for ten minutes. Both scored 528. On their first arrival at floor 22 they had eight charge and the nearest battery was 14 steps away. [The floor and its next eight moves](benchmarks/maze-week-later/#july-30)
+
 ## Learning a new puzzle from clicks
 
 The selected contestant waited on a 3 × 3 light puzzle. A new trial learned what each click changed and lit all nine squares in 10 moves. A 4 × 4 animation erased its memory of 13 moves, and a cursor obscured a line on the 5 × 5. I kept both failures. [Every input and the game's own move counters](benchmarks/pictured-toggle-puzzle) · [The follow-up test](https://github.com/lucronn/sdcp/issues/37)
