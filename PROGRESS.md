@@ -1,5 +1,9 @@
 # Progress log
 
+## Why the July player stopped at floor 49
+
+With seven charge, going down still offered a 17-step route through two batteries. The player went left for a flower and ran out. I checked the same kind of gamble across three games. Five of eight collected food. Those five gave up an exit worth one charge, while the floor-49 decision gave up two. [See all eight outcomes](benchmarks/maze-flower-rescue) · [Follow the score test](https://github.com/lucronn/sdcp/issues/35)
+
 ## Remembering a battery from the previous attempt
 
 In July the selected player reached a room with two charge. The nearest battery was three moves away. It had seen that room before. I built a notebook that carries the price back to the fork. After 2,233 matching July decisions, both native builds turned down where the selected player went up. I registered the full-game test and queued a fresh July run. [See the two choices](benchmarks/maze-next-refill/junctions.json) · [Follow the fresh comparison](https://github.com/lucronn/sdcp/issues/34)

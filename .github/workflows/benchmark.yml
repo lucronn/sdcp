@@ -319,6 +319,11 @@ jobs:
           "$RUNNER_TEMP/ship-motion/bin/python" "$study/junctions.py" > "$RUNNER_TEMP/july-refill-junctions.json"
           diff -u "$study/junctions.json" "$RUNNER_TEMP/july-refill-junctions.json"
           cmp "$study/mac-first.json" "$study/linux-first.json"
+      - name: Recalculate the floor-49 exit and follow the eight flower gambles
+        run: |
+          study=benchmarks/maze-flower-rescue
+          "$RUNNER_TEMP/ship-motion/bin/python" "$study/check.py" > "$RUNNER_TEMP/floor-49-gambles.json"
+          diff -u "$study/results.json" "$RUNNER_TEMP/floor-49-gambles.json"
   replay:
     runs-on: ubuntu-latest
     steps:

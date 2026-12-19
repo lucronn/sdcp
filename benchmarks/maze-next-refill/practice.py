@@ -20,7 +20,9 @@ def reference_states(reference):
     for row in game["turns"]:
         if row["frame"] in (8936, 11176):
             hud = row["hud"]
-            wanted[(row["maze_tiles"], hud["floor"], hud["nutrients"], hud["battery"])] = row["frame"]
+            wanted[
+                (row["maze_tiles"], hud["floor"], hud["nutrients"], hud["battery"])
+            ] = row["frame"]
     assert len(wanted) == 2
     return wanted
 
@@ -43,15 +45,21 @@ class CrossingPictures:
 
     def observe(self, frame, image, sample):
         floor = sample.floor if sample is not None else None
-        key = None if sample is None else (sample.cells, floor, sample.food, sample.charge)
+        key = (
+            None
+            if sample is None
+            else (sample.cells, floor, sample.food, sample.charge)
+        )
         match = self.wanted.get(key)
         junction = match is not None and match != self.previous_match
         entering = floor in (8, 9, 10) and floor != self.previous_floor
-        if junction or entering:
+        peak_floor = floor == 49 and floor != self.previous_floor
+        if junction or entering or peak_floor:
             for earlier in self.recent:
                 self.save(earlier)
-            self.through = max(self.through, frame + (400 if junction else 8))
-        if frame <= self.through or any(abs(frame-f) <= 16 for f in self.centers):
+            span = 400 if junction else 100 if peak_floor else 8
+            self.through = max(self.through, frame + span)
+        if frame <= self.through or any(abs(frame - f) <= 16 for f in self.centers):
             self.save(image)
         self.recent.append(image)
         if floor is not None:
@@ -60,7 +68,9 @@ class CrossingPictures:
 
 
 def main():
-    project, official, book, output, reference = (Path(p).resolve() for p in sys.argv[1:6])
+    project, official, book, output, reference = (
+        Path(p).resolve() for p in sys.argv[1:6]
+    )
     day = date.fromisoformat(sys.argv[6])
     sys.path[:0] = [str(project), str(official)]
     import practice_notebook as practice
@@ -71,12 +81,20 @@ def main():
 
         def retain(observer, log, packet, reply, elapsed_ms):
             record(observer, log, packet, reply, elapsed_ms)
-            pictures.observe(packet["frame"], packet["image"], observer.maze_motion.last)
+            pictures.observe(
+                packet["frame"], packet["image"], observer.maze_motion.last
+            )
 
         practice.Observations.record = retain
     args = SimpleNamespace(
-        notebook=book, output=output, games="blarglike", minutes=10, practice_date=day,
-        hash_frames=True, maze_motion=True, reuse_tool_catalog=True,
+        notebook=book,
+        output=output,
+        games="blarglike",
+        minutes=10,
+        practice_date=day,
+        hash_frames=True,
+        maze_motion=True,
+        reuse_tool_catalog=True,
     )
     practice.practice(args, official)
 
