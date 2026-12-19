@@ -1,14 +1,19 @@
 # Progress log
 
+## Returning to a ladder in Magadeath
+
+SDCP stepped left until a ladder rail moved ten pixels. It took two right steps, measuring after each one, and returned both rails to exactly their starting pixels in 7.62 seconds. In the same round a jump moved the near wall twice as far as the back wall. [Watch the round](benchmarks/barnyard-navigation/ladder-return/replay.mp4) · [Check the original game pictures](benchmarks/barnyard-navigation/ladder-return)
+
 ## Reading the score strip while the maze opens
 
 The Mac player used 80 ms of CPU through its first July move, down from 154 ms in five paired replays. September went from 133 to 70 ms. Both players returned every recorded move. Two fresh July games reached 20 points, with 75 versus 131 ms of CPU through the first arrow. [See the pictures and timing](benchmarks/maze-startup-strip) · [Check the live July games](benchmarks/maze-startup-strip/mac-july.json)
+
+In a fresh September pair, all 149 pictures and all 149 moves matched. Both players scored 36. CPU through the first arrow fell from 121 to 75 ms. [Inspect both September practices](benchmarks/maze-startup-strip/mac-september.json)
 
 ## One Space press in Magadeath
 
 SDCP respawned in the live browser game and jumped. The near wall moved 29 pixels, the far wall moved 17, and both were back at their starting heights by 5.62 seconds. In the hands-off run the near wall stayed still and a character blocked the far one. [Watch the measured jump](benchmarks/barnyard-navigation/two-wall-jump/jump.gif) · [Check the original pictures](benchmarks/barnyard-navigation/two-wall-jump)
 
-In a fresh September pair, all 149 pictures and all 149 moves matched. Both players scored 36. CPU through the first arrow fell from 121 to 75 ms. [Inspect both September practices](benchmarks/maze-startup-strip/mac-september.json)
 
 ## Two more measured staircase crossings
 
