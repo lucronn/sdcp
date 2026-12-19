@@ -23,3 +23,11 @@ In September the two players saw the same starting picture on different frames. 
 ![Both participants 0.6 game seconds after starting the pictured April and September stair crossings](full-stairs.png)
 
 The new-floor board and all four displayed counters match within each pair. The checked windows start at the earliest matching registered approach in each ledger. The April players later encountered the same setup again outside the saved picture window. The checker records which original pictures are available. [Original score and crossing images, game ledgers and Parquet rows](full) · [Verification script](dated.py)
+
+## Time to the same score
+
+Both April players issued the same **1,520 keypresses** in the same order and showed the same 352-point JPEG at their peak. The selected player got there at 584.4 game seconds. The trial got there at 579.0, a **5.4-second lead**. The action logs and HUD readings verify 23 faster staircase crossings with matching starting and arrival boards. Those crossings account for 4.6 seconds. Two other changes in key timing account for the remaining 0.8 seconds. Every scheduled decision arrived in both games. [All 25 timing changes](april-keys.json)
+
+The September pair issued the same 1,051 keys to the same 1,504-point picture. The trial reached it 3.4 seconds earlier. Sixteen matched staircase crossings account for 3.2 seconds. The two games also missed different scheduled decisions. The linked checks identify each crossing from consecutive decisions, accepted inputs, the charge change and the next room's board. The detailed date comparisons above retain the original pictures of the first registered crossing on each date. [September timings](september-keys.json) · [Recalculate both comparisons](keypresses.py)
+
+![Lead in game seconds at each corresponding keypress up to the identical peak picture](time-to-peak.png)
