@@ -1,0 +1,35 @@
+--- tile_toggle.py
++++ tile_toggle.py
+@@ -29,9 +29,18 @@
+     # line can hide a few samples, so bridge only short holes in the stripe.
+     line = np.minimum(np.abs(gray[2:-2] - gray[:-4]), np.abs(gray[2:-2] - gray[4:])) >= 22
+     groups = defaultdict(list)
++    split_lines = []
+     for pos in np.flatnonzero(line.sum(axis=1) >= 39):
+         ink = np.flatnonzero(line[pos])
+-        for segment in np.split(ink, np.flatnonzero(np.diff(ink) > 6) + 1):
++        segments = np.split(ink, np.flatnonzero(np.diff(ink) > 6) + 1)
++        for left, right in zip(segments, segments[1:]):
++            start, end = int(left[0]), int(right[-1])
++            span = end - start + 1
++            gap = int(right[0]) - int(left[-1]) - 1
++            if (min(len(left), len(right)) >= .12 * span
++                    and len(left) + len(right) >= .85 * span and gap <= .08 * span):
++                split_lines.append((start, end, int(pos) + 2))
++        for segment in segments:
+             start, end = int(segment[0]), int(segment[-1])
+             if end - start < 45 or len(segment) < .79 * (end - start):
+                 continue
+@@ -42,6 +51,12 @@
+         # most of the stripe must still line up with the complete borders.
+         start, end = ends
+         interior = set(points)
++        # Complete neighboring stripes supply the endpoints. Both pieces of an
++        # interrupted line must be visible on the same image row or column.
++        for first, last, position in split_lines:
++            if (points[0] < position < points[-1] and
++                    abs(first - start) <= 3 and abs(last - end) <= 3):
++                interior.add(position)
+         for (short_start, short_end), measured in groups.items():
+             if (short_start < start-3 or short_end > end+3 or
+                     short_end-short_start < (end-start)*.70 or

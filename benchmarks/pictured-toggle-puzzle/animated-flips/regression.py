@@ -33,8 +33,8 @@ def source(folder):
             yield im,obs,row
 
 
-def check():
-    fixed=revised()
+def check(fixed=None):
+    fixed = revised() if fixed is None else fixed
     old,updated=previous.TogglePuzzle(True),fixed.TogglePuzzle(True)
     events=list(source(HERE.parent/"4x4"))
     reset=split=None
