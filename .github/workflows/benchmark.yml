@@ -286,6 +286,17 @@ jobs:
             "$py" "$toggle/compare_practice.py" "$split/selected-mac" "$series/mac-circuit" > "$RUNNER_TEMP/mac-comparison.json"
             diff -u "$series/mac-circuit/comparison.json" "$RUNNER_TEMP/mac-comparison.json"
           done
+      - name: Replay first-click diagrams, both interrupted games and the organizer circuits
+        run: |
+          study=benchmarks/pictured-toggle-puzzle/tile-diagrams
+          py="$RUNNER_TEMP/ship-motion/bin/python"
+          "$py" -m unittest discover -s "$study" -p 'test_*.py'
+          "$py" "$study/check_archives.py" > "$RUNNER_TEMP/diagrams-archive.json"
+          diff -u "$study/archived.json" "$RUNNER_TEMP/diagrams-archive.json"
+          "$py" "$study/make_replay.py" --check > "$RUNNER_TEMP/diagram-move.json"
+          diff -u "$study/pictured-click.json" "$RUNNER_TEMP/diagram-move.json"
+          RECHECK_PUZZLE_OCR=1 "$py" "$study/check_qualification.py" > "$RUNNER_TEMP/diagrams-qualification.json"
+          diff -u "$study/qualification.json" "$RUNNER_TEMP/diagrams-qualification.json"
       - name: Recheck all sixteen fresh racing starts and the two four-game circuits
         run: |
           study=benchmarks/contest-image-start

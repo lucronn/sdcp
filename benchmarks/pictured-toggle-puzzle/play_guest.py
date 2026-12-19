@@ -11,10 +11,6 @@ from types import SimpleNamespace
 
 from PIL import Image
 
-from desktop.form_runtime import form_runtime_client
-from desktop.game_runtime import NativeSampler
-from desktop.input_client import InputClient
-
 
 def save_json(path, data):
     path.write_text(json.dumps(data, indent=2) + "\n")
@@ -28,7 +24,31 @@ def receipt(ack):
     return {key: ack[key] for key in ("seq", "emissions", "start_ns", "end_ns")}
 
 
+async def finish_run(client, result, output, clicks, count, started):
+    cleanup_errors = {}
+    try:
+        if client.lease:
+            result["release"] = receipt(await client.release())
+    except Exception as exc:
+        cleanup_errors["release"] = repr(exc)
+    try:
+        await client.close()
+    except Exception as exc:
+        cleanup_errors["close"] = repr(exc)
+    if cleanup_errors:
+        result["cleanup_errors"] = cleanup_errors
+    result.update(clicks=clicks, observations=count, seconds=round(time.monotonic() - started, 3))
+    save_json(output / "result.json", result)
+    print(json.dumps(result), flush=True)
+    if cleanup_errors and "error" not in result:
+        raise RuntimeError(f"Input cleanup failed: {cleanup_errors}")
+
+
 async def play(args):
+    from desktop.form_runtime import form_runtime_client
+    from desktop.game_runtime import NativeSampler
+    from desktop.input_client import InputClient
+
     sys.path[:0] = [str(args.runtime.resolve()), str(args.official.resolve())]
     from agent import Agent
     participant = Agent()
@@ -172,14 +192,7 @@ async def play(args):
             result["error"]=repr(exc)
             raise
         finally:
-            try:
-                if client.lease:
-                    result["release"] = receipt(await client.release())
-            finally:
-                await client.close()
-                result.update(clicks=clicks, observations=count, seconds=round(time.monotonic()-started,3))
-                save_json(args.out/"result.json",result)
-                print(json.dumps(result), flush=True)
+            await finish_run(client, result, args.out, clicks, count, started)
 
 
 if __name__ == "__main__":

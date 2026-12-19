@@ -1,0 +1,30 @@
+Traceback (most recent call last):
+  File "/home/sdcp/Projects/generalist-gaming-agent/runs/pictured-tile-diagrams-20261219/play_guest.py", line 128, in play
+    pointer = await client.send("events",events=[dict(type="pointer", x=px,y=py)])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sdcp/desktop/input_client.py", line 56, in send
+    if value['type'] != 'receipt': raise RuntimeError(value)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: {'v': 1, 'type': 'error', 'code': 'stale_lease', 'message': 'This connection has no active input lease'}
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/sdcp/Projects/generalist-gaming-agent/runs/pictured-tile-diagrams-20261219/play_guest.py", line 193, in <module>
+    asyncio.run(play(parser.parse_args()))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/asyncio/runners.py", line 205, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "/usr/lib/python3.14/asyncio/runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/lib/python3.14/asyncio/base_events.py", line 726, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "/home/sdcp/Projects/generalist-gaming-agent/runs/pictured-tile-diagrams-20261219/play_guest.py", line 179, in play
+    await client.close()
+  File "/opt/sdcp/desktop/input_client.py", line 63, in close
+    if self.heartbeat: await self.heartbeat
+                       ^^^^^^^^^^^^^^^^^^^^
+RuntimeError: {'v': 1, 'type': 'error', 'code': 'device_unavailable', 'message': 'Current compositor display geometry is unavailable'}

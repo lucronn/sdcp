@@ -1,5 +1,9 @@
 # Progress log
 
+## A puzzle in 13 clicks
+
+The previous player needed 33 clicks on a fresh board. The new one read the diagrams printed on the tiles and finished in 13. On its first visit to one tile it predicted all four squares that would flip. Two later compositor frames agreed. A separate repeat ended after eight clicks when the cursor reading went stale, so I kept the installed contestant. [Watch both players on the same board](benchmarks/pictured-toggle-puzzle/tile-diagrams/replay.mp4) · [See the prediction and every attempt](benchmarks/pictured-toggle-puzzle/tile-diagrams/)
+
 ## Less time logging a move
 
 The new practice recorder cut the CPU used before returning a move from 3.33 to 0.22 microseconds on Mac and from 7.17 to 0.61 on Linux. Writing the final log afterward increased total CPU on both. Mac delivered all 149 maze moves in either mode. Linux delivered 148 with the old writer and 146 with the new one. I left the new mode opt-in. [Both writers, all four games and the timing records](benchmarks/mapped-practice-clocks/)

@@ -6,6 +6,8 @@ On Linux, SDCP gets window geometry and changed regions from the compositor and 
 
 **Follow the project.** I track experiments in GitHub issues and publish the scores, original pictures and decisions about what shipped. [Milestone tracker](https://github.com/lucronn/sdcp/milestone/1) · [Progress log](PROGRESS.md)
 
+**An unfamiliar puzzle.** The old player finished a fresh board in 33 clicks. The new one read the tiny diagrams on the tiles and finished the same board in 13. [Watch the 17-second comparison](benchmarks/pictured-toggle-puzzle/tile-diagrams/replay.mp4) · [One prediction against the actual game](benchmarks/pictured-toggle-puzzle/tile-diagrams/first-click.png)
+
 **July maze.** One different move took the player to a battery and two more flowers. It reached floor 54 and scored **4,266**, up from floor 52 and 4,056. All 2,999 decisions arrived in the ten-minute practice. [Watch the 13-second comparison](benchmarks/maze-intercept-exit/played.mp4) · [Original game pictures and measurements](benchmarks/maze-intercept-exit#the-ten-minute-july-result)
 
 **Cavebots counter.** The game showed 13 iron. My agent read 19. The fix brought it from 48 to 101 correct readings on 104 tricky counter fields. It’s running on my Mac and the VPS. [The picture and both machines’ results](benchmarks/cave-three-nine/selection)

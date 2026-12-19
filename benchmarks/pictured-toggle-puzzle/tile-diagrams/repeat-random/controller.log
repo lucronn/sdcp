@@ -1,0 +1,23 @@
+{"stop": "interrupted", "error": "ValueError('Incomplete or stale geometry')", "release": {"seq": 42, "emissions": 0, "start_ns": "152027832422279", "end_ns": "152028081478576"}, "clicks": 8, "observations": 30, "seconds": 7.814}
+Traceback (most recent call last):
+  File "/home/sdcp/Projects/generalist-gaming-agent/runs/pictured-tile-diagrams-20261219/play_guest.py", line 188, in <module>
+    asyncio.run(play(parser.parse_args()))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/asyncio/runners.py", line 205, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "/usr/lib/python3.14/asyncio/runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/lib/python3.14/asyncio/base_events.py", line 726, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "/home/sdcp/Projects/generalist-gaming-agent/runs/pictured-tile-diagrams-20261219/play_guest.py", line 131, in play
+    cursor = (await view.geometry())["cursor"]
+              ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sdcp/desktop/game_runtime.py", line 263, in geometry
+    return await observe(self.bridge)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sdcp/desktop/text_readback.py", line 86, in observe
+    raise ValueError('Incomplete or stale geometry')
+ValueError: Incomplete or stale geometry
