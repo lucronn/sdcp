@@ -237,6 +237,8 @@ jobs:
           diff -u "$study/two-way-return/results.json" "$RUNNER_TEMP/barnyard-two-way-return.json"
           "$RUNNER_TEMP/ship-motion/bin/python" "$study/ladder-under-motion/verify.py" > "$RUNNER_TEMP/barnyard-moving-ladder.json"
           diff -u "$study/ladder-under-motion/results.json" "$RUNNER_TEMP/barnyard-moving-ladder.json"
+          "$RUNNER_TEMP/ship-motion/bin/python" "$study/fresh-arena-return/check_round.py" > "$RUNNER_TEMP/barnyard-fresh-return.json"
+          diff -u "$study/fresh-arena-return/results.json" "$RUNNER_TEMP/barnyard-fresh-return.json"
           toggle=benchmarks/pictured-toggle-puzzle
           "$RUNNER_TEMP/ship-motion/bin/python" "$toggle/test_tile_toggle.py"
           if ! command -v tesseract >/dev/null; then
@@ -272,6 +274,10 @@ jobs:
           done
           "$py" "$toggle/check_practice.py" "$revised/linux-circuit" "$revised/identity.json" > "$RUNNER_TEMP/revised-linux-circuit.json"
           diff -u "$revised/linux-circuit/results.json" "$RUNNER_TEMP/revised-linux-circuit.json"
+          for series in "$toggle" "$revised"; do
+            "$py" "$toggle/check_practice.py" "$series/mac-circuit" "$series/identity.json" > "$RUNNER_TEMP/mac-circuit.json"
+            diff -u "$series/mac-circuit/results.json" "$RUNNER_TEMP/mac-circuit.json"
+          done
       - name: Check the two ten-minute maze games and the witnessed charge forecasts
         run: |
           study=benchmarks/maze-charge-shortage
