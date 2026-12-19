@@ -1,0 +1,37 @@
+{
+  "processes": [
+    {
+      "-name": "sdcp",
+      "-accel": "kvm",
+      "-m": "6144",
+      "-smp": "4",
+      "-machine": "q35",
+      "own_worker": false
+    },
+    {
+      "-name": "sdcp-contest-worker",
+      "-accel": "kvm",
+      "-m": "1536",
+      "-smp": "4",
+      "-machine": "q35",
+      "own_worker": true,
+      "network": "none",
+      "software_drive": "if=none,id=software,format=raw,readonly=on,cache=none,file=runtime.sqfs",
+      "devices": [
+        "virtio-blk-pci,drive=software,serial=contest-software",
+        "virtio-rng-pci",
+        "virtio-vga"
+      ]
+    }
+  ],
+  "base_sha512": "a262993b50ce92c0be9be5ce7f1545187e12d57cf29571abf026836d455ddb37f6f0a71aa43acbe7824abad1f02e191115738a10824dace1d71701df84e1ae5d",
+  "software_volume_bytes": 1403092992,
+  "inputs": {
+    "capture.sh": "39609fa43e5ba6dd9b18651c27d0a99e7cd75c10f07887ffc4c204af2a590695",
+    "measure.py": "714e02ff9090f472c3b49eb6b38587cc91fb2561593688078c7198c1261027fb",
+    "launch.sh": "b1cde8c3c49a17e457003d314130410ac7869f6446d8cdc6a5142b230c035722",
+    "worker.sh": "e36e8b451c54b32f14e2737fc42c254cdd8cda192013a1ea541f645021226eb0",
+    "rehearse.py": "026a70835b05720e2165198ecb0e47261e8c14526b4bc4240761437f53742246",
+    "retain.py": "0b99ae2bffe7d4689d777fd3fbf4b329e5a5bb06d6dc51ef7d5015e77c02e52d"
+  }
+}

@@ -55,6 +55,12 @@ jobs:
           for report in earlier stock installed mac fallback-race; do
             diff -u "$study/$report.json" "$RUNNER_TEMP/$report.json"
           done
+      - name: Remeasure the four Linux maze runs from their browser and player clocks
+        run: |
+          study=benchmarks/submission-output/public-roster/render-time
+          py="$RUNNER_TEMP/practice-timing/bin/python"
+          "$py" "$study/compare.py" > "$RUNNER_TEMP/maze-render-time.json"
+          diff -u "$study/results.json" "$RUNNER_TEMP/maze-render-time.json"
   falling-blocks:
     runs-on: ubuntu-latest
     steps:

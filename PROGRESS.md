@@ -1,5 +1,9 @@
 # Progress log
 
+## The same maze in 54 seconds instead of 90
+
+I moved the contest game to a separate four-core worker on the same VPS and left the live desktop running. Thirty game seconds took 89.6 and 90.7 seconds on the desktop guest, and 54.4 and 53.3 on the worker. Each run scored 35. Waiting for frame pictures took about 40 seconds on the worker and 71 on the desktop guest. [See both pairs](benchmarks/submission-output/public-roster/render-time/maze-times.jpg) · [Check the original game clocks](benchmarks/submission-output/public-roster/render-time/)
+
 ## Forty game minutes on Mac, twenty-four on the VPS
 
 The same notebook played all four public games for ten minutes apiece on Mac and answered all 11,996 turns. The screens showed 3,537 race points, 9,102 maze points, ten paid cave buildings and $10,540 earned in flight. [See all four games](benchmarks/submission-output/public-roster/four-screens.jpg)
