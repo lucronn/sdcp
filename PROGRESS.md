@@ -1,5 +1,9 @@
 # Progress log
 
+## One different key on floor 49
+
+I retested the eight times the maze player gave up its last exit to chase a flower. The new player keeps the five chases that collected food. In July its first change comes after 1,767 matching replies. It turns down on floor 49, where the selected player went left and ran out. Both native builds reproduced the result and matched all 2,997 controls in a separate September game. [See the original junction and the frozen trial](benchmarks/maze-flower-rescue) · [Follow the July score test](https://github.com/lucronn/sdcp/issues/35)
+
 ## Three moves to a battery the player used to miss
 
 The selected maze player arrived with two charge. The battery was three moves away. On the same July retry the trial arrived with four, reached the battery, and made it to floor 13. That attempt scored 182 instead of 81. The ten-minute peak stayed at 3,577. Both runs delivered all 2,999 decisions. [See the three original game pictures](benchmarks/maze-next-refill/july-refill.png) · [Check the two retries](benchmarks/maze-next-refill/july-live.json)

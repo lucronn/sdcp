@@ -1,0 +1,41 @@
+--- a/agent.py
++++ b/agent.py
+@@ -1481,6 +1481,19 @@
+             best_value, best_move = chance, key
+     return best_move if best_value >= minimum_chance else None
+
++
++
++def viable_rescue_step(cells, walls, batteries, player, stairs, charge, exit_charge, first, rescue):
++    """Keep a usable exit when a speculative flower step spends the last route."""
++    if exit_charge < 2 or first is None or rescue == first:
++        return rescue
++    neighbors = dungeon_passages(walls)[player]
++    destination = next((cell for cell, key in neighbors if key == rescue), player)
++    if cells[destination] in ('b', 'f', '>'):
++        return rescue
++    # A wall bump costs a turn at the current cell.
++    after, _, _ = dungeon_charge_plan(walls, batteries, destination, stairs, charge - 1)
++    return first if after <= 0 else rescue
+
+
+ def equal_charge_flower(cells, player, stairs, charge, batteries, walls, first):
+@@ -2328,7 +2341,7 @@
+             batteries = tuple(i for i, c in enumerate(cells) if c == 'b')
+             if len(batteries) <= 5:
+                 walls = tuple(c == '#' for c in cells)
+-                remaining, _, _ = dungeon_charge_plan(walls, batteries, player, stairs, charge)
++                remaining, first, _ = dungeon_charge_plan(walls, batteries, player, stairs, charge)
+                 if remaining <= 14:
+                     # A barely affordable exit can still strand the player on the next floor.
+                     # Spend a turn on a flower only when its short intercept has enough support.
+@@ -2336,7 +2349,8 @@
+                     rescue = rescue_flower(cells, player, stairs, charge, self.chase.heading,
+                                            minimum_chance=minimum)
+                     if rescue is not None:
+-                        key = rescue
++                        key = viable_rescue_step(cells, walls, batteries, player, stairs, charge,
++                                                 remaining, first, rescue)
+         key = self.reversals.route(cells, player, stairs, charge) or key
+         if key is None:
+             if self.active_charge_route:

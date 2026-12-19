@@ -154,6 +154,9 @@ def check():
     assert sha256(photo.read_bytes()).hexdigest() == peak["image_sha256"]
     assert read_picture(photo) == (peak["maze_tiles"], peak["hud"])
     first = july_rows[7072]
+    junction = HERE / "floor-49-junction.jpg"
+    assert sha256(junction.read_bytes()).hexdigest() == first["image_sha256"]
+    assert read_picture(junction) == (first["maze_tiles"], first["hud"])
     for f in range(7068, 7132, 4):
         assert accepted(july_rows[f], july_rows[f - 4])
     assert peak["params"] == {"key": "ArrowUp"} and first["params"] == {
@@ -191,6 +194,7 @@ def check():
             Counter(r["outcome"] for rs in events.values() for r in rs)
         ),
         initial_peak_picture=peak["image_sha256"],
+        junction_picture=first["image_sha256"],
         opening_terrain_changes=differences,
         july_stationary_alternative=path,
     )

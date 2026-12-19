@@ -52,7 +52,10 @@ def replay(navigator, baseline, donors):
     assert (
         archive["served"] == archive["practice"]["notebook_sha256"] == ids["selected"]
     )
-    steps = archive["turns"]
+    return replay_turns(navigator, archive["turns"], donors)
+
+
+def replay_turns(navigator, steps, donors):
     readings = observations(steps, donors)
     sources = {}
     for index, row in enumerate(steps):
