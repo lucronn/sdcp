@@ -128,7 +128,12 @@ async def play(args):
                         pointer = await client.send("events",events=[dict(type="pointer", x=px,y=py)])
                         for attempt in range(18):
                             await asyncio.sleep(.035)
-                            cursor = (await view.geometry())["cursor"]
+                            try:
+                                cursor = (await view.geometry())["cursor"]
+                            except (TimeoutError, ValueError) as exc:
+                                if isinstance(exc, TimeoutError) or "stale geometry" in str(exc):
+                                    continue
+                                raise
                             if abs(cursor["x"]-px)<1.5 and abs(cursor["y"]-py)<1.5:
                                 break
                         else:
