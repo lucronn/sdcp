@@ -277,6 +277,9 @@ jobs:
           diff -u "$study/sideways-jump/results.json" "$RUNNER_TEMP/barnyard-sideways-jump.json"
           "$RUNNER_TEMP/ship-motion/bin/python" "$study/sideways-jump/ash-cathedral/check.py" > "$RUNNER_TEMP/barnyard-ash-jump.json"
           diff -u "$study/sideways-jump/ash-cathedral/results.json" "$RUNNER_TEMP/barnyard-ash-jump.json"
+          "$RUNNER_TEMP/ship-motion/bin/python" benchmarks/unfamiliar-paddle/test_uncertain.py
+          "$RUNNER_TEMP/ship-motion/bin/python" benchmarks/unfamiliar-paddle/check_external.py > "$RUNNER_TEMP/paddle-external.json"
+          diff -u benchmarks/unfamiliar-paddle/external.json "$RUNNER_TEMP/paddle-external.json"
           "$RUNNER_TEMP/ship-motion/bin/python" "$study/ember-jump-and-return/check.py" > "$RUNNER_TEMP/barnyard-ember-jump-return.json"
           diff -u "$study/ember-jump-and-return/results.json" "$RUNNER_TEMP/barnyard-ember-jump-return.json"
           "$RUNNER_TEMP/ship-motion/bin/python" "$study/two-way-return/verify.py" > "$RUNNER_TEMP/barnyard-two-way-return.json"

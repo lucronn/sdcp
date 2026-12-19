@@ -1,5 +1,9 @@
 # Progress log
 
+## Returning a ball in two unfamiliar games
+
+I gave the contest notebook Breakout and Pong with the game names withheld. The installed player missed both incoming balls. SDCP moved under the Breakout ball at 20.60 seconds and returned the Pong ball at 4.75 seconds. Shortening its longest key press by one frame cut interrupted commands from 23 to zero and kept both returns. [Watch both players](benchmarks/unfamiliar-paddle/replay.mp4) · [Check the original pictures and game outcomes](benchmarks/unfamiliar-paddle/)
+
 ## A jump and a return in live Magadeath
 
 I put SDCP in a fresh Ember Bazaar arena. It lost the first landmark, then jumped right and tracked a tower corner through landing. On the next step a stripe moved 18 pixels. SDCP used two left presses to bring it within two pixels of its starting point in 4.58 seconds. The round ended with zero points. [Watch the jump and the corrections](benchmarks/barnyard-navigation/ember-jump-and-return/replay.mp4) · [See the score and both recordings](benchmarks/barnyard-navigation/ember-jump-and-return/)

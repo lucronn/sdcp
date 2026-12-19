@@ -1,0 +1,35 @@
+# Returning the ball in two unfamiliar games
+
+The installed contest player missed a ball in Breakout at 20.60 seconds. SDCP moved the paddle under that same ball and sent it back up. In Pong it moved a vertical paddle to return a ball at 4.75 seconds. Both players saw the same four opening pictures on each court. [Watch the eight-second comparison](replay.mp4) · [Inspect the contacts](contacts.png)
+
+| First 30 seconds | Installed player | First paddle controller | Shorter key holds |
+| --- | ---: | ---: | ---: |
+| Breakout returns visible at the paddle | 0 | 1 | 1 |
+| Time to see 14 bricks removed | 29.20 s | 26.45 s | 26.45 s |
+| Pong returns visible at the right paddle | 0 | 1 | 1 |
+| Pong balls seen beyond the right paddle | 7 | 1 | 1 |
+| Commands replaced before finishing, Breakout / Pong | 0 / 0 | 13 / 10 | 0 / 0 |
+
+Each notebook received all 149 decisions on each court. The installed player tried its general movement sequence. The new controller follows a moving ball between two pictures, projects its path to the paddle, and measures how far the paddle moves when it presses a key. The first version could hold a key for four frames, as long as the entire decision interval. Capping the hold at three frames gave the release time to reach the game. [Original replies and JPEGs](games/) · [Controller](paddle.py) · [Three-frame change](short-pulses.patch)
+
+These are two external browser games run through the organizer’s local gateway. The fixtures use the original HTML. The participant receives the description, directional controls, held inputs, timestamps and screenshot strip. The game names are withheld. A separate picture reader checks for an incoming and outgoing ball at the paddle, including across a one-frame pause at contact. It records visible passes and bricks separately. The last partial flight in a timed game can end outside its field of view. [Test registered before play](https://github.com/lucronn/sdcp/issues/41) · [Game versions and settings](protocol.json) · [Kit verification and empty preflight](fixture-receipts.json) · [Every measured return](external.json)
+
+### Reproduce the readings
+
+Install Python, Pillow, NumPy and Polars. Run these commands from this directory. Rebuilding the video also requires FFmpeg.
+
+```sh
+python test_uncertain.py
+python check_external.py > measured.json
+diff -u external.json measured.json
+python render.py
+```
+
+To replay the participant, use the registered parent notebook whose digest appears in `identity.json`, the contest practice project, and the organizer’s public kit. The first build uses the original paddle reader. For the shorter holds, copy `paddle.py` into a separate directory, apply `short-pulses.patch` there with `patch -p1`, and supply the resulting file to `build.py --module`. Compare the emitted digests with the appropriate identity before playing. [First notebook](identity.json) · [Shorter-hold notebook](short-identity.json)
+
+```sh
+python prepare.py /path/to/official /tmp/paddle-kit
+python build.py /path/to/selected.ipynb /tmp/paddle-first.ipynb
+python build.py /path/to/selected.ipynb /tmp/paddle-short.ipynb --module /path/to/patched/paddle.py
+python play.py /path/to/practice-project /tmp/paddle-kit /tmp/paddle-short.ipynb /tmp/paddle-game court_b
+```

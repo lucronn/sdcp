@@ -1,0 +1,15 @@
+--- a/paddle.py
++++ b/paddle.py
+@@ -198,9 +198,9 @@
+         if not isfinite(seconds) or seconds <= 0 or fps <= 0:
+             return idle
+         speed = self.speed or guard.width * 5
+-        frames = max(
+-            1, min(obs.info.get("grid_frames") or 4, round(abs(error) / speed * fps))
+-        )
++        # Leave one frame for the scheduled key release before the next decision.
++        grid = obs.info.get("grid_frames") or 4
++        frames = max(1, min(grid - 1, round(abs(error) / speed * fps)))
+         duration = round(frames * 1000 / fps)
+         direction = 1 if error > 0 else -1
+         self.pulse = guard.x, direction, duration / 1000, obs.frame
