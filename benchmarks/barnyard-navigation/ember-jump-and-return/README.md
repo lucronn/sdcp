@@ -1,6 +1,6 @@
 # A jump and a return in Ember Bazaar
 
-SDCP respawned in Magadeath arena **480340**. After a sideways jump, it picked a stripe on a barrier, stepped right and tried to bring the stripe back to its starting place. The game showed **100 health and zero points** in the last recorded frame. [Watch the replay](replay.mp4) · [Open the live VM](https://vps398.pomelohost.com/)
+SDCP respawned in Magadeath arena **480340**. After a sideways jump, it picked a stripe on a barrier, stepped right and tried to bring the stripe back to its starting place. The last frame of the movement recording showed 100 health. When I checked the live viewer three minutes later, the game had ended with **zero points**. [Watch the replay](replay.mp4) · [See the final score](outcome.jpg) · [Open the live VM](https://vps398.pomelohost.com/)
 
 | Maneuver | What the game showed |
 | --- | --- |

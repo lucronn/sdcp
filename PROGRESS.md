@@ -2,7 +2,7 @@
 
 ## A jump and a return in live Magadeath
 
-I put SDCP in a fresh Ember Bazaar arena. It lost the first landmark, then jumped right and tracked a tower corner through landing. On the next step a stripe moved 18 pixels. SDCP used two left presses to bring it within two pixels of its starting point in 4.58 seconds. The last recorded frame showed 100 health and zero points. [Watch the jump and the corrections](benchmarks/barnyard-navigation/ember-jump-and-return/replay.mp4) · [See the original pictures from both views](benchmarks/barnyard-navigation/ember-jump-and-return/)
+I put SDCP in a fresh Ember Bazaar arena. It lost the first landmark, then jumped right and tracked a tower corner through landing. On the next step a stripe moved 18 pixels. SDCP used two left presses to bring it within two pixels of its starting point in 4.58 seconds. The round ended with zero points. [Watch the jump and the corrections](benchmarks/barnyard-navigation/ember-jump-and-return/replay.mp4) · [See the score and both recordings](benchmarks/barnyard-navigation/ember-jump-and-return/)
 
 ## Reading 28 stone and paying for nine buildings
 
