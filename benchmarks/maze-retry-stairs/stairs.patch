@@ -1,0 +1,74 @@
+--- a/agent.py
++++ b/agent.py
+@@ -1764,15 +1764,16 @@
+                            middle, end, DUNGEON_KEYS[offsets.index(end-middle)], room=room)
+ 
+ 
+-def dungeon_stair_pair(obs, cells, state, key, radius):
++def dungeon_stair_pair(obs, cells, state, key, radius, *, charge_route=True, reserve=None):
+     """Only commit the final two steps of a fully priced, flower-free approach."""
+     floor, player, food, charge = state
+     info = getattr(obs, 'info', {}) or {}
+     remaining = info.get('remaining_s')
+-    if (not all(type(x) is int for x in state) or min(floor, food) < 1 or not 26 <= charge <= 50
++    if (not all(type(x) is int for x in state) or min(floor, food) < 1 or not 3 <= charge <= 50
+             or info.get('fps') != 20 or info.get('grid_frames') != 4
+             or type(getattr(obs, 'frame', None)) is not int or type(remaining) not in (int, float)
+             or not isfinite(remaining) or remaining <= 3 * info['grid_frames'] / info['fps']
++            or (reserve is not None and (type(reserve) is not int or not 1 <= reserve <= 50))
+             or any(type(info.get(k)) is not int or info[k] <= 0 for k in ('width', 'height'))
+             or len(cells) != DUNGEON_WIDTH * DUNGEON_HEIGHT or key not in DUNGEON_KEYS):
+         return None
+@@ -1785,16 +1786,35 @@
+     def distance(a, b):
+         return abs(a % DUNGEON_WIDTH - b % DUNGEON_WIDTH) + abs(a // DUNGEON_WIDTH - b // DUNGEON_WIDTH)
+     if (not 0 <= middle < len(board) or board[middle] != '.' or distance(player, middle) != 1
+-            or distance(middle, stairs) != 1 or set(board) - set('#.@bf>')
+-            or any(ch == 'f' and distance(i, middle) <= max(radius, 4) + 1 for i, ch in enumerate(board))):
+-        return None
++            or distance(middle, stairs) != 1 or set(board) - set('#.@bf>')):
++        return None
++    exit_key = DUNGEON_KEYS[offsets.index(stairs - middle)]
++    # A rescue can look five moves ahead when the next charge balance is low
++    # or when the reserve cannot be met from stationary pickups.
++    flower_range = max(radius, 4)
++    if (charge_route and charge - 2 <= 14) or (reserve is not None and charge - 2 < reserve):
++        flower_range = max(flower_range, 2 * min(5, charge - 1) - 1)
++    # A flower can approach the intermediate position by one square during
++    # the first move. Only calculate walk distances for close-looking flowers.
++    nearby = [i for i, tile in enumerate(board)
++              if tile == 'f' and distance(i, middle) <= flower_range + 1]
++    if nearby:
++        paths = dungeon_routes(cells, middle)
++        if any(i in paths and paths[i][0] <= flower_range + 1 for i in nearby):
++            return None
++    if not charge_route:
++        projected = list(cells)
++        projected[player] = '.'
++        projected[middle] = '@'
++        if dungeon_direction(projected, middle, stairs) != exit_key:
++            return None
+     batteries = tuple(i for i, ch in enumerate(board) if ch == 'b')
+     walls = bytes(ch == '#' for ch in board)
+     if (len(batteries) > 5 or _waypoint_charge(walls, batteries, player, stairs, charge)[:2] != (charge-2, 2)
+             or _waypoint_charge(walls, batteries, middle, stairs, charge-1)[:2] != (charge-2, 1)):
+         return None
+     return DungeonMovePair(obs.frame, (info['width'], info['height']), state, board, middle, stairs,
+-                           DUNGEON_KEYS[offsets.index(stairs-middle)])
++                           exit_key)
+ 
+ 
+ class DungeonReversals:
+@@ -2361,8 +2381,10 @@
+                 self.corridor = dungeon_corridor(
+                     obs, pictured_cells, state, key,
+                     charge_route_radius=self.chase.radius if self.active_charge_route else None)
+-                if self.corridor is None and self.active_charge_route and self.room_memory.reserves.target is None:
+-                    self.corridor = dungeon_stair_pair(obs, pictured_cells, state, key, self.chase.radius)
++                if self.corridor is None:
++                    self.corridor = dungeon_stair_pair(
++                        obs, pictured_cells, state, key, self.chase.radius,
++                        charge_route=self.active_charge_route, reserve=self.room_memory.reserves.target)
+         return Action('press_key', {'key': key}) if key else Action('skip', {})
+ 
+ 

@@ -268,6 +268,11 @@ jobs:
           cmp "$study/april-mac-replay.json" "$study/april-linux-replay.json"
           "$RUNNER_TEMP/ship-motion/bin/python" "$study/day.py" july > "$RUNNER_TEMP/flower-july-score.json"
           diff -u "$study/july-score.json" "$RUNNER_TEMP/flower-july-score.json"
+          "$RUNNER_TEMP/ship-motion/bin/python" "$study/day.py" september > "$RUNNER_TEMP/flower-september-score.json"
+          diff -u "$study/september-score.json" "$RUNNER_TEMP/flower-september-score.json"
+          "$RUNNER_TEMP/ship-motion/bin/python" "$study/selection.py" > "$RUNNER_TEMP/flower-selection.json"
+          diff -u "$study/selection.json" "$RUNNER_TEMP/flower-selection.json"
+          cmp "$study/september-mac-replay.json" "$study/september-linux-replay.json"
           cmp "$study/july-mac-replay.json" "$study/july-linux-replay.json"
           cmp "$study/normal-mac.json" "$study/normal-linux.json"
       - name: Price the actual battery detours with an independent grid search
@@ -283,6 +288,17 @@ jobs:
           diff -u "$study/short-crossings.json" "$RUNNER_TEMP/battery-short-crossings.json"
           "$RUNNER_TEMP/ship-motion/bin/python" "$study/linux_partial.py" > "$RUNNER_TEMP/battery-linux-partial.json"
           diff -u "$study/linux-partial.json" "$RUNNER_TEMP/battery-linux-partial.json"
+      - name: Verify the timing of the July maze stairs from original game pictures
+        run: |
+          study=benchmarks/maze-retry-stairs
+          py="$RUNNER_TEMP/ship-motion/bin/python"
+          "$py" "$study/live.py" > "$RUNNER_TEMP/stair-july-pair.json"
+          diff -u "$study/linux-pair.json" "$RUNNER_TEMP/stair-july-pair.json"
+          "$py" "$study/archive.py" > "$RUNNER_TEMP/stair-archived-crossings.json"
+          diff -u "$study/archive.json" "$RUNNER_TEMP/stair-archived-crossings.json"
+          "$py" "$study/motion.py" > "$RUNNER_TEMP/stair-flower-motion.json"
+          diff -u "$study/motion.json" "$RUNNER_TEMP/stair-flower-motion.json"
+          cmp "$study/mac-first.json" "$study/linux-first.json"
   replay:
     runs-on: ubuntu-latest
     steps:

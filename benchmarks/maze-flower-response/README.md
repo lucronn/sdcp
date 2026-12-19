@@ -23,3 +23,5 @@ Run `python survey.py` with Pillow and Polars to check the same-board comparison
 Run `python first_turn.py` to verify the shared harvest and `python terrain.py` to count the observed destinations. The first-turn archive contains the original time-ordered decisions through 172.6 seconds and original JPEGs for the two earlier examples and this fork. [Original first-turn evidence](first-turn)
 
 Run `python day.py april` to check the full ten-minute score, action delivery and original peak pictures for both notebooks. The reported score is the highest number visible on the game's HUD during local practice. The local organizer returned a null raw score and wrote 0 in the submission row for both runs. [Both receipts](april-score.json)
+
+The September trial also tied at **1,504**. It delivered 2,997 of 2,999 decisions. Mac and Linux reproduced every delivered reply. With April tied at 352 and July tied at 3,577, the trial missed its required April improvement. The selected notebook stays in use. [September game pictures and delivery](september-score.json) · [Three-date selection result](selection.json)

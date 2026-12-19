@@ -1,0 +1,15 @@
+# Taking the last stair arrow one decision earlier
+
+The July maze player reached floor four in **0.6 game seconds**, down from **0.8**. Two 30-second practices ran in sequence on the same Linux VM. The players started the crossing on the exact same game picture, pressed down and left, and found the same 600-tile board with three food and 16 charge. The trial sent left one 0.2-second decision earlier. The arrival JPEGs differ, and the visible board and counters agree. [Both original crossings](linux-pair.json) · [Criteria registered before play](https://github.com/lucronn/sdcp/issues/33#issuecomment-7860550775)
+
+![The original selected and trial pictures 0.6 seconds after the first arrow](same-stairs.png)
+
+The selected notebook waited for the first step to appear before sending left on this route. The trial can send it while the old picture is still on screen if both route calculations agree on the last two steps and the previous input was received on time. It still checks the new board. A nearby reachable flower, a different preferred route or a changed picture can cancel the early key. [Participant change](stairs.patch) · [Notebook identities](identity.json) · [Five regression cases](test_policy.py)
+
+Each short game delivered 148 of 149 scheduled decisions. The selected run missed the decision at 26.2 seconds and the trial missed the one at 26.0. Both were after the measured crossing. Both had zero action errors. The July run establishes one faster crossing. Full scores, delivery and ordinary four-game checks are still required for selection. [Selected game and original pictures](linux-selected) · [Trial game and original pictures](linux-trial)
+
+In earlier selected games the same two-step pattern appeared on 23 fully pictured April crossings, 15 in July and five in the covered September prefix. All took 0.8 game seconds. One additional April approach lacked a complete arrival picture in the verification window. The preliminary July count was 14. Replaying the final guard found one more qualifying crossing. Mac and Linux reproduced the first changed control at 137.4, 22.6 and 103.8 game seconds respectively for April, July and September. [Verified windows](archive.json) · [First changed controls](mac-first.json)
+
+An earlier flower study covered 2,744 moves with equal visible flower counts. Of 6,373 individually resolved flower positions, 167 began next to a battery. None landed on it. Changing that assumption in the forecast left every final control unchanged across all 2,999 April and 2,999 July inputs and the 1,034 covered September inputs. [Flower movement survey](motion.json)
+
+With Pillow and Polars installed, run `python live.py` to re-read both crossing ledgers, their original game pictures and their organizer receipts. Run `python archive.py` and `python motion.py` to reproduce the historical counts. The full comparison uses April 17, September 16 and July 23. Score floors are 352, 1,504 and 3,577. Each qualifying ten-minute run also needs all 2,999 decisions.

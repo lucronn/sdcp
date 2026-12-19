@@ -4,6 +4,10 @@
 
 I gave the player two 0.46-second strafes. One moved the crate 16 pixels and took one correction to undo. The other moved it 34 pixels. SDCP overshot, saw the crate on the other side and reversed. That took five corrections. The crate edge started at pixel 53 and finished at 52 on both runs. [Watch the two attempts](benchmarks/barnyard-navigation/strafe-overshoot/replay.gif) · [Check the original frames and controls](benchmarks/barnyard-navigation/strafe-overshoot)
 
+## One decision earlier on the July maze stairs
+
+Two Linux practices started the crossing on the same picture and both reached floor four with three food and 16 charge. Sending the second arrow earlier cut the crossing from **0.8 to 0.6 game seconds**. Both players missed one scheduled decision after the crossing. Full-game qualification is pending. The previous flower trial tied the selected notebook on all three dates and missed its April improvement threshold. [Compare the games at 0.6 seconds](benchmarks/maze-retry-stairs/same-stairs.png) · [Original pictures and key receipts](benchmarks/maze-retry-stairs) · [Previous trial scores](benchmarks/maze-flower-response/selection.json)
+
 ## Strafing by a crate in Barnyard Brimstone
 
 A step sideways moved a far pillar three pixels and a nearby crate edge 16 pixels. I gave SDCP the crate to steer by. It stepped right, measured the change and brought the tracked patch back within one pixel. Then it did the same from the left. I checked both returns against the crate edge in the original game pictures. [Watch both strafes](benchmarks/barnyard-navigation/crate-and-pillar/strafe.gif) · [Measurements and controls](benchmarks/barnyard-navigation/crate-and-pillar)
