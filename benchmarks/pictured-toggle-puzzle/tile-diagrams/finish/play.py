@@ -41,8 +41,12 @@ def prepare(root, role, identity):
 async def play(root, official):
     spec = json.loads((root / "protocol.json").read_bytes())
     roles = spec["roles"]
-    runtimes = {r: prepare(root, r, roles) for r in ("diagram", "guarded", "learning")}
-    sys.path.insert(0, str(runtimes["guarded"]))
+    registered_roles = dict.fromkeys(role for _, _, role in spec["games"])
+    if not registered_roles:
+        return
+    runtimes = {role: prepare(root, role, roles) for role in registered_roles}
+    layout_reader = runtimes.get("guarded") or next(iter(runtimes.values()))
+    sys.path.insert(0, str(layout_reader))
     from tile_toggle import _read_layout
 
     output = root / "external"

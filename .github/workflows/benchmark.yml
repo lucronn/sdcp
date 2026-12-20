@@ -117,6 +117,7 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /benchmarks/pictured-toggle-puzzle/
+            /benchmarks/decision-timing/maze-room-lifetime/
             /benchmarks/racing-health/color-planes/owned/candidate.ipynb
             /benchmarks/submission-output/submission_output.py
             /benchmarks/maze-next-refill/circuit.py
@@ -147,6 +148,20 @@ jobs:
           for report in archived status-readings external qualification selection; do
             diff -u "$report.json" "$scratch/$report.json"
           done
+      - name: Verify the rebased Flip player, new physical game, public games and selected release
+        working-directory: benchmarks/pictured-toggle-puzzle/tile-diagrams/finish/current-player
+        run: |
+          py="$RUNNER_TEMP/tile-env/bin/python"
+          scratch="$RUNNER_TEMP/finish-evidence"
+          "$py" fresh_game.py --read-counters > "$scratch/current-counter.json"
+          diff -u counter.json "$scratch/current-counter.json"
+          "$py" audit.py > "$scratch/current-qualification.json"
+          diff -u qualification.json "$scratch/current-qualification.json"
+          "$py" release.py > "$scratch/current-selection.json"
+          diff -u selection.json "$scratch/current-selection.json"
+          if ! command -v ffmpeg >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; fi
+          "$py" check_movie.py > "$scratch/current-movie.json"
+          diff -u movie.json "$scratch/current-movie.json"
   selected-stock-roster:
     runs-on: ubuntu-latest
     steps:

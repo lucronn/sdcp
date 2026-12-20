@@ -1,5 +1,7 @@
 # Two fresh tile puzzles in 26 clicks
 
+The diagram reader later qualified on the current contest notebook on Mac and Linux. It finished another fresh random board in 15 physical clicks. [Follow-up run and release decision](current-player/)
+
 In Simon Tatham’s *Flip*, each tile has a small diagram showing which neighbors a click will flip. The goal is to light all 25 tiles. On two previously unplayed boards, the player that learned each tile by clicking needed **65 clicks**. The player that read the diagrams needed **26**. In the eleven-second replay, both start on the same random board. The counters advance when the VM records each physical button release. [Watch the side-by-side at 2× speed](same-board.mp4)
 
 | Board | Learns by clicking | Reads the diagrams |

@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Solving a new Flip board in 15 clicks
+
+The previous contestant waited on the opening picture. The updated player reads the small diagram on each tile to predict which squares a click will flip. On a new random *Flip* board, it lit all 25 squares in **15 physical clicks**. It predicted the effect of 12 tiles it had never clicked on that board. **All 12 predictions matched** the next board. I installed the puzzle reader on Mac and Linux after it answered all 596 public practice turns on each and matched all four previous game outcomes. [Watch the 15-second replay](benchmarks/pictured-toggle-puzzle/tile-diagrams/finish/current-player/fresh-flip.mp4) · [Pictures, predictions and practice results](benchmarks/pictured-toggle-puzzle/tile-diagrams/finish/current-player/) · [Experiment record](https://github.com/lucronn/sdcp/issues/37)
+
 ## Letting go of old maze rooms
 
 The maze player predicts where it can catch a moving flower. It keeps forecasts for the eight most recent rooms. In an 18-room replay, the old code held on to all 10 discarded forecasts until Python could clean them up. The fix released all 10 immediately. With Python’s cyclic garbage collector paused for measurement, the forecast code held **43% less memory on Mac and 46% less on Linux**. The player chose the same **4,000 moves** across two recorded games. I installed the change on Mac and Linux after both returned all 596 public-game replies and matched all four game outcomes. [Watch the 14-second maze replay](benchmarks/decision-timing/maze-room-lifetime/room-memory.mp4) · [Memory, CPU and four-game results](benchmarks/decision-timing/maze-room-lifetime/) · [Experiment record](https://github.com/lucronn/sdcp/issues/22)
