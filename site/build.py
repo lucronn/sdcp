@@ -21,7 +21,6 @@ SITE = ROOT / "site"
 REPO = "lucronn/sdcp"
 GH = "https://github.com/" + REPO
 VIDEO = {".mp4", ".webm", ".mov", ".m4v", ".gif"}
-FEATURE = "media/same-model-race.mp4"
 MD = MarkdownIt("commonmark", {"html": False}).enable("table")
 
 
@@ -401,23 +400,15 @@ def render_site(out, entries, media, milestones, issues, commit):
             f"<span>#{issue['number']}</span>{e(issue['title'])}</a></article>"
         )
     feature = next(
-        (m for m in media if m["key"] == FEATURE), media[0] if media else None
+        (records[entry["recordings"][0]] for entry in entries if entry["recordings"]),
+        media[0] if media else None,
     )
     feature_markup = ""
     if feature:
-        pinned = (
-            feature["key"] == FEATURE and (ROOT / "media/race-preview.jpg").exists()
-        )
-        poster, title = feature["poster"], feature["title"]
-        if pinned:
-            shutil.copyfile(
-                ROOT / "media/race-preview.jpg", out / "posters/featured.jpg"
-            )
-            poster, title = "posters/featured.jpg", "One GPT drives both lanes"
         feature_markup = (
             f'<a class="featured" data-play="{feature["id"]}" href="{feature["url"]}">'
-            f'<img src="{poster}" width="640" height="640" fetchpriority="high" alt="{e(title)}">'
-            f'<span class="feature-caption"><b>▶ &nbsp; Play comparison</b><span>{tstamp(feature["seconds"])}</span></span></a>'
+            f'<img src="{feature["poster"]}" fetchpriority="high" alt="{e(feature["title"])}">'
+            f'<span class="feature-caption"><b>▶ &nbsp; Watch replay</b><span>{tstamp(feature["seconds"])}</span></span></a>'
         )
     index = Template((SITE / "index.template.html").read_text()).substitute(
         feature=feature_markup,

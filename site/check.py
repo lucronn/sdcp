@@ -14,9 +14,12 @@ class Document(HTMLParser):
         super().__init__()
         self.ids = set()
         self.links = []
+        self.featured = []
 
     def handle_starttag(self, tag, attributes):
         attrs = dict(attributes)
+        if tag == "a" and "featured" in attrs.get("class", "").split():
+            self.featured.append(attrs.get("data-play"))
         if "id" in attrs:
             key = attrs["id"]
             if key in self.ids:
@@ -38,6 +41,9 @@ def check(root):
     film_ids, entry_ids = {f["id"] for f in films}, {e["id"] for e in entries}
     assert film_ids | entry_ids <= document.ids
     assert len(films) == len(film_ids)
+    latest_replays = next((e["recordings"] for e in entries if e["recordings"]), [])
+    expected_feature = latest_replays[:1] or [f["id"] for f in films[:1]]
+    assert document.featured == expected_feature
     tracked = {
         p
         for p in cmd("git", "ls-files", "-z").rstrip("\0").split("\0")
