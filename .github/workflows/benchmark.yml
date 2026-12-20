@@ -432,6 +432,39 @@ jobs:
             "$py" "$study/qualification.py" "${pair%:*}" > "$RUNNER_TEMP/landing-choice.json"
             diff -u "$study/${pair#*:}.json" "$RUNNER_TEMP/landing-choice.json"
           done
+  falling-block-recovery:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            benchmarks/falling-blocks
+            benchmarks/growing-trail
+            benchmarks/unfamiliar-paddle
+            benchmarks/decision-timing/notebook-cpu
+            benchmarks/decision-timing/decision-grid
+      - name: Check soft drops, recovered pieces and distinct practice seeds
+        run: |
+          study=benchmarks/falling-blocks/placement/double-descent
+          py="$RUNNER_TEMP/falling-blocks/bin/python"
+          python3 -m venv "$RUNNER_TEMP/falling-blocks"
+          "$py" -m pip install Pillow numpy polars
+          "$py" "$study/fork.py" > "$RUNNER_TEMP/block-drop-fork.json"
+          diff -u "$study/fork.json" "$RUNNER_TEMP/block-drop-fork.json"
+          "$py" "$study/reacquire/replay_stall.py" > "$RUNNER_TEMP/block-stall.json"
+          diff -u "$study/reacquire/stall.json" "$RUNNER_TEMP/block-stall.json"
+          for rev in initial repeat release-first confirmed reacquire; do
+            "$py" "$study/measure_drops.py" "$rev" > "$RUNNER_TEMP/block-drop-$rev.json"
+            diff -u "$study/$rev.json" "$RUNNER_TEMP/block-drop-$rev.json"
+          done
+          for rev in confirmed reacquire; do
+            "$py" "$study/qualify.py" "$rev" > "$RUNNER_TEMP/block-qualification-$rev.json"
+            diff -u "$study/$rev/qualification.json" "$RUNNER_TEMP/block-qualification-$rev.json"
+          done
+          "$py" "$study/first_landing.py" > "$RUNNER_TEMP/first-changed-landing.json"
+          diff -u "$study/landings.json" "$RUNNER_TEMP/first-changed-landing.json"
+          "$py" "$study/practice-seeds/check_seeds.py" > "$RUNNER_TEMP/practice-seeds.json"
+          diff -u "$study/practice-seeds/results.json" "$RUNNER_TEMP/practice-seeds.json"
   ship-motion:
     runs-on: ubuntu-latest
     steps:

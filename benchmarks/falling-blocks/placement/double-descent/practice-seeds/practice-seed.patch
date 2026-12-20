@@ -1,0 +1,58 @@
+--- a/practice_notebook.py
++++ b/practice_notebook.py
+@@ -57,0 +58,17 @@
++
++
++@contextmanager
++def practice_seed(salt):
++    """Override the local gateway's board seed salt for this run only."""
++    if salt is None:
++        yield
++        return
++    previous = os.environ.get('GGA_SEED_SALT')
++    os.environ['GGA_SEED_SALT'] = salt
++    try:
++        yield
++    finally:
++        if previous is None:
++            del os.environ['GGA_SEED_SALT']
++        else:
++            os.environ['GGA_SEED_SALT'] = previous
+@@ -454,0 +472,3 @@
++    seed_salt = getattr(args, 'practice_seed_salt', None)
++    if seed_salt is not None and not seed_salt.strip():
++        raise ValueError('An explicit practice seed salt must contain a non-space character')
+@@ -499 +519 @@
+-            with timing_log as timings, practice_clock(day):
++            with timing_log as timings, practice_clock(day), practice_seed(seed_salt):
+@@ -536,0 +557,2 @@
++        if seed_salt is not None:
++            receipt['practice_seed_salt'] = seed_salt
+@@ -549,0 +572,2 @@
++        if seed_salt is not None:
++            circuit['practice_seed_salt'] = seed_salt
+@@ -801,0 +826,2 @@
++        parser.add_argument('--practice-seed-salt', metavar='SALT',
++                            help='Choose a reproducible board using the organizer seed salt for this local game or circuit.')
+--- a/tests/test_notebook_practice.py
++++ b/tests/test_notebook_practice.py
+@@ -1,0 +2 @@
++import os
+@@ -9 +10 @@
+-from practice_notebook import Observations, game_receipt, official_dataset, pictured_opening, practice_clock, practice_day
++from practice_notebook import Observations, game_receipt, official_dataset, pictured_opening, practice_clock, practice_day, practice_seed
+@@ -12,0 +14,14 @@
++    def test_explicit_practice_seed_is_scoped_to_the_gateway(self):
++        from kaggle_evaluation.gga_gateway import _game_seed
++        with patch.dict(os.environ):
++            os.environ.pop('GGA_SEED_SALT', None)
++            with practice_seed('gga-v1'):
++                self.assertEqual(_game_seed('field_turns'), 1417771198)
++                with self.assertRaises(RuntimeError):
++                    with practice_seed('sdcp-double-descent-holdout-20261228'):
++                        self.assertEqual(_game_seed('field_turns'), 2486837965)
++                        raise RuntimeError('interrupted game')
++                with practice_seed(None):
++                    self.assertEqual(os.environ['GGA_SEED_SALT'], 'gga-v1')
++            self.assertNotIn('GGA_SEED_SALT', os.environ)
++

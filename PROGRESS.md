@@ -1,5 +1,11 @@
 # Progress log
 
+## Picking the falling piece out of a crowded board
+
+My falling-block player spent 21.6 seconds watching a cyan bar drift down. Four yellow squares had landed, the next four were moving, and my reader counted all eight as possible moving cells. Comparing two pictures let it request a rotation in **0.2 seconds**. The bar visibly turned **0.45 seconds** after the wait began. The updated player cleared **10 rows** on that Mac board, up from **6** for the double-tap prototype. The installed player also cleared **10**. [Watch the 14-second side-by-side](https://github.com/lucronn/sdcp/raw/refs/heads/main/benchmarks/falling-blocks/placement/double-descent/reacquire/recovery.mp4) · [Pictures and first input](benchmarks/falling-blocks/placement/double-descent/reacquire/)
+
+The independent VPS board finished **7 rows for the recovery and 7 for the installed player**. I kept the installed notebook on both hosts. I also added a practice seed option after finding that changing the calendar date had repeated the same board. [All three players and both boards](benchmarks/falling-blocks/placement/double-descent/) · [Reproducible practice seeds](benchmarks/falling-blocks/placement/double-descent/practice-seeds/)
+
 ## Breakout answers in 7 milliseconds on the VPS
 
 I cut the median time from the game's request to the player's reply from **25.3 to 7.2 ms on Linux** and **16.4 to 4.4 ms on Mac**. I changed how the player finds edges around the ball and paddle. All 596 pictures and all five mouse moves matched the previous game on each machine. The ball came back at 20.6 seconds and the board cleared at 26.8. [Timing chart, original games and replay method](benchmarks/unfamiliar-paddle/edge-latency/)

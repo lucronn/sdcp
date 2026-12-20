@@ -14,7 +14,7 @@ from measure_trail import measure_run
 from rotations import clockwise, poses, rotation_counts, sequence
 
 
-def game(setting, role, archive, identity, seconds):
+def game(setting, role, archive, identity, seconds, *, validate_controls=None):
     files = contents(archive)
     receipts = json.loads(files["practice.json"])
     served = json.loads(files["served.json"])
@@ -38,13 +38,16 @@ def game(setting, role, archive, identity, seconds):
         seconds,
         info["description"],
         info["controls"],
-        True,
+        validate_controls is None,
         picture_counter=count_pile,
     )
     witnesses, ending_pile = pictured_outcomes(
         files, info["viewport"], r["clears"], r["terminal"]
     )
     turn_rows = [json.loads(line) for line in files["turns.jsonl"].splitlines()]
+    if validate_controls is not None:
+        for turn in turn_rows:
+            validate_controls(turn)
     turns = {turn["frame"]: turn for turn in turn_rows}
     timeline = history(files)
     seen = poses(files, timeline, info["viewport"])

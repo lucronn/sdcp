@@ -1,0 +1,42 @@
+--- a/falling_blocks.py
++++ b/falling_blocks.py
+@@ -77,0 +78,33 @@
++
++
++def newly_settled(previous, cells, pile, centers, height):
++    """Separate a falling four-cell piece from four cells that have come to rest."""
++    if previous is None or len(previous) != len(cells) or not pile <= previous:
++        return None
++    before = previous - pile
++    after = cells - pile
++    if len(before) != 8 or len(after) != 8 or before == after:
++        return None
++
++    def split(extra):
++        ordered = sorted(extra, key=lambda p: (p[1], p[0]))
++        upper, lower = set(ordered[:4]), set(ordered[4:])
++        if ordered[3][1] + 1 >= ordered[4][1] or not connected(upper) or not connected(lower):
++            return None
++        return upper, lower
++
++    first, second = split(before), split(after)
++    if first is None or second is None:
++        return None
++    earlier, fixed = first
++    falling, now_fixed = second
++    if fixed != now_fixed or not any(y + 1 == height or (x, y + 1) in pile for x, y in fixed):
++        return None
++    fall = min(y for _, y in falling) - min(y for _, y in earlier)
++    if fall not in (1, 2) or {(x, y + fall) for x, y in earlier} != falling:
++        return None
++    for group in (fixed, falling):
++        paint = np.array([centers[y, x] for x, y in group], dtype=np.int16)
++        if np.ptp(paint, axis=0).max() > 50:
++            return None
++    return fixed
+@@ -277,0 +311,5 @@
++        if len(piece) == 8:
++            fixed = newly_settled(previous, cells, self.pile, centers, len(g.ys))
++            if fixed:
++                self.pile = self.pile | fixed
++                piece -= fixed

@@ -1,0 +1,64 @@
+--- a/falling_blocks.py
++++ b/falling_blocks.py
+@@ -160,0 +161,36 @@
++@dataclass(frozen=True)
++class SingleDescent:
++    frame: int
++    piece: frozenset
++    pile: frozenset
++
++    def ready_for_two(self, obs, piece, pile, height, down):
++        info = getattr(obs, "info", None) or {}
++        held = getattr(obs, "held", None) or {}
++        receipt = obs.last_action or {}
++        ran, received = receipt.get("run_frame"), receipt.get("received_frame")
++        if not (
++            info.get("grid_frames") == 4 and obs.frame == self.frame + 4
++            and receipt.get("frame") == obs.frame and receipt.get("tool") == "press_key"
++            and receipt.get("ok") is True
++            and not any(receipt.get(k) for k in ("error", "notice", "dropped", "replaced"))
++            and type(ran) is int and type(received) is int
++            and self.frame < ran <= received <= obs.frame
++            and held.get("keys") in ([], [down]) and held.get("buttons") == [] and self.pile == pile
++        ):
++            return False
++        controls = info.get("controls", "").lower()
++        if not re.search(
++            r"\bdown(?: arrow(?: key)?)? (?:moves? (?:it|the piece) down faster|"
++            r"speeds? (?:up )?(?:its|the) fall)\b", controls
++        ):
++            return False
++        drop = min(y for _, y in piece) - min(y for _, y in self.piece)
++        if drop not in (1, 2) or {(x, y + drop) for x, y in self.piece} != piece:
++            return False
++        return all(
++            y + step < height and (x, y + step) not in pile
++            for x, y in piece for step in range(1, 6)
++        )
++
++
+@@ -169,0 +206 @@
++        self.last_down = None
+@@ -172,0 +210 @@
++        previous_down, self.last_down = self.last_down, None
+@@ -175,0 +214 @@
++            previous_down = None
+@@ -186,0 +226 @@
++            previous_down = None
+@@ -247,0 +288,16 @@
++        if key == self.down and type(getattr(obs, "frame", None)) is int:
++            if previous_down and previous_down.ready_for_two(
++                obs, piece, self.pile, len(g.ys), self.down
++            ):
++                steps = []
++                if obs.held["keys"]:
++                    # Give the reported Down key a full frame to come up first.
++                    steps.append({"keys": [], "duration_frames": 1})
++                steps.extend([
++                    {"keys": [self.down], "duration_frames": 1},
++                    {"keys": [], "duration_frames": 1},
++                    {"keys": [self.down], "duration_frames": 1},
++                    {"keys": [], "duration_frames": 0},
++                ])
++                return "sequence", {"steps": steps}
++            self.last_down = SingleDescent(obs.frame, frozenset(piece), frozenset(self.pile))

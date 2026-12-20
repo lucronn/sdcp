@@ -1,0 +1,83 @@
+--- a/falling_blocks.py
++++ b/falling_blocks.py
+@@ -160,0 +161,48 @@
++def accepted_down(obs, request_frame, down):
++    if type(request_frame) is not int:
++        return False
++    info = getattr(obs, "info", None) or {}
++    held = getattr(obs, "held", None) or {}
++    receipt = obs.last_action or {}
++    run = receipt.get("run_frame")
++    received = receipt.get("received_frame")
++    return (
++        info.get("grid_frames") == 4
++        and obs.frame == request_frame + 4
++        and receipt.get("frame") == obs.frame
++        and receipt.get("tool") == "press_key"
++        and receipt.get("ok") is True
++        and not any(receipt.get(k) for k in ("error", "notice", "dropped", "replaced"))
++        and type(run) is int
++        and type(received) is int
++        and request_frame < run <= received <= obs.frame
++        and held.get("keys") in ([], [down])
++        and held.get("buttons") == []
++    )
++
++
++@dataclass(frozen=True)
++class SingleDescent:
++    frame: int
++    piece: frozenset
++    pile: frozenset
++
++    def ready_for_two(self, obs, piece, pile, height, down):
++        if not accepted_down(obs, self.frame, down) or self.pile != pile:
++            return False
++        info = obs.info
++        controls = info.get("controls", "").lower()
++        if not re.search(
++            r"\bdown(?: arrow(?: key)?)? (?:moves? (?:it|the piece) down faster|"
++            r"speeds? (?:up )?(?:its|the) fall)\b", controls
++        ):
++            return False
++        drop = min(y for _, y in piece) - min(y for _, y in self.piece)
++        if drop not in (1, 2) or {(x, y + drop) for x, y in self.piece} != piece:
++            return False
++        return all(
++            y + step < height and (x, y + step) not in pile
++            for x, y in piece for step in range(1, 6)
++        )
++
++
+@@ -169,0 +218,2 @@
++        self.last_down = None
++        self.requested_down = None
+@@ -172,0 +223,2 @@
++        previous_down, self.last_down = self.last_down, None
++        requested_down, self.requested_down = self.requested_down, None
+@@ -175,0 +228 @@
++            previous_down = requested_down = None
+@@ -186,0 +240 @@
++            previous_down = requested_down = None
+@@ -247,0 +302,21 @@
++        if key == self.down and type(getattr(obs, "frame", None)) is int:
++            received_down = accepted_down(obs, requested_down, self.down)
++            if received_down and previous_down and previous_down.ready_for_two(
++                obs, piece, self.pile, len(g.ys), self.down
++            ):
++                steps = []
++                if obs.held["keys"]:
++                    # Give the reported Down key a full frame to come up first.
++                    steps.append({"keys": [], "duration_frames": 1})
++                steps.extend([
++                    {"keys": [self.down], "duration_frames": 1},
++                    {"keys": [], "duration_frames": 1},
++                    {"keys": [self.down], "duration_frames": 1},
++                    {"keys": [], "duration_frames": 0},
++                ])
++                return "sequence", {"steps": steps}
++            if received_down:
++                # This grid picture precedes the new input. Compare it with the
++                # next picture to establish movement after the accepted Down.
++                self.last_down = SingleDescent(obs.frame, frozenset(piece), frozenset(self.pile))
++            self.requested_down = obs.frame
