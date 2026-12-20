@@ -21,9 +21,9 @@ def play(project, official, book, target, day):
     practice_notebook.practice(args,official)
 
 
-def series(host, project, official, parent, trial, root, packer):
+def series(host, project, official, parent, trial, root, packer, identity=HERE/"identity.json"):
     root.mkdir(parents=True,exist_ok=True)
-    ids=json.loads((HERE/"identity.json").read_bytes())
+    ids=json.loads(identity.read_bytes())
     books={"parent":parent,"candidate":trial}
     assert all(sha256(file.read_bytes()).hexdigest()==ids[role] for role,file in books.items())
     order=["parent","candidate"] if host=="mac" else ["candidate","parent"]

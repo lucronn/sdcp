@@ -1,5 +1,7 @@
 # Maze notebook qualification
 
+The two released notebooks also played fresh 30-second July and September games on Mac and Linux. [Opening CPU, delivered controls and the separate board-filter test](../../../../../../../../maze-startup-strip/selected-release/)
+
 **Selected on Mac and Linux.** Notebook `4c721ba6` won one independent maze board and tied two. The previous notebook remains available on both machines. [Qualification decision](qualification.json) · [Active notebooks and live calls](selection.json)
 
 ## Final board on December 21

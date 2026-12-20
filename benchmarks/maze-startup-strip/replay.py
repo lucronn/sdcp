@@ -29,9 +29,12 @@ def handout(game, row, jpeg, fields):
     return SimpleNamespace(image=jpeg, frame=row["frame"], elapsed_s=row["seconds"], last_action=row["previous"], info=info)
 
 
-def worker(role, runtime, official, catalog):
-    ids = json.loads((HERE / "identity.json").read_bytes())
+def worker(role, runtime, official, catalog, identity=HERE / "identity.json"):
+    ids = json.loads(identity.read_bytes())
     assert sha256((runtime/"agent.py").read_bytes()).hexdigest() == ids[role+"_agent"]
+    if role + "_module" in ids:
+        assert sha256((runtime / "jpeg_rows.py").read_bytes()).hexdigest() == ids[role + "_module"]
+        assert json.loads((runtime / "listening.json").read_bytes())["notebook_sha256"] == ids[role]
     sys.path[:0] = [str(runtime), str(official)]
     import agent
     from kaggle_evaluation.gga.gga_inference_server import _reconstruct_tools
@@ -60,21 +63,37 @@ def worker(role, runtime, official, catalog):
             rows.append(dict(frame=turn["frame"], cpu=elapsed_cpu, wall=elapsed_wall,
                              tool=act.tool, params=act.params, scene_measured=scene is not before,
                              room_frame=nav.room_memory.frame, cadence=nav.room_memory.cadence))
+            if role + "_module" in ids:
+                rows[-1]["image_sha256"] = sha256(jpg).hexdigest()
         outcome[name]=rows
+    if role + "_module" in ids:
+        import jpeg_rows
+        assert Path(jpeg_rows.__file__).resolve() == (runtime / "jpeg_rows.py").resolve()
+        assert jpeg_rows._decoder() is not None
     return outcome
 
 
-def compare(host, selected, trial, official, catalog, output):
+def compare(host, selected, trial, official, catalog, output, identity=HERE / "identity.json"):
+    ids = json.loads(identity.read_bytes())
     pairs = []
     for index in range(5):
         pair={}
         order = ("parent","candidate") if index%2==0 else ("candidate","parent")
         for role in order:
             runtime = selected if role == "parent" else trial
-            call=[sys.executable,"-B",__file__,"worker",role,str(runtime),str(official),str(catalog)]
+            call=[sys.executable,"-B",__file__,"worker",role,str(runtime),str(official),str(catalog),str(identity)]
             pair[role]=json.loads(subprocess.check_output(call))
         pairs.append(pair)
     doc=dict(host=host, pairs=pairs)
+    if "parent_module" in ids:
+        doc["notebooks"] = ids
+        doc["native_jpeg_sha256"] = {
+            role: sha256((runtime / "jpeg_rows_v1.so").read_bytes()).hexdigest()
+            for role, runtime in (("parent", selected), ("candidate", trial))
+        }
+        doc["opening_pictures_sha256"] = sha256((HERE / "opening-pictures.tar.gz").read_bytes()).hexdigest()
+        doc["opening_turns_sha256"] = sha256((HERE / "openings.json.gz").read_bytes()).hexdigest()
+        doc["catalog_sha256"] = sha256(catalog.read_bytes()).hexdigest()
     output.write_bytes(gzip.compress(json.dumps(doc,separators=(",",":")).encode(),mtime=0))
 
 

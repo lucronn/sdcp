@@ -29,6 +29,7 @@ jobs:
             benchmarks/submission-output
             benchmarks/maze-exits
             benchmarks/maze-startup-strip
+            benchmarks/maze-title-screen
             benchmarks/maze-next-floor/april-control-repeat
             benchmarks/maze-next-floor/september-control-repeat
             benchmarks/maze-flower-response/july-control
@@ -195,6 +196,16 @@ jobs:
           diff -u "$detour/food-value/qualification.json" "$RUNNER_TEMP/food-value-qualification.json"
           "$py" "$detour/food-value/verify_selection.py" > "$RUNNER_TEMP/food-value-selected.json"
           diff -u "$detour/food-value/selection.json" "$RUNNER_TEMP/food-value-selected.json"
+          opening=benchmarks/maze-startup-strip/selected-release
+          "$py" "$opening/test_opening_cost.py"
+          for host in mac linux; do
+            for mode in replay live; do
+              "$py" "$opening/opening_cost.py" "$mode" "$host" > "$RUNNER_TEMP/opening-$mode-$host.json"
+              diff -u "$opening/$host-$mode.json" "$RUNNER_TEMP/opening-$mode-$host.json"
+            done
+            "$py" "$opening/filter_control.py" check "$host" > "$RUNNER_TEMP/opening-filter-$host.json"
+            diff -u "$opening/$host-filter.json" "$RUNNER_TEMP/opening-filter-$host.json"
+          done
           "$py" "$independent/games.py" selection > "$RUNNER_TEMP/maze-independent-selection.json"
           diff -u "$independent/selection.json" "$RUNNER_TEMP/maze-independent-selection.json"
           "$py" "$independent/first_life.py" > "$RUNNER_TEMP/maze-independent-battery.json"

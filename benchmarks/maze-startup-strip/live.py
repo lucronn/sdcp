@@ -20,9 +20,9 @@ title=module_from_spec(spec)
 spec.loader.exec_module(title)
 
 
-def result(host, day, folder):
+def result(host, day, folder, *, identity=HERE/"identity.json"):
     date={"july":"2026-07-23","september":"2026-09-16"}[day]
-    ids=json.loads((HERE/"identity.json").read_bytes())
+    ids=json.loads(identity.read_bytes())
     bundles={}
     extra={}
     for role in ("parent","candidate"):

@@ -1,5 +1,9 @@
 # Progress log
 
+## Less CPU for the same first maze move
+
+I compared the released maze player with its predecessor in eight fresh practice games. On the VPS the CPU it spent reaching the first arrow fell from **291 to 164 ms** in July and **292 to 178 ms** in September. Both still moved at 3.2 game seconds. All 1,192 decisions arrived on Mac and Linux. With the planner held fixed, the board filter produced the same pixels as a full resize on all 45 checks per host. [Side-by-side timings, original pictures and filter control](benchmarks/maze-startup-strip/selected-release/)
+
 ## New maze player selected on Mac and VPS
 
 My maze notebook `4c721ba6` went live on both machines. It won **4,872 to 4,134** on June 19 and tied **1,260 to 1,260** on December 11. On the reserved December 21 board, both players scored **1,421** and matched every picture and move. Across the three comparisons all **17,994 scheduled turns** arrived. Both installations then rebuilt the selected notebook and answered all 29 turns in a fresh practice game. Both Kaggle save layouts passed. [Final board and installation receipts](benchmarks/maze-bank-stairs/nearby-flower/exact-reader/independent/exit-reserve/short-rescue/three-move-detour/food-value/#final-board-on-december-21)
