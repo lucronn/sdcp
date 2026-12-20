@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## One charge short on the April maze
+
+I gave the installed contest notebook ten minutes on the April 17 maze. It matched the archived player on all **2,999 pictures and moves** and tied its **352-point** high. On floor 16 it had two moves of charge left. The nearest battery was three steps away. An earlier choice is worth testing. On the same floor 8 board, one route gained a charge and one food. The other spent eight charge for two food. [Watch the 17-second score replay](benchmarks/maze-reserves/april-17-installed/score-replay.mp4) · [Six attempts and both routes](benchmarks/maze-reserves/april-17-installed/) · [Open score investigation](https://github.com/lucronn/sdcp/issues/33)
+
 ## Moving a 141 ms pause out of the maze turn
 
 In the previous Linux game, Python spent **141.3 ms** collecting objects while the player was supposed to make a move. The organizer accepted the right arrow but skipped the next picture. I moved one full collection to startup. On the same picture the reply fell from **164.85 ms to 14.25 ms** and the next picture arrived. The Linux repeat took **15.98 ms** on the same picture and answered **596/596** turns. I installed the updated player on Mac and Linux. [Watch the 11-second timing replay](benchmarks/flood-input-recovery/startup/maze-reply.mp4) · [Turn timing and all four games](benchmarks/flood-input-recovery/startup/) · [Experiment record](https://github.com/lucronn/sdcp/issues/66)

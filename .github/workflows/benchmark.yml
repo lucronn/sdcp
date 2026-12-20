@@ -390,6 +390,7 @@ jobs:
             benchmarks/maze-flower-on-battery-route/2026-07-23
             benchmarks/maze-flower-on-battery-route/2026-04-24
             benchmarks/maze-reserves/current-april
+            benchmarks/maze-reserves/april-17-installed
             benchmarks/four-games
       - name: Rejoin the flight clocks and verify the two practice installations
         run: |
@@ -406,6 +407,11 @@ jobs:
           diff -u "$study/report-replay.json" "$RUNNER_TEMP/flight-report.json"
           "$py" "$study/verify_report.py" --installed > "$RUNNER_TEMP/installed-report.json"
           diff -u "$study/reporter/verified.json" "$RUNNER_TEMP/installed-report.json"
+      - name: Verify the installed player's ten-minute April maze and pictured battery distance
+        run: |
+          git restore --source=HEAD --worktree --ignore-skip-worktree-bits -- \
+            benchmarks/flood-input-recovery/startup/{identity,selection}.json
+          "$RUNNER_TEMP/practice-timing/bin/python" benchmarks/maze-reserves/april-17-installed/verify.py --check
       - name: Verify paddle reply times, stock games and selected notebooks
         run: |
           py="$RUNNER_TEMP/practice-timing/bin/python"
