@@ -69,8 +69,8 @@ def native_race():
         )
 
 
-def relaunches():
-    with tarfile.open(HERE / "memory-long.tar.xz") as tape:
+def relaunches(archive=HERE / "memory-long.tar.xz"):
+    with tarfile.open(archive) as tape:
         rows = [
             json.loads(line)
             for line in gzip.decompress(

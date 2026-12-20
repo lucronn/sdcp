@@ -90,6 +90,13 @@ jobs:
           py="$RUNNER_TEMP/practice-timing/bin/python"
           "$py" "$study/mac_cave.py" > "$RUNNER_TEMP/mac-cave-clocks.json"
           diff -u "$study/mac.json" "$RUNNER_TEMP/mac-cave-clocks.json"
+      - name: Recheck the software disk reads for both Cavebots workers
+        run: |
+          study=benchmarks/submission-output/public-roster/render-time/cave-worker/software-reads
+          py="$RUNNER_TEMP/practice-timing/bin/python"
+          "$py" -m unittest discover -s "$study" -p 'test_*.py'
+          "$py" "$study/check.py" > "$RUNNER_TEMP/cave-disks.json"
+          diff -u "$study/results.json" "$RUNNER_TEMP/cave-disks.json"
   falling-blocks:
     runs-on: ubuntu-latest
     steps:

@@ -1,0 +1,497 @@
+{
+  "direct": {
+    "game": {
+      "storage": "tmpfs",
+      "notebook": "70d7e798e175df4b0bbc8d31b95118c49d965bafff5b9ef9f17085691a9ffae2",
+      "seed": 927553481,
+      "browser": "148.0.7778.96",
+      "cpus": 4,
+      "renderer": "ANGLE (Mesa, llvmpipe (LLVM 22.1.8 256 bits), OpenGL ES 3.2 Mesa 26.3.2-2)",
+      "raw_score": null,
+      "reading": "unavailable",
+      "seconds": 248.05,
+      "status": "ok",
+      "problems": [
+        "duration differs from registry",
+        "wall cap reached or unverified",
+        "control errors, drops or missing counters"
+      ],
+      "steps": 1182,
+      "end_on_wall": 248.05,
+      "first_attempt": null,
+      "applied": 1181,
+      "turns_reached": 1240,
+      "scheduled": 2999,
+      "drops": 1,
+      "refusals": 0,
+      "action_errors": 0,
+      "callback_errors": 0,
+      "browser_relaunches": 2,
+      "episode_wall_s": 776.2,
+      "sampler_error": null,
+      "clean": false,
+      "guest": {
+        "samples": 816,
+        "sampled_evaluation_end": true,
+        "first_ns": 162683002701,
+        "last_ns": 985065246760,
+        "interval_s": 822.38,
+        "observed_temp_filesystems": [
+          "tmpfs"
+        ],
+        "memory_total_kib": 1493472,
+        "min_available_kib": 48404,
+        "max_shared_kib": 24012,
+        "memory_stall_s": 102.996,
+        "io_stall_s": 271.359,
+        "major_faults": 5948,
+        "pages_scanned_directly": 1318,
+        "kernel_oom_kills": 0
+      }
+    },
+    "trace": {
+      "samples": 977,
+      "game_end_seen": true,
+      "elapsed_at_first_sample_ns": 1387505513545007,
+      "elapsed_at_last_sample_ns": 1388483843438550,
+      "max_sample_gap_s": 1.048,
+      "game": {
+        "sampled_s": 821.01,
+        "disks": {
+          "OVMF_CODE_4M.fd": {
+            "read_bytes": 0,
+            "reads": 0,
+            "read_request_s": 0.0,
+            "write_bytes": 0,
+            "writes": 0,
+            "write_request_s": 0.0
+          },
+          "firmware-vars.fd": {
+            "read_bytes": 0,
+            "reads": 0,
+            "read_request_s": 0.0,
+            "write_bytes": 0,
+            "writes": 0,
+            "write_request_s": 0.0
+          },
+          "boot.qcow2": {
+            "read_bytes": 354414592,
+            "reads": 6456,
+            "read_request_s": 37.523,
+            "write_bytes": 929792,
+            "writes": 124,
+            "write_request_s": 0.185
+          },
+          "seed.img": {
+            "read_bytes": 0,
+            "reads": 0,
+            "read_request_s": 0.0,
+            "write_bytes": 0,
+            "writes": 0,
+            "write_request_s": 0.0
+          },
+          "runtime.sqfs": {
+            "read_bytes": 12915435520,
+            "reads": 211135,
+            "read_request_s": 1702.125,
+            "write_bytes": 0,
+            "writes": 0,
+            "write_request_s": 0.0
+          },
+          "work.img": {
+            "read_bytes": 286720,
+            "reads": 59,
+            "read_request_s": 0.022,
+            "write_bytes": 4743168,
+            "writes": 450,
+            "write_request_s": 0.189
+          }
+        },
+        "software_read_pct": 97.33,
+        "qemu_process_storage_read_bytes": 12942270464
+      },
+      "relaunch_windows": [
+        {
+          "count": 1,
+          "sampled_s": 59.098,
+          "disks": {
+            "OVMF_CODE_4M.fd": {
+              "read_bytes": 0,
+              "reads": 0,
+              "read_request_s": 0.0,
+              "write_bytes": 0,
+              "writes": 0,
+              "write_request_s": 0.0
+            },
+            "firmware-vars.fd": {
+              "read_bytes": 0,
+              "reads": 0,
+              "read_request_s": 0.0,
+              "write_bytes": 0,
+              "writes": 0,
+              "write_request_s": 0.0
+            },
+            "boot.qcow2": {
+              "read_bytes": 72744960,
+              "reads": 1390,
+              "read_request_s": 7.293,
+              "write_bytes": 16384,
+              "writes": 3,
+              "write_request_s": 0.0
+            },
+            "seed.img": {
+              "read_bytes": 0,
+              "reads": 0,
+              "read_request_s": 0.0,
+              "write_bytes": 0,
+              "writes": 0,
+              "write_request_s": 0.0
+            },
+            "runtime.sqfs": {
+              "read_bytes": 1771973632,
+              "reads": 28345,
+              "read_request_s": 510.898,
+              "write_bytes": 0,
+              "writes": 0,
+              "write_request_s": 0.0
+            },
+            "work.img": {
+              "read_bytes": 110592,
+              "reads": 25,
+              "read_request_s": 0.003,
+              "write_bytes": 290816,
+              "writes": 40,
+              "write_request_s": 0.007
+            }
+          },
+          "software_read_pct": 96.05,
+          "qemu_process_storage_read_bytes": 1772835840
+        },
+        {
+          "count": 2,
+          "sampled_s": 59.115,
+          "disks": {
+            "OVMF_CODE_4M.fd": {
+              "read_bytes": 0,
+              "reads": 0,
+              "read_request_s": 0.0,
+              "write_bytes": 0,
+              "writes": 0,
+              "write_request_s": 0.0
+            },
+            "firmware-vars.fd": {
+              "read_bytes": 0,
+              "reads": 0,
+              "read_request_s": 0.0,
+              "write_bytes": 0,
+              "writes": 0,
+              "write_request_s": 0.0
+            },
+            "boot.qcow2": {
+              "read_bytes": 53415936,
+              "reads": 914,
+              "read_request_s": 3.479,
+              "write_bytes": 16384,
+              "writes": 3,
+              "write_request_s": 0.046
+            },
+            "seed.img": {
+              "read_bytes": 0,
+              "reads": 0,
+              "read_request_s": 0.0,
+              "write_bytes": 0,
+              "writes": 0,
+              "write_request_s": 0.0
+            },
+            "runtime.sqfs": {
+              "read_bytes": 1772794880,
+              "reads": 28708,
+              "read_request_s": 389.925,
+              "write_bytes": 0,
+              "writes": 0,
+              "write_request_s": 0.0
+            },
+            "work.img": {
+              "read_bytes": 53248,
+              "reads": 11,
+              "read_request_s": 0.016,
+              "write_bytes": 278528,
+              "writes": 40,
+              "write_request_s": 0.009
+            }
+          },
+          "software_read_pct": 97.07,
+          "qemu_process_storage_read_bytes": 1772867584
+        }
+      ],
+      "guest_relaunch_windows": [
+        {
+          "log_count": 1,
+          "utc_ns": 1797735238246847461,
+          "prior_sampled_s": 59.49,
+          "prior_memory_stall_s": 24.003,
+          "prior_major_faults": 842,
+          "prior_io_stall_s": 54.31
+        },
+        {
+          "log_count": 2,
+          "utc_ns": 1797735538824330576,
+          "prior_sampled_s": 59.53,
+          "prior_memory_stall_s": 22.891,
+          "prior_major_faults": 787,
+          "prior_io_stall_s": 53.423
+        }
+      ],
+      "departed_guest_process_reads": 6,
+      "host_unit_memory": {
+        "samples": 876,
+        "covers_game": true,
+        "peak_bytes": 1722085376,
+        "oom_kills": 0
+      }
+    },
+    "qualifies": false,
+    "terminal": {
+      "worker_exit": 0,
+      "qemu_success": true,
+      "observer_success": true,
+      "desktop_active": true,
+      "host_boot_id": "e11360c2-ed5b-46b5-8a69-0d6031e6d0f4",
+      "collector_files": {
+        "prepare.py": "f67eb90f35358a2995a84f493770f85d848a1390ebbde9e336cd25c438b43430",
+        "observe.py": "f43fae27f4ccf18837a3a2cbc4ab8f746a5dc27a87a56aae23cff04999a35d80",
+        "capture_machine.py": "eba27290e77dbe37466f8cb3c43e0fc53dd78bebc6131421410ec2c114403997",
+        "unit_memory.py": "1287c5e8e1e8fa8b4d499712e0f3219f0b0d4b0144cba0e3df81866e19a304c5"
+      },
+      "journal": {
+        "qemu": {
+          "success": true,
+          "events": [
+            {
+              "message": "Started sdcp-contest-io-direct-20261220.service - /bin/bash /srv/sdcp/.state/contest-worker-20261219/software-reads-20261220/direct/launch.sh /srv/sdcp/.state/base.qcow2 /srv/sdcp/.state/contest-worker-20261219/software-reads-20261220/direct.",
+              "message_id": "39f53479d3a045ac8e11786248231fbf",
+              "invocation": "0fa714c18946431abcaf02862650f868",
+              "realtime_us": 1797734565444073
+            },
+            {
+              "message": "sdcp-contest-io-direct-20261220.service: Deactivated successfully.",
+              "message_id": "7ad2d189f7e94e70a38c781354912448",
+              "invocation": "0fa714c18946431abcaf02862650f868",
+              "realtime_us": 1797735568700609
+            },
+            {
+              "message": "sdcp-contest-io-direct-20261220.service: Consumed 22min 27.991s CPU time, 1.5G memory peak, 0B memory swap peak.",
+              "message_id": "ae8f7b866b0347b9af31fe1c80b127c0",
+              "invocation": "0fa714c18946431abcaf02862650f868",
+              "realtime_us": 1797735568701008
+            }
+          ]
+        },
+        "observer": {
+          "success": true,
+          "events": [
+            {
+              "message": "Started sdcp-contest-io-watch-direct-20261220.service - /usr/bin/python3 /srv/sdcp/.state/contest-worker-20261219/software-reads-20261220/observe.py /srv/sdcp/.state/contest-worker-20261219/software-reads-20261220/direct /srv/sdcp/.state/contest-worker-20261219/small/runtime.sqfs sdcp-contest-io-direct-20261220 /srv/sdcp/.state/evidence direct.",
+              "message_id": "39f53479d3a045ac8e11786248231fbf",
+              "invocation": "d8f28db550b849aabad04eb863d59324",
+              "realtime_us": 1797734585745467
+            },
+            {
+              "message": "sdcp-contest-io-watch-direct-20261220.service: Deactivated successfully.",
+              "message_id": "7ad2d189f7e94e70a38c781354912448",
+              "invocation": "d8f28db550b849aabad04eb863d59324",
+              "realtime_us": 1797735564150732
+            }
+          ]
+        }
+      }
+    }
+  },
+  "cached": {
+    "game": {
+      "storage": "tmpfs",
+      "notebook": "70d7e798e175df4b0bbc8d31b95118c49d965bafff5b9ef9f17085691a9ffae2",
+      "seed": 927553481,
+      "browser": "148.0.7778.96",
+      "cpus": 4,
+      "renderer": "ANGLE (Mesa, llvmpipe (LLVM 22.1.8 256 bits), OpenGL ES 3.2 Mesa 26.3.2-2)",
+      "raw_score": null,
+      "reading": "unavailable",
+      "seconds": 448.25,
+      "status": "ok",
+      "problems": [
+        "duration differs from registry",
+        "wall cap reached or unverified"
+      ],
+      "steps": 2236,
+      "end_on_wall": 448.25,
+      "first_attempt": null,
+      "applied": 2235,
+      "turns_reached": 2241,
+      "scheduled": 2999,
+      "drops": 0,
+      "refusals": 0,
+      "action_errors": 0,
+      "callback_errors": 0,
+      "browser_relaunches": 0,
+      "episode_wall_s": 779.6,
+      "sampler_error": null,
+      "clean": false,
+      "guest": {
+        "samples": 808,
+        "sampled_evaluation_end": true,
+        "first_ns": 156173388810,
+        "last_ns": 970384758044,
+        "interval_s": 814.21,
+        "observed_temp_filesystems": [
+          "tmpfs"
+        ],
+        "memory_total_kib": 1493476,
+        "min_available_kib": 48568,
+        "max_shared_kib": 24012,
+        "memory_stall_s": 2.192,
+        "io_stall_s": 13.6,
+        "major_faults": 1938,
+        "pages_scanned_directly": 0,
+        "kernel_oom_kills": 0
+      }
+    },
+    "trace": {
+      "samples": 978,
+      "game_end_seen": false,
+      "elapsed_at_first_sample_ns": 1388491973582686,
+      "elapsed_at_last_sample_ns": 1389471701660235,
+      "max_sample_gap_s": 1.011,
+      "game": {
+        "sampled_s": 815.449,
+        "disks": {
+          "OVMF_CODE_4M.fd": {
+            "read_bytes": 0,
+            "reads": 0,
+            "read_request_s": 0.0,
+            "write_bytes": 0,
+            "writes": 0,
+            "write_request_s": 0.0
+          },
+          "firmware-vars.fd": {
+            "read_bytes": 0,
+            "reads": 0,
+            "read_request_s": 0.0,
+            "write_bytes": 0,
+            "writes": 0,
+            "write_request_s": 0.0
+          },
+          "boot.qcow2": {
+            "read_bytes": 139636736,
+            "reads": 2097,
+            "read_request_s": 7.303,
+            "write_bytes": 3485696,
+            "writes": 207,
+            "write_request_s": 0.362
+          },
+          "seed.img": {
+            "read_bytes": 0,
+            "reads": 0,
+            "read_request_s": 0.0,
+            "write_bytes": 0,
+            "writes": 0,
+            "write_request_s": 0.0
+          },
+          "runtime.sqfs": {
+            "read_bytes": 4768609280,
+            "reads": 78612,
+            "read_request_s": 28.515,
+            "write_bytes": 0,
+            "writes": 0,
+            "write_request_s": 0.0
+          },
+          "work.img": {
+            "read_bytes": 610304,
+            "reads": 42,
+            "read_request_s": 0.01,
+            "write_bytes": 4710400,
+            "writes": 397,
+            "write_request_s": 0.219
+          }
+        },
+        "software_read_pct": 97.14,
+        "qemu_process_storage_read_bytes": 724275200
+      },
+      "relaunch_windows": [],
+      "guest_relaunch_windows": [],
+      "departed_guest_process_reads": 11,
+      "software_page_residency": {
+        "samples": 74,
+        "first_game_minute": 1.2,
+        "last_game_minute": 13.46,
+        "min_resident_pct": 8.89,
+        "median_resident_pct": 9.66,
+        "max_resident_pct": 10.21,
+        "unit_file_refaults_in_window": 28051
+      },
+      "host_unit_memory": {
+        "samples": 985,
+        "covers_game": true,
+        "peak_bytes": 1848004608,
+        "oom_kills": 0
+      }
+    },
+    "qualifies": false,
+    "terminal": {
+      "worker_exit": 0,
+      "qemu_success": true,
+      "observer_success": true,
+      "desktop_active": true,
+      "host_boot_id": "e11360c2-ed5b-46b5-8a69-0d6031e6d0f4",
+      "collector_files": {
+        "prepare.py": "f67eb90f35358a2995a84f493770f85d848a1390ebbde9e336cd25c438b43430",
+        "observe.py": "f43fae27f4ccf18837a3a2cbc4ab8f746a5dc27a87a56aae23cff04999a35d80",
+        "capture_machine.py": "eba27290e77dbe37466f8cb3c43e0fc53dd78bebc6131421410ec2c114403997",
+        "unit_memory.py": "1287c5e8e1e8fa8b4d499712e0f3219f0b0d4b0144cba0e3df81866e19a304c5",
+        "observe_cache.py": "f887f8445959832fba46c437e98f266a419568a5a9d4036ba7d36e5076f5d632"
+      },
+      "journal": {
+        "qemu": {
+          "success": true,
+          "events": [
+            {
+              "message": "Started sdcp-contest-io-cached-20261220.service - /bin/bash /srv/sdcp/.state/contest-worker-20261219/software-reads-20261220/cached/launch.sh /srv/sdcp/.state/base.qcow2 /srv/sdcp/.state/contest-worker-20261219/software-reads-20261220/cached.",
+              "message_id": "39f53479d3a045ac8e11786248231fbf",
+              "invocation": "48eb085a603843eb96514f18f704751d",
+              "realtime_us": 1797735570171150
+            },
+            {
+              "message": "sdcp-contest-io-cached-20261220.service: Deactivated successfully.",
+              "message_id": "7ad2d189f7e94e70a38c781354912448",
+              "invocation": "48eb085a603843eb96514f18f704751d",
+              "realtime_us": 1797736555673621
+            },
+            {
+              "message": "sdcp-contest-io-cached-20261220.service: Consumed 33min 30.910s CPU time, 1.7G memory peak, 0B memory swap peak.",
+              "message_id": "ae8f7b866b0347b9af31fe1c80b127c0",
+              "invocation": "48eb085a603843eb96514f18f704751d",
+              "realtime_us": 1797736555674105
+            }
+          ]
+        },
+        "observer": {
+          "success": true,
+          "events": [
+            {
+              "message": "Started sdcp-contest-io-watch-cached-20261220.service - /usr/bin/python3 /srv/sdcp/.state/contest-worker-20261219/software-reads-20261220/observe.py /srv/sdcp/.state/contest-worker-20261219/software-reads-20261220/cached /srv/sdcp/.state/contest-worker-20261219/small/runtime.sqfs sdcp-contest-io-cached-20261220 /srv/sdcp/.state/evidence cached.",
+              "message_id": "39f53479d3a045ac8e11786248231fbf",
+              "invocation": "83d814027dab4604865e9420bd153e30",
+              "realtime_us": 1797735572197407
+            },
+            {
+              "message": "sdcp-contest-io-watch-cached-20261220.service: Deactivated successfully.",
+              "message_id": "7ad2d189f7e94e70a38c781354912448",
+              "invocation": "83d814027dab4604865e9420bd153e30",
+              "realtime_us": 1797736552010405
+            }
+          ]
+        }
+      }
+    }
+  }
+}

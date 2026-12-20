@@ -1,0 +1,56 @@
+{
+  "worker_exit": 0,
+  "qemu_success": true,
+  "observer_success": true,
+  "desktop_active": true,
+  "host_boot_id": "e11360c2-ed5b-46b5-8a69-0d6031e6d0f4",
+  "collector_files": {
+    "prepare.py": "f67eb90f35358a2995a84f493770f85d848a1390ebbde9e336cd25c438b43430",
+    "observe.py": "f43fae27f4ccf18837a3a2cbc4ab8f746a5dc27a87a56aae23cff04999a35d80",
+    "capture_machine.py": "eba27290e77dbe37466f8cb3c43e0fc53dd78bebc6131421410ec2c114403997",
+    "unit_memory.py": "1287c5e8e1e8fa8b4d499712e0f3219f0b0d4b0144cba0e3df81866e19a304c5",
+    "observe_cache.py": "f887f8445959832fba46c437e98f266a419568a5a9d4036ba7d36e5076f5d632"
+  },
+  "journal": {
+    "qemu": {
+      "success": true,
+      "events": [
+        {
+          "message": "Started sdcp-contest-io-cached-20261220.service - /bin/bash /srv/sdcp/.state/contest-worker-20261219/software-reads-20261220/cached/launch.sh /srv/sdcp/.state/base.qcow2 /srv/sdcp/.state/contest-worker-20261219/software-reads-20261220/cached.",
+          "message_id": "39f53479d3a045ac8e11786248231fbf",
+          "invocation": "48eb085a603843eb96514f18f704751d",
+          "realtime_us": 1797735570171150
+        },
+        {
+          "message": "sdcp-contest-io-cached-20261220.service: Deactivated successfully.",
+          "message_id": "7ad2d189f7e94e70a38c781354912448",
+          "invocation": "48eb085a603843eb96514f18f704751d",
+          "realtime_us": 1797736555673621
+        },
+        {
+          "message": "sdcp-contest-io-cached-20261220.service: Consumed 33min 30.910s CPU time, 1.7G memory peak, 0B memory swap peak.",
+          "message_id": "ae8f7b866b0347b9af31fe1c80b127c0",
+          "invocation": "48eb085a603843eb96514f18f704751d",
+          "realtime_us": 1797736555674105
+        }
+      ]
+    },
+    "observer": {
+      "success": true,
+      "events": [
+        {
+          "message": "Started sdcp-contest-io-watch-cached-20261220.service - /usr/bin/python3 /srv/sdcp/.state/contest-worker-20261219/software-reads-20261220/observe.py /srv/sdcp/.state/contest-worker-20261219/software-reads-20261220/cached /srv/sdcp/.state/contest-worker-20261219/small/runtime.sqfs sdcp-contest-io-cached-20261220 /srv/sdcp/.state/evidence cached.",
+          "message_id": "39f53479d3a045ac8e11786248231fbf",
+          "invocation": "83d814027dab4604865e9420bd153e30",
+          "realtime_us": 1797735572197407
+        },
+        {
+          "message": "sdcp-contest-io-watch-cached-20261220.service: Deactivated successfully.",
+          "message_id": "7ad2d189f7e94e70a38c781354912448",
+          "invocation": "83d814027dab4604865e9420bd153e30",
+          "realtime_us": 1797736552010405
+        }
+      ]
+    }
+  }
+}

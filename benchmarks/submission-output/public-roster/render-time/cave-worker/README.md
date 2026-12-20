@@ -1,5 +1,7 @@
 # Cavebots with its temporary files in memory and on disk
 
+A follow-up tested the software disk itself. The direct-read worker reached 4:08 with two browser restarts. The host-cached worker reached 7:28 with zero restarts. [Compare their disk traffic and game clocks](software-reads/)
+
 ## The stall also occurred when Cavebots played first
 
 I ran the ten-minute target on a fresh four-core, 1.5 GiB worker with the usual memory-backed temporary directory. On the same seed that previously ended at 11.65 seconds as the third game, Cavebots reached **3:48.65** playing alone. The organizer reported one browser relaunch after 60 seconds without frames. It then hit its wall-clock limit. The game applied 1,060 replies across 1,143 turns reached, dropped one input and supplied no raw score. [Solo protocol](https://github.com/lucronn/sdcp/issues/49#issuecomment-7877667394) · [Original ten-minute attempt](memory-long.tar.xz) · [Recalculated outcome](solo.json)

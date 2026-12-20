@@ -1,5 +1,9 @@
 # Progress log
 
+## Cavebots reached 7:28 on the VPS
+
+I ran the same ten-minute game twice. With direct disk reads, the browser restarted twice and the game clock reached 4:08. Letting the host cache the software disk brought it to 7:28 with zero restarts. Host storage reads charged to QEMU fell from 12.05 GiB to 0.67 GiB in this pair. The ten-minute target is still open. [See the chart and both original runs](benchmarks/submission-output/public-roster/render-time/cave-worker/software-reads/)
+
 ## Twelve thousand Cavebots frames
 
 On Mac the notebook made all 2,999 decisions in ten game minutes. It bought ten buildings and repeated every control from the earlier run. I checked when the player and renderer were working at the same time. The same calculation on 12,000 frames now takes about 3.5 milliseconds, down from seven seconds. [See the timings and original purchase pictures](benchmarks/submission-output/public-roster/render-time/cave-worker/software-reads/mac-practice.md)
