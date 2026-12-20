@@ -17,6 +17,8 @@ I replayed the installed games with the challenger and let its normal route plan
 
 June's first move picked up food before the recorder obtained two settled board readings. In both games the original full-charge, zero-score picture at frame 64 and the adjacent pictures at frames 76 and 80 showed the same first-floor walls and date. The checker verifies those JPEGs against the delivered hashes. It rejects a missing turn, restart, depletion or floor change between them. [Opening checker](../../../../../../../qualification/check.py) · [Failure cases](test_opening.py)
 
+A follow-up changed the stair rule below eight charge. It recovered June’s installed route and changed three other target games. [Eight-game cutoff experiment](../low-charge/)
+
 ## Registered games
 
 These comparisons test whether the maze repair holds up on layouts outside the six known games. The installed notebook is `f19c42c1`. The challenger is `0428e64d`. Each gets one ten-minute Mac practice game per board once the six known games qualify.

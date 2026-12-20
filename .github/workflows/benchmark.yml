@@ -170,6 +170,8 @@ jobs:
           "$py" "$detour/fresh-boards/timing.py" audit > "$RUNNER_TEMP/fresh-opening-timing.json"
           diff -u "$detour/fresh-boards/opening-timing.json" "$RUNNER_TEMP/fresh-opening-timing.json"
           "$py" "$detour/fresh-boards/test_opening.py"
+          "$py" "$detour/low-charge/study.py" audit > "$RUNNER_TEMP/detour-low-charge.json"
+          diff -u "$detour/low-charge/results.json" "$RUNNER_TEMP/detour-low-charge.json"
           "$py" "$independent/games.py" selection > "$RUNNER_TEMP/maze-independent-selection.json"
           diff -u "$independent/selection.json" "$RUNNER_TEMP/maze-independent-selection.json"
           "$py" "$independent/first_life.py" > "$RUNNER_TEMP/maze-independent-battery.json"
