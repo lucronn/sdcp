@@ -1,0 +1,58 @@
+....................................................s....................................................E........F...............E.E.............................................................................................................................................................................................................................................
+======================================================================
+ERROR: test_floor_is_dated_from_consecutive_rendered_hud_frames (test_dungeon_movement.DungeonMovementTests.test_floor_is_dated_from_consecutive_rendered_hud_frames)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<staged-project>/tests/test_dungeon_movement.py", line 20, in test_floor_is_dated_from_consecutive_rendered_hud_frames
+    render = Renderer(board)
+             ^^^^^^^^^^^^^^^
+  File "<staged-project>/rehearse_dungeon.py", line 105, in __init__
+    with Image.open(ASSETS / 'dungeon-tiles.png') as im:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<python-environment>/lib/python3.12/site-packages/PIL/Image.py", line 3654, in open
+    fp = builtins.open(filename, "rb")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '<staged-project>/practice_assets/dungeon-tiles.png'
+
+======================================================================
+ERROR: test_rendered_room_preserves_the_board_and_score_and_replays_the_harvest_lag (test_dungeon_room.DungeonRoomTests.test_rendered_room_preserves_the_board_and_score_and_replays_the_harvest_lag)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<staged-project>/tests/test_dungeon_room.py", line 59, in test_rendered_room_preserves_the_board_and_score_and_replays_the_harvest_lag
+    renderer = Renderer(board)
+               ^^^^^^^^^^^^^^^
+  File "<staged-project>/rehearse_dungeon.py", line 105, in __init__
+    with Image.open(ASSETS / 'dungeon-tiles.png') as im:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<python-environment>/lib/python3.12/site-packages/PIL/Image.py", line 3654, in open
+    fp = builtins.open(filename, "rb")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '<staged-project>/practice_assets/dungeon-tiles.png'
+
+======================================================================
+ERROR: test_sequence_carries_observed_resources_and_clock_until_depletion (test_dungeon_room.DungeonRoomTests.test_sequence_carries_observed_resources_and_clock_until_depletion)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<staged-project>/tests/test_dungeon_room.py", line 27, in test_sequence_carries_observed_resources_and_clock_until_depletion
+    layouts = [(cells, Renderer(cells)) for cells in
+                       ^^^^^^^^^^^^^^^
+  File "<staged-project>/rehearse_dungeon.py", line 105, in __init__
+    with Image.open(ASSETS / 'dungeon-tiles.png') as im:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<python-environment>/lib/python3.12/site-packages/PIL/Image.py", line 3654, in open
+    fp = builtins.open(filename, "rb")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '<staged-project>/practice_assets/dungeon-tiles.png'
+
+======================================================================
+FAIL: test_packed_and_reference_rebuild_when_source_or_geometry_changes (test_dungeon_readings.DungeonReadingsTests.test_packed_and_reference_rebuild_when_source_or_geometry_changes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<staged-project>/tests/test_dungeon_readings.py", line 78, in test_packed_and_reference_rebuild_when_source_or_geometry_changes
+    self.assertIsNotNone(readings.native_frame)
+AssertionError: unexpectedly None
+
+----------------------------------------------------------------------
+Ran 370 tests in 2.797s
+
+FAILED (failures=1, errors=3, skipped=1)

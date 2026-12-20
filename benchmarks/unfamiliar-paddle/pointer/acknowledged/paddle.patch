@@ -1,0 +1,17 @@
+--- a/paddle.py
++++ b/paddle.py
+@@ -228 +228,2 @@
+-            if (getattr(obs, "held", None) or {}).get("buttons"):
++            held_inputs = getattr(obs, "held", None) or {}
++            if held_inputs.get("buttons"):
+@@ -232 +233,9 @@
+-            return ("move", position) if position is not None else idle
++            if position is None:
++                return idle
++            receipt = obs.last_action or {}
++            # The JPEG can predate an accepted move. Recheck on the next turn.
++            if (receipt.get("tool") == "move" and receipt.get("ok")
++                    and not receipt.get("dropped") and not receipt.get("replaced")
++                    and list(held_inputs.get("pointer") or ()) == [position["x"], position["y"]]):
++                return idle
++            return "move", position
