@@ -26,6 +26,7 @@ jobs:
             benchmarks/ship-motion
             benchmarks/submission-output
             benchmarks/maze-exits
+            benchmarks/maze-exact-reuse
             benchmarks/maze-bank-stairs
             benchmarks/maze-flower-on-battery-route/current-notebook
             benchmarks/maze-flower-on-battery-route/2026-07-23
@@ -76,7 +77,13 @@ jobs:
           diff -u "$study/linux-circuits.json" "$RUNNER_TEMP/maze-nearby-four-games.json"
           "$py" "$study/prefix_check.py" > "$RUNNER_TEMP/maze-nearby-prefix.json"
           diff -u "$study/prefix-summary.json" "$RUNNER_TEMP/maze-nearby-prefix.json"
+          asset="$RUNNER_TEMP/maze-linux-frame512-inputs.tar.xz"
+          curl --fail --location --silent --show-error --retry 3 "https://github.com/lucronn/sdcp/releases/download/maze-linux-frame512-inputs/maze-linux-frame512-inputs.tar.xz" -o "$asset"
           for kind in measurements video; do
+            "$py" "$study/exact-reader/verify.py" "$kind" --asset "$asset" > "$RUNNER_TEMP/maze-reader-$kind.json"
+            diff -u "$study/exact-reader/$kind.json" "$RUNNER_TEMP/maze-reader-$kind.json"
+          done
+          for kind in circuits april; do
             "$py" "$study/exact-reader/verify.py" "$kind" > "$RUNNER_TEMP/maze-reader-$kind.json"
             diff -u "$study/exact-reader/$kind.json" "$RUNNER_TEMP/maze-reader-$kind.json"
           done

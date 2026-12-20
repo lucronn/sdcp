@@ -89,9 +89,14 @@ def next_room(rows, files, frame):
 
 def pair(label):
     day = {'october':OCTOBER, 'february':FEBRUARY,'holdout':HOLDOUT}[label]
-    a, left, left_files, a_job = maze_run(label+'-selected','parent',day)
-    b, right, right_files, b_job = maze_run(label+'-trial','candidate',day)
-    candidate_first = label == 'february'
+    return paired_games(label, day, label == 'february')
+
+
+def paired_games(label, day, candidate_first, *, folder=HERE/'mac', identities=IDS,
+                 allow_first_floor_pair=False):
+    options = dict(folder=folder, identities=identities, allow_first_floor_pair=allow_first_floor_pair)
+    a, left, left_files, a_job = maze_run(label+'-selected','parent',day,**options)
+    b, right, right_files, b_job = maze_run(label+'-trial','candidate',day,**options)
     earlier, later = (b_job,a_job) if candidate_first else (a_job,b_job)
     assert earlier['end_ns'] <= later['start_ns']
     assert a['seed'] == b['seed'] and a['opening_walls_sha256'] == b['opening_walls_sha256']

@@ -4,6 +4,8 @@
 
 The board reader now resizes only the strips affected by a change in the source pixels. The maze player reproduced **128 of 128 moves** with **38% less CPU on Linux** and **28% less on Mac** in paired replays. On the turn that previously missed a deadline, just 471 of 14,400 strips needed work. [Watch the 26-second replay](https://github.com/lucronn/sdcp/releases/download/maze-reader-replay/maze-reader.mp4) · [See the pictures and measurements](benchmarks/maze-bank-stairs/nearby-flower/exact-reader/)
 
+In a full April practice game it kept the **10,320** score and reproduced all **2,999 pictures and moves**. On changed pictures, median round-trip time went from **9.33 to 7.76 ms**. On exact repeats it went from **2.18 to 2.40 ms**. The four-game circuits on Mac and Linux delivered every one of **2,384** scheduled decisions. [April game and timings](benchmarks/maze-bank-stairs/nearby-flower/exact-reader/april.json) · [All four circuits](benchmarks/maze-bank-stairs/nearby-flower/exact-reader/circuits.json)
+
 ## One more step recovered 220 points
 
 The maze player stayed for a nearby flower and took the stairs **1.6 seconds later** with seven extra units of charge. Its October practice score went from **1,980 to 2,200**. On April it kept its **10,320** high, matching all **2,999** pictures and moves from the earlier winner. On Linux it answered **596/596** turns across four games in the ordinary run and **595/596** with profiling. Both maze boards have informed development. The installed contestant stays in place for now. [Two full games and the Linux timings](benchmarks/maze-bank-stairs/nearby-flower/) · [Qualification issue](https://github.com/lucronn/sdcp/issues/35)
