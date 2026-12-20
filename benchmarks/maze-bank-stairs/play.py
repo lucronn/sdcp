@@ -15,7 +15,7 @@ def play(project, official, notebook, output, day):
             super().record(log, packet, reply, elapsed_ms)
             frame = packet['frame']
             junctions = ({856, 7304, 7312, 7344, 7944, 8060, 8064, 8068, 8072, 8080, 8104}
-                         if day == '2026-07-23' else {9540, 9544, 9548, 9552, 10440, 10448})
+                         if day == '2026-07-23' else {9540, 9544, 9548, 9552, 9600, 9608, 9616, 9624, 10440, 10448})
             take = frame in junctions
             if self.last_hud and self.last_hud[1]['frame'] == frame:
                 floor = self.last_hud[1]['floor']

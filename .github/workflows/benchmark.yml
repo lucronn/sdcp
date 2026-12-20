@@ -29,6 +29,7 @@ jobs:
             benchmarks/maze-bank-stairs
             benchmarks/maze-flower-on-battery-route/current-notebook
             benchmarks/maze-flower-on-battery-route/2026-07-23
+            benchmarks/maze-flower-on-battery-route/2026-04-24
             benchmarks/maze-reserves/current-april
             benchmarks/four-games
       - name: Rejoin the flight clocks and verify the two practice installations
@@ -51,6 +52,10 @@ jobs:
           study=benchmarks/maze-bank-stairs
           "$RUNNER_TEMP/practice-timing/bin/python" "$study/verify.py" --july > "$RUNNER_TEMP/maze-bank-stairs.json"
           diff -u "$study/july.json" "$RUNNER_TEMP/maze-bank-stairs.json"
+          "$RUNNER_TEMP/practice-timing/bin/python" "$study/room54.py" > "$RUNNER_TEMP/maze-floor54-walks.json"
+          diff -u "$study/room54.json" "$RUNNER_TEMP/maze-floor54-walks.json"
+          "$RUNNER_TEMP/practice-timing/bin/python" "$study/verify.py" > "$RUNNER_TEMP/maze-stair-games.json"
+          diff -u "$study/results.json" "$RUNNER_TEMP/maze-stair-games.json"
       - name: Replay the July maze decisions and four ordinary circuits
         run: |
           study=benchmarks/maze-flower-on-battery-route/current-notebook

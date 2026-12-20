@@ -1,5 +1,9 @@
 # Progress log
 
+## One second left for floor 86
+
+The maze player scored **10,320** on the April practice board, up from **10,115**. Both routes reached floor 71 with the same pictures and moves. Taking the stairs cost a flower in that room and bought enough time to reach floor 86 at **9:59**. The game lasted ten minutes. [Score pictures, controls and the full comparison](benchmarks/maze-bank-stairs/) · [April maze issue](https://github.com/lucronn/sdcp/issues/33)
+
 ## Taking the stairs bought four moves
 
 The maze player entered floor 54 with six charge instead of two. The nearest battery was ten steps away. Both runs ended at 4,266 points. The new player answered all 2,999 turns. [See the shared picture and both routes](benchmarks/maze-bank-stairs/) · [Maze issue](https://github.com/lucronn/sdcp/issues/35)

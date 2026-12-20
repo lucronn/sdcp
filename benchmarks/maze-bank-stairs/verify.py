@@ -46,6 +46,8 @@ def read_game(archive, identity, date):
     turns = {r['frame']: r for r in rows}
     assert list(turns) == sorted(turns) and set(turns) <= GRID
     assert len(turns) == len(rows) == game['steps'] == details['steps']
+    assert game['agent_errors'] == sum(bool(r.get('agent_error')) for r in rows)
+    assert game['refused'] == details['cadence_stats']['refused'] and game['dropped'] == details['dropped']
     expected = GRID if capped is None else {f for f in GRID if min(turns) <= f <= max(turns)}
     assert len(expected - turns.keys()) == game['decision_grid']['unobserved_points']
     peak = game['displayed_peak']
@@ -56,11 +58,13 @@ def read_game(archive, identity, date):
     assert turns[peak['frame']]['hud'] == hud(peak) and peak['score'] == peak['floor'] * peak['nutrients']
     assert max((r.get('hud') or {}).get('score', 0) for r in rows) == peak['score']
     assert pl.read_parquet(BytesIO(files['submission.parquet'])).select('game_id', 'score').to_dicts() == [game['gateway_row']]
-    attempts = game['maze_attempts']
-    first = attempts[0]
-    endpoint = first['depletion']['frame'] if first['depletion'] else rows[-1]['frame']
-    life = [r for r in rows if first['first_observed_frame'] <= r['frame'] <= endpoint]
-    entry = next((r for r in life if (r.get('hud') or {}).get('floor') == 54), None)
+    attempts = game.get('maze_attempts')
+    depletion = attempts[0]['depletion'] if attempts else None
+    entry = None
+    if attempts:
+        endpoint = depletion['frame'] if depletion else rows[-1]['frame']
+        entry = next((r for r in rows if attempts[0]['first_observed_frame'] <= r['frame'] <= endpoint
+                      and (r.get('hud') or {}).get('floor') == 54), None)
     if entry and f"junction-{entry['frame']}.jpg" in files:
         image = files[f"junction-{entry['frame']}.jpg"]
         assert sha256(image).hexdigest() == entry['image_sha256']
@@ -71,7 +75,7 @@ def read_game(archive, identity, date):
                 errors=game['agent_errors'], refused=game['refused'], dropped=game['dropped'],
                 raw_score=details['score'], gateway_row=game['gateway_row'], peak=peak,
                 max_floor=max((r.get('hud') or {}).get('floor', 0) for r in rows),
-                lives=len(attempts), first_life_depletion=first['depletion'],
+                lives=len(attempts) if attempts else None, first_life_depletion=depletion,
                 first_life_floor54=dict(frame=entry['frame'], **entry['hud']) if entry else None), turns, files
 
 
@@ -136,7 +140,14 @@ def main(july_only=False):
     if april['wall_capped'] or fixed_april['wall_capped']:
         strict, turns_a, _ = read_game(HERE / 'mac-april.tar.xz', TRIAL, '2026-04-24')
         fixed, turns_b, photos = read_game(HERE / 'mac-april-last-charge.tar.xz', LAST_CHARGE, '2026-04-24')
-        result.update(mac_april=strict,mac_april_last_charge=fixed,april_two_builds=forks(turns_a,turns_b))
+        ref_turns = {r['frame']: r for r in baseline['turns']}
+        result.update(mac_april=strict,mac_april_last_charge=fixed,april_two_builds=forks(turns_a,turns_b),
+                      april_corrected_vs_reference=forks(ref_turns,turns_b))
+        def entrance(turns,floor):
+            row = next((r for r in turns.values() if (r.get('hud') or {}).get('floor') == floor),None)
+            return dict(frame=row['frame'],seconds=row['seconds'],**row['hud']) if row else None
+        result['april_arrivals'] = {str(floor):dict(strict=entrance(turns_a,floor),last_charge=entrance(turns_b,floor))
+                                    for floor in (71,72,73,84,85,86)}
         if 9544 in turns_b and 'junction-9544.jpg' in photos:
             image = photos['junction-9544.jpg']
             row = turns_b[9544]
