@@ -1,5 +1,11 @@
 # Progress log
 
+## The race runs 300 frames before the player sees the starting screen
+
+I timed the race from starting the practice command to the game confirming the first Space press. Overlapping two startup steps cut the median from 17.63 to 17.01 seconds on Mac and 19.76 to 19.27 on the VPS. All 16 races scored 32 points and answered every turn. I kept the existing launcher because the change missed the 10% target. [See the paired starts](benchmarks/decision-timing/ordinary-practice/race-opening/practice-start/paired-launches.png)
+
+In a separate race on each machine, the organizer ran 300 frames before it gave the player its first picture. That took 14.98 seconds on Mac and 15.12 on the VPS. [Frame counts, code and original games](benchmarks/decision-timing/ordinary-practice/race-opening/practice-start/)
+
 ## The first racing reply on the VPS went from 71 ms to 18 ms
 
 I timed how long the player took to press Space on the same racing title screen. Preparing its image readers before play cut the median first reply from 71 to 18 ms on the VPS. Every six-second race scored 32 points. The trial also answered all 596 turns in the four public games on each host. [See the two pairs of VPS races](benchmarks/decision-timing/ordinary-practice/race-opening/paired-starts.png) · [Scores and original game records](benchmarks/decision-timing/ordinary-practice/race-opening/)

@@ -66,6 +66,12 @@ jobs:
           diff -u "$study/delivery.json" "$RUNNER_TEMP/race-delivery.json"
           "$py" "$study/retention.py" > "$RUNNER_TEMP/race-selection.json"
           diff -u "$study/selection.json" "$RUNNER_TEMP/race-selection.json"
+      - name: Replay the ordinary practice launch through the first confirmed racing input
+        run: |
+          study=benchmarks/decision-timing/ordinary-practice/race-opening/practice-start
+          "$RUNNER_TEMP/practice-timing/bin/python" -m unittest discover -s "$study" -p 'test_*.py'
+          "$RUNNER_TEMP/practice-timing/bin/python" "$study/check.py" > "$RUNNER_TEMP/practice-starts.json"
+          diff -u "$study/results.json" "$RUNNER_TEMP/practice-starts.json"
       - name: Compare the ten-minute games with the organizer registry and the Mac score pictures
         run: |
           study=benchmarks/submission-output/public-roster

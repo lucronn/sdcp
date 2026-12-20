@@ -30,6 +30,8 @@ In a separate instrumented VPS game, the trial received the same title JPEG as t
 
 The trial answered all 596 turns across the four public games on each host, with zero control errors. Each game matched or exceeded its reference outcome. The full contestant tests passed on Mac (361 tests) and Linux (350). [Mac game archive](mac/ordinary.tar.xz) · [Linux game archive](linux/ordinary.tar.xz) · [Mac tests](mac-suite.txt) · [Linux tests](linux-suite.txt)
 
+The follow-up measured launch all the way to the first confirmed Space input in 16 fresh races. Separate browser traces counted and timed the 300 frames the organizer runs before delivering the first picture. [Actual launch-to-acknowledgement timings](practice-start/)
+
 ## The one-minute control
 
 The four-game result triggered a separate minute of Cavebots on the VPS. The trial answered all 299 scheduled turns. It paid for two buildings and the battle remained visible for 59 seconds. Together the two Linux runs delivered **895 of 895 turns** with zero dropped, refused or erroneous actions. Host disk cleanup overlapped part of this final minute. The paired race timings and four-game runs had already finished. The minute measured delivery and had no bearing on the startup rule. [Follow-up agreed before the minute](https://github.com/lucronn/sdcp/issues/22#issuecomment-7881009033) · [Verified turns](delivery.json) · [Organizer archive](march-cave-minute.tar.xz)

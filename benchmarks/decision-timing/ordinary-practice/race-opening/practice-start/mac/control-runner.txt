@@ -1,0 +1,798 @@
+# /// script
+# requires-python = ">=3.12"
+# dependencies = [
+#   "pillow==13.0.0", "playwright==1.60.0", "ipython", "polars", "pandas",
+#   "pyarrow", "grpcio", "grpcio-tools", "numpy", "pydantic>=2", "opentelemetry-api",
+# ]
+# ///
+"""Play a saved notebook through the organizer gateway. Use --games all for the public circuit."""
+import argparse
+from contextlib import contextmanager, nullcontext
+from datetime import date
+import hashlib
+import json
+import math
+import os
+from pathlib import Path
+from queue import Full, Queue
+import re
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+from threading import Thread
+from zipfile import ZipFile
+import time
+
+from practice_grid import decision_grid
+
+
+def read_json(path):
+    return json.loads(Path(path).read_text(encoding='utf-8'))
+
+
+def write_json(path, value):
+    Path(path).write_text(json.dumps(value, indent=2) + '\n', encoding='utf-8')
+
+
+def practice_day(value):
+    day = date.fromisoformat(value)
+    if day.isoformat() != value:
+        raise ValueError('Use a calendar date in YYYY-MM-DD format')
+    return day
+
+
+@contextmanager
+def practice_clock(day):
+    """Set the game browser clock for this local gateway run and restore it on exit."""
+    if day is None:
+        yield
+        return
+    from gga import lockstep
+
+    original = lockstep.EPOCH_MS
+    lockstep.EPOCH_MS = (day - date(1970, 1, 1)).days * 86_400_000
+    try:
+        yield
+    finally:
+        lockstep.EPOCH_MS = original
+
+
+@contextmanager
+def official_dataset(path):
+    """Use the installed dataset or unpack only the runtime files from the competition ZIP."""
+    if path.is_dir():
+        if not (path / 'kaggle_evaluation/gga_gateway.py').is_file():
+            raise ValueError(f'The organizer gateway is missing from {path}. Supply the competition ZIP instead.')
+        yield path
+        return
+    roots = {'assets', 'gga', 'kaggle_evaluation', 'games.json', 'assets.sha256', 'dataset_provenance.json'}
+    with TemporaryDirectory(prefix='gga-practice-data-') as folder, ZipFile(path) as archive:
+        for member in archive.infolist():
+            relative = Path(member.filename)
+            if relative.parts and relative.parts[0] in roots and '..' not in relative.parts:
+                archive.extract(member, folder)
+        extracted = Path(folder)
+        if not (extracted / 'kaggle_evaluation/gga_gateway.py').is_file():
+            raise ValueError(f'The organizer gateway is missing from {path}')
+        yield extracted
+
+
+def serve_notebook(notebook, *, profile=False, reply_clocks=False, mapped=False):
+    from IPython.core.interactiveshell import InteractiveShell
+    from kaggle_evaluation.core import relay
+    from kaggle_evaluation.gga import gga_inference_server
+
+    # The file may be rebuilt while a game runs. Fingerprint the same bytes
+    # that supply the cells, and carry that identity in the startup receipt.
+    payload = notebook.read_bytes()
+    notebook_hash = hashlib.sha256(payload).hexdigest()
+    cells = json.loads(payload)['cells']
+    del payload
+
+    gga_inference_server.DEFAULT_SUBMISSION_DIR = Path.cwd()
+    # The evaluation package normally binds all interfaces in its own container.
+    # Practice notebooks get an OS-assigned loopback port, including concurrent runs.
+    real_start = relay._Server.start
+
+    def bind_local(server, address):
+        server.practice_port = server._server.add_insecure_port('127.0.0.1:0')
+        return server.practice_port
+
+    def start_local(server):
+        real_start(server)
+        path = Path('listening.tmp')
+        ready = {'port': server.practice_port, 'pid': os.getpid(), 'notebook_sha256': notebook_hash}
+        if reply_clocks:
+            ready['profile_clock'] = clock
+        write_json(path, ready)
+        path.replace('listening.json')
+
+    relay._Server.add_insecure_port = bind_local
+    relay._Server.start = start_local
+    shell = InteractiveShell.instance()
+    timer = nullcontext()
+    if profile:
+        from practice_timing import new_clock, time_agent_calls
+        clock = new_clock() if reply_clocks else None
+        clock_path = Path('agent-timings.bin' if mapped else 'agent-timings.jsonl')
+        timer = time_agent_calls(gga_inference_server, clock_path, mapped=mapped,
+                                 session=clock['session'] if clock else None)
+    with timer:
+        for cell in cells:
+            if cell['cell_type'] == 'code':
+                shell.run_cell(''.join(cell['source'])).raise_error()
+
+
+class Observations:
+    """Read evidence off the game thread. Bounded storage keeps one run small."""
+
+    def __init__(self, game, folder=Path('.'), *, hash_frames=False, cave_digs=False, maze_motion=False):
+        self.game = game
+        self.folder = folder
+        self.hash_frames = hash_frames
+        self.queue = Queue(maxsize=24)
+        self.overflow = 0
+        self.error = None
+        self.best = -1
+        self.last_hud = None
+        self.last_result_card = None
+        self.maze_motion = None
+        self.cave_dialog_read = False
+        if game == 'off_line':
+            from race_score import RaceScores
+            self.race_scores = RaceScores()
+            self.race_peak_jpeg = None
+            self.race_peak_photo = None
+        if game == 'blarglike':
+            from dungeon_attempts import MazeAttempts
+            from dungeon_feedback import ArrowFeedback
+            self.maze_attempts = MazeAttempts(self.folder)
+            self.feedback = ArrowFeedback()
+            if maze_motion:
+                from agent import DungeonReadings
+                from maze_motion import FlowerMotion
+                from maze_terrain_evidence import TerrainEvidence
+                self.terrain_evidence = TerrainEvidence(folder)
+                self.maze_motion = FlowerMotion(folder)
+                self.maze_readings = DungeonReadings()
+        if game == 'cavebots':
+            from cave_practice import BattleIntervals, BuildReadback
+            self.builds = BuildReadback()
+            self.digs = None
+            if cave_digs:
+                from cave_excavation import DigReadback, save_dig
+                self.digs = DigReadback(lambda point, pictures: save_dig(self.folder, point, pictures))
+            self.cave_intervals = BattleIntervals()
+            self.cave_endpoint_images = {}
+        self.count = 0
+        self.peak = None
+        self.thread = Thread(target=self.consume, name='practice-evidence')
+        self.thread.start()
+
+    def receive(self, packet, reply, elapsed_ms):
+        try:
+            self.queue.put_nowait((packet, reply, elapsed_ms))
+        except Full:
+            self.overflow += 1
+
+    def consume(self):
+        try:
+            with (self.folder/'turns.jsonl').open('w', buffering=1) as log:
+                while (item := self.queue.get()) is not None:
+                    self.record(log, *item)
+        except Exception as exc:
+            self.error = exc
+
+    def record(self, log, packet, reply, elapsed_ms):
+        from io import BytesIO
+        from PIL import Image
+
+        t, frame, jpeg = packet['elapsed_s'], packet['frame'], packet['image']
+        params = reply.get('params') or {}
+        row = dict(seconds=t, frame=frame, tool=reply.get('tool'),
+                   params=params, key=params.get('key'), relay_ms=round(elapsed_ms, 3),
+                   previous=packet['last_action'], grid_frames=packet.get('grid_frames'), fps=packet.get('fps'))
+        if 'gateway_clock' in packet:
+            row['gateway_clock'] = packet['gateway_clock']
+        if (reply.get('meta') or {}).get('error'):
+            row['agent_error'] = reply['meta']['error']
+        if self.game == 'blarglike':
+            from dungeon_movement import pictured_hud
+            hud = pictured_hud(jpeg)
+            if self.maze_motion is not None:
+                from agent import dungeon_scene
+                from maze_motion import board
+                cells, scene_hud = dungeon_scene(jpeg, self.maze_readings)
+                receipt = packet.get('last_action') or {}
+                cells = self.maze_readings.terrain.resolve(
+                    self.maze_readings.terrain_view, cells, scene_hud, frame, packet.get('grid_frames'), receipt)
+                if self.maze_readings.terrain.changes:
+                    row['terrain_corrections'] = self.maze_readings.terrain.changes
+                eligible = scene_hud == hud and not receipt.get('dropped') and not receipt.get('error')
+                sample = board(frame, packet.get('grid_frames'), ''.join(cells), hud, jpeg) if eligible else None
+                row['maze_tiles'] = sample.cells if sample is not None else None
+                self.maze_motion.observe(sample)
+                view = self.maze_readings.terrain_view
+                photos = self.terrain_evidence.observe(sample, view[0] if view else None, receipt,
+                                                     self.maze_readings.terrain.changes)
+                if photos:
+                    row['terrain_pictures'] = photos
+            self.maze_attempts.observe(packet, reply, hud)
+            feedback = self.feedback.observe(packet, reply, hud)
+            if feedback:
+                row['arrow_feedback'] = feedback
+            if hud and hud['score'] == hud['floor'] * hud['nutrients']:
+                from dungeon_movement import floor_transition
+
+                transition = floor_transition(self.last_hud, packet, hud['floor'])
+                if transition:
+                    row['floor_transition'] = transition
+                row['hud'] = hud
+                if hud['score'] > self.best:
+                    self.best = hud['score']
+                    self.peak = dict(seconds=t, frame=frame, **hud)
+                    (self.folder/'best.jpg').write_bytes(jpeg)
+                self.last_hud = (jpeg, dict(seconds=t, frame=frame, **hud))
+        elif self.game == 'cavebots':
+            from read_cave_result import read_cave_card
+
+            screen, events = self.builds.read_picture(packet, reply)
+            row['cave_scene'] = screen
+            if self.digs is not None:
+                row.update(self.digs.observe(packet, reply, screen))
+            self.cave_intervals.observe(dict(t=t, frame=frame, scene=screen, grid_frames=row['grid_frames'],
+                                             jpeg=jpeg))
+            for name, event in events.items():
+                filename = f'{name}-{frame}.jpg'
+                (self.folder / filename).write_bytes(jpeg)
+                row[name] = dict(event, image=filename)
+            if screen == 'battle':
+                self.cave_dialog_read = False
+                self.last_hud = (jpeg, dict(seconds=t, frame=frame, scene=screen))
+            elif screen == 'dialog' and not self.cave_dialog_read:
+                with Image.open(BytesIO(jpeg)) as image:
+                    card = read_cave_card(image)
+                if card and card.get('duration_s') is not None:
+                    self.cave_dialog_read = True
+                    name = f'cave-result-{frame}.jpg'
+                    (self.folder/name).write_bytes(jpeg)
+                    row.update(cave_card=card, cave_card_image=name)
+                    self.last_result_card = (jpeg, dict(seconds=t, frame=frame, **card))
+        elif self.game == 'off_line':
+            from agent import track_image
+            from race_score import read_race_score, read_racing_line
+
+            board = track_image(jpeg)
+            screen, value = read_race_score(board)
+            if self.race_scores.observe(frame, screen, value):
+                self.race_peak_jpeg = jpeg
+            row.update(race_screen=screen, race_score=value,
+                       race_line=read_racing_line(board) if screen == 'racing' else None)
+            if value is not None:
+                evidence = (jpeg, dict(seconds=t, frame=frame, score=value))
+                if screen == 'racing':
+                    self.last_hud = evidence
+                elif screen == 'menu' and value > 0:
+                    self.last_result_card = evidence
+        elif self.game == 'asteroid_capitalist':
+            from practice_hud import pictured_panel, read_flight_menu, read_panel
+
+            hud = read_panel(pictured_panel(jpeg))
+            if hud:
+                row.update(hud)
+                if hud['cash'] is not None and hud['ships'] is not None:
+                    self.last_hud = (jpeg, dict(seconds=t, frame=frame, **hud))
+            else:
+                card = read_flight_menu(jpeg)
+                row.update(card)
+                if card.get('result_cash') is not None:
+                    self.last_result_card = (jpeg, dict(seconds=t, frame=frame, **card))
+        if t <= 12:
+            path = self.folder / 'opening' / f'{int(frame):05d}.jpg'
+            path.write_bytes(jpeg)
+        if t <= 12 or self.hash_frames or self.maze_motion is not None:
+            row['image_sha256'] = hashlib.sha256(jpeg).hexdigest()
+        if self.hash_frames or self.maze_motion is not None:
+            row['image_bytes'] = len(jpeg)
+        self.count += 1
+        log.write(json.dumps(row, separators=(',', ':')) + '\n')
+
+    def finish(self):
+        # An unwritable output can stop the consumer before a full queue drains.
+        while self.thread.is_alive():
+            try:
+                self.queue.put(None, timeout=.25)
+                break
+            except Full:
+                continue
+        self.thread.join()
+        if self.error:
+            raise self.error
+        if self.overflow:
+            raise RuntimeError(f'Evidence queue missed {self.overflow} turns')
+        if self.game == 'blarglike':
+            self.maze_attempts.finish()
+        if self.game == 'off_line' and self.race_peak_jpeg is not None:
+            photo = self.race_peak_jpeg
+            self.race_peak_photo = dict(self.race_scores.peak, image='race-peak.jpg',
+                                        sha256=hashlib.sha256(photo).hexdigest())
+            (self.folder/'race-peak.jpg').write_bytes(photo)
+            self.race_peak_jpeg = None
+        if self.game == 'cavebots' and self.cave_intervals.best:
+            for label, sample in zip(('start', 'end'), self.cave_intervals.best):
+                name = f"cave-battle-{sample['frame']}.jpg"
+                (self.folder/name).write_bytes(sample['jpeg'])
+                self.cave_endpoint_images[label] = dict(image=name, sha256=hashlib.sha256(sample['jpeg']).hexdigest())
+        if self.last_hud is not None:
+            jpeg, hud = self.last_hud
+            (self.folder/'last-hud.jpg').write_bytes(jpeg)
+            write_json(self.folder/'last-hud.json', hud)
+        if self.peak is not None:
+            write_json(self.folder/'best.json', self.peak)
+        if self.last_result_card is not None:
+            jpeg, card = self.last_result_card
+            (self.folder/'last-result.jpg').write_bytes(jpeg)
+            write_json(self.folder/'last-result.json', card)
+
+
+def run_games(port, games, *, timings=None, profile_session=None, hash_frames=False, cave_digs=False, maze_motion=False, reuse_tool_catalog=False, profile_rendering=False):
+    from kaggle_evaluation import gga_gateway
+    from kaggle_evaluation.core import relay
+
+    observers = {}
+
+    class PracticeGateway(gga_gateway.GGAGateway):
+        def _play_episode(self, game, game_id, *args, **kwargs):
+            folder = Path.cwd() if len(games) == 1 else Path.cwd()/'games'/game_id
+            if game_id in observers:
+                # Preserve the first attempt if the organizer retries a crashed game.
+                folder = folder/'retry'
+            (folder/'opening').mkdir(parents=True)
+            self.current_observer = Observations(game_id, folder, hash_frames=hash_frames, cave_digs=cave_digs,
+                                                maze_motion=maze_motion)
+            observers[game_id] = self.current_observer
+            try:
+                return super()._play_episode(game, game_id, *args, **kwargs)
+            finally:
+                self.current_observer.finish()
+                if timings is not None:
+                    from practice_timing import reconcile_calls
+                    self.current_observer.decision_timing = reconcile_calls(
+                        timings, self.current_observer.folder, expected_session=profile_session
+                    )
+                self.pending_observation = None
+
+        def _observation_request(self, obs_dict, tools):
+            self.pending_observation = {name: obs_dict[name] for name in ('image', 'frame', 'elapsed_s', 'last_action')}
+            info = obs_dict.get('info') or {}
+            self.pending_observation.update(grid_frames=info.get('grid_frames'), fps=info.get('fps'))
+            if self.current_observer.game == 'blarglike':
+                self.pending_observation.update(frames=obs_dict.get('frames') or (),
+                                                viewport=(obs_dict['info'].get('width'), obs_dict['info'].get('height')))
+            if self.current_observer.game == 'cavebots':
+                self.pending_observation['held'] = obs_dict.get('held')
+            if profile_session is None:
+                self.started = time.perf_counter()
+                return super()._observation_request(obs_dict, tools)
+            clock = self.pending_observation['gateway_clock'] = {'session': profile_session}
+            clock['request_start_ns'] = time.perf_counter_ns()
+            cpu = time.thread_time_ns()
+            request = super()._observation_request(obs_dict, tools)
+            clock['preparation_cpu_ns'] = time.thread_time_ns() - cpu
+            clock['request_ready_ns'] = time.perf_counter_ns()
+            return request
+
+        def predict(self, *args, **kwargs):
+            reply = super().predict(*args, **kwargs)
+            if getattr(self, 'pending_observation', None) is not None:
+                if profile_session is None:
+                    elapsed_ms = 1000 * (time.perf_counter() - self.started)
+                else:
+                    clock = self.pending_observation['gateway_clock']
+                    clock['reply_ns'] = time.perf_counter_ns()
+                    elapsed_ms = (clock['reply_ns'] - clock['request_start_ns']) / 1_000_000
+                self.current_observer.receive(self.pending_observation, reply, elapsed_ms)
+                self.pending_observation = None
+            return reply
+
+    gateway = PracticeGateway(file_share_dir=str(Path('shared').resolve()))
+    client = relay.Client('127.0.0.1', ports=[port])
+    if reuse_tool_catalog:
+        from practice_tool_catalog import attach_catalog
+        attach_catalog(client)
+    gateway.clients[gateway.server_names[0]] = client
+    gateway.set_response_timeout_seconds(gga_gateway.DECISION_LIMIT_S)
+    clock = nullcontext()
+    if profile_rendering:
+        from practice_render_clock import callback_overlap, profile_games
+        clock = profile_games(gateway, Path.cwd())
+    with clock as reports:
+        gateway.run()
+    if reports is not None:
+        for game_id, witness in observers.items():
+            witness.render_timing = reports[game_id]
+            if timings is not None:
+                witness.render_timing.update(callback_overlap(
+                    witness.render_timing, Path.cwd(), witness.folder/'decision-timings.jsonl'
+                ))
+    return observers
+
+
+def wait_for_server(proc, folder):
+    ready = folder / 'listening.json'
+    deadline = time.monotonic() + 120
+    while not ready.is_file():
+        if proc.poll() is not None:
+            raise RuntimeError(f'Notebook exited with status {proc.returncode}. See {folder / "server.log"}')
+        if time.monotonic() >= deadline:
+            raise TimeoutError(f'Notebook did not start. See {folder / "server.log"}')
+        time.sleep(.1)
+    server = read_json(ready)
+    if server['pid'] != proc.pid:
+        raise RuntimeError('Notebook listener belongs to a different process')
+    return server['port'], server['notebook_sha256']
+
+
+def practice(args, official):
+    import polars as pl
+    from submission_output import classify
+
+    notebook = args.notebook.resolve()
+    output = args.output.resolve()
+    registry = read_json(official / 'games.json')['games']
+    games = list(registry) if args.games == 'all' else [name.strip() for name in args.games.split(',')]
+    day = getattr(args, 'practice_date', None)
+    if len(games) != len(set(games)) or not set(games) <= registry.keys():
+        raise ValueError(f'Choose distinct games from {", ".join(registry)}')
+    if not math.isfinite(args.minutes) or args.minutes <= 0:
+        raise ValueError('Minutes must be positive and finite')
+    output.mkdir(parents=True)
+    server_dir = output / 'notebook'
+    server_dir.mkdir()
+    os.chdir(output)
+    sys.path.insert(0, str(official))
+    os.environ.update(GGA_ROOT=str(official), GGA_HEADLESS='1', GGA_GAMES='all' if args.games == 'all' else ','.join(games), GGA_MINUTES=str(args.minutes))
+    os.environ.pop('KAGGLE_IS_COMPETITION_RERUN', None)
+    env = dict(os.environ, KAGGLE_IS_COMPETITION_RERUN='1', PYTHONPATH=str(official), PYTHONUNBUFFERED='1')
+    mapped = getattr(args, 'profile_decisions_mapped', False)
+    profile = getattr(args, 'profile_decisions', False) or mapped
+    serve_mode = '--serve-reply-clocks' if profile else '--serve'
+    if mapped:
+        serve_mode = '--serve-mapped-reply-clocks'
+    command = [sys.executable, str(Path(__file__).resolve()), serve_mode, str(notebook)]
+    with (server_dir / 'server.log').open('w') as log:
+        proc = subprocess.Popen(command, cwd=server_dir, env=env, stdout=log, stderr=subprocess.STDOUT)
+        try:
+            port, notebook_hash = wait_for_server(proc, server_dir)
+            timing_log = nullcontext()
+            client_options = {'reuse_tool_catalog': True} if getattr(args, 'reuse_tool_catalog', False) else {}
+            if getattr(args, 'profile_rendering', False):
+                client_options['profile_rendering'] = True
+            if profile:
+                from practice_timing import local_session
+                session = local_session(read_json(server_dir/'listening.json')['profile_clock'])
+                client_options['profile_session'] = session
+                if mapped:
+                    from practice_clock_file import mapped_events
+                    timing_log = mapped_events(server_dir, session)
+                else:
+                    timing_log = (server_dir/'agent-timings.jsonl').open(encoding='utf-8')
+            with timing_log as timings, practice_clock(day):
+                observers = run_games(port, games, timings=timings, hash_frames=getattr(args, 'hash_frames', False),
+                                      cave_digs=getattr(args, 'cave_digs', False),
+                                      maze_motion=getattr(args, 'maze_motion', False), **client_options)
+        finally:
+            if proc.poll() is None:
+                proc.terminate()
+                try:
+                    proc.wait(timeout=10)
+                except subprocess.TimeoutExpired:
+                    proc.kill()
+                    proc.wait()
+    details = read_json('gga_run_details.json')
+    results = details['per_game_results']
+    if len(results) != len(games) or {r['game_id'] for r in results} != set(games):
+        raise ValueError('Gateway returned a different game list')
+    submission = pl.read_parquet('submission.parquet').to_dicts()
+    audit = classify(submission, details)
+    audited = {row['game_id']: row for row in audit['rows']}
+    source_hash = hashlib.sha256((server_dir/'agent.py').read_bytes()).hexdigest()
+    episodes = []
+    for run in results:
+        game = run['game_id']
+        score = audited[game]
+        row = {'game_id': game, 'score': score['score']}
+        witness = observers.get(game)
+        if witness is None or run['status'] != 'ok' or run['steps'] != witness.count or not witness.count:
+            raise RuntimeError(f'Incomplete practice episode: {run}')
+        receipt = game_receipt(game, args.minutes, run, row, witness, notebook_hash, source_hash)
+        receipt['gateway_reading'] = score['reading']
+        if getattr(args, 'profile_rendering', False):
+            receipt['render_timing'] = witness.render_timing
+        if profile:
+            receipt['decision_timing'] = witness.decision_timing
+        if day is not None:
+            receipt['practice_date'] = day.isoformat()
+        if getattr(args, 'reuse_tool_catalog', False):
+            receipt['practice_request_builder'] = 'reuse-tool-catalog'
+        receipt['evidence_directory'] = str(witness.folder.relative_to(output))
+        write_json(witness.folder/'practice.json', receipt)
+        episodes.append(receipt)
+    if len(episodes) == 1 and episodes[0]['evidence_directory'] != '.':
+        write_json(output/'practice.json', episodes[0])
+    elif len(episodes) > 1:
+        circuit = {'game_order': [r['game'] for r in episodes], 'episodes': episodes,
+                   'source_sha256': source_hash, 'notebook_sha256': notebook_hash}
+        circuit['practice_scorecard'] = [r['practice_score'] for r in episodes]
+        if day is not None:
+            circuit['practice_date'] = day.isoformat()
+        if getattr(args, 'reuse_tool_catalog', False):
+            circuit['practice_request_builder'] = 'reuse-tool-catalog'
+        write_json(output/'practice.json', circuit)
+    for receipt in episodes:
+        if receipt['wall_capped_s'] is not None:
+            timing = receipt['rendering']
+            details = [f"{receipt['game']} stopped at {receipt['wall_capped_s']:g} of {60 * args.minutes:g} game seconds"]
+            if timing.get('wall_s') is not None:
+                details.append(f"{timing['wall_s']:g} s wall allowance")
+            if timing.get('speed') is not None:
+                details.append(f"{timing['speed']:g}x real time")
+            raise RuntimeError(f"{', '.join(details)}. See {output / 'practice.json'}")
+        if (receipt['game'] == 'blarglike' and
+                (receipt['displayed_peak'] is None or abs((receipt['game_s'] or 0) - 60*args.minutes) > .25)):
+            raise RuntimeError(f'Incomplete Blarglike practice. See {output / "practice.json"}')
+        if receipt['agent_errors'] or receipt['refused'] or receipt['dropped']:
+            raise RuntimeError(f'Practice encountered an error. See {output / "practice.json"}')
+        print(json.dumps(receipt))
+
+
+def pictured_daily_date(jpeg):
+    """Read the eight printed digits after the daily-run label on an opening HUD."""
+    from io import BytesIO
+    from PIL import Image
+    from agent import dungeon_digit
+
+    with Image.open(BytesIO(jpeg)) as im:
+        panel = im.crop((im.width // 2, 0, im.width, max(1, round(im.height * .04))))
+    ink = panel.convert('L').point(lambda v: 255 if v >= 100 else 0)
+    spans = [m.span() for m in re.finditer(rb'\x01+', bytes(ink.getprojection()[0]))]
+    if len(spans) != 17 or spans[9][0] - spans[8][1] < spans[9][1] - spans[9][0]:
+        return None
+    digits = []
+    for left, right in spans[-8:]:
+        stripe = ink.crop((left, 0, right, ink.height))
+        glyph = stripe.crop(stripe.getbbox())
+        digit = dungeon_digit(glyph.size, glyph.tobytes())
+        if digit is None:
+            return None
+        digits.append(str(digit))
+    try:
+        return date.fromisoformat(''.join(digits)).isoformat()
+    except ValueError:
+        return None
+
+
+def pictured_opening(folder, turns):
+    """Bind the first floor's walls to two consecutive pictures before the player moves."""
+    from agent import DUNGEON_HEIGHT, DUNGEON_WIDTH, dungeon_scene
+    from dungeon_movement import pictured_hud
+
+    candidates = []
+    after_input = False
+    for turn in turns:
+        frame = turn.get('frame')
+        seconds = turn.get('seconds')
+        if type(frame) is not int or frame <= 0 or type(seconds) not in (int, float) or not 0 <= seconds <= 12:
+            break
+        if (turn.get('previous') or {}).get('dropped'):
+            break
+        candidates.append(turn)
+        if after_input:
+            break
+        after_input = not (turn.get('tool') == 'skip' or
+                           turn.get('tool') == 'press_key' and turn.get('key') == 'Space')
+
+    # The pictures immediately around the first movement request usually show
+    # the settled board. Earlier menu pictures need no decode when these agree.
+    later = None
+    for turn in reversed(candidates):
+        frame, cadence = turn['frame'], turn.get('grid_frames')
+        path = folder / 'opening' / f'{frame:05d}.jpg'
+        if not path.is_file() or type(cadence) is not int or cadence <= 0:
+            later = None
+            continue
+        jpeg = path.read_bytes()
+        digest = hashlib.sha256(jpeg).hexdigest()
+        if digest != turn.get('image_sha256'):
+            raise ValueError(f'Opening JPEG differs from its recorded hash at frame {frame}')
+        hud = pictured_hud(jpeg)
+        if (not hud or (hud['floor'], hud['battery'], hud['nutrients']) != (1, 50, 1)
+                or hud['score'] not in (0, 1)):
+            later = None
+            continue
+        cells, _ = dungeon_scene(jpeg)
+        if cells.count('@') != 1 or cells.count('>') != 1:
+            later = None
+            continue
+        state = ''.join('.' if c == 'f' else c for c in cells)
+        if later is not None:
+            next_state, next_frame, next_cadence, next_digest, next_jpeg = later
+            if state == next_state and next_frame - frame == cadence == next_cadence:
+                proof = dict(columns=DUNGEON_WIDTH, rows=DUNGEON_HEIGHT,
+                             walls=''.join('#' if c == '#' else '.' for c in state),
+                             grid_frames=cadence, frames=[frame, next_frame], images=[digest, next_digest])
+                day = pictured_daily_date(jpeg)
+                if day is not None and day == pictured_daily_date(next_jpeg):
+                    proof['pictured_date'] = day
+                return proof
+        later = state, frame, cadence, digest, jpeg
+    return None
+
+
+def pictured_racing_opening(folder, turns):
+    """Identify the orange road geometry at fixed offsets after the first pictured start."""
+    from io import BytesIO
+    from PIL import Image
+    from agent import component_boxes, race_colors, track_image
+    from race_score import read_race_score
+
+    start = next((i for i, t in enumerate(turns) if t.get('race_screen') == 'racing'), None)
+    offsets = (12, 28, 44)
+    if not start or start + offsets[-1] // 4 >= len(turns):
+        return None
+    window = turns[start-1:start + offsets[-1] // 4 + 1]
+    first = window[0].get('frame')
+    if type(first) is not int or first < 0:
+        return None
+    for i, turn in enumerate(window):
+        frame = first + i * 4
+        if (turn.get('frame') != frame or turn.get('race_screen') != ('racing' if i else 'menu')
+                or turn.get('seconds') != frame / 20 or frame > 240
+                or (turn.get('previous') or {}).get('dropped')):
+            return None
+
+    samples = []
+    viewport = None
+    for i in (0, 1, *(1 + offset // 4 for offset in offsets)):
+        turn = window[i]
+        frame = turn['frame']
+        path = folder / 'opening' / f'{frame:05d}.jpg'
+        if not path.is_file() or not turn.get('image_sha256'):
+            return None
+        jpeg = path.read_bytes()
+        digest = hashlib.sha256(jpeg).hexdigest()
+        if digest != turn['image_sha256']:
+            raise ValueError(f'Opening JPEG differs from its recorded hash at frame {frame}')
+        with Image.open(BytesIO(jpeg)) as source:
+            if viewport is not None and source.size != viewport:
+                return None
+            viewport = source.size
+        board = track_image(jpeg)
+        screen, score = read_race_score(board)
+        if screen != turn['race_screen'] or (screen == 'racing' and (score is None or score != turn.get('race_score'))):
+            return None
+        sample = dict(frame=frame, image_sha256=digest)
+        if i > 1:
+            strip = race_colors(board).hazards.crop((0, 24, 256, 144))
+            boxes = sorted([left, top+24, right, bottom+24] for left, top, right, bottom in component_boxes(strip)
+                           if left > 0 and top > 0 and right < strip.width and bottom < strip.height
+                           and 4 <= right-left <= 28 and 4 <= bottom-top <= 28)
+            sample['obstacles'] = boxes
+        samples.append(sample)
+    shapes = [s['obstacles'] for s in samples[2:]]
+    if sum(map(len, shapes)) < 5 or sum(bool(boxes) for boxes in shapes) < 2 or shapes[0] == shapes[1] == shapes[2]:
+        return None
+    layout = json.dumps(shapes, separators=(',', ':')).encode()
+    return dict(layout_sha256=hashlib.sha256(layout).hexdigest(), viewport=list(viewport),
+                menu=samples[0], start=samples[1], samples=samples[2:])
+
+
+def game_receipt(game, minutes, run, row, witness, notebook_hash, source_hash):
+    turns = [json.loads(line) for line in (witness.folder/'turns.jsonl').read_text().splitlines()]
+    render = run.get('render_stats') or {}
+    fields = ('load_s', 'episode_wall_s', 'wall_s', 'speed', 'gl_renderer', 'browser', 'webgl', 'cpus')
+    rendering = {}
+    for key in fields:
+        value = render.get(key, run.get(key))
+        if value is not None:
+            rendering[key] = value
+    # The gateway starts its wall timer before loading and reserves time to close.
+    # Report the remaining allowance at the end of play, before that teardown.
+    times = [rendering.get(key) for key in ('wall_s', 'load_s', 'episode_wall_s')]
+    if all(type(t) in (float, int) and math.isfinite(t) and t >= 0 for t in times):
+        allowance, load, play = times
+        rendering['wall_left_before_teardown_s'] = round(allowance - load - play, 1)
+    receipt = dict(game=game, minutes=minutes, game_s=render.get('game_s'), seed=run.get('seed'),
+                raw_score=run.get('score'), gateway_row=row, displayed_peak=witness.peak,
+                steps=witness.count, agent_errors=sum('agent_error' in turn for turn in turns),
+                refused=run['action_errors'], dropped=run['dropped'], last_observation_s=turns[-1]['seconds'],
+                rendering=rendering, decision_grid=decision_grid(turns),
+                wall_capped_s=render.get('wall_capped_s',run.get('wall_capped_s')),
+                notebook_sha256=notebook_hash, source_sha256=source_hash)
+    if getattr(witness, 'hash_frames', False):
+        receipt['frame_hashes'] = {'frames': len(turns), 'jpeg_bytes': sum(t['image_bytes'] for t in turns)}
+    if game == 'blarglike':
+        from dungeon_feedback import summarize_feedback
+        attempts = getattr(witness, 'maze_attempts', None)
+        receipt['maze_attempts'] = attempts.attempts if attempts is not None else None
+        from dungeon_attempts import verified_retry_scores
+        receipt['maze_retry_scores'] = verified_retry_scores(receipt['maze_attempts'])
+        receipt['opening_layout'] = pictured_opening(witness.folder, turns)
+        if getattr(witness, 'maze_motion', None) is not None:
+            receipt['maze_motion'] = witness.maze_motion.summary()
+        receipt['arrow_feedback'] = summarize_feedback(turns)
+        receipt['floor_transitions'] = [turn['floor_transition'] for turn in turns if 'floor_transition' in turn]
+    if game == 'asteroid_capitalist':
+        from practice_hud import confirmed_flight_earnings
+        receipt['flight_earnings'] = confirmed_flight_earnings(turns)
+    if game == 'cavebots':
+        from cave_practice import summarize
+        if getattr(witness, 'digs', None) is not None:
+            receipt['cave_digs'] = witness.digs.summary()
+        reads = witness.builds.image_reads
+        if sum(reads.values()) == len(turns):
+            receipt['jpeg_readback'] = dict(reads)
+        evidence = [dict(t=t['seconds'], frame=t['frame'], scene=t['cave_scene'], grid_frames=t.get('grid_frames'),
+                         **({'image': t['cave_card_image'], 'card': t['cave_card']} if 'cave_card' in t else {}))
+                    for t in turns]
+        receipt['cave_survival'] = summarize(evidence)
+        if witness.cave_endpoint_images:
+            best = receipt['cave_survival']['best_battle_hud_interval']
+            if best != witness.cave_intervals.best_interval():
+                raise ValueError('The pictured interval differs from the recorded turns')
+            best['images'] = witness.cave_endpoint_images
+        offers = [t['cave_build_offer'] for t in turns if 'cave_build_offer' in t]
+        spending = [t['cave_build_spend'] for t in turns if 'cave_build_spend' in t]
+        confirmed = {s['frame'] for s in spending}
+        receipt['cave_builds'] = dict(verified=spending, unconfirmed=[o for o in offers if o['frame'] not in confirmed],
+                                      q_presses=sum(t['tool'] == 'press_key' and t['key'] == 'q' for t in turns))
+    if game == 'off_line':
+        from race_score import summarize_races, summarize_racing_line
+        receipt['racing'] = summarize_races(
+            (turn['frame'], turn['race_screen'], turn['race_score']) for turn in turns if 'race_screen' in turn)
+        peak_photo = getattr(witness, 'race_peak_photo', None)
+        if hasattr(witness, 'race_scores') and witness.race_scores.summary() != receipt['racing']:
+            raise ValueError('Recorded racing peak disagrees with the decision ledger')
+        receipt['racing_peak_picture'] = peak_photo
+        receipt['racing_opening'] = pictured_racing_opening(witness.folder, turns)
+        line = summarize_racing_line(turns)
+        if line is not None:
+            receipt['racing_line'] = line
+    from practice_scores import practice_score
+    receipt['practice_score'] = practice_score(receipt)
+    return receipt
+
+
+if __name__ == '__main__':
+    if len(sys.argv) == 3 and sys.argv[1] in ('--serve', '--serve-profiled', '--serve-reply-clocks', '--serve-mapped-reply-clocks'):
+        serve_notebook(Path(sys.argv[2]), profile=sys.argv[1] != '--serve',
+                       reply_clocks=sys.argv[1] in ('--serve-reply-clocks', '--serve-mapped-reply-clocks'),
+                       mapped=sys.argv[1] == '--serve-mapped-reply-clocks')
+    else:
+        parser = argparse.ArgumentParser(description=__doc__)
+        parser.add_argument('notebook', type=Path)
+        parser.add_argument('output', type=Path, help='New directory for this game')
+        parser.add_argument('--official', required=True, type=Path, help='Organizer dataset directory or competition ZIP')
+        parser.add_argument('--game', '--games', dest='games', default='blarglike',
+                            help='One game, a comma-separated list, or all in organizer order')
+        parser.add_argument('--minutes', type=float, default=10)
+        parser.add_argument('--practice-date', type=practice_day, metavar='YYYY-MM-DD',
+                            help='Local practice variation that starts the browser clock at midnight UTC on this day')
+        profiling = parser.add_mutually_exclusive_group()
+        profiling.add_argument('--profile-decisions', action='store_true',
+                            help='Measure request preparation, time to participant entry, the decision, and the return to the local gateway.')
+        profiling.add_argument('--profile-decisions-mapped', action='store_true',
+                               help='Record participant clocks in shared file pages and format their JSON after each episode.')
+        parser.add_argument('--reuse-tool-catalog', action='store_true',
+                            help='Reuse identical serialized tool descriptions in local practice.')
+        parser.add_argument('--profile-rendering', action='store_true',
+                            help='Time browser frames and picture waits. With decision profiling also report overlap.')
+        parser.add_argument('--hash-frames', action='store_true',
+                            help='Record the SHA-256 and size of every delivered JPEG for replay comparison.')
+        parser.add_argument('--cave-digs', action='store_true',
+                            help='Check Cavebots digging against input receipts and retain tile and balance pictures.')
+        parser.add_argument('--maze-motion', action='store_true',
+                            help='Record Blarglike boards and flower turns. Run maze_room_yields.py on the output to compare repeat visits.')
+        options = parser.parse_args()
+        with official_dataset(options.official.resolve()) as data:
+            practice(options, data)
