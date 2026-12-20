@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Where 59 milliseconds went on one maze move
+
+The Linux player took **71.7 ms** to choose a right arrow. Python spent **59.3 ms** of that time collecting objects. The next scheduled picture still arrived. On Mac, collection took **0.05 ms** at the same point in the game. I added a practice option that measures this on every move. The earlier Linux run missed the next turn, but its clock can’t tell us how much of that delay was collection. [Original clocks, runs and reproduction steps](benchmarks/decision-timing/decision-thread-gc/)
+
+![Every maze decision on Mac and Linux, with garbage collection time shown in orange](benchmarks/decision-timing/decision-thread-gc/maze-collections.png)
+
 ## Two fresh tile puzzles in 26 clicks
 
 On the same two fresh boards, reading each tile’s printed diagram took **26 clicks**. Learning by clicking took **65**. The game’s own move counter agreed, and all **39** first-use predictions across four boards matched what appeared on screen. The new player answered every contest practice turn on both hosts. I kept the release in place because the installed player missed one turn in the Linux comparison. [Watch both players on the same board](benchmarks/pictured-toggle-puzzle/tile-diagrams/finish/same-board.mp4) · [Games, counters and contest checks](benchmarks/pictured-toggle-puzzle/tile-diagrams/finish/)

@@ -6,6 +6,34 @@ permissions:
   contents: read
 
 jobs:
+  contest-collection-timing:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /benchmarks/decision-timing/decision-thread-gc/
+            /benchmarks/pictured-toggle-puzzle/
+            /benchmarks/submission-output/submission_output.py
+            /benchmarks/maze-next-refill/circuit.py
+            /benchmarks/four-games/*.py
+            /benchmarks/maze-exits/*.py
+            /benchmarks/*.py
+      - name: Match collection intervals to the actual contest decisions on both hosts
+        working-directory: benchmarks/decision-timing/decision-thread-gc
+        run: |
+          python3 -m venv "$RUNNER_TEMP/collections"
+          py="$RUNNER_TEMP/collections/bin/python"
+          "$py" -m pip install numpy pillow polars
+          "$py" -m unittest discover -s source -p 'test_practice_gc*.py'
+          "$py" verify_source.py
+          "$py" check.py > "$RUNNER_TEMP/collection-results.json"
+          diff -u results.json "$RUNNER_TEMP/collection-results.json"
+          "$py" check_first.py > "$RUNNER_TEMP/collection-first.json"
+          diff -u first-linux.json "$RUNNER_TEMP/collection-first.json"
+          "$py" check_mapped.py > "$RUNNER_TEMP/collection-mapped.json"
+          diff -u mapped-cavebots.json "$RUNNER_TEMP/collection-mapped.json"
   tile-finish:
     runs-on: ubuntu-latest
     steps:

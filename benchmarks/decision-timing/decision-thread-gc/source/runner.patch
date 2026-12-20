@@ -1,0 +1,60 @@
+--- practice_notebook.py
++++ practice_notebook.py
+@@ -94,7 +94,7 @@
+         yield extracted
+ 
+ 
+-def serve_notebook(notebook, *, profile=False, reply_clocks=False, mapped=False):
++def serve_notebook(notebook, *, profile=False, reply_clocks=False, mapped=False, profile_gc=False):
+     from IPython.core.interactiveshell import InteractiveShell
+     from kaggle_evaluation.core import relay
+     from kaggle_evaluation.gga import gga_inference_server
+@@ -133,7 +133,8 @@
+         clock = new_clock() if reply_clocks else None
+         clock_path = Path('agent-timings.bin' if mapped else 'agent-timings.jsonl')
+         timer = time_agent_calls(gga_inference_server, clock_path, mapped=mapped,
+-                                 session=clock['session'] if clock else None)
++                                 session=clock['session'] if clock else None,
++                                 gc_path=Path('decision-gc.jsonl') if profile_gc else None)
+     with timer:
+         for cell in cells:
+             if cell['cell_type'] == 'code':
+@@ -492,11 +493,14 @@
+     os.environ.pop('KAGGLE_IS_COMPETITION_RERUN', None)
+     env = dict(os.environ, KAGGLE_IS_COMPETITION_RERUN='1', PYTHONPATH=str(official), PYTHONUNBUFFERED='1')
+     mapped = getattr(args, 'profile_decisions_mapped', False)
+-    profile = getattr(args, 'profile_decisions', False) or mapped
++    profile_gc = getattr(args, 'profile_gc', False)
++    profile = getattr(args, 'profile_decisions', False) or mapped or profile_gc
+     serve_mode = '--serve-reply-clocks' if profile else '--serve'
+     if mapped:
+         serve_mode = '--serve-mapped-reply-clocks'
+     command = [sys.executable, str(Path(__file__).resolve()), serve_mode, str(notebook)]
++    if profile_gc:
++        command.append('--profile-gc')
+     with (server_dir / 'server.log').open('w') as log:
+         proc = subprocess.Popen(command, cwd=server_dir, env=env, stdout=log, stderr=subprocess.STDOUT)
+         try:
+@@ -813,10 +817,11 @@
+ 
+ 
+ if __name__ == '__main__':
+-    if len(sys.argv) == 3 and sys.argv[1] in ('--serve', '--serve-profiled', '--serve-reply-clocks', '--serve-mapped-reply-clocks'):
++    if (len(sys.argv) >= 3 and sys.argv[1] in ('--serve', '--serve-profiled', '--serve-reply-clocks', '--serve-mapped-reply-clocks')
++            and sys.argv[3:] in ([], ['--profile-gc'])):
+         serve_notebook(Path(sys.argv[2]), profile=sys.argv[1] != '--serve',
+                        reply_clocks=sys.argv[1] in ('--serve-reply-clocks', '--serve-mapped-reply-clocks'),
+-                       mapped=sys.argv[1] == '--serve-mapped-reply-clocks')
++                       mapped=sys.argv[1] == '--serve-mapped-reply-clocks', profile_gc=bool(sys.argv[3:]))
+     else:
+         parser = argparse.ArgumentParser(description=__doc__)
+         parser.add_argument('notebook', type=Path)
+@@ -834,6 +839,8 @@
+                             help='Measure request preparation, time to participant entry, the decision, and the return to the local gateway.')
+         profiling.add_argument('--profile-decisions-mapped', action='store_true',
+                                help='Record participant clocks in shared file pages and format their JSON after each episode.')
++        parser.add_argument('--profile-gc', action='store_true',
++                            help='Record Python garbage collections on the participant thread within each timed decision.')
+         parser.add_argument('--reuse-tool-catalog', action='store_true',
+                             help='Reuse identical serialized tool descriptions in local practice.')
+         parser.add_argument('--profile-rendering', action='store_true',
