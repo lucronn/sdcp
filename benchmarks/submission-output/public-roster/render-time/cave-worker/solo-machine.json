@@ -1,0 +1,53 @@
+{
+  "qemu": {
+    "-name": "sdcp-contest-worker",
+    "-accel": "kvm",
+    "-machine": "q35",
+    "-m": "1536",
+    "-smp": "4",
+    "-nic": "none"
+  },
+  "group": "/user.slice/user-997.slice/sdcp-contest-cave-solo-20261220.service",
+  "input_files": {
+    "capture.sh": "39609fa43e5ba6dd9b18651c27d0a99e7cd75c10f07887ffc4c204af2a590695",
+    "guest_pressure.py": "7e07294eeac16d6bca19695ff54f8f21100df09cb8b9a0db3ea73825ff12d03a",
+    "measure.py": "714e02ff9090f472c3b49eb6b38587cc91fb2561593688078c7198c1261027fb",
+    "notebook.sha256": "760c2bcef9483a4f8050da30adce0ef1f00fb2151470a9b90153db84333d3cb3",
+    "rehearse.py": "1725ae4073821166261f3b981b488443149b34bab6ed68e7d92a4f6f7f3822f8",
+    "retain.py": "0b99ae2bffe7d4689d777fd3fbf4b329e5a5bb06d6dc51ef7d5015e77c02e52d",
+    "schedule.tsv": "60b012c17c7872694642729bed570dbc43c2c37e9b37d241404b60f9ab45b3ea",
+    "worker.sh": "45607f1e618b47e2156b96d828287e3e69e5357ffa845601e3aac0a76e6a9310"
+  },
+  "gates": {
+    "tests/verify_phase_1.sh": {
+      "exit_code": 0,
+      "manifest": "4fab73697c5a9a7ea5400bf1d0d595264356887b5619710c14a993843ac04ef3"
+    },
+    "tests/verify_phase_2.sh": {
+      "exit_code": 0,
+      "manifest": "672dc3b8f1732af6b81ddf0396b0ccd2010f391ac1492c24574ce8394a073072"
+    },
+    "tests/verify_phase_3.sh": {
+      "exit_code": 0,
+      "manifest": "05adb019b33b1112743cd2dd4498974c70fa6fb423b03e73980a7cd73f8e40c7"
+    },
+    "tests/verify_phase_4.sh": {
+      "exit_code": 0,
+      "manifest": "d3d8c96c0b1ca53e97ce8e0a1ff7ca25fe65e11769f32a6dc85af6dc47976f81"
+    },
+    "tests/verify_phase_5.sh": {
+      "exit_code": 0,
+      "manifest": "75c20bf240be5b14b086224b70be07f9a9738ac0a2539685ef85f2ae43f66355"
+    },
+    "tests/verify_phase_6.sh": {
+      "exit_code": 0,
+      "manifest": "c195755bea5ba026088e7a399f959da87faf86733dd0f5ec75191d5d24bdd383"
+    }
+  },
+  "shared_software_file": true,
+  "qemu_has_software_open": true,
+  "launcher_sha256": "b1cde8c3c49a17e457003d314130410ac7869f6446d8cdc6a5142b230c035722",
+  "software_bytes": 1403092992,
+  "soft_limit": "8589934592",
+  "hard_limit": "12884901888"
+}

@@ -57,3 +57,5 @@ To run the stock organizer again on a Linux guest with its published game data, 
 ```sh
 python ../rehearse.py --public-roster NOTEBOOK PUBLIC_DATA VENV PLAYWRIGHT_BROWSERS NEW_OUTPUT
 ```
+
+Use `--game` and `--minutes` to choose one public game and duration. For example, `--game cavebots --minutes 0.5` runs both saves followed by a 30-second Cavebots episode with the stock organizer. Adding `--gateway-disk-temp` gives the gateway a fresh private temporary directory on its output disk. The player keeps its own temporary filesystem. [Matched Cavebots trials](render-time/cave-worker/)

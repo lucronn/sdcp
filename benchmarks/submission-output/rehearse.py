@@ -3,17 +3,21 @@
 python3 rehearse.py NOTEBOOK PUBLIC_DATA VENV PLAYWRIGHT_BROWSERS NEW_OUTPUT
 Requires bubblewrap with user and network namespaces. The game uses a headless browser.
 Add --public-roster to use the organizer's default games, order and durations.
+Use --game GAME --minutes N for a single public game. --gateway-disk-temp
+places only the gateway's temporary files in a private directory on the output disk.
 """
 
 import argparse
-from contextlib import contextmanager
+from contextlib import contextmanager, nullcontext
 import hashlib
 import json
+import math
 import os
 from pathlib import Path
 import socket
 import subprocess
 import sys
+from tempfile import TemporaryDirectory
 import time
 
 
@@ -39,11 +43,12 @@ def run_cells():
         shell.run_cell(''.join(cell['source'])).raise_error()
 
 
-def container(args, work, mount, *, gateway=False, rerun=False):
+def container(args, work, mount, *, gateway=False, rerun=False, gateway_tmp=None):
     code = Path(__file__).resolve()
+    temp_mount = ['--bind', gateway_tmp, '/tmp'] if gateway and gateway_tmp is not None else ['--tmpfs', '/tmp']
     cmd = ['bwrap', '--die-with-parent', '--unshare-pid', '--clearenv',
            '--ro-bind', '/usr', '/usr', '--proc', '/proc', '--dev', '/dev',
-           '--tmpfs', '/tmp', '--dir', '/etc', '--dir', '/dev/shm',
+           *temp_mount, '--dir', '/etc', '--dir', '/dev/shm',
            '--setenv', 'PATH', '/opt/venv/bin:/usr/bin:/bin', '--setenv', 'HOME', '/tmp',
            '--setenv', 'LANG', 'C.UTF-8', '--setenv', 'PYTHONUNBUFFERED', '1',
            '--setenv', 'PYTHONDONTWRITEBYTECODE', '1',
@@ -64,7 +69,10 @@ def container(args, work, mount, *, gateway=False, rerun=False):
                     '--setenv', 'PLAYWRIGHT_BROWSERS_PATH', '/opt/browsers',
                     '--setenv', 'PYTHONPATH', mount, '--setenv', 'GGA_HEADLESS', '1'))
         if not args.public_roster:
-            cmd.extend(('--setenv', 'GGA_GAMES', 'off_line', '--setenv', 'GGA_MINUTES', '0.5'))
+            game = getattr(args, 'game', None) or 'off_line'
+            minutes = getattr(args, 'minutes', None)
+            cmd.extend(('--setenv', 'GGA_GAMES', game, '--setenv', 'GGA_MINUTES',
+                        str(0.5 if minutes is None else minutes)))
         cmd.extend(('--', '/opt/venv/bin/python', '-m', 'kaggle_evaluation.gga_gateway'))
     else:
         for package in ('gga', 'kaggle_evaluation'):
@@ -115,8 +123,12 @@ def play(args):
     server.mkdir()
     gateway.mkdir()
     with participant(container(args, server, nested, rerun=True), server):
-        timeout = None if args.public_roster else 165
-        run_logged(container(args, gateway, nested, gateway=True, rerun=True), gateway, timeout)
+        custom_episode = args.game is not None or args.minutes is not None
+        timeout = None if args.public_roster or custom_episode else 165
+        scratch = TemporaryDirectory(prefix='gateway-tmp-', dir=args.output) if args.gateway_disk_temp else nullcontext()
+        with scratch as temporary:
+            cmd = container(args, gateway, nested, gateway=True, rerun=True, gateway_tmp=temporary)
+            run_logged(cmd, gateway, timeout)
     result = json.loads((gateway/'result.json').read_text())
     if result.get('Succeeded') is not True:
         raise RuntimeError(f'Public gateway failed: {result}')
@@ -129,9 +141,19 @@ def main():
     parser.add_argument('--isolated', action='store_true')
     parser.add_argument('--public-roster', action='store_true',
                         help="Use the stock gateway's game selection and episode lengths.")
+    parser.add_argument('--game', help='Public game to rehearse alone (default: off_line).')
+    parser.add_argument('--minutes', type=float, help='Length of a single game (default: 0.5).')
+    parser.add_argument('--gateway-disk-temp', action='store_true',
+                        help="Use a new private directory on the output disk for the gateway's /tmp.")
     for name in ('notebook', 'data', 'venv', 'browsers', 'output'):
         parser.add_argument(name, type=lambda p: Path(p).resolve())
     args = parser.parse_args()
+    if args.public_roster and (args.game is not None or args.minutes is not None):
+        parser.error('--public-roster takes its games and durations from the organizer')
+    if args.minutes is not None and (not math.isfinite(args.minutes) or args.minutes <= 0):
+        parser.error('--minutes must be finite and positive')
+    if args.game is not None and args.game not in json.loads((args.data/'games.json').read_bytes())['games']:
+        parser.error('Choose a game listed in the public organizer registry')
     if args.isolated:
         play(args)
         return
@@ -143,6 +165,12 @@ def main():
            sys.executable, Path(__file__).resolve(), '--isolated']
     if args.public_roster:
         cmd.append('--public-roster')
+    if args.game is not None:
+        cmd.extend(('--game', args.game))
+    if args.minutes is not None:
+        cmd.extend(('--minutes', str(args.minutes)))
+    if args.gateway_disk_temp:
+        cmd.append('--gateway-disk-temp')
     cmd.extend((args.notebook, args.data, args.venv, args.browsers, args.output))
     subprocess.run(cmd, check=True)
 

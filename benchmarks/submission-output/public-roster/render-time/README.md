@@ -15,6 +15,8 @@ The largest measured reduction was the time waiting for frame pictures, down **3
 
 ## What happened over four full-length games
 
+A follow-up ran Cavebots first on a fresh worker. Its browser stalled again, and the game clock reached 3:48.65. In the minute before the relaunch the guest recorded 45.9 seconds of I/O stalls. [See the guest pressure during the solo game](cave-worker/)
+
 The separate worker gained **63 seconds of game time across the four games**. Racing finished on both machines. The maze gained 3:02 and flight gained 2:31. Cavebots lost 4:30. The new run lasted 64.2 wall minutes, including the organizer's second Cavebots attempt. Each game had a ten-minute target. [Recalculated comparison](full.json) · [Original worker outputs](worker-stock/) · [Original desktop outputs](../linux/)
 
 | Game | Desktop game clock | Worker game clock | Worker replies / turns reached |
@@ -46,7 +48,7 @@ For fresh runs, use the paths in `capture.sh` and `worker.sh` for the Linux prac
 sh capture.sh PROJECT SELECTED_NOTEBOOK NEW_RUN
 ```
 
-On the KVM host, prepare an empty directory with `input` and `output` subdirectories owned by its QEMU service account. Place `measure.py`, `capture.sh`, `worker.sh`, the original `../../rehearse.py`, and `../retain.py` under `input`. Write the notebook’s 64-character SHA-256 in `input/notebook.sha256`. Run the first command on the desktop guest and stream its standard output to the second command in the new worker directory on the host. The packaged software stays on the VPS.
+On the KVM host, prepare an empty directory with `input` and `output` subdirectories owned by its QEMU service account. Place `measure.py`, `capture.sh`, `worker.sh`, the [archived launcher](../rehearse-20261219.py) copied as `rehearse.py`, and `../retain.py` under `input`. Write the notebook’s 64-character SHA-256 in `input/notebook.sha256`. Run the first command on the desktop guest and stream its standard output to the second command in the new worker directory on the host. The packaged software stays on the VPS.
 
 ```sh
 python3 bundle.py PROJECT SELECTED_NOTEBOOK BROWSER_DIRECTORY

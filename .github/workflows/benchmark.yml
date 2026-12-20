@@ -71,6 +71,16 @@ jobs:
           diff -u "$study/practice/verified.json" "$RUNNER_TEMP/practice-frame-clock.json"
           "$py" "$study/compare_stock.py" > "$RUNNER_TEMP/worker-roster.json"
           diff -u "$study/full.json" "$RUNNER_TEMP/worker-roster.json"
+      - name: Recheck Cavebots against the guest pressure samples and actual browser mounts
+        run: |
+          study=benchmarks/submission-output/public-roster/render-time/cave-worker
+          py="$RUNNER_TEMP/practice-timing/bin/python"
+          "$py" -m unittest discover -s "$study" -p 'test_*.py'
+          "$py" "$study/check_trials.py" > "$RUNNER_TEMP/cave-storage.json"
+          diff -u "$study/results.json" "$RUNNER_TEMP/cave-storage.json"
+          "$py" "$study/verify_departed.py"
+          "$py" "$study/check_long.py" > "$RUNNER_TEMP/cave-solo.json"
+          diff -u "$study/solo.json" "$RUNNER_TEMP/cave-solo.json"
   falling-blocks:
     runs-on: ubuntu-latest
     steps:

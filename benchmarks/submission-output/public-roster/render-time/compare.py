@@ -139,7 +139,7 @@ def compare():
     assert all(m["-accel"] == "kvm" and m["-smp"] == "4" for m in (primary, worker))
     assert worker["network"] == "none" and "readonly=on" in worker["software_drive"]
     for name, digest in machines["inputs"].items():
-        path = {"rehearse.py": HERE.parents[1] / name, "retain.py": HERE.parent / name}.get(name, HERE / name)
+        path = {"rehearse.py": HERE.parent / "rehearse-20261219.py", "retain.py": HERE.parent / name}.get(name, HERE / name)
         assert sha256(path.read_bytes()).hexdigest() == digest
     return dict(qualifies=all(p["qualifies"] for p in pairs), pairs=pairs, runs=runs,
                 desktop_chromium_cores=idle["mean_cores"], host_limits=limits, pressure=pressure,

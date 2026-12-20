@@ -1,5 +1,11 @@
 # Progress log
 
+## Cavebots also stalls on a fresh worker
+
+I put Cavebots first on the VPS and gave it the full ten-minute target. It reached 3:49, up from 12 seconds when it ran third. The browser still went a minute without producing a frame. In the minute before the organizer reported its relaunch, Linux recorded 46 seconds of I/O stalls. Available guest memory dipped to 37 MiB during the run. [See the pressure chart](benchmarks/submission-output/public-roster/render-time/cave-worker/solo-pressure.png) · [Check the original game](benchmarks/submission-output/public-roster/render-time/cave-worker/)
+
+The stock rehearsal can now run any one public game for a chosen duration. I tested disk-backed browser temporary files across four short games. Disk was 3% faster in one pair and 35% slower in the other, so I kept the memory-backed default. The installed VPS command also finished a six-second race with all 29 replies. [Try the command and compare the four games](benchmarks/submission-output/public-roster/render-time/cave-worker/#run-one-stock-game)
+
 ## A 63-second gain across four contest games
 
 I ran the stock contest again on the smaller VPS worker. The maze lasted 7:38, up from 4:36. Flight lasted 7:28, up from 4:57. Cavebots went the other way. Its browser relaunched six times across two attempts and its final game clock showed 11.65 seconds. Racing finished all ten minutes on both machines. The net gain across four games was 63 seconds. [Compare all four game clocks](benchmarks/submission-output/public-roster/render-time/#what-happened-over-four-full-length-games) · [Read the original organizer log](benchmarks/submission-output/public-roster/render-time/worker-stock/gateway/process.log)

@@ -77,7 +77,7 @@ def earlier_runs():
     return reports
 
 
-def stock(folder=HERE / "linux"):
+def stock(folder=HERE / "linux", *, launcher=HERE / "rehearse-20261219.py"):
     notebook, modes, provenance = entry_modes(folder, STUDY)
     assert read(folder / "gateway/result.json") == {"Succeeded": True}
     registry = HERE / "games.json"
@@ -85,7 +85,7 @@ def stock(folder=HERE / "linux"):
     assert build["games.json"] == sha256(registry.read_bytes()).hexdigest()
     assert (
         build["rehearse.py"]
-        == sha256((HERE.parent / "rehearse.py").read_bytes()).hexdigest()
+        == sha256(launcher.read_bytes()).hexdigest()
     )
     assert build["verified_game_assets"] > 0
     report = audit_file(
