@@ -69,6 +69,12 @@ def audit(records):
     ids = identities()
     reports = {role: json.loads((records / f"replay-{role}.json").read_bytes()) for role in ids}
     assert all(set(report) == set(EVIDENCE["SLOTS"]) for report in reports.values())
+    linux = json.loads((records / "linux-native-replays.json").read_bytes())
+    assert (linux["system"], linux["arch"]) == ("Linux", "x86_64") and set(linux["replays"]) == set(ids)
+    for role, receipt in linux["replays"].items():
+        assert receipt["notebook"] == ids[role]["candidate"]
+        assert receipt["report_sha256"] == sha256((records / f"replay-{role}.json").read_bytes()).hexdigest()
+        assert receipt["matching_turns"] == {slot: row["matching_turns"] for slot, row in reports[role].items()}
     timings = [json.loads((records / file).read_bytes()) for file in ("archive-to-moves.json", "linux-archive-to-moves.json")]
     assert [(t["system"], t["arch"]) for t in timings] == [("Darwin", "arm64"), ("Linux", "x86_64")]
     assert all(set(t["runs"]) == {"december-11-parent", "june-19-candidate"} for t in timings)
