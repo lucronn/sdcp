@@ -1,13 +1,15 @@
-"""Copy curated desktop recordings from the development checkout into the public gallery."""
+"""Copy project demo and research recordings from the development checkout into the gallery."""
 
 import argparse
 import filecmp
+import json
 import shutil
 import sys
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
 PUBLIC = Path(__file__).resolve().parents[1] / "media" / "desktop-demos"
+RESEARCH = Path(__file__).resolve().parents[1] / "benchmarks" / "research-replays"
 EXTENSIONS = {".mp4", ".webm", ".mov", ".m4v", ".gif"}
 
 
@@ -21,6 +23,11 @@ def recordings(project):
                 yield source, PUBLIC / directory / source.relative_to(root)
     for name in ("sdcp-demo.mp4", "sdcp-full-desktop.mp4", "sdcp-demo.gif"):
         yield project / "artifacts" / "demo-20261127" / name, PUBLIC / "fixture" / name
+    for entry in json.loads((RESEARCH / "measurements.json").read_text()):
+        study = entry["study"]
+        for recording in entry["recordings"]:
+            source = project / "openspec" / "changes" / study / "research" / recording
+            yield source, RESEARCH / study / recording
 
 
 def sync(project, check):

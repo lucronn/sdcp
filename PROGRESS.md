@@ -1071,6 +1071,54 @@ I kept the existing notebook selected at that point and chose the order of the i
 
 I measured model latency on twelve identical pictures, then let both drivers race for a minute at a time. SDCP cut the median wait for a move from **1.83 s to 1.08 s**. The live scores were **46–80** and **85–84**, with the screenshot driver listed first. Each driver won once. [Watch the race](https://github.com/lucronn/sdcp/releases/download/race-comparison/same-model-race.mp4) · [Check the data](benchmarks/matched-turns.csv)
 
+## Recovering nine wasted steps on the October maze
+
+The player walked back and forth nine times on floor seven. After I changed how it recognized a loop, it stopped after three moves and reached the next floor four seconds earlier, with 16 charge left instead of six. [Watch the two routes](benchmarks/research-replays/break-repeated-maze-reversals/october-replay.mp4) · [Recorded measurements](benchmarks/research-replays/measurements.json)
+
+## Clearing every tile on twelve new boards
+
+I gave the Same Game planner a limit on how long it could spend on its first idea. On twelve fresh boards, the previous player cleared eight. The new one cleared all twelve, removing all 703 tiles. [Watch the 80-tile comparison](benchmarks/research-replays/search-for-complete-visible-group-clears/same-game-search.mp4) · [Recorded measurements](benchmarks/research-replays/measurements.json)
+
+## Planning a 19-move clear from one picture
+
+From one picture of a 60-tile board, the player tried 526 possible moves and found a 19-move solution. Planning took 5.9 ms on the Mac and 12.2 ms on the VPS, measured after reading the board. It checked each collapse against the next picture. [Watch the board clear](benchmarks/research-replays/verify-selected-groups-before-collapse/same-game.mp4) · [Recorded measurements](benchmarks/research-replays/measurements.json)
+
+## Finishing 21 games of Flood
+
+The player finished 21 games across 13 layouts within the printed move limits. An independent observer checked all 326 clicks against the board that appeared next. [Watch a complete game](benchmarks/research-replays/plan-connected-color-fills/flood.mp4) · [Recorded measurements](benchmarks/research-replays/measurements.json)
+
+## Solving the sliding puzzle in 97 moves
+
+The player solved eight sliding-puzzle shuffles on each host. It checked the tile positions before every move. The small boards took 23–28 moves and the large boards took 91–111. [Watch the 97-move solve](benchmarks/research-replays/reuse-scanlines-on-changing-boards/fifteen.mp4) · [Recorded measurements](benchmarks/research-replays/measurements.json)
+
+## Following a flower to floor nine
+
+In this recorded game, the player that checked a flower’s movement reached floor nine with 135 points. The earlier player reached floor eight with 120. The replay covers the last minute at double speed. [Watch both maze players](benchmarks/research-replays/report-changed-cells-in-selected-areas/comparison.mp4) · [Recorded measurements](benchmarks/research-replays/measurements.json)
+
+## When a two-step shortcut lost five floors
+
+The two-step maze player reached floor 34 and scored 1,870. The earlier player reached floor 39 and scored 2,340, so I kept it. A separate screen-reader change cut the time spent reading repeated racing crops by 25% on Mac and 19% on the VPS. [Compare the two maze routes](benchmarks/research-replays/confirm-short-paths-from-visible-tiles/passage.mp4) · [Watch the racing reader](benchmarks/research-replays/confirm-short-paths-from-visible-tiles/off-line.mp4) · [Recorded measurements](benchmarks/research-replays/measurements.json)
+
+## Finding the car after a collision
+
+The old reader lost the car in 377 recorded pictures. Its surviving edges revealed the position in 332 of them. Across 18 independently generated courses, the released driver made 238 contacts, down from 368. [Watch the racing comparison](benchmarks/research-replays/read-visible-edges-after-impact/off-line.mp4) · [Recorded measurements](benchmarks/research-replays/measurements.json)
+
+## Steering with the car’s visible width
+
+Using the car’s measured width raised the ten-minute VPS practice score from 1,679 to 1,955. The time from a crop request to a published reading on 92 changed racing frames fell from 12.95 to 8.79 ms. [Compare the drivers](benchmarks/research-replays/ground-fast-motion-in-visible-rows/off-line.mp4) · [Recorded measurements](benchmarks/research-replays/measurements.json)
+
+## Seeing whether two window marks appeared together
+
+The player saw one mark on frame six and the other on frame seven. It used the windows’ recorded changes to show that both had been visible on frame six. A covering window later made the current answer unknown. [Watch the five recorded frames](benchmarks/research-replays/find-a-common-frame-for-separate-readings/two-window-rechecks.gif) · [Recorded measurements](benchmarks/research-replays/measurements.json)
+
+## Reading words over a moving background
+
+Picking out the lettering by color cut text-recognition calls from 92 to 40 per replay. It recovered five words on a dense page where the earlier reader had found none. Across all 61 browser word locations, correct readings fell from 35 to 28. [Watch the browser pixels and extracted lettering](benchmarks/research-replays/find-printed-targets-by-shared-letters/ink-layer-view/browser.mp4) · [Recorded measurements](benchmarks/research-replays/measurements.json)
+
+## Finding a word again after the screen changes
+
+Across sixteen editor and browser runs, the reader found a word in time at 77 of 80 placements, up from 47. Rechecking earlier readings cut text-recognition calls from 135 to 24. Incorrect reports that the word was absent rose from one to eight. [Watch the editor and browser reader](benchmarks/research-replays/find-printed-targets-by-shared-letters/stock-gap-watch-1796338637758659000/desktop-word-reader.mp4) · [Recorded measurements](benchmarks/research-replays/measurements.json)
+
 ## Reading a selected desktop label
 
 I shortened the setup for reading a selected area in a Linux window. Across eight trials per version, the median time to verify the first label fell from **945 ms to 471 ms**. Each trial then read a second label on the same connection and checked an empty box. Checking for a single visible color before OCR eliminated all eight false readings on those blanks. [Individual timings, recognized text and pixel hashes](benchmarks/desktop-reads.csv)

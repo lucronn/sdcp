@@ -8,7 +8,7 @@ Check in an MP4, WebM, MOV, M4V or GIF, or publish one as a GitHub release asset
 
 Pushes to `main`, published release changes, and issue and milestone updates trigger the Pages workflow. A daily refresh also picks up changes to existing release assets. Each deployment checks the live journal and catalog against the build, then requests the first byte of every published recording and poster. The deployment summary lists the revision and counts. [Live site](https://lucronn.github.io/sdcp/) · [Deployment history](https://github.com/lucronn/sdcp/actions/workflows/pages.yml)
 
-For desktop milestones, run `python3 site/sync_desktop_demos.py ../sdcp` in the publishing checkout before committing. It copies the curated screen-to-action and dispatch recordings and the original fixture demo into `media/desktop-demos/`. Use `--check` to compare the two checkouts. Add the measured outcome and links to `PROGRESS.md` with the recordings.
+Run `python3 site/sync_desktop_demos.py ../sdcp` in the publishing checkout to import the screen-to-action and dispatch demos, original fixture recordings, and research replays listed in `benchmarks/research-replays/measurements.json`. Each research entry names the source study and records its measured outcome. Use `--check` to compare the published files with the originals. Link the recordings from the corresponding entries in `PROGRESS.md` before pushing.
 
 To build locally, use Python 3.11 or newer, GitHub CLI with public repository access, and FFmpeg with ffprobe. From the repository root, install `site/requirements.txt` into a virtual environment and run:
 

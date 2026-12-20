@@ -1,0 +1,153 @@
+[
+  {
+    "title": "Recovering nine wasted steps on the October maze",
+    "study": "break-repeated-maze-reversals",
+    "report": "research/measurements.md",
+    "report_sha256": "04ca6121cbff234b129b5dec8d67f488b7279c3b12950b3961e4df030de3227f",
+    "measurement_excerpts": [
+      "On October 4 both drivers entered floor seven with 19 charge. The longest back-and-forth sequence went from 9 moves to 3. Floor eight began with 6 and 16 charge, at 45.8 and 41.8 game seconds. The side-by-side replay uses one original picture every 0.2 game seconds and aligns both runs by game frame."
+    ],
+    "recordings": [
+      "october-replay.mp4"
+    ]
+  },
+  {
+    "title": "Clearing every tile on twelve new boards",
+    "study": "search-for-complete-visible-group-clears",
+    "report": "research/measurements.md",
+    "report_sha256": "16e9353049352d27ebc466e4682b11e01c4d52f937714a7fed79d3f6b25e354c",
+    "measurement_excerpts": [
+      "Both frozen notebooks played the same twelve fresh four-colour layouts in the unmodified upstream Same Game. The previous release cleared **8 of 12 boards** and left 21 tiles. The new release cleared **12 of 12**, all 703 tiles. It also cleared the four boards the previous release had lost in the earlier panel, taking the full live comparison from **8 of 16 to 16 of 16**. All twelve previous openings were replayed in memory as a separate regression check."
+    ],
+    "recordings": [
+      "same-game-search.mp4"
+    ]
+  },
+  {
+    "title": "Planning a 19-move clear from one picture",
+    "study": "verify-selected-groups-before-collapse",
+    "report": "research/measurements.md",
+    "report_sha256": "8353286548150f8c7b70b3fe186ca4aad665449669e5e98631106f6862255553",
+    "measurement_excerpts": [
+      "On a 60-tile Same Game board, the planner tried **526 possible moves** from the opening picture and found a **19-move clear**. Planning took a median **5.9 ms on the Mac and 12.2 ms on the VPS guest**, over 21 repetitions with the opening layout already measured. The timer excludes capture, JPEG decoding and delivering clicks. Across all twelve opening pictures the search tried 4,400 hypothetical moves. Median opening planning time was 1.4 ms on the Mac and 2.7 ms on the guest.",
+      "The previous notebook cleared **0 of 12 boards** and removed **0 of 526 tiles**. The new notebook cleared **8 of 12 boards** and removed **510 of 526 tiles**. Both received identical starting layouts, game instructions and organizer controls. Two seeds were used for pilot testing. Ten additional seeds were played with the candidate frozen. An independent pixel reader checked all 193 two-click removals, the groups selected and the resulting tile positions. Across the eight wins, all seven final decisions per game were idle."
+    ],
+    "recordings": [
+      "same-game.mp4"
+    ]
+  },
+  {
+    "title": "Finishing 21 games of Flood",
+    "study": "plan-connected-color-fills",
+    "report": "research/measurements.md",
+    "report_sha256": "eee9b4e5410aaeed86ff3f9ee4a9d74301cf1186145cf0f91493d48996d4df5d",
+    "measurement_excerpts": [
+      "The saved notebook finished all 21 live Flood games across 13 distinct seeded boards. Each ended with the game’s printed completion message within its move allowance. An independent observer checked all 326 clicks against the following board. The previous notebook issued five skips on each matched opening and made zero moves before control passed to the candidate."
+    ],
+    "recordings": [
+      "flood.mp4"
+    ]
+  },
+  {
+    "title": "Solving the sliding puzzle in 97 moves",
+    "study": "reuse-scanlines-on-changing-boards",
+    "report": "tasks.md",
+    "report_sha256": "449a1665e2d5a188d336918ef4f83fca006072c8089c57bfafc03baf38c8e72a",
+    "measurement_excerpts": [
+      "The packaged agent solved eight upstream shuffles on each host. Each run checked the rendered position before every proposed move and compared the finished board with an independently rendered solved reference. The two sizes took 23–28 moves and 91–111 moves respectively. The incumbent skipped all three checks on every opening board. The four public organizer games each returned 35 decisions over 7.2 game seconds per host with zero dropped actions. This smoke run establishes compatibility. The upstream shuffles measure transfer outside the organizer examples."
+    ],
+    "recordings": [
+      "fifteen.mp4"
+    ]
+  },
+  {
+    "title": "Following a flower to floor nine",
+    "study": "report-changed-cells-in-selected-areas",
+    "report": "research/results.md",
+    "report_sha256": "7cf39b146d05dd0c77ecb1db518a086dd00ba6b9347f35a199f25315ad3a79be",
+    "measurement_excerpts": [
+      "The thirty-second replay shows game seconds 30.0 through 89.6 at double speed. In **this recorded run** the new route reached floor 9 and 135 points against floor 8 and 120. The battery-reserve trials scored 112. Two trials with a broader chase radius scored 105. The short VPS trial that rechecked every close pursuit reached 150. The selective version was compared over ten minutes on each host. A separate current-notebook Off-Line practice reached a visible 515 in 90 seconds. Both notebook variants have the same Off-Line policy."
+    ],
+    "recordings": [
+      "comparison.mp4"
+    ]
+  },
+  {
+    "title": "When a two-step shortcut lost five floors",
+    "study": "confirm-short-paths-from-visible-tiles",
+    "report": "tasks.md",
+    "report_sha256": "e69e5ba955fe693e53c1e32539aafccef0382a577b13c39295465069b3ff7d24",
+    "measurement_excerpts": [
+      "The final native reader matched every checked endpoint across 46 text and list comparisons and 47 comparisons from the Off Line racing replay. On repeated racing crops, median reader CPU time fell 25.0% on the Mac and 19.2% on the VPS. Both measurements include hashing each new grant. The first candidate saved 14.6% on the VPS and missed the 15% gate. The final implementation also reuses the same validated session identifier. The fresh one-minute Off Line practice ended with 342 on the live HUD.",
+      "In Blarglike, the two-step notebook missed the ten-minute gate, so both hosts retained the earlier notebook. Its ten-minute visible peak was 1870 on floor 34. The previous notebook reached 2340 on floor 39. The first readable battery and nutrient counts agreed at entry to floors 1 through 31. The faster notebook entered floor 32 with one fewer nutrient and five fewer battery units."
+    ],
+    "recordings": [
+      "passage.mp4",
+      "off-line.mp4"
+    ]
+  },
+  {
+    "title": "Finding the car after a collision",
+    "study": "read-visible-edges-after-impact",
+    "report": "tasks.md",
+    "report_sha256": "f4862910118fde03ec82b7cdb0b7e6318537d4e49ab5408ee19e85537942c198",
+    "measurement_excerpts": [
+      "The previous detector lost the car in 377 archived public pictures. Looking for the surviving square edges recovered 332. In the 220 recovered pictures where two neighboring measured centers independently agreed, 214 readings landed within three pixels and the largest error was four pixels. Scores for the localization-only driver rose on the default course but fell by 2.6% on the Mac repeat. Its mean repeat gain was below zero.",
+      "The released driver also includes weaker orange pixels directly touching a confirmed obstacle edge. Its ten-minute peak rose from 1,722 to 1,963 on the Mac and from 1,955 to 3,425 on the VPS. It finished the entire default VPS run without a crash. On the extra gateway seed settings it gained 24.9% on the Mac and 19.8% on the VPS. Comparing the top of the road to the same host's default run found identical obstacles on 224 of 225 comparable frames on the Mac and 226 of 227 on the VPS through the first four minutes. These runs show repeatability on the public course. On eighteen independently generated debris courses the released driver raised total score from 14,973 to 17,126 and reduced contacts from 368 to 238."
+    ],
+    "recordings": [
+      "off-line.mp4"
+    ]
+  },
+  {
+    "title": "Steering with the car’s visible width",
+    "study": "ground-fast-motion-in-visible-rows",
+    "report": "tasks.md",
+    "report_sha256": "869e03033b0909c77a96f262350b21fd40f7b6c7b25161ad3e58a58750e70c0b",
+    "measurement_excerpts": [
+      "The installed native reader spent 3.32 ms of median CPU on a changed racing crop on the VPS, down from 7.90 ms. The Mac went from 5.45 to 2.58 ms. Each host matched the original readings across 207 changed-crop comparisons, 678 sampling grids and 75 correlation cases. On the running VPS watcher, the median interval from explicit capture to publication went from 12.95 to 8.79 ms for 92 changed racing frames. The same interval fell from 14.47 to 11.89 ms for text and from 14.68 to 10.18 ms for a scrolling list. The 10 Hz watcher still took a median 110.43 ms from a racing fixture's change request to publication.",
+      "Using the car's measured footprint raised the ten-minute practice peak from 1,668 to 1,722 on the Mac and from 1,679 to 1,955 on the VPS. Each driver crashed once in each ten-minute session. The measured footprint qualified and was installed on both hosts. On twelve independent generated layouts it scored higher on all twelve and made contact 140 times, up from 37. The visibility-limited horizon increased collisions and failed the score threshold. A separate stationary-turn shortcut matched all 1,917 replayed decisions per host and lowered CPU on 156 eligible turns. That experiment used the previous steering footprint."
+    ],
+    "recordings": [
+      "off-line.mp4"
+    ]
+  },
+  {
+    "title": "Seeing whether two window marks appeared together",
+    "study": "find-a-common-frame-for-separate-readings",
+    "report": "research/presentations.md",
+    "report_sha256": "e628749d5eb2bacfc94681988093899fb223b8138f4abff33842e657c58b9b4a",
+    "measurement_excerpts": [
+      "In a four-method pilot on a restored Linux VM, each method received two initial 32 × 32 PNGs totaling 236 bytes. The two windows then changed independently. For twelve follow-up questions, checking the currently displayed frame on request took a median of 0.41 ms. Waiting for the next ordinary observation took 18.75 ms. Fetching both new crops concurrently took 3.61 ms. Reusing each area's last reading took 0.010 ms and returned six wrong current answers. Both history methods identified the earliest shared frame in all twelve cases, including three in which covering one source made the current answer unknown. A separate recording of the final output supplied the grading pixels.",
+      "The five-frame replay shows the area around each pilot mark at a slower pace for viewing. The agent read the left mark on frame 6 and the right mark on frame 7. By frame 7 the left mark had changed. The later query could still establish that both original appearances were visible together on frame 6. On frame 10 another window covered the left mark and the current answer became unknown. Both enlarged patches in each GIF frame were checked pixel for pixel against the archive."
+    ],
+    "recordings": [
+      "two-window-rechecks.gif"
+    ]
+  },
+  {
+    "title": "Reading words over a moving background",
+    "study": "find-printed-targets-by-shared-letters",
+    "report": "research/findings.md",
+    "report_sha256": "a9ed639cc5c5ea7131230e92793d71cdc2322081da2845421b1c84bdde73e7a5",
+    "measurement_excerpts": [
+      "On a macOS arm64 replay of 762 native observations from GNOME Text Editor, Mousepad and NetSurf, extracting one text color and caching its complete black-and-white mask reduced OCR calls from 92 to 40 per pass. Across 61 manually transcribed browser word locations, the original reader recovered 35 correct words and the color method recovered 28. The color method recovered five words on the densest page where the original read none. It lost all four control words on the Python documentation page and yielded no independently gradable editor numbers. Both readers kept the two blank controls empty. The next comparison can test whether a field-level choice preserves the ordinary reader’s editor and documentation coverage. This was a replay of captured grants on the Mac. The VPS attempt failed during connection and produced no timing or accuracy measurements."
+    ],
+    "recordings": [
+      "ink-layer-view/browser.mp4"
+    ]
+  },
+  {
+    "title": "Finding a word again after the screen changes",
+    "study": "find-printed-targets-by-shared-letters",
+    "report": "research/findings.md",
+    "report_sha256": "a9ed639cc5c5ea7131230e92793d71cdc2322081da2845421b1c84bdde73e7a5",
+    "measurement_excerpts": [
+      "Sixteen ordinary Mousepad and NetSurf sessions compared this behavior with discarding all readings at each gap. Both policies requested explicit fields on change. OCR calls fell from 135 to 24 across eight runs per policy, with fewer calls in all eight matched application/block pairs. Repeated OCR calls on identical input fell from 85 to zero. The independent camera found 80 word-placement intervals for each policy. The original reader answered in time for 47 and the new reader for 77. For intervals lasting at least 250 ms the counts were 22/40 and 40/40. Correct presence or absence arrived during 15/24 and 24/24 intervals, with median delays of 178 and 112 ms among the detected intervals. Every callback's frame and pixel digest matched the independent camera. Four additional deliberately delayed controls are reported separately.",
+      "Among the new reader's positive answers, 161 referred to an earlier OCR frame across a break in telemetry. In 103 fragment hits the word had moved, and no completed reading of the identical whole field had supplied its new position by that deadline. This measures information available on the actual run's OCR schedule. The new reader also produced eight incorrect negative reports, up from one. All eight came from the same visible editor state. The word remained intact while the insertion caret touched its right guard, and native OCR returned the longer token `Harbor|`."
+    ],
+    "recordings": [
+      "stock-gap-watch-1796338637758659000/desktop-word-reader.mp4"
+    ]
+  }
+]
