@@ -116,6 +116,12 @@ jobs:
           diff -u "$exit_study/three-chases.json" "$RUNNER_TEMP/maze-three-chases.json"
           "$py" "$exit_study/survey_rescues.py" > "$RUNNER_TEMP/maze-chase-survey.json"
           diff -u "$exit_study/chase-survey.json" "$RUNNER_TEMP/maze-chase-survey.json"
+          for run in november july linux builds; do
+            "$py" "$exit_study/short-rescue/verify.py" "$run" > "$RUNNER_TEMP/short-rescue-$run.json"
+            diff -u "$exit_study/short-rescue/$run.json" "$RUNNER_TEMP/short-rescue-$run.json"
+          done
+          "$py" "$exit_study/short-rescue/cases.py" > "$RUNNER_TEMP/short-rescue-cases.json"
+          diff -u "$exit_study/short-rescue/cases.json" "$RUNNER_TEMP/short-rescue-cases.json"
           "$py" "$independent/games.py" selection > "$RUNNER_TEMP/maze-independent-selection.json"
           diff -u "$independent/selection.json" "$RUNNER_TEMP/maze-independent-selection.json"
           "$py" "$independent/first_life.py" > "$RUNNER_TEMP/maze-independent-battery.json"

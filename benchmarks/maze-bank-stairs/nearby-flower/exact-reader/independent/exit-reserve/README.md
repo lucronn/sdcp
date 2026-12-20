@@ -27,7 +27,7 @@ The ordinary notebook builder reproduced both candidates byte for byte on both h
 
 ## The next move to test
 
-Five archived games of the installed player contained four distinct choices meeting the proposed rescue rule's conditions. The exception would allow three chases that actually gained food in four arrows. It would retain the exit at the July junction where the installed player used its last seven charge. Three examples informed the rule. A different floor-13 picture from the installed player's November run was the only additional qualifying case. October and February supplied none. The next live test is whether the player can keep that November food and still take the July exit. [Frozen survey rule](chase-survey.md) · [Five-game results](chase-survey.json) · [Three original junctions](three-chases.json)
+Five archived games of the installed player contained four distinct choices meeting the proposed rescue rule's conditions. The exception would allow three chases that actually gained food in four arrows. It would retain the exit at the July junction where the installed player used its last seven charge. Three examples informed the rule. A different floor-13 picture from the installed player's November run was the only additional qualifying case. October and February supplied none. The follow-up notebook kept the November food and took the July exit in two full games, scoring 3,692 and 4,266. [Both full games](short-rescue/) [Frozen survey rule](chase-survey.md) · [Five-game results](chase-survey.json) · [Three original junctions](three-chases.json)
 
 ## Reproduce the comparison
 

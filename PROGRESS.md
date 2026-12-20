@@ -1,5 +1,9 @@
 # Progress log
 
+## The same player keeps both maze highs
+
+On November 11 my maze player chased a flower and kept one extra food through floor 52. On July 23 it left the flower, took a battery and reached floor 54. That put one notebook at **3,692 in November** and **4,266 in July**, 689 above the installed player's July score. Both ten-minute games answered **2,999 of 2,999 turns**. On 2,327 matching changed screens in November, the median reply took 8.2 ms, compared with 10.5 ms for the installed notebook on the same Mac. [Original pictures, scores and timings](benchmarks/maze-bank-stairs/nearby-flower/exact-reader/independent/exit-reserve/short-rescue/)
+
 ## From floor 13 to floor 52 on the first life
 
 I gave the maze player a way to keep its last route to the stairs when a flower looked out of reach. Two versions scored **3,640** on November 11, up from **744** for their experimental parent. Both answered **2,999 of 2,999** turns. The installed player still wins by one food pickup on floor 52, **3,692 to 3,640**. The two trials took different early turns, then produced **1,224 identical pictures and moves** before their first lives ended. [Score curves, original games and comparison](benchmarks/maze-bank-stairs/nearby-flower/exact-reader/independent/exit-reserve/)

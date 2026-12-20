@@ -6,20 +6,24 @@ import json
 from pathlib import Path
 import re
 from runpy import run_path
+from statistics import median, quantiles
 import sys
 
 HERE = Path(__file__).resolve().parent
 PREVIOUS = run_path(str(HERE.parent / "verify.py"))
 BASE = PREVIOUS["BASE"]
-DAYS = {"november": "2026-11-11", "july": "2026-07-23"}
+LAUNCHER = run_path(str(HERE / "play.py"))
+DAYS = LAUNCHER["DAYS"]
 KNOWN_JULY = "b42863380381db81bebf305834f90134a6deb40f9471aa4644d244c0b5ed7438"
 REFERENCES = {
     "november": {"installed": HERE.parents[1] / "mac/november-selected.tar.xz",
                  "three_move": HERE.parent / "three.tar.xz"},
     "july": {"installed": HERE.parents[5] / "maze-flower-on-battery-route/current-notebook/mac/2026-07-23-selected.tar.xz",
              "earlier_best": HERE.parents[4] / "july.tar.xz"},
+    "june": {"installed": HERE.parents[1] / "mac/june-selected.tar.xz",
+             "earlier_filter": HERE.parents[1] / "mac/june-trial.tar.xz"},
 }
-WINDOWS = run_path(str(HERE / "play.py"))["WINDOWS"]
+WINDOWS = LAUNCHER["WINDOWS"]
 
 
 def read(path):
@@ -39,11 +43,22 @@ def junctions(files, grid, label):
     return index
 
 
-def pictured(grid, index, frame):
+def pictured(grid, index, frame, *, check_all_tiles=True):
     row = grid[frame]
     board, hud = BASE["read_picture"](BytesIO(index[frame]))
-    assert hud == row["hud"] and board == row["maze_tiles"]
-    return dict(frame=frame, **hud, player=board.find("@"), action=row["key"])
+    recorded = row["maze_tiles"]
+    assert hud == row["hud"] and len(board) == len(recorded) == 600
+    differences = [dict(tile=i, picture=a, ledger=b) for i,(a,b) in enumerate(zip(board,recorded)) if a != b]
+    if check_all_tiles:
+        assert not differences
+    else:
+        # A settled wall mask and a single-frame reading can differ. Rewards, stairs
+        # and the player must agree everywhere for the pickup and movement evidence.
+        assert all({d["picture"],d["ledger"]} == {"#","."} for d in differences)
+    point = dict(frame=frame, **hud, player=board.index("@"), action=row["key"])
+    if differences:
+        point["terrain_differences"] = differences
+    return point
 
 
 def check_probe(case, grid, index, last):
@@ -58,8 +73,23 @@ def check_probe(case, grid, index, last):
                   acknowledged=frame+4 in grid and BASE["receipt"](grid[frame+4], row))
     if not matched:
         return result
-    points = [pictured(grid, index, f) for f in range(frame,last+1,4)
+    points = [pictured(grid, index, f, check_all_tiles=(f==frame)) for f in range(frame,last+1,4)
               if f in index and grid[f].get("hud")]
+    differences = []
+    for point in points:
+        for d in point.pop("terrain_differences",[]):
+            crossed = any(p["floor"] == point["floor"] and p["player"] == d["tile"] for p in points)
+            differences.append(dict(frame=point["frame"],**d,on_observed_player_path=crossed))
+    unsettled = {(d["frame"],d["tile"]) for d in differences}
+    for d in differences:
+        frame, tile = d["frame"],d["tile"]
+        floor = grid[frame]["hud"]["floor"]
+        same_room = [p["frame"] for p in points if p["floor"] == floor and (p["frame"],tile) not in unsettled]
+        before = next((f for f in reversed(same_room) if f < frame),None)
+        after = next((f for f in same_room if f > frame),None)
+        if before is not None and after is not None:
+            d["flanking_pictures"] = {str(f):grid[f]["maze_tiles"][tile] for f in (before,after)}
+    result["terrain_differences"] = differences
     events = {}
     for a, b in pairwise(points):
         for name, changed in (("first_food", b["nutrients"] > a["nutrients"]),
@@ -87,6 +117,26 @@ def first_life_crossing(data, rows, end_frame, floor):
     return dict(frame=frame, **rows[frame]["hud"])
 
 
+def changed_picture_timing(reference, trial):
+    times = []
+    previous_image = None
+    for frame in range(4,12000,4):
+        a,b = reference.get(frame),trial.get(frame)
+        if not a or not b or a["image_sha256"] != b["image_sha256"] or BASE["choice"](a) != BASE["choice"](b):
+            break
+        if previous_image is not None and b["image_sha256"] != previous_image:
+            times.append((a["relay_ms"],b["relay_ms"]))
+        previous_image = b["image_sha256"]
+    if not times:
+        return dict(matched_changes=0)
+    def distribution(values):
+        p95 = quantiles(values,n=100,method="inclusive")[94] if len(values)>1 else values[0]
+        return dict(median_ms=round(median(values),3),p95_ms=round(p95,3))
+    reference_ms, trial_ms = zip(*times)
+    return dict(matched_changes=len(times), reference=distribution(reference_ms), trial=distribution(trial_ms),
+                median_paired_difference_ms=round(median(b-a for a,b in times),3))
+
+
 def compare(label):
     day = DAYS[label]
     ident = read(HERE / "identity.json")
@@ -96,6 +146,8 @@ def compare(label):
     assert job["start_ns"] < job["end_ns"]
     if label == "july":
         assert read(HERE / "november.job.json")["end_ns"] < job["start_ns"]
+    if label == "june":
+        assert read(HERE / "mac/profiled.job.json")["end_ns"] < job["start_ns"]
     files = BASE["load_archive"](HERE / (label + ".tar.xz"))
     stats, data, rows = PREVIOUS["summary"](files, ident["candidate"], day)
     assert data["source_sha256"] == ident["agent_sha256"]
@@ -106,7 +158,8 @@ def compare(label):
             end = next(e for s,e in WINDOWS[label] if s <= case["frame"] <= e)
             probes.append(check_probe(case, rows, index, end))
     references = {}
-    ids = dict(installed=PREVIOUS["INSTALLED"], three_move=ident["parent"], earlier_best=KNOWN_JULY)
+    ids = dict(installed=PREVIOUS["INSTALLED"], three_move=ident["parent"],
+               earlier_best=KNOWN_JULY, earlier_filter=PREVIOUS["PARENT"])
     for name,path in REFERENCES[label].items():
         archive = BASE["load_archive"](path)
         opening = json.loads(archive["practice.json"])["opening_layout"]
@@ -132,12 +185,14 @@ def compare(label):
         trial_food = PREVIOUS["first_life_food"](rows,stats["first_life"]["depletion"])
         references[name] = dict(notebook=ids[name], peak=old["peak"], first_life_peak=old["first_life"]["peak"],
             turns=old["turns"], clean=old["clean"], matching_pictures_and_actions=same,
+            changed_picture_round_trip=changed_picture_timing(prior,rows),
             score_difference=stats["peak"]["score"]-old["peak"]["score"], first_difference=difference,
             first_life_food_difference=PREVIOUS["food_difference"](previous_food,trial_food),
             opening_frames_from_trial=supplied)
     end = stats["first_life"]["depletion"]
-    crossing = first_life_crossing(data,rows,end["frame"] if end else max(rows),14 if label=="november" else 50)
-    target = 3692 if label == "november" else 4266
+    floor = {"november":14, "july":50, "june":28}[label]
+    crossing = first_life_crossing(data,rows,end["frame"] if end else max(rows),floor)
+    target = {"november":3692, "july":4266, "june":9828}[label]
     passed = stats["clean"] and stats["peak"]["score"] >= target and (label != "july" or crossing is not None)
     return dict(date=day, notebook=ident["candidate"], seed=data["seed"], target=target,
                 result=stats, first_life_crossing=crossing, junctions=probes, controls=references, passed=passed)

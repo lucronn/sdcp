@@ -1,9 +1,22 @@
 # When to leave a flower for the stairs
 
-On November 11 the new player scored **3,692** in ten game minutes. Its previous version scored **3,640**. Both reached floor 52. The new player carried one more food from floor 13 onward, worth 52 points at the peak. It reproduced all 2,999 pictures and actions from the installed player's run. [Original game](november.tar.xz) · [Score, food and controls](november.json)
+The same notebook matched the best earlier player on two boards that rewarded different choices. Each ten-minute game delivered all **2,999 decisions** with clean controls. Both dates informed development. [Protocol recorded before play](protocol.md)
 
-The first change from the previous version came on floor 11, with eight charge left. From the same picture, the previous player went right and the new one went down. Four acknowledged arrows later, the food counter rose from 14 to 15. On floor 13 another four-arrow chase took it from 17 to 18. [Recorded junctions and subsequent pickups](november.json) · [Rule tested before play](protocol.md)
+| Practice board | Installed player | Earlier trial | New player |
+| --- | ---: | ---: | ---: |
+| November 11 | 3,692 | 3,640 | **3,692** |
+| July 23 | 3,577 | 4,266 | **4,266** |
 
-On the existing Linux desktop the ordinary circuit reproduced all four earlier game outcomes and answered **596 of 596** turns. The native notebook build matched the frozen bytes and passed 355 tests. [Four games](linux.json) · [Original Linux records](linux/ordinary.tar.xz) · [Native build](linux-checks.json)
+![Original game pictures with the acknowledged arrows, and the three measured scores on each board](two-boards.png)
 
-The July 23 game and the additional cross-game circuits have separately registered checks. These are development layouts. [Full-game protocol](protocol.md) · [Four-game protocol](cross-game-protocol.md)
+**November.** With eight charge left on floor 11, the previous trial went right. The new player went down from the same picture. Four arrows later its food rose from 14 to 15. On floor 13 it chased again. It finished that floor with one more food than the previous trial and kept that lead through floor 52, worth **52 points**. All 2,999 pictures and actions matched the installed player. [Reconciled decisions and timings](november.json) · [Original game](november.tar.xz)
+
+**July.** On floor 49 the installed player went left for a flower and ran out of charge. The new player went down, reached a battery with three charge left, and entered floor 50 with seven. It peaked on floor 54 with 79 food, **689 points above the installed player**. All 2,999 pictures and actions matched the earlier July high. [Reconciled decisions and scores](july.json) · [Original game](july.tar.xz)
+
+On November’s **2,327 matching changed screens**, the local organizer received the new player's reply in a median **8.2 ms**, versus **10.5 ms** for the installed player. The 95th percentiles were 10.34 and 19.45 ms. Each notebook ran separately on the same Mac. The clock includes request preparation, the notebook and the local relay. [Paired timing calculation](verify.py) · [Earlier controlled reader benchmark](../../../)
+
+The two July battery messages briefly covered the same floor tile. The single-picture reader called it a wall on four frames. Pictures immediately before and after each message show floor. The player, rewards, stairs and counters agree throughout the retained sequence. [Original before, pickup and after pictures](pickup-message.png) · [Four recorded discrepancies](july.json)
+
+The native builder reproduced the frozen notebook with six helpers on both hosts. The Mac suite passed **369 tests** and Linux passed **355**. The ordinary Linux circuit matched the previous trial's pictured outcomes in all four games, with **596 of 596** turns. [Build receipts](builds.json) · [Linux comparison](linux.json) · [Cross-game protocol](cross-game-protocol.md)
+
+Run `python verify.py november` or `python verify.py july` with Pillow and Polars to recheck the original JPEGs, screen layouts, Parquet files and controls. The two older July archives recorded opening hashes. The verifier authenticates the new run’s matching opening bytes against each older ledger. Run `python cases.py` to replay the four registered component choices using the [export from the frozen notebook](policy_rule.py). The public practice kit returned an unavailable official score and wrote zero in the score file. The table reports the visible game scores. [Practice score reporting](../../../../../../submission-output/)

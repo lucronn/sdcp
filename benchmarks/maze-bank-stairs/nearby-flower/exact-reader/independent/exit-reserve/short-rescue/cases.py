@@ -10,10 +10,13 @@ sys.path.insert(0, str(HERE.parent))
 from replay_prefix import load_player
 
 
-def check(book, official, runtime):
-    identity = json.loads((HERE / "identity.json").read_bytes())
-    assert sha256(book.read_bytes()).hexdigest() == identity["candidate"]
-    agent = load_player(book, official, runtime)
+def check(book=None, official=None, runtime=None):
+    if book is None:
+        import policy_rule as agent
+    else:
+        identity = json.loads((HERE / "identity.json").read_bytes())
+        assert sha256(book.read_bytes()).hexdigest() == identity["candidate"]
+        agent = load_player(book, official, runtime)
     examples = json.loads((HERE.parent / "chase-survey.json").read_bytes())["games"]
     mac = HERE.parents[1] / "mac"
     references = {

@@ -6,8 +6,8 @@ from pathlib import Path
 import sys
 import time
 
-DAYS = {"november": "2026-11-11", "july": "2026-07-23"}
-WINDOWS = {"november": [(1520,1564),(1812,1860)], "july": [(7068,7264)]}
+DAYS = {"november": "2026-11-11", "july": "2026-07-23", "june": "2026-06-15"}
+WINDOWS = {"november": [(1520,1564),(1812,1860)], "july": [(7068,7264)], "june": [(3860,3928)]}
 
 
 def play(label, project, official, book, work, reference):
