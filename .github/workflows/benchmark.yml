@@ -143,6 +143,18 @@ jobs:
           "$py" -m unittest discover -s "$study" -p 'test_*.py'
           "$py" "$study/check.py" > "$RUNNER_TEMP/block-rotation.json"
           diff -u "$study/results.json" "$RUNNER_TEMP/block-rotation.json"
+      - name: Check the rotation notebook against the four public games on both hosts
+        run: |
+          study=benchmarks/falling-blocks/placement/rotation
+          py="$RUNNER_TEMP/falling-blocks/bin/python"
+          "$py" "$study/qualify.py" identities > "$RUNNER_TEMP/rotation-identities.json"
+          diff -u "$study/release-identity.json" "$RUNNER_TEMP/rotation-identities.json"
+          "$py" "$study/qualify.py" ordinary > "$RUNNER_TEMP/rotation-ordinary.json"
+          diff -u "$study/ordinary.json" "$RUNNER_TEMP/rotation-ordinary.json"
+          "$py" "$study/qualify.py" decision > "$RUNNER_TEMP/rotation-choice.json"
+          diff -u "$study/qualification.json" "$RUNNER_TEMP/rotation-choice.json"
+          "$py" "$study/qualify.py" installed > "$RUNNER_TEMP/rotation-installed.json"
+          diff -u "$study/selection.json" "$RUNNER_TEMP/rotation-installed.json"
   ship-motion:
     runs-on: ubuntu-latest
     steps:

@@ -19,6 +19,14 @@ The previous player asked for another rotation eight times on the first board an
 
 ![Rows cleared over ten minutes and four original pictures of the bar. Crosses mark the first game-over pictures.](rows-and-rotation.png)
 
+## Four public games on Mac and Linux
+
+Each game ran for 30 seconds with the same seed and order as the installed notebook's control run. On Mac, all 596 pictures and all 596 moves matched. On the VPS, the candidate answered 594 of 596 turns, up from 591. It matched the control's 169 racing points, 20 maze points, 550 flight dollars and two cave buildings. Its longest pictured battle lasted 25.6 seconds, up from 19.4. Every registered measure held on the first runs. [Four-game comparison](ordinary.json) · [Qualification checks](qualification.json) · [Mac recording](mac-trial.tar.xz) · [Linux recording](linux-trial.tar.xz)
+
+The staged source passed 361 tests on Mac and 350 on Linux. Use `build.py` to reproduce the notebook and `qualify.py` to check the four-game results and registry receipts. [Mac test result](mac-suite.txt) · [Linux test result](linux-suite.txt)
+
+I installed notebook `f19c42c1` on both hosts and launched a fresh six-second maze from each active registry link. Both served the qualified notebook and scored one point. Mac answered 29 of 29 turns and Linux answered 27. The Mac project rebuild and the Linux qualified-source rebuild both reproduced the selected file byte for byte. [Active notebooks and fresh maze results](selection.json) · [Original registry receipts and games](selected/)
+
 ## Official public race
 
 The same notebook finished all 600 seconds of Off Line on the VPS through the stock public gateway. It answered 2,985 of 2,999 turns. Fourteen went unanswered. The browser recorded zero restarts, the participant recorded zero callback errors, and the organizer supplied no raw score. Both contest save layouts produced their expected placeholder files. [Race and save results](stock-race.json) · [Original organizer output](stock-race/gateway/) · [Independent check](stock_race.py)

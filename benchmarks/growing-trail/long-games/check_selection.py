@@ -29,11 +29,17 @@ def snapshot(project, host, prefix, rebuilt=None):
     )
 
 
-def check(study=HERE, previous=HERE.parent, *, module_name="growing_trail"):
+def check(
+    study=HERE,
+    previous=HERE.parent,
+    *,
+    module_name="growing_trail",
+    identity_file="identity.json",
+):
     from circuits import circuit
 
     choice = json.loads((study / "qualification.json").read_bytes())
-    frozen = json.loads((study / "identity.json").read_bytes())
+    frozen = json.loads((study / identity_file).read_bytes())
     promoted = choice["selection_supported"]
     selected = frozen["candidate"] if promoted else frozen["parent"]
     module = frozen["module"] if promoted else frozen.get("parent_module")

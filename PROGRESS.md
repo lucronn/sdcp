@@ -4,7 +4,9 @@
 
 I had the falling-block player wait for a block to turn before asking it to turn again. On the same two boards, row clears went from 17 to 32 and from 16 to 34. The earlier player lost both games at 8:16. The revised player was still placing pieces at ten minutes. The replay slows down the first different move, then shows the rest of the game in 20 seconds. [Watch the 31-second comparison](benchmarks/falling-blocks/placement/rotation/rotation-replay.mp4) · [See both boards and verify the controls](benchmarks/falling-blocks/placement/rotation/)
 
-The same notebook finished ten minutes of the official public race on the VPS. It answered 2,985 of 2,999 turns without a browser restart. The organizer supplied no raw score. [Check the organizer’s output](benchmarks/falling-blocks/placement/rotation/stock-race/gateway/)
+The new player is active on Mac and the VPS. All 596 Mac moves matched the previously selected notebook in the four public practice games. On Linux, the new player matched or improved every registered game result and answered 594 of 596 turns. Both active copies then scored one point in a fresh maze. [Qualification and active notebooks](benchmarks/falling-blocks/placement/rotation/selection.json) · [Four public games on both hosts](benchmarks/falling-blocks/placement/rotation/ordinary.json)
+
+The same notebook finished ten minutes of the official public race on the VPS. It answered 2,985 of 2,999 turns without a browser restart. The organizer supplied no raw score. Playing all four public games for ten minutes each in one VPS session remains open. [Check the organizer’s output](benchmarks/falling-blocks/placement/rotation/stock-race/gateway/) · [Full public roster](https://github.com/lucronn/sdcp/issues/49)
 
 ## Cavebots reached 7:28 on the VPS
 
