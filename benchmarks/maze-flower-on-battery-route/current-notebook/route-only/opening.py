@@ -1,9 +1,7 @@
 """Replay the served opening JPEGs through the notebook's public Agent.step callback."""
 
 import argparse
-import ast
 from hashlib import sha256
-from importlib import import_module
 from io import BytesIO
 import json
 from pathlib import Path
@@ -11,6 +9,8 @@ import shutil
 import sys
 import tarfile
 from tempfile import TemporaryDirectory
+
+from notebook_imports import packaged_imports, python_cells
 
 
 def make_tape(run, output):
@@ -48,36 +48,11 @@ def make_tape(run, output):
             tape.addfile(member, BytesIO(content))
 
 
-def packaged_imports(stage):
-    """Resolve named imports between submitted Python files, including imports inside methods."""
-    modules = {p.stem for p in stage.glob("*.py")}
-    names = set()
-    for path in stage.glob("*.py"):
-        for node in ast.walk(ast.parse(path.read_bytes())):
-            if isinstance(node, ast.ImportFrom) and node.module in modules:
-                names.update(
-                    (node.module, item.name) for item in node.names if item.name != "*"
-                )
-    missing = []
-    for module, name in sorted(names):
-        implementation = import_module(module)
-        assert Path(implementation.__file__).parent == stage
-        if not hasattr(implementation, name):
-            missing.append(module + "." + name)
-    return dict(named_imports=len(names), missing=missing)
-
-
 def replay(book, runtime, official, tape):
     notebook = book.read_bytes()
-    cells = json.loads(notebook)["cells"]
     with TemporaryDirectory() as location:
         stage = Path(location)
-        for cell in cells:
-            head, *body = cell["source"]
-            if not head.startswith("%%writefile "):
-                continue
-            name = head.split()[1]
-            source = "".join(body).encode()
+        for name, source in python_cells(json.loads(notebook)):
             if name != "agent.py":
                 assert source == (runtime / name).read_bytes()
             (stage / name).write_bytes(source)

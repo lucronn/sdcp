@@ -1,0 +1,15 @@
+..................................................................................................................................................................................................................................F.............................................................................................................................
+======================================================================
+FAIL: test_current_notebook_resolves_named_imports (test_notebook_imports.NotebookImports.test_current_notebook_resolves_named_imports)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/tmplow1amxo/source/tests/test_notebook_imports.py", line 35, in test_current_notebook_resolves_named_imports
+    self.assertEqual(result.returncode, 0, result.stderr or result.stdout)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : {"named_imports": 43, "missing": ["jpeg_rows.MazeBoardFilter"]}
+
+
+----------------------------------------------------------------------
+Ran 352 tests in 6.750s
+
+FAILED (failures=1)

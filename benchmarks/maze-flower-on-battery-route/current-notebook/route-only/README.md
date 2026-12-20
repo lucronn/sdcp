@@ -19,6 +19,8 @@ The corrected notebook keeps the selected player’s JPEG decoder, all other gam
 
 The opening check reads the notebook cells into a fresh process, resolves named imports between the packaged modules, and calls `Agent.step` on each original organizer JPEG. It uses the selected notebook’s native libraries after verifying that the other Python cells match the served runtime. The first integration was missing one of 43 named imports. All 42 in the corrected notebook resolve. Both the correction and the selected notebook produced all 16 expected actions, through the first arrow. [Saved pictures](opening.tar.xz) · [Selected replies](opening-selected.json) · [Initial integration](opening-failed.json) · [Corrected replies](opening-corrected.json)
 
+Ordinary test discovery now checks the packaged imports before play. The previously green, broken build fails on both machines with the exact missing name. [All six rebuilt suites](package-check/)
+
 To check a build locally, supply the notebook, a served runtime directory with its native libraries, and the unpacked organizer kit. The command exits unsuccessfully on a missing packaged import, callback error or differing move.
 
 ```sh
