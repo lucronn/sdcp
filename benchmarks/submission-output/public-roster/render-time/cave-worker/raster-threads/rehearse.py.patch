@@ -1,0 +1,29 @@
+--- rehearse.py
++++ rehearse.py
+@@ -68,6 +68,8 @@
+         cmd.extend(('--ro-bind', args.data, mount, '--ro-bind', args.browsers, '/opt/browsers',
+                     '--setenv', 'PLAYWRIGHT_BROWSERS_PATH', '/opt/browsers',
+                     '--setenv', 'PYTHONPATH', mount, '--setenv', 'GGA_HEADLESS', '1'))
++        if getattr(args, 'raster_threads', None) is not None:
++            cmd.extend(('--setenv', 'LP_NUM_THREADS', str(args.raster_threads)))
+         if not args.public_roster:
+             game = getattr(args, 'game', None) or 'off_line'
+             minutes = getattr(args, 'minutes', None)
+@@ -143,6 +145,8 @@
+                         help="Use the stock gateway's game selection and episode lengths.")
+     parser.add_argument('--game', help='Public game to rehearse alone (default: off_line).')
+     parser.add_argument('--minutes', type=float, help='Length of a single game (default: 0.5).')
++    parser.add_argument('--raster-threads', type=int, choices=range(1, 5),
++                        help='Number of Mesa software raster threads for this four-core gateway.')
+     parser.add_argument('--gateway-disk-temp', action='store_true',
+                         help="Use a new private directory on the output disk for the gateway's /tmp.")
+     for name in ('notebook', 'data', 'venv', 'browsers', 'output'):
+@@ -169,6 +173,8 @@
+         cmd.extend(('--game', args.game))
+     if args.minutes is not None:
+         cmd.extend(('--minutes', str(args.minutes)))
++    if args.raster_threads is not None:
++        cmd.extend(('--raster-threads', str(args.raster_threads)))
+     if args.gateway_disk_temp:
+         cmd.append('--gateway-disk-temp')
+     cmd.extend((args.notebook, args.data, args.venv, args.browsers, args.output))

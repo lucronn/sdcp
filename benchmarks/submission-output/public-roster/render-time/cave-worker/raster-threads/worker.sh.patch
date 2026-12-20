@@ -1,0 +1,47 @@
+--- worker.sh
++++ worker.sh
+@@ -16,7 +16,9 @@
+ cp "$input/"{measure.py,capture.sh,rehearse.py,retain.py} "$scratch/work/"
+ chown -R 1000:1000 "$scratch/work" "$scratch/home"
+ project=/home/sdcp/Projects/generalist-gaming-agent
+-book="$project/runs/verified-notebooks/by-sha256/$(cat "$input/notebook.sha256").ipynb"
++book=/work/entry.ipynb
++install -m 0444 "$input/entry.ipynb" "$scratch$book"
++test "$(sha256sum "$scratch$book" | cut -d' ' -f1)" = "$(cat "$input/notebook.sha256")"
+ as_player() {
+     # Mount the packaged software in the job's own mount namespace. The stock
+     # rehearsal then builds its normal participant and gateway sandboxes.
+@@ -40,7 +42,7 @@
+ cat /proc/sys/kernel/random/boot_id > "$out/boot-id.txt"
+ uname -r > "$out/kernel.txt"
+ status=0
+-while read -r trial minutes storage; do
++while read -r trial minutes storage threads; do
+     [[ "$trial" =~ ^[a-zA-Z0-9-]+$ ]]
+     [[ "$storage" == memory || "$storage" == disk ]]
+     echo "Starting $trial"
+@@ -50,10 +52,13 @@
+     mkdir "$record"
+     cmd=("$project/.venv/bin/python" /work/rehearse.py --game cavebots --minutes "$minutes")
+     if [[ "$storage" == disk ]]; then cmd+=(--gateway-disk-temp); fi
++    if [[ "$threads" != default ]]; then cmd+=(--raster-threads "$threads"); fi
+     cmd+=("$book" "$project/official" "$project/.venv" /home/sdcp/.cache/ms-playwright "$proof")
+     python3 -c 'import json,sys; print(json.dumps(sys.argv[1:]))' "${cmd[@]}" > "$record/argv.json"
+     python3 "$input/guest_pressure.py" "$local_proof" "$record/pressure.jsonl" > "$record/sampler.log" 2>&1 &
+     sampler=$!
++    python3 "$input/raster_tasks.py" "$record/raster.jsonl" "$local_proof/gateway/process.log" > "$record/raster.log" 2>&1 &
++    raster=$!
+     as_player "${cmd[@]}" > "$record/launcher.log" 2>&1 &
+     player=$!
+     while kill -0 "$player" 2>/dev/null; do
+@@ -67,6 +72,10 @@
+     wait "$player" || rc=$?
+     echo "$rc" > "$record/launcher-exit.txt"
+     if test "$rc" != 0; then status=1; fi
++    if test -f "$local_proof/gateway/process.log"; then cp "$local_proof/gateway/process.log" "$out/$trial-live.log"; fi
++    kill -TERM "$raster" 2>/dev/null || true
++    wait "$raster" || status=1
++    gzip -n "$record/raster.jsonl"
+     kill -TERM "$sampler" 2>/dev/null || true
+     wait "$sampler" || status=1
+     gzip -n "$record/pressure.jsonl"

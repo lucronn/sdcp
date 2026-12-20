@@ -1,5 +1,9 @@
 # Progress log
 
+## Four rendering threads were faster in Cavebots
+
+I ran the same 30 seconds of Cavebots four times on the VPS. The default four rendering threads took 57.1 and 69.3 seconds. With two threads, the runs took 74.2 and 74.2 seconds. Chromium's thread names confirmed the switch. I kept the default. The ten-minute VPS target is still open. [See the four stock runs](benchmarks/submission-output/public-roster/render-time/cave-worker/raster-threads/) · [Full roster issue](https://github.com/lucronn/sdcp/issues/49)
+
 ## Waiting one turn cleared more rows
 
 I had the falling-block player wait for a block to turn before asking it to turn again. On the same two boards, row clears went from 17 to 32 and from 16 to 34. The earlier player lost both games at 8:16. The revised player was still placing pieces at ten minutes. The replay slows down the first different move, then shows the rest of the game in 20 seconds. [Watch the 31-second comparison](benchmarks/falling-blocks/placement/rotation/rotation-replay.mp4) · [See both boards and verify the controls](benchmarks/falling-blocks/placement/rotation/)
