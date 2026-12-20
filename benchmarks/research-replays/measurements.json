@@ -1,6 +1,6 @@
 [
   {
-    "title": "Recovering nine wasted steps on the October maze",
+    "title": "Breaking a nine-move loop on the October maze",
     "study": "break-repeated-maze-reversals",
     "report": "research/measurements.md",
     "report_sha256": "04ca6121cbff234b129b5dec8d67f488b7279c3b12950b3961e4df030de3227f",
@@ -143,8 +143,7 @@
     "report": "research/findings.md",
     "report_sha256": "a9ed639cc5c5ea7131230e92793d71cdc2322081da2845421b1c84bdde73e7a5",
     "measurement_excerpts": [
-      "Sixteen ordinary Mousepad and NetSurf sessions compared this behavior with discarding all readings at each gap. Both policies requested explicit fields on change. OCR calls fell from 135 to 24 across eight runs per policy, with fewer calls in all eight matched application/block pairs. Repeated OCR calls on identical input fell from 85 to zero. The independent camera found 80 word-placement intervals for each policy. The original reader answered in time for 47 and the new reader for 77. For intervals lasting at least 250 ms the counts were 22/40 and 40/40. Correct presence or absence arrived during 15/24 and 24/24 intervals, with median delays of 178 and 112 ms among the detected intervals. Every callback's frame and pixel digest matched the independent camera. Four additional deliberately delayed controls are reported separately.",
-      "Among the new reader's positive answers, 161 referred to an earlier OCR frame across a break in telemetry. In 103 fragment hits the word had moved, and no completed reading of the identical whole field had supplied its new position by that deadline. This measures information available on the actual run's OCR schedule. The new reader also produced eight incorrect negative reports, up from one. All eight came from the same visible editor state. The word remained intact while the insertion caret touched its right guard, and native OCR returned the longer token `Harbor|`."
+      "The reader can now describe a visible spelling with one open boundary. In Mousepad a mark immediately followed the glyphs in `Harbor`. The OCR token covered both. A match to earlier native pixels confirmed the letters, the two vertical margins and the opposite side. SDCP emitted the span, its source frame and the side still open. The exact-word hit list stayed empty. In 24 fresh editor and browser runs, the original method emitted seven incorrect absences. The two methods exposing this uncertainty made zero incorrect completed decisions. Their 14 open spans all agreed with an independent native recording. Each located 75 of 80 positions before the position changed. The original method located 78."
     ],
     "recordings": [
       "stock-gap-watch-1796338637758659000/desktop-word-reader.mp4"

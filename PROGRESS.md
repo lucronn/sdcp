@@ -1071,7 +1071,7 @@ I kept the existing notebook selected at that point and chose the order of the i
 
 I measured model latency on twelve identical pictures, then let both drivers race for a minute at a time. SDCP cut the median wait for a move from **1.83 s to 1.08 s**. The live scores were **46–80** and **85–84**, with the screenshot driver listed first. Each driver won once. [Watch the race](https://github.com/lucronn/sdcp/releases/download/race-comparison/same-model-race.mp4) · [Check the data](benchmarks/matched-turns.csv)
 
-## Recovering nine wasted steps on the October maze
+## Breaking a nine-move loop on the October maze
 
 The player walked back and forth nine times on floor seven. After I changed how it recognized a loop, it stopped after three moves and reached the next floor four seconds earlier, with 16 charge left instead of six. [Watch the two routes](benchmarks/research-replays/break-repeated-maze-reversals/october-replay.mp4) · [Recorded measurements](benchmarks/research-replays/measurements.json)
 
@@ -1105,7 +1105,7 @@ The old reader lost the car in 377 recorded pictures. Its surviving edges reveal
 
 ## Steering with the car’s visible width
 
-Using the car’s measured width raised the ten-minute VPS practice score from 1,679 to 1,955. The time from a crop request to a published reading on 92 changed racing frames fell from 12.95 to 8.79 ms. [Compare the drivers](benchmarks/research-replays/ground-fast-motion-in-visible-rows/off-line.mp4) · [Recorded measurements](benchmarks/research-replays/measurements.json)
+Using the car’s measured width raised the ten-minute VPS practice score from 1,679 to 1,955. On 92 changed racing frames, the median time from capture to a published reading fell from 12.95 to 8.79 ms. [Compare the drivers](benchmarks/research-replays/ground-fast-motion-in-visible-rows/off-line.mp4) · [Recorded measurements](benchmarks/research-replays/measurements.json)
 
 ## Seeing whether two window marks appeared together
 
@@ -1117,7 +1117,7 @@ Picking out the lettering by color cut text-recognition calls from 92 to 40 per 
 
 ## Finding a word again after the screen changes
 
-Across sixteen editor and browser runs, the reader found a word in time at 77 of 80 placements, up from 47. Rechecking earlier readings cut text-recognition calls from 135 to 24. Incorrect reports that the word was absent rose from one to eight. [Watch the editor and browser reader](benchmarks/research-replays/find-printed-targets-by-shared-letters/stock-gap-watch-1796338637758659000/desktop-word-reader.mp4) · [Recorded measurements](benchmarks/research-replays/measurements.json)
+A mark touching a word could fool the reader into reporting it was gone. Across 24 editor and browser runs, the earlier reader made seven such errors. The two versions that could report an uncertain word boundary made none. Each caught 75 of 80 placements in time, compared with 78 for the earlier reader. [Watch the editor and browser reader](benchmarks/research-replays/find-printed-targets-by-shared-letters/stock-gap-watch-1796338637758659000/desktop-word-reader.mp4) · [Recorded measurements](benchmarks/research-replays/measurements.json)
 
 ## Reading a selected desktop label
 
