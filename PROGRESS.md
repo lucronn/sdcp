@@ -1,5 +1,9 @@
 # Progress log
 
+## From floor 13 to floor 52 on the first life
+
+I gave the maze player a way to keep its last route to the stairs when a flower looked out of reach. Two versions scored **3,640** on November 11, up from **744** for their experimental parent. Both answered **2,999 of 2,999** turns. The installed player still wins by one food pickup on floor 52, **3,692 to 3,640**. The two trials took different early turns, then produced **1,224 identical pictures and moves** before their first lives ended. [Score curves, original games and comparison](benchmarks/maze-bank-stairs/nearby-flower/exact-reader/independent/exit-reserve/)
+
 ## Seven steps to the battery, eighteen to the exit
 
 I tested a maze player that turns back after three moves without food. On the November board it collected the battery, then ran out **2.4 seconds later** than its predecessor. Both first lives scored **234** on floor 13. The refill left eight charge for an eighteen-step walk to the stairs. The game delivered **899 of 899 turns**. An earlier choice had nine charge for seven steps to the exit. [Original pictures, controls and comparison](benchmarks/maze-bank-stairs/nearby-flower/exact-reader/independent/late-return/)

@@ -8,17 +8,14 @@ from runpy import run_path
 import sys
 import tarfile
 
-from build import PARENT
-from replay_prefix import load_player
+from extract_chases import load_model
 
 HERE = Path(__file__).resolve().parent
 BENCH = HERE.parents[4]
 PICTURES = run_path(str(HERE.parent / "late-return/verify_run.py"))
 
 
-def study(notebook, official, runtime):
-    assert sha256(notebook.read_bytes()).hexdigest() == PARENT
-    agent = load_player(notebook, official, runtime)
+def study(agent):
     cases = {}
     for month, frame, reference, captured_in in (
         ("November", 1524, HERE.parent / "mac/november-selected.tar.xz", HERE.parent / "mac/november-trial.tar.xz"),
@@ -71,4 +68,4 @@ def study(notebook, official, runtime):
 
 
 if __name__ == "__main__":
-    print(json.dumps(study(*(Path(s).resolve() for s in sys.argv[1:])), indent=2))
+    print(json.dumps(study(load_model(sys.argv[1:])), indent=2))

@@ -100,6 +100,22 @@ jobs:
           diff -u "$independent/late-return/departures.json" "$RUNNER_TEMP/maze-return-departures.json"
           "$py" "$independent/late-return/verify_run.py" > "$RUNNER_TEMP/maze-return-result.json"
           diff -u "$independent/late-return/result.json" "$RUNNER_TEMP/maze-return-result.json"
+          exit_study="$independent/exit-reserve"
+          for horizon in two three; do
+            "$py" "$exit_study/verify.py" "$horizon" > "$RUNNER_TEMP/maze-exit-$horizon.json"
+            diff -u "$exit_study/$horizon.json" "$RUNNER_TEMP/maze-exit-$horizon.json"
+          done
+          "$py" "$exit_study/compare_lives.py" > "$RUNNER_TEMP/maze-exit-lives.json"
+          diff -u "$exit_study/first-lives.json" "$RUNNER_TEMP/maze-exit-lives.json"
+          "$py" "$exit_study/check_circuits.py" > "$RUNNER_TEMP/maze-exit-linux.json"
+          diff -u "$exit_study/circuits.json" "$RUNNER_TEMP/maze-exit-linux.json"
+          junction=benchmarks/maze-flower-rescue/floor-49-junction.jpg
+          mkdir -p "$(dirname "$junction")"
+          git show "HEAD:$junction" > "$junction"
+          "$py" "$exit_study/three_chases.py" > "$RUNNER_TEMP/maze-three-chases.json"
+          diff -u "$exit_study/three-chases.json" "$RUNNER_TEMP/maze-three-chases.json"
+          "$py" "$exit_study/survey_rescues.py" > "$RUNNER_TEMP/maze-chase-survey.json"
+          diff -u "$exit_study/chase-survey.json" "$RUNNER_TEMP/maze-chase-survey.json"
           "$py" "$independent/games.py" selection > "$RUNNER_TEMP/maze-independent-selection.json"
           diff -u "$independent/selection.json" "$RUNNER_TEMP/maze-independent-selection.json"
           "$py" "$independent/first_life.py" > "$RUNNER_TEMP/maze-independent-battery.json"

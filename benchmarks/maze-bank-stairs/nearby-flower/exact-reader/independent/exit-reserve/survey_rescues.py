@@ -8,9 +8,8 @@ from runpy import run_path
 import sys
 import tarfile
 
-from build import PARENT
+from extract_chases import load_model
 from qualify import ACTIVE
-from replay_prefix import load_player
 
 HERE = Path(__file__).resolve().parent
 CHECKS = run_path(str(HERE.parent / "late-return/verify_run.py"))
@@ -82,9 +81,7 @@ def outcome(rows, i):
     return dict(outcome="unverified", arrows=arrows)
 
 
-def survey(book, official, runtime):
-    assert sha256(book.read_bytes()).hexdigest() == PARENT
-    agent = load_player(book, official, runtime)
+def survey(agent):
     bench = HERE.parents[4]
     root = HERE.parents[3] / "qualification/mac"
     records = {}
@@ -134,4 +131,4 @@ def survey(book, official, runtime):
 
 
 if __name__ == "__main__":
-    print(json.dumps(survey(*(Path(arg).resolve() for arg in sys.argv[1:])), indent=2))
+    print(json.dumps(survey(load_model(sys.argv[1:])), indent=2))
