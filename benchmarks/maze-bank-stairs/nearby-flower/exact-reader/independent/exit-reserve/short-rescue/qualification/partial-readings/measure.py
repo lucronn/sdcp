@@ -26,9 +26,20 @@ def openings(rows):
     return {r["frame"]: r["image_sha256"] for r in rows.values() if r["seconds"] <= 12}
 
 
-def read_game(slot, folder):
+def verify_opening_images(path, wanted):
+    with tarfile.open(path, "r|xz") as archive:
+        seen = set()
+        for item in archive:
+            data = archive.extractfile(item).read()
+            digest = sha256(data).hexdigest()
+            assert item.isfile() and item.name == digest + ".jpg" and digest not in seen
+            seen.add(digest)
+    assert seen == wanted
+
+
+def read_game(slot, folder, day="2026-04-24"):
     ids = QUAL["SCHEDULE"]["identities"]()
-    game = QUAL["PAIR"]["maze_run"](slot, "candidate", "2026-04-24", folder=folder,
+    game = QUAL["PAIR"]["maze_run"](slot, "candidate", day, folder=folder,
                                      identities=ids, allow_first_floor_pair=True)
     QUAL["audit_game"](game)
     return game
@@ -62,14 +73,7 @@ def compare():
             if name.endswith(".jpg"):
                 assert images[name] == {"sha256": sha256(jpeg).hexdigest(), "bytes": len(jpeg)}
     wanted = set(openings(left).values()) | set(openings(right).values())
-    with tarfile.open(HERE / "opening-images.tar.xz", "r|xz") as archive:
-        seen = set()
-        for item in archive:
-            data = archive.extractfile(item).read()
-            digest = sha256(data).hexdigest()
-            assert item.isfile() and item.name == digest + ".jpg" and digest not in seen
-            seen.add(digest)
-        assert seen == wanted
+    verify_opening_images(HERE / "opening-images.tar.xz", wanted)
 
     fields = {"pictures": ["image_sha256", "image_bytes"], "controls": ["tool", "params"],
               "motion_boards": ["maze_tiles"], "score_panels": ["hud"]}

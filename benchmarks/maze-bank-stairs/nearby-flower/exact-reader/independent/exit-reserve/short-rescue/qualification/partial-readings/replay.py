@@ -1,5 +1,6 @@
 """Replay a frozen navigator from original opening JPEGs and its recorded optical inputs."""
 import argparse
+from contextlib import contextmanager
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -25,13 +26,16 @@ def original_image(run, frame, digest):
     return None
 
 
-def replay(book, run, kit, stop, junction=None, runtime=None, served=None):
+def replay(book, run, kit, stop, junction=None, runtime=None, served=None, omit_partial=False):
     expected = json.loads((HERE.parents[1] / "identity.json").read_bytes())
     identity = sha256(book.read_bytes()).hexdigest()
     runtime = runtime or run / "notebook"
     if served is None:
         startup = json.loads((runtime / "listening.json").read_bytes())
         assert startup["notebook_sha256"] == identity
+        ledger_startup = run / "notebook/listening.json"
+        if ledger_startup.is_file():
+            assert json.loads(ledger_startup.read_bytes())["notebook_sha256"] == identity
     else:
         assert served["notebook"] == identity and served["agent"] == expected["agent_sha256"]
     assert identity == expected["candidate"]
@@ -41,6 +45,10 @@ def replay(book, run, kit, stop, junction=None, runtime=None, served=None):
         if command.startswith("%%writefile "):
             assert (runtime / command.split()[1]).read_bytes() == source.encode()
     agent = LOAD_PLAYER(book, kit, runtime)
+    return replay_decisions(agent, identity, run, kit, stop, junction, omit_partial)
+
+
+def replay_decisions(agent, identity, run, kit, stop, junction=None, omit_partial=False):
     navigator = agent.DungeonNavigator()
     info = json.loads((kit / "games.json").read_bytes())["games"]["blarglike"]
     matched = partial = 0
@@ -76,7 +84,7 @@ def replay(book, run, kit, stop, junction=None, runtime=None, served=None):
             else:
                 cells, hud = row.get("maze_tiles"), row.get("hud")
                 if cells is None or hud is None:
-                    if "maze_scene" not in row:
+                    if omit_partial or "maze_scene" not in row:
                         obs.image = original_image(run, frame, row["image_sha256"])
                         if obs.image is None:
                             report.update(status="unavailable_scene", frame=frame, image=row["image_sha256"])
@@ -124,7 +132,8 @@ def build_runtime(book, runtime):
     assert sorted(p.name for p in runtime.glob("*.so")) == sorted(helpers)
 
 
-def archived_replay(book, run, kit, stop, junction, runtime, opening_images):
+@contextmanager
+def archived_inputs(run, opening_images):
     with TemporaryDirectory() as folder:
         root = Path(folder)
         with tarfile.open(run, "r|xz") as game:
@@ -146,11 +155,16 @@ def archived_replay(book, run, kit, stop, junction, runtime, opening_images):
         (root / "opening").mkdir()
         for frame, digest in opening.items():
             (root / "opening" / f"{frame:05}.jpg").write_bytes(images[digest])
+        yield root
+
+
+def archived_replay(book, run, kit, stop, junction, runtime, opening_images, omit_partial=False):
+    with archived_inputs(run, opening_images) as root:
         if runtime is None:
             runtime = root / "notebook"
             build_runtime(book, runtime)
         served = json.loads((root / "served.json").read_bytes())
-        return replay(book, root, kit, stop, junction, runtime, served)
+        return replay(book, root, kit, stop, junction, runtime, served, omit_partial)
 
 
 if __name__ == "__main__":
@@ -159,6 +173,8 @@ if __name__ == "__main__":
         parser.add_argument(name, type=Path)
     parser.add_argument("--stop", type=int, default=11996)
     parser.add_argument("--junction", type=int)
+    parser.add_argument("--omit-partial", action="store_true",
+                        help="Test the same evidence with partial readings withheld; original JPEGs remain available")
     parser.add_argument("--runtime", type=Path, help="Materialized notebook directory from the frozen player")
     parser.add_argument("--opening-images", type=Path, help="Digest-named original opening JPEG archive")
     args = vars(parser.parse_args())

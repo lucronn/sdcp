@@ -1,5 +1,6 @@
 """Verify the frozen notebook's first qualification games from the organizer archives."""
 import argparse
+import gzip
 from hashlib import sha256
 from io import BytesIO
 from itertools import pairwise
@@ -94,7 +95,10 @@ def compare(label, records=HERE):
         result["earlier_april_high"] = april_reference(day, games)
     elif label in ("april-17", "september-regression"):
         original = run_path(str(HERE / "references.py"))
-        reference = original["check_board"]("april" if label == "april-17" else "september")
+        reference_board = "april" if label == "april-17" else "september"
+        reference = original["check_board"](reference_board)
+        recorded = json.loads(gzip.decompress((original["FOLDERS"][reference_board] / "run.json.gz").read_bytes()))
+        prior_rows = {r["frame"]: r for r in recorded["turns"]}
         assert reference["date"] == day and reference["peak"]["score"] == minimum
         for role, (_, rows, files, _) in games.items():
             opening = json.loads(files["practice.json"])["maze_attempts"][0]["opening"]
@@ -106,6 +110,7 @@ def compare(label, records=HERE):
             assert sha256(mask.encode()).hexdigest() == reference["opening_walls_sha256"]
             result.setdefault("original_reference", {})[role] = dict(
                 same_opening_jpeg=opening["sha256"] == reference["opening"],
+                matching_pictures_and_actions=matching_turns(prior_rows, rows),
                 productive_inputs=original["observed_inputs"](rows, reference))
     return result
 

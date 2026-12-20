@@ -1,5 +1,9 @@
 # Progress log
 
+## The other April maze kept the installed player in place
+
+The trial gained 290 points on April 24 and 128 on September 16, then lost **300 to 352** on April 17. All six games answered **17,994 of 17,994** scheduled turns. I replayed the installed run with the challenger’s adjacent-stair override bypassed. It reproduced all 2,999 moves. The frozen version first disagreed on move 467. The fresh boards are still reserved. [Six games, the three stair choices and the replay test](benchmarks/maze-bank-stairs/nearby-flower/exact-reader/independent/exit-reserve/short-rescue/qualification/)
+
 ## 685 bytes recovered a full ten-minute replay
 
 My April maze replay used to stop after 679 moves when the screen reader lost sight of the player. Keeping the partial board cost 685 bytes. The frozen player now reproduces **all 2,999 decisions**. Both live games scored 10,320 and saved the same 161 JPEGs. In an offline copy I changed the expected move to “left.” The player waited, and the verifier caught it. [Two games, original pictures and replay code](benchmarks/maze-bank-stairs/nearby-flower/exact-reader/independent/exit-reserve/short-rescue/qualification/partial-readings/)

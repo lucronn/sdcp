@@ -11,6 +11,8 @@ The recorder now saves the cells and counters it could read. On the same April 2
 
 Every delivered JPEG digest, action, motion board and score panel matched between runs. All 161 saved JPEGs matched by name, length and digest. The live contestant received **1.40 GB of JPEG data**. To reproduce its choices offline, the verifier used the first 60 delivered pictures, then 2,938 complete board readings and one partial reading. Each replayed turn received the organizer’s recorded acknowledgement of the previous move. [Measurement](measurement.json) · [Image inventory](jpeg-inventory.json) · [Original diagnostic game](april-reading-diagnostic.tar.xz)
 
+A separate April 17 first attempt needed **95** partial readings. The old format stopped after 404 decisions when the partial readings were withheld. With them, the same notebook matched all 2,999 controls. They added 61,908 bytes in total. [April 17 measurement](april-17/measurement.json) · [April 17 opening pictures](april-17/opening-images.tar.xz)
+
 ## Reproduce it
 
 From this directory, run `python measure.py` with Pillow and Polars to verify the two public game archives, opening pictures, scores, field size and control digests. To run the navigator itself, supply the matching candidate notebook and the official kit directory containing `games.json`, `gga/` and `kaggle_evaluation/`. Use the practice Python environment and a C compiler for the notebook's six native helpers.

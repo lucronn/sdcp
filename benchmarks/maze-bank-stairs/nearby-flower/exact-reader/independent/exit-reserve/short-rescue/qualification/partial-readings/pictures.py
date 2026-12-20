@@ -9,10 +9,10 @@ import tarfile
 SLOTS = ("april-regression-candidate", "april-reading-diagnostic")
 
 
-def collect(work, out):
+def collect(work, out, slots=SLOTS):
     inventories = {}
     opening_images = {}
-    for slot in SLOTS:
+    for slot in slots:
         run = work / slot
         inventory = {}
         with (run / "turns.jsonl").open() as log:
@@ -41,4 +41,5 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("work", type=Path)
     parser.add_argument("out", type=Path)
+    parser.add_argument("--slots", nargs="+", default=SLOTS, help="Raw organizer run directories under work")
     collect(**vars(parser.parse_args()))
