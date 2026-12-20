@@ -3,6 +3,8 @@ import argparse
 from hashlib import sha256
 from io import BytesIO
 from itertools import pairwise
+from math import ceil
+from statistics import median
 import json
 from pathlib import Path
 from runpy import run_path
@@ -92,8 +94,32 @@ def pair(label):
     return paired_games(label, day, label == 'february')
 
 
+def matched_relay_ms(old, current):
+    """Time replies only when the two runs deliver the same previous and current pixels and action."""
+    times = {"new_picture":[], "repeated_picture":[]}
+    keys = ("image_sha256","tool","params")
+    for frame,r in current.items():
+        previous = frame-r["grid_frames"]
+        if frame not in old or previous not in old or previous not in current:
+            continue
+        if any(old[frame][key] != r[key] for key in keys):
+            continue
+        if old[previous]["image_sha256"] != current[previous]["image_sha256"]:
+            continue
+        repeated = current[previous]["image_sha256"] == r["image_sha256"]
+        times["repeated_picture" if repeated else "new_picture"].append([old[frame]["relay_ms"],r["relay_ms"]])
+    timings = {}
+    for category, pairs in times.items():
+        summary = {"matched_turns":len(pairs)}
+        for role, samples in zip(("parent","candidate"),zip(*pairs)):
+            ordered = sorted(samples)
+            summary[role] = dict(median_ms=round(median(ordered),3),p95_ms=ordered[ceil(.95*len(ordered))-1])
+        timings[category] = summary
+    return timings
+
+
 def paired_games(label, day, candidate_first, *, folder=HERE/'mac', identities=IDS,
-                 allow_first_floor_pair=False):
+                 allow_first_floor_pair=False, include_prefix_timings=False):
     options = dict(folder=folder, identities=identities, allow_first_floor_pair=allow_first_floor_pair)
     a, left, left_files, a_job = maze_run(label+'-selected','parent',day,**options)
     b, right, right_files, b_job = maze_run(label+'-trial','candidate',day,**options)
@@ -123,6 +149,9 @@ def paired_games(label, day, candidate_first, *, folder=HERE/'mac', identities=I
         fork['jpeg_sha256'] = sha256(pic).hexdigest()
     else:
         assert not any(name.startswith('fork-') for name in pictures)
+    if include_prefix_timings:
+        prefix = sorted(right)[:changes['identical_prefix']]
+        changes['prefix_relay_ms'] = matched_relay_ms(left, {f:right[f] for f in prefix})
     delta = b['peak']['score'] - a['peak']['score']
     return dict(day=day, first='candidate' if candidate_first else 'selected', selected=a,
                 candidate=b, difference=delta, comparison=changes, passed=b['full_and_clean'] and delta>=0)

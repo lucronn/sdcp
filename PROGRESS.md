@@ -1,5 +1,9 @@
 # Progress log
 
+## The installed maze player won the first new board
+
+On November 11 the installed contestant scored **3,692** on floor 52. The candidate peaked at **744** on floor 24. It answered 2,994 of 2,999 turns and missed five after a single reply took 1.01 seconds. Both games ran for the full ten minutes. On its first life the candidate had 12 charge and a battery four steps to its left. It went down and ran out 4.8 seconds later. The installed notebook stays selected. [Game records and matching pictures](benchmarks/maze-bank-stairs/nearby-flower/exact-reader/independent/) · [First-life battery trace](benchmarks/maze-bank-stairs/nearby-flower/exact-reader/independent/november-first-life.json)
+
 ## Less CPU for the same 128 maze moves
 
 The board reader now resizes only the strips affected by a change in the source pixels. The maze player reproduced **128 of 128 moves** with **38% less CPU on Linux** and **28% less on Mac** in paired replays. On the turn that previously missed a deadline, just 471 of 14,400 strips needed work. [Watch the 26-second replay](https://github.com/lucronn/sdcp/releases/download/maze-reader-replay/maze-reader.mp4) · [See the pictures and measurements](benchmarks/maze-bank-stairs/nearby-flower/exact-reader/)

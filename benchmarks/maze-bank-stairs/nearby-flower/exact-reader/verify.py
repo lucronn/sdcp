@@ -5,7 +5,6 @@ from hashlib import sha256
 from io import BytesIO
 from itertools import pairwise
 import json
-from math import ceil
 from pathlib import Path
 from runpy import run_path
 from statistics import median
@@ -206,25 +205,7 @@ def april():
         digest = sha256(files[f"fork-{frame}.jpg"]).hexdigest()
         assert digest == old[frame]["image_sha256"] == current[frame]["image_sha256"]
         fork["picture"] = digest
-    times = {"new_picture":[], "repeated_picture":[]}
-    keys = ("image_sha256","tool","params")
-    for frame,r in current.items():
-        previous = frame-r["grid_frames"]
-        if frame not in old or previous not in old or previous not in current:
-            continue
-        if any(old[frame][key] != r[key] for key in keys):
-            continue
-        if old[previous]["image_sha256"] != current[previous]["image_sha256"]:
-            continue
-        repeated = current[previous]["image_sha256"] == r["image_sha256"]
-        times["repeated_picture" if repeated else "new_picture"].append([old[frame]["relay_ms"],r["relay_ms"]])
-    timings = {}
-    for category, pairs in times.items():
-        summary = {"matched_turns":len(pairs)}
-        for role, samples in zip(("parent","candidate"),zip(*pairs)):
-            ordered = sorted(samples)
-            summary[role] = dict(median_ms=round(median(ordered),3),p95_ms=ordered[ceil(.95*len(ordered))-1])
-        timings[category] = summary
+    timings = helpers["matched_relay_ms"](old,current)
     assert first["peak"]["score"] == 10320 and first["full_and_clean"]
     return dict(parent=first,candidate=new,comparison=changes,relay_ms=timings,
                 passed=new["full_and_clean"] and new["game_seconds"]==600 and new["peak"]["score"]>=10320)

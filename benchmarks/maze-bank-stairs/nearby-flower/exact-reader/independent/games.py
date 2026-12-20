@@ -51,7 +51,7 @@ def result(label):
     check = run_path(str(QUALIFICATION / "check.py"))
     ids = dict(check["IDS"],candidate=build["candidate"],candidate_agent=build["candidate_sources"]["agent.py"])
     return check["paired_games"](label,DAYS[label],label=="june",folder=HERE/"mac",
-                                 identities=ids,allow_first_floor_pair=True)
+                                 identities=ids,allow_first_floor_pair=True,include_prefix_timings=True)
 
 
 if __name__ == "__main__":
