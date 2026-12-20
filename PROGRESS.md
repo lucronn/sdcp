@@ -1070,3 +1070,47 @@ I measured model latency on twelve identical pictures, then let both drivers rac
 ## Reading a selected desktop label
 
 I shortened the setup for reading a selected area in a Linux window. Across eight trials per version, the median time to verify the first label fell from **945 ms to 471 ms**. Each trial then read a second label on the same connection and checked an empty box. Checking for a single visible color before OCR eliminated all eight false readings on those blanks. [Individual timings, recognized text and pixel hashes](benchmarks/desktop-reads.csv)
+
+## Reading a carrier manifest with its columns rearranged
+
+The carrier put the load count before the dock code and the order number. SDCP read the printed headings and filed four discrepancies. One order needed 15 units. The two loads added up to 3. You can see the same numbers in the report the desktop saved. [Watch the manifest audit](media/desktop-demos/dispatch-workflow/manifest-audit/run.mp4) · [Filed report](benchmarks/desktop-demos/manifest-audit/closeout.csv)
+
+## Adding split shipments before reporting a shortage
+
+SDCP checked four orders against six manifest rows. It added shipments that belonged to the same order and filed one discrepancy. A cancelled order had one unit on the truck. [Watch the split shipment check](media/desktop-demos/dispatch-workflow/split-loads/run.mp4) · [Dispatch ledger](benchmarks/desktop-demos/split-loads/dispatch.csv) · [Filed report](benchmarks/desktop-demos/split-loads/closeout.csv)
+
+## Checking the carrier against the saved ledger
+
+SDCP reopened its text-editor ledger and checked a second desktop app. One shipment was six units short. Another had four units loaded against a hold. The saved report contained both, with their original receipt numbers. [Watch the shift closeout](media/desktop-demos/dispatch-workflow/closeout/run.mp4) · [Filed report](benchmarks/desktop-demos/closeout/closeout.csv)
+
+## Finding an order again after it moved
+
+The dispatch card moved 218 pixels right and 106 pixels up. SDCP found it again and saved all four orders correctly. From arranging the windows to verifying the CSV took **14.68 seconds**. [Watch the moving order](media/desktop-demos/dispatch-workflow/moving-order/run.mp4) · [Saved ledger](benchmarks/desktop-demos/moving-order/dispatch.csv) · [Verification receipts](benchmarks/desktop-demos/dispatch-receipts.json)
+
+## Changing a shipment when the stock changed
+
+One order needed 15 units. While SDCP worked, the available stock fell from 22 to 8. It changed the shipment to a hold and saved all four browser receipts in Mousepad. The saved CSV matched the four expected rows. [Watch the dispatch desk](media/desktop-demos/dispatch-workflow/dispatch-desk.mp4) · [Saved ledger](benchmarks/desktop-demos/dispatch-desk/dispatch.csv)
+
+## Steering a paddle from what moved on screen
+
+In a 12-second Breakout run, SDCP measured where the ball was heading, sent nine steering pulses and saw the paddle respond to all nine. The controller made zero model calls. The Pong recording shows how it tested which paddle the keys moved. [Watch Breakout](media/desktop-demos/screen-to-action/breakout.mp4) · [Watch the Pong control test](media/desktop-demos/screen-to-action/paddle-controls.mp4) · [Frame readings and steering events](benchmarks/desktop-demos/breakout-readings.json)
+
+## Checking which direction a key really moves
+
+I gave SDCP a target 33 pixels to the right. The recordings show it testing unfamiliar controls, then measuring what happened when a familiar key reversed direction. [Watch it discover the keys](media/desktop-demos/screen-to-action/hidden-controls.mp4) · [Watch the 33-pixel placement test](media/desktop-demos/screen-to-action/measured-placement.mp4)
+
+## Seeing where an object went between two reads
+
+Two runs ended with a moving strip in the same place. In one it crossed the watched point once. In the other it crossed three times. I also recorded the changes of direction during a model pause. In a separate Snake test the guest found two 16-pixel moves in **696 ms** with zero crop requests. [Watch the crossing count](media/desktop-demos/screen-to-action/past-motion.mp4) · [Watch motion between turns](media/desktop-demos/screen-to-action/between-turns.mp4) · [Watch the Snake demo](media/desktop-demos/screen-to-action/find-motion.mp4) · [Snake test transcript](benchmarks/desktop-demos/snake-transcript.json) · [Motion history transcript](benchmarks/desktop-demos/motion-transcript.json)
+
+## Reading just the tiles that changed
+
+Both readers found the same 26 shapes after a window repaint. The full reader classified **921,600 pixels**. The revised reader classified **188,416**, and its median time fell from **1.17 ms to 0.22 ms** on this recorded transition. [Watch the tile comparison](media/desktop-demos/screen-to-action/changed-tiles.gif) · [Per-case pixel counts and timings](benchmarks/desktop-demos/repaint-measurements.json)
+
+## Checking a toolbar click by the image that opened
+
+SDCP hovered over a button in the Ristretto image viewer, read its tooltip, clicked and checked the word on the image that appeared. The recording pairs the actual icon and tooltip with the result of each of three clicks. [Watch the three moves](media/desktop-demos/screen-to-action/native-toolbar.gif) · [Original arrival pictures](benchmarks/desktop-demos/toolbar-arrivals.png)
+
+## Three clicks on the first Linux test desktop
+
+On November 27 the test agent made 19 structured screen observations, requested one 160 × 64 pixel crop and clicked three times. The Apply counter moved from zero to one. The report flagged a dead click, a covered control and a stalled spinner. Replaying the run reproduced all three findings. [Watch the 16-second demo](media/desktop-demos/fixture/sdcp-demo.mp4) · [Full desktop](media/desktop-demos/fixture/sdcp-full-desktop.mp4) · [Animated version](media/desktop-demos/fixture/sdcp-demo.gif) · [Original findings](benchmarks/desktop-demos/fixture-report.json) · [Call counts and recording hashes](benchmarks/desktop-demos/fixture-receipt.json) · [Six Linux KVM verification gates](benchmarks/flood-input-recovery/gates.json)

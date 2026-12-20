@@ -55,6 +55,8 @@ The latency includes building the observation, waiting for the model and checkin
 
 ## Reading a Linux desktop
 
+In the dispatch demo, the agent reads four orders in Chromium, saves its ledger in Mousepad and checks it against a carrier manifest. One order needed 15 units. The truck had 3. [Watch the manifest audit and inspect the saved report](https://lucronn.github.io/sdcp/#milestone-reading-a-carrier-manifest-with-its-columns-rearranged)
+
 I also timed the dashboard reading a selected label in a real Linux window. From opening the connection to returning verified text, the first read went from **945 ms to 471 ms** at the median over eight trials per version. The old reader found words in all eight empty boxes. The revised reader correctly left all eight blank. [All 48 desktop reads](benchmarks/desktop-reads.csv)
 
 ## Check the numbers

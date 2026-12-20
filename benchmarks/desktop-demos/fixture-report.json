@@ -1,0 +1,166 @@
+{
+  "schema_version": 1,
+  "rule_version": 1,
+  "run_id": "82a245f062ce51984430d85c1f66d0a5",
+  "thresholds": {
+    "version": 1,
+    "window_ns": "500000000",
+    "max_gap_ns": "50000000",
+    "layout_delta": 2.0,
+    "min_pulses": 8,
+    "min_pulse_span_ns": "350000000",
+    "max_interval_cv": 0.2,
+    "min_shape_fraction": 0.8,
+    "click_window_ns": "400000000",
+    "spinner_episode_ns": "3000000000"
+  },
+  "findings": [
+    {
+      "rule_version": 1,
+      "finding_id": "82a245f062ce51984430d85c1f66d0a5:1",
+      "run_id": "82a245f062ce51984430d85c1f66d0a5",
+      "kind": "dead_click",
+      "region_id": "3",
+      "action_id": "17ea9555-3b5a-441c-a0e0-2407fcae128d",
+      "start_ns": "50118174598576",
+      "end_ns": "50118574598576",
+      "first_frame_id": "1495",
+      "last_frame_id": "1518",
+      "point": [
+        480.0,
+        192.0
+      ],
+      "occluded_ratio": 0.0,
+      "covering_region_ids": [],
+      "heuristic_basis": "No committed target content damage within a complete, unobstructed 400 ms post-release window.",
+      "replay_artifact_ids": [
+        "22ad56a276a947129f5de8ee6ec349e8",
+        "43925443f29d4b6097ed66aa4b5b1af4",
+        "88a891fee9204c9789a632bbc209e406"
+      ]
+    },
+    {
+      "rule_version": 1,
+      "finding_id": "82a245f062ce51984430d85c1f66d0a5:2",
+      "run_id": "82a245f062ce51984430d85c1f66d0a5",
+      "kind": "stalled_spinner",
+      "region_id": "5",
+      "action_id": null,
+      "start_ns": "50115770566294",
+      "end_ns": "50118780959848",
+      "first_frame_id": "1345",
+      "last_frame_id": "1533",
+      "point": null,
+      "occluded_ratio": null,
+      "covering_region_ids": [],
+      "heuristic_basis": "Periodic visible-region damage remains classified LOOPING_SPINNER for more than 3000 ms; failed application or network work is not proven.",
+      "replay_artifact_ids": [
+        "43925443f29d4b6097ed66aa4b5b1af4",
+        "88a891fee9204c9789a632bbc209e406"
+      ]
+    },
+    {
+      "rule_version": 1,
+      "finding_id": "82a245f062ce51984430d85c1f66d0a5:3",
+      "run_id": "82a245f062ce51984430d85c1f66d0a5",
+      "kind": "occlusion_trap",
+      "region_id": "4",
+      "action_id": "a9bbbf22-1312-428c-94f0-6426d0d473ae",
+      "start_ns": "50119414497215",
+      "end_ns": "50119814497215",
+      "first_frame_id": "1576",
+      "last_frame_id": "1599",
+      "point": [
+        720.0,
+        192.0
+      ],
+      "occluded_ratio": 0.25098039215686274,
+      "covering_region_ids": [
+        "6"
+      ],
+      "heuristic_basis": "Rendered higher-layer alpha covers the intended click point throughout a complete post-action window; input interception is not proven.",
+      "replay_artifact_ids": [
+        "88a891fee9204c9789a632bbc209e406"
+      ]
+    }
+  ],
+  "action_outcomes": [
+    {
+      "run_id": "82a245f062ce51984430d85c1f66d0a5",
+      "action_id": "26e62301-f4da-479c-94b8-d5b437dfe515",
+      "status": "responded",
+      "reason": "target_content_damage",
+      "region_id": "2",
+      "decisive_ns": "50116921523920",
+      "first_frame_id": "1417",
+      "last_frame_id": "1440"
+    },
+    {
+      "run_id": "82a245f062ce51984430d85c1f66d0a5",
+      "action_id": "17ea9555-3b5a-441c-a0e0-2407fcae128d",
+      "status": "dead_click",
+      "reason": "complete_target_window",
+      "region_id": "3",
+      "decisive_ns": "50118174598576",
+      "first_frame_id": "1495",
+      "last_frame_id": "1518"
+    },
+    {
+      "run_id": "82a245f062ce51984430d85c1f66d0a5",
+      "action_id": "a9bbbf22-1312-428c-94f0-6426d0d473ae",
+      "status": "occlusion_trap",
+      "reason": "complete_target_window",
+      "region_id": "4",
+      "decisive_ns": "50119414497215",
+      "first_frame_id": "1576",
+      "last_frame_id": "1599"
+    }
+  ],
+  "observation_gaps": [
+    {
+      "run_id": "82a245f062ce51984430d85c1f66d0a5",
+      "start_ns": "50115233338329",
+      "end_ns": "50115233338329",
+      "first_frame_id": null,
+      "last_frame_id": "1317",
+      "reason": "source_gap"
+    }
+  ],
+  "report_truncated": false,
+  "retention": {
+    "retention_limit_ns": "60000000000",
+    "byte_cap": "67108864",
+    "serialized_bytes": "2330791",
+    "evicted_records": "0",
+    "truncated": false,
+    "first_record_seq": "1",
+    "next_record_seq": "1691",
+    "start_ns": "50115233338329",
+    "end_ns": "50123900697610"
+  },
+  "exports": [
+    {
+      "artifact_id": "22ad56a276a947129f5de8ee6ec349e8",
+      "relative_path": "trace-22ad56a276a947129f5de8ee6ec349e8",
+      "manifest_sha256": "8aa40515073320e8408bb83580151baa34e45169b7847dcbb8c838cab593c081",
+      "first_record_seq": "1",
+      "next_record_seq": "860"
+    },
+    {
+      "artifact_id": "43925443f29d4b6097ed66aa4b5b1af4",
+      "relative_path": "trace-43925443f29d4b6097ed66aa4b5b1af4",
+      "manifest_sha256": "4cb4a43597bdb1cfc89825b509909e5d87b0aa073a2cee9bd961cb1c73d71952",
+      "first_record_seq": "1",
+      "next_record_seq": "929"
+    },
+    {
+      "artifact_id": "88a891fee9204c9789a632bbc209e406",
+      "relative_path": "trace-88a891fee9204c9789a632bbc209e406",
+      "manifest_sha256": "81866ebd089a007454b045b9f7f2212382d7c1aa5504118e9ceb9d147c6b0845",
+      "first_record_seq": "1",
+      "next_record_seq": "1251"
+    }
+  ],
+  "export_count": "3",
+  "export_error": null
+}
