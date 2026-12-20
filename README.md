@@ -10,6 +10,8 @@ On Linux, SDCP gets window geometry and changed regions from the compositor and 
 
 **July maze.** One different move took the player to a battery and two more flowers. It reached floor 54 and scored **4,266**, up from floor 52 and 4,056. All 2,999 decisions arrived in the ten-minute practice. [Watch the 13-second comparison](benchmarks/maze-intercept-exit/played.mp4) · [Original game pictures and measurements](benchmarks/maze-intercept-exit#the-ten-minute-july-result)
 
+The current experimental notebook also matched the earlier highs of **3,692 in November** and **9,828 in June** while keeping July’s 4,266. It took every scheduled turn in all three full games. [Three-board scorecard and original games](benchmarks/maze-bank-stairs/nearby-flower/exact-reader/independent/exit-reserve/short-rescue/)
+
 **Cavebots counter.** The game showed 13 iron. My agent read 19. The fix brought it from 48 to 101 correct readings on 104 tricky counter fields. It’s running on my Mac and the VPS. [The picture and both machines’ results](benchmarks/cave-three-nine/selection)
 
 **Latest racing trial.** The racer can read a healing pickup with just two blue columns visible. It recovered four lost points on a saved course. The new organizer scores were **699 and 694**, against **699 and 695** for the parent. [Four pictures and the race results](benchmarks/racing-pickup-edges)

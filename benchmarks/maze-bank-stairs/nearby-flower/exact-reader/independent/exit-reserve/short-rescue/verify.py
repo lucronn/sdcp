@@ -137,6 +137,22 @@ def changed_picture_timing(reference, trial):
                 median_paired_difference_ms=round(median(b-a for a,b in times),3))
 
 
+def later_alignment(reference, trial, fork):
+    best = None
+    length = 0
+    next_room = None
+    floor = trial[fork]["hud"]["floor"] + 1
+    for f in range(fork+4,12000,4):
+        a,b = reference.get(f),trial.get(f)
+        same = bool(a and b and a["image_sha256"] == b["image_sha256"] and BASE["choice"](a) == BASE["choice"](b))
+        length = length+1 if same else 0
+        if length and (best is None or length > best["turns"]):
+            best = dict(first_frame=f-4*(length-1),last_frame=f,turns=length)
+        if next_room is None and b and (b.get("hud") or {}).get("floor") == floor:
+            next_room = dict(frame=f,hud=b["hud"],same_picture_and_action=same)
+    return dict(next_floor=next_room,longest_matching_run=best)
+
+
 def compare(label):
     day = DAYS[label]
     ident = read(HERE / "identity.json")
@@ -189,6 +205,8 @@ def compare(label):
             score_difference=stats["peak"]["score"]-old["peak"]["score"], first_difference=difference,
             first_life_food_difference=PREVIOUS["food_difference"](previous_food,trial_food),
             opening_frames_from_trial=supplied)
+        if label == "june" and name == "installed" and difference and difference.get("same_picture"):
+            references[name]["after_fork"] = later_alignment(prior,rows,difference["frame"])
     end = stats["first_life"]["depletion"]
     floor = {"november":14, "july":50, "june":28}[label]
     crossing = first_life_crossing(data,rows,end["frame"] if end else max(rows),floor)
