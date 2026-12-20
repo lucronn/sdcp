@@ -22,15 +22,32 @@ CASES = [
 ]
 
 
+def pictured_turn(path, frame, prefix):
+    with tarfile.open(path) as archive:
+        image = archive.extractfile(f'{prefix}-{frame}.jpg').read()
+        row = next(r for r in map(json.loads, archive.extractfile('turns.jsonl')) if r['frame'] == frame)
+    assert sha256(image).hexdigest() == row['image_sha256']
+    return row, image
+
+
+def pack_snapshots(directory):
+    directory.mkdir(exist_ok=True, parents=True)
+    for month, path, _, frame, prefix in CASES:
+        row, image = pictured_turn(path, frame, prefix)
+        with tarfile.open(directory/(month.lower()+'.tar'), 'x') as tape:
+            for name, data in [('turns.json', json.dumps([row]).encode()), (row['image_sha256']+'.jpg', image)]:
+                info = tarfile.TarInfo(name)
+                info.size = len(data)
+                tape.addfile(info, BytesIO(data))
+
+
 def compare(agent, notebook):
     data = notebook.read_bytes()
     cell, = [c for c in json.loads(data)['cells'] if c['id'] == 'agent']
     assert ''.join(cell['source'][1:]) == Path(agent.__file__).read_text()
     results = {}
     for month, path, alternative, frame, prefix in CASES:
-        with tarfile.open(path) as archive:
-            image = archive.extractfile(f'{prefix}-{frame}.jpg').read()
-            row = next(r for r in map(json.loads, archive.extractfile('turns.jsonl')) if r['frame'] == frame)
+        row, image = pictured_turn(path, frame, prefix)
         board, hud = read_picture(BytesIO(image))
         digest = sha256(image).hexdigest()
         assert digest == row['image_sha256'] and board == row['maze_tiles'] and hud == row['hud']
@@ -52,6 +69,9 @@ def compare(agent, notebook):
 
 
 if __name__ == '__main__':
+    if len(sys.argv) == 3 and sys.argv[1] == '--pack-snapshots':
+        pack_snapshots(Path(sys.argv[2]))
+        sys.exit(0)
     parser = argparse.ArgumentParser(description=__doc__)
     for label in ('source', 'official', 'notebook'):
         parser.add_argument(label, type=Path)

@@ -36,6 +36,12 @@
       "score": 2200
     },
     "first_life_floor54": null,
+    "missed_turn_reasons": {
+      "already_rendered": 0,
+      "wall_clock_only": 0,
+      "unresolved": 0
+    },
+    "timed_gaps": [],
     "opening_walls_sha256": "adb360d90042bf7beece7259694e9784bc22d34e618efe2a0ceec6bb95ac4413",
     "bad_acknowledgements": 0,
     "full_and_clean": true
@@ -83,6 +89,79 @@
       "score": 1938
     },
     "first_life_floor54": null,
+    "missed_turn_reasons": {
+      "already_rendered": 0,
+      "wall_clock_only": 7,
+      "unresolved": 0
+    },
+    "timed_gaps": [
+      {
+        "issued": 8880,
+        "next_frame": 8888,
+        "tool": "press_key",
+        "relay_ms": 251.434,
+        "wall_limit_ms": [
+          150.0,
+          150.0
+        ],
+        "wall_latency_s": 0.252
+      },
+      {
+        "issued": 8892,
+        "next_frame": 8900,
+        "tool": "press_key",
+        "relay_ms": 152.385,
+        "wall_limit_ms": [
+          150.0,
+          150.0
+        ],
+        "wall_latency_s": 0.156
+      },
+      {
+        "issued": 8908,
+        "next_frame": 8916,
+        "tool": "press_key",
+        "relay_ms": 230.038,
+        "wall_limit_ms": [
+          150.0,
+          150.0
+        ],
+        "wall_latency_s": 0.23
+      },
+      {
+        "issued": 8916,
+        "next_frame": 8928,
+        "tool": "skip",
+        "relay_ms": 513.067,
+        "wall_limit_ms": [
+          150.0,
+          150.0
+        ],
+        "wall_latency_s": 0.513
+      },
+      {
+        "issued": 8940,
+        "next_frame": 8948,
+        "tool": "skip",
+        "relay_ms": 216.028,
+        "wall_limit_ms": [
+          150.0,
+          150.0
+        ],
+        "wall_latency_s": 0.216
+      },
+      {
+        "issued": 9048,
+        "next_frame": 9056,
+        "tool": "press_key",
+        "relay_ms": 186.079,
+        "wall_limit_ms": [
+          150.0,
+          150.0
+        ],
+        "wall_latency_s": 0.186
+      }
+    ],
     "opening_walls_sha256": "adb360d90042bf7beece7259694e9784bc22d34e618efe2a0ceec6bb95ac4413",
     "bad_acknowledgements": 0,
     "full_and_clean": false
@@ -186,6 +265,39 @@
         "score": 1836
       },
       "pictured_board_agrees": true,
+      "next_room": {
+        "selected": {
+          "flower_on_previous_floor": {
+            "frame": 5400,
+            "seconds": 270.0,
+            "battery": 20,
+            "nutrients": 52,
+            "floor": 36,
+            "score": 1872
+          },
+          "first_delivery": {
+            "frame": 5416,
+            "seconds": 270.8,
+            "battery": 18,
+            "nutrients": 52,
+            "floor": 37,
+            "score": 1924
+          },
+          "first_rendered_floor_frame": 5413
+        },
+        "candidate": {
+          "flower_on_previous_floor": null,
+          "first_delivery": {
+            "frame": 5384,
+            "seconds": 269.2,
+            "battery": 11,
+            "nutrients": 51,
+            "floor": 37,
+            "score": 1887
+          },
+          "first_rendered_floor_frame": 5381
+        }
+      },
       "jpeg_sha256": "0e0f4880e2419dabae7169c0ac083395a60210b5b40f422f5059487523c75d19"
     }
   },

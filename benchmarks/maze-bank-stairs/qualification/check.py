@@ -20,6 +20,7 @@ prior = run_path(str(BENCH/'maze-flower-on-battery-route/current-notebook/check.
 read_picture = prior['read_picture']
 from maze_pixels import printed_date
 IDS = json.loads((HERE/'identity.json').read_bytes())
+decision_grid = run_path(str(BENCH/'decision-timing/decision-grid/practice_grid.py'))['decision_grid']
 
 
 def maze_run(slot, role, day, *, folder=HERE/'mac', identities=IDS):
@@ -31,6 +32,15 @@ def maze_run(slot, role, day, *, folder=HERE/'mac', identities=IDS):
     served = json.loads(files['served.json'])
     assert served['agent'] == identities[role+'_agent']
     practice = json.loads(files['practice.json'])
+    grid = decision_grid(list(rows.values()))
+    assert grid == practice['decision_grid']
+    summary['missed_turn_reasons'] = grid['missed_points']
+    summary['timed_gaps'] = [
+        dict(issued=gap['issued_frame'], next_frame=gap['next_frame'],
+             tool=rows[gap['issued_frame']]['tool'], relay_ms=rows[gap['issued_frame']]['relay_ms'],
+             wall_limit_ms=gap.get('wall_limit_ms_range'), wall_latency_s=gap.get('wall_latency_s'))
+        for gap in grid['gap_receipts']
+    ]
     opening = practice['opening_layout']
     assert (opening['columns'],opening['rows'],opening['grid_frames']) == (30,20,4)
     assert len(opening['frames']) == 2 and opening['frames'][1] - opening['frames'][0] == 4
@@ -49,6 +59,28 @@ def maze_run(slot, role, day, *, folder=HERE/'mac', identities=IDS):
     summary['full_and_clean'] = (job['exit'] == 0 and not summary['wall_capped'] and summary['turn_count'] == 2999
                                  and not any(summary[k] for k in ('errors','refused','dropped','bad_acknowledgements')))
     return summary, rows, files, job
+
+
+def next_room(rows, files, frame):
+    initial = rows[frame]['hud']
+    pickup = None
+    for turn in rows.values():
+        hud = turn.get('hud')
+        if turn['frame'] <= frame or not hud or hud['score'] != hud['floor'] * hud['nutrients']:
+            continue
+        if hud['floor'] < initial['floor'] or hud['battery'] == 0:
+            break
+        observation = dict(frame=turn['frame'], seconds=turn['seconds'], **hud)
+        if hud['floor'] == initial['floor'] and hud['nutrients'] > initial['nutrients'] and pickup is None:
+            pickup = observation
+        if hud['floor'] > initial['floor']:
+            transitions = json.loads(files['practice.json'])['floor_transitions']
+            first = next((r['first_new_frame'] for r in transitions
+                          if r['old_floor'] == initial['floor'] and r['new_floor'] == hud['floor']
+                          and frame <= r['last_old_frame'] < r['first_new_frame'] <= turn['frame']), None)
+            return dict(flower_on_previous_floor=pickup, first_delivery=observation,
+                        first_rendered_floor_frame=first)
+    return dict(flower_on_previous_floor=pickup, first_delivery=None, first_rendered_floor_frame=None)
 
 
 def pair(label):
@@ -77,6 +109,8 @@ def pair(label):
             board, hud = read_picture(BytesIO(pic))
             fork['reread_hud'] = hud
             fork['pictured_board_agrees'] = board == left[f]['maze_tiles'] == right[f]['maze_tiles']
+            assert fork['pictured_board_agrees'] and hud == left[f]['hud'] == right[f]['hud']
+            fork['next_room'] = dict(selected=next_room(left,left_files,f), candidate=next_room(right,right_files,f))
         fork['jpeg_sha256'] = sha256(pic).hexdigest()
     else:
         assert not any(name.startswith('fork-') for name in pictures)
