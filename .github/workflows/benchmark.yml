@@ -130,6 +130,10 @@ jobs:
           qualification="$exit_study/short-rescue/qualification"
           "$py" "$qualification/references.py" > "$RUNNER_TEMP/maze-issue-references.json"
           diff -u "$qualification/references.json" "$RUNNER_TEMP/maze-issue-references.json"
+          for board in april-regression september-regression; do
+            "$py" "$qualification/check.py" "$board" > "$RUNNER_TEMP/maze-qualification-$board.json"
+            diff -u "$qualification/$board.json" "$RUNNER_TEMP/maze-qualification-$board.json"
+          done
           "$py" "$independent/games.py" selection > "$RUNNER_TEMP/maze-independent-selection.json"
           diff -u "$independent/selection.json" "$RUNNER_TEMP/maze-independent-selection.json"
           "$py" "$independent/first_life.py" > "$RUNNER_TEMP/maze-independent-battery.json"

@@ -1,5 +1,7 @@
 """Verify the frozen notebook's first qualification games from the organizer archives."""
 import argparse
+from hashlib import sha256
+from io import BytesIO
 from itertools import pairwise
 import json
 from pathlib import Path
@@ -94,8 +96,15 @@ def compare(label, records=HERE):
         assert reference["date"] == day and reference["peak"]["score"] == minimum
         for role, (_, rows, files, _) in games.items():
             opening = json.loads(files["practice.json"])["maze_attempts"][0]["opening"]
-            assert opening["sha256"] == reference["opening"]
-            result.setdefault("original_reference", {})[role] = original["observed_inputs"](rows, reference)
+            picture = files[opening["image"]]
+            assert sha256(picture).hexdigest() == opening["sha256"] == rows[opening["frame"]]["image_sha256"]
+            assert POINTS["printed_date"](BytesIO(picture)) == day
+            board, _ = POINTS["read_picture"](BytesIO(picture))
+            mask = "".join("#" if tile == "#" else "." for tile in board)
+            assert sha256(mask.encode()).hexdigest() == reference["opening_walls_sha256"]
+            result.setdefault("original_reference", {})[role] = dict(
+                same_opening_jpeg=opening["sha256"] == reference["opening"],
+                productive_inputs=original["observed_inputs"](rows, reference))
     return result
 
 

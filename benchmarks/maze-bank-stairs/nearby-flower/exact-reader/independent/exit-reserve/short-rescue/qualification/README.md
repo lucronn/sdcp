@@ -1,12 +1,18 @@
-# A second April maze changes the qualification test
+# Two ten-minute maze comparisons
 
-The screen in the original 352-point run says **April 17**. On **April 24**, the installed player scored **10,030** and an earlier trial scored **10,320**. Each date gets its own ten-minute comparison with the frozen contestant. [Original score pictures and decisions](references.json) · [Registered dates and thresholds](../remaining-qualification.md)
+| Practice board | Installed | Candidate | Difference |
+| --- | ---: | ---: | ---: |
+| [April 24](april-regression.json) | 10,030 | **10,320** | +290 |
+| [September 16](september-regression.json) | 1,504 | **1,632** | +128 |
 
-| Board | Installed first attempt | Floor | Food | Turns delivered |
-| --- | ---: | ---: | ---: | ---: |
-| April 24 | 10,030 | 85 | 118 | 2,999 / 2,999 |
-| September 16 | 1,504 | 32 | 47 | 2,999 / 2,999 |
+Each notebook played once per board. All **11,996 scheduled turns** arrived with a clean response. Scores come from the game’s on-screen counters. The public practice organizer reported an unavailable official score and wrote zero to its score file.
 
-The installed notebook's first 2,385 pictures and moves on April 24 matched the earlier 10,320-point player. With 17 charge left on floor 71, the installed notebook went up for food. The earlier player took the stairs. [April game](april-regression-parent.tar.xz) · [Earlier April game](../../../../mac/april.tar.xz) · [September game](september-regression-parent.tar.xz)
+**April 24.** Both players made the same first 2,385 moves. On floor 71 the installed player went up for food. The candidate went down the stairs and entered the next room 3.2 seconds sooner. It reached floor 86 with 120 food and matched the earlier 10,320-point player on all 2,999 pictures and moves. [Installed game](april-regression-parent.tar.xz) · [Candidate game](april-regression-candidate.tar.xz) · [Earlier high](../../../../mac/april.tar.xz)
 
-The score shown here comes from the game's own display. Each archive includes its peak JPEG, opening pictures, every delivered control, the organizer's output and the served notebook identity. The public kit recorded an unavailable official score and wrote zero to the score file.
+**September 16.** After 450 identical turns, the candidate took the stairs on floor 10. That cost it on the first life, **216 to 264**. Later both reached floor 32, where the candidate had four more food. The earlier successful food pickup on floor 10 was preserved by both players. [Installed game](september-regression-parent.tar.xz) · [Candidate game](september-regression-candidate.tar.xz) · [Decision replay](september-decision.json)
+
+![The original September junction with each player's arrow, alongside the ten-minute score curves](september.png)
+
+The older 352-point reference was played on **April 17**, the date on its opening picture. A separate pair checks the candidate on that board before either fresh board opens. [Original pictures and decisions](references.json) · [Registered sequence](../remaining-qualification.md)
+
+Recheck the original pictures, identities, scores and controls with `python check.py april-regression` and `python check.py september-regression` using Pillow and Polars. [Verifier](check.py) · [Figure source](figure.py)
