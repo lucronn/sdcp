@@ -1,0 +1,5 @@
+# Four games on both hosts
+
+Test the same frozen short-rescue notebook `8f0e1e62` on all four starter games using the July 23 organizer for 30 game seconds each. The ordinary Linux run was already registered in the [maze protocol](protocol.md). Run a profiled Linux circuit after that run. On Mac finish the two full maze games and native build check, then run the ordinary circuit followed by the profiled circuit. Each slot has one first attempt. Keep all outcomes.
+
+For each host, compare the pictures and counters to the installed notebook's [original block-rotation circuit](../../../../../../falling-blocks/placement/rotation/). Require at least the same pictured result on each game, all 149 scheduled replies, successful action receipts and zero organizer drops, replacements or refusals. Check the notebook and served source hashes. If a circuit misses a turn, identify the exact game, frame and preceding reply from its original ledger. Profiling is test instrumentation. The two full maze games are scored separately.
