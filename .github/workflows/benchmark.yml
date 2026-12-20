@@ -6,6 +6,41 @@ permissions:
   contents: read
 
 jobs:
+  dinosaur-runner:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /benchmarks/dinosaur-runner/
+            /benchmarks/racing-health/color-planes/owned/candidate.ipynb
+            /benchmarks/decision-timing/decision-thread-gc/mac/
+            /benchmarks/decision-timing/decision-thread-gc/linux/
+            /benchmarks/pictured-toggle-puzzle/check_practice.py
+            /benchmarks/maze-next-refill/circuit.py
+            /benchmarks/submission-output/submission_output.py
+            /benchmarks/four-games/*.py
+            /benchmarks/maze-exits/*.py
+            /benchmarks/*.py
+      - name: Rebuild the two players and check the pictured jumps on Mac and Linux
+        working-directory: benchmarks/dinosaur-runner
+        run: |
+          python3 -m venv "$RUNNER_TEMP/dinosaur"
+          py="$RUNNER_TEMP/dinosaur/bin/python"
+          "$py" -m pip install numpy pillow polars
+          if ! command -v ffmpeg >/dev/null; then sudo apt-get update && sudo apt-get install -y ffmpeg; fi
+          "$py" check_movies.py > "$RUNNER_TEMP/runner-films.json"
+          diff -u movies.json "$RUNNER_TEMP/runner-films.json"
+          "$py" first_runs.py > "$RUNNER_TEMP/runner-first.json"
+          diff -u first-runs.json "$RUNNER_TEMP/runner-first.json"
+          "$py" verify_sources.py
+          "$py" summary.py > "$RUNNER_TEMP/runner-results.json"
+          diff -u results.json "$RUNNER_TEMP/runner-results.json"
+          "$py" landing_check.py > "$RUNNER_TEMP/landing-results.json"
+          diff -u landing-results.json "$RUNNER_TEMP/landing-results.json"
+          "$py" selection.py > "$RUNNER_TEMP/runner-selected.json"
+          diff -u selection.json "$RUNNER_TEMP/runner-selected.json"
   contest-collection-timing:
     runs-on: ubuntu-latest
     steps:
