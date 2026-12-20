@@ -13,6 +13,8 @@ Each notebook played once per board. All **11,996 scheduled turns** arrived with
 
 ![The original September junction with each player's arrow, alongside the ten-minute score curves](september.png)
 
+On April’s 1,924 matching changed pictures before the routes split, median time for the organizer to receive a reply fell from **8.69 to 6.71 ms**. September’s 352 matching changed pictures measured **8.86 to 7.28 ms**. Each pair used the same Mac. The measurement includes the notebook and local relay. [April timings](april-regression.json) · [September timings](september-regression.json)
+
 The older 352-point reference was played on **April 17**, the date on its opening picture. A separate pair checks the candidate on that board before either fresh board opens. [Original pictures and decisions](references.json) · [Registered sequence](../remaining-qualification.md)
 
 Recheck the original pictures, identities, scores and controls with `python check.py april-regression` and `python check.py september-regression` using Pillow and Polars. [Verifier](check.py) · [Figure source](figure.py)

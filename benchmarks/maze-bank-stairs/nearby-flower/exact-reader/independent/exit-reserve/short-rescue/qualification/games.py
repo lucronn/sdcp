@@ -10,7 +10,14 @@ BOARDS = {
     "april-regression": ("2026-04-24", 352),
     "september-regression": ("2026-09-16", 1504),
     "april-17": ("2026-04-17", 352),
+    "april-11": ("2026-04-11", None),
+    "june-08": ("2026-06-08", None),
+    "december-holdout": ("2026-12-21", None),
 }
+
+
+def roles(board):
+    return ("candidate", "parent") if board == "june-08" else ("parent", "candidate")
 
 
 def identities():
@@ -27,7 +34,7 @@ def play(board, project, kit, installed, candidate, work):
     books = dict(parent=installed, candidate=candidate)
     ids = identities()
     run_job = run_path(str(QUALIFICATION / "run.py"))["run_job"]
-    for role in ("parent", "candidate"):
+    for role in roles(board):
         slot = f"{board}-{role}"
         run_job(project, kit, work, "mac", slot, role, books, day=day,
                 prior=slots[-1] if slots else None, expected_notebook=ids[role])

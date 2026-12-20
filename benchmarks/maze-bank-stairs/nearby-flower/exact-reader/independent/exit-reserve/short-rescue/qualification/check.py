@@ -81,16 +81,18 @@ def compare(label, records=HERE):
                                identities=ids, allow_first_floor_pair=True)
         audit_game(run)
         games[role] = run
-    result = PAIR["compare_runs"](day, False, games["parent"], games["candidate"])
+    candidate_first = SCHEDULE["roles"](label)[0] == "candidate"
+    result = PAIR["compare_runs"](day, candidate_first, games["parent"], games["candidate"],
+                                  include_prefix_timings=True)
     left, right = games["parent"][1], games["candidate"][1]
     result["matching_pictures_and_actions"] = matching_turns(left, right)
     result["registered_minimum"] = minimum
     peak = result["candidate"]["peak"]["score"]
-    result["passed"] = (result["passed"] and peak >= minimum
+    result["passed"] = (result["passed"] and (minimum is None or peak >= minimum)
                         and result["selected"]["game_seconds"] == 600)
     if label == "april-regression":
         result["earlier_april_high"] = april_reference(day, games)
-    else:
+    elif label in ("april-17", "september-regression"):
         original = run_path(str(HERE / "references.py"))
         reference = original["check_board"]("april" if label == "april-17" else "september")
         assert reference["date"] == day and reference["peak"]["score"] == minimum
