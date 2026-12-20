@@ -1,5 +1,9 @@
 # Progress log
 
+## Reading a car through an orange collision
+
+My racer read 19% health while orange particles covered the car. The visible dark bar gave the same 62% reading during and after the collision. On 152 test pictures that cut average error from **37 to 20 percentage points**. In the actual game the new player changed 44 requests on Mac and 47 on Linux. Both races tied, **441–441** and **439–439**. I kept the installed player. [Collision pictures, races and reproducible test](benchmarks/racing-health/visible-cap/)
+
 ## Ten fewer copies of the same maze pictures
 
 My practice runner kept all 60 opening frames using 50 JPEG files. On Mac and the Linux VPS that saved **18.48%** of the maze recording, short of my 20% target. Every picture and move matched across the paired maze and racing games. On temporary copies of 194 older recordings, the same option saved **390.6 MiB** and all 10,927 frames read back correctly. [The eight games, storage measurements and recorder](benchmarks/decision-timing/opening-frame-storage/)

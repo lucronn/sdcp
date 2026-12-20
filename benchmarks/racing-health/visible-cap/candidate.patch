@@ -1,0 +1,61 @@
+--- a/agent.py
++++ b/agent.py
+@@ -779,6 +779,50 @@
+                       ImageChops.lighter(line, purple), pickups, mixed)
+ 
+ 
++def racing_car_under_orange(colors, player):
++    """Fit the visible cap of the damaged racing square during a collision."""
++    if player is None:
++        return None
++    x, y, health = player
++    sample = (x - 5, y - 6, x + 6, y + 7)
++    if health >= .98 or colors.hazards.crop(sample).histogram()[255] < 3:
++        return player
++
++    # The dark cap shares the car's 16-pixel width. Its upper and lower edges
++    # locate the square even when orange particles hide most of the blue.
++    box = (x - 11, y - 12, x + 12, y + 13)
++    if box[0] < 0 or box[1] < 0 or box[2] > colors.car.width or box[3] > colors.car.height:
++        return player
++    dark = ImageChops.subtract(colors.car.crop(box), colors.filled.crop(box)).tobytes()
++    cap = []
++    for row in range(25):
++        pixels = dark[row * 23:(row + 1) * 23]
++        left, right = pixels.find(b'\xff'), pixels.rfind(b'\xff')
++        width = right - left + 1
++        if 13 <= width <= 17 and pixels.count(255) >= width - 2:
++            cap.append((row, (left + right + 1) // 2))
++    if not 3 <= len(cap) <= 13:
++        return player
++    first, last = cap[0][0], cap[-1][0]
++    centers = sorted(cx for _, cx in cap)
++    if first == 0 or last - first + 1 != len(cap) or centers[-1] - centers[0] > 2:
++        return player
++    cx = box[0] + centers[len(centers) // 2]
++    cy = box[1] + first + 8
++    boundary = box[1] + last + 1
++    if max(abs(cx - x), abs(cy - y)) > 3:
++        return player
++    # Require witnessed fill directly under both ends of the same dark cap.
++    for row in (boundary, boundary + 1):
++        for lo, hi in ((cx - 7, cx - 2), (cx + 3, cx + 8)):
++            if colors.filled.crop((lo, row, hi, row + 1)).histogram()[255] < 2:
++                return player
++    visible_fill = (cy + 7 - boundary) / 13
++    if health < visible_fill < .98:
++        return cx, cy, visible_fill
++    return player
++
++
+ def race_action(obs, scroll=None):
+     from gga.protocol import Action
+     image = track_image(obs.image)
+@@ -795,6 +839,7 @@
+     prior = scroll.next_car if scroll is not None else None
+     near = prior[1:] if prior and prior[0] == obs.frame else None
+     player = track_player(colors.car, colors.filled, near)
++    player = racing_car_under_orange(colors, player)
+     cadence = obs.info['grid_frames']
+     confirmed_full = scroll is not None and scroll.confirm_full_health(player, obs.frame, cadence)
+     if scroll is not None:

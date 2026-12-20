@@ -6,6 +6,20 @@ permissions:
   contents: read
 
 jobs:
+  racing-visible-cap:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: benchmarks/racing-health/visible-cap
+      - name: Read the original racing pictures and reconcile both organizer pairs
+        working-directory: benchmarks/racing-health/visible-cap
+        run: |
+          python3 -m venv "$RUNNER_TEMP/race-cap"
+          py="$RUNNER_TEMP/race-cap/bin/python"
+          "$py" -m pip install pillow numpy polars
+          "$py" check.py > "$RUNNER_TEMP/racing-cap.json"
+          diff -u results.json "$RUNNER_TEMP/racing-cap.json"
   opening-frame-storage:
     runs-on: ubuntu-latest
     steps:
