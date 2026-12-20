@@ -1,0 +1,9 @@
+# Ten minutes of Cavebots on the Mac
+
+The selected notebook answered all **2,999 decisions** across **12,000 frames**. Its controls matched the previous ten-minute Mac practice on every turn. It paid for ten buildings. The original stone counters showed the full cost deducted for all ten, and all 22 purchase and battle pictures matched the same frames in the earlier recording. The organizer supplied no raw score. [Recalculated outcome](mac.json) · [Original purchase and battle pictures](mac-builds.tar.xz) · [Earlier Mac roster](../../../mac.json)
+
+The game clock advanced 600 seconds in 600.1 wall seconds. Advancing frames took 595.94 seconds, including 401.40 seconds advancing the simulation and 194.28 seconds waiting for pictures. The callbacks used 4.70 seconds, of which only 7.2 microseconds fell outside frame work. The player’s decisions and the renderer ran concurrently. [Original clocks and turn journal](mac-clocks.tar.xz)
+
+The independent replay checker now accepts the expected game duration. It indexes frame boundaries to sum the portion of each callback spent inside frames. On this recording the previous calculation took 6.89 and 7.05 seconds. The indexed calculation took 3.36 and 3.59 milliseconds. All four returned exactly 4,697,254,749 nanoseconds of overlap. The comparison times cover the offline calculation after loading the records. [Timed runs](reader-times.json) · [Checker](../../practice/check_cli.py)
+
+Run `python mac_cave.py` here with NumPy, Pillow and Polars to verify the native clocks, binary callback records, controls and picture labels. Run `python mac_cave.py --compare-readers` to time both methods. Use `python ../../practice/check_cli.py --file mac-clocks.tar.xz --mode mapped --seconds 600` for the frame-clock check alone. [Registered Mac reference](https://github.com/lucronn/sdcp/issues/49#issuecomment-7879230349)

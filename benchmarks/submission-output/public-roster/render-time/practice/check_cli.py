@@ -1,6 +1,7 @@
 """Read the ordinary CLI reports and recalculate its frame totals and callback overlap."""
 
 import argparse
+from bisect import bisect_right
 import gzip
 from hashlib import sha256
 from io import BytesIO, StringIO
@@ -25,7 +26,25 @@ def lines(data):
     return [json.loads(line) for line in data.splitlines()]
 
 
-def verify(path, mode):
+def callback_time_in_frames(callbacks, frames):
+    """Integrate recorded frame intervals at each callback boundary."""
+    starts = [row["start_ns"] for row in frames]
+    ends = [row["end_ns"] for row in frames]
+    elapsed = [0]
+    for i, (a, b) in enumerate(zip(starts, ends, strict=True)):
+        assert a <= b and (i == 0 or ends[i-1] <= a)
+        elapsed.append(elapsed[-1] + b - a)
+
+    def covered(t):
+        i = bisect_right(ends, t)
+        if i == len(ends):
+            return elapsed[-1]
+        return elapsed[i] + max(0, t - starts[i])
+
+    return sum(covered(row["end_ns"]) - covered(row["start_ns"]) for row in callbacks)
+
+
+def verify(path, mode, *, seconds=6):
     with tarfile.open(path, "r|xz") as src:
         files = {m.name: src.extractfile(m).read() for m in src}
     def read(path):
@@ -45,7 +64,7 @@ def verify(path, mode):
         folder = Path(e["evidence_directory"])
         raw = native[name]
         assert e == read(folder / "practice.json")
-        assert raw["status"] == "ok" and e["game_s"] == raw["elapsed_s"] == 6
+        assert raw["status"] == "ok" and e["game_s"] == raw["elapsed_s"] == seconds
         assert raw["render_stats"]["wall_capped_s"] is None and e["gateway_row"]["score"] == scores[name]
         assert e["agent_errors"] == e["refused"] == e["dropped"] == 0
         turns = lines(files[str(folder / "turns.jsonl")])
@@ -67,8 +86,9 @@ def verify(path, mode):
             assert report["attempt"] == 1
             trace_files.add(report["file"])
             records = lines(gzip.decompress(files[report["file"]]))
-            assert [r["after"] for r in records] == list(range(1,121))
-            assert report["frame_calls"] == 120 and report["unfinished_frame_calls"] == 0
+            expected_frames = round(seconds * first["fps"])
+            assert expected_frames > 0 and [r["after"] for r in records] == list(range(1, expected_frames + 1))
+            assert report["frame_calls"] == expected_frames and report["unfinished_frame_calls"] == 0
             for r in records:
                 (tick,), (picture,) = r["tick"], r["picture"]
                 assert r["completed"] and r["before"] + 1 == r["after"]
@@ -91,8 +111,7 @@ def verify(path, mode):
                         (j["frame"], j["agent_clock"]) for j in joined
                     ]
                 total = sum(c["end_ns"]-c["start_ns"] for c in callbacks)
-                overlap = sum(max(0, min(c["end_ns"], f["end_ns"]) - max(c["start_ns"], f["start_ns"]))
-                              for c in callbacks for f in records)
+                overlap = callback_time_in_frames(callbacks, records)
                 assert len(callbacks) == report["callbacks"] and total == report["callback_ns"]
                 assert overlap == report["callback_during_frames_ns"] <= total
                 game.update(callback_ns=total, callback_during_frames_ns=overlap)
@@ -147,5 +166,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--file", type=Path)
     parser.add_argument("--mode", choices=("default", "joined", "browser", "mapped"))
+    parser.add_argument("--seconds", type=float, default=6, help="Expected game duration for --file.")
     args = parser.parse_args()
-    print(json.dumps(verify(args.file, args.mode) if args.file else all_runs(), indent=2))
+    print(json.dumps(verify(args.file, args.mode, seconds=args.seconds) if args.file else all_runs(), indent=2))

@@ -1,5 +1,9 @@
 # Progress log
 
+## Twelve thousand Cavebots frames
+
+On Mac the notebook made all 2,999 decisions in ten game minutes. It bought ten buildings and repeated every control from the earlier run. I checked when the player and renderer were working at the same time. The same calculation on 12,000 frames now takes about 3.5 milliseconds, down from seven seconds. [See the timings and original purchase pictures](benchmarks/submission-output/public-roster/render-time/cave-worker/software-reads/mac-practice.md)
+
 ## Six pixels short in Magadeath
 
 I had SDCP jump right and find its way back using a tower ledge. The jump moved the ledge 19 pixels. Four left steps recovered 13 of them. The last two steps made no visible progress, and the round ended with zero points. The independent spectator agreed with all 22 position readings to within one pixel. [Watch the 23-second replay](benchmarks/barnyard-navigation/sideways-jump/tower-return/replay.mp4) · [Check the pictures and controls](benchmarks/barnyard-navigation/sideways-jump/tower-return/)

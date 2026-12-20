@@ -14,6 +14,9 @@ jobs:
           sparse-checkout: |
             benchmarks/decision-timing/notebook-cpu
             benchmarks/decision-timing/decision-grid
+            benchmarks/cave-three-nine
+            benchmarks/cavebots/touching-digits
+            benchmarks/cavebots/reconciliation
             benchmarks/mapped-practice-clocks
             benchmarks/falling-blocks/placement
             benchmarks/growing-trail/vacated
@@ -81,6 +84,12 @@ jobs:
           "$py" "$study/verify_departed.py"
           "$py" "$study/check_long.py" > "$RUNNER_TEMP/cave-solo.json"
           diff -u "$study/solo.json" "$RUNNER_TEMP/cave-solo.json"
+      - name: Recheck a ten-minute Cavebots game and its Mac payments
+        run: |
+          study=benchmarks/submission-output/public-roster/render-time/cave-worker/software-reads
+          py="$RUNNER_TEMP/practice-timing/bin/python"
+          "$py" "$study/mac_cave.py" > "$RUNNER_TEMP/mac-cave-clocks.json"
+          diff -u "$study/mac.json" "$RUNNER_TEMP/mac-cave-clocks.json"
   falling-blocks:
     runs-on: ubuntu-latest
     steps:
