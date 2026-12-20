@@ -1,5 +1,9 @@
 # Progress log
 
+## Ten fewer copies of the same maze pictures
+
+My practice runner kept all 60 opening frames using 50 JPEG files. On Mac and the Linux VPS that saved **18.48%** of the maze recording, short of my 20% target. Every picture and move matched across the paired maze and racing games. On temporary copies of 194 older recordings, the same option saved **390.6 MiB** and all 10,927 frames read back correctly. [The eight games, storage measurements and recorder](benchmarks/decision-timing/opening-frame-storage/)
+
 ## Picking the falling piece out of a crowded board
 
 My falling-block player spent 21.6 seconds watching a cyan bar drift down. Four yellow squares had landed, the next four were moving, and my reader counted all eight as possible moving cells. Comparing two pictures let it request a rotation in **0.2 seconds**. The bar visibly turned **0.45 seconds** after the wait began. The updated player cleared **10 rows** on that Mac board, up from **6** for the double-tap prototype. The installed player also cleared **10**. [Watch the 14-second side-by-side](https://github.com/lucronn/sdcp/raw/refs/heads/main/benchmarks/falling-blocks/placement/double-descent/reacquire/recovery.mp4) · [Pictures and first input](benchmarks/falling-blocks/placement/double-descent/reacquire/)

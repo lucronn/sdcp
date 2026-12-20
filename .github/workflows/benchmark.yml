@@ -6,6 +6,21 @@ permissions:
   contents: read
 
 jobs:
+  opening-frame-storage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: benchmarks/decision-timing/opening-frame-storage
+      - name: Verify the original contest frames, hard links and game receipts
+        working-directory: benchmarks/decision-timing/opening-frame-storage
+        run: |
+          python3 -m venv "$RUNNER_TEMP/opening-storage"
+          py="$RUNNER_TEMP/opening-storage/bin/python"
+          "$py" -m pip install polars
+          "$py" -m unittest discover
+          "$py" check.py > "$RUNNER_TEMP/opening-storage.json"
+          diff -u results.json "$RUNNER_TEMP/opening-storage.json"
   practice-timing:
     runs-on: ubuntu-latest
     steps:

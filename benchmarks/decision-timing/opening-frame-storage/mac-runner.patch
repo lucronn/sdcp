@@ -1,0 +1,11 @@
+--- a/practice_notebook.py
++++ b/practice_notebook.py
+@@ -561,0 +562,4 @@
++        if getattr(args, 'link_opening_frames', False):
++            from practice_opening_storage import opening_storage
++            first_attempt = output if len(games) == 1 else output/'games'/game
++            receipt['opening_storage'] = opening_storage(first_attempt, witness.folder)
+@@ -840,0 +845,3 @@
++        parser.add_argument('--link-opening-frames', action='store_true',
++                            help='After play, hard-link identical opening JPEGs within each attempt. '
++                                 'Replace a linked file to edit a single frame independently.')

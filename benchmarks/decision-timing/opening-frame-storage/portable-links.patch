@@ -1,0 +1,20 @@
+--- a/practice_opening_storage.py
++++ b/practice_opening_storage.py
+@@ -14 +14 @@
+-    errno.EACCES, errno.EMLINK, errno.ENOSYS, errno.ENOTSUP, errno.EPERM, errno.EXDEV,
++    errno.EACCES, errno.EMLINK, errno.ENOSYS, errno.ENOTSUP, errno.EOPNOTSUPP, errno.EPERM, errno.EXDEV,
+--- a/test_practice_opening_storage.py
++++ b/test_practice_opening_storage.py
+@@ -49,5 +49,7 @@
+-        with patch("practice_opening_storage.os.link", side_effect=OSError(errno.ENOTSUP, "unsupported")):
+-            receipt = share_opening(self.folder)
+-        self.assertEqual((receipt["linked"], receipt["link_unavailable"]), (0, 1))
+-        self.assertEqual(receipt["allocated_after"], receipt["allocated_before"])
+-        self.assertFalse(self.frames[0].samefile(self.frames[2]))
++        for number in {errno.ENOTSUP, errno.EOPNOTSUPP}:
++            with self.subTest(number=number), patch("practice_opening_storage.os.link",
++                                                     side_effect=OSError(number, "unsupported")):
++                receipt = share_opening(self.folder)
++            self.assertEqual((receipt["linked"], receipt["link_unavailable"]), (0, 1))
++            self.assertEqual(receipt["allocated_after"], receipt["allocated_before"])
++            self.assertFalse(self.frames[0].samefile(self.frames[2]))
