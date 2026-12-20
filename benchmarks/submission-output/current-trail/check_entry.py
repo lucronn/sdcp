@@ -14,19 +14,21 @@ def read(path):
     return json.loads(path.read_bytes())
 
 
-def entry_modes(directory, study):
-    identity = read(study / "identity.json")
+def entry_modes(directory, study, *, identity_file="identity.json", include_participant=True):
+    identity = read(study / identity_file)
     notebook = read(directory / "notebook.json")
     assert identity["candidate"] == notebook["sha256"]
     helpers = set(
         read(HERE.parent / "records/participant/entry.json")["compiled_helpers"]
     )
     modes = {}
-    for name, mount in (
+    layouts = (
         ("save-competition", "competitions/generalist-gaming-agent"),
         ("save-dataset", "generalist-gaming-agent"),
-        ("participant", "competitions/generalist-gaming-agent"),
-    ):
+    )
+    if include_participant:
+        layouts += (("participant", "competitions/generalist-gaming-agent"),)
+    for name, mount in layouts:
         entry = read(directory / name / "entry.json")
         assert (
             entry["sdk_path"]

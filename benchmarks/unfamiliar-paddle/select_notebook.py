@@ -64,8 +64,11 @@ def register(
         "build_submission.py": stage["builder_after"],
     }
     assert all(digest(staged / name) == value for name, value in expected.items())
+    parent_agent = ids.get("parent_agent")
+    if parent_agent is None:
+        parent_agent = read(proof / circuits_file)[host]["control"]["served"]["agent"]
     parents = {
-        "agent.py": read(proof / circuits_file)[host]["control"]["served"]["agent"],
+        "agent.py": parent_agent,
         module: ids.get("parent_module"),
         "build_submission.py": stage["builder_before"],
     }
@@ -78,6 +81,10 @@ def register(
         assert digest(registry / target) in (None, ids["candidate"])
         source_files = {}
         if host == "mac":
+            for name, hashes in ids.get("supporting_sources", {}).items():
+                assert name == Path(name).name and name not in expected
+                assert digest(staged / name) == hashes["candidate"]
+                parents[name], expected[name] = hashes["parent"], hashes["candidate"]
             assert all(
                 not (project / k).is_symlink()
                 and digest(project / k) in (parents[k], expected[k])
@@ -85,7 +92,7 @@ def register(
             )
             source_files = {
                 k: staged / k
-                for k in (module, "agent.py", "build_submission.py")
+                for k in (module, "agent.py", "build_submission.py", *ids.get("supporting_sources", {}))
                 if "parent_module" not in ids or parents[k] != expected[k]
             }
         receipt = dict(

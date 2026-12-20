@@ -52,10 +52,17 @@ def draw():
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--independent", action="store_true")
-    if parser.parse_args().independent:
-        run_path(str(HERE.parent / "fresh-boards/figure.py"))["draw"](
-            folder=HERE, boards=(("december-11", "December 11"), ("june-19", "June 19")),
-            heading="Two independent maze boards", output="independent-scores.png")
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--independent", action="store_true")
+    modes.add_argument("--holdout", action="store_true")
+    args = parser.parse_args()
+    if args.independent or args.holdout:
+        compare = run_path(str(HERE.parent / "fresh-boards/figure.py"))["draw"]
+        if args.holdout:
+            compare(folder=HERE, boards=(("december-holdout", "December 21"),),
+                    heading="Final maze comparison", output="holdout-scores.png")
+        else:
+            compare(folder=HERE, boards=(("december-11", "December 11"), ("june-19", "June 19")),
+                    heading="Two independent maze boards", output="independent-scores.png")
     else:
         draw()

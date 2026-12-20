@@ -180,7 +180,7 @@ jobs:
           done
           "$py" "$detour/food-value/circuits.py" check > "$RUNNER_TEMP/food-value-circuits.json"
           diff -u "$detour/food-value/circuits.json" "$RUNNER_TEMP/food-value-circuits.json"
-          for board in december-11 june-19; do
+          for board in december-11 june-19 december-holdout; do
             "$py" "$detour/food-value/independent.py" audit "$board" > "$RUNNER_TEMP/independent-food-$board.json"
             diff -u "$detour/food-value/$board.json" "$RUNNER_TEMP/independent-food-$board.json"
           done
@@ -189,6 +189,12 @@ jobs:
           "$py" "$detour/food-value/test_openings.py"
           "$py" "$detour/food-value/independent_replay.py" audit > "$RUNNER_TEMP/maze-independent-replays.json"
           diff -u "$detour/food-value/independent-replays.json" "$RUNNER_TEMP/maze-independent-replays.json"
+          "$py" "$detour/food-value/final_replay.py" audit > "$RUNNER_TEMP/maze-holdout-replays.json"
+          diff -u "$detour/food-value/holdout-replays.json" "$RUNNER_TEMP/maze-holdout-replays.json"
+          "$py" "$detour/food-value/qualification.py" > "$RUNNER_TEMP/food-value-qualification.json"
+          diff -u "$detour/food-value/qualification.json" "$RUNNER_TEMP/food-value-qualification.json"
+          "$py" "$detour/food-value/verify_selection.py" > "$RUNNER_TEMP/food-value-selected.json"
+          diff -u "$detour/food-value/selection.json" "$RUNNER_TEMP/food-value-selected.json"
           "$py" "$independent/games.py" selection > "$RUNNER_TEMP/maze-independent-selection.json"
           diff -u "$independent/selection.json" "$RUNNER_TEMP/maze-independent-selection.json"
           "$py" "$independent/first_life.py" > "$RUNNER_TEMP/maze-independent-battery.json"

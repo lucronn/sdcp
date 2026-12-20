@@ -20,8 +20,10 @@ ARROWS = {"ArrowUp": "↑", "ArrowLeft": "←", "ArrowDown": "↓", "ArrowRight"
 
 def draw(*, folder=HERE, boards=(("april-11", "April 11"), ("june-08", "June 8")),
          heading="Two fresh maze boards", output="comparison.png"):
-    fig, axes = plt.subplots(2, 2, figsize=(10.8, 6.4), height_ratios=(1.25, 1))
-    fig.subplots_adjust(left=.085, right=.965, top=.84, bottom=.095, hspace=.22, wspace=.23)
+    fig, axes = plt.subplots(2, len(boards), figsize=(max(6.6, 5.4 * len(boards)), 6.4),
+                            height_ratios=(1.25, 1), squeeze=False)
+    left = .16 if len(boards) == 1 else .085
+    fig.subplots_adjust(left=left, right=.965, top=.84, bottom=.095, hspace=.22, wspace=.23)
     fig.suptitle(heading, x=.085, y=.975, ha="left", weight="bold", fontsize=21)
     for col, (board, date) in enumerate(boards):
         card = json.loads((folder / f"{board}.json").read_bytes())

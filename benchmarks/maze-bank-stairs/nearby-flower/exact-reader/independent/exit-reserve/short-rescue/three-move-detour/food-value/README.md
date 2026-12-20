@@ -1,4 +1,20 @@
-# One notebook matched both live maze targets
+# Maze notebook qualification
+
+**Selected on Mac and Linux.** Notebook `4c721ba6` won one independent maze board and tied two. The previous notebook remains available on both machines. [Qualification decision](qualification.json) · [Active notebooks and live calls](selection.json)
+
+## Final board on December 21
+
+Both players scored **1,421** on the reserved board. They reached the same peak on floor 29 after 7 minutes 12.8 seconds. Every picture and move matched across the two ten-minute first attempts, and all 5,998 controls arrived. Across all three independent dates the challenger won one and tied two. [Final scorecard](december-holdout.json) · [Installed player recording](december-holdout-parent.tar.xz) · [Challenger recording](december-holdout-candidate.tar.xz)
+
+![December 21 score histories and original peak screen](holdout-scores.png)
+
+All three native notebooks reproduced all 2,999 controls in each December 21 recording. The opening needed 17 distinct original JPEGs, shared by both players. [Native replays](holdout-replays.json) · [Original image pack](holdout-opening-images.tar.zst)
+
+## Contest notebook installation
+
+Both supported Kaggle data layouts ran all 14 notebook cells, loaded all six native helpers and wrote the expected placeholder Parquet. In a separate six-second stock SDK game on Linux the notebook answered 29 of 29 turns. The public kit returned no raw game score. [Save and gateway files](save-modes/) · [Mode verifier](qualification.py)
+
+The Mac editable project and the Linux versioned source rebuilt the exact selected notebook. Both active registry links served it in fresh maze games on July 23. Each answered 29 of 29 turns, first pressed an arrow on frame 64 and showed one point. The previous notebook remains available by digest. [Mac receipt](selected/mac.json) · [Linux receipt](selected/linux.json) · [Live practice verification](selection.json)
 
 ## One win and one tie on independent boards
 

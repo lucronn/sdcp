@@ -1,5 +1,9 @@
 # Progress log
 
+## New maze player selected on Mac and VPS
+
+My maze notebook `4c721ba6` went live on both machines. It won **4,872 to 4,134** on June 19 and tied **1,260 to 1,260** on December 11. On the reserved December 21 board, both players scored **1,421** and matched every picture and move. Across the three comparisons all **17,994 scheduled turns** arrived. Both installations then rebuilt the selected notebook and answered all 29 turns in a fresh practice game. Both Kaggle save layouts passed. [Final board and installation receipts](benchmarks/maze-bank-stairs/nearby-flower/exact-reader/independent/exit-reserve/short-rescue/three-move-detour/food-value/#final-board-on-december-21)
+
 ## One win and one tie on independent maze boards
 
 My maze player scored **4,872 to 4,134** on June 19 and tied **1,260 to 1,260** on December 11. Both players took every one of their 11,996 scheduled turns. On June’s floor 53 the challenger went down, picked up food and eventually reached floor 58. On December the two players made the same move on all 2,999 pictures. [Score histories, original screens and the registered comparison](benchmarks/maze-bank-stairs/nearby-flower/exact-reader/independent/exit-reserve/short-rescue/three-move-detour/food-value/#one-win-and-one-tie-on-independent-boards)
