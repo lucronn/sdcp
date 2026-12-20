@@ -16,6 +16,8 @@ jobs:
             benchmarks/decision-timing/decision-grid
             benchmarks/decision-timing/ordinary-practice/race-opening
             benchmarks/cave-three-nine
+            benchmarks/cave-practice-readback
+            benchmarks/cave-counter-reuse
             benchmarks/cavebots/touching-digits
             benchmarks/cavebots/reconciliation
             benchmarks/mapped-practice-clocks
@@ -149,6 +151,9 @@ jobs:
           done
           "$py" "$detour/replay_measurement.py" > "$RUNNER_TEMP/maze-detour-optical-replays.json"
           diff -u "$detour/replay-measurement.json" "$RUNNER_TEMP/maze-detour-optical-replays.json"
+          "$py" "$detour/four-games/check.py" > "$RUNNER_TEMP/maze-detour-four-games.json"
+          diff -u "$detour/four-games/results.json" "$RUNNER_TEMP/maze-detour-four-games.json"
+          "$py" "$detour/four-games/test_pictures.py"
           "$py" "$independent/games.py" selection > "$RUNNER_TEMP/maze-independent-selection.json"
           diff -u "$independent/selection.json" "$RUNNER_TEMP/maze-independent-selection.json"
           "$py" "$independent/first_life.py" > "$RUNNER_TEMP/maze-independent-battery.json"

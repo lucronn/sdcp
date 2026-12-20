@@ -1,5 +1,9 @@
 # Progress log
 
+## Four games, 2,384 scheduled moves
+
+The repaired maze notebook answered every turn across **16 starter-game runs on Mac and Linux**. In Cavebots, both purchases appeared on screen as six stone leaving the inventory. In the maze, a repeated picture used a median **0.07 ms of decision CPU on Mac and 0.12 ms on Linux**. Changed pictures took 5.02 ms and 8.74 ms. Both native builds also passed the same **373 distinct tests**, including three flower-route checks from the older Linux suite. [Four original Linux screens, scores, timings and test receipts](benchmarks/maze-bank-stairs/nearby-flower/exact-reader/independent/exit-reserve/short-rescue/three-move-detour/four-games/)
+
 ## One maze notebook kept all three known-board scores
 
 The repaired player finished at **352**, **10,320** and **1,632** on April 17, April 24 and September 16. It answered all **8,997 scheduled moves**. I rebuilt the notebook and reproduced every decision offline using 60 opening pictures per game, then the saved board and counter readings. That took **74.95 MB of JPEG input**, compared with 4.16 GB in the live games. On September 16 the replay stopped at move 483 when I withheld the partial readings. [Three original score pictures and live results](benchmarks/maze-bank-stairs/nearby-flower/exact-reader/independent/exit-reserve/short-rescue/three-move-detour/) · [Reproduce the replay measurements](benchmarks/maze-bank-stairs/nearby-flower/exact-reader/independent/exit-reserve/short-rescue/three-move-detour/replay_measurement.py)
