@@ -12,7 +12,7 @@ from build_worker import build
 
 def prepare(output):
     output.mkdir(parents=True, exist_ok=True)
-    canonical = WORKER.parents[2] / "rehearse.py"
+    canonical = WORKER.parents[1] / "rehearse-cave-worker.py"
     for name, original in (("rehearse.py", canonical.read_text()), ("worker.sh", build())):
         target = output / name
         with target.open("x") as stream:

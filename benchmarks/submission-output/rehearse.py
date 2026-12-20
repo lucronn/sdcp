@@ -3,6 +3,7 @@
 python3 rehearse.py NOTEBOOK PUBLIC_DATA VENV PLAYWRIGHT_BROWSERS NEW_OUTPUT
 Requires bubblewrap with user and network namespaces. The game uses a headless browser.
 Add --public-roster to use the organizer's default games, order and durations.
+Use --roster-minutes N to run the same games and order for N minutes each.
 Use --game GAME --minutes N for a single public game. --gateway-disk-temp
 places only the gateway's temporary files in a private directory on the output disk.
 """
@@ -68,7 +69,10 @@ def container(args, work, mount, *, gateway=False, rerun=False, gateway_tmp=None
         cmd.extend(('--ro-bind', args.data, mount, '--ro-bind', args.browsers, '/opt/browsers',
                     '--setenv', 'PLAYWRIGHT_BROWSERS_PATH', '/opt/browsers',
                     '--setenv', 'PYTHONPATH', mount, '--setenv', 'GGA_HEADLESS', '1'))
-        if not args.public_roster:
+        roster_minutes = getattr(args, 'roster_minutes', None)
+        if roster_minutes is not None:
+            cmd.extend(('--setenv', 'GGA_MINUTES', str(roster_minutes)))
+        elif not args.public_roster:
             game = getattr(args, 'game', None) or 'off_line'
             minutes = getattr(args, 'minutes', None)
             cmd.extend(('--setenv', 'GGA_GAMES', game, '--setenv', 'GGA_MINUTES',
@@ -123,7 +127,8 @@ def play(args):
     server.mkdir()
     gateway.mkdir()
     with participant(container(args, server, nested, rerun=True), server):
-        custom_episode = args.game is not None or args.minutes is not None
+        custom_episode = (args.game is not None or args.minutes is not None
+                          or getattr(args, 'roster_minutes', None) is not None)
         timeout = None if args.public_roster or custom_episode else 165
         scratch = TemporaryDirectory(prefix='gateway-tmp-', dir=args.output) if args.gateway_disk_temp else nullcontext()
         with scratch as temporary:
@@ -141,6 +146,8 @@ def main():
     parser.add_argument('--isolated', action='store_true')
     parser.add_argument('--public-roster', action='store_true',
                         help="Use the stock gateway's game selection and episode lengths.")
+    parser.add_argument('--roster-minutes', type=float,
+                        help='Play every organizer game for this many minutes each.')
     parser.add_argument('--game', help='Public game to rehearse alone (default: off_line).')
     parser.add_argument('--minutes', type=float, help='Length of a single game (default: 0.5).')
     parser.add_argument('--gateway-disk-temp', action='store_true',
@@ -148,6 +155,11 @@ def main():
     for name in ('notebook', 'data', 'venv', 'browsers', 'output'):
         parser.add_argument(name, type=lambda p: Path(p).resolve())
     args = parser.parse_args()
+    if args.roster_minutes is not None:
+        if args.public_roster or args.game is not None or args.minutes is not None:
+            parser.error('--roster-minutes cannot be combined with --public-roster, --game or --minutes')
+        if not math.isfinite(args.roster_minutes) or args.roster_minutes <= 0:
+            parser.error('--roster-minutes must be finite and positive')
     if args.public_roster and (args.game is not None or args.minutes is not None):
         parser.error('--public-roster takes its games and durations from the organizer')
     if args.minutes is not None and (not math.isfinite(args.minutes) or args.minutes <= 0):
@@ -165,6 +177,8 @@ def main():
            sys.executable, Path(__file__).resolve(), '--isolated']
     if args.public_roster:
         cmd.append('--public-roster')
+    if args.roster_minutes is not None:
+        cmd.extend(('--roster-minutes', str(args.roster_minutes)))
     if args.game is not None:
         cmd.extend(('--game', args.game))
     if args.minutes is not None:

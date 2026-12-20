@@ -36,6 +36,19 @@ def options(root, roster):
 
 
 class RehearsalOptionsTest(unittest.TestCase):
+    def test_short_roster_sets_only_gateway_duration(self):
+        root = Path('/example')
+        mount = Path('/kaggle/input/competitions/generalist-gaming-agent')
+        args = options(root, False)
+        args.roster_minutes = 0.5
+        for rerun in (False, True):
+            cmd = runner.container(args, root / 'job', mount, rerun=rerun)
+            self.assertNotIn('GGA_GAMES', cmd)
+            self.assertNotIn('GGA_MINUTES', cmd)
+        cmd = runner.container(args, root / 'job', mount, gateway=True, rerun=True)
+        self.assertNotIn('GGA_GAMES', cmd)
+        self.assertEqual(cmd[cmd.index('GGA_MINUTES') + 1], '0.5')
+
     def test_ordinary_save_race_and_roster_keep_their_commands(self):
         root = Path("/example")
         mount = Path("/kaggle/input/competitions/generalist-gaming-agent")
@@ -111,6 +124,13 @@ class RehearsalOptionsTest(unittest.TestCase):
             output = root / "new-run"
             paths = [root / "notebook", root, root / "venv", root / "browsers", output]
             for flags in (
+                ["--roster-minutes", "0.5", "--game", "cavebots"],
+                ["--roster-minutes", "0.5", "--minutes", "1"],
+                ["--roster-minutes", "0.5", "--public-roster"],
+                ["--roster-minutes", "nan"],
+                ["--roster-minutes", "inf"],
+                ["--roster-minutes", "-1"],
+                ["--roster-minutes", "0"],
                 ["--public-roster", "--game", "cavebots"],
                 ["--minutes", "nan"],
                 ["--minutes", "0"],

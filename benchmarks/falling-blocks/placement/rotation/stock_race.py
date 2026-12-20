@@ -23,7 +23,7 @@ def check(folder=HERE / "stock-race"):
     }
     assert (
         kit["rehearse.py"]
-        == sha256((ROSTER.parent / "rehearse.py").read_bytes()).hexdigest()
+        == sha256((ROSTER / "rehearse-cave-worker.py").read_bytes()).hexdigest()
     )
     assert kit["verified_game_assets"] == 62
     assert read(folder / "gateway/result.json") == {"Succeeded": True}

@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Four games through the stock contest gateway
+
+The selected notebook passed both Linux save layouts and all four 30-second public games. The organizer applied **596 of 596 replies**, including 302 controls and 294 deliberate skips. It recorded zero refusals, drops or callback errors. The public kit returned no raw scores. [Linux run and both save files](benchmarks/submission-output/public-roster/owned-reader/linux/) · [Full-length Mac run in progress](https://github.com/lucronn/sdcp/issues/63)
+
 ## Same racing moves, less CPU
 
 I installed a faster racing player on Mac and the Linux VM. Across 449 recorded decisions, it used **12.5% less CPU on Mac and 35.0% less on Linux**. All four fresh races scored 261. The Linux live reply took about one millisecond longer in this run, even though the player used less CPU. Both versions made the same moves across the four public games. [Timings, race pictures and the installed notebook](benchmarks/racing-health/color-planes/owned/)

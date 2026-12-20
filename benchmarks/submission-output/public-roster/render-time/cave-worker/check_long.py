@@ -29,7 +29,7 @@ def native_race():
         root = Path(tmp)
         folder = root / "native-stock"
         installed = read(root / "native-install.json")
-        launcher = sha256((ROSTER.parent / "rehearse.py").read_bytes()).hexdigest()
+        launcher = sha256((ROSTER / "rehearse-cave-worker.py").read_bytes()).hexdigest()
         assert (
             installed["launcher"]
             == read(folder / "kit.json")["rehearse.py"]

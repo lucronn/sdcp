@@ -28,7 +28,7 @@ def source_identity(*, solo=False):
         / ("guest_pressure.py" if solo else "guest_pressure_first.py"),
         "capture.sh": HERE.parent / "capture.sh",
         "measure.py": HERE.parent / "measure.py",
-        "rehearse.py": ROSTER.parent / "rehearse.py",
+        "rehearse.py": ROSTER / "rehearse-cave-worker.py",
         "retain.py": ROSTER / "retain.py",
     }
     if solo:
@@ -122,7 +122,7 @@ def trial(root, name, minutes, min_replies):
     }
     assert (
         kit["rehearse.py"]
-        == sha256((ROSTER.parent / "rehearse.py").read_bytes()).hexdigest()
+        == sha256((ROSTER / "rehearse-cave-worker.py").read_bytes()).hexdigest()
     )
     args = read(root / "argv.json")
     assert args[:5] == [
