@@ -27,15 +27,16 @@ def identities():
                 candidate=candidate["candidate"], candidate_agent=candidate["agent_sha256"])
 
 
-def play(board, project, kit, installed, candidate, work, *, ids=None):
-    day, _ = BOARDS[board]
+def play(board, project, kit, installed, candidate, work, *, ids=None, day=None, order=None):
+    if day is None:
+        day, _ = BOARDS[board]
     work.mkdir(parents=True, exist_ok=True)
     slots = []
     books = dict(parent=installed, candidate=candidate)
     if ids is None:
         ids = identities()
     run_job = run_path(str(QUALIFICATION / "run.py"))["run_job"]
-    for role in roles(board):
+    for role in order or roles(board):
         slot = f"{board}-{role}"
         run_job(project, kit, work, "mac", slot, role, books, day=day,
                 prior=slots[-1] if slots else None, expected_notebook=ids[role])
