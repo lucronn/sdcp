@@ -1,0 +1,54 @@
+--- agent.py
++++ agent.py
+@@ -4,7 +4,7 @@
+ from collections import Counter, deque
+ from concurrent.futures import ThreadPoolExecutor
+ from dataclasses import dataclass
+-from functools import cached_property, lru_cache
++from functools import cached_property, lru_cache, partial
+ from heapq import heappop, heappush
+ from io import BytesIO
+ from math import gcd, hypot, isfinite
+@@ -12,6 +12,7 @@
+ import re
+ import struct
+ from typing import NamedTuple
++from weakref import ref
+ import zlib
+ 
+ import change_scan
+@@ -1450,7 +1451,7 @@
+         walks.append(tuple(options))
+         drifts.append(tuple(tile for tile, _ in neighbors))
+ 
+-    def success_after(destination, flower, remaining):
++    def success_after(lookup, destination, flower, remaining):
+         if destination == flower:
+             return 1.0
+         if remaining == 1:
+@@ -1458,7 +1459,7 @@
+         possible = [tile for tile in drifts[flower] if tile != destination]
+         if not possible:
+             possible = [flower]
+-        return .93 * sum(value(destination, tile, remaining - 1) for tile in possible) / len(possible)
++        return .93 * sum(lookup(destination, tile, remaining - 1) for tile in possible) / len(possible)
+ 
+     @lru_cache(maxsize=32768)
+     def value(player, flower, remaining):
+@@ -1467,9 +1468,13 @@
+             return 0.0
+         if distance == 1:
+             return 1.0
+-        return max((success_after(dest, flower, remaining) for dest, _ in walks[player]), default=0.0)
+-
+-    return walks, success_after
++        lookup = cached_value()
++        return max((success_after(lookup, dest, flower, remaining) for dest, _ in walks[player]), default=0.0)
++
++    # The returned forecast owns the LRU. Only its recursive edge is weak so
++    # eviction releases a discarded room without waiting for cyclic collection.
++    cached_value = ref(value)
++    return walks, partial(success_after, value)
+ 
+ 
+ def tied_intercept_exit(cells, player, stairs, charge, flower, walks, success_after, chance, first):

@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Letting go of old maze rooms
+
+The maze player predicts where it can catch a moving flower. It keeps forecasts for the eight most recent rooms. In an 18-room replay, the old code held on to all 10 discarded forecasts until Python could clean them up. The fix released all 10 immediately. With Python’s cyclic garbage collector paused for measurement, the forecast code held **43% less memory on Mac and 46% less on Linux**. The player chose the same **4,000 moves** across two recorded games. I installed the change on Mac and Linux after both returned all 596 public-game replies and matched all four game outcomes. [Watch the 14-second maze replay](benchmarks/decision-timing/maze-room-lifetime/room-memory.mp4) · [Memory, CPU and four-game results](benchmarks/decision-timing/maze-room-lifetime/) · [Experiment record](https://github.com/lucronn/sdcp/issues/22)
+
 ## Clearing 44 cactus groups on the same course
 
 The installed player waited to see the landing before jumping again. From three pictures of the descent, the new player queued its next jump **0.2 seconds earlier**. On Mac and Linux it cleared **44 cactus groups instead of 29**. On a second course it cleared **50 groups instead of 32** and was still running at the one-minute limit. I installed the new notebook on Mac and Linux after it passed the four public practice games on both. [Watch the 18-second side-by-side](benchmarks/dinosaur-runner/earlier-jump.mp4) · [See the jumps and the test results](benchmarks/dinosaur-runner/) · [Test record](https://github.com/lucronn/sdcp/issues/65)

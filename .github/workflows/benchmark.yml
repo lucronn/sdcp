@@ -6,6 +6,38 @@ permissions:
   contents: read
 
 jobs:
+  maze-room-lifetime:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /benchmarks/decision-timing/maze-room-lifetime/
+            /benchmarks/decision-timing/decision-thread-gc/maze-passages/room_scores.py
+            /benchmarks/decision-timing/decision-thread-gc/maze-passages/test_passages.py
+            /benchmarks/dinosaur-runner/selected.ipynb
+            /benchmarks/dinosaur-runner/mac-public/
+            /benchmarks/dinosaur-runner/linux-public/
+            /benchmarks/maze-bank-stairs/nearby-flower/exact-reader/independent/exit-reserve/short-rescue/three-move-detour/fresh-boards/april-11-parent.tar.xz
+            /benchmarks/maze-bank-stairs/nearby-flower/exact-reader/independent/exit-reserve/short-rescue/three-move-detour/fresh-boards/june-08-parent.tar.xz
+            /benchmarks/maze-bank-stairs/nearby-flower/exact-reader/independent/exit-reserve/short-rescue/three-move-detour/fresh-boards/opening-required.tar.xz
+            /benchmarks/pictured-toggle-puzzle/check_practice.py
+            /benchmarks/maze-next-refill/circuit.py
+            /benchmarks/submission-output/submission_output.py
+            /benchmarks/four-games/*.py
+            /benchmarks/maze-exits/*.py
+            /benchmarks/*.py
+      - name: Rebuild the notebook and verify evictions, recorded moves and public qualification
+        working-directory: benchmarks/decision-timing/maze-room-lifetime
+        run: |
+          python3 -m venv "$RUNNER_TEMP/rooms"
+          py="$RUNNER_TEMP/rooms/bin/python"
+          "$py" -m pip install numpy pillow polars
+          "$py" verify.py
+          if ! command -v ffmpeg >/dev/null; then sudo apt-get update && sudo apt-get install -y ffmpeg; fi
+          "$py" check_movie.py > "$RUNNER_TEMP/room-movie.json"
+          diff -u video.json "$RUNNER_TEMP/room-movie.json"
   dinosaur-runner:
     runs-on: ubuntu-latest
     steps:
