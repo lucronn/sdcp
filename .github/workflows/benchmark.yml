@@ -14,6 +14,7 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /benchmarks/decision-timing/decision-thread-gc/
+            /benchmarks/racing-health/color-planes/owned/candidate.ipynb
             /benchmarks/pictured-toggle-puzzle/
             /benchmarks/submission-output/submission_output.py
             /benchmarks/maze-next-refill/circuit.py
@@ -34,6 +35,13 @@ jobs:
           diff -u first-linux.json "$RUNNER_TEMP/collection-first.json"
           "$py" check_mapped.py > "$RUNNER_TEMP/collection-mapped.json"
           diff -u mapped-cavebots.json "$RUNNER_TEMP/collection-mapped.json"
+      - name: Rebuild the maze player and check its resource use, live games and installed release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        working-directory: benchmarks/decision-timing/decision-thread-gc/maze-passages
+        run: |
+          gh release download maze-linux-frame512-inputs --pattern maze-linux-frame512-inputs.tar.xz --dir "$RUNNER_TEMP"
+          "$RUNNER_TEMP/collections/bin/python" verify.py --asset "$RUNNER_TEMP/maze-linux-frame512-inputs.tar.xz"
   tile-finish:
     runs-on: ubuntu-latest
     steps:

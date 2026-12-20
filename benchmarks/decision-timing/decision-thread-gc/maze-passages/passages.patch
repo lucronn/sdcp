@@ -1,0 +1,80 @@
+--- agent.py
++++ agent.py
+@@ -1429,33 +1429,61 @@
+     if ambiguous:
+         return _cell_charge_plan(walls, batteries, player, stairs, charge)
+     return best, first, recharge
++
++
++class FlowerWalks:
++    """Build both movement rows the first time a pictured cell is consulted."""
++
++    directions = tuple(zip((-DUNGEON_WIDTH, DUNGEON_WIDTH, -1, 1), DUNGEON_KEYS))
++
++    def __init__(self, blocked):
++        self.blocked = blocked
++        self.rows = [None] * len(blocked)
++
++    def __len__(self):
++        return len(self.rows)
++
++    def __getitem__(self, cell):
++        if isinstance(cell, slice):
++            return [self.row(i)[0] for i in range(*cell.indices(len(self)))]
++        return self.row(cell)[0]
++
++    def row(self, cell):
++        saved = self.rows[cell]
++        if saved is not None:
++            return saved
++        if cell < 0:
++            cell += len(self.rows)
++        walks, drifts = [], []
++        bump = None
++        column = cell % DUNGEON_WIDTH
++        for delta, key in self.directions:
++            dest = cell + delta
++            if not 0 <= dest < len(self.rows) or abs(dest % DUNGEON_WIDTH - column) > 1:
++                continue
++            if not self.blocked[dest]:
++                walks.append((dest, key))
++                drifts.append(dest)
++            elif bump is None and self.blocked[dest] == 1:
++                bump = (cell, key)
++        if bump is not None:
++            walks.append(bump)
++        saved = tuple(walks), tuple(drifts)
++        self.rows[cell] = saved
++        return saved
+ 
+ 
+ @lru_cache(maxsize=8)
+ def flower_intercept_board(blocked):
+     """Cache legal walking and flower transitions for this visible room."""
+-    steps = dungeon_passages(blocked)
+-    walks = []
+-    drifts = []
+-    for cell, neighbors in enumerate(steps):
+-        options = list(neighbors)
+-        used = {key for _, key in neighbors}
+-        for delta, key in ((-DUNGEON_WIDTH, 'ArrowUp'), (DUNGEON_WIDTH, 'ArrowDown'),
+-                           (-1, 'ArrowLeft'), (1, 'ArrowRight')):
+-            wall = cell + delta
+-            if (key not in used and 0 <= wall < len(blocked)
+-                    and abs(wall % DUNGEON_WIDTH - cell % DUNGEON_WIDTH) <= 1 and blocked[wall] == 1):
+-                options.append((cell, key))
+-                break
+-        walks.append(tuple(options))
+-        drifts.append(tuple(tile for tile, _ in neighbors))
++    walks = FlowerWalks(blocked)
+ 
+     def success_after(destination, flower, remaining):
+         if destination == flower:
+             return 1.0
+         if remaining == 1:
+             return 0.0
+-        possible = [tile for tile in drifts[flower] if tile != destination]
++        possible = [tile for tile in walks.row(flower)[1] if tile != destination]
+         if not possible:
+             possible = [flower]
+         return .93 * sum(value(destination, tile, remaining - 1) for tile in possible) / len(possible)

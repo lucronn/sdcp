@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Building moves for 120 of 1,800 maze cells
+
+I changed the maze player to work out legal moves the first time it needs a cell. Across 128 recorded pictures it prepared moves for **120 cells**, down from **1,800**, and chose the same controls every time. Memory for this calculation fell **36% on Mac** and **38% on Linux**. I kept the installed player. The target was 50% on both machines, and the Mac also spent longer on garbage collection during live play. [Watch the 11-second maze replay](benchmarks/decision-timing/decision-thread-gc/maze-passages/movement-queries.mp4) · [Timings, game results and release criteria](benchmarks/decision-timing/decision-thread-gc/maze-passages/)
+
 ## Where 59 milliseconds went on one maze move
 
 The Linux player took **71.7 ms** to choose a right arrow. Python spent **59.3 ms** of that time collecting objects. The next scheduled picture still arrived. On Mac, collection took **0.05 ms** at the same point in the game. I added a practice option that measures this on every move. The earlier Linux run missed the next turn, but its clock can’t tell us how much of that delay was collection. [Original clocks, runs and reproduction steps](benchmarks/decision-timing/decision-thread-gc/)

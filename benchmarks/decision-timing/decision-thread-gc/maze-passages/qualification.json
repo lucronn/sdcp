@@ -1,0 +1,331 @@
+{
+  "parent": "97be6f3baec97630961acdf49626a140e867b74587f95369fc4a712b97f1b018",
+  "candidate": "589812b38de0fe2f5dd6690eea899f3aa98b67fcb4d8c501e4b35aa46aab7c56",
+  "criteria": {
+    "mac_row_limit": true,
+    "mac_retained": false,
+    "mac_isolated_cpu": true,
+    "mac_whole_cpu": true,
+    "mac_july_complete": true,
+    "mac_july_outcomes": true,
+    "mac_maze_collection": false,
+    "mac_september_complete": true,
+    "mac_september_match": true,
+    "linux_row_limit": true,
+    "linux_retained": false,
+    "linux_isolated_cpu": true,
+    "linux_whole_cpu": true,
+    "linux_july_complete": true,
+    "linux_july_outcomes": true,
+    "linux_maze_collection": true,
+    "linux_september_complete": false,
+    "linux_september_match": false
+  },
+  "hosts": {
+    "mac": {
+      "tests": 390,
+      "timings": {
+        "rows": [
+          1800,
+          120
+        ],
+        "materialized_by_room": [
+          31,
+          31,
+          58
+        ],
+        "retained_bytes": [
+          1198312,
+          761736
+        ],
+        "isolated_cpu_ns": [
+          4298334,
+          3227583
+        ],
+        "whole_cpu_ns": [
+          500863080,
+          503339628
+        ],
+        "extra_float_comparisons": 30436
+      },
+      "all_game_turns": [
+        596,
+        596
+      ],
+      "july_outcomes": {
+        "off_line": [
+          169,
+          169
+        ],
+        "blarglike": [
+          20,
+          20
+        ],
+        "cavebots": [
+          29.0,
+          29.0
+        ],
+        "asteroid_capitalist": [
+          540,
+          540
+        ]
+      },
+      "matched_july": {
+        "off_line": {
+          "shared_times": 149,
+          "same_game_picture": 149,
+          "same_control_on_same_picture": 149,
+          "different_control_on_same_picture": [],
+          "only_in_baseline": [],
+          "only_in_trial": []
+        },
+        "blarglike": {
+          "shared_times": 149,
+          "same_game_picture": 149,
+          "same_control_on_same_picture": 149,
+          "different_control_on_same_picture": [],
+          "only_in_baseline": [],
+          "only_in_trial": []
+        },
+        "cavebots": {
+          "shared_times": 149,
+          "same_game_picture": 149,
+          "same_control_on_same_picture": 149,
+          "different_control_on_same_picture": [],
+          "only_in_baseline": [],
+          "only_in_trial": []
+        },
+        "asteroid_capitalist": {
+          "shared_times": 149,
+          "same_game_picture": 149,
+          "same_control_on_same_picture": 149,
+          "different_control_on_same_picture": [],
+          "only_in_baseline": [],
+          "only_in_trial": []
+        }
+      },
+      "collection_cpu_ns": [
+        16596123,
+        24416458
+      ],
+      "collection_peaks": [
+        [
+          80,
+          13992000,
+          13990708
+        ],
+        [
+          80,
+          22033083,
+          22013459
+        ]
+      ],
+      "frame512": [
+        {
+          "picture": "5d6552ee4b79fb3e39059d3876cb2e8a73ff9089aa200cb6b55d209bcef45123",
+          "tool": "press_key",
+          "round_trip_ms": 6.86,
+          "callback_ms": 4.966,
+          "callback_cpu_ms": 4.966,
+          "collection_ms": 0.051,
+          "collection_cpu_ms": 0.05,
+          "generations": [
+            0,
+            0
+          ],
+          "collected_objects": 25,
+          "uncollectable_objects": 0,
+          "majority_of_wall": false,
+          "majority_of_cpu": false
+        },
+        {
+          "picture": "5d6552ee4b79fb3e39059d3876cb2e8a73ff9089aa200cb6b55d209bcef45123",
+          "tool": "press_key",
+          "round_trip_ms": 8.18,
+          "callback_ms": 5.797,
+          "callback_cpu_ms": 5.796,
+          "collection_ms": 0.069,
+          "collection_cpu_ms": 0.068,
+          "generations": [
+            0,
+            0
+          ],
+          "collected_objects": 16,
+          "uncollectable_objects": 0,
+          "majority_of_wall": false,
+          "majority_of_cpu": false
+        }
+      ],
+      "september": [
+        {
+          "seed": 1899057164,
+          "actions": "ff07d9fa13d43b51c83a4e4c2c87f70e0286b1c96402f084fbc80568099140c6",
+          "delivered": 149,
+          "clean": true,
+          "score": 36
+        },
+        {
+          "seed": 1899057164,
+          "actions": "ff07d9fa13d43b51c83a4e4c2c87f70e0286b1c96402f084fbc80568099140c6",
+          "delivered": 149,
+          "clean": true,
+          "score": 36
+        }
+      ],
+      "september_same_pictures": 149,
+      "september_same_controls": 149
+    },
+    "linux": {
+      "tests": 390,
+      "timings": {
+        "rows": [
+          1800,
+          120
+        ],
+        "materialized_by_room": [
+          31,
+          31,
+          58
+        ],
+        "retained_bytes": [
+          1288496,
+          800368
+        ],
+        "isolated_cpu_ns": [
+          11596239,
+          9094686
+        ],
+        "whole_cpu_ns": [
+          915986080,
+          933398448
+        ],
+        "extra_float_comparisons": 30436
+      },
+      "all_game_turns": [
+        596,
+        596
+      ],
+      "july_outcomes": {
+        "off_line": [
+          169,
+          169
+        ],
+        "blarglike": [
+          20,
+          20
+        ],
+        "cavebots": [
+          29.0,
+          29.0
+        ],
+        "asteroid_capitalist": [
+          550,
+          550
+        ]
+      },
+      "matched_july": {
+        "off_line": {
+          "shared_times": 149,
+          "same_game_picture": 149,
+          "same_control_on_same_picture": 149,
+          "different_control_on_same_picture": [],
+          "only_in_baseline": [],
+          "only_in_trial": []
+        },
+        "blarglike": {
+          "shared_times": 149,
+          "same_game_picture": 149,
+          "same_control_on_same_picture": 149,
+          "different_control_on_same_picture": [],
+          "only_in_baseline": [],
+          "only_in_trial": []
+        },
+        "cavebots": {
+          "shared_times": 149,
+          "same_game_picture": 149,
+          "same_control_on_same_picture": 149,
+          "different_control_on_same_picture": [],
+          "only_in_baseline": [],
+          "only_in_trial": []
+        },
+        "asteroid_capitalist": {
+          "shared_times": 149,
+          "same_game_picture": 149,
+          "same_control_on_same_picture": 149,
+          "different_control_on_same_picture": [],
+          "only_in_baseline": [],
+          "only_in_trial": []
+        }
+      },
+      "collection_cpu_ns": [
+        49099470,
+        4989384
+      ],
+      "collection_peaks": [
+        [
+          512,
+          59338843,
+          44057636
+        ],
+        [
+          312,
+          4447495,
+          2171511
+        ]
+      ],
+      "frame512": [
+        {
+          "picture": "33eab75b2b2bd07dc19a7a4414f4315823f1a3463db4bc8cdacee13b3b0427bc",
+          "tool": "press_key",
+          "round_trip_ms": 76.695,
+          "callback_ms": 71.666,
+          "callback_cpu_ms": 54.172,
+          "collection_ms": 59.339,
+          "collection_cpu_ms": 44.058,
+          "generations": [
+            2
+          ],
+          "collected_objects": 38,
+          "uncollectable_objects": 0,
+          "majority_of_wall": true,
+          "majority_of_cpu": true
+        },
+        {
+          "picture": "33eab75b2b2bd07dc19a7a4414f4315823f1a3463db4bc8cdacee13b3b0427bc",
+          "tool": "press_key",
+          "round_trip_ms": 28.81,
+          "callback_ms": 20.282,
+          "callback_cpu_ms": 10.255,
+          "collection_ms": 0.089,
+          "collection_cpu_ms": 0.086,
+          "generations": [
+            0
+          ],
+          "collected_objects": 25,
+          "uncollectable_objects": 0,
+          "majority_of_wall": false,
+          "majority_of_cpu": false
+        }
+      ],
+      "september": [
+        {
+          "seed": 1899057164,
+          "actions": "348d77825a32263499f99b6bb15e33bebc9ccc2e05a48a63c2f97b01b85b0742",
+          "delivered": 148,
+          "clean": true,
+          "score": 36
+        },
+        {
+          "seed": 1899057164,
+          "actions": "241a3881af8980008f95e1d01146c2e89bbeefb64acd0dac02ca97e19ca48c9b",
+          "delivered": 149,
+          "clean": true,
+          "score": 36
+        }
+      ],
+      "september_same_pictures": 148,
+      "september_same_controls": 148
+    }
+  },
+  "selection_supported": false
+}
