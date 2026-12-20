@@ -113,8 +113,9 @@ def replay_decisions(agent, identity, run, kit, stop, junction=None, omit_partia
     return report
 
 
-def build_runtime(book, runtime):
-    expected = json.loads((HERE.parents[1] / "identity.json").read_bytes())
+def build_runtime(book, runtime, expected=None):
+    if expected is None:
+        expected = json.loads((HERE.parents[1] / "identity.json").read_bytes())
     assert sha256(book.read_bytes()).hexdigest() == expected["candidate"]
     cells = json.loads(book.read_bytes())["cells"]
     runtime.mkdir()

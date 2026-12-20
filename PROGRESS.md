@@ -1,5 +1,9 @@
 # Progress log
 
+## The April 17 detour recovered 52 points
+
+My earlier maze player took the stairs and scored 300. The new one turned right, picked up food two seconds later and finished at **352**. It matched the installed player's screen and move on every one of the **2,999 turns**. On 2,252 matching changed pictures, its median reply took **7.22 ms**, compared with **8.46 ms** for the installed notebook. [See the two moves and all six lives](benchmarks/maze-bank-stairs/nearby-flower/exact-reader/independent/exit-reserve/short-rescue/three-move-detour/)
+
 ## The other April maze kept the installed player in place
 
 The trial gained 290 points on April 24 and 128 on September 16, then lost **300 to 352** on April 17. All six games answered **17,994 of 17,994** scheduled turns. I replayed the installed run with the challenger’s adjacent-stair override bypassed. It reproduced all 2,999 moves. The frozen version first disagreed on move 467. The fresh boards are still reserved. [Six games, the three stair choices and the replay test](benchmarks/maze-bank-stairs/nearby-flower/exact-reader/independent/exit-reserve/short-rescue/qualification/)

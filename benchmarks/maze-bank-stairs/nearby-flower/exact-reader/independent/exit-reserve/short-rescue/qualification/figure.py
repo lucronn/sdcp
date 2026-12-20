@@ -15,6 +15,26 @@ COLORS = {"parent": "#72502b", "candidate": "#007c83"}
 LABELS = {"parent": "Installed", "candidate": "Candidate"}
 
 
+def show_junction(view, jpeg, cells, arrows):
+    with Image.open(BytesIO(jpeg)) as original:
+        width, height = original.size
+        tile = min(width / 30, height / 22)
+        left, top = (width - 30 * tile) / 2, (height - 20 * tile) / 2
+        player = cells.index("@")
+        cx, cy = left + (player % 30 + .5) * tile, top + (player // 30 + .5) * tile
+        x0, y0 = round(cx - 4.5 * tile), round(cy - 3 * tile)
+        crop = original.crop((x0, y0, round(cx + 4.5 * tile), round(cy + 3 * tile)))
+        view.imshow(crop, interpolation="nearest")
+    for key, color in arrows:
+        dx, dy = {"ArrowUp": (0,-1), "ArrowDown": (0,1),
+                  "ArrowLeft": (-1,0), "ArrowRight": (1,0)}[key]
+        x, y = cx-x0, cy-y0
+        view.annotate("", (x+dx*tile, y+dy*tile), (x+dx*tile*.30, y+dy*tile*.30),
+                      arrowprops=dict(arrowstyle="simple", facecolor=color, linewidth=1,
+                                      mutation_scale=13, edgecolor="white", shrinkA=0, shrinkB=0))
+    view.set_axis_off()
+
+
 def draw():
     label = "september-regression"
     result = json.loads((HERE / (label + ".json")).read_bytes())
@@ -39,23 +59,8 @@ def draw():
                 jpeg = archive.extractfile(f"fork-{frame}.jpg").read()
                 assert sha256(jpeg).hexdigest() == turn["jpeg_sha256"]
                 current = next(r for r in rows if r["frame"] == frame)
-    with Image.open(BytesIO(jpeg)) as original:
-        width, height = original.size
-        tile = min(width / 30, height / 22)
-        left, top = (width - 30 * tile) / 2, (height - 20 * tile) / 2
-        player = current["maze_tiles"].index("@")
-        cx, cy = left + (player % 30 + .5) * tile, top + (player // 30 + .5) * tile
-        x0, y0 = round(cx - 4.5 * tile), round(cy - 3 * tile)
-        crop = original.crop((x0, y0, round(cx + 4.5 * tile), round(cy + 3 * tile)))
-        view.imshow(crop, interpolation="nearest")
-    for role, field in (("parent", "parent_key"), ("candidate", "trial_key")):
-        dx, dy = {"ArrowUp": (0,-1), "ArrowDown": (0,1),
-                  "ArrowLeft": (-1,0), "ArrowRight": (1,0)}[turn[field]]
-        x, y = cx-x0, cy-y0
-        view.annotate("", (x+dx*tile, y+dy*tile), (x+dx*tile*.30, y+dy*tile*.30),
-                      arrowprops=dict(arrowstyle="simple", facecolor=COLORS[role], linewidth=1,
-                                      mutation_scale=13, edgecolor="white", shrinkA=0, shrinkB=0))
-    view.set_axis_off()
+    show_junction(view, jpeg, current["maze_tiles"], [(turn["parent_key"], COLORS["parent"]),
+                                                     (turn["trial_key"], COLORS["candidate"])])
     view.set_title(f"Same screen at {frame/20:.1f} seconds", fontsize=11)
     chart.set(xlim=(0,10), ylim=(0, max(result["selected"]["peak"]["score"],result["candidate"]["peak"]["score"])*1.12),
               xlabel="Game minutes", ylabel="Best score so far")

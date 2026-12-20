@@ -22,6 +22,8 @@ For an offline test I bypassed just the candidate’s adjacent-stair override. I
 
 [Original pictures and decisions](references.json) · [Registered sequence](../remaining-qualification.md)
 
+A separately frozen player turned right at that same April 17 junction and finished at 352. All 2,999 pictures and moves matched the installed version. [See the detour and each life's score](../three-move-detour/)
+
 The recorder also reproduced the entire April 24 game offline. One partial board cost 685 bytes and extended the replay from 679 to all 2,999 actions. [How to reproduce all 2,999 decisions](partial-readings/)
 
 Recheck the original pictures, identities, scores and controls with `python check.py april-regression` and `python check.py september-regression`. Use `python check.py april-17` for the third board using Pillow and Polars. [Verifier](check.py) · [Figure source](figure.py)
