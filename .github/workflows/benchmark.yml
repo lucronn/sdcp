@@ -172,6 +172,8 @@ jobs:
           "$py" "$detour/fresh-boards/test_opening.py"
           "$py" "$detour/low-charge/study.py" audit > "$RUNNER_TEMP/detour-low-charge.json"
           diff -u "$detour/low-charge/results.json" "$RUNNER_TEMP/detour-low-charge.json"
+          "$py" "$detour/food-value/study.py" audit > "$RUNNER_TEMP/detour-food-value.json"
+          diff -u "$detour/food-value/results.json" "$RUNNER_TEMP/detour-food-value.json"
           "$py" "$independent/games.py" selection > "$RUNNER_TEMP/maze-independent-selection.json"
           diff -u "$independent/selection.json" "$RUNNER_TEMP/maze-independent-selection.json"
           "$py" "$independent/first_life.py" > "$RUNNER_TEMP/maze-independent-battery.json"

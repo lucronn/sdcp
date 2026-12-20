@@ -62,8 +62,8 @@ def test_ids(out):
     write(out, sorted(result.successes))
 
 
-def run(project, kit, book, archive, manifest, output):
-    ids = json.loads((HERE.parent / "identity.json").read_bytes())
+def run(project, kit, book, archive, manifest, output, identity=None):
+    ids = json.loads((identity or HERE.parent / "identity.json").read_bytes())
     assert digest(book.read_bytes()) == ids["candidate"]
     hashes = json.loads(manifest.read_bytes())
     output.mkdir(exist_ok=False)
@@ -122,6 +122,8 @@ if __name__ == "__main__":
         subparser = sub.add_parser(command)
         for field in fields:
             subparser.add_argument(field, type=lambda p: Path(p).resolve())
+        if command == "run":
+            subparser.add_argument("--identity", type=Path)
     options = vars(parser.parse_args())
     command = options.pop("command")
     {"freeze": freeze, "ids": test_ids, "run": run}[command](**options)

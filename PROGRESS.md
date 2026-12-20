@@ -1,5 +1,9 @@
 # Progress log
 
+## The maze agent matched all eight recorded routes
+
+At low charge, I let the route planner keep its move when one flower is worth more than the next floor. The new notebook matched **23,992 of 23,992** controls across eight exposed boards. The previous version missed June 8 on turn 275. These are replay results. The next test is one live game each on April 11 and June 8. [Replay receipts and registered live targets](benchmarks/maze-bank-stairs/nearby-flower/exact-reader/independent/exit-reserve/short-rescue/three-move-detour/food-value/protocol.md)
+
 ## Two fresh boards split the maze result
 
 My challenger scored **6,402 to 5,551** on April 11, then **462 to 1,911** on June 8. Every one of the **11,996 scheduled moves** arrived. At April's first different move, the challenger turned down, picked up food and survived five more floors. On June it took the stairs for a ten-point gain on its first life. The installed player earned its winning score four lives later. I kept the installed notebook. [Both original junctions, score histories and recordings](benchmarks/maze-bank-stairs/nearby-flower/exact-reader/independent/exit-reserve/short-rescue/three-move-detour/fresh-boards/)

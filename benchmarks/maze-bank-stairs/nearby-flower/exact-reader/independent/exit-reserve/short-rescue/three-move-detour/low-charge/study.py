@@ -25,17 +25,20 @@ WALK = run_path(str(TRIAL.parents[6] / "maze-exits/maze_pixels.py"))["walking_di
 BOARDS = tuple(CROSS["OPENINGS"]) + ("july", "november", "june", "april-11", "june-08")
 
 
-def build(parent, output):
+def build(parent, output, *, replacements=None):
     prior = json.loads((TRIAL / "identity.json").read_bytes())
     assert sha256(parent.read_bytes()).hexdigest() == prior["candidate"]
     book = json.loads(parent.read_bytes())
     agent, = [cell for cell in book["cells"] if cell["id"] == "agent"]
     magic, source = "".join(agent["source"]).split("\n", 1)
     assert sha256(source.encode()).hexdigest() == prior["agent_sha256"]
-    old = "if proposed not in DUNGEON_KEYS or not 2 <= charge <= 24:"
-    new = old.replace("2 <=", "8 <=")
-    assert source.count(old) == 1
-    source = source.replace(old, new)
+    if replacements is None:
+        old = "if proposed not in DUNGEON_KEYS or not 2 <= charge <= 24:"
+        replacements = [(old, old.replace("2 <=", "8 <="))]
+    for old, new in replacements:
+        if source.count(old) != 1:
+            raise ValueError("Expected exactly one frozen source location")
+        source = source.replace(old, new)
     compile(source, "agent.py", "exec")
     agent["source"] = (magic + "\n" + source).splitlines(keepends=True)
     payload = (json.dumps(book, indent=1) + "\n").encode()
@@ -75,8 +78,8 @@ def inputs(board):
             yield root
 
 
-def play(book, kit, role):
-    identity = json.loads(((TRIAL if role == "previous" else HERE) / "identity.json").read_bytes())
+def play(book, kit, role, *, folder=HERE):
+    identity = json.loads(((TRIAL if role == "previous" else folder) / "identity.json").read_bytes())
     expected = STUDY["PAIRS"]["identities"]()
     results = {}
     with TemporaryDirectory() as temp:
@@ -94,11 +97,12 @@ def play(book, kit, role):
     return results
 
 
-def audit():
-    trials = {role: json.loads((HERE / (role + ".json")).read_bytes()) for role in ("previous", "cutoff")}
-    tested = {role: json.loads(((TRIAL if role == "previous" else HERE) / "identity.json").read_bytes())["candidate"]
+def audit(*, folder=HERE, challenger="cutoff"):
+    trials = {"previous": json.loads((HERE / "previous.json").read_bytes()),
+              challenger: json.loads((folder / (challenger + ".json")).read_bytes())}
+    tested = {role: json.loads(((TRIAL if role == "previous" else folder) / "identity.json").read_bytes())["candidate"]
               for role in trials}
-    assert tested["previous"] == json.loads((HERE / "identity.json").read_bytes())["parent"]
+    assert tested["previous"] == json.loads((folder / "identity.json").read_bytes())["parent"]
     assert all(set(reports) == set(BOARDS) for reports in trials.values())
     recorded_ids = STUDY["PAIRS"]["identities"]()
     scores = {}
@@ -139,7 +143,7 @@ def audit():
                     assert report["status"] in ("unavailable_scene", "unavailable_jpeg", "missing_delivery")
         scores[board] = result
     return dict(notebooks=tested, games=scores,
-                eligible_for_live_qualification=all(r["cutoff"]["status"] == "matched" for r in scores.values()))
+                eligible_for_live_qualification=all(r[challenger]["status"] == "matched" for r in scores.values()))
 
 
 if __name__ == "__main__":
