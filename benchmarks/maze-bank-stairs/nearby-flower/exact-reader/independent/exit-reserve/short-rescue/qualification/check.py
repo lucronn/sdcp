@@ -62,9 +62,11 @@ def april_reference(day, games):
     reference = {"notebook": ids["candidate"], "peak": old["peak"]}
     for role, (summary, rows, _, _) in games.items():
         assert old["seed"] == summary["seed"] and old["opening_walls_sha256"] == summary["opening_walls_sha256"]
+        comparison = PAIR["forks"](previous, rows)
         reference[role] = dict(score_difference=summary["peak"]["score"] - old["peak"]["score"],
                                matching_pictures_and_actions=matching_turns(previous, rows),
-                               identical_prefix=PAIR["forks"](previous, rows)["identical_prefix"])
+                               identical_prefix=comparison["identical_prefix"],
+                               first_changed_reply_on_shared_picture=comparison["first_changed_reply_on_shared_picture"])
     return reference
 
 
