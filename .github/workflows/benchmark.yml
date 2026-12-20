@@ -66,6 +66,18 @@ jobs:
           py="$RUNNER_TEMP/practice-timing/bin/python"
           "$py" -m unittest discover -s "$study" -p test_notebook_imports.py -k missing_method_local_export
           "$py" "$study/package-check/check.py"
+      - name: Verify paired maze requests, gateway clocks and full-message replays
+        run: |
+          study=benchmarks/maze-flower-on-battery-route/current-notebook/route-only/late-reply/request-pairs
+          "$RUNNER_TEMP/practice-timing/bin/python" "$study/check.py" > "$RUNNER_TEMP/maze-request-pairs.json"
+          diff -u "$study/results.json" "$RUNNER_TEMP/maze-request-pairs.json"
+      - name: Check repeated maze pictures and the installed practice readers
+        run: |
+          study=benchmarks/maze-flower-on-battery-route/current-notebook/route-only/late-reply/request-pairs/repeated-pictures
+          py="$RUNNER_TEMP/practice-timing/bin/python"
+          "$py" -m unittest discover -s "$study" -p test_practice_maze_picture.py
+          "$py" "$study/check.py" > "$RUNNER_TEMP/maze-reader-reuse.json"
+          diff -u "$study/results.json" "$RUNNER_TEMP/maze-reader-reuse.json"
       - name: Recheck a callback error that the organizer accepted as a skip
         run: |
           study=benchmarks/submission-output/public-roster

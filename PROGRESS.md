@@ -1,5 +1,11 @@
 # Progress log
 
+## The maze observer reads an identical picture once
+
+The maze supplied 149 pictures in 30 seconds. Twenty-four repeated the preceding picture exactly. Reusing the visual reading cut the observer’s CPU time by **13.4% on Mac and 13.8% on the VPS**. Every counter, board cell and receipt-based terrain correction matched. [Implementation and paired measurements](benchmarks/maze-flower-on-battery-route/current-notebook/route-only/late-reply/request-pairs/repeated-pictures/)
+
+I also caught two turns where the player saw the same picture and chose the same left arrow. Preparing one request took **0.69 ms**. The other took **1,454 ms**. Fresh diagnostics delivered all **2,098 scheduled turns** and saved complete requests for replay. The original stall remains unexplained. [Picture and timings](benchmarks/maze-flower-on-battery-route/current-notebook/route-only/late-reply/request-pairs/same-picture.png) · [Captured requests](benchmarks/maze-flower-on-battery-route/current-notebook/route-only/late-reply/request-pairs/)
+
 ## Five more maze floors, four missed turns
 
 At 5:53 on the July practice board, both players had seven charge left. The selected player went left and ran out. The corrected player went down, found three refills and reached floor 54. Its score rose from **3,577 to 4,266**. [See the turn and both scores](benchmarks/maze-flower-on-battery-route/current-notebook/route-only/maze-comparison.png)

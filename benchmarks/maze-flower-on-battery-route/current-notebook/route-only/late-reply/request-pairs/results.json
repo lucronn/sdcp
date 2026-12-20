@@ -1,0 +1,593 @@
+{
+  "historical": {
+    "pair": {
+      "6684": {
+        "jpeg": "7ce6d243005921ad6d3977fd6ce0efa2bc1e565e22a98007b76c6f7defe04b9b",
+        "picture_bytes": 465439,
+        "action": [
+          "press_key",
+          {
+            "key": "ArrowLeft"
+          }
+        ],
+        "prepare_ms": 0.687,
+        "cpu_ms": 0.682,
+        "round_trip_ms": 65.01
+      },
+      "6688": {
+        "jpeg": "7ce6d243005921ad6d3977fd6ce0efa2bc1e565e22a98007b76c6f7defe04b9b",
+        "picture_bytes": 465439,
+        "action": [
+          "press_key",
+          {
+            "key": "ArrowLeft"
+          }
+        ],
+        "prepare_ms": 1454.437,
+        "cpu_ms": 195.569,
+        "round_trip_ms": 1579.017
+      }
+    },
+    "turns": 2971,
+    "identical_adjacent_pictures": 611,
+    "preparation_ms": {
+      "median": 0.297,
+      "p95": 0.985,
+      "maximum": 1454.437
+    }
+  },
+  "hosts": {
+    "mac": {
+      "scheduled": 1799,
+      "delivered": 1799,
+      "missing_frames": [],
+      "agent_errors": 0,
+      "dropped": 0,
+      "refused": 0,
+      "pictured_score": 3626,
+      "floor": 49,
+      "build_wall_ms": {
+        "median": 0.271,
+        "p95": 0.651,
+        "maximum": 3.53
+      },
+      "build_cpu_ms": {
+        "median": 0.271,
+        "p95": 0.6,
+        "maximum": 1.647
+      },
+      "labels": {
+        "slowest": 792,
+        "preceding": 788,
+        "6684": 6684,
+        "6688": 6688
+      },
+      "samples": {
+        "788": {
+          "wire_bytes": 2295650,
+          "wire_sha256": "bd33c4bc38a81880c6e5d769700a9d85c67004ced6330943885d07837ff00858",
+          "picture_bytes": 456802,
+          "jpeg": "92f3759d0e4b7a536e0c4a0a14356b03fac9dec4a76deae601d529b606465a7f",
+          "strip_bytes": {
+            "frames": 1827208,
+            "history": 0
+          },
+          "strip_counts": {
+            "frames": 4,
+            "history": 0
+          },
+          "action": [
+            "skip",
+            {}
+          ],
+          "next_frame": 792,
+          "next_ack": {
+            "tool": "skip",
+            "ok": true,
+            "error": null,
+            "received_frame": 789,
+            "run_frame": 789,
+            "wall_latency_s": 0.005,
+            "frame": 792
+          },
+          "round_trip_ms": 5.134,
+          "gateway_prepare_ms": 1.072,
+          "spans_ms": {
+            "build": {
+              "wall": 1.042,
+              "thread_cpu": 0.456,
+              "process_cpu": 0.457
+            },
+            "catalog_and_dispatch": {
+              "wall": 0.717,
+              "thread_cpu": 0.207,
+              "process_cpu": 0.207
+            },
+            "frames": {
+              "wall": 0.091,
+              "thread_cpu": 0.082,
+              "process_cpu": 0.082
+            },
+            "history": {
+              "wall": 0.002,
+              "thread_cpu": 0.002,
+              "process_cpu": 0.001
+            },
+            "other_builder": {
+              "wall": 0.232,
+              "thread_cpu": 0.166,
+              "process_cpu": 0.167
+            }
+          },
+          "process_resource_deltas": {
+            "ru_minflt": 0,
+            "ru_majflt": 0,
+            "ru_nvcsw": 0,
+            "ru_nivcsw": 7
+          },
+          "gateway_gc_overlap_ms": 0.0,
+          "replay_wall_ms": {
+            "median": 0.201,
+            "p95": 0.272,
+            "maximum": 0.293
+          },
+          "replay_cpu_ms": {
+            "median": 0.201,
+            "p95": 0.254,
+            "maximum": 0.283
+          }
+        },
+        "792": {
+          "wire_bytes": 2392095,
+          "wire_sha256": "e02a39cb6c2afac64bab5f1e405ded5eb24ea3e404e3cd09c0fffd86d5c98cf7",
+          "picture_bytes": 476059,
+          "jpeg": "6471e9078f9988e01b1c40f09c629c97ec8d0c7779888851a505cef377a00ac3",
+          "strip_bytes": {
+            "frames": 1904521,
+            "history": 0
+          },
+          "strip_counts": {
+            "frames": 4,
+            "history": 0
+          },
+          "action": [
+            "press_key",
+            {
+              "key": "ArrowDown"
+            }
+          ],
+          "next_frame": 796,
+          "next_ack": {
+            "tool": "press_key",
+            "ok": true,
+            "error": null,
+            "received_frame": 795,
+            "run_frame": 795,
+            "wall_latency_s": 0.059,
+            "frame": 796
+          },
+          "round_trip_ms": 58.986,
+          "gateway_prepare_ms": 4.347,
+          "spans_ms": {
+            "build": {
+              "wall": 3.53,
+              "thread_cpu": 0.61,
+              "process_cpu": 0.619
+            },
+            "catalog_and_dispatch": {
+              "wall": 0.184,
+              "thread_cpu": 0.184,
+              "process_cpu": 0.184
+            },
+            "frames": {
+              "wall": 2.89,
+              "thread_cpu": 0.111,
+              "process_cpu": 0.121
+            },
+            "history": {
+              "wall": 0.007,
+              "thread_cpu": 0.006,
+              "process_cpu": 0.006
+            },
+            "other_builder": {
+              "wall": 0.449,
+              "thread_cpu": 0.309,
+              "process_cpu": 0.308
+            }
+          },
+          "process_resource_deltas": {
+            "ru_minflt": 0,
+            "ru_majflt": 0,
+            "ru_nvcsw": 0,
+            "ru_nivcsw": 8
+          },
+          "gateway_gc_overlap_ms": 0.0,
+          "replay_wall_ms": {
+            "median": 0.196,
+            "p95": 0.222,
+            "maximum": 0.226
+          },
+          "replay_cpu_ms": {
+            "median": 0.195,
+            "p95": 0.221,
+            "maximum": 0.225
+          }
+        },
+        "6684": {
+          "wire_bytes": 2395162,
+          "wire_sha256": "d7f4e9a8ab68dfa56e7d00b4692d8e923cf4c0a64f667b1c08d508e6a2dfb97e",
+          "picture_bytes": 476842,
+          "jpeg": "48d6d22e8795e6891656055f3038b12f5aa875a71183b601db8a0e08c135fb24",
+          "strip_bytes": {
+            "frames": 1906686,
+            "history": 0
+          },
+          "strip_counts": {
+            "frames": 4,
+            "history": 0
+          },
+          "action": [
+            "skip",
+            {}
+          ],
+          "next_frame": 6688,
+          "next_ack": {
+            "tool": "skip",
+            "ok": true,
+            "error": null,
+            "received_frame": 6685,
+            "run_frame": 6685,
+            "wall_latency_s": 0.014,
+            "frame": 6688
+          },
+          "round_trip_ms": 14.063,
+          "gateway_prepare_ms": 0.571,
+          "spans_ms": {
+            "build": {
+              "wall": 0.539,
+              "thread_cpu": 0.533,
+              "process_cpu": 0.539
+            },
+            "catalog_and_dispatch": {
+              "wall": 0.195,
+              "thread_cpu": 0.195,
+              "process_cpu": 0.201
+            },
+            "frames": {
+              "wall": 0.087,
+              "thread_cpu": 0.081,
+              "process_cpu": 0.08
+            },
+            "history": {
+              "wall": 0.003,
+              "thread_cpu": 0.003,
+              "process_cpu": 0.002
+            },
+            "other_builder": {
+              "wall": 0.254,
+              "thread_cpu": 0.253,
+              "process_cpu": 0.256
+            }
+          },
+          "process_resource_deltas": {
+            "ru_minflt": 0,
+            "ru_majflt": 0,
+            "ru_nvcsw": 0,
+            "ru_nivcsw": 3
+          },
+          "gateway_gc_overlap_ms": 0.0,
+          "replay_wall_ms": {
+            "median": 0.203,
+            "p95": 0.479,
+            "maximum": 0.705
+          },
+          "replay_cpu_ms": {
+            "median": 0.202,
+            "p95": 0.457,
+            "maximum": 0.703
+          }
+        },
+        "6688": {
+          "wire_bytes": 2401840,
+          "wire_sha256": "4055ed54c93aa223937f9d4916e9698422b02b79a272e6af1c06c35d055cb6d5",
+          "picture_bytes": 478225,
+          "jpeg": "6da898d61eac7ac35900c9633542bcf276b788bbf14e20038ee97a738ef48162",
+          "strip_bytes": {
+            "frames": 1912100,
+            "history": 0
+          },
+          "strip_counts": {
+            "frames": 4,
+            "history": 0
+          },
+          "action": [
+            "press_key",
+            {
+              "key": "ArrowUp"
+            }
+          ],
+          "next_frame": 6692,
+          "next_ack": {
+            "tool": "press_key",
+            "ok": true,
+            "error": null,
+            "received_frame": 6689,
+            "run_frame": 6689,
+            "wall_latency_s": 0.011,
+            "frame": 6692
+          },
+          "round_trip_ms": 10.7,
+          "gateway_prepare_ms": 0.382,
+          "spans_ms": {
+            "build": {
+              "wall": 0.363,
+              "thread_cpu": 0.363,
+              "process_cpu": 0.363
+            },
+            "catalog_and_dispatch": {
+              "wall": 0.187,
+              "thread_cpu": 0.187,
+              "process_cpu": 0.187
+            },
+            "frames": {
+              "wall": 0.052,
+              "thread_cpu": 0.052,
+              "process_cpu": 0.052
+            },
+            "history": {
+              "wall": 0.002,
+              "thread_cpu": 0.002,
+              "process_cpu": 0.002
+            },
+            "other_builder": {
+              "wall": 0.122,
+              "thread_cpu": 0.122,
+              "process_cpu": 0.122
+            }
+          },
+          "process_resource_deltas": {
+            "ru_minflt": 0,
+            "ru_majflt": 0,
+            "ru_nvcsw": 0,
+            "ru_nivcsw": 0
+          },
+          "gateway_gc_overlap_ms": 0.114,
+          "replay_wall_ms": {
+            "median": 0.184,
+            "p95": 0.2,
+            "maximum": 0.205
+          },
+          "replay_cpu_ms": {
+            "median": 0.183,
+            "p95": 0.2,
+            "maximum": 0.204
+          }
+        }
+      },
+      "changed_observation_fields": {
+        "preceding_slowest": [
+          "elapsed_s",
+          "frame",
+          "frames",
+          "held",
+          "image",
+          "info",
+          "last_action",
+          "program",
+          "program_left_s"
+        ],
+        "6684_6688": [
+          "elapsed_s",
+          "frame",
+          "frames",
+          "held",
+          "image",
+          "info",
+          "last_action",
+          "program",
+          "program_left_s"
+        ]
+      },
+      "historical_matches": {
+        "6684": {
+          "same_picture": false,
+          "same_action": false
+        },
+        "6688": {
+          "same_picture": false,
+          "same_action": false
+        }
+      }
+    },
+    "linux": {
+      "scheduled": 299,
+      "delivered": 299,
+      "missing_frames": [],
+      "agent_errors": 0,
+      "dropped": 0,
+      "refused": 0,
+      "pictured_score": 96,
+      "floor": 8,
+      "build_wall_ms": {
+        "median": 0.737,
+        "p95": 2.14,
+        "maximum": 16.594
+      },
+      "build_cpu_ms": {
+        "median": 0.725,
+        "p95": 1.004,
+        "maximum": 6.41
+      },
+      "labels": {
+        "slowest": 460,
+        "preceding": 456
+      },
+      "samples": {
+        "456": {
+          "wire_bytes": 2337438,
+          "wire_sha256": "d87f401f5a652aad9984e2288e25b19b400c122588ff679e9be783e0d727bc28",
+          "picture_bytes": 465207,
+          "jpeg": "4bf83117275df48d375b4ff7aa42165ca66b8dc8334ffc68381142ea38c538a0",
+          "strip_bytes": {
+            "frames": 1860716,
+            "history": 0
+          },
+          "strip_counts": {
+            "frames": 4,
+            "history": 0
+          },
+          "action": [
+            "press_key",
+            {
+              "key": "ArrowLeft"
+            }
+          ],
+          "next_frame": 460,
+          "next_ack": {
+            "tool": "press_key",
+            "ok": true,
+            "error": null,
+            "received_frame": 458,
+            "run_frame": 458,
+            "wall_latency_s": 0.029,
+            "frame": 460
+          },
+          "round_trip_ms": 28.728,
+          "gateway_prepare_ms": 0.687,
+          "spans_ms": {
+            "build": {
+              "wall": 0.652,
+              "thread_cpu": 0.652,
+              "process_cpu": 0.652
+            },
+            "catalog_and_dispatch": {
+              "wall": 0.142,
+              "thread_cpu": 0.142,
+              "process_cpu": 0.142
+            },
+            "frames": {
+              "wall": 0.193,
+              "thread_cpu": 0.193,
+              "process_cpu": 0.192
+            },
+            "history": {
+              "wall": 0.004,
+              "thread_cpu": 0.004,
+              "process_cpu": 0.004
+            },
+            "other_builder": {
+              "wall": 0.313,
+              "thread_cpu": 0.313,
+              "process_cpu": 0.314
+            }
+          },
+          "process_resource_deltas": {
+            "ru_minflt": 0,
+            "ru_majflt": 0,
+            "ru_nvcsw": 0,
+            "ru_nivcsw": 0
+          },
+          "gateway_gc_overlap_ms": 0.0,
+          "replay_wall_ms": {
+            "median": 0.513,
+            "p95": 0.636,
+            "maximum": 0.679
+          },
+          "replay_cpu_ms": {
+            "median": 0.51,
+            "p95": 0.633,
+            "maximum": 0.676
+          }
+        },
+        "460": {
+          "wire_bytes": 2336700,
+          "wire_sha256": "6ddba594a17d156afac52b8a1ad8eda7ed3afd993a8cf0c08e959f235ce0eff9",
+          "picture_bytes": 464922,
+          "jpeg": "1288683abaa57090b39d06175f6b73e0293af2f31f23339e38b0e255f3497167",
+          "strip_bytes": {
+            "frames": 1860140,
+            "history": 0
+          },
+          "strip_counts": {
+            "frames": 4,
+            "history": 0
+          },
+          "action": [
+            "skip",
+            {}
+          ],
+          "next_frame": 464,
+          "next_ack": {
+            "tool": "skip",
+            "ok": true,
+            "error": null,
+            "received_frame": 462,
+            "run_frame": 462,
+            "wall_latency_s": 0.064,
+            "frame": 464
+          },
+          "round_trip_ms": 63.637,
+          "gateway_prepare_ms": 16.645,
+          "spans_ms": {
+            "build": {
+              "wall": 16.594,
+              "thread_cpu": 6.186,
+              "process_cpu": 6.427
+            },
+            "catalog_and_dispatch": {
+              "wall": 0.197,
+              "thread_cpu": 0.197,
+              "process_cpu": 0.197
+            },
+            "frames": {
+              "wall": 0.932,
+              "thread_cpu": 0.932,
+              "process_cpu": 0.932
+            },
+            "history": {
+              "wall": 0.007,
+              "thread_cpu": 0.007,
+              "process_cpu": 0.006
+            },
+            "other_builder": {
+              "wall": 15.457,
+              "thread_cpu": 5.05,
+              "process_cpu": 5.291
+            }
+          },
+          "process_resource_deltas": {
+            "ru_minflt": 455,
+            "ru_majflt": 0,
+            "ru_nvcsw": 5,
+            "ru_nivcsw": 5
+          },
+          "gateway_gc_overlap_ms": 0.0,
+          "replay_wall_ms": {
+            "median": 0.528,
+            "p95": 0.589,
+            "maximum": 0.773
+          },
+          "replay_cpu_ms": {
+            "median": 0.525,
+            "p95": 0.586,
+            "maximum": 0.77
+          }
+        }
+      },
+      "changed_observation_fields": {
+        "preceding_slowest": [
+          "elapsed_s",
+          "frame",
+          "frames",
+          "held",
+          "image",
+          "info",
+          "last_action",
+          "program",
+          "program_left_s"
+        ]
+      },
+      "historical_matches": {}
+    }
+  }
+}

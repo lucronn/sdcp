@@ -1,0 +1,35 @@
+--- a/practice_notebook.py
++++ b/practice_notebook.py
+@@ -140,6 +140,7 @@
+         self.cave_dialog_read = False
+         if game == 'blarglike':
+             from dungeon_feedback import ArrowFeedback
++            from practice_maze_picture import MazePictureReader
+             self.feedback = ArrowFeedback()
+             if maze_motion:
+                 from maze_motion import FlowerMotion
+@@ -148,6 +149,7 @@
+                 self.terrain_evidence = TerrainEvidence(folder)
+                 self.maze_motion = FlowerMotion(folder)
+                 self.maze_readings = WitnessReadings()
++            self.maze_pictures = MazePictureReader(self.maze_readings if maze_motion else None)
+         if game == 'cavebots':
+             from cave_practice import BattleIntervals, BuildReadback
+             self.builds = BuildReadback()
+@@ -190,12 +192,13 @@
+         if (reply.get('meta') or {}).get('error'):
+             row['agent_error'] = reply['meta']['error']
+         if self.game == 'blarglike':
+-            from dungeon_movement import pictured_hud
+-            hud = pictured_hud(jpeg)
++            hud, scene = self.maze_pictures.read(jpeg)
+             if self.maze_motion is not None:
+                 from maze_motion import board
+                 receipt = packet.get('last_action') or {}
+-                cells, scene_hud = self.maze_readings.observe(jpeg, frame, packet.get('grid_frames'), receipt)
++                cells, scene_hud = scene
++                cells = self.maze_readings.terrain.resolve(
++                    self.maze_readings.terrain_view, cells, scene_hud, frame, packet.get('grid_frames'), receipt)
+                 if self.maze_readings.terrain.changes:
+                     row['terrain_corrections'] = self.maze_readings.terrain.changes
+                 eligible = scene_hud == hud and not receipt.get('dropped') and not receipt.get('error')
