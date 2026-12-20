@@ -1,5 +1,16 @@
 # One notebook matched both live maze targets
 
+## One win and one tie on independent boards
+
+| First attempts | Installed | Challenger | Difference |
+| --- | ---: | ---: | ---: |
+| December 11 | 1,260 | 1,260 | 0 |
+| June 19 | 4,134 | **4,872** | **+738** |
+
+Both notebooks answered all 2,999 scheduled turns in each of their four ten-minute games. On December 11 every picture and move matched. June 19 first split after 1,873 identical turns. On floor 53 the installed player went left. The challenger went down, picked up food, and reached floor 58. The two drawn openings had distinct wall layouts, and both differed from all eight exposed boards. [December receipts](december-11.json) · [June receipts and first different move](june-19.json)
+
+![Independent maze score histories and pictures from the original organizer runs](independent-scores.png)
+
 In two live ten-minute organizer games, the new player kept the April gain and recovered **1,449 points** lost in June. It delivered all **5,998 controls**. Every picture and move matched the stronger earlier game for that date.
 
 | Practice board | Installed player | Earlier trial | New trial |

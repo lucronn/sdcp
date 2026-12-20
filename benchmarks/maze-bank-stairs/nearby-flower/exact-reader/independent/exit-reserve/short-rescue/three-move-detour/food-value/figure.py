@@ -1,9 +1,11 @@
 """Plot the observed scores and the new player's score screens from the two live games."""
+import argparse
 from hashlib import sha256
 from io import BytesIO
 import json
 from math import ceil
 from pathlib import Path
+from runpy import run_path
 import tarfile
 
 import matplotlib
@@ -49,4 +51,11 @@ def draw():
 
 
 if __name__ == "__main__":
-    draw()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--independent", action="store_true")
+    if parser.parse_args().independent:
+        run_path(str(HERE.parent / "fresh-boards/figure.py"))["draw"](
+            folder=HERE, boards=(("december-11", "December 11"), ("june-19", "June 19")),
+            heading="Two independent maze boards", output="independent-scores.png")
+    else:
+        draw()

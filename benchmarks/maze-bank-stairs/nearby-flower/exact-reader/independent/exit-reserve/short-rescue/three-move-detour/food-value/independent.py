@@ -9,6 +9,7 @@ from runpy import run_path
 HERE = Path(__file__).resolve().parent
 CHECK = run_path(str(HERE.parents[1] / "qualification/check.py"))
 SLOTS = ("december-11", "june-19")
+HOLDOUT = "december-holdout"
 
 
 def read(path):
@@ -40,7 +41,15 @@ def play(board, project, kit, installed, candidate, work):
         assert receipt["passed"] and receipt["notebook"] == ids["candidate"]
     circuit = read(HERE / "circuits.json")
     assert circuit["passed"] and circuit["notebook"] == ids["candidate"] and circuit["delivered"] == 2384
-    order = ("parent", "candidate") if board == SLOTS[0] else ("candidate", "parent")
+    if board == HOLDOUT:
+        for slot in SLOTS:
+            paired = read(HERE / f"{slot}.json")
+            assert paired["passed"] and paired["day"] == days[slot]
+            for role in ("parent", "candidate"):
+                job = read(HERE / f"{slot}-{role}.job.json")
+                assert job["notebook"] == ids[role] and job["exit"] == 0
+        days[board] = "2026-12-21"
+    order = ("candidate", "parent") if board == SLOTS[1] else ("parent", "candidate")
     for role in order:
         slot = board + "-" + role
         if any((work / (slot + suffix)).exists() for suffix in ("", ".job.json", ".log")):
@@ -50,6 +59,8 @@ def play(board, project, kit, installed, candidate, work):
 
 def audit(board, records):
     ids, days = registration()
+    if board == HOLDOUT:
+        days[board] = "2026-12-21"
     games = {}
     for role in ("parent", "candidate"):
         game = CHECK["PAIR"]["maze_run"](board + "-" + role, role, days[board], folder=records,
@@ -66,11 +77,11 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="mode", required=True)
     start = commands.add_parser("play")
-    start.add_argument("board", choices=SLOTS)
+    start.add_argument("board", choices=(*SLOTS, HOLDOUT))
     for name in ("project", "kit", "installed", "candidate", "work"):
         start.add_argument(name, type=lambda s: Path(s).resolve())
     check = commands.add_parser("audit")
-    check.add_argument("board", choices=SLOTS)
+    check.add_argument("board", choices=(*SLOTS, HOLDOUT))
     check.add_argument("--records", type=Path, default=HERE)
     args = vars(parser.parse_args())
     if args.pop("mode") == "play":

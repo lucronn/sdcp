@@ -18,17 +18,18 @@ COLORS = {"parent": "#724b34", "candidate": "#00746d"}
 ARROWS = {"ArrowUp": "↑", "ArrowLeft": "←", "ArrowDown": "↓", "ArrowRight": "→"}
 
 
-def draw():
+def draw(*, folder=HERE, boards=(("april-11", "April 11"), ("june-08", "June 8")),
+         heading="Two fresh maze boards", output="comparison.png"):
     fig, axes = plt.subplots(2, 2, figsize=(10.8, 6.4), height_ratios=(1.25, 1))
     fig.subplots_adjust(left=.085, right=.965, top=.84, bottom=.095, hspace=.22, wspace=.23)
-    fig.suptitle("Two fresh maze boards", x=.085, y=.975, ha="left", weight="bold", fontsize=21)
-    for col, (board, date) in enumerate((("april-11", "April 11"), ("june-08", "June 8"))):
-        card = json.loads((HERE / f"{board}.json").read_bytes())
+    fig.suptitle(heading, x=.085, y=.975, ha="left", weight="bold", fontsize=21)
+    for col, (board, date) in enumerate(boards):
+        card = json.loads((folder / f"{board}.json").read_bytes())
         screen, plot = axes[:, col]
         fork = card["comparison"]["first_changed_reply_on_shared_picture"]
         second = "parent" if card["first"] == "candidate" else "candidate"
         for role, title in (("parent", "Installed"), ("candidate", "Challenger")):
-            with tarfile.open(HERE / f"{board}-{role}.tar.xz") as archive:
+            with tarfile.open(folder / f"{board}-{role}.tar.xz") as archive:
                 rows = list(map(json.loads, archive.extractfile("turns.jsonl")))
                 practice = json.load(archive.extractfile("practice.json"))
                 peak = practice["practice_score"]["picture"]
@@ -48,8 +49,15 @@ def draw():
                     assert sha256(pic).hexdigest() == fork["jpeg_sha256"]
                     row = next(r for r in rows if r["frame"] == frame)
                     directions = [(fork["parent_key"], COLORS["parent"]), (fork["trial_key"], COLORS["candidate"])]
-                    JUNCTION(screen, pic, row["maze_tiles"], directions)
-                    caption = f"{frame / 20:g}s   ·   Installed {ARROWS[fork['parent_key']]}   Challenger {ARROWS[fork['trial_key']]}"
+                    if row.get("maze_tiles") and all(key in ARROWS for key, color in directions):
+                        JUNCTION(screen, pic, row["maze_tiles"], directions)
+                    else:
+                        with Image.open(BytesIO(pic)) as image:
+                            screen.imshow(image, interpolation="lanczos")
+                    def label(key, role):
+                        return ARROWS.get(key) or key or fork["actions"][role]["action"][0]
+                    caption = (f"{frame / 20:g}s   ·   Installed {label(fork['parent_key'], 'selected')}   "
+                               f"Challenger {label(fork['trial_key'], 'candidate')}")
                 elif not fork and role == "candidate":
                     pic = archive.extractfile(peak["image"]).read()
                     assert sha256(pic).hexdigest() == peak["sha256"]
@@ -66,7 +74,7 @@ def draw():
         plot.spines[["top", "right"]].set_visible(False)
         plot.grid(axis="y", alpha=.16)
         plot.legend(loc="upper left", frameon=False, fontsize=9)
-    fig.savefig(HERE / "comparison.png", dpi=145, facecolor="white")
+    fig.savefig(folder / output, dpi=145, facecolor="white")
     plt.close(fig)
 
 
