@@ -23,6 +23,10 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      revision: ${{ steps.identity.outputs.revision }}
+      page: ${{ steps.identity.outputs.page }}
+      catalog: ${{ steps.identity.outputs.catalog }}
     permissions:
       contents: read
       issues: read
@@ -56,6 +60,13 @@ jobs:
           "$py" -m pip install -r site/requirements.txt
           "$py" site/build.py "$RUNNER_TEMP/tracker"
           "$py" site/check.py "$RUNNER_TEMP/tracker"
+      - id: identity
+        name: Record the built revision and public document hashes
+        working-directory: ${{ runner.temp }}/tracker
+        run: |
+          echo "revision=$(git -C "$GITHUB_WORKSPACE" rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          echo "page=$(sha256sum index.html | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+          echo "catalog=$(sha256sum catalog.json | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-pages-artifact@v5
         with:
           path: ${{ runner.temp }}/tracker
@@ -63,6 +74,7 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     permissions:
+      contents: read
       pages: write
       id-token: write
     environment:
@@ -71,3 +83,15 @@ jobs:
     steps:
       - id: publish
         uses: actions/deploy-pages@v5
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.build.outputs.revision }}
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /site/check_live.py
+      - name: Verify the live page, catalog and every recording and poster
+        timeout-minutes: 10
+        env:
+          TRACKER_URL: ${{ steps.publish.outputs.page_url }}
+          PAGE_HASH: ${{ needs.build.outputs.page }}
+          CATALOG_HASH: ${{ needs.build.outputs.catalog }}
+        run: python3 site/check_live.py "$TRACKER_URL" "$PAGE_HASH" "$CATALOG_HASH" >> "$GITHUB_STEP_SUMMARY"

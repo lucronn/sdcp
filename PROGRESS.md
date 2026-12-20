@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Four short games, three minutes saved on Linux
+
+The same notebook played four 30-second games in **3m 20s on a dedicated ARM Linux VM**, down from **6m 19s on the shared x86 VPS desktop**. Cavebots went from 89 wall seconds to 32. Both hosts delivered all 596 scheduled replies and the same number of controls and skips in every game. The two hosts use different processors and software renderers. [Times, setup and original organizer files](benchmarks/submission-output/public-roster/owned-reader/arm-linux/)
+
+![Wall seconds for each 30-second game on the x86 VPS desktop and ARM Linux VM](benchmarks/submission-output/public-roster/owned-reader/arm-linux/roster-times.png)
+
 ## Four games through the stock contest gateway
 
 The selected notebook played **all 40 game minutes on Mac**. The organizer applied **11,995 of 11,996 scheduled replies** in 41m 29s. On Linux it applied all 596 replies across four 30-second games, and both notebook save layouts worked. Neither run recorded a refused or dropped control. The public kit returned no raw scores. [Original game files, per-game counts and both saves](benchmarks/submission-output/public-roster/owned-reader/) · [Full-length Linux test](https://github.com/lucronn/sdcp/issues/49)

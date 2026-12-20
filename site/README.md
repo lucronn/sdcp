@@ -4,7 +4,7 @@ A level-two heading in the root `PROGRESS.md` becomes a milestone with a permali
 
 Check in an MP4, WebM, MOV, M4V or GIF, or publish one as a GitHub release asset. The gallery includes all of them, even recordings that have yet to be linked from the journal. Link a recording from a milestone to associate the two explicitly. Release copies with the same SHA-256 as a tracked file share one gallery entry. The site serves the recordings directly and creates a still preview for each.
 
-Pushes to `main`, published release changes, and issue and milestone updates trigger the Pages workflow. A daily refresh also picks up changes to existing release assets. The workflow checks the catalog before deploying. [Live site](https://lucronn.github.io/sdcp/) · [Deployment history](https://github.com/lucronn/sdcp/actions/workflows/pages.yml)
+Pushes to `main`, published release changes, and issue and milestone updates trigger the Pages workflow. A daily refresh also picks up changes to existing release assets. Each deployment checks the live journal and catalog against the build, then requests the first byte of every published recording and poster. The deployment summary lists the revision and counts. [Live site](https://lucronn.github.io/sdcp/) · [Deployment history](https://github.com/lucronn/sdcp/actions/workflows/pages.yml)
 
 To build locally, use Python 3.11 or newer, GitHub CLI with public repository access, and FFmpeg with ffprobe. From the repository root, install `site/requirements.txt` into a virtual environment and run:
 

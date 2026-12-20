@@ -32,6 +32,8 @@ jobs:
           "$py" -m unittest discover -s "$roster/owned-reader" -p test_verify.py
           "$py" "$roster/owned-reader/verify.py" > "$RUNNER_TEMP/stock.json"
           diff -u "$roster/owned-reader/results.json" "$RUNNER_TEMP/stock.json"
+          "$py" "$roster/owned-reader/arm-linux/check.py" --short > "$RUNNER_TEMP/arm.json"
+          diff -u "$roster/owned-reader/arm-linux/results.json" "$RUNNER_TEMP/arm.json"
   racing-owned-masks:
     runs-on: ubuntu-latest
     steps:
