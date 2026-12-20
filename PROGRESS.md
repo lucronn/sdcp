@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Moving a 141 ms pause out of the maze turn
+
+In the previous Linux game, Python spent **141.3 ms** collecting objects while the player was supposed to make a move. The organizer accepted the right arrow but skipped the next picture. I moved one full collection to startup. On the same picture the reply fell from **164.85 ms to 14.25 ms** and the next picture arrived. The Linux repeat took **15.98 ms** on the same picture and answered **596/596** turns. I installed the updated player on Mac and Linux. [Watch the 11-second timing replay](benchmarks/flood-input-recovery/startup/maze-reply.mp4) · [Turn timing and all four games](benchmarks/flood-input-recovery/startup/) · [Experiment record](https://github.com/lucronn/sdcp/issues/66)
+
 ## Recovering when Flood misses a click
 
 I deliberately interrupted the third click on two new *Flood* boards. The old player made two moves and waited. The updated player retried on the next picture, **0.2 seconds of game time later**, and finished in **12 moves** on the small board and **15** on the larger one. I held the update after it answered 595 of 596 turns in a separate Linux practice run. [Watch the 13-second side-by-side](benchmarks/flood-input-recovery/refused-click.mp4) · [Both boards and the missed turn](benchmarks/flood-input-recovery/) · [Open experiment](https://github.com/lucronn/sdcp/issues/66)

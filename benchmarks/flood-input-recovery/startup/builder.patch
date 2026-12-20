@@ -1,0 +1,18 @@
+--- build_submission.py
++++ build_submission.py
+@@ -51,7 +51,14 @@
+ 
+ from kaggle_evaluation.gga.gga_inference_server import GGAInferenceServer
+ 
+-GGAInferenceServer().run()
++import gc
++from time import perf_counter
++
++server = GGAInferenceServer()
++started = perf_counter()
++reclaimed = gc.collect()
++print(f"[SDCP] Startup collection reclaimed {reclaimed} objects in {(perf_counter() - started) * 1000:.3f} ms", flush=True)
++server.run()
+ """
+     return dict(nbformat=4, nbformat_minor=5, metadata={
+         'kernelspec': {'display_name': 'Python 3', 'language': 'python', 'name': 'python3'},

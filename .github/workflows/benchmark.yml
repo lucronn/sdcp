@@ -116,6 +116,8 @@ jobs:
         with:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
+            /benchmarks/decision-timing/decision-thread-gc/source/practice_gc_report.py
+            /benchmarks/maze-intercept-exit/linux-frame-512.jpg
             /benchmarks/flood-input-recovery/
             /benchmarks/submission-output/rehearse.py
             /benchmarks/submission-output/current-trail/check_entry.py
@@ -182,6 +184,22 @@ jobs:
             "$py" "$script.py" > "$scratch/flood-$report.json"
             diff -u "$report.json" "$scratch/flood-$report.json"
           done
+      - name: Reconcile startup collection timing and the Flood release decision
+        working-directory: benchmarks/flood-input-recovery/startup
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          py="$RUNNER_TEMP/tile-env/bin/python"
+          scratch="$RUNNER_TEMP/finish-evidence"
+          for pair in verify:first qualification:qualification release:selection; do
+            script=${pair%:*}
+            report=${pair#*:}
+            "$py" "$script.py" > "$scratch/startup-$report.json"
+            diff -u "$report.json" "$scratch/startup-$report.json"
+          done
+          gh release download maze-linux-frame512-inputs -p maze-linux-frame512-inputs.tar.xz --dir "$scratch"
+          "$py" check_movie.py "$scratch/maze-linux-frame512-inputs.tar.xz" > "$scratch/startup-movie.json"
+          diff -u movie.json "$scratch/startup-movie.json"
   selected-stock-roster:
     runs-on: ubuntu-latest
     steps:

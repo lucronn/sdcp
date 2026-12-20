@@ -1,0 +1,825 @@
+{
+  "parent": "c053b16e39dea8d42f22f5070ec3204fce6f8bd693b05fa0108561bf2b4fa882",
+  "control": "c61bca9b5153718def9c1f32a38e6bcf3c73447848bb26b2d52e7c6bfc07ade8",
+  "candidate": "0b28ab9769e38b9d430ab9095903fd70999251561d921e195ac33006819d7f97",
+  "hosts": {
+    "mac": {
+      "tests": 407,
+      "all_game_turns": [
+        596,
+        596
+      ],
+      "criteria": {
+        "delivery": true,
+        "outcomes": true,
+        "no_full_collections": true,
+        "matched_focal": true,
+        "startup": true
+      },
+      "outcomes": {
+        "off_line": [
+          169,
+          169
+        ],
+        "blarglike": [
+          20,
+          20
+        ],
+        "cavebots": [
+          29.0,
+          29.0
+        ],
+        "asteroid_capitalist": [
+          540,
+          540
+        ]
+      },
+      "control": {
+        "boot": null,
+        "games": {
+          "off_line": {
+            "seed": 3987577535,
+            "delivered": 149,
+            "missing": [],
+            "gaps": [],
+            "errors": 0,
+            "refused": 0,
+            "dropped": 0,
+            "official_errors": 0,
+            "official_drops": 0,
+            "replaced": 0,
+            "value": 169,
+            "unit": "points",
+            "evidence": "pictured racing score",
+            "lower_bound": false,
+            "gateway_score": 0.0
+          },
+          "blarglike": {
+            "seed": 1899057164,
+            "delivered": 149,
+            "missing": [],
+            "gaps": [],
+            "errors": 0,
+            "refused": 0,
+            "dropped": 0,
+            "official_errors": 0,
+            "official_drops": 0,
+            "replaced": 0,
+            "value": 20,
+            "unit": "points",
+            "evidence": "pictured maze score",
+            "lower_bound": false,
+            "gateway_score": 0.0
+          },
+          "cavebots": {
+            "seed": 927553481,
+            "delivered": 149,
+            "missing": [],
+            "gaps": [],
+            "errors": 0,
+            "refused": 0,
+            "dropped": 0,
+            "official_errors": 0,
+            "official_drops": 0,
+            "replaced": 0,
+            "value": 29.0,
+            "unit": "seconds",
+            "evidence": "continuous battle HUD",
+            "lower_bound": true,
+            "gateway_score": 0.0
+          },
+          "asteroid_capitalist": {
+            "seed": 708411611,
+            "delivered": 149,
+            "missing": [],
+            "gaps": [],
+            "errors": 0,
+            "refused": 0,
+            "dropped": 0,
+            "official_errors": 0,
+            "official_drops": 0,
+            "replaced": 0,
+            "value": 540,
+            "unit": "dollars",
+            "evidence": "reconciled cash readings",
+            "lower_bound": false,
+            "gateway_score": 0.0
+          }
+        },
+        "clean": true,
+        "turns": 596,
+        "gaps": [],
+        "costs": {
+          "off_line": {
+            "calls": 149,
+            "counts": [
+              3,
+              1,
+              0
+            ],
+            "full": [],
+            "collection_wall_ms": 2.313,
+            "collection_cpu_ms": 2.292,
+            "callback_total_cpu_ms": 371.866,
+            "callback_total_wall_ms": 376.951,
+            "max_relay_ms": 18.516
+          },
+          "blarglike": {
+            "calls": 149,
+            "counts": [
+              56,
+              5,
+              1
+            ],
+            "full": [
+              {
+                "frame": 64,
+                "wall_ms": 23.326,
+                "cpu_ms": 23.126,
+                "objects": 70
+              }
+            ],
+            "collection_wall_ms": 26.195,
+            "collection_cpu_ms": 25.95,
+            "callback_total_cpu_ms": 668.71,
+            "callback_total_wall_ms": 670.823,
+            "max_relay_ms": 32.503
+          },
+          "cavebots": {
+            "calls": 149,
+            "counts": [
+              4,
+              0,
+              0
+            ],
+            "full": [],
+            "collection_wall_ms": 0.202,
+            "collection_cpu_ms": 0.2,
+            "callback_total_cpu_ms": 216.976,
+            "callback_total_wall_ms": 218.599,
+            "max_relay_ms": 8.172
+          },
+          "asteroid_capitalist": {
+            "calls": 149,
+            "counts": [
+              1,
+              0,
+              0
+            ],
+            "full": [],
+            "collection_wall_ms": 0.086,
+            "collection_cpu_ms": 0.085,
+            "callback_total_cpu_ms": 231.544,
+            "callback_total_wall_ms": 237.762,
+            "max_relay_ms": 9.231
+          }
+        },
+        "focal": {
+          "picture": "5d6552ee4b79fb3e39059d3876cb2e8a73ff9089aa200cb6b55d209bcef45123",
+          "action": [
+            "press_key",
+            {
+              "key": "ArrowRight"
+            }
+          ],
+          "next_frame": 516,
+          "round_trip_ms": 7.637,
+          "callback_ms": 5.531,
+          "callback_cpu_ms": 5.53,
+          "collection_ms": 0.07,
+          "collection_cpu_ms": 0.068,
+          "generations": [
+            0,
+            0
+          ],
+          "collected_objects": 25,
+          "uncollectable_objects": 0,
+          "majority_of_wall": false,
+          "majority_of_cpu": false
+        }
+      },
+      "trial": {
+        "boot": {
+          "objects": 5,
+          "wall_ms": 15.48
+        },
+        "games": {
+          "off_line": {
+            "seed": 3987577535,
+            "delivered": 149,
+            "missing": [],
+            "gaps": [],
+            "errors": 0,
+            "refused": 0,
+            "dropped": 0,
+            "official_errors": 0,
+            "official_drops": 0,
+            "replaced": 0,
+            "value": 169,
+            "unit": "points",
+            "evidence": "pictured racing score",
+            "lower_bound": false,
+            "gateway_score": 0.0
+          },
+          "blarglike": {
+            "seed": 1899057164,
+            "delivered": 149,
+            "missing": [],
+            "gaps": [],
+            "errors": 0,
+            "refused": 0,
+            "dropped": 0,
+            "official_errors": 0,
+            "official_drops": 0,
+            "replaced": 0,
+            "value": 20,
+            "unit": "points",
+            "evidence": "pictured maze score",
+            "lower_bound": false,
+            "gateway_score": 0.0
+          },
+          "cavebots": {
+            "seed": 927553481,
+            "delivered": 149,
+            "missing": [],
+            "gaps": [],
+            "errors": 0,
+            "refused": 0,
+            "dropped": 0,
+            "official_errors": 0,
+            "official_drops": 0,
+            "replaced": 0,
+            "value": 29.0,
+            "unit": "seconds",
+            "evidence": "continuous battle HUD",
+            "lower_bound": true,
+            "gateway_score": 0.0
+          },
+          "asteroid_capitalist": {
+            "seed": 708411611,
+            "delivered": 149,
+            "missing": [],
+            "gaps": [],
+            "errors": 0,
+            "refused": 0,
+            "dropped": 0,
+            "official_errors": 0,
+            "official_drops": 0,
+            "replaced": 0,
+            "value": 540,
+            "unit": "dollars",
+            "evidence": "reconciled cash readings",
+            "lower_bound": false,
+            "gateway_score": 0.0
+          }
+        },
+        "clean": true,
+        "turns": 596,
+        "gaps": [],
+        "costs": {
+          "off_line": {
+            "calls": 149,
+            "counts": [
+              4,
+              0,
+              0
+            ],
+            "full": [],
+            "collection_wall_ms": 0.422,
+            "collection_cpu_ms": 0.418,
+            "callback_total_cpu_ms": 390.904,
+            "callback_total_wall_ms": 394.434,
+            "max_relay_ms": 11.612
+          },
+          "blarglike": {
+            "calls": 149,
+            "counts": [
+              57,
+              5,
+              0
+            ],
+            "full": [],
+            "collection_wall_ms": 3.376,
+            "collection_cpu_ms": 3.317,
+            "callback_total_cpu_ms": 666.635,
+            "callback_total_wall_ms": 673.482,
+            "max_relay_ms": 12.96
+          },
+          "cavebots": {
+            "calls": 149,
+            "counts": [
+              4,
+              0,
+              0
+            ],
+            "full": [],
+            "collection_wall_ms": 0.158,
+            "collection_cpu_ms": 0.156,
+            "callback_total_cpu_ms": 231.09,
+            "callback_total_wall_ms": 233.577,
+            "max_relay_ms": 9.494
+          },
+          "asteroid_capitalist": {
+            "calls": 149,
+            "counts": [
+              0,
+              1,
+              0
+            ],
+            "full": [],
+            "collection_wall_ms": 0.193,
+            "collection_cpu_ms": 0.192,
+            "callback_total_cpu_ms": 241.002,
+            "callback_total_wall_ms": 249.328,
+            "max_relay_ms": 7.099
+          }
+        },
+        "focal": {
+          "picture": "5d6552ee4b79fb3e39059d3876cb2e8a73ff9089aa200cb6b55d209bcef45123",
+          "action": [
+            "press_key",
+            {
+              "key": "ArrowRight"
+            }
+          ],
+          "next_frame": 516,
+          "round_trip_ms": 9.641,
+          "callback_ms": 6.739,
+          "callback_cpu_ms": 6.72,
+          "collection_ms": 0.245,
+          "collection_cpu_ms": 0.244,
+          "generations": [
+            0,
+            1
+          ],
+          "collected_objects": 25,
+          "uncollectable_objects": 0,
+          "majority_of_wall": false,
+          "majority_of_cpu": false
+        }
+      }
+    },
+    "linux": {
+      "tests": 407,
+      "all_game_turns": [
+        595,
+        596
+      ],
+      "criteria": {
+        "delivery": true,
+        "outcomes": true,
+        "no_full_collections": true,
+        "matched_focal": true,
+        "startup": true,
+        "focal_cpu_halved": true
+      },
+      "outcomes": {
+        "off_line": [
+          169,
+          169
+        ],
+        "blarglike": [
+          20,
+          20
+        ],
+        "cavebots": [
+          29.0,
+          29.0
+        ],
+        "asteroid_capitalist": [
+          550,
+          550
+        ]
+      },
+      "control": {
+        "boot": null,
+        "games": {
+          "off_line": {
+            "seed": 3987577535,
+            "delivered": 149,
+            "missing": [],
+            "gaps": [],
+            "errors": 0,
+            "refused": 0,
+            "dropped": 0,
+            "official_errors": 0,
+            "official_drops": 0,
+            "replaced": 0,
+            "value": 169,
+            "unit": "points",
+            "evidence": "pictured racing score",
+            "lower_bound": false,
+            "gateway_score": 0.0
+          },
+          "blarglike": {
+            "seed": 1899057164,
+            "delivered": 148,
+            "missing": [
+              516
+            ],
+            "gaps": [
+              {
+                "frame": 512,
+                "missed": [
+                  516
+                ],
+                "gateway_round_trip_ms": 164.85,
+                "already_rendered": 0,
+                "wall_clock_only": 1
+              }
+            ],
+            "errors": 0,
+            "refused": 0,
+            "dropped": 0,
+            "official_errors": 0,
+            "official_drops": 0,
+            "replaced": 0,
+            "value": 20,
+            "unit": "points",
+            "evidence": "pictured maze score",
+            "lower_bound": false,
+            "gateway_score": 0.0
+          },
+          "cavebots": {
+            "seed": 927553481,
+            "delivered": 149,
+            "missing": [],
+            "gaps": [],
+            "errors": 0,
+            "refused": 0,
+            "dropped": 0,
+            "official_errors": 0,
+            "official_drops": 0,
+            "replaced": 0,
+            "value": 29.0,
+            "unit": "seconds",
+            "evidence": "continuous battle HUD",
+            "lower_bound": true,
+            "gateway_score": 0.0
+          },
+          "asteroid_capitalist": {
+            "seed": 708411611,
+            "delivered": 149,
+            "missing": [],
+            "gaps": [],
+            "errors": 0,
+            "refused": 0,
+            "dropped": 0,
+            "official_errors": 0,
+            "official_drops": 0,
+            "replaced": 0,
+            "value": 550,
+            "unit": "dollars",
+            "evidence": "reconciled cash readings",
+            "lower_bound": false,
+            "gateway_score": 0.0
+          }
+        },
+        "clean": false,
+        "turns": 595,
+        "gaps": [
+          {
+            "game": "blarglike",
+            "issued_frame": 512,
+            "missed_turns": 1,
+            "round_trip_ms": 164.85,
+            "participant_wall_ms": 154.993,
+            "participant_thread_cpu_ms": 54.84,
+            "request_ready_to_participant_ms": 6.917
+          }
+        ],
+        "costs": {
+          "off_line": {
+            "calls": 149,
+            "counts": [
+              1,
+              0,
+              0
+            ],
+            "full": [],
+            "collection_wall_ms": 0.375,
+            "collection_cpu_ms": 0.372,
+            "callback_total_cpu_ms": 435.172,
+            "callback_total_wall_ms": 947.625,
+            "max_relay_ms": 55.914
+          },
+          "blarglike": {
+            "calls": 148,
+            "counts": [
+              18,
+              2,
+              1
+            ],
+            "full": [
+              {
+                "frame": 512,
+                "wall_ms": 141.291,
+                "cpu_ms": 45.089,
+                "objects": 38
+              }
+            ],
+            "collection_wall_ms": 149.681,
+            "collection_cpu_ms": 49.637,
+            "callback_total_cpu_ms": 1205.021,
+            "callback_total_wall_ms": 1978.676,
+            "max_relay_ms": 164.85
+          },
+          "cavebots": {
+            "calls": 149,
+            "counts": [
+              1,
+              0,
+              0
+            ],
+            "full": [],
+            "collection_wall_ms": 0.152,
+            "collection_cpu_ms": 0.149,
+            "callback_total_cpu_ms": 310.164,
+            "callback_total_wall_ms": 618.637,
+            "max_relay_ms": 41.711
+          },
+          "asteroid_capitalist": {
+            "calls": 149,
+            "counts": [
+              0,
+              0,
+              0
+            ],
+            "full": [],
+            "collection_wall_ms": 0.0,
+            "collection_cpu_ms": 0.0,
+            "callback_total_cpu_ms": 370.208,
+            "callback_total_wall_ms": 1000.235,
+            "max_relay_ms": 29.653
+          }
+        },
+        "focal": {
+          "picture": "33eab75b2b2bd07dc19a7a4414f4315823f1a3463db4bc8cdacee13b3b0427bc",
+          "action": [
+            "press_key",
+            {
+              "key": "ArrowRight"
+            }
+          ],
+          "next_frame": 520,
+          "round_trip_ms": 164.85,
+          "callback_ms": 154.993,
+          "callback_cpu_ms": 54.84,
+          "collection_ms": 141.291,
+          "collection_cpu_ms": 45.089,
+          "generations": [
+            2
+          ],
+          "collected_objects": 38,
+          "uncollectable_objects": 0,
+          "majority_of_wall": true,
+          "majority_of_cpu": true
+        }
+      },
+      "trial": {
+        "boot": {
+          "objects": 13,
+          "wall_ms": 42.347
+        },
+        "games": {
+          "off_line": {
+            "seed": 3987577535,
+            "delivered": 149,
+            "missing": [],
+            "gaps": [],
+            "errors": 0,
+            "refused": 0,
+            "dropped": 0,
+            "official_errors": 0,
+            "official_drops": 0,
+            "replaced": 0,
+            "value": 169,
+            "unit": "points",
+            "evidence": "pictured racing score",
+            "lower_bound": false,
+            "gateway_score": 0.0
+          },
+          "blarglike": {
+            "seed": 1899057164,
+            "delivered": 149,
+            "missing": [],
+            "gaps": [],
+            "errors": 0,
+            "refused": 0,
+            "dropped": 0,
+            "official_errors": 0,
+            "official_drops": 0,
+            "replaced": 0,
+            "value": 20,
+            "unit": "points",
+            "evidence": "pictured maze score",
+            "lower_bound": false,
+            "gateway_score": 0.0
+          },
+          "cavebots": {
+            "seed": 927553481,
+            "delivered": 149,
+            "missing": [],
+            "gaps": [],
+            "errors": 0,
+            "refused": 0,
+            "dropped": 0,
+            "official_errors": 0,
+            "official_drops": 0,
+            "replaced": 0,
+            "value": 29.0,
+            "unit": "seconds",
+            "evidence": "continuous battle HUD",
+            "lower_bound": true,
+            "gateway_score": 0.0
+          },
+          "asteroid_capitalist": {
+            "seed": 708411611,
+            "delivered": 149,
+            "missing": [],
+            "gaps": [],
+            "errors": 0,
+            "refused": 0,
+            "dropped": 0,
+            "official_errors": 0,
+            "official_drops": 0,
+            "replaced": 0,
+            "value": 550,
+            "unit": "dollars",
+            "evidence": "reconciled cash readings",
+            "lower_bound": false,
+            "gateway_score": 0.0
+          }
+        },
+        "clean": true,
+        "turns": 596,
+        "gaps": [],
+        "costs": {
+          "off_line": {
+            "calls": 149,
+            "counts": [
+              2,
+              0,
+              0
+            ],
+            "full": [],
+            "collection_wall_ms": 0.72,
+            "collection_cpu_ms": 0.715,
+            "callback_total_cpu_ms": 443.529,
+            "callback_total_wall_ms": 896.39,
+            "max_relay_ms": 29.253
+          },
+          "blarglike": {
+            "calls": 149,
+            "counts": [
+              18,
+              2,
+              0
+            ],
+            "full": [],
+            "collection_wall_ms": 8.345,
+            "collection_cpu_ms": 3.699,
+            "callback_total_cpu_ms": 1156.702,
+            "callback_total_wall_ms": 2111.772,
+            "max_relay_ms": 64.555
+          },
+          "cavebots": {
+            "calls": 149,
+            "counts": [
+              1,
+              0,
+              0
+            ],
+            "full": [],
+            "collection_wall_ms": 8.043,
+            "collection_cpu_ms": 0.169,
+            "callback_total_cpu_ms": 311.777,
+            "callback_total_wall_ms": 606.466,
+            "max_relay_ms": 43.127
+          },
+          "asteroid_capitalist": {
+            "calls": 149,
+            "counts": [
+              0,
+              0,
+              0
+            ],
+            "full": [],
+            "collection_wall_ms": 0.0,
+            "collection_cpu_ms": 0.0,
+            "callback_total_cpu_ms": 372.419,
+            "callback_total_wall_ms": 1081.094,
+            "max_relay_ms": 38.932
+          }
+        },
+        "focal": {
+          "picture": "33eab75b2b2bd07dc19a7a4414f4315823f1a3463db4bc8cdacee13b3b0427bc",
+          "action": [
+            "press_key",
+            {
+              "key": "ArrowRight"
+            }
+          ],
+          "next_frame": 516,
+          "round_trip_ms": 14.253,
+          "callback_ms": 9.234,
+          "callback_cpu_ms": 9.231,
+          "collection_ms": 0.077,
+          "collection_cpu_ms": 0.075,
+          "generations": [
+            0
+          ],
+          "collected_objects": 25,
+          "uncollectable_objects": 0,
+          "majority_of_wall": false,
+          "majority_of_cpu": false
+        }
+      }
+    }
+  },
+  "criteria": {
+    "mac_source_suite": true,
+    "mac_delivery": true,
+    "mac_outcomes": true,
+    "mac_no_full_collections": true,
+    "mac_matched_focal": true,
+    "mac_startup": true,
+    "linux_source_suite": true,
+    "linux_delivery": true,
+    "linux_outcomes": true,
+    "linux_no_full_collections": true,
+    "linux_matched_focal": true,
+    "linux_startup": true,
+    "linux_focal_cpu_halved": true
+  },
+  "libraries": {
+    "mac": {
+      "change_grid_v1.so": {
+        "same_file": false,
+        "same_sections": true,
+        "sections": [
+          "__DATA_CONST,__got",
+          "__TEXT,__const",
+          "__TEXT,__stubs",
+          "__TEXT,__text",
+          "__TEXT,__unwind_info"
+        ]
+      },
+      "clear_search_v1.so": {
+        "same_file": false,
+        "same_sections": true,
+        "sections": [
+          "__DATA_CONST,__got",
+          "__TEXT,__stubs",
+          "__TEXT,__text",
+          "__TEXT,__unwind_info"
+        ]
+      },
+      "jpeg_rows_v1.so": {
+        "same_file": false,
+        "same_sections": true,
+        "sections": [
+          "__DATA_CONST,__got",
+          "__TEXT,__const",
+          "__TEXT,__stubs",
+          "__TEXT,__text",
+          "__TEXT,__unwind_info"
+        ]
+      },
+      "mask_windows_v1.so": {
+        "same_file": false,
+        "same_sections": true,
+        "sections": [
+          "__DATA_CONST,__got",
+          "__TEXT,__const",
+          "__TEXT,__stubs",
+          "__TEXT,__text",
+          "__TEXT,__unwind_info"
+        ]
+      },
+      "merge_board_v1.so": {
+        "same_file": false,
+        "same_sections": true,
+        "sections": [
+          "__DATA_CONST,__got",
+          "__TEXT,__const",
+          "__TEXT,__stubs",
+          "__TEXT,__text",
+          "__TEXT,__unwind_info"
+        ]
+      },
+      "race_resize_v1.so": {
+        "same_file": false,
+        "same_sections": true,
+        "sections": [
+          "__DATA_CONST,__got",
+          "__TEXT,__stubs",
+          "__TEXT,__text",
+          "__TEXT,__unwind_info"
+        ]
+      }
+    },
+    "linux_all_files_identical": true
+  },
+  "repeat_required": true
+}

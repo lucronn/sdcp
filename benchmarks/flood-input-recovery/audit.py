@@ -24,15 +24,15 @@ def digest(path):
     return sha256(path.read_bytes()).hexdigest()
 
 
-def stock(candidate):
-    folder = HERE / "retained-stock"
+def stock(candidate, *, study=HERE):
+    folder = study / "retained-stock"
     origin = read(STOCK / "public-roster/linux/kit.json")
     expected = dict(origin, **{"rehearse.py": digest(STOCK / "rehearse.py")})
     assert (
         read(folder / "kit.json") == expected and expected["verified_game_assets"] == 62
     )
     entry = runpy.run_path(str(STOCK / "current-trail/check_entry.py"))["check"](
-        folder, HERE, seconds=6
+        folder, study, seconds=6
     )
     assert read(folder / "notebook.json")["code_cells"] == [
         c["id"] for c in read(candidate)["cells"] if c["cell_type"] == "code"

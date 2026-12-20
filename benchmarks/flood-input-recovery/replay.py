@@ -11,9 +11,11 @@ from build_trial import materialize
 from records import HERE, Records
 
 
-def replay(sdk, book, role):
+def replay(sdk, book, role, *, notebook_sha=None):
     ids = json.loads((HERE / "identity.json").read_bytes())
-    assert sha256(book.read_bytes()).hexdigest() == ids[role]
+    assert sha256(book.read_bytes()).hexdigest() == (
+        ids[role] if notebook_sha is None else notebook_sha
+    )
     result = {}
     with (
         TemporaryDirectory() as work,
