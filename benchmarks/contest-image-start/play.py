@@ -11,8 +11,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 
 
-def play(project, official, parent, trial, output):
-    protocol = json.loads((HERE / "protocol.json").read_bytes())
+def play(project, official, parent, trial, output, protocol_path=None):
+    protocol = json.loads((protocol_path or HERE / "protocol.json").read_bytes())
     identities = {"parent": protocol["parent"], "trial": protocol["candidate"]}
     notebooks = {"parent": parent, "trial": trial}
     for role, path in notebooks.items():

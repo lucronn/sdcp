@@ -14,6 +14,7 @@ jobs:
           sparse-checkout: |
             benchmarks/decision-timing/notebook-cpu
             benchmarks/decision-timing/decision-grid
+            benchmarks/decision-timing/ordinary-practice/race-opening
             benchmarks/cave-three-nine
             benchmarks/cavebots/touching-digits
             benchmarks/cavebots/reconciliation
@@ -47,6 +48,11 @@ jobs:
           "$py" -m unittest discover -s "$study" -p 'test_*.py'
           "$py" "$study/callback_check.py" > "$RUNNER_TEMP/two-maze-replies.json"
           diff -u "$study/callback/verified.json" "$RUNNER_TEMP/two-maze-replies.json"
+      - name: Join the Linux racing trace to its first picture and input receipt
+        run: |
+          study=benchmarks/decision-timing/ordinary-practice/race-opening
+          "$RUNNER_TEMP/practice-timing/bin/python" "$study/records.py" > "$RUNNER_TEMP/race-opening-trace.json"
+          diff -u "$study/trace.json" "$RUNNER_TEMP/race-opening-trace.json"
       - name: Compare the ten-minute games with the organizer registry and the Mac score pictures
         run: |
           study=benchmarks/submission-output/public-roster
