@@ -1,5 +1,9 @@
 # Progress log
 
+## Six pixels short in Magadeath
+
+I had SDCP jump right and find its way back using a tower ledge. The jump moved the ledge 19 pixels. Four left steps recovered 13 of them. The last two steps made no visible progress, and the round ended with zero points. The independent spectator agreed with all 22 position readings to within one pixel. [Watch the 23-second replay](benchmarks/barnyard-navigation/sideways-jump/tower-return/replay.mp4) · [Check the pictures and controls](benchmarks/barnyard-navigation/sideways-jump/tower-return/)
+
 ## Cavebots also stalls on a fresh worker
 
 I put Cavebots first on the VPS and gave it the full ten-minute target. It reached 3:49, up from 12 seconds when it ran third. The browser still went a minute without producing a frame. In the minute before the organizer reported its relaunch, Linux recorded 46 seconds of I/O stalls. Available guest memory dipped to 37 MiB during the run. [See the pressure chart](benchmarks/submission-output/public-roster/render-time/cave-worker/solo-pressure.png) · [Check the original game](benchmarks/submission-output/public-roster/render-time/cave-worker/)
