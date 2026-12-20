@@ -121,8 +121,14 @@ def matched_relay_ms(old, current):
 def paired_games(label, day, candidate_first, *, folder=HERE/'mac', identities=IDS,
                  allow_first_floor_pair=False, include_prefix_timings=False):
     options = dict(folder=folder, identities=identities, allow_first_floor_pair=allow_first_floor_pair)
-    a, left, left_files, a_job = maze_run(label+'-selected','parent',day,**options)
-    b, right, right_files, b_job = maze_run(label+'-trial','candidate',day,**options)
+    selected = maze_run(label+'-selected','parent',day,**options)
+    candidate = maze_run(label+'-trial','candidate',day,**options)
+    return compare_runs(day, candidate_first, selected, candidate, include_prefix_timings=include_prefix_timings)
+
+
+def compare_runs(day, candidate_first, selected, candidate, *, include_prefix_timings=False):
+    a, left, left_files, a_job = selected
+    b, right, right_files, b_job = candidate
     earlier, later = (b_job,a_job) if candidate_first else (a_job,b_job)
     assert earlier['end_ns'] <= later['start_ns']
     assert a['seed'] == b['seed'] and a['opening_walls_sha256'] == b['opening_walls_sha256']
