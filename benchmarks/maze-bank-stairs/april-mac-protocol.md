@@ -1,0 +1,3 @@
+# Full April pair if the Linux runs stop early
+
+The April split of interest occurs 477.2 game seconds into the archived reference. The Linux VM uses software rendering. If either registered run reaches its wall-clock limit before finishing the ten game minutes, retain it as a partial result and run both frozen notebooks on the Mac after the July games. Use the strict build first and the last-charge build second. Keep each first ten-minute April 24 game, compare the score pictures, all scheduled decisions and controls, and reconcile the first changed direction on a shared picture. The April target remains 10,115.

@@ -1,5 +1,9 @@
 # Progress log
 
+## Taking the stairs bought four moves
+
+The maze player entered floor 54 with six charge instead of two. The nearest battery was ten steps away. Both runs ended at 4,266 points. The new player answered all 2,999 turns. [See the shared picture and both routes](benchmarks/maze-bank-stairs/) · [Maze issue](https://github.com/lucronn/sdcp/issues/35)
+
 ## The maze observer reads an identical picture once
 
 The maze supplied 149 pictures in 30 seconds. Twenty-four repeated the preceding picture exactly. Reusing the visual reading cut the observer’s CPU time by **13.4% on Mac and 13.8% on the VPS**. Every counter, board cell and receipt-based terrain correction matched. [Implementation and paired measurements](benchmarks/maze-flower-on-battery-route/current-notebook/route-only/late-reply/request-pairs/repeated-pictures/)

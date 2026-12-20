@@ -1,0 +1,11 @@
+--- a/agent.py
++++ b/agent.py
+@@ -1561,7 +1561,7 @@
+     ground = list(cells)
+     ground[stairs] = '#'
+     routes = dungeon_routes(ground, player)
+-    if any(cell == 'b' and tile in routes and routes[tile][0] < charge
++    if any(cell == 'b' and tile in routes and routes[tile][0] <= charge
+            for tile, cell in enumerate(cells)):
+         return proposed
+     blocked = tuple(2 if tile == stairs else int(cell == '#') for tile, cell in enumerate(cells))

@@ -1,0 +1,7 @@
+# Bank charge beside the stairs
+
+Play one ten-minute Blarglike game on the Mac through the ordinary organizer practice gateway, on the July 23 layout. Use the first attempt and preserve all turns. The corrected predecessor (`565a56a056717c2248f2076502ad709ef9d1e096b8e78cea03681c6ac06bf107`) scored 4,266 on this layout and entered floor 54 with two charge. The candidate is `b42863380381db81bebf305834f90134a6deb40f9471aa4644d244c0b5ed7438`.
+
+The candidate may take adjacent stairs early when its proposed arrow offers no flower intercept on this move or the next and it cannot walk to a pictured battery before depletion. Apply this to complete, consistent observations at two to twenty-four charge in the charge-routing mode, preserving learned room targets. The critical contrasting July choices are a reachable battery at frame 7344 and a battery twelve steps away at frame 8064 when only seven charge remain.
+
+Compare the first observed floor-54 opening, pictured peak and highest floor with the predecessor. The score target is above 4,266, the next-room target is above two charge and the delivery target is all 2,999 scheduled decisions with zero participant errors, refused or dropped controls. Report the actual organizer return separately from the pictured score. Preserve any earlier divergence and any missed threshold. This is a development comparison on a known board. Selection requires independent qualification. Keep the installed notebook and December 21 holdout in place.

@@ -1,0 +1,5 @@
+# A battery on the final unit of charge
+
+Two earlier real turns settle an edge case in the first candidate. In July at frame 7304 and April at frame 10440, the player pressed an arrow toward an adjacent battery with one charge. The next settled board showed six charge. In the archived April game at frame 9544, a battery was exactly seventeen steps away with seventeen charge. The strict comparison would leave the room. On the recorded July predecessor, the changed comparison makes no further difference to its issued arrows.
+
+Freeze a second build, `12443bbae6d8a4c4d3ed67bd0c5cdfdacc915a01b7654b8011ebf1ddedb29d65`, with one comparison changed. Count a battery at exactly the remaining walking distance as reachable. Run a separate first ten-minute July game on the Mac and April game on Linux after each host's first game ends. Preserve each run. Compare July against the original 4,266 points and two charge on floor 54, and April against 10,115 points. Aim for all 2,999 turns and clean controls on each. Check the pictured battery, matching actions and the earliest divergence before attributing score differences. Leave the selection and holdout rules in place.

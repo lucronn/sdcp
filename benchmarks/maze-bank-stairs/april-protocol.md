@@ -1,0 +1,3 @@
+# April regression check
+
+Run the same frozen contestant `b42863380381db81bebf305834f90134a6deb40f9471aa4644d244c0b5ed7438` once on the Linux desktop VM through the organizer gateway. Play Blarglike for ten game minutes on the April 24 practice layout. Preserve every turn of the first game and compare the peak with the earlier 10,115-point April reference. Record the highest floor, food, charge at the peak, scheduled turns and input errors. The delivery target is 2,999 clean decisions. This cross-host historical comparison checks for a score regression. It does not establish how much of a score difference comes from the new rule. The July test, installed notebook and reserved December 21 date keep their original roles.

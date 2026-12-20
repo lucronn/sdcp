@@ -1,0 +1,43 @@
+--- a/agent.py
++++ b/agent.py
+@@ -1545,6 +1545,31 @@
+         if on_route and success_after(destination, flower, horizon) >= .55:
+             return True
+     return False
++
++
++def bank_adjacent_stairs(cells, player, stairs, charge, proposed):
++    """Leave with the remaining charge when a detour has no nearby refill."""
++    if proposed not in DUNGEON_KEYS or not 2 <= charge <= 24:
++        return proposed
++    distance = abs(player % DUNGEON_WIDTH - stairs % DUNGEON_WIDTH) + abs(player // DUNGEON_WIDTH - stairs // DUNGEON_WIDTH)
++    if distance != 1 or any(cell not in '#.@bf>' for cell in cells):
++        return proposed
++    offsets = (-DUNGEON_WIDTH, DUNGEON_WIDTH, -1, 1)
++    exit_key = DUNGEON_KEYS[offsets.index(stairs - player)]
++    if proposed == exit_key:
++        return proposed
++    ground = list(cells)
++    ground[stairs] = '#'
++    routes = dungeon_routes(ground, player)
++    if any(cell == 'b' and tile in routes and routes[tile][0] < charge
++           for tile, cell in enumerate(cells)):
++        return proposed
++    blocked = tuple(2 if tile == stairs else int(cell == '#') for tile, cell in enumerate(cells))
++    walks, success_after = flower_intercept_board(blocked)
++    destination = next((tile for tile, key in walks[player] if key == proposed), player)
++    if any(cell == 'f' and success_after(destination, tile, 2) > 0 for tile, cell in enumerate(cells)):
++        return proposed
++    return exit_key
+ 
+ 
+ def viable_rescue_step(cells, walls, batteries, player, stairs, charge, exit_charge, first, rescue):
+@@ -2460,6 +2485,8 @@
+                 key = dungeon_charge_route(cells, player, stairs, hud.get('battery'))
+             else:
+                 key = dungeon_direction(cells, player, stairs)
++        if self.active_charge_route and self.room_memory.reserves.target is None and hud.get('score') == floor * food:
++            key = bank_adjacent_stairs(cells, player, stairs, charge, key)
+         budget_move = self.room_memory.reserves.route(cells, player, stairs, charge, key, self.chase.heading)
+         redirected = budget_move is not None and budget_move != key
+         key = budget_move or key
