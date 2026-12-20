@@ -1,0 +1,53 @@
+--- a/falling_blocks.py
++++ b/falling_blocks.py
+@@ -4,0 +5 @@
++from functools import lru_cache
+@@ -110,3 +111 @@
+-def placement(piece, pile, width, height):
+-    shape = normalize(piece)
+-    x0, y0 = min(x for x, _ in piece), min(y for _, y in piece)
++def landing_scores(shape, pile, width, height, top, start_column=None):
+@@ -114 +112,0 @@
+-    best = None
+@@ -120,4 +118,3 @@
+-            # Leave space to move sideways in this orientation before dropping.
+-            if any(
+-                (col + dx, y0 + dy) in pile
+-                for col in range(min(x, x0), max(x, x0) + 1)
++            if start_column is not None and any(
++                (col + dx, top + dy) in pile
++                for col in range(min(x, start_column), max(x, start_column) + 1)
+@@ -127,6 +124,3 @@
+-            final = landed(pile, shape, x, y0, height)
+-            if final is None:
+-                continue
+-            rank = (evaluate(pile | final, width, height), -turns, -abs(x - x0), -x)
+-            if best is None or rank > best[0]:
+-                best = rank, turns, x
++            final = landed(pile, shape, x, top, height)
++            if final is not None:
++                yield evaluate(pile | final, width, height), turns, x
+@@ -134 +128,22 @@
+-    return best[1:] if best else None
++
++
++@lru_cache(maxsize=8)
++def clear_landing_scores(shape, pile, width, height):
++    # Every rotation and sideways move is clear at the top of this pile.
++    return tuple(landing_scores(shape, pile, width, height, 0))
++
++
++def placement(piece, pile, width, height):
++    shape = normalize(piece)
++    column = min(x for x, _ in piece)
++    top = min(y for _, y in piece)
++    lowest_offset = max(max(x, y) for x, y in shape)
++    ceiling = min((y for _, y in pile), default=height)
++    if 0 <= top and top + lowest_offset < min(ceiling, height):
++        choices = clear_landing_scores(shape, frozenset(pile), width, height)
++    else:
++        choices = landing_scores(shape, pile, width, height, top, column)
++
++    best = max(((score, -turns, -abs(x - column), -x) for score, turns, x in choices),
++               default=None)
++    return (-best[1], -best[3]) if best is not None else None
