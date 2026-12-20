@@ -22,10 +22,10 @@ def load_archive(path):
         return {f.name:archive.extractfile(f).read() for f in archive if f.isfile()}
 
 
-def check_game(files, identity, minutes):
+def check_game(files, identity, minutes, day='2026-11-11'):
     run = json.loads(files['practice.json'])
     assert (run['notebook_sha256'], run['minutes'], run['game'], run['practice_date']) == (
-        identity, minutes, 'blarglike', '2026-11-11')
+        identity, minutes, 'blarglike', day)
     detail, = json.loads(files['gga_run_details.json'])['per_game_results']
     assert detail['game_id']=='blarglike' and detail['status']=='ok' and detail['seed']==run['seed']
     rows = [json.loads(line) for line in files['turns.jsonl'].splitlines()]

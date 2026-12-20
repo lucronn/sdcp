@@ -19,8 +19,8 @@ INSTALLED='f19c42c1d3eff8984ef680569f0da0e6548f3e8a57d96862e923ef924764d734'
 OFFSETS={'ArrowRight':1,'ArrowLeft':-1,'ArrowUp':-30,'ArrowDown':30}
 
 
-def summary(files, identity):
-    run, rows = BASE['check_game'](files,identity,10)
+def summary(files, identity, day='2026-11-11'):
+    run, rows = BASE['check_game'](files,identity,10,day)
     slots=set(range(4,12000,4))
     assert run['game_s']==600 and set(rows)<=slots
     result,=json.loads(files['gga_run_details.json'])['per_game_results']

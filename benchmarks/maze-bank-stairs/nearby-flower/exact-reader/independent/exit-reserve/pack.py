@@ -9,11 +9,12 @@ import tarfile
 from tempfile import TemporaryDirectory
 
 
-def pack(run, out):
+def pack(run, out, *, extra_files=()):
     if out.exists():
         raise FileExistsError(out)
     result = json.loads((run/'practice.json').read_bytes())
     names = {'practice.json','turns.jsonl','gga_run_details.json','submission.parquet','best.jpg','best.json'}
+    names.update(extra_files)
     names.update(f'opening/{f:05}.jpg' for f in result['opening_layout']['frames'])
     for pat in ('first-room-*.jpg','branch-*.jpg'):
         names.update(p.name for p in run.glob(pat))
