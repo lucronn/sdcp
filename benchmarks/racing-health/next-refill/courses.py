@@ -9,18 +9,18 @@ import sys
 HERE = Path(__file__).resolve().parent
 
 
-def play(args):
+def play(args, *, directory=HERE, seed_start=81371, seed_step=509):
     sys.path[:0] = [str(args.source), str(args.sdk), str(HERE.parent/'courses')]
     import agent
     from fast_courses import FastCourse
-    ids = json.loads((HERE/'builds.json').read_bytes())
+    ids = json.loads((directory/'builds.json').read_bytes())
     for filename in ('agent.py','mask_windows.py'):
         assert sha256((args.source/filename).read_bytes()).hexdigest() == ids[filename][args.role]
     args.output.mkdir(parents=True, exist_ok=True)
     results = []
     with gzip.open(args.output/(args.role+'.jsonl.gz'),'xt') as journal:
         for index in range(8):
-            seed = 81371+509*index
+            seed = seed_start+seed_step*index
             game = FastCourse(seed,False)
             game.rates = ([6,9,12,15,18,21], [12,15,18,21,24], [6])[index%3]
             driver = agent.Agent()

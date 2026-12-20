@@ -21,11 +21,11 @@ def read(path):
     return json.loads(path.read_bytes())
 
 
-def course_results(role, exact_pictures):
-    summaries=read(HERE/'courses'/(role+'.json'))
-    with gzip.open(HERE/'courses'/(role+'.jsonl.gz'),'rt') as log:
+def course_results(role, exact_pictures, *, directory=HERE, seed_start=81371, seed_step=509):
+    summaries=read(directory/'courses'/(role+'.json'))
+    with gzip.open(directory/'courses'/(role+'.jsonl.gz'),'rt') as log:
         for index, summary in enumerate(summaries):
-            seed=81371+509*index
+            seed=seed_start+seed_step*index
             assert seed==summary['seed']
             game=FastCourse(seed,False)
             game.rates=([6,9,12,15,18,21],[12,15,18,21,24],[6])[index%3]

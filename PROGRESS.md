@@ -1,5 +1,9 @@
 # Progress log
 
+## Which obstacle changed the right turn?
+
+At 16.2 seconds in Off Line, hiding the sparks on my car changed nothing. Hiding one orange square just ahead moved the next right turn **0.15 seconds earlier**. Across the recorded race, 1,319 filtered pixels changed zero steering requests. The fresh Mac races tied **527–527**. On Linux the trial got one extra update, and both drivers made the same moves on all 448 matched pictures. I kept the installed player. [See the exact picture and replay the comparison](benchmarks/racing-health/orange-motion/)
+
 ## One racing refill counted fourteen times
 
 My racer counted one blue square as fourteen refills. Counting it once raised the 90-second Off Line score from **519 to 529 on Mac** and **526 to 529 on Linux**. Across eight other courses it took 19 fewer hits, collected eight fewer refills and scored 20 fewer points. I kept the installed player. [Watch both drivers](https://github.com/lucronn/sdcp/raw/refs/heads/main/benchmarks/racing-health/next-refill/refill-race.mp4) · [Pictures and four original races](benchmarks/racing-health/next-refill/)

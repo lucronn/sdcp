@@ -1,0 +1,50 @@
+--- a/agent.py
++++ b/agent.py
+@@ -693,0 +694 @@
++        self.orange_observation = None
+@@ -695,0 +697,42 @@
++
++    def collision_obstacles(self, orange, player, frame, cadence):
++        """Keep orange near a collision when its earlier position was on the road or behind the car."""
++        previous = self.orange_observation
++        self.orange_observation = (orange, player, self.squares, frame, cadence)
++        if previous is None or not 1 <= cadence <= 8:
++            return orange
++        old, old_player, old_marks, old_frame, old_cadence = previous
++        if frame - old_frame != cadence or old_cadence != cadence or old.size != orange.size:
++            return orange
++        x, y, _ = player
++        if not orange.crop((x-6, y-6, x+7, y+7)).getbbox():
++            return orange
++
++        def away_from_car(marks, center):
++            cx, cy, _ = center
++            return [box for box in marks if box[2] < cx-22 or box[0] > cx+22
++                    or box[3] < cy-22 or box[1] > cy+22]
++
++        shift = distinct_road_shift(away_from_car(old_marks, old_player),
++                                    away_from_car(self.squares, player), orange.height)
++        if not shift or shift[1] < 2 or abs(shift[0] - cadence*self.speed) > 1:
++            return orange
++        dy = round(shift[0])
++        left, top = max(0, x-22), max(dy+1, y-22)
++        right, bottom = min(orange.width, x+23), min(orange.height, y+23)
++        if top >= bottom:
++            return orange
++        # One extra pixel on all sides lets a resampled edge move by a pixel.
++        area = old.crop((left-1, top-dy-1, right+1, bottom-dy+1))
++        support = obstacle_neighbors(area).crop((1, 1, right-left+1, bottom-top+1))
++        ox, oy, _ = old_player
++        # The previous image contains no evidence about what was behind the car.
++        ImageDraw.Draw(support).rectangle((ox-left-11, oy+dy-top-11,
++                                           ox-left+11, oy+dy-top+11), fill=255)
++        current = orange.crop((left, top, right, bottom))
++        retained = ImageChops.darker(current, support)
++        if not ImageChops.difference(current, retained).getbbox():
++            return orange
++        filtered = orange.copy()
++        filtered.paste(retained, (left, top))
++        return filtered
+@@ -816,0 +860,2 @@
++    if scroll is not None:
++        fringe = scroll.collision_obstacles(fringe, player, obs.frame, cadence)

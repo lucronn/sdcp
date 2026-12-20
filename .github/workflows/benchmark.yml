@@ -6,6 +6,24 @@ permissions:
   contents: read
 
 jobs:
+  racing-orange-motion:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            benchmarks/racing-health/orange-motion
+            benchmarks/racing-health/next-refill
+            benchmarks/racing-health/visible-cap
+            benchmarks/racing-health/courses
+      - name: Reconstruct real race scores, reachable contacts and independent courses
+        working-directory: benchmarks/racing-health/orange-motion
+        run: |
+          python3 -m venv "$RUNNER_TEMP/road"
+          py="$RUNNER_TEMP/road/bin/python"
+          "$py" -m pip install numpy pillow polars
+          "$py" check_trial.py > "$RUNNER_TEMP/road.json"
+          diff -u results.json "$RUNNER_TEMP/road.json"
   racing-next-refill:
     runs-on: ubuntu-latest
     steps:

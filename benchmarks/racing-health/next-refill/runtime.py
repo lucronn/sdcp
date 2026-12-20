@@ -11,9 +11,10 @@ HERE=Path(__file__).resolve().parent
 PACKAGES={'installed':HERE.parent/'visible-cap/installed.ipynb','candidate':HERE/'candidate.ipynb'}
 
 
-def unpack(role, dest, *, compile_helpers=True):
-    ids=json.loads((HERE/'builds.json').read_bytes())
-    package=PACKAGES[role].read_bytes()
+def unpack(role, dest, *, compile_helpers=True, directory=HERE):
+    ids=json.loads((directory/'builds.json').read_bytes())
+    packages=PACKAGES | {'candidate':directory/'candidate.ipynb'}
+    package=packages[role].read_bytes()
     assert sha256(package).hexdigest()==ids[role]
     dest.mkdir(parents=True,exist_ok=True)
     cells=json.loads(package)['cells']

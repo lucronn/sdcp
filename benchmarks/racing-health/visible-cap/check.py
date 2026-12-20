@@ -41,7 +41,7 @@ def notebook(folder, name, expected):
     return next(''.join(cell['source']) for cell in cells if cell['id'] == 'native-helpers')
 
 
-def check_game(folder, agent, picture, expected_hash, seconds, *, day='2026-11-03', expected_salt=None):
+def check_game(folder, agent, picture, expected_hash, seconds, *, day='2026-11-03', expected_salt=None, expected_missing=()):
     import polars as pl
     practice = load(folder / 'practice.json')
     details = load(folder / 'gga_run_details.json')
@@ -60,9 +60,14 @@ def check_game(folder, agent, picture, expected_hash, seconds, *, day='2026-11-0
     assert submission['score'] == details['per_game_scores']['off_line']
     assert row['elapsed_s'] == seconds == practice['game_s']
     expected_frames = list(range(4, seconds * 20, 4))
-    assert [p['frame'] for p in packets] == [t['frame'] for t in turns] == expected_frames
+    missing = set(expected_missing)
+    assert missing <= set(expected_frames)
+    delivered = [f for f in expected_frames if f not in missing]
+    assert [p['frame'] for p in packets] == [t['frame'] for t in turns] == delivered
     assert len(turns) == row['steps'] == practice['steps'] == row['cadence_stats']['replies']
-    assert practice['decision_grid']['gaps'] == practice['decision_grid']['unobserved_points'] == 0
+    grid = practice['decision_grid']
+    assert grid['unobserved_points'] == len(missing)
+    assert grid['gaps'] == sum(f-4 not in missing for f in missing)
     assert row['action_errors'] == row['dropped'] == row['cadence_stats']['refused'] == 0
     assert practice['dropped'] == practice['agent_errors'] == practice['refused'] == 0
     for t, p in zip(turns, packets, strict=True):
@@ -95,7 +100,7 @@ def check_game(folder, agent, picture, expected_hash, seconds, *, day='2026-11-0
     summary = dict(seed=practice['seed'], displayed_peak=peak['score'], peak_frame=peak['frame'],
                    raw_score=row['score'], gateway_score=submission['score'], decisions=len(turns),
                    finishes=len(race['completed_scores']), off_stripe=stripe['purple'],
-                   missed=0, dropped=0, refused=0, errors=0)
+                   missed=len(missing), dropped=0, refused=0, errors=0)
     return summary, turns, packets, practice['racing_opening']
 
 
