@@ -1,5 +1,11 @@
 # Progress log
 
+## A 63-second gain across four contest games
+
+I ran the stock contest again on the smaller VPS worker. The maze lasted 7:38, up from 4:36. Flight lasted 7:28, up from 4:57. Cavebots went the other way. Its browser relaunched six times across two attempts and its final game clock showed 11.65 seconds. Racing finished all ten minutes on both machines. The net gain across four games was 63 seconds. [Compare all four game clocks](benchmarks/submission-output/public-roster/render-time/#what-happened-over-four-full-length-games) · [Read the original organizer log](benchmarks/submission-output/public-roster/render-time/worker-stock/gateway/process.log)
+
+I added `--profile-rendering` to the regular practice command. In a six-second VPS maze, it measured 13.86 seconds waiting for pictures. The player spent 0.81 seconds deciding while the frames were running. The install passed 301 tests on the VPS and 361 on Mac. [Recheck the game and try the command](benchmarks/submission-output/public-roster/render-time/practice/)
+
 ## The same maze in 54 seconds instead of 90
 
 I moved the contest game to a separate four-core worker on the same VPS and left the live desktop running. Thirty game seconds took 89.6 and 90.7 seconds on the desktop guest, and 54.4 and 53.3 on the worker. Each run scored 35. Waiting for frame pictures took about 40 seconds on the worker and 71 on the desktop guest. [See both pairs](benchmarks/submission-output/public-roster/render-time/maze-times.jpg) · [Check the original game clocks](benchmarks/submission-output/public-roster/render-time/)

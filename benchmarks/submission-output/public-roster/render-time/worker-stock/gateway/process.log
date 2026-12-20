@@ -1,0 +1,112 @@
+[GGA Gateway] Loaded 4 games from /kaggle/input/competitions/generalist-gaming-agent
+
+############################################################
+[GGA Gateway] Starting evaluation: 4 games
+[GGA Gateway] Total timeout: 28800s (8.0h)
+[GGA Gateway] Reserved: 3360s across 4 guaranteed slices
+############################################################
+
+[GGA Gateway] Waiting for the agent to be ready...
+[GGA Gateway] Agent ready after 0s.
+
+============================================================
+[GGA] Game 1/4: off_line (Off Line)
+[GGA]   Genre: Racing, Split: public
+[GGA]   Budget remaining: 28800s (480.0m)
+============================================================
+[GGA][off_line] Finished in 620.0s
+[GGA][off_line]   Status: ok
+[GGA][off_line]   Steps: 2999 (0 refused, 0 dropped)
+[GGA][off_line]   Raw score: None
+[GGA][off_line]   Normalized: 0.0000
+[GGA][off_line]   State: None
+[GGA][off_line]   Game time 600.0 s at 1.0x real time
+
+============================================================
+[GGA] Game 2/4: blarglike (Blarglike: Ascend. Detonate. Bloom.)
+[GGA]   Genre: Adventure, Split: public
+[GGA]   Budget remaining: 28178s (469.6m)
+============================================================
+blarglike: the wall-clock allowance (840 s) ran out at 457.8 s of game time
+[GGA][blarglike] Finished in 816.5s
+[GGA][blarglike]   Status: ok
+[GGA][blarglike]   Steps: 2288 (0 refused, 0 dropped)
+[GGA][blarglike]   Raw score: None
+[GGA][blarglike]   Normalized: 0.0000
+[GGA][blarglike]   State: None
+[GGA][blarglike]   Game time 457.8 s at 0.578x real time; the wall-clock allowance ran out at 457.8 s
+
+============================================================
+[GGA] Game 3/4: cavebots (Cavebots)
+[GGA]   Genre: Strategy, Split: public
+[GGA]   Budget remaining: 27360s (456.0m)
+============================================================
+cavebots: the browser crashed and was relaunched; the game restarted from its start (at least 5 s of game time pass while it loads): RuntimeError('page crash: no frames ran within 60 s')
+Future exception was never retrieved
+future: <Future finished exception=TargetClosedError('Target page, context or browser has been closed')>
+playwright._impl._errors.TargetClosedError: Target page, context or browser has been closed
+cavebots: the browser crashed and was relaunched; the game restarted from its start (at least 5 s of game time pass while it loads): RuntimeError('page crash: no frames ran within 60 s')
+Future exception was never retrieved
+future: <Future finished exception=TargetClosedError('Target page, context or browser has been closed')>
+playwright._impl._errors.TargetClosedError: Target page, context or browser has been closed
+cavebots: the browser crashed and was relaunched; the game restarted from its start (at least 5 s of game time pass while it loads): RuntimeError('page crash: a step did not finish within 120 s')
+Future exception was never retrieved
+future: <Future finished exception=TargetClosedError('Target page, context or browser has been closed')>
+playwright._impl._errors.TargetClosedError: Target page, context or browser has been closed
+cavebots: the driver stopped: RuntimeError('page crash: no frames ran within 60 s')
+[GGA][cavebots] Episode error:
+Traceback (most recent call last):
+  File "/kaggle/input/competitions/generalist-gaming-agent/kaggle_evaluation/gga_gateway.py", line 549, in _run_single_game
+    self._play_episode(game, game_id, spec.published, deadline_s, game_t0, result)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/input/competitions/generalist-gaming-agent/kaggle_evaluation/gga_gateway.py", line 618, in _play_episode
+    raise RuntimeError(f'the game failed: {driver_error}')
+RuntimeError: the game failed: RuntimeError: page crash: no frames ran within 60 s
+
+cavebots: episode record: relaunches 3, reasons [relaunch: RuntimeError('page crash: no frames ran within 60 s'); relaunch: RuntimeError('page crash: no frames ran within 60 s'); relaunch: RuntimeError('page crash: a step did not finish within 120 s')], late pictures 9, lag {'3': 3, '1': 4, '20': 2, '4': 1, '36': 1, '13': 1}
+[GGA][cavebots] The game crashed (error: the game failed: RuntimeError: page crash: no frames ran within 60 s); playing it once more.
+Future exception was never retrieved
+future: <Future finished exception=TargetClosedError('Target page, context or browser has been closed')>
+playwright._impl._errors.TargetClosedError: Target page, context or browser has been closed
+cavebots: the browser crashed and was relaunched; the game restarted from its start (at least 5 s of game time pass while it loads): RuntimeError('page crash: no frames ran within 60 s')
+Future exception was never retrieved
+future: <Future finished exception=TargetClosedError('Target page, context or browser has been closed')>
+playwright._impl._errors.TargetClosedError: Target page, context or browser has been closed
+cavebots: the browser crashed and was relaunched; the game restarted from its start (at least 5 s of game time pass while it loads): RuntimeError('page crash: no frames ran within 60 s')
+Future exception was never retrieved
+future: <Future finished exception=TargetClosedError('Target page, context or browser has been closed')>
+playwright._impl._errors.TargetClosedError: Target page, context or browser has been closed
+cavebots: the browser crashed and was relaunched; the game restarted from its start (at least 5 s of game time pass while it loads): RuntimeError('page crash: no frames ran within 60 s')
+cavebots: the wall-clock allowance (840 s) ran out at 11.65 s of game time
+cavebots: episode record: relaunches 3, reasons [relaunch: RuntimeError('page crash: no frames ran within 60 s'); relaunch: RuntimeError('page crash: no frames ran within 60 s'); relaunch: RuntimeError('page crash: no frames ran within 60 s')], late pictures 12, lag {'4': 1, '12': 1, '11': 1, '10': 1}
+[GGA][cavebots] Finished in 1596.8s
+[GGA][cavebots]   Status: ok
+[GGA][cavebots]   Steps: 4 (0 refused, 2 dropped)
+[GGA][cavebots]   Raw score: None
+[GGA][cavebots]   Normalized: 0.0000
+[GGA][cavebots]   State: None
+[GGA][cavebots]   Game time 11.65 s at 0.016x real time; the wall-clock allowance ran out at 11.65 s
+
+============================================================
+[GGA] Game 4/4: asteroid_capitalist (Asteroid Capitalist)
+[GGA]   Genre: Action, Split: public
+[GGA]   Budget remaining: 25762s (429.4m)
+============================================================
+Future exception was never retrieved
+future: <Future finished exception=TargetClosedError('Target page, context or browser has been closed')>
+playwright._impl._errors.TargetClosedError: Target page, context or browser has been closed
+asteroid_capitalist: the wall-clock allowance (840 s) ran out at 447.85 s of game time
+[GGA][asteroid_capitalist] Finished in 813.7s
+[GGA][asteroid_capitalist]   Status: ok
+[GGA][asteroid_capitalist]   Steps: 2235 (0 refused, 0 dropped)
+[GGA][asteroid_capitalist]   Raw score: None
+[GGA][asteroid_capitalist]   Normalized: 0.0000
+[GGA][asteroid_capitalist]   State: None
+[GGA][asteroid_capitalist]   Game time 447.85 s at 0.573x real time; the wall-clock allowance ran out at 447.85 s
+
+############################################################
+[GGA Gateway] Evaluation complete
+[GGA Gateway]   Total time: 3853.7s (64.2m)
+[GGA Gateway]   Mean score: 0.0000
+############################################################
+

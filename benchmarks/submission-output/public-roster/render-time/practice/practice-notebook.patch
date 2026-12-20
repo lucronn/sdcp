@@ -1,0 +1,59 @@
+--- a/practice_notebook.py
++++ b/practice_notebook.py
+@@ -335,7 +335,7 @@
+             write_json(self.folder/'last-result.json', card)
+ 
+ 
+-def run_games(port, games, *, timings=None, profile_session=None, hash_frames=False, cave_digs=False, maze_motion=False, reuse_tool_catalog=False):
++def run_games(port, games, *, timings=None, profile_session=None, hash_frames=False, cave_digs=False, maze_motion=False, reuse_tool_catalog=False, profile_rendering=False):
+     from kaggle_evaluation import gga_gateway
+     from kaggle_evaluation.core import relay
+ 
+@@ -402,7 +402,19 @@
+         attach_catalog(client)
+     gateway.clients[gateway.server_names[0]] = client
+     gateway.set_response_timeout_seconds(gga_gateway.DECISION_LIMIT_S)
+-    gateway.run()
++    clock = nullcontext()
++    if profile_rendering:
++        from practice_render_clock import callback_overlap, profile_games
++        clock = profile_games(gateway, Path.cwd())
++    with clock as reports:
++        gateway.run()
++    if reports is not None:
++        for game_id, witness in observers.items():
++            witness.render_timing = reports[game_id]
++            if timings is not None:
++                witness.render_timing.update(callback_overlap(
++                    witness.render_timing, Path.cwd(), witness.folder/'decision-timings.jsonl'
++                ))
+     return observers
+ 
+ 
+@@ -454,6 +466,8 @@
+             port, notebook_hash = wait_for_server(proc, server_dir)
+             timing_log = nullcontext()
+             client_options = {'reuse_tool_catalog': True} if getattr(args, 'reuse_tool_catalog', False) else {}
++            if getattr(args, 'profile_rendering', False):
++                client_options['profile_rendering'] = True
+             if profile:
+                 from practice_timing import local_session
+                 session = local_session(read_json(server_dir/'listening.json')['profile_clock'])
+@@ -493,6 +507,8 @@
+             raise RuntimeError(f'Incomplete practice episode: {run}')
+         receipt = game_receipt(game, args.minutes, run, row, witness, notebook_hash, source_hash)
+         receipt['gateway_reading'] = score['reading']
++        if getattr(args, 'profile_rendering', False):
++            receipt['render_timing'] = witness.render_timing
+         if profile:
+             receipt['decision_timing'] = witness.decision_timing
+         if day is not None:
+@@ -769,6 +785,8 @@
+                                help='Record participant clocks in shared file pages and format their JSON after each episode.')
+         parser.add_argument('--reuse-tool-catalog', action='store_true',
+                             help='Reuse identical serialized tool descriptions in local practice.')
++        parser.add_argument('--profile-rendering', action='store_true',
++                            help='Time browser frames and picture waits. With decision profiling also report overlap.')
+         parser.add_argument('--hash-frames', action='store_true',
+                             help='Record the SHA-256 and size of every delivered JPEG for replay comparison.')
+         parser.add_argument('--cave-digs', action='store_true',

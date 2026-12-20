@@ -77,8 +77,7 @@ def earlier_runs():
     return reports
 
 
-def stock():
-    folder = HERE / "linux"
+def stock(folder=HERE / "linux"):
     notebook, modes, provenance = entry_modes(folder, STUDY)
     assert read(folder / "gateway/result.json") == {"Succeeded": True}
     registry = HERE / "games.json"
@@ -132,6 +131,9 @@ def stock():
             row["relaunches"] = cadence.get("relaunches")
             row["input_timeouts"] = render.get("input_timeouts")
             row["picture_stats"] = game.get("picture_stats")
+            for key in ("first_attempt", "crashed_twice", "replay"):
+                if key in game:
+                    row[key] = game[key]
     return dict(
         notebook=notebook["sha256"],
         modes=modes,

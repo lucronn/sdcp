@@ -14,6 +14,7 @@ jobs:
           sparse-checkout: |
             benchmarks/decision-timing/notebook-cpu
             benchmarks/decision-timing/decision-grid
+            benchmarks/mapped-practice-clocks
             benchmarks/falling-blocks/placement
             benchmarks/growing-trail/vacated
             benchmarks/unfamiliar-paddle
@@ -61,6 +62,15 @@ jobs:
           py="$RUNNER_TEMP/practice-timing/bin/python"
           "$py" "$study/compare.py" > "$RUNNER_TEMP/maze-render-time.json"
           diff -u "$study/results.json" "$RUNNER_TEMP/maze-render-time.json"
+      - name: Recheck the installed practice frame clock and the stock worker outcome
+        run: |
+          study=benchmarks/submission-output/public-roster/render-time
+          py="$RUNNER_TEMP/practice-timing/bin/python"
+          "$py" -m unittest discover -s "$study/practice" -p 'test_*.py'
+          "$py" "$study/practice/check_cli.py" > "$RUNNER_TEMP/practice-frame-clock.json"
+          diff -u "$study/practice/verified.json" "$RUNNER_TEMP/practice-frame-clock.json"
+          "$py" "$study/compare_stock.py" > "$RUNNER_TEMP/worker-roster.json"
+          diff -u "$study/full.json" "$RUNNER_TEMP/worker-roster.json"
   falling-blocks:
     runs-on: ubuntu-latest
     steps:

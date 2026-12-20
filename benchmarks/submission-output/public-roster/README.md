@@ -4,7 +4,9 @@ The stock organizer gives each of its four public games ten minutes. The Linux r
 
 ## What finished on the VPS
 
-One notebook server stayed up for the entire 51-minute Linux rehearsal. Both save layouts wrote the required file. The stock gateway marked all four games `ok`. **Only the race played all ten minutes.** Each of the other games hit its wall-clock limit before five game minutes. All four raw scores were missing, and the stock organizer wrote zeroes in the score file. [Both saves and original outputs](linux/) · [Parquet score file](linux/gateway/submission.parquet) · [Full check](stock.json)
+The second full rehearsal ran on a separate four-core worker on the same VPS. It reached 7:38 in the maze and 7:28 in flight. Cavebots stopped after 11.65 game seconds on its second attempt. Racing remains the only game to reach ten minutes on either VPS configuration. [Both runs side by side](render-time/#what-happened-over-four-full-length-games)
+
+One notebook served all four games during the first 51-minute Linux rehearsal. Both save layouts wrote the required file. The stock gateway marked all four games `ok`. **Only the race played all ten minutes.** Each of the other games hit its wall-clock limit before five game minutes. All four raw scores were missing, and the stock organizer wrote zeroes in the score file. [Both saves and original outputs](linux/) · [Parquet score file](linux/gateway/submission.parquet) · [Full check](stock.json)
 
 | Game | Game clock | Available turns | Replies counted by the game | Turns lost to the cutoff |
 | --- | ---: | ---: | ---: | ---: |
@@ -18,7 +20,7 @@ The schedule had 11,996 turns. The gateway logged 7,268 steps after calling the 
 
 The same notebook had passed the earlier 30-second maze on both machines. Those 30 seconds took **110.1 seconds on Linux** and **30.0 seconds on Mac**. Each practice run had 340 wall seconds available. [Earlier run clocks](earlier.json)
 
-The updated output checker passed the project suites on both installations, with 359 tests on Mac and 299 on the VPS. It reproduced the incomplete result from the original Linux files. The next performance check is to time the game renderer and the player separately on the same short Linux maze. [Installation and test records](install/) · [Open performance issue](https://github.com/lucronn/sdcp/issues/49)
+The updated output checker passed the project suites on both installations, with 359 tests on Mac and 299 on the VPS. It reproduced the incomplete result from the original Linux files. The follow-up timed the game renderer and player separately on the same short Linux maze. [Installation and test records](install/) · [Four measured mazes](render-time/) · [Open performance issue](https://github.com/lucronn/sdcp/issues/49)
 
 ## What the Mac player saw
 
