@@ -29,6 +29,12 @@ def qualify(input_folder, acknowledged=False):
             assert (evidence["host"], evidence["parent"], evidence["candidate"]) == (host, ids["parent"], ids["candidate"])
             checks[host + "_confirmed_duplicates"] = evidence["passed"] and all(evidence["checks"].values())
         hosts[host] = {"tests":int(count[1]), "all_game_turns":[596, sum(row["turns"] for row in scores["stock"].values())]}
+    if acknowledged:
+        cases = read(input_folder / "receipt-cases.json")["cases"]
+        retry = ("missing receipt", "rejected move", "dropped move", "interrupted move",
+                 "different held pointer", "next observation after skip")
+        checks["receipt_counterexamples"] = (cases.get("acknowledged destination") == "skip"
+                                             and all(cases.get(name) == "move" for name in retry))
     return dict(candidate=ids["candidate"], parent=ids["parent"], criteria=checks, hosts=hosts,
                 selection_supported=all(checks.values()))
 

@@ -4,7 +4,7 @@
 
 I gave both players the same Breakout board and told them the paddle follows the mouse. The installed notebook stayed still and lost a life. On both Mac and Linux, the new player got the paddle in place **6.35 seconds before the ball arrived** and cleared the board at **26.8 seconds**. Both players answered all 149 turns on each host. [Watch the paddle move](benchmarks/unfamiliar-paddle/pointer/positioning.mp4) · [Original pictures, moves and test](benchmarks/unfamiliar-paddle/pointer/)
 
-I selected the eight-move version on both hosts after it matched all four public practice games. I then tried skipping commands sent to a mouse already in the right place. The next player needed **five moves** and produced the exact same 596 game pictures on both machines. [Selection receipts](benchmarks/unfamiliar-paddle/pointer/qualified/) · [Five-move comparison](benchmarks/unfamiliar-paddle/pointer/acknowledged/)
+I cut eight mouse moves to **five** by skipping commands the game had already acknowledged. All 596 Breakout pictures stayed identical on each host. The five-move notebook is now the default on my Mac and the VPS. It also matched every control and decision picture in the four public contest games. [Five-move comparison and selection](benchmarks/unfamiliar-paddle/pointer/acknowledged/)
 
 ## Less CPU for the same first maze move
 

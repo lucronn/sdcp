@@ -18,4 +18,4 @@ On the two original arrow-key games, the first Mac trial reproduced the installe
 
 To reproduce either notebook, pass the installed parent and a new output filename to `python build.py`. Add `--patch-folder qualified` for the stricter build. The builder checks the parent, module and output hashes. [Rebuild script](build.py)
 
-I installed the stricter notebook on Mac and Linux after both hosts matched the previous release in all four public practice games. Fresh games through both installed links cleared the board at 26.80 seconds. A follow-up player used **five mouse moves instead of eight** and produced exactly the same 596 pictures on each host. [Installed build and fresh games](qualified/) · [Five-move follow-up](acknowledged/)
+I installed the stricter notebook on Mac and Linux after both hosts matched the previous release in all four public practice games. Its successor uses **five mouse moves instead of eight** and produced exactly the same 596 pictures on each host. I selected it after every public-game control and decision picture matched on both machines. [First selected build](qualified/) · [Five-move release](acknowledged/)
