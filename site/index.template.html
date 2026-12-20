@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#edf3f9" />
+    <meta
+      name="description"
+      content="Watch the recordings, read the measurements and follow development of SDCP, a screen-only desktop agent."
+    />
+    <title>SDCP progress tracker</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="tracker.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#archive">Skip to the progress log</a>
+    <header class="mast">
+      <div class="shell head-inner">
+        <a class="brand" href="./" aria-label="SDCP progress tracker home"
+          ><span class="mark" aria-hidden="true"></span><b>SDCP</b></a
+        >
+        <span class="long-name">Semantic Draw Call Projection</span>
+        <a class="repo-link" href="https://github.com/lucronn/sdcp"
+          >Project on GitHub <span aria-hidden="true">↗</span></a
+        >
+      </div>
+    </header>
+    <main>
+      <section class="showcase">
+        <div class="shell intro">
+          <div class="intro-copy">
+            <h1>Screen-only<br />agent progress.</h1>
+            <p>
+              I’m building a faster way for an AI agent to use a desktop. SDCP
+              reads what changes on screen and gives the agent measurements it
+              can act on.
+            </p>
+            <div class="latest">
+              <span>Latest milestone</span><a href="#$latest_id">$latest</a>
+            </div>
+          </div>
+          $feature
+        </div>
+      </section>
+      <section class="shell journal" id="archive" aria-label="Project archive">
+        <div class="toolbar">
+          <nav class="sections" aria-label="Tracker sections">
+            <a href="#milestones" data-section="milestones"
+              >Milestones <span>$n_milestones</span></a
+            >
+            <a href="#replays" data-section="replays"
+              >Replays <span>$n_videos</span></a
+            >
+            <a href="#open-work" data-section="open-work"
+              >Open work <span>$n_issues</span></a
+            >
+          </nav>
+          <label class="search-wrap"
+            ><span aria-hidden="true" class="magnify"></span
+            ><span class="sr-only">Search this section</span
+            ><input
+              type="search"
+              id="search"
+              placeholder="Search milestones"
+              autocomplete="off"
+          /></label>
+        </div>
+        <p id="status" class="sr-only" role="status" aria-live="polite"></p>
+        <section id="milestones" class="panel" aria-label="Milestones">
+          <h2 class="sr-only">Milestones</h2>
+          <div class="list">$milestones</div>
+        </section>
+        <section id="replays" class="panel" aria-label="Replays">
+          <h2 class="sr-only">Replays</h2>
+          <div class="films">$videos</div>
+        </section>
+        <section
+          id="open-work"
+          class="panel"
+          aria-label="GitHub milestones and open issues"
+        >
+          <h2 class="sr-only">GitHub milestones and open issues</h2>
+          <div class="work">$work</div>
+          <p>
+            <a
+              href="https://github.com/lucronn/sdcp/issues?q=is%3Aissue+is%3Aclosed"
+              >See closed issues on GitHub</a
+            >
+          </p>
+        </section>
+        <p id="empty" hidden>
+          No matches. <button type="button" id="reset">Clear search</button>
+        </p>
+        <button id="more" type="button" hidden>Show more</button>
+      </section>
+    </main>
+    <footer class="shell">
+      <span>Tracker refreshed $refreshed UTC</span
+      ><a href="https://github.com/lucronn/sdcp/commit/$commit"
+        >Source revision $sha</a
+      >
+    </footer>
+    <dialog id="player" aria-labelledby="player-title">
+      <div class="player-head">
+        <h2 id="player-title">Replay</h2>
+        <button type="button" id="close">Close</button>
+      </div>
+      <div id="screen"></div>
+      <div class="player-links" id="player-links"></div>
+    </dialog>
+  </body>
+</html>

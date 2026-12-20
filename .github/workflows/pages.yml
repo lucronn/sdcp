@@ -1,0 +1,73 @@
+name: Publish progress tracker
+
+on:
+  push:
+    branches: [main]
+  release:
+    types: [published, edited, deleted, unpublished]
+  issues:
+    types: [opened, edited, reopened, closed, deleted, transferred, milestoned, demilestoned]
+  milestone:
+    types: [created, edited, opened, closed, deleted]
+  schedule:
+    - cron: "41 4 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: progress-pages
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: read
+      pages: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /PROGRESS.md
+            /site/
+            README.md
+            /media/race-preview.jpg
+            *.mp4
+            *.gif
+            *.webm
+            *.mov
+            *.m4v
+      - uses: actions/configure-pages@v6
+      - name: Build the complete public catalog
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y ffmpeg
+          fi
+          python3 -m venv "$RUNNER_TEMP/tracker-env"
+          py="$RUNNER_TEMP/tracker-env/bin/python"
+          "$py" -m pip install -r site/requirements.txt
+          "$py" site/build.py "$RUNNER_TEMP/tracker"
+          "$py" site/check.py "$RUNNER_TEMP/tracker"
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: ${{ runner.temp }}/tracker
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - id: publish
+        uses: actions/deploy-pages@v5

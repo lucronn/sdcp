@@ -1,0 +1,76 @@
+"""Fail the Pages build if an entry, playable file, poster, link target or issue is lost."""
+
+import json
+import sys
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import unquote, urlsplit
+
+from build import VIDEO, cmd, journal
+
+
+class Document(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.ids = set()
+        self.links = []
+
+    def handle_starttag(self, tag, attributes):
+        attrs = dict(attributes)
+        if "id" in attrs:
+            key = attrs["id"]
+            if key in self.ids:
+                raise ValueError(f"Duplicate element ID {key}")
+            self.ids.add(key)
+        for attr in ("src", "href", "data-play"):
+            if attr in attrs:
+                self.links.append((attr, attrs[attr]))
+
+
+def check(root):
+    catalog = json.loads((root / "catalog.json").read_bytes())
+    document = Document()
+    document.feed((root / "index.html").read_text())
+    entries, films = catalog["milestones"], catalog["recordings"]
+    assert [(e["id"], e["title"]) for e in entries] == [
+        (e["id"], e["title"]) for e in journal()
+    ]
+    film_ids, entry_ids = {f["id"] for f in films}, {e["id"] for e in entries}
+    assert film_ids | entry_ids <= document.ids
+    assert len(films) == len(film_ids)
+    tracked = {
+        p
+        for p in cmd("git", "ls-files", "-z").rstrip("\0").split("\0")
+        if Path(p).suffix.lower() in VIDEO
+    }
+    assert tracked == {f["key"] for f in films if not f["key"].startswith("https://")}
+    for record in films:
+        assert (root / record["url"]).stat().st_size > 0
+        assert (root / record["poster"]).stat().st_size > 0
+        assert set(record["entries"]) <= entry_ids
+    for entry in entries:
+        assert set(entry["recordings"]) <= film_ids
+    urls = {v for attr, v in document.links if attr == "href"}
+    for number in catalog["open_issues"]:
+        assert f"https://github.com/lucronn/sdcp/issues/{number}" in urls
+    for number in catalog["github_milestones"]:
+        assert f"https://github.com/lucronn/sdcp/milestone/{number}" in urls
+    for attr, link in document.links:
+        if attr == "data-play":
+            assert link in film_ids, link
+        else:
+            target = urlsplit(link)
+            if target.scheme or target.netloc:
+                continue
+            if target.path:
+                local = (root / unquote(target.path)).resolve()
+                assert local.is_relative_to(root) and local.exists(), link
+            elif target.fragment:
+                assert target.fragment in document.ids, link
+    print(
+        f"Verified {len(entries)} milestones, {len(films)} playable recordings and {len(document.links)} links and references"
+    )
+
+
+if __name__ == "__main__":
+    check(Path(sys.argv[1]).resolve())

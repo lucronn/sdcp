@@ -1,5 +1,7 @@
 # Progress log
 
+[Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
+
 ## Same racing moves, less CPU
 
 I installed a faster racing player on Mac and the Linux VM. Across 449 recorded decisions, it used **12.5% less CPU on Mac and 35.0% less on Linux**. All four fresh races scored 261. The Linux live reply took about one millisecond longer in this run, even though the player used less CPU. Both versions made the same moves across the four public games. [Timings, race pictures and the installed notebook](benchmarks/racing-health/color-planes/owned/)

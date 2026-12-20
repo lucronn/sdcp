@@ -1,0 +1,508 @@
+"""Build the public progress tracker from the journal, tracked recordings and GitHub."""
+
+import argparse
+import hashlib
+import json
+import posixpath
+import re
+import shutil
+import subprocess
+import unicodedata
+from datetime import UTC, datetime
+from html import escape
+from pathlib import Path
+from string import Template
+from urllib.parse import quote, unquote, urlsplit
+
+from markdown_it import MarkdownIt
+
+ROOT = Path(__file__).resolve().parent.parent
+SITE = ROOT / "site"
+REPO = "lucronn/sdcp"
+GH = "https://github.com/" + REPO
+VIDEO = {".mp4", ".webm", ".mov", ".m4v", ".gif"}
+FEATURE = "media/same-model-race.mp4"
+MD = MarkdownIt("commonmark", {"html": False}).enable("table")
+
+
+def cmd(*args):
+    return subprocess.check_output(args, cwd=ROOT, text=True)
+
+
+def api(name, endpoint, metadata):
+    pages = (
+        json.loads((metadata / (name + ".json")).read_text())
+        if metadata
+        else json.loads(
+            cmd("gh", "api", "--paginate", "--slurp", "repos/" + REPO + "/" + endpoint)
+        )
+    )
+    return [item for page in pages for item in page]
+
+
+def slug(title):
+    normalized = unicodedata.normalize("NFKD", title).encode("ascii", "ignore").decode()
+    return re.sub(r"[^a-z0-9]+", "-", normalized.lower()).strip("-")
+
+
+def journal():
+    tokens = MD.parse((ROOT / "PROGRESS.md").read_text())
+    starts = [
+        i
+        for i, token in enumerate(tokens)
+        if token.type == "heading_open" and token.tag == "h2"
+    ]
+    if not starts:
+        raise ValueError("The progress log contains no milestones")
+    items, ids = [], set()
+    for i, end in zip(starts, starts[1:] + [len(tokens)]):
+        title = tokens[i + 1].content
+        base = "milestone-" + slug(title)
+        key, n = base, 1
+        while key in ids:
+            n += 1
+            key = f"{base}-{n}"
+        ids.add(key)
+        items.append(
+            {
+                "title": title,
+                "id": key,
+                "tokens": tokens[i + 3 : end],
+                "recordings": [],
+                "directories": [],
+            }
+        )
+    return items
+
+
+def checksum(path):
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def collect_media(tracked, releases):
+    media, aliases, by_hash = [], {}, {}
+    for path in sorted(tracked):
+        if Path(path).suffix.lower() not in VIDEO:
+            continue
+        record = {
+            "key": path,
+            "file": ROOT / path,
+            "name": Path(path).name,
+            "original": None,
+            "entries": [],
+        }
+        media.append(record)
+        aliases[path] = record
+        by_hash.setdefault(checksum(record["file"]), record)
+    for release in releases:
+        if release["draft"]:
+            continue
+        for asset in release["assets"]:
+            if Path(asset["name"]).suffix.lower() not in VIDEO:
+                continue
+            url = asset["browser_download_url"]
+            raw_hash = (asset.get("digest") or "").removeprefix("sha256:")
+            record = by_hash.get(raw_hash)
+            if record is None:
+                record = {
+                    "key": url,
+                    "file": None,
+                    "name": asset["name"],
+                    "original": url,
+                    "entries": [],
+                    "asset": asset["id"],
+                    "sha256": raw_hash,
+                    "release": release["name"] or release["tag_name"],
+                }
+                media.append(record)
+                if raw_hash:
+                    by_hash[raw_hash] = record
+            aliases[url] = record
+    for item in media:
+        item["id"] = "replay-" + hashlib.sha256(item["key"].encode()).hexdigest()[:16]
+    return media, aliases
+
+
+def relative(url):
+    parts = urlsplit(url)
+    if not parts.scheme and not parts.netloc and parts.path:
+        return posixpath.normpath(unquote(parts.path))
+    for start in (
+        GH + "/raw/refs/heads/main/",
+        GH + "/raw/main/",
+        "https://raw.githubusercontent.com/" + REPO + "/refs/heads/main/",
+        "https://raw.githubusercontent.com/" + REPO + "/main/",
+    ):
+        if url.startswith(start):
+            return unquote(urlsplit(url[len(start) :]).path)
+    return None
+
+
+def render_entries(entries, tracked, aliases, commit, out):
+    directories = {str(p) for name in tracked for p in Path(name).parents}
+    directories.discard(".")
+    journal_anchors = {
+        "#" + item["id"].removeprefix("milestone-"): "#" + item["id"]
+        for item in entries
+    }
+    for entry in entries:
+        for block in entry["tokens"]:
+            for token in block.children or []:
+                if token.type not in ("image", "link_open"):
+                    continue
+                image = token.type == "image"
+                attr = "src" if image else "href"
+                url = token.attrGet(attr)
+                if not image and url in journal_anchors:
+                    token.attrSet("href", journal_anchors[url])
+                    continue
+                path = relative(url)
+                record = aliases.get(url) or aliases.get(path)
+                if record:
+                    if entry["id"] not in record["entries"]:
+                        record["entries"].append(entry["id"])
+                        entry["recordings"].append(record["id"])
+                    if image:
+                        token.attrSet("src", record["poster"])
+                    else:
+                        token.attrSet("href", "#" + record["id"])
+                        token.attrSet("data-play", record["id"])
+                    continue
+                if path is None:
+                    continue
+                if path not in tracked and path not in directories:
+                    raise ValueError(
+                        f"Missing journal evidence in {entry['title']}: {url}"
+                    )
+                if image:
+                    dest = (
+                        "pictures/"
+                        + hashlib.sha256(path.encode()).hexdigest()[:16]
+                        + Path(path).suffix
+                    )
+                    if (ROOT / path).is_file():
+                        shutil.copyfile(ROOT / path, out / dest)
+                    else:
+                        with (out / dest).open("wb") as target:
+                            subprocess.run(
+                                ["git", "show", f"{commit}:{path}"],
+                                cwd=ROOT,
+                                stdout=target,
+                                check=True,
+                            )
+                    token.attrSet("src", dest)
+                    token.attrSet("loading", "lazy")
+                else:
+                    directory = path in directories
+                    if directory:
+                        entry["directories"].append(path)
+                    target = (
+                        f"{GH}/{'tree' if directory else 'blob'}/{commit}/{quote(path)}"
+                    )
+                    frag = urlsplit(url).fragment
+                    token.attrSet("href", target + ("#" + frag if frag else ""))
+        entry["html"] = MD.renderer.render(entry.pop("tokens"), MD.options, {})
+
+
+def materialize(record, out):
+    suffix = Path(record["name"]).suffix.lower()
+    media = out / "recordings" / (record["id"] + suffix)
+    if record["file"] is None:
+        with media.open("wb") as dest:
+            subprocess.run(
+                [
+                    "gh",
+                    "api",
+                    "-H",
+                    "Accept: application/octet-stream",
+                    f"repos/{REPO}/releases/assets/{record['asset']}",
+                ],
+                stdout=dest,
+                check=True,
+            )
+        if record["sha256"] and checksum(media) != record["sha256"]:
+            raise ValueError(f"Release checksum failed for {record['key']}")
+    else:
+        shutil.copyfile(record["file"], media)
+    info = json.loads(
+        cmd(
+            "ffprobe",
+            "-v",
+            "error",
+            "-select_streams",
+            "v:0",
+            "-show_entries",
+            "stream=codec_name:format=duration",
+            "-of",
+            "json",
+            str(media),
+        )
+    )
+    seconds = float(info["format"]["duration"])
+    if seconds <= 0 or not info["streams"]:
+        raise ValueError(f"Empty recording: {record['key']}")
+    if suffix != ".gif" and (
+        info["streams"][0]["codec_name"] not in {"h264", "vp8", "vp9", "av1"}
+        or suffix in {".mov", ".m4v"}
+    ):
+        playable = media.with_name(record["id"] + "-browser.mp4")
+        cmd(
+            "ffmpeg",
+            "-loglevel",
+            "error",
+            "-threads",
+            "1",
+            "-i",
+            str(media),
+            "-vf",
+            "pad=ceil(iw/2)*2:ceil(ih/2)*2",
+            "-c:v",
+            "libx264",
+            "-pix_fmt",
+            "yuv420p",
+            "-c:a",
+            "aac",
+            "-movflags",
+            "+faststart",
+            "-threads",
+            "1",
+            str(playable),
+        )
+        media.unlink()
+        media = playable
+    poster = out / "posters" / (record["id"] + ".jpg")
+    cmd(
+        "ffmpeg",
+        "-loglevel",
+        "error",
+        "-threads",
+        "1",
+        "-ss",
+        str(min(1, seconds / 4)),
+        "-i",
+        str(media),
+        "-frames:v",
+        "1",
+        "-filter_threads",
+        "1",
+        "-vf",
+        "scale='min(640,iw)':-2",
+        "-q:v",
+        "4",
+        "-threads",
+        "1",
+        str(poster),
+    )
+    if not poster.is_file() or not poster.stat().st_size:
+        raise ValueError(f"Missing poster for {record['key']}")
+    record.update(
+        url=media.relative_to(out).as_posix(),
+        poster=poster.relative_to(out).as_posix(),
+        seconds=round(seconds),
+        kind="GIF" if suffix == ".gif" else "Video",
+    )
+
+
+def label_recordings(media, entries, commit):
+    by_id = {e["id"]: e for e in entries}
+    for record in media:
+        path = Path(record["key"])
+        if not record["entries"] and record["file"]:
+            matches = [
+                (len(p), e)
+                for e in entries
+                for p in e["directories"]
+                if p in {str(x) for x in path.parents}
+            ]
+            if matches:
+                _, entry = max(matches, key=lambda item: item[0])
+                record["entries"].append(entry["id"])
+                entry["recordings"].append(record["id"])
+        human = path.stem.replace("-", " ").replace("_", " ").capitalize()
+        entry = by_id[record["entries"][0]] if record["entries"] else None
+        if entry:
+            title = entry["title"]
+            if len(entry["recordings"]) > 1:
+                title += " / " + (
+                    human if human != "Replay" else path.parent.name.replace("-", " ")
+                )
+        elif record["file"]:
+            readme = record["file"].parent / "README.md"
+            heading = (
+                re.search(r"^# (.+)$", readme.read_text(), re.MULTILINE)
+                if readme.is_file()
+                else None
+            )
+            title = heading[1] if heading and human == "Replay" else human
+            if title == "Replay":
+                title = path.parent.name.replace("-", " ").capitalize()
+        else:
+            title = record["release"] + " / " + human
+        record["title"] = title
+        record["original"] = (
+            record["original"] or f"{GH}/blob/{commit}/{quote(record['key'])}"
+        )
+    position = {e["id"]: i for i, e in enumerate(entries)}
+    media.sort(
+        key=lambda r: (
+            min((position[i] for i in r["entries"]), default=len(entries)),
+            r["title"],
+            r["key"],
+        )
+    )
+
+
+def tstamp(seconds):
+    return f"{seconds // 60}:{seconds % 60:02d}"
+
+
+def render_site(out, entries, media, milestones, issues, commit):
+    e = escape
+    records = {m["id"]: m for m in media}
+    details = []
+    for entry in entries:
+        n = len(entry["recordings"])
+        label = (
+            f'<span class="has-replay">{n} replay{"s" if n != 1 else ""}</span>'
+            if n
+            else ""
+        )
+        links = "".join(
+            f'<a data-play="{mid}" href="{records[mid]["url"]}">Play {e(records[mid]["title"])}</a>'
+            for mid in entry["recordings"]
+        )
+        details.append(
+            f'<details class="milestone" data-item id="{entry["id"]}"><summary>'
+            f'<span>{e(entry["title"])}</span>{label}<i aria-hidden="true"></i></summary>'
+            f'<div class="entry-body">{entry["html"]}<div class="entry-links">{links}'
+            f'<a href="#{entry["id"]}">Permalink</a></div></div></details>'
+        )
+    cards = []
+    for m in media:
+        cards.append(
+            f'<article class="film" data-item id="{m["id"]}"><a class="film-link" data-play="{m["id"]}" '
+            f'href="{m["url"]}"><div class="still"><img loading="lazy" src="{m["poster"]}" alt="">'
+            f'<span class="duration">{m["kind"]} / {tstamp(m["seconds"])}</span></div>'
+            f"<h3>{e(m['title'])}</h3></a></article>"
+        )
+    work = []
+    for m in milestones:
+        done, opened = m["closed_issues"], m["open_issues"]
+        work.append(
+            f'<article data-item class="work-item"><p>GitHub milestone · {e(m["state"])}</p>'
+            f'<h3><a href="{e(m["html_url"])}">{e(m["title"])}</a></h3>'
+            f'<progress value="{done}" max="{max(1, done + opened)}" aria-label="Closed issues"></progress>'
+            f"<small>{done} of {done + opened} issues closed</small></article>"
+        )
+    for issue in issues:
+        work.append(
+            f'<article data-item class="issue"><a href="{e(issue["html_url"])}">'
+            f"<span>#{issue['number']}</span>{e(issue['title'])}</a></article>"
+        )
+    feature = next(
+        (m for m in media if m["key"] == FEATURE), media[0] if media else None
+    )
+    feature_markup = ""
+    if feature:
+        pinned = (
+            feature["key"] == FEATURE and (ROOT / "media/race-preview.jpg").exists()
+        )
+        poster, title = feature["poster"], feature["title"]
+        if pinned:
+            shutil.copyfile(
+                ROOT / "media/race-preview.jpg", out / "posters/featured.jpg"
+            )
+            poster, title = "posters/featured.jpg", "One GPT drives both lanes"
+        feature_markup = (
+            f'<a class="featured" data-play="{feature["id"]}" href="{feature["url"]}">'
+            f'<img src="{poster}" width="640" height="640" fetchpriority="high" alt="{e(title)}">'
+            f'<span class="feature-caption"><b>▶ &nbsp; Play comparison</b><span>{tstamp(feature["seconds"])}</span></span></a>'
+        )
+    index = Template((SITE / "index.template.html").read_text()).substitute(
+        feature=feature_markup,
+        latest_id=entries[0]["id"],
+        latest=e(entries[0]["title"]),
+        milestones="".join(details),
+        videos="".join(cards),
+        work="".join(work),
+        n_milestones=len(entries),
+        n_videos=len(media),
+        n_issues=len(issues),
+        refreshed=datetime.now(UTC).strftime("%d %b %Y"),
+        sha=commit[:7],
+        commit=commit,
+    )
+    (out / "index.html").write_text(index)
+    catalog = {
+        "commit": commit,
+        "milestones": [
+            {k: v for k, v in item.items() if k in {"title", "id", "recordings"}}
+            for item in entries
+        ],
+        "recordings": [
+            {
+                k: v
+                for k, v in item.items()
+                if k
+                in {
+                    "key",
+                    "id",
+                    "title",
+                    "url",
+                    "poster",
+                    "kind",
+                    "seconds",
+                    "entries",
+                    "original",
+                }
+            }
+            for item in media
+        ],
+        "github_milestones": [m["number"] for m in milestones],
+        "open_issues": [i["number"] for i in issues],
+    }
+    (out / "catalog.json").write_text(json.dumps(catalog, ensure_ascii=False))
+
+
+def build(out, metadata):
+    out.mkdir(parents=True, exist_ok=True)
+    if any(out.iterdir()):
+        raise ValueError("Build into an empty directory")
+    for name in ("recordings", "posters", "pictures"):
+        (out / name).mkdir()
+    for name in ("style.css", "tracker.js"):
+        shutil.copyfile(SITE / name, out / name)
+    shutil.copytree(SITE / "fonts", out / "fonts")
+    tracked = set(cmd("git", "ls-files", "-z").rstrip("\0").split("\0"))
+    commit = cmd("git", "rev-parse", "HEAD").strip()
+    entries = journal()
+    releases = api("releases", "releases?per_page=100", metadata)
+    milestones = api("milestones", "milestones?state=all&per_page=100", metadata)
+    issues = [
+        i
+        for i in api("issues", "issues?state=open&per_page=100", metadata)
+        if "pull_request" not in i
+    ]
+    media, aliases = collect_media(tracked, releases)
+    for record in media:
+        materialize(record, out)
+    render_entries(entries, tracked, aliases, commit, out)
+    label_recordings(media, entries, commit)
+    render_site(out, entries, media, milestones, issues, commit)
+    (out / ".nojekyll").touch()
+    print(
+        f"{len(entries)} journal entries, {len(media)} recordings, {len(milestones)} GitHub milestones, {len(issues)} open issues"
+    )
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("output", type=Path)
+    parser.add_argument(
+        "--metadata",
+        type=Path,
+        help="Directory of paginated GitHub API snapshots for an offline index",
+    )
+    args = parser.parse_args()
+    build(args.output.resolve(), args.metadata)
