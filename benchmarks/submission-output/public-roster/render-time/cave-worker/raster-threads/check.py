@@ -10,10 +10,13 @@ import sys
 import tarfile
 from tempfile import TemporaryDirectory
 
-from prepare import HERE, WORKER, prepare
+if __package__:
+    from .prepare import HERE, WORKER, prepare
+else:
+    from prepare import HERE, WORKER, prepare
 
 sys.path.insert(0, str(WORKER))
-from check_trials import ROSTER, audit_file, entry_modes, guest_pressure, read
+from check_trials import ROSTER, audit_file, entry_modes, guest_pressure, read, scheduled_points
 
 SELECTION = ROSTER.parents[1] / "falling-blocks/placement/rotation"
 ORDER = ("default-1", "two-1", "two-2", "default-2")
@@ -73,7 +76,7 @@ def raster_observations(samples, setting):
                 setting_observed=env == ([[]] if setting is None else [[str(setting)]]))
 
 
-def trial(folder, name, launcher):
+def trial(folder, name, launcher, *, minutes=0.5, min_replies=145):
     threads = 2 if name.startswith("two-") else None
     with TemporaryDirectory() as tmp, tarfile.open(folder / (name + ".tar.xz"), "r:xz") as tape:
         assert all(m.isfile() or m.isdir() for m in tape.getmembers())
@@ -83,7 +86,8 @@ def trial(folder, name, launcher):
         assert (root / "launcher-exit.txt").read_text().strip() == "0"
         assert not (root / "sampler.log").read_bytes() and not (root / "raster.log").read_bytes()
         args = read(root / "argv.json")
-        assert args[1:6] == ["/work/rehearse.py", "--game", "cavebots", "--minutes", "0.5"]
+        assert args[1:5] == ["/work/rehearse.py", "--game", "cavebots", "--minutes"]
+        assert float(args[5]) == minutes
         assert args[6:-5] == (["--raster-threads", "2"] if threads else [])
         assert args[-5] == "/work/entry.ipynb" and args[-1] == "/work/" + name
         book, modes, _ = entry_modes(stock, SELECTION)
@@ -92,12 +96,13 @@ def trial(folder, name, launcher):
         assert kit == dict(read(WORKER.parent / "worker-stock/kit.json"), **{"rehearse.py": launcher})
         registry = root / "requested.json"
         assert "cavebots" in read(ROSTER / "games.json")["games"]
-        registry.write_text(json.dumps({"default_minutes": 0.5, "games": {"cavebots": {}}}))
+        registry.write_text(json.dumps({"default_minutes": minutes, "games": {"cavebots": {}}}))
         report = audit_file(stock / "gateway/submission.parquet", registry=registry,
                             participant_log=stock / "participant/process.log")
         game, = report["games"]
         actual, = read(stock / "gateway/gga_run_details.json")["per_game_results"]
-        assert game["game_id"] == actual["game_id"] == "cavebots" and game["scheduled"] == 149
+        assert game["game_id"] == actual["game_id"] == "cavebots"
+        assert game["scheduled"] == scheduled_points(minutes * 60)
         log = (stock / "gateway/process.log").read_text()
         assert len(re.findall(r"^\[GGA\] Game 1/1: cavebots ", log, re.M)) == 1
         assert "[GGA Gateway] Evaluation complete" in log
@@ -107,7 +112,7 @@ def trial(folder, name, launcher):
         with gzip.open(root / "raster.jsonl.gz", "rt") as stream:
             raster = raster_observations([json.loads(line) for line in stream], threads)
         render = actual["render_stats"]
-        clean = (report["complete"] and game["replies"] >= 145 and not restarts
+        clean = (report["complete"] and game["replies"] >= min_replies and not restarts
                  and actual["cadence_stats"]["relaunches"] == 0 and not render.get("hangs", 0)
                  and "first_attempt" not in actual and not guest["kernel_oom_kills"])
         return dict(notebook=book["sha256"], modes=modes, seed=actual["seed"], renderer=render["gl_renderer"],

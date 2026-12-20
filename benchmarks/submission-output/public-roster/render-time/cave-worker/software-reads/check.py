@@ -15,7 +15,10 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 from check_trials import source_identity, trial
 from check_long import relaunches
-from prepare import launcher
+if __package__:
+    from .prepare import launcher
+else:
+    from prepare import launcher
 
 FIELDS = (
     "rd_bytes",

@@ -1,0 +1,19 @@
+# Guest RAM and the stock Cavebots game
+
+The **1.5 GiB** worker reached **4:26 of 10:00**. The organizer applied 1,297 of 2,999 scheduled decisions, restarted Chrome once and dropped one input. Both save layouts passed. The guest issued 96.35 GiB of reads against the virtual software disk. QEMU was charged 1.31 GiB of host storage reads. The guest recorded 92.2 seconds of full I/O pressure during the sampled game. [Original stock archive](1536/memory-long.tar.xz) · [Checked measurements](results.json)
+
+I stopped the **2.5 GiB** worker when the live desktop stopped answering connection checks. Its process was still running. During the trial a recorded guest connection timed out after 3.005 seconds, and a separate probe waited 18 seconds. After the worker stopped, the desktop answered in **38 ms** and a command inside the guest succeeded. The disk observer had already timed out after seeing only 2.09 seconds of the game. The host recorded zero new OOM kills in either run. [Desktop probe during play](2560/desktop-health-during-game.json) · [Recovery probe](2560/desktop-health-after-stop.json) · [Observer log](2560/device-watch.log)
+
+Both original Parquet save placeholders were readable on a repaired copy of the second worker's disk. Its final game time, applied-reply count and score are unknown. Neither configuration qualified for a full four-game retry. [Recovered file inventory and checksums](2560/recovery.json) · [Worker journal and observer identities](2560/host.json)
+
+The stock organizer asks Cavebots for ten game minutes and gives the browser a fourteen-minute wall-clock allowance. This comparison changes the offline worker from 1,536 to 2,560 MiB of RAM. Both first attempts use the installed `f19c42c1` notebook, four KVM CPUs, buffered software-disk reads and the default four renderer threads. [Registered comparison and advancement criteria](protocol.md) · [Public registration](https://github.com/lucronn/sdcp/issues/49#issuecomment-7884378502)
+
+## Reproduce the worker
+
+Use the existing [buffered worker](../) and [default-thread guest inputs](../../raster-threads/) under the same service account and limits. In a new working directory, run `prepare.py SOURCE 1536 1536` and `prepare.py SOURCE 2560 2560` with Python. The source worker contains the selected notebook as `input/entry.ipynb`. Preparation copies the inputs, writes the single ten-minute schedule, and points both workers at the same read-only software image. The service account needs readable guest inputs and writable working and output directories.
+
+Place the previous host's `observe.py`, `unit_memory.py` and `capture_machine.py` in the new working directory and apply `patch -p1 < observers.patch` there. The patch lets the observer check the actual registered RAM for each worker and sample the existing parent cgroup's counters. The participant receives its ordinary competition inputs. Run the archived `series.sh WORKING_DIRECTORY IMMUTABLE_OS_BASE GATE_EVIDENCE_DIRECTORY` with Bash on the host. It starts the larger worker after the smaller one exits.
+
+The first setup command copied an input directory with the wrong group. The launcher exited before creating a boot disk or starting the first game. The inputs were made readable by the existing service account before either measured game, and the corrected series checks readability before launch.
+
+After each worker exits, run `python collect.py WORKING_DIRECTORY MEMORY_MIB NEW_RECORD_DIRECTORY`. The collector retains the original organizer archive, both host traces, the service journal events and the guest exit status. Run `python check.py` with the archived records to reconstruct the two results. The verifier reads the stock Parquet and JSON, both save receipts, player log, guest pressure and browser thread traces, host counters, effective CPU and memory, six phase receipts, and the actual start and stop events.

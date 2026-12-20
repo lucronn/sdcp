@@ -1,0 +1,7 @@
+# Does more guest RAM let the stock Cavebots game finish?
+
+Run the installed notebook `f19c42c1d3eff8984ef680569f0da0e6548f3e8a57d96862e923ef924764d734` twice through the stock public organizer. Each fresh, offline worker runs both ordinary save layouts and one ten-minute Cavebots game. The 1,536 MiB control goes first. The second worker gets 2,560 MiB. Both use four KVM vCPUs, default Mesa threading, the same immutable software disk with buffered reads, memory-backed temporary storage, and the same game seed and organizer time limits. Keep the live desktop running under the existing service-account limits. Leave the host page cache as found.
+
+Verify the six predecessor gates, actual QEMU arguments, software file descriptor and guest inputs. Record original organizer files, applied versus scheduled decisions, callback errors, refusals, action errors, drops, browser relaunches and both save outputs. Measure guest memory and I/O pressure, virtual disk traffic and host cgroup memory events through worker exit. Report both first attempts, including any capped game.
+
+To qualify for a full stock four-game run, a configuration must reach 600 game seconds, apply at least 2,970 of 2,999 scheduled decisions, pass both saves, and have zero callback errors, refusals, action errors, drops, browser restarts or OOM kills. Require a device trace covering game start through evaluation completion or the archived worker exit. If both qualify, use the smaller configuration. A single ordered pair cannot separate a memory effect from host cache warming or other variation.

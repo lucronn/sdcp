@@ -212,6 +212,11 @@ jobs:
           "$py" "$study/test_options.py"
           "$py" "$study/check.py" > "$RUNNER_TEMP/cave-raster.json"
           diff -u "$study/results.json" "$RUNNER_TEMP/cave-raster.json"
+      - name: Reconcile the stock Cavebots RAM control and interrupted worker
+        run: |
+          study=benchmarks/submission-output/public-roster/render-time/cave-worker/software-reads/guest-ram
+          "$RUNNER_TEMP/practice-timing/bin/python" "$study/check.py" > "$RUNNER_TEMP/cave-ram.json"
+          diff -u "$study/results.json" "$RUNNER_TEMP/cave-ram.json"
       - name: Recheck the rotation notebook's two save layouts and stock ten-minute race
         run: |
           study=benchmarks/falling-blocks/placement/rotation

@@ -1,5 +1,9 @@
 # Progress log
 
+## More RAM stalled the live desktop
+
+The 1.5 GiB Cavebots worker reached **4:26 of 10:00** and applied 1,297 of 2,999 scheduled decisions. The browser restarted once. I stopped the 2.5 GiB trial when the live desktop stopped answering. It answered in **38 ms** after the worker stopped. Both save files survived the interruption. The full four-game VPS run remains open. [Original run, interrupted attempt and recovery](benchmarks/submission-output/public-roster/render-time/cave-worker/software-reads/guest-ram/)
+
 ## The installed maze player won the first new board
 
 On November 11 the installed contestant scored **3,692** on floor 52. The candidate peaked at **744** on floor 24. It answered 2,994 of 2,999 turns and missed five after a single reply took 1.01 seconds. Both games ran for the full ten minutes. On its first life the candidate had 12 charge and a battery four steps to its left. It went down and ran out 4.8 seconds later. The installed notebook stays selected. [Game records and matching pictures](benchmarks/maze-bank-stairs/nearby-flower/exact-reader/independent/) · [First-life battery trace](benchmarks/maze-bank-stairs/nearby-flower/exact-reader/independent/november-first-life.json)

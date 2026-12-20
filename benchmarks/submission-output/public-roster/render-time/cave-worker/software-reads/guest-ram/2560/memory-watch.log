@@ -1,0 +1,20 @@
+Traceback (most recent call last):
+  File "/srv/sdcp/.state/contest-worker-20261219/ram-comparison-20261220/unit_memory.py", line 19, in watch
+    counts = dict(l.split() for l in (group / "memory.events").read_text().splitlines())
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1029, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/sys/fs/cgroup/user.slice/user-997.slice/sdcp-contest-cave-ram2560-20261220-game.service/memory.events'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/srv/sdcp/.state/contest-worker-20261219/ram-comparison-20261220/unit_memory.py", line 43, in <module>
+    watch(args.base, label, args.unit)
+  File "/srv/sdcp/.state/contest-worker-20261219/ram-comparison-20261220/unit_memory.py", line 23, in watch
+    raise RuntimeError(f"{unit} disappeared before its guest receipt")
+RuntimeError: sdcp-contest-cave-ram2560-20261220-game.service disappeared before its guest receipt

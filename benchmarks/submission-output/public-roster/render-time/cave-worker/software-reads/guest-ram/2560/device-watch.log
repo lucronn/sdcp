@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/srv/sdcp/.state/contest-worker-20261219/ram-comparison-20261220/observe.py", line 97, in <module>
+    observe(**vars(parser.parse_args()))
+  File "/srv/sdcp/.state/contest-worker-20261219/ram-comparison-20261220/observe.py", line 73, in observe
+    for d in monitor.query("query-blockstats") if d["device"] in devices}
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/srv/sdcp/.state/contest-worker-20261219/ram-comparison-20261220/observe.py", line 24, in query
+    while line := self.stream.readline():
+                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/socket.py", line 707, in readinto
+    return self._sock.recv_into(b)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+TimeoutError: timed out

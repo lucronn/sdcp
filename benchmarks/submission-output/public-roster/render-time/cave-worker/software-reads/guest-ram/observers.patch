@@ -1,0 +1,48 @@
+--- a/capture_machine.py
++++ b/capture_machine.py
+@@ -14 +14 @@
+-def capture(worker, software, unit, evidence):
++def capture(worker, software, unit, evidence, memory_mib=1536):
+@@ -30 +30 @@
+-        "-m": "1536",
++        "-m": str(memory_mib),
+@@ -86,0 +87 @@
++    parser.add_argument("--memory-mib", type=int, choices=(1536, 2560), default=1536)
+--- a/observe.py
++++ b/observe.py
+@@ -37 +37 @@
+-def observe(folder, software, unit, evidence, mode):
++def observe(folder, software, unit, evidence, mode, memory_mib=1536):
+@@ -39 +39 @@
+-    identity = capture(folder, software, unit, evidence)
++    identity = capture(folder, software, unit, evidence, memory_mib)
+@@ -95,0 +96 @@
++    parser.add_argument("--memory-mib", type=int, choices=(1536, 2560), default=1536)
+--- a/unit_memory.py
++++ b/unit_memory.py
+@@ -7,2 +7,3 @@
+-def watch(base, mode):
+-    unit = f"sdcp-contest-io-{mode}-20261220.service"
++def watch(base, mode, unit=None):
++    include_parent = unit is not None
++    unit = unit or f"sdcp-contest-io-{mode}-20261220.service"
+@@ -24,2 +25,7 @@
+-            print(json.dumps(dict(host_ns=time.monotonic_ns(),current_bytes=footprint,
+-                                  oom_kill=int(counts["oom_kill"])),separators=(",",":")), file=stream)
++            row = dict(host_ns=time.monotonic_ns(), current_bytes=footprint, oom_kill=int(counts["oom_kill"]))
++            if include_parent:
++                parent = group.parent
++                row["slice_bytes"] = int((parent / "memory.current").read_text())
++                row["slice_events"] = {k: int(v) for k, v in
++                                       (line.split() for line in (parent / "memory.events").read_text().splitlines())}
++            print(json.dumps(row,separators=(",",":")), file=stream)
+@@ -30,0 +37,2 @@
++    parser.add_argument("--label")
++    parser.add_argument("--unit", help="Full worker service name, including .service")
+@@ -32,2 +40,4 @@
+-    for label in ("direct", "cached"):
+-        watch(args.base, label)
++    if bool(args.label) != bool(args.unit):
++        parser.error("--label and --unit must be supplied together")
++    for label in ([args.label] if args.label else ("direct", "cached")):
++        watch(args.base, label, args.unit)
