@@ -17,6 +17,20 @@ The first 380 pictures and moves matched. Among the 304 changed pictures in that
 
 On its first life the candidate entered floor 12 with two more charge than the installed player. On floor 13 it had 12 charge with a battery four clear steps to its left and the stairs 14 steps away. It went down. All 12 subsequent arrows were accepted, and its charge fell to zero in 4.8 game seconds. The fixed pickups visible in that picture still left it short of the stairs. [Re-read the peak and depletion pictures](first_life.py) · [Measured distances and moves](november-first-life.json)
 
+## Would going straight to the battery fix it?
+
+I checked twelve archived ten-minute games. Once per life and floor, I took the first acknowledged legal arrow with at most 12 charge, a fixed battery within four affordable walking steps, and no route to the stairs using the pictured fixed pickups. There were **22 eligible recorded choices**. Five distinct pictures and arrows led away from the nearest battery. Repeated pictures and arrows from paired notebooks count once below. [Every eligible turn and its later outcome](battery-choices.json) · [Recompute from the twelve original game archives](battery_choices.py)
+
+| Board and floor | Charge | Steps to nearest battery | Arrows until food | What happened |
+| --- | ---: | ---: | ---: | --- |
+| February 23, floor 9 | 8 | 4 | 2 | Reached floor 10 |
+| April 24, floor 37 | 8 | 4 | 3 | Reached floor 38 |
+| April 24, floor 72 | 12 | 3 | 2 | Reached floor 73 |
+| July 23, floor 50 | 4 | 3 | 3 | Reached floor 51 |
+| November 11, floor 13 | 12 | 4 | None before depletion | Charge ran out |
+
+These four successful departures would also change under a rule that always takes the nearby battery. Before the fourth arrow on November 11, the player still had nine charge and the nearest battery was seven walking steps away. That gives a later decision to test. The alternate outcome remains unmeasured. The November starting JPEG is retained. The other four starting boards come from the recorded tile grids, with their picture hashes, acknowledged arrows and later floor transitions.
+
 Each notebook played one ten-minute game per board. The installed player went first in November and second in June. The organizer seed, opening walls and pictured date identify each pair. The peak score comes from the original game image. [Registered selection rule](protocol.md)
 
 The timing comparison uses consecutive deliveries up to the first difference in picture, move or delivery. The two notebooks must see the same previous picture and current picture and choose the same move. The report separates changed pictures from exact repeats and leaves out the first observation. These are gateway round-trip times from the ordinary games. They include time outside the board reader. This descriptive comparison was added during the first pair and does not change the registered decision.

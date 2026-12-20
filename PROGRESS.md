@@ -8,6 +8,8 @@ The practice recorder can now keep the pictures immediately before and after a l
 
 Both players reached floor 84 and answered all **2,999 turns** on June 15. The installed player had 117 nutrients and scored **9,828**. The candidate had 116 and scored **9,744**. On November 11 the installed player also won, **3,692 to 744**. The installed notebook stays selected. [Score curves and four original games](benchmarks/maze-bank-stairs/nearby-flower/exact-reader/independent/) · [First differing moves](benchmarks/maze-bank-stairs/nearby-flower/exact-reader/independent/fork-charge.json)
 
+Would always taking a nearby battery fix the November loss? In twelve recorded games, four other distinct moves away from a nearby battery picked up food within three arrows and reached the next floor. The November player picked up nothing in those three arrows. It still had nine charge with a battery seven steps away. [The five decisions and what followed](benchmarks/maze-bank-stairs/nearby-flower/exact-reader/independent/#would-going-straight-to-the-battery-fix-it)
+
 ## More RAM stalled the live desktop
 
 The 1.5 GiB Cavebots worker reached **4:26 of 10:00** and applied 1,297 of 2,999 scheduled decisions. The browser restarted once. I stopped the 2.5 GiB trial when the live desktop stopped answering. It answered in **38 ms** after the worker stopped. Both save files survived the interruption. The full four-game VPS run remains open. [Original run, interrupted attempt and recovery](benchmarks/submission-output/public-roster/render-time/cave-worker/software-reads/guest-ram/)
