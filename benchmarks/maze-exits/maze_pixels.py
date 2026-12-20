@@ -1,5 +1,6 @@
 """Read the public maze's rendered tiles and four HUD counters with Pillow."""
 from collections import deque
+from datetime import date
 from pathlib import Path
 import re
 
@@ -30,6 +31,20 @@ def number(ink, boxes):
             raise ValueError('Ambiguous pictured digit')
         value = 10 * value + errors[0][1]
     return value
+
+
+def printed_date(path):
+    with Image.open(path) as source:
+        area = source.crop((source.width // 2, 0, source.width, round(source.height * .04)))
+    ink = area.convert("L").point(lambda v: 255 if v >= 100 else 0)
+    spans = [m.span() for m in re.finditer(rb"\x01+", bytes(ink.getprojection()[0]))]
+    assert len(spans) == 17 and spans[9][0] - spans[8][1] >= spans[9][1] - spans[9][0]
+    digits = []
+    for lo, hi in spans[-8:]:
+        stripe = ink.crop((lo, 0, hi, ink.height))
+        digits.append(str(number(stripe, [stripe.getbbox()])))
+    year, month, day = "".join(digits[:4]), "".join(digits[4:6]), "".join(digits[6:])
+    return date.fromisoformat("-".join((year, month, day))).isoformat()
 
 
 def counters(image):

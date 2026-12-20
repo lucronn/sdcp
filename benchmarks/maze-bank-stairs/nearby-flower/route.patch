@@ -1,0 +1,10 @@
+--- a/agent.py
++++ b/agent.py
+@@ -1571,2 +1571,7 @@
+         return proposed
++    # One step out, one back and one onto the stairs must leave some charge.
++    if charge > 3 and cells[destination] == '.':
++        for neighbor, _ in walks[destination]:
++            if cells[neighbor] == 'f' and success_after(destination, neighbor, 3) > 0:
++                return proposed
+     return exit_key

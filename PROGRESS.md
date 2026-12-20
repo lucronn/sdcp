@@ -1,5 +1,9 @@
 # Progress log
 
+## A flower on the first unseen maze
+
+The April winner scored **1,980** against the installed player's **2,200** on a new October board. After 1,343 matching decisions it took the stairs. The installed player stayed for a flower and reached the next floor with seven more charge. Both Linux four-game circuits answered every turn. [The picture and both games](benchmarks/maze-bank-stairs/qualification/) · [The revised move on three boards](benchmarks/maze-bank-stairs/nearby-flower/)
+
 ## One second left for floor 86
 
 The maze player scored **10,320** on the April practice board, up from **10,115**. Both routes reached floor 71 with the same pictures and moves. Taking the stairs cost a flower in that room and bought enough time to reach floor 86 at **9:59**. The game lasted ten minutes. [Score pictures, controls and the full comparison](benchmarks/maze-bank-stairs/) · [April maze issue](https://github.com/lucronn/sdcp/issues/33)

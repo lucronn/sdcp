@@ -4,31 +4,14 @@ from hashlib import sha256
 from itertools import pairwise
 import json
 from pathlib import Path
-import re
 import sys
-
-from PIL import Image
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "maze-next-floor"))
 from compare import action, read_game, read_picture
-from maze_pixels import number
+from maze_pixels import printed_date
 
 GRID = range(4, 12000, 4)
-
-
-def printed_date(path):
-    with Image.open(path) as source:
-        area = source.crop((source.width // 2, 0, source.width, round(source.height * .04)))
-    ink = area.convert("L").point(lambda v: 255 if v >= 100 else 0)
-    spans = [m.span() for m in re.finditer(rb"\x01+", bytes(ink.getprojection()[0]))]
-    assert len(spans) == 17 and spans[9][0] - spans[8][1] >= spans[9][1] - spans[9][0]
-    digits = []
-    for lo, hi in spans[-8:]:
-        stripe = ink.crop((lo, 0, hi, ink.height))
-        digits.append(str(number(stripe, [stripe.getbbox()])))
-    year, month, day = "".join(digits[:4]), "".join(digits[4:6]), "".join(digits[6:])
-    return date.fromisoformat("-".join((year, month, day))).isoformat()
 
 
 def game(folder, day, role, protocol):

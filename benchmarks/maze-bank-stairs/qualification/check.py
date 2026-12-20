@@ -1,0 +1,146 @@
+"""Verify opening dates, paired game scores, delivered controls and release eligibility."""
+import argparse
+from hashlib import sha256
+from io import BytesIO
+from itertools import pairwise
+import json
+from pathlib import Path
+from runpy import run_path
+import sys
+
+HERE = Path(__file__).resolve().parent
+STAIRS = HERE.parent
+BENCH = STAIRS.parent
+sys.path.insert(0, str(STAIRS))
+from run import FEBRUARY, HOLDOUT, OCTOBER
+
+game_checks = run_path(str(STAIRS/'verify.py'))
+forks, read_game = game_checks['forks'], game_checks['read_game']
+prior = run_path(str(BENCH/'maze-flower-on-battery-route/current-notebook/check.py'))
+read_picture = prior['read_picture']
+from maze_pixels import printed_date
+IDS = json.loads((HERE/'identity.json').read_bytes())
+
+
+def maze_run(slot, role, day, *, folder=HERE/'mac', identities=IDS):
+    identity = identities[role]
+    job = json.loads((folder/(slot+'.job.json')).read_bytes())
+    assert (job['notebook'], job['date'], job['slot'], job['role'], job['host']) == (identity,day,slot,role,'mac')
+    assert job['end_ns'] > job['start_ns']
+    summary, rows, files = read_game(folder/(slot+'.tar.xz'),identity,day)
+    served = json.loads(files['served.json'])
+    assert served['agent'] == identities[role+'_agent']
+    practice = json.loads(files['practice.json'])
+    opening = practice['opening_layout']
+    assert (opening['columns'],opening['rows'],opening['grid_frames']) == (30,20,4)
+    assert len(opening['frames']) == 2 and opening['frames'][1] - opening['frames'][0] == 4
+    for f, digest in zip(opening['frames'],opening['images'],strict=True):
+        pic = files[f'opening/{f:05}.jpg']
+        assert sha256(pic).hexdigest() == rows[f]['image_sha256'] == digest
+        assert printed_date(BytesIO(pic)) == opening['pictured_date'] == day
+        board, hud = read_picture(BytesIO(pic))
+        assert hud['floor'] == 1 and hud['nutrients'] == 1
+        assert ''.join('#' if cell=='#' else '.' for cell in board) == opening['walls']
+    summary['opening_walls_sha256'] = sha256(opening['walls'].encode()).hexdigest()
+    summary['bad_acknowledgements'] = sum(
+        ack.get('tool') != left['tool'] or ack.get('frame') != right['frame']
+        or ack.get('ok') is not True or any(ack.get(k) for k in ('replaced','error','dropped'))
+        for left,right in pairwise(rows.values()) for ack in [right['previous']])
+    summary['full_and_clean'] = (job['exit'] == 0 and not summary['wall_capped'] and summary['turn_count'] == 2999
+                                 and not any(summary[k] for k in ('errors','refused','dropped','bad_acknowledgements')))
+    return summary, rows, files, job
+
+
+def pair(label):
+    day = {'october':OCTOBER, 'february':FEBRUARY,'holdout':HOLDOUT}[label]
+    a, left, left_files, a_job = maze_run(label+'-selected','parent',day)
+    b, right, right_files, b_job = maze_run(label+'-trial','candidate',day)
+    candidate_first = label == 'february'
+    earlier, later = (b_job,a_job) if candidate_first else (a_job,b_job)
+    assert earlier['end_ns'] <= later['start_ns']
+    assert a['seed'] == b['seed'] and a['opening_walls_sha256'] == b['opening_walls_sha256']
+    changes = forks(left,right)
+    fork = changes['first_changed_reply_on_shared_picture']
+    pictures = left_files if candidate_first else right_files
+    if fork:
+        f = fork['frame']
+        pic = pictures[f'fork-{f}.jpg']
+        assert sha256(pic).hexdigest() == left[f]['image_sha256'] == right[f]['image_sha256']
+        comparisons = {}
+        for name,rows in [('selected',left),('candidate',right)]:
+            next_frame = next((frame for frame in rows if frame > f),None)
+            comparisons[name] = {
+                'action':[rows[f]['tool'],rows[f]['params']],
+                'next_receipt':rows[next_frame]['previous'] if next_frame is not None else None}
+        fork['actions'] = comparisons
+        if left[f].get('maze_tiles') and right[f].get('maze_tiles'):
+            board, hud = read_picture(BytesIO(pic))
+            fork['reread_hud'] = hud
+            fork['pictured_board_agrees'] = board == left[f]['maze_tiles'] == right[f]['maze_tiles']
+        fork['jpeg_sha256'] = sha256(pic).hexdigest()
+    else:
+        assert not any(name.startswith('fork-') for name in pictures)
+    delta = b['peak']['score'] - a['peak']['score']
+    return dict(day=day, first='candidate' if candidate_first else 'selected', selected=a,
+                candidate=b, difference=delta, comparison=changes, passed=b['full_and_clean'] and delta>=0)
+
+
+def mode(host, tag, control=False):
+    folder = HERE/host
+    if control:
+        folder /= 'selected-control'
+    baseline,_ = prior['circuit'](prior['ROTATION']/(host+'-trial.tar.xz'),IDS['parent'])
+    record,_ = prior['ordinary_mode'](folder,tag,IDS,baseline,selected_control=control)
+    return record
+
+
+def host_circuits(host):
+    order = ['ordinary','profiled'] if host=='mac' else ['profiled','ordinary']
+    modes = {tag: mode(host,tag) for tag in order}
+    jobs = [json.loads((HERE/host/(tag+'.job.json')).read_bytes()) for tag in order]
+    assert jobs[0]['end_ns'] <= jobs[1]['start_ns']
+    fail = next((tag for tag in order if not modes[tag]['passed']),None)
+    result = dict(modes=modes,passed=fail is None)
+    if fail:
+        result['installed_diagnostic'] = dict(mode=fail,result=mode(host,fail,control=True))
+    return result
+
+
+def check(initial_only=False):
+    layouts = {label:pair(label) for label in ('october','february')}
+    assert len({p['selected']['opening_walls_sha256'] for p in layouts.values()}) == len(layouts)
+    slots = ['october-selected','october-trial','february-trial','february-selected','ordinary','profiled']
+    jobs = [json.loads((HERE/'mac'/(slot+'.job.json')).read_bytes()) for slot in slots]
+    assert all(a['end_ns'] <= b['start_ns'] for a,b in pairwise(jobs))
+    circuits = {host:host_circuits(host) for host in ('mac','linux')}
+    allowed = all(p['passed'] for p in layouts.values()) and all(c['passed'] for c in circuits.values())
+    result = dict(identities={k:IDS[k] for k in ('parent','candidate')},layouts=layouts,circuits=circuits,
+                  eligible_for_final_holdout=allowed)
+    if initial_only:
+        return result
+    if allowed:
+        result['final_holdout'] = pair('holdout')
+    result['eligible_for_save_checks'] = allowed and result.get('final_holdout',{}).get('passed',False)
+    return result
+
+
+if __name__ == '__main__':
+    parser=argparse.ArgumentParser(description=__doc__)
+    sub=parser.add_subparsers(dest='command')
+    sub.add_parser('initial',help='Evaluate the two unseen boards and four starter circuits.')
+    one=sub.add_parser('pair')
+    one.add_argument('label',choices=('october','february','holdout'))
+    circuit=sub.add_parser('mode')
+    circuit.add_argument('host',choices=('mac','linux'))
+    circuit.add_argument('tag',choices=('ordinary','profiled'))
+    circuit.add_argument('--control',action='store_true')
+    opts=parser.parse_args()
+    if opts.command=='pair':
+        value=pair(opts.label)
+    elif opts.command=='mode':
+        value=mode(opts.host,opts.tag,opts.control)
+    elif opts.command=='initial':
+        value=check(initial_only=True)
+    else:
+        value=check()
+    print(json.dumps(value,indent=2))

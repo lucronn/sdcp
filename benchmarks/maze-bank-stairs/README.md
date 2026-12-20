@@ -1,5 +1,7 @@
 # One second left for floor 86
 
+The first unseen October maze exposed a 220-point loss. [Shared picture, both routes and original games](qualification/)
+
 The April maze player scored **10,320**, up from **10,115**. I tested two ways to choose between a nearby exit and staying for a refill. On floor 71 both players saw stairs one step away and a battery 17 steps away with 17 charge left. They had received **2,385 identical pictures and replies** up to that choice. [Paired controls and arrival times](results.json)
 
 One player took the stairs. The other stayed, caught a flower and entered floor 72 with three more charge. By floor 85 the first player was **6.8 seconds ahead**. It reached floor 86 at **9:59**, picked up one more flower at **9:59.4** and finished with 120 food. The other finished on floor 85 with 119 food. Their displayed scores are floor times food. Both answered all **2,999 decisions** with zero participant errors, refusals or drops. [Early-exit game](mac-april.tar.xz) · [Last-charge game](mac-april-last-charge.tar.xz)
