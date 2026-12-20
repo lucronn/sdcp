@@ -29,7 +29,9 @@ I checked twelve archived ten-minute games. Once per life and floor, I took the 
 | July 23, floor 50 | 4 | 3 | 3 | Reached floor 51 |
 | November 11, floor 13 | 12 | 4 | None before depletion | Charge ran out |
 
-These four successful departures would also change under a rule that always takes the nearby battery. Before the fourth arrow on November 11, the player still had nine charge and the nearest battery was seven walking steps away. That gives a later decision to test. The alternate outcome remains unmeasured. The November starting JPEG is retained. The other four starting boards come from the recorded tile grids, with their picture hashes, acknowledged arrows and later floor transitions.
+These four successful departures would also change under a rule that always takes the nearby battery. Before the fourth arrow on November 11, the player still had nine charge and the nearest battery was seven walking steps away. The November starting JPEG is retained. The other four starting boards come from the recorded tile grids, with their picture hashes, acknowledged arrows and later floor transitions.
+
+I played that fourth arrow in the organizer. The trial collected the battery and lasted 2.4 seconds longer on its first life. Both first lives ended on floor 13 with 234 points. [Earlier turn, pictured refill and remaining route](late-return/)
 
 Each notebook played one ten-minute game per board. The installed player went first in November and second in June. The organizer seed, opening walls and pictured date identify each pair. The peak score comes from the original game image. [Registered selection rule](protocol.md)
 

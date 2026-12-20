@@ -1,5 +1,9 @@
 # Progress log
 
+## Seven steps to the battery, eighteen to the exit
+
+I tested a maze player that turns back after three moves without food. On the November board it collected the battery, then ran out **2.4 seconds later** than its predecessor. Both first lives scored **234** on floor 13. The refill left eight charge for an eighteen-step walk to the stairs. The game delivered **899 of 899 turns**. An earlier choice had nine charge for seven steps to the exit. [Original pictures, controls and comparison](benchmarks/maze-bank-stairs/nearby-flower/exact-reader/independent/late-return/)
+
 ## See the two pictures around a missed turn
 
 The practice recorder can now keep the pictures immediately before and after a late reply. I deliberately delayed one Linux maze reply. Three turns went by. The recorder saved the two delivered pictures in **888,756 bytes**, and both matched independent captures. With the selected notebook, eight short Mac and Linux games delivered **232 of 232 turns**. Recording used zero extra JPEG bytes in those games. [See the pictures, code and original runs](benchmarks/decision-timing/decision-grid/gap-pictures/)

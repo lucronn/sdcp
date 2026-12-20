@@ -41,8 +41,7 @@ def replay(module, rows, change=None):
             replies.append(dict(frame=frame, parent=row['key'], trial=key, walks=route.walks))
     return replies
 
-def verify(notebook, independent):
-    module = participant(notebook)
+def verify(module, independent):
     choices = json.loads((independent / 'battery-choices.json').read_text())
     result = []
     seen = set()
@@ -79,4 +78,12 @@ def verify(notebook, independent):
 
 
 if __name__ == '__main__':
-    print(json.dumps(verify(*(Path(s).resolve() for s in sys.argv[1:])), indent=2))
+    if len(sys.argv) == 1:
+        import route_helpers as module
+        source = Path(__file__).with_name('return_walk.py')
+        exec(compile(source.read_text(), str(source), 'exec'), module.__dict__)
+        independent = Path(__file__).resolve().parent.parent
+    else:
+        notebook, independent = (Path(s).resolve() for s in sys.argv[1:])
+        module = participant(notebook)
+    print(json.dumps(verify(module, independent), indent=2))
