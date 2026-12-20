@@ -6,6 +6,23 @@ permissions:
   contents: read
 
 jobs:
+  racing-next-refill:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            benchmarks/racing-health/next-refill
+            benchmarks/racing-health/visible-cap
+            benchmarks/racing-health/courses
+      - name: Read the four race scoreboards and check the next-refill planner
+        working-directory: benchmarks/racing-health/next-refill
+        run: |
+          python3 -m venv "$RUNNER_TEMP/refill"
+          py="$RUNNER_TEMP/refill/bin/python"
+          "$py" -m pip install numpy pillow polars
+          "$py" verify.py > "$RUNNER_TEMP/refill.json"
+          diff -u results.json "$RUNNER_TEMP/refill.json"
   falling-block-last-column:
     runs-on: ubuntu-latest
     steps:

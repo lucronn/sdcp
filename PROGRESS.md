@@ -1,5 +1,9 @@
 # Progress log
 
+## One racing refill counted fourteen times
+
+My racer counted one blue square as fourteen refills. Counting it once raised the 90-second Off Line score from **519 to 529 on Mac** and **526 to 529 on Linux**. Across eight other courses it took 19 fewer hits, collected eight fewer refills and scored 20 fewer points. I kept the installed player. [Watch both drivers](https://github.com/lucronn/sdcp/raw/refs/heads/main/benchmarks/racing-health/next-refill/refill-race.mp4) · [Pictures and four original races](benchmarks/racing-health/next-refill/)
+
 ## One fewer keypress in falling blocks
 
 On the same picture, the installed player pressed Right twice and overshot. Waiting once landed the third piece **2.35 seconds sooner**, with **zero gaps underneath instead of three**. Three minutes later both players had cleared **10 rows**. On the second board the trial cleared **9** to the installed player’s **10**. I kept the installed player. [Watch the recorded moves](https://github.com/lucronn/sdcp/raw/refs/heads/main/benchmarks/falling-blocks/placement/last-column/overshoot.mp4) · [Four games and replay check](benchmarks/falling-blocks/placement/last-column/)

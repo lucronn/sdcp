@@ -1,0 +1,168 @@
+--- a/agent.py
++++ b/agent.py
+@@ -375 +375 @@
+-    paths = {0: (0., ())}
++    paths = {(0, False): (0., ())}
+@@ -390,2 +390 @@
+-            if health < .85 and pickups.crop(box).getbbox():
+-                cost -= 3 * (1 - health)
++            pickup = health < .85 and pickups.crop(box).getbbox() is not None
+@@ -393,7 +392,10 @@
+-                prior = paths.get(offset - direction)
+-                if prior is None:
+-                    continue
+-                total = prior[0] + cost + .025 * abs(direction)
+-                if offset not in next_paths or total < next_paths[offset][0]:
+-                    first = prior[1] + (direction,) if frame <= cadence else prior[1]
+-                    next_paths[offset] = total, first
++                for paid in (False, True):
++                    prior = paths.get((offset - direction, paid))
++                    if prior is None:
++                        continue
++                    key = (offset, paid or pickup)
++                    price = cost - (3 * (1 - health) if pickup and not paid else 0.)
++                    total = prior[0] + price + .025 * abs(direction)
++                    if key not in next_paths or total < next_paths[key][0]:
++                        first = prior[1] + (direction,) if frame <= cadence else prior[1]
++                        next_paths[key] = total, first
+@@ -484,0 +487 @@
++    single_credit = healing_bonus > 0 and any(healing.values())
+@@ -486 +489,2 @@
+-                           penalty_cost=hit_cost, credit_value=healing_bonus, horizontal=.045, vertical=.45)
++                           penalty_cost=hit_cost, credit_value=healing_bonus, horizontal=.045, vertical=.45,
++                           single_credit=single_credit)
+@@ -488,0 +493,3 @@
++    if single_credit:
++        return next_refill_plan(blocked, healing, ys, shifts_y[1:], off_line, center_cost,
++                                start_x, start_y, cadence, hit_cost, healing_bonus)
+@@ -491,0 +499,37 @@
++
++
++def next_refill_plan(blocked, healing, ys, shifts, column_cost, row_cost, start_x, start_y,
++                     cadence, hit_cost, bonus):
++    """Portable route search with the same one-collection budget as the native helper."""
++    steps = ((0, 0, 0.), (-1, 0, .045), (1, 0, .045), (0, -1, .45), (0, 1, .45))
++
++    @lru_cache(maxsize=None)
++    def best(tick, x, y, paid):
++        if tick == len(shifts):
++            return 0., 0
++        result = (float('inf'), 0)
++        for move, (dx, dy, movement) in enumerate(steps):
++            nx, ny = x + dx, y + dy
++            if not (0 <= nx < len(column_cost) and 0 <= ny < len(ys)):
++                continue
++            row, bit = ys[ny] - shifts[tick], 1 << nx
++            collect = not paid and bool(healing[row] & bit)
++            price = column_cost[nx] + (hit_cost if blocked[row] & bit else 0.)
++            future, _ = best(tick + 1, nx, ny, paid or collect)
++            total = ((future + (price - (bonus if collect else 0.))) + row_cost[ny]) + movement
++            if total < result[0]:
++                result = total, move
++        return result
++
++    x, y, paid = start_x, start_y, False
++    plan = []
++    try:
++        for tick in range(cadence):
++            _, move = best(tick, x, y, paid)
++            dx, dy, _ = steps[move]
++            x, y = x + dx, y + dy
++            paid = paid or bool(healing[ys[y] - shifts[tick]] & (1 << x))
++            plan.append(move)
++    finally:
++        best.cache_clear()
++    return plan
+--- a/mask_windows.py
++++ b/mask_windows.py
+@@ -162,4 +162,5 @@
+-@lru_cache(maxsize=1)
+-def native_route():
+-    try:
+-        route = ctypes.CDLL(str(Path(__file__).with_name("mask_windows_v1.so"))).sdcp_footprint_route_v1
++@lru_cache(maxsize=2)
++def native_route(single_credit=False):
++    try:
++        library = ctypes.CDLL(str(Path(__file__).with_name("mask_windows_v1.so")))
++        route = library.sdcp_next_credit_route_v1 if single_credit else library.sdcp_footprint_route_v1
+@@ -174 +175 @@
+-                    *, penalty_cost, credit_value, horizontal, vertical):
++                    *, penalty_cost, credit_value, horizontal, vertical, single_credit=False):
+@@ -184 +185 @@
+-    route = native_route()
++    route = native_route(True) if single_credit else native_route()
+--- a/mask_windows.c
++++ b/mask_windows.c
+@@ -171 +171 @@
+-int sdcp_footprint_route_v1(int width, int height, int ticks, int prefix, int start_x, int start_y,
++static int footprint_route(int width, int height, int ticks, int prefix, int start_x, int start_y,
+@@ -175 +175 @@
+-                            uint8_t *out) {
++                            int single_credit, uint8_t *out) {
+@@ -187,2 +187,4 @@
+-    double *costs = calloc((size_t)cells * 2, sizeof(*costs));
+-    uint8_t *moves = malloc((size_t)prefix * cells);
++    const int states = single_credit ? 2 : 1;
++    const int layer_cells = states * cells;
++    double *costs = calloc((size_t)layer_cells * 2, sizeof(*costs));
++    uint8_t *moves = malloc((size_t)prefix * layer_cells);
+@@ -190,2 +192,2 @@
+-    double *enter = costs + cells;
+-    for (int i = 0; i < cells; ++i) enter[i] = INFINITY;
++    double *enter = costs + layer_cells;
++    for (int i = 0; i < layer_cells; ++i) enter[i] = INFINITY;
+@@ -203,2 +205,2 @@
+-                const double price = (column_cost[x] + ((hit & bit) ? penalty_cost : 0.0))
+-                                      - ((gain & bit) ? credit_value : 0.0);
++                const double base = column_cost[x] + ((hit & bit) ? penalty_cost : 0.0);
++                const double price = base - ((gain & bit) ? credit_value : 0.0);
+@@ -206,4 +208,7 @@
+-                enter[i] = (costs[i] + price) + bias;
+-            }
+-        }
+-        uint8_t *choice = tick <= prefix ? moves + (tick - 1) * cells : NULL;
++                /* After collection, the rest of the route uses the already-paid layer. */
++                const int after = single_credit && (gain & bit) ? cells + i : i;
++                enter[i] = (costs[after] + price) + bias;
++                if (single_credit) enter[cells+i] = (costs[cells+i] + base) + bias;
++            }
++        }
++        uint8_t *choice = tick <= prefix ? moves + (tick - 1) * layer_cells : NULL;
+@@ -215,2 +220,4 @@
+-            for (int x = left; x <= right; ++x) {
+-                const int i = (y + 1) * stride + x + 1;
++            for (int state = 0; state < states; ++state) {
++              const int row = state * cells + (y + 1) * stride + 1;
++              for (int x = left; x <= right; ++x) {
++                const int i = row + x;
+@@ -226,0 +234 @@
++              }
+@@ -231,0 +240 @@
++    int paid = 0;
+@@ -233 +242 @@
+-        out[t] = moves[t * cells + index];
++        out[t] = moves[t * layer_cells + paid * cells + index];
+@@ -234,0 +244,4 @@
++        if (single_credit && !paid) {
++            const int y = index / stride - 1, x = index % stride - 1;
++            paid = (credits[t * height + y] & (UINT64_C(1) << x)) != 0;
++        }
+@@ -238,0 +252,18 @@
++
++int sdcp_footprint_route_v1(int width, int height, int ticks, int prefix, int start_x, int start_y,
++                           const uint64_t *penalties, const uint64_t *credits,
++                           const double *column_cost, const double *row_cost,
++                           double penalty_cost, double credit_value, double horizontal, double vertical,
++                           uint8_t *out) {
++    return footprint_route(width,height,ticks,prefix,start_x,start_y,penalties,credits,column_cost,row_cost,
++                           penalty_cost,credit_value,horizontal,vertical,0,out);
++}
++
++int sdcp_next_credit_route_v1(int width, int height, int ticks, int prefix, int start_x, int start_y,
++                             const uint64_t *penalties, const uint64_t *credits,
++                             const double *column_cost, const double *row_cost,
++                             double penalty_cost, double credit_value, double horizontal, double vertical,
++                             uint8_t *out) {
++    return footprint_route(width,height,ticks,prefix,start_x,start_y,penalties,credits,column_cost,row_cost,
++                           penalty_cost,credit_value,horizontal,vertical,1,out);
++}

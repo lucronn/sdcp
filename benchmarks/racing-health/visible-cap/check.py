@@ -41,12 +41,14 @@ def notebook(folder, name, expected):
     return next(''.join(cell['source']) for cell in cells if cell['id'] == 'native-helpers')
 
 
-def check_game(folder, agent, picture, expected_hash, seconds):
+def check_game(folder, agent, picture, expected_hash, seconds, *, day='2026-11-03', expected_salt=None):
     import polars as pl
     practice = load(folder / 'practice.json')
     details = load(folder / 'gga_run_details.json')
-    assert practice['practice_date'] == '2026-11-03'
-    if folder.name != 'diagnostic-course':
+    assert practice['practice_date'] == day
+    if expected_salt is not None:
+        assert practice['practice_seed_salt'] == expected_salt
+    elif folder.name != 'diagnostic-course':
         assert practice['practice_seed_salt'] == ('sdcp-visible-cap-a' if folder.name.startswith('mac-') else 'sdcp-visible-cap-b')
     row, = details['per_game_results']
     submission, = pl.read_parquet(folder / 'submission.parquet').to_dicts()
