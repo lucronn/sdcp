@@ -1,0 +1,75 @@
+--- a/falling_blocks.py
++++ b/falling_blocks.py
+@@ -1,6 +1,7 @@
+ """Place a pictured falling piece on the visible pile using the supplied controls."""
+ 
+ from collections import Counter
++from dataclasses import dataclass
+ from io import BytesIO
+ import re
+ 
+@@ -133,6 +134,30 @@
+     return best[1:] if best else None
+ 
+ 
++@dataclass(frozen=True)
++class Rotation:
++    frame: int
++    shape: tuple
++    column: int
++    row: int
++    pile: frozenset
++
++    def awaiting_picture(self, obs, shape, column, row, pile):
++        receipt = obs.last_action or {}
++        cadence = (getattr(obs, "info", None) or {}).get("grid_frames")
++        ran, received = receipt.get("run_frame"), receipt.get("received_frame")
++        return (
++            type(cadence) is int and cadence > 0 and self.frame + cadence == obs.frame
++            and receipt.get("frame") == obs.frame and receipt.get("tool") == "press_key"
++            and receipt.get("ok") is True
++            and not any(receipt.get(k) for k in ("error", "notice", "dropped", "replaced"))
++            and type(ran) is int and type(received) is int
++            and self.frame < ran <= received <= obs.frame
++            and self.shape == shape and self.column == column and self.row <= row
++            and self.pile == pile
++        )
++
++
+ class BlockPlayer:
+     def __init__(self, keys):
+         self.left, self.right, self.rotate, self.down = keys
+@@ -141,10 +166,13 @@
+         self.jpeg = None
+         self.previous_cells = None
+         self.stamp = -1
++        self.last_rotation = None
+ 
+     def decide(self, obs):
++        previous_rotation, self.last_rotation = self.last_rotation, None
+         if obs.elapsed_s < self.stamp:
+             self.grid = self.pile = self.jpeg = self.previous_cells = None
++            previous_rotation = None
+         self.stamp = obs.elapsed_s
+         if not obs.image:
+             return SKIP
+@@ -155,6 +183,7 @@
+             rgb = np.asarray(im.convert("RGB"))
+         if self.grid is None or not self.grid.valid(rgb):
+             self.pile = self.previous_cells = None
++            previous_rotation = None
+             self.grid = calibrate(rgb, cell_boxes)
+         if self.grid is None:
+             return SKIP
+@@ -202,6 +231,11 @@
+             return SKIP
+         turns, target = plan
+         x = min(col for col, _ in piece)
++        if turns and type(getattr(obs, "frame", None)) is int:
++            shape, y = normalize(piece), min(row for _, row in piece)
++            if previous_rotation and previous_rotation.awaiting_picture(obs, shape, x, y, self.pile):
++                return SKIP
++            self.last_rotation = Rotation(obs.frame, shape, x, y, frozenset(self.pile))
+         key = (
+             self.rotate
+             if turns

@@ -97,6 +97,12 @@ jobs:
           "$py" -m unittest discover -s "$study" -p 'test_*.py'
           "$py" "$study/check.py" > "$RUNNER_TEMP/cave-disks.json"
           diff -u "$study/results.json" "$RUNNER_TEMP/cave-disks.json"
+      - name: Recheck the rotation notebook's two save layouts and stock ten-minute race
+        run: |
+          study=benchmarks/falling-blocks/placement/rotation
+          py="$RUNNER_TEMP/practice-timing/bin/python"
+          "$py" "$study/stock_race.py" > "$RUNNER_TEMP/rotation-stock-race.json"
+          diff -u "$study/stock-race.json" "$RUNNER_TEMP/rotation-stock-race.json"
   falling-blocks:
     runs-on: ubuntu-latest
     steps:
@@ -130,6 +136,13 @@ jobs:
           study=benchmarks/falling-blocks/placement/endurance
           "$RUNNER_TEMP/falling-blocks/bin/python" "$study/check_long.py" > "$RUNNER_TEMP/block-endurance.json"
           diff -u "$study/result.json" "$RUNNER_TEMP/block-endurance.json"
+      - name: Check delayed rotation receipts and replay both ten-minute boards
+        run: |
+          study=benchmarks/falling-blocks/placement/rotation
+          py="$RUNNER_TEMP/falling-blocks/bin/python"
+          "$py" -m unittest discover -s "$study" -p 'test_*.py'
+          "$py" "$study/check.py" > "$RUNNER_TEMP/block-rotation.json"
+          diff -u "$study/results.json" "$RUNNER_TEMP/block-rotation.json"
   ship-motion:
     runs-on: ubuntu-latest
     steps:

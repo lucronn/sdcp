@@ -33,3 +33,5 @@ On Mac the two notebooks matched on all four ordinary games. Each received all 5
 The placement trial received 589 of 596 turns on Linux in the first four games. The previous notebook received 591. Both hosts passed 350 tests. Flight earnings were still lower on the repeat, so I kept the previous notebook on both hosts. Each retained copy then answered all 29 turns and scored one point in a fresh six-second maze. [Qualification](qualification.json) · [All four repeat recordings](repeats/) · [Active notebooks and fresh maze games](selection.json)
 
 On a third seed the trial cleared 17 rows and lasted 8:16, missing its 20-row target. The previous notebook cleared zero and lasted 3:01. [Ten-minute chart and both losses](endurance/)
+
+On that same seed, a player that waited for its first rotation to appear cleared 32 rows and survived the full ten minutes. The two controllers first made a different decision at 33.20 seconds. [Watch the two games side by side](rotation/rotation-replay.mp4) · [Check the rotation experiment](rotation/)

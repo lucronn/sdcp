@@ -1,5 +1,11 @@
 # Progress log
 
+## Waiting one turn cleared more rows
+
+I had the falling-block player wait for a block to turn before asking it to turn again. On the same two boards, row clears went from 17 to 32 and from 16 to 34. The earlier player lost both games at 8:16. The revised player was still placing pieces at ten minutes. The replay slows down the first different move, then shows the rest of the game in 20 seconds. [Watch the 31-second comparison](benchmarks/falling-blocks/placement/rotation/rotation-replay.mp4) · [See both boards and verify the controls](benchmarks/falling-blocks/placement/rotation/)
+
+The same notebook finished ten minutes of the official public race on the VPS. It answered 2,985 of 2,999 turns without a browser restart. The organizer supplied no raw score. [Check the organizer’s output](benchmarks/falling-blocks/placement/rotation/stock-race/gateway/)
+
 ## Cavebots reached 7:28 on the VPS
 
 I ran the same ten-minute game twice. With direct disk reads, the browser restarted twice and the game clock reached 4:08. Letting the host cache the software disk brought it to 7:28 with zero restarts. Host storage reads charged to QEMU fell from 12.05 GiB to 0.67 GiB in this pair. The ten-minute target is still open. [See the chart and both original runs](benchmarks/submission-output/public-roster/render-time/cave-worker/software-reads/)
