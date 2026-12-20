@@ -9,6 +9,7 @@ QUALIFICATION = HERE.parents[5] / "qualification"
 BOARDS = {
     "april-regression": ("2026-04-24", 352),
     "september-regression": ("2026-09-16", 1504),
+    "april-17": ("2026-04-17", 352),
 }
 
 

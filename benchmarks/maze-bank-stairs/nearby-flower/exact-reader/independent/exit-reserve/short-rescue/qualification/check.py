@@ -80,7 +80,7 @@ def compare(label, records=HERE):
     result = PAIR["compare_runs"](day, False, games["parent"], games["candidate"])
     left, right = games["parent"][1], games["candidate"][1]
     result["matching_pictures_and_actions"] = matching_turns(left, right)
-    result["issue_minimum"] = minimum
+    result["registered_minimum"] = minimum
     peak = result["candidate"]["peak"]["score"]
     result["passed"] = (result["passed"] and peak >= minimum
                         and result["selected"]["game_seconds"] == 600)
