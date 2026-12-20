@@ -143,8 +143,12 @@ jobs:
           detour="$exit_study/short-rescue/three-move-detour"
           "$py" "$detour/cases.py" > "$RUNNER_TEMP/maze-detour-cases.json"
           diff -u "$detour/cases.json" "$RUNNER_TEMP/maze-detour-cases.json"
-          "$py" "$detour/check.py" > "$RUNNER_TEMP/maze-detour-april-17.json"
-          diff -u "$detour/april-17.json" "$RUNNER_TEMP/maze-detour-april-17.json"
+          for board in april-17 april-24 september-16; do
+            "$py" "$detour/check.py" "$board" > "$RUNNER_TEMP/maze-detour-$board.json"
+            diff -u "$detour/$board.json" "$RUNNER_TEMP/maze-detour-$board.json"
+          done
+          "$py" "$detour/replay_measurement.py" > "$RUNNER_TEMP/maze-detour-optical-replays.json"
+          diff -u "$detour/replay-measurement.json" "$RUNNER_TEMP/maze-detour-optical-replays.json"
           "$py" "$independent/games.py" selection > "$RUNNER_TEMP/maze-independent-selection.json"
           diff -u "$independent/selection.json" "$RUNNER_TEMP/maze-independent-selection.json"
           "$py" "$independent/first_life.py" > "$RUNNER_TEMP/maze-independent-battery.json"

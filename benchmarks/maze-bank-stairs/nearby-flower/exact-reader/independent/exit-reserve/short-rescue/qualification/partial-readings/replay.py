@@ -48,13 +48,14 @@ def replay(book, run, kit, stop, junction=None, runtime=None, served=None, omit_
     return replay_decisions(agent, identity, run, kit, stop, junction, omit_partial)
 
 
-def replay_decisions(agent, identity, run, kit, stop, junction=None, omit_partial=False):
+def replay_decisions(agent, identity, run, kit, stop, junction=None, omit_partial=False, measure_images=False):
     navigator = agent.DungeonNavigator()
     info = json.loads((kit / "games.json").read_bytes())["games"]["blarglike"]
     matched = partial = 0
     digest = sha256()
     report = dict(notebook=identity, requested_frame=stop, status="end_of_ledger")
     calls = []
+    jpeg_turns = jpeg_bytes = 0
     original = agent.bank_adjacent_stairs
 
     def trace_stairs(cells, at, stairs, charge, proposed):
@@ -74,6 +75,7 @@ def replay_decisions(agent, identity, run, kit, stop, junction=None, omit_partia
             obs = SimpleNamespace(frame=frame, elapsed_s=row["seconds"], last_action=row["previous"],
                                   info=dict(info, width=1600, height=1000, grid_frames=4, fps=20,
                                             remaining_s=600-row["seconds"]))
+            jpeg_input = None
             if frame <= 240 or frame == junction:
                 path = run / (f"opening/{frame:05}.jpg" if frame <= 240 else f"fork-{frame}.jpg")
                 obs.image = path.read_bytes() if path.is_file() else original_image(run, frame, row["image_sha256"])
@@ -81,6 +83,7 @@ def replay_decisions(agent, identity, run, kit, stop, junction=None, omit_partia
                     report.update(status="unavailable_jpeg", frame=frame, image=row["image_sha256"])
                     break
                 assert sha256(obs.image).hexdigest() == row["image_sha256"]
+                jpeg_input = obs.image
             else:
                 cells, hud = row.get("maze_tiles"), row.get("hud")
                 if cells is None or hud is None:
@@ -89,6 +92,7 @@ def replay_decisions(agent, identity, run, kit, stop, junction=None, omit_partia
                         if obs.image is None:
                             report.update(status="unavailable_scene", frame=frame, image=row["image_sha256"])
                             break
+                        jpeg_input = obs.image
                     else:
                         cells, hud = row["maze_scene"]["cells"], row["maze_scene"]["hud"]
                         partial += 1
@@ -97,6 +101,9 @@ def replay_decisions(agent, identity, run, kit, stop, junction=None, omit_partia
                     navigator.last_image = obs.image
                     navigator.last_scene = list(cells), dict(hud)
                     navigator.readings.terrain_view = None
+            if measure_images and jpeg_input is not None:
+                jpeg_turns += 1
+                jpeg_bytes += len(jpeg_input)
             action = navigator.step(obs)
             if (action.tool, action.params) != (row["tool"], row["params"]):
                 report.update(status="different_action", frame=frame, recorded=[row["tool"], row["params"]],
@@ -110,6 +117,8 @@ def replay_decisions(agent, identity, run, kit, stop, junction=None, omit_partia
                 break
     report.update(matching_turns=matched, partial_readings_used=partial, controls_sha256=digest.hexdigest(),
                   stairs_calls=calls)
+    if measure_images:
+        report.update(jpeg_input_turns=jpeg_turns, jpeg_input_bytes=jpeg_bytes)
     return report
 
 

@@ -1,4 +1,16 @@
-# The April 17 maze player recovered 52 points
+# One maze player keeps the best scores on three practice boards
+
+| Board | Installed | Earlier trial | New trial | Floor at peak |
+| --- | ---: | ---: | ---: | ---: |
+| April 17 | 352 | 300 | **352** | 16 |
+| April 24 | 10,030 | 10,320 | **10,320** | 86 |
+| September 16 | 1,504 | 1,632 | **1,632** | 32 |
+
+![Original game pictures at 352, 10,320 and 1,632 points](known-boards.png)
+
+The same frozen notebook answered **8,997 of 8,997 controls** across three ten-minute Mac practice games, with zero control errors. It matched the installed player's pictures and moves on April 17 and the earlier trial's on April 24 and September 16. The two latter games ran concurrently in separate organizer processes. On September 16 its first life scored 216 against the installed player's 264. Its second life reached 1,632. [April 17 scorecard](april-17.json) · [April 24 scorecard](april-24.json) · [September 16 scorecard](september-16.json) · [Targets registered before play](known-boards.md)
+
+## What changed on April 17
 
 On floor 12 the earlier player went straight up the stairs. The new one turned right. Two seconds and five accepted keypresses later, its food count went from 15 to 16. Its first life scored 224, up from 221. Its best life reached floor 16 with 22 food for **352 points**, up from 300. [First-attempt scorecard](april-17.json)
 
@@ -8,6 +20,10 @@ The installed player also scored 352. Its run and the new player's run matched o
 
 The change is one decision beside the stairs. The player can step onto empty ground if its flower model sees a possible catch within three moves and it has enough charge for a return trip. At this junction, seven charge kept the exit and eight allowed the detour. The same change kept the original decision at the first April 24 and September 16 junctions. [Original pictures and charge checks](cases.json) · [Decision rule](rules.py) · [Registration before play](protocol.md)
 
-The Mac builder reproduced the frozen notebook and passed all 370 tests. Replaying the new notebook against the previously recorded April 24 game matched all 2,999 controls. The installed notebook stays selected while the new one gets its own trials on the other known boards. [Build receipt](mac-build.json) · [Replay results](cross-replay.json) · [Registered follow-up games](known-boards.md)
+## Replaying every move
 
-Run `python check.py` with Pillow and Polars to verify the game and archived control hashes. Run `python cases.py` for the photographed junctions. To repeat the native offline replay, pass the frozen notebook and the **unpacked organizer directory** containing `games.json` to `python cross_replay.py`. [Build the frozen notebook](build.py) · [Verifier](check.py) · [Native replay](cross_replay.py) · [Comparison figure](figure.py)
+The live games supplied **4.16 GB** of JPEGs. Offline, the rebuilt notebook reproduced all **8,997** decisions using **74.95 MB** of JPEG input. It used the first 60 frames of each game as pictures and the next 2,939 as saved board and counter readings. These byte counts cover JPEG input only. On September 16, withholding the 51 partial board readings stopped the replay after move 483. Restoring them reproduced all 2,999 moves. [Measured input sizes](replay-measurement.json) · [Native replay receipts](native-game-replays.json) · [Original September opening pictures](september-opening-pictures.tar.xz)
+
+The Mac builder reproduced the frozen notebook and passed all 370 tests. The installed version stays selected pending the other known-board games, four-game checks on both hosts, and fresh-board qualification. [Build receipt](mac-build.json) · [Replays on the earlier players’ recordings](cross-replay.json) · [April 24 game archive](three-move-detour-april-24.tar.xz) · [September game archive](three-move-detour-september-16.tar.xz)
+
+Run `python check.py april-17`, `python check.py april-24` or `python check.py september-16` with Pillow and Polars to verify a game. Run `python cases.py` for the photographed junctions and `python replay_measurement.py` to check the replay receipts against the original controls. To run the native navigator yourself, pass the frozen notebook and the unpacked organizer directory containing `games.json` to `python cross_replay.py --own`. [Build the frozen notebook](build.py) · [Game verifier](check.py) · [Native replay](cross_replay.py) · [Figure source](figure.py)

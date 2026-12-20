@@ -1,5 +1,9 @@
 # Progress log
 
+## One maze notebook kept all three known-board scores
+
+The repaired player finished at **352**, **10,320** and **1,632** on April 17, April 24 and September 16. It answered all **8,997 scheduled moves**. I rebuilt the notebook and reproduced every decision offline using 60 opening pictures per game, then the saved board and counter readings. That took **74.95 MB of JPEG input**, compared with 4.16 GB in the live games. On September 16 the replay stopped at move 483 when I withheld the partial readings. [Three original score pictures and live results](benchmarks/maze-bank-stairs/nearby-flower/exact-reader/independent/exit-reserve/short-rescue/three-move-detour/) · [Reproduce the replay measurements](benchmarks/maze-bank-stairs/nearby-flower/exact-reader/independent/exit-reserve/short-rescue/three-move-detour/replay_measurement.py)
+
 ## The April 17 detour recovered 52 points
 
 My earlier maze player took the stairs and scored 300. The new one turned right, picked up food two seconds later and finished at **352**. It matched the installed player's screen and move on every one of the **2,999 turns**. On 2,252 matching changed pictures, its median reply took **7.22 ms**, compared with **8.46 ms** for the installed notebook. [See the two moves and all six lives](benchmarks/maze-bank-stairs/nearby-flower/exact-reader/independent/exit-reserve/short-rescue/three-move-detour/)
