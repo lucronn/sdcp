@@ -22,6 +22,8 @@ The last-charge build reproduced all 2,999 July pictures and replies from the ea
 
 ## Qualification and reproduction
 
+An early exit cost 220 points on a new October practice board. A five-line change recovered those points while keeping the April score of 10,320 and every April move. [Original qualification](qualification/) · [Revised player and both recovery games](nearby-flower/)
+
 The Linux VM reached its wall-clock cap at 204.45 and 199.30 game seconds. It delivered all 1,022 and 996 decisions scheduled through those partial games. The full comparisons above ran on the Mac. The April score improved on a known board and July tied its existing high. The installed notebook remains `f19c42c1` on both systems. The candidates still need independent qualification. [First Linux game](april.tar.xz) · [Second Linux game](april-last-charge.tar.xz)
 
 `python verify.py` checks all six first attempts and the references using Pillow and Polars. It reads the original score pictures, checks the Parquet rows and compares the controls. The Mac suites passed 363 and 368 tests. The Linux suites passed 352 and 357. The five additional cases cover the last-unit rule, a distant battery, direct and moving flowers, and incomplete observations. [Source patch](route.patch) · [Regression tests](test_stair_charge.py) · [July protocol](protocol.md) · [April protocol](april-protocol.md) · [Final-unit protocol](last-charge-protocol.md) · [Full April comparison](april-mac-protocol.md)

@@ -63,6 +63,19 @@ jobs:
           diff -u "$study/october.json" "$RUNNER_TEMP/maze-october.json"
           "$RUNNER_TEMP/practice-timing/bin/python" "$study/check.py" > "$RUNNER_TEMP/maze-qualification.json"
           diff -u "$study/results.json" "$RUNNER_TEMP/maze-qualification.json"
+          "$RUNNER_TEMP/practice-timing/bin/python" "$study/attribution.py" > "$RUNNER_TEMP/maze-october-predecessor.json"
+          diff -u "$study/attribution.json" "$RUNNER_TEMP/maze-october-predecessor.json"
+      - name: Check the nearby-flower player's recovery games and Linux circuits
+        run: |
+          study=benchmarks/maze-bank-stairs/nearby-flower
+          py="$RUNNER_TEMP/practice-timing/bin/python"
+          "$py" "$study/verify.py" > "$RUNNER_TEMP/maze-nearby-flower.json"
+          diff -u "$study/results.json" "$RUNNER_TEMP/maze-nearby-flower.json"
+          git show HEAD:benchmarks/maze-intercept-exit/linux-frame-512.jpg > "$RUNNER_TEMP/maze-linux-frame-512.jpg"
+          "$py" "$study/circuits.py" check --picture "$RUNNER_TEMP/maze-linux-frame-512.jpg" > "$RUNNER_TEMP/maze-nearby-four-games.json"
+          diff -u "$study/linux-circuits.json" "$RUNNER_TEMP/maze-nearby-four-games.json"
+          "$py" "$study/prefix_check.py" > "$RUNNER_TEMP/maze-nearby-prefix.json"
+          diff -u "$study/prefix-summary.json" "$RUNNER_TEMP/maze-nearby-prefix.json"
       - name: Replay the July maze decisions and four ordinary circuits
         run: |
           study=benchmarks/maze-flower-on-battery-route/current-notebook

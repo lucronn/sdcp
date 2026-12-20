@@ -49,9 +49,10 @@ def maze(project, kit, book, out, day, prior=None):
         practice.practice(args, data)
 
 
-def run_job(project, kit, work, host, slot, role, books, day=None, prior=None, profiled=False):
+def run_job(project, kit, work, host, slot, role, books, day=None, prior=None, profiled=False,
+            expected_notebook=None):
     book = books[role]
-    identity = CANDIDATE if role == 'candidate' else SELECTED
+    identity = expected_notebook or (CANDIDATE if role == 'candidate' else SELECTED)
     assert sha256(book.read_bytes()).hexdigest() == identity
     out = work / slot
     receipt = work / (slot + '.job.json')

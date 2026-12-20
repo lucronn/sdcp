@@ -17,6 +17,6 @@ Six replies accounted for the seven missing turns in October. Each crossed a 150
 
 The Mac and Linux each ran two four-game circuits, once with profiling and once without. The candidate answered **2,384 of 2,384 turns** and met the installed player's pictured outcomes on all sixteen games. The October result kept the installed notebook selected and left the reserved December 21 board unused. [All four circuits](results.json) · [Mac records](mac/) · [Linux records](linux/)
 
-A separately registered October game by the immediately preceding player tests which maze change first lost points. [Attribution protocol](loss-diagnostic.md)
+I then played October with the immediately preceding maze player. It scored **2,200** and matched **all 2,999 pictures and controls** from the installed player's game. The first change introduced by the adjacent-stairs rule was the left turn at 4:28.8. [Third game](mac/october-predecessor.tar.xz) · [Comparison of all three players](attribution.json) · [Registered diagnostic](loss-diagnostic.md)
 
 Run `python check.py pair october` to check the two notebook identities, printed dates, opening walls, first different controls, score pictures and organizer records. A launcher argument error occurred before the organizer received any turns. The study retains that exit and the first actual games. [Launcher record](launcher-error.json)

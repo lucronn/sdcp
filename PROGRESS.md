@@ -1,5 +1,9 @@
 # Progress log
 
+## One more step recovered 220 points
+
+The maze player stayed for a nearby flower and took the stairs one second later. Its October practice score went from **1,980 to 2,200**. On April it kept its **10,320** high, matching all **2,999** pictures and moves from the earlier winner. On Linux it answered **596/596** turns across four games in the ordinary run and **595/596** with profiling. Both maze boards have informed development. The installed contestant stays in place for now. [Two full games and the Linux timings](benchmarks/maze-bank-stairs/nearby-flower/) · [Qualification issue](https://github.com/lucronn/sdcp/issues/35)
+
 ## A flower on the first unseen maze
 
 The April winner scored **1,980** against the installed player's **2,200** on a new October board. After 1,343 matching decisions it took the stairs. The installed player stayed for a flower and reached the next floor with seven more charge. On a new February board they tied at **3,905** with every picture and move identical. The candidate answered all **2,384 turns** in its four Mac and Linux circuits. I kept the installed player. [The picture and both comparisons](benchmarks/maze-bank-stairs/qualification/) · [The revised move on three boards](benchmarks/maze-bank-stairs/nearby-flower/)

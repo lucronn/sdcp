@@ -23,7 +23,7 @@ IDS = json.loads((HERE/'identity.json').read_bytes())
 decision_grid = run_path(str(BENCH/'decision-timing/decision-grid/practice_grid.py'))['decision_grid']
 
 
-def maze_run(slot, role, day, *, folder=HERE/'mac', identities=IDS):
+def maze_run(slot, role, day, *, folder=HERE/'mac', identities=IDS, allow_first_floor_pair=False):
     identity = identities[role]
     job = json.loads((folder/(slot+'.job.json')).read_bytes())
     assert (job['notebook'], job['date'], job['slot'], job['role'], job['host']) == (identity,day,slot,role,'mac')
@@ -42,6 +42,10 @@ def maze_run(slot, role, day, *, folder=HERE/'mac', identities=IDS):
         for gap in grid['gap_receipts']
     ]
     opening = practice['opening_layout']
+    if opening is None and allow_first_floor_pair:
+        opening = json.loads(files['early-floor.json'])
+        assert all(rows[f]['seconds'] <= 12 for f in opening['frames'])
+        summary['layout_witness'] = dict(kind='adjacent first-floor deliveries', frames=opening['frames'])
     assert (opening['columns'],opening['rows'],opening['grid_frames']) == (30,20,4)
     assert len(opening['frames']) == 2 and opening['frames'][1] - opening['frames'][0] == 4
     for f, digest in zip(opening['frames'],opening['images'],strict=True):

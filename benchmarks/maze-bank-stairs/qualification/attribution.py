@@ -3,7 +3,7 @@ from hashlib import sha256
 from io import BytesIO
 import json
 
-from check import HERE, forks, maze_run, pair, read_picture
+from check import HERE, forks, maze_run, next_room, pair, read_picture
 
 
 def verify():
@@ -37,6 +37,8 @@ def verify():
                 board, hud = read_picture(BytesIO(available[0]))
                 assert board == rows[frame]['maze_tiles'] == turns[frame]['maze_tiles']
                 assert hud == rows[frame]['hud'] == turns[frame]['hud']
+                first['next_room'] = dict(compared=next_room(turns,images,frame),
+                                          predecessor=next_room(rows,files,frame))
             first['original_picture_retained'] = bool(available)
         comparisons[role] = change
     return {'losing_layout': losing, 'date': date, 'predecessor': run, 'comparisons': comparisons}
