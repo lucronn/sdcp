@@ -15,4 +15,8 @@ June's winning score came late, at 9:23.6. The first life peaked at 110. April r
 
 Before live play, the notebook reproduced all **23,992 controls** across eight exposed recordings. The earlier trial matched seven and a charge-only cutoff matched five. Both Mac and Linux rebuilt this notebook and passed the same 370 generalist tests, three historical flower tests and two new boundary tests. [Eight-game replay](results.json) · [Charge-only trial](../low-charge/) · [Mac build](mac-suite.json) · [Linux build](linux-suite.json)
 
-December 11 and June 19 were drawn from the commit that froze the challenger. Neither date appeared in the 359 stored practice receipts checked on each host. The next comparison puts this notebook and the installed player on both boards after the four starter games qualify. [Draw and play order](protocol.md#independent-comparisons)
+December 11 and June 19 were drawn from the commit that froze the challenger. Neither date appeared in the 359 stored practice receipts checked on each host. The new notebook and the installed player each get one ten-minute game on both dates. [Draw and play order](protocol.md#independent-comparisons)
+
+## Four starter games on two hosts
+
+Mac and Linux each played Off Line, Blarglike, Cavebots and Asteroid Capitalist twice. Every game returned **149 of 149 controls**. Each race scored 169 and each maze scored 20. Cavebots paid for two buildings and stayed in battle for 29.0 observed seconds. The flight game's final cash was $540 on Mac and $550 on Linux. All four circuits held their same-host targets. The verifier rereads the original pictures and checks every organizer acknowledgement. [Results and measured CPU times](circuits.json) · [Mac recordings](mac/) · [Linux recordings](linux/)
