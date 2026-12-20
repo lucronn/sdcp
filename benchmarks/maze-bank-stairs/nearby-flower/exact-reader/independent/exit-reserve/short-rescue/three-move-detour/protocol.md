@@ -1,0 +1,7 @@
+# A three-move flower detour beside the stairs
+
+The previous maze player lost April 17 by 52 points. With its stair override bypassed, the same navigator reproduced all 2,999 controls of the installed 352-point game. At their first different move, the existing flower model found a possible catch within three moves in the proposed direction. Its two-move estimate was zero. The corresponding three-move estimates on the first April 24 and September 16 junctions were also zero. [Original games and controls](../qualification/) · [Measured junctions and charge boundaries](cases.json)
+
+The new experimental notebook keeps the proposed move onto empty ground when that three-move catch is possible and charge exceeds seven. This budgets three moves out, three back and one onto the stairs, with positive charge left. All earlier decisions in the filter keep priority. The notebook reads the current board and charge. [Build exactly this notebook](build.py) · [Frozen notebook identity](identity.json)
+
+Before any new game, reserve one ten-minute April 17 first attempt on the Mac. Use the public organizer at four-frame cadence. Photograph the first different action on the same screen against each of the two existing runs. Verify the pictured date and opening walls, visible peaks and all 2,999 scheduled inputs. The target is at least the installed **352**, up from the previous trial’s 300, with clean controls. Keep the first attempt regardless of outcome. Broader qualification precedes any installation or use of the two fresh boards. [Run the comparison](play.py)
