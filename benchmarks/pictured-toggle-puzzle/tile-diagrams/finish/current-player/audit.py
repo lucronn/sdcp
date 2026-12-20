@@ -1,7 +1,6 @@
 """Check the rebuilt participant, real puzzle decisions, input receipts and public games."""
 
 from hashlib import sha256
-import gzip
 import json
 from pathlib import Path
 import re
@@ -26,37 +25,7 @@ def digest(path):
     return sha256(path.read_bytes()).hexdigest()
 
 
-def games(folder, ids, role, book):
-    checker = runpy.run_path(str(PUZZLE / "check_practice.py"))["check"]
-    health = runpy.run_path(str(BENCH / "submission-output/submission_output.py"))[
-        "participant_health"
-    ]
-    practice = json.loads(gzip.decompress((folder / "practice.json.gz").read_bytes()))
-    assert (
-        practice["practice_date"] == "2026-07-23"
-        and practice["practice_request_builder"] == "reuse-tool-catalog"
-    )
-    assert all(ep["game_s"] == 30 for ep in practice["episodes"])
-    modules = {}
-    for cell in read(book)["cells"]:
-        source = "".join(cell["source"])
-        if source.startswith("%%writefile "):
-            filename, code = source.removeprefix("%%writefile ").split("\n", 1)
-            modules[filename] = sha256(code.encode()).hexdigest()
-    bound = read(folder / "participant.json")
-    assert bound["notebook"] == practice["notebook_sha256"] == ids[role] == digest(book)
-    assert bound["modules"] == modules and modules["agent.py"] == ids[role + "_agent"]
-    current = {
-        "candidate": ids[role],
-        "candidate_agent": ids[role + "_agent"],
-        "module": modules.get("tile_toggle.py"),
-    }
-    with TemporaryDirectory() as tmp:
-        file = Path(tmp) / "participant.json"
-        file.write_text(json.dumps(current))
-        audit = checker(folder, file)
-    r = audit["games"]
-    return r, health(folder / "server.log")["clean"], audit["timed_gaps"]
+games = runpy.run_path(str(PUZZLE / "check_practice.py"))["check_saved_notebook"]
 
 
 def replay_record(folder, rec, role, identity):

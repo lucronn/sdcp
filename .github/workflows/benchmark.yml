@@ -116,6 +116,12 @@ jobs:
         with:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
+            /benchmarks/flood-input-recovery/
+            /benchmarks/submission-output/rehearse.py
+            /benchmarks/submission-output/current-trail/check_entry.py
+            /benchmarks/submission-output/records/participant/entry.json
+            /benchmarks/submission-output/records/provenance.json
+            /benchmarks/submission-output/public-roster/linux/kit.json
             /benchmarks/pictured-toggle-puzzle/
             /benchmarks/decision-timing/maze-room-lifetime/
             /benchmarks/racing-health/color-planes/owned/candidate.ipynb
@@ -162,6 +168,20 @@ jobs:
           if ! command -v ffmpeg >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; fi
           "$py" check_movie.py > "$scratch/current-movie.json"
           diff -u movie.json "$scratch/current-movie.json"
+      - name: Verify the Flood input recovery, both puzzle counters, public practice and replay
+        working-directory: benchmarks/flood-input-recovery
+        run: |
+          py="$RUNNER_TEMP/tile-env/bin/python"
+          scratch="$RUNNER_TEMP/finish-evidence"
+          mkdir -p "$scratch/flood-modules"
+          "$py" -c 'from build_trial import materialize; from pathlib import Path; import sys; materialize(Path("candidate.ipynb"), Path(sys.argv[1]))' "$scratch/flood-modules"
+          PYTHONPATH="$scratch/flood-modules" "$py" -m unittest test_refused_fill
+          for pair in counters:counters board_results:boards audit:qualification release:selection check_movie:movie; do
+            script=${pair%:*}
+            report=${pair#*:}
+            "$py" "$script.py" > "$scratch/flood-$report.json"
+            diff -u "$report.json" "$scratch/flood-$report.json"
+          done
   selected-stock-roster:
     runs-on: ubuntu-latest
     steps:

@@ -1,0 +1,35 @@
+--- flood_puzzle.py
++++ flood_puzzle.py
+@@ -192,10 +192,24 @@
+     def reset(self):
+         self.geometry = self.palette = None
+         self.before = self.expected = None
++        self.click_frame = None
+         self.unexpected = None
+         self.moves = deque()
+ 
+     def decide(self, image, obs, components):
++        frame = getattr(obs, "frame", None)
++        if self.click_frame is not None and frame is not None:
++            if frame <= self.click_frame:
++                return "skip", {}
++            receipt = getattr(obs, "last_action", None) or {}
++            self.click_frame = None
++            refused = receipt.get("tool") == "click" and receipt.get("ok") is False
++            substituted = receipt.get("tool") == "skip" and receipt.get("notice")
++            if receipt.get("frame") == frame and (refused or substituted):
++                # This move never played. Keep it at the front until the board
++                # is readable and still agrees with the pre-click picture.
++                self.moves.appendleft(self.expected[0])
++                self.expected, self.before = self.before, None
+         boxes = field_boxes(image, components)
+         if len(boxes) != 1:
+             return "skip", {}
+@@ -252,6 +266,7 @@
+         for i in corner:
+             changed[i] = color
+         self.before, self.expected = board, bytes(changed)
++        self.click_frame = frame
+         cell = board.index(color)
+         xs, ys = centers(box, w, h)
+         return "click", dict(

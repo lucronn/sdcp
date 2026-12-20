@@ -53,7 +53,7 @@ def entry_modes(directory, study, *, identity_file="identity.json", include_part
     return notebook, modes, provenance
 
 
-def check(directory=HERE, study=HERE.parents[1] / "growing-trail/long-games"):
+def check(directory=HERE, study=HERE.parents[1] / "growing-trail/long-games", *, seconds=30):
     notebook, modes, provenance = entry_modes(directory, study)
     assert read(directory / "gateway/result.json") == {"Succeeded": True}
     outcome = audit_file(directory / "gateway/submission.parquet")
@@ -65,7 +65,7 @@ def check(directory=HERE, study=HERE.parents[1] / "growing-trail/long-games"):
     )
     assert row["reading"] == "unavailable" and row["episode_status"] == "ok"
     assert game["score"] is None and game["render_stats"]["wall_capped_s"] is None
-    assert game["render_stats"]["game_s"] == game["elapsed_s"] == 30
+    assert game["render_stats"]["game_s"] == game["elapsed_s"] == seconds
     assert game["steps"] == game["cadence_stats"]["replies"] > 0
     assert (
         game["action_errors"]

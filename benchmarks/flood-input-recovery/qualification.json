@@ -1,0 +1,111 @@
+{
+  "parent": "c053b16e39dea8d42f22f5070ec3204fce6f8bd693b05fa0108561bf2b4fa882",
+  "candidate": "c61bca9b5153718def9c1f32a38e6bcf3c73447848bb26b2d52e7c6bfc07ade8",
+  "criteria": {
+    "643309_clean": true,
+    "643309_recovery": true,
+    "643327_clean": true,
+    "643327_recovery": true,
+    "stock_sdk": true,
+    "mac_source_suite": true,
+    "mac_delivery": true,
+    "mac_outcomes": true,
+    "linux_source_suite": true,
+    "linux_delivery": false,
+    "linux_outcomes": true
+  },
+  "hosts": {
+    "mac": {
+      "tests": 406,
+      "all_game_turns": [
+        596,
+        596
+      ],
+      "outcomes": {
+        "off_line": [
+          169,
+          169
+        ],
+        "blarglike": [
+          20,
+          20
+        ],
+        "cavebots": [
+          29.0,
+          29.0
+        ],
+        "asteroid_capitalist": [
+          540,
+          540
+        ]
+      },
+      "baseline_gaps": [],
+      "trial_gaps": []
+    },
+    "linux": {
+      "tests": 406,
+      "all_game_turns": [
+        596,
+        595
+      ],
+      "outcomes": {
+        "off_line": [
+          169,
+          169
+        ],
+        "blarglike": [
+          20,
+          20
+        ],
+        "cavebots": [
+          29.0,
+          29.0
+        ],
+        "asteroid_capitalist": [
+          550,
+          550
+        ]
+      },
+      "baseline_gaps": [],
+      "trial_gaps": [
+        {
+          "game": "blarglike",
+          "issued_frame": 512,
+          "missed_turns": 1,
+          "round_trip_ms": 164.85,
+          "participant_wall_ms": 154.993,
+          "participant_thread_cpu_ms": 54.84,
+          "request_ready_to_participant_ms": 6.917
+        }
+      ]
+    }
+  },
+  "stock": {
+    "notebook": "c61bca9b5153718def9c1f32a38e6bcf3c73447848bb26b2d52e7c6bfc07ade8",
+    "modes": {
+      "save-competition": {
+        "cells": 15,
+        "native_helpers": 6,
+        "file": "save_placeholder"
+      },
+      "save-dataset": {
+        "cells": 15,
+        "native_helpers": 6,
+        "file": "save_placeholder"
+      },
+      "participant": {
+        "cells": 15,
+        "native_helpers": 6
+      }
+    },
+    "seconds": 6.0,
+    "replies": 29,
+    "refused": 0,
+    "errors": 0,
+    "dropped": 0,
+    "game_reading": "unavailable",
+    "harness": "5069720c6bd5b522081fedc2257be4952b14ae92",
+    "clean_participant": true
+  },
+  "selection_supported": false
+}

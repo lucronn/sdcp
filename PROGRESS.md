@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Recovering when Flood misses a click
+
+I deliberately interrupted the third click on two new *Flood* boards. The old player made two moves and waited. The updated player retried on the next picture, **0.2 seconds of game time later**, and finished in **12 moves** on the small board and **15** on the larger one. I held the update after it answered 595 of 596 turns in a separate Linux practice run. [Watch the 13-second side-by-side](benchmarks/flood-input-recovery/refused-click.mp4) · [Both boards and the missed turn](benchmarks/flood-input-recovery/) · [Open experiment](https://github.com/lucronn/sdcp/issues/66)
+
 ## Solving a new Flip board in 15 clicks
 
 The previous contestant waited on the opening picture. The updated player reads the small diagram on each tile to predict which squares a click will flip. On a new random *Flip* board, it lit all 25 squares in **15 physical clicks**. It predicted the effect of 12 tiles it had never clicked on that board. **All 12 predictions matched** the next board. I installed the puzzle reader on Mac and Linux after it answered all 596 public practice turns on each and matched all four previous game outcomes. [Watch the 15-second replay](benchmarks/pictured-toggle-puzzle/tile-diagrams/finish/current-player/fresh-flip.mp4) · [Pictures, predictions and practice results](benchmarks/pictured-toggle-puzzle/tile-diagrams/finish/current-player/) · [Experiment record](https://github.com/lucronn/sdcp/issues/37)

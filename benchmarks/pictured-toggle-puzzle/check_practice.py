@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import runpy
 import sys
+from tempfile import TemporaryDirectory
 
 HERE = Path(__file__).resolve().parent
 check_games = runpy.run_path(str(HERE.parent / "maze-next-refill/circuit.py"))["check"]
@@ -54,6 +55,39 @@ def check(folder, identity):
                     "request_ready_to_participant_ms": round(parts["ready_to_agent_ns"] / 1e6, 3),
                 })
     return {"games": games, "timed_gaps": missing}
+
+
+def check_saved_notebook(folder, ids, role, book):
+    """Bind every served module to the notebook before reading the game outcomes."""
+    health = runpy.run_path(str(HERE.parent / "submission-output/submission_output.py"))[
+        "participant_health"
+    ]
+    practice = json.loads(gzip.decompress((folder / "practice.json.gz").read_bytes()))
+    assert (
+        practice["practice_date"] == "2026-07-23"
+        and practice["practice_request_builder"] == "reuse-tool-catalog"
+    )
+    assert all(ep["game_s"] == 30 for ep in practice["episodes"])
+    modules = {}
+    for cell in json.loads(book.read_bytes())["cells"]:
+        source = "".join(cell["source"])
+        if source.startswith("%%writefile "):
+            filename, code = source.removeprefix("%%writefile ").split("\n", 1)
+            modules[filename] = sha256(code.encode()).hexdigest()
+    bound = json.loads((folder / "participant.json").read_bytes())
+    assert bound["notebook"] == practice["notebook_sha256"] == ids[role] == sha256(book.read_bytes()).hexdigest()
+    assert bound["modules"] == modules and modules["agent.py"] == ids[role + "_agent"]
+    current = {
+        "candidate": ids[role],
+        "candidate_agent": ids[role + "_agent"],
+        "module": modules.get("tile_toggle.py"),
+    }
+    with TemporaryDirectory() as tmp:
+        file = Path(tmp) / "participant.json"
+        file.write_text(json.dumps(current))
+        audit = check(folder, file)
+    r = audit["games"]
+    return r, health(folder / "server.log")["clean"], audit["timed_gaps"]
 
 
 if __name__ == "__main__":
