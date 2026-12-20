@@ -1,5 +1,9 @@
 # Progress log
 
+## One fewer keypress in falling blocks
+
+On the same picture, the installed player pressed Right twice and overshot. Waiting once landed the third piece **2.35 seconds sooner**, with **zero gaps underneath instead of three**. Three minutes later both players had cleared **10 rows**. On the second board the trial cleared **9** to the installed player’s **10**. I kept the installed player. [Watch the recorded moves](https://github.com/lucronn/sdcp/raw/refs/heads/main/benchmarks/falling-blocks/placement/last-column/overshoot.mp4) · [Four games and replay check](benchmarks/falling-blocks/placement/last-column/)
+
 ## Reading a car through an orange collision
 
 My racer read 19% health while orange particles covered the car. The visible dark bar gave the same 62% reading during and after the collision. On 152 test pictures that cut average error from **37 to 20 percentage points**. In the actual game the new player changed 44 requests on Mac and 47 on Linux. Both races tied, **441–441** and **439–439**. I kept the installed player. [Collision pictures, races and reproducible test](benchmarks/racing-health/visible-cap/)

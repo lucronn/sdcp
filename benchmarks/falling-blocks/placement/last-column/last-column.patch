@@ -1,0 +1,39 @@
+--- a/falling_blocks.py
++++ b/falling_blocks.py
+@@ -138 +138 @@
+-class Rotation:
++class PlacementRequest:
+@@ -143,0 +144,2 @@
++    key: str
++    target: int
+@@ -169 +171 @@
+-        self.last_rotation = None
++        self.last_request = None
+@@ -172 +174 @@
+-        previous_rotation, self.last_rotation = self.last_rotation, None
++        pending, self.last_request = self.last_request, None
+@@ -175 +177 @@
+-            previous_rotation = None
++            pending = None
+@@ -186 +188 @@
+-            previous_rotation = None
++            pending = None
+@@ -234,5 +235,0 @@
+-        if turns and type(getattr(obs, "frame", None)) is int:
+-            shape, y = normalize(piece), min(row for _, row in piece)
+-            if previous_rotation and previous_rotation.awaiting_picture(obs, shape, x, y, self.pile):
+-                return SKIP
+-            self.last_rotation = Rotation(obs.frame, shape, x, y, frozenset(self.pile))
+@@ -247,0 +245,12 @@
++        last_column = not turns and abs(target - x) == 1
++        if (turns or last_column) and type(getattr(obs, "frame", None)) is int:
++            shape, y = normalize(piece), min(row for _, row in piece)
++            if pending and pending.key == key and pending.awaiting_picture(obs, shape, x, y, self.pile):
++                if turns:
++                    return SKIP
++                held = getattr(obs, "held", None) or {}
++                if (pending.target == target and y - pending.row <= 1
++                        and held.get("keys") == [key] and held.get("buttons") == []):
++                    # The previous step can still appear in this decision interval.
++                    return SKIP
++            self.last_request = PlacementRequest(obs.frame, shape, x, y, frozenset(self.pile), key, target)

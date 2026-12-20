@@ -6,6 +6,30 @@ permissions:
   contents: read
 
 jobs:
+  falling-block-last-column:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /benchmarks/falling-blocks/placement/last-column/
+            /benchmarks/falling-blocks/placement/double-descent/first_landing.py
+            /benchmarks/falling-blocks/placement/double-descent/initial/mac-previous.tar.xz
+            /benchmarks/falling-blocks/placement/rotation/check.py
+            /benchmarks/falling-blocks/placement/rotation/rotations.py
+            /benchmarks/falling-blocks/placement/check_games.py
+            /benchmarks/falling-blocks/measure.py
+            /benchmarks/growing-trail/measure_trail.py
+            /benchmarks/racing-health/visible-cap/installed.ipynb
+      - name: Reconstruct the rows and replay every last-column request
+        working-directory: benchmarks/falling-blocks/placement/last-column
+        run: |
+          python3 -m venv "$RUNNER_TEMP/block-column"
+          py="$RUNNER_TEMP/block-column/bin/python"
+          "$py" -m pip install numpy pillow polars
+          "$py" verify.py > "$RUNNER_TEMP/block-column.json"
+          diff -u results.json "$RUNNER_TEMP/block-column.json"
   racing-visible-cap:
     runs-on: ubuntu-latest
     steps:
