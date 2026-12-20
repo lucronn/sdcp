@@ -1,0 +1,7 @@
+# When does a chase pay for the exit it spends?
+
+The installed notebook took a different arrow from the experimental parent at two published junctions, on November 11 and June 15. On both, it gained one food in four arrows. At the previously published July 23 junction it ran out of charge in seven arrows. The starting JPEGs survive for all three. [Three earlier games and the five-move model](three-chases.json)
+
+Those three examples suggested an exception to test. When the existing flower rescue spends a positive route to the stairs, allow it if a catch is possible in two moves. Also allow a three-move catch if the stationary planner sees no affordable battery. The model supplies the possible catch. Later pictures supply the observed outcome.
+
+Before scanning the five full games of the installed notebook, freeze that exception. Use its November, June, October, February and July Mac archives. Take the first eligible acknowledged arrow per life and floor. Require a full grid, consistent counters, 2–24 charge, an exit reserve of 2–14 and a proposed move leaving zero or less. Exclude adjacent pickups and stairs. The original rescue helper must choose the recorded arrow and the existing exit guard must redirect it on that board. Record the next food, new floor or depletion up to five accepted arrows. Preserve gaps as unknown. Count unique pictures and arrows separately from repeated observations. These are archived choices. This survey does not play an alternative move.
