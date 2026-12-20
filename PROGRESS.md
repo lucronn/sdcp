@@ -1,12 +1,16 @@
 # Progress log
 
+## See the two pictures around a missed turn
+
+The practice recorder can now keep the pictures immediately before and after a late reply. I deliberately delayed one Linux maze reply. Three turns went by. The recorder saved the two delivered pictures in **888,756 bytes**, and both matched independent captures. With the selected notebook, eight short Mac and Linux games delivered **232 of 232 turns**. Recording used zero extra JPEG bytes in those games. [See the pictures, code and original runs](benchmarks/decision-timing/decision-grid/gap-pictures/)
+
+## One nutrient decided the second maze comparison
+
+Both players reached floor 84 and answered all **2,999 turns** on June 15. The installed player had 117 nutrients and scored **9,828**. The candidate had 116 and scored **9,744**. On November 11 the installed player also won, **3,692 to 744**. The installed notebook stays selected. [Score curves and four original games](benchmarks/maze-bank-stairs/nearby-flower/exact-reader/independent/) · [First differing moves](benchmarks/maze-bank-stairs/nearby-flower/exact-reader/independent/fork-charge.json)
+
 ## More RAM stalled the live desktop
 
 The 1.5 GiB Cavebots worker reached **4:26 of 10:00** and applied 1,297 of 2,999 scheduled decisions. The browser restarted once. I stopped the 2.5 GiB trial when the live desktop stopped answering. It answered in **38 ms** after the worker stopped. Both save files survived the interruption. The full four-game VPS run remains open. [Original run, interrupted attempt and recovery](benchmarks/submission-output/public-roster/render-time/cave-worker/software-reads/guest-ram/)
-
-## The installed maze player won the first new board
-
-On November 11 the installed contestant scored **3,692** on floor 52. The candidate peaked at **744** on floor 24. It answered 2,994 of 2,999 turns and missed five after a single reply took 1.01 seconds. Both games ran for the full ten minutes. On its first life the candidate had 12 charge and a battery four steps to its left. It went down and ran out 4.8 seconds later. The installed notebook stays selected. [Game records and matching pictures](benchmarks/maze-bank-stairs/nearby-flower/exact-reader/independent/) · [First-life battery trace](benchmarks/maze-bank-stairs/nearby-flower/exact-reader/independent/november-first-life.json)
 
 ## Less CPU for the same 128 maze moves
 

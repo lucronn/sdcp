@@ -1,5 +1,7 @@
 # The same 128 moves with less CPU
 
+The installed player won both independent ten-minute boards. It scored **3,692 to 744** in November and **9,828 to 9,744** in June. The filtered candidate remains a measured experiment. [Score curves, four original games and release decision](independent/)
+
 I gave two builds of the maze player the same Linux recording. Both returned all 128 original moves. With the exact board filter, choosing those moves used **28% less CPU on Mac** and **38% less on Linux**. The new reader checks which source pixels changed and repeats the resize only for the affected parts of the board. [Filter implementation](../../../maze-exact-reuse/maze_filter.c) · [Frozen notebooks and changed source hashes](identity.json)
 
 [![Replay of the maze player resizing 471 of 14,400 strips on frame 512](frame-512.jpg)](https://github.com/lucronn/sdcp/releases/download/maze-reader-replay/maze-reader.mp4)

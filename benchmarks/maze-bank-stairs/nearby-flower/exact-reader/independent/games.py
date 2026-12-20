@@ -54,11 +54,25 @@ def result(label):
                                  identities=ids,allow_first_floor_pair=True,include_prefix_timings=True)
 
 
+def selection():
+    pairs = {label: result(label) for label in LABELS}
+    assert len({p["selected"]["opening_walls_sha256"] for p in pairs.values()}) == len(LABELS)
+    order = ["november-selected", "november-trial", "june-trial", "june-selected"]
+    jobs = [json.loads((HERE / "mac" / (slot + ".job.json")).read_bytes()) for slot in order]
+    assert all(a["end_ns"] <= b["start_ns"] for a, b in zip(jobs, jobs[1:]))
+    eligible = all(p["passed"] for p in pairs.values())
+    return dict(first_attempt_order=order, candidate=prerequisites()["candidate"],
+                observed_score_difference={label: p["difference"] for label, p in pairs.items()},
+                eligible_for_remaining_selection_games=eligible,
+                installed=json.loads((QUALIFICATION / "identity.json").read_bytes())["parent"])
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="cmd", required=True)
     trial = commands.add_parser("play")
     inspect = commands.add_parser("verify")
+    commands.add_parser("selection")
     for sub in (trial,inspect):
         sub.add_argument("label", choices=LABELS)
     for name in ("project","official","selected","candidate","work","packer"):
@@ -66,5 +80,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
     if args.cmd=="play":
         play(args)
-    else:
+    elif args.cmd == "verify":
         print(json.dumps(result(args.label),indent=2))
+    else:
+        print(json.dumps(selection(),indent=2))

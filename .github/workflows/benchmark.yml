@@ -88,8 +88,14 @@ jobs:
             diff -u "$study/exact-reader/$kind.json" "$RUNNER_TEMP/maze-reader-$kind.json"
           done
           independent="$study/exact-reader/independent"
-          "$py" "$independent/games.py" verify november > "$RUNNER_TEMP/maze-independent-november.json"
-          diff -u "$independent/november.json" "$RUNNER_TEMP/maze-independent-november.json"
+          for board in november june; do
+            "$py" "$independent/games.py" verify "$board" > "$RUNNER_TEMP/maze-independent-$board.json"
+            diff -u "$independent/$board.json" "$RUNNER_TEMP/maze-independent-$board.json"
+          done
+          "$py" "$independent/fork_charge.py" > "$RUNNER_TEMP/maze-fork-charge.json"
+          diff -u "$independent/fork-charge.json" "$RUNNER_TEMP/maze-fork-charge.json"
+          "$py" "$independent/games.py" selection > "$RUNNER_TEMP/maze-independent-selection.json"
+          diff -u "$independent/selection.json" "$RUNNER_TEMP/maze-independent-selection.json"
           "$py" "$independent/first_life.py" > "$RUNNER_TEMP/maze-independent-battery.json"
           diff -u "$independent/november-first-life.json" "$RUNNER_TEMP/maze-independent-battery.json"
       - name: Replay the July maze decisions and four ordinary circuits
@@ -212,6 +218,15 @@ jobs:
           "$py" "$study/test_options.py"
           "$py" "$study/check.py" > "$RUNNER_TEMP/cave-raster.json"
           diff -u "$study/results.json" "$RUNNER_TEMP/cave-raster.json"
+      - name: Verify bounded practice JPEGs against original missed turns and ordinary games
+        run: |
+          study=benchmarks/decision-timing/decision-grid/gap-pictures
+          py="$RUNNER_TEMP/practice-timing/bin/python"
+          "$py" "$study/replay.py" > "$RUNNER_TEMP/gap-replay.json"
+          diff -u "$study/replay.json" "$RUNNER_TEMP/gap-replay.json"
+          "$py" "$study/test_gap_pictures.py"
+          "$py" "$study/check_native.py" > "$RUNNER_TEMP/gap-native.json"
+          diff -u "$study/native.json" "$RUNNER_TEMP/gap-native.json"
       - name: Reconcile the stock Cavebots RAM control and interrupted worker
         run: |
           study=benchmarks/submission-output/public-roster/render-time/cave-worker/software-reads/guest-ram
