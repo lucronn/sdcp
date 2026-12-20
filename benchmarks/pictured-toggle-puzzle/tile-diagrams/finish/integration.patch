@@ -1,0 +1,56 @@
+--- agent.py
++++ agent.py
+@@ -18,6 +18,7 @@
+ from change_scan import changed_rgb_cells, rgb_coverage, rgb_reader
+ from flood_puzzle import FloodPuzzle, flood_rule
+ from group_puzzle import GroupPuzzle, group_removal_rule
++from tile_toggle import TogglePuzzle, toggle_goal
+ from grid_routes import corridor_prefix, first_contacts, grid_routes
+ from mask_windows import footprint_route, footprint_rows, native_supported_pixels, supported_pixels, trace_components
+ from merge_board import merge_direction, slide_groups
+@@ -5389,6 +5390,7 @@
+         self.paddle = PaddlePlayer(binding) if binding else None
+         self.flood = FloodPuzzle() if flood_rule(controls, goal) else None
+         self.select_groups = group_removal_rule(controls, goal)
++        self.toggle_target = toggle_goal(controls, goal)
+         self.opening = documented_start(controls)
+         self.puzzle_rule = pointer_rule(controls,goal)
+         self.ordered = OrderedPuzzle() if ordered_rule(controls, goal) else None
+@@ -5411,6 +5413,7 @@
+     def reset_navigation(self):
+         self.grid = GridExplorer()
+         self.group_game = GroupPuzzle() if self.select_groups else None
++        self.toggles = TogglePuzzle(self.toggle_target) if self.toggle_target is not None else None
+         self.sliding = SlidingPuzzle(self.merge_keys) if self.merge_keys else None
+         self.runner = Runner(self.jump_key) if self.jump_key else None
+         self.path = ColorPath(self.colors) if self.colors else None
+@@ -5514,15 +5517,19 @@
+                 if opening is not None:
+                     return opening
+             return self.paddle.decide(obs, game_thumbnail, component_boxes)
+-        if not self.opening and not self.keys and not self.puzzle and not self.runner and not self.ordered and not self.flood and not self.group_game:
++        if not self.opening and not self.keys and not self.puzzle and not self.runner and not self.ordered and not self.flood and not self.group_game and not self.toggles:
+             return 'skip', {}
+         width = (min(obs.info['width'], 1024) if self.ordered else 640 if self.flood or self.group_game else 512 if self.sliding
+                  else 384 if self.puzzle or self.runner else 256)
++        if self.toggles:
++            width = min(960, obs.info["width"])
+         image = game_thumbnail(obs.image, width)
+         if self.opening:
+             opening = self.enter(obs, image, now)
+             if opening is not None:
+                 return opening
++        if self.toggles:
++            return self.toggles.decide(image, obs)
+         if self.group_game:
+             return self.group_game.decide(image, obs, component_boxes)
+         if self.ordered:
+@@ -5742,7 +5749,7 @@
+             return race_action(obs, self.race_scroll)
+         controls = str(obs.info.get('controls', '')).lower()
+         goal = str(obs.info.get('description', '')).lower()
+-        if ordered_rule(controls, goal):
++        if ordered_rule(controls, goal) or toggle_goal(controls, goal) is not None:
+             return Action(*self.unfamiliar.decide(obs))
+         if possible_bloom_game(controls, goal):
+             dungeon_action = self.dungeon.step(obs, require_match=True)

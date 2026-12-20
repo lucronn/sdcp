@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Two fresh tile puzzles in 26 clicks
+
+On the same two fresh boards, reading each tile’s printed diagram took **26 clicks**. Learning by clicking took **65**. The game’s own move counter agreed, and all **39** first-use predictions across four boards matched what appeared on screen. The new player answered every contest practice turn on both hosts. I kept the release in place because the installed player missed one turn in the Linux comparison. [Watch both players on the same board](benchmarks/pictured-toggle-puzzle/tile-diagrams/finish/same-board.mp4) · [Games, counters and contest checks](benchmarks/pictured-toggle-puzzle/tile-diagrams/finish/)
+
 ## Forty game minutes on Linux
 
 One notebook played all four public contest games for ten minutes each on a Debian ARM64 VM. The organizer drew **48,000 frames** and accepted **all 11,996 scheduled replies** in **44m 19s**. The player sent controls 5,622 times and deliberately skipped 6,374 turns. No game restarted or hit its time limit. The public kit returned no raw scores. [Per-game times and original results](benchmarks/submission-output/public-roster/owned-reader/arm-linux/#full-schedule) · [Contest gateway issue](https://github.com/lucronn/sdcp/issues/49)

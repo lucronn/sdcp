@@ -6,6 +6,44 @@ permissions:
   contents: read
 
 jobs:
+  tile-finish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /benchmarks/pictured-toggle-puzzle/
+            /benchmarks/racing-health/color-planes/owned/candidate.ipynb
+            /benchmarks/submission-output/submission_output.py
+            /benchmarks/maze-next-refill/circuit.py
+            /benchmarks/four-games/*.py
+            /benchmarks/maze-exits/*.py
+            /benchmarks/*.py
+      - name: Rebuild the player and verify the puzzle, move counters and four game comparisons
+        working-directory: benchmarks/pictured-toggle-puzzle/tile-diagrams/finish
+        run: |
+          if ! command -v tesseract >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq tesseract-ocr
+          fi
+          python3 -m venv "$RUNNER_TEMP/tile-env"
+          py="$RUNNER_TEMP/tile-env/bin/python"
+          "$py" -m pip install numpy pillow polars
+          scratch="$RUNNER_TEMP/finish-evidence"
+          mkdir -p "$scratch/books"
+          "$py" build.py "$scratch/books" > "$scratch/identity.json"
+          diff -u identity.json "$scratch/identity.json"
+          cmp candidate.ipynb "$scratch/books/guarded.ipynb"
+          PYTHONPATH=.. "$py" -m unittest discover -s . -p test_finish.py
+          "$py" replay_finish.py > "$scratch/archived.json"
+          "$py" check_external.py --read-counters > "$scratch/status-readings.json"
+          "$py" check_external.py > "$scratch/external.json"
+          "$py" qualification.py > "$scratch/qualification.json"
+          "$py" check_selection.py > "$scratch/selection.json"
+          for report in archived status-readings external qualification selection; do
+            diff -u "$report.json" "$scratch/$report.json"
+          done
   selected-stock-roster:
     runs-on: ubuntu-latest
     steps:
