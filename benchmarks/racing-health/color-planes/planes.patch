@@ -1,0 +1,111 @@
+--- a/agent.py
++++ b/agent.py
+@@ -736,9 +736,9 @@
+ 
+ 
+ _BLUE, _PURPLE, _DARK, _HAZARD, _LINE, _PICKUP, _MIXED = (1, 2, 4, 8, 16, 32, 64)
+-_RACE_PLANES = tuple(bytes(255 if value & bits else 0 for value in range(256)) for bits in
+-                     (_BLUE, _BLUE | _PURPLE | _DARK, _BLUE | _PURPLE, _HAZARD,
+-                      _LINE | _PURPLE, _PICKUP, _MIXED))
++_RACE_BITS = bytes((_BLUE, _BLUE | _PURPLE | _DARK, _BLUE | _PURPLE, _HAZARD,
++                    _LINE | _PURPLE, _PICKUP, _MIXED))
++_RACE_PLANES = tuple(bytes(255 if value & bits else 0 for value in range(256)) for bits in _RACE_BITS)
+ 
+ 
+ @lru_cache(maxsize=1)
+@@ -759,9 +759,13 @@
+ 
+ def race_colors(image):
+     if np is not None and image.mode == 'RGB' and getattr(change_scan, 'label_reader', lambda: None)():
+-        labels = change_scan.rgb_labels(image.tobytes(), *image.size, race_color_tables())
+-        return RaceColors(*(Image.frombuffer('L', image.size, labels.translate(table), 'raw', 'L', 0, 1)
+-                            for table in _RACE_PLANES))
++        pixels, tables = image.tobytes(), race_color_tables()
++        project = getattr(change_scan, 'rgb_planes', None)
++        planes = project(pixels, *image.size, tables, _RACE_BITS) if project else None
++        if planes is None:
++            labels = change_scan.rgb_labels(pixels, *image.size, tables)
++            planes = (labels.translate(table) for table in _RACE_PLANES)
++        return RaceColors(*(Image.frombuffer('L', image.size, plane, 'raw', 'L', 0, 1) for plane in planes))
+     red, green, blue = image.split()
+     bright_blue = track_mask(ImageChops.subtract(blue, red), 80)
+     red_over_green = ImageChops.subtract(red, green)
+--- a/change_scan.py
++++ b/change_scan.py
+@@ -74,6 +74,37 @@
+     return None
+ 
+ 
++@lru_cache(maxsize=1)
++def plane_reader():
++    for lib in _rgb_libraries():
++        project = getattr(lib, 'sdcp_rgb_planes', None)
++        if project is not None:
++            project.argtypes = [c_char_p, c_size_t, c_int, c_int, c_char_p, c_size_t,
++                                c_char_p, c_size_t, POINTER(c_char), c_size_t]
++            project.restype = c_int
++            return project
++    return None
++
++
++def rgb_planes(pixels, width, height, tables, selectors):
++    """Return owned grayscale views of the requested color memberships, or None."""
++    if (not all(type(n) is int and 1 <= n <= 4096 for n in (width, height))
++            or width * height > 4194304 or type(pixels) is not bytes or len(pixels) != width * height * 3
++            or type(tables) is not bytes or len(tables) != 3 * 65536
++            or type(selectors) is not bytes or not 1 <= len(selectors) <= 8):
++        return None
++    project = plane_reader()
++    if project is None:
++        return None
++    area = width * height
++    storage = create_string_buffer(area * len(selectors))
++    if not project(pixels, len(pixels), width, height, tables, len(tables),
++                   selectors, len(selectors), storage, len(storage)):
++        return None
++    view = memoryview(storage).cast('B').toreadonly()
++    return tuple(view[start:start+area] for start in range(0, len(view), area))
++
++
+ def rgb_labels(pixels, width, height, tables):
+     """Return one byte of overlapping color memberships per RGB pixel, or None without a helper."""
+     if (type(width) is not int or type(height) is not int or not 1 <= width <= 4096
+--- a/sdcp_change_grid.c
++++ b/sdcp_change_grid.c
+@@ -96,6 +96,36 @@
+     return 1;
+ }
+ 
++/* Each output plane is 255 where one of its selected label bits is set. */
++int sdcp_rgb_planes(const uint8_t *pixels, size_t size, int width, int height,
++        const uint8_t *tables, size_t table_size, const uint8_t *selectors, size_t planes,
++        uint8_t *out, size_t capacity) {
++    if (!pixels || !tables || !selectors || !out || width < 1 || width > 4096 ||
++            height < 1 || height > 4096 || table_size != 3*65536 || !planes || planes > 8) return 0;
++    size_t count = (size_t)width * height, stride = (size_t)width * 3;
++    if (count > 4194304 || size != count * 3 || capacity != planes * count) return 0;
++    const uint8_t *rg = tables, *gb = rg + 65536, *rb = gb + 65536;
++    uint8_t labels[4096];
++    for (int y = 0; y < height; ++y) {
++        const uint8_t *row = pixels + y * stride;
++        uint8_t *first = out + (size_t)y * width;
++        if (y && memcmp(row, row - stride, stride) == 0) {
++            for (size_t plane = 0; plane < planes; ++plane) {
++                uint8_t *dst = first + plane * count;
++                memcpy(dst, dst - width, width);
++            }
++            continue;
++        }
++        for (int x = 0; x < width; ++x) labels[x] = color_bits(row + 3*x, rg, gb, rb);
++        for (size_t plane = 0; plane < planes; ++plane) {
++            uint8_t *dst = first + plane * count;
++            uint8_t mask = selectors[plane];
++            for (int x = 0; x < width; ++x) dst[x] = (labels[x] & mask) ? 255 : 0;
++        }
++    }
++    return 1;
++}
++
+ /* Row-rounded BOX coverage for up to six caller-defined RGB predicates. The
+  * three 256x256 tables describe allowed bits on RG, GB and RB channel pairs. */
+ int sdcp_rgb_coverage(const uint8_t *pixels, size_t size, int width, int height,

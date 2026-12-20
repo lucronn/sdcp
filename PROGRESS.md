@@ -1,5 +1,9 @@
 # Progress log
 
+## Faster masks, slower player
+
+The racer’s new color reader cut Mac decision CPU by **14%** and increased Linux decision CPU by **20%**. Both players made the same moves and tied both fresh races. On Linux, giving each mask its own buffer reversed the slowdown in five follow-up replays. I kept the installed notebook while I test that fix on a different race. [Four races, both timers and the one-buffer experiment](benchmarks/racing-health/color-planes/)
+
 ## Which obstacle changed the right turn?
 
 At 16.2 seconds in Off Line, hiding the sparks on my car changed nothing. Hiding one orange square just ahead moved the next right turn **0.15 seconds earlier**. Across the recorded race, 1,319 filtered pixels changed zero steering requests. The fresh Mac races tied **527–527**. On Linux the trial got one extra update, and both drivers made the same moves on all 448 matched pictures. I kept the installed player. [See the exact picture and replay the comparison](benchmarks/racing-health/orange-motion/)

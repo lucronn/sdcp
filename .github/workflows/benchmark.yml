@@ -6,6 +6,26 @@ permissions:
   contents: read
 
 jobs:
+  racing-color-planes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            benchmarks/racing-health/color-planes
+            benchmarks/racing-health/orange-motion
+            benchmarks/racing-health/next-refill
+            benchmarks/racing-health/visible-cap
+      - name: Rebuild the readers, check every RGB color and reconstruct the racing comparison
+        working-directory: benchmarks/racing-health/color-planes
+        run: |
+          python3 -m venv "$RUNNER_TEMP/planes"
+          py="$RUNNER_TEMP/planes/bin/python"
+          "$py" -m pip install numpy pillow polars
+          "$py" verify.py > "$RUNNER_TEMP/planes.json"
+          diff -u results.json "$RUNNER_TEMP/planes.json"
+          "$py" qualify.py > "$RUNNER_TEMP/plane-selection.json"
+          diff -u qualification.json "$RUNNER_TEMP/plane-selection.json"
   racing-orange-motion:
     runs-on: ubuntu-latest
     steps:
