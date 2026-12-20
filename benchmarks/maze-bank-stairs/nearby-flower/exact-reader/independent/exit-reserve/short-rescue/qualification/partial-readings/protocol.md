@@ -1,0 +1,7 @@
+# Replay the April turn that had no eligible motion sample
+
+On April 24 the first frozen candidate answered frame 2,720. The original recorder saved its JPEG digest and the action. It omitted the tile reading. An independent navigator replay matched the first **679 actions**, then stopped at that frame. [Original replay receipt](old-prefix.json)
+
+After both first April 24 games finish, play the same frozen contestant again on that board for ten minutes. Keep the first game as the qualification result. The diagnostic uses the same public organizer, four-frame cadence, JPEG hashes and tool catalog. The recorder writes its optical cells and scene counters only when a motion sample is unavailable after the opening. The new field is separate from the independently checked score and the accepted motion samples. [Recorder change](recorder.patch)
+
+Compare every delivered JPEG digest, tool and argument against the first candidate run. Report missing frames, errors, picture or action differences, the number of partial readings and their exact JSON byte cost. Check the image identity at frame 2,720. Replay the actual opening JPEGs, per-turn optical readings and organizer acknowledgements through the frozen navigator. The target is all **2,999 controls**, including the previously unavailable turn, with under **1 KiB per partial reading** and zero additional JPEGs from this field. Record the first mismatch if the replay diverges. [Replay program](replay.py)

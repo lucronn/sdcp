@@ -1,0 +1,48 @@
+--- a/practice_notebook.py
++++ b/practice_notebook.py
+@@ -211,8 +211,11 @@
+                 if self.maze_readings.terrain.changes:
+                     row['terrain_corrections'] = self.maze_readings.terrain.changes
+                 eligible = scene_hud == hud and not receipt.get('dropped') and not receipt.get('error')
+-                sample = board(frame, packet.get('grid_frames'), ''.join(cells), hud, jpeg) if eligible else None
++                tiles = ''.join(cells)
++                sample = board(frame, packet.get('grid_frames'), tiles, hud, jpeg) if eligible else None
+                 row['maze_tiles'] = sample.cells if sample is not None else None
++                if sample is None and t > 12:
++                    row['maze_scene'] = {'cells': tiles, 'hud': scene_hud}
+                 self.maze_motion.observe(sample)
+                 view = self.maze_readings.terrain_view
+                 photos = self.terrain_evidence.observe(sample, view[0] if view else None, receipt,
+--- a/tests/test_flower_evidence.py
++++ b/tests/test_flower_evidence.py
+@@ -66,3 +66,30 @@
+                 if enabled:
+                     self.assertEqual(row['image_sha256'], sha256(image).hexdigest())
+                     self.assertEqual(row['image_bytes'], len(image))
++                else:
++                    self.assertNotIn('maze_scene', row)
++
++    def test_ineligible_picture_keeps_its_scene_after_opening_only(self):
++        import json
++        from pathlib import Path
++        from tempfile import TemporaryDirectory
++        from agent import DungeonReadings, dungeon_scene
++        from practice_notebook import Observations
++
++        image = (Path(__file__).parent / 'fixtures/dungeon-stairs.jpg').read_bytes()
++        cells, hud = dungeon_scene(image, DungeonReadings())
++        with TemporaryDirectory() as temp:
++            folder = Path(temp)
++            (folder / 'opening').mkdir()
++            observer = Observations('blarglike', folder, maze_motion=True)
++            for frame in (240, 244):
++                packet = dict(elapsed_s=frame / 20, frame=frame, grid_frames=4, fps=20,
++                              image=image, last_action={'frame': frame, 'dropped': True})
++                observer.receive(packet, {'tool': 'skip', 'params': {}}, 1.)
++            observer.finish()
++            opening, later = map(json.loads, (folder / 'turns.jsonl').read_bytes().splitlines())
++            self.assertIsNone(opening['maze_tiles'])
++            self.assertNotIn('maze_scene', opening)
++            self.assertIsNone(later['maze_tiles'])
++            self.assertEqual(later['maze_scene'], {'cells': ''.join(cells), 'hud': hud})
++            self.assertEqual(list((folder / 'opening').iterdir()), [folder / 'opening/00240.jpg'])
