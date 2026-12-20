@@ -154,6 +154,12 @@ jobs:
           "$py" "$detour/four-games/check.py" > "$RUNNER_TEMP/maze-detour-four-games.json"
           diff -u "$detour/four-games/results.json" "$RUNNER_TEMP/maze-detour-four-games.json"
           "$py" "$detour/four-games/test_pictures.py"
+          for board in july november june; do
+            "$py" "$detour/remaining-known/check.py" "$board" > "$RUNNER_TEMP/detour-known-$board.json"
+            diff -u "$detour/remaining-known/$board.json" "$RUNNER_TEMP/detour-known-$board.json"
+            "$py" "$detour/remaining-known/recover.py" audit "$board"
+          done
+          "$py" "$detour/remaining-known/test_recovery.py"
           "$py" "$independent/games.py" selection > "$RUNNER_TEMP/maze-independent-selection.json"
           diff -u "$independent/selection.json" "$RUNNER_TEMP/maze-independent-selection.json"
           "$py" "$independent/first_life.py" > "$RUNNER_TEMP/maze-independent-battery.json"

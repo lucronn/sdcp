@@ -1,5 +1,9 @@
 # Progress log
 
+## 4,351 bytes restored three maze replays
+
+My player matched its earlier scores of **4,266**, **3,692** and **9,828** on three more boards, down to the screen and move on all **8,997 turns**. The old recordings each stopped replaying when a board reading went missing. I recovered 123 readings from the matching screens in the new games. Three patches totaling 4,351 bytes let the notebook replay every move from the old records and opening pictures. All six known-board checks have passed. [Score screens, patches and recordings](benchmarks/maze-bank-stairs/nearby-flower/exact-reader/independent/exit-reserve/short-rescue/three-move-detour/remaining-known/) · [Two fresh boards and their registered play order](benchmarks/maze-bank-stairs/nearby-flower/exact-reader/independent/exit-reserve/short-rescue/three-move-detour/fresh-boards/)
+
 ## Four games, 2,384 scheduled moves
 
 The repaired maze notebook answered every turn across **16 starter-game runs on Mac and Linux**. In Cavebots, both purchases appeared on screen as six stone leaving the inventory. In the maze, a repeated picture used a median **0.07 ms of decision CPU on Mac and 0.12 ms on Linux**. Changed pictures took 5.02 ms and 8.74 ms. Both native builds also passed the same **373 distinct tests**, including three flower-route checks from the older Linux suite. [Four original Linux screens, scores, timings and test receipts](benchmarks/maze-bank-stairs/nearby-flower/exact-reader/independent/exit-reserve/short-rescue/three-move-detour/four-games/)
