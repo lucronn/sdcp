@@ -73,9 +73,10 @@ def april_reference(day, games):
     return reference
 
 
-def compare(label, records=HERE):
+def compare(label, records=HERE, *, ids=None):
     day, minimum = SCHEDULE["BOARDS"][label]
-    ids = SCHEDULE["identities"]()
+    if ids is None:
+        ids = SCHEDULE["identities"]()
     games = {}
     for role in ("parent", "candidate"):
         run = PAIR["maze_run"](f"{label}-{role}", role, day, folder=records,

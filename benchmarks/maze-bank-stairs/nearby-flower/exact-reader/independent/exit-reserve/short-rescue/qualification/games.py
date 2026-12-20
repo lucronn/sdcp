@@ -27,12 +27,13 @@ def identities():
                 candidate=candidate["candidate"], candidate_agent=candidate["agent_sha256"])
 
 
-def play(board, project, kit, installed, candidate, work):
+def play(board, project, kit, installed, candidate, work, *, ids=None):
     day, _ = BOARDS[board]
     work.mkdir(parents=True, exist_ok=True)
     slots = []
     books = dict(parent=installed, candidate=candidate)
-    ids = identities()
+    if ids is None:
+        ids = identities()
     run_job = run_path(str(QUALIFICATION / "run.py"))["run_job"]
     for role in roles(board):
         slot = f"{board}-{role}"
