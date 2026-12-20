@@ -6,6 +6,32 @@ permissions:
   contents: read
 
 jobs:
+  selected-stock-roster:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /benchmarks/submission-output/*.py
+            /benchmarks/submission-output/public-roster/games.json
+            /benchmarks/submission-output/public-roster/linux/kit.json
+            /benchmarks/submission-output/public-roster/rehearse-20261219.py
+            /benchmarks/submission-output/public-roster/render-time/cave-worker/test_rehearsal_options.py
+            /benchmarks/submission-output/public-roster/owned-reader/
+            /benchmarks/racing-health/color-planes/owned/candidate.ipynb
+            /benchmarks/racing-health/color-planes/owned/selection.json
+            /benchmarks/racing-health/visible-cap/runner.tar.xz
+      - name: Verify both saves and reconstruct the four-game results from the original files
+        run: |
+          python3 -m venv "$RUNNER_TEMP/stock"
+          py="$RUNNER_TEMP/stock/bin/python"
+          "$py" -m pip install polars
+          roster=benchmarks/submission-output/public-roster
+          "$py" -m unittest discover -s "$roster/render-time/cave-worker" -p test_rehearsal_options.py
+          "$py" -m unittest discover -s "$roster/owned-reader" -p test_verify.py
+          "$py" "$roster/owned-reader/verify.py" > "$RUNNER_TEMP/stock.json"
+          diff -u "$roster/owned-reader/results.json" "$RUNNER_TEMP/stock.json"
   racing-owned-masks:
     runs-on: ubuntu-latest
     steps:

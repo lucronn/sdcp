@@ -4,7 +4,7 @@
 
 ## Four games through the stock contest gateway
 
-The selected notebook passed both Linux save layouts and all four 30-second public games. The organizer applied **596 of 596 replies**, including 302 controls and 294 deliberate skips. It recorded zero refusals, drops or callback errors. The public kit returned no raw scores. [Linux run and both save files](benchmarks/submission-output/public-roster/owned-reader/linux/) · [Full-length Mac run in progress](https://github.com/lucronn/sdcp/issues/63)
+The selected notebook played **all 40 game minutes on Mac**. The organizer applied **11,995 of 11,996 scheduled replies** in 41m 29s. On Linux it applied all 596 replies across four 30-second games, and both notebook save layouts worked. Neither run recorded a refused or dropped control. The public kit returned no raw scores. [Original game files, per-game counts and both saves](benchmarks/submission-output/public-roster/owned-reader/) · [Full-length Linux test](https://github.com/lucronn/sdcp/issues/49)
 
 ## Same racing moves, less CPU
 
