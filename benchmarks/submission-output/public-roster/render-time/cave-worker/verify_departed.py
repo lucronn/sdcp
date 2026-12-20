@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import platform
 import subprocess
+import sys
 from tempfile import TemporaryDirectory
 import time
 
@@ -15,13 +16,13 @@ def verify():
     with TemporaryDirectory() as temp:
         root = Path(temp)
         active, departed = root / "chrome-live", root / "chrome-exit"
-        active.symlink_to("/bin/sleep")
-        departed.symlink_to("/bin/true")
+        active.symlink_to(sys.executable)
+        departed.symlink_to(sys.executable)
         proc_root = root / "processes"
         proc_root.mkdir()
         with (
-            subprocess.Popen([active, "30"]) as alive,
-            subprocess.Popen([departed]) as gone,
+            subprocess.Popen([active, "-I", "-S", "-c", "import time; time.sleep(30)"]) as alive,
+            subprocess.Popen([departed, "-I", "-S", "-c", "pass"]) as gone,
         ):
             try:
                 for child in (alive, gone):
