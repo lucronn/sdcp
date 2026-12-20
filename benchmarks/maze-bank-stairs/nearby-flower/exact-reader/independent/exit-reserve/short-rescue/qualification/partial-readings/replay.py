@@ -4,6 +4,10 @@ from hashlib import sha256
 import json
 from pathlib import Path
 from runpy import run_path
+import subprocess
+import sys
+import tarfile
+from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 
 HERE = Path(__file__).resolve().parent
@@ -21,13 +25,22 @@ def original_image(run, frame, digest):
     return None
 
 
-def replay(book, run, kit, stop, junction=None):
+def replay(book, run, kit, stop, junction=None, runtime=None, served=None):
     expected = json.loads((HERE.parents[1] / "identity.json").read_bytes())
     identity = sha256(book.read_bytes()).hexdigest()
-    startup = json.loads((run / "notebook/listening.json").read_bytes())
-    assert startup["notebook_sha256"] == identity == expected["candidate"]
-    assert sha256((run / "notebook/agent.py").read_bytes()).hexdigest() == expected["agent_sha256"]
-    agent = LOAD_PLAYER(book, kit, run / "notebook")
+    runtime = runtime or run / "notebook"
+    if served is None:
+        startup = json.loads((runtime / "listening.json").read_bytes())
+        assert startup["notebook_sha256"] == identity
+    else:
+        assert served["notebook"] == identity and served["agent"] == expected["agent_sha256"]
+    assert identity == expected["candidate"]
+    assert sha256((runtime / "agent.py").read_bytes()).hexdigest() == expected["agent_sha256"]
+    for cell in json.loads(book.read_bytes())["cells"]:
+        command, _, source = "".join(cell["source"]).partition("\n")
+        if command.startswith("%%writefile "):
+            assert (runtime / command.split()[1]).read_bytes() == source.encode()
+    agent = LOAD_PLAYER(book, kit, runtime)
     navigator = agent.DungeonNavigator()
     info = json.loads((kit / "games.json").read_bytes())["games"]["blarglike"]
     matched = partial = 0
@@ -92,10 +105,68 @@ def replay(book, run, kit, stop, junction=None):
     return report
 
 
+def build_runtime(book, runtime):
+    expected = json.loads((HERE.parents[1] / "identity.json").read_bytes())
+    assert sha256(book.read_bytes()).hexdigest() == expected["candidate"]
+    cells = json.loads(book.read_bytes())["cells"]
+    runtime.mkdir()
+    for cell in cells:
+        command, _, source = "".join(cell["source"]).partition("\n")
+        if command.startswith("%%writefile "):
+            name = command.split()[1]
+            assert Path(name).name == name and name.endswith(".py")
+            (runtime / name).write_bytes(source.encode())
+    native, = [c for c in cells if c["id"] == "native-helpers"]
+    subprocess.run([sys.executable, "-c", "".join(native["source"])], cwd=runtime,
+                   check=True, stdout=sys.stderr)
+    builds = json.loads((HERE.parents[1] / "builds.json").read_bytes())
+    helpers = builds["linux"]["helpers"]
+    assert sorted(p.name for p in runtime.glob("*.so")) == sorted(helpers)
+
+
+def archived_replay(book, run, kit, stop, junction, runtime, opening_images):
+    with TemporaryDirectory() as folder:
+        root = Path(folder)
+        with tarfile.open(run, "r|xz") as game:
+            for member in game:
+                name = member.name
+                if member.isfile() and Path(name).name == name and (name in ("turns.jsonl", "served.json") or name.endswith(".jpg")):
+                    (root / name).write_bytes(game.extractfile(member).read())
+        with (root / "turns.jsonl").open() as ledger:
+            opening = {r["frame"]: r["image_sha256"] for r in map(json.loads, ledger) if r["frame"] <= 240}
+        needed = set(opening.values())
+        images = {}
+        with tarfile.open(opening_images, "r|xz") as archive:
+            for member in archive:
+                digest = member.name.removesuffix(".jpg")
+                if member.isfile() and digest in needed:
+                    jpeg = archive.extractfile(member).read()
+                    assert sha256(jpeg).hexdigest() == digest
+                    images[digest] = jpeg
+        (root / "opening").mkdir()
+        for frame, digest in opening.items():
+            (root / "opening" / f"{frame:05}.jpg").write_bytes(images[digest])
+        if runtime is None:
+            runtime = root / "notebook"
+            build_runtime(book, runtime)
+        served = json.loads((root / "served.json").read_bytes())
+        return replay(book, root, kit, stop, junction, runtime, served)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("book", "run", "kit"):
         parser.add_argument(name, type=Path)
     parser.add_argument("--stop", type=int, default=11996)
     parser.add_argument("--junction", type=int)
-    print(json.dumps(replay(**vars(parser.parse_args())), indent=2))
+    parser.add_argument("--runtime", type=Path, help="Materialized notebook directory from the frozen player")
+    parser.add_argument("--opening-images", type=Path, help="Digest-named original opening JPEG archive")
+    args = vars(parser.parse_args())
+    if args["run"].is_file():
+        if not args["opening_images"]:
+            parser.error("Archived games require --opening-images")
+        result = archived_replay(**args)
+    else:
+        args.pop("opening_images")
+        result = replay(**args)
+    print(json.dumps(result, indent=2))
