@@ -1,9 +1,9 @@
 """Check the Linux wait counter against sleep and two runnable tasks on one CPU."""
 
-from multiprocessing import get_context
 import json
 import os
 import time
+from multiprocessing import get_context
 
 from opening_probe import interval
 
@@ -44,7 +44,7 @@ def main():
         and busy["wait_ns"] > 35_000_000
         and busy["cpu_ns"] > 35_000_000
     )
-    print(json.dumps(dict(cpu=cpu, spans=spans, passed=passed), indent=2))
+    print(json.dumps({"cpu": cpu, "spans": spans, "passed": passed}, indent=2))
     return passed
 
 

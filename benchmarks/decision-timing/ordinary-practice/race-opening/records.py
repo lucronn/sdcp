@@ -1,9 +1,9 @@
 """Read the ordinary run archives and reconcile their opening event clocks."""
 
-from hashlib import sha256
 import json
-from pathlib import Path
 import sys
+from hashlib import sha256
+from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 BENCH = HERE.parents[2]
@@ -39,29 +39,31 @@ def first_call(archive, notebook, image):
     gap = following_gap(first, second)
     assert gap == paired.get("following_gap") and raw["ok"] and paired["ok"]
     game = card["games"]["off_line"]
-    return dict(
-        notebook=card["served"]["notebook"],
-        agent=card["served"]["agent"],
-        session=session,
-        seed=game["seed"],
-        jpeg=first["image_sha256"],
-        action=[first["tool"], first["params"]],
-        next_frame=second["frame"],
-        receipt=second["previous"],
-        gateway_ms=times["elapsed_ns"] / 1e6,
-        callback_ms=times["agent_ns"] / 1e6,
-        thread_ms=raw["agent_thread_cpu_ns"] / 1e6,
-        missing=game["missed"],
-        turns=game["turns"],
-        score=game["outcome"]["points"],
-        control_errors=game["errors"] + game["refused"] + game["dropped"],
-    )
+    return {
+        "notebook": card["served"]["notebook"],
+        "agent": card["served"]["agent"],
+        "session": session,
+        "seed": game["seed"],
+        "jpeg": first["image_sha256"],
+        "action": [first["tool"], first["params"]],
+        "next_frame": second["frame"],
+        "receipt": second["previous"],
+        "gateway_ms": times["elapsed_ns"] / 1e6,
+        "callback_ms": times["agent_ns"] / 1e6,
+        "thread_ms": raw["agent_thread_cpu_ns"] / 1e6,
+        "missing": game["missed"],
+        "turns": game["turns"],
+        "score": game["outcome"]["points"],
+        "control_errors": game["errors"] + game["refused"] + game["dropped"],
+    }
 
 
-def diagnostic():
-    book = read(HERE / "protocol.json")["parent"]
-    opening = first_call(HERE / "diagnostic.tar.xz", book, HERE / "race-opening.jpg")
-    probe = read(HERE / "diagnostic-opening.json")
+def diagnostic(trial=False):
+    book = read(HERE / "protocol.json")["candidate" if trial else "parent"]
+    name = "diagnostic-trial" if trial else "diagnostic"
+    opening = first_call(HERE / (name + ".tar.xz"), book, HERE / "race-opening.jpg")
+    probe = read(HERE / (name + "-opening.json"))
+    assert probe["jpeg_registered"] == trial
     assert (
         probe["session"],
         probe["frame"],
@@ -87,20 +89,26 @@ def diagnostic():
     assert calibration["passed"] and sleep["voluntary"] >= 1
     assert sleep["wall_ns"] - sleep["cpu_ns"] - sleep["wait_ns"] > 150_000_000
     assert min(busy["cpu_ns"], busy["wait_ns"]) > 35_000_000
-    return dict(
-        opening=opening,
-        milliseconds={
-            name: dict(
-                elapsed=round(d["wall_ns"] / 1e6, 3),
-                thread=round(d["cpu_ns"] / 1e6, 3),
-                runnable_wait=round(d["wait_ns"] / 1e6, 3),
-                unaccounted=round((d["wall_ns"] - d["cpu_ns"] - d["wait_ns"]) / 1e6, 3),
-                major_faults=d["major_faults"],
-            )
+    return {
+        "opening": opening,
+        "milliseconds": {
+            name: {
+                "elapsed": round(d["wall_ns"] / 1e6, 3),
+                "thread": round(d["cpu_ns"] / 1e6, 3),
+                "runnable_wait": round(d["wait_ns"] / 1e6, 3),
+                "unaccounted": round(
+                    (d["wall_ns"] - d["cpu_ns"] - d["wait_ns"]) / 1e6, 3
+                ),
+                "major_faults": d["major_faults"],
+            }
             for name, d in spans.items()
         },
-    )
+    }
 
 
 if __name__ == "__main__":
-    print(json.dumps(diagnostic(), indent=2))
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--trial", action="store_true")
+    print(json.dumps(diagnostic(parser.parse_args().trial), indent=2))

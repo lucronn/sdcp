@@ -1,11 +1,11 @@
 """Build both notebooks with the ordinary builder in a private stage."""
 
-from hashlib import sha256
 import json
-from pathlib import Path
 import shutil
 import subprocess
 import sys
+from hashlib import sha256
+from pathlib import Path
 
 PARENT = "f19c42c1d3eff8984ef680569f0da0e6548f3e8a57d96862e923ef924764d734"
 START = "    def __init__(self):\n        self.dungeon = DungeonNavigator()"
@@ -53,14 +53,14 @@ def build(source, current, work):
         b["id"] for a, b in zip(old["cells"], new["cells"], strict=True) if a != b
     ]
     assert changed == ["agent"]
-    return dict(
-        parent=PARENT,
-        candidate=digest(candidate),
-        parent_agent=original,
-        candidate_agent=digest(agent),
-        builder=digest(builder),
-        changed=changed,
-    )
+    return {
+        "parent": PARENT,
+        "candidate": digest(candidate),
+        "parent_agent": original,
+        "candidate_agent": digest(agent),
+        "builder": digest(builder),
+        "changed": changed,
+    }
 
 
 if __name__ == "__main__":

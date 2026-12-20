@@ -1,9 +1,9 @@
 """Prepare an isolated copy of the host's normal practice runner for the trace."""
 
-from hashlib import sha256
-from pathlib import Path
 import shutil
 import sys
+from hashlib import sha256
+from pathlib import Path
 
 
 def stage(project, dest):

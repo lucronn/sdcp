@@ -1,5 +1,11 @@
 # Progress log
 
+## The first racing reply on the VPS went from 71 ms to 18 ms
+
+I timed how long the player took to press Space on the same racing title screen. Preparing its image readers before play cut the median first reply from 71 to 18 ms on the VPS. Every six-second race scored 32 points. The trial also answered all 596 turns in the four public games on each host. [See the two pairs of VPS races](benchmarks/decision-timing/ordinary-practice/race-opening/paired-starts.png) · [Scores and original game records](benchmarks/decision-timing/ordinary-practice/race-opening/)
+
+The VPS trial also answered all 299 turns in a separate minute of Cavebots, reaching 895 of 895 across the two runs. I kept the existing contest notebook. Adding startup time to the first reply gave 6.59 s for the selected notebook and 11.68 s for the trial. Most of the difference came before the notebook wrote the contestant code to disk. [Turn counts](benchmarks/decision-timing/ordinary-practice/race-opening/delivery.json) · [Startup measurements and selection rule](benchmarks/decision-timing/ordinary-practice/race-opening/#from-the-first-picture-to-the-first-reply) · [Timing investigation](https://github.com/lucronn/sdcp/issues/22)
+
 ## Same 5,998 moves, less time choosing a landing
 
 I stopped the falling-block player from scoring the same landings again while a piece drops through empty space. It made all 5,998 recorded moves on two ten-minute boards. The whole decision took 21% and 27% less time on Mac and 10.5% and 19.6% less on the VPS. Both notebooks then cleared ten rows on a fresh three-minute board and answered all 899 turns. [See the board and timing records](benchmarks/falling-blocks/placement/rotation/placement-cost/)

@@ -20,6 +20,7 @@ jobs:
             benchmarks/cavebots/reconciliation
             benchmarks/mapped-practice-clocks
             benchmarks/falling-blocks/placement
+            benchmarks/growing-trail/long-games
             benchmarks/growing-trail/vacated
             benchmarks/unfamiliar-paddle
             benchmarks/ship-motion
@@ -53,6 +54,18 @@ jobs:
           study=benchmarks/decision-timing/ordinary-practice/race-opening
           "$RUNNER_TEMP/practice-timing/bin/python" "$study/records.py" > "$RUNNER_TEMP/race-opening-trace.json"
           diff -u "$study/trace.json" "$RUNNER_TEMP/race-opening-trace.json"
+      - name: Replay the paired race starts, four public games and one-minute Linux control
+        run: |
+          study=benchmarks/decision-timing/ordinary-practice/race-opening
+          py="$RUNNER_TEMP/practice-timing/bin/python"
+          "$py" "$study/records.py" --trial > "$RUNNER_TEMP/race-trial-trace.json"
+          diff -u "$study/trial-trace.json" "$RUNNER_TEMP/race-trial-trace.json"
+          "$py" "$study/compare.py" > "$RUNNER_TEMP/race-results.json"
+          diff -u "$study/results.json" "$RUNNER_TEMP/race-results.json"
+          "$py" "$study/delivery.py" > "$RUNNER_TEMP/race-delivery.json"
+          diff -u "$study/delivery.json" "$RUNNER_TEMP/race-delivery.json"
+          "$py" "$study/retention.py" > "$RUNNER_TEMP/race-selection.json"
+          diff -u "$study/selection.json" "$RUNNER_TEMP/race-selection.json"
       - name: Compare the ten-minute games with the organizer registry and the Mac score pictures
         run: |
           study=benchmarks/submission-output/public-roster
