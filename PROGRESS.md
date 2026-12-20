@@ -1,5 +1,13 @@
 # Progress log
 
+## Five more maze floors, four missed turns
+
+At 5:53 on the July practice board, both players had seven charge left. The selected player went left and ran out. The corrected player went down, found three refills and reached floor 54. Its score rose from **3,577 to 4,266**. [See the turn and both scores](benchmarks/maze-flower-on-battery-route/current-notebook/route-only/maze-comparison.png)
+
+I kept the selected notebook. The correction answered **2,995 of 2,999** turns in ten minutes. At 9:58 one reply took 786 ms and four turns went by. The first build answered all 2,999 turns, but a missing image reader caused 2,998 errors and the score stayed at zero. [Scores and original games](benchmarks/maze-flower-on-battery-route/current-notebook/route-only/) · [First build and opening replay](benchmarks/maze-flower-on-battery-route/current-notebook/) · [Maze issue](https://github.com/lucronn/sdcp/issues/35)
+
+I timed a separate game. Its slowest reply took 1.58 seconds. Preparing the request took 1.45 seconds. The player chose its move in 1.49 milliseconds. [Clocks, pictures and the repeat’s 4,320-point score](benchmarks/maze-flower-on-battery-route/current-notebook/route-only/late-reply/)
+
 ## The race runs 300 frames before the player sees the starting screen
 
 I timed the race from starting the practice command to the game confirming the first Space press. Overlapping two startup steps cut the median from 17.63 to 17.01 seconds on Mac and 19.76 to 19.27 on the VPS. All 16 races scored 32 points and answered every turn. I kept the existing launcher because the change missed the 10% target. [See the paired starts](benchmarks/decision-timing/ordinary-practice/race-opening/practice-start/paired-launches.png)

@@ -1,5 +1,6 @@
 """Exercise the real price and chase functions against the two stored decision boards."""
 
+import argparse
 import gzip
 import json
 from hashlib import sha256
@@ -16,11 +17,10 @@ def row_at(folder, frame):
     return next(row for row in game["turns"] if row["frame"] == frame)
 
 
-def check(project, kit):
+def check(project, kit, expected_agent=None):
     identity = json.loads((HERE / "identity.json").read_bytes())
-    assert (
-        sha256((project / "agent.py").read_bytes()).hexdigest()
-        == identity["candidate_agent"]
+    assert sha256((project / "agent.py").read_bytes()).hexdigest() == (
+        expected_agent or identity["candidate_agent"]
     )
     sys.path[:0] = [str(project), str(kit)]
     import agent
@@ -91,4 +91,15 @@ def check(project, kit):
 
 
 if __name__ == "__main__":
-    print(json.dumps(check(*(Path(s).resolve() for s in sys.argv[1:])), indent=2))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("project", type=Path)
+    parser.add_argument("kit", type=Path)
+    parser.add_argument(
+        "--agent-sha", help="Expected source digest for a later notebook build"
+    )
+    args = parser.parse_args()
+    print(
+        json.dumps(
+            check(args.project.resolve(), args.kit.resolve(), args.agent_sha), indent=2
+        )
+    )

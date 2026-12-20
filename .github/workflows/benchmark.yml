@@ -26,6 +26,9 @@ jobs:
             benchmarks/ship-motion
             benchmarks/submission-output
             benchmarks/maze-exits
+            benchmarks/maze-flower-on-battery-route/current-notebook
+            benchmarks/maze-flower-on-battery-route/2026-07-23
+            benchmarks/maze-reserves/current-april
             benchmarks/four-games
       - name: Rejoin the flight clocks and verify the two practice installations
         run: |
@@ -42,6 +45,21 @@ jobs:
           diff -u "$study/report-replay.json" "$RUNNER_TEMP/flight-report.json"
           "$py" "$study/verify_report.py" --installed > "$RUNNER_TEMP/installed-report.json"
           diff -u "$study/reporter/verified.json" "$RUNNER_TEMP/installed-report.json"
+      - name: Replay the July maze decisions and four ordinary circuits
+        run: |
+          study=benchmarks/maze-flower-on-battery-route/current-notebook
+          "$RUNNER_TEMP/practice-timing/bin/python" "$study/check.py" > "$RUNNER_TEMP/current-maze.json"
+          diff -u "$study/results.json" "$RUNNER_TEMP/current-maze.json"
+      - name: Recheck the corrected maze player from the first callback through qualification
+        run: |
+          study=benchmarks/maze-flower-on-battery-route/current-notebook
+          "$RUNNER_TEMP/practice-timing/bin/python" "$study/check.py" --corrected > "$RUNNER_TEMP/corrected-maze.json"
+          diff -u "$study/route-only/results.json" "$RUNNER_TEMP/corrected-maze.json"
+      - name: Rejoin the maze timing diagnostic with its original pictures and acknowledgements
+        run: |
+          study=benchmarks/maze-flower-on-battery-route/current-notebook/route-only/late-reply
+          "$RUNNER_TEMP/practice-timing/bin/python" "$study/check.py" > "$RUNNER_TEMP/maze-late-reply.json"
+          diff -u "$study/results.json" "$RUNNER_TEMP/maze-late-reply.json"
       - name: Recheck a callback error that the organizer accepted as a skip
         run: |
           study=benchmarks/submission-output/public-roster

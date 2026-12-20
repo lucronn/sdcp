@@ -1,5 +1,7 @@
 # A flower on the way to a battery
 
+I tested the same route changes in the current contest notebook. The first build answered every July turn and scored zero. Keeping the existing picture reader restored the opening moves. [Current notebook comparison](current-notebook/)
+
 The follow-up matched the installed player on two more ten-minute maze boards. The four-game Linux circuits missed three turns in ordinary practice and four with profiling. The installed contestant kept its place. [Qualification results](qualification/)
 
 On the April 24 maze the new contestant scored **10,115**, up from **7,008** for its parent and **10,030** for the installed player. It finished ten game minutes on its first life and received all **2,999 turns**. At the peak, the game showed floor 85 and 119 food. The installed contestant reached the same floor with 118 food. These are scores read from the organizer's practice game. [Original score picture](2026-04-24/pictures/bb1c5b2aec6a4f4a7e58391c4d40d0658346ac7f3002b8484b3f2632409b6288.jpg) · [Three-player comparison](april.json)

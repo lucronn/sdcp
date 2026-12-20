@@ -45,6 +45,7 @@ def circuit(
     seconds=30,
     *,
     practice_date="2026-07-23",
+    unscored_maze=None,
 ):
     files = contents(path)
 
@@ -102,11 +103,16 @@ def circuit(
         recorded_span = range(frames[0], frames[-1] + 1, planned.step)
         assert len(recorded_span) - len(rows) == grid["unobserved_points"]
         turns[game] = {row["frame"]: row for row in rows}
-        hud = read(directory + "last-hud.json")
-        assert (
-            sha256(files[directory + "last-hud.jpg"]).hexdigest()
-            == turns[game][hud["frame"]]["image_sha256"]
-        )
+        missing_hud = game == "blarglike" and episode["displayed_peak"] is None
+        if missing_hud and unscored_maze is not None:
+            hud, outcome = unscored_maze(files, directory, rows)
+        else:
+            hud = read(directory + "last-hud.json")
+            assert (
+                sha256(files[directory + "last-hud.jpg"]).hexdigest()
+                == turns[game][hud["frame"]]["image_sha256"]
+            )
+            outcome = visible_result(game, episode, hud)
         if game == "cavebots":
             interval = episode["cave_survival"]["best_battle_hud_interval"]
             assert (
@@ -126,7 +132,7 @@ def circuit(
                     sha256(files[directory + purchase["image"]]).hexdigest()
                     == turns[game][purchase["observed_frame"]]["image_sha256"]
                 )
-        if game == "blarglike":
+        if game == "blarglike" and not missing_hud:
             peak = episode["displayed_peak"]
             assert (
                 sha256(files[directory + "best.jpg"]).hexdigest()
@@ -135,7 +141,7 @@ def circuit(
         games[game] = dict(
             turns=len(rows),
             missed=len(planned) - len(rows),
-            outcome=visible_result(game, episode, hud),
+            outcome=outcome,
             refused=episode["refused"],
             dropped=episode["dropped"],
             errors=episode["agent_errors"],

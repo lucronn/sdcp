@@ -8,7 +8,7 @@ from pathlib import Path
 import tarfile
 
 
-def pack(run, output, *, timings=False):
+def pack(run, output, *, timings=False, extra_files=()):
     practice = json.loads((run / "practice.json").read_bytes())
     identity = json.loads((run / "notebook/listening.json").read_bytes())[
         "notebook_sha256"
@@ -64,7 +64,7 @@ def pack(run, output, *, timings=False):
             archive.addfile(member, BytesIO(data))
 
         add("served.json", json.dumps(served, sort_keys=True).encode())
-        for name in sorted(files):
+        for name in sorted(set(files).union(extra_files)):
             add(name, (run / name).read_bytes())
 
 

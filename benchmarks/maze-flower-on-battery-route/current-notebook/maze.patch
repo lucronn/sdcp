@@ -1,0 +1,193 @@
+--- a/agent.py
++++ b/agent.py
+@@ -1113,6 +1113,7 @@
+         self.levels = ()
+         self.source_rows = ()
+         self.native_frame = None
++        self.maze_filter = None
+         self.terrain_view = None
+         self.terrain = MazeTerrain()
+         self.stripes = ()
+@@ -1123,6 +1124,19 @@
+         self.hud = None
+
+     def normalize(self, image, size, crop, *, packed=None):
++        if packed is not None and image.size == (1600, 1000) and size == (720, 480):
++            from jpeg_rows import MazeBoardFilter
++            if tuple(crop) == MazeBoardFilter.box:
++                if self.maze_filter is None:
++                    self.maze_filter = MazeBoardFilter.create()
++                if self.maze_filter is not None:
++                    board = self.maze_filter.read(packed)
++                    if board is not None:
++                        self.mapping = self.horizontal = None
++                        self.source_rows = ()
++                        self.native_frame = packed
++                        return board
++        self.maze_filter = None
+         left, top, right, bottom = crop
+         width, height = image.size
+         if height - size[1] > max(0, 2 * (width - size[0])):
+@@ -1454,7 +1468,40 @@
+     return walks, success_after
+
+
+-def rescue_flower(cells, player, stairs, charge, headings, *, minimum_chance=0.):
++def tied_intercept_exit(cells, player, stairs, charge, flower, walks, success_after, chance, first):
++    """Among equally likely immediate catches, keep the stronger exit if the pickup happens."""
++    neighbors = dungeon_passages(tuple(cell == '#' for cell in cells))
++    if any(cells[cell] in ('b', 'f', '>') for cell, _ in neighbors[player]):
++        return first
++    origin = next((cell for cell, key in walks if key == first), player)
++    if cells[origin] != '.':
++        return first
++    drift = {cell for cell, _ in neighbors[flower] if cell != stairs}
++
++    def catch_cells(position):
++        return drift.intersection(cell for cell, _ in neighbors[position] if cell != stairs)
++
++    targets = catch_cells(origin)
++    if not targets:
++        return first
++    alternatives = [cell_key for cell_key in walks if cell_key[0] != origin and cells[cell_key[0]] == '.'
++                    and success_after(cell_key[0], flower, charge) == chance and catch_cells(cell_key[0]) == targets]
++    if not alternatives:
++        return first
++    walls = tuple(cell == '#' for cell in cells)
++    batteries = tuple(i for i, cell in enumerate(cells) if cell == 'b')
++    # The approach consumes one charge. A successful adjacent catch adds ten.
++    after_pickup = charge - 1 + 10
++    best, _, _ = dungeon_charge_plan(walls, batteries, origin, stairs, after_pickup)
++    for destination, key in alternatives:
++        reserve, _, _ = dungeon_charge_plan(walls, batteries, destination, stairs, after_pickup)
++        if reserve > max(0, best):
++            best, first = reserve, key
++    return first
++
++
++
++def rescue_flower(cells, player, stairs, charge, headings, *, minimum_chance=0., price_after_pickup=False):
+     """Choose a move that can intercept a visible flower within the remaining charge."""
+     ground = list(cells)
+     ground[stairs] = '#'
+@@ -1479,8 +1526,87 @@
+         chance = max(success_after(destination, flower, horizon) for flower in local)
+         if chance > best_value or (chance == best_value and key == fallback):
+             best_value, best_move = chance, key
+-    return best_move if best_value >= minimum_chance else None
+-
++    if best_value < minimum_chance:
++        return None
++    if price_after_pickup and 2 <= charge <= 3 and len(local) == 1 and best_value > 0:
++        return tied_intercept_exit(cells, player, stairs, charge, local[0], walks[player],
++                                   success_after, best_value, best_move)
++    return best_move
++
++
++
++def flower_on_battery_route(cells, batteries, player, destination, stairs, charge):
++    """Check whether this approach to a flower also shortens an affordable walk to a battery."""
++    if not batteries or cells[destination] != '.' or any(c not in '#.@bf>' for c in cells):
++        return False
++    ground = list(cells)
++    ground[stairs] = '#'
++    routes = dungeon_routes(ground, player)
++    affordable = {b: routes[b][0] for b in batteries if b in routes and routes[b][0] < charge}
++    if not affordable:
++        return False
++    horizon = min(5, charge)
++    drift_walls = tuple(2 if i == stairs else int(c == '#') for i, c in enumerate(cells))
++    _, success_after = flower_intercept_board(drift_walls)
++    for flower, (distance, _) in routes.items():
++        if cells[flower] != 'f' or distance > 2 * horizon - 1:
++            continue
++        from_flower = dungeon_routes(ground, flower)
++        if destination not in from_flower or from_flower[destination][0] + 1 != distance:
++            continue
++        on_route = any(b in from_flower and distance + from_flower[b][0] == length
++                       for b, length in affordable.items())
++        if on_route and success_after(destination, flower, horizon) >= .55:
++            return True
++    return False
++
++
++def viable_rescue_step(cells, walls, batteries, player, stairs, charge, exit_charge, first, rescue):
++    """Keep a usable exit when a speculative flower step spends the last route."""
++    if exit_charge < 2 or first is None or rescue == first:
++        return rescue
++    neighbors = dungeon_passages(walls)[player]
++    destination = next((cell for cell, key in neighbors if key == rescue), player)
++    if cells[destination] in ('b', 'f', '>'):
++        return rescue
++    # A wall bump costs a turn at the current cell.
++    after, _, _ = dungeon_charge_plan(walls, batteries, destination, stairs, charge - 1)
++    if after == 0 and flower_on_battery_route(cells, batteries, player, destination, stairs, charge):
++        return rescue
++    return first if after <= 0 else rescue
++
++
++def equal_flower_approach(cells, walls, batteries, player, stairs, charge, exit_charge, first, proposed):
++    """Keep the best exit when two empty chase steps leave the same distances to food."""
++    if proposed is None or first is None or first == proposed or exit_charge <= 0:
++        return proposed
++    neighbors = dungeon_passages(walls)[player]
++    if any(cells[cell] in ('b', 'f', '>') for cell, _ in neighbors):
++        return proposed
++    chosen = next((cell for cell, key in neighbors if key == proposed), None)
++    if chosen is None or cells[chosen] != '.':
++        return proposed
++    after, _, _ = dungeon_charge_plan(walls, batteries, chosen, stairs, charge - 1)
++    if after >= exit_charge:
++        return proposed
++
++    safe = list(cells)
++    safe[stairs] = '#'
++    flowers = [cell for cell, tile in enumerate(cells) if tile == 'f']
++    def distances(start):
++        routes = dungeon_routes(safe, start)
++        return [routes[cell][0] if cell in routes else None for cell in flowers]
++
++    original = distances(chosen)
++    if not any(distance is not None for distance in original):
++        return proposed
++    for other, key in neighbors:
++        if other == chosen or cells[other] != '.':
++            continue
++        reserve, _, _ = dungeon_charge_plan(walls, batteries, other, stairs, charge - 1)
++        if reserve == exit_charge and distances(other) == original:
++            return key
++    return proposed
+
+
+ def equal_charge_flower(cells, player, stairs, charge, batteries, walls, first):
+@@ -2318,6 +2444,7 @@
+         self.last_move = now
+         key = self.chase.decide(cells, player, stairs, hud, now)
+         visible = (player, stairs, hud.get('battery'), tuple(i for i, c in enumerate(cells) if c == 'f'))
++        turn = None
+         if self.wall_turn is None or (visible != self.wall_turn[0] and now - self.wall_turn[1] >= 0.6):
+             turn = bloom_parity_move(cells, player, stairs, hud.get('battery'), 4, True)
+             if turn is not None:
+@@ -2328,15 +2455,19 @@
+             batteries = tuple(i for i, c in enumerate(cells) if c == 'b')
+             if len(batteries) <= 5:
+                 walls = tuple(c == '#' for c in cells)
+-                remaining, _, _ = dungeon_charge_plan(walls, batteries, player, stairs, charge)
++                remaining, first, _ = dungeon_charge_plan(walls, batteries, player, stairs, charge)
+                 if remaining <= 14:
+                     # A barely affordable exit can still strand the player on the next floor.
+                     # Spend a turn on a flower only when its short intercept has enough support.
+                     minimum = 0. if remaining <= 0 else 0.55
+                     rescue = rescue_flower(cells, player, stairs, charge, self.chase.heading,
+-                                           minimum_chance=minimum)
++                                           minimum_chance=minimum, price_after_pickup=remaining <= 0)
+                     if rescue is not None:
+-                        key = rescue
++                        key = viable_rescue_step(cells, walls, batteries, player, stairs, charge,
++                                                 remaining, first, rescue)
++                    elif turn is None:
++                        key = equal_flower_approach(cells, walls, batteries, player, stairs, charge,
++                                                    remaining, first, key)
+         key = self.reversals.route(cells, player, stairs, charge) or key
+         if key is None:
+             if self.active_charge_route:
