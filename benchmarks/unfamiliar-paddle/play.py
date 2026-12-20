@@ -8,7 +8,7 @@ from pathlib import Path
 import sys
 
 
-def play(project, kit, notebook, output, game, minutes, day):
+def play(project, kit, notebook, output, game, minutes, day, seed_salt=None):
     from datetime import date
     from types import SimpleNamespace
 
@@ -55,6 +55,7 @@ def play(project, kit, notebook, output, game, minutes, day):
             notebook=notebook,
             output=output,
             practice_date=date.fromisoformat(day),
+            practice_seed_salt=seed_salt,
             hash_frames=True,
             cave_digs=False,
             maze_motion=False,
@@ -79,6 +80,7 @@ if __name__ == "__main__":
     p.add_argument("game")
     p.add_argument("--minutes", type=float, default=0.5)
     p.add_argument("--day", default="2026-12-19")
+    p.add_argument("--seed-salt")
     args = p.parse_args()
     play(
         args.project,
@@ -88,4 +90,5 @@ if __name__ == "__main__":
         args.game,
         args.minutes,
         args.day,
+        args.seed_salt,
     )

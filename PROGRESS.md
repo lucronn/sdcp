@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Clearing 44 cactus groups on the same course
+
+The installed player waited to see the landing before jumping again. From three pictures of the descent, the new player queued its next jump **0.2 seconds earlier**. On Mac and Linux it cleared **44 cactus groups instead of 29**. On a second course it cleared **50 groups instead of 32** and was still running at the one-minute limit. The Mac notebook matched all four public-game results and returned all 596 replies. The Linux qualification is running. [Watch the 18-second side-by-side](benchmarks/dinosaur-runner/earlier-jump.mp4) · [See the jumps and the test results](benchmarks/dinosaur-runner/) · [Test record](https://github.com/lucronn/sdcp/issues/65)
+
 ## Clearing the first 21 cactus groups in Dinosaur
 
 I gave the contest notebook a browser game and the Space key to jump. On Mac and Linux it cleared **21 cactus groups in 30 seconds** and was still running at distance **273**. A copy that pressed start and then waited hit the first cactus at **5.95 seconds**, distance **45**. Both answered all 149 turns. These are distances read from the game screen in local practice. [Watch the 11-second comparison](benchmarks/dinosaur-runner/runner.mp4) · [Runs and original game pictures](benchmarks/dinosaur-runner/) · [Earlier Chrome prototype](benchmarks/dinosaur-runner/chromium-prototype.mp4)

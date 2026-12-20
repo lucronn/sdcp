@@ -1,0 +1,55 @@
+--- agent.py
++++ agent.py
+@@ -4728,6 +4728,16 @@
+     return floor, groups
+ 
+ 
++def short_runner_jump(approaches, standing_height):
++    """Leave time for a second takeoff when two low-lane obstacles are close."""
++    if len(approaches) < 2:
++        return False
++    first, following = sorted(approaches)[:2]
++    gap = following[0] - first[0]
++    return (.35 <= gap <= .70 and abs(following[1] - first[1]) <= .20 * first[1]
++            and first[2] <= .20 and first[3] <= .85 * standing_height)
++
++
+ class Runner:
+     def __init__(self, key):
+         self.key = key
+@@ -4738,6 +4748,7 @@
+         self.actor_size = None
+         self.speed = None
+         self.last_jump = -2.
++        self.jump_recovery = .42
+ 
+     def decide(self, image, obs):
+         scene = runner_objects(image)
+@@ -4793,10 +4804,10 @@
+             if self.speed:
+                 speed = .65 * self.speed + .35 * speed
+             crossing = (b[2] - b[0] + aw) / speed
+-            candidates.append((gap / speed, speed, crossing))
+-        if not candidates or now - self.last_jump < .42:
++            candidates.append((gap / speed, speed, crossing, b[3] - b[1]))
++        if not candidates or now - self.last_jump < self.jump_recovery:
+             return 'skip', {}
+-        contact, self.speed, crossing = min(candidates)
++        contact, self.speed, crossing, _ = min(candidates)
+         fps = max(1, min(120, obs.info.get('fps', 20)))
+         grid = max(1, min(16, obs.info.get('grid_frames', 4)))
+         # A new key program starts after the already committed decision grid.
+@@ -4806,9 +4817,12 @@
+         if wait >= grid:
+             return 'skip', {}
+         wait = max(0, wait)
++        short = short_runner_jump(candidates, ah)
++        self.jump_recovery = .30 if short else .42
++        hold_frames = max(2, round((.10 if short else .38) * fps))
+         self.last_jump = now + (grid + wait) / fps
+         steps = [{'keys': [], 'duration_frames': wait}] if wait else []
+-        steps.extend(({'keys': [self.key], 'duration_frames': max(2, round(.38 * fps))},
++        steps.extend(({'keys': [self.key], 'duration_frames': hold_frames},
+                       {'keys': [], 'duration_frames': 0}))
+         return 'sequence', {'steps': steps}
+ 

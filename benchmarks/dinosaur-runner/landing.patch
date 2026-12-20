@@ -1,0 +1,68 @@
+--- agent.py
++++ agent.py
+@@ -4728,6 +4728,49 @@
+     return floor, groups
+ 
+ 
++def runner_head(image, anchor, width, height, floor):
++    """Top of a sustained dark or light silhouette at the observed running position."""
++    left, right = round(anchor - width * .24), round(anchor + width * .24) + 1
++    top = max(0, floor - round(5 * height))
++    lane = image.crop((left, top, right, floor)).convert('L')
++    histogram = lane.histogram()
++    background = max(range(256), key=histogram.__getitem__)
++    ink = lane.point([255 if abs(v - background) > 64 else 0 for v in range(256)])
++    rows = ink.resize((1, ink.height), Image.Resampling.BOX).tobytes()
++    streak = 0
++    minimum = max(3, round(height * .18))
++    for y, value in enumerate(rows):
++        streak = streak + 1 if value >= 65 else 0
++        if streak == minimum:
++            return top + y - minimum + 1
++    return None
++
++
++def returning_to_ground(image, obs, anchor, width, height, floor):
++    """Check whether three pictured head positions put touchdown inside the input queue."""
++    fps = obs.info.get('fps') or 20
++    grid = obs.info.get('grid_frames') or 4
++    strip = getattr(obs, 'frames', ()) or ()
++    if not 1 <= fps <= 120 or not 1 <= grid <= 16 or len(strip) < 3:
++        return False
++    first, middle, latest = strip[-3:]
++    if any(abs(t - expected) > .01 / fps for t, expected in
++           ((first[0], obs.elapsed_s - 2 / fps), (middle[0], obs.elapsed_s - 1 / fps),
++            (latest[0], obs.elapsed_s))):
++        return False
++    positions = [runner_head(game_thumbnail(jpeg, image.width), anchor, width, height, floor)
++                 for _, jpeg in (first, middle)]
++    positions.append(runner_head(image, anchor, width, height, floor))
++    if any(y is None for y in positions):
++        return False
++    a, b, c = positions
++    speed, acceleration = c - b, (c - b) - (b - a)
++    standing = floor - height
++    if not (0 < b - a < speed <= height * .9 and 0 < acceleration <= height * .45 and c < standing):
++        return False
++    return c + grid * speed + grid * (grid + 1) * acceleration / 2 >= standing
++
++
+ def short_runner_jump(approaches, standing_height):
+     """Leave time for a second takeoff when two low-lane obstacles are close."""
+     if len(approaches) < 2:
+@@ -4777,9 +4820,13 @@
+         aw, ah = self.actor_size
+         actors = [b for b in grounded if b[0] - 1 <= self.anchor <= b[2] + 1
+                   and .65 * aw <= b[2] - b[0] <= 1.4 * aw and b[3] - b[1] >= .72 * ah]
+-        if not actors:
++        if actors:
++            actor = min(actors, key=lambda b: abs((b[0] + b[2]) / 2 - self.anchor))
++        elif (self.jump_recovery == .30 and .25 <= now - self.last_jump <= .65
++              and returning_to_ground(image, obs, self.anchor, aw, ah, floor)):
++            actor = self.anchor - aw / 2, floor - ah, self.anchor + aw / 2, floor
++        else:
+             return 'skip', {}
+-        actor = min(actors, key=lambda b: abs((b[0] + b[2]) / 2 - self.anchor))
+         # Match by both shape and forward movement. Stationary decoration cannot trigger a jump.
+         candidates = []
+         for b in boxes:

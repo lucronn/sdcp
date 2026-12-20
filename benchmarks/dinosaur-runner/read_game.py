@@ -306,6 +306,9 @@ def outcome(game, study, fonts, terminal):
         if r["score"] is not None and n <= stop
     ]
     assert reads
+    assert all(a[1] <= b[1] for a, b in zip(reads, reads[1:])), (
+        "HUD distance decreased during one life"
+    )
     run.update(
         first_frame=min(game.images),
         last_frame=max(game.images),
