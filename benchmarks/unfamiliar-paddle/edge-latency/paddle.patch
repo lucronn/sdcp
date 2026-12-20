@@ -1,0 +1,42 @@
+--- a/paddle.py
++++ b/paddle.py
+@@ -7,0 +8,7 @@
++
++try:
++    import numpy as np
++except ModuleNotFoundError as error:
++    if error.name != "numpy":
++        raise
++    np = None
+@@ -53,0 +61,20 @@
++EDGE_THRESHOLD = 35
++EDGE = [255 if c >= EDGE_THRESHOLD else 0 for c in range(256)]
++
++
++def court_outline(gray):
++    if np is None or not all(gray.size):
++        high = gray.filter(ImageFilter.MaxFilter(3))
++        low = gray.filter(ImageFilter.MinFilter(3))
++        return ImageChops.subtract(high, low).point(EDGE)
++
++    # A 3×3 extremum is the extremum of three column extrema.
++    pixels = np.pad(np.asarray(gray), 1, mode="edge")
++    above, center, below = pixels[:-2], pixels[1:-1], pixels[2:]
++    high = np.maximum(np.maximum(above, center), below)
++    low = np.minimum(np.minimum(above, center), below)
++    high = np.maximum(np.maximum(high[:, :-2], high[:, 1:-1]), high[:, 2:])
++    low = np.minimum(np.minimum(low[:, :-2], low[:, 1:-1]), low[:, 2:])
++    return Image.fromarray(((high - low) >= EDGE_THRESHOLD).astype(np.uint8) * 255)
++
++
+@@ -60,5 +87 @@
+-    hi, lo = (
+-        gray.filter(ImageFilter.MaxFilter(3)),
+-        gray.filter(ImageFilter.MinFilter(3)),
+-    )
+-    outline = ImageChops.subtract(hi, lo).point(EDGE)
++    outline = court_outline(gray)
+@@ -85,3 +107,0 @@
+-
+-
+-EDGE = [255 if c >= 35 else 0 for c in range(256)]
