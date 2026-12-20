@@ -1,5 +1,9 @@
 # Progress log
 
+## A mouse-controlled paddle clears Breakout
+
+I gave both players the same Breakout board and told them the paddle follows the mouse. The installed notebook stayed still and lost a life. The new one moved the mouse eight times, returned the ball, and cleared the board at **26.8 seconds**. Both answered all 149 turns. [Watch the nine-second comparison](benchmarks/unfamiliar-paddle/pointer/replay.mp4) · [Original pictures, moves and test](benchmarks/unfamiliar-paddle/pointer/)
+
 ## Less CPU for the same first maze move
 
 I compared the released maze player with its predecessor in eight fresh practice games. On the VPS the CPU it spent reaching the first arrow fell from **291 to 164 ms** in July and **292 to 178 ms** in September. Both still moved at 3.2 game seconds. All 1,192 decisions arrived on Mac and Linux. With the planner held fixed, the board filter produced the same pixels as a full resize on all 45 checks per host. [Side-by-side timings, original pictures and filter control](benchmarks/maze-startup-strip/selected-release/)
