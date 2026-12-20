@@ -21,7 +21,7 @@ def identities():
                for name, role in (("installed", "parent"), ("new", "candidate"))}, "earlier": earlier}
 
 
-def run(role, book, kit, records):
+def run(role, book, kit, records, *, slots=EVIDENCE["SLOTS"], opening="opening-images.tar.zst"):
     ids = identities()
     tested = ids[role]
     out = {}
@@ -29,9 +29,9 @@ def run(role, book, kit, records):
         runtime = Path(folder) / "notebook"
         REPLAY["build_runtime"](book, runtime, expected=tested)
         assert sha256((runtime / "agent.py").read_bytes()).hexdigest() == tested["agent_sha256"]
-        for slot in EVIDENCE["SLOTS"]:
+        for slot in slots:
             original = ids["installed" if slot.endswith("-parent") else "new"]
-            with REPLAY["archived_inputs"](records / (slot + ".tar.xz"), records / "opening-images.tar.zst",
+            with REPLAY["archived_inputs"](records / (slot + ".tar.xz"), records / opening,
                                           optical_opening=True) as raw:
                 served = json.loads((raw / "served.json").read_bytes())
                 assert (served["notebook"], served["agent"]) == (original["candidate"], original["agent_sha256"])
@@ -41,20 +41,46 @@ def run(role, book, kit, records):
     return out
 
 
+def reconcile(rows, reports, ids, owner):
+    choices = {}
+    for role in ids:
+        report = reports[role]
+        count = report["matching_turns"]
+        assert report["notebook"] == ids[role]["candidate"] and 0 <= count <= len(rows)
+        assert report["controls_sha256"] == TRANSCRIPT(rows[:count])
+        choice = dict(status=report["status"], matching_turns=count, jpeg_turns=report["jpeg_input_turns"])
+        if report["status"] == "matched":
+            assert count == len(rows) and report["requested_frame"] == rows[-1]["frame"]
+        else:
+            assert report["frame"] == rows[count]["frame"]
+            choice["frame"] = report["frame"]
+            if report["status"] == "different_action":
+                assert report["recorded"] == [rows[count]["tool"], rows[count]["params"]] != report["replayed"]
+                choice.update(recorded=report["recorded"], replayed=report["replayed"], hud=rows[count].get("hud"))
+            else:
+                assert report["status"] in ("missing_delivery", "unavailable_jpeg", "unavailable_scene")
+        if role == owner:
+            assert count == len(rows) and report["status"] == "matched"
+        choices[role] = choice
+    return choices
+
+
 def audit(records):
     ids = identities()
     reports = {role: json.loads((records / f"replay-{role}.json").read_bytes()) for role in ids}
     assert all(set(report) == set(EVIDENCE["SLOTS"]) for report in reports.values())
-    timed = json.loads((records / "archive-to-moves.json").read_bytes())
-    assert timed["system"] == "Darwin" and timed["arch"] == "arm64"
-    assert set(timed["runs"]) == {"december-11-parent", "june-19-candidate"}
+    timings = [json.loads((records / file).read_bytes()) for file in ("archive-to-moves.json", "linux-archive-to-moves.json")]
+    assert [(t["system"], t["arch"]) for t in timings] == [("Darwin", "arm64"), ("Linux", "x86_64")]
+    assert all(set(t["runs"]) == {"december-11-parent", "june-19-candidate"} for t in timings)
     totals = {}
     for slot in EVIDENCE["SLOTS"]:
         with tarfile.open(records / (slot + ".tar.xz")) as archive:
             rows = list(map(json.loads, archive.extractfile("turns.jsonl")))
         assert [r["frame"] for r in rows] == list(range(4, 12000, 4))
         owner = "installed" if slot.endswith("-parent") else "new"
-        if slot in timed["runs"]:
+        for timed in timings:
+            if slot not in timed["runs"]:
+                continue
             prefix = timed["runs"][slot]
             assert prefix["notebook"] == ids[owner]["candidate"] and prefix["turns"] == 60
             assert prefix["control_digest"] == TRANSCRIPT(rows[:60])
@@ -63,26 +89,7 @@ def audit(records):
             for key in ("xz", "zstd"):
                 samples = prefix["samples_ms"][key]
                 assert len(samples) == 6 and min(samples) > 0 and round(median(samples), 3) == prefix["median_ms"][key]
-        totals[slot] = {}
-        for role in ids:
-            report = reports[role][slot]
-            count = report["matching_turns"]
-            assert report["notebook"] == ids[role]["candidate"] and 0 <= count <= len(rows)
-            assert report["controls_sha256"] == TRANSCRIPT(rows[:count])
-            choice = dict(status=report["status"], matching_turns=count, jpeg_turns=report["jpeg_input_turns"])
-            if report["status"] == "matched":
-                assert count == len(rows) and report["requested_frame"] == rows[-1]["frame"]
-            else:
-                assert report["frame"] == rows[count]["frame"]
-                choice["frame"] = report["frame"]
-                if report["status"] == "different_action":
-                    assert report["recorded"] == [rows[count]["tool"], rows[count]["params"]] != report["replayed"]
-                    choice.update(recorded=report["recorded"], replayed=report["replayed"], hud=rows[count].get("hud"))
-                else:
-                    assert report["status"] in ("missing_delivery", "unavailable_jpeg", "unavailable_scene")
-            if role == owner:
-                assert count == len(rows) and report["status"] == "matched"
-            totals[slot][role] = choice
+        totals[slot] = reconcile(rows, {role: reports[role][slot] for role in ids}, ids, owner)
     return totals
 
 

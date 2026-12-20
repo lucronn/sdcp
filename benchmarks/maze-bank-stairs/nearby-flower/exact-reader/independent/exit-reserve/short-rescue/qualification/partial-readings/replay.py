@@ -157,7 +157,7 @@ def has_recorded_scene(row, *, allow_partial=True):
 @contextmanager
 def opening_archive(path):
     if path.suffix == ".zst":
-        data = subprocess.run(["zstd", "-qdc", "--", str(path)], stdout=subprocess.PIPE, check=True).stdout
+        data = subprocess.run(["zstd", "-qdc", "--", str(path.resolve(strict=True))], stdout=subprocess.PIPE, check=True).stdout
         with tarfile.open(fileobj=BytesIO(data), mode="r:") as archive:
             yield archive
     else:

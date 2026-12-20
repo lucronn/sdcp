@@ -19,4 +19,6 @@ The timing starts just before reading the archive and ends after every JPEG has 
 
 On the Mac, restoring an archived December 11 game and replaying its first 60 moves took **624 ms**, down from **1,116 ms**. On June 19 it took **529 ms**, down from **1,004 ms**. Each measurement includes opening the game and image archives, loading the player, replaying the moves, verifying the control digest and cleaning up temporary files. Compilation happened before timing. Each notebook ran in its own process with one warm-up and six alternating pairs while one separate ordinary game was running. These are offline replay timings. [Individual samples](archive-to-moves.json) · [Timing code](first_moves.py)
 
+On the Linux VM the same 60 verified moves took **536 ms** on December 11, down from **665 ms**, and **392 ms** on June 19, down from **532 ms**. It used the same two notebook digests, opening pack and individual game archives. [Linux end-to-end timing samples](linux-archive-to-moves.json)
+
 The recorded players reproduced all **11,996 controls** in the four complete games. The earlier challenger also reproduced all 2,999 moves of the June 19 winning route, including the turn down on floor 53. The newest rule's demonstrated recovery was on June 8, where it regained 1,449 points. [Full-game replay receipts](independent-replays.json)

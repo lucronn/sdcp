@@ -63,7 +63,7 @@ def pack(work, output, baseline, manifest, slots):
 
 def read_images(path, expected):
     if path.suffix == ".zst":
-        data = subprocess.run(["zstd", "-qdc", "--", str(path)], stdout=subprocess.PIPE, check=True).stdout
+        data = subprocess.run(["zstd", "-qdc", "--", str(path.resolve(strict=True))], stdout=subprocess.PIPE, check=True).stdout
         source = tarfile.open(fileobj=BytesIO(data), mode="r:")
     else:
         source = tarfile.open(path, mode="r|xz")
