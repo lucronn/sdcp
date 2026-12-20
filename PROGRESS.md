@@ -1,5 +1,9 @@
 # Progress log
 
+## 685 bytes recovered a full ten-minute replay
+
+My April maze replay used to stop after 679 moves when the screen reader lost sight of the player. Keeping the partial board cost 685 bytes. The frozen player now reproduces **all 2,999 decisions**. Both live games scored 10,320 and saved the same 161 JPEGs. In an offline copy I changed the expected move to “left.” The player waited, and the verifier caught it. [Two games, original pictures and replay code](benchmarks/maze-bank-stairs/nearby-flower/exact-reader/independent/exit-reserve/short-rescue/qualification/partial-readings/)
+
 ## Two maze wins across four full practice games
 
 My frozen contest player reached **10,320 on April 24** and **1,632 on September 16**, up from 10,030 and 1,504 for the installed version. It took the stairs on September’s floor 10 and did worse on its first life. Later it reached floor 32 with four extra food. The two notebooks answered all **11,996 scheduled turns** across the four games. [Original junction, score curves and four organizer archives](benchmarks/maze-bank-stairs/nearby-flower/exact-reader/independent/exit-reserve/short-rescue/qualification/)

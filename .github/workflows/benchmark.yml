@@ -134,6 +134,8 @@ jobs:
             "$py" "$qualification/check.py" "$board" > "$RUNNER_TEMP/maze-qualification-$board.json"
             diff -u "$qualification/$board.json" "$RUNNER_TEMP/maze-qualification-$board.json"
           done
+          "$py" "$qualification/partial-readings/measure.py" > "$RUNNER_TEMP/maze-partial-readings.json"
+          diff -u "$qualification/partial-readings/measurement.json" "$RUNNER_TEMP/maze-partial-readings.json"
           "$py" "$independent/games.py" selection > "$RUNNER_TEMP/maze-independent-selection.json"
           diff -u "$independent/selection.json" "$RUNNER_TEMP/maze-independent-selection.json"
           "$py" "$independent/first_life.py" > "$RUNNER_TEMP/maze-independent-battery.json"

@@ -17,4 +17,6 @@ On April’s 1,924 matching changed pictures before the routes split, median tim
 
 The older 352-point reference was played on **April 17**, the date on its opening picture. A separate pair checks the candidate on that board before either fresh board opens. [Original pictures and decisions](references.json) · [Registered sequence](../remaining-qualification.md)
 
+The recorder also reproduced the entire April 24 game offline. One partial board cost 685 bytes and extended the replay from 679 to all 2,999 actions. [How to reproduce all 2,999 decisions](partial-readings/)
+
 Recheck the original pictures, identities, scores and controls with `python check.py april-regression` and `python check.py september-regression` using Pillow and Polars. [Verifier](check.py) · [Figure source](figure.py)
