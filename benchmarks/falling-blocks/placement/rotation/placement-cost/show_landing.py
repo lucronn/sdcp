@@ -3,7 +3,6 @@
 from hashlib import sha256
 from io import BytesIO
 import json
-from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
