@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Clearing the first 21 cactus groups in Dinosaur
+
+I gave the contest notebook a browser game and the Space key to jump. On Mac and Linux it cleared **21 cactus groups in 30 seconds** and was still running at distance **273**. A copy that pressed start and then waited hit the first cactus at **5.95 seconds**, distance **45**. Both answered all 149 turns. These are distances read from the game screen in local practice. [Watch the 11-second comparison](benchmarks/dinosaur-runner/runner.mp4) · [Runs and original game pictures](benchmarks/dinosaur-runner/) · [Earlier Chrome prototype](benchmarks/dinosaur-runner/chromium-prototype.mp4)
+
 ## Building moves for 120 of 1,800 maze cells
 
 I changed the maze player to work out legal moves the first time it needs a cell. Across 128 recorded pictures it prepared moves for **120 cells**, down from **1,800**, and chose the same controls every time. Memory for this calculation fell **36% on Mac** and **38% on Linux**. I kept the installed player. The target was 50% on both machines, and the Mac also spent longer on garbage collection during live play. [Watch the 11-second maze replay](benchmarks/decision-timing/decision-thread-gc/maze-passages/movement-queries.mp4) · [Timings, game results and release criteria](benchmarks/decision-timing/decision-thread-gc/maze-passages/)
