@@ -119,6 +119,8 @@ jobs:
             benchmarks/falling-blocks
             benchmarks/growing-trail
             benchmarks/unfamiliar-paddle
+            benchmarks/decision-timing/notebook-cpu
+            benchmarks/decision-timing/decision-grid
       - name: Reconstruct complete rows from the four falling-block games
         run: |
           study=benchmarks/falling-blocks/placement
@@ -162,6 +164,23 @@ jobs:
           diff -u "$study/qualification.json" "$RUNNER_TEMP/rotation-choice.json"
           "$py" "$study/qualify.py" installed > "$RUNNER_TEMP/rotation-installed.json"
           diff -u "$study/selection.json" "$RUNNER_TEMP/rotation-installed.json"
+      - name: Replay the landing choices, timing samples and new falling-block game
+        run: |
+          study=benchmarks/falling-blocks/placement/rotation/placement-cost
+          py="$RUNNER_TEMP/falling-blocks/bin/python"
+          "$py" "$study/test_landings.py"
+          "$py" "$study/replay.py" --verify-actions > "$RUNNER_TEMP/landing-actions.json"
+          diff -u "$study/actions.json" "$RUNNER_TEMP/landing-actions.json"
+          "$py" "$study/replay.py" > "$RUNNER_TEMP/landing-clocks.json"
+          diff -u "$study/timings.json" "$RUNNER_TEMP/landing-clocks.json"
+          "$py" "$study/replay.py" --read "$study/linux-clocks.jsonl.gz" > "$RUNNER_TEMP/landing-linux.json"
+          diff -u "$study/linux-timings.json" "$RUNNER_TEMP/landing-linux.json"
+          "$py" "$study/live_game.py" > "$RUNNER_TEMP/landing-game.json"
+          diff -u "$study/live.json" "$RUNNER_TEMP/landing-game.json"
+          for pair in identities:release-identity ordinary:ordinary decision:qualification installed:selection; do
+            "$py" "$study/qualification.py" "${pair%:*}" > "$RUNNER_TEMP/landing-choice.json"
+            diff -u "$study/${pair#*:}.json" "$RUNNER_TEMP/landing-choice.json"
+          done
   ship-motion:
     runs-on: ubuntu-latest
     steps:

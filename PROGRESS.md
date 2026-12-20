@@ -1,5 +1,11 @@
 # Progress log
 
+## Same 5,998 moves, less time choosing a landing
+
+I stopped the falling-block player from scoring the same landings again while a piece drops through empty space. It made all 5,998 recorded moves on two ten-minute boards. The whole decision took 21% and 27% less time on Mac and 10.5% and 19.6% less on the VPS. Both notebooks then cleared ten rows on a fresh three-minute board and answered all 899 turns. [See the board and timing records](benchmarks/falling-blocks/placement/rotation/placement-cost/)
+
+I kept the existing contest notebook. The candidate repeated all 596 Mac moves in the four public games. On the VPS its paired repeats finished 166 to 169 in the race and $550 to $590 in flight. [Both notebooks' scores and the selection](benchmarks/falling-blocks/placement/rotation/placement-cost/qualification.json) · [Experiment on GitHub](https://github.com/lucronn/sdcp/issues/51)
+
 ## Four rendering threads were faster in Cavebots
 
 I ran the same 30 seconds of Cavebots four times on the VPS. The default four rendering threads took 57.1 and 69.3 seconds. With two threads, the runs took 74.2 and 74.2 seconds. Chromium's thread names confirmed the switch. I kept the default. The ten-minute VPS target is still open. [See the four stock runs](benchmarks/submission-output/public-roster/render-time/cave-worker/raster-threads/) · [Full roster issue](https://github.com/lucronn/sdcp/issues/49)
