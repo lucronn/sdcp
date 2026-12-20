@@ -2,7 +2,7 @@
 
 ## A mouse-controlled paddle clears Breakout
 
-I gave both players the same Breakout board and told them the paddle follows the mouse. The installed notebook stayed still and lost a life. The new one moved the mouse eight times, returned the ball, and cleared the board at **26.8 seconds**. Both answered all 149 turns. [Watch the nine-second comparison](benchmarks/unfamiliar-paddle/pointer/replay.mp4) · [Original pictures, moves and test](benchmarks/unfamiliar-paddle/pointer/)
+I gave both players the same Breakout board and told them the paddle follows the mouse. The installed notebook stayed still and lost a life. On both Mac and Linux, the new player got the paddle in place **6.35 seconds before the ball arrived** and cleared the board at **26.8 seconds**. Both players answered all 149 turns on each host. [Watch the paddle move](benchmarks/unfamiliar-paddle/pointer/positioning.mp4) · [Original pictures, moves and test](benchmarks/unfamiliar-paddle/pointer/)
 
 ## Less CPU for the same first maze move
 

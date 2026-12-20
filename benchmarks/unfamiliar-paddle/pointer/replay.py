@@ -1,6 +1,5 @@
 """Render the original synchronized Breakout pictures around the first incoming ball."""
 from io import BytesIO
-import json
 from pathlib import Path
 import subprocess
 import sys
@@ -12,10 +11,13 @@ from boards import timeline
 from check_external import contents
 
 
-def render(baseline, trial, target):
+def render(baseline, trial, target, include_placement=False):
     runs = [contents(path) for path in (baseline, trial)]
     timeline_by_run = [{round(t * 20): key for t, key in timeline(run)} for run in runs]
     assert timeline_by_run[0][1] == timeline_by_run[1][1]
+    if include_placement:
+        from placement import placement
+        position = placement(trial)
     size = (1024, 442)
     title = ImageFont.load_default(size=26)
     label = ImageFont.load_default(size=19)
@@ -24,7 +26,7 @@ def render(baseline, trial, target):
             "-s", "1024x442", "-r", "20", "-i", "-", "-an", "-c:v", "libx264",
             "-pix_fmt", "yuv420p", "-crf", "19", "-movflags", "+faststart", str(target)]
     with subprocess.Popen(args, stdin=subprocess.PIPE) as encoder:
-        for tick in range(375, 556):
+        for tick in range(270 if include_placement else 375, 556):
             frame = Image.new("RGB", size, "#142128")
             draw = ImageDraw.Draw(frame)
             draw.text((20, 10), "Breakout with mouse controls", font=title, fill="#ffffff")
@@ -40,6 +42,10 @@ def render(baseline, trial, target):
                 caption = "The new player clears the last brick. The game deals a fresh board."
             elif tick >= 413:
                 caption = "The installed player loses a life. The new player returns the ball."
+            elif include_placement and tick / 20 >= position["first_pictured_in_position_s"]:
+                caption = f'The paddle is in place {position["in_position_before_contact_s"]:.2f} game seconds before the return.'
+            elif include_placement and tick / 20 >= position["request_s"]:
+                caption = f'The new player requests a mouse move to x = {position["target_x"]}.'
             else:
                 caption = "Both received the same opening pictures and the same mouse instructions."
             draw.text((20, 415), caption, font=small, fill="#e0eeee")
@@ -50,4 +56,10 @@ def render(baseline, trial, target):
 
 
 if __name__ == "__main__":
-    render(*map(Path, sys.argv[1:]))
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    for name in ("baseline", "trial", "target"):
+        parser.add_argument(name, type=Path)
+    parser.add_argument("--include-placement", action="store_true")
+    render(**vars(parser.parse_args()))

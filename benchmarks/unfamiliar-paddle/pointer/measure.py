@@ -12,7 +12,7 @@ HERE = Path(__file__).resolve().parent
 from prepare import CONTROLS
 
 sys.path.insert(0, str(HERE.parent))
-from boards import check_board, digits
+from boards import blue, check_board, digits, timeline
 from check_external import contents
 from referee import referee
 
@@ -80,13 +80,30 @@ def measure(path, mode, role, labels, ids):
     return row, seen_pictures, decisions
 
 
-def compare(folder, modes, identity=HERE / "identity.json"):
-    labels = digits()
+def linux_digits():
+    # Manually transcribed from the three complete counters shown in linux-lives.png.
+    references = (
+        (1, "baseline", 29.8, "b130b8ce1cb185b76c26f664dc9b3ee1217949b5ea0c3418c7af6a12e47d7bee"),
+        (2, "baseline", 0.2, "65f9d6787566ae01812aa1687e5811d834bf3de8f26661b1cbf0ce9e38d7ba03"),
+        (3, "trial", 29.8, "a1f815d51f1e780ce8d44c05f0de30d6cd02bddc45f7d5b6a00f10f57564c0e0"),
+    )
+    labels = {}
+    for number, role, stamp, key in references:
+        files = contents(HERE / "linux" / (role + "-mouse.tar.xz"))
+        assert dict(timeline(files))[stamp] == key
+        jpeg = files["pictures/" + key + ".jpg"]
+        assert sha256(jpeg).hexdigest() == key
+        labels[number] = blue(jpeg)[4:22, 460:473]
+    return labels
+
+
+def compare(folder, modes, identity=HERE / "identity.json", baseline=None, host="mac"):
+    labels = linux_digits() if host == "linux" else digits()
     ids = json.loads(identity.read_bytes())
     report = {}
     for mode in modes:
-        runs = [measure(folder / (role + "-" + mode + ".tar.xz"), mode, role, labels, ids)
-                for role in ("baseline", "trial")]
+        runs = [measure(directory / (role + "-" + mode + ".tar.xz"), mode, role, labels, ids)
+                for role, directory in (("baseline", baseline or folder), ("trial", folder))]
         (old, old_images, old_moves), (new, new_images, new_moves) = runs
         report[mode] = dict(baseline=old, trial=new, same_seed=old["seed"] == new["seed"],
                             same_opening=old["opening"] == new["opening"], identical_images=old_images == new_images,
@@ -99,7 +116,12 @@ if __name__ == "__main__":
 
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folder", type=Path)
-    parser.add_argument("modes", nargs="*", choices=("mouse", "a", "b"))
+    parser.add_argument("modes", nargs="*")
     parser.add_argument("--identity", type=Path, default=HERE / "identity.json")
+    parser.add_argument("--baseline", type=Path)
+    parser.add_argument("--host", choices=("mac", "linux"), default="mac")
     args = parser.parse_args()
-    print(json.dumps(compare(args.folder, args.modes or ("mouse", "a", "b"), args.identity), indent=2))
+    modes = args.modes or ("mouse", "a", "b")
+    if not set(modes) <= {"mouse", "a", "b"}:
+        parser.error("unknown court")
+    print(json.dumps(compare(args.folder, modes, args.identity, args.baseline, args.host), indent=2))

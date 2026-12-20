@@ -1,0 +1,53 @@
+--- a/paddle.py
++++ b/paddle.py
+@@ -19,3 +19 @@
+-    if "arrow" not in controls:
+-        return None
+-    if all(re.search(rf"\b{k}\b", controls) for k in ("up", "down")):
++    if "arrow" in controls and all(re.search(rf"\b{k}\b", controls) for k in ("up", "down")):
+@@ -26 +24 @@
+-    if all(re.search(rf"\b{k}\b", controls) for k in ("left", "right")):
++    if "arrow" in controls and all(re.search(rf"\b{k}\b", controls) for k in ("left", "right")):
+@@ -29,0 +28,15 @@
++    for clause in re.split(r"[.;\n]", controls):
++        pointer = re.search(
++            r"\b(?:move|position) (?:the |your )?(?:mouse|pointer|cursor)\b"
++            r"[^,!?]*?\bto (?:position|move|place|align) (?:the |your )?(?:\w+ ){0,2}paddle\b"
++            r"|\bpaddle (?:follows|tracks) (?:the |your )?(?:mouse|pointer|cursor)\b", clause
++        )
++        if not pointer or "paddle" not in clause or re.search(
++            r"\b(?:not|never|drag|hold|click|relative|speed|velocity)\b", clause
++        ):
++            continue
++        sides = set(re.findall(r"\b(?:bottom|top)\b", clause))
++        if not sides:
++            sides = set(re.findall(r"\b(left|right)[ -](?:side|edge|paddle)\b", clause))
++        if len(sides) == 1:
++            return sides.pop(), ()
+@@ -76,0 +90,15 @@
++def pointer_coordinates(side, target, paddle_y, size, viewport):
++    """Undo the court transforms and map thumbnail pixel centers into the viewport."""
++    width, height = viewport
++    if not all(isinstance(n, int) and n > 0 for n in viewport):
++        return None
++    x = (target + 0.5) / size[0]
++    y = (paddle_y + 0.5) / size[1]
++    if side in ("top", "left"):
++        y = 1 - y
++    if side in ("left", "right"):
++        x, y = y, x
++    return {"x": min(width - 1, max(0, int(x * width))),
++            "y": min(height - 1, max(0, int(y * height)))}
++
++
+@@ -192,0 +221,3 @@
++        if not self.keys:
++            margin = max(0, (guard.width - b.width) / 2)
++            target = min(right - margin, max(left + margin, target))
+@@ -195,0 +227,6 @@
++        if not self.keys:
++            if (getattr(obs, "held", None) or {}).get("buttons"):
++                return idle
++            viewport = obs.info.get("width"), obs.info.get("height")
++            position = pointer_coordinates(self.side, target, guard.y, gray.size, viewport)
++            return ("move", position) if position is not None else idle
