@@ -2,6 +2,7 @@
 import argparse
 from contextlib import contextmanager
 from hashlib import sha256
+from io import BytesIO
 import json
 from pathlib import Path
 from runpy import run_path
@@ -154,6 +155,17 @@ def has_recorded_scene(row, *, allow_partial=True):
 
 
 @contextmanager
+def opening_archive(path):
+    if path.suffix == ".zst":
+        data = subprocess.run(["zstd", "-qdc", "--", str(path)], stdout=subprocess.PIPE, check=True).stdout
+        with tarfile.open(fileobj=BytesIO(data), mode="r:") as archive:
+            yield archive
+    else:
+        with tarfile.open(path, "r|xz") as archive:
+            yield archive
+
+
+@contextmanager
 def archived_inputs(run, opening_images, *, extra_opening_images=(), optical_opening=False, omit_partial=False,
                     junction=None):
     with TemporaryDirectory() as folder:
@@ -170,7 +182,7 @@ def archived_inputs(run, opening_images, *, extra_opening_images=(), optical_ope
         needed = set(opening.values())
         images = {}
         for path in (opening_images, *extra_opening_images):
-            with tarfile.open(path, "r|xz") as archive:
+            with opening_archive(path) as archive:
                 for member in archive:
                     digest = member.name.removesuffix(".jpg")
                     if member.isfile() and digest in needed:

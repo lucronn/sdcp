@@ -184,6 +184,11 @@ jobs:
             "$py" "$detour/food-value/independent.py" audit "$board" > "$RUNNER_TEMP/independent-food-$board.json"
             diff -u "$detour/food-value/$board.json" "$RUNNER_TEMP/independent-food-$board.json"
           done
+          "$py" "$detour/food-value/openings.py" audit > "$RUNNER_TEMP/maze-opening-storage.json"
+          diff -u "$detour/food-value/opening-result.json" "$RUNNER_TEMP/maze-opening-storage.json"
+          "$py" "$detour/food-value/test_openings.py"
+          "$py" "$detour/food-value/independent_replay.py" audit > "$RUNNER_TEMP/maze-independent-replays.json"
+          diff -u "$detour/food-value/independent-replays.json" "$RUNNER_TEMP/maze-independent-replays.json"
           "$py" "$independent/games.py" selection > "$RUNNER_TEMP/maze-independent-selection.json"
           diff -u "$independent/selection.json" "$RUNNER_TEMP/maze-independent-selection.json"
           "$py" "$independent/first_life.py" > "$RUNNER_TEMP/maze-independent-battery.json"

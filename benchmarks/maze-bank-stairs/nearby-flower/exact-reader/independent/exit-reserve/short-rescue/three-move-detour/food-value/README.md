@@ -26,7 +26,9 @@ June's winning score came late, at 9:23.6. The first life peaked at 110. April r
 
 Before live play, the notebook reproduced all **23,992 controls** across eight exposed recordings. The earlier trial matched seven and a charge-only cutoff matched five. Both Mac and Linux rebuilt this notebook and passed the same 370 generalist tests, three historical flower tests and two new boundary tests. [Eight-game replay](results.json) · [Charge-only trial](../low-charge/) · [Mac build](mac-suite.json) · [Linux build](linux-suite.json)
 
-December 11 and June 19 were drawn from the commit that froze the challenger. Neither date appeared in the 359 stored practice receipts checked on each host. The new notebook and the installed player each get one ten-minute game on both dates. [Draw and play order](protocol.md#independent-comparisons)
+December 11 and June 19 were drawn from the commit that froze the challenger. Neither date appeared in the 359 stored practice receipts checked on each host. Each notebook played its first ten-minute game on both dates. [Draw and play order](protocol.md#independent-comparisons)
+
+The new image archive cut the Mac time to replay and verify the first 60 moves from **1.12 s to 0.62 s** on December 11 and **1.00 s to 0.53 s** on June 19. The recorded players reproduced all 11,996 moves in the four complete games. [Timings, originals and full-game replays](opening-storage.md)
 
 ## Four starter games on two hosts
 

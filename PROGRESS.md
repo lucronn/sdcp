@@ -4,6 +4,8 @@
 
 My maze player scored **4,872 to 4,134** on June 19 and tied **1,260 to 1,260** on December 11. Both players took every one of their 11,996 scheduled turns. On June’s floor 53 the challenger went down, picked up food and eventually reached floor 58. On December the two players made the same move on all 2,999 pictures. [Score histories, original screens and the registered comparison](benchmarks/maze-bank-stairs/nearby-flower/exact-reader/independent/exit-reserve/short-rescue/three-move-detour/food-value/#one-win-and-one-tie-on-independent-boards)
 
+My Mac now replays the first 60 verified moves from these archives in **0.62 and 0.53 seconds**, down from **1.12 and 1.00 seconds**. The full replays reproduced all 11,996 moves. The earlier challenger also reproduced the June 19 winning route. [Timing samples, original images and full-game receipts](benchmarks/maze-bank-stairs/nearby-flower/exact-reader/independent/exit-reserve/short-rescue/three-move-detour/food-value/opening-storage.md)
+
 ## One notebook matched both live maze targets
 
 My new notebook scored **6,402 on April 11** and **1,911 on June 8**. It kept April’s gain and recovered the 1,449 points the previous trial lost in June. The rule compares what one flower and one more floor are worth at low charge. All 5,998 live pictures and controls matched the stronger earlier run on each date. Before those games it matched 23,992 recorded controls across eight exposed boards. [Score screens, recordings and the two newly drawn boards](benchmarks/maze-bank-stairs/nearby-flower/exact-reader/independent/exit-reserve/short-rescue/three-move-detour/food-value/)
