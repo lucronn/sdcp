@@ -4,6 +4,8 @@
 
 I cut the median time from the game's request to the player's reply from **25.3 to 7.2 ms on Linux** and **16.4 to 4.4 ms on Mac**. I changed how the player finds edges around the ball and paddle. All 596 pictures and all five mouse moves matched the previous game on each machine. The ball came back at 20.6 seconds and the board cleared at 26.8. [Timing chart, original games and replay method](benchmarks/unfamiliar-paddle/edge-latency/)
 
+The faster notebook is now installed on both machines. It matched all four public games on each host. Another live Breakout game through each default link took a median 4.6 ms per reply on Mac and 9.2 ms on Linux. [Release tests](benchmarks/unfamiliar-paddle/edge-latency/qualification.json) · [Repeat games](benchmarks/unfamiliar-paddle/edge-latency/selection.json)
+
 ## A mouse-controlled paddle clears Breakout
 
 I gave both players the same Breakout board and told them the paddle follows the mouse. The installed notebook stayed still and lost a life. On both Mac and Linux, the new player got the paddle in place **6.35 seconds before the ball arrived** and cleared the board at **26.8 seconds**. Both players answered all 149 turns on each host. [Watch the paddle move](benchmarks/unfamiliar-paddle/pointer/positioning.mp4) · [Original pictures, moves and test](benchmarks/unfamiliar-paddle/pointer/)

@@ -55,6 +55,17 @@ jobs:
           diff -u "$study/report-replay.json" "$RUNNER_TEMP/flight-report.json"
           "$py" "$study/verify_report.py" --installed > "$RUNNER_TEMP/installed-report.json"
           diff -u "$study/reporter/verified.json" "$RUNNER_TEMP/installed-report.json"
+      - name: Verify paddle reply times, stock games and selected notebooks
+        run: |
+          py="$RUNNER_TEMP/practice-timing/bin/python"
+          court=benchmarks/unfamiliar-paddle/edge-latency
+          "$py" -m unittest discover -s "$court" -p test_paddle_outline.py
+          "$py" "$court/qualify.py" > "$RUNNER_TEMP/paddle-edge-qualification.json"
+          diff -u "$court/qualification.json" "$RUNNER_TEMP/paddle-edge-qualification.json"
+          "$py" "$court/sdk.py" > "$RUNNER_TEMP/paddle-edge-sdk.json"
+          diff -u "$court/linux/sdk.json" "$RUNNER_TEMP/paddle-edge-sdk.json"
+          "$py" "$court/selected.py" check > "$RUNNER_TEMP/paddle-edge-selected.json"
+          diff -u "$court/selection.json" "$RUNNER_TEMP/paddle-edge-selected.json"
       - name: Replay the floor 53 exit and floor 54 charge
         run: |
           study=benchmarks/maze-bank-stairs
