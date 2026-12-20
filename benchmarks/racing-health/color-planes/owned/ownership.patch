@@ -1,0 +1,20 @@
+--- a/change_scan.py
++++ b/change_scan.py
+@@ -87,7 +87,7 @@
+ 
+ 
+ def rgb_planes(pixels, width, height, tables, selectors):
+-    """Return owned grayscale views of the requested color memberships, or None."""
++    """Return independently owned grayscale bytes for each requested membership."""
+     if (not all(type(n) is int and 1 <= n <= 4096 for n in (width, height))
+             or width * height > 4194304 or type(pixels) is not bytes or len(pixels) != width * height * 3
+             or type(tables) is not bytes or len(tables) != 3 * 65536
+@@ -102,7 +102,7 @@
+                    selectors, len(selectors), storage, len(storage)):
+         return None
+     view = memoryview(storage).cast('B').toreadonly()
+-    return tuple(view[start:start+area] for start in range(0, len(view), area))
++    return tuple(bytes(view[start:start+area]) for start in range(0, len(view), area))
+ 
+ 
+ def rgb_labels(pixels, width, height, tables):

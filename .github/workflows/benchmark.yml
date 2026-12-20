@@ -6,6 +6,27 @@ permissions:
   contents: read
 
 jobs:
+  racing-owned-masks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /benchmarks/racing-health/color-planes/
+            /benchmarks/racing-health/next-refill/
+            /benchmarks/racing-health/visible-cap/
+            /benchmarks/unfamiliar-paddle/*.py
+      - name: Reconstruct two-host decision timings, both scoreboards and the four-game checks
+        working-directory: benchmarks/racing-health/color-planes/owned
+        run: |
+          python3 -m venv "$RUNNER_TEMP/owned"
+          py="$RUNNER_TEMP/owned/bin/python"
+          "$py" -m pip install numpy pillow polars
+          "$py" verify_owned.py > "$RUNNER_TEMP/qualification.json"
+          diff -u qualification.json "$RUNNER_TEMP/qualification.json"
+          "$py" check_selection.py > "$RUNNER_TEMP/owned-selection.json"
+          diff -u selection.json "$RUNNER_TEMP/owned-selection.json"
   racing-color-planes:
     runs-on: ubuntu-latest
     steps:

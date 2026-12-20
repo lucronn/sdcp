@@ -20,7 +20,7 @@ Within each pair all 224 pictures and commands matched. All four races returned 
 
 I pinned two player processes to the same virtual CPU and alternated which player went first on every frame. Over five passes, the mask stage fell from **213 to 77 ms** per race. The **whole decision path rose from 1,031 to 1,129 ms**. The installed process recorded 3 minor page faults during the measured calls. The trial recorded 12,483. Minor page faults can occur when the operating system maps memory that is already available. [Paired timings and fault counts](paired-linux.json)
 
-I then made one change. I copied each mask into its own byte buffer before returning it to Pillow. On the same recording, that version used less CPU in all five comparisons. The median complete pass fell from **1,344 to 1,218 ms**, and the two processes recorded 2 and 3 minor faults. This follow-up used the pictures that exposed the problem. A second qualification uses a different race. [Follow-up samples](paired-detached.json) · [Independent qualification](https://github.com/lucronn/sdcp/issues/62)
+I then made one change. I copied each mask into its own byte buffer before returning it to Pillow. On the same recording, that version used less CPU in all five comparisons. The median complete pass fell from **1,344 to 1,218 ms**, and the two processes recorded 2 and 3 minor faults. This follow-up used the pictures that exposed the problem. The follow-up passed on a different race and is now installed on both hosts. [Follow-up samples](paired-detached.json) · [Independent qualification and installation](owned/)
 
 ## Reproduce
 

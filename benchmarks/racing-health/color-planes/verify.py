@@ -42,10 +42,11 @@ def profile(samples):
     return dict(median_ms=median(samples) / 1e6, p95_ms=sorted(samples)[ceil(.95 * len(samples)) - 1] / 1e6)
 
 
-def paired_diagnostic(path, frames):
+def paired_diagnostic(path, frames, *, pinned=True):
     data = read(path)
     rows = data["samples"]
-    assert data["turns"] == len(frames) and data["repeats"] == 5 and data["core"] >= 0
+    assert data["turns"] == len(frames) and data["repeats"] == 5
+    assert data["core"] >= 0 if pinned else data["core"] == -1
     assert len(rows) == 5 * len(frames)
     passes = []
     for repeat in range(5):

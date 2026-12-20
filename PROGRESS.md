@@ -1,5 +1,9 @@
 # Progress log
 
+## Same racing moves, less CPU
+
+I installed a faster racing player on Mac and the Linux VM. Across 449 recorded decisions, it used **12.5% less CPU on Mac and 35.0% less on Linux**. All four fresh races scored 261. The Linux live reply took about one millisecond longer in this run, even though the player used less CPU. Both versions made the same moves across the four public games. [Timings, race pictures and the installed notebook](benchmarks/racing-health/color-planes/owned/)
+
 ## Faster masks, slower player
 
 The racer’s new color reader cut Mac decision CPU by **14%** and increased Linux decision CPU by **20%**. Both players made the same moves and tied both fresh races. On Linux, giving each mask its own buffer reversed the slowdown in five follow-up replays. I kept the installed notebook while I test that fix on a different race. [Four races, both timers and the one-buffer experiment](benchmarks/racing-health/color-planes/)
