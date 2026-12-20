@@ -174,6 +174,10 @@ jobs:
           diff -u "$detour/low-charge/results.json" "$RUNNER_TEMP/detour-low-charge.json"
           "$py" "$detour/food-value/study.py" audit > "$RUNNER_TEMP/detour-food-value.json"
           diff -u "$detour/food-value/results.json" "$RUNNER_TEMP/detour-food-value.json"
+          for board in april-11 june-08; do
+            "$py" "$detour/food-value/games.py" check "$board" > "$RUNNER_TEMP/food-value-$board.json"
+            diff -u "$detour/food-value/$board.json" "$RUNNER_TEMP/food-value-$board.json"
+          done
           "$py" "$independent/games.py" selection > "$RUNNER_TEMP/maze-independent-selection.json"
           diff -u "$independent/selection.json" "$RUNNER_TEMP/maze-independent-selection.json"
           "$py" "$independent/first_life.py" > "$RUNNER_TEMP/maze-independent-battery.json"
