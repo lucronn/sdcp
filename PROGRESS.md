@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Forty game minutes on Linux
+
+One notebook played all four public contest games for ten minutes each on a Debian ARM64 VM. The organizer drew **48,000 frames** and accepted **all 11,996 scheduled replies** in **44m 19s**. The player sent controls 5,622 times and deliberately skipped 6,374 turns. No game restarted or hit its time limit. The public kit returned no raw scores. [Per-game times and original results](benchmarks/submission-output/public-roster/owned-reader/arm-linux/#full-schedule) · [Contest gateway issue](https://github.com/lucronn/sdcp/issues/49)
+
 ## Four short games, three minutes saved on Linux
 
 The same notebook played four 30-second games in **3m 20s on a dedicated ARM Linux VM**, down from **6m 19s on the shared x86 VPS desktop**. Cavebots went from 89 wall seconds to 32. Both hosts delivered all 596 scheduled replies and the same number of controls and skips in every game. The two hosts use different processors and software renderers. [Times, setup and original organizer files](benchmarks/submission-output/public-roster/owned-reader/arm-linux/)
