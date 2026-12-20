@@ -116,7 +116,7 @@ jobs:
           diff -u "$exit_study/three-chases.json" "$RUNNER_TEMP/maze-three-chases.json"
           "$py" "$exit_study/survey_rescues.py" > "$RUNNER_TEMP/maze-chase-survey.json"
           diff -u "$exit_study/chase-survey.json" "$RUNNER_TEMP/maze-chase-survey.json"
-          for run in november july linux builds; do
+          for run in november july linux builds cross-games; do
             "$py" "$exit_study/short-rescue/verify.py" "$run" > "$RUNNER_TEMP/short-rescue-$run.json"
             diff -u "$exit_study/short-rescue/$run.json" "$RUNNER_TEMP/short-rescue-$run.json"
           done
