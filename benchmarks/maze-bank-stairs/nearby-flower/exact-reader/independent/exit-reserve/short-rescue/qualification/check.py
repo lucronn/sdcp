@@ -86,6 +86,14 @@ def compare(label, records=HERE):
                         and result["selected"]["game_seconds"] == 600)
     if label == "april-regression":
         result["earlier_april_high"] = april_reference(day, games)
+    else:
+        original = run_path(str(HERE / "references.py"))
+        reference = original["check_board"]("april" if label == "april-17" else "september")
+        assert reference["date"] == day and reference["peak"]["score"] == minimum
+        for role, (_, rows, files, _) in games.items():
+            opening = json.loads(files["practice.json"])["maze_attempts"][0]["opening"]
+            assert opening["sha256"] == reference["opening"]
+            result.setdefault("original_reference", {})[role] = original["observed_inputs"](rows, reference)
     return result
 
 

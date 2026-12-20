@@ -26,6 +26,9 @@ jobs:
             benchmarks/ship-motion
             benchmarks/submission-output
             benchmarks/maze-exits
+            benchmarks/maze-next-floor/april-control-repeat
+            benchmarks/maze-next-floor/september-control-repeat
+            benchmarks/maze-flower-response/july-control
             benchmarks/maze-exact-reuse
             benchmarks/maze-bank-stairs
             benchmarks/maze-flower-on-battery-route/current-notebook
@@ -112,6 +115,8 @@ jobs:
           junction=benchmarks/maze-flower-rescue/floor-49-junction.jpg
           mkdir -p "$(dirname "$junction")"
           git show "HEAD:$junction" > "$junction"
+          git show HEAD:benchmarks/maze-flower-rescue/results.json > benchmarks/maze-flower-rescue/results.json
+          git show HEAD:benchmarks/maze-flower-rescue/identity.json > benchmarks/maze-flower-rescue/identity.json
           "$py" "$exit_study/three_chases.py" > "$RUNNER_TEMP/maze-three-chases.json"
           diff -u "$exit_study/three-chases.json" "$RUNNER_TEMP/maze-three-chases.json"
           "$py" "$exit_study/survey_rescues.py" > "$RUNNER_TEMP/maze-chase-survey.json"
@@ -122,6 +127,9 @@ jobs:
           done
           "$py" "$exit_study/short-rescue/cases.py" > "$RUNNER_TEMP/short-rescue-cases.json"
           diff -u "$exit_study/short-rescue/cases.json" "$RUNNER_TEMP/short-rescue-cases.json"
+          qualification="$exit_study/short-rescue/qualification"
+          "$py" "$qualification/references.py" > "$RUNNER_TEMP/maze-issue-references.json"
+          diff -u "$qualification/references.json" "$RUNNER_TEMP/maze-issue-references.json"
           "$py" "$independent/games.py" selection > "$RUNNER_TEMP/maze-independent-selection.json"
           diff -u "$independent/selection.json" "$RUNNER_TEMP/maze-independent-selection.json"
           "$py" "$independent/first_life.py" > "$RUNNER_TEMP/maze-independent-battery.json"
