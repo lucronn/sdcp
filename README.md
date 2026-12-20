@@ -6,6 +6,8 @@ On Linux, SDCP gets window geometry and changed regions from the compositor and 
 
 **Follow the project.** I track experiments in GitHub issues and publish the scores, original pictures and decisions about what shipped. [Milestone tracker](https://github.com/lucronn/sdcp/milestone/1) · [Progress log](PROGRESS.md)
 
+**Two fresh maze boards.** The challenger won April 11 by 851 points and lost June 8 by 1,449. Both notebooks answered every turn. The installed player keeps its place. [See the first different moves and both ten-minute score histories](benchmarks/maze-bank-stairs/nearby-flower/exact-reader/independent/exit-reserve/short-rescue/three-move-detour/fresh-boards/)
+
 **Six known maze boards qualified.** On the last three, the new player matched all 8,997 screens and moves from the earlier high-scoring games. Three small patches restored missing readings in the old recordings. The largest was 2,311 bytes. [Score screens and replay results](benchmarks/maze-bank-stairs/nearby-flower/exact-reader/independent/exit-reserve/short-rescue/three-move-detour/remaining-known/)
 
 **Four games on two hosts.** The maze repair held the installed player's results in racing, maze navigation, mining and space flight. It delivered all **2,384 scheduled moves**. [Four original game screens, timings and code](benchmarks/maze-bank-stairs/nearby-flower/exact-reader/independent/exit-reserve/short-rescue/three-move-detour/four-games/)

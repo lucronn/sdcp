@@ -1,0 +1,74 @@
+"""Draw both ten-minute score histories and the original game screens."""
+from hashlib import sha256
+from io import BytesIO
+import json
+from pathlib import Path
+from runpy import run_path
+import tarfile
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+from matplotlib.ticker import StrMethodFormatter
+from PIL import Image
+
+HERE = Path(__file__).resolve().parent
+JUNCTION = run_path(str(HERE.parent.parent / "qualification/figure.py"))["show_junction"]
+COLORS = {"parent": "#724b34", "candidate": "#00746d"}
+ARROWS = {"ArrowUp": "↑", "ArrowLeft": "←", "ArrowDown": "↓", "ArrowRight": "→"}
+
+
+def draw():
+    fig, axes = plt.subplots(2, 2, figsize=(10.8, 6.4), height_ratios=(1.25, 1))
+    fig.subplots_adjust(left=.085, right=.965, top=.84, bottom=.095, hspace=.22, wspace=.23)
+    fig.suptitle("Two fresh maze boards", x=.085, y=.975, ha="left", weight="bold", fontsize=21)
+    for col, (board, date) in enumerate((("april-11", "April 11"), ("june-08", "June 8"))):
+        card = json.loads((HERE / f"{board}.json").read_bytes())
+        screen, plot = axes[:, col]
+        fork = card["comparison"]["first_changed_reply_on_shared_picture"]
+        second = "parent" if card["first"] == "candidate" else "candidate"
+        for role, title in (("parent", "Installed"), ("candidate", "Challenger")):
+            with tarfile.open(HERE / f"{board}-{role}.tar.xz") as archive:
+                rows = list(map(json.loads, archive.extractfile("turns.jsonl")))
+                practice = json.load(archive.extractfile("practice.json"))
+                peak = practice["practice_score"]["picture"]
+                times, highs = [0], [0]
+                for row in rows:
+                    score = (row.get("hud") or {}).get("score", 0)
+                    if score > highs[-1]:
+                        times.append(row["seconds"] / 60)
+                        highs.append(score)
+                assert highs[-1] == peak["score"]
+                plot.step([*times, 10], [*highs, highs[-1]], where="post", color=COLORS[role],
+                          linewidth=2.8 if role == "parent" else 1.9,
+                          linestyle="-" if role == "parent" else "--", label=f"{title}  {highs[-1]:,}")
+                if fork and role == second:
+                    frame = fork["frame"]
+                    pic = archive.extractfile(f"fork-{frame}.jpg").read()
+                    assert sha256(pic).hexdigest() == fork["jpeg_sha256"]
+                    row = next(r for r in rows if r["frame"] == frame)
+                    directions = [(fork["parent_key"], COLORS["parent"]), (fork["trial_key"], COLORS["candidate"])]
+                    JUNCTION(screen, pic, row["maze_tiles"], directions)
+                    caption = f"{frame / 20:g}s   ·   Installed {ARROWS[fork['parent_key']]}   Challenger {ARROWS[fork['trial_key']]}"
+                elif not fork and role == "candidate":
+                    pic = archive.extractfile(peak["image"]).read()
+                    assert sha256(pic).hexdigest() == peak["sha256"]
+                    with Image.open(BytesIO(pic)) as image:
+                        screen.imshow(image, interpolation="lanczos")
+                    caption = f"Peak on floor {peak['floor']}   ·   {peak['score']:,} points"
+            screen.set_axis_off()
+        screen.set_title(f"{date}     {caption}", fontsize=11, pad=7)
+        plot.set(xlim=(0, 10), ylim=(0, None), xlabel="Game minutes")
+        if col == 0:
+            plot.set_ylabel("Best score so far")
+        plot.yaxis.set_major_formatter(StrMethodFormatter("{x:,.0f}"))
+        plot.set_xticks(range(0, 11, 2))
+        plot.spines[["top", "right"]].set_visible(False)
+        plot.grid(axis="y", alpha=.16)
+        plot.legend(loc="upper left", frameon=False, fontsize=9)
+    fig.savefig(HERE / "comparison.png", dpi=145, facecolor="white")
+    plt.close(fig)
+
+
+if __name__ == "__main__":
+    draw()

@@ -26,7 +26,8 @@ def original_image(run, frame, digest):
     return None
 
 
-def replay(book, run, kit, stop, junction=None, runtime=None, served=None, omit_partial=False):
+def replay(book, run, kit, stop, junction=None, runtime=None, served=None, omit_partial=False,
+           optical_opening=False):
     expected = json.loads((HERE.parents[1] / "identity.json").read_bytes())
     identity = sha256(book.read_bytes()).hexdigest()
     runtime = runtime or run / "notebook"
@@ -45,10 +46,12 @@ def replay(book, run, kit, stop, junction=None, runtime=None, served=None, omit_
         if command.startswith("%%writefile "):
             assert (runtime / command.split()[1]).read_bytes() == source.encode()
     agent = LOAD_PLAYER(book, kit, runtime)
-    return replay_decisions(agent, identity, run, kit, stop, junction, omit_partial)
+    return replay_decisions(agent, identity, run, kit, stop, junction, omit_partial,
+                            measure_images=optical_opening, optical_opening=optical_opening)
 
 
-def replay_decisions(agent, identity, run, kit, stop, junction=None, omit_partial=False, measure_images=False):
+def replay_decisions(agent, identity, run, kit, stop, junction=None, omit_partial=False, measure_images=False,
+                     *, optical_opening=False):
     navigator = agent.DungeonNavigator()
     info = json.loads((kit / "games.json").read_bytes())["games"]["blarglike"]
     matched = partial = 0
@@ -56,16 +59,17 @@ def replay_decisions(agent, identity, run, kit, stop, junction=None, omit_partia
     report = dict(notebook=identity, requested_frame=stop, status="end_of_ledger")
     calls = []
     jpeg_turns = jpeg_bytes = 0
-    original = agent.bank_adjacent_stairs
+    original = getattr(agent, "bank_adjacent_stairs", None)
+    if junction is not None and original is not None:
 
-    def trace_stairs(cells, at, stairs, charge, proposed):
-        action = original(cells, at, stairs, charge, proposed)
-        if frame == junction:
-            calls.append(dict(frame=frame, player=at, stairs=stairs, charge=charge,
-                              proposed=proposed, returned=action))
-        return action
+        def trace_stairs(cells, at, stairs, charge, proposed):
+            action = original(cells, at, stairs, charge, proposed)
+            if frame == junction:
+                calls.append(dict(frame=frame, player=at, stairs=stairs, charge=charge,
+                                  proposed=proposed, returned=action))
+            return action
 
-    agent.bank_adjacent_stairs = trace_stairs
+        agent.bank_adjacent_stairs = trace_stairs
     with (run / "turns.jsonl").open() as log:
         for row in map(json.loads, log):
             frame = row["frame"]
@@ -76,7 +80,7 @@ def replay_decisions(agent, identity, run, kit, stop, junction=None, omit_partia
                                   info=dict(info, width=1600, height=1000, grid_frames=4, fps=20,
                                             remaining_s=600-row["seconds"]))
             jpeg_input = None
-            if frame <= 240 or frame == junction:
+            if (frame <= 240 and not optical_opening) or frame == junction:
                 path = run / (f"opening/{frame:05}.jpg" if frame <= 240 else f"fork-{frame}.jpg")
                 obs.image = path.read_bytes() if path.is_file() else original_image(run, frame, row["image_sha256"])
                 if obs.image is None:
@@ -87,7 +91,7 @@ def replay_decisions(agent, identity, run, kit, stop, junction=None, omit_partia
             else:
                 cells, hud = row.get("maze_tiles"), row.get("hud")
                 if cells is None or hud is None:
-                    if omit_partial or "maze_scene" not in row:
+                    if omit_partial or not has_recorded_scene(row):
                         obs.image = original_image(run, frame, row["image_sha256"])
                         if obs.image is None:
                             report.update(status="unavailable_scene", frame=frame, image=row["image_sha256"])
@@ -142,8 +146,16 @@ def build_runtime(book, runtime, expected=None):
     assert sorted(p.name for p in runtime.glob("*.so")) == sorted(helpers)
 
 
+def has_recorded_scene(row, *, allow_partial=True):
+    if row.get("maze_tiles") is not None and row.get("hud") is not None:
+        return True
+    scene = row.get("maze_scene") or {}
+    return allow_partial and scene.get("cells") is not None and scene.get("hud") is not None
+
+
 @contextmanager
-def archived_inputs(run, opening_images):
+def archived_inputs(run, opening_images, *, extra_opening_images=(), optical_opening=False, omit_partial=False,
+                    junction=None):
     with TemporaryDirectory() as folder:
         root = Path(folder)
         with tarfile.open(run, "r|xz") as game:
@@ -152,29 +164,35 @@ def archived_inputs(run, opening_images):
                 if member.isfile() and Path(name).name == name and (name in ("turns.jsonl", "served.json") or name.endswith(".jpg")):
                     (root / name).write_bytes(game.extractfile(member).read())
         with (root / "turns.jsonl").open() as ledger:
-            opening = {r["frame"]: r["image_sha256"] for r in map(json.loads, ledger) if r["frame"] <= 240}
+            opening = {r["frame"]: r["image_sha256"] for r in map(json.loads, ledger)
+                       if r["frame"] <= 240 and (r["frame"] == junction or not optical_opening
+                           or not has_recorded_scene(r, allow_partial=not omit_partial))}
         needed = set(opening.values())
         images = {}
-        with tarfile.open(opening_images, "r|xz") as archive:
-            for member in archive:
-                digest = member.name.removesuffix(".jpg")
-                if member.isfile() and digest in needed:
-                    jpeg = archive.extractfile(member).read()
-                    assert sha256(jpeg).hexdigest() == digest
-                    images[digest] = jpeg
+        for path in (opening_images, *extra_opening_images):
+            with tarfile.open(path, "r|xz") as archive:
+                for member in archive:
+                    digest = member.name.removesuffix(".jpg")
+                    if member.isfile() and digest in needed:
+                        jpeg = archive.extractfile(member).read()
+                        assert sha256(jpeg).hexdigest() == digest
+                        images[digest] = jpeg
         (root / "opening").mkdir()
         for frame, digest in opening.items():
+            if optical_opening and digest not in images:
+                continue
             (root / "opening" / f"{frame:05}.jpg").write_bytes(images[digest])
         yield root
 
 
-def archived_replay(book, run, kit, stop, junction, runtime, opening_images, omit_partial=False):
-    with archived_inputs(run, opening_images) as root:
+def archived_replay(book, run, kit, stop, junction, runtime, opening_images, omit_partial=False, optical_opening=False):
+    with archived_inputs(run, opening_images, optical_opening=optical_opening, omit_partial=omit_partial,
+                         junction=junction) as root:
         if runtime is None:
             runtime = root / "notebook"
             build_runtime(book, runtime)
         served = json.loads((root / "served.json").read_bytes())
-        return replay(book, root, kit, stop, junction, runtime, served, omit_partial)
+        return replay(book, root, kit, stop, junction, runtime, served, omit_partial, optical_opening)
 
 
 if __name__ == "__main__":
@@ -187,6 +205,8 @@ if __name__ == "__main__":
                         help="Test the same evidence with partial readings withheld; original JPEGs remain available")
     parser.add_argument("--runtime", type=Path, help="Materialized notebook directory from the frozen player")
     parser.add_argument("--opening-images", type=Path, help="Digest-named original opening JPEG archive")
+    parser.add_argument("--optical-opening", action="store_true",
+                        help="Use recorded board and counter readings from the first eligible turn")
     args = vars(parser.parse_args())
     if args["run"].is_file():
         if not args["opening_images"]:

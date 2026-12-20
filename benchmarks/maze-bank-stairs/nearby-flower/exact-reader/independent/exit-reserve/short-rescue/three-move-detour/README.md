@@ -1,5 +1,7 @@
 # One maze player keeps the best scores on three practice boards
 
+On the two previously unseen layouts, this notebook won April 11 by 851 and lost June 8 by 1,449. The installed notebook stays selected. [Original junction pictures and both score histories](fresh-boards/)
+
 The same player has since matched three more ten-minute highs. July scored **4,266**, November **3,692** and June **9,828**. All 8,997 pictures and controls matched their earlier high-scoring runs. [Original screens and offline replays](remaining-known/)
 
 | Board | Installed | Earlier trial | New trial | Floor at peak |

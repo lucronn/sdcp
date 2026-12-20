@@ -60,7 +60,8 @@ def play(board, project, kit, installed, candidate, work):
 
 
 def check(board, records):
-    report = run_path(str(QUAL / "check.py"))["compare"](board, records, ids=identities())
+    verifier = run_path(str(QUAL / "check.py"))
+    report = verifier["compare"](board, records, ids=identities(), include_attempts=True)
     report["passed"] = report["passed"] and report["candidate"]["game_seconds"] == 600
     return report
 

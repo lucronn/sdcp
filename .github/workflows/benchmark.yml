@@ -161,6 +161,15 @@ jobs:
             "$py" "$detour/remaining-known/recover.py" audit "$board"
           done
           "$py" "$detour/remaining-known/test_recovery.py"
+          for board in april-11 june-08; do
+            "$py" "$detour/fresh-boards/pairs.py" check "$board" > "$RUNNER_TEMP/detour-fresh-$board.json"
+            diff -u "$detour/fresh-boards/$board.json" "$RUNNER_TEMP/detour-fresh-$board.json"
+          done
+          "$py" "$detour/fresh-boards/replay.py" audit > "$RUNNER_TEMP/fresh-optical-replays.json"
+          diff -u "$detour/fresh-boards/replay-inputs.json" "$RUNNER_TEMP/fresh-optical-replays.json"
+          "$py" "$detour/fresh-boards/timing.py" audit > "$RUNNER_TEMP/fresh-opening-timing.json"
+          diff -u "$detour/fresh-boards/opening-timing.json" "$RUNNER_TEMP/fresh-opening-timing.json"
+          "$py" "$detour/fresh-boards/test_opening.py"
           "$py" "$independent/games.py" selection > "$RUNNER_TEMP/maze-independent-selection.json"
           diff -u "$independent/selection.json" "$RUNNER_TEMP/maze-independent-selection.json"
           "$py" "$independent/first_life.py" > "$RUNNER_TEMP/maze-independent-battery.json"

@@ -50,12 +50,34 @@ def maze_run(slot, role, day, *, folder=HERE/'mac', identities=IDS, allow_first_
         summary['layout_witness'] = dict(kind='adjacent first-floor deliveries', frames=opening['frames'])
     assert (opening['columns'],opening['rows'],opening['grid_frames']) == (30,20,4)
     assert len(opening['frames']) == 2 and opening['frames'][1] - opening['frames'][0] == 4
+    start = opening.get('full_charge_opening')
+    if start:
+        frame = start['frame']
+        assert allow_first_floor_pair and 0 < frame < opening['frames'][0] and rows[frame]['seconds'] <= 12
+        pic = files[f'opening/{frame:05}.jpg']
+        assert sha256(pic).hexdigest() == rows[frame]['image_sha256'] == start['image']
+        assert printed_date(BytesIO(pic)) == day
+        cells, hud = read_picture(BytesIO(pic))
+        assert hud == dict(battery=50, nutrients=1, floor=1, score=0)
+        assert cells.count('@') == cells.count('>') == 1
+        assert ''.join('#' if cell == '#' else '.' for cell in cells) == opening['walls']
+        for f in range(4, opening['frames'][-1] + 1, 4):
+            counters = rows[f].get('hud') or {}
+            assert rows[f].get('key') != 'r' and counters.get('floor', 1) == 1 and counters.get('battery') != 0
+            if f <= frame:
+                assert counters.get('score', 0) == 0
+        summary['layout_witness'] = dict(kind='full-charge picture and two matching first-floor deliveries',
+                                         frames=[frame, *opening['frames']], images=[start['image'], *opening['images']])
     for f, digest in zip(opening['frames'],opening['images'],strict=True):
         pic = files[f'opening/{f:05}.jpg']
         assert sha256(pic).hexdigest() == rows[f]['image_sha256'] == digest
         assert printed_date(BytesIO(pic)) == opening['pictured_date'] == day
         board, hud = read_picture(BytesIO(pic))
-        assert hud['floor'] == 1 and hud['nutrients'] == 1
+        assert hud['floor'] == 1
+        if start:
+            assert hud['nutrients'] > 1 and hud == rows[f]['hud']
+        else:
+            assert hud['nutrients'] == 1
         assert ''.join('#' if cell=='#' else '.' for cell in board) == opening['walls']
     summary['opening_walls_sha256'] = sha256(opening['walls'].encode()).hexdigest()
     summary['bad_acknowledgements'] = sum(

@@ -1,5 +1,11 @@
 # Progress log
 
+## Two fresh boards split the maze result
+
+My challenger scored **6,402 to 5,551** on April 11, then **462 to 1,911** on June 8. Every one of the **11,996 scheduled moves** arrived. At April's first different move, the challenger turned down, picked up food and survived five more floors. On June it took the stairs for a ten-point gain on its first life. The installed player earned its winning score four lives later. I kept the installed notebook. [Both original junctions, score histories and recordings](benchmarks/maze-bank-stairs/nearby-flower/exact-reader/independent/exit-reserve/short-rescue/three-move-detour/fresh-boards/)
+
+I also cut the replay opening from **60 screenshots to 16**. On the Mac, the challenger's first 60 moves took **70 ms instead of 215 ms** on April and **72 ms instead of 245 ms** on June. Both notebooks reproduced every recorded move on Mac and Linux. Skipping the stair override reproduced the entire installed June run. It left the challenger's better April move intact. [Opening timings, two-host replays and the exact fork](benchmarks/maze-bank-stairs/nearby-flower/exact-reader/independent/exit-reserve/short-rescue/three-move-detour/fresh-boards/#replaying-the-games-with-fewer-pictures)
+
 ## 4,351 bytes restored three maze replays
 
 My player matched its earlier scores of **4,266**, **3,692** and **9,828** on three more boards, down to the screen and move on all **8,997 turns**. The old recordings each stopped replaying when a board reading went missing. I recovered 123 readings from the matching screens in the new games. Three patches totaling 4,351 bytes let the notebook replay every move from the old records and opening pictures. All six known-board checks have passed. [Score screens, patches and recordings](benchmarks/maze-bank-stairs/nearby-flower/exact-reader/independent/exit-reserve/short-rescue/three-move-detour/remaining-known/) · [Two fresh boards and their registered play order](benchmarks/maze-bank-stairs/nearby-flower/exact-reader/independent/exit-reserve/short-rescue/three-move-detour/fresh-boards/)

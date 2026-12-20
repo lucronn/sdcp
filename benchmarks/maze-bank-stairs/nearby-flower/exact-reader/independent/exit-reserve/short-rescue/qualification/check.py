@@ -9,6 +9,8 @@ from pathlib import Path
 from runpy import run_path
 import sys
 
+from PIL import Image
+
 HERE = Path(__file__).resolve().parent
 QUALIFICATION = HERE.parents[5] / "qualification"
 sys.path.insert(0, str(QUALIFICATION))
@@ -48,6 +50,31 @@ def audit_game(run):
     assert POINTS["checked_point"](files, peak["picture"], rows)["score"] == peak["value"]
 
 
+def pictured_attempts(run):
+    summary, rows, files, _ = run
+    attempts = []
+    for attempt in json.loads(files["practice.json"])["maze_attempts"]:
+        life = {k: attempt[k] for k in ("ordinal", "origin", "status")}
+        for field in ("opening", "peak", "depletion"):
+            point = attempt[field]
+            if point is None:
+                life[field] = None
+                continue
+            jpeg = files[point["image"]]
+            row = rows[point["frame"]]
+            assert sha256(jpeg).hexdigest() == row["image_sha256"] == point["sha256"]
+            with Image.open(BytesIO(jpeg)) as screen:
+                hud = POINTS["counters"](screen.convert("RGB"))
+            assert hud and hud == {key: point[key] for key in hud}
+            if row.get("hud") is not None:
+                assert row["hud"] == hud
+            life[field] = dict(frame=point["frame"], **hud)
+        attempts.append(life)
+    assert len(attempts) == summary["lives"]
+    assert max(life["peak"]["score"] for life in attempts) == summary["peak"]["score"]
+    return attempts
+
+
 def matching_turns(left, right):
     return sum(
         left[f]["image_sha256"] == right[f]["image_sha256"]
@@ -73,7 +100,7 @@ def april_reference(day, games):
     return reference
 
 
-def compare(label, records=HERE, *, ids=None):
+def compare(label, records=HERE, *, ids=None, include_attempts=False):
     day, minimum = SCHEDULE["BOARDS"][label]
     if ids is None:
         ids = SCHEDULE["identities"]()
@@ -82,6 +109,8 @@ def compare(label, records=HERE, *, ids=None):
         run = PAIR["maze_run"](f"{label}-{role}", role, day, folder=records,
                                identities=ids, allow_first_floor_pair=True)
         audit_game(run)
+        if include_attempts:
+            run[0]["attempts"] = pictured_attempts(run)
         games[role] = run
     candidate_first = SCHEDULE["roles"](label)[0] == "candidate"
     result = PAIR["compare_runs"](day, candidate_first, games["parent"], games["candidate"],
