@@ -2,6 +2,14 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Measuring the downloaded racing notebook on the Linux contest clock
+
+I ran the downloaded notebook through four public games on Linux. It served **11,888 of 11,996 scheduled replies** with zero callback errors or input timeouts. Three games reached ten minutes. Two met every condition. Blarglike finished one picture short and Asteroid Capitalist stopped **21.3 game seconds early**. Both notebook saves produced the expected file. [All four results and the clock comparison](benchmarks/racing-health/car-ink-bounds/stock-linux/) · [Original organizer files and CPU samples](benchmarks/racing-health/car-ink-bounds/stock-linux/linux-originals.tar.gz)
+
+I measured the browser and notebook separately. In the last game, Chrome's software graphics process averaged **1.53 CPU cores**, and the notebook averaged **0.013**. The observer covered 99.6% of that game's wall time. [Measurements](benchmarks/racing-health/car-ink-bounds/stock-linux/results.json) · [Registered run](https://github.com/lucronn/sdcp/issues/94#issuecomment-7924936059)
+
+![CPU use by the notebook and browser in each of the four public games](benchmarks/racing-health/car-ink-bounds/stock-linux/cpu-cores.png)
+
 ## The smaller car search on two fresh courses
 
 On course A the released player reached **351** visible points and the smaller car search reached **351**. On course B they reached **349** and **349**. I selected the smaller car search for the practice notebook. [Four scorecards and original game pictures](benchmarks/racing-health/car-ink-bounds/fresh-races/) · [Watch the measured car search](benchmarks/racing-health/car-ink-bounds/car-search.mp4) · [Registered criteria](https://github.com/lucronn/sdcp/issues/96)
