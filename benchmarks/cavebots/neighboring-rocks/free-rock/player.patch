@@ -1,0 +1,40 @@
+--- agent.py
++++ agent.py
+@@ -3137,0 +3138,34 @@
++
++
++def transient_free_rock(obs, image, point):
++    """Check the previous picture only for a marginal, unfunded target."""
++    history = getattr(obs, 'frames', None)
++    frame = getattr(obs, 'frame', None)
++    if (obs.info.get('fps') != 20 or obs.info.get('grid_frames') != 4
++            or type(frame) is not int or frame <= 0 or frame % 4
++            or not isinstance(history, (list, tuple)) or len(history) < 2):
++        return False
++    previous, latest = history[-2:]
++    if not all(isinstance(item, (list, tuple)) and len(item) == 2 for item in (previous, latest)):
++        return False
++    before, jpeg = previous
++    now, current = latest
++    if (type(before) not in (int, float) or type(now) not in (int, float)
++            or not abs(before * 20 - (frame - 1)) < 1e-5 or not abs(now * 20 - frame) < 1e-5
++            or now != obs.elapsed_s or not isinstance(jpeg, bytes)
++            or current != obs.image or jpeg == current):
++        return False
++    x, y = point
++    box = (x-6, y-6, x+7, y+7)
++    pixels = image.crop(box).load()
++    if sum(cave_rock(pixels[6+dx, 6+dy]) == 'free' for dx, dy in CAVE_BLOCK_PROBES) != 3:
++        return False
++    try:
++        size = (obs.info.get('width'), obs.info.get('height'))
++        with Image.open(BytesIO(jpeg)) as earlier, Image.open(BytesIO(current)) as present:
++            if earlier.size != size or present.size != size or earlier.format != 'JPEG':
++                return False
++        earlier = cave_image(jpeg, bands=True, requested=((y-6, y+7),))
++        return cave_tile(earlier.crop(box).load(), 6, 6) != 'free'
++    except (OSError, ValueError):
++        return False
+@@ -3482,0 +3517,2 @@
++        if energy < 3 and kind == 'free' and transient_free_rock(obs, image, point):
++            return 'skip', {}

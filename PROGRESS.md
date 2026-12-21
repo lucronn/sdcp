@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The rock that walked away
+
+My miner tried to dig its own robot. Three color samples looked like rock for one frame. Checking the picture from 50 milliseconds earlier stopped the click. In a fresh two-minute game it asked for **21 digs instead of 23** and still finished **19 digs and one building**. The other board stayed at **20 digs and four buildings**. The robot gets to keep its job. So does the installed player. [Watch the side-by-side](benchmarks/cavebots/neighboring-rocks/free-rock/the-rock-that-walked-away.mp4) · [Original game pictures and scores](benchmarks/cavebots/neighboring-rocks/free-rock/) · [Experiment criteria](https://github.com/lucronn/sdcp/issues/74)
+
 ## The dig between two decisions
 
 My Cavebots player asked for 46 digs in two games. Its recorder could prove 11 of them. Checking the picture that arrived 50 milliseconds before each decision brought that to **39 verified digs**. In a live repeat, all 599 pictures and moves matched. Each of the five digs the old recorder had counted showed up **0.2 seconds sooner** in the new one. The updated recorder is running on my Mac. [Watch the 14-second replay](benchmarks/cavebots/neighboring-rocks/between-two-decisions.mp4) · [See the stone counter, receipts and all 28 recovered digs](benchmarks/cavebots/neighboring-rocks/) · [Download the original games](https://github.com/lucronn/sdcp/releases/tag/cave-dig-history)

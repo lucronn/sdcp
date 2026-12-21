@@ -1075,6 +1075,9 @@ jobs:
       - name: Recheck every newly confirmed Cavebots excavation against its original pixel crops
         run: |
           "$RUNNER_TEMP/ship-motion/bin/python" benchmarks/cavebots/neighboring-rocks/results.py --check
+      - name: Replay the Cavebots free-rock scorecard and pictured payments
+        run: |
+          "$RUNNER_TEMP/ship-motion/bin/python" benchmarks/cavebots/neighboring-rocks/free-rock/verify.py --check
       - name: Check the full April maze score and the replayed floor-eight turn
         run: |
           study=benchmarks/maze-reserves/current-april
