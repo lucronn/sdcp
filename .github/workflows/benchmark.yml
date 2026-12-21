@@ -1072,6 +1072,9 @@ jobs:
           "$py" "$study/generator_check.py" > "$RUNNER_TEMP/cave-stroke-generator.json"
           diff -u "$study/generator/results.json" "$RUNNER_TEMP/cave-stroke-generator.json"
           "$py" "$study/selection.py"
+      - name: Recheck every newly confirmed Cavebots excavation against its original pixel crops
+        run: |
+          "$RUNNER_TEMP/ship-motion/bin/python" benchmarks/cavebots/neighboring-rocks/results.py --check
       - name: Check the full April maze score and the replayed floor-eight turn
         run: |
           study=benchmarks/maze-reserves/current-april

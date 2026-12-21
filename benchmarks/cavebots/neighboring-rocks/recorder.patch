@@ -1,0 +1,52 @@
+--- cave_excavation.py
++++ cave_excavation.py
+@@ -73,0 +74,32 @@
++    def changed_stone(self, jpeg):
++        kind, stone, votes = read_block(jpeg, self.point)
++        changed = (stone is not None and stone > self.start.stone
++                   and kind != self.kind and votes.count(self.kind) < 3)
++        return kind, stone, changed
++
++    def preceding_change(self, packet, current):
++        history = packet.get('frames')
++        fps = packet.get('fps')
++        if (not isinstance(history, (tuple, list)) or len(history) < 2
++                or type(fps) is not int or fps <= 0 or current.frame - 1 <= self.applied_frame):
++            return None
++        previous, latest = history[-2:]
++        if not all(isinstance(item, (tuple, list)) and len(item) == 2 for item in (previous, latest)):
++            return None
++        previous_time, jpeg = previous
++        now, current_jpeg = latest
++        if (type(previous_time) not in (int, float) or type(now) not in (int, float)
++                or not abs(previous_time * fps - (current.frame - 1)) < 1e-5
++                or not abs(now * fps - current.frame) < 1e-5 or now != packet['elapsed_s']
++                or current_jpeg != current.jpeg or not isinstance(jpeg, bytes)):
++            return None
++        if jpeg == current.jpeg:
++            return Seen(current.frame - 1, jpeg, current.stone)
++        try:
++            if picture_size(jpeg) != self.viewport:
++                return None
++            _, stone, changed = self.changed_stone(jpeg)
++        except (OSError, ValueError):
++            return None
++        return Seen(current.frame - 1, jpeg, stone) if changed else None
++
+@@ -86 +118 @@
+-        kind, stone, votes = read_block(jpeg, self.point)
++        kind, stone, changed = self.changed_stone(jpeg)
+@@ -88,2 +119,0 @@
+-        changed = (stone is not None and stone > self.start.stone
+-                   and kind != self.kind and votes.count(self.kind) < 3)
+@@ -92,2 +122,3 @@
+-            if self.first_change is not None:
+-                return 'excavated', (self.start, self.first_change, current)
++            earlier = self.first_change or self.preceding_change(packet, current)
++            if earlier is not None:
++                return 'excavated', (self.start, earlier, current)
+--- practice_notebook.py
++++ practice_notebook.py
+@@ -401,0 +402,2 @@
++                if self.current_observer.digs is not None:
++                    self.pending_observation['frames'] = (obs_dict.get('frames') or ())[-2:]

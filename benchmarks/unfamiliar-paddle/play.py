@@ -1,4 +1,4 @@
-"""Play an actual saved notebook. Archive the same anonymous JPEG observations the gateway sends."""
+"""Play a saved notebook and archive the original JPEG observations delivered by the gateway."""
 
 import argparse
 from hashlib import sha256
@@ -8,7 +8,7 @@ from pathlib import Path
 import sys
 
 
-def play(project, kit, notebook, output, game, minutes, day, seed_salt=None):
+def play(project, kit, notebook, output, game, minutes, day, seed_salt=None, *, published=False):
     from datetime import date
     from types import SimpleNamespace
 
@@ -26,7 +26,8 @@ def play(project, kit, notebook, output, game, minutes, day, seed_salt=None):
 
     def observed(gateway, packet, tools):
         info = packet["info"]
-        assert not {"title", "game_id", "genre"}.intersection(info)
+        if not published:
+            assert not {"title", "game_id", "genre"}.intersection(info)
         recent = []
         for elapsed, jpg in packet["frames"]:
             key = sha256(jpg).hexdigest()
@@ -57,7 +58,7 @@ def play(project, kit, notebook, output, game, minutes, day, seed_salt=None):
             practice_date=date.fromisoformat(day),
             practice_seed_salt=seed_salt,
             hash_frames=True,
-            cave_digs=False,
+            cave_digs=published and game == "cavebots",
             maze_motion=False,
             reuse_tool_catalog=True,
         )
@@ -81,6 +82,7 @@ if __name__ == "__main__":
     p.add_argument("--minutes", type=float, default=0.5)
     p.add_argument("--day", default="2026-12-19")
     p.add_argument("--seed-salt")
+    p.add_argument("--published", action="store_true", help="Record an organizer-published game with its normal info fields")
     args = p.parse_args()
     play(
         args.project,
@@ -91,4 +93,5 @@ if __name__ == "__main__":
         args.minutes,
         args.day,
         args.seed_salt,
+        published=args.published,
     )

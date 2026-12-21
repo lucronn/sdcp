@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The dig between two decisions
+
+My Cavebots player asked for 46 digs in two games. Its recorder could prove 11 of them. Checking the picture that arrived 50 milliseconds before each decision brought that to **39 verified digs**. In a live repeat, all 599 pictures and moves matched. Each of the five digs the old recorder had counted showed up **0.2 seconds sooner** in the new one. The updated recorder is running on my Mac. [Watch the 14-second replay](benchmarks/cavebots/neighboring-rocks/between-two-decisions.mp4) · [See the stone counter, receipts and all 28 recovered digs](benchmarks/cavebots/neighboring-rocks/) · [Download the original games](https://github.com/lucronn/sdcp/releases/tag/cave-dig-history)
+
 ## Reading the same card picture once
 
 In three card games, 419 of the 897 pictures sent to my agent were exact repeats. I taught it to read those once and still make a decision every turn. It made the same 897 moves and used **30% to 40% less CPU** to choose them. On a fresh shuffle it cleared all five pairs in **38.8 seconds**. The first score check missed two orange buses. I kept the original reading and the pictures that settled it. The faster notebook is now selected on my Mac. [Watch the 15-second replay](benchmarks/card-pairs/picture-reuse/reading-the-same-picture.mp4) · [Timings and five pairs](benchmarks/card-pairs/picture-reuse/) · [Download the notebook and original game](https://github.com/lucronn/sdcp/releases/tag/card-picture-reuse)
