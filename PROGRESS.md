@@ -6,7 +6,9 @@
 
 The two notebooks gave the same first **1,910 replies**. With two charge on floor 30, the previous player went down toward a battery three moves away. The revision went left onto the stairs. At **6:22.6** the screen showed floor 31 and **1,302 points**. [Watch the 12-second comparison](benchmarks/maze-last-return/one-move-to-the-stairs.mp4) · [See the decision in the full game](benchmarks/maze-last-return/full-december.mp4#t=382) · [Check the score and original game pictures](benchmarks/maze-last-return/)
 
-The ten-minute best went from **1,260 to 1,302**. The candidate answered all **2,999** scheduled turns. The other dated boards, four regular games and the rebuilt repeat determine whether this notebook is selected. [Jump to the best score](benchmarks/maze-last-return/full-december.mp4#t=382.4) · [Follow the experiment](https://github.com/lucronn/sdcp/issues/86)
+The ten-minute best went from **1,260 to 1,302**. The candidate answered all **2,999** scheduled turns. [Jump to the best score](benchmarks/maze-last-return/full-december.mp4#t=382.4) · [Follow the experiment](https://github.com/lucronn/sdcp/issues/86)
+
+The five clean ten-minute games scored **1,302** on December 11, **957** on September 14, **1,911** on June 8, **1,566** on December 21 and **700** on October 3. The four short games matched 596 of 596 consecutive pictures and replies. The rebuilt December run matched its first 1,949 of 1,949. Selected after the registered games. [Watch the rebuilt repeat](benchmarks/maze-last-return/rebuilt-repeat.mp4#t=382) · [Five-game result](benchmarks/maze-last-return/cohort.json) · [Notebook decision](benchmarks/maze-last-return/selection.json)
 
 ## Eight charge and a battery nine moves away
 

@@ -14,6 +14,10 @@ The two notebooks gave the same first **1,910 replies**. With two charge on floo
 
 Run `python live_december.py --source /path/to/unpacked-practice-source` to read both scorecards and check the recorded pixels and controls.
 
+## Notebook decision
+
+The five clean ten-minute games scored **1,302** on December 11, **957** on September 14, **1,911** on June 8, **1,566** on December 21 and **700** on October 3. The four short games matched 596 of 596 consecutive pictures and replies. The rebuilt December run matched its first 1,949 of 1,949. Selected after the registered games. [Watch the rebuilt repeat](rebuilt-repeat.mp4#t=382) · [Five-game result](cohort.json) · [Notebook decision](selection.json)
+
 ## Reproduce the archived moves
 
 From this directory, use Python 3.12, NumPy, Pillow, Polars, Git, `zstd` and the organizer's public SDK. The SDK directory contains `games.json` and the `gga/` package. The verifier builds the notebook from the portable source archive, compares its moves with the public game records, then reverses the patch and rebuilds the parent to reproduce its decision. It verifies the hash of each input photo recovered from the opening archives.
