@@ -6,7 +6,7 @@
 
 My last Breakout clip showed the first brick breaking. I went back to see whether the paddle could send the ball back. It did, at **10.50 and 12.10 seconds**. The other three balls went past. The full-speed replay shows all five, including the quiet stretch back on the start screen. [Play the full run](benchmarks/worded-game-starts/block-court/breakout/can-it-return-the-ball.mp4) · [See the five encounters](benchmarks/worded-game-starts/block-court/breakout/) · [Check the original game pictures](benchmarks/worded-game-starts/block-court/breakout/game.tar.gz)
 
-The previous notebook and the one I selected on my Mac saw the same five encounters on this seed. Each answered all 149 decisions. [Compare the two scorecards](benchmarks/worded-game-starts/block-court/breakout/contacts.json)
+The earlier keyboard-start trial and the notebook I selected on my Mac saw the same five encounters on this seed. Each answered all 149 decisions. [Compare the two scorecards](benchmarks/worded-game-starts/block-court/breakout/contacts.json)
 
 ## Steering a falling piece
 

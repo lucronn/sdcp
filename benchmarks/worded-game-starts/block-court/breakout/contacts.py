@@ -16,7 +16,7 @@ from results import Episode, read
 
 def episodes():
     for name, folder, identity in (
-        ("previous", STARTS / "bricks-trial", STARTS / "identity.json"),
+        ("keyboard_start_trial", STARTS / "bricks-trial", STARTS / "identity.json"),
         ("selected", HERE, HERE.parent / "picture-fit/identity.json"),
     ):
         yield name, Episode(folder, read(identity)["trial"])
