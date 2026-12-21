@@ -367,6 +367,12 @@ def label_recordings(media, entries, commit):
         record["original"] = (
             record["original"] or f"{GH}/blob/{commit}/{quote(record['key'])}"
         )
+    archive = "benchmarks/desktop-demos/dispatch-archive/"
+    trials = json.loads((ROOT / archive / "trials.json").read_bytes())["recordings"]
+    archived_titles = {trial["recording"]: trial["title"] for trial in trials}
+    for record in media:
+        if record["key"].startswith(archive):
+            record["title"] = archived_titles[record["key"]]
     position = {e["id"]: i for i, e in enumerate(entries)}
     media.sort(
         key=lambda r: (
@@ -396,6 +402,9 @@ def render_site(out, entries, media, milestones, issues, commit):
             f'<a data-play="{mid}" href="{records[mid]["url"]}">Play {e(records[mid]["title"])}</a>'
             for mid in entry["recordings"]
         )
+        if n > 25:
+            links = (f'<details class="all-recordings"><summary>Browse all {n} recordings</summary>'
+                     f'<div class="entry-links">{links}</div></details>')
         details.append(
             f'<details class="milestone" data-item id="{entry["id"]}"><summary>'
             f'<span>{e(entry["title"])}</span>{label}<i aria-hidden="true"></i></summary>'

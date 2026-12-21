@@ -9,6 +9,8 @@ import sys
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
+from dispatch_trials import collect
+
 PUBLIC = Path(__file__).resolve().parents[1] / "media" / "desktop-demos"
 RESEARCH = Path(__file__).resolve().parents[1] / "benchmarks" / "research-replays"
 DESKTOP = RESEARCH.parent / "desktop-demos"
@@ -52,6 +54,7 @@ def recordings(project):
 
 
 def sync(project, check):
+    collect(project.resolve(), check)
     files = list(recordings(project))
     changes = 0
     for source, target in files:

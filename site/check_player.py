@@ -48,7 +48,10 @@ def play_latest_recordings(page):
     )
     assert set(recordings) == set(manifest), (recordings, manifest)
     for recording in recordings:
-        entry.locator(f'a[data-play="{recording}"]').first.click()
+        link = entry.locator(f'a[data-play="{recording}"]').first
+        if not link.is_visible():
+            entry.locator("details.all-recordings:not([open]) > summary").click()
+        link.click()
         page.wait_for_function("""() => {
             const video = document.querySelector('dialog[open] video');
             if (video) return video.videoWidth > 0 && (video.currentTime > 0 || video.ended);

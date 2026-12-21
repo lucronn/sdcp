@@ -18,6 +18,8 @@ Run `python3 site/sync_desktop_demos.py ../sdcp` in the publishing checkout to i
 
 The release inventory reads every asset page for each public release. The GitHub work tab includes formal milestones and open issues.
 
+The same import follows the measurement links in the dispatch experiment guide and adds each documented fixture recording once. The [trial index](../benchmarks/desktop-demos/dispatch-archive/RECORDINGS.md) groups the videos by task and identifies partial captures. Archived trials retain their existing public replay links.
+
 The importer also checks the SHA-256 of each frozen desktop trial in [the archive manifest](../benchmarks/desktop-demos/archive-recordings.json) before copying its video next to its scorecard. The file-manager and document-lookup studies include the unsuccessful attempts.
 
 The Pages build checks the same manifest. Removing or replacing a listed recording stops publication and identifies the file. The scrolling study includes every original and revised attempt, the four fresh layouts and three supporting desktop checks. [Scroll trials and films](../benchmarks/desktop-demos/scrolling-shapes/)

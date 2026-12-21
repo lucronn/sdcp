@@ -309,7 +309,7 @@ button {
   border-bottom: 1px solid var(--line);
   scroll-margin-top: 15px;
 }
-.milestone summary {
+.milestone > summary {
   list-style: none;
   display: flex;
   align-items: center;
@@ -318,15 +318,15 @@ button {
   cursor: pointer;
   padding: 12px 6px 12px 0;
 }
-.milestone summary::-webkit-details-marker {
+.milestone > summary::-webkit-details-marker {
   display: none;
 }
-.milestone summary > span:first-child {
+.milestone > summary > span:first-child {
   font: 600 clamp(1.25rem, 2vw, 1.64rem) / 1.13 var(--display);
   letter-spacing: -0.012em;
 }
-.milestone summary:hover > span:first-child,
-.milestone[open] summary > span:first-child {
+.milestone > summary:hover > span:first-child,
+.milestone[open] > summary > span:first-child {
   color: var(--blue);
 }
 .has-replay {
@@ -334,7 +334,7 @@ button {
   color: var(--sub);
   white-space: nowrap;
 }
-.milestone summary i {
+.milestone > summary i {
   margin-left: auto;
   flex: none;
   width: 11px;
@@ -343,7 +343,7 @@ button {
   border-bottom: 2px solid var(--sub);
   transform: rotate(45deg) translateY(-3px);
 }
-.milestone[open] summary i {
+.milestone[open] > summary i {
   transform: rotate(225deg) translate(-1px, -1px);
 }
 .entry-body {
@@ -617,7 +617,7 @@ dialog::backdrop {
   .sections > a {
     font-size: 0.98rem;
   }
-  .milestone summary {
+  .milestone > summary {
     min-height: 56px;
     gap: 8px;
   }
@@ -640,4 +640,13 @@ dialog::backdrop {
   footer {
     gap: 6px;
   }
+}
+
+.all-recordings {
+  flex-basis: 100%;
+}
+.all-recordings > summary {
+  width: fit-content;
+  font-weight: 700;
+  cursor: pointer;
 }

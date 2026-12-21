@@ -1417,6 +1417,14 @@ I asked SDCP for 12 pixels of movement. A separate recorder measured **12.5 pixe
 
 Two words in the register named a route. The agent found that route in a second window and read the answer, **Silver**, after eleven scroll inputs. In a separate dispatch run, the pass changed after staging. The agent reread it and withheld the handoff. [Watch the document lookup](benchmarks/desktop-demos/camera-turns/document-lookup.mp4) · [Watch the changed dispatch pass](benchmarks/desktop-demos/camera-turns/revised-dispatch.mp4) · [Both archived outcomes](benchmarks/desktop-demos/camera-turns/measurements.json)
 
+## The original Linux desktop trial recordings
+
+In one set of six assignments, the agent had to look up a route in one document and report the word beside it in another. It finished three. On the styled page it stopped after **14.94 seconds** because it could not confirm the scroll. [Watch the stopped lookup](benchmarks/desktop-demos/dispatch-archive/document-lookup/document-lookup-20261207-011424-34e56ac98a.mp4) · [Watch a completed lookup](benchmarks/desktop-demos/dispatch-archive/document-lookup/document-lookup-20261207-011348-54c2b73f4d.mp4) · [Check all six results](benchmarks/desktop-demos/dispatch-archive/six-lookups.json)
+
+The archive brings together **308 original recordings** from the documented Linux desktop trials, including 67 partial captures. It covers document lookups, the dispatch desk, scrolling, the file manager and the parcel desk. [Browse by task and recorded outcome](benchmarks/desktop-demos/dispatch-archive/RECORDINGS.md) · [Measurements and original recordings](benchmarks/desktop-demos/dispatch-archive/)
+
+The five earlier file-manager recordings keep their original links. [Original control](benchmarks/desktop-demos/file-drops/layout-1-original-compositor.mp4) · [Layout 1](benchmarks/desktop-demos/file-drops/layout-1.mp4) · [Layout 2](benchmarks/desktop-demos/file-drops/layout-2.mp4) · [Layout 3](benchmarks/desktop-demos/file-drops/layout-3.mp4) · [Layout 4](benchmarks/desktop-demos/file-drops/layout-4.mp4)
+
 ## Following a lookup from a text editor into a browser
 
 I gave the agent a name to find in Mousepad. The matching line told it what to look up in Chromium. In the first six assignments it answered five and stopped once when it couldn't confirm that the page had scrolled. After a change to how it read letters on nearby lines, it answered **all six fresh assignments** on the first try. The median time from the first model request to the answer was **22.9 seconds**. [Watch a completed lookup](benchmarks/desktop-demos/document-lookups/group-2-styled-page-1.mp4) · [Watch the earlier stop](benchmarks/desktop-demos/document-lookups/group-1-styled-page-1.mp4) · [All 12 recordings and both scorecards](benchmarks/desktop-demos/document-lookups/)

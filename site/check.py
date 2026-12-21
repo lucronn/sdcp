@@ -62,6 +62,28 @@ def check_desktop_archive(checkout, tracked):
         if checksum(checkout / path) != original["sha256"]:
             raise ValueError(f"Archived recording differs from its source: {path}")
 
+    from dispatch_trials import recording_index
+    study = checkout / directory / "dispatch-archive"
+    archive = json.loads((study / "trials.json").read_bytes())
+    films = archive["recordings"]
+    assert len({row["sha256"] for row in films}) == len(films)
+    assert (study / "RECORDINGS.md").read_text() == recording_index(films)
+    example = study / "six-lookups.json"
+    assert checksum(example) in archive["measurements"].values()
+    for row in films:
+        clip = row["recording"]
+        assert clip in tracked and checksum(checkout / clip) == row["sha256"], clip
+        assert row["measurements"] and set(row["measurements"]) <= archive["measurements"].keys()
+    cohort = json.loads(example.read_bytes())
+    assert cohort["enrolled"] == len(cohort["runs"])
+    assert cohort["passed"] == sum(case["passed"] for case in cohort["runs"])
+    for case in cohort["runs"]:
+        matches = [row for row in films if case["run"] in {str(Path(s).parent) for s in row["sources"]}]
+        if case.get("replay_sha256"):
+            matches = [row for row in matches if row["sha256"] == case["replay_sha256"]]
+        assert any(record.get("passed") == case["passed"] and record.get("seconds") == case["seconds"]
+                   for row in matches for record in row["outcomes"])
+
 
 def check(root):
     catalog = json.loads((root / "catalog.json").read_bytes())

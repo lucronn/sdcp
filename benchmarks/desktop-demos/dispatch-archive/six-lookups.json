@@ -1,0 +1,199 @@
+{
+  "runs": [
+    {
+      "seed": 1030983608,
+      "presentation": "book",
+      "passed": true,
+      "viewer_exit": 0,
+      "seconds": 31.78,
+      "run": "artifacts/document-relay/20261207T011316728716Z",
+      "failures": [],
+      "score": {
+        "verified": true,
+        "presentation": "book",
+        "seed": 1030983608,
+        "instruction": "Find the exact words \"Moss Cove\" farther down the dispatch register. Its last two words are a route. Find that route farther down the rate sheet. Report the single word printed immediately after the route.",
+        "register_line": [
+          "Moss",
+          "Cove",
+          "Reed",
+          "Maple"
+        ],
+        "rate_line": [
+          "Reed",
+          "Maple",
+          "Ruby"
+        ],
+        "answer": "Ruby",
+        "decisions": 3,
+        "wheel_counts": [
+          4,
+          9
+        ],
+        "shift_px": [
+          [
+            -87,
+            -88,
+            -88,
+            -88
+          ],
+          [
+            -120,
+            -120,
+            -120,
+            -120,
+            -120,
+            -120,
+            -120,
+            -120,
+            -120
+          ]
+        ]
+      },
+      "accepted_predictions": 4,
+      "replay_sha256": "b03a5c23b652cdfa36e190bab06a82bf10b25f6204002df769ddeb406d713076",
+      "trace_sha256": "16cddd4db9df6331a7d31c0016d95e951d811ef840681f573aa83fd274eedc37"
+    },
+    {
+      "seed": 768525992,
+      "presentation": "night",
+      "passed": true,
+      "viewer_exit": 0,
+      "seconds": 35.86,
+      "run": "artifacts/document-relay/20261207T011348710155Z",
+      "failures": [],
+      "score": {
+        "verified": true,
+        "presentation": "night",
+        "seed": 768525992,
+        "instruction": "Find the exact words \"Maple Fern\" farther down the dispatch register. Its last two words are a route. Find that route farther down the rate sheet. Report the single word printed immediately after the route.",
+        "register_line": [
+          "Maple",
+          "Fern",
+          "Reed",
+          "Pine"
+        ],
+        "rate_line": [
+          "Reed",
+          "Pine",
+          "Onyx"
+        ],
+        "answer": "Onyx",
+        "decisions": 3,
+        "wheel_counts": [
+          6,
+          8
+        ],
+        "shift_px": [
+          [
+            -87,
+            -88,
+            -88,
+            -88,
+            -88,
+            -87
+          ],
+          [
+            -120,
+            -120,
+            -120,
+            -120,
+            -120,
+            -120,
+            -120,
+            -120
+          ]
+        ]
+      },
+      "accepted_predictions": 2,
+      "replay_sha256": "54c2b73f4da4bb7109dfbae2b105bebc3d694aa6250a1d3b932932a9c10e0324",
+      "trace_sha256": "5b75a8bd5ccea96779994e2e9ad9d4f7b6ac87c47947e2829f448d02b1b0701a"
+    },
+    {
+      "seed": 907271812,
+      "presentation": "html",
+      "passed": false,
+      "viewer_exit": 1,
+      "seconds": 14.94,
+      "run": "artifacts/document-relay/20261207T011424974549Z",
+      "failures": [
+        "ValueError: dispatch search stopped with wheel_unconfirmed"
+      ]
+    },
+    {
+      "seed": 306677865,
+      "presentation": "book",
+      "passed": false,
+      "viewer_exit": 1,
+      "seconds": 26.16,
+      "run": "artifacts/document-relay/20261207T011440738609Z",
+      "failures": [
+        "ValueError: dispatch search stopped with wheel_unconfirmed"
+      ]
+    },
+    {
+      "seed": 1049902988,
+      "presentation": "night",
+      "passed": false,
+      "viewer_exit": 1,
+      "seconds": 41.52,
+      "run": "artifacts/document-relay/20261207T011507144782Z",
+      "failures": [
+        "ValueError: rates search stopped with motion_unverified"
+      ]
+    },
+    {
+      "seed": 711120723,
+      "presentation": "text",
+      "passed": true,
+      "viewer_exit": 0,
+      "seconds": 30.69,
+      "run": "artifacts/document-relay/20261207T011549119511Z",
+      "failures": [],
+      "score": {
+        "verified": true,
+        "presentation": "text",
+        "seed": 711120723,
+        "instruction": "Find the exact words \"River Glen\" farther down the dispatch register. Its last two words are a route. Find that route farther down the rate sheet. Report the single word printed immediately after the route.",
+        "register_line": [
+          "River",
+          "Glen",
+          "Lake",
+          "Maple"
+        ],
+        "rate_line": [
+          "Lake",
+          "Maple",
+          "Ruby"
+        ],
+        "answer": "Ruby",
+        "decisions": 3,
+        "wheel_counts": [
+          4,
+          4
+        ],
+        "shift_px": [
+          [
+            -87,
+            -88,
+            -88,
+            -88
+          ],
+          [
+            -120,
+            -120,
+            -120,
+            -120
+          ]
+        ]
+      },
+      "accepted_predictions": 2,
+      "replay_sha256": "0dc3f0c65a53d21f6426d7e0d857f48639a9ec5cbb4b7a9ceb9fabf94d65af81",
+      "trace_sha256": "a055f7fe303ed13fbefa7f6e9660b987cd07c1f064a98d389f96411394f2fcef"
+    }
+  ],
+  "passed": 3,
+  "enrolled": 6,
+  "complete": true,
+  "sources_unchanged": true
+}
