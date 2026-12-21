@@ -23,6 +23,10 @@ async function startTracker() {
   const screen = document.getElementById("screen");
   const links = document.getElementById("player-links");
   const scope = document.getElementById("recording-scope");
+  const bookmarks = new Map([
+    ["latest", catalog.milestones[0]?.id ?? "milestones"],
+    ["latest-replay", document.querySelector(".featured")?.dataset.play ?? "replays"],
+  ]);
   const pageSize = 12;
   const labels = {
     milestones: "milestones",
@@ -124,7 +128,8 @@ async function startTracker() {
   }
 
   function route(scroll) {
-    const [id, cue] = location.hash.slice(1).split("?");
+    const [fragment, cue] = location.hash.slice(1).split("?");
+    const id = bookmarks.get(fragment) ?? fragment;
     if (media.has(id)) {
       if (!tabs.some((tab) => tab.hasAttribute("aria-current")))
         select("replays");

@@ -1,8 +1,8 @@
 # SDCP · Semantic Draw Call Projection
 
-[Open the progress tracker](https://lucronn.github.io/sdcp/) · [Browse the replay gallery](https://lucronn.github.io/sdcp/#replays) · [Follow milestone updates (Atom)](https://github.com/lucronn/sdcp/commits/main/PROGRESS.md.atom) · [Watch GPT and SDCP on the same track](https://lucronn.github.io/sdcp/#milestone-what-happens-when-the-road-waits-for-gpt)
+[Open the progress tracker](https://lucronn.github.io/sdcp/) · [Latest milestone](https://lucronn.github.io/sdcp/#latest) · [Latest replay](https://lucronn.github.io/sdcp/#latest-replay) · [Browse all replays](https://lucronn.github.io/sdcp/#replays) · [Follow milestone updates (Atom)](https://github.com/lucronn/sdcp/commits/main/PROGRESS.md.atom)
 
-[Explore the six original Linux desktop milestones](benchmarks/desktop-demos/core-gates/) · [Watch the original Linux desktop trials](https://lucronn.github.io/sdcp/#milestone-the-original-linux-desktop-trial-recordings) · [Browse working footage](https://lucronn.github.io/sdcp/#working-footage)
+[Explore the six original Linux desktop milestones](benchmarks/desktop-demos/core-gates/) · [Watch the original Linux desktop trials](https://lucronn.github.io/sdcp/#milestone-the-original-linux-desktop-trial-recordings) · [Browse working footage](https://lucronn.github.io/sdcp/#working-footage) · [Watch GPT and SDCP on the same track](https://lucronn.github.io/sdcp/#milestone-what-happens-when-the-road-waits-for-gpt)
 
 I’m building a faster way for an AI agent to use a desktop. A model can spend longer looking at a screenshot than the screen spends looking like that. SDCP reads visible changes locally and gives the model measurements it can use to choose its next move.
 

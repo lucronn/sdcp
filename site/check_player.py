@@ -62,6 +62,28 @@ def play_latest_recordings(page):
     return len(recordings)
 
 
+def check_bookmarks(page, url):
+    page.goto(url + "#latest", wait_until="domcontentloaded")
+    latest = page.locator(".latest a").get_attribute("href")
+    page.wait_for_function("id => document.getElementById(id)?.open", arg=latest[1:])
+    assert page.evaluate("location.hash") == "#latest"
+
+    page.goto(url + "#latest-replay", wait_until="domcontentloaded")
+    feature = page.locator(".featured")
+    if feature.count():
+        recording = feature.get_attribute("data-play")
+        page.wait_for_function("""id => {
+            const data = JSON.parse(document.getElementById("progress-catalog").textContent);
+            const expected = data.recordings.find(record => record.id === id);
+            const view = document.querySelector("dialog[open] video, dialog[open] img");
+            return expected && view?.src === new URL(expected.url, document.baseURI).href &&
+                (view.readyState >= 2 || view.naturalWidth > 0);
+        }""", arg=recording)
+    else:
+        page.locator('[data-section="replays"][aria-current]').wait_for()
+    assert page.evaluate("location.hash") == "#latest-replay"
+
+
 def check_recorded_moment(page, url):
     cue = page.locator('details a[data-play][href*="?t="]').first
     if not cue.count():
@@ -148,6 +170,7 @@ def check(target):
             count = play_latest_recordings(page)
             check_recorded_moment(page, url)
             check_working_footage(page, url)
+            check_bookmarks(page, url)
             assert not requests, requests
             print(f"{width}px: searched the journal and played the feature and {count} latest recordings without requesting the catalog")
             page.close()
