@@ -32,3 +32,10 @@ jobs:
           python -m pip install 'Pillow==13.0.0' 'numpy==2.5.5'
           gh release download flight-shield-recheck-evidence --pattern 'decision-pictures.tar.gz' --dir "$RUNNER_TEMP"
           python benchmarks/flight-shield-centers/evidence.py verify "$RUNNER_TEMP/decision-pictures.tar.gz"
+      - name: Recompute the Debian games when their evidence is published
+        if: hashFiles('benchmarks/flight-shield-centers/linux-pictures.sha256') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download flight-shield-recheck-evidence --pattern 'linux-full-pictures.tar.gz' --dir "$RUNNER_TEMP"
+          python benchmarks/flight-shield-centers/evidence.py verify --linux "$RUNNER_TEMP/linux-full-pictures.tar.gz"

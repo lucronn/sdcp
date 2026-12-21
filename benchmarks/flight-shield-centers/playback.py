@@ -123,8 +123,11 @@ def replay(folder, pictures, modules, deployed, hud):
     assert sum("agent_error" in r for r in turns) == receipt["agent_errors"]
     assert all(a["frame"] < b["frame"] for a, b in zip(turns, turns[1:]))
     assert all(r["grid_frames"] == 4 and r["fps"] == 20 for r in turns)
-    if receipt["decision_grid"]["unobserved_points"] == 0:
-        assert [r["frame"] for r in turns] == list(range(4, 1800, 4))
+    grid = receipt["decision_grid"]
+    observed = [r["frame"] for r in turns]
+    assert observed[0] == grid["first_frame"] and observed[-1] == grid["last_frame"]
+    if grid["unobserved_points"] == 0:
+        assert observed == list(range(observed[0], observed[-1] + 4, 4))
     if receipt["refused"] == receipt["dropped"] == 0:
         assert all(r["previous"].get("ok") and not r["previous"].get("error") and
                    not r["previous"].get("dropped") for r in turns[1:])
