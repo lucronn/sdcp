@@ -1,4 +1,4 @@
-"""Mount two pinned original games beside the unchanged public competition SDK."""
+"""Mount pinned original games beside the unchanged public competition SDK."""
 
 import json
 from hashlib import file_digest, sha256
@@ -6,8 +6,8 @@ from pathlib import Path
 from zipfile import ZipFile
 
 
-def prepare(organizer, sources, output):
-    spec = json.loads(Path(__file__).with_name("fixtures.json").read_bytes())
+def prepare(organizer, sources, output, fixture=Path(__file__).with_name("fixtures.json")):
+    spec = json.loads(fixture.read_bytes())
     with organizer.open("rb") as stream:
         assert file_digest(stream, "sha256").hexdigest() == spec["organizer"]
     output.mkdir()
@@ -55,4 +55,5 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("organizer", "sources", "output"):
         parser.add_argument(name, type=Path)
+    parser.add_argument("--fixture", type=Path, default=Path(__file__).with_name("fixtures.json"))
     prepare(**vars(parser.parse_args()))

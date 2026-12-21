@@ -14,8 +14,8 @@ from movie import font, video_writer
 from film import frames
 
 
-def render(archives, output):
-    scenes = json.loads((HERE / "story.json").read_bytes())
+def render(archives, output, story):
+    scenes = json.loads(story.read_bytes())
     with video_writer(output) as stream:
         for scene in scenes:
             ticks = list(
@@ -36,8 +36,8 @@ def render(archives, output):
             draw = ImageDraw.Draw(base)
             draw.text((38, 19), scene["heading"], font=font(36, True), fill="#fff7e5")
             for x, label, color in [
-                (40, "First trial", "#ffd486"),
-                (666, "Repair", "#83e2ce"),
+                (40, scene.get("left_label", "First trial"), "#ffd486"),
+                (666, scene.get("right_label", "Repair"), "#83e2ce"),
             ]:
                 draw.text((x, 83), label, font=font(25, True), fill=color)
             draw.text((40, 618), scene["caption"], font=font(24), fill="#fff7e5")
@@ -58,4 +58,5 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archives", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--story", type=Path, default=HERE / "story.json")
     render(**vars(parser.parse_args()))
