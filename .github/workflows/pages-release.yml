@@ -1,0 +1,14 @@
+name: Progress tracker release notification
+
+on:
+  release:
+    types: [published, edited, deleted, unpublished]
+
+permissions: {}
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Notify the default-branch publisher
+        run: echo "The public release catalog has changed."

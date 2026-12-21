@@ -1,10 +1,12 @@
-name: Publish progress tracker
+name: Deploy progress tracker from main
 
 on:
   push:
     branches: [main]
-  release:
-    types: [published, edited, deleted, unpublished]
+  workflow_run:
+    # Existing release tags may still contain the previous publisher.
+    workflows: [Progress tracker release notification, Publish progress tracker]
+    types: [completed]
   issues:
     types: [opened, edited, reopened, closed, deleted, transferred, milestoned, demilestoned]
   milestone:
@@ -22,6 +24,7 @@ permissions:
 
 jobs:
   build:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.event == 'release'
     runs-on: ubuntu-latest
     outputs:
       revision: ${{ steps.identity.outputs.revision }}
