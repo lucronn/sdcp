@@ -58,10 +58,13 @@ def decode(jpeg, side, width, y0, glyphs):
     return board
 
 
-def game(directory, name, identity):
+REGISTERED_BOARDS = {3: (623017, 840), 4: (481279, 800)}
+
+
+def game(directory, name, identity, boards=REGISTERED_BOARDS):
     receipt=read(directory/name/"result.json")
     role,side_text=name.split("-");side=int(side_text)
-    seed,width={3:(623017,840),4:(481279,800)}[side]
+    seed,width=boards[side]
     assert (receipt["role"],receipt["side"],receipt["seed"],receipt["width"],receipt["notebook"])==(role,side,seed,width,identity[role])
     ref=(directory/f"reference-{side}-{width}.jpg").read_bytes()
     y0,glyphs=reference(ref,side,width)
@@ -117,8 +120,8 @@ def game(directory, name, identity):
                 problems=sorted(set(failures+receipt["problems"])),game_s=receipt["game_s"])
 
 
-def check(directory, identity):
-    games={name:game(directory,name,identity) for name in ("parent-3","candidate-3","candidate-4","parent-4")}
+def check(directory, identity, boards=REGISTERED_BOARDS):
+    games={name:game(directory,name,identity,boards) for name in ("parent-3","candidate-3","candidate-4","parent-4")}
     for side in (3,4):
         a=read(directory/f"parent-{side}/result.json")
         b=read(directory/f"candidate-{side}/result.json")
