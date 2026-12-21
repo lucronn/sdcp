@@ -6,7 +6,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
-from build import GH, VIDEO, cmd, journal
+from build import GH, ROOT, VIDEO, checksum, cmd, journal
 
 
 class Document(HTMLParser):
@@ -42,6 +42,17 @@ class Document(HTMLParser):
             self.work_tab = None
 
 
+def check_desktop_archive(checkout, tracked):
+    directory = Path("benchmarks/desktop-demos")
+    manifest = json.loads((checkout / directory / "archive-recordings.json").read_bytes())
+    for name, original in manifest.items():
+        path = directory / name
+        if path.as_posix() not in tracked:
+            raise ValueError(f"Archived recording missing from the tracker: {path}")
+        if checksum(checkout / path) != original["sha256"]:
+            raise ValueError(f"Archived recording differs from its source: {path}")
+
+
 def check(root):
     catalog = json.loads((root / "catalog.json").read_bytes())
     document = Document()
@@ -64,6 +75,7 @@ def check(root):
         if Path(p).suffix.lower() in VIDEO
     }
     assert tracked == {f["key"] for f in films if not f["key"].startswith("https://")}
+    check_desktop_archive(ROOT, tracked)
     for record in films:
         if urlsplit(record["url"]).scheme:
             assert record["url"] == record["key"] == record["original"]

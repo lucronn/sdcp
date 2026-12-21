@@ -16,6 +16,8 @@ The release inventory reads every asset page for each public release. The GitHub
 
 The importer also checks the SHA-256 of each frozen desktop trial in [the archive manifest](../benchmarks/desktop-demos/archive-recordings.json) before copying its video next to its scorecard. The file-manager and document-lookup studies include the unsuccessful attempts.
 
+The Pages build checks the same manifest. Removing or replacing a listed recording stops publication and identifies the file. The scrolling study includes every original and revised attempt, the four fresh layouts and three supporting desktop checks. [Scroll trials and films](../benchmarks/desktop-demos/scrolling-shapes/)
+
 For an earlier study whose recordings have only local viewer links, add each original source path and its recorded SHA-256 to that manifest. Run the importer, link the files beside the measured outcomes in the journal, and run the importer again with `--check`. [Example camera and desktop recordings](../benchmarks/desktop-demos/camera-turns/)
 
 To build locally, use Python 3.11 or newer, GitHub CLI with public repository access, and FFmpeg with ffprobe. From the repository root, install `site/requirements.txt` into a virtual environment and run:
