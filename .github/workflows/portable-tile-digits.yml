@@ -37,6 +37,8 @@ jobs:
           python benchmarks/numbered-tiles/portable-digits/check_evidence.py benchmarks/numbered-tiles/portable-digits
       - name: Rebuild and score the browser digit trial and its comparison films
         run: python benchmarks/numbered-tiles/portable-digits/browser-regular/check_public.py benchmarks/numbered-tiles/portable-digits/browser-regular --hosted-linux
+      - name: Check the published notebook download and its 81 recorded SDK replies
+        run: python benchmarks/numbered-tiles/portable-digits/browser-regular/delivery/check_delivery.py benchmarks/numbered-tiles/portable-digits/browser-regular --fetch-release
       - uses: actions/upload-artifact@v6
         if: ${{ !cancelled() }}
         with:

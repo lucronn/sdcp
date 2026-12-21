@@ -6,6 +6,8 @@
 
 The first portable notebook solved **0 of 2** fresh sliding puzzles on Linux. After I added the digits from the font the game actually drew, the revised notebook solved **2 of 2**. The 3×3 finished at 4.8 game seconds with 21 confirmed moves, and the 4×4 finished at 12.2 game seconds with 58 confirmed moves. I selected the updated practice notebook. [Watch the 4×4 comparison](benchmarks/numbered-tiles/portable-digits/browser-regular/same-4x4.mp4) · [Watch the 3×3 comparison](benchmarks/numbered-tiles/portable-digits/browser-regular/same-3x3.mp4) · [All four games and the release decision](benchmarks/numbered-tiles/portable-digits/browser-regular/)
 
+I downloaded the public notebook and replayed the two games through Kaggle’s SDK on my Mac. All **81 replies** matched, including the 79 clicks and both stops. [Download this notebook](https://github.com/lucronn/sdcp/releases/download/browser-digit-reference/sdcp-contest.ipynb) · [Check every reply](benchmarks/numbered-tiles/portable-digits/browser-regular/delivery/)
+
 ## Two fresh Linux puzzles with the fonts missing
 
 I took the optional fonts away and gave both notebooks the same two new shuffles. The previous notebook solved **0 of 2**. The notebook carrying its own digit shapes solved **0 of 2**. On the 3×3 board it made 0 confirmed moves in 350 observations and ended unsolved. On the 4×4 board it made 0 confirmed moves in 350 observations and ended unsolved. The previously installed practice notebook remains selected. [Watch the 4×4 comparison](benchmarks/numbered-tiles/portable-digits/same-4x4.mp4) · [Watch the 3×3 comparison](benchmarks/numbered-tiles/portable-digits/same-3x3.mp4) · [Original screens, moves and full Linux results](benchmarks/numbered-tiles/portable-digits/#two-fresh-puzzles)
