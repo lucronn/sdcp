@@ -38,7 +38,7 @@ In four earlier paired games of the original 2048, a deeper slide search produce
 
 ## Reproduce the six-minute study
 
-Use Python 3.12 with NumPy, Pillow and Polars. To play or rebuild the notebook, use the competition's practice Python environment and a C compiler. The fixture checker reads the original 2048 checkout and verifies the bytes of all mounted game files and 36 organizer SDK files. [Original 2048 revision](https://github.com/gabrielecirulli/2048/tree/478b6ec346e3787f589e4af751378d06ded4cbbc) · [Organizer's public kit](https://www.kaggle.com/competitions/generalist-gaming-agent/data) · [Fixture identity and written rules](fixture.json)
+Use Python 3.12 with NumPy, Pillow and Polars. To reproduce the native build, use the competition's practice Python environment, a C compiler and the libjpeg-turbo development headers and library. On Ubuntu, install `build-essential` and `libjpeg-dev`. The fixture checker reads the original 2048 checkout and verifies the bytes of all mounted game files and 36 organizer SDK files. [Original 2048 revision](https://github.com/gabrielecirulli/2048/tree/478b6ec346e3787f589e4af751378d06ded4cbbc) · [Organizer's public kit](https://www.kaggle.com/competitions/generalist-gaming-agent/data) · [Fixture identity and written rules](fixture.json)
 
 ```sh
 python check.py --check

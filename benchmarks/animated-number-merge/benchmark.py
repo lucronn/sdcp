@@ -48,13 +48,20 @@ def materialize(role, target):
         RECOVERY_ID if role == "recovery" else IDS[role]
     )
     (target / "notebook.ipynb").write_bytes(rebuilt)
-    build = subprocess.run(
-        [sys.executable, "-c", builder], cwd=target, check=True, capture_output=True
+    report = builder + "\nimport json\nprint(json.dumps(results))"
+    output = subprocess.check_output(
+        [sys.executable, "-c", report], cwd=target, text=True
     )
-    assert (
-        b"Selected JPEG rows: native" in build.stdout
-        and (target / "merge_board_v1.so").is_file()
-    )
+    helpers = json.loads(output.splitlines()[-1])
+    missing = [
+        name
+        for name, built in helpers.items()
+        if not built or not (target / name).is_file()
+    ]
+    if missing:
+        raise RuntimeError(
+            f"Could not rebuild {', '.join(missing)} on {platform.platform()}"
+        )
 
 
 def worker(run, sdk, module, count):

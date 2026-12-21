@@ -441,6 +441,8 @@ jobs:
       - name: Rebuild the tile reader and verify the animated 2048 game
         working-directory: benchmarks/animated-number-merge
         run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends build-essential libjpeg-dev
           py="$RUNNER_TEMP/practice-timing/bin/python"
           "$py" check.py --check
           "$py" check.py --study recovery --check
