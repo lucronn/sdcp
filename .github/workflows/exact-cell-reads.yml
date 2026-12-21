@@ -25,8 +25,10 @@ jobs:
           python-version: '3.12'
       - name: Install the recorded image dependencies
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y libjpeg-dev fonts-dejavu-core
+          sources=/etc/apt/sources.list.d/ubuntu.sources
+          if [ ! -f "$sources" ]; then sources=/etc/apt/sources.list; fi
+          sudo apt-get -o Dir::Etc::sourcelist="$sources" -o Dir::Etc::sourceparts=- update -qq
+          sudo apt-get install -y libjpeg-dev fonts-dejavu-core ffmpeg
           python -m pip install Pillow==13.0.0 numpy
       - name: Replay the exact frozen readers and retain every timing
         run: |
