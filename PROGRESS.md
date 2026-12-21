@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## A new warehouse in 11.2 seconds
+
+Last time, the player parked every crate and the game still wanted two more rows. I fixed the win check and gave the same frozen player a warehouse it had never seen. The installed player reached one of four goals in a minute. The planner parked all four in **11.2 seconds**, with **36 walking moves and 18 pushes**. Its final Left arrow brought up the win message. [Watch the two players](benchmarks/crate-pushing/goal-check/two-warehouses.mp4) · [Four scorecards, game sources and original pictures](benchmarks/crate-pushing/goal-check/) · [Experiment record](https://github.com/lucronn/sdcp/issues/76)
+
+I selected it on my Mac after all **596 pictures and controls** matched across the four published contest games. [Check the four games](benchmarks/crate-pushing/goal-check/public-games.json) · [Download the tested notebook](https://github.com/lucronn/sdcp/releases/download/warehouse-goals-player/sdcp-contest.ipynb)
+
 ## Pushing seven crates into place
 
 My installed player got three of seven crates onto their goals in a minute. I gave the next player a way to plan its pushes from the board it could see. It won in **7.8 seconds**, with 26 steps and 12 pushes. A smaller window gave the same result. On a puzzle it had never seen, it parked **all four crates in 7.2 seconds**. The game checks for six occupied rows before declaring victory. Four crates had done all they could. I kept the previous player installed. [Watch both players](benchmarks/crate-pushing/pushing-crates.mp4) · [Scores and original pictures from all six games](benchmarks/crate-pushing/) · [Experiment record](https://github.com/lucronn/sdcp/issues/75)

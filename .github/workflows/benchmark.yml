@@ -6,6 +6,21 @@ permissions:
   contents: read
 
 jobs:
+  warehouse-goals:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: benchmarks/crate-pushing
+      - name: Replay the warehouse evidence and check the selected notebook's results
+        working-directory: benchmarks/crate-pushing/goal-check
+        run: |
+          python3 -m venv "$RUNNER_TEMP/warehouse"
+          py="$RUNNER_TEMP/warehouse/bin/python"
+          "$py" -m pip install numpy Pillow polars
+          "$py" fixtures.py
+          "$py" results.py --check
+          "$py" decision.py --check
   maze-room-lifetime:
     runs-on: ubuntu-latest
     steps:

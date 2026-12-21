@@ -14,15 +14,15 @@ from prepare import prepare
 LEVELS_SHA256 = "272928a4e7c185fdf84daa523b298750b6ff08703cb0c20d3be7eff93acc5256"
 
 
-def mount(organizer, original, levels, workspace, kit):
+def adapt_map(original, levels, workspace, index):
     fixture = json.loads((HERE / "fixture.json").read_bytes())
     pinned = fixture["games"]["original"]
     for name, digest in pinned["files"].items():
         assert sha256((original / name).read_bytes()).hexdigest() == digest
     raw = levels.read_bytes()
     assert sha256(raw).hexdigest() == LEVELS_SHA256
-    first = raw.decode().split("\n\n", 1)[0].splitlines()
-    assert first[0].strip() == "; 0"
+    first = raw.decode().split("\n\n")[index].splitlines()
+    assert first[0].strip() == f"; {index}"
     rows = first[1:]
     assert len(rows) == 10 and all(len(line) == 10 for line in rows)
     tiles = {
@@ -48,6 +48,11 @@ def mount(organizer, original, levels, workspace, kit):
     config.write_text(header + "export const levelOneMap = [\n" + grid + "\n]\n")
     pinned["files"]["constants.js"] = sha256(config.read_bytes()).hexdigest()
     fixture["viewport"] = [1050, 880]
+    return fixture
+
+
+def mount(organizer, original, levels, workspace, kit):
+    fixture = adapt_map(original, levels, workspace, 0)
     config_path = workspace / "transfer-fixture.json"
     config_path.write_text(json.dumps(fixture, indent=2) + "\n")
     prepare(organizer, workspace, kit, config_path)

@@ -6,7 +6,7 @@ I’m building a faster way for an AI agent to use a desktop. A model can spend 
 
 On Linux, SDCP gets window geometry and changed regions from the compositor and requests pixels when it needs to read an area. In a game that supplies only screenshots, a local reader measures what’s visible in the frame. In the racing comparison, GPT chooses the controls. In the maze and mining demos, the competition notebook chooses them with rules you can check against the replay.
 
-**Seven crates in 7.8 seconds.** My installed player parked three crates in a minute. The new one parked all seven in 12 pushes. On a fresh four-crate puzzle, the replay caught a problem with how the game declares a win. [Watch both players](https://lucronn.github.io/sdcp/#milestone-pushing-seven-crates-into-place) · [Read the six scorecards](benchmarks/crate-pushing/)
+**A fresh warehouse in 11.2 seconds.** My installed player reached one of four goals in a minute. The crate planner read the new board and parked all four in 18 pushes. On the original seven-crate puzzle it won in 7.8 seconds. [Watch the fresh board](https://lucronn.github.io/sdcp/#milestone-a-new-warehouse-in-11-2-seconds) · [Watch the original comparison](https://lucronn.github.io/sdcp/#milestone-pushing-seven-crates-into-place) · [Check the scores](benchmarks/crate-pushing/goal-check/)
 
 **Did the dig actually finish?** My recorder could verify 11 of 46 dig requests. Checking the game picture that arrived 50 milliseconds before the next decision raised that to 39. [Watch the 14-second example](https://lucronn.github.io/sdcp/#milestone-the-dig-between-two-decisions) · [Check the original game pictures](benchmarks/cavebots/neighboring-rocks/)
 
