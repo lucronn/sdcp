@@ -14,6 +14,8 @@ Daniel’s memory game draws a hand big enough to hide several cards. My first p
 
 The final player reproduced all 299 fruit controls and all 299 emoji controls from the previous notebook. Pooling the visible centers of a column restored the original emoji clicks. In four live public competition games, all 596 pictures and controls matched the installed notebook’s recordings. The source suite passed 436 tests. [Earlier game replays](previous-cards.json) · [Four-game results](results.json) · [Test output](source-tests.txt) · [Notebook frozen before the fresh run](https://github.com/lucronn/sdcp/issues/71#issuecomment-7904768816)
 
+The same frozen notebook subsequently cleared an unseen shuffle in a smaller window and became the selected Mac notebook. [Independent comparison and installation](smaller-board/)
+
 ## How the pairs were counted
 
 The grader checks the actual pictures delivered by the organizer. It requires acknowledged clicks at two distinct card locations. Both cards must have shown their backs before their clicks. The first face must still be pictured when the second card is selected. Two consecutive pictures must then show matching printed shapes and colors, followed by two pictures with both original squares empty. A card can keep falling after it leaves its square. Times in the table refer to the first empty picture in each confirmed pair. The game provides no numeric score. [Picture grader](pictured_matches.py) · [Clocks and complete control replays](results.json)

@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Five pairs in a smaller window
+
+I gave the old notebook and the challenger the same shuffle in a smaller window. The old one studied the deck chooser for a minute. The challenger picked a deck in **0.8 seconds** and cleared **all five pairs in 38.2 seconds**. I installed that notebook on my Mac. The first thumbnail check counted four, so I published the original pictures of all five. [Watch both players](benchmarks/card-pairs/deck-choice/playing/smaller-board/same-shuffle.mp4) · [See the five pairs](benchmarks/card-pairs/deck-choice/playing/smaller-board/five-pairs.jpg) · [Scorecards, original runs and installation](benchmarks/card-pairs/deck-choice/playing/smaller-board/)
+
 ## Getting the hand out of the way
 
 My first player picked a deck, then stared at its own hand for a minute. I moved the pointer to the margin so it could see all ten cards. Then two matching buses fell through the next row. Waiting for the row to clear got it from **zero of five pairs to all five in 31.2 seconds**. On a fresh shuffle it found all five in **38.2 seconds**. [Watch the 15-second comparison](benchmarks/card-pairs/deck-choice/playing/clearing-the-hand.mp4) · [Every pair and the attempts that stopped early](benchmarks/card-pairs/deck-choice/playing/) · [Experiment record](https://github.com/lucronn/sdcp/issues/71)

@@ -15,7 +15,7 @@ from pictured_matches import (
     CENTERS,
     centered_face,
     native_point,
-    same_icons,
+    printed_icons,
     score,
     vacant,
 )
@@ -29,7 +29,9 @@ sys.path.insert(0, str(CARDS.parent / "animated-number-merge/early-turns"))
 from check_archive import inspect
 
 
-def pictured(folder, measurement, observations):
+def pictured(
+    folder, measurement, observations, native_faces=False, center_native=False
+):
     with gzip.open(folder / "pictures.json.gz", "rt") as stream:
         packets = json.load(stream)
     index = {
@@ -89,7 +91,11 @@ def pictured(folder, measurement, observations):
             )
         for frame in (exposed, exposed + 1):
             view = photo(frame)
-            assert same_icons(centered_face(view, a), centered_face(view, b))
+            assert printed_icons(
+                centered_face(view, a, native_faces),
+                centered_face(view, b, native_faces),
+                center_native,
+            )
         for frame in (cleared, cleared + 1):
             view = photo(frame)
             assert vacant(centered_face(view, a)) and vacant(centered_face(view, b))

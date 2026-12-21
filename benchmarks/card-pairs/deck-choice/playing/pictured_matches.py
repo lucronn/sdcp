@@ -30,8 +30,15 @@ def native_point(x, y, size):
     return round(x * w / 960), round(y * h / 800)
 
 
-def centered_face(pic, i):
+def centered_face(pic, i, native=False):
     x, y = CENTERS[i]
+    if native:
+        cx, cy = native_point(x, y, pic.size)
+        radius = round(47 * pic.width / 960)
+        return np.asarray(
+            pic.crop((cx - radius, cy - radius, cx + radius, cy + radius)),
+            dtype=np.int16,
+        )
     patch = pic.crop(
         (
             *native_point(x - 47, y - 47, pic.size),
@@ -57,7 +64,26 @@ def vacant(patch):
     return np.max(np.abs(patch - 230)) <= 15
 
 
-def score(archive, save=None):
+def printed_icons(a, b, center_native=False):
+    if same_icons(a, b):
+        return True
+    if not center_native:
+        return False
+    ink_a = np.argwhere(a.min(axis=2) > 220)
+    ink_b = np.argwhere(b.min(axis=2) > 220)
+    if not len(ink_a) or not len(ink_b):
+        return False
+    # Use the measured centers of the two printed shapes. A large displacement
+    # is an animation or a different icon, not pixel rounding.
+    dy, dx = np.rint(ink_b.mean(axis=0) - ink_a.mean(axis=0)).astype(int)
+    if max(abs(dx), abs(dy)) > 2:
+        return False
+    h, w = a.shape[:2]
+    return same_icons(a[2:-2, 2:-2], b[2 + dy : h - 2 + dy, 2 + dx : w - 2 + dx])
+
+
+def score(archive, save=None, native_faces=False, center_native=False):
+    assert not center_native or native_faces
     with tarfile.open(archive) as source:
         packets = json.load(source.extractfile("pictures.json"))
         rows = [json.loads(x) for x in source.extractfile("turns.jsonl")]
@@ -102,6 +128,13 @@ def score(archive, save=None):
             assert frame.size == size
             return [centered_face(frame.convert("RGB"), i) for i in range(len(CENTERS))]
 
+    @lru_cache(maxsize=320)
+    def face(key, cell):
+        if not native_faces:
+            return patches(key)[cell]
+        with Image.open(io.BytesIO(data[key])) as frame:
+            return centered_face(frame.convert("RGB"), cell, native=True)
+
     # An unoccluded part of the top row of the first player's original covered board.
     reference = Path(__file__).resolve().parent / "opening-only" / "finish.jpg"
     with Image.open(reference) as ref:
@@ -132,7 +165,7 @@ def score(archive, save=None):
             for t, cell in ((first, a), (second, b))
         ):
             continue
-        earlier_face = patches(index[second])[a]
+        earlier_face = face(index[second], a)
         next_card = clicks[j + 1][0] if j + 1 < len(clicks) else last_frame
         # Two matching faces must appear before the next choice. Their falling
         # animation can finish after play advances elsewhere on the board.
@@ -142,7 +175,10 @@ def score(archive, save=None):
         prev_same = prev_empty = False
         for t in range(second + 1, stop + 1):
             cells = patches(index[t])
-            same = same_icons(cells[a], cells[b]) and same_icons(earlier_face, cells[a])
+            first_face = face(index[t], a)
+            same = printed_icons(
+                first_face, face(index[t], b), center_native
+            ) and printed_icons(earlier_face, first_face, center_native)
             if exposed is None and t <= next_card and prev_same and same:
                 exposed = t - 1
             empty = exposed is not None and vacant(cells[a]) and vacant(cells[b])
@@ -195,4 +231,14 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive", type=Path)
     parser.add_argument("--save", type=Path)
+    parser.add_argument(
+        "--native-faces",
+        action="store_true",
+        help="Compare printed icons at original camera resolution",
+    )
+    parser.add_argument(
+        "--center-native",
+        action="store_true",
+        help="Compare the original printed shapes at their measured ink centers",
+    )
     print(json.dumps(score(**vars(parser.parse_args())), indent=2))
