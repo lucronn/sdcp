@@ -463,6 +463,10 @@ jobs:
           PYTHONPATH="$RUNNER_TEMP/early-merge" "$py" -m unittest discover -s early-turns -p 'test_early_merge.py'
           "$py" early-turns/saved_check.py "$RUNNER_TEMP/early-merge"
           "$py" early-turns/verify.py --check
+          "$py" early-turns/full-board/banner.py
+          "$py" early-turns/full-board/qualify.py --check
+          "$py" early-turns/full-board/winning_move.py --check > /dev/null
+          "$py" early-turns/full-board/roster.py --check
       - name: Replay the floor 53 exit and floor 54 charge
         run: |
           study=benchmarks/maze-bank-stairs

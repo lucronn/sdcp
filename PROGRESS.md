@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Winning 2048 with the same arrows, 6.8 seconds sooner
+
+I gave two players the same board. They chose the same **1,114 arrows** and both won with **22,044 points**. One waited for each animation to finish. The other moved early 34 times when every possible new tile called for the same arrow. Its win message appeared at **9:48.15**, against **9:54.95**. I installed that version on my Mac after both players reproduced every recorded decision. [Watch the side-by-side](benchmarks/animated-number-merge/early-turns/full-board/full-board.mp4) · [Scores and original pictures](benchmarks/animated-number-merge/early-turns/full-board/) · [Download the tested notebook](https://github.com/lucronn/sdcp/releases/download/animated-2048-full-board/sdcp-contest.ipynb)
+
 ## The two moves that made 2,048
 
 At **9:46.00**, the notebook pressed Left to join two 512 tiles. Six tenths of a second later it pressed Down, joining two 1,024s. The original game showed **2,048** in the bottom-left square and **22,044 points** at the top. The 11-second replay slows down those last two moves. [Watch the finish](benchmarks/animated-number-merge/early-turns/full-board/two-winning-moves.mp4) · [Three original board readings and the arrows](benchmarks/animated-number-merge/early-turns/full-board/winning-moves.json) · [Final screen](benchmarks/animated-number-merge/early-turns/full-board/early/finish.jpg)

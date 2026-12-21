@@ -123,6 +123,9 @@ if __name__ == "__main__":
     proof = winning_moves(HERE / "early")
     if args.check:
         assert proof == json.loads((HERE / "winning-moves.json").read_bytes())
+        assert winning_moves(HERE / "recovery") == json.loads(
+            (HERE / "recovery" / "winning-moves.json").read_bytes()
+        )
     if args.archive:
         if not args.output:
             p.error("Supply --output with --archive")

@@ -88,11 +88,12 @@ def worker(run, sdk, module, count, compare_until_change=False):
         return pictures[key]
 
     info = samples[0]["info"]
+    clock_seconds = info["remaining_s"] + samples[0]["seconds"]
     catalog = tools(info["width"], info["height"])
     packets = []
     for sample, row in zip(samples, rows, strict=True):
         assert (sample["image"], sample["frame"]) == (row["image_sha256"], row["frame"])
-        current_info = dict(info, remaining_s=round(360 - row["seconds"], 6))
+        current_info = dict(info, remaining_s=round(clock_seconds - row["seconds"], 6))
         packets.append(
             Observation(
                 image=jpeg(sample["image"]),

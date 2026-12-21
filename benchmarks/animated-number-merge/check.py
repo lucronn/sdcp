@@ -72,7 +72,7 @@ def classify_move(interval):
     return "different transition", 0
 
 
-def summarize(rows):
+def summarize(rows, seconds=360):
     frames = [r["frame"] for r in rows]
     assert frames == sorted(set(frames))
     assert all(
@@ -100,10 +100,11 @@ def summarize(rows):
         for value in row["board"]:
             if value:
                 first.setdefault(value, row["frame"])
+    scheduled = range(4, round(seconds * 20), 4)
     return {
         "decisions": len(rows),
-        "expected_decisions": 1799,
-        "missing_frames": sorted(set(range(4, 7200, 4)) - set(frames)),
+        "expected_decisions": len(scheduled),
+        "missing_frames": sorted(set(scheduled) - set(frames)),
         "arrows": len(actions),
         "waits": len(rows) - len(actions),
         "waits_on_unreadable_boards": sum(
@@ -183,7 +184,11 @@ if __name__ == "__main__":
             json.dumps(r, separators=(",", ":")).encode() + b"\n" for r in records
         )
         args.write_journal.write_bytes(gzip.compress(raw, mtime=0))
-    summary = summarize(records)
+    receipt = (args.run or args.study) / "practice.json"
+    seconds = (
+        60 * json.loads(receipt.read_bytes())["minutes"] if receipt.is_file() else 360
+    )
+    summary = summarize(records, seconds)
     encoded = json.dumps(summary, indent=2) + "\n"
     if args.check:
         assert json.loads(encoded) == json.loads(

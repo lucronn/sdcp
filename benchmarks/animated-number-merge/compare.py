@@ -13,7 +13,7 @@ from check import confirmed
 HERE = Path(__file__).resolve().parent
 
 
-def game(folder, identity):
+def game(folder, identity, seconds=360):
     record = json.loads((folder / "gateway.json").read_bytes())
     visual = json.loads((folder / "finish.json").read_bytes())
     with gzip.open(folder / "boards.jsonl.gz", "rb") as stream:
@@ -41,8 +41,8 @@ def game(folder, identity):
         "game_seconds": record["seconds"],
         "raw_score": record["raw_score"],
         "complete": (
-            [r["frame"] for r in rows] == list(range(4, 7200, 4))
-            and record["seconds"] == 360
+            [r["frame"] for r in rows] == list(range(4, round(20 * seconds), 4))
+            and record["seconds"] == seconds
             and record["wall_capped_s"] is None
         ),
         "clean_controls": (
