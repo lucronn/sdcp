@@ -8,6 +8,7 @@ import subprocess
 from PIL import Image, ImageChops, ImageDraw, ImageFont, ImageStat
 from verify_live import reference
 
+ORIGINAL_LABELS = ("First portable notebook", "Browser digit reference")
 WIDTH, HEIGHT, TILE = 920, 516, 328
 PANELS = [(66, 100), (526, 100)]
 
@@ -37,7 +38,7 @@ def caption(row, count, side):
     return f"{count} confirmed move{'s' if count!=1 else ''}   /   {action}"
 
 
-def frames(live, side):
+def frames(live, side, labels=ORIGINAL_LABELS):
     width = {3:840,4:800}[side]
     runs = [rows(live,role,side) for role in ("parent","candidate")]
     y,_ = reference((live/f"reference-{side}-{width}.jpg").read_bytes(),side,width)
@@ -52,7 +53,7 @@ def frames(live, side):
         pen.text((35,20),f"Fifteen  /  {side} x {side}",font=fonts[30],fill="#f5f4ef")
         pen.text((882,28),f"Game clock   {live_clock:.1f} s",font=fonts[22],fill="#dbe5ed",anchor="ra")
         pen.line((459,72,459,478),fill="#43505b")
-        for i,(role,row,label) in enumerate(zip(("parent","candidate"),(left,right),("First portable notebook","Browser digit reference"))):
+        for i,(role,row,label) in enumerate(zip(("parent","candidate"),(left,right),labels)):
             if prior[i] is not None and row["board"]!=prior[i]["board"]:
                 confirmed[i]+=1
             prior[i]=row
@@ -64,24 +65,24 @@ def frames(live, side):
         yield canvas
 
 
-def render(live, side, target):
+def render(live, side, target, labels=ORIGINAL_LABELS):
     args=["ffmpeg","-hide_banner","-loglevel","error","-y","-f","rawvideo","-pix_fmt","rgb24",
           "-s",f"{WIDTH}x{HEIGHT}","-r","5","-i","pipe:0","-an","-c:v","libx264","-pix_fmt","yuv420p",
           "-crf","18","-movflags","+faststart",str(target)]
     with subprocess.Popen(args,stdin=subprocess.PIPE) as writer:
-        for canvas in frames(live,side):
+        for canvas in frames(live,side,labels):
             writer.stdin.write(canvas.tobytes())
         writer.stdin.close()
         if writer.wait():
             raise RuntimeError("FFmpeg could not encode the two game views")
 
 
-def verify(live, side, target):
+def verify(live, side, target, labels=ORIGINAL_LABELS):
     args=["ffmpeg","-v","error","-i",str(target),"-f","rawvideo","-pix_fmt","rgb24","pipe:1"]
     maximum=0
     count=0
     with subprocess.Popen(args,stdout=subprocess.PIPE) as decoder:
-        for expected in frames(live,side):
+        for expected in frames(live,side,labels):
             raw = decoder.stdout.read(WIDTH*HEIGHT*3)
             assert len(raw)==WIDTH*HEIGHT*3
             actual=Image.frombytes("RGB",(WIDTH,HEIGHT),raw)

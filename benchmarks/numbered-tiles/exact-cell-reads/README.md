@@ -14,6 +14,6 @@ The released notebook and the candidate gave the same 79 clicks and two stops on
 | Numbered-board reader, total CPU | 88.50 ms | 52.31 ms | 317.80 ms | 130.92 ms |
 | First reply, elapsed time | 60.82 ms | 60.99 ms | 123.73 ms | 123.42 ms |
 
-Each process saw 22 pictures on the smaller board or 59 on the larger one. The timed runs used the Linux environment without the optional named fonts. Both notebooks read all 32 archived positions in both font environments, including the eight reserved pictures. The speed criteria qualify the candidate for the two registered fresh shuffles. The published download still points to the notebook that passed the earlier live games.
+Each process saw 22 pictures on the smaller board or 59 on the larger one. The timed runs used the Linux environment without the optional named fonts. Both notebooks read all 32 archived positions in both font environments, including the eight reserved pictures. The candidate qualified for the two registered fresh shuffles. Both notebooks subsequently solved both of them using the same 121 moves. I selected the faster reader. [Fresh game results and both replays](fresh-shuffles/)
 
 The first setup attempt stopped while importing the organizer’s protocol, before any timed turns. The completed run used the same frozen notebooks and the missing, hash-verified dependency. [Original timings for every turn](linux-first.json) · [Completed Linux run](https://github.com/lucronn/sdcp/actions/runs/50868039382) · [First setup log](https://github.com/lucronn/sdcp/actions/runs/50867935508)

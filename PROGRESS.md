@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Two new shuffles for the faster tile reader
+
+Both notebooks solved two fresh Linux puzzles with the same **27 moves on the 3×3** and **94 moves on the 4×4**. I checked every move against the next picture. They finished at the same game times, 6.0 and 19.4 seconds. On the earlier timed recordings, the new reader used **18% and 33% less decision CPU**. I selected it for the practice notebook. [Watch the 4×4](benchmarks/numbered-tiles/exact-cell-reads/fresh-shuffles/same-4x4.mp4) · [Watch the 3×3](benchmarks/numbered-tiles/exact-cell-reads/fresh-shuffles/same-3x3.mp4) · [All four game results and the original pictures](benchmarks/numbered-tiles/exact-cell-reads/fresh-shuffles/)
+
 ## Reading the same puzzle tiles with less CPU
 
 On a recorded 4×4 sliding puzzle, 898 of 944 tile readings saw pixels the player had already read. Remembering those readings cut the CPU time for all 59 decisions from **493 ms to 331 ms**, a **33% reduction**. On the 3×3 puzzle it went from **162 ms to 133 ms**, down **18%**. The player made the same 79 clicks and stopped on the same two solved boards in all nine paired Linux runs.

@@ -34,6 +34,8 @@ jobs:
           python "$study/check_measurements.py" "$study" "$study/linux-first.json"
           python "$study/measure.py" "$study" "$RUNNER_TEMP/timings.json"
           python "$study/check_measurements.py" "$study" "$RUNNER_TEMP/timings.json"
+      - name: Recheck both new puzzle films against every original picture
+        run: python benchmarks/numbered-tiles/exact-cell-reads/fresh-shuffles/check.py benchmarks/numbered-tiles/exact-cell-reads/fresh-shuffles
       - uses: actions/upload-artifact@v6
         if: always()
         with:
