@@ -64,7 +64,7 @@ def materialize(role, target):
         )
 
 
-def worker(run, sdk, module, count):
+def worker(run, sdk, module, count, compare_until_change=False):
     sys.path[:0] = [str(module), str(sdk)]
     import agent
     from gga.protocol import Observation, tools
@@ -108,13 +108,24 @@ def worker(run, sdk, module, count):
     elapsed = 0
     digest = sha256()
     cache = getattr(agent, "read_rgb_merge_tile", None)
-    for obs, row in zip(packets, rows, strict=True):
+    for index, (obs, row) in enumerate(zip(packets, rows, strict=True)):
         start = thread_time_ns()
         action = player.step(obs, catalog)
         elapsed += thread_time_ns() - start
-        assert [action.tool, action.params] == [row["tool"], row["params"]], row[
-            "frame"
-        ]
+        actual, recorded = [action.tool, action.params], [row["tool"], row["params"]]
+        if actual != recorded:
+            if not compare_until_change:
+                raise AssertionError(f"Control differs at frame {row['frame']}")
+            return {
+                "matching_prefix": index,
+                "first_change": {
+                    "frame": row["frame"],
+                    "seconds": row["seconds"],
+                    "picture": row["image_sha256"],
+                    "recorded": recorded,
+                    "replayed": actual,
+                },
+            }
         digest.update(
             json.dumps(
                 [row["frame"], action.tool, action.params],
@@ -123,6 +134,8 @@ def worker(run, sdk, module, count):
             ).encode()
             + b"\n"
         )
+    if compare_until_change:
+        return {"matching_prefix": len(rows), "first_change": None}
     return {
         "frames": len(rows),
         "cpu_ms": elapsed / 1e6,
@@ -181,10 +194,19 @@ if __name__ == "__main__":
     parser.add_argument("run", type=Path, help="Extracted original game record")
     parser.add_argument("sdk", type=Path, help="Organizer directory containing gga/")
     parser.add_argument("--worker", type=Path)
+    parser.add_argument(
+        "--compare-until-change",
+        action="store_true",
+        help="Stop at the first different control on the recorded inputs",
+    )
     parser.add_argument("--count", type=int, default=0)
     args = parser.parse_args()
     run, sdk = args.run.resolve(), args.sdk.resolve()
+    if args.compare_until_change and not args.worker:
+        parser.error("--compare-until-change requires --worker")
     result = (
-        worker(run, sdk, args.worker, args.count) if args.worker else compare(run, sdk)
+        worker(run, sdk, args.worker, args.count, args.compare_until_change)
+        if args.worker
+        else compare(run, sdk)
     )
     print(json.dumps(result, indent=2))

@@ -38,22 +38,25 @@ def glyphs(strip):
     ]
     if len(panels) != 2:
         return []
-    boxes = []
-    for panel in panels:
-        ink = pixels[29:54, panel[0] + 4 : panel[-1] - 3].min(axis=2) > 218
-        chars = []
-        for cols in runs(np.flatnonzero(ink.any(axis=0))):
-            digit = ink[:, cols[0] : cols[-1] + 1]
-            ys = np.flatnonzero(digit.any(axis=1))
-            if not (6 <= len(cols) <= 18 and 14 <= ys[-1] - ys[0] + 1 <= 22):
-                return []
-            digit = digit[ys[0] : ys[-1] + 1]
-            normalized = Image.fromarray(np.uint8(digit) * 255).resize(
-                (16, 22), Image.Resampling.BILINEAR
-            )
-            chars.append(np.asarray(normalized) >= 128)
-        boxes.append(chars)
-    return boxes
+    return [
+        panel_glyphs(pixels[29:54, g[0] + 4 : g[-1] - 3].min(axis=2) > 218)
+        for g in panels
+    ]
+
+
+def panel_glyphs(ink):
+    chars = []
+    for cols in runs(np.flatnonzero(ink.any(axis=0))):
+        digit = ink[:, cols[0] : cols[-1] + 1]
+        ys = np.flatnonzero(digit.any(axis=1))
+        if not (6 <= len(cols) <= 18 and 14 <= ys[-1] - ys[0] + 1 <= 22):
+            return []
+        digit = digit[ys[0] : ys[-1] + 1]
+        normalized = Image.fromarray(np.uint8(digit) * 255).resize(
+            (16, 22), Image.Resampling.BILINEAR
+        )
+        chars.append(np.asarray(normalized) >= 128)
+    return chars
 
 
 def templates():
@@ -69,27 +72,33 @@ def templates():
     return models
 
 
-def reading(strip, models):
-    result = []
-    for panel in glyphs(strip):
-        digits = []
-        for mask in panel:
-            distances = sorted(
-                (
-                    min(
-                        np.count_nonzero(mask ^ m) / np.count_nonzero(mask | m)
-                        for m in masks
-                    ),
-                    value,
-                )
-                for value, masks in models.items()
+def read_digits(panel, models):
+    digits = []
+    for mask in panel:
+        distances = sorted(
+            (
+                min(
+                    np.count_nonzero(mask ^ m) / np.count_nonzero(mask | m)
+                    for m in masks
+                ),
+                value,
             )
-            if distances[0][0] > 0.20 or distances[1][0] - distances[0][0] < 0.045:
-                return None
-            digits.append(distances[0][1])
-        if not digits:
+            for value, masks in models.items()
+        )
+        if distances[0][0] > 0.20 or distances[1][0] - distances[0][0] < 0.045:
             return None
-        result.append(int("".join(digits)))
+        digits.append(distances[0][1])
+    if not digits:
+        return None
+    return int("".join(digits))
+
+
+def panel_readings(strip, models):
+    return [read_digits(panel, models) for panel in glyphs(strip)]
+
+
+def reading(strip, models):
+    result = panel_readings(strip, models)
     return result[0] if len(result) == 2 and result[0] == result[1] else None
 
 

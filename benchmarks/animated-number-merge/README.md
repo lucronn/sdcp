@@ -1,5 +1,7 @@
 # Animated 2048 on the contest clock
 
+On a second starting board the grid repair scored **11,444** and the installed player scored **4,020**. Their first different action came after 654 matching turns on identical pictures. The control missed one scheduled turn later in the game, so I kept the existing Mac notebook. [Second-board comparison and selection record](second-board/) · [Watch the 23-second replay](second-board/second-board.mp4)
+
 The grid recovery trial reached **11,448 points** and a **1,024 tile**. The installed notebook reached **1,872 points** and a **256 tile**. Each played the same starting board for six minutes and answered every turn. Neither reached 2,048. [Watch the 16-second comparison](grid-recovery.mp4) · [Both scorecards](comparison.json) · [Repaired player's final screen](recovery/finish.jpg)
 
 | Mac practice game | Points on screen | Largest final tile | Acknowledged arrows | Decisions delivered |
@@ -7,7 +9,7 @@ The grid recovery trial reached **11,448 points** and a **1,024 tile**. The inst
 | Installed | 1,872 | 256 | 141 | 1,799 / 1,799 |
 | Grid recovery | 11,448 | 1,024 | 666 | 1,799 / 1,799 |
 
-The starting JPEGs matched. The two live runs first showed different animation frames at 3.0 seconds. Replaying the repair's own pictures reproduced all 1,799 controls and confirmed it restored the grid at 2:17.6 and 2:19.0. The trial crossed the registered one-board threshold. Independent games are the next selection test. [Live control comparison](comparison.json) · [Two restored grids](recovery/confirmed-grids.json) · [Replay checker](recoveries.py)
+The starting JPEGs matched. The two live runs first showed different animation frames at 3.0 seconds. Replaying the repair's own pictures reproduced all 1,799 controls and confirmed it restored the grid at 2:17.6 and 2:19.0. The trial crossed the registered threshold to play an independent board. [Live control comparison](comparison.json) · [Two restored grids](recovery/confirmed-grids.json) · [Replay checker](recoveries.py)
 
 The installed notebook stopped with five empty squares. The original game kept running and the contest gateway kept sending pictures. From 1:11.4 to the end of the six-minute game, 1,443 consecutive decisions showed the exact same JPEG. [Final game picture](finish.jpg) · [Game receipt](gateway.json) · [Conditions registered before play](https://github.com/lucronn/sdcp/issues/70)
 

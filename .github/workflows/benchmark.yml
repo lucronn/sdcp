@@ -448,11 +448,17 @@ jobs:
           "$py" check.py --study recovery --check
           "$py" verify_study.py
           "$py" compare.py --check
+          for game in second-board/{installed,recovery} second-board/date-only/{installed,recovery}; do
+            "$py" check.py --study "$game" --check
+          done
+          "$py" second_board.py --check
           "$py" -c 'from pathlib import Path; import sys; from benchmark import materialize; materialize("trial", Path(sys.argv[1]))' "$RUNNER_TEMP/number-merge"
           PYTHONPATH="$RUNNER_TEMP/number-merge" "$py" test_face_cache.py
           "$py" -c 'from pathlib import Path; import sys; from benchmark import materialize; materialize("recovery", Path(sys.argv[1]))' "$RUNNER_TEMP/grid-recovery"
           PYTHONPATH="$RUNNER_TEMP/grid-recovery" "$py" test_grid_recovery.py
           "$py" stall.py "$RUNNER_TEMP/grid-recovery" --check recovery
+          "$py" agreed_moves.py "$RUNNER_TEMP/grid-recovery" recovery --check second-board/animation/first-board.json > /dev/null
+          "$py" agreed_moves.py "$RUNNER_TEMP/grid-recovery" second-board/recovery --check second-board/animation/second-board.json > /dev/null
       - name: Replay the floor 53 exit and floor 54 charge
         run: |
           study=benchmarks/maze-bank-stairs

@@ -4,6 +4,7 @@ import argparse
 import json
 import subprocess
 import tarfile
+from contextlib import contextmanager
 from functools import lru_cache
 from io import BytesIO
 from pathlib import Path
@@ -22,13 +23,14 @@ def font(size, bold=False):
     )
 
 
-def selected_images(archive, requested):
+def selected_images(archive, requested, *, decisions_only=False):
     with tarfile.open(archive) as source:
         samples = json.load(source.extractfile("pictures.json"))
         frame_hashes = {}
         for sample in samples:
-            for elapsed, key in sample["recent"]:
-                frame_hashes[round(elapsed * 20)] = key
+            if not decisions_only:
+                for elapsed, key in sample["recent"]:
+                    frame_hashes[round(elapsed * 20)] = key
             frame_hashes[sample["frame"]] = sample["image"]
         assert all(t in frame_hashes for t in requested)
         hashes = {frame_hashes[t] for t in requested}
@@ -53,6 +55,45 @@ def canvas(title, subtitle, left, right):
     draw.text((130, 123), left, font=font(26, True), fill=GOLD)
     draw.text((756, 123), right, font=font(26, True), fill=MINT)
     return im
+
+
+@contextmanager
+def video_writer(output):
+    cmd = [
+        "ffmpeg",
+        "-v",
+        "error",
+        "-y",
+        "-f",
+        "rawvideo",
+        "-pix_fmt",
+        "rgb24",
+        "-s",
+        "1280x720",
+        "-r",
+        "20",
+        "-i",
+        "-",
+        "-an",
+        "-c:v",
+        "libx264",
+        "-preset",
+        "veryfast",
+        "-crf",
+        "20",
+        "-pix_fmt",
+        "yuv420p",
+        "-movflags",
+        "+faststart",
+        str(output),
+    ]
+    proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
+    try:
+        yield proc.stdin
+    finally:
+        proc.stdin.close()
+        if proc.wait():
+            raise RuntimeError("ffmpeg failed")
 
 
 def render(control, recovery, output):
@@ -88,36 +129,7 @@ def render(control, recovery, output):
         selected_images(control, required),
         selected_images(recovery, required - {1424}),
     )
-    cmd = [
-        "ffmpeg",
-        "-v",
-        "error",
-        "-y",
-        "-f",
-        "rawvideo",
-        "-pix_fmt",
-        "rgb24",
-        "-s",
-        "1280x720",
-        "-r",
-        "20",
-        "-i",
-        "-",
-        "-an",
-        "-c:v",
-        "libx264",
-        "-preset",
-        "veryfast",
-        "-crf",
-        "20",
-        "-pix_fmt",
-        "yuv420p",
-        "-movflags",
-        "+faststart",
-        str(output),
-    ]
-    proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
-    try:
+    with video_writer(output) as stream:
         for i, (title, subtitle, frames) in enumerate(clips):
             labels = (
                 ("Installed", "Keeps the last confirmed grid")
@@ -139,11 +151,7 @@ def render(control, recovery, output):
                 ImageDraw.Draw(frame).text(
                     (640, 687), caption, font=font(19), fill=DIM, anchor="mm"
                 )
-                proc.stdin.write(frame.tobytes())
-    finally:
-        proc.stdin.close()
-        if proc.wait():
-            raise RuntimeError("ffmpeg failed")
+                stream.write(frame.tobytes())
 
 
 if __name__ == "__main__":

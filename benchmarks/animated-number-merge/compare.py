@@ -33,10 +33,10 @@ def game(folder, identity):
         "won": visual["win_banner"],
         "largest_tile_on_final_screen": max(visual["visible_tiles"])
         if visual.get("visible_tiles")
-        else None,
+        else visual.get("largest_visible_tile"),
         "arrows": len(keys),
         "confirmed_arrows": deliveries,
-        "last_arrow_frame": keys[-1]["frame"],
+        "last_arrow_frame": keys[-1]["frame"] if keys else None,
         "decisions": len(rows),
         "game_seconds": record["seconds"],
         "raw_score": record["raw_score"],

@@ -2,6 +2,14 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## 2048 on a second starting board
+
+At **2:11**, both players saw the same board. The installed player waited. The repair pressed Left and went on to score **11,444 points**. The installed player finished at **4,020**. I kept the existing notebook because the control missed one scheduled turn. The repair answered all 1,799 and restored the grid six times. [Watch the 23-second comparison](benchmarks/animated-number-merge/second-board/second-board.mp4) · [Both scorecards and all four games](benchmarks/animated-number-merge/second-board/) · [Experiment record](https://github.com/lucronn/sdcp/issues/70)
+
+## A move the new tile cannot change
+
+After one slide, the game could put a 2 or a 4 in any of six empty squares. I checked all twelve boards. Every one called for Right. Across two recordings I found **121** cases where the planner could already give one answer, and all 121 matched the next live arrow. The calculation ran on saved games. [Three pictures of the move](benchmarks/animated-number-merge/second-board/animation/twelve-boards.jpg) · [Counts for both recordings](benchmarks/animated-number-merge/second-board/#when-the-new-tile-cannot-change-the-next-move)
+
 ## Keeping the 2048 board in view
 
 My 2048 player stopped at **1,872 points** with five squares still empty. It had lost track of the grid during an animation. I let it check the last known grid against two fresh pictures. On the same six-minute starting board the trial reached **11,448 points** and a **1,024 tile**. Both players answered all 1,799 turns. On the exact pictures that had stopped the installed player, the repair found a legal move in 0.4 seconds. [Watch the 16-second comparison](benchmarks/animated-number-merge/grid-recovery.mp4) · [Both scorecards and original pictures](benchmarks/animated-number-merge/) · [Experiment record](https://github.com/lucronn/sdcp/issues/70)
