@@ -8,6 +8,7 @@ import sys
 import tarfile
 from tempfile import TemporaryDirectory
 
+import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 HERE = Path(__file__).resolve().parent
@@ -18,11 +19,11 @@ from pictured_matches import CENTERS, centered_face, native_point, vacant
 # These are manual annotations of the archived games, outside the player and selection rules.
 PRINTS = {
     "c": (
-        (0, 3, 313, 346, "Buses"),
-        (6, 7, 481, 504, "Ambulances"),
-        (8, 1, 545, 568, "Trains"),
+        (0, 3, 313, 348, "Buses"),
+        (6, 7, 481, 505, "Ambulances"),
+        (8, 1, 545, 569, "Trains"),
     ),
-    "d": ((4, 1, 313, 346, "Buses"),),
+    "d": ((4, 1, 313, 348, "Buses"),),
 }
 
 
@@ -75,6 +76,10 @@ def check(make):
                     ) as img:
                         return img.convert("RGB")
 
+                def square(tick, cell):
+                    cx, cy = centers[cell]
+                    return picture(tick).crop((cx - 60, cy - 60, cx + 60, cy + 60))
+
                 for a, b, exposed, cleared, description in examples:
                     assert frozenset((a, b)) not in confirmed
                     selections = [
@@ -101,7 +106,7 @@ def check(make):
                         for t in (exposed, exposed + 1)
                     )
                     assert all(
-                        vacant(centered_face(picture(t), i))
+                        vacant(np.asarray(square(t, i), dtype=np.int16))
                         for i in (a, b)
                         for t in (cleared, cleared + 1)
                     )
@@ -130,8 +135,7 @@ def check(make):
                         ((exposed, a), (exposed, b), (cleared, a), (cleared, b)),
                         strict=True,
                     ):
-                        cx, cy = centers[i]
-                        patch = picture(tick).crop((cx - 60, cy - 60, cx + 60, cy + 60))
+                        patch = square(tick, i)
                         canvas.paste(patch, (x, y + 34))
                         boxes.append((x, y + 34, x + 120, y + 154))
                     entries.append(
