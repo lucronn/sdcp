@@ -2,6 +2,14 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Two shuffles in a Linux browser
+
+I replayed two one-minute practice shuffles in a fresh Debian 13 ARM64 browser. The previous notebook found 2 of 5 pairs in November and 1 of 5 in December. The same scorer credited the new player with 5 of 5 by 32.4 s and 4 of 5 by 33.4 s, respectively. [Watch the 15-second comparison](benchmarks/card-pairs/linux-release/same-shuffle.mp4) · [November, previous](benchmarks/card-pairs/linux-release/parent-known/replay.mp4) · [November, selected](benchmarks/card-pairs/linux-release/trial-known/replay.mp4) · [December, previous](benchmarks/card-pairs/linux-release/parent-fresh/replay.mp4) · [December, selected](benchmarks/card-pairs/linux-release/trial-fresh/replay.mp4)
+
+The December player made the same 299 moves as on the Mac. The Linux scorer missed the bus. [See the two orange cards and the empty squares](benchmarks/card-pairs/linux-release/linux-buses.png) · [Watch from the second click](benchmarks/card-pairs/linux-release/trial-fresh/replay.mp4#t=24.2)
+
+The organizer received 1,196 of 1,196 scheduled replies. With Debian’s DejaVu fonts installed, all 491 source tests passed. [Linux and Mac scorecards](benchmarks/card-pairs/linux-release/README.md) · [First Linux test run](benchmarks/card-pairs/linux-release/initial-suite.txt) · [Tracked experiment](https://github.com/lucronn/sdcp/issues/91)
+
 ## Remembering a match between decisions
 
 My old player found **two of five pairs** and spent the rest of the minute looking at six face-down cards. The revised player cleared the same shuffle in **32.4 seconds**. It used two pictures 50 milliseconds apart to remember a match that disappeared between decisions. [Watch both players for 15 seconds](benchmarks/card-pairs/brief-faces/same-shuffle.mp4) · [Original minute](benchmarks/card-pairs/brief-faces/parent-known/replay.mp4) · [Revised minute](benchmarks/card-pairs/brief-faces/trial-known/replay.mp4#t=30.4)

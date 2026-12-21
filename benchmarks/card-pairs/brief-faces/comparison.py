@@ -15,7 +15,7 @@ SIZE = (1024, 486)
 PANELS = ((16, 54, 496, 454), (528, 54, 1008, 454))
 
 
-def render_or_check(study, repo, *, render):
+def render_or_check(study, repo, *, render, locate_base=base_for):
     fonts = repo/"site/fonts"
     label = ImageFont.truetype(str(fonts/"barlow-semibold.ttf"), 26)
     small = ImageFont.truetype(str(fonts/"dm-sans-bold.ttf"), 16)
@@ -24,7 +24,7 @@ def render_or_check(study, repo, *, render):
         for name in ("parent-known","trial-known"):
             full = Path(temp)/(name+".tar")
             folder = study/name
-            _,packets = reassemble(folder,base_for(name,study,repo),full)
+            _,packets = reassemble(folder,locate_base(name,study,repo),full)
             clock = {round(20*t):k for packet in packets for t,k in packet["recent"]}
             with tarfile.open(full) as archive:
                 jpegs = {Path(m.name).stem:archive.extractfile(m).read() for m in archive

@@ -4,6 +4,8 @@ on:
   pull_request:
     paths: &files
       - 'benchmarks/card-pairs/brief-faces/**'
+      - 'benchmarks/card-pairs/linux-release/**'
+      - 'benchmarks/card-pairs/deck-choice/fixture.json'
       - 'benchmarks/card-pairs/color-borders/game_film.py'
       - 'benchmarks/card-pairs/color-borders/check_game_film.py'
       - 'benchmarks/card-pairs/color-borders/live/fresh-card-inputs.tar.gz'
@@ -30,6 +32,8 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /benchmarks/card-pairs/brief-faces/
+            /benchmarks/card-pairs/linux-release/
+            /benchmarks/card-pairs/deck-choice/fixture.json
             /benchmarks/card-pairs/color-borders/game_film.py
             /benchmarks/card-pairs/color-borders/check_game_film.py
             /benchmarks/card-pairs/color-borders/live/fresh-card-inputs.tar.gz
@@ -59,3 +63,8 @@ jobs:
           fi
           python verify.py . ../../..
           python comparison.py . ../../..
+      - name: Check the live Debian card games against the original pictures
+        working-directory: benchmarks/card-pairs/linux-release
+        run: |
+          python check_cards.py . ../../..
+          python bus.py . ../../..

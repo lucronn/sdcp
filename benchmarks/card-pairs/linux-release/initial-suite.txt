@@ -1,0 +1,23 @@
+.....................................................................................................................................................................................................................................................................................................................................F...F.................................................................................................................................................................
+======================================================================
+FAIL: test_low_contrast_bevel_does_not_join_the_gutter (test_ordered_tiles.OrderedTests.test_low_contrast_bevel_does_not_join_the_gutter)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dull.guest/cards-study/src/tests/test_ordered_tiles.py", line 94, in test_low_contrast_bevel_does_not_join_the_gutter
+    self.assertEqual(ordered_board(frame, grid), (1,4,5,2,3,0,6,7,8))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != (1, 4, 5, 2, 3, 0, 6, 7, 8)
+
+======================================================================
+FAIL: test_thin_printed_five_survives_jpeg_antialiasing (test_ordered_tiles.OrderedTests.test_thin_printed_five_survives_jpeg_antialiasing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dull.guest/cards-study/src/tests/test_ordered_tiles.py", line 88, in test_thin_printed_five_survives_jpeg_antialiasing
+    self.assertEqual(slide_number(label.convert('RGB'), 3), 5)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != 5
+
+----------------------------------------------------------------------
+Ran 491 tests in 4.367s
+
+FAILED (failures=2)
