@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Fewer trips between warehouse crates
+
+My warehouse player counted the cost of pushing a crate. Walking across the room was apparently free. I made it count the walk, too. The known board went from 36 walking steps to 32 and finished in **10.4 seconds instead of 11.2**. On the fresh board both players won in **7.2 seconds**. Across ten more warehouse openings, the new player planned **70 fewer walking steps** with the same 109 pushes. [Watch the players side by side](benchmarks/crate-pushing/walking-cost/walking-between-crates.mp4) · [Original games, planned routes and measured times](benchmarks/crate-pushing/walking-cost/) · [Experiment record](https://github.com/lucronn/sdcp/issues/78)
+
+I played the layout with the largest predicted saving. The old player walked 41 squares. The new one walked 17. Both made the same 16 pushes, and the win appeared in **6.8 seconds instead of 11.6**. I selected the notebook on my Mac after all 596 decisions and pictures matched across the four regular contest games. [Check the live demonstration](benchmarks/crate-pushing/walking-cost/demonstration.json) · [Download the selected notebook](https://github.com/lucronn/sdcp/releases/tag/warehouse-walking-distance)
+
 ## Turning a corner in 400 milliseconds
 
 I asked the racing game to go right and up. It acknowledged both arrows and went up. I reversed the list and it went right. All **25 readable paired presses** followed the last arrow. Giving the car one arrow after the other worked. It reached the same corner in **400 ms** when I sent both steps in one reply and **500 ms** when I waited for the next reply. Six of eight direction-and-order comparisons had enough repeats. [Watch the three ways to take a corner](benchmarks/racing-health/paired-arrows/turning-a-corner.mp4) · [Original pictures, input receipts and exclusions](benchmarks/racing-health/paired-arrows/) · [Experiment record](https://github.com/lucronn/sdcp/issues/77)

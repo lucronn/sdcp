@@ -1,0 +1,5 @@
+The selected notebook won Boxoban test map 1 in 11.2 seconds with 36 walking moves and 18 pushes. I will keep each crate's push path and test whether interleaving different crates' pushes can reduce the walking distance.
+
+Use the same corrected warehouse fixture as the last test, 1050 × 880, December 21 seed and one minute per player. Use the recorded selected player's map 1 run, then play the trial on map 1 and both versions on unopened map 2. Freeze the trial source and notebook before building or playing map 2. Require pictured wins on both boards for both players, complete decisions and receipts, the same push counts and no slower finish on either board. Require at least four fewer walking steps and at least 0.8 seconds saved across the pair.
+
+If the candidate passes, compare its four regular public games with the selected player's July 23 half-minute circuit. Require all 596 decision pictures and controls to match, identical scores, and clean delivery. Only then select on Mac and recheck the winning game. Publish the comparison and original evidence either way.

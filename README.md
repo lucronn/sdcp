@@ -6,6 +6,8 @@ I’m building a faster way for an AI agent to use a desktop. A model can spend 
 
 On Linux, SDCP gets window geometry and changed regions from the compositor and requests pixels when it needs to read an area. In a game that supplies only screenshots, a local reader measures what’s visible in the frame. In the racing comparison, GPT chooses the controls. In the maze and mining demos, the competition notebook chooses them with rules you can check against the replay.
 
+**Same pushes, 24 fewer walking steps.** On ten more warehouse layouts, my player found shorter walks on seven and tied on three. I played the board with the largest predicted saving. Both players parked four crates with 16 pushes. The new one finished in 6.8 seconds, down from 11.6. [Watch both players and check their paths](https://lucronn.github.io/sdcp/#milestone-fewer-trips-between-warehouse-crates)
+
 **Turning a corner.** My racer can send its next two arrows in one reply. The car reached the same spot in 400 milliseconds that took 500 with two replies. Pressing both together sent it straight. [Watch the comparison and check the game pictures](https://lucronn.github.io/sdcp/#milestone-turning-a-corner-in-400-milliseconds)
 
 **A fresh warehouse in 11.2 seconds.** My installed player reached one of four goals in a minute. The crate planner read the new board and parked all four in 18 pushes. On the original seven-crate puzzle it won in 7.8 seconds. [Watch the fresh board](https://lucronn.github.io/sdcp/#milestone-a-new-warehouse-in-11-2-seconds) · [Watch the original comparison](https://lucronn.github.io/sdcp/#milestone-pushing-seven-crates-into-place) · [Check the scores](benchmarks/crate-pushing/goal-check/)

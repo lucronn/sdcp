@@ -19,13 +19,15 @@ def read(path):
 
 
 def retain(run, role):
-    target = HERE / "public-games" / role
+    retain_circuit(run, HERE / "public-games" / role, read(HERE.parent / "identity.json")[role])
+
+
+def retain_circuit(run, target, identity):
+    practice = read(run / "practice.json")
+    assert practice["notebook_sha256"] == identity
     target.mkdir(parents=True, exist_ok=True)
     for name in ("practice.json", "gga_run_details.json", "submission.parquet"):
         shutil.copyfile(run / name, target / name)
-    identity = read(HERE.parent / "identity.json")[role]
-    practice = read(run / "practice.json")
-    assert practice["notebook_sha256"] == identity
     assert (
         sha256((run / "notebook/agent.py").read_bytes()).hexdigest()
         == practice["source_sha256"]
@@ -42,11 +44,14 @@ def retain(run, role):
 
 
 def load(role):
-    target = HERE / "public-games" / role
+    return read_circuit(HERE / "public-games" / role, read(HERE.parent / "identity.json")[role])
+
+
+def read_circuit(target, identity):
     practice = read(target / "practice.json")
     official = read(target / "gga_run_details.json")["per_game_results"]
     parquet = pl.read_parquet(target / "submission.parquet").to_dicts()
-    assert practice["notebook_sha256"] == read(HERE.parent / "identity.json")[role]
+    assert practice["notebook_sha256"] == identity
     assert practice["practice_date"] == "2026-07-23" and practice["game_order"] == GAMES
     games = {}
     for game, episode, record, line in zip(
@@ -129,7 +134,10 @@ def load(role):
 
 
 def report():
-    a, b = load("installed"), load("trial")
+    return compare_circuits(load("installed"), load("trial"))
+
+
+def compare_circuits(a, b):
     out = {}
     for game in GAMES:
         x, left = a[game]

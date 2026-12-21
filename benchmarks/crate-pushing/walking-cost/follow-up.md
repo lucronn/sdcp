@@ -1,0 +1,3 @@
+All ten registered openings produced legal complete routes for each frozen player. They required 109 pushes apiece. The original planned 333 walking steps and the trial 263. Seven layouts improved and three tied. Map 6 had the largest difference, 41 walking steps versus 17 with 16 pushes for both. I selected it because of that result.
+
+Before either player has played map 6, I am registering a one-minute paired organizer run at the same seed and viewport. Check whether the 24 predicted saved steps appear in the actual pictures, every arrow is accounted for, and when the win message first appears. Keep both results regardless. This is a deliberately selected demonstration and does not change the already registered selection rule or the initial fresh-board result.

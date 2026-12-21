@@ -36,6 +36,14 @@ jobs:
           "$py" fixtures.py
           "$py" results.py --check
           "$py" decision.py --check
+      - name: Verify walking distances against the recorded warehouse games
+        working-directory: benchmarks/crate-pushing/walking-cost
+        run: |
+          "$RUNNER_TEMP/warehouse/bin/python" -m unittest test_crate_puzzle
+          "$RUNNER_TEMP/warehouse/bin/python" routes.py --check
+          "$RUNNER_TEMP/warehouse/bin/python" transfer.py --check
+          "$RUNNER_TEMP/warehouse/bin/python" demonstration.py --check
+          "$RUNNER_TEMP/warehouse/bin/python" decision.py --check
   maze-room-lifetime:
     runs-on: ubuntu-latest
     steps:
