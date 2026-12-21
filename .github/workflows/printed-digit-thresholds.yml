@@ -6,6 +6,9 @@ on:
       - 'benchmarks/numbered-tiles/first-read/**'
       - 'benchmarks/numbered-tiles/portable-digits/board_profile.py'
       - 'benchmarks/numbered-tiles/portable-digits/rebuild.py'
+      - 'benchmarks/numbered-tiles/portable-digits/frozen.json'
+      - 'benchmarks/numbered-tiles/portable-digits/practice-source.tar.gz'
+      - 'benchmarks/numbered-tiles/portable-digits/original-boards.tar.gz'
       - '.github/workflows/printed-digit-thresholds.yml'
   pull_request:
     paths: *paths
@@ -27,6 +30,11 @@ jobs:
       - name: Read both original openings in fresh contestant processes
         working-directory: benchmarks/numbered-tiles/first-read
         run: |
+          if ! pkg-config --exists libjpeg; then
+            sudo apt-get update -qq
+            sudo apt-get install -y libjpeg-dev
+          fi
+          pkg-config --modversion libjpeg
           python -m pip install Pillow==13.0.0 numpy
           python measure.py . ../portable-digits "$RUNNER_TEMP/linux-readings.json"
       - uses: actions/upload-artifact@v6

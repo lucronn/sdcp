@@ -83,7 +83,9 @@ def compare(study,portable,*,ordinary_only=False):
         for role,archive in [("parent",portable/"practice-source.tar.gz"),("candidate",study/"practice-source.tar.gz")]:
             book=root/(role+".ipynb")
             build(archive,root/role,book,identity[role])
-            assert len(list((root/role).glob("*.so")))==6
+            helpers=sorted(p.name for p in (root/role).glob("*.so"))
+            if len(helpers)!=6 or "jpeg_rows_v1.so" not in helpers:
+                raise RuntimeError(f"{role} did not build its six native helpers. Found {helpers}")
             books.append(book)
         output["only_changed_functions"]=scope(books)
         pictures=root/"pictures";pictures.mkdir()
