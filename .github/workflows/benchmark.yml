@@ -418,6 +418,9 @@ jobs:
           py="$RUNNER_TEMP/practice-timing/bin/python"
           "$py" audit.py
           "$py" compare.py april --check
+      - name: Verify the maze retry order and both ten-minute scorecards
+        working-directory: benchmarks/maze-reserves/april-17-installed/retry-order
+        run: '"$RUNNER_TEMP/practice-timing/bin/python" verify.py april --check'
       - name: Verify paddle reply times, stock games and selected notebooks
         run: |
           py="$RUNNER_TEMP/practice-timing/bin/python"

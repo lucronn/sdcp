@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Reaching 352 maze points 108 seconds sooner
+
+After three attempts, I let the maze player reuse its best chase setting and try a different route through the batteries. It reached **352 points at 7:56.2** on its fourth attempt. The installed player took five attempts and reached 352 at **9:44.4**. Neither beat that score in ten minutes, so I kept the installed player. [Watch the 18-second comparison](benchmarks/maze-reserves/april-17-installed/retry-order/retry-comparison.mp4) · [Attempts, original pictures and scorecards](benchmarks/maze-reserves/april-17-installed/retry-order/) · [Score investigation](https://github.com/lucronn/sdcp/issues/33)
+
 ## Trading one food for more charge on floor eight
 
 On floor eight, the new route took **8.8 seconds** instead of **18.4** and saved nine charge. By floor fifteen that advantage was gone. Both players reached floor sixteen with two charge left. The trial had 20 food and scored **320**. The installed player had 22 and scored **352**. Both answered all 2,999 turns in ten minutes. I kept the installed player. [Watch the 18-second comparison](benchmarks/maze-reserves/april-17-installed/room-tradeoff/retry-routes.mp4) · [Original pictures, scorecards and test](benchmarks/maze-reserves/april-17-installed/room-tradeoff/) · [Score investigation](https://github.com/lucronn/sdcp/issues/33)

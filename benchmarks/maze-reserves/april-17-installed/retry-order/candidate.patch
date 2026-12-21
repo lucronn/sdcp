@@ -1,0 +1,18 @@
+--- agent.py
++++ agent.py
+@@ -2360,0 +2361,11 @@
++        # Compare the completed run with prior peaks before recording it.
++        pair_leader = (
++            not self.use_charge_route
++            and self.room_memory.reserves.targets
++            and 0 < len(self.trials) < len(self.SETTINGS) - 1
++            and self.setting not in self.trials
++            and self.setting not in self.charge_trials
++            and self.run_peak > max(self.trials.values())
++            and self.charge_trials
++            and self.run_peak > max(self.charge_trials.values())
++        )
+@@ -2362,0 +2374,3 @@
++        if pair_leader:
++            self.use_charge_route = True
++            return
