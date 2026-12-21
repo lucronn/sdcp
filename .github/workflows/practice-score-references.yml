@@ -82,14 +82,23 @@ jobs:
           (cd "$src" && "$py" -m unittest discover -s tests -p 'test_recalled_corridor.py')
           "$py" verify.py --source "$src"
           "$py" video.py
-      - name: Verify the published scores, missed turns and retained recordings
+      - name: Compare both retry rules, the independent board and the three recordings
         working-directory: benchmarks/practice-score-references/flower-retries/exit-charge/second-arrow/spare-charge
         run: |
           py="$RUNNER_TEMP/reference-env/bin/python"
+          charge="$RUNNER_TEMP/spare-charge-source"
+          shortage="$RUNNER_TEMP/entry-shortage-source"
+          "$py" prepare.py "$RUNNER_TEMP/crossing.tar.gz" "$charge" "$RUNNER_TEMP/charge.ipynb"
+          "$py" prepare.py --shortage "$RUNNER_TEMP/crossing.tar.gz" "$shortage" "$RUNNER_TEMP/shortage.ipynb"
+          (cd "$charge" && "$py" -m unittest discover -s tests -p 'test_maze_surplus.py')
+          (cd "$shortage" && "$py" -m unittest discover -s tests -p 'test_maze_entry_shortage.py')
+          "$py" outcomes.py --source "$charge"
+          "$py" supply-shortage/shortage_outcomes.py --source "$shortage"
+          "$py" selection.py
           "$py" incomplete.py
           "$py" route_delays.py
           "$py" compare_fresh.py --source "$RUNNER_TEMP/second-arrow-source"
-          "$py" video.py --available
+          "$py" video.py
       - name: Rebuild the last-return notebook and test its pickup boundaries
         working-directory: benchmarks/maze-last-return
         run: |

@@ -1,0 +1,26 @@
+--- a/agent.py
++++ b/agent.py
+@@ -2461,0 +2462 @@
++        self.saw_entry_shortage = False
+@@ -2467,0 +2469,12 @@
++
++    @property
++    def recall_target(self):
++        return self.reserves.target if self.saw_entry_shortage else None
++
++    @staticmethod
++    def entry_shortage(board, charge):
++        """Use only stationary supplies from the saved entrance of a room that actually depleted."""
++        walls = bytes(c == '#' for c in board)
++        supplies = tuple(i for i, c in enumerate(board) if c in 'b>')
++        contacts = first_contacts(DUNGEON_WIDTH, walls, board.index('@'), supplies, DUNGEON_KEYS)
++        return bool(contacts) and all(distance > charge for distance, _ in contacts.values())
+@@ -2509,0 +2523,2 @@
++                if not self.saw_entry_shortage:
++                    self.saw_entry_shortage = self.entry_shortage(self.visit[0][1], self.visit[3])
+@@ -2783 +2798 @@
+-        self.room_memory.crossings.observe(self.room_memory.visit,cells,hud,obs,board_visible,self.room_memory.reserves.target)
++        self.room_memory.crossings.observe(self.room_memory.visit,cells,hud,obs,board_visible,self.room_memory.recall_target)
+@@ -2892 +2907 @@
+-        recalled = self.flower_visits.route(cells, player, stairs, charge, self.room_memory.reserves.target, key)
++        recalled = self.flower_visits.route(cells, player, stairs, charge, self.room_memory.recall_target, key)

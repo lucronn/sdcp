@@ -1,0 +1,30 @@
+--- a/agent.py
++++ b/agent.py
+@@ -2438,0 +2439,21 @@
++
++    def key_for_move(self, cells, player, stairs, charge, ordinary, reserve):
++        """Return control when the ordinary first step can bank a full flower above the reserve."""
++        remembered = self.key()
++        if not remembered or remembered == ordinary or ordinary not in DUNGEON_KEYS or reserve is None:
++            return remembered
++        dest = player + self.OFFSETS[DUNGEON_KEYS.index(ordinary)]
++        if (not 0 <= dest < len(cells) or abs(dest % DUNGEON_WIDTH - player % DUNGEON_WIDTH) > 1
++                or cells[dest] not in '.b>'):
++            return remembered
++        fuel = min(49, charge + 5) if cells[dest] == 'b' else charge - 1
++        if dest == stairs:
++            exit_charge = fuel
++        else:
++            batteries = tuple(i for i, tile in enumerate(cells) if tile == 'b' and i != dest)
++            walls = bytes(tile == '#' for tile in cells)
++            exit_charge = _waypoint_charge(walls, batteries, dest, stairs, fuel)[0]
++        if exit_charge >= reserve + 10:
++            self.follow = None
++            return None
++        return remembered
+@@ -2893 +2914,4 @@
+-        crossing_key = self.room_memory.crossings.key()
++        # An independent flower intercept still needs its own next-picture check.
++        crossing_key = self.room_memory.crossings.key_for_move(
++            pictured_cells, player, stairs, charge, key if recalled is None else None,
++            self.room_memory.reserves.target)
