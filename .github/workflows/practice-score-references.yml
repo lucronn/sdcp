@@ -80,3 +80,9 @@ jobs:
           (cd "$src" && "$py" -m unittest discover -s tests -p 'test_recalled_corridor.py')
           "$py" verify.py --source "$src"
           "$py" video.py
+      - name: Verify the published December game and retained recordings
+        working-directory: benchmarks/practice-score-references/flower-retries/exit-charge/second-arrow/spare-charge
+        run: |
+          py="$RUNNER_TEMP/reference-env/bin/python"
+          "$py" incomplete.py
+          "$py" video.py --available
