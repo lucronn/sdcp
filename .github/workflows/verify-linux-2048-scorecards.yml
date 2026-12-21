@@ -1,0 +1,42 @@
+name: Verify the two animated Linux 2048 scorecards
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/verify-linux-2048-scorecards.yml'
+      - 'benchmarks/animated-number-merge/linux-release/**'
+      - 'benchmarks/animated-number-merge/check.py'
+      - 'benchmarks/animated-number-merge/score.py'
+      - 'benchmarks/animated-number-merge/fixture.json'
+      - 'benchmarks/animated-number-merge/score-strips/**'
+      - 'benchmarks/animated-number-merge/early-turns/full-board/pictures.py'
+      - 'benchmarks/animated-number-merge/early-turns/full-board/banner.py'
+      - 'benchmarks/animated-number-merge/earlier-games.tar.xz'
+permissions:
+  contents: read
+jobs:
+  scorecards:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /benchmarks/animated-number-merge/linux-release/
+            /benchmarks/animated-number-merge/fixture.json
+            /benchmarks/animated-number-merge/check.py
+            /benchmarks/animated-number-merge/score.py
+            /benchmarks/animated-number-merge/score-strips/
+            /benchmarks/animated-number-merge/earlier-games.tar.xz
+            /benchmarks/animated-number-merge/early-turns/full-board/banner.py
+            /benchmarks/animated-number-merge/early-turns/full-board/pictures.py
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow==13.0.0 numpy==2.5.5 polars==2.2.0
+      - name: Read the scores from the original pictures and reconcile the decisions
+        run: |
+          python benchmarks/animated-number-merge/linux-release/verify_scorecards.py
+          python benchmarks/animated-number-merge/linux-release/review_scores.py

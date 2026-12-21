@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Two animated 2048 boards on Linux
+
+I ran the downloadable contest notebook on the original 2048 with its animations on. It reached the **2,048 tile on both boards**. The win messages appeared at 9:47.65 and 9:01.85 on the game clocks. The final scores were **22,044** on the board used in the Mac run and **20,548** on a fresh board. The gateway applied all **7,198 replies** on time. I replayed the original pictures and reproduced every decision.
+
+The two replay downloads are **58.9% and 59.1% smaller** than the original gzip archives. Every file matched after decompression. [Watch the 47-second replay](benchmarks/animated-number-merge/linux-release/two-linux-boards.mp4) · [Read the scores and check the pictures](benchmarks/animated-number-merge/linux-release/) · [Download the complete games](https://github.com/lucronn/sdcp/releases/tag/animated-2048-linux-two-boards)
+
 ## Repeating the four Linux games on AC power
 
 I repeated the same four ten-minute games on the same six-core Debian guest. The first run reached 500.3 game seconds in Asteroid Capitalist before the clock stopped it. The repeat reached **600 seconds** and applied **11,996 of 11,996** scheduled replies across the four games. 4 of 4 games met the original delivery and timing requirements. [Both original clocks and score files](benchmarks/card-pairs/linux-release/powered-repeat/) · [The first run’s power interruption](benchmarks/card-pairs/linux-release/host-power-events.txt)
