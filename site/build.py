@@ -158,6 +158,15 @@ def render_entries(entries, tracked, aliases, commit, out):
                     continue
                 path = relative(url)
                 record = aliases.get(url) or aliases.get(path)
+                if not record and url.startswith(GH + "/releases/download/"):
+                    asset_url = urlsplit(url)
+                    if Path(unquote(asset_url.path)).suffix.lower() in VIDEO:
+                        canonical = asset_url._replace(query="", fragment="").geturl()
+                        record = aliases.get(canonical)
+                        if not record:
+                            raise ValueError(
+                                f"Missing release recording in {entry['title']}: {url}"
+                            )
                 if record:
                     if entry["id"] not in record["entries"]:
                         record["entries"].append(entry["id"])

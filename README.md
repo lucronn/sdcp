@@ -1,6 +1,6 @@
 # SDCP · Semantic Draw Call Projection
 
-[Open the progress tracker and replay gallery](https://lucronn.github.io/sdcp/)
+[Open the progress tracker](https://lucronn.github.io/sdcp/) · [Browse the replay gallery](https://lucronn.github.io/sdcp/#replays) · [Watch GPT and SDCP on the same track](https://lucronn.github.io/sdcp/#milestone-what-happens-when-the-road-waits-for-gpt)
 
 I’m building a faster way for an AI agent to use a desktop. A model can spend longer looking at a screenshot than the screen spends looking like that. SDCP reads visible changes locally and gives the model measurements it can use to choose its next move.
 

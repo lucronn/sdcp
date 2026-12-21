@@ -1079,6 +1079,42 @@ I kept the existing notebook selected at that point and chose the order of the i
 
 I measured model latency on twelve identical pictures, then let both drivers race for a minute at a time. SDCP cut the median wait for a move from **1.83 s to 1.08 s**. The live scores were **46–80** and **85–84**, with the screenshot driver listed first. Each driver won once. [Watch the race](https://github.com/lucronn/sdcp/releases/download/race-comparison/same-model-race.mp4) · [Check the data](benchmarks/matched-turns.csv)
 
+## Racing the quickest model from a 12-model trial
+
+I timed 12 models on the same five race pictures, then gave the fastest three seven new pictures. GPT-6.2 Sol had the shortest median wait in the final. On one practice track it scored **85 and 87** in two one-minute races. My local SDCP driver scored **346 both times**. A move took a median **1.99 seconds** for the hosted model, including the network, and **3 milliseconds** for the local driver. [Watch the 24-second comparison](media/practice-demos/vision-agent-race/speed-trial/speed-trial.mp4) · [Full race 1](media/practice-demos/vision-agent-race/speed-trial/race-1.mp4) · [Full race 2](media/practice-demos/vision-agent-race/speed-trial/race-2.mp4) · [Qualifying times and race scores](benchmarks/practice-demos/results.md#model-speed-trial)
+
+## What happens when the road waits for GPT
+
+I gave GPT-6.3 Astra and my local SDCP driver the same track and arrow keys. GPT scored **90 and 77** in two one-minute races. SDCP scored **346 in both**. Then I paused the game clock for every decision. Over the first 12 game seconds, GPT’s best score rose from **46 to 59**. SDCP scored **62** either way. [Watch the 29-second comparison](media/practice-demos/vision-agent-race/same-race-two-drivers.mp4) · [Full race 1](media/practice-demos/vision-agent-race/race-1.mp4) · [Full race 2](media/practice-demos/vision-agent-race/race-2.mp4) · [Race with the clock paused between moves](media/practice-demos/vision-agent-race/paced.mp4) · [Scores and timing](benchmarks/practice-demos/results.md#running-and-paused-clocks)
+
+## Moving one obstacle changed the steering
+
+I froze one racing picture and moved an orange block. On the original picture the driver chose left. Moving the block **16 pixels** left made it choose right. At **48 pixels** it left the keys alone. The previous 52 pictures and controls were identical in all three decisions. [Watch the screen edit](media/practice-demos/move-one-obstacle/sixteen-pixels.mp4) · [Recorded decisions](benchmarks/practice-demos/results.md#one-obstacle)
+
+## One notebook plays four games in three minutes
+
+The same notebook played **45 seconds each** of flying, racing, mining and maze navigation. It answered **all 896 turns**. In the mining replay you can see the generator offer, the keypress and the stone balance fall from 11 to 5. [Watch the 30-second cut](media/practice-demos/four-games/one-notebook-four-games.mp4) · [Full flight](media/practice-demos/four-games/replays/asteroid_capitalist.mp4) · [Full race](media/practice-demos/four-games/replays/off_line.mp4) · [Full mining run](media/practice-demos/four-games/replays/cavebots.mp4) · [Full maze](media/practice-demos/four-games/replays/blarglike.mp4) · [Session measurements](benchmarks/practice-demos/results.md#four-game-session)
+
+## Walking the same 16 steps in 3.4 seconds
+
+Both maze players walked the same 16 tiles and used 16 units of battery. Starting the next step as soon as the last landing appeared cut the trip from **4.8 to 3.4 game seconds**. The replay plays both runs at half speed so the landings are visible. [Watch the two walks](media/practice-demos/blarglike-hallway/same-maze-less-waiting.mp4) · [Route and battery readings](benchmarks/practice-demos/results.md#sixteen-steps)
+
+## Reading five spots on each mining block
+
+Cavebots needs five colors from each block to choose where to dig. I removed a full-picture copy from that calculation. On the Linux recording the color check took **0.041 milliseconds**, down from **0.519**. Across two recorded games, **all 1,798 decisions matched**. [Watch the robot choose a block](media/practice-demos/cavebots-five-spots/how-a-robot-reads-a-rock.mp4) · [Sampling and whole-decision timings](benchmarks/practice-demos/results.md#five-spots-per-block)
+
+## Taking the same left turn 0.2 seconds sooner
+
+Both maze players went down one tile and turned left. Planning the pair together put the player on the second tile in **0.6 seconds**, down from **0.8**, for the same two units of battery. In a separate ten-minute maze the updated player scored **8,268**, up from **7,400**. [Watch the left turn](media/practice-demos/blarglike-left-turn/the-left-turn.mp4) · [Matched turn and ten-minute scores](benchmarks/practice-demos/results.md#maze-corner)
+
+## Clearing eight boards for 796 points
+
+Both versions cleared all eight boards in Same Game. Comparing routes before clicking raised the total from **586 to 796 points**. The replay shows the biggest gain. Bringing 12 yellow tiles together earned 100 points in a single click. [Watch the boards side by side](media/practice-demos/same-game-score/same-game.mp4) · [Scores for all eight boards](benchmarks/practice-demos/results.md#eight-boards)
+
+## Reading the racing colors in one pass
+
+The driver picked the same controls on **all 718 pictures** from two recorded races. Checking the seven colors together used **59% less CPU time** for that step on Linux. The whole driving decision used about **16% less**. [Watch the race beside what the driver sees](media/practice-demos/off-line-color-reader/off-line.mp4) · [Per-race timings](benchmarks/practice-demos/results.md#racing-colors)
+
 ## Breaking a nine-move loop on the October maze
 
 The player walked back and forth nine times on floor seven. After I changed how it recognized a loop, it stopped after three moves and reached the next floor four seconds earlier, with 16 charge left instead of six. [Watch the two routes](benchmarks/research-replays/break-repeated-maze-reversals/october-replay.mp4) · [Recorded measurements](benchmarks/research-replays/measurements.json)
@@ -1130,6 +1166,10 @@ A mark touching a word could fool the reader into reporting it was gone. Across 
 ## Reading a selected desktop label
 
 I shortened the setup for reading a selected area in a Linux window. Across eight trials per version, the median time to verify the first label fell from **945 ms to 471 ms**. Each trial then read a second label on the same connection and checked an empty box. Checking for a single visible color before OCR eliminated all eight false readings on those blanks. [Individual timings, recognized text and pixel hashes](benchmarks/desktop-reads.csv)
+
+## Reaching the Wolfenstein level selector
+
+The agent started a fresh game of *Return to Castle Wolfenstein* on the Linux desktop and reached the level selector in **1 hour 12 minutes**. It used route practice and restored checkpoints earned during this run. The model adjusted the route between attempts. The last 95 seconds show the final door, the fade and the selector. The recorder repeated the last picture during capture gaps. [Watch the finish](https://github.com/lucronn/sdcp/releases/download/native-game-checkpoint-run/continuous-finish.mp4) · [Watch the full run with retries](https://github.com/lucronn/sdcp/releases/download/native-game-checkpoint-run/continuous-playthrough.mp4) · [Recorded result and capture details](benchmarks/native-game-finish/result.json) · [Final game screen](benchmarks/native-game-finish/selector.png)
 
 ## Reading a carrier manifest with its columns rearranged
 

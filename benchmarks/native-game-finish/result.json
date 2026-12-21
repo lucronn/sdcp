@@ -1,0 +1,55 @@
+{
+  "game": "Return to Castle Wolfenstein single-player demo",
+  "level": "Escape!",
+  "result": "Reached the native level selector after walking to the final door.",
+  "capture_start_utc": "2026-12-05T17:55:54.418+00:00",
+  "capture_stop_utc": "2026-12-05T19:08:17.688+00:00",
+  "setup": "Local Debian ARM64 VM, native game, SDCP compositor and /dev/uinput.",
+  "difficulty": "Don't hurt me",
+  "prior_knowledge": "The agent used the previous practice recording, enrolled visual samples, and a public route description. The model directed the route and adjusted plans between attempts.",
+  "checkpoint_usage": "Fresh game followed by restores of checkpoints earned during this test. The trace contains 67 distinct compositor sessions. This is not a death count.",
+  "trace_records": 11185,
+  "pause_presses": 0,
+  "exit_screen_frames": {
+    "exit_corridor": 6609,
+    "final_door": 6953,
+    "fade": 7104,
+    "selector": 7363,
+    "settled_selector": 7600
+  },
+  "spectator": {
+    "capture_retries": 564,
+    "capture_rate": 12,
+    "on_missing_capture": "The recorder repeated the last available frame through acquisition gaps. Video has no audio."
+  },
+  "media": {
+    "continuous-playthrough.mp4": {
+      "container_seconds": 4343.417,
+      "video": {
+        "width": 768,
+        "height": 576,
+        "r_frame_rate": "12/1",
+        "duration": "4343.416016",
+        "nb_frames": "52121"
+      },
+      "bytes": 384446805,
+      "sha256": "be33a22728ca162c02b9f2ef09c5d2591df2716f4b3189f731ffaaaa8b7cacb0",
+      "full_decode_verified": true
+    },
+    "continuous-finish.mp4": {
+      "container_seconds": 95.417,
+      "video": {
+        "width": 768,
+        "height": 576,
+        "r_frame_rate": "12/1",
+        "duration": "95.250000",
+        "nb_frames": "1143"
+      },
+      "bytes": 10103134,
+      "sha256": "1e12a90b430099c803bb1f83146328ea0796bdcbc8888acc16372662fa8c5e5e",
+      "full_decode_verified": true
+    }
+  },
+  "original_receipt_sha256": "d3d4bf6ab4339910f8dedad3fefdfd88efc141ed837ac98e60d4cdb21233d320",
+  "selector_png_sha256": "46afbf4b2e122dc249d7b829199572fa806d42cb479c4a1604f9aa7b75490026"
+}

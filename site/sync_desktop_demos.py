@@ -1,4 +1,4 @@
-"""Copy project demo and research recordings from the development checkout into the gallery."""
+"""Import desktop, practice and research recordings from the development checkout."""
 
 import argparse
 import filecmp
@@ -13,14 +13,26 @@ RESEARCH = Path(__file__).resolve().parents[1] / "benchmarks" / "research-replay
 EXTENSIONS = {".mp4", ".webm", ".mov", ".m4v", ".gif"}
 
 
+def video_files(root):
+    if not root.is_dir():
+        raise FileNotFoundError(root)
+    for path in sorted(root.rglob("*")):
+        if path.is_file() and path.suffix.lower() in EXTENSIONS:
+            yield path
+
+
 def recordings(project):
     for directory in ("screen-to-action", "dispatch-workflow"):
         root = project / "demos" / directory
-        if not root.is_dir():
-            raise FileNotFoundError(root)
-        for source in sorted(root.rglob("*")):
-            if source.is_file() and source.suffix.lower() in EXTENSIONS:
-                yield source, PUBLIC / directory / source.relative_to(root)
+        for source in video_files(root):
+            yield source, PUBLIC / directory / source.relative_to(root)
+    practice = project / "artifacts" / "linkedin"
+    for source in video_files(practice):
+        path = source.relative_to(practice)
+        if path == Path("cavebots-unreachable/the-rock-said-no.mp4"):
+            yield source, PUBLIC.parent / "cavebots-next-dig.mp4"
+        else:
+            yield source, PUBLIC.parent / "practice-demos" / path
     for name in ("sdcp-demo.mp4", "sdcp-full-desktop.mp4", "sdcp-demo.gif"):
         yield project / "artifacts" / "demo-20261127" / name, PUBLIC / "fixture" / name
     for entry in json.loads((RESEARCH / "measurements.json").read_text()):
