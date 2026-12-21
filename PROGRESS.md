@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Eight attempts ended on floor seven
+
+My maze player answered all **2,999 turns** in ten minutes. It also ran out of charge on the same floor eight times. Its best score was **84** against a practice reference of **902**. The ninth attempt was still on floor six when the clock ran out. [Watch the games and the eight attempts](benchmarks/practice-score-references/practice-score-replay.mp4) · [See floor seven with zero charge](benchmarks/practice-score-references/floor-seven.jpg) · [Read the scorecard](benchmarks/practice-score-references/september-maze.json)
+
+The local score file had written zero for all four public games. I added a practice report that keeps that original answer beside what the game screen showed. In the archived ten-minute flight the player earned **$10,540 across five lives**, but its best life earned **$3,150** against a **$5,760** reference. Counting the money both ways makes the gap visible. [Four-game results and original recordings](benchmarks/practice-score-references/) · [Experiment record](https://github.com/lucronn/sdcp/issues/83)
+
 ## Giving the Breakout paddle its missing move
 
 The game accepted my right-arrow press. The paddle hadn't moved yet. One decision later it was 28 pixels to the right. My notebook had been measuring the wrong move. On the widest board from the last test, fixing the timing took the player from **2 returns to 14 in 30 seconds**. It kept all three spare paddles. [Watch the three players](benchmarks/worded-game-starts/paddle-walls/command-clock/the-next-paddle-move.mp4) · [See the original three pictures](benchmarks/worded-game-starts/paddle-walls/command-clock/one-command.jpg)

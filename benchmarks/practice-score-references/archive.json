@@ -1,0 +1,128 @@
+{
+  "games": [
+    {
+      "game": "off_line",
+      "unit": "points",
+      "minutes": 10.0,
+      "game_s": 600.0,
+      "complete": true,
+      "rule": {
+        "metric": "score",
+        "direction": "maximize",
+        "reference": 781
+      },
+      "raw_score": null,
+      "gateway_row": {
+        "game_id": "off_line",
+        "score": 0.0
+      },
+      "comparisons": {
+        "observed": {
+          "value": 3537,
+          "normalized": 1.0,
+          "evidence": "corroborated_racing_hud",
+          "lower_bound": false,
+          "unavailable": null
+        }
+      }
+    },
+    {
+      "game": "blarglike",
+      "unit": "points",
+      "minutes": 10.0,
+      "game_s": 600.0,
+      "complete": true,
+      "rule": {
+        "metric": "score",
+        "direction": "maximize",
+        "reference": 902,
+        "floor": 1
+      },
+      "raw_score": null,
+      "gateway_row": {
+        "game_id": "blarglike",
+        "score": 0.0
+      },
+      "comparisons": {
+        "observed": {
+          "value": 9102,
+          "normalized": 1.0,
+          "evidence": "attempt_hud",
+          "lower_bound": false,
+          "unavailable": null
+        }
+      }
+    },
+    {
+      "game": "cavebots",
+      "unit": "seconds",
+      "minutes": 10.0,
+      "game_s": 600.0,
+      "complete": true,
+      "rule": {
+        "metric": "survival_seconds",
+        "direction": "maximize",
+        "reference": 600
+      },
+      "raw_score": null,
+      "gateway_row": {
+        "game_id": "cavebots",
+        "score": 0.0
+      },
+      "comparisons": {
+        "observed": {
+          "value": 599,
+          "normalized": 0.9983333333333333,
+          "evidence": "continuous_battle_hud",
+          "lower_bound": true,
+          "unavailable": null
+        }
+      }
+    },
+    {
+      "game": "asteroid_capitalist",
+      "unit": "dollars",
+      "minutes": 10.0,
+      "game_s": 600.0,
+      "complete": true,
+      "rule": {
+        "metric": "dollars",
+        "direction": "maximize",
+        "reference": 5760
+      },
+      "raw_score": null,
+      "gateway_row": {
+        "game_id": "asteroid_capitalist",
+        "score": 0.0
+      },
+      "comparisons": {
+        "highest_single_balance": {
+          "value": 3150,
+          "normalized": 0.546875,
+          "evidence": "corroborated_flight_legs",
+          "lower_bound": false,
+          "unavailable": null
+        },
+        "sum_across_lives": {
+          "value": 10540,
+          "normalized": 1.0,
+          "evidence": "reconciled_earnings_across_lives",
+          "lower_bound": false,
+          "unavailable": null
+        }
+      }
+    }
+  ],
+  "means": {
+    "highest_single_balance": {
+      "mean": 0.8863020833333333,
+      "lower_bound": true,
+      "unavailable": null
+    },
+    "sum_across_lives": {
+      "mean": 0.9995833333333333,
+      "lower_bound": true,
+      "unavailable": null
+    }
+  }
+}

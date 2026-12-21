@@ -1,0 +1,39 @@
+name: Verify the public practice score comparisons
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: &inputs
+      - 'benchmarks/practice-score-references/**'
+      - 'benchmarks/submission-output/public-roster/mac-public.tar.xz'
+      - '.github/workflows/practice-score-references.yml'
+  push:
+    paths: *inputs
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /benchmarks/practice-score-references/
+            /benchmarks/submission-output/public-roster/mac-public.tar.xz
+      - name: Rebuild the selected notebook and read the archived score evidence
+        working-directory: benchmarks/practice-score-references
+        run: |
+          python3 -m venv "$RUNNER_TEMP/reference-env"
+          py="$RUNNER_TEMP/reference-env/bin/python"
+          "$py" -m pip install numpy Pillow polars
+          curl --fail --location --retry 3 --output "$RUNNER_TEMP/source.tar.gz" https://github.com/lucronn/sdcp/releases/download/paddle-command-clock/practice-source.tar.gz
+          src="$RUNNER_TEMP/practice-source"
+          "$py" prepare.py "$RUNNER_TEMP/source.tar.gz" "$src"
+          (cd "$src" && "$py" -m unittest discover -s tests -p 'test_practice_references.py')
+          (cd "$src" && "$py" build_submission.py "$RUNNER_TEMP/contest.ipynb")
+          echo "83d1f80ffa29853c51b1d9dd62fc673c6b021e6e684957a10cfda8d204f94b0e  $RUNNER_TEMP/contest.ipynb" | sha256sum --check
+          "$py" verify.py --source "$src"
+          "$py" compare.py

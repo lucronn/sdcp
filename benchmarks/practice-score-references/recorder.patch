@@ -1,0 +1,52 @@
+--- a/practice_notebook.py
++++ b/practice_notebook.py
+@@ -492,4 +492,6 @@
+     os.chdir(output)
+     sys.path.insert(0, str(official))
++    from gga import scoring
++    from practice_references import circuit_reference, game_reference
+     os.environ.update(GGA_ROOT=str(official), GGA_HEADLESS='1', GGA_GAMES='all' if args.games == 'all' else ','.join(games), GGA_MINUTES=str(args.minutes))
+     os.environ.pop('KAGGLE_IS_COMPETITION_RERUN', None)
+@@ -555,4 +557,5 @@
+         receipt = game_receipt(game, args.minutes, run, row, witness, notebook_hash, source_hash)
+         receipt['gateway_reading'] = score['reading']
++        receipt['practice_reference'] = game_reference(receipt, registry, scoring)
+         if getattr(args, 'profile_rendering', False):
+             receipt['render_timing'] = witness.render_timing
+@@ -578,4 +581,5 @@
+                    'source_sha256': source_hash, 'notebook_sha256': notebook_hash}
+         circuit['practice_scorecard'] = [r['practice_score'] for r in episodes]
++        circuit['practice_reference_means'] = circuit_reference([r['practice_reference'] for r in episodes], scoring)
+         if day is not None:
+             circuit['practice_date'] = day.isoformat()
+--- a/practice_scores.py
++++ b/practice_scores.py
+@@ -70,6 +70,27 @@
+     parser = argparse.ArgumentParser(description=__doc__)
+     parser.add_argument('receipt',type=Path,help='A saved practice.json or its directory')
++    parser.add_argument('--official', type=Path, help='Compare with the scoring rules in an organizer ZIP or directory')
+     args = parser.parse_args()
+     path = args.receipt/'practice.json' if args.receipt.is_dir() else args.receipt
+     saved = json.loads(path.read_bytes())
+-    print(json.dumps([practice_score(episode) for episode in saved.get('episodes',[saved])],indent=2))
++    if args.official:
++        import sys
++        from contextlib import ExitStack
++        from tempfile import TemporaryDirectory
++        from zipfile import ZipFile
++        from practice_references import saved_report
++
++        official = args.official.resolve()
++        with ExitStack() as stack:
++            if official.is_file():
++                bundle = stack.enter_context(ZipFile(official))
++                official = Path(stack.enter_context(TemporaryDirectory()))
++                for name in ('games.json', 'gga/__init__.py', 'gga/scoring.py', 'gga/spec.py'):
++                    bundle.extract(name, official)
++            sys.path.insert(0, str(official))
++            from gga import scoring
++            registry = json.loads((official/'games.json').read_bytes())['games']
++            report = saved_report(saved, registry, scoring)
++    else:
++        report = [practice_score(episode) for episode in saved.get('episodes', [saved])]
++    print(json.dumps(report, indent=2))
