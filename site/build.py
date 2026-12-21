@@ -128,6 +128,8 @@ def relative(url):
     if not parts.scheme and not parts.netloc and parts.path:
         return posixpath.normpath(unquote(parts.path))
     for start in (
+        GH + "/blob/refs/heads/main/",
+        GH + "/blob/main/",
         GH + "/raw/refs/heads/main/",
         GH + "/raw/main/",
         "https://raw.githubusercontent.com/" + REPO + "/refs/heads/main/",

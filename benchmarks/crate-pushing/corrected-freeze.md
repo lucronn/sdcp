@@ -1,0 +1,1 @@
+The preflight source test caught capitalized instructions in the isolated controls matcher. The first frozen build did not play a game. I fixed case handling and all 443 tests passed. The notebook that will enter the gateway is `924b496a2cd6aa87efec605bffd2b2672ea8414810a5b8a5ccc9f383a0da926a`. The comparison settings and thresholds above still apply.

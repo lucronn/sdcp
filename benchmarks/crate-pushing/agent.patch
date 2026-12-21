@@ -1,0 +1,11 @@
+--- agent.py
++++ agent.py
+@@ -5615,0 +5616,2 @@
++        from crate_puzzle import crate_rule
++        self.crate_keys = self.keys if self.keys and crate_rule(controls, goal) else ()
+@@ -5631,0 +5634,2 @@
++        from crate_puzzle import CratePlayer
++        self.crates = CratePlayer(self.crate_keys) if self.crate_keys else None
+@@ -5720,0 +5725,2 @@
++        if self.crates:
++            return self.crates.decide(obs)

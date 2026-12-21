@@ -61,6 +61,7 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/tracker-env"
           py="$RUNNER_TEMP/tracker-env/bin/python"
           "$py" -m pip install -r site/requirements.txt
+          "$py" -m unittest discover -s site -p 'test_*.py'
           "$py" site/build.py "$RUNNER_TEMP/tracker"
           "$py" site/check.py "$RUNNER_TEMP/tracker"
       - id: identity

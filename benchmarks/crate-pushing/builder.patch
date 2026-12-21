@@ -1,0 +1,6 @@
+--- build_submission.py
++++ build_submission.py
+@@ -32,0 +33 @@
++    crates = Path(__file__).with_name('crate_puzzle.py').read_text(encoding='utf-8')
+@@ -70,0 +72 @@
++            code_cell('crate-puzzle', '%%writefile crate_puzzle.py\n' + crates),

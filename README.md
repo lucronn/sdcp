@@ -6,6 +6,8 @@ I’m building a faster way for an AI agent to use a desktop. A model can spend 
 
 On Linux, SDCP gets window geometry and changed regions from the compositor and requests pixels when it needs to read an area. In a game that supplies only screenshots, a local reader measures what’s visible in the frame. In the racing comparison, GPT chooses the controls. In the maze and mining demos, the competition notebook chooses them with rules you can check against the replay.
 
+**Seven crates in 7.8 seconds.** My installed player parked three crates in a minute. The new one parked all seven in 12 pushes. On a fresh four-crate puzzle, the replay caught a problem with how the game declares a win. [Watch both players](https://lucronn.github.io/sdcp/#milestone-pushing-seven-crates-into-place) · [Read the six scorecards](benchmarks/crate-pushing/)
+
 **Did the dig actually finish?** My recorder could verify 11 of 46 dig requests. Checking the game picture that arrived 50 milliseconds before the next decision raised that to 39. [Watch the 14-second example](https://lucronn.github.io/sdcp/#milestone-the-dig-between-two-decisions) · [Check the original game pictures](benchmarks/cavebots/neighboring-rocks/)
 
 **My miner tried to dig its own robot.** A second picture stopped the click. It made two fewer requests and finished the same 19 digs, so I kept the installed player. [Watch the two players](https://lucronn.github.io/sdcp/#milestone-the-rock-that-walked-away) · [Browse the archived desktop scrolling trials](https://lucronn.github.io/sdcp/#milestone-following-two-shapes-that-move-apart)

@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Pushing seven crates into place
+
+My installed player got three of seven crates onto their goals in a minute. I gave the next player a way to plan its pushes from the board it could see. It won in **7.8 seconds**, with 26 steps and 12 pushes. A smaller window gave the same result. On a puzzle it had never seen, it parked **all four crates in 7.2 seconds**. The game checks for six occupied rows before declaring victory. Four crates had done all they could. I kept the previous player installed. [Watch both players](benchmarks/crate-pushing/pushing-crates.mp4) · [Scores and original pictures from all six games](benchmarks/crate-pushing/) · [Experiment record](https://github.com/lucronn/sdcp/issues/75)
+
 ## The rock that walked away
 
 My miner tried to dig its own robot. Three color samples looked like rock for one frame. Checking the picture from 50 milliseconds earlier stopped the click. In a fresh two-minute game it asked for **21 digs instead of 23** and still finished **19 digs and one building**. The other board stayed at **20 digs and four buildings**. The robot gets to keep its job. So does the installed player. [Watch the side-by-side](benchmarks/cavebots/neighboring-rocks/free-rock/the-rock-that-walked-away.mp4) · [Original game pictures and scores](benchmarks/cavebots/neighboring-rocks/free-rock/) · [Experiment criteria](https://github.com/lucronn/sdcp/issues/74)
