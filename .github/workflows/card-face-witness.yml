@@ -5,6 +5,11 @@ on:
     paths: &files
       - 'benchmarks/card-pairs/brief-faces/**'
       - 'benchmarks/card-pairs/linux-release/**'
+      - 'benchmarks/submission-output/submission_output.py'
+      - 'benchmarks/submission-output/public-roster/games.json'
+      - 'benchmarks/submission-output/public-roster/owned-reader/verify.py'
+      - 'benchmarks/submission-output/public-roster/owned-reader/arm-linux/full/kit.json'
+      - 'benchmarks/submission-output/public-roster/owned-reader/arm-linux/full/provenance.json'
       - 'benchmarks/card-pairs/deck-choice/fixture.json'
       - 'benchmarks/card-pairs/color-borders/game_film.py'
       - 'benchmarks/card-pairs/color-borders/check_game_film.py'
@@ -33,6 +38,11 @@ jobs:
           sparse-checkout: |
             /benchmarks/card-pairs/brief-faces/
             /benchmarks/card-pairs/linux-release/
+            /benchmarks/submission-output/submission_output.py
+            /benchmarks/submission-output/public-roster/games.json
+            /benchmarks/submission-output/public-roster/owned-reader/verify.py
+            /benchmarks/submission-output/public-roster/owned-reader/arm-linux/full/kit.json
+            /benchmarks/submission-output/public-roster/owned-reader/arm-linux/full/provenance.json
             /benchmarks/card-pairs/deck-choice/fixture.json
             /benchmarks/card-pairs/color-borders/game_film.py
             /benchmarks/card-pairs/color-borders/check_game_film.py
@@ -68,3 +78,4 @@ jobs:
         run: |
           python check_cards.py . ../../..
           python bus.py . ../../..
+          python check_stock.py . ../../..

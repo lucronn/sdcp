@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The fourth Linux game hit the clock
+
+The selected notebook played 38m 20.3s of the scheduled 40 game minutes on Debian ARM64. The organizer applied **11,497 of 11,996 scheduled replies** from one participant in 46m 08s. Both notebook save layouts wrote the expected placeholder. Asteroid Capitalist reached 500.3 of 600 game seconds before the organizer’s 840-second allowance expired. Its log lists 2,501 steps and its cadence counter records 2,500 applied replies. The browser drew 10,005 of 12,000 frames, with zero recorded input timeouts or browser relaunches. The Mac hosting the guest entered low-power sleep for 54m 44s during this game and resumed on AC power. This first run cannot isolate the notebook’s contribution to the slowdown. The stock roster missed the registered criteria. See the game-specific reasons in the scorecard. [Four game results](benchmarks/card-pairs/linux-release/README.md#the-stock-organizers-full-schedule) · [Organizer Parquet](benchmarks/card-pairs/linux-release/stock/gateway/submission.parquet) · [Clock and delivery checks](benchmarks/card-pairs/linux-release/stock-results.json)
+
+The same notebook's card test credited five pairs on one shuffle and four on the other. [Watch the November comparison](benchmarks/card-pairs/linux-release/same-shuffle.mp4) · [See the December pair the scorer missed](benchmarks/card-pairs/linux-release/trial-fresh/replay.mp4#t=24.2)
+
 ## Reading the first board twelve milliseconds sooner
 
 I reused a grayscale lookup the racer already had. On a Linux machine without the optional fonts, the first 4×4 puzzle took **59 ms to read**, down from **71 ms**. The 3×3 went from **50 ms to 44 ms**. Both notebooks read all 32 archived boards correctly.

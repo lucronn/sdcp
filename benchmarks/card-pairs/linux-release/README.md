@@ -32,3 +32,18 @@ python benchmarks/card-pairs/linux-release/check_cards.py benchmarks/card-pairs/
 ```
 
 Each selected game's archive uses its same-seed control as a base. The checker verifies their digests, rebuilds the original JPEG stream, reads the controls and the score Parquet, and checks matching faces, empty squares, film clocks and side-by-side images. [Registered order and criteria](registration.md) · [Linux launch receipts](card-launches.json) · [Selected notebook](https://github.com/lucronn/sdcp/releases/tag/card-between-decisions)
+
+## The stock organizer’s full schedule
+
+The selected notebook played 38m 20.3s of the scheduled 40 game minutes on Debian ARM64. The organizer applied **11,497 of 11,996 scheduled replies** from one participant in 46m 08s. Both notebook save layouts wrote the expected placeholder. [Original four-game output](stock/gateway/gga_run_details.json)
+
+| Public game | Game seconds | Applied / scheduled | Raw score | Parquet score |
+| --- | ---: | ---: | ---: | ---: |
+| Off Line | 600 | 2,999 / 2,999 | Unavailable | 0 |
+| Blarglike | 600 | 2,999 / 2,999 | Unavailable | 0 |
+| Cavebots | 600 | 2,999 / 2,999 | Unavailable | 0 |
+| Asteroid Capitalist | 500.3 | 2,500 / 2,999 | Unavailable | 0 |
+
+Asteroid Capitalist reached 500.3 of 600 game seconds before the organizer’s 840-second allowance expired. Its log lists 2,501 steps and its cadence counter records 2,500 applied replies. The browser drew 10,005 of 12,000 frames, with zero recorded input timeouts or browser relaunches. The Mac hosting the guest entered low-power sleep for 54m 44s during this game and resumed on AC power. This first run cannot isolate the notebook’s contribution to the slowdown. [Host power events](host-power-events.txt)
+
+The stock roster missed the registered criteria. See the game-specific reasons in the scorecard. [Verified game-by-game timings and delivery](stock-results.json) · [Original score file](stock/gateway/submission.parquet) · [Linux runtime](stock/machine.json) · [Check the results](check_stock.py)
