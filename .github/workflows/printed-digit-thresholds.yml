@@ -15,7 +15,21 @@ on:
 permissions:
   contents: read
 jobs:
+  recorded-outcome:
+    if: github.event_name != 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /benchmarks/numbered-tiles/portable-digits/original-boards.tar.gz
+            /benchmarks/numbered-tiles/first-read/
+      - name: Recalculate the first recorded comparison and its decision
+        working-directory: benchmarks/numbered-tiles/first-read
+        run: python3 verify_result.py . ../portable-digits
   first-board:
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7

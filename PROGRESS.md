@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Reading the first board twelve milliseconds sooner
+
+I reused a grayscale lookup the racer already had. On a Linux machine without the optional fonts, the first 4×4 puzzle took **59 ms to read**, down from **71 ms**. The 3×3 went from **50 ms to 44 ms**. Both notebooks read all 32 archived boards correctly.
+
+The larger board used 15.07% less CPU. The smaller saved 13.53%. I had set the cutoff at 15% on both, so this version stays on the bench. [See all 18 paired reads](benchmarks/numbered-tiles/first-read/first-read-times.png) · [Linux and Mac measurements](benchmarks/numbered-tiles/first-read/#first-linux-result) · [Registered experiment](https://github.com/lucronn/sdcp/issues/93)
+
 ## Reading 32 boards without system fonts
 
 My puzzle player could read all 32 archived boards on a normal Linux machine. When its fonts went missing, so did all 32 boards. Carrying 21,810 bytes of digit references inside the notebook brought the count back to **32 of 32**, including eight reserved pictures. Neither player returned an incorrect board. [See the same puzzle and both readings](benchmarks/numbered-tiles/portable-digits/linux-board.png) · [All results and the two font profiles](benchmarks/numbered-tiles/portable-digits/) · [Hosted Linux check](https://github.com/lucronn/sdcp/actions/runs/50844550806)
