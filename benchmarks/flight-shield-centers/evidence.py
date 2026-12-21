@@ -1,4 +1,4 @@
-"""Pack original pictures once and independently verify the two matched flights."""
+"""Pack original pictures once and independently verify matched flight games."""
 import argparse
 from hashlib import sha256
 import json
@@ -11,8 +11,6 @@ import playback
 from inspect_centers import inspect
 
 HERE = Path(__file__).resolve().parent
-CASES = ("pilot", "holdout-a-parent", "holdout-a-candidate",
-         "holdout-b-candidate", "holdout-b-parent")
 RECORDS = ("practice.json", "turns.jsonl", "last-hud.json", "last-hud.jpg")
 
 
@@ -65,10 +63,10 @@ def pair(cases, case, scores):
                 parent_ships=a["ships"], candidate_ships=b["ships"])
 
 
-def measure(root, case_names):
+def measure(root, case_names, freeze, outcome):
     sys.path.insert(0, str(HERE.parent / "ship-motion"))
     import practice_hud
-    freeze = json.loads((HERE / "freeze.json").read_bytes())
+    salts = dict(zip((order[0] for order in freeze["order"]), freeze["salts"], strict=True))
     books = {"parent": HERE.parent / "flood-input-recovery/startup/candidate.ipynb",
              "candidate": HERE / "candidate.ipynb"}
     cases, pictures = root / "cases", root / "pictures"
@@ -83,7 +81,7 @@ def measure(root, case_names):
             s = playback.replay(folder, pictures, modules, arm, practice_hud)
             assert s["notebook"] == freeze[arm]
             receipt = json.loads((folder / "practice.json").read_bytes())
-            salt = "shield-centers-diagnostic" if name == "pilot" else "shield-centers-" + name.rsplit("-", 1)[0]
+            salt = "shield-centers-diagnostic" if name == "pilot" else salts[name.rsplit("-", 1)[0]]
             assert receipt["practice_date"] == "2026-07-23" and receipt["practice_seed_salt"] == salt
             last = json.loads((folder / "last-hud.json").read_bytes())
             photo = (folder / "last-hud.jpg").read_bytes()
@@ -101,9 +99,13 @@ def measure(root, case_names):
     ), matched=all(p["same_through_first_change"] for p in paired),
         earnings=cash["candidate"] * 100 >= cash["parent"] * 103,
         survival=ships["candidate"] >= ships["parent"])
-    outcome = "qualified_for_linux" if pilot else "linux_replication_passed"
-    return dict(cases=scores, **pilot, pairs=paired, total_cash=cash, total_ships=ships,
-                criteria=criteria, **{outcome: all(criteria.values())})
+    result = dict(cases=scores, **pilot, pairs=paired, total_cash=cash, total_ships=ships,
+                  criteria=criteria, **{outcome: all(criteria.values())})
+    if outcome == "confirmation_passed":
+        deltas = [p["candidate_cash"] - p["parent_cash"] for p in paired]
+        result["cash_record"] = dict(wins=sum(d > 0 for d in deltas), ties=deltas.count(0),
+                                     losses=sum(d < 0 for d in deltas))
+    return result
 
 
 def main():
@@ -116,24 +118,36 @@ def main():
     confirm.add_argument("archive", type=Path)
     confirm.add_argument("--record", type=Path)
     for command in (create, confirm):
-        command.add_argument("--linux", action="store_true", help="Verify the four Debian repeat games")
+        group = command.add_mutually_exclusive_group()
+        group.add_argument("--linux", dest="batch", action="store_const", const="linux", help="Four Debian repeat games")
+        group.add_argument("--confirmation", dest="batch", action="store_const", const="confirmation",
+                           help="Eight Mac games on the four extra seeds")
+        command.set_defaults(batch="mac")
     args = parser.parse_args()
-    case_names = CASES[1:] if args.linux else CASES
-    prefix = "linux-" if args.linux else ""
+    paths = {"mac": (HERE, "", "qualified_for_linux"), "linux": (HERE, "linux-", "linux_replication_passed"),
+             "confirmation": (HERE / "confirmation", "", "confirmation_passed")}
+    destination, prefix, outcome = paths[args.batch]
+    source = args.study if args.command == "pack" else destination
+    freeze = json.loads((source / "freeze.json").read_bytes())
+    case_names = ["pilot"] if args.batch == "mac" else []
+    for case, *arms in freeze["order"]:
+        assert sorted(arms) == ["candidate", "parent"]
+        case_names.extend(case + "-" + arm for arm in arms)
+    assert len(case_names) == len(set(case_names))
     if args.command == "pack":
         pack(args.study, args.archive, case_names)
         return
     if not args.record:
-        expected = (HERE / (prefix + "pictures.sha256")).read_text().split()[0]
+        expected = (destination / (prefix + "pictures.sha256")).read_text().split()[0]
         assert sha256(args.archive.read_bytes()).hexdigest() == expected
     with TemporaryDirectory() as directory, tarfile.open(args.archive, "r:gz") as bundle:
         bundle.extractall(directory, filter="data")
-        measured = measure(Path(directory), case_names)
+        measured = measure(Path(directory), case_names, freeze, outcome)
     payload = json.dumps(measured, indent=2) + "\n"
     if args.record:
         args.record.write_text(payload)
     else:
-        assert json.loads(payload) == json.loads((HERE / (prefix + "results.json")).read_bytes())
+        assert json.loads(payload) == json.loads((destination / (prefix + "results.json")).read_bytes())
     print(json.dumps({k: v for k, v in measured.items() if k != "cases"}, indent=2))
 
 

@@ -12,6 +12,8 @@ The difference in confirmed game dollars was **+4.0%**. The two conditions were 
 
 Seed 1384971149 had 122 identical opening pictures through the first different input at 24.4 s. Seed 697465198 had 382 identical opening pictures through the first different input at 76.4 s. The pilot was excluded from the score comparison. The two seeds were played with opposite arm orders on the Mac. Both frozen notebooks rebuilt byte for byte on Debian Linux. The candidate passed 410 source tests on both systems. In the ordinary four-game Mac practice run, the trial also answered **596/596** turns. It matched the installed results in all four games. [Four-game receipt](mac-four-games.json)
 
+The longer clock reproduced all **360 original pictures and control requests** through **72.0 seconds** of game time. [Clock comparison](clock-prefix/)
+
 The Linux repeat uses the same two seeds. [Linux clock conditions](https://github.com/lucronn/sdcp/issues/67#issuecomment-7898348520)
 
 [Play the annotated replay](shield-recheck.mp4) · [Decision log and scores](results.json) · [Download the original pictures and turn logs](https://github.com/lucronn/sdcp/releases/download/flight-shield-recheck-evidence/decision-pictures.tar.gz) · [Rules recorded before testing](https://github.com/lucronn/sdcp/issues/67)

@@ -39,3 +39,19 @@ jobs:
         run: |
           gh release download flight-shield-recheck-evidence --pattern 'linux-full-pictures.tar.gz' --dir "$RUNNER_TEMP"
           python benchmarks/flight-shield-centers/evidence.py verify --linux "$RUNNER_TEMP/linux-full-pictures.tar.gz"
+      - name: Compare every picture and input before the original Linux timeout
+        if: hashFiles('benchmarks/flight-shield-centers/clock-prefix/result.json') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          study=benchmarks/flight-shield-centers/clock-prefix
+          gh release download flight-shield-recheck-evidence --pattern 'linux-clock-prefix.tar.gz' --dir "$RUNNER_TEMP"
+          (cd "$RUNNER_TEMP" && sha256sum -c "$GITHUB_WORKSPACE/$study/pictures.sha256")
+          python "$study/verify.py" verify "$RUNNER_TEMP/linux-clock-prefix.tar.gz" --check "$study/result.json"
+      - name: Recompute the four additional Mac pairs
+        if: hashFiles('benchmarks/flight-shield-centers/confirmation/pictures.sha256') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download flight-shield-recheck-evidence --pattern 'confirmation-pictures.tar.gz' --dir "$RUNNER_TEMP"
+          python benchmarks/flight-shield-centers/evidence.py verify --confirmation "$RUNNER_TEMP/confirmation-pictures.tar.gz"
