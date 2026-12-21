@@ -43,11 +43,17 @@ def screenshot(movie, seconds, size):
             "ffmpeg",
             "-v",
             "error",
+            "-threads",
+            "1",
             "-ss",
             str(seconds),
             "-i",
             str(movie),
             "-frames:v",
+            "1",
+            "-threads",
+            "1",
+            "-filter_threads",
             "1",
             "-f",
             "rawvideo",
@@ -158,6 +164,24 @@ def verify_partials():
     return extra
 
 
+def verify_score_clip():
+    movie = HERE / "the-last-few-moves.mp4"
+    assert geometry(movie) == (1280, 720, 160, "10/1")
+    with Image.open(HERE / "two-entrances.jpg") as entrances:
+        check_pixels(entrances.convert("RGB"), screenshot(movie, 1, (1280, 720)))
+    for game_frame, film_second in ((7536, 7), (7592, 9.8), (7644, 14)):
+        full = screenshot(
+            SECOND / "full-december-supply-rule.mp4",
+            (game_frame // 4 - 1) / 5,
+            (960, 600),
+        )
+        original_panel = full.resize((704, 440), Image.Resampling.LANCZOS)
+        picture = screenshot(movie, film_second, (1280, 720))
+        check_pixels(
+            original_panel.crop((4, 4, 700, 436)), picture.crop((44, 179, 740, 611))
+        )
+
+
 def verify_available():
     """Verify the published footage directly from the archived gateway replies."""
     with (
@@ -195,9 +219,10 @@ def verify_available():
         map(json.loads, source.with_suffix(".jsonl").read_text().splitlines())
     ) == [[i * 4, i / 5] for i in range(1, 3000)]
     verify_peak()
+    verify_score_clip()
     extra = verify_partials()
     print(
-        "Verified three complete recordings and",
+        "Verified the 16-second comparison, three complete recordings and",
         1 + len(extra),
         "recordings from excluded runs",
     )
@@ -251,6 +276,7 @@ def verify():
     for case in cases:
         verify_camera(*case)
     verify_peak()
+    verify_score_clip()
     extra = verify_partials()
     film = HERE / "eight-charge.mp4"
     assert geometry(film) == (1280, 720, 270, "10/1")
