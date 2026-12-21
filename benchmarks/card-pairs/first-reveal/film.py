@@ -10,7 +10,7 @@ from tempfile import TemporaryDirectory
 
 from PIL import Image, ImageChops, ImageDraw, ImageFont, ImageStat
 
-from audit import HERE, SHUFFLES, assemble, base_for, read
+from audit import HERE, assemble, base_for, read
 
 SIZE = (1008, 500)
 PANELS = ((14, 58, 494, 458), (514, 58, 994, 458))
@@ -18,9 +18,9 @@ FONTS = HERE.parents[2] / "site/fonts"
 
 
 class Feed:
-    def __init__(self, name, work, result):
+    def __init__(self, name, work, result, folder, base):
         full = work / (name + ".tar")
-        files, packets = assemble(HERE / name, base_for(name), full)
+        files, packets = assemble(folder, base, full)
         self.clock = {round(t * 20): key for p in packets for t, key in p["recent"]}
         assert sorted(self.clock) == list(range(1, 1197))
         with tarfile.open(full) as bundle:
@@ -50,11 +50,21 @@ class Feed:
         return self.picture
 
 
-def film(make):
-    data = read(HERE / "results.json")
+def original_game(name):
+    return HERE / name, base_for(name)
+
+
+def film(
+    make,
+    *,
+    movie=HERE / "card-turns.mp4",
+    source_for=original_game,
+    trial_title="Two-picture trial",
+):
+    study = movie.parent
+    data = read(study / "results.json")
     title = ImageFont.truetype(str(FONTS / "barlow-semibold.ttf"), 24)
     small = ImageFont.truetype(str(FONTS / "dm-sans-bold.ttf"), 16)
-    movie = HERE / "card-turns.mp4"
     frame = 0
     scenes = []
     enc = None
@@ -92,10 +102,10 @@ def film(make):
         )
     try:
         with TemporaryDirectory() as tmp:
-            for board in SHUFFLES:
+            for board in data["boards"]:
                 feeds = [
-                    Feed(role + "-" + board, Path(tmp), data)
-                    for role in ("parent", "trial")
+                    Feed(name, Path(tmp), data, *source_for(name))
+                    for name in ("parent-" + board, "trial-" + board)
                 ]
                 change = data["boards"][board]["first_different_control"]
                 first = change["frame"] if change else 84
@@ -173,7 +183,7 @@ def film(make):
                                         )
                                 pen.text(
                                     (x, 14),
-                                    ("Released notebook", "Two-picture trial")[i],
+                                    ("Released notebook", trial_title)[i],
                                     font=title,
                                     fill="#152d33",
                                 )
@@ -258,9 +268,9 @@ def film(make):
     ) == (*SIZE, "20/1", frame)
     story = dict(seconds=frame / 20, frames=frame, scenes=scenes)
     if make:
-        (HERE / "film.json").write_text(json.dumps(story, indent=2) + "\n")
+        (study / "film.json").write_text(json.dumps(story, indent=2) + "\n")
     else:
-        assert read(HERE / "film.json") == story
+        assert read(study / "film.json") == story
     print(story)
 
 

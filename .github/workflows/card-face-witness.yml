@@ -67,6 +67,12 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
+      - name: Install headers for the native JPEG reader
+        run: |
+          sources=/etc/apt/sources.list.d/ubuntu.sources
+          if [ ! -f "$sources" ]; then sources=/etc/apt/sources.list; fi
+          sudo apt-get -o Dir::Etc::sourcelist="$sources" -o Dir::Etc::sourceparts=- update -qq
+          sudo apt-get install -y libjpeg-dev
       - name: Rebuild the two frozen notebooks
         working-directory: benchmarks/card-pairs/brief-faces
         run: |
