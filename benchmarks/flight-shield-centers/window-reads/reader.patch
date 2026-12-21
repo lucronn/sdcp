@@ -1,0 +1,159 @@
+--- a/agent.py
++++ b/agent.py
+@@ -21,7 +21,7 @@
+ from group_puzzle import GroupPuzzle, group_removal_rule
+ from tile_toggle import TogglePuzzle, toggle_goal
+ from grid_routes import corridor_prefix, first_contacts, grid_routes
+-from mask_windows import footprint_route, footprint_rows, native_supported_pixels, supported_pixels, trace_components
++from mask_windows import footprint_route, footprint_rows, native_supported_pixels, shield_centers, supported_pixels, trace_components
+ from merge_board import merge_direction, slide_groups
+
+ from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
+@@ -130,6 +130,9 @@
+     marks.paste(0, (0, 0, width, min(6, height)))
+     marks.paste(0, (0, arena_height, width, height))
+     marks.paste(0, (round(.93 * width), round(.91 * arena_height), width, height))
++    direct = shield_centers(marks, red, green, blue)
++    if direct is not None:
++        return direct
+     shields = set()
+     for left, top, right, bottom in component_boxes(marks):
+         if not (2 <= right - left <= 4 and 2 <= bottom - top <= 4):
+--- a/mask_windows.c
++++ b/mask_windows.c
+@@ -167,6 +167,53 @@
+     return result;
+ }
+
++static int shield_colors(const uint8_t *red, const uint8_t *green, const uint8_t *blue,
++                         int width, int height, const int32_t *box) {
++    int left = box[0], top = box[1], right = box[2], bottom = box[3];
++    if (right - left < 2 || right - left > 4 || bottom - top < 2 || bottom - top > 4)
++        return 0;
++
++    int bright = 0;
++    for (int y = top; y < bottom && !bright; ++y)
++        for (int x = left; x < right; ++x)
++            if (red[y * width + x] >= 212) { bright = 1; break; }
++    if (!bright) return 0;
++
++    left = left >= 2 ? left - 2 : 0;
++    top = top >= 2 ? top - 2 : 0;
++    right = right + 2 < width ? right + 2 : width;
++    bottom = bottom + 2 < height ? bottom + 2 : height;
++    for (int y = top; y < bottom; ++y) {
++        for (int x = left; x < right; ++x) {
++            int i = y * width + x;
++            if (abs(red[i] - green[i]) > 30 || abs(green[i] - blue[i]) > 30)
++                return 0;
++        }
++    }
++    return 1;
++}
++
++/* All four byte planes span exactly length bytes. Return -1 to use the portable reader. */
++int sdcp_shield_centers_v1(const uint8_t *mask, const uint8_t *red, const uint8_t *green,
++                           const uint8_t *blue, size_t length, int width, int height,
++                           int32_t *centers, int capacity) {
++    enum { limit = 512 };
++    if (!red || !green || !blue || !centers || capacity < 1) return -1;
++    int32_t boxes[4 * limit];
++    int count = sdcp_components_v1(mask, length, width, height, 255, 0, boxes, limit);
++    if (count < 0) return -1;
++    int found = 0;
++    for (int i = 0; i < count; ++i) {
++        const int32_t *box = boxes + 4 * i;
++        if (!shield_colors(red, green, blue, width, height, box)) continue;
++        if (found == capacity) return -1;
++        centers[2 * found] = (box[0] + box[2] - 1) / 2;
++        centers[2 * found + 1] = (box[1] + box[3] - 1) / 2;
++        ++found;
++    }
++    return found;
++}
++
+ /* At tick t, only cells within t cardinal moves of the start are reachable. */
+ int sdcp_footprint_route_v1(int width, int height, int ticks, int prefix, int start_x, int start_y,
+                             const uint64_t *penalties, const uint64_t *credits,
+--- a/mask_windows.py
++++ b/mask_windows.py
+@@ -160,6 +160,34 @@
+
+
+ @lru_cache(maxsize=1)
++def native_shield_reader():
++    try:
++        read = ctypes.CDLL(str(Path(__file__).with_name("mask_windows_v1.so"))).sdcp_shield_centers_v1
++    except (AttributeError, OSError):
++        return None
++    read.argtypes = (ctypes.c_char_p,) * 4 + (ctypes.c_size_t, ctypes.c_int, ctypes.c_int,
++                                               ctypes.POINTER(ctypes.c_int32), ctypes.c_int)
++    read.restype = ctypes.c_int
++    return read
++
++
++def shield_centers(mask, red, green, blue):
++    read = native_shield_reader()
++    width, height = mask.size
++    if (read is None or not 1 <= width <= 1024 or not 1 <= height <= 1024
++            or width * height > 262144
++            or any(plane.mode != 'L' or plane.size != mask.size for plane in (mask, red, green, blue))):
++        return None
++    limit = 512
++    output = (ctypes.c_int32 * (2 * limit))()
++    count = read(mask.tobytes(), red.tobytes(), green.tobytes(), blue.tobytes(),
++                 width * height, width, height, output, limit)
++    if count < 0:
++        return None
++    return {(output[2 * i], output[2 * i + 1]) for i in range(count)}
++
++
++@lru_cache(maxsize=1)
+ def native_route():
+     try:
+         route = ctypes.CDLL(str(Path(__file__).with_name("mask_windows_v1.so"))).sdcp_footprint_route_v1
+--- /dev/null
++++ b/tests/test_shield_windows.py
+@@ -0,0 +1,42 @@
++import unittest
++from unittest.mock import patch
++
++from PIL import Image
++from agent import flight_shields, white_pixels
++from mask_windows import shield_centers
++
++
++class ShieldWindowTests(unittest.TestCase):
++    def read(self, image):
++        rgb = image.split()
++        white = white_pixels(*rgb)
++        output = flight_shields(*rgb, white)
++        with patch('mask_windows.native_shield_reader', return_value=None):
++            self.assertEqual(output, flight_shields(*rgb, white))
++        return output
++
++    def test_core_brightness_threshold_and_left_edge(self):
++        image = Image.new('RGB', (200, 125))
++        image.paste((211, 211, 211), (0, 18, 3, 21))
++        self.assertEqual(self.read(image), set())
++        image.putpixel((0, 18), (212, 212, 212))
++        self.assertEqual(self.read(image), {(1, 19)})
++
++    def test_last_pixel_of_the_border_and_adjacent_channel_thresholds(self):
++        image = Image.new('RGB', (200, 125))
++        image.paste('white', (30, 18, 32, 20))
++        for color, accepted in (((60, 30, 0), True), ((61, 30, 0), False), ((60, 31, 0), False)):
++            image.putpixel((33, 21), color)
++            self.assertEqual(self.read(image), {(30, 18)} if accepted else set())
++        image.putpixel((33, 21), (0, 0, 0))
++        image.putpixel((34, 21), (61, 30, 0))
++        self.assertEqual(self.read(image), {(30, 18)})
++
++    def test_over_capacity_falls_back_to_all_centers(self):
++        image = Image.new('RGB', (200, 125))
++        targets = [(x, y) for y in range(8, 88, 4) for x in range(0, 132, 4)]
++        for x, y in targets:
++            image.paste('white', (x, y, x+2, y+2))
++        rgb = image.split()
++        self.assertIsNone(shield_centers(white_pixels(*rgb), *rgb))
++        self.assertEqual(self.read(image), set(targets))

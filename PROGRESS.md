@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Checking shields without making 17,513 image crops
+
+In one flight, the player made 17,513 tiny crops to check whether white objects were shields. I changed it to read the same pixels directly. The shield check made **zero crops**, and both readers made the same choices on **898 recorded turns**. The whole current-picture decision, including opening the JPEG, used **6.5% less CPU on Mac** and **9.0% less on Linux**. [Watch the 12-second replay](benchmarks/flight-shield-centers/window-reads/checking-a-shield.mp4) · [Original pictures and timings](benchmarks/flight-shield-centers/window-reads/) · [Experiment record](https://github.com/lucronn/sdcp/issues/69)
+
 ## Steering from the center of the ship on two fresh courses
 
 Measuring the ship's center cut its position error by two-thirds. I then let it steer. On two fresh Mac courses the trial earned **$3,260** against **$3,320** (-1.8%) and finished with **7 ships** against **9**. Both players answered all 1,796 turns between them. I kept the installed player. [Watch the 16-second replay](benchmarks/flight-shield-centers/platform-turn/games/navigation.mp4) · [Scorecards and original game pictures](benchmarks/flight-shield-centers/platform-turn/games/) · [Registered comparison](https://github.com/lucronn/sdcp/issues/68#issuecomment-7898720233)

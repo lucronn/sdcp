@@ -1,0 +1,26 @@
+# Checking shields without making 17,513 image crops
+
+A shield is a small white icon. The installed flight player made separate image crops to compare its color with nearby pixels. On 447 Mac playfield frames it made **17,513 crops** inside that check. The new reader examined the same pixels directly and made **zero**. Both readers saw shields on the same 28 playfield frames. [Watch the 12-second replay](checking-a-shield.mp4) · [Crop counts](crop-counts.json)
+
+| Measured CPU per frame | Mac installed | Mac direct | Linux installed | Linux direct |
+| --- | ---: | ---: | ---: | ---: |
+| Shield check | 80.5 µs | 17.6 µs | 166.1 µs | 40.8 µs |
+| Current-picture decision, including JPEG decoding | 854.0 µs | 800.0 µs | 1,917.2 µs | 1,752.0 µs |
+
+The median paired CPU reduction for the complete current-picture decision was **6.5% on Mac** and **9.0% on Debian**. The shield check alone used **78.1% and 75.8% less CPU**. These are calling-thread measurements across twelve alternating pairs over 449 original frames on each host. They include the same two menu frames when timing the isolated reader. The crop count covers actual playfield frames, where the notebook calls the shield reader during play.
+
+All 898 shield sets, movement keys, pointer positions and decision reasons matched. Turning off the new optional helper also reproduced them all. Both hosts built notebook `d08e6569` and passed all 410 source tests. Ordinary four-game and stock qualification are in progress. [Mac timings](mac-timing.json) · [Debian timings](linux-timing.json) · [Implementation and regression tests](reader.patch) · [Registered conditions](https://github.com/lucronn/sdcp/issues/69)
+
+## Reproduce
+
+From the repository root, use Python 3.12, Pillow 13.0.0, NumPy 2.5.5 and a C compiler. The replay builds each notebook's embedded libraries in a separate interpreter. The check verifies the original archive's recorded game and every frame's SHA-256, then replays the two notebooks and checks the archived timing arithmetic. Omit `--check` to measure CPU on your own machine. The host option selects the photographed flight.
+
+```sh
+gh release download flight-navigation-evidence --pattern mac-navigation-pictures.tar.gz
+gh release download flight-shield-recheck-evidence --pattern linux-full-pictures.tar.gz
+study=benchmarks/flight-shield-centers/window-reads
+parent=benchmarks/flood-input-recovery/startup/candidate.ipynb
+python "$study/benchmark.py" "$parent" "$study/candidate.ipynb" mac-navigation-pictures.tar.gz --host mac --check "$study/mac-timing.json"
+python "$study/benchmark.py" "$parent" "$study/candidate.ipynb" linux-full-pictures.tar.gz --host linux --check "$study/linux-timing.json"
+python "$study/crop_counts.py" "$parent" "$study/candidate.ipynb" mac-navigation-pictures.tar.gz --check "$study/crop-counts.json"
+```

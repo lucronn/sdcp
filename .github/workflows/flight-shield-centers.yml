@@ -73,3 +73,10 @@ jobs:
           python benchmarks/flight-shield-centers/platform-turn/games/check_points.py "$RUNNER_TEMP/decision-pictures.tar.gz" "$RUNNER_TEMP/linux-full-pictures.tar.gz"
           gh release download flight-navigation-evidence --pattern 'mac-navigation-pictures.tar.gz' --dir "$RUNNER_TEMP"
           python benchmarks/flight-shield-centers/evidence.py verify --navigation "$RUNNER_TEMP/mac-navigation-pictures.tar.gz"
+      - name: Reproduce both sets of shield readings and check their paired timings
+        run: |
+          study=benchmarks/flight-shield-centers/window-reads
+          parent=benchmarks/flood-input-recovery/startup/candidate.ipynb
+          python "$study/benchmark.py" "$parent" "$study/candidate.ipynb" "$RUNNER_TEMP/mac-navigation-pictures.tar.gz" --host mac --check "$study/mac-timing.json"
+          python "$study/benchmark.py" "$parent" "$study/candidate.ipynb" "$RUNNER_TEMP/linux-full-pictures.tar.gz" --host linux --check "$study/linux-timing.json"
+          python "$study/crop_counts.py" "$parent" "$study/candidate.ipynb" "$RUNNER_TEMP/mac-navigation-pictures.tar.gz" --check "$study/crop-counts.json"
