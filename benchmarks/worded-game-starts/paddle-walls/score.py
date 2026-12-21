@@ -29,9 +29,9 @@ EDITIONS = {
 
 
 class Court(Episode):
-    def __init__(self, folder, notebook, layout):
+    def __init__(self, folder, notebook, layout, *, case=None):
         super().__init__(folder, notebook)
-        self.viewport, day, salt = CASES[layout]
+        self.viewport, day, salt = CASES[layout] if case is None else case
         info = self.packets[0]["info"]
         assert (info["width"], info["height"]) == self.viewport
         assert (

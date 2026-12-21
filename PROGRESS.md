@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Giving the Breakout paddle its missing move
+
+The game accepted my right-arrow press. The paddle hadn't moved yet. One decision later it was 28 pixels to the right. My notebook had been measuring the wrong move. On the widest board from the last test, fixing the timing took the player from **2 returns to 14 in 30 seconds**. It kept all three spare paddles. [Watch the three players](benchmarks/worded-game-starts/paddle-walls/command-clock/the-next-paddle-move.mp4) · [See the original three pictures](benchmarks/worded-game-starts/paddle-walls/command-clock/one-command.jpg)
+
+On a fresh, larger court both earlier players made two registered returns. The revision made five. Across all five courts the three notebooks made 4, 18 and 55 returns. I selected the new notebook on my Mac after it repeated the fresh court with all 596 pictures and 149 controls matching. [All five scorecards and game archives](benchmarks/worded-game-starts/paddle-walls/command-clock/) · [Download the notebook](https://github.com/lucronn/sdcp/releases/tag/paddle-command-clock) · [Experiment record](https://github.com/lucronn/sdcp/issues/82)
+
 ## Finding the paddle inside the court
 
 On four 30-second Breakout boards my installed player got **3–5 bricks** off the wall at once. The revision got **12–16**. It learned where the side walls ended and what the paddle looked like when it touched one. This also stopped it from trying to move a seam in the wallpaper. [Watch all four games side by side](benchmarks/worded-game-starts/paddle-walls/finding-the-paddle.mp4) · [See the seam it picked](benchmarks/worded-game-starts/paddle-walls/which-paddle.jpg) · [Compare every run](benchmarks/worded-game-starts/paddle-walls/)

@@ -8,6 +8,8 @@ I’m building a faster way for an AI agent to use a desktop. A model can spend 
 
 On Linux, SDCP gets window geometry and changed regions from the compositor and requests pixels when it needs to read an area. In a game that supplies only screenshots, a local reader measures what’s visible in the frame. In the racing comparison, GPT chooses the controls. In the maze and mining demos, the competition notebook chooses them with rules you can check against the replay.
 
+**Giving the Breakout paddle its missing move.** On the widest Breakout board, matching a key press to the next picture raised verified returns from 2 to 14 in 30 seconds. [Watch the three players](https://lucronn.github.io/sdcp/#milestone-giving-the-breakout-paddle-its-missing-move)
+
 **Finding the paddle inside the court.** On four Breakout boards my installed player got 3–5 bricks off the wall at once. The revision got 12–16 and kept all three spare paddles on two boards. [Watch the four comparisons](https://lucronn.github.io/sdcp/#milestone-finding-the-paddle-inside-the-court)
 
 **Can it return the ball?** The Breakout player sent two balls back and missed three. The full-speed replay shows where each one landed. [Watch the five encounters](https://lucronn.github.io/sdcp/#milestone-two-returns-and-three-misses-in-breakout)

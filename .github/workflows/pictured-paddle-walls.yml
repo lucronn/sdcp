@@ -63,3 +63,24 @@ jobs:
           "$py" -m unittest test_component_audit.py
           "$py" component_audit.py --check > /dev/null
           "$py" regular.py --check > /dev/null
+          cp "$target/player.ipynb" "$RUNNER_TEMP/previous-research.ipynb"
+      - name: Reproduce the command timing and the five matched courts
+        working-directory: benchmarks/worded-game-starts/paddle-walls/command-clock
+        run: |
+          py="$RUNNER_TEMP/check/bin/python"
+          target=$(mktemp -d)
+          "$py" ../../../unfamiliar-paddle/pointer/build.py "$RUNNER_TEMP/previous-research.ipynb" "$target/player.ipynb" --patch-folder .
+          "$py" - "$target" <<'PY'
+          import json, sys
+          from pathlib import Path
+          target = Path(sys.argv[1])
+          cells = json.loads((target / "player.ipynb").read_bytes())["cells"]
+          paddle, = (c for c in cells if c["id"] == "paddle")
+          (target / "paddle.py").write_text("".join(paddle["source"][1:]))
+          PY
+          PYTHONPATH="$target" "$py" -m unittest test_paddle_command_clock.py
+          "$py" -m unittest test_camera.py
+          "$py" timing.py --check > /dev/null
+          "$py" compare.py --check > /dev/null
+          "$py" circuit.py --check > /dev/null
+          "$py" selection.py --check > /dev/null

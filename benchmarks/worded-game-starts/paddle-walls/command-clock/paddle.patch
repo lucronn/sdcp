@@ -1,0 +1,109 @@
+--- a/paddle.py
++++ b/paddle.py
+@@ -284,12 +284,44 @@
+         return None
+ 
+ 
++class StrokeClock:
++    """The gateway draws the grid picture before applying the acknowledged keys."""
++    def __init__(self):
++        self.active = None
++        self.speed = None
++
++    def next_center(self, obs, guard, rails, keys, request):
++        grid = obs.info.get("grid_frames") or 4
++        left, right = rails[0] + guard.width / 2, rails[1] - guard.width / 2
++        if self.active:
++            frame, start, direction, duration, bounds = self.active
++            travel = direction * (guard.x - start)
++            if (obs.frame == frame + grid and bounds == rails and left + 2 < guard.x < right - 2
++                    and 1.5 <= travel <= guard.width * 4):
++                measured = travel / duration
++                self.speed = measured if self.speed is None else (self.speed + measured) / 2
++        self.active = None
++        receipt = obs.last_action or {}
++        if not request or receipt.get("tool") != "hold_keys" or not receipt.get("ok"):
++            return guard.x
++        _, direction, duration, sent = request
++        held = (obs.held or {}).get("keys", [])
++        if (obs.frame != sent + grid or receipt.get("frame") != obs.frame
++                or receipt.get("dropped") or receipt.get("replaced")
++                or set(held) != {keys[direction > 0]}):
++            return guard.x
++        self.active = obs.frame, guard.x, direction, duration, rails
++        speed = self.speed or guard.width * 3
++        return max(left, min(right, guard.x + direction * speed * duration))
++
++
+ class PaddlePlayer:
+     def __init__(self, binding):
+         self.side, self.keys = binding
+         self.pulse = None
+         self.speed = None
+         self.lane = None
++        self.clock = StrokeClock()
+ 
+     def decide(self, obs, thumbnail, boxes):
+         held = set((getattr(obs, "held", None) or {}).get("keys") or ())
+@@ -331,7 +363,11 @@
+         ):
+             self.pulse = None
+             return idle
+-        if self.pulse:
++        center_at_start = guard.x
++        if rails:
++            center_at_start = self.clock.next_center(obs, guard, rails, self.keys, self.pulse)
++            self.pulse = None
++        elif self.pulse:
+             center, direction, seconds, frame = self.pulse
+             receipt = obs.last_action or {}
+             moved = direction * (guard.x - center)
+@@ -363,16 +399,24 @@
+         if right - left <= guard.width or not left <= b.x <= right:
+             return idle
+         target = b.x
+-        if dy > 0:
+-            # Reflect the measured incoming flight. While the ball is leaving,
+-            # follow its observed position until a new incoming path is visible.
+-            travel = b.x + (b.x - a.x) * remaining / dy - left
++        fps = obs.info.get("fps") or 20
++        grid = obs.info.get("grid_frames") or 4
++        if fps <= 0 or grid <= 0:
++            return idle
++        if dy > 0 or rails:
++            if dy > 0:
++                intervals = remaining / dy
++            else:
++                # Aim where this outgoing flight will be when the command starts.
++                grid_seconds = grid / fps
++                intervals = grid_seconds / (obs.elapsed_s - stamp)
++            travel = b.x + (b.x - a.x) * intervals - left
+             span = right - left
+             target = left + span - abs(travel % (2 * span) - span)
+         if not self.keys:
+             margin = max(0, (guard.width - b.width) / 2)
+             target = min(right - margin, max(left + margin, target))
+-        error = target - guard.x
++        error = target - center_at_start
+         if abs(error) <= 0.22 * guard.width:
+             return idle
+         if not self.keys:
+@@ -391,13 +435,11 @@
+                 return idle
+             return "move", position
+         seconds = (obs.elapsed_s - stamp) * remaining / abs(dy)
+-        fps = obs.info.get("fps") or 20
+-        if not isfinite(seconds) or seconds <= 0 or fps <= 0:
+-            return idle
+-        speed = self.speed or guard.width * 5
+-        # Leave one frame for the scheduled key release before the next decision.
+-        grid = obs.info.get("grid_frames") or 4
+-        frames = max(1, min(grid - 1, round(abs(error) / speed * fps)))
++        if not isfinite(seconds) or seconds <= 0:
++            return idle
++        speed = (self.clock.speed or guard.width * 3) if rails else (self.speed or guard.width * 5)
++        limit = grid if rails else grid - 1
++        frames = max(1, min(limit, round(abs(error) / speed * fps)))
+         duration = round(frames * 1000 / fps)
+         direction = 1 if error > 0 else -1
+         self.pulse = guard.x, direction, duration / 1000, obs.frame
