@@ -9,6 +9,8 @@
       content="Watch the recordings, read the measurements and follow development of SDCP, a screen-only desktop agent."
     />
     <title>SDCP progress tracker</title>
+    <link rel="alternate" type="application/atom+xml" title="SDCP milestone updates"
+      href="https://github.com/lucronn/sdcp/commits/main/PROGRESS.md.atom" />
     <link rel="stylesheet" href="style.css" />
     <script defer src="tracker.js?v=2"></script>
   </head>
@@ -95,8 +97,9 @@
       </section>
     </main>
     <footer class="shell">
-      <span>Tracker refreshed $refreshed UTC</span
-      ><a href="https://github.com/lucronn/sdcp/commit/$commit"
+      <span>Tracker refreshed $refreshed UTC</span>
+      <a href="https://github.com/lucronn/sdcp/commits/main/PROGRESS.md.atom">Follow milestone updates (Atom)</a>
+      <a href="https://github.com/lucronn/sdcp/commit/$commit"
         >Source revision $sha</a
       >
     </footer>

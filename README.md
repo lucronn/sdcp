@@ -1,6 +1,6 @@
 # SDCP · Semantic Draw Call Projection
 
-[Open the progress tracker](https://lucronn.github.io/sdcp/) · [Browse the replay gallery](https://lucronn.github.io/sdcp/#replays) · [Watch GPT and SDCP on the same track](https://lucronn.github.io/sdcp/#milestone-what-happens-when-the-road-waits-for-gpt)
+[Open the progress tracker](https://lucronn.github.io/sdcp/) · [Browse the replay gallery](https://lucronn.github.io/sdcp/#replays) · [Follow milestone updates (Atom)](https://github.com/lucronn/sdcp/commits/main/PROGRESS.md.atom) · [Watch GPT and SDCP on the same track](https://lucronn.github.io/sdcp/#milestone-what-happens-when-the-road-waits-for-gpt)
 
 [Explore the six original Linux desktop milestones](benchmarks/desktop-demos/core-gates/)
 
