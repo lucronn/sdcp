@@ -6,6 +6,10 @@ on:
       - 'benchmarks/flight-shield-centers/**'
       - 'benchmarks/ship-motion/practice_hud.py'
       - 'benchmarks/flood-input-recovery/startup/candidate.ipynb'
+      - 'benchmarks/flood-input-recovery/startup/*-public/circuit.json.gz'
+      - 'benchmarks/flood-input-recovery/audit.py'
+      - 'benchmarks/submission-output/current-trail/check_entry.py'
+      - 'benchmarks/submission-output/submission_output.py'
       - '.github/workflows/flight-shield-centers.yml'
   workflow_dispatch:
 
@@ -22,6 +26,9 @@ jobs:
             benchmarks/flight-shield-centers
             benchmarks/ship-motion
             benchmarks/flood-input-recovery/startup
+            benchmarks/submission-output/current-trail
+            benchmarks/submission-output/public-roster/linux
+            benchmarks/submission-output/records
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
@@ -80,3 +87,8 @@ jobs:
           python "$study/benchmark.py" "$parent" "$study/candidate.ipynb" "$RUNNER_TEMP/mac-navigation-pictures.tar.gz" --host mac --check "$study/mac-timing.json"
           python "$study/benchmark.py" "$parent" "$study/candidate.ipynb" "$RUNNER_TEMP/linux-full-pictures.tar.gz" --host linux --check "$study/linux-timing.json"
           python "$study/crop_counts.py" "$parent" "$study/candidate.ipynb" "$RUNNER_TEMP/mac-navigation-pictures.tar.gz" --check "$study/crop-counts.json"
+      - name: Reconcile the direct reader with the ordinary games and stock output
+        if: hashFiles('benchmarks/flight-shield-centers/window-reads/qualification.json') != ''
+        run: |
+          python -m pip install polars
+          python benchmarks/flight-shield-centers/window-reads/qualification.py --check

@@ -4,7 +4,7 @@
 
 ## Checking shields without making 17,513 image crops
 
-In one flight, the player made 17,513 tiny crops to check whether white objects were shields. I changed it to read the same pixels directly. The shield check made **zero crops**, and both readers made the same choices on **898 recorded turns**. The whole current-picture decision, including opening the JPEG, used **6.5% less CPU on Mac** and **9.0% less on Linux**. [Watch the 12-second replay](benchmarks/flight-shield-centers/window-reads/checking-a-shield.mp4) · [Original pictures and timings](benchmarks/flight-shield-centers/window-reads/) · [Experiment record](https://github.com/lucronn/sdcp/issues/69)
+In one flight, the player made 17,513 tiny crops to check whether white objects were shields. I changed it to read the same pixels directly. The shield check made **zero crops**, and both readers made the same choices on **898 recorded turns**. The whole current-picture decision, including opening the JPEG, used **6.5% less CPU on Mac** and **9.0% less on Linux**. I installed it on both machines after all 596 pictures and inputs matched in four games on each. [Watch the 12-second replay](benchmarks/flight-shield-centers/window-reads/checking-a-shield.mp4) · [Original pictures and timings](benchmarks/flight-shield-centers/window-reads/) · [Experiment record](https://github.com/lucronn/sdcp/issues/69)
 
 ## Steering from the center of the ship on two fresh courses
 
