@@ -17,7 +17,8 @@ PAPER, INK, SECONDARY, GREEN = "#f4f2ea", "#162b29", "#415754", "#117260"
 
 @lru_cache(maxsize=12)
 def font(folder, size, bold=False):
-    return ImageFont.truetype(str(folder / ("dm-sans-bold.ttf" if bold else "dm-sans.ttf")), size)
+    return ImageFont.truetype(str(folder / ("dm-sans-bold.ttf" if bold else "dm-sans.ttf")), size,
+                              layout_engine=ImageFont.Layout.BASIC)
 
 
 def label(draw, fonts, at, content, size, color=INK, bold=False):

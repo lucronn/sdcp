@@ -17,15 +17,17 @@ def verify(study, fonts):
     stream, = json.loads(probe)["streams"]
     assert (stream["width"], stream["height"], int(stream["nb_frames"]), float(stream["duration"])) == (1280, 720, 140, 14)
     rows = json.loads((study / "views/scans.json").read_bytes())
-    panels = [(i * 1.5 + .5, camera(study, fonts, r)) for i, r in enumerate(rows)] + [(9, results(study, fonts))]
-    for seconds, expected in panels:
-        raw = subprocess.check_output(["ffmpeg", "-v", "error", "-ss", str(seconds), "-i", str(film), "-frames:v", "1",
-                                      "-f", "image2pipe", "-vcodec", "png", "-"])
+    panels = [(i * 15 + 5, camera(study, fonts, r)) for i, r in enumerate(rows)] + [(90, results(study, fonts))]
+    for index, expected in panels:
+        raw = subprocess.check_output(["ffmpeg", "-v", "error", "-i", str(film), "-vf", f"select=eq(n\\,{index})",
+                                      "-frames:v", "1", "-f", "image2pipe", "-vcodec", "png", "-"])
         actual = Image.open(BytesIO(raw)).convert("RGB")
         diff = ImageChops.difference(expected, actual)
-        assert max(ImageStat.Stat(diff).mean) < 6, seconds
+        mean = ImageStat.Stat(diff).mean
+        assert max(mean) < 6, (index, mean)
         for box in ((48, 224, 623, 625), (656, 224, 1231, 625)):
-            assert max(ImageStat.Stat(diff.crop(box)).mean) < 6, (seconds, box)
+            mean = ImageStat.Stat(diff.crop(box)).mean
+            assert max(mean) < 6, (index, box, mean)
     print("Verified five original game pictures and their border images, the timing chart and all 14 seconds of the replay.")
 
 
