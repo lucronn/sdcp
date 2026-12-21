@@ -1,0 +1,42 @@
+--- a/change_scan.py
++++ b/change_scan.py
+@@ -4,0 +5,15 @@
++
++
++def neighborhood_range(pixels):
++    """Channel-wise range in each visible 3×3 neighborhood of a uint8 image."""
++    import numpy as np
++
++    # Keep the color channels separate. Replicate boundary pixels as Pillow does.
++    padding = [(1, 1), (1, 1)] + [(0, 0)] * (pixels.ndim - 2)
++    padded = np.pad(pixels, padding, mode="edge")
++    above, center, below = padded[:-2], padded[1:-1], padded[2:]
++    high = np.maximum(np.maximum(above, center), below)
++    low = np.minimum(np.minimum(above, center), below)
++    high = np.maximum(np.maximum(high[:, :-2], high[:, 1:-1]), high[:, 2:])
++    low = np.minimum(np.minimum(low[:, :-2], low[:, 1:-1]), low[:, 2:])
++    return high - low
+--- a/paddle.py
++++ b/paddle.py
+@@ -8,0 +9 @@
++from change_scan import neighborhood_range
+@@ -72,8 +73,2 @@
+-    # A 3×3 extremum is the extremum of three column extrema.
+-    pixels = np.pad(np.asarray(gray), 1, mode="edge")
+-    above, center, below = pixels[:-2], pixels[1:-1], pixels[2:]
+-    high = np.maximum(np.maximum(above, center), below)
+-    low = np.minimum(np.minimum(above, center), below)
+-    high = np.maximum(np.maximum(high[:, :-2], high[:, 1:-1]), high[:, 2:])
+-    low = np.minimum(np.minimum(low[:, :-2], low[:, 1:-1]), low[:, 2:])
+-    return Image.fromarray(((high - low) >= EDGE_THRESHOLD).astype(np.uint8) * 255)
++    spread = neighborhood_range(np.asarray(gray))
++    return Image.fromarray((spread >= EDGE_THRESHOLD).astype(np.uint8) * 255)
+--- a/card_pairs.py
++++ b/card_pairs.py
+@@ -5,0 +6 @@
++from change_scan import neighborhood_range
+@@ -28,0 +30,4 @@
++    if np is not None and image.mode == "RGB" and all(image.size):
++        spread = neighborhood_range(np.asarray(image))
++        red, green, blue = spread[..., 0], spread[..., 1], spread[..., 2]
++        return Image.fromarray(np.maximum(np.maximum(red, green), blue))

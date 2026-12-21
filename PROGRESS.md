@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Finding the same card borders faster
+
+My memory-game player needed five pictures to find the cards. Reading their borders took almost 100 ms. I gave it the border calculation from Breakout. On the first shuffle, choosing all 299 moves went from **248 ms of CPU to 137 ms**. The game still lasted a minute. [Watch the five pictures and the results](benchmarks/card-pairs/color-borders/five-border-scans.mp4)
+
+The paired CPU savings were **45%, 36% and 11%** on three card games. Two of five trials on the smaller window were slower. Across four card games and two Breakout games, both notebooks made the same **1,494 moves**. [Timings and original game records](benchmarks/card-pairs/color-borders/) · [Fresh-shuffle qualification](https://github.com/lucronn/sdcp/issues/89)
+
 ## Keeping one battery in reach
 
 On floor 25 the maze player had seven charge. Both moves gave the three pictured flowers the same catch estimates. The original player went down and lost its last route to a battery. The revision went left. The routes met again 0.8 seconds later. Both players ran out of charge at **2:49.4** on the same game frame. [Watch both original games](benchmarks/maze-refill-tie/two-routes.mp4) · [Open the decision](benchmarks/maze-refill-tie/october.mp4#t=166.4)

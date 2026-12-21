@@ -1,0 +1,56 @@
+name: Verify the card and paddle borders
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: &inputs
+      - 'benchmarks/card-pairs/color-borders/**'
+      - 'benchmarks/maze-last-return/practice-source.tar.gz'
+      - 'benchmarks/maze-last-return/identity.json'
+      - 'benchmarks/maze-last-return/selection.json'
+      - 'benchmarks/worded-game-starts/paddle-walls/command-clock/A-trial/game.tar.xz'
+      - 'benchmarks/worded-game-starts/paddle-walls/command-clock/D-trial/game.tar.xz'
+      - '.github/workflows/card-borders.yml'
+  push:
+    paths: *inputs
+
+permissions:
+  contents: read
+
+jobs:
+  original-pictures:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /benchmarks/card-pairs/color-borders/
+            /benchmarks/maze-last-return/practice-source.tar.gz
+            /benchmarks/maze-last-return/identity.json
+            /benchmarks/maze-last-return/selection.json
+            /benchmarks/worded-game-starts/paddle-walls/command-clock/A-trial/game.tar.xz
+            /benchmarks/worded-game-starts/paddle-walls/command-clock/D-trial/game.tar.xz
+            /site/fonts/
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Rebuild both notebooks and compare every archived border
+        working-directory: benchmarks/card-pairs/color-borders
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python -m pip install Pillow==13.0.0 numpy==2.5.5
+          python check_archives.py --archives "$RUNNER_TEMP/cards" --fetch > "$RUNNER_TEMP/verdict.json"
+          diff -u archive-verdict.json "$RUNNER_TEMP/verdict.json"
+          mkdir "$RUNNER_TEMP/border-source"
+          tar -xzf practice-source.tar.gz -C "$RUNNER_TEMP/border-source"
+          (cd "$RUNNER_TEMP/border-source" && python -m unittest discover -s tests -p 'test_visible_color_borders.py')
+      - name: Inspect the five game pictures and results in the published replay
+        working-directory: benchmarks/card-pairs/color-borders
+        run: |
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y ffmpeg
+          fi
+          python check_film.py . ../../../site/fonts
