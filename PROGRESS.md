@@ -2,9 +2,13 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Finding the center of the ship on Mac and Linux
+
+The brightest part of the ship landed three pixels apart on Mac and Linux. That was enough to change which way the player turned. I tried measuring the middle of the bright patch instead. On a separate flight, average error fell from **1.38 to 0.46 pixels on Mac** and **1.37 to 0.46 on Linux**. I checked 736 frames against the full-size pictures. Both readers found the ship equally often. The next test is whether this earns more in the game. [Watch the 12-second comparison](benchmarks/flight-shield-centers/platform-turn/ship-center.mp4) · [Pictures, measurements and code](benchmarks/flight-shield-centers/platform-turn/) · [Follow the game test](https://github.com/lucronn/sdcp/issues/68)
+
 ## Repeating the shield test on Linux
 
-On the same two seeds, the trial earned **$3,350** on Debian Linux and the installed player earned **$3,530**. They finished with **6** and **5** ships respectively. The public gateway recorded 1,796 of 1,796 expected turns. The Linux comparison missed the release conditions. The installed player stays in place. [Watch the original 16-second shield example](benchmarks/flight-shield-centers/shield-recheck.mp4) · [Linux results and original pictures](benchmarks/flight-shield-centers/#repeating-the-shield-test-on-linux) · [Experiment record](https://github.com/lucronn/sdcp/issues/67)
+On the same two seeds, the trial earned **$3,350** on Debian Linux and the installed player earned **$3,530**. They finished with **6** and **5** ships respectively. The public gateway recorded 1,796 of 1,796 expected turns. The Linux comparison missed the release conditions. The installed player stays in place. [Original Mac example and replay](#keeping-sight-of-a-shield-through-a-passing-streak) · [Linux results and original pictures](benchmarks/flight-shield-centers/#repeating-the-shield-test-on-linux) · [Experiment record](https://github.com/lucronn/sdcp/issues/67)
 
 ## Trying the shield change on four more flights
 
