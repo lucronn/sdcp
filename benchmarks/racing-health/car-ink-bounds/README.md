@@ -1,0 +1,5 @@
+# Finding the car from the ink already on screen
+
+The released Off Line player blurred the lower 32,768 pixels of its car mask on each turn. The median area containing all the relevant ink was 2,651 pixels in a 224-picture Mac race and 2,724 in a separate 448-picture Linux race, including the six pixels needed on each side for the existing filter. The candidate cuts the filter to that rectangle. It keeps the original screen coordinates and fallback for an ambiguous car.
+
+The experiment compares readings, full controls and decision-thread CPU on both 449-turn stock practice recordings from the earlier refill study. It measures each complete race in nine pairs of fresh processes on one hosted Linux CPU. Both notebooks are rebuilt and use their own native image readers. Timing excludes loading saved pictures. [Registered criteria](registration.md) · [Two original race recordings](../next-refill/races.tar.xz) · [Player change](reader.patch) · [Experiment](https://github.com/lucronn/sdcp/issues/96)

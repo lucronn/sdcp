@@ -1,0 +1,49 @@
+name: Measure the racing car reader on Linux
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'benchmarks/racing-health/car-ink-bounds/**'
+      - '.github/workflows/racing-car-bounds.yml'
+  pull_request:
+    paths:
+      - 'benchmarks/racing-health/car-ink-bounds/**'
+      - '.github/workflows/racing-car-bounds.yml'
+permissions:
+  contents: read
+jobs:
+  paired-races:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /benchmarks/racing-health/car-ink-bounds/
+            /benchmarks/racing-health/next-refill/races.tar.xz
+            /benchmarks/racing-health/color-planes/measure.py
+            /benchmarks/numbered-tiles/exact-cell-reads/measure.py
+            /benchmarks/numbered-tiles/exact-cell-reads/practice-source.tar.gz
+            /benchmarks/numbered-tiles/exact-cell-reads/frozen.json
+            /benchmarks/numbered-tiles/portable-digits/browser-regular/board_profile.py
+            /benchmarks/numbered-tiles/portable-digits/browser-regular/rebuild.py
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install the image reader dependencies
+        run: |
+          sources=/etc/apt/sources.list.d/ubuntu.sources
+          if [ ! -f "$sources" ]; then sources=/etc/apt/sources.list; fi
+          sudo apt-get -o Dir::Etc::sourcelist="$sources" -o Dir::Etc::sourceparts=- update -qq
+          sudo apt-get install -y libjpeg-dev
+          python -m pip install Pillow==13.0.0 numpy==2.5.5
+      - name: Replay the frozen notebooks and recheck the timed replies
+        run: |
+          study=benchmarks/racing-health/car-ink-bounds
+          python "$study/racing_trial.py" measure "$RUNNER_TEMP/car-bounds"
+          python "$study/racing_trial.py" verify "$RUNNER_TEMP/car-bounds/timings.json"
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: racing-car-timings
+          path: ${{ runner.temp }}/car-bounds/

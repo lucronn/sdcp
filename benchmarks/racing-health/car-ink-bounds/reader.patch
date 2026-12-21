@@ -1,0 +1,32 @@
+--- a/agent.py
++++ b/agent.py
+@@ -362,12 +362,26 @@
+     # of either color distinguishes the racer from the smaller pickups.
+     top = TRACK_SIZE // 2
+     lower = ink.crop((0, top, TRACK_SIZE, TRACK_SIZE))
+-    density = lower.filter(ImageFilter.BoxBlur(6))
++    ink_box = lower.getbbox()
++    if ink_box is None:
++        return None
++    # Beyond the radius of the outermost ink, the full-panel blur is zero.
++    radius = 6
++    left, upper, right, bottom = ink_box
++    region = (max(0, left - radius), max(0, upper - radius),
++              min(lower.width, right + radius), min(lower.height, bottom + radius))
++    full = region == (0, 0, lower.width, lower.height)
++    patch = lower if full else lower.crop(region)
++    density = patch.filter(ImageFilter.BoxBlur(radius))
+     box = track_mask(density, 195).getbbox()
+     if box and box[2] - box[0] <= 25 and box[3] - box[1] <= 25:
+-        x = (box[0] + box[2]) // 2
+-        y = top + (box[1] + box[3]) // 2
++        x = region[0] + (box[0] + box[2]) // 2
++        y = top + region[1] + (box[1] + box[3]) // 2
+     else:
++        if not full:
++            panel = Image.new(density.mode, lower.size)
++            panel.paste(density, region[:2])
++            density = panel
+         found = partly_visible_square(lower, density, (near[0], near[1] - top) if near else None)
+         if found is None:
+             return None
