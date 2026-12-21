@@ -1,13 +1,14 @@
 """Open the journal, the featured replay and every recording in the latest milestone."""
 import argparse
-from contextlib import contextmanager
+from contextlib import contextmanager, suppress
 from functools import partial
-from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from http.server import ThreadingHTTPServer
 from pathlib import Path
 from threading import Thread
 from time import time_ns
 
 from playwright.sync_api import sync_playwright
+from RangeHTTPServer import RangeRequestHandler
 
 
 @contextmanager
@@ -16,9 +17,13 @@ def serve(target):
         yield target.rstrip("/") + "/"
         return
     directory = Path(target).resolve(strict=True)
-    class Handler(SimpleHTTPRequestHandler):
+    class Handler(RangeRequestHandler):
         def log_message(self, *args):
             pass
+        def copyfile(self, source, outputfile):
+            # Closing a replay cancels any byte range the browser is still fetching.
+            with suppress(BrokenPipeError, ConnectionResetError):
+                super().copyfile(source, outputfile)
     with ThreadingHTTPServer(("127.0.0.1", 0), partial(Handler, directory=directory)) as server:
         worker = Thread(target=server.serve_forever, daemon=True)
         worker.start()
@@ -54,6 +59,28 @@ def play_latest_recordings(page):
     return len(recordings)
 
 
+def check_recorded_moment(page, url):
+    cue = page.locator('details a[data-play][href*="?t="]').first
+    if not cue.count():
+        return
+    moment = cue.get_attribute("href")
+    start = float(moment.rsplit("=", 1)[1])
+    milestone = cue.evaluate("a => a.closest('details').id")
+    at_moment = """start => {
+        const v = document.querySelector('dialog[open] video');
+        return v && v.readyState >= 2 && !v.seeking && Math.abs(v.currentTime - start) < 1.5;
+    }"""
+    page.goto(url + moment, wait_until="domcontentloaded")
+    page.wait_for_function(at_moment, arg=start)
+    page.goto(url + "#" + milestone, wait_until="domcontentloaded")
+    cue.click()
+    page.wait_for_function(at_moment, arg=start)
+    assert page.evaluate("location.hash") == moment
+    page.locator("#close").click()
+    page.wait_for_function("id => location.hash === '#' + id && !document.querySelector('dialog[open]')", arg=milestone)
+    print("Opened the recorded moment by permalink and journal link at", start, "seconds")
+
+
 def check(target):
     with serve(target) as base, sync_playwright() as playwright:
         browser = playwright.chromium.launch(channel="chrome")
@@ -84,6 +111,7 @@ def check(target):
                 page.locator("#close").click()
                 page.locator("dialog[open]").wait_for(state="hidden")
             count = play_latest_recordings(page)
+            check_recorded_moment(page, url)
             assert not requests, requests
             print(f"{width}px: searched the journal and played the feature and {count} latest recordings without requesting the catalog")
             page.close()

@@ -89,7 +89,7 @@ async function startTracker() {
     links.replaceChildren();
   }
 
-  function showPlayer(item) {
+  function showPlayer(item, cue) {
     stopPlayback();
     document.getElementById("player-title").textContent = item.title;
     const view = document.createElement(item.kind === "GIF" ? "img" : "video");
@@ -99,7 +99,8 @@ async function startTracker() {
       view.poster = item.poster;
       view.preload = "metadata";
     } else view.alt = item.title;
-    view.src = item.url;
+    const start = view instanceof HTMLVideoElement && /^t=[0-9]+(?:\.[0-9]+)?$/.test(cue);
+    view.src = start ? item.url + "#" + cue : item.url;
     screen.append(view);
     const source = document.createElement("a");
     source.href = item.original;
@@ -119,11 +120,11 @@ async function startTracker() {
   }
 
   function route(scroll) {
-    const id = location.hash.slice(1);
+    const [id, cue] = location.hash.slice(1).split("?");
     if (media.has(id)) {
       if (!tabs.some((tab) => tab.hasAttribute("aria-current")))
         select("replays");
-      showPlayer(media.get(id));
+      showPlayer(media.get(id), cue);
       return;
     }
     stopPlayback();
@@ -161,8 +162,9 @@ async function startTracker() {
     if (!item || typeof dialog.showModal !== "function") return;
     event.preventDefault();
     openedByClick = true;
-    history.pushState({ trackerPlayer: true }, "", "#" + item.id);
-    showPlayer(item);
+    const target = link.hash.startsWith("#replay-") ? link.hash : "#" + item.id;
+    history.pushState({ trackerPlayer: true }, "", target);
+    route(false);
   });
   function closePlayer() {
     if (history.state?.trackerPlayer) history.back();

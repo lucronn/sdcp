@@ -176,7 +176,14 @@ def render_entries(entries, tracked, aliases, commit, out):
                     if image:
                         token.attrSet("src", record["poster"])
                     else:
-                        token.attrSet("href", "#" + record["id"])
+                        href = "#" + record["id"]
+                        fragment = urlsplit(url).fragment
+                        if fragment.startswith("t="):
+                            cue = re.fullmatch(r"t=([0-9]+(?:\.[0-9]+)?)", fragment)
+                            if not cue or record["kind"] != "Video" or float(cue[1]) >= record["duration"]:
+                                raise ValueError(f"Invalid video start time in {entry['title']}: {url}")
+                            href += "?" + fragment
+                        token.attrSet("href", href)
                         token.attrSet("data-play", record["id"])
                     continue
                 if path is None:
@@ -315,6 +322,7 @@ def materialize(record, out):
     record.update(
         url=url,
         poster=poster.relative_to(out).as_posix(),
+        duration=seconds,
         seconds=round(seconds),
         kind="GIF" if suffix == ".gif" else "Video",
     )

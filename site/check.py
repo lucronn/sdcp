@@ -1,6 +1,7 @@
 """Fail the Pages build if an entry, playable file, poster, link target or issue is lost."""
 
 import json
+import re
 import sys
 from html.parser import HTMLParser
 from pathlib import Path
@@ -112,7 +113,10 @@ def check(root):
                 local = (root / unquote(target.path)).resolve()
                 assert local.is_relative_to(root) and local.exists(), link
             elif target.fragment:
-                assert target.fragment in document.ids, link
+                anchor, separator, cue = target.fragment.partition("?")
+                assert anchor in document.ids, link
+                if separator:
+                    assert anchor in film_ids and re.fullmatch(r"t=[0-9]+(?:\.[0-9]+)?", cue), link
     print(
         f"Verified {len(entries)} milestones, {len(films)} playable recordings and {len(document.links)} links and references"
     )

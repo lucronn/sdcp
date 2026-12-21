@@ -8,6 +8,25 @@ from check import Document
 
 
 class RecordingLinks(unittest.TestCase):
+    def test_recording_start_time_survives_relative_and_release_links(self):
+        path = "media/run.mp4"
+        release = GH + "/releases/download/v1/run.mp4"
+        film = dict(id="replay-run", entries=[], kind="Video", duration=9.6)
+        aliases = {path: film, release: film}
+        def render(links):
+            entry = dict(id="milestone-test", title="Test", recordings=[], directories=[],
+                         tokens=MD.parse(" ".join(f"[Watch]({url})" for url in links)))
+            with TemporaryDirectory() as out:
+                render_entries([entry], {path}, aliases, "1234", Path(out))
+            return entry
+        result = render([path, path + "#t=0.4", release + "#t=9.5"])
+        self.assertEqual(result["recordings"], ["replay-run"])
+        self.assertIn('href="#replay-run?t=0.4"', result["html"])
+        self.assertIn('href="#replay-run?t=9.5"', result["html"])
+        for fragment in ("#t=-2", "#t=9.6", "#t=soon"):
+            with self.subTest(fragment=fragment), self.assertRaisesRegex(ValueError, "Invalid video start"):
+                render([path + fragment])
+
     def test_the_page_carries_its_own_downloadable_catalog(self):
         title = "Two <printed> rows & a café price"
         entry = dict(id="milestone-two-rows", title=title, recordings=["replay-rows"], html="")

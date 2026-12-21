@@ -187,6 +187,15 @@ def verify_available():
     from rebuild_repeat import compare
 
     assert compare() == json.loads((SECOND / "repeat-check.json").read_bytes())
+    timing = json.loads((HERE / "route-delays.json").read_bytes())["shortage-september"]
+    peak = timing["complete_peak"]
+    assert peak == timing["late_peak"] and timing["missing_through_late_peak"] == 0
+    verify_camera(
+        SECOND / "full-september-supply-rule",
+        timing["scheduled"],
+        HERE / "excluded-repeat-receipts.tar.xz",
+        [(peak["frame"], peak["picture"])],
+    )
     with tarfile.open(SECOND / "repeat.tar.xz") as repeat:
         rows = list(map(json.loads, repeat.extractfile("turns.jsonl")))
         verify_camera(
@@ -233,7 +242,7 @@ def verify_available():
     verify_score_clip()
     extra = verify_partials()
     print(
-        "Verified the 16-second comparison, four complete recordings and",
+        "Verified the 16-second comparison, five complete recordings and",
         1 + len(extra),
         "recordings from excluded runs",
     )
