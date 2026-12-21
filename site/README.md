@@ -4,7 +4,7 @@ A level-two heading in the root `PROGRESS.md` becomes a milestone with a permali
 
 Search and playback use a copy of the catalog embedded in the page. Each build compares it with the downloadable `catalog.json`, so the journal and the replay links update together.
 
-The homepage features the first recording in the newest milestone that has one. Put the replay you want readers to see first at the start of that milestone’s recording links. A GitHub file link copied from `main` also opens the recording in the tracker and associates it with that milestone.
+The homepage features the first new recording in the newest milestone with footage. You can cite an older comparison anywhere in the entry. If every recording has appeared before, the homepage uses the first one listed. A GitHub file link copied from `main` also opens the recording in the tracker and associates it with that milestone.
 
 Bookmark the [latest milestone](https://lucronn.github.io/sdcp/#latest) or the [latest replay](https://lucronn.github.io/sdcp/#latest-replay) to follow new publications. Individual journal and replay links still point to their original evidence.
 

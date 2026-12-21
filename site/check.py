@@ -99,8 +99,13 @@ def check(root):
     film_ids, entry_ids = {f["id"] for f in films}, {e["id"] for e in entries}
     assert film_ids | entry_ids <= document.ids
     assert len(films) == len(film_ids)
-    latest_replays = next((e["recordings"] for e in entries if e["recordings"]), [])
-    expected_feature = latest_replays[:1] or [f["id"] for f in films[:1]]
+    with_footage = [entry["recordings"] for entry in entries if entry["recordings"]]
+    expected_feature = [film["id"] for film in films[:1]]
+    if with_footage:
+        latest, *older = with_footage
+        older_recordings = {key for recordings in older for key in recordings}
+        new = [key for key in latest if key not in older_recordings]
+        expected_feature = (new or latest)[:1]
     assert document.featured == expected_feature
     tracked = {
         p

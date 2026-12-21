@@ -413,6 +413,17 @@ def tstamp(seconds):
     return f"{seconds // 60}:{seconds % 60:02d}"
 
 
+def featured_recording(entries, records):
+    for entry in entries:
+        if entry["recordings"]:
+            candidates = [records[key] for key in entry["recordings"]]
+            for recording in candidates:
+                if recording["entries"] == [entry["id"]]:
+                    return recording
+            return candidates[0]
+    return next(iter(records.values()), None)
+
+
 def render_site(out, entries, media, milestones, issues, commit):
     e = escape
     records = {m["id"]: m for m in media}
@@ -459,10 +470,7 @@ def render_site(out, entries, media, milestones, issues, commit):
             f'<article data-item class="issue"><a href="{e(issue["html_url"])}">'
             f"<span>#{issue['number']}</span>{e(issue['title'])}</a></article>"
         )
-    feature = next(
-        (records[entry["recordings"][0]] for entry in entries if entry["recordings"]),
-        media[0] if media else None,
-    )
+    feature = featured_recording(entries, records)
     feature_markup = ""
     if feature:
         feature_markup = (

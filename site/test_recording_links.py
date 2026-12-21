@@ -3,11 +3,28 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from build import GH, MD, relative, render_entries, render_site
+from build import GH, MD, featured_recording, relative, render_entries, render_site
 from check import Document
 
 
 class RecordingLinks(unittest.TestCase):
+    def test_latest_replay_when_a_milestone_reuses_earlier_footage(self):
+        entries = [
+            {"id": "text-only", "recordings": []},
+            {"id": "fresh-races", "recordings": ["baseline", "course-b", "course-a"]},
+            {"id": "earlier-race", "recordings": ["baseline"]},
+        ]
+        records = {
+            "baseline": {"entries": ["fresh-races", "earlier-race"]},
+            "course-a": {"entries": ["fresh-races"]},
+            "course-b": {"entries": ["fresh-races"]},
+        }
+        self.assertIs(featured_recording(entries, records), records["course-b"])
+        entries[1]["recordings"] = ["baseline"]
+        self.assertIs(featured_recording(entries, records), records["baseline"])
+        self.assertIs(featured_recording(entries[:1], records), records["baseline"])
+        self.assertIsNone(featured_recording(entries[:1], {}))
+
     def test_recording_start_time_survives_relative_and_release_links(self):
         path = "media/run.mp4"
         release = GH + "/releases/download/v1/run.mp4"
