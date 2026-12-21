@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## A fresh shuffle for the faster card reader
+
+On a new shuffle the notebook cleared **2 of five pairs**. The last match I could verify was at **21.6 seconds**. Both frozen notebooks reproduced all **299 controls** from those game pictures. [Watch the original game](benchmarks/card-pairs/color-borders/live/fresh-shuffle.mp4) · [Jump to the last verified match](benchmarks/card-pairs/color-borders/live/fresh-shuffle.mp4#t=20.1)
+
+The four regular games matched on **596 of 596 controls** and **596 of 596 pictures**. I kept the previous notebook. The trial needed all five matches to ship. [Decision and test results](benchmarks/card-pairs/color-borders/live/results.json) · [Trial record](https://github.com/lucronn/sdcp/issues/89)
+
 ## Four games with one notebook
 
 One notebook played **40 game minutes** across four games on the Mac. The organizer applied **11,996 of 11,996 scheduled replies**. Every scheduled turn received a reply. 5,598 replies sent controls and 6,398 deliberately skipped a turn. The public kit returned no raw score in any game and wrote four zeroes to its score file. [Four-game results and registered criteria](benchmarks/submission-output/public-roster/staircase-notebook/) · [Original score file](benchmarks/submission-output/public-roster/staircase-notebook/mac/gateway/submission.parquet) · [Experiment record](https://github.com/lucronn/sdcp/issues/88)

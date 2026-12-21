@@ -12,7 +12,11 @@ Each time column is the median of five complete runs. The saving is the median o
 
 The four recorded card games had 628 distinct decision pictures counted within games. Two Breakout games added 540 paddle outlines. Across **181,812,000 output pixels**, the original and revised readers produced identical bytes. The frozen notebooks returned all **1,494 original controls**, including the click coordinates. Separate source builds produced the same notebook and passed 490 tests each. [Verified counts](archive-verdict.json) · [Source archive](practice-source.tar.gz) · [Notebook identities](identity.json)
 
-The trial passed the three registered CPU thresholds. Local selection also requires a fresh five-pair shuffle and four short organizer games. [Follow the live qualification](https://github.com/lucronn/sdcp/issues/89)
+## Fresh games
+
+On a new shuffle the notebook cleared **2 of five pairs**. The last match I could verify was at **21.6 seconds**. Both frozen notebooks reproduced all **299 controls** from those game pictures. [Play the 59.8-second recording](live/fresh-shuffle.mp4) · [Original packets and score file](live/fresh-card-inputs.tar.gz) · [Independent pictured pairs](live/pictured-pairs.json)
+
+The four regular games matched on **596 of 596 controls** and **596 of 596 pictures**. I kept the previous notebook. The trial needed all five matches to ship. [Full four-game results](live/results.json) · [Selection receipt](selection.json)
 
 ## Reproduce
 
