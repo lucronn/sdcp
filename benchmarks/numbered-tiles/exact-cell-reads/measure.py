@@ -13,7 +13,8 @@ from time import perf_counter_ns, thread_time_ns
 from urllib.request import Request, urlopen
 
 WIRE_SHA = '73cb5a7adfc55544d8d6a1e328858a3adc4719aa09b0631ee1a27f59f40d93a6'
-WIRE_URL = 'https://raw.githubusercontent.com/YohanJaya/generalist-gaming-agent/f610df2b725f7e4cbb3c44183455a10e7abed0c7/gga/protocol.py'
+WIRE_ROOT = 'https://raw.githubusercontent.com/YohanJaya/generalist-gaming-agent/f610df2b725f7e4cbb3c44183455a10e7abed0c7/gga/'
+WIRE_FILES = {'protocol.py':WIRE_SHA, 'lockstep.py':'070cd06303fc877f56c85b0a55d26cb6f3b56a390286b3a9aa216664e08640c2'}
 CONTROLS = 'Click on a tile to slide it towards the hole.'
 GOAL = 'Slide the tiles into numerical order from the top left, with the hole in the bottom right corner.'
 FONT_NAMES = ('Arial.ttf','Arial Bold.ttf','Helvetica.ttc','LiberationSans-Regular.ttf','LiberationSans-Bold.ttf','DejaVuSans.ttf','DejaVuSans-Bold.ttf')
@@ -26,14 +27,15 @@ def load(path):
 
 def prepare_wire(root, source=None):
     package=root/'gga';package.mkdir(parents=True)
-    if source:
-        content=source.read_bytes()
-    else:
-        with urlopen(Request(WIRE_URL,headers={'User-Agent':'SDCP contest protocol check'}),timeout=40) as f:
-            content=f.read()
-    if sha256(content).hexdigest()!=WIRE_SHA:
-        raise ValueError('Protocol implementation differs from the original organizer kit')
-    (package/'protocol.py').write_bytes(content)
+    for name,expected in WIRE_FILES.items():
+        if source:
+            content=(source.parent/name).read_bytes()
+        else:
+            with urlopen(Request(WIRE_ROOT+name,headers={'User-Agent':'SDCP contest protocol check'}),timeout=40) as f:
+                content=f.read()
+        if sha256(content).hexdigest()!=expected:
+            raise ValueError(f'{name} differs from the original organizer kit')
+        (package/name).write_bytes(content)
     (package/'__init__.py').write_bytes(b'')
 
 def play(source, sdk, live, delivery, side):
