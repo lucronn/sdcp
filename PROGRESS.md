@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Keeping one battery in reach
+
+On floor 25 the maze player had seven charge. Both moves gave the three pictured flowers the same catch estimates. The original player went down and lost its last route to a battery. The revision went left. The routes met again 0.8 seconds later. Both players ran out of charge at **2:49.4** on the same game frame. [Watch both original games](benchmarks/maze-refill-tie/two-routes.mp4) · [Open the decision](benchmarks/maze-refill-tie/october.mp4#t=166.4)
+
+Both players finished with **700 points**. The trial missed its registered October target. I kept the installed notebook. The October trial answered all 2,999 scheduled turns. [Full trial at the high score](benchmarks/maze-refill-tie/october.mp4#t=166) · [Original control camera](benchmarks/maze-refill-tie/october-control.mp4) · [Game records and selection criteria](benchmarks/maze-refill-tie/) · [Experiment record](https://github.com/lucronn/sdcp/issues/87)
+
 ## One move to the stairs
 
 The two notebooks gave the same first **1,910 replies**. With two charge on floor 30, the previous player went down toward a battery three moves away. The revision went left onto the stairs. At **6:22.6** the screen showed floor 31 and **1,302 points**. [Watch the 12-second comparison](benchmarks/maze-last-return/one-move-to-the-stairs.mp4) · [See the decision in the full game](benchmarks/maze-last-return/full-december.mp4#t=382) · [Check the score and original game pictures](benchmarks/maze-last-return/)

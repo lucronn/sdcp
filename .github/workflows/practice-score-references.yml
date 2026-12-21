@@ -6,6 +6,7 @@ on:
     paths: &inputs
       - 'benchmarks/practice-score-references/**'
       - 'benchmarks/maze-last-return/**'
+      - 'benchmarks/maze-refill-tie/**'
       - 'benchmarks/submission-output/public-roster/mac-public.tar.xz'
       - 'benchmarks/maze-bank-stairs/nearby-flower/exact-reader/independent/exit-reserve/short-rescue/three-move-detour/food-value/*.tar.xz'
       - '.github/workflows/practice-score-references.yml'
@@ -25,6 +26,7 @@ jobs:
           sparse-checkout: |
             /benchmarks/practice-score-references/
             /benchmarks/maze-last-return/
+            /benchmarks/maze-refill-tie/
             /benchmarks/submission-output/public-roster/mac-public.tar.xz
             /benchmarks/maze-bank-stairs/nearby-flower/exact-reader/independent/exit-reserve/short-rescue/three-move-detour/food-value/april-11-priced.tar.xz
             /benchmarks/maze-bank-stairs/nearby-flower/exact-reader/independent/exit-reserve/short-rescue/three-move-detour/food-value/june-08-priced.tar.xz
@@ -111,3 +113,14 @@ jobs:
           test "$(sha256sum "$RUNNER_TEMP/last-return.ipynb" | cut -d' ' -f1)" = "$(jq -r '."rebuilt.ipynb".sha256' identity.json)"
           "$py" live_december.py --source "$src"
           "$py" verify_cohort.py --source "$src"
+      - name: Rebuild the refill trial and verify the October clocks, photos and films
+        working-directory: benchmarks/maze-refill-tie
+        run: |
+          py="$RUNNER_TEMP/reference-env/bin/python"
+          src="$RUNNER_TEMP/refill-source"
+          jq -r '.source + "  practice-source.tar.gz"' identity.json | sha256sum --check
+          mkdir "$src"
+          tar -xzf practice-source.tar.gz -C "$src"
+          (cd "$src" && "$py" build_submission.py "$RUNNER_TEMP/refill.ipynb" && "$py" -m unittest discover -s tests -p 'test_tied_flower_refill.py')
+          test "$(sha256sum "$RUNNER_TEMP/refill.ipynb" | cut -d' ' -f1)" = "$(jq -r '.candidate' identity.json)"
+          "$py" verify_october.py --source "$src"
