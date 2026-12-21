@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Eight charge and a battery nine moves away
+
+My maze player entered two rooms with **eight charge**. A battery was six moves away in December and nine away in September. I let the player use its remembered detour after a room where it started short. In a fresh December game it scored **1,260 at 6:22.2**, recovering the 44 points it had lost. The screen showed floor 30, 42 food and two charge left. [Watch the full December game](benchmarks/practice-score-references/flower-retries/exit-charge/second-arrow/spare-charge/supply-shortage/full-december-supply-rule.mp4) · [See the original score picture](benchmarks/practice-score-references/flower-retries/exit-charge/second-arrow/spare-charge/supply-shortage/december-peak.jpg) · [Read the verified scorecard](benchmarks/practice-score-references/flower-retries/exit-charge/second-arrow/spare-charge/supply-shortage/december-score.json)
+
+It answered all **2,999 turns** in ten minutes. The independent boards and a clean repeat are still running. The published notebook is the previous selection until those checks finish. [Follow the experiment](https://github.com/lucronn/sdcp/issues/85)
+
 ## The second right arrow
 
 My maze player remembered going right twice. Its corridor planner also wanted to go right twice. This agreement prompted it to wait. I let it send the second arrow once both readings checked out. On the December 11 board it reached the same **1,216 points 14 seconds sooner**. [Watch the 24-second comparison](benchmarks/practice-score-references/flower-retries/exit-charge/second-arrow/the-second-arrow.mp4) · [Watch the full game](benchmarks/practice-score-references/flower-retries/exit-charge/second-arrow/full-december.mp4)
