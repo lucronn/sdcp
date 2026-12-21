@@ -1,0 +1,38 @@
+name: Measure first numbered-board reads
+on:
+  workflow_dispatch:
+  push:
+    paths: &paths
+      - 'benchmarks/numbered-tiles/first-read/**'
+      - 'benchmarks/numbered-tiles/portable-digits/board_profile.py'
+      - 'benchmarks/numbered-tiles/portable-digits/rebuild.py'
+      - '.github/workflows/printed-digit-thresholds.yml'
+  pull_request:
+    paths: *paths
+permissions:
+  contents: read
+jobs:
+  first-board:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /benchmarks/numbered-tiles/portable-digits/
+            /benchmarks/numbered-tiles/first-read/
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Read both original openings in fresh contestant processes
+        working-directory: benchmarks/numbered-tiles/first-read
+        run: |
+          python -m pip install Pillow==13.0.0 numpy
+          python measure.py . ../portable-digits "$RUNNER_TEMP/linux-readings.json"
+      - uses: actions/upload-artifact@v6
+        if: ${{ !cancelled() }}
+        with:
+          name: first-board-measurements
+          path: ${{ runner.temp }}/linux-readings.json
+      - name: Check the registered Linux criteria
+        run: python -c 'import json, os, pathlib; result=json.loads((pathlib.Path(os.environ["RUNNER_TEMP"])/"linux-readings.json").read_bytes()); assert result["meets_measured_criteria"], "Registered timings or readings missed"'
