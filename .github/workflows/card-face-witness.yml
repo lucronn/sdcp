@@ -5,6 +5,8 @@ on:
     paths: &files
       - 'benchmarks/card-pairs/brief-faces/**'
       - 'benchmarks/card-pairs/first-reveal/**'
+      - 'benchmarks/crate-pushing/goal-check/roster.py'
+      - 'benchmarks/worded-game-starts/block-court/horizontal-steps/qualification/stock/preview-timed/**'
       - 'benchmarks/worded-game-starts/block-court/horizontal-steps/qualification/practice-source.tar.gz'
       - 'benchmarks/worded-game-starts/block-court/horizontal-steps/qualification/selected.json'
       - 'benchmarks/animated-number-merge/benchmark.py'
@@ -42,6 +44,8 @@ jobs:
           sparse-checkout: |
             /benchmarks/card-pairs/brief-faces/
             /benchmarks/card-pairs/first-reveal/
+            /benchmarks/crate-pushing/goal-check/roster.py
+            /benchmarks/worded-game-starts/block-court/horizontal-steps/qualification/stock/preview-timed/
             /benchmarks/worded-game-starts/block-court/horizontal-steps/qualification/practice-source.tar.gz
             /benchmarks/worded-game-starts/block-court/horizontal-steps/qualification/selected.json
             /benchmarks/animated-number-merge/benchmark.py
@@ -101,3 +105,9 @@ jobs:
           python audit.py
           python film.py
           python truck.py
+      - name: Check the remembered-card trial and its release decision
+        working-directory: benchmarks/card-pairs/first-reveal/known-choice
+        run: |
+          python rebuild_guard.py
+          python verify_guard.py
+          python film_guard.py

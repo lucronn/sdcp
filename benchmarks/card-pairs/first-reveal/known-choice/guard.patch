@@ -1,0 +1,26 @@
+--- a/card_pairs.py
++++ b/card_pairs.py
+@@ -390,0 +391,4 @@
++
++    def early_choice_supported(self, cell, hidden, face):
++        remembered = [self.memory[other] for other in self.available(cell, hidden) if other in self.memory]
++        return not remembered or any(face_difference(face, other)<17 for other in remembered)
+@@ -550 +554,3 @@
+-            if cell not in stable and cell not in covered and self.settled_first_face(obs, cell, current[cell], decode):
++            if (cell not in stable and cell not in covered
++                    and self.settled_first_face(obs, cell, current[cell], decode)
++                    and self.early_choice_supported(cell, hidden, current[cell])):
+--- a/tests/test_card_witness.py
++++ b/tests/test_card_witness.py
+@@ -84,0 +85,11 @@
++
++    def test_early_choice_defers_when_visible_memory_cannot_identify_a_partner(self):
++        face = self.faces[0]
++        self.reader.memory = {}
++        self.assertTrue(self.reader.early_choice_supported(0, [1,2], face))
++        self.reader.memory[1] = self.reader.backs[1]
++        self.assertFalse(self.reader.early_choice_supported(0, [1,2], face))
++        self.reader.memory[2] = self.faces[1]
++        self.assertTrue(self.reader.early_choice_supported(0, [1,2], face))
++        self.reader.rejected.add((0,2))
++        self.assertFalse(self.reader.early_choice_supported(0, [1,2], face))

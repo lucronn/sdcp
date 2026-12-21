@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Waiting for a card it remembers
+
+The first trial saw a truck and flipped the wrong card. I changed the player to wait when its early picture matched none of the cards it remembered. That brought the original shuffle down from the released player’s **38.1 seconds to 36.9** with the same 14 clicks. On two new shuffles it chose the same 14 squares in the same order as the release and returned to the chooser **0.8 and 1.4 seconds sooner**. The scorer verified two pairs on the first and four on the second. The release test required all five on at least one fresh board. I kept the released notebook. [Watch the three comparisons](benchmarks/card-pairs/first-reveal/known-choice/remembered-cards.mp4) · [Jump to the truck](benchmarks/card-pairs/first-reveal/known-choice/remembered-cards.mp4#t=5.8) · [Original game pictures and scorecards](benchmarks/card-pairs/first-reveal/known-choice/) · [Registered release test](https://github.com/lucronn/sdcp/issues/100)
+
 ## The truck it had already seen
 
 I let the notebook pick its second card 0.2 seconds sooner. On both shuffles it needed **two extra clicks** and took **3.4 seconds longer** to get back to the deck chooser. On the first board it flipped a new card instead of picking the matching truck it had already seen. All 1,196 moves replayed exactly. I kept the released notebook. [Watch both shuffles](benchmarks/card-pairs/first-reveal/card-turns.mp4) · [See the truck at both decision times](benchmarks/card-pairs/first-reveal/truck.png) · [Original games and results](benchmarks/card-pairs/first-reveal/) · [Registered test](https://github.com/lucronn/sdcp/issues/99)

@@ -60,6 +60,7 @@ def film(
     movie=HERE / "card-turns.mp4",
     source_for=original_game,
     trial_title="Two-picture trial",
+    highlighted_choice=None,
 ):
     study = movie.parent
     data = read(study / "results.json")
@@ -144,6 +145,14 @@ def film(
                             max(1, left - 20),
                             min(1196, right + 45),
                         ),
+                    )
+                if highlighted_choice and highlighted_choice[0] == board:
+                    _, board_click, description = highlighted_choice
+                    picks = [feed.clicks[board_click] for feed in feeds]
+                    assert picks[0][1] == picks[1][1]
+                    left, right = sorted(tick for tick, _ in picks)
+                    windows.insert(
+                        1, (description, max(1, left - 28), min(1196, right + 45))
                     )
                 for label, start, end in windows:
                     scenes.append(
