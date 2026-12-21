@@ -10,12 +10,15 @@ def read(path):
 
 
 def check(study, repo):
+    release = read(repo / "benchmarks/card-pairs/brief-faces/identity.json")
+    build = read(study / "linux-build.json")
+    return verify_stock_files(study / "stock", repo, release, build)
+
+
+def verify_stock_files(folder, repo, release, build):
     stock = repo / "benchmarks/submission-output/public-roster"
     owner = stock / "owned-reader"
     api = runpy.run_path(str(owner / "verify.py"))
-    release = read(repo / "benchmarks/card-pairs/brief-faces/identity.json")
-    build = read(study / "linux-build.json")
-    folder = study / "stock"
     notebook = read(folder / "notebook.json")
     assert notebook["sha256"] == release["candidate"] == build["notebook"]
     assert read(folder / "kit.json") == read(owner / "arm-linux/full/kit.json")

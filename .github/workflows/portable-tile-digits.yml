@@ -20,6 +20,12 @@ jobs:
           sparse-checkout: |
             /benchmarks/numbered-tiles/portable-digits/
             /benchmarks/card-pairs/brief-faces/practice-source.tar.gz
+            /benchmarks/card-pairs/linux-release/check_stock.py
+            /benchmarks/submission-output/submission_output.py
+            /benchmarks/submission-output/public-roster/games.json
+            /benchmarks/submission-output/public-roster/owned-reader/verify.py
+            /benchmarks/submission-output/public-roster/owned-reader/arm-linux/full/kit.json
+            /benchmarks/submission-output/public-roster/owned-reader/arm-linux/full/provenance.json
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
@@ -39,6 +45,10 @@ jobs:
         run: python benchmarks/numbered-tiles/portable-digits/browser-regular/check_public.py benchmarks/numbered-tiles/portable-digits/browser-regular --hosted-linux
       - name: Check the published notebook download and its 81 recorded SDK replies
         run: python benchmarks/numbered-tiles/portable-digits/browser-regular/delivery/check_delivery.py benchmarks/numbered-tiles/portable-digits/browser-regular --fetch-release
+      - name: Verify the two downloadable-notebook saves and stock organizer record
+        run: |
+          python -m pip install polars
+          python benchmarks/numbered-tiles/portable-digits/browser-regular/stock-run/check.py benchmarks/numbered-tiles/portable-digits/browser-regular/stock-run .
       - uses: actions/upload-artifact@v6
         if: ${{ !cancelled() }}
         with:

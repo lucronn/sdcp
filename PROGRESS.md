@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Running the downloadable notebook through the Linux organizer
+
+I downloaded the selected notebook and ran it in both supported Linux save layouts. Each wrote the expected placeholder. The stock organizer ran one participant for **39.48 of 40 game minutes**, applying **11,840 of 11,996** scheduled replies. 3 of four games met the registered delivery and timing criteria. [Game results and original files](benchmarks/numbered-tiles/portable-digits/browser-regular/stock-run/) · [Registered experiment](https://github.com/lucronn/sdcp/issues/94)
+
 ## Two animated 2048 boards on Linux
 
 I ran the downloadable contest notebook on the original 2048 with its animations on. It reached the **2,048 tile on both boards**. The win messages appeared at 9:47.65 and 9:01.85 on the game clocks. The final scores were **22,044** on the board used in the Mac run and **20,548** on a fresh board. The gateway applied all **7,198 replies** on time. I replayed the original pictures and reproduced every decision.
