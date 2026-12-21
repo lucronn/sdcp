@@ -1,0 +1,25 @@
+{
+  "phase": 6,
+  "gate": "tests/verify_phase_6.sh",
+  "exit_code": 0,
+  "source_sha256": "2baee73f2e152ccdf2a3c6e7dea538d99887d2ee5aac45251b9d8f01421941a1",
+  "receipt_sha256": "c195755bea5ba026088e7a399f959da87faf86733dd0f5ec75191d5d24bdd383",
+  "prerequisite_receipts": [
+    "4fab73697c5a9a7ea5400bf1d0d595264356887b5619710c14a993843ac04ef3",
+    "672dc3b8f1732af6b81ddf0396b0ccd2010f391ac1492c24574ce8394a073072",
+    "05adb019b33b1112743cd2dd4498974c70fa6fb423b03e73980a7cd73f8e40c7",
+    "d3d8c96c0b1ca53e97ce8e0a1ff7ca25fe65e11769f32a6dc85af6dc47976f81",
+    "75c20bf240be5b14b086224b70be07f9a9738ac0a2539685ef85f2ae43f66355"
+  ],
+  "accelerator": "kvm",
+  "graphics": "virtio-2d",
+  "measurements": {
+    "main.call_count": 68,
+    "main.crop_count": 1,
+    "main.findings.0.kind": "stalled_spinner",
+    "main.findings.1.kind": "dead_click",
+    "main.findings.2.kind": "occlusion_trap",
+    "main.replay_matches": true,
+    "live_restore.report_survived_restore": true
+  }
+}

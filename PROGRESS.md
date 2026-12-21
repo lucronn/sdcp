@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Two returns and three misses in Breakout
+
+My last Breakout clip showed the first brick breaking. I went back to see whether the paddle could send the ball back. It did, at **10.50 and 12.10 seconds**. The other three balls went past. The full-speed replay shows all five, including the quiet stretch back on the start screen. [Play the full run](benchmarks/worded-game-starts/block-court/breakout/can-it-return-the-ball.mp4) · [See the five encounters](benchmarks/worded-game-starts/block-court/breakout/) · [Check the original game pictures](benchmarks/worded-game-starts/block-court/breakout/game.tar.gz)
+
+The previous notebook and the one I selected on my Mac saw the same five encounters on this seed. Each answered all 149 decisions. [Compare the two scorecards](benchmarks/worded-game-starts/block-court/breakout/contacts.json)
+
 ## Steering a falling piece
 
 I gave each Tetris player four games of 30 seconds. The first knew how to press Space. Gravity landed **eight pieces** and cleared no rows. The revision read the board, steered the pieces and landed **22**, clearing **two rows**. It answered all **596 scheduled decisions**. On the independent fourth board it landed six pieces to the original’s two. [Watch the four comparisons](benchmarks/worded-game-starts/block-court/steering-the-next-piece.mp4) · [Check the pictures and all the runs](benchmarks/worded-game-starts/block-court/) · [Experiment record](https://github.com/lucronn/sdcp/issues/81)
@@ -1408,3 +1414,27 @@ SDCP hovered over a button in the Ristretto image viewer, read its tooltip, clic
 ## Three clicks on the first Linux test desktop
 
 On November 27 the test agent made 19 structured screen observations, requested one 160 × 64 pixel crop and clicked three times. The Apply counter moved from zero to one. The report flagged a dead click, a covered control and a stalled spinner. Replaying the run reproduced all three findings. [Watch the 16-second demo](media/desktop-demos/fixture/sdcp-demo.mp4) · [Full desktop](media/desktop-demos/fixture/sdcp-full-desktop.mp4) · [Animated version](media/desktop-demos/fixture/sdcp-demo.gif) · [Original findings](benchmarks/desktop-demos/fixture-report.json) · [Call counts and recording hashes](benchmarks/desktop-demos/fixture-receipt.json) · [Six Linux KVM verification gates](benchmarks/flood-input-recovery/gates.json)
+
+## Phase 6 · Replaying an agent session
+
+The agent made **68 tool calls** against the test desktop and requested one crop. It found the stalled spinner, dead click and covered control planted in the fixture. Replaying the session reproduced the findings, and the report survived a VM reset. [Agent-session measurements](benchmarks/desktop-demos/core-gates/phase-6.json) · [All six Linux tests](benchmarks/desktop-demos/core-gates/)
+
+## Phase 5 · Requesting only the pixels needed
+
+During ten seconds of activity the compositor computed **208 local visual features** and wrote **zero bytes of crop data**. Over the full test, it recorded five crop acquisitions and five releases. The largest observation packet was 2,233 bytes. [Crop and telemetry measurements](benchmarks/desktop-demos/core-gates/phase-5.json)
+
+## Phase 4 · Checking whether a click worked
+
+Scoring and recording a desktop update took **under 1 millisecond at the 95th percentile** across 1,106 samples. As a check, I removed the frame needed to decide whether a click registered. The dead-click finding disappeared. [Timing, replay and control measurements](benchmarks/desktop-demos/core-gates/phase-4.json)
+
+## Phase 3 · Delivering real pointer and keyboard input
+
+The Linux input test recorded **223 kernel events** for an absolute-pointer click and **115** for a relative-pointer click. Both reached the target within 0.003 pixels. Retrying the pointer and keyboard requests produced no duplicate input. [Pointer and keyboard measurements](benchmarks/desktop-demos/core-gates/phase-3.json)
+
+## Phase 2 · Following visible windows
+
+SDCP tracked six original surface IDs across **224 geometry packets**. When a surface was recreated it received a seventh ID. In a separate 100-packet idle run, the longest gap between updates was **20.19 milliseconds**. [Compositor measurements](benchmarks/desktop-demos/core-gates/phase-2.json)
+
+## Phase 1 · Restoring a running Linux desktop
+
+I saved the guest, changed it, then restored its disk and running memory to the baseline. The compositor produced **five new frame markers in five seconds** after the restore. [Snapshot and rendering measurements](benchmarks/desktop-demos/core-gates/phase-1.json)

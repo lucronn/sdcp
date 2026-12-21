@@ -5,10 +5,15 @@ on:
   pull_request:
     paths:
       - 'benchmarks/worded-game-starts/block-court/**'
+      - 'benchmarks/worded-game-starts/bricks-trial/**'
+      - 'benchmarks/worded-game-starts/identity.json'
+      - 'benchmarks/worded-game-starts/results.py'
       - '.github/workflows/nested-tetris-court.yml'
   push:
     paths:
       - 'benchmarks/worded-game-starts/block-court/**'
+      - 'benchmarks/worded-game-starts/bricks-trial/**'
+      - 'benchmarks/worded-game-starts/identity.json'
       - 'benchmarks/worded-game-starts/results.py'
       - '.github/workflows/nested-tetris-court.yml'
 
@@ -47,5 +52,6 @@ jobs:
           "$py" plain_board.py "$RUNNER_TEMP/next.ipynb" --notebook-role recovery
           "$py" plain_board.py "$RUNNER_TEMP/pitch.ipynb" --notebook-role pitch
           "$py" other_games.py breakout --check
+          "$py" breakout/contacts.py --check
           "$py" public_games.py --check
           "$py" other_games.py installed --check
