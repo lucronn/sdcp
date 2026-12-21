@@ -31,6 +31,7 @@ jobs:
       - name: Replay the exact frozen readers and retain every timing
         run: |
           study=benchmarks/numbered-tiles/exact-cell-reads
+          python "$study/check_measurements.py" "$study" "$study/linux-first.json"
           python "$study/measure.py" "$study" "$RUNNER_TEMP/timings.json"
           python "$study/check_measurements.py" "$study" "$RUNNER_TEMP/timings.json"
       - uses: actions/upload-artifact@v6

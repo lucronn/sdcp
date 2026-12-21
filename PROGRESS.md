@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Reading the same puzzle tiles with less CPU
+
+On a recorded 4×4 sliding puzzle, 898 of 944 tile readings saw pixels the player had already read. Remembering those readings cut the CPU time for all 59 decisions from **493 ms to 331 ms**, a **33% reduction**. On the 3×3 puzzle it went from **162 ms to 133 ms**, down **18%**. The player made the same 79 clicks and stopped on the same two solved boards in all nine paired Linux runs.
+
+These numbers measure decision time across each recording. Two fresh live games are the next release check. [Watch the original 4×4 game](benchmarks/numbered-tiles/portable-digits/browser-regular/same-4x4.mp4) · [Watch the original 3×3 game](benchmarks/numbered-tiles/portable-digits/browser-regular/same-3x3.mp4) · [Read the timing table and original measurements](benchmarks/numbered-tiles/exact-cell-reads/) · [Follow the live-game check](https://github.com/lucronn/sdcp/issues/95)
+
 ## Reading the numbers on two new Linux puzzles
 
 The first portable notebook solved **0 of 2** fresh sliding puzzles on Linux. After I added the digits from the font the game actually drew, the revised notebook solved **2 of 2**. The 3×3 finished at 4.8 game seconds with 21 confirmed moves, and the 4×4 finished at 12.2 game seconds with 58 confirmed moves. I selected the updated practice notebook. [Watch the 4×4 comparison](benchmarks/numbered-tiles/portable-digits/browser-regular/same-4x4.mp4) · [Watch the 3×3 comparison](benchmarks/numbered-tiles/portable-digits/browser-regular/same-3x3.mp4) · [All four games and the release decision](benchmarks/numbered-tiles/portable-digits/browser-regular/)
