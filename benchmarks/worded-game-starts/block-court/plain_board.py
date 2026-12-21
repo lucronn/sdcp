@@ -37,6 +37,7 @@ def replay(player):
             frame=p["frame"],
             last_action=r["previous"],
             info={"grid_frames": r["grid_frames"]},
+            held=p["held"],
         )
         actions.append(player_agent.decide(obs))
     return dict(

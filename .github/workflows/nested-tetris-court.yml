@@ -63,3 +63,10 @@ jobs:
           "$py" rebuild.py "$RUNNER_TEMP/racing.ipynb" "$RUNNER_TEMP/preview.ipynb" --study preview
           "$py" preview/verify.py "$RUNNER_TEMP/preview.ipynb" --check
           "$py" horizontal-steps/audit.py "$RUNNER_TEMP/preview.ipynb" --approach --check
+      - name: Rebuild both timing revisions and replay all twelve Tetris games
+        working-directory: benchmarks/worded-game-starts/block-court
+        run: |
+          py="$RUNNER_TEMP/check/bin/python"
+          "$py" rebuild.py "$RUNNER_TEMP/racing.ipynb" "$RUNNER_TEMP/single-timed.ipynb" --study horizontal-steps/single
+          "$py" rebuild.py "$RUNNER_TEMP/preview.ipynb" "$RUNNER_TEMP/preview-timed.ipynb" --study horizontal-steps/preview
+          "$py" horizontal-steps/audit.py "$RUNNER_TEMP/racing.ipynb" "$RUNNER_TEMP/single-timed.ipynb" "$RUNNER_TEMP/preview.ipynb" "$RUNNER_TEMP/preview-timed.ipynb" --check

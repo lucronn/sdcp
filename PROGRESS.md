@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Waiting for the last Tetris shift
+
+I let the screen catch up before sending the last sideways move. On two fresh boards, the player that could see the next piece went from **2 cleared rows to 11**. The released player cleared **4**. Timing alone improved the first board and lost two rows on the second. All twelve games answered every turn. [Watch the four players on both boards](benchmarks/worded-game-starts/block-court/horizontal-steps/fresh-boards.mp4) · [Jump to the second board](benchmarks/worded-game-starts/block-court/horizontal-steps/fresh-boards.mp4#t=20) · [All twelve games and final counters](benchmarks/worded-game-starts/block-court/horizontal-steps/) · [Release checks](https://github.com/lucronn/sdcp/issues/98)
+
 ## The sixth left press
 
 My Tetris player needed five moves to reach column 3. The game acknowledged all five, but the screen had only shown four. The player pressed left again. It reached column 3, sailed into column 2, then spent the rest of the drop steering back and forth. I replayed all **299 decisions** to check where the extra press came from. [Watch the 18-second replay](benchmarks/worded-game-starts/block-court/horizontal-steps/sixth-press.mp4) · [See the extra press](benchmarks/worded-game-starts/block-court/horizontal-steps/sixth-press.mp4#t=6) · [Original pictures and input record](benchmarks/worded-game-starts/block-court/horizontal-steps/)
