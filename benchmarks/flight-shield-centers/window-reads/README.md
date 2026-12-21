@@ -15,6 +15,10 @@ All 898 shield sets, movement keys, pointer positions and decision reasons match
 
 The trial answered **596 of 596 turns on each host**. On each machine, all 596 pictures and full input requests matched its installed baseline across racing, maze, mining and flight. The scores matched as well. On Debian the notebook also saved successfully in both organizer layouts, and the stock gateway accepted all 29 replies in a six-second race. The Mac editable source rebuilt the selected notebook byte for byte and passed all 410 tests. [Release decision and outcomes](qualification.json) · [Mac installation](mac-installed.json) · [Debian installation](linux-installed.json) · [Stock organizer receipts](retained-stock/)
 
+## Live round-trip times
+
+I compared the 149 flight requests on each host with its earlier qualified run. Each pair had identical pictures and inputs. On Mac, the median time from the gateway preparing a request to receiving the reply fell from **3.74 to 3.21 ms**. The 95th percentile rose from **5.49 to 7.69 ms**. On Debian the median went from **13.04 to 12.89 ms**, and the 95th percentile from **26.36 to 24.52 ms**. Each notebook played one live flight per host. The twelve-pair CPU experiment above used the same photos repeatedly to isolate the reader's cost. [All live clock measurements](live-times.json) · [Mac clock records](mac-flight-clocks.jsonl.gz) · [Debian clock records](linux-flight-clocks.jsonl.gz)
+
 ## Reproduce
 
 From the repository root, use Python 3.12, Pillow 13.0.0, NumPy 2.5.5 and a C compiler. The replay builds each notebook's embedded libraries in a separate interpreter. The check verifies the original archive's recorded game and every frame's SHA-256, then replays the two notebooks and checks the archived timing arithmetic. Omit `--check` to measure CPU on your own machine. The host option selects the photographed flight.
