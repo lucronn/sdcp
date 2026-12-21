@@ -6,7 +6,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
-from build import VIDEO, cmd, journal
+from build import GH, VIDEO, cmd, journal
 
 
 class Document(HTMLParser):
@@ -65,7 +65,11 @@ def check(root):
     }
     assert tracked == {f["key"] for f in films if not f["key"].startswith("https://")}
     for record in films:
-        assert (root / record["url"]).stat().st_size > 0
+        if urlsplit(record["url"]).scheme:
+            assert record["url"] == record["key"] == record["original"]
+            assert record["url"].startswith(GH + "/releases/download/")
+        else:
+            assert (root / record["url"]).stat().st_size > 0
         assert (root / record["poster"]).stat().st_size > 0
         assert set(record["entries"]) <= entry_ids
     for entry in entries:

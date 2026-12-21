@@ -304,8 +304,14 @@ def materialize(record, out):
     )
     if not poster.is_file() or not poster.stat().st_size:
         raise ValueError(f"Missing poster for {record['key']}")
+    # A compatible release asset already has a stable URL with byte-range support.
+    # Keep the checked local copy only when the browser needs a converted version.
+    url = media.relative_to(out).as_posix()
+    if record["file"] is None and media.name == record["id"] + suffix:
+        url = record["original"]
+        media.unlink()
     record.update(
-        url=media.relative_to(out).as_posix(),
+        url=url,
         poster=poster.relative_to(out).as_posix(),
         seconds=round(seconds),
         kind="GIF" if suffix == ".gif" else "Video",
