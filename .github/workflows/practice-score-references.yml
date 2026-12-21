@@ -17,7 +17,7 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
@@ -37,3 +37,19 @@ jobs:
           echo "83d1f80ffa29853c51b1d9dd62fc673c6b021e6e684957a10cfda8d204f94b0e  $RUNNER_TEMP/contest.ipynb" | sha256sum --check
           "$py" verify.py --source "$src"
           "$py" compare.py
+      - name: Verify the maze retry, its independent board and the recorded turn sequence
+        working-directory: benchmarks/practice-score-references/flower-retries
+        run: |
+          py="$RUNNER_TEMP/reference-env/bin/python"
+          src="$RUNNER_TEMP/retry-source"
+          "$py" prepare.py "$RUNNER_TEMP/source.tar.gz" "$src" "$RUNNER_TEMP/retry.ipynb"
+          (cd "$src" && "$py" -m unittest discover -s tests -p 'test_flower_visits.py')
+          "$py" score.py --source "$src"
+          "$py" fork.py
+          "$py" regular.py
+          "$py" photos.py --source "$src"
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y ffmpeg
+          fi
+          "$py" recordings.py

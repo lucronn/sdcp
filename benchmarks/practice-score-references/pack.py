@@ -24,7 +24,7 @@ def pack(root, destination, opening_film, maze_film):
                     files.add(folder/attempt[field]['image'])
         for pic in (episode.get('cave_survival', {}).get('best_battle_hud_interval') or {}).get('images', {}).values():
             files.add(folder/pic['image'])
-        frames = set(episode.get('opening_layout', {}).get('frames', []))
+        frames = set((episode.get('opening_layout') or {}).get('frames', []))
         if opening_film:
             frames.update(t['frame'] for t in turns if t['seconds'] <= 8.2)
         for frame in frames:

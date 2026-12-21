@@ -1,0 +1,134 @@
+--- a/agent.py
++++ b/agent.py
+@@ -2205,4 +2205,110 @@
+
+
++class FlowerVisits:
++    """Remember pictured flower positions by paid move, up to the first harvest."""
++    def __init__(self):
++        self.rooms = {}
++        self.visit = self.key = self.reference = self.state = None
++        self.terrain = None
++        self.prefix = []
++        self.recording = False
++
++    def finish(self):
++        if len(self.prefix) >= 2:
++            old = self.rooms.get(self.key, ())
++            for i, pair in enumerate(zip(old, self.prefix)):
++                if pair[0] != pair[1]:
++                    # Different motion at this point cannot guide the next visit.
++                    self.rooms[self.key] = old[:i]
++                    break
++            else:
++                if len(self.prefix) > len(old):
++                    if len(self.rooms) >= 48 and self.key not in self.rooms:
++                        del self.rooms[next(iter(self.rooms))]
++                    self.rooms[self.key] = tuple(self.prefix)
++        self.prefix = []
++        self.recording = False
++        self.reference = self.state = self.terrain = None
++
++    def observe(self, visit, cells, hud, visible):
++        new = visit is not self.visit
++        if new:
++            self.finish()
++            self.visit = visit
++            if visit is None or not visible or ''.join(cells) != visit[0][1]:
++                return
++            self.key = visit[0]
++            self.reference = self.rooms.get(self.key)
++            self.recording = True
++        if not self.recording:
++            return
++        if not visible or hud.get('floor') != self.key[0] or hud.get('nutrients') != self.visit[2]:
++            self.finish()
++            return
++        charge = hud.get('battery')
++        if (type(charge) is not int or not 0 < charge <= 50 or hud.get('score') != self.key[0] * self.visit[2]
++                or len(cells) != 600 or any(c not in '#.@bf>' for c in cells)):
++            self.finish()
++            return
++        position = cells.index('@')
++        terrain = ''.join(cells).translate(DUNGEON_STATIC)
++        flowers = tuple(i for i, c in enumerate(cells) if c == 'f')
++        state = position, charge
++        if self.state == state:
++            if self.prefix[-1] != flowers or self.terrain != terrain:
++                self.finish()
++            return
++        if self.state is not None:
++            before, fuel = self.state
++            distance = abs(position % DUNGEON_WIDTH - before % DUNGEON_WIDTH) + abs(position // DUNGEON_WIDTH - before // DUNGEON_WIDTH)
++            picked = self.terrain[position] == 'b' and position != before
++            expected = self.terrain[:position]+'.'+self.terrain[position+1:] if picked else self.terrain
++            if (distance > 1 or terrain != expected or charge != (min(49, fuel+5) if picked else fuel-1)
++                    or len(flowers) != len(self.prefix[-1])):
++                self.finish()
++                return
++        if len(self.prefix) >= 40 or not 1 <= len(flowers) <= 6:
++            self.finish()
++            return
++        self.state, self.terrain = state, terrain
++        self.prefix.append(flowers)
++        index = len(self.prefix) - 1
++        if self.reference and (index >= len(self.reference) or self.reference[index] != flowers):
++            self.reference = None
++
++    def route(self, cells, player, stairs, charge, reserve, proposed):
++        if not self.reference or len(self.prefix) < 2 or reserve is None:
++            return None
++        walls = bytes(c == '#' for c in cells)
++        batteries = tuple(i for i,c in enumerate(cells) if c == 'b')
++        if len(batteries) > 5 or _waypoint_charge(walls, batteries, player, stairs, charge)[0] >= reserve:
++            return None
++        passages = dungeon_passages(walls)
++        if any(cells[cell] == 'f' for cell, _ in passages[player]):
++            return None
++        index = len(self.prefix) - 1
++        forecast = self.reference[index:index+min(charge, 12)]
++        paths = {player: None}
++        for elapsed, flowers in enumerate(forecast):
++            next_paths, catches = {}, []
++            for position, first in paths.items():
++                choices = passages[position]
++                for dest, key in choices:
++                    move = first or key
++                    if dest in flowers:
++                        fuel = min(49, charge - elapsed + 10)
++                        exit_charge, _, _, _, refill = _waypoint_charge(walls, batteries, position, stairs, fuel)
++                        catches.append(((exit_charge, refill is not None, move == proposed), move))
++                    elif dest != stairs and dest not in batteries:
++                        next_paths.setdefault(dest, move)
++                if len(choices) < 4:
++                    wall_key = next(k for k in DUNGEON_KEYS if all(k != d for _,d in choices))
++                    next_paths.setdefault(position, first or wall_key)
++            if catches:
++                return max(catches, key=lambda c:c[0])[1]
++            paths = next_paths
++        return None
++
++
+ class MazeRoomMemory:
+     """Compare completed settings at an exact pictured opening within one episode."""
+@@ -2301,4 +2407,5 @@
+         self.setting = self.OPENING
+         self.room_memory = MazeRoomMemory()
++        self.flower_visits = FlowerVisits()
+         self.exhausted = False
+         self.harvest_order = None
+@@ -2518,4 +2625,5 @@
+         previous = self.room_memory.override
+         self.room_memory.observe(cells, hud, obs, base, board_visible)
++        self.flower_visits.observe(self.room_memory.visit, cells, hud, board_visible)
+         if previous != self.room_memory.override:
+             setting, _ = self.room_memory.override or base
+@@ -2625,4 +2733,8 @@
+         redirected = budget_move is not None and budget_move != key
+         key = budget_move or key
++        recalled = self.flower_visits.route(cells, player, stairs, charge, self.room_memory.reserves.target, key)
++        if recalled is not None:
++            key = recalled
++            redirected = True
+         if key and food is not None and floor is not None:
+             offset = {'ArrowUp': -DUNGEON_WIDTH, 'ArrowDown': DUNGEON_WIDTH,

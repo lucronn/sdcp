@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## A flower on the last move
+
+My maze player had five moves of charge left. On the first visit it had seen where three flowers went. On the second, it used those pictures to turn right. Two seconds later, my installed player was out of charge. The trial caught a flower on its last move and had eleven charge to spend. [Watch the two players side by side](benchmarks/practice-score-references/flower-retries/the-flower-on-the-last-move.mp4) · [See both screens at the catch](benchmarks/practice-score-references/flower-retries/one-move-left.jpg)
+
+The trial caught a second flower and picked up a battery. That left it with 15 charge. The next battery was 22 steps away. Its ten-minute best rose from **84 to 98**, but both players ran out of charge eight times on floor seven. I kept the installed notebook. [Full ten-minute trial](benchmarks/practice-score-references/flower-retries/full-trial.mp4) · [First 2:15 of the installed player](benchmarks/practice-score-references/flower-retries/selected-opening.mp4) · [Scorecards and original game evidence](benchmarks/practice-score-references/flower-retries/) · [Experiment record](https://github.com/lucronn/sdcp/issues/84)
+
 ## Eight attempts ended on floor seven
 
 My maze player answered all **2,999 turns** in ten minutes. It also ran out of charge on the same floor eight times. Its best score was **84** against a practice reference of **902**. The ninth attempt was still on floor six when the clock ran out. [Watch the games and the eight attempts](benchmarks/practice-score-references/practice-score-replay.mp4) · [See floor seven with zero charge](benchmarks/practice-score-references/floor-seven.jpg) · [Read the scorecard](benchmarks/practice-score-references/september-maze.json)
