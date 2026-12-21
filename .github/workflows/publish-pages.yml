@@ -91,7 +91,7 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: /site/check_live.py
       - name: Verify the live page, catalog and every recording and poster
-        timeout-minutes: 10
+        timeout-minutes: 20
         env:
           TRACKER_URL: ${{ steps.publish.outputs.page_url }}
           PAGE_HASH: ${{ needs.build.outputs.page }}

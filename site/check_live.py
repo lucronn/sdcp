@@ -30,7 +30,8 @@ def document(base, name, expected):
             raise ValueError("published bytes still differ from the build")
         return body
 
-    return retry(fetch, urljoin(base, name) + "?v=" + expected, 25)
+    # GitHub Pages edges can serve the previous build for a ten-minute cache lifetime.
+    return retry(fetch, urljoin(base, name) + "?v=" + expected, 145)
 
 
 def first_byte(url):
@@ -49,8 +50,11 @@ def first_byte(url):
 
 def verify(base, page_hash, catalog_hash):
     base = base.rstrip("/") + "/"
-    document(base, "index.html", page_hash)
-    catalog = json.loads(document(base, "catalog.json", catalog_hash))
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        page = pool.submit(document, base, "index.html", page_hash)
+        data = pool.submit(document, base, "catalog.json", catalog_hash)
+        page.result()
+        catalog = json.loads(data.result())
     recordings = catalog["recordings"]
     urls = [
         urljoin(base, row[field]) + "?v=" + catalog_hash
