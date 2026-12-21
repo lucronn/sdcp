@@ -10,7 +10,17 @@ On two fresh 90-second boards, my released Tetris player cleared **4 rows**. Rea
 
 Each row count links to its original game. All **4,788 of 4,788** scheduled turns received replies, with zero action errors, refusals or drops. Two piece landings could not be reconstructed from consecutive pictures, one in the original preview game and one in the revised preview game on fresh B. All twelve independently counted row totals match the games’ final counters.
 
-Only the preview player with revised timing met the registered Tetris criteria. Timing alone lost two rows on fresh B. On the original board both revised players first waited at **10.6 seconds**, after 52 identical decisions. The paired results include the effects of every subsequent move. [Selection rule](registration.md) · [Follow the release checks](https://github.com/lucronn/sdcp/issues/98)
+Only the preview player with revised timing met the registered Tetris criteria. Timing alone lost two rows on fresh B. On the original board both revised players first waited at **10.6 seconds**, after 52 identical decisions. I selected the revised preview notebook after its release checks. [Download the notebook and source](https://github.com/lucronn/sdcp/releases/tag/pictured-tetris-input-timing) · [Selection rule](registration.md) · [Experiment record](https://github.com/lucronn/sdcp/issues/98)
+
+## Release checks
+
+On the older board the timing change produced five fewer presses in 899 recorded turns, so I played both notebooks there for three minutes. Both cleared **8 rows** and finished with the game still running. The revised player reached its second row 17 seconds sooner. [Watch the older board](plain-board.mp4) · [Released game](qualification/plain-single.tar.xz) · [Revised game](qualification/plain-preview-timed.tar.xz) · [Pictures that verify each row](qualification/plain.json)
+
+Both Breakout players started at 1.0 seconds, first removed a brick at 4.65 seconds and had 13 bricks off the wall at the end. Each answered all 149 turns. [Paired measurements](qualification/breakout.json) · [Released game](qualification/breakout/single/game.tar.xz) · [Revised game](qualification/breakout/preview-timed/game.tar.xz)
+
+I then played the four standard games for 30 seconds each with both notebooks. All **596 controls and 596 screen images** matched, along with all four measured outcomes. [Four-game scorecards](qualification/stock.json) · [Released notebook’s records](qualification/stock/single/) · [Revised notebook’s records](qualification/stock/preview-timed/)
+
+The installed notebook played the original Tetris board again. The control and the picture at each of the 299 decisions matched the trial, and it cleared the same three rows. The rebuilt and selected source trees each passed 504 tests with the native helpers compiled. [Installed game](qualification/installed/game.tar.xz) · [Comparison](qualification/installed.json) · [Selection receipt](qualification/selected.json) · [Source archive](qualification/practice-source.tar.gz) · [Selected source tests](qualification/selected-suite.txt)
 
 ## The sixth left press
 
@@ -36,6 +46,7 @@ python rebuild.py release.ipynb preview.ipynb --study preview
 python rebuild.py release.ipynb single-timed.ipynb --study horizontal-steps/single
 python rebuild.py preview.ipynb preview-timed.ipynb --study horizontal-steps/preview
 python horizontal-steps/audit.py release.ipynb single-timed.ipynb preview.ipynb preview-timed.ipynb --check
+python horizontal-steps/verify_qualification.py
 ```
 
 The same audit runs on Linux in [GitHub Actions](https://github.com/lucronn/sdcp/actions/workflows/nested-tetris-court.yml). The two frozen practice source trees also ran their full native-helper suites on the Mac. [Current-piece test output](single/source-tests.txt) · [Preview test output](preview/source-tests.txt)

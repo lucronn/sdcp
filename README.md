@@ -24,6 +24,8 @@ On Linux, SDCP gets window geometry and changed regions from the compositor and 
 
 **Finding the paddle inside the court.** On four Breakout boards my installed player got 3–5 bricks off the wall at once. The revision got 12–16 and kept all three spare paddles on two boards. [Watch the four comparisons](https://lucronn.github.io/sdcp/#milestone-finding-the-paddle-inside-the-court)
 
+**Eleven rows on two Tetris boards.** My previous notebook cleared four. The new one saw the next piece and waited for its last sideways move to appear on screen. It cleared eleven. Both notebooks cleared eight on the older three-minute board. [Watch the two fresh boards and the older-board check](https://lucronn.github.io/sdcp/#milestone-waiting-for-the-last-tetris-shift)
+
 **Can it return the ball?** The Breakout player sent two balls back and missed three. The full-speed replay shows where each one landed. [Watch the five encounters](https://lucronn.github.io/sdcp/#milestone-two-returns-and-three-misses-in-breakout)
 
 **Steering a falling piece.** In four 30-second Tetris games my start-only player landed eight pieces. The revision landed 22, cleared two rows and answered all 596 decisions. [Watch the four games](https://lucronn.github.io/sdcp/#milestone-steering-a-falling-piece)

@@ -30,6 +30,10 @@ jobs:
           sparse-checkout: |
             /benchmarks/worded-game-starts/
             /benchmarks/falling-blocks/placement/trial-original.tar.xz
+            /benchmarks/falling-blocks/placement/check_games.py
+            /benchmarks/falling-blocks/placement/protocol.json
+            /benchmarks/falling-blocks/measure.py
+            /benchmarks/growing-trail/measure_trail.py
             /benchmarks/racing-health/pictured-road/public-games/
             /benchmarks/crate-pushing/goal-check/roster.py
       - name: Reconcile every original observation and reproduce the four frozen notebooks
@@ -70,3 +74,4 @@ jobs:
           "$py" rebuild.py "$RUNNER_TEMP/racing.ipynb" "$RUNNER_TEMP/single-timed.ipynb" --study horizontal-steps/single
           "$py" rebuild.py "$RUNNER_TEMP/preview.ipynb" "$RUNNER_TEMP/preview-timed.ipynb" --study horizontal-steps/preview
           "$py" horizontal-steps/audit.py "$RUNNER_TEMP/racing.ipynb" "$RUNNER_TEMP/single-timed.ipynb" "$RUNNER_TEMP/preview.ipynb" "$RUNNER_TEMP/preview-timed.ipynb" --check
+          "$py" horizontal-steps/verify_qualification.py
