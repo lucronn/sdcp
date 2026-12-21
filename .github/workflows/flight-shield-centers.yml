@@ -48,6 +48,16 @@ jobs:
           gh release download flight-shield-recheck-evidence --pattern 'linux-clock-prefix.tar.gz' --dir "$RUNNER_TEMP"
           (cd "$RUNNER_TEMP" && sha256sum -c "$GITHUB_WORKSPACE/$study/pictures.sha256")
           python "$study/verify.py" verify "$RUNNER_TEMP/linux-clock-prefix.tar.gz" --check "$study/result.json"
+      - name: Replay the first different steering decision and score the Mac hull positions
+        run: |
+          study=benchmarks/flight-shield-centers/platform-turn
+          python "$study/verify.py" "$RUNNER_TEMP/decision-pictures.tar.gz" "$RUNNER_TEMP/linux-clock-prefix.tar.gz" --check "$study/result.json"
+          python "$study/localization.py" "$RUNNER_TEMP/decision-pictures.tar.gz" --check "$study/mac-localization.json"
+      - name: Score the held-out Linux hull positions
+        if: hashFiles('benchmarks/flight-shield-centers/platform-turn/linux-localization.json') != ''
+        run: |
+          study=benchmarks/flight-shield-centers/platform-turn
+          python "$study/localization.py" "$RUNNER_TEMP/linux-full-pictures.tar.gz" --check "$study/linux-localization.json"
       - name: Recompute the four additional Mac pairs
         if: hashFiles('benchmarks/flight-shield-centers/confirmation/pictures.sha256') != ''
         env:

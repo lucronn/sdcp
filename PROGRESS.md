@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Three pixels changed the first turn
+
+At 3.4 seconds, the same player turned right on Mac and continued down on Linux. Both saw the ship in the same place. What differed was the previous reading of its bright hull. Moving that reading by three pixels reproduced both decisions. On a separate Mac flight, measuring the whole bright patch cut average position error from **1.38 to 0.46 pixels** across **371 pictures**. [Six original ship crops and both decisions](benchmarks/flight-shield-centers/platform-turn/) · [Position measurements](benchmarks/flight-shield-centers/platform-turn/mac-localization.json) · [Experiment record](https://github.com/lucronn/sdcp/issues/68)
+
 ## Keeping sight of a shield through a passing streak
 
 A green streak crossed beside a shield. The installed player turned away. I changed it to check the four white pixels still on screen. Across two fresh 90-second flights, the trial earned **$3,420** against **$3,290** and finished with **7 ships** against **4**. The trial passed the Mac comparison and advanced to a Linux repeat. [Watch the 16-second replay](benchmarks/flight-shield-centers/shield-recheck.mp4) · [Both flights and original pictures](benchmarks/flight-shield-centers/) · [Experiment record](https://github.com/lucronn/sdcp/issues/67)
