@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Two fresh Linux puzzles with the fonts missing
+
+I took the optional fonts away and gave both notebooks the same two new shuffles. The previous notebook solved **0 of 2**. The notebook carrying its own digit shapes solved **0 of 2**. On the 3×3 board it made 0 confirmed moves in 350 observations and ended unsolved. On the 4×4 board it made 0 confirmed moves in 350 observations and ended unsolved. The previously installed practice notebook remains selected. [Watch the 4×4 comparison](benchmarks/numbered-tiles/portable-digits/same-4x4.mp4) · [Watch the 3×3 comparison](benchmarks/numbered-tiles/portable-digits/same-3x3.mp4) · [Original screens, moves and full Linux results](benchmarks/numbered-tiles/portable-digits/#two-fresh-puzzles)
+
 ## The fourth Linux game hit the clock
 
 The selected notebook played 38m 20.3s of the scheduled 40 game minutes on Debian ARM64. The organizer applied **11,497 of 11,996 scheduled replies** from one participant in 46m 08s. Both notebook save layouts wrote the expected placeholder. Asteroid Capitalist reached 500.3 of 600 game seconds before the organizer’s 840-second allowance expired. Its log lists 2,501 steps and its cadence counter records 2,500 applied replies. The browser drew 10,005 of 12,000 frames, with zero recorded input timeouts or browser relaunches. The Mac hosting the guest entered low-power sleep for 54m 44s during this game and resumed on AC power. This first run cannot isolate the notebook’s contribution to the slowdown. The stock roster missed the registered criteria. See the game-specific reasons in the scorecard. [Four game results](benchmarks/card-pairs/linux-release/README.md#the-stock-organizers-full-schedule) · [Organizer Parquet](benchmarks/card-pairs/linux-release/stock/gateway/submission.parquet) · [Clock and delivery checks](benchmarks/card-pairs/linux-release/stock-results.json)
