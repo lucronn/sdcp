@@ -184,6 +184,17 @@ def verify_score_clip():
 
 def verify_available():
     """Verify the published footage directly from the archived gateway replies."""
+    from rebuild_repeat import compare
+
+    assert compare() == json.loads((SECOND / "repeat-check.json").read_bytes())
+    with tarfile.open(SECOND / "repeat.tar.xz") as repeat:
+        rows = list(map(json.loads, repeat.extractfile("turns.jsonl")))
+        verify_camera(
+            SECOND / "supply-rule-repeat",
+            1949,
+            SECOND / "originals.tar.xz",
+            [(f, rows[f // 4 - 1]["image_sha256"]) for f in (3656, 3664)],
+        )
     with (
         tarfile.open(HERE / "fork-control.tar.xz") as control,
         tarfile.open(HERE / "repeat.tar.xz") as repeat,
@@ -222,7 +233,7 @@ def verify_available():
     verify_score_clip()
     extra = verify_partials()
     print(
-        "Verified the 16-second comparison, three complete recordings and",
+        "Verified the 16-second comparison, four complete recordings and",
         1 + len(extra),
         "recordings from excluded runs",
     )
