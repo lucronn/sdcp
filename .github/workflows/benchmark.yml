@@ -391,6 +391,8 @@ jobs:
             benchmarks/maze-flower-on-battery-route/2026-04-24
             benchmarks/maze-reserves/current-april
             benchmarks/maze-reserves/april-17-installed
+            benchmarks/maze-reserves/exit-budget-trials
+            benchmarks/flight-shield-centers/window-reads
             benchmarks/four-games
       - name: Rejoin the flight clocks and verify the two practice installations
         run: |
@@ -432,6 +434,9 @@ jobs:
           diff -u "$court/linux/sdk.json" "$RUNNER_TEMP/paddle-edge-sdk.json"
           "$py" "$court/selected.py" check > "$RUNNER_TEMP/paddle-edge-selected.json"
           diff -u "$court/selection.json" "$RUNNER_TEMP/paddle-edge-selected.json"
+      - name: Check the April maze detour, controls and pictured scores
+        working-directory: benchmarks/maze-reserves/exit-budget-trials
+        run: '"$RUNNER_TEMP/practice-timing/bin/python" verify.py --check'
       - name: Replay the floor 53 exit and floor 54 charge
         run: |
           study=benchmarks/maze-bank-stairs

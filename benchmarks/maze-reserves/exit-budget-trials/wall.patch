@@ -1,0 +1,55 @@
+--- agent.py
++++ agent.py
+@@ -2054,0 +2055,2 @@
++        self.wall_match = None
++        self.wall_witness = None
+@@ -2057,0 +2060 @@
++        self.clear_wall_match()
+@@ -2058,0 +2062,6 @@
++
++    def clear_wall_match(self):
++        if self.wall_match is not None:
++            self.target = self.wall_match[0]
++        self.wall_match = None
++        self.wall_witness = None
+@@ -2066 +2075,32 @@
+-        self.target = self.targets.get(self.opening_key(opening))
++        self.clear_wall_match()
++        floor, board = self.opening_key(opening)
++        self.target = self.targets.get((floor, board))
++        if self.target is None:
++            return
++        for (level, known), reserve in self.targets.items():
++            if level != floor or known == board or len(known) != len(board):
++                continue
++            cell = next(i for i, tile in enumerate(board) if tile != known[i])
++            if opening[1][cell] != '.' or board[:cell] + '#' + board[cell + 1:] != known:
++                continue
++            if self.wall_match is not None or reserve <= self.target:
++                self.clear_wall_match()
++                return
++            self.wall_match = self.target, reserve, bytes(tile == '#' for tile in known)
++
++    def confirm_wall(self, cells):
++        if self.wall_match is None:
++            return
++        original, higher, walls = self.wall_match
++        if any(tile not in '#.@bf>' for tile in cells):
++            self.clear_wall_match()
++            return
++        if bytes(tile == '#' for tile in cells) != walls:
++            self.target = original
++            self.wall_witness = None
++            return
++        player = cells.index('@')
++        if self.wall_witness is None:
++            self.wall_witness = player
++        elif player != self.wall_witness:
++            self.target = higher
+@@ -2178,0 +2219 @@
++            self.reserves.clear_wall_match()
+@@ -2181,0 +2223 @@
++            self.reserves.clear_wall_match()
+@@ -2209,0 +2252,2 @@
++        if self.visit is not None:
++            self.reserves.confirm_wall(cells)

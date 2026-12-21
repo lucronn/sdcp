@@ -1,0 +1,25 @@
+--- agent.py
++++ agent.py
+@@ -1517 +1517,2 @@
+-def rescue_flower(cells, player, stairs, charge, headings, *, minimum_chance=0., price_after_pickup=False):
++def rescue_flower(cells, player, stairs, charge, headings, *, minimum_chance=0., price_after_pickup=False,
++                  exit_route=None):
+@@ -1543,0 +1545,13 @@
++    if exit_route is not None:
++        terrain, batteries, budget, first = exit_route
++        destinations = {key: destination for destination, key in walks[player]}
++        safer = destinations.get(first)
++        chase = destinations[best_move]
++        if first != best_move and safer is not None and cells[safer] == cells[chase] == '.':
++            safer_chance = max(success_after(safer, flower, horizon) for flower in local)
++            if safer_chance > 0:
++                after_chase = _waypoint_charge(terrain, batteries, chase, stairs, charge - 1)[0]
++                # One walking step precedes the possible flower pickup.
++                pickup = min(10, 50 - (charge - 1))
++                if 0 <= after_chase < budget and budget - after_chase > pickup * (best_value - safer_chance):
++                    return first
+@@ -2117 +2131,3 @@
+-            harvest = rescue_flower(cells, player, stairs, charge, headings, minimum_chance=.35)
++            exit_route = (walls, batteries, budget, first) if budget > 0 and first is not None else None
++            harvest = rescue_flower(cells, player, stairs, charge, headings, minimum_chance=.35,
++                                    exit_route=exit_route)

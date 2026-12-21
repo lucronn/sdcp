@@ -2,6 +2,14 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Two ways around the same maze corner
+
+With 29 charge left, my maze player went left. A trial went down to save two charge on the way to the exit. One went left then down, the other down then left. **0.8 seconds later they were looking at the same picture again.** Later choices mattered more. On the same ten-minute practice maze, the installed player peaked at **352 points** and the trial at **224**. Each answered all 2,999 turns. I kept the installed player. [Watch the 16-second comparison](benchmarks/maze-reserves/exit-budget-trials/two-maze-turns.mp4) · [Original pictures, scorecards and code](benchmarks/maze-reserves/exit-budget-trials/) · [Experiment record](https://github.com/lucronn/sdcp/issues/33)
+
+## Finding a wall after a yellow mark cleared
+
+A yellow mark briefly made one wall look like open floor. On three maze retries the trial recognized the wall after seeing it from two positions and raised its exit budget to 23 charge. I replayed all **2,999 turns**. Every control matched the installed player. [The covered square](benchmarks/maze-reserves/exit-budget-trials/wall-3824.jpg) · [The same square 0.8 seconds later](benchmarks/maze-reserves/exit-budget-trials/wall-3840.jpg) · [Replay evidence](benchmarks/maze-reserves/exit-budget-trials/wall-replay.json)
+
 ## Checking shields without making 17,513 image crops
 
 In one flight, the player made 17,513 tiny crops to check whether white objects were shields. I changed it to read the same pixels directly. The shield check made **zero crops**, and both readers made the same choices on **898 recorded turns**. The whole current-picture decision, including opening the JPEG, used **6.5% less CPU on Mac** and **9.0% less on Linux**. I installed it on both machines after all 596 pictures and inputs matched in four games on each. [Watch the 12-second replay](benchmarks/flight-shield-centers/window-reads/checking-a-shield.mp4) · [Original pictures and timings](benchmarks/flight-shield-centers/window-reads/) · [Live response times](benchmarks/flight-shield-centers/window-reads/#live-round-trip-times) · [Experiment record](https://github.com/lucronn/sdcp/issues/69)
