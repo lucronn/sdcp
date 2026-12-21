@@ -18,6 +18,8 @@ Coordinate extraction took **24.6 µs** with the installed reader and **30.6 µs
 
 On Debian Linux, **365 pictures** qualified on that same held-out seed. Average error fell from **1.37 to 0.46 pixels** and the 95th percentile fell from **1.82 to 0.87**. Both readers detected the ship on the same 378 of 449 turns. The replay pauses the earlier flight at 3.2 seconds to show the two readings, then shows the results from the separate test flight. [Watch the comparison](ship-center.mp4) · [Linux measurements](linux-localization.json) · [Fresh-game test criteria](https://github.com/lucronn/sdcp/issues/68#issuecomment-7898720233)
 
+The navigation trial then played two fresh Mac courses. It earned **$3,260 versus $3,320** and finished with **7 ships versus 9**. The installed player stays in place. [Both courses and game scorecards](games/)
+
 ## Reproduce
 
 From the repository root with Python 3.12, Pillow and NumPy installed:

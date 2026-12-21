@@ -2,9 +2,13 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Steering from the center of the ship on two fresh courses
+
+Measuring the ship's center cut its position error by two-thirds. I then let it steer. On two fresh Mac courses the trial earned **$3,260** against **$3,320** (-1.8%) and finished with **7 ships** against **9**. Both players answered all 1,796 turns between them. I kept the installed player. [Watch the 16-second replay](benchmarks/flight-shield-centers/platform-turn/games/navigation.mp4) · [Scorecards and original game pictures](benchmarks/flight-shield-centers/platform-turn/games/) · [Registered comparison](https://github.com/lucronn/sdcp/issues/68#issuecomment-7898720233)
+
 ## Finding the center of the ship on Mac and Linux
 
-The brightest part of the ship landed three pixels apart on Mac and Linux. That was enough to change which way the player turned. I tried measuring the middle of the bright patch instead. On a separate flight, average error fell from **1.38 to 0.46 pixels on Mac** and **1.37 to 0.46 on Linux**. I checked 736 frames against the full-size pictures. Both readers found the ship equally often. The next test is whether this earns more in the game. [Watch the 12-second comparison](benchmarks/flight-shield-centers/platform-turn/ship-center.mp4) · [Pictures, measurements and code](benchmarks/flight-shield-centers/platform-turn/) · [Follow the game test](https://github.com/lucronn/sdcp/issues/68)
+The brightest part of the ship landed three pixels apart on Mac and Linux. That was enough to change which way the player turned. I tried measuring the middle of the bright patch instead. On a separate flight, average error fell from **1.38 to 0.46 pixels on Mac** and **1.37 to 0.46 on Linux**. I checked 736 frames against the full-size pictures. Both readers found the ship equally often. I then tested the steering change on two fresh courses. [Watch the 12-second comparison](benchmarks/flight-shield-centers/platform-turn/ship-center.mp4) · [Pictures, measurements and code](benchmarks/flight-shield-centers/platform-turn/) · [Both game scorecards](#steering-from-the-center-of-the-ship-on-two-fresh-courses)
 
 ## Repeating the shield test on Linux
 

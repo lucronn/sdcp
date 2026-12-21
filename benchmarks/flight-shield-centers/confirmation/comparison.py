@@ -1,4 +1,4 @@
-"""Show both players' real navigation inputs around the first divergence on all four seeds."""
+"""Show the two photographed flights around the first different input on each seed."""
 
 import argparse
 import json
@@ -18,12 +18,12 @@ ARMS = ("parent", "candidate")
 MOVES = {"a": "left", "d": "right", "w": "up", "s": "down"}
 
 
-def screens(root, turns, meta, index, frame, *, final=False):
+def screens(root, turns, meta, index, frame, trial_name="Shield recheck", *, final=False):
     seconds = frame / 20
     card, draw = page(f"Flight {index}    /    {seconds:.1f} seconds")
     for arm, name, x in (
         ("parent", "Installed player", 48),
-        ("candidate", "Shield recheck", 658),
+        ("candidate", trial_name, 658),
     ):
         row = turns[arm].get(frame)
         label(draw, (x, 189), name, 30, WHITE, bold=True)
@@ -54,14 +54,17 @@ def screens(root, turns, meta, index, frame, *, final=False):
     return card
 
 
-def summary(result):
-    record = result["cash_record"]
-    card, draw = page("Four new seeds")
-    wins, ties, losses = (record[k] for k in ("wins", "ties", "losses"))
+def summary(result, trial_name="Shield recheck"):
+    deltas = [row["candidate_cash"] - row["parent_cash"] for row in result["pairs"]]
+    count = len(deltas)
+    count_label = {2: "two", 4: "four"}.get(count, str(count))
+    card, draw = page(f"{count_label.capitalize()} new seeds")
+    wins, ties, losses = sum(d > 0 for d in deltas), deltas.count(0), sum(d < 0 for d in deltas)
     label(
         draw,
         (48, 197),
-        f"The trial earned more on {wins}, tied on {ties} and earned less on {losses}.",
+        "The installed player earned more on every course." if losses == count
+        else f"The trial earned more on {wins}, tied on {ties} and earned less on {losses}.",
         29,
         GOLD,
     )
@@ -69,7 +72,7 @@ def summary(result):
         label(draw, (x, 294), title, 25, GREY)
     for y, arm, name in (
         (368, "parent", "Installed player"),
-        (478, "candidate", "Shield recheck"),
+        (478, "candidate", trial_name),
     ):
         label(draw, (48, y), name, 44, bold=True)
         label(draw, (650, y), f"${result['total_cash'][arm]:,}", 46, bold=True)
@@ -77,16 +80,16 @@ def summary(result):
     label(
         draw,
         (48, 659),
-        "Combined HUD-confirmed earnings and remaining ships from four 90-second practice flights per player.",
+        f"Combined HUD-confirmed earnings and remaining ships from {count_label} 90-second practice flights per player.",
         22,
         GREY,
     )
     return card
 
 
-def render(archive, path):
-    result = json.loads((HERE / "results.json").read_bytes())
-    frozen = json.loads((HERE / "freeze.json").read_bytes())
+def render(archive, path, study=HERE, trial_name="Shield recheck"):
+    result = json.loads((study / "results.json").read_bytes())
+    frozen = json.loads((study / "freeze.json").read_bytes())
     cmd = [
         "ffmpeg",
         "-loglevel",
@@ -136,15 +139,15 @@ def render(archive, path):
             count = 15 if change else 20
             start = max(4, min(change["frame"] - 20, end - 56)) if change else end - 76
             for frame in range(start, start + count * 4, 4):
-                image = screens(root, turns, pair, i, frame).tobytes()
+                image = screens(root, turns, pair, i, frame, trial_name).tobytes()
                 ffmpeg.stdin.write(image)
                 if change and frame == change["frame"]:
                     for _ in range(5):
                         ffmpeg.stdin.write(image)
-            last = screens(root, turns, pair, i, end, final=True).tobytes()
+            last = screens(root, turns, pair, i, end, trial_name, final=True).tobytes()
             for _ in range(10):
                 ffmpeg.stdin.write(last)
-        last = summary(result).tobytes()
+        last = summary(result, trial_name).tobytes()
         for _ in range(20):
             ffmpeg.stdin.write(last)
         ffmpeg.stdin.close()
@@ -156,5 +159,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--study", type=Path, default=HERE)
+    parser.add_argument("--trial-name", default="Shield recheck")
     args = parser.parse_args()
-    render(args.archive, args.output)
+    render(args.archive, args.output, args.study, args.trial_name)

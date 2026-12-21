@@ -64,12 +64,14 @@ def pair(cases, case, scores):
                 parent_ships=a["ships"], candidate_ships=b["ships"])
 
 
-def measure(root, case_names, freeze, outcome):
+def measure(root, case_names, freeze, outcome, *, navigation=False):
     sys.path.insert(0, str(HERE.parent / "ship-motion"))
     import practice_hud
     salts = dict(zip((order[0] for order in freeze["order"]), freeze["salts"], strict=True))
     books = {"parent": HERE.parent / "flood-input-recovery/startup/candidate.ipynb",
              "candidate": HERE / "candidate.ipynb"}
+    if navigation:
+        books["candidate"] = HERE / "platform-turn/games/candidate.ipynb"
     cases, pictures = root / "cases", root / "pictures"
     scores = {}
     pilot = {}
@@ -79,7 +81,7 @@ def measure(root, case_names, freeze, outcome):
         for name in case_names:
             arm = "candidate" if name.endswith("candidate") else "parent"
             folder = cases / name
-            s = playback.replay(folder, pictures, modules, arm, practice_hud)
+            s = playback.replay(folder, pictures, modules, arm, practice_hud, recheck_shields=not navigation)
             assert s["notebook"] == freeze[arm]
             receipt = json.loads((folder / "practice.json").read_bytes())
             salt = "shield-centers-diagnostic" if name == "pilot" else salts[name.rsplit("-", 1)[0]]
@@ -90,6 +92,7 @@ def measure(root, case_names, freeze, outcome):
             assert playback.digest(photo) == row["image_sha256"] and last["ships"] == s["ships"]
             scores[name] = s
     paired = [pair(cases, label, scores) for label, *_ in freeze["order"]]
+    assert len({p["seed"] for p in paired}) == len(paired)
     cash = {arm: sum(p[arm + "_cash"] for p in paired) for arm in books}
     ships = {arm: sum(p[arm + "_ships"] for p in paired) for arm in books}
     criteria = dict(complete=all(
@@ -132,10 +135,13 @@ def main():
         group.add_argument("--linux", dest="batch", action="store_const", const="linux", help="Four Debian repeat games")
         group.add_argument("--confirmation", dest="batch", action="store_const", const="confirmation",
                            help="Eight Mac games on the four extra seeds")
+        group.add_argument("--navigation", dest="batch", action="store_const", const="navigation",
+                           help="Four fresh games with the navigation-only ship center")
         command.set_defaults(batch="mac")
     args = parser.parse_args()
     paths = {"mac": (HERE, "", "qualified_for_linux"), "linux": (HERE, "linux-", "linux_replication_passed"),
-             "confirmation": (HERE / "confirmation", "", "confirmation_passed")}
+             "confirmation": (HERE / "confirmation", "", "confirmation_passed"),
+             "navigation": (HERE / "platform-turn/games", "", "navigation_passed")}
     destination, prefix, outcome = paths[args.batch]
     source = args.study if args.command == "pack" else destination
     freeze = json.loads((source / "freeze.json").read_bytes())
@@ -152,7 +158,7 @@ def main():
         assert sha256(args.archive.read_bytes()).hexdigest() == expected
     with TemporaryDirectory() as directory, tarfile.open(args.archive, "r:gz") as bundle:
         bundle.extractall(directory, filter="data")
-        measured = measure(Path(directory), case_names, freeze, outcome)
+        measured = measure(Path(directory), case_names, freeze, outcome, navigation=args.batch == "navigation")
     payload = json.dumps(measured, indent=2) + "\n"
     if args.record:
         args.record.write_text(payload)

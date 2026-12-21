@@ -92,9 +92,9 @@ def keys(row):
     return []
 
 
-def replay(folder, pictures, modules, deployed, hud):
+def replay(folder, pictures, modules, deployed, hud, *, recheck_shields=True):
     turns = [json.loads(line) for line in (folder / "turns.jsonl").read_text().splitlines()]
-    actors = {arm: ReadFlight(module, arm == "candidate") for arm, module in modules.items()}
+    actors = {arm: ReadFlight(module, arm == "candidate" and recheck_shields) for arm, module in modules.items()}
     readings, disputed = [], []
     count = dict(verified_images=0, rechecked=0, changed_destinations=0, changed_keys=0)
     for row in turns:

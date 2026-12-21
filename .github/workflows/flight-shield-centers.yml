@@ -65,3 +65,11 @@ jobs:
         run: |
           gh release download flight-shield-recheck-evidence --pattern 'confirmation-pictures.tar.gz' --dir "$RUNNER_TEMP"
           python benchmarks/flight-shield-centers/evidence.py verify --confirmation "$RUNNER_TEMP/confirmation-pictures.tar.gz"
+      - name: Replay the four fresh navigation games
+        if: hashFiles('benchmarks/flight-shield-centers/platform-turn/games/pictures.sha256') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python benchmarks/flight-shield-centers/platform-turn/games/check_points.py "$RUNNER_TEMP/decision-pictures.tar.gz" "$RUNNER_TEMP/linux-full-pictures.tar.gz"
+          gh release download flight-navigation-evidence --pattern 'mac-navigation-pictures.tar.gz' --dir "$RUNNER_TEMP"
+          python benchmarks/flight-shield-centers/evidence.py verify --navigation "$RUNNER_TEMP/mac-navigation-pictures.tar.gz"
