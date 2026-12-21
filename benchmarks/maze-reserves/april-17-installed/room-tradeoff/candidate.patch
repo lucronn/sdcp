@@ -1,0 +1,38 @@
+--- agent.py
++++ agent.py
+@@ -2037,0 +2038 @@
++    exit_target: int | None = None
+@@ -2043,0 +2045,6 @@
++
++    def saves_a_battery(self, other, charge, reserve):
++        return (self.policy != other.policy and abs(self.entry_charge - other.entry_charge) <= 6
++                and self.nutrients_gained >= 1 and other.nutrients_gained == self.nutrients_gained + 1
++                and self.charge_change >= 0 and self.charge_change >= other.charge_change + 6
++                and charge + other.charge_change < reserve)
+@@ -2144,0 +2152,4 @@
++    def comparable_visits(self, opening, charge):
++        visits = self.outcomes.get(opening, {}).values()
++        return [v for v in visits if abs(charge - v.entry_charge) <= 6]
++
+@@ -2146,2 +2157 @@
+-        visits = self.outcomes.get(opening, {}).values()
+-        comparable = [v for v in visits if abs(charge - v.entry_charge) <= 6]
++        comparable = self.comparable_visits(opening, charge)
+@@ -2151,0 +2162,6 @@
++
++    def charge_saving_visit(self, opening, charge, target):
++        comparable = self.comparable_visits(opening, charge)
++        saving = (v for v in comparable if any(v.saves_a_battery(other, charge, target) for other in comparable))
++        return max(saving, key=lambda v: (v.charge_change, v.nutrients_gained,
++                                          -abs(charge - v.entry_charge)), default=None)
+@@ -2161 +2177,2 @@
+-        samples[key] = RoomYield(policy, start_charge, food - start_food, charge - start_charge)
++        samples[key] = RoomYield(policy, start_charge, food - start_food, charge - start_charge,
++                                 self.reserves.target)
+@@ -2204,0 +2222,6 @@
++                if selected is None and self.reserves.target is not None:
++                    visit = self.charge_saving_visit(opening, charge, self.reserves.target)
++                    if visit is not None:
++                        # The exit target also steers movement. Reuse the setting actually measured.
++                        self.reserves.target = visit.exit_target
++                        selected = visit.policy

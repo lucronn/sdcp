@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Trading one food for more charge on floor eight
+
+On floor eight, the new route took **8.8 seconds** instead of **18.4** and saved nine charge. By floor fifteen that advantage was gone. Both players reached floor sixteen with two charge left. The trial had 20 food and scored **320**. The installed player had 22 and scored **352**. Both answered all 2,999 turns in ten minutes. I kept the installed player. [Watch the 18-second comparison](benchmarks/maze-reserves/april-17-installed/room-tradeoff/retry-routes.mp4) · [Original pictures, scorecards and test](benchmarks/maze-reserves/april-17-installed/room-tradeoff/) · [Score investigation](https://github.com/lucronn/sdcp/issues/33)
+
 ## One charge short on the April maze
 
 I gave the installed contest notebook ten minutes on the April 17 maze. It matched the archived player on all **2,999 pictures and moves** and tied its **352-point** high. On floor 16 it had two moves of charge left. The nearest battery was three steps away. An earlier choice is worth testing. On the same floor 8 board, one route gained a charge and one food. The other spent eight charge for two food. [Watch the 17-second score replay](benchmarks/maze-reserves/april-17-installed/score-replay.mp4) · [Six attempts and both routes](benchmarks/maze-reserves/april-17-installed/) · [Open score investigation](https://github.com/lucronn/sdcp/issues/33)

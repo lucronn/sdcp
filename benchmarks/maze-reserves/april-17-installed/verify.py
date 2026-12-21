@@ -24,11 +24,11 @@ def read(path):
     return json.loads(path.read_bytes())
 
 
-def checked_run(folder, slot, role, notebook, agent):
+def checked_run(folder, slot, role, notebook, agent, day=DATE):
     game = CHECK["PAIR"]["maze_run"](
         slot,
         role,
-        DATE,
+        day,
         folder=folder,
         identities={role: notebook, role + "_agent": agent},
         allow_first_floor_pair=True,

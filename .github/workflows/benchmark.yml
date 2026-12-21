@@ -410,8 +410,14 @@ jobs:
       - name: Verify the installed player's ten-minute April maze and pictured battery distance
         run: |
           git restore --source=HEAD --worktree --ignore-skip-worktree-bits -- \
-            benchmarks/flood-input-recovery/startup/{identity,selection}.json
+            benchmarks/flood-input-recovery/startup/{identity.json,selection.json,candidate.ipynb}
           "$RUNNER_TEMP/practice-timing/bin/python" benchmarks/maze-reserves/april-17-installed/verify.py --check
+      - name: Replay the April room tradeoff and verify both scorecards
+        working-directory: benchmarks/maze-reserves/april-17-installed/room-tradeoff
+        run: |
+          py="$RUNNER_TEMP/practice-timing/bin/python"
+          "$py" audit.py
+          "$py" compare.py april --check
       - name: Verify paddle reply times, stock games and selected notebooks
         run: |
           py="$RUNNER_TEMP/practice-timing/bin/python"

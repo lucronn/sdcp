@@ -1,0 +1,15 @@
+--- agent.py
++++ agent.py
+@@ -2044,0 +2045,6 @@
++    def saves_a_battery(self, other, charge, reserve):
++        return (self.policy != other.policy and abs(self.entry_charge - other.entry_charge) <= 6
++                and self.nutrients_gained >= 1 and other.nutrients_gained == self.nutrients_gained + 1
++                and self.charge_change >= 0 and self.charge_change >= other.charge_change + 6
++                and charge + other.charge_change < reserve)
++
+@@ -2150,0 +2157,5 @@
++        if best is None and self.reserves.target is not None:
++            saving = (v for v in comparable
++                      if any(v.saves_a_battery(other, charge, self.reserves.target) for other in comparable))
++            best = max(saving, key=lambda v: (v.charge_change, v.nutrients_gained,
++                                              -abs(charge - v.entry_charge)), default=None)
