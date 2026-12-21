@@ -4,7 +4,6 @@ from base64 import b85encode
 from hashlib import sha256
 from io import BytesIO
 from pathlib import Path
-import textwrap
 from zlib import compress
 
 from fontTools import subset

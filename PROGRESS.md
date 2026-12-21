@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Reading 32 boards without system fonts
+
+My puzzle player could read all 32 archived boards on a normal Linux machine. When its fonts went missing, so did all 32 boards. Carrying 21,810 bytes of digit references inside the notebook brought the count back to **32 of 32**, including eight reserved pictures. Neither player returned an incorrect board. [See the same puzzle and both readings](benchmarks/numbered-tiles/portable-digits/linux-board.png) · [All results and the two font profiles](benchmarks/numbered-tiles/portable-digits/) · [Hosted Linux check](https://github.com/lucronn/sdcp/actions/runs/50844550806)
+
 ## Two shuffles in a Linux browser
 
 I replayed two one-minute practice shuffles in a fresh Debian 13 ARM64 browser. The previous notebook found 2 of 5 pairs in November and 1 of 5 in December. The same scorer credited the new player with 5 of 5 by 32.4 s and 4 of 5 by 33.4 s, respectively. [Watch the 15-second comparison](benchmarks/card-pairs/linux-release/same-shuffle.mp4) · [November, previous](benchmarks/card-pairs/linux-release/parent-known/replay.mp4) · [November, selected](benchmarks/card-pairs/linux-release/trial-known/replay.mp4) · [December, previous](benchmarks/card-pairs/linux-release/parent-fresh/replay.mp4) · [December, selected](benchmarks/card-pairs/linux-release/trial-fresh/replay.mp4)

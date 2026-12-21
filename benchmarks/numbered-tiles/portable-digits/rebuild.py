@@ -21,7 +21,7 @@ def build(archive, source, notebook, expected):
     subprocess.run([sys.executable,"-c","".join(native["source"])],cwd=source,check=True)
 
 
-def verify(study, output):
+def verify(study):
     identity=json.loads((study/"frozen.json").read_bytes())
     parent=study.parents[1]/"card-pairs/brief-faces"
     assert sha256((study/"practice-source.tar.gz").read_bytes()).hexdigest()==identity["source"]
@@ -43,7 +43,7 @@ def verify(study, output):
 if __name__=="__main__":
     study=Path(sys.argv[1]).resolve()
     output=Path(sys.argv[2])
-    result=verify(study,output)
+    result=verify(study)
     output.write_text(json.dumps(result,indent=2)+"\n")
     print({name:(v["exact"],v["incorrect"],v["unread"]) for name,v in result["profiles"].items()})
     print("Registered archive criteria:",result["met_archive_criteria"])
