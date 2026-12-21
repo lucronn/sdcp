@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Repeating the four Linux games on AC power
+
+I repeated the same four ten-minute games on the same six-core Debian guest. The first run reached 500.3 game seconds in Asteroid Capitalist before the clock stopped it. The repeat reached **600 seconds** and applied **11,996 of 11,996** scheduled replies across the four games. 4 of 4 games met the original delivery and timing requirements. [Both original clocks and score files](benchmarks/card-pairs/linux-release/powered-repeat/) · [The first run’s power interruption](benchmarks/card-pairs/linux-release/host-power-events.txt)
+
 ## Finding the same car with 58% less CPU
 
 In Off Line, I narrowed the search for the car from the whole bottom half of the picture to the area around its visible pixels. Across two recorded races, both players gave the same steering commands on **898 of 898 turns**. Finding the car used **58% less CPU**. Counting everything the player did on a turn, CPU time fell **6.5%** on one race and **7.6%** on the other.
