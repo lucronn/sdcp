@@ -70,3 +70,13 @@ jobs:
           "$py" camera.py --source "$src"
           "$py" repeat.py --source "$src"
           "$py" history.py --source "$src"
+      - name: Rebuild the two-arrow trial and verify its scores, pictures and footage
+        working-directory: benchmarks/practice-score-references/flower-retries/exit-charge/second-arrow
+        run: |
+          py="$RUNNER_TEMP/reference-env/bin/python"
+          src="$RUNNER_TEMP/second-arrow-source"
+          curl --fail --location --retry 3 --output "$RUNNER_TEMP/crossing.tar.gz" https://github.com/lucronn/sdcp/releases/download/maze-crossing-routes/practice-source.tar.gz
+          "$py" prepare.py "$RUNNER_TEMP/crossing.tar.gz" "$src" "$RUNNER_TEMP/second-arrow.ipynb"
+          (cd "$src" && "$py" -m unittest discover -s tests -p 'test_recalled_corridor.py')
+          "$py" verify.py --source "$src"
+          "$py" video.py

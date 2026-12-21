@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The second right arrow
+
+My maze player remembered going right twice. Its corridor planner also wanted to go right twice. This agreement prompted it to wait. I let it send the second arrow once both readings checked out. On the December 11 board it reached the same **1,216 points 14 seconds sooner**. [Watch the 24-second comparison](benchmarks/practice-score-references/flower-retries/exit-charge/second-arrow/the-second-arrow.mp4) · [Watch the full game](benchmarks/practice-score-references/flower-retries/exit-charge/second-arrow/full-december.mp4)
+
+On September 14 it reached **957 points 19.2 seconds sooner**. December 21 saved eight seconds. June 8 finished its best run at exactly the same time. Across all four boards, every completed attempt followed the same sequence of squares, food and charge. I kept the selected notebook. The December target is still 1,260. [All four scores and timings](benchmarks/practice-score-references/flower-retries/exit-charge/second-arrow/) · [Follow the remaining 44 points](https://github.com/lucronn/sdcp/issues/85)
+
 ## Past floor seven with two charge left
 
 My maze player kept arriving on floor seven with seven charge. The nearest battery was nine steps away. Two floors earlier it had found a better route, so I let it use that memory on its next visit. It matched all **40 moves**, took seven extra seconds and arrived on seven with **13 charge**. It reached floor eight with two left. There was a flower beside the door. [Watch the two players](benchmarks/practice-score-references/flower-retries/exit-charge/what-went-upstairs.mp4) · [See the original floor-eight picture](benchmarks/practice-score-references/flower-retries/exit-charge/first-floor-eight.jpg)

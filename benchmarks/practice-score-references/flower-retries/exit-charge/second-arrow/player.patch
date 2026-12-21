@@ -1,0 +1,50 @@
+--- a/agent.py
++++ b/agent.py
+@@ -1931,0 +1932 @@
++    recalled: bool = False
+@@ -2438,0 +2440,15 @@
++    def supports_pair(self, pair):
++        """Check both proposed steps against the recalled positions, directions and costs."""
++        if self.follow is None:
++            return False
++        i = len(self.steps)
++        if i + 1 >= len(self.follow):
++            return False
++        _, first, first_cost = self.follow[i]
++        middle_pictures, second, second_cost = self.follow[i + 1]
++        start = pair.state[1]
++        return (first_cost == -1 and start + self.OFFSETS[DUNGEON_KEYS.index(first)] == pair.middle
++                and second == pair.second_key and pair.middle + self.OFFSETS[DUNGEON_KEYS.index(second)] == pair.end
++                and second_cost == (5 if pair.board[pair.end] == 'b' else -1)
++                and bool(middle_pictures) and all(picture[0] == pair.middle for picture in middle_pictures))
++
+@@ -2563,0 +2580,4 @@
++        if pair.recalled:
++            if not self.room_memory.crossings.supports_pair(follow):
++                return None
++            follow.recalled = True
+@@ -2642,0 +2663,3 @@
++            if pair.recalled and not self.room_memory.crossings.supports_pair(pair):
++                self.corridor = None
++                return None
+@@ -2870,3 +2892,0 @@
+-        if recalled is not None:
+-            key = recalled
+-            redirected = True
+@@ -2874,3 +2894,2 @@
+-        if crossing_key:
+-            key = crossing_key
+-            redirected = True
++        corridor_allowed = not redirected and recalled is None and (crossing_key is None or crossing_key == key)
++        key = crossing_key or recalled or key
+@@ -2888 +2907 @@
+-            if not redirected and type(frame) is int and frame >= self.corridor_retry and hud.get('score') == floor * food:
++            if corridor_allowed and type(frame) is int and frame >= self.corridor_retry and hud.get('score') == floor * food:
+@@ -2892 +2911,6 @@
+-                if self.corridor is None and self.active_charge_route and self.room_memory.reserves.target is None:
++                if crossing_key and self.corridor is not None:
++                    if self.room_memory.crossings.supports_pair(self.corridor):
++                        self.corridor.recalled = True
++                    else:
++                        self.corridor = None
++                if self.corridor is None and not crossing_key and self.active_charge_route and self.room_memory.reserves.target is None:
