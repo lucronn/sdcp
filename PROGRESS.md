@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Repeating the shield test on Linux
+
+On the same two seeds, the trial earned **$3,350** on Debian Linux and the installed player earned **$3,530**. They finished with **6** and **5** ships respectively. The public gateway recorded 1,796 of 1,796 expected turns. The Linux comparison missed the release conditions. The installed player stays in place. [Watch the original 16-second shield example](benchmarks/flight-shield-centers/shield-recheck.mp4) · [Linux results and original pictures](benchmarks/flight-shield-centers/#repeating-the-shield-test-on-linux) · [Experiment record](https://github.com/lucronn/sdcp/issues/67)
+
 ## Trying the shield change on four more flights
 
 The first two Mac seeds gave the shield change a $130 lead. Across four new seeds, the trial earned **$6,760** against **$6,860** (-1.5%) and finished with **12 ships** against **10**. It earned more on 1 of the four seeds, tied on 1 and earned less on 2. [Watch the four comparisons in 28 seconds](benchmarks/flight-shield-centers/confirmation/four-flights.mp4) · [All eight games and original pictures](benchmarks/flight-shield-centers/confirmation/) · [Registered test](https://github.com/lucronn/sdcp/issues/67#issuecomment-7898449830)

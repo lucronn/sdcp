@@ -35,3 +35,12 @@ python benchmarks/flight-shield-centers/evidence.py verify decision-pictures.tar
 [Archive checksum](pictures.sha256) · [Capture observer](capture.py) · [Paired run order](series.py) · [Mac source tests](mac-tests.txt) · [Linux source tests](linux-tests.txt)
 
 [Four more Mac seeds](confirmation/) · [Watch all four pairs](confirmation/four-flights.mp4)
+
+## Repeating the shield test on Linux
+
+On the same two seeds, the trial earned **$3,350** on Debian Linux and the installed player earned **$3,530**. They finished with **6** and **5** ships respectively. The public gateway recorded 1,796 of 1,796 expected turns. The Linux comparison missed the release conditions. The installed player stays in place.
+
+- Seed 1384971149 earned $1,630 with the trial and $1,770 with the installed player. The two finished with 3 and 3 ships respectively.
+- Seed 697465198 earned $1,720 with the trial and $1,760 with the installed player. The two finished with 3 and 2 ships respectively.
+
+The per-game wall-clock allowance was 540 s on the Linux runs. The game clock was fixed at 90 seconds per flight. [Clock rule recorded before reading earnings](https://github.com/lucronn/sdcp/issues/67#issuecomment-7898348520) · [Linux scorecard](linux-results.json) · [Linux picture archive](https://github.com/lucronn/sdcp/releases/download/flight-shield-recheck-evidence/linux-full-pictures.tar.gz) · [Archive checksum](linux-pictures.sha256)
