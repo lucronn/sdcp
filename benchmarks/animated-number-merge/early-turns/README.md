@@ -22,3 +22,36 @@ diff -u shadow-first.json /tmp/shadow-first.json
 diff -u shadow-second.json /tmp/shadow-second.json
 python shadow_film.py /tmp/first-recovery /tmp/two-tenths.mp4
 ```
+
+## Nine more arrows in the same six minutes
+
+At **30.8 seconds**, the two players saw the same moving tiles. The grid-recovery player waited. The early-arrow trial pressed Right. The grid player pressed Right 200 ms later, when the tiles had settled. Their first **675 arrow directions matched in order**. The trial got through them four seconds sooner and sent nine more before the six-minute clock ran out. [Watch the comparison](nine-more-arrows.mp4) · [First different controls on identical pictures](comparison.json)
+
+| Six-minute game on Mac | First pictured score of at least 4,000 | At least 8,000 | Final pictured score | Arrows sent | Turns answered |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Previously installed | 2:45.0 | Never reached | [4,736](installed/finish.jpg) | 365 | 1,799 / 1,799 |
+| Grid recovery | 2:45.0 | 4:32.0 | [11,308](recovery/finish.jpg) | 675 | 1,799 / 1,799 |
+| Early-arrow trial | 2:43.2 | 4:28.6 | [11,400](early/finish.jpg) | 684 | 1,799 / 1,799 |
+
+All three played on seed `3513622990`. The two faster players both reached a 1,024 tile. I read the printed SCORE and BEST boxes and required them to agree. The gateway returned no numeric score for this practice game. [Installed score readings](installed/score-readings.json) · [Grid-recovery readings](recovery/score-readings.json) · [Early-arrow readings](early/score-readings.json)
+
+The game acknowledged **22 early arrows**. For each, I checked every recorded picture through the next input or 1.2 seconds, whichever came first. I required two consecutive pictures of the legal result of the first slide and two of the legal result of the early slide, including a new 2 or 4 after each. All 22 passed. There were zero ambiguous or contradicted endpoints. The grid and early players each sent one final ordinary arrow on the last picture. The six-minute clock ended before a following acknowledgement could arrive for those two arrows. [Early controls](early/early-arrows.json) · [Timestamps, tiles and image fingerprints for all 22](early/outcomes.json) · [Pictured-outcome check](outcomes.py)
+
+The grid repair recovered the board twice and beat the previously installed player by **6,572 points**. All three control logs replayed exactly. I installed grid recovery on Mac and rebuilt the selected notebook. The early-arrow trial met its own criteria for another independent board. The early player’s initial launcher invocation was missing the recorder module and stopped before the game opened. I restored the identical recorder used for the other two arms and checked its manifest before starting the single measured run. [Recovered grids](recovery/confirmed-grids.json) · [Selection record](selection.json) · [Both sets of criteria](comparison.json) · [Source tests](source-tests.json)
+
+### Reproduce the live test
+
+The [three complete game archives](https://github.com/lucronn/sdcp/releases/tag/animated-2048-early-turns) include all 5,397 decision pictures with their original timestamps, intervening pictures, controls and organizer receipts. Each archive is standalone. Repeated pictures are stored once by content. To run a new practice, use the [same recorder and organizer kit](../README.md) with the fixed date and explicit seed salt `2026-12-23`. Install the recorder files next to each frozen player as described in the parent study.
+
+To check this result, extract the three release archives into separate directories. Build the frozen players as in the parent study and run the following commands from this directory.
+
+```sh
+python verify.py --check
+python saved_check.py /tmp/early-player
+python check_archive.py early early-timing-early.tar.gz
+python trace.py /tmp/early-game /tmp/merge-kit /tmp/early-player early > /tmp/early-arrows.json
+python outcomes.py /tmp/early-game early /tmp/installed-player > /tmp/early-outcomes.json
+diff -u early/early-arrows.json /tmp/early-arrows.json
+diff -u early/outcomes.json /tmp/early-outcomes.json
+python live_film.py . early-timing-recovery.tar.gz early-timing-early.tar.gz /tmp/nine-more-arrows.mp4
+```

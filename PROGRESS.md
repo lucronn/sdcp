@@ -2,6 +2,14 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Nine more arrows in the same six minutes
+
+I gave two 2048 players the same board and six minutes. They chose the same first **675 arrows**. The one that could move during an animation got through those arrows **four seconds sooner** and fit in nine more. It finished at **11,400 points**, up from **11,308**. I checked the pictures after all 22 early arrows. Every one produced a legal move. The trial qualified for a second board. [Watch the side-by-side](benchmarks/animated-number-merge/early-turns/nine-more-arrows.mp4) · [Scores, timings and original games](benchmarks/animated-number-merge/early-turns/#nine-more-arrows-in-the-same-six-minutes) · [Experiment record](https://github.com/lucronn/sdcp/issues/70)
+
+## The grid repair is running on my Mac
+
+On the same starting board, the old player lost track of the grid at **4,736 points**. The repair found it again twice and reached **11,308**. Both answered all 1,799 turns. I installed the repair on my Mac after it reproduced every live control. The early-arrow version has its own independent test to pass. [Three final screens and the selection criteria](benchmarks/animated-number-merge/early-turns/#nine-more-arrows-in-the-same-six-minutes) · [Selected notebook](benchmarks/animated-number-merge/early-turns/selection.json)
+
 ## Choosing the next arrow while the tiles are moving
 
 At 35.0 seconds in a saved 2048 game, a new tile could land in six squares. Whether it was a 2 or a 4, the best next move was Right. The live player waited until 35.2 seconds to press it. I found **54 turns** across two games where the screen showed enough to choose **200 ms earlier**. All 54 matched the next arrow the player actually sent. [Watch the 13-second replay](benchmarks/animated-number-merge/early-turns/two-tenths.mp4) · [All 54 decisions and the frozen player](benchmarks/animated-number-merge/early-turns/) · [Live-test registration](https://github.com/lucronn/sdcp/issues/70#issuecomment-7902574172)
