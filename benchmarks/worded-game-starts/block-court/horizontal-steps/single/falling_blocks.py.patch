@@ -1,0 +1,54 @@
+--- a/falling_blocks.py
++++ b/falling_blocks.py
+@@ -285 +285 @@
+-    def awaiting_picture(self, obs, shape, column, row, pile):
++    def follows_press(self, obs, shape, row, pile):
+@@ -296 +296 @@
+-            and self.shape == shape and self.column == column and self.row <= row
++            and self.shape == shape and self.row <= row
+@@ -298,0 +299,30 @@
++
++    def awaiting_picture(self, obs, shape, column, row, pile):
++        return self.column == column and self.follows_press(obs, shape, row, pile)
++
++
++@dataclass(frozen=True)
++class HorizontalRun:
++    last: Rotation
++    origin: int
++    issued: int
++    key: str
++    target: int
++
++    @classmethod
++    def next_press(cls, prior, obs, sample, target, key):
++        """Return the new run, or wait one decision for its last confirmed press."""
++        held = getattr(obs, "held", None) or {}
++        if (prior and prior.target == target and prior.key == key
++                and held.get("keys") == [key] and held.get("buttons") == []
++                and prior.last.follows_press(obs, sample.shape, sample.row, sample.pile)
++                and sample.row - prior.last.row <= 2):
++            direction = 1 if target > sample.column else -1
++            step = direction * (sample.column - prior.last.column)
++            traveled = direction * (sample.column - prior.origin)
++            pending = prior.issued - traveled
++            if 0 <= step <= 2 and 0 <= pending <= 1:
++                if pending == 1 and traveled >= 1 and abs(target - sample.column) == 1:
++                    return None
++                return cls(sample, prior.origin, prior.issued + 1, key, target)
++        return cls(sample, sample.column, 1, key, target)
+@@ -311,0 +342 @@
++        self.horizontal_run = None
+@@ -314,0 +346 @@
++        previous_run, self.horizontal_run = self.horizontal_run, None
+@@ -317,0 +350 @@
++            previous_run = None
+@@ -328,0 +362 @@
++            previous_run = None
+@@ -401,0 +436,6 @@
++        if not turns and x != target and type(getattr(obs, "frame", None)) is int:
++            sample = Rotation(obs.frame, normalize(piece), x, min(y for _, y in piece),
++                              frozenset(self.pile))
++            self.horizontal_run = HorizontalRun.next_press(previous_run, obs, sample, target, key)
++            if self.horizontal_run is None:
++                return SKIP

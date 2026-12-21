@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The sixth left press
+
+My Tetris player needed five moves to reach column 3. The game acknowledged all five, but the screen had only shown four. The player pressed left again. It reached column 3, sailed into column 2, then spent the rest of the drop steering back and forth. I replayed all **299 decisions** to check where the extra press came from. [Watch the 18-second replay](benchmarks/worded-game-starts/block-court/horizontal-steps/sixth-press.mp4) · [See the extra press](benchmarks/worded-game-starts/block-court/horizontal-steps/sixth-press.mp4#t=6) · [Original pictures and input record](benchmarks/worded-game-starts/block-court/horizontal-steps/)
+
 ## Reading the next Tetris piece
 
 I taught the contest notebook to read the next piece beside the board. It called **17 pieces correctly**. In the first game, both players made the same 214 moves before the release rotated and the trial went right. Three seconds later the release cleared a row. The trial didn’t. The second game was identical down to the last move. The release won **four rows to three** across the two boards, so I kept it. [Watch both boards](benchmarks/worded-game-starts/block-court/preview/two-boards.mp4) · [Jump to the first different move](benchmarks/worded-game-starts/block-court/preview/two-boards.mp4#t=21.5) · [Final screens and all four original games](benchmarks/worded-game-starts/block-court/preview/)

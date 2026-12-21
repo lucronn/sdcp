@@ -62,3 +62,4 @@ jobs:
           curl --fail --location --retry 3 --output "$RUNNER_TEMP/racing.ipynb" https://github.com/lucronn/sdcp/releases/download/bounded-racing-car-search/sdcp-contest.ipynb
           "$py" rebuild.py "$RUNNER_TEMP/racing.ipynb" "$RUNNER_TEMP/preview.ipynb" --study preview
           "$py" preview/verify.py "$RUNNER_TEMP/preview.ipynb" --check
+          "$py" horizontal-steps/audit.py "$RUNNER_TEMP/preview.ipynb" --approach --check
