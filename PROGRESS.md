@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The smaller car search on two fresh courses
+
+On course A the released player reached **351** visible points and the smaller car search reached **351**. On course B they reached **349** and **349**. I selected the smaller car search for the practice notebook. [Four scorecards and original game pictures](benchmarks/racing-health/car-ink-bounds/fresh-races/) · [Watch the measured car search](benchmarks/racing-health/car-ink-bounds/car-search.mp4) · [Registered criteria](https://github.com/lucronn/sdcp/issues/96)
+
 ## Running the downloadable notebook through the Linux organizer
 
 I downloaded the selected notebook and ran it in both supported Linux save layouts. Each wrote the expected placeholder. The stock organizer ran one participant for **39.48 of 40 game minutes**, applying **11,840 of 11,996** scheduled replies. 3 of four games met the registered delivery and timing criteria. [Game results and original files](benchmarks/numbered-tiles/portable-digits/browser-regular/stock-run/) · [Registered experiment](https://github.com/lucronn/sdcp/issues/94)

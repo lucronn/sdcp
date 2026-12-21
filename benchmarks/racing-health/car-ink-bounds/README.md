@@ -16,3 +16,7 @@ Both rows were timed on the same hosted Linux machine. The table gives median th
 The comparison shows 60 successive original pictures from the Linux recording at the five decisions per second delivered by the game. Both panels show the same track. The blue and green rectangles mark the exact regions passed to the blur filter. The white ring marks the reported car center. The clip spans game time 7.2 through 19.0 seconds. [Play the comparison](car-search.mp4) · [Original JPEGs and rectangles by frame](film-frames.json) · [Render the clip](render_search.py)
 
 Run `python racing_trial.py verify linux-first.json` to recalculate both rows from the original evidence. The timing file's SHA-256 is `a0a7bfd36dd9029f9b0895ec92488556ab9f33a6cff1420dbd099eccc9cc3a3a`.
+
+## Fresh organizer races
+
+On course A the released player reached **351** visible points and the smaller car search reached **351**. On course B they reached **349** and **349**. I selected the smaller car search for the practice notebook. [Four scorecards and original evidence](fresh-races/)
