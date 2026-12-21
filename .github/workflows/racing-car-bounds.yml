@@ -40,6 +40,7 @@ jobs:
       - name: Replay the frozen notebooks and recheck the timed replies
         run: |
           study=benchmarks/racing-health/car-ink-bounds
+          python "$study/racing_trial.py" verify "$study/linux-first.json"
           python "$study/racing_trial.py" measure "$RUNNER_TEMP/car-bounds"
           python "$study/racing_trial.py" verify "$RUNNER_TEMP/car-bounds/timings.json"
       - uses: actions/upload-artifact@v6

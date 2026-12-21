@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Finding the same car with 58% less CPU
+
+In Off Line, I narrowed the search for the car from the whole bottom half of the picture to the area around its visible pixels. Across two recorded races, both players gave the same steering commands on **898 of 898 turns**. Finding the car used **58% less CPU**. Counting everything the player did on a turn, CPU time fell **6.5%** on one race and **7.6%** on the other.
+
+The 12-second replay draws both search areas on the same game pictures. The timing qualified the change for two fresh races. [Watch the two car readers](benchmarks/racing-health/car-ink-bounds/car-search.mp4) · [Timing table and original measurements](benchmarks/racing-health/car-ink-bounds/) · [Follow the fresh races](https://github.com/lucronn/sdcp/issues/96)
+
 ## Two new shuffles for the faster tile reader
 
 Both notebooks solved two fresh Linux puzzles with the same **27 moves on the 3×3** and **94 moves on the 4×4**. I checked every move against the next picture. They finished at the same game times, 6.0 and 19.4 seconds. On the earlier timed recordings, the new reader used **18% and 33% less decision CPU**. I selected it for the practice notebook. [Watch the 4×4](benchmarks/numbered-tiles/exact-cell-reads/fresh-shuffles/same-4x4.mp4) · [Watch the 3×3](benchmarks/numbered-tiles/exact-cell-reads/fresh-shuffles/same-3x3.mp4) · [All four game results and the original pictures](benchmarks/numbered-tiles/exact-cell-reads/fresh-shuffles/)

@@ -104,6 +104,10 @@ def summarize(data, source):
     packets = packet_loader()
     ids = load(HERE / "frozen.json")
     assert data["identities"] == ids and data["archive"] == ARCHIVE_SHA
+    control = load(PREVIOUS / "frozen.json")
+    assert data["agents"] == {"parent": control["agent"], "candidate": ids["agent"]}
+    assert ids["parent"] == control["candidate"]
+    assert data["wire"] == module("frozen_protocol", PREVIOUS / "measure.py").WIRE_SHA
     assert set(data["runs"]) == set(RACES)
     boards = {}
     for race in RACES:
