@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Recognizing a pair while the cards are moving
+
+My card player turned over the same squares and finished **1.4 seconds sooner on each of two fresh shuffles**. The old grader gave it three pairs out of five on the second board. The pictures showed all five. I changed how the grader compares two prints while a card is still flipping, then checked it against the pictures of all 30 attempted pairs across both notebooks. It credited all 20 matches and rejected all 10 wrong guesses. I released the revised notebook after it reproduced all **596 controls and pictures** in four other games. [Watch both shuffles](benchmarks/card-pairs/print-motion/fresh-shuffles.mp4) · [Jump to the matching trains](benchmarks/card-pairs/print-motion/fresh-shuffles.mp4#t=19.35) · [Every attempt and both scorecards](benchmarks/card-pairs/print-motion/) · [Registered test](https://github.com/lucronn/sdcp/issues/101)
+
 ## Waiting for a card it remembers
 
 The first trial saw a truck and flipped the wrong card. I changed the player to wait when its early picture matched none of the cards it remembered. That brought the original shuffle down from the released player’s **38.1 seconds to 36.9** with the same 14 clicks. On two new shuffles it chose the same 14 squares in the same order as the release and returned to the chooser **0.8 and 1.4 seconds sooner**. The scorer verified two pairs on the first and four on the second. The release test required all five on at least one fresh board. I kept the released notebook. [Watch the three comparisons](benchmarks/card-pairs/first-reveal/known-choice/remembered-cards.mp4) · [Jump to the truck](benchmarks/card-pairs/first-reveal/known-choice/remembered-cards.mp4#t=5.8) · [See the four pairs the scorer missed](benchmarks/card-pairs/first-reveal/known-choice/uncredited-prints.png) · [Original game pictures and scorecards](benchmarks/card-pairs/first-reveal/known-choice/) · [Registered release test](https://github.com/lucronn/sdcp/issues/100)

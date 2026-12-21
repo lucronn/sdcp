@@ -5,6 +5,7 @@ on:
     paths: &files
       - 'benchmarks/card-pairs/brief-faces/**'
       - 'benchmarks/card-pairs/first-reveal/**'
+      - 'benchmarks/card-pairs/print-motion/**'
       - 'benchmarks/crate-pushing/goal-check/roster.py'
       - 'benchmarks/worded-game-starts/block-court/horizontal-steps/qualification/stock/preview-timed/**'
       - 'benchmarks/worded-game-starts/block-court/horizontal-steps/qualification/practice-source.tar.gz'
@@ -44,6 +45,7 @@ jobs:
           sparse-checkout: |
             /benchmarks/card-pairs/brief-faces/
             /benchmarks/card-pairs/first-reveal/
+            /benchmarks/card-pairs/print-motion/
             /benchmarks/crate-pushing/goal-check/roster.py
             /benchmarks/worded-game-starts/block-court/horizontal-steps/qualification/stock/preview-timed/
             /benchmarks/worded-game-starts/block-court/horizontal-steps/qualification/practice-source.tar.gz
@@ -112,3 +114,12 @@ jobs:
           python verify_guard.py
           python film_guard.py
           python check_prints.py
+      - name: Compare the new card grader with the original pictures on both fresh shuffles
+        working-directory: benchmarks/card-pairs/print-motion
+        run: |
+          python check_controls.py > "$RUNNER_TEMP/card-controls.json"
+          diff -u controls.json "$RUNNER_TEMP/card-controls.json"
+          python review_pictures.py
+          python verify_games.py
+          python movie.py
+          python verify_selection.py
