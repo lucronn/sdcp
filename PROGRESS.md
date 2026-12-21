@@ -2,6 +2,14 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Driving the race after the instructions change
+
+I took the game name out of the contest packet and rewrote the driving instructions. The original player scored **5**. The revised player checked for the road and the car and scored **169** in the same 30 seconds. With a second wording and a wider window, the original player spent the race admiring the start screen. The revised one scored **171**. Same game, same fixed course. [Watch the 30-second comparison](benchmarks/racing-health/pictured-road/reading-the-road.mp4) · [Original pictures and all four scorecards](benchmarks/racing-health/pictured-road/) · [Experiment record](https://github.com/lucronn/sdcp/issues/79)
+
+I swapped the two controls sentences on both opening pictures. The old player started for one sentence and skipped for the other, regardless of window size or objective. The revision started on all eight combinations. It also declined racing controls on 32 pictures from four other games. [First-decision comparison](benchmarks/racing-health/pictured-road/opening-installed.json) · [Revised replies](benchmarks/racing-health/pictured-road/opening-trial.json) · [Unrelated picture checks](benchmarks/racing-health/pictured-road/other-games.json)
+
+I selected the revision on my Mac after all 596 regular-game decisions and pictures matched. The installed notebook repeated the wider race with the same 171 points. [Four-game qualification](benchmarks/racing-health/pictured-road/public-games.json) · [Installed repeat](benchmarks/racing-health/pictured-road/selected-check.json) · [Download the notebook](https://github.com/lucronn/sdcp/releases/tag/pictured-racing-road)
+
 ## Fewer trips between warehouse crates
 
 My warehouse player counted the cost of pushing a crate. Walking across the room was apparently free. I made it count the walk, too. The known board went from 36 walking steps to 32 and finished in **10.4 seconds instead of 11.2**. On the fresh board both players won in **7.2 seconds**. Across ten more warehouse openings, the new player planned **70 fewer walking steps** with the same 109 pushes. [Watch the players side by side](benchmarks/crate-pushing/walking-cost/walking-between-crates.mp4) · [Original games, planned routes and measured times](benchmarks/crate-pushing/walking-cost/) · [Experiment record](https://github.com/lucronn/sdcp/issues/78)

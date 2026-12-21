@@ -1,0 +1,44 @@
+name: Replay the anonymous racing study
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'benchmarks/racing-health/pictured-road/**'
+      - 'benchmarks/racing-health/visible-cap/race_*.py'
+      - 'benchmarks/racing-health/paired-arrows/motion.py'
+      - 'benchmarks/crate-pushing/goal-check/roster.py'
+      - 'benchmarks/crate-pushing/walking-cost/public-games/**'
+      - '.github/workflows/pictured-racing-road.yml'
+  pull_request:
+    paths:
+      - 'benchmarks/racing-health/pictured-road/**'
+      - '.github/workflows/pictured-racing-road.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /benchmarks/racing-health/pictured-road/
+            /benchmarks/racing-health/visible-cap/race_*.py
+            /benchmarks/racing-health/paired-arrows/motion.py
+            /benchmarks/crate-pushing/goal-check/roster.py
+            /benchmarks/crate-pushing/walking-cost/public-games/
+      - name: Read the score from the original game pictures and verify the four regular games
+        working-directory: benchmarks/racing-health/pictured-road
+        run: |
+          python3 -m venv "$RUNNER_TEMP/road"
+          py="$RUNNER_TEMP/road/bin/python"
+          "$py" -m pip install numpy Pillow polars
+          "$py" results.py --check
+          "$py" public_games.py --check
+          "$py" selected_check.py --check
+          curl --fail --location --retry 3 --output "$RUNNER_TEMP/previous.ipynb" https://github.com/lucronn/sdcp/releases/download/warehouse-walking-distance/sdcp-contest.ipynb
+          "$py" rebuild.py "$RUNNER_TEMP/previous.ipynb" "$RUNNER_TEMP/rebuilt.ipynb"

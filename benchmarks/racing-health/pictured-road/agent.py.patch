@@ -1,0 +1,89 @@
+--- a/agent.py
++++ b/agent.py
+@@ -239 +239,30 @@
+-            and 'arrow' in controls and 'space' in controls)
++            and 'arrow' in controls and 'space' in controls and not opposing_road_goal(goal))
++
++
++@lru_cache(maxsize=32)
++def opposing_road_goal(goal):
++    lane = r'(?:(?:the|a|this|marked|painted|green|colored|center)\s+){0,4}(?:lane|stripe|line|track)\b'
++    leave = r'\b(?:avoid|leave|cross|stay off|keep off|drive off)\s+'
++    negate = r"\b(?:not|never|don't)\s+(?:follow|stay on|drive on|remain on)\s+"
++    reversed_colors = r'\b(?:(?:collect|grab|seek|pick up)\s+(?:the |all )?orange|(?:avoid|dodge)\s+(?:the |all )?blue)\b'
++    return bool(re.search(leave + lane, goal) or re.search(negate + lane, goal)
++                or re.search(reversed_colors, goal))
++
++
++@lru_cache(maxsize=32)
++def possible_road_brief(controls, goal):
++    lane = r'(?:lane|stripe|line|track)\b'
++    keys = r'\b(?:arrow(?: keys|s)?|cursor keys)\b'
++    drive = r'\b(?:drive|steer|move)\b'
++    join = r'[^.!?;]{0,22}'
++    if not ('space' in controls and re.search(r'\b(?:start|restart|begin)\w*', controls)
++            and (re.search(drive + join + keys, controls) or re.search(keys + join + drive, controls))
++            and re.search(r'\b(?:scor\w*|points?)\b', goal)):
++        return False
++    # Match a positive instruction about the route. Crossing or avoiding it
++    # requires a different policy, even if a blue banner and a car are visible.
++    words = r'(?:\s+[\w-]+){0,5}\s+'
++    if opposing_road_goal(goal):
++        return False
++    return bool(re.search(r'\b(?:follow\w*|(?:keep|stay|remain|drive)\w*\b'
++                          r'[^.,;!?]{0,30}\bon)' + words + lane, goal))
+@@ -791 +820,32 @@
+-def race_action(obs, scroll=None):
++def tan_race_field(image):
++    # Sample across the entire normalized square, including its edges.
++    pixels = image.resize((16, 16), Image.Resampling.NEAREST).tobytes()
++    return sum(r >= 190 and 12 <= r - g <= 65 and 25 <= g - b <= 85
++               for r, g, b in zip(pixels[::3], pixels[1::3], pixels[2::3])) >= 180
++
++
++def pictured_race_prompt(blue):
++    heading = blue.crop((15, 8, 241, 54)).getbbox()
++    prompt = blue.crop((24, 62, 232, 86)).getbbox()
++    return (heading is not None and heading[2] - heading[0] > 150
++            and heading[3] - heading[1] >= 18 and prompt is not None
++            and 90 <= prompt[2] - prompt[0] <= 190
++            and abs(prompt[0] + prompt[2] - 208) <= 24
++            and blue.crop((40, 53, 216, 62)).getbbox() is None)
++
++
++def pictured_race_stripe(line):
++    # Several obstacles may hide the stripe. Require narrow segments aligned
++    # across the middle field, away from the score and the car.
++    centers = []
++    for y in range(40, 153, 8):
++        row = line.crop((0, y, TRACK_SIZE, y + 1)).getbbox()
++        if row and 1 <= row[2] - row[0] <= 8:
++            centers.append((row[0] + row[2]) // 2)
++    if len(centers) < 9:
++        return False
++    median = sorted(centers)[len(centers) // 2]
++    return sum(abs(x - median) <= 4 for x in centers) >= 9
++
++
++def race_action(obs, scroll=None, *, require_match=False):
+@@ -793 +853,8 @@
+-    image = track_image(obs.image)
++    try:
++        image = track_image(obs.image)
++    except OSError:
++        if require_match:
++            return None
++        raise
++    if require_match and (image is None or not tan_race_field(image)):
++        return None
+@@ -800,0 +868,2 @@
++        if require_match and not pictured_race_prompt(colors.menu_blue):
++            return None
+@@ -806,0 +876,2 @@
++    if require_match and (player is None or not pictured_race_stripe(colors.line)):
++        return None
+@@ -5979,0 +6051,4 @@
++        if possible_road_brief(controls, goal):
++            race = race_action(obs, self.race_scroll, require_match=True)
++            if race is not None:
++                return race
