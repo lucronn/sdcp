@@ -1,0 +1,17 @@
+--- a/agent.py
++++ b/agent.py
+@@ -5596,2 +5596,4 @@
+         self.brief = controls, goal
++        from card_pairs import pair_controls
++        self.has_pairs = pair_controls(controls, goal)
+         from falling_blocks import BlockPlayer, block_keys
+@@ -5628,2 +5630,4 @@
+     def reset_navigation(self):
++        from card_pairs import CardPairs
++        self.cards = CardPairs() if self.has_pairs else None
+         self.grid = GridExplorer()
+@@ -5716,2 +5720,4 @@
+             self.next_look = now
++        if self.cards:
++            return self.cards.act(game_thumbnail(obs.image,480),obs,component_boxes,label_shapes,label_shape,label_error)
+         if self.blocks:

@@ -394,6 +394,7 @@ jobs:
             benchmarks/maze-reserves/exit-budget-trials
             benchmarks/flight-shield-centers/window-reads
             benchmarks/animated-number-merge
+            benchmarks/card-pairs
             benchmarks/four-games
       - name: Rejoin the flight clocks and verify the two practice installations
         run: |
@@ -467,6 +468,13 @@ jobs:
           "$py" early-turns/full-board/qualify.py --check
           "$py" early-turns/full-board/winning_move.py --check > /dev/null
           "$py" early-turns/full-board/roster.py --check
+      - name: Verify the card-memory notebook and pictured matches
+        working-directory: benchmarks/card-pairs
+        run: |
+          py="$RUNNER_TEMP/practice-timing/bin/python"
+          "$py" rebuild.py "$RUNNER_TEMP/early-merge/notebook.ipynb" "$RUNNER_TEMP/card-memory.ipynb"
+          PYTHONPATH=".:$RUNNER_TEMP/early-merge" "$py" -m unittest discover -s . -p 'test_card_pairs.py'
+          "$py" verify.py --check
       - name: Replay the floor 53 exit and floor 54 charge
         run: |
           study=benchmarks/maze-bank-stairs

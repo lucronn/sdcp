@@ -1,0 +1,18 @@
+--- a/build_submission.py
++++ b/build_submission.py
+@@ -29,6 +29,7 @@
+ def build_notebook(agent):
+     floods = Path(__file__).with_name('flood_puzzle.py').read_text(encoding='utf-8')
+     paddle = Path(__file__).with_name('paddle.py').read_text(encoding='utf-8')
++    pairs = Path(__file__).with_name('card_pairs.py').read_text(encoding='utf-8')
+     trail = Path(__file__).with_name('growing_trail.py').read_text(encoding='utf-8')
+     blocks = Path(__file__).with_name('falling_blocks.py').read_text(encoding='utf-8')
+     groups = Path(__file__).with_name('group_puzzle.py').read_text(encoding='utf-8')
+@@ -66,6 +67,7 @@
+             code_cell('agent', '%%writefile agent.py\n' + agent),
+             code_cell('flood-puzzle', '%%writefile flood_puzzle.py\n' + floods),
+             code_cell('paddle', '%%writefile paddle.py\n' + paddle),
++            code_cell('card-pairs', '%%writefile card_pairs.py\n' + pairs),
+             code_cell('growing-trail', '%%writefile growing_trail.py\n' + trail),
+             code_cell('falling-blocks', '%%writefile falling_blocks.py\n' + blocks),
+             code_cell('clear-search', '%%writefile clear_search.py\n' + search),

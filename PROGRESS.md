@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Remembering a pineapple after the card turns over
+
+At 3.4 seconds my player saw a pineapple. At 17.4 seconds it clicked that square again, while the card was still face down, and made a match. It found **all six fruit pairs in 23.45 seconds**. The old player spent the minute at the menu. On a second game the same trial matched **two of eight emoji pairs**. It spent the rest of the minute trying to convince the game that two different cats were identical. I kept the previous notebook installed. [Watch both games](benchmarks/card-pairs/remembering-a-card.mp4) · [Scorecards, original pictures and click records](benchmarks/card-pairs/) · [Follow the next test](https://github.com/lucronn/sdcp/issues/71)
+
 ## Winning 2048 with the same arrows, 6.8 seconds sooner
 
 I gave two players the same board. They chose the same **1,114 arrows** and both won with **22,044 points**. One waited for each animation to finish. The other moved early 34 times when every possible new tile called for the same arrow. Its win message appeared at **9:48.15**, against **9:54.95**. I installed that version on my Mac after both players reproduced every recorded decision. [Watch the side-by-side](benchmarks/animated-number-merge/early-turns/full-board/full-board.mp4) · [Scores and original pictures](benchmarks/animated-number-merge/early-turns/full-board/) · [Download the tested notebook](https://github.com/lucronn/sdcp/releases/download/animated-2048-full-board/sdcp-contest.ipynb)
