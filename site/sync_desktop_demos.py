@@ -2,6 +2,7 @@
 
 import argparse
 import filecmp
+import hashlib
 import json
 import shutil
 import sys
@@ -10,6 +11,7 @@ from tempfile import NamedTemporaryFile
 
 PUBLIC = Path(__file__).resolve().parents[1] / "media" / "desktop-demos"
 RESEARCH = Path(__file__).resolve().parents[1] / "benchmarks" / "research-replays"
+DESKTOP = RESEARCH.parent / "desktop-demos"
 EXTENSIONS = {".mp4", ".webm", ".mov", ".m4v", ".gif"}
 
 
@@ -40,6 +42,13 @@ def recordings(project):
         for recording in entry["recordings"]:
             source = project / "openspec" / "changes" / study / "research" / recording
             yield source, RESEARCH / study / recording
+    archive = json.loads((DESKTOP / "archive-recordings.json").read_text())
+    for name, record in archive.items():
+        source = project / record["source"]
+        with source.open("rb") as stream:
+            if hashlib.file_digest(stream, "sha256").hexdigest() != record["sha256"]:
+                raise ValueError(f"Archived recording differs from its receipt: {source}")
+        yield source, DESKTOP / name
 
 
 def sync(project, check):

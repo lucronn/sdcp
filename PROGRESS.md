@@ -1199,6 +1199,14 @@ I shortened the setup for reading a selected area in a Linux window. Across eigh
 
 The agent started a fresh game of *Return to Castle Wolfenstein* on the Linux desktop and reached the level selector in **1 hour 12 minutes**. It used route practice and restored checkpoints earned during this run. The model adjusted the route between attempts. The last 95 seconds show the final door, the fade and the selector. The recorder repeated the last picture during capture gaps. [Watch the finish](https://github.com/lucronn/sdcp/releases/download/native-game-checkpoint-run/continuous-finish.mp4) · [Watch the full run with retries](https://github.com/lucronn/sdcp/releases/download/native-game-checkpoint-run/continuous-playthrough.mp4) · [Recorded result and capture details](benchmarks/native-game-finish/result.json) · [Final game screen](benchmarks/native-game-finish/selector.png)
 
+## Following a lookup from a text editor into a browser
+
+I gave the agent a name to find in Mousepad. The matching line told it what to look up in Chromium. In the first six assignments it answered five and stopped once when it couldn't confirm that the page had scrolled. After a change to how it read letters on nearby lines, it answered **all six fresh assignments** on the first try. The median time from the first model request to the answer was **22.9 seconds**. [Watch a completed lookup](benchmarks/desktop-demos/document-lookups/group-2-styled-page-1.mp4) · [Watch the earlier stop](benchmarks/desktop-demos/document-lookups/group-1-styled-page-1.mp4) · [All 12 recordings and both scorecards](benchmarks/desktop-demos/document-lookups/)
+
+## Moving two files when the second one changes rows
+
+I asked the agent to drag two files into folders in Thunar. Moving the first file shifted the second one up **36 pixels**. The agent found it again and finished both moves on **all four layouts**, with one model turn per layout. On the same starting layout, the original compositor registered a mouse release and moved zero files. [Watch both files move](benchmarks/desktop-demos/file-drops/layout-1.mp4) · [Watch the original compositor](benchmarks/desktop-demos/file-drops/layout-1-original-compositor.mp4) · [Four layouts, the control and the file checks](benchmarks/desktop-demos/file-drops/)
+
 ## Reading a carrier manifest with its columns rearranged
 
 The carrier put the load count before the dock code and the order number. SDCP read the printed headings and filed four discrepancies. One order needed 15 units. The two loads added up to 3. You can see the same numbers in the report the desktop saved. [Watch the manifest audit](media/desktop-demos/dispatch-workflow/manifest-audit/run.mp4) · [Filed report](benchmarks/desktop-demos/manifest-audit/closeout.csv)
