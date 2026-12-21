@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Getting the hand out of the way
+
+My first player picked a deck, then stared at its own hand for a minute. I moved the pointer to the margin so it could see all ten cards. Then two matching buses fell through the next row. Waiting for the row to clear got it from **zero of five pairs to all five in 31.2 seconds**. On a fresh shuffle it found all five in **38.2 seconds**. [Watch the 15-second comparison](benchmarks/card-pairs/deck-choice/playing/clearing-the-hand.mp4) · [Every pair and the attempts that stopped early](benchmarks/card-pairs/deck-choice/playing/) · [Experiment record](https://github.com/lucronn/sdcp/issues/71)
+
 ## Learning when two cats are different
 
 My first card player tried the same two cats **26 times**. The game turned them face down every time it had a chance to answer. I taught the player to remember a rejected pair, then checked whether the game would let it turn over another card. On the original board it went from **two of eight pairs to eight**. On a fresh shuffle it went from **six to eight**, with all 16 cards face up by **29.65 seconds**. [Watch both players on the same clock](benchmarks/card-pairs/rejections/same-two-cats.mp4) · [Scores, original pictures and every rejected guess](benchmarks/card-pairs/rejections/) · [Experiment record](https://github.com/lucronn/sdcp/issues/71)

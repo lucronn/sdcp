@@ -481,6 +481,10 @@ jobs:
           "$py" score.py --check
           cd ../deck-choice
           "$py" check.py --check
+          cd playing
+          "$py" rebuild.py "$RUNNER_TEMP/card-feedback.ipynb" "$RUNNER_TEMP/deck-player.ipynb"
+          PYTHONPATH=".:$RUNNER_TEMP/early-merge" "$py" -m unittest discover -s . -p 'test_deck_choice.py'
+          "$py" check.py --check
       - name: Replay the floor 53 exit and floor 54 charge
         run: |
           study=benchmarks/maze-bank-stairs

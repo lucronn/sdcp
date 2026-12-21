@@ -10,6 +10,8 @@ Both players finished the minute with **zero clicks and zero of five pairs**. Ea
 
 The checker compares every delivered picture to the original chooser and checks every requested control. With no opening click there was no playable board on which either player could have found a pair. [Installed player's record](deck-installed/observations.json) · [Repair's record](deck-repair/observations.json) · [Checker](check.py)
 
+The next player learned to choose a deck, move the game’s hand aside and keep playing when a match fell through another row. It finished in 31.2 seconds here and 38.2 seconds on a fresh shuffle. [Watch what changed](playing/)
+
 ## Original game and artwork
 
 Daniel and Bence A. Tóth made the ten-card game. The original implementation is MIT licensed. The card faces by Delapouite and Lorc are from Game-icons.net under CC BY 3.0. The recordings show the original artwork as rendered by the game. [Game and full artist credits](https://github.com/bence-toth/daniel-memory-game/tree/374eda83f4c743aa7d18e57ad78b4271e7ebafab#license) · [Card artwork license](https://creativecommons.org/licenses/by/3.0/)
