@@ -427,21 +427,6 @@ def render_site(out, entries, media, milestones, issues, commit):
             f'<img src="{feature["poster"]}" fetchpriority="high" alt="{e(feature["title"])}">'
             f'<span class="feature-caption"><b>▶ &nbsp; Watch replay</b><span>{tstamp(feature["seconds"])}</span></span></a>'
         )
-    index = Template((SITE / "index.template.html").read_text()).substitute(
-        feature=feature_markup,
-        latest_id=entries[0]["id"],
-        latest=e(entries[0]["title"]),
-        milestones="".join(details),
-        videos="".join(cards),
-        work="".join(work),
-        n_milestones=len(entries),
-        n_videos=len(media),
-        n_work_items=len(work),
-        refreshed=datetime.now(UTC).strftime("%d %b %Y"),
-        sha=commit[:7],
-        commit=commit,
-    )
-    (out / "index.html").write_text(index)
     catalog = {
         "commit": commit,
         "milestones": [
@@ -470,7 +455,25 @@ def render_site(out, entries, media, milestones, issues, commit):
         "github_milestones": [m["number"] for m in milestones],
         "open_issues": [i["number"] for i in issues],
     }
-    (out / "catalog.json").write_text(json.dumps(catalog, ensure_ascii=False))
+    # JSON stays inert in the HTML script element even when a title contains markup.
+    data = json.dumps(catalog, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+    (out / "catalog.json").write_text(data)
+    index = Template((SITE / "index.template.html").read_text()).substitute(
+        feature=feature_markup,
+        latest_id=entries[0]["id"],
+        latest=e(entries[0]["title"]),
+        milestones="".join(details),
+        videos="".join(cards),
+        work="".join(work),
+        n_milestones=len(entries),
+        n_videos=len(media),
+        n_work_items=len(work),
+        refreshed=datetime.now(UTC).strftime("%d %b %Y"),
+        sha=commit[:7],
+        commit=commit,
+        catalog=data,
+    )
+    (out / "index.html").write_text(index)
 
 
 def build(out, metadata):

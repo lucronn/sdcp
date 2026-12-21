@@ -64,6 +64,7 @@ jobs:
           "$py" -m unittest discover -s site -p 'test_*.py'
           "$py" site/build.py "$RUNNER_TEMP/tracker"
           "$py" site/check.py "$RUNNER_TEMP/tracker"
+          "$py" site/check_player.py "$RUNNER_TEMP/tracker"
       - id: identity
         name: Record the built revision and public document hashes
         working-directory: ${{ runner.temp }}/tracker

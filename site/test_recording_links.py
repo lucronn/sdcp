@@ -1,11 +1,29 @@
+import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from build import GH, MD, relative, render_entries
+from build import GH, MD, relative, render_entries, render_site
+from check import Document
 
 
 class RecordingLinks(unittest.TestCase):
+    def test_the_page_carries_its_own_downloadable_catalog(self):
+        title = "Two <printed> rows & a café price"
+        entry = dict(id="milestone-two-rows", title=title, recordings=["replay-rows"], html="")
+        film = dict(id="replay-rows", title=title, key="rows.mp4", kind="Video", seconds=10,
+                    entries=[entry["id"]], poster="rows.jpg", url="rows.mp4", original="rows.mp4")
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            render_site(root, [entry], [film], [], [], "abc123")
+            page = Document()
+            page.feed((root / "index.html").read_text())
+            exported = json.loads((root / "catalog.json").read_text())
+            self.assertNotIn("<", page.catalog_json)
+            self.assertEqual(json.loads(page.catalog_json), exported)
+            self.assertEqual(exported["milestones"][0]["title"], title)
+            self.assertEqual(page.featured, exported["milestones"][0]["recordings"])
+
     def test_github_file_links_play_the_same_recording_once(self):
         path = "media/demo run.mp4"
         links = [

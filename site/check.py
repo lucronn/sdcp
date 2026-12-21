@@ -16,9 +16,14 @@ class Document(HTMLParser):
         self.links = []
         self.featured = []
         self.work_tab = None
+        self.in_catalog = False
+        self.catalog_json = ""
 
     def handle_starttag(self, tag, attributes):
         attrs = dict(attributes)
+        if tag == "script" and attrs.get("id") == "progress-catalog":
+            assert attrs.get("type") == "application/json"
+            self.in_catalog = True
         if tag == "a" and attrs.get("data-section") == "open-work":
             self.work_tab = ""
         if tag == "a" and "featured" in attrs.get("class", "").split():
@@ -33,10 +38,14 @@ class Document(HTMLParser):
                 self.links.append((attr, attrs[attr]))
 
     def handle_data(self, data):
+        if self.in_catalog:
+            self.catalog_json += data
         if self.work_tab is not None:
             self.work_tab += data
 
     def handle_endtag(self, tag):
+        if tag == "script":
+            self.in_catalog = False
         if tag == "a" and self.work_tab is not None:
             self.work_label = self.work_tab.strip()
             self.work_tab = None
@@ -57,6 +66,7 @@ def check(root):
     catalog = json.loads((root / "catalog.json").read_bytes())
     document = Document()
     document.feed((root / "index.html").read_text())
+    assert json.loads(document.catalog_json) == catalog, "The journal and standalone catalogs differ"
     entries, films = catalog["milestones"], catalog["recordings"]
     work_count = len(catalog["open_issues"]) + len(catalog["github_milestones"])
     assert document.work_label == f"GitHub work {work_count}"

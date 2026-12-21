@@ -2,6 +2,8 @@
 
 A level-two heading in the root `PROGRESS.md` becomes a milestone with a permalink. Keep the entry's evidence links relative to the repository. The build preserves the complete text and tables.
 
+Search and playback use a copy of the catalog embedded in the page. Each build compares it with the downloadable `catalog.json`, so the journal and the replay links update together.
+
 The homepage features the first recording in the newest milestone that has one. Put the replay you want readers to see first at the start of that milestone’s recording links. A GitHub file link copied from `main` also opens the recording in the tracker and associates it with that milestone.
 
 Check in an MP4, WebM, MOV, M4V or GIF, or publish one as a GitHub release asset. The gallery includes all of them, even recordings that have yet to be linked from the journal. Link a recording from a milestone to associate the two explicitly. Release copies with the same SHA-256 as a tracked file share one gallery entry. The build checks the release downloads and generates a still preview for every recording. Browser-compatible release assets play directly from GitHub Releases. Pages hosts the checked-in recordings, any converted copies and all posters.

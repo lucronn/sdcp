@@ -1,9 +1,16 @@
 "use strict";
 
 async function startTracker() {
-  const response = await fetch("catalog.json");
-  if (!response.ok) throw new Error("Catalog unavailable");
-  const catalog = await response.json();
+  const embedded = document.getElementById("progress-catalog");
+  let catalog;
+  if (embedded) {
+    catalog = JSON.parse(embedded.textContent);
+  } else {
+    // An older cached page still uses the standalone file.
+    const response = await fetch("catalog.json");
+    if (!response.ok) throw new Error("Catalog unavailable");
+    catalog = await response.json();
+  }
   const media = new Map(catalog.recordings.map((m) => [m.id, m]));
   const entries = new Map(catalog.milestones.map((m) => [m.id, m]));
   const tabs = [...document.querySelectorAll("[data-section]")];
