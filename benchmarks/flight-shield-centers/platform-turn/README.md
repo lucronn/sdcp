@@ -12,7 +12,7 @@ I replayed each original history through the installed player. On either host’
 
 The new estimator averages the supported white samples in a 9 × 9 patch around the original maximum. I compared both readings with a separately measured center from each original image at its native resolution.
 
-On a held-out Mac seed, **371 pictures** had an eligible reference. Mean error fell from **1.38 to 0.46 pixels** on the 200-wide board. The 95th percentile fell from **1.86 to 0.91 pixels**. Both readers detected the same 389 ships across 449 turns. These figures measure position, not game earnings. [Mac measurements](mac-localization.json) · [Registered thresholds](https://github.com/lucronn/sdcp/issues/68#issuecomment-7898644202) · [Byte-table scorer correction](https://github.com/lucronn/sdcp/issues/68#issuecomment-7898647494)
+On a held-out Mac seed, **371 pictures** had an eligible reference. Mean error fell from **1.38 to 0.46 pixels** on the 200-wide board. The 95th percentile fell from **1.86 to 0.91 pixels**. Both readers detected the ship on the same 389 of 449 turns. These figures measure position, not game earnings. [Mac measurements](mac-localization.json) · [Registered thresholds](https://github.com/lucronn/sdcp/issues/68#issuecomment-7898644202) · [Byte-table scorer correction](https://github.com/lucronn/sdcp/issues/68#issuecomment-7898647494)
 
 ## Reproduce
 

@@ -1,6 +1,7 @@
 """Pack original pictures once and independently verify matched flight games."""
 import argparse
 from hashlib import sha256
+from itertools import combinations
 import json
 from pathlib import Path
 import sys
@@ -105,6 +106,15 @@ def measure(root, case_names, freeze, outcome):
         deltas = [p["candidate_cash"] - p["parent_cash"] for p in paired]
         result["cash_record"] = dict(wins=sum(d > 0 for d in deltas), ties=deltas.count(0),
                                      losses=sum(d < 0 for d in deltas))
+        controls = [{r["frame"]: r["image_sha256"] for r in read_turns(cases / (name + "-parent"))}
+                    for name, *_ in freeze["order"]]
+        aligned = equal = 0
+        for left, right in combinations(controls, 2):
+            frames = left.keys() & right.keys()
+            aligned += len(frames)
+            equal += sum(left[frame] == right[frame] for frame in frames)
+        result["across_control_seeds"] = dict(distinct_seeds=len({row["seed"] for row in paired}),
+                                              aligned_pictures=aligned, identical_pictures=equal)
     return result
 
 

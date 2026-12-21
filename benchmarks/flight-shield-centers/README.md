@@ -33,3 +33,5 @@ python benchmarks/flight-shield-centers/evidence.py verify decision-pictures.tar
 ```
 
 [Archive checksum](pictures.sha256) · [Capture observer](capture.py) · [Paired run order](series.py) · [Mac source tests](mac-tests.txt) · [Linux source tests](linux-tests.txt)
+
+[Four more Mac seeds](confirmation/) · [Watch all four pairs](confirmation/four-flights.mp4)

@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Trying the shield change on four more flights
+
+The first two Mac seeds gave the shield change a $130 lead. Across four new seeds, the trial earned **$6,760** against **$6,860** (-1.5%) and finished with **12 ships** against **10**. It earned more on 1 of the four seeds, tied on 1 and earned less on 2. [Watch the four comparisons in 28 seconds](benchmarks/flight-shield-centers/confirmation/four-flights.mp4) · [All eight games and original pictures](benchmarks/flight-shield-centers/confirmation/) · [Registered test](https://github.com/lucronn/sdcp/issues/67#issuecomment-7898449830)
+
 ## Three pixels changed the first turn
 
 At 3.4 seconds, the same player turned right on Mac and continued down on Linux. Both saw the ship in the same place. What differed was the previous reading of its bright hull. Moving that reading by three pixels reproduced both decisions. On a separate Mac flight, measuring the whole bright patch cut average position error from **1.38 to 0.46 pixels** across **371 pictures**. [Six original ship crops and both decisions](benchmarks/flight-shield-centers/platform-turn/) · [Position measurements](benchmarks/flight-shield-centers/platform-turn/mac-localization.json) · [Experiment record](https://github.com/lucronn/sdcp/issues/68)
