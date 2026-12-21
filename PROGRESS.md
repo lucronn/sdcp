@@ -1423,6 +1423,8 @@ In one set of six assignments, the agent had to look up a route in one document 
 
 The archive brings together **308 original recordings** from the documented Linux desktop trials, including 67 partial captures. It covers document lookups, the dispatch desk, scrolling, the file manager and the parcel desk. [Browse by task and recorded outcome](benchmarks/desktop-demos/dispatch-archive/RECORDINGS.md) · [Measurements and original recordings](benchmarks/desktop-demos/dispatch-archive/)
 
+Additional working recordings from these desktop experiments can be browsed by task or run time in the [working footage gallery](https://lucronn.github.io/sdcp/#working-footage).
+
 The five earlier file-manager recordings keep their original links. [Original control](benchmarks/desktop-demos/file-drops/layout-1-original-compositor.mp4) · [Layout 1](benchmarks/desktop-demos/file-drops/layout-1.mp4) · [Layout 2](benchmarks/desktop-demos/file-drops/layout-2.mp4) · [Layout 3](benchmarks/desktop-demos/file-drops/layout-3.mp4) · [Layout 4](benchmarks/desktop-demos/file-drops/layout-4.mp4)
 
 ## Following a lookup from a text editor into a browser

@@ -1,6 +1,8 @@
 """Build the public progress tracker from the journal, tracked recordings and GitHub."""
 
 import argparse
+from concurrent.futures import ThreadPoolExecutor
+import os
 import hashlib
 import json
 import posixpath
@@ -373,6 +375,13 @@ def label_recordings(media, entries, commit):
     for record in media:
         if record["key"].startswith(archive):
             record["title"] = archived_titles[record["key"]]
+    working = "benchmarks/desktop-demos/working-footage/"
+    footage = json.loads((ROOT / working / "catalog.json").read_bytes())
+    working_titles = {row["recording"]: row["title"] for row in footage}
+    for record in media:
+        if record["key"].startswith(working):
+            record["working"] = True
+            record["title"] = working_titles[record["key"]]
     position = {e["id"]: i for i, e in enumerate(entries)}
     media.sort(
         key=lambda r: (
@@ -465,6 +474,7 @@ def render_site(out, entries, media, milestones, issues, commit):
                     "seconds",
                     "entries",
                     "original",
+                    "working",
                 }
             }
             for item in media
@@ -484,6 +494,7 @@ def render_site(out, entries, media, milestones, issues, commit):
         work="".join(work),
         n_milestones=len(entries),
         n_videos=len(media),
+        n_working=sum(bool(record.get("working")) for record in media),
         n_work_items=len(work),
         refreshed=datetime.now(UTC).strftime("%d %b %Y"),
         sha=commit[:7],
@@ -520,8 +531,12 @@ def build(out, metadata):
         if "pull_request" not in i
     ]
     media, aliases = collect_media(tracked, releases)
+    local = [record for record in media if record["file"]]
+    with ThreadPoolExecutor(max_workers=min(4, os.cpu_count() or 1)) as pool:
+        list(pool.map(lambda record: materialize(record, out), local))
     for record in media:
-        materialize(record, out)
+        if not record["file"]:
+            materialize(record, out)
     render_entries(entries, tracked, aliases, commit, out)
     label_recordings(media, entries, commit)
     render_site(out, entries, media, milestones, issues, commit)

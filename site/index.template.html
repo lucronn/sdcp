@@ -12,7 +12,7 @@
     <link rel="alternate" type="application/atom+xml" title="SDCP milestone updates"
       href="https://github.com/lucronn/sdcp/commits/main/PROGRESS.md.atom" />
     <link rel="stylesheet" href="style.css" />
-    <script defer src="tracker.js?v=3"></script>
+    <script defer src="tracker.js?v=4"></script>
   </head>
   <body>
     <a class="skip" href="#archive">Skip to the progress log</a>
@@ -74,6 +74,13 @@
         </section>
         <section id="replays" class="panel" aria-label="Replays">
           <h2 class="sr-only">Replays</h2>
+          <label class="recording-scope">Show
+            <select id="recording-scope">
+              <option value="all">All recordings</option>
+              <option value="milestones">Milestone recordings</option>
+              <option value="working">Working footage ($n_working)</option>
+            </select>
+          </label>
           <div class="films">$videos</div>
         </section>
         <section

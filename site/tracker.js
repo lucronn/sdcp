@@ -22,6 +22,7 @@ async function startTracker() {
   const dialog = document.getElementById("player");
   const screen = document.getElementById("screen");
   const links = document.getElementById("player-links");
+  const scope = document.getElementById("recording-scope");
   const pageSize = 12;
   const labels = {
     milestones: "milestones",
@@ -48,7 +49,10 @@ async function startTracker() {
         " " +
         (media.get(item.id)?.key || "")
       ).toLocaleLowerCase();
-      const matches = terms.every((term) => content.includes(term));
+      const isWorking = Boolean(media.get(item.id)?.working);
+      const inScope = section !== "replays" || !scope || scope.value === "all" ||
+        (scope.value === "working" ? isWorking : Boolean(media.get(item.id)?.entries.length));
+      const matches = inScope && terms.every((term) => content.includes(term));
       if (matches) matched++;
       item.hidden = !matches || matched > limit;
     }
@@ -143,6 +147,13 @@ async function startTracker() {
       if (scroll) target.scrollIntoView({ block: "start" });
       return;
     }
+    if (scope && (id === "replays" || id === "working-footage" || id === "milestone-recordings")) {
+      scope.value = { "working-footage": "working", "milestone-recordings": "milestones" }[id] || "all";
+      limit = pageSize;
+      select("replays");
+      if (scroll) document.getElementById("archive").scrollIntoView();
+      return;
+    }
     select(Object.hasOwn(labels, id) ? id : "milestones");
     if (scroll && Object.hasOwn(labels, id))
       document.getElementById("archive").scrollIntoView();
@@ -180,6 +191,10 @@ async function startTracker() {
   });
   dialog.addEventListener("click", (event) => {
     if (event.target === dialog) closePlayer();
+  });
+  scope?.addEventListener("change", () => {
+    const target = { working: "working-footage", milestones: "milestone-recordings", all: "replays" }[scope.value];
+    location.hash = target;
   });
   search.addEventListener("input", () => {
     limit = pageSize;

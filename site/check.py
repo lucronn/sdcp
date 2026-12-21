@@ -109,6 +109,13 @@ def check(root):
     }
     assert tracked == {f["key"] for f in films if not f["key"].startswith("https://")}
     check_desktop_archive(ROOT, tracked)
+    working_root = Path("benchmarks/desktop-demos/working-footage")
+    working = json.loads((ROOT / working_root / "catalog.json").read_bytes())
+    expected = {r["recording"]: r for r in working}
+    assert len(expected) == len({r["sha256"] for r in working}) == len(working)
+    published = {r["key"]: r for r in films if r.get("working")}
+    assert published.keys() == expected.keys()
+    assert all(published[k]["title"] == v["title"] for k, v in expected.items())
     for record in films:
         if urlsplit(record["url"]).scheme:
             assert record["url"] == record["key"] == record["original"]

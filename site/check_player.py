@@ -84,6 +84,38 @@ def check_recorded_moment(page, url):
     print("Opened the recorded moment by permalink and journal link at", start, "seconds")
 
 
+def check_working_footage(page, base):
+    total = page.locator("#progress-catalog").evaluate(
+        "el => JSON.parse(el.textContent).recordings.filter(r => r.working).length"
+    )
+    if not total:
+        return
+    page.goto(base + "#working-footage", wait_until="domcontentloaded")
+    scope = page.locator("#recording-scope")
+    assert scope.input_value() == "working"
+    first = page.locator("#replays article:not([hidden]) a").first
+    movie = first.get_attribute("data-play")
+    assert page.locator("#progress-catalog").evaluate(
+        "(el,id) => JSON.parse(el.textContent).recordings.find(r=>r.id===id).working", movie
+    )
+    first.click()
+    page.wait_for_function("""() => {
+        const v = document.querySelector('dialog[open] video');
+        return (v && (v.currentTime > 0 || v.ended)) || document.querySelector('dialog[open] img')?.naturalWidth;
+    }""")
+    page.locator("#close").click()
+    page.wait_for_function("() => location.hash === '#working-footage' && !document.querySelector('dialog[open]')")
+    scope.select_option("milestones")
+    page.wait_for_function("() => location.hash === '#milestone-recordings'")
+    first = page.locator("#replays article:not([hidden]) a").first
+    assert page.locator("#progress-catalog").evaluate(
+        "(el,id) => JSON.parse(el.textContent).recordings.find(r=>r.id===id).entries.length>0",
+        first.get_attribute("data-play")
+    )
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
+    print("Filtered", total, "working recordings and played a fixture recording")
+
+
 def check(target):
     with serve(target) as base, sync_playwright() as playwright:
         browser = playwright.chromium.launch(channel="chrome")
@@ -115,6 +147,7 @@ def check(target):
                 page.locator("dialog[open]").wait_for(state="hidden")
             count = play_latest_recordings(page)
             check_recorded_moment(page, url)
+            check_working_footage(page, url)
             assert not requests, requests
             print(f"{width}px: searched the journal and played the feature and {count} latest recordings without requesting the catalog")
             page.close()
