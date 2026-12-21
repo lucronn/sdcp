@@ -5,6 +5,7 @@ on:
   pull_request:
     paths: &inputs
       - 'benchmarks/practice-score-references/**'
+      - 'benchmarks/maze-last-return/**'
       - 'benchmarks/submission-output/public-roster/mac-public.tar.xz'
       - 'benchmarks/maze-bank-stairs/nearby-flower/exact-reader/independent/exit-reserve/short-rescue/three-move-detour/food-value/*.tar.xz'
       - '.github/workflows/practice-score-references.yml'
@@ -23,6 +24,7 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /benchmarks/practice-score-references/
+            /benchmarks/maze-last-return/
             /benchmarks/submission-output/public-roster/mac-public.tar.xz
             /benchmarks/maze-bank-stairs/nearby-flower/exact-reader/independent/exit-reserve/short-rescue/three-move-detour/food-value/april-11-priced.tar.xz
             /benchmarks/maze-bank-stairs/nearby-flower/exact-reader/independent/exit-reserve/short-rescue/three-move-detour/food-value/june-08-priced.tar.xz
@@ -86,4 +88,15 @@ jobs:
           py="$RUNNER_TEMP/reference-env/bin/python"
           "$py" incomplete.py
           "$py" route_delays.py
+          "$py" compare_fresh.py --source "$RUNNER_TEMP/second-arrow-source"
           "$py" video.py --available
+      - name: Rebuild the last-return notebook and test its pickup boundaries
+        working-directory: benchmarks/maze-last-return
+        run: |
+          py="$RUNNER_TEMP/reference-env/bin/python"
+          src="$RUNNER_TEMP/last-return-source"
+          mkdir "$src"
+          jq -r '."practice-source.tar.gz".sha256 + "  practice-source.tar.gz"' identity.json | sha256sum --check
+          tar -xzf practice-source.tar.gz -C "$src"
+          (cd "$src" && "$py" build_submission.py "$RUNNER_TEMP/last-return.ipynb" && "$py" -m unittest discover -s tests -p 'test_last_chase_exit.py')
+          test "$(sha256sum "$RUNNER_TEMP/last-return.ipynb" | cut -d' ' -f1)" = "$(jq -r '."rebuilt.ipynb".sha256' identity.json)"

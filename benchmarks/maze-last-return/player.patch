@@ -1,0 +1,54 @@
+--- a/agent.py
++++ b/agent.py
+@@ -1652,0 +1653,33 @@
++def adjacent_stair_arrow(player, stairs):
++    row, col = divmod(player, DUNGEON_WIDTH)
++    stair_row, stair_col = divmod(stairs, DUNGEON_WIDTH)
++    if abs(stair_row - row) + abs(stair_col - col) == 1:
++        offsets = (-DUNGEON_WIDTH, DUNGEON_WIDTH, -1, 1)
++        return DUNGEON_KEYS[offsets.index(stairs - player)]
++    return None
++
++
++def bank_retry_stairs(cells, player, stairs, charge, proposed):
++    """Keep the exit when a chase step puts every possible refill out of reach."""
++    if not 2 <= charge <= 3 or proposed not in DUNGEON_KEYS:
++        return proposed
++    exit_key = adjacent_stair_arrow(player, stairs)
++    if (exit_key is None or exit_key == proposed or len(cells) != DUNGEON_WIDTH * DUNGEON_HEIGHT
++            or any(c not in '#.@bf>' for c in cells)):
++        return proposed
++    offsets = (-DUNGEON_WIDTH, DUNGEON_WIDTH, -1, 1)
++    landing = player + offsets[DUNGEON_KEYS.index(proposed)]
++    if (not 0 <= landing < len(cells) or abs(landing % DUNGEON_WIDTH - player % DUNGEON_WIDTH) > 1
++            or cells[landing] != '.'):
++        return proposed
++    ground = list(cells)
++    ground[stairs] = '#'
++    remaining = charge - 1
++    # The flower can also move on the first turn, then once per remaining move.
++    for tile, (distance, _) in dungeon_routes(ground, landing).items():
++        if (ground[tile] == 'b' and distance <= remaining
++                or ground[tile] == 'f' and distance <= remaining + charge):
++            return proposed
++    return exit_key
++
++
+@@ -1657,2 +1690,2 @@
+-    distance = abs(player % DUNGEON_WIDTH - stairs % DUNGEON_WIDTH) + abs(player // DUNGEON_WIDTH - stairs // DUNGEON_WIDTH)
+-    if distance != 1 or any(cell not in '#.@bf>' for cell in cells):
++    exit_key = adjacent_stair_arrow(player, stairs)
++    if exit_key is None or any(cell not in '#.@bf>' for cell in cells):
+@@ -1660,2 +1692,0 @@
+-    offsets = (-DUNGEON_WIDTH, DUNGEON_WIDTH, -1, 1)
+-    exit_key = DUNGEON_KEYS[offsets.index(stairs - player)]
+@@ -2901,3 +2932,6 @@
+-        if self.active_charge_route and self.room_memory.reserves.target is None and hud.get('score') == floor * food:
+-            if not flower_outvalues_stairs(floor, food, charge):
+-                key = bank_adjacent_stairs(cells, player, stairs, charge, key)
++        if self.room_memory.reserves.target is None and hud.get('score') == floor * food:
++            if self.active_charge_route:
++                if not flower_outvalues_stairs(floor, food, charge):
++                    key = bank_adjacent_stairs(cells, player, stairs, charge, key)
++            elif not self.use_charge_route and 2 <= charge <= 3 and food >= floor:
++                key = bank_retry_stairs(pictured_cells, player, stairs, charge, key)

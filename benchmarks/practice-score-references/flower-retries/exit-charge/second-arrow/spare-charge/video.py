@@ -88,19 +88,26 @@ def verify_camera(path, frames, archive, samples):
             check_pixels(img, screenshot(movie, (frame // 4 - 1) / 5, img.size))
 
 
-def verify_peak():
-    peak = json.loads((SECOND / "december-score.json").read_bytes())["photograph"]
-    jpeg = (SECOND / "december-peak.jpg").read_bytes()
+def verify_score_frame(movie, peak, jpeg):
     assert sha256(jpeg).hexdigest() == peak["sha256"]
     with Image.open(BytesIO(jpeg)) as im:
         expected = im.convert("RGB").resize((960, 600), Image.Resampling.BICUBIC)
     check_pixels(
         expected,
         screenshot(
-            SECOND / "full-december-supply-rule.mp4",
+            movie,
             (peak["frame"] // 4 - 1) / 5,
             expected.size,
         ),
+    )
+
+
+def verify_peak():
+    peak = json.loads((SECOND / "december-score.json").read_bytes())["photograph"]
+    verify_score_frame(
+        SECOND / "full-december-supply-rule.mp4",
+        peak,
+        (SECOND / "december-peak.jpg").read_bytes(),
     )
 
 
@@ -233,16 +240,27 @@ def verify_available():
                 [(f, rows[f // 4 - 1]["image_sha256"]) for f in wanted],
             )
     # The complete December game is an overlay. Its original score photo is independently verified below.
-    source = SECOND / "full-december-supply-rule"
-    assert geometry(source.with_suffix(".mp4")) == (960, 600, 2999, "5/1")
-    assert list(
-        map(json.loads, source.with_suffix(".jsonl").read_text().splitlines())
-    ) == [[i * 4, i / 5] for i in range(1, 3000)]
+    for source in (
+        SECOND / "full-december-supply-rule",
+        HERE / "full-december-left-turn",
+    ):
+        assert geometry(source.with_suffix(".mp4")) == (960, 600, 2999, "5/1")
+        assert list(
+            map(json.loads, source.with_suffix(".jsonl").read_text().splitlines())
+        ) == [[i * 4, i / 5] for i in range(1, 3000)]
+    first = json.loads((HERE / "fresh-boards.json").read_bytes())["games"][
+        "december-first"
+    ]["peak"]
+    verify_score_frame(
+        HERE / "full-december-left-turn.mp4",
+        first,
+        (HERE / "december-left-peak.jpg").read_bytes(),
+    )
     verify_peak()
     verify_score_clip()
     extra = verify_partials()
     print(
-        "Verified the 16-second comparison, five complete recordings and",
+        "Verified the 16-second comparison, six complete recordings and",
         1 + len(extra),
         "recordings from excluded runs",
     )
