@@ -1,0 +1,14 @@
+https://github.com/lucronn/sdcp/issues/92#issuecomment-7921583410
+Selected JPEG rows: native
+Selected JPEG rows: native
+Traceback (most recent call last):
+  File "/home/dull.guest/browser-digit-study/guest.py", line 54, in <module>
+    main()
+    ~~~~^^
+  File "/home/dull.guest/browser-digit-study/guest.py", line 30, in main
+    write('glyphs.json',glyphs(root,Path('/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf')))
+                        ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dull.guest/browser-digit-study/check_glyphs.py", line 24, in measure
+    assert shape(new)==expected,(size,label)
+           ^^^^^^^^^^^^^^^^^^^^
+AssertionError: (12, '11')

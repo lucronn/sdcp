@@ -1,0 +1,153 @@
+{
+  "evidence_sha256": "daeb789d014fe37418c961fb5a66b581770588340c67af8e67d7b818aded828f",
+  "qualification": {
+    "system": {
+      "os": "Debian GNU/Linux 13 (trixie)",
+      "arch": "aarch64",
+      "kernel": "6.12.115+deb13.1-cloud-arm64",
+      "python": "3.13.5"
+    },
+    "suites": {
+      "parent-ordinary": {
+        "tests": 492,
+        "passed": true
+      },
+      "parent-minimal": {
+        "tests": 492,
+        "passed": true
+      },
+      "candidate-ordinary": {
+        "tests": 492,
+        "passed": true
+      },
+      "candidate-minimal": {
+        "tests": 492,
+        "passed": true
+      }
+    },
+    "development": {
+      "3": {
+        "parent-minimal": {
+          "exact": false,
+          "legal_opening": false
+        },
+        "parent-ordinary": {
+          "exact": true,
+          "legal_opening": true
+        },
+        "candidate-minimal": {
+          "exact": true,
+          "legal_opening": true
+        },
+        "candidate-ordinary": {
+          "exact": true,
+          "legal_opening": true
+        }
+      },
+      "4": {
+        "parent-minimal": {
+          "exact": false,
+          "legal_opening": false
+        },
+        "parent-ordinary": {
+          "exact": true,
+          "legal_opening": true
+        },
+        "candidate-minimal": {
+          "exact": true,
+          "legal_opening": true
+        },
+        "candidate-ordinary": {
+          "exact": true,
+          "legal_opening": true
+        }
+      }
+    },
+    "games": {
+      "parent-3": {
+        "seed": 623017,
+        "side": 3,
+        "turns": 350,
+        "moves_seen_in_next_picture": 0,
+        "distinct_pictures": 1,
+        "finished": false,
+        "first_picture": "604e54ad7ad436429031ad9b91be838b8810637b949d52c784f9b68a60326487",
+        "last_picture": "604e54ad7ad436429031ad9b91be838b8810637b949d52c784f9b68a60326487",
+        "problems": [],
+        "game_s": 70.4
+      },
+      "candidate-3": {
+        "seed": 623017,
+        "side": 3,
+        "turns": 22,
+        "moves_seen_in_next_picture": 21,
+        "distinct_pictures": 22,
+        "finished": true,
+        "first_picture": "604e54ad7ad436429031ad9b91be838b8810637b949d52c784f9b68a60326487",
+        "last_picture": "c1d43d9950877da512903f7407dc2604b225c27ec3c4e73943a9043731f7dcf3",
+        "problems": [],
+        "game_s": 4.8
+      },
+      "candidate-4": {
+        "seed": 481279,
+        "side": 4,
+        "turns": 59,
+        "moves_seen_in_next_picture": 58,
+        "distinct_pictures": 59,
+        "finished": true,
+        "first_picture": "186ec96ff63eec3f6eb034032e5680a3051ab34ac4b321477a3772c567157785",
+        "last_picture": "cb3dee684624aab3caf45b2190f36682013d1211266162a2058934cedd9203da",
+        "problems": [],
+        "game_s": 12.2
+      },
+      "parent-4": {
+        "seed": 481279,
+        "side": 4,
+        "turns": 350,
+        "moves_seen_in_next_picture": 0,
+        "distinct_pictures": 1,
+        "finished": false,
+        "first_picture": "186ec96ff63eec3f6eb034032e5680a3051ab34ac4b321477a3772c567157785",
+        "last_picture": "186ec96ff63eec3f6eb034032e5680a3051ab34ac4b321477a3772c567157785",
+        "problems": [],
+        "game_s": 70.4
+      }
+    },
+    "registered_checks": {
+      "archive": true,
+      "linux_suites": true,
+      "full_and_subset_rendering": true,
+      "development": true,
+      "added_size": true,
+      "games": true
+    },
+    "qualified": true
+  },
+  "selection": {
+    "incumbent": "183308aa049f42cd41cc510f57205f6c1cd1084fc9537ec3a5895eb62b4b9c12",
+    "parent": "8bc668d9c9e14821a91de7ed9500f44f9cfa6b763b7cbb46e351ae5852c07d40",
+    "candidate": "0e12b55488145775d1e667159609519205d5b3e422722fd0c999578681367677",
+    "before": "183308aa049f42cd41cc510f57205f6c1cd1084fc9537ec3a5895eb62b4b9c12",
+    "after": "0e12b55488145775d1e667159609519205d5b3e422722fd0c999578681367677",
+    "selected": true,
+    "reason": "Selected after the full Linux suites, original boards and two fresh games."
+  },
+  "films": [
+    {
+      "file": "same-3x3.mp4",
+      "sha256": "93d489686fe3e269770fe9e329cf13b7796842f557a35e0850c2a57d7f4872f6",
+      "frames": 350,
+      "duration_s": 70.0,
+      "fps": 5,
+      "maximum_panel_mean_error_0_to_255": 1.983
+    },
+    {
+      "file": "same-4x4.mp4",
+      "sha256": "cf1f400a6fb36f45f87a692973d9b56e9742f974a85652e7aab60ed70579d46f",
+      "frames": 350,
+      "duration_s": 70.0,
+      "fps": 5,
+      "maximum_panel_mean_error_0_to_255": 1.943
+    }
+  ]
+}

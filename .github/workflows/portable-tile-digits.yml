@@ -35,6 +35,8 @@ jobs:
             sudo apt-get install -y ffmpeg
           fi
           python benchmarks/numbered-tiles/portable-digits/check_evidence.py benchmarks/numbered-tiles/portable-digits
+      - name: Rebuild and score the browser digit trial and its comparison films
+        run: python benchmarks/numbered-tiles/portable-digits/browser-regular/check_public.py benchmarks/numbered-tiles/portable-digits/browser-regular --hosted-linux
       - uses: actions/upload-artifact@v6
         if: ${{ !cancelled() }}
         with:
