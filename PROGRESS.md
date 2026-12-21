@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Learning when two cats are different
+
+My first card player tried the same two cats **26 times**. The game turned them face down every time it had a chance to answer. I taught the player to remember a rejected pair, then checked whether the game would let it turn over another card. On the original board it went from **two of eight pairs to eight**. On a fresh shuffle it went from **six to eight**, with all 16 cards face up by **29.65 seconds**. [Watch both players on the same clock](benchmarks/card-pairs/rejections/same-two-cats.mp4) · [Scores, original pictures and every rejected guess](benchmarks/card-pairs/rejections/) · [Experiment record](https://github.com/lucronn/sdcp/issues/71)
+
 ## Remembering a pineapple after the card turns over
 
 At 3.4 seconds my player saw a pineapple. At 17.4 seconds it clicked that square again, while the card was still face down, and made a match. It found **all six fruit pairs in 23.45 seconds**. The old player spent the minute at the menu. On a second game the same trial matched **two of eight emoji pairs**. It spent the rest of the minute trying to convince the game that two different cats were identical. I kept the previous notebook installed. [Watch both games](benchmarks/card-pairs/remembering-a-card.mp4) · [Scorecards, original pictures and click records](benchmarks/card-pairs/) · [Follow the next test](https://github.com/lucronn/sdcp/issues/71)

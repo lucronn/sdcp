@@ -475,6 +475,10 @@ jobs:
           "$py" rebuild.py "$RUNNER_TEMP/early-merge/notebook.ipynb" "$RUNNER_TEMP/card-memory.ipynb"
           PYTHONPATH=".:$RUNNER_TEMP/early-merge" "$py" -m unittest discover -s . -p 'test_card_pairs.py'
           "$py" verify.py --check
+          cd rejections
+          "$py" rebuild.py "$RUNNER_TEMP/card-memory.ipynb" "$RUNNER_TEMP/card-feedback.ipynb"
+          PYTHONPATH=".:..:$RUNNER_TEMP/early-merge" "$py" -m unittest discover -s . -p 'test_rejections.py'
+          "$py" score.py --check
       - name: Replay the floor 53 exit and floor 54 charge
         run: |
           study=benchmarks/maze-bank-stairs

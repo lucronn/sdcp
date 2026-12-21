@@ -10,6 +10,8 @@ The frozen notebook uncovered all twelve cards. The final picture had settled by
 
 ## Two cats, two different mouths
 
+The follow-up tested whether the player could learn when the game rejected a guess. The repair finished all eight pairs on both the original board and a fresh shuffle. [Watch the two players and inspect the follow-up](rejections/)
+
 I froze the notebook before it saw the second game. It matched the cucumbers and sunflowers. Then it picked two cats. They turned back over, which should have settled the matter. It chose those two squares together **26 times**, including its last request at 59.8 seconds. It finished with **two of eight pairs**. The installed notebook left the whole board face down. I kept the installed version. [Watch both games](remembering-a-card.mp4) · [Final emoji screen](emoji-trial/finish.jpg) · [Every requested click](emoji-trial/observations.json) · [The sunflower match](emoji-trial/witness.json)
 
 | One minute per game | Installed notebook | Frozen trial |

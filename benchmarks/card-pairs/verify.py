@@ -98,8 +98,8 @@ def check_witness(folder, reference, rows, index):
     }
 
 
-def game(name, review, expected):
-    folder = HERE / name
+def game(name, review, expected, study=HERE):
+    folder = study / name
     o = read(folder / "observations.json")
     g = read(folder / "gateway.json")
     official = read(folder / "gga_run_details.json")["per_game_results"][0]
@@ -196,13 +196,13 @@ def game(name, review, expected):
     }
 
 
-def circuit(identity):
+def circuit(identity, study=HERE):
     baseline = HERE.parent / "animated-number-merge/early-turns/full-board"
     previous = json.loads(
         gzip.decompress((baseline / "early-roster.json.gz").read_bytes())
     )
     current = json.loads(
-        gzip.decompress((HERE / "candidate-roster.json.gz").read_bytes())
+        gzip.decompress((study / "candidate-roster.json.gz").read_bytes())
     )
     assert (
         current["served"]
@@ -221,7 +221,7 @@ def circuit(identity):
         == previous["receipt"]["practice_date"]
         == "2026-07-23"
     )
-    parquet = pl.read_parquet(HERE / "candidate-roster.parquet").to_dicts()
+    parquet = pl.read_parquet(study / "candidate-roster.parquet").to_dicts()
     results = {}
     for n, name in enumerate(games):
         ref = previous["turns"][name]
