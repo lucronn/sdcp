@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The card release on a Linux browser
+
+I ran both downloadable notebooks on three card shuffles in the same Linux browser. Both notebooks found all five pairs on all three shuffles and clicked the same cards in the same order. The new release finished **1.4 seconds sooner** on each repeat. On the unseen shuffle it finished in **41.9 seconds**, down from 43.5. Replaying the original pictures reproduced all 1,794 decisions. [Watch all three comparisons](benchmarks/card-pairs/print-motion/linux/linux-shuffles.mp4) · [Jump to the unseen shuffle](benchmarks/card-pairs/print-motion/linux/linux-shuffles.mp4#t=27.1) · [Six scorecards and the original pictures](benchmarks/card-pairs/print-motion/linux/) · [Registered comparison](https://github.com/lucronn/sdcp/issues/91#issuecomment-7930026330)
+
 ## Recognizing a pair while the cards are moving
 
 My card player turned over the same squares and finished **1.4 seconds sooner on each of two fresh shuffles**. The old grader gave it three pairs out of five on the second board. The pictures showed all five. I changed how the grader compares two prints while a card is still flipping, then checked it against the pictures of all 30 attempted pairs across both notebooks. It credited all 20 matches and rejected all 10 wrong guesses. I released the revised notebook after it reproduced all **596 controls and pictures** in four other games. [Watch both shuffles](benchmarks/card-pairs/print-motion/fresh-shuffles.mp4) · [Jump to the matching trains](benchmarks/card-pairs/print-motion/fresh-shuffles.mp4#t=19.35) · [Every attempt and both scorecards](benchmarks/card-pairs/print-motion/) · [Registered test](https://github.com/lucronn/sdcp/issues/101)

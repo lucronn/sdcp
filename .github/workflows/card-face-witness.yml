@@ -14,6 +14,7 @@ on:
       - 'benchmarks/card-pairs/linux-release/**'
       - 'benchmarks/submission-output/submission_output.py'
       - 'benchmarks/submission-output/public-roster/games.json'
+      - 'benchmarks/submission-output/public-roster/hosted-linux/prepare.py'
       - 'benchmarks/submission-output/public-roster/owned-reader/verify.py'
       - 'benchmarks/submission-output/public-roster/owned-reader/arm-linux/full/kit.json'
       - 'benchmarks/submission-output/public-roster/owned-reader/arm-linux/full/provenance.json'
@@ -54,6 +55,7 @@ jobs:
             /benchmarks/card-pairs/linux-release/
             /benchmarks/submission-output/submission_output.py
             /benchmarks/submission-output/public-roster/games.json
+            /benchmarks/submission-output/public-roster/hosted-linux/prepare.py
             /benchmarks/submission-output/public-roster/owned-reader/verify.py
             /benchmarks/submission-output/public-roster/owned-reader/arm-linux/full/kit.json
             /benchmarks/submission-output/public-roster/owned-reader/arm-linux/full/provenance.json
@@ -123,3 +125,15 @@ jobs:
           python verify_games.py
           python movie.py
           python verify_selection.py
+      - name: Check all six Linux games and their side-by-side replay against the released pictures
+        working-directory: benchmarks/card-pairs/print-motion/linux
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir "$RUNNER_TEMP/linux-card-captures"
+          gh release download hosted-card-shuffles-evidence -p linux-card-shuffles.tar.gz -D "$RUNNER_TEMP"
+          digest=$(python -c 'import json; print(json.load(open("archive.json"))["sha256"])')
+          echo "$digest  $RUNNER_TEMP/linux-card-shuffles.tar.gz" | sha256sum --check
+          tar -xzf "$RUNNER_TEMP/linux-card-shuffles.tar.gz" -C "$RUNNER_TEMP/linux-card-captures"
+          python score.py "$RUNNER_TEMP/linux-card-captures"
+          python movie.py "$RUNNER_TEMP/linux-card-captures"

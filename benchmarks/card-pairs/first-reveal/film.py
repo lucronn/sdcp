@@ -59,6 +59,7 @@ def film(
     *,
     movie=HERE / "card-turns.mp4",
     source_for=original_game,
+    parent_title="Released notebook",
     trial_title="Two-picture trial",
     highlighted_choice=None,
 ):
@@ -192,7 +193,7 @@ def film(
                                         )
                                 pen.text(
                                     (x, 14),
-                                    ("Released notebook", trial_title)[i],
+                                    (parent_title, trial_title)[i],
                                     font=title,
                                     fill="#152d33",
                                 )
