@@ -1,4 +1,4 @@
-"""Open the journal and its featured replay without a separate catalog response."""
+"""Open the journal, the featured replay and every recording in the latest milestone."""
 import argparse
 from contextlib import contextmanager
 from functools import partial
@@ -29,6 +29,31 @@ def serve(target):
             worker.join()
 
 
+def play_latest_recordings(page):
+    latest = page.locator(".latest a")
+    milestone = latest.get_attribute("href")
+    latest.click()
+    entry = page.locator(milestone)
+    entry.locator("summary").wait_for()
+    recordings = entry.locator("a[data-play]").evaluate_all(
+        "(links) => [...new Set(links.map(link => link.dataset.play))]"
+    )
+    manifest = page.locator("#progress-catalog").evaluate(
+        "(element) => JSON.parse(element.textContent).milestones[0].recordings"
+    )
+    assert set(recordings) == set(manifest), (recordings, manifest)
+    for recording in recordings:
+        entry.locator(f'a[data-play="{recording}"]').first.click()
+        page.wait_for_function("""() => {
+            const video = document.querySelector('dialog[open] video');
+            if (video) return video.videoWidth > 0 && (video.currentTime > 0 || video.ended);
+            return document.querySelector('dialog[open] img')?.naturalWidth > 0;
+        }""")
+        page.locator("#close").click()
+        page.locator("dialog[open]").wait_for(state="hidden")
+    return len(recordings)
+
+
 def check(target):
     with serve(target) as base, sync_playwright() as playwright:
         browser = playwright.chromium.launch(channel="chrome")
@@ -56,8 +81,11 @@ def check(target):
                     page.wait_for_function("document.querySelector('dialog video')?.currentTime > 0.1")
                 else:
                     page.wait_for_function("document.querySelector('dialog img')?.naturalWidth > 0")
+                page.locator("#close").click()
+                page.locator("dialog[open]").wait_for(state="hidden")
+            count = play_latest_recordings(page)
             assert not requests, requests
-            print(f"{width}px: milestone search and featured media verified with zero catalog requests")
+            print(f"{width}px: searched the journal and played the feature and {count} latest recordings without requesting the catalog")
             page.close()
         browser.close()
 
