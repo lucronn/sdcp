@@ -1,0 +1,8 @@
+--- a/falling_blocks.py
++++ b/falling_blocks.py
+@@ -123 +123,4 @@
+-    cols, rows = round(width / pitch), round(height / pitch)
++    cols = round(width / pitch)
++    # The count of columns spans the full court. Once rounded, use its
++    # measured pitch on both axes so a small area error cannot add or lose a row.
++    rows = round(height * cols / width)

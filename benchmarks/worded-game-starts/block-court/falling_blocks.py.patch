@@ -1,0 +1,118 @@
+--- a/falling_blocks.py
++++ b/falling_blocks.py
+@@ -11 +11 @@
+-from growing_trail import SKIP, calibrate, distance
++from growing_trail import Grid, SKIP, calibrate, distance
+@@ -77,0 +78,95 @@
++
++
++def dark_rectangles(rgb):
++    # Scan for two matching long horizontal edges and check both side walls.
++    # Sampling alternate columns keeps the full vertical resolution of thin borders.
++    small = rgb[:, ::2]
++    dark = (small[:, :, 0] < 70) & (small[:, :, 1] < 70) & (small[:, :, 2] < 70)
++    minimum = max(22, small.shape[1] // 10)
++    pairs = {}
++    for y in np.flatnonzero(dark.sum(axis=1) >= minimum):
++        edges = np.flatnonzero(np.diff(np.pad(dark[y], 1))).reshape(-1, 2)
++        for left, stop in edges:
++            if stop - left >= minimum:
++                runs = pairs.setdefault((int(left), int(stop - 1)), [])
++                if runs and y - runs[-1][1] <= 3:
++                    runs[-1][1] = int(y)
++                else:
++                    runs.append([int(y), int(y)])
++    for (left, right), bands in pairs.items():
++        width = 2 * (right - left)
++        for i, (top1, top2) in enumerate(bands):
++            for bottom1, bottom2 in bands[i + 1 :]:
++                top, bottom = (top1 + top2) // 2, (bottom1 + bottom2) // 2
++                if width <= bottom - top <= width * 4 and all(
++                    dark[top:bottom, x].mean() > 0.95 for x in (left, right)
++                ):
++                    yield 2 * left, top, 2 * right, bottom
++
++
++def nested_piece(rgb, edges):
++    left, top, right, bottom = edges
++    width, height = right - left, bottom - top
++    inset = max(3, round(width * 0.012))
++    step = max(1, width // 100)
++    xx = np.arange(left + inset, right - inset, step)
++    yy = np.arange(top + inset, bottom - inset, step)
++    field = rgb[yy[:, None], xx]
++    background = np.median(field.reshape(-1, 3), axis=0).astype(np.int16)
++    ink = distance(field, background) > 65
++    area = int(ink.sum()) * step**2
++    if area < 64:
++        return None
++    # A fully visible tetromino covers four squares. Its measured area gives
++    # a pitch independent of board size, position, piece color or rotation.
++    pitch = (area / 4) ** 0.5
++    cols, rows = round(width / pitch), round(height / pitch)
++    if not (
++        5 <= cols <= 48
++        and 6 <= rows <= 96
++        and abs(width / cols - height / rows) < pitch * 0.10
++    ):
++        return None
++    xs = left + ((np.arange(cols) + 0.5) * width / cols).astype(int)
++    ys = top + ((np.arange(rows) + 0.5) * height / rows).astype(int)
++    centers = rgb[ys[:, None], xs]
++    active = distance(centers, background) > 65
++    coords = np.argwhere(active)
++    if len(coords) != 4 or np.ptp(centers[active].astype(np.int16), axis=0).max() > 50:
++        return None
++    cells = {(int(x), int(y)) for y, x in coords}
++    if not connected(cells):
++        return None
++    predicted = active[
++        ((yy - top) * rows // height)[:, None], (xx - left) * cols // width
++    ]
++    if np.sum(ink & predicted) < 0.82 * np.sum(ink | predicted):
++        return None
++    border = rgb[top, (left + right) // 2].astype(np.int16)
++    return Grid(xs, ys, edges, border, background, rgb.shape[:2]), cells
++
++
++def nested_court(rgb):
++    found = None
++    for rect in dark_rectangles(rgb):
++        candidate = nested_piece(rgb, rect)
++        if candidate:
++            if found is not None:
++                return None
++            found = candidate
++    return found
++
++
++def descended(previous, current):
++    if previous is None or current is None:
++        return False
++    old, before = previous
++    new, after = current
++    if (
++        old.edges != new.edges
++        or len(old.xs) != len(new.xs)
++        or len(old.ys) != len(new.ys)
++    ):
++        return False
++    dy = min(y for x, y in after) - min(y for x, y in before)
++    return dy > 0 and {(x, y + dy) for x, y in before} == after
+@@ -167,0 +263 @@
++        self.nested_opening = None
+@@ -174 +270 @@
+-            self.grid = self.pile = self.jpeg = self.previous_cells = None
++            self.grid = self.pile = self.jpeg = self.previous_cells = self.nested_opening = None
+@@ -188,2 +284,9 @@
+-        if self.grid is None:
+-            return SKIP
++            if self.grid is None:
++                current = nested_court(rgb)
++                previous = self.nested_opening
++                self.nested_opening = current
++                if not descended(previous, current):
++                    return SKIP
++                self.grid, _ = current
++                self.pile = set()
++            self.nested_opening = None

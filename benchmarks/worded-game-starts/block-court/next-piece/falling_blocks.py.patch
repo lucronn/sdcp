@@ -1,0 +1,28 @@
+--- a/falling_blocks.py
++++ b/falling_blocks.py
+@@ -174,0 +175,16 @@
++def pile_below_falling_piece(previous, current):
++    if previous is None or len(current) <= 4:
++        return None
++    by_height = sorted(current, key=lambda cell: cell[1])
++    piece, pile = set(by_height[:4]), set(by_height[4:])
++    if by_height[4][1] - by_height[3][1] < 2 or not connected(piece) or not pile <= previous:
++        return None
++    earlier = previous - pile
++    if len(earlier) != 4:
++        return None
++    dy = min(y for x, y in piece) - min(y for x, y in earlier)
++    if dy > 0 and {(x, y + dy) for x, y in earlier} == piece:
++        return pile
++    return None
++
++
+@@ -263,0 +280 @@
++        self.on_nested_grid = False
+@@ -283,0 +301 @@
++            self.on_nested_grid = self.grid is None
+@@ -323,0 +342,4 @@
++        if self.on_nested_grid and (self.pile is None or len(cells - self.pile) != 4 or not self.pile <= cells):
++            inferred = pile_below_falling_piece(previous, cells)
++            if inferred is not None:
++                self.pile = inferred

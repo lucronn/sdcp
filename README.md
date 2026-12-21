@@ -6,6 +6,8 @@ I’m building a faster way for an AI agent to use a desktop. A model can spend 
 
 On Linux, SDCP gets window geometry and changed regions from the compositor and requests pixels when it needs to read an area. In a game that supplies only screenshots, a local reader measures what’s visible in the frame. In the racing comparison, GPT chooses the controls. In the maze and mining demos, the competition notebook chooses them with rules you can check against the replay.
 
+**Steering a falling piece.** In four 30-second Tetris games my start-only player landed eight pieces. The revision landed 22, cleared two rows and answered all 596 decisions. [Watch the four games](https://lucronn.github.io/sdcp/#milestone-steering-a-falling-piece)
+
 **Starting Tetris and Breakout.** The old player spent 30 seconds on each title screen. With the same instructions, the revision landed a piece and broke a brick. It also missed one scheduled decision, so I kept the old notebook installed. [Watch the comparison](https://lucronn.github.io/sdcp/#milestone-starting-tetris-and-breakout)
 
 **A race by any other name.** With the game name hidden from the contest packet and the instructions rewritten, my original player scored 5 and the revision scored 169. In a wider window with a second wording, the old player stayed on the menu and the new one scored 171. [Watch the side-by-side](https://lucronn.github.io/sdcp/#milestone-driving-the-race-after-the-instructions-change)

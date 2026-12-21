@@ -2,6 +2,14 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Steering a falling piece
+
+I gave each Tetris player four games of 30 seconds. The first knew how to press Space. Gravity landed **eight pieces** and cleared no rows. The revision read the board, steered the pieces and landed **22**, clearing **two rows**. It answered all **596 scheduled decisions**. On the independent fourth board it landed six pieces to the original’s two. [Watch the four comparisons](benchmarks/worded-game-starts/block-court/steering-the-next-piece.mp4) · [Check the pictures and all the runs](benchmarks/worded-game-starts/block-court/) · [Experiment record](https://github.com/lucronn/sdcp/issues/81)
+
+The tricky bit was counting the squares. On one board the orange piece fell a single row and my reader decided the court was now nine columns wide. Checking the competing grids against the piece fixed that. On the original board the row counter changed from zero to one at **24.45 seconds**. [See the two frames](benchmarks/worded-game-starts/block-court/square-pitch/first-row.jpg) · [Check the competing grids](benchmarks/worded-game-starts/block-court/grid-evidence.json) On the same saved pictures, reading the board and choosing controls used **92% less CPU on A and 90% less on B**. [All timing passes](benchmarks/worded-game-starts/block-court/reader-cpu.json)
+
+I selected the revision on my Mac after it kept the Breakout brick hit, matched all 596 decisions and pictures and all four scores on the regular games, and repeated the fourth Tetris board from the installed notebook. [Qualification](benchmarks/worded-game-starts/block-court/selection.json) · [Download the selected notebook](https://github.com/lucronn/sdcp/releases/tag/pictured-tetris-court)
+
 ## Starting Tetris and Breakout
 
 I gave two players the same instructions and 30 seconds in each game. The old player stayed on both title screens. The revision pressed Space once. Its first Tetris piece landed at **12.6 seconds**, courtesy of gravity. In Breakout the ball was moving at **3.45 seconds**, and a brick was gone by **4.65 seconds**. [Watch both games side by side](benchmarks/worded-game-starts/starting-two-games.mp4) · [Check the four original runs](benchmarks/worded-game-starts/) · [Experiment record](https://github.com/lucronn/sdcp/issues/80)

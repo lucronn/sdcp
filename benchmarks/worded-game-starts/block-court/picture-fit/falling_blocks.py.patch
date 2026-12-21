@@ -1,0 +1,80 @@
+--- a/falling_blocks.py
++++ b/falling_blocks.py
+@@ -9 +9 @@
+-from PIL import Image
++from PIL import Image, ImageFilter
+@@ -123,24 +123,50 @@
+-    cols = round(width / pitch)
+-    # The count of columns spans the full court. Once rounded, use its
+-    # measured pitch on both axes so a small area error cannot add or lose a row.
+-    rows = round(height * cols / width)
+-    if not (
+-        5 <= cols <= 48
+-        and 6 <= rows <= 96
+-        and abs(width / cols - height / rows) < pitch * 0.10
+-    ):
+-        return None
+-    xs = left + ((np.arange(cols) + 0.5) * width / cols).astype(int)
+-    ys = top + ((np.arange(rows) + 0.5) * height / rows).astype(int)
+-    centers = rgb[ys[:, None], xs]
+-    active = distance(centers, background) > 65
+-    coords = np.argwhere(active)
+-    if len(coords) != 4 or np.ptp(centers[active].astype(np.int16), axis=0).max() > 50:
+-        return None
+-    cells = {(int(x), int(y)) for y, x in coords}
+-    if not connected(cells):
+-        return None
+-    predicted = active[
+-        ((yy - top) * rows // height)[:, None], (xx - left) * cols // width
+-    ]
+-    if np.sum(ink & predicted) < 0.82 * np.sum(ink | predicted):
++    # The edge of a tile changes the apparent area of small pieces. Compare
++    # nearby integer grids with the complete footprint before locking the pitch.
++    margin = max(1, round(0.10 * pitch / step))
++
++    def expanded(mask):
++        binary = Image.fromarray(mask.astype(np.uint8))
++        return np.asarray(binary.filter(ImageFilter.MaxFilter(2 * margin + 1))) != 0
++
++    near_ink = expanded(ink)
++    estimate = round(width / pitch)
++    fits = []
++    for cols in range(max(5, estimate - 2), min(48, estimate + 2) + 1):
++        rows = round(height * cols / width)
++        if not (
++            5 <= cols <= 48
++            and 6 <= rows <= 96
++            and abs(width / cols - height / rows) < pitch * 0.10
++        ):
++            continue
++        xs = left + ((np.arange(cols) + 0.5) * width / cols).astype(int)
++        ys = top + ((np.arange(rows) + 0.5) * height / rows).astype(int)
++        centers = rgb[ys[:, None], xs]
++        active = distance(centers, background) > 65
++        coords = np.argwhere(active)
++        if (
++            len(coords) != 4
++            or np.ptp(centers[active].astype(np.int16), axis=0).max() > 50
++        ):
++            continue
++        cells = {(int(x), int(y)) for y, x in coords}
++        if not connected(cells):
++            continue
++        predicted = active[
++            ((yy - top) * rows // height)[:, None], (xx - left) * cols // width
++        ]
++        overlap = np.sum(ink & predicted) / np.sum(ink | predicted)
++        if overlap < 0.68:
++            continue
++        # A thin outline can extend beyond a cell center's ideal tile. Limit
++        # disagreement to that outline on both the observed and fitted shapes.
++        if (
++            np.sum(ink & expanded(predicted)) >= 0.95 * ink.sum()
++            and np.sum(predicted & near_ink) >= 0.95 * predicted.sum()
++        ):
++            fits.append((float(overlap), xs, ys, cells))
++    if not fits:
++        return None
++    fits.sort(key=lambda fit: fit[0], reverse=True)
++    overlap, xs, ys, cells = fits[0]
++    if len(fits) > 1 and overlap - fits[1][0] < 0.04:

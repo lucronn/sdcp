@@ -1,0 +1,51 @@
+name: Replay the nested Tetris boards
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'benchmarks/worded-game-starts/block-court/**'
+      - '.github/workflows/nested-tetris-court.yml'
+  push:
+    paths:
+      - 'benchmarks/worded-game-starts/block-court/**'
+      - 'benchmarks/worded-game-starts/results.py'
+      - '.github/workflows/nested-tetris-court.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /benchmarks/worded-game-starts/
+            /benchmarks/falling-blocks/placement/trial-original.tar.xz
+            /benchmarks/racing-health/pictured-road/public-games/
+            /benchmarks/crate-pushing/goal-check/roster.py
+      - name: Reconcile every original observation and reproduce the four frozen notebooks
+        working-directory: benchmarks/worded-game-starts/block-court
+        run: |
+          python3 -m venv "$RUNNER_TEMP/check"
+          py="$RUNNER_TEMP/check/bin/python"
+          "$py" -m pip install numpy Pillow polars
+          "$py" score.py --check
+          "$py" grid_evidence.py --check
+          curl --fail --location --retry 3 --output "$RUNNER_TEMP/selected.ipynb" https://github.com/lucronn/sdcp/releases/download/pictured-racing-road/sdcp-contest.ipynb
+          "$py" ../rebuild.py "$RUNNER_TEMP/selected.ipynb" "$RUNNER_TEMP/control.ipynb"
+          "$py" rebuild.py "$RUNNER_TEMP/control.ipynb" "$RUNNER_TEMP/court.ipynb"
+          "$py" rebuild.py "$RUNNER_TEMP/court.ipynb" "$RUNNER_TEMP/next.ipynb" --study next-piece
+          "$py" rebuild.py "$RUNNER_TEMP/next.ipynb" "$RUNNER_TEMP/pitch.ipynb" --study square-pitch
+          "$py" rebuild.py "$RUNNER_TEMP/pitch.ipynb" "$RUNNER_TEMP/fit.ipynb" --study picture-fit
+          "$py" plain_board.py "$RUNNER_TEMP/fit.ipynb" --notebook-role fit
+          "$py" plain_board.py "$RUNNER_TEMP/control.ipynb" --notebook-role start-only
+          "$py" plain_board.py "$RUNNER_TEMP/court.ipynb" --notebook-role court
+          "$py" plain_board.py "$RUNNER_TEMP/next.ipynb" --notebook-role recovery
+          "$py" plain_board.py "$RUNNER_TEMP/pitch.ipynb" --notebook-role pitch
+          "$py" other_games.py breakout --check
+          "$py" public_games.py --check
+          "$py" other_games.py installed --check
