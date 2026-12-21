@@ -1,0 +1,86 @@
+--- a/agent.py
++++ b/agent.py
+@@ -3944,14 +3943,0 @@
+-    keys = {
+-        'spacebar': 'Space',
+-        'space': 'Space',
+-        'enter': 'Enter',
+-        'return': 'Enter',
+-        'any key': 'Enter',
+-    }
+-    match = re.search(
+-        r"\b(?:press|hit|tap|push)\s+['\"]?(any key|spacebar|space|enter|return|[a-z0-9])['\"]?\s+(?:to\s+)?(?:start|begin|play)\b",
+-        controls,
+-    )
+-    if match:
+-        key = match.group(1)
+-        return 'press_key', keys.get(key, key)
+@@ -3964,0 +3951,41 @@
++
++
++ROUND_KEY = r'(?:space\s*bar|space|enter|return|any key|[a-z0-9])'
++ROUND_OBJECT = r'(?:(?:a|the|another|your|new|next|first)\s+){0,3}(?:game|round|run|match|play)'
++
++
++def round_binding(controls):
++    """Read a complete start binding without borrowing a key from another clause."""
++    key = rf"""(?:the\s+)?['"]?(?P<key>{ROUND_KEY})['"]?(?:\s+key)?"""
++    purpose = rf'(?:start|begin|launch|play)(?:\s+{ROUND_OBJECT})?'
++    prefix = r'(?:(?:on|at|from) (?:the )?(?:title|start|opening) (?:screen|menu),?\s+)?'
++    subject = rf'{key}\s+(?:(?:starts|begins|launches)\s+{ROUND_OBJECT}|to\s+{purpose})'
++    instruction = rf'(?:to\s+)?{purpose}(?:\s+with|\s+by (?:pressing|tapping)|,?\s+(?:press|tap|use|hit))\s+{key}'
++    direct = rf'(?:press|hit|tap|push)\s+{key}\s+(?:to\s+)?{purpose}(?:,? and again after (?:dying|losing))?'
++    aliases = {'space': 'Space', 'spacebar': 'Space', 'return': 'Enter', 'enter': 'Enter', 'anykey': 'Enter'}
++    bindings = set()
++    direct_command = False
++    for clause in re.split(r'[.!?;\n]+', controls.lower()):
++        clause = clause.strip()
++        command = re.fullmatch(prefix + direct, clause)
++        match = command or re.fullmatch(prefix + subject, clause) or re.fullmatch(prefix + instruction, clause)
++        if match:
++            value = ''.join(match['key'].split())
++            bindings.add(aliases.get(value, value))
++            direct_command |= command is not None
++        elif re.search(r'\b(?:start|begin|launch)(?:s|ing)?\b', clause) and re.search(
++                r"\b(?:not|never|or|unless|if)\b|n't\b", clause):
++            return None, False
++    return (bindings.pop(), direct_command) if len(bindings) == 1 else (None, False)
++
++
++def round_scene(image):
++    # Retain enough resolution to see a small moving ball. Leave out the
++    # outer status bars, where clocks can update even on a waiting screen.
++    sample = image.resize((256, 192), Image.Resampling.BILINEAR)
++    return sample.crop((12, 19, 244, 153))
++
++
++def round_scene_changed(first, current):
++    diff = ImageChops.difference(first, current).convert('L')
++    return sum(diff.histogram()[35:]) >= 4
+@@ -5682 +5709,3 @@
+-        self.opening = documented_start(controls)
++        key, direct = round_binding(controls)
++        self.opening = ('press_key', key) if key else documented_start(controls)
++        self.guarded_start = key if not direct else None
+@@ -5719,0 +5749,21 @@
++        if self.guarded_start:
++            if self.started or self.start_attempts >= 2:
++                return None
++            scene = round_scene(image)
++            if self.title is None:
++                self.title = scene
++                self.next_look = now + 0.8
++                recent = getattr(obs, 'frames', ())
++                if recent and recent[0][1] != obs.image:
++                    earlier = round_scene(game_thumbnail(recent[0][1], 256))
++                    if round_scene_changed(earlier, scene):
++                        self.started = True
++                        return None
++            if round_scene_changed(self.title, scene):
++                self.started = True
++                return None
++            if now < self.next_look:
++                return 'skip', {}
++            self.start_attempts += 1
++            self.next_look = now + 1.4
++            return 'press_key', {'key': self.guarded_start}

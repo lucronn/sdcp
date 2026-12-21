@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Starting Tetris and Breakout
+
+I gave two players the same instructions and 30 seconds in each game. The old player stayed on both title screens. The revision pressed Space once. Its first Tetris piece landed at **12.6 seconds**, courtesy of gravity. In Breakout the ball was moving at **3.45 seconds**, and a brick was gone by **4.65 seconds**. [Watch both games side by side](benchmarks/worded-game-starts/starting-two-games.mp4) · [Check the four original runs](benchmarks/worded-game-starts/) · [Experiment record](https://github.com/lucronn/sdcp/issues/80)
+
+I kept the previous notebook installed. The revision answered **148 of 149** scheduled Tetris decisions. You can see the missing pictures at game time 12.2 seconds in the replay. [Measurements](benchmarks/worded-game-starts/results.json) · [Selection record](benchmarks/worded-game-starts/selection.json)
+
 ## Driving the race after the instructions change
 
 I took the game name out of the contest packet and rewrote the driving instructions. The original player scored **5**. The revised player checked for the road and the car and scored **169** in the same 30 seconds. With a second wording and a wider window, the original player spent the race admiring the start screen. The revised one scored **171**. Same game, same fixed course. [Watch the 30-second comparison](benchmarks/racing-health/pictured-road/reading-the-road.mp4) · [Original pictures and all four scorecards](benchmarks/racing-health/pictured-road/) · [Experiment record](https://github.com/lucronn/sdcp/issues/79)

@@ -1,0 +1,32 @@
+name: Replay the Tetris and Breakout comparison
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'benchmarks/worded-game-starts/**'
+      - '.github/workflows/worded-game-starts.yml'
+  pull_request:
+    paths:
+      - 'benchmarks/worded-game-starts/**'
+      - '.github/workflows/worded-game-starts.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: benchmarks/worded-game-starts
+      - name: Recompute both games from the original observations and rebuild the frozen player
+        working-directory: benchmarks/worded-game-starts
+        run: |
+          python3 -m venv "$RUNNER_TEMP/replay"
+          py="$RUNNER_TEMP/replay/bin/python"
+          "$py" -m pip install numpy Pillow
+          "$py" results.py --check
+          curl --fail --location --retry 3 --output "$RUNNER_TEMP/parent.ipynb" https://github.com/lucronn/sdcp/releases/download/pictured-racing-road/sdcp-contest.ipynb
+          "$py" rebuild.py "$RUNNER_TEMP/parent.ipynb" "$RUNNER_TEMP/trial.ipynb"
