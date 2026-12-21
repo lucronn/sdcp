@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The two moves that made 2,048
+
+At **9:46.00**, the notebook pressed Left to join two 512 tiles. Six tenths of a second later it pressed Down, joining two 1,024s. The original game showed **2,048** in the bottom-left square and **22,044 points** at the top. The 11-second replay slows down those last two moves. [Watch the finish](benchmarks/animated-number-merge/early-turns/full-board/two-winning-moves.mp4) · [Three original board readings and the arrows](benchmarks/animated-number-merge/early-turns/full-board/winning-moves.json) · [Final screen](benchmarks/animated-number-merge/early-turns/full-board/early/finish.jpg)
+
 ## Nine more arrows in the same six minutes
 
 I gave two 2048 players the same board and six minutes. They chose the same first **675 arrows**. The one that could move during an animation got through those arrows **four seconds sooner** and fit in nine more. It finished at **11,400 points**, up from **11,308**. I checked the pictures after all 22 early arrows. Every one produced a legal move. The trial qualified for a second board. [Watch the side-by-side](benchmarks/animated-number-merge/early-turns/nine-more-arrows.mp4) · [Scores, timings and original games](benchmarks/animated-number-merge/early-turns/#nine-more-arrows-in-the-same-six-minutes) · [Experiment record](https://github.com/lucronn/sdcp/issues/70)

@@ -6,6 +6,8 @@ I’m building a faster way for an AI agent to use a desktop. A model can spend 
 
 On Linux, SDCP gets window geometry and changed regions from the compositor and requests pixels when it needs to read an area. In a game that supplies only screenshots, a local reader measures what’s visible in the frame. In the racing comparison, GPT chooses the controls. In the maze and mining demos, the competition notebook chooses them with rules you can check against the replay.
 
+**The winning move in 2048.** The contest notebook played the original animated game on my Mac. Two arrows made the winning tile. The board shows each merge and the game prints the final **22,044** points. [Watch the final moves](https://lucronn.github.io/sdcp/#milestone-the-two-moves-that-made-2-048) · [Original final screen](benchmarks/animated-number-merge/early-turns/full-board/early/finish.jpg)
+
 **Falling-block demo.** My player waited 21.6 seconds after a square landed and the next piece appeared. Two pictures were enough to tell which piece was moving. The updated reader requested a rotation in 0.2 seconds and the bar visibly turned. [Watch the 14-second side-by-side](https://github.com/lucronn/sdcp/raw/refs/heads/main/benchmarks/falling-blocks/placement/double-descent/reacquire/recovery.mp4) · [Game results](benchmarks/falling-blocks/placement/double-descent/reacquire/)
 
 **Follow the project.** I track experiments in GitHub issues and publish the scores, original pictures and decisions about what shipped. [Milestone tracker](https://github.com/lucronn/sdcp/milestone/1) · [Progress log](PROGRESS.md)
