@@ -1,0 +1,81 @@
+--- a/card_pairs.py
++++ b/card_pairs.py
+@@ -283,0 +284 @@
++        self.accepted_first_at = None
+@@ -359,10 +360 @@
+-    def remember_brief_partner(self, obs, current, stable, decode):
+-        if len(self.turn) != 2 or decode is None:
+-            return
+-        a, b = self.turn
+-        if a not in stable or b in self.memory:
+-            return
+-        face = current[b]
+-        if (difference(face, self.backs[b]) <= 23 or np.ptp(face, axis=(0, 1)).max() <= 24
+-                or face_difference(current[a], face) >= 17):
+-            return
++    def prior_card_picture(self, obs, decode):
+@@ -376 +367,0 @@
+-        # Confirm both printed faces before either card begins its exit animation.
+@@ -384,0 +376,28 @@
++            return
++        return previous
++
++    def settled_first_face(self, obs, cell, current, decode):
++        if decode is None or self.accepted_first_at != self.acted:
++            return False
++        if difference(current, self.backs[cell]) <= 23 or np.ptp(current, axis=(0, 1)).max() <= 24:
++            return False
++        previous = self.prior_card_picture(obs, decode)
++        if previous is None:
++            return False
++        earlier = sample(previous, self.layout[cell])
++        return (difference(earlier, self.backs[cell]) > 23
++                and np.ptp(earlier, axis=(0, 1)).max() > 24
++                and difference(earlier, current) < 7)
++
++    def remember_brief_partner(self, obs, current, stable, decode):
++        if len(self.turn) != 2 or decode is None:
++            return
++        a, b = self.turn
++        if a not in stable or b in self.memory:
++            return
++        face = current[b]
++        if (difference(face, self.backs[b]) <= 23 or np.ptp(face, axis=(0, 1)).max() <= 24
++                or face_difference(current[a], face) >= 17):
++            return
++        previous = self.prior_card_picture(obs, decode)
++        if previous is None:
+@@ -471,2 +490,5 @@
+-            elif self.parking is not None:
+-                return self.park(image, obs)
++            else:
++                if len(self.turn) == 1:
++                    self.accepted_first_at = self.acted
++                if self.parking is not None:
++                    return self.park(image, obs)
+@@ -525,0 +548,5 @@
++        if len(self.turn) == 1:
++            cell = self.turn[0]
++            if cell not in stable and cell not in covered and self.settled_first_face(obs, cell, current[cell], decode):
++                stable.add(cell)
++                self.memory[cell] = current[cell]
+--- a/tests/test_card_witness.py
++++ b/tests/test_card_witness.py
+@@ -67,0 +68,17 @@
++
++    def test_one_revealed_card_needs_a_receipt_and_two_post_click_faces(self):
++        self.reader.turn = [0]
++        obs = SimpleNamespace(frames=[(.95, self.latest), (1., self.latest)], image=self.latest,
++                              elapsed_s=1., info={"width": 128, "height": 64})
++        matches = lambda: self.reader.settled_first_face(obs, 0, self.faces[0], game_thumbnail)
++        self.assertFalse(matches())
++        self.reader.accepted_first_at = self.reader.acted
++        self.assertTrue(matches())
++        for time, frame in ((.8, self.latest), (.95, b""), (.95, self.jpeg(self.board.resize((32, 16)))),
++                            (.95, self.jpeg(Image.new("RGB", self.board.size, "#354247")))):
++            obs.frames[0] = (time, frame)
++            self.assertFalse(matches())
++        obs.frames[0] = (.95, self.latest)
++        obs.frames[-1] = (1., b"different")
++        self.assertFalse(matches())
++        self.assertFalse(self.reader.settled_first_face(obs, 0, self.reader.backs[0], game_thumbnail))

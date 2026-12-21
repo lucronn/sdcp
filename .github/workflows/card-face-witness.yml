@@ -4,6 +4,10 @@ on:
   pull_request:
     paths: &files
       - 'benchmarks/card-pairs/brief-faces/**'
+      - 'benchmarks/card-pairs/first-reveal/**'
+      - 'benchmarks/worded-game-starts/block-court/horizontal-steps/qualification/practice-source.tar.gz'
+      - 'benchmarks/worded-game-starts/block-court/horizontal-steps/qualification/selected.json'
+      - 'benchmarks/animated-number-merge/benchmark.py'
       - 'benchmarks/card-pairs/linux-release/**'
       - 'benchmarks/submission-output/submission_output.py'
       - 'benchmarks/submission-output/public-roster/games.json'
@@ -37,6 +41,10 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /benchmarks/card-pairs/brief-faces/
+            /benchmarks/card-pairs/first-reveal/
+            /benchmarks/worded-game-starts/block-court/horizontal-steps/qualification/practice-source.tar.gz
+            /benchmarks/worded-game-starts/block-court/horizontal-steps/qualification/selected.json
+            /benchmarks/animated-number-merge/benchmark.py
             /benchmarks/card-pairs/linux-release/
             /benchmarks/submission-output/submission_output.py
             /benchmarks/submission-output/public-roster/games.json
@@ -80,3 +88,10 @@ jobs:
           python bus.py . ../../..
           python check_stock.py . ../../..
           python check_powered.py . ../../..
+      - name: Rebuild and score the two first-card timing trials
+        working-directory: benchmarks/card-pairs/first-reveal
+        run: |
+          python rebuild.py
+          python audit.py
+          python film.py
+          python truck.py

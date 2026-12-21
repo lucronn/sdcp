@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The truck it had already seen
+
+I let the notebook pick its second card 0.2 seconds sooner. On both shuffles it needed **two extra clicks** and took **3.4 seconds longer** to get back to the deck chooser. On the first board it flipped a new card instead of picking the matching truck it had already seen. All 1,196 moves replayed exactly. I kept the released notebook. [Watch both shuffles](benchmarks/card-pairs/first-reveal/card-turns.mp4) · [See the truck at both decision times](benchmarks/card-pairs/first-reveal/truck.png) · [Original games and results](benchmarks/card-pairs/first-reveal/) · [Registered test](https://github.com/lucronn/sdcp/issues/99)
+
 ## Waiting for the last Tetris shift
 
 I let the screen catch up before sending the last sideways move. On two fresh boards, the player that could see the next piece went from **2 cleared rows to 11**. The released player cleared **4**. Timing alone improved the first board and lost two rows on the second. All twelve games answered every turn. [Watch the four players on both boards](benchmarks/worded-game-starts/block-court/horizontal-steps/fresh-boards.mp4) · [Jump to the second board](benchmarks/worded-game-starts/block-court/horizontal-steps/fresh-boards.mp4#t=20) · [All twelve games and final counters](benchmarks/worded-game-starts/block-court/horizontal-steps/) · [Release checks](https://github.com/lucronn/sdcp/issues/98)
