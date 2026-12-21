@@ -1,0 +1,40 @@
+name: Measure repeated printed cells on Linux
+on:
+  workflow_dispatch:
+  push:
+    paths: &paths
+      - 'benchmarks/numbered-tiles/exact-cell-reads/**'
+      - '.github/workflows/exact-cell-reads.yml'
+  pull_request:
+    paths: *paths
+permissions:
+  contents: read
+jobs:
+  timed-readings:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /benchmarks/numbered-tiles/exact-cell-reads/
+            /benchmarks/numbered-tiles/portable-digits/original-boards.tar.gz
+            /benchmarks/numbered-tiles/portable-digits/browser-regular/
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install the recorded image dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y libjpeg-dev fonts-dejavu-core
+          python -m pip install Pillow==13.0.0 numpy
+      - name: Replay the exact frozen readers and retain every timing
+        run: |
+          study=benchmarks/numbered-tiles/exact-cell-reads
+          python "$study/measure.py" "$study" "$RUNNER_TEMP/timings.json"
+          python "$study/check_measurements.py" "$study" "$RUNNER_TEMP/timings.json"
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: exact-printed-cells
+          path: ${{ runner.temp }}/timings.json

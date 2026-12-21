@@ -1,0 +1,51 @@
+--- a/agent.py
++++ b/agent.py
+@@ -5779,7 +5779,9 @@
+     return sorted(found)
+ 
+ 
+-def ordered_board(image, grid):
++def ordered_board(image, grid, read_number=None):
++    if read_number is None:
++        read_number = slide_number
+     xs, ys = grid
+     side = len(xs)
+     half = round(.36 * min(xs[1] - xs[0], ys[1] - ys[0]))
+@@ -5789,7 +5791,7 @@
+     values = []
+     for y in ys:
+         for x in xs:
+-            value = slide_number(image.crop((x-half, y-half, x+half+1, y+half+1)), side)
++            value = read_number(image.crop((x-half, y-half, x+half+1, y+half+1)), side)
+             if value is None or value in seen:
+                 return None
+             seen.add(value)
+@@ -5960,12 +5962,26 @@
+     def __init__(self):
+         self.grid = self.expected = self.before = None
+         self.moves = deque()
++        self.recognized_tiles = {}
++
++    def read_number(self, cell, side):
++        if cell.mode != 'RGB' or cell.width * cell.height * 3 > 8192:
++            return slide_number(cell, side)
++        key = (side, cell.size, cell.tobytes())
++        value = self.recognized_tiles.get(key)
++        if value is None:
++            value = slide_number(cell, side)
++            if value is not None:
++                if len(self.recognized_tiles) == 64:
++                    del self.recognized_tiles[next(iter(self.recognized_tiles))]
++                self.recognized_tiles[key] = value
++        return value
+ 
+     def decide(self, image, obs):
+-        board = ordered_board(image, self.grid) if self.grid else None
++        board = ordered_board(image, self.grid, self.read_number) if self.grid else None
+         if board is None:
+             readings = [(grid, values) for grid in ordered_grids(image)
+-                        if (values := ordered_board(image, grid)) is not None]
++                        if (values := ordered_board(image, grid, self.read_number)) is not None]
+             if not readings:
+                 return 'skip', {}
+             grid, board = readings[0]
