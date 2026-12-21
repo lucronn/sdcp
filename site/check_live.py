@@ -6,23 +6,70 @@ import json
 import re
 import time
 from concurrent.futures import ThreadPoolExecutor
+from email.utils import parsedate_to_datetime
+from threading import Lock
+from urllib.error import HTTPError
 from urllib.parse import urljoin
 from urllib.request import Request, urlopen
 
 
-def retry(check, url, attempts):
+class PagesCooldown:
+    def __init__(self):
+        self.lock = Lock()
+        self.resume_at = 0.0
+
+    def defer(self, seconds):
+        with self.lock:
+            self.resume_at = max(self.resume_at, time.monotonic() + seconds)
+
+    def wait(self):
+        while True:
+            with self.lock:
+                remaining = self.resume_at - time.monotonic()
+            if remaining <= 0:
+                return
+            time.sleep(remaining)
+
+
+def retry_delay(error, attempt):
+    value = (error.headers or {}).get("Retry-After", "").strip()
+    if re.fullmatch(r"[0-9]+", value):
+        return max(1, int(value))
+    try:
+        deadline = parsedate_to_datetime(value)
+        if deadline.tzinfo is not None:
+            return max(1, deadline.timestamp() - time.time())
+    except (OverflowError, TypeError, ValueError):
+        pass
+    return 30 * 2 ** min(attempt, 2)
+
+
+def retry(check, url, attempts, cooldown):
+    request_url = url
     for attempt in range(attempts):
+        cooldown.wait()
         try:
-            # A Pages edge may have cached the old document on the first request.
-            request_url = f"{url}&attempt={attempt + 1}" if attempt else url
             return check(request_url)
         except (OSError, ValueError) as error:
+            limited = isinstance(error, HTTPError) and error.code == 429
+            if limited:
+                delay = retry_delay(error, attempt)
+                cooldown.defer(delay)
+                print(
+                    f"Pages returned HTTP 429. Pausing live checks for {delay:.1f}s.",
+                    flush=True,
+                )
+            if isinstance(error, HTTPError):
+                error.close()
             if attempt + 1 == attempts:
                 raise RuntimeError(f"{url}: {error}") from error
-            time.sleep(5)
+            if not limited:
+                # A Pages edge may still hold a previous deployment.
+                time.sleep(5)
+                request_url = f"{url}&attempt={attempt + 2}"
 
 
-def document(base, name, expected):
+def document(base, name, expected, cooldown):
     def fetch(url):
         with urlopen(url, timeout=15) as response:
             body = response.read()
@@ -31,7 +78,7 @@ def document(base, name, expected):
         return body
 
     # GitHub Pages edges can serve the previous build for a ten-minute cache lifetime.
-    return retry(fetch, urljoin(base, name) + "?v=" + expected, 145)
+    return retry(fetch, urljoin(base, name) + "?v=" + expected, 145, cooldown)
 
 
 def first_byte(url):
@@ -50,9 +97,10 @@ def first_byte(url):
 
 def verify(base, page_hash, catalog_hash):
     base = base.rstrip("/") + "/"
+    cooldown = PagesCooldown()
     with ThreadPoolExecutor(max_workers=2) as pool:
-        page = pool.submit(document, base, "index.html", page_hash)
-        data = pool.submit(document, base, "catalog.json", catalog_hash)
+        page = pool.submit(document, base, "index.html", page_hash, cooldown)
+        data = pool.submit(document, base, "catalog.json", catalog_hash, cooldown)
         page.result()
         catalog = json.loads(data.result())
     recordings = catalog["recordings"]
@@ -62,7 +110,7 @@ def verify(base, page_hash, catalog_hash):
         for field in ("url", "poster")
     ]
     with ThreadPoolExecutor(max_workers=6) as pool:
-        list(pool.map(lambda url: retry(first_byte, url, 4), urls))
+        list(pool.map(lambda url: retry(first_byte, url, 4, cooldown), urls))
     print(
         f"Verified {len(catalog['milestones'])} published progress entries, "
         f"{len(recordings)} recordings and {len(recordings)} posters on Pages "
