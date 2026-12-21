@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Turning a corner in 400 milliseconds
+
+I asked the racing game to go right and up. It acknowledged both arrows and went up. I reversed the list and it went right. All **25 readable paired presses** followed the last arrow. Giving the car one arrow after the other worked. It reached the same corner in **400 ms** when I sent both steps in one reply and **500 ms** when I waited for the next reply. Six of eight direction-and-order comparisons had enough repeats. [Watch the three ways to take a corner](benchmarks/racing-health/paired-arrows/turning-a-corner.mp4) · [Original pictures, input receipts and exclusions](benchmarks/racing-health/paired-arrows/) · [Experiment record](https://github.com/lucronn/sdcp/issues/77)
+
+My installed player already queued turns this way in **10 of its 68 steering commands** during a fresh one-minute race. It finished with 349 on screen. [See the ten turns and the finish picture](benchmarks/racing-health/paired-arrows/installed-race/)
+
 ## A new warehouse in 11.2 seconds
 
 Last time, the player parked every crate and the game still wanted two more rows. I fixed the win check and gave the same frozen player a warehouse it had never seen. The installed player reached one of four goals in a minute. The planner parked all four in **11.2 seconds**, with **36 walking moves and 18 pushes**. Its final Left arrow brought up the win message. [Watch the two players](benchmarks/crate-pushing/goal-check/two-warehouses.mp4) · [Four scorecards, game sources and original pictures](benchmarks/crate-pushing/goal-check/) · [Experiment record](https://github.com/lucronn/sdcp/issues/76)

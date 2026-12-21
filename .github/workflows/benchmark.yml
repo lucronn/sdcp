@@ -6,6 +6,21 @@ permissions:
   contents: read
 
 jobs:
+  racing-paired-arrows:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /benchmarks/racing-health/paired-arrows/
+      - name: Check the four steering trials and the installed player's race
+        working-directory: benchmarks/racing-health/paired-arrows
+        run: |
+          python3 -m venv "$RUNNER_TEMP/racing-controls"
+          py="$RUNNER_TEMP/racing-controls/bin/python"
+          "$py" -m pip install numpy Pillow
+          "$py" measure.py --check
+          "$py" installed.py --check
   warehouse-goals:
     runs-on: ubuntu-latest
     steps:
