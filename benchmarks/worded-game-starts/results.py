@@ -20,7 +20,10 @@ def read(path):
 class Episode:
     def __init__(self, folder, notebook):
         receipt = read(folder / "gateway.json")
-        path = folder / "game.tar.gz"
+        filename = receipt.get("archive_file", "game.tar.gz")
+        if filename not in {"game.tar.gz", "game.tar.xz"}:
+            raise ValueError(f"Unexpected game archive name: {filename}")
+        path = folder / filename
         with path.open("rb") as f:
             assert file_digest(f, "sha256").hexdigest() == receipt["archive_sha256"]
         with tarfile.open(path) as archive:

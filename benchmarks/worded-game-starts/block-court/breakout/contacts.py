@@ -64,10 +64,10 @@ def classify(window):
     return None
 
 
-def measure(episode):
+def measure(episode, locator=locate):
     @lru_cache(maxsize=None)
     def sample(key):
-        return locate(episode.image(key))
+        return locator(episode.image(key))
 
     events = []
     for tick in sorted(episode.by_frame):

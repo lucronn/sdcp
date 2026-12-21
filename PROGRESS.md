@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Finding the paddle inside the court
+
+On four 30-second Breakout boards my installed player got **3–5 bricks** off the wall at once. The revision got **12–16**. It learned where the side walls ended and what the paddle looked like when it touched one. This also stopped it from trying to move a seam in the wallpaper. [Watch all four games side by side](benchmarks/worded-game-starts/paddle-walls/finding-the-paddle.mp4) · [See the seam it picked](benchmarks/worded-game-starts/paddle-walls/which-paddle.jpg) · [Compare every run](benchmarks/worded-game-starts/paddle-walls/)
+
+The test I registered counted **16 returns against two**. I wanted four on every board. The widest one produced two, so the new notebook is a research build. A second check found 14 more returns across the four games. It also located two misses on the widest board, where the paddle fell short by 67 and 42 pixels. [Scorecards](benchmarks/worded-game-starts/paddle-walls/enclosed-paddle/outcomes.json) · [Replay audit](benchmarks/worded-game-starts/paddle-walls/component-audit.json) · [Download the research notebook](https://github.com/lucronn/sdcp/releases/tag/pictured-paddle-walls) · [Experiment record](https://github.com/lucronn/sdcp/issues/82)
+
 ## Two returns and three misses in Breakout
 
 My last Breakout clip showed the first brick breaking. I went back to see whether the paddle could send the ball back. It did, at **10.50 and 12.10 seconds**. The other three balls went past. The full-speed replay shows all five, including the quiet stretch back on the start screen. [Play the full run](benchmarks/worded-game-starts/block-court/breakout/can-it-return-the-ball.mp4) · [See the five encounters](benchmarks/worded-game-starts/block-court/breakout/) · [Check the original game pictures](benchmarks/worded-game-starts/block-court/breakout/game.tar.gz)

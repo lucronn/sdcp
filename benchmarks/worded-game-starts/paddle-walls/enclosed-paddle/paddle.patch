@@ -1,0 +1,239 @@
+--- a/paddle.py
++++ b/paddle.py
+@@ -1,6 +1,7 @@
+ """Track a paddle and an approaching ball from the brief and recent game pictures."""
+ 
+ from dataclasses import dataclass
++from itertools import groupby
+ from math import isfinite
+ import re
+ 
+@@ -78,7 +79,7 @@
+     return Image.fromarray(((high - low) >= EDGE_THRESHOLD).astype(np.uint8) * 255)
+ 
+ 
+-def court_picture(jpeg, side, thumbnail, boxes):
++def court_picture(jpeg, side, thumbnail, boxes, *, enclosed=False):
+     gray = thumbnail(jpeg, 400).convert("L")
+     if side in ("left", "right"):
+         gray = gray.transpose(Image.Transpose.TRANSPOSE)
+@@ -104,6 +105,10 @@
+         ):
+             balls.append(feature)
+     guard = max(paddles, key=lambda p: p.y, default=None)
++    if enclosed:
++        at_rails = [p for p in paddles if playing_rails(gray, p)]
++        if len(at_rails) == 1:
++            guard = at_rails[0]
+     return gray, guard, balls
+ 
+ 
+@@ -122,7 +127,7 @@
+             "y": min(height - 1, max(0, int(y * height)))}
+ 
+ 
+-def moving_ball(old, new, paddle, size):
++def moving_ball(old, new, paddle, size, *, departing=False):
+     # Stationary dots, printed text and the dashed centre line cannot establish velocity.
+     def moving(objects, other):
+         return [
+@@ -137,9 +142,9 @@
+         for b in moving(new, old):
+             dx, dy = b.x - a.x, b.y - a.y
+             if (
+-                dy > 1
++                (dy < -1 if departing else dy > 1)
+                 and abs(dx) <= 0.25 * size[0]
+-                and dy <= 0.25 * size[1]
++                and abs(dy) <= 0.25 * size[1]
+                 and 0.72 <= b.width / a.width <= 1.38
+                 and 0.72 <= b.height / a.height <= 1.38
+             ):
+@@ -168,11 +173,123 @@
+     return limit(-1), limit(1)
+ 
+ 
++def rail_limits(gray, guard):
++    """Find the inner edges of two narrow vertical rails bracketing a paddle."""
++    bottom = round(guard.y - guard.height)
++    top = max(0, bottom - round(1.5 * guard.width))
++    if bottom - top < 12 or gray.width < 5:
++        return None
++    band = gray.crop((0, top, gray.width, bottom)).resize(
++        (gray.width, 5), Image.Resampling.NEAREST
++    ).tobytes()
++    rows = [band[start:start + gray.width] for start in range(0, len(band), gray.width)]
++    signs = []
++    for x in range(1, gray.width - 1):
++        step = rows[0][x + 1] - rows[0][x - 1]
++        sign = 1 if step >= 45 else -1 if step <= -45 else 0
++        if sign and not all(sign * (row[x + 1] - row[x - 1]) >= 45 for row in rows[1:]):
++            sign = 0
++        signs.append(sign)
++
++    edges = []
++    for sign, group in groupby(enumerate(signs, 1), key=lambda item: item[1]):
++        if sign:
++            points = [x for x, _ in group]
++            edges.append(((points[0] + points[-1]) / 2, sign))
++    rails = [(a, b, sign) for (a, sign), (b, other) in zip(edges, edges[1:])
++             if sign == -other and 2 <= b - a <= 0.4 * guard.width]
++    pairs = [(b, c) for a, b, first in rails for c, d, second in rails
++             if b < guard.x < c and c - b >= 2.5 * guard.width
++             and first == second and abs((b - a) - (d - c)) <= 2]
++    return pairs[0] if len(pairs) == 1 else None
++
++
++def playing_rails(gray, guard):
++    """A bounded, textured field ends alongside its paddle, above the page footer."""
++    rails = rail_limits(gray, guard)
++    if not rails:
++        return None
++    left, right = map(round, rails)
++    height = round(guard.height)
++    top = max(0, round(guard.y - 1.4 * guard.width))
++    above, below = round(guard.y) - height, round(guard.y) + 2 * height
++    if top >= above or below >= gray.height or left < 2 or right + 2 >= gray.width:
++        return None
++    # A rail separates its two neighbors above the paddle. Past its base the
++    # neighbors belong to the page again. This rules out long page decorations.
++    pixels = gray.load()
++    for x in (left, right):
++        if abs(pixels[x - 2, above] - pixels[x + 2, above]) < 45:
++            return None
++        if abs(pixels[x - 2, below] - pixels[x + 2, below]) >= 40:
++            return None
++    field = gray.crop((left + 2, top, right - 2, above))
++    sample = sorted(field.resize((32, 8), Image.Resampling.NEAREST).tobytes())
++    if sample[192] - sample[64] < 4:
++        return None
++    return rails
++
++
++@dataclass(frozen=True)
++class PaddleLane:
++    size: tuple
++    rails: tuple
++    guard: Shape
++    stripes: tuple
++
++    @classmethod
++    def learn(cls, gray, guard, old_gray, old_guard):
++        if not guard or not old_guard or gray.size != old_gray.size:
++            return None
++        if abs(guard.y - old_guard.y) > 2 or abs(guard.width - old_guard.width) > 3:
++            return None
++        rails = playing_rails(gray, guard)
++        if not rails or rails != playing_rails(old_gray, old_guard):
++            return None
++        if max(abs(a - b) for a, b in zip(rails, side_limits(gray, guard))) < guard.width:
++            return None
++        cx, cy = round(guard.x), round(guard.y)
++        half = max(2, round(guard.width / 5))
++        step = max(1, round(guard.height / 4))
++        stripes = []
++        for y in (cy - step, cy, cy + step):
++            if not 0 <= y < gray.height:
++                return None
++            values = sorted(gray.crop((cx - half, y, cx + half + 1, y + 1)).tobytes())
++            stripes.append((y, values[half]))
++        return cls(gray.size, rails, guard, tuple(stripes))
++
++    def read_guard(self, gray, guess):
++        if gray.size != self.size or rail_limits(gray, self.guard) != self.rails:
++            return None
++        if (guess and abs(guess.y - self.guard.y) <= 2 and abs(guess.width - self.guard.width) <= 3
++                and self.rails[0] < guess.x < self.rails[1]):
++            return guess
++        # At the side wall the outline can join the rail. Require one run of
++        # matching pixels at the learned height, width and distance from a rail.
++        left, right = int(self.rails[0]) + 1, int(self.rails[1]) + 1
++        rows = [(gray.crop((left, y, right, y + 1)).tobytes(), level)
++                for y, level in self.stripes]
++        matching = (all(abs(row[i] - level) <= 18 for row, level in rows)
++                    for i in range(right - left))
++        centers = []
++        for present, group in groupby(enumerate(matching, left), key=lambda item: item[1]):
++            if present:
++                xs = [x for x, _ in group]
++                if (0.7 * self.guard.width <= len(xs) <= 1.2 * self.guard.width and
++                        min(xs[0] - left, right - 1 - xs[-1]) <= 0.2 * self.guard.width):
++                    centers.append((xs[0] + xs[-1]) / 2)
++        if len(centers) == 1:
++            return Shape(centers[0], self.guard.y, self.guard.width, self.guard.height)
++        return None
++
++
+ class PaddlePlayer:
+     def __init__(self, binding):
+         self.side, self.keys = binding
+         self.pulse = None
+         self.speed = None
++        self.lane = None
+ 
+     def decide(self, obs, thumbnail, boxes):
+         held = set((getattr(obs, "held", None) or {}).get("keys") or ())
+@@ -192,10 +309,19 @@
+         stamp, previous = min(
+             history, key=lambda entry: abs(obs.elapsed_s - entry[0] - 0.10)
+         )
+-        gray, guard, balls = court_picture(obs.image, self.side, thumbnail, boxes)
++        gray, guard, balls = court_picture(obs.image, self.side, thumbnail, boxes, enclosed=bool(self.keys))
+         old_gray, old_guard, old_balls = court_picture(
+-            previous, self.side, thumbnail, boxes
++            previous, self.side, thumbnail, boxes, enclosed=bool(self.keys)
+         )
++        rails = None
++        if self.keys:
++            if self.lane is None or self.lane.size != gray.size:
++                self.lane = PaddleLane.learn(gray, guard, old_gray, old_guard)
++            if self.lane:
++                actual = self.lane.read_guard(gray, guard)
++                previous_guard = self.lane.read_guard(old_gray, old_guard)
++                if actual and previous_guard:
++                    guard, old_guard, rails = actual, previous_guard, self.lane.rails
+         if (
+             guard is None
+             or old_guard is None
+@@ -222,6 +348,8 @@
+                 )
+             self.pulse = None
+         pair = moving_ball(old_balls, balls, guard, gray.size)
++        if not pair and rails:
++            pair = moving_ball(old_balls, balls, guard, gray.size, departing=True)
+         if not pair:
+             return idle
+         a, b = pair
+@@ -229,15 +357,18 @@
+         remaining = guard.y - guard.height / 2 - b.y - b.height / 2
+         if remaining <= 0:
+             return idle
+-        left, right = side_limits(gray, guard)
++        left, right = rails or side_limits(gray, guard)
+         left += b.width / 2
+         right -= b.width / 2
+         if right - left <= guard.width or not left <= b.x <= right:
+             return idle
+-        # Reflect the measured flight between the visible side boundaries.
+-        travel = b.x + (b.x - a.x) * remaining / dy - left
+-        span = right - left
+-        target = left + span - abs(travel % (2 * span) - span)
++        target = b.x
++        if dy > 0:
++            # Reflect the measured incoming flight. While the ball is leaving,
++            # follow its observed position until a new incoming path is visible.
++            travel = b.x + (b.x - a.x) * remaining / dy - left
++            span = right - left
++            target = left + span - abs(travel % (2 * span) - span)
+         if not self.keys:
+             margin = max(0, (guard.width - b.width) / 2)
+             target = min(right - margin, max(left + margin, target))
+@@ -259,7 +390,7 @@
+                     and list(held_inputs.get("pointer") or ()) == [position["x"], position["y"]]):
+                 return idle
+             return "move", position
+-        seconds = (obs.elapsed_s - stamp) * remaining / dy
++        seconds = (obs.elapsed_s - stamp) * remaining / abs(dy)
+         fps = obs.info.get("fps") or 20
+         if not isfinite(seconds) or seconds <= 0 or fps <= 0:
+             return idle
