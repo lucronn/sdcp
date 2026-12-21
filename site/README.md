@@ -38,4 +38,4 @@ python site/check.py /tmp/sdcp-tracker-preview
 python -m http.server --bind 127.0.0.1 --directory /tmp/sdcp-tracker-preview 8000
 ```
 
-Choose an empty output directory for each build.
+Choose an empty output directory for each build. To reuse checked-in video previews across local builds, pass `--preview-cache /tmp/sdcp-tracker-previews` to `site/build.py`. Pages uses this option automatically. Each entry checks the original recording bytes, file type, preview recipe, media tool versions, measured duration and poster checksum. A changed recording or damaged cache entry gets a fresh preview. Converted media and release downloads still use the full media check.

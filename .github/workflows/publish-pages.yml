@@ -54,19 +54,33 @@ jobs:
             *.[mM][oO][vV]
             *.[mM]4[vV]
       - uses: actions/configure-pages@v6
+      - name: Identify the media tools and checked-in recordings
+        id: previews
+        run: |
+          if ! command -v ffmpeg >/dev/null; then
+            sources=/etc/apt/sources.list.d/ubuntu.sources
+            if [ ! -f "$sources" ]; then sources=/etc/apt/sources.list; fi
+            sudo apt-get -o Dir::Etc::sourcelist="$sources" -o Dir::Etc::sourceparts=- update -qq
+            sudo apt-get install -y ffmpeg
+          fi
+          echo "recipe=$(python3 site/preview_cache.py)" >> "$GITHUB_OUTPUT"
+          media=$(git ls-files -s -z -- ':(icase)*.mp4' ':(icase)*.gif' ':(icase)*.webm' ':(icase)*.mov' ':(icase)*.m4v' | sha256sum | cut -d' ' -f1)
+          echo "media=$media" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v6
+        with:
+          path: ${{ runner.temp }}/tracker-previews
+          key: previews-${{ runner.os }}-${{ runner.arch }}-${{ steps.previews.outputs.recipe }}-${{ steps.previews.outputs.media }}
+          restore-keys: |
+            previews-${{ runner.os }}-${{ runner.arch }}-${{ steps.previews.outputs.recipe }}-
       - name: Build the complete public catalog
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if ! command -v ffmpeg >/dev/null; then
-            sudo apt-get update -qq
-            sudo apt-get install -y ffmpeg
-          fi
           python3 -m venv "$RUNNER_TEMP/tracker-env"
           py="$RUNNER_TEMP/tracker-env/bin/python"
           "$py" -m pip install -r site/requirements.txt
           "$py" -m unittest discover -s site -p 'test_*.py'
-          "$py" site/build.py "$RUNNER_TEMP/tracker"
+          "$py" site/build.py "$RUNNER_TEMP/tracker" --preview-cache "$RUNNER_TEMP/tracker-previews"
           "$py" site/check.py "$RUNNER_TEMP/tracker"
           "$py" site/check_player.py "$RUNNER_TEMP/tracker"
       - id: identity

@@ -18,6 +18,8 @@ from urllib.parse import quote, unquote, urlsplit
 
 from markdown_it import MarkdownIt
 
+import preview_cache
+
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
 REPO = "lucronn/sdcp"
@@ -91,11 +93,12 @@ def collect_media(tracked, releases):
             "file": ROOT / path,
             "name": Path(path).name,
             "original": None,
+            "sha256": checksum(ROOT / path),
             "entries": [],
         }
         media.append(record)
         aliases[path] = record
-        by_hash.setdefault(checksum(record["file"]), record)
+        by_hash.setdefault(record["sha256"], record)
     for release in releases:
         if release["draft"]:
             continue
@@ -224,9 +227,18 @@ def render_entries(entries, tracked, aliases, commit, out):
         entry["html"] = MD.renderer.render(entry.pop("tokens"), MD.options, {})
 
 
-def materialize(record, out):
+def describe_recording(record, url, poster, seconds):
+    record.update(
+        url=url, poster=poster, duration=seconds, seconds=round(seconds),
+        kind="GIF" if Path(record["name"]).suffix.lower() == ".gif" else "Video",
+    )
+
+
+def materialize(record, out, previews=None):
     suffix = Path(record["name"]).suffix.lower()
     media = out / "recordings" / (record["id"] + suffix)
+    poster = out / "posters" / (record["id"] + ".jpg")
+    entry = None
     if record["file"] is None:
         with media.open("wb") as dest:
             subprocess.run(
@@ -244,6 +256,14 @@ def materialize(record, out):
             raise ValueError(f"Release checksum failed for {record['key']}")
     else:
         shutil.copyfile(record["file"], media)
+        if previews is not None:
+            if checksum(media) != record["sha256"]:
+                raise ValueError(f"Recording changed during the build: {record['key']}")
+            entry = previews / (record["sha256"] + suffix + ".preview")
+            seconds = preview_cache.restore(entry, poster)
+            if seconds is not None:
+                describe_recording(record, media.relative_to(out).as_posix(), poster.relative_to(out).as_posix(), seconds)
+                return True
     info = json.loads(
         cmd(
             "ffprobe",
@@ -290,7 +310,7 @@ def materialize(record, out):
         )
         media.unlink()
         media = playable
-    poster = out / "posters" / (record["id"] + ".jpg")
+        entry = None
     cmd(
         "ffmpeg",
         "-loglevel",
@@ -321,13 +341,10 @@ def materialize(record, out):
     if record["file"] is None and media.name == record["id"] + suffix:
         url = record["original"]
         media.unlink()
-    record.update(
-        url=url,
-        poster=poster.relative_to(out).as_posix(),
-        duration=seconds,
-        seconds=round(seconds),
-        kind="GIF" if suffix == ".gif" else "Video",
-    )
+    if entry is not None:
+        preview_cache.save(entry, seconds, poster)
+    describe_recording(record, url, poster.relative_to(out).as_posix(), seconds)
+    return False
 
 
 def label_recordings(media, entries, commit):
@@ -504,7 +521,7 @@ def render_site(out, entries, media, milestones, issues, commit):
     (out / "index.html").write_text(index)
 
 
-def build(out, metadata):
+def build(out, metadata, preview_directory=None):
     out.mkdir(parents=True, exist_ok=True)
     if any(out.iterdir()):
         raise ValueError("Build into an empty directory")
@@ -532,8 +549,14 @@ def build(out, metadata):
     ]
     media, aliases = collect_media(tracked, releases)
     local = [record for record in media if record["file"]]
+    previews = None
+    if preview_directory is not None:
+        previews = preview_directory / preview_cache.recipe()
+        previews.mkdir(parents=True, exist_ok=True)
     with ThreadPoolExecutor(max_workers=min(4, os.cpu_count() or 1)) as pool:
-        list(pool.map(lambda record: materialize(record, out), local))
+        reused = sum(pool.map(lambda record: materialize(record, out, previews), local))
+    if previews is not None:
+        print(f"Reused {reused} of {len(local)} local recording previews.", flush=True)
     for record in media:
         if not record["file"]:
             materialize(record, out)
@@ -554,5 +577,6 @@ if __name__ == "__main__":
         type=Path,
         help="Directory of paginated GitHub API snapshots for an offline index",
     )
+    parser.add_argument("--preview-cache", type=Path, help="Reuse verified local poster images and measured durations")
     args = parser.parse_args()
-    build(args.output.resolve(), args.metadata)
+    build(args.output.resolve(), args.metadata, args.preview_cache)
