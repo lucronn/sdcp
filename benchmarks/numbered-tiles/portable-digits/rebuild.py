@@ -40,10 +40,13 @@ def verify(study):
         return measure(study,work/"parent.ipynb",work/"candidate.ipynb")
 
 
-if __name__=="__main__":
-    study=Path(sys.argv[1]).resolve()
-    output=Path(sys.argv[2])
-    result=verify(study)
+def save_report(result, output):
     output.write_text(json.dumps(result,indent=2)+"\n")
     print({name:(v["exact"],v["incorrect"],v["unread"]) for name,v in result["profiles"].items()})
     print("Registered archive criteria:",result["met_archive_criteria"])
+    if not result["met_archive_criteria"]:
+        raise SystemExit("The archived board comparison missed its registered criteria.")
+
+
+if __name__ == "__main__":
+    save_report(verify(Path(sys.argv[1]).resolve()), Path(sys.argv[2]))

@@ -59,6 +59,15 @@ def worker(path, pictures):
     print(json.dumps(dict(fonts=fonts,readings=readings)))
 
 
+def passed_archive_criteria(profiles):
+    prior = profiles["parent-minimal"]
+    trial = profiles["candidate-minimal"]
+    ordinary = zip(profiles["parent-ordinary"]["rows"], profiles["candidate-ordinary"]["rows"], strict=True)
+    return (trial["exact"] == 32 and trial["incorrect"] == 0 and prior["unread"] > 0 and
+            profiles["candidate-ordinary"]["incorrect"] == 0 and
+            all(old["status"] != "exact" or new["status"] == "exact" for old, new in ordinary))
+
+
 def measure(study, parent, candidate, *, require_linux=True):
     if require_linux and sys.platform!="linux":
         raise ValueError("Run the registered font profiles on Linux")
@@ -104,10 +113,7 @@ def measure(study, parent, candidate, *, require_linux=True):
                     **{label:sum(row["status"]==label for row in rows) for label in ("exact","incorrect","unread")})
     report=dict(machine=platform.machine(),os=platform.system(),python=platform.python_version(),profiles=summary)
     if require_linux:
-        before=summary["parent-minimal"];after=summary["candidate-minimal"]
-        normal=zip(summary["parent-ordinary"]["rows"],summary["candidate-ordinary"]["rows"],strict=True)
-        report["met_archive_criteria"]=(after["exact"]==32 and after["incorrect"]==0 and before["unread"]>0 and
-            summary["candidate-ordinary"]["incorrect"]==0 and all(x["status"]!="exact" or y["status"]=="exact" for x,y in normal))
+        report["met_archive_criteria"] = passed_archive_criteria(summary)
     return report
 
 
