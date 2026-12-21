@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Reading the same card picture once
+
+In three card games, 419 of the 897 pictures sent to my agent were exact repeats. I taught it to read those once and still make a decision every turn. It made the same 897 moves and used **30% to 40% less CPU** to choose them. On a fresh shuffle it cleared all five pairs in **38.8 seconds**. The first score check missed two orange buses. I kept the original reading and the pictures that settled it. The faster notebook is now selected on my Mac. [Watch the 15-second replay](benchmarks/card-pairs/picture-reuse/reading-the-same-picture.mp4) · [Timings and five pairs](benchmarks/card-pairs/picture-reuse/) · [Download the notebook and original game](https://github.com/lucronn/sdcp/releases/tag/card-picture-reuse)
+
 ## Five pairs in a smaller window
 
 I gave the old notebook and the challenger the same shuffle in a smaller window. The old one studied the deck chooser for a minute. The challenger picked a deck in **0.8 seconds** and cleared **all five pairs in 38.2 seconds**. I installed that notebook on my Mac. The first thumbnail check counted four, so I published the original pictures of all five. [Watch both players](benchmarks/card-pairs/deck-choice/playing/smaller-board/same-shuffle.mp4) · [See the five pairs](benchmarks/card-pairs/deck-choice/playing/smaller-board/five-pairs.jpg) · [Scorecards, original runs and installation](benchmarks/card-pairs/deck-choice/playing/smaller-board/)

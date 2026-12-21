@@ -82,7 +82,7 @@ def printed_icons(a, b, center_native=False):
     return same_icons(a[2:-2, 2:-2], b[2 + dy : h - 2 + dy, 2 + dx : w - 2 + dx])
 
 
-def score(archive, save=None, native_faces=False, center_native=False):
+def score(archive, save=None, native_faces=False, center_native=False, *, icons=printed_icons):
     assert not center_native or native_faces
     with tarfile.open(archive) as source:
         packets = json.load(source.extractfile("pictures.json"))
@@ -176,9 +176,9 @@ def score(archive, save=None, native_faces=False, center_native=False):
         for t in range(second + 1, stop + 1):
             cells = patches(index[t])
             first_face = face(index[t], a)
-            same = printed_icons(
+            same = icons(
                 first_face, face(index[t], b), center_native
-            ) and printed_icons(earlier_face, first_face, center_native)
+            ) and icons(earlier_face, first_face, center_native)
             if exposed is None and t <= next_card and prev_same and same:
                 exposed = t - 1
             empty = exposed is not None and vacant(cells[a]) and vacant(cells[b])

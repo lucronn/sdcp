@@ -30,7 +30,7 @@ from check_archive import inspect
 
 
 def pictured(
-    folder, measurement, observations, native_faces=False, center_native=False
+    folder, measurement, observations, native_faces=False, center_native=False, *, icons=printed_icons
 ):
     with gzip.open(folder / "pictures.json.gz", "rt") as stream:
         packets = json.load(stream)
@@ -91,7 +91,7 @@ def pictured(
             )
         for frame in (exposed, exposed + 1):
             view = photo(frame)
-            assert printed_icons(
+            assert icons(
                 centered_face(view, a, native_faces),
                 centered_face(view, b, native_faces),
                 center_native,

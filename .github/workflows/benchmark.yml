@@ -487,6 +487,11 @@ jobs:
           "$py" check.py --check
           cd smaller-board
           "$py" compare.py --check
+          cd ../../../picture-reuse
+          mkdir "$RUNNER_TEMP/card-picture-source"
+          "$py" rebuild.py "$RUNNER_TEMP/deck-player.ipynb" "$RUNNER_TEMP/card-picture.ipynb" --source "$RUNNER_TEMP/card-picture-source"
+          PYTHONPATH="$RUNNER_TEMP/card-picture-source:$RUNNER_TEMP/early-merge" "$py" -m unittest discover -s . -p 'test_card_picture.py'
+          "$py" verify_results.py --check
       - name: Replay the floor 53 exit and floor 54 charge
         run: |
           study=benchmarks/maze-bank-stairs

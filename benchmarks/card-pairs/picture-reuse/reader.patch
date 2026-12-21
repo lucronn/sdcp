@@ -1,0 +1,57 @@
+--- agent.py
++++ agent.py
+@@ -5722 +5722,2 @@
+-            return self.cards.act(game_thumbnail(obs.image,480),obs,component_boxes,label_shapes,label_shape,label_error)
++            image = self.cards.thumbnail(obs.image, game_thumbnail)
++            return self.cards.act(image, obs, component_boxes, label_shapes, label_shape, label_error)
+--- card_pairs.py
++++ card_pairs.py
+@@ -266,0 +267,4 @@
++        self.jpeg = None
++        self.image = None
++        self.grid_reading = None
++        self.board_reading = None
+@@ -290,0 +295,31 @@
++    def thumbnail(self, jpeg, decode):
++        jpeg = bytes(jpeg)
++        if self.jpeg != jpeg:
++            self.image = decode(jpeg, 480)
++            self.jpeg = jpeg
++            self.grid_reading = None
++            self.board_reading = None
++        return self.image
++
++    def grids(self, image, components):
++        if image is self.image and self.grid_reading is not None:
++            return self.grid_reading
++        rects = rectangles(image, components)
++        grids = sorted(framed_rows(image, rects), key=lambda grid: grid[0], reverse=True)
++        if image is self.image:
++            self.grid_reading = rects, grids
++        return rects, grids
++
++    def read_board(self, image):
++        if image is self.image and self.board_reading is not None:
++            layout, backs, samples, covered = self.board_reading
++            if layout is self.layout and backs is self.backs:
++                return samples, covered
++        samples = [sample(image, box) for box in self.layout]
++        covered = {
++            i for i, face in enumerate(samples) if difference(face, self.backs[i]) < 13
++        }
++        if image is self.image:
++            self.board_reading = self.layout, self.backs, samples, covered
++        return samples, covered
++
+@@ -343,4 +378 @@
+-            rects = rectangles(image, components)
+-            grids = sorted(
+-                framed_rows(image, rects), key=lambda item: item[0], reverse=True
+-            )
++            rects, grids = self.grids(image, components)
+@@ -410,4 +442 @@
+-        current = [sample(image, b) for b in self.layout]
+-        covered = {
+-            i for i, face in enumerate(current) if difference(face, self.backs[i]) < 13
+-        }
++        current, covered = self.read_board(image)

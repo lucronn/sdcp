@@ -15,7 +15,7 @@ sys.path.insert(0, str(HERE.parent))
 from pictured_matches import centered_face, printed_icons
 
 
-def audit(folder, matches, contact=None):
+def audit(folder, matches, contact=None, *, icons=printed_icons):
     with gzip.open(folder / "pictures.json.gz", "rt") as file:
         packets = json.load(file)
     index = {
@@ -48,7 +48,7 @@ def audit(folder, matches, contact=None):
     found = {
         cells
         for cells in combinations(sorted(faces), 2)
-        if printed_icons(faces[cells[0]], faces[cells[1]], True)
+        if icons(faces[cells[0]], faces[cells[1]], True)
     }
     assert len(faces) == 10 and found == wanted and len(found) == 5
 
