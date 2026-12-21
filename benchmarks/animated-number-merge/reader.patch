@@ -1,0 +1,21 @@
+--- agent.py
++++ agent.py
+@@ -5033,0 +5034,12 @@
++@lru_cache(maxsize=64)
++def read_rgb_merge_tile(size, pixels):
++    return slide_number(Image.frombytes('RGB', size, pixels))
++
++
++def read_merge_tile(image, box):
++    tile = image.crop(box)
++    if tile.mode == 'RGB' and max(tile.size) <= 128:
++        return read_rgb_merge_tile(tile.size, tile.tobytes())
++    return slide_number(tile)
++
++
+@@ -5048 +5060 @@
+-            power = slide_number(image.crop(box))
++            power = read_merge_tile(image, box)
+@@ -5052 +5064 @@
+-                power = slide_number(image.crop(wider))
++                power = read_merge_tile(image, wider)

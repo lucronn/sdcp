@@ -393,6 +393,7 @@ jobs:
             benchmarks/maze-reserves/april-17-installed
             benchmarks/maze-reserves/exit-budget-trials
             benchmarks/flight-shield-centers/window-reads
+            benchmarks/animated-number-merge
             benchmarks/four-games
       - name: Rejoin the flight clocks and verify the two practice installations
         run: |
@@ -437,6 +438,19 @@ jobs:
       - name: Check the April maze detour, controls and pictured scores
         working-directory: benchmarks/maze-reserves/exit-budget-trials
         run: '"$RUNNER_TEMP/practice-timing/bin/python" verify.py --check'
+      - name: Rebuild the tile reader and verify the animated 2048 game
+        working-directory: benchmarks/animated-number-merge
+        run: |
+          py="$RUNNER_TEMP/practice-timing/bin/python"
+          "$py" check.py --check
+          "$py" check.py --study recovery --check
+          "$py" verify_study.py
+          "$py" compare.py --check
+          "$py" -c 'from pathlib import Path; import sys; from benchmark import materialize; materialize("trial", Path(sys.argv[1]))' "$RUNNER_TEMP/number-merge"
+          PYTHONPATH="$RUNNER_TEMP/number-merge" "$py" test_face_cache.py
+          "$py" -c 'from pathlib import Path; import sys; from benchmark import materialize; materialize("recovery", Path(sys.argv[1]))' "$RUNNER_TEMP/grid-recovery"
+          PYTHONPATH="$RUNNER_TEMP/grid-recovery" "$py" test_grid_recovery.py
+          "$py" stall.py "$RUNNER_TEMP/grid-recovery" --check recovery
       - name: Replay the floor 53 exit and floor 54 charge
         run: |
           study=benchmarks/maze-bank-stairs

@@ -1,0 +1,16 @@
+--- agent.py
++++ agent.py
+@@ -5129,0 +5130 @@
++        self.confirmed_geometry = self.pending_recovery = None
+@@ -5139,0 +5141,9 @@
++        if board is None and self.confirmed_geometry and self.geometry != self.confirmed_geometry:
++            board = sliding_board(image, self.confirmed_geometry)
++            if board is not None:
++                previous = self.pending_recovery
++                self.pending_recovery = (board, now)
++                if previous is None or previous[0] != board or not 0 < now - previous[1] <= .25:
++                    return 'skip', {}
++                self.geometry = self.confirmed_geometry
++        self.pending_recovery = None
+@@ -5141,0 +5152 @@
++        self.confirmed_geometry = self.geometry

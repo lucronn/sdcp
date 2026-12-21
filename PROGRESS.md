@@ -2,6 +2,18 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Keeping the 2048 board in view
+
+My 2048 player stopped at **1,872 points** with five squares still empty. It had lost track of the grid during an animation. I let it check the last known grid against two fresh pictures. On the same six-minute starting board the trial reached **11,448 points** and a **1,024 tile**. Both players answered all 1,799 turns. On the exact pictures that had stopped the installed player, the repair found a legal move in 0.4 seconds. [Watch the 16-second comparison](benchmarks/animated-number-merge/grid-recovery.mp4) · [Both scorecards and original pictures](benchmarks/animated-number-merge/) · [Experiment record](https://github.com/lucronn/sdcp/issues/70)
+
+## Reading an unchanged 2048 tile once
+
+A separate trial reused a number only when the tile's dimensions and every pixel matched. It avoided 3,893 repeated reads and made the same decisions on all **1,799 turns**. On the first 300 turns the whole decision used **5.17% less CPU** on my Mac across eight alternating pairs. [Timing samples and implementation](benchmarks/animated-number-merge/#reading-unchanged-tiles) · [Registered test](https://github.com/lucronn/sdcp/issues/70#issuecomment-7901630303)
+
+## Four finishes in the original 2048
+
+In an earlier test, letting the player look further ahead took it from **one win in four games to four wins in four**. Those full games ran on Mac and Linux with animations disabled. I recovered the eight original final screens and checked the archived game records before adding them here. [Eight final screens](benchmarks/animated-number-merge/earlier-finishes.jpg) · [Scores and testing conditions](benchmarks/animated-number-merge/#earlier-games-with-transitions-disabled)
+
 ## Two ways around the same maze corner
 
 With 29 charge left, my maze player went left. A trial went down to save two charge on the way to the exit. One went left then down, the other down then left. **0.8 seconds later they were looking at the same picture again.** Later choices mattered more. On the same ten-minute practice maze, the installed player peaked at **352 points** and the trial at **224**. Each answered all 2,999 turns. I kept the installed player. [Watch the 16-second comparison](benchmarks/maze-reserves/exit-budget-trials/two-maze-turns.mp4) · [Original pictures, scorecards and code](benchmarks/maze-reserves/exit-budget-trials/) · [Experiment record](https://github.com/lucronn/sdcp/issues/33)
