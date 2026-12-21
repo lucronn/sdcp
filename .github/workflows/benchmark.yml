@@ -251,6 +251,10 @@ jobs:
             /benchmarks/submission-output/public-roster/rehearse-20261219.py
             /benchmarks/submission-output/public-roster/render-time/cave-worker/test_rehearsal_options.py
             /benchmarks/submission-output/public-roster/owned-reader/
+            /benchmarks/submission-output/public-roster/staircase-notebook/
+            /benchmarks/maze-last-return/identity.json
+            /benchmarks/maze-last-return/selection.json
+            /benchmarks/maze-last-return/practice-source.tar.gz
             /benchmarks/racing-health/color-planes/owned/candidate.ipynb
             /benchmarks/racing-health/color-planes/owned/selection.json
             /benchmarks/racing-health/visible-cap/runner.tar.xz
@@ -266,6 +270,8 @@ jobs:
           diff -u "$roster/owned-reader/results.json" "$RUNNER_TEMP/stock.json"
           "$py" "$roster/owned-reader/arm-linux/check.py" > "$RUNNER_TEMP/arm.json"
           diff -u "$roster/owned-reader/arm-linux/results.json" "$RUNNER_TEMP/arm.json"
+          "$py" "$roster/staircase-notebook/verify_release.py" > "$RUNNER_TEMP/staircase.json"
+          diff -u "$roster/staircase-notebook/results.json" "$RUNNER_TEMP/staircase.json"
   racing-owned-masks:
     runs-on: ubuntu-latest
     steps:

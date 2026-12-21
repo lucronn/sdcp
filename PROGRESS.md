@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Four games with one notebook
+
+One notebook played **40 game minutes** across four games on the Mac. The organizer applied **11,996 of 11,996 scheduled replies**. Every scheduled turn received a reply. 5,598 replies sent controls and 6,398 deliberately skipped a turn. The public kit returned no raw score in any game and wrote four zeroes to its score file. [Four-game results and registered criteria](benchmarks/submission-output/public-roster/staircase-notebook/) · [Original score file](benchmarks/submission-output/public-roster/staircase-notebook/mac/gateway/submission.parquet) · [Experiment record](https://github.com/lucronn/sdcp/issues/88)
+
 ## Finding the same card borders faster
 
 My memory-game player needed five pictures to find the cards. Reading their borders took almost 100 ms. I gave it the border calculation from Breakout. On the first shuffle, choosing all 299 moves went from **248 ms of CPU to 137 ms**. The game still lasted a minute. [Watch the five pictures and the results](benchmarks/card-pairs/color-borders/five-border-scans.mp4)
