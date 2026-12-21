@@ -1,0 +1,8 @@
+The current contest notebook chooses where to land each Tetris piece by looking at the pile underneath it. The game also draws the following piece beside the court. I froze a second notebook that checks a preview against a subsequent spawn before using the panel to plan two landings.
+
+- Release `0bbab79b92aa144d84af776b3770f256a52868ba7244cb357839335dad4d29d0`. Trial `a13626f0afbcb9c4b2bd8b5b06a112e3174b45b0a2bb94e6be469e709c4742a6`. The falling-block module is the only changed notebook cell.
+- Two fresh games of 60 seconds through the original anonymous JavaScript Tetris practice fixture and contest organizer. At 1024 × 768 use December 22 and seed salt `tetris-preview-first`, release then trial. At 960 × 760 use December 23 and salt `tetris-preview-second`, trial then release. Keep the first four games.
+- Read actual piece locks and cleared rows from the original neighboring frames. Compare pre-lock preview readings with the subsequent piece in the court using an independent reader. Keep ambiguous or missing observations visible. A preview qualifies as a forecast only if the planner used it before the lock.
+- To advance, the trial must clear more confirmed rows in total, lose no rows on either board, use at least one correct forecast on each board, make no wrong credited forecast and deliver all 299 decisions per game with zero action errors. Verify the plain-board replay, Breakout, four regular games, source suite and an installed repeat before any change to the selected notebook.
+
+[Released notebook](https://github.com/lucronn/sdcp/releases/tag/bounded-racing-car-search) · [Original court reader and scorekeeper](https://github.com/lucronn/sdcp/tree/main/benchmarks/worded-game-starts/block-court)

@@ -37,6 +37,10 @@ def rows_after_drop(pile, shape, dy):
 def read_game(folder, identity, layout):
     episode = Episode(folder, identity)
     camera = read(HERE / "cameras.json")[layout]
+    return read_positions(episode, camera)
+
+
+def read_positions(episode, camera):
     first = episode.packets[0]["info"]
     assert [first["width"], first["height"]] == camera["viewport"]
     assert episode.practice["practice_date"] == camera["day"]

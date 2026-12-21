@@ -18,7 +18,7 @@ def read(path):
 
 
 class Episode:
-    def __init__(self, folder, notebook):
+    def __init__(self, folder, notebook, *, seconds=30):
         receipt = read(folder / "gateway.json")
         filename = receipt.get("archive_file", "game.tar.gz")
         if filename not in {"game.tar.gz", "game.tar.xz"}:
@@ -48,8 +48,10 @@ class Episode:
             if i > 1:
                 ack = row["previous"]
                 assert ack["ok"] and ack["tool"] == self.rows[i-2]["tool"] and not ack.get("notice")
-        assert grid == sorted(set(grid)) and set(grid) <= set(range(4,597,4))
-        self.missing = sorted(set(range(4,597,4))-set(grid))
+        assert self.practice["minutes"] * 60 == seconds
+        expected = set(range(4, seconds * 20, 4))
+        assert grid == sorted(set(grid)) and set(grid) <= expected
+        self.missing = sorted(expected - set(grid))
         assert self.practice["decision_grid"]["unobserved_points"] == len(self.missing)
         self.by_frame = {round(t*20): key for t,key in self.frames}
         assert set(self.images) == {key for _, key in self.frames}

@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Reading the next Tetris piece
+
+I taught the contest notebook to read the next piece beside the board. It called **17 pieces correctly**. In the first game, both players made the same 214 moves before the release rotated and the trial went right. Three seconds later the release cleared a row. The trial didn’t. The second game was identical down to the last move. The release won **four rows to three** across the two boards, so I kept it. [Watch both boards](benchmarks/worded-game-starts/block-court/preview/two-boards.mp4) · [Jump to the first different move](benchmarks/worded-game-starts/block-court/preview/two-boards.mp4#t=21.5) · [Final screens and all four original games](benchmarks/worded-game-starts/block-court/preview/)
+
 ## Measuring the downloaded racing notebook on the Linux contest clock
 
 I ran the downloaded notebook through four public games on Linux. It served **11,888 of 11,996 scheduled replies** with zero callback errors or input timeouts. Three games reached ten minutes. Two met every condition. Blarglike finished one picture short and Asteroid Capitalist stopped **21.3 game seconds early**. Both notebook saves produced the expected file. [All four results and the clock comparison](benchmarks/racing-health/car-ink-bounds/stock-linux/) · [Original organizer files and CPU samples](benchmarks/racing-health/car-ink-bounds/stock-linux/linux-originals.tar.gz)
