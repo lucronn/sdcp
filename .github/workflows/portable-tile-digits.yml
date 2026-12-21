@@ -1,0 +1,33 @@
+name: Read the original numbered boards on Linux
+on:
+  workflow_dispatch:
+  push:
+    paths: &paths
+      - 'benchmarks/numbered-tiles/portable-digits/**'
+      - 'benchmarks/card-pairs/brief-faces/practice-source.tar.gz'
+      - '.github/workflows/portable-tile-digits.yml'
+  pull_request:
+    paths: *paths
+permissions:
+  contents: read
+jobs:
+  board-readings:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /benchmarks/numbered-tiles/portable-digits/
+            /benchmarks/card-pairs/brief-faces/practice-source.tar.gz
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Rebuild both contestants and measure both font profiles
+        run: |
+          python -m pip install Pillow==13.0.0 numpy
+          python benchmarks/numbered-tiles/portable-digits/rebuild.py benchmarks/numbered-tiles/portable-digits "$RUNNER_TEMP/board-profile.json"
+      - uses: actions/upload-artifact@v6
+        with:
+          name: linux-board-profile
+          path: ${{ runner.temp }}/board-profile.json
