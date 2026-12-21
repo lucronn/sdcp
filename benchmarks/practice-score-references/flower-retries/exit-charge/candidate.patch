@@ -1,0 +1,164 @@
+--- a/agent.py
++++ b/agent.py
+@@ -2311,8 +2311,136 @@
+
+
++class CrossingRoutes:
++    """Retain the observed costs and controls of complete, reproducible crossings."""
++    OFFSETS = (-30,30,-1,1)
++
++    def __init__(self):
++        self.rooms = {}
++        self.visit = self.last = self.steps = self.follow = None
++        self.variants = set()
++        self.sent = deque(maxlen=3)
++        self.frame = self.last_reply = None
++
++    @staticmethod
++    def priced(steps, fuel):
++        for _, _, delta in steps:
++            fuel = min(49, fuel+delta)
++            if fuel <= 0:
++                return -1
++        return fuel
++
++    @staticmethod
++    def picture(cells):
++        at = cells.index('@')
++        edge = tuple(cells[at+d] if 0<=at+d<len(cells) and abs((at+d)%30-at%30)<=1 else '#'
++                     for d in CrossingRoutes.OFFSETS)
++        return (at, edge, tuple(i for i,c in enumerate(cells) if c=='b'),
++                tuple(i for i,c in enumerate(cells) if c=='f'))
++
++    def discard(self):
++        self.steps = self.follow = self.last = None
++        self.variants.clear()
++
++    def transition(self, picture, food, fuel, crossing):
++        before, was_food, was_fuel = self.last
++        at, edge, _, _ = before
++        if crossing:
++            possible, delta = [k for k,c in zip(DUNGEON_KEYS,edge) if c=='>'], -1
++        elif food == was_food+1 and picture[0]==at:
++            possible, delta = [k for k,c in zip(DUNGEON_KEYS,edge) if c=='f'], 10
++        elif food == was_food and picture[0]==at:
++            possible, delta = [k for k,c in zip(DUNGEON_KEYS,edge) if c=='#'], -1
++        elif food == was_food and picture[0]-at in self.OFFSETS:
++            i = self.OFFSETS.index(picture[0]-at)
++            possible, delta = [DUNGEON_KEYS[i]], 5 if edge[i]=='b' else -1
++            if edge[i] not in '.b':
++                possible.clear()
++        else:
++            return False
++        witnessed = {k for k in self.sent if k in possible}
++        if len(witnessed)!=1 or fuel != min(49,was_fuel+delta) or crossing and food!=was_food:
++            return False
++        key, = witnessed
++        step = frozenset(self.variants), key, delta
++        i = len(self.steps)
++        if self.follow and (i>=len(self.follow) or step[1:]!=self.follow[i][1:]):
++            self.follow=None
++        self.steps.append(step)
++        self.variants.clear()
++        return True
++
++    def save(self):
++        if not any(delta==10 for _,_,delta in self.steps):
++            return
++        opening = self.visit[0]
++        if opening not in self.rooms and len(self.rooms)>=24:
++            del self.rooms[next(iter(self.rooms))]
++        paths=self.rooms.setdefault(opening,[])
++        route=tuple(self.steps)
++        if route not in paths:
++            paths.append(route)
++            if len(paths)>4:
++                paths.pop(0)
++
++    def observe(self, visit, cells, hud, obs, visible, target):
++        frame = getattr(obs,'frame',None)
++        cadence = (getattr(obs,'info',None) or {}).get('grid_frames')
++        receipt = getattr(obs,'last_action',None) or {}
++        clean = (type(frame) is int and type(cadence) is int and cadence>0 and self.frame is not None
++                 and frame==self.frame+cadence and receipt.get('frame')==frame and receipt.get('ok') is True
++                 and not any(receipt.get(k) for k in ('error','notice','replaced','dropped')))
++        self.frame = frame
++        if not clean:
++            self.discard()
++            self.sent.clear()
++        self.sent.append(self.last_reply if clean and receipt.get('tool')=='press_key' else None)
++        fuel,food = hud.get('battery'),hud.get('nutrients')
++        ready = (visit is not None and visible and clean and type(fuel) is int and 0<fuel<=50
++                 and type(food) is int and food>0 and hud.get('floor')==visit[0][0]
++                 and hud.get('score')==food*visit[0][0] and len(cells)==600 and set(cells)<=set('#.@bf>'))
++        if not ready:
++            self.discard()
++            self.visit=visit
++            return
++        if visit is self.visit and self.steps is None:
++            return
++        picture = self.picture(cells)
++        if visit is not self.visit:
++            if (self.steps is not None and self.last and visit[0][0]==self.visit[0][0]+1
++                    and self.transition(picture,food,fuel,True)):
++                self.save()
++            self.visit=visit
++            self.discard()
++            if ''.join(cells)!=visit[0][1]:
++                return
++            self.steps=[]
++            paths=self.rooms.get(visit[0])
++            if paths and target is not None and len(picture[2])<=5:
++                walls=bytes(c=='#' for c in cells)
++                budget=_waypoint_charge(walls,picture[2],picture[0],cells.index('>'),fuel)[0]
++                best=max(paths,key=lambda route:self.priced(route,fuel))
++                if budget<target and self.priced(best,fuel)>max(0,budget):
++                    self.follow=best
++        elif self.last and (picture[0],food,fuel)!=(self.last[0][0],self.last[1],self.last[2]):
++            if len(self.steps)>=80 or not self.transition(picture,food,fuel,False):
++                self.discard()
++                return
++        elif self.last and picture!=self.last[0] and len(self.variants)>=3:
++            self.discard()
++            return
++        self.last=picture,food,fuel
++        self.variants.add(picture)
++        if self.follow and (len(self.steps)>=len(self.follow) or picture not in self.follow[len(self.steps)][0]):
++            self.follow=None
++
++    def key(self):
++        return self.follow[len(self.steps)][1] if self.follow else None
++
++
+ class MazeRoomMemory:
+     """Compare completed settings at an exact pictured opening within one episode."""
+     def __init__(self):
+         self.outcomes = {}
++        self.crossings = CrossingRoutes()
+         self.reserves = MazeReserves()
+         self.visit = None
+@@ -2590,4 +2718,9 @@
+
+     def step(self, obs, *, require_match=False):
++        action = self._step(obs, require_match=require_match)
++        self.room_memory.crossings.last_reply = action.params.get('key') if action and action.tool=='press_key' else None
++        return action
++
++    def _step(self, obs, *, require_match=False):
+         from gga.protocol import Action
+         info = getattr(obs, 'info', None) or {}
+@@ -2625,4 +2758,5 @@
+         previous = self.room_memory.override
+         self.room_memory.observe(cells, hud, obs, base, board_visible)
++        self.room_memory.crossings.observe(self.room_memory.visit,cells,hud,obs,board_visible,self.room_memory.reserves.target)
+         self.flower_visits.observe(self.room_memory.visit, cells, hud, board_visible)
+         if previous != self.room_memory.override:
+@@ -2736,4 +2870,8 @@
+         if recalled is not None:
+             key = recalled
++            redirected = True
++        crossing_key = self.room_memory.crossings.key()
++        if crossing_key:
++            key = crossing_key
+             redirected = True
+         if key and food is not None and floor is not None:

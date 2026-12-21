@@ -1,0 +1,5 @@
+# Can the player carry more charge upstairs on a retry?
+
+On the September 14 maze, the first floor-five crossing carried 36 charge upstairs from an entry of 42. On the next visit the installed player entered with 44 and carried out 30. The first route included two flower catches. Test whether a retry can follow a previously witnessed crossing when its paid moves would leave more charge than the best stationary battery-and-stairs route currently visible.
+
+Use the same ten-minute board, the installed notebook (84 points) and the earlier flower trial (98 points). Require at least one floor-seven entry with nine or more charge, a verified floor-eight picture, a best score above 98, and fewer than eight floor-seven depletions. Require all 2,999 decisions without a refusal, drop, error or wall cap. Check a fresh September 16 two-minute board against the installed player, with all 599 replies and a score at least as high. Recheck the four regular September 14 games for all 596 pictures, replies and scorecards. Publish unsuccessful trials and keep the installed notebook when any selection condition fails.

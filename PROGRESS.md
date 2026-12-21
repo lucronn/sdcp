@@ -2,6 +2,14 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Past floor seven with two charge left
+
+My maze player kept arriving on floor seven with seven charge. The nearest battery was nine steps away. Two floors earlier it had found a better route, so I let it use that memory on its next visit. It matched all **40 moves**, took seven extra seconds and arrived on seven with **13 charge**. It reached floor eight with two left. There was a flower beside the door. [Watch the two players](benchmarks/practice-score-references/flower-retries/exit-charge/what-went-upstairs.mp4) · [See the original floor-eight picture](benchmarks/practice-score-references/flower-retries/exit-charge/first-floor-eight.jpg)
+
+In ten minutes the installed player scored **84** and reached floor seven. The trial scored **957** and reached **floor 29**, clearing the 902-point practice reference. It ran out of charge on seven once. The installed player did it eight times. [Full trial](benchmarks/practice-score-references/flower-retries/exit-charge/full-trial.mp4) · [Game evidence and source](benchmarks/practice-score-references/flower-retries/exit-charge/) · [Experiment record](https://github.com/lucronn/sdcp/issues/84)
+
+I selected the notebook after the separate board tied at 216 and all four regular games matched. Of three earlier boards I played again, one tied, one gained 145 points, and December 11 lost 44. [Download the notebook](https://github.com/lucronn/sdcp/releases/tag/maze-crossing-routes) · [Earlier results](benchmarks/practice-score-references/flower-retries/exit-charge/retention.json) · [December 11 follow-up](https://github.com/lucronn/sdcp/issues/85)
+
 ## A flower on the last move
 
 My maze player had five moves of charge left. On the first visit it had seen where three flowers went. On the second, it used those pictures to turn right. Two seconds later, my installed player was out of charge. The trial caught a flower on its last move and had eleven charge to spend. [Watch the two players side by side](benchmarks/practice-score-references/flower-retries/the-flower-on-the-last-move.mp4) · [See both screens at the catch](benchmarks/practice-score-references/flower-retries/one-move-left.jpg)

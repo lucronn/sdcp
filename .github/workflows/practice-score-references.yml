@@ -6,6 +6,7 @@ on:
     paths: &inputs
       - 'benchmarks/practice-score-references/**'
       - 'benchmarks/submission-output/public-roster/mac-public.tar.xz'
+      - 'benchmarks/maze-bank-stairs/nearby-flower/exact-reader/independent/exit-reserve/short-rescue/three-move-detour/food-value/*.tar.xz'
       - '.github/workflows/practice-score-references.yml'
   push:
     paths: *inputs
@@ -23,6 +24,11 @@ jobs:
           sparse-checkout: |
             /benchmarks/practice-score-references/
             /benchmarks/submission-output/public-roster/mac-public.tar.xz
+            /benchmarks/maze-bank-stairs/nearby-flower/exact-reader/independent/exit-reserve/short-rescue/three-move-detour/food-value/april-11-priced.tar.xz
+            /benchmarks/maze-bank-stairs/nearby-flower/exact-reader/independent/exit-reserve/short-rescue/three-move-detour/food-value/june-08-priced.tar.xz
+            /benchmarks/maze-bank-stairs/nearby-flower/exact-reader/independent/exit-reserve/short-rescue/three-move-detour/food-value/june-19-candidate.tar.xz
+            /benchmarks/maze-bank-stairs/nearby-flower/exact-reader/independent/exit-reserve/short-rescue/three-move-detour/food-value/december-11-candidate.tar.xz
+            /benchmarks/maze-bank-stairs/nearby-flower/exact-reader/independent/exit-reserve/short-rescue/three-move-detour/food-value/december-holdout-candidate.tar.xz
       - name: Rebuild the selected notebook and read the archived score evidence
         working-directory: benchmarks/practice-score-references
         run: |
@@ -53,3 +59,14 @@ jobs:
             sudo apt-get install -y ffmpeg
           fi
           "$py" recordings.py
+      - name: Check the remembered crossing against the maze pictures and four regular games
+        working-directory: benchmarks/practice-score-references/flower-retries/exit-charge
+        run: |
+          py="$RUNNER_TEMP/reference-env/bin/python"
+          src="$RUNNER_TEMP/crossing-source"
+          "$py" prepare.py "$RUNNER_TEMP/source.tar.gz" "$src" "$RUNNER_TEMP/crossing.ipynb"
+          (cd "$src" && "$py" -m unittest discover -s tests -p 'test_crossing_routes.py')
+          "$py" measure.py --source "$src"
+          "$py" camera.py --source "$src"
+          "$py" repeat.py --source "$src"
+          "$py" history.py --source "$src"
