@@ -12,6 +12,8 @@ Release events originate at their tags. A notification starts a fresh build on t
 
 Run `python3 site/sync_desktop_demos.py ../sdcp` in the publishing checkout to import the screen-to-action and dispatch demos, original fixture recordings, and research replays listed in `benchmarks/research-replays/measurements.json`. The same command picks up each prepared practice video under `artifacts/linkedin/`, including complete runs in subdirectories. Use `--check` to compare the published files with the originals. Link the recordings and the measurement from the corresponding entry in `PROGRESS.md` before pushing.
 
+The release inventory reads every asset page for each public release. The GitHub work tab includes formal milestones and open issues.
+
 The importer also checks the SHA-256 of each frozen desktop trial in [the archive manifest](../benchmarks/desktop-demos/archive-recordings.json) before copying its video next to its scorecard. The file-manager and document-lookup studies include the unsuccessful attempts.
 
 To build locally, use Python 3.11 or newer, GitHub CLI with public repository access, and FFmpeg with ffprobe. From the repository root, install `site/requirements.txt` into a virtual environment and run:

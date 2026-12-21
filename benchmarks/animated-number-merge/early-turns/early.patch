@@ -1,0 +1,184 @@
+--- agent.py
++++ agent.py
+@@ -5123,14 +5123,112 @@
+     return best[1] if best else None
+
+
++def tile_color_distance(left, right):
++    return max(abs(a - b) for a, b in zip(left, right))
++
++
++def slide_crossings(image, geometry, board, direction):
++    """Sample separators and the empty cells immediately beyond moving tiles."""
++    x, y, dx, dy, size = geometry
++    ux, uy = ((1, 0), (0, 1), (-1, 0), (0, -1))[direction]
++    pitch = dx if ux else dy
++    crossings = []
++    for index, rank in enumerate(board):
++        col, row = index % 4, index // 4
++        if not rank or not (0 <= col + ux < 4 and 0 <= row + uy < 4):
++            continue
++        if board[index + ux + 4 * uy]:
++            continue
++        a, b = x + col * dx, y + row * dy
++        samples = []
++        for side in (-.24 * size, .24 * size):
++            sx, sy = a - uy * side, b + ux * side
++            face = image.getpixel((round(sx + ux * .24 * size), round(sy + uy * .24 * size)))
++            for along in (.50 * pitch, .68 * pitch):
++                point = (round(sx + ux * along), round(sy + uy * along))
++                if tile_color_distance(image.getpixel(point), face) >= 16:
++                    samples.append((point, face))
++        if len(samples) == 4:
++            crossings.append(tuple(samples))
++    return crossings
++
++
++def possible_merge_spawns(board):
++    return tuple(board[:i] + (rank,) + board[i + 1:]
++                 for i, value in enumerate(board) if not value for rank in (1, 2))
++
++
++def unanimous_merge_turn(board, direction):
++    moved, _ = slide_move(board, direction)
++    if moved == board:
++        return None
++    possibilities = possible_merge_spawns(moved)
++    common = None
++    for child in possibilities:
++        choice = merge_direction(child)
++        if choice is None or common is not None and choice != common:
++            return None
++        common = choice
++    return (common, possibilities) if common is not None else None
++
++
++def matches_merge_spawn(moved, observed):
++    changes = [(a, b) for a, b in zip(moved, observed) if a != b]
++    return len(changes) == 1 and changes[0] in ((0, 1), (0, 2))
++
++
++def merge_receipt(obs, tool):
++    receipt = getattr(obs, 'last_action', None) or {}
++    return (receipt.get('ok') is True and receipt.get('tool') == tool
++            and receipt.get('frame') == obs.frame
++            and not any(receipt.get(k) for k in ('error', 'notice', 'dropped', 'replaced')))
++
++
++@dataclass
++class SlideInMotion:
++    board: tuple
++    direction: int
++    frame: int
++    grid: int
++    image_size: tuple
++    anchors: tuple
++    crossings: tuple
++    acknowledged: bool = False
++
++    @classmethod
++    def watch(cls, image, geometry, board, direction, obs):
++        grid = (getattr(obs, 'info', None) or {}).get('grid_frames')
++        frame = getattr(obs, 'frame', None)
++        if not isinstance(grid, int) or grid <= 0 or frame is None or geometry is None:
++            return None
++        x, y, dx, dy, _ = geometry
++        corners = [(round(x + i * dx), round(y + j * dy))
++                   for i in (-.5, 3.5) for j in (-.5, 3.5)]
++        if any(not (0 <= a < image.width and 0 <= b < image.height) for a, b in corners):
++            return None
++        crossings = slide_crossings(image, geometry, board, direction)
++        if not crossings:
++            return None
++        anchors = tuple((p, image.getpixel(p)) for p in corners)
++        return cls(board, direction, frame, grid, image.size, anchors, tuple(crossings))
++
++    def crossed(self, image):
++        if image.size != self.image_size or any(
++                tile_color_distance(image.getpixel(p), color) > 10 for p, color in self.anchors):
++            return False
++        return any(all(tile_color_distance(image.getpixel(p), color) <= 10 for p, color in crossing)
++                   for crossing in self.crossings)
++
++
+ class SlidingPuzzle:
+     def __init__(self, keys):
+         self.keys = keys
+         self.geometry = self.last_board = None
+         self.confirmed_geometry = self.pending_recovery = None
+         self.last_press = -1.
+-
+-    def decide(self, image, now):
++        self.motion = self.settling = None
++
++    def observed_board(self, image, now):
+         if self.geometry:
+             board = sliding_board(image, self.geometry)
+         else:
+@@ -5144,18 +5242,55 @@
+                 previous = self.pending_recovery
+                 self.pending_recovery = (board, now)
+                 if previous is None or previous[0] != board or not 0 < now - previous[1] <= .25:
+-                    return 'skip', {}
++                    return None
+                 self.geometry = self.confirmed_geometry
+         self.pending_recovery = None
++        if board is not None:
++            self.confirmed_geometry = self.geometry
++        return board
++
++    def early_turn(self, image, board, obs, now):
++        motion = self.motion
++        if not motion:
++            return None
++        frame = getattr(obs, 'frame', None)
++        if frame == motion.frame + motion.grid:
++            if board == motion.board and merge_receipt(obs, 'press_key'):
++                motion.acknowledged = True
++                return None
++        self.motion = None
++        if (frame != motion.frame + 2 * motion.grid or not motion.acknowledged
++                or board is not None or self.pending_recovery is not None or now - self.last_press > .55
++                or not merge_receipt(obs, 'skip') or not motion.crossed(image)):
++            return None
++        turn = unanimous_merge_turn(motion.board, motion.direction)
++        if turn is None:
++            return None
++        direction, middle = turn
++        self.settling = (now, middle, direction)
++        return direction
++
++    def decide(self, image, now, obs=None):
++        board = self.observed_board(image, now)
++        early = self.early_turn(image, board, obs, now)
++        if early is not None:
++            return 'press_key', {'key': self.keys[early]}
+         if board is None:
+             return 'skip', {}
+-        self.confirmed_geometry = self.geometry
++        if self.settling is not None:
++            sent, middle, direction = self.settling
++            if now - sent < .85:
++                if board in middle or not any(matches_merge_spawn(slide_move(child, direction)[0], board)
++                                              for child in middle):
++                    return 'skip', {}
++            self.settling = None
+         if board == self.last_board and now - self.last_press < .6:
+             return 'skip', {}
+         direction = slide_direction(board)
+         if direction is None:
+             return 'skip', {}
+         self.last_board, self.last_press = board, now
++        self.motion = SlideInMotion.watch(image, self.geometry, board, direction, obs)
+         return 'press_key', {'key': self.keys[direction]}
+
+
+@@ -5617,7 +5752,7 @@
+         if self.flood:
+             return self.flood.decide(image, obs, component_boxes)
+         if self.sliding:
+-            return self.sliding.decide(image, now)
++            return self.sliding.decide(image, now, obs)
+         if self.runner:
+             return self.runner.decide(image, obs)
+         if self.puzzle:

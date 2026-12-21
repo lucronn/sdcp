@@ -428,7 +428,7 @@ def render_site(out, entries, media, milestones, issues, commit):
         work="".join(work),
         n_milestones=len(entries),
         n_videos=len(media),
-        n_issues=len(issues),
+        n_work_items=len(work),
         refreshed=datetime.now(UTC).strftime("%d %b %Y"),
         sha=commit[:7],
         commit=commit,
@@ -478,6 +478,13 @@ def build(out, metadata):
     commit = cmd("git", "rev-parse", "HEAD").strip()
     entries = journal()
     releases = api("releases", "releases?per_page=100", metadata)
+    for release in releases:
+        if release["draft"]:
+            continue
+        number = release["id"]
+        name = f"assets-{number}"
+        if metadata is None or (metadata / (name + ".json")).exists():
+            release["assets"] = api(name, f"releases/{number}/assets?per_page=100", metadata)
     milestones = api("milestones", "milestones?state=all&per_page=100", metadata)
     issues = [
         i

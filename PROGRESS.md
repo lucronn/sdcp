@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Choosing the next arrow while the tiles are moving
+
+At 35.0 seconds in a saved 2048 game, a new tile could land in six squares. Whether it was a 2 or a 4, the best next move was Right. The live player waited until 35.2 seconds to press it. I found **54 turns** across two games where the screen showed enough to choose **200 ms earlier**. All 54 matched the next arrow the player actually sent. [Watch the 13-second replay](benchmarks/animated-number-merge/early-turns/two-tenths.mp4) · [All 54 decisions and the frozen player](benchmarks/animated-number-merge/early-turns/) · [Live-test registration](https://github.com/lucronn/sdcp/issues/70#issuecomment-7902574172)
+
 ## 2048 on a second starting board
 
 At **2:11**, both players saw the same board. The installed player waited. The repair pressed Left and went on to score **11,444 points**. The installed player finished at **4,020**. I kept the existing notebook because the control missed one scheduled turn. The repair answered all 1,799 and restored the grid six times. [Watch the 23-second comparison](benchmarks/animated-number-merge/second-board/second-board.mp4) · [Both scorecards and all four games](benchmarks/animated-number-merge/second-board/) · [Experiment record](https://github.com/lucronn/sdcp/issues/70)

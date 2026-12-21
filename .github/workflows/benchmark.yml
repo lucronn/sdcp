@@ -459,6 +459,8 @@ jobs:
           "$py" stall.py "$RUNNER_TEMP/grid-recovery" --check recovery
           "$py" agreed_moves.py "$RUNNER_TEMP/grid-recovery" recovery --check second-board/animation/first-board.json > /dev/null
           "$py" agreed_moves.py "$RUNNER_TEMP/grid-recovery" second-board/recovery --check second-board/animation/second-board.json > /dev/null
+          "$py" early-turns/frozen.py "$RUNNER_TEMP/early-merge"
+          PYTHONPATH="$RUNNER_TEMP/early-merge" "$py" -m unittest discover -s early-turns -p 'test_early_merge.py'
       - name: Replay the floor 53 exit and floor 54 charge
         run: |
           study=benchmarks/maze-bank-stairs

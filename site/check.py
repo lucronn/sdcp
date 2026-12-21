@@ -15,9 +15,12 @@ class Document(HTMLParser):
         self.ids = set()
         self.links = []
         self.featured = []
+        self.work_tab = None
 
     def handle_starttag(self, tag, attributes):
         attrs = dict(attributes)
+        if tag == "a" and attrs.get("data-section") == "open-work":
+            self.work_tab = ""
         if tag == "a" and "featured" in attrs.get("class", "").split():
             self.featured.append(attrs.get("data-play"))
         if "id" in attrs:
@@ -29,12 +32,23 @@ class Document(HTMLParser):
             if attr in attrs:
                 self.links.append((attr, attrs[attr]))
 
+    def handle_data(self, data):
+        if self.work_tab is not None:
+            self.work_tab += data
+
+    def handle_endtag(self, tag):
+        if tag == "a" and self.work_tab is not None:
+            self.work_label = self.work_tab.strip()
+            self.work_tab = None
+
 
 def check(root):
     catalog = json.loads((root / "catalog.json").read_bytes())
     document = Document()
     document.feed((root / "index.html").read_text())
     entries, films = catalog["milestones"], catalog["recordings"]
+    work_count = len(catalog["open_issues"]) + len(catalog["github_milestones"])
+    assert document.work_label == f"GitHub work {work_count}"
     assert [(e["id"], e["title"]) for e in entries] == [
         (e["id"], e["title"]) for e in journal()
     ]
