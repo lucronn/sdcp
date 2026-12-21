@@ -109,3 +109,4 @@ jobs:
           tar -xzf practice-source.tar.gz -C "$src"
           (cd "$src" && "$py" build_submission.py "$RUNNER_TEMP/last-return.ipynb" && "$py" -m unittest discover -s tests -p 'test_last_chase_exit.py')
           test "$(sha256sum "$RUNNER_TEMP/last-return.ipynb" | cut -d' ' -f1)" = "$(jq -r '."rebuilt.ipynb".sha256' identity.json)"
+          "$py" live_december.py --source "$src"

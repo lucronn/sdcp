@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## One move to the stairs
+
+The two notebooks gave the same first **1,910 replies**. With two charge on floor 30, the previous player went down toward a battery three moves away. The revision went left onto the stairs. At **6:22.6** the screen showed floor 31 and **1,302 points**. [Watch the 12-second comparison](benchmarks/maze-last-return/one-move-to-the-stairs.mp4) · [See the decision in the full game](benchmarks/maze-last-return/full-december.mp4#t=382) · [Check the score and original game pictures](benchmarks/maze-last-return/)
+
+The ten-minute best went from **1,260 to 1,302**. The candidate answered all **2,999** scheduled turns. The other dated boards, four regular games and the rebuilt repeat determine whether this notebook is selected. [Jump to the best score](benchmarks/maze-last-return/full-december.mp4#t=382.4) · [Follow the experiment](https://github.com/lucronn/sdcp/issues/86)
+
 ## Eight charge and a battery nine moves away
 
 My maze player ran out of charge on two boards. In one room it had **eight charge and a battery six moves away**. In the other, the battery was **nine moves away**. The second room had an actual battery problem. I taught the player to remember the difference on its next attempt. [Watch the 27-second comparison](benchmarks/practice-score-references/flower-retries/exit-charge/second-arrow/spare-charge/eight-charge.mp4) · [Watch the final moves to 1,260](benchmarks/practice-score-references/flower-retries/exit-charge/second-arrow/spare-charge/the-last-few-moves.mp4) · [Compare the two entrances](benchmarks/practice-score-references/flower-retries/exit-charge/second-arrow/spare-charge/two-entrances.jpg)

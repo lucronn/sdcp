@@ -4,7 +4,15 @@ On floor 30 the player had **1,260 points, 42 food and two charge**. The stairs 
 
 I changed how this retry handles its last two or three moves. If the first step still puts a battery or a moving flower within reach, it keeps chasing. Otherwise it takes an adjacent exit when the next floor is worth at least as many points as another flower. The check uses the walls, the pictured pickups and the charge left. [Player change](player.patch) · [Reachability tests](test_last_chase_exit.py)
 
-On the December recording the new notebook matched the first **1,910** replies, then sent Left on the pictured decision at 6:22.2. It matched all **17,994 replies** on six other ten-minute recordings. Those replays establish which move changes. A new game has to show whether the player reaches the next floor. The registered trial requires more than 1,260, retention on four other boards, the four regular games and a repeat. [Archived comparisons](archive.json) · [Live experiment](https://github.com/lucronn/sdcp/issues/86)
+On the December recording the new notebook matched the first **1,910** replies, then sent Left on the pictured decision at 6:22.2. It matched all **17,994 replies** on six other ten-minute recordings. Those replays establish which move changes. The fresh game below checks the changed reply. The registered trial requires more than 1,260, retention on four other boards, the four regular games and a repeat. [Archived comparisons](archive.json) · [Live experiment](https://github.com/lucronn/sdcp/issues/86)
+
+## The fresh December game
+
+The two notebooks gave the same first **1,910 replies**. With two charge on floor 30, the previous player went down toward a battery three moves away. The revision went left onto the stairs. At **6:22.6** the screen showed floor 31 and **1,302 points**. The ten-minute best went from **1,260 to 1,302**. The candidate answered all **2,999** scheduled turns. The other dated boards, four regular games and the rebuilt repeat determine whether this notebook is selected. [Side-by-side recording](one-move-to-the-stairs.mp4) · [Full original game](full-december.mp4) · [Best score picture](december-best.jpg) · [Timing and results](fresh-december.json)
+
+[First pictured arrival on the next floor](next-floor.jpg) · [Original gateway records](december.tar.xz) · [Pictures around the turn](exit-pictures.tar.xz)
+
+Run `python live_december.py --source /path/to/unpacked-practice-source` to read both scorecards and check the recorded pixels and controls.
 
 ## Reproduce the archived moves
 
