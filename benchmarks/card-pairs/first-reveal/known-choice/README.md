@@ -14,6 +14,12 @@ The scorer verified 2 of 5 pairs on C and 4 of 5 on D. The release test required
 
 The match scorer requires two clicked cards with matching printed faces, followed by two empty squares. The chooser time is the first of two pictures whose central three quarters match the opening chooser pixel for pixel. These report different observations. The organizer supplied no raw score for this anonymous practice fixture. [Scoring code](verify_guard.py) · [Fixture and original artwork credits](../../deck-choice/) · [Notebook source change](guard.patch)
 
+## Four pairs the scorer missed
+
+After the release decision I checked the uncredited pairs in the revised player’s original pictures. On C, two buses, two ambulances and two trains appeared together and then left empty squares. On D, another pair of buses did the same. The scorer rejected the face comparison on two consecutive pictures for every pair shown here. The registered counts were two on C and four on D. [Original photograph IDs and times](uncredited-prints.json) · [Reproduce the crops](check_prints.py)
+
+![Four matching vehicle prints and the same squares after each pair disappeared](uncredited-prints.png)
+
 ## Reproduce
 
 Use Python 3.12 or newer with NumPy, Pillow, Polars, FFmpeg, ffprobe, a C compiler and libjpeg development headers. From this directory, `python rebuild_guard.py` rebuilds the two successive trial notebooks and checks their exact bytes. Run `python verify_guard.py` to reconstruct the scorecards and release decision and `python film_guard.py` to compare the film against the original pictures. The captures retain each same-seed release and store only missing JPEGs in the corresponding trial. [Original release A](../parent-a/capture.tar.gz) · [Revised A](trial-a/capture.tar.gz) · [Release C](parent-c/capture.tar.gz) · [Revised C](trial-c/capture.tar.gz) · [Release D](parent-d/capture.tar.gz) · [Revised D](trial-d/capture.tar.gz)
