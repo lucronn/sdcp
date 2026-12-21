@@ -1265,6 +1265,14 @@ Individual attempts cover the [prison to armory](https://github.com/lucronn/sdcp
 
 The agent started a fresh game of *Return to Castle Wolfenstein* on the Linux desktop and reached the level selector in **1 hour 12 minutes**. It used route practice and restored checkpoints earned during this run. The model adjusted the route between attempts. The last 95 seconds show the final door, the fade and the selector. The recorder repeated the last picture during capture gaps. [Watch the finish](https://github.com/lucronn/sdcp/releases/download/native-game-checkpoint-run/continuous-finish.mp4) · [Watch the full run with retries](https://github.com/lucronn/sdcp/releases/download/native-game-checkpoint-run/continuous-playthrough.mp4) · [Recorded result and capture details](benchmarks/native-game-finish/result.json) · [Final game screen](benchmarks/native-game-finish/selector.png)
 
+## Measuring a 12-pixel camera turn
+
+I asked SDCP for 12 pixels of movement. A separate recorder measured **12.5 pixels**. Across six matched camera turns, a reader that checked three narrow rows first requested **39% fewer pixels**. Both versions finished five of six turns and sent 18 mouse movements. On three fresh native turns the new reader finished one. [Watch the turn in slow motion](benchmarks/desktop-demos/camera-turns/native-turn-slow.mp4) · [Original native monitor](benchmarks/desktop-demos/camera-turns/native-monitor.mp4) · [Browser monitor](benchmarks/desktop-demos/camera-turns/browser-monitor.mp4) · [Measurements and test conditions](benchmarks/desktop-demos/camera-turns/)
+
+## Following a delivery route across two windows
+
+Two words in the register named a route. The agent found that route in a second window and read the answer, **Silver**, after eleven scroll inputs. In a separate dispatch run, the pass changed after staging. The agent reread it and withheld the handoff. [Watch the document lookup](benchmarks/desktop-demos/camera-turns/document-lookup.mp4) · [Watch the changed dispatch pass](benchmarks/desktop-demos/camera-turns/revised-dispatch.mp4) · [Both archived outcomes](benchmarks/desktop-demos/camera-turns/measurements.json)
+
 ## Following a lookup from a text editor into a browser
 
 I gave the agent a name to find in Mousepad. The matching line told it what to look up in Chromium. In the first six assignments it answered five and stopped once when it couldn't confirm that the page had scrolled. After a change to how it read letters on nearby lines, it answered **all six fresh assignments** on the first try. The median time from the first model request to the answer was **22.9 seconds**. [Watch a completed lookup](benchmarks/desktop-demos/document-lookups/group-2-styled-page-1.mp4) · [Watch the earlier stop](benchmarks/desktop-demos/document-lookups/group-1-styled-page-1.mp4) · [All 12 recordings and both scorecards](benchmarks/desktop-demos/document-lookups/)
