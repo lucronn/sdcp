@@ -21,7 +21,8 @@ def pack(work, dest, names):
                 output.add(folder / 'race-peak.jpg', f'{name}/race-peak.jpg', recursive=False)
             for line in (folder / 'packets.jsonl').read_text().splitlines():
                 row = json.loads(line)
-                for digest in [*(v for _, v in row['frames']), row['image']]:
+                keys = [key for group in ('frames', 'history') for _, key in row.get(group, ())]
+                for digest in [*keys, row['image']]:
                     if digest in seen:
                         continue
                     src = folder / 'pictures' / (digest + '.jpg')

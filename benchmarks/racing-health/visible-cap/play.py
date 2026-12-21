@@ -2,11 +2,12 @@
 import argparse
 import os
 from datetime import date
-from hashlib import sha256
 import json
 from pathlib import Path
 import sys
 from types import SimpleNamespace
+
+from race_packets import Recorder
 
 def play(args):
     sys.path.insert(0, str(args.project))
@@ -16,19 +17,9 @@ def play(args):
         os.environ.update(GGA_ROOT=str(kit), GGA_HEADLESS='1', GGA_GAMES='off_line', GGA_MINUTES=str(args.seconds/60))
         from kaggle_evaluation import gga_gateway
         original = gga_gateway.GGAGateway._observation_request
-        pictures, packets = {}, []
-        def retain(jpeg):
-            value = bytes(jpeg)
-            digest = sha256(value).hexdigest()
-            pictures.setdefault(digest,value)
-            return digest
+        recording = Recorder()
         def observed(gateway, packet, tools):
-            row = {k:packet[k] for k in ('frame','elapsed_s','program','held','last_action')}
-            row['image'] = retain(packet['image'])
-            row['frames'] = [[t, retain(b)] for t,b in packet['frames']]
-            if not packets:
-                row['info'] = packet['info']
-            packets.append(row)
+            recording.observe(packet, tools)
             return original(gateway,packet,tools)
         gga_gateway.GGAGateway._observation_request = observed
         try:
@@ -40,9 +31,9 @@ def play(args):
             if args.output.is_dir():
                 folder=args.output/'pictures'
                 folder.mkdir()
-                for digest,data in pictures.items():(folder/(digest+'.jpg')).write_bytes(data)
+                for digest,data in recording.pictures.items():(folder/(digest+'.jpg')).write_bytes(data)
                 with (args.output/'packets.jsonl').open('x') as out:
-                    for row in packets:print(json.dumps(row,separators=(',',':')),file=out)
+                    for row in recording.rows:print(json.dumps(row,separators=(',',':')),file=out)
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
