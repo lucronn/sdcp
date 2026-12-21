@@ -1,0 +1,60 @@
+name: Play the released notebook in the original animated 2048 on Linux
+on:
+  workflow_dispatch:
+  push:
+    branches: [full-animated-2048-linux]
+    paths:
+      - '.github/workflows/animated-2048-linux.yml'
+      - 'benchmarks/animated-number-merge/linux-release/play_linux.py'
+      - 'benchmarks/animated-number-merge/linux-release/score_linux.py'
+      - 'benchmarks/animated-number-merge/linux-release/sources.json'
+permissions:
+  contents: read
+jobs:
+  play:
+    name: Twelve-minute game on the ${{ matrix.board }} board
+    strategy:
+      fail-fast: false
+      matrix:
+        board: [comparison, fresh]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /benchmarks/animated-number-merge/linux-release/
+            /benchmarks/animated-number-merge/fixture.json
+            /benchmarks/animated-number-merge/benchmark.py
+            /benchmarks/animated-number-merge/check.py
+            /benchmarks/animated-number-merge/score.py
+            /benchmarks/animated-number-merge/score-strips/
+            /benchmarks/animated-number-merge/earlier-games.tar.xz
+            /benchmarks/animated-number-merge/early-turns/full-board/banner.py
+            /benchmarks/animated-number-merge/early-turns/full-board/pictures.py
+            /benchmarks/unfamiliar-paddle/play.py
+            /benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install the organizer and image dependencies
+        run: |
+          sources=/etc/apt/sources.list.d/ubuntu.sources
+          if [ ! -f "$sources" ]; then sources=/etc/apt/sources.list; fi
+          sudo apt-get -o Dir::Etc::sourcelist="$sources" -o Dir::Etc::sourceparts=- update -qq
+          sudo apt-get install -y libjpeg-dev fonts-dejavu-core fonts-liberation
+          python -m pip install -r benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
+          python -m playwright install --only-shell chromium
+      - name: Play through the organizer and compare the original observations
+        run: python -u benchmarks/animated-number-merge/linux-release/play_linux.py "$RUNNER_TEMP/animated" "${{ matrix.board }}"
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: animated-2048-${{ matrix.board }}
+          path: |
+            ${{ runner.temp }}/animated/originals.tar.gz
+            ${{ runner.temp }}/animated/originals.sha256
+            ${{ runner.temp }}/animated/result.json
+            ${{ runner.temp }}/animated/gateway.log
+          if-no-files-found: warn
