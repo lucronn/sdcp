@@ -1,0 +1,139 @@
+--- a/agent.py
++++ b/agent.py
+@@ -6170,7 +6170,8 @@
+             return self.crates.decide(obs)
+         if self.cards:
+             image = self.cards.thumbnail(obs.image, game_thumbnail)
+-            return self.cards.act(image, obs, component_boxes, label_shapes, label_shape, label_error)
++            return self.cards.act(image, obs, component_boxes, label_shapes, label_shape, label_error,
++                                  decode=game_thumbnail)
+         if self.blocks:
+             if self.opening:
+                 opening = self.enter(obs, game_thumbnail(obs.image, 256), now)
+--- a/card_pairs.py
++++ b/card_pairs.py
+@@ -1,6 +1,7 @@
+ """Play a documented card-pair board from the backs and faces seen on screen."""
+
+ import re
++from io import BytesIO
+
+ from PIL import Image, ImageChops, ImageFilter
+
+@@ -355,7 +356,37 @@
+             remaining[0] if remaining else None,
+         )
+
+-    def act(self, image, obs, components, label_shapes, label_shape, label_error):
++    def remember_brief_partner(self, obs, current, stable, decode):
++        if len(self.turn) != 2 or decode is None:
++            return
++        a, b = self.turn
++        if a not in stable or b in self.memory:
++            return
++        face = current[b]
++        if (difference(face, self.backs[b]) <= 23 or np.ptp(face, axis=(0, 1)).max() <= 24
++                or face_difference(current[a], face) >= 17):
++            return
++        frames = getattr(obs, "frames", ())
++        if len(frames) < 2:
++            return
++        (earlier, jpeg), (now, latest) = frames[-2:]
++        if (abs(now - obs.elapsed_s) > 1e-6 or not self.acted < earlier < now
++                or not 0.025 <= now - earlier <= 0.075 or latest != obs.image):
++            return
++        # Confirm both printed faces before either card begins its exit animation.
++        try:
++            with Image.open(BytesIO(jpeg)) as picture:
++                if picture.size != (obs.info["width"], obs.info["height"]):
++                    return
++            previous = decode(jpeg, self.shape[0])
++        except (OSError, ValueError):
++            return
++        if previous.size != self.shape:
++            return
++        if all(difference(sample(previous, self.layout[i]), current[i]) < 7 for i in (a, b)):
++            self.memory[b] = face
++
++    def act(self, image, obs, components, label_shapes, label_shape, label_error, *, decode=None):
+         wait = "skip", {}
+         now = obs.elapsed_s
+         if self.shape is not None and self.shape != image.size:
+@@ -492,6 +523,7 @@
+             ):
+                 stable.add(i)
+                 self.memory[i] = face
++        self.remember_brief_partner(obs, current, stable, decode)
+         self.previous = current
+         # The board accepted another card while the previous two stayed up.
+         if self.retained and stable and retained.isdisjoint(covered):
+--- /dev/null
++++ b/tests/test_card_witness.py
+@@ -0,0 +1,67 @@
++import unittest
++from io import BytesIO
++from types import SimpleNamespace
++
++from PIL import Image, ImageDraw
++
++from agent import game_thumbnail
++from card_pairs import CardPairs, sample
++
++
++class BriefPartnerTest(unittest.TestCase):
++    def setUp(self):
++        self.board = Image.new("RGB", (128, 64), "#354247")
++        self.boxes = [(0, 0, 64, 64), (64, 0, 128, 64)]
++        self.reader = CardPairs()
++        self.reader.turn = [0, 1]
++        self.reader.acted = 0.8
++        self.reader.layout = self.boxes
++        self.reader.shape = self.board.size
++        self.reader.backs = [sample(self.board, box) for box in self.boxes]
++        draw = ImageDraw.Draw(self.board)
++        for x in (0, 64):
++            draw.rectangle((x + 8, 8, x + 55, 55), fill="#1379ac")
++            draw.ellipse((x + 16, 16, x + 47, 47), fill="white")
++        self.latest = self.jpeg(self.board)
++        current = game_thumbnail(self.latest, 128)
++        self.faces = [sample(current, box) for box in self.boxes]
++        self.reader.memory[0] = self.faces[0]
++
++    @staticmethod
++    def jpeg(picture):
++        out = BytesIO()
++        picture.save(out, format="JPEG", quality=90)
++        return out.getvalue()
++
++    def observe(self, older, *, earlier=0.95, stable=(0,), latest=None):
++        observation = SimpleNamespace(frames=[(earlier, older), (1.0, self.latest if latest is None else latest)],
++                                      image=self.latest, elapsed_s=1.0, info={"width":128, "height":64})
++        self.reader.remember_brief_partner(observation, self.faces, set(stable), game_thumbnail)
++
++    def test_two_pictured_faces_are_remembered_without_finishing_the_turn(self):
++        self.observe(self.latest)
++        self.assertIs(self.reader.memory[1], self.faces[1])
++        self.assertEqual(self.reader.turn, [0, 1])
++        self.assertFalse(self.reader.finished)
++
++    def test_changed_artwork_and_missing_first_face_supply_no_memory(self):
++        for x in (0, 64):
++            different = self.board.copy()
++            ImageDraw.Draw(different).rectangle((x+9, 9, x+54, 54), fill="black")
++            self.observe(self.jpeg(different))
++            self.assertNotIn(1, self.reader.memory)
++        self.observe(self.latest, stable=())
++        self.assertNotIn(1, self.reader.memory)
++
++    def test_stale_preclick_resized_and_unrelated_packets_supply_no_memory(self):
++        for earlier in (0.8, 0.9, 1.0, 1.05):
++            self.observe(self.latest, earlier=earlier)
++            self.assertNotIn(1,self.reader.memory)
++        self.reader.acted = 0.97
++        self.observe(self.latest)
++        self.assertNotIn(1,self.reader.memory)
++        self.reader.acted = 0.8
++        self.observe(self.jpeg(self.board.resize((256, 128))))
++        self.observe(self.latest, latest=b"another picture")
++        self.observe(b"")
++        self.assertNotIn(1,self.reader.memory)

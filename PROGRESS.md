@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Remembering a match between decisions
+
+My old player found **two of five pairs** and spent the rest of the minute looking at six face-down cards. The revised player cleared the same shuffle in **32.4 seconds**. It used two pictures 50 milliseconds apart to remember a match that disappeared between decisions. [Watch both players for 15 seconds](benchmarks/card-pairs/brief-faces/same-shuffle.mp4) · [Original minute](benchmarks/card-pairs/brief-faces/parent-known/replay.mp4) · [Revised minute](benchmarks/card-pairs/brief-faces/trial-known/replay.mp4#t=30.4)
+
+On the separately seeded shuffle the previous player found **1 of five** and the revision found **5 of five**. Its fifth match cleared at **33.4 seconds**. I selected the revision for the Mac contest notebook. [Original fresh game](benchmarks/card-pairs/brief-faces/parent-fresh/replay.mp4) · [Revised fresh game](benchmarks/card-pairs/brief-faces/trial-fresh/replay.mp4) · [Scores and release decision](benchmarks/card-pairs/brief-faces/) · [Trial record](https://github.com/lucronn/sdcp/issues/90)
+
 ## A fresh shuffle for the faster card reader
 
 On a new shuffle the notebook cleared **2 of five pairs**. The last match I could verify was at **21.6 seconds**. Both frozen notebooks reproduced all **299 controls** from those game pictures. [Watch the original game](benchmarks/card-pairs/color-borders/live/fresh-shuffle.mp4) · [Jump to the last verified match](benchmarks/card-pairs/color-borders/live/fresh-shuffle.mp4#t=20.1)

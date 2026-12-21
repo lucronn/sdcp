@@ -1,0 +1,61 @@
+name: Verify the two card shuffles
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: &files
+      - 'benchmarks/card-pairs/brief-faces/**'
+      - 'benchmarks/card-pairs/color-borders/game_film.py'
+      - 'benchmarks/card-pairs/color-borders/check_game_film.py'
+      - 'benchmarks/card-pairs/color-borders/live/fresh-card-inputs.tar.gz'
+      - 'benchmarks/card-pairs/picture-reuse/align_faces.py'
+      - 'benchmarks/card-pairs/deck-choice/playing/pictured_matches.py'
+      - 'benchmarks/card-pairs/deck-choice/playing/opening-only/finish.jpg'
+      - 'benchmarks/maze-last-return/practice-source.tar.gz'
+      - 'benchmarks/maze-last-return/selection.json'
+      - 'benchmarks/maze-last-return/regular.tar.xz'
+      - 'benchmarks/practice-score-references/flower-retries/regular.py'
+      - 'benchmarks/practice-score-references/flower-retries/score.py'
+      - 'site/fonts/*'
+      - '.github/workflows/card-face-witness.yml'
+  push:
+    paths: *files
+permissions:
+  contents: read
+jobs:
+  original-games:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /benchmarks/card-pairs/brief-faces/
+            /benchmarks/card-pairs/color-borders/game_film.py
+            /benchmarks/card-pairs/color-borders/check_game_film.py
+            /benchmarks/card-pairs/color-borders/live/fresh-card-inputs.tar.gz
+            /benchmarks/card-pairs/picture-reuse/align_faces.py
+            /benchmarks/card-pairs/deck-choice/playing/pictured_matches.py
+            /benchmarks/card-pairs/deck-choice/playing/opening-only/finish.jpg
+            /benchmarks/maze-last-return/practice-source.tar.gz
+            /benchmarks/maze-last-return/selection.json
+            /benchmarks/maze-last-return/regular.tar.xz
+            /benchmarks/practice-score-references/flower-retries/regular.py
+            /benchmarks/practice-score-references/flower-retries/score.py
+            /site/fonts/
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Rebuild the two frozen notebooks
+        working-directory: benchmarks/card-pairs/brief-faces
+        run: |
+          python -m pip install numpy Pillow polars
+          python verify_source.py . ../../..
+      - name: Score the original games and compare the recordings with their pictures
+        working-directory: benchmarks/card-pairs/brief-faces
+        run: |
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y ffmpeg
+          fi
+          python verify.py . ../../..
+          python comparison.py . ../../..
