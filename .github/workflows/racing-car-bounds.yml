@@ -25,6 +25,7 @@ jobs:
             /benchmarks/racing-health/paired-arrows/motion.py
             /benchmarks/racing-health/visible-cap/race_score.py
             /benchmarks/racing-health/visible-cap/race_digits.py
+            /benchmarks/racing-health/visible-cap/race_packets.py
             /benchmarks/numbered-tiles/exact-cell-reads/measure.py
             /benchmarks/numbered-tiles/exact-cell-reads/practice-source.tar.gz
             /benchmarks/numbered-tiles/exact-cell-reads/frozen.json
@@ -51,6 +52,10 @@ jobs:
           python -m pip install polars==2.2.0
           study=benchmarks/racing-health/car-ink-bounds
           python "$study/fresh-races/verify.py" benchmarks "$study/frozen.json" "$study/fresh-races/races.tar.xz" "$study/fresh-races/results.json"
+      - name: Check the published Linux endpoint replies against the original race requests
+        run: |
+          study=benchmarks/racing-health/car-ink-bounds
+          python "$study/complete-replay/verify.py" "$study/fresh-races/races.tar.xz" "$study/complete-replay/first-linux"
       - uses: actions/upload-artifact@v6
         if: always()
         with:

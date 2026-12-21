@@ -14,3 +14,5 @@ Each pair used the same practice seed and original organizer game. The trial wen
 [All four results](results.json) · [All original pictures, controls and Parquet files](races.tar.xz) · [Release decision](selection.json) · [Recheck the evidence](verify.py) · [Original CPU comparison](../)
 
 From this folder, run `python verify.py ../../.. ../frozen.json races.tar.xz results.json` with Pillow, numpy and polars installed. Original archive SHA-256: `a8f160869eb83529bc49e4f0a08e3cb698be0f24b0506376c737bc61a13ac7ca`.
+
+[Watch both live pairs and replay their requests through the downloaded notebook](../complete-replay/)
