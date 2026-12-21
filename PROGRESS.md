@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Keeping sight of a shield through a passing streak
+
+A green streak crossed beside a shield. The installed player turned away. I changed it to check the four white pixels still on screen. Across two fresh 90-second flights, the trial earned **$3,420** against **$3,290** and finished with **7 ships** against **4**. The trial passed the Mac comparison and advanced to a Linux repeat. [Watch the 16-second replay](benchmarks/flight-shield-centers/shield-recheck.mp4) · [Both flights and original pictures](benchmarks/flight-shield-centers/) · [Experiment record](https://github.com/lucronn/sdcp/issues/67)
+
 ## Reaching 352 maze points 108 seconds sooner
 
 After three attempts, I let the maze player reuse its best chase setting and try a different route through the batteries. It reached **352 points at 7:56.2** on its fourth attempt. The installed player took five attempts and reached 352 at **9:44.4**. Neither beat that score in ten minutes, so I kept the installed player. [Watch the 18-second comparison](benchmarks/maze-reserves/april-17-installed/retry-order/retry-comparison.mp4) · [Attempts, original pictures and scorecards](benchmarks/maze-reserves/april-17-installed/retry-order/) · [Score investigation](https://github.com/lucronn/sdcp/issues/33)

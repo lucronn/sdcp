@@ -1,0 +1,133 @@
+"""Pack original pictures once and independently verify the two matched flights."""
+import argparse
+from hashlib import sha256
+import json
+from pathlib import Path
+import sys
+import tarfile
+from tempfile import TemporaryDirectory
+
+import playback
+from inspect_centers import inspect
+
+HERE = Path(__file__).resolve().parent
+CASES = ("pilot", "holdout-a-parent", "holdout-a-candidate",
+         "holdout-b-candidate", "holdout-b-parent")
+RECORDS = ("practice.json", "turns.jsonl", "last-hud.json", "last-hud.jpg")
+
+
+def read_turns(folder):
+    return [json.loads(line) for line in (folder / "turns.jsonl").read_text().splitlines()]
+
+
+def pack(study, output):
+    seen = set()
+    with tarfile.open(output, "x:gz", compresslevel=2) as bundle:
+        observer = study / "project"
+        for source in sorted(observer.glob("practice*.py")):
+            bundle.add(source, "observer/" + source.name)
+        for name in ("submission_output.py", "jpeg_rows.py", "dungeon_attempts.py", "dungeon_feedback.py"):
+            bundle.add(observer / name, "observer/" + name)
+        for case in CASES:
+            folder = study / case
+            for name in RECORDS:
+                bundle.add(folder / name, "cases/" + case + "/" + name)
+            for row in read_turns(folder):
+                key = row["image_sha256"]
+                if key not in seen:
+                    image = folder / "decision-pictures" / (key + ".jpg")
+                    assert sha256(image.read_bytes()).hexdigest() == key
+                    bundle.add(image, "pictures/" + image.name)
+                    seen.add(key)
+
+
+def pair(cases, case, scores):
+    def commands(arm):
+        return read_turns(cases / (case + "-" + arm))
+    left, right = commands("parent"), commands("candidate")
+    matched = 0
+    first_change = None
+    for a, b in zip(left, right):
+        if (a["frame"], a["image_sha256"]) != (b["frame"], b["image_sha256"]):
+            break
+        matched += 1
+        if (a["tool"], a["params"]) != (b["tool"], b["params"]):
+            first_change = dict(frame=a["frame"], seconds=a["seconds"], image=a["image_sha256"],
+                                parent=dict(tool=a["tool"], params=a["params"]),
+                                candidate=dict(tool=b["tool"], params=b["params"]))
+            break
+    same_through_change = bool(first_change) or matched == len(left) == len(right)
+    a, b = (scores[case + "-" + arm] for arm in ("parent", "candidate"))
+    assert a["seed"] == b["seed"]
+    return dict(seed=a["seed"], identical_opening_pictures=matched,
+                same_through_first_change=same_through_change, first_change=first_change,
+                parent_cash=a["cash"], candidate_cash=b["cash"],
+                parent_ships=a["ships"], candidate_ships=b["ships"])
+
+
+def measure(root):
+    sys.path.insert(0, str(HERE.parent / "ship-motion"))
+    import practice_hud
+    freeze = json.loads((HERE / "freeze.json").read_bytes())
+    books = {"parent": HERE.parent / "flood-input-recovery/startup/candidate.ipynb",
+             "candidate": HERE / "candidate.ipynb"}
+    cases, pictures = root / "cases", root / "pictures"
+    scores = {}
+    with playback.players(books, freeze) as modules:
+        original = inspect(cases / "pilot", modules["parent"], pictures)
+        for name in CASES:
+            arm = "candidate" if name.endswith("candidate") else "parent"
+            folder = cases / name
+            s = playback.replay(folder, pictures, modules, arm, practice_hud)
+            assert s["notebook"] == freeze[arm]
+            receipt = json.loads((folder / "practice.json").read_bytes())
+            salt = "shield-centers-diagnostic" if name == "pilot" else "shield-centers-" + name.rsplit("-", 1)[0]
+            assert receipt["practice_date"] == "2026-07-23" and receipt["practice_seed_salt"] == salt
+            last = json.loads((folder / "last-hud.json").read_bytes())
+            photo = (folder / "last-hud.jpg").read_bytes()
+            row = next(r for r in read_turns(folder) if r["frame"] == last["frame"])
+            assert playback.digest(photo) == row["image_sha256"] and last["ships"] == s["ships"]
+            scores[name] = s
+    paired = [pair(cases, label, scores) for label, *_ in freeze["order"]]
+    cash = {arm: sum(p[arm + "_cash"] for p in paired) for arm in books}
+    ships = {arm: sum(p[arm + "_ships"] for p in paired) for arm in books}
+    criteria = dict(complete=all(
+        s["steps"] == s["grid"]["observed_points"] == s["audit"]["verified_images"] == 449 and
+        s["grid"]["unobserved_points"] == s["errors"] == s["dropped"] == s["refused"] == 0
+        for name, s in scores.items() if name != "pilot"
+    ), matched=all(p["same_through_first_change"] for p in paired),
+        earnings=cash["candidate"] * 100 >= cash["parent"] * 103,
+        survival=ships["candidate"] >= ships["parent"])
+    return dict(cases=scores, pilot_center_counts=original["counts"], pairs=paired, total_cash=cash, total_ships=ships,
+                criteria=criteria, qualified_for_linux=all(criteria.values()))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    sub = parser.add_subparsers(dest="command", required=True)
+    create = sub.add_parser("pack")
+    create.add_argument("study", type=Path)
+    create.add_argument("archive", type=Path)
+    confirm = sub.add_parser("verify")
+    confirm.add_argument("archive", type=Path)
+    confirm.add_argument("--record", type=Path)
+    args = parser.parse_args()
+    if args.command == "pack":
+        pack(args.study, args.archive)
+        return
+    if not args.record:
+        expected = (HERE / "pictures.sha256").read_text().split()[0]
+        assert sha256(args.archive.read_bytes()).hexdigest() == expected
+    with TemporaryDirectory() as directory, tarfile.open(args.archive, "r:gz") as bundle:
+        bundle.extractall(directory, filter="data")
+        measured = measure(Path(directory))
+    payload = json.dumps(measured, indent=2) + "\n"
+    if args.record:
+        args.record.write_text(payload)
+    else:
+        assert json.loads(payload) == json.loads((HERE / "results.json").read_bytes())
+    print(json.dumps({k: v for k, v in measured.items() if k != "cases"}, indent=2))
+
+
+if __name__ == "__main__":
+    main()

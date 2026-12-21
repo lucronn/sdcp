@@ -1,0 +1,98 @@
+--- a/agent.py
++++ b/agent.py
+@@ -147,6 +147,50 @@
+     return shields
+
+
++def shield_mark(image, white, center):
++    """The silhouette and bright RGB samples of a small stationary pickup."""
++    x, y = center
++    if not (3 <= x < image.width - 3 and 3 <= y < image.height - 3):
++        return None
++    box = (x - 3, y - 3, x + 4, y + 4)
++    mask = white.crop(box).tobytes()
++    pixels = image.crop(box).tobytes()
++    core = b''.join(pixels[3 * i:3 * i + 3] for i, on in enumerate(mask) if on)
++    return (mask, core) if core else None
++
++
++class FlightShieldReadings:
++    def __init__(self):
++        self.previous = set()
++        self.rechecked = set()
++        self.references = {}
++
++    def observe(self, current, image, white, consecutive, verified):
++        repeated = current & self.previous if consecutive else set()
++        stable = repeated.copy()
++        rechecked = set()
++        references = {}
++        if consecutive and verified:
++            stable.update(current & self.rechecked)
++            for point, (mask, core) in self.references.items():
++                if point in current:
++                    continue
++                mark = shield_mark(image, white, point)
++                if mark and mark[0] == mask and all(
++                    abs(a - b) <= 16 for a, b in zip(core, mark[1])
++                ):
++                    rechecked.add(point)
++            stable.update(rechecked)
++            for point in repeated:
++                mark = shield_mark(image, white, point)
++                if mark:
++                    references[point] = mark
++        self.previous = current
++        self.rechecked = rechecked
++        self.references = references
++        return stable
++
++
+ def sprite_point(red, green, blue, white, origin=None, *, wings=None):
+     if wings is None:
+         wings = wing_pixels(red, green, blue)
+@@ -5646,7 +5690,8 @@
+         self.corner = 0
+         self.last_ship = None
+         self.missing = 0
+-        self.seen_shields = set()
++        self.shields = FlightShieldReadings()
++        self.flight_frame = None
+
+     def movement(self, ship, red, wings, blue, drift, *, shield=None):
+         width, height = red.size
+@@ -5699,7 +5744,7 @@
+             return preferred
+         return min(directions, key=lambda k: cost(k)[1])
+
+-    def choose(self, jpeg, info, *, consecutive=False):
++    def choose(self, jpeg, info, *, consecutive=False, verified=False):
+         if not flight_brief(info):
+             self.reset_flight()
+             return Choice('unrecognized game')
+@@ -5727,8 +5772,7 @@
+                 self.last_ship, self.missing = ship, 0
+             wings = wing_pixels(red, green, blue)
+             shields = flight_shields(red, green, blue, white)
+-            stable = shields & self.seen_shields if consecutive else set()
+-            self.seen_shields = shields
++            stable = self.shields.observe(shields, image, white, consecutive, verified)
+             if self.last_ship:
+                 sx, sy = self.last_ship
+                 shield = min(stable, key=lambda pos: hypot(pos[0]-sx, pos[1]-sy), default=None)
+@@ -5822,7 +5866,14 @@
+             if dungeon_action is not None:
+                 return dungeon_action
+         decoded = self.prepare_flight_frame(obs)
+-        choice = self.choose(obs.image, obs.info, consecutive=consecutive)
++        frame = getattr(obs, 'frame', None)
++        receipt = getattr(obs, 'last_action', None) or {}
++        verified = (type(frame) is int and self.flight_frame is not None
++                    and frame == self.flight_frame + 4 and receipt.get('frame') == frame
++                    and receipt.get('ok') is True and not receipt.get('error')
++                    and not receipt.get('dropped'))
++        choice = self.choose(obs.image, obs.info, consecutive=consecutive, verified=verified)
++        self.flight_frame = frame
+         if choice.reason == 'unrecognized game':
+             return Action(*self.unfamiliar.decide(obs))
+         if choice.reason == 'Play':
