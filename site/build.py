@@ -429,6 +429,40 @@ def featured_recording(entries, records):
     return next(iter(records.values()), None)
 
 
+def check_document_links(paths, entries, media):
+    """Resolve the tracker addresses readers can follow from repository Markdown."""
+    records = {item["id"]: item for item in media}
+    anchors = set(records) | {entry["id"] for entry in entries}
+    template = (SITE / "index.template.html").read_text()
+    anchors.update(re.findall(r'\bid="([\w-]+)"', template))
+    anchors.update(("latest", "latest-replay", "working-footage", "milestone-recordings"))
+    feature = featured_recording(entries, records)
+    count = 0
+    for path in paths:
+        source = path.read_text()
+        if "lucronn.github.io/sdcp" not in source.lower():
+            continue
+        for block in MD.parse(source):
+            for token in block.children or []:
+                if token.type != "link_open":
+                    continue
+                url = token.attrGet("href")
+                target = urlsplit(url)
+                if (target.hostname != "lucronn.github.io" or target.path.rstrip("/") != "/sdcp"
+                        or not target.fragment):
+                    continue
+                key, has_query, query = target.fragment.partition("?")
+                if key not in anchors:
+                    raise ValueError(f"Missing tracker destination in {path}: {url}")
+                if has_query:
+                    record = feature if key == "latest-replay" else records.get(key)
+                    cue = re.fullmatch(r"t=([0-9]+(?:\.[0-9]+)?)", query)
+                    if not cue or not record or record["kind"] != "Video" or float(cue[1]) >= record["duration"]:
+                        raise ValueError(f"Invalid tracker chapter in {path}: {url}")
+                count += 1
+    return count
+
+
 def render_site(out, entries, media, milestones, issues, commit, *, demos=SELECTED_DEMOS):
     e = escape
     records = {m["id"]: m for m in media}
@@ -587,6 +621,9 @@ def build(out, metadata, preview_directory=None):
             materialize(record, out)
     render_entries(entries, tracked, aliases, commit, out)
     label_recordings(media, entries, commit)
+    documents = [ROOT / path for path in sorted(tracked) if path.lower().endswith(".md")]
+    bookmarks = check_document_links(documents, entries, media)
+    print(f"Verified {bookmarks} tracker links across {len(documents)} repository Markdown files.", flush=True)
     render_site(out, entries, media, milestones, issues, commit)
     (out / ".nojekyll").touch()
     print(

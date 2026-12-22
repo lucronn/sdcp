@@ -3,11 +3,26 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from build import GH, MD, featured_recording, relative, render_entries, render_site
+from build import GH, MD, check_document_links, featured_recording, relative, render_entries, render_site
 from check import Document
 
 
 class RecordingLinks(unittest.TestCase):
+    def test_repository_bookmarks_follow_existing_milestones_and_playable_chapters(self):
+        base = "https://lucronn.github.io/sdcp/#"
+        entries = [dict(id="milestone-paid", recordings=["replay-mine"])]
+        videos = [dict(id="replay-mine", entries=["milestone-paid"], kind="Video", duration=10.4)]
+        with TemporaryDirectory() as tmp:
+            page = Path(tmp) / "README.md"
+            page.write_text(f"[Game]({base}milestone-paid) · [Payment]({base}replay-mine?t=10.3) · "
+                            f"[Latest]({base}latest-replay) · `[example]({base}replay-missing)`")
+            self.assertEqual(check_document_links([page], entries, videos), 3)
+            for fragment in ("milestone-gone", "replay-gone", "replay-mine?t=10.4", "milestone-paid?t=2"):
+                with self.subTest(fragment=fragment):
+                    page.write_text(f"[Result]({base}{fragment})")
+                    with self.assertRaisesRegex(ValueError, "README.md"):
+                        check_document_links([page], entries, videos)
+
     def test_latest_replay_when_a_milestone_reuses_earlier_footage(self):
         entries = [
             {"id": "text-only", "recordings": []},
