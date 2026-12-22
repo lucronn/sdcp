@@ -13,7 +13,7 @@ from unittest.mock import patch
 def play(stage, run, arm, date, salt=None, *, cached=False, pictures=False):
     source, kit = stage / "source", stage / "kit"
     sys.path[:0] = [str(source), str(kit)]
-    os.environ.update(GGA_ROOT=str(kit), PYTHONPATH=str(kit))
+    os.environ.update(GGA_ROOT=str(kit), GGA_GAMES="all", GGA_MINUTES="0.5", GGA_HEADLESS="1", PYTHONPATH=str(kit))
     os.environ.pop("GGA_SEED_SALT", None)
     from kaggle_evaluation import gga_gateway
     from kaggle_evaluation.core import relay, serialization
