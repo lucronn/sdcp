@@ -1,0 +1,45 @@
+--- a/moving_lanes.py
++++ b/moving_lanes.py
+@@ -146 +146 @@
+-def next_hop(board, lanes, step, delay, uncertainty=0.):
++def next_hop(board, lanes, step, delay, uncertainty=0., *, aim_for_opening=False):
+@@ -149,0 +150,8 @@
++    aim = None
++    if aim_for_opening and board.goals:
++        leftmost = min(board.goals)
++        rightmost = max(board.goals)
++        if board.x < leftmost[0] - width:
++            aim = sum(leftmost) / 2
++        elif board.x > rightmost[1] + width:
++            aim = sum(rightmost) / 2
+@@ -180,0 +189,2 @@
++                if aim is not None:
++                    result += 3 * (abs(board.x - aim) - abs(final_x - aim)) / width
+@@ -608 +618,3 @@
+-            direction = next_hop(board, lanes, step, delay, uncertainty)
++            occupied = self.painted and len(board.goals) < len(self.painted.goals)
++            direction = next_hop(board, lanes, step, delay, uncertainty,
++                                 aim_for_opening=occupied and board.row <= board.divider)
+--- a/tests/test_moving_lanes.py
++++ b/tests/test_moving_lanes.py
+@@ -9 +9 @@
+-from moving_lanes import CrossingClock, Lane, PaintedCourt, TrafficHistory, crossing_keys, lane_shift, lanes_before_move, next_hop, read_board, river_background, road_to_pavement, runs
++from moving_lanes import Board, CrossingClock, Lane, PaintedCourt, TrafficHistory, crossing_keys, lane_shift, lanes_before_move, next_hop, read_board, river_background, road_to_pavement, runs
+@@ -30,0 +31,17 @@
++    def test_stay_with_the_current_toward_a_remaining_opening(self):
++        for goal, start, sign in [((20, 42), 110, 1), ((158, 180), 90, -1)]:
++            lanes = [Lane('goal', 0, [goal]), Lane('water', sign*40, [(0, 200)]),
++                     Lane('water', -sign*40, [(0, 200)]), Lane('bank', 0, [(0, 200)])]
++            board = Board(0, 0, 20, 200, start, 2, 3, (True, False, False, True),
++                          None, None, (goal,))
++            self.assertEqual(next_hop(board, lanes, .4, .2), (-1, 0))
++            self.assertEqual(next_hop(board, lanes, .4, .2, aim_for_opening=True), (0, -sign))
++
++    def test_an_open_bay_does_not_make_unseen_water_safe(self):
++        goal = (20, 42)
++        lanes = [Lane('goal', 0, [goal]), Lane('water', 0, []),
++                 Lane('water', 0, []), Lane('bank', 0, [])]
++        board = Board(0, 0, 20, 200, 110, 2, 3, (True, False, False, True),
++                      None, None, (goal,))
++        self.assertIsNone(next_hop(board, lanes, .4, .2, aim_for_opening=True))
++

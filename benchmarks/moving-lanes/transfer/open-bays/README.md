@@ -1,0 +1,20 @@
+# Five frogs home
+
+The earlier player got three frogs home on May and then spent 126 decisions on the final platform. Its two open bays were to the left. The revision prefers a safe path that closes the distance when all open bays lie on the same side. It still checks the pictured platform and its movement before each hop. [12-second side-by-side](five-frogs-home.mp4) · [Winning picture](five-home.jpg) · [Steering change and tests](reader.patch)
+
+| First 90-second May games | Earlier player | Revised steering |
+| --- | ---: | ---: |
+| Distinct bays filled | 3 of 5 | **5 of 5** |
+| Confirmed arrivals, seconds | 12.0, 32.8, 42.4 | 12.0, 37.0, 49.8, 62.0, **75.0** |
+| Delivered turns | 449 of 449 | 448 of 449 |
+| Input errors | 0 | 0 |
+
+At 75.0 seconds the camera showed **You Win!** with a frog in every bay. The last frog is visible for 241 consecutive frames from the starting bank to the second bay. The earlier scorer verifies an arrival by finding a new frog on the bank. The win screen ends the game, so that scorer credited four. A separate finish check follows the fifth route through all eleven rows and verifies all five occupied bays and the win lettering on consecutive pictures. [Final route and winning frame](final-landing.json) · [Both first attempts](may.json)
+
+The revised player missed the turn at 0.4 seconds. The live games first requested different controls at 12.8 seconds. Replaying the earlier notebook on the winning player’s exact pictures isolates a later steering difference. It would have waited at 52.8 seconds, when the winning player pressed left. [Replay on the winning pictures](earlier-reader-on-winning-pictures.json) · [Conditions registered before play](https://github.com/lucronn/sdcp/issues/143#issuecomment-7966367283)
+
+Both notebooks are in the original game archive. To rebuild the revision, apply `reader.patch` to the [river-edge source](../river-edges/) with `patch -p1`, then run `python build_submission.py trial.ipynb`. The rebuilt notebook matched the frozen digest and passed 643 source tests. [Notebook digests](builds.json) · [Download both May games](https://github.com/lucronn/sdcp/releases/download/moving-lanes-evidence/open-bays-may.tar.zst) · [Archive checksum](may-archive.json)
+
+```sh
+python games.py /path/to/extracted-originals --course may --check may.json
+```

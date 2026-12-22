@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Five frogs home in 75 seconds
+
+On the May course the previous player filled three bays. The revised player steered toward the two empty bays on the left and filled all five. The camera showed **You Win! at 75.0 seconds**. It received 448 of 449 turns. The fifth frog’s trip is visible through all eleven rows. [Watch the 12-second side-by-side](benchmarks/moving-lanes/transfer/open-bays/five-frogs-home.mp4#t=0.1) · [Jump to the win](benchmarks/moving-lanes/transfer/open-bays/five-frogs-home.mp4#t=11) · [Pictures, inputs and first attempts](benchmarks/moving-lanes/transfer/open-bays/)
+
+Giving the previous player ten minutes on March explained why its four-bay game stopped. With only the leftmost bay empty, the last frog rode a log to the right edge. The camera showed Game Over at **130.65 seconds**. [Watch the last log](benchmarks/moving-lanes/transfer/river-edges/full-clock/the-last-log.mp4#t=6) · [Full ten-minute record](benchmarks/moving-lanes/transfer/river-edges/full-clock/)
+
 ## The same 1,347 moves with 25–40% less decision CPU
 
 I changed how the contest notebook compares the colors in a lane. Across three Frogger recordings it made every original move and read every open bay the same way. CPU time for 449 decisions fell from **7.2 to 5.4 seconds** on March, **7.4 to 4.4** on May and **7.6 to 5.1** on June. The games still ran on the same 90-second clock. [Measurements and source patch](benchmarks/moving-lanes/transfer/color-reads/) · [Watch the June game used in the comparison](benchmarks/moving-lanes/transfer/river-edges/two-on-unseen-traffic.mp4#t=0.1)

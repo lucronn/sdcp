@@ -35,7 +35,7 @@ def all_angles(first):
     return np.stack(rotations)
 
 
-def review(root, *, follow_respawns=False):
+def review(root, *, follow_respawns=False, winning_landing=None):
     packets = json.loads((root / "pictures.json").read_bytes())
     frames = {round(t * 20): k for p in packets for t, k in p["recent"]}
     assert len(frames) == sum(len(p["recent"]) for p in packets)
@@ -61,7 +61,8 @@ def review(root, *, follow_respawns=False):
             trajectory = []
         prior_tick = tick
         mask, terminal = decode(photo(digest))
-        if terminal:
+        finish = winning_landing if terminal and winning_landing and tick == winning_landing[0] else None
+        if terminal and finish is None:
             break
         pieces = []
         for x, y, sample in marks(mask):
@@ -109,7 +110,10 @@ def review(root, *, follow_respawns=False):
         if landed != 11 or len(trajectory) < 2 or trajectory[-2]["row"] != 11:
             continue
         starts = [v for v in pieces if abs(v[1] - 584) <= 6]
-        if len(starts) != 1:
+        if finish is not None:
+            if not finish[1] <= x < finish[2]:
+                break
+        elif len(starts) != 1:
             continue
         if {s["row"] for s in trajectory if s["row"] is not None} != set(range(12)):
             continue
@@ -124,10 +128,12 @@ def review(root, *, follow_respawns=False):
             dict(
                 landing=trajectory[-2]["frame"] / 20,
                 confirmed=tick / 20,
-                new_frog=list(starts[0][:2]),
+                new_frog=None if finish is not None else list(starts[0][:2]),
                 trajectory=trajectory,
             )
         )
+        if finish is not None:
+            break
         # The parked sprite is now distinct from the next frog at the starting bank.
         x, y, method, strength = starts[0]
         if follow_respawns:
