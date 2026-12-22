@@ -1,0 +1,3 @@
+The 440-pixel recording showed three slightly offset measurements of the same nine cells. This candidate accepts them only when every mark and all nine positions agree within five percent of the cell spacing. It aims at the median center.
+
+Run both notebooks on the previous four configurations and a fresh 512 × 704 board on May 9 2027, salt `consensus-may-compact`, candidate first. Keep the first attempt for each. Each candidate needs three or more finished rounds in one minute, more rounds than its paired release, and zero losses. Require 1,200 frames, 299 clean decisions, independently photographed scores, both notebook saves and matching results, pictures and controls on the four stock games.

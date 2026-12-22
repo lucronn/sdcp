@@ -5,7 +5,7 @@ on:
       study:
         description: Recorded comparison
         type: choice
-        options: [first, scale-check]
+        options: [first, scale-check, grid-agreement]
         default: first
       render:
         description: Render all registered pairs at real speed
@@ -14,7 +14,7 @@ on:
 permissions:
   contents: read
 env:
-  STUDY: ${{ inputs.study == 'scale-check' && 'benchmarks/three-in-a-row/continued-rounds/scale-check' || 'benchmarks/three-in-a-row/continued-rounds' }}
+  STUDY: ${{ inputs.study == 'grid-agreement' && 'benchmarks/three-in-a-row/continued-rounds/grid-agreement' || inputs.study == 'scale-check' && 'benchmarks/three-in-a-row/continued-rounds/scale-check' || 'benchmarks/three-in-a-row/continued-rounds' }}
 jobs:
   check:
     runs-on: ubuntu-24.04
@@ -41,6 +41,8 @@ jobs:
           diff -u "$STUDY/results.json" "$RUNNER_TEMP/results.json"
           python "$tools/counter_check.py" "$originals" --study "$STUDY" > "$RUNNER_TEMP/counter-changes.json"
           diff -u "$STUDY/counter-changes.json" "$RUNNER_TEMP/counter-changes.json"
+          python "$tools/timing.py" "$originals" --study "$STUDY" > "$RUNNER_TEMP/timing.json"
+          diff -u "$STUDY/timing.json" "$RUNNER_TEMP/timing.json"
       - name: Render the camera replay
         if: inputs.render
         run: |

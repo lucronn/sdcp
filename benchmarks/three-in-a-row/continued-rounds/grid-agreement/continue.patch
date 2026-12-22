@@ -1,0 +1,109 @@
+--- a/agent.py
++++ b/agent.py
+@@ -20 +20 @@
+-from line_board import LineBoard, line_rules
++from line_board import LineBoard, line_rules, multiple_rounds
+@@ -6307 +6307 @@
+-        self.lines = LineBoard() if line_rules(controls, goal) else None
++        self.lines = LineBoard(multiple_rounds(controls, goal)) if line_rules(controls, goal) else None
+--- a/line_board.py
++++ b/line_board.py
+@@ -17,0 +18,15 @@
++
++
++def multiple_rounds(controls, goal):
++    return bool(re.search(r"\b(?:click|select|press)\s+['\"]?next round\b", controls)
++                and re.search(r"\b(?:as many|multiple|successive|several) rounds\b", goal))
++
++
++def result_button(image, locate):
++    advance = locate(image, 'next round')
++    if advance is None:
++        return None
++    leave = locate(image, 'quit')
++    if leave and .04 < advance[0] - leave[0] < .65 and abs(leave[1] - advance[1]) < .03:
++        return advance
++    return None
+@@ -78 +93,17 @@
+-    return matches[0] if len(matches) == 1 else None
++    if len(matches) < 2:
++        return matches[0] if matches else None
++    marks = matches[0][0]
++    if any(board != marks for board, _ in matches):
++        return None
++    # Duplicate fits can shift by a few pixels at the edge of a colored cell.
++    # Require the full span of every center to agree in both directions.
++    grids_found = [cells for _, cells in matches]
++    pitch = min(min(cells[2][0] - cells[0][0], cells[6][1] - cells[0][1]) / 2
++                for cells in grids_found)
++    centers = []
++    for corresponding in zip(*grids_found):
++        xs, ys = zip(*corresponding)
++        if max(max(xs) - min(xs), max(ys) - min(ys)) > .05 * pitch:
++            return None
++        centers.append((round(median(xs)), round(median(ys))))
++    return marks, tuple(centers)
+@@ -82 +113,3 @@
+-    def __init__(self):
++    def __init__(self, continue_rounds=False):
++        self.continue_rounds = continue_rounds
++        self.waiting_for_new_board = False
+@@ -85,0 +119,2 @@
++        self.other_widths = ()
++        self.short_button = None
+@@ -86,0 +122,15 @@
++
++    def panel(self, image, locate):
++        if self.started:
++            button = result_button(image, locate)
++            return ('result', button) if button else None
++        button = locate(image, 'new game (vs cpu)')
++        if button:
++            return 'menu', button
++        # A short label can resemble another word. Confirm it at a second scale.
++        short = locate(image, 'new game')
++        if short and self.short_button and max(abs(a-b) for a,b in zip(short, self.short_button)) < .025:
++            return 'menu', short
++        if short:
++            self.short_button = short
++        return None
+@@ -99 +149,5 @@
+-            image = thumbnail(obs.image, min(480, obs.info['width']))
++            width = obs.info['width']
++            standard = min(480, width)
++            image = thumbnail(obs.image, standard)
++            self.other_widths = ()
++            self.short_button = None
+@@ -105,6 +159,5 @@
+-            elif not self.started:
+-                for label in ('new game (vs cpu)', 'new game'):
+-                    button = locate(image, label)
+-                    if button:
+-                        reading = ('menu', button)
+-                        break
++            elif not self.started or (self.continue_rounds and self.selected is not None and not self.waiting_for_new_board):
++                reading = self.panel(image, locate)
++                if reading is None:
++                    scales = (480, min(768,width), min(768,round(.75*width)), min(960,round(1.125*width)))
++                    self.other_widths = tuple(w for w in dict.fromkeys(scales) if w != standard)
+@@ -113,0 +167,8 @@
++        elif self.observation is None and self.other_widths:
++            # Try one new reading per unchanged camera packet, so animations and busy boards
++            # do not pay for several resizes in the same decision.
++            width, *rest = self.other_widths
++            self.other_widths = rest
++            self.observation = self.panel(thumbnail(obs.image, width), locate)
++            if self.observation is not None:
++                self.count = 0
+@@ -122,0 +184,5 @@
++        elif state == 'result':
++            if self.waiting_for_new_board:
++                return skip
++            self.waiting_for_new_board = True
++            point = points
+@@ -123,0 +190,5 @@
++            if self.waiting_for_new_board:
++                if state != '.' * 9:
++                    return skip
++                self.waiting_for_new_board = False
++                self.selected = None

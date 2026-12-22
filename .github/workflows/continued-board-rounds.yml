@@ -5,10 +5,10 @@ on:
       study:
         description: Frozen candidate to run
         type: choice
-        options: [first, scale-check]
+        options: [first, scale-check, grid-agreement]
         default: first
 env:
-  STUDY: ${{ inputs.study == 'scale-check' && 'benchmarks/three-in-a-row/continued-rounds/scale-check' || 'benchmarks/three-in-a-row/continued-rounds' }}
+  STUDY: ${{ inputs.study == 'grid-agreement' && 'benchmarks/three-in-a-row/continued-rounds/grid-agreement' || inputs.study == 'scale-check' && 'benchmarks/three-in-a-row/continued-rounds/scale-check' || 'benchmarks/three-in-a-row/continued-rounds' }}
 permissions:
   contents: read
 jobs:
