@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The four-game clock on two Linux machines
+
+I ran the released notebook through four ten-minute games on each of two Linux machines. **1 of four games** met every timing and input requirement on x86-64 and **1 of four** on ARM64. x86-64 applied 8,616 of the 11,996 scheduled replies. ARM64 applied 9,456 of the 11,996 scheduled replies. [All eight runs and original organizer files](benchmarks/submission-output/public-roster/hosted-linux/) · [Test registered before play](https://github.com/lucronn/sdcp/issues/94#issuecomment-7929963608)
+
+![Real seconds needed for one game minute on each of the three measured hosts](benchmarks/submission-output/public-roster/hosted-linux/clocks.png)
+
 ## The card release on a Linux browser
 
 I ran both downloadable notebooks on three card shuffles in the same Linux browser. Both notebooks found all five pairs on all three shuffles and clicked the same cards in the same order. The new release finished **1.4 seconds sooner** on each repeat. On the unseen shuffle it finished in **41.9 seconds**, down from 43.5. Replaying the original pictures reproduced all 1,794 decisions. [Watch all three comparisons](benchmarks/card-pairs/print-motion/linux/linux-shuffles.mp4) · [Jump to the unseen shuffle](benchmarks/card-pairs/print-motion/linux/linux-shuffles.mp4#t=27.1) · [Six scorecards and the original pictures](benchmarks/card-pairs/print-motion/linux/) · [Registered comparison](https://github.com/lucronn/sdcp/issues/91#issuecomment-7930026330)

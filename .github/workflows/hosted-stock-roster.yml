@@ -1,10 +1,43 @@
 name: Play the released notebook on the stock Linux roster
 on:
   workflow_dispatch:
+  push:
+    paths: &evidence
+      - 'benchmarks/submission-output/public-roster/hosted-linux/**'
+      - 'benchmarks/submission-output/public-roster/owned-reader/verify.py'
+      - 'benchmarks/submission-output/public-roster/owned-reader/arm-linux/full/kit.json'
+      - 'benchmarks/submission-output/public-roster/owned-reader/arm-linux/full/provenance.json'
+      - 'benchmarks/submission-output/public-roster/games.json'
+      - 'benchmarks/submission-output/submission_output.py'
+      - 'benchmarks/racing-health/car-ink-bounds/stock-linux/clock_budget.py'
+      - '.github/workflows/hosted-stock-roster.yml'
+  pull_request:
+    paths: *evidence
 permissions:
   contents: read
 jobs:
+  archives:
+    name: Reproduce both scorecards from the original Linux files
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /benchmarks/submission-output/public-roster/hosted-linux/
+            /benchmarks/submission-output/public-roster/owned-reader/verify.py
+            /benchmarks/submission-output/public-roster/owned-reader/arm-linux/full/kit.json
+            /benchmarks/submission-output/public-roster/owned-reader/arm-linux/full/provenance.json
+            /benchmarks/submission-output/public-roster/games.json
+            /benchmarks/submission-output/submission_output.py
+            /benchmarks/racing-health/car-ink-bounds/stock-linux/clock_budget.py
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python -m pip install polars==2.2.0
+      - run: python benchmarks/submission-output/public-roster/hosted-linux/verify_archives.py
   practice:
+    if: github.event_name == 'workflow_dispatch'
     name: Full organizer on ${{ matrix.arch }}
     strategy:
       fail-fast: false
