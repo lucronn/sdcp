@@ -4,7 +4,9 @@
 
 ## The released Simon player on four ten-minute games
 
-The `pictured-flash-sequences` notebook (`816b0b47`) passed **3 of 4** full-length games on the six-core Debian guest. The earlier racing release passed 2 of 4. The Simon notebook applied 11,993 of 11,996 scheduled replies. Both save layouts produced the expected placeholder. The organizer recorded 0 notebook callback errors. [Clocks, replies and original files](benchmarks/four-color-memory/sequences/stock-clock/) · [Readiness issue](https://github.com/lucronn/sdcp/issues/94)
+The race, maze and Cavebots each ran for ten game minutes, drew all 12,000 frames and accepted all 2,999 player replies. **Three of four games passed**, up from two on the previous six-core run. Asteroid Capitalist came up **0.55 game seconds short**. The organizer applied every reply due before it stopped. [Clocks, replies and original files](benchmarks/four-color-memory/sequences/stock-clock/) · [Full-run result](https://github.com/lucronn/sdcp/issues/94#issuecomment-7953674712)
+
+The full run tested the `pictured-flash-sequences` notebook. The newer notebook with the faster Simon reader has completed the four-game, 30-second comparison. [Full-run notebook](https://github.com/lucronn/sdcp/releases/tag/pictured-flash-sequences) · [Newer notebook and short-game results](benchmarks/four-color-memory/repeated-views/)
 
 ## Reading the same Simon board with less CPU
 

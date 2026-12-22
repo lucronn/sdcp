@@ -11,7 +11,7 @@ The `pictured-flash-sequences` notebook (`816b0b47`) passed **3 of 4** full-leng
 | Cavebots | 600.0 | 12,000 | 2,999 | 0 | 0 |
 | Asteroid Capitalist | 599.45 | 11,989 | 2,996 | 3 | 0 |
 
-Asteroid Capitalist — duration differs from registry, wall cap reached or unverified, organizer did not draw every scheduled frame
+Asteroid Capitalist used all 794.3 real seconds available for play. The organizer stopped it at 599.45 game seconds, **11 frames short of ten minutes**. The last three scheduled replies fell after that point. Across all four games, the organizer applied every reply due before the clock stopped, including decisions to skip input. The previous six-core run stopped the space game 21.3 game seconds early. [Organizer readings and clocks](results.json)
 
 | Game | Real seconds playing | Available real seconds after load and stop reserve | Notebook CPU cores | Chrome graphics CPU cores | CPU sample coverage |
 | --- | ---: | ---: | ---: | ---: | ---: |
