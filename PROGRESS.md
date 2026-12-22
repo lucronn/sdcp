@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Measuring the maze floor reader on native Ubuntu
+
+December used **14.5% less decision CPU**. The 95th percentile moved from 5.493 to 4.575 ms, with all 2,998 actions unchanged. February used **14.2% less decision CPU**. The 95th percentile moved from 4.115 to 3.453 ms, with all 2,998 actions unchanged. The 684-test suite, both organizer save layouts and the four stock games passed on Ubuntu. The locally measured February camera missed the preregistered target, so the selected notebook stays in place. [Native scores and samples](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/floor-range/ubuntu.json) · [Ubuntu jobs](https://github.com/lucronn/sdcp/actions/runs/51194215000)
+
 ## Stepping sideways at the April doorway
 
 The doorway notebook finished in **1:51.950**. Its camera saw green in 124 frames. It recorded 36 walks across 30 estimated locations. All 2,999 recorded decisions reproduced, with 0 missed slots and 0 action errors. The first 1,004 camera frames matched the earlier game. At 50.2 seconds it stepped right for three frames. The camera showed 108 more pixels of open passage, and its next forward move brought the end wall 109 pixels closer to the bottom of the picture. [Full measurements](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/center-doorway/candidate-ubuntu-april.json) · [Original game camera](https://github.com/lucronn/sdcp/releases/download/first-person-maze-practice/center-doorway-april-ubuntu-51193333687.tar.zst) · [Native runner](https://github.com/lucronn/sdcp/actions/runs/51193333687) [Watch the game cameras](benchmarks/first-person-maze/center-doorway/april-doorway.mp4#t=0.1)
