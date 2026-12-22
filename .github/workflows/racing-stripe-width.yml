@@ -1,0 +1,48 @@
+name: Drive two stock roads with both stripe costs
+on:
+  workflow_dispatch:
+  push:
+    branches: [study/scoring-stripe-width]
+    paths:
+      - 'benchmarks/racing-health/scoring-width/run.py'
+      - 'benchmarks/racing-health/scoring-width/stripe.patch'
+      - '.github/workflows/racing-stripe-width.yml'
+permissions:
+  contents: read
+jobs:
+  play:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /benchmarks/racing-health/scoring-width/
+            /benchmarks/submission-output/public-roster/hosted-linux/prepare.py
+            /benchmarks/submission-output/public-roster/hosted-linux/inputs.json
+            /benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
+            /benchmarks/unfamiliar-paddle/play.py
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install pinned practice dependencies
+        run: |
+          python -m pip install -r benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
+          python -m playwright install chromium
+          if ! pkg-config --exists libjpeg; then sudo apt-get install -y libjpeg-dev; fi
+      - name: Run the two stock roads in both orders
+        run: python -u benchmarks/racing-health/scoring-width/run.py "$RUNNER_TEMP/roads"
+      - name: Archive all original camera pictures and receipts
+        if: always()
+        run: |
+          if [ -d "$RUNNER_TEMP/roads" ]; then
+            cd "$RUNNER_TEMP/roads"
+            tar --zstd -cf "$RUNNER_TEMP/stock-roads.tar.zst" --exclude=kit --exclude=candidate --exclude=installed --exclude='*.ipynb' --exclude='*.so' --exclude='*/notebook/*.py' --exclude='__pycache__' .
+          fi
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: stock-roads
+          path: ${{ runner.temp }}/stock-roads.tar.zst
+          if-no-files-found: error

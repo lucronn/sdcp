@@ -1,0 +1,13 @@
+--- a/agent.py
++++ b/agent.py
+@@ -494,3 +494,3 @@
+             distance = abs(px - center)
+-            cost = (distance > 7) + .012 * distance
++            cost = 1.0 + .012 * distance if distance > 7 else 0.0
+             if hazards.crop(box).getbbox():
+@@ -583,3 +583,4 @@
+     healing = contact_patterns(pickups, xs, rows, 7, 7)
+-    off_line = [1.1 * (abs(px - center) > 7) + .014 * abs(px - center) for px in xs]
++    distances = [abs(px - center) for px in xs]
++    off_line = [1.1 + .014 * distance if distance > 7 else 0.0 for distance in distances]
+     healing_bonus = 9 * (1 - health)
