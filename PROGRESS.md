@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The sixth gate
+
+On the October course I let go of the climb key **0.4 seconds earlier** on the approach to gate six. The plane got 28 pixels lower. In the last picture, its center was still 34 pixels above the opening. Both pilots hit the same gate at **31.2 seconds**. [Watch the flights side by side](benchmarks/thrust-flight/release-timing/letting-go.mp4) · [See the last picture before impact](benchmarks/thrust-flight/release-timing/letting-go.mp4#t=15)
+
+Both pilots cleared **8, 5 and 8 gates** on the September, October and November courses. I kept the current pilot. Each flight had 45 seconds and answered all 224 turns. [See the three results](benchmarks/thrust-flight/release-timing/letting-go.mp4#t=30.1) · [Original pictures, controls and measurements](benchmarks/thrust-flight/release-timing/) · [Registered comparison](https://github.com/lucronn/sdcp/issues/113)
+
 ## Flying through the gaps
 
 The previous notebook crashed at the first gate on all three courses. The new player cleared **8, 5 and 8 gates**. It starts lining up with the next opening while its wings are still inside the first one. [Watch the three courses](benchmarks/thrust-flight/flying-the-gaps.mp4) · [See one gate crossing](benchmarks/thrust-flight/flying-the-gaps.mp4#t=27) · [See the results](benchmarks/thrust-flight/flying-the-gaps.mp4#t=32)

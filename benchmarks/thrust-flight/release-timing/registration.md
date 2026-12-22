@@ -1,0 +1,7 @@
+# Does the plane stop climbing soon enough?
+
+The released player cleared five gates on the October course. Its last upward correction before the sixth gate ended at 26.6 game seconds. The camera still showed it climbing for about another 0.6 seconds. It hit the high part of the sixth gate at 31.2 seconds.
+
+Change one thing. While the thrust key is held and the plane is rising, estimate its stopping height 0.7 seconds ahead using the last two photographed positions. The current player uses 0.3 seconds. Leave the target height, gate detection, key binding and all other decisions alone. The rule gets no course name, clock cue or future picture.
+
+Freeze the trial before running it. Compare it with the released notebook on the same three registered 45-second courses using the same SDK, game, seeds and camera referee as issue 112. Preserve all results. Count a gate only with pictures from before, inside and beyond it. Each game must deliver 224 clean replies. Require at least six gates on October and at least eight on both September and November, with both of those flights still alive. If any condition fails, retain the released player. If all pass, require fresh paired courses on December 2 and January 12 (salts `brake-flight-december` and `brake-flight-january`, October wording), no loss on either, the packaged repeat and the four standard regression games before selecting it. This is practice on an external game.

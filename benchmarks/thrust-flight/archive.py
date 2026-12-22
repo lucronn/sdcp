@@ -21,13 +21,14 @@ RECORDS = (
 )
 
 
-def pack(root, out):
+def pack(root, out, *, folders=None):
     files = {}
     order = []
     counts = {}
-    folders = [case + "-" + role for case, roles in ROLES.items() for role in roles]
-    if (root / "repeat-B/pictures.json").is_file():
-        folders.append("repeat-B")
+    if folders is None:
+        folders = [case + "-" + role for case, roles in ROLES.items() for role in roles]
+        if (root / "repeat-B/pictures.json").is_file():
+            folders.append("repeat-B")
     for name in folders:
         folder = root / name
         source = {

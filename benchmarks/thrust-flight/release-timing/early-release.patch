@@ -1,0 +1,12 @@
+--- a/thrust_flight.py
++++ b/thrust_flight.py
+@@ -174,7 +174,8 @@
+         speed = (y - last[2]) / (now - last[0])
+         target = aim_height(view)
+         # Account for vertical motion continuing briefly after the key changes.
+-        offset = y + 0.3 * speed - target
++        horizon = 0.7 if held and speed < 0 else 0.3
++        offset = y + horizon * speed - target
+         if abs(offset) <= max(2, (b - t) / 5) or (offset > 0) == held:
+             return "skip", {}
+         return ("key_down" if offset > 0 else "key_up"), {"key": self.key}
