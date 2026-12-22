@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Checking the partly visible doorway in the May maze
+
+The two opening JPEGs matched. The first differing control on their shared clock came at 0.8 seconds. The released player timed out after ten minutes. Its map counted 538 forward intervals and 11 distinct positions. The organizer recorded 1 missing slots and 0 action errors. [Original camera](https://github.com/lucronn/sdcp/releases/download/first-person-maze-practice/doorway-floor-crop-may-ubuntu-51197675747.tar.zst) The revised player timed out after ten minutes. Its map counted 484 forward intervals and 17 distinct positions. The organizer recorded 0 missing slots and 0 action errors. [Original camera](https://github.com/lucronn/sdcp/releases/download/first-person-maze-practice/sloping-doorway-may-ubuntu-51200871356.tar.zst) [Both full game clocks and controls](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/sloping-doorway/may-native-games.json)
+
 ## Checking the sloping-doorway notebook against the stock games
 
 On native Ubuntu, the sloping-doorway notebook passed 695 tests, both organizer save layouts, and all four stock games. Each of the 596 controls and each of the 596 camera pictures matched the released notebook. The packaged source also reproduced all 2,991 river decisions and 2,093 minefield decisions across seven boards. [Restored measurements](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/sloping-doorway/compatibility.json) · [Native organizer](https://github.com/lucronn/sdcp/actions/runs/51201236953)
