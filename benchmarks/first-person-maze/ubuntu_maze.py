@@ -1,4 +1,4 @@
-"""Rebuild the result-aware player and play the two registered maze clocks."""
+"""Rebuild a pinned maze player and play the two registered clocks."""
 from argparse import ArgumentParser
 from hashlib import sha256
 import json
@@ -11,20 +11,20 @@ import sys
 from stage import CASES, stage
 
 HERE = Path(__file__).resolve().parent
-STUDY = HERE / "result-screen"
 PREPARE = HERE.parent / "submission-output/public-roster/hosted-linux/prepare.py"
 CLOCKS = {"c": 3, "h": 4}
 
 
-def prepare(root):
-    config = json.loads((STUDY / "practice.json").read_bytes())
-    expected = json.loads((STUDY / "builds.json").read_bytes())["trial"]
+def prepare(root, player="result-screen"):
+    study = HERE / player
+    config = json.loads((study / "practice.json").read_bytes())
+    expected = json.loads((study / "builds.json").read_bytes())["trial"]
     package = root / "organizer"
     pins = {"release": config["parent"], "source": config["source"], "notebook": config["notebook"]}
     runpy.run_path(str(PREPARE))["stage"](package, notebook_release=pins)
     source = package / "source"
     for patch in [*config["prerequisite_patches"], "reader.patch"]:
-        subprocess.run(["patch", "-p1", "-i", (STUDY / patch).resolve()], cwd=source, check=True)
+        subprocess.run(["patch", "-p1", "-i", (study / patch).resolve()], cwd=source, check=True)
     notebook = root / "trial.ipynb"
     subprocess.run([sys.executable, "build_submission.py", notebook], cwd=source, check=True)
     assert sha256(notebook.read_bytes()).hexdigest() == expected["notebook"]
@@ -32,9 +32,9 @@ def prepare(root):
     return source, package / "kit", notebook
 
 
-def play(root):
+def play(root, player="result-screen"):
     from playwright.sync_api import sync_playwright
-    source, sdk, notebook = prepare(root)
+    source, sdk, notebook = prepare(root, player)
     cameras = root / "cameras"
     cameras.mkdir()
     with sync_playwright() as engine:
@@ -63,4 +63,6 @@ def play(root):
 if __name__ == "__main__":
     cli = ArgumentParser(description=__doc__)
     cli.add_argument("root", type=Path)
-    play(cli.parse_args().root.resolve())
+    cli.add_argument("--player", choices=("result-screen", "nearer-wall"), default="result-screen")
+    args = cli.parse_args()
+    play(args.root.resolve(), args.player)

@@ -1,5 +1,14 @@
 name: Play the April and October first-person mazes
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      player:
+        description: Pinned player to test
+        type: choice
+        default: result-screen
+        options:
+          - result-screen
+          - nearer-wall
 
 permissions:
   contents: read
@@ -15,6 +24,7 @@ jobs:
           sparse-checkout: |
             /benchmarks/first-person-maze/*.py
             /benchmarks/first-person-maze/result-screen/
+            /benchmarks/first-person-maze/nearer-wall/
             /benchmarks/first-person-maze/result-build.json
             /benchmarks/first-person-maze/result-card.patch
             /benchmarks/first-person-maze/navigation-from-river.patch
@@ -32,7 +42,9 @@ jobs:
           python -m playwright install --only-shell chromium
           pkg-config --exists libjpeg || sudo apt-get install -y libjpeg-dev
       - name: Play both original game clocks
-        run: python benchmarks/first-person-maze/ubuntu_maze.py "$RUNNER_TEMP/maze"
+        env:
+          PLAYER: ${{ inputs.player || 'result-screen' }}
+        run: python benchmarks/first-person-maze/ubuntu_maze.py "$RUNNER_TEMP/maze" --player "$PLAYER"
       - name: Preserve every delivered picture and control
         if: always()
         run: |

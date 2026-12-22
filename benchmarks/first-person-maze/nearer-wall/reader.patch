@@ -1,0 +1,129 @@
+--- a/corridor.py
++++ b/corridor.py
+@@ -427,0 +428,76 @@
++def wall_profile(jpeg, box, thumbnail_size, floor):
++    """Read the full-resolution horizon colors and floor edge inside the game view."""
++    with Image.open(BytesIO(jpeg)) as image:
++        sx, sy = image.width / thumbnail_size[0], image.height / thumbnail_size[1]
++        left, top, right, bottom = box
++        bounds = (round(left*sx), round((top+bottom)*sy/2), round(right*sx), round(bottom*sy))
++        field = np.asarray(image.crop(bounds).convert("RGB"), dtype=np.int16)
++    match = np.all(np.abs(field[1:] - floor) <= 17, axis=2)
++    heights = np.where(match.any(axis=0), 1 + match.argmax(axis=0), len(field))
++    return heights, field[0], len(field)
++
++
++def nearer_faces(heights, colors, half, central_height):
++    """Find flat, uniformly painted faces away from the optical center."""
++    span = 7
++    if len(heights) < 2*span:
++        return []
++    windows = np.lib.stride_tricks.sliding_window_view(heights, span)
++    flat = np.ptp(windows, axis=1) <= 2
++    boundaries = np.flatnonzero(np.diff(np.r_[False, flat, False]))
++    middle = (len(heights)-1)/2
++    faces = []
++    for start, stop in boundaries.reshape(-1, 2):
++        stop += span-1  # exclusive end of the final window
++        edge = heights[start:stop]
++        height = float(np.median(edge))
++        if (start <= middle <= stop or np.ptp(edge) > 3
++                or not 1.5*central_height < height < .9*half):
++            continue
++        # JPEG mixes paint at silhouettes. Locate the uninterrupted interior of
++        # the face before comparing corners in a later photograph.
++        paint = np.median(colors[start+2:stop-2], axis=0)
++        inside = (np.max(np.abs(colors[start:stop]-paint), axis=1) <= 15) & (np.abs(edge-height) <= 2)
++        segments = np.flatnonzero(np.diff(np.r_[False, inside, False])).reshape(-1, 2)
++        for lo, hi in segments:
++            interior = edge[lo:hi]
++            if hi-lo >= span and np.count_nonzero(np.abs(interior-height) <= 1) >= .8*(hi-lo):
++                faces.append((start+lo-middle, start+hi-1-middle, float(np.median(interior)), paint))
++    return faces
++
++
++def approaching_nearer_face(before, after, expected):
++    initial, colors, half = before
++    latest, next_colors, end_half = after
++    if half != end_half or initial.shape != latest.shape or len(initial) < 35:
++        return False
++    # Looking straight down a passage leaves sections of both sloping side walls
++    # at the same image coordinates. A pan or zoom generally moves these edges.
++    middle = len(initial)//2
++    stable = (np.abs(initial-latest) <= 1) & (np.abs(colors-next_colors).max(axis=1) <= 15)
++    slope = initial[8:] - initial[:-8]
++    stable_ends = (stable[8:] & stable[:-8] & (initial[8:] < .9*half)
++                   & (initial[:-8] < .9*half))
++    if (np.count_nonzero(stable_ends[:middle-8] & (slope[:middle-8] <= -4)) < 8
++            or np.count_nonzero(stable_ends[middle:] & (slope[middle:] >= 4)) < 8):
++        return False
++    old_faces = nearer_faces(initial, colors, half, initial[middle])
++    new_faces = nearer_faces(latest, next_colors, half, latest[middle])
++    matches = 0
++    for left, right, old_height, paint in old_faces:
++        for new_left, new_right, height, new_paint in new_faces:
++            if (left*new_left <= 0 or height-old_height < 4
++                    or np.max(np.abs(new_paint-paint)) > 15):
++                continue
++            advance = half/old_height - half/height
++            if not .70*expected <= advance <= 1.30*expected:
++                continue
++            # For a fixed world corner under head-on translation, image offset
++            # and apparent wall height change in the same proportion.
++            corners = ((left, new_left), (right, new_right))
++            if any(abs(end)-abs(start) >= 2 and abs(end-start*height/old_height) <= 3
++                   for start, end in corners):
++                matches += 1
++    return matches == 1
++
++
+@@ -655 +731,8 @@
+-                confirmed = original_approach(before, after, self.walk_frames*self.speed)
++                expected = self.walk_frames*self.speed
++                confirmed = original_approach(before, after, expected)
++                if (not confirmed and before is not None and after is not None
++                        and before[0] == after[0] and np.all(after[1] - before[1] == 1)
++                        and np.max(np.abs(after[2] - before[2])) <= 12):
++                    args = self.box, self.thumbnail_size, self.floor
++                    confirmed = approaching_nearer_face(wall_profile(self.before_jpeg, *args),
++                                                        wall_profile(obs.image, *args), expected)
+--- a/tests/test_corridor.py
++++ b/tests/test_corridor.py
+@@ -199,0 +200,37 @@
++class NearerWallTests(unittest.TestCase):
++    def profiles(self, shift=0, paint=85):
++        import numpy as np
++        offsets = np.arange(301) - 150
++        before = np.maximum(25, np.abs(offsets))
++        after = np.maximum(26, np.abs(offsets))
++        old_color = np.full((301, 3), 125, dtype=np.int16)
++        new_color = old_color.copy()
++        before[185:200] = 70
++        after[190+shift:209+shift] = 84
++        old_color[185:200] = 85
++        new_color[190+shift:209+shift] = paint
++        return (before, old_color, 300), (after, new_color, 300)
++
++    def test_accepts_single_approaching_flat_face_with_a_projected_corner(self):
++        before, after = self.profiles()
++        self.assertTrue(corridor.approaching_nearer_face(before, after, .71))
++        self.assertFalse(corridor.approaching_nearer_face(before, before, .71))
++
++    def test_rejects_changed_paint_wrong_depth_and_wrong_corner(self):
++        for shift, paint, expected in ((13,85,.71), (0,115,.71), (0,85,.15)):
++            before, after = self.profiles(shift, paint)
++            self.assertFalse(corridor.approaching_nearer_face(before, after, expected))
++
++    def test_requires_stationary_sides_on_both_sides_of_the_view(self):
++        before, after = self.profiles()
++        after[0][:150] += 5
++        self.assertFalse(corridor.approaching_nearer_face(before, after, .71))
++
++    def test_declines_an_ambiguous_pair_of_near_faces(self):
++        before, after = self.profiles()
++        for heights, paint, _ in (before, after):
++            heights[:150] = heights[:150:-1]
++            paint[:150] = paint[:150:-1]
++        self.assertFalse(corridor.approaching_nearer_face(before, after, .71))
++
++
