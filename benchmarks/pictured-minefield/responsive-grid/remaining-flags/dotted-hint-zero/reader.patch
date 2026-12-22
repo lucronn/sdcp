@@ -1,0 +1,55 @@
+--- a/minefield.py
++++ b/minefield.py
+@@ -194,6 +194,13 @@
+                for model, ratio in counter_alphabet()[character])
+ 
+ 
++def printed_digit(shape):
++    scores = sorted((glyph_error(shape, str(n)), n) for n in range(10))
++    if scores[0][0] > .36 or scores[1][0] - scores[0][0] < .045:
++        return None
++    return scores[0][1]
++
++
+ def flag_balance(gray, grid):
+     """Read a complete 'Flags left: N' from the strip below the pictured grid."""
+     pitch = int(np.median(np.diff(grid.ys)))
+@@ -228,15 +235,14 @@
+         while index < len(bands):
+             if index > end and bands[index][0]-bands[index-1][1] > .62*height:
+                 break
+-            scores = sorted((glyph_error(shapes[index], str(n)), n) for n in range(10))
++            value = printed_digit(shapes[index])
+             left, right = bands[index]
+             occupied = np.flatnonzero(ink[:, left:right].any(axis=1))
+-            if (scores[0][0] > .36 or scores[1][0]-scores[0][0] < .045
+-                    or abs(occupied[-1] - label_bottom) > .16*height
++            if (value is None or abs(occupied[-1] - label_bottom) > .16*height
+                     or left == 0 or right == gray.shape[1]):
+                 digits = []
+                 break
+-            digits.append(str(scores[0][1]))
++            digits.append(str(value))
+             index += 1
+         if (digits and (len(digits) == 1 or digits[0] != "0") and len(digits) <= 4
+                 and gray.shape[1] - bands[index-1][1] > .62 * height):
+@@ -283,9 +289,17 @@
+         mask = group[2][y:bottom]
+         rows = mask.shape[0]
+         middle = mask[rows//3:-rows//3]
+-        ring = len(middle) and all(len(spans(line)) == 2 for line in middle)
+-        zero = ring and mask[:max(1, rows//4),mask.shape[1]//2].any() and mask[-max(1, rows//4):,mask.shape[1]//2].any()
++        strokes = [len(spans(line)) for line in middle]
++        center = mask.shape[1]//2
++        cap = max(1, rows//4)
++        closed = mask[:cap, center].any() and mask[-cap:, center].any()
++        zero = closed and bool(strokes) and all(n == 2 for n in strokes)
+         balance = 0 if zero else read_number(face, 3)
++        # A dotted zero has an isolated third stroke between its sides.
++        # Accept it only when the same neutral print used for flags reads zero.
++        if balance is None and closed and 3 in strokes and all(n in (2, 3) for n in strokes):
++            if printed_digit(glyph_shape(mask)) == 0:
++                balance = 0
+         if balance is not None and 0 <= balance <= 3:
+             matches.append((balance, int(left+sum(equals)//2), int(top+(e[0][0]+e[1][1])//2)))
+     return matches[0] if len(matches) == 1 else None

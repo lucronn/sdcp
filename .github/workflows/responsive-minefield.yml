@@ -6,7 +6,7 @@ on:
         description: Frozen notebook comparison
         type: choice
         default: responsive-grid
-        options: [responsive-grid, remaining-flags, first-numbered-frame, unchanged-squares, repeat-opening]
+        options: [responsive-grid, remaining-flags, first-numbered-frame, unchanged-squares, repeat-opening, dotted-hint-zero]
       mode:
         description: Registered game and player order
         type: choice
@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 28
     env:
-      STUDY_DIR: ${{ (inputs.study == 'first-numbered-frame' || inputs.study == 'unchanged-squares' || inputs.study == 'repeat-opening') && format('benchmarks/pictured-minefield/responsive-grid/remaining-flags/{0}', inputs.study) || inputs.study == 'remaining-flags' && 'benchmarks/pictured-minefield/responsive-grid/remaining-flags' || 'benchmarks/pictured-minefield/responsive-grid' }}
+      STUDY_DIR: ${{ inputs.study == 'responsive-grid' && 'benchmarks/pictured-minefield/responsive-grid' || inputs.study == 'remaining-flags' && 'benchmarks/pictured-minefield/responsive-grid/remaining-flags' || format('benchmarks/pictured-minefield/responsive-grid/remaining-flags/{0}', inputs.study) }}
     steps:
       - uses: actions/checkout@v6
         with:
