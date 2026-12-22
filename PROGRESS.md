@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Three frogs home on the course that stopped the player
+
+Logs covered most of the top river lane in the opening picture. The earlier player mistook wood for water and finished with zero frogs home. Checking the water at both edges let the revision land **3 of 5** at **12.0, 32.8 and 42.4 seconds**. On the earlier four-frog course it repeated every one of its 449 moves. [Watch the 15-second comparison](benchmarks/moving-lanes/transfer/river-edges/reading-the-water.mp4#t=0.1) · [Jump to the third landing](benchmarks/moving-lanes/transfer/river-edges/reading-the-water.mp4#t=13.8) · [Pictures, forecasts and scorecards](benchmarks/moving-lanes/transfer/river-edges/)
+
 ## Where the ten-minute Linux games stop
 
 The responsive-minefield notebook finished Off Line on both hosts. The other three games ran out of wall time. On ARM64 the notebook answered **9,410 of 9,410** turns reached during play. On x86-64 it answered **8,117 of 8,118**. Both notebook save layouts passed on each machine. [Four game clocks and the original Linux outputs](benchmarks/pictured-minefield/responsive-grid/stock-clock/) · [GitHub run](https://github.com/lucronn/sdcp/actions/runs/51144657538)

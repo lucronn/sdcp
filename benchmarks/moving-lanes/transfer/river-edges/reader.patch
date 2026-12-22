@@ -1,0 +1,75 @@
+--- a/moving_lanes.py
++++ b/moving_lanes.py
+@@ -349,4 +349,25 @@
+
+
++def river_background(earlier, current, center, pitch, dominant):
++    """Read exposed water when a wide support dominates the lane center."""
++    edge = max(1, round(pitch * .42))
++    rows = [center - edge, center + edge]
++    margins = current[rows, 2:-2]
++    color = np.median(margins.reshape(-1, 3), axis=0)
++    if np.max(np.abs(color - dominant)) <= 30:
++        return dominant
++    radius = max(1, round(pitch * .16))
++    exposed = np.ones(current.shape[1] - 4, dtype=bool)
++    for picture in (earlier, current):
++        matches = np.max(np.abs(picture[rows, 2:-2] - color), axis=2) <= 30
++        if np.min(matches.mean(axis=1)) < .8:
++            return dominant
++        middle = picture[center-radius:center+radius+1:2, 2:-2]
++        exposed &= (np.max(np.abs(middle - color), axis=2) <= 30).mean(axis=0) >= .75
++    if any(right-left >= pitch * .4 for left, right in runs(exposed)):
++        return color
++    return dominant
++
++
+ def painted_shift(old, new, row):
+     a, b = old.strips[row], new.strips[row]
+@@ -413,5 +434,9 @@
+                     and np.max(np.abs(colors[i-1]-bottom_color)) > 48
+                     and np.max(np.abs(colors[i+1]-bottom_color)) > 48]
+-        if len(dividers) != 1 or np.max(np.abs(colors[1]-colors[-2])) < 55:
++        if len(dividers) != 1:
++            return None
++        for row in range(1, dividers[0]):
++            colors[row] = river_background(earlier, current, centers[row], pitch, colors[row])
++        if np.max(np.abs(colors[1]-colors[-2])) < 55:
+             return None
+         radius = max(2,int(pitch*.33))
+--- a/tests/test_moving_lanes.py
++++ b/tests/test_moving_lanes.py
+@@ -7,5 +7,5 @@
+ from PIL import Image, ImageDraw
+
+-from moving_lanes import CrossingClock, Lane, PaintedCourt, TrafficHistory, crossing_keys, lane_shift, lanes_before_move, next_hop, read_board, road_to_pavement, runs
++from moving_lanes import CrossingClock, Lane, PaintedCourt, TrafficHistory, crossing_keys, lane_shift, lanes_before_move, next_hop, read_board, river_background, road_to_pavement, runs
+
+
+@@ -29,4 +29,26 @@
+
+ class CrossingFromPictures(unittest.TestCase):
++    def test_wide_platform_moves_over_the_exposed_lane_background(self):
++        water = np.array([84, 31, 132])
++        platform = np.array([21, 171, 90])
++        picture = np.full((31, 100, 3), water, dtype=np.int16)
++        picture[10:21, 8:88] = platform
++        earlier = np.roll(picture, -5, axis=1)
++        self.assertEqual(river_background(earlier, picture, 15, 20, platform).tolist(),
++                         water.tolist())
++
++    def test_margin_color_needs_both_edges_and_a_visible_interior(self):
++        water = np.array([84, 31, 132])
++        platform = np.array([21, 171, 90])
++        picture = np.full((31, 100, 3), water, dtype=np.int16)
++        picture[10:21] = platform
++        self.assertEqual(river_background(picture, picture, 15, 20, platform).tolist(),
++                         platform.tolist())
++        picture[10:21, :30] = water
++        earlier = picture.copy()
++        earlier[7] = [80, 70, 60]
++        self.assertEqual(river_background(earlier, picture, 15, 20, platform).tolist(),
++                         platform.tolist())
++
+     def test_follow_the_new_piece_and_leave_occupied_bays_out(self):
+         ys = np.arange(10, 110, 20)

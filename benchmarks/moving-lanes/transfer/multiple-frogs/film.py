@@ -33,16 +33,21 @@ class Game:
             )
 
 
-def render(old, new, output):
+def render(old, new, output, *, river_edges=False):
     games = [Game(old), Game(new)]
     arrivals = games[1].arrivals
-    if len(arrivals) != 4:
-        raise ValueError("This edit follows four separate arrivals")
-    windows = [
-        (arrivals[0] - 16, arrivals[1] + 14),
-        (arrivals[2] - 32, arrivals[2] + 12),
-        (arrivals[3] - 40, arrivals[3] + 20),
-    ]
+    if river_edges:
+        if len(arrivals) != 3 or games[0].arrivals:
+            raise ValueError("The river comparison requires the original zero- and three-arrival games")
+        windows = [(1, 39)] + [(arrival - 65, arrival + 19) for arrival in arrivals]
+    else:
+        if len(arrivals) != 4:
+            raise ValueError("This edit follows four separate arrivals")
+        windows = [
+            (arrivals[0] - 16, arrivals[1] + 14),
+            (arrivals[2] - 32, arrivals[2] + 12),
+            (arrivals[3] - 40, arrivals[3] + 20),
+        ]
     title = ImageFont.truetype(str(FONTS / "dm-sans-bold.ttf"), 34)
     label = ImageFont.truetype(str(FONTS / "dm-sans.ttf"), 23)
     cmd = [
@@ -52,18 +57,24 @@ def render(old, new, output):
     ]
     with subprocess.Popen(cmd, stdin=subprocess.PIPE) as encoder:
         for chapter, (start, end) in enumerate(windows, 1):
+            heading = "Same traffic. Four frogs home."
+            if river_edges:
+                heading = ("Logs fill most of the top river lane" if chapter == 1
+                           else "Reading the water at both edges gets three frogs home")
             for tick in range(start, end + 1):
                 canvas = Image.new("RGB", (1200, 564), "#131c22")
                 draw = ImageDraw.Draw(canvas)
-                draw.text((24, 10), "Same traffic. Four frogs home.", font=title, fill="#f9f7ee")
+                draw.text((24, 10), heading, font=title, fill="#f9f7ee")
                 for game, left, name in zip(games, (24, 608), ("Earlier player", "Revised player")):
                     homes = sum(arrival <= tick for arrival in game.arrivals)
                     draw.text((left, 65), name, font=label, fill="#edf1ed")
                     draw.text((left + 568, 65), f"{homes} / 5 home", font=label,
                               fill="#a2edbd", anchor="ra")
                     canvas.paste(game.picture(tick), (left, 105))
+                    if river_edges and chapter == 1:
+                        draw.rectangle((left + 3, 140, left + 564, 172), outline="#ffdf82", width=2)
                 draw.text((24, 519), f"Game clock   {tick / 20:05.2f} s", font=label, fill="#edf1ed")
-                draw.text((1176, 519), f"Excerpt {chapter} of 3   ·   real time", font=label,
+                draw.text((1176, 519), f"Excerpt {chapter} of {len(windows)}   ·   real time", font=label,
                           fill="#b5c7cb", anchor="ra")
                 encoder.stdin.write(canvas.tobytes())
         encoder.stdin.close()
@@ -75,4 +86,5 @@ if __name__ == "__main__":
     cli = ArgumentParser(description=__doc__)
     for name in ("old", "new", "output"):
         cli.add_argument(name, type=Path)
+    cli.add_argument("--river-edges", action="store_true", help="Show the opening log and the three May arrivals")
     render(**vars(cli.parse_args()))
