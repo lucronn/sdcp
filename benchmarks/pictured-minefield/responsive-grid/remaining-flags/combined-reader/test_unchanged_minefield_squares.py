@@ -1,0 +1,1 @@
+../unchanged-squares/test_unchanged_minefield_squares.py

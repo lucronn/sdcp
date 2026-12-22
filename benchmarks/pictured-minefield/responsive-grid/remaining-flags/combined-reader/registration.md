@@ -1,0 +1,7 @@
+# Testing the winning player with the faster tile reader
+
+The Mac player won the known board at 51.7 seconds and the fresh board at 45.7. It still read the contents of all 100 squares each time the picture changed. A different notebook cut the median Linux reply on changed pictures from 24.0 to 11.9 milliseconds by comparing each square's current RGB pixels with its previous reading. [Winning games](../pressed-flag/) · [Tile timing](../unchanged-squares/)
+
+Put the measured tile reader into the winning notebook. Keep the mine counter, flag button, solver and ordinary organizer inputs fixed. First rebuild the downloadable source and run the complete suite with its six native helpers. Require the same board, footer and all 299 moves on each of the two original winning Mac recordings. In seven alternating fresh-process pairs per recording, check for at least 25% lower median decision CPU on each. Both sets of timings include initializing the reader.
+
+Then play the two notebooks on a new 437 × 755 board, June 19 in the 2027 practice calendar, salt `combined-reader-june-nineteen`. Keep the first original pair. Compare every control, game ending and delivered frame. Count a clean match only with 299 replies on each side, 1,200 pictures drawn, the same observed safe squares and flags and no input errors. Report any missed turns, unresolved heading or regression. Keep the earlier release checks separately identifiable.
