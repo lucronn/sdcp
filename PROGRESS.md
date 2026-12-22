@@ -2,6 +2,16 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Four games in stock order
+
+I ran the same four games with the released notebook and the new table reader, once with detailed timing and once under ordinary practice settings. The organizer received **2,354 of 2,384 scheduled replies**. 1,860 controls matched the previous complete run. I kept the previous release. [Watch the four games](benchmarks/thrust-flight/control-table/circuit/four-games-in-stock-order.mp4)
+
+Both notebooks used the same maze player. In the timed maze the released notebook answered 130 turns and reached 9 points. The trial answered 149 and reached 20 points. At 3.2 seconds they chose the same move on identical pictures. The reply took 197 ms for the release and 20 ms for the trial. Only the trial received the turn at 3.4 seconds. [See the timed maze](benchmarks/thrust-flight/control-table/circuit/four-games-in-stock-order.mp4#t=6)
+
+All four runs received the turn that went missing in the original test. The first trial’s 186 ms delay is still unexplained. [Jump to the fourth-game clocks](benchmarks/thrust-flight/control-table/circuit/four-games-in-stock-order.mp4#t=16) · [Results and original records](benchmarks/thrust-flight/control-table/circuit/) · [Registered comparison](https://github.com/lucronn/sdcp/issues/125)
+
+The Linux comparison runs both notebooks through the same four games on one fresh x86-64 worker. [Hosted games and scorecards](https://github.com/lucronn/sdcp/actions/runs/51020240504)
+
 ## Flying from the manual
 
 With instructions written as sentences, the released pilot cleared eight gates. When I gave it the game author’s control table, it spent all 45 seconds on the start screen. The trial read the table and cleared **eight gates** on the same course. [Watch the two pilots](benchmarks/thrust-flight/control-table/flying-from-the-manual.mp4) · [Author’s original instructions](https://github.com/Abolfazl-Arzandi/flying-game/blob/8647c8d1567e2b1c863d1526d1c7769865765e32/README.md#controls)

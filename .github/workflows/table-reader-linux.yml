@@ -1,0 +1,58 @@
+name: Compare both notebooks on one stock Linux worker
+on:
+  workflow_dispatch:
+  push:
+    branches: [study/table-reader-linux-pair]
+    paths:
+      - 'benchmarks/thrust-flight/control-table/circuit/**'
+      - '.github/workflows/table-reader-linux.yml'
+permissions:
+  contents: read
+jobs:
+  pair:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      STUDY: benchmarks/thrust-flight/control-table/circuit
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /benchmarks/thrust-flight/
+            /benchmarks/crate-pushing/goal-check/roster.py
+            /benchmarks/decision-timing/decision-grid/practice_grid.py
+            /benchmarks/submission-output/public-roster/hosted-linux/prepare.py
+            /benchmarks/submission-output/public-roster/hosted-linux/inputs.json
+            /benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
+            /benchmarks/card-pairs/color-borders/game_film.py
+            /benchmarks/pictured-mining/stock/
+            /benchmarks/cavebots/scouting-order/confirmation/stock/
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install the pinned public practice environment
+        run: |
+          python -m pip install -r benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
+          python -m playwright install chromium
+          if ! pkg-config --exists libjpeg; then sudo apt-get install -y libjpeg-dev; fi
+      - name: Rebuild the public notebooks and play both stock circuits
+        run: python -u "$STUDY/linux_pair.py" play "$RUNNER_TEMP/table-reader-linux"
+      - name: Verify the pictures, clocks, controls and score rows from both processes
+        run: python -u "$STUDY/linux_pair.py" check "$RUNNER_TEMP/table-reader-linux/proof"
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: table-reader-linux-pair
+          path: |
+            ${{ runner.temp }}/table-reader-linux/proof/
+            ${{ runner.temp }}/table-reader-linux/kit.json
+            ${{ runner.temp }}/table-reader-linux/study/schedule.jsonl
+            ${{ runner.temp }}/table-reader-linux/study/packaged-tests.txt
+            ${{ runner.temp }}/table-reader-linux/study/runs/*.log
+            ${{ runner.temp }}/table-reader-linux/study/runs/*/games/*/turns.jsonl
+            ${{ runner.temp }}/table-reader-linux/study/runs/*/games/*/decision-timings.jsonl
+            ${{ runner.temp }}/table-reader-linux/study/runs/*/practice.json
+            ${{ runner.temp }}/table-reader-linux/study/runs/*/submission.parquet
+            ${{ runner.temp }}/table-reader-linux/study/runs/*/gga_run_details.json
+          if-no-files-found: warn

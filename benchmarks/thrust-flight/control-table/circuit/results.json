@@ -1,0 +1,2531 @@
+{
+  "host": {
+    "cpus": 10,
+    "system": "Darwin",
+    "release": "27.3.0",
+    "arch": "arm64",
+    "python": "3.12.11"
+  },
+  "runs": {
+    "clocked-release": {
+      "eligible": false,
+      "games": {
+        "off_line": {
+          "timing": {
+            "observed": 149,
+            "missing": [],
+            "gaps": [],
+            "p95_relay_ms": 70.622,
+            "slowest": {
+              "frame": 428,
+              "game_s": 21.4,
+              "relay_ms": 122.61,
+              "same_picture_as_reference": true,
+              "same_control_as_reference": true,
+              "phases": {
+                "prepare_ms": 0.703,
+                "ready_to_agent_ms": 16.774,
+                "agent_ms": 12.844,
+                "agent_to_return_ms": 92.289,
+                "agent_cpu_ms": 3.069
+              }
+            },
+            "frame384": {
+              "frame": 384,
+              "game_s": 19.2,
+              "relay_ms": 11.119,
+              "same_picture_as_reference": true,
+              "same_control_as_reference": true,
+              "phases": {
+                "prepare_ms": 0.455,
+                "ready_to_agent_ms": 2.215,
+                "agent_ms": 6.309,
+                "agent_to_return_ms": 2.139,
+                "agent_cpu_ms": 3.332
+              }
+            },
+            "received388": true,
+            "versus_reference": {
+              "shared": 149,
+              "matching_pictures": 149,
+              "matching_controls": 149,
+              "first_different_picture": null,
+              "first_different_control": null
+            }
+          },
+          "complete": true,
+          "same_reference": true,
+          "pictured_value": 169,
+          "unit": "points",
+          "evidence": "corroborated_racing_hud",
+          "lower_bound": false,
+          "organizer_score": null,
+          "saved_score": 0.0,
+          "drawn": 600,
+          "game_s": 30.0
+        },
+        "blarglike": {
+          "timing": {
+            "observed": 130,
+            "missing": [
+              68,
+              100,
+              104,
+              212,
+              252,
+              272,
+              292,
+              308,
+              320,
+              328,
+              364,
+              384,
+              408,
+              428,
+              464,
+              468,
+              476,
+              536,
+              572
+            ],
+            "gaps": [
+              {
+                "missing": [
+                  68
+                ],
+                "preceding": {
+                  "frame": 64,
+                  "game_s": 3.2,
+                  "relay_ms": 196.709,
+                  "same_picture_as_reference": true,
+                  "same_control_as_reference": true,
+                  "phases": {
+                    "prepare_ms": 1.313,
+                    "ready_to_agent_ms": 35.706,
+                    "agent_ms": 156.885,
+                    "agent_to_return_ms": 2.805,
+                    "agent_cpu_ms": 14.048
+                  }
+                },
+                "next_frame": 72,
+                "acknowledgment": {
+                  "tool": "press_key",
+                  "ok": true,
+                  "error": null,
+                  "received_frame": 68,
+                  "run_frame": 66,
+                  "wall_latency_s": 0.197,
+                  "frame": 72
+                },
+                "budget": {
+                  "accounting": {
+                    "issued_frame": 64,
+                    "next_frame": 72,
+                    "already_rendered": 0,
+                    "wall_clock_only": 1,
+                    "unresolved": 0,
+                    "handout_frame_range": [
+                      65,
+                      65
+                    ],
+                    "wall_limit_ms_range": [
+                      150.0,
+                      150.0
+                    ],
+                    "run_frame": 66,
+                    "received_frame": 68,
+                    "wall_latency_s": 0.197
+                  },
+                  "clock_comparison": {
+                    "outside_thread_cpu_ms": 182.662,
+                    "outside_callback_ms": 39.824,
+                    "outside_thread_cpu_over_limit": true,
+                    "outside_callback_over_limit": false
+                  }
+                }
+              },
+              {
+                "missing": [
+                  100,
+                  104
+                ],
+                "preceding": {
+                  "frame": 96,
+                  "game_s": 4.8,
+                  "relay_ms": 370.776,
+                  "same_picture_as_reference": false,
+                  "same_control_as_reference": true,
+                  "phases": {
+                    "prepare_ms": 1.482,
+                    "ready_to_agent_ms": 115.089,
+                    "agent_ms": 219.833,
+                    "agent_to_return_ms": 34.371,
+                    "agent_cpu_ms": 10.111
+                  }
+                },
+                "next_frame": 108,
+                "acknowledgment": {
+                  "tool": "press_key",
+                  "ok": true,
+                  "error": null,
+                  "received_frame": 104,
+                  "run_frame": 98,
+                  "wall_latency_s": 0.371,
+                  "frame": 108
+                },
+                "budget": {
+                  "accounting": {
+                    "issued_frame": 96,
+                    "next_frame": 108,
+                    "already_rendered": 0,
+                    "wall_clock_only": 2,
+                    "unresolved": 0,
+                    "handout_frame_range": [
+                      97,
+                      97
+                    ],
+                    "wall_limit_ms_range": [
+                      150.0,
+                      150.0
+                    ],
+                    "run_frame": 98,
+                    "received_frame": 104,
+                    "wall_latency_s": 0.371
+                  },
+                  "clock_comparison": {
+                    "outside_thread_cpu_ms": 360.665,
+                    "outside_callback_ms": 150.943,
+                    "outside_thread_cpu_over_limit": true,
+                    "outside_callback_over_limit": true
+                  }
+                }
+              },
+              {
+                "missing": [
+                  212
+                ],
+                "preceding": {
+                  "frame": 208,
+                  "game_s": 10.4,
+                  "relay_ms": 197.167,
+                  "same_picture_as_reference": false,
+                  "same_control_as_reference": false,
+                  "phases": {
+                    "prepare_ms": 1.586,
+                    "ready_to_agent_ms": 72.326,
+                    "agent_ms": 111.247,
+                    "agent_to_return_ms": 12.009,
+                    "agent_cpu_ms": 11.442
+                  }
+                },
+                "next_frame": 216,
+                "acknowledgment": {
+                  "tool": "press_key",
+                  "ok": true,
+                  "error": null,
+                  "received_frame": 212,
+                  "run_frame": 210,
+                  "wall_latency_s": 0.197,
+                  "frame": 216
+                },
+                "budget": {
+                  "accounting": {
+                    "issued_frame": 208,
+                    "next_frame": 216,
+                    "already_rendered": 0,
+                    "wall_clock_only": 1,
+                    "unresolved": 0,
+                    "handout_frame_range": [
+                      209,
+                      209
+                    ],
+                    "wall_limit_ms_range": [
+                      150.0,
+                      150.0
+                    ],
+                    "run_frame": 210,
+                    "received_frame": 212,
+                    "wall_latency_s": 0.197
+                  },
+                  "clock_comparison": {
+                    "outside_thread_cpu_ms": 185.725,
+                    "outside_callback_ms": 85.92,
+                    "outside_thread_cpu_over_limit": true,
+                    "outside_callback_over_limit": false
+                  }
+                }
+              },
+              {
+                "missing": [
+                  252
+                ],
+                "preceding": {
+                  "frame": 248,
+                  "game_s": 12.4,
+                  "relay_ms": 170.801,
+                  "same_picture_as_reference": false,
+                  "same_control_as_reference": false,
+                  "phases": {
+                    "prepare_ms": 4.583,
+                    "ready_to_agent_ms": 9.797,
+                    "agent_ms": 141.623,
+                    "agent_to_return_ms": 14.798,
+                    "agent_cpu_ms": 20.659
+                  }
+                },
+                "next_frame": 256,
+                "acknowledgment": {
+                  "tool": "press_key",
+                  "ok": true,
+                  "error": null,
+                  "received_frame": 252,
+                  "run_frame": 250,
+                  "wall_latency_s": 0.171,
+                  "frame": 256
+                },
+                "budget": {
+                  "accounting": {
+                    "issued_frame": 248,
+                    "next_frame": 256,
+                    "already_rendered": 0,
+                    "wall_clock_only": 1,
+                    "unresolved": 0,
+                    "handout_frame_range": [
+                      249,
+                      249
+                    ],
+                    "wall_limit_ms_range": [
+                      150.0,
+                      150.0
+                    ],
+                    "run_frame": 250,
+                    "received_frame": 252,
+                    "wall_latency_s": 0.171
+                  },
+                  "clock_comparison": {
+                    "outside_thread_cpu_ms": 150.142,
+                    "outside_callback_ms": 29.178,
+                    "outside_thread_cpu_over_limit": true,
+                    "outside_callback_over_limit": false
+                  }
+                }
+              },
+              {
+                "missing": [
+                  272
+                ],
+                "preceding": {
+                  "frame": 268,
+                  "game_s": 13.4,
+                  "relay_ms": 172.291,
+                  "same_picture_as_reference": false,
+                  "same_control_as_reference": false,
+                  "phases": {
+                    "prepare_ms": 5.686,
+                    "ready_to_agent_ms": 84.615,
+                    "agent_ms": 71.783,
+                    "agent_to_return_ms": 10.207,
+                    "agent_cpu_ms": 14.675
+                  }
+                },
+                "next_frame": 276,
+                "acknowledgment": {
+                  "tool": "press_key",
+                  "ok": true,
+                  "error": null,
+                  "received_frame": 272,
+                  "run_frame": 270,
+                  "wall_latency_s": 0.172,
+                  "frame": 276
+                },
+                "budget": {
+                  "accounting": {
+                    "issued_frame": 268,
+                    "next_frame": 276,
+                    "already_rendered": 0,
+                    "wall_clock_only": 1,
+                    "unresolved": 0,
+                    "handout_frame_range": [
+                      269,
+                      269
+                    ],
+                    "wall_limit_ms_range": [
+                      150.0,
+                      150.0
+                    ],
+                    "run_frame": 270,
+                    "received_frame": 272,
+                    "wall_latency_s": 0.172
+                  },
+                  "clock_comparison": {
+                    "outside_thread_cpu_ms": 157.616,
+                    "outside_callback_ms": 100.508,
+                    "outside_thread_cpu_over_limit": true,
+                    "outside_callback_over_limit": false
+                  }
+                }
+              },
+              {
+                "missing": [
+                  292
+                ],
+                "preceding": {
+                  "frame": 288,
+                  "game_s": 14.4,
+                  "relay_ms": 208.778,
+                  "same_picture_as_reference": false,
+                  "same_control_as_reference": false,
+                  "phases": {
+                    "prepare_ms": 1.174,
+                    "ready_to_agent_ms": 35.878,
+                    "agent_ms": 165.811,
+                    "agent_to_return_ms": 5.914,
+                    "agent_cpu_ms": 13.452
+                  }
+                },
+                "next_frame": 296,
+                "acknowledgment": {
+                  "tool": "press_key",
+                  "ok": true,
+                  "error": null,
+                  "received_frame": 293,
+                  "run_frame": 290,
+                  "wall_latency_s": 0.209,
+                  "frame": 296
+                },
+                "budget": {
+                  "accounting": {
+                    "issued_frame": 288,
+                    "next_frame": 296,
+                    "already_rendered": 0,
+                    "wall_clock_only": 1,
+                    "unresolved": 0,
+                    "handout_frame_range": [
+                      289,
+                      289
+                    ],
+                    "wall_limit_ms_range": [
+                      150.0,
+                      150.0
+                    ],
+                    "run_frame": 290,
+                    "received_frame": 293,
+                    "wall_latency_s": 0.209
+                  },
+                  "clock_comparison": {
+                    "outside_thread_cpu_ms": 195.325,
+                    "outside_callback_ms": 42.966,
+                    "outside_thread_cpu_over_limit": true,
+                    "outside_callback_over_limit": false
+                  }
+                }
+              },
+              {
+                "missing": [
+                  308
+                ],
+                "preceding": {
+                  "frame": 304,
+                  "game_s": 15.2,
+                  "relay_ms": 187.873,
+                  "same_picture_as_reference": false,
+                  "same_control_as_reference": false,
+                  "phases": {
+                    "prepare_ms": 24.187,
+                    "ready_to_agent_ms": 129.508,
+                    "agent_ms": 2.176,
+                    "agent_to_return_ms": 32.001,
+                    "agent_cpu_ms": 0.308
+                  }
+                },
+                "next_frame": 312,
+                "acknowledgment": {
+                  "tool": "press_key",
+                  "ok": true,
+                  "error": null,
+                  "received_frame": 308,
+                  "run_frame": 306,
+                  "wall_latency_s": 0.188,
+                  "frame": 312
+                },
+                "budget": {
+                  "accounting": {
+                    "issued_frame": 304,
+                    "next_frame": 312,
+                    "already_rendered": 0,
+                    "wall_clock_only": 1,
+                    "unresolved": 0,
+                    "handout_frame_range": [
+                      305,
+                      305
+                    ],
+                    "wall_limit_ms_range": [
+                      150.0,
+                      150.0
+                    ],
+                    "run_frame": 306,
+                    "received_frame": 308,
+                    "wall_latency_s": 0.188
+                  },
+                  "clock_comparison": {
+                    "outside_thread_cpu_ms": 187.565,
+                    "outside_callback_ms": 185.696,
+                    "outside_thread_cpu_over_limit": true,
+                    "outside_callback_over_limit": true
+                  }
+                }
+              },
+              {
+                "missing": [
+                  320
+                ],
+                "preceding": {
+                  "frame": 316,
+                  "game_s": 15.8,
+                  "relay_ms": 251.646,
+                  "same_picture_as_reference": false,
+                  "same_control_as_reference": false,
+                  "phases": {
+                    "prepare_ms": 1.746,
+                    "ready_to_agent_ms": 54.752,
+                    "agent_ms": 157.619,
+                    "agent_to_return_ms": 37.529,
+                    "agent_cpu_ms": 12.409
+                  }
+                },
+                "next_frame": 324,
+                "acknowledgment": {
+                  "tool": "press_key",
+                  "ok": true,
+                  "error": null,
+                  "received_frame": 322,
+                  "run_frame": 318,
+                  "wall_latency_s": 0.252,
+                  "frame": 324
+                },
+                "budget": {
+                  "accounting": {
+                    "issued_frame": 316,
+                    "next_frame": 324,
+                    "already_rendered": 0,
+                    "wall_clock_only": 1,
+                    "unresolved": 0,
+                    "handout_frame_range": [
+                      317,
+                      317
+                    ],
+                    "wall_limit_ms_range": [
+                      150.0,
+                      150.0
+                    ],
+                    "run_frame": 318,
+                    "received_frame": 322,
+                    "wall_latency_s": 0.252
+                  },
+                  "clock_comparison": {
+                    "outside_thread_cpu_ms": 239.237,
+                    "outside_callback_ms": 94.027,
+                    "outside_thread_cpu_over_limit": true,
+                    "outside_callback_over_limit": false
+                  }
+                }
+              },
+              {
+                "missing": [
+                  328
+                ],
+                "preceding": {
+                  "frame": 324,
+                  "game_s": 16.2,
+                  "relay_ms": 197.237,
+                  "same_picture_as_reference": false,
+                  "same_control_as_reference": true,
+                  "phases": {
+                    "prepare_ms": 2.812,
+                    "ready_to_agent_ms": 110.363,
+                    "agent_ms": 68.305,
+                    "agent_to_return_ms": 15.757,
+                    "agent_cpu_ms": 10.968
+                  }
+                },
+                "next_frame": 332,
+                "acknowledgment": {
+                  "tool": "skip",
+                  "ok": true,
+                  "error": null,
+                  "received_frame": 328,
+                  "run_frame": 326,
+                  "wall_latency_s": 0.198,
+                  "frame": 332
+                },
+                "budget": {
+                  "accounting": {
+                    "issued_frame": 324,
+                    "next_frame": 332,
+                    "already_rendered": 0,
+                    "wall_clock_only": 1,
+                    "unresolved": 0,
+                    "handout_frame_range": [
+                      325,
+                      325
+                    ],
+                    "wall_limit_ms_range": [
+                      150.0,
+                      150.0
+                    ],
+                    "run_frame": 326,
+                    "received_frame": 328,
+                    "wall_latency_s": 0.198
+                  },
+                  "clock_comparison": {
+                    "outside_thread_cpu_ms": 186.27,
+                    "outside_callback_ms": 128.932,
+                    "outside_thread_cpu_over_limit": true,
+                    "outside_callback_over_limit": false
+                  }
+                }
+              },
+              {
+                "missing": [
+                  364
+                ],
+                "preceding": {
+                  "frame": 360,
+                  "game_s": 18.0,
+                  "relay_ms": 173.682,
+                  "same_picture_as_reference": false,
+                  "same_control_as_reference": false,
+                  "phases": {
+                    "prepare_ms": 13.104,
+                    "ready_to_agent_ms": 37.602,
+                    "agent_ms": 114.368,
+                    "agent_to_return_ms": 8.608,
+                    "agent_cpu_ms": 11.545
+                  }
+                },
+                "next_frame": 368,
+                "acknowledgment": {
+                  "tool": "press_key",
+                  "ok": true,
+                  "error": null,
+                  "received_frame": 364,
+                  "run_frame": 361,
+                  "wall_latency_s": 0.175,
+                  "frame": 368
+                },
+                "budget": {
+                  "accounting": {
+                    "issued_frame": 360,
+                    "next_frame": 368,
+                    "already_rendered": 0,
+                    "wall_clock_only": 1,
+                    "unresolved": 0,
+                    "handout_frame_range": [
+                      361,
+                      361
+                    ],
+                    "wall_limit_ms_range": [
+                      150.0,
+                      150.0
+                    ],
+                    "run_frame": 361,
+                    "received_frame": 364,
+                    "wall_latency_s": 0.175
+                  },
+                  "clock_comparison": {
+                    "outside_thread_cpu_ms": 162.138,
+                    "outside_callback_ms": 59.314,
+                    "outside_thread_cpu_over_limit": true,
+                    "outside_callback_over_limit": false
+                  }
+                }
+              },
+              {
+                "missing": [
+                  384
+                ],
+                "preceding": {
+                  "frame": 380,
+                  "game_s": 19.0,
+                  "relay_ms": 189.908,
+                  "same_picture_as_reference": false,
+                  "same_control_as_reference": false,
+                  "phases": {
+                    "prepare_ms": 3.44,
+                    "ready_to_agent_ms": 23.062,
+                    "agent_ms": 160.683,
+                    "agent_to_return_ms": 2.722,
+                    "agent_cpu_ms": 12.88
+                  }
+                },
+                "next_frame": 388,
+                "acknowledgment": {
+                  "tool": "press_key",
+                  "ok": true,
+                  "error": null,
+                  "received_frame": 384,
+                  "run_frame": 382,
+                  "wall_latency_s": 0.19,
+                  "frame": 388
+                },
+                "budget": {
+                  "accounting": {
+                    "issued_frame": 380,
+                    "next_frame": 388,
+                    "already_rendered": 0,
+                    "wall_clock_only": 1,
+                    "unresolved": 0,
+                    "handout_frame_range": [
+                      381,
+                      381
+                    ],
+                    "wall_limit_ms_range": [
+                      150.0,
+                      150.0
+                    ],
+                    "run_frame": 382,
+                    "received_frame": 384,
+                    "wall_latency_s": 0.19
+                  },
+                  "clock_comparison": {
+                    "outside_thread_cpu_ms": 177.027,
+                    "outside_callback_ms": 29.224,
+                    "outside_thread_cpu_over_limit": true,
+                    "outside_callback_over_limit": false
+                  }
+                }
+              },
+              {
+                "missing": [
+                  408
+                ],
+                "preceding": {
+                  "frame": 404,
+                  "game_s": 20.2,
+                  "relay_ms": 167.913,
+                  "same_picture_as_reference": false,
+                  "same_control_as_reference": false,
+                  "phases": {
+                    "prepare_ms": 1.95,
+                    "ready_to_agent_ms": 20.803,
+                    "agent_ms": 78.349,
+                    "agent_to_return_ms": 66.811,
+                    "agent_cpu_ms": 12.333
+                  }
+                },
+                "next_frame": 412,
+                "acknowledgment": {
+                  "tool": "press_key",
+                  "ok": true,
+                  "error": null,
+                  "received_frame": 408,
+                  "run_frame": 405,
+                  "wall_latency_s": 0.168,
+                  "frame": 412
+                },
+                "budget": {
+                  "accounting": {
+                    "issued_frame": 404,
+                    "next_frame": 412,
+                    "already_rendered": 0,
+                    "wall_clock_only": 1,
+                    "unresolved": 0,
+                    "handout_frame_range": [
+                      405,
+                      405
+                    ],
+                    "wall_limit_ms_range": [
+                      150.0,
+                      150.0
+                    ],
+                    "run_frame": 405,
+                    "received_frame": 408,
+                    "wall_latency_s": 0.168
+                  },
+                  "clock_comparison": {
+                    "outside_thread_cpu_ms": 155.58,
+                    "outside_callback_ms": 89.564,
+                    "outside_thread_cpu_over_limit": true,
+                    "outside_callback_over_limit": false
+                  }
+                }
+              },
+              {
+                "missing": [
+                  428
+                ],
+                "preceding": {
+                  "frame": 424,
+                  "game_s": 21.2,
+                  "relay_ms": 251.942,
+                  "same_picture_as_reference": false,
+                  "same_control_as_reference": false,
+                  "phases": {
+                    "prepare_ms": 4.833,
+                    "ready_to_agent_ms": 44.796,
+                    "agent_ms": 169.843,
+                    "agent_to_return_ms": 32.47,
+                    "agent_cpu_ms": 11.052
+                  }
+                },
+                "next_frame": 432,
+                "acknowledgment": {
+                  "tool": "press_key",
+                  "ok": true,
+                  "error": null,
+                  "received_frame": 430,
+                  "run_frame": 426,
+                  "wall_latency_s": 0.252,
+                  "frame": 432
+                },
+                "budget": {
+                  "accounting": {
+                    "issued_frame": 424,
+                    "next_frame": 432,
+                    "already_rendered": 0,
+                    "wall_clock_only": 1,
+                    "unresolved": 0,
+                    "handout_frame_range": [
+                      425,
+                      425
+                    ],
+                    "wall_limit_ms_range": [
+                      150.0,
+                      150.0
+                    ],
+                    "run_frame": 426,
+                    "received_frame": 430,
+                    "wall_latency_s": 0.252
+                  },
+                  "clock_comparison": {
+                    "outside_thread_cpu_ms": 240.89,
+                    "outside_callback_ms": 82.099,
+                    "outside_thread_cpu_over_limit": true,
+                    "outside_callback_over_limit": false
+                  }
+                }
+              },
+              {
+                "missing": [
+                  464,
+                  468
+                ],
+                "preceding": {
+                  "frame": 460,
+                  "game_s": 23.0,
+                  "relay_ms": 540.338,
+                  "same_picture_as_reference": false,
+                  "same_control_as_reference": false,
+                  "phases": {
+                    "prepare_ms": 1.827,
+                    "ready_to_agent_ms": 68.663,
+                    "agent_ms": 468.145,
+                    "agent_to_return_ms": 1.703,
+                    "agent_cpu_ms": 17.744
+                  }
+                },
+                "next_frame": 472,
+                "acknowledgment": {
+                  "tool": "press_key",
+                  "ok": true,
+                  "error": null,
+                  "received_frame": 471,
+                  "run_frame": 463,
+                  "wall_latency_s": 0.54,
+                  "frame": 472
+                },
+                "budget": {
+                  "accounting": {
+                    "issued_frame": 460,
+                    "next_frame": 472,
+                    "already_rendered": 0,
+                    "wall_clock_only": 2,
+                    "unresolved": 0,
+                    "handout_frame_range": [
+                      461,
+                      461
+                    ],
+                    "wall_limit_ms_range": [
+                      150.0,
+                      150.0
+                    ],
+                    "run_frame": 463,
+                    "received_frame": 471,
+                    "wall_latency_s": 0.54
+                  },
+                  "clock_comparison": {
+                    "outside_thread_cpu_ms": 522.594,
+                    "outside_callback_ms": 72.193,
+                    "outside_thread_cpu_over_limit": true,
+                    "outside_callback_over_limit": false
+                  }
+                }
+              },
+              {
+                "missing": [
+                  476
+                ],
+                "preceding": {
+                  "frame": 472,
+                  "game_s": 23.6,
+                  "relay_ms": 264.817,
+                  "same_picture_as_reference": false,
+                  "same_control_as_reference": false,
+                  "phases": {
+                    "prepare_ms": 15.144,
+                    "ready_to_agent_ms": 111.056,
+                    "agent_ms": 137.387,
+                    "agent_to_return_ms": 1.229,
+                    "agent_cpu_ms": 10.32
+                  }
+                },
+                "next_frame": 480,
+                "acknowledgment": {
+                  "tool": "skip",
+                  "ok": true,
+                  "error": null,
+                  "received_frame": 478,
+                  "run_frame": 473,
+                  "wall_latency_s": 0.265,
+                  "frame": 480
+                },
+                "budget": {
+                  "accounting": {
+                    "issued_frame": 472,
+                    "next_frame": 480,
+                    "already_rendered": 0,
+                    "wall_clock_only": 1,
+                    "unresolved": 0,
+                    "handout_frame_range": [
+                      473,
+                      473
+                    ],
+                    "wall_limit_ms_range": [
+                      150.0,
+                      150.0
+                    ],
+                    "run_frame": 473,
+                    "received_frame": 478,
+                    "wall_latency_s": 0.265
+                  },
+                  "clock_comparison": {
+                    "outside_thread_cpu_ms": 254.497,
+                    "outside_callback_ms": 127.43,
+                    "outside_thread_cpu_over_limit": true,
+                    "outside_callback_over_limit": false
+                  }
+                }
+              },
+              {
+                "missing": [
+                  536
+                ],
+                "preceding": {
+                  "frame": 532,
+                  "game_s": 26.6,
+                  "relay_ms": 202.252,
+                  "same_picture_as_reference": false,
+                  "same_control_as_reference": true,
+                  "phases": {
+                    "prepare_ms": 3.777,
+                    "ready_to_agent_ms": 139.124,
+                    "agent_ms": 51.161,
+                    "agent_to_return_ms": 8.189,
+                    "agent_cpu_ms": 12.344
+                  }
+                },
+                "next_frame": 540,
+                "acknowledgment": {
+                  "tool": "skip",
+                  "ok": true,
+                  "error": null,
+                  "received_frame": 537,
+                  "run_frame": 534,
+                  "wall_latency_s": 0.202,
+                  "frame": 540
+                },
+                "budget": {
+                  "accounting": {
+                    "issued_frame": 532,
+                    "next_frame": 540,
+                    "already_rendered": 0,
+                    "wall_clock_only": 1,
+                    "unresolved": 0,
+                    "handout_frame_range": [
+                      533,
+                      533
+                    ],
+                    "wall_limit_ms_range": [
+                      150.0,
+                      150.0
+                    ],
+                    "run_frame": 534,
+                    "received_frame": 537,
+                    "wall_latency_s": 0.202
+                  },
+                  "clock_comparison": {
+                    "outside_thread_cpu_ms": 189.908,
+                    "outside_callback_ms": 151.091,
+                    "outside_thread_cpu_over_limit": true,
+                    "outside_callback_over_limit": true
+                  }
+                }
+              },
+              {
+                "missing": [
+                  572
+                ],
+                "preceding": {
+                  "frame": 568,
+                  "game_s": 28.4,
+                  "relay_ms": 296.852,
+                  "same_picture_as_reference": false,
+                  "same_control_as_reference": true,
+                  "phases": {
+                    "prepare_ms": 5.419,
+                    "ready_to_agent_ms": 12.637,
+                    "agent_ms": 117.647,
+                    "agent_to_return_ms": 161.149,
+                    "agent_cpu_ms": 12.321
+                  }
+                },
+                "next_frame": 576,
+                "acknowledgment": {
+                  "tool": "press_key",
+                  "ok": true,
+                  "error": null,
+                  "received_frame": 574,
+                  "run_frame": 571,
+                  "wall_latency_s": 0.298,
+                  "frame": 576
+                },
+                "budget": {
+                  "accounting": {
+                    "issued_frame": 568,
+                    "next_frame": 576,
+                    "already_rendered": 0,
+                    "wall_clock_only": 1,
+                    "unresolved": 0,
+                    "handout_frame_range": [
+                      569,
+                      569
+                    ],
+                    "wall_limit_ms_range": [
+                      150.0,
+                      150.0
+                    ],
+                    "run_frame": 571,
+                    "received_frame": 574,
+                    "wall_latency_s": 0.298
+                  },
+                  "clock_comparison": {
+                    "outside_thread_cpu_ms": 284.531,
+                    "outside_callback_ms": 179.205,
+                    "outside_thread_cpu_over_limit": true,
+                    "outside_callback_over_limit": true
+                  }
+                }
+              }
+            ],
+            "p95_relay_ms": 208.778,
+            "slowest": {
+              "frame": 460,
+              "game_s": 23.0,
+              "relay_ms": 540.338,
+              "same_picture_as_reference": false,
+              "same_control_as_reference": false,
+              "phases": {
+                "prepare_ms": 1.827,
+                "ready_to_agent_ms": 68.663,
+                "agent_ms": 468.145,
+                "agent_to_return_ms": 1.703,
+                "agent_cpu_ms": 17.744
+              }
+            },
+            "frame384": null,
+            "received388": true,
+            "versus_reference": {
+              "shared": 130,
+              "matching_pictures": 17,
+              "matching_controls": 39,
+              "first_different_picture": 72,
+              "first_different_control": 72
+            }
+          },
+          "complete": false,
+          "same_reference": false,
+          "pictured_value": 9,
+          "unit": "points",
+          "evidence": "attempt_hud",
+          "lower_bound": false,
+          "organizer_score": null,
+          "saved_score": 0.0,
+          "drawn": 600,
+          "game_s": 30.0
+        },
+        "cavebots": {
+          "timing": {
+            "observed": 145,
+            "missing": [
+              428,
+              488,
+              496,
+              532
+            ],
+            "gaps": [
+              {
+                "missing": [
+                  428
+                ],
+                "preceding": {
+                  "frame": 424,
+                  "game_s": 21.2,
+                  "relay_ms": 158.64,
+                  "same_picture_as_reference": true,
+                  "same_control_as_reference": true,
+                  "phases": {
+                    "prepare_ms": 14.14,
+                    "ready_to_agent_ms": 100.598,
+                    "agent_ms": 0.087,
+                    "agent_to_return_ms": 43.814,
+                    "agent_cpu_ms": 0.076
+                  }
+                },
+                "next_frame": 432,
+                "acknowledgment": {
+                  "tool": "skip",
+                  "ok": true,
+                  "error": null,
+                  "received_frame": 428,
+                  "run_frame": 426,
+                  "wall_latency_s": 0.159,
+                  "frame": 432
+                },
+                "budget": {
+                  "accounting": {
+                    "issued_frame": 424,
+                    "next_frame": 432,
+                    "already_rendered": 0,
+                    "wall_clock_only": 1,
+                    "unresolved": 0,
+                    "handout_frame_range": [
+                      425,
+                      425
+                    ],
+                    "wall_limit_ms_range": [
+                      150.0,
+                      150.0
+                    ],
+                    "run_frame": 426,
+                    "received_frame": 428,
+                    "wall_latency_s": 0.159
+                  },
+                  "clock_comparison": {
+                    "outside_thread_cpu_ms": 158.564,
+                    "outside_callback_ms": 158.552,
+                    "outside_thread_cpu_over_limit": true,
+                    "outside_callback_over_limit": true
+                  }
+                }
+              },
+              {
+                "missing": [
+                  488
+                ],
+                "preceding": {
+                  "frame": 484,
+                  "game_s": 24.2,
+                  "relay_ms": 158.386,
+                  "same_picture_as_reference": false,
+                  "same_control_as_reference": false,
+                  "phases": {
+                    "prepare_ms": 8.4,
+                    "ready_to_agent_ms": 42.737,
+                    "agent_ms": 87.98,
+                    "agent_to_return_ms": 19.269,
+                    "agent_cpu_ms": 7.482
+                  }
+                },
+                "next_frame": 492,
+                "acknowledgment": {
+                  "tool": "click",
+                  "ok": true,
+                  "error": null,
+                  "received_frame": 488,
+                  "run_frame": 485,
+                  "wall_latency_s": 0.159,
+                  "frame": 492
+                },
+                "budget": {
+                  "accounting": {
+                    "issued_frame": 484,
+                    "next_frame": 492,
+                    "already_rendered": 0,
+                    "wall_clock_only": 1,
+                    "unresolved": 0,
+                    "handout_frame_range": [
+                      485,
+                      485
+                    ],
+                    "wall_limit_ms_range": [
+                      150.0,
+                      150.0
+                    ],
+                    "run_frame": 485,
+                    "received_frame": 488,
+                    "wall_latency_s": 0.159
+                  },
+                  "clock_comparison": {
+                    "outside_thread_cpu_ms": 150.905,
+                    "outside_callback_ms": 70.406,
+                    "outside_thread_cpu_over_limit": true,
+                    "outside_callback_over_limit": false
+                  }
+                }
+              },
+              {
+                "missing": [
+                  496
+                ],
+                "preceding": {
+                  "frame": 492,
+                  "game_s": 24.6,
+                  "relay_ms": 171.407,
+                  "same_picture_as_reference": false,
+                  "same_control_as_reference": true,
+                  "phases": {
+                    "prepare_ms": 1.477,
+                    "ready_to_agent_ms": 121.41,
+                    "agent_ms": 16.347,
+                    "agent_to_return_ms": 32.174,
+                    "agent_cpu_ms": 2.53
+                  }
+                },
+                "next_frame": 500,
+                "acknowledgment": {
+                  "tool": "skip",
+                  "ok": true,
+                  "error": null,
+                  "received_frame": 496,
+                  "run_frame": 494,
+                  "wall_latency_s": 0.18,
+                  "frame": 500
+                },
+                "budget": {
+                  "accounting": {
+                    "issued_frame": 492,
+                    "next_frame": 500,
+                    "already_rendered": 0,
+                    "wall_clock_only": 1,
+                    "unresolved": 0,
+                    "handout_frame_range": [
+                      493,
+                      493
+                    ],
+                    "wall_limit_ms_range": [
+                      150.0,
+                      150.0
+                    ],
+                    "run_frame": 494,
+                    "received_frame": 496,
+                    "wall_latency_s": 0.18
+                  },
+                  "clock_comparison": {
+                    "outside_thread_cpu_ms": 168.878,
+                    "outside_callback_ms": 155.061,
+                    "outside_thread_cpu_over_limit": true,
+                    "outside_callback_over_limit": true
+                  }
+                }
+              },
+              {
+                "missing": [
+                  532
+                ],
+                "preceding": {
+                  "frame": 528,
+                  "game_s": 26.4,
+                  "relay_ms": 189.494,
+                  "same_picture_as_reference": false,
+                  "same_control_as_reference": true,
+                  "phases": {
+                    "prepare_ms": 48.614,
+                    "ready_to_agent_ms": 72.065,
+                    "agent_ms": 0.032,
+                    "agent_to_return_ms": 68.784,
+                    "agent_cpu_ms": 0.029
+                  }
+                },
+                "next_frame": 536,
+                "acknowledgment": {
+                  "tool": "skip",
+                  "ok": true,
+                  "error": null,
+                  "received_frame": 532,
+                  "run_frame": 529,
+                  "wall_latency_s": 0.19,
+                  "frame": 536
+                },
+                "budget": {
+                  "accounting": {
+                    "issued_frame": 528,
+                    "next_frame": 536,
+                    "already_rendered": 0,
+                    "wall_clock_only": 1,
+                    "unresolved": 0,
+                    "handout_frame_range": [
+                      529,
+                      529
+                    ],
+                    "wall_limit_ms_range": [
+                      150.0,
+                      150.0
+                    ],
+                    "run_frame": 529,
+                    "received_frame": 532,
+                    "wall_latency_s": 0.19
+                  },
+                  "clock_comparison": {
+                    "outside_thread_cpu_ms": 189.465,
+                    "outside_callback_ms": 189.463,
+                    "outside_thread_cpu_over_limit": true,
+                    "outside_callback_over_limit": true
+                  }
+                }
+              }
+            ],
+            "p95_relay_ms": 57.001,
+            "slowest": {
+              "frame": 528,
+              "game_s": 26.4,
+              "relay_ms": 189.494,
+              "same_picture_as_reference": false,
+              "same_control_as_reference": true,
+              "phases": {
+                "prepare_ms": 48.614,
+                "ready_to_agent_ms": 72.065,
+                "agent_ms": 0.032,
+                "agent_to_return_ms": 68.784,
+                "agent_cpu_ms": 0.029
+              }
+            },
+            "frame384": {
+              "frame": 384,
+              "game_s": 19.2,
+              "relay_ms": 4.774,
+              "same_picture_as_reference": true,
+              "same_control_as_reference": true,
+              "phases": {
+                "prepare_ms": 0.63,
+                "ready_to_agent_ms": 2.494,
+                "agent_ms": 0.036,
+                "agent_to_return_ms": 1.613,
+                "agent_cpu_ms": 0.033
+              }
+            },
+            "received388": true,
+            "versus_reference": {
+              "shared": 145,
+              "matching_pictures": 107,
+              "matching_controls": 134,
+              "first_different_picture": 436,
+              "first_different_control": 432
+            }
+          },
+          "complete": false,
+          "same_reference": false,
+          "pictured_value": 20.4,
+          "unit": "seconds",
+          "evidence": "continuous_battle_hud",
+          "lower_bound": true,
+          "organizer_score": null,
+          "saved_score": 0.0,
+          "drawn": 600,
+          "game_s": 30.0
+        },
+        "asteroid_capitalist": {
+          "timing": {
+            "observed": 148,
+            "missing": [
+              452
+            ],
+            "gaps": [
+              {
+                "missing": [
+                  452
+                ],
+                "preceding": {
+                  "frame": 448,
+                  "game_s": 22.4,
+                  "relay_ms": 223.002,
+                  "same_picture_as_reference": true,
+                  "same_control_as_reference": true,
+                  "phases": {
+                    "prepare_ms": 19.701,
+                    "ready_to_agent_ms": 52.044,
+                    "agent_ms": 13.506,
+                    "agent_to_return_ms": 137.751,
+                    "agent_cpu_ms": 3.687
+                  }
+                },
+                "next_frame": 456,
+                "acknowledgment": {
+                  "tool": "sequence",
+                  "ok": true,
+                  "error": null,
+                  "received_frame": 453,
+                  "run_frame": 449,
+                  "wall_latency_s": 0.224,
+                  "frame": 456
+                },
+                "budget": {
+                  "accounting": {
+                    "issued_frame": 448,
+                    "next_frame": 456,
+                    "already_rendered": 0,
+                    "wall_clock_only": 1,
+                    "unresolved": 0,
+                    "handout_frame_range": [
+                      449,
+                      449
+                    ],
+                    "wall_limit_ms_range": [
+                      150.0,
+                      150.0
+                    ],
+                    "run_frame": 449,
+                    "received_frame": 453,
+                    "wall_latency_s": 0.224
+                  },
+                  "clock_comparison": {
+                    "outside_thread_cpu_ms": 219.315,
+                    "outside_callback_ms": 209.496,
+                    "outside_thread_cpu_over_limit": true,
+                    "outside_callback_over_limit": true
+                  }
+                }
+              }
+            ],
+            "p95_relay_ms": 53.474,
+            "slowest": {
+              "frame": 448,
+              "game_s": 22.4,
+              "relay_ms": 223.002,
+              "same_picture_as_reference": true,
+              "same_control_as_reference": true,
+              "phases": {
+                "prepare_ms": 19.701,
+                "ready_to_agent_ms": 52.044,
+                "agent_ms": 13.506,
+                "agent_to_return_ms": 137.751,
+                "agent_cpu_ms": 3.687
+              }
+            },
+            "frame384": {
+              "frame": 384,
+              "game_s": 19.2,
+              "relay_ms": 6.937,
+              "same_picture_as_reference": true,
+              "same_control_as_reference": true,
+              "phases": {
+                "prepare_ms": 0.937,
+                "ready_to_agent_ms": 2.015,
+                "agent_ms": 2.963,
+                "agent_to_return_ms": 1.022,
+                "agent_cpu_ms": 2.386
+              }
+            },
+            "received388": true,
+            "versus_reference": {
+              "shared": 148,
+              "matching_pictures": 112,
+              "matching_controls": 112,
+              "first_different_picture": 456,
+              "first_different_control": 456
+            }
+          },
+          "complete": false,
+          "same_reference": false,
+          "pictured_value": 540,
+          "unit": "dollars",
+          "evidence": "reconciled_earnings_across_lives",
+          "lower_bound": false,
+          "organizer_score": null,
+          "saved_score": 0.0,
+          "drawn": 600,
+          "game_s": 30.0
+        }
+      },
+      "delivered": 572,
+      "matched_controls": 434,
+      "matched_pictures": 385,
+      "load_at_start": [
+        34.3720703125,
+        22.07177734375,
+        15.6337890625
+      ]
+    },
+    "clocked-trial": {
+      "eligible": false,
+      "games": {
+        "off_line": {
+          "timing": {
+            "observed": 149,
+            "missing": [],
+            "gaps": [],
+            "p95_relay_ms": 32.124,
+            "slowest": {
+              "frame": 4,
+              "game_s": 0.2,
+              "relay_ms": 103.436,
+              "same_picture_as_reference": true,
+              "same_control_as_reference": true,
+              "phases": {
+                "prepare_ms": 3.536,
+                "ready_to_agent_ms": 20.42,
+                "agent_ms": 66.876,
+                "agent_to_return_ms": 12.604,
+                "agent_cpu_ms": 25.975
+              }
+            },
+            "frame384": {
+              "frame": 384,
+              "game_s": 19.2,
+              "relay_ms": 16.32,
+              "same_picture_as_reference": true,
+              "same_control_as_reference": true,
+              "phases": {
+                "prepare_ms": 0.729,
+                "ready_to_agent_ms": 9.837,
+                "agent_ms": 2.067,
+                "agent_to_return_ms": 3.686,
+                "agent_cpu_ms": 2.057
+              }
+            },
+            "received388": true,
+            "versus_reference": {
+              "shared": 149,
+              "matching_pictures": 149,
+              "matching_controls": 149,
+              "first_different_picture": null,
+              "first_different_control": null
+            }
+          },
+          "complete": true,
+          "same_reference": true,
+          "pictured_value": 169,
+          "unit": "points",
+          "evidence": "corroborated_racing_hud",
+          "lower_bound": false,
+          "organizer_score": null,
+          "saved_score": 0.0,
+          "drawn": 600,
+          "game_s": 30.0
+        },
+        "blarglike": {
+          "timing": {
+            "observed": 149,
+            "missing": [],
+            "gaps": [],
+            "p95_relay_ms": 35.89,
+            "slowest": {
+              "frame": 148,
+              "game_s": 7.4,
+              "relay_ms": 49.41,
+              "same_picture_as_reference": true,
+              "same_control_as_reference": true,
+              "phases": {
+                "prepare_ms": 1.861,
+                "ready_to_agent_ms": 20.208,
+                "agent_ms": 22.363,
+                "agent_to_return_ms": 4.978,
+                "agent_cpu_ms": 11.718
+              }
+            },
+            "frame384": {
+              "frame": 384,
+              "game_s": 19.2,
+              "relay_ms": 14.957,
+              "same_picture_as_reference": true,
+              "same_control_as_reference": true,
+              "phases": {
+                "prepare_ms": 1.038,
+                "ready_to_agent_ms": 3.505,
+                "agent_ms": 9.71,
+                "agent_to_return_ms": 0.703,
+                "agent_cpu_ms": 8.855
+              }
+            },
+            "received388": true,
+            "versus_reference": {
+              "shared": 149,
+              "matching_pictures": 149,
+              "matching_controls": 149,
+              "first_different_picture": null,
+              "first_different_control": null
+            }
+          },
+          "complete": true,
+          "same_reference": true,
+          "pictured_value": 20,
+          "unit": "points",
+          "evidence": "attempt_hud",
+          "lower_bound": false,
+          "organizer_score": null,
+          "saved_score": 0.0,
+          "drawn": 600,
+          "game_s": 30.0
+        },
+        "cavebots": {
+          "timing": {
+            "observed": 149,
+            "missing": [],
+            "gaps": [],
+            "p95_relay_ms": 53.449,
+            "slowest": {
+              "frame": 212,
+              "game_s": 10.6,
+              "relay_ms": 98.047,
+              "same_picture_as_reference": true,
+              "same_control_as_reference": true,
+              "phases": {
+                "prepare_ms": 16.613,
+                "ready_to_agent_ms": 60.892,
+                "agent_ms": 17.882,
+                "agent_to_return_ms": 2.66,
+                "agent_cpu_ms": 7.487
+              }
+            },
+            "frame384": {
+              "frame": 384,
+              "game_s": 19.2,
+              "relay_ms": 6.829,
+              "same_picture_as_reference": true,
+              "same_control_as_reference": true,
+              "phases": {
+                "prepare_ms": 1.064,
+                "ready_to_agent_ms": 3.908,
+                "agent_ms": 0.023,
+                "agent_to_return_ms": 1.834,
+                "agent_cpu_ms": 0.02
+              }
+            },
+            "received388": true,
+            "versus_reference": {
+              "shared": 149,
+              "matching_pictures": 149,
+              "matching_controls": 149,
+              "first_different_picture": null,
+              "first_different_control": null
+            }
+          },
+          "complete": true,
+          "same_reference": true,
+          "pictured_value": 29.0,
+          "unit": "seconds",
+          "evidence": "continuous_battle_hud",
+          "lower_bound": true,
+          "organizer_score": null,
+          "saved_score": 0.0,
+          "drawn": 600,
+          "game_s": 30.0
+        },
+        "asteroid_capitalist": {
+          "timing": {
+            "observed": 148,
+            "missing": [
+              8
+            ],
+            "gaps": [
+              {
+                "missing": [
+                  8
+                ],
+                "preceding": {
+                  "frame": 4,
+                  "game_s": 0.2,
+                  "relay_ms": 281.207,
+                  "same_picture_as_reference": true,
+                  "same_control_as_reference": true,
+                  "phases": {
+                    "prepare_ms": 4.569,
+                    "ready_to_agent_ms": 99.64,
+                    "agent_ms": 66.165,
+                    "agent_to_return_ms": 110.833,
+                    "agent_cpu_ms": 7.007
+                  }
+                },
+                "next_frame": 12,
+                "acknowledgment": {
+                  "tool": "click",
+                  "ok": true,
+                  "error": null,
+                  "received_frame": 10,
+                  "run_frame": 7,
+                  "wall_latency_s": 0.284,
+                  "frame": 12
+                },
+                "budget": {
+                  "accounting": {
+                    "issued_frame": 4,
+                    "next_frame": 12,
+                    "already_rendered": 0,
+                    "wall_clock_only": 1,
+                    "unresolved": 0,
+                    "handout_frame_range": [
+                      5,
+                      5
+                    ],
+                    "wall_limit_ms_range": [
+                      150.0,
+                      150.0
+                    ],
+                    "run_frame": 7,
+                    "received_frame": 10,
+                    "wall_latency_s": 0.284
+                  },
+                  "clock_comparison": {
+                    "outside_thread_cpu_ms": 274.201,
+                    "outside_callback_ms": 215.042,
+                    "outside_thread_cpu_over_limit": true,
+                    "outside_callback_over_limit": true
+                  }
+                }
+              }
+            ],
+            "p95_relay_ms": 50.791,
+            "slowest": {
+              "frame": 4,
+              "game_s": 0.2,
+              "relay_ms": 281.207,
+              "same_picture_as_reference": true,
+              "same_control_as_reference": true,
+              "phases": {
+                "prepare_ms": 4.569,
+                "ready_to_agent_ms": 99.64,
+                "agent_ms": 66.165,
+                "agent_to_return_ms": 110.833,
+                "agent_cpu_ms": 7.007
+              }
+            },
+            "frame384": {
+              "frame": 384,
+              "game_s": 19.2,
+              "relay_ms": 41.392,
+              "same_picture_as_reference": false,
+              "same_control_as_reference": false,
+              "phases": {
+                "prepare_ms": 0.985,
+                "ready_to_agent_ms": 11.45,
+                "agent_ms": 15.961,
+                "agent_to_return_ms": 12.996,
+                "agent_cpu_ms": 3.302
+              }
+            },
+            "received388": true,
+            "versus_reference": {
+              "shared": 148,
+              "matching_pictures": 1,
+              "matching_controls": 7,
+              "first_different_picture": 12,
+              "first_different_control": 12
+            }
+          },
+          "complete": false,
+          "same_reference": false,
+          "pictured_value": 550,
+          "unit": "dollars",
+          "evidence": "reconciled_earnings_across_lives",
+          "lower_bound": false,
+          "organizer_score": null,
+          "saved_score": 0.0,
+          "drawn": 600,
+          "game_s": 30.0
+        }
+      },
+      "delivered": 595,
+      "matched_controls": 454,
+      "matched_pictures": 448,
+      "load_at_start": [
+        58.86328125,
+        53.791015625,
+        34.82763671875
+      ]
+    },
+    "ordinary-trial": {
+      "eligible": false,
+      "games": {
+        "off_line": {
+          "timing": {
+            "observed": 149,
+            "missing": [],
+            "gaps": [],
+            "p95_relay_ms": 30.079,
+            "slowest": {
+              "frame": 12,
+              "game_s": 0.6,
+              "relay_ms": 97.198,
+              "same_picture_as_reference": true,
+              "same_control_as_reference": true,
+              "phases": null
+            },
+            "frame384": {
+              "frame": 384,
+              "game_s": 19.2,
+              "relay_ms": 6.381,
+              "same_picture_as_reference": true,
+              "same_control_as_reference": true,
+              "phases": null
+            },
+            "received388": true,
+            "versus_reference": {
+              "shared": 149,
+              "matching_pictures": 149,
+              "matching_controls": 149,
+              "first_different_picture": null,
+              "first_different_control": null
+            }
+          },
+          "complete": true,
+          "same_reference": true,
+          "pictured_value": 169,
+          "unit": "points",
+          "evidence": "corroborated_racing_hud",
+          "lower_bound": false,
+          "organizer_score": null,
+          "saved_score": 0.0,
+          "drawn": 600,
+          "game_s": 30.0
+        },
+        "blarglike": {
+          "timing": {
+            "observed": 146,
+            "missing": [
+              144,
+              460,
+              468
+            ],
+            "gaps": [
+              {
+                "missing": [
+                  144
+                ],
+                "preceding": {
+                  "frame": 140,
+                  "game_s": 7.0,
+                  "relay_ms": 200.613,
+                  "same_picture_as_reference": true,
+                  "same_control_as_reference": true,
+                  "phases": null
+                },
+                "next_frame": 148,
+                "acknowledgment": {
+                  "tool": "press_key",
+                  "ok": true,
+                  "error": null,
+                  "received_frame": 145,
+                  "run_frame": 143,
+                  "wall_latency_s": 0.201,
+                  "frame": 148
+                },
+                "budget": {
+                  "accounting": {
+                    "issued_frame": 140,
+                    "next_frame": 148,
+                    "already_rendered": 0,
+                    "wall_clock_only": 1,
+                    "unresolved": 0,
+                    "handout_frame_range": [
+                      141,
+                      141
+                    ],
+                    "wall_limit_ms_range": [
+                      150.0,
+                      150.0
+                    ],
+                    "run_frame": 143,
+                    "received_frame": 145,
+                    "wall_latency_s": 0.201
+                  },
+                  "clock_comparison": null
+                }
+              },
+              {
+                "missing": [
+                  460
+                ],
+                "preceding": {
+                  "frame": 456,
+                  "game_s": 22.8,
+                  "relay_ms": 162.207,
+                  "same_picture_as_reference": false,
+                  "same_control_as_reference": false,
+                  "phases": null
+                },
+                "next_frame": 464,
+                "acknowledgment": {
+                  "tool": "skip",
+                  "ok": true,
+                  "error": null,
+                  "received_frame": 460,
+                  "run_frame": 457,
+                  "wall_latency_s": 0.162,
+                  "frame": 464
+                },
+                "budget": {
+                  "accounting": {
+                    "issued_frame": 456,
+                    "next_frame": 464,
+                    "already_rendered": 0,
+                    "wall_clock_only": 1,
+                    "unresolved": 0,
+                    "handout_frame_range": [
+                      457,
+                      457
+                    ],
+                    "wall_limit_ms_range": [
+                      150.0,
+                      150.0
+                    ],
+                    "run_frame": 457,
+                    "received_frame": 460,
+                    "wall_latency_s": 0.162
+                  },
+                  "clock_comparison": null
+                }
+              },
+              {
+                "missing": [
+                  468
+                ],
+                "preceding": {
+                  "frame": 464,
+                  "game_s": 23.2,
+                  "relay_ms": 154.988,
+                  "same_picture_as_reference": false,
+                  "same_control_as_reference": false,
+                  "phases": null
+                },
+                "next_frame": 472,
+                "acknowledgment": {
+                  "tool": "press_key",
+                  "ok": true,
+                  "error": null,
+                  "received_frame": 468,
+                  "run_frame": 466,
+                  "wall_latency_s": 0.155,
+                  "frame": 472
+                },
+                "budget": {
+                  "accounting": {
+                    "issued_frame": 464,
+                    "next_frame": 472,
+                    "already_rendered": 0,
+                    "wall_clock_only": 1,
+                    "unresolved": 0,
+                    "handout_frame_range": [
+                      465,
+                      465
+                    ],
+                    "wall_limit_ms_range": [
+                      150.0,
+                      150.0
+                    ],
+                    "run_frame": 466,
+                    "received_frame": 468,
+                    "wall_latency_s": 0.155
+                  },
+                  "clock_comparison": null
+                }
+              }
+            ],
+            "p95_relay_ms": 70.882,
+            "slowest": {
+              "frame": 140,
+              "game_s": 7.0,
+              "relay_ms": 200.613,
+              "same_picture_as_reference": true,
+              "same_control_as_reference": true,
+              "phases": null
+            },
+            "frame384": {
+              "frame": 384,
+              "game_s": 19.2,
+              "relay_ms": 18.191,
+              "same_picture_as_reference": false,
+              "same_control_as_reference": false,
+              "phases": null
+            },
+            "received388": true,
+            "versus_reference": {
+              "shared": 146,
+              "matching_pictures": 48,
+              "matching_controls": 58,
+              "first_different_picture": 148,
+              "first_different_control": 148
+            }
+          },
+          "complete": false,
+          "same_reference": false,
+          "pictured_value": 20,
+          "unit": "points",
+          "evidence": "attempt_hud",
+          "lower_bound": false,
+          "organizer_score": null,
+          "saved_score": 0.0,
+          "drawn": 599,
+          "game_s": 30.0
+        },
+        "cavebots": {
+          "timing": {
+            "observed": 149,
+            "missing": [],
+            "gaps": [],
+            "p95_relay_ms": 41.46,
+            "slowest": {
+              "frame": 308,
+              "game_s": 15.4,
+              "relay_ms": 71.469,
+              "same_picture_as_reference": true,
+              "same_control_as_reference": true,
+              "phases": null
+            },
+            "frame384": {
+              "frame": 384,
+              "game_s": 19.2,
+              "relay_ms": 15.461,
+              "same_picture_as_reference": true,
+              "same_control_as_reference": true,
+              "phases": null
+            },
+            "received388": true,
+            "versus_reference": {
+              "shared": 149,
+              "matching_pictures": 149,
+              "matching_controls": 149,
+              "first_different_picture": null,
+              "first_different_control": null
+            }
+          },
+          "complete": true,
+          "same_reference": true,
+          "pictured_value": 29.0,
+          "unit": "seconds",
+          "evidence": "continuous_battle_hud",
+          "lower_bound": true,
+          "organizer_score": null,
+          "saved_score": 0.0,
+          "drawn": 600,
+          "game_s": 30.0
+        },
+        "asteroid_capitalist": {
+          "timing": {
+            "observed": 147,
+            "missing": [
+              60,
+              88
+            ],
+            "gaps": [
+              {
+                "missing": [
+                  60
+                ],
+                "preceding": {
+                  "frame": 56,
+                  "game_s": 2.8,
+                  "relay_ms": 167.893,
+                  "same_picture_as_reference": true,
+                  "same_control_as_reference": true,
+                  "phases": null
+                },
+                "next_frame": 64,
+                "acknowledgment": {
+                  "tool": "sequence",
+                  "ok": true,
+                  "error": null,
+                  "received_frame": 60,
+                  "run_frame": 58,
+                  "wall_latency_s": 0.168,
+                  "frame": 64
+                },
+                "budget": {
+                  "accounting": {
+                    "issued_frame": 56,
+                    "next_frame": 64,
+                    "already_rendered": 0,
+                    "wall_clock_only": 1,
+                    "unresolved": 0,
+                    "handout_frame_range": [
+                      57,
+                      57
+                    ],
+                    "wall_limit_ms_range": [
+                      150.0,
+                      150.0
+                    ],
+                    "run_frame": 58,
+                    "received_frame": 60,
+                    "wall_latency_s": 0.168
+                  },
+                  "clock_comparison": null
+                }
+              },
+              {
+                "missing": [
+                  88
+                ],
+                "preceding": {
+                  "frame": 84,
+                  "game_s": 4.2,
+                  "relay_ms": 174.563,
+                  "same_picture_as_reference": false,
+                  "same_control_as_reference": true,
+                  "phases": null
+                },
+                "next_frame": 92,
+                "acknowledgment": {
+                  "tool": "sequence",
+                  "ok": true,
+                  "error": null,
+                  "received_frame": 88,
+                  "run_frame": 86,
+                  "wall_latency_s": 0.175,
+                  "frame": 92
+                },
+                "budget": {
+                  "accounting": {
+                    "issued_frame": 84,
+                    "next_frame": 92,
+                    "already_rendered": 0,
+                    "wall_clock_only": 1,
+                    "unresolved": 0,
+                    "handout_frame_range": [
+                      85,
+                      85
+                    ],
+                    "wall_limit_ms_range": [
+                      150.0,
+                      150.0
+                    ],
+                    "run_frame": 86,
+                    "received_frame": 88,
+                    "wall_latency_s": 0.175
+                  },
+                  "clock_comparison": null
+                }
+              }
+            ],
+            "p95_relay_ms": 53.674,
+            "slowest": {
+              "frame": 84,
+              "game_s": 4.2,
+              "relay_ms": 174.563,
+              "same_picture_as_reference": false,
+              "same_control_as_reference": true,
+              "phases": null
+            },
+            "frame384": {
+              "frame": 384,
+              "game_s": 19.2,
+              "relay_ms": 22.108,
+              "same_picture_as_reference": false,
+              "same_control_as_reference": false,
+              "phases": null
+            },
+            "received388": true,
+            "versus_reference": {
+              "shared": 147,
+              "matching_pictures": 14,
+              "matching_controls": 20,
+              "first_different_picture": 64,
+              "first_different_control": 92
+            }
+          },
+          "complete": false,
+          "same_reference": false,
+          "pictured_value": 630,
+          "unit": "dollars",
+          "evidence": "reconciled_earnings_across_lives",
+          "lower_bound": false,
+          "organizer_score": null,
+          "saved_score": 0.0,
+          "drawn": 600,
+          "game_s": 30.0
+        }
+      },
+      "delivered": 591,
+      "matched_controls": 376,
+      "matched_pictures": 360,
+      "load_at_start": [
+        26.1552734375,
+        37.73779296875,
+        32.6533203125
+      ]
+    },
+    "ordinary-release": {
+      "eligible": true,
+      "games": {
+        "off_line": {
+          "timing": {
+            "observed": 149,
+            "missing": [],
+            "gaps": [],
+            "p95_relay_ms": 30.437,
+            "slowest": {
+              "frame": 60,
+              "game_s": 3.0,
+              "relay_ms": 55.427,
+              "same_picture_as_reference": true,
+              "same_control_as_reference": true,
+              "phases": null
+            },
+            "frame384": {
+              "frame": 384,
+              "game_s": 19.2,
+              "relay_ms": 10.595,
+              "same_picture_as_reference": true,
+              "same_control_as_reference": true,
+              "phases": null
+            },
+            "received388": true,
+            "versus_reference": {
+              "shared": 149,
+              "matching_pictures": 149,
+              "matching_controls": 149,
+              "first_different_picture": null,
+              "first_different_control": null
+            }
+          },
+          "complete": true,
+          "same_reference": true,
+          "pictured_value": 169,
+          "unit": "points",
+          "evidence": "corroborated_racing_hud",
+          "lower_bound": false,
+          "organizer_score": null,
+          "saved_score": 0.0,
+          "drawn": 600,
+          "game_s": 30.0
+        },
+        "blarglike": {
+          "timing": {
+            "observed": 149,
+            "missing": [],
+            "gaps": [],
+            "p95_relay_ms": 32.096,
+            "slowest": {
+              "frame": 528,
+              "game_s": 26.4,
+              "relay_ms": 62.415,
+              "same_picture_as_reference": true,
+              "same_control_as_reference": true,
+              "phases": null
+            },
+            "frame384": {
+              "frame": 384,
+              "game_s": 19.2,
+              "relay_ms": 42.661,
+              "same_picture_as_reference": true,
+              "same_control_as_reference": true,
+              "phases": null
+            },
+            "received388": true,
+            "versus_reference": {
+              "shared": 149,
+              "matching_pictures": 149,
+              "matching_controls": 149,
+              "first_different_picture": null,
+              "first_different_control": null
+            }
+          },
+          "complete": true,
+          "same_reference": true,
+          "pictured_value": 20,
+          "unit": "points",
+          "evidence": "attempt_hud",
+          "lower_bound": false,
+          "organizer_score": null,
+          "saved_score": 0.0,
+          "drawn": 600,
+          "game_s": 30.0
+        },
+        "cavebots": {
+          "timing": {
+            "observed": 149,
+            "missing": [],
+            "gaps": [],
+            "p95_relay_ms": 26.682,
+            "slowest": {
+              "frame": 148,
+              "game_s": 7.4,
+              "relay_ms": 48.311,
+              "same_picture_as_reference": true,
+              "same_control_as_reference": true,
+              "phases": null
+            },
+            "frame384": {
+              "frame": 384,
+              "game_s": 19.2,
+              "relay_ms": 4.86,
+              "same_picture_as_reference": true,
+              "same_control_as_reference": true,
+              "phases": null
+            },
+            "received388": true,
+            "versus_reference": {
+              "shared": 149,
+              "matching_pictures": 149,
+              "matching_controls": 149,
+              "first_different_picture": null,
+              "first_different_control": null
+            }
+          },
+          "complete": true,
+          "same_reference": true,
+          "pictured_value": 29.0,
+          "unit": "seconds",
+          "evidence": "continuous_battle_hud",
+          "lower_bound": true,
+          "organizer_score": null,
+          "saved_score": 0.0,
+          "drawn": 600,
+          "game_s": 30.0
+        },
+        "asteroid_capitalist": {
+          "timing": {
+            "observed": 149,
+            "missing": [],
+            "gaps": [],
+            "p95_relay_ms": 23.169,
+            "slowest": {
+              "frame": 456,
+              "game_s": 22.8,
+              "relay_ms": 44.967,
+              "same_picture_as_reference": true,
+              "same_control_as_reference": true,
+              "phases": null
+            },
+            "frame384": {
+              "frame": 384,
+              "game_s": 19.2,
+              "relay_ms": 18.45,
+              "same_picture_as_reference": true,
+              "same_control_as_reference": true,
+              "phases": null
+            },
+            "received388": true,
+            "versus_reference": {
+              "shared": 149,
+              "matching_pictures": 149,
+              "matching_controls": 149,
+              "first_different_picture": null,
+              "first_different_control": null
+            }
+          },
+          "complete": true,
+          "same_reference": true,
+          "pictured_value": 540,
+          "unit": "dollars",
+          "evidence": "reconciled_earnings_across_lives",
+          "lower_bound": false,
+          "organizer_score": null,
+          "saved_score": 0.0,
+          "drawn": 600,
+          "game_s": 30.0
+        }
+      },
+      "delivered": 596,
+      "matched_controls": 596,
+      "matched_pictures": 596,
+      "load_at_start": [
+        27.60888671875,
+        31.20849609375,
+        30.86767578125
+      ]
+    }
+  },
+  "pairs": {
+    "clocked": {
+      "off_line": {
+        "matching_controls": 149,
+        "matching_pictures": 149,
+        "qualifies": true,
+        "first_difference": null
+      },
+      "blarglike": {
+        "matching_controls": 39,
+        "matching_pictures": 17,
+        "qualifies": false,
+        "first_difference": {
+          "frame": 68,
+          "released": false,
+          "trial": true,
+          "same_control": null,
+          "same_picture": null,
+          "preceding_match": {
+            "frame": 64,
+            "game_s": 3.2,
+            "picture": "6dd86b66fea0a87e067e9c41701c53ebd513a6c56eab4f238d2680feb096c064",
+            "tool": "press_key",
+            "params": {
+              "key": "ArrowDown"
+            },
+            "released_ms": 196.709,
+            "trial_ms": 20.204
+          }
+        }
+      },
+      "cavebots": {
+        "matching_controls": 134,
+        "matching_pictures": 107,
+        "qualifies": false,
+        "first_difference": {
+          "frame": 428,
+          "released": false,
+          "trial": true,
+          "same_control": null,
+          "same_picture": null,
+          "preceding_match": {
+            "frame": 424,
+            "game_s": 21.2,
+            "picture": "d66e23cd8e92a2ee5318fcfeae20c93267c79cd55ab93641a67ce69b95baf0f1",
+            "tool": "skip",
+            "params": {},
+            "released_ms": 158.64,
+            "trial_ms": 25.351
+          }
+        }
+      },
+      "asteroid_capitalist": {
+        "matching_controls": 7,
+        "matching_pictures": 1,
+        "qualifies": false,
+        "first_difference": {
+          "frame": 8,
+          "released": true,
+          "trial": false,
+          "same_control": null,
+          "same_picture": null,
+          "preceding_match": {
+            "frame": 4,
+            "game_s": 0.2,
+            "picture": "6a5215730d45b01001679c100a20394fe8b5451496b93165b32d0ea1e61ac838",
+            "tool": "click",
+            "params": {
+              "y": 628,
+              "x": 796
+            },
+            "released_ms": 15.052,
+            "trial_ms": 281.207
+          }
+        }
+      }
+    },
+    "ordinary": {
+      "off_line": {
+        "matching_controls": 149,
+        "matching_pictures": 149,
+        "qualifies": true,
+        "first_difference": null
+      },
+      "blarglike": {
+        "matching_controls": 58,
+        "matching_pictures": 48,
+        "qualifies": false,
+        "first_difference": {
+          "frame": 144,
+          "released": true,
+          "trial": false,
+          "same_control": null,
+          "same_picture": null,
+          "preceding_match": {
+            "frame": 140,
+            "game_s": 7.0,
+            "picture": "5b6e8d97947253769e5749fa18f37dcc46b9449043724f90555186e6787e19fc",
+            "tool": "press_key",
+            "params": {
+              "key": "ArrowDown"
+            },
+            "released_ms": 13.046,
+            "trial_ms": 200.613
+          }
+        }
+      },
+      "cavebots": {
+        "matching_controls": 149,
+        "matching_pictures": 149,
+        "qualifies": true,
+        "first_difference": null
+      },
+      "asteroid_capitalist": {
+        "matching_controls": 20,
+        "matching_pictures": 14,
+        "qualifies": false,
+        "first_difference": {
+          "frame": 60,
+          "released": true,
+          "trial": false,
+          "same_control": null,
+          "same_picture": null,
+          "preceding_match": {
+            "frame": 56,
+            "game_s": 2.8,
+            "picture": "f7026dc9b4225f82916a0b2c269188389d8fa6c05528c3e31876e9ef6bbc5ca8",
+            "tool": "sequence",
+            "params": {
+              "steps": [
+                {
+                  "x": 1447,
+                  "duration_frames": 1,
+                  "keys": [
+                    "s"
+                  ],
+                  "y": 249,
+                  "buttons": [
+                    "left"
+                  ]
+                },
+                {
+                  "x": 1439,
+                  "duration_frames": 1,
+                  "keys": [
+                    "s"
+                  ],
+                  "y": 237,
+                  "buttons": [
+                    "left"
+                  ]
+                },
+                {
+                  "x": 1431,
+                  "duration_frames": 1,
+                  "keys": [
+                    "s"
+                  ],
+                  "y": 225,
+                  "buttons": [
+                    "left"
+                  ]
+                },
+                {
+                  "x": 1423,
+                  "duration_frames": 0,
+                  "keys": [
+                    "s"
+                  ],
+                  "y": 213,
+                  "buttons": [
+                    "left"
+                  ]
+                }
+              ]
+            },
+            "released_ms": 13.66,
+            "trial_ms": 167.893
+          }
+        }
+      }
+    }
+  },
+  "eligible": false
+}

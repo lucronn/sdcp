@@ -10,7 +10,7 @@ permissions:
   contents: read
 jobs:
   verify:
-    if: github.event_name != 'release' || contains(fromJSON('["thrust-flight-evidence", "thrust-release-timing", "single-opening-flight", "pictured-flight-retry", "flight-retry-keys", "delayed-flight-retry", "full-frame-flight-reader", "pictured-pillar-reader", "visible-gate-approach", "flight-control-tables"]'), github.event.release.tag_name)
+    if: github.event_name != 'release' || contains(fromJSON('["thrust-flight-evidence", "thrust-release-timing", "single-opening-flight", "pictured-flight-retry", "flight-retry-keys", "delayed-flight-retry", "full-frame-flight-reader", "pictured-pillar-reader", "visible-gate-approach", "flight-control-tables", "table-reader-circuits"]'), github.event.release.tag_name)
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -20,6 +20,8 @@ jobs:
           sparse-checkout: |
             /benchmarks/thrust-flight/
             /benchmarks/maze-control-clock/verify.py
+            /benchmarks/decision-timing/decision-grid/practice_grid.py
+            /benchmarks/submission-output/public-roster/hosted-linux/inputs.json
             /benchmarks/crate-pushing/goal-check/roster.py
             /benchmarks/pictured-mining/stock/
             /benchmarks/cavebots/scouting-order/confirmation/stock/
@@ -82,3 +84,11 @@ jobs:
         run: |
           python benchmarks/thrust-flight/control-table/verify_tables.py "$RUNNER_TEMP/flight-tables"
           python benchmarks/thrust-flight/control-table/diagnose_clock.py
+      - name: Reconcile the four registered circuits and decode the side-by-side replay
+        if: github.event_name != 'release' || github.event.release.tag_name == 'table-reader-circuits'
+        run: |
+          if ! command -v ffmpeg >/dev/null || ! command -v zstd >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y ffmpeg zstd
+          fi
+          python benchmarks/thrust-flight/control-table/circuit/verify_circuits.py "$RUNNER_TEMP/table-circuits"
