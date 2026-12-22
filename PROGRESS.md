@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Where the ten-minute Linux games stop
+
+The responsive-minefield notebook finished Off Line on both hosts. The other three games ran out of wall time. On ARM64 the notebook answered **9,410 of 9,410** turns reached during play. On x86-64 it answered **8,117 of 8,118**. Both notebook save layouts passed on each machine. [Four game clocks and the original Linux outputs](benchmarks/pictured-minefield/responsive-grid/stock-clock/) · [GitHub run](https://github.com/lucronn/sdcp/actions/runs/51144657538)
+
 ## Four frogs home on the same traffic
 
 Both players got the first frog home at **26.8 seconds**. The earlier player spent the rest of the 90-second game on the starting bank. The revision could tell the frog on the bank from the one parked at the bridge. It filled three more bays, finishing with **4 of 5** at **79.8 seconds**. Both players answered all 449 turns. [Watch the 15-second side-by-side](benchmarks/moving-lanes/transfer/multiple-frogs/four-frogs-home.mp4#t=0.1) · [See the fourth landing](benchmarks/moving-lanes/transfer/multiple-frogs/four-frogs-home.mp4#t=13.7) · [Compare the scorecards](benchmarks/moving-lanes/transfer/multiple-frogs/)

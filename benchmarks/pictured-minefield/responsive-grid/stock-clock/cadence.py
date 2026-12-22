@@ -24,7 +24,7 @@ def analyze(details):
             reached_slots=reachable, applied=applied, unfilled_at_end=reachable-applied,
             scheduled_after_end=scheduled-reachable, queued_replies=sum(waits.values()),
             replies_waiting_extra_points=sum(n for point,n in waits.items() if point>1),
-            extra_points_in_histogram=extra_points, lag_in_points=waits,
+            extra_points_in_histogram=extra_points, lag_in_points=cadence["lag"],
             delayed_wall_clock_counter=cadence["behind"],
         )
     return rows
