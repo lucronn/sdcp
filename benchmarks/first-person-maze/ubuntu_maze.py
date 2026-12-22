@@ -32,7 +32,7 @@ def prepare(root, player="result-screen"):
     return source, package / "kit", notebook
 
 
-def play(root, player="result-screen"):
+def play(root, player="result-screen", course=None):
     from playwright.sync_api import sync_playwright
     source, sdk, notebook = prepare(root, player)
     cameras = root / "cameras"
@@ -44,7 +44,8 @@ def play(root, player="result-screen"):
     host = {"system": platform.system(), "architecture": platform.machine(), "browser": browser_version,
             "notebook": sha256(notebook.read_bytes()).hexdigest(), "organizer": json.loads((sdk.parent / "stage.json").read_bytes())}
     (cameras / "host.json").write_text(json.dumps(host, indent=2) + "\n")
-    for case, minutes in CLOCKS.items():
+    clocks = {course: 10} if course else CLOCKS
+    for case, minutes in clocks.items():
         kit = root / ("kit-" + case)
         stage(sdk, root / "upstream", kit, case)
         day, salt, _, _ = CASES[case]
@@ -63,6 +64,7 @@ def play(root, player="result-screen"):
 if __name__ == "__main__":
     cli = ArgumentParser(description=__doc__)
     cli.add_argument("root", type=Path)
-    cli.add_argument("--player", choices=("result-screen", "nearer-wall"), default="result-screen")
+    cli.add_argument("--player", choices=("result-screen", "nearer-wall", "returning-width"), default="result-screen")
+    cli.add_argument("--original", choices=("a", "b"), help="Play one original ten-minute course")
     args = cli.parse_args()
-    play(args.root.resolve(), args.player)
+    play(args.root.resolve(), args.player, args.original)

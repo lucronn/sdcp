@@ -1,4 +1,4 @@
-name: Play the April and October first-person mazes
+name: Play the first-person mazes on Ubuntu
 on:
   workflow_dispatch:
     inputs:
@@ -9,12 +9,17 @@ on:
         options:
           - result-screen
           - nearer-wall
+          - returning-width
 
 permissions:
   contents: read
 
 jobs:
   play:
+    strategy:
+      fail-fast: false
+      matrix:
+        course: ${{ fromJSON(inputs.player == 'returning-width' && '["a","b"]' || '["paired"]') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -25,6 +30,11 @@ jobs:
             /benchmarks/first-person-maze/*.py
             /benchmarks/first-person-maze/result-screen/
             /benchmarks/first-person-maze/nearer-wall/
+            /benchmarks/first-person-maze/returning-width/
+            /benchmarks/first-person-maze/return-build.json
+            /benchmarks/first-person-maze/wait-for-turn-release.patch
+            /benchmarks/first-person-maze/measure-returning-passage.patch
+            /benchmarks/first-person-maze/return-to-pictured-width.patch
             /benchmarks/first-person-maze/result-build.json
             /benchmarks/first-person-maze/result-card.patch
             /benchmarks/first-person-maze/navigation-from-river.patch
@@ -41,10 +51,14 @@ jobs:
           python -m pip install -r benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
           python -m playwright install --only-shell chromium
           pkg-config --exists libjpeg || sudo apt-get install -y libjpeg-dev
-      - name: Play both original game clocks
+      - name: Play the registered game clocks
         env:
           PLAYER: ${{ inputs.player || 'result-screen' }}
-        run: python benchmarks/first-person-maze/ubuntu_maze.py "$RUNNER_TEMP/maze" --player "$PLAYER"
+          COURSE: ${{ matrix.course }}
+        run: |
+          args=()
+          if [[ "$COURSE" != paired ]]; then args+=(--original "$COURSE"); fi
+          python benchmarks/first-person-maze/ubuntu_maze.py "$RUNNER_TEMP/maze" --player "$PLAYER" "${args[@]}"
       - name: Preserve every delivered picture and control
         if: always()
         run: |
@@ -54,6 +68,6 @@ jobs:
       - uses: actions/upload-artifact@v6
         if: always()
         with:
-          name: maze-cameras
+          name: ${{ matrix.course == 'paired' && 'maze-cameras' || format('maze-cameras-{0}', matrix.course) }}
           path: ${{ runner.temp }}/maze-cameras.tar.zst
           if-no-files-found: warn
