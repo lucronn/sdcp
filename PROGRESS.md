@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Checking the sloping-doorway notebook against the stock games
+
+On native Ubuntu, the sloping-doorway notebook passed 695 tests, both organizer save layouts, and all four stock games. Each of the 596 controls and each of the 596 camera pictures matched the released notebook. The packaged source also reproduced all 2,991 river decisions and 2,093 minefield decisions across seven boards. [Restored measurements](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/sloping-doorway/compatibility.json) · [Native organizer](https://github.com/lucronn/sdcp/actions/runs/51201236953)
+
 ## Timing every decision with the faster opening reader
 
 On the December game, total CPU for all 2,999 decisions went from **891.1 to 834.2 ms** (6.4% less). The 95th percentile went from 2.279 to 2.271 ms. [Five pairs](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/opening-bounds/whole-december.json) On the February game, total CPU for all 2,999 decisions went from **376.4 to 351.2 ms** (6.7% less). The 95th percentile went from 1.152 to 1.098 ms. [Five pairs](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/opening-bounds/whole-february.json) On the April game, total CPU for all 2,999 decisions went from **403.5 to 392.9 ms** (2.6% less). The 95th percentile went from 1.015 to 0.956 ms. [Five pairs](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/opening-bounds/whole-april.json) Each pair replayed identical camera pictures on the Mac. [Whole-game method](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/floor_range_timing.py)
