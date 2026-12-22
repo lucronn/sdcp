@@ -8,7 +8,7 @@ The racer earns points on the green stripe. At 17.6 seconds both drivers had jus
 
 Both drivers scored **176 and 166** on the two fresh courses and **169** on stock. [Compare all four scores](benchmarks/racing-health/steering-timeline/after-the-refill.mp4#t=16) · [Inspect the moves and pictures](benchmarks/racing-health/steering-timeline/)
 
-The trial passed the short comparison. I’m checking both drivers on two-minute races and the other three stock games. [Registered comparison](https://github.com/lucronn/sdcp/issues/129)
+In two-minute races, A went from **660 to 670**. Both drivers finished the fresh course at 86 after five game overs each. I released the new steering after all 447 moves in the three other stock games matched. [Longer races and stock checks](benchmarks/racing-health/steering-timeline/wider-results.json) · [Get the released notebook](https://github.com/lucronn/sdcp/releases/download/steering-after-a-refill/sdcp-contest.ipynb)
 
 ## Three layouts for the same racer
 
@@ -54,7 +54,7 @@ The released pilot cleared five gates in October, then flew straight into the si
 
 One picture before the October crash, the old pilot was 62 pixels above the opening. The new one was already 20 pixels inside. [Pause before impact](benchmarks/thrust-flight/gate-approach/flying-the-approach.mp4#t=6) · [Camera records and scores](benchmarks/thrust-flight/gate-approach/) · [Registered test](https://github.com/lucronn/sdcp/issues/123)
 
-The new pilot cleared eight gates and stayed airborne for the full 45 seconds on all six courses. I released the new steering. [Full release checks](benchmarks/thrust-flight/gate-approach/qualification/results.json) · [Release and original flights](https://github.com/lucronn/sdcp/releases/tag/visible-gate-approach)
+The new pilot cleared eight gates and stayed airborne for the full 45 seconds on all six courses. I released the new steering after all 447 moves in the three other stock games matched. [Full release checks](benchmarks/thrust-flight/gate-approach/qualification/results.json) · [Release and original flights](https://github.com/lucronn/sdcp/releases/tag/visible-gate-approach)
 
 ## When the pilot tracked a pillar
 

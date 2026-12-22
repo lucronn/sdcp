@@ -4,7 +4,7 @@ The racer earns points on the green stripe. At 17.6 seconds both drivers had jus
 
 Both drivers scored **176 and 166** on the two fresh courses and **169** on stock. [Compare all four scores](after-the-refill.mp4#t=16) · [Inspect the moves and pictures]()
 
-The trial passed the short comparison. I’m checking both drivers on two-minute races and the other three stock games. [Registered comparison](https://github.com/lucronn/sdcp/issues/129)
+In two-minute races, A went from **660 to 670**. Both drivers finished the fresh course at 86 after five game overs each. I released the new steering. [Longer races and stock checks](wider-results.json)
 
 | Course | Released score | Trial score | Released seconds off stripe | Trial seconds off stripe |
 | --- | ---: | ---: | ---: | ---: |
@@ -22,6 +22,12 @@ Eight first-attempt races ran sequentially on one x86-64 Ubuntu worker. Both not
 The gateway drew 600 frames in each 30-second race. Its final decision arrived at frame 596, so the archive contains 4,768 native camera ticks over the eight races. Replaying the exact original participant packets reproduced 1,192 controls. The displayed points come from the game’s scoreboard. In these runs the organizer returned a null raw score and wrote 0.0 to the submission file. [Original Linux races](https://github.com/lucronn/sdcp/releases/download/steering-after-a-refill/eight-races.tar.zst) · [Capture job](https://github.com/lucronn/sdcp/actions/runs/51038956866)
 
 The local Mac comparison also finished 156 and 165. Its original readings were 18.45 seconds and 18.10 seconds back to green. The released Mac capture retained the opening, pictures and controls. The trial also retained the full observation packets. [Mac measurements](mac-result.json) · [Original Mac records](https://github.com/lucronn/sdcp/releases/download/steering-after-a-refill/mac-refill-check.tar.zst)
+
+## Two-minute races and the released notebook
+
+The two-minute tests repeated the score gain on the original road. On the fresh road both drivers’ best visible score was 117 before the last restart. Both ended at 86. Between the two course comparisons, all 2,396 decisions replayed from their original packets. [See the four final game screens](long-finishes.jpg) · [Longer race scores and stock evidence](wider-results.json) · [Original longer recordings, 424 MiB](https://github.com/lucronn/sdcp/releases/download/steering-after-a-refill/wider-races.tar.zst)
+
+Across the other three stock games both drivers made the same 447 moves and saw the same 1,788 camera frames. Blarglike showed 20 points, the Cavebots battle stayed visible for at least 29 seconds and Asteroid Capitalist recorded $540. The installed notebook rebuilt to the same bytes that played the races and passed all 554 tests. [Download the contest notebook](https://github.com/lucronn/sdcp/releases/download/steering-after-a-refill/sdcp-contest.ipynb) · [Download the practice runner](https://github.com/lucronn/sdcp/releases/download/steering-after-a-refill/practice-source.tar.gz) · [Release selection](selection.json)
 
 ## Reproduce the measurements
 
