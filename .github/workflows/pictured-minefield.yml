@@ -41,3 +41,39 @@ jobs:
         run: |
           python outcomes.py
           python movie.py --check
+      - name: Verify the help counter, every placed flag, and the new game comparisons
+        working-directory: benchmarks/pictured-minefield/visible-help
+        run: |
+          python rebuild.py
+          python -m unittest test_minefield_help
+          python results.py
+          python movie.py --check
+  linux-replay:
+    name: Replay the frozen players on native x86-64 Linux
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /benchmarks/pictured-minefield/
+            /benchmarks/card-pairs/picture-reuse/measure.py
+            /benchmarks/animated-number-merge/benchmark.py
+            /benchmarks/submission-output/public-roster/hosted-linux/prepare.py
+            /benchmarks/submission-output/public-roster/hosted-linux/inputs.json
+            /benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install the organizer and native JPEG build dependencies
+        run: |
+          sources=/etc/apt/sources.list.d/ubuntu.sources
+          if [ ! -f "$sources" ]; then sources=/etc/apt/sources.list; fi
+          sudo apt-get -o Dir::Etc::sourcelist="$sources" -o Dir::Etc::sourceparts=- update -qq
+          sudo apt-get install -y libjpeg-dev fonts-dejavu-core fonts-liberation
+          python -m pip install -r benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
+      - name: Stage the pinned public SDK and compare every decision on the recorded pictures
+        run: |
+          python benchmarks/submission-output/public-roster/hosted-linux/prepare.py "$RUNNER_TEMP/organizer"
+          python benchmarks/pictured-minefield/visible-help/replay.py "$RUNNER_TEMP/organizer/kit"

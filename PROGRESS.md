@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Two flags and a safe square
+
+I taught the Minesweeper player to use the little question-mark button when the clues ran out. Each press marks one mine. On the first unseen board it opened **80 of 80 safe squares in 26.5 seconds**. The previous player stopped at 7. On the second board it opened **5**, up from 1. After three hints, the remaining clues still left every covered square in doubt or known to be a mine. [Watch both boards](benchmarks/pictured-minefield/visible-help/visible-help.mp4) · [Jump to the board it cleared](benchmarks/pictured-minefield/visible-help/visible-help.mp4#t=8) · [Original pictures and move checks](benchmarks/pictured-minefield/visible-help/) · [Registered comparison](https://github.com/lucronn/sdcp/issues/103)
+
 ## When the corner gives you a two
 
 I gave the released player and a trial the same Minesweeper boards. The release opened zero squares. On the calibration board, the trial opened **69 of 80 safe squares**. On both unseen starts it opened **one**. Both corners showed a 2. Two of the three neighbors were mines, and the clue couldn’t say which two. The trial stopped. The release test required a win. I kept the existing player. [Watch all three boards](benchmarks/pictured-minefield/minefield.mp4) · [Jump to the unseen corner](benchmarks/pictured-minefield/minefield.mp4#t=13.6) · [Six original games and the move checks](benchmarks/pictured-minefield/) · [Registered test](https://github.com/lucronn/sdcp/issues/102)
