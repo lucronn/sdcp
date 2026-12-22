@@ -6,19 +6,24 @@ on:
         description: Registered game and player order
         type: choice
         required: true
-        options: [calibration, candidate, heldout, control]
+        options: [calibration, candidate, heldout, control, stock]
 permissions:
   contents: read
 jobs:
   play:
     runs-on: ubuntu-24.04
-    timeout-minutes: 16
+    timeout-minutes: 28
     steps:
       - uses: actions/checkout@v6
         with:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /benchmarks/pictured-minefield/responsive-grid/
+            /benchmarks/four-color-memory/sequences/save_layouts.py
+            /benchmarks/three-in-a-row/check_compatibility.py
+            /benchmarks/racing-health/steering-timeline/run.py
+            /benchmarks/crate-pushing/goal-check/roster.py
+            /benchmarks/submission-output/public-roster/rehearse-20261219.py
             /benchmarks/pictured-minefield/fixture.json
             /benchmarks/pictured-minefield/prepare.py
             /benchmarks/animated-number-merge/pack_game.py
@@ -34,12 +39,27 @@ jobs:
           python -m pip install -r benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
           python -m playwright install --only-shell chromium
           pkg-config --exists libjpeg || sudo apt-get install -y libjpeg-dev
+      - name: Check both source suites, notebook saves and stock games
+        if: inputs.mode == 'stock'
+        run: python benchmarks/pictured-minefield/responsive-grid/stock.py "$RUNNER_TEMP/stock-check"
+      - name: Preserve stock output and save receipts
+        if: always() && inputs.mode == 'stock'
+        run: |
+          cd "$RUNNER_TEMP/stock-check"
+          tar --zstd -cf "$RUNNER_TEMP/mines-stock.tar.zst" --exclude='*/notebook' --exclude='*/opening' --ignore-failed-read pair/release-tests.log pair/trial-tests.log saves stock comparison.json
+      - uses: actions/upload-artifact@v6
+        if: always() && inputs.mode == 'stock'
+        with:
+          name: responsive-stock
+          path: ${{ runner.temp }}/mines-stock.tar.zst
+          if-no-files-found: warn
       - name: Retain the first full game and its pictures
+        if: inputs.mode != 'stock'
         env:
           MODE: ${{ inputs.mode }}
         run: python benchmarks/pictured-minefield/responsive-grid/play.py "$MODE" "$RUNNER_TEMP/game"
       - uses: actions/upload-artifact@v6
-        if: always()
+        if: always() && inputs.mode != 'stock'
         with:
           name: responsive-${{ inputs.mode }}
           path: ${{ runner.temp }}/game/captures

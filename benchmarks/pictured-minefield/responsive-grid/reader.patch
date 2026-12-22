@@ -1,0 +1,27 @@
+--- a/minefield.py
++++ b/minefield.py
+@@ -25,2 +25,10 @@
+-    counts = (np.diff(gray, axis=axis) >= 24).sum(axis=1-axis)
+-    active = np.flatnonzero(counts >= max(16, counts.max() * .55))
++    lines = np.moveaxis(gray, axis, 0)
++    if len(lines) < 4 or not lines.shape[1]:
++        return ()
++    counts = (np.diff(lines, axis=0) >= 24).sum(axis=1)
++    sharp = counts >= max(16, counts.max() * .55)
++    # A resampled bevel can spread one visible edge over adjacent pixels.
++    # Align the wider contrast test with the same boundary as the single step.
++    wide = np.zeros_like(counts)
++    wide[1:-1] = (lines[3:] - lines[:-3] >= 24).sum(axis=1)
++    active = np.flatnonzero(sharp | (wide >= max(16, wide.max() * .55)))
+@@ -30 +38,7 @@
+-            peaks.append(int(run[counts[run].argmax()]) + 1)
++            crisp = run[sharp[run]]
++            if crisp.size:
++                boundary = crisp[counts[crisp].argmax()]
++            else:
++                strongest = run[wide[run] == wide[run].max()]
++                boundary = strongest[len(strongest)//2]
++            peaks.append(int(boundary) + 1)
+@@ -41 +55 @@
+-                expected = x + len(run)*pitch
++                expected = run[-1] + (run[-1] - x) / (len(run) - 1)
