@@ -24,11 +24,14 @@ def timing(game):
         assert round(sum(segments)/1e6,3)==turn["relay_ms"]==clock["relay_ms"]
         assert clock["agent_thread_cpu_ns"]==event["agent_thread_cpu_ns"]
     first=clocks[0]
+    info=json.loads((game/"pictures.json").read_bytes())[0]["info"]
+    seconds=json.loads((game/"practice.json").read_bytes())["game_s"]
+    grid=range(info["grid_frames"], round(seconds*info["fps"]), info["grid_frames"])
     return {"decisions":len(clocks),"opening_frame":first["frame"],"next_frame":clocks[1]["frame"],
             "first_round_trip_ms":first["relay_ms"],"opening_intervals_ms":{
                 name.removesuffix("_ns"):round(first["intervals"][name]/1e6,3) for name in PARTS},
             "opening_player_thread_cpu_ms":round(first["agent_thread_cpu_ns"]/1e6,3),
-            "missing_frames":sorted(set(range(4,1200,4))-{t["frame"] for t in turns})}
+            "missing_frames":sorted(set(grid)-{t["frame"] for t in turns})}
 
 
 def compare_games(survey,distant):
