@@ -20,6 +20,12 @@ The revised notebook is `9befac134ffb5cf658265b05e233ef5590b886810c30110ee5ca27d
 
 The revision also replayed all seven Linux Minesweeper boards from the preceding release. It returned the same input on **2,093 of 2,093 recorded turns**, including the 459-pixel winning board. [Seven recording hashes and results](prior-inputs.json) · [Replay code](prior_boards.py)
 
+## Selected contest notebook
+
+The river-edge notebook is available as a tagged release. On Ubuntu 24.04 it crossed the monochrome board in **9.25 seconds** in both layouts. The previous release stayed on the starting bank. All four runs received **149 of 149 turns**. In the four standard short games, the players matched on all 596 controls and all 596 decision pictures. Both save layouts passed. The previous suite passed 628 tests and the new suite passed 641. Installing the release source rebuilt the exact notebook and passed all 641 tests again. [Download the notebook and original games](https://github.com/lucronn/sdcp/releases/tag/river-edge-crossing) · [Native scorecards](native-results.json) · [Selection receipt](selection.json) · [Published file checksums](release-assets.json)
+
+To check the native archive, extract it and run `python native.py /path/to/extracted --study transfer/river-edges --check transfer/river-edges/native-results.json` from the moving-lanes directory in this repository.
+
 Extract the two archives into separate directories. The earlier archive supplies the original March and May controls. The second supplies both new notebook builds and the four new game recordings. With Python 3.12, NumPy and Pillow, run the command below from this directory. [Earlier originals](https://github.com/lucronn/sdcp/releases/download/moving-lanes-evidence/multiple-frogs-90s.tar.zst) · [Four new games and notebooks](https://github.com/lucronn/sdcp/releases/download/moving-lanes-evidence/river-edges-90s.tar.zst) · [Archive size and checksum](archive.json) · [Native Linux qualification](https://github.com/lucronn/sdcp/actions/runs/51159013799)
 
 ```sh
