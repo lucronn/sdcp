@@ -12,6 +12,7 @@ on:
           - center-doorway
           - returning-width
           - floor-crop
+          - doorway-floor-crop
       clock:
         description: Registered comparison or extended April game
         type: choice
@@ -28,7 +29,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        course: ${{ fromJSON(inputs.clock == 'full-april' && '["c"]' || (inputs.player == 'returning-width' || inputs.player == 'floor-crop') && '["a","b"]' || '["paired"]') }}
+        course: >-
+          ${{ fromJSON(inputs.clock == 'full-april' && '["c"]'
+              || inputs.player == 'doorway-floor-crop' && '["a","b","c"]'
+              || (inputs.player == 'returning-width' || inputs.player == 'floor-crop') && '["a","b"]'
+              || '["paired"]') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -42,6 +47,7 @@ jobs:
             /benchmarks/first-person-maze/center-doorway/
             /benchmarks/first-person-maze/returning-width/
             /benchmarks/first-person-maze/floor-crop/
+            /benchmarks/first-person-maze/doorway-floor-crop/
             /benchmarks/first-person-maze/return-build.json
             /benchmarks/first-person-maze/wait-for-turn-release.patch
             /benchmarks/first-person-maze/measure-returning-passage.patch
