@@ -35,6 +35,8 @@ def verify(root, live):
     pins = data(BENCHMARKS / "thrust-flight/control-table/protocol.json")
     stage(root, notebook_release={"release": "visible-gate-approach", "notebook": pins["released"], "source": pins["source"]})
     source = root / "source"
+    kit = root / "kit"
+    organizer_env = {**os.environ, "PYTHONPATH": str(kit)}
     linux = root / "linux"
     with urlopen(ASSET, timeout=90) as response:
         blob = response.read()
@@ -58,7 +60,7 @@ def verify(root, live):
     execute("-c", "".join(helpers["source"]) + "\nassert all(results.values())", cwd=source)
     with (root / "package-tests.txt").open("w") as output:
         subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", "tests"], cwd=source,
-                       stdout=output, stderr=subprocess.STDOUT, check=True)
+                       stdout=output, stderr=subprocess.STDOUT, env=organizer_env, check=True)
     test_log = (root / "package-tests.txt").read_text()
     assert "skipped" not in test_log and test_log.rstrip().endswith("OK")
     print(next(line for line in test_log.splitlines() if line.startswith("Ran ")), flush=True)
@@ -75,10 +77,9 @@ def verify(root, live):
     (root / "compared.json").write_text(json.dumps(results, indent=2) + "\n")
     if live:
         repeat = root / "repeat"
-        kit = root / "kit"
         execute("practice_notebook.py", book, repeat, "--official", kit, "--games", "off_line",
                 "--minutes", ".5", "--practice-date", "2026-12-22", "--practice-seed-salt", "score-read-dec22",
-                "--reuse-tool-catalog", "--hash-frames", cwd=source, env={**os.environ, "PYTHONPATH": str(kit)})
+                "--reuse-tool-catalog", "--hash-frames", cwd=source, env=organizer_env)
         original = lines(linux / "december/turns.jsonl")
         turns = lines(repeat / "turns.jsonl")
         scores = data(HERE / "december.json")["scores"]
