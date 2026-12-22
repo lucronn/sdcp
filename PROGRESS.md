@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Running the combined maze player on three earlier cameras
+
+April's Ubuntu camera first changed the decision at 10.6 seconds. The recorded notebook chose to turn left for 9 frames. The combined player chose to turn right for 9 frames. All 2,999 decisions on the December Mac camera were unchanged. All 2,998 decisions on the February Mac camera were unchanged. After the first changed decision the rest of that recording still follows the original player. [Original choices and camera hashes](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/doorway-floor-crop/earlier-cameras.json)
+
 ## Checking the exact lower playfield crops on native Ubuntu
 
 December used **43.8% less decision CPU**. The 95th percentile moved from 5.362 to 2.649 ms, with all 2,998 actions unchanged. February used **49.0% less decision CPU**. The 95th percentile moved from 6.118 to 2.587 ms, with all 2,998 actions unchanged. The 685-test suite, both organizer save layouts and the four stock games passed on Ubuntu. [Native scores and samples](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/floor-crop/ubuntu.json) · [Ubuntu jobs](https://github.com/lucronn/sdcp/actions/runs/51195169480)
