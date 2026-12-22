@@ -145,3 +145,7 @@ Earlier player had 0 green frames and no verified finish. It missed 16 decisions
 ## Measuring a walk from five pixels of wall growth
 
 In the December maze the earlier player measured its walking speed after three movement frames. In the original image the far wall had grown from 24 to 25 pixels. The revision waited until all seven sampled columns reached 29 pixels. That took 21 movement frames. The original pictures and input receipts reproduced both measurements after download. [Watch the measurement](measuring-the-walk.mp4) · [Read the native pixel counts](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/december-walking-scale.json) · [Original images and control receipts](https://github.com/lucronn/sdcp/releases/download/first-person-maze-practice/december-walking-scale.tar.zst)
+
+## Original player on the full February maze
+
+The ten-minute camera contained 0 green sightings and no verified finish.  The organizer delivered 2,985 of 2,999 decisions and recorded 0 action errors. [Recorded result](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/full-remembered-b-finish.json) · [Original camera](https://github.com/lucronn/sdcp/releases/download/first-person-maze-practice/original-full-february.tar.zst)
