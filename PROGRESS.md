@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Floor-seeking player finishes the August maze in 3:25.500
+
+The game printed **3:25.500** after the player reached green. The first green patch appeared at 189.5 seconds on the organizer clock, and the results screen arrived at 190.55 seconds. The full camera download reproduced the finish and both printed times. The player sent 2,045 further forward controls on the results screen. The organizer delivered 2,996 of 2,999 decisions and recorded 0 action errors. [Watch the finish](benchmarks/first-person-maze/full-lookout-f-finish.mp4#t=0.1) · [Recorded result](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/full-lookout-f-finish.json) · [Original camera](https://github.com/lucronn/sdcp/releases/download/first-person-maze-practice/full-first-look-august.tar.zst)
+
 ## Ten minutes after looking for a passage in August
 
 The ten-minute August game delivered 11,984 pictures. The player answered 2,996 of 2,999 turns and recorded 0 action errors. The camera showed green in 21 frames. Arrival requires a finish check. The first minute shared 134 matching decisions and 414 matching pictures with its earlier short run. [Game record](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/full-first-look-august.json) · [Original game and notebook](https://github.com/lucronn/sdcp/releases/download/first-person-maze-practice/full-first-look-august.tar.zst)
