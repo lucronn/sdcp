@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Ten minutes in the July maze
+
+The ten-minute July game delivered 11,996 pictures. The player answered 2,999 of 2,999 turns and recorded 0 action errors. The camera never showed the green exit. The first minute shared 299 matching decisions and 1,196 matching pictures with its earlier short run. [Game record](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/full-survey-july.json) · [Original game and notebook](https://github.com/lucronn/sdcp/releases/download/first-person-maze-practice/full-survey-july.tar.zst)
+
 ## Reaching the same August maze junction 11 seconds earlier
 
 The two players followed the same first 22 steps. The camera matched at 16 arrivals. On step 21, the earlier player arrived at **57.4 seconds** and the player that remembered the side walls arrived at **46.4 seconds**.

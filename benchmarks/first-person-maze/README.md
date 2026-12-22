@@ -85,3 +85,7 @@ Across four frozen maze recordings, 55 later turns faced a wall the earlier came
 The two players followed the same first 22 steps. The camera matched at 16 arrivals. On step 21, the earlier player arrived at **57.4 seconds** and the player that remembered the side walls arrived at **46.4 seconds**.
 
 In one minute, the players recorded 22 and 28 forward steps. The revised player passed over 15 side checks, missed 1 decision, and recorded 0 action errors. Neither camera showed the green exit. Five alternating replay pairs put the earlier player at 376 ms of decision CPU and the revised player at 421 ms for their respective minutes. [Watch the two arrivals](remembering-the-wall.mp4#t=0.1) · [Pictures, decisions and timings](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/remembering-walls-august.json) · [Both full first-minute recordings](https://github.com/lucronn/sdcp/releases/download/first-person-maze-practice/remembered-august.tar.zst)
+
+## Ten minutes in the July maze
+
+The ten-minute July game delivered 11,996 pictures. The player answered 2,999 of 2,999 turns and recorded 0 action errors. The camera never showed the green exit. The first minute shared 299 matching decisions and 1,196 matching pictures with its earlier short run. [Game record](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/full-survey-july.json) · [Original game and notebook](https://github.com/lucronn/sdcp/releases/download/first-person-maze-practice/full-survey-july.tar.zst)
