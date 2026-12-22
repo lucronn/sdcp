@@ -14,6 +14,7 @@ on:
           - floor-crop
           - doorway-floor-crop
           - opening-bounds
+          - sloping-doorway
       clock:
         description: Registered games or one full course
         type: choice
@@ -22,6 +23,7 @@ on:
           - registered
           - full-april
           - full-may
+          - full-june
       replay_run:
         description: Previously completed game run to replay on a fresh Ubuntu host
         type: string
@@ -37,7 +39,8 @@ jobs:
       fail-fast: false
       matrix:
         course: >-
-          ${{ fromJSON(inputs.clock == 'full-may' && '["k"]'
+          ${{ fromJSON(inputs.clock == 'full-june' && '["l"]'
+              || inputs.clock == 'full-may' && '["k"]'
               || inputs.clock == 'full-april' && '["c"]'
               || (inputs.player == 'doorway-floor-crop' || inputs.player == 'opening-bounds') && '["a","b","c"]'
               || (inputs.player == 'returning-width' || inputs.player == 'floor-crop') && '["a","b"]'
@@ -57,6 +60,7 @@ jobs:
             /benchmarks/first-person-maze/floor-crop/
             /benchmarks/first-person-maze/doorway-floor-crop/
             /benchmarks/first-person-maze/opening-bounds/
+            /benchmarks/first-person-maze/sloping-doorway/
             /benchmarks/first-person-maze/return-build.json
             /benchmarks/first-person-maze/wait-for-turn-release.patch
             /benchmarks/first-person-maze/measure-returning-passage.patch

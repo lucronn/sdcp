@@ -64,8 +64,8 @@ def play(root, player="result-screen", course=None):
 if __name__ == "__main__":
     cli = ArgumentParser(description=__doc__)
     cli.add_argument("root", type=Path)
-    cli.add_argument("--player", choices=("result-screen", "nearer-wall", "returning-width", "center-doorway", "floor-crop", "doorway-floor-crop", "opening-bounds"), default="result-screen")
-    cli.add_argument("--ten-minute-course", "--original", dest="course", choices=("a", "b", "c", "k"),
+    cli.add_argument("--player", choices=("result-screen", "nearer-wall", "returning-width", "center-doorway", "floor-crop", "doorway-floor-crop", "opening-bounds", "sloping-doorway"), default="result-screen")
+    cli.add_argument("--ten-minute-course", "--original", dest="course", choices=("a", "b", "c", "k", "l"),
                      help="Play one full ten-minute clock")
     args = cli.parse_args()
     play(args.root.resolve(), args.player, args.course)

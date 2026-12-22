@@ -1,0 +1,58 @@
+--- a/corridor.py
++++ b/corridor.py
+@@ -392,0 +393 @@
++        "floor_edge": (heights, rays, half),
+@@ -592,0 +594,22 @@
++def near_doorway_wall(sight, first_clear, step, clearance):
++    """Check the floor edge from the near wall toward the visible passage."""
++    samples = sight["view"][0]
++    wall = [first_clear - step * n for n in (5, 4, 3, 2, 1)]
++    if np.all(samples[wall] >= .94):
++        return True
++    if "floor_edge" not in sight or not np.all(samples[wall[:-1]] >= .94):
++        return False
++    heights, rays, half = sight["floor_edge"]
++    outer, inner = rays[wall[-2]], rays[first_clear + step]
++    edge = heights[min(outer, inner):max(outer, inner) + 1]
++    if step < 0:
++        edge = edge[::-1]
++    if len(edge) < 7 or np.max(edge[-3:]) >= half / clearance or np.ptp(edge[-3:]) > 2:
++        return False
++    # A near wall cuts off the floor. Across the corner several intermediate
++    # columns must expose more floor, then settle on the distant face.
++    changes = np.diff(edge)
++    return (edge[0] - edge[-1] >= .30 * half and np.max(changes) <= 2
++            and np.count_nonzero(changes < -2) >= 3)
++
++
+@@ -601 +624 @@
+-    if left <= 8 and 20 < right <= 23 and np.all(heights[right:right+5] >= .94):
++    if left <= 8 and 20 < right <= 23 and near_doorway_wall(sight, right-1, -1, clearance):
+@@ -603 +626 @@
+-    if 18 <= left <= 20 and right >= 33 and np.all(heights[left-5:left] >= .94):
++    if 18 <= left <= 20 and right >= 33 and near_doorway_wall(sight, left, 1, clearance):
+--- a/tests/test_corridor.py
++++ b/tests/test_corridor.py
+@@ -262,0 +263,22 @@
++    def test_doorway_with_sloping_near_edge_in_both_directions(self):
++        import numpy as np
++        edge = np.interp(np.arange(201), [0, 91, 95, 100, 200], [100, 100, 80, 18, 18]).round().astype(int)
++        rays = np.arange(0, 201, 5)
++        colors = np.zeros((41, 3), dtype=np.int16)
++        for profile, movement in ((edge, ("d", slice(17, 20))), (edge[::-1], ("a", slice(21, 24)))):
++            sight = {"view": (profile[rays] / 100, colors), "floor_edge": (profile, rays, 100)}
++            self.assertEqual(corridor.clipped_doorway(sight, 1.), movement)
++            self.assertIsNone(corridor.clipped_doorway({"view": sight["view"]}, 1.))
++
++    def test_broken_or_unresolved_doorway_edge_stays_closed(self):
++        import numpy as np
++        rays = np.arange(0, 201, 5)
++        colors = np.zeros((41, 3), dtype=np.int16)
++        for profile in ([100] * 94 + [78] * 4 + [18] * 103,
++                        [100] * 92 + [86, 76, 98, 79, 64, 53, 42, 30] + [18] * 101,
++                        [100] * 94 + [78] * 3 + [65, 52, 40] + [18, 18, 18, 28, 22, 18] + [18] * 95):
++            edge = np.array(profile)
++            self.assertEqual(len(edge), 201)
++            sight = {"view": (edge[rays] / 100, colors), "floor_edge": (edge, rays, 100)}
++            self.assertIsNone(corridor.clipped_doorway(sight, 1.))
++
