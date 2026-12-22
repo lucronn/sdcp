@@ -51,6 +51,11 @@ jobs:
           python results.py
           python movie.py --check
           python release_check.py
+      - name: Check the flag diagnostic against the released board and the published replay
+        working-directory: benchmarks/pictured-minefield/flag-finish
+        run: |
+          python check_finish.py
+          python film.py --check
   linux-replay:
     name: Replay the frozen players on native x86-64 Linux
     runs-on: ubuntu-24.04

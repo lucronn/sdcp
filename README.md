@@ -10,6 +10,8 @@ I’m building a faster way for an AI agent to use a desktop. A model can spend 
 
 On Linux, SDCP gets window geometry and changed regions from the compositor and requests pixels when it needs to read an area. In a game that supplies only screenshots, a local reader measures what’s visible in the frame. In the racing comparison, GPT chooses the controls. In the maze and mining demos, the competition notebook chooses them with rules you can check against the replay.
 
+**The last flag.** Opening every safe square got silence. On the same practice board, marking the remaining 17 mines brought up “YOU WIN!” at 46.7 seconds. [Watch the two runs side by side](https://lucronn.github.io/sdcp/#milestone-the-last-flag)
+
 **Two flags and a safe square.** On an unseen Minesweeper board the previous player opened seven squares. Using the pictured help button let the trial clear all 80 safe squares in 26.5 seconds. [Watch the board and check the moves](https://lucronn.github.io/sdcp/#milestone-two-flags-and-a-safe-square)
 
 **Eight charge and a battery nine moves away.** On two boards my maze player had eight charge. In one room a battery was six moves away. In the other it was nine. Using that difference on retries took December from 1,216 to **1,260** and kept September at 957. [Watch the two rooms](https://lucronn.github.io/sdcp/#milestone-eight-charge-and-a-battery-nine-moves-away)

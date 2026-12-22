@@ -15,6 +15,8 @@ Across the two fresh games the checker verified all 44 square clicks after the o
 
 The four standard 30-second games produced the same 596 actions and pictures as the previous public release. The packaged notebook repeated the first fresh minefield and cleared all 80 safe squares again. All 299 of its controls and 299 of its 299 decision pictures matched that original run. The source package and the installed source each passed 515 tests. The original Mac games also reproduced every control on native x86-64 Linux. [Download the release](https://github.com/lucronn/sdcp/releases/tag/pictured-minefield-help) · [Four-game comparison](stock.json) · [Installed-file repeat](installed-repeat.json) · [Original repeat game](repeat-d/game.tar.gz) · [Selection record](selection.json) · [Linux replay](https://github.com/lucronn/sdcp/actions/runs/50938530747)
 
+A follow-up on the cleared board traced the game’s win message to the final flag. [See the original pictures and replay](../flag-finish/)
+
 ## How the result was checked
 
 Both players used the same contest gateway and the same pinned copy of Faisal Akhtar’s Minesweeper. The game supplied only its written rules, ordinary JPEG frames and action receipts to the players. The candidate located a printed question mark, equals sign and remaining count below the detected grid. It accepted a hint only after an acknowledged press, a one-step drop in the count and one new flag. It then used the displayed numbers to decide which squares to open. [Player source](minefield.py) · [Frozen notebooks and fixture fingerprints](frozen.json) · [Game and license](../GAME-LICENSE)

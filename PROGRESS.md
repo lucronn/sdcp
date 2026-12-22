@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The last flag
+
+The Minesweeper player opened all 80 safe squares in 26.5 seconds. The game had nothing to say. I replayed that board and had a diagnostic mark the 17 mines still missing flags. At **46.7 seconds** the game finally said **YOU WIN!** The practice organizer recorded a zero for both runs. [Watch them side by side](benchmarks/pictured-minefield/flag-finish/last-flag.mp4) · [Jump to the last flag](benchmarks/pictured-minefield/flag-finish/last-flag.mp4#t=25) · [Final game picture](benchmarks/pictured-minefield/flag-finish/first/finish.jpg) · [Measurements and original runs](benchmarks/pictured-minefield/flag-finish/) · [Registered test](https://github.com/lucronn/sdcp/issues/104)
+
 ## Two flags and a safe square
 
 I taught the Minesweeper player to use the little question-mark button when the clues ran out. Each press marks one mine. On the first unseen board it opened **80 of 80 safe squares in 26.5 seconds**. The previous player stopped at 7. On the second board it opened **5**, up from 1. After three hints, the remaining clues still left every covered square in doubt or known to be a mine. [Watch both boards](benchmarks/pictured-minefield/visible-help/visible-help.mp4) · [Jump to the board it cleared](benchmarks/pictured-minefield/visible-help/visible-help.mp4#t=8) · [Original pictures and move checks](benchmarks/pictured-minefield/visible-help/) · [Registered comparison](https://github.com/lucronn/sdcp/issues/103)
