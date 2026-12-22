@@ -1,0 +1,67 @@
+--- a/corridor.py
++++ b/corridor.py
+@@ -42,6 +42,20 @@
+-    pixel = image.load()
+-    edge = pixel[0, 0]
+-    def inside(x, y):
+-        return max(abs(a - b) for a, b in zip(pixel[x, y], edge)) > 20
+-    cols = center_run([sum(inside(x, y) for y in range(h // 4, 3*h // 4, 3))
+-                       > h / 10 for x in range(w)])
++    sample_y = slice(h // 4, 3 * h // 4, 3)
++    pixels = np.asarray(image) if np is not None and image.mode == "RGB" else None
++    if pixels is not None:
++        edge_color = pixels[0, 0].astype(np.int16)
++        low = np.maximum(edge_color - 20, 0).astype(np.uint8)
++        high = np.minimum(edge_color + 20, 255).astype(np.uint8)
++
++        def different(samples):
++            return np.any((samples < low) | (samples > high), axis=2)
++
++        columns = np.count_nonzero(different(pixels[sample_y]), axis=0)
++    else:
++        pixel = image.load()
++        edge = pixel[0, 0]
++
++        def inside(x, y):
++            return max(abs(a - b) for a, b in zip(pixel[x, y], edge)) > 20
++
++        columns = [sum(inside(x, y) for y in range(h // 4, 3*h // 4, 3)) for x in range(w)]
++    cols = center_run([count > h / 10 for count in columns])
+@@ -53 +67,5 @@
+-    rows = center_run([sum(inside(x, y) for x in xs) > len(xs) * .65 for y in range(h)])
++    if pixels is not None:
++        row_counts = np.count_nonzero(different(pixels[:, left:right:step]), axis=1)
++    else:
++        row_counts = [sum(inside(x, y) for x in xs) for y in range(h)]
++    rows = center_run([count > len(xs) * .65 for count in row_counts])
+--- a/tests/test_corridor.py
++++ b/tests/test_corridor.py
+@@ -39,0 +40,28 @@
++
++
++@unittest.skipIf(corridor.np is None, "numerical camera reader is unavailable")
++class SceneBoundsTests(unittest.TestCase):
++    def compare(self, image):
++        with patch.object(corridor, "np", None):
++            original = corridor.scene_bounds(image)
++        self.assertEqual(corridor.scene_bounds(image), original)
++        return original
++
++    def test_threshold_and_channel_limits(self):
++        for background, near, outside in (((0, 250, 60), (20, 230, 80), (21, 230, 80)),
++                                          ((255, 5, 97), (235, 25, 77), (234, 25, 77))):
++            image = Image.new("RGB", (100, 80), background)
++            draw = ImageDraw.Draw(image)
++            draw.rectangle((15, 8, 85, 70), fill=near)
++            self.assertIsNone(self.compare(image))
++            draw.rectangle((15, 8, 85, 70), fill=outside)
++            self.assertEqual(self.compare(image), (15, 8, 86, 71))
++
++    def test_odd_images_and_disconnected_center(self):
++        for width, height in ((19, 15), (41, 37), (144, 109), (480, 365)):
++            image = Image.new("RGB", (width, height), (12, 27, 55))
++            draw = ImageDraw.Draw(image)
++            draw.rectangle((width//4, height//6, 3*width//4, 5*height//6), fill=(30, 48, 56))
++            self.assertIsNotNone(self.compare(image))
++            draw.line((width//2, 0, width//2, height-1), fill=(12, 27, 55))
++            self.assertIsNone(self.compare(image))
