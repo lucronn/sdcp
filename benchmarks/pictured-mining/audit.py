@@ -29,10 +29,19 @@ def assess(
     salt=None,
     observe_scene=None,
 ):
+    book = PINS["prior" if role == "release" else "trial"]
+    def check_brief(info):
+        assert not {"game_id", "title", "genre"}.intersection(info)
+        assert all(info[k] == v for k, v in CASES[case].items())
+
+    expected_salt = salt if salt is not None else ("cave-second-shift" if case == "B" else None)
+    return assess_recording(folder, pictures, book, game_seconds, day, expected_salt, check_brief, observe_scene)
+
+
+def assess_recording(folder, pictures, book, game_seconds, day, salt, check_brief, observe_scene=None):
     from cave_excavation import DigReadback
     from cave_practice import BattleIntervals, BuildReadback
 
-    book = PINS["prior" if role == "release" else "trial"]
     episode = read(folder / "practice.json")
     (game,) = read(folder / "gga_run_details.json")["per_game_results"]
     (saved,) = pl.read_parquet(folder / "submission.parquet").to_dicts()
@@ -40,13 +49,10 @@ def assess(
         episode["notebook_sha256"] == book
         and episode["game"] == game["game_id"] == saved["game_id"] == "cavebots"
     )
-    expected_salt = (
-        salt if salt is not None else ("cave-second-shift" if case == "B" else None)
-    )
     assert episode["minutes"] * 60 == game_seconds
     assert (
         episode["practice_date"] == day
-        and episode.get("practice_seed_salt") == expected_salt
+        and episode.get("practice_seed_salt") == salt
     )
     assert (
         episode["seed"] == game["seed"]
@@ -56,8 +62,7 @@ def assess(
     packets = read(folder / "pictures.json")
     rows = [json.loads(s) for s in (folder / "turns.jsonl").read_bytes().splitlines()]
     info = packets[0]["info"]
-    assert not {"game_id", "title", "genre"}.intersection(info)
-    assert all(info[k] == v for k, v in CASES[case].items())
+    check_brief(info)
     assert (info["width"], info["height"], info["fps"]) == (1600, 900, 20)
     clean = (
         [row["frame"] for row in rows] == list(range(4, game_seconds * 20, 4))

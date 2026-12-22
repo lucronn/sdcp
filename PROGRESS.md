@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## A second generator 28 seconds sooner
+
+Both Cavebots players had already seen the words “Contains Generator bot.” The released player went to inspect one more robot. The trial started digging. On the August map it paid for its second generator at **29.0 seconds**, down from **57.2**, and dug 18 blocks to the release’s 17. [Watch both games](benchmarks/cavebots/scouting-order/mine-or-scout.mp4) · [See the tooltip](benchmarks/cavebots/scouting-order/mine-or-scout.mp4#t=1.5) · [Compare the two payments](benchmarks/cavebots/scouting-order/mine-or-scout.mp4#t=13)
+
+On the November map both drivers made the same 449 moves, dug 19 blocks and paid for four buildings. Each of the four 90-second runs showed 89 seconds of continuous battle. That earned the trial a ten-minute comparison. [Original pictures, receipts and scores](benchmarks/cavebots/scouting-order/) · [Registered test](https://github.com/lucronn/sdcp/issues/115)
+
 ## Two ways to stay on the racing stripe
 
 I made the car more willing to move up or down and gave both drivers one minute on the same track. The released driver scored **349**. The trial scored **345** and showed up off the scoring stripe in **nine pictures instead of five**. I kept the released driver. [Watch the race](benchmarks/racing-health/vertical-detours/staying-on-the-stripe.mp4) · [See their first different move](benchmarks/racing-health/vertical-detours/staying-on-the-stripe.mp4#t=4) · [See both final scores](benchmarks/racing-health/vertical-detours/staying-on-the-stripe.mp4#t=23.5)

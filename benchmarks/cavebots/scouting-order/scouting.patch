@@ -1,0 +1,22 @@
+--- a/agent.py
++++ b/agent.py
+@@ -3811,0 +3812,3 @@
++    def travel_cost(self, point):
++        return .0025 * (abs(point[0] - self.core[0]) + abs(point[1] - self.core[1]))
++
+@@ -3834,2 +3837 @@
+-            distance = abs(point[0] - self.core[0]) + abs(point[1] - self.core[1])
+-            choices.append((priority.get(role, 9) + .0025 * distance, point, tile))
++            choices.append((priority.get(role, 9) + self.travel_cost(point), point, tile))
+@@ -3969,0 +3972 @@
++        choice = self.choose_block(tiles, now, energy)
+@@ -3971,4 +3974,5 @@
+-            point = min(unseen, key=lambda pt: abs(pt[0] - self.core[0]) + abs(pt[1] - self.core[1]))
+-            self.order = CaveOrder('inspect', point, now, frame=getattr(obs, 'frame', None))
+-            return pointer('move', point)
+-        choice = self.choose_block(tiles, now, energy)
++            point = min(unseen, key=self.travel_cost)
++            # The best role adds zero to the travel cost. Inspect ties too.
++            if choice is None or choice[0] >= self.travel_cost(point):
++                self.order = CaveOrder('inspect', point, now, frame=getattr(obs, 'frame', None))
++                return pointer('move', point)

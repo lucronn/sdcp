@@ -1,0 +1,11 @@
+# Save a scouting trip when the dig choice is already settled
+
+At 2.8 seconds in the August mining archive the player knew the generator at (332,316) with a choice cost of 0.255. The closest uninspected robot would cost at least 0.415, even if its tooltip later identified it as the highest-priority role. The released player inspected that robot anyway. These coordinates are evidence only. The trial must use current tile pixels, previously witnessed roles, the existing core estimate and the existing block costs. Do not consult the map, clock or organizer score to select moves.
+
+After reconciling an order or ready construction site, compute the strongest eligible dig from the current screen. Each unidentified robot has a minimum possible cost equal to the travel cost alone, because the best role priority is zero. Permit an immediate dig only when its score strictly beats the lowest such bound. When tied, uncertain, or missing a dig, preserve the previous inspection order. Preserve the energy and retry checks, purchase logic and delivered-input reconciliation. Keep selection and scoring separate from the player.
+
+## Paired public practice
+
+Play the unmodified stock Cavebots game in the official organizer for 90 game seconds per arm. Use August 16, 2026 with the salt mine-full-shift-aug16, released first. Use November 3, 2026 with the salt first-known-mine-nov03, trial first. Keep the first attempts and original camera, controls, receipts and Parquet. Require matching opening pictures in each pair, distinct pictured layouts between maps, 449 clean replies per game and full game time. Compare the first differing control on equal histories, time to the first confirmed dig, independently confirmed excavation count, paid purchases and continuous pictured battle. Report organizer scores separately.
+
+Advance to full-length paired games only with at least one second saved to a first dig or paid purchase on one map, at least as many verified digs and paid buildings on both, and no loss of pictured battle beyond one turn. If met, require no loss of pictured survival over ten minutes, no loss of paid buildings or confirmed digs on either full map and at least one additional dig or purchase overall, before considering promotion. Keep the released player if the screen evidence or a condition falls short.
