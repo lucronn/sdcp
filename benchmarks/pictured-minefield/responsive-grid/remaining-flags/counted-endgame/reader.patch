@@ -1,0 +1,250 @@
+--- a/minefield.py
++++ b/minefield.py
+@@ -2,10 +2,11 @@
+ 
+ from dataclasses import dataclass
+ from io import BytesIO
++from itertools import combinations
+ import re
+ 
+ from PIL import Image
+-from numbered_tile_fonts import counter_alphabet
++from numbered_tile_fonts import counter_alphabet, serif_flag_letters
+ 
+ try:
+     import numpy as np
+@@ -172,6 +173,38 @@
+         equations = remaining | extra
+ 
+ 
++def counted_safe_square(board, width, mines, total):
++    """Return a target safe in every endgame fitting the pictured count and clues."""
++    if width <= 0 or len(board) % width or UNREAD in board:
++        return None
++    hidden = {i for i, value in enumerate(board) if value == COVERED}
++    undecided = hidden - mines
++    remaining = total - len(mines)
++    if not mines <= hidden or not 0 <= remaining <= len(undecided) <= 12:
++        return None
++    clues = {}
++    for i, value in enumerate(board):
++        if value < 0:
++            continue
++        around = adjacent(i, width, len(board) // width)
++        group = frozenset(around & undecided)
++        count = value - len(around & mines)
++        if not 0 <= count <= len(group) or clues.get(group, count) != count:
++            return None
++        if group:
++            clues[group] = count
++    always_safe = set(undecided)
++    consistent = False
++    for choice in combinations(sorted(undecided), remaining):
++        locations = set(choice)
++        if all(len(locations & group) == count for group, count in clues.items()):
++            consistent = True
++            always_safe.difference_update(locations)
++            if not always_safe:
++                return None
++    return min(always_safe) if consistent and always_safe else None
++
++
+ def spans(bits):
+     """Half-open intervals of columns or rows containing ink."""
+     edges = np.diff(np.r_[False, bits, False].astype(np.int8))
+@@ -187,11 +220,21 @@
+     return int.from_bytes(np.packbits(np.asarray(small) >= 112).tobytes(), "big"), tight.shape[1] / tight.shape[0]
+ 
+ 
+-def glyph_error(shape, character):
++def glyph_error(shape, character, alphabet=None):
+     bits, aspect = shape
++    variants = (counter_alphabet() if alphabet is None else alphabet)[character]
+     return min((bits ^ model).bit_count() / (bits | model).bit_count()
+                + .15 * abs(aspect / ratio - 1)
+-               for model, ratio in counter_alphabet()[character])
++               for model, ratio in variants)
++
++
++def reads_flag_label(shapes, label):
++    for alphabet in (counter_alphabet, serif_flag_letters):
++        forms = alphabet()
++        errors = [glyph_error(shape, char, forms) for shape, char in zip(shapes, label, strict=True)]
++        if max(errors) <= .45 and sum(errors) / len(errors) <= .30:
++            return True
++    return False
+ 
+ 
+ def printed_digit(shape):
+@@ -224,8 +267,7 @@
+         if not (.42*height < gaps[4] < 1.5*height and
+                 all(gap <= .6*height for i,gap in enumerate(gaps) if i != 4)):
+             continue
+-        errors = [glyph_error(shape, char) for shape, char in zip(shapes[start:end], label)]
+-        if max(errors) > .45 or sum(errors) / len(errors) > .30:
++        if not reads_flag_label(shapes[start:end], label):
+             continue
+         if not .22*height <= bands[end][0] - label_bands[-1][1] <= 1.5*height:
+             continue
+@@ -616,6 +658,11 @@
+         locally_complete = bool(mines - self.flags) and len(mines) == hidden
+         if all_covered_are_mines or locally_complete:
+             return self.start_marks(board, obs.frame, use_counter=all_covered_are_mines and not locally_complete)
++        if (self.flag_total is not None and self.balance == self.flag_total - len(self.flags)
++                and self.flags <= mines):
++            target = counted_safe_square(board, self.grid.width, mines, self.flag_total)
++            if target is not None:
++                return self.click(target, obs.frame)
+         self.stalled = seen
+         if (self.help and self.help[0] > 0 and self.confirmed_flags <= mines
+                 and board.count(COVERED) > len(mines)):
+--- a/numbered_tile_fonts.py
++++ b/numbered_tile_fonts.py
+@@ -456,3 +456,147 @@
+     glyphs = json.loads(decompress(b85decode(FLAG_LETTERING)))
+     return {ch: {(int(mask, 16), ratio) for mask, ratio in forms}
+             for ch, forms in glyphs.items()}
++
++
++# Alternate lettering for the printed flag label, derived from Courier Prime.
++# Copyright 2015 The Courier Prime Project Authors (https://github.com/quoteunquoteapps/CourierPrime).
++#
++# This Font Software is licensed under the SIL Open Font License, Version 1.1.
++# This license is copied below, and is also available with a FAQ at:
++# http://scripts.sil.org/OFL
++#
++#
++# -----------------------------------------------------------
++# SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
++# -----------------------------------------------------------
++#
++# PREAMBLE
++# The goals of the Open Font License (OFL) are to stimulate worldwide
++# development of collaborative font projects, to support the font creation
++# efforts of academic and linguistic communities, and to provide a free and
++# open framework in which fonts may be shared and improved in partnership
++# with others.
++#
++# The OFL allows the licensed fonts to be used, studied, modified and
++# redistributed freely as long as they are not sold by themselves. The
++# fonts, including any derivative works, can be bundled, embedded,
++# redistributed and/or sold with any software provided that any reserved
++# names are not used by derivative works. The fonts and derivatives,
++# however, cannot be released under any other type of license. The
++# requirement for fonts to remain under this license does not apply
++# to any document created using the fonts or their derivatives.
++#
++# DEFINITIONS
++# "Font Software" refers to the set of files released by the Copyright
++# Holder(s) under this license and clearly marked as such. This may
++# include source files, build scripts and documentation.
++#
++# "Reserved Font Name" refers to any names specified as such after the
++# copyright statement(s).
++#
++# "Original Version" refers to the collection of Font Software components as
++# distributed by the Copyright Holder(s).
++#
++# "Modified Version" refers to any derivative made by adding to, deleting,
++# or substituting -- in part or in whole -- any of the components of the
++# Original Version, by changing formats or by porting the Font Software to a
++# new environment.
++#
++# "Author" refers to any designer, engineer, programmer, technical
++# writer or other person who contributed to the Font Software.
++#
++# PERMISSION & CONDITIONS
++# Permission is hereby granted, free of charge, to any person obtaining
++# a copy of the Font Software, to use, study, copy, merge, embed, modify,
++# redistribute, and sell modified and unmodified copies of the Font
++# Software, subject to the following conditions:
++#
++# 1) Neither the Font Software nor any of its individual components,
++# in Original or Modified Versions, may be sold by itself.
++#
++# 2) Original or Modified Versions of the Font Software may be bundled,
++# redistributed and/or sold with any software, provided that each copy
++# contains the above copyright notice and this license. These can be
++# included either as stand-alone text files, human-readable headers or
++# in the appropriate machine-readable metadata fields within text or
++# binary files as long as those fields can be easily viewed by the user.
++#
++# 3) No Modified Version of the Font Software may use the Reserved Font
++# Name(s) unless explicit written permission is granted by the corresponding
++# Copyright Holder. This restriction only applies to the primary font name as
++# presented to the users.
++#
++# 4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
++# Software shall not be used to promote, endorse or advertise any
++# Modified Version, except to acknowledge the contribution(s) of the
++# Copyright Holder(s) and the Author(s) or with their explicit written
++# permission.
++#
++# 5) The Font Software, modified or unmodified, in part or in whole,
++# must be distributed entirely under this license, and must not be
++# distributed under any other license. The requirement for fonts to
++# remain under this license does not apply to any document created
++# using the Font Software.
++#
++# TERMINATION
++# This license becomes null and void if any of the above conditions are
++# not met.
++#
++# DISCLAIMER
++# THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
++# EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
++# MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
++# OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
++# COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
++# INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
++# DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
++# FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
++# OTHER DEALINGS IN THE FONT SOFTWARE.
++SERIF_FLAG_LETTERING = (
++    'c-qZd%aY@|4gHs1Pu-#{w<zBa$WPpwMM@)PlU=e)<==xR2~Z>@x7|~b>vXmCz!5<ZBmnw9AAf%Q`PW|`DTM$?as>HK'
++    '=pE*s`niuE;g5TD{QQA5dtlgu&$TJ`aD1kmL!LQ)vS@mZN;IGAx1j$FiLMUAbGZKkPwN??S^P)a(>R`0RXMz>nnyS}'
++    'de5Qg+xi)&d-?laJo8BKNciX(YCv^-8&C9~@8ap$?o&MJ<e>I^ewSpl)}KE<{zeXJhLeZ@*6k4kLA{ZF&j=3Ib3E*u'
++    'hb=S!0ypCd_4^hMNNFRW;I%p|&kVN;X2uo>Nf2rT2gl<CuORGzB@m#+1pU5-15#QEC^-6~=Bd!*XmeSfhZj6GPziqs'
++    'UTMG<B4Sz*x8MLAgjEqT;2DDLfk$wksp4Ve9@m~uj7?DYbc1KD2N}P-#S#c0n6O5J(g;<ODynkZ(>agG{J-Pbukm2V'
++    'XMik)@*wj0kii_LL+;D;IhVih<Jq3#DI@(BGIX%eXw>udV5xW(cf@m^xfn76zrTYA#sLH55u)e8?{q#mJj+vTP6xjX'
++    'cy$1qz&e1$xat6m?qbo~&PWwHI_vVl%=mYj8TE}pJ1ZhMdt$(O0^C6`?c4HOrY#~qeoTK%{-DK>@<iwb!~{B-jDEnP'
++    '2~mJ!mJtbXZbwXT34uILaKeWg4ahGq*x(#vCbSw5STK(>eIuTWcqK5=o1{Gn;3Q!cfIfE>9N}?<6--UNq;kPmRPGHV'
++    'Zi*I9(F!7F%;}L7xdB!%G;C9}ZKhoRHo+jH0RAWrg30<|nv6767J*Tq)2cNPePdSnN+7}Oafw{<khf7U<9Q;%8RC=}'
++    'WHS#!pGW;!`B<K;q}-kY2pkDuI!R#^C4zV8B0;Trr+u_Xh4cU@ASuW;d694Ya2C^iXZ@5VP96r$caAXf03c;Ww1yK5'
++    'Hv-?`J=nY^0;oPtgW-g43&5_ugZbQz35E3Qk_n*$J2N2+&}qO<8O;u`iqBxHQVOM!4iL%efq53x2JmE|jnI{aN{;gK'
++    'bpya}+t1^KMqmDfCPf-*zX)9#4ytDJ(QxXe5ukD#4$}{SiDC6GBe*jFM6%8&p^7ebPEkGUoPu)+LKWle6ese%Igu9='
++    '4|jxFQOG>V+ERXPn9fdSy6Ot1kyi^gjUwWK;5@-ngA+HH?B|%d^4g+MJueB4f^~xB{xTt9?`^?v+%w7>6Ru3Kex56n'
++    'X(luAezu*}+tleiXdnENU~!djbwk{sdlZ@?QH9(DZb_cdRb%uE<{Me#Eyc)X1g`89YBAPoT&L!zU}a5~&geyEa&zhC'
++    '(uF;{@vV_b=(II>3rvMzK>~PSCfH-87C7krL1ZAPHPLzmTK7u6Nk@Ip_>&;6aR16)qvXxK4<otjv?E#rYa}<aTndjz'
++    'a&vm?J#yItmi$|c-ox;U8s#w-gxZOfJ2_vDv%CQ32Ta3NImT2a%JhC)r#Sj@yZ*`vzJ_Fryk0Xw+F|xF%dg9F_X%zE'
++    'Ah&vBFZs}SZOO6_97}ey?!|Z3Avn;5&X+Pe7KAl6iNEUUVbSTKH#$nBNpkDCtT*i}?P&+*;Ux1gxP2VyAb5dCmO6tB'
++    '*J`m1==_A<VtL#kWGR1njuRS6YBwK0qnNpdbV9S|<jIj@r*+H;P1ZBqPs!CrX~EK<->hh;C(ad?!|^kk!Q&VECetkU'
++    '7(UnaHh<n8_i0+)!e%AEm(5@)W6hrH!B#V>8sFW~JT}7daq8L&G}#1VwJz(KmiE;^Ll;ad{f<7@%1DxrE4qk=)EzYn'
++    'GkVQw$=BdAjfOmCehRTXN=t<5T6NzlU>djJxmSTdBOTu`v>a`P^VTGF4~*xOR#KhkH0Mg&PL#GenugLOa{p$XRR(Y`'
++    'DA@}zfV;nDp%K=wExWjuiQzQCgJz(u`d(tO{wppnR4q@y8kUf=-}1dBy}lP&KJWfxS#<V2yd%5H^R^T>DPpM;V8uXi'
++    'UC1iB*4=#-!EFBzneErau`8#kG3CEj*d>h}X~FOyl(Ilvb&yR`gyPsh!+fw<h|?y5jpuhcccW;I(pPr`o023fDD>Tn'
++    'WbcP(#{;k6c?vR*35u(n?5gqVfQRxUtgU%XrI?YS=c6pGD9|!7n=B=$dwb=riSkAeBy9XyV9YP3Eel~L;B{`(uiTbf'
++    'm<dtZL_DSMX}V|M#mVbd(C-oeavkm^6um`))7v`*+r0`Rm{VOo!5S)vmy}OQ)CRJ$c`K9uz^hXaTyKDKa07C-qi%qV'
++    'HG+(_7NU$bTAaGEHf8IXMg`x8qtQx~rAQUc)S-!|G>LMalpmfOTH=JI<V9hcvfa#~YNFoQWZe1HsG%tphdxbe(A?qt'
++    'oip%ecsFRaoU(}!Fv7Z$up2BC($6{38C<TAQUf~jnWnWVjFY!BW^Y51%x-W{6V`hI<~k+csa4@K6IL3r_#utl^CcQ_'
++    'RV#EcLh{I)ONmc(jicmWjA8;?PP40}X;9u4oi2)=N20-hV|H7z<1DUrBTSJq=xJw=awdjxd_KRw-d?6D=WHL0Xohta'
++    'p{cVKcuw;vBN|vP{L>}rLwF5`HP0*=Nw?$RDeQ!^m^1TeZ2K&aEcPr<t5-B?JM7eW5|*bm0yW?Kb-gj7<!LOa-^G(I'
++    '^2F5G;&u@xs!qMA`b|7;$7XEqISt`eTQDJF>V{RiTYY{FXZDtUo8EY1+dJ*8<qy7tCtAVI**ppD^xS|(7AmFfHyM~r'
++    '8E<rGKKS``zma(F3<DF`zcjl|(IT&013|-gipO=`E%Tu(`6)1A5B-Xu&1sY0Z6}%9s3@`E<ce&1#&MVuB0j0;Ey9(f'
++    'R6k3ZQnOel;-znnOA7^tr?shX#G|Hhk!Rbbh&bXYMM=xUrcrpfg<s=IxZaN(TI3=b_wUxW19P35oOn0M*bYv4w8%qA'
++    'lr9h2oMdx4Jh|LFus6Eivp18!9oXAfdCa|)|8Mb_Sf9WdP{yJ7COI$bXf*Q2M>k1FwtklY)-x0A77Hnk+g%K%%L<1^'
++    'f>jDvisLG}><KN8+n*~nMT@E+hS?NeG;Pi?rOCVi5Y2FTLqZ^<xw>GQ-}-S;ux>dZ!O8s&ZYY@j1_t5^eaLO7lUGkA'
++    '2|vq|m7dFnKTXycXa^d>QWeTOAJz*UD5CRDohL+Bis*?x>N)pT!@NsJ7TG7}J>Zdl@^6b?;E^Eo)E-4sJ$tmK{xCl`'
++    '<Xt-g{pFA;zp0q=t0FF$A!hUif?VqUH~*>%i^v`1n#bTC+_^z8J7Zcuy=jz6a^YrBPRYQT93j@#o6`m~x!N(L$@!9J'
++    'Xr|-~M8hIcbTqVT?a`bRl}`)Mah(aW(I79(+cI+*_JZ7Go6!5U#nP|%<~e_~g2lQ|N%nT<;|q1AlloJ%RJ2-Nj?0S+'
++    'G^2vrRhlhyeq1PnrE|U1x?zx{*_qaQMeeA6ej;~jKx~N?QmyNu>|KqyL@gt(l{7xtVsjb|Eg=zPWtqL}t8(KbF^c<p'
++    'i(FO7b-DZ1%{(++z<A1Is!@S^jb<Ut-j9BP=4Ag!%*OLgG^Lb$$q{|MB{^cJYEz^Dul(xsRk^fjCKssr^?&~S@BaXV'
++    'lfcU'
++)
++
++
++@lru_cache(maxsize=1)
++def serif_flag_letters():
++    glyphs = json.loads(decompress(b85decode(SERIF_FLAG_LETTERING)))
++    return {ch: {(int(mask, 16), ratio) for mask, ratio in forms}
++            for ch, forms in glyphs.items()}

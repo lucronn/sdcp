@@ -14,16 +14,16 @@ sys.path.insert(0, str(FLAGS / "unchanged-squares"))
 from outcomes import references
 
 
-def scan(captures, case):
-    config = json.loads((STUDY / "practice.json").read_bytes())
-    builds = json.loads((STUDY / "builds.json").read_bytes())
+def scan(captures, case, study=STUDY):
+    config = json.loads((study / "practice.json").read_bytes())
+    builds = json.loads((study / "builds.json").read_bytes())
     viewport, day, salt = config["cases"][case]
     rows, streams = {}, {}
     for role in ("release", "trial"):
         folder = captures / case / role
         host = json.loads((folder / "host.json").read_bytes())
         assert (host["case"], host["role"], host["notebook"]) == (case, role, builds[role]["notebook"])
-        score = read(folder, extra_headings=[*study_headings(), *references(STUDY)])
+        score = read(folder, extra_headings=[*study_headings(), *references(study)])
         practice, moves, frames = score_actions(
             folder, dict(last_scored_frame=score["scored_at_frame"], headings=score["headings"])
         )
@@ -61,6 +61,7 @@ def scan(captures, case):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("captures", type=Path)
-    parser.add_argument("case", choices=["f", "g"])
+    parser.add_argument("case")
+    parser.add_argument("--study", type=Path, default=STUDY)
     opts = parser.parse_args()
-    print(json.dumps(scan(opts.captures, opts.case), indent=2))
+    print(json.dumps(scan(opts.captures, opts.case, opts.study), indent=2))

@@ -6,7 +6,7 @@ on:
         description: Frozen notebook comparison
         type: choice
         default: responsive-grid
-        options: [responsive-grid, remaining-flags, first-numbered-frame, unchanged-squares, repeat-opening, dotted-hint-zero]
+        options: [responsive-grid, remaining-flags, first-numbered-frame, unchanged-squares, repeat-opening, dotted-hint-zero, counted-endgame]
       mode:
         description: Registered game and player order
         type: choice
@@ -50,7 +50,7 @@ jobs:
         if: inputs.mode == 'stock'
         run: |
           case "$STUDY_DIR" in
-            */repeat-opening|*/unchanged-squares)
+            */repeat-opening|*/unchanged-squares|*/counted-endgame)
               python "$STUDY_DIR/../repeat-opening/direct_stock.py" "$RUNNER_TEMP/selected-comparison" --candidate-study "$STUDY_DIR" --play "$RUNNER_TEMP/stock-check" ;;
             *)
               python benchmarks/pictured-minefield/responsive-grid/stock.py "$RUNNER_TEMP/stock-check" --study "$STUDY_DIR" ;;

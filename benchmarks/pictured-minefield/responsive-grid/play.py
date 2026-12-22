@@ -39,6 +39,16 @@ def settings(study):
     return pins, config["cases"], config["schedule"], config["test_file"], tuple(config["test_counts"])
 
 
+def patched_book(root, role, parent_source, patch, expected):
+    source = root / (role + "-source")
+    book = root / (role + ".ipynb")
+    shutil.copytree(parent_source, source)
+    subprocess.run(["patch", "-p1", "-i", str(patch.resolve())], cwd=source, check=True)
+    subprocess.run([sys.executable, "build_submission.py", book], cwd=source, check=True)
+    assert sha256(book.read_bytes()).hexdigest() == expected
+    return source, book
+
+
 def run(mode, root, study=HERE):
     pins, cases, schedule, _, _ = settings(study)
     case, order = schedule[mode]
@@ -52,23 +62,18 @@ def run(mode, root, study=HERE):
     registry["default_viewport"] = viewport
     (kit / "games.json").write_text(json.dumps(registry, indent=2) + "\n")
     books = {"release": stage / "sdcp-contest.ipynb"}
-    if "trial" in order:
-        candidate = root / "trial.ipynb"
-        trial_source = root / "trial-source"
-        shutil.copytree(stage / "source", trial_source)
-        subprocess.run(
-            ["patch", "-p1", "-i", str(study / "reader.patch")],
-            cwd=trial_source,
-            check=True,
-        )
-        subprocess.run(
-            [sys.executable, "build_submission.py", candidate],
-            cwd=trial_source,
-            check=True,
-        )
+    parent_source = stage / "source"
+    config = {} if study == HERE else json.loads((study / "practice.json").read_bytes())
+    if "baseline_patch" in config or "trial" in order:
         builds = json.loads((study / "builds.json").read_bytes())
-        assert sha256(candidate.read_bytes()).hexdigest() == builds["trial"]["notebook"]
-        books["trial"] = candidate
+    if "baseline_patch" in config:
+        parent_source, books["release"] = patched_book(
+            root, "release", parent_source, study / config["baseline_patch"], builds["release"]["notebook"]
+        )
+    if "trial" in order:
+        _, books["trial"] = patched_book(
+            root, "trial", parent_source, study / "reader.patch", builds["trial"]["notebook"]
+        )
     pack = runpy.run_path(str(BENCH / "animated-number-merge/pack_game.py"))["pack"]
     from playwright.sync_api import sync_playwright
 

@@ -1,0 +1,7 @@
+# Seven covered safe squares
+
+The Mac camera on the 459 × 773 board showed 73 open squares, three visible flags and “Flags left: 17”. The ordinary clue reader found 18 mine positions, including the three flags, and no new safe move. Nine covered squares were still undecided. The counter and the visible flags together account for exactly two more mines among the nine. Only one pair fits the pictured numbered clues. Seven squares can be opened.
+
+Check the labeled counter on the original Mac and Ubuntu images. Require the opening number and a later number to agree with the visible flags before using them. At a stall, consider only assignments to a small group of still-undecided tiles. A click needs all assignments consistent with the pictured clues and total to agree that its target is safe. Withhold a click on an unreadable clue, contradictory evidence, or competing assignments that disagree about the target.
+
+Use the frozen dotted-zero notebook as the comparison. On the known 459 × 773 board require an acknowledged reveal beyond 73 and, for a win, a pictured win with all 80 safe squares and 20 flags. Compare the original one-minute games on Mac and Ubuntu. Keep all first runs and scheduled frames. Freeze the candidate before a new Ubuntu board at 471 × 751, May 19 in the 2027 practice calendar, salt `counted-endgame-may-nineteen`. Report its ending, squares opened, flags and complete delivery, including any regression. [Earlier Mac game](../dotted-hint-zero/mac-comparison.json)

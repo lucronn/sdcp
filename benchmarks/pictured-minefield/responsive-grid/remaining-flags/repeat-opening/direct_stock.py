@@ -26,11 +26,19 @@ def prepare(folder, candidate=HERE):
     assert config["notebook"] == ids["release"]["notebook"]
     for name, value in (("practice.json", config), ("builds.json", ids)):
         (folder / name).write_text(json.dumps(value, indent=2) + "\n")
-    stages = (FLAGS, FLAGS / "first-numbered-frame", candidate)
-    patches = [(stage / "reader.patch").read_text() for stage in stages]
+    first = FLAGS / "first-numbered-frame"
+    stages = [FLAGS / "reader.patch", first / "reader.patch"]
     named = "test_minefield_flag_balance.py"
-    lines = (FLAGS / "first-numbered-frame" / named).read_text().splitlines(keepends=True)
-    patches.extend(difflib.unified_diff([], lines, "/dev/null", "b/tests/" + named))
+    tests = [first / named]
+    if "baseline_patch" in new:
+        baseline = (candidate / new["baseline_patch"]).resolve()
+        stages.append(baseline)
+        tests.append(baseline.parent / read(baseline.parent / "practice.json")["test_file"])
+    stages.append(candidate / "reader.patch")
+    patches = [stage.read_text() for stage in stages]
+    for test in tests:
+        lines = test.read_text().splitlines(keepends=True)
+        patches.extend(difflib.unified_diff([], lines, "/dev/null", "b/tests/" + test.name))
     (folder / "reader.patch").write_text("".join(patches))
     shutil.copyfile(candidate / new["test_file"], folder / new["test_file"])
 
