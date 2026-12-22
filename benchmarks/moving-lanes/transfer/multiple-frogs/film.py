@@ -33,12 +33,13 @@ class Game:
             )
 
 
-def render(old, new, output, *, river_edges=False):
+def render(old, new, output, *, river_edges=None):
     games = [Game(old), Game(new)]
     arrivals = games[1].arrivals
     if river_edges:
-        if len(arrivals) != 3 or games[0].arrivals:
-            raise ValueError("The river comparison requires the original zero- and three-arrival games")
+        expected = 2 if river_edges == "june" else 3
+        if len(arrivals) != expected or games[0].arrivals:
+            raise ValueError("The river comparison requires the original arrivals from this course")
         windows = [(1, 39)] + [(arrival - 65, arrival + 19) for arrival in arrivals]
     else:
         if len(arrivals) != 4:
@@ -61,6 +62,9 @@ def render(old, new, output, *, river_edges=False):
             if river_edges:
                 heading = ("Logs fill most of the top river lane" if chapter == 1
                            else "Reading the water at both edges gets three frogs home")
+                if river_edges == "june":
+                    heading = ("Fresh course. Logs cover a different lane." if chapter == 1
+                               else "Two frogs home on unseen traffic")
             for tick in range(start, end + 1):
                 canvas = Image.new("RGB", (1200, 564), "#131c22")
                 draw = ImageDraw.Draw(canvas)
@@ -72,7 +76,8 @@ def render(old, new, output, *, river_edges=False):
                               fill="#a2edbd", anchor="ra")
                     canvas.paste(game.picture(tick), (left, 105))
                     if river_edges and chapter == 1:
-                        draw.rectangle((left + 3, 140, left + 564, 172), outline="#ffdf82", width=2)
+                        top = 207 if river_edges == "june" else 140
+                        draw.rectangle((left + 3, top, left + 564, top + 32), outline="#ffdf82", width=2)
                 draw.text((24, 519), f"Game clock   {tick / 20:05.2f} s", font=label, fill="#edf1ed")
                 draw.text((1176, 519), f"Excerpt {chapter} of {len(windows)}   ·   real time", font=label,
                           fill="#b5c7cb", anchor="ra")
@@ -86,5 +91,6 @@ if __name__ == "__main__":
     cli = ArgumentParser(description=__doc__)
     for name in ("old", "new", "output"):
         cli.add_argument(name, type=Path)
-    cli.add_argument("--river-edges", action="store_true", help="Show the opening log and the three May arrivals")
+    cli.add_argument("--river-edges", nargs="?", const="may", choices=("may", "june"),
+                     help="Show the opening river lane and each arrival on this course")
     render(**vars(cli.parse_args()))
