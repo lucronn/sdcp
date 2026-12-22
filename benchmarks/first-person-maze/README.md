@@ -227,3 +227,11 @@ The earlier and revised Ubuntu runs began with byte-identical pictures on each c
 ## Download the notebook that finished December and February
 
 The same notebook finished both original mazes. Its public source download rebuilt the notebook byte for byte and passed all 683 tests. On Ubuntu its four stock games kept all 596 controls and pictures, and both organizer save layouts passed. [Download the contest notebook and source](https://github.com/lucronn/sdcp/releases/tag/first-person-maze-pair) · [Watch both finishes](https://github.com/lucronn/sdcp/blob/794560997ef93b550c5e0010b14ca6e095be745f/benchmarks/first-person-maze/returning-width/both-original-mazes.mp4) · [Download verification](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/returning-width/download.json)
+
+## Returning-width player finishes the November maze in 3:31.550
+
+The game printed **3:31.550** after the player reached green. The first green patch appeared at 193.15 seconds on the organizer clock, and the results screen arrived at 196.6 seconds. The full camera download reproduced the finish and both printed times. The player sent 0 further forward controls on the results screen. The organizer delivered 2,999 of 2,999 decisions and recorded 0 action errors. [Watch the finish](full-return-i-finish.mp4#t=0.1) · [Recorded result](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/full-return-i-finish.json) · [Original camera](https://github.com/lucronn/sdcp/releases/download/first-person-maze-practice/november-first-return.tar.zst)
+
+## Turn-release player finishes the November maze in 3:31.750
+
+The game printed **3:31.750** after the player reached green. The first green patch appeared at 193.35 seconds on the organizer clock, and the results screen arrived at 196.8 seconds. The full camera download reproduced the finish and both printed times. The player sent 0 further forward controls on the results screen. The organizer delivered 2,998 of 2,999 decisions and recorded 0 action errors. [Watch the finish](full-settled-i-finish.mp4#t=0.1) · [Recorded result](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/full-settled-i-finish.json) · [Original camera](https://github.com/lucronn/sdcp/releases/download/first-person-maze-practice/november-first-settled.tar.zst)
