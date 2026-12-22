@@ -1,0 +1,52 @@
+--- a/practice_notebook.py
++++ b/practice_notebook.py
+@@ -470,7 +470,7 @@
+     return server['port'], server['notebook_sha256']
+ 
+ 
+-def practice(args, official):
++def practice(args, official, *, racing_layout=None):
+     import polars as pl
+     from submission_output import classify
+ 
+@@ -567,6 +567,8 @@
+             raise RuntimeError(f'Incomplete practice episode: {run}')
+         receipt = game_receipt(game, args.minutes, run, row, witness, notebook_hash, source_hash)
+         receipt['gateway_reading'] = score['reading']
++        if game == 'off_line' and racing_layout is not None:
++            receipt['practice_racing_layout'] = racing_layout
+         receipt['practice_reference'] = game_reference(receipt, registry, scoring)
+         if getattr(args, 'profile_rendering', False):
+             receipt['render_timing'] = witness.render_timing
+@@ -855,6 +857,8 @@
+         parser.add_argument('--game', '--games', dest='games', default='blarglike',
+                             help='One game, a comma-separated list, or all in organizer order')
+         parser.add_argument('--minutes', type=float, default=10)
++        parser.add_argument('--racing-course-seed', type=int, metavar='UINT32',
++                            help='Play Off Line on a separate practice obstacle layout (0 to 4294967295).')
+         parser.add_argument('--headed', action='store_true',
+                             help='Run Chromium in the current display (on Linux, xvfb-run -a supplies a virtual one)')
+         parser.add_argument('--practice-date', type=practice_day, metavar='YYYY-MM-DD',
+@@ -884,5 +888,7 @@
+         parser.add_argument('--maze-motion', action='store_true',
+                             help='Record Blarglike boards and flower turns. Run maze_room_yields.py on the output to compare repeat visits.')
+         options = parser.parse_args()
+-        with official_dataset(options.official.resolve()) as data:
+-            practice(options, data)
++        from practice_racing_course import racing_course
++        with official_dataset(options.official.resolve()) as data, racing_course(
++                data, options.games, options.racing_course_seed) as (dataset, layout):
++            practice(options, dataset, racing_layout=layout)
+--- a/practice_references.py
++++ b/practice_references.py
+@@ -55,7 +55,9 @@
+         readings = {'observed': (value, observed['evidence'], observed['lower_bound'])}
+ 
+     reason = None
+-    if game not in METRICS or rule.get('metric') != METRICS[game] or rule.get('direction') != 'maximize':
++    if game == 'off_line' and receipt.get('practice_racing_layout') is not None:
++        reason = 'custom_racing_course'
++    elif game not in METRICS or rule.get('metric') != METRICS[game] or rule.get('direction') != 'maximize':
+         reason = 'missing_or_incompatible_rule'
+     elif (not finite(rule.get('reference')) or
+           any(v is not None and not finite(v) for v in (rule.get('floor'), rule.get('idle')))):
