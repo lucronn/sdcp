@@ -277,3 +277,11 @@ The doorway notebook finished in **1:51.950**. Its camera saw green in 124 frame
 ## Measuring the maze floor reader on native Ubuntu
 
 December used **14.5% less decision CPU**. The 95th percentile moved from 5.493 to 4.575 ms, with all 2,998 actions unchanged. February used **14.2% less decision CPU**. The 95th percentile moved from 4.115 to 3.453 ms, with all 2,998 actions unchanged. The 684-test suite, both organizer save layouts and the four stock games passed on Ubuntu. The locally measured February camera missed the preregistered target, so the selected notebook stays in place. [Native scores and samples](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/floor-range/ubuntu.json) · [Ubuntu jobs](https://github.com/lucronn/sdcp/actions/runs/51194215000)
+
+## Nearer-wall player finishes the March maze in 1:19.450
+
+The game printed **1:19.450** after the player reached green. The first green patch appeared at 63.3 seconds on the organizer clock, and the results screen arrived at 64.5 seconds. The full camera download reproduced the finish and both printed times. The player sent 0 further forward controls on the results screen. The organizer delivered 2,988 of 2,999 decisions and recorded 0 action errors. [Watch the finish](full-native-wall-j-finish.mp4#t=0.1) · [Recorded result](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/full-native-wall-j-finish.json) · [Original camera](https://github.com/lucronn/sdcp/releases/download/first-person-maze-practice/march-first-native-wall.tar.zst)
+
+## Center-doorway player finishes the March maze in 1:19.450
+
+The game printed **1:19.450** after the player reached green. The first green patch appeared at 63.3 seconds on the organizer clock, and the results screen arrived at 64.5 seconds. The full camera download reproduced the finish and both printed times. The player sent 0 further forward controls on the results screen. The organizer delivered 2,993 of 2,999 decisions and recorded 0 action errors. [Watch the finish](full-doorway-j-finish.mp4#t=0.1) · [Recorded result](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/full-doorway-j-finish.json) · [Original camera](https://github.com/lucronn/sdcp/releases/download/first-person-maze-practice/march-first-doorway.tar.zst)
