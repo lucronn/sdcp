@@ -37,11 +37,12 @@ def measure(root):
     rebuilt=root/"rebuilt.ipynb"
     subprocess.run([sys.executable,"build_submission.py",rebuilt],cwd=source,check=True)
     assert rebuilt.read_bytes()==book.read_bytes()
+    quota=Path("/sys/fs/cgroup/cpu.max")
     machine=dict(architecture=platform.machine(),os=platform.freedesktop_os_release()["PRETTY_NAME"],
                  cpu_model=next((line.split(":",1)[1].strip() for line in Path("/proc/cpuinfo").read_text().splitlines()
                                  if line.startswith("model name")),None),
                  cpus=len(os.sched_getaffinity(0)),kernel=platform.release(),python=platform.python_version(),
-                 playwright=version("playwright"),cpu_max=Path("/sys/fs/cgroup/cpu.max").read_text().strip(),
+                 playwright=version("playwright"),cpu_max=quota.read_text().strip() if quota.is_file() else None,
                  github_run=os.environ.get("GITHUB_RUN_ID"),notebook=ids["notebook"],practice_source=ids["practice_source"],
                  kit_commit=pins["commit"],verified_kit_files=len(pins["files"]))
     (captures/"machine.json").write_text(json.dumps(machine,indent=2)+"\n")
