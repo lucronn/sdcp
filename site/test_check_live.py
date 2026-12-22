@@ -67,3 +67,28 @@ class PagesRetryTests(unittest.TestCase):
             [call.args[0] for call in check.call_args_list], [url, url + "&attempt=2"]
         )
         self.assertEqual(self.now, 105.0)
+
+    def test_following_files_share_the_pace_after_a_short_retry_after(self):
+        self.cooldown.wait()
+        self.cooldown.wait()
+        self.assertAlmostEqual(self.now, 100 + 1 / 24)
+        self.cooldown.defer(2)
+        times = []
+        for _ in range(6):
+            self.cooldown.wait()
+            times.append(self.now)
+        for i, when in enumerate(times):
+            self.assertAlmostEqual(when, 102 + 1 / 24 + i / 8)
+
+    def test_repeated_short_retry_after_backs_off_on_the_same_file(self):
+        times = []
+        def read(url):
+            times.append((url, self.now))
+            if len(times) < 4:
+                raise self.limited("1")
+            return b"x"
+
+        url = "https://example.test/poster.jpg?v=release"
+        self.assertEqual(retry(read, url, 4, self.cooldown), b"x")
+        self.assertEqual(times, [(url, t) for t in (100, 101, 131, 191)])
+        self.assertEqual(retry_delay(self.limited("90"), 2), 90)

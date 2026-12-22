@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import json
 import re
+import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
 from email.utils import parsedate_to_datetime
@@ -17,28 +18,34 @@ class PagesCooldown:
     def __init__(self):
         self.lock = Lock()
         self.resume_at = 0.0
+        self.interval = 1 / 24
 
     def defer(self, seconds):
         with self.lock:
+            self.interval = 1 / 8
             self.resume_at = max(self.resume_at, time.monotonic() + seconds)
 
     def wait(self):
         while True:
             with self.lock:
-                remaining = self.resume_at - time.monotonic()
-            if remaining <= 0:
-                return
+                now = time.monotonic()
+                remaining = self.resume_at - now
+                if remaining <= 0:
+                    self.resume_at = now + self.interval
+                    return
             time.sleep(remaining)
 
 
 def retry_delay(error, attempt):
     value = (error.headers or {}).get("Retry-After", "").strip()
+    # A short server interval can persist across retries of the same file.
+    minimum = (1, 30, 60, 120)[min(attempt, 3)]
     if re.fullmatch(r"[0-9]+", value):
-        return max(1, int(value))
+        return max(minimum, int(value))
     try:
         deadline = parsedate_to_datetime(value)
         if deadline.tzinfo is not None:
-            return max(1, deadline.timestamp() - time.time())
+            return max(minimum, deadline.timestamp() - time.time())
     except (OverflowError, TypeError, ValueError):
         pass
     return 30 * 2 ** min(attempt, 2)
@@ -57,6 +64,7 @@ def retry(check, url, attempts, cooldown):
                 cooldown.defer(delay)
                 print(
                     f"Pages returned HTTP 429. Pausing live checks for {delay:.1f}s.",
+                    file=sys.stderr,
                     flush=True,
                 )
             if isinstance(error, HTTPError):

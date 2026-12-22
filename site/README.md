@@ -16,6 +16,8 @@ Pushes to `main`, published release changes, and issue and milestone updates tri
 
 Release events originate at their tags. A notification starts a fresh build on the default branch using the public release list. This lets updates to older releases use the same `main` deployment environment as new milestones.
 
+The live catalog check spaces its HTTP requests across all workers. It starts up to 24 requests per second. If Pages returns HTTP 429, all workers honor the server’s delay and resume at eight requests per second. Repeated short retry intervals for the same file trigger progressively longer waits. Every recording and poster still needs a successful one-byte response.
+
 Run `python3 site/sync_desktop_demos.py ../sdcp` in the publishing checkout to import the screen-to-action and dispatch demos, original fixture recordings, and research replays listed in `benchmarks/research-replays/measurements.json`. The same command picks up each prepared practice video under `artifacts/linkedin/`, including complete runs in subdirectories. Use `--check` to compare the published files with the originals. Link the recordings and the measurement from the corresponding entry in `PROGRESS.md` before pushing.
 
 The release inventory reads every asset page for each public release. The GitHub work tab includes formal milestones and open issues.
