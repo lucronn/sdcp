@@ -33,7 +33,7 @@ def render(game, score, card, output, course):
             draw.text((667,146),"Organizer clock",font=smaller,fill="#a4c2bf")
             draw.text((667,179),f"{tick/20:.2f} s",font=title,fill="white")
             if tick>=green:
-                draw.text((667,284),"Green exit in view",font=label,fill="#b5efd6")
+                draw.text((667,284),"First sight of the exit",font=label,fill="#b5efd6")
                 draw.text((667,324),f"{green/20:g} s",font=smaller,fill="white")
             if tick>=finish:
                 draw.text((667,413),"Game time at finish",font=smaller,fill="#a4c2bf")
