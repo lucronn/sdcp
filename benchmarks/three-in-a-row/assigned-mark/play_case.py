@@ -11,8 +11,8 @@ sys.path.insert(0, str(HERE.parent))
 from stage import stage
 
 
-def play(root, case, roles):
-    settings = json.loads((HERE / "cases.json").read_bytes())[case]
+def play(root, case, roles, registry=HERE / "cases.json"):
+    settings = json.loads(registry.read_bytes())[case]
     dest = root / (case + "-kit")
     if not dest.exists():
         stage(root / "kit", root / "upstream.tar.gz", dest, "narrow" if case == "narrow" else "wide")
@@ -35,5 +35,6 @@ if __name__ == "__main__":
     cli.add_argument("root", type=Path)
     cli.add_argument("case", choices=("wide", "narrow", "original"))
     cli.add_argument("roles", nargs="*")
+    cli.add_argument("--registry", type=Path, default=HERE / "cases.json")
     options = cli.parse_args()
-    play(options.root.resolve(), options.case, options.roles)
+    play(options.root.resolve(), options.case, options.roles, options.registry)

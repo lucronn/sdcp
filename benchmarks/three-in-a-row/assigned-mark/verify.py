@@ -134,6 +134,12 @@ def episode(root, case, role, config, builds):
             before=after
     start = next((m for m in clicks if timeline[m["frame"]][0]=="other" and m["params"]["y"]>.76*cfg["size"][1]),None)
     selected = timeline[start["frame"]][1] if start else None
+    selector_click = None
+    if start and mark == "O":
+        _, ox, oy = PICKERS[cfg["size"][0]]
+        selector_click = next((m["frame"] for m in clicks if m["frame"] < start["frame"]
+                               and timeline[m["frame"]][:2] == ("other","X")
+                               and abs(m["params"]["x"]-ox)<10 and abs(m["params"]["y"]-oy)<10),None)
     joined = []
     for m in clicks:
         f=m["frame"]; kind, board,_=timeline[f]
@@ -154,14 +160,14 @@ def episode(root, case, role, config, builds):
     wins=sum(p["outcome"]=="win" for p in panels)
     draws=sum(p["outcome"]=="draw" for p in panels)
     return dict(seed=raw["seed"],decisions=len(moves),frames=due,clicks=len(clicks),mark=mark,
-                initial_selector=timeline[4][1],selected_at_start=selected,first_cpu_x=opening if mark=="O" else None,
+                initial_selector=timeline[4][1],selector_click=selector_click,selected_at_start=selected,first_cpu_x=opening if mark=="O" else None,
                 placements=joined,confirmed_placements=sum(p["acknowledged_picture_frame"] is not None for p in joined),
                 wins=wins,draws=draws,losses=len(panels)-wins-draws,rounds=len(panels),results=panels,
                 clicks_after_last_result=after)
 
 
-def report(root):
-    cfg,builds=read(HERE/"cases.json"),read(HERE/"builds.json")
+def report(root, registry=HERE/"cases.json"):
+    cfg,builds=read(registry),read(HERE/"builds.json")
     cases={case+"-"+role:episode(root,case,role,cfg,builds) for case in cfg for role in ("release","trial")}
     pair={}
     for case in cfg:
@@ -175,7 +181,9 @@ def report(root):
             pair[case]=dict(matching_controls_and_pictures=matches,passed=matches==149 and b["rounds"]==1 and a["results"]==b["results"])
         else:
             single=case=="wide"
-            passed=(b["selected_at_start"]=="O" and b["first_cpu_x"] is not None and b["confirmed_placements"]>0
+            passed=(b["initial_selector"]=="X" and b["selector_click"] is not None and b["selected_at_start"]=="O"
+                    and b["confirmed_placements"]>0 and b["first_cpu_x"] is not None
+                    and b["selector_click"]<b["first_cpu_x"]<=b["placements"][0]["frame"]
                     and b["rounds"]>a["rounds"] and b["losses"]==0
                     and (b["rounds"]==1 and b["clicks_after_last_result"]==0 if single else b["rounds"]>=2))
             pair[case]=dict(passed=passed)
@@ -185,5 +193,6 @@ def report(root):
 if __name__=="__main__":
     parser=ArgumentParser(description=__doc__)
     parser.add_argument("root",type=Path)
+    parser.add_argument("--registry",type=Path,default=HERE/"cases.json")
     args=parser.parse_args()
-    print(json.dumps(report(args.root),indent=2))
+    print(json.dumps(report(args.root,args.registry),indent=2))

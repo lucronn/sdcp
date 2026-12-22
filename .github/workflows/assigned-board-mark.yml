@@ -1,5 +1,12 @@
 name: Qualify the assigned board mark
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      scope:
+        description: Which qualification to run
+        type: choice
+        options: [stock, circles]
+        default: stock
 permissions:
   contents: read
 jobs:
@@ -15,6 +22,9 @@ jobs:
           sparse-checkout: |
             /benchmarks/three-in-a-row/assigned-mark/
             /benchmarks/three-in-a-row/check_compatibility.py
+            /benchmarks/three-in-a-row/continued-rounds/score.py
+            /benchmarks/three-in-a-row/continued-rounds/counter_check.py
+            /benchmarks/three-in-a-row/continued-rounds/grid-agreement/layout-readings.json
             /benchmarks/three-in-a-row/stage.py
             /benchmarks/four-color-memory/sequences/save_layouts.py
             /benchmarks/unfamiliar-paddle/play.py
@@ -34,7 +44,25 @@ jobs:
           pkg-config --exists libjpeg || sudo apt-get install -y libjpeg-dev
       - name: Rebuild both contestants and run their source suites
         run: python "$STUDY/build.py" "$RUNNER_TEMP/pair"
+      - name: Play as circles on the fresh Linux board
+        if: inputs.scope == 'circles'
+        run: |
+          python "$STUDY/play_case.py" "$RUNNER_TEMP/pair" wide --registry "$STUDY/linux-case.json"
+          python "$STUDY/verify.py" "$RUNNER_TEMP/pair" --registry "$STUDY/linux-case.json" > "$RUNNER_TEMP/board.json"
+          python -c 'import json,os; from pathlib import Path; assert json.loads((Path(os.environ["RUNNER_TEMP"])/"board.json").read_bytes())["passed"]'
+      - name: Retain the Linux board cameras and original receipts
+        if: always() && inputs.scope == 'circles'
+        run: |
+          cd "$RUNNER_TEMP"
+          tar --zstd -cf circles.tar.zst --exclude='*/opening' --exclude='*/notebook' --ignore-failed-read pair/wide-release pair/wide-trial pair/wide-release.log pair/wide-trial.log board.json
+      - uses: actions/upload-artifact@v6
+        if: always() && inputs.scope == 'circles'
+        with:
+          name: circles
+          path: ${{ runner.temp }}/circles.tar.zst
+          if-no-files-found: error
       - name: Check both Kaggle saves
+        if: inputs.scope != 'circles'
         run: |
           sudo mkdir /kaggle
           sudo chown "$USER" /kaggle
@@ -42,6 +70,7 @@ jobs:
           book=$(python -c 'import json,os;from pathlib import Path;print(json.loads((Path(os.environ["STUDY"])/"builds.json").read_bytes())["trial"]["notebook"])')
           python benchmarks/four-color-memory/sequences/save_layouts.py "$RUNNER_TEMP/pair" "$RUNNER_TEMP/saves" --notebook-sha256 "$book"
       - name: Play the four stock games with both notebooks
+        if: inputs.scope != 'circles'
         run: |
           pair="$RUNNER_TEMP/pair"
           for role in release trial; do
@@ -49,16 +78,17 @@ jobs:
             PYTHONPATH="$pair/kit" python practice_notebook.py "$pair/$role.ipynb" "$RUNNER_TEMP/stock/$role" --official "$pair/kit" --games all --minutes .5 --practice-date 2026-07-23 --reuse-tool-catalog --hash-frames
           done
       - name: Compare every stock decision and score
+        if: inputs.scope != 'circles'
         run: |
           python benchmarks/three-in-a-row/check_compatibility.py "$RUNNER_TEMP" --study "$STUDY" --source-tests 594 600 > "$RUNNER_TEMP/comparison.json"
           python -c 'import json,os; from pathlib import Path; assert json.loads((Path(os.environ["RUNNER_TEMP"])/"comparison.json").read_bytes())["passed"]'
       - name: Preserve original results
-        if: always()
+        if: always() && inputs.scope != 'circles'
         run: |
           cd "$RUNNER_TEMP"
           tar --zstd -cf evidence.tar.zst --exclude='*/opening' --exclude='*/notebook' --ignore-failed-read pair/release-tests.log pair/trial-tests.log saves stock comparison.json
       - uses: actions/upload-artifact@v6
-        if: always()
+        if: always() && inputs.scope != 'circles'
         with:
           name: assigned-mark-compatibility
           path: ${{ runner.temp }}/evidence.tar.zst
