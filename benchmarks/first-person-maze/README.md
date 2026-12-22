@@ -109,3 +109,7 @@ The original notebook sent 2,281 more forward commands after winning. The result
 ### Scoring a finished maze recording once per distinct picture
 
 On April, 11,988 delivered frames contained 2,868 distinct JPEGs. Reusing the verified color count for each identical image reduced median referee CPU from **31.7 to 7.6 seconds** across two runs per version. The score, first green frame, controls and missed decisions all matched. The August control with 1,188 distinct images also matched. [Measurements](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/review-cpu.json) · [Timing harness](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/review_timing.py)
+
+## Ten minutes after looking for a passage in August
+
+The ten-minute August game delivered 11,984 pictures. The player answered 2,996 of 2,999 turns and recorded 0 action errors. The camera showed green in 21 frames. Arrival requires a finish check. The first minute shared 134 matching decisions and 414 matching pictures with its earlier short run. [Game record](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/full-first-look-august.json) · [Original game and notebook](https://github.com/lucronn/sdcp/releases/download/first-person-maze-practice/full-first-look-august.tar.zst)

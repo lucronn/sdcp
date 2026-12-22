@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Ten minutes after looking for a passage in August
+
+The ten-minute August game delivered 11,984 pictures. The player answered 2,996 of 2,999 turns and recorded 0 action errors. The camera showed green in 21 frames. Arrival requires a finish check. The first minute shared 134 matching decisions and 414 matching pictures with its earlier short run. [Game record](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/full-first-look-august.json) · [Original game and notebook](https://github.com/lucronn/sdcp/releases/download/first-person-maze-practice/full-first-look-august.tar.zst)
+
 ## First verified first-person maze finish
 
 The five-column player found the green exit in the April maze. The game printed **2:38.750** for both its time and its new high score. On the organizer clock, green first appeared at 139.2 seconds. The finish screen appeared at 143.8 seconds. A fresh download reproduced the green approach, three consecutive result frames and the printed time. The ten-minute recording had two missed decisions and zero action errors.
