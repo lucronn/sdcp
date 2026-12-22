@@ -31,13 +31,22 @@ SCHEDULE = {
 }
 
 
-def run(mode, root):
-    case, order = SCHEDULE[mode]
-    viewport, date, salt = CASES[case]
+def settings(study):
+    if study == HERE:
+        return PINS, CASES, SCHEDULE, "test_responsive_minefield.py", (600, 605)
+    config = json.loads((study / "practice.json").read_bytes())
+    pins = dict(release=config["parent"], source=config["source"], notebook=config["notebook"])
+    return pins, config["cases"], config["schedule"], config["test_file"], tuple(config["test_counts"])
+
+
+def run(mode, root, study=HERE):
+    pins, cases, schedule, _, _ = settings(study)
+    case, order = schedule[mode]
+    viewport, date, salt = cases[case]
     stage = root / "staged"
     kit = root / "fixture"
     root.mkdir(parents=True, exist_ok=False)
-    runpy.run_path(str(HOST / "prepare.py"))["stage"](stage, notebook_release=PINS)
+    runpy.run_path(str(HOST / "prepare.py"))["stage"](stage, notebook_release=pins)
     runpy.run_path(str(HERE.parent / "prepare.py"))["prepare"](stage / "kit", kit)
     registry = json.loads((kit / "games.json").read_bytes())
     registry["default_viewport"] = viewport
@@ -48,7 +57,7 @@ def run(mode, root):
         trial_source = root / "trial-source"
         shutil.copytree(stage / "source", trial_source)
         subprocess.run(
-            ["patch", "-p1", "-i", str(HERE / "reader.patch")],
+            ["patch", "-p1", "-i", str(study / "reader.patch")],
             cwd=trial_source,
             check=True,
         )
@@ -57,7 +66,7 @@ def run(mode, root):
             cwd=trial_source,
             check=True,
         )
-        builds = json.loads((HERE / "builds.json").read_bytes())
+        builds = json.loads((study / "builds.json").read_bytes())
         assert sha256(candidate.read_bytes()).hexdigest() == builds["trial"]["notebook"]
         books["trial"] = candidate
     pack = runpy.run_path(str(BENCH / "animated-number-merge/pack_game.py"))["pack"]
@@ -111,7 +120,8 @@ def run(mode, root):
 
 if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
-    parser.add_argument("mode", choices=SCHEDULE)
+    parser.add_argument("mode")
+    parser.add_argument("--study", type=Path, default=HERE)
     parser.add_argument("root", type=Path)
     args = parser.parse_args()
-    run(args.mode, args.root.resolve())
+    run(args.mode, args.root.resolve(), args.study.resolve())

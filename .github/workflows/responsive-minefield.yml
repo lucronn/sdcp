@@ -2,17 +2,24 @@ name: Play the responsive Minesweeper boards
 on:
   workflow_dispatch:
     inputs:
+      study:
+        description: Frozen notebook comparison
+        type: choice
+        default: responsive-grid
+        options: [responsive-grid, remaining-flags]
       mode:
         description: Registered game and player order
         type: choice
         required: true
-        options: [calibration, candidate, heldout, control, stock]
+        options: [calibration, candidate, heldout, other-fresh, narrow-control, control, stock]
 permissions:
   contents: read
 jobs:
   play:
     runs-on: ubuntu-24.04
     timeout-minutes: 28
+    env:
+      STUDY_DIR: ${{ inputs.study == 'remaining-flags' && 'benchmarks/pictured-minefield/responsive-grid/remaining-flags' || 'benchmarks/pictured-minefield/responsive-grid' }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -41,7 +48,7 @@ jobs:
           pkg-config --exists libjpeg || sudo apt-get install -y libjpeg-dev
       - name: Check both source suites, notebook saves and stock games
         if: inputs.mode == 'stock'
-        run: python benchmarks/pictured-minefield/responsive-grid/stock.py "$RUNNER_TEMP/stock-check"
+        run: python benchmarks/pictured-minefield/responsive-grid/stock.py "$RUNNER_TEMP/stock-check" --study "$STUDY_DIR"
       - name: Preserve stock output and save receipts
         if: always() && inputs.mode == 'stock'
         run: |
@@ -57,7 +64,7 @@ jobs:
         if: inputs.mode != 'stock'
         env:
           MODE: ${{ inputs.mode }}
-        run: python benchmarks/pictured-minefield/responsive-grid/play.py "$MODE" "$RUNNER_TEMP/game"
+        run: python benchmarks/pictured-minefield/responsive-grid/play.py "$MODE" "$RUNNER_TEMP/game" --study "$STUDY_DIR"
       - uses: actions/upload-artifact@v6
         if: always() && inputs.mode != 'stock'
         with:
