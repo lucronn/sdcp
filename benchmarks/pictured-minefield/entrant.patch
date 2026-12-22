@@ -1,0 +1,38 @@
+--- a/agent.py
++++ b/agent.py
+@@ -6048,6 +6048,8 @@
+ 
+     def configure(self, controls, goal):
+         self.brief = controls, goal
++        from minefield import Minefield, minefield_rules
++        self.minefield = Minefield() if minefield_rules(controls, goal) else None
+         from card_pairs import pair_controls
+         self.has_pairs = pair_controls(controls, goal)
+         from falling_blocks import BlockPlayer, block_keys
+@@ -6201,6 +6203,8 @@
+             self.next_look = now
+         if self.crates:
+             return self.crates.decide(obs)
++        if self.minefield:
++            return self.minefield.decide(obs, slide_number)
+         if self.cards:
+             image = self.cards.thumbnail(obs.image, game_thumbnail)
+             return self.cards.act(image, obs, component_boxes, label_shapes, label_shape, label_error,
+--- a/build_submission.py
++++ b/build_submission.py
+@@ -30,6 +30,7 @@
+     floods = Path(__file__).with_name('flood_puzzle.py').read_text(encoding='utf-8')
+     paddle = Path(__file__).with_name('paddle.py').read_text(encoding='utf-8')
+     pairs = Path(__file__).with_name('card_pairs.py').read_text(encoding='utf-8')
++    mines = Path(__file__).with_name('minefield.py').read_text(encoding='utf-8')
+     digit_fonts = Path(__file__).with_name('numbered_tile_fonts.py').read_text(encoding='utf-8')
+     crates = Path(__file__).with_name('crate_puzzle.py').read_text(encoding='utf-8')
+     trail = Path(__file__).with_name('growing_trail.py').read_text(encoding='utf-8')
+@@ -70,6 +71,7 @@
+             code_cell('flood-puzzle', '%%writefile flood_puzzle.py\n' + floods),
+             code_cell('paddle', '%%writefile paddle.py\n' + paddle),
+             code_cell('card-pairs', '%%writefile card_pairs.py\n' + pairs),
++            code_cell('minefield', '%%writefile minefield.py\n' + mines),
+             code_cell('numbered-tile-fonts', '%%writefile numbered_tile_fonts.py\n' + digit_fonts),
+             code_cell('crate-puzzle', '%%writefile crate_puzzle.py\n' + crates),
+             code_cell('growing-trail', '%%writefile growing_trail.py\n' + trail),

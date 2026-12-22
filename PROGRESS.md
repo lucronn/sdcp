@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## When the corner gives you a two
+
+I gave the released player and a trial the same Minesweeper boards. The release opened zero squares. On the calibration board, the trial opened **69 of 80 safe squares**. On both unseen starts it opened **one**. Both corners showed a 2. Two of the three neighbors were mines, and the clue couldn’t say which two. The trial stopped. The release test required a win. I kept the existing player. [Watch all three boards](benchmarks/pictured-minefield/minefield.mp4) · [Jump to the unseen corner](benchmarks/pictured-minefield/minefield.mp4#t=13.6) · [Six original games and the move checks](benchmarks/pictured-minefield/) · [Registered test](https://github.com/lucronn/sdcp/issues/102)
+
 ## The four-game clock on two Linux machines
 
 I ran four games on two Linux machines. **Only Off Line finished its full ten minutes on both.** The other three hit the organizer’s time limit on each machine. A minute of Blarglike took **139 real seconds on x86-64 and 113 on ARM64**. The hosts delivered 8,616 and 9,456 of 11,996 scheduled replies, respectively. Both runs recorded zero notebook callback errors. [All eight runs and original organizer files](benchmarks/submission-output/public-roster/hosted-linux/) · [Test registered before play](https://github.com/lucronn/sdcp/issues/94#issuecomment-7929963608)

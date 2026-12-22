@@ -1,0 +1,43 @@
+name: Verify the recorded Minesweeper comparison
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'benchmarks/pictured-minefield/**'
+      - '.github/workflows/pictured-minefield.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  originals:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /benchmarks/pictured-minefield/
+            /site/fonts/
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install the separate picture and constraint checker
+        run: |
+          python -m pip install 'Pillow==13.0.0' 'numpy==2.5.5' 'polars==2.2.0' 'z3-solver==4.15.4.0'
+          if ! command -v ffmpeg >/dev/null; then
+            sources=/etc/apt/sources.list.d/ubuntu.sources
+            if [ ! -f "$sources" ]; then sources=/etc/apt/sources.list; fi
+            sudo apt-get -o Dir::Etc::sourcelist="$sources" -o Dir::Etc::sourceparts=- update -qq
+            sudo apt-get install -y ffmpeg
+          fi
+      - name: Rebuild the frozen notebook from its released source
+        working-directory: benchmarks/pictured-minefield
+        run: |
+          curl --fail --location --retry 3 -o "$RUNNER_TEMP/source.tar.gz" https://github.com/lucronn/sdcp/releases/download/moving-card-prints/practice-source.tar.gz
+          python rebuild.py "$RUNNER_TEMP/source.tar.gz"
+      - name: Verify six game archives, every reveal and the published film
+        working-directory: benchmarks/pictured-minefield
+        run: |
+          python outcomes.py
+          python movie.py --check
