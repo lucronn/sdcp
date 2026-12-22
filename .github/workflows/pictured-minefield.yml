@@ -19,6 +19,8 @@ jobs:
           sparse-checkout: |
             /benchmarks/pictured-minefield/
             /site/fonts/
+            /benchmarks/crate-pushing/goal-check/roster.py
+            /benchmarks/card-pairs/print-motion/stock/
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
@@ -48,6 +50,7 @@ jobs:
           python -m unittest test_minefield_help
           python results.py
           python movie.py --check
+          python release_check.py
   linux-replay:
     name: Replay the frozen players on native x86-64 Linux
     runs-on: ubuntu-24.04
