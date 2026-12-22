@@ -6,6 +6,8 @@
 
 The ten-minute camera contained 0 green sightings and no verified finish.  The organizer delivered 2,990 of 2,999 decisions and recorded 0 action errors. [Recorded result](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/full-remembered-f-finish.json) · [Original camera](https://github.com/lucronn/sdcp/releases/download/first-person-maze-practice/full-remembered-august.tar.zst)
 
+At 66.0 seconds the player started walking while the organizer still reported the right-turn key held. The camera was still rotating. The revised player waits on that recorded frame and passed 677 source tests. [Replay the disputed decision](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/settled-build.json) · [Follow the full August retest](https://github.com/lucronn/sdcp/issues/144#issuecomment-7969707935)
+
 ## The full August maze with remembered side walls
 
 The ten-minute August game delivered 11,960 pictures. The player answered 2,990 of 2,999 turns and recorded 0 action errors. The camera never showed the green exit. The first minute shared 165 matching decisions and 114 matching pictures with its earlier short run. [Game record](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/full-remembered-august.json) · [Original game and notebook](https://github.com/lucronn/sdcp/releases/download/first-person-maze-practice/full-remembered-august.tar.zst)

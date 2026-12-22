@@ -1,5 +1,6 @@
 """Reproduce the notebook's route estimates from its public source and camera."""
 from argparse import ArgumentParser
+from functools import lru_cache
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -12,7 +13,7 @@ SURVEY = "efa333054a6cf6d3301967b743b8fd4b0ea2939b8efd634aa215e0440461adb3"
 def trace(source, notebook, game):
     pin = sha256(notebook.read_bytes()).hexdigest()
     known = {SURVEY}
-    for name in ("distant-build.json","optics-build.json","original-strip-build.json","lookout-build.json","remembered-build.json"):
+    for name in ("distant-build.json","optics-build.json","original-strip-build.json","lookout-build.json","remembered-build.json","settled-build.json"):
         builds = Path(__file__).with_name(name)
         if builds.is_file():
             known.add(json.loads(builds.read_bytes())["notebook"])
@@ -37,10 +38,17 @@ def trace(source, notebook, game):
     walked = 0
     previous = None
     positions, changes = [], []
+    @lru_cache(maxsize=16)
+    def picture(key):
+        data = (game/"pictures"/(key+".jpg")).read_bytes()
+        assert sha256(data).hexdigest() == key
+        return data
     for packet,turn in zip(packets,turns,strict=True):
-        jpeg = (game/"pictures"/(packet["image"]+".jpg")).read_bytes()
-        assert sha256(jpeg).hexdigest() == packet["image"] == turn["image_sha256"]
-        obs = SimpleNamespace(elapsed_s=packet["seconds"], info=info, image=jpeg, last_action=turn["previous"])
+        assert packet["frame"] == turn["frame"] and packet["image"] == turn["image_sha256"]
+        jpeg = picture(packet["image"])
+        recent = [(t,picture(key)) for t,key in packet["recent"]] if hasattr(explorer,"camera_checks") else ()
+        obs = SimpleNamespace(elapsed_s=packet["seconds"], info=info, image=jpeg, last_action=turn["previous"],
+                              frame=packet["frame"], held=packet["held"], frames=recent)
         assert route.decide(obs,game_thumbnail) == (turn["tool"], turn["params"]), packet["frame"]
         state = explorer.phase if explorer.active else "fallback"
         if state != previous:
@@ -66,6 +74,10 @@ def trace(source, notebook, game):
         result["initial_look_pulses"] = explorer.seek_pulses
     if hasattr(explorer,"avoided_side_looks"):
         result["avoided_side_looks"] = explorer.avoided_side_looks
+    if hasattr(explorer,"camera_checks"):
+        result["held_key_waits"] = explorer.held_waits
+        result["release_camera_comparisons"] = explorer.camera_checks
+        result["moving_camera_waits"] = explorer.camera_waits
     return result
 
 

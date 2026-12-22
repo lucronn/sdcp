@@ -1,0 +1,161 @@
+--- a/corridor.py
++++ b/corridor.py
+@@ -487,6 +487,23 @@
+     return None
+ 
+ 
++def settled_camera(before, after, box, thumbnail_size):
++    """Compare the playfield below the HUD on two original camera frames."""
++    if before == after:
++        return bool(after)
++    def sample(data):
++        with Image.open(BytesIO(data)) as image:
++            image.draft("RGB", (100, 76))
++            sx, sy = image.width / thumbnail_size[0], image.height / thumbnail_size[1]
++            x, y, right, bottom = box
++            height = bottom - y
++            bounds = (x*sx, (y+.24*height)*sy, right*sx, (bottom-.06*height)*sy)
++            field = image.crop(tuple(round(v) for v in bounds)).convert("RGB")
++            return np.asarray(field.resize((48,32), Image.Resampling.BOX), dtype=np.int16)
++    difference = np.abs(sample(before) - sample(after))
++    return difference.mean() < .65 and (difference.max(axis=2) > 12).mean() < .01
++
++
+ class MazeSurvey:
+     """Calibrate camera rotation, then inspect and visit neighboring open intervals."""
+     directions = ((0,1), (1,0), (0,-1), (-1,0))
+@@ -523,6 +540,12 @@
+         self.avoided_side_looks = 0
+         self.walk_frames = 0
+         self.settled_moves = 0
++        self.pending_frame = None
++        self.pending_duration = 0
++        self.check_release = False
++        self.last_held_frame = -1
++        self.release_picture = None
++        self.held_waits = self.camera_checks = self.camera_waits = 0
+ 
+     def fallback(self):
+         self.active = False
+@@ -533,8 +556,55 @@
+         grid = obs.info.get("grid_frames", 4)
+         # Allow one delivery interval and one subsequent camera update after the hold.
+         self.ready = obs.elapsed_s + (frames + grid + 1) / fps
++        self.pending_frame = getattr(obs, "frame", round(obs.elapsed_s*fps))
++        self.pending_duration = frames
++        self.last_held_frame = self.pending_frame
++        self.check_release = False
++        self.release_picture = None
+         return "sequence", {"steps": [{"keys":[key], "duration_frames":frames},
+                                       {"keys":[], "duration_frames":0}]}
++
++    def movement_pending(self, obs, receipt):
++        if self.pending_frame is None:
++            return obs.elapsed_s + 1e-8 < self.ready
++        fps = obs.info.get("fps", 20)
++        frame = getattr(obs, "frame", round(obs.elapsed_s*fps))
++        run = receipt.get("run_frame")
++        if (receipt.get("tool") == "sequence" and isinstance(run, int)
++                and self.pending_frame + 1 < run <= frame):
++            self.check_release = True
++            self.last_held_frame = max(self.last_held_frame, run + self.pending_duration - 1)
++        held = getattr(obs, "held", {}) or {}
++        moving = any(key in ("ArrowLeft", "ArrowRight", "w", "a", "s", "d")
++                     for key in held.get("keys", ()))
++        if moving:
++            self.last_held_frame = max(self.last_held_frame, frame)
++        if obs.elapsed_s + 1e-8 < self.ready:
++            return True
++        if moving:
++            self.check_release = True
++            self.release_picture = None
++            self.held_waits += 1
++            return True
++        if self.check_release:
++            recent = getattr(obs, "frames", ())
++            if recent:
++                samples = [(round(t*fps), data) for t,data in recent[-2:]]
++            else:
++                samples = [sample for sample in (self.release_picture, (frame, obs.image)) if sample]
++            self.release_picture = (frame, obs.image)
++            if len(samples) < 2:
++                return True
++            (first, before), (last, after) = samples
++            if not (self.last_held_frame < first < last == frame) or (recent and last-first != 1):
++                return True
++            self.camera_checks += 1
++            if not settled_camera(before, after, self.box, self.thumbnail_size):
++                self.camera_waits += 1
++                return True
++        self.pending_frame = None
++        self.release_picture = None
++        return False
+ 
+     def look_for_floor(self, obs, image):
+         left, top, right, bottom = self.box
+@@ -710,7 +780,7 @@
+         receipt = getattr(obs,"last_action",{}) or {}
+         if receipt.get("ok") is False or receipt.get("dropped"):
+             return self.fallback()
+-        if obs.elapsed_s + 1e-8 < self.ready:
++        if self.movement_pending(obs, receipt):
+             return "skip", {}
+         image = thumbnail(obs.image,480)
+         self.thumbnail_size = image.size
+--- a/tests/test_corridor.py
++++ b/tests/test_corridor.py
+@@ -273,3 +273,54 @@
+         self.assertIsNone(player.result_jpeg)
+         self.assertEqual(result[0],"sequence")
+         self.assertEqual(result[1]["steps"][0]["keys"],["ArrowRight"])
++
++
++@unittest.skipIf(corridor.np is None, "numerical camera reader is unavailable")
++class MovementReceiptTests(unittest.TestCase):
++    def packet(self, frame, keys=(), frames=()):
++        return SimpleNamespace(frame=frame, elapsed_s=frame/20, image=b"fixed",
++                               info={"fps":20,"grid_frames":4}, frames=frames,
++                               held={"keys":list(keys)},last_action={})
++
++    def test_real_late_turn_waits_for_release_and_stable_camera(self):
++        player=corridor.MazeSurvey()
++        player.pulse(self.packet(1304), "ArrowRight", 9)
++        self.assertTrue(player.movement_pending(self.packet(1312,["ArrowRight"]),
++                                               {"tool":"sequence","run_frame":1307}))
++        self.assertEqual(player.decide(self.packet(1320,["ArrowRight"]),
++                                      lambda *_: self.fail("held turn measured")),("skip",{}))
++        self.assertEqual((player.point,player.held_waits),((0,0),1))
++        with patch.object(corridor,"settled_camera",side_effect=[False,True]):
++            self.assertTrue(player.movement_pending(self.packet(1324,frames=[(66.15,b"a"),(66.2,b"b")]),{}))
++            self.assertFalse(player.movement_pending(self.packet(1328,frames=[(66.35,b"c"),(66.4,b"d")]),{}))
++        self.assertEqual((player.camera_waits,player.camera_checks,player.pending_frame),(1,2,None))
++
++    def test_normal_release_does_not_decode_an_extra_picture(self):
++        player=corridor.MazeSurvey()
++        player.pulse(self.packet(100), "w", 3)
++        self.assertTrue(player.movement_pending(self.packet(104,["w"]),{"tool":"sequence","run_frame":101}))
++        self.assertFalse(player.movement_pending(self.packet(108),{}))
++        self.assertEqual(player.camera_checks,0)
++
++    def test_delayed_turn_needs_two_distinct_times_after_release(self):
++        player=corridor.MazeSurvey()
++        player.pulse(self.packet(100),"ArrowRight",9)
++        late={"tool":"sequence","run_frame":110}
++        self.assertTrue(player.movement_pending(self.packet(116),late))
++        self.assertTrue(player.movement_pending(self.packet(120,frames=[(5.9,b"x"),(6.,b"x")]),{}))
++        self.assertTrue(player.movement_pending(self.packet(120),{}))
++        self.assertFalse(player.movement_pending(self.packet(124),{}))
++
++    def test_settle_sample_ignores_clock_but_detects_rotating_wall(self):
++        from io import BytesIO
++        def make(clock, wall):
++            im=Image.new("RGB",(200,150),(220,220,220))
++            draw=ImageDraw.Draw(im)
++            draw.rectangle((20,12,clock,20),fill=(15,15,15))
++            draw.rectangle((0,45,wall,114),fill=(170,45,45))
++            out=BytesIO()
++            im.save(out,format="JPEG",quality=90)
++            return out.getvalue()
++        before=make(55,70)
++        self.assertTrue(corridor.settled_camera(before,make(90,70),(0,0,200,150),(200,150)))
++        self.assertFalse(corridor.settled_camera(before,make(55,100),(0,0,200,150),(200,150)))
