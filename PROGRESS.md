@@ -2,6 +2,14 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Revisiting the photographed walls on both original mazes
+
+December used 1 additional looks and established a width from the returning sides. The route estimated 105 steps. The game printed **3:19.250**. [Original camera and score](https://github.com/lucronn/sdcp/issues/144#issuecomment-7970528794) February used 1 additional looks and established a width from the returning sides. The route estimated 41 steps. The game printed **1:34.950**. [Original camera and score](https://github.com/lucronn/sdcp/issues/144#issuecomment-7970536252) [Both complete route records](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/return-view-full-courses.json)
+
+## Nearer-wall mac player finishes the April maze in 2:00.550
+
+The game printed **2:00.550** after the player reached green. The first green patch appeared at 100.95 seconds on the organizer clock, and the results screen arrived at 105.6 seconds. The full camera download reproduced the finish and both printed times. The player sent 0 further forward controls on the results screen. The organizer delivered 899 of 899 decisions and recorded 0 action errors. [Watch the finish](benchmarks/first-person-maze/native-wall-c-finish.mp4#t=0.1) · [Recorded result](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/native-wall-c-finish.json) · [Original camera](https://github.com/lucronn/sdcp/releases/download/first-person-maze-practice/nearer-wall-april-mac.tar.zst)
+
 ## Return-view player finishes the February maze in 1:34.950
 
 The game printed **1:34.950** after the player reached green. The first green patch appeared at 74.2 seconds on the organizer clock, and the results screen arrived at 80 seconds. The full camera download reproduced the finish and both printed times. The player sent 0 further forward controls on the results screen. The organizer delivered 2,998 of 2,999 decisions and recorded 0 action errors. [Watch the finish](benchmarks/first-person-maze/full-return-b-finish.mp4#t=0.1) · [Recorded result](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/full-return-b-finish.json) · [Original camera](https://github.com/lucronn/sdcp/releases/download/first-person-maze-practice/recheck-pictured-width-february.tar.zst)
