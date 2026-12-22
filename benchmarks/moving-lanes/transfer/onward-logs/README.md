@@ -7,3 +7,11 @@ The revision compares the visible width of the log with a platform in the next l
 The source patch applies to the [faster five-bay notebook](../open-bays/combined/). The patched source rebuilt the frozen notebook exactly and passed 646 tests. The two added tests cover left- and right-moving logs, missing supports and unequal speeds. [Patch with tests](reader.patch) · [Notebook identities](builds.json)
 
 I registered the 90-second first games on July, May and unseen August before play. July’s target is two bays. May’s is another visible five-bay win. The August comparison keeps both first attempts, including any step backwards. [Registration](https://github.com/lucronn/sdcp/issues/143#issuecomment-7967141508)
+
+## Where the July route closed
+
+Both first games filled **one bay at 33.6 seconds**. The revised player stepped back at 47.4 seconds and tried several other logs. Its second frog reached the same river lane as the earlier frog. The earlier player received 449 of 449 turns and the revision received 447. Neither recorded an action error or a terminal screen. [Both scorecards](july.json) · [Original games and notebooks](https://github.com/lucronn/sdcp/releases/download/moving-lanes-evidence/onward-july.tar.zst) · [Archive checksum](july-archive.json)
+
+At **43.6 seconds**, the frog was 6% of the way across the screen from the left. The last pair of logs that overlapped enough for a forward hop was at the far right, starting at 97%. Across the remaining **231 decisions** in each game, those two rows showed no sufficiently wide overlap anywhere on screen. Both rows were readable on every decision after the first home. [Two annotated original pictures](last-july-overlap.jpg) · [Overlap measurements](july-overlap.json) · [Registered ten-minute comparison](https://github.com/lucronn/sdcp/issues/143#issuecomment-7967336316)
+
+To reproduce the short July comparison, run `python score_pair.py /path/to/extracted-originals july --check july.json`. To measure the platforms on the two games, run `python log_overlap.py /path/to/reader-source /path/to/extracted-originals july.json`.

@@ -56,15 +56,17 @@ def letters(jpeg):
 
 
 def compare(short, full, *, expected_seconds=600, reference_seconds=90,
-            notebook="9befac134ffb5cf658265b05e233ef5590b886810c30110ee5ca27d234789828"):
+            notebook="9befac134ffb5cf658265b05e233ef5590b886810c30110ee5ca27d234789828",
+            reference_notebook="9befac134ffb5cf658265b05e233ef5590b886810c30110ee5ca27d234789828",
+            course=("2027-03-11", "independent-bridge-mar11")):
     earlier = read(short, "practice.json")
     run = read(full, "practice.json")
     for key in ("seed", "practice_date", "practice_seed_salt"):
         assert earlier[key] == run[key]
-    assert earlier["notebook_sha256"] == "9befac134ffb5cf658265b05e233ef5590b886810c30110ee5ca27d234789828"
+    assert earlier["notebook_sha256"] == reference_notebook
     assert run["notebook_sha256"] == notebook
     assert run["minutes"] * 60 == expected_seconds and earlier["game_s"] == reference_seconds
-    assert run["practice_date"] == "2027-03-11" and run["practice_seed_salt"] == "independent-bridge-mar11"
+    assert (run["practice_date"], run["practice_seed_salt"]) == course
     (game,) = read(full, "gga_run_details.json")["per_game_results"]
     assert game["seed"] == run["seed"]
     old_pictures, old_moves, _ = records(short)

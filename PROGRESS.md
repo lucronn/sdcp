@@ -8,7 +8,7 @@ Both players got four frogs home on the March course. At **85.8 seconds** the ea
 
 The faster build also won its own first live May game, filling the fifth bay at **86.4 seconds** and answering **449 of 449** turns. Its first game took 11.4 seconds longer than the earlier May win. Their first different move came at 12.8 seconds. [Live scorecard](benchmarks/moving-lanes/transfer/open-bays/combined/first-live-may.json) · [Fifth frog home](benchmarks/moving-lanes/transfer/open-bays/combined/fifth-home.jpg)
 
-On July’s original camera a new revision steps back to a different log at **47.4 seconds**, where the previous player waits. It preserved every move on the May winning recording. First games on July, May and unseen August are registered. [Source, replay measurements and live comparison](benchmarks/moving-lanes/transfer/onward-logs/)
+On July the new revision stepped back at **47.4 seconds** and tried different logs. Both live players still got **one of five** frogs home. At 43.6 seconds the frog was near the left edge and the last pair of overlapping logs was leaving on the right. The next 231 decisions showed no overlap wide enough for a forward hop. [See the two original pictures](benchmarks/moving-lanes/transfer/onward-logs/last-july-overlap.jpg) · [Live games and measurements](benchmarks/moving-lanes/transfer/onward-logs/)
 
 ## Five frogs home in 75 seconds
 
