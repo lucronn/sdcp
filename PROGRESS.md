@@ -46,6 +46,8 @@ The game printed **3:17.900** after the player reached green. The first green pa
 
 April delivered 899 of 899 decisions and recorded 0 action errors. Its camera had 0 green frames and no verified finish. October delivered 1199 of 1199 decisions and recorded 0 action errors. Its camera had 0 green frames and no verified finish. [Runner](https://github.com/lucronn/sdcp/actions/runs/51184992210) · [Scores and camera verification](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/ubuntu-practice.json) · [Both original recordings](https://github.com/lucronn/sdcp/releases/download/first-person-maze-practice/ubuntu-april-october-51184992210.tar.zst)
 
+The April course used the same seed on Mac and Ubuntu, yet the very first cameras differed before either player moved. The Mac faced a red wall 111 pixels high. Ubuntu faced a corridor with a gray end wall 24 pixels high. The two wall edges differed by at least eight pixels in 154 of 600 columns. In October all 600 opening wall edges agreed within two pixels. These camera checks describe the opening view only. [See the two April starts](benchmarks/first-person-maze/april-before-input.png) · [Measurements from the original cameras](benchmarks/first-person-maze/original-cross-host-openings.json)
+
 ## Calibrated player on the full December maze
 
 The ten-minute camera contained 0 green sightings and no verified finish.  The organizer delivered 2,995 of 2,999 decisions and recorded 0 action errors. [Recorded result](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/full-rotation-a-finish.json) · [Original camera](https://github.com/lucronn/sdcp/releases/download/first-person-maze-practice/returning-passage-december.tar.zst)
