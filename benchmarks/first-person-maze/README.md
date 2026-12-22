@@ -169,3 +169,7 @@ The ten-minute camera contained 0 green sightings and no verified finish.  The o
 ## Playing the first-person maze on native Ubuntu
 
 April delivered 899 of 899 decisions and recorded 0 action errors. Its camera had 0 green frames and no verified finish. October delivered 1199 of 1199 decisions and recorded 0 action errors. Its camera had 0 green frames and no verified finish. [Runner](https://github.com/lucronn/sdcp/actions/runs/51184992210) · [Scores and camera verification](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/ubuntu-practice.json) · [Both original recordings](https://github.com/lucronn/sdcp/releases/download/first-person-maze-practice/ubuntu-april-october-51184992210.tar.zst)
+
+## Turn-release player finishes the October maze in 3:17.900
+
+The game printed **3:17.900** after the player reached green. The first green patch appeared at 181.85 seconds on the organizer clock, and the results screen arrived at 182.95 seconds. The full camera download reproduced the finish and both printed times. The player sent 0 further forward controls on the results screen. The organizer delivered 1,198 of 1,199 decisions and recorded 0 action errors. [Watch the finish](settled-h-finish.mp4#t=0.1) · [Recorded result](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/settled-h-finish.json) · [Original camera](https://github.com/lucronn/sdcp/releases/download/first-person-maze-practice/turn-release-october.tar.zst)
