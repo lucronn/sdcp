@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## From the blocked April doorway to the finish screen
+
+Both notebooks faced the same wall. At 50.2 seconds the earlier one turned left. The revised one stepped right and saw a way through. The second excerpt shows the green exit and the game's printed time of **1:51.950**. The earlier notebook kept walking until the ten-minute limit. Both excerpts play at the organizer's original 20 frames per second. [Camera and timing record](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/center-doorway/doorway-and-finish.json) · [Both native runs](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/center-doorway/candidate-ubuntu-april.json) [Watch the game cameras](benchmarks/first-person-maze/center-doorway/april-doorway-and-finish.mp4#t=0.1)
+
 ## Center-doorway player finishes the March maze in 1:19.450
 
 The game printed **1:19.450** after the player reached green. The first green patch appeared at 63.3 seconds on the organizer clock, and the results screen arrived at 64.5 seconds. The full camera download reproduced the finish and both printed times. The player sent 0 further forward controls on the results screen. The organizer delivered 2,993 of 2,999 decisions and recorded 0 action errors. [Watch the finish](benchmarks/first-person-maze/full-doorway-j-finish.mp4#t=0.1) · [Recorded result](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/full-doorway-j-finish.json) · [Original camera](https://github.com/lucronn/sdcp/releases/download/first-person-maze-practice/march-first-doorway.tar.zst)
