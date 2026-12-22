@@ -49,12 +49,12 @@ On the fresh Linux worker the release answered **596 of 596** turns and the tria
 
 | Game | Released replies | Trial replies | Matching pictures | On-screen outcome, released / trial |
 | --- | ---: | ---: | ---: | --- |
-| Off Line | 149 | 149 | 149 | 119 / 119 points |
+| Off Line | 149 | 149 | 149 | 169 / 169 points |
 | Blarglike | 149 | 149 | 149 | 20 / 20 points |
 | Cavebots | 149 | 149 | 149 | ≥ 29.0 / ≥ 29.0 seconds |
 | Asteroid Capitalist | 149 | 149 | 149 | 540 / 540 dollars |
 
-[Original records](https://github.com/lucronn/sdcp/releases/tag/stock-linux-table-pair) · [Hosted run](https://github.com/lucronn/sdcp/actions/runs/51020240504) · [Reply-by-reply measurements](linux-results.json)
+The racing recorder originally confirmed 119 at turn 108 and lost the remaining scores. A later recording reproduced the exact final camera JPEG from both runs. It shows 169. The original receipts keep what the recorder read at the time. [Recovered picture and comparison](../../../racing-health/linux-scoreboard/) · [Original records](https://github.com/lucronn/sdcp/releases/tag/stock-linux-table-pair) · [Hosted run](https://github.com/lucronn/sdcp/actions/runs/51020240504) · [Reply-by-reply measurements](linux-results.json)
 
 ## Reproduce
 

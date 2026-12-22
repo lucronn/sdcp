@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The race scored 169. I reported 119.
+
+The scoreboard kept counting. My reader stopped at 21.6 seconds. I recovered the final picture from the Linux race and checked it against the original recording. It says **169**. Earlier in the same race, my reader saw **56** and called it **66**. [Watch the misread](benchmarks/racing-health/linux-scoreboard/reading-the-score.mp4#t=5.3) · [See the finish](benchmarks/racing-health/linux-scoreboard/reading-the-score.mp4#t=17)
+
+I added examples of how Linux draws the digits. Across two thirty-second races the old reader got **114 of 294** printed scores right. The updated reader got **294 of 294**, including every score on the course I held back. The driver made the same moves. [Scorecards and practice download](benchmarks/racing-health/linux-scoreboard/) · [Original pictures](https://github.com/lucronn/sdcp/releases/tag/linux-racing-scoreboard)
+
 ## Four games in stock order
 
 I ran the same four games with the released notebook and the new table reader, once with detailed timing and once under ordinary practice settings. The organizer received **2,354 of 2,384 scheduled replies**. 1,860 controls matched the previous complete run. I kept the previous release. [Watch the four games](benchmarks/thrust-flight/control-table/circuit/four-games-in-stock-order.mp4)
