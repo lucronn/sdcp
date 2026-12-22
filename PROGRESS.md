@@ -10,6 +10,8 @@ Giving the previous player ten minutes on March explained why its four-bay game 
 
 On unseen July traffic, both notebooks filled **1 of 5** at **33.6 seconds**. The second frog reached the river, where each player waited on 174 of 181 decisions on the same lane. [Fresh-course finish](benchmarks/moving-lanes/transfer/open-bays/fresh-course-finish.jpg) · [Both first attempts](benchmarks/moving-lanes/transfer/open-bays/july.json)
 
+I replayed both July games to find out why. Both rows of logs moved right together. Across **175 decisions** in each game, the frog never saw a safe hop straight ahead. The next test is whether it can choose a better log one lane earlier. [Measurements on the original pictures](benchmarks/moving-lanes/transfer/open-bays/july-platforms.json)
+
 Putting the faster color reader into the winning notebook cut decision CPU from **7.47 to 4.37 seconds** on the May recording. It made the same 448 moves. [All ten runs and the combined notebook patch](benchmarks/moving-lanes/transfer/open-bays/combined/)
 
 ## The same 1,347 moves with 25–40% less decision CPU
