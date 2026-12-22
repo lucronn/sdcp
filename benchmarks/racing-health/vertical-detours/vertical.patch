@@ -1,0 +1,33 @@
+--- a/agent.py
++++ b/agent.py
+@@ -591,7 +591,7 @@
+         center_cost = [.0007 * abs(py - 221) for py in ys]
+     start_x, start_y = xs.index(x), ys.index(y)
+     plan = footprint_route(blocked, healing, ys, shifts_y[1:], off_line, center_cost, start_x, start_y, cadence,
+-                           penalty_cost=hit_cost, credit_value=healing_bonus, horizontal=.045, vertical=.45)
++                           penalty_cost=hit_cost, credit_value=healing_bonus, horizontal=.045, vertical=.15)
+     if plan is not None:
+         return plan
+     row_costs = track_cost_rows(blocked, healing, off_line, healing_bonus, hit_cost)
+@@ -618,8 +618,8 @@
+         options[0] = inside
+         np.add(entering[1:-1, :-2], .045, out=options[1])
+         np.add(entering[1:-1, 2:], .045, out=options[2])
+-        np.add(entering[:-2, 1:-1], .45, out=options[3])
+-        np.add(entering[2:, 1:-1], .45, out=options[4])
++        np.add(entering[:-2, 1:-1], .15, out=options[3])
++        np.add(entering[2:, 1:-1], .15, out=options[4])
+         np.minimum.reduce(options, axis=0, out=future)
+         if tick <= cadence:
+             plans.append(options.argmin(axis=0).ravel())
+@@ -658,8 +658,8 @@
+                 stay = entering[i]
+                 west = entering[i - 1] + .045
+                 east = entering[i + 1] + .045
+-                north = entering[i - stride] + .45
+-                south = entering[i + stride] + .45
++                north = entering[i - stride] + .15
++                south = entering[i + stride] + .15
+                 best = min(stay, west, east, north, south)
+                 future[i] = best
+                 if choices is not None:

@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Two ways to stay on the racing stripe
+
+I made the car more willing to move up or down and gave both drivers one minute on the same track. The released driver scored **349**. The trial scored **345** and showed up off the scoring stripe in **nine pictures instead of five**. I kept the released driver. [Watch the race](benchmarks/racing-health/vertical-detours/staying-on-the-stripe.mp4) · [See their first different move](benchmarks/racing-health/vertical-detours/staying-on-the-stripe.mp4#t=4) · [See both final scores](benchmarks/racing-health/vertical-detours/staying-on-the-stripe.mp4#t=23.5)
+
+At 11.4 seconds, both cars had 63 points and saw the same picture. The trial queued one frame of Up. The released driver waited. Both answered all 299 turns. The points come from the game screen. The organizer saved zero for both practice runs. [Original pictures and controls](benchmarks/racing-health/vertical-detours/) · [Test registered before play](https://github.com/lucronn/sdcp/issues/114)
+
 ## The same maze in two Linux displays
 
 On x86-64, the same 30-second maze took **72 seconds headless and 51 seconds in a virtual display**. Running them in reverse order gave the same 29% saving. On ARM64 both modes took about 58 seconds. [Watch the two Linux displays](benchmarks/maze-control-clock/display/maze-displays.mp4) · [Jump to ARM64](benchmarks/maze-control-clock/display/maze-displays.mp4#t=14.333) · [See the four comparisons](benchmarks/maze-control-clock/display/maze-displays.mp4#t=25.867)
