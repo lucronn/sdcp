@@ -10,6 +10,8 @@ I’m building a faster way for an AI agent to use a desktop. A model can spend 
 
 On Linux, SDCP gets window geometry and changed regions from the compositor and requests pixels when it needs to read an area. In a game that supplies only screenshots, a local reader measures what’s visible in the frame. In the racing comparison, GPT chooses the controls. In the maze and mining demos, the competition notebook chooses them with rules you can check against the replay.
 
+**Giving the maze player the answers.** Replaying the same moves cut decision CPU by 98%. On ARM64, 30 seconds of maze still took 50.4 seconds. On x86-64 the biggest saving was 0.4 seconds. [Watch the two players](https://lucronn.github.io/sdcp/#milestone-playing-the-maze-without-choosing-the-moves)
+
 **The last $40.** Two pictures showed the pilot had earned $910. The practice scorer stopped at $870. The updated runner counted the pickup on the same replay. [Watch the closing pictures](https://lucronn.github.io/sdcp/#milestone-the-40-between-decisions) · [Get the practice runner](https://github.com/lucronn/sdcp/releases/tag/flight-closing-receipts)
 
 **Flying past the shield.** Skipping one risky pickup bought 1.6 seconds on the original flight. Across two fresh Mac flights the scorer confirmed $1,830 for the release and $1,890 for the trial. They finished with 12 and 9 ships, respectively. I kept the released notebook. [Watch the three comparisons](https://lucronn.github.io/sdcp/#milestone-flying-past-the-shield)

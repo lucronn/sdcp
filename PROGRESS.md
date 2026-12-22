@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Playing the maze without choosing the moves
+
+I gave the maze player the answers. On ARM64 it spent **0.035 seconds** on its decisions instead of **1.46 seconds**. Playing 30 seconds of the maze still took **50.4 seconds**. On x86-64 the biggest saving was **0.4 seconds** in a 77.7-second run. [Watch the comparison](benchmarks/maze-control-clock/maze-clock.mp4) · [Jump to ARM64](benchmarks/maze-control-clock/maze-clock.mp4#t=18.6) · [See all four timings](benchmarks/maze-control-clock/maze-clock.mp4#t=31.1)
+
+I checked every move and camera picture. The organizer gave both seeds the same route, so this measures repeated trips through one maze. Most of the wait came after the player had already answered. [Ten runs and original evidence](benchmarks/maze-control-clock/) · [Linux contest readiness](https://github.com/lucronn/sdcp/issues/94)
+
 ## The $40 between decisions
 
 My pilot picked up $40 at 59.75 seconds. The camera saw the new balance twice. The practice scorer checked once and wrote down **$870**. I let it read the last two pictures after the flight. It now records **$910**. [Watch the flight](benchmarks/flight-closing/last-pickup.mp4) · [Jump to the pickup](benchmarks/flight-closing/last-pickup.mp4#t=7.8) · [See the results](benchmarks/flight-closing/last-pickup.mp4#t=11.4)

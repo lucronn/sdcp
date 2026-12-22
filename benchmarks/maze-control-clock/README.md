@@ -1,0 +1,53 @@
+# Playing the maze without choosing the moves
+
+Why does 30 seconds of a maze take more than a minute on x86-64? I compared the released contest notebook with a test player that already knew every move. Cutting the CPU time spent choosing moves by **97.6–98.1%** saved at most **0.4 seconds** of elapsed time. On ARM64 one run took exactly as long and the other took a tenth of a second longer, at the organizer’s reported precision. [Watch the side-by-side replay](https://lucronn.github.io/sdcp/#milestone-playing-the-maze-without-choosing-the-moves)
+
+The earlier ten-minute rehearsal of a previous release reached **342 of 600** maze seconds on x86-64 and **420.65 of 600** on ARM64. This comparison uses the current selected notebook on two four-CPU Ubuntu 24.04 hosts running headless Chromium with SwiftShader. The ten-minute contest-readiness test remains open. [Earlier full rehearsal](../submission-output/public-roster/hosted-linux/) · [Readiness issue](https://github.com/lucronn/sdcp/issues/94)
+
+| Linux host | Seed | Decision CPU, live → playback | Real seconds, live → playback | Time saved |
+| --- | --- | ---: | ---: | ---: |
+| x86-64 | A | 2327 → 45 ms | 75.3 → 75.1 | +0.3% |
+| x86-64 | B | 2398 → 45 ms | 77.7 → 77.3 | +0.5% |
+| ARM64 | A | 1463 → 35 ms | 50.4 → 50.4 | +0.0% |
+| ARM64 | B | 1463 → 35 ms | 50.4 → 50.5 | -0.2% |
+
+The organizer gave A and B different numeric seeds, but the notebook saw the same 596 camera pictures and sent the same 149 controls in both. That gives two run orders on **one route**. Each of the four live/playback comparisons matched all 596 pictures and all 149 controls and held-key states. All ten runs finished, drew 600 pictures and reached a pictured best of 20. The organizer returned no raw score and saved 0.0 each time.
+
+The reply clock shows where to measure next. On x86-64 A, serialization through reply fell from **3.86 to 1.34 seconds**. The time between replies and subsequent requests rose from **70.36 to 72.73 seconds**. The episode ended 0.2 seconds sooner. None of the four comparisons reached the registered 10% saving.
+
+## How the comparison works
+
+The released notebook takes the organizer’s camera pictures and chooses a move. The test player reads the control the notebook chose earlier. It can use that control only when the organizer supplies the same frame number and the identical decision picture. The checker also compares all four camera pictures per turn, the requested control, the observed held keys and each available acknowledgment from the game.
+
+Each host played five times in a fresh browser and participant process per run. Seed A ran live, then playback. I recorded seed B once to make a tape, played it back, then ran the released notebook again. Reversing the measured order helps reveal an advantage from running second. Each host contributes one pair per order. I registered an 80% cut in decision CPU and a 10% cut in episode time in **both** orders before calling a gain on that host. [Registered test](https://github.com/lucronn/sdcp/issues/94#issuecomment-7934563561) · [Protocol and thresholds](registration.md)
+
+## All ten runs
+
+| Linux host | Run | Game seconds | Episode seconds | Load seconds | Drawn | Controls | Request to reply, ms¹ | Between requests, s¹ | Pictured best² |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| x86-64 | A-live | 30 | 75.3 | 21.4 | 600 | 149 | 3860 | 70.36 | 20 |
+| x86-64 | A-playback | 30 | 75.1 | 20.0 | 600 | 149 | 1344 | 72.73 | 20 |
+| x86-64 | B-record | 30 | 74.6 | 19.6 | 600 | 149 | 3911 | 69.66 | 20 |
+| x86-64 | B-playback | 30 | 77.3 | 19.7 | 600 | 149 | 1394 | 74.88 | 20 |
+| x86-64 | B-live | 30 | 77.7 | 20.1 | 600 | 149 | 4071 | 72.54 | 20 |
+| ARM64 | A-live | 30 | 50.4 | 16.6 | 600 | 149 | 2280 | 47.45 | 20 |
+| ARM64 | A-playback | 30 | 50.4 | 15.7 | 600 | 149 | 803 | 48.94 | 20 |
+| ARM64 | B-record | 30 | 50.5 | 15.7 | 600 | 149 | 2269 | 47.48 | 20 |
+| ARM64 | B-playback | 30 | 50.5 | 15.7 | 600 | 149 | 799 | 48.96 | 20 |
+| ARM64 | B-live | 30 | 50.4 | 15.7 | 600 | 149 | 2255 | 47.45 | 20 |
+
+¹ The first interval starts when the gateway begins serializing a decision and ends when it receives the reply. The second sums the gaps between that reply and the start of the next request. Those gaps include applying controls, running the browser, drawing, capturing the next pictures and any pacing. The clocks do not break out those costs individually. Loading is timed separately.
+
+² The practice reader reports the highest score visible in two consecutive decision pictures where floor × nutrients equals the displayed score. The organizer’s own raw and saved score fields appear in the machine-readable results.
+
+## Check the evidence
+
+Each download contains its host details, every game’s organizer JSON and Parquet output, the callback clocks, original camera JPEGs and the controls. The checker verifies the downloads, rebuilds the selected notebook and recomputes the reported results from those files. Use Python 3.12 and Zstandard. From the publishing checkout run
+
+```sh
+uv run --no-project --python 3.12 --with Pillow==13.0.0 --with polars==2.2.0 --with numpy==2.5.5 python benchmarks/maze-control-clock/verify.py /tmp/sdcp-maze-clock
+```
+
+[Measurement JSON](results.json) · [Download the originals](https://github.com/lucronn/sdcp/releases/tag/maze-control-clock-evidence) · [Archive sizes and SHA-256](archives.json) · [Selected notebook and source identities](identity.json)
+
+Both native jobs in the first attempt stopped during setup when the optional cgroup quota file was missing. I made that field optional. The completed jobs recorded their actual CPU affinity and used the registered games and order. [Setup attempt](https://github.com/lucronn/sdcp/actions/runs/50955567655) · [Native games](https://github.com/lucronn/sdcp/actions/runs/50955721243)
