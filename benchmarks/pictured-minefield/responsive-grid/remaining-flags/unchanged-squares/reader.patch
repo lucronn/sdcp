@@ -1,0 +1,98 @@
+--- a/minefield.py
++++ b/minefield.py
+@@ -104,24 +104,55 @@
+ UNREAD = -2
+ 
+ 
+-def read_cells(grid, picture, gray, read_number):
+-    board = []
++def read_tile(tile, picture, x, y, read_number):
++    if raised(tile):
++        return COVERED
++    h, w = tile.shape
++    cy, cx = slice(h//4, 3*h//4), slice(w//4, 3*w//4)
++    borders = (tile[0, cx], tile[-1, cx], tile[cy, 0], tile[cy, -1])
++    interior = np.median(tile[h//5:4*h//5, w//5:4*w//5])
++    if not all(interior - np.median(edge) >= 13 for edge in borders):
++        return None
++    padx, pady = max(2, w//10), max(2, h//10)
++    face = picture.crop((x+padx, y+pady, x+w-padx, y+h-pady))
++    number = read_number(face, 3)
++    return number if number is not None and 0 <= number <= 8 else UNREAD
++
++
++@dataclass
++class TileReadings:
++    grid: object = None
++    reader: object = None
++    entries: tuple = ()
++
++
++def read_cells(grid, picture, gray, read_number, saved=None):
++    # The participant derives gray from this RGB picture. Equal RGB bytes
++    # therefore cover both the bevel checks and the color digit classifier.
++    previous = ()
++    if saved is not None and saved.grid == grid and saved.reader is read_number:
++        previous = saved.entries
++    entries, board = [], []
+     for index, tile in enumerate(grid.tiles(gray)):
+-        if raised(tile):
+-            board.append(COVERED)
+-            continue
+-        h, w = tile.shape
+-        cy, cx = slice(h//4, 3*h//4), slice(w//4, 3*w//4)
+-        borders = (tile[0, cx], tile[-1, cx], tile[cy, 0], tile[cy, -1])
+-        interior = np.median(tile[h//5:4*h//5, w//5:4*w//5])
+-        if not all(interior - np.median(edge) >= 13 for edge in borders):
+-            return None
+         row, col = divmod(index, grid.width)
+         x, y = grid.xs[col], grid.ys[row]
+-        padx, pady = max(2, w//10), max(2, h//10)
+-        face = picture.crop((x+padx, y+pady, x+w-padx, y+h-pady))
+-        number = read_number(face, 3)
+-        board.append(number if number is not None and 0 <= number <= 8 else UNREAD)
++        if saved is not None:
++            pixels = picture.crop((x, y, grid.xs[col+1], grid.ys[row+1])).tobytes()
++            if previous and previous[index][0] == pixels:
++                pixel_reading = previous[index]
++                entries.append(pixel_reading)
++                board.append(pixel_reading[1])
++                continue
++        value = read_tile(tile, picture, x, y, read_number)
++        if value is None:
++            if saved is not None:
++                saved.entries = ()
++            return None
++        if saved is not None:
++            entries.append((pixels, value))
++        board.append(value)
++    if saved is not None:
++        saved.grid, saved.reader, saved.entries = grid, read_number, tuple(entries)
+     return tuple(board)
+ 
+ 
+@@ -410,6 +441,7 @@
+         self.sent_frame = None
+         self.last_jpeg = None
+         self.board = None
++        self.tile_readings = TileReadings()
+         self.stable = None
+         self.stalled = None
+         self.confirmed_flags = frozenset()
+@@ -534,6 +566,7 @@
+                     if self.mark_board is not None:
+                         self.mark_failed = True
+                     self.grid = self.stable = self.board = None
++                    self.tile_readings = TileReadings()
+                     self.balance = self.flag_total = None
+                     self.size = original.size
+                 picture = original.convert("RGB")
+@@ -551,7 +584,7 @@
+                 self.grid = grid
+                 self.balance = balance
+                 return "skip", {}
+-            self.board = read_cells(self.grid, picture, gray, read_number) if self.grid else None
++            self.board = read_cells(self.grid, picture, gray, read_number, self.tile_readings) if self.grid else None
+             self.balance = flag_balance(gray, self.grid) if self.board and self.flag_total is not None else None
+             self.button = flag_button(picture, gray, self.grid) if self.board else None
+             self.flags = visible_flags(self.grid, picture, self.board, self.button) if self.board else None

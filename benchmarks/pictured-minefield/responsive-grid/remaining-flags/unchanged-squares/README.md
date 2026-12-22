@@ -1,0 +1,5 @@
+# Reading only the Minesweeper squares that changed
+
+When a player flags one square, most of the board often looks exactly as it did before. Across five Linux games, 30,436 of 32,600 square comparisons retained every RGB byte. The contestant now checks the observed bytes before repeating the bevel and number reads. It keeps one previous reading per square. A change of color, grid or reader forces a fresh check. [Measured eligibility](eligibility.json) · [Three regression tests](test_unchanged_minefield_squares.py) · [Registered comparison](registration.md)
+
+In seven alternating pairs of fresh processes on an Apple M4, median CPU spent deciding over the entire wide game fell from **1,255 to 715 milliseconds**. Both notebooks reproduced every one of the 298 recorded moves and the board and footer readings at each turn. The Linux pictures were recorded previously. Across all five recordings the same comparison reproduced **1,494 moves**. [Individual wide-game timings](mac-wide.json) · [Five game traces](replayed-decisions.json)
