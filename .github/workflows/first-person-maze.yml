@@ -42,7 +42,7 @@ jobs:
           ${{ fromJSON(inputs.clock == 'full-june' && '["l"]'
               || inputs.clock == 'full-may' && '["k"]'
               || inputs.clock == 'full-april' && '["c"]'
-              || (inputs.player == 'doorway-floor-crop' || inputs.player == 'opening-bounds') && '["a","b","c"]'
+              || contains(fromJSON('["doorway-floor-crop","opening-bounds","sloping-doorway"]'), inputs.player) && '["a","b","c"]'
               || (inputs.player == 'returning-width' || inputs.player == 'floor-crop') && '["a","b"]'
               || '["paired"]') }}
     runs-on: ubuntu-24.04
