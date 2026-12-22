@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Two generators from rewritten instructions
+
+I told the mining agent to “point at” a construction site. The previous notebook entered the game and bought nothing. The revision excavated **12 blocks and bought two generators** in 30 seconds. It did the same when I wrote “rest the pointer,” on both Mac and Linux. [Watch both players](benchmarks/pictured-mining/mining.mp4) · [See the first purchase](benchmarks/pictured-mining/mining.mp4#t=14.9) · [Watch the Linux run](benchmarks/pictured-mining/mining.mp4#t=19.9) · [See all three results](benchmarks/pictured-mining/mining.mp4#t=34.8)
+
+The first generator took the stone balance from six to zero. Both notebooks survived the same 29 observable seconds. The revised notebook kept all 596 original decisions in the four standard games. [Original pictures and test results](benchmarks/pictured-mining/) · [Download the notebook](https://github.com/lucronn/sdcp/releases/tag/pictured-mining-controls) · [Registered comparison](https://github.com/lucronn/sdcp/issues/110)
+
 ## Playing the maze without choosing the moves
 
 I gave the maze player the answers. On ARM64 it spent **0.035 seconds** on its decisions instead of **1.46 seconds**. Playing 30 seconds of the maze still took **50.4 seconds**. On x86-64 the biggest saving was **0.4 seconds** in a 77.7-second run. [Watch the comparison](benchmarks/maze-control-clock/maze-clock.mp4) · [Jump to ARM64](benchmarks/maze-control-clock/maze-clock.mp4#t=18.6) · [See all four timings](benchmarks/maze-control-clock/maze-clock.mp4#t=31.1)

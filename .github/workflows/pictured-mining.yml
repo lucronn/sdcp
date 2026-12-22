@@ -1,5 +1,7 @@
 name: Play the anonymous mining game on native Linux
 on:
+  release:
+    types: [published]
   workflow_dispatch:
   push:
     branches: ['study/pictured-mining']
@@ -10,6 +12,7 @@ permissions:
   contents: read
 jobs:
   compare:
+    if: github.event_name != 'release'
     runs-on: ubuntu-24.04
     timeout-minutes: 17
     steps:
@@ -39,3 +42,25 @@ jobs:
           name: native-mining-games
           path: ${{ runner.temp }}/mining/captures
           if-no-files-found: error
+  verify:
+    if: github.event_name == 'release' && startsWith(github.event.release.tag_name, 'pictured-mining-')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /benchmarks/pictured-mining/
+            /benchmarks/maze-control-clock/verify.py
+            /benchmarks/crate-pushing/goal-check/roster.py
+            /benchmarks/racing-health/pictured-road/other-games.json
+            /benchmarks/racing-health/pictured-road/other-games.tar.gz
+            /benchmarks/flight-briefs/stock/
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Rebuild the notebook and check the public game evidence
+        run: |
+          python -m pip install 'Pillow==13.0.0' 'polars==2.2.0' 'numpy==2.5.5'
+          python benchmarks/pictured-mining/check_release.py "$RUNNER_TEMP/check-mining"
