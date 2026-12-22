@@ -2,6 +2,16 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Turning at the pictured side passage
+
+On February, both notebooks opened on the same JPEG. The first changed shared move came at 2.2 seconds (w to ArrowRight). The earlier player answered 299 of 299 decisions and the revision answered 299. Neither saw a green exit in the delivered frames.
+
+On April, both notebooks opened on the same JPEG. The first changed shared move came at 1.4 seconds (ArrowRight to skip). The earlier player answered 299 of 299 decisions and the revision answered 299. Neither saw a green exit in the delivered frames. [Matched cameras and complete results](benchmarks/first-person-maze/side-passage-results.json) · [Two opening photographs](benchmarks/first-person-maze/two-openings.jpg)
+
+## The faster river reader is the selected release
+
+The new notebook is available after all four Ubuntu jobs passed. It returned the same **1,346 moves** on three river recordings with **25.3–28.4% less decision CPU**. The two native crossing pairs each preserved all 149 decisions and 596 pictures. All 596 stock-game decisions and pictures matched. Both save layouts passed, the released source rebuilt the notebook exactly, and all 647 tests passed. [Download the notebook and verified source](https://github.com/lucronn/sdcp/releases/tag/packed-lane-motion) · [Watch the motion reader](benchmarks/moving-lanes/transfer/packed-motion/river-motion.mp4#t=2.5) · [Source, samples and controls](benchmarks/moving-lanes/transfer/packed-motion/)
+
 ## The first turn in a first-person maze
 
 Both notebooks start from the same photograph. The released player never turns its head. The trial walks to the end of the corridor and turns right at **7.4 seconds**, using the height of the wall above the floor. Neither player found the green exit in a minute. The trial missed one decision. [Watch their first ten seconds](benchmarks/first-person-maze/first-turn.mp4#t=0.1) · [Compare all controls and both original games](benchmarks/first-person-maze/)

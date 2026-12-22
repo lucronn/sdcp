@@ -13,3 +13,9 @@ Reproduce a course with `stage.py SDK CACHE KIT a` or `b`. Use the notebook reco
 February opened with visible end faces in the right wall. December opened with a continuous right wall over the same portion of the picture. In February both first attempts answered all 299 turns. The trial made 175 forward and 124 look requests. Neither version saw green in its 1,196 pictures. At 2.2–3.2 seconds, the trial followed the hallway straight past a visible side opening. [Compare the actual openings](two-openings.jpg) · [February scorecards](february.json) · [Both original February cameras](https://github.com/lucronn/sdcp/releases/download/first-person-maze-practice/february-maze.tar.zst)
 
 The second trial looks for a side opening on two successive pictures and allows a turn to finish before choosing another. It is frozen for the known February layout and a third, unopened April seed. [Registered notebooks and conditions](https://github.com/lucronn/sdcp/issues/144#issuecomment-7967925620) · [Change from the first trial](side-passage.patch)
+
+## Turning at the pictured side passage
+
+On February, both notebooks opened on the same JPEG. The first changed shared move came at 2.2 seconds (w to ArrowRight). The earlier player answered 299 of 299 decisions and the revision answered 299. Neither saw a green exit in the delivered frames.
+
+On April, both notebooks opened on the same JPEG. The first changed shared move came at 1.4 seconds (ArrowRight to skip). The earlier player answered 299 of 299 decisions and the revision answered 299. Neither saw a green exit in the delivered frames. All 649 installed tests passed. [Full scorecards](side-passage-results.json) · [Original February pair](https://github.com/lucronn/sdcp/releases/download/first-person-maze-practice/side-passage-february.tar.zst) · [Original April pair](https://github.com/lucronn/sdcp/releases/download/first-person-maze-practice/side-passage-april.tar.zst)
