@@ -23,7 +23,7 @@ def prepare(root, player="result-screen"):
     pins = {"release": config["parent"], "source": config["source"], "notebook": config["notebook"]}
     runpy.run_path(str(PREPARE))["stage"](package, notebook_release=pins)
     source = package / "source"
-    for patch in [*config["prerequisite_patches"], "reader.patch"]:
+    for patch in [*config.get("prerequisite_patches", ()), "reader.patch"]:
         subprocess.run(["patch", "-p1", "-i", (study / patch).resolve()], cwd=source, check=True)
     notebook = root / "trial.ipynb"
     subprocess.run([sys.executable, "build_submission.py", notebook], cwd=source, check=True)
