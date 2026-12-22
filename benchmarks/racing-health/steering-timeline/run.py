@@ -33,22 +33,25 @@ def digest(path):
     return sha256(path.read_bytes()).hexdigest()
 
 
-def prepare(root):
+def prepare(root, *, source_url=DOWNLOAD+'distinct-racing-layouts/practice-source.tar.gz',
+            source_sha=SOURCE, book_url=DOWNLOAD+'visible-gate-approach/sdcp-contest.ipynb',
+            studies=HERE, patch_file='return.patch', test_file='test_return.py',
+            test_name='test_refill_return.py', test_counts=(550,554)):
     root.mkdir(parents=True)
     kit=root/'kit'
     pins=read(BENCH/'submission-output/public-roster/hosted-linux/inputs.json')
     stage_kit(kit,pins)
     assert all(digest(kit/n)==h for n,h in pins['files'].items())
     package=root/'practice.tar.gz'
-    package.write_bytes(verified(fetch(DOWNLOAD+'distinct-racing-layouts/practice-source.tar.gz'),SOURCE,'practice source'))
-    ids=read(HERE/'builds.json')
+    package.write_bytes(verified(fetch(source_url),source_sha,'practice source'))
+    ids=read(studies/'builds.json')
     for role in ('release','trial'):
         source=root/role
         with tarfile.open(package) as tar:
             tar.extractall(source,filter='data')
         if role=='trial':
-            subprocess.run(['patch','-p1','-i',HERE/'return.patch'],cwd=source,check=True)
-            shutil.copyfile(HERE/'test_return.py',source/'tests/test_refill_return.py')
+            subprocess.run(['patch','-p1','-i',studies/patch_file],cwd=source,check=True)
+            shutil.copyfile(studies/test_file,source/'tests'/test_name)
         book=root/(role+'.ipynb')
         subprocess.run([sys.executable,'build_submission.py',book],cwd=source,check=True)
         assert digest(book)==ids[role]['notebook'] and digest(source/'agent.py')==ids[role]['agent']
@@ -58,8 +61,8 @@ def prepare(root):
             subprocess.run([sys.executable,'-m','unittest','discover','-s','tests'],cwd=source,
                            env={**os.environ,'PYTHONPATH':str(kit)},stdout=log,stderr=subprocess.STDOUT,check=True)
         log=(root/(role+'-tests.log')).read_text()
-        assert 'skipped' not in log and f"Ran {554 if role=='trial' else 550} tests" in log and log.rstrip().endswith('OK')
-    assert (root/'release.ipynb').read_bytes()==fetch(DOWNLOAD+'visible-gate-approach/sdcp-contest.ipynb')
+        assert 'skipped' not in log and f"Ran {test_counts[role=='trial']} tests" in log and log.rstrip().endswith('OK')
+    assert (root/'release.ipynb').read_bytes()==fetch(book_url)
     return pins
 
 

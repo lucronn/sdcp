@@ -1,0 +1,33 @@
+--- a/agent.py
++++ b/agent.py
+@@ -566,0 +567,24 @@
++TRACK_PLAN_TICKS = 26
++
++
++def successive_track_obstacles(boxes, player, obs, scroll_speed):
++    """Find separate encounters in the same visible column after queued movement."""
++    cadence = obs.info['grid_frames']
++    if not 1 <= cadence <= 8 or scroll_speed <= 0:
++        return False
++    x, y, _ = player
++    x = min(247, max(8, x + pending_track_motion(obs, cadence)))
++    y = min(249, max(8, y + TRACK_SPEED * planned_axis_motion(obs, 'ArrowUp', 'ArrowDown')))
++    far = y - 8 - round(scroll_speed * (cadence + TRACK_PLAN_TICKS))
++    near = y + 8 - round(scroll_speed * cadence)
++    bands = sorted((top, bottom) for left, top, right, bottom in boxes
++                   if left <= x + 8 and right > x - 8 and bottom > far and top <= near)
++    trailing = None
++    for top, bottom in bands:
++        # Without a car-length gap both components can touch the same crossing.
++        if trailing is not None and top - trailing >= 16:
++            return True
++        trailing = bottom if trailing is None else max(trailing, bottom)
++    return False
++
++
+@@ -578 +602 @@
+-    horizon = 26
++    horizon = TRACK_PLAN_TICKS
+@@ -1038,0 +1063,2 @@
++    if confirmed_full and successive_track_obstacles(scroll.squares, player, obs, scroll_speed):
++        confirmed_full = False
