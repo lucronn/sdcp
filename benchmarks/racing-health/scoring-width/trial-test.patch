@@ -1,0 +1,17 @@
+--- a/tests/test_racing_course.py
++++ b/tests/test_racing_course.py
+@@ -129,7 +129,13 @@
+                 obs = observation()
+                 obs.info['grid_frames'] = 8
+                 plan = track_course(lane, gate, Image.new('L', lane.size), (x, 140, 1.), obs)
+-                self.assertEqual(plan, [away, away, away, 0, back, back, back, 0])
++                self.assertEqual(plan, [away, away, away, 0, back, back, 0, 0])
++                pos = x
++                for move in plan:
++                    pos += {0: 0, 1: -6, 2: 6}[move]
++                    self.assertTrue(8 <= pos <= 248)
++                self.assertEqual(abs(pos - x), 6)
++                self.assertLessEqual(abs(pos - x), 7)
+ 
+     def test_a_symmetric_gate_preserves_the_left_first_tie(self):
+         lane = Image.new('L', (256, 256))

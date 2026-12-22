@@ -63,11 +63,13 @@ def stage(root):
         assert (root / "installed.ipynb").read_bytes() == original
         compile_helpers(where, book)
     env = {**os.environ, "PYTHONPATH": str(kit)}
-    with (root / "tests.log").open("w") as log:
-        subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", "tests"], cwd=root / "candidate",
-                       env=env, stdout=log, stderr=subprocess.STDOUT, check=True)
-    text = (root / "tests.log").read_text()
-    assert "skipped" not in text and text.rstrip().endswith("OK")
+    subprocess.run(["patch", "-p1", "-i", HERE / "trial-test.patch"], cwd=root / "candidate", check=True)
+    for role in ("installed", "candidate"):
+        log_path = root / (role + "-tests.log")
+        with log_path.open("w") as log:
+            subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", "tests"], cwd=root / role,
+                           env=env, stdout=log, stderr=subprocess.STDOUT, check=True)
+        assert "skipped" not in log_path.read_text() and log_path.read_text().rstrip().endswith("OK")
     host = dict(system=platform.system(), arch=platform.machine(), kit_commit=pins["commit"],
                 kit_files=len(pins["files"]), official_zip=pins["official_zip_sha256"], practice_source=SOURCE_SHA,
                 notebooks=ids["notebook"], github_run=os.environ.get("GITHUB_RUN_ID"))
