@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The released Simon player on four ten-minute games
+
+The `pictured-flash-sequences` notebook (`816b0b47`) passed **3 of 4** full-length games on the six-core Debian guest. The earlier racing release passed 2 of 4. The Simon notebook applied 11,993 of 11,996 scheduled replies. Both save layouts produced the expected placeholder. The organizer recorded 0 notebook callback errors. [Clocks, replies and original files](benchmarks/four-color-memory/sequences/stock-clock/) · [Readiness issue](https://github.com/lucronn/sdcp/issues/94)
+
 ## Reading the same Simon board with less CPU
 
 Across three 30-second Simon boards, the player made the same **447 moves** while decoding **228 pictures instead of 372**. CPU time inside its decisions fell **28%**, from 490 to 354 milliseconds across the three boards. When a pad went dark again, the player could reuse its last reading of that exact picture. [Watch the two counters](benchmarks/four-color-memory/repeated-views/repeated-pictures.mp4#t=0.75) · [See the CPU timing](benchmarks/four-color-memory/repeated-views/repeated-pictures.mp4#t=29.8)

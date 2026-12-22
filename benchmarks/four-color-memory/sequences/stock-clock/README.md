@@ -1,5 +1,33 @@
 # Which reply slots did the organizer reach?
 
+## The released Simon notebook on the full clock
+
+The `pictured-flash-sequences` notebook (`816b0b47`) passed **3 of 4** full-length games on the six-core Debian guest. The earlier racing release passed 2 of 4. The Simon notebook applied 11,993 of 11,996 scheduled replies. Both save layouts produced the expected placeholder. The organizer recorded 0 notebook callback errors.
+
+| Game | Game seconds / 600 | Drawn / 12,000 | Applied / 2,999 | Slots after end | Reached without a reply |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Off Line | 600.0 | 12,000 | 2,999 | 0 | 0 |
+| Blarglike | 600.0 | 12,000 | 2,999 | 0 | 0 |
+| Cavebots | 600.0 | 12,000 | 2,999 | 0 | 0 |
+| Asteroid Capitalist | 599.45 | 11,989 | 2,996 | 3 | 0 |
+
+Asteroid Capitalist — duration differs from registry, wall cap reached or unverified, organizer did not draw every scheduled frame
+
+| Game | Real seconds playing | Available real seconds after load and stop reserve | Notebook CPU cores | Chrome graphics CPU cores | CPU sample coverage |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Off Line | 600.3 | 794.7 | 0.0177 | 0.0422 | 99.37% |
+| Blarglike | 709.2 | 794.4 | 0.0321 | 1.5922 | 99.34% |
+| Cavebots | 655.9 | 793.4 | 0.0144 | 2.1808 | 99.93% |
+| Asteroid Capitalist | 794.3 | 794.3 | 0.0122 | 1.4371 | 99.59% |
+
+The full rehearsal has 189 host power readings. Every reading showed AC power. The organizer supplied no raw scores and wrote four 0.0 rows.
+
+[Original guest archive](linux-originals.tar.gz) · [Recomputed results](results.json) · [Host power samples](power.jsonl) · [Release download](https://github.com/lucronn/sdcp/releases/tag/pictured-flash-sequences)
+
+Run `uv run --no-project --with nbformat --with polars python verify.py /path/to/sdcp-contest.ipynb` to verify the downloaded entry and rebuild the report.
+
+## Previous racing release
+
 The previous six-core Debian run applied **11,888 of 11,996** scheduled replies. Its last game stopped at 578.7 seconds. Of the 108 missing replies across four games, **107 were scheduled after the space game had already stopped**. Cavebots reached one slot without applying a reply. [Original organizer and process records](../../../racing-health/car-ink-bounds/stock-linux/linux-originals.tar.gz)
 
 | Game | Final game seconds | Replies applied | Slots after the end | Slots reached without a reply |
@@ -21,5 +49,3 @@ Run these commands from this directory with Python 3.12 or later.
 python3 verify.py --previous
 python3 -m unittest discover -p 'test_*.py'
 ```
-
-The next full run uses the downloadable Simon notebook on the same six-core profile. Its first attempt uses both save layouts and the four stock ten-minute games. [Registered thresholds and notebook identity](https://github.com/lucronn/sdcp/issues/94#issuecomment-7952026918)
