@@ -8,7 +8,7 @@ from pathlib import Path
 import sys
 
 
-def play(project, kit, notebook, output, game, minutes, day, seed_salt=None, *, published=False, cave_digs=False):
+def play(project, kit, notebook, output, game, minutes, day, seed_salt=None, *, published=False, cave_digs=False, profile_decisions=False):
     from datetime import date
     from types import SimpleNamespace
 
@@ -61,6 +61,7 @@ def play(project, kit, notebook, output, game, minutes, day, seed_salt=None, *, 
             cave_digs=(published or cave_digs) and game == "cavebots",
             maze_motion=False,
             reuse_tool_catalog=True,
+            profile_decisions=profile_decisions,
         )
         practice.practice(args, kit)
     finally:
@@ -86,6 +87,7 @@ if __name__ == "__main__":
     p.add_argument("--seed-salt")
     p.add_argument("--published", action="store_true", help="Record an organizer-published game with its normal info fields")
     p.add_argument("--cave-digs", action="store_true", help="Record pictured excavation evidence in an anonymous Cavebots run")
+    p.add_argument("--profile-decisions", action="store_true", help="Measure request preparation, participant time and reply delivery")
     args = p.parse_args()
     play(
         args.project,
@@ -98,4 +100,5 @@ if __name__ == "__main__":
         args.seed_salt,
         published=args.published,
         cave_digs=args.cave_digs,
+        profile_decisions=args.profile_decisions,
     )
