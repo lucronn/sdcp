@@ -4,7 +4,7 @@
 
 ## Four public games with their names withheld
 
-I ran the same contest notebook twice on the Mac, once with the public game names and once without them. The instructions and pictures stayed available. All **596 controls and 596 decision pictures matched**. Both runs scored 171 in the race and 20 in the maze, showed at least 29 seconds on the Cavebots battle clock and earned $540 in the space game. The reverse-order test on a fresh Linux seed is running. [Watch all four games side by side](benchmarks/stock-brief-only/with-and-without-names.mp4#t=0.6) · [Mac results](benchmarks/stock-brief-only/mac.json) · [Practice instructions](benchmarks/stock-brief-only/) · [Experiment](https://github.com/lucronn/sdcp/issues/138)
+I hid the game ID, title and genre and ran the released notebook again. Across four public games and two seeds, **all 1,192 moves and decision pictures matched** with the names supplied or withheld. On the fresh Linux seed, both runs scored 171 in the race and 18 in the maze, showed at least 29 seconds on the Cavebots battle clock and earned $450 in the space game. All 16 runs finished their 30 game seconds. [Watch the four games side by side](benchmarks/stock-brief-only/with-and-without-names.mp4#t=0.6) · [Both sets of results](benchmarks/stock-brief-only/) · [Download the practice switch, original pictures and controls](https://github.com/lucronn/sdcp/releases/tag/stock-practice-labels)
 
 ## Thirty-four rounds on five screen sizes
 
