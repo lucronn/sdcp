@@ -2,6 +2,14 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Flying after the instructions change
+
+I rewrote the controls for the same space game. On Mac the previous notebook earned **$40** in each 30-second flight. The revision earned **$540** with the first wording and **$590** with the second. On Linux, the previous player spent all 30 seconds looking at the Play button. The revision clicked it and earned **$560**. [Watch both players](benchmarks/flight-briefs/anonymous-flight.mp4) · [Jump to the Linux flight](benchmarks/flight-briefs/anonymous-flight.mp4#t=29.8) · [See the three results](benchmarks/flight-briefs/anonymous-flight.mp4#t=60)
+
+Hiding the name in the organizer's metadata had made no difference on its own. The fragile part was the wording. The revised notebook checks the written controls alongside the visible menu or life icons. These are earnings shown in local practice. [Scorecards and original pictures](benchmarks/flight-briefs/) · [Registered comparison](https://github.com/lucronn/sdcp/issues/107)
+
+I released this notebook after it matched all 596 controls and decision pictures in the four standard games. The packaged file reproduced the $590 flight. [Download the notebook](https://github.com/lucronn/sdcp/releases/tag/pictured-flight-briefs) · [Release checks](benchmarks/flight-briefs/selection.json)
+
 ## One notebook, four public games
 
 I gave the released notebook 30 seconds in each of the four public contest games. It scored **169** on the road, reached **floor 4** in the dungeon, bought **two generators** in the cave, and earned **$540** in one flight. The replay puts the four games on the same clock. [Watch all four games](benchmarks/four-games/released-notebook/four-games.mp4) · [See the first generator purchase](benchmarks/four-games/released-notebook/four-games.mp4#t=13.2) · [Jump to the results](benchmarks/four-games/released-notebook/four-games.mp4#t=30)
