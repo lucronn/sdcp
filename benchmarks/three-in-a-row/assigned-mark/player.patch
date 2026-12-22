@@ -1,0 +1,158 @@
+--- a/agent.py
++++ b/agent.py
+@@ -17,7 +17,7 @@
+ 
+ import change_scan
+ from change_scan import changed_rgb_cells, rgb_coverage, rgb_reader
+-from line_board import LineBoard, line_rules, multiple_rounds
++from line_board import LineBoard, line_role, line_rules, multiple_rounds
+ from flood_puzzle import FloodPuzzle, flood_rule
+ from group_puzzle import GroupPuzzle, group_removal_rule
+ from tile_toggle import TogglePuzzle, toggle_goal
+@@ -6304,7 +6304,10 @@
+ 
+     def configure(self, controls, goal):
+         self.brief = controls, goal
+-        self.lines = LineBoard(multiple_rounds(controls, goal)) if line_rules(controls, goal) else None
++        role = line_role(controls, goal)
++        configure_side = role == 'O' or re.search(r'\b(?:select|choose|pick)\s+(?:x|your mark)\b', controls)
++        self.lines = (LineBoard(multiple_rounds(controls, goal), mark=role,
++                                selector_boxes=component_boxes if configure_side else None) if role else None)
+         from flash_sequence import FlashSequence
+         start_color = flash_start(controls, goal)
+         self.flash = FlashSequence(start_color) if start_color else None
+--- a/line_board.py
++++ b/line_board.py
+@@ -11,10 +11,26 @@
+ PREFERENCE = (4, 0, 2, 6, 8, 1, 3, 5, 7)
+ 
+ 
++@lru_cache(maxsize=64)
++def line_role(controls, goal):
++    if not (re.search(r"\b3\s*(?:by|x|×)\s*3\b", goal) and "three" in goal
++            and "row" in goal and "diagonal" in goal and "computer" in goal
++            and re.search(r"\bclick\s+(?:an?\s+)?(?:empty|vacant)\s+(?:cell|square)\b", controls)):
++        return None
++    if re.search(r"\b(?:avoid|prevent|lose (?:if|by))\s+(?:making|forming|getting|placing)\b", goal):
++        return None
++    symbols = {"x": "X", "crosses": "X", "o": "O", "noughts": "O", "circles": "O"}
++    assignment = r"\byou\s+(?:are|play as)\s+(x|o|crosses|noughts|circles)\b"
++    roles = {symbols[word] for word in re.findall(assignment, goal)}
++    if len(roles) != 1:
++        return None
++    role = roles.pop()
++    chosen = re.findall(r"\b(?:pick|choose|select)\s+([xo])\b", controls)
++    return role if all(mark.upper() == role for mark in chosen) else None
++
++
+ def line_rules(controls, goal):
+-    return bool(re.search(r"\byou are x\b", goal) and "three" in goal and "row" in goal
+-                and "diagonal" in goal and re.search(r"\b3\s*(?:by|x|×)\s*3\b", goal)
+-                and "computer" in goal and "click" in controls and "empty square" in controls)
++    return line_role(controls, goal) is not None
+ 
+ 
+ def multiple_rounds(controls, goal):
+@@ -45,12 +61,14 @@
+                 for i in PREFERENCE if board[i] == '.'), default=0)
+ 
+ 
+-def choose(board):
+-    if (len(board) != 9 or set(board) - set('.XO') or board.count('X') != board.count('O')
++def choose(board, mark='X'):
++    other = 'O' if mark == 'X' else 'X'
++    if (len(board) != 9 or set(board) - set('.XO') or mark not in ('X', 'O')
++            or board.count('X') - board.count('O') != int(mark == 'O')
+             or '.' not in board or wins(board, 'X') or wins(board, 'O')):
+         return None
+     return max((i for i in PREFERENCE if board[i] == '.'),
+-               key=lambda i: -value(board[:i] + 'X' + board[i+1:], 'O'))
++               key=lambda i: -value(board[:i] + mark + board[i+1:], other))
+ 
+ 
+ def read_mark(image, x, y, pitch):
+@@ -109,8 +127,34 @@
+     return marks, tuple(centers)
+ 
+ 
++def mark_selector(image, boxes):
++    """Find complementary X/O glyphs one button-width apart, with one on a light fill."""
++    mask = image.convert('L').point([255 * (v >= 128) for v in range(256)])
++    choices = []
++    for l, t, r, b in boxes(mask):
++        width, height = r-l, b-t
++        if height < 12 or not 2.2 * height < width < 7 * height:
++            continue
++        x, y = round((l+r)/2), round((t+b)/2)
++        selected = read_mark(image, x, y, height)
++        if selected not in ('X', 'O'):
++            continue
++        for neighbor in (x-width, x+width):
++            if not height/2 <= neighbor < image.width-height/2:
++                continue
++            other = read_mark(image, neighbor, y, height)
++            if {selected, other} == {'X', 'O'}:
++                choices.append((selected, (neighbor/image.width, y/image.height)))
++    return choices[0] if len(choices) == 1 else None
++
++
+ class LineBoard:
+-    def __init__(self, continue_rounds=False):
++    def __init__(self, continue_rounds=False, *, mark='X', selector_boxes=None):
++        self.mark = mark
++        self.selector_boxes = selector_boxes
++        self.picker_clicked = False
++        self.selector_read = False
++        self.selector = None
+         self.continue_rounds = continue_rounds
+         self.waiting_for_new_board = False
+         self.started = self.awaiting = self.stopped = False
+@@ -146,6 +190,7 @@
+             return skip
+         if self.picture != obs.image:
+             self.picture = obs.image
++            self.selector_read = False
+             width = obs.info['width']
+             standard = min(480, width)
+             image = thumbnail(obs.image, standard)
+@@ -179,6 +224,21 @@
+         if state == 'menu':
+             if self.started:
+                 return skip
++            if self.selector_boxes is not None:
++                if not self.selector_read:
++                    menu = thumbnail(obs.image, min(obs.info['width'], 960))
++                    self.selector = mark_selector(menu, self.selector_boxes)
++                    self.selector_read = True
++                if self.selector is None:
++                    return skip
++                selected, other_point = self.selector
++                if selected != self.mark:
++                    if self.picker_clicked:
++                        return skip
++                    self.picker_clicked = True
++                    self.awaiting = True
++                    return 'click', dict(x=round(other_point[0] * obs.info['width']),
++                                         y=round(other_point[1] * obs.info['height']))
+             self.started = True
+             point = points
+         elif state == 'result':
+@@ -188,13 +248,14 @@
+             point = points
+         else:
+             if self.waiting_for_new_board:
+-                if state != '.' * 9:
++                opponent_opened = self.mark == 'O' and state.count('X') == 1 and state.count('.') == 8
++                if state != '.' * 9 and not opponent_opened:
+                     return skip
+                 self.waiting_for_new_board = False
+                 self.selected = None
+-            if self.selected is not None and state[self.selected] != 'X':
+-                return skip
+-            i = choose(state)
++            if self.selected is not None and state[self.selected] != self.mark:
++                return skip
++            i = choose(state, self.mark)
+             if i is None:
+                 return skip
+             self.started = True
