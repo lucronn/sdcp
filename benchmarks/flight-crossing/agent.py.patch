@@ -1,0 +1,103 @@
+--- a/agent.py
++++ b/agent.py
+@@ -210,6 +210,72 @@
+     return shields
+ 
+ 
++def blue_dashes(red, blue):
++    mask = flight_mask(ImageChops.subtract(blue, red), BLUE_TRAIL)
++    if mask.getbbox() is None:
++        return ()
++    width, height = mask.size
++    data = mask.tobytes()
++    marks = trace_components(data, width, height, 255)
++    if marks is None:
++        marks = portable_component_boxes(data, width, height)
++    bottom = min(height, round(width * 9 / 16))
++    return tuple(((left + right - 1) / 2, (top + low - 1) / 2)
++                 for left, top, right, low in marks
++                 if 5 <= top < low <= bottom and 2 <= right-left <= 7
++                 and 1 <= low-top <= min(4, right-left))
++
++
++def crossing_dashes(previous, current):
++    """Require several separate blue marks that agree on a horizontal shift."""
++    if len(previous) < 3 or len(current) < 3 or max(len(previous), len(current)) > 64:
++        return ()
++    pairs = [(new, old, round(new[0] - old[0])) for new in current for old in previous
++             if abs(new[1]-old[1]) <= 6 and 4 <= abs(new[0]-old[0]) <= 24]
++    if not pairs:
++        return ()
++    positions = {}
++    exact = Counter()
++    for new, _, delta in pairs:
++        positions.setdefault(delta, set()).add(new)
++        exact[delta] += 1
++    votes = {delta: len(set().union(*(positions.get(d, ()) for d in range(delta - 2, delta + 3))))
++             for delta in positions}
++    shift = max(votes, key=lambda d: (votes[d], exact[d], -abs(d), d))
++    if votes[shift] < 3 or any(n >= votes[shift] for d, n in votes.items() if abs(shift-d) > 5):
++        return ()
++    matches = {}
++    used = set()
++    for new, old, _ in sorted((p for p in pairs if abs(p[2]-shift) <= 2),
++                              key=lambda p: abs(p[0][1]-p[1][1]) + abs(p[2]-shift)):
++        if new not in matches and old not in used:
++            matches[new] = old
++            used.add(old)
++    if len(matches) < 3 or max(y for x,y in matches) - min(y for x,y in matches) < 7:
++        return ()
++    return tuple((x, y, x-old[0], y-old[1]) for (x,y), old in matches.items())
++
++
++def wave_crosses_pickup(ship, pickup, dashes):
++    """Would the measured blue wave cross a direct trip to the visible pickup?"""
++    dx, dy = pickup[0] - ship[0], pickup[1] - ship[1]
++    distance = hypot(dx, dy)
++    if distance < 7 or not dashes:
++        return False
++    # On the normalized arcade picture a held direction moves about ten pixels per reply.
++    vx, vy = 10 * dx / distance, 10 * dy / distance
++    horizon = min(5., distance / 10)
++    for x, y, mx, my in dashes:
++        if dx * mx + dy * my >= 0:
++            continue
++        rx, ry = x - ship[0], y - ship[1]
++        sx, sy = mx - vx, my - vy
++        nearest = -(rx * sx + ry * sy) / (sx * sx + sy * sy)
++        if 0 < nearest <= horizon and (rx + nearest * sx)**2 + (ry + nearest * sy)**2 <= 49:
++            return True
++    return False
++
++
+ def sprite_point(red, green, blue, white, origin=None, *, wings=None):
+     if wings is None:
+         wings = wing_pixels(red, green, blue)
+@@ -6351,6 +6417,7 @@
+         self.last_ship = None
+         self.missing = 0
+         self.seen_shields = set()
++        self.last_dashes = ()
+ 
+     def movement(self, ship, red, wings, blue, drift, *, shield=None):
+         width, height = red.size
+@@ -6423,6 +6490,8 @@
+             reason = 'Play'
+         else:
+             ship = player_ship(red, green, blue, white)
++            marks = blue_dashes(red, blue) if ship is not None else ()
++            previous_marks, self.last_dashes = self.last_dashes, marks
+             drift = (0, 0)
+             if consecutive and ship is not None and self.last_ship is not None and self.missing == 0:
+                 dx, dy = ship[0] - self.last_ship[0], ship[1] - self.last_ship[1]
+@@ -6443,6 +6512,10 @@
+                 shield = min(stable, key=lambda pos: hypot(pos[0]-sx, pos[1]-sy), default=None)
+                 if shield is not None and hypot(shield[0]-sx, shield[1]-sy) > 74:
+                     shield = None
++                if shield is not None and consecutive and ship is not None:
++                    moving = crossing_dashes(previous_marks, marks)
++                    if wave_crosses_pickup(ship, shield, moving):
++                        shield = None
+                 keys = self.movement(self.last_ship, red, wings, blue, drift, shield=shield)
+             point = sprite_point(red, green, blue, white, self.last_ship, wings=wings)
+             if point is None:
