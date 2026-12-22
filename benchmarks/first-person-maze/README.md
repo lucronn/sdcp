@@ -239,3 +239,7 @@ The game printed **3:31.750** after the player reached green. The first green pa
 ## Playing both original ten-minute mazes on Ubuntu
 
 December finished in **4:12.300** and sent 0 controls after the result. The organizer delivered 2,998 of 2,999 decisions and recorded 0 action errors. February finished in **3:23.500** and sent 0 controls after the result. The organizer delivered 2,998 of 2,999 decisions and recorded 0 action errors. [Watch the February finish](returning-width/ubuntu-february-finish.mp4) · [Watch the December finish](returning-width/ubuntu-december-finish.mp4) · [Runner](https://github.com/lucronn/sdcp/actions/runs/51189217801) · [Scores and replay checks](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/returning-width/ubuntu-original-courses.json) · [Original December camera](https://github.com/lucronn/sdcp/releases/download/first-person-maze-practice/returning-width-december-ubuntu-51189217801.tar.zst) · [Original February camera](https://github.com/lucronn/sdcp/releases/download/first-person-maze-practice/returning-width-february-ubuntu-51189217801.tar.zst)
+
+## Comparing both maze players on an unopened November layout
+
+The August winner finished in **3:31.750**, with 2,998 delivered decisions and 0 action errors. The December winner finished in **3:31.550**, with 2,999 delivered decisions and 0 action errors. The original opening pictures matched. [Both first attempts](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/november-first-comparison.json)
