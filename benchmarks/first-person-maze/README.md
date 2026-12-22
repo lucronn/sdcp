@@ -71,3 +71,7 @@ April went from 18 to 22 forward movements recognized in one minute. August open
 ## Turning away from the wall in the August maze
 
 The earlier player spent its whole minute facing a wall. The game gave the revised player the same opening. Turning brought the floor into view after one second. It walked at 7.8 seconds. The same wall grew from 110 to 126 pixels. The player answered 297 of 299 decisions, missed 2 and recorded 0 action errors. Its camera never showed the exit. [Watch the two players](turning-away-from-a-wall.mp4#t=0.1) · [Both camera checks](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/first-look-august.json) · [Original recordings](https://github.com/lucronn/sdcp/releases/download/first-person-maze-practice/first-look-august.tar.zst)
+
+## Testing the August maze change on an unopened September course
+
+Earlier player answered 297 of 299 turns and recorded 0 action errors. The first photographed approach began at 8.8 seconds. Its camera never showed the exit. Revised player answered 299 of 299 turns and recorded 0 action errors. The first photographed approach began at 7.6 seconds. Its camera never showed the exit. [Matched pictures and moves](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/first-look-september.json) · [Original recordings](https://github.com/lucronn/sdcp/releases/download/first-person-maze-practice/first-look-september.tar.zst)
