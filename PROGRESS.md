@@ -2,9 +2,15 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## First verified first-person maze finish
+
+The five-column player found the green exit in the April maze. The game printed **2:38.750** for both its time and its new high score. On the organizer clock, green first appeared at 139.2 seconds. The finish screen appeared at 143.8 seconds. A fresh download reproduced the green approach, three consecutive result frames and the printed time. The ten-minute recording had two missed decisions and zero action errors.
+
+The original notebook sent 2,281 more forward commands after winning. The result-screen revision reproduced all 716 decisions before the finish and waited on all 2,281 remaining turns in the same recorded game. The combined notebook rebuilt and passed 673 tests. [Watch the finish](benchmarks/first-person-maze/first-finish-april.mp4#t=0.1) · [Score and replay](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/first-maze-finish.json) · [Full original camera](https://github.com/lucronn/sdcp/releases/download/first-person-maze-practice/full-strip-april.tar.zst)
+
 ## Ten minutes following distant walls in April
 
-The ten-minute April game delivered 11,988 pictures. The player answered 2,997 of 2,999 turns and recorded 0 action errors. The camera showed green in 92 frames. Arrival requires a finish check. The first minute shared 142 matching decisions and 130 matching pictures with its earlier short run. [Game record](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/full-strip-april.json) · [Original game and notebook](https://github.com/lucronn/sdcp/releases/download/first-person-maze-practice/full-strip-april.tar.zst)
+The ten-minute April game delivered 11,988 pictures. The player answered 2,997 of 2,999 turns and recorded 0 action errors. The camera showed green in 92 frames and the completion card displayed **2:38.750**. [Verified finish](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/first-maze-finish.json) The first minute shared 142 matching decisions and 130 matching pictures with its earlier short run. [Game record](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/full-strip-april.json) · [Original game and notebook](https://github.com/lucronn/sdcp/releases/download/first-person-maze-practice/full-strip-april.tar.zst)
 
 ## Reaching the same October maze junction 22.4 seconds earlier
 

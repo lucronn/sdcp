@@ -1,0 +1,85 @@
+--- a/corridor.py
++++ b/corridor.py
+@@ -143,0 +144,30 @@
++def result_panel(image, box):
++    """Recognize a light panel with three centered bands of dark text in the former game view."""
++    if np is None:
++        return False
++    field = np.asarray(image.crop(box),dtype=np.int16)
++    height, width = field.shape[:2]
++    if height < 75 or width < 75:
++        return False
++    color = np.median(field[::5,::5],axis=(0,1))
++    if color.min()<145 or np.ptp(color)>20:
++        return False
++    delta = np.max(np.abs(field-color),axis=2)
++    if np.mean(delta<=18) < .89:
++        return False
++    dark = field.max(axis=2) < color.min()-65
++    rows = np.flatnonzero(dark.sum(axis=1) >= max(2,round(width*.013)))
++    if len(rows)<7 or rows[0]<height*.32 or rows[-1]>height*.72:
++        return False
++    bands = np.split(rows,np.flatnonzero(np.diff(rows)>1)+1)
++    if len(bands)!=3:
++        return False
++    for band in bands:
++        if len(band)<2:
++            return False
++        columns=np.flatnonzero(dark[band].any(axis=0))
++        if len(columns)<width*.16 or columns[-1]-columns[0]<width*.30:
++            return False
++    return True
++
++
+@@ -157,0 +188,2 @@
++        self.last_close_goal = None
++        self.result_jpeg = None
+@@ -159,0 +192,9 @@
++        if self.result_jpeg is not None:
++            if obs.image == self.result_jpeg:
++                return "skip", {}
++            changed = thumbnail(obs.image,240)
++            if result_panel(changed,self.box):
++                self.result_jpeg = obs.image
++                return "skip", {}
++            # A new scene was delivered, so the completed round's map is stale.
++            self.__init__()
+@@ -169,0 +211,4 @@
++            return "skip", {}
++        if (self.last_close_goal is not None and obs.elapsed_s-self.last_close_goal<=3.0
++                and result_panel(image,self.box)):
++            self.result_jpeg = obs.image
+@@ -226,0 +272,2 @@
++        if key=="w" and sum(goal)>=7 and all(goal[18:23]):
++            self.last_close_goal = obs.elapsed_s
+--- a/tests/test_corridor.py
++++ b/tests/test_corridor.py
+@@ -247,0 +248,28 @@
++
++    def test_results_require_centered_text_on_a_light_panel(self):
++        image=Image.new("RGB",(144,144),(220,220,220))
++        paint=ImageDraw.Draw(image)
++        box=(0,0,144,144)
++        self.assertFalse(corridor.result_panel(image,box))
++        for y in (61,69,77):
++            for x in range(23,121,5):
++                paint.rectangle((x,y,x+2,y+3),fill=(35,35,35))
++        self.assertTrue(corridor.result_panel(image,box))
++        paint.rectangle((0,0,40,144),fill=(180,45,45))
++        self.assertFalse(corridor.result_panel(image,box))
++
++    def test_identical_result_needs_no_decode_and_a_new_scene_resets_it(self):
++        player=corridor.CorridorPlayer()
++        player.box=(28,10,172,154)
++        player.result_jpeg=b"checked"
++        obs=SimpleNamespace(elapsed_s=11.,info={},image=b"checked",last_action={})
++        self.assertEqual(player.decide(obs,lambda *_:self.fail("redecoded result")),("skip",{}))
++        image=Image.new("RGB",(200,165),(25,40,60))
++        paint=ImageDraw.Draw(image)
++        paint.rectangle((28,10,171,153),fill=(100,100,100))
++        paint.rectangle((100,10,171,153),fill=(225,30,30))
++        obs.image=b"next round"
++        result=player.decide(obs,lambda *args:image)
++        self.assertIsNone(player.result_jpeg)
++        self.assertEqual(result[0],"sequence")
++        self.assertEqual(result[1]["steps"][0]["keys"],["ArrowRight"])
