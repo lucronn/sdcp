@@ -6,12 +6,12 @@ on:
         description: Frozen notebook comparison
         type: choice
         default: responsive-grid
-        options: [responsive-grid, remaining-flags, first-numbered-frame, unchanged-squares, repeat-opening, dotted-hint-zero, counted-endgame, pressed-flag]
+        options: [responsive-grid, remaining-flags, first-numbered-frame, unchanged-squares, repeat-opening, dotted-hint-zero, counted-endgame, pressed-flag, combined-qualification]
       mode:
         description: Registered game and player order
         type: choice
         required: true
-        options: [calibration, candidate, heldout, other-fresh, narrow-control, control, stock]
+        options: [calibration, candidate, heldout, other-fresh, narrow-control, control, stock, new-board]
 permissions:
   contents: read
 jobs:
