@@ -245,3 +245,7 @@ December matched within two pixels in 449 of 600 wall-edge columns across the tw
 ## Comparing both maze players on an unopened November layout
 
 The August winner finished in **3:31.750**, with 2,998 delivered decisions and 0 action errors. The December winner finished in **3:31.550**, with 2,999 delivered decisions and 0 action errors. The original opening pictures matched. [Both first attempts](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/november-first-comparison.json)
+
+## Selecting the notebook that finished both original mazes
+
+The selected notebook finished December **4:12.300**, February **3:23.500** on native Ubuntu. It rebuilt from the publicly downloaded source, passed 683 installed tests, matched 596 controls and pictures across the four stock games, and passed both organizer save layouts. [Download the selected notebook](https://github.com/lucronn/sdcp/releases/tag/first-person-maze-pair) · [Native practice cameras](https://github.com/lucronn/sdcp/actions/runs/51189217801) · [Selection record](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/returning-width/selected.json)
