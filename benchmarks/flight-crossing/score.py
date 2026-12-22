@@ -46,6 +46,7 @@ def inspect(folder, pictures, case, notebook):
             if key not in seen:
                 assert sha256((pictures / (key + ".jpg")).read_bytes()).hexdigest() == key
                 seen.add(key)
+        row["camera_packet"] = packet["recent"]
         jpeg = (pictures / (packet["image"] + ".jpg")).read_bytes()
         visible = read_panel(pictured_panel(jpeg)) or read_flight_menu(jpeg)
         for k in ("cash", "ships", "menu", "result_cash", "cash_candidates", "cash_prefix_candidates"):
@@ -61,9 +62,15 @@ def inspect(folder, pictures, case, notebook):
     assert earnings == episode["flight_earnings"] and earnings["confirmed_dollars"] == episode["practice_score"]["value"]
     lives = [(r["seconds"], r["ships"]) for r in photographed if isinstance(r.get("ships"), int)]
     changes = [list(y) for x, y in zip(lives, lives[1:]) if x[1] != y[1]]
+    final_cash = []
+    for seconds, image in packets[-1]["recent"]:
+        jpeg = (pictures / (image + ".jpg")).read_bytes()
+        panel = read_panel(pictured_panel(jpeg)) or read_flight_menu(jpeg)
+        final_cash.append([seconds, panel.get("cash")])
     return dict(seed=episode["seed"], clean=bool(clean), decisions=len(rows), cash=earnings["confirmed_dollars"],
                 lives_at_end=lives[-1][1] if lives and lives[-1][0] == rows[-1]["seconds"] else None,
-                lives_changes=changes, raw_score=game["score"], saved_score=table["score"]), rows
+                lives_changes=changes, final_camera_cash=final_cash,
+                raw_score=game["score"], saved_score=table["score"]), rows
 
 
 def paired(a, b):
@@ -71,21 +78,29 @@ def paired(a, b):
     trial, second = b
     assert scores["seed"] == trial["seed"]
     first_key = first_picture = None
-    common_opening = 0
-    for x, y in zip(first, second):
-        if x["frame"] != y["frame"]:
-            break
+    common_opening = common_frames = matching_frames = matching_requests = 0
+    for x, y in zip(first, second, strict=True):
+        assert x["frame"] == y["frame"]
         same_picture = x["image_sha256"] == y["image_sha256"]
-        if first_picture is None and not same_picture:
-            first_picture = x["seconds"]
+        same_request = (x["tool"], x["params"]) == (y["tool"], y["params"])
+        matching_requests += int(same_request)
+        for (time_a, key_a), (time_b, key_b) in zip(x["camera_packet"], y["camera_packet"], strict=True):
+            assert time_a == time_b
+            matching_frames += int(key_a == key_b)
+            if key_a != key_b and first_picture is None:
+                first_picture = time_a
+            if first_key is None:
+                common_frames += int(key_a == key_b)
         if first_key is None:
             common_opening += int(same_picture)
-            if (x["tool"], x["params"]) != (y["tool"], y["params"]):
+            if not same_request:
                 first_key = x["seconds"]
     aligned = scores["clean"] and trial["clean"] and (first_picture is None or
                first_key is not None and first_key < first_picture)
     return dict(release=scores, trial=trial, first_different_request=first_key,
                 first_different_picture=first_picture, common_decision_pictures_before_request=common_opening,
+                common_camera_frames_through_request=common_frames,
+                matching_camera_frames=matching_frames, matching_requests=matching_requests,
                 opening_aligned=bool(aligned))
 
 
@@ -101,6 +116,7 @@ def evaluate(root):
     if "linux-B-release" in data:
         pairs["linux-B"] = paired(data["linux-B-release"], data["linux-B-trial"])
     calibration = {name: score for name, (score, _) in data.items() if name.startswith("calibration-")}
+    calibration_pair = paired(data["calibration-release"], data["calibration-detour"])
     sums = {}
     for role in ("release", "trial"):
         sums[role] = {}
@@ -111,7 +127,8 @@ def evaluate(root):
                  and all(value is not None for tally in sums.values() for value in tally.values())
                  and sums["trial"]["cash"] * 100 >= sums["release"]["cash"] * 103
                  and sums["trial"]["lives_at_end"] >= sums["release"]["lives_at_end"])
-    return dict(calibration=calibration, pairs=pairs, totals=sums, qualifies=qualifies)
+    return dict(calibration=calibration, calibration_pair=calibration_pair, pairs=pairs,
+                totals=sums, qualifies=qualifies)
 
 
 if __name__ == "__main__":

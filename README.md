@@ -10,6 +10,8 @@ I’m building a faster way for an AI agent to use a desktop. A model can spend 
 
 On Linux, SDCP gets window geometry and changed regions from the compositor and requests pixels when it needs to read an area. In a game that supplies only screenshots, a local reader measures what’s visible in the frame. In the racing comparison, GPT chooses the controls. In the maze and mining demos, the competition notebook chooses them with rules you can check against the replay.
 
+**Flying past the shield.** Skipping one risky pickup bought 1.6 seconds on the original flight. Across two fresh Mac flights the scorer confirmed $1,830 for the release and $1,890 for the trial. They finished with 12 and 9 ships, respectively. I kept the released notebook. [Watch the three comparisons](https://lucronn.github.io/sdcp/#milestone-flying-past-the-shield)
+
 **Flying from rewritten instructions.** The previous notebook earned $40 in each Mac flight. The revision earned $540 and $590. On Linux it earned $560 while the previous player stayed on the menu. [Watch the two players](https://lucronn.github.io/sdcp/#milestone-flying-after-the-instructions-change)
 
 **Reading the Linux flag.** A one-pixel difference in flag artwork stopped the player at 11 safe squares. Reading the button alongside the board got all 80 and a win in 51.7 seconds. It also won one of four new boards. [Watch the Linux comparisons](https://lucronn.github.io/sdcp/#milestone-reading-the-linux-flag)

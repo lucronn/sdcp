@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Flying past the shield
+
+The released pilot went for a white shield and lost a ship at **26.4 seconds**. I taught the trial to pass up the shield when a line of blue streaks was crossing its path. Its eighth ship lasted until **28.0 seconds**. Both finished on seven ships and $590. [Watch the flights](benchmarks/flight-crossing/wave-crossing.mp4) · [Jump to the first loss](benchmarks/flight-crossing/wave-crossing.mp4#t=7.1) · [See the fresh-course results](benchmarks/flight-crossing/wave-crossing.mp4#t=34)
+
+Across two fresh Mac flights the scorer confirmed **$1,830** for the release and **$1,890** for the trial. They finished with **12 and 9 ships**, respectively. The release test required 3% more game dollars and at least as many ships. I kept the released notebook. The camera also caught a last-moment $40 pickup the scorer missed. [All ten flights and the final pictures](benchmarks/flight-crossing/) · [Registered test](https://github.com/lucronn/sdcp/issues/108)
+
 ## Flying after the instructions change
 
 I rewrote the controls for the same space game. On Mac the previous notebook earned **$40** in each 30-second flight. The revision earned **$540** with the first wording and **$590** with the second. On Linux, the previous player spent all 30 seconds looking at the Play button. The revision clicked it and earned **$560**. [Watch both players](benchmarks/flight-briefs/anonymous-flight.mp4) · [Jump to the Linux flight](benchmarks/flight-briefs/anonymous-flight.mp4#t=29.8) · [See the three results](benchmarks/flight-briefs/anonymous-flight.mp4#t=60)
