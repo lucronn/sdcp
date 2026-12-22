@@ -1,0 +1,204 @@
+--- a/agent.py
++++ b/agent.py
+@@ -4240,7 +4240,8 @@
+ 
+ def label_shape(mask):
+     thumb = mask.resize((40, 14), Image.Resampling.BOX)
+-    return int.from_bytes(thumb.point(threshold(96)).convert('1').tobytes(), 'big')
++    binary = track_mask(thumb, 96) if thumb.mode == 'L' else thumb.point(threshold(96))
++    return int.from_bytes(binary.convert('1').tobytes(), 'big')
+ 
+ 
+ # Padded 40×14 word silhouettes rendered from DejaVu Serif at 28 px.
+@@ -5637,21 +5638,29 @@
+                         ('Arial.ttf', 'Arial Bold.ttf', 'Helvetica.ttc', 'LiberationSans-Regular.ttf',
+                          'LiberationSans-Bold.ttf', 'DejaVuSans.ttf', 'DejaVuSans-Bold.ttf')
+                         for size in (12, 14, 16, 18, 22))
++    # Resolve a scalable font once. Pillow searches the system font directories
++    # on every unsuccessful basename lookup, including each requested size.
++    resolved = {}
+     for name, size in requests:
+-        try:
+-            font = ImageFont.truetype(name, size)
+-        except OSError:
+-            if not side or name not in ('DejaVuSans.ttf', 'DejaVuSans-Bold.ttf', 'LiberationSans-Regular.ttf'):
++        path = resolved.get(name, name)
++        if path is not None:
++            try:
++                font = ImageFont.truetype(path, size)
++            except OSError:
++                resolved[name] = None
++            else:
++                resolved[name] = font.path
++                fonts.append(font)
+                 continue
++        if side and name in ('DejaVuSans.ttf', 'DejaVuSans-Bold.ttf', 'LiberationSans-Regular.ttf'):
+             from numbered_tile_fonts import digit_font
+-            font = digit_font(name, size)
+-        fonts.append(font)
++            fonts.append(digit_font(name, size))
+     models = []
+     for power in range(1, side * side if side else 18):
+         for font in fonts:
+             mask = Image.new('L', (155, 64))
+             ImageDraw.Draw(mask).text((2, 2), str(power if side else 1 << power), font=font, fill=255)
+-            shape = mask.point(threshold(100))
++            shape = track_mask(mask, 100)
+             shape = shape.crop(shape.getbbox())
+             for sample in (shape, shape.filter(ImageFilter.MaxFilter(3))):
+                 models.append((label_shape(sample), sample.width / sample.height, power))
+@@ -5703,7 +5712,7 @@
+ 
+ 
+ def ink_number(ink, contrast, level, side):
+-    mask = ink.point(threshold(max(19, contrast * level)))
++    mask = track_mask(ink, int(max(19, contrast * level)))
+     w, h = ink.size
+     box = mask.getbbox()
+     if box is None:
+--- a/minefield.py
++++ b/minefield.py
+@@ -1,12 +1,11 @@
+ """Read a covered minefield from its bevels and play from the visible clues."""
+ 
+ from dataclasses import dataclass
+-from functools import lru_cache
+ from io import BytesIO
+ import re
+ 
+-from PIL import Image, ImageDraw
+-from numbered_tile_fonts import digit_font
++from PIL import Image
++from numbered_tile_fonts import counter_alphabet
+ 
+ try:
+     import numpy as np
+@@ -188,22 +187,6 @@
+     return int.from_bytes(np.packbits(np.asarray(small) >= 112).tobytes(), "big"), tight.shape[1] / tight.shape[0]
+ 
+ 
+-@lru_cache(maxsize=1)
+-def counter_alphabet():
+-    fonts = [digit_font("DejaVuSansMono.ttf", size) for size in (14, 16, 18, 20, 22, 24, 26)]
+-    models = {}
+-    for letter in "Flagsleft:0123456789":
+-        shapes = set()
+-        for font in fonts:
+-            image = Image.new("L", (40, 40))
+-            ImageDraw.Draw(image).text((2, 0), letter, font=font, fill=255)
+-            coverage = np.asarray(image)
+-            for level in (74, 100, 130):
+-                shapes.add(glyph_shape(coverage > level))
+-        models[letter] = shapes
+-    return models
+-
+-
+ def glyph_error(shape, character):
+     bits, aspect = shape
+     return min((bits ^ model).bit_count() / (bits | model).bit_count()
+--- a/numbered_tile_fonts.py
++++ b/numbered_tile_fonts.py
+@@ -47,6 +47,7 @@
+ from base64 import b85decode
+ from functools import lru_cache
+ from io import BytesIO
++import json
+ from zlib import decompress
+ 
+ from PIL import ImageFont
+@@ -363,3 +364,95 @@
+ 
+ def digit_font(name, size):
+     return ImageFont.truetype(BytesIO(_font_bytes(name)), size)
++
++
++# Normalized neutral glyph masks with exact width/height ratios. Generated from
++# the bundled DejaVu Sans Mono subset at seven sizes and three ink thresholds.
++FLAG_LETTERING = (
++    'c-p;P$&w_u4gHrnD;#98yU5lD_$L%PXwsxFzS%d2|J@`O65x_sRZn+7ny$*kOKu=GBLDlt{P_KkKYsXVOeU9-alvjt'
++    '#%{@&1Y|=a{w!0ure0q@AwEBTGk<%2J)H6FzkmJ)FgB%7$Zf9Onkn+lZflhPme-Vf`2Gsh{VZVcFTPR3l+XD4x53cO'
++    '4DoaG^1Dkg(A&XA8+|Bbkn*QY$wnagS-lSKw9x=eI)K?+bkT1BlN9~jQgRWf{CoI5-&5`_JSt51cv$oKcsl#(!`COl'
++    'K%=AQ*5K{j649EZTSEl>5ba@Wa8PsaTI%6C^ok-8{>|6%ef$Z)6u!A}g`3a)lpim~MyZku9!P#h*Ohz9z3@bt7x1;}'
++    '=K(M{wS4(C7H&(DU0#Q|>yXO7>2q3_vD{PcMHre|I0zr!!LVqQC{dC^i9|snNR)Vlg4e?mF$O3}a%Ex(65sLl<zB{J'
++    'jktg*|3#{-(ga38;q~`nTEEO;>Rnf1%8DfEmx2(;c{nObh@b?rhM5Rt1>=E0AXS*yNW&z){v?dWXN!eAOr9#je4%8s'
++    'gv^qX{^o@b*I8OIIMG<P_)o#QEGpkvr*2GuwfwBIKf$_4M39P8*26FZ>vC;evv#R$wwYR|0~P6_$bTWx-+W!`eB@Jj'
++    'd&xKf)5chDOqtRbQu~aq!}~PjKY#mSK~KmJVPLp3IV5wDlK4UK_vyk%{qF|}ro@zYE^~wOv`kD@dS`)dY-+R5+$8n<'
++    '$QVZ`@AW|DCP~Jh%s8djm=28f&-2@G#72;{055UUx8u<C`H5uQbsDD7gVt^^g*F@VY`RaX3Bk#q4~bL6hw=C63{Jt='
++    'Jkl!|6{q&qX523j815G>liHS_-;G1l*CUx5v>p>7UDJDblg|BX);2%5R^9J60vnL`xCicWxRIA{9N4%ff6x;@?&6<k'
++    '_Bc|z3c;o{z+^_2$m71oE3U|=VCJK6$QL%j>wHn7rme_DWYX`7%-9j9!gw>h=R&^(b7ChdR#(<ROtDJJP#Hm0JckNd'
++    'J3U}qX8liUm&I|-R*s7SJ4Ci2X^h+>;=wC#V@~Wos8bdDDz5t~QIAx^lt1NNVloIT#`V@+#`Ni$G3$dP!<&qoLMoXU'
++    'ha^8Mom=LMn2%2b<oand-NkTv0tF}54wIv)$<uRdeYY*<{lqYHxV{i8KW~EP?y;EhxVEM^6O&2c(7)Wbh#_tZTNq|4'
++    '?sjB_F*`dA_mc%%Y9fa^-b6+7iF!g!c!P{9^Qt}jjK+B-g~;)|VjO=Rhc&o(jDwqJS=pYR&P+s~*J6*v(n>VVJWC$e'
++    'Nyzgyw!4imo}_A*+DH1I8fSF+%wZ(?_!gM7(`!!lTDaY7Su=3bORhzj5M>@*pW7(r8kOn8Q))F8$eovP2M1EpMS2_b'
++    'cV(4rKnMYH<Jk8z*K-o9bEQQl=~kG;@<qX1)pJCr)s9n8=z}4-UcD&Ik}N~Nvsh|3)obJf#3Bj`4_}{uTrd_ku)L*Y'
++    'dKfouD%ELR#8v&i3Wiv`e$)W=sLVDN!oiLTr*P6;oVH}F=rgPP4En7somszm=r_Ce`d)<LYvkOBkzo8D3~GzdJd)3q'
++    '03e@bCm^6DPnrSP8ttTOnrQJWE_sIq?=m70w9QP{cvk~O@>WYH3EqCmyYG6_WN+o|XDg#{h^kMfGwDDXt+UlmEe5`i'
++    '`Rpj8nsN229x&#C70M_nRcq6e<pq6aHf@lZtSC7xTKAO1(>PAxIG}U|XHZ5-8PSVO$qc^!%vQ0loG4kloKbBtuVpQ7'
++    '=c&%zPGew<iZcj}5vLOxc{l%n-Q0z0wt%9R|Mo;57(?OTEcVMb6QnNMw0WfE5Rq0$%A@<anWsa7m~kV|;iQHzOq^v@'
++    'bu<E>BFa+4j6q6;R69oh_Hr6D6i@WaQQZ4bs%N4@f{{R^5`Oh3kRVL*&_95}nkSO`8O$TkmngCtutkUStIjbJ^1jVp'
++    '`<2Ne`AiWBevK^w<RYRw?%El>45JGajEh$iC_cQ5!acO=rR{bv^_-*T>~C_GMz}*_H9G6L{F{ij^8dzpund-AV7Vh8'
++    'Nfe@&QBF(3@_Sbju2Fa_-iT61JkNk9lHGifvY9v1Gq23NSp>1BhrkA`Yo{dcSBK&V#bY`Pqww!bC~RjTIfq1nl=@5a'
++    'U~k{xy(0*=PEgNMWjCDIl4jarw|hUIKrU#?TOm+`Ag5nPHNxEm$n(eoQTV?`#<RTyB>H`uQ4Mf^qEf&X7?`VK@l+>V'
++    '`P?Pf+;P=Z6;|<fWECr%UeJ)mS**>+#G)*JleGux?Vh!_kHhV;X%T{0o8L>us-rwm*MLo{o-NT};RnSaY?w&o#Lk$R'
++    'Z@KxG(dp7~7Jj}R97vBTDK7^&{?NH2gUV_lwSG(81d~P|U2#0YJgUH9(1?nH3<h(NJ+?OxlQa|q$}O{Ff1iMf9gOlM'
++    'keMG2%=|SBnYz{79Ssiyxp#hP=GXgYq3zL>o_WV(>Wz+RN+Ou*@f~gOL#h&fK3~IA<1OjYcGaol_wo`~IMv&eq}ZQ%'
++    '{A0Q1V7O}_XWE=%SC{XST0Vl{v-16s{k+6so0<Y6^I<oblGXX#I6%>YQ6f54qh#pbeJo?CXaQ|?u@mn}ytHaa0|pM&'
++    '%1LtQg*jrp4sQM;#@fA;x9}%z;pMvsYC-Q9cI02c^j*%Itzjq5aBV5NYhMMX&6LFIXCc3dC(JP3QK)&tq*~5%toe=k'
++    'bBm6_IA#Zy4lBvwB~$c6Zbj6J&}LW3*)#rOkXWJS`)l&@R5u6~TL2_mkO~CCMDDCEb&@-2rv(G+G_p<$)=97qnspIp'
++    'CDR;|eU!9zAW35ZPH~dMPDFX?aW_w$PDEhxX<fzDCCCXhEzeTtS5EUN*L=kqpm9Co+tdut>H9T>-yj7cs(dnP&d5_7'
++    '7ZQdiFlh~wIvAw$Fz)+dXqpBex-Bt(7tseDf%?qfdN9FiQ880q=qv*IPI#zeLkfjfXB7Cp;Vgo$5-6%wP}Z;)D?uEu'
++    '=njY^I2v-|C<Uy=IZP5TDaej#L@@CHW>@HWA@sz#nS=r_>(b|ho`gwubKUwo0h7+dV20ZF&8&K?z*J*ZsW8Qi-@0=U'
++    '_2|}(qZQX->Pe1kFjIxB!K4)(!elMMQ<fk6^kG&x<Aic7G)=GbhL}WxFtgU|<%E8$*}HAX6Wh^V4{%a=BTgUtBn%-B'
++    'WM-kvxKazu^oEPzE%`brXGC)0x`~!~&kYxH0}TmtoNG7smyu#v-!&++$Ba9G3ye?ndb-o=NhJPsl6^4J=a<M{pPF$!'
++    'OrK*kfr+CTPL~`^&=r&3SRb3yeSNAqi@7RC!*%nOM#7$+tFtaki{`}p&9P~mMbb-3URdSP4Xp?1>t#CAu3tL!@%8oB'
++    'r)R+dj`kD0fa6c}Q(T^z;Ow-j!i#9fJe?G10wNg;(X~$eI)O7y*^^5qT*2u^Sq)CFQH)>90hwl)sgUD|eK1b9^WA+g'
++    'D-MB^0Gr?24kS%Ab*`O=4J|NF_D_A6OCYF`naT6dZlhz?L=LXO?~~NL%VBP1oX?J9hbyhYlrKIjO=sEZ{_5j7IyI}$'
++    '|2mNmQ$tx=iyW@I10yuU7UH_0LCz27f+|h_RwsTtTe}|MymmOZ9?uj77eqW@22;o89!%<BHaGDcT!fh%)NSW`aZ;0u'
++    'qm?&ce*=6*9`xlwUE5bifWN8w0iAWXQPmpI##THSb^+6Sm1>a%d5!L@a+C|q$L7>p!o>bWGoM!Ws-xVbqg)al6}pb{'
++    ')CuCSKSBgJl2|KR&^5Ax0S|d$ePESNP!I{b`7BC2Mu9{~U5Np!EErdj$~9dz210UxVt3rUi46HR8mS)*D@J25<i%*%'
++    'ZZ!Hd$5woTsD3|p4Atvr`IA+u7daQ&a+Xy`xN?aENB4+3CDqr5&9(EB|L#w>FP)@U8K3sPR(aVcICNzh_I3#9)4jk_'
++    'Ru#U`$AA+JGBjHOhejwlfl5rQX~4FI&Rwg<v6ieAM(q=P>Sly#y8cBNSa5mKCJ5u{vL_@QfjmHk)CZJH(AmS4VW%bu'
++    'p~N#N7W+*ZLr;?k<*+7+85ISod(=RD2?I9gKTt{U;+&7WHA!gyF7pWpBazAsf;=+H(mA1z$Q}Ic6F_dEw(j0KcvDnW'
++    '*yDIgs|jF@CwF~3+-Al8$J<C3AM&~H{TRyjO`dY6^@;)(ADVhzi?W@?^+5~T(T8~pgzgSHNMlbBWnVxsD`Dy!rphX<'
++    'qb9mL@3YiV-CirVpEP!qgTu9)cVN4Y!d#ZRbI$7=(WJ}Q<t=DSeNuQ^?AxisH6;f+LTXbb4&(q?Y=iQ<J}^lh?zcND'
++    'MB=1|lWHhAxDH4AGBr*-jgvydq5W3i#QxlF-l5Y;obzLEhx~?q?1$qcN-Y`H4*a}4zfIAv4mS^K$wVDc#B#mLs_|GY'
++    '(2b%u17qdwI#d_Zs@hXabz`MzBEZw3y70RUNu<tia_VPxZ$VQLiT85$`getM25WU6;CvfnwZUa!^=&}m)7y{s-|xcd'
++    '+OvzZhqZUl{+xQ1v+I7!+W5O#8-p5F^D#JEYyN#tN6zZWk<ykUNmzT=Fdb!W9pD^Z^D0iuxjM#R9G%3q%8e5pwR;Uw'
++    'mpZr4n+`r=DUXx9r-ft=anh-Fp2eA^0uG5kJJ%46vF7v+w#<5OUAz-#6i|C}=)ydDejDRH`jF+*Ul<iY-w9>ILmFPy'
++    'hrG!6rthRXM<gs&oeIusxOtTb4_;@uMJ1tA9<jrtHC%hbjlK~`hIfTv6!cH%9o)jn&H56zrcDZB&CftTvUu88UvhxT'
++    '4v2CCK$W*hC#oeUn-S{_J$|t2_pyL+@~lP=B@S1C)n8#yd20t}I=<od;{zQ$KIVg?t*xXmx)VXS*QIld?d_3ZE(IXy'
++    'eXZ<}4+Nt}=X*(09pue9*-PwrU>|THm2=L|PS4+%_Rk-IR?jbRqBuqm7*=9z5IyL8cpixDqe6gVcWf;h4>=YV?nfLh'
++    '^wNmzK2vZa5RXTv5!w+)6~0P6jw;hDaQNp04!ESBeGx1gbWZ{9&h}F_KiT~ttNcX89Z%`Elx}VhCUKAM?cT;@nW!yP'
++    '2PyP6J-TFZs~2L&ne1z_^lJ;W$IJCNeOV5E`i8^S^30>~4<MLfM*Z3jCkfF$?jBkAcZEPM?H*&m;oT$h8s~Oh<1F@|'
++    'VapR^?9y_}W7~g!%R7ZbMSEvkYVTv1;$(Fp@)-rw&M9zdVJw7f#5xw*d!5~M<k8~eKyz23i<8YoM87&)bQZ{9Ak{rz'
++    'j1|l)J~Rc7ily8s$zPsw5ZrqQ5ucc_c(knMG|yywgNYvNzDL^fu&+8Dufkw;2w&(0m^2#>p%M}d6zQ~lP%hH}Os`h;'
++    'J8BP=^^6Uuri~z<s#Z}#K8B{c;B>y-8{?*fL8&|??8Sn=XqWi-N}@k|m@WoBG{K0Cg<+zCi90ZTcsS{EI(}x=ib1I&'
++    'hsS)j4T@-|rNQ7sG_&Pb=s{G@#mgk{I<+RUeS}GUD|#5Vk&397Eja<xqP`-cdk7;`Q!+4CFjY}ga;xPZOlGi<Ti#QP'
++    'xQ5G0ZjDjcF}Zxlw8PpeMx~^L?&rNQK<8nW%Jc#z(GoocBXf05NS9LiIZ5dvI_+!DH>oo>YrZhb&FX27Pke(}WLKP+'
++    'OQ6!zTmqA5HJ3yI(xJ@$Y!lR;ik7V<Ph53X{9D{Xq#_)#E{DJ3oOM<c5~~TAtuU>Re6_Cf%16k%UmQx4-zjUpE^tZp'
++    '3E$Wj$yev7R=yVtnFHU)*N3(K`QgoH2oLr2nxmSYS5d^;5@!M$yXyt5f$fL>l@5hCyujej%Mbd8pH$R-^TS)3iIbkc'
++    'Grl6rKvf}q6Wf+!G?cHuHOu>$NJH^DfBEj9;))Fq*CxK5p={rRBJxz;y0okuhL#K7hGJIeV@>M}hU)cv_0iQt>Soa^'
++    'vXW=gUIjs{R#=q|)r2$Nagn0m>Du5V|0ku+yYfmjr(co=HY}8I=*)L8!|9%CiU+Hd)agzWQEiS^`bYWXvVOx59!@0{'
++    'yXG>$yT9yy{wbk=_FSm*Y@}90%hRDziBR4!wplu;U&Y^Kc`RVG3uqUH8&l7#o`BIAp+>(VkL(2rBM)73&c_@^ghFiE'
++    'J<1s>3=)+Pkyfxc3XQRkIL@q@W2jtLS1q|F&&(`vbyr{9&MDL`h`^N(Ft||F?CEL&7#IxDa=X$IX)Gf_TJWaitwrZ_'
++    '+^b-bZvj7UOa5DK&my153#jxoM&)Twqn}%Il6LhTy0lu^Y3XvObyF)$AlM|~sYQVp)25q(dG>tc0pECqZ=ykVYLL@R'
++    'QenDdF?G5@cKS5IG=CjoqLt1X4I}+Uu_kZMgkf0b(-Ml~P>Y`t%;-36OgW2xqA@q7QnN^%$ZOx5O6=cWWxyS0!;Kkm'
++    'Gu5_v#joIyLr4qvOE`O3eXroOb>h?9N8W{@<Cv2t*UMB4XKmtN@;yDbU*cBVPLt-qdU_4xTXBSf&ZXqc`UN|xCiGR}'
++    '^8c(eGS1XUp*qbkz9)_4$2v8ItE9g|^!fzG`Fs!O?TGW8_pQ~wiRb&~h4;r%DL1gtz7L1ii0r9}8|JMz+@2kr`(xBF'
++    'xINF;8S97d7}J|N{0nqSdb|M#3K5>eN$G``$qAKUsW!d?r<aCPocnLvJH3nKz470aj)r++5p5kMllTBUD?(L06YmD-'
++    'j&`5S6QjV1Q7=$vol7}ZTsqN+(uplSzRM~fPbg!wLc~T5yW#7}!oGejRcVxw4KF>IsXhDFy|bX}CSCfG%Re5!X{Tmd'
++    'iM%k5lC;?~z6M7<zv`yX6=M-&ILSCI8H)%;QX{v?j?n{~TCh1C4{TIfS`)>IEUwtYKovNI;uoxhqf8`Gy}njqYZ*Jy'
++    '$aiJb;;c;{4pRReGLaHgEz6`72Am`4<>@$!GM1a-ypxGED^k>2vVJSdv=-;iD_umM&Iug(5~4|I&J#FkH6oppMhd6('
++    'h_q0p`Ixo9A?Iz@Q?rt;oj7-gIBkgptCom*U6Yi5VF!nb)v5e1(UyLOwKj=ZWIa{3nqjpqi$rhsp|wrC)z+4w)Y%!T'
++    'j&YknigA_RE5=>L%Ol2Z$JKMFkI)`7meP*|#7XJb7*D0&`s{@){omxcH2df+L0piT7uy5E$N$0b@%RQh9gUj3p-vik'
++    'O&w&FV_M7pF3fffW;C#_1#?DYjCFo;Q-_yfx)zazF@@QG(e-Jy^QhBag&4KlX|<x!EpaVQ$Oec|ZfD_xS0LsdpXWRI'
++    'lB8*T$Ds8+OJB?-r+z=)0aM{F!(0w?vR%A4m)-%>S;%T%eSEzIMi}CCoqrDuZ(w^c+QQZ_7cBpSb>3+OI!t`x*jE*j'
++    'qBS!=|BEo`1k9iR`#%7sq!s'
++)
++
++
++@lru_cache(maxsize=1)
++def counter_alphabet():
++    glyphs = json.loads(decompress(b85decode(FLAG_LETTERING)))
++    return {ch: {(int(mask, 16), ratio) for mask, ratio in forms}
++            for ch, forms in glyphs.items()}

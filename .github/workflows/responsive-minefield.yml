@@ -6,7 +6,7 @@ on:
         description: Frozen notebook comparison
         type: choice
         default: responsive-grid
-        options: [responsive-grid, remaining-flags]
+        options: [responsive-grid, remaining-flags, first-numbered-frame]
       mode:
         description: Registered game and player order
         type: choice
@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 28
     env:
-      STUDY_DIR: ${{ inputs.study == 'remaining-flags' && 'benchmarks/pictured-minefield/responsive-grid/remaining-flags' || 'benchmarks/pictured-minefield/responsive-grid' }}
+      STUDY_DIR: ${{ inputs.study == 'first-numbered-frame' && 'benchmarks/pictured-minefield/responsive-grid/remaining-flags/first-numbered-frame' || inputs.study == 'remaining-flags' && 'benchmarks/pictured-minefield/responsive-grid/remaining-flags' || 'benchmarks/pictured-minefield/responsive-grid' }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -68,6 +68,21 @@ jobs:
       - name: Read the original cameras with both counter alphabets
         if: success() && inputs.study == 'remaining-flags' && inputs.mode != 'stock'
         run: python "$STUDY_DIR/counter_probe.py" "$RUNNER_TEMP/game"
+      - name: Compare both alphabets and time the same recorded opening on Linux
+        if: success() && inputs.study == 'first-numbered-frame' && inputs.mode == 'control'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          original="$RUNNER_TEMP/game/staged/source"
+          candidate="$RUNNER_TEMP/game/trial-source"
+          capture="$RUNNER_TEMP/game/captures/c"
+          python "$STUDY_DIR/references.py" "$original" "$candidate" > "$capture/references.json"
+          gh release download pictured-flag-balance-evidence -p 'flag-balance-cameras.tar.zst' -D "$RUNNER_TEMP"
+          file="$RUNNER_TEMP/flag-balance-cameras.tar.zst"
+          sha=$(jq -r '."flag-balance-cameras.tar.zst".sha256' "$STUDY_DIR/../release-assets.json")
+          echo "$sha  $file" | sha256sum -c -
+          tar --zstd -xf "$file" -C "$RUNNER_TEMP" cameras/c/trial/game.tar.gz
+          python "$STUDY_DIR/cold_opening.py" --original "$original" --candidate "$candidate" "$RUNNER_TEMP/cameras/c/trial/game.tar.gz" > "$capture/cold-cpu.json"
       - uses: actions/upload-artifact@v6
         if: always() && inputs.mode != 'stock'
         with:
