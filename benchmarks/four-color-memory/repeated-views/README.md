@@ -23,4 +23,4 @@ python -m pip install -r benchmarks/submission-output/public-roster/owned-reader
 python benchmarks/four-color-memory/repeated-views/verify_evidence.py /tmp/check-repeated-flash-pictures
 ```
 
-[Download the release and original records](https://github.com/lucronn/sdcp/releases/tag/reused-flash-pictures) · [Full ten-minute test of the preceding pictured-flash-sequences release](https://github.com/lucronn/sdcp/issues/94)
+[Download the release and original records](https://github.com/lucronn/sdcp/releases/tag/reused-flash-pictures) · [Full ten-minute test of this release](stock-clock/) · [Full ten-minute test of the preceding pictured-flash-sequences release](https://github.com/lucronn/sdcp/issues/94)
