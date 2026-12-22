@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Turning away from the wall in the August maze
+
+The earlier player spent its whole minute facing a wall. The game gave the revised player the same opening. Turning brought the floor into view at 1 seconds. It walked at 7.8 seconds. The same wall grew from 110 to 126 pixels. The player answered 297 of 299 decisions, missed 2 and recorded 0 action errors. Its camera never showed the exit. [Watch the two players](benchmarks/first-person-maze/turning-away-from-a-wall.mp4#t=0.1) · [Both camera checks](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/first-look-august.json) · [Original recordings](https://github.com/lucronn/sdcp/releases/download/first-person-maze-practice/first-look-august.tar.zst)
+
 ## Following a distant wall out of an April dead end
 
 At 52.2 seconds the older maze player lost its place. Looking at five columns of the original picture showed that it had moved. The same far wall grew from 24 to 27 pixels. The new player kept its route and walked farther. At 58.4 seconds a second walk grew the wall from 32 to 35 pixels.

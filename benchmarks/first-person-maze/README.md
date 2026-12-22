@@ -67,3 +67,7 @@ August opened facing a red and gray wall. The earlier player waited for an entir
 At 52.2 seconds the older maze player lost its place. Looking at five columns of the original picture showed that it had moved. The same far wall grew from 24 to 27 pixels. The new player kept its route and walked farther. At 58.4 seconds a second walk grew the wall from 32 to 35 pixels.
 
 April went from 18 to 22 forward movements recognized in one minute. August opened facing a wall and both players stood still. Each revised run answered 299 of 299 decisions, recorded zero action errors and never saw the exit. [Photographs and results](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/original-strip-games.json) · [Original recordings](https://github.com/lucronn/sdcp/releases/tag/first-person-maze-practice)
+
+## Turning away from the wall in the August maze
+
+The earlier player spent its whole minute facing a wall. The game gave the revised player the same opening. Turning brought the floor into view at 1 seconds. It walked at 7.8 seconds. The same wall grew from 110 to 126 pixels. The player answered 297 of 299 decisions, missed 2 and recorded 0 action errors. Its camera never showed the exit. [Watch the two players](turning-away-from-a-wall.mp4#t=0.1) · [Both camera checks](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/first-look-august.json) · [Original recordings](https://github.com/lucronn/sdcp/releases/download/first-person-maze-practice/first-look-august.tar.zst)
