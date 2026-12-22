@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The same flag on two computers
+
+The same notebook won the same Minesweeper board on Mac in **51.7 seconds** and stopped at **11 of 80 safe squares** on Linux. Linux drew the flag one pixel above my cutoff. Across four unseen Linux boards the release and the candidate opened 11, 69, 1 and 0 squares each. All eight games delivered every scheduled reply. The public release stays in place. [Watch Mac and Linux side by side](benchmarks/pictured-minefield/pennant/four-linux-boards.mp4) · [Jump to the Mac win](benchmarks/pictured-minefield/pennant/four-linux-boards.mp4#t=5.2) · [Four Linux pairs and original records](benchmarks/pictured-minefield/pennant/) · [Registered study](https://github.com/lucronn/sdcp/issues/105)
+
 ## The last flag
 
 The Minesweeper player opened all 80 safe squares in 26.5 seconds. The game had nothing to say. I replayed that board and had a diagnostic mark the 17 mines still missing flags. At **46.7 seconds** the game finally said **YOU WIN!** The practice organizer recorded a zero for both runs. [Watch them side by side](benchmarks/pictured-minefield/flag-finish/last-flag.mp4) · [Jump to the last flag](benchmarks/pictured-minefield/flag-finish/last-flag.mp4#t=25) · [Final game picture](benchmarks/pictured-minefield/flag-finish/first/finish.jpg) · [Measurements and original runs](benchmarks/pictured-minefield/flag-finish/) · [Registered test](https://github.com/lucronn/sdcp/issues/104)

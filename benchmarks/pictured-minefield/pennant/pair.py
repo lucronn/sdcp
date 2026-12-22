@@ -25,11 +25,11 @@ def save(path, data):
     path.write_text(json.dumps(data, indent=2) + "\n")
 
 
-def run(board, root):
+def run(board, root, *, study=HERE, schedule=BOARDS, order=None):
     assert platform.system() == "Linux" and platform.machine() == "x86_64"
     captures = root / "captures"
     captures.mkdir(parents=True, exist_ok=False)
-    pins = read(HERE / "frozen.json")
+    pins = read(study / "frozen.json")
     subprocess.run([sys.executable, HOST / "prepare.py", root / "organizer"], check=True)
     subprocess.run([sys.executable, HERE.parent / "prepare.py", root / "organizer/kit", root / "kit"], check=True)
     package = HERE.parent / "visible-help/practice-source.tar.gz"
@@ -45,8 +45,9 @@ def run(board, root):
         arch=platform.machine(), python=platform.python_version(), chromium=chromium,
         cores=len(os.sched_getaffinity(0)), workflow=os.environ.get("GITHUB_RUN_ID"),
         attempt=os.environ.get("GITHUB_RUN_ATTEMPT"), commit=os.environ.get("GITHUB_SHA")))
-    books = {"release": HERE.parent / "visible-help/trial.ipynb", "trial": HERE / "trial.ipynb"}
-    order = ("release","trial") if board in ("f","h") else ("trial","release")
+    books = {"release": HERE.parent / "visible-help/trial.ipynb", "trial": study / "trial.ipynb"}
+    if order is None:
+        order = ("release","trial") if board in ("f","h") else ("trial","release")
     failures = []
     for role in order:
         book = books[role]
@@ -58,7 +59,7 @@ def run(board, root):
         with (output / "play.log").open("w") as log:
             game = subprocess.run([sys.executable, BENCH / "unfamiliar-paddle/play.py",
                 root / "practice", root / "kit", book, raw, "board-1", "--minutes", "1",
-                "--day", BOARDS[board], "--seed-salt", "pennant-" + board], stdout=log, stderr=subprocess.STDOUT)
+                "--day", schedule[board], "--seed-salt", "pennant-" + board], stdout=log, stderr=subprocess.STDOUT)
         save(output / "launch.json", dict(role=role, started=started, finished=datetime.now(UTC).isoformat(),
             returncode=game.returncode, board=board, notebook=pins[role]))
         if game.returncode:

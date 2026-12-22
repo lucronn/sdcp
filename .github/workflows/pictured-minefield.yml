@@ -56,6 +56,15 @@ jobs:
         run: |
           python check_finish.py
           python film.py --check
+      - name: Verify the flags and endings on the four live Linux boards
+        working-directory: benchmarks/pictured-minefield/pennant
+        run: |
+          python rebuild.py
+          python controls.py
+          python measure.py calibration
+          python measure.py
+          python portability.py
+          python film.py --check
   linux-replay:
     name: Replay the frozen players on native x86-64 Linux
     runs-on: ubuntu-24.04
