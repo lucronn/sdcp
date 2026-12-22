@@ -1,6 +1,6 @@
 # The four-game clock on two Linux machines
 
-I ran the released notebook through four ten-minute games on each of two Linux machines. **1 of four games** met every timing and input requirement on x86-64 and **1 of four** on ARM64.
+I ran the released notebook on two Linux machines. Each had ten minutes of game time per game. **Off Line was the only one of four games to finish on both machines.**
 
 x86-64 applied 8,616 of the 11,996 scheduled replies. ARM64 applied 9,456 of the 11,996 scheduled replies.
 
@@ -19,14 +19,9 @@ The organizer returned no game score in any of the eight runs and wrote 0.0 in e
 
 Every game needed 600 seconds of game time, all 12,000 pictures and at least 99% of its 2,999 replies. The test also required clean input delivery, no game retry and one healthy participant. Each machine ran both normal notebook saves and wrote the expected placeholder in both.
 
-## Run details
+## Where the clocks ran out
 
-- **x86-64 · Blarglike**. Duration differs from registry. wall cap reached or unverified. fewer than 99% of scheduled decisions have an applied reply. organizer did not draw every scheduled frame.
-- **x86-64 · Cavebots**. Duration differs from registry. wall cap reached or unverified. fewer than 99% of scheduled decisions have an applied reply. organizer did not draw every scheduled frame.
-- **x86-64 · Asteroid Capitalist**. Duration differs from registry. wall cap reached or unverified. fewer than 99% of scheduled decisions have an applied reply. organizer did not draw every scheduled frame.
-- **ARM64 · Blarglike**. Duration differs from registry. wall cap reached or unverified. fewer than 99% of scheduled decisions have an applied reply. organizer did not draw every scheduled frame.
-- **ARM64 · Cavebots**. Duration differs from registry. wall cap reached or unverified. fewer than 99% of scheduled decisions have an applied reply. organizer did not draw every scheduled frame.
-- **ARM64 · Asteroid Capitalist**. Duration differs from registry. wall cap reached or unverified. fewer than 99% of scheduled decisions have an applied reply. organizer did not draw every scheduled frame.
+Off Line drew every frame and answered every turn on both four-core hosts. Each of the other three games reached the organizer’s wall-time limit. Blarglike had the largest gap between the two machines. In the time allowed, it played 342 seconds on x86-64 and 420.65 seconds on ARM64. Both participants recorded zero callback errors and every game recorded zero input timeouts.
 
 ![Real time per game minute for the earlier and current runs](clocks.png)
 

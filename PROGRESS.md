@@ -4,7 +4,7 @@
 
 ## The four-game clock on two Linux machines
 
-I ran the released notebook through four ten-minute games on each of two Linux machines. **1 of four games** met every timing and input requirement on x86-64 and **1 of four** on ARM64. x86-64 applied 8,616 of the 11,996 scheduled replies. ARM64 applied 9,456 of the 11,996 scheduled replies. [All eight runs and original organizer files](benchmarks/submission-output/public-roster/hosted-linux/) · [Test registered before play](https://github.com/lucronn/sdcp/issues/94#issuecomment-7929963608)
+I ran four games on two Linux machines. **Only Off Line finished its full ten minutes on both.** The other three hit the organizer’s time limit on each machine. A minute of Blarglike took **139 real seconds on x86-64 and 113 on ARM64**. The hosts delivered 8,616 and 9,456 of 11,996 scheduled replies, respectively. Both runs recorded zero notebook callback errors. [All eight runs and original organizer files](benchmarks/submission-output/public-roster/hosted-linux/) · [Test registered before play](https://github.com/lucronn/sdcp/issues/94#issuecomment-7929963608)
 
 ![Real seconds needed for one game minute on each of the three measured hosts](benchmarks/submission-output/public-roster/hosted-linux/clocks.png)
 
