@@ -4,7 +4,7 @@
 
 ## Timing the first real reply on six April starts
 
-All six 15-second organizer attempts ran. 3 of the three pairs received identical opening pictures and returned identical first moves. On those matched pairs the median first reply went from **64.9 to 54.2 ms**. Time inside the player went from 62.6 to 51.8 ms. The old notebook received the next scheduled decision in 3 of 3 attempts and the revised one in 3 of 3. [Each request, reply and later control](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/opening-bounds/first-reply-april.json) · [Six original organizer recordings](https://github.com/lucronn/sdcp/releases/download/first-person-maze-practice/six-april-opening-clocks.tar.zst)
+All six 15-second organizer attempts ran. 3 of the three pairs received identical opening pictures and returned identical first moves. On those matched pairs the median first reply went from **64.9 to 54.2 ms**. Time inside the player went from 62.6 to 51.8 ms. The old notebook received the next scheduled decision in 3 of 3 attempts and the revised one in 3 of 3. The revised first reply was faster in 2 of 3 pairs. In pair 2 it went from 56.2 to 106.6 ms. [Each request, reply and later control](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/opening-bounds/first-reply-april.json) · [Six original organizer recordings](https://github.com/lucronn/sdcp/releases/download/first-person-maze-practice/six-april-opening-clocks.tar.zst)
 
 ## Finding the maze borders on the first picture
 
