@@ -53,6 +53,8 @@ def course(folder,name,reader):
         row['complete'] = row['clean'] and row['drawn']==900 and clock_clean(game)
         row['keys'] = control_receipts(path,cfg['hold'])
         row['first_flight_gates'] = row['attempts_with_crossings'].get(1,0)
+        # JSON object keys are strings in the archived scorecard.
+        row['attempts_with_crossings'] = {str(attempt): count for attempt,count in row['attempts_with_crossings'].items()}
         row['best'] = row['peak_score']['score'] if row['peak_score'] else None
         rows[role] = row
     old,new = rows.values()
