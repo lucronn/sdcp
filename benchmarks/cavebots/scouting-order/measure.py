@@ -25,10 +25,11 @@ def stock_brief(info):
 
 def opening_tiles(folder, turns):
     frames = []
+    by_frame = {row["frame"]: row for row in turns}
     for tick in (16, 20):
-        row = turns[tick // 4 - 1]
+        row = by_frame[tick]
         assert row["frame"] == tick and row["cave_scene"] == "battle"
-        assert not any(t.get("dig_click") for t in turns[:tick // 4])
+        assert not any(t.get("dig_click") for t in turns if t["frame"] <= tick)
         with Image.open(folder / "pictures" / (row["image_sha256"] + ".jpg")) as image:
             image.draft("RGB", (480, 270))
             board = image.convert("RGB").resize((960, 540), Image.Resampling.BILINEAR)
@@ -39,7 +40,15 @@ def opening_tiles(folder, turns):
 
 def first_different(turns, packets):
     shared = True
-    for a, b, pa, pb in zip(*turns, *packets, strict=True):
+    previous = 0
+    for tick in sorted(turns[0].keys() | turns[1].keys()):
+        shared = shared and tick == previous + 4
+        previous = tick
+        if tick not in turns[0] or tick not in turns[1]:
+            shared = False
+            continue
+        a, b = (arm[tick] for arm in turns)
+        pa, pb = (arm[tick] for arm in packets)
         same_packet = pa["recent"] == pb["recent"] and pa["held"] == pb["held"]
         shared = shared and same_packet
         if (a["tool"], a["params"]) != (b["tool"], b["params"]):
@@ -60,9 +69,10 @@ def previous_generator_label(folder, packets, change):
         return None
     params = change["trial"]["params"]
     target = [params["x"], params["y"]]
-    width, height = (packets[0]["info"][key] for key in ("width", "height"))
+    width, height = (packets[min(packets)]["info"][key] for key in ("width", "height"))
     point = (round(target[0] * 960 / width), round(target[1] * 540 / height))
-    for packet in reversed(packets[:change["frame"] // 4 - 1]):
+    for tick in sorted((t for t in packets if t < change["frame"]), reverse=True):
+        packet = packets[tick]
         if packet["held"].get("pointer") != target:
             continue
         picture = (folder / "pictures" / (packet["image"] + ".jpg")).read_bytes()
@@ -88,19 +98,39 @@ def measure(root, full):
                                      stock_brief, history.observe)
             episode = read(folder / "practice.json")
             game, = read(folder / "gga_run_details.json")["per_game_results"]
-            assert score["clean"] and game["steps"] == score["turns"] == duration * 5 - 1
-            assert game["render_stats"]["input_timeouts"] == 0 and game["elapsed_s"] == duration
-            assert game["picture_stats"]["drawn"] == duration * 20 and episode["raw_score"] == score["raw_score"]
+            assert game["steps"] == score["turns"] == game["cadence_stats"]["replies"]
+            if not full:
+                assert score["clean"] and score["turns"] == duration * 5 - 1
+            full_delivery = (game["render_stats"]["input_timeouts"] == 0 and game["elapsed_s"] == duration
+                             and game["picture_stats"]["drawn"] == duration * 20)
+            if full:
+                score["clean"] = score["clean"] and full_delivery
+            else:
+                assert full_delivery
+            assert episode["raw_score"] == score["raw_score"]
             rows = [json.loads(line) for line in (folder / "turns.jsonl").read_bytes().splitlines()]
-            turns.append(rows)
-            packets.append(read(folder / "pictures.json"))
+            by_frame = {row["frame"]: row for row in rows}
+            observed = {p["frame"]: p for p in read(folder / "pictures.json")}
+            expected = set(range(4, duration * 20, 4))
+            assert by_frame.keys() == observed.keys() and by_frame.keys() <= expected
+            assert len(by_frame) == len(rows)
+            turns.append(by_frame)
+            packets.append(observed)
+            if full:
+                missing = sorted(expected - by_frame.keys())
+                score["delivery"] = dict(scheduled_turns=len(expected), missing_turn_frames=missing,
+                                         unavailable_camera_frames=[t for f in missing for t in range(f - 3, f + 1)],
+                                         drawn_frames=game["picture_stats"]["drawn"], late_replies=game["cadence_stats"]["behind"],
+                                         input_timeouts=game["render_stats"]["input_timeouts"])
+                if missing:
+                    assert not score["clean"]
             tiles.append(opening_tiles(folder, rows))
             score["first_dig_s"] = score["dig_frames"][0] / 20 if score["dig_frames"] else None
             score["first_purchase_s"] = first_purchase(score)
             score["printed_defeat_s"] = max((item["card"]["duration_s"] for item in history.dialogs), default=None)
             assert score["printed_defeat_s"] == episode["cave_survival"]["best_displayed_defeat_duration_s"]
             score["last_scene"] = history.segments[-1]["scene"]
-            score["opening_battle"] = rows[3]["image_sha256"]
+            score["opening_battle"] = by_frame[16]["image_sha256"]
             arms[role] = score
         old, new = arms["released"], arms["trial"]
         assert old["seed"] == new["seed"] and old["opening_battle"] == new["opening_battle"]
@@ -108,10 +138,12 @@ def measure(root, full):
         boards[name] = tiles[0]
         change = first_different(turns, packets)
         label = previous_generator_label(root / (prefix + "trial"), packets[1], change)
-        matching_controls = sum((a["tool"], a["params"]) == (b["tool"], b["params"])
-                                for a, b in zip(*turns, strict=True))
-        matching_pictures = sum(x == y for a, b in zip(*packets, strict=True)
-                                for x, y in zip(a["recent"], b["recent"], strict=True))
+        shared_ticks = sorted(turns[0].keys() & turns[1].keys())
+        common_controls = ((turns[0][t], turns[1][t]) for t in shared_ticks)
+        matching_controls = sum((a["tool"], a["params"]) == (b["tool"], b["params"]) for a, b in common_controls)
+        matching_pictures = sum(
+            a == b for t in shared_ticks for a, b in zip(packets[0][t]["recent"], packets[1][t]["recent"], strict=True)
+        )
         pairs[name] = dict(**arms, first_different=change, previous_label=label,
                            matching_controls=matching_controls, matching_camera_frames=matching_pictures,
                            dig_gain_s=gain(old["first_dig_s"], new["first_dig_s"]),
@@ -129,7 +161,8 @@ def measure(root, full):
     else:
         benefit = any(value is not None and value >= 1 for pair in pairs.values()
                       for value in (pair["dig_gain_s"], pair["purchase_gain_s"]))
-    return dict(game_seconds=duration, pairs=pairs, different_stable_tiles=differences, advance=kept_outcomes and benefit)
+    clean = all(pair[role]["clean"] for pair in pairs.values() for role in ("released", "trial"))
+    return dict(game_seconds=duration, pairs=pairs, different_stable_tiles=differences, advance=clean and kept_outcomes and benefit)
 
 
 if __name__ == "__main__":

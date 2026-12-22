@@ -13,6 +13,19 @@ sys.path.insert(0, str(HERE.parents[1] / "maze-control-clock"))
 from verify import digest, fetch, unpack
 
 
+def check_short_openings(games):
+    for arm in ("aug-released", "aug-trial", "nov-released", "nov-trial"):
+        short, full = games / arm, games / ("full-" + arm)
+        sample, complete = [json.loads((folder / "pictures.json").read_bytes()) for folder in (short, full)]
+        assert len(sample) == 449
+        for left, right in zip(sample, complete[:len(sample)], strict=True):
+            assert (left["frame"], left["recent"]) == (right["frame"], right["recent"])
+        rows = [[json.loads(line) for line in (folder / "turns.jsonl").read_bytes().splitlines()]
+                for folder in (short, full)]
+        for left, right in zip(rows[0], rows[1][:len(sample)], strict=True):
+            assert (left["frame"], left["tool"], left["params"]) == (right["frame"], right["tool"], right["params"])
+
+
 def check(root):
     root.mkdir(parents=True, exist_ok=True)
     pins = json.loads((HERE / "identity.json").read_bytes())
@@ -37,13 +50,18 @@ def check(root):
         (source / "agent.py").write_bytes(released_agent)
         games = root / "games"
         for name, row in inventory.items():
-            archive = fetch(root, "mine-scouting-evidence", row["name"], row["sha256"])
+            archive = fetch(root, row.get("tag", "mine-scouting-evidence"), row["name"], row["sha256"])
             assert archive.stat().st_size == row["bytes"]
             unpack(archive, games / name)
             assert len(list((games / name / "pictures").glob("*.jpg"))) == row["distinct_jpegs"]
         subprocess.run([sys.executable, HERE / "measure.py", games, source], check=True)
         if (HERE / "full-results.json").is_file():
+            check_short_openings(games)
             subprocess.run([sys.executable, HERE / "measure.py", games, source, "--full"], check=True)
+            from full_recordings import recording
+            for name, receipt in json.loads((HERE / "full-recordings.json").read_bytes()).items():
+                movie = fetch(root, inventory[name]["tag"], receipt["name"], receipt["sha256"])
+                assert recording(games / name, movie, check_only=True) == receipt
 
 
 if __name__ == "__main__":

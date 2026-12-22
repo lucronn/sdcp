@@ -2,6 +2,14 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Four ten-minute games in the mine
+
+The short scouting trial bought its second generator 28.2 seconds sooner. I gave each player ten minutes on each of two maps. On the August map the trial dug **94 blocks** and bought **10 buildings**. The released player dug 71 and bought three. On the November map both dug 104 and bought 15. [Watch the games side by side](benchmarks/cavebots/scouting-order/the-full-shift.mp4) · [See the final counts](benchmarks/cavebots/scouting-order/the-full-shift.mp4#t=29.6)
+
+All four games ended with the base still on screen. The August baseline missed two of its 2,999 scheduled turns, so the comparison fell short of the release criteria. I kept the released notebook. [See the camera gap](benchmarks/cavebots/scouting-order/the-full-shift.mp4#t=12.8) · [Scorecards and original files](benchmarks/cavebots/scouting-order/#the-ten-minute-games)
+
+Watch the full games at their original speed. [August released](https://github.com/lucronn/sdcp/releases/download/mine-scouting-full-games/cavebots-august-released-full-game.mp4) · [August trial](https://github.com/lucronn/sdcp/releases/download/mine-scouting-full-games/cavebots-august-scouting-trial-full-game.mp4) · [November released](https://github.com/lucronn/sdcp/releases/download/mine-scouting-full-games/cavebots-november-released-full-game.mp4) · [November trial](https://github.com/lucronn/sdcp/releases/download/mine-scouting-full-games/cavebots-november-scouting-trial-full-game.mp4)
+
 ## A second generator 28 seconds sooner
 
 Both Cavebots players had already seen the words “Contains Generator bot.” The released player went to inspect one more robot. The trial started digging. On the August map it paid for its second generator at **29.0 seconds**, down from **57.2**, and dug 18 blocks to the release’s 17. [Watch both games](benchmarks/cavebots/scouting-order/mine-or-scout.mp4) · [See the tooltip](benchmarks/cavebots/scouting-order/mine-or-scout.mp4#t=1.5) · [Compare the two payments](benchmarks/cavebots/scouting-order/mine-or-scout.mp4#t=13)

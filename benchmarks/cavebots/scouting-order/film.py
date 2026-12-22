@@ -2,40 +2,13 @@
 
 import argparse
 from bisect import bisect_right
-from functools import lru_cache
 import json
 from pathlib import Path
 import subprocess
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw
 
-HERE = Path(__file__).resolve().parent
-FONT = HERE.parents[2] / "site/fonts"
-FPS = 10
-SIZE = (1280, 720)
-INK, DIM, PAPER = "#eff3f4", "#aac0c5", "#122329"
-COLORS = ("#ffdb84", "#87e8dd")
-
-
-@lru_cache
-def font(size, bold=False):
-    return ImageFont.truetype(str(FONT / ("dm-sans-bold.ttf" if bold else "dm-sans.ttf")), size)
-
-
-def read(path):
-    return json.loads(path.read_bytes())
-
-
-class Run:
-    def __init__(self, folder, result):
-        self.folder = folder
-        self.result = result
-        packets = read(folder / "pictures.json")
-        self.frames = {round(time * 20): key for packet in packets for time, key in packet["recent"]}
-
-    def picture(self, tick):
-        with Image.open(self.folder / "pictures" / (self.frames[tick] + ".jpg")) as image:
-            return image.convert("RGB")
+from scouting_video import COLORS, DIM, FPS, HERE, INK, PAPER, SIZE, Run, font, read
 
 
 def render(root, output):

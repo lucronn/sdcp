@@ -7,17 +7,24 @@ import subprocess
 import tarfile
 
 
+def frame_clock(packets, *, allow_gaps=False):
+    clock = {}
+    for packet in packets:
+        for time, key in packet["recent"]:
+            tick = round(time * 20)
+            if abs(tick - time * 20) > 1e-5 or clock.setdefault(tick, key) != key:
+                raise ValueError("The organizer clock or delivered picture differs")
+    if not clock or min(clock) < 1:
+        raise ValueError("Expected positive organizer camera ticks")
+    if not allow_gaps and len(clock) != max(clock):
+        raise ValueError("The game film has gaps in its original pictured frames")
+    return clock
+
+
 def render(archive, output):
     with tarfile.open(archive) as bundle:
         packets = json.load(bundle.extractfile("pictures.json"))
-        clock = {}
-        for packet in packets:
-            for time, key in packet["recent"]:
-                tick = round(time * 20)
-                if abs(tick - time * 20) > 1e-5 or clock.setdefault(tick, key) != key:
-                    raise ValueError("The organizer clock or delivered picture differs")
-        if not clock or sorted(clock) != list(range(1, max(clock) + 1)):
-            raise ValueError("The game film has gaps in its original pictured frames")
+        clock = frame_clock(packets)
         data = {}
         for member in bundle:
             if member.isfile() and member.name.startswith("pictures/"):
