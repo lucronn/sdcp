@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Checking post-win controls in a live April maze game
+
+Earlier player had 0 green frames and no verified finish. It missed 16 decisions and recorded 0 action errors. Result-aware player finished in **2:00.550** on the game clock and sent **0** further movement commands. It missed 0 decisions and recorded 0 action errors. After replaying the completed round, a different real opening camera made the same player turn to find the floor. [Watch the revised finish](benchmarks/first-person-maze/result-aware-april.mp4#t=0.1) · [Both scorecards](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/live-result-screen.json) · [Both complete recordings](https://github.com/lucronn/sdcp/releases/download/first-person-maze-practice/wait-after-winning-april.tar.zst)
+
 ## Original player on the full December maze
 
 The ten-minute camera contained 0 green sightings and no verified finish.  The organizer delivered 2,989 of 2,999 decisions and recorded 0 action errors. [Recorded result](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/full-remembered-a-finish.json) · [Original camera](https://github.com/lucronn/sdcp/releases/download/first-person-maze-practice/original-full-december.tar.zst)
