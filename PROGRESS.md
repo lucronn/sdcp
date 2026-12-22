@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Checking the exact lower playfield crops on native Ubuntu
+
+December used **43.8% less decision CPU**. The 95th percentile moved from 5.362 to 2.649 ms, with all 2,998 actions unchanged. February used **49.0% less decision CPU**. The 95th percentile moved from 6.118 to 2.587 ms, with all 2,998 actions unchanged. The 685-test suite, both organizer save layouts and the four stock games passed on Ubuntu. [Native scores and samples](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/floor-crop/ubuntu.json) · [Ubuntu jobs](https://github.com/lucronn/sdcp/actions/runs/51195169480)
+
 ## Two first attempts at the unopened March maze
 
 Earlier notebook finished in **1:19.450**, with 2,988 recorded decisions, 11 missed slots and 0 action errors. [Original earlier notebook camera](https://github.com/lucronn/sdcp/releases/download/first-person-maze-practice/march-first-native-wall.tar.zst) Doorway notebook finished in **1:19.450**, with 2,993 recorded decisions, 6 missed slots and 0 action errors. [Original doorway notebook camera](https://github.com/lucronn/sdcp/releases/download/first-person-maze-practice/march-first-doorway.tar.zst) The two first attempts matched on 2,982 of 2,982 shared controls and 11,928 of 11,928 shared frames. The doorway notebook used 0 sideways controls. [Scores and original camera checks](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/center-doorway/march-first-attempts.json)
