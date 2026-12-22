@@ -13,6 +13,8 @@ The participant uses the written controls, identifies the small colored player a
 
 ## Reproduce the results
 
+A [second, independently written Frogger game](transfer/) tests whether the player can use the same skill on different artwork and traffic.
+
 Download the [five original games and notebooks](https://github.com/lucronn/sdcp/releases/download/moving-lanes-evidence/crossing-original-games.tar.zst). The archive is 9,607,181 bytes, SHA-256 `0d4605d5f9dc221f445be38071d9767542143fb8ad6ac4231d56175d5e527800`. Extract it with Zstandard and tar. From this directory, run the following with Python 3.12, NumPy and Pillow.
 
 ```sh
