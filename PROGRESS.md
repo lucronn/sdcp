@@ -10,7 +10,7 @@ Both notebooks used the same maze player. In the timed maze the released noteboo
 
 All four runs received the turn that went missing in the original test. The first trial’s 186 ms delay is still unexplained. [Jump to the fourth-game clocks](benchmarks/thrust-flight/control-table/circuit/four-games-in-stock-order.mp4#t=16) · [Results and original records](benchmarks/thrust-flight/control-table/circuit/) · [Registered comparison](https://github.com/lucronn/sdcp/issues/125)
 
-The Linux comparison runs both notebooks through the same four games on one fresh x86-64 worker. [Hosted games and scorecards](https://github.com/lucronn/sdcp/actions/runs/51020240504)
+On a fresh x86-64 Linux worker, **both notebooks answered all 596 turns**. Every control, every decision picture and all four game outcomes matched between the two runs. [Linux scorecards and downloads](https://github.com/lucronn/sdcp/releases/tag/stock-linux-table-pair) · [Hosted run](https://github.com/lucronn/sdcp/actions/runs/51020240504)
 
 ## Flying from the manual
 

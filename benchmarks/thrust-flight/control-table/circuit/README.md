@@ -45,7 +45,16 @@ Cavebots reports the longest confirmed stretch of active play. Asteroid Capitali
 
 ## The same pair on Linux
 
-The Linux comparison runs both notebooks through the same four games on one fresh x86-64 worker. [Hosted games and scorecards](https://github.com/lucronn/sdcp/actions/runs/51020240504) · [Run order and scope](linux-registration.md)
+On the fresh Linux worker the release answered **596 of 596** turns and the trial answered **596 of 596**. The two runs matched on 596 controls and 596 decision pictures.
+
+| Game | Released replies | Trial replies | Matching pictures | On-screen outcome, released / trial |
+| --- | ---: | ---: | ---: | --- |
+| Off Line | 149 | 149 | 149 | 119 / 119 points |
+| Blarglike | 149 | 149 | 149 | 20 / 20 points |
+| Cavebots | 149 | 149 | 149 | ≥ 29.0 / ≥ 29.0 seconds |
+| Asteroid Capitalist | 149 | 149 | 149 | 540 / 540 dollars |
+
+[Original records](https://github.com/lucronn/sdcp/releases/tag/stock-linux-table-pair) · [Hosted run](https://github.com/lucronn/sdcp/actions/runs/51020240504) · [Reply-by-reply measurements](linux-results.json)
 
 ## Reproduce
 
