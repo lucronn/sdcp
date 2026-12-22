@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Across the road on two different traffic patterns
+
+On the first course the player watched the cars, crossed four traffic lanes and reached the middle pavement at **28.75 game seconds**. I froze the notebook before the next course. With different traffic it crossed the road in **12.35 seconds** and rode platforms three lanes into the river by **15.15 seconds**. Neither recording shows a bridge arrival. [Watch the seven-second fresh-course replay](benchmarks/moving-lanes/transfer/fresh-road-and-river.mp4#t=0.2) · [First road crossing](benchmarks/moving-lanes/transfer/from-road-to-river.mp4#t=0.2) · [Scorecards and original games](benchmarks/moving-lanes/transfer/)
+
 ## Across traffic and water in 8.85 seconds
 
 The released player stayed on the starting bank whenever it was visible. The candidate used consecutive game pictures to time its hops and reached the far bank in **8.85 seconds**. Both players answered every one of the 149 turns. A second viewport and different instructions produced the same crossing on the same traffic pattern. [Watch the 11-second comparison](benchmarks/moving-lanes/crossing-the-lanes.mp4#t=0.3) · [See the landing](benchmarks/moving-lanes/crossing-the-lanes.mp4#t=9) · [Original games and scorecards](benchmarks/moving-lanes/)

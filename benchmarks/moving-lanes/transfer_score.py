@@ -68,7 +68,7 @@ def locate(mask, shapes):
     return found[0] if len(found) == 1 else None
 
 
-def score(root, identity):
+def score(root, identity, turning=None):
     practice = json.loads((root / "practice.json").read_bytes())
     result, = json.loads((root / "gga_run_details.json").read_bytes())["per_game_results"]
     packets = json.loads((root / "pictures.json").read_bytes())
@@ -92,6 +92,11 @@ def score(root, identity):
         return content
 
     shapes = templates(jpeg(photos[min(photos)]))
+    if turning is not None:
+        # The released camera shows the frog halfway through a turn on the bank.
+        # Match turns in either direction without treating a second shape as a frog.
+        turns_on_bank = templates(turning)
+        shapes = np.concatenate([shapes, turns_on_bank, turns_on_bank[:, :, ::-1]])
     observations = {}
     for digest in set(photos.values()):
         mask, banner = decode(jpeg(digest))
@@ -155,5 +160,7 @@ if __name__ == "__main__":
     cli = ArgumentParser(description=__doc__)
     cli.add_argument("root", type=Path)
     cli.add_argument("notebook")
+    cli.add_argument("--turning", type=Path, help="Original starting-bank photo of a frog turning")
     args = cli.parse_args()
-    print(json.dumps(score(args.root, args.notebook), indent=2))
+    turning = args.turning.read_bytes() if args.turning else None
+    print(json.dumps(score(args.root, args.notebook, turning), indent=2))

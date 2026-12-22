@@ -1,4 +1,25 @@
-# Four lanes on a different Frogger game
+# Crossing traffic in a different Frogger game
+
+The latest trial watches for a repeat in each traffic lane. When the same line of cars reappears, earlier pictures can show which vehicle will enter from the edge next. The player measures how long its frog takes to change lanes, then checks the gaps it needs for a route to the pavement. [Frozen notebook and review criteria](https://github.com/lucronn/sdcp/issues/143#issuecomment-7965383506)
+
+| Course | Middle pavement | Furthest confirmed position | Decisions |
+| --- | ---: | --- | ---: |
+| December, development | 28.75 s | First river platform | 148/149 |
+| March, frozen first attempt | 12.35 s | Third river lane at 15.15 s | 149/149 |
+
+The March and December cameras already showed different traffic on all four road lanes before the first control. On the fresh course the player reached the third river lane, with two water lanes still ahead of the bridge. The earlier crossing notebook reached the first traffic lane from the identical starting picture. No notebook reached the bridge. The frozen participant also passed all 627 source tests after its six native helpers were installed. [Fresh-course replay](fresh-road-and-river.mp4#t=0.2) · [December replay](from-road-to-river.mp4#t=0.2) · [All six games and opening traffic measurements](road-and-river.json) · [Participant](moving_lanes.py) · [Lane tests](test_moving_lanes.py)
+
+The December player missed the decision at 0.40 seconds, while on the starting bank. Every frame of its later road crossing was delivered. Three intermediate turns of the frog gave the first outline matcher no position. The released player's own 0.45-second picture shows the same pose while turning on the bank. The second reading also matches that outline and its mirror. It still requires a unique frog and an unbroken path through consecutive pictures. The turning picture and the notebook were fixed before the March game. [Calibration picture](turning-on-the-bank.jpg) · [Scorer](../transfer_score.py)
+
+The incoming-traffic forecasts also have measurable errors. On the original 30-second parked-frog recording, 76 of 3,555 sampled positions marked safe contained a vehicle 0.8 seconds later. At 2.4 seconds it was 618 of 9,756. These counts cover projected gaps outside the previous camera boundary. Each comparison uses a later, withheld picture. [All three forecast horizons](incoming-traffic.json) · [Comparison code](check_incoming_traffic.py)
+
+Download and extract the [six original trials and five tested notebooks](https://github.com/lucronn/sdcp/releases/download/moving-lanes-evidence/observed-traffic-games.tar.zst). Each trial has its original JPEGs, actions, Parquet and organizer reports. With Python 3.12, NumPy and Pillow, reproduce the results from this directory. [Archive size and checksum](road-and-river-archive.json)
+
+```sh
+python check_games.py /path/to/extracted-archive --check road-and-river.json
+```
+
+## First attempts
 
 The notebook that crossed the first Frogger course made the same 149 moves as the release on this one. Its instructions said “across” and “bridge”, and its crossing routine missed that wording. Its original screen reader also expected a plain, high-contrast playfield. This game draws cars, logs and frogs with textured sprites. [Original game](https://github.com/y2kiah/frogger/tree/1e279d1c58bb0e2d1431913a76090f89820d962e) · [First course and replay](../)
 
@@ -11,7 +32,7 @@ All four first attempts used the same December course, starting picture, control
 | First textured-board reader | First traffic lane | 3.65 s |
 | Revised hop timing | Fourth traffic lane | No banner during the recording |
 
-The referee learns the live frog's outline from the opening picture, allows for rotation and follows its position through consecutive frames. A landing must be within six screen pixels of the row center. A missing or ambiguous frog breaks the chain. Two consecutive pictures with the Game Over lettering end scoring at the first banner frame. An earlier color-only reading credited the baselines with the first road lane. It could count green marks left by a collision. The stricter check confirms neither baseline made a continuous landing there. All four attempts ended with zero confirmed middle-bank and bridge arrivals, so the registered test on a second seed remains pending. [Referee](../transfer_score.py) · [Registered criteria](https://github.com/lucronn/sdcp/issues/143#issuecomment-7965026279)
+The original referee learns the live frog's outline from the opening picture, allows for rotation and follows its position through consecutive frames. A landing must be within six screen pixels of the row center. A missing or ambiguous frog breaks the chain. Two consecutive pictures with the Game Over lettering end scoring at the first banner frame. An earlier color-only reading credited the baselines with the first road lane. It could count green marks left by a collision. The opening-outline check confirms neither baseline made a continuous landing there. All four early attempts ended with zero confirmed middle-bank and bridge arrivals. [Referee](../transfer_score.py) · [Registered criteria](https://github.com/lucronn/sdcp/issues/143#issuecomment-7965026279)
 
 Download and extract the [four original recordings and tested notebooks](https://github.com/lucronn/sdcp/releases/download/moving-lanes-evidence/independent-crossing-games.tar.zst). The scorecard includes the archive size and SHA-256. To reproduce a run from the game directory, pass its path and the corresponding notebook hash from the scorecard to the referee.
 
