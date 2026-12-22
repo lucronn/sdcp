@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Checking the August fix on the October maze
+
+The revised player finished October in **3:17.900**. It sent 0 controls on the result screen. The earlier side-wall notebook finished this layout in 3:18.900. The same revised notebook finished August in 2:40.700 and waited on all 2,269 remaining decisions. [Both October camera comparisons](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/turn-release-october-transfer.json) · [Full October result](https://github.com/lucronn/sdcp/issues/144#issuecomment-7970292321) · [Watch the August finish](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/full-settled-f-finish.mp4)
+
 ## Turn-release player finishes the October maze in 3:17.900
 
 The game printed **3:17.900** after the player reached green. The first green patch appeared at 181.85 seconds on the organizer clock, and the results screen arrived at 182.95 seconds. The full camera download reproduced the finish and both printed times. The player sent 0 further forward controls on the results screen. The organizer delivered 1,198 of 1,199 decisions and recorded 0 action errors. [Watch the finish](benchmarks/first-person-maze/settled-h-finish.mp4#t=0.1) · [Recorded result](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/settled-h-finish.json) · [Original camera](https://github.com/lucronn/sdcp/releases/download/first-person-maze-practice/turn-release-october.tar.zst)
