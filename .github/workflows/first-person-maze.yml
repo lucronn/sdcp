@@ -13,6 +13,7 @@ on:
           - returning-width
           - floor-crop
           - doorway-floor-crop
+          - opening-bounds
       clock:
         description: Registered games or one full course
         type: choice
@@ -33,7 +34,7 @@ jobs:
         course: >-
           ${{ fromJSON(inputs.clock == 'full-may' && '["k"]'
               || inputs.clock == 'full-april' && '["c"]'
-              || inputs.player == 'doorway-floor-crop' && '["a","b","c"]'
+              || (inputs.player == 'doorway-floor-crop' || inputs.player == 'opening-bounds') && '["a","b","c"]'
               || (inputs.player == 'returning-width' || inputs.player == 'floor-crop') && '["a","b"]'
               || '["paired"]') }}
     runs-on: ubuntu-24.04
@@ -50,6 +51,7 @@ jobs:
             /benchmarks/first-person-maze/returning-width/
             /benchmarks/first-person-maze/floor-crop/
             /benchmarks/first-person-maze/doorway-floor-crop/
+            /benchmarks/first-person-maze/opening-bounds/
             /benchmarks/first-person-maze/return-build.json
             /benchmarks/first-person-maze/wait-for-turn-release.patch
             /benchmarks/first-person-maze/measure-returning-passage.patch

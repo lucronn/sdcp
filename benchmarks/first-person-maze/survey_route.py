@@ -20,7 +20,7 @@ def trace(source, notebook, game, *, closed_views=None):
     result_build = Path(__file__).with_name("result-build.json")
     if result_build.is_file():
         known.update(record["notebook"] for record in json.loads(result_build.read_bytes())["builds"].values())
-    for candidate in ("nearer-wall", "center-doorway", "floor-crop", "doorway-floor-crop"):
+    for candidate in ("nearer-wall", "center-doorway", "floor-crop", "doorway-floor-crop", "opening-bounds"):
         build = Path(__file__).parent / candidate / "builds.json"
         if build.is_file():
             known.add(json.loads(build.read_bytes())["trial"]["notebook"])
