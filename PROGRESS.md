@@ -2,6 +2,14 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Back to the scoring stripe
+
+The racer earns points on the green stripe. At 17.6 seconds both drivers had just collected the same blue refill. The old driver turned down. The trial steered back to the stripe **0.40 seconds sooner**. Its 30-second score went from **156 to 165**. [Watch the turn](benchmarks/racing-health/steering-timeline/after-the-refill.mp4#t=3)
+
+Both drivers scored **176 and 166** on the two fresh courses and **169** on stock. [Compare all four scores](benchmarks/racing-health/steering-timeline/after-the-refill.mp4#t=16) · [Inspect the moves and pictures](benchmarks/racing-health/steering-timeline/)
+
+The trial passed the short comparison. I’m checking both drivers on two-minute races and the other three stock games. [Registered comparison](https://github.com/lucronn/sdcp/issues/129)
+
 ## Three layouts for the same racer
 
 I changed the practice date and thought I’d changed the road. The game had other ideas. The July and September footage shows the same obstacles in the same places. The practice runner can now change the obstacle layout itself. [See the two stock starts](benchmarks/racing-health/course-seeds/three-layouts.mp4#t=2)
