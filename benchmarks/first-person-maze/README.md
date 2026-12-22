@@ -209,3 +209,7 @@ The game printed **2:00.550** after the player reached green. The first green pa
 ## Revisiting the photographed walls on both original mazes
 
 December used 1 additional looks and established a width from the returning sides. The route estimated 105 steps. The game printed **3:19.250**. [Original camera and score](https://github.com/lucronn/sdcp/issues/144#issuecomment-7970528794) February used 1 additional looks and established a width from the returning sides. The route estimated 41 steps. The game printed **1:34.950**. [Original camera and score](https://github.com/lucronn/sdcp/issues/144#issuecomment-7970536252) [Both complete route records](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/return-view-full-courses.json)
+
+## One notebook finishes both original mazes
+
+The previous notebook timed out on both ten-minute layouts. This one took one extra look at each opening to measure how wide the passage was. It finished December in **3:19.250** and February in **1:34.950**. The two game cameras and the routes it estimated play side by side. Across both runs, the organizer delivered 5,997 of 5,998 decisions and recorded zero action errors. The player waited on all 4,678 decisions after the finishes. [Watch both runs in 21 seconds](returning-width/both-original-mazes.mp4#t=0.1) · [Verify the scores and original camera archives](returning-width/both-original-mazes.json) · [Native Ubuntu retest](https://github.com/lucronn/sdcp/actions/runs/51189217801)
