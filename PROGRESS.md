@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Reading the same Simon board with less CPU
+
+Across three 30-second Simon boards, the player made the same **447 moves** while decoding **228 pictures instead of 372**. CPU time inside its decisions fell **28%**, from 490 to 354 milliseconds across the three boards. When a pad went dark again, the player could reuse its last reading of that exact picture. [Watch the two counters](benchmarks/four-color-memory/repeated-views/repeated-pictures.mp4#t=0.75) · [See the CPU timing](benchmarks/four-color-memory/repeated-views/repeated-pictures.mp4#t=29.8)
+
+On the fresh board, both notebooks completed **seven rounds in 29.2 game seconds** and made the same 149 moves. Both notebooks made the same 596 moves and received the same 596 decision pictures in the four 30-second stock games. I released the new notebook after checking the four pictured outcomes, the installed suite and both Linux notebook save layouts. [Measurements and source](benchmarks/four-color-memory/repeated-views/) · [Download the notebook and originals](https://github.com/lucronn/sdcp/releases/tag/reused-flash-pictures)
+
 ## Where the space game lost 107 moves
 
 The last six-core run applied 11,888 of 11,996 scheduled replies. I checked which moves the game clock actually reached. **107 of the 108 missing replies were due after the space game had stopped.** It applied every reply it had time to use. The remaining gap was one move in Cavebots. The maze missed one picture and still applied every move. [See the four games and reproduce the count](benchmarks/four-color-memory/sequences/stock-clock/) · [Follow the full test of the Simon release](https://github.com/lucronn/sdcp/issues/94#issuecomment-7952026918)

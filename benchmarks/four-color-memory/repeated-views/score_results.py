@@ -64,6 +64,8 @@ def fresh_pair(root, ids):
     controls = actions["release"] == actions["trial"] and len(actions["trial"]) == 149
     same_cues = scores["release"]["rounds"] == scores["trial"]["rounds"]
     assert scores["release"]["seed"] == scores["trial"]["seed"]
+    earlier_boards = read(PREVIOUS/"results.json")["games"]
+    assert scores["trial"]["seed"] not in {board["trial"]["seed"] for board in earlier_boards.values()}
     return {**scores, "same_cues_and_clicks":same_cues, "same_controls":controls,
             "matching_camera_frames":sum(a==b for a,b in zip(feeds["release"],feeds["trial"],strict=True)),
             "passed":valid and same_cues and controls}

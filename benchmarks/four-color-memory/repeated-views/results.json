@@ -1,0 +1,1563 @@
+{
+  "hosts": {
+    "cpu": {
+      "case": "cpu",
+      "os": "Linux",
+      "arch": "x86_64",
+      "python": "3.12.16",
+      "kit": "f610df2b725f7e4cbb3c44183455a10e7abed0c7",
+      "notebooks": {
+        "release": {
+          "notebook": "816b0b47ab1f8e3eefebb6b4205870f97abc305b31cbdbee2b5196bd658e1fe2",
+          "agent": "ec400149498c894b94a17dbbf3986949d66a7949c09a0949d1fc87f9e195b1c8",
+          "flash_sequence": "ec245e7c0eb6b0d93aaac1805ac3fb3ca3f5ad4098d12d082ab91908d43ea3e0"
+        },
+        "trial": {
+          "notebook": "2ae55f53a83b907b2fc2506dbddb4b26f1e66e2154b93717038cff0fedc728e4",
+          "agent": "ec400149498c894b94a17dbbf3986949d66a7949c09a0949d1fc87f9e195b1c8",
+          "flash_sequence": "f308d1d99667c246c2377983b4faf1bdcb68f5634de92034356fc762be2beb3e"
+        }
+      },
+      "run": "51066718485",
+      "revision": "aec9431d26b6041c45c319dcc3d2ac95b5c393c9",
+      "elapsed_s": 18.83930836399999
+    },
+    "fresh": {
+      "case": "fresh",
+      "os": "Linux",
+      "arch": "x86_64",
+      "python": "3.12.16",
+      "kit": "f610df2b725f7e4cbb3c44183455a10e7abed0c7",
+      "notebooks": {
+        "release": {
+          "notebook": "816b0b47ab1f8e3eefebb6b4205870f97abc305b31cbdbee2b5196bd658e1fe2",
+          "agent": "ec400149498c894b94a17dbbf3986949d66a7949c09a0949d1fc87f9e195b1c8",
+          "flash_sequence": "ec245e7c0eb6b0d93aaac1805ac3fb3ca3f5ad4098d12d082ab91908d43ea3e0"
+        },
+        "trial": {
+          "notebook": "2ae55f53a83b907b2fc2506dbddb4b26f1e66e2154b93717038cff0fedc728e4",
+          "agent": "ec400149498c894b94a17dbbf3986949d66a7949c09a0949d1fc87f9e195b1c8",
+          "flash_sequence": "f308d1d99667c246c2377983b4faf1bdcb68f5634de92034356fc762be2beb3e"
+        }
+      },
+      "run": "51066718485",
+      "revision": "aec9431d26b6041c45c319dcc3d2ac95b5c393c9",
+      "elapsed_s": 95.42480701499998
+    },
+    "stock": {
+      "case": "stock",
+      "os": "Linux",
+      "arch": "x86_64",
+      "python": "3.12.16",
+      "kit": "f610df2b725f7e4cbb3c44183455a10e7abed0c7",
+      "notebooks": {
+        "release": {
+          "notebook": "816b0b47ab1f8e3eefebb6b4205870f97abc305b31cbdbee2b5196bd658e1fe2",
+          "agent": "ec400149498c894b94a17dbbf3986949d66a7949c09a0949d1fc87f9e195b1c8",
+          "flash_sequence": "ec245e7c0eb6b0d93aaac1805ac3fb3ca3f5ad4098d12d082ab91908d43ea3e0"
+        },
+        "trial": {
+          "notebook": "2ae55f53a83b907b2fc2506dbddb4b26f1e66e2154b93717038cff0fedc728e4",
+          "agent": "ec400149498c894b94a17dbbf3986949d66a7949c09a0949d1fc87f9e195b1c8",
+          "flash_sequence": "f308d1d99667c246c2377983b4faf1bdcb68f5634de92034356fc762be2beb3e"
+        }
+      },
+      "run": "51066718485",
+      "revision": "aec9431d26b6041c45c319dcc3d2ac95b5c393c9",
+      "elapsed_s": 638.04399283
+    }
+  },
+  "cpu": {
+    "boards": {
+      "a": {
+        "release": {
+          "decodes": 124,
+          "median_cpu_ns": 164996171,
+          "paired_episode_cpu_ns": [
+            164490478,
+            165903357,
+            165457596,
+            165018707,
+            164996171,
+            164944093,
+            164670713,
+            164705582,
+            165031271
+          ]
+        },
+        "trial": {
+          "decodes": 71,
+          "median_cpu_ns": 112106066,
+          "paired_episode_cpu_ns": [
+            112252520,
+            111910321,
+            111914134,
+            112851604,
+            112106066,
+            111169954,
+            112209143,
+            112184238,
+            111864893
+          ]
+        },
+        "identical": true,
+        "passed": true
+      },
+      "b": {
+        "release": {
+          "decodes": 124,
+          "median_cpu_ns": 163043169,
+          "paired_episode_cpu_ns": [
+            171116310,
+            162732909,
+            162649198,
+            162808959,
+            162630284,
+            163686904,
+            164175652,
+            163481617,
+            163043169
+          ]
+        },
+        "trial": {
+          "decodes": 74,
+          "median_cpu_ns": 118168326,
+          "paired_episode_cpu_ns": [
+            119780538,
+            118311104,
+            118400674,
+            118168326,
+            117727949,
+            117916287,
+            118265582,
+            117774400,
+            117694206
+          ]
+        },
+        "identical": true,
+        "passed": true
+      },
+      "c": {
+        "release": {
+          "decodes": 124,
+          "median_cpu_ns": 162078812,
+          "paired_episode_cpu_ns": [
+            162171987,
+            161903016,
+            162198749,
+            161838545,
+            162163219,
+            161549910,
+            161758356,
+            162082351,
+            162078812
+          ]
+        },
+        "trial": {
+          "decodes": 83,
+          "median_cpu_ns": 123247024,
+          "paired_episode_cpu_ns": [
+            123227345,
+            123663472,
+            123247024,
+            123574856,
+            122158797,
+            123752943,
+            123333474,
+            123024178,
+            123160455
+          ]
+        },
+        "identical": true,
+        "passed": true
+      }
+    },
+    "sum_medians_ns": {
+      "release": 490118152,
+      "trial": 353521416
+    },
+    "passed": true
+  },
+  "fresh": {
+    "release": {
+      "seed": 2264758638,
+      "notebook": "816b0b47ab1f8e3eefebb6b4205870f97abc305b31cbdbee2b5196bd658e1fe2",
+      "turns": 149,
+      "pictures": 596,
+      "unread": 0,
+      "pictured_peak": 7,
+      "first_seen_s": {
+        "0": 0.05,
+        "1": 2.8,
+        "2": 5.2,
+        "3": 8.4,
+        "4": 12.4,
+        "5": 17.2,
+        "6": 22.8,
+        "7": 29.2
+      },
+      "rounds": [
+        {
+          "counter": 1,
+          "first_seen_s": 2.8,
+          "cues": [
+            {
+              "start": 2.05,
+              "end": 2.15,
+              "color": "green"
+            }
+          ],
+          "clicks": [
+            {
+              "requested_s": 2.6,
+              "applied_s": 2.65,
+              "color": "green",
+              "y": 460,
+              "x": 455
+            }
+          ],
+          "matches": true
+        },
+        {
+          "counter": 2,
+          "first_seen_s": 5.2,
+          "cues": [
+            {
+              "start": 3.6,
+              "end": 3.75,
+              "color": "green"
+            },
+            {
+              "start": 4.0,
+              "end": 4.15,
+              "color": "blue"
+            }
+          ],
+          "clicks": [
+            {
+              "requested_s": 4.6,
+              "applied_s": 4.65,
+              "color": "green",
+              "y": 460,
+              "x": 455
+            },
+            {
+              "requested_s": 5.0,
+              "applied_s": 5.05,
+              "color": "blue",
+              "y": 270,
+              "x": 455
+            }
+          ],
+          "matches": true
+        },
+        {
+          "counter": 3,
+          "first_seen_s": 8.4,
+          "cues": [
+            {
+              "start": 6.0,
+              "end": 6.15,
+              "color": "green"
+            },
+            {
+              "start": 6.4,
+              "end": 6.55,
+              "color": "blue"
+            },
+            {
+              "start": 6.8,
+              "end": 6.95,
+              "color": "red"
+            }
+          ],
+          "clicks": [
+            {
+              "requested_s": 7.4,
+              "applied_s": 7.45,
+              "color": "green",
+              "y": 460,
+              "x": 455
+            },
+            {
+              "requested_s": 7.8,
+              "applied_s": 7.85,
+              "color": "blue",
+              "y": 270,
+              "x": 455
+            },
+            {
+              "requested_s": 8.2,
+              "applied_s": 8.25,
+              "color": "red",
+              "y": 455,
+              "x": 270
+            }
+          ],
+          "matches": true
+        },
+        {
+          "counter": 4,
+          "first_seen_s": 12.4,
+          "cues": [
+            {
+              "start": 9.2,
+              "end": 9.35,
+              "color": "green"
+            },
+            {
+              "start": 9.6,
+              "end": 9.75,
+              "color": "blue"
+            },
+            {
+              "start": 10.0,
+              "end": 10.15,
+              "color": "red"
+            },
+            {
+              "start": 10.4,
+              "end": 10.55,
+              "color": "red"
+            }
+          ],
+          "clicks": [
+            {
+              "requested_s": 11.0,
+              "applied_s": 11.05,
+              "color": "green",
+              "y": 460,
+              "x": 455
+            },
+            {
+              "requested_s": 11.4,
+              "applied_s": 11.45,
+              "color": "blue",
+              "y": 270,
+              "x": 455
+            },
+            {
+              "requested_s": 11.8,
+              "applied_s": 11.85,
+              "color": "red",
+              "y": 455,
+              "x": 270
+            },
+            {
+              "requested_s": 12.2,
+              "applied_s": 12.25,
+              "color": "red",
+              "y": 455,
+              "x": 270
+            }
+          ],
+          "matches": true
+        },
+        {
+          "counter": 5,
+          "first_seen_s": 17.2,
+          "cues": [
+            {
+              "start": 13.2,
+              "end": 13.35,
+              "color": "green"
+            },
+            {
+              "start": 13.6,
+              "end": 13.75,
+              "color": "blue"
+            },
+            {
+              "start": 14.0,
+              "end": 14.15,
+              "color": "red"
+            },
+            {
+              "start": 14.4,
+              "end": 14.55,
+              "color": "red"
+            },
+            {
+              "start": 14.8,
+              "end": 14.95,
+              "color": "yellow"
+            }
+          ],
+          "clicks": [
+            {
+              "requested_s": 15.4,
+              "applied_s": 15.45,
+              "color": "green",
+              "y": 460,
+              "x": 455
+            },
+            {
+              "requested_s": 15.8,
+              "applied_s": 15.85,
+              "color": "blue",
+              "y": 270,
+              "x": 455
+            },
+            {
+              "requested_s": 16.2,
+              "applied_s": 16.25,
+              "color": "red",
+              "y": 455,
+              "x": 270
+            },
+            {
+              "requested_s": 16.6,
+              "applied_s": 16.65,
+              "color": "red",
+              "y": 455,
+              "x": 270
+            },
+            {
+              "requested_s": 17.0,
+              "applied_s": 17.05,
+              "color": "yellow",
+              "y": 270,
+              "x": 265
+            }
+          ],
+          "matches": true
+        },
+        {
+          "counter": 6,
+          "first_seen_s": 22.8,
+          "cues": [
+            {
+              "start": 18.0,
+              "end": 18.15,
+              "color": "green"
+            },
+            {
+              "start": 18.4,
+              "end": 18.55,
+              "color": "blue"
+            },
+            {
+              "start": 18.8,
+              "end": 18.95,
+              "color": "red"
+            },
+            {
+              "start": 19.2,
+              "end": 19.35,
+              "color": "red"
+            },
+            {
+              "start": 19.6,
+              "end": 19.75,
+              "color": "yellow"
+            },
+            {
+              "start": 20.0,
+              "end": 20.15,
+              "color": "red"
+            }
+          ],
+          "clicks": [
+            {
+              "requested_s": 20.6,
+              "applied_s": 20.65,
+              "color": "green",
+              "y": 460,
+              "x": 455
+            },
+            {
+              "requested_s": 21.0,
+              "applied_s": 21.05,
+              "color": "blue",
+              "y": 270,
+              "x": 455
+            },
+            {
+              "requested_s": 21.4,
+              "applied_s": 21.45,
+              "color": "red",
+              "y": 455,
+              "x": 270
+            },
+            {
+              "requested_s": 21.8,
+              "applied_s": 21.85,
+              "color": "red",
+              "y": 455,
+              "x": 270
+            },
+            {
+              "requested_s": 22.2,
+              "applied_s": 22.25,
+              "color": "yellow",
+              "y": 270,
+              "x": 265
+            },
+            {
+              "requested_s": 22.6,
+              "applied_s": 22.65,
+              "color": "red",
+              "y": 455,
+              "x": 270
+            }
+          ],
+          "matches": true
+        },
+        {
+          "counter": 7,
+          "first_seen_s": 29.2,
+          "cues": [
+            {
+              "start": 23.6,
+              "end": 23.75,
+              "color": "green"
+            },
+            {
+              "start": 24.0,
+              "end": 24.15,
+              "color": "blue"
+            },
+            {
+              "start": 24.4,
+              "end": 24.55,
+              "color": "red"
+            },
+            {
+              "start": 24.8,
+              "end": 24.95,
+              "color": "red"
+            },
+            {
+              "start": 25.2,
+              "end": 25.35,
+              "color": "yellow"
+            },
+            {
+              "start": 25.6,
+              "end": 25.75,
+              "color": "red"
+            },
+            {
+              "start": 26.0,
+              "end": 26.15,
+              "color": "yellow"
+            }
+          ],
+          "clicks": [
+            {
+              "requested_s": 26.6,
+              "applied_s": 26.65,
+              "color": "green",
+              "y": 460,
+              "x": 455
+            },
+            {
+              "requested_s": 27.0,
+              "applied_s": 27.05,
+              "color": "blue",
+              "y": 270,
+              "x": 455
+            },
+            {
+              "requested_s": 27.4,
+              "applied_s": 27.45,
+              "color": "red",
+              "y": 455,
+              "x": 270
+            },
+            {
+              "requested_s": 27.8,
+              "applied_s": 27.85,
+              "color": "red",
+              "y": 455,
+              "x": 270
+            },
+            {
+              "requested_s": 28.2,
+              "applied_s": 28.25,
+              "color": "yellow",
+              "y": 270,
+              "x": 265
+            },
+            {
+              "requested_s": 28.6,
+              "applied_s": 28.65,
+              "color": "red",
+              "y": 455,
+              "x": 270
+            },
+            {
+              "requested_s": 29.0,
+              "applied_s": 29.05,
+              "color": "yellow",
+              "y": 270,
+              "x": 265
+            }
+          ],
+          "matches": true
+        }
+      ],
+      "accepted_clicks": [
+        {
+          "requested_s": 1.0,
+          "applied_s": 1.05,
+          "color": "yellow",
+          "y": 270,
+          "x": 265
+        },
+        {
+          "requested_s": 2.6,
+          "applied_s": 2.65,
+          "color": "green",
+          "y": 460,
+          "x": 455
+        },
+        {
+          "requested_s": 4.6,
+          "applied_s": 4.65,
+          "color": "green",
+          "y": 460,
+          "x": 455
+        },
+        {
+          "requested_s": 5.0,
+          "applied_s": 5.05,
+          "color": "blue",
+          "y": 270,
+          "x": 455
+        },
+        {
+          "requested_s": 7.4,
+          "applied_s": 7.45,
+          "color": "green",
+          "y": 460,
+          "x": 455
+        },
+        {
+          "requested_s": 7.8,
+          "applied_s": 7.85,
+          "color": "blue",
+          "y": 270,
+          "x": 455
+        },
+        {
+          "requested_s": 8.2,
+          "applied_s": 8.25,
+          "color": "red",
+          "y": 455,
+          "x": 270
+        },
+        {
+          "requested_s": 11.0,
+          "applied_s": 11.05,
+          "color": "green",
+          "y": 460,
+          "x": 455
+        },
+        {
+          "requested_s": 11.4,
+          "applied_s": 11.45,
+          "color": "blue",
+          "y": 270,
+          "x": 455
+        },
+        {
+          "requested_s": 11.8,
+          "applied_s": 11.85,
+          "color": "red",
+          "y": 455,
+          "x": 270
+        },
+        {
+          "requested_s": 12.2,
+          "applied_s": 12.25,
+          "color": "red",
+          "y": 455,
+          "x": 270
+        },
+        {
+          "requested_s": 15.4,
+          "applied_s": 15.45,
+          "color": "green",
+          "y": 460,
+          "x": 455
+        },
+        {
+          "requested_s": 15.8,
+          "applied_s": 15.85,
+          "color": "blue",
+          "y": 270,
+          "x": 455
+        },
+        {
+          "requested_s": 16.2,
+          "applied_s": 16.25,
+          "color": "red",
+          "y": 455,
+          "x": 270
+        },
+        {
+          "requested_s": 16.6,
+          "applied_s": 16.65,
+          "color": "red",
+          "y": 455,
+          "x": 270
+        },
+        {
+          "requested_s": 17.0,
+          "applied_s": 17.05,
+          "color": "yellow",
+          "y": 270,
+          "x": 265
+        },
+        {
+          "requested_s": 20.6,
+          "applied_s": 20.65,
+          "color": "green",
+          "y": 460,
+          "x": 455
+        },
+        {
+          "requested_s": 21.0,
+          "applied_s": 21.05,
+          "color": "blue",
+          "y": 270,
+          "x": 455
+        },
+        {
+          "requested_s": 21.4,
+          "applied_s": 21.45,
+          "color": "red",
+          "y": 455,
+          "x": 270
+        },
+        {
+          "requested_s": 21.8,
+          "applied_s": 21.85,
+          "color": "red",
+          "y": 455,
+          "x": 270
+        },
+        {
+          "requested_s": 22.2,
+          "applied_s": 22.25,
+          "color": "yellow",
+          "y": 270,
+          "x": 265
+        },
+        {
+          "requested_s": 22.6,
+          "applied_s": 22.65,
+          "color": "red",
+          "y": 455,
+          "x": 270
+        },
+        {
+          "requested_s": 26.6,
+          "applied_s": 26.65,
+          "color": "green",
+          "y": 460,
+          "x": 455
+        },
+        {
+          "requested_s": 27.0,
+          "applied_s": 27.05,
+          "color": "blue",
+          "y": 270,
+          "x": 455
+        },
+        {
+          "requested_s": 27.4,
+          "applied_s": 27.45,
+          "color": "red",
+          "y": 455,
+          "x": 270
+        },
+        {
+          "requested_s": 27.8,
+          "applied_s": 27.85,
+          "color": "red",
+          "y": 455,
+          "x": 270
+        },
+        {
+          "requested_s": 28.2,
+          "applied_s": 28.25,
+          "color": "yellow",
+          "y": 270,
+          "x": 265
+        },
+        {
+          "requested_s": 28.6,
+          "applied_s": 28.65,
+          "color": "red",
+          "y": 455,
+          "x": 270
+        },
+        {
+          "requested_s": 29.0,
+          "applied_s": 29.05,
+          "color": "yellow",
+          "y": 270,
+          "x": 265
+        }
+      ],
+      "requested_clicks": 29,
+      "raw_score": null,
+      "organizer_row": {
+        "game_id": "wheel",
+        "score": 0.0
+      },
+      "clean": true
+    },
+    "trial": {
+      "seed": 2264758638,
+      "notebook": "2ae55f53a83b907b2fc2506dbddb4b26f1e66e2154b93717038cff0fedc728e4",
+      "turns": 149,
+      "pictures": 596,
+      "unread": 0,
+      "pictured_peak": 7,
+      "first_seen_s": {
+        "0": 0.05,
+        "1": 2.8,
+        "2": 5.2,
+        "3": 8.4,
+        "4": 12.4,
+        "5": 17.2,
+        "6": 22.8,
+        "7": 29.2
+      },
+      "rounds": [
+        {
+          "counter": 1,
+          "first_seen_s": 2.8,
+          "cues": [
+            {
+              "start": 2.05,
+              "end": 2.15,
+              "color": "green"
+            }
+          ],
+          "clicks": [
+            {
+              "requested_s": 2.6,
+              "applied_s": 2.65,
+              "color": "green",
+              "x": 455,
+              "y": 460
+            }
+          ],
+          "matches": true
+        },
+        {
+          "counter": 2,
+          "first_seen_s": 5.2,
+          "cues": [
+            {
+              "start": 3.6,
+              "end": 3.75,
+              "color": "green"
+            },
+            {
+              "start": 4.0,
+              "end": 4.15,
+              "color": "blue"
+            }
+          ],
+          "clicks": [
+            {
+              "requested_s": 4.6,
+              "applied_s": 4.65,
+              "color": "green",
+              "x": 455,
+              "y": 460
+            },
+            {
+              "requested_s": 5.0,
+              "applied_s": 5.05,
+              "color": "blue",
+              "x": 455,
+              "y": 270
+            }
+          ],
+          "matches": true
+        },
+        {
+          "counter": 3,
+          "first_seen_s": 8.4,
+          "cues": [
+            {
+              "start": 6.0,
+              "end": 6.15,
+              "color": "green"
+            },
+            {
+              "start": 6.4,
+              "end": 6.55,
+              "color": "blue"
+            },
+            {
+              "start": 6.8,
+              "end": 6.95,
+              "color": "red"
+            }
+          ],
+          "clicks": [
+            {
+              "requested_s": 7.4,
+              "applied_s": 7.45,
+              "color": "green",
+              "x": 455,
+              "y": 460
+            },
+            {
+              "requested_s": 7.8,
+              "applied_s": 7.85,
+              "color": "blue",
+              "x": 455,
+              "y": 270
+            },
+            {
+              "requested_s": 8.2,
+              "applied_s": 8.25,
+              "color": "red",
+              "x": 270,
+              "y": 455
+            }
+          ],
+          "matches": true
+        },
+        {
+          "counter": 4,
+          "first_seen_s": 12.4,
+          "cues": [
+            {
+              "start": 9.2,
+              "end": 9.35,
+              "color": "green"
+            },
+            {
+              "start": 9.6,
+              "end": 9.75,
+              "color": "blue"
+            },
+            {
+              "start": 10.0,
+              "end": 10.15,
+              "color": "red"
+            },
+            {
+              "start": 10.4,
+              "end": 10.55,
+              "color": "red"
+            }
+          ],
+          "clicks": [
+            {
+              "requested_s": 11.0,
+              "applied_s": 11.05,
+              "color": "green",
+              "x": 455,
+              "y": 460
+            },
+            {
+              "requested_s": 11.4,
+              "applied_s": 11.45,
+              "color": "blue",
+              "x": 455,
+              "y": 270
+            },
+            {
+              "requested_s": 11.8,
+              "applied_s": 11.85,
+              "color": "red",
+              "x": 270,
+              "y": 455
+            },
+            {
+              "requested_s": 12.2,
+              "applied_s": 12.25,
+              "color": "red",
+              "x": 270,
+              "y": 455
+            }
+          ],
+          "matches": true
+        },
+        {
+          "counter": 5,
+          "first_seen_s": 17.2,
+          "cues": [
+            {
+              "start": 13.2,
+              "end": 13.35,
+              "color": "green"
+            },
+            {
+              "start": 13.6,
+              "end": 13.75,
+              "color": "blue"
+            },
+            {
+              "start": 14.0,
+              "end": 14.15,
+              "color": "red"
+            },
+            {
+              "start": 14.4,
+              "end": 14.55,
+              "color": "red"
+            },
+            {
+              "start": 14.8,
+              "end": 14.95,
+              "color": "yellow"
+            }
+          ],
+          "clicks": [
+            {
+              "requested_s": 15.4,
+              "applied_s": 15.45,
+              "color": "green",
+              "x": 455,
+              "y": 460
+            },
+            {
+              "requested_s": 15.8,
+              "applied_s": 15.85,
+              "color": "blue",
+              "x": 455,
+              "y": 270
+            },
+            {
+              "requested_s": 16.2,
+              "applied_s": 16.25,
+              "color": "red",
+              "x": 270,
+              "y": 455
+            },
+            {
+              "requested_s": 16.6,
+              "applied_s": 16.65,
+              "color": "red",
+              "x": 270,
+              "y": 455
+            },
+            {
+              "requested_s": 17.0,
+              "applied_s": 17.05,
+              "color": "yellow",
+              "x": 265,
+              "y": 270
+            }
+          ],
+          "matches": true
+        },
+        {
+          "counter": 6,
+          "first_seen_s": 22.8,
+          "cues": [
+            {
+              "start": 18.0,
+              "end": 18.15,
+              "color": "green"
+            },
+            {
+              "start": 18.4,
+              "end": 18.55,
+              "color": "blue"
+            },
+            {
+              "start": 18.8,
+              "end": 18.95,
+              "color": "red"
+            },
+            {
+              "start": 19.2,
+              "end": 19.35,
+              "color": "red"
+            },
+            {
+              "start": 19.6,
+              "end": 19.75,
+              "color": "yellow"
+            },
+            {
+              "start": 20.0,
+              "end": 20.15,
+              "color": "red"
+            }
+          ],
+          "clicks": [
+            {
+              "requested_s": 20.6,
+              "applied_s": 20.65,
+              "color": "green",
+              "x": 455,
+              "y": 460
+            },
+            {
+              "requested_s": 21.0,
+              "applied_s": 21.05,
+              "color": "blue",
+              "x": 455,
+              "y": 270
+            },
+            {
+              "requested_s": 21.4,
+              "applied_s": 21.45,
+              "color": "red",
+              "x": 270,
+              "y": 455
+            },
+            {
+              "requested_s": 21.8,
+              "applied_s": 21.85,
+              "color": "red",
+              "x": 270,
+              "y": 455
+            },
+            {
+              "requested_s": 22.2,
+              "applied_s": 22.25,
+              "color": "yellow",
+              "x": 265,
+              "y": 270
+            },
+            {
+              "requested_s": 22.6,
+              "applied_s": 22.65,
+              "color": "red",
+              "x": 270,
+              "y": 455
+            }
+          ],
+          "matches": true
+        },
+        {
+          "counter": 7,
+          "first_seen_s": 29.2,
+          "cues": [
+            {
+              "start": 23.6,
+              "end": 23.75,
+              "color": "green"
+            },
+            {
+              "start": 24.0,
+              "end": 24.15,
+              "color": "blue"
+            },
+            {
+              "start": 24.4,
+              "end": 24.55,
+              "color": "red"
+            },
+            {
+              "start": 24.8,
+              "end": 24.95,
+              "color": "red"
+            },
+            {
+              "start": 25.2,
+              "end": 25.35,
+              "color": "yellow"
+            },
+            {
+              "start": 25.6,
+              "end": 25.75,
+              "color": "red"
+            },
+            {
+              "start": 26.0,
+              "end": 26.15,
+              "color": "yellow"
+            }
+          ],
+          "clicks": [
+            {
+              "requested_s": 26.6,
+              "applied_s": 26.65,
+              "color": "green",
+              "x": 455,
+              "y": 460
+            },
+            {
+              "requested_s": 27.0,
+              "applied_s": 27.05,
+              "color": "blue",
+              "x": 455,
+              "y": 270
+            },
+            {
+              "requested_s": 27.4,
+              "applied_s": 27.45,
+              "color": "red",
+              "x": 270,
+              "y": 455
+            },
+            {
+              "requested_s": 27.8,
+              "applied_s": 27.85,
+              "color": "red",
+              "x": 270,
+              "y": 455
+            },
+            {
+              "requested_s": 28.2,
+              "applied_s": 28.25,
+              "color": "yellow",
+              "x": 265,
+              "y": 270
+            },
+            {
+              "requested_s": 28.6,
+              "applied_s": 28.65,
+              "color": "red",
+              "x": 270,
+              "y": 455
+            },
+            {
+              "requested_s": 29.0,
+              "applied_s": 29.05,
+              "color": "yellow",
+              "x": 265,
+              "y": 270
+            }
+          ],
+          "matches": true
+        }
+      ],
+      "accepted_clicks": [
+        {
+          "requested_s": 1.0,
+          "applied_s": 1.05,
+          "color": "yellow",
+          "x": 265,
+          "y": 270
+        },
+        {
+          "requested_s": 2.6,
+          "applied_s": 2.65,
+          "color": "green",
+          "x": 455,
+          "y": 460
+        },
+        {
+          "requested_s": 4.6,
+          "applied_s": 4.65,
+          "color": "green",
+          "x": 455,
+          "y": 460
+        },
+        {
+          "requested_s": 5.0,
+          "applied_s": 5.05,
+          "color": "blue",
+          "x": 455,
+          "y": 270
+        },
+        {
+          "requested_s": 7.4,
+          "applied_s": 7.45,
+          "color": "green",
+          "x": 455,
+          "y": 460
+        },
+        {
+          "requested_s": 7.8,
+          "applied_s": 7.85,
+          "color": "blue",
+          "x": 455,
+          "y": 270
+        },
+        {
+          "requested_s": 8.2,
+          "applied_s": 8.25,
+          "color": "red",
+          "x": 270,
+          "y": 455
+        },
+        {
+          "requested_s": 11.0,
+          "applied_s": 11.05,
+          "color": "green",
+          "x": 455,
+          "y": 460
+        },
+        {
+          "requested_s": 11.4,
+          "applied_s": 11.45,
+          "color": "blue",
+          "x": 455,
+          "y": 270
+        },
+        {
+          "requested_s": 11.8,
+          "applied_s": 11.85,
+          "color": "red",
+          "x": 270,
+          "y": 455
+        },
+        {
+          "requested_s": 12.2,
+          "applied_s": 12.25,
+          "color": "red",
+          "x": 270,
+          "y": 455
+        },
+        {
+          "requested_s": 15.4,
+          "applied_s": 15.45,
+          "color": "green",
+          "x": 455,
+          "y": 460
+        },
+        {
+          "requested_s": 15.8,
+          "applied_s": 15.85,
+          "color": "blue",
+          "x": 455,
+          "y": 270
+        },
+        {
+          "requested_s": 16.2,
+          "applied_s": 16.25,
+          "color": "red",
+          "x": 270,
+          "y": 455
+        },
+        {
+          "requested_s": 16.6,
+          "applied_s": 16.65,
+          "color": "red",
+          "x": 270,
+          "y": 455
+        },
+        {
+          "requested_s": 17.0,
+          "applied_s": 17.05,
+          "color": "yellow",
+          "x": 265,
+          "y": 270
+        },
+        {
+          "requested_s": 20.6,
+          "applied_s": 20.65,
+          "color": "green",
+          "x": 455,
+          "y": 460
+        },
+        {
+          "requested_s": 21.0,
+          "applied_s": 21.05,
+          "color": "blue",
+          "x": 455,
+          "y": 270
+        },
+        {
+          "requested_s": 21.4,
+          "applied_s": 21.45,
+          "color": "red",
+          "x": 270,
+          "y": 455
+        },
+        {
+          "requested_s": 21.8,
+          "applied_s": 21.85,
+          "color": "red",
+          "x": 270,
+          "y": 455
+        },
+        {
+          "requested_s": 22.2,
+          "applied_s": 22.25,
+          "color": "yellow",
+          "x": 265,
+          "y": 270
+        },
+        {
+          "requested_s": 22.6,
+          "applied_s": 22.65,
+          "color": "red",
+          "x": 270,
+          "y": 455
+        },
+        {
+          "requested_s": 26.6,
+          "applied_s": 26.65,
+          "color": "green",
+          "x": 455,
+          "y": 460
+        },
+        {
+          "requested_s": 27.0,
+          "applied_s": 27.05,
+          "color": "blue",
+          "x": 455,
+          "y": 270
+        },
+        {
+          "requested_s": 27.4,
+          "applied_s": 27.45,
+          "color": "red",
+          "x": 270,
+          "y": 455
+        },
+        {
+          "requested_s": 27.8,
+          "applied_s": 27.85,
+          "color": "red",
+          "x": 270,
+          "y": 455
+        },
+        {
+          "requested_s": 28.2,
+          "applied_s": 28.25,
+          "color": "yellow",
+          "x": 265,
+          "y": 270
+        },
+        {
+          "requested_s": 28.6,
+          "applied_s": 28.65,
+          "color": "red",
+          "x": 270,
+          "y": 455
+        },
+        {
+          "requested_s": 29.0,
+          "applied_s": 29.05,
+          "color": "yellow",
+          "x": 265,
+          "y": 270
+        }
+      ],
+      "requested_clicks": 29,
+      "raw_score": null,
+      "organizer_row": {
+        "game_id": "wheel",
+        "score": 0.0
+      },
+      "clean": true
+    },
+    "same_cues_and_clicks": true,
+    "same_controls": true,
+    "matching_camera_frames": 596,
+    "passed": true
+  },
+  "stock": {
+    "games": {
+      "off_line": {
+        "installed": {
+          "turns": 149,
+          "clean": true,
+          "seed": 3987577535,
+          "value": 171,
+          "unit": "points",
+          "evidence": "corroborated_racing_hud",
+          "lower_bound": false,
+          "organizer_score": null,
+          "normalized_score": 0.0
+        },
+        "trial": {
+          "turns": 149,
+          "clean": true,
+          "seed": 3987577535,
+          "value": 171,
+          "unit": "points",
+          "evidence": "corroborated_racing_hud",
+          "lower_bound": false,
+          "organizer_score": null,
+          "normalized_score": 0.0
+        },
+        "matching_pictures": 149,
+        "matching_controls": 149,
+        "qualifies": true
+      },
+      "blarglike": {
+        "installed": {
+          "turns": 149,
+          "clean": true,
+          "seed": 1899057164,
+          "value": 20,
+          "unit": "points",
+          "evidence": "attempt_hud",
+          "lower_bound": false,
+          "organizer_score": null,
+          "normalized_score": 0.0
+        },
+        "trial": {
+          "turns": 149,
+          "clean": true,
+          "seed": 1899057164,
+          "value": 20,
+          "unit": "points",
+          "evidence": "attempt_hud",
+          "lower_bound": false,
+          "organizer_score": null,
+          "normalized_score": 0.0
+        },
+        "matching_pictures": 149,
+        "matching_controls": 149,
+        "qualifies": true
+      },
+      "cavebots": {
+        "installed": {
+          "turns": 149,
+          "clean": true,
+          "seed": 927553481,
+          "value": 29.0,
+          "unit": "seconds",
+          "evidence": "continuous_battle_hud",
+          "lower_bound": true,
+          "organizer_score": null,
+          "normalized_score": 0.0
+        },
+        "trial": {
+          "turns": 149,
+          "clean": true,
+          "seed": 927553481,
+          "value": 29.0,
+          "unit": "seconds",
+          "evidence": "continuous_battle_hud",
+          "lower_bound": true,
+          "organizer_score": null,
+          "normalized_score": 0.0
+        },
+        "matching_pictures": 149,
+        "matching_controls": 149,
+        "qualifies": true
+      },
+      "asteroid_capitalist": {
+        "installed": {
+          "turns": 149,
+          "clean": true,
+          "seed": 708411611,
+          "value": 540,
+          "unit": "dollars",
+          "evidence": "reconciled_earnings_across_lives",
+          "lower_bound": false,
+          "organizer_score": null,
+          "normalized_score": 0.0
+        },
+        "trial": {
+          "turns": 149,
+          "clean": true,
+          "seed": 708411611,
+          "value": 540,
+          "unit": "dollars",
+          "evidence": "reconciled_earnings_across_lives",
+          "lower_bound": false,
+          "organizer_score": null,
+          "normalized_score": 0.0
+        },
+        "matching_pictures": 149,
+        "matching_controls": 149,
+        "qualifies": true
+      }
+    },
+    "passed": true
+  },
+  "passed": true
+}

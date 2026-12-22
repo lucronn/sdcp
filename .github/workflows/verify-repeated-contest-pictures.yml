@@ -15,8 +15,10 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /benchmarks/four-color-memory/repeated-views/
-            /benchmarks/four-color-memory/sequences/save_layouts.py
+            /benchmarks/four-color-memory/sequences/
             /benchmarks/four-color-memory/stage.py
+            /benchmarks/four-color-memory/verify.py
+            /benchmarks/crate-pushing/goal-check/roster.py
             /benchmarks/unfamiliar-paddle/play.py
             /benchmarks/racing-health/steering-timeline/run.py
             /benchmarks/submission-output/public-roster/rehearse-20261219.py
@@ -63,3 +65,6 @@ jobs:
             ${{ runner.temp }}/practice-source.tar.gz
             ${{ runner.temp }}/installed-tests.txt
           if-no-files-found: error
+      - name: Verify the public downloads and all original scores
+        if: github.event_name == 'workflow_dispatch'
+        run: python -u benchmarks/four-color-memory/repeated-views/verify_evidence.py "$RUNNER_TEMP/published"
