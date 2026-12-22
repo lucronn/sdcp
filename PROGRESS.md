@@ -6,6 +6,8 @@
 
 The released notebook stayed on the menu twice. The candidate won twice against the game’s computer opponent. On the wide board it placed four Xs and finished the left column at **5.6 seconds**. On a narrow board it had never seen, it placed three Xs and won diagonally at **4.6 seconds**. Both players received every turn. [Watch the wide game](benchmarks/three-in-a-row/board-play.mp4#t=0.75) · [Watch the narrow game](benchmarks/three-in-a-row/board-play.mp4#t=8.25) · [Pictures, moves and game results](benchmarks/three-in-a-row/) · [Experiment](https://github.com/lucronn/sdcp/issues/136)
 
+I released the candidate after all 583 tests and both notebook saves passed. In the four standard 30-second games it matched the previous notebook on all 596 moves and all four scores. [Download the notebook](https://github.com/lucronn/sdcp/releases/tag/pictured-three-in-a-row) · [Linux comparison](benchmarks/three-in-a-row/compatibility.json)
+
 ## The flight clock with and without live decisions
 
 I flew the same 30-second space game with live decisions and with picture-checked playback. With live decisions and playback, the real times were **40.8 → 44.7 seconds** in the first pair and **40.7 → 42.5 seconds** in the reverse order. Playback cut decision CPU time by at least 80% in both orders. Neither run saved the required 3% of real playing time. [Watch the flight](benchmarks/four-color-memory/repeated-views/stock-clock/flight-clock.mp4#t=0.75) · [See both clocks](benchmarks/four-color-memory/repeated-views/stock-clock/flight-clock.mp4#t=11.1) · [Measurements and originals](benchmarks/four-color-memory/repeated-views/stock-clock/)
