@@ -2,7 +2,7 @@
 
 [Open the progress tracker](https://lucronn.github.io/sdcp/) · [Watch a demo](https://lucronn.github.io/sdcp/#demos) · [Latest milestone](https://lucronn.github.io/sdcp/#latest) · [Latest replay](https://lucronn.github.io/sdcp/#latest-replay) · [Browse all replays](https://lucronn.github.io/sdcp/#replays) · [Follow milestone updates (Atom)](https://github.com/lucronn/sdcp/commits/main/PROGRESS.md.atom)
 
-[Watch one contest notebook play all four public games](https://lucronn.github.io/sdcp/#milestone-one-notebook-four-public-games) · [Download the selected contest notebook](https://github.com/lucronn/sdcp/releases/latest/download/sdcp-contest.ipynb) · [Latest full-length practice results](benchmarks/three-in-a-row/assigned-mark/stock-clock/) · [Notebook releases](https://github.com/lucronn/sdcp/releases)
+[Watch one contest notebook play all four public games](https://lucronn.github.io/sdcp/#milestone-one-notebook-four-public-games) · [Download the selected contest notebook](https://github.com/lucronn/sdcp/releases/latest/download/sdcp-contest.ipynb) · [Latest full-length practice results](benchmarks/pictured-minefield/responsive-grid/stock-clock/) · [Notebook releases](https://github.com/lucronn/sdcp/releases)
 
 [Explore the six original Linux desktop milestones](benchmarks/desktop-demos/core-gates/) · [Watch the original Linux desktop trials](https://lucronn.github.io/sdcp/#milestone-the-original-linux-desktop-trial-recordings) · [Browse working footage](https://lucronn.github.io/sdcp/#working-footage) · [Watch GPT and SDCP on the same track](https://lucronn.github.io/sdcp/#milestone-what-happens-when-the-road-waits-for-gpt)
 

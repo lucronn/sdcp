@@ -18,6 +18,8 @@ Both players got the first frog home at **26.8 seconds**. The earlier player spe
 
 On fresh traffic, both players reached river lane four and finished with **0 of 5**. They returned the same moves on every turn they shared. Getting the first frog across that river is still the obstacle. [Fresh game-over picture](benchmarks/moving-lanes/transfer/multiple-frogs/fresh-game-over.jpg) · [Four original games and both notebooks](https://github.com/lucronn/sdcp/releases/download/moving-lanes-evidence/multiple-frogs-90s.tar.zst)
 
+On Ubuntu, the four-frog notebook matched the selected Minesweeper release on all **596 decisions and pictures** in the four standard short games. It also passed both notebook save layouts and all 639 tests. [Ubuntu results](benchmarks/moving-lanes/transfer/multiple-frogs/native-stock.json) · [Original Linux games and save files](https://github.com/lucronn/sdcp/releases/download/moving-lanes-evidence/four-frog-stock-ubuntu.tar.zst)
+
 ## A frog reaches the bridge on a fresh course
 
 On the first course the player crossed four traffic lanes and reached the middle pavement at **28.75 game seconds**. I froze the notebook before the next course. With different traffic, it crossed the road in **12.35 seconds** and got one frog home at **26.8 seconds**. The camera shows the first frog in the bridge opening and the next frog on the starting bank. The earlier notebook reached the first traffic lane. [Watch the full crossing](benchmarks/moving-lanes/transfer/fresh-bridge-arrival.mp4#t=0.1) · [Jump to the bridge](benchmarks/moving-lanes/transfer/fresh-bridge-arrival.mp4#t=16.8) · [Original games and frame-by-frame review](benchmarks/moving-lanes/transfer/)
