@@ -11,7 +11,7 @@ import tarfile
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-from referee import opening_bounds, tiles
+from referee import opening_bounds, read, tiles
 
 
 def font(size):
@@ -33,6 +33,10 @@ class Camera:
                 for k in set(self.clock.values())
             }
             self.first = packets[0]["image"]
+        scored = read(folder)
+        self.cutoff = scored["scored_at_frame"]
+        self.ending = next((h for h in ("loss", "unrecognized") if h in scored["headings"]), None)
+        self.open_before_end = scored["final_open"]
         first = self.image(self.first)
         self.bounds = opening_bounds(np.asarray(first, dtype=np.int16))
         xs, ys = self.bounds
@@ -125,12 +129,15 @@ def render(cameras, chapters, target):
                     picture.paste(
                         shot, (x + (458 - size[0]) // 2, 153 + (446 - size[1]) // 2)
                     )
-                    score = camera.score(key)
+                    if camera.ending and tick > camera.cutoff:
+                        result = "Game over" if camera.ending == "loss" else "Unclassified ending"
+                        caption_text = f"{result} · {camera.open_before_end} safe squares opened"
+                    else:
+                        score = camera.score(key)
+                        caption_text = f"{score} of 80 safe squares open" if score is not None else "Board changing"
                     draw.text(
                         (x, 620),
-                        f"{score} of 80 safe squares open"
-                        if score is not None
-                        else "Board changing",
+                        caption_text,
                         font=caption,
                         fill="white",
                     )

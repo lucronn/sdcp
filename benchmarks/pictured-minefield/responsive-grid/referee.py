@@ -5,6 +5,7 @@ from bisect import bisect_left, bisect_right
 from functools import lru_cache
 from hashlib import sha256
 from io import BytesIO
+import gzip
 import json
 from pathlib import Path
 from statistics import median
@@ -17,6 +18,55 @@ from PIL import Image
 def rgb(jpeg):
     with Image.open(BytesIO(jpeg)) as picture:
         return np.asarray(picture.convert("RGB"), dtype=np.int16)
+
+
+HERE = Path(__file__).resolve().parent
+REFS = {
+    "win": HERE.parent / "pennant-portability/linux/f/trial/finish.jpg",
+    "loss": HERE.parent / "pennant/linux/i/release/finish.jpg",
+}
+
+
+def letters(pixels, top):
+    band = pixels[max(0, top - 80) : max(0, top - 3)]
+    red = (band[:, :, 0] - band[:, :, 1] > 44) & (band[:, :, 0] - band[:, :, 2] > 44)
+    ys, xs = np.nonzero(red)
+    if len(xs) < 12:
+        return None
+    ink = red[ys.min() : ys.max() + 1, xs.min() : xs.max() + 1]
+    hh, ww = ink.shape
+    normalized = Image.fromarray(ink.astype(np.uint8) * 255).resize(
+        (160, 28), Image.Resampling.BILINEAR
+    )
+    return ww / hh, np.asarray(normalized) > 127
+
+
+def label(mark, references):
+    if mark is None:
+        return None
+    aspect, mask = mark
+    for name, (ratio, target) in references:
+        if abs(aspect / ratio - 1) > 0.15:
+            continue
+        intersection = np.count_nonzero(mask & target)
+        union = np.count_nonzero(mask | target)
+        if intersection / union >= 0.72:
+            return name
+    return "unrecognized"
+
+
+@lru_cache(maxsize=1)
+def heading_references():
+    references = [(name, letters(rgb(path.read_bytes()), 140)) for name, path in REFS.items()]
+    for name, text, filename in (
+        ("win", "YOU WIN!", "heading-witness.json"),
+        ("loss", "BOOM! Game Over!", "loss-witness.json"),
+    ):
+        witness = json.loads((HERE / "calibration" / filename).read_bytes())
+        photo = (HERE / "calibration" / witness["image"]).read_bytes()
+        assert witness["transcription"] == text and sha256(photo).hexdigest() == witness["sha256"]
+        references.append((name, letters(rgb(photo), witness["board_top"])))
+    return references
 
 
 def opening_bounds(pixels):
@@ -96,8 +146,9 @@ def tiles(pixels, xs, ys):
 def read(folder):
     receipt = json.loads((folder / "gateway.json").read_bytes())
     archive = folder / "game.tar.gz"
-    assert sha256(archive.read_bytes()).hexdigest() == receipt["archive_sha256"]
-    with tarfile.open(archive) as tar:
+    compressed = archive.read_bytes()
+    assert sha256(compressed).hexdigest() == receipt["archive_sha256"]
+    with tarfile.open(fileobj=BytesIO(gzip.decompress(compressed)), mode="r:") as tar:
 
         def raw(name):
             return tar.extractfile(name).read()
@@ -133,6 +184,23 @@ def read(folder):
         timeline = sorted(clock)
         # Classify every unique original camera and retain any ambiguous tile.
         states = {key: state(key) for key in set(clock.values())}
+        headings = {}
+        for key in states:
+            mark = label(letters(rgb(jpeg(key)), ys[0]), heading_references())
+            if mark:
+                headings[key] = mark
+        endings = {}
+        for tick in timeline:
+            mark = headings.get(clock[tick])
+            if mark:
+                endings.setdefault(mark, tick / 20)
+        assert not ("win" in endings and "loss" in endings)
+        # After a loss the game uncovers every mine and every untouched safe tile.
+        # Only the last picture before that reveal measures the player's work.
+        stop = next((t for t in timeline if headings.get(clock[t]) in ("loss", "unrecognized")), None)
+        scoring_ticks = timeline if stop is None else [t for t in timeline if t < stop]
+        if not scoring_ticks:
+            raise ValueError("No playable board before terminal heading")
         clicks = [(i, t) for i, t in enumerate(turns) if t["tool"] == "click"]
         answered = []
         for index, (i, t) in enumerate(clicks):
@@ -157,12 +225,18 @@ def read(folder):
                 for f in timeline[
                     bisect_left(timeline, first_frame) : bisect_right(timeline, last)
                 ]:
+                    if stop is not None and f >= stop:
+                        if f == stop:
+                            item.update(terminal=headings[clock[f]], changed_frame=f)
+                        break
                     seen = states[clock[f]][square]
                     if seen not in (item["before"], "unknown"):
                         item.update(after=seen, changed_frame=f)
                         break
             answered.append(item)
-        end = state(packets[-1]["image"])
+        final_camera = state(packets[-1]["image"])
+        end = states[clock[scoring_ticks[-1]]]
+        assert end.count("open") <= 80
         info = packets[0]["info"]
         assert not {"game_id", "title", "genre"}.intersection(info)
         report = dict(
@@ -180,6 +254,9 @@ def read(folder):
             capped=game.get("wall_capped_s"),
             final_open=end.count("open"),
             final_flags=end.count("flag"),
+            final_open_faces=final_camera.count("open"),
+            scored_at_frame=scoring_ticks[-1],
+            headings=endings,
             unknown_pictures=sum("unknown" in v for v in states.values()),
             final_unknown=end.count("unknown"),
             clicks=answered,
