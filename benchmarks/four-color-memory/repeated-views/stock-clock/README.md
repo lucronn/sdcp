@@ -36,3 +36,28 @@ python "$previous/verify.py" /path/to/sdcp-contest.ipynb --study "$release/stock
 ```
 
 The verifier checks the notebook, both guest archives, the original organizer and browser, each game's seed and order, the participant's replies and both saved files. All four games used the organizer's default public course on one six-core ARM64 Debian guest. These are local practice results. [First-attempt registration](https://github.com/lucronn/sdcp/issues/94#issuecomment-7954271024)
+
+## The flight clock with and without live decisions
+
+I flew the first 30 game seconds of Asteroid Capitalist four times. The released notebook chose its moves live. A second player returned the recorded move only when the picture and frame number matched. I ran live first in one pair and playback first in the other, on the same Linux guest that ran the ten-minute games.
+
+| Run order | Decision CPU, live → playback | Real time, live → playback | Matching controls | Matching delivered pictures |
+| --- | ---: | ---: | ---: | ---: |
+| Live first | 194 → 6 ms | 40.8 → 44.7 s | 149/149 | 596/596 |
+| Playback first | 197 → 6 ms | 40.7 → 42.5 s | 149/149 | 596/596 |
+
+Both comparisons matched all **149 replies, 149 held input states and 596 delivered pictures**. Each flight drew all 600 frames. The last confirmed reading in all four flights was **$540 and 8 ships at 29.8 game seconds**.
+
+With live decisions and playback, the real times were **40.8 → 44.7 seconds** in the first pair and **40.7 → 42.5 seconds** in the reverse order. Playback cut decision CPU time by at least 80% in both orders. Neither run saved the required 3% of real playing time.
+
+The decision clock measures CPU used by the thread choosing the move. The real clock covers the entire 30-second game episode. The organizer also spends time running the game, drawing and delivering pictures and pacing play. The test measures these waits together. The full notebook run and all four short flights used the native JPEG reader.
+
+[Watch the two players](flight-clock.mp4#t=0.75) · [See both clocks](flight-clock.mp4#t=11.1) · [Original camera and timing files](https://github.com/lucronn/sdcp/releases/download/reused-flash-pictures/flight-clock.tar.gz) · [Registered thresholds](https://github.com/lucronn/sdcp/issues/135)
+
+From the repository root, download the [source and notebook](https://github.com/lucronn/sdcp/releases/tag/reused-flash-pictures) and the flight originals into one folder. Run the verification in the practice environment with its pinned dependencies.
+
+```sh
+python -m pip install -r benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
+study=benchmarks/four-color-memory/repeated-views/stock-clock
+python "$study/check_flight.py" /path/to/flight-clock.tar.gz /path/to/sdcp-contest.ipynb /path/to/practice-source.tar.gz
+```

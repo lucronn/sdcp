@@ -21,6 +21,16 @@ jobs:
             /benchmarks/crate-pushing/goal-check/roster.py
             /benchmarks/unfamiliar-paddle/play.py
             /benchmarks/racing-health/steering-timeline/run.py
+            /benchmarks/racing-health/car-ink-bounds/stock-linux/
+            /benchmarks/card-pairs/linux-release/check_stock.py
+            /benchmarks/maze-control-clock/clock.py
+            /benchmarks/maze-control-clock/play.py
+            /benchmarks/maze-control-clock/participant.py
+            /benchmarks/submission-output/submission_output.py
+            /benchmarks/submission-output/public-roster/games.json
+            /benchmarks/submission-output/public-roster/owned-reader/verify.py
+            /benchmarks/submission-output/public-roster/owned-reader/arm-linux/full/kit.json
+            /benchmarks/submission-output/public-roster/owned-reader/arm-linux/full/provenance.json
             /benchmarks/submission-output/public-roster/rehearse-20261219.py
             /benchmarks/submission-output/public-roster/hosted-linux/prepare.py
             /benchmarks/submission-output/public-roster/hosted-linux/inputs.json
@@ -68,3 +78,16 @@ jobs:
       - name: Verify the public downloads and all original scores
         if: github.event_name == 'workflow_dispatch'
         run: python -u benchmarks/four-color-memory/repeated-views/verify_evidence.py "$RUNNER_TEMP/published"
+      - name: Recompute both ten-minute runs and the paired flight timings
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          set -eu
+          python -m pip install nbformat==5.10.4
+          root=benchmarks/four-color-memory
+          previous="$root/sequences/stock-clock"
+          release="$root/repeated-views"
+          study="$release/stock-clock"
+          python "$previous/verify.py" "$RUNNER_TEMP/pair/release.ipynb"
+          python "$previous/verify.py" "$RUNNER_TEMP/sdcp-contest.ipynb" --release "$release" --parent-study "$previous" --study "$study"
+          curl --fail --location --retry 3 --output "$RUNNER_TEMP/flight-clock.tar.gz" https://github.com/lucronn/sdcp/releases/download/reused-flash-pictures/flight-clock.tar.gz
+          python "$study/check_flight.py" "$RUNNER_TEMP/flight-clock.tar.gz" "$RUNNER_TEMP/sdcp-contest.ipynb" "$RUNNER_TEMP/practice-source.tar.gz"

@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The flight clock with and without live decisions
+
+I flew the same 30-second space game with live decisions and with picture-checked playback. With live decisions and playback, the real times were **40.8 → 44.7 seconds** in the first pair and **40.7 → 42.5 seconds** in the reverse order. Playback cut decision CPU time by at least 80% in both orders. Neither run saved the required 3% of real playing time. [Watch the flight](benchmarks/four-color-memory/repeated-views/stock-clock/flight-clock.mp4#t=0.75) · [See both clocks](benchmarks/four-color-memory/repeated-views/stock-clock/flight-clock.mp4#t=11.1) · [Measurements and originals](benchmarks/four-color-memory/repeated-views/stock-clock/)
+
 ## Four ten-minute games with the released picture reader
 
 The released contest notebook passed **2 of 4** ten-minute games on six-core Debian. Its parent passed 3 of 4 on the same profile. The organizer applied **11,570 of 11,996** scheduled replies. Blarglike hit the real-time limit at 563.05 game seconds, 36.95 seconds short of ten minutes. 185 replies were scheduled after Blarglike stopped. Asteroid Capitalist hit the real-time limit at 551.9 game seconds, 48.1 seconds short of ten minutes. 241 replies were scheduled after Asteroid Capitalist stopped. The organizer applied every reply due before play stopped. All 426 missing replies fell after the two cutoffs. The host briefly ran on battery during the space game. [Game clocks and original files](benchmarks/four-color-memory/repeated-views/stock-clock/) · [Notebook download](https://github.com/lucronn/sdcp/releases/tag/reused-flash-pictures)
