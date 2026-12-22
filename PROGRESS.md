@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Reading only the known lower playfield in the maze
+
+December returned 211 bounded crops. Every cropped pixel matched the full thumbnail. Median decision CPU across five alternating pairs went from 1242.8 to 861.5 ms for the whole game. The 95th percentile went from 4.138 to 2.452 ms. [All December samples](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/floor-crop/december-mac.json) February returned 81 bounded crops. Every cropped pixel matched the full thumbnail. Median decision CPU across five alternating pairs went from 604.9 to 487.9 ms for the whole game. The 95th percentile went from 0.106 to 0.112 ms. [All February samples](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/floor-crop/february-mac.json) Both Mac games met the fixed CPU and tail targets. All 5,997 recorded decisions and 334 depth readings matched the selected notebook.
+
 ## Checking a faster way to read the maze floor
 
 December used **15.2% less decision CPU** across five paired replays. The 95th percentile moved from 1.998 to 1.704 ms. February used **3.5% less decision CPU** across five paired replays. The 95th percentile moved from 0.024 to 0.035 ms. All 5,997 recorded controls and all 334 depth readings stayed identical. February missed the 10% CPU reduction and 5% tail limit, so the current release stays selected. [December samples](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/floor-range/december-mac.json) · [February samples](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/floor-range/february-mac.json)
