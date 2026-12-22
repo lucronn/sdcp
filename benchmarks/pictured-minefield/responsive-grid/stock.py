@@ -26,7 +26,7 @@ def qualify(root):
         patch_file="reader.patch",
         test_file="test_responsive_minefield.py",
         test_name="test_responsive_minefield.py",
-        test_counts=(600, 603),
+        test_counts=(600, 605),
     )
     subprocess.run(["sudo", "mkdir", "-p", "/kaggle"], check=True)
     subprocess.run(["sudo", "chown", str(os.getuid()), "/kaggle"], check=True)
@@ -72,7 +72,7 @@ def qualify(root):
     check = runpy.run_path(str(BENCH / "three-in-a-row/check_compatibility.py"))[
         "check"
     ]
-    report = check(root, HERE, (600, 603))
+    report = check(root, HERE, (600, 605))
     (root / "comparison.json").write_text(json.dumps(report, indent=2) + "\n")
     if not report["passed"]:
         raise ValueError("Stock compatibility requirements were missed")

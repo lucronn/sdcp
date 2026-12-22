@@ -25,3 +25,29 @@
 @@ -41 +55 @@
 -                expected = x + len(run)*pitch
 +                expected = run[-1] + (run[-1] - x) / (len(run) - 1)
+@@ -266,3 +279,0 @@
+-    if center < far or center + far >= len(profile):
+-        return 0
+-    distances = np.arange(near, far + 1)
+@@ -270 +281,6 @@
+-    for sign in (-1, 1):
++    for sign, available in ((-1, center), (1, len(profile)-center-1)):
++        # A complete outer bevel may reach the edge of the camera. Require
++        # actual contrasting pixels on both sides, within what is visible.
++        distances = np.arange(near, min(far, available) + 1)
++        if len(distances) < 2:
++            return 0
+@@ -301,2 +317,11 @@
+-        interior = gray[max(0, y-radius):y+radius+1, max(0, x-pitch//2):x+pitch//2+1]
+-        face = np.median(interior)
++        # Sample the button surface on both sides of the pictured red ink.
++        # The flag can occupy most of the middle strip on narrow boards.
++        stripe = gray[max(0, y-radius):y+radius+1]
++        before = stripe[:, max(0,left+lo-radius):left+lo]
++        after = stripe[:, left+hi:left+hi+radius]
++        if not before.size or not after.size:
++            continue
++        near_face, far_face = np.median(before), np.median(after)
++        if abs(near_face-far_face) > 9:
++            continue
++        face = (near_face+far_face)/2
