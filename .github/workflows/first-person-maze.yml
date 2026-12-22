@@ -1,0 +1,47 @@
+name: Play the April and October first-person mazes
+on: workflow_dispatch
+
+permissions:
+  contents: read
+
+jobs:
+  play:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /benchmarks/first-person-maze/*.py
+            /benchmarks/first-person-maze/result-screen/
+            /benchmarks/first-person-maze/result-build.json
+            /benchmarks/first-person-maze/result-card.patch
+            /benchmarks/first-person-maze/navigation-from-river.patch
+            /benchmarks/moving-lanes/stage.py
+            /benchmarks/submission-output/public-roster/hosted-linux/prepare.py
+            /benchmarks/submission-output/public-roster/hosted-linux/inputs.json
+            /benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
+            /benchmarks/unfamiliar-paddle/play.py
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install the practice runtime
+        run: |
+          python -m pip install -r benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
+          python -m playwright install --only-shell chromium
+          pkg-config --exists libjpeg || sudo apt-get install -y libjpeg-dev
+      - name: Play both original game clocks
+        run: python benchmarks/first-person-maze/ubuntu_maze.py "$RUNNER_TEMP/maze"
+      - name: Preserve every delivered picture and control
+        if: always()
+        run: |
+          if [ -d "$RUNNER_TEMP/maze/cameras" ]; then
+            tar --zstd -cf "$RUNNER_TEMP/maze-cameras.tar.zst" --exclude='*/notebook' --exclude='*/opening' -C "$RUNNER_TEMP/maze" cameras
+          fi
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: maze-cameras
+          path: ${{ runner.temp }}/maze-cameras.tar.zst
+          if-no-files-found: warn
