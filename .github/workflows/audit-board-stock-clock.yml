@@ -14,6 +14,11 @@ jobs:
             /benchmarks/three-in-a-row/builds.json
             /benchmarks/three-in-a-row/selection.json
             /benchmarks/three-in-a-row/stock-clock/
+            /benchmarks/three-in-a-row/assigned-mark/builds.json
+            /benchmarks/three-in-a-row/assigned-mark/selection.json
+            /benchmarks/three-in-a-row/assigned-mark/stock-clock/
+            /benchmarks/three-in-a-row/continued-rounds/grid-agreement/builds.json
+            /benchmarks/three-in-a-row/continued-rounds/grid-agreement/selection.json
             /benchmarks/four-color-memory/repeated-views/builds.json
             /benchmarks/four-color-memory/repeated-views/selection.json
             /benchmarks/four-color-memory/repeated-views/stock-clock/
@@ -43,3 +48,21 @@ jobs:
           board=benchmarks/three-in-a-row
           python "$base/verify.py" "$RUNNER_TEMP/parent/sdcp-contest.ipynb" --study "$parent/stock-clock" --release "$parent" --parent-study "$base"
           python "$base/verify.py" "$RUNNER_TEMP/board/sdcp-contest.ipynb" --study "$board/stock-clock" --release "$board" --parent-study "$parent/stock-clock"
+          minutes="$board/assigned-mark/stock-clock"
+          python "$minutes/minutes.py" "$board/stock-clock" > "$RUNNER_TEMP/previous-minutes.json"
+          diff "$minutes/previous-minutes.json" "$RUNNER_TEMP/previous-minutes.json"
+      - name: Check the second-player release when its first results are available
+        if: ${{ hashFiles('benchmarks/three-in-a-row/assigned-mark/stock-clock/finished.json') != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          gh release download pictured-second-player -p sdcp-contest.ipynb -D "$RUNNER_TEMP/second-player"
+          board=benchmarks/three-in-a-row
+          release="$board/assigned-mark"
+          study="$release/stock-clock"
+          python benchmarks/four-color-memory/sequences/stock-clock/verify.py "$RUNNER_TEMP/second-player/sdcp-contest.ipynb" --release "$release" --study "$study" --parent-study "$board/stock-clock" --intermediate-release "$board/continued-rounds/grid-agreement"
+          if python -c 'import json,sys; sys.exit(json.load(open(sys.argv[1]))["exit_code"])' "$study/finished.json"; then
+            python "$study/minutes.py" "$study" > "$RUNNER_TEMP/current-minutes.json"
+            diff "$study/minutes.json" "$RUNNER_TEMP/current-minutes.json"
+          fi
