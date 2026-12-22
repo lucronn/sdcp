@@ -20,7 +20,7 @@ def trace(source, notebook, game, *, closed_views=None):
     result_build = Path(__file__).with_name("result-build.json")
     if result_build.is_file():
         known.update(record["notebook"] for record in json.loads(result_build.read_bytes())["builds"].values())
-    for candidate in ("nearer-wall", "center-doorway"):
+    for candidate in ("nearer-wall", "center-doorway", "floor-crop"):
         build = Path(__file__).parent / candidate / "builds.json"
         if build.is_file():
             known.add(json.loads(build.read_bytes())["trial"]["notebook"])
@@ -29,6 +29,7 @@ def trace(source, notebook, game, *, closed_views=None):
     for name in ("corridor","agent"):
         assert cells[name] == f"%%writefile {name}.py\n" + (source/(name+".py")).read_text()
     sys.path.insert(0,str(source))
+    import agent
     from agent import game_thumbnail
     from corridor import CorridorPlayer
 
@@ -38,6 +39,7 @@ def trace(source, notebook, game, *, closed_views=None):
     turns = [json.loads(line) for line in (game/"turns.jsonl").read_bytes().splitlines()]
     info = packets[0]["info"]
     route = CorridorPlayer()
+    options = {"depth_crop":agent.game_thumbnail_region} if hasattr(agent,"game_thumbnail_region") else {}
     explorer = route.explorer
     walked = 0
     previous = None
@@ -56,7 +58,7 @@ def trace(source, notebook, game, *, closed_views=None):
         if closed_views is not None:
             closed_before = set(explorer.closed)
             bearing = explorer.facing
-        assert route.decide(obs,game_thumbnail) == (turn["tool"], turn["params"]), packet["frame"]
+        assert route.decide(obs,game_thumbnail,**options) == (turn["tool"], turn["params"]), packet["frame"]
         if closed_views is not None and explorer.closed != closed_before:
             for edge in sorted(explorer.closed - closed_before):
                 closed_views.append({"seconds": obs.elapsed_s, "frame": obs.frame, "image": packet["image"],
