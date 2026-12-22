@@ -39,11 +39,19 @@ def settings(study):
     return pins, config["cases"], config["schedule"], config["test_file"], tuple(config["test_counts"])
 
 
-def patched_book(root, role, parent_source, patch, expected):
+def baseline_patches(study, config):
+    patches = config.get("baseline_patch", [])
+    if isinstance(patches, str):
+        patches = [patches]
+    return [(study / patch).resolve() for patch in patches]
+
+
+def patched_book(root, role, parent_source, patches, expected):
     source = root / (role + "-source")
     book = root / (role + ".ipynb")
     shutil.copytree(parent_source, source)
-    subprocess.run(["patch", "-p1", "-i", str(patch.resolve())], cwd=source, check=True)
+    for patch in patches:
+        subprocess.run(["patch", "-p1", "-i", str(patch.resolve())], cwd=source, check=True)
     subprocess.run([sys.executable, "build_submission.py", book], cwd=source, check=True)
     assert sha256(book.read_bytes()).hexdigest() == expected
     return source, book
@@ -64,15 +72,16 @@ def run(mode, root, study=HERE):
     books = {"release": stage / "sdcp-contest.ipynb"}
     parent_source = stage / "source"
     config = {} if study == HERE else json.loads((study / "practice.json").read_bytes())
-    if "baseline_patch" in config or "trial" in order:
+    patches = baseline_patches(study, config)
+    if patches or "trial" in order:
         builds = json.loads((study / "builds.json").read_bytes())
-    if "baseline_patch" in config:
+    if patches:
         parent_source, books["release"] = patched_book(
-            root, "release", parent_source, study / config["baseline_patch"], builds["release"]["notebook"]
+            root, "release", parent_source, patches, builds["release"]["notebook"]
         )
     if "trial" in order:
         _, books["trial"] = patched_book(
-            root, "trial", parent_source, study / "reader.patch", builds["trial"]["notebook"]
+            root, "trial", parent_source, [study / "reader.patch"], builds["trial"]["notebook"]
         )
     pack = runpy.run_path(str(BENCH / "animated-number-merge/pack_game.py"))["pack"]
     from playwright.sync_api import sync_playwright

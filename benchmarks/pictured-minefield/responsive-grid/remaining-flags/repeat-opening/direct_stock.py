@@ -10,6 +10,7 @@ HERE = Path(__file__).resolve().parent
 FLAGS = HERE.parent
 sys.path.insert(0, str(FLAGS.parent))
 from stock import qualify
+from play import baseline_patches
 
 
 def read(path):
@@ -30,8 +31,7 @@ def prepare(folder, candidate=HERE):
     stages = [FLAGS / "reader.patch", first / "reader.patch"]
     named = "test_minefield_flag_balance.py"
     tests = [first / named]
-    if "baseline_patch" in new:
-        baseline = (candidate / new["baseline_patch"]).resolve()
+    for baseline in baseline_patches(candidate, new):
         stages.append(baseline)
         tests.append(baseline.parent / read(baseline.parent / "practice.json")["test_file"])
     stages.append(candidate / "reader.patch")

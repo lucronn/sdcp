@@ -6,4 +6,6 @@ The player reads the full “Flags left:” label in either of two typefaces. It
 
 The notebook rebuilt from the downloaded release and from the separately packaged source. All **622 tests** passed with six native helpers. The test for a new win uses the original one-minute game and camera. [Source changes](reader.patch) · [First-run criteria](registration.md) · [Notebook identities](builds.json)
 
+The first paired Mac game confirmed the seven reveals. Both players received 299 decisions and 1,200 frames. The original stopped at 73 safe squares. The new player opened all 80, then stopped with three flags. Pressing the flag button moved the pictured icon down one pixel. [Original game measurements](mac-game.json) · [Before and after pressing the button](../pressed-flag/pressed-button.png)
+
 The alternate lettering was generated from Courier Prime Regular. The builder checks the pinned source file before rendering the label. [Original typeface](https://github.com/google/fonts/blob/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/courierprime/CourierPrime-Regular.ttf) · [Lettering recipe](make_lettering.py) · [Font license](Courier-Prime-OFL.txt)

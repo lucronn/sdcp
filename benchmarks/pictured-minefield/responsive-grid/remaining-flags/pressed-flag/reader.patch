@@ -1,0 +1,83 @@
+--- a/minefield.py
++++ b/minefield.py
+@@ -417,7 +417,7 @@
+     return sides[0] if sides[0] == -sides[1] else 0
+ 
+ 
+-def flag_button(picture, gray, grid):
++def flag_button(picture, gray, grid, *, with_pixels=False):
+     """Find a pennant below the field and read both axes of its bevel."""
+     pitch = int(np.median(np.diff(grid.ys)))
+     top = max(0, grid.ys[-1])
+@@ -453,7 +453,13 @@
+         vertical = bevel_direction(np.median(gray[:, x-radius:x+radius+1], axis=1),
+                                    y, pitch//4, 3*pitch//4, face)
+         if horizontal and horizontal == vertical:
+-            buttons.append((horizontal < 0, x, y))
++            control = (horizontal < 0, x, y)
++            if with_pixels:
++                # Positions stay in camera coordinates across a bevel change.
++                pixels = frozenset(zip(rows + top, cols + left + lo))
++                buttons.append((control, pixels))
++            else:
++                buttons.append(control)
+     return buttons[0] if len(buttons) == 1 else None
+ 
+ 
+@@ -480,13 +486,36 @@
+         self.button = None
+         self.mark_board = None
+         self.mark_anchor = None
++        self.button_ink = self.mark_ink = None
++        self.pressed_anchor = None
+         self.mode_sent = False
+         self.mark_target = None
+         self.mark_failed = False
+ 
++    def same_mark_control(self):
++        pressed, x, y = self.button
++        if pressed and self.pressed_anchor is not None:
++            return (x, y) == self.pressed_anchor
++        if (x, y) == self.mark_anchor:
++            return True
++        if (not pressed or not self.mode_sent or self.sent_frame is not None
++                or not self.mark_ink or not self.button_ink):
++            return False
++        old_x, old_y = self.mark_anchor
++        if max(abs(x - old_x), abs(y - old_y)) > 1:
++            return False
++        # A successful press can change a few thresholded edge pixels. Require
++        # the red flag itself to occupy the same place on both camera images.
++        overlap = len(self.mark_ink & self.button_ink)
++        union = len(self.mark_ink | self.button_ink)
++        if 10 * overlap < 9 * union:
++            return False
++        self.pressed_anchor = (x, y)
++        return True
++
+     def mark(self, board, frame):
+         if (self.mark_failed or board != self.mark_board or self.button is None
+-                or self.button[1:] != self.mark_anchor):
++                or not self.same_mark_control()):
+             return "skip", {}
+         if self.mark_from_counter and self.balance != self.flag_total - len(self.flags):
+             return "skip", {}
+@@ -522,6 +551,8 @@
+             return "skip", {}
+         self.mark_board = board
+         self.mark_anchor = self.button[1:]
++        self.mark_ink = self.button_ink
++        self.pressed_anchor = None
+         self.mark_subset = subset
+         self.mark_from_counter = use_counter
+         return self.mark(board, frame)
+@@ -609,7 +640,8 @@
+                 return "skip", {}
+             self.board = read_cells(self.grid, picture, gray, read_number) if self.grid else None
+             self.balance = flag_balance(gray, self.grid) if self.board and self.flag_total is not None else None
+-            self.button = flag_button(picture, gray, self.grid) if self.board else None
++            observed = flag_button(picture, gray, self.grid, with_pixels=True) if self.board else None
++            self.button, self.button_ink = observed or (None, None)
+             self.flags = visible_flags(self.grid, picture, self.board, self.button) if self.board else None
+             self.help = help_control(picture, gray, self.grid, read_number) if self.board else None
+         board = self.board

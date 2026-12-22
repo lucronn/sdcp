@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Seven safe squares from the flag counter
+
+On a Mac practice board, the earlier player stopped at **73 of 80** safe squares. The visible numbers identified 18 mines. Only one pair of covered squares could contain the last two. The new reader opened **all seven remaining safe squares**. It then pressed the flag button and stopped with only three flags on the board. Pressing the button moved its icon down one pixel. Both notebooks received all 299 turns. [Original game measurements](benchmarks/pictured-minefield/responsive-grid/remaining-flags/counted-endgame/mac-game.json) · [The button before and after the press](benchmarks/pictured-minefield/responsive-grid/remaining-flags/pressed-flag/pressed-button.png)
+
 ## Reading one changed square
 
 At 47.2 seconds, the Minesweeper player saw a new flag in the bottom-left corner. The old reader checked all 100 squares again. The new reader checked one. Over the whole recorded game that cut **8,700 square reads to 561**. In seven paired replays on my Mac, CPU time spent choosing moves fell from **1.26 seconds to 0.71 seconds**. Both players made the same 298 moves. [Watch the 17-second comparison](benchmarks/pictured-minefield/responsive-grid/remaining-flags/unchanged-squares/reading-one-changed-square.mp4#t=0.4) · [Jump to the one-square move](benchmarks/pictured-minefield/responsive-grid/remaining-flags/unchanged-squares/reading-one-changed-square.mp4#t=11) · [Original timings and classifier calls](benchmarks/pictured-minefield/responsive-grid/remaining-flags/unchanged-squares/)
