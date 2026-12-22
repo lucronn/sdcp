@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Where the space game lost 107 moves
+
+The last six-core run applied 11,888 of 11,996 scheduled replies. I checked which moves the game clock actually reached. **107 of the 108 missing replies were due after the space game had stopped.** It applied every reply it had time to use. The remaining gap was one move in Cavebots. The maze missed one picture and still applied every move. [See the four games and reproduce the count](benchmarks/four-color-memory/sequences/stock-clock/) · [Follow the full test of the Simon release](https://github.com/lucronn/sdcp/issues/94#issuecomment-7952026918)
+
 ## Remembering seven flashes
 
 I gave the contest player three games of Simon. The previous notebook scored 0 on all three boards. The new player repeated a 7-flash sequence on each board in 30 seconds. On the fresh board it had to click red twice before finishing on yellow. [Watch the fresh board](benchmarks/four-color-memory/sequences/sequence-memory.mp4#t=7)
