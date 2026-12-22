@@ -141,3 +141,7 @@ The ten-minute camera contained 0 green sightings and no verified finish.  The o
 ## Checking post-win controls in a live April maze game
 
 Earlier player had 0 green frames and no verified finish. It missed 16 decisions and recorded 0 action errors. Result-aware player finished in **2:00.550** on the game clock and sent **0** further movement commands. It missed 0 decisions and recorded 0 action errors. After replaying the completed round, a different real opening camera made the same player turn to find the floor. [Watch the revised finish](result-aware-april.mp4#t=0.1) · [Both scorecards](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/live-result-screen.json) · [Both complete recordings](https://github.com/lucronn/sdcp/releases/download/first-person-maze-practice/wait-after-winning-april.tar.zst)
+
+## Measuring a walk from five pixels of wall growth
+
+In the December maze the earlier player measured its walking speed after three movement frames. In the original image the far wall had grown from 24 to 25 pixels. The revision waited until all seven sampled columns reached 29 pixels. That took 21 movement frames. The original pictures and input receipts reproduced both measurements after download. [Watch the measurement](measuring-the-walk.mp4) · [Read the native pixel counts](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/december-walking-scale.json) · [Original images and control receipts](https://github.com/lucronn/sdcp/releases/download/first-person-maze-practice/december-walking-scale.tar.zst)
