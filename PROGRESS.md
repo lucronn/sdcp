@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Side-wall player on the full August maze
+
+The ten-minute camera contained 0 green sightings and no verified finish.  The organizer delivered 2,990 of 2,999 decisions and recorded 0 action errors. [Recorded result](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/full-remembered-f-finish.json) · [Original camera](https://github.com/lucronn/sdcp/releases/download/first-person-maze-practice/full-remembered-august.tar.zst)
+
 ## The full August maze with remembered side walls
 
 The ten-minute August game delivered 11,960 pictures. The player answered 2,990 of 2,999 turns and recorded 0 action errors. The camera never showed the green exit. The first minute shared 165 matching decisions and 114 matching pictures with its earlier short run. [Game record](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/full-remembered-august.json) · [Original game and notebook](https://github.com/lucronn/sdcp/releases/download/first-person-maze-practice/full-remembered-august.tar.zst)
