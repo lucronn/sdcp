@@ -293,3 +293,7 @@ Both notebooks faced the same wall. At 50.2 seconds the earlier one turned left.
 ## Checking the released maze notebook on native April
 
 The selected notebook timed out after ten minutes. Its camera saw green in 0 frames. It recorded 2 walks across 2 estimated locations. All 2,999 recorded decisions reproduced, with 0 missed slots and 0 action errors. [Full measurements](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/center-doorway/selected-ubuntu-april.json) · [Original game camera](https://github.com/lucronn/sdcp/releases/download/first-person-maze-practice/returning-width-april-ubuntu-51193374504.tar.zst) · [Native runner](https://github.com/lucronn/sdcp/actions/runs/51193374504)
+
+## Two first attempts at the unopened March maze
+
+Earlier notebook finished in **1:19.450**, with 2,988 recorded decisions, 11 missed slots and 0 action errors. [Original earlier notebook camera](https://github.com/lucronn/sdcp/releases/download/first-person-maze-practice/march-first-native-wall.tar.zst) Doorway notebook finished in **1:19.450**, with 2,993 recorded decisions, 6 missed slots and 0 action errors. [Original doorway notebook camera](https://github.com/lucronn/sdcp/releases/download/first-person-maze-practice/march-first-doorway.tar.zst) The two first attempts matched on 2,982 of 2,982 shared controls and 11,928 of 11,928 shared frames. The doorway notebook used 0 sideways controls. [Scores and original camera checks](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/center-doorway/march-first-attempts.json)
