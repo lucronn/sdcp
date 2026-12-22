@@ -1,0 +1,90 @@
+--- a/agent.py
++++ b/agent.py
+@@ -76,6 +76,66 @@
+             and 'mouse' in controls and 'aim' in controls)
+ 
+ 
++@lru_cache(maxsize=32)
++def compatible_flight_controls(controls, goal):
++    """The pilot uses four movement keys and a held primary pointer button."""
++    keys = r'\bw[\s,/+-]*a[\s,/+-]*s[\s,/+-]*d\b'
++    craft = r'\b(?:spaceships?|spacecraft|starships?|ships?|fighters?)\b'
++    opponent = r'\b(?:enemies|enemy|opponents?|hostiles?|rivals?)\b'
++    reward = r'\b(?:destroy\w*|defeat\w*|eliminat\w*|knock\w* out|shoot\w* down)\b'
++    aim = r'\b(?:aim\w*|point\w*|target\w*)\b'
++    pointer = r'\b(?:pointer|cursor|mouse)\b'
++    button = r'\b(?:left|primary)(?: mouse)? button\b'
++    hold = r'\b(?:hold(?:ing)?|keep(?:ing)?)\s+(?:down\s+)?(?:(?:the|your)\s+)?'
++    trigger = button + r'(?:\s+(?:down|pressed))?\s+(?:to|for|and)\s+(?:continuous(?:ly)?\s+)?' + r'\b(?:fire|firing|shoot\w*)\b'
++    movement = r'\b(?:steer\w*|mov(?:e|ing|ement)\w*|pilot\w*|fly\w*|maneuver\w*|navigate)\b'
++    clause = r'[^.!?;]{0,55}'
++    if re.search(r"\b(?:never|avoid|without|do not|don't|must not)\s+(?:shoot|fir(?:e|ing)|destroy|attack|harm|hold)", goal + ' ' + controls):
++        return False
++    return bool((re.search(movement + clause + keys, controls) or re.search(keys + clause + movement, controls))
++                and re.search(craft, goal)
++                and re.search(opponent, goal) and re.search(reward, goal)
++                and (re.search(aim + clause + pointer, controls) or re.search(pointer + clause + aim, controls))
++                and re.search(hold + trigger, controls))
++
++
++def pictured_flight_screen(image, button):
++    """Check the outlined menu control or the row of green lives on a dark flight field."""
++    sample = image.resize((20, 12), Image.Resampling.NEAREST).tobytes()
++    dark = sum(16 <= min(rgb) and max(rgb) <= 85 and max(rgb) - min(rgb) <= 35
++               for rgb in zip(sample[::3], sample[1::3], sample[2::3]))
++    if dark < 144:
++        return False
++    width, height = image.size
++    if button is not None:
++        x, y = button
++        gray = image.convert('L').load()
++        half = max(3, round(width * .055))
++        span = range(max(0, x - half), min(width, x + half + 1))
++        def rim(direction):
++            for distance in range(3, min(18, height // 6)):
++                row = y + direction * distance
++                outside = row + direction
++                if not 0 <= outside < height:
++                    break
++                if sum(gray[u, row] - gray[u, outside] >= 12 for u in span) >= len(span) * .8:
++                    return True
++            return False
++        return rim(-1) and rim(1)
++    # Lives are small green marks in a row starting at the upper left.
++    strip = image.crop((0, 0, width // 3, max(2, width // 35)))
++    lit = [any(g > 80 and g > r + 5 and g > b + 10
++               for r, g, b in (strip.getpixel((x, y)) for y in range(strip.height)))
++           for x in range(strip.width)]
++    starts = [x for x, value in enumerate(lit) if value and (x == 0 or not lit[x-1])]
++    if not starts or starts[0] > width * .025:
++        return False
++    if len(starts) >= 2 and width * .025 <= starts[1] - starts[0] <= width * .075:
++        return True
++    red, green, blue = image.split()
++    return player_ship(red, green, blue, white_pixels(red, green, blue)) is not None
++
++
+ def play_button(white):
+     width, height = white.size
+     title = white.crop((width // 5, 0, width * 4 // 5, height // 6))
+@@ -6344,7 +6404,9 @@
+         return min(directions, key=lambda k: cost(k)[1])
+ 
+     def choose(self, jpeg, info, *, consecutive=False):
+-        if not flight_brief(info):
++        known = flight_brief(info)
++        if not known and not compatible_flight_controls(str(info.get('controls', '')).lower(),
++                                                        str(info.get('description', '')).lower()):
+             self.reset_flight()
+             return Choice('unrecognized game')
+         image, (native_width, native_height) = game_frame(jpeg)
+@@ -6352,6 +6414,9 @@
+         red, green, blue = image.split()
+         white = white_pixels(red, green, blue)
+         point = play_button(white)
++        if not known and not pictured_flight_screen(image, point):
++            self.reset_flight()
++            return Choice('unrecognized game')
+         keys = ()
+         if point is not None:
+             self.reset_flight()
