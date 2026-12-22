@@ -161,3 +161,7 @@ Side-wall player passed 671 tests and both notebook save layouts. It matched 596
 ## Waiting for a turn to finish on the August maze
 
 The original player issued 2 movement commands while a prior key was still held during mapped navigation. The revision did this 0 times. It waited on a held key at 1 decisions and compared 11 pairs of pictures after delayed movement. The earlier route recorded 31 accepted steps and the revised route recorded 78. The game printed 2:40:700 on the result. The organizer delivered 2,994 of 2,999 decisions, with 0 action errors. [Original cameras and outcome](https://github.com/lucronn/sdcp/issues/144#issuecomment-7970105117) · [Both route reports](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/august-turn-release.json)
+
+## Calibrated player on the full December maze
+
+The ten-minute camera contained 0 green sightings and no verified finish.  The organizer delivered 2,995 of 2,999 decisions and recorded 0 action errors. [Recorded result](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/full-rotation-a-finish.json) · [Original camera](https://github.com/lucronn/sdcp/releases/download/first-person-maze-practice/returning-passage-december.tar.zst)

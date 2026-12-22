@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Calibrated player on the full December maze
+
+The ten-minute camera contained 0 green sightings and no verified finish.  The organizer delivered 2,995 of 2,999 decisions and recorded 0 action errors. [Recorded result](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/full-rotation-a-finish.json) · [Original camera](https://github.com/lucronn/sdcp/releases/download/first-person-maze-practice/returning-passage-december.tar.zst)
+
 ## Download the maze player that stops at the finish
 
 The April player finished in **2:00.550** and waited on all 372 remaining turns. The publicly downloaded source rebuilt the exact notebook and passed 673 tests. The four stock games matched 596 controls and pictures on Ubuntu, and both notebook save layouts passed. [Download the candidate and source](https://github.com/lucronn/sdcp/releases/tag/pictured-maze-finish) · [Watch the April finish](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/result-aware-april.mp4) · [Check the public download](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/result-screen/download.json)
