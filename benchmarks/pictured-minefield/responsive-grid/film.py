@@ -24,7 +24,7 @@ def font(size):
 
 
 class Camera:
-    def __init__(self, folder):
+    def __init__(self, folder, *, extra_headings=()):
         with tarfile.open(folder / "game.tar.gz") as archive:
             packets = json.load(archive.extractfile("pictures.json"))
             self.clock = {round(t * 20): key for p in packets for t, key in p["recent"]}
@@ -33,7 +33,7 @@ class Camera:
                 for k in set(self.clock.values())
             }
             self.first = packets[0]["image"]
-        scored = read(folder)
+        scored = read(folder, extra_headings=extra_headings)
         self.cutoff = scored["scored_at_frame"]
         self.ending = next((h for h in ("loss", "unrecognized") if h in scored["headings"]), None)
         self.open_before_end = scored["final_open"]

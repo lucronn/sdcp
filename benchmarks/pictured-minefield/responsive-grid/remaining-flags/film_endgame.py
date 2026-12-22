@@ -9,6 +9,7 @@ import numpy as np
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from film import Camera, render
 from referee import tiles
+from results import study_headings
 
 
 @lru_cache(maxsize=64)
@@ -33,5 +34,5 @@ if __name__ == "__main__":
         cli.add_argument(arg,type=Path)
     args=cli.parse_args()
     chapters=json.loads(args.chapters.read_bytes())
-    cams={case:[Camera(args.captures/case/role) for role in ("release","trial")] for case in {c[0] for c in chapters}}
+    cams={case:[Camera(args.captures/case/role,extra_headings=study_headings()) for role in ("release","trial")] for case in {c[0] for c in chapters}}
     render(cams,chapters,args.output,caption_for=caption)

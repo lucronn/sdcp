@@ -15,8 +15,8 @@ from referee import read
 HERE = Path(__file__).resolve().parent
 
 
-def check(folder, expected, readers):
-    score = read(folder)
+def check(folder, expected, readers, *, extra_headings=()):
+    score = read(folder, extra_headings=extra_headings)
     opening = (folder / "opening.jpg").read_bytes()
     with Image.open(BytesIO(opening)) as im:
         geometry = compare_geometry(im.convert("RGB"), score["bounds"], readers)

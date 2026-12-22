@@ -143,7 +143,7 @@ def tiles(pixels, xs, ys):
     return tuple(board)
 
 
-def read(folder):
+def read(folder, *, extra_headings=()):
     receipt = json.loads((folder / "gateway.json").read_bytes())
     archive = folder / "game.tar.gz"
     compressed = archive.read_bytes()
@@ -185,8 +185,9 @@ def read(folder):
         # Classify every unique original camera and retain any ambiguous tile.
         states = {key: state(key) for key in set(clock.values())}
         headings = {}
+        references = [*heading_references(), *extra_headings]
         for key in states:
-            mark = label(letters(rgb(jpeg(key)), ys[0]), heading_references())
+            mark = label(letters(rgb(jpeg(key)), ys[0]), references)
             if mark:
                 headings[key] = mark
         endings = {}

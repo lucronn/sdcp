@@ -13,7 +13,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 from compare import check
 from geometry import load_reader
-from referee import opening_bounds, rgb, tiles
+from referee import letters, opening_bounds, rgb, tiles
 from play import settings
 
 
@@ -47,7 +47,8 @@ def score_actions(folder, score):
                 if f not in clock:
                     continue
                 if f > score["last_scored_frame"]:
-                    response = dict(kind="terminal loss", frame=f)
+                    ending = "terminal loss" if "loss" in score["headings"] else "unclassified ending"
+                    response = dict(kind=ending, frame=f)
                     break
                 after = board(clock[f])
                 if after != before:
@@ -65,16 +66,26 @@ def score_actions(folder, score):
             if square is None and response and response.get("new_flags"):
                 assert len(response["new_flags"]) == 1 and not response["newly_opened"]
             moves.append(item)
-        return actual, moves
+        return actual, moves, [packet["frame"] for packet in packets]
+
+
+def study_headings():
+    witness = json.loads((HERE/"calibration/witness.json").read_bytes())
+    data = (HERE/"calibration"/witness["image"]).read_bytes()
+    assert witness["transcription"] == "YOU WIN!" and sha256(data).hexdigest() == witness["sha256"]
+    return [("win", letters(rgb(data), witness["board_top"]))]
 
 
 def compare_pair(case, captures, ids, readers, cases):
     viewport, date, salt = cases[case]
     players, streams, moves = {}, {}, {}
+    extra = study_headings()
     for role in ("release", "trial"):
         folder = captures / case / role
-        score, stream = check(folder, ids[role]["notebook"], readers)
-        practice, log = score_actions(folder, score)
+        score, stream = check(folder, ids[role]["notebook"], readers, extra_headings=extra)
+        practice, log, frames = score_actions(folder, score)
+        assert frames == sorted(set(frames))
+        score["missing_scheduled_frames"] = sorted(set(range(4, 1200, 4)) - set(frames))
         assert (practice["practice_date"], practice["practice_seed_salt"]) == (date, salt)
         assert score["viewport"] == viewport
         counts = dict(placed_on_board=0, received_with_hint=0)
@@ -83,13 +94,15 @@ def compare_pair(case, captures, ids, readers, cases):
                 key = "received_with_hint" if move["square"] is None else "placed_on_board"
                 counts[key] += 1
         score.update(counts)
-        players[role], streams[role], moves[role] = score, stream, log
+        players[role], streams[role], moves[role] = score, dict(zip(frames, stream, strict=True)), log
     old,new=players["release"],players["trial"]
     assert old["seed"] == new["seed"] and old["opening"] == new["opening"]
-    paired = list(zip(streams["release"], streams["trial"], strict=True))
-    matched_controls = sum(left[:2] == right[:2] for left,right in paired)
-    matched_pictures = sum(left[2:] == right[2:] for left,right in paired)
-    first = next((i for i,(left,right) in enumerate(paired) if left[:2]!=right[:2]), None)
+    left, right = streams["release"], streams["trial"]
+    shared = sorted(left.keys() & right.keys())
+    matched_controls = sum(left[f][:2] == right[f][:2] for f in shared)
+    matched_pictures = sum(left[f][2:] == right[f][2:] for f in shared)
+    first = next((f for f in sorted(left.keys() | right.keys())
+                  if f not in left or f not in right or left[f][:2] != right[f][:2]), None)
     valid = all(r["clean"] and r["unknown_pictures"] == 0 and r["all_clicks_acknowledged"]
                 and "unrecognized" not in r["headings"] for r in players.values())
     if case == "b":
@@ -99,7 +112,7 @@ def compare_pair(case, captures, ids, readers, cases):
     else:
         passed = new["final_open"] >= old["final_open"] and ("loss" not in new["headings"] or "loss" in old["headings"]) and (not old["win"] or new["win"])
     return dict(players=players, matching_controls=matched_controls, matching_pictures=matched_pictures,
-                first_changed_decision=first+1 if first is not None else None, passes=bool(valid and passed)), moves
+                shared_slots=len(shared), first_changed_decision=first//4 if first is not None else None, passes=bool(valid and passed)), moves
 
 
 def evaluate(captures, release, trial, *, requested):
@@ -107,6 +120,10 @@ def evaluate(captures, release, trial, *, requested):
     readers={}
     for role, source in (("release", release), ("trial", trial)):
         assert sha256(source.read_bytes()).hexdigest() == ids[role]["module"]
+        if "fonts" in ids[role]:
+            fonts = source.with_name("numbered_tile_fonts.py")
+            assert sha256(fonts.read_bytes()).hexdigest() == ids[role]["fonts"]
+            load_reader(fonts, "numbered_tile_fonts")
         readers[role]=load_reader(source,"flag_balance_check_"+role)
     _, cases, _, _, _ = settings(HERE)
     boards, moves = {}, {}
