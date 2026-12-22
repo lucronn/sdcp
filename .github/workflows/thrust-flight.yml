@@ -1,0 +1,28 @@
+name: Verify the three thrust-flight courses
+on:
+  workflow_dispatch:
+  release:
+    types: [published]
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.event_name == 'workflow_dispatch' || github.event.release.tag_name == 'thrust-flight-evidence'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /benchmarks/thrust-flight/
+            /benchmarks/maze-control-clock/verify.py
+            /benchmarks/crate-pushing/goal-check/roster.py
+            /benchmarks/pictured-mining/stock/
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Rebuild both trials and verify photographed gate crossings
+        run: |
+          python -m pip install 'Pillow==13.0.0' 'polars==2.2.0' 'numpy==2.5.5'
+          python benchmarks/thrust-flight/check_release.py "$RUNNER_TEMP/thrust-flight"

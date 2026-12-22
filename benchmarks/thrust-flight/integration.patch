@@ -1,0 +1,42 @@
+--- a/agent.py
++++ b/agent.py
+@@ -6171,4 +6171,6 @@
+         )
+         self.restart = restart.group(1) if restart else None
++        from thrust_flight import thrust_key
++        self.thrust_key = thrust_key(controls, goal)
+         self.jump_key = runner_key(controls, goal)
+         self.colors = color_instructions(goal)
+@@ -6185,4 +6187,6 @@
+         self.sliding = SlidingPuzzle(self.merge_keys) if self.merge_keys else None
+         self.runner = Runner(self.jump_key) if self.jump_key else None
++        from thrust_flight import ThrustFlight
++        self.thrust = ThrustFlight(self.thrust_key) if self.thrust_key else None
+         self.path = ColorPath(self.colors) if self.colors else None
+         self.puzzle = PointerPuzzle(self.puzzle_rule) if self.puzzle_rule else None
+@@ -6309,4 +6313,11 @@
+                     return opening
+             return self.trail.decide(obs, component_boxes)
++        if self.thrust:
++            image = game_thumbnail(obs.image, 320)
++            if self.opening:
++                opening = self.enter(obs, image, now)
++                if opening is not None:
++                    return opening
++            return self.thrust.decide(image, obs, component_boxes)
+         if self.paddle:
+             if self.opening:
+--- a/build_submission.py
++++ b/build_submission.py
+@@ -29,4 +29,5 @@
+ def build_notebook(agent):
+     floods = Path(__file__).with_name('flood_puzzle.py').read_text(encoding='utf-8')
++    thrust = Path(__file__).with_name('thrust_flight.py').read_text(encoding='utf-8')
+     paddle = Path(__file__).with_name('paddle.py').read_text(encoding='utf-8')
+     pairs = Path(__file__).with_name('card_pairs.py').read_text(encoding='utf-8')
+@@ -70,4 +71,5 @@
+             code_cell('agent', '%%writefile agent.py\n' + agent),
+             code_cell('flood-puzzle', '%%writefile flood_puzzle.py\n' + floods),
++            code_cell('thrust-flight', '%%writefile thrust_flight.py\n' + thrust),
+             code_cell('paddle', '%%writefile paddle.py\n' + paddle),
+             code_cell('card-pairs', '%%writefile card_pairs.py\n' + pairs),

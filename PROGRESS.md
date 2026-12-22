@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Flying through the gaps
+
+The previous notebook crashed at the first gate on all three courses. The new player cleared **8, 5 and 8 gates**. It starts lining up with the next opening while its wings are still inside the first one. [Watch the three courses](benchmarks/thrust-flight/flying-the-gaps.mp4) · [See one gate crossing](benchmarks/thrust-flight/flying-the-gaps.mp4#t=27) · [See the results](benchmarks/thrust-flight/flying-the-gaps.mp4#t=32)
+
+The packaged notebook repeated all 224 controls and all 896 camera pictures on October’s course. Across the four standard games, all 596 controls and decision pictures matched, as did all four scores. Both source suites passed 535 tests. I released the new notebook. [Download it](https://github.com/lucronn/sdcp/releases/download/thrust-flight-evidence/sdcp-contest.ipynb) · [Measurements and game files](benchmarks/thrust-flight/) · [Registered test](https://github.com/lucronn/sdcp/issues/112)
+
 ## Ten minutes in the mine
 
 I gave both notebooks ten minutes on the same map. The previous notebook lost its base in **1:34** and spent the rest of the run looking at the defeat screen. The revision excavated **72 blocks**, paid for two generators and a smelter, and was still playing after **9:59**. [Watch both games](benchmarks/mining-endurance/ten-minutes.mp4) · [Jump to the defeat screen and final frame](benchmarks/mining-endurance/ten-minutes.mp4#t=30.05) · [See the counts](benchmarks/mining-endurance/ten-minutes.mp4#t=35.05)
