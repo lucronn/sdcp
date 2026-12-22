@@ -97,7 +97,7 @@ def film(root, results, output):
                 canvas = Image.new("RGB", (1280, 720), "#122135")
                 draw = ImageDraw.Draw(canvas)
                 draw.text((48, 12), "Should the racer hug the center?", font=font(39, True), fill="#f7f3e9")
-                draw.text((50, 67), f"Off Line  /  {month.title()} road  /  {tick / 20:.2f} game seconds",
+                draw.text((50, 67), f"Off Line  /  {month.title()} run  /  {tick / 20:.2f} game seconds",
                           font=font(22), fill="#b8c8d7")
                 draw.text((1174, 48), "1 / 2" if month == "july" else "2 / 2", font=font(20), fill="#b8c8d7")
                 for race, x, tag, color in zip(pair, (100, 704), ("Released driver", "Wider steering"), ("#cbd8ec", "#9ce6c1")):

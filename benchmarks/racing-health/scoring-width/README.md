@@ -2,10 +2,12 @@
 
 Off Line awards points while the car sits on the green stripe. In an earlier recording the stripe stayed green when the center of the car was 6½ pixels off the middle. I tested whether giving the driver those seven pixels of room would buy it a better route around obstacles. The change was small enough to see in the first move. Three seconds into each race the trial steered left for one frame. The release kept its steering straight. [Side-by-side replay](using-the-stripe.mp4#t=2) · [Steering change](stripe.patch)
 
-| 90-second organizer road | Released driver | Wider steering | Change in time on green |
+| 90-second stock run | Released driver | Wider steering | Change in time on green |
 | --- | ---: | ---: | ---: |
 | July 23 | 524 | 517 | −1.10 s |
 | September 9 | 524 | 524 | +0.15 s |
+
+Off Line resets its obstacle generator to 20260927. The July and September gateway seeds differed, but all four opening cameras gave identical obstacle coordinates at 1.2, 2.0 and 2.8 seconds. The two dates tested one stock course. [Public registry](https://github.com/YohanJaya/generalist-gaming-agent/blob/f610df2b725f7e4cbb3c44183455a10e7abed0c7/games.json)
 
 All four races answered 449 of 449 turns and ended with the car still racing. Each game drew 1,800 frames. The last camera delivery was at 89.8 seconds, so the comparison covers 1,796 pictures per race. I checked all four final numbers against those pictures. The organizer returned a null score and saved 0.0 in each Parquet row. The table uses the on-screen points. [Four final score pictures](finish-scoreboards.jpg) · [Full counts and first controls](results.json)
 
