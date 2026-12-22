@@ -10,6 +10,13 @@ on:
           - result-screen
           - nearer-wall
           - returning-width
+      clock:
+        description: Registered comparison or extended April game
+        type: choice
+        default: registered
+        options:
+          - registered
+          - full-april
 
 permissions:
   contents: read
@@ -19,7 +26,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        course: ${{ fromJSON(inputs.player == 'returning-width' && '["a","b"]' || '["paired"]') }}
+        course: ${{ fromJSON(inputs.clock == 'full-april' && '["c"]' || inputs.player == 'returning-width' && '["a","b"]' || '["paired"]') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -57,7 +64,7 @@ jobs:
           COURSE: ${{ matrix.course }}
         run: |
           args=()
-          if [[ "$COURSE" != paired ]]; then args+=(--original "$COURSE"); fi
+          if [[ "$COURSE" != paired ]]; then args+=(--ten-minute-course "$COURSE"); fi
           python benchmarks/first-person-maze/ubuntu_maze.py "$RUNNER_TEMP/maze" --player "$PLAYER" "${args[@]}"
       - name: Preserve every delivered picture and control
         if: always()

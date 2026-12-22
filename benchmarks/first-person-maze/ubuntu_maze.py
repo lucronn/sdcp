@@ -65,6 +65,7 @@ if __name__ == "__main__":
     cli = ArgumentParser(description=__doc__)
     cli.add_argument("root", type=Path)
     cli.add_argument("--player", choices=("result-screen", "nearer-wall", "returning-width"), default="result-screen")
-    cli.add_argument("--original", choices=("a", "b"), help="Play one original ten-minute course")
+    cli.add_argument("--ten-minute-course", "--original", dest="course", choices=("a", "b", "c"),
+                     help="Play one full ten-minute clock")
     args = cli.parse_args()
-    play(args.root.resolve(), args.player, args.original)
+    play(args.root.resolve(), args.player, args.course)
