@@ -2,6 +2,11 @@ name: Replay the public benchmark
 
 on: [push, pull_request, workflow_dispatch]
 
+# Keep active measurements running while later pushes share a single pending run.
+concurrency:
+  group: public-benchmark-${{ github.event_name == 'push' && github.ref || github.run_id }}
+  cancel-in-progress: false
+
 permissions:
   contents: read
 
