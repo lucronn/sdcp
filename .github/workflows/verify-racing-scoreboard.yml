@@ -1,0 +1,55 @@
+name: Verify the racing score reader
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, study/verify-linux-scoreboard]
+    paths:
+      - 'benchmarks/racing-health/linux-scoreboard/**'
+      - '.github/workflows/verify-racing-scoreboard.yml'
+permissions:
+  contents: read
+jobs:
+  scores:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /benchmarks/racing-health/linux-scoreboard/
+            /benchmarks/racing-health/vertical-detours/races.tar.gz
+            /benchmarks/submission-output/public-roster/hosted-linux/prepare.py
+            /benchmarks/submission-output/public-roster/hosted-linux/inputs.json
+            /benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
+            /benchmarks/thrust-flight/control-table/protocol.json
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install the practice dependencies
+        run: |
+          python -m pip install -r benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
+          python -m playwright install chromium
+          if ! pkg-config --exists libjpeg; then sudo apt-get install -y libjpeg-dev; fi
+      - name: Rebuild the reader and compare against the original score photographs
+        env:
+          LIVE: ${{ github.event_name == 'workflow_dispatch' || github.ref_name == 'study/verify-linux-scoreboard' }}
+        run: |
+          args=()
+          if [ "$LIVE" = true ]; then args+=(--play); fi
+          python -u benchmarks/racing-health/linux-scoreboard/verify.py "$RUNNER_TEMP/review" "${args[@]}"
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: verified-scoreboards
+          path: |
+            ${{ runner.temp }}/review/compared.json
+            ${{ runner.temp }}/review/stage.json
+            ${{ runner.temp }}/review/package-tests.txt
+            ${{ runner.temp }}/review/repeat/turns.jsonl
+            ${{ runner.temp }}/review/repeat/practice.json
+            ${{ runner.temp }}/review/repeat/gga_run_details.json
+            ${{ runner.temp }}/review/repeat/submission.parquet
+            ${{ runner.temp }}/review/repeat/race-peak.jpg
+            ${{ runner.temp }}/review/repeat/last-hud.jpg
+          if-no-files-found: warn

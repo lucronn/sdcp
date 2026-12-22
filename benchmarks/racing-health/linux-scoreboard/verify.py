@@ -1,0 +1,105 @@
+"""Rebuild the driver, verify the three archived races and optionally repeat the December race."""
+from argparse import ArgumentParser
+from hashlib import sha256
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tarfile
+from urllib.request import urlopen
+
+from capture import BENCHMARKS, HERE, stage
+
+
+ARCHIVE = "two-racing-scoreboards.tar.gz"
+ASSET = "https://github.com/lucronn/sdcp/releases/download/linux-racing-scoreboard/" + ARCHIVE
+ARCHIVE_SHA = "90ab90121c79918833174e48708925a0d7d6329c8c693dccc015d3f3e42fda2d"
+DIGITS_SHA = "f558a86474b41441c13bbfef30b5e97ebbe6a859b47d8015f27b7416e7c525b9"
+
+
+def data(path):
+    return json.loads(path.read_bytes())
+
+
+def lines(path):
+    return [json.loads(line) for line in path.read_bytes().splitlines()]
+
+
+def execute(*args, cwd=None, env=None):
+    subprocess.run([sys.executable, *args], cwd=cwd, env=env, check=True)
+
+
+def verify(root, live):
+    pins = data(BENCHMARKS / "thrust-flight/control-table/protocol.json")
+    stage(root, notebook_release={"release": "visible-gate-approach", "notebook": pins["released"], "source": pins["source"]})
+    source = root / "source"
+    linux = root / "linux"
+    with urlopen(ASSET, timeout=90) as response:
+        blob = response.read()
+    assert sha256(blob).hexdigest() == ARCHIVE_SHA
+    (root / ARCHIVE).write_bytes(blob)
+    with tarfile.open(root / ARCHIVE) as archive:
+        archive.extractall(linux, filter="data")
+    with tarfile.open(HERE.parent / "vertical-detours/races.tar.gz") as archive:
+        archive.extractall(root / "mac", members=[m for m in archive if m.name.startswith("released/")], filter="data")
+    candidate = root / "derived.py"
+    execute(HERE / "digit_samples.py", linux / "july", source, candidate)
+    subprocess.run(["patch", "-p1", "-i", HERE / "linux-score-digits.patch"], cwd=source, check=True)
+    assert candidate.read_bytes() == (source / "race_digits.py").read_bytes()
+    assert sha256(candidate.read_bytes()).hexdigest() == DIGITS_SHA
+    shutil.copyfile(HERE / "test_linux_hud.py", source / "tests/test_linux_hud.py")
+    shutil.copyfile(HERE / "fixtures/linux-racing-hud.png", source / "tests/fixtures/linux-racing-hud.png")
+    book = root / "sdcp-contest.ipynb"
+    execute("build_submission.py", root / "updated.ipynb", cwd=source)
+    assert (root / "updated.ipynb").read_bytes() == book.read_bytes()
+    helpers, = [c for c in data(book)["cells"] if c["id"] == "native-helpers"]
+    execute("-c", "".join(helpers["source"]) + "\nassert all(results.values())", cwd=source)
+    with (root / "package-tests.txt").open("w") as output:
+        subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", "tests"], cwd=source,
+                       stdout=output, stderr=subprocess.STDOUT, check=True)
+    test_log = (root / "package-tests.txt").read_text()
+    assert "skipped" not in test_log and test_log.rstrip().endswith("OK")
+    print(next(line for line in test_log.splitlines() if line.startswith("Ran ")), flush=True)
+    results = {}
+    for name, race in (("july", linux / "july"), ("december", linux / "december"), ("mac", root / "mac/released")):
+        stdout = subprocess.check_output([sys.executable, HERE / "compare.py", race, HERE / (name + ".json"), source])
+        result = results[name] = json.loads(stdout)
+        assert result["final_matches"] and not result["wrong"]["current"]
+        if name == "mac":
+            assert not result["lost_correct_frames"]
+        else:
+            assert result["passes_linux_gate"] and result["notebook"] == pins["released"]
+        print(name, result["counts"], "finish", result["scores"]["current"]["ongoing_score"], flush=True)
+    (root / "compared.json").write_text(json.dumps(results, indent=2) + "\n")
+    if live:
+        repeat = root / "repeat"
+        kit = root / "kit"
+        execute("practice_notebook.py", book, repeat, "--official", kit, "--games", "off_line",
+                "--minutes", ".5", "--practice-date", "2026-12-22", "--practice-seed-salt", "score-read-dec22",
+                "--reuse-tool-catalog", "--hash-frames", cwd=source, env={**os.environ, "PYTHONPATH": str(kit)})
+        original = lines(linux / "december/turns.jsonl")
+        turns = lines(repeat / "turns.jsonl")
+        scores = data(HERE / "december.json")["scores"]
+        for a, b, truth in zip(original, turns, scores, strict=True):
+            assert all(a[k] == b[k] for k in ("frame", "tool", "params", "image_sha256", "race_screen"))
+            if a["race_screen"] == "racing":
+                assert b["race_score"] == truth
+        assert len(turns) == 149
+        rec = data(repeat / "practice.json")
+        assert rec["racing"] == results["december"]["scores"]["current"] and rec["game_s"] == 30
+        assert rec["gateway_row"] == results["december"]["parquet"] and rec["raw_score"] is None
+        assert rec["notebook_sha256"] == pins["released"] and not any(rec[k] for k in ("agent_errors", "refused", "dropped"))
+        episode, = data(repeat / "gga_run_details.json")["per_game_results"]
+        assert episode["picture_stats"]["drawn"] == 600 and episode["cadence_stats"]["replies"] == 149
+        assert episode["render_stats"]["input_timeouts"] == 0 and episode["status"] == "ok"
+        print("Fresh normal CLI matched 149 decision photographs and controls, ending on the pictured 169.", flush=True)
+
+
+if __name__ == "__main__":
+    cli = ArgumentParser(description=__doc__)
+    cli.add_argument("work", type=Path, help="New directory for this verification")
+    cli.add_argument("--play", action="store_true", help="Also play a fresh December race with the normal CLI")
+    args = cli.parse_args()
+    verify(args.work.resolve(), args.play)
