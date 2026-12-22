@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## One notebook, four public games
+
+I gave the released notebook 30 seconds in each of the four public contest games. It scored **169** on the road, reached **floor 4** in the dungeon, bought **two generators** in the cave, and earned **$540** in one flight. The replay puts the four games on the same clock. [Watch all four games](benchmarks/four-games/released-notebook/four-games.mp4) · [See the first generator purchase](benchmarks/four-games/released-notebook/four-games.mp4#t=13.2) · [Jump to the results](benchmarks/four-games/released-notebook/four-games.mp4#t=30)
+
+All **596 decisions** reproduced the same pictures and controls as the release test. These are local practice results. The organizer’s score file recorded zero for all four. [Scores, original pictures and organizer files](benchmarks/four-games/released-notebook/)
+
 ## Reading the Linux flag
 
 Linux drew a flag one pixel higher than my reader expected. I changed the player to compare the flag on the board with the one on the game's own button. On the board where it stalled at 11 squares, it opened **all 80** and won in **51.7 seconds**. On four more unseen Linux boards it won **one**, up from zero. The other three still stalled. [Watch all five boards](benchmarks/pictured-minefield/pennant-portability/linux-flags.mp4) · [Jump to the fresh win](benchmarks/pictured-minefield/pennant-portability/linux-flags.mp4#t=13.1) · [Measurements and original games](benchmarks/pictured-minefield/pennant-portability/) · [Registered comparison](https://github.com/lucronn/sdcp/issues/106)
