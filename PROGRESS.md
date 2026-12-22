@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Checking maze movement on three layouts
+
+The player measured walking distance from the two side walls. April went from 0 to 18 accepted forward steps. The revision answered 299 of 299 decisions. July went from 20 to 12 accepted forward steps. The revision answered 299 of 299 decisions. August went from 0 to 0 accepted forward steps. The revision answered 299 of 299 decisions. The three revised cameras contained no green exit. The step counts describe the player's own route estimate.
+
+The earlier survey also played the full ten-minute April clock. It answered 2,999 of 2,999 decisions and recorded 0 action errors. The first minute shared 299 identical decisions and 1,196 identical pictures. Its camera never showed the exit. [All recorded results](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/optical-games.json) · [Three-resolution measurements](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/wall-widths.json) · [Original games and notebooks](https://github.com/lucronn/sdcp/releases/tag/first-person-maze-practice)
+
 ## Selecting the connected-log river player
 
 The combined notebook is now the selected release. It filled **3 of 5 bays** on the July river. Each native Ubuntu crossing preserved all 149 controls and 596 pictures. The four stock games kept all 596 controls and pictures, both save layouts passed, and the released source rebuilt the notebook and passed 649 tests. [Download the release](https://github.com/lucronn/sdcp/releases/tag/connected-river-logs) · [Ubuntu run](https://github.com/lucronn/sdcp/actions/runs/51173870103) · [First July game and native reports](https://github.com/lucronn/sdcp/tree/main/benchmarks/moving-lanes/transfer/packed-onward)
