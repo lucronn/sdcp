@@ -4,7 +4,7 @@
 
 ## Four ten-minute games with the released picture reader
 
-The released contest notebook passed **2 of 4** ten-minute games on six-core Debian. Its parent passed 3 of 4 on the same profile. The organizer applied **11,570 of 11,996** scheduled replies. Blarglike hit the real-time limit at 563.05 game seconds, 36.95 seconds short of ten minutes. 185 replies were scheduled after Blarglike stopped. Asteroid Capitalist hit the real-time limit at 551.9 game seconds, 48.1 seconds short of ten minutes. 241 replies were scheduled after Asteroid Capitalist stopped. [Game clocks and original files](benchmarks/four-color-memory/repeated-views/stock-clock/) · [Notebook download](https://github.com/lucronn/sdcp/releases/tag/reused-flash-pictures)
+The released contest notebook passed **2 of 4** ten-minute games on six-core Debian. Its parent passed 3 of 4 on the same profile. The organizer applied **11,570 of 11,996** scheduled replies. Blarglike hit the real-time limit at 563.05 game seconds, 36.95 seconds short of ten minutes. 185 replies were scheduled after Blarglike stopped. Asteroid Capitalist hit the real-time limit at 551.9 game seconds, 48.1 seconds short of ten minutes. 241 replies were scheduled after Asteroid Capitalist stopped. The organizer applied every reply due before play stopped. All 426 missing replies fell after the two cutoffs. The host briefly ran on battery during the space game. [Game clocks and original files](benchmarks/four-color-memory/repeated-views/stock-clock/) · [Notebook download](https://github.com/lucronn/sdcp/releases/tag/reused-flash-pictures)
 
 ## The released Simon player on four ten-minute games
 

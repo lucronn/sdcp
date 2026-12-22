@@ -13,6 +13,8 @@ Blarglike hit the real-time limit at 563.05 game seconds, 36.95 seconds short of
 
 One participant served all four games in 50m 20s of real time. It recorded 0 callback errors. Both supported notebook saves wrote the expected placeholder. Of the applied replies, 5,270 specified input and 6,300 told the game to keep its current input. The public organizer returned no raw game scores and wrote four 0.0 rows.
 
+The organizer applied every reply due before play stopped. All 426 missing replies fell after the two cutoffs. The host showed AC power in 189 of 201 readings. All 12 battery readings occurred during Asteroid Capitalist, from 15:05:33 to 15:08:21 UTC. The parent run was on AC throughout its sampled readings. The flight times therefore include a change in host power. [Host power samples](power.jsonl)
+
 Only the Simon reader changed across the 21 executable cells in the two downloads. In the earlier 30-second maze comparison, all 149 moves and decision pictures matched and both players reached 20 points on screen. In the full maze runs the player averaged 0.032 and 0.035 of one CPU core. Chrome’s graphics process averaged 1.59 and 1.53 cores. Those averages do not isolate the cause of a different finish time. [Short maze run](../results.json) · [Build identities](../builds.json)
 
 [Download the tested notebook](https://github.com/lucronn/sdcp/releases/tag/reused-flash-pictures) · [Parent’s original clocks](../../sequences/stock-clock/) · [Current organizer archive](linux-originals.tar.gz) · [Recomputed game results](results.json)
