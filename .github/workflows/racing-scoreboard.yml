@@ -1,0 +1,50 @@
+name: Record the two public racing scoreboards
+on:
+  workflow_dispatch:
+  push:
+    branches: [study/linux-racing-scoreboard]
+    paths:
+      - 'benchmarks/racing-health/linux-scoreboard/capture.py'
+      - '.github/workflows/racing-scoreboard.yml'
+permissions:
+  contents: read
+jobs:
+  play:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    env:
+      STUDY: benchmarks/racing-health/linux-scoreboard
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /benchmarks/racing-health/linux-scoreboard/
+            /benchmarks/submission-output/public-roster/hosted-linux/prepare.py
+            /benchmarks/submission-output/public-roster/hosted-linux/inputs.json
+            /benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
+            /benchmarks/thrust-flight/control-table/protocol.json
+            /benchmarks/unfamiliar-paddle/play.py
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install the pinned practice environment
+        run: |
+          python -m pip install -r benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
+          python -m playwright install chromium
+          if ! pkg-config --exists libjpeg; then sudo apt-get install -y libjpeg-dev; fi
+      - name: Rebuild the published driver and capture both stock races
+        run: python -u "$STUDY/capture.py" "$RUNNER_TEMP/racing-scoreboard"
+      - name: Retain the original pictures and organizer records
+        if: always()
+        run: |
+          if [ -d "$RUNNER_TEMP/racing-scoreboard" ]; then
+            cd "$RUNNER_TEMP/racing-scoreboard"
+            tar --zstd -cf "$RUNNER_TEMP/racing-pictures.tar.zst" --exclude=kit --exclude=source --exclude='*.ipynb' .
+          fi
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: racing-pictures
+          path: ${{ runner.temp }}/racing-pictures.tar.zst
+          if-no-files-found: error
