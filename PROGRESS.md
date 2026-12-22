@@ -2,6 +2,14 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Flying from the manual
+
+With instructions written as sentences, the released pilot cleared eight gates. When I gave it the game author’s control table, it spent all 45 seconds on the start screen. The trial read the table and cleared **eight gates** on the same course. [Watch the two pilots](benchmarks/thrust-flight/control-table/flying-from-the-manual.mp4) · [Author’s original instructions](https://github.com/Abolfazl-Arzandi/flying-game/blob/8647c8d1567e2b1c863d1526d1c7769865765e32/README.md#controls)
+
+On a fresh course I reversed the columns and listed the up arrow first. The released pilot stayed on the menu. The trial used the up arrow and cleared **eight gates**. I kept the previous release. The trial missed one scheduled turn in Asteroid Capitalist. [Jump to the reversed table](benchmarks/thrust-flight/control-table/flying-from-the-manual.mp4#t=10) · [Pictures, inputs and stock scorecards](benchmarks/thrust-flight/control-table/) · [Registered comparison](https://github.com/lucronn/sdcp/issues/124)
+
+The missed turn followed a 186 ms reply. When I replayed the fourth game on its own, both notebooks answered all 149 turns and finished at $540. [Original and repeat clocks](benchmarks/thrust-flight/control-table/clock/results.json)
+
 ## Steering before the next gate
 
 The released pilot cleared five gates in October, then flew straight into the sixth. I changed when it lets go of the climb key. The new pilot cleared **eight gates** in the same 45 seconds. On a March course it had never flown, it went from **zero to eight**. [Watch the pilots side by side](benchmarks/thrust-flight/gate-approach/flying-the-approach.mp4) · [Jump to March](benchmarks/thrust-flight/gate-approach/flying-the-approach.mp4#t=12)

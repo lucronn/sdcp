@@ -1,0 +1,5 @@
+# Does the missed stock turn repeat in a fresh process?
+
+In the first stock circuit the trial answered 148 of 149 turns in Asteroid Capitalist. Its picture and control at frame 384 matched the selected notebook. The reply took 186.415 ms, and frame 388 had no request. The next picture and control differed. This first attempt determines the release decision.
+
+Run the released notebook first and the frozen trial second, for one 30-second standalone game apiece on July 23. Keep the organizer, notebook hashes and ordinary headless browser. Enable the practice runner’s existing mapped reply clocks and camera hashes. Retain the very first games. Require the same seed as the original circuit to compare the specific missing turn. Report whether each host process received frame 388, its actual request-to-reply and participant times at frame 384, and the total controls, camera digests and final pictured scores. Both runs start fresh without the preceding three games. This diagnostic cannot change the release decision or identify an unmeasured component of the original slow reply.

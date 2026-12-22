@@ -2,7 +2,7 @@ name: Verify the three thrust-flight courses
 on:
   push:
     branches: [main]
-    paths: ["benchmarks/thrust-flight/retry-read-time/**", "benchmarks/thrust-flight/pillar-reader/**", "benchmarks/thrust-flight/gate-approach/**"]
+    paths: ["benchmarks/thrust-flight/retry-read-time/**", "benchmarks/thrust-flight/pillar-reader/**", "benchmarks/thrust-flight/gate-approach/**", "benchmarks/thrust-flight/control-table/**"]
   workflow_dispatch:
   release:
     types: [published]
@@ -10,7 +10,7 @@ permissions:
   contents: read
 jobs:
   verify:
-    if: github.event_name != 'release' || contains(fromJSON('["thrust-flight-evidence", "thrust-release-timing", "single-opening-flight", "pictured-flight-retry", "flight-retry-keys", "delayed-flight-retry", "full-frame-flight-reader", "pictured-pillar-reader", "visible-gate-approach"]'), github.event.release.tag_name)
+    if: github.event_name != 'release' || contains(fromJSON('["thrust-flight-evidence", "thrust-release-timing", "single-opening-flight", "pictured-flight-retry", "flight-retry-keys", "delayed-flight-retry", "full-frame-flight-reader", "pictured-pillar-reader", "visible-gate-approach", "flight-control-tables"]'), github.event.release.tag_name)
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -77,3 +77,8 @@ jobs:
         run: |
           if ! pkg-config --exists libjpeg; then sudo apt-get install -y libjpeg-dev; fi
           python benchmarks/thrust-flight/gate-approach/verify_approach.py "$RUNNER_TEMP/gate-approach"
+      - name: Rebuild the keyboard-table reader and verify the photographed results
+        if: github.event_name != 'release' || github.event.release.tag_name == 'flight-control-tables'
+        run: |
+          python benchmarks/thrust-flight/control-table/verify_tables.py "$RUNNER_TEMP/flight-tables"
+          python benchmarks/thrust-flight/control-table/diagnose_clock.py

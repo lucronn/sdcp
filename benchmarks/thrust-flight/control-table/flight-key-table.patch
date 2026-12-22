@@ -1,0 +1,141 @@
+--- a/agent.py
++++ b/agent.py
+@@ -6177,3 +6177,9 @@
+-        from thrust_flight import flight_retry_key, thrust_key
+-        self.thrust_key = thrust_key(controls, goal)
+-        self.flight_retry = flight_retry_key(controls) if self.thrust_key else None
++        from thrust_flight import flight_key_table, flight_retry_key, thrust_key
++        table = flight_key_table(controls, goal)
++        if table is None:
++            self.thrust_key = thrust_key(controls, goal)
++            self.flight_retry = flight_retry_key(controls) if self.thrust_key else None
++        else:
++            self.thrust_key, self.flight_retry = table.hold, table.retry
++            self.opening = ('press_key', table.start) if table.start else None
++            self.guarded_start = None
+--- a/thrust_flight.py
++++ b/thrust_flight.py
+@@ -9,0 +10,5 @@
++def gap_flight_goal(goal):
++    return (re.search(r"\b(?:fly|pilot|aircraft|plane|bird|glid\w*)\b", goal)
++            and re.search(r"\b(?:openings?|gaps?|gates?)\b", goal))
++
++
+@@ -12,3 +17 @@
+-    if not re.search(r"\b(?:fly|pilot|aircraft|plane|bird|glid\w*)\b", goal):
+-        return None
+-    if not re.search(r"\b(?:openings?|gaps?|gates?)\b", goal):
++    if not gap_flight_goal(goal):
+@@ -47,0 +51,65 @@
++
++
++@dataclass(frozen=True)
++class FlightKeys:
++    hold: str
++    start: str | None
++    retry: str | None
++
++
++def flight_key_table(controls, goal):
++    """Read literal alternatives from an input/action table for a gap-flight objective."""
++    if "|" not in controls or not gap_flight_goal(goal):
++        return None
++    if (not re.search(r"\b(?:fly|pilot|steer|guide|glide|pass|navigate)\b", goal)
++            or re.search(r"\b(?:never|do not|don't) (?:fly|pilot|steer|pass|enter)\b", goal)):
++        return None
++    lines = [line.strip().lower() for line in controls.splitlines() if line.strip()]
++    if lines and lines[0].lstrip("# ").strip() == "controls":
++        lines.pop(0)
++    rows = [tuple(cell.strip().replace("`", "") for cell in line.strip("|").split("|"))
++            for line in lines]
++    if not rows or any(len(row) != 2 for row in rows):
++        return None
++    headers = {"input", "inputs", "key", "keys", "control", "controls"}
++    left, right = rows[0]
++    if left in headers and right == "action":
++        key_col = 0
++    elif right in headers and left == "action":
++        key_col = 1
++    else:
++        return None
++    named = {"space": "Space", "spacebar": "Space", "enter": "Enter",
++             "arrowup": "ArrowUp", "up arrow": "ArrowUp", "arrow up": "ArrowUp"}
++    bindings = {}
++    other_keys = set()
++    for row in rows[1:]:
++        if all(re.fullmatch(r":?-{3,}:?", cell) for cell in row):
++            continue
++        key_cell, action = row[key_col], row[1-key_col]
++        keys = []
++        for token in re.split(r"\s*(?:/|\bor\b)\s*", key_cell):
++            if token in ("tap", "click", "touch"):
++                continue
++            key = token if re.fullmatch(r"[a-z0-9]", token) else named.get(token)
++            if key is None:
++                return None
++            keys.append(key)
++        if not keys:
++            continue
++        if re.fullmatch(r"(?:thrust upward|climb|ascend|rise)\s*\(hold\)|hold to (?:thrust upward|climb|ascend|rise)", action):
++            purposes = ("hold",)
++        else:
++            purposes = tuple(part.strip() for part in action.split("/"))
++            if not all(p in ("start", "restart", "retry") for p in purposes):
++                other_keys.update(keys)
++                continue
++        for purpose in purposes:
++            purpose = "retry" if purpose == "restart" else purpose
++            if purpose in bindings and bindings[purpose] != keys:
++                return None
++            bindings[purpose] = keys
++    if "hold" not in bindings or any(other_keys.intersection(keys) for keys in bindings.values()):
++        return None
++    return FlightKeys(bindings["hold"][0], bindings.get("start", [None])[0],
++                      bindings.get("retry", [None])[0])
+--- a/tests/test_thrust_flight.py
++++ b/tests/test_thrust_flight.py
+@@ -8,0 +9,44 @@
++
++
++class FlightControlTableTests(unittest.TestCase):
++    goal = "fly the aircraft through the gaps."
++    table = "| input | action |\n| --- | --- |\n| `space` / `w` | thrust upward (hold) |\n| space or tap | start / restart |"
++
++    def bindings(self, text=None, goal=None):
++        from thrust_flight import flight_key_table
++        return flight_key_table(self.table if text is None else text, self.goal if goal is None else goal)
++
++    def test_uses_the_first_documented_keyboard_alternative(self):
++        from thrust_flight import FlightKeys
++        self.assertEqual(self.bindings(), FlightKeys("Space", "Space", "Space"))
++        reverse = "Action | Keys\n:--- | ---:\nHold to climb | Up arrow / W\nStart | Enter\nRetry | Space"
++        self.assertEqual(self.bindings(reverse), FlightKeys("ArrowUp", "Enter", "Space"))
++
++    def test_ignores_pointer_inputs_and_preserves_unrelated_keys(self):
++        from thrust_flight import FlightKeys
++        self.assertEqual(self.bindings(self.table + "\n| click | thrust (mobile) |\n| p | pause |"),
++                         FlightKeys("Space", "Space", "Space"))
++        self.assertIsNone(self.bindings("Input | Action\nclick / tap | climb (hold)"))
++        self.assertEqual(self.bindings("Keys|Action\nW|Rise (hold)"), FlightKeys("w", None, None))
++
++    def test_nonflight_or_negated_objectives_do_not_activate_the_table(self):
++        for goal in ("match two birds in the gaps", "do not fly through the gates"):
++            with self.subTest(goal=goal):
++                self.assertIsNone(self.bindings(goal=goal))
++
++    def test_rejects_conflicting_or_simultaneous_bindings(self):
++        for text in (self.table+"\n| x | hold to climb |", self.table+"\n| w | pause |",
++                     self.table.replace("`space` / `w`", "Space + W"),
++                     self.table.replace("thrust upward (hold)", "do not hold to climb"),
++                     self.table.replace("input | action", "score | position"),
++                     self.table+"\nunrelated prose forbids pressing space"):
++            with self.subTest(text=text):
++                self.assertIsNone(self.bindings(text))
++
++    def test_reconfiguring_from_table_to_prose_refreshes_all_controls(self):
++        from agent import UnfamiliarGame
++        game = UnfamiliarGame()
++        game.configure(self.table, self.goal)
++        self.assertEqual((game.thrust.key, game.opening, game.flight_retry), ("Space", ("press_key", "Space"), "Space"))
++        game.configure("press enter to start. hold w to climb. release w to fall.", self.goal)
++        self.assertEqual((game.thrust.key, game.opening, game.flight_retry), ("w", ("press_key", "Enter"), None))
