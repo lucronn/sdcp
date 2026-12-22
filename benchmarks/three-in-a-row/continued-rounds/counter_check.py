@@ -2,7 +2,7 @@
 from argparse import ArgumentParser
 import json
 from pathlib import Path
-from PIL import Image, ImageFilter
+from PIL import Image, ImageDraw, ImageFilter, ImageOps
 from score import HERE, board_layout, read, representatives
 
 
@@ -38,6 +38,14 @@ def stroke_difference(a,b):
     return outside/(a|b).bit_count()
 
 
+def enclosed_ink_space(mask):
+    # A 6 closes the open left edge of a 5. Their strokes can otherwise lie close together.
+    glyph = Image.frombytes('1', (32,28), mask.to_bytes(112,'big')).convert('L')
+    padded = ImageOps.expand(glyph, border=1, fill=0)
+    ImageDraw.floodfill(padded, (0,0), 255)
+    return padded.histogram()[0]
+
+
 def verify(root,study):
     config=read(study/'cases.json')['cases']
     reviewed=read(study/'standings.json')
@@ -66,8 +74,11 @@ def verify(root,study):
                     top,second,_=changed
                     strokes=[stroke_difference(a,b) for a,b in zip(previous,current,strict=True)]
                     unchanged=max(strokes[i] for i in range(3) if i!=top)
-                    if (diffs[top]<.10 or diffs[top]<3*diffs[second] or strokes[top]<.055
-                            or unchanged>.035 or strokes[top]<3*unchanged):
+                    displaced = strokes[top]>=.055 and strokes[top]>=3*unchanged
+                    old_hole, new_hole = sorted((enclosed_ink_space(previous[top]), enclosed_ink_space(current[top])))
+                    closed_loop = old_hole==0 and new_hole>=48
+                    if (diffs[top]<.10 or diffs[top]<3*diffs[second] or unchanged>.035
+                            or not (displaced or closed_loop)):
                         raise ValueError(f'Ambiguous scoreboard change in {name}, {panel["seconds"]} seconds: {diffs}')
                     score[top]+=1
                     assert score==annotation['score'],f'Camera counters disagree in {name}: {score}'
