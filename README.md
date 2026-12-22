@@ -14,6 +14,8 @@ On Linux, SDCP gets window geometry and changed regions from the compositor and 
 
 **Half a doorway was enough.** My April notebook walked for ten minutes and timed out. The next version stepped sideways when a wall blocked half the view. It found the exit in **1:52**. [Watch the 20-second replay and the finish screen](https://lucronn.github.io/sdcp/#milestone-from-the-blocked-april-doorway-to-the-finish-screen)
 
+**Reading a quarter of the picture.** Once my player finds the maze, it checks the lower part of the frame. On Ubuntu it used 44% less CPU to make the same decisions in December and 49% less in February. Both finish times stayed the same. [Watch the nine-second replay](https://lucronn.github.io/sdcp/#milestone-the-part-of-a-maze-picture-the-notebook-actually-reads) · [Download the tested notebook](https://github.com/lucronn/sdcp/releases/tag/exact-maze-floor-crop)
+
 **Four games in stock order.** The organizer received **2,354 of 2,384 scheduled replies**. 1,860 controls matched the previous complete run. I kept the previous release. [Watch the comparison](https://lucronn.github.io/sdcp/#milestone-four-games-in-stock-order)
 
 **Flying from the manual.** The release stayed on the menu when I gave it the author’s control table. The trial cleared eight gates on each of two courses. [Watch the replay](https://lucronn.github.io/sdcp/#milestone-flying-from-the-manual)
