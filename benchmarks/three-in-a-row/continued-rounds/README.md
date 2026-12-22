@@ -9,3 +9,5 @@ Use `zstd -dc camera.tar.zst | tar -xf -` in an empty directory, then run `pytho
 Both notebooks also matched on all 596 stock-game controls and pictures, and the candidate passed 587 source tests and both notebook saves. The new behavior missed the board target. [Stock checks](compatibility.json) · [Observed result-to-control times](timing.json) · [Independent scoreboard verification](https://github.com/lucronn/sdcp/actions/runs/51104771890)
 
 The second candidate finished 21 rounds across four one-minute games. [Four-size comparison and pictured scores](scale-check/)
+
+The third candidate finished at least six rounds on every screen. [Five-size replay and scores](grid-agreement/) · [What happened with the original one-round instructions](grid-agreement/original-brief/)

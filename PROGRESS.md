@@ -4,7 +4,7 @@
 
 ## Thirty-four rounds on five screen sizes
 
-The notebook finished **23 wins, 11 draws and zero losses in five minutes** against the tic-tac-toe computer. The previous release finished one round in the same five games. The 440-pixel board went from one completed round in the last candidate to seven. With single-round instructions, the new notebook won once on each of two screens and then stopped clicking. [Five-size results and original recordings](benchmarks/three-in-a-row/continued-rounds/grid-agreement/) · [Seven narrow-screen results](benchmarks/three-in-a-row/continued-rounds/grid-agreement/seven-narrow-results.jpg) · [Single-round results](benchmarks/three-in-a-row/continued-rounds/grid-agreement/original-brief/)
+The notebook finished **23 wins, 11 draws and zero losses in five minutes** against the tic-tac-toe computer. The previous release finished one round in the same five games. The 440-pixel board went from one completed round in the last candidate to seven. With single-round instructions, the new notebook won once on each of two screens and then stopped clicking. [Watch the five-minute side-by-side](benchmarks/three-in-a-row/continued-rounds/grid-agreement/five-screen-rounds.mp4#t=0.75) · [Jump to the repaired 440-pixel board](benchmarks/three-in-a-row/continued-rounds/grid-agreement/five-screen-rounds.mp4#t=59.8) · [Five-size results and original recordings](benchmarks/three-in-a-row/continued-rounds/grid-agreement/) · [Seven narrow-screen results](benchmarks/three-in-a-row/continued-rounds/grid-agreement/seven-narrow-results.jpg) · [Single-round results](benchmarks/three-in-a-row/continued-rounds/grid-agreement/original-brief/)
 
 ## From one finished round to 21 in four minutes
 
