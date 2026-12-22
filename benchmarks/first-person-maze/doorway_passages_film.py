@@ -1,4 +1,4 @@
-"""Show two verified doorway crossings from one organizer camera at its original cadence."""
+"""Show each crossing at its original cadence, then hold the verified forward frame."""
 from argparse import ArgumentParser
 import json
 from pathlib import Path
@@ -34,9 +34,11 @@ def render(game, probes, output):
                 draw=ImageDraw.Draw(page)
                 draw.text((26,15),"Two doorways in the May maze" if len(intervals)==2 else "A doorway in the May maze",
                           font=title,fill="#f0f5ed")
-                draw.text((26,68),f"Doorway {n}   ·   {tick/20:.2f} s",font=body,fill="#b6d4d2")
-                if tick in frames:
-                    with photo(game,frames[tick]) as original:
+                shown=min(tick,verification)
+                held="   ·   Verification frame held" if tick>verification else ""
+                draw.text((26,68),f"Doorway {n}   ·   {shown/20:.2f} s"+held,font=body,fill="#b6d4d2")
+                if shown in frames:
+                    with photo(game,frames[shown]) as original:
                         page.paste(original.crop((200,80,800,680)).resize((532,532),Image.Resampling.LANCZOS),(26,105))
                 else:
                     draw.text((64,340),"No picture delivered",font=body,fill="#f3f4ed")
