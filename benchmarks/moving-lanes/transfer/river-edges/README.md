@@ -18,6 +18,8 @@ On the earlier May recording, the revised reader found moving support on all 232
 
 The revised notebook is `9befac134ffb5cf658265b05e233ef5590b886810c30110ee5ca27d234789828`. Start from the combined Minesweeper release source, apply the four-frog patch first and this study's patch second, then run `python build_submission.py trial.ipynb`. Both notebooks rebuilt byte for byte before the fresh comparison. [Release source](https://github.com/lucronn/sdcp/releases/download/combined-minefield-reader/practice-source.tar.gz) · [Four-frog patch](../multiple-frogs/reader.patch) · [Study registration](https://github.com/lucronn/sdcp/issues/143#issuecomment-7965921963) · [Freeze before the June games](https://github.com/lucronn/sdcp/issues/143#issuecomment-7965946167)
 
+The revision also replayed all seven Linux Minesweeper boards from the preceding release. It returned the same input on **2,093 of 2,093 recorded turns**, including the 459-pixel winning board. [Seven recording hashes and results](prior-inputs.json) · [Replay code](prior_boards.py)
+
 Extract the two archives into separate directories. The earlier archive supplies the original March and May controls. The second supplies both new notebook builds and the four new game recordings. With Python 3.12, NumPy and Pillow, run the command below from this directory. [Earlier originals](https://github.com/lucronn/sdcp/releases/download/moving-lanes-evidence/multiple-frogs-90s.tar.zst) · [Four new games and notebooks](https://github.com/lucronn/sdcp/releases/download/moving-lanes-evidence/river-edges-90s.tar.zst) · [Archive size and checksum](archive.json) · [Native Linux qualification](https://github.com/lucronn/sdcp/actions/runs/51159013799)
 
 ```sh
