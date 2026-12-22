@@ -1,0 +1,140 @@
+"""Reconcile photographed standings and new boards with original organizer receipts."""
+from argparse import ArgumentParser
+from collections import Counter
+from functools import lru_cache
+from hashlib import sha256
+import json
+from pathlib import Path
+
+from PIL import Image
+
+HERE = Path(__file__).resolve().parent
+CASES = ('wide-release','wide-trial','narrow-trial','narrow-release')
+CENTERS = {960: ((320,480,640),(252,412,572)), 440: ((82,220,357),(255,392,528))}
+
+
+def read(path):
+    return json.loads(path.read_bytes())
+
+
+@lru_cache(maxsize=4096)
+def traits(path):
+    data = path.read_bytes()
+    assert sha256(data).hexdigest() == path.stem
+    with Image.open(path) as photo:
+        image = photo.convert('RGB')
+    w, h = image.size
+    # The result banner extends to both edges beyond the grid and darkens the background.
+    panel = all(image.getpixel((x,h//2))[1] - image.getpixel((x,h//10))[1] > 14 for x in (2,w-3))
+    if panel:
+        return True,False
+    xs,ys = CENTERS[w]
+    # Check all nine blue cell faces before checking the interior for played marks.
+    faces = [image.getpixel((x-31,y-31)) for y in ys for x in xs]
+    if any(max(abs(v-base) for v,base in zip(rgb,(31,53,64))) > 10 for rgb in faces):
+        return False,False
+    for y in ys:
+        for x in xs:
+            pixels = image.crop((x-36,y-36,x+37,y+37)).resize((25,25))
+            for r,g,b in zip(*[iter(pixels.tobytes())]*3):
+                if (g > 125 and b > 100 and g-r > 55) or (r > 160 and g > 96 and r-b > 80):
+                    return False,False
+    return False,True
+
+
+def photo_windows(path):
+    frames = read(path/'pictures.json')
+    groups = []
+    blanks = []
+    previous = False
+    for frame in frames:
+        for t, key in frame['recent']:
+            panel, blank = traits(path/'pictures'/(key+'.jpg'))
+            if panel:
+                if not previous:
+                    groups.append([])
+                groups[-1].append((t,key))
+            elif blank:
+                blanks.append(t)
+            previous = panel
+    return groups, blanks
+
+
+def representatives(path):
+    groups, blanks = photo_windows(path)
+    rows = []
+    for group in groups:
+        key = Counter(k for _,k in group).most_common(1)[0][0]
+        rows.append(dict(first=group[0][0],last=group[-1][0], samples=len(group),
+                         picture=key, seconds=next(t for t,k in group if k==key)))
+    return rows, blanks
+
+
+def episode(root, name, review):
+    path = root/name
+    timing = read(path/'practice.json')
+    raw = read(path/'gga_run_details.json')['per_game_results'][0]
+    frames = read(path/'pictures.json')
+    actions = [json.loads(line) for line in (path/'turns.jsonl').read_bytes().splitlines()]
+    role = name.split('-')[1]
+    assert timing['notebook_sha256'] == read(HERE/'builds.json')[role]['notebook']
+    assert not {'game_id','title','genre'}.intersection(frames[0]['info'])
+    assert 'Next Round' in frames[0]['info']['controls']
+    cadence = raw['cadence_stats']
+    assert len(frames) == len(actions) == raw['steps'] == cadence['replies'] == 299
+    assert raw['status']=='ok' and raw['elapsed_s']==60 and raw['picture_stats']['drawn']==1200
+    assert not any(cadence.get(k) for k in ('refused','dropped','replaced','relaunches','reloads'))
+    assert not any((raw['action_errors'],raw['dropped'],raw['render_stats']['input_timeouts'],
+                    raw['render_stats']['wall_capped_s'],timing['agent_errors']))
+    clicks = []
+    for i, (f,a) in enumerate(zip(frames,actions,strict=True)):
+        assert f['frame']==a['frame']==(i+1)*4 and a['image_sha256']==f['image']
+        assert [round(t*20) for t,_ in f['recent']]==list(range(f['frame']-3,f['frame']+1))
+        assert f['recent'][-1][1]==f['image'] and a['tool'] in ('skip','click')
+        if i:
+            ack=a['previous']
+            assert ack['tool']==actions[i-1]['tool'] and ack['ok'] is True
+            assert not any(ack.get(k) for k in ('error','dropped','replaced','notice'))
+        if a['tool']=='click':
+            clicks.append(a)
+    assert len(actions)-len(clicks)==cadence['skipped']
+    panels,blank_times=representatives(path)
+    assert len(review)==len(panels)
+    counts=[0,0,0]
+    for row, pictured in zip(panels,review,strict=True):
+        assert pictured['picture']==row['picture'] and row['samples']>=2
+        score=pictured['score']
+        difference=[new-old for new,old in zip(score,counts,strict=True)]
+        assert sorted(difference)==[0,0,1]
+        row.update(score=score,outcome=('win','draw','loss')[difference.index(1)])
+        counts=score
+    transitions=[c for c in clicks if traits(path/'pictures'/(c['image_sha256']+'.jpg'))[0]]
+    for entry in panels:
+        button_clicks=[c for c in transitions if entry['first']<=c['seconds']<=entry['last']]
+        assert len(button_clicks)<=1
+        for click in button_clicks:
+            x, y=click['params']['x'], click['params']['y']
+            with Image.open(path/'pictures'/(click['image_sha256']+'.jpg')) as im:
+                samples=[im.getpixel((x+dx,y+dy)) for dx in (-12,12) for dy in (-9,9)]
+                assert sum(r>140 and g>80 and r-b>70 for r,g,b in samples)>=2
+    for first, later in zip(panels,panels[1:]):
+        chosen=[c for c in transitions if first['first']<=c['seconds']<=first['last']]
+        assert len(chosen)==1 and any(first['last'] < t < later['first'] for t in blank_times)
+    return dict(wins=counts[0],draws=counts[1],losses=counts[2],completed=sum(counts),decisions=len(actions),
+                clicks=len(clicks),next_round_clicks=len(transitions),frames_drawn=raw['picture_stats']['drawn'],
+                results=panels)
+
+
+def report(root):
+    reviews=read(HERE/'standings.json')
+    cases={name:episode(root,name,reviews[name]) for name in CASES}
+    passed=all(cases[v+'-trial']['completed']>=3 and cases[v+'-trial']['losses']==0 and
+               cases[v+'-trial']['completed']>cases[v+'-release']['completed'] for v in ('wide','narrow'))
+    return dict(passed=passed,cases=cases)
+
+
+if __name__=='__main__':
+    parser=ArgumentParser(description=__doc__)
+    parser.add_argument('originals',type=Path)
+    args=parser.parse_args()
+    print(json.dumps(report(args.originals),indent=2))

@@ -1,11 +1,20 @@
 name: Play consecutive rounds with the contest notebook
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      study:
+        description: Frozen candidate to run
+        type: choice
+        options: [first, scale-check]
+        default: first
+env:
+  STUDY: ${{ inputs.study == 'scale-check' && 'benchmarks/three-in-a-row/continued-rounds/scale-check' || 'benchmarks/three-in-a-row/continued-rounds' }}
 permissions:
   contents: read
 jobs:
   practice:
     runs-on: ubuntu-24.04
-    timeout-minutes: 40
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v7
         with:
@@ -31,18 +40,16 @@ jobs:
           python -m playwright install chromium
           if ! pkg-config --exists libjpeg; then sudo apt-get install -y libjpeg-dev; fi
       - name: Build and test both notebooks
-        run: python -u benchmarks/three-in-a-row/continued-rounds/capture.py "$RUNNER_TEMP/pair" build
+        run: python -u benchmarks/three-in-a-row/continued-rounds/capture.py "$RUNNER_TEMP/pair" build --study "$STUDY"
       - name: Play the wide pair, then the held-out narrow pair
         run: |
           set -eu
-          for case in wide narrow; do
-            python -u benchmarks/three-in-a-row/continued-rounds/capture.py "$RUNNER_TEMP/pair" "$case"
-          done
+          python -u benchmarks/three-in-a-row/continued-rounds/capture.py "$RUNNER_TEMP/pair" play-all --study "$STUDY"
       - name: Preserve the original cameras and controls
         if: always()
         run: |
           cd "$RUNNER_TEMP/pair"
-          tar --zstd -cf "$RUNNER_TEMP/board-cameras.tar.zst" --exclude='*/opening' --exclude='*/notebook' --ignore-failed-read wide-release wide-trial narrow-trial narrow-release *.log
+          tar --zstd -cf "$RUNNER_TEMP/board-cameras.tar.zst" --exclude='*/opening' --exclude='*/notebook' --ignore-failed-read *-release *-trial *.log
       - uses: actions/upload-artifact@v6
         if: always()
         with:
@@ -54,7 +61,7 @@ jobs:
           sudo mkdir /kaggle
           sudo chown "$USER" /kaggle
           sudo install -m 0444 "$RUNNER_TEMP/pair/trial.ipynb" /entry.ipynb
-          book=$(python -c 'import json; print(json.load(open("benchmarks/three-in-a-row/continued-rounds/builds.json"))["trial"]["notebook"])')
+          book=$(python -c 'import json,os; from pathlib import Path; print(json.loads((Path(os.environ["STUDY"])/"builds.json").read_bytes())["trial"]["notebook"])')
           python benchmarks/four-color-memory/sequences/save_layouts.py "$RUNNER_TEMP/pair" "$RUNNER_TEMP/saves" --notebook-sha256 "$book"
       - name: Play the four stock games with each notebook
         run: |
@@ -65,7 +72,8 @@ jobs:
           done
       - name: Compare stock scores, pictures, controls and save layouts
         run: |
-          python benchmarks/three-in-a-row/check_compatibility.py "$RUNNER_TEMP" --study benchmarks/three-in-a-row/continued-rounds --source-tests 583 587 > "$RUNNER_TEMP/comparison.json"
+          tests=$(python -c 'import json,os; from pathlib import Path; print(json.loads((Path(os.environ["STUDY"])/"cases.json").read_bytes())["trial_tests"])')
+          python benchmarks/three-in-a-row/check_compatibility.py "$RUNNER_TEMP" --study "$STUDY" --source-tests 583 "$tests" > "$RUNNER_TEMP/comparison.json"
           python -c 'import json,os; from pathlib import Path; assert json.loads((Path(os.environ["RUNNER_TEMP"])/"comparison.json").read_bytes())["passed"]'
       - name: Archive original organizer outputs
         if: always()
