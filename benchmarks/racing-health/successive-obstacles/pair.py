@@ -28,18 +28,18 @@ def build(root):
                    test_file='test_successive_obstacles.py',test_name='test_successive_obstacles.py',test_counts=(554,558))
 
 
-def pair(root,name):
-    pins=build(root)
-    first=PAIRS[name][2] if name in PAIRS else OTHERS[name]
+def pair(root,name, *, build_sources=build, courses=PAIRS, others=OTHERS, runner=__file__, study=HERE):
+    pins=build_sources(root)
+    first=courses[name][2] if name in courses else others[name]
     runs=[]
     for role in (first,'release' if first=='trial' else 'trial'):
         start=time.monotonic_ns()
         with (root/(name+'-'+role+'.log')).open('x') as log:
-            subprocess.run([sys.executable,__file__,root,name,'--role',role],check=True,stdout=log,stderr=subprocess.STDOUT)
+            subprocess.run([sys.executable,runner,root,name,'--role',role],check=True,stdout=log,stderr=subprocess.STDOUT)
         runs.append(dict(role=role,start=start,end=time.monotonic_ns()))
     assert all(digest(root/'kit'/n)==h for n,h in pins['files'].items())
     (root/'host.json').write_text(json.dumps(dict(name=name,system=platform.system(),machine=platform.machine(),
-          kit=pins['commit'],files=len(pins['files']),source=SOURCE,builds=read(HERE/'builds.json'),
+          kit=pins['commit'],files=len(pins['files']),source=SOURCE,builds=read(study/'builds.json'),
           github_run=os.environ.get('GITHUB_RUN_ID'),schedule=runs),indent=2)+'\n')
     # The filename is the camera digest. Store shared pictures once per archive.
     left=root/(name+'-release')/'pictures'

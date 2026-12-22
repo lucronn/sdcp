@@ -1,0 +1,280 @@
+--- a/agent.py
++++ b/agent.py
+@@ -466 +466,32 @@
+-def track_route(line, hazards, pickups, player, cadence, committed_dx, scroll_speed=TRACK_SPEED, *, hit_cost=14):
++CONTACT_READY, CONTACT_OPEN, CONTACT_SPENT = range(3)
++
++
++def next_track_contact(phase, hit):
++    if phase == CONTACT_SPENT:
++        return CONTACT_SPENT
++    if hit:
++        return CONTACT_OPEN
++    return CONTACT_SPENT if phase == CONTACT_OPEN else CONTACT_READY
++
++
++def queued_track_contact(hazards, player, obs, speed):
++    """Count the current footprint and every irrevocable tick before the new program."""
++    x, y, _ = player
++    phase = CONTACT_READY
++    for tick in range(obs.info['grid_frames'] + 1):
++        if tick:
++            frame = obs.frame + tick - 1
++            for step in obs.program:
++                if step['start_frame'] <= frame < step['end_frame']:
++                    keys = step['keys']
++                    dx = ('ArrowRight' in keys) - ('ArrowLeft' in keys)
++                    dy = ('ArrowDown' in keys) - ('ArrowUp' in keys)
++                    x = min(247, max(8, x + TRACK_SPEED * dx))
++                    y = min(249, max(8, y + TRACK_SPEED * dy))
++        row = y - round(tick * speed)
++        hit = hazards.crop((x - 8, row - 8, x + 9, row + 9)).getbbox()
++        phase = next_track_contact(phase, hit)
++    return x, y, phase
++
++
++def track_route(line, hazards, pickups, player, cadence, committed_dx, scroll_speed=TRACK_SPEED, *, hit_cost=14, queued_contact=None):
+@@ -468,0 +500,4 @@
++    if queued_contact is not None:
++        x, y, initial_phase = queued_contact
++    else:
++        initial_phase = None
+@@ -483 +518,2 @@
+-    paths = {0: (0., ())}
++    phases = (None,) if queued_contact is None else (CONTACT_READY, CONTACT_OPEN, CONTACT_SPENT)
++    paths = {(0, initial_phase): (0., ())}
+@@ -495,5 +531,3 @@
+-            cost = (distance > 7) + .012 * distance
+-            if hazards.crop(box).getbbox():
+-                cost += hit_cost
+-            if health < .85 and pickups.crop(box).getbbox():
+-                cost -= 3 * (1 - health)
++            base = (distance > 7) + .012 * distance
++            hit = bool(hazards.crop(box).getbbox())
++            healing = 3 * (1 - health) if health < .85 and pickups.crop(box).getbbox() else 0.
+@@ -501,7 +535,12 @@
+-                prior = paths.get(offset - direction)
+-                if prior is None:
+-                    continue
+-                total = prior[0] + cost + .025 * abs(direction)
+-                if offset not in next_paths or total < next_paths[offset][0]:
+-                    first = prior[1] + (direction,) if frame <= cadence else prior[1]
+-                    next_paths[offset] = total, first
++                for phase in phases:
++                    prior = paths.get((offset - direction, phase))
++                    if prior is None:
++                        continue
++                    following = None if phase is None else next_track_contact(phase, hit)
++                    penalty = 14 if phase == CONTACT_SPENT else hit_cost
++                    cost = (base + (penalty if hit else 0.)) - healing
++                    total = prior[0] + cost + .025 * abs(direction)
++                    key = offset, following
++                    if key not in next_paths or total < next_paths[key][0]:
++                        first = prior[1] + (direction,) if frame <= cadence else prior[1]
++                        next_paths[key] = total, first
+@@ -567 +606 @@
+-def track_course(line, hazards, pickups, player, obs, scroll_speed=TRACK_SPEED, *, hit_cost=15):
++def track_course(line, hazards, pickups, player, obs, scroll_speed=TRACK_SPEED, *, hit_cost=15, queued_contact=None):
+@@ -577,0 +617,2 @@
++    if queued_contact is not None:
++        x, y, _ = queued_contact
+@@ -598,0 +640,2 @@
++    first_contact = None if queued_contact is None else (queued_contact[2], hit_cost)
++    normal_cost = hit_cost if first_contact is None else 15
+@@ -600 +643,2 @@
+-                           penalty_cost=hit_cost, credit_value=healing_bonus, horizontal=.045, vertical=.45)
++                           penalty_cost=normal_cost, credit_value=healing_bonus, horizontal=.045, vertical=.45,
++                           first_contact=first_contact)
+@@ -602,0 +647,3 @@
++    if first_contact is not None:
++        return contact_course_plan(blocked, healing, ys, shifts_y[1:], off_line, center_cost, start_x, start_y,
++                                   cadence, normal_cost, healing_bonus, first_contact)
+@@ -605,0 +653,38 @@
++
++
++def contact_course_plan(blocked, healing, ys, shifts, columns, rows, start_x, start_y,
++                        prefix, penalty_cost, healing_bonus, first_contact):
++    """Portable backward search. Future cost depends on whether this path already cleared a hit."""
++    directions = ((0, 0, 0.), (-1, 0, .045), (1, 0, .045), (0, -1, .45), (0, 1, .45))
++    initial_phase, first_price = first_contact
++
++    @lru_cache(maxsize=None)
++    def best(tick, x, y, phase):
++        if tick == len(shifts):
++            return 0., 0
++        lowest, chosen = float('inf'), 0
++        for move, (dx, dy, movement) in enumerate(directions):
++            nx, ny = x + dx, y + dy
++            if not (0 <= nx < len(columns) and 0 <= ny < len(ys)):
++                continue
++            row = ys[ny] - shifts[tick]
++            bit = 1 << nx
++            hit = bool(blocked[row] & bit)
++            following = next_track_contact(phase, hit)
++            hazard = penalty_cost if phase == CONTACT_SPENT else first_price
++            price = (columns[nx] + (hazard if hit else 0.)) - (healing_bonus if healing[row] & bit else 0.)
++            total = ((best(tick + 1, nx, ny, following)[0] + price) + rows[ny]) + movement
++            if total < lowest:
++                lowest, chosen = total, move
++        return lowest, chosen
++
++    x, y, phase = start_x, start_y, initial_phase
++    plan = []
++    for tick in range(prefix):
++        _, move = best(tick, x, y, phase)
++        dx, dy, _ = directions[move]
++        x, y = x + dx, y + dy
++        phase = next_track_contact(phase, blocked[ys[y] - shifts[tick]] & (1 << x))
++        plan.append(move)
++    best.cache_clear()
++    return plan
+@@ -1038,0 +1124 @@
++    contact = queued_track_contact(fringe, player, obs, scroll_speed) if confirmed_full else None
+@@ -1040 +1126 @@
+-                              hit_cost=.75 if confirmed_full else 15)
++                              hit_cost=.75 if confirmed_full else 15, queued_contact=contact)
+@@ -1047 +1133 @@
+-                             hit_cost=.75 if confirmed_full else 14)
++                             hit_cost=.75 if confirmed_full else 14, queued_contact=contact)
+--- a/mask_windows.py
++++ b/mask_windows.py
+@@ -191,7 +191,11 @@
+-@lru_cache(maxsize=1)
+-def native_route():
+-    try:
+-        route = ctypes.CDLL(str(Path(__file__).with_name("mask_windows_v1.so"))).sdcp_footprint_route_v1
+-    except (AttributeError, OSError):
+-        return None
+-    route.argtypes = (ctypes.c_int,) * 6 + (ctypes.c_void_p,) * 4 + (ctypes.c_double,) * 4 + (ctypes.c_void_p,)
++@lru_cache(maxsize=2)
++def native_route(contact=False):
++    try:
++        library = ctypes.CDLL(str(Path(__file__).with_name("mask_windows_v1.so")))
++        route = library.sdcp_contact_route_v1 if contact else library.sdcp_footprint_route_v1
++    except (AttributeError, OSError):
++        return None
++    arguments = (ctypes.c_int,) * 6 + (ctypes.c_void_p,) * 4 + (ctypes.c_double,) * 4
++    if contact:
++        arguments += (ctypes.c_int, ctypes.c_double)
++    route.argtypes = arguments + (ctypes.c_void_p,)
+@@ -203 +207 @@
+-                    *, penalty_cost, credit_value, horizontal, vertical):
++                    *, penalty_cost, credit_value, horizontal, vertical, first_contact=None):
+@@ -213 +217,3 @@
+-    route = native_route()
++    if first_contact is not None and first_contact[0] not in (0, 1, 2):
++        return None
++    route = native_route(first_contact is not None)
+@@ -224,0 +231 @@
++    extra = () if first_contact is None else first_contact
+@@ -227 +234 @@
+-        columns.buffer_info()[0], rows.buffer_info()[0], penalty_cost, credit_value, horizontal, vertical, out
++        columns.buffer_info()[0], rows.buffer_info()[0], penalty_cost, credit_value, horizontal, vertical, *extra, out
+--- a/mask_windows.c
++++ b/mask_windows.c
+@@ -217,0 +218,8 @@
++enum contact_phase { CONTACT_READY, CONTACT_OPEN, CONTACT_SPENT };
++
++static int after_contact(int phase, int overlap) {
++    if (phase == CONTACT_SPENT) return CONTACT_SPENT;
++    if (overlap) return CONTACT_OPEN;
++    return phase == CONTACT_OPEN ? CONTACT_SPENT : CONTACT_READY;
++}
++
+@@ -219 +227 @@
+-int sdcp_footprint_route_v1(int width, int height, int ticks, int prefix, int start_x, int start_y,
++static int footprint_route(int width, int height, int ticks, int prefix, int start_x, int start_y,
+@@ -223 +231 @@
+-                            uint8_t *out) {
++                            int initial_contact, double first_price, uint8_t *out) {
+@@ -226,0 +235,2 @@
++    if (initial_contact < -1 || initial_contact > CONTACT_SPENT) return 0;
++    const int states = initial_contact < 0 ? 1 : 3;
+@@ -228,2 +238,2 @@
+-    const double weights[] = {penalty_cost, credit_value, horizontal, vertical};
+-    for (int i = 0; i < 4; ++i) if (!(fabs(weights[i]) <= limit)) return 0;
++    const double weights[] = {penalty_cost, credit_value, horizontal, vertical, first_price};
++    for (int i = 0; i < 5; ++i) if (!(fabs(weights[i]) <= limit)) return 0;
+@@ -235,2 +245,3 @@
+-    double *costs = calloc((size_t)cells * 2, sizeof(*costs));
+-    uint8_t *moves = malloc((size_t)prefix * cells);
++    const int layer_cells = states * cells;
++    double *costs = calloc((size_t)layer_cells * 2, sizeof(*costs));
++    uint8_t *moves = malloc((size_t)prefix * layer_cells);
+@@ -238,2 +249,2 @@
+-    double *enter = costs + cells;
+-    for (int i = 0; i < cells; ++i) enter[i] = INFINITY;
++    double *enter = costs + layer_cells;
++    for (int i = 0; i < layer_cells; ++i) enter[i] = INFINITY;
+@@ -251,2 +262 @@
+-                const double price = (column_cost[x] + ((hit & bit) ? penalty_cost : 0.0))
+-                                      - ((gain & bit) ? credit_value : 0.0);
++                const int overlap = (hit & bit) != 0;
+@@ -254 +264,7 @@
+-                enter[i] = (costs[i] + price) + bias;
++                for (int state = 0; state < states; ++state) {
++                    const int next = states == 1 ? 0 : after_contact(state, overlap);
++                    const double hazard = states == 1 || state == CONTACT_SPENT ? penalty_cost : first_price;
++                    const double price = (column_cost[x] + (overlap ? hazard : 0.0))
++                                         - ((gain & bit) ? credit_value : 0.0);
++                    enter[state * cells + i] = (costs[next * cells + i] + price) + bias;
++                }
+@@ -257 +273 @@
+-        uint8_t *choice = tick <= prefix ? moves + (tick - 1) * cells : NULL;
++        uint8_t *choice = tick <= prefix ? moves + (tick - 1) * layer_cells : NULL;
+@@ -264,11 +280,13 @@
+-                const int i = (y + 1) * stride + x + 1;
+-                const double west = enter[i-1] + horizontal, east = enter[i+1] + horizontal;
+-                const double north = enter[i-stride] + vertical, south = enter[i+stride] + vertical;
+-                double best = enter[i];
+-                uint8_t move = 0;
+-                if (west < best) { best = west; move = 1; }
+-                if (east < best) { best = east; move = 2; }
+-                if (north < best) { best = north; move = 3; }
+-                if (south < best) { best = south; move = 4; }
+-                costs[i] = best;
+-                if (choice) choice[i] = move;
++                for (int state = 0; state < states; ++state) {
++                    const int i = state * cells + (y + 1) * stride + x + 1;
++                    const double west = enter[i-1] + horizontal, east = enter[i+1] + horizontal;
++                    const double north = enter[i-stride] + vertical, south = enter[i+stride] + vertical;
++                    double best = enter[i];
++                    uint8_t move = 0;
++                    if (west < best) { best = west; move = 1; }
++                    if (east < best) { best = east; move = 2; }
++                    if (north < best) { best = north; move = 3; }
++                    if (south < best) { best = south; move = 4; }
++                    costs[i] = best;
++                    if (choice) choice[i] = move;
++                }
+@@ -279,0 +298 @@
++    int state = initial_contact < 0 ? 0 : initial_contact;
+@@ -281 +300 @@
+-        out[t] = moves[t * cells + index];
++        out[t] = moves[t * layer_cells + state * cells + index];
+@@ -282,0 +302,4 @@
++        if (states > 1) {
++            const int y = index / stride - 1, x = index % stride - 1;
++            state = after_contact(state, (penalties[t * height + y] & (UINT64_C(1) << x)) != 0);
++        }
+@@ -286,0 +310,20 @@
++
++int sdcp_footprint_route_v1(int width, int height, int ticks, int prefix, int start_x, int start_y,
++                            const uint64_t *penalties, const uint64_t *credits,
++                            const double *column_cost, const double *row_cost,
++                            double penalty_cost, double credit_value, double horizontal, double vertical,
++                            uint8_t *out) {
++    return footprint_route(width, height, ticks, prefix, start_x, start_y, penalties, credits,
++                           column_cost, row_cost, penalty_cost, credit_value, horizontal, vertical,
++                           -1, penalty_cost, out);
++}
++
++int sdcp_contact_route_v1(int width, int height, int ticks, int prefix, int start_x, int start_y,
++                            const uint64_t *penalties, const uint64_t *credits,
++                            const double *column_cost, const double *row_cost,
++                            double penalty_cost, double credit_value, double horizontal, double vertical,
++                            int initial_contact, double first_price, uint8_t *out) {
++    return footprint_route(width, height, ticks, prefix, start_x, start_y, penalties, credits,
++                           column_cost, row_cost, penalty_cost, credit_value, horizontal, vertical,
++                           initial_contact, first_price, out);
++}
