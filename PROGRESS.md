@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Measuring the first maze decision on native Ubuntu
+
+December went from 81.2 to 50.7 ms of first-decision CPU across ten fresh-process pairs (37.6% less). February went from 59.3 to 35.7 ms of first-decision CPU across ten fresh-process pairs (39.8% less). April went from 59.0 to 35.0 ms of first-decision CPU across ten fresh-process pairs (40.7% less). Both save layouts, the four stock games and the 695-test candidate suite passed. [All native samples](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/opening-bounds/ubuntu.json) · [Runner](https://github.com/lucronn/sdcp/actions/runs/51199096583)
+
 ## Reading the space beside the May doorway
 
 In the May game, the released notebook turned left at 12.8 seconds. On exactly that picture the revised notebook asks for a three-frame step to the right. The wall recedes across 22 consecutive columns, leaving open floor across 315 of the 600 camera columns. [Original picture and measured edge](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/sloping-doorway/may-edge.jpg) December kept every one of its 2,999 recorded decisions. February's first change came at 176.8 seconds. April's first change came at 48 seconds. [All four original recordings and choices](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/sloping-doorway/earlier-cameras.json)
