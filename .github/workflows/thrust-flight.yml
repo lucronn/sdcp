@@ -10,7 +10,7 @@ permissions:
   contents: read
 jobs:
   verify:
-    if: github.event_name != 'release' || contains(fromJSON('["thrust-flight-evidence", "thrust-release-timing", "single-opening-flight", "pictured-flight-retry", "flight-retry-keys", "delayed-flight-retry"]'), github.event.release.tag_name)
+    if: github.event_name != 'release' || contains(fromJSON('["thrust-flight-evidence", "thrust-release-timing", "single-opening-flight", "pictured-flight-retry", "flight-retry-keys", "delayed-flight-retry", "full-frame-flight-reader"]'), github.event.release.tag_name)
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -59,3 +59,11 @@ jobs:
         run: |
           if ! pkg-config --exists libjpeg; then sudo apt-get install -y libjpeg-dev; fi
           python benchmarks/thrust-flight/retry-read-time/reproduce.py "$RUNNER_TEMP/retry-read-time"
+      - name: Verify the three live flight clocks and the four stock games
+        if: github.event_name != 'release'
+        run: python benchmarks/thrust-flight/retry-read-time/qualification/verify_qualification.py "$RUNNER_TEMP/retry-read-time"
+      - name: Verify the published reader notebook and its matching source archive
+        if: github.event_name == 'release' && github.event.release.tag_name == 'full-frame-flight-reader'
+        run: |
+          if ! pkg-config --exists libjpeg; then sudo apt-get install -y libjpeg-dev; fi
+          python benchmarks/thrust-flight/retry-read-time/qualification/verify_qualification.py "$RUNNER_TEMP/retry-read-time" --released-assets

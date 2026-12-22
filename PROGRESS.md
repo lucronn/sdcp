@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Three courses on the game clock
+
+The pilot now checks the full screen for the retry prompt in native code. Across 672 decisions per notebook, 95% of replies reached the organizer within **19.23 ms** with the trial reader, compared with **21.07 ms** with the release. The trial answered faster on all three courses. [September, November and December side by side](benchmarks/thrust-flight/retry-read-time/qualification/three-courses.mp4) · [Jump to December](benchmarks/thrust-flight/retry-read-time/qualification/three-courses.mp4#t=10)
+
+The pilots made the same 672 decisions and produced the same 2,688 camera frames. The packaged notebook repeated October’s five gates, crash, restart and extra gate. On the four stock games, all 596 decisions, their camera frames and the four final scores matched the release. [Clocks, recordings and stock scorecards](benchmarks/thrust-flight/retry-read-time/qualification/) · [Registered test](https://github.com/lucronn/sdcp/issues/121) · [Selected notebook](https://github.com/lucronn/sdcp/releases/download/full-frame-flight-reader/sdcp-contest.ipynb)
+
 ## Timing the retry prompt
 
 I timed how long the pilot takes to check for “Press Space to retry”. On the same 50 flight pictures, 95% of checks finished within **6.06 ms** with the trial reader, down from **9.59 ms**. A repeat on the same Mac went from 6.12 to 5.51 ms. In two fresh games, the full reply went from 21.24 to 20.36 ms at the same percentile. [Watch both pilots](benchmarks/thrust-flight/retry-read-time/reading-the-retry.mp4) · [Jump to the restart](benchmarks/thrust-flight/retry-read-time/reading-the-retry.mp4#t=3.45)
