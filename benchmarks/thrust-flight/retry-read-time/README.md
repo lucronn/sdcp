@@ -10,6 +10,8 @@ On an Apple M4, 95% of the released reader’s checks finished within **9.59 ms*
 | Controls returned | 224 | 224 |
 | Gates cleared before and after retry | 5 + 1 | 5 + 1 |
 
+An Ubuntu runner independently rebuilt both notebooks and checked all 896 prompt reads and both October scorecards. Its p95 prompt-read time went from 13.73 to 12.41 ms, a 9.6% reduction. [Hosted replay and timing](https://github.com/lucronn/sdcp/actions/runs/50997613880)
+
 The 896 camera frames from each fresh flight matched in order. Both pilots restarted 2.25 seconds after impact. Each build passed 540 source tests. The trial met the threshold for release qualification. The downloadable notebook is still the delayed-retry release. [Watch the comparison](reading-the-retry.mp4) · [See the scores reset](reading-the-retry.mp4#t=3.45) · [Live game measurements](games.json) · [Released tests](baseline-tests.txt) · [Trial tests](candidate-tests.txt)
 
 ## Reproduce the comparison

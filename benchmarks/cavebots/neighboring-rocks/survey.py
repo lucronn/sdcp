@@ -46,9 +46,14 @@ def applied(before, after):
     )
 
 
-def run_survey(run):
-    from optical import readers
+def readers():
+    """Load the archived counter readers only when a scorecard needs them."""
+    from optical import readers as counter_readers
 
+    return counter_readers()
+
+
+def run_survey(run):
     rows = [
         json.loads(line) for line in (run / "turns.jsonl").read_bytes().splitlines()
     ]
