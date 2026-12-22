@@ -1,0 +1,42 @@
+--- a/corridor.py
++++ b/corridor.py
+@@ -271,0 +272,13 @@
++def moving_toward_same_face(before, after, expected):
++    """Resolve a small, coherent translation while the compass bearing stays similar."""
++    old, color = before["view"]
++    new, changed_color = after["view"]
++    middle = slice(19,22)
++    growth = new[middle] - old[middle]
++    delta = before["center"] - after["center"]
++    return (expected > 0 and .5*expected <= delta <= 1.5*expected
++            and np.ptp(old[middle]) <= .015 and np.ptp(new[middle]) <= .015
++            and np.all(growth >= .009) and np.ptp(growth) <= .012
++            and np.max(np.abs(color[middle].astype(np.int16) - changed_color[middle].astype(np.int16))) <= 12)
++
++
+@@ -394 +407,2 @@
+-            if same_bearing(old["view"],sight["view"]):
++            if (same_bearing(old["view"], sight["view"])
++                    and not moving_toward_same_face(old, sight, self.walk_frames*self.speed)):
+--- a/tests/test_corridor.py
++++ b/tests/test_corridor.py
+@@ -135,0 +136,19 @@
++
++
++@unittest.skipIf(corridor.np is None, "numerical camera reader is unavailable")
++class DistantWalkTests(unittest.TestCase):
++    def test_a_small_forward_approach_can_share_the_turn_signature(self):
++        import numpy as np
++        rgb=np.full((41,3),78,dtype=np.int16)
++        h=np.full(41,18/145)
++        new=h.copy()
++        new[19:22]=20/145
++        before=dict(view=(h,rgb),center=145/18)
++        after=dict(view=(new,rgb),center=145/20)
++        self.assertTrue(corridor.same_bearing(before["view"],after["view"]))
++        self.assertTrue(corridor.moving_toward_same_face(before,after,.85))
++        self.assertFalse(corridor.moving_toward_same_face(before,before,.85))
++        self.assertFalse(corridor.moving_toward_same_face(before,after,.21))
++        self.assertFalse(corridor.moving_toward_same_face(before,dict(after,view=(new,rgb+24)),.85))
++        new[19]=18/145
++        self.assertFalse(corridor.moving_toward_same_face(before,after,.85))

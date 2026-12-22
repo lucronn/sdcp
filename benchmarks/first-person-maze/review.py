@@ -14,8 +14,11 @@ def review(run):
     report = json.loads((run / "practice.json").read_bytes())
     camera = json.loads((run / "pictures.json").read_bytes())
     turns = [json.loads(line) for line in (run / "turns.jsonl").read_bytes().splitlines()]
+    game, = json.loads((run / "gga_run_details.json").read_bytes())["per_game_results"]
     assert len(camera) == len(turns) == report["steps"]
     assert not {"title", "game_id", "genre"}.intersection(camera[0]["info"])
+    info = camera[0]["info"]
+    expected = len(range(info["grid_frames"], round(report["minutes"]*60*info["fps"]), info["grid_frames"]))
     keys = Counter()
     delivered = {}
     for packet, turn in zip(camera, turns, strict=True):
@@ -53,8 +56,8 @@ def review(run):
     return {
         "notebook": report["notebook_sha256"], "seed": report["seed"], "game_seconds": report["game_s"],
         "opening": delivered[min(delivered)], "final_picture": camera[-1]["image"],
-        "turns": len(turns), "expected_turns": 299, "missing_turns": report["decision_grid"]["unobserved_points"],
-        "frames": len(delivered), "action_errors": report["agent_errors"], "refused": report["refused"],
+        "turns": len(turns), "expected_turns": expected, "missing_turns": report["decision_grid"]["unobserved_points"],
+        "frames": len(delivered), "action_errors": game["action_errors"], "refused": report["refused"],
         "dropped": report["dropped"], "controls": dict(sorted(keys.items())), "raw_score": report["raw_score"],
         "green_in_frames": sightings, "first_green": first,
         "largest_green": {"interior_samples": highest[0], "seconds": highest[1], "image": highest[2]},

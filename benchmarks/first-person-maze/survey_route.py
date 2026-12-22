@@ -1,0 +1,62 @@
+"""Reproduce the notebook's route estimates from its public source and camera."""
+from argparse import ArgumentParser
+from hashlib import sha256
+import json
+from pathlib import Path
+import sys
+from types import SimpleNamespace
+
+SURVEY = "efa333054a6cf6d3301967b743b8fd4b0ea2939b8efd634aa215e0440461adb3"
+
+
+def trace(source, notebook, game):
+    pin = sha256(notebook.read_bytes()).hexdigest()
+    builds = Path(__file__).with_name("distant-build.json")
+    known = {SURVEY}
+    if builds.is_file():
+        known.add(json.loads(builds.read_bytes())["notebook"])
+    assert pin in known
+    cells = {c["id"]: "".join(c["source"]) for c in json.loads(notebook.read_bytes())["cells"]}
+    for name in ("corridor","agent"):
+        assert cells[name] == f"%%writefile {name}.py\n" + (source/(name+".py")).read_text()
+    sys.path.insert(0,str(source))
+    from agent import game_thumbnail
+    from corridor import CorridorPlayer
+
+    practice = json.loads((game/"practice.json").read_bytes())
+    assert practice["notebook_sha256"] == pin
+    packets = json.loads((game/"pictures.json").read_bytes())
+    turns = [json.loads(line) for line in (game/"turns.jsonl").read_bytes().splitlines()]
+    info = packets[0]["info"]
+    route = CorridorPlayer()
+    explorer = route.explorer
+    walked = 0
+    previous = None
+    positions, changes = [], []
+    for packet,turn in zip(packets,turns,strict=True):
+        jpeg = (game/"pictures"/(packet["image"]+".jpg")).read_bytes()
+        assert sha256(jpeg).hexdigest() == packet["image"] == turn["image_sha256"]
+        obs = SimpleNamespace(elapsed_s=packet["seconds"], info=info, image=jpeg, last_action=turn["previous"])
+        assert route.decide(obs,game_thumbnail) == (turn["tool"], turn["params"]), packet["frame"]
+        state = explorer.phase if explorer.active else "fallback"
+        if state != previous:
+            changes.append({"seconds":obs.elapsed_s,"phase":state,"picture":packet["image"]})
+            previous = state
+        if explorer.settled_moves > walked:
+            walked = explorer.settled_moves
+            positions.append({"seconds":obs.elapsed_s,"local_position":list(explorer.point),
+                              "bearing":explorer.facing,"picture":packet["image"]})
+    return {"matching_decisions":len(turns),"notebook":pin,"phases":changes,
+            "measured_quarter_turn_frames":explorer.quarter,
+            "pictured_initial_opening_width":explorer.pitch,"last_speed":explorer.speed,
+            "accepted_forward_intervals":walked,"distinct_estimated_positions":len(
+                {(0,0)} | {tuple(r["local_position"]) for r in positions}),
+            "positions":positions}
+
+
+if __name__ == "__main__":
+    cli=ArgumentParser(description=__doc__)
+    for key in ("source","notebook","game"):
+        cli.add_argument(key,type=lambda value: Path(value).resolve())
+    args=cli.parse_args()
+    print(json.dumps(trace(args.source,args.notebook,args.game),indent=2))
