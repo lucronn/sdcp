@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Stepping sideways at the April doorway
+
+The doorway notebook finished in **1:51.950**. Its camera saw green in 124 frames. It recorded 36 walks across 30 estimated locations. All 2,999 recorded decisions reproduced, with 0 missed slots and 0 action errors. It tried 1 sideways moves. In 1, the camera showed that the close wall had cleared the forward walking area. In 1, the next forward move brought the same end wall visibly closer. After the first sideways control at 50.2 seconds the edge of the opening moved 108 pixels toward the previously obscured side. [Full measurements](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/center-doorway/candidate-ubuntu-april.json) · [Original game camera](https://github.com/lucronn/sdcp/releases/download/first-person-maze-practice/center-doorway-april-ubuntu-51193333687.tar.zst) · [Native runner](https://github.com/lucronn/sdcp/actions/runs/51193333687) [Watch the game cameras](benchmarks/first-person-maze/center-doorway/april-doorway.mp4#t=0.1)
+
 ## The part of a maze picture the notebook actually reads
 
 The contest still supplies the original JPEG. Once the reader has located the maze, it asks for the lower playfield, returning **41,760 pixels** from a 175,200-pixel thumbnail. This nine-second replay shows six of the 81 real crop requests on the winning February camera. All 81 returned exactly the corresponding full-thumbnail pixels and all 2,998 decisions replayed unchanged. Across five paired Mac replays, total decision CPU fell 30.7% on December and 19.3% on February. [Original frames and crop coordinates](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/floor-crop/february-floor-film.json) [Watch the game cameras](benchmarks/first-person-maze/floor-crop/february-floor.mp4#t=0.1)
