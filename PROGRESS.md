@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The first point in Simon
+
+I gave both players the same instructions and the same flashing board. The released player watched for 30 seconds without clicking. A prototype clicked yellow to start, watched the lights go dark, then repeated the last color it saw. It earned its first point in **2.8 seconds on both runs**. The answer was blue in one game and yellow in the other. [Watch the blue answer](benchmarks/four-color-memory/first-answer.mp4#t=1) · [Watch the yellow answer](benchmarks/four-color-memory/first-answer.mp4#t=7)
+
+The first instructions I wrote said to click the center. The game accepted the click, but all 236 pictures matched a game with no clicks. I corrected the instructions and repeated both games. The prototype stops after one answer. Next I want it to remember two flashes in order. [Original pictures, inputs and score checks](benchmarks/four-color-memory/) · [Track the next round](https://github.com/lucronn/sdcp/issues/133)
+
 ## Flying from the player manual
 
 I gave both pilots the game author’s start instructions and controls. In 45 seconds the released pilot cleared **0 gates** on its first flight. The trial cleared **8 gates**. The best score went from **0 to 110**. [Watch the author’s instructions](benchmarks/thrust-flight/control-table/portable/player-manual.mp4#t=2)
