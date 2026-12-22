@@ -6,7 +6,7 @@ on:
         description: Crossing notebook to verify
         default: monochrome
         type: choice
-        options: [monochrome, four-frogs-stock, river-edges, fast-steering, packed-motion, packed-onward, maze-walls-stock, maze-result-stock]
+        options: [monochrome, four-frogs-stock, river-edges, fast-steering, packed-motion, packed-onward, maze-walls-stock, maze-result-stock, maze-turn-stock]
 permissions:
   contents: read
 jobs:
@@ -19,7 +19,7 @@ jobs:
     timeout-minutes: 30
     env:
       CASE: ${{ matrix.case }}
-      STUDY_DIR: ${{ inputs.study == 'maze-result-stock' && 'benchmarks/first-person-maze/result-screen' || inputs.study == 'maze-walls-stock' && 'benchmarks/first-person-maze/remembered-walls' || inputs.study == 'packed-onward' && 'benchmarks/moving-lanes/transfer/packed-onward' || inputs.study == 'packed-motion' && 'benchmarks/moving-lanes/transfer/packed-motion' || inputs.study == 'fast-steering' && 'benchmarks/moving-lanes/transfer/open-bays/combined' || inputs.study == 'river-edges' && 'benchmarks/moving-lanes/transfer/river-edges' || inputs.study == 'four-frogs-stock' && 'benchmarks/moving-lanes/transfer/multiple-frogs' || 'benchmarks/moving-lanes' }}
+      STUDY_DIR: ${{ inputs.study == 'maze-turn-stock' && 'benchmarks/first-person-maze/turn-release' || inputs.study == 'maze-result-stock' && 'benchmarks/first-person-maze/result-screen' || inputs.study == 'maze-walls-stock' && 'benchmarks/first-person-maze/remembered-walls' || inputs.study == 'packed-onward' && 'benchmarks/moving-lanes/transfer/packed-onward' || inputs.study == 'packed-motion' && 'benchmarks/moving-lanes/transfer/packed-motion' || inputs.study == 'fast-steering' && 'benchmarks/moving-lanes/transfer/open-bays/combined' || inputs.study == 'river-edges' && 'benchmarks/moving-lanes/transfer/river-edges' || inputs.study == 'four-frogs-stock' && 'benchmarks/moving-lanes/transfer/multiple-frogs' || 'benchmarks/moving-lanes' }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -28,6 +28,8 @@ jobs:
             /benchmarks/moving-lanes/
             /benchmarks/first-person-maze/remembered-walls/
             /benchmarks/first-person-maze/result-screen/
+            /benchmarks/first-person-maze/turn-release/
+            /benchmarks/first-person-maze/wait-for-turn-release.patch
             /benchmarks/first-person-maze/result-card.patch
             /benchmarks/first-person-maze/navigation-from-river.patch
             /benchmarks/pictured-minefield/responsive-grid/play.py
