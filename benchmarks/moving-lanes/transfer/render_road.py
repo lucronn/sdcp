@@ -1,4 +1,4 @@
-"""Render the original approach to the first river platform at the organizer's 20 Hz."""
+"""Render original road and river play at the organizer's 20 Hz."""
 
 from argparse import ArgumentParser
 import json
@@ -12,7 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "four-color-memory"
 from film import font
 
 
-def render(game, score, output):
+def render(game, score, output, bridge=None):
     packets = json.loads((game / "pictures.json").read_bytes())
     camera = {
         round(t * 20): digest for packet in packets for t, digest in packet["recent"]
@@ -22,6 +22,19 @@ def render(game, score, output):
     water = [p for p in result["first_of_each_new_row"] if p["row"] >= 6]
     end = min(max(camera), water[-1]["frame"] + (4 if len(water) > 1 else 12))
     start = middle - 59
+    position = {}
+    if bridge:
+        crossing, = json.loads(bridge.read_bytes())["crossings"]
+        trace = crossing["trajectory"]
+        confirmed = round(crossing["confirmed"] * 20)
+        start, end = trace[0]["frame"]-6, confirmed+8
+        labels = ["Starting bank", *(f"Road lane {i}" for i in range(1,5)),
+                  "Middle pavement", *(f"River lane {i}" for i in range(1,6)), "Bridge opening"]
+        caption = labels[0]
+        for step in trace:
+            if step["row"] is not None:
+                caption = labels[step["row"]]
+            position[step["frame"]] = caption
     title, label = font(31, True), font(21)
     ffmpeg = [
         "ffmpeg",
@@ -62,6 +75,8 @@ def render(game, score, output):
                 if len(water) == 3
                 else "Across traffic and onto the river"
             )
+            if bridge:
+                heading = "One frog reaches the bridge"
             draw.text((44, 13), heading, font=title, fill="#f4f3eb")
             with Image.open(game / "pictures" / (camera[frame] + ".jpg")) as picture:
                 canvas.paste(picture.convert("RGB").crop((8, 8, 860, 610)), (46, 70))
@@ -74,6 +89,10 @@ def render(game, score, output):
                 reached = sum(frame >= p["frame"] for p in water)
                 if reached:
                     caption = f"River lane {reached} reached"
+            if bridge:
+                caption = position.get(frame, "Starting bank")
+                if frame >= confirmed:
+                    caption = "One frog home. The next frog appears."
             if tick > end:
                 caption += "  ·  frame held"
             draw.text(
@@ -90,4 +109,5 @@ if __name__ == "__main__":
     cli = ArgumentParser(description=__doc__)
     for argument in ("game", "score", "output"):
         cli.add_argument(argument, type=Path)
+    cli.add_argument("--bridge", type=Path, help="Frame-by-frame path and respawn proof")
     render(**vars(cli.parse_args()))

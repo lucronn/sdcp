@@ -5,9 +5,11 @@ The latest trial watches for a repeat in each traffic lane. When the same line o
 | Course | Middle pavement | Furthest confirmed position | Decisions |
 | --- | ---: | --- | ---: |
 | December, development | 28.75 s | First river platform | 148/149 |
-| March, frozen first attempt | 12.35 s | Third river lane at 15.15 s | 149/149 |
+| March, frozen first attempt | 12.35 s | One frog home at 26.80 s | 149/149 |
 
-The March and December cameras already showed different traffic on all four road lanes before the first control. On the fresh course the player reached the third river lane, with two water lanes still ahead of the bridge. The earlier crossing notebook reached the first traffic lane from the identical starting picture. No notebook reached the bridge. The frozen participant also passed all 627 source tests after its six native helpers were installed. [Fresh-course replay](fresh-road-and-river.mp4#t=0.2) · [December replay](from-road-to-river.mp4#t=0.2) · [All six games and opening traffic measurements](road-and-river.json) · [Participant](moving_lanes.py) · [Lane tests](test_moving_lanes.py)
+The opening pictures already showed different traffic on all four road lanes. On the fresh course the frog reached the third river lane at 15.15 seconds, retreated two lanes, then crossed again. It entered the bridge opening at **26.75 seconds**. At **26.80 seconds** it was still there and a new frog appeared on the starting bank. The game asks for five frogs. The earlier notebook reached the first traffic lane from the identical March opening. The frozen participant passed all 627 source tests after its six native helpers were installed. [Full crossing](fresh-bridge-arrival.mp4#t=0.1) · [Jump to the bridge](fresh-bridge-arrival.mp4#t=16.8) · [Both frogs in the original picture](one-frog-home.jpg) · [December replay](from-road-to-river.mp4#t=0.2) · [Participant](moving_lanes.py) · [Lane tests](test_moving_lanes.py)
+
+My first reading stopped at the third river lane. The scorer lost six pictures of the frog mid-turn, then rejected the final picture because it showed two frogs. I reviewed the unmodified March recording after play. Rotating the opening silhouette fills the six missing positions. The same frog stays within 26 pixels of its previous position on **all 329 consecutive frames** from its final departure to its arrival. The review also requires a separate frog on the starting bank and a second frame in the bridge opening. Both earlier comparisons reproduce without a bridge arrival. [Original six scorecards and traffic measurements](road-and-river.json) · [329-frame path with original JPEG identities](fresh-bridge-path.json) · [Independent bridge review](bridge_review.py) · [Control results](bridge-controls.json)
 
 The December player missed the decision at 0.40 seconds, while on the starting bank. Every frame of its later road crossing was delivered. Three intermediate turns of the frog gave the first outline matcher no position. The released player's own 0.45-second picture shows the same pose while turning on the bank. The second reading also matches that outline and its mirror. It still requires a unique frog and an unbroken path through consecutive pictures. The turning picture and the notebook were fixed before the March game. [Calibration picture](turning-on-the-bank.jpg) · [Scorer](../transfer_score.py)
 
@@ -17,6 +19,7 @@ Download and extract the [six original trials and five tested notebooks](https:/
 
 ```sh
 python check_games.py /path/to/extracted-archive --check road-and-river.json
+python bridge_review.py /path/to/extracted-archive/painted-6-mar --check fresh-bridge-path.json
 ```
 
 ## First attempts

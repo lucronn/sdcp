@@ -2,9 +2,9 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
-## Across the road on two different traffic patterns
+## A frog reaches the bridge on a fresh course
 
-On the first course the player watched the cars, crossed four traffic lanes and reached the middle pavement at **28.75 game seconds**. I froze the notebook before the next course. With different traffic it crossed the road in **12.35 seconds** and rode platforms three lanes into the river by **15.15 seconds**. Neither recording shows a bridge arrival. [Watch the seven-second fresh-course replay](benchmarks/moving-lanes/transfer/fresh-road-and-river.mp4#t=0.2) · [First road crossing](benchmarks/moving-lanes/transfer/from-road-to-river.mp4#t=0.2) · [Scorecards and original games](benchmarks/moving-lanes/transfer/)
+On the first course the player crossed four traffic lanes and reached the middle pavement at **28.75 game seconds**. I froze the notebook before the next course. With different traffic, it crossed the road in **12.35 seconds** and got one frog home at **26.8 seconds**. The camera shows the first frog in the bridge opening and the next frog on the starting bank. The earlier notebook reached the first traffic lane. [Watch the full crossing](benchmarks/moving-lanes/transfer/fresh-bridge-arrival.mp4#t=0.1) · [Jump to the bridge](benchmarks/moving-lanes/transfer/fresh-bridge-arrival.mp4#t=16.8) · [Original games and frame-by-frame review](benchmarks/moving-lanes/transfer/)
 
 ## Across traffic and water in 8.85 seconds
 
