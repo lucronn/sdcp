@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The first turn in a first-person maze
+
+Both notebooks start from the same photograph. The released player never turns its head. The trial walks to the end of the corridor and turns right at **7.4 seconds**, using the height of the wall above the floor. Neither player found the green exit in a minute. The trial missed one decision. [Watch their first ten seconds](benchmarks/first-person-maze/first-turn.mp4#t=0.1) · [Compare all controls and both original games](benchmarks/first-person-maze/)
+
 ## The same 1,346 moves with 25–28% less CPU on Ubuntu
 
 The faster reader repeated every move on three original river games. Ubuntu measured **25.3% less decision CPU on May, 28.4% on July and 28.0% on August** across five pairs per game. It gave the same answer on all 9,045 measurements of moving cars and logs. The slowest 5% of decisions also got faster on each course. [Watch how it reads a log](benchmarks/moving-lanes/transfer/packed-motion/river-motion.mp4#t=2.5) · [Ubuntu measurements and raw samples](benchmarks/moving-lanes/transfer/packed-motion/ubuntu-timing.json)
