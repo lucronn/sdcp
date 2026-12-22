@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Checking the later width measurement on both original mazes
+
+On December the turn-release control estimated 3 forward steps in its first minute and the revised notebook estimated 12. The revised ten-minute game had no verified finish. On February the turn-release control estimated 23 forward steps in its first minute and the revised notebook estimated 23. The revised ten-minute game had no verified finish. [Full scores and photographed arrivals](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/returning-width-original-courses.json) · [Original openings and controls](https://github.com/lucronn/sdcp/releases/download/first-person-maze-practice/turn-release-original-openings.tar.zst) · [December distance measurement](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/measuring-the-walk.mp4)
+
 ## Calibrated player on the full February maze
 
 The ten-minute camera contained 0 green sightings and no verified finish.  The organizer delivered 2,999 of 2,999 decisions and recorded 0 action errors. [Recorded result](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/full-rotation-b-finish.json) · [Original camera](https://github.com/lucronn/sdcp/releases/download/first-person-maze-practice/returning-passage-february.tar.zst)
