@@ -152,7 +152,9 @@ The ten-minute camera contained 0 green sightings and no verified finish.  The o
 
 ## Release-aware player finishes the August maze in 2:40.700
 
-The game printed **2:40.700** after the player reached green. The first green patch appeared at 144.65 seconds on the organizer clock, and the results screen arrived at 145.75 seconds. The full camera download reproduced the finish and both printed times. The player sent 0 further forward controls on the results screen. The organizer delivered 2,994 of 2,999 decisions and recorded 0 action errors. [Watch the finish](full-settled-f-finish.mp4#t=0.1) · [Recorded result](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/full-settled-f-finish.json) · [Original camera](https://github.com/lucronn/sdcp/releases/download/first-person-maze-practice/august-after-turn-release.tar.zst)
+The game printed **2:40.700** after the player reached green. The first green patch appeared at 144.65 seconds on the organizer clock, and the results screen arrived at 145.75 seconds. The full camera download reproduced the finish and both printed times. It waited on all 2,269 remaining decisions. The organizer delivered 2,994 of 2,999 decisions and recorded 0 action errors. [Watch the camera and route together](august-camera-and-map.mp4#t=0.1) · [Watch the finish](full-settled-f-finish.mp4#t=0.1) · [Recorded result](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/full-settled-f-finish.json) · [Original camera](https://github.com/lucronn/sdcp/releases/download/first-person-maze-practice/august-after-turn-release.tar.zst)
+
+The 19-second replay pairs the game camera with the route the player estimated as it walked. It recorded 78 walks. On the same August layout its earlier winning time was 3:25.500, 44.8 seconds slower. [Replay verification](august-route-replay.json)
 
 ## Both maze notebooks pass the Ubuntu stock games
 
@@ -177,3 +179,7 @@ The game printed **3:17.900** after the player reached green. The first green pa
 ## Checking the August fix on the October maze
 
 The revised player finished October in **3:17.900**. It sent 0 controls on the result screen. The earlier side-wall notebook finished this layout in 3:18.900. The same revised notebook finished August in 2:40.700 and waited on all 2,269 remaining decisions. [Both October camera comparisons](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/turn-release-october-transfer.json) · [Full October result](https://github.com/lucronn/sdcp/issues/144#issuecomment-7970292321) · [Watch the August finish](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/full-settled-f-finish.mp4)
+
+## Calibrated player on the full February maze
+
+The ten-minute camera contained 0 green sightings and no verified finish.  The organizer delivered 2,999 of 2,999 decisions and recorded 0 action errors. [Recorded result](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/full-rotation-b-finish.json) · [Original camera](https://github.com/lucronn/sdcp/releases/download/first-person-maze-practice/returning-passage-february.tar.zst)
