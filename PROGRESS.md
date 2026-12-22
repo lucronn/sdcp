@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Reading the space beside the May doorway
+
+In the May game, the released notebook turned left at 12.8 seconds. On exactly that picture the revised notebook asks for a three-frame step to the right. The wall recedes across 22 consecutive columns, leaving open floor across 315 of the 600 camera columns. [Original picture and measured edge](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/sloping-doorway/may-edge.jpg) December kept every one of its 2,999 recorded decisions. February's first change came at 176.8 seconds. April's first change came at 48 seconds. [All four original recordings and choices](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/sloping-doorway/earlier-cameras.json)
+
 ## Selecting one notebook for the December, February and April mazes
 
 The combined notebook is the selected release. Its public source rebuilt it byte for byte and passed 693 tests. December finished in **4:23.300**. February finished in **3:23.300**. April finished in **1:52.150**. [Full selection record](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/doorway-floor-crop/selected.json) · [May transfer](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/doorway-floor-crop/may-first-attempts.json) · [Download the selected notebook](https://github.com/lucronn/sdcp/releases/tag/three-first-person-mazes)
