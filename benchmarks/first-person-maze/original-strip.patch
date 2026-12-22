@@ -1,0 +1,89 @@
+--- a/corridor.py
++++ b/corridor.py
+@@ -2,0 +3 @@
++from io import BytesIO
+@@ -4,0 +6,2 @@
++
++from PIL import Image
+@@ -337,0 +341,38 @@
++def central_strip(jpeg, box, thumbnail_size, floor):
++    """Read five full-resolution wall edges near the optical center."""
++    with Image.open(BytesIO(jpeg)) as image:
++        sx, sy = image.width / thumbnail_size[0], image.height / thumbnail_size[1]
++        left, top, right, bottom = box
++        center = round((left+right)*sx/2)
++        horizon = round((top+bottom)*sy/2)
++        foot = min(image.height,round(bottom*sy))
++        radius = max(2,round((right-left)*sx*.01))
++        if center-radius < 0 or center+radius >= image.width or foot <= horizon+3:
++            return None
++        region = image.crop((center-radius,horizon,center+radius+1,foot)).convert("RGB")
++        column_ids = np.linspace(0,2*radius,5).round().astype(int)
++        columns = np.asarray(region,dtype=np.int16)[:,column_ids]
++    matches = np.all(np.abs(columns[1:]-floor)<=17,axis=2)
++    if not matches.any(axis=0).all():
++        return None
++    heights = 1 + matches.argmax(axis=0)
++    if np.ptp(heights)>1 or heights.min()<4:
++        return None
++    return foot-horizon, heights, columns[0]
++
++
++def original_approach(before, after, expected):
++    if before is None or after is None or before[0] != after[0] or expected <= 0:
++        return False
++    half, initial, colors = before
++    _, latest, next_colors = after
++    if (np.min(latest-initial) < 2 or np.ptp(latest-initial)>1
++            or np.max(np.abs(colors-next_colors))>12):
++        return False
++    # The detected floor boundary can be a pixel either side of the physical edge.
++    start, end = float(np.median(initial)), float(np.median(latest))
++    low = half/(start+1) - half/(end-1)
++    high = half/(start-1) - half/(end+1)
++    return low <= expected*1.4 and high >= expected*.6
++
++
+@@ -385,0 +427,3 @@
++        self.before_jpeg = None
++        self.thumbnail_size = None
++        self.strip_checks = self.strip_confirmed = 0
+@@ -487,2 +531,11 @@
+-            if (same_bearing(old["view"], sight["view"])
+-                    and not moving_toward_same_face(old, sight, self.walk_frames*self.speed)):
++            uncertain = (same_bearing(old["view"], sight["view"])
++                         and not moving_toward_same_face(old, sight, self.walk_frames*self.speed))
++            confirmed = False
++            if uncertain and self.before_jpeg is not None:
++                self.strip_checks += 1
++                before = central_strip(self.before_jpeg, self.box, self.thumbnail_size, self.floor)
++                after = central_strip(obs.image, self.box, self.thumbnail_size, self.floor)
++                confirmed = original_approach(before, after, self.walk_frames*self.speed)
++                self.strip_confirmed += int(confirmed)
++            self.before_jpeg = None
++            if uncertain and not confirmed:
+@@ -490 +543 @@
+-            elif delta > .07*self.pitch or any(
++            elif confirmed or delta > .07*self.pitch or any(
+@@ -518,0 +572 @@
++        self.before_jpeg = getattr(obs,"image",None) if sight["center"]>5 else None
+@@ -528,0 +583 @@
++        self.thumbnail_size = image.size
+--- a/tests/test_corridor.py
++++ b/tests/test_corridor.py
+@@ -181,0 +182,15 @@
++
++
++@unittest.skipIf(corridor.np is None, "numerical camera reader is unavailable")
++class OriginalStripTests(unittest.TestCase):
++    def test_requires_coherent_edges_color_and_calibrated_displacement(self):
++        import numpy as np
++        rgb=np.full((5,3),78,dtype=np.int16)
++        def strip(heights,color=rgb):return (300,np.asarray(heights),color)
++        before=strip([24]*5)
++        self.assertTrue(corridor.original_approach(before,strip([27]*5),.96))
++        self.assertFalse(corridor.original_approach(before,before,.96))
++        self.assertFalse(corridor.original_approach(before,strip([27,27,27,25,27]),.96))
++        self.assertFalse(corridor.original_approach(before,strip([27]*5,rgb+20),.96))
++        self.assertFalse(corridor.original_approach(before,strip([27]*5),.02))
++        self.assertFalse(corridor.original_approach(None,before,.96))

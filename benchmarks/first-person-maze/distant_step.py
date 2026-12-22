@@ -18,9 +18,13 @@ def journal(root):
     return packets, turns, moves, frames
 
 
-def compare(left,right):
+def compare(left,right,through_seconds=None):
     result={}
     for title,a,b in zip(("controls","pictures"),journal(left)[2:],journal(right)[2:],strict=True):
+        if through_seconds is not None:
+            limit=round(through_seconds*20)
+            a={frame:value for frame,value in a.items() if frame<=limit}
+            b={frame:value for frame,value in b.items() if frame<=limit}
         shared=sorted(a.keys() & b.keys())
         changed=next((f for f in shared if a[f]!=b[f]),None)
         result[title]={"shared":len(shared),"matching":sum(a[f]==b[f] for f in shared),
@@ -31,11 +35,11 @@ def compare(left,right):
     return result
 
 
-def inspect_april(root):
+def inspect_april(root, start_seconds=35.4, held_frames=8, x_columns=(494,500,506), color_tolerance=0):
     packets,turns,_,frames=journal(root)
-    start=next(i for i,t in enumerate(turns) if t["seconds"]==35.4)
+    start=next(i for i,t in enumerate(turns) if t["seconds"]==start_seconds)
     stop=next(i for i in range(start+1,len(turns)) if turns[i]["tool"]!="skip")
-    assert command(turns[start])==("w",8)
+    assert command(turns[start])==("w",held_frames)
     ack=turns[start+1]["previous"]
     assert ack["ok"] and ack["tool"]=="sequence" and not ack.get("replaced")
     held=[r["held"]["keys"] for r in packets[start:stop+1]]
@@ -47,12 +51,14 @@ def inspect_april(root):
         key=frames[tick]
         with photo(root,key) as im:
             rgb=np.asarray(im).astype(np.int16)
-        columns=rgb[380:680,[494,500,506]]
+        columns=rgb[380:680,list(x_columns)]
         floor=np.all(np.abs(columns[1:]-220)<=17,axis=2)
         assert floor.any(axis=0).all()
         samples.append({"seconds":tick/20,"jpeg":key,"wall_pixels":(1+floor.argmax(axis=0)).tolist(),
                         "horizon_colors":columns[0].tolist()})
-    assert all(s["horizon_colors"]==samples[0]["horizon_colors"] for s in samples)
+    rgb=np.asarray([s["horizon_colors"] for s in samples],dtype=np.int16)
+    assert np.max(np.abs(rgb-rgb[0]))<=color_tolerance
+    assert np.all(rgb[:,len(x_columns)//2]==rgb[0,len(x_columns)//2])
     for heights in zip(*(s["wall_pixels"] for s in samples),strict=True):
         assert list(heights)==sorted(heights) and len(set(heights))>=4
     return {"decision_seconds":turns[start]["seconds"],"next_decision_with_keys":turns[stop]["seconds"],
@@ -64,10 +70,14 @@ if __name__=="__main__":
     cli.add_argument("earlier",type=Path)
     cli.add_argument("revised",type=Path,nargs="?")
     cli.add_argument("--april",action="store_true")
+    cli.add_argument("--return-walk",action="store_true",help="Measure the optical April walk at 51.4 seconds")
+    cli.add_argument("--through-seconds",type=float,help="Restrict both cameras to a shared game clock")
     args=cli.parse_args()
     result={}
     if args.april:
         result["original_walk"]=inspect_april(args.earlier)
+    if args.return_walk:
+        result["original_return"]=inspect_april(args.earlier,51.4,9,(494,497,500,503,506),12)
     if args.revised:
-        result["matched_recordings"]=compare(args.earlier,args.revised)
+        result["matched_recordings"]=compare(args.earlier,args.revised,args.through_seconds)
     print(json.dumps(result,indent=2))
