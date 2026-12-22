@@ -18,7 +18,17 @@ def read(path):
     return json.loads(path.read_bytes())
 
 
-def assess(folder, pictures, case, role):
+def assess(
+    folder,
+    pictures,
+    case,
+    role,
+    *,
+    game_seconds=30,
+    day="2026-07-23",
+    salt=None,
+    observe_scene=None,
+):
     from cave_excavation import DigReadback
     from cave_practice import BattleIntervals, BuildReadback
 
@@ -30,9 +40,14 @@ def assess(folder, pictures, case, role):
         episode["notebook_sha256"] == book
         and episode["game"] == game["game_id"] == saved["game_id"] == "cavebots"
     )
-    assert episode["practice_date"] == "2026-07-23" and episode.get(
-        "practice_seed_salt"
-    ) == ("cave-second-shift" if case == "B" else None)
+    expected_salt = (
+        salt if salt is not None else ("cave-second-shift" if case == "B" else None)
+    )
+    assert episode["minutes"] * 60 == game_seconds
+    assert (
+        episode["practice_date"] == day
+        and episode.get("practice_seed_salt") == expected_salt
+    )
     assert (
         episode["seed"] == game["seed"]
         and saved == episode["gateway_row"]
@@ -45,9 +60,9 @@ def assess(folder, pictures, case, role):
     assert all(info[k] == v for k, v in CASES[case].items())
     assert (info["width"], info["height"], info["fps"]) == (1600, 900, 20)
     clean = (
-        [row["frame"] for row in rows] == list(range(4, 600, 4))
+        [row["frame"] for row in rows] == list(range(4, game_seconds * 20, 4))
         and len(rows) == episode["steps"] == game["cadence_stats"]["replies"]
-        and episode["game_s"] == 30
+        and episode["game_s"] == game_seconds
         and episode["wall_capped_s"] is None
         and game["status"] == "ok"
         and not game["action_errors"]
@@ -109,6 +124,8 @@ def assess(folder, pictures, case, role):
         }
         reply = {"tool": row["tool"], "params": row["params"]}
         scene, events = builds.read_picture(packet, reply)
+        if observe_scene is not None:
+            observe_scene(packet, row, scene)
         # The organizer serializes screen coordinates as JSON arrays.
         for event in events.values():
             event["point"] = list(event["point"])

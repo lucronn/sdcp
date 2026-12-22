@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Ten minutes in the mine
+
+I gave both notebooks ten minutes on the same map. The previous notebook lost its base in **1:34** and spent the rest of the run looking at the defeat screen. The revision excavated **72 blocks**, paid for two generators and a smelter, and was still playing after **9:59**. [Watch both games](benchmarks/mining-endurance/ten-minutes.mp4) · [Jump to the defeat screen and final frame](benchmarks/mining-endurance/ten-minutes.mp4#t=30.05) · [See the counts](benchmarks/mining-endurance/ten-minutes.mp4#t=35.05)
+
+Both answered all 2,999 turns. The revision’s time is how long its first battle was visible before practice ended. The organizer saved a score of zero for both. [Original pictures and score files](benchmarks/mining-endurance/) · [Registered comparison](https://github.com/lucronn/sdcp/issues/111)
+
 ## Two generators from rewritten instructions
 
 I told the mining agent to “point at” a construction site. The previous notebook entered the game and bought nothing. The revision excavated **12 blocks and bought two generators** in 30 seconds. It did the same when I wrote “rest the pointer,” on both Mac and Linux. [Watch both players](benchmarks/pictured-mining/mining.mp4) · [See the first purchase](benchmarks/pictured-mining/mining.mp4#t=14.9) · [Watch the Linux run](benchmarks/pictured-mining/mining.mp4#t=19.9) · [See all three results](benchmarks/pictured-mining/mining.mp4#t=34.8)

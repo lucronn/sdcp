@@ -1,0 +1,29 @@
+name: Verify the two full mining games
+on:
+  workflow_dispatch:
+  release:
+    types: [published]
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.event_name == 'workflow_dispatch' || github.event.release.tag_name == 'mining-survival-evidence'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /benchmarks/mining-endurance/
+            /benchmarks/pictured-mining/identity.json
+            /benchmarks/pictured-mining/cases.json
+            /benchmarks/pictured-mining/audit.py
+            /benchmarks/maze-control-clock/verify.py
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Check both notebook downloads, game clocks and original camera evidence
+        run: |
+          python -m pip install 'Pillow==13.0.0' 'polars==2.2.0' 'numpy==2.5.5'
+          python benchmarks/mining-endurance/check_release.py "$RUNNER_TEMP/mining-endurance"
