@@ -1,0 +1,89 @@
+--- a/corridor.py
++++ b/corridor.py
+@@ -328,0 +329,12 @@
++def returning_spacing(spacings, period):
++    """Use both side walls when the same aligned view returns one full turn later."""
++    if not period or len(spacings) <= period:
++        return None
++    pairs = [(a, b) for a, b in zip(spacings, spacings[period:])
++             if a is not None and b is not None and min(a,b) > 0]
++    if not pairs:
++        return None
++    values = [v for pair in pairs for v in pair]
++    return median(values) if max(values) <= 1.08*min(values) else None
++
++
+@@ -412,0 +425,20 @@
++def resolved_walk_speed(first, last, frames):
++    """Estimate travel from a flat end wall once the original edge has moved enough."""
++    if first is None or last is None or frames <= 0 or first[0] != last[0]:
++        return None
++    half, start, colors = first
++    end, latest = last[1:]
++    growth = end - start
++    if (growth.min() < 4 or np.ptp(growth) > 1
++            or np.abs(latest - colors).max() > 12):
++        return None
++    old, new = float(np.median(start)), float(np.median(end))
++    # Each detected boundary can lie up to one original pixel from the edge.
++    low = half/(old+1) - half/(new-1)
++    high = half/(old-1) - half/(new+1)
++    delta = half/old - half/new
++    if low <= 0 or max(delta-low, high-delta) > .44*delta:
++        return None
++    return delta/frames
++
++
+@@ -520,0 +553,4 @@
++        self.aligned_spacings = []
++        self.used_returning_width = False
++        self.distant_scale_strip = None
++        self.resolved_scale_frames = 0
+@@ -646,0 +683 @@
++            self.aligned_spacings.append(side_spacing(sight["planes"]))
+@@ -666,0 +704,4 @@
++            if self.corridor_width is None and self.side_spacing is None:
++                spacing = returning_spacing(self.aligned_spacings, period)
++                self.corridor_width = pictured_width(spacing, self.scales[-period:])
++                self.used_returning_width = self.corridor_width is not None
+@@ -689,0 +731,14 @@
++            if self.calibration is None and sight["center"] >= 7.5 and not sight["faces"]:
++                self.distant_scale_strip = central_strip(obs.image, self.box, self.thumbnail_size, self.floor)
++            if self.distant_scale_strip is not None and self.calibration_frames:
++                latest = central_strip(obs.image, self.box, self.thumbnail_size, self.floor)
++                speed = resolved_walk_speed(self.distant_scale_strip, latest, self.calibration_frames)
++                if speed is not None:
++                    self.speed = speed
++                    self.resolved_scale_frames = self.calibration_frames
++                    self.phase = "explore"
++                    return self.explore(obs, sight)
++                if self.calibration_frames >= 24 or latest is None:
++                    return self.fallback()
++                self.calibration_frames += 3
++                return self.pulse(obs, "w", 3)
+--- a/tests/test_corridor.py
++++ b/tests/test_corridor.py
+@@ -326,0 +327,23 @@
++
++
++@unittest.skipIf(corridor.np is None, "numerical camera reader is unavailable")
++class ReturningWidthTests(unittest.TestCase):
++    def test_two_orthogonal_walls_must_return_after_a_full_turn(self):
++        self.assertEqual(corridor.returning_spacing([None, 1.50, None, None, None, 1.52], 4), 1.51)
++        self.assertIsNone(corridor.returning_spacing([1.50,None,1.51,None,None],4))
++        self.assertIsNone(corridor.returning_spacing([1.50,None,None,None,1.75],4))
++        self.assertIsNone(corridor.returning_spacing([None]*12,12))
++
++    def test_contradictory_returned_widths_do_not_set_a_scale(self):
++        data=[1.,None,2.,None,1.,None,2.]
++        self.assertIsNone(corridor.returning_spacing(data,4))
++
++    def test_one_native_pixel_cannot_measure_distant_speed(self):
++        import numpy as np
++        rgb=np.full((5,3),78,dtype=np.int16)
++        def strip(height):return (300,np.full(5,height),rgb)
++        self.assertIsNone(corridor.resolved_walk_speed(strip(24),strip(25),3))
++        expected=(300/24-300/29)/21
++        self.assertAlmostEqual(corridor.resolved_walk_speed(strip(24),strip(29),21),expected)
++        self.assertIsNone(corridor.resolved_walk_speed(strip(24),(300,np.full(5,29),rgb+30),21))
++        self.assertIsNone(corridor.resolved_walk_speed(strip(24),(300,np.array([29,29,27,29,29]),rgb),21))

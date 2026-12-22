@@ -13,7 +13,7 @@ SURVEY = "efa333054a6cf6d3301967b743b8fd4b0ea2939b8efd634aa215e0440461adb3"
 def trace(source, notebook, game):
     pin = sha256(notebook.read_bytes()).hexdigest()
     known = {SURVEY}
-    for name in ("distant-build.json","optics-build.json","original-strip-build.json","lookout-build.json","remembered-build.json","settled-build.json"):
+    for name in ("distant-build.json","optics-build.json","original-strip-build.json","lookout-build.json","remembered-build.json","settled-build.json","rotation-build.json"):
         builds = Path(__file__).with_name(name)
         if builds.is_file():
             known.add(json.loads(builds.read_bytes())["notebook"])
@@ -78,6 +78,9 @@ def trace(source, notebook, game):
         result["held_key_waits"] = explorer.held_waits
         result["release_camera_comparisons"] = explorer.camera_checks
         result["moving_camera_waits"] = explorer.camera_waits
+    if hasattr(explorer,"used_returning_width"):
+        result["width_from_returned_sides"] = explorer.used_returning_width
+        result["native_speed_calibration_frames"] = explorer.resolved_scale_frames
     return result
 
 
