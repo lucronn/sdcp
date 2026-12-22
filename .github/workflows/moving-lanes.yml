@@ -1,5 +1,12 @@
 name: Play the two crossing games and check the four stock games
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      study:
+        description: Crossing notebook to verify
+        default: monochrome
+        type: choice
+        options: [monochrome, four-frogs-stock]
 permissions:
   contents: read
 jobs:
@@ -7,11 +14,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        case: [a, b, stock]
+        case: ${{ fromJSON(inputs.study == 'four-frogs-stock' && '["stock"]' || '["a","b","stock"]') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
       CASE: ${{ matrix.case }}
+      STOCK_STUDY: ${{ inputs.study == 'four-frogs-stock' && 'benchmarks/moving-lanes/transfer/multiple-frogs' || 'benchmarks/moving-lanes' }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -42,7 +50,7 @@ jobs:
         run: python benchmarks/moving-lanes/hosted.py "$CASE" "$RUNNER_TEMP/crossing"
       - name: Check both installed suites, two save layouts and the stock games
         if: matrix.case == 'stock'
-        run: python benchmarks/pictured-minefield/responsive-grid/stock.py "$RUNNER_TEMP/crossing" --study benchmarks/moving-lanes
+        run: python benchmarks/pictured-minefield/responsive-grid/stock.py "$RUNNER_TEMP/crossing" --study "$STOCK_STUDY"
       - name: Preserve the original run and score
         if: always()
         run: |

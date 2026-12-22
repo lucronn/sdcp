@@ -64,7 +64,8 @@ def prepare(root, *, source_url=DOWNLOAD+'distinct-racing-layouts/practice-sourc
             tar.extractall(source,filter='data')
         if role=='trial':
             subprocess.run(['patch','-p1','-i',study_dir/patch_file],cwd=source,check=True)
-            shutil.copyfile(study_dir/test_file,source/'tests'/test_name)
+            if test_file is not None:
+                shutil.copyfile(study_dir/test_file,source/'tests'/test_name)
         book=root/(role+'.ipynb')
         subprocess.run([sys.executable,'build_submission.py',book],cwd=source,check=True)
         assert digest(book)==ids[role]['notebook'] and digest(source/'agent.py')==ids[role]['agent']
