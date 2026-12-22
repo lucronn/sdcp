@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Checking the partly visible doorway in the June maze
+
+The two opening JPEGs matched. Every shared control matched. The released player finished in **4:00.350**, then sent 0 controls. Its map counted 131 forward intervals and 76 distinct positions. The organizer recorded 0 missing slots and 0 action errors. [Original camera](https://github.com/lucronn/sdcp/releases/download/first-person-maze-practice/doorway-floor-crop-june-ubuntu-51200876551.tar.zst) [Watch the released player's finish](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/doorway-floor-crop/june-finish.mp4) The revised player finished in **4:00.350**, then sent 0 controls. Its map counted 131 forward intervals and 76 distinct positions. The organizer recorded 0 missing slots and 0 action errors. [Original camera](https://github.com/lucronn/sdcp/releases/download/first-person-maze-practice/sloping-doorway-june-ubuntu-51200881098.tar.zst) [Watch the revised player's finish](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/sloping-doorway/june-finish.mp4) [Both full game clocks and controls](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/sloping-doorway/june-native-games.json) [Watch the game cameras](benchmarks/first-person-maze/doorway-floor-crop/june-finish.mp4#t=0.1)
+
 ## Two passages the May player actually crossed
 
 The May player stepped right twice. On the first camera the near edge shifted **109 pixels**. On the second it shifted **108 pixels**. After each forward control, the far wall grew in all five measured columns. The player recorded 17 distinct positions on its map, up from 11. Both games timed out after ten minutes. [Camera measurements and video frames](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/sloping-doorway/may-two-doorways.json) · [Full attempts](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/sloping-doorway/may-native-games.json) [Watch the game cameras](benchmarks/first-person-maze/sloping-doorway/may-two-doorways.mp4#t=0.1)
