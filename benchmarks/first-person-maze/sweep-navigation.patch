@@ -1,0 +1,74 @@
+--- a/corridor.py
++++ b/corridor.py
+@@ -2 +2 @@
+-from collections import Counter
++from collections import Counter, deque
+@@ -95,0 +96,26 @@
++class TurningViews:
++    """Recognize a return to previously seen walls during a sustained turn."""
++
++    def __init__(self):
++        self.views = deque(maxlen=64)
++        self.best = None
++        self.repeated = False
++
++    def can_walk(self, heights, colors):
++        # Five central strips must give room to the same prospective step.
++        clearance = max(median(heights[start:start+3]) for start in (14, 17, 20, 23, 26))
++        usable = clearance <= .72
++        if usable and (self.best is None or clearance < self.best):
++            self.best = clearance
++        signature = (tuple(round(h*32) for h in heights[::3]), colors)
++        if not self.views or signature != self.views[-1]:
++            if len(self.views) >= 6 and not self.repeated:
++                prior = list(self.views)
++                triplet = [prior[-2], prior[-1], signature]
++                self.repeated = len(set(triplet)) == 3 and any(
++                    prior[i:i+3] == triplet and len(set(prior[i:])) >= 6
++                    for i in range(len(prior) - 4))
++            self.views.append(signature)
++        return self.repeated and usable and clearance <= self.best + .02
++
++
+@@ -99,0 +126 @@
++        self.sweep = None
+@@ -134 +161 @@
+-            self.turn = None
++            self.turn = self.sweep = None
+@@ -146,2 +173,7 @@
+-            if center < .40 and self.turn_frames >= 4:
+-                self.turn = None
++            left, top, right, bottom = self.box
++            middle = (top + bottom) // 2
++            colors = tuple(tuple(channel // 24 for channel in image.getpixel(
++                           (left + (right-left)*i//10, middle))) for i in (1, 3, 5, 7, 9))
++            returned = self.sweep.can_walk(heights, colors)
++            if self.turn_frames >= 4 and (center < .40 or returned):
++                self.turn = self.sweep = None
+@@ -158,0 +191 @@
++                self.sweep = TurningViews()
+--- a/tests/test_corridor.py
++++ b/tests/test_corridor.py
+@@ -8 +8 @@
+-from corridor import floor_color, navigation_brief, profile, scene_bounds, side_passage
++from corridor import floor_color, navigation_brief, profile, scene_bounds, side_passage, TurningViews
+@@ -50,0 +51,19 @@
++
++class TurningViewTests(unittest.TestCase):
++    def test_revisit_selects_a_broad_measured_opening(self):
++        memory = TurningViews()
++        narrow = [.91]*17+[.30]*7+[.91]*17
++        sweep = [([.92]*41, 0), (narrow, 1), ([.56]*41, 2), ([.70]*41, 3),
++                 ([.78]*41, 4), ([.67]*41, 5), ([.75]*41, 6)]
++        for heights, colors in sweep:
++            self.assertFalse(memory.can_walk(heights, (colors,)))
++        for heights, colors in sweep[:2]:
++            self.assertFalse(memory.can_walk(heights, (colors,)))
++        self.assertTrue(memory.can_walk(sweep[2][0], (2,)))
++
++    def test_uniform_or_entirely_blocked_views_give_no_forward_step(self):
++        static, blocked = TurningViews(), TurningViews()
++        for i in range(100):
++            self.assertFalse(static.can_walk([.50]*41, (1,)))
++            self.assertFalse(blocked.can_walk([.9]*41, (i%8,)))
++        self.assertLessEqual(len(blocked.views), 64)

@@ -1,0 +1,70 @@
+--- a/corridor.py
++++ b/corridor.py
+@@ -4,0 +5,7 @@
++
++try:
++    import numpy as np
++except ModuleNotFoundError as error:
++    if error.name != "numpy":
++        raise
++    np = None
+@@ -69,0 +77,13 @@
++    columns = [left + round((right - left - 1) * (.02 + .96*i/40)) for i in range(41)]
++    if np is not None:
++        rgb = np.asarray(image)
++        lines = rgb[horizon + 1:bottom, columns].astype(np.int16)
++        matches = np.all(np.abs(lines - np.asarray(floor, dtype=np.int16)) <= 17, axis=2)
++        if matches.shape[0]:
++            offsets = np.where(matches.any(axis=0), 1 + matches.argmax(axis=0), half)
++            heights = (offsets / half).tolist()
++        else:
++            heights = [1.] * len(columns)
++        red, green, blue = rgb[horizon, columns].astype(np.int16).T
++        goal = (green >= 80) & (green > np.maximum(red, blue) + 38)
++        return heights, goal.tolist()
+@@ -71,2 +91 @@
+-    for index in range(41):
+-        x = left + round((right - left - 1) * (.02 + .96*index/40))
++    for x in columns:
+@@ -136,0 +156,2 @@
++        if obs.elapsed_s < self.next_turn_evidence:
++            return "skip", {}
+@@ -145,2 +165,0 @@
+-            return "skip", {}
+-        if obs.elapsed_s < self.next_turn_evidence:
+--- a/tests/test_corridor.py
++++ b/tests/test_corridor.py
+@@ -4,0 +5,3 @@
++from unittest.mock import patch
++from types import SimpleNamespace
++import corridor
+@@ -69,0 +73,29 @@
++
++class FastCorridorTests(unittest.TestCase):
++    def test_signed_green_and_inclusive_floor_boundary(self):
++        image = Image.new("RGB", (41, 9), (250, 150, 150))
++        for x in range(41):
++            image.putpixel((x, 4), [(41, 80, 40),(42, 80, 40),(250,255,60)][x%3])
++            image.putpixel((x, 5), (202, 220, 220))
++            image.putpixel((x, 6), (203, 220, 237))
++        box = (0, 0, 41, 9)
++        expected = profile(image, box, (220,220,220))
++        self.assertEqual(set(expected[0]), {.4})
++        self.assertEqual(set(expected[1]), {True,False})
++        with patch.object(corridor, "np", None):
++            self.assertEqual(profile(image, box, (220,220,220)), expected)
++
++    def test_floorless_and_short_boxes_match_fallback(self):
++        im = Image.new("RGB", (13,7),(102,100,202))
++        for box in ((0,0,13,7),(0,1,13,3)):
++            native = profile(im, box, (220,220,220))
++            with patch.object(corridor, "np", None):
++                self.assertEqual(profile(im, box, (220,220,220)), native)
++            self.assertEqual(set(native[0]), {1.})
++
++    def test_wait_returns_without_requesting_a_thumbnail(self):
++        player = corridor.CorridorPlayer()
++        player.next_turn_evidence = 2.32
++        def decode(*args):
++            self.fail("The previous turn is still being rendered")
++        self.assertEqual(player.decide(SimpleNamespace(elapsed_s=2.2), decode), ("skip", {}))
