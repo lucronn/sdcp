@@ -17,3 +17,9 @@ Every game drew all 1,200 frames and returned all 299 decisions. The accepted Ne
 With the original single-round instructions, the same notebook won once on each of two screens, then sent zero clicks across the final 131 decisions. [Single-round comparison and original pictures](original-brief/)
 
 [Watch all five matched games](five-screen-rounds.mp4#t=0.75) · [Watch the 440-pixel board](five-screen-rounds.mp4#t=59.8) · [Watch the new 512-pixel board](five-screen-rounds.mp4#t=239.2) · [Independent Linux score check and rendering](https://github.com/lucronn/sdcp/actions/runs/51111346906) · [All seven results on the 440-pixel screen](seven-narrow-results.jpg) · [All score readings](results.json) · [Original photos and input receipts](camera.tar.zst) · [Scoreboard digit checks](counter-changes.json) · [Round timings](timing.json) · [First-attempt protocol](registration.md) · [Game run](https://github.com/lucronn/sdcp/actions/runs/51107819452)
+
+## Released notebook
+
+The downloadable notebook is the exact build that played the five comparisons. All 592 candidate source tests passed on hosted Linux and after local installation. Both Kaggle save layouts wrote the expected placeholder. The four short stock games matched the prior release on all 596 controls and all 596 decision pictures. Both players read 171 points in the race, 20 points in the maze, at least 29 seconds on the Cavebots battle clock and $540 in the space game.
+
+[Download the contest notebook and source](https://github.com/lucronn/sdcp/releases/tag/pictured-round-continuation) · [Stock measurements and saves](compatibility.json) · [Installed test report](installed-tests.txt) · [Selected notebook identity](selection.json)
