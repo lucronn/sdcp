@@ -49,7 +49,7 @@ def unpack(entry, directory):
 def prepare(root, *, source_url=DOWNLOAD+'distinct-racing-layouts/practice-source.tar.gz',
             source_sha=SOURCE, book_url=DOWNLOAD+'visible-gate-approach/sdcp-contest.ipynb',
             study_dir=HERE, patch_file='return.patch', test_file='test_return.py',
-            test_name='test_refill_return.py', test_counts=(550,554)):
+            test_name='test_refill_return.py', test_counts=(550,554), prerequisite_patches=()):
     root.mkdir(parents=True)
     kit=root/'kit'
     pins=read(BENCH/'submission-output/public-roster/hosted-linux/inputs.json')
@@ -63,7 +63,8 @@ def prepare(root, *, source_url=DOWNLOAD+'distinct-racing-layouts/practice-sourc
         with tarfile.open(package) as tar:
             tar.extractall(source,filter='data')
         if role=='trial':
-            subprocess.run(['patch','-p1','-i',study_dir/patch_file],cwd=source,check=True)
+            for patch in (*prerequisite_patches, patch_file):
+                subprocess.run(['patch','-p1','-i',study_dir/patch],cwd=source,check=True)
             if test_file is not None:
                 shutil.copyfile(study_dir/test_file,source/'tests'/test_name)
         book=root/(role+'.ipynb')

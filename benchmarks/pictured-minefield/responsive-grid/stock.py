@@ -18,6 +18,7 @@ def qualify(root, study=HERE):
     ]
     pair = root / "pair"
     url = f"https://github.com/lucronn/sdcp/releases/download/{pins['release']}/"
+    study_config = {} if study == HERE else json.loads((study / "practice.json").read_bytes())
     prepare(
         pair,
         source_url=url + "practice-source.tar.gz",
@@ -28,6 +29,7 @@ def qualify(root, study=HERE):
         test_file=test_file,
         test_name=test_file,
         test_counts=counts,
+        prerequisite_patches=study_config.get("prerequisite_patches", ()),
     )
     subprocess.run(["sudo", "mkdir", "-p", "/kaggle"], check=True)
     subprocess.run(["sudo", "chown", str(os.getuid()), "/kaggle"], check=True)

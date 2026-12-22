@@ -13,16 +13,18 @@ from stage import CASES, stage
 HERE = Path(__file__).resolve().parent
 
 
-def play(case, root):
+def play(case, root, study=HERE):
     config = json.loads((HERE / 'practice.json').read_bytes())
-    builds = json.loads((HERE / 'builds.json').read_bytes())
+    source_config = json.loads((study / 'practice.json').read_bytes())
+    builds = json.loads((study / 'builds.json').read_bytes())
     base = root / 'organizer'
-    pins = {k: config[k] for k in ('source', 'notebook')}
-    pins['release'] = config['parent']
+    pins = {k: source_config[k] for k in ('source', 'notebook')}
+    pins['release'] = source_config['parent']
     runpy.run_path(str(HERE.parent / 'submission-output/public-roster/hosted-linux/prepare.py'))['stage'](
         base, notebook_release=pins)
     source = base / 'source'
-    subprocess.run(['patch','-p1','-i',HERE / 'reader.patch'], cwd=source, check=True)
+    for patch in (*source_config.get('prerequisite_patches', ()), 'reader.patch'):
+        subprocess.run(['patch','-p1','-i',study / patch], cwd=source, check=True)
     books = {'release':base / 'sdcp-contest.ipynb','trial':root / 'trial.ipynb'}
     subprocess.run([sys.executable,'build_submission.py',books['trial']], cwd=source, check=True)
     kit = root / 'fixture'
@@ -51,5 +53,6 @@ if __name__ == '__main__':
     cli = ArgumentParser(description=__doc__)
     cli.add_argument('case',choices=('a','b'))
     cli.add_argument('output',type=Path)
+    cli.add_argument('--study',type=Path,default=HERE)
     a = cli.parse_args()
-    raise SystemExit(0 if play(a.case,a.output.resolve()) else 1)
+    raise SystemExit(0 if play(a.case,a.output.resolve(),a.study.resolve()) else 1)

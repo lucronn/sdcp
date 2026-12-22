@@ -6,7 +6,7 @@ on:
         description: Crossing notebook to verify
         default: monochrome
         type: choice
-        options: [monochrome, four-frogs-stock]
+        options: [monochrome, four-frogs-stock, river-edges]
 permissions:
   contents: read
 jobs:
@@ -14,12 +14,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        case: ${{ fromJSON(inputs.study == 'four-frogs-stock' && '["stock"]' || '["a","b","stock"]') }}
+        case: ${{ fromJSON(endsWith(inputs.study, '-stock') && '["stock"]' || '["a","b","stock"]') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
       CASE: ${{ matrix.case }}
-      STOCK_STUDY: ${{ inputs.study == 'four-frogs-stock' && 'benchmarks/moving-lanes/transfer/multiple-frogs' || 'benchmarks/moving-lanes' }}
+      STUDY_DIR: ${{ inputs.study == 'river-edges' && 'benchmarks/moving-lanes/transfer/river-edges' || inputs.study == 'four-frogs-stock' && 'benchmarks/moving-lanes/transfer/multiple-frogs' || 'benchmarks/moving-lanes' }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -47,10 +47,10 @@ jobs:
           pkg-config --exists libjpeg || sudo apt-get install -y libjpeg-dev
       - name: Play the registered pair
         if: matrix.case != 'stock'
-        run: python benchmarks/moving-lanes/hosted.py "$CASE" "$RUNNER_TEMP/crossing"
+        run: python benchmarks/moving-lanes/hosted.py "$CASE" "$RUNNER_TEMP/crossing" --study "$STUDY_DIR"
       - name: Check both installed suites, two save layouts and the stock games
         if: matrix.case == 'stock'
-        run: python benchmarks/pictured-minefield/responsive-grid/stock.py "$RUNNER_TEMP/crossing" --study "$STOCK_STUDY"
+        run: python benchmarks/pictured-minefield/responsive-grid/stock.py "$RUNNER_TEMP/crossing" --study "$STUDY_DIR"
       - name: Preserve the original run and score
         if: always()
         run: |
