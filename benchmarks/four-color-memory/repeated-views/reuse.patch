@@ -1,0 +1,66 @@
+--- a/flash_sequence.py
++++ b/flash_sequence.py
+@@ -1,4 +1,5 @@
+ """Remember an expanding sequence of colored lights from the organizer camera."""
++from collections import OrderedDict
+ from io import BytesIO
+ from statistics import median
+ 
+@@ -6,6 +7,8 @@
+ 
+ HUES = {"red": 0, "yellow": 40, "green": 86, "blue": 167}
+ WAIT = ("skip", {})
++MAX_RETAINED_PICTURES = 8
++MAX_PICTURE_BYTES = 32 * 1024
+ 
+ 
+ def thumbnail(jpeg):
+@@ -50,6 +53,7 @@
+         self.frame_size = None
+         self.previous_frame = None
+         self.last_jpeg = self.last_levels = None
++        self.pad_readings = OrderedDict()
+         self.quiet_since = None
+         self.lit = ()
+         self.opening_color = None
+@@ -63,18 +67,29 @@
+     def read_lights(self, jpeg):
+         if jpeg == self.last_jpeg:
+             return self.last_levels
+-        pic = thumbnail(jpeg)
+-        if self.frame_size and pic.size != self.frame_size:
+-            self.phase = "stopped"
+-            return ()
+-        if not self.pads:
+-            self.pads = find_pads(pic)
+-        if not self.pads:
+-            return ()
+-        self.frame_size = pic.size
++        cacheable = isinstance(jpeg, bytes) and len(jpeg) <= MAX_PICTURE_BYTES
++        values = self.pad_readings.get(jpeg) if cacheable else None
++        if values is None:
++            pic = thumbnail(jpeg)
++            if self.frame_size and pic.size != self.frame_size:
++                self.phase = "stopped"
++                return ()
++            if not self.pads:
++                self.pads = find_pads(pic)
++            if not self.pads:
++                return ()
++            self.frame_size = pic.size
++            values = tuple(pic.getpixel(point)[2] for point in self.pads.values())
++            if cacheable:
++                self.pad_readings[jpeg] = values
++                if len(self.pad_readings) > MAX_RETAINED_PICTURES:
++                    self.pad_readings.popitem(last=False)
++        else:
++            self.pad_readings.move_to_end(jpeg)
++
++        # A later picture may have changed the learned range for this pad.
+         lit = []
+-        for name, (x, y) in self.pads.items():
+-            value = pic.getpixel((x, y))[2]
++        for name, value in zip(self.pads, values):
+             low, high = self.levels.get(name, (value, value))
+             low, high = min(low, value), max(high, value)
+             self.levels[name] = low, high

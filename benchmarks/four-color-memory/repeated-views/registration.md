@@ -1,0 +1,7 @@
+The released [Simon player](https://github.com/lucronn/sdcp/releases/tag/pictured-flash-sequences) reached seven on three boards. I checked the original picture identities. After removing consecutive repeats, each board still had 124 picture changes. An eight-entry cache would have needed 71, 74 and 83 decodes. Those are counts from the recordings. CPU time is still unmeasured.
+
+I’ll keep the brightness readings for at most eight pictures of up to 32 KiB each. The complete JPEG bytes must match. The player will apply its current light thresholds, timestamp checks and input receipts on every turn. The baseline notebook is `816b0b47ab1f8e3eefebb6b4205870f97abc305b31cbdbee2b5196bd658e1fe2`.
+
+On native Linux I’ll replay each board through both complete players nine times, alternating order with fresh input byte objects. I’ll keep the first measurements. The trial needs identical lights and controls, at least 30% fewer decoder calls per board, no slower median callback CPU total on any board and a reduction of at least 20% in the sum of the three board medians.
+
+I’ll freeze both notebook files before the first pair on a fresh board, practice date 2027-03-16 and seed salt `quiet-lights-march16`, trial first. Both players must complete seven visible rounds, apply all 149 replies, and match the cues and clicks. The short July 23 stock circuit must match all 596 moves, all decision pictures, and the four photographed outcomes. A release also requires the full source suite and both organizer save layouts.
