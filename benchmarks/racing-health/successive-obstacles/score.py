@@ -13,20 +13,22 @@ from cards import cards,lines
 from measure import first_change,live_inputs
 
 
-def run_reader(race,sources,role,other=False):
+def run_reader(race,sources,role,other=False, *, builds_file=None):
     cmd=[sys.executable,HERE/'inspect_race.py',race,sources/role,sources/'kit',role]
+    if builds_file is not None:
+        cmd.extend(['--builds',builds_file])
     if other:
         cmd.append('--other')
     return json.loads(subprocess.check_output(cmd))
 
 
-def host_receipt(folder,name,order):
+def host_receipt(folder,name,order, *, study=HERE):
     from run import BENCH
     host=read(folder/'host.json')
     files=read(BENCH/'submission-output/public-roster/hosted-linux/inputs.json')
     assert (host['name'],host['system'],host['machine'])==(name,'Linux','x86_64')
     assert host['kit']==files['commit'] and host['files']==len(files['files']) and host['source']==SOURCE
-    assert host['builds']==read(HERE/'builds.json') and host['github_run']
+    assert host['builds']==read(study/'builds.json') and host['github_run']
     first,second=host['schedule']
     assert [first['role'],second['role']]==list(order)
     assert first['start']<first['end']<=second['start']<second['end']
@@ -36,13 +38,13 @@ def host_receipt(folder,name,order):
     return host['github_run']
 
 
-def road_result(folder,name,sources,labels):
-    seed,minutes,first=PAIRS[name]
-    job=host_receipt(folder,name,(first,'trial' if first=='release' else 'release'))
+def road_result(folder,name,sources,labels, *, study=HERE, courses=PAIRS):
+    seed,minutes,first=courses[name]
+    job=host_receipt(folder,name,(first,'trial' if first=='release' else 'release'),study=study)
     path={role:folder/(name+'-'+role) for role in ('release','trial')}
     with ThreadPoolExecutor(max_workers=3) as pool:
-        pending={role:pool.submit(run_reader,p,sources,role) for role,p in path.items()}
-        other=pool.submit(run_reader,path['release'],sources,'trial',True)
+        pending={role:pool.submit(run_reader,p,sources,role,builds_file=study/'builds.json') for role,p in path.items()}
+        other=pool.submit(run_reader,path['release'],sources,'trial',True,builds_file=study/'builds.json')
     result={};choices={}
     for role,p in path.items():
         row=pending[role].result()

@@ -30,9 +30,9 @@ def cards(race):
     return result
 
 
-def sheet(root,target):
+def sheet(root,target, *, pairs=PAIRS):
     unique={}
-    for name in PAIRS:
+    for name in pairs:
         for role in ('release','trial'):
             for card,score in cards(root/name/(name+'-'+role)):
                 unique.setdefault(card['score_crop'],score)

@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Can the racer afford one hit?
+
+Across five practice roads, the old racer crashed **15 times**. The new one finished all five without a crash. On the road that used to beat it five times in two minutes, its best score rose from **117 to 679**. It now checks whether clearing one orange obstacle puts the car on course to hit another. Both drivers scored **165** on the refill road. [Watch the first crash](benchmarks/racing-health/one-contact/one-contact.mp4#t=10)
+
+On a fresh two-minute road, crashes went from **10 to 0** and the best score from **374 to 666**. I released the new driver after the other three games repeated all 447 controls and all 1,788 camera frames. [See the two plans](benchmarks/racing-health/one-contact/one-contact.mp4#t=3) · [Compare all five roads](benchmarks/racing-health/one-contact/one-contact.mp4#t=19) · [Scores and original pictures](benchmarks/racing-health/one-contact/)
+
 ## Two obstacles, one health bar
 
 The released racer crashed five times in two minutes on the same road. The trial finished without a crash. Its best score went from **117 to 674**. The trial looks ahead for two separate orange obstacles before deciding to take the first hit. [Watch the first crash](benchmarks/racing-health/successive-obstacles/two-obstacles.mp4#t=8)

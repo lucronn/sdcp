@@ -10,13 +10,14 @@ sys.path.insert(0,str(HERE.parent/'visible-cap'))
 from race_packets import CATALOG, restore
 
 
-def result(folder, source, role, name):
+def result(folder, source, role, name, *, builds=None):
     sys.path.insert(0,str(source))
     from practice_scores import practice_score
     observation=read(folder/'practice.json')
     official,=read(folder/'gga_run_details.json')['per_game_results']
     saved,=pl.read_parquet(folder/'submission.parquet').to_dicts()
-    builds=read(HERE/'builds.json')
+    if builds is None:
+        builds=read(HERE/'builds.json')
     assert observation['notebook_sha256']==builds[role]['notebook'] and observation['source_sha256']==builds[role]['agent']
     assert observation['game']==name and observation['gateway_row']==saved
     assert observation['raw_score']==official['score'] and observation['seed']==official['seed']
@@ -49,8 +50,8 @@ def result(folder, source, role, name):
     return dict(complete=complete, score=score, controls=controls, frames=frames,raw=official['score'],saved=saved['score'])
 
 
-def compare(root,sources,name):
-    r,t=[result(root/(name+'-'+role),sources/role,role,name) for role in ('release','trial')]
+def compare(root,sources,name, *, builds=None):
+    r,t=[result(root/(name+'-'+role),sources/role,role,name,builds=builds) for role in ('release','trial')]
     common=len(r['frames'].keys()&t['frames'].keys())
     pictures=sum(r['frames'][k]==t['frames'].get(k) for k in r['frames'])
     controls=sum(a==b for a,b in zip(r['controls'],t['controls']))

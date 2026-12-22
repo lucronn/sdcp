@@ -14,6 +14,7 @@ if __name__=='__main__':
         cli.add_argument(name,type=Path)
     cli.add_argument('role',choices=('release','trial'))
     cli.add_argument('--other',action='store_true')
+    cli.add_argument('--builds',type=Path,default=HERE/'builds.json')
     args=cli.parse_args()
     sys.path[:0]=[str(args.source.resolve()),str(args.kit.resolve())]
-    print(json.dumps(inspect(args.race,args.role,args.other,builds=read(HERE/'builds.json'),include_crashes=True),separators=(',',':')))
+    print(json.dumps(inspect(args.race,args.role,args.other,builds=read(args.builds),include_crashes=True),separators=(',',':')))
