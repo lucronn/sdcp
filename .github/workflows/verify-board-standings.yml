@@ -5,7 +5,7 @@ on:
       study:
         description: Recorded comparison
         type: choice
-        options: [first, scale-check, grid-agreement]
+        options: [first, scale-check, grid-agreement, original-brief]
         default: first
       render:
         description: Render all registered pairs at real speed
@@ -14,7 +14,7 @@ on:
 permissions:
   contents: read
 env:
-  STUDY: ${{ inputs.study == 'grid-agreement' && 'benchmarks/three-in-a-row/continued-rounds/grid-agreement' || inputs.study == 'scale-check' && 'benchmarks/three-in-a-row/continued-rounds/scale-check' || 'benchmarks/three-in-a-row/continued-rounds' }}
+  STUDY: ${{ inputs.study == 'original-brief' && 'benchmarks/three-in-a-row/continued-rounds/grid-agreement/original-brief' || inputs.study == 'grid-agreement' && 'benchmarks/three-in-a-row/continued-rounds/grid-agreement' || inputs.study == 'scale-check' && 'benchmarks/three-in-a-row/continued-rounds/scale-check' || 'benchmarks/three-in-a-row/continued-rounds' }}
 jobs:
   check:
     runs-on: ubuntu-24.04
@@ -24,6 +24,7 @@ jobs:
         with:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
+            /benchmarks/three-in-a-row/first-release/pictures.json
             /benchmarks/three-in-a-row/film.py
             /benchmarks/three-in-a-row/continued-rounds/
       - uses: actions/setup-python@v6

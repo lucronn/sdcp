@@ -34,7 +34,8 @@ def film(root, dest, study=HERE):
             size=f'{w} × {h}'
             sides=[name+'-release',name+'-trial']
             cameras=[camera.samples(root/side) for side in sides]
-            for tick in range(2,1197,2):
+            last_frame=cases[sides[0]]['frames_drawn']-4
+            for tick in range(2,last_frame+1,2):
                 now=tick/20
                 image=Image.new('RGB',(1280,720),'#111c23')
                 draw=ImageDraw.Draw(image)

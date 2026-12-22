@@ -81,21 +81,29 @@ def representatives(path,layout=None):
     return rows, blanks
 
 
-def episode(root, name, review, study, settings):
+def episode(root, name, review, study, settings, original_brief=None):
     path = root/name
     timing = read(path/'practice.json')
     raw = read(path/'gga_run_details.json')['per_game_results'][0]
     frames = read(path/'pictures.json')
     actions = [json.loads(line) for line in (path/'turns.jsonl').read_bytes().splitlines()]
     role = name.rsplit('-',1)[1]
-    assert timing['notebook_sha256'] == read(study/'builds.json')[role]['notebook']
+    builds = study.parent if original_brief else study
+    assert timing['notebook_sha256'] == read(builds/'builds.json')[role]['notebook']
     assert not {'game_id','title','genre'}.intersection(frames[0]['info'])
     info=frames[0]['info']
-    assert 'Next Round' in info['controls'] and [info['width'],info['height']]==settings['viewport']
+    assert [info['width'],info['height']]==settings['viewport']
+    if original_brief:
+        assert all(info[k]==original_brief[k] for k in ('controls','description'))
+    else:
+        assert 'Next Round' in info['controls']
+    game_seconds = 20 if original_brief else 60
+    due_frames = game_seconds * 20
+    due_replies = due_frames // 4 - 1
     assert timing['practice_date']==settings['day'] and timing['practice_seed_salt']==settings['salt']
     cadence = raw['cadence_stats']
-    assert len(frames) == len(actions) == raw['steps'] == cadence['replies'] == 299
-    assert raw['status']=='ok' and raw['elapsed_s']==60 and raw['picture_stats']['drawn']==1200
+    assert len(frames) == len(actions) == raw['steps'] == cadence['replies'] == due_replies
+    assert raw['status']=='ok' and raw['elapsed_s']==game_seconds and raw['picture_stats']['drawn']==due_frames
     assert not any(cadence.get(k) for k in ('refused','dropped','replaced','relaunches','reloads'))
     assert not any((raw['action_errors'],raw['dropped'],raw['render_stats']['input_timeouts'],
                     raw['render_stats']['wall_capped_s'],timing['agent_errors']))
@@ -134,19 +142,31 @@ def episode(root, name, review, study, settings):
     for first, later in zip(panels,panels[1:]):
         chosen=[c for c in transitions if first['first']<=c['seconds']<=first['last']]
         assert len(chosen)==1 and any(first['last'] < t < later['first'] for t in blank_times)
-    return dict(wins=counts[0],draws=counts[1],losses=counts[2],completed=sum(counts),decisions=len(actions),
+    original = {}
+    if original_brief and panels:
+        start = panels[0]['first']
+        later = [a for a in actions if a['seconds'] >= start]
+        original = dict(decisions_after_result=len(later),clicks_after_result=sum(a['tool']=='click' for a in later),
+                        last_camera_s=actions[-1]['seconds'])
+    return dict(**original,wins=counts[0],draws=counts[1],losses=counts[2],completed=sum(counts),decisions=len(actions),
                 clicks=len(clicks),next_round_clicks=len(transitions),frames_drawn=raw['picture_stats']['drawn'],
                 results=panels)
 
 
 def report(root,study=HERE):
-    layouts=read(study/'cases.json')['cases']
+    config=read(study/'cases.json')
+    layouts=config['cases']
+    original=read(HERE.parent/'first-release/pictures.json')[0]['info'] if config.get('single_round') else None
     reviews=read(study/'standings.json')
     cases={}
     for case,settings in layouts.items():
         for role in settings['order']:
             name=case+'-'+role
-            cases[name]=episode(root,name,reviews[name],study,settings)
+            cases[name]=episode(root,name,reviews[name],study,settings,original)
+    if original:
+        passed=all(cases[v+'-trial']['wins']==cases[v+'-trial']['completed']==1
+                   and cases[v+'-trial']['clicks_after_result']==0 for v in layouts)
+        return dict(passed=passed,cases=cases)
     passed=all(cases[v+'-trial']['completed']>=3 and cases[v+'-trial']['losses']==0 and
                cases[v+'-trial']['completed']>cases[v+'-release']['completed'] for v in layouts)
     return dict(passed=passed,cases=cases)
