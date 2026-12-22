@@ -1,0 +1,27 @@
+--- a/agent.py
++++ b/agent.py
+@@ -6390,5 +6390,7 @@
+     def enter(self, obs, image, now):
++        if self.guarded_start and (self.started or self.start_attempts >= 2):
++            return None
++        if image is None:
++            image = game_thumbnail(obs.image, 256)
+         if self.guarded_start:
+-            if self.started or self.start_attempts >= 2:
+-                return None
+             scene = round_scene(image)
+@@ -6501,3 +6503,3 @@
+             if self.opening:
+-                opening = self.enter(obs, game_thumbnail(obs.image, 256), now)
++                opening = self.enter(obs, None, now)
+                 if opening is not None:
+@@ -6507,3 +6509,3 @@
+             if self.opening:
+-                opening = self.enter(obs, game_thumbnail(obs.image, 256), now)
++                opening = self.enter(obs, None, now)
+                 if opening is not None:
+@@ -6523,3 +6525,3 @@
+             if self.opening:
+-                opening = self.enter(obs, game_thumbnail(obs.image, 256), now)
++                opening = self.enter(obs, None, now)
+                 if opening is not None:

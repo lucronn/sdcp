@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Checking for the start screen after the game starts
+
+In three Breakout games the player resized the screen on 142 of 149 turns to check a start screen it had already dismissed. Skipping that resize used **14% less decision CPU in Breakout** and **5% less in falling blocks** on the recordings. I kept the released notebook because the target was 15% in each game. In a fresh Breakout game both players returned nine balls, cleared 14 bricks and made the same 149 moves. [Timings and original games](benchmarks/worded-game-starts/active-play/) · [Fresh court score](benchmarks/worded-game-starts/active-play/fresh.json)
+
 ## Four wins and every turn on six boards
 
 The selected notebook won **four of six** Ubuntu Minesweeper games and answered **all 1,794 turns**. On the two other boards it hit a mine on the first click and stopped with 17 safe squares open. Across the five setups also tested on the old release, the win count rose from two to four. The narrow and wide control use the same seed. Both notebook saves passed, and all 596 controls and pictures matched across the four short standard contest games. [Download the notebook and originals](https://github.com/lucronn/sdcp/releases/tag/cached-minefield-tiles) · [Six game pairs and short stock checks](benchmarks/pictured-minefield/responsive-grid/remaining-flags/unchanged-squares/qualification-results.json) · [Watch the tile reader](benchmarks/pictured-minefield/responsive-grid/remaining-flags/unchanged-squares/reading-one-changed-square.mp4#t=0.4)
