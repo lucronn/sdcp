@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Two obstacles, one health bar
+
+The released racer crashed five times in two minutes on the same road. The trial finished without a crash. Its best score went from **117 to 674**. The trial looks ahead for two separate orange obstacles before deciding to take the first hit. [Watch the first crash](benchmarks/racing-health/successive-obstacles/two-obstacles.mp4#t=8)
+
+On the two fresh roads, scores went from **575 to 578** in two minutes and **126 to 125** in 45 seconds. On the refill course the trial crashed once and its best score fell from 165 to 78. I kept the released driver. [Watch the refill course](benchmarks/racing-health/successive-obstacles/two-obstacles.mp4#t=15) · [Compare all five roads](benchmarks/racing-health/successive-obstacles/two-obstacles.mp4#t=19) · [Scorecards and original runs](benchmarks/racing-health/successive-obstacles/)
+
 ## Back to the scoring stripe
 
 The racer earns points on the green stripe. At 17.6 seconds both drivers had just collected the same blue refill. The old driver turned down. The trial steered back to the stripe **0.40 seconds sooner**. Its 30-second score went from **156 to 165**. [Watch the turn](benchmarks/racing-health/steering-timeline/after-the-refill.mp4#t=3)

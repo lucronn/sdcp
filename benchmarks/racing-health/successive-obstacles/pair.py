@@ -10,7 +10,7 @@ import time
 
 HERE = Path(__file__).resolve().parent
 SHARED = HERE.parent/'steering-timeline'
-sys.path.insert(0,str(SHARED))
+sys.path.insert(1,str(SHARED))
 from run import DOWNLOAD, digest, game, prepare, read
 from wider import stock
 
@@ -24,7 +24,7 @@ OTHERS = {'blarglike':'release','cavebots':'trial','asteroid_capitalist':'releas
 
 def build(root):
     return prepare(root,source_url=PARENT+'practice-source.tar.gz',source_sha=SOURCE,
-                   book_url=PARENT+'sdcp-contest.ipynb',studies=HERE,patch_file='successive.patch',
+                   book_url=PARENT+'sdcp-contest.ipynb',study_dir=HERE,patch_file='successive.patch',
                    test_file='test_successive_obstacles.py',test_name='test_successive_obstacles.py',test_counts=(554,558))
 
 

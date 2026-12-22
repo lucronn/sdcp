@@ -33,9 +33,22 @@ def digest(path):
     return sha256(path.read_bytes()).hexdigest()
 
 
+def unpack(entry, directory):
+    archive = directory.with_suffix('.tar.zst')
+    archive.write_bytes(verified(fetch(entry['url']),entry['sha256'],archive.name))
+    assert archive.stat().st_size == entry['bytes']
+    with subprocess.Popen(['zstd','-dq','-c',archive],stdout=subprocess.PIPE) as decoder:
+        with tarfile.open(fileobj=decoder.stdout,mode='r|') as tar:
+            tar.extractall(directory,filter='data')
+        while decoder.stdout.read(65536):
+            pass
+        if decoder.wait():
+            raise ValueError('Incomplete race archive')
+
+
 def prepare(root, *, source_url=DOWNLOAD+'distinct-racing-layouts/practice-source.tar.gz',
             source_sha=SOURCE, book_url=DOWNLOAD+'visible-gate-approach/sdcp-contest.ipynb',
-            studies=HERE, patch_file='return.patch', test_file='test_return.py',
+            study_dir=HERE, patch_file='return.patch', test_file='test_return.py',
             test_name='test_refill_return.py', test_counts=(550,554)):
     root.mkdir(parents=True)
     kit=root/'kit'
@@ -44,14 +57,14 @@ def prepare(root, *, source_url=DOWNLOAD+'distinct-racing-layouts/practice-sourc
     assert all(digest(kit/n)==h for n,h in pins['files'].items())
     package=root/'practice.tar.gz'
     package.write_bytes(verified(fetch(source_url),source_sha,'practice source'))
-    ids=read(studies/'builds.json')
+    ids=read(study_dir/'builds.json')
     for role in ('release','trial'):
         source=root/role
         with tarfile.open(package) as tar:
             tar.extractall(source,filter='data')
         if role=='trial':
-            subprocess.run(['patch','-p1','-i',studies/patch_file],cwd=source,check=True)
-            shutil.copyfile(studies/test_file,source/'tests'/test_name)
+            subprocess.run(['patch','-p1','-i',study_dir/patch_file],cwd=source,check=True)
+            shutil.copyfile(study_dir/test_file,source/'tests'/test_name)
         book=root/(role+'.ipynb')
         subprocess.run([sys.executable,'build_submission.py',book],cwd=source,check=True)
         assert digest(book)==ids[role]['notebook'] and digest(source/'agent.py')==ids[role]['agent']
@@ -61,7 +74,8 @@ def prepare(root, *, source_url=DOWNLOAD+'distinct-racing-layouts/practice-sourc
             subprocess.run([sys.executable,'-m','unittest','discover','-s','tests'],cwd=source,
                            env={**os.environ,'PYTHONPATH':str(kit)},stdout=log,stderr=subprocess.STDOUT,check=True)
         log=(root/(role+'-tests.log')).read_text()
-        assert 'skipped' not in log and f"Ran {test_counts[role=='trial']} tests" in log and log.rstrip().endswith('OK')
+        expected_tests = test_counts[0] if role == 'release' else test_counts[1]
+        assert 'skipped' not in log and f'Ran {expected_tests} tests' in log and log.rstrip().endswith('OK')
     assert (root/'release.ipynb').read_bytes()==fetch(book_url)
     return pins
 

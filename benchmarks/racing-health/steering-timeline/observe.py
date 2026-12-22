@@ -20,7 +20,7 @@ def read(path):
     return json.loads(path.read_bytes())
 
 
-def inspect(race, role, replay_only=False):
+def inspect(race, role, replay_only=False, *, builds=None, include_crashes=False):
     from agent import Agent, race_colors, track_image, track_player
     from race_score import read_race_score, read_racing_line
 
@@ -30,7 +30,7 @@ def inspect(race, role, replay_only=False):
     assert saved==receipt['gateway_row'] and official['score']==receipt['raw_score'] and official['seed']==receipt['seed']
     rows=[json.loads(t) for t in (race/'turns.jsonl').read_bytes().splitlines()]
     packets=[json.loads(t) for t in (race/'packets.jsonl').read_bytes().splitlines()]
-    ids=read(HERE/'builds.json')
+    ids=read(HERE/'builds.json') if builds is None else builds
     if not replay_only:
         assert receipt['notebook_sha256']==ids[role]['notebook'] and receipt['source_sha256']==ids[role]['agent']
 
@@ -96,11 +96,20 @@ def inspect(race, role, replay_only=False):
                 # Read the median height of the five central columns of the 16-row sprite.
                 row['filled_rows']=int(median(sum(bool(colors.filled.getpixel((cx,cy)))
                                                   for cy in range(y-8,y+8)) for cx in range(x-2,x+3)))
-    return dict(complete=complete,turns=len(rows),drawn=official['picture_stats']['drawn'],native_frames=len(camera),
+    report=dict(complete=complete,turns=len(rows),drawn=official['picture_stats']['drawn'],native_frames=len(camera),
                 counts=dict(counter),final=frames[last['frame']][1],
                 final_image=final_key,game_overs=len(receipt['racing']['completed_scores']),gateway_seed=receipt['seed'],
                 course=(receipt.get('practice_racing_layout') or {}).get('seed','stock'),raw=official['score'],saved=saved['score'],
                 matched=matches,choices=choices,window=window)
+    if include_crashes:
+        crashes=[]
+        previous='menu'
+        for tick,(scene,_,_) in frames.items():
+            if (previous,scene)==('racing','menu'):
+                crashes.append(dict(frame=tick,image=camera[tick]))
+            previous=scene
+        report['native_crashes']=crashes
+    return report
 
 
 def digest_file(path):
