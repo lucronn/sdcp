@@ -3,11 +3,32 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from build import GH, MD, check_document_links, featured_recording, relative, render_entries, render_site
+from build import GH, MD, check_document_links, collect_media, featured_recording, relative, render_entries, render_site, replay_id
 from check import Document
 
 
 class RecordingLinks(unittest.TestCase):
+    def test_duplicate_release_replay_bookmarks_survive_republication(self):
+        from unittest.mock import patch
+
+        releases = []
+        for tag in ("first", "second"):
+            url = f"{GH}/releases/download/{tag}/game.mp4"
+            releases.append(dict(draft=False, name=tag, assets=[
+                dict(id=len(releases) + 1, name="game.mp4", browser_download_url=url, digest="sha256:" + "1" * 64)
+            ]))
+        first = replay_id(releases[0]["assets"][0]["browser_download_url"])
+        second = replay_id(releases[1]["assets"][0]["browser_download_url"])
+        for tracked, ordering in (([], releases[::-1]), ([], releases), (["media/game.mp4"], releases)):
+            with self.subTest(tracked=tracked, order=ordering[0]["name"]), patch("build.checksum", return_value="1" * 64):
+                (film,), _ = collect_media(tracked, ordering)
+                self.assertTrue({first, second} <= {film["id"], *film.get("aliases", [])})
+                film.update(kind="Video", duration=9.6)
+                with TemporaryDirectory() as out:
+                    doc = Path(out) / "README.md"
+                    doc.write_text(f"[Goal](https://lucronn.github.io/sdcp/#{first}?t=9.5)")
+                    self.assertEqual(check_document_links([doc], [], [film]), 1)
+
     def test_repository_bookmarks_follow_existing_milestones_and_playable_chapters(self):
         base = "https://lucronn.github.io/sdcp/#"
         entries = [dict(id="milestone-paid", recordings=["replay-mine"])]

@@ -99,6 +99,8 @@ def check(root):
     film_ids, entry_ids = {f["id"] for f in films}, {e["id"] for e in entries}
     assert film_ids | entry_ids <= document.ids
     assert len(films) == len(film_ids)
+    aliases = [alias for film in films for alias in film.get("aliases", [])]
+    assert len(aliases) == len(set(aliases)) and film_ids.isdisjoint(aliases)
     with_footage = [entry["recordings"] for entry in entries if entry["recordings"]]
     expected_feature = [film["id"] for film in films[:1]]
     if with_footage:

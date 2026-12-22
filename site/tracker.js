@@ -12,6 +12,9 @@ async function startTracker() {
     catalog = await response.json();
   }
   const media = new Map(catalog.recordings.map((m) => [m.id, m]));
+  for (const item of catalog.recordings) {
+    for (const alias of item.aliases ?? []) media.set(alias, item);
+  }
   const entries = new Map(catalog.milestones.map((m) => [m.id, m]));
   const tabs = [...document.querySelectorAll("[data-section]")];
   const panels = [...document.querySelectorAll(".panel")];

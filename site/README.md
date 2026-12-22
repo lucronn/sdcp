@@ -8,6 +8,8 @@ The homepage features the first new recording in the newest milestone with foota
 
 Bookmark the [latest milestone](https://lucronn.github.io/sdcp/#latest) or the [latest replay](https://lucronn.github.io/sdcp/#latest-replay) to follow new publications. Individual journal and replay links still point to their original evidence.
 
+If two release downloads contain the same video, both replay bookmarks open that video and preserve the chapter time. The same bookmarks work when a copy of the video is added to the repository.
+
 [Watch a demo](https://lucronn.github.io/sdcp/#demos) opens three short introductions to the project. Each uses the existing replay, measured duration and milestone in the catalog. The Pages build plays each selection in Chrome at phone and desktop widths.
 
 To link a score or a decision inside a video, add its start time in seconds to the recording link in `PROGRESS.md`, as in `run.mp4#t=382`. Readers can follow or copy that link to open the player at the recorded moment. The gallery still lists the full recording once.

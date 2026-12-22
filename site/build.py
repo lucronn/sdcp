@@ -88,6 +88,10 @@ def checksum(path):
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
+def replay_id(key):
+    return "replay-" + hashlib.sha256(key.encode()).hexdigest()[:16]
+
+
 def collect_media(tracked, releases):
     media, aliases, by_hash = [], {}, {}
     for path in sorted(tracked):
@@ -129,7 +133,10 @@ def collect_media(tracked, releases):
                     by_hash[raw_hash] = record
             aliases[url] = record
     for item in media:
-        item["id"] = "replay-" + hashlib.sha256(item["key"].encode()).hexdigest()[:16]
+        item["id"] = replay_id(item["key"])
+    for key, item in aliases.items():
+        if key != item["key"]:
+            item.setdefault("aliases", []).append(replay_id(key))
     return media, aliases
 
 
@@ -432,6 +439,7 @@ def featured_recording(entries, records):
 def check_document_links(paths, entries, media):
     """Resolve the tracker addresses readers can follow from repository Markdown."""
     records = {item["id"]: item for item in media}
+    records.update((alias, item) for item in media for alias in item.get("aliases", []))
     anchors = set(records) | {entry["id"] for entry in entries}
     template = (SITE / "index.template.html").read_text()
     anchors.update(re.findall(r'\bid="([\w-]+)"', template))
@@ -542,6 +550,7 @@ def render_site(out, entries, media, milestones, issues, commit, *, demos=SELECT
                 in {
                     "key",
                     "id",
+                    "aliases",
                     "title",
                     "url",
                     "poster",

@@ -128,6 +128,23 @@ def check_recorded_moment(page, url):
     print("Opened the recorded moment by permalink and journal link at", start, "seconds")
 
 
+def check_release_bookmark(page, url):
+    film = page.locator("#progress-catalog").evaluate(
+        "el => JSON.parse(el.textContent).recordings.find(r => r.aliases?.length && r.kind === 'Video' && r.seconds > 3)"
+    )
+    if not film:
+        return
+    address = "#" + film["aliases"][0] + "?t=2"
+    page.goto(url + address, wait_until="domcontentloaded")
+    page.wait_for_function("""src => {
+        const v = document.querySelector('dialog[open] video');
+        return v && v.readyState >= 2 && !v.seeking && Math.abs(v.currentTime - 2) < 1
+            && v.currentSrc === new URL(src + '#t=2', document.baseURI).href;
+    }""", arg=film["url"])
+    assert page.evaluate("location.hash") == address
+    print("Opened a duplicate release's replay bookmark at two seconds")
+
+
 def check_working_footage(page, base):
     total = page.locator("#progress-catalog").evaluate(
         "el => JSON.parse(el.textContent).recordings.filter(r => r.working).length"
@@ -191,6 +208,7 @@ def check(target):
                 page.locator("dialog[open]").wait_for(state="hidden")
             count = play_latest_recordings(page)
             check_recorded_moment(page, url)
+            check_release_bookmark(page, url)
             check_working_footage(page, url)
             check_bookmarks(page, url)
             check_selected_demos(page, url)
