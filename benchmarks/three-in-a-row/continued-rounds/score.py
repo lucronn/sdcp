@@ -9,7 +9,8 @@ from pathlib import Path
 from PIL import Image
 
 HERE = Path(__file__).resolve().parent
-CENTERS = {960: ((320,480,640),(252,412,572)), 440: ((82,220,357),(255,392,528))}
+CENTERS = {960: ((320,480,640),(252,412,572)), 440: ((82,220,357),(255,392,528)),
+           800: ((240,400,560),(213,373,533)), 390: ((74,195,315),(282,403,524))}
 
 
 def read(path):
@@ -45,17 +46,18 @@ def photo_windows(path):
     frames = read(path/'pictures.json')
     groups = []
     blanks = []
-    previous = False
+    new_board = True
     for frame in frames:
         for t, key in frame['recent']:
             panel, blank = traits(path/'pictures'/(key+'.jpg'))
             if panel:
-                if not previous:
+                if new_board:
                     groups.append([])
+                    new_board = False
                 groups[-1].append((t,key))
             elif blank:
                 blanks.append(t)
-            previous = panel
+                new_board = True
     return groups, blanks
 
 

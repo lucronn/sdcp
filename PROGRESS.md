@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## From one finished round to 21 in four minutes
+
+The released tic-tac-toe player finished one round across four screen sizes. A candidate that rereads the on-screen buttons finished **12 wins, 9 draws and 0 losses** in the same four minutes. It played seven rounds on each of the two new screen sizes. On the 440-pixel board it stopped after one win, short of the three-round release target. [Seven photographed results](benchmarks/three-in-a-row/continued-rounds/scale-check/seven-rounds.jpg) · [All four comparisons and original game cameras](benchmarks/three-in-a-row/continued-rounds/scale-check/) · [Next five-size test](https://github.com/lucronn/sdcp/actions/runs/51107819452)
+
 ## Two first-round tic-tac-toe wins from the game screen
 
 The released notebook stayed on the menu twice. The candidate won twice against the game’s computer opponent. On the wide board it placed four Xs and finished the left column at **5.6 seconds**. On a narrow board it had never seen, it placed three Xs and won diagonally at **4.6 seconds**. Both players received every turn. [Watch the wide game](benchmarks/three-in-a-row/board-play.mp4#t=0.75) · [Watch the narrow game](benchmarks/three-in-a-row/board-play.mp4#t=8.25) · [Pictures, moves and game results](benchmarks/three-in-a-row/) · [Experiment](https://github.com/lucronn/sdcp/issues/136)

@@ -2,7 +2,7 @@
 from argparse import ArgumentParser
 import json
 from pathlib import Path
-from PIL import Image
+from PIL import Image, ImageFilter
 from score import HERE, read, representatives
 
 
@@ -28,6 +28,16 @@ def difference(a,b):
     return (a ^ b).bit_count() / (a | b).bit_count()
 
 
+def stroke_difference(a,b):
+    # Allow the digit outline to move by two normalized pixels (about one source pixel).
+    # Count only ink with no nearby ink in the other crop.
+    def expanded(mask):
+        glyph=Image.frombytes('1',(32,28),mask.to_bytes(112,'big')).convert('L')
+        return int.from_bytes(glyph.filter(ImageFilter.MaxFilter(5)).convert('1').tobytes(),'big')
+    outside=(a & ~expanded(b)).bit_count() + (b & ~expanded(a)).bit_count()
+    return outside/(a|b).bit_count()
+
+
 def verify(root,study):
     config=read(study/'cases.json')['cases']
     reviewed=read(study/'standings.json')
@@ -45,7 +55,7 @@ def verify(root,study):
                 frames=read(path/'pictures.json')
                 first=next(key for f in frames for t,key in f['recent'] if t==blanks[0])
                 previous=masks(path/'pictures'/(first+'.jpg'),geometry)
-                assert all(difference(previous[0],x)<.12 for x in previous[1:]), 'Initial digits differ'
+                assert all(stroke_difference(previous[0],x)<.035 for x in previous[1:]), 'Initial digits differ'
                 score=[0,0,0]
                 for panel,annotation in zip(panels,reviewed[name],strict=True):
                     assert panel['picture']==annotation['picture']
@@ -53,7 +63,10 @@ def verify(root,study):
                     diffs=[difference(a,b) for a,b in zip(previous,current,strict=True)]
                     changed=sorted(range(3),key=diffs.__getitem__,reverse=True)
                     top,second,_=changed
-                    if diffs[top]<.10 or diffs[second]>.10 or diffs[top]<3*diffs[second]:
+                    strokes=[stroke_difference(a,b) for a,b in zip(previous,current,strict=True)]
+                    unchanged=max(strokes[i] for i in range(3) if i!=top)
+                    if (diffs[top]<.10 or diffs[top]<3*diffs[second] or strokes[top]<.055
+                            or unchanged>.035 or strokes[top]<3*unchanged):
                         raise ValueError(f'Ambiguous scoreboard change in {name}, {panel["seconds"]} seconds: {diffs}')
                     score[top]+=1
                     assert score==annotation['score'],f'Camera counters disagree in {name}: {score}'
