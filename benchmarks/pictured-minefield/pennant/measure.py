@@ -71,7 +71,7 @@ class View:
 
 
 class Reader:
-    def __init__(self):
+    def __init__(self, additional_readings=None):
         self.old = Observer(HELP)
         self.flag_faces = [self.old.flag]
         self.win_faces = []
@@ -81,8 +81,15 @@ class Reader:
         self.add_win((previous / "first/finish.jpg").read_bytes())
         # Additional typefaces or emoji are external annotations of actual camera
         # captures. No witness files are included in the entrant.
-        for item in load(HERE / "readings.json"):
-            data = (HERE / item["file"]).read_bytes()
+        manifests = [HERE / "readings.json"]
+        if additional_readings is not None:
+            manifests.append(additional_readings)
+        for manifest in manifests:
+            self.load_witnesses(manifest)
+
+    def load_witnesses(self, manifest):
+        for item in load(manifest):
+            data = (manifest.parent / item["file"]).read_bytes()
             assert sha256(data).hexdigest() == item["picture"]
             if item["kind"] == "flag":
                 self.flag_faces.append(self.old.face(self.old.image(data), item["cell"]))
@@ -153,15 +160,15 @@ def proved(view, target, mine):
     return solver.check(z3.Not(hidden[target]) if mine else hidden[target]) == z3.unsat
 
 
-def outcome(folder, reader):
+def outcome(folder, reader, *, study=HERE, schedule=BOARDS):
     game = Game(folder)
-    roles = load(HERE / "frozen.json")
+    roles = load(study / "frozen.json")
     calibration = folder.name in ("calibration", "packaged-repeat")
     role = "trial" if calibration else folder.name
     assert game.practice["notebook_sha256"] == roles[role]
     if not calibration:
         letter = folder.parent.name
-        assert game.practice["practice_date"] == BOARDS[letter]
+        assert game.practice["practice_date"] == schedule[letter]
         assert game.practice["practice_seed_salt"] == "pennant-" + letter
     views = {k: reader.read(image) for k, image in game.jpegs.items()}
     ordered = sorted(game.clock)

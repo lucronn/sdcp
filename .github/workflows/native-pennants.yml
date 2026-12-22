@@ -1,5 +1,12 @@
 name: Test native Linux pennant recognition
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      study:
+        type: choice
+        description: Choose the registered panel or the packaged-file repeat
+        options: [panel, package]
+        default: panel
 permissions:
   contents: read
 jobs:
@@ -10,7 +17,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        board: [f, j, k, l, m]
+        board: ${{ fromJSON(inputs.study == 'package' && '["f"]' || '["f","j","k","l","m"]') }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -39,10 +46,10 @@ jobs:
           python -m pip install -r benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
           python -m playwright install --only-shell chromium
       - name: Play the registered first attempts and keep the camera packets
-        run: python -u benchmarks/pictured-minefield/pennant-portability/play.py "${{ matrix.board }}" "$RUNNER_TEMP/minefield"
+        run: python -u benchmarks/pictured-minefield/pennant-portability/play.py "${{ matrix.board }}" "$RUNNER_TEMP/minefield" --study "${{ inputs.study }}"
       - uses: actions/upload-artifact@v6
         if: always()
         with:
-          name: native-pennants-${{ matrix.board }}
+          name: ${{ inputs.study }}-native-pennants-${{ matrix.board }}
           path: ${{ runner.temp }}/minefield/captures/
           if-no-files-found: warn

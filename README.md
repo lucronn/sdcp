@@ -10,6 +10,8 @@ I’m building a faster way for an AI agent to use a desktop. A model can spend 
 
 On Linux, SDCP gets window geometry and changed regions from the compositor and requests pixels when it needs to read an area. In a game that supplies only screenshots, a local reader measures what’s visible in the frame. In the racing comparison, GPT chooses the controls. In the maze and mining demos, the competition notebook chooses them with rules you can check against the replay.
 
+**Reading the Linux flag.** A one-pixel difference in flag artwork stopped the player at 11 safe squares. Reading the button alongside the board got all 80 and a win in 51.7 seconds. It also won one of four new boards. [Watch the Linux comparisons](https://lucronn.github.io/sdcp/#milestone-reading-the-linux-flag)
+
 **The last flag.** Opening every safe square got silence. On the same practice board, marking the remaining 17 mines brought up “YOU WIN!” at 46.7 seconds. [Watch the two runs side by side](https://lucronn.github.io/sdcp/#milestone-the-last-flag)
 
 **Two flags and a safe square.** On an unseen Minesweeper board the previous player opened seven squares. Using the pictured help button let the trial clear all 80 safe squares in 26.5 seconds. [Watch the board and check the moves](https://lucronn.github.io/sdcp/#milestone-two-flags-and-a-safe-square)

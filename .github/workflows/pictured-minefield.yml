@@ -65,6 +65,14 @@ jobs:
           python measure.py
           python portability.py
           python film.py --check
+      - name: Verify the Linux pennant, first-run games and side-by-side film
+        working-directory: benchmarks/pictured-minefield/pennant-portability
+        run: |
+          python rebuild.py
+          python flag_check.py
+          python results.py
+          python transfer.py
+          python movie.py --check
   linux-replay:
     name: Replay the frozen players on native x86-64 Linux
     runs-on: ubuntu-24.04

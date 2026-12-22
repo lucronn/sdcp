@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Reading the Linux flag
+
+Linux drew a flag one pixel higher than my reader expected. I changed the player to compare the flag on the board with the one on the game's own button. On the board where it stalled at 11 squares, it opened **all 80** and won in **51.7 seconds**. On four more unseen Linux boards it won **one**, up from zero. The other three still stalled. [Watch all five boards](benchmarks/pictured-minefield/pennant-portability/linux-flags.mp4) · [Jump to the fresh win](benchmarks/pictured-minefield/pennant-portability/linux-flags.mp4#t=13.1) · [Measurements and original games](benchmarks/pictured-minefield/pennant-portability/) · [Registered comparison](https://github.com/lucronn/sdcp/issues/106)
+
 ## The same flag on two computers
 
 The same notebook won the same Minesweeper board on Mac in **51.7 seconds** and stopped at **11 of 80 safe squares** on Linux. Linux drew the flag one pixel above my cutoff. Across four unseen Linux boards the release and the candidate opened 11, 69, 1 and 0 squares each. All eight games delivered every scheduled reply. The public release stays in place. [Watch Mac and Linux side by side](benchmarks/pictured-minefield/pennant/four-linux-boards.mp4) · [Jump to the Mac win](benchmarks/pictured-minefield/pennant/four-linux-boards.mp4#t=5.2) · [Four Linux pairs and original records](benchmarks/pictured-minefield/pennant/) · [Registered study](https://github.com/lucronn/sdcp/issues/105)

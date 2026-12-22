@@ -25,7 +25,7 @@ def save(path, data):
     path.write_text(json.dumps(data, indent=2) + "\n")
 
 
-def run(board, root, *, study=HERE, schedule=BOARDS, order=None):
+def run(board, root, *, study=HERE, schedule=BOARDS, order=None, trial_book=None):
     assert platform.system() == "Linux" and platform.machine() == "x86_64"
     captures = root / "captures"
     captures.mkdir(parents=True, exist_ok=False)
@@ -45,7 +45,7 @@ def run(board, root, *, study=HERE, schedule=BOARDS, order=None):
         arch=platform.machine(), python=platform.python_version(), chromium=chromium,
         cores=len(os.sched_getaffinity(0)), workflow=os.environ.get("GITHUB_RUN_ID"),
         attempt=os.environ.get("GITHUB_RUN_ATTEMPT"), commit=os.environ.get("GITHUB_SHA")))
-    books = {"release": HERE.parent / "visible-help/trial.ipynb", "trial": study / "trial.ipynb"}
+    books = {"release": HERE.parent / "visible-help/trial.ipynb", "trial": trial_book or study / "trial.ipynb"}
     if order is None:
         order = ("release","trial") if board in ("f","h") else ("trial","release")
     failures = []

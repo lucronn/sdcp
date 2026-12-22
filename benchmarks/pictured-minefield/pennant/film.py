@@ -42,8 +42,8 @@ class Camera:
         return self.image(self.game.clock[tick])
 
 
-def scene(letter, start):
-    folders = ([HERE / host / "f/trial" for host in ("mac", "linux")] if letter == "cross"
+def scene(letter, start, folders=None):
+    folders = folders or ([HERE / host / "f/trial" for host in ("mac", "linux")] if letter == "cross"
                else [HERE / "linux" / letter / role for role in ("release", "trial")])
     cameras = [Camera(folder) for folder in folders]
     shared = sorted(set(cameras[0].game.clock) & set(cameras[1].game.clock))
@@ -58,16 +58,20 @@ def scene(letter, start):
         first_win_in_film_s=first_win/FPS if first_win is not None else None)
 
 
-def paint(name, cameras, tick, last):
+def paint(name, cameras, tick, last, titles=None):
     im = Image.new("RGB", (WIDTH, HEIGHT), "#152628")
     draw = ImageDraw.Draw(im)
     cross = name == "cross"
     title = "Same notebook, two computers" if cross else "Four unseen minefields"
     board = "F" if cross else name.upper()
+    if titles:
+        title = titles[0]
     draw.text((28,14), title, font=font(34,True), fill="#f7f6ec")
     draw.text((1052,24), f"Board {board}   ·   {tick/20:.1f} game seconds",
               anchor="ra", font=font(21), fill="#bdd9cd")
     labels = ("Mac", "Linux") if cross else ("Released player","Flag-button candidate")
+    if titles:
+        labels = titles[1:]
     for x, camera, role in zip(LEFT,cameras,labels,strict=True):
         draw.text((x,74), role, font=font(24,True), fill="#f7f6ec")
         im.paste(camera.at(tick), (x,TOP))
@@ -87,25 +91,26 @@ def paint(name, cameras, tick, last):
     return im
 
 
-def main(check):
+def main(check, *, locations=None, movie=FILM, headings=None):
     scenes = []
     start = 0
-    for name in ("cross", *BOARDS):
-        cameras, ticks, meta = scene(name,start)
+    locations = locations or dict.fromkeys(("cross", *BOARDS))
+    for name, paths in locations.items():
+        cameras, ticks, meta = scene(name,start,paths)
         scenes.append((name,cameras,ticks,meta))
         start += len(ticks)
     if not check:
         cmd=["ffmpeg","-loglevel","error","-y","-f","rawvideo","-pix_fmt","rgb24","-s",f"{WIDTH}x{HEIGHT}",
              "-r",str(FPS),"-i","-","-an","-c:v","libx264","-threads","2","-crf","17","-pix_fmt","yuv420p",
-             "-movflags","+faststart",str(FILM)]
+             "-movflags","+faststart",str(movie)]
         with subprocess.Popen(cmd,stdin=subprocess.PIPE) as proc:
             for name,cameras,ticks,meta in scenes:
                 for tick in ticks:
-                    proc.stdin.write(paint(name,cameras,tick,tick==ticks[-1]).tobytes())
+                    proc.stdin.write(paint(name,cameras,tick,tick==ticks[-1],headings.get(name) if headings else None).tobytes())
             proc.stdin.close()
             if proc.wait(): raise RuntimeError("FFmpeg failed")
     count=int(subprocess.check_output(["ffprobe","-v","error","-select_streams","v:0","-show_entries",
-        "stream=nb_frames","-of","csv=p=0",str(FILM)]))
+        "stream=nb_frames","-of","csv=p=0",str(movie)]))
     assert count == start
     checked=0
     for _,cameras,ticks,meta in scenes:
@@ -114,19 +119,19 @@ def main(check):
             indices.add(round(FPS*(meta["first_win_in_film_s"]-meta["start_s"])))
         for i in sorted(indices):
             frame=round(meta["start_s"]*FPS)+i
-            raw=subprocess.check_output(["ffmpeg","-v","error","-ss",str(frame/FPS),"-i",str(FILM),
+            raw=subprocess.check_output(["ffmpeg","-v","error","-ss",str(frame/FPS),"-i",str(movie),
                 "-frames:v","1","-f","rawvideo","-pix_fmt","rgb24","-"])
             image=np.frombuffer(raw,np.uint8).reshape(HEIGHT,WIDTH,3).astype(np.int16)
             for x,camera in zip(LEFT,cameras,strict=True):
                 shot=image[TOP:TOP+SIDE[1],x:x+SIDE[0]]
                 assert np.abs(shot-np.asarray(camera.at(ticks[i]))).mean()<4
                 checked+=1
-    report=dict(sha256=sha256(FILM.read_bytes()).hexdigest(),duration_s=count/FPS,
+    report=dict(sha256=sha256(movie.read_bytes()).hexdigest(),duration_s=count/FPS,
         checked_camera_regions=checked,scenes=[s[-1] for s in scenes])
     if check:
-        assert load(HERE/"film.json")==report
+        assert load(movie.parent/"film.json")==report
     else:
-        (HERE/"film.json").write_text(json.dumps(report,indent=2)+"\n")
+        (movie.parent/"film.json").write_text(json.dumps(report,indent=2)+"\n")
     print(report)
 
 
