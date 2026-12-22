@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Reading one changed square
+
+At 47.2 seconds, the Minesweeper player placed a flag in the bottom-left corner. The old reader checked all 100 squares again. The new reader checked one. Over the whole recorded game that cut **8,700 square reads to 561**. In seven paired replays on my Mac, CPU time spent choosing moves fell from **1.26 seconds to 0.71 seconds**. Both players made the same 298 moves. [Watch the 17-second comparison](benchmarks/pictured-minefield/responsive-grid/remaining-flags/unchanged-squares/reading-one-changed-square.mp4#t=0.4) · [Jump to the one-square move](benchmarks/pictured-minefield/responsive-grid/remaining-flags/unchanged-squares/reading-one-changed-square.mp4#t=11) · [Original timings and classifier calls](benchmarks/pictured-minefield/responsive-grid/remaining-flags/unchanged-squares/)
+
 ## The second-player release on all four ten-minute games
 
 The downloaded notebook completed **1 of 4** standard ten-minute games on six-core Debian. The organizer applied **9,914 of 11,996** scheduled replies. Off Line reached 600 seconds. Blarglike reached 304.3 seconds. Cavebots reached 600 seconds. Asteroid Capitalist reached 501.4 seconds. [Originals, measurements and comparison](benchmarks/three-in-a-row/assigned-mark/stock-clock/) · [Downloaded notebook](https://github.com/lucronn/sdcp/releases/tag/pictured-second-player)
