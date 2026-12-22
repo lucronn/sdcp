@@ -10,7 +10,7 @@ from distant_step import journal
 from survey_review import command, photo
 
 
-def render(earlier, revised, report, output):
+def clip_range(report):
     controls = report["clock_comparison"]["controls"]
     first = controls["first_changed_seconds"]
     if first is None:
@@ -18,6 +18,13 @@ def render(earlier, revised, report, output):
     probe = next((p for p in report["sideways_moves"] if p["seconds"] == first), None)
     if probe is None:
         raise ValueError("The first change was not a sideways doorway check")
+    start = round((first-2)*20)
+    end_seconds = max(first+4, min(first+8, probe.get("forward_seconds",probe["after_seconds"])+2))
+    return start, round(end_seconds*20)
+
+
+def render(earlier, revised, report, output, course="April"):
+    start, end = clip_range(report)
     games = (earlier, revised)
     cameras = []
     actions = []
@@ -28,9 +35,6 @@ def render(earlier, revised, report, output):
         actions.append(([tick for tick, _ in commands], [action for _, action in commands]))
     font = Path(__file__).resolve().parents[2] / "site/fonts/dm-sans.ttf"
     heading, label, small = [ImageFont.truetype(str(font), size) for size in (32,23,19)]
-    start = round((first-2)*20)
-    end_seconds = max(first+4, min(first+8, probe.get("forward_seconds",probe["after_seconds"])+2))
-    end = round(end_seconds*20)
     names = {"w":"Walk forward", "ArrowLeft":"Look left", "ArrowRight":"Look right", "a":"Step left", "d":"Step right"}
     enc = ["ffmpeg","-loglevel","error","-y","-f","rawvideo","-pix_fmt","rgb24","-s","1080x660","-r","20",
            "-i","-","-an","-c:v","libx264","-threads","2","-crf","18","-pix_fmt","yuv420p","-movflags","+faststart",str(output)]
@@ -38,7 +42,7 @@ def render(earlier, revised, report, output):
         for tick in range(start, end+1):
             page = Image.new("RGB",(1080,660),"#13252b")
             draw = ImageDraw.Draw(page)
-            draw.text((27,10),"Looking past a wall in the April maze",font=heading,fill="white")
+            draw.text((27,10),f"Looking past a wall in the {course} maze",font=heading,fill="white")
             draw.text((837,21),f"Game feed   {tick/20:.2f} s",font=small,fill="#d2e1e4")
             for i, (x,title) in enumerate(((28,"Earlier notebook"),(552,"Sideways check"))):
                 draw.text((x,63),title,font=label,fill="#e4efee")
@@ -63,5 +67,6 @@ if __name__ == "__main__":
     cli = ArgumentParser(description=__doc__)
     for name in ("earlier","revised","report","output"):
         cli.add_argument(name,type=Path)
+    cli.add_argument("--course",default="April")
     args = cli.parse_args()
-    render(args.earlier,args.revised,json.loads(args.report.read_bytes()),args.output)
+    render(args.earlier,args.revised,json.loads(args.report.read_bytes()),args.output,args.course)
