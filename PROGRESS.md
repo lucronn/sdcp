@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Across traffic and water in 8.85 seconds
+
+The released player stayed on the starting bank whenever it was visible. The candidate used consecutive game pictures to time its hops and reached the far bank in **8.85 seconds**. Both players answered every one of the 149 turns. A second viewport and different instructions produced the same crossing on the same traffic pattern. [Watch the 11-second comparison](benchmarks/moving-lanes/crossing-the-lanes.mp4#t=0.3) · [See the landing](benchmarks/moving-lanes/crossing-the-lanes.mp4#t=9) · [Original games and scorecards](benchmarks/moving-lanes/)
+
 ## Checking for the start screen after the game starts
 
 In three Breakout games the player resized the screen on 142 of 149 turns to check a start screen it had already dismissed. Skipping that resize used **14% less decision CPU in Breakout** and **5% less in falling blocks** on the recordings. I kept the released notebook because the target was 15% in each game. In a fresh Breakout game both players returned nine balls, cleared 14 bricks and made the same 149 moves. [Timings and original games](benchmarks/worded-game-starts/active-play/) · [Fresh court score](benchmarks/worded-game-starts/active-play/fresh.json)

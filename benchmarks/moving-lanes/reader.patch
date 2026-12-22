@@ -1,0 +1,233 @@
+--- a/agent.py
++++ b/agent.py
+@@ -6315,2 +6315,5 @@
+         self.brief = controls, goal
++        from moving_lanes import LaneCrossing, crossing_keys
++        crossing = crossing_keys(controls, goal)
++        self.crossing = LaneCrossing(crossing) if crossing else None
+         role = line_role(controls, goal)
+@@ -6489,2 +6492,4 @@
+             return self.lines.decide(obs, game_thumbnail, locate_game_label, ordered_grids)
++        if self.crossing:
++            return self.crossing.decide(obs)
+         if self.flash:
+--- a/build_submission.py
++++ b/build_submission.py
+@@ -34,2 +34,3 @@
+     lines = Path(__file__).with_name('line_board.py').read_text(encoding='utf-8')
++    crossing = Path(__file__).with_name('moving_lanes.py').read_text(encoding='utf-8')
+     flashes = Path(__file__).with_name('flash_sequence.py').read_text(encoding='utf-8')
+@@ -78,2 +79,3 @@
+             code_cell('line-board', '%%writefile line_board.py\n' + lines),
++            code_cell('moving-lanes', '%%writefile moving_lanes.py\n' + crossing),
+             code_cell('flash-sequence', '%%writefile flash_sequence.py\n' + flashes),
+--- /dev/null
++++ b/moving_lanes.py
+@@ -0,0 +1,207 @@
++"""Read a crossing from its visible player, banks and horizontal moving spans."""
++from dataclasses import dataclass
++from io import BytesIO
++import re
++
++import numpy as np
++from PIL import Image
++
++
++def crossing_keys(controls, goal):
++    controls, goal = controls.lower(), goal.lower()
++    if not (re.search(r'\b(?:traffic|cars?|vehicles?)\b', goal)
++            and re.search(r'\b(?:river|water)\b', goal)
++            and re.search(r'\b(?:logs?|rafts?|platforms?)\b', goal)
++            and re.search(r'\b(?:cross|reach|bank|opposite)\b', goal)
++            and not re.search(r"\b(?:do not|don't|never)\s+(?:cross|reach)\b", goal)):
++        return None
++    for clause in re.split(r'[.;]', controls):
++        if (not re.search(r'\b(?:move|hop|jump|steer|walk)\b', clause)
++                or re.search(r'\b(?:camera|scroll|pan)\b', clause)):
++            continue
++        if 'arrow' in clause:
++            return 'ArrowUp', 'ArrowLeft', 'ArrowRight', 'ArrowDown'
++        if 'wasd' in clause:
++            return 'w', 'a', 'd', 's'
++    return None
++
++
++@dataclass
++class Board:
++    left: int
++    top: int
++    pitch: float
++    width: int
++    x: float
++    row: int
++    divider: int
++    banks: tuple
++    strips: np.ndarray
++    visible: np.ndarray
++
++
++def read_board(jpeg):
++    with Image.open(BytesIO(jpeg)) as img:
++        img.draft('RGB', (max(1, img.width // 2), max(1, img.height // 2)))
++        rgb = np.asarray(img.convert('RGB'))
++    red, green, blue = (rgb[:, :, i] for i in range(3))
++    # One saturated square in an otherwise neutral playfield.
++    dimmest = np.minimum(np.minimum(red, green), blue)
++    color = np.maximum(np.maximum(red, green), blue) - dimmest
++    ys, xs = np.nonzero(color > 110)
++    if len(xs) < 30:
++        return None
++    x0, x1, y0, y1 = xs.min(), xs.max(), ys.min(), ys.max()
++    height, width = int(y1 - y0 + 1), int(x1 - x0 + 1)
++    if not .76 * height <= width <= 1.24 * height or len(xs) < .75 * width * height:
++        return None
++    x, y = (int(x0) + int(x1)) / 2, (int(y0) + int(y1)) / 2
++    across = np.flatnonzero(dimmest[round(y)] < 231)
++    down = np.flatnonzero(dimmest[:, round(x)] < 231)
++    if not len(across) or not len(down):
++        return None
++    left, right = int(across[0]), int(across[-1]) + 1
++    top, bottom = int(down[0]), int(down[-1]) + 1
++    rows = round((bottom - top) / height)
++    if not 5 <= rows <= 24:
++        return None
++    pitch = (bottom - top) / rows
++    if not .83 * width <= pitch <= 1.22 * width or right - left < 4 * pitch:
++        return None
++    row = int((y - top) // pitch)
++    if not 0 <= row < rows or abs((y - top) / pitch - row - .5) > .18:
++        return None
++    centers = np.minimum(bottom - 1, (top + (np.arange(rows) + .5) * pitch).astype(int))
++    strips = red[centers, left:right] > 95
++    visible = np.ones(strips.shape, dtype=bool)
++    visible[row, max(0, x0-left-1):min(right-left, x1-left+2)] = False
++    light_fraction = (strips & visible).sum(axis=1) / np.maximum(visible.sum(axis=1), 1)
++    banks = tuple(bool(v) for v in light_fraction > .97)
++    dividers = [i for i in range(1, rows-1) if banks[i] and not banks[i-1] and not banks[i+1]]
++    if not banks[0] or not banks[-1] or len(dividers) != 1:
++        return None
++    return Board(left, top, pitch, right-left, x-left, row, dividers[0], banks, strips, visible)
++
++
++def lane_shift(old, current, row):
++    """Match observed vertical edges of the lane between two camera times."""
++    a = old.strips[row].astype(np.int8)
++    b = current.strips[row].astype(np.int8)
++    limit = max(2, round(current.pitch * .64))
++    edges = np.flatnonzero((np.diff(a) != 0) & old.visible[row, 1:] & old.visible[row, :-1])
++    after = np.flatnonzero((np.diff(b) != 0) & current.visible[row, 1:] & current.visible[row, :-1])
++    # The page border stays still as the lane scrolls past it.
++    edges = edges[(edges > 1) & (edges < len(a)-3)]
++    after = after[(after > 1) & (after < len(b)-3)]
++    matches = [int(y-x) for x in edges for y in after
++               if abs(y-x) <= limit and a[x] == b[y]]
++    if not matches:
++        return None
++    return float(np.median(matches))
++
++
++@dataclass
++class Lane:
++    kind: str
++    speed: float
++    spans: list
++
++    def clearance(self, x, start, end):
++        first, last = x - self.speed * start, x - self.speed * end
++        lo, hi = min(first, last), max(first, last)
++        return max((min(lo - left, right - hi) for left, right in self.spans), default=-1e6)
++
++
++def lanes_before_move(old, current, seconds):
++    if ((old.left, old.top, old.width, old.banks) !=
++            (current.left, current.top, current.width, current.banks)):
++        return None
++    lanes = []
++    for i, bank in enumerate(current.banks):
++        if bank:
++            lanes.append(Lane('bank', 0, [(0, current.width)]))
++            continue
++        kind = 'water' if i < current.divider else 'road'
++        delta = lane_shift(old, current, i)
++        if delta is None:
++            lanes.append(Lane(kind, 0, []))
++            continue
++        safe = current.strips[i].copy() if kind == 'water' else ~current.strips[i]
++        # A landed player hides the surface underneath. Extend a visible safe span
++        # only if its two ends, on either side of the player, agree.
++        hidden = np.flatnonzero(~current.visible[i])
++        if len(hidden):
++            a, b = int(hidden[0]), int(hidden[-1])
++            safe[a:b+1] = a > 0 and b+1 < len(safe) and safe[a-1] and safe[b+1]
++        boundaries = np.flatnonzero(np.diff(np.r_[False, safe, False]))
++        lanes.append(Lane(kind, delta / seconds, list(zip(boundaries[::2].tolist(), boundaries[1::2].tolist()))))
++    return lanes
++
++
++def next_hop(board, lanes, step, delay):
++    if board.row == 0:
++        return None
++    width = board.pitch
++    # Keep distinct reachable positions as the banks and moving rafts change.
++    paths = [(board.row, board.x, 0., None)]
++    directions = ((-1, 0), (0, 0), (0, -1), (0, 1), (1, 0))
++    for depth in range(5):
++        following = {}
++        for row, x, total, first in paths:
++            for direction in directions:
++                dy, dx = direction
++                dest = row + dy
++                if not 0 <= dest < len(lanes):
++                    continue
++                lane = lanes[dest]
++                start = depth * step + delay
++                end = (depth + 1) * step + delay
++                carried = lanes[row].speed * delay if lanes[row].kind == 'water' else 0
++                landing = x + carried + dx * width
++                if lane.kind == 'water':
++                    margin = lane.clearance(landing, start, start)
++                    final_x = landing + lane.speed * (step - delay)
++                    minimum = width * .15
++                else:
++                    margin = lane.clearance(landing, start, end)
++                    final_x = landing
++                    minimum = width * (.51 if lane.kind == 'road' else .40)
++                if (margin < minimum or min(landing, final_x) < width * .48
++                        or max(landing, final_x) > board.width - width * .48):
++                    continue
++                result = total + (board.row - dest) * 3 - abs(dx) * .12
++                result += min(1., (margin - minimum) / width) * .08
++                result -= abs(final_x - board.width / 2) / board.width * .035
++                key = dest, round(final_x / (width * .12))
++                if key not in following or result > following[key][2]:
++                    following[key] = dest, final_x, result, direction if depth == 0 else first
++        if not following:
++            break
++        paths = sorted(following.values(), key=lambda path: path[2], reverse=True)[:28]
++    return max(paths, key=lambda path: path[2])[3]
++
++
++class LaneCrossing:
++    def __init__(self, keys):
++        self.keys = dict(zip(((-1,0),(0,-1),(0,1),(1,0)), keys))
++
++    def decide(self, obs):
++        recent = getattr(obs, 'frames', ())
++        if len(recent) < 2:
++            return 'skip', {}
++        seconds = obs.elapsed_s - recent[0][0]
++        if not .04 <= seconds <= .25:
++            return 'skip', {}
++        board = read_board(obs.image)
++        earliest = read_board(recent[0][1])
++        if board is None or earliest is None:
++            return 'skip', {}
++        lanes = lanes_before_move(earliest, board, seconds)
++        if lanes is None:
++            return 'skip', {}
++        fps = obs.info.get('fps', 20)
++        turn = obs.info.get('grid_frames', 4)
++        direction = next_hop(board, lanes, turn / fps, 1 / fps)
++        if direction in self.keys:
++            return 'press_key', {'key': self.keys[direction]}
++        return 'skip', {}

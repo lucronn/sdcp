@@ -1,0 +1,64 @@
+name: Play the two crossing games and check the four stock games
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  play:
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [a, b, stock]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      CASE: ${{ matrix.case }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /benchmarks/moving-lanes/
+            /benchmarks/pictured-minefield/responsive-grid/play.py
+            /benchmarks/pictured-minefield/responsive-grid/stock.py
+            /benchmarks/four-color-memory/sequences/save_layouts.py
+            /benchmarks/three-in-a-row/check_compatibility.py
+            /benchmarks/racing-health/steering-timeline/run.py
+            /benchmarks/crate-pushing/goal-check/roster.py
+            /benchmarks/submission-output/public-roster/rehearse-20261219.py
+            /benchmarks/submission-output/public-roster/hosted-linux/prepare.py
+            /benchmarks/submission-output/public-roster/hosted-linux/inputs.json
+            /benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
+            /benchmarks/unfamiliar-paddle/play.py
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install practice dependencies
+        run: |
+          python -m pip install -r benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
+          python -m playwright install --only-shell chromium
+          pkg-config --exists libjpeg || sudo apt-get install -y libjpeg-dev
+      - name: Play the registered pair
+        if: matrix.case != 'stock'
+        run: python benchmarks/moving-lanes/hosted.py "$CASE" "$RUNNER_TEMP/crossing"
+      - name: Check both installed suites, two save layouts and the stock games
+        if: matrix.case == 'stock'
+        run: python benchmarks/pictured-minefield/responsive-grid/stock.py "$RUNNER_TEMP/crossing" --study benchmarks/moving-lanes
+      - name: Preserve the original run and score
+        if: always()
+        run: |
+          cd "$RUNNER_TEMP/crossing"
+          if [ "$CASE" = stock ]; then
+            files=()
+            for item in pair/release-tests.log pair/trial-tests.log saves stock comparison.json; do
+              if [ -e "$item" ]; then files+=("$item"); fi
+            done
+          else
+            files=(cameras)
+          fi
+          tar --zstd -cf "$RUNNER_TEMP/crossing-$CASE.tar.zst" --exclude='*/notebook' --exclude='*/opening' "${files[@]}"
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: crossing-${{ matrix.case }}
+          path: ${{ runner.temp }}/crossing-${{ matrix.case }}.tar.zst
+          if-no-files-found: warn

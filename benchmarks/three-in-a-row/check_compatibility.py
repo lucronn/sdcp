@@ -24,7 +24,8 @@ def check(root, study=HERE, expected_counts=(579,583)):
     saves = json.loads((root/'saves/saves.json').read_bytes())
     assert set(saves) == {'flat', 'nested'}
     for details in saves.values():
-        assert details['notebook'] == builds['trial']['notebook'] and details['cells'] == 22
+        assert details['notebook'] == builds['trial']['notebook']
+        assert details['cells'] == builds['trial'].get('cells', 22)
         assert details['rows'] == [{'game_id': 'placeholder', 'score': 0.0}]
     return dict(source_tests=counts, save_layouts=saves, stock=stock,
                 passed=all(game['qualifies'] for game in stock.values()))
