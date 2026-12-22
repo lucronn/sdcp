@@ -1,0 +1,43 @@
+--- a/corridor.py
++++ b/corridor.py
+@@ -356,2 +356,7 @@
+-    field = np.asarray(image)[horizon:bottom, left:right, :].astype(np.int16)
+-    near_floor = np.all(np.abs(field[1:] - floor) <= 17, axis=2)
++    field = np.asarray(image)[horizon:bottom, left:right, :]
++    colors = field[0].astype(np.int16)
++    red, green, blue = field[1:].transpose(2, 0, 1)
++    floor_r, floor_g, floor_b = np.asarray(floor).tolist()
++    near_floor = ((red >= floor_r - 17) & (red <= floor_r + 17)
++                  & (green >= floor_g - 17) & (green <= floor_g + 17)
++                  & (blue >= floor_b - 17) & (blue <= floor_b + 17))
+@@ -376 +381 @@
+-    green = (field[0,:,1] > np.maximum(field[0,:,0], field[0,:,2]) + 38) & (field[0,:,1] >= 80)
++    green = (colors[:,1] > np.maximum(colors[:,0], colors[:,2]) + 38) & (colors[:,1] >= 80)
+@@ -383 +388 @@
+-        "view": (heights[rays] / half, field[0,rays,:]),
++        "view": (heights[rays] / half, colors[rays]),
+@@ -387 +392 @@
+-        result["columns"] = depths, field[0].copy()
++        result["columns"] = depths, colors
+@@ -389 +394 @@
+-        result["planes"] = wall_planes(heights / half, field[0])
++        result["planes"] = wall_planes(heights / half, colors)
+--- a/tests/test_corridor.py
++++ b/tests/test_corridor.py
+@@ -248,0 +249,16 @@
++    def test_depth_matches_inclusive_rgb_ranges_at_byte_limits(self):
++        import numpy as np
++        raw = np.zeros((80,84,3), dtype=np.uint8)
++        raw[40] = (250,247,240)
++        for x in range(84):
++            raw[41:,x] = (255,180,75)
++            raw[42+x%30:,x] = (238,17,117) if x%2 else (237,18,118)
++        im = Image.fromarray(raw)
++        for floor in (np.array([255,0,100],dtype=np.uint8), (254.5,1.,100.5), (0,255,255)):
++            result = corridor.photographed_depth(im,(0,0,84,80),floor,keep_columns=True)
++            matches = (abs(raw[41:].astype(float)-floor) <= 17).all(axis=2)
++            expected = 40/np.where(matches.any(axis=0),1+matches.argmax(axis=0),40)
++            np.testing.assert_array_equal(result["columns"][0],expected)
++            self.assertEqual(result["columns"][1].dtype,np.int16)
++            self.assertIsNone(result["green"])
++
