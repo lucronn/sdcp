@@ -4,7 +4,7 @@
 
 ## From one finished round to 21 in four minutes
 
-The released tic-tac-toe player finished one round across four screen sizes. A candidate that rereads the on-screen buttons finished **12 wins, 9 draws and 0 losses** in the same four minutes. It played seven rounds on each of the two new screen sizes. On the 440-pixel board it stopped after one win, short of the three-round release target. [Seven photographed results](benchmarks/three-in-a-row/continued-rounds/scale-check/seven-rounds.jpg) · [All four comparisons and original game cameras](benchmarks/three-in-a-row/continued-rounds/scale-check/) · [Next five-size test](https://github.com/lucronn/sdcp/actions/runs/51107819452)
+The released tic-tac-toe player finished one round across four screen sizes. A candidate that rereads the on-screen buttons finished **12 wins, 9 draws and 0 losses** in the same four minutes. It played seven rounds on each of the two new screen sizes. On the 440-pixel board it stopped after one win, short of the three-round release target. [Watch the side-by-side replay](benchmarks/three-in-a-row/continued-rounds/scale-check/continued-rounds.mp4#t=0.75) · [Jump to the seven-round narrow game](benchmarks/three-in-a-row/continued-rounds/scale-check/continued-rounds.mp4#t=179.4) · [Seven photographed results](benchmarks/three-in-a-row/continued-rounds/scale-check/seven-rounds.jpg) · [All four comparisons and original game cameras](benchmarks/three-in-a-row/continued-rounds/scale-check/) · [Next five-size test](https://github.com/lucronn/sdcp/actions/runs/51107819452)
 
 ## Two first-round tic-tac-toe wins from the game screen
 

@@ -3,7 +3,7 @@ from argparse import ArgumentParser
 import json
 from pathlib import Path
 from PIL import Image, ImageFilter
-from score import HERE, read, representatives
+from score import HERE, board_layout, read, representatives
 
 
 def masks(file,layout):
@@ -41,14 +41,15 @@ def stroke_difference(a,b):
 def verify(root,study):
     config=read(study/'cases.json')['cases']
     reviewed=read(study/'standings.json')
-    layout=read(study/'score-crops.json')
+    geometry_file=study/'layout-readings.json'
+    layout=read(geometry_file if geometry_file.is_file() else study/'score-crops.json')
     output={}
     for case,settings in config.items():
         geometry=layout[case]
         for role in settings['order']:
             name=case+'-'+role
             path=root/name
-            panels,blanks=representatives(path)
+            panels,blanks=representatives(path,board_layout(study,name))
             assert len(panels)==len(reviewed[name])
             record=[]
             if panels:

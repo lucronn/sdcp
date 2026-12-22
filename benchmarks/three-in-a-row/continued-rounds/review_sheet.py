@@ -2,12 +2,12 @@
 from argparse import ArgumentParser
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont, ImageOps
-from score import HERE, read, representatives
+from score import HERE, board_layout, read, representatives
 
 
-def sheet(root, name, target):
+def sheet(root, name, target, study=HERE):
     folder=root/name
-    rows,_=representatives(folder)
+    rows,_=representatives(folder,board_layout(study,name))
     if not rows:
         print(name, 'no pictured result')
         return
@@ -40,4 +40,4 @@ if __name__=='__main__':
     args.output.mkdir(exist_ok=True,parents=True)
     for case,settings in read(args.study/'cases.json')['cases'].items():
         for role in settings['order']:
-            sheet(args.originals,case+'-'+role,args.output)
+            sheet(args.originals,case+'-'+role,args.output,args.study)

@@ -17,8 +17,16 @@ def read(path):
     return json.loads(path.read_bytes())
 
 
+def board_layout(study,name):
+    source=study/'layout-readings.json'
+    if not source.is_file():
+        return None
+    row=read(source)[name.rsplit('-',1)[0]]
+    return () if row is None else (tuple(row['board_x']),tuple(row['board_y']))
+
+
 @lru_cache(maxsize=4096)
-def traits(path):
+def traits(path,layout=None):
     data = path.read_bytes()
     assert sha256(data).hexdigest() == path.stem
     with Image.open(path) as photo:
@@ -28,7 +36,9 @@ def traits(path):
     panel = all(image.getpixel((x,h//2))[1] - image.getpixel((x,h//10))[1] > 14 for x in (2,w-3))
     if panel:
         return True,False
-    xs,ys = CENTERS[w]
+    if layout == ():
+        return False,False
+    xs,ys = layout or CENTERS[w]
     # Check all nine blue cell faces before checking the interior for played marks.
     faces = [image.getpixel((x-31,y-31)) for y in ys for x in xs]
     if any(max(abs(v-base) for v,base in zip(rgb,(31,53,64))) > 10 for rgb in faces):
@@ -42,14 +52,14 @@ def traits(path):
     return False,True
 
 
-def photo_windows(path):
+def photo_windows(path,layout=None):
     frames = read(path/'pictures.json')
     groups = []
     blanks = []
     new_board = True
     for frame in frames:
         for t, key in frame['recent']:
-            panel, blank = traits(path/'pictures'/(key+'.jpg'))
+            panel, blank = traits(path/'pictures'/(key+'.jpg'),layout)
             if panel:
                 if new_board:
                     groups.append([])
@@ -61,8 +71,8 @@ def photo_windows(path):
     return groups, blanks
 
 
-def representatives(path):
-    groups, blanks = photo_windows(path)
+def representatives(path,layout=None):
+    groups, blanks = photo_windows(path,layout)
     rows = []
     for group in groups:
         key = Counter(k for _,k in group).most_common(1)[0][0]
@@ -101,7 +111,8 @@ def episode(root, name, review, study, settings):
         if a['tool']=='click':
             clicks.append(a)
     assert len(actions)-len(clicks)==cadence['skipped']
-    panels,blank_times=representatives(path)
+    layout=board_layout(study,name)
+    panels,blank_times=representatives(path,layout)
     assert len(review)==len(panels)
     counts=[0,0,0]
     for row, pictured in zip(panels,review,strict=True):
@@ -111,7 +122,7 @@ def episode(root, name, review, study, settings):
         assert sorted(difference)==[0,0,1]
         row.update(score=score,outcome=('win','draw','loss')[difference.index(1)])
         counts=score
-    transitions=[c for c in clicks if traits(path/'pictures'/(c['image_sha256']+'.jpg'))[0]]
+    transitions=[c for c in clicks if traits(path/'pictures'/(c['image_sha256']+'.jpg'),layout)[0]]
     for entry in panels:
         button_clicks=[c for c in transitions if entry['first']<=c['seconds']<=entry['last']]
         assert len(button_clicks)<=1

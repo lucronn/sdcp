@@ -37,6 +37,10 @@ jobs:
           mkdir "$originals"
           zstd -dc "$STUDY/camera.tar.zst" | tar -xf - -C "$originals"
           tools=benchmarks/three-in-a-row/continued-rounds
+          if [ -f "$STUDY/layout-readings.json" ]; then
+            python "$tools/measure_layout.py" "$originals" --study "$STUDY" > "$RUNNER_TEMP/layout-readings.json"
+            diff -u "$STUDY/layout-readings.json" "$RUNNER_TEMP/layout-readings.json"
+          fi
           python "$tools/score.py" "$originals" --study "$STUDY" > "$RUNNER_TEMP/results.json"
           diff -u "$STUDY/results.json" "$RUNNER_TEMP/results.json"
           python "$tools/counter_check.py" "$originals" --study "$STUDY" > "$RUNNER_TEMP/counter-changes.json"

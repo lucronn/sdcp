@@ -3,7 +3,7 @@ from argparse import ArgumentParser
 import json
 from pathlib import Path
 from statistics import median
-from score import HERE, read, representatives, report
+from score import HERE, board_layout, read, representatives, report
 
 
 def timings(root,study):
@@ -11,7 +11,7 @@ def timings(root,study):
     cases={}
     for name in results['cases']:
         folder=root/name
-        panels,blanks=representatives(folder)
+        panels,blanks=representatives(folder,board_layout(study,name))
         turns=[json.loads(line) for line in (folder/'turns.jsonl').read_bytes().splitlines()]
         times=[]
         for i, panel in enumerate(panels):
