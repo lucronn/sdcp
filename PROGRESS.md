@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The key went through
+
+The plane crashed after five gates. This time it read “Press Space to retry” and pressed Space. The organizer received the key a quarter-second after the crash. All **268 remaining pictures** still said Game Over. I kept the released pilot. [Watch both flights](benchmarks/thrust-flight/pictured-retry/the-key-went-through.mp4) · [Jump to the key receipt](benchmarks/thrust-flight/pictured-retry/the-key-went-through.mp4#t=9.6)
+
+[Full released flight](https://github.com/lucronn/sdcp/releases/download/single-opening-flight/october-released-flight.mp4) · [Full retry trial](https://github.com/lucronn/sdcp/releases/download/pictured-flight-retry/october-retry-trial.mp4) · [Scores, pictures and controls](benchmarks/thrust-flight/pictured-retry/) · [Registered test](https://github.com/lucronn/sdcp/issues/118)
+
 ## Ten pixels below the rim
 
 I tried aiming closer to the middle of the screen so the plane would have room to reach the next gate. On October’s course it aimed **42 pixels higher** at the first opening and crashed at **10.95 seconds**. The released pilot cleared five gates and lasted 31.2 seconds. I kept it. [Watch both flights](benchmarks/thrust-flight/single-opening/ten-pixels.mp4) · [See the first different move](benchmarks/thrust-flight/single-opening/ten-pixels.mp4#t=1.65) · [Pause one frame before impact](benchmarks/thrust-flight/single-opening/ten-pixels.mp4#t=9.8)

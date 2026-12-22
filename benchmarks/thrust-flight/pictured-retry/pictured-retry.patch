@@ -1,0 +1,131 @@
+--- a/agent.py
++++ b/agent.py
+@@ -6177 +6177 @@
+-        from thrust_flight import thrust_key
++        from thrust_flight import flight_retry_key, thrust_key
+@@ -6178,0 +6179 @@
++        self.flight_retry = flight_retry_key(controls) if self.thrust_key else None
+@@ -6194 +6195 @@
+-        self.thrust = ThrustFlight(self.thrust_key) if self.thrust_key else None
++        self.thrust = ThrustFlight(self.thrust_key, self.flight_retry) if self.thrust_key else None
+@@ -6324,0 +6326,3 @@
++            retry = self.thrust.retry(obs, game_thumbnail, locate_game_label)
++            if retry is not None:
++                return retry
+--- a/thrust_flight.py
++++ b/thrust_flight.py
+@@ -53,0 +54,32 @@
++
++
++def flight_retry_key(controls):
++    keys = set()
++    for clause in re.split(r"[.;!\n]", controls.lower()):
++        if not re.search(r"\b(?:restart|retry|play again|try again)\b", clause):
++            continue
++        if re.search(r"\b(?:not|never|unless)\b|n't\b", clause):
++            return None
++        keys.update(re.findall(
++            r"\b(?:press|hit|tap)\s+(?:the\s+)?['\"]?(space|enter|[a-z0-9])['\"]?"
++            r"(?: key)?\s+to\s+(?:restart|retry|play again|try again)\b", clause
++        ))
++    if len(keys) != 1:
++        return None
++    key = keys.pop()
++    return {"space": "Space", "enter": "Enter"}.get(key, key)
++
++
++def pictured_retry(image, key, locate):
++    """Read the key followed by its purpose on the same printed line."""
++    binding = locate(image, key.lower())
++    if binding is None:
++        return None
++    for purpose in ("to retry", "to restart", "to try again", "to play again"):
++        instruction = locate(image, purpose)
++        if instruction:
++            dx = (instruction[0] - binding[0]) * image.width
++            dy = abs(instruction[1] - binding[1]) * image.height
++            if 0 < dx <= 0.25 * image.width and dy <= max(2, image.height * 0.012):
++                return binding, instruction
++    return None
+@@ -155 +187 @@
+-    def __init__(self, key):
++    def __init__(self, key, restart=None):
+@@ -156,0 +189 @@
++        self.restart = restart
+@@ -157,0 +191,27 @@
++        self.flew = False
++        self.prompt = None
++        self.retry_sent = False
++        self.next_prompt = 0.0
++
++    def retry(self, obs, thumbnail, locate):
++        now = obs.elapsed_s
++        if not self.restart or not (self.flew or self.retry_sent) or now < self.next_prompt:
++            return None
++        image = thumbnail(obs.image, min(800, obs.info["width"]))
++        match = pictured_retry(image, self.restart, locate)
++        previous = self.prompt
++        self.prompt = (now, match) if match else None
++        self.next_prompt = now + (0.15 if match else 0.35)
++        if not match:
++            if self.flew:
++                self.retry_sent = False
++            return None
++        if self.retry_sent:
++            return "skip", {}
++        if previous is not None and 0 < now - previous[0] <= 0.45 and all(
++            max(abs(x - px), abs(y - py)) <= 0.018
++            for (x, y), (px, py) in zip(match, previous[1])
++        ):
++            self.last, self.flew, self.retry_sent = None, False, True
++            return "press_key", {"key": self.restart}
++        return None
+@@ -173,0 +234,2 @@
++        if abs(y - last[2]) >= 1:
++            self.flew = True
+--- a/tests/test_thrust_flight.py
++++ b/tests/test_thrust_flight.py
+@@ -7,0 +8,43 @@
++from thrust_flight import flight_retry_key, pictured_retry
++
++
++class PicturedRetryTests(unittest.TestCase):
++    def test_documented_retry_is_unique_and_affirmative(self):
++        self.assertEqual(flight_retry_key("Press Space to start. Hit Enter to retry."), "Enter")
++        for text in ("Press Space to start.", "Do not press Space to restart.",
++                     "Tap X to try again. Press Enter to restart."):
++            self.assertIsNone(flight_retry_key(text))
++
++    def test_printed_key_and_purpose_must_share_a_line_in_order(self):
++        image = Image.new("RGB", (600, 400))
++        labels = {"enter": (0.5, 0.5), "to retry": (0.6, 0.5)}
++        locate = lambda im, word: labels.get(word)
++        self.assertIsNotNone(pictured_retry(image, "Enter", locate))
++        self.assertIsNone(pictured_retry(image, "Space", locate))
++        for position in ((0.6, 0.62), (0.4, 0.5), (0.85, 0.5)):
++            labels["to retry"] = position
++            self.assertIsNone(pictured_retry(image, "Enter", locate))
++
++    def test_one_request_needs_motion_and_two_fresh_matching_pictures(self):
++        pilot = ThrustFlight("w", "Enter")
++        image = Image.new("RGB", (600, 400))
++        obs = SimpleNamespace(info={"width": 600}, image=b"jpeg", elapsed_s=0)
++        words = {"enter": (0.4, 0.5), "to retry": (0.55, 0.5)}
++        def look(t):
++            obs.elapsed_s = t
++            return pilot.retry(obs, lambda data, w: image, lambda im, word: words.get(word))
++        self.assertIsNone(look(1))
++        pilot.flew = True
++        self.assertIsNone(look(2))
++        self.assertIsNone(look(3))
++        self.assertEqual(look(3.2), ("press_key", {"key": "Enter"}))
++        self.assertIsNone(pilot.last)
++        self.assertEqual(look(3.4), ("skip", {}))
++        self.assertEqual(look(3.6), ("skip", {}))
++        key = words.pop("enter")
++        self.assertIsNone(look(4))
++        pilot.flew = True
++        self.assertIsNone(look(4.4))
++        words["enter"] = key
++        self.assertIsNone(look(5))
++        self.assertEqual(look(5.2), ("press_key", {"key": "Enter"}))
