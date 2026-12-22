@@ -12,6 +12,15 @@ sys.path.insert(0, str(PLAYER.parent))
 from clock import arm, matched_route
 from play import make_playback
 
+sys.path.insert(0, str(PLAYER.parents[1] / "submission-output"))
+from submission_output import participant_health
+
+
+def jpeg_reader(log):
+    readings = [line.removeprefix("Selected JPEG rows: ") for line in log.splitlines()
+                if line.startswith("Selected JPEG rows: ")]
+    return readings[0] if len(readings) == 1 and readings[0] in ("native", "Pillow fallback") else None
+
 
 def photographed_cash(rows, pictures):
     from practice_hud import pictured_panel, read_panel
@@ -34,7 +43,10 @@ def timing_pair(live, recorded):
     route = matched_route(live, recorded, 30)
     a, b = live[0], recorded[0]
     route["pictured_result_matches"] = bool(a["pictured_peak"]) and a["pictured_peak"] == b["pictured_peak"]
+    route["participants_clean"] = a["participant"]["clean"] and b["participant"]["clean"]
+    route["same_jpeg_reader"] = bool(a["jpeg_reader"]) and a["jpeg_reader"] == b["jpeg_reader"]
     route["valid"] = (route["valid"] and route["pictured_result_matches"] and
+                      route["participants_clean"] and route["same_jpeg_reader"] and
                       a["frames_drawn"] == b["frames_drawn"] == 600)
     if route["valid"]:
         route["callback_cpu_saved_pct"] = round(100 * (1-b["callback_cpu_ms"]/a["callback_cpu_ms"]), 3)
@@ -56,6 +68,7 @@ def check(study, originals, book, package, scratch):
     with tarfile.open(stock) as tar:
         stage = json.load(tar.extractfile("stage.json"))
         episodes = json.load(tar.extractfile("proof-full/gateway/gga_run_details.json"))["per_game_results"]
+        stock_reader = jpeg_reader(tar.extractfile("proof-full/participant/process.log").read().decode())
     flight, = [g for g in episodes if g["game_id"] == "asteroid_capitalist"]
     source = scratch / "source"
     with tarfile.open(package) as tar:
@@ -70,7 +83,7 @@ def check(study, originals, book, package, scratch):
     assert machine["stock_archive"] == stock_sha and machine["source"] == digest(package)
     assert machine["play"] == digest(PLAYER) and machine["diagnostic_agent"] == digest(PLAYER.with_name("participant.py"))
     missing = {name: [part for part in RECORDS if not (root/name/part).is_file()] for name in ORDER}
-    if any(missing.values()):
+    if manifest["exit_code"] or any(missing.values()):
         assert manifest["exit_code"] != 0
         return {"status":"incomplete", "missing":missing, "exit_code":manifest["exit_code"]}
     reference = root / "A-live/turns.json"
@@ -87,18 +100,22 @@ def check(study, originals, book, package, scratch):
         measured = arm(folder, pictures, seen, 30, identity, game_id="asteroid_capitalist",
                        score_reader=photographed_cash)
         result, rows, meta = measured
+        participant_log = folder / "participant.log"
+        result["participant"] = participant_health(participant_log)
+        result["jpeg_reader"] = jpeg_reader(participant_log.read_text(errors="replace"))
         assert result["seed"] == flight["seed"] and meta["date"] is None and meta["salt"] is None
         assert result["role"] == name.split("-")[1]
         assert result["browser"] == flight["render_stats"]["browser"]
         assert result["renderer"] == flight["render_stats"]["gl_renderer"]
-        assert rows[0]["request_ns"] > last_reply
-        last_reply = rows[-1]["reply_ns"]
+        if rows:
+            assert rows[0]["request_ns"] > last_reply
+            last_reply = rows[-1]["reply_ns"]
         if result["role"] == "playback":
             assert meta["tape_sha256"] == tape
         runs[name] = measured
     assert {path.stem for path in pictures.glob("*.jpg")} == seen
     pairs = {key:timing_pair(runs[key+"-live"], runs[key+"-playback"]) for key in ("A","B")}
-    return {"status":"complete", "archive":manifest["archive"], "stock_archive":stock_sha,
+    return {"status":"complete", "archive":manifest["archive"], "stock_archive":stock_sha, "stock_jpeg_reader":stock_reader,
             "notebooks":identity, "tape":tape, "seed":flight["seed"], "unique_pictures":len(seen),
             "runs":{name:record[0] for name,record in runs.items()}, "pairs":pairs,
             "both_pairs_matched":all(pair["valid"] for pair in pairs.values()),
