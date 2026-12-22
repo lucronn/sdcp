@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Finding the maze borders on the first picture
+
+December's first decision used **31.3 → 19.5 ms** of median CPU (37.8% less) across ten fresh-process pairs. All 2,999 prospective decisions matched the preceding notebook. [Samples](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/opening-bounds/december-first.json) February's first decision used **29.5 → 16.7 ms** of median CPU (43.4% less) across ten fresh-process pairs. All 2,998 prospective decisions matched the preceding notebook. [Samples](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/opening-bounds/february-first.json) April's first decision used **35.3 → 19.6 ms** of median CPU (44.4% less) across ten fresh-process pairs. All 2,999 prospective decisions matched the preceding notebook. [Samples](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/opening-bounds/april-first.json) The compared players received the same original camera. The separate organizer clocks measure when the reply actually returns.
+
 ## Timing the two April opening requests
 
 Original survey returned its first move in **65.5 ms**. 1.4 ms prepared the request, 1.6 ms reached the player, 61.8 ms ran the player and 0.6 ms returned the reply. The next delivered decision was frame 8. Distant-wall revision returned its first move in **70.8 ms**. 1.8 ms prepared the request, 1.8 ms reached the player, 66.7 ms ran the player and 0.5 ms returned the reply. The next delivered decision was frame 8. Both cameras reproduced the disputed forward walk. The earlier player turned left and the revised one turned right at 36.2 seconds, before their camera pictures diverged. [Rejoined clocks and cameras](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/timed-distant-april.json) · [Both original recordings](https://github.com/lucronn/sdcp/releases/download/first-person-maze-practice/clocked-april-round-trips.tar.zst)
