@@ -10,9 +10,8 @@ import sys
 HERE=Path(__file__).resolve().parent
 
 
-def run(root, case):
+def run(root, case, study):
     course={"a":"December","b":"February"}[case]
-    study=HERE/"floor-range"
     config=json.loads((study/"practice.json").read_bytes())
     pins=json.loads((study/"builds.json").read_bytes())
     stage=runpy.run_path(str(HERE.parent/"submission-output/public-roster/hosted-linux/prepare.py"))["stage"]
@@ -51,5 +50,6 @@ if __name__=="__main__":
     parser=ArgumentParser(description=__doc__)
     parser.add_argument("root",type=Path)
     parser.add_argument("case",choices=("a","b"))
+    parser.add_argument("--study",type=Path,default=HERE/"floor-range")
     args=parser.parse_args()
-    run(args.root.resolve(),args.case)
+    run(args.root.resolve(),args.case,args.study.resolve())

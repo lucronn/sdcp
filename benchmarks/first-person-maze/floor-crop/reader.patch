@@ -1,0 +1,116 @@
+--- a/agent.py
++++ b/agent.py
+@@ -4149,0 +4150,29 @@
++def game_thumbnail_region(jpeg, target, area):
++    """Resize a region on the full thumbnail's bilinear grid, retaining filter neighbors."""
++    def axis(original, scaled, first, stop):
++        period = scaled // gcd(original, scaled)
++        start = first // period * period
++        end = -(-stop // period) * period
++        return start, end, start * original // scaled, end * original // scaled
++
++    if not isinstance(jpeg, bytes):
++        return None
++    with Image.open(BytesIO(jpeg)) as source:
++        w, h = source.size
++        width, height = target
++        left, top, right, bottom = area
++        if (height != max(1, round(width*h/w)) or not 0 <= left < right <= width
++                or not 0 <= top < bottom <= height):
++            return None
++        source.draft('RGB', target)
++        if source.mode != 'RGB':
++            return None
++        x = axis(source.width, width, left, right)
++        y = axis(source.height, height, top, bottom)
++        # Pass the box to resize on the original image. Cropping the source
++        # first would change the boundary pixels that contribute to the filter.
++        aligned = source.resize((x[1]-x[0], y[1]-y[0]), Image.Resampling.BILINEAR,
++                                box=(x[2], y[2], x[3], y[3]))
++        return aligned.crop((left-x[0], top-y[0], right-x[0], bottom-y[0]))
++
++
+@@ -6496 +6525 @@
+-            return self.corridor.decide(obs, game_thumbnail)
++            return self.corridor.decide(obs, game_thumbnail, depth_crop=game_thumbnail_region)
+--- a/corridor.py
++++ b/corridor.py
+@@ -191 +191 @@
+-    def decide(self, obs, thumbnail):
++    def decide(self, obs, thumbnail, *, depth_crop=None):
+@@ -204 +204 @@
+-            surveyed = self.explorer.decide(obs, thumbnail)
++            surveyed = self.explorer.decide(obs, thumbnail, depth_crop=depth_crop)
+@@ -355,3 +355,12 @@
+-    half = bottom - horizon
+-    field = np.asarray(image)[horizon:bottom, left:right, :].astype(np.int16)
+-    near_floor = np.all(np.abs(field[1:] - floor) <= 17, axis=2)
++    field = np.asarray(image)[horizon:bottom, left:right, :]
++    return depth_field(field, floor, measure_planes=measure_planes, keep_columns=keep_columns)
++
++
++def depth_field(field, floor, *, measure_planes=False, keep_columns=False):
++    half = len(field)
++    colors = field[0].astype(np.int16)
++    red, green, blue = field[1:].transpose(2, 0, 1)
++    floor_r, floor_g, floor_b = np.asarray(floor).tolist()
++    near_floor = ((red >= floor_r - 17) & (red <= floor_r + 17)
++                  & (green >= floor_g - 17) & (green <= floor_g + 17)
++                  & (blue >= floor_b - 17) & (blue <= floor_b + 17))
+@@ -376 +385 @@
+-    green = (field[0,:,1] > np.maximum(field[0,:,0], field[0,:,2]) + 38) & (field[0,:,1] >= 80)
++    green = (colors[:,1] > np.maximum(colors[:,0], colors[:,2]) + 38) & (colors[:,1] >= 80)
+@@ -383 +392 @@
+-        "view": (heights[rays] / half, field[0,rays,:]),
++        "view": (heights[rays] / half, colors[rays]),
+@@ -387 +396 @@
+-        result["columns"] = depths, field[0].copy()
++        result["columns"] = depths, colors
+@@ -389 +398 @@
+-        result["planes"] = wall_planes(heights / half, field[0])
++        result["planes"] = wall_planes(heights / half, colors)
+@@ -857 +866 @@
+-    def decide(self, obs, thumbnail):
++    def decide(self, obs, thumbnail, *, depth_crop=None):
+@@ -862,0 +872,6 @@
++        if self.phase == "explore" and depth_crop is not None and self.box and self.floor is not None:
++            left, top, right, bottom = self.box
++            pixels = depth_crop(obs.image, self.thumbnail_size, (left, (top+bottom)//2, right, bottom))
++            if pixels is not None:
++                sight = depth_field(np.asarray(pixels), self.floor, keep_columns=self.lens_tangent is not None)
++                return self.explore(obs, sight)
+--- a/tests/test_corridor.py
++++ b/tests/test_corridor.py
+@@ -248,0 +249,32 @@
++    def test_known_region_keeps_the_full_bilinear_sampling_grid(self):
++        from io import BytesIO
++        import agent
++        import numpy as np
++        random = np.random.default_rng(73)
++        for w,h,width in ((1000,760,480),(201,123,96),(203,137,101),(100,71,100)):
++            raw = random.integers(0,256,(h,w,3),dtype=np.uint8)
++            buf = BytesIO()
++            Image.fromarray(raw).save(buf,format="JPEG",quality=77)
++            data = buf.getvalue()
++            full = agent.game_thumbnail(data,width)
++            for area in ((0,0,13,11),(width//4,full.height//2,width-1,full.height)):
++                crop = agent.game_thumbnail_region(data,full.size,area)
++                self.assertEqual(crop.tobytes(),full.crop(area).tobytes())
++            self.assertIsNone(agent.game_thumbnail_region(data,(width,1),(0,0,width,1)))
++
++    def test_depth_matches_inclusive_rgb_ranges_at_byte_limits(self):
++        import numpy as np
++        raw = np.zeros((80,84,3), dtype=np.uint8)
++        raw[40] = (250,247,240)
++        for x in range(84):
++            raw[41:,x] = (255,180,75)
++            raw[42+x%30:,x] = (238,17,117) if x%2 else (237,18,118)
++        im = Image.fromarray(raw)
++        for floor in (np.array([255,0,100],dtype=np.uint8), (254.5,1.,100.5), (0,255,255)):
++            result = corridor.photographed_depth(im,(0,0,84,80),floor,keep_columns=True)
++            matches = (abs(raw[41:].astype(float)-floor) <= 17).all(axis=2)
++            expected = 40/np.where(matches.any(axis=0),1+matches.argmax(axis=0),40)
++            np.testing.assert_array_equal(result["columns"][0],expected)
++            self.assertEqual(result["columns"][1].dtype,np.int16)
++            self.assertIsNone(result["green"])
++

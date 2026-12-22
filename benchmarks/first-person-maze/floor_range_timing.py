@@ -5,6 +5,7 @@ from importlib.util import module_from_spec, spec_from_file_location
 import json
 from pathlib import Path
 import platform
+from contextlib import ExitStack
 from statistics import median
 import subprocess
 import sys
@@ -21,27 +22,57 @@ from measure import replay, sample
 
 def audit(earlier, revised, kit, camera):
     sys.path[:0] = [str(revised),str(kit)]
+    import agent
     import corridor
     spec = spec_from_file_location("baseline_depth",earlier/"corridor.py")
     reference = module_from_spec(spec)
     spec.loader.exec_module(reference)
     checked = 0
     candidate = corridor.photographed_depth
-    def compare_output(*args,**kwargs):
+    def equal(actual,expected):
         nonlocal checked
-        expected = reference.photographed_depth(*args,**kwargs)
-        actual = candidate(*args,**kwargs)
         np.testing.assert_equal(actual,expected)
         for key in ("view","columns"):
             if key in actual:
                 for new,old in zip(actual[key],expected[key],strict=True):
                     np.testing.assert_array_equal(new,old,strict=True)
         checked += 1
+    def compare_output(*args,**kwargs):
+        actual = candidate(*args,**kwargs)
+        equal(actual,reference.photographed_depth(*args,**kwargs))
         return actual
-    with patch.object(corridor,"photographed_depth",compare_output):
+    crops = []
+    pending = []
+    if hasattr(agent,"game_thumbnail_region"):
+        crop_reader,field_reader=agent.game_thumbnail_region,corridor.depth_field
+        def checked_crop(jpeg,target,area):
+            result=crop_reader(jpeg,target,area)
+            if result is not None:
+                full=agent.game_thumbnail(jpeg,target[0])
+                assert full.size==target and full.crop(area).tobytes()==result.tobytes()
+                left,horizon,right,bottom=area
+                assert not pending
+                pending.append((full,(left,2*horizon-bottom,right,bottom)))
+                crops.append((result.width*result.height,full.width*full.height))
+            return result
+        def checked_field(field,floor,**options):
+            result=field_reader(field,floor,**options)
+            if pending:
+                full,box=pending.pop()
+                equal(result,reference.photographed_depth(full,box,floor,**options))
+            return result
+    with ExitStack() as observers:
+        observers.enter_context(patch.object(corridor,"photographed_depth",compare_output))
+        if hasattr(agent,"game_thumbnail_region"):
+            observers.enter_context(patch.object(agent,"game_thumbnail_region",checked_crop))
+            observers.enter_context(patch.object(corridor,"depth_field",checked_field))
         moves = replay(revised,kit,camera)
-    assert checked and moves["matching"] == moves["turns"]
-    return {"depth_observations":checked,"decisions":moves}
+    assert checked and not pending and moves["matching"] == moves["turns"]
+    audit_result={"depth_observations":checked,"decisions":moves}
+    if crops:
+        audit_result["crops"]={"calls":len(crops),"returned_pixels":sum(a for a,b in crops),
+                               "full_thumbnail_pixels":sum(b for a,b in crops)}
+    return audit_result
 
 
 def paired(earlier, revised, kit, camera):
