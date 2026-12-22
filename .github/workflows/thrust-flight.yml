@@ -2,7 +2,7 @@ name: Verify the three thrust-flight courses
 on:
   push:
     branches: [main]
-    paths: ["benchmarks/thrust-flight/retry-read-time/**", "benchmarks/thrust-flight/pillar-reader/**"]
+    paths: ["benchmarks/thrust-flight/retry-read-time/**", "benchmarks/thrust-flight/pillar-reader/**", "benchmarks/thrust-flight/gate-approach/**"]
   workflow_dispatch:
   release:
     types: [published]
@@ -10,7 +10,7 @@ permissions:
   contents: read
 jobs:
   verify:
-    if: github.event_name != 'release' || contains(fromJSON('["thrust-flight-evidence", "thrust-release-timing", "single-opening-flight", "pictured-flight-retry", "flight-retry-keys", "delayed-flight-retry", "full-frame-flight-reader", "pictured-pillar-reader"]'), github.event.release.tag_name)
+    if: github.event_name != 'release' || contains(fromJSON('["thrust-flight-evidence", "thrust-release-timing", "single-opening-flight", "pictured-flight-retry", "flight-retry-keys", "delayed-flight-retry", "full-frame-flight-reader", "pictured-pillar-reader", "visible-gate-approach"]'), github.event.release.tag_name)
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -72,3 +72,8 @@ jobs:
         run: |
           if ! pkg-config --exists libjpeg; then sudo apt-get install -y libjpeg-dev; fi
           python benchmarks/thrust-flight/pillar-reader/verify.py "$RUNNER_TEMP/pillar-reader"
+      - name: Rebuild the steering trial and rescore the original gates and reply times
+        if: github.event_name != 'release' || github.event.release.tag_name == 'visible-gate-approach'
+        run: |
+          if ! pkg-config --exists libjpeg; then sudo apt-get install -y libjpeg-dev; fi
+          python benchmarks/thrust-flight/gate-approach/verify_approach.py "$RUNNER_TEMP/gate-approach"

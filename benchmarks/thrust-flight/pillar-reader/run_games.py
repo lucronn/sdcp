@@ -19,17 +19,17 @@ def digest(path):
         return file_digest(handle, "sha256").hexdigest()
 
 
-def play(source, kits, organizer, books, output):
-    assert digest(organizer) == PROTOCOL["organizer"]
+def play(source, kits, organizer, books, output, protocol=PROTOCOL):
+    assert digest(organizer) == protocol["organizer"]
     notebooks = {
         "released": books / "sdcp-contest.ipynb",
         "trial": books / "trial.ipynb",
     }
     for role, notebook in notebooks.items():
-        assert digest(notebook) == PROTOCOL[role]
+        assert digest(notebook) == protocol[role]
     output.mkdir()
     for case, roles in (("B", ("released", "trial")), ("E", ("trial", "released"))):
-        config = PROTOCOL["cases"][case]
+        config = protocol["cases"][case]
         kit = kits / "kit-B"
         check_kit(kit, organizer, config)
         for role in roles:
@@ -63,4 +63,7 @@ if __name__ == "__main__":
     cli = ArgumentParser(description=__doc__)
     for name in ("source", "kits", "organizer", "books", "output"):
         cli.add_argument(name, type=lambda arg: Path(arg).resolve())
-    play(**vars(cli.parse_args()))
+    cli.add_argument("--protocol", type=Path, default=HERE / "protocol.json")
+    options = vars(cli.parse_args())
+    options["protocol"] = json.loads(options["protocol"].read_bytes())
+    play(**options)

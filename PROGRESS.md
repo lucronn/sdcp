@@ -2,6 +2,14 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Steering before the next gate
+
+The released pilot cleared five gates in October, then flew straight into the sixth. I changed when it lets go of the climb key. The new pilot cleared **eight gates** in the same 45 seconds. On a March course it had never flown, it went from **zero to eight**. [Watch the pilots side by side](benchmarks/thrust-flight/gate-approach/flying-the-approach.mp4) · [Jump to March](benchmarks/thrust-flight/gate-approach/flying-the-approach.mp4#t=12)
+
+One picture before the October crash, the old pilot was 62 pixels above the opening. The new one was already 20 pixels inside. [Pause before impact](benchmarks/thrust-flight/gate-approach/flying-the-approach.mp4#t=6) · [Camera records and scores](benchmarks/thrust-flight/gate-approach/) · [Registered test](https://github.com/lucronn/sdcp/issues/123)
+
+The new pilot cleared eight gates and stayed airborne for the full 45 seconds on all six courses. I released the new steering. [Full release checks](benchmarks/thrust-flight/gate-approach/qualification/results.json) · [Release and original flights](https://github.com/lucronn/sdcp/releases/tag/visible-gate-approach)
+
 ## When the pilot tracked a pillar
 
 The flight reader mistook the bottom of a gate for the plane. Across four recordings it gave 21 wrong positions and missed the plane three more times. The trial found the plane in all **869** pictures the referee could score. Its largest error fell from **201.5 to 5.25 pixels**. [See what each reader tracked](benchmarks/thrust-flight/pillar-reader/tracking-the-plane.mp4) · [Pause on the mistake](benchmarks/thrust-flight/pillar-reader/tracking-the-plane.mp4#t=3)

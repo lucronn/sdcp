@@ -10,6 +10,8 @@ I’m building a faster way for an AI agent to use a desktop. A model can spend 
 
 On Linux, SDCP gets window geometry and changed regions from the compositor and requests pixels when it needs to read an area. In a game that supplies only screenshots, a local reader measures what’s visible in the frame. In the racing comparison, GPT chooses the controls. In the maze and mining demos, the competition notebook chooses them with rules you can check against the replay.
 
+**Steering before the next gate.** The pilot went from five gates to eight in October and from zero to eight on a course it had never flown. Both trials lasted the full 45 seconds. [Watch the 20-second comparison](https://lucronn.github.io/sdcp/#milestone-steering-before-the-next-gate)
+
 **When the pilot tracked a pillar.** The trial found the plane on all 869 scorable pictures. In two fresh games the pilots still tied on gates. [See the two tracking boxes](https://lucronn.github.io/sdcp/#milestone-when-the-pilot-tracked-a-pillar)
 
 **Three courses on the game clock.** Across three courses the full reply went from 21.07 to 19.23 ms at the 95th percentile. I released the faster reader. [Watch the clocks](https://lucronn.github.io/sdcp/#milestone-three-courses-on-the-game-clock)

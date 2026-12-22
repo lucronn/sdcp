@@ -18,11 +18,11 @@ from measure import picture_at
 PINS = json.loads((HERE / "protocol.json").read_bytes())
 
 
-def course_report(games, case, sources):
+def course_report(games, case, sources, pins=PINS):
     sides = {}
     for role in ROLES:
         folder = games / (case + "-" + role)
-        report = check(games, case, role, PINS[role], course=PINS["cases"][case])
+        report = check(games, case, role, pins[role], course=pins["cases"][case])
         clock = json.loads((folder / "gga_run_details.json").read_bytes())[
             "per_game_results"
         ][0]["render_stats"]

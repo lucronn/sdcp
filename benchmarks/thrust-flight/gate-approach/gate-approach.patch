@@ -1,0 +1,141 @@
+--- a/thrust_flight.py
++++ b/thrust_flight.py
+@@ -3,0 +4 @@
++from math import ceil
+@@ -53,0 +55 @@
++    field_right: float | None = None
+@@ -170 +172 @@
+-    return FlightView(craft, tuple(sorted(openings)), (top + bottom) / 2)
++    return FlightView(craft, tuple(sorted(openings)), (top + bottom) / 2, right)
+@@ -190,0 +193,94 @@
++def gate_scroll(previous, current):
++    """Horizontal travel in one decision, measured on the same two pictured rims."""
++    shifts = [
++        old[0] - new[0]
++        for new in current
++        for old in previous
++        if abs(new[2] - old[2]) <= 2
++        and abs(new[3] - old[3]) <= 2
++        and 1 <= old[0] - new[0] <= 20
++    ]
++    if shifts and max(shifts) - min(shifts) <= 2:
++        return sum(shifts) / len(shifts)
++    return None
++
++
++def crossing_thrust(view, delta, held, scroll, height):
++    """Plan the near crossing with the measured response to a held or released key."""
++    l, t, r, b = view.craft
++    openings = [g for g in view.openings if g[1] > l]
++    if not openings or scroll is None:
++        return None
++    scale = height / 240
++    margin = (b - t) / 2 + 0.8 * scale
++    paths = []
++    for gate, following in zip(openings, openings[1:] + [None]):
++        left, right, high, low = gate
++        entry = max(0.0, (left - r - 1) / (scroll * 1.04))
++        leave = max(0.05, (right - l - 0.18 * (r - l)) / scroll)
++        ceiling, floor = high + margin, low - margin
++        if ceiling > floor:
++            return None
++        # Falling is slower than climbing in the measured camera response.
++        # Center the reachable band by the time an unseen wall could arrive.
++        unseen_steps = (
++            max(0.0, (view.field_right - r) / scroll - 4)
++            if view.field_right is not None
++            else 0.0
++        )
++        neutral = view.center_y + 0.5 * (6.57 - 4.70) * scale * min(unseen_steps, 32)
++        wanted = (following[2] + following[3]) / 2 if following else neutral
++        target = max(ceiling, min(floor, wanted))
++        speed = max(-6.5 * scale, min(4.7 * scale, (wanted - target) / 4))
++        paths.append((entry, leave, ceiling, floor, target, speed))
++    exit_at = paths[-1][1]
++    if not 0 < exit_at <= 36:
++        return None
++    # Model one decision of key-to-picture delay. Search on the same four-
++    # frame clock as the camera. Preserve distinct positions and velocities.
++    field_top = 2 * view.center_y - height + (b - t) / 2
++    field_bottom = height - (b - t) / 2
++    states = [((t + b) / 2, delta, held, held, 0.0, 0.0)]
++    for i in range(ceil(exit_at)):
++        end = min(i + 1, exit_at)
++        current = next((g for g in paths if i < g[1]), paths[-1])
++        remaining = current[1] - end
++        target, desired = current[-2:]
++        reference = max(
++            current[2], min(current[3], target - desired * min(remaining, 7))
++        )
++        intervals = [
++            (max(0.0, en - i), min(end - i, ex - i), lo, hi)
++            for en, ex, lo, hi, _, _ in paths
++            if en <= end and ex >= i
++        ]
++        candidates = {}
++        for pos, speed, prior, first, damage, effort in states:
++            dy = 0.749 * speed + scale * (1.179 - 2.829 * prior)
++            y = pos + (end - i) * dy
++            missed = max(damage, field_top - y, y - field_bottom)
++            for a, z, lo, hi in intervals:
++                p0, p1 = pos + a * dy, pos + z * dy
++                missed = max(missed, lo - min(p0, p1), max(p0, p1) - hi)
++            for key in (prior, not prior):
++                # The chosen key determines the following displacement even
++                # when the current wall clears between two decision pictures.
++                next_dy = 0.749 * dy + scale * (1.179 - 2.829 * key)
++                first_key = key if i == 0 else first
++                cost = effort + 0.045 * (key != prior) + 0.002 * abs(y - reference)
++                rank = (
++                    70 * missed
++                    + abs(y - reference)
++                    + abs(next_dy - desired) * (3 if remaining < 1.5 else 0.6)
++                    + cost
++                )
++                group = (round(y / (1.3 * scale)), round(dy / scale), key)
++                if group not in candidates or rank < candidates[group][0]:
++                    candidates[group] = (rank, (y, dy, key, first_key, missed, cost))
++        states = [
++            item[1]
++            for item in sorted(candidates.values(), key=lambda pair: pair[0])[:48]
++        ]
++    return states[0][3]
++
++
+@@ -195,0 +292,2 @@
++        self.last_openings = ()
++        self.scroll = None
+@@ -245,0 +344,2 @@
++            self.last_openings = ()
++            self.scroll = None
+@@ -249,0 +350,7 @@
++        measured = gate_scroll(self.last_openings, view.openings) if last else None
++        self.last_openings = view.openings
++        if last is None or not view.openings:
++            self.scroll = None
++        elif measured is not None:
++            measured *= .2 / (now - last[0])
++            self.scroll = measured if self.scroll is None else .65 * self.scroll + .35 * measured
+@@ -254,0 +362,6 @@
++        if abs(now - last[0] - .2) < .015 and abs(y - last[2]) <= image.height * .07:
++            planned = crossing_thrust(view, y-last[2], held, self.scroll, image.height)
++            if planned is not None:
++                if planned == held:
++                    return "skip", {}
++                return ("key_down" if planned else "key_up"), {"key": self.key}
+--- a/tests/test_thrust_flight.py
++++ b/tests/test_thrust_flight.py
+@@ -130,0 +131,13 @@
++    def test_scroll_requires_the_same_rims_on_two_pictures(self):
++        from thrust_flight import gate_scroll
++        self.assertEqual(gate_scroll(((130, 147, 61, 124),), ((123, 140, 62, 124),)), 7)
++        self.assertIsNone(gate_scroll(((130, 147, 61, 124),), ((123, 140, 85, 148),)))
++
++    def test_carry_motion_through_a_gate_toward_the_next_opening(self):
++        from thrust_flight import crossing_thrust
++        lower = FlightView((106, 105, 119, 117), ((102, 118, 61, 124), (254, 256, 188, 240)), 132, 256)
++        upper = FlightView((106, 76, 119, 88), ((101, 119, 60, 124), (248, 255, 25, 85)), 132, 256)
++        self.assertIs(crossing_thrust(lower, 4.4, False, 6.8, 240), False)
++        self.assertIs(crossing_thrust(upper, -2, False, 6.8, 240), True)
++        self.assertIsNone(crossing_thrust(lower, 4.4, False, None, 240))
++

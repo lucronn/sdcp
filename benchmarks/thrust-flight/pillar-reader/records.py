@@ -18,11 +18,11 @@ def photos(packets):
     return {k for p in packets for _, k in p["recent"]} | {p["image"] for p in packets}
 
 
-def pack(games, dest):
+def pack(games, dest, names=NAMES):
     all_photos = set()
     counts = {}
     with ZipFile(dest, "x", ZIP_DEFLATED, compresslevel=4) as z:
-        for name in NAMES:
+        for name in names:
             game = games / name
             for file in RECORDS:
                 z.write(game / file, name + "/" + file)
@@ -43,11 +43,11 @@ def pack(games, dest):
     )
 
 
-def restore_flights(archive, output):
+def restore_flights(archive, output, names=NAMES):
     store = output / "pictures"
     store.mkdir(parents=True)
     with ZipFile(archive) as z:
-        for name in NAMES:
+        for name in names:
             game = output / name
             (game / "pictures").mkdir(parents=True)
             for file in RECORDS:
