@@ -63,15 +63,15 @@ def prepare(root):
     return pins
 
 
-def game(root, road, role):
+def game(root, road, role, *, minutes=.5, seed=None):
     sys.path[:0]=[str(root/role),str(BENCH/'racing-health/visible-cap')]
     from race_packets import Recorder
     from practice_racing_course import racing_course
     import practice_notebook as practice
 
     out=root/(road+'-'+role)
-    with racing_course(root/'kit','off_line',SEEDS[road]) as (kit,layout):
-        os.environ.update(GGA_ROOT=str(kit),GGA_HEADLESS='1',GGA_GAMES='off_line',GGA_MINUTES='.5')
+    with racing_course(root/'kit','off_line',(SEEDS[road] if seed is None else seed)) as (kit,layout):
+        os.environ.update(GGA_ROOT=str(kit),GGA_HEADLESS='1',GGA_GAMES='off_line',GGA_MINUTES=str(minutes))
         sys.path.insert(0,str(kit))
         from kaggle_evaluation import gga_gateway
         recording=Recorder()
@@ -81,7 +81,7 @@ def game(root, road, role):
             return original(gateway,packet,tools)
         gga_gateway.GGAGateway._observation_request=observed
         try:
-            practice.practice(SimpleNamespace(games='off_line',minutes=.5,notebook=root/(role+'.ipynb'),
+            practice.practice(SimpleNamespace(games='off_line',minutes=minutes,notebook=root/(role+'.ipynb'),
                               output=out,practice_date=date(2026,7,23),hash_frames=True),kit,racing_layout=layout)
         finally:
             gga_gateway.GGAGateway._observation_request=original
