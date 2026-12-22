@@ -8,6 +8,8 @@ On February, both notebooks opened on the same JPEG. The first changed shared mo
 
 On April, both notebooks opened on the same JPEG. The first changed shared move came at 1.4 seconds (ArrowRight to skip). The earlier player answered 299 of 299 decisions and the revision answered 299. Neither saw a green exit in the delivered frames. [Matched cameras and complete results](benchmarks/first-person-maze/side-passage-results.json) · [Two opening photographs](benchmarks/first-person-maze/two-openings.jpg)
 
+The April trial stopped walking at 10 seconds. It then turned right **125 times** while waiting for a clearer view. Its clearest view missed its walking threshold by 1.7 percentage points. [The actual picture](benchmarks/first-person-maze/april-best-view.jpg) · [Replay of all 299 moves](benchmarks/first-person-maze/april-turn-loop.json)
+
 ## The faster river reader is the selected release
 
 The new notebook is available after all four Ubuntu jobs passed. It returned the same **1,346 moves** on three river recordings with **25.3–28.4% less decision CPU**. The two native crossing pairs each preserved all 149 decisions and 596 pictures. All 596 stock-game decisions and pictures matched. Both save layouts passed, the released source rebuilt the notebook exactly, and all 647 tests passed. [Download the notebook and verified source](https://github.com/lucronn/sdcp/releases/tag/packed-lane-motion) · [Watch the motion reader](benchmarks/moving-lanes/transfer/packed-motion/river-motion.mp4#t=2.5) · [Source, samples and controls](benchmarks/moving-lanes/transfer/packed-motion/)
