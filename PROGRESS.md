@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Timing the combined player on the same two winning routes
+
+December used **25.9% less decision CPU** for the same 2,999 moves and waits. The 95th percentile went from 1.621 to 1.051 ms. It met the registered limits. [Five paired measurements](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/doorway-floor-crop/same-route-december.json) February used **20.2% less decision CPU** for the same 2,998 moves and waits. The 95th percentile went from 0.027 to 0.019 ms. It met the registered limits. [Five paired measurements](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/doorway-floor-crop/same-route-february.json) Both modes used the same notebook, images and recorded route. [Method](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/crop_on_same_route.py)
+
 ## Running the combined maze player on three earlier cameras
 
 April's Ubuntu camera first changed the decision at 10.6 seconds. The recorded notebook chose to turn left for 9 frames. The combined player chose to turn right for 9 frames. All 2,999 decisions on the December Mac camera were unchanged. All 2,998 decisions on the February Mac camera were unchanged. After the first changed decision the rest of that recording still follows the original player. [Original choices and camera hashes](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/doorway-floor-crop/earlier-cameras.json)
