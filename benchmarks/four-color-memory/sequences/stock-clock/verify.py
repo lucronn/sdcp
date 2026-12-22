@@ -30,11 +30,13 @@ def sha(path):
         return file_digest(stream, "sha256").hexdigest()
 
 
-def notebook_identity(book):
+def notebook_identity(book, release):
     from nbformat import validate
 
-    selection = read(HERE.parent / "selection.json")
-    assert sha(book) == selection["selected"]
+    selection = read(release / "selection.json")
+    role = "trial" if selection["promoted"] else "release"
+    build = read(release / "builds.json")[role]
+    assert sha(book) == selection["selected"] == build["notebook"]
     document = read(book)
     validate(document)
     cells = [cell for cell in document["cells"] if cell["cell_type"] == "code"]
@@ -44,7 +46,7 @@ def notebook_identity(book):
              and isinstance(node.func, ast.Name) and node.func.id == "build_native_helpers")
     names = sorted(ast.literal_eval(call.args[0]))
     assert len(cells) == 21 and len(names) == 6
-    return {"candidate": selection["selected"], "agent": read(HERE.parent / "builds.json")["trial"]["agent"],
+    return {"candidate": selection["selected"], "agent": build["agent"],
             "native_helpers": names}
 
 
@@ -73,27 +75,40 @@ def windows(proof, games):
     return result
 
 
-def verify(study, book):
-    identity = notebook_identity(book)
+def verify(study, book, release=HERE.parent, parent_study=None):
+    identity = notebook_identity(book, release)
+    previous = parent_study if parent_study is not None else PRIOR
     full_check = runpy.run_path(str(BENCH / "card-pairs/linux-release/check_stock.py"))["verify_stock_files"]
     power_check = runpy.run_path(str(PRIOR / "check.py"))["power_coverage"]
     with TemporaryDirectory() as scratch:
         temp = Path(scratch)
         old_dir, current_dir = temp/"old", temp/"new"
-        extract(PRIOR, old_dir)
+        extract(previous, old_dir)
         receipt = extract(study, current_dir)
         pins = read(PRIOR / "inputs.json") | {"current.ipynb": identity["candidate"]}
         stage = read(current_dir / "stage.json")
         assert stage["inputs"] == pins
         old_stage = read(old_dir / "stage.json")
+        if parent_study is not None:
+            parent_book = read(release / "selection.json")["previous"]
+            assert old_stage["inputs"] == (pins | {"current.ipynb": parent_book})
+            assert stage == (old_stage | {"inputs": pins})
         assert all(stage[key] == old_stage[key] for key in ("observer", "browser", "cpus", "architecture"))
         assert stage["observer"] == sha(PRIOR / "observe.py")
         result = {"inputs": pins, "exit_code": receipt["exit_code"], "archive": receipt["archive"],
-                  "previous_windows": windows(old_dir / "proof-full", read(PRIOR / "results.json")["stock"]["games"])}
+                  "previous_windows": windows(old_dir / "proof-full", read(previous / "results.json")["stock"]["games"])}
         if receipt["exit_code"]:
             return {**result, "qualified": False, "files": sorted(str(p.relative_to(current_dir))
                     for p in current_dir.rglob("*") if p.is_file())}
         proof = current_dir / "proof-full"
+        if parent_study is not None:
+            games_file = "gateway/gga_run_details.json"
+            old_episodes = read(old_dir / "proof-full" / games_file)["per_game_results"]
+            new_episodes = read(proof / games_file)["per_game_results"]
+            old_seeds = [(game["game_id"], game["seed"]) for game in old_episodes]
+            seeds = [(game["game_id"], game["seed"]) for game in new_episodes]
+            assert len(seeds) == 4 and seeds == old_seeds
+            result.update(parent_notebook=parent_book, seeds=dict(seeds))
         launch = read(proof / "launch.json")
         assert launch == read(current_dir / "launch-full.json")
         machine = read(proof / "machine.json")
@@ -114,9 +129,11 @@ def verify(study, book):
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("notebook", type=Path, nargs="?", help="Downloaded pictured-flash-sequences notebook")
+    cli.add_argument("notebook", type=Path, nargs="?", help="Downloaded notebook for the selected release")
     cli.add_argument("--previous", action="store_true", help="Recalculate just the archived six-core run")
     cli.add_argument("--study", type=Path, default=HERE)
+    cli.add_argument("--release", type=Path, default=HERE.parent, help="Directory with selection.json and builds.json")
+    cli.add_argument("--parent-study", type=Path, help="Full run of the selected release's parent notebook")
     cli.add_argument("--record", action="store_true", help="Write the reconstructed results.json")
     args = cli.parse_args()
     if args.previous:
@@ -128,7 +145,7 @@ if __name__ == "__main__":
         raise SystemExit(0)
     if args.notebook is None:
         cli.error("Specify the released notebook or --previous")
-    result = verify(args.study, args.notebook)
+    result = verify(args.study, args.notebook, args.release, args.parent_study)
     target = args.study / "results.json"
     if args.record:
         target.write_text(json.dumps(result, indent=2, allow_nan=False) + "\n")

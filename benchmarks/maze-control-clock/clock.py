@@ -39,7 +39,7 @@ def pictured_scores(rows, pictures):
     return {"floor": best[0], "nutrients": best[1], "score": best[2]}
 
 
-def arm(folder, pictures, seen, duration, identity):
+def arm(folder, pictures, seen, duration, identity, *, game_id="blarglike", score_reader=pictured_scores):
     (game,) = read(folder / "gga_run_details.json")["per_game_results"]
     (saved,) = pl.read_parquet(folder / "submission.parquet").to_dicts()
     info = read(folder / "run.json")
@@ -47,7 +47,7 @@ def arm(folder, pictures, seen, duration, identity):
     calls = list(map(json.loads, (folder / "callback.jsonl").read_bytes().splitlines()))
     expected = list(range(4, round(duration * 20), 4))
     assert (
-        saved["game_id"] == game["game_id"] == "blarglike"
+        saved["game_id"] == game["game_id"] == game_id
         and saved["score"] == game["normalized_score"]
     )
     assert (
@@ -112,7 +112,7 @@ def arm(folder, pictures, seen, duration, identity):
         and not any((r.get("meta") or {}).get("error") for r in rows)
     )
     cpu = [c["agent_thread_cpu_ns"] / 1e6 for c in calls]
-    scores = pictured_scores(rows, pictures)
+    scores = score_reader(rows, pictures)
     replies_ns = sum(r["reply_ns"] - r["request_ns"] for r in rows)
     gaps = [b["request_ns"] - a["reply_ns"] for a, b in itertools.pairwise(rows)]
     assert all(g >= 0 for g in gaps)

@@ -1,4 +1,4 @@
-"""Run a single maze with the stock organizer, retaining pictures after its clock stops."""
+"""Run a public game with the organizer, retaining pictures after its clock stops."""
 import argparse
 from contextlib import chdir
 from datetime import date
@@ -27,9 +27,10 @@ def make_playback(book, trace, participant, destination):
     destination.write_text(json.dumps(cells)+"\n")
 
 
-def play(source, kit, released, folder, camera, salt, minutes, tape, *, headed=False):
+def play(source, kit, released, folder, camera, salt, minutes, tape, *, headed=False,
+         game="blarglike", day=date(2026, 7, 23)):
     sys.path[:0] = [str(source),str(kit)]
-    os.environ.update(GGA_ROOT=str(kit), GGA_GAMES="blarglike", GGA_MINUTES=str(minutes))
+    os.environ.update(GGA_ROOT=str(kit), GGA_GAMES=game, GGA_MINUTES=str(minutes))
     if headed:
         os.environ.pop("GGA_HEADLESS", None)
     else:
@@ -74,7 +75,7 @@ def play(source, kit, released, folder, camera, salt, minutes, tape, *, headed=F
             port, identity=wait_for_server(proc,work)
             assert identity==sha256(book.read_bytes()).hexdigest()
             clock=local_session(read(work/"listening.json")["profile_clock"])
-            with chdir(folder), practice_clock(date(2026,7,23)), practice_seed(salt):
+            with chdir(folder), practice_clock(day), practice_seed(salt):
                 gateway=MeasuredGateway(file_share_dir=str(folder/"shared"))
                 gateway.clients[gateway.server_names[0]]=relay.Client("127.0.0.1",ports=[port])
                 gateway.set_response_timeout_seconds(gga_gateway.DECISION_LIMIT_S)
@@ -106,7 +107,7 @@ def play(source, kit, released, folder, camera, salt, minutes, tape, *, headed=F
                          held=packet["held"],previous=packet["last_action"],tool=reply["tool"],
                          params=reply["params"],meta=reply.get("meta"),request_ns=start,reply_ns=end))
     (folder/"turns.json").write_text(json.dumps(rows,separators=(",",":"))+"\n")
-    info=dict(notebook=identity, release=sha256(released.read_bytes()).hexdigest(), date="2026-07-23",
+    info=dict(notebook=identity, release=sha256(released.read_bytes()).hexdigest(), date=day.isoformat() if day else None,
               salt=salt, minutes=minutes, role="playback" if tape else "live", clock_session=clock)
     if tape:
         info["tape_sha256"]=sha256((work/"maze-tape.json").read_bytes()).hexdigest()
@@ -119,9 +120,12 @@ if __name__=="__main__":
     cli=argparse.ArgumentParser(description=__doc__)
     for name in ("source","kit","notebook","folder","pictures"):
         cli.add_argument(name,type=lambda v:Path(v).resolve())
-    cli.add_argument("salt")
+    cli.add_argument("salt", nargs="?", help="Use this practice seed salt instead of the organizer's default")
+    cli.add_argument("--game", choices=("blarglike", "asteroid_capitalist"), default="blarglike")
+    cli.add_argument("--organizer-date", action="store_true", help="Use the unmodified organizer game clock origin")
     cli.add_argument("--minutes",type=float,default=.5)
     cli.add_argument("--tape",type=lambda v:Path(v).resolve())
     cli.add_argument("--headed", action="store_true", help="Run the organizer's normal window on the current display")
     a=cli.parse_args()
-    play(a.source,a.kit,a.notebook,a.folder,a.pictures,a.salt,a.minutes,a.tape,headed=a.headed)
+    day = None if a.organizer_date else date(2026, 7, 23)
+    play(a.source,a.kit,a.notebook,a.folder,a.pictures,a.salt,a.minutes,a.tape,headed=a.headed,game=a.game,day=day)
