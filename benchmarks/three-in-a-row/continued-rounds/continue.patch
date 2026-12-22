@@ -1,0 +1,84 @@
+--- a/agent.py
++++ b/agent.py
+@@ -17,7 +17,7 @@
+ 
+ import change_scan
+ from change_scan import changed_rgb_cells, rgb_coverage, rgb_reader
+-from line_board import LineBoard, line_rules
++from line_board import LineBoard, line_rules, multiple_rounds
+ from flood_puzzle import FloodPuzzle, flood_rule
+ from group_puzzle import GroupPuzzle, group_removal_rule
+ from tile_toggle import TogglePuzzle, toggle_goal
+@@ -6304,7 +6304,7 @@
+ 
+     def configure(self, controls, goal):
+         self.brief = controls, goal
+-        self.lines = LineBoard() if line_rules(controls, goal) else None
++        self.lines = LineBoard(multiple_rounds(controls, goal)) if line_rules(controls, goal) else None
+         from flash_sequence import FlashSequence
+         start_color = flash_start(controls, goal)
+         self.flash = FlashSequence(start_color) if start_color else None
+--- a/line_board.py
++++ b/line_board.py
+@@ -15,6 +15,21 @@
+     return bool(re.search(r"\byou are x\b", goal) and "three" in goal and "row" in goal
+                 and "diagonal" in goal and re.search(r"\b3\s*(?:by|x|×)\s*3\b", goal)
+                 and "computer" in goal and "click" in controls and "empty square" in controls)
++
++
++def multiple_rounds(controls, goal):
++    return bool(re.search(r"\b(?:click|select|press)\s+['\"]?next round\b", controls)
++                and re.search(r"\b(?:as many|multiple|successive|several) rounds\b", goal))
++
++
++def result_button(image, locate):
++    advance = locate(image, 'next round')
++    if advance is None:
++        return None
++    leave = locate(image, 'quit')
++    if leave and .04 < advance[0] - leave[0] < .65 and abs(leave[1] - advance[1]) < .03:
++        return advance
++    return None
+ 
+ 
+ def wins(board, mark):
+@@ -79,7 +94,9 @@
+ 
+ 
+ class LineBoard:
+-    def __init__(self):
++    def __init__(self, continue_rounds=False):
++        self.continue_rounds = continue_rounds
++        self.waiting_for_new_board = False
+         self.started = self.awaiting = self.stopped = False
+         self.selected = self.picture = None
+         self.observation = None
+@@ -108,6 +125,10 @@
+                     if button:
+                         reading = ('menu', button)
+                         break
++            elif self.continue_rounds and self.selected is not None:
++                button = result_button(image, locate)
++                if button:
++                    reading = ('result', button)
+             if reading != self.observation:
+                 self.count = 0
+             self.observation = reading
+@@ -120,7 +141,17 @@
+                 return skip
+             self.started = True
+             point = points
++        elif state == 'result':
++            if self.waiting_for_new_board:
++                return skip
++            self.waiting_for_new_board = True
++            point = points
+         else:
++            if self.waiting_for_new_board:
++                if state != '.' * 9:
++                    return skip
++                self.waiting_for_new_board = False
++                self.selected = None
+             if self.selected is not None and state[self.selected] != 'X':
+                 return skip
+             i = choose(state)

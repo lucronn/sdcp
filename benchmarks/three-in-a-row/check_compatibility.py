@@ -10,11 +10,11 @@ sys.path.insert(0, str(HERE.parent/'crate-pushing/goal-check'))
 from roster import compare_circuits, read_circuit
 
 
-def check(root):
-    builds = json.loads((HERE/'builds.json').read_bytes())
+def check(root, study=HERE, expected_counts=(579,583)):
+    builds = json.loads((study/'builds.json').read_bytes())
     counts = {}
     circuits = {}
-    for role, count in (('release', 579), ('trial', 583)):
+    for role, count in zip(('release','trial'), expected_counts, strict=True):
         log = (root/'pair'/(role+'-tests.log')).read_text()
         assert re.search(rf'^Ran {count} tests in ', log, re.MULTILINE)
         assert 'skipped' not in log and log.rstrip().endswith('OK')
@@ -33,5 +33,7 @@ def check(root):
 if __name__ == '__main__':
     cli=ArgumentParser(description=__doc__)
     cli.add_argument('originals', type=Path)
+    cli.add_argument('--study',type=Path,default=HERE)
+    cli.add_argument('--source-tests',type=int,nargs=2,default=(579,583))
     args=cli.parse_args()
-    print(json.dumps(check(args.originals), indent=2))
+    print(json.dumps(check(args.originals,args.study,args.source_tests), indent=2))

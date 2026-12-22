@@ -45,9 +45,10 @@ def notebook_identity(book, release):
     call, = (node for node in ast.walk(tree) if isinstance(node, ast.Call)
              and isinstance(node.func, ast.Name) and node.func.id == "build_native_helpers")
     names = sorted(ast.literal_eval(call.args[0]))
-    assert len(cells) == 21 and len(names) == 6
+    ids = [cell["id"] for cell in cells]
+    assert len(set(ids)) == len(ids) and len(names) == len(set(names)) == 6
     return {"candidate": selection["selected"], "agent": build["agent"],
-            "native_helpers": names}
+            "native_helpers": names, "code_cells": ids}
 
 
 def extract(originals, destination):
@@ -109,6 +110,7 @@ def verify(study, book, release=HERE.parent, parent_study=None):
             seeds = [(game["game_id"], game["seed"]) for game in new_episodes]
             assert len(seeds) == 4 and seeds == old_seeds
             result.update(parent_notebook=parent_book, seeds=dict(seeds))
+        assert read(proof / "notebook.json")["code_cells"] == identity["code_cells"]
         launch = read(proof / "launch.json")
         assert launch == read(current_dir / "launch-full.json")
         machine = read(proof / "machine.json")
