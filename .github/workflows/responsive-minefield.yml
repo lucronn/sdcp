@@ -49,11 +49,12 @@ jobs:
       - name: Check both source suites, notebook saves and stock games
         if: inputs.mode == 'stock'
         run: |
-          if [ -f "$STUDY_DIR/direct_stock.py" ]; then
-            python "$STUDY_DIR/direct_stock.py" "$RUNNER_TEMP/selected-comparison" --play "$RUNNER_TEMP/stock-check"
-          else
-            python benchmarks/pictured-minefield/responsive-grid/stock.py "$RUNNER_TEMP/stock-check" --study "$STUDY_DIR"
-          fi
+          case "$STUDY_DIR" in
+            */repeat-opening|*/unchanged-squares)
+              python "$STUDY_DIR/../repeat-opening/direct_stock.py" "$RUNNER_TEMP/selected-comparison" --candidate-study "$STUDY_DIR" --play "$RUNNER_TEMP/stock-check" ;;
+            *)
+              python benchmarks/pictured-minefield/responsive-grid/stock.py "$RUNNER_TEMP/stock-check" --study "$STUDY_DIR" ;;
+          esac
       - name: Preserve stock output and save receipts
         if: always() && inputs.mode == 'stock'
         run: |

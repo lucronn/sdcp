@@ -8,6 +8,8 @@ At 47.2 seconds, the Minesweeper player saw a new flag in the bottom-left corner
 
 In the live Linux game, median reply time on 84 matching turns where the picture changed fell from **24.0 to 11.9 milliseconds**. Both players won at 51.7 game seconds and received all 299 turns. On a fresh board they made the same 299 moves and stopped after 17 safe squares. [Both native results](benchmarks/pictured-minefield/responsive-grid/remaining-flags/unchanged-squares/linux-games.json) · [Download the four original games and tested notebook](https://github.com/lucronn/sdcp/releases/download/first-numbered-grid/unchanged-squares-study.tar.zst)
 
+A separate experiment also skipped rereading an identical opening picture. On Ubuntu it won the same game, but the combined changes saved **18.4%** of the CPU used before the first numbered board appeared. I had set a 20% target. The earlier tile reader is in release testing on six layouts. [Opening timings](benchmarks/pictured-minefield/responsive-grid/remaining-flags/repeat-opening/native-wide.json) · [Tile-reader release checks](benchmarks/pictured-minefield/responsive-grid/remaining-flags/unchanged-squares/qualification.md)
+
 ## The second-player release on all four ten-minute games
 
 The downloaded notebook completed **1 of 4** standard ten-minute games on six-core Debian. The organizer applied **9,914 of 11,996** scheduled replies. Off Line reached 600 seconds. Blarglike reached 304.3 seconds. Cavebots reached 600 seconds. Asteroid Capitalist reached 501.4 seconds. [Originals, measurements and comparison](benchmarks/three-in-a-row/assigned-mark/stock-clock/) · [Downloaded notebook](https://github.com/lucronn/sdcp/releases/tag/pictured-second-player)
