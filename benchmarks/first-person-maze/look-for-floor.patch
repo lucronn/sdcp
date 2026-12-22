@@ -1,0 +1,77 @@
+--- a/corridor.py
++++ b/corridor.py
+@@ -429,0 +430,2 @@
++        self.seek_pulses = self.static_pulses = 0
++        self.last_seek_view = None
+@@ -443,0 +446,22 @@
++
++    def look_for_floor(self, obs, image):
++        left, top, right, bottom = self.box
++        field = np.asarray(image,dtype=np.int16)
++        xs = np.linspace(left+2,right-3,25).astype(int)
++        ys = np.linspace(top+.25*(bottom-top),bottom-3,15).astype(int)
++        current = field[ys[:,None],xs]
++        if self.last_seek_view is None:
++            # Require structure in the game camera before spending an observation move.
++            sample = current.reshape(-1,3)
++            span = np.percentile(sample,90,axis=0)-np.percentile(sample,10,axis=0)
++            if np.max(span)<25:
++                return self.fallback()
++        else:
++            same = np.abs(current-self.last_seek_view).mean()<1.5
++            self.static_pulses = self.static_pulses+1 if same else 0
++        if self.seek_pulses>=32 or self.static_pulses>=8:
++            return self.fallback()
++        self.last_seek_view = current
++        self.seek_pulses += 1
++        self.phase = "seek"
++        return self.pulse(obs, "ArrowRight", self.scan_frames)
+@@ -587,0 +612,3 @@
++            if self.box[2]-self.box[0] < 40 or self.box[3]-self.box[1] < 30:
++                return self.fallback()
++        if self.floor is None:
+@@ -589,3 +616,3 @@
+-            if self.floor is None or self.box[2]-self.box[0] < 40 or self.box[3]-self.box[1] < 30:
+-                return self.fallback()
+-        sight = photographed_depth(image, self.box, self.floor, measure_planes=self.phase == "scan")
++            if self.floor is None:
++                return self.look_for_floor(obs,image)
++        sight = photographed_depth(image, self.box, self.floor, measure_planes=self.phase in ("scan","seek"))
+@@ -593,0 +621,6 @@
++        if self.phase == "seek":
++            aligned = any(abs(intercept/slope)<.07 for slope,intercept in sight["planes"])
++            if not aligned or sight["broad"]<1.32 or np.ptp(sight["view"][0][19:22])>.035:
++                return self.look_for_floor(obs,image)
++            self.phase = "scan"
++            self.last_seek_view = None
+--- a/tests/test_corridor.py
++++ b/tests/test_corridor.py
+@@ -196,0 +197,28 @@
++
++
++@unittest.skipIf(corridor.np is None, "numerical camera reader is unavailable")
++class FloorAcquisitionTests(unittest.TestCase):
++    def test_floorless_wall_starts_only_a_bounded_turn(self):
++        scene=Image.new("RGB",(200,150),(25,40,60))
++        draw=ImageDraw.Draw(scene)
++        draw.rectangle((30,15,169,134),fill=(240,55,55))
++        draw.rectangle((30,15,69,134),fill=(78,78,78))
++        p=corridor.MazeSurvey()
++        actions=[]
++        for i in range(15):
++            obs=SimpleNamespace(info={"fps":20,"grid_frames":4},elapsed_s=i,image=b"")
++            result=p.decide(obs,lambda *args: scene)
++            if result is None:break
++            actions.extend(step["keys"] for step in result[1]["steps"] if step["keys"])
++        self.assertTrue(actions)
++        self.assertTrue(all(keys==["ArrowRight"] for keys in actions))
++        self.assertLess(len(actions),15)
++        self.assertFalse(p.active)
++
++    def test_a_uniform_floorless_camera_does_not_start_the_sweep(self):
++        image=Image.new("RGB",(200,150),(25,40,60))
++        ImageDraw.Draw(image).rectangle((30,15,169,134),fill=(225,35,35))
++        obs=SimpleNamespace(info={},elapsed_s=.2,image=b"")
++        p=corridor.MazeSurvey()
++        self.assertIsNone(p.decide(obs,lambda *args:image))
++        self.assertFalse(p.active)

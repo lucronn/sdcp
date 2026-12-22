@@ -57,3 +57,7 @@ A new trial keeps the earlier JPEG for one pending distant walk. It checks a nar
 The player measured walking distance from the two side walls. April went from 0 to 18 accepted forward steps. The revision answered 299 of 299 decisions. July went from 20 to 12 accepted forward steps. The revision answered 299 of 299 decisions. August went from 0 to 0 accepted forward steps. The revision answered 299 of 299 decisions. The three revised cameras contained no green exit. The step counts describe the player's own route estimate.
 
 The earlier survey also played the full ten-minute April clock. It answered 2,999 of 2,999 decisions and recorded 0 action errors. The first minute shared 299 identical decisions and 1,196 identical pictures. Its camera never showed the exit. [All recorded results](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/optical-games.json) · [Three-resolution measurements](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/wall-widths.json) · [Original games and notebooks](https://github.com/lucronn/sdcp/releases/tag/first-person-maze-practice)
+
+### Starting with no floor in view
+
+August opened facing a red and gray wall. The earlier player waited for an entire minute. The next trial turns in place to look for a visible floor and an open passage. Its notebook rebuilt byte for byte from the five-column version and passed 667 tests. [Rebuild patch](look-for-floor.patch) · [Notebook identity and registered test](lookout-build.json) · [Independent camera check](seek_floor.py)
