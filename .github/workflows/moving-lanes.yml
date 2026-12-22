@@ -8,7 +8,7 @@ jobs:
       fail-fast: false
       matrix:
         case: [a, b, stock]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
       CASE: ${{ matrix.case }}
@@ -46,15 +46,17 @@ jobs:
       - name: Preserve the original run and score
         if: always()
         run: |
+          if [ ! -d "$RUNNER_TEMP/crossing" ]; then exit 0; fi
           cd "$RUNNER_TEMP/crossing"
+          files=()
           if [ "$CASE" = stock ]; then
-            files=()
             for item in pair/release-tests.log pair/trial-tests.log saves stock comparison.json; do
               if [ -e "$item" ]; then files+=("$item"); fi
             done
-          else
+          elif [ -d cameras ]; then
             files=(cameras)
           fi
+          if [ "${#files[@]}" -eq 0 ]; then exit 0; fi
           tar --zstd -cf "$RUNNER_TEMP/crossing-$CASE.tar.zst" --exclude='*/notebook' --exclude='*/opening' "${files[@]}"
       - uses: actions/upload-artifact@v6
         if: always()
