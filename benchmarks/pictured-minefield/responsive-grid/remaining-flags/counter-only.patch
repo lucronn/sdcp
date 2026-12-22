@@ -1,0 +1,190 @@
+--- a/minefield.py
++++ b/minefield.py
+@@ -1,10 +1,11 @@
+ """Read a covered minefield from its bevels and play from the visible clues."""
+
+ from dataclasses import dataclass
++from functools import lru_cache
+ from io import BytesIO
+ import re
+
+-from PIL import Image
++from PIL import Image, ImageDraw, ImageFont
+
+ try:
+     import numpy as np
+@@ -177,6 +178,92 @@
+     return list(zip(np.flatnonzero(edges == 1), np.flatnonzero(edges == -1)))
+
+
++def glyph_shape(ink):
++    rows, columns = np.nonzero(ink)
++    if not len(rows):
++        return None
++    tight = ink[rows.min():rows.max()+1, columns.min():columns.max()+1]
++    small = Image.fromarray(tight.astype(np.uint8) * 255).resize((16, 20), Image.Resampling.BOX)
++    return int.from_bytes(np.packbits(np.asarray(small) >= 112).tobytes(), "big"), tight.shape[1] / tight.shape[0]
++
++
++@lru_cache(maxsize=1)
++def counter_alphabet():
++    fonts = [ImageFont.load_default(size=20)]
++    for name in ("DejaVuSansMono.ttf", "LiberationMono-Regular.ttf", "Menlo.ttc", "Arial.ttf"):
++        try:
++            font = ImageFont.truetype(name, 20)
++            fonts.extend(font.font_variant(size=size) for size in (14, 17, 20, 24))
++        except OSError:
++            continue
++    models = {}
++    for letter in "Flagsleft:0123456789":
++        shapes = set()
++        for font in fonts:
++            image = Image.new("L", (36, 34))
++            ImageDraw.Draw(image).text((2, 0), letter, font=font, fill=255)
++            shapes.add(glyph_shape(np.asarray(image) > 90))
++        models[letter] = shapes
++    return models
++
++
++def glyph_error(shape, character):
++    bits, aspect = shape
++    return min((bits ^ model).bit_count() / (bits | model).bit_count()
++               + .15 * abs(aspect / ratio - 1)
++               for model, ratio in counter_alphabet()[character])
++
++
++def flag_balance(gray, grid):
++    """Read a complete 'Flags left: N' from the strip below the pictured grid."""
++    pitch = int(np.median(np.diff(grid.ys)))
++    top = max(0, grid.ys[-1] + pitch // 10)
++    strip = gray[top:top + 3*pitch//2, :]
++    if not strip.size:
++        return None
++    ink = strip < min(105, int(np.median(strip)) - 85)
++    bands = spans(ink.any(axis=0))
++    shapes = [glyph_shape(ink[:, left:right]) for left, right in bands]
++    label = "Flagsleft:"
++    matches = []
++    for start in range(len(bands) - len(label)):
++        end = start + len(label)
++        label_bands = bands[start:end]
++        heights = np.flatnonzero(ink[:, label_bands[0][0]:label_bands[-1][1]].any(axis=1))
++        height = heights[-1] - heights[0] + 1
++        if not pitch * .28 <= height <= pitch * .8:
++            continue
++        gaps = [nxt[0]-prior[1] for prior, nxt in zip(label_bands, label_bands[1:])]
++        if not (.42*height < gaps[4] < 1.5*height and
++                all(gap <= .6*height for i,gap in enumerate(gaps) if i != 4)):
++            continue
++        errors = [glyph_error(shape, char) for shape, char in zip(shapes[start:end], label)]
++        if max(errors) > .45 or sum(errors) / len(errors) > .30:
++            continue
++        if not .22*height <= bands[end][0] - label_bands[-1][1] <= 1.5*height:
++            continue
++        label_bottom = np.flatnonzero(ink[:, label_bands[0][0]:label_bands[0][1]].any(axis=1))[-1]
++        digits = []
++        index = end
++        while index < len(bands):
++            if index > end and bands[index][0]-bands[index-1][1] > .62*height:
++                break
++            scores = sorted((glyph_error(shapes[index], str(n)), n) for n in range(10))
++            left, right = bands[index]
++            occupied = np.flatnonzero(ink[:, left:right].any(axis=1))
++            if (scores[0][0] > .36 or scores[1][0]-scores[0][0] < .045
++                    or abs(occupied[-1] - label_bottom) > .16*height
++                    or left == 0 or right == gray.shape[1]):
++                digits = []
++                break
++            digits.append(str(scores[0][1]))
++            index += 1
++        if (digits and (len(digits) == 1 or digits[0] != "0") and len(digits) <= 4
++                and gray.shape[1] - bands[index-1][1] > .62 * height):
++            matches.append(int("".join(digits)))
++    return matches[0] if len(matches) == 1 else None
++
++
+ def help_control(picture, gray, grid, read_number):
+     """Read a printed '? = n' under the grid. Coordinates come from the glyphs."""
+     pitch = int(np.median(np.diff(grid.ys)))
+@@ -348,6 +435,9 @@
+         self.confirmed_flags = frozenset()
+         self.flags = None
+         self.help = None
++        self.balance = None
++        self.flag_total = None
++        self.mark_from_counter = False
+         self.spent_from = None
+         self.button = None
+         self.mark_board = None
+@@ -359,6 +449,8 @@
+     def mark(self, board, frame):
+         if (self.mark_failed or board != self.mark_board or self.button is None
+                 or self.button[1:] != self.mark_anchor):
++            return "skip", {}
++        if self.mark_from_counter and self.balance != self.flag_total - len(self.flags):
+             return "skip", {}
+         pressed, x, y = self.button
+         if self.mark_target is not None:
+@@ -417,24 +509,30 @@
+                     if self.mark_board is not None:
+                         self.mark_failed = True
+                     self.grid = self.stable = self.board = None
++                    self.balance = self.flag_total = None
+                     self.size = original.size
+                 picture = original.convert("RGB")
+                 gray = np.asarray(picture.convert("L"), dtype=np.int16)
+             self.last_jpeg = bytes(obs.image)
+             if not self.opened:
+                 grid = opening_grid(gray)
++                balance = flag_balance(gray, grid) if grid is not None else None
+                 if grid is not None and self.grid == grid:
++                    if balance == self.balance and balance is not None and 0 <= balance < (len(grid.ys)-1)*grid.width:
++                        self.flag_total = balance
+                     self.opened = True
+                     self.last_jpeg = None
+                     return self.click(0, obs.frame)
+                 self.grid = grid
++                self.balance = balance
+                 return "skip", {}
+             self.board = read_cells(self.grid, picture, gray, read_number) if self.grid else None
++            self.balance = flag_balance(gray, self.grid) if self.board and self.flag_total is not None else None
+             self.button = flag_button(picture, gray, self.grid) if self.board else None
+             self.flags = visible_flags(self.grid, picture, self.board, self.button) if self.board else None
+             self.help = help_control(picture, gray, self.grid, read_number) if self.board else None
+         board = self.board
+-        seen = (board, self.flags, self.help, self.button)
++        seen = (board, self.flags, self.help, self.button, self.balance)
+         if self.stable != seen:
+             self.stable = seen
+             return "skip", {}
+@@ -455,10 +553,27 @@
+         if self.flags != self.confirmed_flags:
+             return "skip", {}
+         safe, mines = forced_squares(board, self.grid.width, self.confirmed_flags)
+-        if safe:
++        hidden = board.count(COVERED)
++        all_covered_are_mines = False
++        if self.flag_total is not None:
++            unflagged = hidden - len(self.flags)
++            remaining = self.flag_total - len(self.flags)
++            if (remaining < 0 or remaining > unflagged
++                    or self.balance is not None and self.balance != remaining):
++                return "skip", {}
++            if unflagged == remaining:
++                # At the total, reopening a square would contradict the counter.
++                # Require its current printed value before starting to mark.
++                if self.balance is None or not remaining:
++                    return "skip", {}
++                all_covered_are_mines = True
++            elif len(safe) > unflagged - remaining or len(mines) > self.flag_total:
++                return "skip", {}
++        if safe and not all_covered_are_mines:
+             return self.click(min(safe), obs.frame)
+-        if (mines - self.flags and len(mines) == board.count(COVERED)
+-                and self.button and not self.button[0]):
++        locally_complete = bool(mines - self.flags) and len(mines) == hidden
++        if (all_covered_are_mines or locally_complete) and self.button and not self.button[0]:
++            self.mark_from_counter = all_covered_are_mines and not locally_complete
+             self.mark_board = board
+             self.mark_anchor = self.button[1:]
+             return self.mark(board, obs.frame)

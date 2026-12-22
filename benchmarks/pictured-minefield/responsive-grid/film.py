@@ -57,7 +57,7 @@ class Camera:
         return None if "unknown" in board else board.count("open")
 
 
-def render(cameras, chapters, target):
+def render(cameras, chapters, target, *, caption_for=None):
     width, height = 1000, 686
     face = font(32)
     caption = font(22)
@@ -129,7 +129,9 @@ def render(cameras, chapters, target):
                     picture.paste(
                         shot, (x + (458 - size[0]) // 2, 153 + (446 - size[1]) // 2)
                     )
-                    if camera.ending and tick > camera.cutoff:
+                    if caption_for is not None:
+                        caption_text = caption_for(camera, tick, key)
+                    elif camera.ending and tick > camera.cutoff:
                         result = "Game over" if camera.ending == "loss" else "Unclassified ending"
                         caption_text = f"{result} · {camera.open_before_end} safe squares opened"
                     else:
