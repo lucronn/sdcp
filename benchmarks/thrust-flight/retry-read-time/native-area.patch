@@ -1,0 +1,23 @@
+--- a/mask_windows.c
++++ b/mask_windows.c
+@@ -108,7 +108,8 @@
+ int sdcp_components_v1(const uint8_t *mask, size_t length, int width, int height,
+                        int ink, int bounded, int32_t *boxes, int box_capacity) {
++    const size_t area_limit = bounded ? 262144 : 800 * 600;
+     if (!mask || !boxes || width < 1 || width > 1024 || height < 1 || height > 1024 ||
+         ink < 0 || ink > 255 || box_capacity < 1 ||
+-        length != (size_t)width * height || length > 262144) return -1;
++        length != (size_t)width * height || length > area_limit) return -1;
+     struct component_span spans[2][512];
+     struct component_span *previous = spans[0], *current = spans[1];
+--- a/mask_windows.py
++++ b/mask_windows.py
+@@ -141,6 +141,7 @@
+ def trace_components(mask, width, height, ink, *, bounded=False):
+     """Eight-connected boxes for one byte value. None asks the caller to use its fallback."""
++    area_limit = 262144 if bounded else 800 * 600
+     if (not isinstance(mask, bytes) or not 1 <= width <= 1024 or not 1 <= height <= 1024
+-            or len(mask) != width * height or len(mask) > 262144 or not 0 <= ink <= 255):
++            or len(mask) != width * height or len(mask) > area_limit or not 0 <= ink <= 255):
+         return None
+     trace = native_components()

@@ -1,5 +1,8 @@
 name: Verify the three thrust-flight courses
 on:
+  push:
+    branches: [main]
+    paths: ["benchmarks/thrust-flight/retry-read-time/**"]
   workflow_dispatch:
   release:
     types: [published]
@@ -7,7 +10,7 @@ permissions:
   contents: read
 jobs:
   verify:
-    if: github.event_name == 'workflow_dispatch' || contains(fromJSON('["thrust-flight-evidence", "thrust-release-timing", "single-opening-flight", "pictured-flight-retry", "flight-retry-keys", "delayed-flight-retry"]'), github.event.release.tag_name)
+    if: github.event_name != 'release' || contains(fromJSON('["thrust-flight-evidence", "thrust-release-timing", "single-opening-flight", "pictured-flight-retry", "flight-retry-keys", "delayed-flight-retry"]'), github.event.release.tag_name)
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -51,3 +54,8 @@ jobs:
       - name: Verify the delayed retry qualification and selected notebook
         if: github.event_name == 'workflow_dispatch' || github.event.release.tag_name == 'delayed-flight-retry'
         run: python benchmarks/thrust-flight/retry-keys/qualification/verify_qualified.py "$RUNNER_TEMP/delayed-flight-retry"
+      - name: Rebuild both prompt readers and verify the timed pictures and flight receipts
+        if: github.event_name != 'release'
+        run: |
+          if ! pkg-config --exists libjpeg; then sudo apt-get install -y libjpeg-dev; fi
+          python benchmarks/thrust-flight/retry-read-time/reproduce.py "$RUNNER_TEMP/retry-read-time"

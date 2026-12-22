@@ -10,6 +10,8 @@ I’m building a faster way for an AI agent to use a desktop. A model can spend 
 
 On Linux, SDCP gets window geometry and changed regions from the compositor and requests pixels when it needs to read an area. In a game that supplies only screenshots, a local reader measures what’s visible in the frame. In the racing comparison, GPT chooses the controls. In the maze and mining demos, the competition notebook chooses them with rules you can check against the replay.
 
+**Timing the retry prompt.** On the same flight pictures, 95% of retry checks finished within 6.06 ms, down from 9.59 ms. Both pilots made the same 224 moves in a fresh game. [Watch the comparison](https://lucronn.github.io/sdcp/#milestone-timing-the-retry-prompt)
+
 **Another gate after Game Over.** The previous pilot stayed on the loss screen. The retry pilot restarted and cleared another gate before time ran out. I released the delayed retry. [Watch them side by side](https://lucronn.github.io/sdcp/#milestone-another-gate-after-game-over)
 
 **A second flight.** The first retry reached the game a quarter-second after a crash. Nothing happened. At 2.25 seconds, both pilots restarted and cleared another gate. [Watch the new gate](https://lucronn.github.io/sdcp/#replay-c8ba7ba8af96dd6d?t=13.5) · [Both flights](https://lucronn.github.io/sdcp/#milestone-a-second-flight)
