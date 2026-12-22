@@ -1,0 +1,66 @@
+--- a/corridor.py
++++ b/corridor.py
+@@ -83,0 +84,12 @@
++def side_passage(heights):
++    """An end face cuts across the usual sloping side wall, away from the front wall."""
++    center = median(heights[18:23])
++    for direction, rays in (("ArrowRight", heights[20:]), ("ArrowLeft", heights[20::-1])):
++        outer = rays[-6:]
++        depth = median(outer)
++        if (.20 <= depth <= .73 and max(outer) - min(outer) < .06
++                and center < depth * .66 and rays[6] < depth - .09):
++            return direction
++    return None
++
++
+@@ -90,0 +103,5 @@
++        self.last_passage = None
++        self.branch_direction = None
++        self.branch_pulses = 0
++        self.next_turn_evidence = 0.
++        self.ignore_side_until = 0.
+@@ -101,0 +119,2 @@
++        if obs.elapsed_s < self.next_turn_evidence:
++            return "skip", {}
+@@ -104,0 +124,6 @@
++        edge = side_passage(heights) if obs.elapsed_s >= self.ignore_side_until else None
++        if edge and edge == self.last_passage and not self.turn and not self.branch_direction:
++            self.branch_direction = edge
++            self.branch_pulses = 0
++            self.blocked = 0
++        self.last_passage = edge
+@@ -105,0 +131 @@
++            self.branch_direction = None
+@@ -109,0 +136,9 @@
++        elif self.branch_direction is not None:
++            # Begin the turn, then acquire the next open direction from the new view.
++            if self.branch_pulses >= 4 and (center <= .54 or self.branch_pulses >= 12):
++                self.branch_direction = None
++                self.ignore_side_until = obs.elapsed_s + 2.4
++                key = "w"
++            else:
++                key = self.branch_direction
++                self.branch_pulses += 1
+@@ -128,0 +164,2 @@
++        if key.startswith("Arrow"):
++            self.next_turn_evidence = obs.elapsed_s + .32
+--- a/tests/test_corridor.py
++++ b/tests/test_corridor.py
+@@ -8 +8 @@
+-from corridor import floor_color, navigation_brief, profile, scene_bounds
++from corridor import floor_color, navigation_brief, profile, scene_bounds, side_passage
+@@ -36,0 +37,14 @@
++
++
++class SidePassageTests(unittest.TestCase):
++    def test_flat_end_face_at_the_edge(self):
++        side = [.12 + i*.025 for i in range(21)]
++        right = side[:15] + [.49] * 6
++        profile = side[::-1] + right[1:]
++        self.assertEqual(side_passage(profile), "ArrowRight")
++        self.assertEqual(side_passage(profile[::-1]), "ArrowLeft")
++
++    def test_straight_wall_and_flat_front_do_not_indicate_a_side_passage(self):
++        side = [.12 + i*.025 for i in range(21)]
++        self.assertIsNone(side_passage(side[::-1] + side[1:]))
++        self.assertIsNone(side_passage([.52] * 41))
