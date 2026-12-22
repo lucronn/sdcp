@@ -7,7 +7,7 @@ import importlib.util
 
 from PIL import Image, ImageDraw, ImageOps
 
-from score import report
+from score import HERE, read, report
 
 PARENT = Path(__file__).resolve().parents[1] / 'film.py'
 spec = importlib.util.spec_from_file_location('first_round_camera', PARENT)
@@ -21,14 +21,17 @@ def photo(path):
         return ImageOps.contain(original.convert('RGB'), (580, 498), Image.Resampling.LANCZOS)
 
 
-def film(root, dest):
-    cases=report(root)['cases']
+def film(root, dest, study=HERE):
+    cases=report(root,study)['cases']
+    layouts=read(study/'cases.json')['cases']
     title,label,body=camera.font(33,True),camera.font(22,True),camera.font(19)
     cmd=['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s','1280x720','-r','10',
          '-i','-','-an','-c:v','libx264','-pix_fmt','yuv420p','-crf','18','-preset','fast',
          '-movflags','+faststart',str(dest)]
     with Popen(cmd, stdin=PIPE) as enc:
-        for name,size in (('wide','960 × 800'),('narrow','440 × 760')):
+        for name,layout in layouts.items():
+            w,h=layout['viewport']
+            size=f'{w} × {h}'
             sides=[name+'-release',name+'-trial']
             cameras=[camera.samples(root/side) for side in sides]
             for tick in range(2,1197,2):
@@ -56,5 +59,6 @@ if __name__=='__main__':
     cli=ArgumentParser(description=__doc__)
     cli.add_argument('originals',type=Path)
     cli.add_argument('output',type=Path)
+    cli.add_argument('--study',type=Path,default=HERE)
     args=cli.parse_args()
-    film(args.originals,args.output)
+    film(args.originals,args.output,args.study)

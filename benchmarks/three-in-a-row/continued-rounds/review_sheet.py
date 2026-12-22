@@ -2,7 +2,7 @@
 from argparse import ArgumentParser
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont, ImageOps
-from score import CASES, representatives
+from score import HERE, read, representatives
 
 
 def sheet(root, name, target):
@@ -35,7 +35,9 @@ if __name__=='__main__':
     cli=ArgumentParser(description=__doc__)
     cli.add_argument('originals',type=Path)
     cli.add_argument('output',type=Path)
+    cli.add_argument('--study',type=Path,default=HERE)
     args=cli.parse_args()
     args.output.mkdir(exist_ok=True,parents=True)
-    for case in CASES:
-        sheet(args.originals,case,args.output)
+    for case,settings in read(args.study/'cases.json')['cases'].items():
+        for role in settings['order']:
+            sheet(args.originals,case+'-'+role,args.output)

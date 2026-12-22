@@ -1,0 +1,55 @@
+name: Verify photographed board standings
+on:
+  workflow_dispatch:
+    inputs:
+      study:
+        description: Recorded comparison
+        type: choice
+        options: [first, scale-check]
+        default: first
+      render:
+        description: Render all registered pairs at real speed
+        type: boolean
+        default: false
+permissions:
+  contents: read
+env:
+  STUDY: ${{ inputs.study == 'scale-check' && 'benchmarks/three-in-a-row/continued-rounds/scale-check' || 'benchmarks/three-in-a-row/continued-rounds' }}
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /benchmarks/three-in-a-row/film.py
+            /benchmarks/three-in-a-row/continued-rounds/
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Check the JPEGs, round transitions and score digits
+        run: |
+          set -eu
+          python -m pip install Pillow==13.0.0
+          originals="$RUNNER_TEMP/originals"
+          mkdir "$originals"
+          zstd -dc "$STUDY/camera.tar.zst" | tar -xf - -C "$originals"
+          tools=benchmarks/three-in-a-row/continued-rounds
+          python "$tools/score.py" "$originals" --study "$STUDY" > "$RUNNER_TEMP/results.json"
+          diff -u "$STUDY/results.json" "$RUNNER_TEMP/results.json"
+          python "$tools/counter_check.py" "$originals" --study "$STUDY" > "$RUNNER_TEMP/counter-changes.json"
+          diff -u "$STUDY/counter-changes.json" "$RUNNER_TEMP/counter-changes.json"
+      - name: Render the camera replay
+        if: inputs.render
+        run: |
+          if ! command -v ffmpeg >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y ffmpeg; fi
+          python benchmarks/three-in-a-row/continued-rounds/film.py "$RUNNER_TEMP/originals" "$RUNNER_TEMP/rounds.mp4" --study "$STUDY"
+          ffprobe -v error -show_entries stream=duration,codec_name,width,height -of json "$RUNNER_TEMP/rounds.mp4"
+      - uses: actions/upload-artifact@v6
+        if: inputs.render
+        with:
+          name: pictured-rounds-film
+          path: ${{ runner.temp }}/rounds.mp4
+          if-no-files-found: error

@@ -1,0 +1,72 @@
+"""Identify which pictured scoreboard counter changed after each round."""
+from argparse import ArgumentParser
+import json
+from pathlib import Path
+from PIL import Image
+from score import HERE, read, representatives
+
+
+def masks(file,layout):
+    xs,y=layout['score_x'],layout['score_y']
+    readings=[]
+    with Image.open(file) as image:
+        for x in xs:
+            patch=image.crop((x-32,y-14,x+32,y+15)).convert('L')
+            low,high=patch.getextrema()
+            if high-low<20:
+                raise ValueError(f'No legible score at {x}, {y}')
+            ink=patch.point([255 if v<(low+high)/2 else 0 for v in range(256)])
+            bounds=ink.getbbox()
+            if not bounds or not (5<=bounds[2]-bounds[0]<=54 and 8<=bounds[3]-bounds[1]<=26):
+                raise ValueError(f'Uncertain digit outline in {file.name}')
+            normalized=ink.crop(bounds).resize((32,28),Image.Resampling.BOX).point([0]*101+[255]*155)
+            readings.append(int.from_bytes(normalized.convert('1').tobytes(),'big'))
+    return readings
+
+
+def difference(a,b):
+    return (a ^ b).bit_count() / (a | b).bit_count()
+
+
+def verify(root,study):
+    config=read(study/'cases.json')['cases']
+    reviewed=read(study/'standings.json')
+    layout=read(study/'score-crops.json')
+    output={}
+    for case,settings in config.items():
+        geometry=layout[case]
+        for role in settings['order']:
+            name=case+'-'+role
+            path=root/name
+            panels,blanks=representatives(path)
+            assert len(panels)==len(reviewed[name])
+            record=[]
+            if panels:
+                frames=read(path/'pictures.json')
+                first=next(key for f in frames for t,key in f['recent'] if t==blanks[0])
+                previous=masks(path/'pictures'/(first+'.jpg'),geometry)
+                assert all(difference(previous[0],x)<.12 for x in previous[1:]), 'Initial digits differ'
+                score=[0,0,0]
+                for panel,annotation in zip(panels,reviewed[name],strict=True):
+                    assert panel['picture']==annotation['picture']
+                    current=masks(path/'pictures'/(panel['picture']+'.jpg'),geometry)
+                    diffs=[difference(a,b) for a,b in zip(previous,current,strict=True)]
+                    changed=sorted(range(3),key=diffs.__getitem__,reverse=True)
+                    top,second,_=changed
+                    if diffs[top]<.10 or diffs[second]>.10 or diffs[top]<3*diffs[second]:
+                        raise ValueError(f'Ambiguous scoreboard change in {name}, {panel["seconds"]} seconds: {diffs}')
+                    score[top]+=1
+                    assert score==annotation['score'],f'Camera counters disagree in {name}: {score}'
+                    record.append(dict(seconds=panel['seconds'],score=score.copy(),
+                                       differences=[round(d,4) for d in diffs],picture=panel['picture']))
+                    previous=current
+            output[name]=record
+    return output
+
+
+if __name__=='__main__':
+    cli=ArgumentParser(description=__doc__)
+    cli.add_argument('originals',type=Path)
+    cli.add_argument('--study',type=Path,default=HERE)
+    args=cli.parse_args()
+    print(json.dumps(verify(args.originals,args.study),indent=2))

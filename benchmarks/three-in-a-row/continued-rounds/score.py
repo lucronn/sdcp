@@ -9,7 +9,6 @@ from pathlib import Path
 from PIL import Image
 
 HERE = Path(__file__).resolve().parent
-CASES = ('wide-release','wide-trial','narrow-trial','narrow-release')
 CENTERS = {960: ((320,480,640),(252,412,572)), 440: ((82,220,357),(255,392,528))}
 
 
@@ -70,16 +69,18 @@ def representatives(path):
     return rows, blanks
 
 
-def episode(root, name, review):
+def episode(root, name, review, study, settings):
     path = root/name
     timing = read(path/'practice.json')
     raw = read(path/'gga_run_details.json')['per_game_results'][0]
     frames = read(path/'pictures.json')
     actions = [json.loads(line) for line in (path/'turns.jsonl').read_bytes().splitlines()]
-    role = name.split('-')[1]
-    assert timing['notebook_sha256'] == read(HERE/'builds.json')[role]['notebook']
+    role = name.rsplit('-',1)[1]
+    assert timing['notebook_sha256'] == read(study/'builds.json')[role]['notebook']
     assert not {'game_id','title','genre'}.intersection(frames[0]['info'])
-    assert 'Next Round' in frames[0]['info']['controls']
+    info=frames[0]['info']
+    assert 'Next Round' in info['controls'] and [info['width'],info['height']]==settings['viewport']
+    assert timing['practice_date']==settings['day'] and timing['practice_seed_salt']==settings['salt']
     cadence = raw['cadence_stats']
     assert len(frames) == len(actions) == raw['steps'] == cadence['replies'] == 299
     assert raw['status']=='ok' and raw['elapsed_s']==60 and raw['picture_stats']['drawn']==1200
@@ -125,16 +126,22 @@ def episode(root, name, review):
                 results=panels)
 
 
-def report(root):
-    reviews=read(HERE/'standings.json')
-    cases={name:episode(root,name,reviews[name]) for name in CASES}
+def report(root,study=HERE):
+    layouts=read(study/'cases.json')['cases']
+    reviews=read(study/'standings.json')
+    cases={}
+    for case,settings in layouts.items():
+        for role in settings['order']:
+            name=case+'-'+role
+            cases[name]=episode(root,name,reviews[name],study,settings)
     passed=all(cases[v+'-trial']['completed']>=3 and cases[v+'-trial']['losses']==0 and
-               cases[v+'-trial']['completed']>cases[v+'-release']['completed'] for v in ('wide','narrow'))
+               cases[v+'-trial']['completed']>cases[v+'-release']['completed'] for v in layouts)
     return dict(passed=passed,cases=cases)
 
 
 if __name__=='__main__':
     parser=ArgumentParser(description=__doc__)
     parser.add_argument('originals',type=Path)
+    parser.add_argument('--study',type=Path,default=HERE)
     args=parser.parse_args()
-    print(json.dumps(report(args.originals),indent=2))
+    print(json.dumps(report(args.originals,args.study),indent=2))
