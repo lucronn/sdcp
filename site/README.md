@@ -8,6 +8,8 @@ The homepage features the first new recording in the newest milestone with foota
 
 Bookmark the [latest milestone](https://lucronn.github.io/sdcp/#latest) or the [latest replay](https://lucronn.github.io/sdcp/#latest-replay) to follow new publications. Individual journal and replay links still point to their original evidence.
 
+[Watch a demo](https://lucronn.github.io/sdcp/#demos) opens three short introductions to the project. Each uses the existing replay, measured duration and milestone in the catalog. The Pages build plays each selection in Chrome at phone and desktop widths.
+
 To link a score or a decision inside a video, add its start time in seconds to the recording link in `PROGRESS.md`, as in `run.mp4#t=382`. Readers can follow or copy that link to open the player at the recorded moment. The gallery still lists the full recording once.
 
 Check in an MP4, WebM, MOV, M4V or GIF, or publish one as a GitHub release asset. The gallery includes all of them, even recordings that have yet to be linked from the journal. Link a recording from a milestone to associate the two explicitly. Release copies with the same SHA-256 as a tracked file share one gallery entry. The build checks the release downloads and generates a still preview for every recording. Browser-compatible release assets play directly from GitHub Releases. Pages hosts the checked-in recordings, any converted copies and all posters.

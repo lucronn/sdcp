@@ -1,6 +1,6 @@
 # SDCP · Semantic Draw Call Projection
 
-[Open the progress tracker](https://lucronn.github.io/sdcp/) · [Latest milestone](https://lucronn.github.io/sdcp/#latest) · [Latest replay](https://lucronn.github.io/sdcp/#latest-replay) · [Browse all replays](https://lucronn.github.io/sdcp/#replays) · [Follow milestone updates (Atom)](https://github.com/lucronn/sdcp/commits/main/PROGRESS.md.atom)
+[Open the progress tracker](https://lucronn.github.io/sdcp/) · [Watch a demo](https://lucronn.github.io/sdcp/#demos) · [Latest milestone](https://lucronn.github.io/sdcp/#latest) · [Latest replay](https://lucronn.github.io/sdcp/#latest-replay) · [Browse all replays](https://lucronn.github.io/sdcp/#replays) · [Follow milestone updates (Atom)](https://github.com/lucronn/sdcp/commits/main/PROGRESS.md.atom)
 
 [Watch one contest notebook play all four public games](https://lucronn.github.io/sdcp/#milestone-one-notebook-four-public-games) · [Download the selected contest notebook](https://github.com/lucronn/sdcp/releases/latest/download/sdcp-contest.ipynb) · [Notebook releases](https://github.com/lucronn/sdcp/releases)
 

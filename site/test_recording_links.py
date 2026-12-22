@@ -51,7 +51,7 @@ class RecordingLinks(unittest.TestCase):
                     entries=[entry["id"]], poster="rows.jpg", url="rows.mp4", original="rows.mp4")
         with TemporaryDirectory() as tmp:
             root = Path(tmp)
-            render_site(root, [entry], [film], [], [], "abc123")
+            render_site(root, [entry], [film], [], [], "abc123", demos={film["key"]: "Watch the demo"})
             page = Document()
             page.feed((root / "index.html").read_text())
             exported = json.loads((root / "catalog.json").read_text())

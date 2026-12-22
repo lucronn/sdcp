@@ -25,6 +25,11 @@ SITE = ROOT / "site"
 REPO = "lucronn/sdcp"
 GH = "https://github.com/" + REPO
 VIDEO = {".mp4", ".webm", ".mov", ".m4v", ".gif"}
+SELECTED_DEMOS = {
+    "media/practice-demos/vision-agent-race/same-race-two-drivers.mp4": "GPT and SDCP drive the same track",
+    "benchmarks/four-games/released-notebook/four-games.mp4": "One notebook plays four contest games",
+    "media/desktop-demos/fixture/sdcp-demo.mp4": "Three clicks on a Linux desktop",
+}
 MD = MarkdownIt("commonmark", {"html": False}).enable("table")
 
 
@@ -424,9 +429,20 @@ def featured_recording(entries, records):
     return next(iter(records.values()), None)
 
 
-def render_site(out, entries, media, milestones, issues, commit):
+def render_site(out, entries, media, milestones, issues, commit, *, demos=SELECTED_DEMOS):
     e = escape
     records = {m["id"]: m for m in media}
+    by_path = {m["key"]: m for m in media}
+    demo_links = []
+    for path, label in demos.items():
+        film = by_path.get(path)
+        if not film or not film["entries"]:
+            raise ValueError(f"Selected demo needs a recording and a milestone: {path}")
+        demo_links.append(
+            f'<a href="#{film["id"]}" data-play="{film["id"]}">'
+            f'<img src="{e(film["poster"])}" alt="" width="96" height="54">'
+            f'<span><b>{e(label)}</b><small>{tstamp(film["seconds"])}</small></span></a>'
+        )
     details = []
     for entry in entries:
         n = len(entry["recordings"])
@@ -512,6 +528,7 @@ def render_site(out, entries, media, milestones, issues, commit):
     (out / "catalog.json").write_text(data)
     index = Template((SITE / "index.template.html").read_text()).substitute(
         feature=feature_markup,
+        demos="".join(demo_links),
         latest_id=entries[0]["id"],
         latest=e(entries[0]["title"]),
         milestones="".join(details),

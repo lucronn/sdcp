@@ -222,6 +222,43 @@ button {
 .featured:hover .feature-caption {
   background: #294653;
 }
+.demos {
+  padding-top: 24px;
+}
+.demos h2 {
+  margin: 0 0 10px;
+  font: 600 1.4rem/1.2 var(--display);
+}
+.demos > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
+  gap: 12px 24px;
+}
+.demos a {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  color: var(--ink);
+  text-decoration: none;
+}
+.demos a:hover b, .demos a:focus-visible b {
+  text-decoration: underline;
+}
+.demos img {
+  flex: none;
+  object-fit: contain;
+  border-radius: 4px;
+  background: var(--ink);
+}
+.demos b, .demos small {
+  display: block;
+  line-height: 1.3;
+}
+.demos small {
+  margin-top: 3px;
+  color: var(--sub);
+  font-variant-numeric: tabular-nums;
+}
 .journal {
   padding-block: 24px 48px;
   min-height: 380px;

@@ -84,6 +84,28 @@ def check_bookmarks(page, url):
     assert page.evaluate("location.hash") == "#latest-replay"
 
 
+def check_selected_demos(page, url):
+    page.goto(url + "#demos", wait_until="domcontentloaded")
+    page.locator('[data-section="milestones"][aria-current]').wait_for()
+    demos = page.locator("#demos a[data-play]").all()
+    assert demos, "The homepage has no selected demonstrations"
+    for link in demos:
+        recording = link.get_attribute("data-play")
+        assert link.get_attribute("href") == "#" + recording
+        link.click()
+        page.wait_for_function("""id => {
+            const video = document.querySelector('dialog[open] video');
+            return location.hash === '#' + id && video?.videoWidth > 0 && video.currentTime > 0;
+        }""", arg=recording)
+        evidence = page.locator('#player-links a[href^="#milestone-"]').first
+        target = evidence.get_attribute("href")
+        assert page.locator(f'{target} a[data-play="{recording}"]').count(), target
+        page.locator("#close").click()
+        page.wait_for_function("location.hash === '#demos' && !document.querySelector('dialog[open]')")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
+    print("Played", len(demos), "selected demonstrations with links to their milestones")
+
+
 def check_recorded_moment(page, url):
     cue = page.locator('details a[data-play][href*="?t="]').first
     if not cue.count():
@@ -171,6 +193,7 @@ def check(target):
             check_recorded_moment(page, url)
             check_working_footage(page, url)
             check_bookmarks(page, url)
+            check_selected_demos(page, url)
             assert not requests, requests
             print(f"{width}px: searched the journal and played the feature and {count} latest recordings without requesting the catalog")
             page.close()
