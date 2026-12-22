@@ -1,0 +1,41 @@
+name: Play the anonymous mining game on native Linux
+on:
+  workflow_dispatch:
+  push:
+    branches: ['study/pictured-mining']
+    paths:
+      - 'benchmarks/pictured-mining/identity.json'
+      - '.github/workflows/pictured-mining.yml'
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 17
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /benchmarks/pictured-mining/
+            /benchmarks/flight-briefs/trial.ipynb
+            /benchmarks/submission-output/public-roster/hosted-linux/prepare.py
+            /benchmarks/submission-output/public-roster/hosted-linux/inputs.json
+            /benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
+            /benchmarks/unfamiliar-paddle/play.py
+            /benchmarks/animated-number-merge/pack_game.py
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install practice dependencies
+        run: |
+          python -m pip install -r benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
+          python -m playwright install --only-shell chromium
+      - name: Play both notebooks on the same course
+        run: python -u benchmarks/pictured-mining/linux.py "$RUNNER_TEMP/mining"
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: native-mining-games
+          path: ${{ runner.temp }}/mining/captures
+          if-no-files-found: error

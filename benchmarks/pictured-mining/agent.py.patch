@@ -1,0 +1,87 @@
+--- a/agent.py
++++ b/agent.py
+@@ -3072,6 +3072,31 @@
+     return all(word in goal for word in ('core', 'dig', 'build')) and 'hover' in controls
+ 
+ 
++@lru_cache(maxsize=32)
++def supports_cave_controls(controls, goal):
++    """Match the bindings the cave player actually uses to dig and purchase."""
++    if not (re.search(r'\b(?:core|base|settlement)\b', goal) and
++            re.search(r'\b(?:surviv\w*|alive|standing)\b', goal) and
++            re.search(r'\b(?:stone|resources|generators?|factor(?:y|ies))\b', goal)):
++        return False
++    prohibited = r"\b(?:never|do not|don't|must not|cannot|can't)\s+(?:dig|mine|excavate|build|construct|place|press|click)\b"
++    if re.search(prohibited, controls + ' ' + goal):
++        return False
++    clauses = re.split(r'[.!?;]|\bbut\b|,\s*(?=(?:use\s+)?(?:left|right|primary|secondary)\b)', controls)
++    primary = r'\b(?:left[- ]click|(?:primary|left)(?: mouse)? button)\b'
++    dig = r'\b(?:dig|mine|mining|excavat\w*)\b'
++    tile = r'\b(?:rock|block|stone|tile)s?\b'
++    site = r'\b(?:building spots?|construction sites?|build sites?|factor(?:y|ies)|worksites?)\b'
++    point = r'\b(?:hover(?:ing)?|point(?:ing|er)?|cursor)\b'
++    keys = r'\bq\W+w\W+e\W+(?:or\W+)?r\b'
++    place = keys + r'(?:\s+keys?)?\s+to\s+(?:place|build|install|construct|buy)\b'
++    choose = r'\b(?:choose|select)\s+(?:with|using)\s+(?:the\s+)?' + keys + r'(?:\s+keys?)?\s*$'
++    return (any(re.search(primary, c) and re.search(dig, c) and re.search(tile, c)
++                and not re.search(r'\b(?:right|secondary)\b', c) for c in clauses)
++            and any(re.search(site, c) and re.search(point, c)
++                    and (re.search(place, c) or re.search(choose, c)) for c in clauses))
++
++
+ def cave_band_rows(height, top, bottom):
+     period = 540 // gcd(height, 540)
+     first = top // period * period
+@@ -3832,7 +3857,7 @@
+             order.delivered = True
+             order.pointer_frame = frame
+ 
+-    def decide(self, obs):
++    def decide(self, obs, *, require_match=False):
+         now = obs.elapsed_s
+         order = self.order
+         if order and order.action == 'dig' and order.frame is not None and now - order.time <= 1.6:
+@@ -3840,7 +3865,6 @@
+         inspecting = self.order is not None and self.order.action == 'inspect'
+         if now <= self.last or not inspecting and now - self.last < .39:
+             return 'skip', {}
+-        self.last = now
+         order = self.order
+         waiting_on_balance = bool(self.active and order and (
+             order.action == 'dig' and now - order.time < self.dig_wait or
+@@ -3868,10 +3892,13 @@
+             return tool, {'x': round(point[0] * obs.info['width'] / 960),
+                           'y': round(point[1] * obs.info['height'] / 540)}
+         values = self.read_balances(image)
++        button = cave_menu(image) if values is None else None
++        if require_match and button is None and (values is None or not self.active and None in values):
++            return None
++        self.last = now
+         if values is None:
+             if read_reach:
+                 order.unreachable_frame = None
+-            button = cave_menu(image)
+             if button is None:
+                 return 'skip', {}
+             if self.active:
+@@ -6516,14 +6543,16 @@
+             self.unfamiliar = UnfamiliarGame()
+         consecutive = .15 <= obs.elapsed_s - self.elapsed <= .25
+         self.elapsed = obs.elapsed_s
+-        if cave_brief(obs.info):
+-            return Action(*self.cave.decide(obs))
++        controls = str(obs.info.get('controls', '')).lower()
++        goal = str(obs.info.get('description', '')).lower()
++        if supports_cave_controls(controls, goal):
++            cave = self.cave.decide(obs, require_match=not cave_brief(obs.info))
++            if cave is not None:
++                return Action(*cave)
+         if dungeon_brief(obs.info):
+             return self.dungeon.step(obs)
+         if line_race_brief(obs.info):
+             return race_action(obs, self.race_scroll)
+-        controls = str(obs.info.get('controls', '')).lower()
+-        goal = str(obs.info.get('description', '')).lower()
+         if possible_road_brief(controls, goal):
+             race = race_action(obs, self.race_scroll, require_match=True)
+             if race is not None:
