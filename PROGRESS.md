@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Ten minutes following distant walls in April
+
+The ten-minute April game delivered 11,988 pictures. The player answered 2,997 of 2,999 turns and recorded 0 action errors. The camera showed green in 92 frames. Arrival requires a finish check. The first minute shared 142 matching decisions and 130 matching pictures with its earlier short run. [Game record](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/full-strip-april.json) · [Original game and notebook](https://github.com/lucronn/sdcp/releases/download/first-person-maze-practice/full-strip-april.tar.zst)
+
 ## Reaching the same October maze junction 22.4 seconds earlier
 
 The two players followed the same first 22 steps. The camera matched at 19 arrivals. On step 21, the earlier player arrived at **57 seconds** and the player that remembered the side walls arrived at **34.6 seconds**.
