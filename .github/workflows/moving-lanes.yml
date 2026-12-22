@@ -6,7 +6,7 @@ on:
         description: Crossing notebook to verify
         default: monochrome
         type: choice
-        options: [monochrome, four-frogs-stock, river-edges, fast-steering]
+        options: [monochrome, four-frogs-stock, river-edges, fast-steering, packed-motion]
 permissions:
   contents: read
 jobs:
@@ -14,12 +14,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        case: ${{ fromJSON(endsWith(inputs.study, '-stock') && '["stock"]' || '["a","b","stock"]') }}
+        case: ${{ fromJSON(inputs.study == 'packed-motion' && '["a","b","stock","motion"]' || endsWith(inputs.study, '-stock') && '["stock"]' || '["a","b","stock"]') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
       CASE: ${{ matrix.case }}
-      STUDY_DIR: ${{ inputs.study == 'fast-steering' && 'benchmarks/moving-lanes/transfer/open-bays/combined' || inputs.study == 'river-edges' && 'benchmarks/moving-lanes/transfer/river-edges' || inputs.study == 'four-frogs-stock' && 'benchmarks/moving-lanes/transfer/multiple-frogs' || 'benchmarks/moving-lanes' }}
+      STUDY_DIR: ${{ inputs.study == 'packed-motion' && 'benchmarks/moving-lanes/transfer/packed-motion' || inputs.study == 'fast-steering' && 'benchmarks/moving-lanes/transfer/open-bays/combined' || inputs.study == 'river-edges' && 'benchmarks/moving-lanes/transfer/river-edges' || inputs.study == 'four-frogs-stock' && 'benchmarks/moving-lanes/transfer/multiple-frogs' || 'benchmarks/moving-lanes' }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -46,8 +46,11 @@ jobs:
           python -m playwright install --only-shell chromium
           pkg-config --exists libjpeg || sudo apt-get install -y libjpeg-dev
       - name: Play the registered pair
-        if: matrix.case != 'stock'
+        if: matrix.case == 'a' || matrix.case == 'b'
         run: python benchmarks/moving-lanes/hosted.py "$CASE" "$RUNNER_TEMP/crossing" --study "$STUDY_DIR"
+      - name: Measure the lane reader on the three original color-game cameras
+        if: matrix.case == 'motion'
+        run: python benchmarks/moving-lanes/transfer/packed-motion/linux.py "$RUNNER_TEMP/crossing"
       - name: Check both installed suites, two save layouts and the stock games
         if: matrix.case == 'stock'
         run: python benchmarks/pictured-minefield/responsive-grid/stock.py "$RUNNER_TEMP/crossing" --study "$STUDY_DIR"
@@ -61,6 +64,8 @@ jobs:
             for item in pair/release-tests.log pair/trial-tests.log saves stock comparison.json; do
               if [ -e "$item" ]; then files+=("$item"); fi
             done
+          elif [ "$CASE" = motion ] && [ -d motion ]; then
+            files=(motion)
           elif [ -d cameras ]; then
             files=(cameras)
           fi

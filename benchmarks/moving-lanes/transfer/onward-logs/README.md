@@ -15,3 +15,11 @@ Both first games filled **one bay at 33.6 seconds**. The revised player stepped 
 At **43.6 seconds**, the frog was 6% of the way across the screen from the left. The last pair of logs that overlapped enough for a forward hop was at the far right, starting at 97%. Across the remaining **231 decisions** in each game, those two rows showed no sufficiently wide overlap anywhere on screen. Both rows were readable on every decision after the first home. [Two annotated original pictures](last-july-overlap.jpg) · [Overlap measurements](july-overlap.json) · [Registered ten-minute comparison](https://github.com/lucronn/sdcp/issues/143#issuecomment-7967336316)
 
 To reproduce the short July comparison, run `python score_pair.py /path/to/extracted-originals july --check july.json`. To measure the platforms on the two games, run `python log_overlap.py /path/to/reader-source /path/to/extracted-originals july.json`.
+
+## May
+
+Both first players filled all five bays. The earlier build won at 86.4 seconds and received all 449 turns. The revision won at 75.0 seconds and missed the turn at 0.4 seconds. On each player's exact recording, the other notebook reproduced every move. These two games show that both versions can win May. [Both scorecards](may.json) · [Cross-replay on both cameras](may-cross-replay.json) · [Earlier original](https://github.com/lucronn/sdcp/releases/download/moving-lanes-evidence/combined-steering-may.tar.zst) · [Revised original](https://github.com/lucronn/sdcp/releases/download/moving-lanes-evidence/onward-may.tar.zst) · [Revised checksum](may-archive.json)
+
+## Unseen August traffic
+
+All four road lanes differed from July before the first possible move. Both notebooks got **three frogs home**, at **13.0, 39.8 and 53.8 seconds**. The fourth reached the last river lane. The earlier player received 448 turns and the revision received all 449. Every shared move matched. The onward-log revision remains an experiment. [August originals](https://github.com/lucronn/sdcp/releases/download/moving-lanes-evidence/onward-august.tar.zst) · [Both scorecards](august.json) · [Opening traffic](august-opening.json) · [Archive checksum](august-archive.json)

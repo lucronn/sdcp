@@ -2,6 +2,14 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Reading the same river with 18–33% less decision CPU
+
+The latest experiment compares the movement of logs and cars using packed pixel strips. On three original 90-second recordings, full decision CPU fell **25.7% on May**, **32.6% on July** and **18.1% on August**. It returned all **1,346 original moves** and the same **9,045 motion readings**. Each game was measured five times per version on an Apple M4. [Watch the lane measurement](benchmarks/moving-lanes/transfer/packed-motion/river-motion.mp4#t=2.5) · [Timing samples, source and tests](benchmarks/moving-lanes/transfer/packed-motion/)
+
+The five-bay notebook is now the selected release. It won its own first May game at **86.4 seconds**, crossed both native Ubuntu layouts at **9.25 seconds**, and matched all 596 short stock-game controls and pictures. Both save layouts passed, and its released source rebuilt the notebook and passed 644 tests. [Download the selected release](https://github.com/lucronn/sdcp/releases/tag/five-bay-crossing) · [Original qualification records](benchmarks/moving-lanes/transfer/open-bays/combined/)
+
+The separate log-choice experiment filled **5 of 5 on May, 1 of 5 on July and 3 of 5 on unseen August**. The earlier player filled the same bays on each course. On August they made the same move on all 448 shared turns. [Six live games and originals](benchmarks/moving-lanes/transfer/onward-logs/)
+
 ## The same picture, two different finishes
 
 Both players got four frogs home on the March course. At **85.8 seconds** the earlier player went up and the revised player went left. The revised player filled the last bay at **116.8 seconds**. The earlier game ended at **130.65 seconds** with one bay empty. The two cameras match for the first 1,720 pictures. [Watch the 13-second comparison](benchmarks/moving-lanes/transfer/open-bays/full-clock/the-fifth-frog.mp4#t=0.1) · [Jump to the fifth landing](benchmarks/moving-lanes/transfer/open-bays/full-clock/the-fifth-frog.mp4#t=9) · [Originals and scorecard](benchmarks/moving-lanes/transfer/open-bays/full-clock/)
