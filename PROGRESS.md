@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Selecting the connected-log river player
+
+The combined notebook is now the selected release. It filled **3 of 5 bays** on the July river. Each native Ubuntu crossing preserved all 149 controls and 596 pictures. The four stock games kept all 596 controls and pictures, both save layouts passed, and the released source rebuilt the notebook and passed 649 tests. [Download the release](https://github.com/lucronn/sdcp/releases/tag/connected-river-logs) · [Ubuntu run](https://github.com/lucronn/sdcp/actions/runs/51173870103) · [First July game and native reports](https://github.com/lucronn/sdcp/tree/main/benchmarks/moving-lanes/transfer/packed-onward)
+
 ## The faster river reader plays its own full July game
 
 The combined notebook filled **3 of 5 bays** on its first full July practice game. The camera confirmed the landings at 33.6, 173, 229 seconds. It answered 2,991 of 2,999 decisions, missed 8 and recorded 0 action errors. A second score from the publicly downloaded game and notebook reproduced these results. [Full scorecard](https://github.com/lucronn/sdcp/blob/main/benchmarks/moving-lanes/transfer/packed-onward/first-live-july.json) · [Original game](https://github.com/lucronn/sdcp/releases/download/moving-lanes-evidence/full-packed-onward-july.tar.zst)
