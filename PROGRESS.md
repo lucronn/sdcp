@@ -2,6 +2,20 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Ten minutes on the July river
+
+The five-bay release filled **1 of 5 bays** and answered 2,999 of 2,999 decisions. The camera showed Game Over at 112.05 seconds. No further sufficiently wide overlap was visible on the measured decision pictures after 43.6 seconds. In the common 90-second prefix, 449 of 449 shared moves and 1,796 of 1,796 shared pictures matched its own short run.
+
+The alternative log-choice player filled **3 of 5 bays** and answered 2,997 of 2,999 decisions. The camera showed Game Over at 249 seconds. The next sufficiently wide overlap between the two middle log rows appeared at 162.4 seconds. The frog was first on a connected log at 165.4 seconds after the earlier window. In the common 90-second prefix, 447 of 447 shared moves and 1,788 of 1,788 shared pictures matched its own short run. [Both scorecards](benchmarks/moving-lanes/transfer/onward-logs/full-july.json) · [Original games](https://github.com/lucronn/sdcp/releases/download/moving-lanes-evidence/full-onward-july.tar.zst)
+
+## Three frogs home on the July river
+
+At 90 seconds, both players had one frog home. On the full clock, the earlier player lost at 1:52. The revision chose a log that connected to the next lane and got frogs home at **2:53 and 3:49**, for **3 of 5**. Its game ended at 4:09. The revised run missed two of 2,999 decision slots and had zero action errors. [Watch the 12-second side-by-side](benchmarks/moving-lanes/transfer/onward-logs/the-next-log.mp4#t=0.1) · [Full practice study](benchmarks/moving-lanes/transfer/onward-logs/)
+
+## The maze player stops turning in circles
+
+On April, its longest stretch without walking fell from **50 to 11 seconds**. Three original photographs show it moving toward the same wall after the turn. On a fresh June maze every move matched the previous player. Neither found the exit. A separate change cut median decision CPU by **50% on April and 47% on June** on Mac, preserving all 598 moves. [See the step](benchmarks/first-person-maze/walking-again.jpg) · [Both games and measurements](benchmarks/first-person-maze/#walking-again-after-a-repeated-turn)
+
 ## Turning at the pictured side passage
 
 On February, both notebooks opened on the same JPEG. The first changed shared move came at 2.2 seconds (w to ArrowRight). The earlier player answered 299 of 299 decisions and the revision answered 299. Neither saw a green exit in the delivered frames.
