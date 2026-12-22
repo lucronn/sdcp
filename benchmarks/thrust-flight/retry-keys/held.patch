@@ -1,0 +1,93 @@
+--- a/thrust_flight.py
++++ b/thrust_flight.py
+@@ -187 +187 @@
+-    def __init__(self, key, restart=None):
++    def __init__(self, key, restart=None, *, neutral_retry=False):
+@@ -194,0 +195,2 @@
++        self.neutral_retry = neutral_retry
++        self.retry_ready_at = None
+@@ -205,0 +208 @@
++            self.retry_ready_at = None
+@@ -211 +214 @@
+-        if previous is not None and 0 < now - previous[0] <= 0.45 and all(
++        stable = previous is not None and 0 < now - previous[0] <= 0.45 and all(
+@@ -214,4 +217,14 @@
+-        ):
+-            self.last, self.flew, self.retry_sent = None, False, True
+-            return "press_key", {"key": self.restart}
+-        return None
++        )
++        if not stable:
++            self.retry_ready_at = None
++            return None
++        held = self.key in obs.held.get("keys", ())
++        if self.retry_ready_at is None:
++            self.retry_ready_at = now + 1.0
++            if self.neutral_retry and held:
++                return "key_up", {"key": self.key}
++        if now < self.retry_ready_at or (self.neutral_retry and held):
++            return "skip", {}
++        self.last, self.flew, self.retry_sent = None, False, True
++        self.retry_ready_at = None
++        return "press_key", {"key": self.restart}
+--- a/tests/test_thrust_flight.py
++++ b/tests/test_thrust_flight.py
+@@ -28,2 +28 @@
+-    def test_one_request_needs_motion_and_two_fresh_matching_pictures(self):
+-        pilot = ThrustFlight("w", "Enter")
++    def test_persistent_prompt_with_and_without_a_held_thrust_key(self):
+@@ -31,3 +30,29 @@
+-        obs = SimpleNamespace(info={"width": 600}, image=b"jpeg", elapsed_s=0)
+-        words = {"enter": (0.4, 0.5), "to retry": (0.55, 0.5)}
+-        def look(t):
++        for neutral in (True, False):
++            pilot = ThrustFlight("w", "Enter", neutral_retry=neutral)
++            obs = SimpleNamespace(info={"width": 600}, image=b"jpeg", elapsed_s=0,
++                                  held={"keys": ["w"]})
++            words = {"enter": (0.4, 0.5), "to retry": (0.55, 0.5)}
++            def look(t):
++                obs.elapsed_s = t
++                return pilot.retry(obs, lambda data, w: image, lambda im, word: words.get(word))
++            self.assertIsNone(look(1))
++            pilot.flew = True
++            self.assertIsNone(look(2))
++            self.assertIsNone(look(3))
++            self.assertEqual(look(3.2), ("key_up", {"key":"w"}) if neutral else ("skip", {}))
++            for t in (3.4, 3.6, 3.8, 4.0):
++                self.assertEqual(look(t), ("skip", {}))
++            if neutral:
++                self.assertEqual(look(4.2), ("skip", {}))
++                obs.held["keys"] = []
++            self.assertEqual(look(4.4), ("press_key", {"key": "Enter"}))
++            self.assertIsNone(pilot.last)
++            self.assertEqual(look(4.6), ("skip", {}))
++
++    def test_lost_prompt_cancels_a_scheduled_retry(self):
++        pilot = ThrustFlight("w", "Space", neutral_retry=True)
++        pilot.flew = True
++        obs = SimpleNamespace(info={"width": 600}, image=b"jpeg", held={"keys":[]}, elapsed_s=0)
++        im = Image.new("RGB", (600, 400))
++        words = {"space": (0.4,0.5), "to retry": (0.55,0.5)}
++        for t in (1, 1.2, 1.4):
+@@ -35,16 +60,5 @@
+-            return pilot.retry(obs, lambda data, w: image, lambda im, word: words.get(word))
+-        self.assertIsNone(look(1))
+-        pilot.flew = True
+-        self.assertIsNone(look(2))
+-        self.assertIsNone(look(3))
+-        self.assertEqual(look(3.2), ("press_key", {"key": "Enter"}))
+-        self.assertIsNone(pilot.last)
+-        self.assertEqual(look(3.4), ("skip", {}))
+-        self.assertEqual(look(3.6), ("skip", {}))
+-        key = words.pop("enter")
+-        self.assertIsNone(look(4))
+-        pilot.flew = True
+-        self.assertIsNone(look(4.4))
+-        words["enter"] = key
+-        self.assertIsNone(look(5))
+-        self.assertEqual(look(5.2), ("press_key", {"key": "Enter"}))
++            pilot.retry(obs, lambda *unused: im, lambda _, key: words.get(key))
++        self.assertIsNotNone(pilot.retry_ready_at)
++        obs.elapsed_s = 1.6
++        self.assertIsNone(pilot.retry(obs, lambda *unused: im, lambda *_: None))
++        self.assertIsNone(pilot.retry_ready_at)

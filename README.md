@@ -10,7 +10,9 @@ I’m building a faster way for an AI agent to use a desktop. A model can spend 
 
 On Linux, SDCP gets window geometry and changed regions from the compositor and requests pixels when it needs to read an area. In a game that supplies only screenshots, a local reader measures what’s visible in the frame. In the racing comparison, GPT chooses the controls. In the maze and mining demos, the competition notebook chooses them with rules you can check against the replay.
 
-**The key went through.** The plane read “Press Space to retry” and pressed Space. The organizer accepted the key. The next 268 pictures still said Game Over. [Watch the side-by-side](https://lucronn.github.io/sdcp/#milestone-the-key-went-through)
+**A second flight.** The first retry reached the game a quarter-second after a crash. Nothing happened. At 2.25 seconds, both pilots restarted and cleared another gate. [Watch the new gate](https://lucronn.github.io/sdcp/#replay-c8ba7ba8af96dd6d?t=13.5) · [Both flights](https://lucronn.github.io/sdcp/#milestone-a-second-flight)
+
+**The key went through.** The plane read “Press Space to retry” and pressed Space. The organizer accepted the key. The next 268 pictures still said Game Over. [Watch the earlier side-by-side](https://lucronn.github.io/sdcp/#milestone-the-key-went-through)
 
 **Ten pixels below the rim.** I tried saving room for the sixth gate. The trial hit the first one in 10.95 seconds. The released pilot cleared five. [Watch the two flights](https://lucronn.github.io/sdcp/#milestone-ten-pixels-below-the-rim)
 

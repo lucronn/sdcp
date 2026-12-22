@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## A second flight
+
+Pressing Space a quarter-second after the crash did nothing. Two pilots tried again **2.25 seconds** after the same crash. One held the climb key. One let go. Both got another flight, both went from 0 to 28 points, and both cleared one more gate before time ran out. [Watch the side-by-side](benchmarks/thrust-flight/retry-keys/a-second-flight.mp4) · [See the keyboard reports](benchmarks/thrust-flight/retry-keys/a-second-flight.mp4#t=6.1) · [Watch the new gate](benchmarks/thrust-flight/retry-keys/a-second-flight.mp4#t=13.5)
+
+Both cleared five gates in the first flight and one in the second. I put the simpler version into release qualification. [Full flight with W held](https://github.com/lucronn/sdcp/releases/download/flight-retry-keys/october-held-retry.mp4) · [Full flight with W released](https://github.com/lucronn/sdcp/releases/download/flight-retry-keys/october-neutral-retry.mp4) · [Camera evidence and controls](benchmarks/thrust-flight/retry-keys/) · [Follow qualification](https://github.com/lucronn/sdcp/issues/119)
+
 ## The key went through
 
 The plane crashed after five gates. This time it read “Press Space to retry” and pressed Space. The organizer received the key a quarter-second after the crash. All **268 remaining pictures** still said Game Over. I kept the released pilot. [Watch both flights](benchmarks/thrust-flight/pictured-retry/the-key-went-through.mp4) · [Jump to the key receipt](benchmarks/thrust-flight/pictured-retry/the-key-went-through.mp4#t=9.6)
