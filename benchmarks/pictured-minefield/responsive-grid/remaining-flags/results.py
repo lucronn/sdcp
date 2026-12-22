@@ -70,10 +70,16 @@ def score_actions(folder, score):
 
 
 def study_headings():
-    witness = json.loads((HERE/"calibration/witness.json").read_bytes())
-    data = (HERE/"calibration"/witness["image"]).read_bytes()
-    assert witness["transcription"] == "YOU WIN!" and sha256(data).hexdigest() == witness["sha256"]
-    return [("win", letters(rgb(data), witness["board_top"]))]
+    references = []
+    for folder, outcome, printed in (
+        ("calibration", "win", "YOU WIN!"),
+        ("fresh", "loss", "BOOM! Game Over!"),
+    ):
+        witness = json.loads((HERE / folder / "witness.json").read_bytes())
+        data = (HERE / folder / witness["image"]).read_bytes()
+        assert witness["transcription"] == printed and sha256(data).hexdigest() == witness["sha256"]
+        references.append((outcome, letters(rgb(data), witness["board_top"])))
+    return references
 
 
 def compare_pair(case, captures, ids, readers, cases):
