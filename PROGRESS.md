@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Checking the combined maze notebook against the stock games
+
+On native Ubuntu, the combined notebook passed 693 tests, both organizer save layouts, and all four stock games. Each of the 596 controls and each of the 596 camera pictures matched the released notebook. The packaged source also reproduced all 2,991 river decisions and 2,093 minefield decisions across seven boards. [Restored measurements](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/doorway-floor-crop/compatibility.json) · [Native organizer](https://github.com/lucronn/sdcp/actions/runs/51197680020)
+
 ## Timing both camera readers on the actual April route
 
 April used **12.2% less decision CPU** for the same 2,999 moves and waits. The 95th percentile went from 0.783 to 0.876 ms. It missed the registered limits. [Five paired measurements](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/doorway-floor-crop/same-route-april.json) Both modes used the same notebook, images and recorded route. [Method](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/crop_on_same_route.py)
