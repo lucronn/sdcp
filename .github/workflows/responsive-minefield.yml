@@ -48,7 +48,12 @@ jobs:
           pkg-config --exists libjpeg || sudo apt-get install -y libjpeg-dev
       - name: Check both source suites, notebook saves and stock games
         if: inputs.mode == 'stock'
-        run: python benchmarks/pictured-minefield/responsive-grid/stock.py "$RUNNER_TEMP/stock-check" --study "$STUDY_DIR"
+        run: |
+          if [ -f "$STUDY_DIR/direct_stock.py" ]; then
+            python "$STUDY_DIR/direct_stock.py" "$RUNNER_TEMP/selected-comparison" --play "$RUNNER_TEMP/stock-check"
+          else
+            python benchmarks/pictured-minefield/responsive-grid/stock.py "$RUNNER_TEMP/stock-check" --study "$STUDY_DIR"
+          fi
       - name: Preserve stock output and save receipts
         if: always() && inputs.mode == 'stock'
         run: |

@@ -82,10 +82,10 @@ def study_headings():
     return references
 
 
-def compare_pair(case, captures, ids, readers, cases):
+def compare_pair(case, captures, ids, readers, cases, *, additional_headings=()):
     viewport, date, salt = cases[case]
     players, streams, moves = {}, {}, {}
-    extra = study_headings()
+    extra = [*study_headings(), *additional_headings]
     for role in ("release", "trial"):
         folder = captures / case / role
         score, stream = check(folder, ids[role]["notebook"], readers, extra_headings=extra)
