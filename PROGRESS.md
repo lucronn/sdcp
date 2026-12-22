@@ -4,7 +4,7 @@
 
 ## Four wins and every turn on six boards
 
-The selected notebook won **four of six** Ubuntu Minesweeper games and answered **all 1,794 turns**. On the two other boards it hit a mine on the first click and stopped with 17 safe squares open. On the five layouts previously played by the old release, the win count went from two to four. Both notebook saves passed, and all 596 controls and pictures matched across the four short standard contest games. [Download the notebook and originals](https://github.com/lucronn/sdcp/releases/tag/cached-minefield-tiles) · [Six game pairs and short stock checks](benchmarks/pictured-minefield/responsive-grid/remaining-flags/unchanged-squares/qualification-results.json) · [Watch the tile reader](benchmarks/pictured-minefield/responsive-grid/remaining-flags/unchanged-squares/reading-one-changed-square.mp4#t=0.4)
+The selected notebook won **four of six** Ubuntu Minesweeper games and answered **all 1,794 turns**. On the two other boards it hit a mine on the first click and stopped with 17 safe squares open. Across the five setups also tested on the old release, the win count rose from two to four. The narrow and wide control use the same seed. Both notebook saves passed, and all 596 controls and pictures matched across the four short standard contest games. [Download the notebook and originals](https://github.com/lucronn/sdcp/releases/tag/cached-minefield-tiles) · [Six game pairs and short stock checks](benchmarks/pictured-minefield/responsive-grid/remaining-flags/unchanged-squares/qualification-results.json) · [Watch the tile reader](benchmarks/pictured-minefield/responsive-grid/remaining-flags/unchanged-squares/reading-one-changed-square.mp4#t=0.4)
 
 ## Seven safe squares from the flag counter
 
