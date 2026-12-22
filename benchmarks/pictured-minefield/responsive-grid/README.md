@@ -29,3 +29,26 @@ The candidate located all 100 centers within half a pixel on both narrow boards.
 ### The last click on the fresh board
 
 Look at the rightmost two clues in the second row from the bottom. Both read **2**. The notebook read both correctly. Its deduction marked 19 covered squares as mines and picked the bottom-right square as safe. The next picture says **BOOM! Game Over!** and shows three mines touching each of those clues. The footer still showed 20 flags left before the click. This gives a concrete follow-up for the player. Check whether the visible flag count and covered squares agree with a proposed reveal. [Before the click](calibration/last-playable.jpg) · [Actual loss screen](calibration/loss.jpg) · [What the frozen reader saw](calibration/last-decision.json) · [Transcribed loss heading](calibration/loss-witness.json)
+
+## Released notebook and reproduction
+
+The selected notebook passed 605 source tests with its six native helpers built, both Kaggle save layouts and all four 30-second stock games. Its predecessor passed 600 source tests. All 596 stock controls and their decision pictures matched. A first local test command ran before the helper build and was stopped. The prepared package and the installed source each passed the full suite with no skips. The full-length stock rehearsal in issue 94 is a separate run of the preceding notebook. [Short stock checks and saves](compatibility.json) · [Selection receipt](selection.json) · [Release files and hashes](release-assets.json) · [Linux qualification](https://github.com/lucronn/sdcp/actions/runs/51129715727)
+
+Download the four assets from the [release](https://github.com/lucronn/sdcp/releases/tag/responsive-minefield). The camera archive includes all six final games and the grid-only calibration attempt. Extract the matching parent and candidate source archives into separate directories. From this repository, with Pillow and NumPy installed and FFmpeg available, run the following commands. The camera report and the stock report should match the two checked-in JSON files.
+
+```sh
+study=benchmarks/pictured-minefield/responsive-grid
+mkdir -p originals stock candidate parent
+tar -xf responsive-cameras.tar.zst -C originals
+tar -xf stock-and-saves.tar.zst -C stock
+tar -xzf practice-source.tar.gz -C candidate
+gh release download pictured-second-player --repo lucronn/sdcp -p practice-source.tar.gz -D parent
+tar -xzf parent/practice-source.tar.gz -C parent
+python candidate/build_submission.py rebuilt.ipynb
+cmp rebuilt.ipynb sdcp-contest.ipynb
+python "$study/compare.py" originals/cameras parent/minefield.py candidate/minefield.py
+python benchmarks/three-in-a-row/check_compatibility.py stock --study "$study" --source-tests 600 605
+python "$study/film.py" originals/cameras "$study/chapters.json" comparison.mp4
+```
+
+The next test will check whether the visible flag count can prevent the last click on the fresh board. [Follow the endgame experiment](https://github.com/lucronn/sdcp/issues/141)
