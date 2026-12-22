@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The second-player release on all four ten-minute games
+
+The downloaded notebook completed **1 of 4** standard ten-minute games on six-core Debian. The organizer applied **9,914 of 11,996** scheduled replies. Off Line reached 600 seconds. Blarglike reached 304.3 seconds. Cavebots reached 600 seconds. Asteroid Capitalist reached 501.4 seconds. [Originals, measurements and comparison](benchmarks/three-in-a-row/assigned-mark/stock-clock/) · [Downloaded notebook](https://github.com/lucronn/sdcp/releases/tag/pictured-second-player)
+
 ## The flag count that saved the last corner
 
 The previous notebook opened all 80 safe squares, then clicked a mine. The new player noticed that the clues promised three safe squares when the flag counter allowed only two. It marked 18 mines from their neighbors and used two hints. The second hint flagged the exact square that ended the previous game. **The game displayed YOU WIN! at 48.3 seconds.** [Watch the 17-second side-by-side](benchmarks/pictured-minefield/responsive-grid/remaining-flags/flagging-the-last-corner.mp4#t=0.2) · [Jump to the last flag](benchmarks/pictured-minefield/responsive-grid/remaining-flags/flagging-the-last-corner.mp4#t=14) · [See the original game and decisions](benchmarks/pictured-minefield/responsive-grid/remaining-flags/)
