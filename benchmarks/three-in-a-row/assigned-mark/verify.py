@@ -35,7 +35,18 @@ def camera(path, layout_name):
     xs, ys = geometry["board_x"], geometry["board_y"]
     # Compare interiors of all nine blue tiles. Their plain corners are clear of either mark.
     corners = [im.getpixel((x-31, y-31)) for y in ys for x in xs]
-    if sum(max(abs(v-base) for v,base in zip(rgb,(31,53,64))) <= 12 for rgb in corners) < 8:
+    plain=sum(max(abs(v-base) for v,base in zip(rgb,(31,53,64))) <= 12 for rgb in corners)
+    # A winning line inverts its three tiles. Check the aligned fills and the dark
+    # center of a cross (or the still-bright center of a ring) before counting it.
+    highlights={}
+    for i,(red,green,blue) in enumerate(corners):
+        center=im.getpixel((xs[i%3],ys[i//3]))
+        if green>140 and green-red>65 and center[1]<green-60:
+            highlights[i]="X"
+        elif red>155 and red-blue>85 and center[0]>red-40:
+            highlights[i]="O"
+    lit_line=(plain==6 and tuple(sorted(highlights)) in LINES and len(set(highlights.values()))==1)
+    if plain < 8 and not lit_line:
         x, o, y = PICKERS[w]
         level = lambda col: im.getpixel((col+26,y))[1]
         left, right = level(x), level(o)
@@ -44,6 +55,10 @@ def camera(path, layout_name):
     board = []
     for y in ys:
         for x in xs:
+            i=len(board)
+            if lit_line and i in highlights:
+                board.append(highlights[i])
+                continue
             square = im.crop((x-43,y-43,x+44,y+44)).resize((24,24))
             pixels = square.get_flattened_data()
             cross = sum(g > 120 and b > 95 and g-r > 55 for r,g,b in pixels)
@@ -90,13 +105,17 @@ def episode(root, case, role, config, builds):
             timeline[round(t*20)] = kind,value,key
     clicks = [m for m in moves if m["tool"] == "click"]
     assert len(moves)-len(clicks) == raw["cadence_stats"]["skipped"]
-    panels, previous, last_board, zero = [], None, None, None
+    panels, previous, last_board, terminal, zero = [], None, None, None, None
     for f,(kind,board,key) in timeline.items():
         if kind == "board" and "?" not in board:
             if zero is None:
                 zero = key
             last_board = board
+            if winning(board,mark) or winning(board,other) or "." not in board:
+                terminal = board
         if kind == "result" and previous != "result":
+            last_board = terminal or last_board
+            terminal = None
             assert last_board is not None
             outcome = ("win" if winning(last_board,mark) else "loss" if winning(last_board,other)
                        else "draw" if "." not in last_board else "unresolved")

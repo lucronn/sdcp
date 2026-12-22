@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Playing second in tic-tac-toe
+
+The old notebook stayed on the menu when I asked it to play O. The candidate picked O, waited for the computer's X and blocked a win down the middle column at **4.6 seconds**. It finished one draw and stopped when asked to play once. On a smaller screen it played **four consecutive draws in 45 seconds**. With the original X instructions, both notebooks won and made the same 149 decisions. [Watch the side-by-side](benchmarks/three-in-a-row/assigned-mark/playing-as-o.mp4#t=0.4) · [See the first block](benchmarks/three-in-a-row/assigned-mark/playing-as-o.mp4#t=4.5) · [Positions, moves and scores](benchmarks/three-in-a-row/assigned-mark/results.json) · [Experiment](https://github.com/lucronn/sdcp/issues/139)
+
 ## Four public games with their names withheld
 
 I hid the game ID, title and genre and ran the released notebook again. Across four public games and two seeds, **all 1,192 moves and decision pictures matched** with the names supplied or withheld. On the fresh Linux seed, both runs scored 171 in the race and 18 in the maze, showed at least 29 seconds on the Cavebots battle clock and earned $450 in the space game. All 16 runs finished their 30 game seconds. [Watch the four games side by side](benchmarks/stock-brief-only/with-and-without-names.mp4#t=0.6) · [Both sets of results](benchmarks/stock-brief-only/) · [Download the practice switch, original pictures and controls](https://github.com/lucronn/sdcp/releases/tag/stock-practice-labels)
