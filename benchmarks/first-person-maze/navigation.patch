@@ -1,0 +1,196 @@
+--- a/agent.py
++++ b/agent.py
+@@ -6315,2 +6315,4 @@
+         self.brief = controls, goal
++        from corridor import CorridorPlayer, navigation_brief
++        self.corridor = CorridorPlayer() if navigation_brief(controls, goal) else None
+         from moving_lanes import LaneCrossing, crossing_keys
+@@ -6492,2 +6494,4 @@
+             return self.lines.decide(obs, game_thumbnail, locate_game_label, ordered_grids)
++        if self.corridor:
++            return self.corridor.decide(obs, game_thumbnail)
+         if self.crossing:
+--- a/build_submission.py
++++ b/build_submission.py
+@@ -34,2 +34,3 @@
+     lines = Path(__file__).with_name('line_board.py').read_text(encoding='utf-8')
++    corridor = Path(__file__).with_name('corridor.py').read_text(encoding='utf-8')
+     crossing = Path(__file__).with_name('moving_lanes.py').read_text(encoding='utf-8')
+@@ -79,2 +80,3 @@
+             code_cell('line-board', '%%writefile line_board.py\n' + lines),
++            code_cell('corridor', '%%writefile corridor.py\n' + corridor),
+             code_cell('moving-lanes', '%%writefile moving_lanes.py\n' + crossing),
+--- /dev/null
++++ b/corridor.py
+@@ -0,0 +1,132 @@
++"""Read the wall-to-floor silhouette in a first-person game camera."""
++from collections import Counter
++from statistics import median
++import re
++
++
++def navigation_brief(controls, goal):
++    return all((
++        re.search(r"\bfirst[- ]person\b", goal),
++        re.search(r"\bmaze\b", goal),
++        re.search(r"\bgreen\b", goal),
++        re.search(r"\bwasd\b", controls),
++        re.search(r"\b(?:turn|look)\b", controls),
++        "left" in controls and "right" in controls and "arrow" in controls,
++    ))
++
++
++def center_run(values):
++    middle = len(values) // 2
++    if not values[middle]:
++        return None
++    lo = hi = middle
++    while lo and values[lo - 1]:
++        lo -= 1
++    while hi + 1 < len(values) and values[hi + 1]:
++        hi += 1
++    return lo, hi + 1
++
++
++def scene_bounds(image):
++    w, h = image.size
++    pixel = image.load()
++    edge = pixel[0, 0]
++    def inside(x, y):
++        return max(abs(a - b) for a, b in zip(pixel[x, y], edge)) > 20
++    cols = center_run([sum(inside(x, y) for y in range(h // 4, 3*h // 4, 3))
++                       > h / 10 for x in range(w)])
++    if not cols:
++        return None
++    left, right = cols
++    step = max(1, (right - left) // 16)
++    xs = range(left, right, step)
++    rows = center_run([sum(inside(x, y) for x in xs) > len(xs) * .65 for y in range(h)])
++    if not rows or right - left < w * .25 or rows[1] - rows[0] < h * .25:
++        return None
++    return left, rows[0], right, rows[1]
++
++
++def floor_color(image, box):
++    left, top, right, bottom = box
++    pixel = image.load()
++    swatches = Counter()
++    for y in range((top + 3*bottom)//4, bottom, 3):
++        for x in range(left + 2, right - 2, 3):
++            rgb = pixel[x, y]
++            if max(rgb) - min(rgb) < 14 and min(rgb) > 150:
++                swatches[tuple(value // 8 for value in rgb)] += 1
++    if swatches:
++        color, count = swatches.most_common(1)[0]
++        if count >= 6:
++            return tuple(value * 8 + 4 for value in color)
++    return None
++
++
++def profile(image, box, floor):
++    left, top, right, bottom = box
++    pixel = image.load()
++    horizon = (top + bottom) // 2
++    half = bottom - horizon
++    heights, goal = [], []
++    for index in range(41):
++        x = left + round((right - left - 1) * (.02 + .96*index/40))
++        r, g, b = pixel[x, horizon]
++        goal.append(g > max(r, b) + 38 and g >= 80)
++        for y in range(horizon + 1, bottom):
++            if max(abs(a-b) for a,b in zip(pixel[x, y], floor)) <= 17:
++                break
++        else:
++            y = bottom
++        heights.append((y - horizon) / half)
++    return heights, goal
++
++
++class CorridorPlayer:
++    def __init__(self):
++        self.box = self.floor = None
++        self.turn = None
++        self.turn_frames = 0
++        self.previous_center = None
++        self.blocked = 0
++
++    def decide(self, obs, thumbnail):
++        image = thumbnail(obs.image, 240)
++        if self.box is None:
++            self.box = scene_bounds(image)
++        if self.box is None:
++            return "skip", {}
++        if self.floor is None:
++            self.floor = floor_color(image, self.box)
++        if self.floor is None:
++            return "skip", {}
++        heights, goal = profile(image, self.box, self.floor)
++        center = median(heights[17:24])
++        green = [i for i in range(1, 40) if goal[i-1] and goal[i] and goal[i+1]]
++        if green:
++            aim = median(green)
++            key = "w" if abs(aim-20) <= 6 else "ArrowRight" if aim > 20 else "ArrowLeft"
++            self.turn = None
++            self.blocked = 0
++        elif self.turn is not None:
++            if center < .40 and self.turn_frames >= 4:
++                self.turn = None
++                self.blocked = 0
++            key = self.turn or "w"
++        else:
++            if self.previous_center is not None and center > .36 and abs(center-self.previous_center) < .012:
++                self.blocked += 1
++            else:
++                self.blocked = 0
++            if center > .72 or self.blocked >= 3:
++                left, right = median(heights[3:12]), median(heights[29:38])
++                self.turn = "ArrowLeft" if left + .09 < right else "ArrowRight"
++                self.turn_frames = 0
++                key = self.turn
++            else:
++                key = "w"
++        self.previous_center = center
++        frames = 3 if key == "w" else 2
++        if self.turn is not None:
++            self.turn_frames += frames
++        return "sequence", {"steps": [{"keys": [key], "duration_frames": frames},
++                                       {"keys": [], "duration_frames": 0}]}
+--- /dev/null
++++ b/tests/test_corridor.py
+@@ -0,0 +1,36 @@
++"""Exercise documented controls and screen-derived distance separately."""
++from pathlib import Path
++import sys
++import unittest
++from PIL import Image, ImageDraw
++
++sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
++from corridor import floor_color, navigation_brief, profile, scene_bounds
++
++
++class CorridorTests(unittest.TestCase):
++    def test_requires_both_translation_and_yaw(self):
++        goal = "Reach the green finish in this first-person maze."
++        self.assertTrue(navigation_brief("move with wasd and turn with left and right arrows", goal.lower()))
++        self.assertFalse(navigation_brief("move with wasd", goal.lower()))
++        self.assertFalse(navigation_brief("move with wasd and turn with left and right arrows", "cross a river"))
++
++    def test_reads_wall_size_and_green_inside_scene(self):
++        image = Image.new("RGB", (180, 150), "#143044")
++        paint = ImageDraw.Draw(image)
++        paint.rectangle((30, 15, 149, 134), fill="#dddddd")
++        paint.polygon([(30, 15), (81, 68), (81, 82), (30, 134)], fill="#686868")
++        paint.rectangle((82, 69, 97, 81), fill="#20a020")
++        paint.polygon([(98, 68), (149, 15), (149, 134), (98, 82)], fill="#922727")
++        box = scene_bounds(image)
++        self.assertEqual(box, (30, 15, 150, 135))
++        heights, green = profile(image, box, floor_color(image, box))
++        self.assertLess(heights[20], .2)
++        self.assertGreater(heights[1], .8)
++        self.assertTrue(green[20])
++        self.assertFalse(green[1])
++
++    def test_declines_an_empty_or_floorless_view(self):
++        image = Image.new("RGB", (140, 100), "#333333")
++        self.assertIsNone(scene_bounds(image))
++        self.assertIsNone(floor_color(image, (0, 0, 140, 100)))

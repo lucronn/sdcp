@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The same 1,346 moves with 25–28% less CPU on Ubuntu
+
+The faster reader repeated every move on three original river games. Ubuntu measured **25.3% less decision CPU on May, 28.4% on July and 28.0% on August** across five pairs per game. It gave the same answer on all 9,045 measurements of moving cars and logs. The slowest 5% of decisions also got faster on each course. [Watch how it reads a log](benchmarks/moving-lanes/transfer/packed-motion/river-motion.mp4#t=2.5) · [Ubuntu measurements and raw samples](benchmarks/moving-lanes/transfer/packed-motion/ubuntu-timing.json)
+
+I also put the five-bay release in an unfamiliar first-person maze. In a minute it answered **299 of 299 turns**, moved 62 times and never turned its head. It never caught sight of the green exit. The new visual steering trial uses the boundary between wall and floor to choose when to look around. [Opening photograph](benchmarks/first-person-maze/opening.jpg) · [Maze study and frozen experiment](benchmarks/first-person-maze/)
+
 ## Reading the same river with 18–33% less decision CPU
 
 The latest experiment compares the movement of logs and cars using packed pixel strips. On three original 90-second recordings, full decision CPU fell **25.7% on May**, **32.6% on July** and **18.1% on August**. It returned all **1,346 original moves** and the same **9,045 motion readings**. Each game was measured five times per version on an Apple M4. [Watch the lane measurement](benchmarks/moving-lanes/transfer/packed-motion/river-motion.mp4#t=2.5) · [Timing samples, source and tests](benchmarks/moving-lanes/transfer/packed-motion/)
