@@ -1,0 +1,87 @@
+--- a/corridor.py
++++ b/corridor.py
+@@ -541,0 +542,24 @@
++def clipped_doorway(sight, pitch):
++    """Find a centered floor opening cut off on one side by a close wall."""
++    heights = sight["view"][0]
++    clearance = max(1.4, 1.4 * pitch)
++    visible = center_run(heights < 1 / clearance)
++    if visible is None:
++        return None
++    left, right = visible
++    if left <= 8 and 20 < right <= 23 and np.all(heights[right:right+5] >= .94):
++        return "a", slice(right, right+3)
++    if 18 <= left <= 20 and right >= 33 and np.all(heights[left-5:left] >= .94):
++        return "d", slice(left-3, left)
++    return None
++
++
++def doorway_cleared(probe, sight, pitch):
++    strip, height, color = probe
++    heights, colors = sight["view"]
++    return (sight["broad"] > max(1.08, 1.14 * pitch)
++            and np.all(heights[strip] < 1 / max(1.4, 1.4 * pitch))
++            and abs(heights[20] - height) <= .055
++            and np.max(np.abs(colors[20] - color)) <= 20)
++
++
+@@ -601,0 +626 @@
++        self.doorway_probe = None
+@@ -763,0 +789,5 @@
++        edge = self.edge(self.facing)
++        if self.doorway_probe is not None:
++            if not doorway_cleared(self.doorway_probe, sight, self.pitch):
++                self.closed.add(edge)
++            self.doorway_probe = None
+@@ -764,0 +795,8 @@
++            if edge not in self.closed and not self.visits[edge]:
++                opening = clipped_doorway(sight, self.pitch)
++                if opening is not None:
++                    key, strip = opening
++                    heights, colors = sight["view"]
++                    self.doorway_probe = strip, heights[20], colors[20].copy()
++                    frames = max(1, min(5, round(.35*self.pitch/self.speed)))
++                    return self.pulse(obs, key, frames)
+@@ -796 +834,2 @@
+-        if obs.elapsed_s + 1e-8 < self.ready:
++        if (obs.elapsed_s + 1e-8 < self.ready
++                or (self.doorway_probe is not None and (getattr(obs, "held", None) or {}).get("keys"))):
+--- a/tests/test_corridor.py
++++ b/tests/test_corridor.py
+@@ -285,0 +286,36 @@
++    def test_open_doorway_can_be_clipped_on_either_side(self):
++        import numpy as np
++        heights = np.ones(41)
++        heights[:23] = .43
++        colors = np.zeros((41,3), dtype=np.int16)
++        def opening(h):
++            return corridor.clipped_doorway({"view":(h,colors)}, 1.)
++        self.assertEqual(opening(heights), ("a",slice(23,26)))
++        self.assertEqual(opening(heights[::-1]), ("d",slice(15,18)))
++        self.assertIsNone(opening(np.ones(41)))
++        self.assertIsNone(opening(np.full(41,.43)))
++        heights[:16] = 1.
++        self.assertIsNone(opening(heights))
++
++    def test_sideways_probe_needs_new_clearance_same_depth_and_color(self):
++        import numpy as np
++        heights = np.full(41,.4)
++        colors = np.zeros((41,3), dtype=np.int16)
++        probe = slice(22,25), .4, colors[20].copy()
++        sight = {"broad":2., "view":(heights,colors)}
++        self.assertTrue(corridor.doorway_cleared(probe,sight,1.))
++        heights[24] = 1.
++        self.assertFalse(corridor.doorway_cleared(probe,sight,1.))
++        heights[24] = .4
++        colors[20,1] = 50
++        self.assertFalse(corridor.doorway_cleared(probe,sight,1.))
++        colors[20,1] = 0
++        heights[20] = .6
++        self.assertFalse(corridor.doorway_cleared(probe,sight,1.))
++
++    def test_sideways_probe_waits_for_actual_key_release(self):
++        survey = corridor.MazeSurvey()
++        survey.doorway_probe = object()
++        obs = SimpleNamespace(elapsed_s=13, held={"keys":["a"]})
++        self.assertEqual(survey.decide(obs,lambda *_:self.fail("read while held")),("skip",{}))
++

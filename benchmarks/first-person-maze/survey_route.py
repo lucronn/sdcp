@@ -20,9 +20,10 @@ def trace(source, notebook, game):
     result_build = Path(__file__).with_name("result-build.json")
     if result_build.is_file():
         known.update(record["notebook"] for record in json.loads(result_build.read_bytes())["builds"].values())
-    nearer_wall = Path(__file__).parent / "nearer-wall/builds.json"
-    if nearer_wall.is_file():
-        known.add(json.loads(nearer_wall.read_bytes())["trial"]["notebook"])
+    for candidate in ("nearer-wall", "center-doorway"):
+        build = Path(__file__).parent / candidate / "builds.json"
+        if build.is_file():
+            known.add(json.loads(build.read_bytes())["trial"]["notebook"])
     assert pin in known
     cells = {c["id"]: "".join(c["source"]) for c in json.loads(notebook.read_bytes())["cells"]}
     for name in ("corridor","agent"):
