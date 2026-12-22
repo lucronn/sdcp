@@ -1,0 +1,79 @@
+--- a/moving_lanes.py
++++ b/moving_lanes.py
+@@ -146 +146 @@
+-def next_hop(board, lanes, step, delay, uncertainty=0.):
++def next_hop(board, lanes, step, delay, uncertainty=0., *, aim_for_opening=False):
+@@ -149,0 +150,8 @@
++    aim = None
++    if aim_for_opening and board.goals:
++        leftmost = min(board.goals)
++        rightmost = max(board.goals)
++        if board.x < leftmost[0] - width:
++            aim = sum(leftmost) / 2
++        elif board.x > rightmost[1] + width:
++            aim = sum(rightmost) / 2
+@@ -180,0 +189,2 @@
++                if aim is not None:
++                    result += 3 * (abs(board.x - aim) - abs(final_x - aim)) / width
+@@ -337,0 +348,9 @@
++def color_distance(pixels, reference):
++    """Largest channel difference from a learned RGB color in a picture band."""
++    red, green, blue = pixels.transpose(2, 0, 1)
++    red_delta = np.abs(red - float(reference[0]))
++    green_delta = np.abs(green - float(reference[1]))
++    blue_delta = np.abs(blue - float(reference[2]))
++    return np.maximum(np.maximum(red_delta, green_delta), blue_delta)
++
++
+@@ -479 +498 @@
+-            foreground = np.max(np.abs(band-self.player_color),axis=2)<44
++            foreground = color_distance(band, self.player_color) < 44
+@@ -486 +505 @@
+-            obj = np.max(np.abs(band[::2]-self.background[i]),axis=2) > 44
++            obj = color_distance(band[::2], self.background[i]) > 44
+@@ -516 +535 @@
+-        ys, xs = np.nonzero(np.max(np.abs(band-self.player_color), axis=2) < 44)
++        ys, xs = np.nonzero(color_distance(band, self.player_color) < 44)
+@@ -608 +627,3 @@
+-            direction = next_hop(board, lanes, step, delay, uncertainty)
++            occupied = self.painted and len(board.goals) < len(self.painted.goals)
++            direction = next_hop(board, lanes, step, delay, uncertainty,
++                                 aim_for_opening=occupied and board.row <= board.divider)
+--- a/tests/test_moving_lanes.py
++++ b/tests/test_moving_lanes.py
+@@ -9 +9 @@
+-from moving_lanes import CrossingClock, Lane, PaintedCourt, TrafficHistory, crossing_keys, lane_shift, lanes_before_move, next_hop, read_board, river_background, road_to_pavement, runs
++from moving_lanes import Board, CrossingClock, Lane, PaintedCourt, TrafficHistory, crossing_keys, lane_shift, lanes_before_move, next_hop, read_board, river_background, road_to_pavement, runs
+@@ -30,0 +31,32 @@
++    def test_painted_color_thresholds_match_on_every_channel_value(self):
++        from moving_lanes import color_distance
++        samples = np.arange(256, dtype=np.int16)
++        image = np.stack((samples, samples[::-1], np.roll(samples, 71)), axis=1)[None, :, :]
++        for center in (np.array([10, 45, 83]), np.array([255, 0, 44]),
++                       np.array([82.5, 123.0, 169.5])):
++            expected = np.max(np.abs(image - center), axis=2)
++            for band in (image, image[:, ::3]):
++                original = expected if band.shape == image.shape else expected[:, ::3]
++                np.testing.assert_array_equal(color_distance(band, center), original)
++        boundary = np.array([[[0, 0, 0], [44, 0, 0], [0, 44, 0], [0, 0, 44], [0, 0, 45]]])
++        distance = color_distance(boundary, np.zeros(3))
++        self.assertEqual((distance < 44).tolist(), [[True, False, False, False, False]])
++        self.assertEqual((distance > 44).tolist(), [[False, False, False, False, True]])
++
++    def test_stay_with_the_current_toward_a_remaining_opening(self):
++        for goal, start, sign in [((20, 42), 110, 1), ((158, 180), 90, -1)]:
++            lanes = [Lane('goal', 0, [goal]), Lane('water', sign*40, [(0, 200)]),
++                     Lane('water', -sign*40, [(0, 200)]), Lane('bank', 0, [(0, 200)])]
++            board = Board(0, 0, 20, 200, start, 2, 3, (True, False, False, True),
++                          None, None, (goal,))
++            self.assertEqual(next_hop(board, lanes, .4, .2), (-1, 0))
++            self.assertEqual(next_hop(board, lanes, .4, .2, aim_for_opening=True), (0, -sign))
++
++    def test_an_open_bay_does_not_make_unseen_water_safe(self):
++        goal = (20, 42)
++        lanes = [Lane('goal', 0, [goal]), Lane('water', 0, []),
++                 Lane('water', 0, []), Lane('bank', 0, [])]
++        board = Board(0, 0, 20, 200, 110, 2, 3, (True, False, False, True),
++                      None, None, (goal,))
++        self.assertIsNone(next_hop(board, lanes, .4, .2, aim_for_opening=True))
++

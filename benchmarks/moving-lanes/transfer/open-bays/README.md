@@ -15,6 +15,14 @@ The revised player missed the turn at 0.4 seconds. The live games first requeste
 
 Both notebooks are in the original game archive. To rebuild the revision, apply `reader.patch` to the [river-edge source](../river-edges/) with `patch -p1`, then run `python build_submission.py trial.ipynb`. The rebuilt notebook matched the frozen digest and passed 643 source tests. [Notebook digests](builds.json) · [Download both May games](https://github.com/lucronn/sdcp/releases/download/moving-lanes-evidence/open-bays-may.tar.zst) · [Archive checksum](may-archive.json)
 
+To recreate the video from those originals, run `python film.py /path/to/edge-1-may /path/to/aim-1-may final-landing.json five-frogs-home.mp4`. The resulting file reproduced the published recording byte for byte on the recording machine.
+
 ```sh
 python games.py /path/to/extracted-originals --course may --check may.json
 ```
+
+## Unseen July traffic
+
+The opening traffic differed from May on all four road lanes. Both frozen notebooks filled **one of five bays**, the second bay at **33.6 seconds**. After that frog, each reached the second river lane. They were still there when 90 seconds expired. On 181 decisions in that lane each player waited 174 times, moved left five times and moved down twice. The May win did not repeat on this course. [Final camera](fresh-course-finish.jpg) · [Both July scorecards](july.json) · [Second river lane decisions](july-river.json) · [Opening traffic comparison](july-opening-traffic.json)
+
+The earlier notebook received 446 turns and the revision received 448. They gave the same controls on 441 of the 445 turns both received. Neither recorded an input error. Extract the July archive and run `python games.py /path/to/extracted-originals --course july --check july.json`. [Both original July attempts](https://github.com/lucronn/sdcp/releases/download/moving-lanes-evidence/open-bays-july.tar.zst) · [Archive checksum](july-archive.json)

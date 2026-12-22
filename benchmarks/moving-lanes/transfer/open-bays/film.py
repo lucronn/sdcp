@@ -14,7 +14,9 @@ spec.loader.exec_module(original_film)
 
 
 def render(earlier, revised, outcome, output):
-    games = [original_film.Game(earlier), original_film.Game(revised)]
+    pair = json.loads((HERE / "may.json").read_bytes())["may"]
+    games = [original_film.Game(path, arrivals=pair[role]["route"]["arrivals"])
+             for role, path in (("earlier", earlier), ("revised", revised))]
     final = json.loads(outcome.read_bytes())
     assert final["win_text_confirmed"] and final["path_confirmed"]
     games[1].arrivals.append(final["finish_frame"])

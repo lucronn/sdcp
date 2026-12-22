@@ -14,14 +14,16 @@ FONTS = Path(__file__).resolve().parents[4] / "site/fonts"
 
 
 class Game:
-    def __init__(self, directory):
+    def __init__(self, directory, *, arrivals=None):
         self.directory = directory
         packets = json.loads((directory / "pictures.json").read_bytes())
         self.frames = {
             round(t * 20): digest for packet in packets for t, digest in packet["recent"]
         }
-        score = json.loads(directory.with_name(directory.name + "-score.json").read_bytes())
-        self.arrivals = [item["finish_frame"] for item in score["arrivals"]]
+        if arrivals is None:
+            score = json.loads(directory.with_name(directory.name + "-score.json").read_bytes())
+            arrivals = score["arrivals"]
+        self.arrivals = [item["finish_frame"] for item in arrivals]
 
     def picture(self, tick):
         digest = self.frames[tick]

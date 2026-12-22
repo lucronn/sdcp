@@ -6,7 +6,7 @@ on:
         description: Crossing notebook to verify
         default: monochrome
         type: choice
-        options: [monochrome, four-frogs-stock, river-edges]
+        options: [monochrome, four-frogs-stock, river-edges, fast-steering]
 permissions:
   contents: read
 jobs:
@@ -19,7 +19,7 @@ jobs:
     timeout-minutes: 30
     env:
       CASE: ${{ matrix.case }}
-      STUDY_DIR: ${{ inputs.study == 'river-edges' && 'benchmarks/moving-lanes/transfer/river-edges' || inputs.study == 'four-frogs-stock' && 'benchmarks/moving-lanes/transfer/multiple-frogs' || 'benchmarks/moving-lanes' }}
+      STUDY_DIR: ${{ inputs.study == 'fast-steering' && 'benchmarks/moving-lanes/transfer/open-bays/combined' || inputs.study == 'river-edges' && 'benchmarks/moving-lanes/transfer/river-edges' || inputs.study == 'four-frogs-stock' && 'benchmarks/moving-lanes/transfer/multiple-frogs' || 'benchmarks/moving-lanes' }}
     steps:
       - uses: actions/checkout@v6
         with:

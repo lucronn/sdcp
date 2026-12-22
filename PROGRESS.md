@@ -8,6 +8,10 @@ On the May course the previous player filled three bays. The revised player stee
 
 Giving the previous player ten minutes on March explained why its four-bay game stopped. With only the leftmost bay empty, the last frog rode a log to the right edge. The camera showed Game Over at **130.65 seconds**. [Watch the last log](benchmarks/moving-lanes/transfer/river-edges/full-clock/the-last-log.mp4#t=6) · [Full ten-minute record](benchmarks/moving-lanes/transfer/river-edges/full-clock/)
 
+On unseen July traffic, both notebooks filled **1 of 5** at **33.6 seconds**. The second frog reached the river, where each player waited on 174 of 181 decisions on the same lane. [Fresh-course finish](benchmarks/moving-lanes/transfer/open-bays/fresh-course-finish.jpg) · [Both first attempts](benchmarks/moving-lanes/transfer/open-bays/july.json)
+
+Putting the faster color reader into the winning notebook cut decision CPU from **7.47 to 4.37 seconds** on the May recording. It made the same 448 moves. [All ten runs and the combined notebook patch](benchmarks/moving-lanes/transfer/open-bays/combined/)
+
 ## The same 1,347 moves with 25–40% less decision CPU
 
 I changed how the contest notebook compares the colors in a lane. Across three Frogger recordings it made every original move and read every open bay the same way. CPU time for 449 decisions fell from **7.2 to 5.4 seconds** on March, **7.4 to 4.4** on May and **7.6 to 5.1** on June. The games still ran on the same 90-second clock. [Measurements and source patch](benchmarks/moving-lanes/transfer/color-reads/) · [Watch the June game used in the comparison](benchmarks/moving-lanes/transfer/river-edges/two-on-unseen-traffic.mp4#t=0.1)

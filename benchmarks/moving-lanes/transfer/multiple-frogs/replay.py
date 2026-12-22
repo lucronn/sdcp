@@ -8,7 +8,7 @@ import sys
 from time import thread_time_ns
 
 
-def replay(source, kit, game, *, decision_times=None):
+def replay(source, kit, game, *, decision_times=None, choices=None):
     sys.path[:0] = [str(source.resolve()), str(kit.resolve())]
     from agent import Agent
     from gga.protocol import Observation
@@ -50,6 +50,8 @@ def replay(source, kit, game, *, decision_times=None):
             start = thread_time_ns()
             chosen = player.step(observation, None)
             decision_times.append(thread_time_ns() - start)
+        if choices is not None:
+            choices.append([chosen.tool, chosen.params])
         if (chosen.tool, chosen.params) == (turn["tool"], turn["params"]):
             matches += 1
         elif first_difference is None:

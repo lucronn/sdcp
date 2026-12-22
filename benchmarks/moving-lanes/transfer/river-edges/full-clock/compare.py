@@ -55,13 +55,15 @@ def letters(jpeg):
         return (np.asarray(image.crop((344, 11, 523, 45)).convert("RGB")) > 225).all(axis=2)
 
 
-def compare(short, full, *, expected_seconds=600):
+def compare(short, full, *, expected_seconds=600, reference_seconds=90,
+            notebook="9befac134ffb5cf658265b05e233ef5590b886810c30110ee5ca27d234789828"):
     earlier = read(short, "practice.json")
     run = read(full, "practice.json")
-    for key in ("notebook_sha256", "seed", "practice_date", "practice_seed_salt"):
+    for key in ("seed", "practice_date", "practice_seed_salt"):
         assert earlier[key] == run[key]
-    assert run["notebook_sha256"] == "9befac134ffb5cf658265b05e233ef5590b886810c30110ee5ca27d234789828"
-    assert run["minutes"] * 60 == expected_seconds and earlier["game_s"] == 90
+    assert earlier["notebook_sha256"] == "9befac134ffb5cf658265b05e233ef5590b886810c30110ee5ca27d234789828"
+    assert run["notebook_sha256"] == notebook
+    assert run["minutes"] * 60 == expected_seconds and earlier["game_s"] == reference_seconds
     assert run["practice_date"] == "2027-03-11" and run["practice_seed_salt"] == "independent-bridge-mar11"
     (game,) = read(full, "gga_run_details.json")["per_game_results"]
     assert game["seed"] == run["seed"]
@@ -98,7 +100,7 @@ def compare(short, full, *, expected_seconds=600):
             banners.append({"frame": frame, "seconds": frame / 20, "kind": kind, "jpeg": digest})
         previous = kind
     return {"notebook": run["notebook_sha256"], "seed": run["seed"], "game_seconds": run["game_s"],
-            "first_90_seconds": {"controls": shared(old_moves, moves), "pictures": shared(old_pictures, pictures)},
+            f"first_{reference_seconds}_seconds": {"controls": shared(old_moves, moves), "pictures": shared(old_pictures, pictures)},
             "scheduled": len(scheduled), "received": len(moves), "missing": sorted(scheduled - moves.keys()),
             "drawn": game["picture_stats"]["drawn"], "delivered": len(pictures),
             "acknowledged": sum(receipts), "expected_acknowledgments": len(receipts),

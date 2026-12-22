@@ -14,8 +14,8 @@ sys.path.insert(0, str(HERE.parent / "multiple-frogs"))
 from replay import replay
 
 
-def measure(source, kit, five, latest):
-    build = json.loads((HERE / "builds.json").read_bytes())["trial"]["notebook"]
+def measure(source, kit, five, latest, notebook_sha=None):
+    build = notebook_sha or json.loads((HERE / "builds.json").read_bytes())["trial"]["notebook"]
     predecessor = HERE.parents[2] / "pictured-minefield/responsive-grid/remaining-flags/combined-qualification"
     old = json.loads((predecessor / "five-originals.json").read_bytes())["trial"]["boards"]
     stable = json.loads((predecessor / "builds.json").read_bytes())["trial"]["notebook"]
@@ -47,6 +47,8 @@ if __name__ == "__main__":
     cli = ArgumentParser(description=__doc__)
     for name in ("source", "kit", "five", "latest"):
         cli.add_argument(name, type=Path)
+    cli.add_argument("--notebook-sha")
     args = cli.parse_args()
-    result = measure(args.source.resolve(), args.kit.resolve(), args.five.resolve(), args.latest.resolve())
+    result = measure(args.source.resolve(), args.kit.resolve(), args.five.resolve(), args.latest.resolve(),
+                     args.notebook_sha)
     print(json.dumps(result, indent=2))
