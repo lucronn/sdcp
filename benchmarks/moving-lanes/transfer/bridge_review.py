@@ -35,7 +35,7 @@ def all_angles(first):
     return np.stack(rotations)
 
 
-def review(root):
+def review(root, *, follow_respawns=False):
     packets = json.loads((root / "pictures.json").read_bytes())
     frames = {round(t * 20): k for p in packets for t, k in p["recent"]}
     assert len(frames) == sum(len(p["recent"]) for p in packets)
@@ -53,6 +53,7 @@ def review(root):
     rotated = all_angles(initial)
     trajectory = []
     crossings = []
+    respawns = []
     furthest = 0
     prior_tick = None
     for tick, digest in sorted(frames.items()):
@@ -102,6 +103,9 @@ def review(root):
         trajectory.append(proof)
         if landed is not None:
             furthest = max(furthest, landed)
+            if follow_respawns and respawns and landed > respawns[-1]["furthest_row"]:
+                respawns[-1]["furthest_row"] = landed
+                respawns[-1]["first_at_each_row"].append(proof)
         if landed != 11 or len(trajectory) < 2 or trajectory[-2]["row"] != 11:
             continue
         starts = [v for v in pieces if abs(v[1] - 584) <= 6]
@@ -126,16 +130,23 @@ def review(root):
         )
         # The parked sprite is now distinct from the next frog at the starting bank.
         x, y, method, strength = starts[0]
+        if follow_respawns:
+            respawns.append(
+                {"spawn_frame": tick, "furthest_row": 0, "first_at_each_row": []}
+            )
         trajectory = [
             dict(
                 frame=tick, x=x, y=y, row=0, match=method, overlap=strength, jpeg=digest
             )
         ]
-    return dict(
+    result = dict(
         notebook=json.loads((root / "practice.json").read_bytes())["notebook_sha256"],
         furthest_continuous_row=furthest,
         crossings=crossings,
     )
+    if follow_respawns:
+        result["respawns"] = respawns
+    return result
 
 
 if __name__ == "__main__":

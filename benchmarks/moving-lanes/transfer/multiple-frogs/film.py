@@ -1,0 +1,78 @@
+"""Render synchronized excerpts from two original 20 Hz practice cameras."""
+
+from argparse import ArgumentParser
+from hashlib import sha256
+from io import BytesIO
+import json
+from pathlib import Path
+import subprocess
+
+from PIL import Image, ImageDraw, ImageFont
+
+
+FONTS = Path(__file__).resolve().parents[4] / "site/fonts"
+
+
+class Game:
+    def __init__(self, directory):
+        self.directory = directory
+        packets = json.loads((directory / "pictures.json").read_bytes())
+        self.frames = {
+            round(t * 20): digest for packet in packets for t, digest in packet["recent"]
+        }
+        score = json.loads(directory.with_name(directory.name + "-score.json").read_bytes())
+        self.arrivals = [item["finish_frame"] for item in score["arrivals"]]
+
+    def picture(self, tick):
+        digest = self.frames[tick]
+        jpeg = (self.directory / "pictures" / (digest + ".jpg")).read_bytes()
+        assert sha256(jpeg).hexdigest() == digest
+        with Image.open(BytesIO(jpeg)) as original:
+            return original.convert("RGB").crop((8, 8, 860, 610)).resize(
+                (568, 402), Image.Resampling.LANCZOS
+            )
+
+
+def render(old, new, output):
+    games = [Game(old), Game(new)]
+    arrivals = games[1].arrivals
+    if len(arrivals) != 4:
+        raise ValueError("This edit follows four separate arrivals")
+    windows = [
+        (arrivals[0] - 16, arrivals[1] + 14),
+        (arrivals[2] - 32, arrivals[2] + 12),
+        (arrivals[3] - 40, arrivals[3] + 20),
+    ]
+    title = ImageFont.truetype(str(FONTS / "dm-sans-bold.ttf"), 34)
+    label = ImageFont.truetype(str(FONTS / "dm-sans.ttf"), 23)
+    cmd = [
+        "ffmpeg", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24",
+        "-s", "1200x564", "-r", "20", "-i", "-", "-an", "-c:v", "libx264",
+        "-threads", "2", "-crf", "19", "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(output),
+    ]
+    with subprocess.Popen(cmd, stdin=subprocess.PIPE) as encoder:
+        for chapter, (start, end) in enumerate(windows, 1):
+            for tick in range(start, end + 1):
+                canvas = Image.new("RGB", (1200, 564), "#131c22")
+                draw = ImageDraw.Draw(canvas)
+                draw.text((24, 10), "Same traffic. Four frogs home.", font=title, fill="#f9f7ee")
+                for game, left, name in zip(games, (24, 608), ("Earlier player", "Revised player")):
+                    homes = sum(arrival <= tick for arrival in game.arrivals)
+                    draw.text((left, 65), name, font=label, fill="#edf1ed")
+                    draw.text((left + 568, 65), f"{homes} / 5 home", font=label,
+                              fill="#a2edbd", anchor="ra")
+                    canvas.paste(game.picture(tick), (left, 105))
+                draw.text((24, 519), f"Game clock   {tick / 20:05.2f} s", font=label, fill="#edf1ed")
+                draw.text((1176, 519), f"Excerpt {chapter} of 3   ·   real time", font=label,
+                          fill="#b5c7cb", anchor="ra")
+                encoder.stdin.write(canvas.tobytes())
+        encoder.stdin.close()
+        if encoder.wait():
+            raise RuntimeError("Video encoding failed")
+
+
+if __name__ == "__main__":
+    cli = ArgumentParser(description=__doc__)
+    for name in ("old", "new", "output"):
+        cli.add_argument(name, type=Path)
+    render(**vars(cli.parse_args()))

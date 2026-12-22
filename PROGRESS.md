@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Four frogs home on the same traffic
+
+Both players got the first frog home at **26.8 seconds**. The earlier player spent the rest of the 90-second game on the starting bank. The revision could tell the frog on the bank from the one parked at the bridge. It filled three more bays, finishing with **4 of 5** at **79.8 seconds**. Both players answered all 449 turns. [Watch the 15-second side-by-side](benchmarks/moving-lanes/transfer/multiple-frogs/four-frogs-home.mp4#t=0.1) · [See the fourth landing](benchmarks/moving-lanes/transfer/multiple-frogs/four-frogs-home.mp4#t=13.7) · [Compare the scorecards](benchmarks/moving-lanes/transfer/multiple-frogs/)
+
 ## A frog reaches the bridge on a fresh course
 
 On the first course the player crossed four traffic lanes and reached the middle pavement at **28.75 game seconds**. I froze the notebook before the next course. With different traffic, it crossed the road in **12.35 seconds** and got one frog home at **26.8 seconds**. The camera shows the first frog in the bridge opening and the next frog on the starting bank. The earlier notebook reached the first traffic lane. [Watch the full crossing](benchmarks/moving-lanes/transfer/fresh-bridge-arrival.mp4#t=0.1) · [Jump to the bridge](benchmarks/moving-lanes/transfer/fresh-bridge-arrival.mp4#t=16.8) · [Original games and frame-by-frame review](benchmarks/moving-lanes/transfer/)
