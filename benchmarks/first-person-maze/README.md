@@ -249,3 +249,7 @@ The August winner finished in **3:31.750**, with 2,998 delivered decisions and 0
 ## Selecting the notebook that finished both original mazes
 
 The selected notebook finished December **4:12.300**, February **3:23.500** on native Ubuntu. It rebuilt from the publicly downloaded source, passed 683 installed tests, matched 596 controls and pictures across the four stock games, and passed both organizer save layouts. [Download the selected notebook](https://github.com/lucronn/sdcp/releases/tag/first-person-maze-pair) · [Native practice cameras](https://github.com/lucronn/sdcp/actions/runs/51189217801) · [Selection record](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/returning-width/selected.json)
+
+## Following the native April maze for ten minutes
+
+April had 0 green camera frames and timed out. The organizer delivered 2,999 of 2,999 decisions and recorded 0 action errors. During the original three-minute window, 899 of 899 shared controls and 3596 of 3596 shared camera frames matched the first short game. [Runner](https://github.com/lucronn/sdcp/actions/runs/51190294478) · [Scores and replay checks](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/nearer-wall/full-april-ubuntu.json) · [Original April camera](https://github.com/lucronn/sdcp/releases/download/first-person-maze-practice/nearer-wall-april-ubuntu-51190294478.tar.zst)
