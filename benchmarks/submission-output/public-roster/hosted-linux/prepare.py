@@ -42,8 +42,10 @@ def stage_kit(kit, pins, local_archive=None):
             )
 
 
-def stage(root, local_archive=None):
+def stage(root, local_archive=None, *, notebook_release=None):
     pins = json.loads((HERE / "inputs.json").read_bytes())
+    if notebook_release is not None:
+        pins.update({key: notebook_release[key] for key in ("release", "notebook", "source")})
     root.mkdir(parents=True, exist_ok=False)
     stage_kit(root / "kit", pins, local_archive)
     release = (

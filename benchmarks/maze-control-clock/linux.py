@@ -57,7 +57,7 @@ def measure(root):
         print(name, game["render_stats"]["episode_wall_s"],game["cadence_stats"],flush=True)
 
 
-def pack(root):
+def pack(root, game_names=None):
     sys.path.insert(0,str(BENCH/"animated-number-merge/linux-release"))
     from archive_replay import checksum, encode, verify_compressed
 
@@ -71,7 +71,9 @@ def pack(root):
         if file.is_file() and not set(relative.parts).intersection(("notebook","shared")) and file.name!="diagnostic.ipynb":
             files[str(relative)]=(file.stat().st_size,checksum(file))
     images={}
-    for name,_,_ in ORDER:
+    if game_names is None:
+        game_names = [name for name, _, _ in ORDER]
+    for name in game_names:
         trace=receipts/name/"turns.json"
         if trace.is_file():
             for row in json.loads(trace.read_bytes()):

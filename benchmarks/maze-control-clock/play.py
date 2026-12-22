@@ -27,9 +27,13 @@ def make_playback(book, trace, participant, destination):
     destination.write_text(json.dumps(cells)+"\n")
 
 
-def play(source, kit, released, folder, camera, salt, minutes, tape):
+def play(source, kit, released, folder, camera, salt, minutes, tape, *, headed=False):
     sys.path[:0] = [str(source),str(kit)]
-    os.environ.update(GGA_ROOT=str(kit), GGA_HEADLESS="1", GGA_GAMES="blarglike", GGA_MINUTES=str(minutes))
+    os.environ.update(GGA_ROOT=str(kit), GGA_GAMES="blarglike", GGA_MINUTES=str(minutes))
+    if headed:
+        os.environ.pop("GGA_HEADLESS", None)
+    else:
+        os.environ["GGA_HEADLESS"] = "1"
     os.environ.pop("KAGGLE_IS_COMPETITION_RERUN",None)
     from kaggle_evaluation import gga_gateway
     from kaggle_evaluation.core import relay
@@ -118,5 +122,6 @@ if __name__=="__main__":
     cli.add_argument("salt")
     cli.add_argument("--minutes",type=float,default=.5)
     cli.add_argument("--tape",type=lambda v:Path(v).resolve())
+    cli.add_argument("--headed", action="store_true", help="Run the organizer's normal window on the current display")
     a=cli.parse_args()
-    play(a.source,a.kit,a.notebook,a.folder,a.pictures,a.salt,a.minutes,a.tape)
+    play(a.source,a.kit,a.notebook,a.folder,a.pictures,a.salt,a.minutes,a.tape,headed=a.headed)
