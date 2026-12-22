@@ -133,3 +133,7 @@ The ten-minute October game delivered 11,984 pictures. The player answered 2,996
 ## Side-wall player finishes the October maze in 3:18.900
 
 The game printed **3:18.900** after the player reached green. The first green patch appeared at 182.85 seconds on the organizer clock, and the results screen arrived at 183.95 seconds. The full camera download reproduced the finish and both printed times. The player sent 2,078 further forward controls on the results screen. The organizer delivered 2,996 of 2,999 decisions and recorded 0 action errors. [Watch the finish](full-remembered-h-finish.mp4#t=0.1) · [Recorded result](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/full-remembered-h-finish.json) · [Original camera](https://github.com/lucronn/sdcp/releases/download/first-person-maze-practice/full-remembered-october.tar.zst)
+
+## Original player on the full December maze
+
+The ten-minute camera contained 0 green sightings and no verified finish.  The organizer delivered 2,989 of 2,999 decisions and recorded 0 action errors. [Recorded result](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/full-remembered-a-finish.json) · [Original camera](https://github.com/lucronn/sdcp/releases/download/first-person-maze-practice/original-full-december.tar.zst)
