@@ -38,7 +38,7 @@ class Camera:
         xs, ys = self.bounds
         self.box = (
             max(0, xs[0] - 10),
-            max(0, ys[0] - 9),
+            max(0, ys[0] - 64),
             min(first.width, xs[-1] + 10),
             min(first.height, ys[-1] + 72),
         )

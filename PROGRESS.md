@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Seeing all 100 Minesweeper squares on a narrow screen
+
+On a 375-pixel screen, the released player could see only the upper-left 25 squares. It opened **11 of 80** safe tiles. The first repair found all 100 centers and opened every safe tile. It still missed the flag button at the edge of the screen. With that fixed, the candidate placed all 20 flags and the game displayed **YOU WIN! at 51.7 seconds**. All three runs started from exactly the same picture. [Where each player saw the squares](benchmarks/pictured-minefield/responsive-grid/calibration/centers.png) · [Winning game screen](benchmarks/pictured-minefield/responsive-grid/calibration/win.jpg) · [Measurements and original Linux run](benchmarks/pictured-minefield/responsive-grid/)
+
 ## Playing second in tic-tac-toe
 
 The old notebook stayed on the menu when I asked it to play O. The candidate picked O, waited for the computer's X and blocked a win down the middle column at **4.6 seconds**. It finished one draw and stopped when asked to play once. On a smaller screen it played **four consecutive draws in 45 seconds**. With the original X instructions, both notebooks won and made the same 149 decisions. [Watch the side-by-side](benchmarks/three-in-a-row/assigned-mark/playing-as-o.mp4#t=0.4) · [See the first block](benchmarks/three-in-a-row/assigned-mark/playing-as-o.mp4#t=4.5) · [Positions, moves and scores](benchmarks/three-in-a-row/assigned-mark/results.json) · [Experiment](https://github.com/lucronn/sdcp/issues/139)
