@@ -14,12 +14,13 @@ on:
           - floor-crop
           - doorway-floor-crop
       clock:
-        description: Registered comparison or extended April game
+        description: Registered games or one full course
         type: choice
         default: registered
         options:
           - registered
           - full-april
+          - full-may
 
 permissions:
   contents: read
@@ -30,7 +31,8 @@ jobs:
       fail-fast: false
       matrix:
         course: >-
-          ${{ fromJSON(inputs.clock == 'full-april' && '["c"]'
+          ${{ fromJSON(inputs.clock == 'full-may' && '["k"]'
+              || inputs.clock == 'full-april' && '["c"]'
               || inputs.player == 'doorway-floor-crop' && '["a","b","c"]'
               || (inputs.player == 'returning-width' || inputs.player == 'floor-crop') && '["a","b"]'
               || '["paired"]') }}
