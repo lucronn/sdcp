@@ -193,3 +193,7 @@ On December the turn-release control estimated 3 forward steps in its first minu
 ## Measuring a step the distant wall barely shows
 
 On Ubuntu, the April player walked the same stretch twice. The before-and-after game pictures outside the timer matched exactly between the two walks. Each time the distant wall grew by just one pixel, from 26 to 27. A nearer wall grew from 77 to 95 pixels. In October the same check found a nearer wall growing from 72 to 81 pixels. The revised reader recognized both walks and counted none of the 471 recorded turns as a forward step. [Watch the 10-second replay](nearer-wall/ubuntu-walks.mp4#t=0.1) · [Measurements](nearer-wall/measurements.json) · [Native Ubuntu test](https://github.com/lucronn/sdcp/actions/runs/51188406264)
+
+## Return-view player finishes the December maze in 3:19.250
+
+The game printed **3:19.250** after the player reached green. The first green patch appeared at 183.1 seconds on the organizer clock, and the results screen arrived at 184.3 seconds. The full camera download reproduced the finish and both printed times. The player sent 0 further forward controls on the results screen. The organizer delivered 2,999 of 2,999 decisions and recorded 0 action errors. [Watch the finish](full-return-a-finish.mp4#t=0.1) · [Recorded result](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/full-return-a-finish.json) · [Original camera](https://github.com/lucronn/sdcp/releases/download/first-person-maze-practice/recheck-pictured-width-december.tar.zst)
