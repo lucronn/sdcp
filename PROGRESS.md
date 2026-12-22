@@ -2,6 +2,14 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## One game at a time in the mine
+
+The first August comparison missed two turns. I ran the same notebooks one at a time. In ten minutes on August’s map the trial dug **94 blocks** and bought **10 buildings**. The released player dug 72 and bought 3. On July’s map the trial dug 19 blocks to the release’s 16. Each bought 3 buildings. [Watch the side-by-side](benchmarks/cavebots/scouting-order/confirmation/one-game-at-a-time.mp4) · [See the totals](benchmarks/cavebots/scouting-order/confirmation/one-game-at-a-time.mp4#t=29.5)
+
+The four new games answered every scheduled turn. The two players stayed in battle for the same time on each map (599 seconds in August and 89 in July). I released the scouting change. [Download the tested notebook](https://github.com/lucronn/sdcp/releases/download/serial-cave-mining/sdcp-contest.ipynb) · [See the two earlier gaps on the new game clock](benchmarks/cavebots/scouting-order/confirmation/one-game-at-a-time.mp4#t=13) · [Scorecards and original files](benchmarks/cavebots/scouting-order/confirmation/) · [Registered test](https://github.com/lucronn/sdcp/issues/116)
+
+Full games at their original speed. [August released](https://github.com/lucronn/sdcp/releases/download/serial-cave-mining/serial-august-released.mp4) · [August trial](https://github.com/lucronn/sdcp/releases/download/serial-cave-mining/serial-august-trial.mp4) · [July released](https://github.com/lucronn/sdcp/releases/download/serial-cave-mining/serial-july-released.mp4) · [July trial](https://github.com/lucronn/sdcp/releases/download/serial-cave-mining/serial-july-trial.mp4)
+
 ## Four ten-minute games in the mine
 
 The short scouting trial bought its second generator 28.2 seconds sooner. I gave each player ten minutes on each of two maps. On the August map the trial dug **94 blocks** and bought **10 buildings**. The released player dug 71 and bought three. On the November map both dug 104 and bought 15. [Watch the games side by side](benchmarks/cavebots/scouting-order/the-full-shift.mp4) · [See the final counts](benchmarks/cavebots/scouting-order/the-full-shift.mp4#t=29.6)

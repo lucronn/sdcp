@@ -17,7 +17,6 @@ sys.path.insert(0, str(HERE.parent / "reconciliation"))
 from pixels import CAVE_BLOCK_PROBES, cave_ink, cave_rock, cave_vote, warning
 
 sys.path.insert(0, str(BENCH / "cave-counter-strokes"))
-from optical import readers
 
 CENTERS = {(x, y) for y in range(28, 475, 32) for x in range(44, 784, 32)}
 DIRECTIONS = ((0, -32), (32, 0), (0, 32), (-32, 0))
@@ -48,6 +47,8 @@ def applied(before, after):
 
 
 def run_survey(run):
+    from optical import readers
+
     rows = [
         json.loads(line) for line in (run / "turns.jsonl").read_bytes().splitlines()
     ]

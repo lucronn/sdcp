@@ -1,0 +1,43 @@
+name: Replay the serial mining comparison
+on:
+  workflow_dispatch:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    if: github.event_name == 'workflow_dispatch' || github.event.release.tag_name == 'serial-cave-mining'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /benchmarks/cavebots/scouting-order/
+            /benchmarks/cavebots/reconciliation/pixels.py
+            /benchmarks/cavebots/neighboring-rocks/survey.py
+            /benchmarks/mining-endurance/survival.py
+            /benchmarks/pictured-mining/audit.py
+            /benchmarks/pictured-mining/cases.json
+            /benchmarks/pictured-mining/identity.json
+            /benchmarks/maze-control-clock/verify.py
+            /benchmarks/crate-pushing/goal-check/roster.py
+            /benchmarks/thrust-flight/stock/
+            /benchmarks/card-pairs/color-borders/game_film.py
+            /site/fonts/
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install the replay tools
+        run: |
+          if ! command -v ffmpeg || ! command -v zstd; then
+            sudo apt-get update -qq
+            sudo apt-get install -y ffmpeg zstd
+          fi
+          python -m pip install 'Pillow==13.0.0' 'polars==2.2.0' 'numpy==2.5.5'
+      - name: Rebuild the notebooks and check the first attempts, uncut films and selection
+        run: python benchmarks/cavebots/scouting-order/confirmation/check_release.py "$RUNNER_TEMP/serial-mining"

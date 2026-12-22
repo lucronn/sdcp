@@ -85,69 +85,73 @@ def gain(released, trial):
     return round(released - trial, 2) if released is not None and trial is not None else None
 
 
+def score_pair(root, prefix, day, salt, duration, *, report_delivery):
+    arms, turns, packets, tiles = {}, [], [], []
+    for role in ("released", "trial"):
+        folder = root / (prefix + role)
+        history = BattleHistory()
+        score = assess_recording(folder, folder / "pictures", PINS[role], duration, day, salt,
+                                 stock_brief, history.observe)
+        episode = read(folder / "practice.json")
+        game, = read(folder / "gga_run_details.json")["per_game_results"]
+        assert game["steps"] == score["turns"] == game["cadence_stats"]["replies"]
+        if not report_delivery:
+            assert score["clean"] and score["turns"] == duration * 5 - 1
+        full_delivery = (game["render_stats"]["input_timeouts"] == 0 and game["elapsed_s"] == duration
+                         and game["picture_stats"]["drawn"] == duration * 20)
+        if report_delivery:
+            score["clean"] = score["clean"] and full_delivery
+        else:
+            assert full_delivery
+        assert episode["raw_score"] == score["raw_score"]
+        rows = [json.loads(line) for line in (folder / "turns.jsonl").read_bytes().splitlines()]
+        by_frame = {row["frame"]: row for row in rows}
+        observed = {p["frame"]: p for p in read(folder / "pictures.json")}
+        expected = set(range(4, duration * 20, 4))
+        assert by_frame.keys() == observed.keys() and by_frame.keys() <= expected
+        assert len(by_frame) == len(rows)
+        turns.append(by_frame)
+        packets.append(observed)
+        if report_delivery:
+            missing = sorted(expected - by_frame.keys())
+            score["delivery"] = dict(scheduled_turns=len(expected), missing_turn_frames=missing,
+                                     unavailable_camera_frames=[t for f in missing for t in range(f - 3, f + 1)],
+                                     drawn_frames=game["picture_stats"]["drawn"], late_replies=game["cadence_stats"]["behind"],
+                                     input_timeouts=game["render_stats"]["input_timeouts"])
+            if missing:
+                assert not score["clean"]
+        tiles.append(opening_tiles(folder, rows))
+        score["first_dig_s"] = score["dig_frames"][0] / 20 if score["dig_frames"] else None
+        score["first_purchase_s"] = first_purchase(score)
+        score["printed_defeat_s"] = max((item["card"]["duration_s"] for item in history.dialogs), default=None)
+        assert score["printed_defeat_s"] == episode["cave_survival"]["best_displayed_defeat_duration_s"]
+        score["last_scene"] = history.segments[-1]["scene"]
+        score["opening_battle"] = by_frame[16]["image_sha256"]
+        arms[role] = score
+    old, new = arms["released"], arms["trial"]
+    assert old["seed"] == new["seed"] and old["opening_battle"] == new["opening_battle"]
+    assert tiles[0] == tiles[1] and tiles[0]
+    change = first_different(turns, packets)
+    label = previous_generator_label(root / (prefix + "trial"), packets[1], change)
+    shared_ticks = sorted(turns[0].keys() & turns[1].keys())
+    common_controls = ((turns[0][t], turns[1][t]) for t in shared_ticks)
+    matching_controls = sum((a["tool"], a["params"]) == (b["tool"], b["params"]) for a, b in common_controls)
+    matching_pictures = sum(
+        a == b for t in shared_ticks for a, b in zip(packets[0][t]["recent"], packets[1][t]["recent"], strict=True)
+    )
+    pair = dict(**arms, first_different=change, previous_label=label,
+                matching_controls=matching_controls, matching_camera_frames=matching_pictures,
+                dig_gain_s=gain(old["first_dig_s"], new["first_dig_s"]),
+                purchase_gain_s=gain(old["first_purchase_s"], new["first_purchase_s"]))
+    return pair, tiles[0]
+
+
 def measure(root, full):
     boards, pairs = {}, {}
     duration = 600 if full else 90
     for name, (day, salt) in CASES.items():
-        arms, turns, packets, tiles = {}, [], [], []
         prefix = ("full-" if full else "") + name + "-"
-        for role in ("released", "trial"):
-            folder = root / (prefix + role)
-            history = BattleHistory()
-            score = assess_recording(folder, folder / "pictures", PINS[role], duration, day, salt,
-                                     stock_brief, history.observe)
-            episode = read(folder / "practice.json")
-            game, = read(folder / "gga_run_details.json")["per_game_results"]
-            assert game["steps"] == score["turns"] == game["cadence_stats"]["replies"]
-            if not full:
-                assert score["clean"] and score["turns"] == duration * 5 - 1
-            full_delivery = (game["render_stats"]["input_timeouts"] == 0 and game["elapsed_s"] == duration
-                             and game["picture_stats"]["drawn"] == duration * 20)
-            if full:
-                score["clean"] = score["clean"] and full_delivery
-            else:
-                assert full_delivery
-            assert episode["raw_score"] == score["raw_score"]
-            rows = [json.loads(line) for line in (folder / "turns.jsonl").read_bytes().splitlines()]
-            by_frame = {row["frame"]: row for row in rows}
-            observed = {p["frame"]: p for p in read(folder / "pictures.json")}
-            expected = set(range(4, duration * 20, 4))
-            assert by_frame.keys() == observed.keys() and by_frame.keys() <= expected
-            assert len(by_frame) == len(rows)
-            turns.append(by_frame)
-            packets.append(observed)
-            if full:
-                missing = sorted(expected - by_frame.keys())
-                score["delivery"] = dict(scheduled_turns=len(expected), missing_turn_frames=missing,
-                                         unavailable_camera_frames=[t for f in missing for t in range(f - 3, f + 1)],
-                                         drawn_frames=game["picture_stats"]["drawn"], late_replies=game["cadence_stats"]["behind"],
-                                         input_timeouts=game["render_stats"]["input_timeouts"])
-                if missing:
-                    assert not score["clean"]
-            tiles.append(opening_tiles(folder, rows))
-            score["first_dig_s"] = score["dig_frames"][0] / 20 if score["dig_frames"] else None
-            score["first_purchase_s"] = first_purchase(score)
-            score["printed_defeat_s"] = max((item["card"]["duration_s"] for item in history.dialogs), default=None)
-            assert score["printed_defeat_s"] == episode["cave_survival"]["best_displayed_defeat_duration_s"]
-            score["last_scene"] = history.segments[-1]["scene"]
-            score["opening_battle"] = by_frame[16]["image_sha256"]
-            arms[role] = score
-        old, new = arms["released"], arms["trial"]
-        assert old["seed"] == new["seed"] and old["opening_battle"] == new["opening_battle"]
-        assert tiles[0] == tiles[1] and tiles[0]
-        boards[name] = tiles[0]
-        change = first_different(turns, packets)
-        label = previous_generator_label(root / (prefix + "trial"), packets[1], change)
-        shared_ticks = sorted(turns[0].keys() & turns[1].keys())
-        common_controls = ((turns[0][t], turns[1][t]) for t in shared_ticks)
-        matching_controls = sum((a["tool"], a["params"]) == (b["tool"], b["params"]) for a, b in common_controls)
-        matching_pictures = sum(
-            a == b for t in shared_ticks for a, b in zip(packets[0][t]["recent"], packets[1][t]["recent"], strict=True)
-        )
-        pairs[name] = dict(**arms, first_different=change, previous_label=label,
-                           matching_controls=matching_controls, matching_camera_frames=matching_pictures,
-                           dig_gain_s=gain(old["first_dig_s"], new["first_dig_s"]),
-                           purchase_gain_s=gain(old["first_purchase_s"], new["first_purchase_s"]))
+        pairs[name], boards[name] = score_pair(root, prefix, day, salt, duration, report_delivery=full)
     a, b = boards.values()
     differences = [dict(point=list(pt), aug=a[pt], nov=b[pt]) for pt in sorted(a.keys() & b.keys()) if a[pt] != b[pt]]
     assert differences, "The two games need different pictured layouts"
