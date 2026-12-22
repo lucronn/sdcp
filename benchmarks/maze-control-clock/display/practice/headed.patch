@@ -1,0 +1,24 @@
+--- a/practice_notebook.py
++++ b/practice_notebook.py
+@@ -500,7 +500,11 @@
+     sys.path.insert(0, str(official))
+     from gga import scoring
+     from practice_references import circuit_reference, game_reference
+-    os.environ.update(GGA_ROOT=str(official), GGA_HEADLESS='1', GGA_GAMES='all' if args.games == 'all' else ','.join(games), GGA_MINUTES=str(args.minutes))
++    if getattr(args, 'headed', False):
++        os.environ.pop('GGA_HEADLESS', None)
++    else:
++        os.environ['GGA_HEADLESS'] = '1'
++    os.environ.update(GGA_ROOT=str(official), GGA_GAMES='all' if args.games == 'all' else ','.join(games), GGA_MINUTES=str(args.minutes))
+     os.environ.pop('KAGGLE_IS_COMPETITION_RERUN', None)
+     env = dict(os.environ, KAGGLE_IS_COMPETITION_RERUN='1', PYTHONPATH=str(official), PYTHONUNBUFFERED='1')
+     mapped = getattr(args, 'profile_decisions_mapped', False)
+@@ -851,6 +855,8 @@
+         parser.add_argument('--game', '--games', dest='games', default='blarglike',
+                             help='One game, a comma-separated list, or all in organizer order')
+         parser.add_argument('--minutes', type=float, default=10)
++        parser.add_argument('--headed', action='store_true',
++                            help='Run Chromium in the current display (on Linux, xvfb-run -a supplies a virtual one)')
+         parser.add_argument('--practice-date', type=practice_day, metavar='YYYY-MM-DD',
+                             help='Local practice variation that starts the browser clock at midnight UTC on this day')
+         parser.add_argument('--practice-seed-salt', metavar='SALT',
