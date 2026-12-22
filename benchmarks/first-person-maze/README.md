@@ -365,3 +365,7 @@ December finished in **4:23.300**, with 0 controls after the result. The first r
 ## Verifying the notebook used for the faster opening reader
 
 The packaged source rebuilt the exact notebook used in all three live games. It passed 695 tests, reproduced 5,084 earlier river and minefield controls, and matched all 596 stock controls and their pictures. [Package and three game outcomes](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/opening-bounds/tested-package.json) · [Recorded clocks](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/opening-bounds/three-native-games.json)
+
+## Selecting the faster opening reader after the three full games
+
+The opening reader is now the selected notebook. Its public package rebuilt byte for byte and passed 695 tests. December finished in **4:23.300**. February finished in **3:23.300**. April finished in **1:52.150**. [Matched first requests and both full game clocks](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/opening-bounds/three-native-games.json) · [Selection record](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/opening-bounds/selected.json) · [Download the notebook](https://github.com/lucronn/sdcp/releases/tag/faster-first-maze-picture)
