@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Download the maze player that stops at the finish
+
+The April player finished in **2:00.550** and waited on all 372 remaining turns. The publicly downloaded source rebuilt the exact notebook and passed 673 tests. The four stock games matched 596 controls and pictures on Ubuntu, and both notebook save layouts passed. [Download the candidate and source](https://github.com/lucronn/sdcp/releases/tag/pictured-maze-finish) · [Watch the April finish](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/result-aware-april.mp4) · [Check the public download](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/result-screen/download.json)
+
 ## Waiting for a turn to finish on the August maze
 
 The original player issued 2 movement commands while a prior key was still held during mapped navigation. The revision did this 0 times. It waited on a held key at 1 decisions and compared 11 pairs of pictures after delayed movement. The earlier route recorded 31 accepted steps and the revised route recorded 78. The game printed 2:40:700 on the result. The organizer delivered 2,994 of 2,999 decisions, with 0 action errors. [Original cameras and outcome](https://github.com/lucronn/sdcp/issues/144#issuecomment-7970105117) · [Both route reports](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/august-turn-release.json)
