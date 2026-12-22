@@ -38,6 +38,11 @@ def verify():
         assert not choice["promoted"] and choice["selected"]==pins["release"]
         return
     folder=HERE/"packaged-repeat"
+    host = load(folder/"host.json")
+    archive = load(folder/"artifact.json")
+    assert host["workflow"] == archive["run"] == "50943974420" and host["attempt"] == "1"
+    assert host["arch"] == "x86_64" and host["commit"] == "1caf1f6f1316995fb26d347b6d085511f2154f78"
+    assert load(folder/"launch.json")["notebook"] == pins["trial"]
     repeated=score(folder)
     assert repeated==load(folder/"score.json")
     baseline=HERE/"linux/f/trial"

@@ -15,6 +15,10 @@ On three earlier Linux boards the flag started five pixels below the top of its 
 
 The [Linux game archives](linux/) retain the first attempts, host records, input receipts, organizer scores and original JPEGs. The four unseen pairs and the repeat of known F are reported separately. Each runner used Chromium 148.0.7778.96 on Ubuntu 24.04 x86-64. [Live workflow](https://github.com/lucronn/sdcp/actions/runs/50943183622) · [Exact notebook and fixture](frozen.json)
 
+## Download and release checks
+
+The selected contest notebook is available with its rebuildable source. On Off Line, Blarglike, CaveBots and Asteroid Capitalist, all **596 controls and game pictures** matched the preceding public release. A separate x86-64 Linux runner rebuilt the candidate from the packaged source, played board F, and matched all **299 controls and pictures** from the first Linux run. The win appeared again at 51.7 game seconds. Both packaged and installed source passed 520 tests. [Download the notebook and source](https://github.com/lucronn/sdcp/releases/tag/pictured-minefield-flags) · [Stock-game comparison](stock.json) · [Packaged repeat and cameras](packaged-repeat/) · [Independent Linux repeat](https://github.com/lucronn/sdcp/actions/runs/50943974420) · [Selection record](selection.json)
+
 ## Reproduce the comparison
 
 Install the [picture-checking dependencies](../visible-help/README.md#reproduce-it) with Python 3.12 and FFmpeg. Run these from this directory.
@@ -25,6 +29,7 @@ python flag_check.py
 python results.py
 python transfer.py
 python movie.py --check
+python verify_choice.py
 ```
 
 The checker uses independently read pictures of the artwork and printed endings. It verifies the original notebooks and seeds, clean input receipts, revealed squares, flags and the practice score saved by the organizer. The video check compares 34 regions of the encoded film with the two original cameras. [Additional Linux witness](readings.json) · [Game verifier](results.py) · [Film record](film.json)
