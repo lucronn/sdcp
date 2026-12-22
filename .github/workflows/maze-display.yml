@@ -77,3 +77,4 @@ jobs:
         run: |
           python -m pip install 'Pillow==13.0.0' 'polars==2.2.0' 'numpy==2.5.5'
           python benchmarks/maze-control-clock/display/verify_release.py "$RUNNER_TEMP/display-check"
+          python benchmarks/maze-control-clock/display/practice/verify_command.py "$RUNNER_TEMP/display-check"

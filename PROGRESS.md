@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The same maze in two Linux displays
+
+On x86-64, the same 30-second maze took **72 seconds headless and 51 seconds in a virtual display**. Running them in reverse order gave the same 29% saving. On ARM64 both modes took about 58 seconds. [Watch the two Linux displays](benchmarks/maze-control-clock/display/maze-displays.mp4) · [Jump to ARM64](benchmarks/maze-control-clock/display/maze-displays.mp4#t=14.333) · [See the four comparisons](benchmarks/maze-control-clock/display/maze-displays.mp4#t=25.867)
+
+All eight games drew 600 frames and reached a visible score of 20. Each pair made the same 149 moves. Neither host met the 40-second target for a ten-minute run. The ordinary practice command repeated the x86-64 result on a fresh worker, taking **48.7 seconds** in a window versus **71.5** headless. [How to run it](benchmarks/maze-control-clock/display/#run-the-practice-command-in-a-window) · [Download the updated runner](https://github.com/lucronn/sdcp/releases/download/maze-display-evidence/windowed-practice-source.tar.gz) · [Original game files, controls and scorecards](benchmarks/maze-control-clock/display/) · [Registered test](https://github.com/lucronn/sdcp/issues/94#issuecomment-7936790539)
+
 ## The sixth gate
 
 On the October course I let go of the climb key **0.4 seconds earlier** on the approach to gate six. The plane got 28 pixels lower. In the last picture, its center was still 34 pixels above the opening. Both pilots hit the same gate at **31.2 seconds**. [Watch the flights side by side](benchmarks/thrust-flight/release-timing/letting-go.mp4) · [See the last picture before impact](benchmarks/thrust-flight/release-timing/letting-go.mp4#t=15)

@@ -10,6 +10,8 @@ I’m building a faster way for an AI agent to use a desktop. A model can spend 
 
 On Linux, SDCP gets window geometry and changed regions from the compositor and requests pixels when it needs to read an area. In a game that supplies only screenshots, a local reader measures what’s visible in the frame. In the racing comparison, GPT chooses the controls. In the maze and mining demos, the competition notebook chooses them with rules you can check against the replay.
 
+**The same maze in two Linux displays.** On x86-64, the same 30-second maze took **72 seconds headless and 51 seconds in a virtual display**. Running them in reverse order gave the same 29% saving. On ARM64 both modes took about 58 seconds. [Watch the clocks](https://lucronn.github.io/sdcp/#milestone-the-same-maze-in-two-linux-displays)
+
 **The sixth gate.** Letting go sooner put the plane 28 pixels closer to the opening. It still crashed at 31.2 seconds. [Watch the last frame from both flights](https://lucronn.github.io/sdcp/#replay-a9de656524ece61d?t=15)
 
 **Flying through the gaps.** The previous notebook crashed at the first gate on all three courses. The new player cleared **8, 5 and 8 gates**. [Watch the comparison](https://lucronn.github.io/sdcp/#milestone-flying-through-the-gaps)
