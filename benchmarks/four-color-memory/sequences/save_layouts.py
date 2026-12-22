@@ -1,0 +1,58 @@
+"""Exercise both organizer save layouts in a clean hosted Linux worker."""
+from argparse import ArgumentParser
+from hashlib import sha256
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+
+import polars as pl
+
+HERE = Path(__file__).resolve().parent
+RUNNER = HERE.parents[1] / "submission-output/public-roster/rehearse-20261219.py"
+
+
+def save_layouts(sources, output):
+    base=Path("/kaggle")
+    entry=Path("/entry.ipynb")
+    identity=sha256(entry.read_bytes()).hexdigest()
+    expected=json.loads((HERE/"selection.json").read_bytes())
+    assert identity==expected["selected"]
+    output.mkdir(parents=True)
+    inputs=base/"input"
+    inputs.mkdir()
+    results={}
+    for case,relative in (("nested","competitions/generalist-gaming-agent"),("flat","generalist-gaming-agent")):
+        mount=inputs/relative
+        work=base/"working"
+        work.mkdir()
+        mount.mkdir(parents=True)
+        for package in ("gga","kaggle_evaluation"):
+            shutil.copytree(sources/"kit"/package,mount/package,ignore=shutil.ignore_patterns("__pycache__"))
+        evidence=output/case
+        evidence.mkdir()
+        with (evidence/"process.log").open("w") as out:
+            subprocess.run([sys.executable,RUNNER,"--cells"],cwd=work,check=True,stdout=out,stderr=subprocess.STDOUT,
+                           env={k:v for k,v in os.environ.items() if k not in ("KAGGLE_IS_COMPETITION_RERUN","PYTHONPATH")})
+        for name in ("entry.json","submission.parquet"):
+            shutil.copyfile(work/name,evidence/name)
+        record=json.loads((work/"entry.json").read_bytes())
+        rows=pl.read_parquet(work/"submission.parquet").to_dicts()
+        assert record["notebook_sha256"]==identity and len(record["compiled_helpers"])==6
+        assert Path(record["sdk_path"]).is_relative_to(mount)
+        assert rows==[{"game_id":"placeholder","score":0.0}]
+        results[case]=dict(cells=record["cells"],notebook=identity,sdk=record["sdk_path"],rows=rows)
+        shutil.rmtree(work)
+        shutil.rmtree(mount)
+    (output/"saves.json").write_text(json.dumps(results,indent=2)+"\n")
+    print(json.dumps(results,indent=2))
+
+
+if __name__=="__main__":
+    p=ArgumentParser(description=__doc__)
+    p.add_argument("sources",type=Path)
+    p.add_argument("output",type=Path)
+    args=p.parse_args()
+    save_layouts(args.sources.resolve(),args.output.resolve())

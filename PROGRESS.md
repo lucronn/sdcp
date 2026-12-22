@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Remembering seven flashes
+
+I gave the contest player three games of Simon. The previous notebook scored 0 on all three boards. The new player repeated a 7-flash sequence on each board in 30 seconds. On the fresh board it had to click red twice before finishing on yellow. [Watch the fresh board](benchmarks/four-color-memory/sequences/sequence-memory.mp4#t=7)
+
+Two blue flashes with a dark interval count as two moves. The click also lights the pad, so the player waits for that light to go out before remembering the next round. I released the sequence player after all 596 stock controls and all 596 stock decision pictures matched. [Watch the repeated color](benchmarks/four-color-memory/sequences/sequence-memory.mp4#t=1) · [Watch the change of color](benchmarks/four-color-memory/sequences/sequence-memory.mp4#t=4) · [Compare all three boards](benchmarks/four-color-memory/sequences/sequence-memory.mp4#t=15) · [Inputs and scorecards](benchmarks/four-color-memory/sequences/)
+
 ## The first point in Simon
 
 I gave both players the same instructions and the same flashing board. The released player watched for 30 seconds without clicking. A prototype clicked yellow to start, watched the lights go dark, then repeated the last color it saw. It earned its first point in **2.8 seconds on both runs**. The answer was blue in one game and yellow in the other. [Watch the blue answer](benchmarks/four-color-memory/first-answer.mp4#t=1) · [Watch the yellow answer](benchmarks/four-color-memory/first-answer.mp4#t=7)

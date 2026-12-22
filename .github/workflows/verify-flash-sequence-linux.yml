@@ -1,0 +1,50 @@
+name: Verify the flash sequences on Linux
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'benchmarks/four-color-memory/sequences/**'
+      - '.github/workflows/verify-flash-sequence-linux.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /benchmarks/racing-health/steering-timeline/run.py
+            /benchmarks/four-color-memory/sequences/
+            /benchmarks/four-color-memory/stage.py
+            /benchmarks/four-color-memory/verify.py
+            /benchmarks/submission-output/public-roster/rehearse-20261219.py
+            /benchmarks/crate-pushing/goal-check/roster.py
+            /benchmarks/submission-output/public-roster/hosted-linux/prepare.py
+            /benchmarks/submission-output/public-roster/hosted-linux/inputs.json
+            /benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install practice dependencies
+        run: |
+          python -m pip install -r benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
+          if ! pkg-config --exists libjpeg; then sudo apt-get install -y libjpeg-dev; fi
+      - name: Replay the original controls and remeasure the camera evidence
+        run: python -u benchmarks/four-color-memory/sequences/verify_release.py "$RUNNER_TEMP/reproduce"
+      - name: Save the selected notebook in both organizer layouts
+        run: |
+          files="$RUNNER_TEMP/reproduce/sources"
+          chosen=$(python -c 'import json; print("trial" if json.load(open("benchmarks/four-color-memory/sequences/selection.json"))["promoted"] else "release")')
+          sudo mkdir /kaggle
+          sudo chown "$USER" /kaggle
+          sudo install -m 0444 "$files/$chosen.ipynb" /entry.ipynb
+          python benchmarks/four-color-memory/sequences/save_layouts.py "$files" "$RUNNER_TEMP/saves"
+      - uses: actions/upload-artifact@v6
+        with:
+          name: sequence-notebook-saves
+          path: ${{ runner.temp }}/saves
+          if-no-files-found: error
