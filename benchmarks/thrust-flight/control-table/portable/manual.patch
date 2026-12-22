@@ -1,0 +1,143 @@
+--- a/agent.py
++++ b/agent.py
+@@ -6331,3 +6331,10 @@
+-        from thrust_flight import flight_retry_key, thrust_key
+-        self.thrust_key = thrust_key(controls, goal)
+-        self.flight_retry = flight_retry_key(controls) if self.thrust_key else None
++        from thrust_flight import flight_key_table, flight_retry_key, flight_table_columns, gap_flight_goal, thrust_key
++        if "|" in controls and gap_flight_goal(goal) and any(flight_table_columns(line) for line in controls.splitlines()):
++            table = flight_key_table(controls, goal)
++            self.thrust_key = table.hold if table else None
++            self.flight_retry = table.retry if table else None
++            self.opening = ('press_key', table.start) if table and table.start else None
++            self.guarded_start = None
++        else:
++            self.thrust_key = thrust_key(controls, goal)
++            self.flight_retry = flight_retry_key(controls) if self.thrust_key else None
+--- a/thrust_flight.py
++++ b/thrust_flight.py
+@@ -9,0 +10,5 @@
++def gap_flight_goal(goal):
++    return (re.search(r"\b(?:fly|pilot|aircraft|plane|bird|glid\w*)\b", goal)
++            and re.search(r"\b(?:openings?|gaps?|gates?)\b", goal))
++
++
+@@ -12 +17 @@
+-    if not re.search(r"\b(?:fly|pilot|aircraft|plane|bird|glid\w*)\b", goal):
++    if not gap_flight_goal(goal):
+@@ -14,2 +18,0 @@
+-    if not re.search(r"\b(?:openings?|gaps?|gates?)\b", goal):
+-        return None
+@@ -50,0 +54,112 @@
++class FlightKeys:
++    hold: str
++    start: str | None
++    retry: str | None
++
++
++def flight_table_columns(line):
++    if "|" not in line:
++        return None
++    headers = [cell.strip().casefold() for cell in line.strip().strip("|").split("|")]
++    aliases = {"input": "key", "inputs": "key", "keys": "key", "control": "key",
++               "controls": "key", "binding": "key", "device": "device", "action": "action"}
++    names = [aliases.get(h, h) for h in headers]
++    if sorted(names) not in (["action", "key"], ["action", "device", "key"]):
++        return None
++    return {name: i for i, name in enumerate(names)}
++
++
++def flight_table_rows(controls):
++    """Keep prose outside a single controls table separate from its binding rows."""
++    lines = controls.splitlines()
++    matches = [(i, columns) for i, line in enumerate(lines)
++               if (columns := flight_table_columns(line)) is not None]
++    if len(matches) != 1:
++        return None
++    start, columns = matches[0]
++    end = start + 1
++    rows = []
++    while end < len(lines) and "|" in lines[end]:
++        cells = [cell.strip().replace(chr(96), "").casefold() for cell in lines[end].strip().strip("|").split("|")]
++        if len(cells) != len(columns):
++            return None
++        if not all(re.fullmatch(r":?-{3,}:?", cell) for cell in cells):
++            rows.append(cells)
++        end += 1
++    prose = "\n".join(lines[:start] + lines[end:]).casefold().replace(chr(96), "")
++    if "|" in prose:
++        return None
++    return columns, rows, prose
++
++
++def consistent_flight_prose(prose, bindings):
++    """Check additional keyboard instructions against the table before using it."""
++    for clause in re.split(r"[.!?;\n]+", prose):
++        if not re.search(r"\b(?:keys?|press(?:ing)?|hold(?:ing)?|releas(?:e|ing)|thrust|bind(?:ing)?)\b", clause):
++            continue
++        if re.search(r"\b(?:not|never|unless|avoid|forbid\w*|except)\b|n't\b", clause):
++            return False
++        start = re.fullmatch(r"\s*(?:\d+[.)]\s*)?press (space(?:bar)?|enter|[a-z])(?: or tap(?: the screen)?)? to (start|restart|retry)\s*", clause)
++        if start is None:
++            return False
++        purpose = "retry" if start[2] == "restart" else start[2]
++        key = {"space": "Space", "spacebar": "Space", "enter": "Enter"}.get(start[1],start[1])
++        if key not in bindings.get(purpose, ()):
++            return False
++    return True
++
++
++def flight_key_table(controls, goal):
++    """Read literal alternatives from an input/action table for a gap-flight objective."""
++    if "|" not in controls or not gap_flight_goal(goal):
++        return None
++    if (not re.search(r"\b(?:fly|pilot|steer|guide|glide|pass|navigate)\b", goal)
++            or re.search(r"\b(?:never|do not|don't) (?:fly|pilot|steer|pass|enter)\b", goal)):
++        return None
++    parsed = flight_table_rows(controls)
++    if parsed is None:
++        return None
++    columns, rows, prose = parsed
++    named = {"space": "Space", "spacebar": "Space", "enter": "Enter",
++             "arrowup": "ArrowUp", "up arrow": "ArrowUp", "arrow up": "ArrowUp", "↑": "ArrowUp"}
++    bindings = {}
++    other_keys = set()
++    for row in rows:
++        if "device" in columns:
++            device = row[columns["device"]]
++            if device in ("controller", "gamepad", "touch", "mouse", "pointer", "mobile"):
++                continue
++            if device not in ("keyboard", "keys"):
++                return None
++        key_cell, action = row[columns["key"]], row[columns["action"]]
++        keys = []
++        for token in re.split(r"\s*(?:/|\bor\b)\s*", key_cell):
++            if token in ("tap", "click", "touch"):
++                continue
++            key = token if re.fullmatch(r"[a-z0-9]", token) else named.get(token)
++            if key is None:
++                return None
++            keys.append(key)
++        if not keys:
++            continue
++        if re.fullmatch(r"(?:thrust upward|climb|ascend|rise)\s*\(hold\)|hold to (?:thrust upward|climb|ascend|rise)", action):
++            purposes = ("hold",)
++        else:
++            purposes = tuple(part.strip() for part in action.split("/"))
++            if not all(p in ("start", "restart", "retry") for p in purposes):
++                other_keys.update(keys)
++                continue
++        for purpose in purposes:
++            purpose = "retry" if purpose == "restart" else purpose
++            if purpose in bindings and bindings[purpose] != keys:
++                return None
++            bindings[purpose] = keys
++    if "hold" not in bindings or any(other_keys.intersection(keys) for keys in bindings.values()):
++        return None
++    if not consistent_flight_prose(prose, bindings):
++        return None
++    return FlightKeys(bindings["hold"][0], bindings.get("start", [None])[0],
++                      bindings.get("retry", [None])[0])
++
++
++@dataclass(frozen=True)

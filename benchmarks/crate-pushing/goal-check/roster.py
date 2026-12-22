@@ -47,7 +47,7 @@ def load(role):
     return read_circuit(HERE / "public-games" / role, read(HERE.parent / "identity.json")[role])
 
 
-def read_circuit(target, identity):
+def read_circuit(target, identity, *, raw=False):
     practice = read(target / "practice.json")
     official = read(target / "gga_run_details.json")["per_game_results"]
     parquet = pl.read_parquet(target / "submission.parquet").to_dicts()
@@ -63,14 +63,12 @@ def read_circuit(target, identity):
             and episode["gateway_row"] == line
             and record["normalized_score"] == line["score"]
         )
-        rows = list(
-            map(
-                json.loads,
-                gzip.decompress(
-                    (target / game / "turns.jsonl.gz").read_bytes()
-                ).splitlines(),
-            )
-        )
+        folder = target / "games" / game if raw else target / game
+        if raw:
+            turns = (folder / "turns.jsonl").read_bytes()
+        else:
+            turns = gzip.decompress((folder / "turns.jsonl.gz").read_bytes())
+        rows = [json.loads(line) for line in turns.splitlines()]
         assert (
             len(rows)
             == episode["steps"]
@@ -82,7 +80,7 @@ def read_circuit(target, identity):
         if score["picture"]:
             photo = score["picture"]
             assert (
-                sha256((target / game / photo["image"]).read_bytes()).hexdigest()
+                sha256((folder / photo["image"]).read_bytes()).hexdigest()
                 == photo["sha256"]
             )
         clean = (
