@@ -34,8 +34,11 @@ def notebook_identity(book, release):
     from nbformat import validate
 
     selection = read(release / "selection.json")
-    role = "trial" if selection["promoted"] else "release"
-    build = read(release / "builds.json")[role]
+    builds = read(release / "builds.json")
+    if "promoted" in selection:
+        build = builds["trial" if selection["promoted"] else "release"]
+    else:
+        build, = (entry for entry in builds.values() if entry["notebook"] == selection["selected"])
     assert sha(book) == selection["selected"] == build["notebook"]
     document = read(book)
     validate(document)
@@ -76,8 +79,10 @@ def windows(proof, games):
     return result
 
 
-def verify(study, book, release=HERE.parent, parent_study=None):
+def verify(study, book, release=HERE.parent, parent_study=None, intermediate_release=None):
     identity = notebook_identity(book, release)
+    if intermediate_release is not None and parent_study is None:
+        raise ValueError("The intermediate release requires a full comparison study")
     previous = parent_study if parent_study is not None else PRIOR
     full_check = runpy.run_path(str(BENCH / "card-pairs/linux-release/check_stock.py"))["verify_stock_files"]
     power_check = runpy.run_path(str(PRIOR / "check.py"))["power_coverage"]
@@ -92,7 +97,14 @@ def verify(study, book, release=HERE.parent, parent_study=None):
         old_stage = read(old_dir / "stage.json")
         if parent_study is not None:
             parent_book = read(release / "selection.json")["previous"]
-            assert old_stage["inputs"] == (pins | {"current.ipynb": parent_book})
+            comparison_book = parent_book
+            if intermediate_release is not None:
+                middle = read(intermediate_release / "selection.json")
+                middle_builds = read(intermediate_release / "builds.json")
+                assert middle["promoted"] and middle["selected"] == middle_builds["trial"]["notebook"] == parent_book
+                comparison_book = middle["previous"]
+                assert comparison_book == middle_builds["release"]["notebook"]
+            assert old_stage["inputs"] == (pins | {"current.ipynb": comparison_book})
             assert stage == (old_stage | {"inputs": pins})
         assert all(stage[key] == old_stage[key] for key in ("observer", "browser", "cpus", "architecture"))
         assert stage["observer"] == sha(PRIOR / "observe.py")
@@ -110,6 +122,8 @@ def verify(study, book, release=HERE.parent, parent_study=None):
             seeds = [(game["game_id"], game["seed"]) for game in new_episodes]
             assert len(seeds) == 4 and seeds == old_seeds
             result.update(parent_notebook=parent_book, seeds=dict(seeds))
+            if intermediate_release is not None:
+                result["comparison_notebook"] = comparison_book
         assert read(proof / "notebook.json")["code_cells"] == identity["code_cells"]
         launch = read(proof / "launch.json")
         assert launch == read(current_dir / "launch-full.json")
@@ -136,6 +150,8 @@ if __name__ == "__main__":
     cli.add_argument("--study", type=Path, default=HERE)
     cli.add_argument("--release", type=Path, default=HERE.parent, help="Directory with selection.json and builds.json")
     cli.add_argument("--parent-study", type=Path, help="Full run of the selected release's parent notebook")
+    cli.add_argument("--intermediate-release", type=Path,
+                     help="Selected direct parent when the full comparison study tested its predecessor")
     cli.add_argument("--record", action="store_true", help="Write the reconstructed results.json")
     args = cli.parse_args()
     if args.previous:
@@ -147,7 +163,7 @@ if __name__ == "__main__":
         raise SystemExit(0)
     if args.notebook is None:
         cli.error("Specify the released notebook or --previous")
-    result = verify(args.study, args.notebook, args.release, args.parent_study)
+    result = verify(args.study, args.notebook, args.release, args.parent_study, args.intermediate_release)
     target = args.study / "results.json"
     if args.record:
         target.write_text(json.dumps(result, indent=2, allow_nan=False) + "\n")
