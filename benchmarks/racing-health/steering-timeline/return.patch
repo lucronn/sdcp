@@ -1,0 +1,140 @@
+--- a/agent.py
++++ b/agent.py
+@@ -7,7 +7,7 @@
+ from functools import cached_property, lru_cache, partial
+ from heapq import heappop, heappush
+ from io import BytesIO
+-from math import gcd, hypot, isfinite
++from math import ceil, gcd, hypot, isfinite
+ from pathlib import Path
+ import re
+ import struct
+@@ -553,18 +553,24 @@
+     return costs
+ 
+ 
++def scoring_stripe_center(line):
++    profile = line.resize((TRACK_SIZE, 1), Image.Resampling.BOX).tobytes()
++    peak = max(profile)
++    if peak < 35:
++        return None
++    stripe = [i for i, value in enumerate(profile) if value >= .68 * peak]
++    if stripe[-1] - stripe[0] > 12:
++        return None
++    return (stripe[0] + stripe[-1]) / 2
++
++
+ def track_course(line, hazards, pickups, player, obs, scroll_speed=TRACK_SPEED, *, hit_cost=15):
+     cadence = obs.info['grid_frames']
+     if not 1 <= cadence <= 8:
+         return ()
+-    profile = line.resize((TRACK_SIZE, 1), Image.Resampling.BOX).tobytes()
+-    peak = max(profile)
+-    if peak < 35:
++    center = scoring_stripe_center(line)
++    if center is None:
+         return ()
+-    stripe = [i for i, value in enumerate(profile) if value >= .68 * peak]
+-    if stripe[-1] - stripe[0] > 12:
+-        return ()
+-    center = (stripe[0] + stripe[-1]) / 2
+     # The next decision takes effect after the keys already on the timeline.
+     x, y, health = player
+     x = min(247, max(8, x + pending_track_motion(obs, cadence)))
+@@ -788,6 +794,32 @@
+     return speed if count >= 2 else None
+ 
+ 
++def crossed_blue_square(old_mask, old_car, car, cadence, speed):
++    """Look for a previously visible refill along the measured car movement."""
++    ox, oy, _ = old_car
++    x, y, _ = car
++    # Trace the car in the previous picture's coordinates as the road scrolls.
++    positions = [(round(ox + (x - ox) * t / cadence), round(oy + (y - oy) * t / cadence - speed * t))
++                 for t in range(1, cadence + 1)]
++    left = max(0, min(px for px, _ in positions) - 17)
++    top = max(0, min(py for _, py in positions) - 17)
++    right = min(old_mask.width, max(px for px, _ in positions) + 18)
++    bottom = min(old_mask.height, max(py for _, py in positions) + 18)
++    if left >= right or top >= bottom:
++        return False
++    patch = old_mask.crop((left, top, right, bottom))
++    patch.paste(0, (ox-left-8, oy-top-8, ox-left+9, oy-top+9))
++    for l, t, r, b in component_boxes(patch):
++        width, height = r-l, b-t
++        if not (4 <= width <= 12 and 4 <= height <= 12):
++            continue
++        if patch.crop((l, t, r, b)).histogram()[255] < .70 * width * height:
++            continue
++        if any(l+left <= px+7 and r+left > px-7 and t+top <= py+7 and b+top > py-7 for px, py in positions):
++            return True
++    return False
++
++
+ class RaceScroll:
+     """Measure course scrolling from the same orange squares in two observations."""
+ 
+@@ -799,8 +831,42 @@
+         self.squares = ()
+         self.next_car = None
+         self.next_full_health = None
++        self.prior_pickups = None
++        self.return_until = None
+         self.speed = TRACK_SPEED
+         self.pending = None
++
++    def return_pickups(self, colors, player, frame, cadence, speed):
++        """After observed off-stripe healing, favor pickups accessible from the stripe."""
++        previous = self.prior_pickups
++        self.prior_pickups = None
++        if player is None or not 1 <= cadence <= 8:
++            self.return_until = None
++            return colors.pickups
++        self.prior_pickups = (frame + cadence, cadence, player, colors.pickups)
++        if previous is None or previous[:2] != (frame, cadence):
++            self.return_until = None
++            return colors.pickups
++        if self.return_until is not None and frame > self.return_until:
++            self.return_until = None
++        old_player, old_mask = previous[2:]
++        increased = player[2] - old_player[2] >= 1/13
++        if self.return_until is None and not increased:
++            return colors.pickups
++        center = scoring_stripe_center(colors.line)
++        if center is None or abs(player[0] - center) <= 7:
++            self.return_until = None
++            return colors.pickups
++        if increased and crossed_blue_square(old_mask, old_player, player, cadence, speed):
++            steps_back = ceil((abs(player[0] - center) - 7) / TRACK_SPEED)
++            self.return_until = frame + cadence + steps_back
++        if self.return_until is None:
++            return colors.pickups
++        # A scoring center can reach seven pixels to either side of its own footprint.
++        left, right = max(0, ceil(center-14)), min(colors.pickups.width, int(center+14)+1)
++        selected = Image.new('L', colors.pickups.size)
++        selected.paste(colors.pickups.crop((left, 0, right, colors.pickups.height)), (left, 0))
++        return selected
+ 
+     def confirm_full_health(self, player, frame, cadence):
+         full = player is not None and .98 <= player[2] <= 1 and 1 <= cadence <= 8
+@@ -935,6 +1001,7 @@
+     if image is None:
+         if scroll is not None:
+             scroll.next_full_health = None
++            scroll.prior_pickups = scroll.return_until = None
+         return Action('skip', {})
+     colors = race_colors(image)
+     # Only the menu has large blue lettering across the top of the field.
+@@ -961,10 +1028,11 @@
+             scroll.next_car = (obs.frame + cadence, min(247, max(8, x)), min(249, max(8, y)))
+     hazards = colors.hazards
+     scroll_speed = scroll.observe(hazards, obs.frame, obs) if scroll is not None else TRACK_SPEED
++    pickups = scroll.return_pickups(colors, player, obs.frame, cadence, scroll_speed) if scroll is not None else colors.pickups
+     if player is None:
+         return Action('skip', {})
+     # Both the line and the racer turn purple whenever the racer leaves the line.
+-    line, pickups = colors.line, colors.pickups
++    line = colors.line
+     # JPEG resampling mixes the orange edge with the tan road. A weaker
+     # orange pixel can extend a confirmed core by one observed neighbor.
+     fringe = confirmed_road_edges(hazards, colors.mixed)
