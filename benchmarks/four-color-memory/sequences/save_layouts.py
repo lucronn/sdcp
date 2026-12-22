@@ -14,12 +14,13 @@ HERE = Path(__file__).resolve().parent
 RUNNER = HERE.parents[1] / "submission-output/public-roster/rehearse-20261219.py"
 
 
-def save_layouts(sources, output):
+def save_layouts(sources, output, expected_notebook=None):
     base=Path("/kaggle")
     entry=Path("/entry.ipynb")
     identity=sha256(entry.read_bytes()).hexdigest()
-    expected=json.loads((HERE/"selection.json").read_bytes())
-    assert identity==expected["selected"]
+    if expected_notebook is None:
+        expected_notebook=json.loads((HERE/"selection.json").read_bytes())["selected"]
+    assert identity==expected_notebook
     output.mkdir(parents=True)
     inputs=base/"input"
     inputs.mkdir()
@@ -54,5 +55,6 @@ if __name__=="__main__":
     p=ArgumentParser(description=__doc__)
     p.add_argument("sources",type=Path)
     p.add_argument("output",type=Path)
+    p.add_argument("--notebook-sha256", help="Expected identity for a separately frozen notebook")
     args=p.parse_args()
-    save_layouts(args.sources.resolve(),args.output.resolve())
+    save_layouts(args.sources.resolve(),args.output.resolve(),args.notebook_sha256)

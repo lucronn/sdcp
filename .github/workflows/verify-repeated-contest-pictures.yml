@@ -1,0 +1,65 @@
+name: Rebuild and save the frozen repeated-picture notebook
+on:
+  push:
+    branches: [verify/reused-flash-views]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  saves:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /benchmarks/four-color-memory/repeated-views/
+            /benchmarks/four-color-memory/sequences/save_layouts.py
+            /benchmarks/four-color-memory/stage.py
+            /benchmarks/unfamiliar-paddle/play.py
+            /benchmarks/racing-health/steering-timeline/run.py
+            /benchmarks/submission-output/public-roster/rehearse-20261219.py
+            /benchmarks/submission-output/public-roster/hosted-linux/prepare.py
+            /benchmarks/submission-output/public-roster/hosted-linux/inputs.json
+            /benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install the organizer dependencies
+        run: |
+          python -m pip install -r benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
+          if ! pkg-config --exists libjpeg; then sudo apt-get install -y libjpeg-dev; fi
+      - name: Rebuild the published control and frozen trial
+        working-directory: benchmarks/four-color-memory/repeated-views
+        run: |
+          python -c 'import os; from pathlib import Path; from capture import build; build(Path(os.environ["RUNNER_TEMP"])/"pair")'
+          python package_trial.py "$RUNNER_TEMP/pair/practice.tar.gz" "$RUNNER_TEMP/pair/trial" "$RUNNER_TEMP/practice-source.tar.gz"
+      - name: Install the packaged source and exercise both notebook save modes
+        run: |
+          set -eu
+          package="$RUNNER_TEMP/installed"
+          mkdir "$package"
+          tar -xzf "$RUNNER_TEMP/practice-source.tar.gz" -C "$package"
+          cd "$package"
+          python build_submission.py "$RUNNER_TEMP/sdcp-contest.ipynb"
+          cmp "$RUNNER_TEMP/sdcp-contest.ipynb" "$RUNNER_TEMP/pair/trial.ipynb"
+          python -c 'import json,os; from pathlib import Path; b=json.loads((Path(os.environ["RUNNER_TEMP"])/"sdcp-contest.ipynb").read_bytes()); c,=[x for x in b["cells"] if x["id"]=="native-helpers"]; exec("".join(c["source"])); assert all(results.values())'
+          PYTHONPATH="$RUNNER_TEMP/pair/kit" python -m unittest discover -s tests > "$RUNNER_TEMP/installed-tests.txt" 2>&1
+          python -c 'import os; from pathlib import Path; s=(Path(os.environ["RUNNER_TEMP"])/"installed-tests.txt").read_text(); assert "Ran 579 tests" in s and "skipped" not in s and s.rstrip().endswith("OK")'
+          sudo mkdir /kaggle
+          sudo chown "$USER" /kaggle
+          sudo install -m 0444 "$RUNNER_TEMP/sdcp-contest.ipynb" /entry.ipynb
+          cd "$GITHUB_WORKSPACE"
+          book=$(python -c 'import json; print(json.load(open("benchmarks/four-color-memory/repeated-views/builds.json"))["trial"]["notebook"])')
+          python benchmarks/four-color-memory/sequences/save_layouts.py "$RUNNER_TEMP/pair" "$RUNNER_TEMP/saves" --notebook-sha256 "$book"
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: verified-repeated-picture-package
+          path: |
+            ${{ runner.temp }}/saves
+            ${{ runner.temp }}/sdcp-contest.ipynb
+            ${{ runner.temp }}/practice-source.tar.gz
+            ${{ runner.temp }}/installed-tests.txt
+          if-no-files-found: error
