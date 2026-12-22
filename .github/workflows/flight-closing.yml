@@ -1,0 +1,26 @@
+name: Verify the final flight balance on Linux
+on:
+  workflow_dispatch:
+  release:
+    types: [published]
+permissions:
+  contents: read
+jobs:
+  replay:
+    if: github.event_name == 'workflow_dispatch' || github.event.release.tag_name == 'flight-closing-receipts'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /benchmarks/flight-closing/
+            /benchmarks/flight-crossing/evidence.json
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Rebuild the released notebook and verify both public game archives
+        run: |
+          python -m pip install 'Pillow==13.0.0' 'polars==2.2.0'
+          python benchmarks/flight-closing/verify.py "$RUNNER_TEMP/closing-flights-check"

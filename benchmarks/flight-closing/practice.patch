@@ -1,0 +1,137 @@
+--- a/practice_notebook.py
++++ b/practice_notebook.py
+@@ -158,6 +158,8 @@
+         self.last_result_card = None
+         self.maze_motion = None
+         self.cave_dialog_read = False
++        if game == 'asteroid_capitalist':
++            self.flight_closing_frames = ()
+         if game == 'off_line':
+             from race_score import RaceScores
+             self.race_scores = RaceScores()
+@@ -300,6 +302,9 @@
+         elif self.game == 'asteroid_capitalist':
+             from practice_hud import pictured_panel, read_flight_menu, read_panel
+
++            frames = packet.get('frames') or ()
++            self.flight_closing_frames = frames if (len(frames) == 2 and isinstance(frames[-1], (list, tuple))
++                                                    and len(frames[-1]) == 2 and frames[-1][1] == jpeg) else ()
+             hud = read_panel(pictured_panel(jpeg))
+             if hud:
+                 row.update(hud)
+@@ -397,6 +402,8 @@
+             if self.current_observer.game == 'blarglike':
+                 self.pending_observation.update(frames=obs_dict.get('frames') or (),
+                                                 viewport=(obs_dict['info'].get('width'), obs_dict['info'].get('height')))
++            if self.current_observer.game == 'asteroid_capitalist':
++                self.pending_observation['frames'] = (obs_dict.get('frames') or ())[-2:]
+             if self.current_observer.game == 'cavebots':
+                 self.pending_observation['held'] = obs_dict.get('held')
+                 if self.current_observer.digs is not None:
+@@ -783,7 +790,15 @@
+         receipt['floor_transitions'] = [turn['floor_transition'] for turn in turns if 'floor_transition' in turn]
+     if game == 'asteroid_capitalist':
+         from practice_hud import confirmed_flight_earnings
+-        receipt['flight_earnings'] = confirmed_flight_earnings(turns)
++        frames = getattr(witness, 'flight_closing_frames', ())
++        if (run.get('status') != 'ok' or receipt['wall_capped_s'] is not None or
++                any(receipt[key] for key in ('refused', 'dropped', 'agent_errors'))):
++            frames = ()
++        earnings = confirmed_flight_earnings(turns, closing_frames=frames)
++        if 'closing_cash' in earnings:
++            for photo, (_, jpeg) in zip(earnings['closing_cash']['pictures'], frames, strict=True):
++                (witness.folder / photo['image']).write_bytes(jpeg)
++        receipt['flight_earnings'] = earnings
+     if game == 'cavebots':
+         from cave_practice import summarize
+         if getattr(witness, 'digs', None) is not None:
+--- a/practice_hud.py
++++ b/practice_hud.py
+@@ -1,7 +1,9 @@
+ """Read the Asteroid Capitalist practice HUD from the final game observation."""
+ from collections import deque
++from hashlib import sha256
+ from io import BytesIO
+ from itertools import product
++from math import isfinite
+ import re
+
+ from PIL import Image, ImageChops, ImageFilter
+@@ -399,7 +401,47 @@
+                 bounding_balances=limits)
+
+
+-def confirmed_flight_earnings(samples):
++def closing_flight_balance(previous, last, frames, peak):
++    """Check the last two organizer photographs against the final decision clock and HUD."""
++    frame, fps, grid = last.get('frame'), last.get('fps'), last.get('grid_frames')
++    cash, ships = last.get('cash'), last.get('ships')
++    ack = last.get('previous') or {}
++    if (type(cash) is not int or cash <= peak or type(ships) is not int or ships <= 0
++            or type(frame) is not int or type(grid) is not int or grid < 2 or frame < grid
++            or type(fps) not in (int, float) or not isfinite(fps) or fps <= 0
++            or previous.get('frame') != frame - grid or previous.get('menu') or last.get('menu')
++            or previous.get('tool') == 'click' or last.get('tool') == 'click'
++            or previous.get('agent_error') or last.get('agent_error') or ack.get('ok') is not True
++            or any(ack.get(k) for k in ('error', 'dropped', 'replaced', 'notice'))
++            or len(frames) != 2):
++        return None
++
++    def on_clock(seconds, tick):
++        return type(seconds) in (int, float) and abs(seconds - tick / fps) < .00001
++
++    if not on_clock(previous.get('seconds'), frame - grid) or not on_clock(last.get('seconds'), frame):
++        return None
++    photos = []
++    for sample, tick in zip(frames, (frame - 1, frame)):
++        if not isinstance(sample, (tuple, list)) or len(sample) != 2:
++            return None
++        seconds, jpeg = sample
++        if not on_clock(seconds, tick) or not isinstance(jpeg, bytes) or not jpeg:
++            return None
++        digest = sha256(jpeg).hexdigest()
++        if photos and (digest == photos[0]['sha256'] or last.get('image_sha256', digest) != digest):
++            return None
++        try:
++            panel = read_panel(pictured_panel(jpeg))
++        except (OSError, ValueError):
++            return None
++        if panel.get('cash') != cash or panel.get('ships') != ships:
++            return None
++        photos.append(dict(frame=tick, seconds=seconds, sha256=digest, image=f'closing-cash-{tick}.jpg'))
++    return dict(previous_peak=peak, cash=cash, ships=ships, pictures=photos)
++
++
++def confirmed_flight_earnings(samples, *, closing_frames=()):
+     """Use the end-card receipt, or the last corroborated high balance for an open game."""
+     legs = []
+     readings = []
+@@ -483,6 +525,11 @@
+             readings.append(row)
+     finish()
+     confirmed = bool(legs) and all(leg['reliable'] for leg in legs)
++    closing = None
++    if confirmed and closing_frames and not in_menu and len(window) >= 2:
++        closing = closing_flight_balance(window[-2], window[-1], closing_frames, legs[-1]['confirmed_peak'])
++        if closing:
++            legs[-1]['confirmed_peak'] = closing['cash']
+     total = (
+         sum(
+             leg['result_cash'] if leg['result_cash'] is not None else leg['confirmed_peak']
+@@ -491,12 +538,15 @@
+         if confirmed
+         else None
+     )
+-    return dict(
++    result = dict(
+         legs=legs,
+         confirmed_restarts=sum(leg['menu_before'] and leg['started_at_zero'] for leg in legs[1:]),
+         confirmed_dollars=total,
+         reconciled_cash_readings=reconciled,
+     )
++    if closing:
++        result['closing_cash'] = closing
++    return result
+
+
+ def hud_timeline(run, turns):

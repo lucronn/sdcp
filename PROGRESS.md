@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The $40 between decisions
+
+My pilot picked up $40 at 59.75 seconds. The camera saw the new balance twice. The practice scorer checked once and wrote down **$870**. I let it read the last two pictures after the flight. It now records **$910**. [Watch the flight](benchmarks/flight-closing/last-pickup.mp4) · [Jump to the pickup](benchmarks/flight-closing/last-pickup.mp4#t=7.8) · [See the results](benchmarks/flight-closing/last-pickup.mp4#t=11.4)
+
+The repeat matched all 299 controls and all 1,196 game pictures. The two fresh flights still scored **$590** and **$500**. The contestant notebook is byte-identical. [Original pictures and measurements](benchmarks/flight-closing/) · [Download the updated practice runner](https://github.com/lucronn/sdcp/releases/tag/flight-closing-receipts) · [Registered test](https://github.com/lucronn/sdcp/issues/109)
+
 ## Flying past the shield
 
 The released pilot went for a white shield and lost a ship at **26.4 seconds**. I taught the trial to pass up the shield when a line of blue streaks was crossing its path. Its eighth ship lasted until **28.0 seconds**. Both finished on seven ships and $590. [Watch the flights](benchmarks/flight-crossing/wave-crossing.mp4) · [Jump to the first loss](benchmarks/flight-crossing/wave-crossing.mp4#t=7.1) · [See the fresh-course results](benchmarks/flight-crossing/wave-crossing.mp4#t=34)
