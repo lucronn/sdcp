@@ -58,22 +58,32 @@ def survey(root):
         if move == ("ArrowRight",3):
             sweep.append(i)
         else:
-            reversal = i if move == ("ArrowLeft",6) else None
+            reversal = i if move and move[0] == "ArrowLeft" and move[1] % 3 == 0 else None
             break
     rotation = {"initial_three_frame_turns":len(sweep),"confirmed":False}
     if reversal is not None and len(sweep) >= 10:
         images = [camera_patch(root,packets[j]) for j in sweep+[reversal]]
-        errors = [difference(a,b) for a,b in zip(images[:3], images[-3:])]
+        period = None
+        errors = []
+        for interval in range(8,len(images)-2):
+            start = len(images)-3-interval
+            sample = [difference(a,b) for a,b in zip(images[start:start+3], images[-3:])]
+            shared = len(images)-interval
+            mismatch = sum(difference(images[i],images[i+interval]) >= 2. for i in range(shared))
+            if max(sample) < 2. and mismatch <= min(1,shared//4):
+                period, errors = interval, sample
+                break
         distinct = []
         for view in images[:-3]:
             if all(difference(view,old)>3 for old in distinct):
                 distinct.append(view)
         acknowledged = all(turns[i+1]["previous"].get("ok") is True for i in sweep)
-        full = (len(sweep)-2)*3
-        passed = max(errors) < 2. and len(distinct) >= 6 and acknowledged
-        rotation.update(confirmed=passed, first_view_seconds=turns[sweep[0]]["seconds"],
+        full = period*3 if period else None
+        passed = period is not None and len(distinct) >= 6 and acknowledged
+        start = len(images)-3-period if period else 0
+        rotation.update(confirmed=passed, first_view_seconds=turns[sweep[start]]["seconds"],
                         returning_view_seconds=turns[sweep[-2]]["seconds"],
-                        degrees_360_hold_frames=full, quarter_turn_hold_frames=full/4,
+                        degrees_360_hold_frames=full, quarter_turn_hold_frames=full/4 if full else None,
                         distinct_wall_views=len(distinct), three_return_errors_rgb=errors)
     walks = []
     for (i,move),(j,_) in zip(active,active[1:]):

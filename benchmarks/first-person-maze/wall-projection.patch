@@ -1,0 +1,150 @@
+--- a/corridor.py
++++ b/corridor.py
+@@ -169,0 +170,4 @@
++            if self.floor is None and self.explorer.box and self.explorer.floor:
++                scaled = tuple(round(x / 2) for x in self.explorer.box)
++                if all(abs(a-b) <= 2 for a,b in zip(self.box, scaled)):
++                    self.floor = self.explorer.floor
+@@ -229 +233,47 @@
+-def photographed_depth(image, box, floor):
++def wall_planes(heights, colors):
++    """Fit straight wall-to-floor edges within uninterrupted patches of wall color."""
++    u = np.linspace(-1., 1., len(heights))
++    lines = []
++    start = 0
++    for end in range(1, len(heights) + 1):
++        if end < len(heights) and np.max(np.abs(colors[end] - colors[start])) <= 18:
++            continue
++        inside = np.arange(start + 1, end - 1)
++        inside = inside[(heights[inside] > .05) & (heights[inside] < .90)]
++        if len(inside) >= 8 and np.ptp(u[inside]) > .07:
++            x, y = u[inside], heights[inside]
++            slope, intercept = np.polyfit(x, y, 1)
++            error = np.sqrt(np.mean((slope*x + intercept - y)**2))
++            if error < .014 and abs(slope) > .035 and np.ptp(y) > .025:
++                lines.append((float(slope), float(intercept)))
++        start = end
++    return lines
++
++
++def optical_scale(lines):
++    # For perpendicular planes the product of their horizontal vanishing points
++    # (relative to image center) is minus the squared focal length.
++    ratios = [slope/intercept for slope, intercept in lines if intercept > .055]
++    candidates = [(-a*b)**.5 for a in ratios for b in ratios if a > 0 > b]
++    if candidates and max(candidates) <= 1.18 * min(candidates):
++        return median(candidates)
++    return None
++
++
++def side_spacing(lines):
++    aligned = [slope for slope, intercept in lines if abs(intercept/slope) < .07]
++    left = [-1/slope for slope in aligned if slope < 0]
++    right = [1/slope for slope in aligned if slope > 0]
++    if left and right:
++        return min(left) + min(right)
++    return None
++
++
++def pictured_width(spacing, scales):
++    reliable = [value for value in scales if value is not None]
++    if spacing and len(reliable) >= 2 and max(reliable) <= 1.12*min(reliable):
++        return spacing * median(reliable)
++    return None
++
++
++def photographed_depth(image, box, floor, *, measure_planes=False):
+@@ -256 +306 @@
+-    return {
++    result = {
+@@ -263,0 +314,3 @@
++    if measure_planes:
++        result["planes"] = wall_planes(heights / half, field[0])
++    return result
+@@ -286,3 +339,2 @@
+-    """Look for the return of the first three distinct views on a stationary sweep."""
+-    count = len(views) - 3
+-    if count < 8 or not all(same_bearing(a,b) for a,b in zip(views[:3],views[-3:])):
++    """Find an observed repeat even when one early camera packet arrived late."""
++    if len(views) < 11:
+@@ -290,6 +342,17 @@
+-    distinct = []
+-    for view in views[:count]:
+-        if not any(same_bearing(view, old) for old in distinct):
+-            distinct.append(view)
+-    if len(distinct) >= 6 and not any(same_bearing(views[i], views[i+1]) for i in (0,1)):
+-        return count
++    tail = views[-3:]
++    if any(same_bearing(tail[a],tail[b]) for a,b in ((0,1),(1,2),(0,2))):
++        return None
++    for period in range(8,len(views)-2):
++        start = len(views)-3-period
++        if not all(same_bearing(a,b) for a,b in zip(views[start:start+3],tail)):
++            continue
++        overlap = len(views) - period
++        missed = sum(not same_bearing(views[i], views[i+period]) for i in range(overlap))
++        if missed > min(1, overlap//4):
++            continue
++        distinct = []
++        for view in views[start:start+period]:
++            if not any(same_bearing(view, old) for old in distinct):
++                distinct.append(view)
++            if len(distinct) >= 6:
++                return period
+@@ -310,0 +374,3 @@
++        self.scales = []
++        self.side_spacing = None
++        self.corridor_width = None
+@@ -349,0 +416,2 @@
++                self.side_spacing = side_spacing(sight["planes"])
++            self.scales.append(optical_scale(sight["planes"]))
+@@ -359,0 +428,7 @@
++            matches = [i for i in range(max(0,len(self.views)-period),len(self.views))
++                       if same_bearing(self.views[0],self.views[i])]
++            if not matches:
++                if len(self.views) > 45:
++                    return self.fallback()
++                return self.pulse(obs, "ArrowRight", self.scan_frames)
++            offset = (len(self.views)-1-matches[-1]) % period
+@@ -360,0 +436,3 @@
++            self.corridor_width = pictured_width(self.side_spacing, self.scales[-period:])
++            if self.corridor_width:
++                self.pitch = self.corridor_width
+@@ -365 +443,3 @@
+-            return self.pulse(obs, "ArrowLeft", 2 * self.scan_frames)
++            if offset:
++                undo = min(offset,period-offset)*self.scan_frames
++                return self.pulse(obs, "ArrowLeft" if offset <= period/2 else "ArrowRight", undo)
+@@ -456 +536 @@
+-        sight = photographed_depth(image,self.box,self.floor)
++        sight = photographed_depth(image, self.box, self.floor, measure_planes=self.phase == "scan")
+--- a/tests/test_corridor.py
++++ b/tests/test_corridor.py
+@@ -154,0 +155,27 @@
++
++
++@unittest.skipIf(corridor.np is None, "numerical camera reader is unavailable")
++class ProjectedWidthTests(unittest.TestCase):
++    def test_perpendicular_vanishing_points_recover_known_lens(self):
++        tangent, focal_ratio = .6, .75
++        planes = [(.4 * focal_ratio * tangent, .4), (-.25 * focal_ratio / tangent, .25)]
++        self.assertAlmostEqual(corridor.optical_scale(planes),focal_ratio)
++        offsets = corridor.side_spacing([(-3.,0.),(1.,0.)])
++        self.assertAlmostEqual(corridor.pictured_width(offsets,[None,.75,.75]),1.)
++
++    def test_declines_one_side_one_bearing_or_inconsistent_optics(self):
++        self.assertIsNone(corridor.side_spacing([(-3.,0.),(-1.,.8)]))
++        self.assertIsNone(corridor.optical_scale([(.1,.4),(.5,.3)]))
++        self.assertIsNone(corridor.pictured_width(1.5,[None,.64]))
++        self.assertIsNone(corridor.pictured_width(1.5,[.64,.94]))
++
++
++@unittest.skipIf(corridor.np is None, "numerical camera reader is unavailable")
++class DelayedSweepTests(unittest.TestCase):
++    def test_later_three_returning_bearings_resolve_a_duplicated_opening(self):
++        import numpy as np
++        views=[(np.full(41,i/13),np.full((41,3),15*i,dtype=np.int16)) for i in range(12)]
++        first=views.copy()
++        first[1]=first[0]
++        self.assertIsNone(corridor.rotation_period(first+views[:3]))
++        self.assertEqual(corridor.rotation_period(first+views[:5]),12)

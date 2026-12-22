@@ -10,6 +10,8 @@ The combined notebook filled **3 of 5 bays** on its first full July practice gam
 
 The player turned until three familiar views came back. On both the April maze and an unopened July maze, a full turn took **36 input frames**. That gave it a nine-frame quarter turn to check a side passage, walk through it and turn back. It recorded **11 estimated positions on April and 15 on July**. Both runs answered all 299 decisions. Neither found the green exit in one minute. [Watch the measured turn and the route it draws](benchmarks/first-person-maze/measuring-a-turn.mp4#t=0.1) · [Both original camera checks](benchmarks/first-person-maze/survey-results.json)
 
+On April, a late first reply made the opening picture repeat. The next player turned 45 times and never started walking. July ran all 299 decisions and yielded 21 estimated positions. Neither run showed the exit. [First-attempt results and the three-resolution camera check](benchmarks/first-person-maze/#a-distant-wall-and-a-missed-frame)
+
 ## Three frogs home on the July river
 
 At 90 seconds, both players had one frog home. On the full clock, the earlier player lost at 1:52. The revision chose a log that connected to the next lane and got frogs home at **2:53 and 3:49**, for **3 of 5**. Its game ended at 4:09. The revised run missed two of 2,999 decision slots and had zero action errors. [Watch the 12-second side-by-side](benchmarks/moving-lanes/transfer/onward-logs/the-next-log.mp4#t=0.1) · [Both full scorecards](benchmarks/moving-lanes/transfer/onward-logs/full-july.json) · [Original ten-minute games](https://github.com/lucronn/sdcp/releases/download/moving-lanes-evidence/full-onward-july.tar.zst)

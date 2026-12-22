@@ -11,10 +11,11 @@ SURVEY = "efa333054a6cf6d3301967b743b8fd4b0ea2939b8efd634aa215e0440461adb3"
 
 def trace(source, notebook, game):
     pin = sha256(notebook.read_bytes()).hexdigest()
-    builds = Path(__file__).with_name("distant-build.json")
     known = {SURVEY}
-    if builds.is_file():
-        known.add(json.loads(builds.read_bytes())["notebook"])
+    for name in ("distant-build.json","optics-build.json"):
+        builds = Path(__file__).with_name(name)
+        if builds.is_file():
+            known.add(json.loads(builds.read_bytes())["notebook"])
     assert pin in known
     cells = {c["id"]: "".join(c["source"]) for c in json.loads(notebook.read_bytes())["cells"]}
     for name in ("corridor","agent"):
@@ -46,12 +47,15 @@ def trace(source, notebook, game):
             walked = explorer.settled_moves
             positions.append({"seconds":obs.elapsed_s,"local_position":list(explorer.point),
                               "bearing":explorer.facing,"picture":packet["image"]})
-    return {"matching_decisions":len(turns),"notebook":pin,"phases":changes,
+    result = {"matching_decisions":len(turns),"notebook":pin,"phases":changes,
             "measured_quarter_turn_frames":explorer.quarter,
             "pictured_initial_opening_width":explorer.pitch,"last_speed":explorer.speed,
             "accepted_forward_intervals":walked,"distinct_estimated_positions":len(
                 {(0,0)} | {tuple(r["local_position"]) for r in positions}),
             "positions":positions}
+    if hasattr(explorer,"corridor_width"):
+        result["corridor_width_from_wall_planes"] = explorer.corridor_width
+    return result
 
 
 if __name__ == "__main__":
