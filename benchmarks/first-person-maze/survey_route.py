@@ -45,6 +45,7 @@ def trace(source, notebook, game):
             previous = state
         if explorer.settled_moves > walked:
             walked = explorer.settled_moves
+            # The image records arrival. facing may already describe a turn issued at this decision.
             positions.append({"seconds":obs.elapsed_s,"local_position":list(explorer.point),
                               "bearing":explorer.facing,"picture":packet["image"]})
     result = {"matching_decisions":len(turns),"notebook":pin,"phases":changes,

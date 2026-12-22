@@ -13,6 +13,7 @@ from survey_review import command, photo
 def arrivals(game, route):
     _, turns, _, frames = journal(game)
     by_frame = {t["frame"]: i for i, t in enumerate(turns)}
+    previous_point = (0,0)
     for stop in route["positions"]:
         tick = round(stop["seconds"]*20)
         assert frames[tick] == stop["picture"]
@@ -27,7 +28,11 @@ def arrivals(game, route):
             # Exclude the entire clock and the HTML surrounding the playable camera.
             patch = np.asarray(image.crop((206, 185, 794, 674)).resize((150,125), Image.Resampling.BOX),
                                dtype=np.int16)
-        yield stop, patch, {"start_seconds":turns[i]["seconds"],"frames":move[1],"receipt_frame":receipt["run_frame"]}
+        point = stop["local_position"]
+        incoming = point[0]-previous_point[0], point[1]-previous_point[1]
+        assert incoming in ((0,1),(1,0),(0,-1),(-1,0))
+        previous_point = point
+        yield stop, incoming, patch, {"start_seconds":turns[i]["seconds"],"frames":move[1],"receipt_frame":receipt["run_frame"]}
 
 
 def compare_arrivals(earlier, revised, before_route, after_route):
@@ -36,8 +41,8 @@ def compare_arrivals(earlier, revised, before_route, after_route):
     root_b = json.loads((revised/"practice.json").read_bytes())
     assert root_a["seed"] == root_b["seed"]
     matched, common, different = [], 0, None
-    for (a, first, aw), (b, second, bw) in zip(one,two):
-        if (a["local_position"],a["bearing"]) != (b["local_position"],b["bearing"]):
+    for (a, incoming_a, first, aw), (b, incoming_b, second, bw) in zip(one,two):
+        if (a["local_position"],incoming_a) != (b["local_position"],incoming_b):
             different = {"earlier":a,"revised":b}
             break
         common += 1
@@ -45,7 +50,7 @@ def compare_arrivals(earlier, revised, before_route, after_route):
         contrast = min(np.ptp(first.mean(axis=2)),np.ptp(second.mean(axis=2)))
         if contrast < 35 or errors.mean() > 1.2 or np.percentile(errors,95) > 6:
             continue
-        matched.append({"step":common,"local_position":a["local_position"],"bearing":a["bearing"],
+        matched.append({"step":common,"local_position":a["local_position"],"incoming_direction":list(incoming_a),
                         "earlier_seconds":a["seconds"],"revised_seconds":b["seconds"],
                         "seconds_saved":round(a["seconds"]-b["seconds"],3),"earlier_jpeg":a["picture"],
                         "revised_jpeg":b["picture"],"earlier_walk":aw,"revised_walk":bw,

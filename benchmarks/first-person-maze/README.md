@@ -79,3 +79,9 @@ Earlier player answered 297 of 299 turns and recorded 0 action errors. The first
 ### Recognizing a side wall before turning toward it
 
 Across four frozen maze recordings, 55 later turns faced a wall the earlier camera had already shown. All seven original-image columns agreed in all 55 direct views. The candidate rebuilt from the released river source, passed 671 tests and replayed all 2,991 July river decisions unchanged. The registered August and October games measure the time it takes to reach the same pictured junction. [Camera checks](later-side-views.json) · [Reproduce the later views](later_walls.py) · [Build and registration](remembered-build.json) · [Patch against the selected release](navigation-from-river.patch)
+
+## Reaching the same August maze junction 11 seconds earlier
+
+The two players followed the same first 22 steps. The camera matched at 16 arrivals. On step 21, the earlier player arrived at **57.4 seconds** and the player that remembered the side walls arrived at **46.4 seconds**.
+
+In one minute, the players recorded 22 and 28 forward steps. The revised player passed over 15 side checks, missed 1 decision, and recorded 0 action errors. Neither camera showed the green exit. Five alternating replay pairs put the earlier player at 376 ms of decision CPU and the revised player at 421 ms for their respective minutes. [Watch the two arrivals](remembering-the-wall.mp4#t=0.1) · [Pictures, decisions and timings](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/remembering-walls-august.json) · [Both full first-minute recordings](https://github.com/lucronn/sdcp/releases/download/first-person-maze-practice/remembered-august.tar.zst)
