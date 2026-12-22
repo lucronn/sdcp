@@ -22,9 +22,14 @@ on:
           - registered
           - full-april
           - full-may
+      replay_run:
+        description: Previously completed game run to replay on a fresh Ubuntu host
+        type: string
+        required: false
 
 permissions:
   contents: read
+  actions: read
 
 jobs:
   play:
@@ -73,6 +78,7 @@ jobs:
           python -m playwright install --only-shell chromium
           pkg-config --exists libjpeg || sudo apt-get install -y libjpeg-dev
       - name: Play the registered game clocks
+        if: inputs.replay_run == ''
         env:
           PLAYER: ${{ inputs.player || 'result-screen' }}
           COURSE: ${{ matrix.course }}
@@ -80,14 +86,31 @@ jobs:
           args=()
           if [[ "$COURSE" != paired ]]; then args+=(--ten-minute-course "$COURSE"); fi
           python benchmarks/first-person-maze/ubuntu_maze.py "$RUNNER_TEMP/maze" --player "$PLAYER" "${args[@]}"
+      - name: Rebuild and compare every stored route field
+        if: inputs.replay_run != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARCHIVED_RUN: ${{ inputs.replay_run }}
+          PLAYER: ${{ inputs.player }}
+          COURSE: ${{ matrix.course }}
+        run: |
+          [[ "$ARCHIVED_RUN" =~ ^[0-9]+$ && "$COURSE" != paired ]]
+          gh run download "$ARCHIVED_RUN" --name "maze-cameras-$COURSE" --dir "$RUNNER_TEMP/original"
+          python benchmarks/first-person-maze/restore_native_route.py "$RUNNER_TEMP/original" "$PLAYER" "$COURSE"
+      - uses: actions/upload-artifact@v6
+        if: inputs.replay_run != '' && success()
+        with:
+          name: restored-route-${{ matrix.course }}
+          path: ${{ runner.temp }}/original/verified-route.json
+          if-no-files-found: error
       - name: Preserve every delivered picture and control
-        if: always()
+        if: always() && inputs.replay_run == ''
         run: |
           if [ -d "$RUNNER_TEMP/maze/cameras" ]; then
             tar --zstd -cf "$RUNNER_TEMP/maze-cameras.tar.zst" --exclude='*/notebook' --exclude='*/opening' -C "$RUNNER_TEMP/maze" cameras
           fi
       - uses: actions/upload-artifact@v6
-        if: always()
+        if: always() && inputs.replay_run == ''
         with:
           name: ${{ matrix.course == 'paired' && 'maze-cameras' || format('maze-cameras-{0}', matrix.course) }}
           path: ${{ runner.temp }}/maze-cameras.tar.zst
