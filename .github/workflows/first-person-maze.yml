@@ -21,6 +21,8 @@ on:
         default: registered
         options:
           - registered
+          - full-december
+          - full-february
           - full-april
           - full-may
           - full-june
@@ -39,7 +41,9 @@ jobs:
       fail-fast: false
       matrix:
         course: >-
-          ${{ fromJSON(inputs.clock == 'full-june' && '["l"]'
+          ${{ fromJSON(inputs.clock == 'full-december' && '["a"]'
+              || inputs.clock == 'full-february' && '["b"]'
+              || inputs.clock == 'full-june' && '["l"]'
               || inputs.clock == 'full-may' && '["k"]'
               || inputs.clock == 'full-april' && '["c"]'
               || contains(fromJSON('["doorway-floor-crop","opening-bounds","sloping-doorway"]'), inputs.player) && '["a","b","c"]'
