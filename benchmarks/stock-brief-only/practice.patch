@@ -1,0 +1,67 @@
+--- a/practice_notebook.py
++++ b/practice_notebook.py
+@@ -367,7 +367,18 @@
+             write_json(self.folder/'last-result.json', card)
+ 
+ 
+-def run_games(port, games, *, timings=None, profile_session=None, hash_frames=False, cave_digs=False, maze_motion=False, reuse_tool_catalog=False, profile_rendering=False, gap_pictures=None):
++def without_game_labels(observation):
++    """Copy the public info mapping without the organizer's optional game labels."""
++    info = observation.get('info')
++    if not info or not any(name in info for name in ('game_id', 'genre', 'title')):
++        return observation
++    public_info = info.copy()
++    for name in ('game_id', 'genre', 'title'):
++        public_info.pop(name, None)
++    return {**observation, 'info': public_info}
++
++
++def run_games(port, games, *, withhold_game_labels=False, timings=None, profile_session=None, hash_frames=False, cave_digs=False, maze_motion=False, reuse_tool_catalog=False, profile_rendering=False, gap_pictures=None):
+     from kaggle_evaluation import gga_gateway
+     from kaggle_evaluation.core import relay
+ 
+@@ -396,6 +407,8 @@
+                 self.pending_observation = None
+ 
+         def _observation_request(self, obs_dict, tools):
++            if withhold_game_labels:
++                obs_dict = without_game_labels(obs_dict)
+             self.pending_observation = {name: obs_dict[name] for name in ('image', 'frame', 'elapsed_s', 'last_action')}
+             info = obs_dict.get('info') or {}
+             self.pending_observation.update(grid_frames=info.get('grid_frames'), fps=info.get('fps'))
+@@ -522,6 +535,8 @@
+             port, notebook_hash = wait_for_server(proc, server_dir)
+             timing_log = nullcontext()
+             client_options = {'reuse_tool_catalog': True} if getattr(args, 'reuse_tool_catalog', False) else {}
++            if getattr(args, 'withhold_game_labels', False):
++                client_options['withhold_game_labels'] = True
+             if gap_pictures is not None:
+                 client_options['gap_pictures'] = gap_pictures
+             if getattr(args, 'profile_rendering', False):
+@@ -578,6 +593,8 @@
+             receipt['practice_date'] = day.isoformat()
+         if seed_salt is not None:
+             receipt['practice_seed_salt'] = seed_salt
++        if getattr(args, 'withhold_game_labels', False):
++            receipt['practice_game_labels'] = 'withheld'
+         if getattr(args, 'reuse_tool_catalog', False):
+             receipt['practice_request_builder'] = 'reuse-tool-catalog'
+         receipt['evidence_directory'] = str(witness.folder.relative_to(output))
+@@ -598,6 +615,8 @@
+             circuit['practice_date'] = day.isoformat()
+         if seed_salt is not None:
+             circuit['practice_seed_salt'] = seed_salt
++        if getattr(args, 'withhold_game_labels', False):
++            circuit['practice_game_labels'] = 'withheld'
+         if getattr(args, 'reuse_tool_catalog', False):
+             circuit['practice_request_builder'] = 'reuse-tool-catalog'
+         write_json(output/'practice.json', circuit)
+@@ -879,6 +898,8 @@
+                                help='Record participant clocks in shared file pages and format their JSON after each episode.')
+         parser.add_argument('--profile-gc', action='store_true',
+                             help='Record Python garbage collections on the participant thread within each timed decision.')
++        parser.add_argument('--withhold-game-labels', action='store_true',
++                            help='Omit the public title, genre and game ID from contestant observations in practice.')
+         parser.add_argument('--reuse-tool-catalog', action='store_true',
+                             help='Reuse identical serialized tool descriptions in local practice.')
+         parser.add_argument('--profile-rendering', action='store_true',

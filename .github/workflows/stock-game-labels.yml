@@ -1,0 +1,45 @@
+name: Compare the stock games with and without their names
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  play:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /benchmarks/stock-brief-only/
+            /benchmarks/submission-output/public-roster/hosted-linux/prepare.py
+            /benchmarks/submission-output/public-roster/hosted-linux/inputs.json
+            /benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install the public organizer runtime
+        run: |
+          python -m pip install -r benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
+          python -m playwright install chromium
+          pkg-config --exists libjpeg || sudo apt-get install -y libjpeg-dev
+      - name: Rebuild the verified release and check the practice switch
+        run: |
+          python benchmarks/stock-brief-only/stage.py "$RUNNER_TEMP/staged"
+          PYTHONPATH="$RUNNER_TEMP/staged/source" python benchmarks/stock-brief-only/test_labels.py
+      - name: Play the fresh board in reverse order
+        run: |
+          for arm in withheld named; do
+            python -u benchmarks/stock-brief-only/play.py "$RUNNER_TEMP/staged" "$RUNNER_TEMP/linux/$arm" "$arm" 2027-01-19 --salt withheld-january-19 --cached
+          done
+      - name: Retain the original organizer results and outgoing packets
+        if: always()
+        run: |
+          cd "$RUNNER_TEMP"
+          tar --zstd -cf stock-labels.tar.zst --exclude='*/opening' --exclude='*/shared' --exclude='*/__pycache__' linux staged/stage.json
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: stock-labels
+          path: ${{ runner.temp }}/stock-labels.tar.zst
+          if-no-files-found: error
