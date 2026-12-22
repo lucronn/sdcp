@@ -2,7 +2,7 @@ name: Verify the three thrust-flight courses
 on:
   push:
     branches: [main]
-    paths: ["benchmarks/thrust-flight/retry-read-time/**"]
+    paths: ["benchmarks/thrust-flight/retry-read-time/**", "benchmarks/thrust-flight/pillar-reader/**"]
   workflow_dispatch:
   release:
     types: [published]
@@ -10,7 +10,7 @@ permissions:
   contents: read
 jobs:
   verify:
-    if: github.event_name != 'release' || contains(fromJSON('["thrust-flight-evidence", "thrust-release-timing", "single-opening-flight", "pictured-flight-retry", "flight-retry-keys", "delayed-flight-retry", "full-frame-flight-reader"]'), github.event.release.tag_name)
+    if: github.event_name != 'release' || contains(fromJSON('["thrust-flight-evidence", "thrust-release-timing", "single-opening-flight", "pictured-flight-retry", "flight-retry-keys", "delayed-flight-retry", "full-frame-flight-reader", "pictured-pillar-reader"]'), github.event.release.tag_name)
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -67,3 +67,8 @@ jobs:
         run: |
           if ! pkg-config --exists libjpeg; then sudo apt-get install -y libjpeg-dev; fi
           python benchmarks/thrust-flight/retry-read-time/qualification/verify_qualification.py "$RUNNER_TEMP/retry-read-time" --released-assets
+      - name: Check the aircraft readings and both live flight pairs against the camera
+        if: github.event_name != 'release' || github.event.release.tag_name == 'pictured-pillar-reader'
+        run: |
+          if ! pkg-config --exists libjpeg; then sudo apt-get install -y libjpeg-dev; fi
+          python benchmarks/thrust-flight/pillar-reader/verify.py "$RUNNER_TEMP/pillar-reader"

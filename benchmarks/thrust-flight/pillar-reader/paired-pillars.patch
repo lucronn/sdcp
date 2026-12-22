@@ -1,0 +1,78 @@
+--- a/thrust_flight.py
++++ b/thrust_flight.py
+@@ -122,4 +122,21 @@
+     marks = boxes(ImageChops.darker(bright, color))
++    pillars = [(l, t, r, b) for l, t, r, b in marks if r - l >= 2 and b - t >= 7]
++    lower_pillars = [box for box in pillars if box[3] >= height - 4]
++    paired_parts = set()
++    gates = []
++    for upper in pillars:
++        l, t, r, b = upper
++        if t > 4:
++            continue
++        for lower in lower_pillars:
++            l2, t2, r2, _ = lower
++            if (abs(l - l2) <= 3 and abs(r - r2) <= 3
++                    and height * 0.12 <= t2 - b <= height * 0.8):
++                paired_parts.update((upper, lower))
++                gates.append((l + left, r + left, b + top, t2 + top))
++
+     bodies = []
+     for l, t, r, b in marks:
++        if (l, t, r, b) in paired_parts:
++            continue
+         w, h = r - l, b - t
+@@ -140,17 +157,6 @@
+     craft = bodies[0][1]
+-    pillars = [(l, t, r, b) for l, t, r, b in marks if r - l >= 2 and b - t >= 7]
+-    openings = []
++    openings = [gate for gate in gates if gate[1] >= craft[0] - 2]
+     for l, t, r, b in pillars:
+-        if t > 4 or r + left < craft[0] - 2:
+-            continue
+-        matched = False
+-        for l2, t2, r2, b2 in pillars:
+-            if (
+-                abs(l - l2) <= 3
+-                and abs(r - r2) <= 3
+-                and b2 >= height - 4
+-                and height * 0.12 <= t2 - b <= height * 0.8
+-            ):
+-                matched = True
+-                openings.append((l + left, r + left, b + top, t2 + top))
++        if t > 4 or r + left < craft[0] - 2 or (l, t, r, b) in paired_parts:
++            continue
+         # A tall top pillar can end inside the picture while the lower rim is
+@@ -159,4 +165,3 @@
+         if (
+-            not matched
+-            and b >= 0.52 * height
++            b >= 0.52 * height
+             and height - b >= 2.8 * (craft[3] - craft[1])
+--- a/tests/test_thrust_flight.py
++++ b/tests/test_thrust_flight.py
+@@ -67,2 +67,24 @@
+ class ThrustControllerTests(unittest.TestCase):
++    def test_two_pillar_ends_cannot_impersonate_the_aircraft(self):
++        for upper_end, lower_start, craft_y in ((154, 218, 180), (40, 115, 78)):
++            with self.subTest(upper_end=upper_end):
++                image = Image.new("RGB", (320, 240), "#101010")
++                draw = ImageDraw.Draw(image)
++                draw.rectangle((60, 20, 270, 239), fill="#313845")
++                draw.rectangle((110, 20, 126, upper_end), fill="#10e7c9")
++                draw.rectangle((110, lower_start, 126, 239), fill="#10e7c9")
++                self.assertIsNone(flight_view(image, component_boxes))
++                draw.rectangle((110, craft_y, 122, craft_y + 8), fill="#10e7c9")
++                view = flight_view(image, component_boxes)
++                self.assertEqual(view.craft, (110, craft_y, 123, craft_y + 9))
++                self.assertEqual(view.openings, ((110, 127, upper_end + 1, lower_start),))
++
++    def test_unpaired_body_is_still_visible_at_a_playfield_edge(self):
++        image = Image.new("RGB", (320, 240), "#101010")
++        draw = ImageDraw.Draw(image)
++        draw.rectangle((60, 20, 270, 239), fill="#313845")
++        draw.rectangle((110, 230, 122, 239), fill="#10e7c9")
++        draw.rectangle((155, 20, 171, 150), fill="#10e7c9")
++        self.assertEqual(flight_view(image, component_boxes).craft, (110, 230, 123, 240))
++
+     def test_release_must_correspond_to_the_upward_binding(self):

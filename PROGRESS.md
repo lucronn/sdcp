@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## When the pilot tracked a pillar
+
+The flight reader mistook the bottom of a gate for the plane. Across four recordings it gave 21 wrong positions and missed the plane three more times. The trial found the plane in all **869** pictures the referee could score. Its largest error fell from **201.5 to 5.25 pixels**. [See what each reader tracked](benchmarks/thrust-flight/pillar-reader/tracking-the-plane.mp4) · [Pause on the mistake](benchmarks/thrust-flight/pillar-reader/tracking-the-plane.mp4#t=3)
+
+Better eyesight bought zero extra gates. Both pilots cleared five on October’s course and eight on the previously unplayed February course. The trial changed 22 of 448 decisions across those two comparisons. I kept the released notebook. [Watch February’s flights](benchmarks/thrust-flight/pillar-reader/tracking-the-plane.mp4#t=12) · [Pictures, controls and scores](benchmarks/thrust-flight/pillar-reader/) · [Registered test](https://github.com/lucronn/sdcp/issues/122)
+
 ## Three courses on the game clock
 
 The pilot now checks the full screen for the retry prompt in native code. Across 672 decisions per notebook, 95% of replies reached the organizer within **19.23 ms** with the trial reader, compared with **21.07 ms** with the release. The trial answered faster on all three courses. [September, November and December side by side](benchmarks/thrust-flight/retry-read-time/qualification/three-courses.mp4) · [Jump to December](benchmarks/thrust-flight/retry-read-time/qualification/three-courses.mp4#t=10)
