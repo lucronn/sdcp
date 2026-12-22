@@ -47,12 +47,12 @@ def load(role):
     return read_circuit(HERE / "public-games" / role, read(HERE.parent / "identity.json")[role])
 
 
-def read_circuit(target, identity, *, raw=False):
+def read_circuit(target, identity, *, raw=False, practice_date="2026-07-23"):
     practice = read(target / "practice.json")
     official = read(target / "gga_run_details.json")["per_game_results"]
     parquet = pl.read_parquet(target / "submission.parquet").to_dicts()
     assert practice["notebook_sha256"] == identity
-    assert practice["practice_date"] == "2026-07-23" and practice["game_order"] == GAMES
+    assert practice["practice_date"] == practice_date and practice["game_order"] == GAMES
     games = {}
     for game, episode, record, line in zip(
         GAMES, practice["episodes"], official, parquet, strict=True
