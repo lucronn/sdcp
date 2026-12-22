@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Download the notebook that finished December and February
+
+The same notebook finished both original mazes. Its public source download rebuilt the notebook byte for byte and passed all 683 tests. On Ubuntu its four stock games kept all 596 controls and pictures, and both organizer save layouts passed. [Download the contest notebook and source](https://github.com/lucronn/sdcp/releases/tag/first-person-maze-pair) · [Watch both finishes](https://github.com/lucronn/sdcp/blob/794560997ef93b550c5e0010b14ca6e095be745f/benchmarks/first-person-maze/returning-width/both-original-mazes.mp4) · [Download verification](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/returning-width/download.json)
+
 ## Checking a walk against a nearer wall on native Ubuntu
 
 April delivered 899 of 899 decisions and recorded 0 action errors. Its map recorded 74 walks, compared with 2 on the first Ubuntu run. Its camera had 0 green frames and no verified finish. October delivered 1199 of 1199 decisions and recorded 0 action errors. Its map recorded 27 walks, compared with 47 on the first Ubuntu run. Its camera had 0 green frames and no verified finish. [Runner](https://github.com/lucronn/sdcp/actions/runs/51188406264) · [Scores and camera verification](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/nearer-wall/ubuntu-practice.json) · [Both original recordings](https://github.com/lucronn/sdcp/releases/download/first-person-maze-practice/nearer-wall-april-october-51188406264.tar.zst)
