@@ -26,10 +26,7 @@ def verified(data, digest, name):
     return data
 
 
-def stage(root, local_archive=None):
-    pins = json.loads((HERE / "inputs.json").read_bytes())
-    root.mkdir(parents=True, exist_ok=False)
-    kit = root / "kit"
+def stage_kit(kit, pins, local_archive=None):
     url = (
         "https://codeload.github.com/YohanJaya/generalist-gaming-agent/tar.gz/"
         + pins["commit"]
@@ -43,6 +40,12 @@ def stage(root, local_archive=None):
             dest.write_bytes(
                 verified(tar.extractfile(files[name]).read(), digest, name)
             )
+
+
+def stage(root, local_archive=None):
+    pins = json.loads((HERE / "inputs.json").read_bytes())
+    root.mkdir(parents=True, exist_ok=False)
+    stage_kit(root / "kit", pins, local_archive)
     release = (
         "https://github.com/lucronn/sdcp/releases/download/" + pins["release"] + "/"
     )
