@@ -337,3 +337,7 @@ April used **12.2% less decision CPU** for the same 2,999 moves and waits. The 9
 ## Checking the combined maze notebook against the stock games
 
 On native Ubuntu, the combined notebook passed 693 tests, both organizer save layouts, and all four stock games. Each of the 596 controls and each of the 596 camera pictures matched the released notebook. The packaged source also reproduced all 2,991 river decisions and 2,093 minefield decisions across seven boards. [Restored measurements](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/doorway-floor-crop/compatibility.json) · [Native organizer](https://github.com/lucronn/sdcp/actions/runs/51197680020)
+
+## First attempts on the unopened May maze
+
+Lower-crop player timed out after ten minutes, with 0 green camera frames. It answered 2,998 decisions, missed 1 slots and recorded 0 action errors. [Original lower-crop player camera](https://github.com/lucronn/sdcp/releases/download/first-person-maze-practice/floor-crop-may-ubuntu-51197671059.tar.zst) Combined player timed out after ten minutes, with 0 green camera frames. It answered 2,998 decisions, missed 1 slots and recorded 0 action errors. [Original combined player camera](https://github.com/lucronn/sdcp/releases/download/first-person-maze-practice/doorway-floor-crop-may-ubuntu-51197675747.tar.zst) Every shared control matched. [Opening pictures and complete controls](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/doorway-floor-crop/may-first-attempts.json)
