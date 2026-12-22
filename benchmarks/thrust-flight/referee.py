@@ -133,7 +133,7 @@ class Crossings:
         self.tracks = active
 
 
-def check(root, case, role, notebook, *, folder=None, course=None):
+def check(root, case, role, notebook, *, folder=None, course=None, score_reader=read_score):
     if folder is None:
         folder = root / (case + "-" + role)
     packets = json.loads((folder / "pictures.json").read_bytes())
@@ -199,7 +199,7 @@ def check(root, case, role, notebook, *, folder=None, course=None):
             assert seconds == frame / 20
             jpeg = (folder / "pictures" / (key + ".jpg")).read_bytes()
             assert sha256(jpeg).hexdigest() == key
-            reading = read_score(jpeg)
+            reading = score_reader(jpeg)
             if reading is None:
                 unreadable += 1
             else:

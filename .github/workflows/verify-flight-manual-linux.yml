@@ -1,0 +1,44 @@
+name: Verify the flight manual on Linux
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'benchmarks/thrust-flight/control-table/portable/**'
+      - '.github/workflows/verify-flight-manual-linux.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /benchmarks/racing-health/steering-timeline/run.py
+            /benchmarks/thrust-flight/control-table/portable/
+            /benchmarks/thrust-flight/control-table/score_tables.py
+            /benchmarks/thrust-flight/control-table/protocol.json
+            /benchmarks/thrust-flight/compare.py
+            /benchmarks/thrust-flight/referee.py
+            /benchmarks/thrust-flight/scoreboard.py
+            /benchmarks/thrust-flight/game-over.png
+            /benchmarks/thrust-flight/digits.json
+            /benchmarks/thrust-flight/protocol.json
+            /benchmarks/thrust-flight/pictured-retry/measure_retry.py
+            /benchmarks/thrust-flight/pictured-retry/protocol.json
+            /benchmarks/crate-pushing/goal-check/roster.py
+            /benchmarks/submission-output/public-roster/hosted-linux/prepare.py
+            /benchmarks/submission-output/public-roster/hosted-linux/inputs.json
+            /benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install practice dependencies
+        run: |
+          python -m pip install -r benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
+          if ! pkg-config --exists libjpeg; then sudo apt-get install -y libjpeg-dev; fi
+      - name: Replay the original controls and remeasure the camera evidence
+        run: python -u benchmarks/thrust-flight/control-table/portable/verify.py "$RUNNER_TEMP/reproduce"

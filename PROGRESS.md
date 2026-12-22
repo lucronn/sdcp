@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Flying from the player manual
+
+I gave both pilots the game author’s start instructions and controls. In 45 seconds the released pilot cleared **0 gates** on its first flight. The trial cleared **8 gates**. The best score went from **0 to 110**. [Watch the author’s instructions](benchmarks/thrust-flight/control-table/portable/player-manual.mp4#t=2)
+
+On a fresh course, the table listed a controller and a keyboard. The trial picked the keyboard’s up arrow and cleared **8 gates** on its first flight. I released the new notebook after all **596** stock controls and all **596** stock decision pictures matched. [Watch the keyboard row](benchmarks/thrust-flight/control-table/portable/player-manual.mp4#t=10) · [See the three outcomes](benchmarks/thrust-flight/control-table/portable/player-manual.mp4#t=19) · [Scores and original runs](benchmarks/thrust-flight/control-table/portable/)
+
 ## Can the racer afford one hit?
 
 Across five practice roads, the old racer crashed **15 times**. The new one finished all five without a crash. On the road that used to beat it five times in two minutes, its best score rose from **117 to 679**. It now checks whether clearing one orange obstacle puts the car on course to hit another. Both drivers scored **165** on the refill road. [Watch the first crash](benchmarks/racing-health/one-contact/one-contact.mp4#t=10)

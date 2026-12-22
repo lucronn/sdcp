@@ -119,7 +119,10 @@ def examples(root):
 
 @lru_cache(maxsize=128)
 def digit(shape):
-    bank = templates()
+    return match_digit(shape, templates())
+
+
+def match_digit(shape, bank):
     n = int(shape, 16)
     errors = sorted(
         (min((n ^ v).bit_count() for v in shapes), key) for key, shapes in bank.items()
@@ -139,8 +142,8 @@ def templates():
     }
 
 
-def read_score(jpeg):
-    chars = [digit(shape) for shape in glyphs(jpeg)]
+def read_score(jpeg, lookup=digit):
+    chars = [lookup(shape) for shape in glyphs(jpeg)]
     if not chars or None in chars or (len(chars) > 1 and chars[0] == "0"):
         return None
     return int("".join(chars))
