@@ -1,0 +1,959 @@
+--- a/agent.py
++++ b/agent.py
+@@ -6315,0 +6316,2 @@
++        from corridor import CorridorPlayer, navigation_brief
++        self.corridor = CorridorPlayer() if navigation_brief(controls, goal) else None
+@@ -6492,0 +6495,2 @@
++        if self.corridor:
++            return self.corridor.decide(obs, game_thumbnail)
+--- a/build_submission.py
++++ b/build_submission.py
+@@ -34,0 +35 @@
++    corridor = Path(__file__).with_name('corridor.py').read_text(encoding='utf-8')
+@@ -79,0 +81 @@
++            code_cell('corridor', '%%writefile corridor.py\n' + corridor),
+--- /dev/null
++++ b/corridor.py
+@@ -0,0 +1,692 @@
++"""Read the wall-to-floor silhouette in a first-person game camera."""
++from collections import Counter, deque
++from io import BytesIO
++from statistics import median
++import re
++
++from PIL import Image
++
++try:
++    import numpy as np
++except ModuleNotFoundError as error:
++    if error.name != "numpy":
++        raise
++    np = None
++
++
++def navigation_brief(controls, goal):
++    return all((
++        re.search(r"\bfirst[- ]person\b", goal),
++        re.search(r"\bmaze\b", goal),
++        re.search(r"\bgreen\b", goal),
++        re.search(r"\bwasd\b", controls),
++        re.search(r"\b(?:turn|look)\b", controls),
++        "left" in controls and "right" in controls and "arrow" in controls,
++    ))
++
++
++def center_run(values):
++    middle = len(values) // 2
++    if not values[middle]:
++        return None
++    lo = hi = middle
++    while lo and values[lo - 1]:
++        lo -= 1
++    while hi + 1 < len(values) and values[hi + 1]:
++        hi += 1
++    return lo, hi + 1
++
++
++def scene_bounds(image):
++    w, h = image.size
++    pixel = image.load()
++    edge = pixel[0, 0]
++    def inside(x, y):
++        return max(abs(a - b) for a, b in zip(pixel[x, y], edge)) > 20
++    cols = center_run([sum(inside(x, y) for y in range(h // 4, 3*h // 4, 3))
++                       > h / 10 for x in range(w)])
++    if not cols:
++        return None
++    left, right = cols
++    step = max(1, (right - left) // 16)
++    xs = range(left, right, step)
++    rows = center_run([sum(inside(x, y) for x in xs) > len(xs) * .65 for y in range(h)])
++    if not rows or right - left < w * .25 or rows[1] - rows[0] < h * .25:
++        return None
++    return left, rows[0], right, rows[1]
++
++
++def floor_color(image, box):
++    left, top, right, bottom = box
++    pixel = image.load()
++    swatches = Counter()
++    for y in range((top + 3*bottom)//4, bottom, 3):
++        for x in range(left + 2, right - 2, 3):
++            rgb = pixel[x, y]
++            if max(rgb) - min(rgb) < 14 and min(rgb) > 150:
++                swatches[tuple(value // 8 for value in rgb)] += 1
++    if swatches:
++        color, count = swatches.most_common(1)[0]
++        if count >= 6:
++            return tuple(value * 8 + 4 for value in color)
++    return None
++
++
++def profile(image, box, floor):
++    left, top, right, bottom = box
++    pixel = image.load()
++    horizon = (top + bottom) // 2
++    half = bottom - horizon
++    columns = [left + round((right - left - 1) * (.02 + .96*i/40)) for i in range(41)]
++    if np is not None:
++        rgb = np.asarray(image)
++        lines = rgb[horizon + 1:bottom, columns].astype(np.int16)
++        matches = np.all(np.abs(lines - np.asarray(floor, dtype=np.int16)) <= 17, axis=2)
++        if matches.shape[0]:
++            offsets = np.where(matches.any(axis=0), 1 + matches.argmax(axis=0), half)
++            heights = (offsets / half).tolist()
++        else:
++            heights = [1.] * len(columns)
++        red, green, blue = rgb[horizon, columns].astype(np.int16).T
++        goal = (green >= 80) & (green > np.maximum(red, blue) + 38)
++        return heights, goal.tolist()
++    heights, goal = [], []
++    for x in columns:
++        r, g, b = pixel[x, horizon]
++        goal.append(g > max(r, b) + 38 and g >= 80)
++        for y in range(horizon + 1, bottom):
++            if max(abs(a-b) for a,b in zip(pixel[x, y], floor)) <= 17:
++                break
++        else:
++            y = bottom
++        heights.append((y - horizon) / half)
++    return heights, goal
++
++
++def side_passage(heights):
++    """An end face cuts across the usual sloping side wall, away from the front wall."""
++    center = median(heights[18:23])
++    for direction, rays in (("ArrowRight", heights[20:]), ("ArrowLeft", heights[20::-1])):
++        outer = rays[-6:]
++        depth = median(outer)
++        if (.20 <= depth <= .73 and max(outer) - min(outer) < .06
++                and center < depth * .66 and rays[6] < depth - .09):
++            return direction
++    return None
++
++
++class TurningViews:
++    """Recognize a return to previously seen walls during a sustained turn."""
++
++    def __init__(self):
++        self.views = deque(maxlen=64)
++        self.best = None
++        self.repeated = False
++
++    def can_walk(self, heights, colors):
++        # Five central strips must give room to the same prospective step.
++        clearance = max(median(heights[start:start+3]) for start in (14, 17, 20, 23, 26))
++        usable = clearance <= .72
++        if usable and (self.best is None or clearance < self.best):
++            self.best = clearance
++        signature = (tuple(round(h*32) for h in heights[::3]), colors)
++        if not self.views or signature != self.views[-1]:
++            if len(self.views) >= 6 and not self.repeated:
++                prior = list(self.views)
++                triplet = [prior[-2], prior[-1], signature]
++                self.repeated = len(set(triplet)) == 3 and any(
++                    prior[i:i+3] == triplet and len(set(prior[i:])) >= 6
++                    for i in range(len(prior) - 4))
++            self.views.append(signature)
++        return self.repeated and usable and clearance <= self.best + .02
++
++
++class CorridorPlayer:
++    def __init__(self):
++        self.explorer = MazeSurvey()
++        self.box = self.floor = None
++        self.turn = None
++        self.sweep = None
++        self.turn_frames = 0
++        self.previous_center = None
++        self.blocked = 0
++        self.last_passage = None
++        self.branch_direction = None
++        self.branch_pulses = 0
++        self.next_turn_evidence = 0.
++        self.ignore_side_until = 0.
++
++    def decide(self, obs, thumbnail):
++        if obs.elapsed_s < self.next_turn_evidence:
++            return "skip", {}
++        if self.explorer.active:
++            surveyed = self.explorer.decide(obs, thumbnail)
++            if surveyed is not None:
++                return surveyed
++        image = thumbnail(obs.image, 240)
++        if self.box is None:
++            self.box = scene_bounds(image)
++        if self.box is None:
++            return "skip", {}
++        if self.floor is None:
++            self.floor = floor_color(image, self.box)
++            if self.floor is None and self.explorer.box and self.explorer.floor:
++                scaled = tuple(round(x / 2) for x in self.explorer.box)
++                if all(abs(a-b) <= 2 for a,b in zip(self.box, scaled)):
++                    self.floor = self.explorer.floor
++        if self.floor is None:
++            return "skip", {}
++        heights, goal = profile(image, self.box, self.floor)
++        center = median(heights[17:24])
++        green = [i for i in range(1, 40) if goal[i-1] and goal[i] and goal[i+1]]
++        edge = side_passage(heights) if obs.elapsed_s >= self.ignore_side_until else None
++        if edge and edge == self.last_passage and not self.turn and not self.branch_direction:
++            self.branch_direction = edge
++            self.branch_pulses = 0
++            self.blocked = 0
++        self.last_passage = edge
++        if green:
++            self.branch_direction = None
++            aim = median(green)
++            key = "w" if abs(aim-20) <= 6 else "ArrowRight" if aim > 20 else "ArrowLeft"
++            self.turn = self.sweep = None
++            self.blocked = 0
++        elif self.branch_direction is not None:
++            # Begin the turn, then acquire the next open direction from the new view.
++            if self.branch_pulses >= 4 and (center <= .54 or self.branch_pulses >= 12):
++                self.branch_direction = None
++                self.ignore_side_until = obs.elapsed_s + 2.4
++                key = "w"
++            else:
++                key = self.branch_direction
++                self.branch_pulses += 1
++        elif self.turn is not None:
++            left, top, right, bottom = self.box
++            middle = (top + bottom) // 2
++            colors = tuple(tuple(channel // 24 for channel in image.getpixel(
++                           (left + (right-left)*i//10, middle))) for i in (1, 3, 5, 7, 9))
++            returned = self.sweep.can_walk(heights, colors)
++            if self.turn_frames >= 4 and (center < .40 or returned):
++                self.turn = self.sweep = None
++                self.blocked = 0
++            key = self.turn or "w"
++        else:
++            if self.previous_center is not None and center > .36 and abs(center-self.previous_center) < .012:
++                self.blocked += 1
++            else:
++                self.blocked = 0
++            if center > .72 or self.blocked >= 3:
++                left, right = median(heights[3:12]), median(heights[29:38])
++                self.turn = "ArrowLeft" if left + .09 < right else "ArrowRight"
++                self.turn_frames = 0
++                self.sweep = TurningViews()
++                key = self.turn
++            else:
++                key = "w"
++        self.previous_center = center
++        frames = 3 if key == "w" else 2
++        if key.startswith("Arrow"):
++            self.next_turn_evidence = obs.elapsed_s + .32
++        if self.turn is not None:
++            self.turn_frames += frames
++        return "sequence", {"steps": [{"keys": [key], "duration_frames": frames},
++                                       {"keys": [], "duration_frames": 0}]}
++
++
++def wall_planes(heights, colors):
++    """Fit straight wall-to-floor edges within uninterrupted patches of wall color."""
++    u = np.linspace(-1., 1., len(heights))
++    lines = []
++    start = 0
++    for end in range(1, len(heights) + 1):
++        if end < len(heights) and np.max(np.abs(colors[end] - colors[start])) <= 18:
++            continue
++        inside = np.arange(start + 1, end - 1)
++        inside = inside[(heights[inside] > .05) & (heights[inside] < .90)]
++        if len(inside) >= 8 and np.ptp(u[inside]) > .07:
++            x, y = u[inside], heights[inside]
++            slope, intercept = np.polyfit(x, y, 1)
++            error = np.sqrt(np.mean((slope*x + intercept - y)**2))
++            if error < .014 and abs(slope) > .035 and np.ptp(y) > .025:
++                lines.append((float(slope), float(intercept)))
++        start = end
++    return lines
++
++
++def optical_scale(lines):
++    # For perpendicular planes the product of their horizontal vanishing points
++    # (relative to image center) is minus the squared focal length.
++    ratios = [slope/intercept for slope, intercept in lines if intercept > .055]
++    candidates = [(-a*b)**.5 for a in ratios for b in ratios if a > 0 > b]
++    if candidates and max(candidates) <= 1.18 * min(candidates):
++        return median(candidates)
++    return None
++
++
++def side_spacing(lines):
++    aligned = [slope for slope, intercept in lines if abs(intercept/slope) < .07]
++    left = [-1/slope for slope in aligned if slope < 0]
++    right = [1/slope for slope in aligned if slope > 0]
++    if left and right:
++        return min(left) + min(right)
++    return None
++
++
++def pictured_width(spacing, scales):
++    reliable = [value for value in scales if value is not None]
++    if spacing and len(reliable) >= 2 and max(reliable) <= 1.12*min(reliable):
++        return spacing * median(reliable)
++    return None
++
++
++def photographed_depth(image, box, floor, *, measure_planes=False, keep_columns=False):
++    """Inverse wall height gives depth in units of the wall projection."""
++    left, top, right, bottom = box
++    horizon = (top + bottom) // 2
++    half = bottom - horizon
++    field = np.asarray(image)[horizon:bottom, left:right, :].astype(np.int16)
++    near_floor = np.all(np.abs(field[1:] - floor) <= 17, axis=2)
++    heights = np.where(near_floor.any(axis=0), 1 + near_floor.argmax(axis=0), half)
++    depths = half / heights
++    # A flat end face beside a nearer sloping wall gives two edges of a side opening.
++    gaps, faces = [], []
++    mid = len(depths) // 2
++    for strip in (depths[mid:], depths[mid::-1]):
++        for i in np.flatnonzero(strip[:-1] - strip[1:] > .18):
++            if i < 6 or i + 5 >= len(strip):
++                continue
++            face = strip[i-5:i+1]
++            side = strip[i+1:i+6]
++            near, far = side[0], float(np.median(face))
++            if (near > 1.05 and far < 8 and np.ptp(face) < .035 * far
++                    and side[-1] <= near and far - near > .12 * near):
++                gaps.append(float(far - near))
++                faces.append(far)
++    rays = np.linspace(2, len(depths) - 3, 41).round().astype(int)
++    central = slice(mid - 2, mid + 3)
++    green = (field[0,:,1] > np.maximum(field[0,:,0], field[0,:,2]) + 38) & (field[0,:,1] >= 80)
++    green_points = np.flatnonzero(green[:-2] & green[1:-1] & green[2:]) + 1
++    result = {
++        "center": float(np.median(depths[central])),
++        "broad": float(np.min(depths[rays[17:24]])),
++        "faces": faces,
++        "pitch": min(gaps, default=None),
++        "view": (heights[rays] / half, field[0,rays,:]),
++        "green": None if not len(green_points) else float(np.median(green_points) / len(depths)),
++    }
++    if keep_columns:
++        result["columns"] = depths, field[0].copy()
++    if measure_planes:
++        result["planes"] = wall_planes(heights / half, field[0])
++    return result
++
++
++def same_bearing(left, right):
++    height = np.abs(left[0] - right[0])
++    color = np.max(np.abs(left[1].astype(np.int16) - right[1].astype(np.int16)), axis=1)
++    return np.mean(height < .045) >= .90 and np.median(height) <= .018 and np.mean(color <= 18) >= .88
++
++
++def moving_toward_same_face(before, after, expected):
++    """Resolve a small, coherent translation while the compass bearing stays similar."""
++    old, color = before["view"]
++    new, changed_color = after["view"]
++    middle = slice(19,22)
++    growth = new[middle] - old[middle]
++    delta = before["center"] - after["center"]
++    return (expected > 0 and .5*expected <= delta <= 1.5*expected
++            and np.ptp(old[middle]) <= .015 and np.ptp(new[middle]) <= .015
++            and np.all(growth >= .009) and np.ptp(growth) <= .012
++            and np.max(np.abs(color[middle].astype(np.int16) - changed_color[middle].astype(np.int16))) <= 12)
++
++
++def central_strip(jpeg, box, thumbnail_size, floor):
++    """Read five full-resolution wall edges near the optical center."""
++    with Image.open(BytesIO(jpeg)) as image:
++        sx, sy = image.width / thumbnail_size[0], image.height / thumbnail_size[1]
++        left, top, right, bottom = box
++        center = round((left+right)*sx/2)
++        horizon = round((top+bottom)*sy/2)
++        foot = min(image.height,round(bottom*sy))
++        radius = max(2,round((right-left)*sx*.01))
++        if center-radius < 0 or center+radius >= image.width or foot <= horizon+3:
++            return None
++        region = image.crop((center-radius,horizon,center+radius+1,foot)).convert("RGB")
++        column_ids = np.linspace(0,2*radius,5).round().astype(int)
++        columns = np.asarray(region,dtype=np.int16)[:,column_ids]
++    matches = np.all(np.abs(columns[1:]-floor)<=17,axis=2)
++    if not matches.any(axis=0).all():
++        return None
++    heights = 1 + matches.argmax(axis=0)
++    if np.ptp(heights)>1 or heights.min()<4:
++        return None
++    return foot-horizon, heights, columns[0]
++
++
++def original_approach(before, after, expected):
++    if before is None or after is None or before[0] != after[0] or expected <= 0:
++        return False
++    half, initial, colors = before
++    _, latest, next_colors = after
++    if (np.min(latest-initial) < 2 or np.ptp(latest-initial)>1
++            or np.max(np.abs(colors-next_colors))>12):
++        return False
++    # The detected floor boundary can be a pixel either side of the physical edge.
++    start, end = float(np.median(initial)), float(np.median(latest))
++    low = half/(start+1) - half/(end-1)
++    high = half/(start-1) - half/(end+1)
++    return low <= expected*1.4 and high >= expected*.6
++
++
++def pictured_side_walls(depths, colors, tangent, pitch):
++    """Locate uninterrupted near side faces spanning a later junction in the current picture."""
++    if not tangent or not pitch:
++        return set()
++    u = np.linspace(-1., 1., len(depths))
++    mid = len(depths)//2
++    found = set()
++    for side, indices in ((-1, slice(mid, None, -1)), (1, slice(mid, None))):
++        z = depths[indices]
++        rgb = colors[indices].astype(np.int16)
++        lateral = np.abs(tangent * u[indices] * z)
++        for steps in (2, 3, 4):
++            far = (steps+.20)*pitch
++            near = (steps-.20)*pitch
++            # Start inside the far end of a visible face and follow it toward the viewer.
++            crossings = np.flatnonzero((z[:-1] >= far) & (z[1:] < far))
++            for start in crossings:
++                closer = np.flatnonzero(z[start+1:] <= near)
++                if not len(closer):
++                    continue
++                end = start+1+closer[0]
++                if end-start < 3:
++                    continue
++                face = slice(start, end+1)
++                span = lateral[face]
++                color = rgb[start]
++                if (z[end] <= 1.1 or not .15*pitch < span.mean() < .88*pitch
++                        or np.ptp(span) > max(.030, .065*span.mean())
++                        or np.max(np.abs(rgb[face]-color)) > 18
++                        or (color[1] >= 65 and color[1]-max(color[0],color[2]) >= 36)):
++                    continue
++                if np.any(np.diff(z[face]) > .03*pitch):
++                    continue
++                found.add((steps, side))
++                break
++    return found
++
++
++def rotation_period(views):
++    """Find an observed repeat even when one early camera packet arrived late."""
++    if len(views) < 11:
++        return None
++    tail = views[-3:]
++    if any(same_bearing(tail[a],tail[b]) for a,b in ((0,1),(1,2),(0,2))):
++        return None
++    for period in range(8,len(views)-2):
++        start = len(views)-3-period
++        if not all(same_bearing(a,b) for a,b in zip(views[start:start+3],tail)):
++            continue
++        overlap = len(views) - period
++        missed = sum(not same_bearing(views[i], views[i+period]) for i in range(overlap))
++        if missed > min(1, overlap//4):
++            continue
++        distinct = []
++        for view in views[start:start+period]:
++            if not any(same_bearing(view, old) for old in distinct):
++                distinct.append(view)
++            if len(distinct) >= 6:
++                return period
++    return None
++
++
++class MazeSurvey:
++    """Calibrate camera rotation, then inspect and visit neighboring open intervals."""
++    directions = ((0,1), (1,0), (0,-1), (-1,0))
++    scan_frames = 3
++
++    def __init__(self):
++        self.active = np is not None
++        self.phase = "scan"
++        self.box = self.floor = None
++        self.ready = 0.
++        self.views = []
++        self.opening_widths = []
++        self.scales = []
++        self.side_spacing = None
++        self.corridor_width = None
++        self.search_pulses = 0
++        self.quarter = self.pitch = self.speed = None
++        self.calibration = None
++        self.calibration_frames = 0
++        self.facing = self.entry = 0
++        self.point = (0,0)
++        self.visits = Counter()
++        self.closed = set()
++        self.before = None
++        self.before_jpeg = None
++        self.thumbnail_size = None
++        self.strip_checks = self.strip_confirmed = 0
++        self.seek_pulses = self.static_pulses = 0
++        self.last_seek_view = None
++        self.wall_ahead = set()
++        self.before_walls = set()
++        self.hall_heading = None
++        self.lens_tangent = None
++        self.avoided_side_looks = 0
++        self.walk_frames = 0
++        self.settled_moves = 0
++
++    def fallback(self):
++        self.active = False
++        return None
++
++    def pulse(self, obs, key, frames):
++        fps = obs.info.get("fps", 20)
++        grid = obs.info.get("grid_frames", 4)
++        # Allow one delivery interval and one subsequent camera update after the hold.
++        self.ready = obs.elapsed_s + (frames + grid + 1) / fps
++        return "sequence", {"steps": [{"keys":[key], "duration_frames":frames},
++                                      {"keys":[], "duration_frames":0}]}
++
++    def look_for_floor(self, obs, image):
++        left, top, right, bottom = self.box
++        field = np.asarray(image,dtype=np.int16)
++        xs = np.linspace(left+2,right-3,25).astype(int)
++        ys = np.linspace(top+.25*(bottom-top),bottom-3,15).astype(int)
++        current = field[ys[:,None],xs]
++        if self.last_seek_view is None:
++            # Require structure in the game camera before spending an observation move.
++            sample = current.reshape(-1,3)
++            span = np.percentile(sample,90,axis=0)-np.percentile(sample,10,axis=0)
++            if np.max(span)<25:
++                return self.fallback()
++        else:
++            same = np.abs(current-self.last_seek_view).mean()<1.5
++            self.static_pulses = self.static_pulses+1 if same else 0
++        if self.seek_pulses>=32 or self.static_pulses>=8:
++            return self.fallback()
++        self.last_seek_view = current
++        self.seek_pulses += 1
++        self.phase = "seek"
++        return self.pulse(obs, "ArrowRight", self.scan_frames)
++
++    def edge(self, direction):
++        dx, dy = self.directions[direction]
++        other = (self.point[0] + dx, self.point[1] + dy)
++        return tuple(sorted((self.point, other)))
++
++    def look(self, obs, heading):
++        clockwise = (heading - self.facing) % 4
++        self.facing = heading
++        return self.pulse(obs, "ArrowLeft" if clockwise == 3 else "ArrowRight",
++                          self.quarter * min(clockwise, 4-clockwise))
++
++    def calibrate(self, obs, sight):
++        if self.phase == "scan":
++            if not self.views:
++                self.pitch = sight["pitch"]
++                self.side_spacing = side_spacing(sight["planes"])
++            self.scales.append(optical_scale(sight["planes"]))
++            self.views.append(sight["view"])
++            self.opening_widths.append(sight["pitch"])
++            period = rotation_period(self.views)
++            if period is None:
++                if len(self.views) > 45:
++                    return self.fallback()
++                return self.pulse(obs, "ArrowRight", self.scan_frames)
++            full = period * self.scan_frames
++            if full % 4:
++                return self.fallback()
++            matches = [i for i in range(max(0,len(self.views)-period),len(self.views))
++                       if same_bearing(self.views[0],self.views[i])]
++            if not matches:
++                if len(self.views) > 45:
++                    return self.fallback()
++                return self.pulse(obs, "ArrowRight", self.scan_frames)
++            offset = (len(self.views)-1-matches[-1]) % period
++            self.quarter = full // 4
++            self.corridor_width = pictured_width(self.side_spacing, self.scales[-period:])
++            if self.corridor_width:
++                self.lens_tangent = median(s for s in self.scales[-period:] if s is not None)
++                self.pitch = self.corridor_width
++            if self.pitch is None and period % 4 == 0:
++                widths = [self.opening_widths[j] for j in range(0, period, period // 4)]
++                self.pitch = min((v for v in widths if v is not None), default=None)
++            self.phase = "return"
++            if offset:
++                undo = min(offset,period-offset)*self.scan_frames
++                return self.pulse(obs, "ArrowLeft" if offset <= period/2 else "ArrowRight", undo)
++        if self.phase == "return":
++            if not same_bearing(sight["view"], self.views[0]):
++                return self.fallback()
++            self.views.clear()
++            self.phase = "scale"
++        if self.phase == "scale":
++            if self.pitch is None:
++                self.pitch = sight["pitch"]
++            if self.pitch is None and sight["broad"] > 1.35 and self.search_pulses < 16:
++                self.search_pulses += 1
++                return self.pulse(obs,"w",3)
++            if not self.pitch or sight["broad"] < max(1.08, 1.15 * self.pitch):
++                return self.fallback()
++            if self.calibration is not None:
++                initial = self.calibration
++                delta = initial["center"] - sight["center"]
++                # Nearby flat faces are better resolved than a distant end wall.
++                if initial["faces"] and sight["faces"]:
++                    face = min(initial["faces"])
++                    after = min(sight["faces"], key=lambda x: abs(x-face))
++                    if .08*self.pitch < face-after < .85*self.pitch:
++                        delta = face-after
++                if .1*self.pitch <= delta <= 1.3*self.pitch:
++                    self.speed = delta / self.calibration_frames
++                    self.phase = "explore"
++                    return self.explore(obs,sight)
++            if self.calibration_frames >= 9:
++                return self.fallback()
++            if self.calibration is None:
++                self.calibration = sight
++            self.calibration_frames += 3
++            return self.pulse(obs,"w",3)
++
++    def explore(self, obs, sight):
++        if sight["green"] is not None:
++            # The established navigator can follow a visible goal off the compass axes.
++            return self.fallback()
++        if self.before is not None:
++            old = self.before
++            self.before = None
++            delta = old["center"] - sight["center"]
++            uncertain = (same_bearing(old["view"], sight["view"])
++                         and not moving_toward_same_face(old, sight, self.walk_frames*self.speed))
++            confirmed = False
++            if uncertain and self.before_jpeg is not None:
++                self.strip_checks += 1
++                before = central_strip(self.before_jpeg, self.box, self.thumbnail_size, self.floor)
++                after = central_strip(obs.image, self.box, self.thumbnail_size, self.floor)
++                confirmed = original_approach(before, after, self.walk_frames*self.speed)
++                self.strip_confirmed += int(confirmed)
++            self.before_jpeg = None
++            if uncertain and not confirmed:
++                self.wall_ahead.clear()
++                self.before_walls.clear()
++                self.closed.add(self.edge(self.facing))
++            elif confirmed or delta > .07*self.pitch or any(
++                    .20*self.pitch < a-b < 1.55*self.pitch for a in old["faces"] for b in sight["faces"]):
++                edge = self.edge(self.facing)
++                self.visits[edge] += 1
++                dx,dy = self.directions[self.facing]
++                self.point = self.point[0]+dx, self.point[1]+dy
++                self.entry = self.facing
++                if self.hall_heading != self.facing:
++                    self.wall_ahead.clear()
++                self.hall_heading = self.facing
++                self.wall_ahead = {(distance-1, side) for distance, side in self.wall_ahead | self.before_walls
++                                   if distance > 0}
++                self.before_walls.clear()
++                self.settled_moves += 1
++                if 1.08 < sight["center"] < 6 and .55*self.pitch < delta < 1.45*self.pitch:
++                    self.speed = .7*self.speed + .3*delta/self.walk_frames
++            else:
++                # The two pictures cannot place the player at another junction.
++                return self.fallback()
++        if sight["broad"] <= max(1.08,1.14*self.pitch):
++            self.closed.add(self.edge(self.facing))
++        ranking = [(self.entry+k)%4 for k in (1,0,3,2)]
++        available = [d for d in ranking if self.edge(d) not in self.closed]
++        if not available:
++            return self.fallback()
++        next_dir = min(available, key=lambda d: self.visits[self.edge(d)])
++        if (0, next_dir) in self.wall_ahead:
++            alternatives = [d for d in available if (0, d) not in self.wall_ahead]
++            if alternatives:
++                next_dir = min(alternatives, key=lambda d: self.visits[self.edge(d)])
++                self.avoided_side_looks += 1
++        if next_dir != self.facing:
++            return self.look(obs,next_dir)
++        distance = sight["center"] / self.pitch
++        offset = (distance - .5) - round(distance - .5)
++        wanted = self.pitch * (1 + min(.20, max(-.20,offset)))
++        frames = round(wanted / self.speed)
++        if not 2 <= frames <= 40:
++            return self.fallback()
++        self.before = sight
++        if self.lens_tangent and "columns" in sight:
++            offsets = pictured_side_walls(*sight["columns"], self.lens_tangent, self.pitch)
++            self.before_walls = {(steps,(self.facing+side)%4) for steps, side in offsets}
++        self.before_jpeg = getattr(obs,"image",None) if sight["center"]>5 else None
++        self.walk_frames = frames
++        return self.pulse(obs,"w",frames)
++
++    def decide(self, obs, thumbnail):
++        receipt = getattr(obs,"last_action",{}) or {}
++        if receipt.get("ok") is False or receipt.get("dropped"):
++            return self.fallback()
++        if obs.elapsed_s + 1e-8 < self.ready:
++            return "skip", {}
++        image = thumbnail(obs.image,480)
++        self.thumbnail_size = image.size
++        if self.box is None:
++            self.box = scene_bounds(image)
++            if self.box is None:
++                return self.fallback()
++            if self.box[2]-self.box[0] < 40 or self.box[3]-self.box[1] < 30:
++                return self.fallback()
++        if self.floor is None:
++            self.floor = floor_color(image,self.box)
++            if self.floor is None:
++                return self.look_for_floor(obs,image)
++        sight = photographed_depth(image, self.box, self.floor, measure_planes=self.phase in ("scan","seek"),
++                                   keep_columns=self.phase=="explore" and self.lens_tangent is not None)
++        if sight["green"] is not None:
++            return self.fallback()
++        if self.phase == "seek":
++            aligned = any(abs(intercept/slope)<.07 for slope,intercept in sight["planes"])
++            if not aligned or sight["broad"]<1.32 or np.ptp(sight["view"][0][19:22])>.035:
++                return self.look_for_floor(obs,image)
++            self.phase = "scan"
++            self.last_seek_view = None
++        if self.phase == "explore":
++            return self.explore(obs,sight)
++        return self.calibrate(obs,sight)
+--- /dev/null
++++ b/tests/test_corridor.py
+@@ -0,0 +1,247 @@
++"""Exercise documented controls and screen-derived distance separately."""
++from pathlib import Path
++import sys
++import unittest
++from unittest.mock import patch
++from types import SimpleNamespace
++import corridor
++from PIL import Image, ImageDraw
++
++sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
++from corridor import floor_color, navigation_brief, profile, scene_bounds, side_passage, TurningViews
++
++
++class CorridorTests(unittest.TestCase):
++    def test_requires_both_translation_and_yaw(self):
++        goal = "Reach the green finish in this first-person maze."
++        self.assertTrue(navigation_brief("move with wasd and turn with left and right arrows", goal.lower()))
++        self.assertFalse(navigation_brief("move with wasd", goal.lower()))
++        self.assertFalse(navigation_brief("move with wasd and turn with left and right arrows", "cross a river"))
++
++    def test_reads_wall_size_and_green_inside_scene(self):
++        image = Image.new("RGB", (180, 150), "#143044")
++        paint = ImageDraw.Draw(image)
++        paint.rectangle((30, 15, 149, 134), fill="#dddddd")
++        paint.polygon([(30, 15), (81, 68), (81, 82), (30, 134)], fill="#686868")
++        paint.rectangle((82, 69, 97, 81), fill="#20a020")
++        paint.polygon([(98, 68), (149, 15), (149, 134), (98, 82)], fill="#922727")
++        box = scene_bounds(image)
++        self.assertEqual(box, (30, 15, 150, 135))
++        heights, green = profile(image, box, floor_color(image, box))
++        self.assertLess(heights[20], .2)
++        self.assertGreater(heights[1], .8)
++        self.assertTrue(green[20])
++        self.assertFalse(green[1])
++
++    def test_declines_an_empty_or_floorless_view(self):
++        image = Image.new("RGB", (140, 100), "#333333")
++        self.assertIsNone(scene_bounds(image))
++        self.assertIsNone(floor_color(image, (0, 0, 140, 100)))
++
++
++class SidePassageTests(unittest.TestCase):
++    def test_flat_end_face_at_the_edge(self):
++        side = [.12 + i*.025 for i in range(21)]
++        right = side[:15] + [.49] * 6
++        profile = side[::-1] + right[1:]
++        self.assertEqual(side_passage(profile), "ArrowRight")
++        self.assertEqual(side_passage(profile[::-1]), "ArrowLeft")
++
++    def test_straight_wall_and_flat_front_do_not_indicate_a_side_passage(self):
++        side = [.12 + i*.025 for i in range(21)]
++        self.assertIsNone(side_passage(side[::-1] + side[1:]))
++        self.assertIsNone(side_passage([.52] * 41))
++
++class TurningViewTests(unittest.TestCase):
++    def test_revisit_selects_a_broad_measured_opening(self):
++        memory = TurningViews()
++        narrow = [.91]*17+[.30]*7+[.91]*17
++        sweep = [([.92]*41, 0), (narrow, 1), ([.56]*41, 2), ([.70]*41, 3),
++                 ([.78]*41, 4), ([.67]*41, 5), ([.75]*41, 6)]
++        for heights, colors in sweep:
++            self.assertFalse(memory.can_walk(heights, (colors,)))
++        for heights, colors in sweep[:2]:
++            self.assertFalse(memory.can_walk(heights, (colors,)))
++        self.assertTrue(memory.can_walk(sweep[2][0], (2,)))
++
++    def test_uniform_or_entirely_blocked_views_give_no_forward_step(self):
++        static, blocked = TurningViews(), TurningViews()
++        for i in range(100):
++            self.assertFalse(static.can_walk([.50]*41, (1,)))
++            self.assertFalse(blocked.can_walk([.9]*41, (i%8,)))
++        self.assertLessEqual(len(blocked.views), 64)
++
++class FastCorridorTests(unittest.TestCase):
++    def test_signed_green_and_inclusive_floor_boundary(self):
++        image = Image.new("RGB", (41, 9), (250, 150, 150))
++        for x in range(41):
++            image.putpixel((x, 4), [(41, 80, 40),(42, 80, 40),(250,255,60)][x%3])
++            image.putpixel((x, 5), (202, 220, 220))
++            image.putpixel((x, 6), (203, 220, 237))
++        box = (0, 0, 41, 9)
++        expected = profile(image, box, (220,220,220))
++        self.assertEqual(set(expected[0]), {.4})
++        self.assertEqual(set(expected[1]), {True,False})
++        with patch.object(corridor, "np", None):
++            self.assertEqual(profile(image, box, (220,220,220)), expected)
++
++    def test_floorless_and_short_boxes_match_fallback(self):
++        im = Image.new("RGB", (13,7),(102,100,202))
++        for box in ((0,0,13,7),(0,1,13,3)):
++            native = profile(im, box, (220,220,220))
++            with patch.object(corridor, "np", None):
++                self.assertEqual(profile(im, box, (220,220,220)), native)
++            self.assertEqual(set(native[0]), {1.})
++
++    def test_wait_returns_without_requesting_a_thumbnail(self):
++        player = corridor.CorridorPlayer()
++        player.next_turn_evidence = 2.32
++        def decode(*args):
++            self.fail("The previous turn is still being rendered")
++        self.assertEqual(player.decide(SimpleNamespace(elapsed_s=2.2), decode), ("skip", {}))
++
++
++@unittest.skipIf(corridor.np is None, "numerical camera reader is unavailable")
++class CalibratedNavigationTests(unittest.TestCase):
++    def test_recognizes_return_of_different_camera_bearings(self):
++        import numpy as np
++        views = [(np.full(41, i/13), np.full((41,3), i*19,dtype=np.int16)) for i in range(12)]
++        self.assertEqual(corridor.rotation_period(views+views[:3]),12)
++        self.assertIsNone(corridor.rotation_period([views[0]]*15))
++        self.assertIsNone(corridor.rotation_period(views+views[3:6]))
++
++    def test_depth_discontinuity_needs_a_visible_flat_end_face(self):
++        from PIL import Image
++        import numpy as np
++        rgb=np.full((120,160,3),220,dtype=np.uint8)
++        for x in range(160):
++            height=round(60/(3 if x < 116 else 2-(x-116)*.012))
++            rgb[60-height:60+height,x]=(245,55,55)
++        s=corridor.photographed_depth(Image.fromarray(rgb),(0,0,160,120),(220,220,220))
++        self.assertAlmostEqual(s["pitch"],1.,places=1)
++        across=Image.new("RGB",(160,120),(220,220,220))
++        self.assertIsNone(corridor.photographed_depth(across,(0,0,160,120),(220,220,220))["pitch"])
++
++    def test_a_static_walk_never_advances_the_local_map(self):
++        import numpy as np
++        p=corridor.MazeSurvey()
++        p.pitch,p.speed,p.quarter=1,.1,8
++        view=(np.full(41,.45),np.full((41,3),120,dtype=np.int16))
++        sight=dict(center=2.2,broad=2.,view=view,faces=[],green=None)
++        p.before=sight
++        p.explore(SimpleNamespace(info={},elapsed_s=10),sight)
++        self.assertEqual(p.point,(0,0))
++        self.assertEqual(p.settled_moves,0)
++        self.assertIn(p.edge(0),p.closed)
++
++
++@unittest.skipIf(corridor.np is None, "numerical camera reader is unavailable")
++class DistantWalkTests(unittest.TestCase):
++    def test_a_small_forward_approach_can_share_the_turn_signature(self):
++        import numpy as np
++        rgb=np.full((41,3),78,dtype=np.int16)
++        h=np.full(41,18/145)
++        new=h.copy()
++        new[19:22]=20/145
++        before=dict(view=(h,rgb),center=145/18)
++        after=dict(view=(new,rgb),center=145/20)
++        self.assertTrue(corridor.same_bearing(before["view"],after["view"]))
++        self.assertTrue(corridor.moving_toward_same_face(before,after,.85))
++        self.assertFalse(corridor.moving_toward_same_face(before,before,.85))
++        self.assertFalse(corridor.moving_toward_same_face(before,after,.21))
++        self.assertFalse(corridor.moving_toward_same_face(before,dict(after,view=(new,rgb+24)),.85))
++        new[19]=18/145
++        self.assertFalse(corridor.moving_toward_same_face(before,after,.85))
++
++
++@unittest.skipIf(corridor.np is None, "numerical camera reader is unavailable")
++class ProjectedWidthTests(unittest.TestCase):
++    def test_perpendicular_vanishing_points_recover_known_lens(self):
++        tangent, focal_ratio = .6, .75
++        planes = [(.4 * focal_ratio * tangent, .4), (-.25 * focal_ratio / tangent, .25)]
++        self.assertAlmostEqual(corridor.optical_scale(planes),focal_ratio)
++        offsets = corridor.side_spacing([(-3.,0.),(1.,0.)])
++        self.assertAlmostEqual(corridor.pictured_width(offsets,[None,.75,.75]),1.)
++
++    def test_declines_one_side_one_bearing_or_inconsistent_optics(self):
++        self.assertIsNone(corridor.side_spacing([(-3.,0.),(-1.,.8)]))
++        self.assertIsNone(corridor.optical_scale([(.1,.4),(.5,.3)]))
++        self.assertIsNone(corridor.pictured_width(1.5,[None,.64]))
++        self.assertIsNone(corridor.pictured_width(1.5,[.64,.94]))
++
++
++@unittest.skipIf(corridor.np is None, "numerical camera reader is unavailable")
++class DelayedSweepTests(unittest.TestCase):
++    def test_later_three_returning_bearings_resolve_a_duplicated_opening(self):
++        import numpy as np
++        views=[(np.full(41,i/13),np.full((41,3),15*i,dtype=np.int16)) for i in range(12)]
++        first=views.copy()
++        first[1]=first[0]
++        self.assertIsNone(corridor.rotation_period(first+views[:3]))
++        self.assertEqual(corridor.rotation_period(first+views[:5]),12)
++
++
++@unittest.skipIf(corridor.np is None, "numerical camera reader is unavailable")
++class OriginalStripTests(unittest.TestCase):
++    def test_requires_coherent_edges_color_and_calibrated_displacement(self):
++        import numpy as np
++        rgb=np.full((5,3),78,dtype=np.int16)
++        def strip(heights,color=rgb):return (300,np.asarray(heights),color)
++        before=strip([24]*5)
++        self.assertTrue(corridor.original_approach(before,strip([27]*5),.96))
++        self.assertFalse(corridor.original_approach(before,before,.96))
++        self.assertFalse(corridor.original_approach(before,strip([27,27,27,25,27]),.96))
++        self.assertFalse(corridor.original_approach(before,strip([27]*5,rgb+20),.96))
++        self.assertFalse(corridor.original_approach(before,strip([27]*5),.02))
++        self.assertFalse(corridor.original_approach(None,before,.96))
++
++
++@unittest.skipIf(corridor.np is None, "numerical camera reader is unavailable")
++class FloorAcquisitionTests(unittest.TestCase):
++    def test_floorless_wall_starts_only_a_bounded_turn(self):
++        scene=Image.new("RGB",(200,150),(25,40,60))
++        draw=ImageDraw.Draw(scene)
++        draw.rectangle((30,15,169,134),fill=(240,55,55))
++        draw.rectangle((30,15,69,134),fill=(78,78,78))
++        p=corridor.MazeSurvey()
++        actions=[]
++        for i in range(15):
++            obs=SimpleNamespace(info={"fps":20,"grid_frames":4},elapsed_s=i,image=b"")
++            result=p.decide(obs,lambda *args: scene)
++            if result is None:break
++            actions.extend(step["keys"] for step in result[1]["steps"] if step["keys"])
++        self.assertTrue(actions)
++        self.assertTrue(all(keys==["ArrowRight"] for keys in actions))
++        self.assertLess(len(actions),15)
++        self.assertFalse(p.active)
++
++    def test_a_uniform_floorless_camera_does_not_start_the_sweep(self):
++        image=Image.new("RGB",(200,150),(25,40,60))
++        ImageDraw.Draw(image).rectangle((30,15,169,134),fill=(225,35,35))
++        obs=SimpleNamespace(info={},elapsed_s=.2,image=b"")
++        p=corridor.MazeSurvey()
++        self.assertIsNone(p.decide(obs,lambda *args:image))
++        self.assertFalse(p.active)
++
++    def test_projected_side_needs_a_continuous_nearby_wall(self):
++        import numpy as np
++        u = np.linspace(-1, 1, 401)
++        depths = np.full(len(u), 7.)
++        right = u > .08
++        depths[right] = .6/u[right]
++        colors = np.full((len(u),3), 90, dtype=np.int16)
++        self.assertEqual(corridor.pictured_side_walls(depths, colors, 1., 1.), {(2,1),(3,1),(4,1)})
++        interrupted = depths.copy()
++        interrupted[(u > .285) & (u < .318)] = 8.
++        self.assertNotIn((2,1),corridor.pictured_side_walls(interrupted,colors,1.,1.))
++        self.assertEqual(corridor.pictured_side_walls(np.full(len(u),2.),colors,1.,1.),set())
++        self.assertEqual(corridor.pictured_side_walls(depths,colors,None,1.),set())
++
++    def test_green_face_and_distant_parallel_wall_stay_available(self):
++        import numpy as np
++        u=np.linspace(-1,1,401)
++        z=.6/np.maximum(.05,np.abs(u))
++        green=np.tile([20,180,20],(len(u),1))
++        self.assertFalse(corridor.pictured_side_walls(z,green,1.,1.))
++        far=1.8/np.maximum(.05,np.abs(u))
++        self.assertFalse(corridor.pictured_side_walls(far,green*0+80,1.,1.))

@@ -6,7 +6,7 @@ on:
         description: Crossing notebook to verify
         default: monochrome
         type: choice
-        options: [monochrome, four-frogs-stock, river-edges, fast-steering, packed-motion, packed-onward]
+        options: [monochrome, four-frogs-stock, river-edges, fast-steering, packed-motion, packed-onward, maze-walls-stock]
 permissions:
   contents: read
 jobs:
@@ -19,13 +19,15 @@ jobs:
     timeout-minutes: 30
     env:
       CASE: ${{ matrix.case }}
-      STUDY_DIR: ${{ inputs.study == 'packed-onward' && 'benchmarks/moving-lanes/transfer/packed-onward' || inputs.study == 'packed-motion' && 'benchmarks/moving-lanes/transfer/packed-motion' || inputs.study == 'fast-steering' && 'benchmarks/moving-lanes/transfer/open-bays/combined' || inputs.study == 'river-edges' && 'benchmarks/moving-lanes/transfer/river-edges' || inputs.study == 'four-frogs-stock' && 'benchmarks/moving-lanes/transfer/multiple-frogs' || 'benchmarks/moving-lanes' }}
+      STUDY_DIR: ${{ inputs.study == 'maze-walls-stock' && 'benchmarks/first-person-maze/remembered-walls' || inputs.study == 'packed-onward' && 'benchmarks/moving-lanes/transfer/packed-onward' || inputs.study == 'packed-motion' && 'benchmarks/moving-lanes/transfer/packed-motion' || inputs.study == 'fast-steering' && 'benchmarks/moving-lanes/transfer/open-bays/combined' || inputs.study == 'river-edges' && 'benchmarks/moving-lanes/transfer/river-edges' || inputs.study == 'four-frogs-stock' && 'benchmarks/moving-lanes/transfer/multiple-frogs' || 'benchmarks/moving-lanes' }}
     steps:
       - uses: actions/checkout@v6
         with:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /benchmarks/moving-lanes/
+            /benchmarks/first-person-maze/remembered-walls/
+            /benchmarks/first-person-maze/navigation-from-river.patch
             /benchmarks/pictured-minefield/responsive-grid/play.py
             /benchmarks/pictured-minefield/responsive-grid/stock.py
             /benchmarks/four-color-memory/sequences/save_layouts.py

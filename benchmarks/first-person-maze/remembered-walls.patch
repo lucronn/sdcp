@@ -1,0 +1,177 @@
+--- a/moving_lanes.py
++++ b/moving_lanes.py
+@@ -146 +146,24 @@
+-def next_hop(board, lanes, step, delay, uncertainty=0., *, aim_for_opening=False):
++def disconnected_logs(board, lanes, sample_time, next_hop_time, row=None):
++    """Find visible logs that drift alongside a gap in the following water lane."""
++    row = board.row if row is None else row
++    if sample_time <= 0 or row < 2:
++        return ()
++    home, target, beyond = lanes[row], lanes[row - 1], lanes[row - 2]
++    if any(lane.kind != 'water' for lane in (home, target, beyond)):
++        return ()
++    relative = beyond.speed - target.speed
++    if (home.speed * target.speed >= 0 or target.speed * beyond.speed <= 0
++            or abs(relative) * sample_time > 1.000001):
++        return ()
++    # One measured pixel of relative motion may be camera rounding. Compare the
++    # two visible spans in the target log's coordinates at the following hop.
++    width = .30 * board.pitch
++    offset = relative * next_hop_time
++    next_spans = [(a + offset, b + offset) for a, b in beyond.spans if b - a >= width]
++    if not next_spans:
++        return ()
++    return tuple((a, b) for a, b in target.spans if b - a >= width
++                 and not any(min(b, right) - max(a, left) >= width for left, right in next_spans))
++
++
++def next_hop(board, lanes, step, delay, uncertainty=0., *, aim_for_opening=False, sample_time=0.):
+@@ -149,0 +173,3 @@
++    horizon = 5
++    disconnected = {row - 1: spans for row in range(2, min(len(lanes), board.divider + 1))
++                    if (spans := disconnected_logs(board, lanes, sample_time, delay + step, row))}
+@@ -161 +187 @@
+-    for depth in range(5):
++    for depth in range(horizon):
+@@ -188,0 +215,6 @@
++                if dest in disconnected:
++                    on_log = landing - lane.speed * start
++                    if any(a <= on_log < b for a, b in disconnected[dest]):
++                        # This log gained a row but has no pictured way forward.
++                        # A reachable counter-moving lane can bring a new choice.
++                        result -= 3 + .12
+@@ -645 +677,2 @@
+-                                 aim_for_opening=occupied and board.row <= board.divider)
++                                 aim_for_opening=occupied and board.row <= board.divider,
++                                 sample_time=seconds if self.painted else 0.)
+--- a/tests/test_moving_lanes.py
++++ b/tests/test_moving_lanes.py
+@@ -30,0 +31,23 @@
++    def test_choose_a_log_with_an_onward_landing_in_either_direction(self):
++        for sign in (1, -1):
++            def span(a, b):
++                return (a, b) if sign == 1 else (200-b, 200-a)
++
++            board = Board(0, 0, 20, 200, 100 + 10*sign, 3, 4, (), None, None, ((0, 200),))
++            lanes = [Lane('goal', 0, [(0, 200)]), Lane('water', 15*sign, [span(15, 45)]),
++                     Lane('water', 15*sign, [span(75, 145)]),
++                     Lane('water', -15*sign, [span(20, 180)]), Lane('bank', 0, [(0, 200)])]
++            self.assertEqual(next_hop(board, lanes, .4, .2), (-1, 0))
++            self.assertEqual(next_hop(board, lanes, .4, .2, sample_time=.15), (0, 0))
++            lanes[1].spans = [span(80, 140)]
++            self.assertEqual(next_hop(board, lanes, .4, .2, sample_time=.15), (-1, 0))
++
++    def test_unknown_or_differently_moving_water_does_not_imply_a_dead_end(self):
++        from moving_lanes import disconnected_logs
++        board = Board(0, 0, 20, 200, 110, 3, 4, (), None, None)
++        lanes = [Lane('bank', 0, []), Lane('water', 15, []),
++                 Lane('water', 15, [(75, 145)]), Lane('water', -15, [(20, 180)])]
++        for speed, spans in [(15, []), (15, [(0, 1)]), (-15, [(15, 45)]), (45, [(15, 45)])]:
++            lanes[1] = Lane('water', speed, spans)
++            self.assertEqual(disconnected_logs(board, lanes, .15, .6), ())
++
+--- a/corridor.py
++++ b/corridor.py
+@@ -282 +282 @@
+-def photographed_depth(image, box, floor, *, measure_planes=False):
++def photographed_depth(image, box, floor, *, measure_planes=False, keep_columns=False):
+@@ -316,0 +317,2 @@
++    if keep_columns:
++        result["columns"] = depths, field[0].copy()
+@@ -376,0 +379,38 @@
++
++
++def pictured_side_walls(depths, colors, tangent, pitch):
++    """Locate uninterrupted near side faces spanning a later junction in the current picture."""
++    if not tangent or not pitch:
++        return set()
++    u = np.linspace(-1., 1., len(depths))
++    mid = len(depths)//2
++    found = set()
++    for side, indices in ((-1, slice(mid, None, -1)), (1, slice(mid, None))):
++        z = depths[indices]
++        rgb = colors[indices].astype(np.int16)
++        lateral = np.abs(tangent * u[indices] * z)
++        for steps in (2, 3, 4):
++            far = (steps+.20)*pitch
++            near = (steps-.20)*pitch
++            # Start inside the far end of a visible face and follow it toward the viewer.
++            crossings = np.flatnonzero((z[:-1] >= far) & (z[1:] < far))
++            for start in crossings:
++                closer = np.flatnonzero(z[start+1:] <= near)
++                if not len(closer):
++                    continue
++                end = start+1+closer[0]
++                if end-start < 3:
++                    continue
++                face = slice(start, end+1)
++                span = lateral[face]
++                color = rgb[start]
++                if (z[end] <= 1.1 or not .15*pitch < span.mean() < .88*pitch
++                        or np.ptp(span) > max(.030, .065*span.mean())
++                        or np.max(np.abs(rgb[face]-color)) > 18
++                        or (color[1] >= 65 and color[1]-max(color[0],color[2]) >= 36)):
++                    continue
++                if np.any(np.diff(z[face]) > .03*pitch):
++                    continue
++                found.add((steps, side))
++                break
++    return found
+@@ -431,0 +472,5 @@
++        self.wall_ahead = set()
++        self.before_walls = set()
++        self.hall_heading = None
++        self.lens_tangent = None
++        self.avoided_side_looks = 0
+@@ -505,0 +551 @@
++                self.lens_tangent = median(s for s in self.scales[-period:] if s is not None)
+@@ -565,0 +612,2 @@
++                self.wall_ahead.clear()
++                self.before_walls.clear()
+@@ -573,0 +622,6 @@
++                if self.hall_heading != self.facing:
++                    self.wall_ahead.clear()
++                self.hall_heading = self.facing
++                self.wall_ahead = {(distance-1, side) for distance, side in self.wall_ahead | self.before_walls
++                                   if distance > 0}
++                self.before_walls.clear()
+@@ -586,0 +641,5 @@
++        if (0, next_dir) in self.wall_ahead:
++            alternatives = [d for d in available if (0, d) not in self.wall_ahead]
++            if alternatives:
++                next_dir = min(alternatives, key=lambda d: self.visits[self.edge(d)])
++                self.avoided_side_looks += 1
+@@ -595,0 +655,3 @@
++        if self.lens_tangent and "columns" in sight:
++            offsets = pictured_side_walls(*sight["columns"], self.lens_tangent, self.pitch)
++            self.before_walls = {(steps,(self.facing+side)%4) for steps, side in offsets}
+@@ -618 +680,2 @@
+-        sight = photographed_depth(image, self.box, self.floor, measure_planes=self.phase in ("scan","seek"))
++        sight = photographed_depth(image, self.box, self.floor, measure_planes=self.phase in ("scan","seek"),
++                                   keep_columns=self.phase=="explore" and self.lens_tangent is not None)
+--- a/tests/test_corridor.py
++++ b/tests/test_corridor.py
+@@ -224,0 +225,23 @@
++
++    def test_projected_side_needs_a_continuous_nearby_wall(self):
++        import numpy as np
++        u = np.linspace(-1, 1, 401)
++        depths = np.full(len(u), 7.)
++        right = u > .08
++        depths[right] = .6/u[right]
++        colors = np.full((len(u),3), 90, dtype=np.int16)
++        self.assertEqual(corridor.pictured_side_walls(depths, colors, 1., 1.), {(2,1),(3,1),(4,1)})
++        interrupted = depths.copy()
++        interrupted[(u > .285) & (u < .318)] = 8.
++        self.assertNotIn((2,1),corridor.pictured_side_walls(interrupted,colors,1.,1.))
++        self.assertEqual(corridor.pictured_side_walls(np.full(len(u),2.),colors,1.,1.),set())
++        self.assertEqual(corridor.pictured_side_walls(depths,colors,None,1.),set())
++
++    def test_green_face_and_distant_parallel_wall_stay_available(self):
++        import numpy as np
++        u=np.linspace(-1,1,401)
++        z=.6/np.maximum(.05,np.abs(u))
++        green=np.tile([20,180,20],(len(u),1))
++        self.assertFalse(corridor.pictured_side_walls(z,green,1.,1.))
++        far=1.8/np.maximum(.05,np.abs(u))
++        self.assertFalse(corridor.pictured_side_walls(far,green*0+80,1.,1.))

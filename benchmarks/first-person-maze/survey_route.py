@@ -12,7 +12,7 @@ SURVEY = "efa333054a6cf6d3301967b743b8fd4b0ea2939b8efd634aa215e0440461adb3"
 def trace(source, notebook, game):
     pin = sha256(notebook.read_bytes()).hexdigest()
     known = {SURVEY}
-    for name in ("distant-build.json","optics-build.json","original-strip-build.json","lookout-build.json"):
+    for name in ("distant-build.json","optics-build.json","original-strip-build.json","lookout-build.json","remembered-build.json"):
         builds = Path(__file__).with_name(name)
         if builds.is_file():
             known.add(json.loads(builds.read_bytes())["notebook"])
@@ -60,6 +60,8 @@ def trace(source, notebook, game):
         result["original_strip_confirmed"] = explorer.strip_confirmed
     if hasattr(explorer,"seek_pulses"):
         result["initial_look_pulses"] = explorer.seek_pulses
+    if hasattr(explorer,"avoided_side_looks"):
+        result["avoided_side_looks"] = explorer.avoided_side_looks
     return result
 
 

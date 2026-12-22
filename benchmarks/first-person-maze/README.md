@@ -75,3 +75,7 @@ The earlier player spent its whole minute facing a wall. The game gave the revis
 ## Testing the August maze change on an unopened September course
 
 Earlier player answered 297 of 299 turns and recorded 0 action errors. The first photographed approach began at 8.8 seconds. Its camera never showed the exit. Revised player answered 299 of 299 turns and recorded 0 action errors. The first photographed approach began at 7.6 seconds. Its camera never showed the exit. [Matched pictures and moves](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/first-look-september.json) · [Original recordings](https://github.com/lucronn/sdcp/releases/download/first-person-maze-practice/first-look-september.tar.zst)
+
+### Recognizing a side wall before turning toward it
+
+Across four frozen maze recordings, 55 later turns faced a wall the earlier camera had already shown. All seven original-image columns agreed in all 55 direct views. The candidate rebuilt from the released river source, passed 671 tests and replayed all 2,991 July river decisions unchanged. The registered August and October games measure the time it takes to reach the same pictured junction. [Camera checks](later-side-views.json) · [Reproduce the later views](later_walls.py) · [Build and registration](remembered-build.json) · [Patch against the selected release](navigation-from-river.patch)
