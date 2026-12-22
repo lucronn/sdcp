@@ -1,6 +1,12 @@
 name: Play the released notebook on the stock Linux roster
 on:
   workflow_dispatch:
+    inputs:
+      notebook:
+        description: Released notebook to rebuild and play
+        type: choice
+        options: [original, responsive-minefield]
+        default: original
   push:
     paths: &evidence
       - 'benchmarks/submission-output/public-roster/hosted-linux/**'
@@ -51,6 +57,7 @@ jobs:
     timeout-minutes: 90
     env:
       STUDY: benchmarks/submission-output/public-roster/hosted-linux
+      RELEASE_FILE: ${{ inputs.notebook == 'responsive-minefield' && 'benchmarks/pictured-minefield/responsive-grid/stock-clock/inputs.json' || 'benchmarks/submission-output/public-roster/hosted-linux/inputs.json' }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -62,12 +69,13 @@ jobs:
             /benchmarks/submission-output/public-roster/owned-reader/arm-linux/full/provenance.json
             /benchmarks/submission-output/public-roster/owned-reader/verify.py
             /benchmarks/submission-output/public-roster/retain.py
+            /benchmarks/pictured-minefield/responsive-grid/stock-clock/inputs.json
             /benchmarks/submission-output/public-roster/games.json
             /benchmarks/submission-output/submission_output.py
             /benchmarks/submission-output/rehearse.py
             /benchmarks/racing-health/car-ink-bounds/stock-linux/clock_budget.py
       - name: Verify the public organizer and rebuild the released notebook
-        run: python3 "$STUDY/prepare.py" "$RUNNER_TEMP/stock"
+        run: python3 "$STUDY/prepare.py" "$RUNNER_TEMP/stock" --release-file "$RELEASE_FILE"
       - name: Build the Debian Chromium practice environment
         run: |
           mkdir "$RUNNER_TEMP/image-context"
@@ -80,7 +88,7 @@ jobs:
         run: |
           docker run --rm --network none --user "$(id -u):$(id -g)" -v "$PWD:/repo:ro" \
             -v "$RUNNER_TEMP/stock/proof:/proof" sdcp-stock-practice \
-            python "/repo/$STUDY/check.py" /proof "${{ matrix.arch }}" --record
+            python "/repo/$STUDY/check.py" /proof "${{ matrix.arch }}" --record --release-file "/repo/$RELEASE_FILE"
       - uses: actions/upload-artifact@v6
         if: always()
         with:

@@ -83,5 +83,7 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("root", type=Path)
     cli.add_argument("--local-archive", type=Path)
+    cli.add_argument("--release-file", type=Path)
     args = cli.parse_args()
-    stage(args.root.resolve(), args.local_archive)
+    release = json.loads(args.release_file.read_bytes()) if args.release_file else None
+    stage(args.root.resolve(), args.local_archive, notebook_release=release)

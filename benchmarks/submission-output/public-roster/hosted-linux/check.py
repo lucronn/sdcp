@@ -25,8 +25,11 @@ def digest(path):
     return sha256(path.read_bytes()).hexdigest()
 
 
-def verify(folder, architecture):
+def verify(folder, architecture, *, release_file=None):
     pins = read(HERE / "inputs.json")
+    if release_file is not None:
+        release = read(release_file)
+        pins.update({key: release[key] for key in ("release", "notebook", "source")})
     stage = read(folder / "stage.json")
     machine = read(folder / "machine.json")
     assert stage["notebook"] == pins["notebook"] and stage["source"] == pins["source"]
@@ -121,8 +124,9 @@ if __name__ == "__main__":
     cli.add_argument("folder", type=Path)
     cli.add_argument("architecture", choices=("aarch64", "x86_64"))
     cli.add_argument("--record", action="store_true")
+    cli.add_argument("--release-file", type=Path)
     args = cli.parse_args()
-    result = verify(args.folder, args.architecture)
+    result = verify(args.folder, args.architecture, release_file=args.release_file)
     file = args.folder / "summary.json"
     if args.record:
         file.write_text(json.dumps(result, indent=2, allow_nan=False) + "\n")
