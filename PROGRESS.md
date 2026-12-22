@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Should the racer hug the center?
+
+The racing game pays for time on the green stripe. I gave the car seven pixels of room to dodge obstacles before steering back to the middle. Three seconds in, the two drivers saw the same road. The trial went left. On July’s road it spent **1.1 seconds less on green** and scored **517**. The released driver scored **524**. [Watch the first different move](benchmarks/racing-health/scoring-width/using-the-stripe.mp4#t=2)
+
+September was a tie at **524**. Both drivers also finished eight generated roads. The trial scored **6,490** across them. The release scored **6,502** and keeps the keys. [See the finish](benchmarks/racing-health/scoring-width/using-the-stripe.mp4#t=19) · [Scorecards and original footage](benchmarks/racing-health/scoring-width/) · [Registered comparison](https://github.com/lucronn/sdcp/issues/127)
+
 ## The race scored 169. I reported 119.
 
 The scoreboard kept counting. My reader stopped at 21.6 seconds. I recovered the final picture from the Linux race and checked it against the original recording. It says **169**. Earlier in the same race, my reader saw **56** and called it **66**. [Watch the misread](benchmarks/racing-health/linux-scoreboard/reading-the-score.mp4#t=5.3) · [See the finish](benchmarks/racing-health/linux-scoreboard/reading-the-score.mp4#t=17)
