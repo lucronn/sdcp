@@ -10,6 +10,21 @@ import numpy as np
 from PIL import Image
 
 
+def green_samples(run, key):
+    data = (run / "pictures" / (key + ".jpg")).read_bytes()
+    assert sha256(data).hexdigest() == key
+    with Image.open(BytesIO(data)) as photo:
+        assert photo.size == (1000, 760)
+        # Six-pixel inset on the original camera. Excludes the HTML and page controls.
+        field = np.asarray(photo.crop((206, 86, 794, 674)).resize((147, 147), Image.Resampling.BOX),
+                           dtype=np.int16)
+    r, g, b = field.transpose(2, 0, 1)
+    green = (g >= 65) & (g - np.maximum(r, b) >= 36)
+    # A 3x3 contiguous patch eliminates isolated JPEG and resampling specks.
+    connected = np.logical_and.reduce([green[i:i+145, j:j+145] for i in range(3) for j in range(3)])
+    return int(connected.sum())
+
+
 def review(run):
     report = json.loads((run / "practice.json").read_bytes())
     camera = json.loads((run / "pictures.json").read_bytes())
@@ -34,19 +49,11 @@ def review(run):
     highest = (0, None, None)
     first = None
     sightings = 0
+    sampled = {}
     for frame, key in sorted(delivered.items()):
-        data = (run / "pictures" / (key + ".jpg")).read_bytes()
-        assert sha256(data).hexdigest() == key
-        with Image.open(BytesIO(data)) as photo:
-            assert photo.size == (1000, 760)
-            # Six-pixel inset on the original camera. Excludes the HTML and page controls.
-            field = np.asarray(photo.crop((206, 86, 794, 674)).resize((147, 147), Image.Resampling.BOX),
-                               dtype=np.int16)
-        r, g, b = field.transpose(2, 0, 1)
-        green = (g >= 65) & (g - np.maximum(r, b) >= 36)
-        # A 3x3 contiguous patch eliminates isolated JPEG and resampling specks.
-        connected = np.logical_and.reduce([green[i:i+145, j:j+145] for i in range(3) for j in range(3)])
-        count = int(connected.sum())
+        if key not in sampled:
+            sampled[key] = green_samples(run, key)
+        count = sampled[key]
         if count:
             sightings += 1
             if first is None:

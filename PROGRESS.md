@@ -8,6 +8,10 @@ The five-column player found the green exit in the April maze. The game printed 
 
 The original notebook sent 2,281 more forward commands after winning. The result-screen revision reproduced all 716 decisions before the finish and waited on all 2,281 remaining turns in the same recorded game. The combined notebook rebuilt and passed 673 tests. [Watch the finish](benchmarks/first-person-maze/first-finish-april.mp4#t=0.1) · [Score and replay](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/first-maze-finish.json) · [Full original camera](https://github.com/lucronn/sdcp/releases/download/first-person-maze-practice/full-strip-april.tar.zst)
 
+## Scoring a finished maze recording once per distinct picture
+
+On April, 11,988 delivered frames contained 2,868 distinct JPEGs. Reusing the verified color count for each identical image reduced median referee CPU from **31.7 to 7.6 seconds** across two runs per version. The score, first green frame, controls and missed decisions all matched. The August control with 1,188 distinct images also matched. [Measurements](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/review-cpu.json) · [Timing harness](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/review_timing.py)
+
 ## Ten minutes following distant walls in April
 
 The ten-minute April game delivered 11,988 pictures. The player answered 2,997 of 2,999 turns and recorded 0 action errors. The camera showed green in 92 frames and the completion card displayed **2:38.750**. [Verified finish](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/first-maze-finish.json) The first minute shared 142 matching decisions and 130 matching pictures with its earlier short run. [Game record](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/full-strip-april.json) · [Original game and notebook](https://github.com/lucronn/sdcp/releases/download/first-person-maze-practice/full-strip-april.tar.zst)

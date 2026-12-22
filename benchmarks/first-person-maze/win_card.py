@@ -69,7 +69,11 @@ def check(game, reader):
     if clock and high:
         result["printed_time"]=":".join(clock.groups())
         result["printed_high_score"]=":".join(high.groups())
-    result["verified_finish"]=bool(last_green and "you have beaten the maze" in caption and clock and high)
+    # Require a near green face immediately before the printed result. A distant
+    # sighting earlier in the game cannot establish arrival on its own.
+    contact=(last_green is not None and first["seconds"]-last_green["seconds"]<=.30
+             and last_green["green_samples"]>=.20*90*90)
+    result["verified_finish"]=bool(contact and "you have beaten the maze" in caption and clock and high)
     result["later_forward_decisions"]=sum(t["seconds"]>=first["seconds"] and command(t) and command(t)[0]=="w"
                                          for t in turns if command(t) is not None)
     return result
