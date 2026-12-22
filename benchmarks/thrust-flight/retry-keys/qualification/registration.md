@@ -1,0 +1,9 @@
+# Can the successful October retry ship?
+
+Both delayed notebooks cleared five gates before the loss and one after it on October’s course. Both had 10.8 seconds between the first and last positive score in the second flight. I selected the held-key version (`97b2a177f4f210f578166108b062223773bcdf85144457ddc9b5e71ec9b24d3a`) for qualification because it reached that result without the two additional W releases during the prompt. The installed comparison notebook is `28449759960ad97a50c23a46f0d421056be7ccefc70ae3dae3862c95a3ec98c3`.
+
+Use the first separately run pair on each of September 6 (Space thrust, salt `thrust-flight-six`), November 8 (W thrust, `gap-flight-november-eight`), and a fresh December 3 course (W thrust, `pictured-flight-retry-dec03`). Use the October diagnostic and its already matched release as the fourth pair. Require 224 replies, 896 camera pictures, 900 draws, clean input receipts, and no missing runtime time per flight.
+
+Both notebooks must keep the same controls and pictures through the first loss, or through the entire course when the release survives. No premature retries or reduced best single-flight gate count. Require the score to visibly reset and rise if the release leaves at least 12 seconds to recover on another course. Use distinct pictured layouts. Report every first attempt, including a missed check.
+
+Promote only after a clean source archive rebuild matches the trial, the full source tests pass, a fresh packaged October game matches all 224 controls and 896 pictures, and all four 30-second stock games have 149 matching controls, decision pictures and the same photographed scores. Verify the selected public download against the locally installed notebook. Retain the release on any failed gate. [Diagnostic registration](https://github.com/lucronn/sdcp/issues/118#issuecomment-7940041494)

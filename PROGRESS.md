@@ -2,6 +2,16 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Another gate after Game Over
+
+Both pilots cleared five gates and crashed at the sixth. The previous pilot stayed on Game Over. The trial waited for the retry prompt to stay readable, pressed Space and cleared a gate on its second flight. I released the delayed retry. [Watch both pilots](benchmarks/thrust-flight/retry-keys/qualification/another-gate.mp4) · [Jump to the new gate](benchmarks/thrust-flight/retry-keys/qualification/another-gate.mp4#t=16.7)
+
+On the September, November and December courses, the trial repeated all 224 controls and all 896 pictures from each original run. The packaged notebook repeated all 224 October controls and 896 original pictures. On the four stock games, it matched all 596 control decisions and decision pictures and all four pictured scores. The source archive and the installed player each passed 540 tests. [Scores and original recordings](benchmarks/thrust-flight/retry-keys/qualification/) · [Registered qualification](https://github.com/lucronn/sdcp/issues/119)
+
+[September complete flight](https://github.com/lucronn/sdcp/releases/download/delayed-flight-retry/september-flight.mp4) · [November complete flight](https://github.com/lucronn/sdcp/releases/download/delayed-flight-retry/november-flight.mp4) · [December complete flight](https://github.com/lucronn/sdcp/releases/download/delayed-flight-retry/december-flight.mp4)
+
+[Download the qualified notebook](https://github.com/lucronn/sdcp/releases/download/delayed-flight-retry/sdcp-contest.ipynb)
+
 ## A second flight
 
 Pressing Space a quarter-second after the crash did nothing. Two pilots tried again **2.25 seconds** after the same crash. One held the climb key. One let go. Both got another flight, both went from 0 to 28 points, and both cleared one more gate before time ran out. [Watch the side-by-side](benchmarks/thrust-flight/retry-keys/a-second-flight.mp4) · [See the keyboard reports](benchmarks/thrust-flight/retry-keys/a-second-flight.mp4#t=6.1) · [Watch the new gate](benchmarks/thrust-flight/retry-keys/a-second-flight.mp4#t=13.5)

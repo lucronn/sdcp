@@ -7,7 +7,7 @@ permissions:
   contents: read
 jobs:
   verify:
-    if: github.event_name == 'workflow_dispatch' || contains(fromJSON('["thrust-flight-evidence", "thrust-release-timing", "single-opening-flight", "pictured-flight-retry", "flight-retry-keys"]'), github.event.release.tag_name)
+    if: github.event_name == 'workflow_dispatch' || contains(fromJSON('["thrust-flight-evidence", "thrust-release-timing", "single-opening-flight", "pictured-flight-retry", "flight-retry-keys", "delayed-flight-retry"]'), github.event.release.tag_name)
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -19,6 +19,7 @@ jobs:
             /benchmarks/maze-control-clock/verify.py
             /benchmarks/crate-pushing/goal-check/roster.py
             /benchmarks/pictured-mining/stock/
+            /benchmarks/cavebots/scouting-order/confirmation/stock/
             /benchmarks/card-pairs/color-borders/game_film.py
       - uses: actions/setup-python@v6
         with:
@@ -32,7 +33,7 @@ jobs:
         if: github.event_name == 'workflow_dispatch' || github.event.release.tag_name == 'thrust-release-timing'
         run: python benchmarks/thrust-flight/release-timing/check_release.py "$RUNNER_TEMP/release-timing"
       - name: Install the video decoder
-        if: github.event_name == 'workflow_dispatch' || contains(fromJSON('["single-opening-flight", "pictured-flight-retry", "flight-retry-keys"]'), github.event.release.tag_name)
+        if: github.event_name == 'workflow_dispatch' || contains(fromJSON('["single-opening-flight", "pictured-flight-retry", "flight-retry-keys", "delayed-flight-retry"]'), github.event.release.tag_name)
         run: |
           if ! command -v ffmpeg; then
             sudo apt-get update -qq
@@ -47,3 +48,6 @@ jobs:
       - name: Rebuild the matched retry notebooks and count their photographed gates
         if: github.event_name == 'workflow_dispatch' || github.event.release.tag_name == 'flight-retry-keys'
         run: python benchmarks/thrust-flight/retry-keys/verify_keys.py "$RUNNER_TEMP/retry-keys"
+      - name: Verify the delayed retry qualification and selected notebook
+        if: github.event_name == 'workflow_dispatch' || github.event.release.tag_name == 'delayed-flight-retry'
+        run: python benchmarks/thrust-flight/retry-keys/qualification/verify_qualified.py "$RUNNER_TEMP/delayed-flight-retry"
