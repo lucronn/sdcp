@@ -289,3 +289,7 @@ The game printed **1:19.450** after the player reached green. The first green pa
 ## From the blocked April doorway to the finish screen
 
 Both notebooks faced the same wall. At 50.2 seconds the earlier one turned left. The revised one stepped right and saw a way through. The second excerpt shows the green exit and the game's printed time of **1:51.950**. The earlier notebook kept walking until the ten-minute limit. Both excerpts play at the organizer's original 20 frames per second. [Camera and timing record](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/center-doorway/doorway-and-finish.json) · [Both native runs](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/center-doorway/candidate-ubuntu-april.json) [Watch the game cameras](center-doorway/april-doorway-and-finish.mp4#t=0.1)
+
+## Checking the released maze notebook on native April
+
+The selected notebook timed out after ten minutes. Its camera saw green in 0 frames. It recorded 2 walks across 2 estimated locations. All 2,999 recorded decisions reproduced, with 0 missed slots and 0 action errors. [Full measurements](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/center-doorway/selected-ubuntu-april.json) · [Original game camera](https://github.com/lucronn/sdcp/releases/download/first-person-maze-practice/returning-width-april-ubuntu-51193374504.tar.zst) · [Native runner](https://github.com/lucronn/sdcp/actions/runs/51193374504)
