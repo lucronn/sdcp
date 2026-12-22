@@ -69,9 +69,11 @@ def play(project, kit, notebook, output, game, minutes, day, seed_salt=None, *, 
             pictures.mkdir()
             for key, jpeg in pending.items():
                 (pictures / (key + ".jpg")).write_bytes(jpeg)
-            (output / "pictures.json").write_text(
-                json.dumps(history, separators=(",", ":")) + "\n"
-            )
+            # Readers can open this manifest as soon as the capture is complete.
+            manifest = output / "pictures.json"
+            pending_manifest = output / "pictures.json.tmp"
+            pending_manifest.write_text(json.dumps(history, separators=(",", ":")) + "\n")
+            pending_manifest.replace(manifest)
 
 
 if __name__ == "__main__":
