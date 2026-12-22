@@ -3,3 +3,7 @@
 The notebook combines the released packed motion comparison with the steering that got three frogs home on the full July camera. The first full July game for this exact combination and the Ubuntu qualification are being measured. [Registered conditions](registration.md) · [Source patch and two steering tests](reader.patch) · [Notebook identities](builds.json)
 
 The released reader reproduced all 2,999 recorded moves of the earlier full July game. The combined notebook reproduced all 2,997, 448 and 449 recorded moves on the revised July, May and August cameras. An independent build produced the same notebook bytes, passed 649 tests and repeated all 2,093 moves from seven minefields. [Per-camera replay](originals.json) · [Replay script](originals.py) · [Prior minefields](previous-boards.json) · [First live game referee](live.py)
+
+## The faster river reader plays its own full July game
+
+The combined notebook filled **3 of 5 bays** on its first full July practice game. The camera confirmed the landings at 33.6, 173, 229 seconds. It answered 2,991 of 2,999 decisions, missed 8 and recorded 0 action errors. A second score from the publicly downloaded game and notebook reproduced these results. [Full scorecard](https://github.com/lucronn/sdcp/blob/main/benchmarks/moving-lanes/transfer/packed-onward/first-live-july.json) · [Original game](https://github.com/lucronn/sdcp/releases/download/moving-lanes-evidence/full-packed-onward-july.tar.zst)

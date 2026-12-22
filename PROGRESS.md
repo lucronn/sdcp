@@ -2,6 +2,14 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The faster river reader plays its own full July game
+
+The combined notebook filled **3 of 5 bays** on its first full July practice game. The camera confirmed the landings at 33.6, 173, 229 seconds. It answered 2,991 of 2,999 decisions, missed 8 and recorded 0 action errors. A second score from the publicly downloaded game and notebook reproduced these results. [Full scorecard](https://github.com/lucronn/sdcp/blob/main/benchmarks/moving-lanes/transfer/packed-onward/first-live-july.json) · [Original game](https://github.com/lucronn/sdcp/releases/download/moving-lanes-evidence/full-packed-onward-july.tar.zst)
+
+## Measuring a quarter turn in a first-person maze
+
+The player turned until three familiar views came back. On both the April maze and an unopened July maze, a full turn took **36 input frames**. That gave it a nine-frame quarter turn to check a side passage, walk through it and turn back. It recorded **11 estimated positions on April and 15 on July**. Both runs answered all 299 decisions. Neither found the green exit in one minute. [Watch the measured turn and the route it draws](benchmarks/first-person-maze/measuring-a-turn.mp4#t=0.1) · [Both original camera checks](benchmarks/first-person-maze/survey-results.json)
+
 ## Three frogs home on the July river
 
 At 90 seconds, both players had one frog home. On the full clock, the earlier player lost at 1:52. The revision chose a log that connected to the next lane and got frogs home at **2:53 and 3:49**, for **3 of 5**. Its game ended at 4:09. The revised run missed two of 2,999 decision slots and had zero action errors. [Watch the 12-second side-by-side](benchmarks/moving-lanes/transfer/onward-logs/the-next-log.mp4#t=0.1) · [Both full scorecards](benchmarks/moving-lanes/transfer/onward-logs/full-july.json) · [Original ten-minute games](https://github.com/lucronn/sdcp/releases/download/moving-lanes-evidence/full-onward-july.tar.zst)
