@@ -10,7 +10,7 @@ from types import SimpleNamespace
 SURVEY = "efa333054a6cf6d3301967b743b8fd4b0ea2939b8efd634aa215e0440461adb3"
 
 
-def trace(source, notebook, game):
+def trace(source, notebook, game, *, closed_views=None):
     pin = sha256(notebook.read_bytes()).hexdigest()
     known = {SURVEY}
     for name in ("distant-build.json","optics-build.json","original-strip-build.json","lookout-build.json","remembered-build.json","settled-build.json","rotation-build.json","return-build.json"):
@@ -53,7 +53,14 @@ def trace(source, notebook, game):
         recent = [(t,picture(key)) for t,key in packet["recent"]] if hasattr(explorer,"camera_checks") else ()
         obs = SimpleNamespace(elapsed_s=packet["seconds"], info=info, image=jpeg, last_action=turn["previous"],
                               frame=packet["frame"], held=packet["held"], frames=recent)
+        if closed_views is not None:
+            closed_before = set(explorer.closed)
+            bearing = explorer.facing
         assert route.decide(obs,game_thumbnail) == (turn["tool"], turn["params"]), packet["frame"]
+        if closed_views is not None and explorer.closed != closed_before:
+            for edge in sorted(explorer.closed - closed_before):
+                closed_views.append({"seconds": obs.elapsed_s, "frame": obs.frame, "image": packet["image"],
+                                     "point": list(explorer.point), "bearing": bearing, "edge": edge})
         state = explorer.phase if explorer.active else "fallback"
         if state != previous:
             changes.append({"seconds":obs.elapsed_s,"phase":state,"picture":packet["image"]})
