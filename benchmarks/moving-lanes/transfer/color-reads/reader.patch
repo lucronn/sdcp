@@ -1,0 +1,39 @@
+--- a/moving_lanes.py
++++ b/moving_lanes.py
+@@ -337,0 +338,9 @@
++def color_distance(pixels, reference):
++    """Largest channel difference from a learned RGB color in a picture band."""
++    red, green, blue = pixels.transpose(2, 0, 1)
++    red_delta = np.abs(red - float(reference[0]))
++    green_delta = np.abs(green - float(reference[1]))
++    blue_delta = np.abs(blue - float(reference[2]))
++    return np.maximum(np.maximum(red_delta, green_delta), blue_delta)
++
++
+@@ -479 +488 @@
+-            foreground = np.max(np.abs(band-self.player_color),axis=2)<44
++            foreground = color_distance(band, self.player_color) < 44
+@@ -486 +495 @@
+-            obj = np.max(np.abs(band[::2]-self.background[i]),axis=2) > 44
++            obj = color_distance(band[::2], self.background[i]) > 44
+@@ -516 +525 @@
+-        ys, xs = np.nonzero(np.max(np.abs(band-self.player_color), axis=2) < 44)
++        ys, xs = np.nonzero(color_distance(band, self.player_color) < 44)
+--- a/tests/test_moving_lanes.py
++++ b/tests/test_moving_lanes.py
+@@ -30,0 +31,15 @@
++    def test_painted_color_thresholds_match_on_every_channel_value(self):
++        from moving_lanes import color_distance
++        samples = np.arange(256, dtype=np.int16)
++        image = np.stack((samples, samples[::-1], np.roll(samples, 71)), axis=1)[None, :, :]
++        for center in (np.array([10, 45, 83]), np.array([255, 0, 44]),
++                       np.array([82.5, 123.0, 169.5])):
++            expected = np.max(np.abs(image - center), axis=2)
++            for band in (image, image[:, ::3]):
++                original = expected if band.shape == image.shape else expected[:, ::3]
++                np.testing.assert_array_equal(color_distance(band, center), original)
++        boundary = np.array([[[0, 0, 0], [44, 0, 0], [0, 44, 0], [0, 0, 44], [0, 0, 45]]])
++        distance = color_distance(boundary, np.zeros(3))
++        self.assertEqual((distance < 44).tolist(), [[True, False, False, False, False]])
++        self.assertEqual((distance > 44).tolist(), [[False, False, False, False, True]])
++

@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The same 1,347 moves with 25–40% less decision CPU
+
+I changed how the contest notebook compares the colors in a lane. Across three Frogger recordings it made every original move and read every open bay the same way. CPU time for 449 decisions fell from **7.2 to 5.4 seconds** on March, **7.4 to 4.4** on May and **7.6 to 5.1** on June. The games still ran on the same 90-second clock. [Measurements and source patch](benchmarks/moving-lanes/transfer/color-reads/) · [Watch the June game used in the comparison](benchmarks/moving-lanes/transfer/river-edges/two-on-unseen-traffic.mp4#t=0.1)
+
 ## Three frogs home on the course that stopped the player
 
 Logs covered most of the top river lane in the opening picture. The earlier player mistook wood for water and finished with zero frogs home. Checking the water at both edges let the revision land **3 of 5** at **12.0, 32.8 and 42.4 seconds**. On the earlier four-frog course it repeated every one of its 449 moves. [Watch the 15-second comparison](benchmarks/moving-lanes/transfer/river-edges/reading-the-water.mp4#t=0.1) · [Jump to the third landing](benchmarks/moving-lanes/transfer/river-edges/reading-the-water.mp4#t=13.8) · [Pictures, forecasts and scorecards](benchmarks/moving-lanes/transfer/river-edges/)

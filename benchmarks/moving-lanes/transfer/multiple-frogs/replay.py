@@ -5,9 +5,10 @@ from hashlib import sha256
 import json
 from pathlib import Path
 import sys
+from time import thread_time_ns
 
 
-def replay(source, kit, game):
+def replay(source, kit, game, *, decision_times=None):
     sys.path[:0] = [str(source.resolve()), str(kit.resolve())]
     from agent import Agent
     from gga.protocol import Observation
@@ -43,7 +44,12 @@ def replay(source, kit, game):
             last_action=turn["previous"],
             frame=packet["frame"],
         )
-        chosen = player.step(observation, None)
+        if decision_times is None:
+            chosen = player.step(observation, None)
+        else:
+            start = thread_time_ns()
+            chosen = player.step(observation, None)
+            decision_times.append(thread_time_ns() - start)
         if (chosen.tool, chosen.params) == (turn["tool"], turn["params"]):
             matches += 1
         elif first_difference is None:
