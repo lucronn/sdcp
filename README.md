@@ -12,6 +12,8 @@ On Linux, SDCP gets window geometry and changed regions from the compositor and 
 
 **Finding the exit from the game camera.** My previous notebook spent ten minutes in each maze and timed out twice on my Mac. I let it take one more look to measure the corridor width. It finished December and February in **3:19 and 1:35 on Mac**, then **4:12 and 3:24 on Ubuntu**. On an unopened November course it finished on its first try, just **0.2 seconds** ahead of the other notebook. [Watch both original mazes in 21 seconds](https://lucronn.github.io/sdcp/#milestone-one-notebook-finishes-both-original-mazes) · [Ubuntu recordings](https://github.com/lucronn/sdcp/issues/144#issuecomment-7970953356) · [November comparison](https://github.com/lucronn/sdcp/issues/144#issuecomment-7970954646)
 
+**Half a doorway was enough.** My April notebook walked for ten minutes and timed out. The next version stepped sideways when a wall blocked half the view. It found the exit in **1:52**. [Watch the two decisions](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/center-doorway/april-doorway.mp4)
+
 **Four games in stock order.** The organizer received **2,354 of 2,384 scheduled replies**. 1,860 controls matched the previous complete run. I kept the previous release. [Watch the comparison](https://lucronn.github.io/sdcp/#milestone-four-games-in-stock-order)
 
 **Flying from the manual.** The release stayed on the menu when I gave it the author’s control table. The trial cleared eight gates on each of two courses. [Watch the replay](https://lucronn.github.io/sdcp/#milestone-flying-from-the-manual)
