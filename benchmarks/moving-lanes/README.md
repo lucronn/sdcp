@@ -11,6 +11,12 @@ The two seeds and written briefs differed. At six lane centers, every visible sa
 
 The participant uses the written controls, identifies the small colored player and the stationary banks, and compares obstacle edges in two camera pictures to estimate how far a gap or floating platform moves during a hop. It requests one key at a time and reads the player position again. The game runs unchanged in the public practice organizer. [Upstream game](https://github.com/CodingTrain/Frogger/tree/ec7b2c6995bb89dcf63a84de4bfe09c137807f1a) · [Participant patch](reader.patch) · [Tests](test_moving_lanes.py)
 
+## The same crossing on Ubuntu
+
+On Ubuntu 24.04 the early candidate reached the far bank at **9.25 seconds** in each of the two layouts. The comparison release stayed on the starting bank in both. All four games delivered 149 of 149 turns. Across four other organizer games the players gave the same controls and received the same pictures on all 596 turns. The source suites passed 618 and 624 tests respectively, and the candidate ran through both notebook save layouts. The first hosted attempt stopped during browser setup on Ubuntu 26.04. These results are from its Ubuntu 24.04 rerun. [First attempt](https://github.com/lucronn/sdcp/actions/runs/51151417567) · [Ubuntu 24.04 run](https://github.com/lucronn/sdcp/actions/runs/51155835254) · [Scorecards](native-results.json)
+
+Extract the [original Linux games and save files](https://github.com/lucronn/sdcp/releases/download/moving-lanes-evidence/monochrome-ubuntu-originals.tar.zst) and run `python native.py /path/to/extracted-originals --check native-results.json`. The archive contains 13,369,195 bytes. [Archive checksum](native-archive.json)
+
 ## Reproduce the results
 
 A [second, independently written Frogger game](transfer/) tests whether the player can use the same skill on different artwork and traffic.

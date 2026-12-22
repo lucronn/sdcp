@@ -30,6 +30,8 @@ On the same 459-pixel Ubuntu board, the previous release stopped after opening *
 
 The released player stayed on the starting bank whenever it was visible. The candidate used consecutive game pictures to time its hops and reached the far bank in **8.85 seconds**. Both players answered every one of the 149 turns. A second viewport and different instructions produced the same crossing on the same traffic pattern. [Watch the 11-second comparison](benchmarks/moving-lanes/crossing-the-lanes.mp4#t=0.3) · [See the landing](benchmarks/moving-lanes/crossing-the-lanes.mp4#t=9) · [Original games and scorecards](benchmarks/moving-lanes/)
 
+The same early player crossed in **9.25 seconds on Ubuntu** at both screen sizes. Its comparison release stayed on the bank. Across four other games the two players returned the same controls and saw the same pictures on **596 of 596 turns**. Both notebook save layouts passed. [Linux scorecards](benchmarks/moving-lanes/native-results.json) · [Download the original Linux games](https://github.com/lucronn/sdcp/releases/download/moving-lanes-evidence/monochrome-ubuntu-originals.tar.zst)
+
 On a separately written Frogger game, the released player and that same candidate made all 149 moves identically. After adjusting how it reads moving cars and how long it waits between hops, the next player reached the **fourth traffic lane in 1.75 seconds**. The recording confirms no landing on the middle pavement or at the bridge. [Fourth-lane picture](benchmarks/moving-lanes/transfer/fourth-lane.jpg) · [Four first attempts and scoring method](benchmarks/moving-lanes/transfer/)
 
 ## Checking for the start screen after the game starts
