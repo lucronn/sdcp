@@ -1,0 +1,18 @@
+# Playing second in tic-tac-toe
+
+The previous contest notebook could play X. When the instructions assigned O, it stayed on the mark selector for the whole game. The candidate reads which side it has been assigned, checks the two pictured symbols, selects O and waits for the highlight to move. It considers a board move only once the picture shows a legal turn for its side.
+
+| Instructions | Previous notebook | Candidate |
+| --- | --- | --- |
+| One round as O, 960 × 800, 30 seconds | 0 moves | 1 draw at 10.7 seconds |
+| Multiple rounds as O, 440 × 760, 45 seconds | 0 moves | 4 draws; the fifth round was underway at the cutoff |
+
+In the first game, X took the center. At **4.6 seconds** the candidate played top middle to block a win down the middle column. It blocked two more winning moves and made no further clicks after the draw. On the smaller screen, the game displayed draws at 9.95, 20.0, 30.7 and 40.6 seconds. The last click in the unfinished round was accepted at the next decision; the camera ended before it showed the new O.
+
+The opponent, difficulty and game files were the same for the two notebooks. The organizer withheld the title and genre and supplied the camera, controls and written goal. January and April are fixed dates on the practice clock. The two registrations use different seeds and descriptions. [Game source](https://github.com/ramazancetinkaya/tictactoe/tree/df1837f5bd76d963f95328644b832daffd602895) · [First-attempt protocol](registration.md) · [Exact briefs](cases.json) · [Issue and frozen candidate](https://github.com/lucronn/sdcp/issues/139)
+
+## Verify or replay the games
+
+Extract the archived cameras to a directory and run `python verify.py /path/to/cameras` from this folder. The verifier checks all four JPEGs in each organizer packet against their recorded hashes. It joins the actual clicks to the pictured board, checks whose turn it was and reads the final position immediately before each result panel. An independent comparison of the three scoreboard digits checks which counter changed.
+
+Run `python film.py /path/to/cameras comparison.mp4` to render the original 20 Hz cameras side by side at normal game speed, sampled at 10 Hz. To reproduce live play with the upstream game and the organizer, use `python build.py /tmp/assigned-mark`, then `python play_case.py /tmp/assigned-mark wide`, `narrow` or `original` in place of `wide`. The comparison scripts use the organizer dependencies in the [hosted workflow](../../../.github/workflows/assigned-board-mark.yml).
