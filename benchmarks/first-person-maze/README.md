@@ -46,6 +46,8 @@ The revised notebook's **first live April run missed the 0.4-second decision**. 
 
 The next frozen trial accepts a later sequence of returning walls when the opening camera is delayed. It also checks corridor width using both side walls. The previous reader estimated a 0.503-unit gap in July's thumbnail. The gap disappeared in the full-size picture. Measuring the side walls instead gave **0.999, 0.999 and 0.987** units at 480, 720 and 1,000 pixels wide. Those units measure depth relative to the pictured wall height. [All measured photographs and dimensions](wall-widths.json) · [Source and tests](wall-projection.patch) · [August trial registration](https://github.com/lucronn/sdcp/issues/144#issuecomment-7968694052)
 
+At 27.4 seconds in the two original July games, both notebooks walked for six frames. The photographed wall grew from 46 to 51 pixels across five columns. At 28.0 seconds the earlier notebook turned left and the revised one turned right. The actual cameras diverged 0.3 seconds later. Repeating the older April trial reproduced the missed 0.4-second slot and its 45 right turns. [Five-column measurement and April repeat](distant-walk-july-check.json)
+
 ## Checking the original pixels on a distant return
 
 At 51.4 seconds in the optical April game, the player walked back out of a dead end. Across five adjacent columns the far wall grew from **24 to 27 pixels** in the original camera. Its central color stayed the same. At thumbnail resolution the player treated the view as stationary and abandoned its route at 52.2 seconds.
