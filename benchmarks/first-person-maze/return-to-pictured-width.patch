@@ -1,0 +1,69 @@
+--- a/corridor.py
++++ b/corridor.py
+@@ -329 +329 @@
+-def returning_spacing(spacings, period):
++def returning_spacing(spacings, period, views=None):
+@@ -333,2 +333,3 @@
+-    pairs = [(a, b) for a, b in zip(spacings, spacings[period:])
+-             if a is not None and b is not None and min(a,b) > 0]
++    pairs = [(a, b) for i, (a, b) in enumerate(zip(spacings, spacings[period:]))
++             if a is not None and b is not None and min(a,b) > 0
++             and (views is None or same_bearing(views[i], views[i+period]))]
+@@ -338,0 +340,9 @@
++
++
++def next_two_wall_view(spacings, period):
++    """Locate the next sample at which a photographed two-wall view could return."""
++    current = len(spacings) - 1
++    if not period or current < period:
++        return None
++    return next((i+period for i in range(current-period+1, current+1)
++                 if spacings[i] is not None and spacings[i] > 0), None)
+@@ -554,0 +565,3 @@
++        self.width_probe_target = None
++        self.width_probe_period = None
++        self.extra_width_looks = 0
+@@ -687 +700 @@
+-            period = rotation_period(self.views)
++            period = self.width_probe_period or rotation_period(self.views)
+@@ -697,0 +711,2 @@
++                if self.width_probe_target is not None and len(self.views)-1 >= self.width_probe_target:
++                    return self.fallback()
+@@ -705 +720 @@
+-                spacing = returning_spacing(self.aligned_spacings, period)
++                spacing = returning_spacing(self.aligned_spacings, period, self.views)
+@@ -707,0 +723,8 @@
++                current = len(self.views) - 1
++                if (self.corridor_width is None and self.width_probe_target is None
++                        and pictured_width(1., self.scales[-period:]) is not None):
++                    self.width_probe_target = next_two_wall_view(self.aligned_spacings, period)
++                    self.width_probe_period = period if self.width_probe_target is not None else None
++                if self.corridor_width is None and self.width_probe_target is not None and current < self.width_probe_target:
++                    self.extra_width_looks += 1
++                    return self.pulse(obs, "ArrowRight", self.scan_frames)
+--- a/tests/test_corridor.py
++++ b/tests/test_corridor.py
+@@ -349,0 +350,23 @@
++
++
++    def test_scan_can_reach_a_missing_width_after_measuring_its_period(self):
++        spacings=[None]*15
++        spacings[3]=1.528
++        self.assertEqual(corridor.next_two_wall_view(spacings,12),15)
++        self.assertIsNone(corridor.next_two_wall_view([None]*15,12))
++        self.assertIsNone(corridor.next_two_wall_view(spacings[:10],12))
++
++    def test_return_target_is_at_most_one_measured_revolution(self):
++        spacings=[None]*16
++        spacings[-1]=1.5
++        self.assertEqual(corridor.next_two_wall_view(spacings,12),27)
++        spacings[-4]=1.6
++        self.assertEqual(corridor.next_two_wall_view(spacings,12),24)
++
++
++    def test_equal_wall_slopes_must_come_from_a_matching_view(self):
++        import numpy as np
++        lit=(np.full(41,.4),np.full((41,3),180,dtype=np.int16))
++        other=(np.full(41,.6),np.full((41,3),45,dtype=np.int16))
++        self.assertIsNone(corridor.returning_spacing([1.5,None,1.5],2,[lit,lit,other]))
++        self.assertEqual(corridor.returning_spacing([1.5,None,1.5],2,[lit,other,lit]),1.5)
