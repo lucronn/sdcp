@@ -1,0 +1,226 @@
+--- a/agent.py
++++ b/agent.py
+@@ -6273,6 +6273,16 @@
+                          'y': round(y * obs.info['height'] / image.height)}
+ 
+ 
++def flash_start(controls, goal):
++    controls, goal = controls.lower(), goal.lower()
++    if "flash" not in controls and "flash" not in goal:
++        return None
++    if not re.search(r"\b(?:sequence|pattern)\b", goal) or not re.search(r"\b(?:repeat|copy|reproduce)\b", goal):
++        return None
++    start = re.search(r"\b(?:click|tap) (?:the )?(red|yellow|green|blue) pad to (?:begin|start)\b", controls)
++    return start.group(1) if start else None
++
++
+ class UnfamiliarGame:
+     def __init__(self):
+         self.brief = None
+@@ -6293,6 +6303,9 @@
+ 
+     def configure(self, controls, goal):
+         self.brief = controls, goal
++        from flash_sequence import FlashSequence
++        start_color = flash_start(controls, goal)
++        self.flash = FlashSequence(start_color) if start_color else None
+         from minefield import Minefield, minefield_rules
+         self.minefield = Minefield() if minefield_rules(controls, goal) else None
+         from card_pairs import pair_controls
+@@ -6458,6 +6471,8 @@
+             self.confirmed_title = False
+             self.start_attempts = 0
+             self.next_look = now
++        if self.flash:
++            return self.flash.decide(obs)
+         if self.crates:
+             return self.crates.decide(obs)
+         if self.minefield:
+@@ -6737,7 +6752,7 @@
+             race = race_action(obs, self.race_scroll, require_match=True)
+             if race is not None:
+                 return race
+-        if ordered_rule(controls, goal) or toggle_goal(controls, goal) is not None:
++        if flash_start(controls, goal) or ordered_rule(controls, goal) or toggle_goal(controls, goal) is not None:
+             return Action(*self.unfamiliar.decide(obs))
+         if possible_bloom_game(controls, goal):
+             dungeon_action = self.dungeon.step(obs, require_match=True)
+--- a/build_submission.py
++++ b/build_submission.py
+@@ -31,6 +31,7 @@
+     thrust = Path(__file__).with_name('thrust_flight.py').read_text(encoding='utf-8')
+     paddle = Path(__file__).with_name('paddle.py').read_text(encoding='utf-8')
+     pairs = Path(__file__).with_name('card_pairs.py').read_text(encoding='utf-8')
++    flashes = Path(__file__).with_name('flash_sequence.py').read_text(encoding='utf-8')
+     mines = Path(__file__).with_name('minefield.py').read_text(encoding='utf-8')
+     digit_fonts = Path(__file__).with_name('numbered_tile_fonts.py').read_text(encoding='utf-8')
+     crates = Path(__file__).with_name('crate_puzzle.py').read_text(encoding='utf-8')
+@@ -73,6 +74,7 @@
+             code_cell('thrust-flight', '%%writefile thrust_flight.py\n' + thrust),
+             code_cell('paddle', '%%writefile paddle.py\n' + paddle),
+             code_cell('card-pairs', '%%writefile card_pairs.py\n' + pairs),
++            code_cell('flash-sequence', '%%writefile flash_sequence.py\n' + flashes),
+             code_cell('minefield', '%%writefile minefield.py\n' + mines),
+             code_cell('numbered-tile-fonts', '%%writefile numbered_tile_fonts.py\n' + digit_fonts),
+             code_cell('crate-puzzle', '%%writefile crate_puzzle.py\n' + crates),
+--- /dev/null
++++ b/flash_sequence.py
+@@ -0,0 +1,158 @@
++"""Remember an expanding sequence of colored lights from the organizer camera."""
++from io import BytesIO
++from statistics import median
++
++from PIL import Image
++
++HUES = {"red": 0, "yellow": 40, "green": 86, "blue": 167}
++WAIT = ("skip", {})
++
++
++def thumbnail(jpeg):
++    with Image.open(BytesIO(jpeg)) as source:
++        source.draft("RGB", (100, 100))
++        source.thumbnail((140, 140), Image.Resampling.BILINEAR)
++        return source.convert("HSV")
++
++
++def find_pads(image):
++    width, height = image.size
++    margin = height // 6
++    buckets = {name: [] for name in HUES}
++    hues = {}
++    for name, center in HUES.items():
++        hues.update({(center + offset) % 256: name for offset in range(-20, 21)})
++    strip = image.crop((0, margin, width, height - margin))
++    data = strip.get_flattened_data() if hasattr(strip, "get_flattened_data") else strip.getdata()
++    for i, (hue, saturation, value) in enumerate(data):
++        name = hues.get(hue)
++        if name and saturation > 90 and value > 80:
++            buckets[name].append((i % width, i // width + margin))
++    points = {}
++    for name, pixels in buckets.items():
++        if len(pixels) < width * height / 100:
++            return {}
++        xs, ys = zip(*pixels)
++        point = int(median(xs)), int(median(ys))
++        hue, sat, val = image.getpixel(point)
++        if hues.get(hue) != name or sat <= 90 or val <= 80:
++            return {}
++        points[name] = point
++    return points
++
++
++class FlashSequence:
++    def __init__(self, start_color):
++        self.start_color = start_color
++        self.phase = "calibrate"
++        self.pads = {}
++        self.levels = {}
++        self.frame_size = None
++        self.previous_frame = None
++        self.last_jpeg = self.last_levels = None
++        self.quiet_since = None
++        self.lit = ()
++        self.opening_color = None
++        self.previous_round = ()
++        self.observed = []
++        self.remaining = []
++        self.await_receipt = False
++        self.sent_color = None
++        self.saw_echo = False
++
++    def read_lights(self, jpeg):
++        if jpeg == self.last_jpeg:
++            return self.last_levels
++        pic = thumbnail(jpeg)
++        if self.frame_size and pic.size != self.frame_size:
++            self.phase = "stopped"
++            return ()
++        if not self.pads:
++            self.pads = find_pads(pic)
++        if not self.pads:
++            return ()
++        self.frame_size = pic.size
++        lit = []
++        for name, (x, y) in self.pads.items():
++            value = pic.getpixel((x, y))[2]
++            low, high = self.levels.get(name, (value, value))
++            low, high = min(low, value), max(high, value)
++            self.levels[name] = low, high
++            if high - low >= 30 and value > (low + high) / 2:
++                lit.append(name)
++        self.last_jpeg, self.last_levels = jpeg, tuple(lit)
++        return self.last_levels
++
++    def observe(self, seconds, lights):
++        if lights:
++            self.quiet_since = None
++        elif self.quiet_since is None:
++            self.quiet_since = seconds
++        if self.phase == "opening" and lights:
++            self.opening_color = lights[0] if len(lights) == 1 else None
++        elif self.phase == "echo":
++            if lights == (self.sent_color,):
++                self.saw_echo = True
++            elif lights and self.saw_echo:
++                self.phase = "stopped"
++            elif not lights and self.saw_echo:
++                self.phase = "play" if self.remaining else "listen"
++        elif self.phase == "listen" and lights and lights != self.lit:
++            if len(lights) != 1:
++                self.phase = "stopped"
++            else:
++                self.observed.append(lights[0])
++                prefix = tuple(self.observed[:len(self.previous_round)])
++                if prefix != self.previous_round[:len(prefix)] or len(self.observed) > len(self.previous_round) + 1:
++                    self.phase = "stopped"
++        self.lit = lights
++
++    def click(self, name, info):
++        self.await_receipt = True
++        x, y = self.pads[name]
++        width, height = self.frame_size
++        return "click", {"x": round((x + .5) * info["width"] / width),
++                         "y": round((y + .5) * info["height"] / height)}
++
++    def receipt(self, ack):
++        if self.await_receipt:
++            self.await_receipt = False
++            if ack.get("tool") != "click" or ack.get("ok") is not True or any(
++                ack.get(k) for k in ("error", "dropped", "replaced", "notice")
++            ):
++                self.phase = "stopped"
++
++    def decide(self, obs):
++        self.receipt(obs.last_action or {})
++        if self.phase == "stopped":
++            return WAIT
++        for seconds, jpeg in (*getattr(obs, "history", ()), *obs.frames):
++            frame = round(seconds * obs.info["fps"])
++            if self.previous_frame is not None:
++                if frame <= self.previous_frame:
++                    continue
++                if frame != self.previous_frame + 1 and self.phase != "calibrate":
++                    self.phase = "stopped"
++                    return WAIT
++            self.previous_frame = frame
++            self.observe(seconds, self.read_lights(jpeg))
++        now = obs.elapsed_s
++        if self.phase == "calibrate" and self.pads and now >= 1 and all(
++            high - low >= 30 for low, high in self.levels.values()
++        ):
++            self.phase = "opening"
++            self.opening_color = None
++            return self.click(self.start_color, obs.info)
++        if self.quiet_since is not None and now - self.quiet_since >= .35:
++            if self.phase == "opening" and self.opening_color:
++                self.observed = [self.opening_color]
++            if self.phase in ("opening", "listen") and len(self.observed) == len(self.previous_round) + 1:
++                self.previous_round = tuple(self.observed)
++                self.remaining, self.observed = self.observed, []
++                self.phase = "play"
++        if self.phase == "play":
++            self.sent_color = self.remaining.pop(0)
++            self.saw_echo = False
++            self.phase = "echo"
++            return self.click(self.sent_color, obs.info)
++        return WAIT
