@@ -1,0 +1,104 @@
+--- a/moving_lanes.py
++++ b/moving_lanes.py
+@@ -143,10 +143,36 @@
+     return lanes
+
+
+-def next_hop(board, lanes, step, delay, uncertainty=0., *, aim_for_opening=False):
++def disconnected_logs(board, lanes, sample_time, next_hop_time, row=None):
++    """Find visible logs that drift alongside a gap in the following water lane."""
++    row = board.row if row is None else row
++    if sample_time <= 0 or row < 2:
++        return ()
++    home, target, beyond = lanes[row], lanes[row - 1], lanes[row - 2]
++    if any(lane.kind != 'water' for lane in (home, target, beyond)):
++        return ()
++    relative = beyond.speed - target.speed
++    if (home.speed * target.speed >= 0 or target.speed * beyond.speed <= 0
++            or abs(relative) * sample_time > 1.000001):
++        return ()
++    # One measured pixel of relative motion may be camera rounding. Compare the
++    # two visible spans in the target log's coordinates at the following hop.
++    width = .30 * board.pitch
++    offset = relative * next_hop_time
++    next_spans = [(a + offset, b + offset) for a, b in beyond.spans if b - a >= width]
++    if not next_spans:
++        return ()
++    return tuple((a, b) for a, b in target.spans if b - a >= width
++                 and not any(min(b, right) - max(a, left) >= width for left, right in next_spans))
++
++
++def next_hop(board, lanes, step, delay, uncertainty=0., *, aim_for_opening=False, sample_time=0.):
+     if board.row == 0:
+         return None
+     width = board.pitch
++    horizon = 5
++    disconnected = {row - 1: spans for row in range(2, min(len(lanes), board.divider + 1))
++                    if (spans := disconnected_logs(board, lanes, sample_time, delay + step, row))}
+     aim = None
+     if aim_for_opening and board.goals:
+         leftmost = min(board.goals)
+@@ -158,7 +184,7 @@
+     # Keep distinct reachable positions as the banks and moving rafts change.
+     paths = [(board.row, board.x, 0., None)]
+     directions = ((-1, 0), (0, 0), (0, -1), (0, 1), (1, 0))
+-    for depth in range(5):
++    for depth in range(horizon):
+         following = {}
+         for row, x, total, first in paths:
+             for direction in directions:
+@@ -186,6 +212,12 @@
+                         or max(landing, final_x) > board.width - width * .48):
+                     continue
+                 result = total + (board.row - dest) * 3 - abs(dx) * .12
++                if dest in disconnected:
++                    on_log = landing - lane.speed * start
++                    if any(a <= on_log < b for a, b in disconnected[dest]):
++                        # This log gained a row but has no pictured way forward.
++                        # A reachable counter-moving lane can bring a new choice.
++                        result -= 3 + .12
+                 if aim is not None:
+                     result += 3 * (abs(board.x - aim) - abs(final_x - aim)) / width
+                 result += min(1., (margin - minimum) / width) * .08
+@@ -626,7 +658,8 @@
+         if direction is None:
+             occupied = self.painted and len(board.goals) < len(self.painted.goals)
+             direction = next_hop(board, lanes, step, delay, uncertainty,
+-                                 aim_for_opening=occupied and board.row <= board.divider)
++                                 aim_for_opening=occupied and board.row <= board.divider,
++                                 sample_time=seconds if self.painted else 0.)
+         if direction in self.keys:
+             if self.painted:
+                 self.last_hop = obs.elapsed_s
+--- a/tests/test_moving_lanes.py
++++ b/tests/test_moving_lanes.py
+@@ -28,6 +28,29 @@
+
+
+ class CrossingFromPictures(unittest.TestCase):
++    def test_choose_a_log_with_an_onward_landing_in_either_direction(self):
++        for sign in (1, -1):
++            def span(a, b):
++                return (a, b) if sign == 1 else (200-b, 200-a)
++
++            board = Board(0, 0, 20, 200, 100 + 10*sign, 3, 4, (), None, None, ((0, 200),))
++            lanes = [Lane('goal', 0, [(0, 200)]), Lane('water', 15*sign, [span(15, 45)]),
++                     Lane('water', 15*sign, [span(75, 145)]),
++                     Lane('water', -15*sign, [span(20, 180)]), Lane('bank', 0, [(0, 200)])]
++            self.assertEqual(next_hop(board, lanes, .4, .2), (-1, 0))
++            self.assertEqual(next_hop(board, lanes, .4, .2, sample_time=.15), (0, 0))
++            lanes[1].spans = [span(80, 140)]
++            self.assertEqual(next_hop(board, lanes, .4, .2, sample_time=.15), (-1, 0))
++
++    def test_unknown_or_differently_moving_water_does_not_imply_a_dead_end(self):
++        from moving_lanes import disconnected_logs
++        board = Board(0, 0, 20, 200, 110, 3, 4, (), None, None)
++        lanes = [Lane('bank', 0, []), Lane('water', 15, []),
++                 Lane('water', 15, [(75, 145)]), Lane('water', -15, [(20, 180)])]
++        for speed, spans in [(15, []), (15, [(0, 1)]), (-15, [(15, 45)]), (45, [(15, 45)])]:
++            lanes[1] = Lane('water', speed, spans)
++            self.assertEqual(disconnected_logs(board, lanes, .15, .6), ())
++
+     def test_painted_color_thresholds_match_on_every_channel_value(self):
+         from moving_lanes import color_distance
+         samples = np.arange(256, dtype=np.int16)

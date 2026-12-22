@@ -2,6 +2,14 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The same picture, two different finishes
+
+Both players got four frogs home on the March course. At **85.8 seconds** the earlier player went up and the revised player went left. The revised player filled the last bay at **116.8 seconds**. The earlier game ended at **130.65 seconds** with one bay empty. The two cameras match for the first 1,720 pictures. [Watch the 13-second comparison](benchmarks/moving-lanes/transfer/open-bays/full-clock/the-fifth-frog.mp4#t=0.1) · [Jump to the fifth landing](benchmarks/moving-lanes/transfer/open-bays/full-clock/the-fifth-frog.mp4#t=9) · [Originals and scorecard](benchmarks/moving-lanes/transfer/open-bays/full-clock/)
+
+The faster build also won its own first live May game, filling the fifth bay at **86.4 seconds** and answering **449 of 449** turns. Its first game took 11.4 seconds longer than the earlier May win. Their first different move came at 12.8 seconds. [Live scorecard](benchmarks/moving-lanes/transfer/open-bays/combined/first-live-may.json) · [Fifth frog home](benchmarks/moving-lanes/transfer/open-bays/combined/fifth-home.jpg)
+
+On July’s original camera a new revision steps back to a different log at **47.4 seconds**, where the previous player waits. It preserved every move on the May winning recording. First games on July, May and unseen August are registered. [Source, replay measurements and live comparison](benchmarks/moving-lanes/transfer/onward-logs/)
+
 ## Five frogs home in 75 seconds
 
 On the May course the previous player filled three bays. The revised player steered toward the two empty bays on the left and filled all five. The camera showed **You Win! at 75.0 seconds**. It received 448 of 449 turns. The fifth frog’s trip is visible through all eleven rows. [Watch the 12-second side-by-side](benchmarks/moving-lanes/transfer/open-bays/five-frogs-home.mp4#t=0.1) · [Jump to the win](benchmarks/moving-lanes/transfer/open-bays/five-frogs-home.mp4#t=11) · [Pictures, inputs and first attempts](benchmarks/moving-lanes/transfer/open-bays/)

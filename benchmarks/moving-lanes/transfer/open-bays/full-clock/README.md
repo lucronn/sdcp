@@ -1,0 +1,7 @@
+# The fifth frog on the March course
+
+Both players got four frogs home at exactly the same times. At **85.8 seconds** they saw the same picture. The earlier player went up. The revised player went left. It reached the last open bay at **116.8 seconds**. The earlier player stayed on four until **Game Over at 130.65 seconds**. [Watch both finishes](the-fifth-frog.mp4) · [Fifth landing](fifth-landing.jpg)
+
+The two cameras agree on all **1,720 opening pictures**. The fifth frog’s route is visible through all eleven rows in 685 consecutive pictures. Two consecutive win screens show all five frogs. The organizer delivered 2,998 of 2,999 turns to the revised player. Its only missed turn was at 559.6 seconds, after the win. No action errors were recorded. [Scorecard](result.json) · [First game registration](https://github.com/lucronn/sdcp/issues/143#issuecomment-7966692291)
+
+Extract both archives into one directory. From the parent of this folder, run `python full_march.py /path/to/full-march-edge /path/to/full-march-steering` to reproduce the scorecard. To make the film, run `python film.py /path/to/full-march-edge /path/to/full-march-steering output.mp4` from this folder. [Earlier original game](https://github.com/lucronn/sdcp/releases/download/moving-lanes-evidence/march-full-clock.tar.zst) · [Revised original game](https://github.com/lucronn/sdcp/releases/download/moving-lanes-evidence/march-full-steering.tar.zst) · [Revised archive checksum](archive.json)
