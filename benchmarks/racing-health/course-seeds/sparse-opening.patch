@@ -1,0 +1,69 @@
+--- a/practice_notebook.py
++++ b/practice_notebook.py
+@@ -702,14 +702,21 @@
+ 
+ 
+ def pictured_racing_opening(folder, turns):
+-    """Identify the orange road geometry at fixed offsets after the first pictured start."""
++    """Read the original three views first, then try later views when needed."""
++    short = (12, 28, 44)
++    result = _racing_window(folder, turns, short)
++    if result is not None:
++        return result
++    return _racing_window(folder, turns, short + (60, 76, 92, 108))
++
++
++def _racing_window(folder, turns, offsets):
+     from io import BytesIO
+     from PIL import Image
+     from agent import component_boxes, race_colors, track_image
+     from race_score import read_race_score
+ 
+     start = next((i for i, t in enumerate(turns) if t.get('race_screen') == 'racing'), None)
+-    offsets = (12, 28, 44)
+     if not start or start + offsets[-1] // 4 >= len(turns):
+         return None
+     window = turns[start-1:start + offsets[-1] // 4 + 1]
+@@ -752,7 +759,7 @@
+             sample['obstacles'] = boxes
+         samples.append(sample)
+     shapes = [s['obstacles'] for s in samples[2:]]
+-    if sum(map(len, shapes)) < 5 or sum(bool(boxes) for boxes in shapes) < 2 or shapes[0] == shapes[1] == shapes[2]:
++    if sum(map(len, shapes)) < 5 or sum(bool(boxes) for boxes in shapes) < 2 or all(shape == shapes[0] for shape in shapes):
+         return None
+     layout = json.dumps(shapes, separators=(',', ':')).encode()
+     return dict(layout_sha256=hashlib.sha256(layout).hexdigest(), viewport=list(viewport),
+--- a/tests/test_racing_opening.py
++++ b/tests/test_racing_opening.py
+@@ -29,7 +29,7 @@
+     def picture(self,frame,*,shift=0,elsewhere=False,clear=False,size=(256,256)):
+         im=Image.new('RGB',size,(20,20,20) if frame==8 else (255,221,174))
+         brush=ImageDraw.Draw(im)
+-        if frame in (24,40) and not clear:
++        if frame in (24,40,72,88) and not clear:
+             for x in (45,87,135):
+                 brush.rectangle((x+shift,frame+9,x+shift+9,frame+19),fill=(236,145,0))
+         if elsewhere:
+@@ -52,6 +52,22 @@
+         self.picture(40,shift=7)
+         self.assertNotEqual(a['layout_sha256'],self.read()['layout_sha256'])
+ 
++    def test_sparse_opening_requires_real_later_obstacles(self):
++        self.picture(24, clear=True)
++        self.picture(40, clear=True)
++        self.turns.extend(dict(frame=f, seconds=f/20, race_screen='racing', race_score=1)
++                          for f in range(60, 124, 4))
++        for frame in (72, 88, 104, 120):
++            self.picture(frame, clear=True)
++        self.assertIsNone(self.read())
++        self.picture(72)
++        self.picture(88)
++        result = self.read()
++        self.assertEqual([s['frame'] for s in result['samples']], [24,40,56,72,88,104,120])
++        self.assertEqual([len(s['obstacles']) for s in result['samples']], [0,0,0,3,3,0,0])
++        self.turns[(84-8)//4]['previous'] = {'dropped': ['late']}
++        self.assertIsNone(self.read())
++
+     def test_corruption_dimensions_and_sparse_pictures(self):
+         self.picture(40,size=(258,256))
+         self.assertIsNone(self.read())

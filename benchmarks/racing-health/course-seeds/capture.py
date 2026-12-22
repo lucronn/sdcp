@@ -18,6 +18,7 @@ from prepare import fetch, stage_kit, verified
 
 DOWNLOAD = 'https://github.com/lucronn/sdcp/releases/download/'
 PACKAGE = '14a4de5a8d884b915c0cffa5a053c3c676dbdab93b4d709a74bdd090276a5e94'
+UPDATED = '4f2ec34f1235a90a209c36093c6d716a64d8a014cc612b576e3c997eef2f1d03'
 RUNS = [('stock', None), ('layout-a', 314159), ('layout-b', 271828), ('repeat-a', 314159)]
 
 
@@ -25,7 +26,7 @@ def digest(path):
     return sha256(path.read_bytes()).hexdigest()
 
 
-def prepare(root):
+def prepare(root, *, sparse=False):
     root.mkdir(parents=True)
     kit = root / 'kit'
     pins = json.loads((HOSTED / 'inputs.json').read_bytes())
@@ -35,8 +36,8 @@ def prepare(root):
     parent = root / 'parent.tar.gz'
     parent.write_bytes(verified(fetch(DOWNLOAD+'linux-racing-scoreboard/practice-source.tar.gz'), BASE, 'practice parent'))
     package = root / 'practice-source.tar.gz'
-    build(parent, package)
-    assert digest(package) == PACKAGE
+    build(parent, package, sparse=sparse)
+    assert digest(package) == (UPDATED if sparse else PACKAGE)
     src = root / 'source'
     with tarfile.open(package) as tar:
         tar.extractall(src, filter='data')
@@ -48,7 +49,8 @@ def prepare(root):
         subprocess.run([sys.executable, '-m', 'unittest', 'discover', '-s', 'tests'], cwd=src,
                        env={**os.environ,'PYTHONPATH':str(kit)}, stdout=log, stderr=subprocess.STDOUT, check=True)
     log = (root/'package-tests.log').read_text()
-    assert 'skipped' not in log and 'Ran 549 tests' in log and log.rstrip().endswith('OK')
+    expected = 550 if sparse else 549
+    assert 'skipped' not in log and f'Ran {expected} tests' in log and log.rstrip().endswith('OK')
     return pins
 
 
