@@ -12,3 +12,13 @@ On the same 90-second Frogger practice course, both notebooks got the first frog
 The first 329-frame crossing was identical. The next three arrivals each have an unbroken camera track through all eleven rows, ending with a frog in a new bay and the next frog on the starting bank. The leftmost bay was still open when the clock ran out. The movie keeps both clocks synchronized and runs each of its three excerpts at real speed. [Earlier scorecard](old-march-90.json) · [Revised scorecard](new-march-90.json) · [Camera referee](score.py)
 
 The revision passed 639 source tests. It made the same 298 decisions on the two earlier monochrome recordings. The first decision it changed on the March recording was to move right at 27.0 seconds. The source patch rebuilds the exact practice notebook from the combined Minesweeper release. Its SHA-256 is `606f0474e4accfd4213e1a177a0223f3d48c4cf753783e0caec575198125bda3`. [Reader and tests](reader.patch) · [Release source](https://github.com/lucronn/sdcp/releases/download/combined-minefield-reader/practice-source.tar.gz) · [Fresh-course registration](https://github.com/lucronn/sdcp/issues/143#issuecomment-7965723924)
+
+## The fresh course
+
+The same two notebooks played a new 90-second course. All four road lanes looked different before the first move. Both players reached river lane four and finished with **0 of 5 bays**. The earlier player received 448 of 449 turns. The revision answered all 449 and skipped its extra turn at 82.8 seconds. All 448 shared decisions and all 1,792 shared camera pictures were identical. The camera shows *Game Over* at 83.05 seconds. [Earlier scorecard](old-may-90.json) · [Revised scorecard](new-may-90.json) · [Original game-over picture](fresh-game-over.jpg)
+
+The archive contains both notebooks, the four original organizer reports, Parquet outputs, controls, and every delivered camera picture. After extracting it, run the following command from this directory with Python 3.12, NumPy and Pillow. [Download the four games](https://github.com/lucronn/sdcp/releases/download/moving-lanes-evidence/multiple-frogs-90s.tar.zst) · [Size and SHA-256](archive.json)
+
+```sh
+python pairs.py /path/to/extracted-archive --check paired-results.json
+```
