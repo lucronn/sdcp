@@ -133,7 +133,7 @@ class Crossings:
         self.tracks = active
 
 
-def check(root, case, role, notebook, *, folder=None):
+def check(root, case, role, notebook, *, folder=None, course=None):
     if folder is None:
         folder = root / (case + "-" + role)
     packets = json.loads((folder / "pictures.json").read_bytes())
@@ -149,7 +149,7 @@ def check(root, case, role, notebook, *, folder=None):
         saved == practice["gateway_row"] and saved["score"] == game["normalized_score"]
     )
     assert practice["notebook_sha256"] == notebook
-    cfg = PROTOCOL["cases"][case]
+    cfg = PROTOCOL["cases"][case] if course is None else course
     assert (
         practice["practice_date"] == cfg["day"]
         and practice["practice_seed_salt"] == cfg["salt"]

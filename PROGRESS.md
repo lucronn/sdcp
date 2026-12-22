@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Ten pixels below the rim
+
+I tried aiming closer to the middle of the screen so the plane would have room to reach the next gate. On October’s course it aimed **42 pixels higher** at the first opening and crashed at **10.95 seconds**. The released pilot cleared five gates and lasted 31.2 seconds. I kept it. [Watch both flights](benchmarks/thrust-flight/single-opening/ten-pixels.mp4) · [See the first different move](benchmarks/thrust-flight/single-opening/ten-pixels.mp4#t=1.65) · [Pause one frame before impact](benchmarks/thrust-flight/single-opening/ten-pixels.mp4#t=9.8)
+
+The trial had 170 more decisions after Game Over. The screen said “Press Space to retry.” It never pressed Space. [Scorecards, original pictures and controls](benchmarks/thrust-flight/single-opening/) · [Registered comparison](https://github.com/lucronn/sdcp/issues/117) · [Full released flight](https://github.com/lucronn/sdcp/releases/download/single-opening-flight/october-released-flight.mp4) · [Full trial flight](https://github.com/lucronn/sdcp/releases/download/single-opening-flight/october-trial-flight.mp4)
+
 ## One game at a time in the mine
 
 The first August comparison missed two turns. I ran the same notebooks one at a time. In ten minutes on August’s map the trial dug **94 blocks** and bought **10 buildings**. The released player dug 72 and bought 3. On July’s map the trial dug 19 blocks to the release’s 16. Each bought 3 buildings. [Watch the side-by-side](benchmarks/cavebots/scouting-order/confirmation/one-game-at-a-time.mp4) · [See the totals](benchmarks/cavebots/scouting-order/confirmation/one-game-at-a-time.mp4#t=29.5)

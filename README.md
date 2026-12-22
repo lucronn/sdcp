@@ -10,6 +10,8 @@ I’m building a faster way for an AI agent to use a desktop. A model can spend 
 
 On Linux, SDCP gets window geometry and changed regions from the compositor and requests pixels when it needs to read an area. In a game that supplies only screenshots, a local reader measures what’s visible in the frame. In the racing comparison, GPT chooses the controls. In the maze and mining demos, the competition notebook chooses them with rules you can check against the replay.
 
+**Ten pixels below the rim.** I tried saving room for the sixth gate. The trial hit the first one in 10.95 seconds. The released pilot cleared five. [Watch the two flights](https://lucronn.github.io/sdcp/#milestone-ten-pixels-below-the-rim)
+
 **One game at a time in the mine.** In ten minutes on August’s map the trial dug **94 blocks** and bought **10 buildings**. The released player dug 72 and bought 3. On July’s map the trial dug 19 blocks to the release’s 16. Each bought 3 buildings. I released the scouting change. [Watch the games](https://lucronn.github.io/sdcp/#milestone-one-game-at-a-time-in-the-mine)
 
 **Four ten-minute games in the mine.** On the August map the trial dug **94 blocks** and bought **10 buildings**. The released player dug 71 and bought three. On the November map both dug 104 and bought 15. On the August map, the released player answered 2,997 of 2,999 scheduled turns. I kept the released notebook. The test required a complete record from each game. [Watch the games and inspect the missing pictures](https://lucronn.github.io/sdcp/#milestone-four-ten-minute-games-in-the-mine)
