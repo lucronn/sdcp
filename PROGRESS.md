@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Four public games with their names withheld
+
+I ran the same contest notebook twice on the Mac, once with the public game names and once without them. The instructions and pictures stayed available. All **596 controls and 596 decision pictures matched**. Both runs scored 171 in the race and 20 in the maze, showed at least 29 seconds on the Cavebots battle clock and earned $540 in the space game. The reverse-order test on a fresh Linux seed is running. [Watch all four games side by side](benchmarks/stock-brief-only/with-and-without-names.mp4#t=0.6) · [Mac results](benchmarks/stock-brief-only/mac.json) · [Practice instructions](benchmarks/stock-brief-only/) · [Experiment](https://github.com/lucronn/sdcp/issues/138)
+
 ## Thirty-four rounds on five screen sizes
 
 The released notebook finished **23 wins, 11 draws and zero losses in five minutes** against the tic-tac-toe computer. The previous release finished one round in the same five games. The 440-pixel board went from one completed round in the last candidate to seven. With single-round instructions, the new notebook won once on each of two screens and then stopped clicking. [Watch the five-minute side-by-side](benchmarks/three-in-a-row/continued-rounds/grid-agreement/five-screen-rounds.mp4#t=0.75) · [Jump to the repaired 440-pixel board](benchmarks/three-in-a-row/continued-rounds/grid-agreement/five-screen-rounds.mp4#t=59.8) · [Five-size results and original recordings](benchmarks/three-in-a-row/continued-rounds/grid-agreement/) · [Seven narrow-screen results](benchmarks/three-in-a-row/continued-rounds/grid-agreement/seven-narrow-results.jpg) · [Single-round results](benchmarks/three-in-a-row/continued-rounds/grid-agreement/original-brief/)
