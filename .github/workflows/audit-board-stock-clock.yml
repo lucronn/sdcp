@@ -1,0 +1,45 @@
+name: Verify the board release's ten-minute game clocks
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /benchmarks/three-in-a-row/builds.json
+            /benchmarks/three-in-a-row/selection.json
+            /benchmarks/three-in-a-row/stock-clock/
+            /benchmarks/four-color-memory/repeated-views/builds.json
+            /benchmarks/four-color-memory/repeated-views/selection.json
+            /benchmarks/four-color-memory/repeated-views/stock-clock/
+            /benchmarks/four-color-memory/sequences/stock-clock/
+            /benchmarks/racing-health/car-ink-bounds/stock-linux/
+            /benchmarks/card-pairs/linux-release/check_stock.py
+            /benchmarks/submission-output/public-roster/owned-reader/verify.py
+            /benchmarks/submission-output/public-roster/owned-reader/arm-linux/full/
+            /benchmarks/submission-output/submission_output.py
+            /benchmarks/submission-output/public-roster/games.json
+            /benchmarks/maze-control-clock/clock.py
+            /benchmarks/maze-control-clock/participant.py
+            /benchmarks/maze-control-clock/play.py
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Recompute both full schedules from their original organizer outputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          python -m pip install nbformat==5.10.4 polars==2.2.0
+          gh release download reused-flash-pictures -p sdcp-contest.ipynb -D "$RUNNER_TEMP/parent"
+          gh release download pictured-three-in-a-row -p sdcp-contest.ipynb -D "$RUNNER_TEMP/board"
+          base=benchmarks/four-color-memory/sequences/stock-clock
+          parent=benchmarks/four-color-memory/repeated-views
+          board=benchmarks/three-in-a-row
+          python "$base/verify.py" "$RUNNER_TEMP/parent/sdcp-contest.ipynb" --study "$parent/stock-clock" --release "$parent" --parent-study "$base"
+          python "$base/verify.py" "$RUNNER_TEMP/board/sdcp-contest.ipynb" --study "$board/stock-clock" --release "$board" --parent-study "$parent/stock-clock"

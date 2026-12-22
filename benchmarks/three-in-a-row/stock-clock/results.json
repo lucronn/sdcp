@@ -1,0 +1,478 @@
+{
+  "inputs": {
+    "current.ipynb": "0c9c3b5e0e0c05afd8bf916c70e85285965da761cf8ff218f94a7dc9f3fffe4d",
+    "generalist-gaming-agent.zip": "4389ccac9f11cadcd38c4a4cfd1fd742e86c602c0cd0381c607087a9e32301bb",
+    "rehearse.py": "812aa647e1e70b0bdeb33bad3e4e6aeb22f7522659c75bc85ec1cb6e4f693e96",
+    "retain.py": "0b99ae2bffe7d4689d777fd3fbf4b329e5a5bb06d6dc51ef7d5015e77c02e52d",
+    "capture.py": "d3d727eab464e65bdbe53c14c807f8c47faabb50256a918ac70cd6b223bb1bb4",
+    "requirements.txt": "f6acc784a832a2a0c0b3afb6193e28dbe031b2f7f6adf03cbe0e3451007d1eeb"
+  },
+  "exit_code": 0,
+  "archive": "6a19f70abcb053d6d19db6745a96dcc12811bc8cb83f33f2e8db75d1d24bd504",
+  "previous_windows": {
+    "off_line": {
+      "scheduled": 2999,
+      "final_frame": 12000,
+      "reachable_slots": 2999,
+      "slots_after_end": 0,
+      "applied": 2999,
+      "unfilled_by_end": 0
+    },
+    "blarglike": {
+      "scheduled": 2999,
+      "final_frame": 11261,
+      "reachable_slots": 2814,
+      "slots_after_end": 185,
+      "applied": 2814,
+      "unfilled_by_end": 0
+    },
+    "cavebots": {
+      "scheduled": 2999,
+      "final_frame": 12000,
+      "reachable_slots": 2999,
+      "slots_after_end": 0,
+      "applied": 2999,
+      "unfilled_by_end": 0
+    },
+    "asteroid_capitalist": {
+      "scheduled": 2999,
+      "final_frame": 11038,
+      "reachable_slots": 2758,
+      "slots_after_end": 241,
+      "applied": 2758,
+      "unfilled_by_end": 0
+    }
+  },
+  "parent_notebook": "2ae55f53a83b907b2fc2506dbddb4b26f1e66e2154b93717038cff0fedc728e4",
+  "seeds": {
+    "off_line": 3987577535,
+    "blarglike": 1899057164,
+    "cavebots": 927553481,
+    "asteroid_capitalist": 708411611
+  },
+  "qualified": false,
+  "stock": {
+    "qualified": false,
+    "gateway_wall_s": 2944.3,
+    "participant": {
+      "loaded_agents": 1,
+      "callback_errors": 0,
+      "clean": true
+    },
+    "games": [
+      {
+        "game": "off_line",
+        "requested_s": 600,
+        "game_s": 600.0,
+        "scheduled_frames": 12000,
+        "scheduled_decisions": 2999,
+        "gateway_steps": 2998,
+        "applied_replies": 2998,
+        "legal_skips": 2342,
+        "other_applied": 656,
+        "reply_percent": 99.967,
+        "action_errors": 0,
+        "refused": 0,
+        "dropped": 0,
+        "cadence_dropped": 0,
+        "wall_capped_s": null,
+        "game_retry": false,
+        "browser_relaunches": 0,
+        "input_timeouts": 0,
+        "episode_wall_s": 601.1,
+        "raw_score": null,
+        "reading": "unavailable",
+        "parquet_score": 0.0,
+        "problems": [],
+        "drawn_frames": 12000
+      },
+      {
+        "game": "blarglike",
+        "requested_s": 600,
+        "game_s": 508.05,
+        "scheduled_frames": 12000,
+        "scheduled_decisions": 2999,
+        "gateway_steps": 2536,
+        "applied_replies": 2536,
+        "legal_skips": 1061,
+        "other_applied": 1475,
+        "reply_percent": 84.562,
+        "action_errors": 0,
+        "refused": 0,
+        "dropped": 0,
+        "cadence_dropped": 0,
+        "wall_capped_s": 508.05,
+        "game_retry": false,
+        "browser_relaunches": 0,
+        "input_timeouts": 0,
+        "episode_wall_s": 794.3,
+        "raw_score": null,
+        "reading": "unavailable",
+        "parquet_score": 0.0,
+        "problems": [
+          "duration differs from registry",
+          "wall cap reached or unverified",
+          "fewer than 99% of scheduled decisions have an applied reply",
+          "organizer did not draw every scheduled frame"
+        ],
+        "drawn_frames": 10160
+      },
+      {
+        "game": "cavebots",
+        "requested_s": 600,
+        "game_s": 600.0,
+        "scheduled_frames": 12000,
+        "scheduled_decisions": 2999,
+        "gateway_steps": 2998,
+        "applied_replies": 2998,
+        "legal_skips": 2776,
+        "other_applied": 222,
+        "reply_percent": 99.967,
+        "action_errors": 0,
+        "refused": 0,
+        "dropped": 0,
+        "cadence_dropped": 0,
+        "wall_capped_s": null,
+        "game_retry": false,
+        "browser_relaunches": 0,
+        "input_timeouts": 0,
+        "episode_wall_s": 686.6,
+        "raw_score": null,
+        "reading": "unavailable",
+        "parquet_score": 0.0,
+        "problems": [],
+        "drawn_frames": 12000
+      },
+      {
+        "game": "asteroid_capitalist",
+        "requested_s": 600,
+        "game_s": 567.7,
+        "scheduled_frames": 12000,
+        "scheduled_decisions": 2999,
+        "gateway_steps": 2837,
+        "applied_replies": 2836,
+        "legal_skips": 0,
+        "other_applied": 2836,
+        "reply_percent": 94.565,
+        "action_errors": 0,
+        "refused": 0,
+        "dropped": 0,
+        "cadence_dropped": 0,
+        "wall_capped_s": 567.7,
+        "game_retry": false,
+        "browser_relaunches": 0,
+        "input_timeouts": 0,
+        "episode_wall_s": 794.4,
+        "raw_score": null,
+        "reading": "unavailable",
+        "parquet_score": 0.0,
+        "problems": [
+          "duration differs from registry",
+          "wall cap reached or unverified",
+          "fewer than 99% of scheduled decisions have an applied reply",
+          "organizer did not draw every scheduled frame"
+        ],
+        "drawn_frames": 11353
+      }
+    ]
+  },
+  "saves": {
+    "save-competition": [
+      {
+        "game_id": "placeholder",
+        "score": 0.0
+      }
+    ],
+    "save-dataset": [
+      {
+        "game_id": "placeholder",
+        "score": 0.0
+      }
+    ]
+  },
+  "current_windows": {
+    "off_line": {
+      "scheduled": 2999,
+      "final_frame": 12000,
+      "reachable_slots": 2999,
+      "slots_after_end": 0,
+      "applied": 2998,
+      "unfilled_by_end": 1
+    },
+    "blarglike": {
+      "scheduled": 2999,
+      "final_frame": 10161,
+      "reachable_slots": 2539,
+      "slots_after_end": 460,
+      "applied": 2536,
+      "unfilled_by_end": 3
+    },
+    "cavebots": {
+      "scheduled": 2999,
+      "final_frame": 12000,
+      "reachable_slots": 2999,
+      "slots_after_end": 0,
+      "applied": 2998,
+      "unfilled_by_end": 1
+    },
+    "asteroid_capitalist": {
+      "scheduled": 2999,
+      "final_frame": 11354,
+      "reachable_slots": 2837,
+      "slots_after_end": 162,
+      "applied": 2836,
+      "unfilled_by_end": 1
+    }
+  },
+  "wall_budgets": {
+    "off_line": {
+      "timing_available": true,
+      "allowance_s": 840.0,
+      "load_s": 15.4,
+      "stop_reserve_s": 30.0,
+      "available_play_s": 794.6,
+      "active_wall_s": 601.1,
+      "game_s": 600.0,
+      "unused_play_s": 193.5,
+      "game_seconds_per_wall_second": 0.9982,
+      "minimum_game_seconds_per_wall_second": 0.7551,
+      "required_speedup_pct": 0.0
+    },
+    "blarglike": {
+      "timing_available": true,
+      "allowance_s": 840.0,
+      "load_s": 15.8,
+      "stop_reserve_s": 30.0,
+      "available_play_s": 794.2,
+      "active_wall_s": 794.3,
+      "game_s": 508.05,
+      "unused_play_s": -0.1,
+      "game_seconds_per_wall_second": 0.6396,
+      "minimum_game_seconds_per_wall_second": 0.7555,
+      "required_speedup_pct": 18.11
+    },
+    "cavebots": {
+      "timing_available": true,
+      "allowance_s": 840.0,
+      "load_s": 16.8,
+      "stop_reserve_s": 30.0,
+      "available_play_s": 793.2,
+      "active_wall_s": 686.6,
+      "game_s": 600.0,
+      "unused_play_s": 106.6,
+      "game_seconds_per_wall_second": 0.8739,
+      "minimum_game_seconds_per_wall_second": 0.7564,
+      "required_speedup_pct": 0.0
+    },
+    "asteroid_capitalist": {
+      "timing_available": true,
+      "allowance_s": 840.0,
+      "load_s": 15.6,
+      "stop_reserve_s": 30.0,
+      "available_play_s": 794.4,
+      "active_wall_s": 794.4,
+      "game_s": 567.7,
+      "unused_play_s": 0.0,
+      "game_seconds_per_wall_second": 0.7146,
+      "minimum_game_seconds_per_wall_second": 0.7553,
+      "required_speedup_pct": 5.69
+    }
+  },
+  "power": {
+    "samples": 196,
+    "all_ac": true,
+    "largest_gap_s": 16.25,
+    "first_minus_launch_s": -2.1,
+    "last_minus_finish_s": 3.8,
+    "covers_run": true
+  },
+  "cpu": {
+    "off_line": {
+      "samples": 205,
+      "role_sightings": {
+        "other": 205,
+        "gateway": 205,
+        "browser": 205,
+        "browser_other": 205,
+        "renderer": 205,
+        "gpu_process": 205,
+        "participant": 205
+      },
+      "logged_wall_s": 617.0,
+      "first_observed_s": 9.003288,
+      "last_observed_s": 621.108352,
+      "sampled_wall_s": 612.105,
+      "coverage_pct": 99.21,
+      "largest_gap_s": 3.005,
+      "observer_cpu_s": 0.895,
+      "min_available_mib": 3852.2,
+      "qualified": true,
+      "problems": [],
+      "process_mean_cores": {
+        "browser": 0.0556,
+        "browser_other": 0.012,
+        "gateway": 0.0549,
+        "gpu_process": 0.0526,
+        "other": 0.0331,
+        "participant": 0.022,
+        "renderer": 0.4894
+      },
+      "guest_busy_cores": 0.9285,
+      "guest_steal_s": 0.0,
+      "guest_iowait_s": 0.71,
+      "pressure_some_pct": {
+        "cpu": 0.188,
+        "io": 0.033,
+        "memory": 0.0
+      },
+      "host_load_1m": {
+        "samples": 40,
+        "minimum": 4.96,
+        "median": 6.83,
+        "maximum": 8.59
+      }
+    },
+    "blarglike": {
+      "samples": 270,
+      "role_sightings": {
+        "other": 270,
+        "gateway": 270,
+        "browser": 270,
+        "browser_other": 270,
+        "gpu_process": 270,
+        "participant": 270,
+        "renderer": 269
+      },
+      "logged_wall_s": 810.4,
+      "first_observed_s": 624.108678,
+      "last_observed_s": 1431.335419,
+      "sampled_wall_s": 807.227,
+      "coverage_pct": 99.61,
+      "largest_gap_s": 3.049,
+      "observer_cpu_s": 1.498,
+      "min_available_mib": 3352.1,
+      "qualified": true,
+      "problems": [],
+      "process_mean_cores": {
+        "browser": 0.242,
+        "browser_other": 0.0002,
+        "gateway": 0.0873,
+        "gpu_process": 1.5553,
+        "other": 0.12,
+        "participant": 0.0364,
+        "renderer": 0.5802
+      },
+      "guest_busy_cores": 2.7775,
+      "guest_steal_s": 0.0,
+      "guest_iowait_s": 0.24,
+      "pressure_some_pct": {
+        "cpu": 6.104,
+        "io": 0.008,
+        "memory": 0.002
+      },
+      "host_load_1m": {
+        "samples": 52,
+        "minimum": 6.15,
+        "median": 9.72,
+        "maximum": 21.42
+      }
+    },
+    "cavebots": {
+      "samples": 235,
+      "role_sightings": {
+        "other": 235,
+        "gateway": 235,
+        "participant": 235,
+        "browser": 234,
+        "browser_other": 234,
+        "renderer": 234,
+        "gpu_process": 234
+      },
+      "logged_wall_s": 703.7,
+      "first_observed_s": 1434.33615,
+      "last_observed_s": 2136.453173,
+      "sampled_wall_s": 702.117,
+      "coverage_pct": 99.78,
+      "largest_gap_s": 3.005,
+      "observer_cpu_s": 0.794,
+      "min_available_mib": 3091.4,
+      "qualified": true,
+      "problems": [],
+      "process_mean_cores": {
+        "browser": 0.1752,
+        "browser_other": 0.0086,
+        "gateway": 0.0462,
+        "gpu_process": 2.0788,
+        "other": 0.0615,
+        "participant": 0.0133,
+        "renderer": 0.0846
+      },
+      "guest_busy_cores": 2.6714,
+      "guest_steal_s": 0.0,
+      "guest_iowait_s": 0.08,
+      "pressure_some_pct": {
+        "cpu": 4.42,
+        "io": 0.003,
+        "memory": 0.001
+      },
+      "host_load_1m": {
+        "samples": 46,
+        "minimum": 5.72,
+        "median": 8.71,
+        "maximum": 14.7
+      }
+    },
+    "asteroid_capitalist": {
+      "samples": 270,
+      "role_sightings": {
+        "other": 270,
+        "gateway": 270,
+        "browser": 270,
+        "browser_other": 270,
+        "renderer": 270,
+        "gpu_process": 270,
+        "participant": 270
+      },
+      "logged_wall_s": 810.1,
+      "first_observed_s": 2139.453317,
+      "last_observed_s": 2946.730105,
+      "sampled_wall_s": 807.277,
+      "coverage_pct": 99.65,
+      "largest_gap_s": 3.066,
+      "observer_cpu_s": 1.343,
+      "min_available_mib": 3413.1,
+      "qualified": true,
+      "problems": [],
+      "process_mean_cores": {
+        "browser": 0.128,
+        "browser_other": 0.0104,
+        "gateway": 0.0458,
+        "gpu_process": 1.4765,
+        "other": 0.0399,
+        "participant": 0.0134,
+        "renderer": 0.1215
+      },
+      "guest_busy_cores": 2.0096,
+      "guest_steal_s": 0.0,
+      "guest_iowait_s": 0.14,
+      "pressure_some_pct": {
+        "cpu": 3.402,
+        "io": 0.005,
+        "memory": 0.0
+      },
+      "host_load_1m": {
+        "samples": 53,
+        "minimum": 5.61,
+        "median": 9.06,
+        "maximum": 12.59
+      }
+    }
+  },
+  "observer": {
+    "samples": 984,
+    "sample_errors": 0,
+    "period_s": 3.0,
+    "wall_s": 2949.736032,
+    "process_cpu_s": 4.565
+  }
+}

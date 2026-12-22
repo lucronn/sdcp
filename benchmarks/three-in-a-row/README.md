@@ -13,6 +13,8 @@ Both players received the organizer's JPEG pictures and the same short written r
 
 These are two local practice rounds on an independently authored game. The win comes from the game's pictured result and scoreboard. The organizer supplied no numeric board score. [Original game and MIT license](https://github.com/ramazancetinkaya/tictactoe/tree/df1837f5bd76d963f95328644b832daffd602895) · [Protocol and original CDN control](registration.md) · [Frozen notebook identities](builds.json) · [Candidate frozen before the narrow game](https://github.com/lucronn/sdcp/issues/136#issuecomment-7957163079)
 
+The full ten-minute rehearsal passed for Off Line and Cavebots. The maze ended at 508.05 game seconds and the space game at 567.7. [Four-game clocks and original files](stock-clock/)
+
 ## Check the result
 
 Extract the original cameras and check every decision, input acknowledgement, move and final pictured score. The transcriptions in `judgments.json` were read from the original camera independently of the player's board reader. Each final panel says “YOU WON!”, with X 1, ties 0, CPU 0.

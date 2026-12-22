@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The board player on four ten-minute games
+
+The `pictured-three-in-a-row` release passed **2 of 4** ten-minute games on six-core Debian. Its parent passed 2 of 4. The organizer applied **11,368 of 11,996** scheduled replies. Blarglike reached 508.05 game seconds and drew 10,160 of 12,000 frames. Asteroid Capitalist reached 567.7 game seconds and drew 11,353 of 12,000 frames. 622 replies were scheduled after a game ended. 6 reachable slots had no applied reply. [Clocks, inputs and original files](benchmarks/three-in-a-row/stock-clock/) · [Tested notebook](https://github.com/lucronn/sdcp/releases/tag/pictured-three-in-a-row)
+
 ## Thirty-four rounds on five screen sizes
 
 The notebook finished **23 wins, 11 draws and zero losses in five minutes** against the tic-tac-toe computer. The previous release finished one round in the same five games. The 440-pixel board went from one completed round in the last candidate to seven. With single-round instructions, the new notebook won once on each of two screens and then stopped clicking. [Watch the five-minute side-by-side](benchmarks/three-in-a-row/continued-rounds/grid-agreement/five-screen-rounds.mp4#t=0.75) · [Jump to the repaired 440-pixel board](benchmarks/three-in-a-row/continued-rounds/grid-agreement/five-screen-rounds.mp4#t=59.8) · [Five-size results and original recordings](benchmarks/three-in-a-row/continued-rounds/grid-agreement/) · [Seven narrow-screen results](benchmarks/three-in-a-row/continued-rounds/grid-agreement/seven-narrow-results.jpg) · [Single-round results](benchmarks/three-in-a-row/continued-rounds/grid-agreement/original-brief/)
