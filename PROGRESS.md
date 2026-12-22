@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Following a distant wall out of an April dead end
+
+At 52.2 seconds the older maze player lost its place. Looking at five columns of the original picture showed that it had moved. The same far wall grew from 24 to 27 pixels. The new player kept its route and walked farther. At 58.4 seconds a second walk grew the wall from 32 to 35 pixels.
+
+April went from 18 to 22 forward movements recognized in one minute. August opened facing a wall and both players stood still. Each revised run answered 299 of 299 decisions, recorded zero action errors and never saw the exit. [Photographs and results](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/original-strip-games.json) · [Original recordings](https://github.com/lucronn/sdcp/releases/tag/first-person-maze-practice)
+
 ## Checking maze movement on three layouts
 
 The player measured walking distance from the two side walls. April went from 0 to 18 accepted forward steps. The revision answered 299 of 299 decisions. July went from 20 to 12 accepted forward steps. The revision answered 299 of 299 decisions. August went from 0 to 0 accepted forward steps. The revision answered 299 of 299 decisions. The three revised cameras contained no green exit. The step counts describe the player's own route estimate.

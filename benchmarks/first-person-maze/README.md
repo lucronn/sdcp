@@ -61,3 +61,9 @@ The earlier survey also played the full ten-minute April clock. It answered 2,99
 ### Starting with no floor in view
 
 August opened facing a red and gray wall. The earlier player waited for an entire minute. The next trial turns in place to look for a visible floor and an open passage. Its notebook rebuilt byte for byte from the five-column version and passed 667 tests. [Rebuild patch](look-for-floor.patch) · [Notebook identity and registered test](lookout-build.json) · [Independent camera check](seek_floor.py)
+
+## Following a distant wall out of an April dead end
+
+At 52.2 seconds the older maze player lost its place. Looking at five columns of the original picture showed that it had moved. The same far wall grew from 24 to 27 pixels. The new player kept its route and walked farther. At 58.4 seconds a second walk grew the wall from 32 to 35 pixels.
+
+April went from 18 to 22 forward movements recognized in one minute. August opened facing a wall and both players stood still. Each revised run answered 299 of 299 decisions, recorded zero action errors and never saw the exit. [Photographs and results](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/original-strip-games.json) · [Original recordings](https://github.com/lucronn/sdcp/releases/tag/first-person-maze-practice)
