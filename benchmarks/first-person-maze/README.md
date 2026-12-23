@@ -441,3 +441,7 @@ Both notebooks received the same first game picture. The earlier player finished
 ## Checking for longer laps in both complete May games
 
 The earlier player repeated an exact **11.6-second** sequence from 76.4 seconds through the end. The camera showed 45 complete laps, with 2,560 matching pairs of playfield pictures, held keys and choices. The alternate-look player had no exact sequence that lasted at least a minute and completed two laps through the end. Both games timed out. [Full clock measurements](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/repeated-corridor/full-camera-cycles.json) · [Calculation](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/camera_cycle.py)
+
+## Checking the alternate-look maze notebook against the stock games
+
+On native Ubuntu, the alternate-look maze notebook passed 700 tests, both organizer save layouts, and all four stock games. Each of the 596 controls and each of the 596 camera pictures matched the released notebook. The packaged source also reproduced all 2,991 river decisions and 2,093 minefield decisions across seven boards. [Restored measurements](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/repeated-corridor/compatibility.json) · [Native organizer](https://github.com/lucronn/sdcp/actions/runs/51207371752)
