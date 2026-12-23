@@ -10,12 +10,13 @@ from pair import inspect,read,save
 
 def compare(source,kit,folders):
     sys.path[:0]=[str(source),str(kit)]
-    assert sha256((source/'agent.py').read_bytes()).hexdigest()==read(HERE/'builds.json')['trial']['agent']
+    builds=read(HERE/'builds.json')
+    assert sha256((source/'agent.py').read_bytes()).hexdigest()==builds['trial']['agent']
     results={}
     prior=read(HERE.parent/'builds.json')
     for (road,role),folder in zip((('z3','trial'),('t','release')),folders,strict=True):
         assert read(folder/'practice.json')['notebook_sha256']==prior[role]['notebook']
-        report=inspect(folder,'trial',replay_only=True)
+        report=inspect(folder,'trial',replay_only=True,builds=builds)
         controls=len(report['choices'])
         turns=[json.loads(line) for line in (folder/'turns.jsonl').read_bytes().splitlines()]
         changes=[]

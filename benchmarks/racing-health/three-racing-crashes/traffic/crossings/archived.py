@@ -15,7 +15,7 @@ def compare(folder,source,kit):
     builds=read(HERE/'builds.json')
     assert sha256((source/'agent.py').read_bytes()).hexdigest()==builds['trial']['agent']
     assert read(folder/'practice.json')['notebook_sha256']==builds['release']['notebook']
-    report=inspect(folder,'trial',replay_only=True)
+    report=inspect(folder,'trial',replay_only=True,builds=builds)
     original=[json.loads(line) for line in (folder/'turns.jsonl').read_bytes().splitlines()]
     changes=[]
     for turn,choice in zip(original,report['choices'],strict=True):
