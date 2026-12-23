@@ -1,0 +1,203 @@
+--- a/agent.py
++++ b/agent.py
+@@ -7,7 +7,7 @@
+ from functools import cached_property, lru_cache, partial
+ from heapq import heappop, heappush
+ from io import BytesIO
+-from math import ceil, gcd, hypot, isfinite
++from math import ceil, floor, gcd, hypot, isfinite
+ from pathlib import Path
+ import re
+ import struct
+@@ -1181,6 +1181,8 @@
+         self.reset()
+ 
+     def reset(self):
++        self.used_sideways_escape = False
++        self.escape_scroll_speed = None
+         self.saw_car = False
+         self.frame = None
+         self.squares = ()
+@@ -1232,10 +1234,13 @@
+     def observe(self, mask, frame, obs=None):
+         boxes = road_marks(mask)
+         elapsed = frame - self.frame if self.frame is not None else 0
++        self.escape_scroll_speed = None
+         if 1 <= elapsed <= 8:
+             match = road_shift(self.squares, boxes, elapsed, mask.height)
+             if match:
+                 speed, count = match
++                if elapsed == 4 and count >= 2:
++                    self.escape_scroll_speed = speed
+                 if count >= 2 or speed == self.pending:
+                     self.speed = speed
+                 self.pending = speed
+@@ -1378,8 +1383,140 @@
+         return False
+     median = sorted(centers)[len(centers) // 2]
+     return sum(abs(x - median) <= 4 for x in centers) >= 9
++
++
++RACE_KEYS = ([], ['ArrowLeft'], ['ArrowRight'], ['ArrowUp'], ['ArrowDown'])
++RACE_MOVES = ((0, 0), (-6, 0), (6, 0), (0, -6), (0, 6))
++
++
++def race_translate(x, y, move):
++    dx, dy = RACE_MOVES[move]
++    return min(247, max(8, x + dx)), min(249, max(8, y + dy))
++
++
++def race_projected_clearance(mask, speed):
++    # Conservative 18-by-18 footprint with an extra row for fractional scroll.
++    # Check both adjacent integer rows and the whole pictured footprint.
++    if np is None:
++
++        def clear_pixels(x, y, elapsed):
++            top, bottom = floor(y - elapsed * speed) - 9, ceil(y - elapsed * speed) + 9
++            box = (x - 9, top, x + 9, bottom)
++            return (
++                min(box[:2]) >= 0
++                and box[2] <= mask.width
++                and bottom <= mask.height
++                and mask.crop(box).getbbox() is None
++            )
++
++        return clear_pixels
++    ink = np.pad(np.asarray(mask, dtype=bool).astype(np.int32), ((1, 0), (1, 0)))
++    summed = ink.cumsum(0).cumsum(1)
++
++    def clear(x, y, elapsed):
++        top, bottom = floor(y - elapsed * speed) - 9, ceil(y - elapsed * speed) + 9
++        left, right = x - 9, x + 9
++        if min(top, left) < 0 or right > mask.width or bottom > mask.height:
++            return False
++        return not (
++            summed[bottom, right]
++            - summed[top, right]
++            - summed[bottom, left]
++            + summed[top, left]
++        )
++
++    return clear
++
++
++def ranked_route(clear, car, prefix, stripe, *, keys, translate, horizon):
++    x, y = car[:2]
++    off = pushes = 0
++    path = b""
++    for tick, accepted_keys in enumerate(prefix, 1):
++        direction = keys.index(accepted_keys)
++        x, y = translate(x, y, direction)
++        if not clear(x, y, tick):
++            return dict(
++                clear_ticks=tick - 1,
++                first_blocked_center=[x, y],
++                prefix_blocked=True,
++                path=list(path),
++            )
++        off += abs(x - stripe) > 7
++        pushes += bool(direction)
++        path += bytes([direction])
++
++    # Each extension can only increase its rank. The first route removed at a
++    # given depth therefore has the best rank attainable at that depth.
++    frontier = [(off, pushes, path, x, y)]
++    best = {(len(path), x, y): (off, pushes, path)}
++    longest_tick = -1
++    while frontier:
++        off, pushes, path, x, y = heappop(frontier)
++        tick = len(path)
++        if (off, pushes, path) != best[(tick, x, y)]:
++            continue
++        if tick > longest_tick:
++            longest_tick = tick
++            winner = off, pushes, path
++        if tick >= horizon:
++            break
++        for direction in range(len(keys)):
++            nx, ny = translate(x, y, direction)
++            if not clear(nx, ny, tick + 1):
++                continue
++            rank = (
++                off + (abs(nx - stripe) > 7),
++                pushes + bool(direction),
++                path + bytes([direction]),
++            )
++            state = tick + 1, nx, ny
++            if state not in best or rank < best[state]:
++                best[state] = rank
++                heappush(frontier, (*rank, nx, ny))
++    off, pushes, path = winner
++    return dict(
++        clear_ticks=longest_tick,
++        prefix_blocked=False,
++        path=list(path),
++        off_stripe_ticks=off,
++        input_ticks=pushes,
++    )
+ 
+ 
++def sideways_before_up(directions, scroll, obs, player, line, edges):
++    if (scroll is None or scroll.used_sideways_escape or scroll.escape_scroll_speed is None
++            or obs.info.get('fps') != 20 or obs.info.get('grid_frames') != 4
++            or player is None or len(directions) != 4 or 3 not in directions):
++        return directions
++    stripe = scoring_stripe_center(line)
++    if stripe is None:
++        return directions
++    queue = []
++    for frame in range(obs.frame, obs.frame + 4):
++        active = [step['keys'] for step in obs.program if step['start_frame'] <= frame < step['end_frame']]
++        if len(active) > 1 or (active and active[0] not in RACE_KEYS):
++            return directions
++        queue.append(active[0] if active else [])
++    clear = lru_cache(maxsize=None)(race_projected_clearance(edges, scroll.escape_scroll_speed))
++    x, y = player[:2]
++    for tick, move in enumerate([RACE_KEYS.index(k) for k in queue] + list(directions), 1):
++        x, y = race_translate(x, y, move)
++        if not clear(x, y, tick):
++            if tick <= 4 or 3 not in directions[:tick - 4]:
++                return directions
++            break
++    else:
++        return directions
++    route = ranked_route(clear, player, queue, stripe, keys=RACE_KEYS, translate=race_translate, horizon=20)
++    if route['clear_ticks'] == 20:
++        alternative = route['path'][4:8]
++        if 3 not in alternative and any(move in (1, 2) for move in alternative):
++            scroll.used_sideways_escape = True
++            return alternative
++    return directions
++
++
+ def race_action(obs, scroll=None, *, require_match=False):
+     from gga.protocol import Action
+     try:
+@@ -1406,6 +1543,7 @@
+     prior = scroll.next_car if scroll is not None else None
+     near = prior[1:] if prior and prior[0] == obs.frame else None
+     player = track_player(colors.car, colors.filled, near)
++    visible_player = player
+     fringe = None
+     cadence = obs.info['grid_frames']
+     if player is None and near is not None and scroll.frame == obs.frame - cadence:
+@@ -1439,6 +1577,7 @@
+     # orange pixel can extend a confirmed core by one observed neighbor.
+     if fringe is None:
+         fringe = confirmed_road_edges(hazards, colors.mixed)
++    pictured_edges = fringe
+     if stranded_in_racing_debris(pickups, player, line, obs):
+         fringe = solid_racing_marks(fringe)
+         hazards = solid_racing_marks(hazards)
+@@ -1467,9 +1606,10 @@
+     if directions:
+         if scroll is not None and not confirmed_full and scroll.pending == scroll_speed:
+             directions = separate_descending_car(directions, scroll.squares, fringe, player, obs, scroll_speed)
++        directions = sideways_before_up(directions, scroll, obs, visible_player, line, pictured_edges)
+         if not any(directions):
+             return Action('skip', {})
+-        keys = ([], ['ArrowLeft'], ['ArrowRight'], ['ArrowUp'], ['ArrowDown'])
++        keys = RACE_KEYS
+         return Action('sequence', {'steps': race_key_steps(keys[direction] for direction in directions)})
+     directions = track_route(line, hazards, pickups, player, cadence, pending_track_motion(obs, cadence), scroll_speed,
+                              hit_cost=.75 if confirmed_full else 14, queued_contact=contact)

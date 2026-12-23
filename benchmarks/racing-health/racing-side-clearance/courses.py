@@ -40,6 +40,10 @@ if (HERE / 'courses.json').is_file():
                 for name, seed in courses.items():
                     assert name not in SEEDS or SEEDS[name] == seed
                     SEEDS[name] = seed
+        for seed_file in history.get('seed_files', []):
+            for name, seed in read(HEALTH / seed_file).items():
+                assert name not in SEEDS or SEEDS[name] == seed
+                SEEDS[name] = seed
     known = registered['primary']
     fresh = registered['unseen']
     assert set(known) <= set(SEEDS) and all(SEEDS[n] == s for n, s in known.items())
