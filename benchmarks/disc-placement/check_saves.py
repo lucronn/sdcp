@@ -28,7 +28,8 @@ def run(root, window=False, study_name=None):
     subprocess.run(['sudo', 'install', '-m', '0444', portable / 'sdcp-contest.ipynb', '/entry.ipynb'],
                    check=True)
     subprocess.run([sys.executable, BENCH / 'four-color-memory/sequences/save_layouts.py',
-                    parent, root / 'saves', '--notebook-sha256', receipt['notebook']], check=True)
+                    parent, root / 'saves', '--notebook-sha256', receipt['notebook'],
+                    '--expected-helpers', *receipt['native_helpers']], check=True)
 
 
 if __name__ == '__main__':

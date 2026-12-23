@@ -14,7 +14,7 @@ HERE = Path(__file__).resolve().parent
 RUNNER = HERE.parents[1] / "submission-output/public-roster/rehearse-20261219.py"
 
 
-def save_layouts(sources, output, expected_notebook=None):
+def save_layouts(sources, output, expected_notebook=None, expected_helpers=None):
     base=Path("/kaggle")
     entry=Path("/entry.ipynb")
     identity=sha256(entry.read_bytes()).hexdigest()
@@ -41,10 +41,16 @@ def save_layouts(sources, output, expected_notebook=None):
             shutil.copyfile(work/name,evidence/name)
         record=json.loads((work/"entry.json").read_bytes())
         rows=pl.read_parquet(work/"submission.parquet").to_dicts()
-        assert record["notebook_sha256"]==identity and len(record["compiled_helpers"])==6
+        assert record["notebook_sha256"]==identity
+        if expected_helpers is None:
+            assert len(record["compiled_helpers"])==6
+        else:
+            assert sorted(record["compiled_helpers"])==sorted(expected_helpers)
         assert Path(record["sdk_path"]).is_relative_to(mount)
         assert rows==[{"game_id":"placeholder","score":0.0}]
         results[case]=dict(cells=record["cells"],notebook=identity,sdk=record["sdk_path"],rows=rows)
+        if expected_helpers is not None:
+            results[case]["compiled_helpers"]=record["compiled_helpers"]
         shutil.rmtree(work)
         shutil.rmtree(mount)
     (output/"saves.json").write_text(json.dumps(results,indent=2)+"\n")
@@ -56,5 +62,6 @@ if __name__=="__main__":
     p.add_argument("sources",type=Path)
     p.add_argument("output",type=Path)
     p.add_argument("--notebook-sha256", help="Expected identity for a separately frozen notebook")
+    p.add_argument("--expected-helpers", nargs="+", help="Exact shared-library names in the installed package")
     args=p.parse_args()
-    save_layouts(args.sources.resolve(),args.output.resolve(),args.notebook_sha256)
+    save_layouts(args.sources.resolve(),args.output.resolve(),args.notebook_sha256,args.expected_helpers)
