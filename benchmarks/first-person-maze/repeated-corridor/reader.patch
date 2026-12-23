@@ -1,0 +1,85 @@
+--- a/corridor.py
++++ b/corridor.py
+@@ -191,0 +192,35 @@
++class RepeatedRoute:
++    """Remember bounded sequences of moving views seen by the fallback navigator."""
++    def __init__(self):
++        self.history = deque(maxlen=192)
++        self.frame = None
++        self.last_move = None
++
++    def advance(self, frame, receipt):
++        if type(frame) is not int or frame != (self.frame or 0) + 4 or (
++                receipt and (receipt.get("ok") is False or receipt.get("dropped") or receipt.get("replaced"))):
++            self.history.clear()
++            self.last_move = None
++        self.frame = frame if type(frame) is int else None
++
++    def record(self, view, key):
++        if self.frame is None:
++            return False
++        starts_turn = key in ("ArrowLeft", "ArrowRight") and bool(self.history) and self.history[-1][1] == "w"
++        delay = self.frame - self.last_move if self.last_move is not None else None
++        self.history.append((view, key, delay))
++        self.last_move = self.frame
++        if not starts_turn:
++            return False
++        history = list(self.history)
++        for size in range(6, len(history)//3 + 1):
++            if history[-1] != history[-1-size] or history[-1] != history[-1-2*size]:
++                continue
++            lap = history[-size:]
++            if lap == history[-2*size:-size] == history[-3*size:-2*size] and len({v for v, _, _ in lap}) >= 6:
++                self.history.clear()
++                self.last_move = None
++                return True
++        return False
++
++
+@@ -207,0 +243 @@
++        self.repeated_route = RepeatedRoute()
+@@ -209,0 +246,2 @@
++        if not self.explorer.active:
++            self.repeated_route.advance(getattr(obs, "frame", None), getattr(obs, "last_action", None))
+@@ -288,0 +327,10 @@
++        if not green and self.repeated_route.frame is not None:
++            left, top, right, bottom = self.box
++            area = (left, top + (bottom - top)//6, right, bottom)
++            view = image.resize((24, 20), Image.Resampling.NEAREST, box=area).tobytes()
++            if self.repeated_route.record(view, key):
++                key = "ArrowLeft" if key == "ArrowRight" else "ArrowRight"
++                self.turn = key
++                self.sweep = TurningViews()
++                self.turn_frames = self.blocked = self.branch_pulses = 0
++                self.last_passage = self.branch_direction = None
+--- a/tests/test_corridor.py
++++ b/tests/test_corridor.py
+@@ -124,0 +125,28 @@
++
++class RepeatedRouteTests(unittest.TestCase):
++    def exercise(self, *, uniform=False, different=False, gap=False):
++        memory = corridor.RepeatedRoute()
++        frame = 4
++        memory.advance(frame, {})
++        memory.record(b"initial", "w")
++        changes = []
++        for lap in range(3):
++            for i in range(8):
++                frame += 8 if gap and lap == 1 and i == 4 else 4
++                memory.advance(frame, {"ok": True})
++                key = "ArrowRight" if i == 7 else "w"
++                if different and lap == 1 and i == 7:
++                    key = "ArrowLeft"
++                if memory.record(b"static" if uniform else bytes([i]), key):
++                    changes.append((lap, i))
++        return changes
++
++    def test_three_complete_moving_sequences_trigger_once_at_a_turn(self):
++        self.assertEqual(self.exercise(), [(2, 7)])
++
++    def test_a_uniform_view_or_different_move_is_insufficient(self):
++        self.assertEqual(self.exercise(uniform=True), [])
++        self.assertEqual(self.exercise(different=True), [])
++
++    def test_a_missing_decision_breaks_the_history(self):
++        self.assertEqual(self.exercise(gap=True), [])

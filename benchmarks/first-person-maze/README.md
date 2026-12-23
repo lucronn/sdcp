@@ -417,3 +417,7 @@ At **55 seconds** the trial ran out of reachable directions on its map and switc
 ## How long the May players repeated the same views
 
 The released player repeated the same playfield pixels, held controls and chosen moves every **21 seconds** from 390.4 seconds to the end. The camera recorded 9 complete cycles. The camera-steering trial repeated the same playfield pixels, held controls and chosen moves every **11.6 seconds** from 76.4 seconds to the end. The camera recorded 45 complete cycles. The comparison uses every supplied decision picture and omits the game's clock. [Periods and the original control sequences](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/exhausted-map/repeated-camera.json) · [Method](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/camera_cycle.py)
+
+## A different turn after a repeated camera sequence
+
+At **112.8 seconds** on the original May camera, the new player chose a short left look where the preceding player chose right. It requires three matching sequences of moving views and controls before changing a turn. The package passed 700 tests. On the selected notebook's three winning recordings the new player's controls matched December 2,999/2,999, February 2,999/2,999, April 2,999/2,999. [Original decision and all camera comparisons](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/repeated-corridor/earlier-cameras.json)
