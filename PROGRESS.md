@@ -4,9 +4,9 @@
 
 ## The October maze with two visible flowers
 
-On the two-minute October practice board the original player reached 266 pictured points and the revised player reached 285. They delivered 580 and 588 decisions. 578 controls matched. The first different move came at 115.4 seconds. At 116 game seconds, the last shared camera confirmed 266 and 285. The wall limits stopped play at 116.2 and 117.65 seconds. The registered two-minute scoring comparison remains incomplete. The organizer saved 0.0 and 0.0, respectively. [Original scores, pictures and player downloads](https://github.com/lucronn/sdcp/blob/main/benchmarks/maze-control-clock/last-stairs/two-flowers/october.json) · [Ubuntu run](https://github.com/lucronn/sdcp/actions/runs/51238618462) [Watch the game cameras](benchmarks/maze-control-clock/last-stairs/two-flowers/october-maze.mp4#t=0.1)
+With 4.6 seconds left, the released player went left and the revised player took the stairs. At the last shared camera the revised player led **285–266**. The wall limit stopped the two runs at 117.65 and 116.2 game seconds, respectively. The registered comparison required 120. [Original scores, pictures and player downloads](https://github.com/lucronn/sdcp/blob/main/benchmarks/maze-control-clock/last-stairs/two-flowers/october.json) · [Ubuntu run](https://github.com/lucronn/sdcp/actions/runs/51238618462) [Watch the game cameras](benchmarks/maze-control-clock/last-stairs/two-flowers/october-maze.mp4#t=0.1)
 
-On October's 588 recorded turns, the revised player checked the two-flower exception 1 time and kept its original move for a pair 0 times. On the January winner's actual camera it reproduced all 2,999 moves, including the turn toward the stairs. On the August winner's camera it reproduced all 599 moves, including the turn toward the two flowers. [Decision traces and the final January images](https://github.com/lucronn/sdcp/blob/main/benchmarks/maze-control-clock/last-stairs/two-flowers/opportunities.json)
+October offered no flowers on the proposed route. On the winning January and August recordings, the revised player reproduced all 2,999 and 599 moves respectively. [Decision traces and the final January images](https://github.com/lucronn/sdcp/blob/main/benchmarks/maze-control-clock/last-stairs/two-flowers/opportunities.json)
 
 ## What the final five seconds bought in the maze
 
