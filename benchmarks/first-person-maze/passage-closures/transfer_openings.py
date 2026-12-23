@@ -17,10 +17,10 @@ def field(root, digest):
         return np.asarray(original.crop((200, 160, 800, 680)))
 
 
-def inspect_opening(earlier, september):
-    opening = compare(earlier, september)
+def inspect_opening(earlier, later, *, label="september"):
+    opening = compare(earlier, later)
     _, _, before_moves, before = journal(earlier)
-    _, _, after_moves, after = journal(september)
+    _, _, after_moves, after = journal(later)
     differing_action = next((t for t in sorted(before_moves.keys() & after_moves.keys())
                              if before_moves[t] != after_moves[t]), None)
     # Inputs chosen on a given picture have not yet changed that picture.
@@ -29,11 +29,11 @@ def inspect_opening(earlier, september):
     first = None
     for tick in ticks:
         left = field(earlier, before[tick])
-        right = field(september, after[tick])
+        right = field(later, after[tick])
         changed = int(np.any(left != right, axis=2).sum())
         if changed:
             first = {"seconds": tick / 20, "changed_pixels": changed,
-                     "earlier_jpeg": before[tick], "september_jpeg": after[tick]}
+                     "earlier_jpeg": before[tick], label + "_jpeg": after[tick]}
             break
     return {"opening_wall_edge": opening, "playfield_pixels": 600 * 520,
             "matched_control_window_end_s": ticks[-1] / 20, "available_picture_pairs": len(ticks),
