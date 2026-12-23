@@ -453,3 +453,7 @@ The released notebook stays selected. The alternate-look player added no verifie
 ## The released player on the July transfer course
 
 The released notebook finished July in **3:28.550**. The alternate-look notebook finished July in **3:28.550**. 11,996 of 11,996 shared game pictures matched. 2,999 of 2,999 shared controls matched. [Both scorecards, original cameras and full control histories](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/repeated-corridor/selected-july-clock.json) [Watch the game cameras](opening-bounds/july-finish.mp4#t=0.1)
+
+## The released maze notebook on four full public contest games
+
+On ARM64, **1 of 4** games qualified. The organizer applied **9,451 of 9,451** decisions it reached. 0 fell within play and went unfilled. Another 2,545 scheduled turns fell after the games stopped. On x86-64, **1 of 4** games qualified. The organizer applied **8,896 of 8,896** decisions it reached. 0 fell within play and went unfilled. Another 3,100 scheduled turns fell after the games stopped. The organizer supplied no raw scores and wrote 0.0 in all eight output rows. Both save layouts passed on each host and each participant served the four games without a callback error. [All eight game results and original archives](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/opening-bounds/stock-clock/README.md) · [Native hosts](https://github.com/lucronn/sdcp/actions/runs/51205027608)

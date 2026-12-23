@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The released maze notebook on four full public contest games
+
+On ARM64, **1 of 4** games qualified. The organizer applied **9,451 of 9,451** decisions it reached. 0 fell within play and went unfilled. Another 2,545 scheduled turns fell after the games stopped. On x86-64, **1 of 4** games qualified. The organizer applied **8,896 of 8,896** decisions it reached. 0 fell within play and went unfilled. Another 3,100 scheduled turns fell after the games stopped. The organizer supplied no raw scores and wrote 0.0 in all eight output rows. Both save layouts passed on each host and each participant served the four games without a callback error. [All eight game results and original archives](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/opening-bounds/stock-clock/README.md) · [Native hosts](https://github.com/lucronn/sdcp/actions/runs/51205027608)
+
 ## The waypoint after the ship disappears
 
 When the released player lost sight of its ship at 60.6 seconds, it advanced to the next waypoint. The first trial stayed on the previous waypoint. On identical pictures, all 49 later steering differences with a visible ship coincided with different waypoint indices. I froze a second trial that keeps the original waypoints and releases only the movement keys. It reproduced every visible-ship movement across 2,999 stock decisions and 299 Ubuntu decisions. It withheld steering on 253 and 15 pictures respectively. [First movement change](https://github.com/lucronn/sdcp/blob/main/benchmarks/flight-closing/stock-clock/steering/fixed-stock.json) · [Second live comparison and acceptance rule](https://github.com/lucronn/sdcp/blob/main/benchmarks/flight-closing/stock-clock/steering/waypoint-registration.md)
