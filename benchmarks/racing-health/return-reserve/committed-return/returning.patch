@@ -1,0 +1,17 @@
+--- a/agent.py
++++ b/agent.py
+@@ -508,0 +509,6 @@
++def price_racing_detour(observed_x, committed_x, center):
++    """Apply the trial price on this side of a completed return to the stripe."""
++    arriving = abs(observed_x - center) > 7 and abs(committed_x - center) <= 7
++    return arriving
++
++
+@@ -562 +568 @@
+-            if racing_detour_ticks(x, px, center) > budget:
++            if price_racing_detour(player[0], x, center) and racing_detour_ticks(x, px, center) > budget:
+@@ -664,0 +671 @@
++    reserve_price = healing_bonus if price_racing_detour(player[0], x, center) else 0.
+@@ -666 +673 @@
+-                + healing_bonus * (racing_detour_ticks(x, px, center) > budget) for px in xs]
++                + reserve_price * (racing_detour_ticks(x, px, center) > budget) for px in xs]
