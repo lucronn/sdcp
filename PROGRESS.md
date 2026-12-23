@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## What happened after the May player ran out of routes
+
+At **55 seconds** the trial ran out of reachable directions on its map and switched to camera steering. It issued 1,886 more controls including that decision. Replaying the release on the trial's pictures confirmed the first different move at **55 seconds**. The released player timed out at ten minutes. The trial timed out at ten minutes. The release next received frame 8, with 0 missing decision slots and 0 action errors over the whole game. The trial next received frame 8, with 0 missing decision slots and 0 action errors over the whole game. [Both full clocks, the handoff and camera hashes](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/exhausted-map/native-may.json) · [Original trial camera](https://github.com/lucronn/sdcp/releases/download/first-person-maze-practice/exhausted-map-may-ubuntu-51203689867.tar.zst)
+
 ## The same May picture, two different moves
 
 The two Ubuntu games received the same pictures and chose the same controls until **12.6 seconds**. The next move differed on the very same picture. The doorway player stepped sideways and the edge moved **109 pixels**. Its map reached 17 positions. The earlier reader recorded 11. The earlier reader timed out. The doorway reader timed out. [Full camera and control comparison](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/sloping-doorway/may-doorway-fresh-parent.json) [Watch the game cameras](benchmarks/first-person-maze/sloping-doorway/may-doorway-same-opening.mp4#t=0.1)
