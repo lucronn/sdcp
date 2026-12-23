@@ -36,11 +36,11 @@ def replay(race):
     return {"decisions": len(actual), "changes": changes}
 
 
-def freeze(older, newer, trial, kit, scratch):
+def freeze(older, newer, trial, kit, scratch, *, study=HERE):
     sys.path[:0] = [str(trial), str(kit)]
     import agent
 
-    ids = read(HERE / "builds.json")
+    ids = read(study / "builds.json")
     assert (
         sha256(Path(agent.__file__).read_bytes()).hexdigest() == ids["trial"]["agent"]
     )
@@ -51,7 +51,7 @@ def freeze(older, newer, trial, kit, scratch):
     selected = read(recent / "results.json")["selected"]
     choices = read(recent / "choices.json")
     output = {}
-    for road, seed in read(HERE / "courses.json")["primary"].items():
+    for road, seed in read(study / "courses.json")["primary"].items():
         case = "selected-" + road
         entry = inputs[case]
         with TemporaryDirectory(dir=scratch) as tmp:

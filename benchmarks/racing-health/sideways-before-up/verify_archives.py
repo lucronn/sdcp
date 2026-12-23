@@ -14,22 +14,22 @@ from restore_descent import replay
 from stock import mac_circuit
 
 
-def verify(assets, kit, output):
+def verify(assets, kit, output, *, study=HERE):
     expected = read(
         HEALTH.parent / "submission-output/public-roster/hosted-linux/inputs.json"
     )["files"]
     for name, digest in expected.items():
         with (kit / name).open("rb") as stream:
             assert file_digest(stream, "sha256").hexdigest() == digest
-    manifest = read(HERE / "archives.json")
+    manifest = read(study / "archives.json")
     package = {"package": manifest["package"], "groups": {}}
     verifier.restore_archives(assets, output, package)
-    trial = replay(assets, output, kit, package, study=HERE)
-    schedule = read(HERE / "courses.json")
+    trial = replay(assets, output, kit, package, study=study)
+    schedule = read(study / "courses.json")
     registered = [*schedule["primary"], *schedule["unseen"]]
     groups = manifest["groups"]
     assert set(groups["roads"]) == set(registered)
-    assert set(groups.get("repeat", {})) == set(read(HERE / "repeats.json"))
+    assert set(groups.get("repeat", {})) == set(read(study / "repeats.json"))
     rows = {}
     used = set()
     for road in registered:
@@ -60,23 +60,23 @@ def verify(assets, kit, output):
                             role,
                         ],
                         check=True,
-                        env={**os.environ, "SDCP_CLEARANCE_STUDY": HERE.name},
+                        env={**os.environ, "SDCP_CLEARANCE_STUDY": study.name},
                     )
                     assert original == read(path)
-            rows[road], crops = measure(run, trial, kit, single_road=road)
+            rows[road], crops = measure(run, trial, kit, single_road=road, study=study)
             used.update(crops)
             print(f"Verified {road} from its archives.", flush=True)
-    assert used == set(read(HERE / "score-labels.json"))
-    assert summarize(rows, schedule, read(HERE / "references.json")) == read(
-        HERE / "results.json"
+    assert used == set(read(study / "score-labels.json"))
+    assert summarize(rows, schedule, read(study / "references.json")) == read(
+        study / "results.json"
     )
     with TemporaryDirectory(dir=output) as scratch:
         mac = Path(scratch) / "openings"
         verifier.restore_archives(
             assets, mac, {"groups": {}, "package": {}, "mac": manifest["mac"]}
         )
-        assert mac_circuit(mac, read(HERE / "builds.json")) == read(
-            HERE / "mac-openings.json"
+        assert mac_circuit(mac, read(study / "builds.json")) == read(
+            study / "mac-openings.json"
         )
     pairs = sum(len(rows) for rows in manifest["groups"].values())
     print(

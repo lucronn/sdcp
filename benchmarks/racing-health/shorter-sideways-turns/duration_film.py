@@ -82,11 +82,19 @@ def film(root, historical, candidate, output):
                 local = t % 12
                 start = choices["one-" + road]["frame"]
                 opening = local < 8
+                shortest = data["attempts"][data["selected"]["one-" + road]]
+                crash = (
+                    shortest["crash_frames"][0]
+                    if shortest["crash_frames"] and 8 <= local < 10.5
+                    else None
+                )
                 heading = "How much of this turn did the car need?"
                 sub = f"Practice road {r['seed']}. The cars start the same turn at {start / 20:.2f} seconds."
                 for x, role, label in zip((34, 344, 654), roles, labels, strict=True):
                     cam = cameras[road, role]
                     tick = start - 4 + int(local * 5.8) if opening else max(cam.frames)
+                    if crash is not None:
+                        tick = crash
                     board = cam.at(tick, 256).copy()
                     zoom = detail(cam, tick) if opening else None
                     if zoom is not None:
@@ -102,12 +110,19 @@ def film(root, historical, candidate, output):
                     text(draw, x, 119, label, 25, GREEN, True)
                     canvas.paste(board, (x, 163))
                     best = r["three"] if role == "three" else r["choices"][role]["best"]
-                    text(draw, x, 449, f"Best score   {best}", 20, INK, True)
+                    caption = (
+                        f"{shortest['cards'][0]} at first crash"
+                        if crash is not None and role == "one"
+                        else f"Best score   {best}"
+                    )
+                    text(draw, x, 449, caption, 20, INK, True)
                 footer = (
                     f"Game clock   {tick / 20:.2f} seconds. After the first move, each car steers from its own camera."
                     if opening
                     else "The final game picture arrives at 119.80 seconds in each two-minute practice."
                 )
+                if crash is not None:
+                    footer = f"At {crash / 20:.2f} seconds the shortest turn reached the crash screen. The other two cars continued."
             else:
                 heading = "Two roads, three turn lengths"
                 sub = "Best score in each two-minute race. The current driver repeated both earlier scores."

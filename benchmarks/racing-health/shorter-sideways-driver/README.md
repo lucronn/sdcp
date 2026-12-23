@@ -1,0 +1,7 @@
+# A two-tick limit on the camera driver's sideways turn
+
+The one- and two-tick probes were frozen on two previously clean courses. Two ticks earned 1,325 combined best-life points and finished both courses cleanly. One tick earned 1,222 and crashed once. The portable notebook limits consecutive lateral motion in either direction to two ticks per four-tick reply. A pause, a vertical move or a reversal starts a new run. The earlier one-second route still identifies the escape opportunity. The capped reply can have a shorter projected clearance. [Measured timing probes](../shorter-sideways-turns/) · [Participant change](planner.patch)
+
+Before playing the eight courses again, replay this notebook on the two new two-tick recordings and the other six earlier camera-driver recordings. For any recording where all 599 replies agree, register the complete sequence of decisions and game pictures and its expected outcome. Compare each registration to an independent native drive by this same notebook. Every course gets a fresh selected-driver control. Retain all original attempts and allow one repeat of an incomplete clock. [Registered references](expected-paths.json) · [Frozen notebooks](builds.json) · [Development issue](https://github.com/lucronn/sdcp/issues/177)
+
+The frozen notebook replayed all 4,792 replies on the eight reference paths. Those paths end with **5,286 combined best-life points and zero crashes**. The native comparison tests whether all 19,168 game pictures actually arrive in the registered order.

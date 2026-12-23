@@ -69,21 +69,23 @@ def chosen_turns(race, agent):
     return events
 
 
-def measure(root, trial, kit, *, single_road=None):
+def measure(root, trial, kit, *, single_road=None, study=HERE):
     sys.path[:0] = [str(trial), str(kit)]
     import agent
     from race_score import read_race_score
 
-    ids = read(HERE / "builds.json")
+    ids = read(study / "builds.json")
     assert (
         sha256(Path(agent.__file__).read_bytes()).hexdigest() == ids["trial"]["agent"]
     )
-    labels = read(HERE / "score-labels.json")
-    refs = read(HERE / "references.json")
-    schedule = read(HERE / "courses.json")
+    labels = read(study / "score-labels.json")
+    refs = read(study / "references.json")
+    schedule = read(study / "courses.json")
     names = {**schedule["primary"], **schedule["unseen"]}
-    frozen = read(HERE / "frozen.json")
-    repeats = read(HERE / "repeats.json") if (HERE / "repeats.json").exists() else []
+    frozen = read(study / "frozen.json")
+    expected_file = study / "expected-paths.json"
+    predicted = read(expected_file) if expected_file.exists() else {}
+    repeats = read(study / "repeats.json") if (study / "repeats.json").exists() else []
     rows = {}
     used = set()
     for i, (name, seed) in enumerate(names.items()):
@@ -173,6 +175,20 @@ def measure(root, trial, kit, *, single_road=None):
                     assert events[0]["image"] == expected[0]["image"]
             if "turn-" + name in refs:
                 item["registered_reproduced"] = fingerprint(new) == refs["turn-" + name]
+            if predicted.get(name, {}).get("fingerprint"):
+                expected_path = predicted[name]
+                actual = fingerprint(new)
+                item["predicted_path"] = {
+                    "actual": actual,
+                    "program_matched": actual["program"]
+                    == expected_path["fingerprint"]["program"],
+                    "pictures_matched": actual["camera"]
+                    == expected_path["fingerprint"]["camera"],
+                    "score_matched": pair["trial"]["best"]
+                    == expected_path["expected_best"],
+                    "crashes_matched": len(pair["trial"]["cards"])
+                    == expected_path["expected_crashes"],
+                }
         rows[name] = item
     if single_road is not None:
         return rows[single_road], used

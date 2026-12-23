@@ -1,0 +1,170 @@
+--- a/agent.py
++++ b/agent.py
+@@ -10 +10 @@
+-from math import ceil, gcd, hypot, isfinite
++from math import ceil, floor, gcd, hypot, isfinite
+@@ -1183,0 +1184,2 @@
++        self.used_sideways_escape = False
++        self.escape_scroll_speed = None
+@@ -1234,0 +1237 @@
++        self.escape_scroll_speed = None
+@@ -1238,0 +1242,2 @@
++                if elapsed == 4 and count >= 2:
++                    self.escape_scroll_speed = speed
+@@ -1382,0 +1388,147 @@
++RACE_KEYS = ([], ['ArrowLeft'], ['ArrowRight'], ['ArrowUp'], ['ArrowDown'])
++RACE_MOVES = ((0, 0), (-6, 0), (6, 0), (0, -6), (0, 6))
++
++
++def race_translate(x, y, move):
++    dx, dy = RACE_MOVES[move]
++    return min(247, max(8, x + dx)), min(249, max(8, y + dy))
++
++
++def race_projected_clearance(mask, speed):
++    # Conservative 18-by-18 footprint with an extra row for fractional scroll.
++    # Check both adjacent integer rows and the whole pictured footprint.
++    if np is None:
++
++        def clear_pixels(x, y, elapsed):
++            top, bottom = floor(y - elapsed * speed) - 9, ceil(y - elapsed * speed) + 9
++            box = (x - 9, top, x + 9, bottom)
++            return (
++                min(box[:2]) >= 0
++                and box[2] <= mask.width
++                and bottom <= mask.height
++                and mask.crop(box).getbbox() is None
++            )
++
++        return clear_pixels
++    ink = np.pad(np.asarray(mask, dtype=bool).astype(np.int32), ((1, 0), (1, 0)))
++    summed = ink.cumsum(0).cumsum(1)
++
++    def clear(x, y, elapsed):
++        top, bottom = floor(y - elapsed * speed) - 9, ceil(y - elapsed * speed) + 9
++        left, right = x - 9, x + 9
++        if min(top, left) < 0 or right > mask.width or bottom > mask.height:
++            return False
++        return not (
++            summed[bottom, right]
++            - summed[top, right]
++            - summed[bottom, left]
++            + summed[top, left]
++        )
++
++    return clear
++
++
++def ranked_route(clear, car, prefix, stripe, *, keys, translate, horizon):
++    x, y = car[:2]
++    off = pushes = 0
++    path = b""
++    for tick, accepted_keys in enumerate(prefix, 1):
++        direction = keys.index(accepted_keys)
++        x, y = translate(x, y, direction)
++        if not clear(x, y, tick):
++            return dict(
++                clear_ticks=tick - 1,
++                first_blocked_center=[x, y],
++                prefix_blocked=True,
++                path=list(path),
++            )
++        off += abs(x - stripe) > 7
++        pushes += bool(direction)
++        path += bytes([direction])
++
++    # Each extension can only increase its rank. The first route removed at a
++    # given depth therefore has the best rank attainable at that depth.
++    frontier = [(off, pushes, path, x, y)]
++    best = {(len(path), x, y): (off, pushes, path)}
++    longest_tick = -1
++    while frontier:
++        off, pushes, path, x, y = heappop(frontier)
++        tick = len(path)
++        if (off, pushes, path) != best[(tick, x, y)]:
++            continue
++        if tick > longest_tick:
++            longest_tick = tick
++            winner = off, pushes, path
++        if tick >= horizon:
++            break
++        for direction in range(len(keys)):
++            nx, ny = translate(x, y, direction)
++            if not clear(nx, ny, tick + 1):
++                continue
++            rank = (
++                off + (abs(nx - stripe) > 7),
++                pushes + bool(direction),
++                path + bytes([direction]),
++            )
++            state = tick + 1, nx, ny
++            if state not in best or rank < best[state]:
++                best[state] = rank
++                heappush(frontier, (*rank, nx, ny))
++    off, pushes, path = winner
++    return dict(
++        clear_ticks=longest_tick,
++        prefix_blocked=False,
++        path=list(path),
++        off_stripe_ticks=off,
++        input_ticks=pushes,
++    )
++
++
++def limit_lateral_run(directions, limit):
++    """Keep at most the first consecutive lateral ticks in one steering direction."""
++    result = []
++    previous = None
++    length = 0
++    for direction in directions:
++        if direction in (1, 2):
++            length = length + 1 if direction == previous else 1
++        else:
++            length = 0
++        result.append(0 if length > limit else direction)
++        previous = direction
++    return result
++
++
++def sideways_before_up(directions, scroll, obs, player, line, edges):
++    if (scroll is None or scroll.used_sideways_escape or scroll.escape_scroll_speed is None
++            or obs.info.get('fps') != 20 or obs.info.get('grid_frames') != 4
++            or player is None or len(directions) != 4 or 3 not in directions):
++        return directions
++    stripe = scoring_stripe_center(line)
++    if stripe is None:
++        return directions
++    queue = []
++    for frame in range(obs.frame, obs.frame + 4):
++        active = [step['keys'] for step in obs.program if step['start_frame'] <= frame < step['end_frame']]
++        if len(active) > 1 or (active and active[0] not in RACE_KEYS):
++            return directions
++        queue.append(active[0] if active else [])
++    clear = lru_cache(maxsize=None)(race_projected_clearance(edges, scroll.escape_scroll_speed))
++    x, y = player[:2]
++    for tick, move in enumerate([RACE_KEYS.index(k) for k in queue] + list(directions), 1):
++        x, y = race_translate(x, y, move)
++        if not clear(x, y, tick):
++            if tick <= 4 or 3 not in directions[:tick - 4]:
++                return directions
++            break
++    else:
++        return directions
++    route = ranked_route(clear, player, queue, stripe, keys=RACE_KEYS, translate=race_translate, horizon=20)
++    if route['clear_ticks'] == 20:
++        alternative = route['path'][4:8]
++        if 3 not in alternative and any(move in (1, 2) for move in alternative):
++            scroll.used_sideways_escape = True
++            return limit_lateral_run(alternative, 2)
++    return directions
++
++
+@@ -1408,0 +1561 @@
++    visible_player = player
+@@ -1441,0 +1595 @@
++    pictured_edges = fringe
+@@ -1469,0 +1624 @@
++        directions = sideways_before_up(directions, scroll, obs, visible_player, line, pictured_edges)
+@@ -1472 +1627 @@
+-        keys = ([], ['ArrowLeft'], ['ArrowRight'], ['ArrowUp'], ['ArrowDown'])
++        keys = RACE_KEYS

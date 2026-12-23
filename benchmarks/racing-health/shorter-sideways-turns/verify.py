@@ -3,7 +3,9 @@
 from argparse import ArgumentParser
 from hashlib import file_digest
 from pathlib import Path
-import sys, subprocess
+import subprocess
+import sys
+import tarfile
 from experiment import HERE, HEALTH, PARENT, PREVIOUS, CASES, ROADS, intervention, read
 from registered_verification import rebuild, restore_attempts
 from race_archives import unpack_archive
@@ -27,6 +29,23 @@ def verify(assets, previous, source, kit, output):
         item = ref["groups"][group][road]
         unpack_archive(item, previous / item["asset"], root / group / road)
     player = output / "pins/control-held2/player"
+    previous_source = ref["package"]["source"]
+    archive = previous / previous_source["asset"]
+    with archive.open("rb") as stream:
+        assert file_digest(stream, "sha256").hexdigest() == previous_source["sha256"]
+    with tarfile.open(archive) as bundle:
+        bundle.extractall(output / "three-tick-player", filter="data")
+    subprocess.run(
+        [
+            sys.executable,
+            HERE / "clearance.py",
+            root,
+            output / "three-tick-player",
+            kit,
+            "--check",
+        ],
+        check=True,
+    )
     subprocess.run(
         [sys.executable, HERE / "register.py", root, player, kit, "--check"], check=True
     )
