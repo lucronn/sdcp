@@ -5,7 +5,7 @@ on:
       study:
         description: Registered driver pair
         type: choice
-        options: [racing-side-clearance, later-side-contact]
+        options: [racing-side-clearance, later-side-contact, turn-timing]
         default: racing-side-clearance
       cases:
         type: string
@@ -32,6 +32,7 @@ jobs:
             /benchmarks/racing-health/last-clear-turn/study.py
             /benchmarks/racing-health/racing-side-clearance/
             /benchmarks/racing-health/later-side-contact/
+            /benchmarks/racing-health/turn-timing/
             /benchmarks/racing-health/return-reserve/
             /benchmarks/racing-health/steering-timeline/observe.py
             /benchmarks/racing-health/steering-timeline/run.py

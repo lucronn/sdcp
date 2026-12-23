@@ -1,0 +1,11 @@
+# Can the racer steer the same way and change only the timing?
+
+On one earlier road a 50 ms delay let a driver take the same three steps to the right. On another road it switched from right to left and lost eleven points. This entrant keeps every active key, in order, and tries different places to put the idle ticks. It changes the timing only if the camera shows more time before an obstacle grazes the side of the car and the body stays clear. Among equal improvements it moves the keypresses as little as possible. [Previous twelve races](../later-side-contact#twelve-finished-roads) · [Participant change](planner.patch)
+
+## Registered comparison
+
+On the earlier twelve release recordings, the timing change found 15 opportunities in 7,188 decisions. On road 175214 it bought four obstacle-free ticks by delaying the three right movements. On 445793 it retained the original turn where the first-contact driver had switched sides. On 669952 and 518136 the original footage contained no eligible timing change. [All earlier pictures and choices](original-turns.json) · [743 installed tests and six native helpers](package.json)
+
+Play the selected release and this notebook for two minutes on twelve familiar roads and eight new ones. Freeze every seed and both notebooks before native play. Check all 599 scheduled decisions and 2,396 delivered camera frames. Keep missed decisions and allow one paired repeat. The new layouts must show distinct camera openings unseen on the preceding 54 roads. [Twenty seeds](courses.json) · [Notebook identities](builds.json)
+
+On familiar roads require zero candidate crashes and at least the released score on each road. On 669952 also require a later and higher-scoring first life, a higher best score and fewer crashes. Check the three roads the previous candidate rescued and the combined score on the seven originally clean roads from its eight-road test. On the eight new roads require at least the released total score, no more crashes and retention of every previously clean finish. Race the new roads whatever the familiar outcome. Qualification for a new download also requires the other 42 historical courses, both save paths and the other three games.

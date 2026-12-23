@@ -1,0 +1,55 @@
+--- a/agent.py
++++ b/agent.py
+@@ -9,0 +10 @@
++from itertools import combinations
+@@ -526,0 +528,48 @@
++
++
++def side_clear_ticks(hazards, player, obs, speed, directions):
++    """Count clear ticks before the first side touch. A body hit or unavailable path returns -1."""
++    cadence = obs.info['grid_frames']
++    if not directions or not 1 <= cadence <= 8 or len(directions) != cadence or not 0 < speed <= hazards.height:
++        return -1
++    x, y, _ = player
++    for frame in range(obs.frame, obs.frame + cadence):
++        x, y = track_position_at_tick(x, y, obs.program, frame)
++    clear = cadence
++    moves = ((0, 0), (-1, 0), (1, 0), (0, -1), (0, 1))
++    for offset, direction in enumerate(directions):
++        dx, dy = moves[direction]
++        x = min(247, max(8, x + TRACK_SPEED * dx))
++        y = min(249, max(8, y + TRACK_SPEED * dy))
++        row = y - round((cadence + offset + 1) * speed)
++        band = hazards.crop((x - 9, row - 8, x + 10, row + 9))
++        if band.getbbox():
++            if band.crop((1, 0, 18, 17)).getbbox():
++                return -1
++            clear = min(clear, offset)
++    return clear
++
++
++def retime_racing_turn(hazards, player, obs, speed, directions):
++    """Change only the timing of an existing turn when doing so buys visible clearance."""
++    if not directions or 0 not in directions or not any(key in (1, 2) for key in directions):
++        return directions
++    clear = side_clear_ticks(hazards, player, obs, speed, directions)
++    if clear < 0 or clear == len(directions):
++        return directions
++    active = [(tick, key) for tick, key in enumerate(directions) if key]
++    original_ticks, keys = zip(*active)
++    best = directions
++    best_rank = (clear, 0)
++    for ticks in combinations(range(len(directions)), len(keys)):
++        if ticks == original_ticks:
++            continue
++        plan = [0] * len(directions)
++        for tick, key in zip(ticks, keys):
++            plan[tick] = key
++        candidate_clear = side_clear_ticks(hazards, player, obs, speed, plan)
++        shift = sum(abs(a - b) for a, b in zip(original_ticks, ticks))
++        rank = (candidate_clear, -shift)
++        if rank > best_rank:
++            best, best_rank = plan, rank
++    return best
+@@ -1327,0 +1377 @@
++    directions = retime_racing_turn(fringe, player, obs, scroll_speed, directions)

@@ -29,6 +29,10 @@ def compare(root, group, repeat=None):
     previous = HEALTH/'next-program-clearance'
     prior = {n:p['trial'] for g in ('primary','remaining','unseen')
              for n,p in read(previous/(g+'.json'))['roads'].items()}
+    if (HERE / 'courses.json').is_file():
+        history = HEALTH / 'later-side-contact'
+        prior.update({n: p['release'] for g in ('primary', 'unseen')
+                      for n, p in read(history / (g + '.json'))['roads'].items()})
     checks = {'clocks':all(r['complete'] for p in rows.values() for r in p.values())}
     paths = {}
     for name, pair in rows.items():
@@ -54,6 +58,8 @@ def compare(root, group, repeat=None):
             checks[name+'_crashes'] = candidate['crashes'] <= original['crashes']
     totals = {role:{k:sum(pair[role][k] for pair in rows.values()) for k in ('best','crashes','controls','missing')}
               for role in ('release','trial')}
+    if group == 'primary' and (HERE / 'courses.json').is_file():
+        checks['all_familiar_clean'] = totals['trial']['crashes'] == 0
     if group == 'unseen':
         assert len({p['trial']['layout'] for p in rows.values()}) == len(rows)
         checks.update(score=totals['trial']['best']>=totals['release']['best'],
