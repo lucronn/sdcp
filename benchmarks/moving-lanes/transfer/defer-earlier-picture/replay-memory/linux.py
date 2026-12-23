@@ -1,22 +1,22 @@
 """Restore the frozen contestant and unmodified July camera, then run the memory comparison."""
 from argparse import ArgumentParser
+from hashlib import file_digest
 import json
 from pathlib import Path
+import runpy
 import subprocess
 import sys
 
 HERE = Path(__file__).resolve().parent
 BENCH = HERE.parents[3]
-sys.path.insert(0, str(BENCH / "submission-output/public-roster/hosted-linux"))
-from prepare import stage
 from check import compare
-from hashlib import file_digest
 
 
 def measure(root):
     stock = root / "staged"
     pins = json.loads((BENCH / "first-person-maze/opening-bounds/stock-clock/inputs.json").read_bytes())
-    stage(stock, notebook_release=pins)
+    prepare = BENCH / "submission-output/public-roster/hosted-linux/prepare.py"
+    runpy.run_path(str(prepare))["stage"](stock, notebook_release=pins)
     source = stock / "source"
     notebook = json.loads((stock / "sdcp-contest.ipynb").read_bytes())
     cell, = (c for c in notebook["cells"] if c["id"] == "native-helpers")
