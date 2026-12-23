@@ -1,0 +1,34 @@
+--- a/agent.py
++++ b/agent.py
+@@ -418,6 +418,23 @@
+             round(sum(py for _, py in support)/len(support)))
+ 
+ 
++def pictured_car_y(ink, x, y):
++    """Use a bounded 16-row silhouette when the car's central columns agree."""
++    if x < 2 or x + 2 >= ink.width:
++        return y
++    top = max(0, y - 10)
++    bottom = min(ink.height, y + 11)
++    strip = ink.crop((x - 2, top, x + 3, bottom)).tobytes()
++    supported = [sum(strip[i:i+5]) >= 3 * 255 for i in range(0, len(strip), 5)]
++    if supported.count(True) != 16:
++        return y
++    first = supported.index(True)
++    end = first + 16
++    if first == 0 or end >= len(supported) or not all(supported[first:end]):
++        return y
++    return top + first + 8
++
++
+ def track_player(ink, filled, near=None):
+     # Damage replaces the top portion of the racer with black. A dense square
+     # of either color distinguishes the racer from the smaller pickups.
+@@ -448,6 +465,7 @@
+             return None
+         x, cy = found
+         y = top + cy
++    y = pictured_car_y(ink, x, y)
+     health = filled.crop((x - 5, y - 6, x + 6, y + 7)).histogram()[255] / 143
+     return x, y, health
+ 

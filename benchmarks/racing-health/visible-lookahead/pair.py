@@ -31,17 +31,17 @@ def save(path, value):
     path.write_text(json.dumps(value, indent=2) + '\n')
 
 
-def role_report(root, road, role, *, audit=False):
+def role_report(root, road, role, *, audit=False, study=STUDY, courses=COURSES):
     sys.path[:0] = [str(root/role), str(root/'kit')]
     race = root/(road+'-'+role)
-    replay = inspect(race, role, builds=read(STUDY/'builds.json'), include_crashes=True)
+    replay = inspect(race, role, builds=read(study/'builds.json'), include_crashes=True)
     practice = read(race/'practice.json')
     cards = practice['racing']
     assert replay['matched'] == replay['turns']
     if not audit:
         assert replay['complete']
     assert len(replay['native_crashes']) == len(cards['completed_scores'])
-    assert replay['course'] == (COURSES[road][0] or 'stock')
+    assert replay['course'] == (courses[road][0] or 'stock')
     assert replay['raw'] is None and replay['saved'] == 0.
     row = dict(
         road=road, role=role, seconds=practice['game_s'], turns=replay['turns'],
@@ -56,7 +56,7 @@ def role_report(root, road, role, *, audit=False):
     save(root/(role+('-audit.json' if audit else '-result.json')), row)
 
 
-def build(root):
+def build(root, study=STUDY):
     frozen = read(BENCH/'maze-control-clock/frame-pacing/draw-stages/inputs.json')
     stage(root, notebook_release=frozen)
     source = root/'source'
@@ -64,9 +64,9 @@ def build(root):
     (root/'sdcp-contest.ipynb').rename(root/'release.ipynb')
     trial = root/'trial'
     shutil.copytree(root/'release', trial)
-    subprocess.run(['patch','-p1','-i',STUDY/'planner.patch'], cwd=trial, check=True)
+    subprocess.run(['patch','-p1','-i',study/'planner.patch'], cwd=trial, check=True)
     subprocess.run([sys.executable,'build_submission.py',root/'trial.ipynb'], cwd=trial, check=True)
-    builds = read(STUDY/'builds.json')
+    builds = read(study/'builds.json')
     for role in ('release','trial'):
         book = root/(role+'.ipynb')
         assert sha256(book.read_bytes()).hexdigest() == builds[role]['notebook']
@@ -76,16 +76,16 @@ def build(root):
                        cwd=root/role, check=True)
 
 
-def capture(root, road):
-    build(root)
-    first = COURSES[road][2]
+def capture(root, road, *, study=STUDY, courses=COURSES, runner=__file__, audit=False):
+    build(root, study)
+    first = courses[road][2]
     order = [first, 'release' if first == 'trial' else 'trial']
     for role in order:
         with (root/(road+'-'+role+'.log')).open('x') as log:
-            subprocess.run([sys.executable,__file__,root,road,'--play',role], stdout=log,
+            subprocess.run([sys.executable,runner,root,road,'--play',role], stdout=log,
                            stderr=subprocess.STDOUT, check=True)
     for role in order:
-        subprocess.run([sys.executable,__file__,root,road,'--verify',role], check=True)
+        subprocess.run([sys.executable,runner,root,road,'--audit' if audit else '--verify',role], check=True)
     left = root/(road+'-release')/'pictures'
     for right in (root/(road+'-trial')/'pictures').glob('*.jpg'):
         same = left/right.name
