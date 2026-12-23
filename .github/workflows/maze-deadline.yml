@@ -52,6 +52,7 @@ jobs:
           path: |
             ${{ runner.temp }}/games/*-cameras.tar.zst
             ${{ runner.temp }}/games/*-archive.json
+            ${{ runner.temp }}/games/*-exits.json
             ${{ runner.temp }}/games/*-*/practice.json
             ${{ runner.temp }}/games/*-*/gga_run_details.json
             ${{ runner.temp }}/games/*-*/turns.jsonl
@@ -126,5 +127,5 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install 'Pillow==13.0.0' 'polars==2.2.0'
-      - name: Restore the eight game cameras and independent compatibility records
+      - name: Restore the maze cameras and independent compatibility records
         run: python benchmarks/maze-control-clock/last-stairs/restore.py "$RUNNER_TEMP/maze-originals"

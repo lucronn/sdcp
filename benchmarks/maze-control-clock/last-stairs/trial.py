@@ -45,18 +45,30 @@ def play_pair(root, board):
     stock, candidate = root / "released", root / "trial"
     build(stock, candidate)
     date, order = (None, ("released", "trial")) if board == "january" else BOARDS[board]
+    exits = {}
     for role in order:
         stage = root / role
+        folder = root / (board + "-" + role)
         command = [sys.executable, BENCH / "flight-closing/stock-clock/capture.py", stage,
-                   root / (board + "-" + role), "--game", "blarglike", "--minutes", "10" if date is None else "2"]
+                   folder, "--game", "blarglike", "--minutes", "10" if date is None else "2"]
         if date is not None:
             command.extend(["--practice-date", date])
-        subprocess.run(command, check=True)
+        status = subprocess.run(command).returncode
+        exits[role] = status
+        (root / (board + "-exits.json")).write_text(json.dumps(exits, indent=2) + "\n")
+        if status:
+            # The practice command exits nonzero after saving a valid wall-capped game.
+            print(f"{role} practice exited {status}, original files are in {folder}", flush=True)
     sys.path.insert(0, str(BENCH / "flight-closing/stock-clock/steering/held-clearance"))
     from pack import write_archive
     stats = write_archive(root, root / (board + "-cameras.tar.zst"), True,
                           tuple(board + "-" + role for role in order), picture_order="time")
     (root / (board + "-archive.json")).write_text(json.dumps(stats, indent=2) + "\n")
+    for role, status in exits.items():
+        if status:
+            receipt = json.loads((root / (board + "-" + role) / "practice.json").read_bytes())
+            if receipt.get("wall_capped_s") is None or receipt["wall_capped_s"] != receipt["game_s"]:
+                raise RuntimeError(f"{role} exited {status} without a recorded wall-clock cutoff")
 
 
 if __name__ == "__main__":
