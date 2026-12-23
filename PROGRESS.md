@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The same May picture, two different moves
+
+The two Ubuntu games received the same pictures and chose the same controls until **12.6 seconds**. The next move differed on the very same picture. The doorway player stepped sideways and the edge moved **109 pixels**. Its map reached 17 positions. The earlier reader recorded 11. The earlier reader timed out. The doorway reader timed out. [Full camera and control comparison](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/sloping-doorway/may-doorway-fresh-parent.json) [Watch the game cameras](benchmarks/first-person-maze/sloping-doorway/may-doorway-same-opening.mp4#t=0.1)
+
 ## Did the faster opening reader recover the missing May turn?
 
 The original May player answered its first picture in 162.7 ms and next received frame 12. Frame 8 was missing. The fresh parent replied in 99.8 ms and next received frame 8. It timed out after ten minutes, with 0 missing slots and 0 action errors. [Original camera](https://github.com/lucronn/sdcp/releases/download/first-person-maze-practice/doorway-floor-crop-may-ubuntu-51202157207.tar.zst) The faster opening reader replied in 73.3 ms and next received frame 8. It timed out after ten minutes, with 0 missing slots and 0 action errors. [Original camera](https://github.com/lucronn/sdcp/releases/download/first-person-maze-practice/opening-bounds-may-ubuntu-51202162287.tar.zst) [First requests, later controls and both complete game outcomes](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/opening-bounds/may-opening-clocks.json)
