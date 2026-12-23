@@ -5,7 +5,7 @@ on:
       notebook:
         description: Released notebook to rebuild and play
         type: choice
-        options: [original, responsive-minefield]
+        options: [original, responsive-minefield, faster-first-maze-picture]
         default: original
   push:
     paths: &evidence
@@ -57,7 +57,10 @@ jobs:
     timeout-minutes: 90
     env:
       STUDY: benchmarks/submission-output/public-roster/hosted-linux
-      RELEASE_FILE: ${{ inputs.notebook == 'responsive-minefield' && 'benchmarks/pictured-minefield/responsive-grid/stock-clock/inputs.json' || 'benchmarks/submission-output/public-roster/hosted-linux/inputs.json' }}
+      RELEASE_FILE: >-
+        ${{ inputs.notebook == 'faster-first-maze-picture' && 'benchmarks/first-person-maze/opening-bounds/stock-clock/inputs.json'
+        || inputs.notebook == 'responsive-minefield' && 'benchmarks/pictured-minefield/responsive-grid/stock-clock/inputs.json'
+        || 'benchmarks/submission-output/public-roster/hosted-linux/inputs.json' }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -70,6 +73,7 @@ jobs:
             /benchmarks/submission-output/public-roster/owned-reader/verify.py
             /benchmarks/submission-output/public-roster/retain.py
             /benchmarks/pictured-minefield/responsive-grid/stock-clock/inputs.json
+            /benchmarks/first-person-maze/opening-bounds/stock-clock/inputs.json
             /benchmarks/submission-output/public-roster/games.json
             /benchmarks/submission-output/submission_output.py
             /benchmarks/submission-output/rehearse.py
