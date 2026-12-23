@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Two ways to steer after the ship disappears
+
+The released player earned **$4,490** over the stock and fresh two-minute courses. Waiting for a visible ship earned **$4,450** with the waypoint held and **$4,450** with the route still updating. The six original recordings contain 3,594 decisions. Both movement trials passed 697 source tests. Both trials missed the registered acceptance rule. The released notebook stays selected. [Cash, remaining ships and the first different controls](https://github.com/lucronn/sdcp/blob/main/benchmarks/flight-closing/stock-clock/steering/README.md) · [Six original game recordings](https://github.com/lucronn/sdcp/releases/tag/flight-visible-position-trials) [Watch the game cameras](benchmarks/flight-closing/stock-clock/steering/flight-steering.mp4#t=0.1)
+
 ## The released maze notebook on four full public contest games
 
 On ARM64, **1 of 4** games qualified. The organizer applied **9,451 of 9,451** decisions it reached. 0 fell within play and went unfilled. Another 2,545 scheduled turns fell after the games stopped. On x86-64, **1 of 4** games qualified. The organizer applied **8,896 of 8,896** decisions it reached. 0 fell within play and went unfilled. Another 3,100 scheduled turns fell after the games stopped. The organizer supplied no raw scores and wrote 0.0 in all eight output rows. Both save layouts passed on each host and each participant served the four games without a callback error. [All eight game results and original archives](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/opening-bounds/stock-clock/README.md) · [Native hosts](https://github.com/lucronn/sdcp/actions/runs/51205027608)

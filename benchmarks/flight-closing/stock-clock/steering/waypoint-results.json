@@ -1,0 +1,875 @@
+{
+  "candidate": "waypoint",
+  "identity": {
+    "released": {
+      "notebook": "2389ee08f07f9d84549137f51f73330a9da6f8f1ed0c0dbb3dcee163dd6f8d90",
+      "agent": "7cd75b6a569cc86c5e441d01e52479ca3be5d77b75cce86def420634af1549b6"
+    },
+    "trial": {
+      "notebook": "10a68d7206adcee1ba00a12de4aecd546478ceff0475b2431bdb531f43d3bc11",
+      "agent": "07cff61a76f822a81cdf0230372a6abdeaa8fadb02a11b6ca01a7138485ba6ee"
+    },
+    "waypoint": {
+      "notebook": "27e22c88d3d21ba3d504993050b93b6f44580d2020f79f01997a844464a0a91f",
+      "agent": "f5875e54f81273e9a86b5a507f800ca15f7f0b27453ffb8eedf2ccf01e913fc3"
+    }
+  },
+  "runs": {
+    "stock-released": {
+      "notebook": "2389ee08f07f9d84549137f51f73330a9da6f8f1ed0c0dbb3dcee163dd6f8d90",
+      "agent": "7cd75b6a569cc86c5e441d01e52479ca3be5d77b75cce86def420634af1549b6",
+      "seed": 708411611,
+      "planned_minutes": 2.0,
+      "game_s": 120.0,
+      "wall_capped_s": null,
+      "drawn": 2400,
+      "decisions": 599,
+      "decision_grid": {
+        "first_frame": 4,
+        "last_frame": 2396,
+        "grid_frames": 4,
+        "observed_points": 599,
+        "unobserved_points": 0,
+        "gaps": 0,
+        "unobserved_with_timed_reply": 0,
+        "examples": [],
+        "missed_points": {
+          "already_rendered": 0,
+          "wall_clock_only": 0,
+          "unresolved": 0
+        },
+        "gap_receipts": []
+      },
+      "replies": 599,
+      "action_errors": 0,
+      "dropped": 0,
+      "refused": 0,
+      "agent_errors": 0,
+      "reference": {
+        "game": "asteroid_capitalist",
+        "unit": "dollars",
+        "minutes": 2.0,
+        "game_s": 120.0,
+        "complete": true,
+        "rule": {
+          "metric": "dollars",
+          "direction": "maximize",
+          "reference": 5760
+        },
+        "raw_score": null,
+        "gateway_row": {
+          "game_id": "asteroid_capitalist",
+          "score": 0.0
+        },
+        "comparisons": {
+          "highest_single_balance": {
+            "value": 2190,
+            "normalized": 0.3802083333333333,
+            "evidence": "corroborated_flight_legs",
+            "lower_bound": false,
+            "unavailable": null
+          },
+          "sum_across_lives": {
+            "value": 2190,
+            "normalized": 0.3802083333333333,
+            "evidence": "reconciled_earnings_across_lives",
+            "lower_bound": false,
+            "unavailable": null
+          }
+        }
+      },
+      "raw": null,
+      "submitted": 0.0,
+      "confirmed_restarts": 0,
+      "best_game": 2190,
+      "sum_across_games": 2190,
+      "legs": [
+        {
+          "first_s": 0.6,
+          "last_s": 119.8,
+          "reliable": true,
+          "started_at_zero": true,
+          "confirmed_peak": 2190,
+          "result_cash": null,
+          "balance": 2190,
+          "pictures": {
+            "opening": [
+              {
+                "frame": 12,
+                "seconds": 0.6,
+                "sha256": "7ffdc958acdcc16222ff242c68caaefc69c0f395708b6bc9e21f5a7ce7fa3435"
+              },
+              {
+                "frame": 16,
+                "seconds": 0.8,
+                "sha256": "48c2bb215a7f386f994f3c52487dc0c9603f60b2c776d200a74a2944f5c57fb2"
+              }
+            ],
+            "peak": [
+              {
+                "frame": 2368,
+                "seconds": 118.4,
+                "sha256": "e03cf7336e352743f40c8c260c8fa5edabe0a61e4d4674862ea0171964d435f7"
+              },
+              {
+                "frame": 2372,
+                "seconds": 118.6,
+                "sha256": "a83c66055b54e77f239cbd4724cd67e471f954ea4747768cf5481017ebd82793"
+              }
+            ]
+          }
+        }
+      ],
+      "original_pictures": 600,
+      "original_bytes": 25503159,
+      "witness_pictures": 4,
+      "witness_bytes": 147894,
+      "organizer_status": "ok",
+      "end": {
+        "ships": 5,
+        "pictures": [
+          {
+            "seconds": 119.75,
+            "sha256": "f74b7a1ab917be0a46d0e534974935537d13105141c35b407676ba04480077c2",
+            "ships": 5,
+            "cash": 2190
+          },
+          {
+            "seconds": 119.8,
+            "sha256": "a5659382840bf3667a4000f0f58f3deee8ac2e18e3acaf537567525ed852aeb7",
+            "ships": 5,
+            "cash": 2190
+          }
+        ]
+      },
+      "complete": true
+    },
+    "stock-waypoint": {
+      "notebook": "27e22c88d3d21ba3d504993050b93b6f44580d2020f79f01997a844464a0a91f",
+      "agent": "f5875e54f81273e9a86b5a507f800ca15f7f0b27453ffb8eedf2ccf01e913fc3",
+      "seed": 708411611,
+      "planned_minutes": 2.0,
+      "game_s": 120.0,
+      "wall_capped_s": null,
+      "drawn": 2400,
+      "decisions": 599,
+      "decision_grid": {
+        "first_frame": 4,
+        "last_frame": 2396,
+        "grid_frames": 4,
+        "observed_points": 599,
+        "unobserved_points": 0,
+        "gaps": 0,
+        "unobserved_with_timed_reply": 0,
+        "examples": [],
+        "missed_points": {
+          "already_rendered": 0,
+          "wall_clock_only": 0,
+          "unresolved": 0
+        },
+        "gap_receipts": []
+      },
+      "replies": 599,
+      "action_errors": 0,
+      "dropped": 0,
+      "refused": 0,
+      "agent_errors": 0,
+      "reference": {
+        "game": "asteroid_capitalist",
+        "unit": "dollars",
+        "minutes": 2.0,
+        "game_s": 120.0,
+        "complete": true,
+        "rule": {
+          "metric": "dollars",
+          "direction": "maximize",
+          "reference": 5760
+        },
+        "raw_score": null,
+        "gateway_row": {
+          "game_id": "asteroid_capitalist",
+          "score": 0.0
+        },
+        "comparisons": {
+          "highest_single_balance": {
+            "value": 2330,
+            "normalized": 0.4045138888888889,
+            "evidence": "corroborated_flight_legs",
+            "lower_bound": false,
+            "unavailable": null
+          },
+          "sum_across_lives": {
+            "value": 2330,
+            "normalized": 0.4045138888888889,
+            "evidence": "reconciled_earnings_across_lives",
+            "lower_bound": false,
+            "unavailable": null
+          }
+        }
+      },
+      "raw": null,
+      "submitted": 0.0,
+      "confirmed_restarts": 0,
+      "best_game": 2330,
+      "sum_across_games": 2330,
+      "legs": [
+        {
+          "first_s": 0.6,
+          "last_s": 119.8,
+          "reliable": true,
+          "started_at_zero": true,
+          "confirmed_peak": 2330,
+          "result_cash": null,
+          "balance": 2330,
+          "pictures": {
+            "opening": [
+              {
+                "frame": 12,
+                "seconds": 0.6,
+                "sha256": "7ffdc958acdcc16222ff242c68caaefc69c0f395708b6bc9e21f5a7ce7fa3435"
+              },
+              {
+                "frame": 16,
+                "seconds": 0.8,
+                "sha256": "48c2bb215a7f386f994f3c52487dc0c9603f60b2c776d200a74a2944f5c57fb2"
+              }
+            ],
+            "peak": [
+              {
+                "frame": 2368,
+                "seconds": 118.4,
+                "sha256": "947020c44a02be098e9c9ad7d60841fb2a797b483501edafc5ba8388aa46a8da"
+              },
+              {
+                "frame": 2372,
+                "seconds": 118.6,
+                "sha256": "c988fbe6d1749ec6ab34b5f08fa4d8395dc940a3c17c2511713eebeb202746f5"
+              }
+            ]
+          }
+        }
+      ],
+      "original_pictures": 600,
+      "original_bytes": 24838034,
+      "witness_pictures": 4,
+      "witness_bytes": 142358,
+      "organizer_status": "ok",
+      "end": {
+        "ships": 4,
+        "pictures": [
+          {
+            "seconds": 119.75,
+            "sha256": "41373d37b7bc6153d48072377053f0848df57d1862156894c9dee9eb5ed63267",
+            "ships": 4,
+            "cash": 2330
+          },
+          {
+            "seconds": 119.8,
+            "sha256": "10ea9fb9c73d9a3a65a5ffc82cb0be0c1f8bf98068a37e7fd432ff02c181fc66",
+            "ships": 4,
+            "cash": 2330
+          }
+        ]
+      },
+      "complete": true
+    },
+    "fresh-released": {
+      "notebook": "2389ee08f07f9d84549137f51f73330a9da6f8f1ed0c0dbb3dcee163dd6f8d90",
+      "agent": "7cd75b6a569cc86c5e441d01e52479ca3be5d77b75cce86def420634af1549b6",
+      "seed": 748223875,
+      "planned_minutes": 2.0,
+      "game_s": 120.0,
+      "wall_capped_s": null,
+      "drawn": 2400,
+      "decisions": 599,
+      "decision_grid": {
+        "first_frame": 4,
+        "last_frame": 2396,
+        "grid_frames": 4,
+        "observed_points": 599,
+        "unobserved_points": 0,
+        "gaps": 0,
+        "unobserved_with_timed_reply": 0,
+        "examples": [],
+        "missed_points": {
+          "already_rendered": 0,
+          "wall_clock_only": 0,
+          "unresolved": 0
+        },
+        "gap_receipts": []
+      },
+      "replies": 599,
+      "action_errors": 0,
+      "dropped": 0,
+      "refused": 0,
+      "agent_errors": 0,
+      "reference": {
+        "game": "asteroid_capitalist",
+        "unit": "dollars",
+        "minutes": 2.0,
+        "game_s": 120.0,
+        "complete": true,
+        "rule": {
+          "metric": "dollars",
+          "direction": "maximize",
+          "reference": 5760
+        },
+        "raw_score": null,
+        "gateway_row": {
+          "game_id": "asteroid_capitalist",
+          "score": 0.0
+        },
+        "comparisons": {
+          "highest_single_balance": {
+            "value": 2300,
+            "normalized": 0.3993055555555556,
+            "evidence": "corroborated_flight_legs",
+            "lower_bound": false,
+            "unavailable": null
+          },
+          "sum_across_lives": {
+            "value": 2300,
+            "normalized": 0.3993055555555556,
+            "evidence": "reconciled_earnings_across_lives",
+            "lower_bound": false,
+            "unavailable": null
+          }
+        }
+      },
+      "raw": null,
+      "submitted": 0.0,
+      "confirmed_restarts": 0,
+      "best_game": 2300,
+      "sum_across_games": 2300,
+      "legs": [
+        {
+          "first_s": 0.6,
+          "last_s": 119.8,
+          "reliable": true,
+          "started_at_zero": true,
+          "confirmed_peak": 2300,
+          "result_cash": null,
+          "balance": 2300,
+          "pictures": {
+            "opening": [
+              {
+                "frame": 12,
+                "seconds": 0.6,
+                "sha256": "4a9daf7e44cb32cf8360073badb64b0c754c663c97ea2f9504b51c454acb7eee"
+              },
+              {
+                "frame": 16,
+                "seconds": 0.8,
+                "sha256": "e3d2b76d1dbf4c9c50202e0000e9e321b79d7ef85fc7f78bb72e0507c6a377e1"
+              }
+            ],
+            "peak": [
+              {
+                "frame": 2332,
+                "seconds": 116.6,
+                "sha256": "cd7b4f45473c6eba70c5b42ae39c8c9b8a57dde6f011442de2808d037d3e1e3f"
+              },
+              {
+                "frame": 2336,
+                "seconds": 116.8,
+                "sha256": "56a582dd060ec4edbbd7be81d22d6ad005b9c11ac5fa1e35dcc1d5473fbf5786"
+              }
+            ]
+          }
+        }
+      ],
+      "original_pictures": 600,
+      "original_bytes": 25083667,
+      "witness_pictures": 4,
+      "witness_bytes": 152293,
+      "organizer_status": "ok",
+      "end": {
+        "ships": 3,
+        "pictures": [
+          {
+            "seconds": 119.75,
+            "sha256": "5c8af2de97ec05f61772c590d004caf30664e9f5062f1756e3f291807f6b6d87",
+            "ships": 3,
+            "cash": 2300
+          },
+          {
+            "seconds": 119.8,
+            "sha256": "0b8613d760edb40c25cb28a59d2e81470f036f120f89565101df2b1de1b3e7f9",
+            "ships": 3,
+            "cash": 2300
+          }
+        ]
+      },
+      "complete": true
+    },
+    "fresh-waypoint": {
+      "notebook": "27e22c88d3d21ba3d504993050b93b6f44580d2020f79f01997a844464a0a91f",
+      "agent": "f5875e54f81273e9a86b5a507f800ca15f7f0b27453ffb8eedf2ccf01e913fc3",
+      "seed": 748223875,
+      "planned_minutes": 2.0,
+      "game_s": 120.0,
+      "wall_capped_s": null,
+      "drawn": 2400,
+      "decisions": 599,
+      "decision_grid": {
+        "first_frame": 4,
+        "last_frame": 2396,
+        "grid_frames": 4,
+        "observed_points": 599,
+        "unobserved_points": 0,
+        "gaps": 0,
+        "unobserved_with_timed_reply": 0,
+        "examples": [],
+        "missed_points": {
+          "already_rendered": 0,
+          "wall_clock_only": 0,
+          "unresolved": 0
+        },
+        "gap_receipts": []
+      },
+      "replies": 599,
+      "action_errors": 0,
+      "dropped": 0,
+      "refused": 0,
+      "agent_errors": 0,
+      "reference": {
+        "game": "asteroid_capitalist",
+        "unit": "dollars",
+        "minutes": 2.0,
+        "game_s": 120.0,
+        "complete": true,
+        "rule": {
+          "metric": "dollars",
+          "direction": "maximize",
+          "reference": 5760
+        },
+        "raw_score": null,
+        "gateway_row": {
+          "game_id": "asteroid_capitalist",
+          "score": 0.0
+        },
+        "comparisons": {
+          "highest_single_balance": {
+            "value": 1540,
+            "normalized": 0.2673611111111111,
+            "evidence": "corroborated_flight_legs",
+            "lower_bound": false,
+            "unavailable": null
+          },
+          "sum_across_lives": {
+            "value": 2120,
+            "normalized": 0.3680555555555556,
+            "evidence": "reconciled_earnings_across_lives",
+            "lower_bound": false,
+            "unavailable": null
+          }
+        }
+      },
+      "raw": null,
+      "submitted": 0.0,
+      "confirmed_restarts": 1,
+      "best_game": 1540,
+      "sum_across_games": 2120,
+      "legs": [
+        {
+          "first_s": 0.6,
+          "last_s": 85.0,
+          "reliable": true,
+          "started_at_zero": true,
+          "confirmed_peak": 1540,
+          "result_cash": 1540,
+          "balance": 1540,
+          "pictures": {
+            "opening": [
+              {
+                "frame": 12,
+                "seconds": 0.6,
+                "sha256": "4a9daf7e44cb32cf8360073badb64b0c754c663c97ea2f9504b51c454acb7eee"
+              },
+              {
+                "frame": 16,
+                "seconds": 0.8,
+                "sha256": "e3d2b76d1dbf4c9c50202e0000e9e321b79d7ef85fc7f78bb72e0507c6a377e1"
+              }
+            ],
+            "peak": [
+              {
+                "frame": 1696,
+                "seconds": 84.8,
+                "sha256": "0063e4c755669e168a2786a12fdace0c8ef6fd9586d17262943e46d618419a5c"
+              },
+              {
+                "frame": 1700,
+                "seconds": 85.0,
+                "sha256": "0eb24d96db80761c699a2895256b60448160eedede84daf16a01678a55fd3f72"
+              }
+            ],
+            "result": [
+              {
+                "frame": 1704,
+                "seconds": 85.2,
+                "sha256": "722054417ea5ce880cd76b95437f90e2800e14765e600e0180edbca73ce68303"
+              },
+              {
+                "frame": 1708,
+                "seconds": 85.4,
+                "sha256": "8816428ad91d95e3ccd5ac0504bb2abd563dc12b0176c5a4a344548d63bf92f6"
+              }
+            ]
+          }
+        },
+        {
+          "first_s": 85.6,
+          "last_s": 119.8,
+          "reliable": true,
+          "started_at_zero": true,
+          "confirmed_peak": 580,
+          "result_cash": null,
+          "balance": 580,
+          "pictures": {
+            "opening": [
+              {
+                "frame": 1712,
+                "seconds": 85.6,
+                "sha256": "dc9b55f7739c20aef676f369797d3cfe33578e8113747db97480f9a6dd0907de"
+              },
+              {
+                "frame": 1716,
+                "seconds": 85.8,
+                "sha256": "4f4c2e8707466a6089d73e3f7fbf304673c93ef2b3480c186280b24e6e6f79da"
+              }
+            ],
+            "peak": [
+              {
+                "frame": 2392,
+                "seconds": 119.6,
+                "sha256": "363875b494ac15893b92968d11fd5e8f43ff492052ef6f7504e1746169c8c425"
+              },
+              {
+                "frame": 2396,
+                "seconds": 119.8,
+                "sha256": "527f0569734f1f98798d395421c9baf53b857d0c0daa8f87cbb3b258471da3a0"
+              }
+            ]
+          }
+        }
+      ],
+      "original_pictures": 600,
+      "original_bytes": 24456943,
+      "witness_pictures": 10,
+      "witness_bytes": 376772,
+      "organizer_status": "ok",
+      "end": {
+        "ships": 6,
+        "pictures": [
+          {
+            "seconds": 119.75,
+            "sha256": "c197c7d481fe9b5f292f8bbc302df78bed83f93238cb5d401e8682a053c7fcc8",
+            "ships": 6,
+            "cash": 580
+          },
+          {
+            "seconds": 119.8,
+            "sha256": "527f0569734f1f98798d395421c9baf53b857d0c0daa8f87cbb3b258471da3a0",
+            "ships": 6,
+            "cash": 580
+          }
+        ]
+      },
+      "complete": true
+    }
+  },
+  "pairs": {
+    "stock": {
+      "first_changed_control": 1156,
+      "first_changed_picture": 1196,
+      "both_frames": 599,
+      "unshared_frames": [],
+      "first_controls": {
+        "released": {
+          "seconds": 57.8,
+          "frame": 1156,
+          "jpeg": "d2c80167ac5b3f4065f96594b05fc1805078864c236fbabd315050c153da8421",
+          "ships": 7,
+          "cash": 990,
+          "hull": null,
+          "movement": [
+            "a",
+            "w"
+          ],
+          "tool": "sequence",
+          "params": {
+            "steps": [
+              {
+                "duration_frames": 1,
+                "buttons": [
+                  "left"
+                ],
+                "keys": [
+                  "a",
+                  "w"
+                ],
+                "x": 519,
+                "y": 292
+              },
+              {
+                "duration_frames": 1,
+                "buttons": [
+                  "left"
+                ],
+                "keys": [
+                  "a",
+                  "w"
+                ],
+                "x": 511,
+                "y": 292
+              },
+              {
+                "duration_frames": 1,
+                "buttons": [
+                  "left"
+                ],
+                "keys": [
+                  "a",
+                  "w"
+                ],
+                "x": 503,
+                "y": 292
+              },
+              {
+                "duration_frames": 0,
+                "buttons": [
+                  "left"
+                ],
+                "keys": [
+                  "a",
+                  "w"
+                ],
+                "x": 495,
+                "y": 292
+              }
+            ]
+          },
+          "acknowledged": true
+        },
+        "waypoint": {
+          "seconds": 57.8,
+          "frame": 1156,
+          "jpeg": "d2c80167ac5b3f4065f96594b05fc1805078864c236fbabd315050c153da8421",
+          "ships": 7,
+          "cash": 990,
+          "hull": null,
+          "movement": [],
+          "tool": "sequence",
+          "params": {
+            "steps": [
+              {
+                "duration_frames": 1,
+                "keys": [],
+                "buttons": [
+                  "left"
+                ],
+                "x": 519,
+                "y": 292
+              },
+              {
+                "duration_frames": 1,
+                "keys": [],
+                "buttons": [
+                  "left"
+                ],
+                "x": 511,
+                "y": 292
+              },
+              {
+                "duration_frames": 1,
+                "keys": [],
+                "buttons": [
+                  "left"
+                ],
+                "x": 503,
+                "y": 292
+              },
+              {
+                "duration_frames": 0,
+                "keys": [],
+                "buttons": [
+                  "left"
+                ],
+                "x": 495,
+                "y": 292
+              }
+            ]
+          },
+          "acknowledged": true
+        }
+      },
+      "matched_through_changed_movement": true,
+      "matching_pictures": 298,
+      "matching_controls": 303,
+      "next_detected_on_both": {
+        "seconds": 59.2,
+        "frame": 1184,
+        "released": [
+          9,
+          45
+        ],
+        "waypoint": [
+          9,
+          45
+        ]
+      }
+    },
+    "fresh": {
+      "first_changed_control": 436,
+      "first_changed_picture": 476,
+      "both_frames": 599,
+      "unshared_frames": [],
+      "first_controls": {
+        "released": {
+          "seconds": 21.8,
+          "frame": 436,
+          "jpeg": "843febe4a5001c6148d5b4447e2cf7c528753b90976089ffbdd7895a807c5ac6",
+          "ships": 7,
+          "cash": 400,
+          "hull": null,
+          "movement": [
+            "s"
+          ],
+          "tool": "sequence",
+          "params": {
+            "steps": [
+              {
+                "keys": [
+                  "s"
+                ],
+                "y": 500,
+                "duration_frames": 1,
+                "buttons": [
+                  "left"
+                ],
+                "x": 231
+              },
+              {
+                "keys": [
+                  "s"
+                ],
+                "y": 500,
+                "duration_frames": 1,
+                "buttons": [
+                  "left"
+                ],
+                "x": 223
+              },
+              {
+                "keys": [
+                  "s"
+                ],
+                "y": 500,
+                "duration_frames": 1,
+                "buttons": [
+                  "left"
+                ],
+                "x": 215
+              },
+              {
+                "keys": [
+                  "s"
+                ],
+                "y": 500,
+                "duration_frames": 0,
+                "buttons": [
+                  "left"
+                ],
+                "x": 207
+              }
+            ]
+          },
+          "acknowledged": true
+        },
+        "waypoint": {
+          "seconds": 21.8,
+          "frame": 436,
+          "jpeg": "843febe4a5001c6148d5b4447e2cf7c528753b90976089ffbdd7895a807c5ac6",
+          "ships": 7,
+          "cash": 400,
+          "hull": null,
+          "movement": [],
+          "tool": "sequence",
+          "params": {
+            "steps": [
+              {
+                "keys": [],
+                "y": 500,
+                "x": 231,
+                "buttons": [
+                  "left"
+                ],
+                "duration_frames": 1
+              },
+              {
+                "keys": [],
+                "y": 500,
+                "x": 223,
+                "buttons": [
+                  "left"
+                ],
+                "duration_frames": 1
+              },
+              {
+                "keys": [],
+                "y": 500,
+                "x": 215,
+                "buttons": [
+                  "left"
+                ],
+                "duration_frames": 1
+              },
+              {
+                "keys": [],
+                "y": 500,
+                "x": 207,
+                "buttons": [
+                  "left"
+                ],
+                "duration_frames": 0
+              }
+            ]
+          },
+          "acknowledged": true
+        }
+      },
+      "matched_through_changed_movement": true,
+      "matching_pictures": 118,
+      "matching_controls": 117,
+      "next_detected_on_both": {
+        "seconds": 23.2,
+        "frame": 464,
+        "released": [
+          10,
+          14
+        ],
+        "waypoint": [
+          10,
+          14
+        ]
+      }
+    }
+  },
+  "cash": {
+    "released": 4490,
+    "waypoint": 4450
+  },
+  "ships": {
+    "released": 8,
+    "waypoint": 10
+  },
+  "criteria": {
+    "complete_clocks": true,
+    "both_first_moves_identified": true,
+    "cash_up_three_percent": false,
+    "stock_cash_at_least_even": true,
+    "combined_ships_at_least_even": true
+  },
+  "advance": false
+}

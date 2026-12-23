@@ -21,7 +21,8 @@ def side_by_side(root, course, candidate, frame, rows, label):
     draw = ImageDraw.Draw(canvas)
     draw.text((24, 16), label, font=TITLE, fill=LIGHT)
     draw.text((1176, 24), f"{course.capitalize()} course   {frame / 20:.1f} s", font=SMALL, fill=SUBTLE, anchor="ra")
-    variant = "Wait and hold the waypoint" if candidate == "trial" else "Wait and update the waypoint"
+    variant = {"trial": "Wait and hold the waypoint", "waypoint": "Wait and update the waypoint",
+               "loss": "Wait after a pictured reserve loss"}[candidate]
     for x, arm, title in ((24, "released", "Released player"), (612, candidate, variant)):
         row = rows[arm][frame]
         jpeg = photo(root / (course + "-" + arm) / "decision-pictures", row["image_sha256"])
@@ -42,23 +43,31 @@ def scorecard(reports):
     canvas = Image.new("RGB", (1200, 680), BG)
     draw = ImageDraw.Draw(canvas)
     draw.text((44, 50), "Two minutes on each course", font=TITLE, fill=LIGHT)
-    columns = ((222, "released", "Released"), (500, "trial", "Wait, hold waypoint"),
-               (842, "waypoint", "Wait, update waypoint"))
+    by_arm = {report["candidate"]: report for report in reports}
+    by_arm["released"] = reports[0]
+    if len(reports) == 1:
+        columns = ((330, "released", "Released player"), (725, "loss", "Wait after reserve loss"))
+    else:
+        columns = ((222, "released", "Released"), (500, "trial", "Wait, hold waypoint"),
+                   (842, "waypoint", "Wait, update waypoint"))
     for x, _, label in columns:
         draw.text((x, 155), label, font=BODY, fill=SUBTLE)
     for y, course in ((225, "stock"), (320, "fresh")):
         draw.text((44, y), course.capitalize(), font=TITLE, fill=LIGHT)
         for x, name, _ in columns:
-            report = reports[1] if name == "waypoint" else reports[0]
+            report = by_arm[name]
             run = report["runs"][course + "-" + name]
             cash, ships = run["sum_across_games"], run["end"]["ships"]
             value = (f"${cash:,}" if cash is not None else "Cash unreadable")
             value += f"  /  {ships} ships" if ships is not None else "  /  ships unreadable"
             draw.text((x, y), value, font=BODY, fill=LIGHT)
+            restarts = run["confirmed_restarts"]
+            restart_text = "1 restart" if restarts == 1 else f"{restarts} restarts"
+            draw.text((x, y + 33), restart_text, font=SMALL, fill=SUBTLE)
     advancing = [label for report, (_, _, label) in zip(reports, columns[1:]) if report["advance"]]
     result = ", ".join(advancing) + " advances to a full flight" if advancing else "Keep the released player"
     draw.text((44, 465), result, font=TITLE, fill=GREEN)
-    draw.text((44, 550), "Cash earned and ending ship counts come from the photographed game displays.", font=BODY, fill=SUBTLE)
+    draw.text((44, 550), "A new game starts with eight ships. Cash is summed across the photographed games.", font=BODY, fill=SUBTLE)
     return canvas.tobytes()
 
 
@@ -92,7 +101,8 @@ def render(root, reports, output):
 
 if __name__ == "__main__":
     cli = ArgumentParser(description=__doc__)
-    for name in ("root", "first_report", "waypoint_report", "output"):
-        cli.add_argument(name, type=Path)
+    cli.add_argument("root", type=Path)
+    cli.add_argument("reports", nargs="+", type=Path)
+    cli.add_argument("output", type=Path)
     args = cli.parse_args()
-    render(args.root.resolve(), [read(args.first_report), read(args.waypoint_report)], args.output.resolve())
+    render(args.root.resolve(), [read(report) for report in args.reports], args.output.resolve())
