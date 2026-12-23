@@ -1,0 +1,5 @@
+# Which recovery reply saves the car?
+
+Keep exactly the earlier 100 ms or 150 ms right turn and the resulting approach in each of four Linux recordings. At the first scheduled camera picture after impact, exchange one reply between the previously successful and failed recoveries. Where the driver chose four up ticks, replace the second up with right. Where the driver chose up, right, up, up, remove that right by replacing it with up. Every subsequent decision belongs to the original driver.
+
+Compare each complete two-minute clock with its own original, including every accepted key and every camera frame through the first possible effect. Score the affected life from photographed points and its end time. An added right turn helps only if this life both lasts longer and earns more points. Removing the right harms it only if both measures decline. Report different outcomes separately. Allow a single repeat solely for a clock or prefix that cannot be compared. [Earlier runs and the registered pictures](../../right-turn-clearance/results.json) · [Diagnostic notebook identities](builds.json)
