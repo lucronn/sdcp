@@ -401,3 +401,7 @@ December finished in **4:23.300**, with 0 controls after the result. Every share
 ## Reviewing the doorway change across five native mazes
 
 It added no photographed finish across the five full-game comparisons. The selected notebook has also changed its opening reader. This exact doorway build uses the earlier opening reader. December finished in **4:23.300**. February finished in **3:59.850**. April finished in **1:49.750**. May timed out. June finished in **4:00.350**. [Five outcomes and the selection decision](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/sloping-doorway/selection-review.json)
+
+## Did the faster opening reader recover the missing May turn?
+
+The original May player answered its first picture in 162.7 ms and next received frame 12. Frame 8 was missing. The fresh parent replied in 99.8 ms and next received frame 8. It timed out after ten minutes, with 0 missing slots and 0 action errors. [Original camera](https://github.com/lucronn/sdcp/releases/download/first-person-maze-practice/doorway-floor-crop-may-ubuntu-51202157207.tar.zst) The faster opening reader replied in 73.3 ms and next received frame 8. It timed out after ten minutes, with 0 missing slots and 0 action errors. [Original camera](https://github.com/lucronn/sdcp/releases/download/first-person-maze-practice/opening-bounds-may-ubuntu-51202162287.tar.zst) [First requests, later controls and both complete game outcomes](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/opening-bounds/may-opening-clocks.json)
