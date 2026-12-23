@@ -1,8 +1,9 @@
-"""Reproduce the registered first steering difference from each original public race pair."""
+"""Read a registered steering difference from both original racing cameras."""
 import argparse
+from hashlib import sha256
 from pathlib import Path
 import sys
-from exchange import HERE, HEALTH, PARENTS, ROADS, ROLES, read, save
+from exchange import HERE, HEALTH, PARENTS, ROADS, ROLES, SUITE, read, save
 
 sys.path.insert(0,str(HEALTH/'return-reserve'))
 from assess import parsed, steering
@@ -19,9 +20,19 @@ def choices(captures):
         parents = {role: folder / (road+'-'+role) for role in ROLES}
         diff = steering(parents['release'], parents['trial'])
         assert diff == pair['comparisons'][road]
-        tick = diff['first_different_request']
-        picture, other_picture = diff['picture_at_request']
-        assert picture == other_picture
+        crossing = SUITE.get('later_turns', {}).get(road)
+        if crossing:
+            evidence = read(HEALTH / crossing)
+            later = evidence['release']
+            assert later == evidence['trial']
+            tick, picture = later['frame'], later['picture']
+            first_effect = later['first_different_picture']
+            assert tick > diff['first_different_request']
+        else:
+            tick = diff['first_different_request']
+            picture, other_picture = diff['picture_at_request']
+            assert picture == other_picture
+            first_effect = diff['first_different_picture']
         target = dict(seed=seed, frame=tick, picture=picture, layout=rows['release']['layout'])
         for role, path in parents.items():
             receipt = read(path/'practice.json')
@@ -29,12 +40,15 @@ def choices(captures):
             assert receipt['notebook_sha256'] == read(PARENTS/'builds.json')[role]['notebook']
             turn = next(r for r in parsed(path,'turns.jsonl') if r['frame']==tick)
             assert turn['image_sha256'] == picture
+            assert sha256((path / 'pictures' / (picture + '.jpg')).read_bytes()).hexdigest() == picture
             keys = keys_at(path, tick)
             assert keys is not None
+            if crossing:
+                assert keys == later['applied'][role]
             target[role] = dict(action=[turn['tool'],turn['params']],keys=keys)
         earliest = next(i for i,(a,b) in enumerate(zip(target['release']['keys'],target['trial']['keys'],strict=True)) if a!=b)
         target['first_possible_picture'] = tick + 5 + earliest
-        assert diff['first_different_picture'] >= target['first_possible_picture']
+        assert first_effect >= target['first_possible_picture']
         result[road] = target
     return result
 
