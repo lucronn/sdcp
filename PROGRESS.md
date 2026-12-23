@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Twelve roads without a crash
+
+I changed the racer so it takes a wider turn only if that buys it at least one extra tick before a pictured obstacle. On twelve two-minute roads the released driver crashed **23 times**. The new driver crashed **zero**. On eight roads neither had played, the new driver scored **5,442 points against 5,159**. [Watch two crashes side by side with the clean finishes](benchmarks/racing-health/later-side-contact/roads.mp4#t=0.1)
+
+One new road accounted for 310 extra points. Across the other seven the racer gave back 27. A familiar road also fell from 642 to 632, so I kept the current contest download. On the new road with the largest loss, the revised driver steered left where the old one turned right. Next I’ll test whether changing the timing while keeping the original direction preserves the points. [Twelve scorecards, tested notebook and recordings](https://github.com/lucronn/sdcp/tree/main/benchmarks/racing-health/later-side-contact#twelve-finished-roads)
+
 ## One steering decision was enough for a clean finish
 
 On the road where my racer crashed 21 times, I let the new rule change one steering decision at 4.80 seconds. The original driver handled the remaining 115 seconds. It finished with **689 points and zero crashes**. Keeping the old opening and turning the rule on afterward also worked, for **684 points**. [Watch the four cars side by side](benchmarks/racing-health/clearance-switch/windows.mp4#t=0.1)
