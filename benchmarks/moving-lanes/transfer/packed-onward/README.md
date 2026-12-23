@@ -11,3 +11,7 @@ The combined notebook filled **3 of 5 bays** on its first full July practice gam
 ## Selecting the connected-log river player
 
 The combined notebook is now the selected release. It filled **3 of 5 bays** on the July river. Each native Ubuntu crossing preserved all 149 controls and 596 pictures. The four stock games kept all 596 controls and pictures, both save layouts passed, and the released source rebuilt the notebook and passed 649 tests. [Download the release](https://github.com/lucronn/sdcp/releases/tag/connected-river-logs) · [Ubuntu run](https://github.com/lucronn/sdcp/actions/runs/51173870103) · [First July game and native reports](https://github.com/lucronn/sdcp/tree/main/benchmarks/moving-lanes/transfer/packed-onward)
+
+## Replaying ten minutes of Frogger in 75 MB
+
+The July recording contains 11,964 distinct pictures. Keeping only the eight most recent pictures in memory cut the Mac verifier’s median peak from **818 MB to 75 MB**. It reproduced all 2,991 moves in each of four fresh processes. The median replay took 21.2 seconds before and 20.9 seconds after. A deliberately truncated JPEG failed verification. [Raw measurements and corruption check](https://github.com/lucronn/sdcp/blob/main/benchmarks/moving-lanes/transfer/defer-earlier-picture/replay-memory/mac.json) · [Full July camera](https://github.com/lucronn/sdcp/releases/download/moving-lanes-evidence/full-packed-onward-july.tar.zst)
