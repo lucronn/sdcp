@@ -20,6 +20,8 @@ The car plans 26 moves ahead from the road it can see. At speed, part of a propo
 
 On road F both notebooks gave the same first **62 commands** across Mac and Linux. At **12.6 seconds** both machines showed 66 points and had the same keys held and queued. The pictures differed at 9,225 of 409,600 pixels. The Mac command moved up twice before turning left. Linux moved up once, turned left, then moved up again. [Exact commands and both original images](first-different-turn/comparison.json)
 
+I replayed those 62 Linux commands, then exchanged the two original four-picture sequences while holding the other request fields fixed. The steering followed the pictures in all four combinations. This isolates the first command difference. [Four replays](first-different-turn/crossed-inputs.json) · [Run the comparison](compare_inputs.py)
+
 The current driver passed its 706 installed tests. The trial's three added tests passed. One existing test failed at both road edges. Its eighth command moved down after the car finished returning to the scoring stripe. The race on F also missed both requirements for promotion. [Installed test output](installed-tests.txt) · [Current contest notebook](https://github.com/lucronn/sdcp/releases/tag/longer-corridor-first)
 
 ## Replay the first attempts
