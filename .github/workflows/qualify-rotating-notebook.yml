@@ -1,0 +1,54 @@
+name: Play the rotating notebook on the public roster and two long puzzles
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pair:
+    strategy:
+      fail-fast: false
+      matrix:
+        course: [off_line, blarglike, cavebots, asteroid_capitalist, august, october]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      COURSE: ${{ matrix.course }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /benchmarks/rotating-hexagon/
+            /benchmarks/unfamiliar-paddle/play.py
+            /benchmarks/moving-lanes/stage.py
+            /benchmarks/submission-output/public-roster/hosted-linux/prepare.py
+            /benchmarks/submission-output/public-roster/hosted-linux/inputs.json
+            /benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
+            /benchmarks/four-color-memory/sequences/save_layouts.py
+            /benchmarks/submission-output/public-roster/rehearse-20261219.py
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install the organizer and browser dependencies
+        run: |
+          python -m pip install -r benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
+          python -m playwright install chromium
+          if ! pkg-config --exists libjpeg; then sudo apt-get install -y libjpeg-dev; fi
+      - name: Play the two original notebooks
+        run: python -u benchmarks/rotating-hexagon/contest/native.py "$RUNNER_TEMP/pair" "$COURSE"
+      - name: Exercise both save layouts with the steering notebook
+        if: matrix.course == 'off_line'
+        run: |
+          sudo mkdir /kaggle
+          sudo chown "$USER" /kaggle
+          sudo install -m 0444 "$RUNNER_TEMP/pair/steering.ipynb" /entry.ipynb
+          python benchmarks/four-color-memory/sequences/save_layouts.py "$RUNNER_TEMP/pair/organizer" "$RUNNER_TEMP/pair/evidence/saves" --notebook-sha256 "$(jq -r .notebook benchmarks/rotating-hexagon/turns/package.json)"
+      - name: Retain first attempts, any allowed repeat, and original camera frames
+        if: always()
+        run: tar --zstd --exclude='*/notebook' --exclude='*/opening' -cf "$RUNNER_TEMP/$COURSE.tar.zst" -C "$RUNNER_TEMP/pair" evidence
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: qualify-${{ matrix.course }}
+          path: ${{ runner.temp }}/${{ matrix.course }}.tar.zst
+          if-no-files-found: error
