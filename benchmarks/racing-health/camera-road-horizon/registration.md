@@ -1,0 +1,11 @@
+# How far ahead can the racer actually see?
+
+The previous contender rescued Z3 and tied T. On V it lost one point after steering left at 105.80 seconds. The familiar-road check failed, so the low-health racer remained selected. [Previous 22-road qualification](../three-racing-crashes/traffic/crossings/qualification.json)
+
+At those three decisions the front of the car projected 32 pixels inside the field on Z3, 58 pixels above it on T and 85 pixels above it on V. This uses the car's committed height, the eight-pixel footprint radius, the observed scroll speed, four queued ticks and the planner’s next 26 ticks. The new entrant requires the reference footprint to stay in view before its three-encounter rule can reprice a full-health collision. It holds the reference height fixed for this visibility check. [Frozen entrants](builds.json) · [Source change from the selected release](planner.patch)
+
+Play both notebooks on all 22 roads from the last qualification and eight unopened layouts from Python Random(827579).sample(range(100000,1000000),8). Their seeds are 621853, 907657, 347982, 680443, 966190, 801991, 236778 and 939749. Confirm distinct camera opening fingerprints against the previous 22. Use two-minute Linux practice games, except the existing 30-second refill and stock runs. Alternate which notebook plays first across roads. Keep all camera frames and every control.
+
+Z3 must score at least 675 and finish crash-free. Each of the other 21 familiar roads must match or beat the selected notebook's best-life score with no extra crashes, including T and V individually. Across the eight new roads, require at least the selected notebook's combined best scores and no extra total crashes. No unfamiliar course can lose a previously crash-free finish. Use complete native control clocks for each pair. One paired repeat is allowed solely for an incomplete clock. Keep both attempts, use the entire repeat, and publish any missed clocks. No score-based repeats.
+
+Before selection, reproduce the exact notebook and full packaged test suite, compare accepted controls and native pictures on the other three stock games, and exercise both Kaggle save layouts. The scores here come from the practice game’s visible HUD and printed result cards.

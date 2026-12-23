@@ -1,0 +1,46 @@
+--- a/agent.py
++++ b/agent.py
+@@ -643,0 +644,36 @@
++TRACK_PLAN_TICKS = 26
++
++
++def scoring_lane_blocked_twice(boxes, contact, cadence, speed, line):
++    """Check the scoring columns through the next two of three separate encounters."""
++    if len(boxes) < 3 or speed <= 0:
++        return False
++    x, y, _ = contact
++    near = y + 8 - round(speed * cadence)
++    far = y - 8 - round(speed * (cadence + TRACK_PLAN_TICKS))
++    # The reference path holds the committed height through the final planned tick.
++    if far < 0:
++        return False
++    encounters = []
++    upper_edge = None
++    for left, top, right, bottom in sorted(boxes, key=lambda box: box[3], reverse=True):
++        if left > x + 8 or right <= x - 8 or bottom <= far or top > near:
++            continue
++        if upper_edge is None or upper_edge - bottom >= 16:
++            if len(encounters) == 2:
++                break
++            encounters.append([])
++        encounters[-1].append((left, right))
++        upper_edge = top if upper_edge is None else min(upper_edge, top)
++    else:
++        return False
++
++    center = scoring_stripe_center(line)
++    if center is None:
++        return False
++    columns = [px for px in range(8 + (x - 8) % TRACK_SPEED, TRACK_SIZE - 7, TRACK_SPEED)
++               if abs(px - center) <= 7]
++    return bool(columns) and all(any(left <= px + 8 and right > px - 8 for left, right in band)
++                                 for band in encounters for px in columns)
++
++
+@@ -657 +693 @@
+-    horizon = 26
++    horizon = TRACK_PLAN_TICKS
+@@ -1207,0 +1244,3 @@
++    if contact is not None and scoring_lane_blocked_twice(scroll.squares, contact, cadence, scroll_speed, line):
++        confirmed_full = False
++        contact = None
