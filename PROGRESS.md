@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The practice command was running an older notebook
+
+GitHub had the selected contest notebook. The Mac could build the same file, but the normal practice command still opened an earlier maze release. I fixed the link and added a command to check it before a run. [Sync a practice workspace](https://github.com/lucronn/sdcp/tree/main/benchmarks/submission-output/selected-notebook)
+
+I ran four 30-second games back to back. The selected notebook answered **596 of 596 decisions** on the Mac and again on Ubuntu. Both Kaggle save layouts also wrote the expected placeholder file. The replay lines up the first 12 seconds of each game and shows the actual input the notebook chose. [Watch all four games](benchmarks/submission-output/selected-notebook/quartet.mp4#t=0.1) · [Practice records and save files](https://github.com/lucronn/sdcp/releases/tag/selected-practice-entry-evidence)
+
 ## When waiting paid off in Hextris
 
 At 26 seconds on the August board, both players saw two blue blocks about to land. The released player turned right. The trial considered both blocks and waited. A second and a half later, the score in the middle read **9 on the left and 18 on the right**. The released player reached Game Over at **2,466**. The trial was still playing at the two-minute limit with **4,915**. [Watch the turn and both finishes](benchmarks/rotating-hexagon/visible-landing-pair/landings.mp4#t=0.1)
