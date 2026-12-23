@@ -4,6 +4,8 @@
 
 [Watch one contest notebook play all four public games](https://lucronn.github.io/sdcp/#milestone-one-notebook-four-public-games) · [Download the selected contest notebook](https://github.com/lucronn/sdcp/releases/download/exact-puzzle-thumbnail/sdcp-contest.ipynb) · [Current release qualification](benchmarks/rotating-hexagon/thumbnail/) · [Previous release's full-length practice results](benchmarks/racing-health/next-program-clearance/stock-clock/) · [Notebook releases](https://github.com/lucronn/sdcp/releases)
 
+**Two clean finishes, one expensive turn.** A new steering rule took two roads from 360 and 270 points to 665 and 676. On a third road, it turned a clean finish into 21 crashes. I kept the current contest download. [Watch the three drivers](https://lucronn.github.io/sdcp/#replay-7b0019cb2364646b) · [All 29 road pairs](benchmarks/racing-health/preserve-stripe-ticks/)
+
 **One up press matched the next 576 pictures.** I exchanged the turn at 17.40 seconds. The wider driver followed the released run for another 28.8 seconds, then still crashed. The reverse exchange gave the release nine extra points. [Watch the two roads](https://lucronn.github.io/sdcp/#replay-c1c83163d3e92fe1)
 
 **One steering press, 50 ms apart.** I swapped the opening press. The released driver scored 661 both ways. The trial scored 360 and crashed at the same instant both ways. Their next steering difference came at 17.40 seconds. [Watch the four runs](https://lucronn.github.io/sdcp/#replay-dc509d682a3769bf)

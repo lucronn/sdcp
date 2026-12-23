@@ -14,11 +14,11 @@ from pair import inspect, read, save
 from stock_outcome import result
 
 
-def compare(stock, hex_archive, players):
+def compare(stock, hex_archive, players, study=HERE):
     sys.path[:0] = [str(players / 'trial'), str(players / 'kit')]
     import agent
     from gga.protocol import Observation, tools
-    ids = read(HERE / 'builds.json')
+    ids = read(study / 'builds.json')
     old = read(HEALTH / 'next-program-clearance/builds.json')
     assert sha256(Path(agent.__file__).read_bytes()).hexdigest() == ids['trial']['agent']
     games = {}
@@ -70,11 +70,13 @@ if __name__ == '__main__':
     cli = argparse.ArgumentParser(description=__doc__)
     for key in ('stock', 'hex_archive', 'players'):
         cli.add_argument(key, type=Path)
+    cli.add_argument('--study', type=Path, default=HERE)
     cli.add_argument('--check', action='store_true')
     args = cli.parse_args()
-    data = compare(args.stock.resolve(), args.hex_archive.resolve(), args.players.resolve())
+    study = args.study.resolve()
+    data = compare(args.stock.resolve(), args.hex_archive.resolve(), args.players.resolve(), study)
     if args.check:
-        assert data == read(HERE / 'other-games.json')
+        assert data == read(study / 'other-games.json')
     else:
-        save(HERE / 'other-games.json', data)
+        save(study / 'other-games.json', data)
     print({k:v['matching'] for k,v in data['games'].items()})

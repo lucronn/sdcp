@@ -8,6 +8,7 @@ on:
       - 'benchmarks/racing-health/later-side-contact/**'
       - 'benchmarks/racing-health/turn-timing/**'
       - 'benchmarks/racing-health/keep-turn-direction/**'
+      - 'benchmarks/racing-health/preserve-stripe-ticks/**'
       - 'benchmarks/racing-health/racing-side-clearance/replay_pairs.py'
       - 'benchmarks/racing-health/steering-timeline/observe.py'
 permissions:
@@ -17,7 +18,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        study: [later-side-contact, turn-timing, keep-turn-direction]
+        study: [later-side-contact, turn-timing, keep-turn-direction, preserve-stripe-ticks]
     env:
       STUDY: ${{ matrix.study }}
     runs-on: ubuntu-24.04
@@ -33,6 +34,9 @@ jobs:
             /benchmarks/racing-health/later-side-contact/
             /benchmarks/racing-health/turn-timing/
             /benchmarks/racing-health/keep-turn-direction/
+            /benchmarks/racing-health/preserve-stripe-ticks/
+            /benchmarks/racing-health/later-up-or-right/suite.json
+            /benchmarks/racing-health/later-up-or-right/choices.json
             /benchmarks/rotating-hexagon/thumbnail/archives.json
             /benchmarks/racing-health/right-turn-clearance/
             /benchmarks/racing-health/camera-road-horizon/package.json

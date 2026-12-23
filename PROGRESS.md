@@ -2,6 +2,14 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Staying on the stripe fixed two roads and cost a third
+
+I gave the racing driver one extra rule. Take the wider turn only if it keeps as much time on the scoring stripe. It finished both roads that had beaten the previous driver. One went from **360 to 665 points**, the other from **270 to 676**.
+
+On a third road, the same picture came up on **21 lives**. The driver stayed on the stripe each time and crashed about a second later. The earlier driver took the wider turn there and finished with **691 points**. This one scored **32**. [Watch all three drivers and a new road](benchmarks/racing-health/preserve-stripe-ticks/stripe.mp4#t=0.1)
+
+Across eight new roads the trial beat the selected notebook **4,908 to 4,807**, with **three crashes to four**. It also gained 333 points across 21 familiar roads, but its 22 crashes missed the clean-finish requirement. I kept the existing contest download. All 58 two-minute games delivered every scheduled decision. [Every road and original camera](https://github.com/lucronn/sdcp/tree/main/benchmarks/racing-health/preserve-stripe-ticks)
+
 ## One changed turn bought 28.8 seconds of identical footage
 
 I gave the wider driver the released driver's up press at **17.40 seconds**. Their next **576 pictures matched**. At **46.00 seconds** they chose differently while still looking at the same road. The wider driver crashed at **57.10**, exactly as before. Running the exchange the other way gave the released driver nine extra points, from **661 to 670**. On a second road I moved a left press by one tick. Both drivers kept their original scores and crash times. [Watch the two roads](benchmarks/racing-health/later-up-or-right/one-turn.mp4#t=0.1) · [All eight games and their original pictures](https://github.com/lucronn/sdcp/tree/main/benchmarks/racing-health/later-up-or-right)
