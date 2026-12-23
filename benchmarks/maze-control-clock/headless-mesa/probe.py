@@ -16,16 +16,19 @@ async def browser_report():
     from gga.browser import chromium_args, chromium_env
     from playwright.async_api import async_playwright
 
+    binaries = [path for path in Path(os.environ["PLAYWRIGHT_BROWSERS_PATH"]).rglob("*")
+                if path.name in ("headless_shell", "chrome-headless-shell") and path.is_file()]
+    binary, = binaries
+    with binary.open("rb") as stream:
+        checksum = file_digest(stream, "sha256").hexdigest()
     args = chromium_args(True)
     async with async_playwright() as playwright:
-        browser = await playwright.chromium.launch(headless=True, args=args, env=chromium_env(args))
+        browser = await playwright.chromium.launch(
+            executable_path=str(binary), headless=True, args=args, env=chromium_env(args)
+        )
         try:
             await browser.new_page()
             session = await browser.new_browser_cdp_session()
-            command = await session.send("Browser.getBrowserCommandLine")
-            binary = Path(command["arguments"][0]).resolve(strict=True)
-            with binary.open("rb") as stream:
-                checksum = file_digest(stream, "sha256").hexdigest()
             graphics = (await session.send("SystemInfo.getInfo"))["gpu"]
             return {
                 "architecture": platform.machine(), "browser": browser.version,
@@ -52,7 +55,11 @@ def probe(stage, output):
         cmd += [MESA if profile == "mesa" else STOCK, "python", "/probe.py", "--inside"]
         start = time.monotonic()
         try:
-            results[profile] = json.loads(subprocess.check_output(cmd, text=True, timeout=60))
+            run = subprocess.run(cmd, capture_output=True, text=True, timeout=60)
+            if run.returncode:
+                lines = run.stderr.strip().splitlines()
+                raise ValueError(lines[-1] if lines else f"Browser exited {run.returncode}")
+            results[profile] = json.loads(run.stdout)
         except subprocess.TimeoutExpired:
             subprocess.run(["docker", "rm", "--force", name], stdout=subprocess.DEVNULL, check=False)
             results[profile] = {"error": "No browser report within 60 seconds"}
@@ -62,6 +69,8 @@ def probe(stage, output):
     results["workflow_run"] = os.environ.get("GITHUB_RUN_ID")
     output.write_text(json.dumps(results, indent=2) + "\n")
     print(output.read_text(), end="")
+    if any("error" in results[profile] for profile in ORDERS[platform.machine()]):
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":
