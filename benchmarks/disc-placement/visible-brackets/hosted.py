@@ -22,8 +22,10 @@ def read(p):
     return json.loads(p.read_bytes())
 
 
-def hosted(root, name, timing=False):
-    study = HERE / "fast" if timing else HERE
+def hosted(root, name, timing_study=None):
+    study = HERE / timing_study if timing_study else HERE
+    timing = timing_study is not None
+    (test_file,) = study.glob("test_*.py")
     configs = read(HERE / "courses.json")
     root.mkdir(parents=True)
     parent = root / "parent"
@@ -39,7 +41,7 @@ def hosted(root, name, timing=False):
             "--study",
             study,
             "--tests",
-            "test_clipped_timing.py" if timing else "test_clipped_board.py",
+            test_file.name,
         ],
         check=True,
     )
@@ -117,5 +119,6 @@ if __name__ == "__main__":
     cli.add_argument("root", type=Path)
     cli.add_argument("name", choices=["row", "column"])
     cli.add_argument("--timing", action="store_true")
+    cli.add_argument("--timing-study", choices=("fast", "dispatch"))
     args = cli.parse_args()
-    hosted(args.root.resolve(), args.name, args.timing)
+    hosted(args.root.resolve(), args.name, args.timing_study or ("fast" if args.timing else None))

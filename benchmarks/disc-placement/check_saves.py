@@ -36,6 +36,6 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('root', type=Path)
     parser.add_argument('--window', action='store_true')
-    parser.add_argument('--study', choices=('visible-brackets', 'visible-brackets/fast'))
+    parser.add_argument('--study', choices=('visible-brackets', 'visible-brackets/fast', 'visible-brackets/dispatch'))
     args = parser.parse_args()
     run(args.root.resolve(), args.window, args.study)

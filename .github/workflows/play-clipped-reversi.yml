@@ -2,6 +2,11 @@ name: Play Reversi across two clipped cameras
 on:
   workflow_dispatch:
     inputs:
+      timing_study:
+        description: Optional timing follow-up
+        type: choice
+        options: ['', 'fast', 'dispatch']
+        default: ''
       timing:
         description: Play two cold starts of the shared image calculation
         type: boolean
@@ -46,9 +51,11 @@ jobs:
         env:
           VIEW: ${{ matrix.view }}
           TIMING: ${{ inputs.timing }}
+          TIMING_STUDY: ${{ inputs.timing_study }}
         run: |
           args=()
           if [[ "$TIMING" == "true" ]]; then args+=(--timing); fi
+          if [[ -n "$TIMING_STUDY" ]]; then args+=(--timing-study "$TIMING_STUDY"); fi
           python -u benchmarks/disc-placement/visible-brackets/hosted.py "$RUNNER_TEMP/game" "$VIEW" "${args[@]}"
       - name: Pack original frames and inputs
         if: always()
