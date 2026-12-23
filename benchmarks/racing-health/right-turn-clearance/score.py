@@ -23,11 +23,11 @@ def attempts(root):
             yield 'repeat', name, root / 'repeat' / name
 
 
-def inspect_race(folder, role, identity, labels, agent, read_score):
-    race = folder / (ROAD + '-' + role)
+def inspect_race(folder, role, identity, labels, agent, read_score, *, road=ROAD, seed=680443):
+    race = folder / (road + '-' + role)
     receipt = read(race / 'practice.json')
     audit = read(folder / (role + '-audit.json'))
-    assert receipt['practice_racing_layout']['seed'] == 680443
+    assert receipt['practice_racing_layout']['seed'] == seed
     assert receipt['game_s'] == audit['seconds'] == 120 and audit['drawn'] == 2400
     assert receipt['notebook_sha256'] == audit['book'] == identity['notebook']
     assert receipt['source_sha256'] == identity['agent']

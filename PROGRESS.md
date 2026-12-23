@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## What 150 milliseconds of steering changed
+
+At 78.40 seconds one racer waited and the other pressed up for 150 milliseconds. I swapped that reply. The driver that used to finish with **374 points** now crashed again and scored **267**. The one that used to crash scored **374**. Both copied the other driver's entire race, right down to the last camera frame. [Watch the four runs side by side](benchmarks/racing-health/recovery-reply-exchange/exchange.mp4#t=0.1)
+
+On another road the same experiment went the other way. Giving the released driver one recovery reply took it from **259 points and two crashes to 675 and zero**. Its old path was about to touch an obstacle. On the losing roads it could already coast clear. [All twelve races, controls and measured paths](https://github.com/lucronn/sdcp/tree/main/benchmarks/racing-health/recovery-reply-exchange)
+
 ## One more look before a crash
 
 The orange debris hid the car. One picture earlier, I could still see whether it had already taken damage. Giving the racer that last reading took it from **259 points and two crashes to 676 points and zero crashes** on the same two-minute road. It tied the old racer on all five rematches. [Watch both cars and the six scorecards](benchmarks/racing-health/previous-car-fill/prior-fill.mp4#t=0.1)
