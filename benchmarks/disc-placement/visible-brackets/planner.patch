@@ -1,0 +1,660 @@
+--- a/agent.py
++++ b/agent.py
+@@ -19,0 +20 @@
++from disc_board import DiscPlayer, disc_side
+@@ -6588,0 +6590,2 @@
++        side = disc_side(controls, goal)
++        self.discs = DiscPlayer(side) if side else None
+@@ -6769,0 +6773,2 @@
++        if self.discs:
++            return self.discs.decide(obs, game_thumbnail)
+@@ -7064 +7069 @@
+-        if (line_rules(controls, goal) or flash_start(controls, goal) or ordered_rule(controls, goal)
++        if (disc_side(controls, goal) or line_rules(controls, goal) or flash_start(controls, goal) or ordered_rule(controls, goal)
+--- a/build_submission.py
++++ b/build_submission.py
+@@ -34,0 +35,2 @@
++    clipped = Path(__file__).with_name('clipped_board.py').read_text(encoding='utf-8')
++    discs = Path(__file__).with_name('disc_board.py').read_text(encoding='utf-8')
+@@ -81,0 +84,2 @@
++            code_cell('clipped-board', '%%writefile clipped_board.py\n' + clipped),
++            code_cell('disc-board', '%%writefile disc_board.py\n' + discs),
+--- /dev/null
++++ b/disc_board.py
+@@ -0,0 +1,251 @@
++"""Read an eight-square-wide disc board and reconcile each turn from its picture."""
++from functools import lru_cache
++import re
++
++import numpy as np
++
++
++FULL = (1 << 64) - 1
++FILE_A = 0x0101010101010101
++FILE_H = FILE_A << 7
++DIRECTIONS = ((1, FULL ^ FILE_H), (-1, FULL ^ FILE_A), (8, FULL), (-8, FULL),
++              (9, FULL ^ FILE_H), (7, FULL ^ FILE_A), (-7, FULL ^ FILE_H), (-9, FULL ^ FILE_A))
++CORNERS = sum(1 << i for i in (0, 7, 56, 63))
++EDGES = FILE_A | FILE_H | 0xff | (0xff << 56)
++CORNER_NEIGHBORS = ((0, (1, 8, 9)), (7, (6, 14, 15)), (56, (48, 49, 57)), (63, (54, 55, 62)))
++DIAGONAL = (1 << 27) | (1 << 36)
++OTHER_DIAGONAL = (1 << 28) | (1 << 35)
++
++
++@lru_cache(maxsize=64)
++def disc_side(controls, goal):
++    brief = (controls + ' ' + goal).lower()
++    if not (re.search(r'\b(?:click|tap)(?:s|ing|ping)?\b', controls.lower())
++            and re.search(r'\b(?:square|cell)\b', controls.lower())
++            and re.search(r'\b(?:dis[ck]s?|pieces?)\b', brief)
++            and re.search(r'\b(?:bracket|surround|capture|flip)\w*', goal.lower())
++            and re.search(r'\b(?:most|more)\b', goal.lower())):
++        return None
++    assigned = re.findall(r'\b(?:you (?:play(?: as)?|are)|as|your (?:dis[ck]s|pieces) are) (black|white)\b', brief)
++    return assigned[0] if assigned and len(set(assigned)) == 1 else None
++
++
++def shift(bits, direction, mask):
++    bits &= mask
++    return ((bits << direction) & FULL) if direction > 0 else bits >> -direction
++
++
++def legal(own, other):
++    targets = 0
++    for direction, mask in DIRECTIONS:
++        frontier = shift(own, direction, mask) & other
++        while frontier:
++            frontier = shift(frontier, direction, mask)
++            targets |= frontier
++            frontier &= other
++    return targets & ~(own | other) & FULL
++
++
++def place(own, other, target):
++    if not target or target & (target - 1) or target & (own | other):
++        return None
++    flipped = 0
++    for direction, mask in DIRECTIONS:
++        next_square = shift(target, direction, mask)
++        run = 0
++        while next_square & other:
++            run |= next_square
++            next_square = shift(next_square, direction, mask)
++        if next_square & own:
++            flipped |= run
++    return (own | target | flipped, other ^ flipped) if flipped else None
++
++
++def bits(value):
++    while value:
++        lowest = value & -value
++        yield lowest
++        value ^= lowest
++
++
++def ordered(targets):
++    for zone in (CORNERS, EDGES & ~CORNERS, FULL ^ EDGES):
++        yield from bits(targets & zone)
++
++
++def position_score(own, other, mobility):
++    def net(mask):
++        return (own & mask).bit_count() - (other & mask).bit_count()
++    danger = sum(1 << i for c, adjacent in CORNER_NEIGHBORS if not (own | other) & (1 << c)
++                 for i in adjacent)
++    weight = 3 if (own | other).bit_count() >= 52 else 0
++    return (85 * net(CORNERS) - 17 * net(danger) + 5 * net(EDGES) + weight * net(FULL)
++            + 6 * (mobility.bit_count() - legal(other, own).bit_count()))
++
++
++def search(own, other, depth, alpha, beta, passed=False):
++    options = legal(own, other)
++    if not options:
++        if passed or (own | other) == FULL:
++            return 1000 * (own.bit_count() - other.bit_count())
++        return -search(other, own, depth, -beta, -alpha, True)
++    if depth == 0:
++        return position_score(own, other, options)
++    value = -100000
++    for move in ordered(options):
++        mine, theirs = place(own, other, move)
++        value = max(value, -search(theirs, mine, depth - 1, -beta, -alpha))
++        alpha = max(value, alpha)
++        if alpha >= beta:
++            break
++    return value
++
++
++def choose(own, other):
++    empty = 64 - (own | other).bit_count()
++    depth = empty if empty <= 6 else 3
++    score, best = -100001, 0
++    for move in ordered(legal(own, other)):
++        mine, theirs = place(own, other, move)
++        value = -search(theirs, mine, depth - 1, -100001, -score)
++        if value > score:
++            score, best = value, move
++    return best
++
++
++def intervals(mask, axis):
++    density = mask.sum(axis=axis)
++    positions = np.flatnonzero(density >= max(32, 0.29 * density.max()))
++    runs = np.split(positions, np.flatnonzero(np.diff(positions) > max(4, len(density) // 125)) + 1)
++    return [(int(run[0]), int(run[-1]) + 1) for run in runs if len(run) and run[-1] - run[0] >= 80]
++
++
++def read_cells(rgb, box):
++    x, y, w, h = box
++    # Check that the same playing surface surrounds all 64 centers.
++    def samples(offsets):
++        return np.stack([rgb[(y + (np.arange(8) + .5 + dy) * h / 8).astype(int)[:, None],
++                             (x + (np.arange(8) + .5 + dx) * w / 8).astype(int)[None, :]]
++                         for dx, dy in offsets])
++    background = samples([(-.36, -.36), (-.36, .36), (.36, -.36), (.36, .36)])
++    surface = np.median(background.reshape(-1, 3), axis=0)
++    on_field = (np.abs(background - surface).max(axis=-1) < 65).sum(axis=0)
++    if surface.max() - surface.min() < 32 or (on_field < 3).any():
++        return None
++    centers = samples([(-.13, 0), (.13, 0), (0, -.13), (0, .13),
++                       (-.1, -.1), (-.1, .1), (.1, -.1), (.1, .1)])
++    hi, lo = centers.max(axis=-1), centers.min(axis=-1)
++    dark = ((hi < 105) & (hi - lo < 54)).sum(axis=0)
++    light = ((lo > 152) & (hi - lo < 64)).sum(axis=0)
++    blank = (np.abs(centers - surface).max(axis=-1) < 58).sum(axis=0)
++    known = (dark >= 6).astype(int) + (light >= 6) + (blank >= 6)
++    if not np.all(known == 1):
++        return None
++    return tuple(sum(1 << int(i) for i in np.flatnonzero(count >= 6)) for count in (dark, light))
++
++
++def read_board(image, previous=None):
++    rgb = np.asarray(image.convert('RGB'), dtype=np.int16)
++    if previous is not None:
++        board = read_cells(rgb, previous)
++        if board is not None:
++            return board, previous
++    chroma = (rgb.max(axis=2) - rgb.min(axis=2)) > 40
++    found = []
++    for x, right in intervals(chroma, 0):
++        for y, bottom in intervals(chroma, 1):
++            width, height = right - x, bottom - y
++            if not .94 <= width / height <= 1.06:
++                continue
++            box = x, y, width, height
++            board = read_cells(rgb, box)
++            if board is not None:
++                found.append((board, box))
++                continue
++            # A colored control adjoining the field can extend one projection.
++            # Try each edge of the shorter square and require a unique cell reading.
++            side = min(width, height)
++            for left, top in sorted({(x, y), (right - side, bottom - side)}):
++                square = left, top, side, side
++                board = read_cells(rgb, square)
++                if board is not None:
++                    found.append((board, square))
++    return found[0] if len(found) == 1 else None
++
++
++def our_turn_after(mine, theirs, seen):
++    """Follow only opponent additions actually present in the new picture."""
++    if (mine | theirs) & ~(seen[0] | seen[1]):
++        return False
++    replies = legal(theirs, mine)
++    if not replies:
++        return (mine, theirs) == seen and bool(legal(mine, theirs))
++    additions = (seen[0] | seen[1]) & ~(mine | theirs)
++    for reply in bits(replies & additions):
++        new_theirs, new_mine = place(theirs, mine, reply)
++        if legal(new_mine, new_theirs):
++            if (new_mine, new_theirs) == seen:
++                return True
++        elif our_turn_after(new_mine, new_theirs, seen):
++            return True
++    return False
++
++
++class DiscPlayer:
++    def __init__(self, side):
++        self.side = side
++        self.picture = self.reading = self.origin = self.expected = None
++        self.last_click = 0
++        self.clipped = None
++
++    def decide(self, obs, thumbnail):
++        if self.clipped is not None and self.picture == obs.image:
++            return 'skip', {}
++        if self.picture != obs.image:
++            self.picture = obs.image
++            size = min(512, obs.info['width'])
++            image = thumbnail(obs.image, size)
++            if self.clipped is not None:
++                if image.size != self.size:
++                    self.clipped.reading = None
++                    return 'skip', {}
++                self.scale = obs.info['width'] / image.width, obs.info['height'] / image.height
++                self.clipped.observe(image)
++                return self.clipped.decide(self.scale)
++            previous = self.reading[1] if self.reading is not None and image.size == self.size else None
++            self.reading = read_board(image, previous)
++            self.size = image.size
++            self.scale = obs.info['width'] / image.width, obs.info['height'] / image.height
++            if self.expected is None and (not self.reading or self.reading[0] not in (
++                    (DIAGONAL, OTHER_DIAGONAL), (OTHER_DIAGONAL, DIAGONAL))):
++                from clipped_board import ClippedBoard
++                self.clipped = ClippedBoard.acquire(image, self.side)
++        if self.clipped is not None:
++            return self.clipped.decide(self.scale)
++        if self.reading is None:
++            return 'skip', {}
++        (black, white), (x, y, w, h) = self.reading
++        mine, theirs = (black, white) if self.side == 'black' else (white, black)
++        seen = mine, theirs
++        if self.expected is None:
++            openings = ((DIAGONAL, OTHER_DIAGONAL), (OTHER_DIAGONAL, DIAGONAL))
++            if self.side == 'white' and seen in openings:
++                self.expected = seen
++                return 'skip', {}
++            if self.side == 'black':
++                ready = seen in openings
++            else:
++                ready = any(our_turn_after(*opening, seen) for opening in openings)
++        elif seen == self.origin:
++            ready = obs.elapsed_s - self.last_click >= 1.0
++        else:
++            ready = our_turn_after(*self.expected, seen)
++        if not ready:
++            return 'skip', {}
++        move = choose(mine, theirs)
++        if not move:
++            return 'skip', {}
++        self.origin, self.expected, self.last_click = seen, place(mine, theirs, move), obs.elapsed_s
++        row, col = divmod(move.bit_length() - 1, 8)
++        return 'click', dict(x=round((x + (col + .5) * w / 8) * self.scale[0]),
++                             y=round((y + (row + .5) * h / 8) * self.scale[1]))
+--- /dev/null
++++ b/clipped_board.py
+@@ -0,0 +1,283 @@
++"""Use only pictured brackets when the camera cuts off an eight-by-eight board."""
++
++from itertools import product
++import numpy as np
++
++from disc_board import CORNERS, DIAGONAL, EDGES, FULL, OTHER_DIAGONAL, bits, legal, ordered, place
++
++
++def grid_lines(rgb, axis):
++    light = rgb.mean(axis=2)
++    scan = light if axis == 0 else light.T
++    # Grid rules are thin valleys extending across much of the window.
++    valley = np.minimum(scan[:-4], scan[4:]) - scan[2:-2]
++    strength = (valley > 10).mean(axis=1)
++    hits = np.flatnonzero(strength > 0.44)
++    if not len(hits):
++        return None
++    groups = np.split(hits, np.flatnonzero(np.diff(hits) > 2) + 1)
++    lines = np.array([int(g[np.argmax(strength[g])]) + 2 for g in groups])
++    # Enumerate contiguous regular sequences. A toolbar can add an unrelated line.
++    choices = []
++    for count in range(min(9, len(lines)), 4, -1):
++        for i in range(len(lines) - count + 1):
++            run = lines[i : i + count]
++            pitch = (run[-1] - run[0]) / (count - 1)
++            if pitch >= 12 and np.max(np.abs(run - (run[0] + np.arange(count) * pitch))) <= 2:
++                choices.append((run[0], pitch, count))
++        if choices:
++            break
++    return choices[0] if len(choices) == 1 else None
++
++
++def field_bounds(rgb, grid):
++    x, y, pitch = grid
++    height, width = rgb.shape[:2]
++    left, top = max(0, round(x)), max(0, round(y))
++    right, bottom = min(width, round(x + 8 * pitch)), min(height, round(y + 8 * pitch))
++    area = rgb[top:bottom, left:right]
++    if not area.size:
++        return None
++    colored = np.ptp(area, axis=2) > 38
++    rows = np.flatnonzero(colored.sum(axis=1) >= max(4, area.shape[1] * 0.06))
++    cols = np.flatnonzero(colored.sum(axis=0) >= max(4, area.shape[0] * 0.06))
++    if not len(rows) or not len(cols):
++        return None
++    return left + cols[0], top + rows[0], left + cols[-1] + 1, top + rows[-1] + 1
++
++
++def samples(rgb, cx, cy, pitch, bounds, offsets):
++    height, width = rgb.shape[:2]
++    ox, oy = np.asarray(offsets).T
++    xx = np.rint(cx[:, None] + pitch * ox).astype(int)
++    yy = np.rint(cy[:, None] + pitch * oy).astype(int)
++    left, top, right, bottom = bounds
++    valid = (xx >= left) & (xx < right) & (yy >= top) & (yy < bottom)
++    return rgb[yy.clip(0, height - 1), xx.clip(0, width - 1)], valid
++
++
++def read_visible(rgb, grid):
++    x, y, pitch = grid
++    bounds = field_bounds(rgb, grid)
++    if bounds is None:
++        return None
++    left, top, right, bottom = bounds
++    indices = np.arange(64)
++    cx = x + (indices % 8 + 0.5) * pitch
++    cy = y + (indices // 8 + 0.5) * pitch
++    inside = (cx >= left) & (cx < right) & (cy >= top) & (cy < bottom)
++    corners, valid = samples(
++        rgb, cx, cy, pitch, bounds, [(-0.36, -0.36), (0.36, -0.36), (-0.36, 0.36), (0.36, 0.36)]
++    )
++    if inside.sum() < 16 or not valid[inside].any():
++        return None
++    surface = np.median(corners[valid & inside[:, None]], axis=0)
++    if np.ptp(surface) < 35:
++        return None
++    surround = ((np.abs(corners - surface).max(axis=-1) < 60) & valid).sum(axis=1)
++    center, valid_center = samples(
++        rgb,
++        cx,
++        cy,
++        pitch,
++        bounds,
++        [
++            (-0.13, 0),
++            (0.13, 0),
++            (0, -0.13),
++            (0, 0.13),
++            (-0.1, -0.1),
++            (-0.1, 0.1),
++            (0.1, -0.1),
++            (0.1, 0.1),
++        ],
++    )
++    hi, lo = center.max(axis=2), center.min(axis=2)
++
++    def marked(mask):
++        return (mask & valid_center).sum(axis=1) >= np.maximum(
++            4, np.ceil(0.75 * valid_center.sum(axis=1))
++        )
++
++    dark = marked((hi < 105) & (hi - lo < 54))
++    light = marked((lo > 152) & (hi - lo < 64))
++    empty = marked(np.abs(center - surface).max(axis=-1) < 58)
++    inside &= (valid_center.sum(axis=1) >= 4) & (valid.sum(axis=1) >= 1)
++    if np.any(
++        inside
++        & ((surround < np.ceil(0.7 * valid.sum(axis=1))) | (dark.astype(int) + light + empty != 1))
++    ):
++        return None
++
++    def bitmap(mask):
++        return sum(1 << int(i) for i in np.flatnonzero(mask))
++
++    return bitmap(inside & dark), bitmap(inside & light), bitmap(inside)
++
++
++def opening_grid(rgb):
++    xx, yy = grid_lines(rgb, 1), grid_lines(rgb, 0)
++    if not xx or not yy or abs(xx[1] - yy[1]) > 0.04 * min(xx[1], yy[1]):
++        return None
++    pitch = (xx[1] + yy[1]) / 2
++    found = []
++    for c in range(10 - xx[2]):
++        for r in range(10 - yy[2]):
++            grid = xx[0] - c * pitch, yy[0] - r * pitch, pitch
++            seen = read_visible(rgb, grid)
++            if (
++                seen
++                and seen[2] != FULL
++                and seen[:2] in ((DIAGONAL, OTHER_DIAGONAL), (OTHER_DIAGONAL, DIAGONAL))
++            ):
++                found.append((grid, seen))
++    return found[0] if len(found) == 1 else None
++
++
++def rays(square):
++    row, col = divmod(square, 8)
++    result = []
++    for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1), (1, 1), (1, -1), (-1, 1), (-1, -1)):
++        x, y = col + dx, row + dy
++        line = []
++        while 0 <= x < 8 and 0 <= y < 8:
++            line.append(1 << (8 * y + x))
++            x, y = x + dx, y + dy
++        result.append((sum(line), tuple(line)))
++    return tuple(result)
++
++
++RAYS = tuple(rays(i) for i in range(64))
++
++
++def flip_options(line, own, other, visible):
++    """Possible pictured flips down one ray, including whether any disc was captured."""
++    seen = 0
++    has_enemy = False
++    outcomes = set()
++    for bit in line:
++        if not visible & bit:
++            outcomes.add((0, False))  # The hidden square might be empty.
++            if has_enemy:
++                outcomes.add((seen, True))  # It might instead close the line.
++            has_enemy = True  # Or an enemy there might extend the line.
++        elif bit & other:
++            seen |= bit
++            has_enemy = True
++        else:
++            outcomes.add((seen, True) if has_enemy and bit & own else (0, False))
++            return outcomes
++    outcomes.add((0, False))
++    return outcomes
++
++
++def after_click(own, other, move, visible):
++    choices = []
++    for _, line in RAYS[move.bit_length() - 1]:
++        choices.append({flips for flips, _ in flip_options(line, own, other, visible)})
++    return {(own | move | sum(flips), other & ~sum(flips)) for flips in product(*choices)}
++
++
++def reply_fits(own, other, reply, flipped, visible):
++    captured = False
++    used = 0
++    for ray_mask, line in RAYS[reply.bit_length() - 1]:
++        observed = flipped & ray_mask
++        options = flip_options(line, other, own, visible)
++        if not any(mask == observed for mask, _ in options):
++            return False
++        captured |= (observed, True) in options
++        used |= observed
++    return used == flipped and captured
++
++
++def saw_opponent(possible, seen, visible):
++    if seen in possible:
++        return False  # Every visible change might still be our placement alone.
++    mine, theirs = seen
++    for own, other in possible:
++        if mine & ~own or other & ~theirs:
++            continue
++        additions = (mine | theirs) & ~(own | other)
++        if additions.bit_count() > 1 or additions & ~theirs:
++            continue
++        flips = own & theirs
++        if (mine, theirs) != (own & ~flips, other | flips | additions):
++            continue
++        targets = additions or (FULL ^ visible)
++        if any(reply_fits(own, other, target, flips, visible) for target in bits(targets)):
++            return True
++    return False
++
++
++def choose_visible(own, other, visible):
++    # Rank moves by their two visible continuations; a line ending off camera gives no credit.
++    def evaluate(mine, theirs):
++        movable = legal(mine, theirs) & visible
++        opponent = legal(theirs, mine) & visible
++        net = lambda region: (mine & region).bit_count() - (theirs & region).bit_count()
++        return (
++            80 * net(CORNERS)
++            + 5 * net(EDGES)
++            + 6 * (movable.bit_count() - opponent.bit_count())
++            + net(visible)
++        )
++
++    def worst_reply(move):
++        mine, theirs = place(own, other, move)
++        replies = legal(theirs, mine) & visible
++        if not replies:
++            return evaluate(mine, theirs)
++        scores = []
++        for reply in bits(replies):
++            after_them, after_us = place(theirs, mine, reply)
++            scores.append(evaluate(after_us, after_them))
++        return min(scores)
++
++    return max(ordered(legal(own, other) & visible), key=worst_reply, default=0)
++
++
++class ClippedBoard:
++    def __init__(self, side, grid, seen):
++        self.side = side
++        self.grid = grid
++        self.visible = seen[2]
++        self.after = None if side == "black" else {(seen[1], seen[0])}
++        self.reading = seen
++
++    @classmethod
++    def acquire(cls, image, side):
++        result = opening_grid(np.asarray(image, dtype=np.int16))
++        return cls(side, *result) if result else None
++
++    def observe(self, image):
++        rgb = np.asarray(image, dtype=np.int16)
++        x, y, pitch = self.grid
++        for axis, origin in ((0, y), (1, x)):
++            line = grid_lines(rgb, axis)
++            if (
++                not line
++                or abs(line[1] - pitch) > 0.04 * pitch
++                or abs((line[0] - origin + pitch / 2) % pitch - pitch / 2) > 3
++            ):
++                self.reading = None
++                return
++        self.reading = read_visible(rgb, self.grid)
++
++    def decide(self, scale):
++        if not self.reading or self.reading[2] != self.visible:
++            return "skip", {}
++        black, white, _ = self.reading
++        seen = (black, white) if self.side == "black" else (white, black)
++        if self.after is not None and not saw_opponent(self.after, seen, self.visible):
++            return "skip", {}
++        move = choose_visible(*seen, self.visible)
++        if not move:
++            return "skip", {}
++        self.after = after_click(*seen, move, self.visible)
++        row, col = divmod(move.bit_length() - 1, 8)
++        x, y, pitch = self.grid
++        return "click", dict(
++            x=round((x + (col + 0.5) * pitch) * scale[0]),
++            y=round((y + (row + 0.5) * pitch) * scale[1]),
++        )
+--- /dev/null
++++ b/tests/test_disc_board.py
+@@ -0,0 +1,96 @@
++import unittest
++from types import SimpleNamespace
++
++from PIL import Image, ImageDraw
++
++from disc_board import (DIAGONAL, OTHER_DIAGONAL, DiscPlayer, bits, choose, disc_side,
++                        legal, our_turn_after, place, read_board)
++
++
++def draw(board, pitch=36, origin=(40, 20), surface='#448260'):
++    x, y = origin
++    image = Image.new('RGB', (2*x+8*pitch, 2*y+8*pitch), 'white')
++    pen = ImageDraw.Draw(image)
++    for i in range(64):
++        row, col = divmod(i, 8)
++        left, top = x+col*pitch, y+row*pitch
++        pen.rectangle((left, top, left+pitch-1, top+pitch-1), fill=surface, outline='#222222')
++        if (board[0] | board[1]) & (1 << i):
++            margin = pitch // 6
++            pen.ellipse((left+margin, top+margin, left+pitch-margin, top+pitch-margin),
++                        fill='black' if board[0] & (1 << i) else 'white')
++    return image
++
++
++def observation(image, seconds):
++    return SimpleNamespace(info=dict(width=image.width,height=image.height), image=image, elapsed_s=seconds)
++
++
++class TestDiscBoard(unittest.TestCase):
++    def setUp(self):
++        self.opening = OTHER_DIAGONAL, DIAGONAL
++
++    def test_side_requires_placement_objective_and_unique_assignment(self):
++        controls = 'Place a disk by clicking an empty square.'
++        self.assertEqual(disc_side(controls, 'As white, capture a line and have the most disks.'), 'white')
++        self.assertIsNone(disc_side(controls, 'You play black. As white, flip the most disks.'))
++        self.assertIsNone(disc_side(controls, 'As black, clear the most disks.'))
++        self.assertIsNone(disc_side('Arrow keys move.', 'As black, flip more discs.'))
++
++    def test_multiple_directions_and_no_wrap(self):
++        self.assertEqual(list(bits(legal(*self.opening))), [1<<i for i in (19,26,37,44)])
++        own, other = (1<<0) | (1<<16), (1<<1) | (1<<9)
++        self.assertEqual(place(own, other, 1<<2), (own | other | (1<<2), 0))
++        self.assertIsNone(place(1<<6, 1<<7, 1<<8))
++        self.assertEqual(legal(1<<6, 1<<7), 0)
++        self.assertIsNone(place(*self.opening, 1<<28))
++
++    def test_selects_available_corner_in_tactical_position(self):
++        # Generate a non-terminal position by legal play and compare with a corner move.
++        own, other = self.opening
++        for _ in range(5):
++            move = next(bits(legal(own, other)))
++            mine, theirs = place(own, other, move)
++            own, other = theirs, mine
++        self.assertTrue(legal(own, other) & 1)
++        self.assertEqual(choose(own, other), 1)
++
++    def test_reading_scales_and_rejects_conflicting_marks(self):
++        for pitch, offset, hue in ((22,(14,34),'#437b97'), (47,(60,18),'#448260')):
++            image = draw(self.opening, pitch, offset, hue)
++            self.assertEqual(read_board(image)[0], self.opening)
++            x, y = offset
++            ImageDraw.Draw(image).rectangle((x+pitch*.3,y+pitch*.3,x+pitch*.7,y+pitch*.7), fill='red')
++            self.assertIsNone(read_board(image))
++
++    def test_waits_for_visible_reply_and_tracks_assigned_side(self):
++        black = DiscPlayer('black')
++        white = DiscPlayer('white')
++        same = lambda im, size: im
++        current = draw(self.opening)
++        first = observation(current, .2)
++        self.assertEqual(black.decide(first,same)[0], 'click')
++        self.assertEqual(white.decide(first,same)[0], 'skip')
++        self.assertEqual(black.decide(observation(current,.4),same)[0], 'skip')
++        after = black.expected
++        theirs = draw(after)
++        self.assertEqual(black.decide(observation(theirs,.6),same)[0], 'skip')
++        self.assertEqual(white.decide(observation(theirs,.6),same)[0], 'click')
++        white_bits, black_bits = white.expected
++        response = draw((black_bits, white_bits))
++        self.assertEqual(black.decide(observation(response,.8),same)[0], 'click')
++
++    def test_opponent_pass_and_terminal(self):
++        self.assertTrue(our_turn_after(1<<0,1<<1,(1<<0,1<<1)))
++        self.assertFalse(our_turn_after(7,0,(7,0)))
++        self.assertFalse(our_turn_after(*self.opening, (0,0)))
++
++    def test_adjoining_control_and_crowded_board(self):
++        pitch=32
++        im=draw(self.opening,pitch,(15,30))
++        # A colored control below the board shares its projection.
++        ImageDraw.Draw(im).rectangle((16,30+8*pitch+1,120,30+8*pitch+8),fill='#009020')
++        board,box=read_board(im)
++        self.assertEqual(board,self.opening)
++        next_board=place(*self.opening,choose(*self.opening))
++        self.assertEqual(read_board(draw(next_board,pitch,(15,30)),box)[0], next_board)

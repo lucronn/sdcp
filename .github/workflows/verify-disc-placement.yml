@@ -2,6 +2,11 @@ name: Verify the Reversi notebook package and Kaggle saves
 on:
   workflow_dispatch:
     inputs:
+      study:
+        description: Optional follow-up study
+        type: choice
+        options: ['', 'visible-brackets']
+        default: ''
       window:
         description: Verify the toolbar revision
         type: boolean
@@ -40,8 +45,10 @@ jobs:
       - name: Rebuild the candidate and exercise each save
         env:
           WINDOW: ${{ inputs.window }}
+          STUDY: ${{ inputs.study }}
         run: |
           args=()
+          if [[ -n "$STUDY" ]]; then args+=(--study "$STUDY"); fi
           if [[ "$WINDOW" == "true" ]]; then args+=(--window); fi
           python -u benchmarks/disc-placement/check_saves.py "$RUNNER_TEMP/verify" "${args[@]}"
       - uses: actions/upload-artifact@v6
