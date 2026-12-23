@@ -1,0 +1,49 @@
+name: Verify the four pictured Hextris landing comparisons
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/verify-visible-hextris-landings.yml'
+      - 'benchmarks/rotating-hexagon/visible-landing-pair/*.json'
+      - 'benchmarks/rotating-hexagon/visible-landing-pair/*.py'
+      - 'benchmarks/rotating-hexagon/visible-landing-pair/planner.patch'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /benchmarks/rotating-hexagon/visible-landing-pair/
+            /benchmarks/rotating-hexagon/contest/archives.json
+            /benchmarks/rotating-hexagon/contest/history.py
+            /benchmarks/rotating-hexagon/contest/measure.py
+            /benchmarks/rotating-hexagon/contest/play_pair.py
+            /benchmarks/rotating-hexagon/contest/racing-history.json
+            /benchmarks/rotating-hexagon/turns/builds.json
+            /benchmarks/rotating-hexagon/records.py
+            /benchmarks/rotating-hexagon/stage.py
+            /benchmarks/racing-health/next-program-clearance/*.json
+            /benchmarks/racing-health/racing-side-clearance/
+            /benchmarks/racing-health/last-clear-turn/study.py
+            /benchmarks/racing-health/visible-lookahead/pair.py
+            /benchmarks/racing-health/visible-lookahead/race_archives.py
+            /benchmarks/racing-health/steering-timeline/observe.py
+            /benchmarks/racing-health/steering-timeline/run.py
+            /benchmarks/racing-health/visible-cap/race_packets.py
+            /benchmarks/submission-output/public-roster/hosted-linux/
+            /benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install pinned participant and scorecard dependencies
+        run: |
+          python -m pip install -r benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
+          if ! pkg-config --exists libjpeg; then sudo apt-get install -y libjpeg-dev; fi
+      - name: Replay every control and confirm the original scores and decision pictures
+        run: python -u benchmarks/rotating-hexagon/visible-landing-pair/verify.py "$RUNNER_TEMP/verification"

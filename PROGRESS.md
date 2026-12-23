@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## When waiting paid off in Hextris
+
+At 26 seconds on the August board, both players saw two blue blocks about to land. The released player turned right. The trial considered both blocks and waited. A second and a half later, the score in the middle read **9 on the left and 18 on the right**. The released player reached Game Over at **2,466**. The trial was still playing at the two-minute limit with **4,915**. [Watch the turn and both finishes](benchmarks/rotating-hexagon/visible-landing-pair/landings.mp4#t=0.1)
+
+October went the other way, **1,100 to 1,414**. On the two new boards, the trial considered nearby blocks together **142 times**. It chose the same next key every time. The scores tied at **151** and **2,097**, so I kept the current contest notebook. [Four paired games, original scorecards and controls](https://github.com/lucronn/sdcp/tree/main/benchmarks/rotating-hexagon/visible-landing-pair)
+
 ## The racer used 4.2% less CPU for the same steering
 
 I stopped the racer from rebuilding the same list of reachable positions on every turn. It still read the obstacles in every picture. Across four timed Ubuntu roads, it used **4.2% less CPU** to make the same moves. The Mac result was **3.3% less**. [Watch the two drivers and the clocks](benchmarks/racing-health/route-geometry/geometry.mp4#t=0.1)

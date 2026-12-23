@@ -47,8 +47,9 @@ def replay_road(job):
         return name, dict(archive=archive['sha256'], controls=len(entries), changed=changed)
 
 
-def compare(source, kit, local):
-    assert sha256((source/'agent.py').read_bytes()).hexdigest() == read(PUZZLE/'turns/builds.json')['trial']['agent']
+def compare(source, kit, local, *, agent_sha256=None):
+    expected = agent_sha256 if agent_sha256 is not None else read(PUZZLE/'turns/builds.json')['trial']['agent']
+    assert sha256((source/'agent.py').read_bytes()).hexdigest() == expected
     repeats = read(PRIOR/'repeats.json')
     archives = read(PRIOR/'archives.json')
     jobs = []
