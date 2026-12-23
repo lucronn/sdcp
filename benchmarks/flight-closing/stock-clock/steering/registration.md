@@ -1,0 +1,9 @@
+# Does waiting for a fresh ship position improve steering?
+
+The released player kept steering on the first picture of all 30 confirmed drops in the ship count in the ten-minute stock game. The ship position reader returned no position on each of those pictures. The one-minute Ubuntu recording showed the same behavior on two drops. [Original observations](https://github.com/lucronn/sdcp/issues/83#issuecomment-7973921631)
+
+Give the trial the same game pictures as the released notebook. If the current picture has no detected ship, send no movement keys. Keep the existing hull reader, route, and all other control choices. The original contestant notebook begins with `2389ee08` and the trial begins with `10a68d72`. [Full notebook and source hashes](identity.json)
+
+Play four two-minute episodes on macOS through the public organizer kit. Play the released notebook, then the trial, on the stock default course. Play the trial, then the released notebook, on the default date with the previously unused salt `current-hull-steering-a`. Keep the first attempt at every arm and compare only within the same course. Read the last ship count from the final two photographs and use the observed cash from the complete practice ledger. Record any discrepancy or incomplete episode.
+
+To advance, both pairs must contain a first changed movement on the same picture after identical preceding pictures and controls. Each of the four episodes must reach 120 seconds with all 599 scheduled decisions, zero missed, refused or dropped actions and zero agent errors. Require at least 3% more combined confirmed cash, no lower stock cash, and at least as many combined ships remaining across the two courses. A passing trial advances to a full-length comparison and cross-platform qualification. Publish the first four results and footage for either outcome. The organizer’s practice gateway and any separately observed balances are reported independently.

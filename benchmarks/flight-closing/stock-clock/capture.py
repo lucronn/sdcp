@@ -7,7 +7,7 @@ import sys
 from unittest.mock import patch
 
 
-def capture(stage, output, minutes=10):
+def capture(stage, output, minutes=10, *, seed_salt=None):
     if output.exists():
         raise FileExistsError(output)
     kit, source = stage/"kit", stage/"source"
@@ -26,7 +26,7 @@ def capture(stage, output, minutes=10):
         return original(observer, log, packet, reply, elapsed_ms)
 
     args = Namespace(notebook=stage/"sdcp-contest.ipynb", output=output, games="asteroid_capitalist",
-                     minutes=minutes, hash_frames=True, headed=False)
+                     minutes=minutes, hash_frames=True, headed=False, practice_seed_salt=seed_salt)
     try:
         with patch.object(Observations, "record", record):
             practice(args, kit)
@@ -47,5 +47,6 @@ if __name__ == "__main__":
     cli.add_argument("stage", type=Path)
     cli.add_argument("output", type=Path)
     cli.add_argument("--minutes", type=float, default=10)
+    cli.add_argument("--seed-salt")
     args = cli.parse_args()
-    capture(args.stage.resolve(), args.output.resolve(), args.minutes)
+    capture(args.stage.resolve(), args.output.resolve(), args.minutes, seed_salt=args.seed_salt)
