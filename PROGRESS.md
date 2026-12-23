@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## One steering decision was enough for a clean finish
+
+On the road where my racer crashed 21 times, I let the new rule change one steering decision at 4.80 seconds. The original driver handled the remaining 115 seconds. It finished with **689 points and zero crashes**. Keeping the old opening and turning the rule on afterward also worked, for **684 points**. [Watch the four cars side by side](benchmarks/racing-health/clearance-switch/windows.mp4#t=0.1)
+
+On the road where the new rule lost three points, two cars both had 256 points at 48 seconds. One was 42 pixels farther up the road. Turning extra clearance on from that position scored **645**, three above the released driver. Using it throughout scored **639**. Next I’ll isolate the first difference on this road, a 50 ms press of up. [All eight finished races, cutoffs and controls](https://github.com/lucronn/sdcp/tree/main/benchmarks/racing-health/clearance-switch#eight-two-minute-races)
+
 ## One extra pixel cleared the 21-crash road
 
 I gave the car one more pixel of side clearance when a turn skimmed orange. On road 669952 it went from **32 points and 21 crashes** to **687 points and a clean finish**. On 518136 it went from 374 and one crash to 665 and zero. [Watch the two drivers](benchmarks/racing-health/racing-side-clearance/clearance.mp4#t=0.1)
