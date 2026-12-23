@@ -130,6 +130,7 @@ def measure(race, agent, reach):
                 and first["off_stripe"] <= budget
                 and 0 < route["ticks_from_picture"] - first["tick"] <= cadence
             )
+            queued_cost = sum(abs(t["center"][0] - stripe) > 7 for t in committed)
             seen.append(
                 dict(
                     frame=obs.frame,
@@ -143,6 +144,10 @@ def measure(race, agent, reach):
                     first=first,
                     route=route,
                     possible=confirmed,
+                    off_stripe_in_queue=queued_cost,
+                    including_queue=bool(
+                        confirmed and queued_cost + first["off_stripe"] <= budget
+                    ),
                 )
             )
     assert count == 599
@@ -152,6 +157,7 @@ def measure(race, agent, reach):
         geometry_pairs=geometric,
         checked=len(seen),
         possible=sum(e["possible"] for e in seen),
+        including_queue=sum(e["including_queue"] for e in seen),
         events=seen,
     )
 
@@ -165,9 +171,10 @@ if __name__ == "__main__":
     sys.path[:0] = [str(p.resolve()) for p in (a.study, a.driver, a.kit)]
     import agent, reach
 
-    assert sha256(Path(agent.__file__).read_bytes()).hexdigest() == reach.read(
-        reach.HERE / "builds.json"
-    )["control"]["agent"]
+    assert (
+        sha256(Path(agent.__file__).read_bytes()).hexdigest()
+        == reach.read(reach.HERE / "builds.json")["control"]["agent"]
+    )
     seeds = reach.read(reach.HERE.parent / "before-the-descent/courses.json")["unseen"]
     out = {}
     for name, seed in seeds.items():
