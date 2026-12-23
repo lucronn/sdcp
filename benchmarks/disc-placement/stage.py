@@ -12,7 +12,7 @@ HERE = Path(__file__).resolve().parent
 COURSES = json.loads((HERE / "courses.json").read_bytes())
 
 
-def stage(sdk, archive, output, name):
+def stage(sdk, archive, output, name, viewport=None):
     course = COURSES[name]
     if not archive.is_file():
         url = f"https://codeload.github.com/{course['repo']}/tar.gz/{course['revision']}"
@@ -31,7 +31,7 @@ def stage(sdk, archive, output, name):
             dest.write_bytes(data.extractfile(prefix + "/" + name).read())
     game = dict(entry="placement/index.html", published=False, title="Practice board", genre="strategy",
                 description=course["description"], controls=course["controls"])
-    (output / "games.json").write_text(json.dumps(dict(default_minutes=1, default_viewport=course["size"],
+    (output / "games.json").write_text(json.dumps(dict(default_minutes=1, default_viewport=viewport or course["size"],
                                                        games={"placement": game}), indent=2) + "\n")
 
 
@@ -40,4 +40,6 @@ if __name__ == "__main__":
     for arg in ("sdk", "archive", "output"):
         cli.add_argument(arg, type=Path)
     cli.add_argument("name", choices=COURSES)
+    cli.add_argument("--viewport", type=int, nargs=2, metavar=("WIDTH", "HEIGHT"),
+                     help="Override only the practice camera size for a follow-up run")
     stage(**vars(cli.parse_args()))
