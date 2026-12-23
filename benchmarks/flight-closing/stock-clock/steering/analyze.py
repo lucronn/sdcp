@@ -79,7 +79,7 @@ def compare(root, course, candidate):
             hull = player_ship(*bands, white_pixels(*bands))
             following = records.get(frame + 4)
             data.append({"seconds": row["seconds"], "frame": frame, "jpeg": row["image_sha256"], "ships": row.get("ships"),
-                         "cash": row.get("cash"), "hull": hull, "movement": steering(row),
+                         "cash": row.get("cash"), "hull": list(hull) if hull is not None else None, "movement": steering(row),
                          "tool": row["tool"], "params": row["params"],
                          "acknowledged": following is not None and acknowledged(row, following)})
         first = dict(zip(("released", candidate), data))
@@ -99,7 +99,7 @@ def compare(root, course, candidate):
                 bands = image.split()
                 positions.append(player_ship(*bands, white_pixels(*bands)))
             if all(position is not None for position in positions):
-                return_to_view = {"seconds": later / 20, "frame": later, "released": positions[0], candidate: positions[1]}
+                return_to_view = {"seconds": later / 20, "frame": later, "released": list(positions[0]), candidate: list(positions[1])}
                 break
     matching_pictures = sum(by_frame[0][f]["image_sha256"] == by_frame[1][f]["image_sha256"] for f in shared)
     matching_controls = sum((by_frame[0][f]["tool"], by_frame[0][f]["params"]) ==
