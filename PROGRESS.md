@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Where a game picture spends its time
+
+On x86 Linux the maze took **61 ms** to get a frame to Chromium's picture timestamp, then **24 ms** to deliver it to Python. In the space game those numbers were **54 ms** and **10 ms**. I tracked all 2,400 frames across four runs. Most of the wait happened before Chrome started encoding the picture. [Watch the game cameras and clocks](benchmarks/maze-control-clock/frame-pacing/draw-stages/game-picture-clocks.mp4#t=0.1) · [Both Linux workers and the original recordings](https://github.com/lucronn/sdcp/tree/main/benchmarks/maze-control-clock/frame-pacing/draw-stages)
+
+I also tried a different Chromium drawing schedule. All 4,768 paired pictures and 1,192 moves matched. The best saving in 30 seconds of play was a tenth of a second. I kept the standard setting. [Eight timed comparisons](https://github.com/lucronn/sdcp/actions/runs/51258090742)
+
 ## The February detour
 
 At 14.2 seconds in February the previous player entered a side branch. The trial turned back to check a longer corridor it had just seen. The previous player finished in **4:03.050** and the trial in **3:23.300**, 39.75 seconds sooner. [Watch the original cameras](benchmarks/first-person-maze/seen-junction/february-junction.mp4#t=0.1)

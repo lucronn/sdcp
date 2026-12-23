@@ -26,7 +26,7 @@ def photo(path):
         return frame
 
 
-def render(raw, output):
+def render(raw, output, events=None):
     report = read(raw / "results.json")
     host = {"x86_64": "x86-64", "aarch64": "ARM64"}[report["machine"]["architecture"]]
     labels = {FLAG: "Frame-rate limit switched off", DRAW_STAGES: "Finish all stages before drawing"}
@@ -35,6 +35,10 @@ def render(raw, output):
     for game, _ in GAMES:
         if flag in read(raw / f"{game}-stock-A" / "launch.json")["options"]:
             raise ValueError("Both cameras used the trial switch")
+        if events:
+            stock = report["games"][game]["A"]["arms"]["stock"]
+            if any(stock[key] != value for key, value in events[game]["standard"].items()):
+                raise ValueError("Event clocks refer to a different standard game")
     if flag == DRAW_STAGES:
         scale = max(report["games"][game]["A"]["arms"][role]["median_picture_wait_ms"]
                     for game, _ in GAMES for role in ("stock", "trial"))
@@ -66,7 +70,8 @@ def render(raw, output):
                     slide.paste(image, (x + (592-image.width)//2, 188+(375-image.height)//2))
                     pen.text((x,574), f"Game clock   {current['seconds']:.1f} s", fill=WHITE, font=font(25,True))
                     total = pair["arms"][role]["episode_wall_s"]
-                    pen.text((x,615), f"Whole 30-second game   {total:.1f} wall seconds", fill=DIM, font=font(21))
+                    duration_label = "Whole 30-second game" if flag == FLAG else "Time for 30 seconds of play"
+                    pen.text((x,615), f"{duration_label}   {total:.1f} wall seconds", fill=DIM, font=font(21))
                 pen.text((32,674), f"{wall:.1f} real seconds since each first decision picture.",
                          fill=TEAL,font=font(22))
                 encoder.stdin.write(slide.tobytes())
@@ -98,11 +103,35 @@ def render(raw, output):
             else:
                 pen.rectangle((43,y+58,43+round(1192*standard/scale),y+72),fill=WHITE)
                 pen.rectangle((43,y+82,43+round(1192*trial/scale),y+96),fill=TEAL)
-        pen.text((43,626), "Measured from the end of each game update until Chromium supplied its picture.",
+        clock_label = ("Measured from the end of each game update until Chromium supplied its picture." if flag == FLAG
+                       else "Timed from the start of the organizer’s picture wait until it returned a fresh frame.")
+        pen.text((43,626), clock_label,
                  fill=DIM, font=font(24))
         for _ in range(FPS * 4):
             encoder.stdin.write(slide.tobytes())
             count += 1
+        if events:
+            chapters["chrome_stamp"] = count / FPS
+            slide = Image.new("RGB", SIZE, BG)
+            pen = ImageDraw.Draw(slide)
+            pen.text((40,46), "Where does one picture wait?", fill=WHITE, font=font(48,True))
+            pen.text((42,121), f"Separate stock runs on {host} Ubuntu. Median time per frame.",
+                     fill=DIM, font=font(26))
+            pen.text((44,198), "Game update to Chromium’s picture stamp", fill=WHITE, font=font(24,True))
+            pen.text((661,198), "Picture stamp to receipt in Python", fill=TEAL, font=font(24,True))
+            for i, (game, title) in enumerate(reversed(GAMES)):
+                sample = events[game]["clock"]
+                before = sample["update_to_chrome_stamp"]["median_ms"]
+                after = sample["chrome_stamp_to_python"]["median_ms"]
+                y = 291 + i * 148
+                pen.text((43,y), title, fill=WHITE, font=font(32,True))
+                for x, value, color in ((44,before,WHITE), (661,after,TEAL)):
+                    pen.text((x,y+52), f"{value:.1f} ms", fill=color, font=font(30,True))
+            pen.text((43,630), "Chromium stamps the frame before it encodes the JPEG.",
+                     fill=DIM, font=font(25))
+            for _ in range(FPS * 5):
+                encoder.stdin.write(slide.tobytes())
+                count += 1
         encoder.stdin.close()
         if encoder.wait():
             raise RuntimeError("Could not encode the game cameras")
@@ -114,6 +143,7 @@ if __name__ == "__main__":
     cli = ArgumentParser(description=__doc__)
     cli.add_argument("originals", type=Path)
     cli.add_argument("output", type=Path)
+    cli.add_argument("--events", type=Path, help="Append the separate stock event clocks for this host")
     args = cli.parse_args()
-    info = render(args.originals, args.output)
+    info = render(args.originals, args.output, read(args.events) if args.events else None)
     args.output.with_suffix(".json").write_text(json.dumps(info, indent=2) + "\n")

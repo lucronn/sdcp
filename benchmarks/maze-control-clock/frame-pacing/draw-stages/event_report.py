@@ -80,7 +80,7 @@ def report(probe, control, stage):
             arms.append(summary)
             turns.append(stream)
         observation, baseline = arms
-        if any(a["sha256"] != launches[0]["sha256"] for a in launches):
+        if launches[0]["sha256"] != launches[1]["sha256"]:
             raise ValueError("Different Chromium binary")
         # Keep every switch, including either trial setting. Only the temporary profile path varies.
         options_match = common_options(launches[0], None) == common_options(launches[1], None)
@@ -89,9 +89,11 @@ def report(probe, control, stage):
         shared = receipts[0].keys() & receipts[1].keys()
         result[game] = {"clock": intervals(probe / game, game), "probe": observation, "standard": baseline,
                         "matched": count_route_matches(*turns), "same_options": options_match,
-                        "same_renderer": observation["renderer"] == baseline["renderer"],
+                        "same_renderer": bool(observation["renderer"]) and not observation["renderer"].startswith("unknown")
+                                         and observation["renderer"] == baseline["renderer"],
                         "same_seed": observation["seed"] == baseline["seed"],
-                        "same_pictured_score": observation["pictured_peak"] == baseline["pictured_peak"],
+                        "same_pictured_score": bool(observation["pictured_peak"])
+                                              and observation["pictured_peak"] == baseline["pictured_peak"],
                         "shared_receipts": len(shared),
                         "different_effect_frames": sum(receipts[0][k] != receipts[1][k] for k in shared)}
     return result
