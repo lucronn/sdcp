@@ -1,0 +1,185 @@
+--- a/practice_hud.py
++++ b/practice_hud.py
+@@ -439,6 +439,96 @@
+             return None
+         photos.append(dict(frame=tick, seconds=seconds, sha256=digest, image=f'closing-cash-{tick}.jpg'))
+     return dict(previous_peak=peak, cash=cash, ships=ships, pictures=photos)
++
++
++class FlightBalancePictures:
++    """Keep the opening, highest corroborated HUD and result of each photographed game."""
++
++    def __init__(self, directory):
++        self.completed = []
++        self.directory = directory
++        self.sizes = {}
++        self.created = set()
++        self._reset()
++
++    def _reset(self):
++        self.opening = []
++        self.peak = []
++        self.cards = []
++        self.previous = None
++        self.in_menu = False
++
++    def observe(self, row, jpeg):
++        if row.get("menu"):
++            self.in_menu = True
++            if self.previous and type(row.get("result_cash")) is int and len(self.cards) < 2:
++                self.cards.append((row["frame"], row["seconds"], row["result_cash"], jpeg))
++            return
++        if type(row.get("cash")) is not int or type(row.get("ships")) is not int:
++            return
++        if self.in_menu:
++            self._seal()
++        point = (row["frame"], row["seconds"], row["cash"], jpeg)
++        if len(self.opening) < 2:
++            self.opening.append(point)
++        if (self.previous and 0 < point[1] - self.previous[1] <= .8 and point[2] == self.previous[2]
++                and (not self.peak or point[2] > self.peak[0][2])):
++            self.peak = [self.previous,point]
++        self.previous = point
++
++    def _put(self, point):
++        frame, seconds, amount, jpeg = point
++        key = sha256(jpeg).hexdigest()
++        if key not in self.sizes:
++            self.directory.mkdir(exist_ok=True)
++            target = self.directory/(key+".jpg")
++            if target.exists():
++                if target.read_bytes() != jpeg:
++                    raise ValueError(f"Conflicting flight picture {key}")
++            else:
++                target.write_bytes(jpeg)
++                self.created.add(key)
++            self.sizes[key] = len(jpeg)
++        return {"frame":frame, "seconds":seconds, "sha256":key}, amount
++
++    def _seal(self):
++        if self.previous:
++            groups = {"opening": self.opening, "peak": self.peak, "result": self.cards,
++                      "last_live": [self.previous]}
++            self.completed.append({k:[self._put(p) for p in group] for k,group in groups.items()})
++        self._reset()
++
++    def save(self, earnings, closing_frames):
++        """Publish witnesses matching the settled ledger, including any final camera corroboration."""
++        self._seal()
++        written = set()
++        records = []
++        for i,(groups,leg) in enumerate(zip(self.completed, earnings["legs"], strict=True)):
++            assert groups["opening"][0][0]["seconds"] == leg["first_s"]
++            assert groups["last_live"][0][0]["seconds"] == leg["last_s"]
++            chosen = {"opening": groups["opening"]}
++            closing = earnings.get("closing_cash") if i == len(self.completed)-1 else None
++            if closing:
++                chosen["peak"] = [self._put((p["frame"],seconds,closing["cash"],jpeg))
++                                  for p,(seconds,jpeg) in zip(closing["pictures"],closing_frames,strict=True)]
++                assert [ref["sha256"] for ref,_ in chosen["peak"]] == [p["sha256"] for p in closing["pictures"]]
++            elif leg["confirmed_peak"] is not None:
++                chosen["peak"] = groups["peak"]
++            if "peak" in chosen:
++                assert [amount for _,amount in chosen["peak"]] == [leg["confirmed_peak"]]*2
++            if leg["result_cash"] is not None:
++                chosen["result"] = groups["result"]
++                assert chosen["result"] and all(amount == leg["result_cash"] for _,amount in chosen["result"])
++                if len(chosen["result"]) == 1 and leg["result_cash"] != leg["confirmed_peak"]:
++                    chosen["last_live"] = groups["last_live"]
++            refs = {name:[ref for ref,_ in rows] for name,rows in chosen.items()}
++            records.append({"first_s":leg["first_s"], "last_s":leg["last_s"], "pictures":refs})
++            written.update(ref["sha256"] for rows in refs.values() for ref in rows)
++        for key in self.created - written:
++            (self.directory/(key+".jpg")).unlink()
++        self.created.intersection_update(written)
++        return {"directory":self.directory.name, "legs":records, "unique_pictures":len(written),
++                "bytes":sum(self.sizes[key] for key in written)}
+
+
+ def confirmed_flight_earnings(samples, *, closing_frames=()):
+--- a/practice_notebook.py
++++ b/practice_notebook.py
+@@ -159,6 +159,8 @@
+         self.maze_motion = None
+         self.cave_dialog_read = False
+         if game == 'asteroid_capitalist':
++            from practice_hud import FlightBalancePictures
++            self.flight_balance_pictures = FlightBalancePictures(folder / "flight-balances")
+             self.flight_closing_frames = ()
+         if game == 'off_line':
+             from race_score import RaceScores
+@@ -315,6 +317,7 @@
+                 row.update(card)
+                 if card.get('result_cash') is not None:
+                     self.last_result_card = (jpeg, dict(seconds=t, frame=frame, **card))
++            self.flight_balance_pictures.observe(row, jpeg)
+         if t <= 12:
+             path = self.folder / 'opening' / f'{int(frame):05d}.jpg'
+             path.write_bytes(jpeg)
+@@ -831,6 +834,8 @@
+             for photo, (_, jpeg) in zip(earnings['closing_cash']['pictures'], frames, strict=True):
+                 (witness.folder / photo['image']).write_bytes(jpeg)
+         receipt['flight_earnings'] = earnings
++        if getattr(witness, 'flight_balance_pictures', None) is not None:
++            receipt['flight_balance_pictures'] = witness.flight_balance_pictures.save(earnings, frames)
+     if game == 'cavebots':
+         from cave_practice import summarize
+         if getattr(witness, 'digs', None) is not None:
+--- /dev/null
++++ b/tests/test_flight_balance_pictures.py
+@@ -0,0 +1,55 @@
++import hashlib
++from pathlib import Path
++from tempfile import TemporaryDirectory
++import unittest
++
++from practice_hud import FlightBalancePictures, confirmed_flight_earnings
++
++
++class BalancePictureTests(unittest.TestCase):
++    def test_two_games_and_an_unreadable_frame(self):
++        live = lambda cash: {"cash":cash,"ships":8}
++        card = {"menu":True,"result_cash":120}
++        readings = [{"menu":True},live(0),live(0),live(100),{},live(100),live(120),card,
++                    live(0),live(0),live(50),live(50),live(70)]
++        turns = [dict(fields,frame=i*4,seconds=i/5) for i,fields in enumerate(readings,1)]
++        with TemporaryDirectory() as tmp:
++            directory = Path(tmp)/"photos"
++            tracker = FlightBalancePictures(directory)
++            raw = {t["frame"]:str(t["frame"]).encode() for t in turns}
++            for t in turns:
++                tracker.observe(t,raw[t["frame"]])
++            ledger = confirmed_flight_earnings(turns)
++            saved = tracker.save(ledger,())
++            self.assertEqual(ledger["confirmed_dollars"],170)
++            self.assertEqual(saved,tracker.save(ledger,()))
++            a,b = [leg["pictures"] for leg in saved["legs"]]
++            self.assertEqual([p["frame"] for p in a["peak"]],[16,24])
++            self.assertEqual([p["frame"] for p in a["last_live"]],[28])
++            self.assertEqual([p["frame"] for p in a["result"]],[32])
++            self.assertEqual([p["frame"] for p in b["peak"]],[44,48])
++            self.assertNotIn("result",b)
++            for leg in (a,b):
++                for group in leg.values():
++                    for point in group:
++                        data = (directory/(point["sha256"]+".jpg")).read_bytes()
++                        self.assertEqual(data,raw[point["frame"]])
++                        self.assertEqual(hashlib.sha256(data).hexdigest(),point["sha256"])
++            self.assertEqual(saved["unique_pictures"],len(list(directory.glob("*.jpg"))))
++            self.assertEqual(saved["bytes"],sum(f.stat().st_size for f in directory.glob("*.jpg")))
++
++    def test_conflicting_card_is_withheld_and_opening_bytes_are_deduplicated(self):
++        rows = [{"cash":0,"ships":8},{"cash":0,"ships":8},{"menu":True,"result_cash":10},
++                {"menu":True,"result_cash":20}]
++        rows = [dict(fields,frame=i*4,seconds=i/5) for i,fields in enumerate(rows,1)]
++        with TemporaryDirectory() as tmp:
++            directory = Path(tmp)/"photos"
++            evidence = FlightBalancePictures(directory)
++            for i,row in enumerate(rows):
++                evidence.observe(row,b"same opening" if i<2 else bytes([i]))
++            ledger = confirmed_flight_earnings(rows)
++            self.assertIsNone(ledger["confirmed_dollars"])
++            saved = evidence.save(ledger,())
++            self.assertNotIn("result",saved["legs"][0]["pictures"])
++            self.assertEqual(saved["unique_pictures"],1)
++            self.assertEqual(len(list(directory.iterdir())),1)

@@ -1,0 +1,7 @@
+# A full stock flight with the released notebook
+
+Run the `faster-first-maze-picture` notebook for ten minutes in Asteroid Capitalist on the Mac. Use the organizer's default date and seed settings. The last hosted stock rehearsal recorded seed 708411611. Preserve the first run, including any early stop. Rebuild the published source and verify all 102 organizer files before play. [Released notebook and source](https://github.com/lucronn/sdcp/releases/tag/faster-first-maze-picture)
+
+The earlier full practice circuit recorded $3,150 in its best game and $10,540 across restarts. Compare the released player's photographed balances with the $5,760 public reference. Keep the largest single balance, sum, raw organizer score and submitted row separately. Retain the original delivered pictures and control journal. Verify the smaller set of pictures supporting each game and report its size. [Earlier four-game scorecard](https://github.com/lucronn/sdcp/tree/main/benchmarks/practice-score-references/)
+
+On Ubuntu, play the same stock minute twice on one worker. The original runner goes first with the complete decision recording. The revised runner uses the ordinary CLI. Compare every delivered picture, control, score reading, error and retained photo. Reproduce the compact photos offline from the original camera even if the two live games diverge. Both practice packages must rebuild the published contestant bytes. [Full-flight registration](https://github.com/lucronn/sdcp/issues/83#issuecomment-7973559041)
