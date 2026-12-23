@@ -7,3 +7,5 @@ The July recording contains 11,964 distinct pictures. Keeping only the eight mos
 Peak memory is the peak RSS of the whole replay process in decimal megabytes. Wall time includes reading the original recording, importing the player and running its decisions. Each implementation ran once first and once second. [Original limits](registration.md) · [Source of the tested reader](../../multiple-frogs/replay.py)
 
 Run `python check.py SELECTED_SOURCE ORGANIZER_KIT FULL_PACKED_ONWARD_JULY` with the pinned practice environment to reproduce the comparison. The verifier checks the original script against its archived digest and alters only a temporary copy for the corruption test.
+
+On fresh Ubuntu the same verifier went from **953 MB to 140 MB**. Median replay time went from 29.7 to 29.2 seconds. The same 2,991 controls and the same damaged-picture rejection reproduced on both hosts. [Ubuntu measurements](https://github.com/lucronn/sdcp/blob/main/benchmarks/moving-lanes/transfer/defer-earlier-picture/replay-memory/ubuntu.json) · [Native verification](https://github.com/lucronn/sdcp/actions/runs/51245227741)
