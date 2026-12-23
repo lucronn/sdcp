@@ -421,3 +421,7 @@ The released player repeated the same playfield pixels, held controls and chosen
 ## A different turn after a repeated camera sequence
 
 At **112.8 seconds** on the original May camera, the new player chose a short left look where the preceding player chose right. It requires three matching sequences of moving views and controls before changing a turn. The package passed 700 tests. On the selected notebook's three winning recordings the new player's controls matched December 2,999/2,999, February 2,999/2,999, April 2,999/2,999. [Original decision and all camera comparisons](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/repeated-corridor/earlier-cameras.json)
+
+## Watching two identical May laps eleven seconds apart
+
+The May player started repeating at **76.4 seconds**. The replay shows one complete lap beside the next. Every one of the **232** paired playfield pictures and its most recent control matches. The timer differs. The player completed 45 laps of the loop before time ran out. [Original frame numbers and measured area](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/exhausted-map/may-repeated-lap.json) · [Full decision history](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/exhausted-map/repeated-camera.json) [Watch the game cameras](exhausted-map/may-repeated-lap.mp4#t=0.1)
