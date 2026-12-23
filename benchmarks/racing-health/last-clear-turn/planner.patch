@@ -1,0 +1,41 @@
+--- a/agent.py
++++ b/agent.py
+@@ -1073,6 +1073,30 @@
+     return result
+ 
+ 
++def reachable_race_refills(pickups, line, player):
++    """Keep refills within one pictured health reserve of the car or scoring stripe."""
++    x, _, health = player
++    width, height = pickups.size
++    # Archived off-stripe runs used about one fortieth of the bar per tick.
++    # Allow one extra measured row and the wider route planner's contact radius.
++    reach = 10 + TRACK_SPEED * ceil(40 * (health + 1/13))
++    if x - reach <= 0 and x + reach >= width - 1:
++        return pickups
++    stripe = scoring_stripe_center(line)
++    if stripe is None:
++        return pickups
++    bands = [(x - reach, x + reach + 1),
++             (ceil(stripe - 7) - reach, int(stripe + 7) + reach + 1)]
++    bounds = pickups.getbbox()
++    if bounds is None or any(left <= bounds[0] and bounds[2] <= right for left, right in bands):
++        return pickups
++    result = Image.new('L', pickups.size)
++    for left, right in bands:
++        box = (max(0, left), 0, min(width, right), height)
++        result.paste(pickups.crop(box), box[:2])
++    return result
++
++
+ def pictured_race_prompt(blue):
+     heading = blue.crop((15, 8, 241, 54)).getbbox()
+     prompt = blue.crop((24, 62, 232, 86)).getbbox()
+@@ -1143,6 +1167,7 @@
+         return Action('skip', {})
+     # Both the line and the racer turn purple whenever the racer leaves the line.
+     line = colors.line
++    pickups = reachable_race_refills(pickups, line, player)
+     # JPEG resampling mixes the orange edge with the tan road. A weaker
+     # orange pixel can extend a confirmed core by one observed neighbor.
+     fringe = confirmed_road_edges(hazards, colors.mixed)
