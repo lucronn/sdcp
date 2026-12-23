@@ -37,7 +37,7 @@ if __name__=='__main__':
     p.add_argument('root',type=Path)
     p.add_argument('case',choices=(*GAMES,'saves'))
     p.add_argument('--play',choices=('release','trial'))
-    p.add_argument('--study', choices=(HERE.name, 'after-result-card', 'confirm-the-crash','cap-stripe-time'), default=HERE.name)
+    p.add_argument('--study', choices=(HERE.name, 'after-result-card', 'confirm-the-crash','cap-stripe-time', 'before-the-descent'), default=HERE.name)
     a=p.parse_args()
     if a.play:
         stock(a.root.resolve(),a.case,a.play)
