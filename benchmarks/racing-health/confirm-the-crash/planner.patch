@@ -1,0 +1,54 @@
+--- a/agent.py
++++ b/agent.py
+@@ -1116,0 +1117,11 @@
++def racing_menu_score(blue):
++    """Return the pictured digit mask when the score label and digit ink are visible."""
++    if blue.crop((97, 87, 144, 103)).histogram()[255] < 90:
++        return None
++    score = blue.crop((148, 87, 202, 103))
++    bounds = score.getbbox()
++    if not bounds or bounds[3] - bounds[1] < 7 or score.histogram()[255] < 12:
++        return None
++    return score
++
++
+@@ -1121,0 +1133 @@
++        self.previous_result = None
+@@ -1126,5 +1138,5 @@
+-        if not self.retry_clearance and blue.crop((97, 87, 144, 103)).histogram()[255] >= 90:
+-            score = blue.crop((148, 87, 202, 103))
+-            bounds = score.getbbox()
+-            if bounds and bounds[3] - bounds[1] >= 7 and score.histogram()[255] >= 12:
+-                if self.saw_car and self.opening_score is not None:
++        if not self.retry_clearance:
++            score = racing_menu_score(blue)
++            if self.saw_car:
++                result = None
++                if score is not None and self.opening_score is not None:
+@@ -1132,3 +1144,6 @@
+-                    self.retry_clearance = changed.histogram()[255] >= 12
+-                elif not self.saw_car and self.opening_score is None:
+-                    self.opening_score = score
++                    if changed.histogram()[255] >= 12:
++                        result = score.tobytes()
++                self.retry_clearance = result is not None and result == self.previous_result
++                self.previous_result = result
++            elif self.opening_score is None:
++                self.opening_score = score
+--- a/tests/test_race_result_retry.py
++++ b/tests/test_race_result_retry.py
+@@ -21 +21 @@
+-    def test_changed_score_requires_car_then_result(self):
++    def test_changed_score_requires_two_driven_lives(self):
+@@ -23,0 +24,5 @@
++        scroll.observe_menu(menu(second_digit=True))
++        self.assertFalse(scroll.retry_clearance)
++        scroll.saw_car = True
++        scroll.observe_menu(menu(second_digit=True))
++        self.assertFalse(scroll.retry_clearance)
+@@ -61,0 +67,3 @@
++                self.assertFalse(scroll.retry_clearance)
++                scroll.saw_car = True
++                scroll.observe_menu(menu(second_digit=True))
+@@ -69,0 +78 @@
++                self.assertIsNone(agent.race_scroll.previous_result)

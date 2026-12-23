@@ -41,9 +41,9 @@ def mac_circuit(root, builds):
     return games
 
 
-def measure(root):
-    builds = read(HERE.parent / 'builds.json')
-    trial = read(HERE.parent / 'package.json')
+def measure(root, study=HERE.parent):
+    builds = read(study / 'builds.json')
+    trial = read(study / 'package.json')
     mac = mac_circuit(root, builds)
     stock = root / 'stock'
     ubuntu = {}

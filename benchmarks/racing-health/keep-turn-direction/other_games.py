@@ -35,13 +35,14 @@ def compare(stock, hex_archive, players, study=HERE):
         for (frame, tool, params), choice in zip(original['controls'], replay['choices'], strict=True):
             assert [tool, params] == choice['choice'] and original['frames'][frame] == choice['image']
         games[name] = dict(matching=149, camera_frames=596, notebook=old['trial']['notebook'])
-    camera = read(HEALTH.parent / 'rotating-hexagon/thumbnail/archives.json')['assets']['cameras']
+    assets = read(HEALTH.parent / 'rotating-hexagon/thumbnail/archives.json')['assets']
+    camera = assets['cameras']
     with hex_archive.open('rb') as stream:
         assert file_digest(stream, 'sha256').hexdigest() == camera['sha256']
     with TemporaryDirectory() as scratch:
         subprocess.run(['tar', '--zstd', '-xf', hex_archive, '-C', scratch, 'evidence/trial'], check=True)
         root = Path(scratch) / 'evidence/trial'
-        assert read(root / 'practice.json')['notebook_sha256'] == ids['release']['notebook']
+        assert read(root / 'practice.json')['notebook_sha256'] == assets['notebook']['sha256']
         packets = read(root / 'pictures.json')
         turns = [json.loads(l) for l in (root / 'turns.jsonl').read_bytes().splitlines()]
         info = packets[0]['info']
@@ -62,7 +63,7 @@ def compare(stock, hex_archive, players, study=HERE):
             action = player.step(obs, catalog)
             assert (action.tool, action.params) == (turn['tool'], turn['params'])
         assert len(turns) == 299 and len(seen) == 1196
-        games['hextris'] = dict(matching=len(turns), camera_frames=len(seen), notebook=ids['release']['notebook'])
+        games['hextris'] = dict(matching=len(turns), camera_frames=len(seen), notebook=assets['notebook']['sha256'])
     return dict(candidate=ids['trial']['notebook'], games=games)
 
 
