@@ -1,0 +1,65 @@
+name: Time exact racing route geometry
+on:
+  workflow_dispatch:
+    inputs:
+      modes:
+        description: Registered archive and fresh game, or a paired repeat after a clock miss
+        type: string
+        default: '["archive","fresh"]'
+permissions:
+  contents: read
+jobs:
+  measure:
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: ${{ fromJSON(inputs.modes) }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /benchmarks/racing-health/route-geometry/
+            /benchmarks/racing-health/keep-height-on-costly-turns/archives.json
+            /benchmarks/racing-health/racing-side-clearance/
+            /benchmarks/racing-health/last-clear-turn/study.py
+            /benchmarks/racing-health/visible-lookahead/pair.py
+            /benchmarks/racing-health/visible-lookahead/race_archives.py
+            /benchmarks/racing-health/steering-timeline/observe.py
+            /benchmarks/racing-health/steering-timeline/run.py
+            /benchmarks/racing-health/visible-cap/race_packets.py
+            /benchmarks/submission-output/public-roster/hosted-linux/
+            /benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install practice tools
+        env:
+          MODE: ${{ matrix.mode }}
+        run: |
+          python -m pip install -r benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
+          if ! pkg-config --exists libjpeg; then sudo apt-get install -y libjpeg-dev; fi
+          if [ "$MODE" != "archive" ]; then python -m playwright install chromium; fi
+      - name: Rebuild both notebooks and measure the registered condition
+        env:
+          MODE: ${{ matrix.mode }}
+        run: python -u benchmarks/racing-health/route-geometry/hosted.py "$MODE" "$RUNNER_TEMP/game"
+      - name: Pack original evidence
+        if: always()
+        env:
+          MODE: ${{ matrix.mode }}
+        run: |
+          cd "$RUNNER_TEMP/game"
+          if [ "$MODE" = "archive" ]; then
+            tar --zstd -cf "$RUNNER_TEMP/$MODE.tar.zst" builds.json stage.json host.json portable/package.json cpu.json
+          else
+            tar --zstd -cf "$RUNNER_TEMP/$MODE.tar.zst" --exclude='*/notebook' --exclude='*/opening' geometry-release geometry-trial release-audit.json trial-audit.json live.json builds.json host.json stage.json portable/package.json
+          fi
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: racing-route-${{ matrix.mode }}
+          path: ${{ runner.temp }}/${{ matrix.mode }}.tar.zst
+          if-no-files-found: error

@@ -1,0 +1,65 @@
+--- a/agent.py
++++ b/agent.py
+@@ -25 +25 @@
+-from mask_windows import footprint_route, footprint_rows, native_supported_pixels, shield_centers, supported_pixels, trace_components
++from mask_windows import footprint_route, footprint_rows, route_layers, native_supported_pixels, shield_centers, supported_pixels, trace_components
+@@ -749,0 +750,23 @@
++@lru_cache(maxsize=128)
++def racing_column_geometry(x, center, horizon, spacing):
++    reach = horizon * spacing
++    columns = tuple(px for px in range(x - reach, x + reach + 1, spacing) if 8 <= px <= 248)
++    base_cost = tuple(1.1 * (abs(px - center) > 7) + .014 * abs(px - center) for px in columns)
++    detour_ticks = tuple(racing_detour_ticks(x, px, center) for px in columns)
++    return columns, columns.index(x), base_cost, detour_ticks
++
++
++@lru_cache(maxsize=128)
++def racing_row_geometry(y, scroll_speed, cadence, horizon, spacing):
++    reach = horizon * spacing
++    rows = tuple(py for py in range(y - reach, y + reach + 1, spacing)
++                 if min(y, 140) <= py <= max(y, 242))
++    shifts = tuple(round(scroll_speed * (cadence + tick)) for tick in range(horizon + 1))
++    contact_rows = tuple(sorted(set(route_layers(rows, shifts[1:]))))
++    if scroll_speed > 9:
++        row_cost = tuple(.008 * abs(py - 242) for py in rows)
++    else:
++        row_cost = tuple(.0007 * abs(py - 221) for py in rows)
++    return rows, rows.index(y), shifts, contact_rows, row_cost
++
++
+@@ -763,7 +786,2 @@
+-    horizon = TRACK_PLAN_TICKS
+-    reach = horizon * TRACK_SPEED
+-    xs = [px for px in range(x - reach, x + reach + 1, TRACK_SPEED) if 8 <= px <= 248]
+-    ys = [py for py in range(y - reach, y + reach + 1, TRACK_SPEED)
+-          if min(y, 140) <= py <= max(y, 242)]
+-    shifts_y = [round(scroll_speed * (cadence + tick)) for tick in range(horizon + 1)]
+-    rows = sorted({py - distance for distance in shifts_y[1:] for py in ys})
++    xs, start_x, base_cost, detour_ticks = racing_column_geometry(x, center, TRACK_PLAN_TICKS, TRACK_SPEED)
++    ys, start_y, shifts_y, rows, center_cost = racing_row_geometry(y, scroll_speed, cadence, TRACK_PLAN_TICKS, TRACK_SPEED)
+@@ -778,9 +796,4 @@
+-    off_line = [1.1 * (abs(px - center) > 7) + .014 * abs(px - center)
+-                + reserve_price * (racing_detour_ticks(x, px, center) > budget) for px in xs]
+-    # At higher scrolling speeds, staying lower gives the car more time to
+-    # steer around a newly visible obstacle. Prefer the rear only when fast.
+-    if scroll_speed > 9:
+-        center_cost = [.008 * abs(py - 242) for py in ys]
+-    else:
+-        center_cost = [.0007 * abs(py - 221) for py in ys]
+-    start_x, start_y = xs.index(x), ys.index(y)
++    off_line = base_cost
++    if reserve_price:
++        off_line = tuple(cost + reserve_price * (off_ticks > budget)
++                         for cost, off_ticks in zip(base_cost, detour_ticks))
+--- a/mask_windows.py
++++ b/mask_windows.py
+@@ -205,0 +206,6 @@
++@lru_cache(maxsize=128)
++def route_layers(ys, shifts):
++    """Rows in the native solver's tick-major order; only coordinates are cached."""
++    return tuple(y - shift for shift in shifts for y in ys)
++
++
+@@ -222 +228 @@
+-    layers = [y - shift for shift in shifts for y in ys]
++    layers = route_layers(tuple(ys), tuple(shifts))

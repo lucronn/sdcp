@@ -82,7 +82,7 @@ def prepare(root, *, source_url=DOWNLOAD+'distinct-racing-layouts/practice-sourc
     return pins
 
 
-def game(root, road, role, *, minutes=.5, seed=None):
+def game(root, road, role, *, minutes=.5, seed=None, profile_decisions=False):
     sys.path[:0]=[str(root/role),str(BENCH/'racing-health/visible-cap')]
     from race_packets import Recorder
     from practice_racing_course import racing_course
@@ -101,7 +101,8 @@ def game(root, road, role, *, minutes=.5, seed=None):
         gga_gateway.GGAGateway._observation_request=observed
         try:
             practice.practice(SimpleNamespace(games='off_line',minutes=minutes,notebook=root/(role+'.ipynb'),
-                              output=out,practice_date=date(2026,7,23),hash_frames=True),kit,racing_layout=layout)
+                              output=out,practice_date=date(2026,7,23),hash_frames=True,
+                              profile_decisions=profile_decisions),kit,racing_layout=layout)
         finally:
             gga_gateway.GGAGateway._observation_request=original
             if out.is_dir():
