@@ -5,7 +5,7 @@ on:
       study:
         type: choice
         description: Registered exchange to play
-        options: [recovery-reply-exchange, opening-up-tick]
+        options: [recovery-reply-exchange, opening-up-tick, delayed-right-tick]
         default: recovery-reply-exchange
       cases:
         type: string
@@ -32,6 +32,8 @@ jobs:
             /benchmarks/racing-health/last-clear-turn/study.py
             /benchmarks/racing-health/recovery-reply-exchange/
             /benchmarks/racing-health/opening-up-tick/
+            /benchmarks/racing-health/keep-turn-direction/
+            /benchmarks/racing-health/delayed-right-tick/
             /benchmarks/racing-health/racing-side-clearance/
             /benchmarks/racing-health/previous-car-fill/
             /benchmarks/racing-health/return-reserve/
