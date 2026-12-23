@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Waiting fixed one road and cost 180 points on another
+
+On road 231277, switching after the first crash gave **260 points and 2 crashes**. Waiting for the same score twice gave **374 points and 1 crash**. On 669952, the first-crash driver got **657 points and 1 crash** and the two-score driver got **624 points and 2 crashes**. The candidate finally switched at 11.4 seconds, after scoring 30 twice. [Watch the paired races](benchmarks/racing-health/confirm-the-crash/two-scores.mp4#t=0.1)
+
+On 16 new roads, the first-crash driver earned **9,964 points** and crashed **3** times. The two-score driver earned **9,784 points** and crashed **4** times. Each driver had two minutes per road. I added up its best life on each. The scores tied on 15 roads. On the other, the first-crash driver reached 417. The candidate crashed at 237, then 233, and kept waiting for a match. It never switched on any of the new roads. I kept the first-crash driver as the contest download. [Per-road measurements](benchmarks/racing-health/confirm-the-crash/results.json) · [Release checks](benchmarks/racing-health/confirm-the-crash/qualification.json) · [Original games](https://github.com/lucronn/sdcp/releases/tag/racing-repeated-score-trials)
+
 ## Sixteen new roads, three extra points
 
 I gave each driver two minutes on 16 roads neither had practiced. The retry driver won four points on one, lost one point on another and tied the other 14. Adding up each road’s best score gave **9,956** for the previous driver and **9,959** for the retry. Both crashed **five times**. On the 13 roads the previous driver finished cleanly, all **31,148 camera frames** matched. [Watch the two fresh roads where the score changed](benchmarks/racing-health/after-result-card/fresh-roads/fresh-roads.mp4#t=0.1)

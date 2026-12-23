@@ -48,10 +48,11 @@ def scoreboard(group):
     return image
 
 
-def point_in_race(row, cameras, tick, title, sub, speed, final=False):
+def point_in_race(row, cameras, tick, title, sub, speed, final=False, *,
+                  names=('Previous notebook','Wider steering after a crash')):
     image, draw = page(title, sub)
     text(draw,(932,31),f'{tick/20:.1f} s  ·  {speed}',18,MUTED,anchor='ra')
-    for x, role, name, camera in zip((29,510),('release','trial'),('Previous notebook','Wider steering after a crash'),cameras,strict=True):
+    for x, role, name, camera in zip((29,510),('release','trial'),names,cameras,strict=True):
         text(draw,(x,106),name,23,bold=True)
         image.paste(camera.image(tick),(x,147))
         count=bisect_right(row[role]['crash_frames'],tick)

@@ -33,6 +33,27 @@ def earlier_layouts():
     return layouts
 
 
+def measured_pair(root, repeats, study, name, course, builds, labels):
+    number = course[0]
+    original = root / name
+    was_incomplete = any(not read(original / f'{role}-audit.json')['complete'] for role in ('release','trial'))
+    path = repeats if was_incomplete else root
+    if path is None:
+        raise ValueError(f'{name} needs complete paired clocks')
+    paths = [path / name / f'{name}-{role}' for role in ('release','trial')]
+    used_labels = {card['score_crop'] for race in paths for card, _ in cards(race)}
+    verified = audited_roads(path, {k: labels[k] for k in used_labels}, study, {name: course})[name]
+    pair = compare(path, {name: number}, builds)[name]
+    assert pair['release']['first_result_decision'] == pair['trial']['first_result_decision']
+    for role in ('release','trial'):
+        pair[role]['best_life'] = verified[role]['best']
+        pair[role]['pictured_card_scores'] = verified[role]['cards']
+    if was_incomplete:
+        pair['original_clock'] = {
+            role: read(original / f'{role}-audit.json')['decision_grid'] for role in ('release','trial')}
+    return pair
+
+
 def measure(root, repeats=None):
     builds = read(STUDY / 'builds.json')
     groups = {'fresh': read(STUDY / 'courses.json')['unseen'], 'controls': read(HERE / 'controls.json')}
@@ -42,28 +63,13 @@ def measure(root, repeats=None):
     historical = earlier_layouts()
     for group, cases in groups.items():
         roads = {}
-        for name, number in cases.items():
-            original = root / name
-            was_incomplete = any(not read(original / f'{role}-audit.json')['complete'] for role in ('release','trial'))
-            path = repeats if was_incomplete else root
-            if path is None:
-                raise ValueError(f'{name} needs complete paired clocks')
-            paths = [path / name / f'{name}-{role}' for role in ('release','trial')]
-            used_labels = {card['score_crop'] for race in paths for card, _ in cards(race)}
-            verified = audited_roads(path, {k: labels[k] for k in used_labels}, STUDY, {name: COURSES[name]})[name]
-            pair = compare(path, {name: number}, builds)[name]
+        for name in cases:
+            pair = measured_pair(root, repeats, STUDY, name, COURSES[name], builds, labels)
             layout = pair['release']['layout']
             assert layout not in layouts
             if group == 'fresh':
                 assert layout not in historical
             layouts.add(layout)
-            assert pair['release']['first_result_decision'] == pair['trial']['first_result_decision']
-            for role in ('release','trial'):
-                pair[role]['best_life'] = verified[role]['best']
-                pair[role]['pictured_card_scores'] = verified[role]['cards']
-            if was_incomplete:
-                pair['original_clock'] = {
-                    role: read(original / f'{role}-audit.json')['decision_grid'] for role in ('release','trial')}
             roads[name] = pair
         totals = {role: {key: sum(p[role][key] for p in roads.values())
                          for key in ('best_life','crashes','turns','camera_frames')}

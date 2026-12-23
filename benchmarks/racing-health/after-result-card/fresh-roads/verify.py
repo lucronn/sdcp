@@ -11,10 +11,10 @@ sys.path.insert(0, str(HEALTH / 'visible-lookahead'))
 from race_archives import unpack_archive
 
 
-def qualification(roads, stock):
-    builds = read(HERE.parent / 'builds.json')
-    package = read(HERE.parent / 'package.json')
-    archived = read(HERE.parent / 'other-games.json')
+def qualification(roads, stock, study=HERE.parent, *, installed_tests=752):
+    builds = read(study / 'builds.json')
+    package = read(study / 'package.json')
+    archived = read(study / 'other-games.json')
     gates = {
         'fresh_roads': roads['fresh']['passed'],
         'familiar_controls': roads['controls']['passed'],
@@ -27,15 +27,14 @@ def qualification(roads, stock):
         'other_recorded_games': archived['candidate'] == package['notebook'] and
                                 sum(x['matching'] for x in archived['games'].values()) == 746,
         'tested_package': builds['trial']['notebook'] == package['notebook'] and
-                          builds['trial']['agent'] == package['agent'] and package['installed_tests'] == 752
+                          builds['trial']['agent'] == package['agent'] and package['installed_tests'] == installed_tests
                           and len(package['native_helpers']) == 6,
     }
     return dict(checks=gates, eligible=all(gates.values()), candidate=builds['trial']['notebook'],
                 previous=builds['release']['notebook'])
 
 
-def verify(downloads, output):
-    manifest = read(HERE / 'archives.json')
+def restore_archives(downloads, output, manifest):
     output.mkdir()
     for group, entries in manifest['groups'].items():
         folder = output / group
@@ -50,6 +49,11 @@ def verify(downloads, output):
         path = downloads / item['asset']
         with path.open('rb') as stream:
             assert path.stat().st_size == item['bytes'] and file_digest(stream,'sha256').hexdigest() == item['sha256']
+
+
+def verify(downloads, output):
+    manifest = read(HERE / 'archives.json')
+    restore_archives(downloads, output, manifest)
     repeat = output / 'repeat' if manifest['groups'].get('repeat') else None
     roads = measure(output / 'roads', repeat)
     stock = measure_stock(output)

@@ -6,6 +6,8 @@
 
 Running practice locally? [Sync your workspace to the selected notebook](benchmarks/submission-output/selected-notebook/).
 
+**Waiting fixed one road and cost 180 points on another.** Waiting for a second matching crash score recovered a 374-point finish on a familiar road. On 16 new roads it tied 15 and lost the other. I kept the driver that changes its line after one crash. [Watch the paired races](https://lucronn.github.io/sdcp/#replay-6fd42c358261550a) · [All 23 roads](benchmarks/racing-health/confirm-the-crash/)
+
 **Sixteen new roads, three extra points.** The selected driver waits for a crash scorecard before trying a wider line. Both drivers crashed five times on the fresh roads. On four familiar roads crashes fell from 23 to four. [Watch the comparison](https://lucronn.github.io/sdcp/#replay-b8a2edc086886350) · [Every road and original scorecard](benchmarks/racing-health/after-result-card/fresh-roads/)
 
 **From 21 crashes to 1 on the same road.** On the second road every picture and steering decision stayed identical. [Watch both races](https://lucronn.github.io/sdcp/#replay-cdb0c83b680661eb) · [Scores and controls](benchmarks/racing-health/after-result-card/)
