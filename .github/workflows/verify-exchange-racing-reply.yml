@@ -8,6 +8,7 @@ on:
       - 'benchmarks/racing-health/recovery-reply-exchange/**'
       - 'benchmarks/racing-health/opening-up-tick/**'
       - 'benchmarks/racing-health/delayed-right-tick/**'
+      - 'benchmarks/racing-health/later-up-or-right/**'
 permissions:
   contents: read
 jobs:
@@ -15,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        study: [recovery-reply-exchange, opening-up-tick, delayed-right-tick]
+        study: [recovery-reply-exchange, opening-up-tick, delayed-right-tick, later-up-or-right]
     env:
       SDCP_RACING_EXCHANGE: ${{ matrix.study }}
     runs-on: ubuntu-24.04
@@ -29,6 +30,7 @@ jobs:
             /benchmarks/racing-health/recovery-reply-exchange/
             /benchmarks/racing-health/opening-up-tick/
             /benchmarks/racing-health/delayed-right-tick/
+            /benchmarks/racing-health/later-up-or-right/
             /benchmarks/racing-health/keep-turn-direction/
             /benchmarks/racing-health/turn-timing/courses.json
             /benchmarks/racing-health/racing-side-clearance/
@@ -72,3 +74,8 @@ jobs:
       - name: Check the next turn after matching the opening press
         if: matrix.study == 'delayed-right-tick'
         run: python benchmarks/racing-health/delayed-right-tick/later_turn.py "$RUNNER_TEMP/one-reply" --check
+      - name: Read the two obstacle edges and replay each exchanged trajectory
+        if: matrix.study == 'later-up-or-right'
+        run: |
+          python benchmarks/racing-health/later-up-or-right/paths.py "$RUNNER_TEMP/one-reply/originals" "$RUNNER_TEMP/one-reply/players" --check
+          python benchmarks/racing-health/later-up-or-right/aftermath.py "$RUNNER_TEMP/one-reply" --check

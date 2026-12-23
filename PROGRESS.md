@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## One changed turn bought 28.8 seconds of identical footage
+
+I gave the wider driver the released driver's up press at **17.40 seconds**. Their next **576 pictures matched**. At **46.00 seconds** they chose differently while still looking at the same road. The wider driver crashed at **57.10**, exactly as before. Running the exchange the other way gave the released driver nine extra points, from **661 to 670**. On a second road I moved a left press by one tick. Both drivers kept their original scores and crash times. [Watch the two roads](benchmarks/racing-health/later-up-or-right/one-turn.mp4#t=0.1) · [All eight games and their original pictures](https://github.com/lucronn/sdcp/tree/main/benchmarks/racing-health/later-up-or-right)
+
 ## Did a 50 ms delay cost 301 points?
 
 I gave each driver the other’s first right press. The release scored **661** either way. The trial scored **360** and crashed at **57.10 seconds** either way. With the same opening press, both saw the same road at **17.40 seconds**. One steered up. The other held right. [Watch the four-run comparison](benchmarks/racing-health/delayed-right-tick/right-press.mp4#t=0.1) · [Measurement and original cameras](https://github.com/lucronn/sdcp/tree/main/benchmarks/racing-health/delayed-right-tick)
