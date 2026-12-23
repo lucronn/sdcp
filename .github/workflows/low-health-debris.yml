@@ -4,6 +4,10 @@ on:
     branches: [study/low-health-debris]
   workflow_dispatch:
     inputs:
+      repeat_u:
+        type: boolean
+        default: false
+        description: Repeat the single missed control clock on road U
       regressions:
         type: boolean
         default: false
@@ -15,7 +19,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        name: ${{ fromJSON(inputs.regressions && '["e","o","p","q","r","u","v","y","z1","z2","z3"]' || '["s","t","f","stock","w","x"]') }}
+        name: ${{ fromJSON(inputs.repeat_u && '["u"]' || inputs.regressions && '["e","o","p","q","r","u","v","y","z1","z2","z3"]' || '["s","t","f","stock","w","x"]') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 23
     steps:
