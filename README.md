@@ -4,6 +4,8 @@
 
 [Watch one contest notebook play all four public games](https://lucronn.github.io/sdcp/#milestone-one-notebook-four-public-games) · [Download the selected contest notebook](https://github.com/lucronn/sdcp/releases/download/next-contact-racer/sdcp-contest.ipynb) · [Latest full-length practice results](benchmarks/first-person-maze/opening-bounds/stock-clock/) · [Notebook releases](https://github.com/lucronn/sdcp/releases)
 
+**Learning to turn the Hextris board.** The released notebook spent both attempts staring at the play button. I gave the trial a way to start, then turn toward matching colors. On two new boards the scores rose from 9 to 27 and 27 to 34. [Watch the two players](https://lucronn.github.io/sdcp/#replay-7e2ee5e83a98148c) · [Scorecards and original pictures](benchmarks/rotating-hexagon/)
+
 **Twenty paired races with the same steering keys.** On eight new roads, changing only their timing cost 304 points and two extra crashes. [Watch the two cars](https://lucronn.github.io/sdcp/#milestone-the-same-turn-50-milliseconds-later)
 
 [Explore the six original Linux desktop milestones](benchmarks/desktop-demos/core-gates/) · [Watch the original Linux desktop trials](https://lucronn.github.io/sdcp/#milestone-the-original-linux-desktop-trial-recordings) · [Browse working footage](https://lucronn.github.io/sdcp/#working-footage) · [Watch GPT and SDCP on the same track](https://lucronn.github.io/sdcp/#milestone-what-happens-when-the-road-waits-for-gpt)

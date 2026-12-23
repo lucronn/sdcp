@@ -1,0 +1,39 @@
+name: Rebuild both rotating puzzle players and read the native scorecards
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/verify-rotating-puzzle.yml'
+      - 'benchmarks/rotating-hexagon/**'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /benchmarks/rotating-hexagon/
+            /benchmarks/racing-health/racing-side-clearance/
+            /benchmarks/racing-health/visible-lookahead/pair.py
+            /benchmarks/racing-health/visible-lookahead/race_archives.py
+            /benchmarks/racing-health/last-clear-turn/study.py
+            /benchmarks/racing-health/steering-timeline/observe.py
+            /benchmarks/racing-health/steering-timeline/run.py
+            /benchmarks/racing-health/visible-cap/race_packets.py
+            /benchmarks/submission-output/public-roster/hosted-linux/prepare.py
+            /benchmarks/submission-output/public-roster/hosted-linux/inputs.json
+            /benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install the scoring and package dependencies
+        run: |
+          python -m pip install -r benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
+          if ! pkg-config --exists libjpeg; then sudo apt-get install -y libjpeg-dev; fi
+      - name: Reproduce all recorded decisions, printed score rows and board rotations
+        run: python -u benchmarks/rotating-hexagon/verify.py "$RUNNER_TEMP/rotating-puzzle"
