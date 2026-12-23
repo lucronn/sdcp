@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## One sideways tick took the racer from two crashes to none
+
+At 37.40 seconds the car was moving down beside an orange obstacle. Both were moving six pixels per tick. I let the car step sideways once. It stayed on the road for the full two minutes and scored **680**. The previous driver crashed twice and peaked at **250**. [Watch the 43-second comparison](benchmarks/racing-health/before-the-descent/descent.mp4#t=0.1)
+
+I tested both notebooks on eight new roads. On one, the same rule turned **393 points and one crash** into **655 points and a clean finish**. The other seven tied, with every steering decision and camera frame identical. Across the eight roads the best scores added up to **4,687 and 4,949**. Crashes fell from **three to two**. I selected the new contest notebook. [All eleven roads](benchmarks/racing-health/before-the-descent/results.json) · [Qualification and clean-road details](benchmarks/racing-health/before-the-descent/) · [Original races and download](https://github.com/lucronn/sdcp/releases/tag/racing-before-the-descent)
+
 ## The turn bought 0.20 seconds. The next life reached 468 points
 
 On the first life I moved one right turn 150 milliseconds earlier. The car lasted **0.20 seconds longer** and scored **208 instead of 209**. After the restart, the same driver went the rest of the two minutes without crashing and reached **468**. The unchanged driver crashed twice and peaked at **250**. [Watch the 41-second comparison](benchmarks/racing-health/sideways-before-crash/earlier-steering.mp4#t=0.1)

@@ -2,9 +2,11 @@
 
 [Open the progress tracker](https://lucronn.github.io/sdcp/) · [Watch a demo](https://lucronn.github.io/sdcp/#demos) · [Latest milestone](https://lucronn.github.io/sdcp/#latest) · [Latest replay](https://lucronn.github.io/sdcp/#latest-replay) · [Browse all replays](https://lucronn.github.io/sdcp/#replays) · [Follow milestone updates (Atom)](https://github.com/lucronn/sdcp/commits/main/PROGRESS.md.atom)
 
-[Watch one contest notebook play all four public games](https://lucronn.github.io/sdcp/#milestone-one-notebook-four-public-games) · [Download the selected contest notebook](https://github.com/lucronn/sdcp/releases/download/racing-retry-fresh-roads/sdcp-contest.ipynb) · [Current release qualification](benchmarks/racing-health/after-result-card/fresh-roads/) · [Earlier full-length practice results](benchmarks/racing-health/next-program-clearance/stock-clock/) · [Notebook releases](https://github.com/lucronn/sdcp/releases)
+[Watch one contest notebook play all four public games](https://lucronn.github.io/sdcp/#milestone-one-notebook-four-public-games) · [Download the selected contest notebook](https://github.com/lucronn/sdcp/releases/download/racing-before-the-descent/sdcp-contest.ipynb) · [Current release qualification](benchmarks/racing-health/before-the-descent/) · [Earlier full-length practice results](benchmarks/racing-health/next-program-clearance/stock-clock/) · [Notebook releases](https://github.com/lucronn/sdcp/releases)
 
 Running practice locally? [Sync your workspace to the selected notebook](benchmarks/submission-output/selected-notebook/).
+
+**One sideways tick took the racer from two crashes to none.** The car went from 250 to 680 points on a road it had seen. On eight new roads, one improved from 393 to 655 and seven tied. [Watch both clean finishes](https://lucronn.github.io/sdcp/#replay-ce1547581c3ae368) · [Scores and public-game checks](benchmarks/racing-health/before-the-descent/)
 
 **The turn bought 0.20 seconds. The next life reached 468 points.** The earlier right turn cost one point on the life I changed. The car then finished the two-minute practice race with just one crash. The unchanged driver crashed twice and peaked at 250. Moving left earlier on the second life made no difference to its score or crash time. [Watch the side-by-side](https://lucronn.github.io/sdcp/#replay-ab6cc328cd74e9e1) · [Scores and original races](benchmarks/racing-health/sideways-before-crash/)
 
