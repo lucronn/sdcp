@@ -11,8 +11,10 @@ from PIL import Image, ImageChops, JpegImagePlugin
 
 HERE = Path(__file__).resolve().parent
 PREVIOUS = HERE.parent / "shorter-sideways-driver"
-sys.path.insert(0, str(PREVIOUS))
-from edge_sensitivity import capture, read
+
+
+def read(path):
+    return json.loads(path.read_bytes())
 
 
 def load_trial(player):
@@ -33,6 +35,9 @@ def filtered(module, mask):
 
 
 def audit(root, baseline, candidate, kit):
+    sys.path.insert(0, str(PREVIOUS))
+    from edge_sensitivity import capture
+
     sys.path[:0] = [str(baseline), str(kit)]
     import agent
 
