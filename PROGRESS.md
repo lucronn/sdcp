@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The February detour
+
+At 14.2 seconds in February the previous player entered a side branch. The trial turned back to check a longer corridor it had just seen. The previous player finished in **4:03.050** and the trial in **3:23.300**, 39.75 seconds sooner. [Watch the original cameras](benchmarks/first-person-maze/seen-junction/february-junction.mp4#t=0.1)
+
+Across May, September, December, April and July all **14,995 moves** and **59,980 pictures** matched. On the unopened January course, both finished in **4:12.150**. Both players finished all seven practice mazes. I selected the trial after its 706 installed tests, both save layouts and four standard games passed. [All seven results](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/seen-junction/games.json) · [Independent Ubuntu checks](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/seen-junction/verification.json) · [Selected notebook](https://github.com/lucronn/sdcp/releases/tag/longer-corridor-first)
+
 ## Five finishes on five previously tested mazes
 
 My previous notebook finished four of these five practice mazes. The new one finished all five. In May a short step left let it see around the wall. It found the exit in **4:18.900** after the previous player timed out at ten minutes. December, April and July kept the same finish times. February took **39.75 seconds longer**. [Five paired games](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/passage-closures/outcomes.json) · [Watch May side by side](benchmarks/first-person-maze/passage-closures/may-passage.mp4#t=0.1)
