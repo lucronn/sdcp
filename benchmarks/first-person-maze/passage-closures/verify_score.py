@@ -6,8 +6,14 @@ from pathlib import Path
 from inspect_game import HERE, read, score
 
 
-def verify(original, course, run):
-    if course == "n":
+def verify(original, course, run, pairs=None):
+    if pairs is not None:
+        matches = [row for row in read(pairs).values() if row["course"] == course
+                   and any(row.get(key, "").endswith("/" + run) for key in ("run", "control_run"))]
+        if len(matches) != 1:
+            raise ValueError("Expected one published pair for this original run and course")
+        report = matches[0]
+    elif course == "n":
         report = read(HERE / "september.json")
     else:
         name = {"a":"December", "b":"February", "c":"April", "k":"May", "m":"July"}[course]
@@ -37,9 +43,10 @@ def verify(original, course, run):
 if __name__ == "__main__":
     cli = ArgumentParser(description=__doc__)
     cli.add_argument("original",type=Path)
-    cli.add_argument("course",choices=("a","b","c","k","m","n"))
+    cli.add_argument("course",choices=("a","b","c","k","m","n","o"))
     cli.add_argument("run")
+    cli.add_argument("--pairs", type=Path, help="Paired clocks published by another registered study")
     args = cli.parse_args()
-    result = verify(args.original, args.course, args.run)
+    result = verify(args.original, args.course, args.run, args.pairs)
     (args.original / "verified-score.json").write_text(json.dumps(result, indent=2)+"\n")
     print(json.dumps(result))

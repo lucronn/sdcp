@@ -120,16 +120,21 @@ jobs:
           gh run download "$ARCHIVED_RUN" --name "maze-cameras-$COURSE" --dir "$RUNNER_TEMP/original"
           python benchmarks/first-person-maze/restore_native_route.py "$RUNNER_TEMP/original" "$PLAYER" "$COURSE"
       - name: Independently read the photographed finish on Ubuntu
-        if: inputs.replay_run != '' && ((inputs.player == 'passage-closures' && matrix.course != 'o') || (inputs.player == 'opening-bounds' && matrix.course == 'n'))
+        if: inputs.replay_run != '' && (inputs.player == 'seen-junction' || inputs.player == 'passage-closures' || (inputs.player == 'opening-bounds' && matrix.course == 'n'))
         env:
           ARCHIVED_RUN: ${{ inputs.replay_run }}
           COURSE: ${{ matrix.course }}
+          PLAYER: ${{ inputs.player }}
           TESSDATA_PREFIX: ${{ runner.temp }}/maze-ocr
         run: |
           python -m pip install --only-binary=:all: tesserocr==2.13.0
           mkdir -p "$TESSDATA_PREFIX"
           curl --retry 3 -fsSL -o "$TESSDATA_PREFIX/eng.traineddata" https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/87416418657359cb625c412a48b6e1d6d41c29bd/eng.traineddata
-          python benchmarks/first-person-maze/passage-closures/verify_score.py "$RUNNER_TEMP/original" "$COURSE" "$ARCHIVED_RUN"
+          args=()
+          if [[ "$PLAYER" == seen-junction || "$COURSE" == o ]]; then
+            args+=(--pairs benchmarks/first-person-maze/seen-junction/games.json)
+          fi
+          python benchmarks/first-person-maze/passage-closures/verify_score.py "$RUNNER_TEMP/original" "$COURSE" "$ARCHIVED_RUN" "${args[@]}"
       - uses: actions/upload-artifact@v6
         if: inputs.replay_run != '' && success()
         with:

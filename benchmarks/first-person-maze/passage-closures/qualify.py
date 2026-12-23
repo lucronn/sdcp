@@ -15,13 +15,13 @@ def read(path):
     return json.loads(path.read_bytes())
 
 
-def stock_check(archive):
-    counts = tuple(read(HERE / "practice.json")["test_counts"])
+def stock_check(archive, study=HERE):
+    counts = tuple(read(study / "practice.json")["test_counts"])
     with TemporaryDirectory() as tmp:
         work = Path(tmp)
         subprocess.run(["tar","-xf",archive,"-C",work],check=True)
         verify = runpy.run_path(str(BENCH / "three-in-a-row/check_compatibility.py"))["check"]
-        result = verify(work, HERE, counts)
+        result = verify(work, study, counts)
         if not result["passed"] or result != read(work / "comparison.json"):
             raise ValueError("The notebooks, saved tables or registered stock games did not qualify")
     with archive.open("rb") as data:

@@ -7,3 +7,9 @@ The trial keeps one just-seen view of a straight, unvisited corridor at the curr
 ## Registered comparison
 
 Run the frozen player on the full native February, May and September clocks. Require an earlier photographed February finish and retention of the May and September finishes. Compare December, April and July, the four stock games, both contest save layouts and the installed package before selecting it. Freeze both notebooks before opening January 11, 2029. Use the standard ten-minute 1000 × 760 game and salt `corridor-junction-jan11`. Keep each first attempt. Compare the January cameras, routes and both finish cards. Record any lost finish, timing regression, missing turn or input after the result.
+
+## Before the live comparison
+
+In the two original February junction pictures, the side face stood about **2.88 and 2.63 passage widths** away. The previously seen corridors showed at least **4.24 and 4.14 widths** across the center. In May and September the corresponding side strips sloped away instead. The estimate comes from the wall-to-floor boundary in the original 600-pixel playfield. February's two excursions returned to their estimated junctions at 20.8 and 30.0 seconds. [Original pixels, commands and estimated positions](original-openings.json) · [Measurement](branches.py)
+
+The candidate reproduced all **14,995 recorded decisions** from the selected notebook's other five winning courses. It changed February at 14.2 seconds. On the earlier notebook's faster February recording, it reproduced all 2,999 moves. The clean installed package passed 706 tests. [Six selected cameras](prior-cameras.json) · [Earlier February camera](previous-february.json) · [Installed source and other games](source-checks.json) · [First-attempt registration](https://github.com/lucronn/sdcp/issues/144#issuecomment-7980434729)
