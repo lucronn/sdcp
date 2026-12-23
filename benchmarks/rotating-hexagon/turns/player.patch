@@ -1,0 +1,232 @@
+--- a/agent.py
++++ b/agent.py
+@@ -4755,0 +4756,31 @@
++def pictured_play_symbol(image):
++    """Find one bright right-pointing play triangle surrounded by a dark button."""
++    gray = image.convert('L')
++    mask = gray.point(threshold(200))
++    width, height = gray.size
++    scale = min(width, height)
++    candidates = []
++    for left, top, right, bottom in component_boxes(mask):
++        w, h = right - left, bottom - top
++        cx, cy = (left + right) // 2, (top + bottom) // 2
++        if not (width*.2 < cx < width*.8 and height*.15 < cy < height*.8
++                and max(8, .035*scale) <= h <= .24*scale and .65 <= w/h <= 1.2):
++            continue
++        pad = max(2, round(h*.15))
++        border = ((left-pad, cy), (right+pad, cy), (cx, top-pad), (cx, bottom+pad))
++        if any(not (0 <= x < width and 0 <= y < height) or gray.getpixel((x,y)) > 125 for x,y in border):
++            continue
++        widths = []
++        for fraction in (.08, .25, .5, .75, .92):
++            y = top + round((h-1)*fraction)
++            row = mask.crop((left, y, right, y+1)).getbbox()
++            if row is None or row[0] > max(1, .12*w):
++                break
++            widths.append((row[2]-row[0])/w)
++        if (len(widths) == 5 and widths[2] >= .84 and max(widths[0],widths[4]) <= .42
++                and .31 <= widths[1] <= .78 and .31 <= widths[3] <= .78
++                and abs(widths[1]-widths[3]) <= .20):
++            candidates.append(((left+w/3)/width,cy/height))
++    return candidates[0] if len(candidates) == 1 else None
++
++
+@@ -4756,0 +4788 @@
++    controls = controls.lower()
+@@ -4762,0 +4795,3 @@
++    unnamed = r'(?:click(?: or tap)?|tap(?: or click)?) to (?:start|begin|play)(?: the (?:game|round))?'
++    if any(re.fullmatch(unnamed, clause.strip()) for clause in re.split(r'[.;!\n]', controls)):
++        return 'click', None
+@@ -6572,0 +6608,2 @@
++        from hexagon import ColorHexagon, rotating_goal
++        self.hexagon = ColorHexagon() if rotating_goal(controls, goal) else None
+@@ -6675 +6712,6 @@
+-            point = locate_game_label(game_thumbnail(obs.image, 512), value)
++            if value is None:
++                if self.attempt is not None:
++                    return None
++                point = pictured_play_symbol(image)
++            else:
++                point = locate_game_label(game_thumbnail(obs.image, 512), value)
+@@ -6737,0 +6780,7 @@
++        if self.hexagon:
++            image = game_thumbnail(obs.image, 256)
++            if self.opening:
++                opening = self.enter(obs, image, now)
++                if opening is not None:
++                    return opening
++            return self.hexagon.decide(image, now, component_boxes)
+--- a/build_submission.py
++++ b/build_submission.py
+@@ -31,0 +32 @@
++    hexagon = Path(__file__).with_name('hexagon.py').read_text(encoding='utf-8')
+@@ -77,0 +79 @@
++            code_cell('hexagon', '%%writefile hexagon.py\n' + hexagon),
+--- /dev/null
++++ b/hexagon.py
+@@ -0,0 +1,121 @@
++"""Read six stacks of colored pieces from an anonymous rotating puzzle camera."""
++from colorsys import rgb_to_hsv
++from itertools import groupby
++from math import sqrt
++import re
++
++from PIL import ImageChops
++
++
++DIRECTIONS = ((0,-1), (sqrt(3)/2,-.5), (sqrt(3)/2,.5), (0,1), (-sqrt(3)/2,.5), (-sqrt(3)/2,-.5))
++
++
++def rotating_goal(controls, goal):
++    return (re.search(r'\b(?:rotate|turn)\b', controls) and 'left' in controls and 'right' in controls
++            and 'arrow' in controls and 'hexagon' in goal and 'same color' in goal
++            and re.search(r'\b(?:three|3)\b',goal))
++
++
++def color(rgb):
++    high, low = max(rgb), min(rgb)
++    if high < 130 or high-low < 68:
++        return None
++    return round(12*rgb_to_hsv(*rgb)[0]) % 12
++
++
++def core(image, components):
++    red, green, blue = image.split()
++    light = ImageChops.lighter(red, ImageChops.lighter(green, blue))
++    dark = light.point([255 if level < 130 else 0 for level in range(256)])
++    width, height = image.size
++    matches = []
++    for l,t,r,b in components(dark):
++        w,h = r-l,b-t
++        x,y = (l+r)//2,(t+b)//2
++        if not (.06*min(width,height) <= h <= .33*min(width,height) and 1.06 <= w/h <= 1.28
++                and width*.3 < x < width*.7 and height*.3 < y < height*.7):
++            continue
++        # Flat top and bottom, pointed ends. Text inside the shape can be light.
++        if all(dark.getpixel((round(x+dx*w),round(y+dy*h))) == expected for dx,dy,expected in (
++                (-.42,0,255),(.42,0,255),(0,-.42,255),(0,.42,255),(-.45,-.42,0),(.45,.42,0))):
++            matches.append((x,y,h/2))
++    return matches[0] if len(matches)==1 else None
++
++
++def read_board(image, components):
++    center = core(image, components)
++    if center is None:
++        return None
++    cx,cy,radius = center
++    width,height = image.size
++    pixels = image.load()
++    thickness = max(2, radius*.26)
++    stacks = []
++    arriving = []
++    for lane,(dx,dy) in enumerate(DIRECTIONS):
++        cells = []
++        first = round(radius)-1
++        distance = first
++        while True:
++            x,y = round(cx+distance*dx),round(cy+distance*dy)
++            if not (1 <= x < width-1 and 1 <= y < height-1):
++                break
++            cells.append(color(pixels[x,y]))
++            distance += 1
++        stack = []
++        edge = round(radius)
++        at = first
++        for tone, region in groupby(cells):
++            length = sum(1 for _ in region)
++            if tone is not None and length >= max(2, thickness*.40):
++                if at-edge > max(2,thickness*.40):
++                    arriving.append((at-edge,lane,tone))
++                    break
++                stack.extend([tone]*max(1,round(length/thickness)))
++                edge = at+length
++            at += length
++        stacks.append(stack)
++    return stacks, sorted(arriving)
++
++
++def connection(stacks, lane, tone):
++    level = len(stacks[lane])
++    seen = {(lane,level)}
++    pending = [(lane,level)]
++    while pending:
++        side,depth = pending.pop()
++        for cell in (((side-1)%6,depth),((side+1)%6,depth),(side,depth-1),(side,depth+1)):
++            s,d = cell
++            if cell not in seen and 0 <= d < len(stacks[s]) and stacks[s][d] == tone:
++                seen.add(cell)
++                pending.append(cell)
++    return len(seen)
++
++
++def steering(stacks, lane, tone):
++    def rank(steps):
++        side = (lane-steps)%6
++        joined = connection(stacks,side,tone)
++        if joined >= 3:
++            return joined, -abs(steps), -len(stacks[side])
++        return joined, -len(stacks[side]), -abs(steps)
++    return max((0,1,-1,2,-2,3), key=rank)
++
++
++class ColorHexagon:
++    def __init__(self):
++        self.next_turn = 0
++
++    def decide(self, image, now, components):
++        if now < self.next_turn:
++            return 'skip', {}
++        board = read_board(image, components)
++        if board is None or not board[1]:
++            return 'skip', {}
++        stacks, incoming = board
++        _, lane, tone = incoming[0]
++        steps = steering(stacks, lane, tone)
++        if not steps:
++            return 'skip', {}
++        self.next_turn = now + .45
++        return 'press_key', {'key':'ArrowRight' if steps > 0 else 'ArrowLeft'}
+--- /dev/null
++++ b/tests/test_play_symbol.py
+@@ -0,0 +1,40 @@
++import unittest
++from PIL import Image, ImageDraw, ImageOps
++from agent import documented_start, pictured_play_symbol
++
++
++class PicturedPlayTest(unittest.TestCase):
++    def picture(self, centers=((128,90),)):
++        image = Image.new('RGB',(256,192),'#eaeded')
++        d = ImageDraw.Draw(image)
++        for x,y in centers:
++            d.rounded_rectangle((x-32,y-24,x+32,y+24),radius=7,fill='#283c51')
++            d.polygon([(x-9,y-13),(x+12,y),(x-9,y+13)],fill='#f1f4f5')
++        return image
++
++    def test_click_lies_in_the_observed_shape(self):
++        for x,y in ((128,90),(91,75),(167,120)):
++            image = self.picture(((x,y),))
++            u,v = pictured_play_symbol(image)
++            self.assertGreater(min(image.getpixel((round(256*u),round(192*v)))),200)
++            self.assertLess(abs(x-256*u),5)
++
++    def test_two_triangles_or_mirrored_triangle_do_not_select(self):
++        self.assertIsNone(pictured_play_symbol(self.picture(((87,90),(164,90)))))
++        self.assertIsNone(pictured_play_symbol(ImageOps.mirror(self.picture())))
++
++    def test_rectangle_and_unenclosed_triangle_do_not_select(self):
++        empty = self.picture(())
++        d = ImageDraw.Draw(empty)
++        d.polygon([(100,70),(125,85),(100,100)],fill='white')
++        self.assertIsNone(pictured_play_symbol(empty))
++        d.rectangle((75,65,160,113),fill='black')
++        d.rectangle((104,81,130,101),fill='white')
++        self.assertIsNone(pictured_play_symbol(empty))
++
++    def test_requires_a_complete_click_to_start_instruction(self):
++        for text in ('Click or tap to start.', 'Tap to begin the round.', 'Turn left. Click to play.'):
++            self.assertEqual(documented_start(text), ('click',None))
++        for text in ('Rotate with the arrows.', 'Do not click to start.', 'Click to start a timer.'):
++            self.assertIsNone(documented_start(text))
++        self.assertEqual(documented_start('Click Play to start.'), ('click','play'))

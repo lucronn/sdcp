@@ -18,17 +18,17 @@ def digest(path):
     return sha256(path.read_bytes()).hexdigest()
 
 
-def package(source, kit, root):
-    pins=read(HERE/'release.json')
-    trial=read(HERE/'builds.json')['trial']
+def package(source, kit, root, *, study=HERE, patch_name='planner.patch', test_pattern='test_race_*.py'):
+    pins=read(study/'release.json')
+    trial=read(study/'builds.json')['trial']
     assert digest(source)==pins['source']
     root.mkdir()
     staged=root/'staged'
     with tarfile.open(source) as archive:
         archive.extractall(staged,filter='data')
-    subprocess.run(['patch','-p1','-i',HERE/'planner.patch'],cwd=staged,check=True)
+    subprocess.run(['patch','-p1','-i',study/patch_name],cwd=staged,check=True)
     assert digest(staged/'agent.py')==trial['agent']
-    test, = sorted(HERE.glob('test_race_*.py'))
+    test, = sorted(study.glob(test_pattern))
     dest=staged/'tests'/test.name
     assert not dest.exists()
     shutil.copyfile(test,dest)
@@ -66,5 +66,9 @@ if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     for name in ('parent','kit','output'):
         p.add_argument(name,type=Path)
+    p.add_argument('--study',type=Path,default=HERE)
+    p.add_argument('--patch',default='planner.patch')
+    p.add_argument('--tests',default='test_race_*.py')
     a=p.parse_args()
-    print(package(a.parent.resolve(),a.kit.resolve(),a.output.resolve()))
+    print(package(a.parent.resolve(),a.kit.resolve(),a.output.resolve(),
+                  study=a.study.resolve(),patch_name=a.patch,test_pattern=a.tests))
