@@ -6,7 +6,7 @@ on:
         description: Flight evidence to check
         type: choice
         default: final-balance
-        options: [final-balance, stock-balance-pictures, visible-ship-steering, pictured-reserve-loss, turn-before-loss, live-clearance, held-clearance]
+        options: [final-balance, stock-balance-pictures, visible-ship-steering, pictured-reserve-loss, turn-before-loss, live-clearance, held-clearance, camera-order]
   release:
     types: [published]
 permissions:
@@ -67,7 +67,7 @@ jobs:
           path: ${{ runner.temp }}/flight-receipts.tar.zst
           if-no-files-found: warn
   steering:
-    if: github.event_name == 'workflow_dispatch' && contains(fromJSON('["visible-ship-steering","pictured-reserve-loss","turn-before-loss","live-clearance","held-clearance"]'), inputs.study)
+    if: github.event_name == 'workflow_dispatch' && contains(fromJSON('["visible-ship-steering","pictured-reserve-loss","turn-before-loss","live-clearance","held-clearance","camera-order"]'), inputs.study)
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -80,6 +80,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Install the optical replay dependencies
+        if: inputs.study != 'camera-order'
         run: python -m pip install 'Pillow==13.0.0' 'polars==2.2.0'
       - name: Reconstruct all four reserve-loss arms from the original game cameras
         if: inputs.study == 'pictured-reserve-loss'
@@ -96,3 +97,11 @@ jobs:
       - name: Verify the held turn with three notebooks on two new courses
         if: inputs.study == 'held-clearance'
         run: python benchmarks/flight-closing/stock-clock/steering/held-clearance/restore.py "$RUNNER_TEMP/flight-steering"
+      - name: Pack and extract both picture orders for all fourteen game recordings
+        if: inputs.study == 'camera-order'
+        working-directory: benchmarks/flight-closing/stock-clock/steering/held-clearance/archive-order
+        run: |
+          python test_order.py
+          python measure.py "$RUNNER_TEMP/camera-order" --check mac.json > "$RUNNER_TEMP/camera-order.json"
+          cat "$RUNNER_TEMP/camera-order.json"
+          cat "$RUNNER_TEMP/camera-order.json" >> "$GITHUB_STEP_SUMMARY"

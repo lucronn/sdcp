@@ -1,4 +1,4 @@
-"""Pack all six original cameras, storing photographs shared by multiple games once."""
+"""Pack original game cameras, sharing identical photographs across recordings."""
 
 from argparse import ArgumentParser
 from hashlib import sha256
@@ -15,7 +15,37 @@ GAMES = tuple(f"fresh-{course}-{name}" for course in ("e", "f") for name in ("re
 RECEIPTS = ("turns.jsonl", "last-pair.json", "practice.json", "gga_run_details.json", "submission.parquet")
 
 
-def write_archive(root, output, shared, games):
+def ordered_pictures(folder, order):
+    photos = sorted((folder / "decision-pictures").iterdir())
+    if not photos:
+        raise ValueError(f"No original pictures in {folder}")
+    if order == "digest":
+        return photos
+    if order != "time":
+        raise ValueError(f"Unknown picture order: {order}")
+
+    remaining = {path.name: path for path in photos}
+    # A repeated observation has one immutable source file at its original path.
+    observed = {}
+    previous_frame = -1
+    with (folder / "turns.jsonl").open() as turns:
+        for line in turns:
+            row = json.loads(line)
+            frame = row["frame"]
+            if type(frame) is not int or frame <= previous_frame:
+                raise ValueError(f"Invalid frame order at {frame} in {folder}")
+            previous_frame = frame
+            name = f"{row['image_sha256']}.jpg"
+            if name not in observed:
+                if name not in remaining:
+                    raise ValueError(f"Frame {frame} is missing picture {name} in {folder}")
+                observed[name] = remaining.pop(name)
+    if not observed:
+        raise ValueError(f"No recorded decisions in {folder}")
+    return [*observed.values(), *remaining.values()]
+
+
+def write_archive(root, output, shared, games, picture_order="digest"):
     names = {}
     count = payload = distinct_bytes = 0
     with output.open("xb") as destination:
@@ -25,9 +55,7 @@ def write_archive(root, output, shared, games):
             with tarfile.open(mode="w|", fileobj=compressor.stdin, format=tarfile.PAX_FORMAT) as archive:
                 for game in games:
                     folder = root / game
-                    photos = sorted((folder / "decision-pictures").iterdir())
-                    if not photos:
-                        raise ValueError(f"No original pictures in {game}")
+                    photos = ordered_pictures(folder, picture_order)
                     for path in [*photos, *(folder / name for name in RECEIPTS)]:
                         data = path.read_bytes()
                         member = tarfile.TarInfo(path.relative_to(root).as_posix())
@@ -64,7 +92,7 @@ def write_archive(root, output, shared, games):
     }
 
 
-def pack(root, output, games=GAMES):
+def pack(root, output, games=GAMES, picture_order="digest"):
     # Build both variants with identical headers, order and zstd settings.
     if (
         not games
@@ -73,9 +101,9 @@ def pack(root, output, games=GAMES):
     ):
         raise ValueError("Expected distinct run directory names")
     with TemporaryDirectory(dir=output.parent) as scratch:
-        full = write_archive(root, Path(scratch) / "copies.tar.zst", False, games)
+        full = write_archive(root, Path(scratch) / "copies.tar.zst", False, games, picture_order)
         compact = Path(scratch) / "shared.tar.zst"
-        deduplicated = write_archive(root, compact, True, games)
+        deduplicated = write_archive(root, compact, True, games, picture_order)
         assert all(full[k] == deduplicated[k] for k in full if k != "compressed_bytes")
         compact.replace(output)
     return {
@@ -144,13 +172,17 @@ if __name__ == "__main__":
     parser.add_argument("archive", type=Path)
     parser.add_argument("--games", nargs="+", default=GAMES)
     parser.add_argument(
+        "--picture-order", choices=("time", "digest"), default="time",
+        help="Store pictures in play order (default), or digest order to reproduce the original archive",
+    )
+    parser.add_argument(
         "--compact-originals",
         action="store_true",
         help="Hard-link matching JPEGs in the completed run directories",
     )
     args = parser.parse_args()
     root = args.root.resolve()
-    result = pack(root, args.archive.resolve(), args.games)
+    result = pack(root, args.archive.resolve(), args.games, args.picture_order)
     if args.compact_originals:
         result["local_camera_storage"] = compact_originals(root, result, args.games)
     print(json.dumps(result, indent=2))

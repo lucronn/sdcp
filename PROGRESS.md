@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Smaller replay archives from the same game pictures
+
+Storing the original game JPEGs in play order made two earlier four-game archives **6.70% and 6.76% smaller**. Both passed the 3% target. The six games where I first tried it went from **97.05 MB to 90.46 MB**. I extracted both orders and checked all 8,400 picture paths and 70 control and game receipt files against the originals. New archives use play order by default. The digest-order option reproduced the original download byte for byte. [Measurements, archive command and public source files](https://github.com/lucronn/sdcp/tree/main/benchmarks/flight-closing/stock-clock/steering/held-clearance/archive-order)
+
 ## Holding an accepted turn through the next game decision
 
 Across two new two-minute courses, the released player earned **$4,160**, the earlier clearance trial earned **$4,150** and holding its turns earned **$4,150**. The released player stays selected. Sharing identical JPEGs reduced the six-game download from **110.2 MB to 97.0 MB** with every camera path preserved. [Six scorecards and confirmed movements](https://github.com/lucronn/sdcp/blob/main/benchmarks/flight-closing/stock-clock/steering/held-clearance/README.md) · [Original game pictures](https://github.com/lucronn/sdcp/releases/download/flight-visible-position-trials/held-clearance-cameras.tar.zst) [Watch the game cameras](benchmarks/flight-closing/stock-clock/steering/held-clearance/hold-one-turn.mp4#t=0.1)
