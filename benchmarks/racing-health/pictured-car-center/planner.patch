@@ -6,7 +6,7 @@
  
 +def pictured_car_y(ink, x, y):
 +    """Use a bounded 16-row silhouette when the car's central columns agree."""
-+    if x < 2 or x + 2 >= ink.width:
++    if x <= 8 or x + 8 >= ink.width:
 +        return y
 +    top = max(0, y - 10)
 +    bottom = min(ink.height, y + 11)
@@ -28,7 +28,7 @@
              return None
          x, cy = found
          y = top + cy
-+    y = pictured_car_y(ink, x, y)
++    y = top + pictured_car_y(lower, x, y - top)
      health = filled.crop((x - 5, y - 6, x + 6, y + 7)).histogram()[255] / 143
      return x, y, health
  

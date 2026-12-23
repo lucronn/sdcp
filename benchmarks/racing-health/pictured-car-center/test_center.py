@@ -20,6 +20,8 @@ class PicturedCarCenterTests(unittest.TestCase):
     def test_clipped_split_short_and_overlapping_edges_keep_the_estimate(self):
         for field, guess in [(self.field(240,255),247),(self.field(164,178),170),(self.field(164,181),171)]:
             self.assertEqual(pictured_car_y(field,128,guess),guess)
+        touching=self.field(128,143)
+        self.assertEqual(track_player(touching,Image.new('L',touching.size))[1],134)
         split=self.field()
         ImageDraw.Draw(split).line((126,173,130,173),fill=0)
         split.putpixel((127,162),255)
