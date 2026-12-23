@@ -8,6 +8,10 @@ on:
         type: boolean
         description: Run just the four production pairs
         default: false
+      repeat_missed:
+        type: boolean
+        description: Repeat the two interventions that missed their target picture
+        default: false
 permissions:
   contents: read
 jobs:
@@ -15,7 +19,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        name: ${{ fromJSON(inputs.paired_only && '["s","t","stock","y"]' || '["s","t","stock","y","control","key372","key376","key380"]') }}
+        name: ${{ fromJSON(inputs.repeat_missed && '["key372","key380"]' || inputs.paired_only && '["s","t","stock","y"]' || '["s","t","stock","y","control","key372","key376","key380"]') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 23
     steps:

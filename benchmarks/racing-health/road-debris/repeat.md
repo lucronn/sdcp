@@ -1,0 +1,5 @@
+# Repeat the two missed picture substitutions
+
+The 18.60- and 19.00-second diagnostic notebooks each missed three opening decisions. Their first replies arrived at frame 16. The frozen picture required for each substitution never appeared at its scheduled decision. Both runs finished their first life at 84 and are retained. The fresh control and the 18.80-second diagnostic received all 599 decisions. Changing the reply at 18.80 produced a crash-free 648-point life. [First attempts](https://github.com/lucronn/sdcp/actions/runs/51284812759)
+
+Repeat only the two missed substitutions on separate fresh Linux workers using the exact registered notebooks, game seed and full two-minute clock. Compare each with the same native control. Preserve both attempts independently. Interpret a steering intervention only if the registered picture and prior controls match, the new program is accepted, and the native prefix agrees up to the earliest possible effect. On the 19.00-second input the first key in both programs is left. Their next key can first change the picture at frame 386, one frame after the original crash.
