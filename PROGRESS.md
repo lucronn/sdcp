@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The car was still in the picture
+
+Orange debris covered my racer and the old driver stopped steering. The new reader found both sides of the car, made its own recovery move and finished the two-minute road with **678 points and zero crashes**. The old driver scored **259 and crashed twice**. [Watch the 32-second camera comparison](benchmarks/racing-health/post-impact-car/impact.mp4#t=0.1)
+
+I tested that recovery separately. Adding 50 milliseconds of right steering saved both previously crashing lives. Removing it made both previous finishers crash. Across six roads the new reader won five scores and lost 25 points on T, so the camera-horizon racer stays selected. [Six road scores, four steering swaps and the original footage](https://github.com/lucronn/sdcp/tree/main/benchmarks/racing-health/post-impact-car)
+
 ## How much does 50 milliseconds of steering buy?
 
 On the first life, one extra tick of right steering took my racer from **259 points and a crash** to **680 points at the two-minute finish**. Same road, second life, same camera picture. This time it took two extra ticks to finish, with **416 points instead of 258**. [Watch both turns in 29 seconds](benchmarks/racing-health/right-turn-clearance/steering.mp4#t=0.1)
