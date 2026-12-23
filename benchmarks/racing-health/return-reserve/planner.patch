@@ -1,0 +1,35 @@
+--- a/agent.py
++++ b/agent.py
+@@ -503,0 +504,21 @@
++def racing_detour_budget(health):
++    # A 13-row health sample and the pictured off-stripe loss of about 2.5% per tick.
++    return max(0, int((health - 1 / 13) / .025))
++
++
++def racing_detour_ticks(start, target, center):
++    """Minimum off-stripe landings to reach this column and then get back on the stripe."""
++    def depth(x):
++        return max(0, ceil((abs(x - center) - 7) / TRACK_SPEED))
++
++    goal = depth(target)
++    if not goal:
++        return 0
++    origin = depth(start)
++    if (start - center) * (target - center) >= 0:
++        outbound = abs(goal - origin)
++    else:
++        outbound = max(0, origin - 1) + goal
++    return outbound + goal - 1
++
++
+@@ -526,0 +548 @@
++    budget = racing_detour_budget(health)
+@@ -539,0 +562,2 @@
++            if racing_detour_ticks(x, px, center) > budget:
++                base += healing_bonus
+@@ -639 +662,0 @@
+-    off_line = [1.1 * (abs(px - center) > 7) + .014 * abs(px - center) for px in xs]
+@@ -640,0 +664,3 @@
++    budget = racing_detour_budget(health)
++    off_line = [1.1 * (abs(px - center) > 7) + .014 * abs(px - center)
++                + healing_bonus * (racing_detour_ticks(x, px, center) > budget) for px in xs]
