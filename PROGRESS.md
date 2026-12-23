@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The released player on the July transfer course
+
+The released notebook finished July in **3:28.550**. The alternate-look notebook finished July in **3:28.550**. 11,996 of 11,996 shared game pictures matched. 2,999 of 2,999 shared controls matched. [Both scorecards, original cameras and full control histories](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/repeated-corridor/selected-july-clock.json) [Watch the game cameras](benchmarks/first-person-maze/opening-bounds/july-finish.mp4#t=0.1)
+
 ## Choosing a notebook after the May and July maze trials
 
 The released notebook stays selected. The alternate-look player added no verified finish on the two transfer courses. It reproduced all 8,997 controls on the three previously won recordings and passed 700 installed tests. [Game outcomes and selected notebook](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/repeated-corridor/selection-review.json)
