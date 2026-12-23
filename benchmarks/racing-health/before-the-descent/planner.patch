@@ -1,0 +1,52 @@
+--- a/agent.py
++++ b/agent.py
+@@ -537,0 +538,46 @@
++
++
++def separate_descending_car(directions, marks, fringe, player, obs, speed):
++    """Spend one tick moving off an orange edge that is travelling with the car."""
++    cadence = obs.info['grid_frames']
++    if not (2 <= cadence <= 8 and speed == TRACK_SPEED and len(directions) == cadence
++            and all(direction == 4 for direction in directions)):
++        return directions
++    x, y, _ = player
++    for frame in range(obs.frame, obs.frame + cadence):
++        x, y = track_position_at_tick(x, y, obs.program, frame)
++    if y + cadence * TRACK_SPEED > 249:
++        return directions
++
++    # Each down tick cancels the same amount of road scroll. Project the
++    # committed input first so these coordinates refer to the current picture.
++    row = y - cadence * TRACK_SPEED
++    if row - TRACK_SPEED - 9 < 0 or row + 9 > fringe.height:
++        return directions
++    side = None
++    for left, top, right, bottom in marks:
++        if left <= 0 or right >= fringe.width or top >= row + 8 or bottom <= row - 8:
++            continue
++        if abs(x - 8 - right) <= 1:
++            outward = 2
++        elif abs(x + 8 - left) <= 1:
++            outward = 1
++        else:
++            continue
++        if side is not None:
++            return directions
++        side = outward
++    if side is None:
++        return directions
++
++    # Moving sideways instead of down once puts every replacement footprint
++    # one step higher relative to the road. Check the entire new footprint.
++    nx = x + (TRACK_SPEED if side == 2 else -TRACK_SPEED)
++    if not 8 <= nx <= 247:
++        return directions
++    left, top, right, bottom = nx - 9, row - TRACK_SPEED - 9, nx + 9, row - TRACK_SPEED + 9
++    if any(l < right and r > left and t < bottom and b > top for l, t, r, b in marks):
++        return directions
++    if fringe.crop((left, top, right, bottom)).getbbox() is not None:
++        return directions
++    return (side, *directions[1:])
+@@ -1421,0 +1468,2 @@
++        if scroll is not None and not confirmed_full and scroll.pending == scroll_speed:
++            directions = separate_descending_car(directions, scroll.squares, fringe, player, obs, scroll_speed)

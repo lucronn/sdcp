@@ -1,0 +1,9 @@
+# One sideways tick before the descent
+
+On Off Line road 259721, the car descended beside the same orange obstacle before each crash. The car and obstacle both moved six pixels per tick. In the original camera at 37.40 seconds, previously queued keys put the car’s left edge one pixel inside the orange component’s horizontal bounds. Four more down ticks kept it there. The trial substitutes one right tick and leaves the next three down ticks alone. It applies the same test to either side of the car using only the current camera, measured scrolling and accepted keys. [Driver change](planner.patch) · [Original two-crash comparison](../sideways-before-crash/)
+
+## Registered comparison
+
+The selected release is `racing-retry-fresh-roads`. On its sixteen archived roads the trial would change **six of 9,584 replies**, on three roads. The first change on 259721 is the original decision at frame 748. The other two roads are 606925 and 773938. Give each frozen notebook two minutes on those three roads and eight new ones. The eight are the first distinct six-digit draws from Python Random seeded with 202612232109 absent from the earlier registered course lists. Alternate the first driver. Retain any incomplete pair and allow one repeat. [Replayed decisions](earlier-roads.json) · [Road schedule](courses.json) · [Frozen notebooks](builds.json)
+
+Count a first-life recovery on 259721 only if the life lasts longer and scores above 209. On the eight new roads require at least one actual changed reply and an improved best life or crash count on a changed road, with total points held and no increase in total crashes. Report every road, including any losses. A release review also requires preserved behavior on clean courses, notebook compatibility and the normal organizer handoff. A saved restart or a result on the three previously seen roads does not establish an independent gain. [Experiment record](https://github.com/lucronn/sdcp/issues/170)
