@@ -8,7 +8,7 @@ from pathlib import Path
 import sys
 from types import SimpleNamespace
 
-import numpy as np
+from pictured_escape import KEYS, MOVES, accepted, projected_clearance, translate
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "visible-cap"))
@@ -17,8 +17,7 @@ from race_packets import CATALOG, restore
 # Each pair is identified on a published decision picture. All earlier/later
 # matches require the measured scroll and agree with the projected box edges.
 REFERENCES = {"first-life": 864, "second-life": 1744}
-MOVES = ((0, 0), (-6, 0), (6, 0), (0, -6), (0, 6))
-KEYS = ([], ["ArrowLeft"], ["ArrowRight"], ["ArrowUp"], ["ArrowDown"])
+
 
 
 def read(path):
@@ -37,32 +36,6 @@ def load_packets(folder):
         row = json.loads(line)
         catalog = row.get(CATALOG, catalog)
         yield row, lambda r=row, c=catalog: SimpleNamespace(**restore(r, c, photo))
-
-
-def accepted(program, frame):
-    active = [s["keys"] for s in program if s["start_frame"] <= frame < s["end_frame"]]
-    assert len(active) <= 1
-    return active[0] if active else []
-
-
-def translate(x, y, move):
-    dx, dy = MOVES[move]
-    return min(247, max(8, x + dx)), min(249, max(8, y + dy))
-
-
-def projected_clearance(mask, speed):
-    # Conservative 18-by-18 footprint with an extra row for fractional scroll.
-    # Check both adjacent integer rows and the whole pictured footprint.
-    ink = np.pad(np.asarray(mask, dtype=bool).astype(np.int32), ((1, 0), (1, 0)))
-    summed = ink.cumsum(0).cumsum(1)
-    def clear(x, y, elapsed):
-        top, bottom = floor(y - elapsed * speed) - 9, ceil(y - elapsed * speed) + 9
-        left, right = x - 9, x + 9
-        if min(top, left) < 0 or right > mask.width or bottom > mask.height:
-            return False
-        return not (summed[bottom,right] - summed[top,right] - summed[bottom,left] + summed[top,left])
-
-    return clear
 
 
 def safe_paths(mask, car, queue, speed, box, stripe):

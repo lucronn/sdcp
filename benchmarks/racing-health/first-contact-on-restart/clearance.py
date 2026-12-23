@@ -7,58 +7,7 @@ from functools import lru_cache
 from pathlib import Path
 
 from measure import HERE, accepted, keys_at, parsed, picture, read
-from reach import KEYS, projected_clearance, translate
-
-HORIZON = 20
-
-
-def longest(clear, car, prefix, stripe):
-    x, y = car[:2]
-    cost = moves = 0
-    path = b""
-    for t, keys in enumerate(prefix, 1):
-        direction = KEYS.index(keys)
-        x, y = translate(x, y, direction)
-        if not clear(x, y, t):
-            return {
-                "clear_ticks": t - 1,
-                "first_blocked_center": [x, y],
-                "prefix_blocked": True,
-                "path": list(path),
-            }
-        cost += abs(x - stripe) > 7
-        moves += bool(direction)
-        path += bytes([direction])
-    frontier = {(x, y): (cost, moves, path)}
-    elapsed = len(prefix)
-    while elapsed < HORIZON:
-        following = {}
-        for (x, y), (off, pushed, route) in frontier.items():
-            for d in range(len(KEYS)):
-                nx, ny = translate(x, y, d)
-                if not clear(nx, ny, elapsed + 1):
-                    continue
-                rank = (
-                    off + int(abs(nx - stripe) > 7),
-                    pushed + int(bool(d)),
-                    route + bytes([d]),
-                )
-                pos = nx, ny
-                if pos not in following or rank < following[pos]:
-                    following[pos] = rank
-        if not following:
-            break
-        frontier = following
-        elapsed += 1
-    off, count, route = min(frontier.values())
-    return {
-        "clear_ticks": elapsed,
-        "prefix_blocked": False,
-        "path": list(route),
-        "off_stripe_ticks": off,
-        "input_ticks": count,
-    }
-
+from pictured_escape import HORIZON, longest, projected_clearance
 
 def decision(race, packets, agent, frame, omission=None):
     old, now = [

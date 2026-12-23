@@ -18,6 +18,8 @@ CASES = (
     "up-fifth",
     "selected-target",
     "selected-clean",
+    "camera-target",
+    "camera-clean",
 )
 
 
@@ -29,6 +31,10 @@ def intervention(case):
     kind, life = case.split("-")
     if kind == "selected":
         return ""
+    if kind == "camera":
+        planner = (HEALTH / "refill-reach/pictured_escape.py").read_text()
+        driver = (HERE / "camera_driver.py").read_text()
+        return "\n\n" + planner + "\n\n" + driver
     source = registered_intervention(PRIOR, "escape-" + life)
     if kind == "left":
         return source
