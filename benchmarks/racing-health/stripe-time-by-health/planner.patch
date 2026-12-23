@@ -1,0 +1,16 @@
+--- a/agent.py
++++ b/agent.py
+@@ -590,3 +590,4 @@
+-def keep_wider_racing_turn(start_x, center, ordinary, wider, sustained, wider_clear):
+-    """Pay for a clear edge only when the escape adds no net downward steering."""
+-    if racing_scored_ticks(start_x, wider, center) >= racing_scored_ticks(start_x, ordinary, center):
++def keep_wider_racing_turn(start_x, center, ordinary, wider, sustained, wider_clear, health_fill=None):
++    """With more than half the car filled, limit the score time spent clearing an edge."""
++    lost_ticks = racing_scored_ticks(start_x, ordinary, center) - racing_scored_ticks(start_x, wider, center)
++    if lost_ticks <= 0:
+@@ -594,0 +596,2 @@
++        return False
++    if health_fill is not None and health_fill > .5 and 2 * lost_ticks > len(wider):
+@@ -1419 +1422 @@
+-                    if keep_wider_racing_turn(start_x, center, directions, wider, sustained, wider_clear):
++                    if keep_wider_racing_turn(start_x, center, directions, wider, sustained, wider_clear, player[2]):

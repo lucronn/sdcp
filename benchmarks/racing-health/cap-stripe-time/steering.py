@@ -18,7 +18,7 @@ def read(path):
     return json.loads(path.read_bytes())
 
 
-def replay(race, *, last=None, verify_all=True, include_car=False):
+def replay(race, *, last=None, verify_all=True, include_car=False, health_aware=False):
     import agent
 
     original = agent.keep_wider_racing_turn
@@ -30,8 +30,8 @@ def replay(race, *, last=None, verify_all=True, include_car=False):
         cars.append(player)
         return side_contacts(mask, player, obs, speed, directions)
 
-    def record(x, center, ordinary, wider, sustained, clear):
-        chosen = original(x, center, ordinary, wider, sustained, clear)
+    def record(x, center, ordinary, wider, sustained, clear, *health):
+        chosen = original(x, center, ordinary, wider, sustained, clear, *health)
         ticks = [agent.racing_scored_ticks(x, program, center) for program in (ordinary, wider)]
         old_vertical = ordinary.count(4) - ordinary.count(3)
         new_vertical = wider.count(4) - wider.count(3)
@@ -41,8 +41,10 @@ def replay(race, *, last=None, verify_all=True, include_car=False):
                           parent_would_widen=parent_would_widen, took_wide=chosen))
         if include_car:
             assert len(cars) == 2 and cars[0] == cars[1]
-            x, y, health = cars[0]
-            calls[-1]['pictured_car'] = dict(x=x,y=y,health_fill=health)
+            x, y, fill = cars[0]
+            if health_aware:
+                assert health == (fill,)
+            calls[-1]['pictured_car'] = dict(x=x,y=y,health_fill=fill)
         return chosen
 
     @lru_cache(maxsize=64)
@@ -78,13 +80,18 @@ def replay(race, *, last=None, verify_all=True, include_car=False):
                 return dict(replies=replies, actual=actual, **events[-1])
     assert last is None and replies == 599
     excluded = []
+    retained = []
     for event in events:
         old, new = event['stripe_ticks']
         exceeded = 2 * (old - new) > len(event['wider'])
-        assert event['took_wide'] == (event['parent_would_widen'] and not exceeded)
+        low = health_aware and event['pictured_car']['health_fill'] <= .5
+        assert event['took_wide'] == (event['parent_would_widen'] and (not exceeded or low))
         if event['parent_would_widen'] and exceeded:
-            excluded.append(event)
-    return dict(replayed=replies, evaluated=len(events), over_budget=excluded)
+            (retained if low else excluded).append(event)
+    result = dict(replayed=replies, evaluated=len(events), over_budget=excluded)
+    if health_aware:
+        result['kept_at_low_health'] = retained
+    return result
 
 
 def original_choices(recordings, role):
