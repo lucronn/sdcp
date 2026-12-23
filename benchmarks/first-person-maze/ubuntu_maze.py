@@ -13,7 +13,7 @@ from stage import CASES, stage
 HERE = Path(__file__).resolve().parent
 PREPARE = HERE.parent / "submission-output/public-roster/hosted-linux/prepare.py"
 CLOCKS = {"c": 3, "h": 4}
-FULL_COURSES = ("a", "b", "c", "k", "l", "m")
+FULL_COURSES = ("a", "b", "c", "k", "l", "m", "n")
 
 
 def prepare(root, player="result-screen", *, local_archive=None):

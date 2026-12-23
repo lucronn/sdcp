@@ -42,6 +42,8 @@ CASES = {
           "Move using WASD. Use the left and right arrows to turn."),
     "m": ("2028-07-22", "corridor-transfer-jul22", "Reach the green exit in this first-person maze.",
           "Use WASD to move. Use the left and right arrow keys to look around."),
+    "n": ("2028-09-06", "corridor-side-floor-sep06", "Reach the green exit in a first-person maze.",
+          "Move with WASD. Look around with the left and right arrow keys."),
 }
 
 

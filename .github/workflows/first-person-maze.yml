@@ -30,6 +30,7 @@ on:
           - full-may
           - full-june
           - full-july
+          - full-september
       replay_run:
         description: Previously completed game run to replay on a fresh Ubuntu host
         type: string
@@ -48,6 +49,7 @@ jobs:
           ${{ fromJSON(inputs.clock == 'full-december' && '["a"]'
               || inputs.clock == 'full-february' && '["b"]'
               || inputs.clock == 'full-june' && '["l"]'
+              || inputs.clock == 'full-september' && '["n"]'
               || inputs.clock == 'full-july' && '["m"]'
               || inputs.clock == 'full-may' && '["k"]'
               || inputs.clock == 'full-april' && '["c"]'
