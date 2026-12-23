@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The release decision for the maze scoreboard
+
+The released player stays selected under the registered thresholds. Both save layouts passed. 4 of four short stock games qualified, and the packaged source passed 698 tests. [Selection, scores and source hashes](https://github.com/lucronn/sdcp/blob/main/benchmarks/maze-control-clock/scoreboard-columns/selection.json) · [Both hosts’ timings](https://github.com/lucronn/sdcp/blob/main/benchmarks/maze-control-clock/scoreboard-columns/compared-hosts.json)
+
 ## Keep two visible flowers before the exit
 
 The revised maze player now takes the turn toward two visible flowers with 3.6 seconds left on the August replay. All 599 August moves matched the released player, as did every move in February and March. On January's camera it still turned toward the stairs with 4.6 seconds left. The rebuilt notebook passed 705 tests. I registered a separate two-minute October game on Ubuntu to see whether this decision improves an independent score. [Four original decision traces, frozen player and comparison criteria](https://github.com/lucronn/sdcp/blob/main/benchmarks/maze-control-clock/last-stairs/two-flowers/README.md)
