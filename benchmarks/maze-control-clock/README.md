@@ -59,3 +59,7 @@ The released player reached **9,102 pictured points** on floor 74 in the ten-min
 ## Recording a minute of maze scores in 1.43 MB
 
 The Mac maze player made the same 299 decisions in a new one-minute run. Its scoreboard archive used **1.43 MB** for pictures represented by **108.5 MB** of distinct full JPEGs. Every picture and command matched, and seven accepted replies landed one frame apart between runs. On the separate ten-minute recording, checking all 2,999 decisions took **1.59 s on x86 Linux** (down from 16.89 s) and **2.09 s on ARM Linux** (down from 18.74 s). [Original measurements, capture command and recording](https://github.com/lucronn/sdcp/blob/main/benchmarks/maze-control-clock/headless-mesa/score-check.md)
+
+## How much of the ten-minute maze fits on Linux?
+
+With the same player and 14-minute wall limit, the Mesa renderer took x86-64 from **4:50 to 7:36** of maze play. ARM64 went from **7:48 to 7:23**. Every input due before cutoff was applied. Each run ended one drawn frame short of its last clock tick, and all four hit the time limit before ten game minutes. Mesa stays an experiment. The replay shows the separate Mac run that reached **9,102 pictured points**. [Four clocks, original organizer records and score evidence](https://github.com/lucronn/sdcp/blob/main/benchmarks/maze-control-clock/headless-mesa/README.md) [Watch the game cameras](headless-mesa/maze-headless-clock.mp4#t=0.1)

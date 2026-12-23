@@ -1,0 +1,410 @@
+{
+  "x86_64": {
+    "arch": "x86_64",
+    "order": [
+      "stock",
+      "mesa"
+    ],
+    "stage": {
+      "notebook": "2389ee08f07f9d84549137f51f73330a9da6f8f1ed0c0dbb3dcee163dd6f8d90",
+      "source": "a8ebd7c8cb546df916535e1c4150c585c515eda9d57f2e12619c50b01c44cb5f",
+      "sdk_commit": "f610df2b725f7e4cbb3c44183455a10e7abed0c7",
+      "verified_files": 102,
+      "game_assets": 62,
+      "agent": "7cd75b6a569cc86c5e441d01e52479ca3be5d77b75cce86def420634af1549b6"
+    },
+    "machines": {
+      "stock": {
+        "os": "Debian GNU/Linux 13 (trixie)",
+        "architecture": "x86_64",
+        "python": "3.13.5",
+        "kernel": "7.0.0-1020-azure",
+        "cpus": 4,
+        "memory_total_kib": 16366488,
+        "cpu_max": "max 100000",
+        "memory_max": "max",
+        "playwright": "1.60.0",
+        "browser": "Google Chrome for Testing 148.0.7778.96",
+        "browser_sha256": "7b8e92dca0acf9c24b5974507b3031d6bd18cc009cd431c2595e521430ea747a",
+        "image_id": "sha256:aeb89c8dad89b83070ea7dfe930f6f76f3e3f635bd8ae6cc5ebdf79d5c37d303",
+        "runner": "X64",
+        "workflow_run": "51224212033",
+        "egl_vendor_present": false
+      },
+      "mesa": {
+        "os": "Debian GNU/Linux 13 (trixie)",
+        "architecture": "x86_64",
+        "python": "3.13.5",
+        "kernel": "7.0.0-1020-azure",
+        "cpus": 4,
+        "memory_total_kib": 16366488,
+        "cpu_max": "max 100000",
+        "memory_max": "max",
+        "playwright": "1.60.0",
+        "browser": "Google Chrome for Testing 148.0.7778.96",
+        "browser_sha256": "7b8e92dca0acf9c24b5974507b3031d6bd18cc009cd431c2595e521430ea747a",
+        "image_id": "sha256:c168e2a6f8c620fbcf10c41ed58e5ab0a1ca78e8a711ac4e8a9bd08699d842c5",
+        "runner": "X64",
+        "workflow_run": "51224212033",
+        "egl_vendor_present": true
+      }
+    },
+    "runs": {
+      "stock": {
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)",
+        "browser": "148.0.7778.96",
+        "seed": 1899057164,
+        "game_s": 290.65,
+        "episode_wall_s": 784.9,
+        "wall_capped_at_s": 290.65,
+        "budget": {
+          "timing_available": true,
+          "allowance_s": 840.0,
+          "load_s": 25.1,
+          "stop_reserve_s": 30.0,
+          "available_play_s": 784.9,
+          "active_wall_s": 784.9,
+          "game_s": 290.65,
+          "unused_play_s": 0.0,
+          "game_seconds_per_wall_second": 0.3703,
+          "minimum_game_seconds_per_wall_second": 0.7644,
+          "required_speedup_pct": 106.43
+        },
+        "reached_frames": 5813,
+        "pictures": {
+          "drawn": 5812,
+          "slow": 0,
+          "late": 0
+        },
+        "delivery": {
+          "reached_slots": 1452,
+          "applied": 1452,
+          "unfilled_at_end": 0,
+          "scheduled_after_end": 1547,
+          "queued_replies": 1452,
+          "replies_waiting_extra_points": 0,
+          "extra_points_in_histogram": 0,
+          "lag_in_points": {
+            "1": 1452
+          },
+          "delayed_wall_clock_counter": 0
+        },
+        "participant": {
+          "loaded_agents": 1,
+          "callback_errors": 0,
+          "clean": true
+        },
+        "clean": true,
+        "all_reached_pictures_drawn": false,
+        "delivered_99_percent_reached": true,
+        "qualified_ten_minutes": false,
+        "legal_skips": 604,
+        "other_applied_replies": 848,
+        "replayed": false,
+        "raw_score": null,
+        "saved_score": 0.0,
+        "input_timeouts": 0,
+        "relaunches": 0,
+        "full_clock_problems": [
+          "duration differs from registry",
+          "wall cap reached or unverified"
+        ]
+      },
+      "mesa": {
+        "renderer": "ANGLE (Mesa, llvmpipe (LLVM 19.1.7 256 bits), OpenGL ES 3.2 Mesa 25.0.7-2+deb13u1)",
+        "browser": "148.0.7778.96",
+        "seed": 1899057164,
+        "game_s": 456.25,
+        "episode_wall_s": 793.7,
+        "wall_capped_at_s": 456.25,
+        "budget": {
+          "timing_available": true,
+          "allowance_s": 840.0,
+          "load_s": 16.3,
+          "stop_reserve_s": 30.0,
+          "available_play_s": 793.7,
+          "active_wall_s": 793.7,
+          "game_s": 456.25,
+          "unused_play_s": 0.0,
+          "game_seconds_per_wall_second": 0.5748,
+          "minimum_game_seconds_per_wall_second": 0.756,
+          "required_speedup_pct": 31.51
+        },
+        "reached_frames": 9125,
+        "pictures": {
+          "drawn": 9124,
+          "slow": 0,
+          "late": 0
+        },
+        "delivery": {
+          "reached_slots": 2280,
+          "applied": 2280,
+          "unfilled_at_end": 0,
+          "scheduled_after_end": 719,
+          "queued_replies": 2280,
+          "replies_waiting_extra_points": 0,
+          "extra_points_in_histogram": 0,
+          "lag_in_points": {
+            "1": 2280
+          },
+          "delayed_wall_clock_counter": 0
+        },
+        "participant": {
+          "loaded_agents": 1,
+          "callback_errors": 0,
+          "clean": true
+        },
+        "clean": true,
+        "all_reached_pictures_drawn": false,
+        "delivered_99_percent_reached": true,
+        "qualified_ten_minutes": false,
+        "legal_skips": 953,
+        "other_applied_replies": 1327,
+        "replayed": false,
+        "raw_score": null,
+        "saved_score": 0.0,
+        "input_timeouts": 0,
+        "relaunches": 0,
+        "full_clock_problems": [
+          "duration differs from registry",
+          "wall cap reached or unverified"
+        ]
+      }
+    },
+    "renderer_switched": true,
+    "game_seconds_gained": 165.6,
+    "episode_wall_reduction_percent": -1.12,
+    "passed_gain_rule": false,
+    "renderer_probe": {
+      "workflow_run": "51225524287",
+      "profiles": {
+        "stock": {
+          "architecture": "x86_64",
+          "browser": "148.0.7778.96",
+          "executable": "chrome-headless-shell",
+          "browser_sha256": "7b8e92dca0acf9c24b5974507b3031d6bd18cc009cd431c2595e521430ea747a",
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)",
+          "webgl": "unavailable_software",
+          "wall_s": 1.09,
+          "matches_game": true,
+          "passed_probe_rule": true
+        },
+        "mesa": {
+          "architecture": "x86_64",
+          "browser": "148.0.7778.96",
+          "executable": "chrome-headless-shell",
+          "browser_sha256": "7b8e92dca0acf9c24b5974507b3031d6bd18cc009cd431c2595e521430ea747a",
+          "renderer": "ANGLE (Mesa, llvmpipe (LLVM 19.1.7 256 bits), OpenGL ES 3.2 Mesa 25.0.7-2+deb13u1)",
+          "webgl": "enabled",
+          "wall_s": 1.046,
+          "matches_game": true,
+          "passed_probe_rule": true
+        }
+      }
+    }
+  },
+  "aarch64": {
+    "arch": "aarch64",
+    "order": [
+      "mesa",
+      "stock"
+    ],
+    "stage": {
+      "notebook": "2389ee08f07f9d84549137f51f73330a9da6f8f1ed0c0dbb3dcee163dd6f8d90",
+      "source": "a8ebd7c8cb546df916535e1c4150c585c515eda9d57f2e12619c50b01c44cb5f",
+      "sdk_commit": "f610df2b725f7e4cbb3c44183455a10e7abed0c7",
+      "verified_files": 102,
+      "game_assets": 62,
+      "agent": "7cd75b6a569cc86c5e441d01e52479ca3be5d77b75cce86def420634af1549b6"
+    },
+    "machines": {
+      "mesa": {
+        "os": "Debian GNU/Linux 13 (trixie)",
+        "architecture": "aarch64",
+        "python": "3.13.5",
+        "kernel": "7.0.0-1020-azure",
+        "cpus": 4,
+        "memory_total_kib": 16324084,
+        "cpu_max": "max 100000",
+        "memory_max": "max",
+        "playwright": "1.60.0",
+        "browser": "Chromium 148.0.7778.0",
+        "browser_sha256": "5e54e885a49c64cb089ff00b3c8849055092c2c7f18295452d1fbbf93ebb3477",
+        "image_id": "sha256:44040d78438131f01af3699cd6908c1ddad2c79813ccb1f84c599fe9119f2296",
+        "runner": "ARM64",
+        "workflow_run": "51224212033",
+        "egl_vendor_present": true
+      },
+      "stock": {
+        "os": "Debian GNU/Linux 13 (trixie)",
+        "architecture": "aarch64",
+        "python": "3.13.5",
+        "kernel": "7.0.0-1020-azure",
+        "cpus": 4,
+        "memory_total_kib": 16324084,
+        "cpu_max": "max 100000",
+        "memory_max": "max",
+        "playwright": "1.60.0",
+        "browser": "Chromium 148.0.7778.0",
+        "browser_sha256": "5e54e885a49c64cb089ff00b3c8849055092c2c7f18295452d1fbbf93ebb3477",
+        "image_id": "sha256:54f3d2674b79b9d57024ee5aa132723805e914dbf56610a83e682ea5ea29b056",
+        "runner": "ARM64",
+        "workflow_run": "51224212033",
+        "egl_vendor_present": false
+      }
+    },
+    "runs": {
+      "mesa": {
+        "renderer": "ANGLE (Mesa, llvmpipe (LLVM 19.1.7 128 bits), OpenGL ES 3.2 Mesa 25.0.7-2+deb13u1)",
+        "browser": "148.0.7778.0",
+        "seed": 1899057164,
+        "game_s": 443.3,
+        "episode_wall_s": 793.9,
+        "wall_capped_at_s": 443.3,
+        "budget": {
+          "timing_available": true,
+          "allowance_s": 840.0,
+          "load_s": 16.1,
+          "stop_reserve_s": 30.0,
+          "available_play_s": 793.9,
+          "active_wall_s": 793.9,
+          "game_s": 443.3,
+          "unused_play_s": 0.0,
+          "game_seconds_per_wall_second": 0.5584,
+          "minimum_game_seconds_per_wall_second": 0.7558,
+          "required_speedup_pct": 35.35
+        },
+        "reached_frames": 8866,
+        "pictures": {
+          "drawn": 8865,
+          "slow": 0,
+          "late": 0
+        },
+        "delivery": {
+          "reached_slots": 2215,
+          "applied": 2215,
+          "unfilled_at_end": 0,
+          "scheduled_after_end": 784,
+          "queued_replies": 2216,
+          "replies_waiting_extra_points": 0,
+          "extra_points_in_histogram": 0,
+          "lag_in_points": {
+            "1": 2216
+          },
+          "delayed_wall_clock_counter": 0
+        },
+        "participant": {
+          "loaded_agents": 1,
+          "callback_errors": 0,
+          "clean": true
+        },
+        "clean": true,
+        "all_reached_pictures_drawn": false,
+        "delivered_99_percent_reached": true,
+        "qualified_ten_minutes": false,
+        "legal_skips": 923,
+        "other_applied_replies": 1292,
+        "replayed": false,
+        "raw_score": null,
+        "saved_score": 0.0,
+        "input_timeouts": 0,
+        "relaunches": 0,
+        "full_clock_problems": [
+          "duration differs from registry",
+          "wall cap reached or unverified"
+        ]
+      },
+      "stock": {
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver-5.0.0)",
+        "browser": "148.0.7778.0",
+        "seed": 1899057164,
+        "game_s": 468.35,
+        "episode_wall_s": 794.2,
+        "wall_capped_at_s": 468.35,
+        "budget": {
+          "timing_available": true,
+          "allowance_s": 840.0,
+          "load_s": 15.8,
+          "stop_reserve_s": 30.0,
+          "available_play_s": 794.2,
+          "active_wall_s": 794.2,
+          "game_s": 468.35,
+          "unused_play_s": 0.0,
+          "game_seconds_per_wall_second": 0.5897,
+          "minimum_game_seconds_per_wall_second": 0.7555,
+          "required_speedup_pct": 28.11
+        },
+        "reached_frames": 9367,
+        "pictures": {
+          "drawn": 9366,
+          "slow": 0,
+          "late": 0
+        },
+        "delivery": {
+          "reached_slots": 2340,
+          "applied": 2340,
+          "unfilled_at_end": 0,
+          "scheduled_after_end": 659,
+          "queued_replies": 2341,
+          "replies_waiting_extra_points": 0,
+          "extra_points_in_histogram": 0,
+          "lag_in_points": {
+            "1": 2341
+          },
+          "delayed_wall_clock_counter": 0
+        },
+        "participant": {
+          "loaded_agents": 1,
+          "callback_errors": 0,
+          "clean": true
+        },
+        "clean": true,
+        "all_reached_pictures_drawn": false,
+        "delivered_99_percent_reached": true,
+        "qualified_ten_minutes": false,
+        "legal_skips": 971,
+        "other_applied_replies": 1369,
+        "replayed": false,
+        "raw_score": null,
+        "saved_score": 0.0,
+        "input_timeouts": 0,
+        "relaunches": 0,
+        "full_clock_problems": [
+          "duration differs from registry",
+          "wall cap reached or unverified"
+        ]
+      }
+    },
+    "renderer_switched": true,
+    "game_seconds_gained": -25.05,
+    "episode_wall_reduction_percent": 0.04,
+    "passed_gain_rule": false,
+    "renderer_probe": {
+      "workflow_run": "51225524287",
+      "profiles": {
+        "stock": {
+          "architecture": "aarch64",
+          "browser": "148.0.7778.0",
+          "executable": "headless_shell",
+          "browser_sha256": "5e54e885a49c64cb089ff00b3c8849055092c2c7f18295452d1fbbf93ebb3477",
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver-5.0.0)",
+          "webgl": "unavailable_software",
+          "wall_s": 0.686,
+          "matches_game": true,
+          "passed_probe_rule": true
+        },
+        "mesa": {
+          "architecture": "aarch64",
+          "browser": "148.0.7778.0",
+          "executable": "headless_shell",
+          "browser_sha256": "5e54e885a49c64cb089ff00b3c8849055092c2c7f18295452d1fbbf93ebb3477",
+          "renderer": "ANGLE (Mesa, llvmpipe (LLVM 19.1.7 128 bits), OpenGL ES 3.2 Mesa 25.0.7-2+deb13u1)",
+          "webgl": "enabled",
+          "wall_s": 0.759,
+          "matches_game": true,
+          "passed_probe_rule": true
+        }
+      }
+    }
+  }
+}
