@@ -112,6 +112,12 @@ def verify(base, page_hash, catalog_hash):
         page.result()
         catalog = json.loads(data.result())
     recordings = catalog["recordings"]
+    notebook = catalog["contest_notebook"]
+    def verify_notebook(url):
+        with urlopen(url, timeout=30) as response:
+            if hashlib.file_digest(response, "sha256").hexdigest() != notebook["sha256"]:
+                raise ValueError("The public contest notebook differs from the selected release")
+    retry(verify_notebook, notebook["url"] + "?v=" + notebook["sha256"], 4, cooldown)
     urls = [
         urljoin(base, row[field]) + "?v=" + catalog_hash
         for row in recordings
@@ -122,7 +128,7 @@ def verify(base, page_hash, catalog_hash):
     print(
         f"Verified {len(catalog['milestones'])} published progress entries, "
         f"{len(recordings)} recordings and {len(recordings)} posters on Pages "
-        f"at commit `{catalog['commit'][:12]}`."
+        f"at commit `{catalog['commit'][:12]}`. Downloaded the verified contest notebook from `{notebook['release']}`."
     )
 
 

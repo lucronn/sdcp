@@ -92,6 +92,22 @@ def replay_id(key):
     return "replay-" + hashlib.sha256(key.encode()).hexdigest()[:16]
 
 
+def selected_notebook(readme, releases):
+    links = re.findall(r"\[Download the selected contest notebook\]\(([^\s)]+)\)", readme)
+    if len(links) != 1:
+        raise ValueError("The README must identify one selected contest notebook")
+    for release in releases:
+        if release["draft"] or release["prerelease"]:
+            continue
+        for asset in release["assets"]:
+            if asset["name"] == "sdcp-contest.ipynb" and asset["browser_download_url"] == links[0]:
+                digest = asset.get("digest") or ""
+                if not re.fullmatch(r"sha256:[a-f0-9]{64}", digest):
+                    raise ValueError("The selected notebook has no published SHA-256")
+                return {"url": links[0], "release": release["tag_name"], "sha256": digest[7:]}
+    raise ValueError(f"The README notebook download is missing from published releases: {links[0]}")
+
+
 def collect_media(tracked, releases):
     media, aliases, by_hash = [], {}, {}
     for path in sorted(tracked):
@@ -471,7 +487,7 @@ def check_document_links(paths, entries, media):
     return count
 
 
-def render_site(out, entries, media, milestones, issues, commit, *, demos=SELECTED_DEMOS):
+def render_site(out, entries, media, milestones, issues, commit, *, notebook, demos=SELECTED_DEMOS):
     e = escape
     records = {m["id"]: m for m in media}
     by_path = {m["key"]: m for m in media}
@@ -538,6 +554,7 @@ def render_site(out, entries, media, milestones, issues, commit, *, demos=SELECT
         )
     catalog = {
         "commit": commit,
+        "contest_notebook": notebook,
         "milestones": [
             {k: v for k, v in item.items() if k in {"title", "id", "recordings"}}
             for item in entries
@@ -571,6 +588,7 @@ def render_site(out, entries, media, milestones, issues, commit, *, demos=SELECT
     (out / "catalog.json").write_text(data)
     index = Template((SITE / "index.template.html").read_text()).substitute(
         feature=feature_markup,
+        notebook_url=e(notebook["url"]),
         demos="".join(demo_links),
         latest_id=entries[0]["id"],
         latest=e(entries[0]["title"]),
@@ -609,6 +627,7 @@ def build(out, metadata, preview_directory=None):
         name = f"assets-{number}"
         if metadata is None or (metadata / (name + ".json")).exists():
             release["assets"] = api(name, f"releases/{number}/assets?per_page=100", metadata)
+    notebook = selected_notebook((ROOT / "README.md").read_text(), releases)
     milestones = api("milestones", "milestones?state=all&per_page=100", metadata)
     issues = [
         i
@@ -633,7 +652,7 @@ def build(out, metadata, preview_directory=None):
     documents = [ROOT / path for path in sorted(tracked) if path.lower().endswith(".md")]
     bookmarks = check_document_links(documents, entries, media)
     print(f"Verified {bookmarks} tracker links across {len(documents)} repository Markdown files.", flush=True)
-    render_site(out, entries, media, milestones, issues, commit)
+    render_site(out, entries, media, milestones, issues, commit, notebook=notebook)
     (out / ".nojekyll").touch()
     print(
         f"{len(entries)} journal entries, {len(media)} recordings, {len(milestones)} GitHub milestones, {len(issues)} open issues"

@@ -90,6 +90,7 @@ def check(root):
     document = Document()
     document.feed((root / "index.html").read_text())
     assert json.loads(document.catalog_json) == catalog, "The journal and standalone catalogs differ"
+    assert ("href", catalog["contest_notebook"]["url"]) in document.links
     entries, films = catalog["milestones"], catalog["recordings"]
     work_count = len(catalog["open_issues"]) + len(catalog["github_milestones"])
     assert document.work_label == f"GitHub work {work_count}"

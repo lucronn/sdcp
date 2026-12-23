@@ -3,11 +3,22 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from build import GH, MD, check_document_links, collect_media, featured_recording, relative, render_entries, render_site, replay_id
+from build import GH, MD, check_document_links, collect_media, featured_recording, relative, render_entries, render_site, replay_id, selected_notebook
 from check import Document
 
 
 class RecordingLinks(unittest.TestCase):
+    def test_selected_notebook_survives_a_new_evidence_release(self):
+        url = f"{GH}/releases/download/player/sdcp-contest.ipynb"
+        readme = f"[Download the selected contest notebook]({url})"
+        asset = dict(name="sdcp-contest.ipynb", browser_download_url=url, digest="sha256:" + "a"*64)
+        player = dict(tag_name="player", draft=False, prerelease=False, assets=[asset])
+        evidence = dict(tag_name="cameras", draft=False, prerelease=False, assets=[])
+        self.assertEqual(selected_notebook(readme, [evidence, player]),
+                         dict(url=url, release="player", sha256="a"*64))
+        with self.assertRaisesRegex(ValueError, "missing"):
+            selected_notebook(readme, [evidence])
+
     def test_duplicate_release_replay_bookmarks_survive_republication(self):
         from unittest.mock import patch
 
@@ -87,12 +98,14 @@ class RecordingLinks(unittest.TestCase):
                     entries=[entry["id"]], poster="rows.jpg", url="rows.mp4", original="rows.mp4")
         with TemporaryDirectory() as tmp:
             root = Path(tmp)
-            render_site(root, [entry], [film], [], [], "abc123", demos={film["key"]: "Watch the demo"})
+            notebook = dict(url=f"{GH}/releases/download/player/sdcp-contest.ipynb", sha256="a"*64, release="player")
+            render_site(root, [entry], [film], [], [], "abc123", notebook=notebook, demos={film["key"]: "Watch the demo"})
             page = Document()
             page.feed((root / "index.html").read_text())
             exported = json.loads((root / "catalog.json").read_text())
             self.assertNotIn("<", page.catalog_json)
             self.assertEqual(json.loads(page.catalog_json), exported)
+            self.assertIn(("href", exported["contest_notebook"]["url"]), page.links)
             self.assertEqual(exported["milestones"][0]["title"], title)
             self.assertEqual(page.featured, exported["milestones"][0]["recordings"])
 
