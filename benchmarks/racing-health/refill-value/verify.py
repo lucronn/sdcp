@@ -41,7 +41,8 @@ def verify(root, archives):
     manifest = read(HERE / 'archives.json')
     for batch in (*COURSES, 'mac-f'):
         verify_capture(root, players, batch, manifest[batch], archives)
-    subprocess.run([sys.executable, HERE / 'steering.py', root, players, '--check'], check=True)
+    for script in ('steering.py', 's_contact.py'):
+        subprocess.run([sys.executable, HERE / script, root, players, '--check'], check=True)
     for script in ('results.py', 'mac_result.py'):
         subprocess.run([sys.executable, HERE / script, root, '--check'], check=True)
     subprocess.run([sys.executable, HERE / 'all_lives.py', root, players, '--check'], check=True)

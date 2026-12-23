@@ -8,6 +8,8 @@ My racer gets points for staying on the stripe. At 77% health it used to leave t
 
 Across eight Linux practice courses the released notebook scored **3,751 with 12 crashes**. The earlier reader scored **4,627 with one**. The revision scored **4,748 with one**, winning seven courses and giving up three points on the standard course. Those totals add up the best photographed life on each road. All 13,026 decisions arrived. [Eight scorecards](https://github.com/lucronn/sdcp/blob/main/benchmarks/racing-health/refill-value/results.json) · [Original recordings and notebooks](https://github.com/lucronn/sdcp/releases/tag/racing-refill-value)
 
+I selected the revised notebook after it reproduced all **447 controls and 1,788 pictures** across the three other standard games. Both Kaggle save layouts and all 712 tests in the downloadable source passed. The remaining crash came 14.65 seconds into road S. [Download the selected notebook](https://github.com/lucronn/sdcp/releases/download/stripe-and-refills/sdcp-contest.ipynb) · [Qualification results](https://github.com/lucronn/sdcp/blob/main/benchmarks/racing-health/refill-value/qualification.json) · [The crash, decision by decision](https://github.com/lucronn/sdcp/blob/main/benchmarks/racing-health/refill-value/s-contact.json)
+
 ## The scoreboard was steering the racer
 
 The racing game paints its score and health refills the same blue. My driver was counting pieces of the score as things to collect. I taught it to look for a small solid square. In two recorded pictures it dropped every false pixel in the digits “67” and kept every pixel of the real refill. [Watch the 34-second comparison](benchmarks/racing-health/pictured-refills/score-and-refills.mp4#t=0.1)
