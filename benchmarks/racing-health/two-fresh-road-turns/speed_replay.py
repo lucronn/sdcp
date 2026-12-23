@@ -10,12 +10,11 @@ from pathlib import Path
 from statistics import median
 from time import perf_counter_ns, thread_time_ns
 
-from experiment import HEALTH, HERE, PRIOR, read
+from experiment import HEALTH, HERE, read
 
 sys.path.insert(0, str(HEALTH / "refill-reach"))
 from reach import load_packets
 from race_packets import CATALOG
-from score import parsed
 
 ROADS = {"target": "pair14", "clean": "descent1"}
 
@@ -48,7 +47,9 @@ def replay(role, captures, pins, kit):
             read(race / "practice.json")["notebook_sha256"]
             == ids["original"]["notebook"]
         )
-        expected = parsed(race, "turns.jsonl")
+        expected = list(
+            map(json.loads, (race / "turns.jsonl").read_bytes().splitlines())
+        )
         assert [r["frame"] for r in expected] == list(range(4, 2400, 4))
         player = agent.Agent()
         catalog = None
@@ -69,16 +70,18 @@ def replay(role, captures, pins, kit):
             if calls:
                 assert len(calls) == 1
                 route, search = calls[0]
-                events[str(obs.frame)] = dict(
-                    image=packet["image"],
-                    route=route,
-                    search_ns=search,
-                    step_ns=spent,
-                    wall_ns=wall,
-                )
-        result[road] = dict(
-            verified=len(costs), total_step_ns=sum(costs), events=events
-        )
+                events[str(obs.frame)] = {
+                    "image": packet["image"],
+                    "route": route,
+                    "search_ns": search,
+                    "step_ns": spent,
+                    "wall_ns": wall,
+                }
+        result[road] = {
+            "verified": len(costs),
+            "total_step_ns": sum(costs),
+            "events": events,
+        }
     return result
 
 
@@ -110,11 +113,11 @@ def summarize(rounds):
             sum(v["total_step_ns"] for v in r.values()) / 1e6 for r in group
         )
         summary[role] = measurements
-    return dict(
-        search_frames={road: len(v) for road, v in expected.items()},
-        unique_decisions=sum(v["verified"] for v in rounds[0]["original"].values()),
-        per_frame_medians=summary,
-    )
+    return {
+        "search_frames": {road: len(v) for road, v in expected.items()},
+        "unique_decisions": sum(v["verified"] for v in rounds[0]["original"].values()),
+        "per_frame_medians": summary,
+    }
 
 
 def benchmark(captures, pins, kit):
@@ -130,14 +133,14 @@ def benchmark(captures, pins, kit):
             )
         rounds.append(result)
         print("Replayed both notebooks, round", repeat + 1, flush=True)
-    return dict(
-        system=platform.system(),
-        machine=platform.machine(),
-        python=platform.python_version(),
-        clock="thread_time_ns and perf_counter_ns around Agent.step; thread_time_ns around route search",
-        rounds=rounds,
-        summary=summarize(rounds),
-    )
+    return {
+        "system": platform.system(),
+        "machine": platform.machine(),
+        "python": platform.python_version(),
+        "clock": "thread_time_ns and perf_counter_ns around Agent.step; thread_time_ns around route search",
+        "rounds": rounds,
+        "summary": summarize(rounds),
+    }
 
 
 if __name__ == "__main__":

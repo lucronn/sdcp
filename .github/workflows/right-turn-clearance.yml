@@ -27,6 +27,7 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /benchmarks/racing-health/visible-lookahead/pair.py
+            /benchmarks/racing-health/visible-lookahead/race_archives.py
             /benchmarks/racing-health/last-clear-turn/study.py
             /benchmarks/racing-health/last-clear-turn/probe.py
             /benchmarks/racing-health/camera-road-horizon/package.json
@@ -61,7 +62,11 @@ jobs:
         run: |
           runner=experiment.py
           if [ "$STUDY" = right-turn-clearance ]; then runner=race.py; fi
-          python -u "benchmarks/racing-health/$STUDY/$runner" "$RUNNER_TEMP/recording" "$CASE"
+          if [ "$STUDY/$CASE" = two-fresh-road-turns/profile-search ]; then
+            python -u "benchmarks/racing-health/$STUDY/linux_replay.py" "$RUNNER_TEMP/recording"
+          else
+            python -u "benchmarks/racing-health/$STUDY/$runner" "$RUNNER_TEMP/recording" "$CASE"
+          fi
       - name: Pack the original pictures, controls and score rows
         if: always()
         env:
