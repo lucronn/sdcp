@@ -8,6 +8,10 @@ I changed the racer so it takes a wider turn only if that buys it at least one e
 
 One new road accounted for 310 extra points. Across the other seven the racer gave back 27. A familiar road also fell from 642 to 632, so I kept the current contest download. On the new road with the largest loss, the revised driver steered left where the old one turned right. Next I’ll test whether changing the timing while keeping the original direction preserves the points. [Twelve scorecards, tested notebook and recordings](https://github.com/lucronn/sdcp/tree/main/benchmarks/racing-health/later-side-contact#twelve-finished-roads)
 
+## The same 50 ms tap helped both drivers when exchanged
+
+The wider driver tapped up once at 5.40 seconds. Taking the tap away raised its score from **639 to 643**. Giving the tap to the original driver raised its score from **642 to 648**. Each driver chose every later move for itself. All four finished without a crash. [Watch the four starts and final scores](benchmarks/racing-health/opening-up-tick/tick.mp4#t=0.1) · [Actual keys, camera measurements and retained short run](https://github.com/lucronn/sdcp/tree/main/benchmarks/racing-health/opening-up-tick#both-drivers-gained-points)
+
 ## One steering decision was enough for a clean finish
 
 On the road where my racer crashed 21 times, I let the new rule change one steering decision at 4.80 seconds. The original driver handled the remaining 115 seconds. It finished with **689 points and zero crashes**. Keeping the old opening and turning the rule on afterward also worked, for **684 points**. [Watch the four cars side by side](benchmarks/racing-health/clearance-switch/windows.mp4#t=0.1)

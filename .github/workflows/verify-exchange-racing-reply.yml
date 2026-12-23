@@ -1,4 +1,4 @@
-name: Rebuild and replay the three racing reply exchanges
+name: Rebuild and replay the registered racing reply exchanges
 on:
   workflow_dispatch:
   push:
@@ -6,10 +6,17 @@ on:
     paths:
       - '.github/workflows/verify-exchange-racing-reply.yml'
       - 'benchmarks/racing-health/recovery-reply-exchange/**'
+      - 'benchmarks/racing-health/opening-up-tick/**'
 permissions:
   contents: read
 jobs:
   replay:
+    strategy:
+      fail-fast: false
+      matrix:
+        study: [recovery-reply-exchange, opening-up-tick]
+    env:
+      SDCP_RACING_EXCHANGE: ${{ matrix.study }}
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -19,6 +26,8 @@ jobs:
           sparse-checkout: |
             /benchmarks/racing-health/previous-car-fill/
             /benchmarks/racing-health/recovery-reply-exchange/
+            /benchmarks/racing-health/opening-up-tick/
+            /benchmarks/racing-health/racing-side-clearance/
             /benchmarks/racing-health/right-turn-clearance/
             /benchmarks/racing-health/camera-road-horizon/package.json
             /benchmarks/racing-health/camera-road-horizon/builds.json
@@ -53,3 +62,6 @@ jobs:
           if ! pkg-config --exists libjpeg; then sudo apt-get install -y libjpeg-dev; fi
       - name: Replay every published race
         run: python -u benchmarks/racing-health/recovery-reply-exchange/verify.py "$RUNNER_TEMP/one-reply"
+      - name: Check the two measured obstacle footprints
+        if: matrix.study == 'opening-up-tick'
+        run: python benchmarks/racing-health/opening-up-tick/pictured_turn.py "$RUNNER_TEMP/one-reply/originals/primary/o/o-trial" "$RUNNER_TEMP/one-reply/players" --check
