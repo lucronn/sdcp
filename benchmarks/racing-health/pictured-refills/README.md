@@ -26,6 +26,10 @@ The trial completed all five courses without a crash. Its best pictured scores s
 
 On Mac the frozen F trial scored **663 with no crashes**. The previous run with the same released notebook and course scored **342 with three crashes**. Both received all 599 decisions. At 10.8 seconds the two cameras were byte-identical. The released driver pressed up for four frames. The trial waited. At 13.6 seconds the release was back on the menu with 68 points while the trial was still driving. [Watch both runs](score-and-refills.mp4#t=14) · [Finish photograph](mac-finish.jpg) · [Mac results](mac-f.json)
 
+## The three points lost on road E
+
+At 24.2 seconds the trial read the car at about **77% health** and steered left for four frames. Exchanging only the real refill at board coordinates (90,104)–(98,112) for empty pixels changed those four inputs to waits. Keeping only that square restored the four left inputs. The trial left the scoring stripe for nine frames from 24.50 to 24.90 seconds while the release stayed on it. Across the whole race, the trial spent nine fewer frames on the stripe. On P it lost ten net frames across 32 separate intervals. [Reproduce the steering substitution](detour.py) · [Tested commands](e-detour.json) · [Count every observed frame](stripe-gaps.json) · [Next trial](https://github.com/lucronn/sdcp/issues/155)
+
 ## Replay the measurements
 
 Use Python 3.12, a C compiler, libjpeg, zstd, patch and the [pinned practice requirements](../../submission-output/public-roster/owned-reader/arm-linux/requirements.txt). The first command rebuilds both entrants and checks the controls and scorecards against the original public practice recordings. The remaining commands reproduce the camera diagnosis and moving-square measurements from the earlier recorded roads.
