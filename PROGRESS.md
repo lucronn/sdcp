@@ -6,7 +6,9 @@
 
 My puzzle player was losing **9 to 27** at the 30-second mark. Two minutes told a different story. It finished August with **2,466 points against 553** and October with **1,414 against 25**. The control clicked play and let the pieces fall. The player read their colors and turned the board. In October it was still playing when the clock stopped. [Watch both games side by side](benchmarks/rotating-hexagon/contest/two-minutes.mp4#t=0.1)
 
-On the four public contest games the same notebook matched all **596 decisions and 2,384 pictures** across four 30-second openings. It also reproduced every move on 46 recorded roads. [Original scores, notebooks and cameras](https://github.com/lucronn/sdcp/tree/main/benchmarks/rotating-hexagon/contest)
+On the four public contest games the same notebook matched all **596 decisions and 2,384 pictures** across four 30-second openings. It also reproduced every move on 46 recorded roads. I selected it as the new contest download. [Released notebook and source](https://github.com/lucronn/sdcp/releases/tag/rotating-puzzle-player) · [Original scores and cameras](https://github.com/lucronn/sdcp/tree/main/benchmarks/rotating-hexagon/contest)
+
+I also tried skipping a flight check that ran on every Hextris turn. It already rejected the game before decoding any flight images. Both versions still read 149 board thumbnails. In a fresh Ubuntu game the median request took **5.074 ms** before the change and **5.079 ms** afterward. I kept that change out of the download. [Timing passes and image-read counts](https://github.com/lucronn/sdcp/tree/main/benchmarks/rotating-hexagon/dispatch)
 
 ## Ten minutes in the stock organizer
 

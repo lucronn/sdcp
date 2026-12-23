@@ -1,5 +1,7 @@
 # Two minutes at the Hextris board
 
+The qualifying steering notebook is now the selected contest download. It rebuilt byte for byte in the contest workspace and passed 748 development tests there. Its distributed source passed 746 installed tests. [Download the tested notebook and source](https://github.com/lucronn/sdcp/releases/tag/rotating-puzzle-player) · [Independent scorecard check](https://github.com/lucronn/sdcp/actions/runs/51349639094) · [Independent racing replay](https://github.com/lucronn/sdcp/actions/runs/51349230641)
+
 The steering notebook scored **2,466 against 553** on the August board and **1,414 against 25** in October. In August it was behind 9 to 27 after 30 seconds. By 60 seconds it led 540 to 172. In October the control reached Game Over before the 90-second picture, while the steering player was still alive at the two-minute cutoff. [Watch both complete games at 10× speed](https://lucronn.github.io/sdcp/#replay-7c427d666809580a) · [See the original final score digits](long-scores.png)
 
 | New board | One click and wait | Click and steer | Arrows requested |
