@@ -83,3 +83,7 @@ Both players had 468 points with 3.6 seconds left. The new rule reached the stai
 ## Reading the maze scoreboard in one pass
 
 The released player made 28,872 small scoreboard crops in two minutes of maze play. A single scan now finds the ink for its existing digit reader. Reading 599 scoreboards took **62.55 ms** of Mac CPU, down from **154.20 ms**. Counting full decisions, including the game pictures, CPU fell **4.7%**. All **4,796** recorded moves matched across four games. [Timings, source and original pictures](https://github.com/lucronn/sdcp/blob/main/benchmarks/maze-control-clock/scoreboard-columns/mac.md)
+
+## Two hosts read the same maze scoreboards
+
+The one-pass reader used 59.4% less scoreboard CPU on the Mac and 63.0% less on Ubuntu. Across all 599 full decisions the savings were 4.7% and 2.6%, respectively. Both rebuilt players reproduced all 4,796 controls. The timing requirement held the candidate out of the selected release. [All turn timings and fidelity checks](https://github.com/lucronn/sdcp/blob/main/benchmarks/maze-control-clock/scoreboard-columns/compared-hosts.json) · [Ubuntu originals](https://github.com/lucronn/sdcp/actions/runs/51236849482)

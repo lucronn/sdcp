@@ -46,9 +46,19 @@ jobs:
         run: |
           python -m playwright install --only-shell chromium
           python benchmarks/pictured-minefield/responsive-grid/stock.py "$RUNNER_TEMP/columns" --study benchmarks/maze-control-clock/scoreboard-columns
+      - name: Preserve available organizer and stock qualification records
+        if: always() && inputs.phase == 'qualify'
+        run: |
+          if [ ! -d "$RUNNER_TEMP/columns" ]; then exit 0; fi
           cd "$RUNNER_TEMP/columns"
           mkdir -p evidence
-          tar --zstd -cf evidence/stock-compatibility.tar.zst --exclude='*/notebook' --exclude='*/opening' pair/release-tests.log pair/trial-tests.log saves stock comparison.json
+          files=()
+          for path in pair/release-tests.log pair/trial-tests.log saves stock comparison.json; do
+            if [ -e "$path" ]; then files+=("$path"); fi
+          done
+          if [ "${#files[@]}" -gt 0 ]; then
+            tar --zstd -cf evidence/stock-compatibility.tar.zst --exclude='*/notebook' --exclude='*/opening' "${files[@]}"
+          fi
       - uses: actions/upload-artifact@v6
         if: always()
         with:
