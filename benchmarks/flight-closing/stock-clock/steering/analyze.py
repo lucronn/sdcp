@@ -67,6 +67,7 @@ def compare(root, course, candidate):
             different_action = frame
 
     first = None
+    return_to_view = None
     qualifies = False
     if different_action is not None:
         frame = different_action
@@ -87,10 +88,28 @@ def compare(root, course, candidate):
                        (different_photo is None or different_photo > frame))
         qualifies = bool(same_prefix and data[0]["movement"] and not data[1]["movement"]
                          and all(row["hull"] is None and row["acknowledged"] for row in data))
+        for later in shared:
+            if later <= frame:
+                continue
+            positions = []
+            for game, records in zip((left, right), by_frame):
+                row = records[later]
+                raw = photo(game / "decision-pictures", row["image_sha256"])
+                image, _ = game_frame(raw)
+                bands = image.split()
+                positions.append(player_ship(*bands, white_pixels(*bands)))
+            if all(position is not None for position in positions):
+                return_to_view = {"seconds": later / 20, "frame": later, "released": positions[0], candidate: positions[1]}
+                break
+    matching_pictures = sum(by_frame[0][f]["image_sha256"] == by_frame[1][f]["image_sha256"] for f in shared)
+    matching_controls = sum((by_frame[0][f]["tool"], by_frame[0][f]["params"]) ==
+                            (by_frame[1][f]["tool"], by_frame[1][f]["params"]) for f in shared)
     return {
         "first_changed_control": different_action, "first_changed_picture": different_photo,
         "both_frames": len(shared), "unshared_frames": sorted(set(all_frames) - set(shared)),
         "first_controls": first, "matched_through_changed_movement": qualifies,
+        "matching_pictures": matching_pictures, "matching_controls": matching_controls,
+        "next_detected_on_both": return_to_view,
     }
 
 
