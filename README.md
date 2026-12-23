@@ -4,6 +4,8 @@
 
 [Watch one contest notebook play all four public games](https://lucronn.github.io/sdcp/#milestone-one-notebook-four-public-games) · [Download the selected contest notebook](https://github.com/lucronn/sdcp/releases/download/exact-puzzle-thumbnail/sdcp-contest.ipynb) · [Current release qualification](benchmarks/rotating-hexagon/thumbnail/) · [Previous release's full-length practice results](benchmarks/racing-health/next-program-clearance/stock-clock/) · [Notebook releases](https://github.com/lucronn/sdcp/releases)
 
+Running practice locally? [Sync your workspace to the selected notebook](benchmarks/submission-output/selected-notebook/).
+
 **Twenty-one fewer crashes on four familiar roads.** The driver kept both difficult finishes clean. On eight new courses it gained one clean finish, lost another and finished five points behind. [Watch those two races](https://lucronn.github.io/sdcp/#replay-109cbb9869924646) · [Scores and cameras](benchmarks/racing-health/keep-height-on-costly-turns/)
 
 **One turn changed which driver crashed.** On one road a single borrowed turn took a racer from 21 crashes to 683 points and a clean finish. On another, it reproduced the other driver's last 164 decisions on its own. [Watch the two cars](https://lucronn.github.io/sdcp/#replay-08a9a4fbbac2c1fe) · [See all six comparisons](benchmarks/racing-health/rejoined-turn-exchange/)

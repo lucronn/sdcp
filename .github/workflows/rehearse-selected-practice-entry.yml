@@ -1,0 +1,76 @@
+name: Rehearse the current contest download from its practice link
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/rehearse-selected-practice-entry.yml'
+      - 'benchmarks/submission-output/sync_notebook.py'
+      - 'benchmarks/submission-output/test_sync_notebook.py'
+permissions:
+  contents: read
+jobs:
+  rehearsal:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /benchmarks/submission-output/sync_notebook.py
+            /benchmarks/submission-output/test_sync_notebook.py
+            /benchmarks/submission-output/public-roster/hosted-linux/prepare.py
+            /benchmarks/submission-output/public-roster/hosted-linux/inputs.json
+            /benchmarks/submission-output/public-roster/rehearse-20261219.py
+            /benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
+            /benchmarks/four-color-memory/sequences/save_layouts.py
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Test the registry and install the selected download
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python -m unittest discover -s benchmarks/submission-output -p test_sync_notebook.py
+          out="$RUNNER_TEMP/contest"
+          mkdir "$out"
+          python benchmarks/submission-output/sync_notebook.py "$out" > "$out/selection.json"
+          python benchmarks/submission-output/sync_notebook.py "$out" --check
+          tag=$(jq -er .release "$out/selection.json")
+          source=$(gh release view "$tag" --json assets --jq '.assets[] | select(.name == "practice-source.tar.gz") | .digest')
+          jq --arg source "${source#sha256:}" '. + {source: $source}' "$out/selection.json" > "$out/release.json"
+          python benchmarks/submission-output/public-roster/hosted-linux/prepare.py "$out/stage" --release-file "$out/release.json"
+          cmp "$out/runs/verified-notebooks/current.ipynb" "$out/stage/rebuilt.ipynb"
+      - name: Install the practice runtime and test both notebook save layouts
+        run: |
+          python -m pip install -r benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
+          python -m playwright install chromium
+          if ! pkg-config --exists libjpeg; then sudo apt-get install -y libjpeg-dev; fi
+          out="$RUNNER_TEMP/contest"
+          sudo install -d -o "$(id -u)" -g "$(id -g)" /kaggle
+          sudo install -m 0444 "$out/runs/verified-notebooks/current.ipynb" /entry.ipynb
+          python benchmarks/four-color-memory/sequences/save_layouts.py "$out/stage" "$out/saves" --notebook-sha256 "$(jq -er .notebook "$out/release.json")"
+      - name: Play four 30-second public games with one notebook participant
+        run: |
+          out="$RUNNER_TEMP/contest"
+          python -u "$out/stage/source/practice_notebook.py" "$out/runs/verified-notebooks/current.ipynb" "$out/circuit" \
+            --official "$out/stage/kit" --games all --minutes .5 --practice-date 2026-12-23 --practice-seed-salt selected-entry-dec23 --hash-frames
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: selected-practice-entry
+          path: |
+            ${{ runner.temp }}/contest/selection.json
+            ${{ runner.temp }}/contest/release.json
+            ${{ runner.temp }}/contest/stage/stage.json
+            ${{ runner.temp }}/contest/saves/
+            ${{ runner.temp }}/contest/circuit/practice.json
+            ${{ runner.temp }}/contest/circuit/submission.parquet
+            ${{ runner.temp }}/contest/circuit/gga_run_details.json
+            ${{ runner.temp }}/contest/circuit/notebook/listening.json
+            ${{ runner.temp }}/contest/circuit/notebook/process.log
+            ${{ runner.temp }}/contest/circuit/**/turns.jsonl
+            ${{ runner.temp }}/contest/circuit/**/peak.jpg
+            ${{ runner.temp }}/contest/circuit/**/race-peak.jpg
+          if-no-files-found: error

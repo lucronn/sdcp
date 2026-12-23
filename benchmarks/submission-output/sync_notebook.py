@@ -1,0 +1,139 @@
+"""Use the project's selected GitHub release for the local practice entry."""
+
+import argparse
+import fcntl
+from hashlib import sha256
+import json
+from pathlib import Path
+import re
+from tempfile import TemporaryDirectory
+from urllib.request import Request, urlopen
+
+
+REPOSITORY = "lucronn/sdcp"
+PUBLIC = f"https://github.com/{REPOSITORY}/releases/download/"
+README = f"https://raw.githubusercontent.com/{REPOSITORY}/main/README.md"
+NAME = "sdcp-contest.ipynb"
+
+
+def fetch(url):
+    request = Request(url, headers={"User-Agent": "sdcp-practice"})
+    with urlopen(request, timeout=45) as response:
+        return response.read()
+
+
+def selected_release():
+    pattern = (
+        r"\[Download the selected contest notebook\]\(("
+        + re.escape(PUBLIC)
+        + r"([^/\s)]+)/"
+        + re.escape(NAME)
+        + r")\)"
+    )
+    matches = re.findall(pattern, fetch(README).decode())
+    if len(matches) != 1:
+        raise ValueError("Expected one selected notebook in the public project README")
+    url, tag = matches[0]
+    meta = json.loads(
+        fetch(f"https://api.github.com/repos/{REPOSITORY}/releases/tags/{tag}")
+    )
+    (asset,) = [a for a in meta["assets"] if a["name"] == NAME]
+    digest = asset.get("digest") or ""
+    if (
+        meta["tag_name"] != tag
+        or meta["draft"]
+        or asset["state"] != "uploaded"
+        or asset["browser_download_url"] != url
+        or not re.fullmatch(r"sha256:[0-9a-f]{64}", digest)
+    ):
+        raise ValueError(
+            f"Release metadata disagrees with the selected notebook for {tag}"
+        )
+    return dict(
+        release=tag,
+        notebook=digest.removeprefix("sha256:"),
+        size=asset["size"],
+        url=url,
+    )
+
+
+def verify(data, selected):
+    if (
+        len(data) != selected["size"]
+        or sha256(data).hexdigest() != selected["notebook"]
+    ):
+        raise ValueError(
+            f"Notebook differs from the published {selected['release']} asset"
+        )
+
+
+def reconcile(registry, selected, *, check=False):
+    current = registry / "current.ipynb"
+    relative = Path("by-sha256") / (selected["notebook"] + ".ipynb")
+    archived = registry / relative
+    if archived.is_file():
+        verify(archived.read_bytes(), selected)
+        if current.is_symlink() and current.readlink() == relative:
+            return False
+    if check:
+        raise ValueError(
+            f"{current} does not point to the selected {selected['release']} notebook"
+        )
+    with TemporaryDirectory(dir=registry) as work:
+        temp = Path(work)
+        archived.parent.mkdir(exist_ok=True)
+        if not archived.exists():
+            data = fetch(selected["url"])
+            verify(data, selected)
+            candidate = temp / "download"
+            candidate.write_bytes(data)
+            candidate.replace(archived)
+        # Older workspaces can have a regular file instead of a relative link.
+        if current.is_file() and not current.is_symlink():
+            old = current.read_bytes()
+            prior = archived.parent / (sha256(old).hexdigest() + ".ipynb")
+            if prior.exists() and prior.read_bytes() != old:
+                raise ValueError(
+                    f"Existing archive differs from the local notebook: {prior}"
+                )
+            if not prior.exists():
+                backup = temp / "previous"
+                backup.write_bytes(old)
+                backup.replace(prior)
+        link = temp / "current.ipynb"
+        link.symlink_to(relative)
+        link.replace(current)
+    return True
+
+
+def sync(project, *, check=False):
+    registry = project / "runs/verified-notebooks"
+    if check:
+        selected = selected_release()
+        changed = reconcile(registry, selected, check=True)
+    else:
+        registry.mkdir(parents=True, exist_ok=True)
+        with (registry / ".qualify.lock").open("a") as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            selected = selected_release()
+            changed = reconcile(registry, selected)
+    return {
+        **selected,
+        "changed": changed,
+        "entry": "runs/verified-notebooks/current.ipynb",
+    }
+
+
+if __name__ == "__main__":
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("project", type=Path, help="Contest practice workspace")
+    cli.add_argument(
+        "--check",
+        action="store_true",
+        help="Check the link and file bytes without writing",
+    )
+    args = cli.parse_args()
+    try:
+        print(json.dumps(sync(args.project.resolve(), check=args.check), indent=2))
+    except (OSError, ValueError) as exc:
+        cli.exit(1, f"{exc}\n")
