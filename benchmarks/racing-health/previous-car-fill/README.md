@@ -7,3 +7,9 @@ This candidate keeps the selected driver's behavior if the last grid point showe
 ## Registered comparison
 
 Play complete two-minute Linux pairs on 680443, 600198, Z3, S, T and V. Require a higher best-life score and fewer crashes on 680443, and a score at least as high with no extra crashes on every other road. If successful, play the unchanged notebooks on all 24 other known courses and eight unopened ones. Require no score or crash regression on any known course, no decrease in the combined best-life scores of the eight unopened courses, no increase in their combined crashes, and no loss of a previously crash-free finish there. Check the three other stock games, 733 installed tests, notebook identity and both save layouts. Retain every original attempt. Permit one paired repeat exclusively for an incomplete native clock.
+
+## Registered broader qualification
+
+The racer scored **676 against 259** on road 680443 and finished without either of the release's two crashes. The other five courses tied on points and crashes, including T at 662 and 600198 at 441. Every run received all 599 decisions. [Six paired results](primary.json) · [Original Linux jobs](https://github.com/lucronn/sdcp/actions/runs/51312471734)
+
+The first stage passed. Run the same frozen candidate on the remaining 24 previously played courses. None may lose points or gain crashes. Play another eight unopened roads from Python Random(680443).sample(range(100000,1000000),8), with seeds 471357, 147400, 476381, 337069, 518136, 179636, 127879, 521789. Their opening camera fingerprints must be distinct and different from all 30 earlier roads. Require no loss in combined best-life scores, no extra total crashes and no loss of a crash-free finish in that group. Retain the first complete paired clock, or repeat an incomplete pair once. Selection also requires matching other stock games, both save layouts and the installed tests.

@@ -17,6 +17,8 @@ FRESH = (621853, 907657, 347982, 680443, 966190, 801991, 236778, 939749)
 SEEDS.update({f'holdout{i}':seed for i,seed in enumerate(FRESH,1)})
 PRIMARY = ('holdout4','new3','z3','s','t','v')
 REMAINING = tuple(n for n in SEEDS if n not in PRIMARY)
+UNOPENED = {f'fresh{i}':seed for i,seed in enumerate((471357, 147400, 476381, 337069, 518136, 179636, 127879, 521789),1)}
+SEEDS.update(UNOPENED)
 COURSES = {name:(seed,30 if name in ('a','stock') else 120,'trial' if i%2==0 else 'release')
            for i,(name,seed) in enumerate(SEEDS.items())}
 
