@@ -1,0 +1,59 @@
+name: Qualify the low-health driver on stock games and saves
+on:
+  push:
+    branches: [study/qualify-low-health-debris]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  play:
+    strategy:
+      fail-fast: false
+      matrix:
+        name: [blarglike, cavebots, asteroid_capitalist, saves]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 23
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /benchmarks/racing-health/visible-lookahead/pair.py
+            /benchmarks/racing-health/road-debris/
+            /benchmarks/racing-health/return-reserve/
+            /benchmarks/racing-health/steering-timeline/observe.py
+            /benchmarks/racing-health/steering-timeline/wider.py
+            /benchmarks/racing-health/steering-timeline/stock_outcome.py
+            /benchmarks/four-color-memory/sequences/save_layouts.py
+            /benchmarks/submission-output/public-roster/rehearse-20261219.py
+            /benchmarks/racing-health/steering-timeline/run.py
+            /benchmarks/maze-control-clock/frame-pacing/draw-stages/inputs.json
+            /benchmarks/racing-health/visible-cap/race_packets.py
+            /benchmarks/submission-output/public-roster/hosted-linux/prepare.py
+            /benchmarks/submission-output/public-roster/hosted-linux/inputs.json
+            /benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install practice dependencies
+        run: |
+          python -m pip install -r benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
+          python -m playwright install chromium
+          if ! pkg-config --exists libjpeg; then sudo apt-get install -y libjpeg-dev; fi
+      - name: Run and compare the frozen notebooks or exercise both saves
+        run: python -u benchmarks/racing-health/road-debris/low-health/qualify_stock.py "$RUNNER_TEMP/qualification" "${{ matrix.name }}"
+      - name: Retain the original evidence
+        if: always()
+        working-directory: ${{ runner.temp }}/qualification
+        run: |
+          if [ -d saves ]; then
+            tar --zstd -cf "$RUNNER_TEMP/saves.tar.zst" saves
+          else
+            tar --zstd -cf "$RUNNER_TEMP/${{ matrix.name }}.tar.zst" players/${{ matrix.name }}-* comparison.json
+          fi
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: qualify-low-health-${{ matrix.name }}
+          path: ${{ runner.temp }}/${{ matrix.name }}.tar.zst
+          if-no-files-found: error
