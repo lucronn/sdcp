@@ -9,12 +9,12 @@ import tarfile
 from replay import HERE, read, save
 
 
-def compare(root, trial, kit, racing):
+def compare(root, trial, kit, racing, *, agent_sha256=None):
     sys.path[:0] = [str(trial), str(kit)]
     from agent import Agent
     from gga.protocol import Observation, tools
     ids = read(HERE / 'builds.json')
-    assert sha256((trial / 'agent.py').read_bytes()).hexdigest() == ids['trial']['agent']
+    assert sha256((trial / 'agent.py').read_bytes()).hexdigest() == (agent_sha256 or ids['trial']['agent'])
     manifest = read(HERE.parent / 'contest/archives.json')['assets']
     results = {}
     for game in ('blarglike', 'cavebots', 'asteroid_capitalist'):

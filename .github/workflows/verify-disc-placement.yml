@@ -1,0 +1,43 @@
+name: Verify the Reversi notebook package and Kaggle saves
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /benchmarks/disc-placement/
+            /benchmarks/four-color-memory/sequences/save_layouts.py
+            /benchmarks/submission-output/public-roster/rehearse-20261219.py
+            /benchmarks/moving-lanes/stage.py
+            /benchmarks/unfamiliar-paddle/play.py
+            /benchmarks/racing-health/racing-side-clearance/
+            /benchmarks/racing-health/last-clear-turn/study.py
+            /benchmarks/racing-health/visible-lookahead/pair.py
+            /benchmarks/racing-health/steering-timeline/observe.py
+            /benchmarks/racing-health/steering-timeline/run.py
+            /benchmarks/racing-health/visible-cap/race_packets.py
+            /benchmarks/submission-output/public-roster/hosted-linux/
+            /benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install participant and organizer dependencies
+        run: |
+          python -m pip install -r benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
+          if ! pkg-config --exists libjpeg; then sudo apt-get install -y libjpeg-dev; fi
+      - name: Rebuild the candidate and exercise each save
+        run: python -u benchmarks/disc-placement/check_saves.py "$RUNNER_TEMP/verify"
+      - uses: actions/upload-artifact@v6
+        with:
+          name: disc-saves
+          path: |
+            ${{ runner.temp }}/verify/saves
+            ${{ runner.temp }}/verify/portable/package.json
+            ${{ runner.temp }}/verify/portable/installed-tests.txt
