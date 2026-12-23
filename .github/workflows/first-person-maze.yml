@@ -17,6 +17,7 @@ on:
           - sloping-doorway
           - exhausted-map
           - repeated-corridor
+          - passage-closures
       clock:
         description: Registered games or one full course
         type: choice
@@ -50,7 +51,7 @@ jobs:
               || inputs.clock == 'full-july' && '["m"]'
               || inputs.clock == 'full-may' && '["k"]'
               || inputs.clock == 'full-april' && '["c"]'
-              || contains(fromJSON('["doorway-floor-crop","opening-bounds","sloping-doorway","exhausted-map","repeated-corridor"]'), inputs.player) && '["a","b","c"]'
+              || contains(fromJSON('["doorway-floor-crop","opening-bounds","sloping-doorway","exhausted-map","repeated-corridor","passage-closures"]'), inputs.player) && '["a","b","c"]'
               || (inputs.player == 'returning-width' || inputs.player == 'floor-crop') && '["a","b"]'
               || '["paired"]') }}
     runs-on: ubuntu-24.04
@@ -71,6 +72,7 @@ jobs:
             /benchmarks/first-person-maze/sloping-doorway/
             /benchmarks/first-person-maze/exhausted-map/
             /benchmarks/first-person-maze/repeated-corridor/
+            /benchmarks/first-person-maze/passage-closures/
             /benchmarks/first-person-maze/return-build.json
             /benchmarks/first-person-maze/wait-for-turn-release.patch
             /benchmarks/first-person-maze/measure-returning-passage.patch

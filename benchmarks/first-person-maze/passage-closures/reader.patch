@@ -1,0 +1,167 @@
+--- a/corridor.py
++++ b/corridor.py
+@@ -632,6 +632,38 @@
+             and np.max(np.abs(colors[20] - color)) <= 20)
+ 
+ 
++def side_floor_spans(sight, pitch, key):
++    """Intervals of clear floor, measured from the outside toward the camera center."""
++    heights = sight["view"][0]
++    if key == "d":
++        heights = heights[::-1]
++    clear = heights < 1 / max(1.4, 1.4 * pitch)
++    boundaries = np.flatnonzero(np.diff(clear, prepend=False, append=False))
++    return [(int(left), int(right)) for left, right in zip(boundaries[::2], boundaries[1::2])
++            if right - left >= 9]
++
++
++def off_center_opening(sight, pitch):
++    heights = sight["view"][0]
++    if not np.all(heights[18:23] >= .94):
++        return None
++    choices = []
++    for key in ("a", "d"):
++        oriented = heights if key == "a" else heights[::-1]
++        for left, right in side_floor_spans(sight, pitch, key):
++            if 12 <= right <= 17 and np.all(oriented[right+1:21] >= .94):
++                choices.append((key, (left, right)))
++    return choices[0] if len(choices) == 1 else None
++
++
++def advanced_side_floor(sight, pitch, key, previous):
++    for left, right in side_floor_spans(sight, pitch, key):
++        overlap = min(previous[1], right) - max(previous[0], left)
++        if overlap >= 3 and right >= previous[1] + 2:
++            return left, right
++    return None
++
++
+ def rotation_period(views):
+     """Find an observed repeat even when one early camera packet arrived late."""
+     if len(views) < 11:
+@@ -706,6 +738,8 @@
+         self.before = None
+         self.before_jpeg = None
+         self.doorway_probe = None
++        self.side_floor_probe = None
++        self.side_floor_ack = False
+         self.thumbnail_size = None
+         self.strip_checks = self.strip_confirmed = 0
+         self.seek_pulses = self.static_pulses = 0
+@@ -962,6 +996,18 @@
+                 # The two pictures cannot place the player at another junction.
+                 return self.fallback()
+         edge = self.edge(self.facing)
++        if self.side_floor_probe is not None:
++            key, previous, frames, final = self.side_floor_probe
++            self.side_floor_probe = None
++            span = advanced_side_floor(sight, self.pitch, key, previous) if self.side_floor_ack else None
++            self.side_floor_ack = False
++            if span is None:
++                self.closed.add(edge)
++            elif not (span[0] <= 17 and span[1] >= 24):
++                if not final:
++                    self.side_floor_probe = key, span, frames, True
++                    return self.pulse(obs, key, frames)
++                self.closed.add(edge)
+         if self.doorway_probe is not None:
+             if not doorway_cleared(self.doorway_probe, sight, self.pitch):
+                 self.closed.add(edge)
+@@ -974,6 +1020,12 @@
+                     heights, colors = sight["view"]
+                     self.doorway_probe = strip, heights[20], colors[20].copy()
+                     frames = max(1, min(5, round(.35*self.pitch/self.speed)))
++                    return self.pulse(obs, key, frames)
++                opening = off_center_opening(sight, self.pitch)
++                if opening is not None:
++                    key, span = opening
++                    frames = max(1, min(5, round(.35*self.pitch/self.speed)))
++                    self.side_floor_probe = key, span, frames, False
+                     return self.pulse(obs, key, frames)
+             self.closed.add(self.edge(self.facing))
+         ranking = [(self.entry+k)%4 for k in (1,0,3,2)]
+@@ -1006,9 +1058,15 @@
+         receipt = getattr(obs,"last_action",{}) or {}
+         if receipt.get("ok") is False or receipt.get("dropped"):
+             return self.fallback()
++        if self.side_floor_probe is not None and receipt.get("tool") == "sequence":
++            run = receipt.get("run_frame")
++            self.side_floor_ack = (receipt.get("ok") is True and not receipt.get("replaced")
++                                   and isinstance(run, int) and self.pending_frame is not None
++                                   and self.pending_frame < run <= obs.frame)
+         if self.movement_pending(obs, receipt):
+             return "skip", {}
+-        if self.doorway_probe is not None and (getattr(obs, "held", None) or {}).get("keys"):
++        if (self.doorway_probe is not None or self.side_floor_probe is not None) and (
++                getattr(obs, "held", None) or {}).get("keys"):
+             return "skip", {}
+         if self.phase == "explore" and depth_crop is not None and self.box and self.floor is not None:
+             left, top, right, bottom = self.box
+--- a/tests/test_corridor.py
++++ b/tests/test_corridor.py
+@@ -519,3 +519,65 @@
+             heights[:150] = heights[:150:-1]
+             paint[:150] = paint[:150:-1]
+         self.assertFalse(corridor.approaching_nearer_face(before, after, .71))
++
++
++class OffCenterFloorTests(unittest.TestCase):
++    def view(self, *spans):
++        heights = corridor.np.ones(41)
++        for left, right in spans:
++            heights[left:right] = .3
++        return {"view": (heights, corridor.np.zeros((41, 3))), "green": None,
++                "center": 1 / heights[20], "broad": 1 / max(heights[17:24])}
++
++    def test_both_sides_use_the_same_geometry(self):
++        self.assertEqual(corridor.off_center_opening(self.view((0, 13)), 1), ("a", (0, 13)))
++        self.assertEqual(corridor.off_center_opening(self.view((28, 41)), 1), ("d", (0, 13)))
++
++    def test_middle_competing_and_narrow_openings(self):
++        for spans in [[], [(0, 13), (27, 41)], [(12, 26)], [(0, 6)], [(6, 13)]]:
++            self.assertIsNone(corridor.off_center_opening(self.view(*spans), 1))
++
++    def test_new_floor_must_overlap_and_advance(self):
++        previous = (0, 13)
++        self.assertEqual(corridor.advanced_side_floor(self.view((2, 20)), 1, "a", previous), (2, 20))
++        for visible in [(0, 13), (0, 10), (13, 25)]:
++            self.assertIsNone(corridor.advanced_side_floor(self.view(visible), 1, "a", previous))
++
++    def test_stops_after_two_partial_steps(self):
++        survey = corridor.MazeSurvey()
++        survey.pitch, survey.speed, survey.quarter = 1., .1, 9
++        obs = SimpleNamespace(frame=20, elapsed_s=1., info={})
++        survey.facing = survey.entry = 1
++        def key(sight):
++            return survey.explore(obs, sight)[1]["steps"][0]["keys"][0]
++        self.assertEqual(key(self.view((0, 13))), "a")
++        survey.side_floor_ack = True
++        self.assertEqual(key(self.view((0, 17))), "a")
++        survey.side_floor_ack = True
++        self.assertNotEqual(key(self.view((0, 21))), "w")
++        self.assertIn(survey.edge(1), survey.closed)
++        self.assertIsNone(survey.side_floor_probe)
++        self.assertEqual(survey.settled_moves, 0)
++
++    def test_missing_receipt_closes_the_edge_despite_central_clearance(self):
++        survey = corridor.MazeSurvey()
++        survey.pitch, survey.speed, survey.quarter = 1., .1, 9
++        survey.facing = survey.entry = 1
++        obs = SimpleNamespace(frame=20, elapsed_s=1., info={})
++        survey.explore(obs, self.view((0, 13)))
++        survey.explore(obs, self.view((3, 27)))
++        self.assertIn(survey.edge(1), survey.closed)
++        self.assertEqual(survey.settled_moves, 0)
++
++    def test_central_clearance_allows_ordinary_forward_planning(self):
++        survey = corridor.MazeSurvey()
++        survey.pitch, survey.speed, survey.quarter = 1., .1, 9
++        survey.facing = survey.entry = 1
++        survey.closed.update(survey.edge(d) for d in (0, 2, 3))
++        obs = SimpleNamespace(frame=20, elapsed_s=1., info={})
++        survey.explore(obs, self.view((0, 13)))
++        survey.side_floor_ack = True
++        action = survey.explore(obs, self.view((3, 27)))
++        self.assertEqual(action[1]["steps"][0]["keys"], ["w"])
++        self.assertEqual(survey.settled_moves, 0)
++        self.assertIsNone(survey.side_floor_probe)
