@@ -41,16 +41,16 @@ def register(originals, player, kit):
         for size, role in ((1, "one"), (2, "two")):
             new = [k if first <= i < first + size else [] for i, k in enumerate(full)]
             effect = f + 5 + next(i for i in range(4) if original[i] != new[i])
-            out[role + "-" + road] = dict(
-                frame=f,
-                image=event["image"],
-                initial=[turn["tool"], turn["params"]],
-                replacement=["sequence", {"steps": agent.race_key_steps(new)}],
-                original_keys=original,
-                longer_keys=full,
-                replacement_keys=new,
-                effect=effect,
-            )
+            out[role + "-" + road] = {
+                "frame": f,
+                "image": event["image"],
+                "initial": [turn["tool"], turn["params"]],
+                "replacement": ["sequence", {"steps": agent.race_key_steps(new)}],
+                "original_keys": original,
+                "longer_keys": full,
+                "replacement_keys": new,
+                "effect": effect,
+            }
     return out
 
 
