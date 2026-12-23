@@ -13,10 +13,10 @@ from stock_outcome import compare
 GAMES=('blarglike','cavebots','asteroid_capitalist')
 
 
-def qualify(root,case):
+def qualify(root,case,study=HERE):
     players=root/'players'
-    build(players,HERE)
-    builds=read(HERE/'builds.json')
+    build(players,study)
+    builds=read(study/'builds.json')
     if case=='saves':
         subprocess.run(['sudo','mkdir','-p','/kaggle'],check=True)
         subprocess.run(['sudo','chown',str(os.getuid()),'/kaggle'],check=True)
@@ -37,8 +37,9 @@ if __name__=='__main__':
     p.add_argument('root',type=Path)
     p.add_argument('case',choices=(*GAMES,'saves'))
     p.add_argument('--play',choices=('release','trial'))
+    p.add_argument('--study', choices=(HERE.name, 'after-result-card'), default=HERE.name)
     a=p.parse_args()
     if a.play:
         stock(a.root.resolve(),a.case,a.play)
     else:
-        qualify(a.root.resolve(),a.case)
+        qualify(a.root.resolve(),a.case,HEALTH / a.study)

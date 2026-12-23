@@ -1,6 +1,12 @@
 name: Qualify the contact-aware racer on stock games and saves
 on:
   workflow_dispatch:
+    inputs:
+      study:
+        description: Frozen driver pair
+        type: choice
+        options: [next-program-clearance, after-result-card]
+        default: next-program-clearance
 permissions:
   contents: read
 jobs:
@@ -18,6 +24,7 @@ jobs:
           sparse-checkout: |
             /benchmarks/racing-health/visible-lookahead/pair.py
             /benchmarks/racing-health/next-program-clearance/
+            /benchmarks/racing-health/after-result-card/
             /benchmarks/racing-health/last-clear-turn/study.py
             /benchmarks/racing-health/return-reserve/
             /benchmarks/racing-health/steering-timeline/observe.py
@@ -40,7 +47,9 @@ jobs:
           python -m playwright install chromium
           if ! pkg-config --exists libjpeg; then sudo apt-get install -y libjpeg-dev; fi
       - name: Run and compare the frozen notebooks or exercise both saves
-        run: python -u benchmarks/racing-health/next-program-clearance/qualify_stock.py "$RUNNER_TEMP/qualification" "${{ matrix.name }}"
+        env:
+          STUDY: ${{ inputs.study }}
+        run: python -u benchmarks/racing-health/next-program-clearance/qualify_stock.py "$RUNNER_TEMP/qualification" "${{ matrix.name }}" --study "$STUDY"
       - name: Retain the original evidence
         if: always()
         working-directory: ${{ runner.temp }}/qualification
