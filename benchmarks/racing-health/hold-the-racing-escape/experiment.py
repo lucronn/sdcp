@@ -8,7 +8,7 @@ HEALTH = HERE.parent
 PRIOR = HEALTH / "first-contact-on-restart"
 PINS = HEALTH / "paired-refill-route"
 sys.path.insert(0, str(HEALTH / "right-turn-clearance"))
-from race import build_case, read
+from race import read
 from registered_reply import registered_intervention, registered_main
 
 CASES = (
@@ -21,9 +21,16 @@ CASES = (
     "camera-target",
     "camera-clean",
 )
+FRESH = read(HERE / "fresh-roads.json")
+FRESH_CASES = tuple(
+    role + "-" + road for road in FRESH for role in ("selected", "camera")
+)
 
 
 def course(case):
+    road = case.split("-")[1]
+    if road in FRESH:
+        return road, FRESH[road]
     return ("descent1", 160215) if case.endswith("-clean") else ("pair14", 507116)
 
 
@@ -65,7 +72,7 @@ if __name__ == "__main__":
         HERE,
         "pair14",
         507116,
-        CASES,
+        CASES + FRESH_CASES,
         PINS,
         __file__,
         intervention=intervention,

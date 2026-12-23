@@ -1,0 +1,3 @@
+# Eight new roads
+
+The frozen camera notebook improved both familiar roads. Draw eight seeds from its SHA-256 digest, excluding previously registered seeds. Each notebook drives two minutes on every road. Keep all first attempts and permit one repeat per missed clock. Check actual layout hashes against earlier races. Count a fresh qualification only when at least one road's best score improves, combined best scores increase, total crashes do not increase, and every previously clean road finishes cleanly with at least the same score. A qualifying notebook still requires stock-game, save and packaging checks before selection. [Registered seeds](fresh-roads.json) · [Draw](draw_roads.py)
