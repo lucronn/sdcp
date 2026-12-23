@@ -13,7 +13,10 @@ from registered_reply import registered_intervention, registered_main
 
 TARGETS = read(PRIOR / "next-turns.json")
 CASES = tuple(role + "-" + road for road in TARGETS for role in ("selected", "turn"))
-SPEED_ROADS = {"ranked-target": ("pair14", 507116), "ranked-clean": ("descent1", 160215)}
+SPEED_ROADS = {
+    "ranked-target": ("pair14", 507116),
+    "ranked-clean": ("descent1", 160215),
+}
 
 
 def course(case):

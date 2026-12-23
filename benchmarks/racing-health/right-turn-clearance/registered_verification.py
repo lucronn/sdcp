@@ -27,6 +27,17 @@ def rebuild(output, source, kit, study, parent, cases, intervention):
         )
 
 
+def audit_archive(assets, entry, folder, build, study, case):
+    unpack_archive(entry, assets / entry["asset"], folder)
+    for name in ("kit", "player"):
+        (folder / name).symlink_to(build / name, target_is_directory=True)
+    previous = read(folder / "player-audit.json")
+    subprocess.run(
+        [sys.executable, study / "experiment.py", folder, case, "--audit"], check=True
+    )
+    assert read(folder / "player-audit.json") == previous
+
+
 def restore_attempts(assets, output, study, cases):
     manifest = read(study / "archives.json")
     assert set(manifest["first"]) == set(cases)
@@ -35,17 +46,14 @@ def restore_attempts(assets, output, study, cases):
     for group, attempts in manifest.items():
         (output / group).mkdir()
         for case, entry in attempts.items():
-            folder = output / group / case
-            unpack_archive(entry, assets / entry["asset"], folder)
-            build = output / "pins" / case
-            for name in ("kit", "player"):
-                (folder / name).symlink_to(build / name, target_is_directory=True)
-            previous = read(folder / "player-audit.json")
-            subprocess.run(
-                [sys.executable, study / "experiment.py", folder, case, "--audit"],
-                check=True,
+            audit_archive(
+                assets,
+                entry,
+                output / group / case,
+                output / "pins" / case,
+                study,
+                case,
             )
-            assert read(folder / "player-audit.json") == previous
 
 
 def verify_runs(

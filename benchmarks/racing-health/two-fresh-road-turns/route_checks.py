@@ -31,11 +31,11 @@ def ranked(clear, car, prefix, stripe):
 def tiny_layouts():
     # The upper-left corner also exercises clamped moves that reach the same cell.
     cells = {(8, 8): 1, (14, 8): 2, (8, 14): 4, (14, 14): 8}
-    counting = dict(full=0, short=0, blocked_prefix=0)
+    counting = {"full": 0, "short": 0, "blocked_prefix": 0}
     with patch.object(reference, "HORIZON", 2):
         for masks in product(range(16), repeat=2):
 
-            def clear(x, y, t):
+            def clear(x, y, t, masks=masks):
                 return bool(masks[t - 1] & cells.get((x, y), 0))
 
             for prefix in (
@@ -69,9 +69,13 @@ def measured(root, kit):
     for road, record in targets.items():
         race = root / "original" / ("selected-" + road) / (road + "-player")
         packets = {r["frame"]: r for r in parsed(race, "packets.jsonl")}
-        counts = dict(
-            requests=0, without_motion_or_car=0, full=0, short=0, blocked_prefix=0
-        )
+        counts = {
+            "requests": 0,
+            "without_motion_or_car": 0,
+            "full": 0,
+            "short": 0,
+            "blocked_prefix": 0,
+        }
         stop = record["crash_frame"]
         for f in range(stop - 120, stop, 4):
             args = race, packets, agent, f

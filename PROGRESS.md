@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The racer cut median route-search time from 5.65 ms to 0.72 ms
+
+I changed the order the racer checks possible routes. On the 14 turns that needed a search, the whole decision took **2.74 ms instead of 7.33 ms** on the Mac. On Ubuntu it went from **24.25 to 8.01 ms**. All 1,198 steering decisions matched. In two live Linux practices, every one of the 4,792 camera frames matched too. Across both full races, decision CPU fell **4.9% on Mac and 14.8% on Ubuntu**. [Both timing runs](benchmarks/racing-health/two-fresh-road-turns/)
+
+In a separate steering test, I changed one move before each of two practice crashes. A 378-point crash became a **655-point finish** on one road. A 391-point crash became a **648-point finish** on the other. The next test checks whether the driver can spot both opportunities while keeping six clean roads clean. [Watch the 44-second replay](benchmarks/racing-health/two-fresh-road-turns/two-turns.mp4#t=0.1) · [Road-by-road scorecards](benchmarks/racing-health/two-fresh-road-turns/results.json) · [Recordings and notebook](https://github.com/lucronn/sdcp/releases/tag/racing-two-fresh-turns) · [Next portable driver test](https://github.com/lucronn/sdcp/issues/176)
+
 ## Holding a turn for 0.20 seconds took one life from 93 to 328 points
 
 On the fifth life of a practice race, the car steered around an orange obstacle, then turned straight back toward it. I let it hold the escape for one more decision. It reached the two-minute finish with **328 points**. Turning back had ended that life at **93**. On the first life the same change took it from 59 to 85. [Watch the 49-second comparison](benchmarks/racing-health/hold-the-racing-escape/escape.mp4#t=0.1)

@@ -13,10 +13,11 @@ def picture(race, key, agent):
     return agent.track_image(data)
 
 
-def window(race, target, agent, reader):
+def window(race, target, agent, reader, *, last_frame=None):
     images = timeline(parsed(race, "packets.jsonl"))
     result = {}
-    for frame in range(target["frame"] - 4, target["effect"] + 41):
+    end = target["effect"] + 40 if last_frame is None else last_frame
+    for frame in range(target["frame"] - 4, end + 1):
         key = images.get(frame)
         if not key:
             continue

@@ -49,15 +49,15 @@ def register(originals, player, kit):
         assert [moves[i] for i in route["path"][:4]] == queue
         new = [moves[i] for i in route["path"][4:8]]
         first = next(i for i in range(4) if keys[i] != new[i])
-        choices[case] = dict(
-            frame=f,
-            image=d["image"],
-            initial=[turn["tool"], turn["params"]],
-            replacement=["sequence", {"steps": agent.race_key_steps(new)}],
-            original_keys=keys,
-            replacement_keys=new,
-            effect=f + 5 + first,
-        )
+        choices[case] = {
+            "frame": f,
+            "image": d["image"],
+            "initial": [turn["tool"], turn["params"]],
+            "replacement": ["sequence", {"steps": agent.race_key_steps(new)}],
+            "original_keys": keys,
+            "replacement_keys": new,
+            "effect": f + 5 + first,
+        }
     return choices
 
 
