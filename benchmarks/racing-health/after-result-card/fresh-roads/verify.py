@@ -41,10 +41,11 @@ def restore_archives(downloads, output, manifest):
         folder.mkdir()
         for name, item in entries.items():
             unpack_archive(item, downloads / item['asset'], folder / name)
-    mac = manifest['mac']
-    unpack_archive(mac, downloads / mac['asset'], output / 'mac')
-    for role in ('release','trial'):
-        (output / 'mac' / f'mac-{role}').rename(output / f'mac-{role}')
+    if 'mac' in manifest:
+        mac = manifest['mac']
+        unpack_archive(mac, downloads / mac['asset'], output / 'mac')
+        for role in ('release','trial'):
+            (output / 'mac' / f'mac-{role}').rename(output / f'mac-{role}')
     for item in manifest['package'].values():
         path = downloads / item['asset']
         with path.open('rb') as stream:

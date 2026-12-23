@@ -6,6 +6,8 @@
 
 Running practice locally? [Sync your workspace to the selected notebook](benchmarks/submission-output/selected-notebook/).
 
+**The wider turn bought 3.35 seconds.** On one road, staying on the green scoring stripe raised the car’s best score from **260 to 396**. On another, it took a wider turn at **38% health**. By 75.8 seconds it had **92% health** and stayed on the stripe. It crashed again at 84.05 seconds, 3.35 seconds later than in the previous trial. Its best score was **237**. The current driver took the wider turn and scored **417**. [Watch both decisions](https://lucronn.github.io/sdcp/#replay-332a2b7ffd3188d5) · [Four-road results](benchmarks/racing-health/stripe-time-by-health/)
+
 **One steering limit gained 136 points on one road and lost 180 on another.** I tested a driver that would give up at most half its next steering interval to avoid the edge of an obstacle. On one road it kept a car with 83% health on the scoring stripe and reached **396 points with one crash**, up from **260 with two**. On another it made the same choice with 38% health. That car crashed again. Its best score fell from **417 to 237**. I kept the previous contest download. [Watch the paired cameras](https://lucronn.github.io/sdcp/#replay-4c67f61a71cec76e) · [All 24 measured roads](benchmarks/racing-health/cap-stripe-time/)
 
 **Waiting fixed one road and cost 180 points on another.** Waiting for a second matching crash score recovered a 374-point finish on a familiar road. On 16 new roads it tied 15 and lost the other. I kept the driver that changes its line after one crash. [Watch the paired races](https://lucronn.github.io/sdcp/#replay-6fd42c358261550a) · [All 23 roads](benchmarks/racing-health/confirm-the-crash/)

@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The wider turn bought 3.35 seconds
+
+On one road, staying on the green scoring stripe raised the car’s best score from **260 to 396**. On another, it took a wider turn at **38% health**. By 75.8 seconds it had **92% health** and stayed on the stripe. It crashed again at 84.05 seconds, 3.35 seconds later than in the previous trial. Its best score was **237**. The current driver took the wider turn and scored **417**. [Watch both decisions](benchmarks/racing-health/stripe-time-by-health/health-escape.mp4#t=0.1)
+
+The other two roads tied. I kept the current contest download. All four roads were familiar. The next test is whether the distance to the next visible obstacle distinguishes the turn where staying on the stripe helped from the one where it cost 180 points. [Four-road measurements](benchmarks/racing-health/stripe-time-by-health/results.json) · [Original races](https://github.com/lucronn/sdcp/releases/tag/racing-half-health-pilot)
+
 ## One steering limit gained 136 points on one road and lost 180 on another
 
 I tested a driver that would give up at most half its next steering interval to avoid the edge of an obstacle. On one road it kept a car with 83% health on the scoring stripe and reached **396 points with one crash**, up from **260 with two**. On another it made the same choice with 38% health. That car crashed again. Its best score fell from **417 to 237**. [Watch the three steering decisions](benchmarks/racing-health/cap-stripe-time/stripe-budget.mp4#t=0.1)
