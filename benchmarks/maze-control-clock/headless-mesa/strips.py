@@ -1,6 +1,7 @@
 """Keep every exact 1600 × 40 score strip and the original decision timestamps."""
 
 from argparse import ArgumentParser
+from contextlib import contextmanager
 from hashlib import sha256
 from io import BytesIO
 import json
@@ -11,33 +12,61 @@ from zipfile import Path as ZipPath, ZipFile, ZipInfo, ZIP_DEFLATED
 
 from PIL import Image
 
-from camera import original_panels, read_panel, read_timeline
+from camera import original_panels, read_panel, read_timeline, score_panel
 
 RECEIPTS = ("turns.jsonl", "practice.json", "gga_run_details.json")
 
 
-def build(folder, output):
-    with TemporaryDirectory(dir=output.parent) as directory:
+class StripWriter:
+    def __init__(self, archive):
+        self.archive = archive
+        self.index = {}
+        self.unique = set()
+
+    def add(self, name, data):
+        self.archive.writestr(ZipInfo(name), data, compress_type=ZIP_DEFLATED)
+
+    def panel(self, picture, panel):
+        key = sha256(panel.tobytes()).hexdigest()
+        self.index[picture] = key
+        if key not in self.unique:
+            stream = BytesIO()
+            panel.save(stream, format="PNG")
+            self.add(f"strips/{key}.png", stream.getvalue())
+            self.unique.add(key)
+
+    def jpeg(self, data):
+        picture = sha256(data).hexdigest()
+        if picture not in self.index:
+            self.panel(picture, score_panel(data))
+
+    def finish(self, folder):
+        receipt = json.loads((folder / "practice.json").read_bytes())
+        with (folder / "turns.jsonl").open() as log:
+            pictures = [json.loads(line)["image_sha256"] for line in log]
+        if len(pictures) != receipt["steps"] or not self.index.keys() >= set(pictures):
+            raise ValueError("The recorded decision pictures and receipts are incomplete")
+        self.add("strip-index.json", json.dumps(self.index, sort_keys=True, separators=(",", ":")))
+        for name in RECEIPTS:
+            self.add(name, (folder / name).read_bytes())
+
+
+@contextmanager
+def write_strips(folder, output, scratch):
+    with TemporaryDirectory(dir=scratch) as directory:
         temporary = Path(directory) / "strips.zip"
         with ZipFile(temporary, "w") as archive:
-            def add(name, data):
-                archive.writestr(ZipInfo(name), data, compress_type=ZIP_DEFLATED)
-
-            index = {}
-            unique = set()
-            for picture, panel in original_panels(folder):
-                key = sha256(panel.tobytes()).hexdigest()
-                index[picture] = key
-                if key not in unique:
-                    unique.add(key)
-                    stream = BytesIO()
-                    panel.save(stream, format="PNG")
-                    add(f"strips/{key}.png", stream.getvalue())
-            add("strip-index.json", json.dumps(index, sort_keys=True, separators=(",", ":")))
-            for name in RECEIPTS:
-                add(name, (folder / name).read_bytes())
+            writer = StripWriter(archive)
+            yield writer
+            writer.finish(folder)
         temporary.replace(output)
-    return {"original_jpegs": len(index), "different_strips": len(unique), "zip_bytes": output.stat().st_size}
+
+
+def build(folder, output):
+    with write_strips(folder, output, output.parent) as writer:
+        for picture, panel in original_panels(folder):
+            writer.panel(picture, panel)
+    return {"original_jpegs": len(writer.index), "different_strips": len(writer.unique), "zip_bytes": output.stat().st_size}
 
 
 def read_strips(source, path, endpoints):
@@ -69,5 +98,5 @@ if __name__ == "__main__":
     if args.command == "build":
         result = build(args.camera, args.zip)
     else:
-        result = read_strips(args.source.resolve(), args.zip, {"full": 600})
+        result = read_strips(args.source.resolve(), args.zip, None)
     print(json.dumps(result, indent=2))

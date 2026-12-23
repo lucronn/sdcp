@@ -12,16 +12,20 @@ from PIL import Image
 HERE = Path(__file__).resolve().parent
 
 
+def score_panel(raw):
+    with Image.open(BytesIO(raw)) as image:
+        if image.size != (1600, 1000):
+            raise ValueError(f"Unexpected picture size {image.size}")
+        return image.crop((0, 0, 1600, 40)).convert("RGB")
+
+
 def original_panels(folder):
     for path in sorted((folder / "decision-pictures").iterdir()):
         raw = path.read_bytes()
         checksum = sha256(raw).hexdigest()
         if checksum != path.stem:
             raise ValueError(f"Damaged picture {path.name}")
-        with Image.open(BytesIO(raw)) as image:
-            if image.size != (1600, 1000):
-                raise ValueError(f"Unexpected picture size {image.size}")
-            yield checksum, image.crop((0, 0, 1600, 40)).convert("RGB")
+        yield checksum, score_panel(raw)
 
 
 def read_panel(panel):
@@ -46,12 +50,13 @@ def read_camera(source, folder, endpoints, *, expected_crops=None):
 def read_timeline(source, folder, endpoints, pictures):
     practice = json.loads((folder / "practice.json").read_bytes())
     release = json.loads((HERE.parents[1] / "first-person-maze/opening-bounds/stock-clock/inputs.json").read_bytes())
-    assert practice["game"] == "blarglike" and practice["seed"] == 1899057164
+    assert practice["game"] == "blarglike"
     assert practice["notebook_sha256"] == release["notebook"]
     assert sha256((source / "agent.py").read_bytes()).hexdigest() == practice["source_sha256"]
     details = json.loads((folder / "gga_run_details.json").read_bytes())["per_game_results"]
     game, = details
     assert game["game_id"] == practice["game"] and game["elapsed_s"] == practice["game_s"]
+    assert game["seed"] == practice["seed"]
     improvements = []
     previous = None
     accepted = different = pictured = count = 0
@@ -75,8 +80,10 @@ def read_timeline(source, folder, endpoints, pictures):
                                          "picture_pair": [previous[1], row["image_sha256"]]})
             previous = (value, row["image_sha256"])
             last_frame = frame
-    if count != practice["steps"] or not improvements:
-        raise ValueError("Missing decisions or confirmed scores")
+    if count != practice["steps"]:
+        raise ValueError("Missing decisions")
+    if endpoints is None:
+        endpoints = {"full": game["elapsed_s"]}
     points = {}
     for name, end in endpoints.items():
         if not 0 < end <= game["elapsed_s"]:

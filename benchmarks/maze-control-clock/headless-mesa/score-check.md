@@ -16,3 +16,25 @@ Download the score ZIP and the released practice source. From this directory run
 ```sh
 python strips.py read UNPACKED_PRACTICE_SOURCE mac-score-strips.zip
 ```
+
+### The same recording on Linux
+
+Two native Linux hosts repeated the Mac test with the same downloads. All twelve pairs across the three hosts returned identical scores and frame numbers. Times cover reading and checking the recording after download and extraction. [Registered Linux test](https://github.com/lucronn/sdcp/issues/94#issuecomment-7976317501) · [Both Linux runs](https://github.com/lucronn/sdcp/actions/runs/51227669172)
+
+| Host | Full camera | Score strips | Speedup |
+| --- | ---: | ---: | ---: |
+| [Mac M4](score-timing.json) | 10.72 s | 0.94 s | 11.4× |
+| [x86-64 Linux](score-timing-x86_64.json) | 16.89 s | 1.59 s | 10.6× |
+| [ARM64 Linux](score-timing-aarch64.json) | 18.74 s | 2.09 s | 9.0× |
+
+### Recording the score during play
+
+A fresh one-minute Mac run wrote the scoreboard directly to a **1.43 MB ZIP**. The 237 distinct full JPEGs for those decisions occupied **108.5 MB** in the independent recording. The direct recorder kept the standard practice diagnostics and wrote no full decision-picture directory. All 299 decision pictures and commands matched the earlier game. Every crop matched the source JPEG pixels, including the two readings of **120 points on floor 8**. [Capture and directory inventory](live-score-minute.json) · [Download the minute](https://github.com/lucronn/sdcp/releases/download/headless-maze-clock/live-score-minute.zip)
+
+All 299 replies were accepted. Seven landed one game frame (50 ms) earlier or later than in the earlier run, first seen at decision frame 72. The strict comparison of input timing therefore failed. [Registered test](https://github.com/lucronn/sdcp/issues/94#issuecomment-7976380499) · [Comparison code](live_capture.py)
+
+From the public repository root, use the staged practice kit and a new output directory. The capture command writes `RUN/score-strips.zip` after the organizer has saved the full decision log and game receipts. [Capture command](../../flight-closing/stock-clock/capture.py)
+
+```sh
+python benchmarks/flight-closing/stock-clock/capture.py STAGE RUN --game blarglike --minutes 1 --score-strips-only
+```
