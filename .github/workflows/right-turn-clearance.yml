@@ -5,7 +5,7 @@ on:
       study:
         description: Registered racing experiment
         type: choice
-        options: [right-turn-clearance, sideways-before-crash, refill-reach]
+        options: [right-turn-clearance, sideways-before-crash, refill-reach, first-contact-on-restart]
         default: right-turn-clearance
       cases:
         description: JSON array of cases (empty runs every case in the study)
@@ -18,7 +18,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        name: ${{ fromJSON(inputs.cases || (inputs.study == 'refill-reach' && '["control","first-leading","first-trailing","second-leading","second-trailing"]' || inputs.study == 'sideways-before-crash' && '["control","first-life","second-life"]' || '["control","life1-early","life1-double","life1-triple","life2-early","life2-double","life2-triple"]')) }}
+        name: ${{ fromJSON(inputs.cases || (inputs.study == 'first-contact-on-restart' && '["control","first","fifth"]' || inputs.study == 'refill-reach' && '["control","first-leading","first-trailing","second-leading","second-trailing"]' || inputs.study == 'sideways-before-crash' && '["control","first-life","second-life"]' || '["control","life1-early","life1-double","life1-triple","life2-early","life2-double","life2-triple"]')) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 23
     steps:
@@ -33,6 +33,8 @@ jobs:
             /benchmarks/racing-health/right-turn-clearance/
             /benchmarks/racing-health/sideways-before-crash/
             /benchmarks/racing-health/refill-reach/
+            /benchmarks/racing-health/first-contact-on-restart/
+            /benchmarks/racing-health/paired-refill-route/release.json
             /benchmarks/racing-health/narrow-edge-width/release.json
             /benchmarks/racing-health/return-reserve/
             /benchmarks/racing-health/steering-timeline/observe.py
@@ -53,8 +55,11 @@ jobs:
       - name: Play and independently replay the registered races
         env:
           CASE: ${{ matrix.name }}
-          RUNNER: ${{ inputs.study == 'refill-reach' && 'refill-reach/experiment.py' || inputs.study == 'sideways-before-crash' && 'sideways-before-crash/experiment.py' || 'right-turn-clearance/race.py' }}
-        run: python -u "benchmarks/racing-health/$RUNNER" "$RUNNER_TEMP/recording" "$CASE"
+          STUDY: ${{ inputs.study }}
+        run: |
+          runner=experiment.py
+          if [ "$STUDY" = right-turn-clearance ]; then runner=race.py; fi
+          python -u "benchmarks/racing-health/$STUDY/$runner" "$RUNNER_TEMP/recording" "$CASE"
       - name: Pack the original pictures, controls and score rows
         if: always()
         env:
