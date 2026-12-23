@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Which river pictures can the player skip?
+
+The revised Frogger reader skipped **380 JPEG decodes** and reproduced all **1,344 moves** on the original three courses on both hosts. Ubuntu decision CPU fell 7.2%, 0.7% and 3.0% on May, July and August. Mac CPU rose 13.2% on May. The release keeps its current reader. [Raw timings and source](https://github.com/lucronn/sdcp/tree/main/benchmarks/moving-lanes/transfer/defer-earlier-picture) · [Two live crossings, four stock games and both saves](https://github.com/lucronn/sdcp/blob/main/benchmarks/moving-lanes/transfer/defer-earlier-picture/qualification.json)
+
+On two fresh Ubuntu layouts both players crossed in **9.25 game seconds**, with all 596 pictures matching per pair. The revised notebook passed 696 installed tests and both input layouts. Its 596 controls and decision pictures across the four standard games matched the release. [Optional trial notebook and original native records](https://github.com/lucronn/sdcp/releases/tag/river-earlier-picture-trial)
+
 ## Where 30 game seconds go on Linux
 
 On x86-64 Ubuntu, 30 seconds of maze play took **61.9 real seconds**. The organizer spent **51.1 seconds waiting for Chromium to deliver pictures**. Switching off Chrome’s frame-rate limit took 63.4 seconds. Across 16 runs of the maze and the space game, all 4,768 paired camera pictures matched. The new setting missed the 10% speed target in both games on both hosts. [Both hosts’ clocks and verified controls](https://github.com/lucronn/sdcp/tree/main/benchmarks/maze-control-clock/frame-pacing) · [Original cameras and run records](https://github.com/lucronn/sdcp/releases/tag/stock-game-frame-pacing) [Watch the game cameras](benchmarks/maze-control-clock/frame-pacing/two-game-clocks.mp4#t=0.1)
