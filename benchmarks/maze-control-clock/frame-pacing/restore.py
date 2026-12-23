@@ -48,10 +48,15 @@ def restore(root, stage_path=None, trial="frame-limit"):
     with TemporaryDirectory(dir=root) as tmp:
         subprocess.run(["tar", "--zstd", "-xf", archive, "-C", tmp], check=True)
         for arch in HOSTS:
-            raw = Path(tmp)/arch
+            raw = Path(tmp) / "play" / arch if trial == "draw-stages" else Path(tmp) / arch
             native = study(stage_path, raw, verify=True, trial=trial)
             if native != read(folder / f"{arch}.json") or details(raw) != read(folder / f"{arch}-details.json"):
                 raise ValueError(f"Published timings or camera comparisons differ for {arch}")
+            if trial == "draw-stages":
+                sys.path.insert(0, str(folder))
+                from event_report import report
+                if report(Path(tmp) / "probe" / arch, raw, stage_path) != read(folder / f"{arch}-events.json"):
+                    raise ValueError(f"Published screencast event clocks or comparison differs for {arch}")
             print(arch, "original clocks, controls and delivered pictures verified", flush=True)
 
 

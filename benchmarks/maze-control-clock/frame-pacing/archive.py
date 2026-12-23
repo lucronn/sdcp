@@ -29,19 +29,20 @@ def file_order(folder):
     return [*sorted(p for p in folder.rglob("*") if p.is_file() and p not in stored), *pictures]
 
 
-def pack(originals, output):
+def pack(originals, output, *, with_probes=False):
     if output.exists():
         raise FileExistsError(output)
     count = shared = saved = 0
     first = {}
+    groups = [Path(study) / host for study in ("play", "probe") for host in HOSTS] if with_probes else HOSTS
     with TemporaryDirectory(dir=output.parent) as temporary:
         pending = Path(temporary)/"two-hosts.tar.zst"
         with pending.open("wb") as file, subprocess.Popen(["zstd","-q","-3","--long=23","-T1","-c"],
                 stdin=subprocess.PIPE, stdout=file) as process:
             try:
                 with tarfile.open(fileobj=process.stdin,mode="w|") as archive:
-                    for host in HOSTS:
-                        folder = originals/host
+                    for group in groups:
+                        folder = originals/group
                         for path in file_order(folder):
                             name = path.relative_to(originals).as_posix()
                             entry = tarfile.TarInfo(name)
@@ -70,7 +71,7 @@ def pack(originals, output):
         restored = Path(temporary)/"restored"
         restored.mkdir()
         subprocess.run(["tar","--zstd","-xf",pending,"-C",restored],check=True)
-        before = {p.relative_to(originals) for host in HOSTS for p in (originals/host).rglob("*") if p.is_file()}
+        before = {p.relative_to(originals) for group in groups for p in (originals/group).rglob("*") if p.is_file()}
         after = {p.relative_to(restored) for p in restored.rglob("*") if p.is_file()}
         if after != before or len(after) != count:
             raise ValueError("Restored file inventory differs")
@@ -88,5 +89,6 @@ if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("originals",type=Path)
     parser.add_argument("output",type=Path)
+    parser.add_argument("--with-probes", action="store_true")
     args=parser.parse_args()
-    print(json.dumps(pack(args.originals,args.output),indent=2))
+    print(json.dumps(pack(args.originals,args.output,with_probes=args.with_probes),indent=2))
