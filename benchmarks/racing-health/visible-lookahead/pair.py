@@ -56,6 +56,15 @@ def role_report(root, road, role, *, audit=False, study=STUDY, courses=COURSES):
     save(root/(role+('-audit.json' if audit else '-result.json')), row)
 
 
+def check_player(root, role, identity):
+    book = root/(role+'.ipynb')
+    assert sha256(book.read_bytes()).hexdigest() == identity['notebook']
+    assert sha256((root/role/'agent.py').read_bytes()).hexdigest() == identity['agent']
+    cell, = [c for c in read(book)['cells'] if c['id']=='native-helpers']
+    subprocess.run([sys.executable,'-c',''.join(cell['source'])+'\nassert all(results.values())'],
+                   cwd=root/role, check=True)
+
+
 def build(root, study=STUDY):
     frozen = read(BENCH/'maze-control-clock/frame-pacing/draw-stages/inputs.json')
     stage(root, notebook_release=frozen)
@@ -68,31 +77,28 @@ def build(root, study=STUDY):
     subprocess.run([sys.executable,'build_submission.py',root/'trial.ipynb'], cwd=trial, check=True)
     builds = read(study/'builds.json')
     for role in ('release','trial'):
-        book = root/(role+'.ipynb')
-        assert sha256(book.read_bytes()).hexdigest() == builds[role]['notebook']
-        assert sha256((root/role/'agent.py').read_bytes()).hexdigest() == builds[role]['agent']
-        cell, = [c for c in read(book)['cells'] if c['id']=='native-helpers']
-        subprocess.run([sys.executable,'-c',''.join(cell['source'])+'\nassert all(results.values())'],
-                       cwd=root/role, check=True)
+        check_player(root, role, builds[role])
 
 
-def capture(root, road, *, study=STUDY, courses=COURSES, runner=__file__, audit=False):
-    build(root, study)
-    first = courses[road][2]
-    order = [first, 'release' if first == 'trial' else 'trial']
+def capture(root, road, *, study=STUDY, courses=COURSES, runner=__file__, audit=False, builder=build, order=None):
+    builder(root, study)
+    if order is None:
+        first = courses[road][2]
+        order = [first, 'release' if first == 'trial' else 'trial']
     for role in order:
         with (root/(road+'-'+role+'.log')).open('x') as log:
             subprocess.run([sys.executable,runner,root,road,'--play',role], stdout=log,
                            stderr=subprocess.STDOUT, check=True)
     for role in order:
         subprocess.run([sys.executable,runner,root,road,'--audit' if audit else '--verify',role], check=True)
-    left = root/(road+'-release')/'pictures'
-    for right in (root/(road+'-trial')/'pictures').glob('*.jpg'):
-        same = left/right.name
-        if same.is_file() and same.read_bytes()==right.read_bytes():
-            tmp = right.with_suffix('.link')
-            os.link(same,tmp)
-            tmp.replace(right)
+    seen = {}
+    for role in order:
+        for picture in (root/(road+'-'+role)/'pictures').glob('*.jpg'):
+            prior = seen.setdefault(picture.name, picture)
+            if prior != picture and prior.read_bytes() == picture.read_bytes():
+                tmp = picture.with_suffix('.link')
+                os.link(prior, tmp)
+                tmp.replace(picture)
     kit_hashes = read(BENCH/'submission-output/public-roster/hosted-linux/inputs.json')['files']
     assert all(sha256((root/'kit'/n).read_bytes()).hexdigest()==v for n,v in kit_hashes.items())
     save(root/'host.json',dict(os=platform.system(), machine=platform.machine(), order=order,

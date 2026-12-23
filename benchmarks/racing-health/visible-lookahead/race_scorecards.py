@@ -8,7 +8,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'successive-obstacl
 from cards import cards
 
 
-def audited_roads(root, labels, study, courses):
+def audited_roads(root, labels, study, courses, roles=('release','trial')):
     roads={}
     used=set()
     builds=read(study/'builds.json')
@@ -18,7 +18,8 @@ def audited_roads(root, labels, study, courses):
         assert host['os']=='Linux' and host['machine']=='x86_64' and host['order'][0]==first
         assert host['stage']['verified_files']==102 and host['stage']['notebook']==builds['release']['notebook']
         pair=roads[road]={}
-        for role in ('release','trial'):
+        assert sorted(host['order']) == sorted(roles)
+        for role in roles:
             row=read(folder/(role+'-audit.json'))
             path=folder/(road+'-'+role)
             receipt=read(path/'practice.json')
@@ -46,6 +47,6 @@ def audited_roads(root, labels, study, courses):
             pair[role]=dict(seconds=seconds,best=max([row['hud_best'],*pictured]),crashes=row['crashes'],cards=pictured,
                 final=row['final'],crash_frames=row['crash_frames'],complete=row['complete'],controls=row['matched'],
                 camera_frames=row['camera_frames'],missing=missing,layout=row['layout'])
-        assert pair['trial']['layout']==pair['release']['layout']
+        assert len({row['layout'] for row in pair.values()})==1
     assert used==set(labels)
     return roads

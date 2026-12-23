@@ -1,0 +1,17 @@
+--- a/agent.py
++++ b/agent.py
+@@ -497,0 +498,6 @@
++def racing_refill_need(health):
++    """Discount elective detours when the tank has room for fewer than two refills."""
++    missing = 1 - health
++    return missing * min(1., 2 * missing)
++
++
+@@ -519,0 +526 @@
++    healing_bonus = 3 * racing_refill_need(health) if health < .85 else 0.
+@@ -534 +541 @@
+-            healing = 3 * (1 - health) if health < .85 and pickups.crop(box).getbbox() else 0.
++            healing = healing_bonus if healing_bonus and pickups.crop(box).getbbox() else 0.
+@@ -633 +640 @@
+-    healing_bonus = 9 * (1 - health)
++    healing_bonus = 9 * racing_refill_need(health)
