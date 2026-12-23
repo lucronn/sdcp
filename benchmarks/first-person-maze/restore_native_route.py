@@ -7,7 +7,7 @@ import subprocess
 import sys
 import tarfile
 
-from ubuntu_maze import HERE, prepare
+from ubuntu_maze import FULL_COURSES, HERE, prepare
 
 
 def restore(root, player, course):
@@ -36,6 +36,6 @@ if __name__ == "__main__":
     cli = ArgumentParser(description=__doc__)
     cli.add_argument("root", type=Path)
     cli.add_argument("player")
-    cli.add_argument("course", choices=("a", "b", "c", "k", "l"))
+    cli.add_argument("course", choices=FULL_COURSES)
     args = cli.parse_args()
     restore(args.root.resolve(), args.player, args.course)

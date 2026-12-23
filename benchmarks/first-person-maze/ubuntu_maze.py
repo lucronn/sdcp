@@ -13,6 +13,7 @@ from stage import CASES, stage
 HERE = Path(__file__).resolve().parent
 PREPARE = HERE.parent / "submission-output/public-roster/hosted-linux/prepare.py"
 CLOCKS = {"c": 3, "h": 4}
+FULL_COURSES = ("a", "b", "c", "k", "l", "m")
 
 
 def prepare(root, player="result-screen"):
@@ -65,7 +66,7 @@ if __name__ == "__main__":
     cli = ArgumentParser(description=__doc__)
     cli.add_argument("root", type=Path)
     cli.add_argument("--player", choices=("result-screen", "nearer-wall", "returning-width", "center-doorway", "floor-crop", "doorway-floor-crop", "opening-bounds", "sloping-doorway", "exhausted-map", "repeated-corridor"), default="result-screen")
-    cli.add_argument("--ten-minute-course", "--original", dest="course", choices=("a", "b", "c", "k", "l"),
+    cli.add_argument("--ten-minute-course", "--original", dest="course", choices=FULL_COURSES,
                      help="Play one full ten-minute clock")
     args = cli.parse_args()
     play(args.root.resolve(), args.player, args.course)
