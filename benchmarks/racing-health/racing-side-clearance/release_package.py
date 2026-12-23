@@ -48,7 +48,11 @@ def package(source, kit, root, *, study=HERE, patch_name='planner.patch', test_p
     subprocess.run([sys.executable,'build_submission.py',book],cwd=installed,check=True)
     assert digest(book)==trial['notebook']
     helpers,=[c for c in read(book)['cells'] if c['id']=='native-helpers']
-    subprocess.run([sys.executable,'-c',''.join(helpers['source'])+'\nassert len(results)==6 and all(results.values())'],cwd=installed,check=True)
+    expected_helpers={'jpeg_rows_v1.so','change_grid_v1.so','mask_windows_v1.so',
+                      'clear_search_v1.so','merge_board_v1.so','race_resize_v1.so'}
+    expected_helpers.update(trial.get('additional_native_helpers', []))
+    verify=f'\nassert set(results)=={expected_helpers!r} and all(results.values())'
+    subprocess.run([sys.executable,'-c',''.join(helpers['source'])+verify],cwd=installed,check=True)
     result=subprocess.run([sys.executable,'-m','unittest','discover','-s','tests'],cwd=installed,
             env={**os.environ,'PYTHONPATH':str(kit)},stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
     (root/'installed-tests.txt').write_text(result.stdout)
@@ -57,7 +61,7 @@ def package(source, kit, root, *, study=HERE, patch_name='planner.patch', test_p
     assert count and 'skipped' not in result.stdout and result.stdout.rstrip().endswith('OK')
     record=dict(parent=pins['source'],source=digest(archive),notebook=digest(book),agent=digest(installed/'agent.py'),
                 installed_tests=int(count[1]),native_helpers=sorted(p.name for p in installed.glob('*.so')))
-    assert len(record['native_helpers'])==6
+    assert set(record['native_helpers'])==expected_helpers
     save(root/'package.json',record)
     return record
 

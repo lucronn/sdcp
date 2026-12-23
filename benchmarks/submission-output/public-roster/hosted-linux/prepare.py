@@ -46,15 +46,16 @@ def stage(root, local_archive=None, *, notebook_release=None, keep_source_archiv
     pins = json.loads((HERE / "inputs.json").read_bytes())
     if notebook_release is not None:
         pins.update({key: notebook_release[key] for key in ("release", "notebook", "source")})
+    assets = notebook_release or {}
     root.mkdir(parents=True, exist_ok=False)
     stage_kit(root / "kit", pins, local_archive)
     release = (
         "https://github.com/lucronn/sdcp/releases/download/" + pins["release"] + "/"
     )
     book = root / "sdcp-contest.ipynb"
-    book.write_bytes(verified(fetch(release + book.name), pins["notebook"], book.name))
+    book.write_bytes(verified(fetch(release + assets.get("notebook_asset", book.name)), pins["notebook"], book.name))
     package = verified(
-        fetch(release + "practice-source.tar.gz"),
+        fetch(release + assets.get("source_asset", "practice-source.tar.gz")),
         pins["source"],
         "practice-source.tar.gz",
     )

@@ -1,5 +1,11 @@
 name: Play two independent Reversi opponents
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      lookahead:
+        description: Compare the bounded search and previous practice player on both boards and a fresh seed
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -9,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        course: [fixed_depth, full_window]
+        course: ${{ fromJSON(inputs.lookahead && '["fixed_depth","full_window","fixed_fresh"]' || '["fixed_depth","full_window"]') }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -31,7 +37,11 @@ jobs:
       - name: Play and check the original camera frames
         env:
           COURSE: ${{ matrix.course }}
-        run: python -u benchmarks/disc-placement/fixed-depth/hosted.py "$RUNNER_TEMP/matches" "$COURSE"
+          LOOKAHEAD: ${{ inputs.lookahead }}
+        run: |
+          args=()
+          if [[ "$LOOKAHEAD" == "true" ]]; then args+=(--lookahead); fi
+          python -u benchmarks/disc-placement/fixed-depth/hosted.py "$RUNNER_TEMP/matches" "$COURSE" "${args[@]}"
       - name: Pack the two original camera records
         if: always()
         run: tar --zstd --exclude='*/notebook' --exclude='*/opening' -cf "$RUNNER_TEMP/cameras.tar.zst" -C "$RUNNER_TEMP/matches" evidence
