@@ -2,6 +2,7 @@
 from argparse import ArgumentParser
 from hashlib import sha256
 import json
+from math import ulp
 from pathlib import Path
 import sys
 from unittest.mock import patch
@@ -130,7 +131,16 @@ def inspect(source, notebook, old, new, ocr):
             or sha256(notebook.read_bytes()).hexdigest() != trial["notebook"]):
         raise ValueError("Camera or candidate differs from the registered builds")
     looks, route = probe_trace(source, notebook, new, packets, turns)
-    if route != read(new.parent / (new.name + "-route.json")):
+    native = read(new.parent / (new.name + "-route.json"))
+    comparable = route.copy()
+    # Projection fits use platform linear algebra. Only the final rounding of these
+    # three floating diagnostics can differ. All controls, positions and images stay exact.
+    for field in ("pictured_initial_opening_width", "corridor_width_from_wall_planes", "last_speed"):
+        actual, recorded = comparable.get(field), native.get(field)
+        if (isinstance(actual, float) and isinstance(recorded, float)
+                and abs(actual-recorded) <= 4*max(ulp(actual), ulp(recorded))):
+            comparable[field] = recorded
+    if comparable != native:
         raise ValueError("Full source replay differs from the native worker's route")
     return {"baseline":baseline, "trial":trial, "same_opening":baseline["opening"] == trial["opening"],
             "comparison":compare(old, new), "original_moves_reproduced":route["matching_decisions"],

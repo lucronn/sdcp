@@ -16,13 +16,13 @@ CLOCKS = {"c": 3, "h": 4}
 FULL_COURSES = ("a", "b", "c", "k", "l", "m")
 
 
-def prepare(root, player="result-screen"):
+def prepare(root, player="result-screen", *, local_archive=None):
     study = HERE / player
     config = json.loads((study / "practice.json").read_bytes())
     expected = json.loads((study / "builds.json").read_bytes())["trial"]
     package = root / "organizer"
     pins = {"release": config["parent"], "source": config["source"], "notebook": config["notebook"]}
-    runpy.run_path(str(PREPARE))["stage"](package, notebook_release=pins)
+    runpy.run_path(str(PREPARE))["stage"](package, local_archive, notebook_release=pins)
     source = package / "source"
     for patch in [*config.get("prerequisite_patches", ()), "reader.patch"]:
         subprocess.run(["patch", "-p1", "-i", (study / patch).resolve()], cwd=source, check=True)

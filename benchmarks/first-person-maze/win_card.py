@@ -28,6 +28,15 @@ def visible_card(crop):
     return len(bands)==3 and all(len(b)>=5 for b in bands) and rows[0]>crop.height*.32 and rows[-1]<crop.height*.72
 
 
+def printed_clock(caption, label):
+    # The original timer prints the integer milliseconds after a colon without padding.
+    match = re.search(label + r"\s*:\s*(\d{1,3})\s*:\s*([0-5]\d)\s*(?::\s*(\d{1,3})|\.\s*(\d{3}))(?![\d:.])", caption)
+    if not match:
+        return None
+    minutes, seconds, integer_ms, decimal_ms = match.groups()
+    return f"{minutes}:{seconds}:{(integer_ms or decimal_ms).zfill(3)}"
+
+
 def check(game, reader):
     _, turns, _, frames=journal(game)
     @lru_cache(maxsize=512)
@@ -64,11 +73,11 @@ def check(game, reader):
         lines=json.loads(subprocess.check_output([reader,path]))
     result["printed_lines"]=lines
     caption=" ".join(lines).lower()
-    clock=re.search(r"time\s*:\s*(\d{1,3})\s*:\s*(\d{2})\s*[:.]\s*(\d{3})",caption)
-    high=re.search(r"high\s*score\s*:\s*(\d{1,3})\s*:\s*(\d{2})\s*[:.]\s*(\d{3})",caption)
+    clock=printed_clock(caption,r"\btime")
+    high=printed_clock(caption,r"\bhigh\s*score")
     if clock and high:
-        result["printed_time"]=":".join(clock.groups())
-        result["printed_high_score"]=":".join(high.groups())
+        result["printed_time"]=clock
+        result["printed_high_score"]=high
     # Require a near green face immediately before the printed result. A distant
     # sighting earlier in the game cannot establish arrival on its own.
     contact=(last_green is not None and first["seconds"]-last_green["seconds"]<=.30

@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## A sideways step finishes the May maze
+
+The released player timed out after ten minutes. At 10.2 seconds the trial took a 0.15-second step left. The opening moved 158 pixels across the camera, the center cleared, and it walked through. The game printed **4:18.900** at the finish. July stayed at **3:28.550**. February also finished, **39.75 seconds slower**. All three Ubuntu games delivered 2,999 of 2,999 decisions and sent zero controls after the result. [Original scores and controls](https://github.com/lucronn/sdcp/tree/main/benchmarks/first-person-maze/passage-closures) · [Watch the two cameras](benchmarks/first-person-maze/passage-closures/may-passage.mp4#t=0.1)
+
 ## Which river pictures can the player skip?
 
 The revised Frogger reader skipped **380 JPEG decodes** and reproduced all **1,344 moves** on the original three courses on both hosts. Ubuntu decision CPU fell 7.2%, 0.7% and 3.0% on May, July and August. Mac CPU rose 13.2% on May. The release keeps its current reader. [Raw timings and source](https://github.com/lucronn/sdcp/tree/main/benchmarks/moving-lanes/transfer/defer-earlier-picture) · [Two live crossings, four stock games and both saves](https://github.com/lucronn/sdcp/blob/main/benchmarks/moving-lanes/transfer/defer-earlier-picture/qualification.json)
