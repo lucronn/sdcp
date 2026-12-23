@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Playing Reversi with 15 squares out of view
+
+The previous player waited for all 64 squares and made no moves. With the same 49 square centers in view, the revised player placed **21 black discs**. Every click had a visible capture line, and every one flipped a disc in the recording. It stopped when the camera showed **30 black, 9 white and no legal capture it could see**. [Watch the first flip and both players](benchmarks/disc-placement/visible-brackets/visible-captures.mp4#t=0.1)
+
+With the full board back in view, it won **56–8** again. It also chose the same action on all 299 recorded turns from the earlier full game. [Original cameras, controls and scorecards](https://github.com/lucronn/sdcp/tree/main/benchmarks/disc-placement/visible-brackets) · [Two fresh camera sizes](https://github.com/lucronn/sdcp/issues/166)
+
 ## A full Reversi game in 18 seconds
 
 I gave both players the same opening and the same instructions. The released contest notebook sat at **2–2**. The revised player read the board, played black and won **56–8 in 18.3 game seconds**. The recording shows every disc it placed. I checked all **60 moves** against the original camera frames. [Watch both boards](benchmarks/disc-placement/reversi.mp4#t=0.1)

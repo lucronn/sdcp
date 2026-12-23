@@ -17,10 +17,10 @@ FILES=('practice.json','pictures.json','turns.jsonl','gga_run_details.json','sub
 TAG='reversi-visible-board-study'
 
 
-def pack(root,output,manifest):
+def pack(root,output,manifest, *, groups=GROUPS, tag=TAG):
     output.mkdir(exist_ok=True)
     data={}
-    for name,folders in GROUPS.items():
+    for name,folders in groups.items():
         archive=output/(name+'.tar.zst')
         with archive.open('wb') as raw, subprocess.Popen(['zstd','-q','-c'],stdin=subprocess.PIPE,stdout=raw) as zstd:
             with tarfile.open(fileobj=zstd.stdin,mode='w|') as tar:
@@ -36,7 +36,7 @@ def pack(root,output,manifest):
                 raise RuntimeError('camera archive compression failed')
         with archive.open('rb') as raw:
             data[name]=dict(bytes=archive.stat().st_size,sha256=file_digest(raw,'sha256').hexdigest(),
-                            url=f'https://github.com/lucronn/sdcp/releases/download/{TAG}/{archive.name}')
+                            url=f'https://github.com/lucronn/sdcp/releases/download/{tag}/{archive.name}')
     manifest.write_text(json.dumps(data,indent=2)+'\n')
 
 

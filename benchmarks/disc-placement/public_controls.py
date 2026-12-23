@@ -1,5 +1,8 @@
 """Replay either pinned participant on the same archived public practice packets."""
 import argparse
+from hashlib import sha256
+import subprocess
+from tempfile import TemporaryDirectory
 from pathlib import Path
 import sys
 import json
@@ -19,6 +22,11 @@ if __name__ == '__main__':
     args = parser.parse_args()
     study = HERE / (args.study or ('window' if args.window else ''))
     pins = json.loads((study / 'builds.json').read_bytes())
+    with TemporaryDirectory() as scratch:
+        notebook = Path(scratch) / 'entry.ipynb'
+        subprocess.run([sys.executable, args.source.resolve() / 'build_submission.py', notebook], check=True)
+        if sha256(notebook.read_bytes()).hexdigest() != pins[args.role]['notebook']:
+            raise ValueError('The rebuilt notebook differs from the registered entrant')
     rows = compare(args.openings.resolve(), args.source.resolve(), args.kit.resolve(),
                    args.racing.resolve(), agent_sha256=pins[args.role]['agent'])
     args.output.write_text(json.dumps(rows, indent=2)+'\n')
