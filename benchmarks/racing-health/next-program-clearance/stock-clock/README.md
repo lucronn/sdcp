@@ -1,0 +1,5 @@
+# The selected racer in the stock four-game organizer
+
+The current release completed 46 paired racing roads and both save layouts. Its other three public games have 30-second receipts. Rehearse the published download on the full organizer schedule, with one persistent notebook participant per machine. [Selected practice scores](../stock-results.json) · [Notebook and source identities](inputs.json)
+
+Run the existing Debian Chromium environment on hosted Ubuntu x86-64 and ARM64. Stage the 102 pinned public files, rebuild the source, verify the downloaded notebook, exercise both input layouts and run all four stock ten-minute games. A qualifying game needs 600 seconds of game time, 12,000 drawn pictures and at least 99% of 2,999 scheduled replies. Check participant exceptions, refused or dropped inputs, retries, input timeouts and browser restarts. Keep a short run and both original score forms when the raw organizer score is unavailable. [Runner and clock checks](../../../submission-output/public-roster/hosted-linux) · [Prior two-host measurements](../../../first-person-maze/opening-bounds/stock-clock)
