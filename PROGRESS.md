@@ -8,6 +8,8 @@ At **4.80 seconds** the racer saw two choices. Staying on the scoring stripe wou
 
 On another road the same rule first changed the steering at **47.40 seconds**. This time the new driver crashed at **108.10**. The previous stripe driver had finished cleanly. Across four familiar roads, crashes fell from **22 to two** against the selected notebook. On eight unopened roads both stayed clean, but the trial gave up **18 points out of 5,426**. I kept the current contest download. [All 24 races and the candidate](https://github.com/lucronn/sdcp/tree/main/benchmarks/racing-health/clear-the-whole-turn)
 
+I checked the road below the scoreboard on the course that lost a clean finish. From **57.15 through 87.20 seconds** the two cars and everything on the road matched in **602 straight frames**. Only 236 whole pictures matched. Every other pixel difference was inside the score display. The drivers made 149 matching decisions before choosing different keys at **87.00 seconds**, still on the same pictured road. [Watch the roads rejoin and split again](benchmarks/racing-health/clear-the-whole-turn/rejoin.mp4#t=0.1)
+
 ## Staying on the stripe fixed two roads and cost a third
 
 I gave the racing driver one extra rule. Take the wider turn only if it keeps as much time on the scoring stripe. It finished both roads that had beaten the previous driver. One went from **360 to 665 points**, the other from **270 to 676**.

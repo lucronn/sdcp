@@ -69,6 +69,7 @@ def verify(root):
         [HERE / "contact_programs.py", root, players],
         [HEALTH / "turn-timing/reply_times.py", root, "--study", HERE],
         [HERE / "outcome.py", root, earlier],
+        [HERE / "playfield_rejoin.py", root, earlier],
     ):
         subprocess.run([sys.executable, *cmd, "--check"], check=True)
 

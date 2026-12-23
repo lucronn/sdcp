@@ -12,6 +12,10 @@ On 724794 it kept the earlier driver's opening but chose a fully clear turn at *
 
 Against the selected notebook, the trial gained **621 points** and prevented **20 crashes** across four familiar roads. All eight unopened roads stayed clean for both drivers. The trial scored **5,408** against **5,426**. It missed the familiar clean-finish and new-road score requirements. The current contest download stays selected.
 
+### When the road looked the same again
+
+On 724794 the two cars first separated after the reply at 47.40 seconds. The 512 × 448 area below the scoreboard became pixel-identical again from **57.15 through 87.20 seconds**, a run of **602 original camera frames**. The full 640 × 640 pictures matched in 236 of those frames. All differing RGB pixels in the other 366 fell within the 66 × 34 score display area. The first 149 decisions in this shared stretch matched. The drivers next chose different keys at **87.00 seconds** while the road and car still matched. Their roads separated at 87.25. The later difference is a separate turn to test before attributing the crash to the one at 47.40. [Watch the 18-second replay](rejoin.mp4) · [Bounds, choices and complete intervals on all four familiar courses](playfield-rejoin.json)
+
 ### Four familiar roads
 
 | Road | Selected | Earlier wider turn | Previous stripe rule | Clear repeated contact |
