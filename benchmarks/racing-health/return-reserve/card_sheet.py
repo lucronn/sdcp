@@ -8,10 +8,11 @@ from PIL import Image,ImageDraw,ImageFont
 from assess import inputs,cards
 
 
-def sheet(root,dest,switched=False):
+def sheet(root,dest,switched=False,*,races=None):
     images={}
-    races=list(inputs(root)) if not switched else [(case,'player',root/'t-switches'/case/'t-player')
-                                                  for case in ('first-only','after-first')]
+    if races is None:
+        races=list(inputs(root)) if not switched else [(case,'player',root/'t-switches'/case/'t-player')
+                                                      for case in ('first-only','after-first')]
     for group,role,folder in races:
         for card,image in cards(folder):
             key=card['score_crop']

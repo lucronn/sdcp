@@ -36,7 +36,7 @@ jobs:
           python -m pip install -r benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
           python -m playwright install chromium
           if ! pkg-config --exists libjpeg; then sudo apt-get install -y libjpeg-dev; fi
-      - name: Play both registered entrants
+      - name: Play the three registered entrants
         run: python -u benchmarks/racing-health/return-reserve/committed-return/triplets.py "$RUNNER_TEMP/recording" "${{ matrix.name }}"
       - name: Pack the original pictures, controls and score rows
         if: always()

@@ -6,6 +6,7 @@ on:
     paths:
       - '.github/workflows/replay-return-reserve.yml'
       - 'benchmarks/racing-health/return-reserve/**'
+      - '!benchmarks/racing-health/return-reserve/committed-return/**'
 permissions:
   contents: read
 jobs:
