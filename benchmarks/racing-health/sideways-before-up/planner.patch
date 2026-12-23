@@ -1,41 +1,17 @@
 --- a/agent.py
 +++ b/agent.py
-@@ -7,7 +7,7 @@
- from functools import cached_property, lru_cache, partial
- from heapq import heappop, heappush
- from io import BytesIO
+@@ -10 +10 @@
 -from math import ceil, gcd, hypot, isfinite
 +from math import ceil, floor, gcd, hypot, isfinite
- from pathlib import Path
- import re
- import struct
-@@ -1181,6 +1181,8 @@
-         self.reset()
- 
-     def reset(self):
+@@ -1183,0 +1184,2 @@
 +        self.used_sideways_escape = False
 +        self.escape_scroll_speed = None
-         self.saw_car = False
-         self.frame = None
-         self.squares = ()
-@@ -1232,10 +1234,13 @@
-     def observe(self, mask, frame, obs=None):
-         boxes = road_marks(mask)
-         elapsed = frame - self.frame if self.frame is not None else 0
+@@ -1234,0 +1237 @@
 +        self.escape_scroll_speed = None
-         if 1 <= elapsed <= 8:
-             match = road_shift(self.squares, boxes, elapsed, mask.height)
-             if match:
-                 speed, count = match
+@@ -1238,0 +1242,2 @@
 +                if elapsed == 4 and count >= 2:
 +                    self.escape_scroll_speed = speed
-                 if count >= 2 or speed == self.pending:
-                     self.speed = speed
-                 self.pending = speed
-@@ -1378,8 +1383,140 @@
-         return False
-     median = sorted(centers)[len(centers) // 2]
-     return sum(abs(x - median) <= 4 for x in centers) >= 9
+@@ -1380,0 +1386,99 @@
 +
 +
 +RACE_KEYS = ([], ['ArrowLeft'], ['ArrowRight'], ['ArrowUp'], ['ArrowDown'])
@@ -135,8 +111,7 @@
 +        off_stripe_ticks=off,
 +        input_ticks=pushes,
 +    )
- 
- 
+@@ -1382,0 +1487,33 @@
 +def sideways_before_up(directions, scroll, obs, player, line, edges):
 +    if (scroll is None or scroll.used_sideways_escape or scroll.escape_scroll_speed is None
 +            or obs.info.get('fps') != 20 or obs.info.get('grid_frames') != 4
@@ -170,34 +145,12 @@
 +    return directions
 +
 +
- def race_action(obs, scroll=None, *, require_match=False):
-     from gga.protocol import Action
-     try:
-@@ -1406,6 +1543,7 @@
-     prior = scroll.next_car if scroll is not None else None
-     near = prior[1:] if prior and prior[0] == obs.frame else None
-     player = track_player(colors.car, colors.filled, near)
+@@ -1408,0 +1546 @@
 +    visible_player = player
-     fringe = None
-     cadence = obs.info['grid_frames']
-     if player is None and near is not None and scroll.frame == obs.frame - cadence:
-@@ -1439,6 +1577,7 @@
-     # orange pixel can extend a confirmed core by one observed neighbor.
-     if fringe is None:
-         fringe = confirmed_road_edges(hazards, colors.mixed)
+@@ -1441,0 +1580 @@
 +    pictured_edges = fringe
-     if stranded_in_racing_debris(pickups, player, line, obs):
-         fringe = solid_racing_marks(fringe)
-         hazards = solid_racing_marks(hazards)
-@@ -1467,9 +1606,10 @@
-     if directions:
-         if scroll is not None and not confirmed_full and scroll.pending == scroll_speed:
-             directions = separate_descending_car(directions, scroll.squares, fringe, player, obs, scroll_speed)
+@@ -1469,0 +1609 @@
 +        directions = sideways_before_up(directions, scroll, obs, visible_player, line, pictured_edges)
-         if not any(directions):
-             return Action('skip', {})
+@@ -1472 +1612 @@
 -        keys = ([], ['ArrowLeft'], ['ArrowRight'], ['ArrowUp'], ['ArrowDown'])
 +        keys = RACE_KEYS
-         return Action('sequence', {'steps': race_key_steps(keys[direction] for direction in directions)})
-     directions = track_route(line, hazards, pickups, player, cadence, pending_track_motion(obs, cadence), scroll_speed,
-                              hit_cost=.75 if confirmed_full else 14, queued_contact=contact)

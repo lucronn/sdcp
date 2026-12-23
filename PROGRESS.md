@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The racer recognized both escapes from the game camera
+
+The current driver crashed with 378 and 391 points on two practice roads. The experimental notebook spotted both turns for itself and finished with **655 and 648**. All 4,792 camera frames matched the two earlier winning runs. [Watch both turns](benchmarks/racing-health/sideways-before-up/sideways-escape.mp4#t=0.1)
+
+Across eight familiar roads, the combined best scores went from **4,747 to 5,272** and crashes went from **2 to 0**. All six previously clean roads still finished. Three lost **22, 10 and 1 point**. I kept the current contest notebook. [Scores and cameras](benchmarks/racing-health/sideways-before-up/) · [Original captures](https://github.com/lucronn/sdcp/releases/tag/racing-sideways-before-up) · [Next steering test](https://github.com/lucronn/sdcp/issues/177)
+
 ## The racer cut median route-search time from 5.65 ms to 0.72 ms
 
 I changed the order the racer checks possible routes. On the 14 turns that needed a search, the whole decision took **2.74 ms instead of 7.33 ms** on the Mac. On Ubuntu it went from **24.25 to 8.01 ms**. All 1,198 steering decisions matched. In two live Linux practices, every one of the 4,792 camera frames matched too. Across both full races, decision CPU fell **4.9% on Mac and 14.8% on Ubuntu**. [Both timing runs](benchmarks/racing-health/two-fresh-road-turns/)
