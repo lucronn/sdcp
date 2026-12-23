@@ -77,8 +77,9 @@ def decision(folder, row):
     return result
 
 
-def compare(stock, candidate, before, after, seconds):
-    identities = read(HERE / "identity.json")
+def compare(stock, candidate, before, after, seconds, *, identities=None):
+    if identities is None:
+        identities = read(HERE / "identity.json")
     old_rows, old = game(before, stock / "source", identities["release"], seconds)
     new_rows, new = game(after, candidate / "source", identities["trial"], seconds)
     if (old["seed"], old["pictured_date"], old["opening_walls_sha256"]) != (

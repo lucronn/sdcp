@@ -1,0 +1,29 @@
+--- a/agent.py
++++ b/agent.py
+@@ -1890,0 +1891,16 @@
++def two_flowers_ahead(cells, passages, player, key, charge, frame_budget, grid):
++    """Look only as far along the original move as we can afford to walk."""
++    flowers = 0
++    for distance in range(1, charge):
++        if (2 * distance + 1) * grid > frame_budget:
++            break
++        player = next((dest for dest, arrow in passages[player] if arrow == key), None)
++        if player is None or cells[player] == '>':
++            break
++        if cells[player] == 'f':
++            flowers += 1
++            if flowers == 2:
++                return True
++    return False
++
++
+@@ -1914 +1930 @@
+-    steps = dungeon_passages(tuple(c == '#' for c in cells))[player]
++    passages = dungeon_passages(tuple(c == '#' for c in cells))
+@@ -1916 +1932 @@
+-    for tile, key in steps:
++    for tile, key in passages[player]:
+@@ -1922,0 +1939,3 @@
++    if shortest and 2 * floor > food and two_flowers_ahead(
++            cells, passages, player, proposed, charge, frame_budget, grid):
++        return proposed

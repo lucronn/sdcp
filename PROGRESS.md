@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Keep two visible flowers before the exit
+
+The revised maze player now takes the turn toward two visible flowers with 3.6 seconds left on the August replay. All 599 August moves matched the released player, as did every move in February and March. On January's camera it still turned toward the stairs with 4.6 seconds left. The rebuilt notebook passed 705 tests. I registered a separate two-minute October game on Ubuntu to see whether this decision improves an independent score. [Four original decision traces, frozen player and comparison criteria](https://github.com/lucronn/sdcp/blob/main/benchmarks/maze-control-clock/last-stairs/two-flowers/README.md)
+
 ## Two hosts read the same maze scoreboards
 
 The one-pass reader used 59.4% less scoreboard CPU on the Mac and 63.0% less on Ubuntu. Across all 599 full decisions the savings were 4.7% and 2.6%, respectively. Both rebuilt players reproduced all 4,796 controls. The timing requirement held the candidate out of the selected release. [All turn timings and fidelity checks](https://github.com/lucronn/sdcp/blob/main/benchmarks/maze-control-clock/scoreboard-columns/compared-hosts.json) · [Ubuntu originals](https://github.com/lucronn/sdcp/actions/runs/51236849482)

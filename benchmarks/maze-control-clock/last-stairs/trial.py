@@ -42,15 +42,18 @@ BOARDS = {
 
 
 def play_pair(root, board):
-    stock, candidate = root / "released", root / "trial"
-    build(stock, candidate)
+    build(root / "released", root / "trial")
     date, order = (None, ("released", "trial")) if board == "january" else BOARDS[board]
+    play_games(root, board, date, order, 10 if date is None else 2)
+
+
+def play_games(root, board, date, order, minutes):
     exits = {}
     for role in order:
         stage = root / role
         folder = root / (board + "-" + role)
         command = [sys.executable, BENCH / "flight-closing/stock-clock/capture.py", stage,
-                   folder, "--game", "blarglike", "--minutes", "10" if date is None else "2"]
+                   folder, "--game", "blarglike", "--minutes", str(minutes)]
         if date is not None:
             command.extend(["--practice-date", date])
         status = subprocess.run(command).returncode
