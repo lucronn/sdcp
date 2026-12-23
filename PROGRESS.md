@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## A full Reversi game in 18 seconds
+
+I gave both players the same opening and the same instructions. The released contest notebook sat at **2–2**. The revised player read the board, played black and won **56–8 in 18.3 game seconds**. The recording shows every disc it placed. I checked all **60 moves** against the original camera frames. [Watch both boards](benchmarks/disc-placement/reversi.mp4#t=0.1)
+
+It needed the whole board in view. A narrower window hid 15 square centers, and the revised player made no moves. A different Reversi game stalled when its computer opponent started thinking. The contest download stays on the previous release. [Scorecards, original pictures and notebook builds](https://github.com/lucronn/sdcp/tree/main/benchmarks/disc-placement) · [Test record](https://github.com/lucronn/sdcp/issues/165)
+
 ## The practice command was running an older notebook
 
 GitHub had the selected contest notebook. The Mac could build the same file, but the normal practice command still opened an earlier maze release. I fixed the link and added a command to check it before a run. [Sync a practice workspace](https://github.com/lucronn/sdcp/tree/main/benchmarks/submission-output/selected-notebook)
