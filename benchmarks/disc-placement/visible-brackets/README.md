@@ -19,6 +19,8 @@ The source package passed 763 installed tests on both Mac and Ubuntu. Both suppo
 
 Every black placement had a pictured bracket and a subsequent photographed flip. Both runs reached a position with no complete black capture line in view. Each revised run received **298 of 299** scheduled decisions. On both repeats the first request took more than one 200 ms decision interval (250–253 ms on the shorter window, 225–228 ms on the narrower window). The original 299-decision condition was missed. [All four comparisons and repeats](fresh-cameras.json) · [Hosted recording archives](hosted-archives.json) · [Native runs](https://github.com/lucronn/sdcp/actions/runs/51399535857)
 
+The final revision reused image calculations and initialized only the reader needed for the supplied Reversi instructions. Across four new cold Ubuntu games, the first reply took **31–46 ms**, down from **225–253 ms**. The player answered **1,196 of 1,196 scheduled decisions** and made the same 21 and 24 placements on each of the two views. The earlier 298-decision runs remain in the records. [Final timings and direct notebook download](dispatch/) · [Intermediate timing investigation](fast/)
+
 ## Why the narrow player stopped
 
 I replayed its 21 recorded clicks at the same decision frames on a wider camera. The game produced the same 43 distinct positions across the 49 shared square centers. The wider camera showed two legal black targets, **h7 and g8**. Both centers lay beyond the narrow camera. The black disc that ended each capture line was already visible. The diagnostic replay ended there as well. [See the two targets](stopping-position.jpg) · [All legal lines at the stop](wider-input-replay.json) · [Original wider-camera archive](diagnostic-archive.json)
