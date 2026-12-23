@@ -1,0 +1,49 @@
+name: Rebuild and replay the racing timing comparison
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/verify-racing-route-geometry.yml'
+      - 'benchmarks/racing-health/route-geometry/*.py'
+      - 'benchmarks/racing-health/route-geometry/*.json'
+      - 'benchmarks/racing-health/route-geometry/planner.patch'
+permissions:
+  contents: read
+jobs:
+  proof:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /benchmarks/racing-health/route-geometry/
+            /benchmarks/racing-health/next-program-clearance/*.json
+            /benchmarks/racing-health/racing-side-clearance/
+            /benchmarks/racing-health/last-clear-turn/study.py
+            /benchmarks/racing-health/visible-lookahead/pair.py
+            /benchmarks/racing-health/visible-lookahead/race_archives.py
+            /benchmarks/racing-health/steering-timeline/observe.py
+            /benchmarks/racing-health/steering-timeline/run.py
+            /benchmarks/racing-health/successive-obstacles/cards.py
+            /benchmarks/racing-health/visible-cap/race_packets.py
+            /benchmarks/rotating-hexagon/contest/history.py
+            /benchmarks/rotating-hexagon/contest/play_pair.py
+            /benchmarks/rotating-hexagon/contest/racing-history.json
+            /benchmarks/rotating-hexagon/turns/builds.json
+            /benchmarks/rotating-hexagon/stage.py
+            /benchmarks/submission-output/public-roster/hosted-linux/
+            /benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install pinned notebook dependencies
+        run: |
+          python -m pip install -r benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
+          if ! pkg-config --exists libjpeg; then sudo apt-get install -y libjpeg-dev; fi
+      - name: Replay the fresh road and verify the measured clocks
+        run: python -u benchmarks/racing-health/route-geometry/verify.py "$RUNNER_TEMP/proof"
+      - name: Replay the original controls on all 46 release roads
+        run: python -u benchmarks/racing-health/route-geometry/history_check.py "$RUNNER_TEMP/proof/players" --check

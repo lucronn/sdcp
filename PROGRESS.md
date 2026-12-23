@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The racer used 4.2% less CPU for the same steering
+
+I stopped the racer from rebuilding the same list of reachable positions on every turn. It still read the obstacles in every picture. Across four timed Ubuntu roads, it used **4.2% less CPU** to make the same moves. The Mac result was **3.3% less**. [Watch the two drivers and the clocks](benchmarks/racing-health/route-geometry/geometry.mp4#t=0.1)
+
+On a new two-minute road, all **599 steering replies** and **2,396 camera frames** matched. Both drivers finished at **332 points**. Median decision CPU fell from **3.30 to 3.18 ms** and the round trip fell from **7.43 to 7.25 ms**. I kept the current contest notebook because the four-road gain missed the 5% release target. [All eight roads, scorecards and timings](https://github.com/lucronn/sdcp/tree/main/benchmarks/racing-health/route-geometry)
+
 ## Twenty-one fewer crashes on four familiar roads
 
 The new driver took the wide turn on the road that used to cost 21 lives. It scored **691** and finished cleanly. It also finished the second problem road with **676 points**, up from 610 and a crash on the previous trial. Across four familiar roads, the current contest driver crashed **22 times**. This one crashed **once**.
