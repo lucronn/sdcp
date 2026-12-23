@@ -99,3 +99,7 @@ The released player stays selected under the registered thresholds. Both save la
 ## Checking which parts of a maze JPEG changed
 
 On 105 consecutive February picture pairs the median change covered 21 of 63 horizontal bands. A native experiment returned all 19.2 MB of the original RGB across four controlled pictures, including a change right on a band boundary. The current test asks whether checking for unchanged regions saves CPU once the comparison itself is counted. [Frozen code, controlled cases and timing criteria](https://github.com/lucronn/sdcp/blob/main/benchmarks/maze-control-clock/jpeg-bands/README.md)
+
+## Reusing two-thirds of the maze pixels
+
+Across 1,448 original game pictures the decoder reused 62,097 of 91,224 bands (68.1%). Every one of the 6.95 billion RGB bytes matched on both machines. Decoding 489 February pictures took 1.699 → 1.600 seconds of Mac CPU (5.8% less) and 3.131 → 3.749 on Ubuntu (19.7% more). The release keeps its existing decoder. [Per-picture timings, source and original tests](https://github.com/lucronn/sdcp/blob/main/benchmarks/maze-control-clock/jpeg-bands/README.md) [Watch the game cameras](jpeg-bands/maze-pixel-bands.mp4#t=0.1)
