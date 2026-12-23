@@ -2,7 +2,9 @@
 
 [Open the progress tracker](https://lucronn.github.io/sdcp/) · [Watch a demo](https://lucronn.github.io/sdcp/#demos) · [Latest milestone](https://lucronn.github.io/sdcp/#latest) · [Latest replay](https://lucronn.github.io/sdcp/#latest-replay) · [Browse all replays](https://lucronn.github.io/sdcp/#replays) · [Follow milestone updates (Atom)](https://github.com/lucronn/sdcp/commits/main/PROGRESS.md.atom)
 
-[Watch one contest notebook play all four public games](https://lucronn.github.io/sdcp/#milestone-one-notebook-four-public-games) · [Download the selected contest notebook](https://github.com/lucronn/sdcp/releases/download/rotating-puzzle-player/sdcp-contest.ipynb) · [Current release qualification](benchmarks/rotating-hexagon/contest/) · [Previous release's full-length practice results](benchmarks/racing-health/next-program-clearance/stock-clock/) · [Notebook releases](https://github.com/lucronn/sdcp/releases)
+[Watch one contest notebook play all four public games](https://lucronn.github.io/sdcp/#milestone-one-notebook-four-public-games) · [Download the selected contest notebook](https://github.com/lucronn/sdcp/releases/download/exact-puzzle-thumbnail/sdcp-contest.ipynb) · [Current release qualification](benchmarks/rotating-hexagon/thumbnail/) · [Previous release's full-length practice results](benchmarks/racing-health/next-program-clearance/stock-clock/) · [Notebook releases](https://github.com/lucronn/sdcp/releases)
+
+**Reading the same Hextris board with less CPU.** The two notebooks made 299 identical decisions on a fresh board. Median CPU per decision went from 2.37 to 1.99 ms. [Watch the April game](https://lucronn.github.io/sdcp/#replay-e5e1d73e4208bbf6)
 
 **Two minutes at the Hextris board.** The new contest notebook scored 2,466 against 553 on one new board and 1,414 against 25 on another. It matched all 596 moves from the previous release in four public-game openings. [Watch the side-by-side](https://lucronn.github.io/sdcp/#replay-7c427d666809580a)
 

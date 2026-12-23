@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Reading the same Hextris board with less CPU
+
+The two notebooks played the same one-minute Hextris game on Ubuntu. All **299 decisions** and **1,196 camera frames** matched. Both finished with **246 points** on the board. Median CPU per live decision went from **2.365 to 1.988 ms**. The whole request, including delivery, went from **4.940 to 4.576 ms**. [Watch the fresh board and both clocks](benchmarks/rotating-hexagon/thumbnail/april.mp4#t=0.1)
+
+On the two archived boards the revised player used **39.7%** and **42.7%** less CPU on Ubuntu. It decoded every incoming picture and checked which source pixels had changed before resizing those areas. All **4,417** archived thumbnails matched the released reader byte for byte. I selected the faster notebook as the contest download. [Timing passes, package and original cameras](https://github.com/lucronn/sdcp/tree/main/benchmarks/rotating-hexagon/thumbnail) · [GitHub issue](https://github.com/lucronn/sdcp/issues/161)
+
 ## Two minutes at the Hextris board
 
 My puzzle player was losing **9 to 27** at the 30-second mark. Two minutes told a different story. It finished August with **2,466 points against 553** and October with **1,414 against 25**. The control clicked play and let the pieces fall. The player read their colors and turned the board. In October it was still playing when the clock stopped. [Watch both games side by side](benchmarks/rotating-hexagon/contest/two-minutes.mp4#t=0.1)
