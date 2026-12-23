@@ -1,11 +1,16 @@
-name: Test steering duration on racing road 680443
+name: Test a single racing steering reply
 on:
   workflow_dispatch:
     inputs:
+      study:
+        description: Registered racing experiment
+        type: choice
+        options: [right-turn-clearance, sideways-before-crash]
+        default: right-turn-clearance
       cases:
-        description: JSON array of registered cases
+        description: JSON array of cases (empty runs every case in the study)
         type: string
-        default: '["control","life1-early","life1-double","life1-triple","life2-early","life2-double","life2-triple"]'
+        default: ''
 permissions:
   contents: read
 jobs:
@@ -13,7 +18,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        name: ${{ fromJSON(inputs.cases) }}
+        name: ${{ fromJSON(inputs.cases || (inputs.study == 'sideways-before-crash' && '["control","first-life","second-life"]' || '["control","life1-early","life1-double","life1-triple","life2-early","life2-double","life2-triple"]')) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 23
     steps:
@@ -26,6 +31,8 @@ jobs:
             /benchmarks/racing-health/last-clear-turn/probe.py
             /benchmarks/racing-health/camera-road-horizon/package.json
             /benchmarks/racing-health/right-turn-clearance/
+            /benchmarks/racing-health/sideways-before-crash/
+            /benchmarks/racing-health/narrow-edge-width/release.json
             /benchmarks/racing-health/return-reserve/
             /benchmarks/racing-health/steering-timeline/observe.py
             /benchmarks/racing-health/steering-timeline/run.py
@@ -45,7 +52,8 @@ jobs:
       - name: Play and independently replay the registered races
         env:
           CASE: ${{ matrix.name }}
-        run: python -u benchmarks/racing-health/right-turn-clearance/race.py "$RUNNER_TEMP/recording" "$CASE"
+          RUNNER: ${{ inputs.study == 'sideways-before-crash' && 'sideways-before-crash/experiment.py' || 'right-turn-clearance/race.py' }}
+        run: python -u "benchmarks/racing-health/$RUNNER" "$RUNNER_TEMP/recording" "$CASE"
       - name: Pack the original pictures, controls and score rows
         if: always()
         env:

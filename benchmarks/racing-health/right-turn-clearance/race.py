@@ -50,17 +50,17 @@ def build_all(root):
     return builds
 
 
-def run(root, case):
+def run(root, case, *, study=HERE, release=None, intervention=substitution, runner=__file__):
     base = root / 'base'
-    stage(base, notebook_release=pins())
+    stage(base, notebook_release=pins() if release is None else release)
     out = root / 'evidence'
-    identity = build_case(base, out, case, substitution)
-    assert identity == read(HERE / 'builds.json')[case]
+    identity = build_case(base, out, case, intervention)
+    assert identity == read(study / 'builds.json')[case]
     save(out / 'builds.json', {'player': identity})
     save(out / 'host.json', dict(os=platform.system(), machine=platform.machine(), case=case,
                                  stage=read(base / 'stage.json')))
     for mode in ('--play', '--audit'):
-        subprocess.run([sys.executable, __file__, out, case, mode], check=True)
+        subprocess.run([sys.executable, runner, out, case, mode], check=True)
 
 
 if __name__ == '__main__':
