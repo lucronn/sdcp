@@ -28,3 +28,7 @@ python benchmarks/maze-control-clock/last-stairs/restore.py /tmp/sdcp-maze-verif
 ```
 
 [Game measurements](results.json) · [Files and hashes](archives.json) · [Compatibility measurements](compatibility.json) · [Full game downloads](https://github.com/lucronn/sdcp/releases/tag/maze-finish-clock)
+
+## Reading the last January picture
+
+The challenger reached 9,225 on two consecutive pictures. Its last image showed 9,348 with 0.2 seconds left. Time expired before a second reading. The confirmed gain is 123 points. [Last three pictures for each player](https://github.com/lucronn/sdcp/blob/main/benchmarks/maze-control-clock/last-stairs/two-flowers/opportunities.json)

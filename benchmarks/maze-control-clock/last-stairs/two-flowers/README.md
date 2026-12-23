@@ -19,3 +19,7 @@ On the two-minute October practice board the original player reached 266 picture
 The original Ubuntu games and artifact upload completed. The first scoring script failed on a missing before-movement layout receipt. The corrected reader preserves that missing receipt, checks the first settled wall pattern and printed date from the first-floor cameras, and verifies the last two shared score readings. Both originals remain available.
 
 The independent verifier downloads the measured October camera archive, rebuilds the two frozen players, checks the printed date and walls, and compares each score through the last shared frame. From this directory run python restore.py with an empty cache directory. [Original-camera verifier](restore.py)
+
+## When the exception fired
+
+On October's 588 recorded turns, the revised player checked the two-flower exception 1 time and kept its original move for a pair 0 times. On the January winner's actual camera it reproduced all 2,999 moves, including the turn toward the stairs. On the August winner's camera it reproduced all 599 moves, including the turn toward the two flowers. [Decision traces and the final January images](https://github.com/lucronn/sdcp/blob/main/benchmarks/maze-control-clock/last-stairs/two-flowers/opportunities.json)
