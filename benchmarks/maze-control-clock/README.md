@@ -79,3 +79,7 @@ March showed 442 points for the release and 442 for the challenger. All 599 pict
 ## Two flowers beat the stairs
 
 Both players had 468 points with 3.6 seconds left. The new rule reached the stairs in 2.8 seconds for 26 points. The released player collected two flowers worth 18 each and won **504–494**. Both delivered all 599 decisions. [Pictured scores, clock and original August game](https://github.com/lucronn/sdcp/blob/main/benchmarks/maze-control-clock/last-stairs/august-score.md) [Watch the game cameras](last-stairs/august-two-flowers.mp4#t=0.1)
+
+## Reading the maze scoreboard in one pass
+
+The released player made 28,872 small scoreboard crops in two minutes of maze play. A single scan now finds the ink for its existing digit reader. Reading 599 scoreboards took **62.55 ms** of Mac CPU, down from **154.20 ms**. Counting full decisions, including the game pictures, CPU fell **4.7%**. All **4,796** recorded moves matched across four games. [Timings, source and original pictures](https://github.com/lucronn/sdcp/blob/main/benchmarks/maze-control-clock/scoreboard-columns/mac.md)
