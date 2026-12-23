@@ -18,9 +18,9 @@ def digest(path):
         return file_digest(stream, "sha256").hexdigest()
 
 
-def package(parent, source, kit, dest):
-    config = json.loads((HERE / "practice.json").read_bytes())
-    pins = json.loads((HERE / "builds.json").read_bytes())
+def package(parent, source, kit, dest, study=HERE):
+    config = json.loads((study / "practice.json").read_bytes())
+    pins = json.loads((study / "builds.json").read_bytes())
     if digest(parent) != config["source"]:
         raise ValueError("Parent source archive differs from the selected release")
     dest.mkdir(exist_ok=True, parents=True)
@@ -63,6 +63,7 @@ if __name__=="__main__":
     cli=ArgumentParser(description=__doc__)
     for name in ("parent","source","kit","dest"):
         cli.add_argument(name,type=lambda value:Path(value).resolve())
+    cli.add_argument("--study", type=lambda p:Path(p).resolve(), default=HERE)
     a=cli.parse_args()
-    result=package(a.parent,a.source,a.kit,a.dest)
+    result=package(a.parent,a.source,a.kit,a.dest,a.study)
     (a.dest/"package.json").write_text(json.dumps(result,indent=2)+"\n")

@@ -1,0 +1,172 @@
+--- a/corridor.py
++++ b/corridor.py
+@@ -664,6 +664,22 @@
+     return None
+ 
+ 
++def side_end_depth(sight, key, span):
++    """Measure a flat, similarly colored end face just inside the occluding wall."""
++    heights, paint = sight["view"]
++    if key == "d":
++        heights, paint = heights[::-1], paint[::-1]
++    left, right = span
++    # Leave out the mixed boundary ray and require four interior rays on the face.
++    if right - left < 5:
++        return None
++    strip = slice(right - 5, right - 1)
++    depths = 1 / heights[strip]
++    if np.ptp(depths) <= .035 * min(depths) and np.max(np.ptp(paint[strip], axis=0)) <= 18:
++        return float(max(depths))
++    return None
++
++
+ def rotation_period(views):
+     """Find an observed repeat even when one early camera packet arrived late."""
+     if len(views) < 11:
+@@ -740,6 +756,8 @@
+         self.doorway_probe = None
+         self.side_floor_probe = None
+         self.side_floor_ack = False
++        self.junction_view = None
++        self.junction_turn_ack = False
+         self.thumbnail_size = None
+         self.strip_checks = self.strip_confirmed = 0
+         self.seek_pulses = self.static_pulses = 0
+@@ -996,6 +1014,13 @@
+                 # The two pictures cannot place the player at another junction.
+                 return self.fallback()
+         edge = self.edge(self.facing)
++        prior = self.junction_view if self.junction_turn_ack else None
++        returning = self.junction_view is not None and self.junction_view[1] == self.facing
++        self.junction_view = None
++        self.junction_turn_ack = False
++        if prior is not None and (prior[0] != self.point or self.visits[self.edge(prior[1])]
++                                  or self.edge(prior[1]) in self.closed):
++            prior = None
+         if self.side_floor_probe is not None:
+             key, previous, frames, final = self.side_floor_probe
+             self.side_floor_probe = None
+@@ -1024,6 +1049,12 @@
+                 opening = off_center_opening(sight, self.pitch)
+                 if opening is not None:
+                     key, span = opening
++                    if prior is not None and not returning:
++                        depth = side_end_depth(sight, key, span)
++                        if depth is not None and prior[2] >= depth + self.pitch:
++                            # Recheck the photographed continuation. The side edge remains untried.
++                            self.junction_view = prior
++                            return self.look(obs, prior[1])
+                     frames = max(1, min(5, round(.35*self.pitch/self.speed)))
+                     self.side_floor_probe = key, span, frames, False
+                     return self.pulse(obs, key, frames)
+@@ -1038,7 +1069,13 @@
+             if alternatives:
+                 next_dir = min(alternatives, key=lambda d: self.visits[self.edge(d)])
+                 self.avoided_side_looks += 1
++        if (prior is not None and returning and self.facing in available and (0, self.facing) not in self.wall_ahead
++                and sight["broad"] > max(1.4, 1.4*self.pitch) and same_bearing(prior[3], sight["view"])):
++            next_dir = self.facing
+         if next_dir != self.facing:
++            if (not returning and self.facing == self.entry and not self.visits[edge] and edge not in self.closed
++                    and (0, self.facing) not in self.wall_ahead and sight["broad"] > max(1.4, 1.4*self.pitch)):
++                self.junction_view = self.point, self.facing, sight["broad"], sight["view"]
+             return self.look(obs,next_dir)
+         distance = sight["center"] / self.pitch
+         offset = (distance - .5) - round(distance - .5)
+@@ -1058,11 +1095,14 @@
+         receipt = getattr(obs,"last_action",{}) or {}
+         if receipt.get("ok") is False or receipt.get("dropped"):
+             return self.fallback()
+-        if self.side_floor_probe is not None and receipt.get("tool") == "sequence":
++        if (self.side_floor_probe is not None or self.junction_view is not None) and receipt.get("tool") == "sequence":
+             run = receipt.get("run_frame")
+-            self.side_floor_ack = (receipt.get("ok") is True and not receipt.get("replaced")
+-                                   and isinstance(run, int) and self.pending_frame is not None
+-                                   and self.pending_frame < run <= obs.frame)
++            acknowledged = (receipt.get("ok") is True and not receipt.get("replaced") and isinstance(run, int)
++                            and self.pending_frame is not None and self.pending_frame < run <= obs.frame)
++            if self.side_floor_probe is not None:
++                self.side_floor_ack = acknowledged
++            if self.junction_view is not None:
++                self.junction_turn_ack = acknowledged
+         if self.movement_pending(obs, receipt):
+             return "skip", {}
+         if (self.doorway_probe is not None or self.side_floor_probe is not None) and (
+--- a/tests/test_corridor.py
++++ b/tests/test_corridor.py
+@@ -581,3 +581,75 @@
+         self.assertEqual(action[1]["steps"][0]["keys"], ["w"])
+         self.assertEqual(survey.settled_moves, 0)
+         self.assertIsNone(survey.side_floor_probe)
++
++    def junction(self):
++        survey = corridor.MazeSurvey()
++        survey.pitch, survey.speed, survey.quarter = 1., .1, 9
++        obs = SimpleNamespace(frame=40, elapsed_s=2., info={})
++        straight = self.view((0, 41))
++        straight['view'][0][:] = .16
++        straight['center'] = straight['broad'] = 6.25
++        survey.explore(obs, straight)
++        return survey, obs, straight
++
++    def test_flat_end_can_be_read_from_either_side(self):
++        for key, limits in [('a', (0, 13)), ('d', (28, 41))]:
++            sight = self.view(limits)
++            self.assertAlmostEqual(corridor.side_end_depth(sight, key, (0, 13)), 1/.3)
++            inner = 9 if key == 'a' else 31
++            sight['view'][1][inner] = 100
++            self.assertIsNone(corridor.side_end_depth(sight, key, (0, 13)))
++            sight['view'][1][inner] = 0
++            sight['view'][0][inner] = .45
++            self.assertIsNone(corridor.side_end_depth(sight, key, (0, 13)))
++
++    def test_rechecks_the_longer_view_without_closing_or_walking_the_branch(self):
++        survey, obs, straight = self.junction()
++        survey.junction_turn_ack = True
++        turn = survey.explore(obs, self.view((0, 13)))
++        self.assertEqual(turn[1]['steps'][0]['keys'], ['ArrowLeft'])
++        self.assertNotIn(survey.edge(1), survey.closed)
++        self.assertEqual(survey.visits[survey.edge(1)], 0)
++        survey.junction_turn_ack = True
++        walk = survey.explore(obs, straight)
++        self.assertEqual(walk[1]['steps'][0]['keys'], ['w'])
++        self.assertEqual(survey.settled_moves, 0)
++        self.assertIsNone(survey.junction_view)
++
++    def test_return_requires_the_same_clear_picture_and_an_acknowledged_turn(self):
++        for mode in ('different', 'blocked', 'unacknowledged'):
++            survey, obs, straight = self.junction()
++            survey.junction_turn_ack = True
++            survey.explore(obs, self.view((0, 13)))
++            survey.junction_turn_ack = mode != 'unacknowledged'
++            observed = self.view((0, 41)) if mode == 'different' else straight
++            if mode == 'different':
++                observed['view'][1][:] = 51
++            if mode == 'blocked':
++                observed = self.view()
++            result = survey.explore(obs, observed)
++            self.assertNotEqual(result[1]['steps'][0]['keys'], ['w'])
++            self.assertIsNone(survey.junction_view)
++
++    def test_another_junction_or_used_direction_cannot_override(self):
++        for mode in ('moved', 'visited', 'closed', 'too_short', 'unacknowledged'):
++            survey, obs, _ = self.junction()
++            survey.junction_turn_ack = mode != 'unacknowledged'
++            if mode == 'moved':
++                survey.point = (5, 0)
++            if mode == 'visited':
++                survey.visits[survey.edge(0)] = 1
++            if mode == 'closed':
++                survey.closed.add(survey.edge(0))
++            if mode == 'too_short':
++                point, heading, _, view = survey.junction_view
++                survey.junction_view = point, heading, 4., view
++            action = survey.explore(obs, self.view((0, 13)))
++            self.assertEqual(action[1]['steps'][0]['keys'], ['a'])
++
++    def test_replaced_turn_cannot_establish_the_saved_bearing(self):
++        survey, obs, _ = self.junction()
++        immediate = SimpleNamespace(frame=44, elapsed_s=2.2, info={}, held={'keys':['ArrowRight']},
++                                    last_action={'tool':'sequence', 'ok':True, 'replaced':True, 'run_frame':41})
++        self.assertEqual(survey.decide(immediate, lambda *_: self.fail('turn still held')), ('skip', {}))
++        self.assertFalse(survey.junction_turn_ack)

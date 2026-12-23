@@ -18,6 +18,7 @@ on:
           - exhausted-map
           - repeated-corridor
           - passage-closures
+          - seen-junction
       clock:
         description: Registered games or one full course
         type: choice
@@ -31,6 +32,7 @@ on:
           - full-june
           - full-july
           - full-september
+          - full-january
       replay_run:
         description: Previously completed game run to replay on a fresh Ubuntu host
         type: string
@@ -49,11 +51,12 @@ jobs:
           ${{ fromJSON(inputs.clock == 'full-december' && '["a"]'
               || inputs.clock == 'full-february' && '["b"]'
               || inputs.clock == 'full-june' && '["l"]'
+              || inputs.clock == 'full-january' && '["o"]'
               || inputs.clock == 'full-september' && '["n"]'
               || inputs.clock == 'full-july' && '["m"]'
               || inputs.clock == 'full-may' && '["k"]'
               || inputs.clock == 'full-april' && '["c"]'
-              || contains(fromJSON('["doorway-floor-crop","opening-bounds","sloping-doorway","exhausted-map","repeated-corridor","passage-closures"]'), inputs.player) && '["a","b","c"]'
+              || contains(fromJSON('["doorway-floor-crop","opening-bounds","sloping-doorway","exhausted-map","repeated-corridor","passage-closures","seen-junction"]'), inputs.player) && '["a","b","c"]'
               || (inputs.player == 'returning-width' || inputs.player == 'floor-crop') && '["a","b"]'
               || '["paired"]') }}
     runs-on: ubuntu-24.04
@@ -75,6 +78,7 @@ jobs:
             /benchmarks/first-person-maze/exhausted-map/
             /benchmarks/first-person-maze/repeated-corridor/
             /benchmarks/first-person-maze/passage-closures/
+            /benchmarks/first-person-maze/seen-junction/
             /benchmarks/first-person-maze/return-build.json
             /benchmarks/first-person-maze/wait-for-turn-release.patch
             /benchmarks/first-person-maze/measure-returning-passage.patch
@@ -116,7 +120,7 @@ jobs:
           gh run download "$ARCHIVED_RUN" --name "maze-cameras-$COURSE" --dir "$RUNNER_TEMP/original"
           python benchmarks/first-person-maze/restore_native_route.py "$RUNNER_TEMP/original" "$PLAYER" "$COURSE"
       - name: Independently read the photographed finish on Ubuntu
-        if: inputs.replay_run != '' && (inputs.player == 'passage-closures' || (inputs.player == 'opening-bounds' && matrix.course == 'n'))
+        if: inputs.replay_run != '' && ((inputs.player == 'passage-closures' && matrix.course != 'o') || (inputs.player == 'opening-bounds' && matrix.course == 'n'))
         env:
           ARCHIVED_RUN: ${{ inputs.replay_run }}
           COURSE: ${{ matrix.course }}
