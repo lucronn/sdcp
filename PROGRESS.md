@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Five finishes on five previously tested mazes
+
+My previous notebook finished four of these five practice mazes. The new one finished all five. In May a short step left let it see around the wall. It found the exit in **4:18.900** after the previous player timed out at ten minutes. December, April and July kept the same finish times. February took **39.75 seconds longer**. [Five paired games](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/passage-closures/outcomes.json) · [Watch May side by side](benchmarks/first-person-maze/passage-closures/may-passage.mp4#t=0.1)
+
+I froze both notebooks before opening a sixth course. On its first try in September the new player finished in **1:41.850**, down from **1:43.650**. Each of the six games delivered all 2,999 decisions. All 701 installed tests passed, and all 596 controls and decision pictures matched across four standard games. [September first attempts](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/passage-closures/september.json) · [Independent checks](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/passage-closures/verification.json) · [Download the notebook and tested source](https://github.com/lucronn/sdcp/releases/tag/five-first-person-maze-finishes)
+
 ## A sideways step finishes the May maze
 
 The released player timed out after ten minutes. At 10.2 seconds the trial took a 0.15-second step left. The opening moved 158 pixels across the camera, the center cleared, and it walked through. The game printed **4:18.900** at the finish. July stayed at **3:28.550**. February also finished, **39.75 seconds slower**. All three Ubuntu games delivered 2,999 of 2,999 decisions and sent zero controls after the result. [Original scores and controls](https://github.com/lucronn/sdcp/tree/main/benchmarks/first-person-maze/passage-closures) · [Watch the two cameras](benchmarks/first-person-maze/passage-closures/may-passage.mp4#t=0.1)

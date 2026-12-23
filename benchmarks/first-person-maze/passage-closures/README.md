@@ -24,12 +24,20 @@ July kept the **3:28.550** finish with all 11,996 original pictures and 2,999 co
 
 With the pinned practice environment installed, run `python restore.py CACHE May --reader PATH_TO_READER` from this directory. On macOS, compile the supplied reader using `swiftc ../read_card.swift -o /tmp/read-maze-card`. A cross-platform reader is also included. It uses tesserocr 2.13.0 and the checksum-checked English model from tesseract-ocr/tessdata_fast revision 87416418. Set `TESSDATA_PREFIX` to the directory containing eng.traineddata. [Release and candidate camera measurement](inspect_game.py) · [Independent finish verification](verify_score.py)
 
+## Five previously tested courses
+
+December finished in **4:23.300** and April in **1:52.150**. Both matched the release on every one of their 2,999 controls and 11,996 supplied pictures. The known-course finish count rose from four to five. The native verifier checks every route field exactly on Ubuntu. For a portable replay, only three floating-point fit diagnostics use relative tolerance of 1e-14. In December both notebooks produced the same fitted width on each host, 0.946627454957544 on Mac and 0.9466274549575445 on Ubuntu. [Five paired games](outcomes.json)
+
 ## Checks outside the maze
 
 Both notebooks made the same 149 moves and received the same 149 decision pictures in each of the four standard games on Ubuntu. The candidate passed all 701 installed tests and wrote the expected submission in both supported directory layouts. On the earlier game recordings it reproduced every move across 2,991 Frogger turns and 2,093 Minesweeper turns. [Stock games and both saves](stock-qualification.json) · [Installed source and earlier recordings](source-checks.json) · [Original stock records](https://github.com/lucronn/sdcp/releases/download/maze-side-passage/stock-compatibility.tar.zst)
 
-December finished in **4:23.300** and April in **1:52.150**. Both matched the release on every one of their 2,999 controls and 11,996 supplied pictures. The known-course finish count rose from four to five. The native verifier checks every route field exactly on Ubuntu. For a portable replay, only three floating-point fit diagnostics use relative tolerance of 1e-14. In December both notebooks produced the same fitted width on each host, 0.946627454957544 on Mac and 0.9466274549575445 on Ubuntu. [Five paired games](outcomes.json)
-
 ## First attempts on the unopened September course
 
 Both players started with the same picture. Compared with each of the five earlier courses, September's opening wall was at least eight pixels away from its former position in 62 to 126 of the 600 columns. At 17.4 seconds the previous player turned left and the new one stepped sideways for three frames. Both reached green. The game printed **1:43.650** for the previous player and **1:41.850** for the revision, a **1.80-second gain**. Both delivered 2,999 decisions and stopped moving on the result screen. [Registration before play](https://github.com/lucronn/sdcp/issues/144#issuecomment-7979899170) · [Both first attempts](september.json) · [Opening playfields](september-openings.json)
+
+## Selected notebook
+
+The former notebook finished five of these six courses. The new one finished all six. Both September first attempts and the five candidate games were restored on fresh Ubuntu workers. Each reproduced all 2,999 decisions, the complete native route and the original finish clock. [Selected build](https://github.com/lucronn/sdcp/releases/tag/five-first-person-maze-finishes) · [Independent Linux replays](verification.json) · [Release qualification](selected.json)
+
+The downloaded release rebuilt to the same notebook byte for byte and passed all 701 packaged tests. The working checkout passed those same 701 and two additional local flight-picture tests.
