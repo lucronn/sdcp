@@ -3,6 +3,7 @@ import argparse
 import gzip
 from hashlib import sha256
 import os
+import re
 from pathlib import Path
 import shutil
 import subprocess
@@ -27,7 +28,7 @@ def package(source, kit, root):
         archive.extractall(staged,filter='data')
     subprocess.run(['patch','-p1','-i',HERE/'planner.patch'],cwd=staged,check=True)
     assert digest(staged/'agent.py')==trial['agent']
-    test=HERE/'test_race_side_clearance.py'
+    test, = sorted(HERE.glob('test_race_*.py'))
     dest=staged/'tests'/test.name
     assert not dest.exists()
     shutil.copyfile(test,dest)
@@ -52,9 +53,10 @@ def package(source, kit, root):
             env={**os.environ,'PYTHONPATH':str(kit)},stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
     (root/'installed-tests.txt').write_text(result.stdout)
     result.check_returncode()
-    assert 'Ran 742 tests' in result.stdout and 'skipped' not in result.stdout and result.stdout.rstrip().endswith('OK')
+    count = re.search(r'^Ran (\d+) tests? in ', result.stdout, re.MULTILINE)
+    assert count and 'skipped' not in result.stdout and result.stdout.rstrip().endswith('OK')
     record=dict(parent=pins['source'],source=digest(archive),notebook=digest(book),agent=digest(installed/'agent.py'),
-                installed_tests=742,native_helpers=sorted(p.name for p in installed.glob('*.so')))
+                installed_tests=int(count[1]),native_helpers=sorted(p.name for p in installed.glob('*.so')))
     assert len(record['native_helpers'])==6
     save(root/'package.json',record)
     return record

@@ -1,10 +1,12 @@
 """Run the lateral clearance reader against the selected contest notebook."""
 import argparse
+import os
 from pathlib import Path
 import sys
 
-HERE = Path(__file__).resolve().parent
-HEALTH = HERE.parent
+SCRIPTS = Path(__file__).resolve().parent
+HEALTH = SCRIPTS.parent
+HERE = HEALTH / os.environ.get('SDCP_CLEARANCE_STUDY', SCRIPTS.name)
 sys.path.insert(0,str(HEALTH/'last-clear-turn'))
 from study import build
 from pair import capture, game, role_report
