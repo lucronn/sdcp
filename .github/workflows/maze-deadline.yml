@@ -5,13 +5,17 @@ on:
       phase:
         description: Play the reserved board or check the full source suites and stock circuits
         type: choice
-        options: [play, qualify]
+        options: [play, transfer, qualify]
         default: play
 permissions:
   contents: read
 jobs:
   play:
-    if: inputs.phase == 'play'
+    if: inputs.phase == 'play' || inputs.phase == 'transfer'
+    strategy:
+      fail-fast: false
+      matrix:
+        board: ${{ fromJSON(inputs.phase == 'transfer' && '["march","august"]' || '["february"]') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
@@ -36,18 +40,20 @@ jobs:
       - name: Stage the organizer and reproduce the released notebook
         run: |
           python benchmarks/submission-output/public-roster/hosted-linux/prepare.py "$RUNNER_TEMP/games/released" --release-file benchmarks/first-person-maze/opening-bounds/stock-clock/inputs.json
-      - name: Play the two February games on this host
-        run: python -u benchmarks/maze-control-clock/last-stairs/trial.py "$RUNNER_TEMP/games"
+      - name: Play the two registered games on this host
+        env:
+          BOARD: ${{ matrix.board }}
+        run: python -u benchmarks/maze-control-clock/last-stairs/trial.py "$RUNNER_TEMP/games" --board "$BOARD"
       - uses: actions/upload-artifact@v6
         if: always()
         with:
-          name: maze-deadline-february
+          name: maze-deadline-${{ matrix.board }}
           path: |
-            ${{ runner.temp }}/games/february-cameras.tar.zst
-            ${{ runner.temp }}/games/february-archive.json
-            ${{ runner.temp }}/games/february-*/practice.json
-            ${{ runner.temp }}/games/february-*/gga_run_details.json
-            ${{ runner.temp }}/games/february-*/turns.jsonl
+            ${{ runner.temp }}/games/*-cameras.tar.zst
+            ${{ runner.temp }}/games/*-archive.json
+            ${{ runner.temp }}/games/*-*/practice.json
+            ${{ runner.temp }}/games/*-*/gga_run_details.json
+            ${{ runner.temp }}/games/*-*/turns.jsonl
           if-no-files-found: warn
   qualify:
     if: inputs.phase == 'qualify'

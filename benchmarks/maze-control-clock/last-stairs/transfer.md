@@ -1,0 +1,5 @@
+# Two additional boards for the frozen deadline player
+
+The February 23 pair played the same 599 commands and scored 494 apiece. To test whether the rule changes a decision away from January, use the **same frozen contestants** on two further practice dates selected before opening either board. Use March 9, 2027 (challenger first) and August 27, 2027 (release first). Each pair gets a separate native Ubuntu host and two sequential two-minute games. The January full-clock challenger is still playing.
+
+Require the printed date and opening wall layout to distinguish each board. Compare all 599 decisions per game, original JPEGs, the controls up to five seconds remaining, and corroborated scores. Report both boards, including any early cap or missing decision. One higher held-out result, no lower held-out result, and clean matched timing are required to establish a transferred scoring gain. A tie with changed controls establishes that the rule acted, with its actual outcome. End this series after the two additional boards.
