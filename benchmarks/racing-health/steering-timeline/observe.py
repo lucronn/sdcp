@@ -30,8 +30,8 @@ def inspect(race, role, replay_only=False, *, builds=None, include_crashes=False
     assert saved==receipt['gateway_row'] and official['score']==receipt['raw_score'] and official['seed']==receipt['seed']
     rows=[json.loads(t) for t in (race/'turns.jsonl').read_bytes().splitlines()]
     packets=[json.loads(t) for t in (race/'packets.jsonl').read_bytes().splitlines()]
-    ids=read(HERE/'builds.json') if builds is None else builds
     if not replay_only:
+        ids=read(HERE/'builds.json') if builds is None else builds
         assert receipt['notebook_sha256']==ids[role]['notebook'] and receipt['source_sha256']==ids[role]['agent']
 
     @lru_cache(maxsize=64)
