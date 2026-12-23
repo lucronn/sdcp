@@ -1,18 +1,21 @@
 """Run the two parent racers with their ordinary or exchanged first reply."""
 import argparse
 from hashlib import sha256
+import os
 from pathlib import Path
 import subprocess
 import sys
 
-HERE = Path(__file__).resolve().parent
-HEALTH = HERE.parent
-PARENTS = HEALTH / 'previous-car-fill'
+SCRIPTS = Path(__file__).resolve().parent
+HEALTH = SCRIPTS.parent
+HERE = HEALTH / os.environ.get('SDCP_RACING_EXCHANGE', SCRIPTS.name)
 sys.path.insert(0, str(HEALTH / 'last-clear-turn'))
 from study import build as build_parents
 from pair import capture, check_player, game, read, role_report, save
 
-ROADS = {'fresh5': ('unseen', 518136), 'o': ('remaining', 467903), 'holdout4': ('primary', 680443)}
+SUITE = read(HERE / 'suite.json')
+PARENTS = HEALTH / SUITE['parents']
+ROADS = SUITE['roads']
 ROLES = ('release', 'trial')
 CASES = {road+'-'+mode: (seed, 120, ROLES[(i+j)%2])
          for i,(road,(_,seed)) in enumerate(ROADS.items()) for j,mode in enumerate(('control','exchange'))}
