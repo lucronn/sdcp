@@ -38,3 +38,5 @@ Extract `flight-steering-cameras.tar.zst` into an empty directory. Run the two `
 ## Two ways to steer after the ship disappears
 
 The released player earned **$4,490** over the stock and fresh two-minute courses. Waiting for a visible ship earned **$4,450** with the waypoint held and **$4,450** with the route still updating. The six original recordings contain 3,594 decisions. Both movement trials passed 697 source tests. Both trials missed the registered acceptance rule. The released notebook stays selected. [Cash, remaining ships and the first different controls](https://github.com/lucronn/sdcp/blob/main/benchmarks/flight-closing/stock-clock/steering/README.md) · [Six original game recordings](https://github.com/lucronn/sdcp/releases/tag/flight-visible-position-trials) [Watch the game cameras](flight-steering.mp4#t=0.1)
+
+The Ubuntu verifier downloaded the published camera archive and source. It independently reproduced both complete scorecards and all six ending balances and ship counts. [Hosted replay](https://github.com/lucronn/sdcp/actions/runs/51214648680)
