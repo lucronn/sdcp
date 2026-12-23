@@ -1,0 +1,55 @@
+--- a/agent.py
++++ b/agent.py
+@@ -537,0 +538,32 @@
++
++
++def side_clear_ticks(hazards, player, obs, speed, directions):
++    """Count clear ticks before the first side touch. A body hit or unavailable path returns -1."""
++    cadence = obs.info['grid_frames']
++    if not directions or not 1 <= cadence <= 8 or len(directions) != cadence or not 0 < speed <= hazards.height:
++        return -1
++    x, y, _ = player
++    for frame in range(obs.frame, obs.frame + cadence):
++        x, y = track_position_at_tick(x, y, obs.program, frame)
++    clear = cadence
++    moves = ((0, 0), (-1, 0), (1, 0), (0, -1), (0, 1))
++    for offset, direction in enumerate(directions):
++        dx, dy = moves[direction]
++        x = min(247, max(8, x + TRACK_SPEED * dx))
++        y = min(249, max(8, y + TRACK_SPEED * dy))
++        row = y - round((cadence + offset + 1) * speed)
++        band = hazards.crop((x - 9, row - 8, x + 10, row + 9))
++        if band.getbbox():
++            if band.crop((1, 0, 18, 17)).getbbox():
++                return -1
++            clear = min(clear, offset)
++    return clear
++
++
++def racing_turn_order(directions):
++    """Keep successive left/right turns, ignoring how long each lasts."""
++    turns = []
++    for direction in directions:
++        if direction in (1, 2) and (not turns or turns[-1] != direction):
++            turns.append(direction)
++    return turns
+@@ -750 +782 @@
+-def track_course(line, hazards, pickups, player, obs, scroll_speed=TRACK_SPEED, *, hit_cost=15, queued_contact=None):
++def track_course(line, hazards, pickups, player, obs, scroll_speed=TRACK_SPEED, *, hit_cost=15, queued_contact=None, hazard_half_width=8):
+@@ -770 +802 @@
+-    blocked = contact_patterns(hazards, xs, rows, 8, 8)
++    blocked = contact_patterns(hazards, xs, rows, hazard_half_width, 8)
+@@ -1325,0 +1358 @@
++    hit_cost = .75 if confirmed_full else 15
+@@ -1327 +1360,10 @@
+-                              hit_cost=.75 if confirmed_full else 15, queued_contact=contact)
++                              hit_cost=hit_cost, queued_contact=contact)
++    turns = racing_turn_order(directions or ())
++    if turns:
++        clear = side_clear_ticks(fringe, player, obs, scroll_speed, directions)
++        if 0 <= clear < cadence:
++            wider = track_course(line, fringe, pickups, player, obs, scroll_speed,
++                                 hit_cost=hit_cost, queued_contact=contact, hazard_half_width=9)
++            if (wider and racing_turn_order(wider) == turns
++                    and side_clear_ticks(fringe, player, obs, scroll_speed, wider) > clear):
++                directions = wider

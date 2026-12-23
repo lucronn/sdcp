@@ -31,6 +31,13 @@ assert set(UNOPENED.values()).isdisjoint(SEEDS.values())
 SEEDS.update(UNOPENED)
 if (HERE / 'courses.json').is_file():
     registered = read(HERE / 'courses.json')
+    earlier = HERE / 'prior-study.json'
+    if earlier.is_file():
+        previous = read(HEALTH / read(earlier)['study'] / 'courses.json')
+        for courses in previous.values():
+            for name, seed in courses.items():
+                assert name not in SEEDS or SEEDS[name] == seed
+                SEEDS[name] = seed
     known = registered['primary']
     fresh = registered['unseen']
     assert set(known) <= set(SEEDS) and all(SEEDS[n] == s for n, s in known.items())

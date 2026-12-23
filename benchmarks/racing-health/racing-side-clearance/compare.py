@@ -30,7 +30,8 @@ def compare(root, group, repeat=None):
     prior = {n:p['trial'] for g in ('primary','remaining','unseen')
              for n,p in read(previous/(g+'.json'))['roads'].items()}
     if (HERE / 'courses.json').is_file():
-        history = HEALTH / 'later-side-contact'
+        earlier = HERE / 'prior-study.json'
+        history = HEALTH / (read(earlier)['study'] if earlier.is_file() else 'later-side-contact')
         prior.update({n: p['release'] for g in ('primary', 'unseen')
                       for n, p in read(history / (g + '.json'))['roads'].items()})
     checks = {'clocks':all(r['complete'] for p in rows.values() for r in p.values())}
