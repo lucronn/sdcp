@@ -29,6 +29,20 @@ All eight original paired clocks were complete. Each complete drive received 2,3
 
 The rebuildable notebook passed 763 installed tests and compiled six native helpers. In four stock Mac openings, 596 of 596 controls and 596 of 596 decision pictures matched the selected driver. [Mac openings](mac-openings.json) · [Native Linux practices](https://github.com/lucronn/sdcp/actions/runs/51462919848)
 
+## Why the eighth race steered differently
+
+I replayed the same rebuilt notebook on both sets of recorded game pictures. It reproduced all 599 original replies on each. Then I exchanged one measured input at a time between the two route calculations and checked whether each side produced the other side’s steering. This follow-up uses the completed recordings.
+
+| Game time | What reproduced the change in both directions |
+| --- | --- |
+| 13.00 s | The obstacle outlines differed at 13 pixels. Exchanging those outlines switched the first move between left and up. The car position, health and estimated road speed agreed. |
+| 13.20 s | The keys already scheduled by the previous reply. |
+| 13.60 s | The measured car position and refill map together. The cars were now 24 pixels apart vertically. |
+| 23.80 s | Five pixels in the refill map. Exchanging that map switched the choice between waiting and steering right. |
+| 24.00 s | The keys already scheduled by the previous reply. |
+
+Both cars finished at 672. These comparisons identify which planner inputs changed a decision. The source of the differences in the original rendered pictures is still open. [Measurements for each exchange](edge-sensitivity.json) · [Replay and comparison code](edge_sensitivity.py) · [Ongoing camera work](https://github.com/lucronn/sdcp/issues/178)
+
 ## Reproduce
 
 Download the [raw archives and notebook](https://github.com/lucronn/sdcp/releases/tag/racing-shorter-sideways). In the public organizer practice Python environment, with zstd, a C compiler and the pinned organizer kit, run the following from this directory. Use a new output directory.
@@ -42,4 +56,5 @@ To reconstruct the pre-race expectations, put the assets from the [previous came
 ```sh
 python expected_paths.py /path/to/release-assets /path/to/earlier-assets /tmp/shorter-driver-verified/rebuilt-players/trial /path/to/organizer-kit /path/to/scratch --check
 python compare_routes.py /path/to/release-assets /path/to/earlier-assets /path/to/scratch --check
+python edge_sensitivity.py /path/to/release-assets /path/to/earlier-assets /tmp/shorter-driver-verified/rebuilt-players/trial /path/to/organizer-kit /path/to/scratch --check
 ```
