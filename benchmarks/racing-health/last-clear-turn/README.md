@@ -1,0 +1,7 @@
+# The last clear turn on road S
+
+At 14.20 seconds the racer could see a blue refill on the right. The car had one measured row of health. The released notebook steered right four times. Removing only that square from its refill map changed the reply to one step left and three waits. The reachable-refill trial made that same choice with the original picture. At 42% pictured health on road F, both notebooks still steered toward a reachable refill. [Same-picture steering substitutions](pictured-choice.json) · [Measured off-stripe health loss](reserve.json)
+
+I replayed the turn in the actual game. At **14.40 seconds**, seven of the nine held arrow directions crashed at **14.65**. Down and down-right survived until **14.75**. Each run matched all 292 original camera pictures up to the first possible effect. Waiting one decision earlier, at **14.20**, let the same car last until **17.90**, increasing its first-life score from **62 to 75**. All 1,089 decisions across the eleven short games arrived and replayed exactly. [All changed inputs, pictures and scores](probe-results.json) · [Original recordings](probe-archives.json)
+
+The general trial estimates how far the racer can get on the visible health remaining. I froze it before playing nine paired Linux courses. [Registered races and selection criteria](registration.md) · [Notebook hashes](builds.json) · [Installed test results](installed-tests.txt)
