@@ -1,0 +1,211 @@
+--- a/agent.py
++++ b/agent.py
+@@ -637,24 +637,34 @@
+         center_cost = [.008 * abs(py - 242) for py in ys]
+     else:
+         center_cost = [.0007 * abs(py - 221) for py in ys]
++    # A clipped footprint contains no evidence about the road beyond the top edge.
++    # Charge one vertical step for each such tick, independently of actual orange contact.
++    layer_rows = pictured_track_rows(ys, shifts_y[1:], center_cost)
+     start_x, start_y = xs.index(x), ys.index(y)
+     first_contact = None if queued_contact is None else (queued_contact[2], hit_cost)
+     normal_cost = hit_cost if first_contact is None else 15
+     plan = footprint_route(blocked, healing, ys, shifts_y[1:], off_line, center_cost, start_x, start_y, cadence,
+                            penalty_cost=normal_cost, credit_value=healing_bonus, horizontal=.045, vertical=.45,
+-                           first_contact=first_contact)
++                           first_contact=first_contact, layer_rows=layer_rows)
+     if plan is not None:
+         return plan
+     if first_contact is not None:
+         return contact_course_plan(blocked, healing, ys, shifts_y[1:], off_line, center_cost, start_x, start_y,
+-                                   cadence, normal_cost, healing_bonus, first_contact)
++                                   cadence, normal_cost, healing_bonus, first_contact, layer_rows)
+     row_costs = track_cost_rows(blocked, healing, off_line, healing_bonus, hit_cost)
+     solver = scalar_course_plan if np is None else array_course_plan
+-    return solver(len(xs), ys, shifts_y, row_costs, center_cost, start_x, start_y, cadence)
++    return solver(len(xs), ys, shifts_y, row_costs, center_cost, start_x, start_y, cadence, layer_rows)
++
++
++def pictured_track_rows(ys, shifts, center_cost):
++    if min(ys) - max(shifts) >= 8:
++        return None
++    return [bias + (.45 if y - shift < 8 else 0.)
++            for shift in shifts for y, bias in zip(ys, center_cost)]
+ 
+ 
+ def contact_course_plan(blocked, healing, ys, shifts, columns, rows, start_x, start_y,
+-                        prefix, penalty_cost, healing_bonus, first_contact):
++                        prefix, penalty_cost, healing_bonus, first_contact, layer_rows=None):
+     """Portable backward search. Future cost depends on whether this path already cleared a hit."""
+     directions = ((0, 0, 0.), (-1, 0, .045), (1, 0, .045), (0, -1, .45), (0, 1, .45))
+     initial_phase, first_price = first_contact
+@@ -674,7 +684,8 @@
+             following = next_track_contact(phase, hit)
+             hazard = penalty_cost if phase == CONTACT_SPENT else first_price
+             price = (columns[nx] + (hazard if hit else 0.)) - (healing_bonus if healing[row] & bit else 0.)
+-            total = ((best(tick + 1, nx, ny, following)[0] + price) + rows[ny]) + movement
++            bias = rows[ny] if layer_rows is None else layer_rows[tick * len(ys) + ny]
++            total = ((best(tick + 1, nx, ny, following)[0] + price) + bias) + movement
+             if total < lowest:
+                 lowest, chosen = total, move
+         return lowest, chosen
+@@ -691,13 +702,14 @@
+     return plan
+ 
+ 
+-def array_course_plan(width, ys, shifts_y, row_costs, center_cost, start_x, start_y, cadence):
++def array_course_plan(width, ys, shifts_y, row_costs, center_cost, start_x, start_y, cadence, layer_rows=None):
+     """Solve the five cardinal choices over every position at each future tick."""
+     height = len(ys)
+     row_indices = {row: i for i, row in enumerate(row_costs)}
+     rows_at_tick = [[row_indices[y - shift] for y in ys] for shift in shifts_y[1:]]
+     layers = np.asarray(list(row_costs.values()), dtype=np.float64)[rows_at_tick]
+     bias = np.asarray(center_cost)[:, None]
++    layered = None if layer_rows is None else np.asarray(layer_rows).reshape(len(layers), height, 1)
+     entering = np.full((height + 2, width + 2), np.inf)
+     inside = entering[1:-1, 1:-1]
+     future = np.zeros((height, width))
+@@ -706,7 +718,7 @@
+     for tick in range(len(layers), 0, -1):
+         # Match the scalar solver's two additions. Reassociation can change a tie.
+         np.add(future, layers[tick - 1], out=inside)
+-        inside += bias
++        inside += bias if layered is None else layered[tick - 1]
+         options[0] = inside
+         np.add(entering[1:-1, :-2], .045, out=options[1])
+         np.add(entering[1:-1, 2:], .045, out=options[2])
+@@ -718,7 +730,7 @@
+     return course_prefix(plans, start_y * width + start_x, width)
+ 
+ 
+-def scalar_course_plan(width, ys, shifts_y, row_costs, center_cost, start_x, start_y, cadence):
++def scalar_course_plan(width, ys, shifts_y, row_costs, center_cost, start_x, start_y, cadence, layer_rows=None):
+     # Costs outside the playable region stay infinite. Work back from the
+     # last visible tick and retain only the decisions we can actually send.
+     stride = width + 2
+@@ -738,7 +750,7 @@
+         for iy, left, right in reachable_rows(tick):
+             row = ys[iy] - shifts_y[tick]
+             costs = row_costs[row]
+-            bias = center_cost[iy]
++            bias = center_cost[iy] if layer_rows is None else layer_rows[(tick - 1) * len(ys) + iy]
+             index = (iy + 1) * stride + 1 + left
+             for ix in range(left, right):
+                 entering[index] = future[index] + costs[ix] + bias
+--- a/mask_windows.py
++++ b/mask_windows.py
+@@ -188,15 +188,18 @@
+     return {(output[2 * i], output[2 * i + 1]) for i in range(count)}
+ 
+ 
+-@lru_cache(maxsize=2)
+-def native_route(contact=False):
++@lru_cache(maxsize=4)
++def native_route(contact=False, layered=False):
+     try:
+         library = ctypes.CDLL(str(Path(__file__).with_name("mask_windows_v1.so")))
+-        route = library.sdcp_contact_route_v1 if contact else library.sdcp_footprint_route_v1
++        if layered:
++            route = library.sdcp_layered_route_v1
++        else:
++            route = library.sdcp_contact_route_v1 if contact else library.sdcp_footprint_route_v1
+     except (AttributeError, OSError):
+         return None
+     arguments = (ctypes.c_int,) * 6 + (ctypes.c_void_p,) * 4 + (ctypes.c_double,) * 4
+-    if contact:
++    if contact or layered:
+         arguments += (ctypes.c_int, ctypes.c_double)
+     route.argtypes = arguments + (ctypes.c_void_p,)
+     route.restype = ctypes.c_int
+@@ -204,7 +207,7 @@
+ 
+ 
+ def footprint_route(penalties, credits, ys, shifts, column_cost, row_cost, start_x, start_y, prefix,
+-                    *, penalty_cost, credit_value, horizontal, vertical, first_contact=None):
++                    *, penalty_cost, credit_value, horizontal, vertical, first_contact=None, layer_rows=None):
+     """Least-cost prefix on scrolling rows. Bit x in a row prices contact at column x.
+ 
+     Shifts are in screen rows at each future tick. Return None when the caller
+@@ -216,7 +219,9 @@
+         return None
+     if first_contact is not None and first_contact[0] not in (0, 1, 2):
+         return None
+-    route = native_route(first_contact is not None)
++    if layer_rows is not None and len(layer_rows) != height * ticks:
++        return None
++    route = native_route(first_contact is not None, layered=layer_rows is not None)
+     if route is None:
+         return None
+     layers = [y - shift for shift in shifts for y in ys]
+@@ -224,11 +229,11 @@
+         hit = array('Q', map(penalties.__getitem__, layers))
+         gain = array('Q', map(credits.__getitem__, layers))
+         columns = array('d', column_cost)
+-        rows = array('d', row_cost)
++        rows = array('d', row_cost if layer_rows is None else layer_rows)
+     except (KeyError, OverflowError):
+         return None
+     out = (ctypes.c_ubyte * prefix)()
+-    extra = () if first_contact is None else first_contact
++    extra = first_contact if first_contact is not None else ((-1, penalty_cost) if layer_rows is not None else ())
+     if hit.itemsize == 8 and columns.itemsize == ctypes.sizeof(ctypes.c_double) and route(
+         width, height, ticks, prefix, start_x, start_y, hit.buffer_info()[0], gain.buffer_info()[0],
+         columns.buffer_info()[0], rows.buffer_info()[0], penalty_cost, credit_value, horizontal, vertical, *extra, out
+--- a/mask_windows.c
++++ b/mask_windows.c
+@@ -228,7 +228,7 @@
+                             const uint64_t *penalties, const uint64_t *credits,
+                             const double *column_cost, const double *row_cost,
+                             double penalty_cost, double credit_value, double horizontal, double vertical,
+-                            int initial_contact, double first_price, uint8_t *out) {
++                            int initial_contact, double first_price, int layered_rows, uint8_t *out) {
+     if (width < 1 || width > 64 || height < 1 || height > 64 || ticks < 1 || ticks > 64 ||
+         prefix < 1 || prefix > ticks || start_x < 0 || start_x >= width || start_y < 0 ||
+         start_y >= height || !penalties || !credits || !column_cost || !row_cost || !out) return 0;
+@@ -238,7 +238,8 @@
+     const double weights[] = {penalty_cost, credit_value, horizontal, vertical, first_price};
+     for (int i = 0; i < 5; ++i) if (!(fabs(weights[i]) <= limit)) return 0;
+     for (int x = 0; x < width; ++x) if (!(fabs(column_cost[x]) <= limit)) return 0;
+-    for (int y = 0; y < height; ++y) if (!(fabs(row_cost[y]) <= limit)) return 0;
++    const int row_count = layered_rows ? ticks * height : height;
++    for (int i = 0; i < row_count; ++i) if (!(fabs(row_cost[i]) <= limit)) return 0;
+ 
+     const int stride = width + 2;
+     const int cells = stride * (height + 2);
+@@ -256,7 +257,7 @@
+             const int right = start_x + span < width ? start_x + span : width - 1;
+             const int layer = (tick - 1) * height + y;
+             const uint64_t hit = penalties[layer], gain = credits[layer];
+-            const double bias = row_cost[y];
++            const double bias = row_cost[layered_rows ? layer : y];
+             for (int x = left; x <= right; ++x) {
+                 const uint64_t bit = UINT64_C(1) << x;
+                 const int overlap = (hit & bit) != 0;
+@@ -315,7 +316,7 @@
+                             uint8_t *out) {
+     return footprint_route(width, height, ticks, prefix, start_x, start_y, penalties, credits,
+                            column_cost, row_cost, penalty_cost, credit_value, horizontal, vertical,
+-                           -1, penalty_cost, out);
++                           -1, penalty_cost, 0, out);
+ }
+ 
+ int sdcp_contact_route_v1(int width, int height, int ticks, int prefix, int start_x, int start_y,
+@@ -325,5 +326,16 @@
+                             int initial_contact, double first_price, uint8_t *out) {
+     return footprint_route(width, height, ticks, prefix, start_x, start_y, penalties, credits,
+                            column_cost, row_cost, penalty_cost, credit_value, horizontal, vertical,
+-                           initial_contact, first_price, out);
+-}
++                           initial_contact, first_price, 0, out);
++}
++
++/* One complete row price for each tick and reachable screen height. */
++int sdcp_layered_route_v1(int width, int height, int ticks, int prefix, int start_x, int start_y,
++                          const uint64_t *penalties, const uint64_t *credits,
++                          const double *column_cost, const double *layer_rows,
++                          double penalty_cost, double credit_value, double horizontal, double vertical,
++                          int initial_contact, double first_price, uint8_t *out) {
++    return footprint_route(width, height, ticks, prefix, start_x, start_y, penalties, credits,
++                           column_cost, layer_rows, penalty_cost, credit_value, horizontal, vertical,
++                           initial_contact, first_price, 1, out);
++}
