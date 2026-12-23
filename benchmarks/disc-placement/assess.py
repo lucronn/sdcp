@@ -82,15 +82,18 @@ def moves(board, own):
 
 def assess(root, name, role):
     folder=root/GAMES[name][role]
+    study = HERE / 'window' if name.startswith('adjusted_') else HERE
+    ids=read(study/'builds.json')[role]
+    return assess_run(folder,ids,GRIDS[name])
+
+
+def assess_run(folder, ids, rect):
     receipt=read(folder/'practice.json')
     official,=read(folder/'gga_run_details.json')['per_game_results']
     packets=read(folder/'pictures.json')
     turns=[json.loads(row) for row in (folder/'turns.jsonl').read_bytes().splitlines()]
-    study = HERE / 'window' if name.startswith('adjusted_') else HERE
-    ids=read(study/'builds.json')[role]
     assert (receipt['notebook_sha256'],receipt['source_sha256'])==(ids['notebook'],ids['agent'])
     assert len(turns)==len(packets)==official['steps']
-    rect=GRIDS[name]
     @lru_cache(maxsize=300)
     def read_camera(key):
         data=(folder/'pictures'/(key+'.jpg')).read_bytes()
