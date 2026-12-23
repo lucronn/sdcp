@@ -7,6 +7,11 @@ on:
         description: Play the registered games or verify the public camera archive
         options: [play, verify]
         default: play
+      trial:
+        type: choice
+        description: Browser setting and pinned contestant
+        options: [frame-limit, draw-stages]
+        default: frame-limit
 permissions:
   contents: read
 jobs:
@@ -22,6 +27,9 @@ jobs:
             arch: aarch64
     runs-on: ${{ matrix.host }}
     timeout-minutes: 75
+    env:
+      TRIAL: ${{ inputs.trial }}
+      RELEASE_FILE: ${{ inputs.trial == 'draw-stages' && 'benchmarks/maze-control-clock/frame-pacing/draw-stages/inputs.json' || 'benchmarks/first-person-maze/opening-bounds/stock-clock/inputs.json' }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -46,11 +54,11 @@ jobs:
           python -m playwright install --only-shell chromium
           pkg-config --exists libjpeg || sudo apt-get install -y libjpeg-dev
       - name: Restore the released notebook and verified organizer
-        run: python benchmarks/submission-output/public-roster/hosted-linux/prepare.py "$RUNNER_TEMP/stage" --release-file benchmarks/first-person-maze/opening-bounds/stock-clock/inputs.json
+        run: python benchmarks/submission-output/public-roster/hosted-linux/prepare.py "$RUNNER_TEMP/stage" --release-file "$RELEASE_FILE"
       - name: Play both games in both orders
-        run: python -u benchmarks/maze-control-clock/frame-pacing/run.py "$RUNNER_TEMP/stage" "$RUNNER_TEMP/originals"
+        run: python -u benchmarks/maze-control-clock/frame-pacing/run.py "$RUNNER_TEMP/stage" "$RUNNER_TEMP/originals" --trial "$TRIAL"
       - name: Reconstruct the comparisons from the original files
-        run: python -u benchmarks/maze-control-clock/frame-pacing/run.py "$RUNNER_TEMP/stage" "$RUNNER_TEMP/originals" --verify
+        run: python -u benchmarks/maze-control-clock/frame-pacing/run.py "$RUNNER_TEMP/stage" "$RUNNER_TEMP/originals" --trial "$TRIAL" --verify
       - name: Preserve original cameras and organizer outputs
         if: always()
         run: |
@@ -91,4 +99,6 @@ jobs:
       - name: Install the pinned replay dependencies
         run: python -m pip install -r benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
       - name: Restore every public clock, control and picture comparison
-        run: python -u benchmarks/maze-control-clock/frame-pacing/restore.py "$RUNNER_TEMP/verified"
+        env:
+          TRIAL: ${{ inputs.trial }}
+        run: python -u benchmarks/maze-control-clock/frame-pacing/restore.py "$RUNNER_TEMP/verified" --trial "$TRIAL"

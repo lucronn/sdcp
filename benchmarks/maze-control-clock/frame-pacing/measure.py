@@ -16,6 +16,7 @@ sys.path.insert(0, str(BENCH / "four-color-memory/repeated-views/stock-clock"))
 from check_flight import photographed_cash
 
 FLAG = "--disable-frame-rate-limit"
+DRAW_STAGES = "--run-all-compositor-stages-before-draw"
 GAMES = {"blarglike": pictured_scores, "asteroid_capitalist": photographed_cash}
 PINS = read(BENCH / "first-person-maze/opening-bounds/stock-clock/inputs.json")
 
@@ -35,10 +36,10 @@ def launched_browser(log):
     return {"executable": executable, "sha256": digest, "options": options}
 
 
-def common_options(launch):
+def common_options(launch, flag=FLAG):
     # Playwright creates a new temporary user-data directory for every game.
     return ["--user-data-dir=<fresh>" if s.startswith("--user-data-dir=") else s
-            for s in launch["options"] if s != FLAG]
+            for s in launch["options"] if s != flag]
 
 
 def frame_times(folder, game):
@@ -58,13 +59,13 @@ def frame_times(folder, game):
             "pictured_frame_s": round(sum(r["end_ns"] - r["start_ns"] for r in complete) / 1e9, 4)}
 
 
-def compare(raw, source, game, order, duration, seen):
+def compare(raw, source, game, order, duration, seen, *, flag=FLAG, pins=PINS):
     sys.path.insert(0, str(source))
     arms, traces, launches = {}, {}, {}
     names = [f"{game}-{role}-{order}" for role in ("stock", "trial")]
     for role, name in zip(("stock", "trial"), names):
         folder = raw / name
-        result, rows, info = arm(folder, raw / "pictures", seen, duration, PINS,
+        result, rows, info = arm(folder, raw / "pictures", seen, duration, pins,
                                  game_id=game, score_reader=GAMES[game])
         assert info["date"] == "2026-07-23" and info["salt"] is None and info["role"] == "live"
         launches[role] = read(folder / "launch.json")
@@ -79,8 +80,8 @@ def compare(raw, source, game, order, duration, seen):
     turns = duration * 5 - 1
     tests = {
         "browser_binary": left["sha256"] == right["sha256"] and a["browser"] == b["browser"],
-        "actual_flag": FLAG not in left["options"] and right["options"].count(FLAG) == 1,
-        "other_flags": common_options(left) == common_options(right),
+        "actual_flag": flag not in left["options"] and right["options"].count(flag) == 1,
+        "other_flags": common_options(left, flag) == common_options(right, flag),
         "renderer": bool(a["renderer"]) and not a["renderer"].startswith("unknown") and a["renderer"] == b["renderer"],
         "seed": a["seed"] == b["seed"],
         "clean_delivery": a["clean"] and b["clean"],
@@ -90,6 +91,17 @@ def compare(raw, source, game, order, duration, seen):
         "held_states": matched["held_states"] == turns,
         "pictured_result": bool(a["pictured_peak"]) and a["pictured_peak"] == b["pictured_peak"],
     }
+    if flag == DRAW_STAGES:
+        from details import compare_pictures, intervals
+
+        camera = compare_pictures(raw, game, order)
+        tests["applied_on_same_frame"] = (camera["shared_acknowledgments"] == turns - 1
+                                          and camera["different_effect_frame"] == 0)
+        for role in ("stock", "trial"):
+            timing = intervals(raw / f"{game}-{role}-{order}", game)
+            arms[role]["median_picture_wait_ms"] = timing.get("picture", {}).get("median_ms")
+        waits = [arm_result["median_picture_wait_ms"] for arm_result in (a, b)]
+        tests["ordinary_picture_faster"] = all(w is not None and w > 0 for w in waits) and waits[1] <= .9 * waits[0]
     gain = 1 - b["episode_wall_s"] / a["episode_wall_s"]
     return {"arms": arms, "matched": matched, "checks": tests, "wall_saving_pct": round(100 * gain, 2),
             "qualifies": all(tests.values()) and gain >= .10}
