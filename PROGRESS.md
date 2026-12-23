@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The racer waited for the same crash three times
+
+On the same stretch of road, my racer chose to do nothing three lives in a row. I changed one steering reply at **33.60 seconds**. The first life went from **218 points and a crash** to **675 points without crashing**. Every later reply came from the same notebook. [Watch the 30-second comparison](benchmarks/racing-health/three-racing-crashes/three-crashes.mp4#t=0.1)
+
+I tried that choice separately on the second and third lives. Each survived the rest of its two-minute race. Four earlier changes failed to extend the first life. [Seven interventions, original cameras and full scores](https://github.com/lucronn/sdcp/tree/main/benchmarks/racing-health/three-racing-crashes) · [General reader test](https://github.com/lucronn/sdcp/tree/main/benchmarks/racing-health/three-racing-crashes/traffic)
+
 ## When the racer is running out of health
 
 I taught the racer to check whether it’s chasing a real refill or a cloud of blue flecks when its health is nearly gone. The resulting notebook finished **six roads without a crash**. On S it scored **648** against the release’s **585**. On T it scored **662** against **249**. [Watch the 32-second comparison](benchmarks/racing-health/road-debris/low-health/low-health.mp4#t=0.1)
