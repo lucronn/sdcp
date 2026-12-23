@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The two-flower contestant on the four stock games
+
+The revised maze notebook passed its 705 installed tests and both competition input layouts on Ubuntu. All 596 controls and original pictures matched the release across four standard half-minute games. [Frozen notebook](https://github.com/lucronn/sdcp/releases/download/maze-two-visible-flowers-trial/sdcp-contest.ipynb) · [Reproducible source](https://github.com/lucronn/sdcp/releases/download/maze-two-visible-flowers-trial/practice-source.tar.gz) · [Original stock scores and save records](https://github.com/lucronn/sdcp/blob/main/benchmarks/maze-control-clock/last-stairs/two-flowers/stock-qualification.json)
+
 ## The October maze with two visible flowers
 
 With 4.6 seconds left, the released player went left and the revised player took the stairs. At the last shared camera the revised player led **285–266**. The wall limit stopped the two runs at 117.65 and 116.2 game seconds, respectively. The registered comparison required 120. [Original scores, pictures and player downloads](https://github.com/lucronn/sdcp/blob/main/benchmarks/maze-control-clock/last-stairs/two-flowers/october.json) · [Ubuntu run](https://github.com/lucronn/sdcp/actions/runs/51238618462) [Watch the game cameras](benchmarks/maze-control-clock/last-stairs/two-flowers/october-maze.mp4#t=0.1)

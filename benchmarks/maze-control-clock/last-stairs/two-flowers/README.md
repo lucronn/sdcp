@@ -25,3 +25,7 @@ The independent verifier downloads the measured October camera archive, rebuilds
 October offered no flowers on the proposed route. On the winning January and August recordings, the revised player reproduced all 2,999 and 599 moves respectively. [Decision traces and the final January images](https://github.com/lucronn/sdcp/blob/main/benchmarks/maze-control-clock/last-stairs/two-flowers/opportunities.json)
 
 Each run had six minutes of wall time, including 30 seconds reserved to stop. The release used 21.6 seconds loading and 308.4 playing. The revision used 20.1 and 309.9 seconds. The cameras recorded 580 and 588 decisions. The organizer counted 579 and 587 replies before teardown, with zero refused or dropped. Both organizer score rows saved 0.0. [Original clocks and decision totals](https://github.com/lucronn/sdcp/blob/main/benchmarks/maze-control-clock/last-stairs/two-flowers/opportunities.json)
+
+## Stock compatibility outcome
+
+The revised maze notebook passed its 705 installed tests and both competition input layouts on Ubuntu. All 596 controls and original pictures matched the release across four standard half-minute games. [Frozen notebook](https://github.com/lucronn/sdcp/releases/download/maze-two-visible-flowers-trial/sdcp-contest.ipynb) · [Reproducible source](https://github.com/lucronn/sdcp/releases/download/maze-two-visible-flowers-trial/practice-source.tar.gz) · [Original stock scores and save records](https://github.com/lucronn/sdcp/blob/main/benchmarks/maze-control-clock/last-stairs/two-flowers/stock-qualification.json)
