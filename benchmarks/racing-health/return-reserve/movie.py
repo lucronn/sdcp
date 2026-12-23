@@ -31,8 +31,10 @@ def render(root,dest):
     entry=read(HERE/'archived.json')['s']['last_before_departure']
     full=[Camera(root/'linux/s'/('s-'+r)) for r in ('release','trial')]
     singles=[full[0],*(Camera(root/'moves'/k/'s-player') for k in ('first','departure'))]
-    long_start=clip_start(full,110,13*FPS)
-    short_start=clip_start(singles,190,9*FPS)
+    road_t=[Camera(root/'linux/t'/('t-'+r)) for r in ('release','trial')]
+    long_start=clip_start(full,218,9*FPS)
+    t_start=clip_start(road_t,roads['t']['release']['crash_frames'][0]-3*FPS,8*FPS)
+    short_start=clip_start(singles,230,5*FPS)
     stills=[]
     for role in ('release','trial'):
         plan=plans[role]
@@ -52,20 +54,30 @@ def render(root,dest):
             canvas=Image.new('RGB',(1280,720),PAPER);d=ImageDraw.Draw(canvas)
             if frame<8*FPS:
                 text(d,45,28,'Can the car afford the trip back?',46,bold=True)
-                text(d,49,96,'One picture at 11.40 s. The lines show the next 26 planned moves.',27,MUTED)
+                text(d,49,96,'One picture at 11.40 s. Lines show 26 planned moves. Red marks steps beyond the health budget.',24,MUTED)
                 for i,(x,label,role) in enumerate(zip((80,715),('Released driver','Return-budget trial'),('release','trial'))):
                     text(d,x,160,label,32,bold=True);canvas.paste(stills[i],(x,218))
                     count=plans[role]['over_budget_ticks']
                     text(d,x,654,f'{count} of 26 moves beyond its budget',24)
-            elif frame<21*FPS:
+            elif frame<17*FPS:
                 tick=long_start+frame-8*FPS
                 text(d,45,26,'Two drivers. Same Linux practice road.',43,bold=True)
                 text(d,49,93,'The car scores on the green stripe. Off it, the stripe turns purple and health drains.',24,MUTED)
                 for x,cam,label in zip((78,716),full,('Released driver','Return-budget trial')):
                     text(d,x,155,label,30,bold=True);canvas.paste(cam.at(tick,450),(x,209))
                 text(d,48,669,f'Race clock  {tick/FPS:.2f} s',24,MUTED)
+            elif frame<25*FPS:
+                tick=t_start+frame-17*FPS
+                text(d,45,27,'On road T, the trial gains almost a minute.',42,bold=True)
+                text(d,49,95,'Same race clock. The first scorecard appears when the released car crashes.',25,MUTED)
+                for x,cam,role,label in zip((78,716),road_t,('release','trial'),('Released driver','Return-budget trial')):
+                    text(d,x,154,label,30,bold=True);canvas.paste(cam.at(tick,410),(x,207))
+                    first=roads['t'][role]['crash_frames'][0]/FPS
+                    points=roads['t'][role]['first_life']
+                    text(d,x,627,f'First life   {points} points in {first:.2f} s',24)
+                text(d,48,674,f'Race clock  {tick/FPS:.2f} s',23,MUTED)
             elif frame<30*FPS:
-                tick=short_start+frame-21*FPS
+                tick=short_start+frame-25*FPS
                 text(d,45,26,'What if I change just one decision?',43,bold=True)
                 text(d,48,93,'Three full races. The released driver handles every other turn.',25,MUTED)
                 for x,cam,(group,role),label in zip((40,454,866),singles,(('s','release'),('first','player'),('departure','player')),

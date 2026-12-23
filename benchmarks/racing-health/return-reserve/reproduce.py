@@ -33,6 +33,7 @@ def fresh(root,players):
     with ThreadPoolExecutor(max_workers=2) as pool:
         list(pool.map(get,(*COURSES,'mac-s',*selected())))
     run(HERE/'assess.py',root,players,'--check')
+    run(HERE/'pickup.py',root/'linux/s/s-release',root/'moves/departure/s-player',players,'--check')
 
 
 if __name__=='__main__':

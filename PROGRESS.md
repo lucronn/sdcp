@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Can the racer afford the trip back?
+
+The car earns points on the green stripe. I taught it to check whether it has enough health to get back before it chases a refill. On road T its first life went from **34.5 seconds to 94.2**. Its best life more than doubled, **249 to 518**, and it crashed once instead of twice. [Watch the 37-second comparison](benchmarks/racing-health/return-reserve/return-reserve.mp4#t=0.1)
+
+Road S spoiled the promotion. The trial improved its first life from **62 to 84**, then finished with a lower best score, **537 against 585** on Linux. Standard racing tied at 168. I kept the released driver. [All scores and original footage](https://github.com/lucronn/sdcp/tree/main/benchmarks/racing-health/return-reserve) · [What caused the road T gain?](https://github.com/lucronn/sdcp/blob/main/benchmarks/racing-health/return-reserve/t-switches.md)
+
 ## The last clear turn on road S
 
 My racer saw a blue health refill and went for it. It crashed at **14.65 seconds**. I replayed the same road and changed one decision. Waiting at **14.20** bought **3.25 seconds** and raised the first-life score from **62 to 75**. By **14.40**, the best of nine directions bought a tenth of a second. [Watch the 34-second comparison](benchmarks/racing-health/last-clear-turn/last-clear-turn.mp4#t=0.1)

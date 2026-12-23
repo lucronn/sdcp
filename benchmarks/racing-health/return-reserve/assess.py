@@ -65,13 +65,51 @@ def steering(a,b):
     cameras=[timeline(parsed(folder,'packets.jsonl')) for folder in (a,b)]
     left,right=({r['frame']:[r['tool'],r['params']] for r in ts} for ts in turns)
     ticks=sorted(left.keys()|right.keys())
-    diff=next((t for t in ticks if left.get(t)!=right.get(t)),None)
+    different_requests=[t for t in ticks if left.get(t)!=right.get(t)]
+    diff=next(iter(different_requests),None)
     frames=sorted(cameras[0].keys()|cameras[1].keys())
-    photo=next((t for t in frames if cameras[0].get(t)!=cameras[1].get(t)),None)
+    different_pictures=[t for t in frames if cameras[0].get(t)!=cameras[1].get(t)]
+    photo=next(iter(different_pictures),None)
     return dict(first_different_request=diff,first_different_picture=photo,
+                differing_requests=len(different_requests),differing_pictures=len(different_pictures),
+                last_different_request=different_requests[-1] if different_requests else None,
+                last_different_picture=different_pictures[-1] if different_pictures else None,
                 matched_prior_requests=next((i for i,t in enumerate(ticks) if t==diff),len(ticks)),
                 matched_prior_pictures=next((i for i,t in enumerate(frames) if t==photo),len(frames)),
                 picture_at_request=[cam.get(diff) for cam in cameras] if diff is not None else None)
+
+
+def common_first_life(folders, reports, comparison, players):
+    first = comparison['first_different_request']
+    if first is None:
+        return None
+    sys.path[:0]=[str(players/'release'),str(players/'kit')]
+    from agent import track_image
+    from race_score import read_race_score,read_racing_line
+    start=first+5
+    timelines=[timeline(parsed(folder,'packets.jsonl')) for folder in folders]
+    last=min((*[r['crash_frames'][0]-1 for r in reports if r['crash_frames']],
+              *[max(photos) for photos in timelines]))
+    if last<start:
+        return None
+    samples=[]
+    for folder,photos in zip(folders,timelines,strict=True):
+        counts={'green':0,'purple':0,'unknown':0,'missing':0}
+        score=None
+        for tick in range(start,last+1):
+            key=photos.get(tick)
+            if key is None:
+                counts['missing']+=1
+                continue
+            raw=(folder/'pictures'/(key+'.jpg')).read_bytes()
+            assert sha256(raw).hexdigest()==key
+            image=track_image(raw)
+            scene,points=read_race_score(image)
+            counts[(read_racing_line(image) if scene=='racing' else None) or 'unknown']+=1
+            if tick==last:
+                score=points
+        samples.append(dict(stripe=counts,last_score=score))
+    return dict(first=start,last=last,ticks=last-start+1,release=samples[0],changed=samples[1])
 
 
 def outcome(root,players):
@@ -119,6 +157,10 @@ def outcome(root,players):
         folder=root/'mac-s' if group=='mac-s' else root/'linux'/group
         comparisons[group]=steering(folder/(road+'-release'),folder/(road+'-trial'))
         assert rows[group]['release']['layout']==rows[group]['trial']['layout']
+        if road=='s':
+            comparisons[group]['shared_first_life']=common_first_life(
+                (folder/(road+'-release'),folder/(road+'-trial')),(rows[group]['release'],rows[group]['trial']),
+                comparisons[group],players)
     base=root/'linux/s/s-release'
     for case,sample in selected().items():
         race=root/'moves'/case/'s-player'
@@ -134,6 +176,7 @@ def outcome(root,players):
                                     if step['start_frame']<t+8 and step['end_frame']>t+4))
         comp.update(expected_frame=t,substitution_seen=match,accepted=accepted,empty_four_ticks=cleared,
                     matched_to_effect=comp['matched_prior_pictures']>=t+4 and comp['first_different_request']==t)
+        comp['shared_first_life']=common_first_life((base,race),(rows['s']['release'],rows[case]['player']),comp,players)
         comparisons[case]=comp
     checks=dict(clocks=all(r['complete'] for key in COURSES for r in rows[key].values()),
                 s_crash_free=rows['s']['trial']['crashes']==0,
@@ -141,7 +184,9 @@ def outcome(root,players):
     for road in ('t','stock'):
         checks[road+'_score']=rows[road]['trial']['best']>=rows[road]['release']['best']
         checks[road+'_crashes']=rows[road]['trial']['crashes']<=rows[road]['release']['crashes']
-    return dict(races=rows,comparisons=comparisons,checks=checks,qualifies_for_more_roads=all(checks.values()))
+    cross_host={role:steering(root/'linux/s'/('s-'+role),root/'mac-s'/('s-'+role)) for role in ('release','trial')}
+    return dict(races=rows,comparisons=comparisons,cross_host=cross_host,checks=checks,
+                qualifies_for_more_roads=all(checks.values()))
 
 
 if __name__=='__main__':
