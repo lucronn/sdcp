@@ -9,7 +9,7 @@ from distant_step import journal
 from survey_review import photo, command
 
 
-def inspect(game):
+def observation_series(game):
     packets, turns, _, _ = journal(game)
     features = []
     crops = {}
@@ -23,6 +23,40 @@ def inspect(game):
                 crops[key] = sha256(view.tobytes()).hexdigest()
         features.append((crops[key], turn["tool"], json.dumps(turn["params"], sort_keys=True),
                          json.dumps(packet["held"], sort_keys=True)))
+    return turns, features
+
+
+def longest_repeated_tail(turns, features):
+    """Find the earliest exact cycle through the end, with two full laps and at least one minute."""
+    if len(turns) != len(features):
+        raise ValueError("Each delivered decision needs its picture and control")
+    end = len(turns)
+    if end < 300:
+        return None
+    # An omitted decision interrupts a run even when the pictures on either side look alike.
+    first = end - 1
+    while first > 0 and turns[first]["frame"] - turns[first-1]["frame"] == 4:
+        first -= 1
+    best = None
+    for lag in range(1, (end-first)//2 + 1):
+        stop = end - 1
+        while stop >= first + lag and features[stop] == features[stop-lag]:
+            stop -= 1
+        start = stop + 1 - lag
+        length = end-start
+        if length >= max(300, lag*2) and (best is None or (start, lag) < best):
+            best = (start, lag)
+    if best is None:
+        return None
+    start, lag = best
+    return {"seconds": lag/5, "decisions_per_lap": lag, "first_seconds": turns[start]["seconds"],
+            "last_seconds": turns[-1]["seconds"], "complete_repetitions": (end-start)//lag,
+            "matched_pairs": end-start-lag, "distinct_crops_per_lap": len({row[0] for row in features[start:start+lag]}),
+            "first_two_frames": [turns[start]["frame"], turns[start+lag]["frame"]]}
+
+
+def inspect(game):
+    turns, features = observation_series(game)
     window = [i for i,t in enumerate(turns) if t["seconds"] >= turns[-1]["seconds"] - 60 + .001]
     tail_start = window[0]
     def aligned(i, distance):
@@ -56,5 +90,7 @@ def inspect(game):
 if __name__ == "__main__":
     cli = ArgumentParser(description=__doc__)
     cli.add_argument("game", type=Path)
+    cli.add_argument("--longest-tail", action="store_true", help="search every period that could repeat twice")
     args = cli.parse_args()
-    print(json.dumps(inspect(args.game), indent=2))
+    measurement = longest_repeated_tail(*observation_series(args.game)) if args.longest_tail else inspect(args.game)
+    print(json.dumps(measurement, indent=2))

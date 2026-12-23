@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Checking for longer laps in both complete May games
+
+The earlier player repeated an exact **11.6-second** sequence from 76.4 seconds through the end. The camera showed 45 complete laps, with 2,560 matching pairs of playfield pictures, held keys and choices. The alternate-look player had no exact sequence that lasted at least a minute and completed two laps through the end. Both games timed out. [Full clock measurements](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/repeated-corridor/full-camera-cycles.json) · [Calculation](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/camera_cycle.py)
+
 ## Two first attempts on the unopened July maze
 
 Both notebooks received the same first game picture. The earlier player finished in **3:28.550**. Its organizer recorded 0 missed slots and 0 action errors. It sent 0 further controls after the finish. The alternate-look trial finished in **3:28.550**. Its organizer recorded 0 missed slots and 0 action errors. It sent 0 further controls after the finish. The trial never triggered an alternate turn. 2,999 of 2,999 controls on the shared clock matched. [Both original games, scorecards and control histories](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/repeated-corridor/july-native.json) [Watch the exhausted-map finish](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/exhausted-map/july-finish.mp4) [Watch the repeated-corridor finish](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/repeated-corridor/july-finish.mp4) [Watch the game cameras](benchmarks/first-person-maze/repeated-corridor/july-finish.mp4#t=0.1)
