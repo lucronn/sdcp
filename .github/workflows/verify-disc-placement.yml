@@ -1,6 +1,11 @@
 name: Verify the Reversi notebook package and Kaggle saves
 on:
   workflow_dispatch:
+    inputs:
+      window:
+        description: Verify the toolbar revision
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -33,7 +38,12 @@ jobs:
           python -m pip install -r benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
           if ! pkg-config --exists libjpeg; then sudo apt-get install -y libjpeg-dev; fi
       - name: Rebuild the candidate and exercise each save
-        run: python -u benchmarks/disc-placement/check_saves.py "$RUNNER_TEMP/verify"
+        env:
+          WINDOW: ${{ inputs.window }}
+        run: |
+          args=()
+          if [[ "$WINDOW" == "true" ]]; then args+=(--window); fi
+          python -u benchmarks/disc-placement/check_saves.py "$RUNNER_TEMP/verify" "${args[@]}"
       - uses: actions/upload-artifact@v6
         with:
           name: disc-saves

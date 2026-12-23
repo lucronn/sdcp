@@ -14,8 +14,10 @@ if __name__ == '__main__':
     parser.add_argument('role', choices=('trial', 'release'))
     for name in ('openings', 'source', 'kit', 'racing', 'output'):
         parser.add_argument(name, type=Path)
+    parser.add_argument('--window', action='store_true', help='Check the toolbar revision')
     args = parser.parse_args()
-    pins = json.loads((HERE / 'builds.json').read_bytes())
+    study = HERE / 'window' if args.window else HERE
+    pins = json.loads((study / 'builds.json').read_bytes())
     rows = compare(args.openings.resolve(), args.source.resolve(), args.kit.resolve(),
                    args.racing.resolve(), agent_sha256=pins[args.role]['agent'])
     args.output.write_text(json.dumps(rows, indent=2)+'\n')
