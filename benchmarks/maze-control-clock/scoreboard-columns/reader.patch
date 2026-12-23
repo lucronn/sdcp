@@ -1,0 +1,97 @@
+--- a/agent.py
++++ b/agent.py
+@@ -25 +25 @@
+-from mask_windows import footprint_route, footprint_rows, native_supported_pixels, shield_centers, supported_pixels, trace_components
++from mask_windows import column_boxes, footprint_route, footprint_rows, native_supported_pixels, shield_centers, supported_pixels, trace_components
+@@ -1220,6 +1220,7 @@
+-    spans = re.finditer(rb'\x01+', bytes(mask.getprojection()[0]))
+-    boxes = []
+-    for span in spans:
+-        x, end = span.span()
+-        _, y, _, bottom = mask.crop((x, 0, end, mask.height)).getbbox()
+-        boxes.append((x, y, end, bottom))
++    boxes = column_boxes(mask)
++    if boxes is None:
++        boxes = []
++        for span in re.finditer(rb'\x01+', bytes(mask.getprojection()[0])):
++            x, end = span.span()
++            _, y, _, bottom = mask.crop((x, 0, end, mask.height)).getbbox()
++            boxes.append((x, y, end, bottom))
+--- a/mask_windows.c
++++ b/mask_windows.c
+@@ -6,0 +7,41 @@
++
++/* Each occupied range of adjacent columns gets one half-open ink rectangle. */
++int sdcp_column_boxes_v1(const uint8_t *pixels, size_t length, int width, int height,
++                         int32_t *boxes, int capacity) {
++    enum { max_width = 4096, max_height = 256 };
++    if (!pixels || !boxes || width < 1 || width > max_width || height < 1 ||
++        height > max_height || length != (size_t)width * height || capacity < 1) return -1;
++
++    uint16_t top[max_width], bottom[max_width];
++    for (int x = 0; x < width; ++x) {
++        top[x] = height;
++        bottom[x] = 0;
++    }
++    for (int y = 0; y < height; ++y) {
++        const uint8_t *row = pixels + (size_t)y * width;
++        for (int x = 0; x < width; ++x) {
++            if (row[x]) {
++                if (top[x] == height) top[x] = y;
++                bottom[x] = y + 1;
++            }
++        }
++    }
++    int count = 0;
++    for (int x = 0; x < width;) {
++        if (!bottom[x]) {
++            ++x;
++            continue;
++        }
++        if (count == capacity) return -1;
++        int32_t *box = boxes + 4 * count++;
++        box[0] = x;
++        box[1] = top[x];
++        box[3] = bottom[x];
++        while (++x < width && bottom[x]) {
++            if (top[x] < box[1]) box[1] = top[x];
++            if (bottom[x] > box[3]) box[3] = bottom[x];
++        }
++        box[2] = x;
++    }
++    return count;
++}
+--- a/mask_windows.py
++++ b/mask_windows.py
+@@ -8,0 +9,31 @@
++import struct
++
++
++@lru_cache(maxsize=1)
++def native_column_boxes():
++    try:
++        library = ctypes.CDLL(str(Path(__file__).with_name("mask_windows_v1.so")))
++        read = library.sdcp_column_boxes_v1
++    except (AttributeError, OSError):
++        return None
++    read.argtypes = (ctypes.c_char_p, ctypes.c_size_t, ctypes.c_int, ctypes.c_int,
++                     ctypes.POINTER(ctypes.c_int32), ctypes.c_int)
++    read.restype = ctypes.c_int
++    return read
++
++
++def column_boxes(mask):
++    """Return the exact bounds of adjacent occupied columns, or None to use Pillow."""
++    width, height = mask.size
++    if mask.mode != "L" or not (1 <= width <= 4096 and 1 <= height <= 256):
++        return None
++    read = native_column_boxes()
++    if read is None:
++        return None
++    capacity = (width + 1) // 2
++    storage = (ctypes.c_int32 * (4 * capacity))()
++    pixels = mask.tobytes()
++    count = read(pixels, len(pixels), width, height, storage, capacity)
++    if count < 0:
++        return None
++    return list(struct.iter_unpack("=4i", memoryview(storage).cast("B")[:16 * count]))

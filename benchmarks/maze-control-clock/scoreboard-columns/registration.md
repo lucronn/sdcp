@@ -1,0 +1,7 @@
+# Timing the visible maze scoreboard
+
+The released player spent 0.244 of 2.619 profiled seconds reading the scoreboard in the 599-decision February game. A fresh player will find the same ink bounds in one scan of the existing full-resolution mask. Both players use the same camera, thresholds, digit reader and movement policy.
+
+Freeze release `2389ee08f07f9d84549137f51f73330a9da6f8f1ed0c0dbb3dcee163dd6f8d90` and trial `5a864a1a697900c1b39124e2b421ae02022b83623c8c1b83aff8e7fea8dc30b3` before timing. Verify each readable and blank scoreboard and every glyph rectangle on the unique original February, March and August release pictures. Replay those three sets of 599 decisions and the original 2,999 January controls. Compare every reply with the control actually recorded at the same picture. Run the native and fallback tests.
+
+On February's 599 decision turns, measure four warm-cache pairs per host, alternating player order. Each timed batch runs in a fresh interpreter after one separate untimed batch per player. Use process CPU inside the ordinary agent, the 95th percentile over its per-turn samples, and separate runs of the score reader on preloaded panels. On both Mac and native Ubuntu require at least 30% lower median total reader CPU, at least 4% lower median total player CPU, and at most a 5% increase in p95 player CPU. Keep all four pairs. Distinguish compute time from organizer wall time. Selection also requires both source suites, both save layouts and clean matching stock controls. [Notebook identities](builds.json)
