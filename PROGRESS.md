@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Testing the maze clock on a second board
+
+On February 23’s two-minute practice maze, the new final-five-seconds rule and the released player both scored **494 points**. All **599 pictures and moves** matched. The new notebook passed **701 tests**, both save layouts and a separate four-game check that reproduced all 596 stock controls. [Game cameras, measured scores and downloadable notebook](https://github.com/lucronn/sdcp/blob/main/benchmarks/maze-control-clock/last-stairs/february.md)
+
 ## How much of the ten-minute maze fits on Linux?
 
 With the same player and 14-minute wall limit, the Mesa renderer took x86-64 from **4:50 to 7:36** of maze play. ARM64 went from **7:48 to 7:23**. Every input due before cutoff was applied. Each run ended one drawn frame short of its last clock tick, and all four hit the time limit before ten game minutes. Mesa stays an experiment. The replay shows the separate Mac run that reached **9,102 pictured points**. [Four clocks, original organizer records and score evidence](https://github.com/lucronn/sdcp/blob/main/benchmarks/maze-control-clock/headless-mesa/README.md) [Watch the game cameras](benchmarks/maze-control-clock/headless-mesa/maze-headless-clock.mp4#t=0.1)

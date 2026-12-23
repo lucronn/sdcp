@@ -35,7 +35,7 @@ def read_panel(panel):
     return hud if hud and hud["score"] == hud["floor"] * hud["nutrients"] else None
 
 
-def read_camera(source, folder, endpoints, *, expected_crops=None):
+def read_camera(source, folder, endpoints, *, expected_crops=None, expected_notebook=None):
     sys.path.insert(0, str(source))
     pictures = {}
     for key, panel in original_panels(folder):
@@ -44,14 +44,14 @@ def read_camera(source, folder, endpoints, *, expected_crops=None):
         pictures[key] = read_panel(panel)
     if expected_crops is not None and pictures.keys() != expected_crops.keys():
         raise ValueError("Compact recording differs from the original set of pictures")
-    return read_timeline(source, folder, endpoints, pictures)
+    return read_timeline(source, folder, endpoints, pictures, expected_notebook=expected_notebook)
 
 
-def read_timeline(source, folder, endpoints, pictures):
+def read_timeline(source, folder, endpoints, pictures, *, expected_notebook=None):
     practice = json.loads((folder / "practice.json").read_bytes())
     release = json.loads((HERE.parents[1] / "first-person-maze/opening-bounds/stock-clock/inputs.json").read_bytes())
     assert practice["game"] == "blarglike"
-    assert practice["notebook_sha256"] == release["notebook"]
+    assert practice["notebook_sha256"] == (expected_notebook or release["notebook"])
     assert sha256((source / "agent.py").read_bytes()).hexdigest() == practice["source_sha256"]
     details = json.loads((folder / "gga_run_details.json").read_bytes())["per_game_results"]
     game, = details
@@ -90,7 +90,7 @@ def read_timeline(source, folder, endpoints, pictures):
             raise ValueError(f"No Mac game coverage through {end} seconds")
         confirmed = [point for point in improvements if point["confirmed_frame"] / 20 <= end]
         points[name] = {"through_game_s": end, "highest_confirmed": confirmed[-1] if confirmed else None}
-    return {"notebook": release["notebook"], "game_s": game["elapsed_s"], "seed": game["seed"],
+    return {"notebook": practice["notebook_sha256"], "game_s": game["elapsed_s"], "seed": game["seed"],
             "decisions": count, "unique_jpegs": len(pictures), "pictures_with_valid_hud": pictured,
             "different_from_live_reader": different, "confirmed_pairs": accepted, "best_at": points,
             "improvements": improvements, "organizer_raw_score": game["score"],
