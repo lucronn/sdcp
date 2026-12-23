@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Did one right turn cause 21 crashes?
+
+I kept, removed and reversed the same 50 ms turn in three live races. All three cars crashed at **5.80 seconds with 30 points**. The changed turns altered 94 camera frames. Every crash time and score still matched through two minutes. The next test gives the car one extra pixel of side clearance whenever a planned turn skims an obstacle. [Watch the three-way replay](benchmarks/racing-health/opening-right-tick/opening.mp4#t=0.1) · [Camera measurements and original recordings](https://github.com/lucronn/sdcp/tree/main/benchmarks/racing-health/opening-right-tick#what-changed)
+
 ## Can the racer wait another 200 milliseconds?
 
 When debris hid the car, I checked where its existing keys would take it over the next four ticks. On 680443 the last two boxes touched an obstacle. The racer steered and finished with **675 points and zero crashes**, up from **259 and two**. On the two roads where my last version went looking for trouble, the path was clear. Every picture and control matched the release. [Watch the four-tick check](benchmarks/racing-health/next-program-clearance/clearance.mp4#t=0.1)
