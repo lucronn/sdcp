@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Two more boards for the five-second maze rule
+
+March showed 442 points for the release and 442 for the challenger. All 599 pictures and moves matched. August showed 504 points for the release and 494 for the challenger. The first different move came at 116.4 game seconds. February tied at 494. [Both score records](https://github.com/lucronn/sdcp/blob/main/benchmarks/maze-control-clock/last-stairs/held-out.json) · [Original game cameras](https://github.com/lucronn/sdcp/releases/tag/maze-finish-clock) · [Native games](https://github.com/lucronn/sdcp/actions/runs/51234379085)
+
 ## Which way to turn with 4.6 seconds left
 
 The released maze player reproduced all 2,999 moves on its original January camera. The new player matched the first 2,976, then turned right toward stairs three steps away. Going up was worth 122 points and a flower was worth 74. The first live attempt ran out of wall time at 9:46, before the five-second rule could act. [See the shared picture and both moves](https://github.com/lucronn/sdcp/blob/main/benchmarks/maze-control-clock/last-stairs/same-picture.png) · [Read the clocks, controls and original recordings](https://github.com/lucronn/sdcp/blob/main/benchmarks/maze-control-clock/last-stairs/original-decision.md)
