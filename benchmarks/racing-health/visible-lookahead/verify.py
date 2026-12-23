@@ -11,6 +11,18 @@ from pair import COURSES, STUDY, build, read
 from run import digest
 
 
+def unpack_archive(item, archive, folder):
+    assert archive.stat().st_size==item['bytes'] and digest(archive)==item['sha256']
+    folder.mkdir()
+    with subprocess.Popen(['zstd','-dc',archive],stdout=subprocess.PIPE) as decoder:
+        with tarfile.open(fileobj=decoder.stdout,mode='r|') as compressed:
+            compressed.extractall(folder,filter='data')
+        while decoder.stdout.read(65536):
+            pass
+        if decoder.wait():
+            raise ValueError(f'Truncated archive: {archive.name}')
+
+
 def verify(root, archives):
     root.mkdir(parents=True,exist_ok=False)
     sources = root/'players'
@@ -22,16 +34,8 @@ def verify(root, archives):
             with urlopen(item['url'],timeout=120) as response, archive.open('wb') as output:
                 while chunk := response.read(1024*1024):
                     output.write(chunk)
-        assert archive.stat().st_size==item['bytes'] and digest(archive)==item['sha256']
         folder = root/road
-        folder.mkdir()
-        with subprocess.Popen(['zstd','-dc',archive],stdout=subprocess.PIPE) as decoder:
-            with tarfile.open(fileobj=decoder.stdout,mode='r|') as compressed:
-                compressed.extractall(folder,filter='data')
-            while decoder.stdout.read(65536):
-                pass
-            if decoder.wait():
-                raise ValueError(f'Truncated archive for {road}')
+        unpack_archive(item, archive, folder)
         for name in ('kit','release','trial'):
             (folder/name).symlink_to(sources/name,target_is_directory=True)
         for role in ('release','trial'):

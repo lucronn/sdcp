@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Two pixels moved the car
+
+At 12.6 seconds the car sat at the same height on Mac and Linux. Two pixels inside the car changed color enough for the Linux driver to place it one row too high. That changed when it turned left. Reading the top and bottom edges gave both drivers the same position and the same steering. [Watch the cameras and the two pixels](benchmarks/racing-health/pictured-car-center/pictured-car-center.mp4#t=0.1)
+
+I checked the change against 3,615 original pictures with measurable edges. One-row errors fell from **67 to 36**. All **709 tests** passed. [Independent picture measurements](https://github.com/lucronn/sdcp/blob/main/benchmarks/racing-health/pictured-car-center/outline.json) · [Seven-course race comparison](https://github.com/lucronn/sdcp/tree/main/benchmarks/racing-health/pictured-car-center)
+
 ## The racing change that won on Mac and lost on Linux
 
 The racer looks 26 moves ahead. I tried charging it a little for planning beyond the top of the picture. On my Mac that took one road from **342 points and three crashes** to **650 and zero**. On Linux the same trial crashed twice and scored **501**. The released driver crashed once and scored **575**. I kept the released driver. [Watch the two Linux drivers](benchmarks/racing-health/visible-lookahead/seven-roads.mp4#t=0.1) · [Compare all seven roads](https://github.com/lucronn/sdcp/tree/main/benchmarks/racing-health/visible-lookahead)

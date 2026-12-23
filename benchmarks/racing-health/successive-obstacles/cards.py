@@ -6,7 +6,6 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
-from pair import PAIRS
 
 
 def lines(path):
@@ -30,7 +29,10 @@ def cards(race):
     return result
 
 
-def sheet(root,target, *, pairs=PAIRS):
+def sheet(root,target, *, pairs=None):
+    if pairs is None:
+        from pair import PAIRS
+        pairs = PAIRS
     unique={}
     for name in pairs:
         for role in ('release','trial'):
