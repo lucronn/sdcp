@@ -1,0 +1,41 @@
+--- a/agent.py
++++ b/agent.py
+@@ -539,0 +540,24 @@
++def grazes_track_side(hazards, player, obs, speed, directions):
++    """Check the side pixels of a clear turning path until another reply can act."""
++    cadence = obs.info['grid_frames']
++    if (not 1 <= cadence <= 8 or len(directions) != cadence or not 0 < speed <= hazards.height
++            or not any(direction in (1, 2) for direction in directions)):
++        return False
++    x, y, _ = player
++    for frame in range(obs.frame, obs.frame + cadence):
++        x, y = track_position_at_tick(x, y, obs.program, frame)
++    grazed = False
++    moves = ((0, 0), (-1, 0), (1, 0), (0, -1), (0, 1))
++    for tick, direction in enumerate(directions, cadence + 1):
++        dx, dy = moves[direction]
++        x = min(247, max(8, x + TRACK_SPEED * dx))
++        y = min(249, max(8, y + TRACK_SPEED * dy))
++        row = y - round(tick * speed)
++        band = hazards.crop((x - 9, row - 8, x + 10, row + 9))
++        if band.getbbox():
++            if band.crop((1, 0, 18, 17)).getbbox():
++                return False
++            grazed = True
++    return grazed
++
++
+@@ -750 +774 @@
+-def track_course(line, hazards, pickups, player, obs, scroll_speed=TRACK_SPEED, *, hit_cost=15, queued_contact=None):
++def track_course(line, hazards, pickups, player, obs, scroll_speed=TRACK_SPEED, *, hit_cost=15, queued_contact=None, hazard_half_width=8):
+@@ -770 +794 @@
+-    blocked = contact_patterns(hazards, xs, rows, 8, 8)
++    blocked = contact_patterns(hazards, xs, rows, hazard_half_width, 8)
+@@ -1325,0 +1350 @@
++    hit_cost = .75 if confirmed_full else 15
+@@ -1327 +1352,4 @@
+-                              hit_cost=.75 if confirmed_full else 15, queued_contact=contact)
++                              hit_cost=hit_cost, queued_contact=contact)
++    if grazes_track_side(fringe, player, obs, scroll_speed, directions):
++        directions = track_course(line, fringe, pickups, player, obs, scroll_speed,
++                                  hit_cost=hit_cost, queued_contact=contact, hazard_half_width=9) or directions
