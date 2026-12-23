@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Two flowers beat the stairs
+
+Both players had 468 points with 3.6 seconds left. The new rule reached the stairs in 2.8 seconds for 26 points. The released player collected two flowers worth 18 each and won **504–494**. Both delivered all 599 decisions. [Pictured scores, clock and original August game](https://github.com/lucronn/sdcp/blob/main/benchmarks/maze-control-clock/last-stairs/august-score.md) [Watch the game cameras](benchmarks/maze-control-clock/last-stairs/august-two-flowers.mp4#t=0.1)
+
 ## Two more boards for the five-second maze rule
 
 March showed 442 points for the release and 442 for the challenger. All 599 pictures and moves matched. August showed 504 points for the release and 494 for the challenger. The first different move came at 116.4 game seconds. February tied at 494. [Both score records](https://github.com/lucronn/sdcp/blob/main/benchmarks/maze-control-clock/last-stairs/held-out.json) · [Original game cameras](https://github.com/lucronn/sdcp/releases/tag/maze-finish-clock) · [Native games](https://github.com/lucronn/sdcp/actions/runs/51234379085)

@@ -1,6 +1,7 @@
-"""Show both original January cameras through their final maze decisions."""
+"""Show both original game cameras through their final maze decisions."""
 from argparse import ArgumentParser
 from functools import lru_cache
+import json
 from pathlib import Path
 import subprocess
 import sys
@@ -47,13 +48,19 @@ def closeup(path):
 
 
 def render(before, after, output):
+    records = [json.loads((p / "practice.json").read_bytes()) for p in (before, after)]
+    seconds = records[0]["minutes"] * 60
+    date = records[0]["opening_layout"]["pictured_date"]
+    if any(r["minutes"] * 60 != seconds or r["opening_layout"]["pictured_date"] != date for r in records):
+        raise ValueError("The two players received different dates or time limits")
     rows = [rows_by_frame(p) for p in (before, after)]
     frames = sorted(set(rows[0]) & set(rows[1]))
     difference = next((f for f in frames if (rows[0][f]["tool"], rows[0][f]["params"]) !=
                        (rows[1][f]["tool"], rows[1][f]["params"])), None)
-    frames = [f for f in frames if f >= 11888]
-    if not frames:
-        raise ValueError("The cameras did not reach the final five seconds of the game")
+    final_frame = int(seconds * 20)
+    frames = [f for f in frames if f >= final_frame - 112]
+    if not frames or frames[-1] != final_frame - 4:
+        raise ValueError("Both cameras must reach the last decision of the game")
     encoder = ["ffmpeg","-v","error","-y","-f","rawvideo","-pix_fmt","rgb24","-s","1280x720","-r","10",
                "-i","-","-an","-c:v","libx264","-crf","18","-preset","veryfast","-pix_fmt","yuv420p",
                "-movflags","+faststart",str(output)]
@@ -61,9 +68,9 @@ def render(before, after, output):
         for frame in frames:
             canvas = Image.new("RGB",(1280,720),"#101b24")
             d = ImageDraw.Draw(canvas)
-            d.text((28,16),"Five seconds to bank a floor",font=font(43,True),fill=INK)
-            d.text((1251,33),f"{(12000-frame)/20:.1f} s left",font=font(28,True),fill=INK,anchor="ra")
-            d.text((28,82),"January practice maze",font=font(21),fill=DIM)
+            d.text((28,16),"The last five seconds of the maze",font=font(43,True),fill=INK)
+            d.text((1251,33),f"{(final_frame-frame)/20:.1f} s left",font=font(28,True),fill=INK,anchor="ra")
+            d.text((28,82),f"{date} practice maze",font=font(21),fill=DIM)
             d.text((1251,84),"Gold = player     Green = stairs",font=font(19),fill=DIM,anchor="ra")
             for i,(folder,title) in enumerate(((before,"Released player"),(after,"Clock-aware player"))):
                 x = 28 + 626*i
