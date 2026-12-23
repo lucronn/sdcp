@@ -3,6 +3,11 @@ on:
   push:
     branches: [study/road-debris]
   workflow_dispatch:
+    inputs:
+      paired_only:
+        type: boolean
+        description: Run just the four production pairs
+        default: false
 permissions:
   contents: read
 jobs:
@@ -10,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        name: [s, t, stock, y, control, key372, key376, key380]
+        name: ${{ fromJSON(inputs.paired_only && '["s","t","stock","y"]' || '["s","t","stock","y","control","key372","key376","key380"]') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 23
     steps:

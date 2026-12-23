@@ -1,0 +1,21 @@
+--- a/agent.py
++++ b/agent.py
+@@ -1059,0 +1060,7 @@
++def solid_racing_marks(mask):
++    """Keep measured road pixels near a five-by-five solid interior."""
++    solid = mask.filter(ImageFilter.BoxBlur(2)).point([0] * 255 + [255])
++    supported = solid.filter(ImageFilter.BoxBlur(3)).point([0] + [255] * 255)
++    return ImageChops.darker(mask, supported)
++
++
+@@ -1068,3 +1075 @@
+-    solid = neighborhood.filter(ImageFilter.BoxBlur(2)).point([0] * 255 + [255])
+-    supported = solid.filter(ImageFilter.BoxBlur(3)).point([0] + [255] * 255)
+-    marked = ImageChops.darker(neighborhood, supported)
++    marked = solid_racing_marks(neighborhood)
+@@ -1138 +1143 @@
+-    hazards = colors.hazards
++    hazards = solid_racing_marks(colors.hazards)
+@@ -1140 +1145 @@
+-    colors = colors._replace(pickups=race_pickups_under_score(colors.pickups))
++    colors = colors._replace(pickups=solid_racing_marks(colors.pickups))
