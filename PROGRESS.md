@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## When the racer is running out of health
+
+I taught the racer to check whether it’s chasing a real refill or a cloud of blue flecks when its health is nearly gone. The resulting notebook finished **six roads without a crash**. On S it scored **648** against the release’s **585**. On T it scored **662** against **249**. [Watch the 32-second comparison](benchmarks/racing-health/road-debris/low-health/low-health.mp4#t=0.1)
+
+Across the six roads, the release’s best lives added up to **3,006 points with three crashes**. The new driver scored **3,508 with zero**. Every scheduled control arrived. It passed the first round of qualification. [All twelve original races](https://github.com/lucronn/sdcp/blob/main/benchmarks/racing-health/road-debris/low-health/primary.json) · [Compare the cameras on S and T](https://github.com/lucronn/sdcp/blob/main/benchmarks/racing-health/road-debris/low-health/native-matches.json)
+
 ## The racer mistook debris for refills
 
 My racer was trying to collect the confetti. On road S, changing one steering reply at **18.80 seconds** turned an **84-point first life** into **648 points without a crash**. I tried the filter’s next reply at **19.00**. That changed no pictures in the entire race. [Watch the 32-second comparison](benchmarks/racing-health/road-debris/road-debris.mp4#t=0.1)
