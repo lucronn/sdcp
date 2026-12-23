@@ -4,6 +4,8 @@ The selected driver crashed 21 times on road 669952. On that road an earlier, al
 
 This practice driver starts each episode with the selected steering. It saves the printed score from the opening menu. After it has seen a car on the road, a return to the menu with a visibly different score enables the wider turns for later lives. An unchanged or unreadable score leaves the original steering in place. Relaunching the game clears this memory. The participant receives the ordinary organizer camera and scheduled controls. [Participant changes](planner.patch)
 
+The follow-up on sixteen fresh roads and four Ubuntu controls qualified this notebook as the new contest download. [Full results and the regression](fresh-roads/)
+
 ## From 21 crashes to 1 on the same road
 
 Both drivers crashed at 5.8 seconds. The contest notebook kept taking the same route. The trial saw its scorecard and took a wider line on the next attempt. Over two minutes, crashes fell from **21 to 1**. Its best score went from **32 to 653**.

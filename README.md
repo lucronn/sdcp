@@ -2,9 +2,11 @@
 
 [Open the progress tracker](https://lucronn.github.io/sdcp/) · [Watch a demo](https://lucronn.github.io/sdcp/#demos) · [Latest milestone](https://lucronn.github.io/sdcp/#latest) · [Latest replay](https://lucronn.github.io/sdcp/#latest-replay) · [Browse all replays](https://lucronn.github.io/sdcp/#replays) · [Follow milestone updates (Atom)](https://github.com/lucronn/sdcp/commits/main/PROGRESS.md.atom)
 
-[Watch one contest notebook play all four public games](https://lucronn.github.io/sdcp/#milestone-one-notebook-four-public-games) · [Download the selected contest notebook](https://github.com/lucronn/sdcp/releases/download/exact-puzzle-thumbnail/sdcp-contest.ipynb) · [Current release qualification](benchmarks/rotating-hexagon/thumbnail/) · [Previous release's full-length practice results](benchmarks/racing-health/next-program-clearance/stock-clock/) · [Notebook releases](https://github.com/lucronn/sdcp/releases)
+[Watch one contest notebook play all four public games](https://lucronn.github.io/sdcp/#milestone-one-notebook-four-public-games) · [Download the selected contest notebook](https://github.com/lucronn/sdcp/releases/download/racing-retry-fresh-roads/sdcp-contest.ipynb) · [Current release qualification](benchmarks/racing-health/after-result-card/fresh-roads/) · [Earlier full-length practice results](benchmarks/racing-health/next-program-clearance/stock-clock/) · [Notebook releases](https://github.com/lucronn/sdcp/releases)
 
 Running practice locally? [Sync your workspace to the selected notebook](benchmarks/submission-output/selected-notebook/).
+
+**Sixteen new roads, three extra points.** The selected driver waits for a crash scorecard before trying a wider line. Both drivers crashed five times on the fresh roads. On four familiar roads crashes fell from 23 to four. [Watch the comparison](https://lucronn.github.io/sdcp/#replay-b8a2edc086886350) · [Every road and original scorecard](benchmarks/racing-health/after-result-card/fresh-roads/)
 
 **From 21 crashes to 1 on the same road.** On the second road every picture and steering decision stayed identical. [Watch both races](https://lucronn.github.io/sdcp/#replay-cdb0c83b680661eb) · [Scores and controls](benchmarks/racing-health/after-result-card/)
 

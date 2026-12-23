@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Sixteen new roads, three extra points
+
+I gave each driver two minutes on 16 roads neither had practiced. The retry driver won four points on one, lost one point on another and tied the other 14. Adding up each road’s best score gave **9,956** for the previous driver and **9,959** for the retry. Both crashed **five times**. On the 13 roads the previous driver finished cleanly, all **31,148 camera frames** matched. [Watch the two fresh roads where the score changed](benchmarks/racing-health/after-result-card/fresh-roads/fresh-roads.mp4#t=0.1)
+
+On four familiar roads, crashes fell from **23 to 4**. One road accounted for the biggest gain, from **21 crashes to one**. Another got worse. The previous driver crashed once and scored **374**. The retry crashed twice and peaked at **260**. I selected the retry driver as the new contest download. [Per-road measurements](benchmarks/racing-health/after-result-card/fresh-roads/results.json) · [Organizer checks](benchmarks/racing-health/after-result-card/fresh-roads/stock.json) · [Selected notebook and original games](https://github.com/lucronn/sdcp/releases/tag/racing-retry-fresh-roads)
+
 ## From 21 crashes to 1 on the same road
 
 Both drivers crashed at 5.8 seconds. The contest notebook kept taking the same route. The trial saw its scorecard and took a wider line on the next attempt. Over two minutes, crashes fell from **21 to 1**. Its best score went from **32 to 653**. [Watch both drivers](benchmarks/racing-health/after-result-card/retry.mp4#t=0.1)
