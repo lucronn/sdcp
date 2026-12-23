@@ -1,0 +1,9 @@
+# What did the car look like before impact?
+
+The missing-car reader recovered the two fatal approaches on road 680443 and lost one point each on T and 600198. Just before its first changed move on T and 600198, the previous clear picture showed a full car. On both original problem-road approaches it showed ten of thirteen fill rows. Orange can cover the fill and make a healthy car appear nearly empty. [Six-road missing-car experiment](../post-impact-reacquisition)
+
+This candidate keeps the selected driver's behavior if the last grid point showed a full car and the car now disappears. When a previously damaged car goes missing, the visible sides and colored rows of the current image can still provide a position and a lower bound on fill. It makes every decision from the participant camera and its own accepted keys. [Source change](planner.patch) · [Frozen notebook identities](builds.json)
+
+## Registered comparison
+
+Play complete two-minute Linux pairs on 680443, 600198, Z3, S, T and V. Require a higher best-life score and fewer crashes on 680443, and a score at least as high with no extra crashes on every other road. If successful, play the unchanged notebooks on all 24 other known courses and eight unopened ones. Require no score or crash regression on any known course, no decrease in the combined best-life scores of the eight unopened courses, no increase in their combined crashes, and no loss of a previously crash-free finish there. Check the three other stock games, 733 installed tests, notebook identity and both save layouts. Retain every original attempt. Permit one paired repeat exclusively for an incomplete native clock.
