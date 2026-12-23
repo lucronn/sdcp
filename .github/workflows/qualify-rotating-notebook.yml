@@ -35,7 +35,7 @@ jobs:
           python -m playwright install chromium
           if ! pkg-config --exists libjpeg; then sudo apt-get install -y libjpeg-dev; fi
       - name: Play the two original notebooks
-        run: python -u benchmarks/rotating-hexagon/contest/native.py "$RUNNER_TEMP/pair" "$COURSE"
+        run: python -u benchmarks/rotating-hexagon/contest/play_pair.py "$RUNNER_TEMP/pair" "$COURSE"
       - name: Exercise both save layouts with the steering notebook
         if: matrix.course == 'off_line'
         run: |

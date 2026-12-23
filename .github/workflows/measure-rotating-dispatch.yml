@@ -1,0 +1,46 @@
+name: Time direct rotating-puzzle dispatch and play the March board
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /benchmarks/rotating-hexagon/
+            /benchmarks/unfamiliar-paddle/play.py
+            /benchmarks/moving-lanes/stage.py
+            /benchmarks/racing-health/racing-side-clearance/
+            /benchmarks/racing-health/visible-lookahead/pair.py
+            /benchmarks/racing-health/visible-lookahead/race_archives.py
+            /benchmarks/racing-health/last-clear-turn/study.py
+            /benchmarks/racing-health/steering-timeline/observe.py
+            /benchmarks/racing-health/steering-timeline/run.py
+            /benchmarks/racing-health/visible-cap/race_packets.py
+            /benchmarks/submission-output/public-roster/hosted-linux/prepare.py
+            /benchmarks/submission-output/public-roster/hosted-linux/inputs.json
+            /benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install the original browser and practice tools
+        run: |
+          python -m pip install -r benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
+          python -m playwright install chromium
+          if ! pkg-config --exists libjpeg; then sudo apt-get install -y libjpeg-dev; fi
+      - name: Compare both episode CPU distributions and play both notebooks
+        run: python -u benchmarks/rotating-hexagon/dispatch/hosted.py "$RUNNER_TEMP/dispatch"
+      - name: Retain timing passes and original organizer cameras
+        if: always()
+        run: tar --zstd --exclude='*/notebook' --exclude='*/opening' -cf "$RUNNER_TEMP/dispatch.tar.zst" -C "$RUNNER_TEMP/dispatch" evidence
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: dispatch-march
+          path: ${{ runner.temp }}/dispatch.tar.zst
+          if-no-files-found: error

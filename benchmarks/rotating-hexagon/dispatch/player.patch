@@ -1,0 +1,9 @@
+--- a/agent.py
++++ b/agent.py
+@@ -19,0 +20 @@
++from hexagon import ColorHexagon, rotating_goal
+@@ -6608 +6608,0 @@
+-        from hexagon import ColorHexagon, rotating_goal
+@@ -7059 +7059 @@
+-                or toggle_goal(controls, goal) is not None):
++                or toggle_goal(controls, goal) is not None or rotating_goal(controls, goal)):
