@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Waiting only after a pictured reserve loss
+
+The reserve-loss trial earned **$4,300** against **$4,300** across the stock and unopened two-minute courses. The ending ship counts summed to 11 and 11 respectively. The trial missed the registered game criteria, so the released notebook stays selected. [Per-course cash, best single game, ships and restarts](https://github.com/lucronn/sdcp/blob/main/benchmarks/flight-closing/stock-clock/steering/reserves/loss-results.md) · [Three additional camera recordings](https://github.com/lucronn/sdcp/releases/tag/flight-visible-position-trials) [Watch the game cameras](benchmarks/flight-closing/stock-clock/steering/reserves/reserve-loss-steering.mp4#t=0.1)
+
 ## Timing the flight reserve counter on the same game pictures
 
 Across four recordings and **7,210 timed calls per reader** on the Mac, the extra work to read the reserve counter fell from a median of **0.61–0.69 ms** using the native HUD crop to **0.013–0.015 ms** using the existing steering picture. That is a **46–47×** difference for this one observation. Both timers ended as soon as the ship count was available. The reduced-image reader matched 3,621 counts and left four blank. [Median and 95th-percentile times](https://github.com/lucronn/sdcp/blob/main/benchmarks/flight-closing/stock-clock/steering/reserves/reserve-only-times.json) · [Two-order timing method](https://github.com/lucronn/sdcp/blob/main/benchmarks/flight-closing/stock-clock/steering/reserves/timing.py)
