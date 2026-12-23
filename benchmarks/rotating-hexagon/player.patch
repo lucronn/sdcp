@@ -1,0 +1,48 @@
+--- a/agent.py
++++ b/agent.py
+@@ -4755,0 +4756,31 @@
++def pictured_play_symbol(image):
++    """Find one bright right-pointing play triangle surrounded by a dark button."""
++    gray = image.convert('L')
++    mask = gray.point(threshold(200))
++    width, height = gray.size
++    scale = min(width, height)
++    candidates = []
++    for left, top, right, bottom in component_boxes(mask):
++        w, h = right - left, bottom - top
++        cx, cy = (left + right) // 2, (top + bottom) // 2
++        if not (width*.2 < cx < width*.8 and height*.15 < cy < height*.8
++                and max(8, .035*scale) <= h <= .24*scale and .65 <= w/h <= 1.2):
++            continue
++        pad = max(2, round(h*.15))
++        border = ((left-pad, cy), (right+pad, cy), (cx, top-pad), (cx, bottom+pad))
++        if any(not (0 <= x < width and 0 <= y < height) or gray.getpixel((x,y)) > 125 for x,y in border):
++            continue
++        widths = []
++        for fraction in (.08, .25, .5, .75, .92):
++            y = top + round((h-1)*fraction)
++            row = mask.crop((left, y, right, y+1)).getbbox()
++            if row is None or row[0] > max(1, .12*w):
++                break
++            widths.append((row[2]-row[0])/w)
++        if (len(widths) == 5 and widths[2] >= .84 and max(widths[0],widths[4]) <= .42
++                and .31 <= widths[1] <= .78 and .31 <= widths[3] <= .78
++                and abs(widths[1]-widths[3]) <= .20):
++            candidates.append(((left+w/3)/width,cy/height))
++    return candidates[0] if len(candidates) == 1 else None
++
++
+@@ -4756,0 +4788 @@
++    controls = controls.lower()
+@@ -4762,0 +4795,3 @@
++    unnamed = r'(?:click(?: or tap)?|tap(?: or click)?) to (?:start|begin|play)(?: the (?:game|round))?'
++    if any(re.fullmatch(unnamed, clause.strip()) for clause in re.split(r'[.;!\n]', controls)):
++        return 'click', None
+@@ -6675 +6710,6 @@
+-            point = locate_game_label(game_thumbnail(obs.image, 512), value)
++            if value is None:
++                if self.attempt is not None:
++                    return None
++                point = pictured_play_symbol(image)
++            else:
++                point = locate_game_label(game_thumbnail(obs.image, 512), value)
