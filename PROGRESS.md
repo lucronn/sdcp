@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Timing the flight reserve counter on the same game pictures
+
+Across four recordings and **7,210 timed calls per reader** on the Mac, the extra work to read the reserve counter fell from a median of **0.61–0.69 ms** using the native HUD crop to **0.013–0.015 ms** using the existing steering picture. That is a **46–47×** difference for this one observation. Both timers ended as soon as the ship count was available. The reduced-image reader matched 3,621 counts and left four blank. [Median and 95th-percentile times](https://github.com/lucronn/sdcp/blob/main/benchmarks/flight-closing/stock-clock/steering/reserves/reserve-only-times.json) · [Two-order timing method](https://github.com/lucronn/sdcp/blob/main/benchmarks/flight-closing/stock-clock/steering/reserves/timing.py)
+
 ## Reading the flight reserve counter in 51 pixels
 
 The small reader matched **3,621 of 3,625** readable full-size ship counts. It left 4 blank and disagreed on 0. It returned a number on 0 of 14 menu pictures. On the Mac the extra work took a median of 13.1–14.7 microseconds per recording, after the normal steering image had been decoded. The 3,645 observations cover the stock holdout, the Ubuntu recording and both first attempts on a fresh course. The reader met the registered conditions on each source. [All four source recordings and exceptions](https://github.com/lucronn/sdcp/blob/main/benchmarks/flight-closing/stock-clock/steering/reserves/README.md) [Watch the game cameras](benchmarks/flight-closing/stock-clock/steering/reserves/reserve-icons.mp4#t=0.1)
