@@ -19,35 +19,38 @@ def digest(path):
     return sha256(path.read_bytes()).hexdigest()
 
 
-def prepare(root, source, kit):
+def build(stage, source, kit, change=None):
     assert digest(source / "agent.py") == RELEASED_AGENT
-    identity = {}
-    for name in ("released", "trial"):
-        stage = root / name
-        stage.mkdir()
-        (stage / "kit").symlink_to(kit, target_is_directory=True)
-        code = stage / "source"
-        if name == "released":
-            code.symlink_to(source, target_is_directory=True)
-        else:
-            shutil.copytree(source, code, ignore=shutil.ignore_patterns("__pycache__", "*.pyc", ".pytest_cache"))
-            file = code / "agent.py"
-            original = file.read_text()
-            prior = "            if self.last_ship:\n                sx, sy = self.last_ship"
-            revised = "            if ship is not None:\n                sx, sy = self.last_ship"
-            assert original.count(prior) == 1
-            file.write_text(original.replace(prior, revised))
-        book = stage / "sdcp-contest.ipynb"
-        subprocess.run([sys.executable, code / "build_submission.py", book], check=True)
-        identity[name] = {"notebook": digest(book), "agent": digest(code / "agent.py")}
+    stage.mkdir()
+    (stage / "kit").symlink_to(kit, target_is_directory=True)
+    code = stage / "source"
+    if change is None:
+        code.symlink_to(source, target_is_directory=True)
+    else:
+        shutil.copytree(source, code, ignore=shutil.ignore_patterns("__pycache__", "*.pyc", ".pytest_cache"))
+        file = code / "agent.py"
+        original = file.read_text()
+        prior, revised = change
+        assert original.count(prior) == 1
+        file.write_text(original.replace(prior, revised))
+    book = stage / "sdcp-contest.ipynb"
+    subprocess.run([sys.executable, code / "build_submission.py", book], check=True)
+    return {"notebook": digest(book), "agent": digest(code / "agent.py")}
+
+
+def prepare(root, source, kit):
+    prior = "            if self.last_ship:\n                sx, sy = self.last_ship"
+    revised = "            if ship is not None:\n                sx, sy = self.last_ship"
+    identity = {"released": build(root / "released", source, kit),
+                "trial": build(root / "trial", source, kit, (prior, revised))}
     assert identity["released"]["notebook"] == RELEASED
     assert identity["trial"]["notebook"] != RELEASED
     (root / "identity.json").write_text(json.dumps(identity, indent=2) + "\n")
 
 
-def play(root):
-    identity = json.loads((root / "identity.json").read_text())
-    for course, name in CASES:
+def play(root, cases=CASES, identity_file="identity.json"):
+    identity = json.loads((root / identity_file).read_text())
+    for course, name in cases:
         stage = root / name
         assert digest(stage / "sdcp-contest.ipynb") == identity[name]["notebook"]
         assert digest(stage / "source/agent.py") == identity[name]["agent"]

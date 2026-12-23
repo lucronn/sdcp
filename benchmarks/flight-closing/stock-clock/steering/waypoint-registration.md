@@ -1,0 +1,7 @@
+# Does the next waypoint account for the change after the ship reappears?
+
+On the original ten-minute stock camera, the first movement trial changed 49 steering decisions on pictures with a visible ship. On all 49, the two players had different waypoint indices before or after the decision. At 60.6 seconds the released player advanced from waypoint 2 to 3 with no hull detected. The first trial stayed on 2. Both next saw the ship at 61.6 seconds. [Replayed stock camera](fixed-stock.json)
+
+The second trial calculates the same movement and updates the same waypoint as the released player. It drops the movement keys before returning the choice if the current picture has no detected ship. Across all 2,999 Mac decisions and 299 Ubuntu decisions it kept the released waypoint and every visible-ship steering decision. It withheld movement on 253 Mac pictures and 15 Ubuntu pictures. [Mac replay](waypoint-fixed-stock.json) · [Ubuntu replay](waypoint-fixed-ubuntu.json) · [Frozen notebook](waypoint-identity.json)
+
+Play the first fresh and then stock two-minute episodes with the second trial after the originally registered four finish. Compare it against the two original released episodes using the same cash, survival, first-control and coverage criteria. Keep the two candidate results separate. An apparent improvement on these two courses requires a full stock flight and an independent unseen-course comparison before release. The known waypoint result comes from replaying older photographs. This registration precedes the second trial’s live games.

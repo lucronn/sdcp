@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The waypoint after the ship disappears
+
+When the released player lost sight of its ship at 60.6 seconds, it advanced to the next waypoint. The first trial stayed on the previous waypoint. On identical pictures, all 49 later steering differences with a visible ship coincided with different waypoint indices. I froze a second trial that keeps the original waypoints and releases only the movement keys. It reproduced every visible-ship movement across 2,999 stock decisions and 299 Ubuntu decisions. It withheld steering on 253 and 15 pictures respectively. [First movement change](https://github.com/lucronn/sdcp/blob/main/benchmarks/flight-closing/stock-clock/steering/fixed-stock.json) · [Second live comparison and acceptance rule](https://github.com/lucronn/sdcp/blob/main/benchmarks/flight-closing/stock-clock/steering/waypoint-registration.md)
+
 ## Where the flight player keeps steering after losing sight of its ship
 
 In the ten-minute Asteroid Capitalist practice run, the ship counter fell by one on **30** occasions confirmed by two pictures on each side. All 30 times, the player’s detector found no ship in the first picture showing the lower count, and the organizer accepted movement keys on that turn. On 28 occasions the detector also missed the next picture. On Ubuntu, both drops in the one-minute recording showed the same behavior. At 57.8 seconds on the Mac the count fell from eight to seven. The player steered up and left. The next pair with a detected ship began at 61.6 seconds. A paired game can test whether waiting for a fresh position helps the score. [All 30 events](https://github.com/lucronn/sdcp/blob/main/benchmarks/flight-closing/stock-clock/ship-returns.json) · [Two Ubuntu events](https://github.com/lucronn/sdcp/blob/main/benchmarks/flight-closing/stock-clock/ubuntu-ship-returns.json) · [Replay the measurement](https://github.com/lucronn/sdcp/blob/main/benchmarks/flight-closing/stock-clock/ship_returns.py)
