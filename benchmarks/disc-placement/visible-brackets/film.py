@@ -52,9 +52,15 @@ def highlight(image, line, grid):
     return marked
 
 
-def render(reference, trial, report, output):
+def render(reference, trial, report, output, ending=None):
     left, right = track(reference), track(trial)
     row = read(report)
+    ending_image = None
+    if ending is not None:
+        with Image.open(ending) as slide:
+            ending_image = slide.convert("RGB")
+        if ending_image.size != (1200, 750):
+            raise ValueError("Unexpected ending slide dimensions")
     first = row["clicks"][0]
     line = first["lines"][0]
     grid = read(HERE / "judge-grids.json")["development"]
@@ -96,11 +102,16 @@ def render(reference, trial, report, output):
         stdin=subprocess.PIPE,
     ) as enc:
         for tick in range(160):
+            if tick >= 120 and ending_image is not None:
+                enc.stdin.write(ending_image.tobytes())
+                continue
             canvas = Image.new("RGB", (1200, 750), "#f5f4ea")
             draw = ImageDraw.Draw(canvas)
-            draw.text((30, 18), "Reversi with 15 squares out of view", font=title, fill="#142d25")
+            draw.text((30, 18), "Reversi on a cropped board", font=title, fill="#142d25")
             if tick < 40:
-                subtitle = "The outlined line makes this opening move legal."
+                subtitle = (
+                    "Only 49 square centers are visible. The three rings show a legal capture."
+                )
                 labels = (
                     f"Before the click  ·  {first['frame'] / 20:.2f} s",
                     f"After the click  ·  {first['confirmed_frame'] / 20:.2f} s",
@@ -147,4 +158,5 @@ if __name__ == "__main__":
     cli = ArgumentParser(description=__doc__)
     for arg in ("reference", "trial", "report", "output"):
         cli.add_argument(arg, type=Path)
+    cli.add_argument("--ending", type=Path)
     render(**vars(cli.parse_args()))
