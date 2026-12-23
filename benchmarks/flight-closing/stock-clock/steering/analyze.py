@@ -29,11 +29,11 @@ def finish(game):
     return {"ships": pictures[0]["ships"] if same else None, "pictures": pictures}
 
 
-def audit_arm(game, identity, name):
+def audit_arm(game, identity, name, fresh_salt=SALT):
     record = evaluate(game)
     assert record["notebook"] == identity[name]["notebook"] and record["agent"] == identity[name]["agent"]
     raw = read(game / "practice.json")
-    assert raw.get("practice_seed_salt") == (SALT if game.name.startswith("fresh-") else None)
+    assert raw.get("practice_seed_salt") == (fresh_salt if game.name.startswith("fresh-") else None)
     assert raw.get("practice_date") is None
     game_details, = read(game / "gga_run_details.json")["per_game_results"]
     cadence = game_details["cadence_stats"]
@@ -113,13 +113,13 @@ def compare(root, course, candidate):
     }
 
 
-def audit(root, source, candidate):
+def audit(root, source, candidate, fresh_salt=SALT):
     sys.path.insert(0, str(source))
     identity = read(root / ("waypoint-identity.json" if candidate == "waypoint" else "identity.json"))
     assert identity["released"]["notebook"] == RELEASED
     names = ("released", candidate)
     pairs = {course: compare(root, course, candidate) for course in ("stock", "fresh")}
-    runs = {course + "-" + name: audit_arm(root / (course + "-" + name), identity, name) for course in pairs for name in names}
+    runs = {course + "-" + name: audit_arm(root / (course + "-" + name), identity, name, fresh_salt) for course in pairs for name in names}
     assert all(runs[course + "-released"]["seed"] == runs[course + "-" + candidate]["seed"] for course in pairs)
     assert runs["stock-released"]["seed"] == 708411611 and runs["fresh-released"]["seed"] != runs["stock-released"]["seed"]
 
@@ -136,6 +136,10 @@ def audit(root, source, candidate):
         "stock_cash_at_least_even": None not in stock.values() and stock[candidate] >= stock["released"],
         "combined_ships_at_least_even": None not in ships.values() and ships[candidate] >= ships["released"],
     }
+    if candidate == "loss":
+        checks["no_extra_restarts_on_either_course"] = all(
+            runs[course + "-loss"]["confirmed_restarts"] <= runs[course + "-released"]["confirmed_restarts"] for course in pairs
+        )
     return {"candidate": candidate, "identity": identity, "runs": runs, "pairs": pairs, "cash": cash, "ships": ships,
             "criteria": checks, "advance": all(checks.values())}
 

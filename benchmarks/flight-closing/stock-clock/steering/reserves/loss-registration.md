@@ -1,0 +1,9 @@
+# Stop steering only when the pictured reserve count drops
+
+The first broad steering trial earned $4,450 against $4,490 over the stock and fresh courses. On the fresh course it restarted the game once. The released player finished that course on its first game. [First four episodes](https://github.com/lucronn/sdcp/issues/145)
+
+The reduced-picture reserve reader passed on all four registered recordings. The new notebook remembers the count on the last picture with a detected ship. When the ship is absent and the current count is lower, it releases movement keys while preserving the route. On the 2,999 archived stock decisions it withheld movement on 58 turns, including all 30 first pictures of a confirmed loss. It retained 195 other movements when the hull was missing. The Ubuntu camera reproduced all 299 original choices, with four changed movements including both losses. The candidate passed 697 tests. [Notebook hashes](loss-identity.json) · [Stock replay](loss-fixed-stock.json) · [Ubuntu replay](loss-fixed-ubuntu.json)
+
+Use the existing two-minute stock baseline, then play the new candidate on stock. On the unopened salt `reserve-count-flight-b`, play the released notebook and then the candidate. Both use the same default game date and public organizer. Preserve all first attempts and prove the two first changed movements came from identical pictures with a readable decrease in reserves and no detected hull. Each arm must reach 120 seconds and 599 decisions without a missed, refused or dropped action or agent error.
+
+To advance to a full stock flight, require at least 3% higher combined confirmed cash, stock cash at least even, no extra restart on either course, combined ships remaining at least even, and the sum of the two best single-game balances at least even. Publish terminal photographs, game restarts, both clocks and original controls whatever the outcome.

@@ -13,7 +13,7 @@ def prepare(root):
     prior = "                keys = self.movement(self.last_ship, red, wings, blue, drift, shield=shield)"
     revised = prior.replace("keys =", "planned =") + "\n                keys = planned if ship is not None else ()"
     identity = json.loads((root / "identity.json").read_text())
-    identity["waypoint"] = build(root / "waypoint", source, kit, (prior, revised))
+    identity["waypoint"] = build(root / "waypoint", source, kit, ((prior, revised),))
     (root / "waypoint-identity.json").write_text(json.dumps(identity, indent=2) + "\n")
 
 
