@@ -103,3 +103,7 @@ On 105 consecutive February picture pairs the median change covered 21 of 63 hor
 ## Reusing two-thirds of the maze pixels
 
 Across 1,448 original game pictures the decoder reused 62,097 of 91,224 bands (68.1%). Every one of the 6.95 billion RGB bytes matched on both machines. Decoding 489 February pictures took 1.699 → 1.600 seconds of Mac CPU (5.8% less) and 3.131 → 3.749 on Ubuntu (19.7% more). The release keeps its existing decoder. [Per-picture timings, source and original tests](https://github.com/lucronn/sdcp/blob/main/benchmarks/maze-control-clock/jpeg-bands/README.md) [Watch the game cameras](jpeg-bands/maze-pixel-bands.mp4#t=0.1)
+
+## What the final five seconds bought in the maze
+
+The dedicated January pair showed 9,102 points for the release and 9,225 for the challenger. The first different move came at 595.4 game seconds. The three held-out boards supplied no qualifying scoring gain. The first January attempt ended at 9:46, before the new rule could act. The released player remains selected. The video shows the two January cameras. [Scores, clocks and first moves](https://github.com/lucronn/sdcp/blob/main/benchmarks/maze-control-clock/last-stairs/results.json) · [How to reproduce the numbers](https://github.com/lucronn/sdcp/blob/main/benchmarks/maze-control-clock/last-stairs/outcomes.md) [Watch the game cameras](last-stairs/last-five-seconds.mp4#t=0.1)

@@ -121,11 +121,15 @@ jobs:
             /benchmarks/first-person-maze/opening-bounds/stock-clock/inputs.json
             /benchmarks/submission-output/public-roster/hosted-linux/prepare.py
             /benchmarks/submission-output/public-roster/hosted-linux/inputs.json
+            /benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
             /benchmarks/three-in-a-row/check_compatibility.py
             /benchmarks/crate-pushing/goal-check/roster.py
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
-      - run: python -m pip install 'Pillow==13.0.0' 'polars==2.2.0'
+      - name: Install the native player and score-reader dependencies
+        run: |
+          python -m pip install -r benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
+          pkg-config --exists libjpeg || sudo apt-get install -y libjpeg-dev
       - name: Restore the maze cameras and independent compatibility records
         run: python benchmarks/maze-control-clock/last-stairs/restore.py "$RUNNER_TEMP/maze-originals"

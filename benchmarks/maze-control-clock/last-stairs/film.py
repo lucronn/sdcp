@@ -88,14 +88,19 @@ def render(before, after, output):
             if frame == difference:
                 d.text((28,667),"First different move",font=font(24,True),fill=INK)
             elif frame == frames[-1]:
-                d.text((28,667),"Last decision before time expired",font=font(24),fill=INK)
+                previous = frame - 4
+                changed_score = any((arm[frame].get("hud") or {}).get("score") !=
+                                    (arm.get(previous, {}).get("hud") or {}).get("score") for arm in rows)
+                caption = ("Last decision. A new score needs a second picture to count."
+                           if changed_score else "Last decision before time expired")
+                d.text((28,667),caption,font=font(24),fill=INK)
             repeats = 22 if frame == difference or frame == frames[-1] else 3
             pixels = canvas.tobytes()
             for _ in range(repeats):
                 stream.stdin.write(pixels)
         stream.stdin.close()
         if stream.wait():
-            raise RuntimeError("Could not encode the January replay")
+            raise RuntimeError("Could not encode the maze replay")
 
 
 if __name__ == "__main__":
