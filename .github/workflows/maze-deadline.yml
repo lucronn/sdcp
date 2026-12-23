@@ -1,0 +1,44 @@
+name: Test the maze deadline on a reserved board
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  play:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /benchmarks/maze-control-clock/last-stairs/
+            /benchmarks/flight-closing/stock-clock/capture.py
+            /benchmarks/flight-closing/stock-clock/steering/held-clearance/pack.py
+            /benchmarks/first-person-maze/opening-bounds/stock-clock/inputs.json
+            /benchmarks/submission-output/public-roster/hosted-linux/prepare.py
+            /benchmarks/submission-output/public-roster/hosted-linux/inputs.json
+            /benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install the practice runtime
+        run: |
+          python -m pip install -r benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
+          python -m playwright install --only-shell chromium
+      - name: Stage the organizer and reproduce the released notebook
+        run: |
+          python benchmarks/submission-output/public-roster/hosted-linux/prepare.py "$RUNNER_TEMP/games/released" --release-file benchmarks/first-person-maze/opening-bounds/stock-clock/inputs.json
+      - name: Play the two February games on this host
+        run: python -u benchmarks/maze-control-clock/last-stairs/trial.py "$RUNNER_TEMP/games"
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: maze-deadline-february
+          path: |
+            ${{ runner.temp }}/games/february-cameras.tar.zst
+            ${{ runner.temp }}/games/february-archive.json
+            ${{ runner.temp }}/games/february-*/practice.json
+            ${{ runner.temp }}/games/february-*/gga_run_details.json
+            ${{ runner.temp }}/games/february-*/turns.jsonl
+          if-no-files-found: warn

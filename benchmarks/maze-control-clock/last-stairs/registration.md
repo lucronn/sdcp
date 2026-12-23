@@ -1,0 +1,9 @@
+# Taking the stairs on the last five seconds of the maze clock
+
+The stock Mac camera shows 122 nutrients on floor 74 at 595.4 seconds. The pictured exit is three walking steps away. The released player walked left and collected one flower. Its best confirmed score was 9,102. Another floor at the earlier food count would have raised the score by 122. [Original game](../headless-mesa/README.md)
+
+Freeze the released notebook `2389ee08` and challenger `60081980` before either trial. The challenger can use the organizer's last five seconds to walk to a pictured exit when one more floor is worth more than one nutrient. Each step must fit the time and charge budget. A flower immediately available on the proposed move can be collected first when there is time for both. [Full hashes](identity.json) · [Source change](agent.py.patch)
+
+1. Play the challenger for ten game minutes on the native Mac, on the same stock January 1 board as the full released camera. Require a score above 9,102, all 2,999 decisions and the same prefix of pictures and commands through the last decision before five seconds remaining. Identify the first different decision and its pictured result.
+2. Play the released and trial notebooks in that order on the same native Ubuntu host for two game minutes per notebook, using February 23, 2026 as the practice date. Require a different pictured opening from January, 599 clean decisions in both games, at least the released score, and matching pictures and controls before the five-second window. Record when the rule has no opportunity to change a decision.
+3. Confirm scores from consecutive organizer camera pictures when floor times nutrients equals the score. Preserve the organizer's raw and saved values, any early ending and the first outcome of every arm. Assess transfer only if the rule changes a decision on the reserved board. Release selection also requires the existing stock-game compatibility checks.

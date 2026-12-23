@@ -1,5 +1,6 @@
 """Play the published notebook and preserve each delivered decision picture."""
 from argparse import ArgumentParser, Namespace
+from datetime import date
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -7,7 +8,8 @@ import sys
 from unittest.mock import patch
 
 
-def capture(stage, output, minutes=10, *, seed_salt=None, game="asteroid_capitalist", score_strips_only=False):
+def capture(stage, output, minutes=10, *, seed_salt=None, game="asteroid_capitalist", score_strips_only=False,
+            practice_date=None):
     if output.exists():
         raise FileExistsError(output)
     if score_strips_only and game != "blarglike":
@@ -18,7 +20,8 @@ def capture(stage, output, minutes=10, *, seed_salt=None, game="asteroid_capital
 
     original = Observations.record
     args = Namespace(notebook=stage/"sdcp-contest.ipynb", output=output, games=game,
-                     minutes=minutes, hash_frames=True, headed=False, practice_seed_salt=seed_salt)
+                     minutes=minutes, hash_frames=True, headed=False, practice_seed_salt=seed_salt,
+                     practice_date=practice_date)
     if score_strips_only:
         sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "maze-control-clock/headless-mesa"))
         from strips import write_strips
@@ -64,9 +67,11 @@ if __name__ == "__main__":
     cli.add_argument("output", type=Path)
     cli.add_argument("--minutes", type=float, default=10)
     cli.add_argument("--seed-salt")
+    cli.add_argument("--practice-date", type=date.fromisoformat, metavar="YYYY-MM-DD",
+                     help="Use the practice organizer's dated board")
     cli.add_argument("--game", choices=("asteroid_capitalist", "blarglike"), default="asteroid_capitalist")
     cli.add_argument("--score-strips-only", action="store_true",
                      help="Archive the exact Blarglike scoreboard at each decision")
     args = cli.parse_args()
     capture(args.stage.resolve(), args.output.resolve(), args.minutes, seed_salt=args.seed_salt,
-            game=args.game, score_strips_only=args.score_strips_only)
+            game=args.game, score_strips_only=args.score_strips_only, practice_date=args.practice_date)
