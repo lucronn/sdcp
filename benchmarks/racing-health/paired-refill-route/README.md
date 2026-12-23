@@ -4,7 +4,9 @@ The screen test found **five qualifying decisions** among **4,792** in the eight
 
 The test looks for two compact blue shapes with solid four-by-four centers. Their horizontal extents must intersect, both must be outside reach from the stripe, and their separation must permit two contacts close together. It matches the leading square's movement against the previous camera and checks that at least two orange marks support the measured scroll. A newly entering square may appear at the top. It then checks the car's queued moves, the old trip allowance, visible orange pixels, and a route to the second square that also crosses the first within its budget. The first contact must come no more than four ticks before the second. The screen counts 90 matching pair observations before checking the budget and path.
 
-At **42.60 seconds** the route reached the first square after eight off-stripe ticks against a budget of nine. At **43.00 seconds**, the comparable trip needed six off-stripe ticks and only three remained in the budget, so the screen rejected it. At **43.20 seconds**, it found no clear route. Before turning this into an entrant, the planner still needs to check the return leg, confirm new pictures as it steers, and meet the real callback deadline. Independent new roads will test transfer.
+At **42.60 seconds** the route reached the first square after eight off-stripe ticks against a budget of nine. At **43.00 seconds**, the comparable trip needed six off-stripe ticks and only three remained in the budget, so the screen rejected it. At **43.20 seconds**, it found no clear route. The planner still needs to refresh the picture as it steers and meet the real callback deadline. Independent new roads will test transfer.
+
+The first camera could not show the whole return, even along the shortest possible path. At the second contact each car needed at least seven horizontal ticks to reach the stripe. An 18-pixel car footprint on the last tick would extend **46 pixels above** the first camera on life one and **49 pixels above** it on life two. The road was scrolling faster than a down key could move the car. In the actual drives, the cars returned in **seven and nine ticks**. Across all 16 landed return ticks, the camera available to the reply that supplied the key showed the entire footprint clear of orange. This gives the general rule a testable design. It can use updated pictures to verify the return as the road comes into view. [Original and refreshed footprints](return-cameras.json) · [Camera checker](return_cameras.py)
 
 ## Reproduce the archive screen
 
@@ -12,4 +14,10 @@ Use the eight selected-driver captures from the [before-the-descent release](htt
 
 ```sh
 python pair_exposure.py /path/to/recordings ../refill-reach /path/to/pins/control/player /path/to/organizer-kit exposures.json --check
+```
+
+To reproduce the return-camera measurements, use the output directory from the [five-race replay](../refill-reach/verify.py).
+
+```sh
+python return_cameras.py /path/to/refill-rebuild ../refill-reach /path/to/pins/control/player /path/to/organizer-kit return-cameras.json --check
 ```
