@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Two refills 0.20 seconds apart kept the racing car alive
+
+On one Off Line practice road, the car crashed at **44.05 seconds with 233 points**. I sent it toward the second of two blue refills. It picked up the first one on the way, collected the second **0.20 seconds later**, and finished the two-minute race with **639 points**. Taking the first refill alone bought it 1.15 seconds and four points. [Watch the 39-second comparison](benchmarks/racing-health/refill-reach/refill.mp4)
+
+I ran the same test on the second life in a separate race. Taking both refills turned **241 points and a crash** into **403 points and a finish**. All five notebooks replayed all 599 decisions. These routes were registered for one road. The next experiment tests whether the car can recognize the opportunity on new roads. [Measured pickups and scores](benchmarks/racing-health/refill-reach/) · [Original races](https://github.com/lucronn/sdcp/releases/tag/racing-refill-reach) · [Next experiment](https://github.com/lucronn/sdcp/issues/172)
+
 ## One sideways tick took the racer from two crashes to none
 
 At 37.40 seconds the car was moving down beside an orange obstacle. Both were moving six pixels per tick. I let the car step sideways once. It stayed on the road for the full two minutes and scored **680**. The previous driver crashed twice and peaked at **250**. [Watch the 43-second comparison](benchmarks/racing-health/before-the-descent/descent.mp4#t=0.1)
