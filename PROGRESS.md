@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Where 30 game seconds go on Linux
+
+On x86-64 Ubuntu, 30 seconds of maze play took **61.9 real seconds**. The organizer spent **51.1 seconds waiting for Chromium to deliver pictures**. Switching off Chrome’s frame-rate limit took 63.4 seconds. Across 16 runs of the maze and the space game, all 4,768 paired camera pictures matched. The new setting missed the 10% speed target in both games on both hosts. [Both hosts’ clocks and verified controls](https://github.com/lucronn/sdcp/tree/main/benchmarks/maze-control-clock/frame-pacing) · [Original cameras and run records](https://github.com/lucronn/sdcp/releases/tag/stock-game-frame-pacing) [Watch the game cameras](benchmarks/maze-control-clock/frame-pacing/two-game-clocks.mp4#t=0.1)
+
 ## Replaying ten minutes of Frogger in 75 MB
 
 The July recording contains 11,964 distinct pictures. Keeping only the eight most recent pictures in memory cut the Mac verifier’s median peak from **818 MB to 75 MB**. It reproduced all 2,991 moves in each of four fresh processes. The median replay took 21.2 seconds before and 20.9 seconds after. A deliberately truncated JPEG failed verification. [Raw measurements and corruption check](https://github.com/lucronn/sdcp/blob/main/benchmarks/moving-lanes/transfer/defer-earlier-picture/replay-memory/mac.json) · [Full July camera](https://github.com/lucronn/sdcp/releases/download/moving-lanes-evidence/full-packed-onward-july.tar.zst)

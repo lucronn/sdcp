@@ -20,12 +20,16 @@ GAMES = {"blarglike": pictured_scores, "asteroid_capitalist": photographed_cash}
 PINS = read(BENCH / "first-person-maze/opening-bounds/stock-clock/inputs.json")
 
 
-def launched_browser(log):
+def launch_command(log):
     plain = re.sub(r"\x1b\[[0-9;]*m", "", log.read_text(errors="replace"))
     lines = [s.partition("<launching> ")[2] for s in plain.splitlines() if "<launching> " in s]
     if len(lines) != 1:
         raise ValueError(f"Expected one browser launch, found {len(lines)} in {log}")
-    executable, *options = shlex.split(lines[0])
+    return shlex.split(lines[0])
+
+
+def launched_browser(log):
+    executable, *options = launch_command(log)
     with Path(executable).open("rb") as stream:
         digest = file_digest(stream, "sha256").hexdigest()
     return {"executable": executable, "sha256": digest, "options": options}
@@ -64,6 +68,9 @@ def compare(raw, source, game, order, duration, seen):
                                  game_id=game, score_reader=GAMES[game])
         assert info["date"] == "2026-07-23" and info["salt"] is None and info["role"] == "live"
         launches[role] = read(folder / "launch.json")
+        launch = launches[role]
+        if [launch["executable"], *launch["options"]] != launch_command(raw / (name + ".log")):
+            raise ValueError(f"Stored launch differs from the original browser log for {name}")
         result["frame_timing"] = frame_times(folder, game)
         arms[role], traces[role] = result, rows
     a, b = arms["stock"], arms["trial"]

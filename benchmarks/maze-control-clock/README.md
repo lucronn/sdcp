@@ -117,3 +117,7 @@ October offered no flowers on the proposed route. On the winning January and Aug
 ## The two-flower contestant on the four stock games
 
 The revised maze notebook passed its 705 installed tests and both competition input layouts on Ubuntu. All 596 controls and original pictures matched the release across four standard half-minute games. [Frozen notebook](https://github.com/lucronn/sdcp/releases/download/maze-two-visible-flowers-trial/sdcp-contest.ipynb) · [Reproducible source](https://github.com/lucronn/sdcp/releases/download/maze-two-visible-flowers-trial/practice-source.tar.gz) · [Original stock scores and save records](https://github.com/lucronn/sdcp/blob/main/benchmarks/maze-control-clock/last-stairs/two-flowers/stock-qualification.json)
+
+## Where 30 game seconds go on Linux
+
+On x86-64 Ubuntu, 30 seconds of maze play took **61.9 real seconds**. The organizer spent **51.1 seconds waiting for Chromium to deliver pictures**. Switching off Chrome’s frame-rate limit took 63.4 seconds. Across 16 runs of the maze and the space game, all 4,768 paired camera pictures matched. The new setting missed the 10% speed target in both games on both hosts. [Both hosts’ clocks and verified controls](https://github.com/lucronn/sdcp/tree/main/benchmarks/maze-control-clock/frame-pacing) · [Original cameras and run records](https://github.com/lucronn/sdcp/releases/tag/stock-game-frame-pacing) [Watch the game cameras](frame-pacing/two-game-clocks.mp4#t=0.1)

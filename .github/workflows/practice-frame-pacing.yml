@@ -1,9 +1,17 @@
 name: Compare Chrome frame pacing in two stock games
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      phase:
+        type: choice
+        description: Play the registered games or verify the public camera archive
+        options: [play, verify]
+        default: play
 permissions:
   contents: read
 jobs:
   games:
+    if: inputs.phase == 'play'
     strategy:
       fail-fast: false
       matrix:
@@ -58,3 +66,29 @@ jobs:
             ${{ runner.temp }}/originals/results.json
           compression-level: 0
           if-no-files-found: warn
+  verify:
+    if: inputs.phase == 'verify'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /benchmarks/maze-control-clock/frame-pacing/
+            /benchmarks/maze-control-clock/clock.py
+            /benchmarks/maze-control-clock/play.py
+            /benchmarks/four-color-memory/repeated-views/stock-clock/check_flight.py
+            /benchmarks/four-color-memory/repeated-views/stock-clock/capture_flight.py
+            /benchmarks/submission-output/submission_output.py
+            /benchmarks/first-person-maze/opening-bounds/stock-clock/inputs.json
+            /benchmarks/submission-output/public-roster/hosted-linux/prepare.py
+            /benchmarks/submission-output/public-roster/hosted-linux/inputs.json
+            /benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install the pinned replay dependencies
+        run: python -m pip install -r benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
+      - name: Restore every public clock, control and picture comparison
+        run: python -u benchmarks/maze-control-clock/frame-pacing/restore.py "$RUNNER_TEMP/verified"
