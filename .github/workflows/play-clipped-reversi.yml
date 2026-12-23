@@ -1,6 +1,11 @@
 name: Play Reversi across two clipped cameras
 on:
   workflow_dispatch:
+    inputs:
+      timing:
+        description: Play two cold starts of the shared image calculation
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -40,7 +45,11 @@ jobs:
       - name: Play both pinned notebooks
         env:
           VIEW: ${{ matrix.view }}
-        run: python -u benchmarks/disc-placement/visible-brackets/hosted.py "$RUNNER_TEMP/game" "$VIEW"
+          TIMING: ${{ inputs.timing }}
+        run: |
+          args=()
+          if [[ "$TIMING" == "true" ]]; then args+=(--timing); fi
+          python -u benchmarks/disc-placement/visible-brackets/hosted.py "$RUNNER_TEMP/game" "$VIEW" "${args[@]}"
       - name: Pack original frames and inputs
         if: always()
         env:

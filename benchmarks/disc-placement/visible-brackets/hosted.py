@@ -22,11 +22,12 @@ def read(p):
     return json.loads(p.read_bytes())
 
 
-def hosted(root, name):
+def hosted(root, name, timing=False):
+    study = HERE / "fast" if timing else HERE
     configs = read(HERE / "courses.json")
     root.mkdir(parents=True)
     parent = root / "parent"
-    stage(parent, notebook_release=read(HERE / "release.json"), keep_source_archive=True)
+    stage(parent, notebook_release=read(study / "release.json"), keep_source_archive=True)
     portable = root / "portable"
     subprocess.run(
         [
@@ -36,26 +37,29 @@ def hosted(root, name):
             parent / "kit",
             portable,
             "--study",
-            HERE,
+            study,
             "--tests",
-            "test_clipped_board.py",
+            "test_clipped_timing.py" if timing else "test_clipped_board.py",
         ],
         check=True,
     )
-    assert read(portable / "package.json") == read(HERE / "package.json")
-    remote = "https://github.com/lucronn/sdcp/releases/download/reversi-visible-board-study/"
-    reference = read(HERE.parent / "window/package.json")
-    data = verified(fetch(remote + "toolbar-source.tar.gz"), reference["source"], "toolbar source")
-    with tarfile.open(fileobj=BytesIO(data)) as archive:
-        archive.extractall(root / "toolbar", filter="data")
-    toolbar = root / "toolbar.ipynb"
-    toolbar.write_bytes(
-        verified(fetch(remote + "toolbar-trial.ipynb"), reference["notebook"], "toolbar notebook")
-    )
-    players = {
-        "toolbar": (root / "toolbar", toolbar),
-        "trial": (portable / "installed", portable / "sdcp-contest.ipynb"),
-    }
+    assert read(portable / "package.json") == read(study / "package.json")
+    players = {"trial": (portable / "installed", portable / "sdcp-contest.ipynb")}
+    if not timing:
+        remote = "https://github.com/lucronn/sdcp/releases/download/reversi-visible-board-study/"
+        reference = read(HERE.parent / "window/package.json")
+        data = verified(
+            fetch(remote + "toolbar-source.tar.gz"), reference["source"], "toolbar source"
+        )
+        with tarfile.open(fileobj=BytesIO(data)) as archive:
+            archive.extractall(root / "toolbar", filter="data")
+        toolbar = root / "toolbar.ipynb"
+        toolbar.write_bytes(
+            verified(
+                fetch(remote + "toolbar-trial.ipynb"), reference["notebook"], "toolbar notebook"
+            )
+        )
+        players["toolbar"] = (root / "toolbar", toolbar)
     game = root / "game"
     stage_game(
         parent / "kit", root / "game.tar.gz", game, configs["upstream"], configs[name]["size"]
@@ -69,13 +73,14 @@ def hosted(root, name):
                 size=configs[name]["size"],
                 course=name,
                 stage=read(parent / "stage.json"),
-                builds=read(HERE / "builds.json"),
+                builds=read(study / "builds.json"),
             ),
             indent=2,
         )
         + "\n"
     )
-    for role in ("toolbar", "trial") if name == "row" else ("trial", "toolbar"):
+    order = ("toolbar", "trial") if name == "row" else ("trial", "toolbar")
+    for role in ("trial",) if timing else order:
         source, book = players[role]
         for attempt in (role, role + "-repeat"):
             dest = evidence / attempt
@@ -98,9 +103,11 @@ def hosted(root, name):
                 check=True,
             )
             row = read(dest / "practice.json")
-            assert row["notebook_sha256"] == read(HERE / "builds.json")[role]["notebook"]
-            if row["steps"] == 299 and not (
-                row["agent_errors"] or row["dropped"] or row["refused"]
+            assert row["notebook_sha256"] == read(study / "builds.json")[role]["notebook"]
+            if (
+                not timing
+                and row["steps"] == 299
+                and not (row["agent_errors"] or row["dropped"] or row["refused"])
             ):
                 break
 
@@ -109,5 +116,6 @@ if __name__ == "__main__":
     cli = ArgumentParser(description=__doc__)
     cli.add_argument("root", type=Path)
     cli.add_argument("name", choices=["row", "column"])
+    cli.add_argument("--timing", action="store_true")
     args = cli.parse_args()
-    hosted(args.root.resolve(), args.name)
+    hosted(args.root.resolve(), args.name, args.timing)

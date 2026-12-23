@@ -1,0 +1,57 @@
+--- a/clipped_board.py
++++ b/clipped_board.py
+@@ -9,2 +9,14 @@
+-def grid_lines(rgb, axis):
+-    light = rgb.mean(axis=2)
++def channel_mean(rgb):
++    total = np.add(rgb[:, :, 0], rgb[:, :, 1], dtype=np.int16)
++    total += rgb[:, :, 2]
++    return total / 3.0
++
++
++def colorful(rgb):
++    red, green, blue = rgb[:, :, 0], rgb[:, :, 1], rgb[:, :, 2]
++    highest = np.maximum(np.maximum(red, green), blue)
++    lowest = np.minimum(np.minimum(red, green), blue)
++    return highest - lowest > 38
++
++
++def grid_lines(light, axis):
+@@ -33 +45 @@
+-def field_bounds(rgb, grid):
++def field_bounds(color_mask, grid):
+@@ -35 +47 @@
+-    height, width = rgb.shape[:2]
++    height, width = color_mask.shape
+@@ -38,6 +50,5 @@
+-    area = rgb[top:bottom, left:right]
+-    if not area.size:
+-        return None
+-    colored = np.ptp(area, axis=2) > 38
+-    rows = np.flatnonzero(colored.sum(axis=1) >= max(4, area.shape[1] * 0.06))
+-    cols = np.flatnonzero(colored.sum(axis=0) >= max(4, area.shape[0] * 0.06))
++    colored = color_mask[top:bottom, left:right]
++    if not colored.size:
++        return None
++    rows = np.flatnonzero(colored.sum(axis=1) >= max(4, colored.shape[1] * 0.06))
++    cols = np.flatnonzero(colored.sum(axis=0) >= max(4, colored.shape[0] * 0.06))
+@@ -59 +70 @@
+-def read_visible(rgb, grid):
++def read_visible(rgb, grid, color_mask=None):
+@@ -61 +72 @@
+-    bounds = field_bounds(rgb, grid)
++    bounds = field_bounds(colorful(rgb) if color_mask is None else color_mask, grid)
+@@ -119 +130,2 @@
+-    xx, yy = grid_lines(rgb, 1), grid_lines(rgb, 0)
++    light = channel_mean(rgb)
++    xx, yy = grid_lines(light, 1), grid_lines(light, 0)
+@@ -122,0 +135 @@
++    color_mask = colorful(rgb)
+@@ -127 +140 @@
+-            seen = read_visible(rgb, grid)
++            seen = read_visible(rgb, grid, color_mask)
+@@ -255,0 +269 @@
++        light = channel_mean(rgb)
+@@ -257 +271 @@
+-            line = grid_lines(rgb, axis)
++            line = grid_lines(light, axis)

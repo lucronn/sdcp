@@ -18,7 +18,7 @@ if __name__ == '__main__':
     for name in ('openings', 'source', 'kit', 'racing', 'output'):
         parser.add_argument(name, type=Path)
     parser.add_argument('--window', action='store_true', help='Check the toolbar revision')
-    parser.add_argument('--study', choices=('visible-brackets',))
+    parser.add_argument('--study', choices=('visible-brackets','visible-brackets/fast'))
     args = parser.parse_args()
     study = HERE / (args.study or ('window' if args.window else ''))
     pins = json.loads((study / 'builds.json').read_bytes())

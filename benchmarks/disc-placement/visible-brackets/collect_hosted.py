@@ -15,7 +15,7 @@ REPO = "lucronn/sdcp"
 TAG = "reversi-visible-brackets"
 
 
-def fetch(root, run, name, record):
+def fetch(root, run, name, record, *, study=HERE):
     dest = root / name
     dest.mkdir(exist_ok=True)
     endpoint = f"repos/{REPO}/actions/artifacts/{record['id']}/zip"
@@ -41,7 +41,7 @@ def fetch(root, run, name, record):
     evidence = dest / "evidence"
     host = read(evidence / "host.json")
     assert (
-        host["builds"] == read(HERE / "builds.json")
+        host["builds"] == read(study / "builds.json")
         and host["run"] == str(run)
         and host["course"] == name
     )

@@ -82,9 +82,9 @@ def reply_visible(before, pictures):
     return None
 
 
-def assess(folder, name, role):
+def assess(folder, name, role, *, study=HERE):
     cfg = read(HERE / "courses.json")
-    ids = read(HERE / "builds.json")
+    ids = read(study / "builds.json")
     practice = read(folder / "practice.json")
     (official,) = read(folder / "gga_run_details.json")["per_game_results"]
     packets = read(folder / "pictures.json")
