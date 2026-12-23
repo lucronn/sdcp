@@ -1,0 +1,85 @@
+--- a/agent.py
++++ b/agent.py
+@@ -539,0 +540,57 @@
++def racing_side_contacts(hazards, player, obs, speed, directions):
++    """Return ticks before the first side touch and whether any two touches are consecutive."""
++    cadence = obs.info['grid_frames']
++    if not directions or not 1 <= cadence <= 8 or len(directions) != cadence or not 0 < speed <= hazards.height:
++        return -1, False
++    x, y, _ = player
++    for frame in range(obs.frame, obs.frame + cadence):
++        x, y = track_position_at_tick(x, y, obs.program, frame)
++    clear = cadence
++    previous_touch = False
++    sustained = False
++    moves = ((0, 0), (-1, 0), (1, 0), (0, -1), (0, 1))
++    for offset, direction in enumerate(directions):
++        dx, dy = moves[direction]
++        x = min(247, max(8, x + TRACK_SPEED * dx))
++        y = min(249, max(8, y + TRACK_SPEED * dy))
++        row = y - round((cadence + offset + 1) * speed)
++        band = hazards.crop((x - 9, row - 8, x + 10, row + 9))
++        touch = band.getbbox() is not None
++        if touch:
++            if band.crop((1, 0, 18, 17)).getbbox():
++                return -1, False
++            clear = min(clear, offset)
++            sustained = sustained or previous_touch
++        previous_touch = touch
++    return clear, sustained
++
++
++def racing_turn_order(directions):
++    """Keep successive left/right turns, ignoring how long each lasts."""
++    turns = []
++    for direction in directions:
++        if direction in (1, 2) and (not turns or turns[-1] != direction):
++            turns.append(direction)
++    return turns
++
++
++def racing_scored_ticks(x, directions, center):
++    """Count next-program ticks within the scoring stripe from the scheduled start."""
++    ticks = 0
++    for direction in directions:
++        if direction == 1:
++            x = max(8, x - TRACK_SPEED)
++        elif direction == 2:
++            x = min(247, x + TRACK_SPEED)
++        if abs(x - center) <= 7:
++            ticks += 1
++    return ticks
++
++
++def keep_wider_racing_turn(start_x, center, ordinary, wider, sustained, wider_clear):
++    """Give up time on the stripe only to remove a sustained brush for the entire program."""
++    if sustained and wider_clear == len(wider):
++        return True
++    return racing_scored_ticks(start_x, wider, center) >= racing_scored_ticks(start_x, ordinary, center)
++
++
+@@ -750 +807 @@
+-def track_course(line, hazards, pickups, player, obs, scroll_speed=TRACK_SPEED, *, hit_cost=15, queued_contact=None):
++def track_course(line, hazards, pickups, player, obs, scroll_speed=TRACK_SPEED, *, hit_cost=15, queued_contact=None, hazard_half_width=8):
+@@ -770 +827 @@
+-    blocked = contact_patterns(hazards, xs, rows, 8, 8)
++    blocked = contact_patterns(hazards, xs, rows, hazard_half_width, 8)
+@@ -1325,0 +1383 @@
++    hit_cost = .75 if confirmed_full else 15
+@@ -1327 +1385,15 @@
+-                              hit_cost=.75 if confirmed_full else 15, queued_contact=contact)
++                              hit_cost=hit_cost, queued_contact=contact)
++    turns = racing_turn_order(directions or ())
++    if turns:
++        clear, sustained = racing_side_contacts(fringe, player, obs, scroll_speed, directions)
++        if 0 <= clear < cadence:
++            wider = track_course(line, fringe, pickups, player, obs, scroll_speed,
++                                 hit_cost=hit_cost, queued_contact=contact, hazard_half_width=9)
++            if wider and racing_turn_order(wider) == turns:
++                wider_clear, _ = racing_side_contacts(fringe, player, obs, scroll_speed, wider)
++                center = scoring_stripe_center(line)
++                if wider_clear > clear and center is not None:
++                    start_x = (contact[0] if contact is not None else
++                               min(247, max(8, player[0] + pending_track_motion(obs, cadence))))
++                    if keep_wider_racing_turn(start_x, center, directions, wider, sustained, wider_clear):
++                        directions = wider
