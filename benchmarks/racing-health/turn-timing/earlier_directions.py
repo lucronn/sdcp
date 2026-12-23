@@ -19,7 +19,8 @@ def horizontal(plan):
 def measure(cameras, players):
     sys.path[:0] = [str(players/'trial'), str(players/'kit')]
     import agent
-    assert sha256(Path(agent.__file__).read_bytes()).hexdigest() == read(HISTORY/'builds.json')['trial']['agent']
+    builds = read(HISTORY/'builds.json')
+    assert sha256(Path(agent.__file__).read_bytes()).hexdigest() == builds['trial']['agent']
     count_clear = agent.side_clear_ticks
     output = {}
     for group, entries in read(HISTORY/'roads.json').items():
@@ -29,8 +30,12 @@ def measure(cameras, players):
                 clear = count_clear(hazards, car, obs, speed, directions)
                 calls.setdefault(obs.frame, []).append((directions,clear,sha256(obs.image).hexdigest()))
                 return clear
+            race = cameras/group/name/(name+'-trial')
+            receipt = read(race/'practice.json')
+            assert receipt['notebook_sha256'] == builds['trial']['notebook']
+            assert receipt['source_sha256'] == builds['trial']['agent']
             with patch.object(agent,'side_clear_ticks',trace):
-                replay = inspect(cameras/group/name/(name+'-trial'), 'trial', replay_only=True)
+                replay = inspect(race, 'trial', replay_only=True, builds=builds)
             assert replay['matches'] == len(replay['choices']) == 599
             accepted = []
             for frame, pair in calls.items():

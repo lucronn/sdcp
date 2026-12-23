@@ -17,6 +17,7 @@ def compare(cameras, players):
     assert sha256(Path(agent.__file__).read_bytes()).hexdigest() == read(HERE / 'builds.json')['trial']['agent']
     evaluate = agent.retime_racing_turn
     first = read(PREVIOUS / 'first-choices.json')
+    builds = read(PREVIOUS / 'builds.json')
     report = {}
     for group, roads in read(PREVIOUS / 'roads.json').items():
         for name in roads:
@@ -37,8 +38,11 @@ def compare(cameras, players):
                         events.append(row)
                 return ordinary
             race = cameras / group / name / (name + '-release')
+            receipt = read(race / 'practice.json')
+            assert receipt['notebook_sha256'] == builds['release']['notebook']
+            assert receipt['source_sha256'] == builds['release']['agent']
             with patch.object(agent, 'retime_racing_turn', trace):
-                replay = inspect(race, 'release', replay_only=True)
+                replay = inspect(race, 'release', replay_only=True, builds=builds)
             assert replay['matches'] == len(replay['choices']) == 599
             report[name] = dict(original_replies=replay['matches'], earlier_first_change=anchor, changes=events)
     return report
