@@ -6,7 +6,7 @@
 
 On Z3 the revised racer scored **675 with 0 crashes**. The selected racer scored **218 with 3 crashes**. Both scored **662 on T**. It checks whether the car can pass the next two obstacles and still earn points. [Watch the 20-second comparison](benchmarks/racing-health/three-racing-crashes/traffic/crossings/crossings.mp4#t=0.1)
 
-It passed the six-road test. [Road scores and original cameras](https://github.com/lucronn/sdcp/tree/main/benchmarks/racing-health/three-racing-crashes/traffic/crossings)
+The revised racer finished **21 of 22 roads crash-free**, against **20 of 22**. Adding the best score from each road gave **13,601** against **13,145**. On three previously unplayed roads it scored **1,831** against **1,831** with 1 crash against 1 crash. The previous notebook stays selected. On V the revised racer scored 677 against 678, one point below the registered total for the remaining familiar roads. [Road scores and original cameras](https://github.com/lucronn/sdcp/tree/main/benchmarks/racing-health/three-racing-crashes/traffic/crossings) · [Watch the one-point difference on V](benchmarks/racing-health/three-racing-crashes/traffic/crossings/road-v.mp4#t=0.1)
 
 ## Can the racer recognize the turn itself?
 

@@ -12,18 +12,23 @@ sys.path.insert(0, str(HEALTH/'last-clear-turn'))
 from film import Camera, FPS, MUTED, PAPER, text
 
 
-def render(z3, road_t, output):
+def render(roads, output):
     report=json.loads((HERE/'primary.json').read_bytes())['roads']
-    encounters=json.loads((HERE/'camera.json').read_bytes())
+    origins={n:row['frame'] for n,row in json.loads((HERE/'camera.json').read_bytes()).items()}
+    if 'v' in roads:
+        report.update(json.loads((HERE/'regression.json').read_bytes())['roads'])
+        origins['v']=json.loads((HERE/'v-camera.json').read_bytes())['camera']['first_different_request']
     cmd=['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s','1280x720',
          '-r',str(FPS),'-i','-','-an','-c:v','libx264','-crf','18','-pix_fmt','yuv420p','-movflags','+faststart',output]
     with subprocess.Popen(cmd,stdin=subprocess.PIPE) as enc:
-        for name,root in (('z3',z3),('t',road_t)):
+        for name,root in roads.items():
             cams=[Camera(root/(name+'-'+role)) for role in ('release','trial')]
-            origin=encounters[name]['frame']
-            title={'z3':'Two obstacles cover the scoring stripe','t':'The second obstacle leaves a gap'}[name]
+            origin=origins[name]
+            title={'z3':'Two obstacles cover the scoring stripe','t':'The second obstacle leaves a gap',
+                   'v':'The road where the racer lost one point'}[name]
             description={'z3':'On Z3 the car has to leave the stripe to clear either of the next two squares.',
-                         't':'On T the car can pass the second square while still earning points.'}[name]
+                         't':'On T the car can pass the second square while still earning points.',
+                         'v':'At 105.80 seconds the previous racer waited, then moved up. The revised racer steered left.'}[name]
             for tick in range(origin-2*FPS,origin+8*FPS):
                 img=Image.new('RGB',(1280,720),PAPER)
                 d=ImageDraw.Draw(img)
@@ -44,7 +49,8 @@ def render(z3, road_t, output):
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
-    for name in ('z3','t','output'):
-        p.add_argument(name,type=Path)
+    p.add_argument('first',type=Path,help='Path to the Z3 pair, or to V for the single-road film.')
+    p.add_argument('t',type=Path,nargs='?',help='Path to T for the two-road film.')
+    p.add_argument('output',type=Path)
     args=p.parse_args()
-    render(args.z3,args.t,args.output)
+    render({'z3':args.first,'t':args.t} if args.t else {'v':args.first},args.output)

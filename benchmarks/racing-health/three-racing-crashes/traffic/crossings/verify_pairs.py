@@ -65,12 +65,25 @@ def verify(root):
             audit_group(root,players,group)
             if group+'-repeat' in read(HERE/'archives.json'):
                 audit_group(root,players,group+'-repeat')
+    prior=read(HERE.parent/'archives.json')
+    archive(root,'previous-z3',prior['primary']['z3'])
+    archive(root,'previous-t',prior['primary-repeat']['t'])
+    archive(root,'single-reply',read(HERE.parents[1]/'archives.json')['first']['life1'])
+    subprocess.run([sys.executable,HERE/'camera.py',players/'release',players/'kit',
+                    root/'previous-z3/z3-release',root/'previous-t/t-release','--check'],check=True)
+    subprocess.run([sys.executable,HERE/'previous_pair.py',players/'trial',players/'kit',
+                    root/'previous-z3/z3-trial',root/'previous-t/t-release','--check'],check=True)
+    subprocess.run([sys.executable,HERE/'trajectories.py',root/'primary',root/'single-reply/z3-player',
+                    '--check'],check=True)
+    if (HERE/'v-camera.json').exists():
+        subprocess.run([sys.executable,HERE/'road_v.py',root/'regression/v','--check'],check=True)
     if (HERE/'stock-results.json').exists():
         stock=root/'stock'
         stock.mkdir()
         for name,row in read(HERE/'archives.json')['stock'].items():
             archive(stock,name,row)
         subprocess.run([sys.executable,HERE/'verify_stock.py',stock,players,'--check'],check=True)
+        subprocess.run([sys.executable,HERE/'qualification.py','--check'],check=True)
     primary=read(HERE/'primary.json')
     if not primary['passed']:
         assert rejection(primary)==read(HERE/'decision.json')
