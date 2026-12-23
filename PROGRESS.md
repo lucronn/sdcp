@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Two first attempts on the unopened July maze
+
+Both notebooks received the same first game picture. The earlier player finished in **3:28.550**. Its organizer recorded 0 missed slots and 0 action errors. It sent 0 further controls after the finish. The alternate-look trial finished in **3:28.550**. Its organizer recorded 0 missed slots and 0 action errors. It sent 0 further controls after the finish. The trial never triggered an alternate turn. 2,999 of 2,999 controls on the shared clock matched. [Both original games, scorecards and control histories](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/repeated-corridor/july-native.json) [Watch the exhausted-map finish](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/exhausted-map/july-finish.mp4) [Watch the repeated-corridor finish](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/repeated-corridor/july-finish.mp4) [Watch the game cameras](benchmarks/first-person-maze/repeated-corridor/july-finish.mp4#t=0.1)
+
 ## The full May game after changing a repeated turn
 
 The trial timed out at ten minutes. The earlier camera-steering player timed out at ten minutes. It first changed a turn at **112.8 seconds**. The normal replay reproduced all 2,999 moves and confirmed 8 alternate looks. Both live games received identical camera pictures and chose identical controls up to that decision. No period of 30 seconds or less matched the whole final minute. The parent had 38 different playfield crops in its last minute. The trial had 117. Its organizer recorded 0 missed slots and 0 action errors. [Compared clocks, original archives and photographed turns](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/repeated-corridor/native-may.json) [Watch the game cameras](benchmarks/first-person-maze/repeated-corridor/may-first-alternate-look.mp4#t=0.1)
