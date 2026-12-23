@@ -1,0 +1,394 @@
+--- a/agent.py
++++ b/agent.py
+@@ -7,7 +7,7 @@
+ from functools import cached_property, lru_cache, partial
+ from heapq import heappop, heappush
+ from io import BytesIO
+-from math import ceil, gcd, hypot, isfinite
++from math import ceil, floor, gcd, hypot, isfinite
+ from pathlib import Path
+ import re
+ import struct
+@@ -1160,6 +1160,338 @@
+     return False
+ 
+ 
++PAIR_MOVES = (
++    (0, 0),
++    (-TRACK_SPEED, 0),
++    (TRACK_SPEED, 0),
++    (0, -TRACK_SPEED),
++    (0, TRACK_SPEED),
++)
++# Each confirmed square added at least two colored rows after the car cleared it.
++REFILL_TICKS_PER_ROW = 1 / (16 * 0.025)
++REFILL_CREDIT_TICKS = 2 * REFILL_TICKS_PER_ROW
++PAIR_KEYS = ((), ("ArrowLeft",), ("ArrowRight",), ("ArrowUp",), ("ArrowDown",))
++
++
++class RefillTrip(NamedTuple):
++    frame: int
++    speed: float
++    leading: tuple
++    trailing: tuple
++    remaining: bytes
++    expected_car: tuple
++    expected_queue: bytes
++    expected_budget: float
++
++
++def pictured_refill_boxes(mask):
++    boxes = []
++    for box in component_boxes(mask):
++        left, top, right, bottom = box
++        width, height = right - left, bottom - top
++        if not (5 <= width <= 10 and 5 <= height <= 10 and abs(width - height) <= 2):
++            continue
++        x, y = (left + right) // 2, (top + bottom) // 2
++        if mask.crop((x - 2, y - 2, x + 2, y + 2)).getextrema() == (255, 255):
++            boxes.append(box)
++    return boxes
++
++
++def same_refill(box, prior, shift):
++    left, top, right, bottom = prior
++    expected = (left, top + shift, right, bottom + shift)
++    return all(abs(a - b) <= 2 for a, b in zip(box, expected))
++
++
++def moving_refill_pair(mask, previous_mask, speed, cadence, center):
++    boxes = pictured_refill_boxes(mask)
++    if len(boxes) < 2:
++        return None
++    shift = speed * cadence
++    pairs = []
++    for leading in boxes:
++        for trailing in boxes:
++            gap = leading[1] - trailing[3]
++            if not 16 <= gap <= cadence * (speed + TRACK_SPEED) + 16:
++                continue
++            if min(leading[2], trailing[2]) <= max(leading[0], trailing[0]):
++                continue
++            if (
++                min(leading[0], trailing[0]) > center + 15
++                or max(leading[2], trailing[2]) < center - 15
++            ):
++                pairs.append((leading, trailing))
++    if not pairs:
++        return None
++    prior = pictured_refill_boxes(previous_mask)
++    matched = [
++        (a, b)
++        for a, b in pairs
++        if any(same_refill(a, old, shift) for old in prior)
++        and (b[3] <= shift + 2 or any(same_refill(b, old, shift) for old in prior))
++    ]
++    return matched[0] if len(matched) == 1 else None
++
++
++def refill_move(x, y, move):
++    dx, dy = PAIR_MOVES[move]
++    return min(247, max(8, x + dx)), min(249, max(8, y + dy))
++
++
++def refill_overlap(x, y, offset, box):
++    left, top, right, bottom = box
++    return (
++        min(x + 8, right) - max(x - 8, left),
++        min(y + 8, bottom + floor(offset)) - max(y - 8, top + ceil(offset)),
++    )
++
++
++class RefillRoad:
++    """Price only known 18-pixel footprints in the current camera."""
++
++    def __init__(self, mask, speed):
++        self.mask = mask
++        self.speed = speed
++        self.summed = None
++        if np is not None:
++            ink = np.pad(np.asarray(mask, dtype=bool), ((1, 0), (1, 0)))
++            self.summed = ink.cumsum(0, dtype=np.int32).cumsum(1, dtype=np.int32)
++
++    def clear(self, x, y, tick):
++        row = y - tick * self.speed
++        l, t, r, b = x - 9, floor(row) - 9, x + 9, ceil(row) + 9
++        if min(l, t) < 0 or r > self.mask.width or b > self.mask.height:
++            return None
++        s = self.summed
++        if s is None:
++            return not self.mask.crop((l, t, r, b)).getbbox()
++        return not (s[b, r] - s[t, r] - s[b, l] + s[t, l])
++
++
++def refill_return_clear(road, x, y, tick, pad, stripe, outside, budget, *, must_see):
++    # The release of the last reply and the trip back may initially be above
++    # the camera. Recheck them before the final outbound keys go on the clock.
++    while pad or abs(x - stripe) > 7:
++        if pad:
++            pad -= 1
++        else:
++            nx, y = refill_move(x, y, 1 if x > stripe else 2)
++            if nx == x:
++                return False
++            x = nx
++        tick += 1
++        outside += abs(x - stripe) > 7
++        clear = road.clear(x, y, tick)
++        if (
++            clear is False
++            or (clear is None and must_see)
++            or outside > budget + 2 * REFILL_CREDIT_TICKS
++        ):
++            return False
++    return True
++
++
++def racing_pair_path(road, pair, start, elapsed, stripe, spent, budget):
++    """Search legal moves, pricing each distinct square only at its first contact."""
++    leading, trailing = pair
++    frontier = {(*start, -1): (spent, 0, b"")}
++    horizon = min(
++        elapsed + TRACK_PLAN_TICKS, ceil((249 + 8 - trailing[1]) / road.speed)
++    )
++    best = None
++    for tick in range(elapsed + 1, horizon + 1):
++        positions = {}
++        cells = {}
++        offset = tick * road.speed
++        for (x, y, age), (outside, movement, path) in frontier.items():
++            for direction in range(5):
++                nx, ny = refill_move(x, y, direction)
++                pos = nx, ny
++                if pos not in cells:
++                    if road.clear(nx, ny, tick):
++                        a = refill_overlap(nx, ny, offset, leading)
++                        b = refill_overlap(nx, ny, offset, trailing)
++                        cells[pos] = (
++                            min(a) >= 0 and max(a) >= 4,
++                            min(b) >= 4,
++                            abs(nx - stripe) > 7,
++                        )
++                    else:
++                        cells[pos] = None
++                if cells[pos] is None:
++                    continue
++                first, second, off = cells[pos]
++                next_age = age + 1 if age >= 0 else (0 if first else -1)
++                cost = outside + off
++                if next_age > elapsed or cost > budget + (
++                    REFILL_CREDIT_TICKS if age >= 0 else 0
++                ):
++                    continue
++                if best is not None and cost > best[0]:
++                    continue
++                moves = movement + bool(direction)
++                extended = path + bytes((direction,))
++                if second:
++                    if next_age > 0:
++                        candidate = cost, tick, moves, extended
++                        if (best is None or candidate < best) and refill_return_clear(
++                            road,
++                            nx,
++                            ny,
++                            tick,
++                            -len(extended) % elapsed,
++                            stripe,
++                            cost,
++                            budget,
++                            must_see=len(extended) <= elapsed,
++                        ):
++                            best = candidate
++                    continue
++                state = nx, ny, next_age
++                value = cost, moves, extended
++                if state not in positions or value < positions[state]:
++                    positions[state] = value
++        frontier = positions
++        if not frontier:
++            break
++    return best[-1] if best else b""
++
++
++def verify_refill_trip(road, pair, player, queue, remaining, stripe, budget):
++    x, y = player[:2]
++    outside = 0
++    contacts = []
++    queued_end = None
++    cadence = len(queue)
++    padding = -len(remaining) % cadence
++    for tick, move in enumerate(queue + remaining, 1):
++        x, y = refill_move(x, y, move)
++        if not road.clear(x, y, tick):
++            return None
++        outside += abs(x - stripe) > 7
++        if tick == cadence:
++            queued_end = ((x, y), budget - outside)
++        if outside > budget + REFILL_CREDIT_TICKS * len(contacts):
++            return None
++        if len(contacts) < 2:
++            overlap = refill_overlap(x, y, tick * road.speed, pair[len(contacts)])
++            if min(overlap) >= 0 and max(overlap) >= 4:
++                contacts.append(tick)
++    if len(contacts) != 2 or contacts[1] - contacts[0] > cadence:
++        return None
++    # A visible obstruction vetoes the straight return. At launch the top
++    # of the picture may cut it short. Require the complete return to be
++    # visible before sending the final outbound reply.
++    if refill_return_clear(
++        road,
++        x,
++        y,
++        tick,
++        padding,
++        stripe,
++        outside,
++        budget,
++        must_see=len(remaining) <= cadence,
++    ):
++        return queued_end
++    return None
++
++
++def paired_refill_directions(scroll, prior, colors, fringe, player, obs, speed):
++    saved = scroll.refill_trip
++    scroll.refill_trip = None
++    cadence = obs.info["grid_frames"]
++    if (
++        not prior
++        or prior[:2] != (obs.frame, cadence)
++        or not 1 <= cadence <= 8
++        or scroll.refill_votes < 2
++        or speed < TRACK_SPEED
++        or speed != scroll.pending
++    ):
++        return None
++    x, y, health = player
++    if saved is None and health > 0.5:
++        return None
++    stripe = scoring_stripe_center(colors.line)
++    if stripe is None:
++        return None
++    pair = moving_refill_pair(colors.pickups, prior[3], speed, cadence, stripe)
++    if not pair:
++        return None
++    queued = []
++    for frame in range(obs.frame, obs.frame + cadence):
++        keys = [
++            tuple(step["keys"])
++            for step in obs.program
++            if step["start_frame"] <= frame < step["end_frame"]
++        ]
++        if len(keys) > 1 or (keys and keys[0] not in PAIR_KEYS):
++            return None
++        queued.append(PAIR_KEYS.index(keys[0]) if keys else 0)
++    queue = bytes(queued)
++    # Count colored rows through the whole car. The old 13-row interior can
++    # omit its bottom rows. At 2.5% per off-stripe tick, one full row buys 2.5 ticks.
++    if not (2 <= x < colors.filled.width - 2 and 8 <= y <= colors.filled.height - 8):
++        return None
++    pixels = colors.filled.load()
++    rows = sorted(
++        sum(bool(pixels[col, row]) for row in range(y - 8, y + 8))
++        for col in range(x - 2, x + 3)
++    )[2]
++    budget = REFILL_TICKS_PER_ROW * rows
++    if saved is not None:
++        if (
++            saved.frame != obs.frame
++            or saved.speed != speed
++            or saved.expected_queue != queue
++            or max(abs(x - saved.expected_car[0]), abs(y - saved.expected_car[1])) > 2
++            or not all(
++                same_refill(box, old, cadence * speed)
++                for box, old in zip(pair, (saved.leading, saved.trailing))
++            )
++        ):
++            return None
++        # Preserve a fractional row across normal raster jitter. A larger
++        # unanticipated drop discards the projection and uses the new fill.
++        if saved.expected_budget <= budget + REFILL_TICKS_PER_ROW:
++            budget = saved.expected_budget
++        remaining = saved.remaining
++        road = RefillRoad(fringe, speed)
++    else:
++        cx, cy = x, y
++        spent = 0
++        for move in queue:
++            cx, cy = refill_move(cx, cy, move)
++            spent += abs(cx - stripe) > 7
++        nearest = pair[1][0] - 7 if pair[1][0] > stripe else pair[1][2] + 6
++        if spent > budget or racing_detour_ticks(
++            cx, nearest, stripe
++        ) <= racing_detour_budget(health):
++            return None
++        road = RefillRoad(fringe, speed)
++        remaining = racing_pair_path(
++            road, pair, (cx, cy), cadence, stripe, spent, budget
++        )
++    if not remaining:
++        return None
++    checked = verify_refill_trip(road, pair, player, queue, remaining, stripe, budget)
++    if checked is None:
++        return None
++    if len(remaining) > cadence:
++        endpoint, reserve = checked
++        scroll.refill_trip = RefillTrip(
++            obs.frame + cadence,
++            speed,
++            *pair,
++            remaining[cadence:],
++            endpoint,
++            remaining[:cadence],
++            reserve,
++        )
++    return remaining[:cadence] + bytes(max(0, cadence - len(remaining)))
++
++
+ class RaceScroll:
+     """Measure course scrolling from the same orange squares in two observations."""
+ 
+@@ -1182,6 +1514,8 @@
+ 
+     def reset(self):
+         self.saw_car = False
++        self.refill_trip = None
++        self.refill_votes = 0
+         self.frame = None
+         self.squares = ()
+         self.next_car = None
+@@ -1231,11 +1565,13 @@
+ 
+     def observe(self, mask, frame, obs=None):
+         boxes = road_marks(mask)
++        self.refill_votes = 0
+         elapsed = frame - self.frame if self.frame is not None else 0
+         if 1 <= elapsed <= 8:
+             match = road_shift(self.squares, boxes, elapsed, mask.height)
+             if match:
+                 speed, count = match
++                self.refill_votes = count
+                 if count >= 2 or speed == self.pending:
+                     self.speed = speed
+                 self.pending = speed
+@@ -1430,6 +1766,7 @@
+     hazards = colors.hazards
+     scroll_speed = scroll.observe(hazards, obs.frame, obs) if scroll is not None else TRACK_SPEED
+     colors = colors._replace(pickups=race_pickups_under_score(colors.pickups))
++    prior_refills = scroll.prior_pickups if scroll is not None else None
+     pickups = scroll.return_pickups(colors, player, obs.frame, cadence, scroll_speed) if scroll is not None else colors.pickups
+     if player is None:
+         return Action('skip', {})
+@@ -1439,6 +1776,12 @@
+     # orange pixel can extend a confirmed core by one observed neighbor.
+     if fringe is None:
+         fringe = confirmed_road_edges(hazards, colors.mixed)
++    if scroll is not None and not confirmed_full:
++        trip = paired_refill_directions(scroll,prior_refills,colors,fringe,player,obs,scroll_speed)
++        if trip is not None:
++            if not any(trip):
++                return Action('skip', {})
++            return Action('sequence', {'steps':race_key_steps([list(PAIR_KEYS[d]) for d in trip])})
+     if stranded_in_racing_debris(pickups, player, line, obs):
+         fringe = solid_racing_marks(fringe)
+         hazards = solid_racing_marks(hazards)
