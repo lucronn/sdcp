@@ -1,0 +1,11 @@
+--- a/agent.py
++++ b/agent.py
+@@ -591,2 +591,3 @@
+-    """Pay for a clear edge only when the escape adds no net downward steering."""
+-    if racing_scored_ticks(start_x, wider, center) >= racing_scored_ticks(start_x, ordinary, center):
++    """Spend up to half a program on a clear edge while preserving net vertical progress."""
++    lost_ticks = racing_scored_ticks(start_x, ordinary, center) - racing_scored_ticks(start_x, wider, center)
++    if lost_ticks <= 0:
+@@ -594 +595 @@
+-    if not sustained or wider_clear != len(wider):
++    if 2 * lost_ticks > len(wider) or not sustained or wider_clear != len(wider):
