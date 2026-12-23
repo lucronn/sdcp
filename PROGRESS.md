@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## From 21 crashes to 1 on the same road
+
+Both drivers crashed at 5.8 seconds. The contest notebook kept taking the same route. The trial saw its scorecard and took a wider line on the next attempt. Over two minutes, crashes fell from **21 to 1**. Its best score went from **32 to 653**. [Watch both drivers](benchmarks/racing-health/after-result-card/retry.mp4#t=0.1)
+
+On a second road both drivers scored **667** without a crash. All **599 decisions** and **2,396 camera frames** matched. These were two familiar roads on the Mac. I kept the current contest download. Fresh roads are the next test. [Per-road measurements](benchmarks/racing-health/after-result-card/results.json) · [Original cameras, controls and practice notebook](https://github.com/lucronn/sdcp/releases/tag/racing-after-result-card-pilot)
+
 ## From 8–56 to 31–33 against the same Reversi opponent
 
 The previous player usually looked three moves ahead. The revised player examined six to ten moves ahead on the same recorded decisions when it had a choice. On the Mac it turned a **48-disc loss into a two-disc loss** on the same opening. Both rounds finished, all 60 moves in each matched the screen, and both players answered all 299 scheduled decisions. [Watch the two rounds side by side](benchmarks/disc-placement/fixed-depth/lookahead/playing-deeper.mp4) · [Decisions, source and tested notebook](benchmarks/disc-placement/fixed-depth/lookahead/)

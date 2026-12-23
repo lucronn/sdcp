@@ -6,6 +6,8 @@
 
 Running practice locally? [Sync your workspace to the selected notebook](benchmarks/submission-output/selected-notebook/).
 
+**From 21 crashes to 1 on the same road.** On the second road every picture and steering decision stayed identical. [Watch both races](https://lucronn.github.io/sdcp/#replay-cdb0c83b680661eb) · [Scores and controls](benchmarks/racing-health/after-result-card/)
+
 **Twenty-one fewer crashes on four familiar roads.** The driver kept both difficult finishes clean. On eight new courses it gained one clean finish, lost another and finished five points behind. [Watch those two races](https://lucronn.github.io/sdcp/#replay-109cbb9869924646) · [Scores and cameras](benchmarks/racing-health/keep-height-on-costly-turns/)
 
 **One turn changed which driver crashed.** On one road a single borrowed turn took a racer from 21 crashes to 683 points and a clean finish. On another, it reproduced the other driver's last 164 decisions on its own. [Watch the two cars](https://lucronn.github.io/sdcp/#replay-08a9a4fbbac2c1fe) · [See all six comparisons](benchmarks/racing-health/rejoined-turn-exchange/)
