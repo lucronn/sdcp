@@ -5,6 +5,8 @@ from hashlib import sha256
 import json
 from pathlib import Path
 import sys
+from tempfile import TemporaryDirectory
+from zipfile import ZipFile
 
 HERE = Path(__file__).resolve().parent
 ROSTER = HERE.parent
@@ -23,6 +25,19 @@ def read(path):
 
 def digest(path):
     return sha256(path.read_bytes()).hexdigest()
+
+
+def verify_archive(archive, expected_sha256, architecture, release_file):
+    """Restore and independently check the original organizer files in a hosted artifact."""
+    if digest(archive) != expected_sha256:
+        raise ValueError(f"Unexpected archive digest for {architecture}")
+    with TemporaryDirectory() as temp, ZipFile(archive) as pack:
+        pack.extractall(temp)
+        proof = Path(temp) / "proof"
+        summary = verify(proof, architecture, release_file=release_file)
+        assert summary == read(proof / "summary.json")
+        details = read(proof / "gateway/gga_run_details.json")
+    return summary, details
 
 
 def verify(folder, architecture, *, release_file=None):

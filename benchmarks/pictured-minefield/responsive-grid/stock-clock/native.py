@@ -1,12 +1,9 @@
 """Reconcile the organizer's two native host archives with its decision clocks."""
 
 from argparse import ArgumentParser
-from hashlib import sha256
 import json
 from pathlib import Path
 import runpy
-import tempfile
-from zipfile import ZipFile
 
 from cadence import analyze
 
@@ -19,18 +16,12 @@ ARCHIVES = {
 
 
 def reconcile():
-    verify = runpy.run_path(str(HOSTED / "check.py"))["verify"]
+    verify_archive = runpy.run_path(str(HOSTED / "check.py"))["verify_archive"]
     result = {}
     for arch, expected in ARCHIVES.items():
         archive = HERE / ("stock-" + arch + ".zip")
-        assert sha256(archive.read_bytes()).hexdigest() == expected
-        with tempfile.TemporaryDirectory() as temp, ZipFile(archive) as pack:
-            pack.extractall(temp)
-            proof = Path(temp) / "proof"
-            checked = verify(proof, arch, release_file=HERE / "inputs.json")
-            assert checked == json.loads((proof / "summary.json").read_bytes())
-            details = json.loads((proof / "gateway/gga_run_details.json").read_bytes())
-            cadence = analyze(details)
+        checked, details = verify_archive(archive, expected, arch, HERE / "inputs.json")
+        cadence = analyze(details)
         previous = json.loads((HOSTED / arch / "summary.json").read_bytes())
         games = checked["full"]["games"]
         result[arch] = {
