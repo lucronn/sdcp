@@ -1,0 +1,5 @@
+# Recover only when the car is missing
+
+The edge reader finished the problem road with 678 points but scored 637 against 662 on T. It sometimes adjusted an existing car center by a single pixel. This version preserves the selected notebook’s entire reading whenever it already has one. It measures the edges and colored rows only when the normal reader loses the car. [Previous experiment](../post-impact-car)
+
+Freeze this source before replaying the same six roads. Require more points and fewer crashes than the selected camera-horizon notebook on road 680443. On 600198, Z3, S, T and V require at least the selected score and no additional crashes on each course. Run two minutes per notebook on Linux and keep all 599 decisions, photographed scores and native camera frames. A single paired repeat is reserved for an incomplete native clock. Selection also requires all 30 previous roads, eight unopened roads, three stock games, both notebook save layouts and the installed package. [Registered notebooks](builds.json) · [Candidate source change](planner.patch)
