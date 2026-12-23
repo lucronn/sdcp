@@ -1,0 +1,7 @@
+# Reading the eight reserve icons from the small flight picture
+
+The navigation player already decodes the game camera to 200 pixels wide to locate its ship. Reserve icons and the dollar sign appear in the first four rows. In the opening 170.2 seconds of the archived Mac stock game, the peak green margin in six sampled pixels ranged from −40 to −1 for empty slots and from 21 to 78 for occupied slots. The native HUD reader independently reads a much larger original-picture crop. The first and last games share their icon design. [Original stock cameras](https://github.com/lucronn/sdcp/releases/tag/stock-flight-balance-pictures)
+
+Freeze the 51-sample reader before inspecting the remaining stock pictures, the Ubuntu minute, or the two first-attempt games on the fresh course. It returns an integer only for a visible dollar sign and a consecutive row of occupied slots. Treat intermediate colors, gaps and missing sign strokes as unknown. Report each disagreement, every absent reading and menu false positive. Count test pictures repeated from calibration separately.
+
+For each held-out source require at least 99% coverage of native readable counts, zero conflicting counts and zero numeric readings on photographed menus. Also report the median and 95th-percentile time for this reader after the ordinary game frame is decoded. Require a median below 50 microseconds on the Mac. These checks concern optical eligibility. Live game outcomes decide changes to the released player.
