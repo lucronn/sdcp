@@ -1,0 +1,5 @@
+# One or two sideways ticks on two clean roads
+
+The previous camera driver moved sideways three times in a row. It lost 22 points on practice road 736006 and ten on 341528. I am testing how much of that movement the car needed. One tick is 0.05 seconds. At the same starting picture, one variant keeps the first sideways tick and another keeps the first two. The ordinary notebook chooses every following move. Each road also gets a fresh run with the selected driver. [Previous races](../sideways-before-up/) · [Registered experiment](https://github.com/lucronn/sdcp/issues/177)
+
+For each complete two-minute race, check all 599 decisions, 2,396 pictures, accepted keys, first clear gauge readings, score two seconds later, crashes and best score. Keep every first run. An incomplete clock gets one repeat. If a shorter turn beats the three-tick score on either road without crashing, test the cap with the higher combined score in a portable notebook on all eight roads. Break ties by fewer crashes, then by the shorter cap. Both earlier rescued runs must still match.
