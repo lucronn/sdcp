@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## When should the racer trust its old camera?
+
+I kept the ordinary camera reading whenever it could still find the car. On road 680443 the racer finished with **677 points and zero crashes**, against **259 and two crashes** for the release. On T it scored **661**, up from the previous experiment’s 637 and one short of the release. [Watch three racers on the same roads](benchmarks/racing-health/post-impact-reacquisition/reacquire.mp4#t=0.1)
+
+It tied three roads and lost one point each on the other two. Both losses first diverged just after a picture of a full car. I’m testing whether the last clear health reading can keep it from overreacting to the debris. [All six scores and original recordings](https://github.com/lucronn/sdcp/tree/main/benchmarks/racing-health/post-impact-reacquisition)
+
 ## The car was still in the picture
 
 Orange debris covered my racer and the old driver stopped steering. The new reader found both sides of the car, made its own recovery move and finished the two-minute road with **678 points and zero crashes**. The old driver scored **259 and crashed twice**. [Watch the 32-second camera comparison](benchmarks/racing-health/post-impact-car/impact.mp4#t=0.1)
