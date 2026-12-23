@@ -5,7 +5,7 @@ on:
       study:
         description: Registered driver pair
         type: choice
-        options: [racing-side-clearance, later-side-contact, turn-timing, keep-turn-direction, preserve-stripe-ticks, clear-the-whole-turn, keep-height-on-costly-turns, after-result-card, confirm-the-crash, cap-stripe-time, stripe-time-by-health]
+        options: [racing-side-clearance, later-side-contact, turn-timing, keep-turn-direction, preserve-stripe-ticks, clear-the-whole-turn, keep-height-on-costly-turns, after-result-card, confirm-the-crash, cap-stripe-time, stripe-time-by-health, narrow-edge-width]
         default: racing-side-clearance
       cases:
         type: string
@@ -41,6 +41,7 @@ jobs:
             /benchmarks/racing-health/confirm-the-crash/
             /benchmarks/racing-health/cap-stripe-time/
             /benchmarks/racing-health/stripe-time-by-health/
+            /benchmarks/racing-health/narrow-edge-width/
             /benchmarks/racing-health/return-reserve/
             /benchmarks/racing-health/steering-timeline/observe.py
             /benchmarks/racing-health/steering-timeline/run.py

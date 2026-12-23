@@ -1,0 +1,59 @@
+--- a/agent.py
++++ b/agent.py
+@@ -540 +540 @@
+-def racing_side_contacts(hazards, player, obs, speed, directions):
++def racing_side_contacts(hazards, player, obs, speed, directions, touches=None):
+@@ -558 +558,2 @@
+-        touch = band.getbbox() is not None
++        bounds = band.getbbox()
++        touch = bounds is not None
+@@ -561,0 +563,3 @@
++            if touches is not None:
++                left, top, right, bottom = bounds
++                touches.append((x - 9 + left, row - 8 + top, x - 9 + right, row - 8 + bottom))
+@@ -590 +594,23 @@
+-def keep_wider_racing_turn(start_x, center, ordinary, wider, sustained, wider_clear):
++def brushed_racing_mark(touches, marks):
++    """Identify one fully pictured orange core supporting all of the contacted fringe."""
++    if len(touches) < 2:
++        return None
++    owner = None
++    for left, top, right, bottom in touches:
++        neighbors = [box for box in marks
++                     if box[0] - 1 < right and box[2] + 1 > left
++                     and box[1] - 1 < bottom and box[3] + 1 > top]
++        if len(neighbors) != 1:
++            return None
++        box, = neighbors
++        x0, y0, x1, y1 = box
++        if (min(x0, y0) <= 1 or max(x1, y1) >= TRACK_SIZE - 1
++                or left < x0 - 1 or right > x1 + 1 or top < y0 - 1 or bottom > y1 + 1
++                or (owner is not None and owner != box)):
++            return None
++        owner = box
++    return owner
++
++
++def keep_wider_racing_turn(start_x, center, ordinary, wider, sustained, wider_clear,
++                           *, health=None, touches=(), marks=()):
+@@ -592 +618,2 @@
+-    if racing_scored_ticks(start_x, wider, center) >= racing_scored_ticks(start_x, ordinary, center):
++    lost = racing_scored_ticks(start_x, ordinary, center) - racing_scored_ticks(start_x, wider, center)
++    if lost <= 0:
+@@ -599 +626,7 @@
+-    return wider_down <= ordinary_down
++    if wider_down > ordinary_down:
++        return False
++    if health is not None and health > .5 and 2 * lost > len(wider):
++        box = brushed_racing_mark(touches, marks)
++        if box is not None and box[2] - box[0] < 16:
++            return False
++    return True
+@@ -1409 +1442,2 @@
+-        clear, sustained = racing_side_contacts(fringe, player, obs, scroll_speed, directions)
++        touches = []
++        clear, sustained = racing_side_contacts(fringe, player, obs, scroll_speed, directions, touches)
+@@ -1419 +1453,2 @@
+-                    if keep_wider_racing_turn(start_x, center, directions, wider, sustained, wider_clear):
++                    if keep_wider_racing_turn(start_x, center, directions, wider, sustained, wider_clear,
++                                              health=player[2], touches=touches, marks=scroll.squares):
