@@ -1,0 +1,93 @@
+{
+  "host": "Apple M4, Chromium 148.0.7778.96, Metal",
+  "road": 223607,
+  "results": {
+    "release": {
+      "game_s": 120.0,
+      "steps": 599,
+      "agent_errors": 0,
+      "dropped": 0,
+      "refused": 0,
+      "raw_score": null,
+      "gateway_row": {
+        "game_id": "off_line",
+        "score": 0.0
+      },
+      "notebook_sha256": "857bc76538c26431fb9871e4a8a8eb24c84a0771c41d31b84867f6ce55440e1e",
+      "source_sha256": "7cd75b6a569cc86c5e441d01e52479ca3be5d77b75cce86def420634af1549b6",
+      "racing": {
+        "completed_scores": [
+          68,
+          99,
+          86
+        ],
+        "completed_hud_peaks": [
+          68,
+          99,
+          86
+        ],
+        "ongoing_score": 342,
+        "ongoing_through_frame": 2396,
+        "best_visible": 342
+      },
+      "racing_peak_picture": {
+        "frame": 2396,
+        "screen": "racing",
+        "score": 342,
+        "image": "race-peak.jpg",
+        "sha256": "49ae552d2a6fababf0cec61f1655c447ea1b58c4bef3b74ca1897fbc6b3884f2"
+      },
+      "replayed_controls": 599
+    },
+    "trial": {
+      "game_s": 120.0,
+      "steps": 599,
+      "agent_errors": 0,
+      "dropped": 0,
+      "refused": 0,
+      "raw_score": null,
+      "gateway_row": {
+        "game_id": "off_line",
+        "score": 0.0
+      },
+      "notebook_sha256": "d99dfdf13a3d53ef4c20373b1935487d6e64aacb606e6a40ba2f226f05ea77bc",
+      "source_sha256": "bc3076c8b02c8d41bba8b4805a69f84394f111085fa55014e5494d4e26fcaf22",
+      "racing": {
+        "completed_scores": [],
+        "completed_hud_peaks": [],
+        "ongoing_score": 650,
+        "ongoing_through_frame": 2396,
+        "best_visible": 650
+      },
+      "racing_peak_picture": {
+        "frame": 2396,
+        "screen": "racing",
+        "score": 650,
+        "image": "race-peak.jpg",
+        "sha256": "182259edd77987f19d59a126c4c5c2f7c0ee20c45e8a163c39b2e3357f3f0510"
+      },
+      "replayed_controls": 599
+    }
+  },
+  "release_plan_coverage": {
+    "f": {
+      "matched": 599,
+      "plans": 586,
+      "partly_unseen": 170,
+      "unseen_ticks": 647
+    },
+    "g": {
+      "matched": 224,
+      "plans": 222,
+      "partly_unseen": 74,
+      "unseen_ticks": 361
+    }
+  },
+  "trial_checks": {
+    "full_suite_tests": 709,
+    "failing_subtests": 2,
+    "failing_test": "test_dodge_can_reach_the_outermost_step_and_return_at_either_edge",
+    "observed": "At both x=8 and x=247, the eighth move is down instead of staying still. The first seven moves agree.",
+    "exhaustive_coverage_cases": 40
+  }
+}
