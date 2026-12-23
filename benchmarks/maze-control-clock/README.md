@@ -95,3 +95,7 @@ The revised maze player now takes the turn toward two visible flowers with 3.6 s
 ## The release decision for the maze scoreboard
 
 The released player stays selected under the registered thresholds. Both save layouts passed. 4 of four short stock games qualified, and the packaged source passed 698 tests. [Selection, scores and source hashes](https://github.com/lucronn/sdcp/blob/main/benchmarks/maze-control-clock/scoreboard-columns/selection.json) · [Both hosts’ timings](https://github.com/lucronn/sdcp/blob/main/benchmarks/maze-control-clock/scoreboard-columns/compared-hosts.json)
+
+## Checking which parts of a maze JPEG changed
+
+On 105 consecutive February picture pairs the median change covered 21 of 63 horizontal bands. A native experiment returned all 19.2 MB of the original RGB across four controlled pictures, including a change right on a band boundary. The current test asks whether checking for unchanged regions saves CPU once the comparison itself is counted. [Frozen code, controlled cases and timing criteria](https://github.com/lucronn/sdcp/blob/main/benchmarks/maze-control-clock/jpeg-bands/README.md)
