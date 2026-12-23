@@ -1,6 +1,12 @@
 name: Compare stock headless maze renderers on the full clock
 on:
   workflow_dispatch:
+    inputs:
+      phase:
+        description: Play the full games or report the browser renderer
+        type: choice
+        options: [play, probe]
+        default: play
 permissions:
   contents: read
 jobs:
@@ -39,9 +45,19 @@ jobs:
           docker build -t sdcp-stock-practice "$RUNNER_TEMP/image"
           docker build -t sdcp-maze-mesa -f "$STUDY/Dockerfile" "$STUDY"
       - name: Run both full maze episodes
+        if: inputs.phase == 'play'
         run: python3 -u "$STUDY/play.py" "$RUNNER_TEMP/stage" "$RUNNER_TEMP/receipts"
+      - name: Read the graphics report from both headless browser images
+        if: inputs.phase == 'probe'
+        run: python3 "$STUDY/probe.py" "$RUNNER_TEMP/stage" "$RUNNER_TEMP/probe.json"
       - uses: actions/upload-artifact@v6
-        if: always()
+        if: always() && inputs.phase == 'probe'
+        with:
+          name: headless-probe-${{ matrix.arch }}
+          path: ${{ runner.temp }}/probe.json
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@v6
+        if: always() && inputs.phase == 'play'
         with:
           name: headless-maze-${{ matrix.arch }}
           path: |
