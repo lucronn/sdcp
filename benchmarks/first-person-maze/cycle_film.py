@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 import subprocess
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageChops, ImageDraw, ImageFont
 
 from distant_step import journal
 from survey_review import photo
@@ -23,31 +23,42 @@ def render(game, measurement, output):
     args = ["ffmpeg", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24",
             "-s", "1000x620", "-r", "20", "-i", "-", "-an", "-c:v", "libx264", "-threads", "2",
             "-crf", "18", "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(output)]
+    differences = []
     with subprocess.Popen(args, stdin=subprocess.PIPE) as encoder:
         for offset in range(step):
             page = Image.new("RGB", (1000, 620), shade)
             pen = ImageDraw.Draw(page)
             pen.text((25, 10), f"One maze lap, repeated {period['complete_repetitions']} times", font=heading, fill=white)
-            retained = []
+            viewports = []
             moves = []
             for x, tick, name in ((26, start + offset, "First lap"), (514, start + offset + step, "Next lap")):
                 pen.text((x, 71), f"{name}  ·  {tick/20:.2f} s", font=label, fill=mint)
                 with photo(game, frames[tick]) as source:
-                    retained.append(source.crop((200,160,800,680)).tobytes())
-                    panel = source.crop((200,80,800,680)).resize((458,458), Image.Resampling.LANCZOS)
+                    viewport = source.crop((200,80,800,680))
+                    viewports.append(viewport)
+                    panel = viewport.resize((458,458), Image.Resampling.LANCZOS)
                     page.paste(panel, (x, 107))
                 turn = turns[bisect_right(decisions, tick)-1]
                 moves.append((turn["tool"], turn["params"]))
-            assert retained[0] == retained[1] and moves[0] == moves[1], offset
+            difference = ImageChops.difference(*viewports).getbbox()
+            if difference:
+                # The pictured timer is at the top left of this original 600 by 600 viewport.
+                assert difference[2] <= 168 and difference[3] <= 80, (offset, difference)
+                differences.append(difference)
+            assert moves[0] == moves[1], offset
             pen.text((26, 578), f"Same controls and playfield pixels in all {step} paired frames. The timer keeps going.",
                      font=small, fill=white)
             encoder.stdin.write(page.tobytes())
         encoder.stdin.close()
         if encoder.wait():
             raise RuntimeError("Video encoding failed")
+    bounds = ([min(box[0] for box in differences), min(box[1] for box in differences),
+               max(box[2] for box in differences), max(box[3] for box in differences)] if differences else None)
     return {"archive_sha256": measurement["archive_sha256"], "first_frame": start,
             "second_frame": start+step, "verified_frame_pairs": step, "seconds": step/20,
-            "compared_crop_xyxy": [200,160,800,680], "native_frames_per_second": 20}
+            "compared_crop_xyxy": [200,160,800,680], "native_frames_per_second": 20,
+            "full_viewport_xyxy": [200,80,800,680], "pairs_with_timer_changes": len(differences),
+            "bounds_of_all_differences_relative_to_viewport": bounds}
 
 
 if __name__ == "__main__":
