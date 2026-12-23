@@ -1,0 +1,58 @@
+--- a/agent.py
++++ b/agent.py
+@@ -451,0 +452,53 @@
++    return x, y, health
++
++
++def impact_car(colors, near, ordinary):
++    """Measure a partly covered 16-pixel car from its surviving edges."""
++    if near is None:
++        return ordinary
++    px, py = near
++    if not (11 <= px < colors.car.width - 10 and 11 <= py < colors.car.height - 10):
++        return ordinary
++    if colors.hazards.crop((px - 6, py - 6, px + 7, py + 7)).getbbox() is None:
++        return ordinary
++    ink = colors.car.load()
++    filled = colors.filled.load()
++    # The earlier center bounds the search. Each accepted scan line must span
++    # the present car from a witnessed outside pixel to the opposite outside.
++    xs = [x for x in range(px - 2, px + 3)
++          if sum(bool(ink[x-8, y] and not ink[x-9, y] and ink[x+7, y] and not ink[x+8, y])
++                 for y in range(py - 9, py + 10)) >= 3]
++    if len(xs) != 1:
++        return ordinary
++    x = xs[0]
++    centers = []
++    for y in range(py - 2, py + 3):
++        top = y - 8
++        leading = [i for i in range(x-8, x+8)
++                   if ink[i, top] and not filled[i, top] and not ink[i, top-1]]
++        if len(leading) < 5:
++            continue
++        # The extreme bottom row can be covered. A colored pixel in either
++        # of the last two rows must still end against a clear exterior below.
++        foot = sum(bool((filled[i,y+7] or filled[i,y+6]) and not ink[i,y+8])
++                   for i in range(x-8, x+8))
++        if foot < 2:
++            continue
++        centers.append(y)
++    if len(centers) != 1:
++        return ordinary
++    y = centers[0]
++    if ordinary is not None:
++        return x, y, ordinary[2]
++    # Measure a lower bound from visible colored rows below the dark cap.
++    # Exclude isolated bright pixels and ambiguous, interleaved bands.
++    dark_rows = []
++    fill_rows = []
++    for row in range(y-8, y+8):
++        if sum(bool(ink[i,row] and not filled[i,row]) for i in range(x-8,x+8)) >= 3:
++            dark_rows.append(row)
++        if sum(bool(filled[i,row]) for i in range(x-8,x+8)) >= 2:
++            fill_rows.append(row)
++    if len(dark_rows) < 2 or len(fill_rows) < 2 or dark_rows[-1] >= fill_rows[0]:
++        return None
++    health = sum(y - 6 <= row < y + 7 for row in fill_rows) / 13
+@@ -1215,0 +1269 @@
++    player = impact_car(colors, near, player)
