@@ -6,7 +6,7 @@
 
 The orange debris hid the car. One picture earlier, I could still see whether it had already taken damage. Giving the racer that last reading took it from **259 points and two crashes to 676 points and zero crashes** on the same two-minute road. It tied the old racer on all five rematches. [Watch both cars and the six scorecards](benchmarks/racing-health/previous-car-fill/prior-fill.mp4#t=0.1)
 
-I’ve put the same two notebooks on 24 more familiar roads and eight neither has played. [First six results](https://github.com/lucronn/sdcp/blob/main/benchmarks/racing-health/previous-car-fill/primary.json) · [24 familiar roads](https://github.com/lucronn/sdcp/actions/runs/51313720800) · [Eight new roads](https://github.com/lucronn/sdcp/actions/runs/51313720257)
+On a new road the first 391 decisions matched. At 78.40 seconds the new racer found its car under the debris and pressed up. Fourteen seconds later it had crashed again. Its best life scored **267**. The previous racer scored **374**. I kept the previous notebook. [Watch the extra crash](benchmarks/racing-health/previous-car-fill/unseen-road.mp4#t=0.1) · [All six first-round scores](https://github.com/lucronn/sdcp/blob/main/benchmarks/racing-health/previous-car-fill/primary.json) · [Original eight-road comparison](https://github.com/lucronn/sdcp/blob/main/benchmarks/racing-health/previous-car-fill/first-unseen.json)
 
 ## When should the racer trust its old camera?
 
