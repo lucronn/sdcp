@@ -1,0 +1,15 @@
+# Which archived camera pictures show an affordable first refill?
+
+The screen test found **five qualifying decisions** among **4,792** in the eight prior Off Line races. All five were on road 563074, across the two approaches where the native practice experiment collected two refills. They occurred at 42.60, 42.80, 86.60, 86.80 and 87.00 seconds. The other seven roads contained visible pairs, but none passed all the checks. These are archived decisions; the [paired native drives](../refill-reach/) establish the pickup and score results on the original road. [Full screen measurements](exposures.json) · [Development issue](https://github.com/lucronn/sdcp/issues/172)
+
+The test looks for two compact blue shapes with solid four-by-four centers. Their horizontal extents must intersect, both must be outside reach from the stripe, and their separation must permit two contacts close together. It matches the leading square's movement against the previous camera and checks that at least two orange marks support the measured scroll. A newly entering square may appear at the top. It then checks the car's queued moves, the old trip allowance, visible orange pixels, and a route to the second square that also crosses the first within its budget. The first contact must come no more than four ticks before the second. The screen counts 90 matching pair observations before checking the budget and path.
+
+At **42.60 seconds** the route reached the first square after eight off-stripe ticks against a budget of nine. At **43.00 seconds**, the comparable trip needed six off-stripe ticks and only three remained in the budget, so the screen rejected it. At **43.20 seconds**, it found no clear route. Before turning this into an entrant, the planner still needs to check the return leg, confirm new pictures as it steers, and meet the real callback deadline. Independent new roads will test transfer.
+
+## Reproduce the archive screen
+
+Use the eight selected-driver captures from the [before-the-descent release](https://github.com/lucronn/sdcp/releases/tag/racing-before-the-descent). Extract each descent1 through descent8 bundle into `roads/descent1` through `roads/descent8` under the recordings directory. Extract the complete repeat of descent6 into `repeat/descent6`. The [notebook reconstruction](../refill-reach/verify.py) produces the verified, compiled participant at `pins/control/player`. Supply the same matching organizer kit. From this directory run the following.
+
+```sh
+python pair_exposure.py /path/to/recordings ../refill-reach /path/to/pins/control/player /path/to/organizer-kit exposures.json --check
+```
