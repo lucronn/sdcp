@@ -1,0 +1,9 @@
+# Does the racer steer around debris?
+
+The 662-point road T driver crashed on S at frame 385, or 19.25 seconds. Its score stopped at 84. At 18.60 seconds, its planner treated 87 blue pixels as potential refills. Requiring a five-by-five solid interior left zero. Cleaning both color maps made the next four controls **left, left, left, left**. The original controls were **left, down, down, wait**. [Three camera-matched decisions](choices.json)
+
+Play four complete Linux road S races with the frozen 662-point notebook. Run an unchanged control and substitute only the cleaned reply at frame 372, 376 or 380 in the other three. The image and original response must match. The next reply can affect the picture five frames after the request. At 380 both plans start with the same left key. Keep the actual accepted four keys, native camera prefix, first printed score, crash time and best score in each run. These modified inputs are experiments. [Four notebook identities](diagnostics.json)
+
+Separately compare the selected release with the same release plus the whole-board solid-interior reader. Only orange and blue road-object masks change. The camera, health and score readers stay the same. Play Linux S, T, standard and fresh road Y. Its seed 988627 is the first draw from Python Random(1561925).randrange(100000,1000000). Alternate which driver goes first, keep all first attempts, run 120 seconds except 30 on standard, and count every scheduled control. [Candidate patch](planner.patch) · [Frozen entrants](builds.json) · [Race order](race.py)
+
+To advance the candidate must finish S without crashing and match or exceed the release's best life there. It must improve T without an extra crash and preserve both best life and crash count on standard and Y. Require complete clocks. If eligible, run the earlier regression roads, more fresh seeds, three other stock games, both ordinary notebook save layouts and installed package tests before promotion.
