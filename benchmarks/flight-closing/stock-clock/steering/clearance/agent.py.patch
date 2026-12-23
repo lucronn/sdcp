@@ -1,0 +1,60 @@
+--- a/agent.py
++++ b/agent.py
+@@ -6610,0 +6611,42 @@
++def flight_nearby_marks(red, wings, blue, ship):
++    x, y = ship
++    width, height = red.size
++    left, top = max(0, x - 42), max(5, y - 42)
++    right, bottom = min(width, x + 43), min(height, round(width * 9 / 16), y + 43)
++    if left >= right or top >= bottom:
++        return ()
++    crop = left, top, right, bottom
++    trails = flight_mask(ImageChops.subtract(blue.crop(crop), red.crop(crop)), BLUE_TRAIL)
++    visible = ImageChops.lighter(wings.crop(crop), trails)
++    return tuple((left + (l + r - 1) / 2 - x, top + (t + b - 1) / 2 - y)
++                 for l, t, r, b in component_boxes(visible)
++                 if r - l <= 16 and b - t <= 16)
++
++
++def flight_sector_clearance(marks, dx, dy):
++    # Distance to the closest marked area inside a 90-degree sector.
++    distance = 40.0
++    for x, y in marks:
++        if x * dx + y * dy >= abs(x * dy - y * dx):
++            distance = min(distance, hypot(x, y))
++    return distance
++
++
++def flight_clearance_turn(previous, current, ship, keys, size):
++    if previous is None or not keys:
++        return keys
++    dx = int('d' in keys) - int('a' in keys)
++    dy = int('s' in keys) - int('w' in keys)
++    ahead = flight_sector_clearance(current, dx, dy)
++    if ahead > 28 or flight_sector_clearance(previous, dx, dy) - ahead < 6:
++        return keys
++    if flight_sector_clearance(current, -dx, -dy) - ahead < 8:
++        return keys
++    width, height = size
++    reverse_x, reverse_y = ship[0] - 10 * dx, ship[1] - 10 * dy
++    if not (4 <= reverse_x < width - 4 and 5 <= reverse_y < min(height, width * 9 / 16) - 4):
++        return keys
++    opposite = {'a': 'd', 'd': 'a', 'w': 's', 's': 'w'}
++    return tuple(opposite[k] for k in keys)
++
++
+@@ -6629,0 +6672,2 @@
++        self.last_marks = None
++        self.turn_cooldown = 0
+@@ -6722,0 +6767,11 @@
++            previous_marks = self.last_marks if consecutive else None
++            self.last_marks = flight_nearby_marks(red, wings, blue, ship) if ship is not None else None
++            if previous_marks is None or self.last_marks is None:
++                self.turn_cooldown = 0
++            elif self.turn_cooldown:
++                self.turn_cooldown -= 1
++            else:
++                changed = flight_clearance_turn(previous_marks, self.last_marks, ship, keys, size)
++                if changed != keys:
++                    self.turn_cooldown = 2
++                keys = changed

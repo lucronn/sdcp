@@ -6,7 +6,7 @@ on:
         description: Flight evidence to check
         type: choice
         default: final-balance
-        options: [final-balance, stock-balance-pictures, visible-ship-steering, pictured-reserve-loss, turn-before-loss]
+        options: [final-balance, stock-balance-pictures, visible-ship-steering, pictured-reserve-loss, turn-before-loss, live-clearance]
   release:
     types: [published]
 permissions:
@@ -67,7 +67,7 @@ jobs:
           path: ${{ runner.temp }}/flight-receipts.tar.zst
           if-no-files-found: warn
   steering:
-    if: github.event_name == 'workflow_dispatch' && contains(fromJSON('["visible-ship-steering","pictured-reserve-loss","turn-before-loss"]'), inputs.study)
+    if: github.event_name == 'workflow_dispatch' && contains(fromJSON('["visible-ship-steering","pictured-reserve-loss","turn-before-loss","live-clearance"]'), inputs.study)
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -90,3 +90,6 @@ jobs:
       - name: Check the earlier flight turns and their eligibility from all five original recordings
         if: inputs.study == 'turn-before-loss'
         run: python benchmarks/flight-closing/stock-clock/steering/before-loss/restore.py "$RUNNER_TEMP/flight-steering"
+      - name: Rebuild and measure the live clearance trial on both new courses
+        if: inputs.study == 'live-clearance'
+        run: python benchmarks/flight-closing/stock-clock/steering/clearance/restore_clearance.py "$RUNNER_TEMP/flight-steering"

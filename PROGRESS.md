@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Steering when the lane closes on two new flights
+
+The two new courses paid **$4,470** for the released player and **$4,300** for the clearance trial. On the original paths the cue signaled within 0.4 seconds before **4 of 12** confirmed losses. The released player stays selected. [All four first games, full clocks and game cash](https://github.com/lucronn/sdcp/blob/main/benchmarks/flight-closing/stock-clock/steering/clearance/README.md) · [Original cameras](https://github.com/lucronn/sdcp/releases/download/flight-visible-position-trials/live-clearance-cameras.tar.zst) Both changes moved the pictured ship after 250 ms. The packet showing that movement reached the player after 400 ms. [Watch the game cameras](benchmarks/flight-closing/stock-clock/steering/clearance/live-clearance.mp4#t=0.1)
+
 ## One earlier turn before the ship disappears
 
 Reversing one movement 0.4 seconds before a recorded ship loss moved the first loss from **57.8 to 58.6 seconds** on stock and **22.0 to 59.6 seconds** on the second course. Across the two-minute runs the released player earned **$4,300** and the altered runs earned **$4,610** in pictured game cash. Both turns were picked from earlier recordings. A live player still needs a visible cue to choose them. [Four complete games and pictured results](https://github.com/lucronn/sdcp/blob/main/benchmarks/flight-closing/stock-clock/steering/before-loss/README.md) · [Original camera downloads](https://github.com/lucronn/sdcp/releases/tag/flight-visible-position-trials) [Watch the game cameras](benchmarks/flight-closing/stock-clock/steering/before-loss/one-earlier-turn.mp4#t=0.1)
