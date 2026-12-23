@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Reading the flight reserve counter in 51 pixels
+
+The small reader matched **3,621 of 3,625** readable full-size ship counts. It left 4 blank and disagreed on 0. It returned a number on 0 of 14 menu pictures. On the Mac the extra work took a median of 13.1–14.7 microseconds per recording, after the normal steering image had been decoded. The 3,645 observations cover the stock holdout, the Ubuntu recording and both first attempts on a fresh course. The reader met the registered conditions on each source. [All four source recordings and exceptions](https://github.com/lucronn/sdcp/blob/main/benchmarks/flight-closing/stock-clock/steering/reserves/README.md) [Watch the game cameras](benchmarks/flight-closing/stock-clock/steering/reserves/reserve-icons.mp4#t=0.1)
+
 ## Two ways to steer after the ship disappears
 
 The released player earned **$4,490** over the stock and fresh two-minute courses. Waiting for a visible ship earned **$4,450** with the waypoint held and **$4,450** with the route still updating. The six original recordings contain 3,594 decisions. Both movement trials passed 697 source tests. Both trials missed the registered acceptance rule. The released notebook stays selected. [Cash, remaining ships and the first different controls](https://github.com/lucronn/sdcp/blob/main/benchmarks/flight-closing/stock-clock/steering/README.md) · [Six original game recordings](https://github.com/lucronn/sdcp/releases/tag/flight-visible-position-trials) [Watch the game cameras](benchmarks/flight-closing/stock-clock/steering/flight-steering.mp4#t=0.1)
