@@ -30,7 +30,8 @@ def restore(cache, name, reader):
         # Independently read the finish and both clocks. Only prompt spacing varies by OCR engine.
         expected[who]['card'].pop('printed_lines')
         actual[who]['card'].pop('printed_lines')
-    if actual != expected:
+    # The native control pair is a Python tuple and is stored as a JSON array.
+    if json.loads(json.dumps(actual, allow_nan=False)) != expected:
         raise ValueError('The original scores, camera, controls or route differ')
     return {who:{'decisions':actual[who]['accepted'],'finish':actual[who]['card'].get('printed_time')}
             for who in ('baseline','trial')}
