@@ -4,6 +4,8 @@
 
 [Watch one contest notebook play all four public games](https://lucronn.github.io/sdcp/#milestone-one-notebook-four-public-games) · [Download the selected contest notebook](https://github.com/lucronn/sdcp/releases/download/exact-puzzle-thumbnail/sdcp-contest.ipynb) · [Current release qualification](benchmarks/rotating-hexagon/thumbnail/) · [Previous release's full-length practice results](benchmarks/racing-health/next-program-clearance/stock-clock/) · [Notebook releases](https://github.com/lucronn/sdcp/releases)
 
+**The road that used to cost 21 lives.** The driver took a wider turn when it saw two consecutive brushes ahead. It finished with 691 points. Across eight new roads both drivers stayed clean and the trial lost 18 points. [Watch the camera and the two drivers](https://lucronn.github.io/sdcp/#replay-536a3518fb2d6143) · [All 12 pairs](benchmarks/racing-health/clear-the-whole-turn/)
+
 **Two clean finishes, one expensive turn.** A new steering rule took two roads from 360 and 270 points to 665 and 676. On a third road, it turned a clean finish into 21 crashes. I kept the current contest download. [Watch the three drivers](https://lucronn.github.io/sdcp/#replay-7b0019cb2364646b) · [All 29 road pairs](benchmarks/racing-health/preserve-stripe-ticks/)
 
 **One up press matched the next 576 pictures.** I exchanged the turn at 17.40 seconds. The wider driver followed the released run for another 28.8 seconds, then still crashed. The reverse exchange gave the release nine extra points. [Watch the two roads](https://lucronn.github.io/sdcp/#replay-c1c83163d3e92fe1)

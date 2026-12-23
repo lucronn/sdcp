@@ -4,6 +4,41 @@ The last driver kept the scoring stripe even when its car was projected to brush
 
 The candidate gives up scored time only if an ordinary turn has consecutive side brushes and the alternative clears every tick. A body hit disqualifies a plan, and both paths must preserve the sequence of left and right turns. On the original cameras the new notebook took the fully clear turn on 669952 and kept the two isolated-graze decisions on 629503 and 724794. Its rebuilt source passed 765 installed tests, loaded six native helpers, and reproduced 746 recorded moves from three other organizer games and Hextris. [Camera choices](registered-choices.json) · [Build hashes](builds.json) · [Other games](other-games.json)
 
+## Native results
+
+The trial scored **691 without a crash** on the road where the release and the previous stripe driver scored **32 with 21 crashes**. On the first differing camera, both the wider choice and the two projected edge brushes appeared at 4.80 seconds. The new trajectory's first different picture followed at 5.10 seconds. [30-second replay](turn.mp4)
+
+On 724794 it kept the earlier driver's opening but chose a fully clear turn at **47.40 seconds**, giving up three of the next four scored ticks. The first different picture arrived at 47.65. The new driver crashed at **108.10 seconds** and scored **610**. The previous stripe driver had scored **676** cleanly. On 629503 and 518136 the candidate reproduced the previous stripe driver's entire recorded control and camera histories. [First differing controls and pictures](outcome.json) · [All photographed decisions](native-contacts.json)
+
+Against the selected notebook, the trial gained **621 points** and prevented **20 crashes** across four familiar roads. All eight unopened roads stayed clean for both drivers. The trial scored **5,408** against **5,426**. It missed the familiar clean-finish and new-road score requirements. The current contest download stays selected.
+
+### Four familiar roads
+
+| Road | Selected | Earlier wider turn | Previous stripe rule | Clear repeated contact |
+| --- | ---: | ---: | ---: | ---: |
+| 669952 | 32 / 21 | 691 / 0 | 32 / 21 | 691 / 0 |
+| 629503 | 661 / 0 | 360 / 1 | 665 / 0 | 665 / 0 |
+| 724794 | 671 / 0 | 270 / 2 | 676 / 0 | 610 / 1 |
+| 518136 | 374 / 1 | 658 / 0 | 393 / 1 | 393 / 1 |
+
+### Eight unopened roads
+
+| Road | Selected | Clear repeated contact |
+| --- | ---: | ---: |
+| 150715 | 681 / 0 | 681 / 0 |
+| 290568 | 688 / 0 | 677 / 0 |
+| 900208 | 679 / 0 | 678 / 0 |
+| 384891 | 670 / 0 | 663 / 0 |
+| 546158 | 675 / 0 | 677 / 0 |
+| 291825 | 682 / 0 | 684 / 0 |
+| 266231 | 671 / 0 | 669 / 0 |
+| 925868 | 680 / 0 | 679 / 0 |
+| **Total** | **5,426 / 0** | **5,408 / 0** |
+
+Each table cell gives best pictured points in one life / crashes in two minutes. The official public kit supplies no raw score and saves zero. [Familiar pictures and clocks](primary.json) · [New-road pictures and clocks](unseen.json) · [Download the recorded races](https://github.com/lucronn/sdcp/releases/tag/racing-sustained-edge-trials)
+
+On the new trial's own cameras it compared 73 pairs of turns. It took a fully clear path that gave up scored time 19 times on 10 roads. On 1,059 identical requests before divergence, the gateway's median round trip was 6.443 ms for the release and 6.485 ms for the trial. [Every eligible program](native-contacts.json) · [All previous stripe comparisons](earlier-contacts.json) · [Gateway timings](reply-times.json) · [Qualification](outcome.json)
+
 ## Registered comparison
 
 Give the selected contest notebook and the trial two minutes on four familiar roads. Three separate the two previous drivers. The fourth, 518136, checks whether the candidate also rescues the other familiar road where preserving the stripe still crashed. Draw eight unopened courses with seed 202612230480. Alternate which notebook starts. Require 599 accepted decisions, 2,396 camera frames, original score pictures, and the registered course layout. Permit one paired repeat for an incomplete clock and retain both originals. [Twelve courses](courses.json) · [Source package](package.json)

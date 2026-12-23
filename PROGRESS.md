@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The car took the wider turn and finished the 21-crash road
+
+At **4.80 seconds** the racer saw two choices. Staying on the scoring stripe would brush the pictured obstacle for two ticks. Moving wider would clear it for all four. I let it leave the stripe. On that road the selected driver scored **32 with 21 crashes**. The new one scored **691 without a crash**. [Watch the picture, both turns and the finish scores](benchmarks/racing-health/clear-the-whole-turn/turn.mp4#t=0.1)
+
+On another road the same rule first changed the steering at **47.40 seconds**. This time the new driver crashed at **108.10**. The previous stripe driver had finished cleanly. Across four familiar roads, crashes fell from **22 to two** against the selected notebook. On eight unopened roads both stayed clean, but the trial gave up **18 points out of 5,426**. I kept the current contest download. [All 24 races and the candidate](https://github.com/lucronn/sdcp/tree/main/benchmarks/racing-health/clear-the-whole-turn)
+
 ## Staying on the stripe fixed two roads and cost a third
 
 I gave the racing driver one extra rule. Take the wider turn only if it keeps as much time on the scoring stripe. It finished both roads that had beaten the previous driver. One went from **360 to 665 points**, the other from **270 to 676**.
