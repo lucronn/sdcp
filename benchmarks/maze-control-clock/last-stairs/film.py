@@ -1,0 +1,100 @@
+"""Show both original January cameras through their final maze decisions."""
+from argparse import ArgumentParser
+from functools import lru_cache
+from pathlib import Path
+import subprocess
+import sys
+
+from PIL import Image, ImageDraw, ImageFont
+
+from measure import camera_file, rows_by_frame
+
+FONTS = Path(__file__).resolve().parents[3] / "site/fonts"
+INK, DIM, GREEN, GOLD = "#edf2f3", "#b9c7cd", "#8de4ba", "#ffd178"
+
+
+@lru_cache(maxsize=16)
+def font(size, bold=False):
+    return ImageFont.truetype(str(FONTS / ("dm-sans-bold.ttf" if bold else "dm-sans.ttf")), size)
+
+
+def closeup(path):
+    from agent import dungeon_scene
+    raw = path.read_bytes()
+    cells, _ = dungeon_scene(raw)
+    with Image.open(path) as jpeg:
+        photo = jpeg.convert("RGB")
+    if cells.count("@") != 1 or cells.count(">") != 1:
+        return photo.resize((598, 374), Image.Resampling.LANCZOS)
+    cell = min(photo.height / 22, photo.width / 30)
+    left = (photo.width - cell * 30) / 2
+    top = (photo.height - cell * 20) / 2
+    def point(symbol):
+        row, col = divmod(cells.index(symbol), 30)
+        return (left + (col + .5) * cell, top + (row + .5) * cell)
+    player, exit_tile = point("@"), point(">")
+    # Keep a fixed 16:10 camera around the two pictured tiles with room to see the route.
+    width = min(photo.width, max(740, abs(player[0] - exit_tile[0]) + 170,
+                                 (abs(player[1] - exit_tile[1]) + 160) * 1.6))
+    height = width / 1.6
+    x = max(0, min(photo.width - width, (player[0] + exit_tile[0] - width) / 2))
+    y = max(0, min(photo.height - height, (player[1] + exit_tile[1] - height) / 2))
+    d = ImageDraw.Draw(photo)
+    for (cx, cy), color in ((player, GOLD), (exit_tile, GREEN)):
+        radius = cell * .52
+        d.rounded_rectangle((cx-radius, cy-radius, cx+radius, cy+radius), radius=5, outline=color, width=3)
+    return photo.crop((round(x),round(y),round(x+width),round(y+height))).resize((598,374), Image.Resampling.LANCZOS)
+
+
+def render(before, after, output):
+    rows = [rows_by_frame(p) for p in (before, after)]
+    frames = sorted(set(rows[0]) & set(rows[1]))
+    difference = next((f for f in frames if (rows[0][f]["tool"], rows[0][f]["params"]) !=
+                       (rows[1][f]["tool"], rows[1][f]["params"])), None)
+    frames = [f for f in frames if f >= 11888]
+    if not frames:
+        raise ValueError("The cameras did not reach the final five seconds of the game")
+    encoder = ["ffmpeg","-v","error","-y","-f","rawvideo","-pix_fmt","rgb24","-s","1280x720","-r","10",
+               "-i","-","-an","-c:v","libx264","-crf","18","-preset","veryfast","-pix_fmt","yuv420p",
+               "-movflags","+faststart",str(output)]
+    with subprocess.Popen(encoder, stdin=subprocess.PIPE) as stream:
+        for frame in frames:
+            canvas = Image.new("RGB",(1280,720),"#101b24")
+            d = ImageDraw.Draw(canvas)
+            d.text((28,16),"Five seconds to bank a floor",font=font(43,True),fill=INK)
+            d.text((1251,33),f"{(12000-frame)/20:.1f} s left",font=font(28,True),fill=INK,anchor="ra")
+            d.text((28,82),"January practice maze",font=font(21),fill=DIM)
+            d.text((1251,84),"Gold = player     Green = stairs",font=font(19),fill=DIM,anchor="ra")
+            for i,(folder,title) in enumerate(((before,"Released player"),(after,"Clock-aware player"))):
+                x = 28 + 626*i
+                row = rows[i][frame]
+                d.text((x,128),title,font=font(26,True),fill=INK)
+                image = closeup(camera_file(folder,row["image_sha256"]))
+                canvas.paste(image,(x,173))
+                hud = row.get("hud") or {}
+                if all(k in hud for k in ("floor","nutrients","score")):
+                    d.text((x,563),f"Floor {hud['floor']}   ×   {hud['nutrients']} nutrients",font=font(23),fill=DIM)
+                    d.text((x,601),f"{hud['score']:,} points",font=font(36,True),fill=GREEN)
+                key = row.get("key")
+                action = key.removeprefix("Arrow") if key else "Wait"
+                d.text((x+596,600),action,font=font(27),fill=GOLD,anchor="ra")
+            if frame == difference:
+                d.text((28,667),"First different move",font=font(24,True),fill=INK)
+            elif frame == frames[-1]:
+                d.text((28,667),"Last decision before time expired",font=font(24),fill=INK)
+            repeats = 22 if frame == difference or frame == frames[-1] else 3
+            pixels = canvas.tobytes()
+            for _ in range(repeats):
+                stream.stdin.write(pixels)
+        stream.stdin.close()
+        if stream.wait():
+            raise RuntimeError("Could not encode the January replay")
+
+
+if __name__ == "__main__":
+    cli = ArgumentParser(description=__doc__)
+    for name in ("source", "before", "after", "output"):
+        cli.add_argument(name,type=Path)
+    args = cli.parse_args()
+    sys.path.insert(0,str(args.source.resolve()))
+    render(args.before,args.after,args.output)

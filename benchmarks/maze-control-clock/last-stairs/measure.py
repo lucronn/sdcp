@@ -53,6 +53,8 @@ def game(folder, source, identity, seconds):
         "opening_walls_sha256": sha256(opening["walls"].encode()).hexdigest(),
         "drawn_game_frames": original["picture_stats"]["drawn"], "decisions": len(rows),
         "missing_decisions": len(gaps), "first_missing_frames": gaps[:12],
+        "missing_through_last_observation": sum(f <= max(rows) for f in gaps),
+        "wall_capped_at_game_s": practice["wall_capped_s"],
         "accepted_replies": cadence["replies"] - cadence["refused"], "clean_delivery": clean,
         "best": scores["best_at"]["full"]["highest_confirmed"], "confirmed_pairs": scores["confirmed_pairs"],
         "score_reader_differences": scores["different_from_live_reader"], "raw_score": scores["organizer_raw_score"],

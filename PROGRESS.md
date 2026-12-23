@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Which way to turn with 4.6 seconds left
+
+The released maze player reproduced all 2,999 moves on its original January camera. The new player matched the first 2,976, then turned right toward stairs three steps away. Going up was worth 122 points and a flower was worth 74. The first live attempt ran out of wall time at 9:46, before the five-second rule could act. [See the shared picture and both moves](https://github.com/lucronn/sdcp/blob/main/benchmarks/maze-control-clock/last-stairs/same-picture.png) · [Read the clocks, controls and original recordings](https://github.com/lucronn/sdcp/blob/main/benchmarks/maze-control-clock/last-stairs/original-decision.md)
+
 ## Testing the maze clock on a second board
 
 On February 23’s two-minute practice maze, the new final-five-seconds rule and the released player both scored **494 points**. All **599 pictures and moves** matched. The new notebook passed **701 tests**, both save layouts and a separate four-game check that reproduced all 596 stock controls. [Game cameras, measured scores and downloadable notebook](https://github.com/lucronn/sdcp/blob/main/benchmarks/maze-control-clock/last-stairs/february.md)
