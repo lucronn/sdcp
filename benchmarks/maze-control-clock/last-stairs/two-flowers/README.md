@@ -11,3 +11,9 @@ The two-minute October 19, 2027 board will run once per player on the same nativ
 ## Portable contestant source
 
 The source archive rebuilds the registered notebook, byte for byte. Installing the archive and compiling the native helpers on Mac passed all 705 tests. The stock check exercises the flat and nested competition input layouts and runs both notebooks on a separate July four-game practice circuit. [Source archive identifier](packaged-source.json) · [Packager](package.py) · [Stock check](qualify.py)
+
+## October result
+
+On the two-minute October practice board the original player reached 266 pictured points and the revised player reached 285. They delivered 580 and 588 decisions. 578 controls matched. The first different move came at 115.4 seconds. At 116 game seconds, the last shared camera confirmed 266 and 285. The wall limits stopped play at 116.2 and 117.65 seconds. The registered two-minute scoring comparison remains incomplete. The organizer saved 0.0 and 0.0, respectively. [Original scores, pictures and player downloads](https://github.com/lucronn/sdcp/blob/main/benchmarks/maze-control-clock/last-stairs/two-flowers/october.json) · [Ubuntu run](https://github.com/lucronn/sdcp/actions/runs/51238618462)
+
+The original Ubuntu games and artifact upload completed. The first scoring script failed on a missing before-movement layout receipt. The corrected reader preserves that missing receipt, checks the first settled wall pattern and printed date from the first-floor cameras, and verifies the last two shared score readings. Both originals remain available.

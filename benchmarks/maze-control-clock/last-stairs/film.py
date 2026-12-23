@@ -47,20 +47,32 @@ def closeup(path):
     return photo.crop((round(x),round(y),round(x+width),round(y+height))).resize((598,374), Image.Resampling.LANCZOS)
 
 
-def render(before, after, output):
+def render(before, after, output, partial=None):
     records = [json.loads((p / "practice.json").read_bytes()) for p in (before, after)]
     seconds = records[0]["minutes"] * 60
-    date = records[0]["opening_layout"]["pictured_date"]
-    if any(r["minutes"] * 60 != seconds or r["opening_layout"]["pictured_date"] != date for r in records):
+    if partial is None:
+        dates = [r["opening_layout"]["pictured_date"] for r in records]
+    else:
+        dates = [partial["settled_first_floor"][role]["date"] for role in ("released","trial")]
+        if any(r["wall_capped_s"] is None for r in records) or partial["valid_comparison"]:
+            raise ValueError("A partial film needs two recorded wall caps")
+    date = dates[0]
+    if dates[1] != date or any(r["minutes"] * 60 != seconds for r in records):
         raise ValueError("The two players received different dates or time limits")
     rows = [rows_by_frame(p) for p in (before, after)]
     frames = sorted(set(rows[0]) & set(rows[1]))
     difference = next((f for f in frames if (rows[0][f]["tool"], rows[0][f]["params"]) !=
                        (rows[1][f]["tool"], rows[1][f]["params"])), None)
     final_frame = int(seconds * 20)
-    frames = [f for f in frames if f >= final_frame - 112]
-    if not frames or frames[-1] != final_frame - 4:
-        raise ValueError("Both cameras must reach the last decision of the game")
+    end = final_frame - 4
+    if partial is not None:
+        end = frames[-1]
+        for role in ("released","trial"):
+            if partial["last_shared_camera"][role]["frame"] != end:
+                raise ValueError("The last shared picture differs from the checked measurement")
+    frames = [f for f in frames if f >= end - 108]
+    if not frames or frames[-1] != end:
+        raise ValueError("Both cameras must reach the selected final decision")
     encoder = ["ffmpeg","-v","error","-y","-f","rawvideo","-pix_fmt","rgb24","-s","1280x720","-r","10",
                "-i","-","-an","-c:v","libx264","-crf","18","-preset","veryfast","-pix_fmt","yuv420p",
                "-movflags","+faststart",str(output)]
@@ -68,7 +80,8 @@ def render(before, after, output):
         for frame in frames:
             canvas = Image.new("RGB",(1280,720),"#101b24")
             d = ImageDraw.Draw(canvas)
-            d.text((28,16),"The last five seconds of the maze",font=font(43,True),fill=INK)
+            title = "The maze before the wall-time cutoff" if partial else "The last five seconds of the maze"
+            d.text((28,16),title,font=font(43,True),fill=INK)
             d.text((1251,33),f"{(final_frame-frame)/20:.1f} s left",font=font(28,True),fill=INK,anchor="ra")
             d.text((28,82),f"{date} practice maze",font=font(21),fill=DIM)
             d.text((1251,84),"Gold = player     Green = stairs",font=font(19),fill=DIM,anchor="ra")
@@ -93,6 +106,8 @@ def render(before, after, output):
                                     (arm.get(previous, {}).get("hud") or {}).get("score") for arm in rows)
                 caption = ("Last decision. A new score needs a second picture to count."
                            if changed_score else "Last decision before time expired")
+                if partial is not None:
+                    caption = f"Last shared picture at {end/20:.1f} of {seconds:g} game seconds"
                 d.text((28,667),caption,font=font(24),fill=INK)
             repeats = 22 if frame == difference or frame == frames[-1] else 3
             pixels = canvas.tobytes()
@@ -107,6 +122,8 @@ if __name__ == "__main__":
     cli = ArgumentParser(description=__doc__)
     for name in ("source", "before", "after", "output"):
         cli.add_argument(name,type=Path)
+    cli.add_argument("--partial-result", type=Path)
     args = cli.parse_args()
     sys.path.insert(0,str(args.source.resolve()))
-    render(args.before,args.after,args.output)
+    partial = json.loads(args.partial_result.read_bytes()) if args.partial_result else None
+    render(args.before,args.after,args.output,partial)

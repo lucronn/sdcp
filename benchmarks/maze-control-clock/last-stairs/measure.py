@@ -36,7 +36,7 @@ def game(folder, source, identity, seconds):
     scores = read_camera(source, folder, None, expected_notebook=identity["notebook"])
     opening = practice["opening_layout"]
     rows = rows_by_frame(folder)
-    if [rows[f]["image_sha256"] for f in opening["frames"]] != opening["images"]:
+    if opening is not None and [rows[f]["image_sha256"] for f in opening["frames"]] != opening["images"]:
         raise ValueError("Missing original opening pictures")
     expected = list(range(4, seconds * 20, 4))
     gaps = [f for f in expected if f not in rows]
@@ -49,8 +49,9 @@ def game(folder, source, identity, seconds):
              and original["steps"] == cadence["replies"] == len(expected))
     return rows, {
         "notebook": identity["notebook"], "game_seconds": scores["game_s"], "seed": scores["seed"],
-        "pictured_date": opening.get("pictured_date"), "opening_images": opening["images"],
-        "opening_walls_sha256": sha256(opening["walls"].encode()).hexdigest(),
+        "pictured_date": opening.get("pictured_date") if opening else None,
+        "opening_images": opening["images"] if opening else [],
+        "opening_walls_sha256": sha256(opening["walls"].encode()).hexdigest() if opening else None,
         "drawn_game_frames": original["picture_stats"]["drawn"], "decisions": len(rows),
         "missing_decisions": len(gaps), "first_missing_frames": gaps[:12],
         "missing_through_last_observation": sum(f <= max(rows) for f in gaps),
@@ -82,9 +83,10 @@ def compare(stock, candidate, before, after, seconds, *, identities=None):
         identities = read(HERE / "identity.json")
     old_rows, old = game(before, stock / "source", identities["release"], seconds)
     new_rows, new = game(after, candidate / "source", identities["trial"], seconds)
-    if (old["seed"], old["pictured_date"], old["opening_walls_sha256"]) != (
-            new["seed"], new["pictured_date"], new["opening_walls_sha256"]):
+    identity_fields = ("seed","pictured_date","opening_walls_sha256")
+    if any(old[k] is not None and new[k] is not None and old[k] != new[k] for k in identity_fields):
         raise ValueError("The two players did not receive the same dated maze")
+    witnessed_opening = all(old[k] is not None and new[k] is not None for k in identity_fields)
     frames = sorted(old_rows.keys() & new_rows.keys())
     same_pictures = [f for f in frames if old_rows[f]["image_sha256"] == new_rows[f]["image_sha256"]]
     same_moves = [f for f in frames if move(old_rows[f]) == move(new_rows[f])]
@@ -104,7 +106,7 @@ def compare(stock, candidate, before, after, seconds, *, identities=None):
             change[name]["next_floor"] = {"seconds": arrival["seconds"], "picture": arrival["image_sha256"],
                                           "hud": arrival["hud"]} if arrival else None
     difference = new["best"]["score"] - old["best"]["score"] if old["best"] and new["best"] else None
-    valid = (old["clean_delivery"] and new["clean_delivery"] and exact_prefix
+    valid = (witnessed_opening and old["clean_delivery"] and new["clean_delivery"] and exact_prefix
              and old["score_reader_differences"] == new["score_reader_differences"] == 0)
     return {"release": old, "trial": new, "shared_decisions": len(frames), "matching_pictures": len(same_pictures),
             "matching_controls": len(same_moves), "expected_prefix": len(prefix), "identical_prefix": exact_prefix,
