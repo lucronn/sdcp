@@ -44,7 +44,10 @@ def film(root,output,report,fixed_depth=False):
         grid=GRIDS['development']
         heading='A second Reversi opponent'
         subtitle='Same opening. The computer playing white searches eight moves ahead.'
-        speed,playing_ticks,total_ticks=4,150,180
+        speed=2
+        end_frame=result['last']['frame'] if result['terminal'] else trial[0][-1]
+        playing_ticks=(end_frame+2*speed-1)//(2*speed)
+        total_ticks=playing_ticks+30
     else:
         release,trial=track(root/'full-release'),track(root/'window-trial')
         result=data['adjusted_full']['trial']
@@ -52,6 +55,7 @@ def film(root,output,report,fixed_depth=False):
         heading='Can it play Reversi from the screen?'
         subtitle='Same game, same opening. Both players have the full board in view.'
         speed,playing_ticks,total_ticks=2,120,160
+        end_frame=trial[0][-1]
     assert result['last']['frame'] <= trial[0][-1]
     title=font('dm-sans-bold.ttf',38)
     name=font('dm-sans-bold.ttf',25)
@@ -61,18 +65,20 @@ def film(root,output,report,fixed_depth=False):
                '-s','1200x750','-r','10','-i','-','-an','-c:v','libx264','-crf','19','-preset','fast',
                '-pix_fmt','yuv420p','-movflags','+faststart',output],stdin=subprocess.PIPE) as enc:
         for tick in range(total_ticks):
-            frame=min(trial[0][-1],(tick+1)*2*speed) if tick<playing_ticks else trial[0][-1]
+            frame=min(end_frame,(tick+1)*2*speed) if tick<playing_ticks else end_frame
             canvas=Image.new('RGB',(1200,750),'#f6f5ed')
             d=ImageDraw.Draw(canvas)
             d.text((30,17),heading,font=title,fill='#172c25')
             d.text((31,68),subtitle,font=normal,fill='#38544a')
             label=f'{speed}× replay' if tick<playing_ticks else 'Last camera frame'
+            if fixed_depth and result['terminal'] and tick>=playing_ticks:
+                label='Terminal board'
             d.text((1168,68),f'{label}   {frame/20:.2f} s',anchor='rt',font=normal,fill='#38544a')
             for i,(tr,entrant) in enumerate(((release,'Released contest player'),(trial,'Revised board reader'))):
                 left=30+588*i
                 im,board=camera(tr,frame,grid)
                 if fixed_depth:
-                    im=im.crop((206,74,694,561))
+                    im=im.crop((224,82,676,534))
                 pic=ImageOps.contain(im,(558,511),Image.Resampling.LANCZOS)
                 d.text((left,111),entrant,font=name,fill='#172c25')
                 d.rectangle((left,151,left+557,662),fill='#333c39')

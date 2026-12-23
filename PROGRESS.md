@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Finishing a game against the second Reversi opponent
+
+The released notebook stayed at **2–2**. The practice notebook played the same opening, made **29 legal placements** and lost **8–56** in 24.4 game seconds. I checked all 60 moves against the recorded board. Both notebooks answered all 299 scheduled decisions on the Mac. [Watch both boards](benchmarks/disc-placement/fixed-depth/second-opponent.mp4) · [Scorecards and original cameras](benchmarks/disc-placement/fixed-depth/)
+
+This is the second author’s last opponent before it switched to a timed search. It looks eight moves ahead and sixteen in the endgame. With ten empty squares, the best black could still guarantee was a 44-disc loss. The last few moves explain four discs of the 48-disc margin. [Every late-game choice](benchmarks/disc-placement/fixed-depth/mac-endings.json) · [Original timed game](benchmarks/disc-placement/)
+
 ## Playing Reversi with 15 squares out of view
 
 The previous player waited for all 64 squares and made no moves. With the same 49 square centers in view, the revised player placed **21 black discs**. Every click had a visible capture line, and every one flipped a disc in the recording. It stopped when the camera showed **30 black, 9 white and no legal capture it could see**. [Watch the first flip and both players](benchmarks/disc-placement/visible-brackets/visible-captures.mp4#t=0.1)
