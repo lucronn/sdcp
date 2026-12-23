@@ -6,7 +6,7 @@ on:
         description: Crossing notebook to verify
         default: monochrome
         type: choice
-        options: [monochrome, four-frogs-stock, river-edges, fast-steering, packed-motion, packed-onward, maze-walls-stock, maze-result-stock, maze-turn-stock, maze-nearer-stock, maze-return-stock, maze-floor-range, maze-floor-crop, maze-joined-stock, maze-opening-bounds, maze-sloping-stock, maze-repeat-stock]
+        options: [monochrome, four-frogs-stock, river-edges, fast-steering, packed-motion, packed-onward, deferred-camera, maze-walls-stock, maze-result-stock, maze-turn-stock, maze-nearer-stock, maze-return-stock, maze-floor-range, maze-floor-crop, maze-joined-stock, maze-opening-bounds, maze-sloping-stock, maze-repeat-stock]
 permissions:
   contents: read
 jobs:
@@ -14,12 +14,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        case: ${{ fromJSON(inputs.study == 'maze-opening-bounds' && '["stock","opening-a","opening-b","opening-c"]' || startsWith(inputs.study, 'maze-floor-') && '["stock","depth-a","depth-b"]' || inputs.study == 'packed-motion' && '["a","b","stock","motion"]' || endsWith(inputs.study, '-stock') && '["stock"]' || '["a","b","stock"]') }}
+        case: ${{ fromJSON(inputs.study == 'maze-opening-bounds' && '["stock","opening-a","opening-b","opening-c"]' || startsWith(inputs.study, 'maze-floor-') && '["stock","depth-a","depth-b"]' || (inputs.study == 'packed-motion' || inputs.study == 'deferred-camera') && '["a","b","stock","motion"]' || endsWith(inputs.study, '-stock') && '["stock"]' || '["a","b","stock"]') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
       CASE: ${{ matrix.case }}
-      STUDY_DIR: ${{ inputs.study == 'maze-repeat-stock' && 'benchmarks/first-person-maze/repeated-corridor' || inputs.study == 'maze-sloping-stock' && 'benchmarks/first-person-maze/sloping-doorway' || inputs.study == 'maze-opening-bounds' && 'benchmarks/first-person-maze/opening-bounds' || inputs.study == 'maze-joined-stock' && 'benchmarks/first-person-maze/doorway-floor-crop' || inputs.study == 'maze-floor-crop' && 'benchmarks/first-person-maze/floor-crop' || inputs.study == 'maze-floor-range' && 'benchmarks/first-person-maze/floor-range' || inputs.study == 'maze-return-stock' && 'benchmarks/first-person-maze/returning-width' || inputs.study == 'maze-nearer-stock' && 'benchmarks/first-person-maze/nearer-wall' || inputs.study == 'maze-turn-stock' && 'benchmarks/first-person-maze/turn-release' || inputs.study == 'maze-result-stock' && 'benchmarks/first-person-maze/result-screen' || inputs.study == 'maze-walls-stock' && 'benchmarks/first-person-maze/remembered-walls' || inputs.study == 'packed-onward' && 'benchmarks/moving-lanes/transfer/packed-onward' || inputs.study == 'packed-motion' && 'benchmarks/moving-lanes/transfer/packed-motion' || inputs.study == 'fast-steering' && 'benchmarks/moving-lanes/transfer/open-bays/combined' || inputs.study == 'river-edges' && 'benchmarks/moving-lanes/transfer/river-edges' || inputs.study == 'four-frogs-stock' && 'benchmarks/moving-lanes/transfer/multiple-frogs' || 'benchmarks/moving-lanes' }}
+      STUDY_DIR: ${{ inputs.study == 'deferred-camera' && 'benchmarks/moving-lanes/transfer/defer-earlier-picture' || inputs.study == 'maze-repeat-stock' && 'benchmarks/first-person-maze/repeated-corridor' || inputs.study == 'maze-sloping-stock' && 'benchmarks/first-person-maze/sloping-doorway' || inputs.study == 'maze-opening-bounds' && 'benchmarks/first-person-maze/opening-bounds' || inputs.study == 'maze-joined-stock' && 'benchmarks/first-person-maze/doorway-floor-crop' || inputs.study == 'maze-floor-crop' && 'benchmarks/first-person-maze/floor-crop' || inputs.study == 'maze-floor-range' && 'benchmarks/first-person-maze/floor-range' || inputs.study == 'maze-return-stock' && 'benchmarks/first-person-maze/returning-width' || inputs.study == 'maze-nearer-stock' && 'benchmarks/first-person-maze/nearer-wall' || inputs.study == 'maze-turn-stock' && 'benchmarks/first-person-maze/turn-release' || inputs.study == 'maze-result-stock' && 'benchmarks/first-person-maze/result-screen' || inputs.study == 'maze-walls-stock' && 'benchmarks/first-person-maze/remembered-walls' || inputs.study == 'packed-onward' && 'benchmarks/moving-lanes/transfer/packed-onward' || inputs.study == 'packed-motion' && 'benchmarks/moving-lanes/transfer/packed-motion' || inputs.study == 'fast-steering' && 'benchmarks/moving-lanes/transfer/open-bays/combined' || inputs.study == 'river-edges' && 'benchmarks/moving-lanes/transfer/river-edges' || inputs.study == 'four-frogs-stock' && 'benchmarks/moving-lanes/transfer/multiple-frogs' || 'benchmarks/moving-lanes' }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -74,7 +74,7 @@ jobs:
         run: python benchmarks/moving-lanes/hosted.py "$CASE" "$RUNNER_TEMP/crossing" --study "$STUDY_DIR"
       - name: Measure the lane reader on the three original color-game cameras
         if: matrix.case == 'motion'
-        run: python benchmarks/moving-lanes/transfer/packed-motion/linux.py "$RUNNER_TEMP/crossing"
+        run: python benchmarks/moving-lanes/transfer/packed-motion/linux.py "$RUNNER_TEMP/crossing" --study "$GITHUB_WORKSPACE/$STUDY_DIR"
       - name: Measure exact floor detection on native maze cameras
         if: startsWith(matrix.case, 'depth-')
         run: python benchmarks/first-person-maze/floor_range_linux.py "$RUNNER_TEMP/crossing" "${CASE#depth-}" --study "$STUDY_DIR"

@@ -1,0 +1,24 @@
+--- a/moving_lanes.py
++++ b/moving_lanes.py
+@@ -642,16 +642,19 @@
+             shift = lane_shift
+         else:
+             rgb = half_image(obs.image)
+-            old_rgb = half_image(recent[0][1])
++            old_rgb = None
+             if self.painted is None:
++                old_rgb = half_image(recent[0][1])
+                 self.painted = PaintedCourt.calibrate(old_rgb, rgb)
+             if self.painted is None:
+                 return 'skip', {}
+             self.clock.observe(self.painted, recent, 2*turn/fps)
+             board = self.painted.read(rgb)
+             self.traffic.record(obs.elapsed_s, board)
+-            if obs.elapsed_s - self.last_hop < (2*turn-.25)/fps:
++            if board is None or obs.elapsed_s - self.last_hop < (2*turn-.25)/fps:
+                 return 'skip', {}
++            if old_rgb is None:
++                old_rgb = half_image(recent[0][1])
+             earliest = self.painted.read(old_rgb)
+             shift = painted_shift
+         if board is None or earliest is None:

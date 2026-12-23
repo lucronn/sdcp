@@ -1,0 +1,5 @@
+# Decode the earlier river picture when the player uses it
+
+The selected notebook replayed all 448 moves on the May Frogger recording. Its profile counted 1,124 half-size JPEG decodes in those 448 decisions. The camera reader decodes the oldest picture before checking whether the current board is readable or the previous hop is still in progress. Test moving that decode to the places which use it. The motion clock still gets every original picture it requests.
+
+Freeze the candidate before timing. On the original May, July and August 90-second `onward-trial` cameras require every available control and parameter to match the release and the recording. Record actual half-image calls for both. Time four alternating fresh-process pairs per course on Mac and native Ubuntu with the standard Agent.step thread CPU timer. Require at least 5% less median full-decision CPU on every course on both machines, with median 95th-percentile decision time at most 5% higher. Run the installed tests and check ordinary notebook rebuilds. Keep the default player unless an independently qualified replacement clears the release gates.
