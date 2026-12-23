@@ -70,6 +70,13 @@ class NotebookEntryTests(unittest.TestCase):
             entry.sync(self.project)
         self.assertEqual(self.current.read_bytes(), b"older entry")
 
+    def test_unusable_archive_cannot_become_the_current_entry(self):
+        archive = self.registry / "by-sha256" / (self.selected["notebook"] + ".ipynb")
+        archive.mkdir(parents=True)
+        with self.assertRaises(ValueError):
+            entry.sync(self.project)
+        self.assertFalse(self.current.is_symlink())
+
 
 if __name__ == "__main__":
     unittest.main()

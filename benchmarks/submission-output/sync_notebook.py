@@ -71,6 +71,8 @@ def reconcile(registry, selected, *, check=False):
     current = registry / "current.ipynb"
     relative = Path("by-sha256") / (selected["notebook"] + ".ipynb")
     archived = registry / relative
+    if archived.is_symlink() or (archived.exists() and not archived.is_file()):
+        raise ValueError(f"Expected a regular notebook file at {archived}")
     if archived.is_file():
         verify(archived.read_bytes(), selected)
         if current.is_symlink() and current.readlink() == relative:
