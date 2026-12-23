@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The turn bought 0.20 seconds. The next life reached 468 points
+
+On the first life I moved one right turn 150 milliseconds earlier. The car lasted **0.20 seconds longer** and scored **208 instead of 209**. After the restart, the same driver went the rest of the two minutes without crashing and reached **468**. The unchanged driver crashed twice and peaked at **250**. [Watch the 41-second comparison](benchmarks/racing-health/sideways-before-crash/earlier-steering.mp4#t=0.1)
+
+On the second life I moved one left turn 100 milliseconds earlier. Both cars crashed at **75.85 seconds with 208 points**. All three runs used the same road. The contest notebook stays the same. [Measured scores and steering](benchmarks/racing-health/sideways-before-crash/measurements.json) · [Original races](https://github.com/lucronn/sdcp/releases/tag/racing-sideways-before-crash)
+
 ## The car steered around the wider obstacle
 
 I tested a driver that measures the orange obstacle against the width of its own car. Beside an **8-pixel obstacle**, it stayed on the scoring stripe and finished with **396 points and one crash**. The current driver scored **260** and crashed twice. Beside an **18-pixel obstacle**, it took the wider turn. It finished with **420 points and one crash**. The current contest driver scored **417** on that road, and the earlier health-only pilot scored **237**. [Watch the two turns](benchmarks/racing-health/narrow-edge-width/obstacle-width.mp4#t=0.1)
