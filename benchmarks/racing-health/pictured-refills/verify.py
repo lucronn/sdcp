@@ -16,13 +16,14 @@ def verify(root, archives):
     players = root / 'players'
     build(players, HERE)
     manifest = read(HERE / 'archives.json')
-    for road in COURSES:
-        item = manifest[road]
-        archive = (archives or root) / (road + '.tar.zst')
+    for batch in (*COURSES, 'mac-f'):
+        road = 'f' if batch == 'mac-f' else batch
+        item = manifest[batch]
+        archive = (archives or root) / (batch + '.tar.zst')
         if archives is None:
             with urlopen(item['url'], timeout=120) as response, archive.open('wb') as file:
                 shutil.copyfileobj(response, file)
-        folder = root / road
+        folder = root / batch
         unpack_archive(item, archive, folder)
         for name in ('release', 'trial', 'kit'):
             (folder / name).symlink_to(players / name, target_is_directory=True)
@@ -31,8 +32,10 @@ def verify(root, archives):
             original = read(result)
             subprocess.run([sys.executable, HERE / 'study.py', folder, road, '--audit', role], check=True)
             assert read(result) == original
-        print(road, 'verified', flush=True)
-    subprocess.run([sys.executable, HERE / 'results.py', root, '--check'], check=True)
+        print(batch, 'verified', flush=True)
+    subprocess.run([sys.executable, HERE / 'mac_result.py', root / 'f', root / 'mac-f', '--check'], check=True)
+    for script in ('results.py', 'compare_controls.py'):
+        subprocess.run([sys.executable, HERE / script, root, '--check'], check=True)
 
 
 if __name__ == '__main__':

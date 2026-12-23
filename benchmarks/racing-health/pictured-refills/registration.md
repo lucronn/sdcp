@@ -9,3 +9,7 @@ At complete decision clocks, require no extra crash or lower pictured best on F,
 ## Separate cross-host check
 
 Before seeing the five Linux scores, I registered one Mac F trial to compare how long its live commands agree with those of the Linux trial. The earlier Mac baseline used the same released notebook, course, duration and organizer. This comparison is separate from Linux selection. [Timestamped check](https://github.com/lucronn/sdcp/issues/154#issuecomment-7982543903)
+
+## Supplemental F timing check
+
+The first Linux F trial missed the scheduled request at 0.4 seconds. It finished with 652 points and zero crashes. The release had all 599 requests, scored 575 and crashed once. Run one additional F pair, in the same order, with identical frozen notebooks, seed and duration. Preserve both original runs, the selection decision and the supplemental result regardless of its clock or score.
