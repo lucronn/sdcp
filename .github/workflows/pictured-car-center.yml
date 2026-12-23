@@ -3,6 +3,12 @@ on:
   push:
     branches: [study/pictured-car-center]
   workflow_dispatch:
+    inputs:
+      road:
+        description: Course selection
+        type: choice
+        options: [all, f]
+        default: all
 permissions:
   contents: read
 jobs:
@@ -10,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        name: [f, e, k, l, stock, m, n]
+        name: ${{ fromJSON(github.event_name == 'workflow_dispatch' && inputs.road == 'f' && '["f"]' || '["f","e","k","l","stock","m","n"]') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 18
     steps:
