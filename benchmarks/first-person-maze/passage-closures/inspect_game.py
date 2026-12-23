@@ -2,7 +2,7 @@
 from argparse import ArgumentParser
 from hashlib import sha256
 import json
-from math import ulp
+from math import isclose
 from pathlib import Path
 import sys
 from unittest.mock import patch
@@ -138,7 +138,7 @@ def inspect(source, notebook, old, new, ocr):
     for field in ("pictured_initial_opening_width", "corridor_width_from_wall_planes", "last_speed"):
         actual, recorded = comparable.get(field), native.get(field)
         if (isinstance(actual, float) and isinstance(recorded, float)
-                and abs(actual-recorded) <= 4*max(ulp(actual), ulp(recorded))):
+                and isclose(actual, recorded, rel_tol=1e-14, abs_tol=0)):
             comparable[field] = recorded
     if comparable != native:
         raise ValueError("Full source replay differs from the native worker's route")

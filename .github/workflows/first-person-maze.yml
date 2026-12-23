@@ -116,7 +116,7 @@ jobs:
           gh run download "$ARCHIVED_RUN" --name "maze-cameras-$COURSE" --dir "$RUNNER_TEMP/original"
           python benchmarks/first-person-maze/restore_native_route.py "$RUNNER_TEMP/original" "$PLAYER" "$COURSE"
       - name: Independently read the photographed finish on Ubuntu
-        if: inputs.replay_run != '' && inputs.player == 'passage-closures'
+        if: inputs.replay_run != '' && (inputs.player == 'passage-closures' || (inputs.player == 'opening-bounds' && matrix.course == 'n'))
         env:
           ARCHIVED_RUN: ${{ inputs.replay_run }}
           COURSE: ${{ matrix.course }}

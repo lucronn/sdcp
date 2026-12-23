@@ -7,13 +7,20 @@ from inspect_game import HERE, read, score
 
 
 def verify(original, course, run):
-    report = read(HERE / "outcomes.json")[{"a":"December", "b":"February", "c":"April", "k":"May", "m":"July"}[course]]
+    if course == "n":
+        report = read(HERE / "september.json")
+    else:
+        name = {"a":"December", "b":"February", "c":"April", "k":"May", "m":"July"}[course]
+        report = read(HERE / "outcomes.json")[name]
+    role = "baseline" if report.get("control_run", "").endswith("/" + run) else "trial"
+    prefix = "control_" if role == "baseline" else ""
     route = read(original / "verified-route.json")
-    if (report["run"].rsplit("/", 1)[-1] != run or report["sha256"] != route["archive_sha256"]
-            or report["original_moves_reproduced"] != route["matching_decisions"]):
+    if (report[prefix + "run"].rsplit("/", 1)[-1] != run or report[prefix + "sha256"] != route["archive_sha256"]
+            or report[role]["notebook"] != route["notebook"]
+            or report[role]["decisions"] != route["matching_decisions"]):
         raise ValueError("The original game archive or route differs from the published measurement")
     actual, _, _ = score(original / "cameras" / course, HERE / "read_card_tesseract.py")
-    expected = report["trial"].copy()
+    expected = report[role].copy()
     expected_card = expected.pop("card").copy()
     actual_card = actual.pop("card")
     # Different OCR engines may space the replay prompt differently.
@@ -30,7 +37,7 @@ def verify(original, course, run):
 if __name__ == "__main__":
     cli = ArgumentParser(description=__doc__)
     cli.add_argument("original",type=Path)
-    cli.add_argument("course",choices=("a","b","c","k","m"))
+    cli.add_argument("course",choices=("a","b","c","k","m","n"))
     cli.add_argument("run")
     args = cli.parse_args()
     result = verify(args.original, args.course, args.run)

@@ -13,10 +13,17 @@ from ubuntu_maze import prepare
 
 def restore(cache, name, reader, kit_archive=None):
     cache.mkdir(parents=True, exist_ok=True)
-    key, reference = originals()[name]
-    published = read(HERE/"outcomes.json")[name]
+    if name == "September":
+        key = "n"
+        published = read(HERE / "september.json")
+        reference = {field: published["control_" + field] for field in ("archive", "bytes", "sha256")}
+        control_tag = "maze-side-passage"
+    else:
+        key, reference = originals()[name]
+        published = read(HERE / "outcomes.json")[name]
+        control_tag = "first-person-maze-practice"
     fetch = runpy.run_path(str(HERE.parents[1]/"flight-closing/verify.py"))["fetch"]
-    old = fetch(cache, "first-person-maze-practice", reference["archive"], reference["sha256"])
+    old = fetch(cache, control_tag, reference["archive"], reference["sha256"])
     new = fetch(cache, "maze-side-passage", published["archive"], published["sha256"])
     if old.stat().st_size != reference["bytes"] or new.stat().st_size != published["bytes"]:
         raise ValueError("Published game size differs from the original")
@@ -47,7 +54,7 @@ def restore(cache, name, reader, kit_archive=None):
 if __name__ == "__main__":
     cli = ArgumentParser(description=__doc__)
     cli.add_argument("cache",type=lambda p:Path(p).resolve())
-    cli.add_argument("course",choices=("May","February","July","December","April"))
+    cli.add_argument("course",choices=(*originals(), "September"))
     cli.add_argument("--reader",type=lambda p:Path(p).resolve(),default=HERE/"read_card_tesseract.py")
     cli.add_argument("--kit-archive",type=lambda p:Path(p).resolve(),
                      help="Reuse the downloaded organizer source archive after its files are checked")
