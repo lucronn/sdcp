@@ -10,6 +10,8 @@ The same JPEGs took about 7% less space when stored in the order the player saw 
 
 Both earlier collections passed the 3% threshold recorded before measuring them. Each archive was extracted and compared with every source path, JPEG and receipt, including the end pictures. Repeated photographs shared the same file on disk after extraction. The totals cover 8,400 picture paths and 70 receipt files across 14 recordings. Sizes use decimal MB. [Registration](https://github.com/lucronn/sdcp/issues/151) · [Mac results with exact byte counts](mac.json)
 
+On Ubuntu 24.04, a fresh download of the five source archives reproduced all six archive sizes exactly. The restored file manifests and duplicate counts also matched the Mac on every collection. [Ubuntu results](ubuntu.json) · [Hosted verification run](https://github.com/lucronn/sdcp/actions/runs/51223096235)
+
 For new recording archives, the command below stores pictures on their first appearance in the decision log. It appends any remaining originals in digest order. An out-of-order frame or missing referenced picture stops the operation before replacing the output. Use `--picture-order digest` to reproduce the previously published six-game archive.
 
 ```sh
