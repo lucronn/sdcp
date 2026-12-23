@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## One steering limit gained 136 points on one road and lost 180 on another
+
+I tested a driver that would give up at most half its next steering interval to avoid the edge of an obstacle. On one road it kept a car with 83% health on the scoring stripe and reached **396 points with one crash**, up from **260 with two**. On another it made the same choice with 38% health. That car crashed again. Its best score fell from **417 to 237**. [Watch the three steering decisions](benchmarks/racing-health/cap-stripe-time/stripe-budget.mp4#t=0.1)
+
+On 16 new roads the drivers each scored **10,491 points** with **one crash**. The cap never changed a steering choice on those roads. All 9,584 decisions and 38,336 camera frames matched. I kept the previous contest download. [Per-road measurements](benchmarks/racing-health/cap-stripe-time/results.json) · [Release decision](benchmarks/racing-health/cap-stripe-time/qualification.json) · [Original races](https://github.com/lucronn/sdcp/releases/tag/racing-stripe-time-budget)
+
 ## Waiting fixed one road and cost 180 points on another
 
 On road 231277, switching after the first crash gave **260 points and 2 crashes**. Waiting for the same score twice gave **374 points and 1 crash**. On 669952, the first-crash driver got **657 points and 1 crash** and the two-score driver got **624 points and 2 crashes**. The candidate finally switched at 11.4 seconds, after scoring 30 twice. [Watch the paired races](benchmarks/racing-health/confirm-the-crash/two-scores.mp4#t=0.1)

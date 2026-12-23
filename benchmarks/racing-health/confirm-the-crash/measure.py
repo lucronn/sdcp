@@ -20,24 +20,22 @@ verifier = module_from_spec(spec)
 spec.loader.exec_module(verifier)
 
 
-def measure(root):
-    builds = read(HERE / 'builds.json')
-    labels = read(HERE / 'score-labels.json')
-    courses = read(HERE / 'courses.json')
-    historical = earlier_layouts() | {
-        pair['release']['layout'] for pair in read(PREVIOUS / 'results.json')['fresh']['roads'].values()}
+def road_groups(root, study, historical, trace_field, trace_driver):
+    builds = read(study / 'builds.json')
+    labels = read(study / 'score-labels.json')
+    courses = read(study / 'courses.json')
     seen = set()
     results = {'earlier_distinct_layouts': len(historical)}
     for group, schedule in courses.items():
         roads = {}
         for name, seed in schedule.items():
             first = 'trial' if len(seen) % 2 == 0 else 'release'
-            pair = measured_pair(root / 'roads', root / 'repeat', HERE, name, (seed,120,first), builds, labels)
+            pair = measured_pair(root / 'roads', root / 'repeat', study, name, (seed,120,first), builds, labels)
             layout = pair['release']['layout']
             assert layout not in seen and (group != 'unseen' or layout not in historical)
             seen.add(layout)
             directory = root / ('repeat' if 'original_clock' in pair else 'roads') / name
-            pair['confirmation'] = trace(directory / f'{name}-trial')
+            pair[trace_field] = trace_driver(directory / f'{name}-trial')
             roads[name] = pair
         totals = {role: {k: sum(pair[role][k] for pair in roads.values())
                          for k in ('best_life','crashes','turns','camera_frames')}
@@ -50,7 +48,22 @@ def measure(root):
                                        roads[n]['first_different_image'] is None for n in clean),
             'no_additional_crashes': new['crashes'] <= old['crashes'],
         }
-        if group == 'primary':
+        results['controls' if group == 'primary' else 'fresh'] = dict(
+            roads=roads, totals=totals, clean_release_roads=clean,
+            changed_steering=[n for n,p in roads.items() if p['first_different_control'] is not None],
+            checks=checks)
+    return results
+
+
+def measure(root):
+    historical = earlier_layouts() | {
+        pair['release']['layout'] for pair in read(PREVIOUS / 'results.json')['fresh']['roads'].values()}
+    results = road_groups(root, HERE, historical, 'confirmation', trace)
+    for name in ('controls','fresh'):
+        group = results[name]
+        roads, checks = group['roads'], group['checks']
+        old, new = (group['totals'][r] for r in ('release','trial'))
+        if name == 'controls':
             recovery = roads['height1']['trial']
             repeated = roads['open6']
             checks.update(higher_total=new['best_life'] > old['best_life'],
@@ -59,11 +72,8 @@ def measure(root):
                           10 * repeated['trial']['best_life'] >= 9 * repeated['release']['best_life'])
         else:
             checks['preserved_total'] = new['best_life'] >= old['best_life']
-        results['controls' if group == 'primary' else 'fresh'] = dict(
-            roads=roads, totals=totals, clean_release_roads=clean,
-            changed_steering=[n for n,p in roads.items() if p['first_different_control'] is not None],
-            enabled_wider_steering=[n for n,p in roads.items() if p['confirmation']['enabled_at'] is not None],
-            checks=checks, passed=all(checks.values()))
+        group['enabled_wider_steering'] = [n for n,p in roads.items() if p['confirmation']['enabled_at'] is not None]
+        group['passed'] = all(checks.values())
     return results
 
 

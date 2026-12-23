@@ -1,5 +1,6 @@
 """Apply the participant to recorded organizer packets and count pictured stripe ticks."""
 import argparse
+from contextlib import nullcontext
 from functools import lru_cache
 from hashlib import sha256
 import json
@@ -17,11 +18,17 @@ def read(path):
     return json.loads(path.read_bytes())
 
 
-def replay(race, *, last=None, verify_all=True):
+def replay(race, *, last=None, verify_all=True, include_car=False):
     import agent
 
     original = agent.keep_wider_racing_turn
+    side_contacts = agent.racing_side_contacts
     calls = []
+    cars = []
+
+    def see_car(mask, player, obs, speed, directions):
+        cars.append(player)
+        return side_contacts(mask, player, obs, speed, directions)
 
     def record(x, center, ordinary, wider, sustained, clear):
         chosen = original(x, center, ordinary, wider, sustained, clear)
@@ -32,6 +39,10 @@ def replay(race, *, last=None, verify_all=True):
             sustained and clear == len(wider) and new_vertical <= old_vertical)
         calls.append(dict(ordinary=list(ordinary), wider=list(wider), stripe_ticks=ticks,
                           parent_would_widen=parent_would_widen, took_wide=chosen))
+        if include_car:
+            assert len(cars) == 2 and cars[0] == cars[1]
+            x, y, health = cars[0]
+            calls[-1]['pictured_car'] = dict(x=x,y=y,health_fill=health)
         return chosen
 
     @lru_cache(maxsize=64)
@@ -46,13 +57,15 @@ def replay(race, *, last=None, verify_all=True):
     replies = 0
     turns = (race / 'turns.jsonl').read_bytes().splitlines()
     packets = (race / 'packets.jsonl').read_bytes().splitlines()
-    with patch.object(agent, 'keep_wider_racing_turn', record):
+    observe_car = patch.object(agent, 'racing_side_contacts', see_car) if include_car else nullcontext()
+    with patch.object(agent, 'keep_wider_racing_turn', record), observe_car:
         for wire, logged in zip(packets, turns, strict=True):
             packet, turn = json.loads(wire), json.loads(logged)
             catalog = packet.get(CATALOG, catalog)
             obs = SimpleNamespace(**restore(packet, catalog, photo))
             assert (obs.frame, packet['image']) == (turn['frame'], turn['image_sha256'])
             calls.clear()
+            cars.clear()
             action = policy.step(obs, catalog)
             actual = [action.tool, action.params]
             if verify_all or obs.frame != last:
