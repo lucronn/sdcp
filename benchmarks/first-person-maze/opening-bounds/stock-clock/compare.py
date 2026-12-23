@@ -48,10 +48,13 @@ def compare(folder, earlier_folder, archives):
 
 if __name__ == "__main__":
     cli = ArgumentParser(description=__doc__)
-    cli.add_argument("--archives", type=Path, default=HERE / "archives.json")
+    cli.add_argument("--study", type=Path, default=HERE)
+    cli.add_argument("--earlier", type=Path, default=EARLIER)
+    cli.add_argument("--archives", type=Path)
     cli.add_argument("--check", type=Path)
     args = cli.parse_args()
-    report = compare(HERE, EARLIER, json.loads(args.archives.read_bytes()))
+    archives = args.archives or args.study / "archives.json"
+    report = compare(args.study, args.earlier, json.loads(archives.read_bytes()))
     if args.check:
         assert report == json.loads(args.check.read_bytes())
         print("Both original host archives reproduce their full stock results.")

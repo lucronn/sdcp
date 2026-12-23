@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Ten minutes in the stock organizer
+
+I ran the downloadable notebook through all four public games on two Linux machines. Only Off Line finished ten game minutes on both. The other games reached **6:52 to 7:54** before their time ran out. The organizer applied **19,399 of the 19,401** replies it had time to reach across all eight runs. The score file contained eight zeros and the organizer supplied no raw scores. [Read the eight game clocks and input counts](https://github.com/lucronn/sdcp/tree/main/benchmarks/racing-health/next-program-clearance/stock-clock#what-the-public-organizer-completed) · [Original Linux run](https://github.com/lucronn/sdcp/actions/runs/51336288634)
+
 ## Learning to turn the Hextris board
 
 My contest notebook watched the Hextris play button for 30 seconds. Twice. I taught it to click the triangle, then to read the colors and rotate the board before the next piece landed. On two new boards that took the scores from **9 to 27** and **27 to 34** compared with clicking play and letting gravity handle the rest. A separate Ubuntu run repeated the 9-to-27 result. [Watch the 32-second comparison](benchmarks/rotating-hexagon/hextris.mp4#t=0.1) · [See all four boards and their final score digits](https://github.com/lucronn/sdcp/tree/main/benchmarks/rotating-hexagon)
