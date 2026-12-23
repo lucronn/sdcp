@@ -1,0 +1,9 @@
+# Three separate obstacles in the car’s path
+
+Changing one reply let each of three lives reach the two-minute finish on road 473280. Its first life scored 675, up from 218. The first qualifying reply came at 33.60 seconds. Every earlier first-life substitution either had the same crash time or crashed earlier. [All eight measured races](../first-results.json)
+
+The general notebook counts the separate orange obstacles already visible in the column the car will occupy after its queued steering. It counts only the part of the road the planner can reach. Two bands of orange need at least a car-length gap to count separately. If three encounters lie ahead and full health has been confirmed, the car keeps its usual collision penalty. This uses the camera and queued controls on any course. [Entrant change](planner.patch) · [Frozen notebooks](builds.json)
+
+Compare it with the selected release in paired Linux games on Z3, S, T, E, refill road A and previously unplayed seed 541409. Z3 must score better in its best life and crash fewer times; S, T, E and A must stay crash-free with at least their combined release score. On the new road require no extra crashes or loss of best score. Require complete native clocks. Preserve every attempt. Permit one repeat of any pair whose clock was the only uncertainty.
+
+If those checks pass, run all remaining roads in the 17-road qualification plus two additional unopened seeds, 841232 and 600198. The three new seeds were drawn in advance with Python Random(473280).sample(range(100000,1000000),3). Require at least the released combined best score and no extra crashes separately on the remaining familiar roads and on the three new roads together. Before promotion verify all original controls and pictures in the other three stock games, both ordinary Kaggle notebook save layouts, and the installed package suite. Retain the selected notebook if any required comparison fails.

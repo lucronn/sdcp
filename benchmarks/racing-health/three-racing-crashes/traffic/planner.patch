@@ -1,0 +1,33 @@
+--- a/agent.py
++++ b/agent.py
+@@ -643,0 +644,23 @@
++TRACK_PLAN_TICKS = 26
++
++
++def three_track_obstacles(boxes, contact, cadence, speed):
++    """Count separate pictured encounters in the car's committed column."""
++    if len(boxes) < 3 or speed <= 0:
++        return False
++    x, y, _ = contact
++    near = y + 8 - round(speed * cadence)
++    far = y - 8 - round(speed * (cadence + TRACK_PLAN_TICKS))
++    bands = sorted((top, bottom) for left, top, right, bottom in boxes
++                   if left <= x + 8 and right > x - 8 and bottom > far and top <= near)
++    separated = 0
++    last_bottom = None
++    for top, bottom in bands:
++        if last_bottom is None or top - last_bottom >= 16:
++            separated += 1
++            if separated == 3:
++                return True
++        last_bottom = bottom if last_bottom is None else max(bottom, last_bottom)
++    return False
++
++
+@@ -657 +680 @@
+-    horizon = 26
++    horizon = TRACK_PLAN_TICKS
+@@ -1207,0 +1231,3 @@
++    if contact is not None and three_track_obstacles(scroll.squares, contact, cadence, scroll_speed):
++        confirmed_full = False
++        contact = None
