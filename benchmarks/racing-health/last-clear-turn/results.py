@@ -32,7 +32,7 @@ def compare(root, players):
     sys.path[:0] = [str(players/'release'),str(players/'kit')]
     from agent import track_image
     from race_score import read_race_score
-    groups=audited_roads(root,read(HERE/'card-labels.json'),HERE,COURSES)
+    groups=audited_roads(root,read(HERE/'card-labels.json'),HERE,COURSES,host_files={'v':'recovered-host.json'})
     used = {row['release']['layout'] for row in read(HERE.parent/'refill-value/results.json')['roads'].values()}
     layouts = {name:row['release']['layout'] for name,row in groups.items()}
     familiar=('e','f','o','p','stock')

@@ -8,13 +8,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'successive-obstacl
 from cards import cards
 
 
-def audited_roads(root, labels, study, courses, roles=('release','trial')):
+def audited_roads(root, labels, study, courses, roles=('release','trial'), host_files=None):
     roads={}
     used=set()
     builds=read(study/'builds.json')
     for road,(seed,seconds,first) in courses.items():
         folder=root/road
-        host=read(folder/'host.json')
+        host=read(folder/(host_files or {}).get(road, 'host.json'))
         assert host['os']=='Linux' and host['machine']=='x86_64' and host['order'][0]==first
         assert host['stage']['verified_files']==102 and host['stage']['notebook']==builds['release']['notebook']
         pair=roads[road]={}

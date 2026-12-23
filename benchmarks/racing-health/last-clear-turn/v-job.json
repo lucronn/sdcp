@@ -1,0 +1,60 @@
+{
+  "id": 158389014887,
+  "run_id": 51275125660,
+  "name": "play (v)",
+  "labels": [
+    "ubuntu-24.04"
+  ],
+  "html_url": "https://github.com/lucronn/sdcp/actions/runs/51275125660/job/158389014887",
+  "conclusion": "failure",
+  "steps": [
+    {
+      "name": "Set up job",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run actions/checkout@v7",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run actions/setup-python@v6",
+      "conclusion": "success"
+    },
+    {
+      "name": "Install practice dependencies",
+      "conclusion": "success"
+    },
+    {
+      "name": "Play both registered entrants",
+      "conclusion": "failure"
+    },
+    {
+      "name": "Pack the original pictures, controls and score rows",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run actions/upload-artifact@v6",
+      "conclusion": "success"
+    },
+    {
+      "name": "Post Run actions/setup-python@v6",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "Post Run actions/checkout@v7",
+      "conclusion": "success"
+    },
+    {
+      "name": "Complete job",
+      "conclusion": "success"
+    }
+  ],
+  "log_sha256": "016e2b19315775a9bd9634d73dd43d6c2bac427c72990372f0579f5ed08e6cc7",
+  "log_excerpts": [
+    "2026-12-23T07:23:49.2845398Z Image: ubuntu-24.04",
+    "2026-12-23T07:23:51.6212091Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64",
+    "2026-12-23T07:29:20.3644670Z     book=practice['notebook_sha256'], layout=practice['racing_opening']['layout_sha256'])",
+    "2026-12-23T07:29:20.3645977Z TypeError: 'NoneType' object is not subscriptable",
+    "2026-12-23T07:29:20.4213490Z subprocess.CalledProcessError: Command '['/opt/hostedtoolcache/Python/3.12.16/x64/bin/python', '/home/runner/work/sdcp/sdcp/benchmarks/racing-health/last-clear-turn/study.py', PosixPath('/home/runner/work/_temp/recording'), 'v', '--audit', 'trial']' returned non-zero exit status 1."
+  ]
+}

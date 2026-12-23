@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The last clear turn on road S
+
+My racer saw a blue health refill and went for it. It crashed at **14.65 seconds**. I replayed the same road and changed one decision. Waiting at **14.20** bought **3.25 seconds** and raised the first-life score from **62 to 75**. By **14.40**, the best of nine directions bought a tenth of a second. [Watch the 34-second comparison](benchmarks/racing-health/last-clear-turn/last-clear-turn.mp4#t=0.1)
+
+I tried teaching the driver to pass up refills it couldn't reach. Over two minutes on road S, its best life fell from **585 to 311** and crashes went from **one to three**. The other eight Linux roads were exact ties, down to the steering and camera frames. I kept the released driver. [Nine road scorecards](https://github.com/lucronn/sdcp/blob/main/benchmarks/racing-health/last-clear-turn/results.json) · [Original recordings](https://github.com/lucronn/sdcp/releases/tag/racing-last-clear-turn) · [Ongoing work on road S](https://github.com/lucronn/sdcp/issues/156)
+
 ## Is another refill worth leaving the stripe?
 
 My racer gets points for staying on the stripe. At 77% health it used to leave the stripe for a refill. Now it stays put. At 42% health it still goes for the refill. On road E the revised driver scored **691**, up from **676** for the earlier refill reader. [Watch the 30-second comparison](benchmarks/racing-health/refill-value/refill-value.mp4#t=0.1)

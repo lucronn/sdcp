@@ -31,6 +31,23 @@ def save(path, value):
     path.write_text(json.dumps(value, indent=2) + '\n')
 
 
+def camera_opening(race, practice):
+    original = practice.get('racing_opening')
+    if original is not None:
+        return original
+
+    from practice_notebook import _racing_window
+
+    turns = [json.loads(line) for line in (race/'turns.jsonl').read_bytes().splitlines()]
+    # Keep the original 16-frame stride, clock, scoreboard and obstacle checks.
+    # The retained opening ends at frame 240. Stop at the first qualifying sample.
+    for last in range(124, 241, 16):
+        opening = _racing_window(race, turns, tuple(range(12, last + 1, 16)))
+        if opening is not None:
+            return opening
+    raise ValueError(f'No distinguishable racing layout in the retained opening of {race.name}')
+
+
 def role_report(root, road, role, *, audit=False, study=STUDY, courses=COURSES):
     sys.path[:0] = [str(root/role), str(root/'kit')]
     race = root/(road+'-'+role)
@@ -49,7 +66,7 @@ def role_report(root, road, role, *, audit=False, study=STUDY, courses=COURSES):
         crashes=len(replay['native_crashes']), crash_frames=[r['frame'] for r in replay['native_crashes']],
         final=cards['ongoing_score'], hud_best=cards['best_visible'], printed_scores=cards['completed_scores'],
         life_hud_peaks=cards['completed_hud_peaks'], raw=replay['raw'], saved=replay['saved'],
-        book=practice['notebook_sha256'], layout=practice['racing_opening']['layout_sha256'])
+        book=practice['notebook_sha256'], layout=camera_opening(race, practice)['layout_sha256'])
     if audit:
         row['complete'] = replay['complete']
         row['decision_grid'] = practice['decision_grid']
