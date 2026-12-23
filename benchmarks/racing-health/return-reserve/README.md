@@ -19,9 +19,13 @@ From the first possible effect of the change through the last picture before the
 
 I also changed one request at a time in complete Linux games. Waiting at 6.00 seconds changed 16 pictures. Every picture from 7.10 onward matched the release again, including its 62-point first life. Waiting only at 11.40 scored **57** and crashed at **13.35**. Both cars subsequently crossed a pictured blue square and gained visible health at 12.20. Neither isolated wait reproduced the general trial's 84-point first life. [Steering histories and native prefixes](results.json) · [Refill observations](pickup.json)
 
+## Two crash-free finishes on T
+
+Changing just the first reply at 26.20 seconds and keeping the release afterward scored **654**. Keeping the released reply and switching to the trial afterward scored **662**. Both finished their full two minutes crash-free. [Four-way camera comparison](t-switches.md) · [Final photographed scores](t-cards.png)
+
 ## Reproduction
 
-Use Python 3.12, the [practice dependencies](../../submission-output/public-roster/owned-reader/arm-linux/requirements.txt), libjpeg, a C compiler, patch and zstd. From this directory, use a fresh output path. The verifier downloads the raw recordings, checks their hashes, rebuilds both general notebooks and both diagnostics, and independently replays the scores, clocks and decisions. [Installed suite](installed-tests.txt) · [Two further experiments on road T](t-switches.md)
+Use Python 3.12, the [practice dependencies](../../submission-output/public-roster/owned-reader/arm-linux/requirements.txt), libjpeg, a C compiler, patch and zstd. From this directory, use a fresh output path. The verifier downloads the raw recordings, checks their hashes, rebuilds both general notebooks and all four diagnostics, and independently replays the scores, clocks and decisions. [Installed suite](installed-tests.txt) · [Two further experiments on road T](t-switches.md)
 
 ```sh
 python reproduce.py /tmp/sdcp-return-reserve

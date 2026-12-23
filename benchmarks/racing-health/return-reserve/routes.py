@@ -10,14 +10,14 @@ from pair import read,save
 from single import selected
 
 
-def compare(race,players):
+def compare(race,players,decisions):
     sys.path[:0]=[str(players/'trial'),str(players/'kit'),str(HERE.parent/'pictured-car-center')]
     import agent
     from score_ink import recorded_plan
     actual_cost=agent.racing_detour_ticks
     native_route=agent.footprint_route
     result={}
-    for case,choice in selected().items():
+    for case,choice in decisions.items():
         result[case]={}
         for role in ('release','trial'):
             fact=dict(frame=choice['frame'],image=choice['image'],tool=choice[role][0],params=choice[role][1])
@@ -54,8 +54,10 @@ def compare(race,players):
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('race',type=Path);p.add_argument('players',type=Path)
-    p.add_argument('--check',action='store_true');a=p.parse_args()
-    data=compare(a.race.resolve(),a.players.resolve())
-    if a.check:assert data==read(HERE/'routes.json')
-    else:save(HERE/'routes.json',data)
+    p.add_argument('--check',action='store_true');p.add_argument('--road-t',action='store_true');a=p.parse_args()
+    decisions={'first':read(HERE/'archived.json')['t']['first']} if a.road_t else selected()
+    data=compare(a.race.resolve(),a.players.resolve(),decisions)
+    target=HERE/('t-routes.json' if a.road_t else 'routes.json')
+    if a.check:assert data==read(target)
+    else:save(target,data)
     print({case:{k:(v['over_budget_ticks'],v['refill_ticks']) for k,v in pair.items()} for case,pair in data.items()})

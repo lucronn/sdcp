@@ -36,6 +36,15 @@ def fresh(root,players):
     run(HERE/'pickup.py',root/'linux/s/s-release',root/'moves/departure/s-player',players,'--check')
 
 
+def crossed_t(root,players):
+    folder=root/'t-switches';folder.mkdir()
+    manifest=read(HERE/'t-archives.json')
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        list(pool.map(lambda case:restore(folder,case,manifest[case]),('first-only','after-first')))
+    run(HERE/'routes.py',root/'linux/t/t-release',players,'--road-t','--check')
+    run(HERE/'t_assess.py',root,players,'--check')
+
+
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('root',type=Path);p.add_argument('--previous',type=Path)
@@ -49,3 +58,4 @@ if __name__=='__main__':
         players/'trial',players/'kit',HERE)
     historical(root,players,a.previous.resolve() if a.previous else None)
     fresh(root,players)
+    crossed_t(root,players)
