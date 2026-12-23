@@ -7,6 +7,7 @@ on:
       - '.github/workflows/verify-exchange-racing-reply.yml'
       - 'benchmarks/racing-health/recovery-reply-exchange/**'
       - 'benchmarks/racing-health/opening-up-tick/**'
+      - 'benchmarks/racing-health/delayed-right-tick/**'
 permissions:
   contents: read
 jobs:
@@ -14,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        study: [recovery-reply-exchange, opening-up-tick]
+        study: [recovery-reply-exchange, opening-up-tick, delayed-right-tick]
     env:
       SDCP_RACING_EXCHANGE: ${{ matrix.study }}
     runs-on: ubuntu-24.04
@@ -27,6 +28,9 @@ jobs:
             /benchmarks/racing-health/previous-car-fill/
             /benchmarks/racing-health/recovery-reply-exchange/
             /benchmarks/racing-health/opening-up-tick/
+            /benchmarks/racing-health/delayed-right-tick/
+            /benchmarks/racing-health/keep-turn-direction/
+            /benchmarks/racing-health/turn-timing/courses.json
             /benchmarks/racing-health/racing-side-clearance/
             /benchmarks/racing-health/right-turn-clearance/
             /benchmarks/racing-health/camera-road-horizon/package.json
@@ -65,3 +69,6 @@ jobs:
       - name: Check the two measured obstacle footprints
         if: matrix.study == 'opening-up-tick'
         run: python benchmarks/racing-health/opening-up-tick/pictured_turn.py "$RUNNER_TEMP/one-reply/originals/primary/o/o-trial" "$RUNNER_TEMP/one-reply/players" --check
+      - name: Check the next turn after matching the opening press
+        if: matrix.study == 'delayed-right-tick'
+        run: python benchmarks/racing-health/delayed-right-tick/later_turn.py "$RUNNER_TEMP/one-reply" --check

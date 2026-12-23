@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Did a 50 ms delay cost 301 points?
+
+I gave each driver the other’s first right press. The release scored **661** either way. The trial scored **360** and crashed at **57.10 seconds** either way. With the same opening press, both saw the same road at **17.40 seconds**. One steered up. The other held right. [Watch the four-run comparison](benchmarks/racing-health/delayed-right-tick/right-press.mp4#t=0.1) · [Measurement and original cameras](https://github.com/lucronn/sdcp/tree/main/benchmarks/racing-health/delayed-right-tick)
+
 ## The road that went from 21 crashes to zero
 
 My released driver scored **32 points and crashed 21 times** on one road. I gave the car more room around obstacles while keeping its planned left and right turns in order. It scored **691 without a crash** on the same road. Across 13 familiar roads, crashes fell from **23 to 1**. [Watch the two drivers on the same roads](benchmarks/racing-health/keep-turn-direction/roads.mp4#t=0.1)

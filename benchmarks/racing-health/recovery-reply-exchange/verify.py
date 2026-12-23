@@ -1,5 +1,6 @@
 """Rebuild the two drivers and replay every archived camera and accepted reply."""
 import argparse
+import os
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import shutil
@@ -59,12 +60,15 @@ def verify(root):
     pins = {case:pin(root,players,case) for case in CASES}
     previous = root/'originals'
     previous.mkdir()
+    parent_runner = PARENTS.parent / SUITE['parent_runner'] if 'parent_runner' in SUITE else PARENTS / 'courses.py'
+    if 'parent_runner' in SUITE:
+        os.environ['SDCP_CLEARANCE_STUDY'] = PARENTS.name
     original_archives = read(PARENTS/'archives.json')
     items = []
     for road,(group,_) in ROADS.items():
         dest = previous/group
         dest.mkdir(exist_ok=True)
-        items.append((original_archives[group][road],dest,road,players,PARENTS/'courses.py'))
+        items.append((original_archives[group][road],dest,road,players,parent_runner))
     for group, rows in captures.items():
         items.extend((row,root/group,case,pins[case],SCRIPTS/'exchange.py') for case,row in rows.items())
     def one(item):

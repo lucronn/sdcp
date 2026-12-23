@@ -4,6 +4,8 @@
 
 [Watch one contest notebook play all four public games](https://lucronn.github.io/sdcp/#milestone-one-notebook-four-public-games) · [Download the selected contest notebook](https://github.com/lucronn/sdcp/releases/download/exact-puzzle-thumbnail/sdcp-contest.ipynb) · [Current release qualification](benchmarks/rotating-hexagon/thumbnail/) · [Previous release's full-length practice results](benchmarks/racing-health/next-program-clearance/stock-clock/) · [Notebook releases](https://github.com/lucronn/sdcp/releases)
 
+**One steering press, 50 ms apart.** I swapped the opening press. The released driver scored 661 both ways. The trial scored 360 and crashed at the same instant both ways. Their next steering difference came at 17.40 seconds. [Watch the four runs](https://lucronn.github.io/sdcp/#replay-dc509d682a3769bf)
+
 **A wider turn in Off Line.** One road went from 21 crashes to a clean finish. The trial lost 395 points across eight new roads, so I kept the existing contest download. [Watch the winning and losing roads](https://lucronn.github.io/sdcp/#replay-feaeadf645d12a6b) · [All 21 pairs](benchmarks/racing-health/keep-turn-direction/)
 
 **Reading the same Hextris board with less CPU.** The two notebooks made 299 identical decisions on a fresh board. Median CPU per decision went from 2.37 to 1.99 ms. [Watch the April game](https://lucronn.github.io/sdcp/#replay-e5e1d73e4208bbf6)
