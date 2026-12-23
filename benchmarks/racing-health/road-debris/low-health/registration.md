@@ -1,0 +1,9 @@
+# Recognize the 648-point steering decision without a frame number
+
+At 18.80 seconds the experimental racer was off stripe with about 11% pictured health. Its queued steering still left it off stripe. Every apparent refill outside its body lacked a solid interior. The input obtained by filtering debris at that one moment produced a complete crash-free 648-point race. [Source camera and exact inputs](../choices.json) · [Original race](https://github.com/lucronn/sdcp/actions/runs/51284812759)
+
+Start with the general 662-point driver. Clean the planning maps only if the car measures at most two full rows of color out of thirteen, is off stripe, will still be off stripe after its existing keys, and can see loose refill-colored pixels outside its body but no solid refill. The decision uses no seed, clock, known picture or previously observed outcome. [Frozen release and trial](builds.json) · [Implementation](low-health.patch)
+
+Compare with the selected release in fresh Linux pairs on S, T, F, standard, W and X. Every first attempt counts. Require complete clocks, crash-free S and T, at least the released best life on S and a better best life on T. Require crash-free F and standard with no lower combined score, and no extra crashes or lower combined score on W and X. A missing-clock pair can be repeated once if its clock was the only uncertainty. Keep both attempts.
+
+If the primary comparison passes, run all eight remaining preceding roads E, O, P, Q, R, U, V and Y, plus three previously unplayed seeds 912898, 614149 and 473280. These are the first three draws from Python Random(648662).sample(range(100000,1000000),3). Require no extra crashes and no lower combined best-life score separately on the older group and the new group. Before selection, compare all original controls, cameras and pictured outcomes on the three other stock games, exercise both ordinary notebook save layouts, and pass the installed package tests.

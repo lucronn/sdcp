@@ -1,0 +1,36 @@
+--- a/agent.py
++++ b/agent.py
+@@ -1092,0 +1093,23 @@
++def solid_racing_marks(mask):
++    """Keep the original pixels near a solid interior of a pictured road object."""
++    solid = mask.filter(ImageFilter.BoxBlur(2)).point([0] * 255 + [255])
++    supported = solid.filter(ImageFilter.BoxBlur(3)).point([0] + [255] * 255)
++    return ImageChops.darker(mask, supported)
++
++
++def stranded_in_racing_debris(pickups, player, line, obs):
++    """Check for a low-health car still off stripe after its committed steering."""
++    x, y, health = player
++    if health > 2 / 13:
++        return False
++    center = scoring_stripe_center(line)
++    if center is None or abs(x - center) <= 7:
++        return False
++    queued_x = min(247, max(8, x + pending_track_motion(obs, obs.info['grid_frames'])))
++    if abs(queued_x - center) <= 7:
++        return False
++    outside = pickups.copy()
++    outside.paste(0, (x - 8, y - 8, x + 9, y + 9))
++    return outside.getbbox() is not None and solid_racing_marks(outside).getbbox() is None
++
++
+@@ -1101,3 +1124 @@
+-    solid = neighborhood.filter(ImageFilter.BoxBlur(2)).point([0] * 255 + [255])
+-    supported = solid.filter(ImageFilter.BoxBlur(3)).point([0] + [255] * 255)
+-    marked = ImageChops.darker(neighborhood, supported)
++    marked = solid_racing_marks(neighborhood)
+@@ -1181,0 +1203,4 @@
++    if stranded_in_racing_debris(pickups, player, line, obs):
++        fringe = solid_racing_marks(fringe)
++        hazards = solid_racing_marks(hazards)
++        pickups = solid_racing_marks(pickups)
