@@ -43,7 +43,7 @@ def compare(root, course="fixed_depth", entrants=None):
         row = assess_run(root / name, ids, grid)
         if row["first"]["board"].count("B") != 2 or row["first"]["board"].count("W") != 2:
             raise ValueError("The opening count does not match its four pictured discs")
-        results[name] = dict(row, review_grid=grid)
+        results[name] = dict(row, review_grid=list(grid))
     starts = [(row["seed"], row["first"]["image"]) for row in results.values()]
     if len(set(starts)) != 1:
         raise ValueError("Entrants received different seeds or opening images")

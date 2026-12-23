@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## From 8–56 to 31–33 against the same Reversi opponent
+
+The previous player usually looked three moves ahead. The revised player examined six to ten moves ahead on the same recorded decisions when it had a choice. On the Mac it turned a **48-disc loss into a two-disc loss** on the same opening. Both rounds finished, all 60 moves in each matched the screen, and both players answered all 299 scheduled decisions. [Watch the two rounds side by side](benchmarks/disc-placement/fixed-depth/lookahead/playing-deeper.mp4) · [Decisions, source and tested notebook](benchmarks/disc-placement/fixed-depth/lookahead/)
+
 ## Finishing a game against the second Reversi opponent
 
 The released notebook stayed at **2–2**. The practice notebook played the same opening, made **29 legal placements** and lost **8–56** in 24.4 game seconds. I checked all 60 moves against the recorded board. Both notebooks answered all 299 scheduled decisions on the Mac. [Watch both boards](benchmarks/disc-placement/fixed-depth/second-opponent.mp4) · [Scorecards and original cameras](benchmarks/disc-placement/fixed-depth/)

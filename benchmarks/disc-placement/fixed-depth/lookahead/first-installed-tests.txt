@@ -1,0 +1,15 @@
+/Users/dull/Projects/generalist-gaming-agent/runs/reversi-independent-opponent-20261223/lookahead/portable/installed/line_board.py:94: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  return sum(patch.getdata()) / (9 * 255)
+........................................................................................................................................................................................................................................F...........................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................
+======================================================================
+FAIL: test_selects_available_corner_in_tactical_position (test_disc_board.TestDiscBoard.test_selects_available_corner_in_tactical_position)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/dull/Projects/generalist-gaming-agent/runs/reversi-independent-opponent-20261223/lookahead/portable/installed/tests/test_disc_board.py", line 56, in test_selects_available_corner_in_tactical_position
+    self.assertEqual(choose(own, other), 1)
+AssertionError: 1048576 != 1
+
+----------------------------------------------------------------------
+Ran 772 tests in 9.238s
+
+FAILED (failures=1)

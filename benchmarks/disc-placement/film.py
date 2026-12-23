@@ -36,16 +36,25 @@ def camera(track,frame,grid=GRIDS['full_window']):
     return Image.open(BytesIO(raw)).convert('RGB'),cells(raw,grid)
 
 
-def film(root,output,report,fixed_depth=False):
+def film(root,output,report,fixed_depth=False,lookahead=False):
     data=json.loads(report.read_bytes())
-    if fixed_depth:
+    labels=('Released contest player','Revised board reader')
+    final_label='Terminal board'
+    if fixed_depth or lookahead:
         release,trial=track(root/'release'),track(root/'trial')
         result=data['trial']
-        grid=GRIDS['development']
+        grid=result.get('review_grid', GRIDS['development'])
         heading='A second Reversi opponent'
         subtitle='Same opening. The computer playing white searches eight moves ahead.'
         speed=2
         end_frame=result['last']['frame'] if result['terminal'] else trial[0][-1]
+        if lookahead:
+            heading='What changes when black looks further ahead?'
+            subtitle='Same opponent, opening and game clock. Both players are black.'
+            labels=('Previous practice player','Deeper search')
+            if data['release']['terminal']:
+                end_frame=max(end_frame,data['release']['last']['frame'])
+                final_label='Both games ended'
         playing_ticks=(end_frame+2*speed-1)//(2*speed)
         total_ticks=playing_ticks+30
     else:
@@ -71,14 +80,15 @@ def film(root,output,report,fixed_depth=False):
             d.text((30,17),heading,font=title,fill='#172c25')
             d.text((31,68),subtitle,font=normal,fill='#38544a')
             label=f'{speed}× replay' if tick<playing_ticks else 'Last camera frame'
-            if fixed_depth and result['terminal'] and tick>=playing_ticks:
-                label='Terminal board'
+            if (fixed_depth or lookahead) and result['terminal'] and tick>=playing_ticks:
+                label=final_label
             d.text((1168,68),f'{label}   {frame/20:.2f} s',anchor='rt',font=normal,fill='#38544a')
-            for i,(tr,entrant) in enumerate(((release,'Released contest player'),(trial,'Revised board reader'))):
+            for i,(tr,entrant) in enumerate(zip((release,trial),labels)):
                 left=30+588*i
                 im,board=camera(tr,frame,grid)
-                if fixed_depth:
-                    im=im.crop((224,82,676,534))
+                if fixed_depth or lookahead:
+                    gx,gy,pitch=grid
+                    im=im.crop((gx-18,gy-18,gx+8*pitch+18,gy+8*pitch+18))
                 pic=ImageOps.contain(im,(558,511),Image.Resampling.LANCZOS)
                 d.text((left,111),entrant,font=name,fill='#172c25')
                 d.rectangle((left,151,left+557,662),fill='#333c39')
@@ -95,5 +105,6 @@ if __name__=='__main__':
     for arg in ('root','output','report'):
         cli.add_argument(arg,type=Path)
     cli.add_argument('--fixed-depth',action='store_true',help='Use the second-opponent camera and scorecard')
+    cli.add_argument('--lookahead',action='store_true',help='Compare the two practice planners on the same board')
     args=cli.parse_args()
-    film(args.root,args.output,args.report,args.fixed_depth)
+    film(args.root,args.output,args.report,args.fixed_depth,args.lookahead)
