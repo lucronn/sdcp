@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## How much of the road can the racer see?
+
+On Z3 the new racer scored **675 with 0 crashes**, against **218 with 3 crashes**. It could see its whole plan on that turn. On V the road ran out of view after 17 of 26 ticks. Both notebooks scored 662 on T and 678 on V. [Watch the 33-second comparison](benchmarks/racing-health/camera-road-horizon/horizon.mp4#t=0.1)
+
+Across 30 practice roads the new notebook scored **18,609** against **18,152**, adding up the best life on each road. Crashes went from **6 to 3**. Both scored **5,007** across the eight unopened roads, with 2 crashes apiece. I selected the camera-horizon notebook for the contest. [All 30 road scores and cameras](https://github.com/lucronn/sdcp/tree/main/benchmarks/racing-health/camera-road-horizon)
+
 ## Can the racer see a gap worth keeping?
 
 On Z3 the revised racer scored **675 with 0 crashes**. The selected racer scored **218 with 3 crashes**. Both scored **662 on T**. It checks whether the car can pass the next two obstacles and still earn points. [Watch the 20-second comparison](benchmarks/racing-health/three-racing-crashes/traffic/crossings/crossings.mp4#t=0.1)
