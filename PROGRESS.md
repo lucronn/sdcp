@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Two minutes at the Hextris board
+
+My puzzle player was losing **9 to 27** at the 30-second mark. Two minutes told a different story. It finished August with **2,466 points against 553** and October with **1,414 against 25**. The control clicked play and let the pieces fall. The player read their colors and turned the board. In October it was still playing when the clock stopped. [Watch both games side by side](benchmarks/rotating-hexagon/contest/two-minutes.mp4#t=0.1)
+
+On the four public contest games the same notebook matched all **596 decisions and 2,384 pictures** across four 30-second openings. It also reproduced every move on 46 recorded roads. [Original scores, notebooks and cameras](https://github.com/lucronn/sdcp/tree/main/benchmarks/rotating-hexagon/contest)
+
 ## Ten minutes in the stock organizer
 
 I ran the downloadable notebook through all four public games on two Linux machines. Only Off Line finished ten game minutes on both. The other games reached **6:52 to 7:54** before their time ran out. The organizer applied **19,399 of the 19,401** replies it had time to reach across all eight runs. The score file contained eight zeros and the organizer supplied no raw scores. [Read the eight game clocks and input counts](https://github.com/lucronn/sdcp/tree/main/benchmarks/racing-health/next-program-clearance/stock-clock#what-the-public-organizer-completed) · [Original Linux run](https://github.com/lucronn/sdcp/actions/runs/51336288634)

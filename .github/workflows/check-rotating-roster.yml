@@ -1,0 +1,35 @@
+name: Reproduce the long puzzle scores and four public organizer pairs
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/check-rotating-roster.yml'
+      - 'benchmarks/rotating-hexagon/contest/measure.py'
+      - 'benchmarks/rotating-hexagon/contest/selection.py'
+      - 'benchmarks/rotating-hexagon/contest/verify.py'
+      - 'benchmarks/rotating-hexagon/contest/scores.json'
+      - 'benchmarks/rotating-hexagon/contest/results.json'
+      - 'benchmarks/rotating-hexagon/contest/archives.json'
+      - 'benchmarks/rotating-hexagon/contest/qualification.json'
+permissions:
+  contents: read
+jobs:
+  scorecards:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /benchmarks/rotating-hexagon/
+            /benchmarks/racing-health/visible-lookahead/race_archives.py
+            /benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install the original scoring dependencies
+        run: python -m pip install -r benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
+      - name: Read every original frame index, control and score receipt
+        run: python -u benchmarks/rotating-hexagon/contest/verify.py "$RUNNER_TEMP/roster"
