@@ -24,9 +24,9 @@ def rebuild(source, book, identity, helpers):
     )
 
 
-def replay(downloads, root, kit, manifest):
-    builds = read(HERE / "builds.json")
-    helpers = read(HERE / "package.json")["native_helpers"]
+def replay(downloads, root, kit, manifest, *, study=HERE):
+    builds = read(study / "builds.json")
+    helpers = read(study / "package.json")["native_helpers"]
     players = root / "rebuilt-players"
     players.mkdir()
     trial = players / "trial"
@@ -35,7 +35,7 @@ def replay(downloads, root, kit, manifest):
         archive.extractall(trial, filter="data")
     shutil.copytree(trial, original)
     subprocess.run(
-        ["patch", "-R", "-p1", "-i", HERE / "planner.patch"], cwd=original, check=True
+        ["patch", "-R", "-p1", "-i", study / "planner.patch"], cwd=original, check=True
     )
     for role, identity in builds.items():
         rebuild(players / role, players / (role + ".ipynb"), identity, helpers)
@@ -51,13 +51,13 @@ def replay(downloads, root, kit, manifest):
             subprocess.run(
                 [
                     sys.executable,
-                    HERE.parent / "racing-side-clearance/courses.py",
+                    study.parent / "racing-side-clearance/courses.py",
                     folder,
                     name,
                     "--audit",
                     role,
                 ],
-                env={**os.environ, "SDCP_CLEARANCE_STUDY": HERE.name},
+                env={**os.environ, "SDCP_CLEARANCE_STUDY": study.name},
                 check=True,
             )
             assert read(audit_file) == previously

@@ -1,5 +1,43 @@
 # Can the camera recognize both refills before the car turns?
 
+The selected car crashed at **44.05 seconds with 233 points** on its first life. The new driver saw two blue refills, steered through both **0.20 seconds apart**, and finished the two-minute practice race with **639 points**. It chose the route from the game pictures. Its 599 replies and 2,396 camera frames matched the earlier successful experiment.
+
+On **16 fresh roads**, both notebooks made all **9,584** steering decisions identically. All **38,336** camera frames matched. Each scored **9,129** combined best-life points and crashed **14** times. The previous notebook remains the contest download.
+
+After the health and motion checks, the candidate recognized two moving squares on **3** fresh-road decision pictures from the selected driver. During its own native drives the candidate started **0** two-refill trips.
+
+The gateway recorded **9,796** matching requests before any steering divergence. Median round-trip time was **5.82 ms** for the selected notebook and **5.83 ms** for the candidate. The 95th percentiles were 7.11 and 7.02 ms. Across the panel, the 5 replies that used the two-refill planner took a median 4.82 ms and a maximum 25.88 ms.
+
+Both notebooks matched all **596** decisions and decision pictures across the four stock Mac openings. The three other public games on Ubuntu matched **447** replies and **1,788** pictures. Both save layouts produced the expected result, and the rebuilt candidate passed **762 tests**.
+
+[Watch the 37-second comparison](paired-trip.mp4) · [All measurements](results.json) · [Scorecards](scorecards.png) · [Stock games and saves](stock.json) · [Release decision](qualification.json) · [Original cameras and notebook](https://github.com/lucronn/sdcp/releases/tag/racing-paired-refill-route)
+
+## Measured roads
+
+Every original pair delivered all 599 replies and 2,396 pictures for each notebook.
+
+| Practice road | Previous best | Candidate best | Previous crashes | Candidate crashes | Different controls |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 563074 (original) | 241 | 639 | 2 | 0 | 259 |
+| 749005 | 449 | 449 | 1 | 1 | 0 |
+| 813370 | 287 | 287 | 2 | 2 | 0 |
+| 545617 | 218 | 218 | 3 | 3 | 0 |
+| 248582 | 695 | 695 | 0 | 0 | 0 |
+| 103941 | 662 | 662 | 0 | 0 | 0 |
+| 966723 | 689 | 689 | 0 | 0 | 0 |
+| 175961 | 679 | 679 | 0 | 0 | 0 |
+| 714254 | 661 | 661 | 0 | 0 | 0 |
+| 181826 | 680 | 680 | 0 | 0 | 0 |
+| 622887 | 689 | 689 | 0 | 0 | 0 |
+| 585827 | 659 | 659 | 0 | 0 | 0 |
+| 926041 | 663 | 663 | 0 | 0 | 0 |
+| 365615 | 688 | 688 | 0 | 0 | 0 |
+| 507116 | 97 | 97 | 8 | 8 | 0 |
+| 851274 | 660 | 660 | 0 | 0 | 0 |
+| 106082 | 653 | 653 | 0 | 0 | 0 |
+
+## Archive work before the native trial
+
 The screen test found **five decisions under the existing allowance** among **4,792** in the eight prior Off Line races. All five were on road 563074, across the two approaches where the native practice experiment collected two refills. They occurred at 42.60, 42.80, 86.60, 86.80 and 87.00 seconds. The other seven roads contained visible pairs, but none passed all the checks. These are archived decisions; the [paired native drives](../refill-reach/) establish the pickup and score results on the original road. [Full screen measurements](exposures.json) · [Development issue](https://github.com/lucronn/sdcp/issues/172)
 
 The test looks for two compact blue shapes with solid four-by-four centers. Their horizontal extents must intersect, both must be outside reach from the stripe, and their separation must permit two contacts close together. It matches the leading square's movement against the previous camera and checks that at least two orange marks support the measured scroll. A newly entering square may appear at the top. It then checks the car's queued moves, the old trip allowance, visible orange pixels, and a route to the second square that also crosses the first within its budget. The first contact must come no more than four ticks before the second. The screen counts 90 matching pair observations before checking the budget and path.
@@ -36,3 +74,17 @@ To reproduce the return-camera measurements, use the output directory from the [
 python return_cameras.py /path/to/refill-rebuild ../refill-reach /path/to/pins/control/player /path/to/organizer-kit return-cameras.json --check
 python replan.py /path/to/refill-rebuild ../refill-reach /path/to/pins/control/player /path/to/organizer-kit replanned.json --check
 ```
+
+
+## Reproduce the native comparison
+
+Download the original archives, use Python 3.12 or newer with the public organizer kit and practice dependencies, and supply a new output directory. This rebuilds both frozen notebooks, checks every archive digest, and replays each participant on its recorded inputs before recalculating the published scores.
+
+```sh
+gh release download racing-paired-refill-route -R lucronn/sdcp --dir /tmp/refill-assets
+python pair_results.py /tmp/refill-rebuilt /path/to/organizer-kit --restore /tmp/refill-assets
+```
+
+## The road with eight crashes
+
+On road 507116, both cars crashed 8 times. On 2 lives, the energy gauge showed zero filled rows throughout the last three seconds we measured. On two other lives, it still showed nine rows one second before the crash. The next test will compare those approaches. [Last car pictures and fill readings](fresh-crash-cameras.json) · [Reproduce the readings](crash_cameras.py)

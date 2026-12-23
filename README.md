@@ -6,6 +6,8 @@
 
 Running practice locally? [Sync your workspace to the selected notebook](benchmarks/submission-output/selected-notebook/).
 
+**The racer recognized both refills and finished with 639 points.** All 16 fresh roads tied. The previous notebook remains the contest download. [Watch the original and candidate](https://lucronn.github.io/sdcp/#replay-9ed592aded50a5dd) · [Scores and timing](benchmarks/racing-health/paired-refill-route/)
+
 **One sideways tick took the racer from two crashes to none.** The car went from 250 to 680 points on a road it had seen. On eight new roads, one improved from 393 to 655 and seven tied. [Watch both clean finishes](https://lucronn.github.io/sdcp/#replay-ce1547581c3ae368) · [Scores and public-game checks](benchmarks/racing-health/before-the-descent/)
 
 **The turn bought 0.20 seconds. The next life reached 468 points.** The earlier right turn cost one point on the life I changed. The car then finished the two-minute practice race with just one crash. The unchanged driver crashed twice and peaked at 250. Moving left earlier on the second life made no difference to its score or crash time. [Watch the side-by-side](https://lucronn.github.io/sdcp/#replay-ab6cc328cd74e9e1) · [Scores and original races](benchmarks/racing-health/sideways-before-crash/)

@@ -2,11 +2,11 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
-## The racer now recognizes the two refills from the screen
+## The racer recognized both refills and finished with 639 points
 
-I gave the contest driver the same pictures as the 639-point practice run. It chose **all 599 moves** from that run, including the five replies that steered through both refills. The same code left all seven other recorded roads unchanged. The rebuilt notebook passed **762 tests**. [Watch the original two-refill run](benchmarks/racing-health/refill-reach/refill.mp4) · [Recorded decisions](benchmarks/racing-health/paired-refill-route/frozen.json)
+The selected car crashed at **44.05 seconds with 233 points** on its first life. The new driver saw two blue refills, steered through both **0.20 seconds apart**, and finished the two-minute practice race with **639 points**. It chose the route from the game pictures. Its 599 replies and 2,396 camera frames matched the earlier successful experiment. [Watch both native runs](benchmarks/racing-health/paired-refill-route/paired-trip.mp4#t=0.1)
 
-The two notebooks are now driving the original road and **16 fresh roads** on Ubuntu. I registered those roads before play. A new road has to improve before I replace the current download. [Watch the comparison run](https://github.com/lucronn/sdcp/actions/runs/51446248622) · [Rules and frozen notebooks](benchmarks/racing-health/paired-refill-route/) · [Development issue](https://github.com/lucronn/sdcp/issues/172)
+On **16 fresh roads**, both notebooks made all **9,584** steering decisions identically. All **38,336** camera frames matched. Each scored **9,129** combined best-life points and crashed **14** times. The previous notebook remains the contest download. [Scores, pickup pictures and callback times](benchmarks/racing-health/paired-refill-route/) · [Recorded races and notebooks](https://github.com/lucronn/sdcp/releases/tag/racing-paired-refill-route) · [Development issue](https://github.com/lucronn/sdcp/issues/172)
 
 ## Two refills 0.20 seconds apart kept the racing car alive
 

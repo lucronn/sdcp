@@ -1,10 +1,11 @@
 """Replay complete organizer packets and separate actual two-refill replies from ordinary moves."""
 
-from argparse import ArgumentParser
-from hashlib import sha256
 import json
-from pathlib import Path
 import sys
+from argparse import ArgumentParser
+from contextlib import ExitStack
+from hashlib import sha256
+from pathlib import Path
 from unittest.mock import patch
 
 HERE = Path(__file__).resolve().parent
@@ -16,30 +17,52 @@ def read(path):
     return json.loads(path.read_bytes())
 
 
-def scan(race, agent, *, exact, diagnostic=()):
+def scan(race, agent, *, exact, diagnostic=(), detail=False):
     driver = agent.Agent()
     events = []
     differences = []
     catalog = None
     original = agent.paired_refill_directions
+    match_pair = agent.moving_refill_pair
+    photographed = []
+    pair_tests = 0
+
+    def observed_pair(*args):
+        nonlocal pair_tests
+        pair_tests += 1
+        pair = match_pair(*args)
+        if pair:
+            photographed.append(obs.frame)
+        return pair
 
     def watched(scroll, prior, colors, fringe, player, obs, speed):
         continued = scroll.refill_trip is not None
         reply = original(scroll, prior, colors, fringe, player, obs, speed)
         if reply is not None:
             events.append(
-                dict(
-                    frame=obs.frame,
-                    image=sha256(obs.image).hexdigest(),
-                    continued=continued,
-                    car=list(player),
-                    speed=speed,
-                    directions=list(reply),
-                )
+                {
+                    "frame": obs.frame,
+                    "image": sha256(obs.image).hexdigest(),
+                    "continued": continued,
+                    "car": list(player),
+                    "speed": speed,
+                    "directions": list(reply),
+                }
             )
+            if detail and not continued:
+                stripe = agent.scoring_stripe_center(colors.line)
+                boxes = match_pair(
+                    colors.pickups, prior[3], speed, obs.info["grid_frames"], stripe
+                )
+                events[-1]["squares"] = [list(box) for box in boxes]
         return reply
 
-    with patch.object(agent, "paired_refill_directions", watched):
+    with ExitStack() as stack:
+        stack.enter_context(patch.object(agent, "paired_refill_directions", watched))
+        if detail:
+            stack.enter_context(
+                patch.object(agent, "moving_refill_pair", observed_pair)
+            )
         turns = map(json.loads, (race / "turns.jsonl").read_bytes().splitlines())
         for (row, unpack), turn in zip(load_packets(race), turns, strict=True):
             obs = unpack()
@@ -55,13 +78,17 @@ def scan(race, agent, *, exact, diagnostic=()):
     assert receipt["steps"] == 599
     if exact:
         assert not differences, (race, differences)
-    return dict(
-        seed=receipt["practice_racing_layout"]["seed"],
-        notebook=receipt["notebook_sha256"],
-        decisions=receipt["steps"],
-        events=events,
-        different=differences,
-    )
+    result = {
+        "seed": receipt["practice_racing_layout"]["seed"],
+        "notebook": receipt["notebook_sha256"],
+        "decisions": receipt["steps"],
+        "events": events,
+        "different": differences,
+    }
+    if detail:
+        result["pair_tests"] = pair_tests
+        result["aligned_pair_frames"] = photographed
+    return result
 
 
 if __name__ == "__main__":
