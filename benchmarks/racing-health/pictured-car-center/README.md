@@ -26,7 +26,11 @@ The trial scored **478** on the problem road and crashed twice. The released dri
 
 Points are the highest score pictured in one life. The public practice organizer returned a blank raw racing score and saved 0.0. All 7,485 commands actually delivered in these fourteen games were reproduced independently. Thirteen games received every scheduled decision. [Measured decisions](results.json) · [Both Mac and Linux F clocks](cross-hosts.json) · [Capture archive checksums](archives.json)
 
+I also gave the trial the released driver's exact camera requests and queued controls on all seven roads. Only **7 of 3,743** decisions changed. Five were on F, one on L and one on M. [Changed frames](same-requests.json) · [Replay the comparison](same_requests.py)
+
 On the Mac F course the current driver scored 342 and the trial scored 337. Both crashed three times and received all 599 decisions. The live trial's first Mac/Linux discrepancy was a missing decision at 0.4 seconds on Linux. The camera exchange at 12.6 seconds above isolates a reader difference on previously saved requests. [Compare the two live timelines](cross-hosts.json) · [Archived source pictures](https://github.com/lucronn/sdcp/releases/tag/pictured-car-center)
+
+I ran the registered F pair once more. **Both drivers received all 599 decisions.** The release scored **575 with one crash**. The trial scored **479 with two**. With complete clocks the corrected trial gave the same first 63 commands on Linux and Mac, then diverged on the next request at 12.8 seconds. [Supplemental results](f-repeat.json) · [Independent Linux job](https://github.com/lucronn/sdcp/actions/runs/51265634167)
 
 To repeat the archive check, install the repository's pinned [practice requirements](../../submission-output/public-roster/owned-reader/arm-linux/requirements.txt) with Python 3.12, a C compiler, libjpeg, patch and zstd. Then run the verifier in a fresh directory.
 

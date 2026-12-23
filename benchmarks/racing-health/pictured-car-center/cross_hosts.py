@@ -1,5 +1,6 @@
 """Locate the first actual cross-host control difference for each frozen notebook."""
 import argparse
+from itertools import zip_longest
 import json
 from pathlib import Path
 from study import HERE
@@ -18,9 +19,10 @@ def compare(linux,mac):
         assert all(r['practice_racing_layout']['seed']==223607 for r in packages)
         first=None
         matched=0
-        for i,(l,m) in enumerate(zip(*inputs)):
-            if l['frame']!=m['frame'] or (l['tool'],l['params'])!=(m['tool'],m['params']):
-                first={host:dict(frame=r['frame'],seconds=r['frame']/r['fps'],tool=r['tool'],params=r['params'],image=r['image_sha256']) for host,r in [('linux',l),('mac',m)]}
+        for l,m in zip_longest(*inputs):
+            if l is None or m is None or l['frame']!=m['frame'] or (l['tool'],l['params'])!=(m['tool'],m['params']):
+                first={host:(dict(frame=r['frame'],seconds=r['frame']/r['fps'],tool=r['tool'],params=r['params'],image=r['image_sha256']) if r is not None else None)
+                       for host,r in [('linux',l),('mac',m)]}
                 break
             matched+=1
         data[role]=dict(matching_prefix=matched,first_difference=first,

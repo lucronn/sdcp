@@ -17,8 +17,8 @@ def check(root, local):
     sources=root/'players'
     build(sources,HERE)
     manifest=read(HERE/'archives.json')
-    for batch in (*COURSES,'mac-f'):
-        road='f' if batch=='mac-f' else batch
+    for batch in (*COURSES,'mac-f','f-repeat'):
+        road='f' if batch in ('mac-f','f-repeat') else batch
         dest=(local or root)/(batch+'.tar.zst')
         entry=manifest[batch]
         if local is None:
@@ -36,6 +36,7 @@ def check(root, local):
         print(batch,'verified',flush=True)
     assert compare(root/'f',root/'mac-f')==read(HERE/'cross-hosts.json')
     subprocess.run([sys.executable,HERE/'results.py',root,'--check'],check=True)
+    subprocess.run([sys.executable,HERE/'repeat_result.py',root/'f-repeat',root/'mac-f','--check'],check=True)
 
 
 if __name__=='__main__':
