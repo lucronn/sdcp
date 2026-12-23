@@ -13,8 +13,8 @@ from stock_outcome import result
 GAMES = ('blarglike', 'cavebots', 'asteroid_capitalist')
 
 
-def measure(root, players):
-    builds = read(HERE/'builds.json')
+def measure(root, players, study=HERE):
+    builds = read(study/'builds.json')
     ids = read(HEALTH/'next-program-clearance/builds.json')
     assert ids['trial'] == builds['release']
     sys.path[:0] = [str(players/'trial'), str(players/'kit')]
@@ -47,11 +47,12 @@ if __name__ == '__main__':
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('root', type=Path)
     p.add_argument('players', type=Path)
+    p.add_argument('--study', type=Path, default=HERE)
     p.add_argument('--check', action='store_true')
     a = p.parse_args()
-    data = measure(a.root.resolve(), a.players.resolve())
+    data = measure(a.root.resolve(), a.players.resolve(), a.study.resolve())
     if a.check:
-        assert data == read(HERE/'other-games.json')
+        assert data == read(a.study/'other-games.json')
     else:
-        save(HERE/'other-games.json', data)
+        save(a.study/'other-games.json', data)
     print({name: r['matching'] for name,r in data['games'].items()})

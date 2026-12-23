@@ -4,6 +4,8 @@
 
 [Watch one contest notebook play all four public games](https://lucronn.github.io/sdcp/#milestone-one-notebook-four-public-games) · [Download the selected contest notebook](https://github.com/lucronn/sdcp/releases/download/next-contact-racer/sdcp-contest.ipynb) · [Latest full-length practice results](benchmarks/first-person-maze/opening-bounds/stock-clock/) · [Notebook releases](https://github.com/lucronn/sdcp/releases)
 
+**Twenty paired races with the same steering keys.** On eight new roads, changing only their timing cost 304 points and two extra crashes. [Watch the two cars](https://lucronn.github.io/sdcp/#milestone-the-same-turn-50-milliseconds-later)
+
 [Explore the six original Linux desktop milestones](benchmarks/desktop-demos/core-gates/) · [Watch the original Linux desktop trials](https://lucronn.github.io/sdcp/#milestone-the-original-linux-desktop-trial-recordings) · [Browse working footage](https://lucronn.github.io/sdcp/#working-footage) · [Watch GPT and SDCP on the same track](https://lucronn.github.io/sdcp/#milestone-what-happens-when-the-road-waits-for-gpt)
 
 I’m building a faster way for an AI agent to use a desktop. A model can spend longer looking at a screenshot than the screen spends looking like that. SDCP reads visible changes locally and gives the model measurements it can use to choose its next move.

@@ -1,4 +1,4 @@
-name: Rebuild the driver that postpones first side contact
+name: Rebuild and replay the racing contact and timing drivers
 on:
   workflow_dispatch:
   push:
@@ -6,10 +6,18 @@ on:
     paths:
       - '.github/workflows/verify-later-side-contact.yml'
       - 'benchmarks/racing-health/later-side-contact/**'
+      - 'benchmarks/racing-health/turn-timing/**'
+      - 'benchmarks/racing-health/racing-side-clearance/replay_pairs.py'
 permissions:
   contents: read
 jobs:
   replay:
+    strategy:
+      fail-fast: false
+      matrix:
+        study: [later-side-contact, turn-timing]
+    env:
+      STUDY: ${{ matrix.study }}
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     steps:
@@ -21,6 +29,7 @@ jobs:
             /benchmarks/racing-health/racing-side-clearance/
             /benchmarks/racing-health/opening-up-tick/pictured_turn.py
             /benchmarks/racing-health/later-side-contact/
+            /benchmarks/racing-health/turn-timing/
             /benchmarks/racing-health/right-turn-clearance/
             /benchmarks/racing-health/camera-road-horizon/package.json
             /benchmarks/racing-health/camera-road-horizon/builds.json
@@ -54,4 +63,4 @@ jobs:
           python -m pip install -r benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
           if ! pkg-config --exists libjpeg; then sudo apt-get install -y libjpeg-dev; fi
       - name: Replay every published race
-        run: python -u benchmarks/racing-health/later-side-contact/check.py "$RUNNER_TEMP/next-contact"
+        run: python -u "benchmarks/racing-health/$STUDY/check.py" "$RUNNER_TEMP/next-contact"

@@ -15,14 +15,14 @@ def read(path):
     return json.loads(path.read_bytes())
 
 
-def measure(root, players):
+def measure(root, players, study=HERE):
     sys.path[:0] = [str(players/'release'), str(players/'kit')]
     import agent
     from race_score import read_race_score, read_racing_line
-    repeats = read(HERE/'repeats.json') if (HERE/'repeats.json').exists() else {}
+    repeats = read(study/'repeats.json') if (study/'repeats.json').exists() else {}
     report = {}
     for group in ('primary','unseen'):
-        group_data = read(HERE/(group+'.json'))
+        group_data = read(study/(group+'.json'))
         for name, checked in group_data['roads'].items():
             path = group_data['comparisons'][name]
             tick = path['first_different_request']
@@ -56,10 +56,11 @@ if __name__=='__main__':
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('root',type=Path)
     p.add_argument('players',type=Path)
+    p.add_argument('--study', type=Path, default=HERE)
     p.add_argument('--check',action='store_true')
     args=p.parse_args()
-    data=measure(args.root.resolve(),args.players.resolve())
+    data=measure(args.root.resolve(),args.players.resolve(), args.study.resolve())
     if args.check:
-        assert data==read(HERE/'first-choices.json')
+        assert data==read(args.study/'first-choices.json')
     else:
-        (HERE/'first-choices.json').write_text(json.dumps(data,indent=2)+'\n')
+        (args.study/'first-choices.json').write_text(json.dumps(data,indent=2)+'\n')

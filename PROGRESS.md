@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The same turn, 50 milliseconds later
+
+I tried keeping every steering key and changing only when it landed. On twelve familiar roads that recovered most of the points the wider driver had given back. All three roads the wider driver had rescued ended in crashes again. On eight new roads the release scored **4,240 with 17 crashes**. The timing trial scored **3,936 with 19**. One delayed turn came early in a race that lost 301 points. The contest download stays put. [Watch the 32-second comparison](benchmarks/racing-health/turn-timing/turns.mp4#t=0.1) · [All twenty pairs and the original cameras](https://github.com/lucronn/sdcp/tree/main/benchmarks/racing-health/turn-timing#what-happened-in-the-twenty-pairs)
+
 ## Twelve roads without a crash
 
 I changed the racer so it takes a wider turn only if that buys it at least one extra tick before a pictured obstacle. On twelve two-minute roads the released driver crashed **23 times**. The new driver crashed **zero**. On eight roads neither had played, the new driver scored **5,442 points against 5,159**. [Watch two crashes side by side with the clean finishes](benchmarks/racing-health/later-side-contact/roads.mp4#t=0.1)
