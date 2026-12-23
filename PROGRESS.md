@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Can the racer see a gap worth keeping?
+
+On Z3 the revised racer scored **675 with 0 crashes**. The selected racer scored **218 with 3 crashes**. Both scored **662 on T**. It checks whether the car can pass the next two obstacles and still earn points. [Watch the 20-second comparison](benchmarks/racing-health/three-racing-crashes/traffic/crossings/crossings.mp4#t=0.1)
+
+It passed the six-road test. [Road scores and original cameras](https://github.com/lucronn/sdcp/tree/main/benchmarks/racing-health/three-racing-crashes/traffic/crossings)
+
 ## Can the racer recognize the turn itself?
 
 On the three-crash road the general notebook scored **680 with 0 crashes**, against **218 with 3 crashes** for the selected notebook. It chose the turn from the position of the orange squares and the steering already queued. [Watch the 23-second live comparison](benchmarks/racing-health/three-racing-crashes/traffic/traffic.mp4#t=0.1)

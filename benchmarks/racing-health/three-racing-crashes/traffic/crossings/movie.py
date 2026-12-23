@@ -1,19 +1,20 @@
 """Show the original road cameras at the two steering decisions and their full outcomes."""
 import argparse
+import json
 from pathlib import Path
 import subprocess
 import sys
 from PIL import Image, ImageDraw
 
-from courses import HERE, HEALTH
-from pair import read
+HERE = Path(__file__).resolve().parent
+HEALTH = HERE.parents[2]
 sys.path.insert(0, str(HEALTH/'last-clear-turn'))
 from film import Camera, FPS, MUTED, PAPER, text
 
 
 def render(z3, road_t, output):
-    report=read(HERE/'primary.json')['roads']
-    encounters=read(HERE/'camera.json')
+    report=json.loads((HERE/'primary.json').read_bytes())['roads']
+    encounters=json.loads((HERE/'camera.json').read_bytes())
     cmd=['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s','1280x720',
          '-r',str(FPS),'-i','-','-an','-c:v','libx264','-crf','18','-pix_fmt','yuv420p','-movflags','+faststart',output]
     with subprocess.Popen(cmd,stdin=subprocess.PIPE) as enc:
