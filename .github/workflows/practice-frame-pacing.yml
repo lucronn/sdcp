@@ -1,0 +1,60 @@
+name: Compare Chrome frame pacing in two stock games
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  games:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - host: ubuntu-24.04
+            arch: x86_64
+          - host: ubuntu-24.04-arm
+            arch: aarch64
+    runs-on: ${{ matrix.host }}
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /benchmarks/maze-control-clock/frame-pacing/
+            /benchmarks/maze-control-clock/play.py
+            /benchmarks/maze-control-clock/clock.py
+            /benchmarks/four-color-memory/repeated-views/stock-clock/check_flight.py
+            /benchmarks/four-color-memory/repeated-views/stock-clock/capture_flight.py
+            /benchmarks/submission-output/submission_output.py
+            /benchmarks/first-person-maze/opening-bounds/stock-clock/inputs.json
+            /benchmarks/submission-output/public-roster/hosted-linux/prepare.py
+            /benchmarks/submission-output/public-roster/hosted-linux/inputs.json
+            /benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install the practice runtime
+        run: |
+          python -m pip install -r benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
+          python -m playwright install --only-shell chromium
+          pkg-config --exists libjpeg || sudo apt-get install -y libjpeg-dev
+      - name: Restore the released notebook and verified organizer
+        run: python benchmarks/submission-output/public-roster/hosted-linux/prepare.py "$RUNNER_TEMP/stage" --release-file benchmarks/first-person-maze/opening-bounds/stock-clock/inputs.json
+      - name: Play both games in both orders
+        run: python -u benchmarks/maze-control-clock/frame-pacing/run.py "$RUNNER_TEMP/stage" "$RUNNER_TEMP/originals"
+      - name: Reconstruct the comparisons from the original files
+        run: python -u benchmarks/maze-control-clock/frame-pacing/run.py "$RUNNER_TEMP/stage" "$RUNNER_TEMP/originals" --verify
+      - name: Preserve original cameras and organizer outputs
+        if: always()
+        run: |
+          if [ -d "$RUNNER_TEMP/originals" ]; then
+            tar --zstd -cf "$RUNNER_TEMP/pacing-${{ matrix.arch }}.tar.zst" --exclude='*/notebook' --exclude='*/shared' -C "$RUNNER_TEMP/originals" .
+          fi
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: pacing-${{ matrix.arch }}
+          path: |
+            ${{ runner.temp }}/pacing-${{ matrix.arch }}.tar.zst
+            ${{ runner.temp }}/originals/results.json
+          compression-level: 0
+          if-no-files-found: warn

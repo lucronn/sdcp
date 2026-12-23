@@ -1,0 +1,7 @@
+# Does Chrome’s frame-rate limit hold back two stock games?
+
+Blarglike reached only 116.2 and 117.65 game seconds in the last two-minute Ubuntu test. Across those runs, loading took 20–22 wall seconds and the organizer reserved the last 30 for teardown. In an earlier test, handing the notebook its moves in advance saved at most 0.4 wall seconds over half a game minute.
+
+Run the released notebook on Blarglike and Asteroid Capitalist on native Ubuntu x86-64 and ARM64. Use the public July 23, 2026 practice date with the default salt. On each host, each game gets four fresh 30-second runs in stock, trial, trial, stock order. The trial adds one Chromium switch, `--disable-frame-rate-limit`. Verify the actual command lines and renderer identity. The organizer supplies the normal game clock, viewing area, JPEG quality, four-picture feed, input cadence, timeouts and wall budget.
+
+A comparable pair must draw all 600 frames, apply 149 clean decisions, and match every one of the 596 delivered JPEGs, all controls, held states and the photographed result. The timing is the organizer's elapsed play time. If both orders for a game on a host save at least 10% and are comparable, play a two-minute stock/trial pair there. Require 2,400 drawn frames, 599 decisions, 2,396 matching pictures and at least 10% less elapsed time in that pair before recommending the setting. Post the first attempts and all differences.

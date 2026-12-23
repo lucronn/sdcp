@@ -1,6 +1,6 @@
 """Run a public game with the organizer, retaining pictures after its clock stops."""
 import argparse
-from contextlib import chdir
+from contextlib import chdir, nullcontext
 from datetime import date
 from hashlib import sha256
 import json
@@ -28,7 +28,7 @@ def make_playback(book, trace, participant, destination):
 
 
 def play(source, kit, released, folder, camera, salt, minutes, tape, *, headed=False,
-         game="blarglike", day=date(2026, 7, 23)):
+         game="blarglike", day=date(2026, 7, 23), profile_rendering=False):
     sys.path[:0] = [str(source),str(kit)]
     os.environ.update(GGA_ROOT=str(kit), GGA_GAMES=game, GGA_MINUTES=str(minutes))
     if headed:
@@ -79,7 +79,12 @@ def play(source, kit, released, folder, camera, salt, minutes, tape, *, headed=F
                 gateway=MeasuredGateway(file_share_dir=str(folder/"shared"))
                 gateway.clients[gateway.server_names[0]]=relay.Client("127.0.0.1",ports=[port])
                 gateway.set_response_timeout_seconds(gga_gateway.DECISION_LIMIT_S)
-                gateway.run()
+                timing = nullcontext()
+                if profile_rendering:
+                    from practice_render_clock import profile_games
+                    timing = profile_games(gateway, folder)
+                with timing:
+                    gateway.run()
             with mapped_events(work,clock) as timer:
                 while timer.readline():
                     pass
