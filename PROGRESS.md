@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## How much does 50 milliseconds of steering buy?
+
+On the first life, one extra tick of right steering took my racer from **259 points and a crash** to **680 points at the two-minute finish**. Same road, second life, same camera picture. This time it took two extra ticks to finish, with **416 points instead of 258**. [Watch both turns in 29 seconds](benchmarks/racing-health/right-turn-clearance/steering.mp4#t=0.1)
+
+I changed one reply per race and let the released driver make every later decision. Seven fresh runs had all 599 decisions. An earlier tap changed neither crash. Both winners steered right again after the hit. The next test isolates that later tap. [All six alternatives, scores and original cameras](https://github.com/lucronn/sdcp/tree/main/benchmarks/racing-health/right-turn-clearance)
+
 ## How much of the road can the racer see?
 
 On Z3 the new racer scored **675 with 0 crashes**, against **218 with 3 crashes**. It could see its whole plan on that turn. On V the road ran out of view after 17 of 26 ticks. Both notebooks scored 662 on T and 678 on V. [Watch the 33-second comparison](benchmarks/racing-health/camera-road-horizon/horizon.mp4#t=0.1)
