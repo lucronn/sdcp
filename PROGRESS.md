@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Twenty-one fewer crashes on four familiar roads
+
+The new driver took the wide turn on the road that used to cost 21 lives. It scored **691** and finished cleanly. It also finished the second problem road with **676 points**, up from 610 and a crash on the previous trial. Across four familiar roads, the current contest driver crashed **22 times**. This one crashed **once**.
+
+Eight new roads gave a closer result. On one, the current driver crashed and its best life scored **374**. The trial finished with **677**. On another, the current driver finished with **665** while the trial crashed and its best life scored **341**. It ended five points behind overall, **5,126 to 5,131**, with one crash apiece. I kept the current contest download. [Watch the two new roads](benchmarks/racing-health/keep-height-on-costly-turns/heights.mp4#t=0.1) · [All 24 races and their scorecards](https://github.com/lucronn/sdcp/tree/main/benchmarks/racing-health/keep-height-on-costly-turns)
+
 ## One turn changed which driver crashed
 
 I swapped one fifth of a second of steering on the road where one driver had crashed 21 times. It went from **32 points to 683** and finished the two minutes without a crash. The driver chose every move after the swap. [Watch both cars at the first crash](benchmarks/racing-health/rejoined-turn-exchange/turns.mp4#t=0.1)
