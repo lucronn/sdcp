@@ -11,10 +11,19 @@ from registered_reply import registered_intervention, registered_main
 ROAD = "pair14"
 SEED = 507116
 PARENT = HERE.parent / "paired-refill-route"
-CASES = ("control", "first", "fifth")
+CASES = ("control", "first", "fifth", "escape-first", "escape-fifth")
 
 
-__all__ = ["CASES", "HERE", "PARENT", "ROAD", "SEED", "build_case", "intervention", "read"]
+__all__ = [
+    "CASES",
+    "HERE",
+    "PARENT",
+    "ROAD",
+    "SEED",
+    "build_case",
+    "intervention",
+    "read",
+]
 
 
 def intervention(case):

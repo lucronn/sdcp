@@ -50,7 +50,7 @@ def translate(x, y, move):
     return min(247, max(8, x + dx)), min(249, max(8, y + dy))
 
 
-def safe_paths(mask, car, queue, speed, box, stripe):
+def projected_clearance(mask, speed):
     # Conservative 18-by-18 footprint with an extra row for fractional scroll.
     # Check both adjacent integer rows and the whole pictured footprint.
     ink = np.pad(np.asarray(mask, dtype=bool).astype(np.int32), ((1, 0), (1, 0)))
@@ -62,6 +62,11 @@ def safe_paths(mask, car, queue, speed, box, stripe):
             return False
         return not (summed[bottom,right] - summed[top,right] - summed[bottom,left] + summed[top,left])
 
+    return clear
+
+
+def safe_paths(mask, car, queue, speed, box, stripe):
+    clear = projected_clearance(mask, speed)
     x, y = car[:2]
     queued = []
     for tick, keys in enumerate(queue, 1):

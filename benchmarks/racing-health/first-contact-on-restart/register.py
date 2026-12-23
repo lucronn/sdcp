@@ -81,6 +81,32 @@ def choices(race):
             "replacement_keys": [[], [], [], []],
             "effect": frame + 8,
         }
+    # The second registration uses the existing camera projection and leaves the first comparison intact.
+    for case in ("first", "fifth"):
+        opening = read(HERE / "clearance.json")[case][-1]
+        original = result[case]
+        assert (
+            opening["frame"] == original["frame"]
+            and opening["image"] == original["image"]
+        )
+        full = opening["routes"]["free_after_queue"]
+        assert full["clear_ticks"] == 20 and full["path"][4:8] == [0, 1, 1, 1]
+        prefix = [[], ["ArrowLeft"], ["ArrowLeft"], ["ArrowLeft"]]
+        result["escape-" + case] = {
+            **original,
+            "replacement": [
+                "sequence",
+                {
+                    "steps": [
+                        {"keys": [], "duration_frames": 1},
+                        {"keys": ["ArrowLeft"], "duration_frames": 3},
+                        {"keys": [], "duration_frames": 0},
+                    ]
+                },
+            ],
+            "replacement_keys": prefix,
+            "effect": original["frame"] + 6,
+        }
     return result
 
 

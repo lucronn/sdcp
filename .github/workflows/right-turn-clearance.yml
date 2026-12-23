@@ -18,7 +18,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        name: ${{ fromJSON(inputs.cases || (inputs.study == 'first-contact-on-restart' && '["control","first","fifth"]' || inputs.study == 'refill-reach' && '["control","first-leading","first-trailing","second-leading","second-trailing"]' || inputs.study == 'sideways-before-crash' && '["control","first-life","second-life"]' || '["control","life1-early","life1-double","life1-triple","life2-early","life2-double","life2-triple"]')) }}
+        name: ${{ fromJSON(inputs.cases || (inputs.study == 'first-contact-on-restart' && '["control","first","fifth","escape-first","escape-fifth"]' || inputs.study == 'refill-reach' && '["control","first-leading","first-trailing","second-leading","second-trailing"]' || inputs.study == 'sideways-before-crash' && '["control","first-life","second-life"]' || '["control","life1-early","life1-double","life1-triple","life2-early","life2-double","life2-triple"]')) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 23
     steps:
