@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Can the racer recognize the turn itself?
+
+On the three-crash road the general notebook scored **680 with 0 crashes**, against **218 with 3 crashes** for the selected notebook. It chose the turn from the position of the orange squares and the steering already queued. [Watch the 23-second live comparison](benchmarks/racing-health/three-racing-crashes/traffic/traffic.mp4#t=0.1)
+
+Both cars finished all four protected roads. Three tied. On T the new driver scored **660 against 662**, so I kept the selected notebook. Its first different move came at **92.20 seconds**. [All six road pairs](https://github.com/lucronn/sdcp/tree/main/benchmarks/racing-health/three-racing-crashes/traffic) · [Scorecards and race clocks](https://github.com/lucronn/sdcp/blob/main/benchmarks/racing-health/three-racing-crashes/traffic/primary.json)
+
 ## The racer waited for the same crash three times
 
 On the same stretch of road, my racer chose to do nothing three lives in a row. I changed one steering reply at **33.60 seconds**. The first life went from **218 points and a crash** to **675 points without crashing**. Every later reply came from the same notebook. [Watch the 30-second comparison](benchmarks/racing-health/three-racing-crashes/three-crashes.mp4#t=0.1)
