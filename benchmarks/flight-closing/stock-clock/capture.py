@@ -1,4 +1,4 @@
-"""Play the published notebook on the stock flight and preserve each delivered decision picture."""
+"""Play the published notebook and preserve each delivered decision picture."""
 from argparse import ArgumentParser, Namespace
 from hashlib import sha256
 import json
@@ -7,7 +7,7 @@ import sys
 from unittest.mock import patch
 
 
-def capture(stage, output, minutes=10, *, seed_salt=None):
+def capture(stage, output, minutes=10, *, seed_salt=None, game="asteroid_capitalist"):
     if output.exists():
         raise FileExistsError(output)
     kit, source = stage/"kit", stage/"source"
@@ -25,7 +25,7 @@ def capture(stage, output, minutes=10, *, seed_salt=None):
         final_pair[:] = packet.get("frames", ())[-2:]
         return original(observer, log, packet, reply, elapsed_ms)
 
-    args = Namespace(notebook=stage/"sdcp-contest.ipynb", output=output, games="asteroid_capitalist",
+    args = Namespace(notebook=stage/"sdcp-contest.ipynb", output=output, games=game,
                      minutes=minutes, hash_frames=True, headed=False, practice_seed_salt=seed_salt)
     try:
         with patch.object(Observations, "record", record):
@@ -48,5 +48,6 @@ if __name__ == "__main__":
     cli.add_argument("output", type=Path)
     cli.add_argument("--minutes", type=float, default=10)
     cli.add_argument("--seed-salt")
+    cli.add_argument("--game", choices=("asteroid_capitalist", "blarglike"), default="asteroid_capitalist")
     args = cli.parse_args()
-    capture(args.stage.resolve(), args.output.resolve(), args.minutes, seed_salt=args.seed_salt)
+    capture(args.stage.resolve(), args.output.resolve(), args.minutes, seed_salt=args.seed_salt, game=args.game)

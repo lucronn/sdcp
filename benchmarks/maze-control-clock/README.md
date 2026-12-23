@@ -51,3 +51,7 @@ uv run --no-project --python 3.12 --with Pillow==13.0.0 --with polars==2.2.0 --w
 [Measurement JSON](results.json) · [Download the originals](https://github.com/lucronn/sdcp/releases/tag/maze-control-clock-evidence) · [Archive sizes and SHA-256](archives.json) · [Selected notebook and source identities](identity.json)
 
 Both native jobs in the first attempt stopped during setup when the optional cgroup quota file was missing. I made that field optional. The completed jobs recorded their actual CPU affinity and used the registered games and order. [Setup attempt](https://github.com/lucronn/sdcp/actions/runs/50955567655) · [Native games](https://github.com/lucronn/sdcp/actions/runs/50955721243)
+
+## Checking a ten-minute maze score in under a second
+
+The released player reached **9,102 pictured points** on floor 74 in the ten-minute stock Mac maze. Checking all 2,999 decisions from the top 40 rows of each picture took **0.94 seconds**, down from **10.72 seconds** for the full JPEGs. The score download is **14.5 MB** and the full camera is **505.4 MB**. Both reproduced every confirmed score change at the same frame. [Original score strip, four timing pairs and both downloads](https://github.com/lucronn/sdcp/blob/main/benchmarks/maze-control-clock/headless-mesa/score-check.md)

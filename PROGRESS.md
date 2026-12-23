@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Checking a ten-minute maze score in under a second
+
+The released player reached **9,102 pictured points** on floor 74 in the ten-minute stock Mac maze. Checking all 2,999 decisions from the top 40 rows of each picture took **0.94 seconds**, down from **10.72 seconds** for the full JPEGs. The score download is **14.5 MB** and the full camera is **505.4 MB**. Both reproduced every confirmed score change at the same frame. [Original score strip, four timing pairs and both downloads](https://github.com/lucronn/sdcp/blob/main/benchmarks/maze-control-clock/headless-mesa/score-check.md)
+
 ## Smaller replay archives from the same game pictures
 
 Storing the original game JPEGs in play order made two earlier four-game archives **6.70% and 6.76% smaller**. Both passed the 3% target. The six games where I first tried it went from **97.05 MB to 90.46 MB**. I extracted both orders and checked all 8,400 picture paths and 70 control and game receipt files against the originals. New archives use play order by default. The digest-order option reproduced the original download byte for byte. [Measurements, archive command and public source files](https://github.com/lucronn/sdcp/tree/main/benchmarks/flight-closing/stock-clock/steering/held-clearance/archive-order)
