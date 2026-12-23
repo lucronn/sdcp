@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## One extra pixel cleared the 21-crash road
+
+I gave the car one more pixel of side clearance when a turn skimmed orange. On road 669952 it went from **32 points and 21 crashes** to **687 points and a clean finish**. On 518136 it went from 374 and one crash to 665 and zero. [Watch the two drivers](benchmarks/racing-health/racing-side-clearance/clearance.mp4#t=0.1)
+
+Across four roads the new racer had zero crashes. It also scored 639 on a clean course where the released racer scored 642. I kept the released notebook selected under the published per-road score requirement. [All four results, source and camera recordings](https://github.com/lucronn/sdcp/tree/main/benchmarks/racing-health/racing-side-clearance#four-fresh-pairs)
+
 ## Did one right turn cause 21 crashes?
 
 I kept, removed and reversed the same 50 ms turn in three live races. All three cars crashed at **5.80 seconds with 30 points**. The changed turns altered 94 camera frames. Every crash time and score still matched through two minutes. The next test gives the car one extra pixel of side clearance whenever a planned turn skims an obstacle. [Watch the three-way replay](benchmarks/racing-health/opening-right-tick/opening.mp4#t=0.1) · [Camera measurements and original recordings](https://github.com/lucronn/sdcp/tree/main/benchmarks/racing-health/opening-right-tick#what-changed)
