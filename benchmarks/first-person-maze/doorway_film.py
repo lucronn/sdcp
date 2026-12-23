@@ -24,7 +24,12 @@ def clip_range(report):
 
 
 def render(earlier, revised, report, output, course="April"):
-    start, end = clip_range(report)
+    render_comparison(earlier, revised, output, clip_range(report),
+                      f"Looking past a wall in the {course} maze", ("Earlier notebook", "Sideways check"))
+
+
+def render_comparison(earlier, revised, output, span, title, labels):
+    start, end = span
     games = (earlier, revised)
     cameras = []
     actions = []
@@ -42,10 +47,10 @@ def render(earlier, revised, report, output, course="April"):
         for tick in range(start, end+1):
             page = Image.new("RGB",(1080,660),"#13252b")
             draw = ImageDraw.Draw(page)
-            draw.text((27,10),f"Looking past a wall in the {course} maze",font=heading,fill="white")
+            draw.text((27,10),title,font=heading,fill="white")
             draw.text((837,21),f"Game feed   {tick/20:.2f} s",font=small,fill="#d2e1e4")
-            for i, (x,title) in enumerate(((28,"Earlier notebook"),(552,"Sideways check"))):
-                draw.text((x,63),title,font=label,fill="#e4efee")
+            for i, (x, name) in enumerate(zip((28,552), labels, strict=True)):
+                draw.text((x,63),name,font=label,fill="#e4efee")
                 if tick in cameras[i]:
                     with photo(games[i],cameras[i][tick]) as original:
                         page.paste(original.crop((200,80,800,680)).resize((500,500),Image.Resampling.LANCZOS),(x,99))
