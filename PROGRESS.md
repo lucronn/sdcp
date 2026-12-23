@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Holding a turn for 0.20 seconds took one life from 93 to 328 points
+
+On the fifth life of a practice race, the car steered around an orange obstacle, then turned straight back toward it. I let it hold the escape for one more decision. It reached the two-minute finish with **328 points**. Turning back had ended that life at **93**. On the first life the same change took it from 59 to 85. [Watch the 49-second comparison](benchmarks/racing-health/hold-the-racing-escape/escape.mp4#t=0.1)
+
+I built a driver that can spot the turn from the game pictures. Its best score on the difficult road went from **97 to 106**, with **seven crashes instead of eight**. On a clean road it scored 678, up one. On eight new roads it made exactly the same 4,792 decisions as the current driver. Both scored 4,747 combined best-life points and crashed twice. The current notebook keeps its place. [Scores and scorecards](benchmarks/racing-health/hold-the-racing-escape/) · [Original recordings and experimental notebook](https://github.com/lucronn/sdcp/releases/tag/racing-held-escape) · [Next two crash tests](https://github.com/lucronn/sdcp/issues/175)
+
 ## Skipping one right turn took the fifth life from 61 to 314 points
 
 The selected racer crashed eight times on this road. On its fifth life, I removed one right turn and let the car drive itself again. It reached the two-minute finish with **314 points**. The original crashed at **61**. On the first life the same change cost **34 points and 5.80 seconds**. That run eventually reached 407 on a later life. [Watch all three steering choices](benchmarks/racing-health/first-contact-on-restart/contact.mp4#t=0.1)

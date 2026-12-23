@@ -6,6 +6,8 @@
 
 Running practice locally? [Sync your workspace to the selected notebook](benchmarks/submission-output/selected-notebook/).
 
+**Holding a turn for 0.20 seconds took one life from 93 to 328 points.** The camera-only driver cut a crash on the familiar road. Both drivers tied on eight fresh roads. [Watch the 49-second replay](https://lucronn.github.io/sdcp/#replay-2b0c05bdf3a3c139) · [All scores](benchmarks/racing-health/hold-the-racing-escape/)
+
 **Skipping one right turn took the fifth life from 61 to 314 points.** The same change on the first life cost 34 points. Five native races show where the paths split. [Watch the 39-second replay](https://lucronn.github.io/sdcp/#replay-0b020a433532e91e) · [Scores and camera measurements](benchmarks/racing-health/first-contact-on-restart/)
 
 **The racer recognized both refills and finished with 639 points.** All 16 fresh roads tied. The previous notebook remains the contest download. [Watch the original and candidate](https://lucronn.github.io/sdcp/#replay-9ed592aded50a5dd) · [Scores and timing](benchmarks/racing-health/paired-refill-route/)

@@ -32,6 +32,10 @@ def package(source, kit, root, *, study=HERE, patch_name='planner.patch', test_p
     dest=staged/'tests'/test.name
     assert not dest.exists()
     shutil.copyfile(test,dest)
+    return pack_staged(staged, kit, root, pins, trial)
+
+
+def pack_staged(staged, kit, root, pins, trial):
     archive=root/'practice-source.tar.gz'
     with archive.open('wb') as raw, gzip.GzipFile(fileobj=raw,mode='wb',filename='',mtime=0) as compressed:
         with tarfile.open(fileobj=compressed,mode='w|',format=tarfile.GNU_FORMAT) as tar:

@@ -9,19 +9,7 @@ from race import build_case, read
 from race_archives import unpack_archive
 
 
-def verify_runs(
-    assets,
-    source,
-    kit,
-    output,
-    *,
-    study,
-    parent,
-    cases,
-    road,
-    intervention,
-    measurement,
-):
+def rebuild(output, source, kit, study, parent, cases, intervention):
     output.mkdir()
     pins = read(parent / "release.json")
     with source.open("rb") as stream:
@@ -37,10 +25,10 @@ def verify_runs(
             build_case(base, output / "pins" / case, case, intervention)
             == identities[case]
         )
+
+
+def restore_attempts(assets, output, study, cases):
     manifest = read(study / "archives.json")
-    historic = read(parent / "archives.json")["groups"]["roads"][road]
-    original = output / "original"
-    unpack_archive(historic, assets / historic["asset"], original)
     assert set(manifest["first"]) == set(cases)
     repeats = read(study / "repeats.json") if (study / "repeats.json").exists() else []
     assert set(manifest.get("repeat", {})) == set(repeats)
@@ -58,6 +46,26 @@ def verify_runs(
                 check=True,
             )
             assert read(folder / "player-audit.json") == previous
+
+
+def verify_runs(
+    assets,
+    source,
+    kit,
+    output,
+    *,
+    study,
+    parent,
+    cases,
+    road,
+    intervention,
+    measurement,
+):
+    rebuild(output, source, kit, study, parent, cases, intervention)
+    historic = read(parent / "archives.json")["groups"]["roads"][road]
+    original = output / "original"
+    unpack_archive(historic, assets / historic["asset"], original)
+    restore_attempts(assets, output, study, cases)
     subprocess.run(
         [
             sys.executable,
