@@ -7,3 +7,19 @@ On a fully visible board the player examines up to 45,000 positions per move, de
 On Ubuntu the original reader skipped the fixed-depth board. The four discs were smaller and two had five agreeing outer samples, one short of its threshold. The revised reader checks eight closer pixels in an uncertain cell. It requires at least seven to agree, plus four matching outer samples. Prior cropped-board recordings reproduced all 1,196 decisions. The four public game recordings reproduced all 1,046 decisions. [Earlier Ubuntu opening](../fixed-depth-ubuntu.json) · [Cropped-board controls](clipped-controls.json) · [Four public games](public-controls.json)
 
 The first search prototype also finished 31–33 on the Mac. It failed the existing early-corner test. The revised build restored the sole available corner preference before the endgame and passed 773 installed tests on the Mac. [First result](first-trial.json) · [First test run](first-installed-tests.txt) · [Revised package](package.json) · [Original comparison and seed](https://github.com/lucronn/sdcp/issues/167)
+
+## Both seeds and both opponents
+
+| Original game and camera | Previous practice player | Revised player |
+| --- | --- | --- |
+| trineutron, first seed, Mac | 8–56 | 31–33 |
+| trineutron, fresh seed, Mac | 10–54 | 16–48 |
+| trineutron, first seed, Ubuntu | Stayed at 2–2 | 31–33 |
+| trineutron, fresh seed, Ubuntu | Stayed at 2–2 | 16–48 |
+| fuyu77, full window, Ubuntu | Won 56–8 | Won 60–4 |
+
+Black is the participant in every row. On each of the two fixed-depth seeds, Mac and Ubuntu reconstructed the same ordered sequence of 60 moves through the original images. Both reached the same terminal board at frame 486. On Ubuntu the revised build delivered all 897 scheduled decisions across three games, with zero errors, refusals, drops or restarts. The previous build delivered 298 of 299 on the fresh Ubuntu opening and 299 on the other two.
+
+[Fresh-seed Mac scorecards](mac-fresh.json) · [Both platforms](cross-platform.json) · [First Ubuntu seed](fixed-depth-ubuntu.json) · [Fresh Ubuntu seed](fixed-fresh-ubuntu.json) · [Original full-window opponent](full-window-ubuntu.json) · [Hosted games](https://github.com/lucronn/sdcp/actions/runs/51408385028)
+
+The same notebook passed 773 installed tests on Ubuntu and produced the expected Parquet file in both Kaggle mount layouts. Both saves loaded all seven compiled helpers. [Installed tests](ubuntu-installed-tests.txt) · [Kaggle layout receipts](ubuntu-saves.json) · [Original Ubuntu cameras and inputs](ubuntu-archives.json) · [Fresh-seed Mac archive](mac-fresh-archive.json)
