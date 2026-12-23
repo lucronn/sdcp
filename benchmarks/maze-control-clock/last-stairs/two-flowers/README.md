@@ -7,3 +7,7 @@ Replayed on the original August camera, the candidate reproduced all 599 moves o
 ## Registered independent practice game
 
 The two-minute October 19, 2027 board will run once per player on the same native Ubuntu host, first the selected release, then the candidate. A gain requires the same opening layout, identical decisions and pictures before the final five seconds, all 599 replies accepted for both players, agreement between the live and replayed score readers, and a higher score confirmed on two consecutive game pictures. Keep both practice records even if a clock ends early. Report the organizer's raw and saved scores separately. [Game runner](run.py) · [Comparison](check.py)
+
+## Portable contestant source
+
+The source archive rebuilds the registered notebook, byte for byte. Installing the archive and compiling the native helpers on Mac passed all 705 tests. The stock check exercises the flat and nested competition input layouts and runs both notebooks on a separate July four-game practice circuit. [Source archive identifier](packaged-source.json) · [Packager](package.py) · [Stock check](qualify.py)

@@ -1,9 +1,17 @@
 name: Play the registered October flower pair
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      phase:
+        type: choice
+        description: Play the reserved board or verify the installed package on standard games
+        options: [play, qualify]
+        default: play
 permissions:
   contents: read
 jobs:
   october:
+    if: inputs.phase == 'play'
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     steps:
@@ -57,4 +65,54 @@ jobs:
             ${{ runner.temp }}/games/october-*.json
             ${{ runner.temp }}/games/october-*.tar.zst
             ${{ runner.temp }}/games/trial/sdcp-contest.ipynb
+          if-no-files-found: warn
+  stock:
+    if: inputs.phase == 'qualify'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /benchmarks/maze-control-clock/last-stairs/
+            /benchmarks/pictured-minefield/responsive-grid/stock.py
+            /benchmarks/pictured-minefield/responsive-grid/play.py
+            /benchmarks/racing-health/steering-timeline/run.py
+            /benchmarks/four-color-memory/sequences/save_layouts.py
+            /benchmarks/submission-output/public-roster/rehearse-20261219.py
+            /benchmarks/three-in-a-row/check_compatibility.py
+            /benchmarks/crate-pushing/goal-check/roster.py
+            /benchmarks/first-person-maze/opening-bounds/stock-clock/inputs.json
+            /benchmarks/submission-output/public-roster/hosted-linux/prepare.py
+            /benchmarks/submission-output/public-roster/hosted-linux/inputs.json
+            /benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install the stock organizer runtime
+        run: |
+          python -m pip install -r benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
+          python -m playwright install --only-shell chromium
+          pkg-config --exists libjpeg || sudo apt-get install -y libjpeg-dev
+      - name: Check installed suites, submission layouts and four standard games
+        run: python -u benchmarks/maze-control-clock/last-stairs/two-flowers/qualify.py "$RUNNER_TEMP/stock-check"
+      - name: Preserve the original qualification files
+        if: always()
+        run: |
+          if [ -d "$RUNNER_TEMP/stock-check" ]; then
+            cd "$RUNNER_TEMP/stock-check"
+            files=()
+            for path in pair/release-tests.log pair/trial-tests.log saves stock comparison.json; do
+              if [ -e "$path" ]; then files+=("$path"); fi
+            done
+            if [ "${#files[@]}" -gt 0 ]; then
+              tar --zstd -cf "$RUNNER_TEMP/stock-compatibility.tar.zst" --exclude='*/notebook' --exclude='*/opening' "${files[@]}"
+            fi
+          fi
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: two-flowers-stock-check
+          path: ${{ runner.temp }}/stock-compatibility.tar.zst
           if-no-files-found: warn
