@@ -7,11 +7,11 @@ from study import COURSES, HERE
 from pair import inspect, read
 
 
-def compare(races,players):
+def compare(races,players,study=HERE):
     sys.path[:0]=[str(players/'trial'),str(players/'kit')]
     import agent
     from hashlib import sha256
-    builds=read(HERE/'builds.json')
+    builds=read(study/'builds.json')
     assert sha256(Path(agent.__file__).read_bytes()).hexdigest()==builds['trial']['agent']
     reports={}
     for road in COURSES:
@@ -33,5 +33,6 @@ if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('races',type=Path)
     p.add_argument('players',type=Path)
+    p.add_argument('--entrant',type=Path,default=HERE,help='Study directory containing the new entrant hashes.')
     a=p.parse_args()
-    print(json.dumps(compare(a.races.resolve(),a.players.resolve()),indent=2))
+    print(json.dumps(compare(a.races.resolve(),a.players.resolve(),a.entrant.resolve()),indent=2))

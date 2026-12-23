@@ -7,8 +7,9 @@ from study import HERE
 from pair import read
 
 
-def compare(linux,mac):
-    builds=read(HERE/'builds.json')
+def compare(linux,mac,*,builds=None):
+    if builds is None:
+        builds=read(HERE/'builds.json')
     data={}
     for role in ('release','trial'):
         races=[root/('f-'+role) for root in (linux,mac)]

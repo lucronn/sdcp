@@ -5,3 +5,7 @@ Start with the current contest release. Change only the healing map inside the e
 Play two minutes each on F (223607), E (173205) and two unused roads O (467903) and P (479583). Play standard racing for 30 seconds. F, stock and P start with the trial. E and O start with the released notebook. Retain every first attempt and all original pictures, commands and scoring cards.
 
 At complete decision clocks, require no extra crash or lower pictured best on F, E and stock, no extra crash on either fresh road and no loss in their combined best. Require a higher best or fewer crashes on at least one road. A qualifying driver must then preserve results on other recently raced roads, the three other standard practice games and both notebook output layouts. Keep the present release if selection fails.
+
+## Separate cross-host check
+
+Before seeing the five Linux scores, I registered one Mac F trial to compare how long its live commands agree with those of the Linux trial. The earlier Mac baseline used the same released notebook, course, duration and organizer. This comparison is separate from Linux selection. [Timestamped check](https://github.com/lucronn/sdcp/issues/154#issuecomment-7982543903)
