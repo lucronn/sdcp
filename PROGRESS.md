@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## One more look before a crash
+
+The orange debris hid the car. One picture earlier, I could still see whether it had already taken damage. Giving the racer that last reading took it from **259 points and two crashes to 676 points and zero crashes** on the same two-minute road. It tied the old racer on all five rematches. [Watch both cars and the six scorecards](benchmarks/racing-health/previous-car-fill/prior-fill.mp4#t=0.1)
+
+I’ve put the same two notebooks on 24 more familiar roads and eight neither has played. [First six results](https://github.com/lucronn/sdcp/blob/main/benchmarks/racing-health/previous-car-fill/primary.json) · [24 familiar roads](https://github.com/lucronn/sdcp/actions/runs/51313720800) · [Eight new roads](https://github.com/lucronn/sdcp/actions/runs/51313720257)
+
 ## When should the racer trust its old camera?
 
 I kept the ordinary camera reading whenever it could still find the car. On road 680443 the racer finished with **677 points and zero crashes**, against **259 and two crashes** for the release. On T it scored **661**, up from the previous experiment’s 637 and one short of the release. [Watch three racers on the same roads](benchmarks/racing-health/post-impact-reacquisition/reacquire.mp4#t=0.1)
