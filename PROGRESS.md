@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The pictures behind each stock flight balance
+
+The released notebook played **600 seconds** of Asteroid Capitalist on the default stock course. The best single game showed **$3,150**. Across 5 games the recorded total was **$10,550**. The organizer's practice row contained 0.0 and its raw score was unavailable. The practice runner kept **28 original pictures** (1,244,950 bytes) to support the per-game balances. The full camera check covered 3,000 pictures (130,591,826 bytes). On Ubuntu, 299 of 299 shared controls and 299 decision pictures matched. The revised runner saved 4 original pictures over its 60-second flight. Both runners rebuilt the same contestant notebook. The revised suite passed 697 tests. [Game balances and pictures](https://github.com/lucronn/sdcp/blob/main/benchmarks/flight-closing/stock-clock/full-game.json) · [Earlier stock circuit](https://github.com/lucronn/sdcp/blob/main/benchmarks/flight-closing/stock-clock/earlier-circuit.json) · [Original downloads and updated practice runner](https://github.com/lucronn/sdcp/releases/tag/stock-flight-balance-pictures) [Watch the game cameras](benchmarks/flight-closing/stock-clock/stock-flight.mp4#t=0.1)
+
 ## The released player on the July transfer course
 
 The released notebook finished July in **3:28.550**. The alternate-look notebook finished July in **3:28.550**. 11,996 of 11,996 shared game pictures matched. 2,999 of 2,999 shared controls matched. [Both scorecards, original cameras and full control histories](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/repeated-corridor/selected-july-clock.json) [Watch the game cameras](benchmarks/first-person-maze/opening-bounds/july-finish.mp4#t=0.1)
