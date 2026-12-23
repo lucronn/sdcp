@@ -1,0 +1,7 @@
+# One rotation for several visible Hextris pieces
+
+The selected notebook steers toward the closest block it can see. On the older August and October recordings, its reader found more than one approaching block in 298 and 341 decision pictures respectively. This trial checks which groups a single rotation could clear when several blocks are within one pictured block thickness of the nearest landing. It changes the original choice only when another orientation would clear more blocks. [Participant change](planner.patch) · [Targeted tests](test_landing_group.py)
+
+Play both frozen notebooks for two minutes apiece on the familiar August and October boards and on two unopened boards, June and September. Alternate which notebook goes first. Each game should deliver all 599 decisions and 2,396 camera frames. Preserve any incomplete pair and allow one repeat for a short game clock. Read the final score from the original game screen. Require a higher combined score and no loss on either new board, and at least as many combined points on the two familiar boards. Release qualification also requires the four public opening games, both save layouts and the 46-road control corpus. [Courses and order](courses.json) · [Frozen notebooks](builds.json) · [Rebuildable package](package.json)
+
+Hextris was created by Logan Engstrom, Garrett Finucane, Noah Moroze and Michael Yang. [Original game](https://github.com/Hextris/hextris/tree/3f4847dc8fd7dab3d1c87e6324b9159d92fbd396)

@@ -1,0 +1,66 @@
+--- a/hexagon.py
++++ b/hexagon.py
+@@ -45 +45 @@
+-def read_board(image, components):
++def scan_board(image, components):
+@@ -78 +78 @@
+-    return stacks, sorted(arriving)
++    return stacks, sorted(arriving), thickness
+@@ -81,2 +81,6 @@
+-def connection(stacks, lane, tone):
+-    level = len(stacks[lane])
++def read_board(image, components):
++    board = scan_board(image, components)
++    return board[:2] if board is not None else None
++
++
++def connected_cells(stacks, lane, level, tone):
+@@ -92 +96,5 @@
+-    return len(seen)
++    return seen
++
++
++def connection(stacks, lane, tone):
++    return len(connected_cells(stacks, lane, len(stacks[lane]), tone))
+@@ -104,0 +113,33 @@
++def group_clearance(stacks, pieces, steps):
++    """Count each pictured group once after nearby pieces land at this orientation."""
++    landed = [stack.copy() for stack in stacks]
++    added = []
++    for lane, tone in pieces:
++        side = (lane - steps) % 6
++        added.append((side, len(landed[side])))
++        landed[side].append(tone)
++
++    counted = set()
++    clear = 0
++    for side, depth in added:
++        if (side, depth) in counted:
++            continue
++        group = connected_cells(landed, side, depth, landed[side][depth])
++        counted.update(group)
++        if len(group) >= 3:
++            clear += len(group)
++    return clear
++
++
++def group_steering(stacks, incoming, thickness):
++    nearest, lane, tone = incoming[0]
++    original = steering(stacks, lane, tone)
++    if len(incoming) == 1 or incoming[1][0] > nearest + thickness:
++        return original
++    pieces = [(side, color) for gap, side, color in incoming if gap <= nearest + thickness]
++    rotations = (0, 1, -1, 2, -2, 3)
++    scores = {step: group_clearance(stacks, pieces, step) for step in rotations}
++    best = max(rotations, key=scores.get)
++    return best if scores[best] > scores[original] else original
++
++
+@@ -112 +153 @@
+-        board = read_board(image, components)
++        board = scan_board(image, components)
+@@ -115,3 +156 @@
+-        stacks, incoming = board
+-        _, lane, tone = incoming[0]
+-        steps = steering(stacks, lane, tone)
++        steps = group_steering(*board)
