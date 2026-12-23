@@ -1,6 +1,7 @@
 """Replay the original camera and control receipts through the candidate's ordinary SDK entry point."""
 
 from argparse import ArgumentParser
+from functools import lru_cache
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -16,14 +17,12 @@ def replay(source, kit, game, *, decision_times=None, choices=None):
     packets = json.loads((game / "pictures.json").read_bytes())
     turns = [json.loads(s) for s in (game / "turns.jsonl").read_bytes().splitlines()]
     seconds = json.loads((game / "practice.json").read_bytes())["game_s"]
-    entries = {}
-
+    @lru_cache(maxsize=8)
     def picture(digest):
-        if digest not in entries:
-            data = (game / "pictures" / (digest + ".jpg")).read_bytes()
-            assert sha256(data).hexdigest() == digest
-            entries[digest] = data
-        return entries[digest]
+        data = (game / "pictures" / (digest + ".jpg")).read_bytes()
+        if sha256(data).hexdigest() != digest:
+            raise ValueError(f"Original JPEG differs from its recorded hash: {digest}")
+        return data
 
     player = Agent()
     first_difference = None

@@ -6,7 +6,7 @@ on:
         description: Crossing notebook to verify
         default: monochrome
         type: choice
-        options: [monochrome, four-frogs-stock, river-edges, fast-steering, packed-motion, packed-onward, deferred-camera, maze-walls-stock, maze-result-stock, maze-turn-stock, maze-nearer-stock, maze-return-stock, maze-floor-range, maze-floor-crop, maze-joined-stock, maze-opening-bounds, maze-sloping-stock, maze-repeat-stock]
+        options: [monochrome, four-frogs-stock, river-edges, fast-steering, packed-motion, packed-onward, deferred-camera, replay-memory, maze-walls-stock, maze-result-stock, maze-turn-stock, maze-nearer-stock, maze-return-stock, maze-floor-range, maze-floor-crop, maze-joined-stock, maze-opening-bounds, maze-sloping-stock, maze-repeat-stock]
 permissions:
   contents: read
 jobs:
@@ -14,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        case: ${{ fromJSON(inputs.study == 'maze-opening-bounds' && '["stock","opening-a","opening-b","opening-c"]' || startsWith(inputs.study, 'maze-floor-') && '["stock","depth-a","depth-b"]' || (inputs.study == 'packed-motion' || inputs.study == 'deferred-camera') && '["a","b","stock","motion"]' || endsWith(inputs.study, '-stock') && '["stock"]' || '["a","b","stock"]') }}
+        case: ${{ fromJSON(inputs.study == 'replay-memory' && '["memory"]' || inputs.study == 'maze-opening-bounds' && '["stock","opening-a","opening-b","opening-c"]' || startsWith(inputs.study, 'maze-floor-') && '["stock","depth-a","depth-b"]' || (inputs.study == 'packed-motion' || inputs.study == 'deferred-camera') && '["a","b","stock","motion"]' || endsWith(inputs.study, '-stock') && '["stock"]' || '["a","b","stock"]') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
@@ -75,6 +75,9 @@ jobs:
       - name: Measure the lane reader on the three original color-game cameras
         if: matrix.case == 'motion'
         run: python benchmarks/moving-lanes/transfer/packed-motion/linux.py "$RUNNER_TEMP/crossing" --study "$GITHUB_WORKSPACE/$STUDY_DIR"
+      - name: Replay ten minutes with bounded camera memory
+        if: matrix.case == 'memory'
+        run: python benchmarks/moving-lanes/transfer/defer-earlier-picture/replay-memory/linux.py "$RUNNER_TEMP/crossing"
       - name: Measure exact floor detection on native maze cameras
         if: startsWith(matrix.case, 'depth-')
         run: python benchmarks/first-person-maze/floor_range_linux.py "$RUNNER_TEMP/crossing" "${CASE#depth-}" --study "$STUDY_DIR"
@@ -96,6 +99,8 @@ jobs:
             done
           elif [[ "$CASE" == depth-* || "$CASE" == opening-* ]] && [ -d depth ]; then
             files=(depth)
+          elif [ "$CASE" = memory ] && [ -d memory ]; then
+            files=(memory)
           elif [ "$CASE" = motion ] && [ -d motion ]; then
             files=(motion)
           elif [ -d cameras ]; then
