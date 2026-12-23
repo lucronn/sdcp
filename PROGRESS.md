@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## One earlier turn before the ship disappears
+
+Reversing one movement 0.4 seconds before a recorded ship loss moved the first loss from **57.8 to 58.6 seconds** on stock and **22.0 to 59.6 seconds** on the second course. Across the two-minute runs the released player earned **$4,300** and the altered runs earned **$4,610** in pictured game cash. Both turns were picked from earlier recordings. A live player still needs a visible cue to choose them. [Four complete games and pictured results](https://github.com/lucronn/sdcp/blob/main/benchmarks/flight-closing/stock-clock/steering/before-loss/README.md) · [Original camera downloads](https://github.com/lucronn/sdcp/releases/tag/flight-visible-position-trials) [Watch the game cameras](benchmarks/flight-closing/stock-clock/steering/before-loss/one-earlier-turn.mp4#t=0.1)
+
 ## Waiting only after a pictured reserve loss
 
 The reserve-loss trial earned **$4,300** against **$4,300** across the stock and unopened two-minute courses. The trial changed six controls on stock and 14 on the unopened course. All 1,198 decision pictures matched the released player byte for byte. Both players ended with five ships on stock and six on the unopened course. The trial missed the registered game criteria, so the released notebook stays selected. [Per-course cash, best single game, ships and restarts](https://github.com/lucronn/sdcp/blob/main/benchmarks/flight-closing/stock-clock/steering/reserves/loss-results.md) · [Three additional camera recordings](https://github.com/lucronn/sdcp/releases/tag/flight-visible-position-trials) [Watch the game cameras](benchmarks/flight-closing/stock-clock/steering/reserves/reserve-loss-steering.mp4#t=0.1)
