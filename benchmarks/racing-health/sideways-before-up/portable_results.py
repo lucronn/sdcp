@@ -133,7 +133,14 @@ def measure(root, trial, kit, *, single_road=None, study=HERE):
             "attempts": attempts,
         }
         if complete:
-            item["comparison"] = steering(old, new)
+            comparison = item["comparison"] = steering(old, new)
+            first_request = comparison["first_different_request"]
+            first_picture = comparison["first_different_picture"]
+            camera_changed_first = (
+                name in predicted
+                and first_picture is not None
+                and (first_request is None or first_picture <= first_request)
+            )
             events = chosen_turns(new, agent)
             item["events"] = events
             if events:
@@ -145,10 +152,9 @@ def measure(root, trial, kit, *, single_road=None, study=HERE):
                     )
                     for role, race in zip(ROLES, (old, new), strict=True)
                 }
-                assert all(
-                    w[str(tick)]["image"] == events[0]["image"]
-                    for w in windows.values()
-                )
+                assert windows["trial"][str(tick)]["image"] == events[0]["image"]
+                if not camera_changed_first:
+                    assert windows["release"][str(tick)]["image"] == events[0]["image"]
                 item["first_turn_pictures"] = {
                     "first_unobstructed_gauges": clear_gauge(windows, tick + 5),
                     "samples": {
@@ -165,14 +171,19 @@ def measure(root, trial, kit, *, single_road=None, study=HERE):
                 item["original_reproduced"] = fingerprint(old) == ref
                 assert item["original_reproduced"]
                 expected = frozen[name]["original"]["changes"]
-                first = item["comparison"]["first_different_request"]
-                assert (
-                    (expected[0]["frame"] if expected else None)
-                    == first
-                    == (events[0]["frame"] if events else None)
-                )
-                if events:
-                    assert events[0]["image"] == expected[0]["image"]
+                registered_turn = expected[0]["frame"] if expected else None
+                actual_turn = events[0]["frame"] if events else None
+                if camera_changed_first:
+                    item["unmatched_start"] = {
+                        "first_different_picture": first_picture,
+                        "first_different_reply": first_request,
+                        "registered_turn": registered_turn,
+                        "actual_turn": actual_turn,
+                    }
+                else:
+                    assert registered_turn == first_request == actual_turn
+                    if events:
+                        assert events[0]["image"] == expected[0]["image"]
             if "turn-" + name in refs:
                 item["registered_reproduced"] = fingerprint(new) == refs["turn-" + name]
             if predicted.get(name, {}).get("fingerprint"):
@@ -209,6 +220,7 @@ def summarize(rows, schedule, refs):
     familiar_pass = (
         all(rows[n]["complete"] for n in schedule["primary"])
         and all(rows[n].get("registered_reproduced") for n in targets)
+        and not any("unmatched_start" in rows[n] for n in schedule["primary"])
         and not set(clean_losses).intersection(schedule["primary"])
     )
     totals = {

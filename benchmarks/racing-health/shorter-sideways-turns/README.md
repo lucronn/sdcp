@@ -13,6 +13,8 @@ For each complete two-minute race, check all 599 decisions, 2,396 pictures, acce
 
 Each score is the best life in a two-minute native Ubuntu race. Each variant made exactly one different steering decision relative to the selected driver on its own camera. Both new controls matched their earlier 599 replies and 2,396 pictures. These are numbers read from the game. The practice gateway returned null and saved zero. [Watch all three turn lengths](short-turns.mp4#t=0.1) · [Every measured result](results.json)
 
+On road 341528, the 0.05-second turn led to a crash at 18.40 seconds with 88 points. The driver reached 563 on its next life. The 0.10-second turn finished cleanly at 674 and went on to the eight-road test. [Pictured scorecard](scorecards.png) · [Eight-road comparison](../shorter-sideways-driver/)
+
 ## What the pictures showed
 
 On road 736006, two seconds after the changed reply the selected driver showed 23 points. The one-, two- and three-tick cars showed 22, 21 and 21.

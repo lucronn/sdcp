@@ -15,6 +15,14 @@ sys.path.insert(0, str(HERE.parent / "hold-the-racing-escape"))
 from escape_film import Camera, FPS, GREEN, INK, MUTED, PAPER, pair, text
 
 
+@lru_cache(maxsize=128)
+def camera_detail(camera, tick, agent):
+    raw = (camera.folder / "pictures" / (camera.frames[tick] + ".jpg")).read_bytes()
+    colors = agent.race_colors(agent.track_image(raw))
+    car = agent.track_player(colors.car, colors.filled)
+    return {"car": car[:2]} if car is not None else None
+
+
 def film(root, candidate, output):
     sys.path.insert(0, str(candidate))
     import agent
@@ -43,14 +51,6 @@ def film(root, candidate, output):
         ]
         for name in names
     }
-
-    @lru_cache(maxsize=128)
-    def detail(name, role, tick):
-        cam = cameras[name][role]
-        raw = (cam.folder / "pictures" / (cam.frames[tick] + ".jpg")).read_bytes()
-        colors = agent.race_colors(agent.track_image(raw))
-        car = agent.track_player(colors.car, colors.filled)
-        return {"car": car[:2]} if car is not None else None
 
     section = 12
     summary = section * len(names)
@@ -103,7 +103,7 @@ def film(root, candidate, output):
                 tick = max(4, min(2396, first - 8 + int(local * 7)))
                 if local < 7:
                     ticks = [tick, tick]
-                    samples = [detail(name, i, tick) for i in range(2)]
+                    samples = [camera_detail(cam, tick, agent) for cam in cams]
                     captions = ["Original steering", "New steering"]
                     footer = f"The first different reply came at {first / 20:.2f} seconds. Each reply covers 0.20 seconds."
                 else:

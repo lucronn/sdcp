@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Eight racing scores matched the forecast. Seven races matched every picture.
+
+I used earlier recordings to predict the scores on eight familiar roads. I published the predictions, then let the camera-only driver race. It hit all eight. Seven runs also matched every steering decision and game picture. On road 601194, the very first picture differed. The car made five different decisions, the first at 13 seconds, and still finished at 672. [Watch the two cameras](benchmarks/racing-health/shorter-sideways-driver/eight-road-replay.mp4#t=0.1) · [Predictions published before the races](https://github.com/lucronn/sdcp/blob/30f45e34/benchmarks/racing-health/shorter-sideways-driver/expected-paths.json)
+
+Across eight two-minute races, the current contest driver scored **4,747 points and crashed twice**. The earlier experiment scored **5,272**. Shortening its turn from 0.15 to 0.10 seconds raised that to **5,286**, with **zero crashes** in both experiments. Each total adds the best life on each road. The new driver still scored below the current one on three clean roads, by 14 points on one, four on another and one on the third. I kept the current contest notebook. The shorter turn gained eight points on one road and six on another. [See the 0.05-, 0.10- and 0.15-second turns](benchmarks/racing-health/shorter-sideways-turns/short-turns.mp4#t=0.1) · [All eight scores](benchmarks/racing-health/shorter-sideways-driver/) · [Original recordings and notebook](https://github.com/lucronn/sdcp/releases/tag/racing-shorter-sideways) · [Investigate the five different steering decisions](https://github.com/lucronn/sdcp/issues/178)
+
 ## The racer recognized both escapes from the game camera
 
 The current driver crashed with 378 and 391 points on two practice roads. The experimental notebook spotted both turns for itself and finished with **655 and 648**. All 4,792 camera frames matched the two earlier winning runs. [Watch both turns](benchmarks/racing-health/sideways-before-up/sideways-escape.mp4#t=0.1)
