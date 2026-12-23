@@ -44,12 +44,14 @@ BOARDS = {
 def play_pair(root, board):
     stock, candidate = root / "released", root / "trial"
     build(stock, candidate)
-    date, order = BOARDS[board]
+    date, order = (None, ("released", "trial")) if board == "january" else BOARDS[board]
     for role in order:
         stage = root / role
-        subprocess.run([sys.executable, BENCH / "flight-closing/stock-clock/capture.py", stage,
-                        root / (board + "-" + role), "--game", "blarglike", "--minutes", "2",
-                        "--practice-date", date], check=True)
+        command = [sys.executable, BENCH / "flight-closing/stock-clock/capture.py", stage,
+                   root / (board + "-" + role), "--game", "blarglike", "--minutes", "10" if date is None else "2"]
+        if date is not None:
+            command.extend(["--practice-date", date])
+        subprocess.run(command, check=True)
     sys.path.insert(0, str(BENCH / "flight-closing/stock-clock/steering/held-clearance"))
     from pack import write_archive
     stats = write_archive(root, root / (board + "-cameras.tar.zst"), True,
@@ -60,6 +62,6 @@ def play_pair(root, board):
 if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path)
-    parser.add_argument("--board", choices=BOARDS, default="february")
+    parser.add_argument("--board", choices=(*BOARDS, "january"), default="february")
     args = parser.parse_args()
     play_pair(args.root.resolve(), args.board)
