@@ -5,7 +5,7 @@ on:
       study:
         type: choice
         description: Registered exchange to play
-        options: [recovery-reply-exchange, opening-up-tick, delayed-right-tick, later-up-or-right]
+        options: [recovery-reply-exchange, opening-up-tick, delayed-right-tick, later-up-or-right, rejoined-turn-exchange]
         default: recovery-reply-exchange
       cases:
         type: string
@@ -35,6 +35,9 @@ jobs:
             /benchmarks/racing-health/keep-turn-direction/
             /benchmarks/racing-health/delayed-right-tick/
             /benchmarks/racing-health/later-up-or-right/
+            /benchmarks/racing-health/rejoined-turn-exchange/
+            /benchmarks/racing-health/preserve-stripe-ticks/
+            /benchmarks/racing-health/clear-the-whole-turn/
             /benchmarks/racing-health/racing-side-clearance/
             /benchmarks/racing-health/previous-car-fill/
             /benchmarks/racing-health/return-reserve/
@@ -56,7 +59,8 @@ jobs:
       - name: Play both frozen notebooks
         env:
           COURSE: ${{ matrix.name }}
-        run: python -u benchmarks/racing-health/recovery-reply-exchange/exchange.py "$RUNNER_TEMP/recording" "$COURSE"
+          SCRIPT: ${{ inputs.study == 'rejoined-turn-exchange' && 'rejoined-turn-exchange/runner.py' || 'recovery-reply-exchange/exchange.py' }}
+        run: python -u "benchmarks/racing-health/$SCRIPT" "$RUNNER_TEMP/recording" "$COURSE"
       - name: Pack the original pictures, controls and score rows
         if: always()
         env:
