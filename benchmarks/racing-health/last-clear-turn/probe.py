@@ -46,14 +46,14 @@ Agent.step = _one_racing_probe
 """
 
 
-def build_case(base, folder, case):
+def build_case(base, folder, case, intervention=diagnostic_source):
     folder.mkdir(parents=True)
     (folder/'kit').symlink_to(base/'kit',target_is_directory=True)
     source = folder/'player'
     shutil.copytree(base/'source',source)
     if case != 'release':
         with (source/'agent.py').open('a') as f:
-            f.write(diagnostic_source(case))
+            f.write(intervention(case))
     book = folder/'player.ipynb'
     subprocess.run([sys.executable,'build_submission.py',book],cwd=source,check=True)
     identity = dict(notebook=sha256(book.read_bytes()).hexdigest(), agent=sha256((source/'agent.py').read_bytes()).hexdigest())
@@ -63,15 +63,15 @@ def build_case(base, folder, case):
     return identity
 
 
-def capture(root, batch):
+def capture(root, batch, *, cases=None, intervention=diagnostic_source, runner=__file__):
     stage(root/'base',notebook_release=pins())
     out = root/'evidence'
     out.mkdir()
     seen = {}
-    for case in BATCHES[batch]:
+    for case in (BATCHES[batch] if cases is None else cases):
         folder = root/case
-        identity = build_case(root/'base',folder,case)
-        subprocess.run([sys.executable,__file__,folder,'--play'],check=True)
+        identity = build_case(root/'base',folder,case,intervention)
+        subprocess.run([sys.executable,runner,folder,'--play'],check=True)
         race = folder/'s-player'
         receipt = read(race/'practice.json')
         assert receipt['notebook_sha256']==identity['notebook'] and receipt['source_sha256']==identity['agent']
