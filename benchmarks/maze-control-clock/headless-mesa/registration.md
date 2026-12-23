@@ -1,0 +1,9 @@
+# Does the stock headless maze get more game time with Mesa installed?
+
+The previous full runs on four-CPU native Linux hosts logged a missing Mesa EGL vendor file. All eight games identified SwiftShader. Blarglike reached 383.55 seconds on x86-64 and 418.15 seconds on ARM64 against the 600-second registry target.
+
+Run two full Blarglike episodes, sequentially on each native GitHub runner. Use x86-64 stock then Mesa, ARM64 Mesa then stock. Keep the same rebuilt released notebook (2389ee08), offline participant image, organizer, browser executable, public seed, 1600 × 1000 viewport and headless mode. Select only Blarglike via the organizer's public game option. Read the duration and wall allowance from the normal organizer. Leave both at their 600-game-second and 840-real-second defaults.
+
+The trial gateway image adds Debian's EGL loader, Mesa EGL vendor and software rendering driver to the stock container. Request the surfaceless EGL platform for that gateway. Compare the organizer's actual renderer string in each arm, the episode wall time, game seconds, drawn pictures, accepted replies, any errors, restarts, retries and the saved score. Record every initial attempt, including capped games or a trial that still uses SwiftShader.
+
+A host shows a material gain if SwiftShader changes to Mesa llvmpipe on the same headless browser, the tested machine and seeds match, and the trial either reaches at least 60 additional game seconds or both arms finish and Mesa cuts episode wall time by at least 10%. Require at least 99% of decisions available on the reached clock, all reached frames drawn and no callback errors, lost inputs, retries or browser restarts in the trial. The separate ten-minute gate still requires 600 seconds, 12,000 drawn pictures, at least 99% of 2,999 replies and no wall cap. This tests a single game on these hosts. Retain both original results regardless of outcome.
