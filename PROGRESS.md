@@ -8,6 +8,8 @@ At 12.6 seconds the car sat at the same height on Mac and Linux. Two pixels insi
 
 I checked the change against 3,615 original pictures with measurable edges. One-row errors fell from **67 to 36**. All **709 tests** passed. [Independent picture measurements](https://github.com/lucronn/sdcp/blob/main/benchmarks/racing-health/pictured-car-center/outline.json) · [Seven-course race comparison](https://github.com/lucronn/sdcp/tree/main/benchmarks/racing-health/pictured-car-center)
 
+In seven Linux races the better position reading gained one point on one road. Five roads tied, including both previously unused ones. On the remaining road the trial scored 478 against 575 and missed an early decision. I kept the released notebook. [All first attempts and their clocks](https://github.com/lucronn/sdcp/blob/main/benchmarks/racing-health/pictured-car-center/results.json)
+
 ## The racing change that won on Mac and lost on Linux
 
 The racer looks 26 moves ahead. I tried charging it a little for planning beyond the top of the picture. On my Mac that took one road from **342 points and three crashes** to **650 and zero**. On Linux the same trial crashed twice and scored **501**. The released driver crashed once and scored **575**. I kept the released driver. [Watch the two Linux drivers](benchmarks/racing-health/visible-lookahead/seven-roads.mp4#t=0.1) · [Compare all seven roads](https://github.com/lucronn/sdcp/tree/main/benchmarks/racing-health/visible-lookahead)

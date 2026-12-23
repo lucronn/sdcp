@@ -8,7 +8,8 @@ from urllib.request import urlopen
 
 from study import COURSES, HERE
 from pair import build, read
-from verify import unpack_archive
+from race_archives import unpack_archive
+from cross_hosts import compare
 
 
 def check(root, local):
@@ -16,13 +17,14 @@ def check(root, local):
     sources=root/'players'
     build(sources,HERE)
     manifest=read(HERE/'archives.json')
-    for road in COURSES:
-        dest=(local or root)/(road+'.tar.zst')
-        entry=manifest[road]
+    for batch in (*COURSES,'mac-f'):
+        road='f' if batch=='mac-f' else batch
+        dest=(local or root)/(batch+'.tar.zst')
+        entry=manifest[batch]
         if local is None:
             with urlopen(entry['url'],timeout=120) as response, dest.open('wb') as file:
                 shutil.copyfileobj(response,file)
-        run=root/road
+        run=root/batch
         unpack_archive(entry,dest,run)
         for name in ('release','trial','kit'):
             (run/name).symlink_to(sources/name,target_is_directory=True)
@@ -31,7 +33,8 @@ def check(root, local):
             original=read(audit)
             subprocess.run([sys.executable,HERE/'study.py',run,road,'--audit',role],check=True)
             assert read(audit)==original
-        print(road,'verified',flush=True)
+        print(batch,'verified',flush=True)
+    assert compare(root/'f',root/'mac-f')==read(HERE/'cross-hosts.json')
     subprocess.run([sys.executable,HERE/'results.py',root,'--check'],check=True)
 
 

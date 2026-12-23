@@ -12,4 +12,24 @@ All three new tests and the 706 existing tests passed with the frozen trial. The
 
 ## Seven paired races
 
-Both notebooks play the same Linux courses, including two previously unused seeds. The first attempts record the participant's camera, controls and visible scores. [Capture job](https://github.com/lucronn/sdcp/actions/runs/51264518249) · [Tracking issue](https://github.com/lucronn/sdcp/issues/153)
+The trial scored **478** on the problem road and crashed twice. The released driver scored **575** and crashed once. The trial also missed the frame-8 decision, so those two attempts had different early input schedules. I kept the released notebook. Both new roads tied. [Seven scorecards and selection](results.json) · [Original result cards](result-cards.png) · [First attempts](https://github.com/lucronn/sdcp/actions/runs/51264518249)
+
+| Linux road | Time | Best score, current → trial | Crashes, current → trial |
+| --- | ---: | ---: | ---: |
+| F | 120 s | 575 → 478 | 1 → 2 |
+| E | 120 s | 679 → 679 | 0 → 0 |
+| K | 120 s | 379 → 379 | 1 → 1 |
+| L | 120 s | 661 → 662 | 0 → 0 |
+| Standard | 30 s | 171 → 171 | 0 → 0 |
+| M · new | 120 s | 656 → 656 | 0 → 0 |
+| N · new | 120 s | 663 → 663 | 0 → 0 |
+
+Points are the highest score pictured in one life. The public practice organizer returned a blank raw racing score and saved 0.0. All 7,485 commands actually delivered in these fourteen games were reproduced independently. Thirteen games received every scheduled decision. [Measured decisions](results.json) · [Both Mac and Linux F clocks](cross-hosts.json) · [Capture archive checksums](archives.json)
+
+On the Mac F course the current driver scored 342 and the trial scored 337. Both crashed three times and received all 599 decisions. The live trial's first Mac/Linux discrepancy was a missing decision at 0.4 seconds on Linux. The camera exchange at 12.6 seconds above isolates a reader difference on previously saved requests. [Compare the two live timelines](cross-hosts.json) · [Archived source pictures](https://github.com/lucronn/sdcp/releases/tag/pictured-car-center)
+
+To repeat the archive check, install the repository's pinned [practice requirements](../../submission-output/public-roster/owned-reader/arm-linux/requirements.txt) with Python 3.12, a C compiler, libjpeg, patch and zstd. Then run the verifier in a fresh directory.
+
+```sh
+python benchmarks/racing-health/pictured-car-center/verify_archive.py /tmp/sdcp-pictured-center
+```

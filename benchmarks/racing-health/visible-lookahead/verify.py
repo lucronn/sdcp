@@ -4,23 +4,10 @@ import json
 from pathlib import Path
 import subprocess
 import sys
-import tarfile
 from urllib.request import urlopen
 
 from pair import COURSES, STUDY, build, read
-from run import digest
-
-
-def unpack_archive(item, archive, folder):
-    assert archive.stat().st_size==item['bytes'] and digest(archive)==item['sha256']
-    folder.mkdir()
-    with subprocess.Popen(['zstd','-dc',archive],stdout=subprocess.PIPE) as decoder:
-        with tarfile.open(fileobj=decoder.stdout,mode='r|') as compressed:
-            compressed.extractall(folder,filter='data')
-        while decoder.stdout.read(65536):
-            pass
-        if decoder.wait():
-            raise ValueError(f'Truncated archive: {archive.name}')
+from race_archives import unpack_archive
 
 
 def verify(root, archives):
