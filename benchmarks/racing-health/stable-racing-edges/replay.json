@@ -1,0 +1,363 @@
+{
+  "machine": {
+    "platform": "macOS-27.3-arm64-arm-64bit",
+    "machine": "arm64",
+    "python": "3.12.11",
+    "orders": [
+      "release-trial",
+      "trial-release",
+      "release-trial",
+      "trial-release"
+    ]
+  },
+  "clock": "thread_time_ns and perf_counter_ns around Agent.step after restoring the observation",
+  "behavior": {
+    "release": {
+      "roads": {
+        "live/held1": {
+          "seed": 242189,
+          "recorded_score": 654,
+          "decisions": 599,
+          "changed_frames": [],
+          "actions_sha256": "4cbd8a20ac742a277d3a7d0503a3c486f276aba38ea3ad9ff277b335f33e6e9c"
+        },
+        "live/held2": {
+          "seed": 736006,
+          "recorded_score": 651,
+          "decisions": 599,
+          "changed_frames": [],
+          "actions_sha256": "6324ce66139bb7296b827bf4a4c83a907c5e59d88c91293771ff16f166726244"
+        },
+        "live/held3": {
+          "seed": 165184,
+          "recorded_score": 668,
+          "decisions": 599,
+          "changed_frames": [],
+          "actions_sha256": "a47b0536a20a036420f1aa6ff36ad2197dbbfd8c5e29c6293b84c43fea8f424a"
+        },
+        "live/held4": {
+          "seed": 230145,
+          "recorded_score": 664,
+          "decisions": 599,
+          "changed_frames": [],
+          "actions_sha256": "736e02765904c7015bdcde4140678614355dec18a7ca10427f016d96428a6921"
+        },
+        "live/held5": {
+          "seed": 341528,
+          "recorded_score": 674,
+          "decisions": 599,
+          "changed_frames": [],
+          "actions_sha256": "017be9c6af766cdf5768ec5ad1807fd9cfe6bc2b6ba64500bc9ed67b77b28947"
+        },
+        "live/held6": {
+          "seed": 680897,
+          "recorded_score": 655,
+          "decisions": 599,
+          "changed_frames": [],
+          "actions_sha256": "e502cd7374b9c2f51ba35f2900b258156c82000f440278e4de914f016058b801"
+        },
+        "live/held7": {
+          "seed": 820648,
+          "recorded_score": 648,
+          "decisions": 599,
+          "changed_frames": [],
+          "actions_sha256": "ddad7a1a73e4d1652b2c9ea31cbc9f21e75f7cc6d977adef2164a7d6a6103700"
+        },
+        "live/held8": {
+          "seed": 601194,
+          "recorded_score": 672,
+          "decisions": 599,
+          "changed_frames": [],
+          "actions_sha256": "19d0d0580d9d683b66b673d923b2bdf789e1b4ba5674f4972568bdb1bf0c32b4"
+        },
+        "reference/held8": {
+          "seed": 601194,
+          "recorded_score": 672,
+          "decisions": 599,
+          "changed_frames": [],
+          "actions_sha256": "9312928a9d88e4ffad15bf6f493960d565c7831153f5d8770182b28539433c83"
+        }
+      },
+      "different_between_recordings": [
+        260,
+        264,
+        272,
+        476,
+        480
+      ]
+    },
+    "trial": {
+      "roads": {
+        "live/held1": {
+          "seed": 242189,
+          "recorded_score": 654,
+          "decisions": 599,
+          "changed_frames": [
+            292,
+            420,
+            448,
+            452,
+            456,
+            500,
+            796,
+            1104,
+            1240,
+            1260,
+            1444,
+            1624,
+            1628,
+            1632,
+            1700
+          ],
+          "actions_sha256": "19a62db3ccae101c45b3e2675e34d13349cbe1c574bed20a177128ecff2ff54d"
+        },
+        "live/held2": {
+          "seed": 736006,
+          "recorded_score": 651,
+          "decisions": 599,
+          "changed_frames": [
+            88,
+            92,
+            96,
+            196,
+            204,
+            208,
+            356,
+            360,
+            364,
+            396,
+            400,
+            404,
+            1112,
+            1116,
+            1120,
+            1124,
+            1160,
+            1164,
+            1192,
+            1560
+          ],
+          "actions_sha256": "cdc2194d042b5f415a64e780f3f53e394bbbc8a3920d0d032109921b353a15a6"
+        },
+        "live/held3": {
+          "seed": 165184,
+          "recorded_score": 668,
+          "decisions": 599,
+          "changed_frames": [
+            132,
+            136,
+            140,
+            496,
+            504,
+            508,
+            576,
+            580,
+            584,
+            588,
+            592,
+            824,
+            1088,
+            1192,
+            1196,
+            1220,
+            1224,
+            1228,
+            1800
+          ],
+          "actions_sha256": "a6f70def9fec9511654e471183e44e5e7dd368219c230ef26c28de7a8f33308b"
+        },
+        "live/held4": {
+          "seed": 230145,
+          "recorded_score": 664,
+          "decisions": 599,
+          "changed_frames": [
+            312,
+            916,
+            920,
+            924,
+            928,
+            968,
+            972,
+            980,
+            988,
+            1012,
+            1020,
+            1040,
+            1044,
+            1160,
+            1176,
+            1636,
+            1680,
+            1904
+          ],
+          "actions_sha256": "489ca8c807cc2e845be375aeaec6ac73fbafe35e9c1bd376b0966e25f2164d1e"
+        },
+        "live/held5": {
+          "seed": 341528,
+          "recorded_score": 674,
+          "decisions": 599,
+          "changed_frames": [
+            40,
+            348,
+            352,
+            356,
+            892,
+            896,
+            924,
+            964,
+            1248,
+            1252
+          ],
+          "actions_sha256": "22984d54f7b090c1ed982546276976c78131ad90ef6525bdda9447c3970fb84d"
+        },
+        "live/held6": {
+          "seed": 680897,
+          "recorded_score": 655,
+          "decisions": 599,
+          "changed_frames": [
+            88,
+            704,
+            820,
+            824,
+            864,
+            868,
+            944,
+            1092,
+            1180,
+            1432,
+            1440,
+            1636,
+            1640,
+            2304
+          ],
+          "actions_sha256": "75589f6ae1ba6564a741adcc3442980d5879289a80f38225fb236f2387b22a40"
+        },
+        "live/held7": {
+          "seed": 820648,
+          "recorded_score": 648,
+          "decisions": 599,
+          "changed_frames": [
+            156,
+            264,
+            340,
+            348,
+            352,
+            356,
+            372,
+            376,
+            380,
+            416,
+            420,
+            424,
+            428,
+            500,
+            1188,
+            1392,
+            1396,
+            1400,
+            1404,
+            1480,
+            1504
+          ],
+          "actions_sha256": "a104564bde5daad859dbece8586fe0ce92b5bf1530386650a078e01e6666e4f5"
+        },
+        "live/held8": {
+          "seed": 601194,
+          "recorded_score": 672,
+          "decisions": 599,
+          "changed_frames": [
+            48,
+            100,
+            104,
+            148,
+            152,
+            256,
+            260,
+            264,
+            324,
+            328,
+            472,
+            476,
+            480,
+            1100,
+            1104,
+            1108,
+            1168,
+            1268,
+            1272,
+            1292,
+            1296,
+            1312,
+            1316,
+            1420,
+            1528,
+            1532,
+            1560,
+            1564,
+            1732,
+            1844,
+            1852
+          ],
+          "actions_sha256": "cae55497b0db583b0a90995826c825c8252ba382aa5d47256d49836cf2cda8d3"
+        },
+        "reference/held8": {
+          "seed": 601194,
+          "recorded_score": 672,
+          "decisions": 599,
+          "changed_frames": [
+            48,
+            100,
+            104,
+            148,
+            152,
+            256,
+            260,
+            264,
+            324,
+            328,
+            472,
+            480,
+            1100,
+            1104,
+            1108,
+            1168,
+            1268,
+            1272,
+            1292,
+            1296,
+            1312,
+            1316,
+            1420,
+            1528,
+            1532,
+            1560,
+            1564,
+            1732,
+            1844,
+            1852
+          ],
+          "actions_sha256": "23cc3d99b3033b9b92b625071dc9c4bd7129837e6a91ee27b0db7e1581fb8c9b"
+        }
+      },
+      "different_between_recordings": [
+        264,
+        272,
+        480
+      ]
+    }
+  },
+  "timing": {
+    "release": {
+      "total_cpu_ms": 4883.791966,
+      "total_wall_ms": 4893.6430414999995,
+      "median_step_cpu_ms": 0.8464375,
+      "p95_step_cpu_ms": 1.25136475
+    },
+    "trial": {
+      "total_cpu_ms": 5079.143797,
+      "total_wall_ms": 5085.232232,
+      "median_step_cpu_ms": 0.886875,
+      "p95_step_cpu_ms": 1.2880207500000003
+    }
+  }
+}

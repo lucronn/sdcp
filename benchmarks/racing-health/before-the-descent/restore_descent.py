@@ -24,6 +24,28 @@ def rebuild(source, book, identity, helpers):
     )
 
 
+def audit_pair(folder, name, players, kit, study, *, health=None):
+    health = study.parent if health is None else health
+    (folder / "kit").symlink_to(kit, target_is_directory=True)
+    for role in read(study / "builds.json"):
+        (folder / role).symlink_to(players / role, target_is_directory=True)
+        audit_file = folder / (role + "-audit.json")
+        previously = read(audit_file)
+        subprocess.run(
+            [
+                sys.executable,
+                health / "racing-side-clearance/courses.py",
+                folder,
+                name,
+                "--audit",
+                role,
+            ],
+            env={**os.environ, "SDCP_CLEARANCE_STUDY": study.relative_to(health).as_posix()},
+            check=True,
+        )
+        assert read(audit_file) == previously
+
+
 def replay(downloads, root, kit, manifest, *, study=HERE):
     builds = read(study / "builds.json")
     helpers = read(study / "package.json")["native_helpers"]
@@ -42,25 +64,7 @@ def replay(downloads, root, kit, manifest, *, study=HERE):
 
     def audit(item):
         group, name = item
-        folder = root / group / name
-        (folder / "kit").symlink_to(kit, target_is_directory=True)
-        for role in builds:
-            (folder / role).symlink_to(players / role, target_is_directory=True)
-            audit_file = folder / (role + "-audit.json")
-            previously = read(audit_file)
-            subprocess.run(
-                [
-                    sys.executable,
-                    study.parent / "racing-side-clearance/courses.py",
-                    folder,
-                    name,
-                    "--audit",
-                    role,
-                ],
-                env={**os.environ, "SDCP_CLEARANCE_STUDY": study.name},
-                check=True,
-            )
-            assert read(audit_file) == previously
+        audit_pair(root / group / name, name, players, kit, study)
         print(f"Replayed both notebooks from {group}/{name}", flush=True)
 
     cases = [

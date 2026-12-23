@@ -6,6 +6,8 @@
 
 Running practice locally? [Sync your workspace to the selected notebook](benchmarks/submission-output/selected-notebook/).
 
+**Ignoring small patches of color cost the racer 408 points.** The filtered driver reached 4,878 points with 2 crashes across eight familiar roads. The earlier driver reached 5,286 with 0 crashes. [Watch the 36-second replay](https://lucronn.github.io/sdcp/#replay-27723b5eb5f07591) · [Road-by-road results](benchmarks/racing-health/stable-racing-edges/)
+
 **Eight racing scores matched the forecast. Seven races matched every picture.** The camera driver scored 5,286 points with zero crashes across eight familiar roads. It gained 14 points over the previous experiment. [Watch the independent replay](https://lucronn.github.io/sdcp/#replay-924e18aefcf97d23) · [Turn-length comparison](https://lucronn.github.io/sdcp/#replay-ab497ca1d73b4a6a) · [Full results](benchmarks/racing-health/shorter-sideways-driver/)
 
 **The racer recognized both escapes from the game camera.** Two practice crashes became clean finishes at 655 and 648 points. Three previously clean roads lost points. I kept the current contest notebook. [Watch the 44-second replay](https://lucronn.github.io/sdcp/#replay-2be5627c24c92bfa) · [Road-by-road results](benchmarks/racing-health/sideways-before-up/results.json) · [Notebook and original races](https://github.com/lucronn/sdcp/releases/tag/racing-sideways-before-up)

@@ -2,6 +2,14 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Ignoring small patches of color cost the racer 408 points
+
+Two recordings of the same road showed slightly different colors. At 13 seconds, 13 orange pixels were enough to send the same driver left in one recording and up in the other. I tried ignoring small patches of color. Both recordings then gave the same steering at 13.0 and 23.8 seconds. [Watch the pixels and native races](benchmarks/racing-health/stable-racing-edges/edge-filter.mp4#t=0.1)
+
+Across eight two-minute practice races, the earlier experimental driver scored **5,286 points with zero crashes**. The filtered driver scored **4,878 with two crashes**, losing on seven roads and tying on one. Each road counts the best score on a single life. I kept the existing contest download. [Every pictured score](benchmarks/racing-health/stable-racing-edges/) · [Original game recordings and notebook](https://github.com/lucronn/sdcp/releases/tag/racing-stable-edges)
+
+On road 242189, the car with both filters crashed at **104 points**. Filtering obstacles alone reproduced every move through that crash. Both cars reached 547 after restarting. Filtering only refills finished cleanly at **655**, one point ahead of the unfiltered car. [Watch the four filter settings](benchmarks/racing-health/stable-racing-edges/which-filter.mp4#t=0.1) · [Separate tests on road 242189](benchmarks/racing-health/stable-racing-edges/split-results.json) · [Next test on the seven remaining roads](https://github.com/lucronn/sdcp/issues/179)
+
 ## Eight racing scores matched the forecast. Seven races matched every picture.
 
 I used earlier recordings to predict the scores on eight familiar roads. I published the predictions, then let the camera-only driver race. It hit all eight. Seven runs also matched every steering decision and game picture. On road 601194, the very first picture differed. The car made five different decisions, the first at 13 seconds, and still finished at 672. [Watch the two cameras](benchmarks/racing-health/shorter-sideways-driver/eight-road-replay.mp4#t=0.1) · [Predictions published before the races](https://github.com/lucronn/sdcp/blob/30f45e34/benchmarks/racing-health/shorter-sideways-driver/expected-paths.json)
