@@ -17,3 +17,22 @@ The candidate scored **675 with zero crashes** on 680443. The released driver sc
 ## Eight new roads
 
 Both drivers scored 4,424 points across the eight new layouts and crashed 23 times. Every camera frame and every control matched. Road 669952 accounted for 21 crashes per driver. Two original pairs each missed a scheduled decision, and their registered repeats completed all 599 decisions per driver. The other three games matched the release and both notebook save layouts ran all 24 cells. [Eight-road scorecards](unseen.json) · [Original attempts](first-unseen.json) · [Two paired repeats](https://github.com/lucronn/sdcp/actions/runs/51323549956) · [Other games and notebook saves](stock-results.json)
+
+## What happened across 46 roads?
+
+On road 680443 the new driver scored **675 and finished without a crash**. The released driver scored 259 and crashed twice. On O and 518136, where the previous experiment lost points, the new driver reproduced the release's complete camera and input histories. Across all 46 paired courses, **45 matched on every camera frame and control**. [29-second camera and score comparison](clearance.mp4#t=0.1) · [Every qualification check](qualification.json)
+
+| Courses | Previous points | Revised points | Previous crashes | Revised crashes |
+| --- | ---: | ---: | ---: | ---: |
+| Three disputed roads | 1,275 | 1,691 | 3 | 1 |
+| Other 35 familiar roads | 22,444 | 22,444 | 2 | 2 |
+| Eight unopened roads | 4,424 | 4,424 | 23 | 23 |
+| **All 46** | 28,143 | 28,559 | 28 | 26 |
+
+All 46 scored pairs had complete native clocks. I kept the incomplete first attempts on open7, open8, new2 and repeated each of those pairs once. The other three public games matched and both save layouts ran all 24 cells. The installed source passed 737 tests and rebuilt the same frozen notebook. I selected the four-tick racer for the contest. [35 familiar courses](remaining.json) · [Eight new courses](unseen.json) · [Other games and saves](stock-results.json) · [Original captures and candidate source](https://github.com/lucronn/sdcp/releases/tag/racing-next-contact-records)
+
+| Course with a changed result | Previous points / crashes | Revised points / crashes |
+| --- | ---: | ---: |
+| 680443 (holdout4) | 259 / 2 | 675 / 0 |
+
+On new road 669952 both racers crashed 21 times in two minutes. The first crash card appeared at 5.80 seconds with 30 points. Their best life scored 32. The new car reader was never called on that run. [Camera and key archive](https://github.com/lucronn/sdcp/releases/download/racing-next-contact-records/unseen-open6.tar.zst) · [Replayed decisions](events-open6.json)

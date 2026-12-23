@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Can the racer wait another 200 milliseconds?
+
+When debris hid the car, I checked where its existing keys would take it over the next four ticks. On 680443 the last two boxes touched an obstacle. The racer steered and finished with **675 points and zero crashes**, up from **259 and two**. On the two roads where my last version went looking for trouble, the path was clear. Every picture and control matched the release. [Watch the four-tick check](benchmarks/racing-health/next-program-clearance/clearance.mp4#t=0.1)
+
+Across 46 practice roads the new driver scored **28,559** against **28,143** with **26 crashes against 28**. The other 45 roads matched frame for frame and control for control. That includes all eight new roads, where each driver scored **4,424 points with 23 crashes**. I selected the revised notebook for the contest. [All 46 paired results and original recordings](https://github.com/lucronn/sdcp/tree/main/benchmarks/racing-health/next-program-clearance#what-happened-across-46-roads)
+
 ## What 150 milliseconds of steering changed
 
 At 78.40 seconds one racer waited and the other pressed up for 150 milliseconds. I swapped that reply. The driver that used to finish with **374 points** now crashed again and scored **267**. The one that used to crash scored **374**. Both copied the other driver's entire race, right down to the last camera frame. [Watch the four runs side by side](benchmarks/racing-health/recovery-reply-exchange/exchange.mp4#t=0.1)
