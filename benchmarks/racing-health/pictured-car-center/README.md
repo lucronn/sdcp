@@ -32,8 +32,13 @@ On the Mac F course the current driver scored 342 and the trial scored 337. Both
 
 I ran the registered F pair once more. **Both drivers received all 599 decisions.** The release scored **575 with one crash**. The trial scored **479 with two**. With complete clocks the corrected trial gave the same first 63 commands on Linux and Mac, then diverged on the next request at 12.8 seconds. [Supplemental results](f-repeat.json) · [Independent Linux job](https://github.com/lucronn/sdcp/actions/runs/51265634167)
 
+## Why the next turn differed
+
+At 12.8 seconds the Mac and Linux drivers saw the same car position, health and road speed. The score counter showed a blue **67**. The drivers counted parts of those digits as health refills. All 31 pixels that differed between their refill maps lay inside the “67”. Exchanging just those pixels made the Mac driver turn left one frame later and the Linux driver one frame earlier. Exchanging the rest of the refill map left both plans unchanged. [See the two camera pictures and the 31 pixels](score-digits.png) · [Reproduce the steering change](score-ink.json) · [Follow the next trial](https://github.com/lucronn/sdcp/issues/154)
+
 To repeat the archive check, install the repository's pinned [practice requirements](../../submission-output/public-roster/owned-reader/arm-linux/requirements.txt) with Python 3.12, a C compiler, libjpeg, patch and zstd. Then run the verifier in a fresh directory.
 
 ```sh
 python benchmarks/racing-health/pictured-car-center/verify_archive.py /tmp/sdcp-pictured-center
+python benchmarks/racing-health/pictured-car-center/score_ink.py /tmp/sdcp-pictured-center
 ```

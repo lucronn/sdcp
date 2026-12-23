@@ -10,6 +10,8 @@ I checked the change against 3,615 original pictures with measurable edges. One-
 
 In seven Linux races the better position reading gained one point on one road. Five roads tied, including both previously unused ones. On the remaining road the trial scored 478 against 575 and missed an early decision. I repeated that road. Both drivers received all 599 decisions. The trial scored **479 with two crashes**, against **575 with one** for the release. I kept the released notebook. [Repeat scorecard](https://github.com/lucronn/sdcp/blob/main/benchmarks/racing-health/pictured-car-center/f-repeat.json) [All first attempts and their clocks](https://github.com/lucronn/sdcp/blob/main/benchmarks/racing-health/pictured-car-center/results.json)
 
+At 12.8 seconds both cameras showed a blue **67**. The driver counted parts of the score as health refills. Swapping 31 pixels in those digits changed when it turned left. [Compare the score pictures](https://github.com/lucronn/sdcp/blob/main/benchmarks/racing-health/pictured-car-center/score-digits.png) · [Follow the next test](https://github.com/lucronn/sdcp/issues/154)
+
 ## The racing change that won on Mac and lost on Linux
 
 The racer looks 26 moves ahead. I tried charging it a little for planning beyond the top of the picture. On my Mac that took one road from **342 points and three crashes** to **650 and zero**. On Linux the same trial crashed twice and scored **501**. The released driver crashed once and scored **575**. I kept the released driver. [Watch the two Linux drivers](benchmarks/racing-health/visible-lookahead/seven-roads.mp4#t=0.1) · [Compare all seven roads](https://github.com/lucronn/sdcp/tree/main/benchmarks/racing-health/visible-lookahead)
