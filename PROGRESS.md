@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The road that went from 21 crashes to zero
+
+My released driver scored **32 points and crashed 21 times** on one road. I gave the car more room around obstacles while keeping its planned left and right turns in order. It scored **691 without a crash** on the same road. Across 13 familiar roads, crashes fell from **23 to 1**. [Watch the two drivers on the same roads](benchmarks/racing-health/keep-turn-direction/roads.mp4#t=0.1)
+
+Then I drew eight new roads. The release finished all eight clean with **5,383 points**. The trial scored **4,988** and crashed twice, both on the same road. I kept the existing notebook as the contest download. All 42 races ran for two minutes. Scores came from the game camera. [Every road, score and recording](https://github.com/lucronn/sdcp/tree/main/benchmarks/racing-health/keep-turn-direction)
+
 ## Reading the same Hextris board with less CPU
 
 The two notebooks played the same one-minute Hextris game on Ubuntu. All **299 decisions** and **1,196 camera frames** matched. Both finished with **246 points** on the board. Median CPU per live decision went from **2.365 to 1.988 ms**. The whole request, including delivery, went from **4.940 to 4.576 ms**. [Watch the fresh board and both clocks](benchmarks/rotating-hexagon/thumbnail/april.mp4#t=0.1)

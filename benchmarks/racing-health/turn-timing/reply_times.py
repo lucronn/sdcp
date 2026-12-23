@@ -17,12 +17,12 @@ def times(values):
     return dict(median_ms=round(median(ordered),3), p95_ms=ordered[ceil(.95*len(ordered))-1])
 
 
-def measure(root):
-    repeats = read(HERE/'repeats.json') if (HERE/'repeats.json').exists() else {}
+def measure(root, study=HERE):
+    repeats = read(study/'repeats.json') if (study/'repeats.json').exists() else {}
     result = {}
     pooled = []
     for group in ('primary','unseen'):
-        comparisons = read(HERE/(group+'.json'))['comparisons']
+        comparisons = read(study/(group+'.json'))['comparisons']
         for road, compared in comparisons.items():
             folder = root / (group+'-repeat' if road in repeats.get(group,[]) else group) / road
             bounds = [v for v in (compared['first_different_request'], compared['first_different_picture']) if v is not None]
@@ -53,11 +53,13 @@ def measure(root):
 if __name__ == '__main__':
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument('recordings',type=Path)
+    cli.add_argument('--study',type=Path,default=HERE)
     cli.add_argument('--check',action='store_true')
     args = cli.parse_args()
-    actual = measure(args.recordings.resolve())
+    study = args.study.resolve()
+    actual = measure(args.recordings.resolve(), study)
     if args.check:
-        assert actual == read(HERE/'reply-times.json')
+        assert actual == read(study/'reply-times.json')
     else:
-        save(HERE/'reply-times.json', actual)
+        save(study/'reply-times.json', actual)
     print(actual['matches'], actual['release'], actual['trial'], actual['median_paired_change_ms'])
