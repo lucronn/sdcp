@@ -1,0 +1,34 @@
+--- a/agent.py
++++ b/agent.py
+@@ -786 +786,21 @@
+-def contact_patterns(mask, xs, rows, half_width, half_height):
++@lru_cache(maxsize=8)
++def interior_columns(width, height):
++    """Column centers whose left and right neighbors are inside an MSB-first row."""
++    stride = (width + 7) // 8
++    centers = ((1 << (width - 2)) - 1) << (stride * 8 - width + 1)
++    return int.from_bytes(centers.to_bytes(stride, 'big') * height, 'big')
++
++
++def solid_contact_pixels(packed, width, height):
++    """Keep all measured pixels belonging to a solid 3 by 3 square."""
++    if min(width, height) < 3:
++        return bytes(len(packed))
++    row = ((width + 7) // 8) * 8
++    bits = int.from_bytes(packed, 'big')
++    middle = bits & (bits >> 1) & (bits << 1) & interior_columns(width, height)
++    centers = middle & (middle >> row) & (middle << row)
++    across = centers | (centers >> 1) | (centers << 1)
++    return (across | (across >> row) | (across << row)).to_bytes(len(packed), 'big')
++
++
++def contact_patterns(mask, xs, rows, half_width, half_height, *, solid=False):
+@@ -787,0 +808,2 @@
++    if solid:
++        packed = solid_contact_pixels(packed, *mask.size)
+@@ -878 +900 @@
+-    blocked = contact_patterns(hazards, xs, rows, hazard_half_width, 8)
++    blocked = contact_patterns(hazards, xs, rows, hazard_half_width, 8, solid=True)
+@@ -882 +904 @@
+-    healing = contact_patterns(pickups, xs, rows, 7, 7)
++    healing = contact_patterns(pickups, xs, rows, 7, 7, solid=True)
