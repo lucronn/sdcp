@@ -1,0 +1,194 @@
+--- a/agent.py
++++ b/agent.py
+@@ -4342 +4342 @@
+-def game_thumbnail(jpeg, width):
++def game_thumbnail(jpeg, width, board_filter=None):
+@@ -4346,0 +4347,4 @@
++        if board_filter is not None:
++            image = board_filter.resize(source, target)
++            if image is not None:
++                return image
+@@ -6609,0 +6614,2 @@
++        from jpeg_rows import PuzzleThumbnail
++        self.hexagon_filter = PuzzleThumbnail.create() if self.hexagon else None
+@@ -6781 +6787 @@
+-            image = game_thumbnail(obs.image, 256)
++            image = game_thumbnail(obs.image, 256, self.hexagon_filter)
+--- a/jpeg_rows.c
++++ b/jpeg_rows.c
+@@ -373 +373 @@
+-struct maze_kernel {
++struct bilinear_kernel {
+@@ -378 +378 @@
+-static int maze_axis(struct maze_kernel *taps, int count, int input, float lo, float hi) {
++static int bilinear_axis(struct bilinear_kernel *taps, int count, int input, float lo, float hi) {
+@@ -385 +385,5 @@
+-        if (first < 0 || first + 4 > input || end <= first || end > first + 4) return 0;
++        if (first < 0) first = 0;
++        if (end > input) end = input;
++        if (end <= first || end > first + 4 || input < 4) return 0;
++        /* Anchor the last kernel inside the row. Unused channels carry zero weight. */
++        int anchor = first + 4 > input ? input - 4 : first;
+@@ -390,2 +394,2 @@
+-            raw[x-first] = value > 0 ? value : 0;
+-            sum += raw[x-first];
++            raw[x-anchor] = value > 0 ? value : 0;
++            sum += raw[x-anchor];
+@@ -393 +397 @@
+-        taps[i].first = (unsigned)first;
++        taps[i].first = (unsigned)anchor;
+@@ -400,3 +404,3 @@
+-static void maze_horizontal(const unsigned char *source, unsigned char *output,
+-                            const struct maze_kernel *taps) {
+-    for (int x = 0; x < TILE_W; ++x) {
++static void bilinear_horizontal(const unsigned char *source, unsigned char *output,
++                            const struct bilinear_kernel *taps, int width) {
++    for (int x = 0; x < width; ++x) {
+@@ -412,3 +416,3 @@
+-static void maze_vertical(const unsigned char *rows, unsigned char *output, const unsigned *w) {
+-    const size_t stride = BOARD_W * RGB;
+-    for (int i = 0; i < TILE_W * RGB; ++i) {
++static void bilinear_vertical(const unsigned char *rows, unsigned char *output, const unsigned *w,
++                              size_t stride, int width) {
++    for (int i = 0; i < width * RGB; ++i) {
+@@ -420,15 +424,8 @@
+-int sdcp_maze_board_v1(const unsigned char *source, size_t source_bytes,
+-                       const unsigned char *previous, size_t previous_bytes,
+-                       unsigned char *horizontal, size_t horizontal_bytes,
+-                       unsigned char *board, size_t board_bytes) {
+-    if (!source || source_bytes != MAZE_W*MAZE_H*RGB ||
+-        (previous ? previous_bytes != source_bytes : previous_bytes != 0) ||
+-        !horizontal || horizontal_bytes != BOARD_W*MAZE_H*RGB ||
+-        !board || board_bytes != BOARD_W*BOARD_H*RGB) return 0;
+-
+-    const double tile = MAZE_H / 22.0;
+-    const double left = (MAZE_W - 30*tile) / 2, top = (MAZE_H - 20*tile) / 2;
+-    struct maze_kernel xs[BOARD_W], ys[BOARD_H];
+-    if (!maze_axis(xs, BOARD_W, MAZE_W, (float)left, (float)(left + 30*tile)) ||
+-        !maze_axis(ys, BOARD_H, MAZE_H, (float)top, (float)(top + 20*tile))) return 0;
+-
++/* Dirty bits refer to columns of output. Compare the complete source footprint
++ * of each column, including its neighbors at tile boundaries. */
++static void update_bilinear(const unsigned char *source, const unsigned char *previous,
++                            unsigned char *horizontal, unsigned char *board,
++                            const struct bilinear_kernel *xs, const struct bilinear_kernel *ys,
++                            int input_width, int input_height, int output_width, int output_height,
++                            int tile_width, unsigned *dirty) {
++    int columns = output_width / tile_width;
+@@ -436,3 +433,3 @@
+-    const size_t row_span = (xs[BOARD_W-1].first + 4) * RGB - row_start;
+-    const unsigned first_row = ys[0].first, end_row = ys[BOARD_H-1].first + 4;
+-    unsigned dirty[MAZE_H] = {0};
++    const size_t row_span = (xs[output_width-1].first + 4) * RGB - row_start;
++    const unsigned first_row = ys[0].first, end_row = ys[output_height-1].first + 4;
++    memset(dirty, 0, input_height * sizeof(*dirty));
+@@ -440,2 +437,2 @@
+-        const unsigned char *row = source + (size_t)y * MAZE_W * RGB;
+-        const unsigned char *old = previous ? previous + (size_t)y * MAZE_W * RGB : NULL;
++        const unsigned char *row = source + (size_t)y * input_width * RGB;
++        const unsigned char *old = previous ? previous + (size_t)y * input_width * RGB : NULL;
+@@ -443,2 +440,2 @@
+-        for (int group = 0; group < COLUMNS; ++group) {
+-            int x = group * TILE_W;
++        for (int group = 0; group < columns; ++group) {
++            int x = group * tile_width;
+@@ -446 +443 @@
+-            size_t bytes = (xs[x + TILE_W - 1].first + 4) * RGB - start;
++            size_t bytes = (xs[x + tile_width - 1].first + 4) * RGB - start;
+@@ -449 +446 @@
+-            maze_horizontal(row, horizontal + ((size_t)y * BOARD_W + x) * RGB, xs + x);
++            bilinear_horizontal(row, horizontal + ((size_t)y * output_width + x) * RGB, xs + x, tile_width);
+@@ -452 +449 @@
+-    for (int y = 0; y < BOARD_H; ++y) {
++    for (int y = 0; y < output_height; ++y) {
+@@ -456 +453 @@
+-        for (int group = 0; group < COLUMNS; ++group) {
++        for (int group = 0; group < columns; ++group) {
+@@ -458,3 +455,3 @@
+-            int x = group * TILE_W;
+-            maze_vertical(horizontal + ((size_t)start * BOARD_W + x) * RGB,
+-                          board + ((size_t)y * BOARD_W + x) * RGB, ys[y].weight);
++            int x = group * tile_width;
++            bilinear_vertical(horizontal + ((size_t)start * output_width + x) * RGB,
++                          board + ((size_t)y * output_width + x) * RGB, ys[y].weight, (size_t)output_width * RGB, tile_width);
+@@ -462,0 +460,19 @@
++}
++
++int sdcp_maze_board_v1(const unsigned char *source, size_t source_bytes,
++                       const unsigned char *previous, size_t previous_bytes,
++                       unsigned char *horizontal, size_t horizontal_bytes,
++                       unsigned char *board, size_t board_bytes) {
++    if (!source || source_bytes != MAZE_W*MAZE_H*RGB ||
++        (previous ? previous_bytes != source_bytes : previous_bytes != 0) ||
++        !horizontal || horizontal_bytes != BOARD_W*MAZE_H*RGB ||
++        !board || board_bytes != BOARD_W*BOARD_H*RGB) return 0;
++
++    const double tile = MAZE_H / 22.0;
++    const double left = (MAZE_W - 30*tile) / 2, top = (MAZE_H - 20*tile) / 2;
++    struct bilinear_kernel xs[BOARD_W], ys[BOARD_H];
++    if (!bilinear_axis(xs, BOARD_W, MAZE_W, (float)left, (float)(left + 30*tile)) ||
++        !bilinear_axis(ys, BOARD_H, MAZE_H, (float)top, (float)(top + 20*tile))) return 0;
++
++    unsigned dirty[MAZE_H];
++    update_bilinear(source, previous, horizontal, board, xs, ys, MAZE_W, MAZE_H, BOARD_W, BOARD_H, TILE_W, dirty);
+@@ -464,0 +481,17 @@
++
++int sdcp_puzzle_thumbnail_v1(const unsigned char *source, size_t source_bytes,
++                             const unsigned char *previous, size_t previous_bytes,
++                             unsigned char *horizontal, size_t horizontal_bytes,
++                             unsigned char *board, size_t board_bytes) {
++    enum { IN_W = 400, IN_H = 350, OUT_W = 256, OUT_H = 224 };
++    if (!source || source_bytes != IN_W*IN_H*RGB ||
++        (previous ? previous_bytes != source_bytes : previous_bytes != 0) ||
++        !horizontal || horizontal_bytes != OUT_W*IN_H*RGB ||
++        !board || board_bytes != OUT_W*OUT_H*RGB) return 0;
++    struct bilinear_kernel xs[OUT_W], ys[OUT_H];
++    unsigned dirty[IN_H];
++    if (!bilinear_axis(xs, OUT_W, IN_W, 0, IN_W) ||
++        !bilinear_axis(ys, OUT_H, IN_H, 0, IN_H)) return 0;
++    update_bilinear(source, previous, horizontal, board, xs, ys, IN_W, IN_H, OUT_W, OUT_H, 16, dirty);
++    return 1;
++}
+--- a/jpeg_rows.py
++++ b/jpeg_rows.py
+@@ -76,0 +77,5 @@
++    thumbnail = getattr(library, 'sdcp_puzzle_thumbnail_v1', None)
++    if thumbnail is not None:
++        thumbnail.argtypes = (ctypes.c_void_p, ctypes.c_size_t) * 4
++        thumbnail.restype = ctypes.c_int
++    decode.puzzle_thumbnail = thumbnail
+@@ -380,0 +386,17 @@
++        return None
++
++
++class PuzzleThumbnail:
++    """Keep the two rounded filter passes between observations of one player."""
++
++    def __init__(self, function):
++        self.function = function
++        self.previous = None
++        self.horizontal = ctypes.create_string_buffer(256 * 350 * 3)
++        self.board = ctypes.create_string_buffer(256 * 224 * 3)
++
++    @classmethod
++    def create(cls):
++        decoder = _decoder()
++        if decoder is not None and decoder.puzzle_thumbnail is not None:
++            return cls(decoder.puzzle_thumbnail)
+@@ -382,0 +405,11 @@
++    def resize(self, source, target):
++        if source.mode != 'RGB' or source.size != (400, 350) or target != (256, 224):
++            return None
++        current = source.tobytes()
++        prior = self.previous
++        if not self.function(current, len(current), prior, len(prior) if prior is not None else 0,
++                             self.horizontal, len(self.horizontal), self.board, len(self.board)):
++            self.previous = None
++            return None
++        self.previous = current
++        return Image.frombytes('RGB', target, memoryview(self.board).cast('B'))
+@@ -383,0 +417 @@
++
+@@ -471 +505 @@
+-            if not all(hasattr(library, symbol) for symbol in ('sdcp_jpeg_rows_v1', 'sdcp_jpeg_bands_v1', 'sdcp_sample_rgb_v1', 'sdcp_jpeg_half_contrast_v1', 'sdcp_jpeg_rectangle_v1', 'sdcp_rgb_changes_v1', 'sdcp_sample_rgb_rows_v1')):
++            if not all(hasattr(library, symbol) for symbol in ('sdcp_jpeg_rows_v1', 'sdcp_jpeg_bands_v1', 'sdcp_sample_rgb_v1', 'sdcp_jpeg_half_contrast_v1', 'sdcp_jpeg_rectangle_v1', 'sdcp_rgb_changes_v1', 'sdcp_sample_rgb_rows_v1', 'sdcp_puzzle_thumbnail_v1')):
