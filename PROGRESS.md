@@ -2,6 +2,14 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## One turn changed which driver crashed
+
+I swapped one fifth of a second of steering on the road where one driver had crashed 21 times. It went from **32 points to 683** and finished the two minutes without a crash. The driver chose every move after the swap. [Watch both cars at the first crash](benchmarks/racing-health/rejoined-turn-exchange/turns.mp4#t=0.1)
+
+On another road I swapped the turn at **87.00 seconds**. The driver that normally crashed finished with **675 points**. The driver that normally finished crashed at **108.10**. Swapping only the next turn, at **87.20**, delayed the original crash by 1.35 seconds.
+
+At 87.20 the wider driver saw the **exact same picture** in both runs. Changing only the steering already queued reproduced its different next move. After borrowing the 87.00 turn, it chose all **164** remaining replies itself. Each matched the clean driver, and all **657** road frames matched through 119.80 seconds. [Pictures, controls and scores](https://github.com/lucronn/sdcp/tree/main/benchmarks/racing-health/rejoined-turn-exchange)
+
 ## The car took the wider turn and finished the 21-crash road
 
 At **4.80 seconds** the racer saw two choices. Staying on the scoring stripe would brush the pictured obstacle for two ticks. Moving wider would clear it for all four. I let it leave the stripe. On that road the selected driver scored **32 with 21 crashes**. The new one scored **691 without a crash**. [Watch the picture, both turns and the finish scores](benchmarks/racing-health/clear-the-whole-turn/turn.mp4#t=0.1)

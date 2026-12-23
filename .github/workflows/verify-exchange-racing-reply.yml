@@ -9,6 +9,7 @@ on:
       - 'benchmarks/racing-health/opening-up-tick/**'
       - 'benchmarks/racing-health/delayed-right-tick/**'
       - 'benchmarks/racing-health/later-up-or-right/**'
+      - 'benchmarks/racing-health/rejoined-turn-exchange/**'
 permissions:
   contents: read
 jobs:
@@ -16,7 +17,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        study: [recovery-reply-exchange, opening-up-tick, delayed-right-tick, later-up-or-right]
+        study: [recovery-reply-exchange, opening-up-tick, delayed-right-tick, later-up-or-right, rejoined-turn-exchange]
     env:
       SDCP_RACING_EXCHANGE: ${{ matrix.study }}
     runs-on: ubuntu-24.04
@@ -31,6 +32,9 @@ jobs:
             /benchmarks/racing-health/opening-up-tick/
             /benchmarks/racing-health/delayed-right-tick/
             /benchmarks/racing-health/later-up-or-right/
+            /benchmarks/racing-health/rejoined-turn-exchange/
+            /benchmarks/racing-health/preserve-stripe-ticks/
+            /benchmarks/racing-health/clear-the-whole-turn/
             /benchmarks/racing-health/keep-turn-direction/
             /benchmarks/racing-health/turn-timing/courses.json
             /benchmarks/racing-health/racing-side-clearance/
@@ -67,7 +71,9 @@ jobs:
           python -m pip install -r benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
           if ! pkg-config --exists libjpeg; then sudo apt-get install -y libjpeg-dev; fi
       - name: Replay every published race
-        run: python -u benchmarks/racing-health/recovery-reply-exchange/verify.py "$RUNNER_TEMP/one-reply"
+        env:
+          SCRIPT: ${{ matrix.study == 'rejoined-turn-exchange' && 'rejoined-turn-exchange/verify.py' || 'recovery-reply-exchange/verify.py' }}
+        run: python -u "benchmarks/racing-health/$SCRIPT" "$RUNNER_TEMP/one-reply"
       - name: Check the two measured obstacle footprints
         if: matrix.study == 'opening-up-tick'
         run: python benchmarks/racing-health/opening-up-tick/pictured_turn.py "$RUNNER_TEMP/one-reply/originals/primary/o/o-trial" "$RUNNER_TEMP/one-reply/players" --check
