@@ -18,6 +18,8 @@ def trace(race, *, stop=None):
 
     current = {}
     events = []
+    compared = 0
+    allowed = 0
     side = agent.racing_side_contacts
     choose = agent.keep_wider_racing_turn
 
@@ -28,7 +30,10 @@ def trace(race, *, stop=None):
         return result
 
     def observe_turn(x, center, ordinary, wider, sustained, clear, **evidence):
+        nonlocal compared, allowed
         parent = choose(x, center, ordinary, wider, sustained, clear)
+        compared += 1
+        allowed += int(parent)
         chosen = choose(x, center, ordinary, wider, sustained, clear, **evidence)
         stay, wide = (agent.racing_scored_ticks(x, program, center) for program in (ordinary, wider))
         if parent and 2 * (stay - wide) > len(wider):
@@ -87,7 +92,7 @@ def trace(race, *, stop=None):
                 return dict(replies=replies, matched_at_stop=matches, events=events)
             assert matches, (race, obs.frame)
     assert stop is None and replies == 599
-    return dict(replies=replies, events=events)
+    return dict(replies=replies, compared_edges=compared, eligible_escapes=allowed, events=events)
 
 
 def original_approaches(recordings):

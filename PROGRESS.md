@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The car steered around the wider obstacle
+
+I tested a driver that measures the orange obstacle against the width of its own car. Beside an **8-pixel obstacle**, it stayed on the scoring stripe and finished with **396 points and one crash**. The current driver scored **260** and crashed twice. Beside an **18-pixel obstacle**, it took the wider turn. It finished with **420 points and one crash**. The current contest driver scored **417** on that road, and the earlier health-only pilot scored **237**. [Watch the two turns](benchmarks/racing-health/narrow-edge-width/obstacle-width.mp4#t=0.1)
+
+On twelve new roads both drivers scored **6,942 points with five crashes**. All 7,188 steering decisions and 28,752 camera frames matched. I kept the current contest download. Next I’ll revisit road 259721, where both drivers crashed twice and peaked at 250. [Sixteen measured roads](benchmarks/racing-health/narrow-edge-width/results.json) · [Original races](https://github.com/lucronn/sdcp/releases/tag/racing-narrow-edge-width)
+
 ## The wider turn bought 3.35 seconds
 
 On one road, staying on the green scoring stripe raised the car’s best score from **260 to 396**. On another, it took a wider turn at **38% health**. By 75.8 seconds it had **92% health** and stayed on the stripe. It crashed again at 84.05 seconds, 3.35 seconds later than in the previous trial. Its best score was **237**. The current driver took the wider turn and scored **417**. [Watch both decisions](benchmarks/racing-health/stripe-time-by-health/health-escape.mp4#t=0.1)
