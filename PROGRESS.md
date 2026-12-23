@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Choosing a notebook after the May and July maze trials
+
+The released notebook stays selected. The alternate-look player added no verified finish on the two transfer courses. It reproduced all 8,997 controls on the three previously won recordings and passed 700 installed tests. [Game outcomes and selected notebook](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/repeated-corridor/selection-review.json)
+
 ## Checking the alternate-look maze notebook against the stock games
 
 On native Ubuntu, the alternate-look maze notebook passed 700 tests, both organizer save layouts, and all four stock games. Each of the 596 controls and each of the 596 camera pictures matched the released notebook. The packaged source also reproduced all 2,991 river decisions and 2,093 minefield decisions across seven boards. [Restored measurements](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/repeated-corridor/compatibility.json) · [Native organizer](https://github.com/lucronn/sdcp/actions/runs/51207371752)
