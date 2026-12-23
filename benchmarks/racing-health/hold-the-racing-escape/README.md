@@ -1,0 +1,3 @@
+# Hold the racing escape
+
+On practice road 507116 the racer steered left of an orange square, then steered right again on its very next decision. Compare each published left-turn notebook with a copy that changes that second reply to four up ticks. Reproduce the complete earlier left-turn control on each life. The new reply can first affect picture 53 or 1269. Verify survival, scores, unobstructed gauge readings and all later lives. Separately test the selected notebook on the 677-point clean road 160215. Retain all first attempts and allow one repeat per incomplete clock. [Registration and second-road evidence](https://github.com/lucronn/sdcp/issues/174)

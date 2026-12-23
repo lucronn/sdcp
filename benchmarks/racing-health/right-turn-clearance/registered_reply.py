@@ -27,7 +27,9 @@ Agent.step = _timing_step
 """
 
 
-def registered_main(study, road, seed, cases, parent, runner):
+def registered_main(
+    study, road, seed, cases, parent, runner, *, intervention=None, course=None
+):
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path)
     parser.add_argument("case", choices=cases)
@@ -36,6 +38,8 @@ def registered_main(study, road, seed, cases, parent, runner):
     modes.add_argument("--audit", action="store_true")
     args = parser.parse_args()
     root = args.root.resolve()
+    if course is not None:
+        road, seed = course(args.case)
     if args.play:
         game(root, road, "player", minutes=2, seed=seed)
     elif args.audit:
@@ -53,6 +57,7 @@ def registered_main(study, road, seed, cases, parent, runner):
             args.case,
             study=study,
             release=read(parent / "release.json"),
-            intervention=lambda case: registered_intervention(study, case),
+            intervention=intervention
+            or (lambda case: registered_intervention(study, case)),
             runner=runner,
         )
