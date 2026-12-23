@@ -1,0 +1,62 @@
+name: Test the first right turn on racing road 669952
+on:
+  workflow_dispatch:
+    inputs:
+      cases:
+        description: JSON array of registered cases
+        type: string
+        default: '["control","coast","left"]'
+permissions:
+  contents: read
+jobs:
+  play:
+    strategy:
+      fail-fast: false
+      matrix:
+        name: ${{ fromJSON(inputs.cases) }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 23
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /benchmarks/racing-health/visible-lookahead/pair.py
+            /benchmarks/racing-health/last-clear-turn/study.py
+            /benchmarks/racing-health/last-clear-turn/probe.py
+            /benchmarks/racing-health/next-program-clearance/package.json
+            /benchmarks/racing-health/next-program-clearance/builds.json
+            /benchmarks/racing-health/opening-right-tick/
+            /benchmarks/racing-health/return-reserve/
+            /benchmarks/racing-health/steering-timeline/observe.py
+            /benchmarks/racing-health/steering-timeline/run.py
+            /benchmarks/maze-control-clock/frame-pacing/draw-stages/inputs.json
+            /benchmarks/racing-health/visible-cap/race_packets.py
+            /benchmarks/submission-output/public-roster/hosted-linux/prepare.py
+            /benchmarks/submission-output/public-roster/hosted-linux/inputs.json
+            /benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install practice dependencies
+        run: |
+          python -m pip install -r benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
+          python -m playwright install chromium
+          if ! pkg-config --exists libjpeg; then sudo apt-get install -y libjpeg-dev; fi
+      - name: Play and independently replay the registered races
+        env:
+          CASE: ${{ matrix.name }}
+        run: python -u benchmarks/racing-health/opening-right-tick/race.py "$RUNNER_TEMP/recording" "$CASE"
+      - name: Pack the original pictures, controls and score rows
+        if: always()
+        env:
+          CASE: ${{ matrix.name }}
+        run: |
+          cd "$RUNNER_TEMP/recording/evidence"
+          tar --zstd -cf "$RUNNER_TEMP/$CASE.tar.zst" --exclude=kit --exclude=source --exclude=release --exclude=trial --exclude=returning --exclude=other --exclude=player --exclude=reader --exclude='*.gz' --exclude='*.ipynb' --exclude='*.zip' --exclude='*.so' --exclude='*/notebook/*.py' --exclude='__pycache__' .
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: opening-tick-${{ matrix.name }}
+          path: ${{ runner.temp }}/${{ matrix.name }}.tar.zst
+          if-no-files-found: error
