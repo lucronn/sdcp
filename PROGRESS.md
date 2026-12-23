@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Holding an accepted turn through the next game decision
+
+Across two new two-minute courses, the released player earned **$4,160**, the earlier clearance trial earned **$4,150** and holding its turns earned **$4,150**. The released player stays selected. Sharing identical JPEGs reduced the six-game download from **110.2 MB to 97.0 MB** with every camera path preserved. [Six scorecards and confirmed movements](https://github.com/lucronn/sdcp/blob/main/benchmarks/flight-closing/stock-clock/steering/held-clearance/README.md) · [Original game pictures](https://github.com/lucronn/sdcp/releases/download/flight-visible-position-trials/held-clearance-cameras.tar.zst) [Watch the game cameras](benchmarks/flight-closing/stock-clock/steering/held-clearance/hold-one-turn.mp4#t=0.1)
+
 ## Steering when the lane closes on two new flights
 
 The two new courses paid **$4,470** for the released player and **$4,300** for the clearance trial. On the original paths the cue signaled within 0.4 seconds before **4 of 12** confirmed losses. The released player stays selected. [All four first games, full clocks and game cash](https://github.com/lucronn/sdcp/blob/main/benchmarks/flight-closing/stock-clock/steering/clearance/README.md) · [Original cameras](https://github.com/lucronn/sdcp/releases/download/flight-visible-position-trials/live-clearance-cameras.tar.zst) Both changes moved the pictured ship after 250 ms. The packet showing that movement reached the player after 400 ms. [Watch the game cameras](benchmarks/flight-closing/stock-clock/steering/clearance/live-clearance.mp4#t=0.1)

@@ -1,0 +1,9 @@
+# Hold the turn through the next decision
+
+The earlier flight trial often steered back after 0.2 seconds. In two recorded cases the first picture showing the ship in a different position reached the player at 0.4 seconds. This trial repeats the chosen movement at the intervening decision. A hold requires a visible ship, consecutive game pictures and a matching organizer receipt for the previous steering sequence. It expires after that decision. [Earlier receipts and pictures](https://github.com/lucronn/sdcp/issues/149#issuecomment-7975290298)
+
+Play three notebooks on each of two unopened practice salts, `held-clearance-e` and `held-clearance-f`. Preserve each first two-minute game at the ordinary organizer cadence. The released notebook is `2389ee08f07f9d84549137f51f73330a9da6f8f1ed0c0dbb3dcee163dd6f8d90`, the earlier clearance trial is `b09d4da3584f60bd3b1d02fd390a45a95fe5593882d8b4391d84b088d56a9272`, and the held-turn trial is `0d00f2744f55e0e39659af7851eac439817c21e80cb723fc3f68f58e70d8a23e`. Its source is `8d7d168dec4a66cebb38f1d029f7bda1224ac2e75c4522faafe4cbe36ee0a2d8`.
+
+Require 599 scheduled decisions and replies in all six games. Compare all camera pictures and controls through each pair's first changed movement. On each course, verify the held trial actually continues the preceding acknowledged reversal on a shared picture with the earlier clearance trial. Reconstruct the pictured cash, best individual game, remaining ships and restarts. Confirm the first ship loss using two pictures on both sides of the reserve change.
+
+Advance to a full-clock test only if the hold earns at least 3% more combined pictured cash than the release and more than the previous clearance trial, with no earlier first loss and no extra restart on either course compared with the release. Keep failures and unconfirmed outcomes in the public results.

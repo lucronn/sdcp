@@ -1,0 +1,27 @@
+--- a/agent.py
++++ b/agent.py
+@@ -6673,0 +6674 @@
++        self.pending_flight_turn = None
+@@ -6786,0 +6788,18 @@
++    def held_flight_keys(self, keys, frame, grid, receipt):
++        pending = self.pending_flight_turn
++        self.pending_flight_turn = None
++        if self.turn_cooldown == 2 and keys and type(frame) is int:
++            self.pending_flight_turn = (frame, keys)
++        if pending is None or self.turn_cooldown != 1 or self.missing:
++            return keys
++        issued, movement = pending
++        if type(frame) is not int or type(grid) is not int or grid <= 0 or frame - issued != grid:
++            return keys
++        if not isinstance(receipt, dict) or receipt.get('ok') is not True or receipt.get('tool') != 'sequence':
++            return keys
++        ran, received = receipt.get('run_frame'), receipt.get('received_frame')
++        if (receipt.get('frame') != frame or any(receipt.get(k) for k in ('dropped', 'replaced', 'notice', 'error'))
++                or type(ran) is not int or type(received) is not int or not issued < ran <= received <= frame):
++            return keys
++        return movement
++
+@@ -6878 +6897,2 @@
+-        keys = list(choice.keys)
++        keys = list(self.held_flight_keys(choice.keys, getattr(obs, 'frame', None),
++                                        obs.info.get('grid_frames'), getattr(obs, 'last_action', None)))
