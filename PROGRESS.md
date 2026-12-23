@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The racer now recognizes the two refills from the screen
+
+I gave the contest driver the same pictures as the 639-point practice run. It chose **all 599 moves** from that run, including the five replies that steered through both refills. The same code left all seven other recorded roads unchanged. The rebuilt notebook passed **762 tests**. [Watch the original two-refill run](benchmarks/racing-health/refill-reach/refill.mp4) · [Recorded decisions](benchmarks/racing-health/paired-refill-route/frozen.json)
+
+The two notebooks are now driving the original road and **16 fresh roads** on Ubuntu. I registered those roads before play. A new road has to improve before I replace the current download. [Watch the comparison run](https://github.com/lucronn/sdcp/actions/runs/51446248622) · [Rules and frozen notebooks](benchmarks/racing-health/paired-refill-route/) · [Development issue](https://github.com/lucronn/sdcp/issues/172)
+
 ## Two refills 0.20 seconds apart kept the racing car alive
 
 On one Off Line practice road, the car crashed at **44.05 seconds with 233 points**. I sent it toward the second of two blue refills. It picked up the first one on the way, collected the second **0.20 seconds later**, and finished the two-minute race with **639 points**. Taking the first refill alone bought it 1.15 seconds and four points. [Watch the 39-second comparison](benchmarks/racing-health/refill-reach/refill.mp4)
