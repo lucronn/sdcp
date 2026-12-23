@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The scoreboard was steering the racer
+
+The racing game paints its score and health refills the same blue. My driver was counting pieces of the score as things to collect. I taught it to look for a small solid square. In two recorded pictures it dropped every false pixel in the digits “67” and kept every pixel of the real refill. [Watch the 34-second comparison](benchmarks/racing-health/pictured-refills/score-and-refills.mp4#t=0.1)
+
+Across five Linux courses the released driver crashed **five times**. The trial crashed **zero**. On new road O it scored **588 against 278**. On the Mac problem road it scored **663 against 342**, and the first crash disappeared. The trial lost three points on each of two other Linux roads and missed one scheduled decision on F. The current release stays selected. [Five Linux scorecards and clocks](https://github.com/lucronn/sdcp/blob/main/benchmarks/racing-health/pictured-refills/results.json) · [Mac finish](https://github.com/lucronn/sdcp/blob/main/benchmarks/racing-health/pictured-refills/mac-finish.jpg) · [Try the exact trial notebook](https://github.com/lucronn/sdcp/releases/download/pictured-refills/refill-trial.ipynb)
+
 ## Two pixels moved the car
 
 At 12.6 seconds the car sat at the same height on Mac and Linux. Two pixels inside the car changed color enough for the Linux driver to place it one row too high. That changed when it turned left. Reading the top and bottom edges gave both drivers the same position and the same steering. [Watch the cameras and the two pixels](benchmarks/racing-health/pictured-car-center/pictured-car-center.mp4#t=0.1)

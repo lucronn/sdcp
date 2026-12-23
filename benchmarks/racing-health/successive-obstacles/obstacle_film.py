@@ -26,8 +26,8 @@ def text(draw,x,y,message,size,color=INK,bold=False):
 
 
 class Camera:
-    def __init__(self,root,name,role):
-        self.folder=root/name/(name+'-'+role)
+    def __init__(self,root,name,role,*,course=None):
+        self.folder=root/name/((course or name)+'-'+role)
         self.frames={}
         for row in (self.folder/'packets.jsonl').read_bytes().splitlines():
             packet=json.loads(row)

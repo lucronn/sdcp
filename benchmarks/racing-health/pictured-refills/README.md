@@ -14,6 +14,18 @@ I also fed the trial the released driver's exact pictures and queued controls ac
 
 Five Linux pairs were registered before play, including two unused roads. The archive preserves the first attempts. Points are the best score pictured during a single life. [Course order and selection criteria](registration.md) · [Linux race jobs](https://github.com/lucronn/sdcp/actions/runs/51267526933)
 
+| Linux course | Released best | Trial best | Crashes, release / trial |
+| --- | ---: | ---: | ---: |
+| F | 575 | 652 | 1 / 0 |
+| E | 679 | 676 | 0 / 0 |
+| Standard | 171 | 171 | 0 / 0 |
+| O · new | 278 | 588 | 4 / 0 |
+| P · new | 650 | 647 | 0 / 0 |
+
+The trial completed all five courses without a crash. Its best pictured scores summed to **2,734** against **2,353** for the release. It lost three points on E and another three on P. On F the first trial missed the decision at 0.4 seconds. Every other run received all scheduled decisions. The registered selection rule keeps the released contestant. The organizer returned a blank raw racing score and saved 0.0. [Complete results and selection](results.json) · [Printed crash cards](result-cards.png) · [First different controls](first-controls.json) · [Download the tested trial notebook](https://github.com/lucronn/sdcp/releases/download/pictured-refills/refill-trial.ipynb)
+
+On Mac the frozen F trial scored **663 with no crashes**. The previous run with the same released notebook and course scored **342 with three crashes**. Both received all 599 decisions. At 10.8 seconds the two cameras were byte-identical. The released driver pressed up for four frames. The trial waited. At 13.6 seconds the release was back on the menu with 68 points while the trial was still driving. [Watch both runs](score-and-refills.mp4#t=14) · [Finish photograph](mac-finish.jpg) · [Mac results](mac-f.json)
+
 ## Replay the measurements
 
 Use Python 3.12, a C compiler, libjpeg, zstd, patch and the [pinned practice requirements](../../submission-output/public-roster/owned-reader/arm-linux/requirements.txt). The first command rebuilds both entrants and checks the controls and scorecards against the original public practice recordings. The remaining commands reproduce the camera diagnosis and moving-square measurements from the earlier recorded roads.
