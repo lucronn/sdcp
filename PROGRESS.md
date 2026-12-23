@@ -8,6 +8,8 @@ The previous player usually looked three moves ahead. The revised player examine
 
 On a fresh seed the loss narrowed from **10–54 to 16–48**. Mac and Ubuntu reproduced the same 60 moves on each seed. Against the other Reversi opponent, the Ubuntu win went from **56–8 to 60–4**. The revised notebook delivered all **897 of 897** replies in those three Linux games. [Both seeds on both systems](benchmarks/disc-placement/fixed-depth/lookahead/cross-platform.json) · [Other opponent](benchmarks/disc-placement/fixed-depth/lookahead/full-window-ubuntu.json)
 
+The original time-limited opponent still restarted the browser twice. That practice run ended after 13.3 of 60 game seconds, so I kept the existing contest selection. [Timed-opponent receipt](benchmarks/disc-placement/fixed-depth/lookahead/timed-upstream.json)
+
 ## Finishing a game against the second Reversi opponent
 
 The released notebook stayed at **2–2**. The practice notebook played the same opening, made **29 legal placements** and lost **8–56** in 24.4 game seconds. I checked all 60 moves against the recorded board. Both notebooks answered all 299 scheduled decisions on the Mac. [Watch both boards](benchmarks/disc-placement/fixed-depth/second-opponent.mp4) · [Scorecards and original cameras](benchmarks/disc-placement/fixed-depth/)

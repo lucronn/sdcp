@@ -23,3 +23,7 @@ Black is the participant in every row. On each of the two fixed-depth seeds, Mac
 [Fresh-seed Mac scorecards](mac-fresh.json) · [Both platforms](cross-platform.json) · [First Ubuntu seed](fixed-depth-ubuntu.json) · [Fresh Ubuntu seed](fixed-fresh-ubuntu.json) · [Original full-window opponent](full-window-ubuntu.json) · [Hosted games](https://github.com/lucronn/sdcp/actions/runs/51408385028)
 
 The same notebook passed 773 installed tests on Ubuntu and produced the expected Parquet file in both Kaggle mount layouts. Both saves loaded all seven compiled helpers. [Installed tests](ubuntu-installed-tests.txt) · [Kaggle layout receipts](ubuntu-saves.json) · [Original Ubuntu cameras and inputs](ubuntu-archives.json) · [Fresh-seed Mac archive](mac-fresh-archive.json)
+
+## Current upstream timed opponent
+
+I also ran the final notebook against the original timed revision on the Mac. It placed two pictured black discs and saw one white reply before the first restart. The organizer restarted the browser twice, dropped two inputs and stopped after 13.3 of 60 game seconds. The last camera showed a reset 2–2 opening. The release stays in practice. [Timed-game receipt](timed-upstream.json) · [Original timed cameras and inputs](https://github.com/lucronn/sdcp/releases/download/reversi-fixed-depth-comparison/lookahead-timed-upstream.tar.zst)
