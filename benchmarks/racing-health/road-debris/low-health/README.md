@@ -18,10 +18,36 @@ In the first live experiment I had replaced the steering reply to one known pict
 
 Every one of the 6,288 scheduled controls arrived. The candidate’s two-minute games on S and T also reproduced all 2,396 native camera pictures and all 599 controls from each earlier crash-free experiment. That includes every frame after the steering decision. [Watch the 32-second comparison](low-health.mp4) · [Scores, crashes and clocks](primary.json) · [Native camera and control comparisons](native-matches.json) · [Original race downloads](primary-archives.json)
 
-The six-road result qualified the candidate for eleven more paired courses, three other stock games and both ordinary save layouts. Its portable source rebuilt the frozen notebook and passed all 721 installed package tests with six native helpers. [Source package identity](package.json) · [Regression runs](https://github.com/lucronn/sdcp/actions/runs/51287101254)
+## Eleven more roads
 
-Rebuild the players and independently replay this first group with Python 3.12, the [practice dependencies](../../../submission-output/public-roster/owned-reader/arm-linux/requirements.txt), libjpeg, a C compiler, patch and zstd. Use a fresh output directory.
+The first eight had been played with earlier entrants. The last three were drawn and published before either entrant saw them. Scores show the best life in each two-minute race.
+
+| Road | Previous score / crashes | Candidate score / crashes |
+| --- | ---: | ---: |
+| E | 691 / 0 | 691 / 0 |
+| O | 644 / 0 | 642 / 0 |
+| P | 665 / 0 | 665 / 0 |
+| Q | 664 / 0 | 672 / 0 |
+| R | 671 / 0 | 682 / 0 |
+| U | 694 / 0 | 694 / 0 |
+| V | 676 / 0 | 678 / 0 |
+| Y | 221 / 3 | 679 / 0 |
+| Z1 (912898) | 674 / 0 | 677 / 0 |
+| Z2 (614149) | 685 / 0 | 685 / 0 |
+| Z3 (473280) | 205 / 3 | 218 / 3 |
+| **Eight earlier roads** | **4,926 / 3** | **5,403 / 0** |
+| **Three new roads** | **1,564 / 3** | **1,580 / 3** |
+
+On road U the previous notebook missed the decisions at frames 8 and 12 on its first attempt. The first pair scored 691 / 0 and 694 / 0 (score / crashes). The one allowed repeat scored 694 / 0 and 694 / 0, with 599 and 599 of 599 controls. Only this pair was replaced in the qualification totals. [Original eleven pairs](regression.json) · [Repeat rule and first-attempt clocks](repeat-u.md) · [Repeat recording](repeat-archives.json) · [Final eleven-road scores](qualified-regression.json) · [Photographed crash scores](regression-cards.png)
+
+Across **17 practice roads**, the new notebook scored **10,491** against **9,496**, adding up each road’s best life. It crashed **3 times**, down from **9**, and finished **16 of 17** roads without a crash. I selected this notebook for the contest. [Selection checks](qualification.json) · [Selected release](https://github.com/lucronn/sdcp/releases/tag/low-health-racer)
+
+The remaining three crashes all came on seed 473280. The new driver reached its first crash at 38.25 seconds with 218 points, and the previous notebook reached it at 36.90 seconds with 205 points. [All three scorecards per notebook](regression-cards.png)
+
+Blarglike, Cavebots and Asteroid Capitalist matched the previous notebook on all 447 controls and 1,788 camera pictures. The notebook executed all 24 cells in both Kaggle input layouts and wrote the expected practice placeholder. Its source package rebuilt the notebook byte for byte and passed 721 installed tests with six native helpers. [Game and save results](stock-results.json) · [Package identity](package.json) · [Stock and save archives](stock-archives.json)
+
+Rebuild both players, independently replay the 17 road pairs and the U repeat, then verify the stock games, saves and installed package with Python 3.12, the [practice dependencies](../../../submission-output/public-roster/owned-reader/arm-linux/requirements.txt), libjpeg, a C compiler, patch and zstd. Use a fresh output directory.
 
 ```sh
-python verify_races.py /tmp/sdcp-low-health
+python verify_races.py /tmp/sdcp-low-health --regression
 ```

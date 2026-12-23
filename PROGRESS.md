@@ -6,7 +6,7 @@
 
 I taught the racer to check whether it’s chasing a real refill or a cloud of blue flecks when its health is nearly gone. The resulting notebook finished **six roads without a crash**. On S it scored **648** against the release’s **585**. On T it scored **662** against **249**. [Watch the 32-second comparison](benchmarks/racing-health/road-debris/low-health/low-health.mp4#t=0.1)
 
-Across the six roads, the release’s best lives added up to **3,006 points with three crashes**. The new driver scored **3,508 with zero**. Every scheduled control arrived. It passed the first round of qualification. [All twelve original races](https://github.com/lucronn/sdcp/blob/main/benchmarks/racing-health/road-debris/low-health/primary.json) · [Compare the cameras on S and T](https://github.com/lucronn/sdcp/blob/main/benchmarks/racing-health/road-debris/low-health/native-matches.json)
+Across **17 practice roads**, the new notebook scored **10,491** against **9,496**, adding up each road’s best life. It crashed **3 times**, down from **9**, and finished **16 of 17** roads without a crash. On the three previously unplayed roads it scored **1,580** against **1,564**. Both drivers crashed three times on the last one. I selected this notebook for the contest. [All 17 road results](https://github.com/lucronn/sdcp/tree/main/benchmarks/racing-health/road-debris/low-health#eleven-more-roads) · [Qualification](https://github.com/lucronn/sdcp/blob/main/benchmarks/racing-health/road-debris/low-health/qualification.json) · [Selected notebook](https://github.com/lucronn/sdcp/releases/tag/low-health-racer)
 
 ## The racer mistook debris for refills
 

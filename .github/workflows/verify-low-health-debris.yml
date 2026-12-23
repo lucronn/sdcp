@@ -30,6 +30,8 @@ jobs:
             /benchmarks/racing-health/last-clear-turn/
             /benchmarks/racing-health/steering-timeline/observe.py
             /benchmarks/racing-health/steering-timeline/run.py
+            /benchmarks/racing-health/steering-timeline/stock_outcome.py
+            /benchmarks/racing-health/steering-timeline/wider.py
             /benchmarks/maze-control-clock/frame-pacing/draw-stages/inputs.json
             /benchmarks/racing-health/visible-cap/race_packets.py
             /benchmarks/submission-output/public-roster/hosted-linux/prepare.py
@@ -45,7 +47,7 @@ jobs:
       - name: Rebuild the low-health player and verify the original course pairs
         run: |
           folder=benchmarks/racing-health/road-debris/low-health
-          if [ -f "$folder/regression.json" ]; then
+          if [ -f "$folder/qualification.json" ]; then
             python -u "$folder/verify_races.py" "$RUNNER_TEMP/originals" --regression
           else
             python -u "$folder/verify_races.py" "$RUNNER_TEMP/originals"

@@ -36,6 +36,11 @@ def evaluate(root,group,files=None):
     for name,pair in rows.items():
         layout = pair['release']['layout']
         assert (layout not in known.values()) if name in FRESH else (layout == known[name])
+    return evaluate_scores(rows,group)
+
+
+def evaluate_scores(rows,group):
+    names = PRIMARY if group == 'primary' else OLDER + FRESH
     checks = {'clocks':all(r['complete'] for p in rows.values() for r in p.values())}
     totals = {'all':summaries(rows,names)}
     if group == 'primary':
