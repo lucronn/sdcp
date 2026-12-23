@@ -14,7 +14,7 @@ from register import choices
 from score import cards, inspect_race, keys_at, parsed, steering
 
 sys.path.insert(0, str(HERE.parent / "refill-reach"))
-from reach import accepted, safe_paths
+from reach import KEYS, accepted, safe_paths
 
 
 def attempts(root):
@@ -166,6 +166,30 @@ def life_end(record, index):
     return {"frame": 2400, "score": record["final"], "crashed": False}
 
 
+def compare_route(race, opening):
+    frame = opening["frame"]
+    path = opening["routes"]["free_after_queue"]["path"]
+    planned = [KEYS[index] for index in path]
+    programs = {
+        packet["frame"]: packet["program"]
+        for packet in parsed(race, "packets.jsonl")
+        if frame <= packet["frame"] < frame + len(path)
+    }
+    actual = [accepted(programs[t - t % 4], t) for t in range(frame, frame + len(path))]
+    difference = next(
+        (i for i, (a, b) in enumerate(zip(planned, actual, strict=True)) if a != b),
+        None,
+    )
+    return {
+        "planned": planned,
+        "accepted": actual,
+        "matched_ticks": len(path) if difference is None else difference,
+        "first_different_picture_tick": None
+        if difference is None
+        else frame + difference + 1,
+    }
+
+
 def measure(root, original, control, kit):
     sys.path[:0] = [str(control), str(kit)]
     import agent
@@ -178,6 +202,7 @@ def measure(root, original, control, kit):
     )
     targets = choices(original)
     assert targets == read(HERE / "choices.json")
+    openings = read(HERE / "clearance.json")
     labels = read(HERE / "labels.json")
     old = inspect_race(
         original.parent,
@@ -264,30 +289,47 @@ def measure(root, original, control, kit):
                 row["life"] = {
                     "number": t["life"],
                     "original": before,
-                    "omitted": after,
+                    "changed": after,
                     "longer_and_higher": after["frame"] > before["frame"]
                     and after["score"] > before["score"],
                 }
                 windows = {
                     name: window(path, t, agent, read_race_score)
-                    for name, path in (("original", original), ("omitted", race))
+                    for name, path in (("original", original), ("changed", race))
                 }
                 row["windows"] = windows
+                contact = targets[case.removeprefix("escape-")]["effect"]
                 row["first_clear"] = {
-                    name: clear_gauge({name: w}, t["effect"])
-                    for name, w in windows.items()
+                    name: clear_gauge({name: w}, contact) for name, w in windows.items()
                 }
-                row["first_joint_clear"] = clear_gauge(windows, t["effect"])
+                row["first_joint_clear"] = clear_gauge(windows, contact)
                 row["reachable_from_request"] = reachable(original, t, agent)
+                opening = openings[case.removeprefix("escape-")][-1]
+                assert opening["frame"] == f and opening["image"] == t["image"]
+                row["one_second_route"] = compare_route(race, opening)
         selected[case] = group + "-" + case
         runs[selected[case]] = row
     assert used == set(labels)
     comparable = all(runs[k]["eligible"] for k in selected.values())
+    shared_gauges = {}
+    if comparable:
+        for life in ("first", "fifth"):
+            omission = runs[selected[life]]["windows"]
+            outward = runs[selected["escape-" + life]]["windows"]
+            shared_gauges[life] = clear_gauge(
+                {
+                    "selected": omission["original"],
+                    "neutral": omission["changed"],
+                    "left": outward["changed"],
+                },
+                targets[life]["effect"],
+            )
     return {
         "original": old,
         "attempts": runs,
         "selected": selected,
         "comparable": comparable,
+        "shared_gauges": shared_gauges,
     }
 
 

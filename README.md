@@ -6,6 +6,8 @@
 
 Running practice locally? [Sync your workspace to the selected notebook](benchmarks/submission-output/selected-notebook/).
 
+**Skipping one right turn took the fifth life from 61 to 314 points.** The same change on the first life cost 34 points. Five native races show where the paths split. [Watch the 39-second replay](https://lucronn.github.io/sdcp/#replay-0b020a433532e91e) · [Scores and camera measurements](benchmarks/racing-health/first-contact-on-restart/)
+
 **The racer recognized both refills and finished with 639 points.** All 16 fresh roads tied. The previous notebook remains the contest download. [Watch the original and candidate](https://lucronn.github.io/sdcp/#replay-9ed592aded50a5dd) · [Scores and timing](benchmarks/racing-health/paired-refill-route/)
 
 **One sideways tick took the racer from two crashes to none.** The car went from 250 to 680 points on a road it had seen. On eight new roads, one improved from 393 to 655 and seven tied. [Watch both clean finishes](https://lucronn.github.io/sdcp/#replay-ce1547581c3ae368) · [Scores and public-game checks](benchmarks/racing-health/before-the-descent/)

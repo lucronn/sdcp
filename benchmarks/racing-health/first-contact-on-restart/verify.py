@@ -53,6 +53,17 @@ def verify(assets, source, kit, output):
         ],
         check=True,
     )
+    subprocess.run(
+        [
+            sys.executable,
+            HERE / "life_openings.py",
+            output,
+            output / "pins/control/player",
+            kit,
+            "--check",
+        ],
+        check=True,
+    )
 
 
 if __name__ == "__main__":

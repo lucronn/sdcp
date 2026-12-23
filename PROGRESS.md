@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Skipping one right turn took the fifth life from 61 to 314 points
+
+The selected racer crashed eight times on this road. On its fifth life, I removed one right turn and let the car drive itself again. It reached the two-minute finish with **314 points**. The original crashed at **61**. On the first life the same change cost **34 points and 5.80 seconds**. That run eventually reached 407 on a later life. [Watch all three steering choices](benchmarks/racing-health/first-contact-on-restart/contact.mp4#t=0.1)
+
+I also tried steering left for 0.15 seconds. It earned 59 on the first life and 93 on the fifth. At the next decision the driver steered straight back toward the obstacle. I checked **9,584 decisions across 16 roads**. This situation turned up seven times, all on this road. The selected contest notebook stays the same. [Five native runs and scores](benchmarks/racing-health/first-contact-on-restart/) · [Original recordings](https://github.com/lucronn/sdcp/releases/tag/racing-first-contact-road) · [Next test](https://github.com/lucronn/sdcp/issues/174)
+
 ## The racer recognized both refills and finished with 639 points
 
 The selected car crashed at **44.05 seconds with 233 points** on its first life. The new driver saw two blue refills, steered through both **0.20 seconds apart**, and finished the two-minute practice race with **639 points**. It chose the route from the game pictures. Its 599 replies and 2,396 camera frames matched the earlier successful experiment. [Watch both native runs](benchmarks/racing-health/paired-refill-route/paired-trip.mp4#t=0.1)

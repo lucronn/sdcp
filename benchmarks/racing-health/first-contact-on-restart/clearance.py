@@ -60,6 +60,39 @@ def longest(clear, car, prefix, stripe):
     }
 
 
+def decision(race, packets, agent, frame, omission=None):
+    old, now = [
+        agent.race_colors(picture(race, packets[f]["image"], agent))
+        for f in (frame - 4, frame)
+    ]
+    car = agent.track_player(now.car, now.filled)
+    speed = agent.road_shift(
+        agent.road_marks(old.hazards), agent.road_marks(now.hazards), 4, 256
+    )
+    stripe = agent.scoring_stripe_center(now.line)
+    if not car or not speed or speed[1] < 2 or stripe is None:
+        return {"frame": frame, "observed_motion": False}
+    mask = agent.confirmed_road_edges(now.hazards, now.mixed)
+    clear = lru_cache(maxsize=None)(projected_clearance(mask, speed[0]))
+    queue = [accepted(packets[frame]["program"], t) for t in range(frame, frame + 4)]
+    selected = keys_at(race, frame)
+    assert selected is not None
+    candidates = {"free_after_queue": queue, "after_selected": queue + selected}
+    if omission is not None:
+        candidates["after_omission"] = queue + omission
+    paths = {key: longest(clear, car, keys, stripe) for key, keys in candidates.items()}
+    return {
+        "frame": frame,
+        "image": packets[frame]["image"],
+        "car": list(car),
+        "speed": list(speed),
+        "stripe": stripe,
+        "queue": queue,
+        "selected": selected,
+        "routes": paths,
+    }
+
+
 def screen(race, player, kit):
     sys.path[:0] = [str(player), str(kit)]
     import agent
@@ -70,44 +103,8 @@ def screen(race, player, kit):
         target = read(HERE / "choices.json")[case]
         rows = []
         for frame in range(target["frame"] - 20, target["frame"] + 1, 4):
-            old, now = [
-                agent.race_colors(picture(race, packets[f]["image"], agent))
-                for f in (frame - 4, frame)
-            ]
-            car = agent.track_player(now.car, now.filled)
-            speed = agent.road_shift(
-                agent.road_marks(old.hazards), agent.road_marks(now.hazards), 4, 256
-            )
-            stripe = agent.scoring_stripe_center(now.line)
-            if not car or not speed or speed[1] < 2 or stripe is None:
-                rows.append({"frame": frame, "observed_motion": False})
-                continue
-            mask = agent.confirmed_road_edges(now.hazards, now.mixed)
-            clear = lru_cache(maxsize=None)(projected_clearance(mask, speed[0]))
-            queue = [
-                accepted(packets[frame]["program"], t) for t in range(frame, frame + 4)
-            ]
-            selected = keys_at(race, frame)
-            assert selected is not None
-            candidates = {"free_after_queue": queue, "after_selected": queue + selected}
-            if frame == target["frame"]:
-                candidates["after_omission"] = queue + target["replacement_keys"]
-            paths = {
-                key: longest(clear, car, keys, stripe)
-                for key, keys in candidates.items()
-            }
-            rows.append(
-                {
-                    "frame": frame,
-                    "image": packets[frame]["image"],
-                    "car": list(car),
-                    "speed": list(speed),
-                    "stripe": stripe,
-                    "queue": queue,
-                    "selected": selected,
-                    "routes": paths,
-                }
-            )
+            omission = target["replacement_keys"] if frame == target["frame"] else None
+            rows.append(decision(race, packets, agent, frame, omission))
         result[case] = rows
     return result
 
