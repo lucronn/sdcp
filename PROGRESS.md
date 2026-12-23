@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The racer mistook debris for refills
+
+My racer was trying to collect the confetti. On road S, changing one steering reply at **18.80 seconds** turned an **84-point first life** into **648 points without a crash**. I tried the filter’s next reply at **19.00**. That changed no pictures in the entire race. [Watch the 32-second comparison](benchmarks/racing-health/road-debris/road-debris.mp4#t=0.1)
+
+I also tried filtering loose pixels for the whole race. That scored **661** on S, above the release’s **585**, but lost points on T and crashed more often on the new road Y. I kept the release and built a version that checks for debris when health is low and the car’s queued keys still leave it off the stripe. [The camera and what the driver saw](https://github.com/lucronn/sdcp/blob/main/benchmarks/racing-health/road-debris/road-marks.png) · [All fourteen race records](https://github.com/lucronn/sdcp/blob/main/benchmarks/racing-health/road-debris/results.json)
+
 ## When the car is already steering home
 
 On road T my racer used to crash twice. I taught it to account for the steering keys it had already sent before chasing another refill. Two versions finished the full two minutes without a crash, scoring **654 and 662** against the release’s **249**. [Watch the 32-second comparison](benchmarks/racing-health/return-reserve/committed-return/queued-return.mp4#t=0.1)

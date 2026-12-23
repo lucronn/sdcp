@@ -15,6 +15,7 @@ from probe import build_case
 COURSES = {'s': (410563, 120, 'trial'), 't': (107043, 120, 'release'),
            'stock': (None, 30, 'trial'), 'y': (988627, 120, 'release')}
 PROBES = ('control', 'key372', 'key376', 'key380')
+REPEATS = {'repeat372': 'key372', 'repeat380': 'key380'}
 
 
 def substitution(case):

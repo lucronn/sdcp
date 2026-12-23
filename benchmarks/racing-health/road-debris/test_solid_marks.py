@@ -18,6 +18,13 @@ class SolidRacingMarksTests(unittest.TestCase):
             draw.rectangle(box, fill=255)
         draw.point((146, 176), fill=255)
         self.assertEqual(solid_racing_marks(mask).tobytes(), mask.tobytes())
+        # The blur extends the outermost image pixel. A three-column object
+        # clipped at the left edge has support; the same width in the interior does not.
+        clipped = Image.new('L', (256, 256))
+        draw = ImageDraw.Draw(clipped)
+        draw.rectangle((0, 50, 2, 59), fill=255)
+        draw.rectangle((20, 50, 22, 59), fill=255)
+        self.assertEqual(solid_racing_marks(clipped).getbbox(), (0, 50, 3, 60))
 
     def test_filter_preserves_the_source_and_adds_no_pixels(self):
         mask = Image.new('L', (256, 256))

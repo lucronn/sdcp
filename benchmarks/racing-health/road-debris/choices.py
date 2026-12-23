@@ -1,5 +1,7 @@
 """Compare both color masks independently on the participant's final steering pictures."""
 import argparse
+from hashlib import sha256
+from importlib.util import module_from_spec, spec_from_file_location
 import json
 from pathlib import Path
 import sys
@@ -11,14 +13,20 @@ from score_ink import recorded_plan
 TICKS = (372, 376, 380)
 
 
-def evaluate(race, original, kit, trial):
-    from importlib.util import module_from_spec, spec_from_file_location
-    sys.path[:0] = [str(original), str(kit)]
-    import agent
-    spec = spec_from_file_location('solid_racer', trial / 'agent.py')
+def load_candidate(trial):
+    source = trial / 'agent.py'
+    assert sha256(source.read_bytes()).hexdigest() == read(HERE / 'builds.json')['trial']['agent']
+    spec = spec_from_file_location('solid_racer', source)
     experiment = module_from_spec(spec)
     sys.modules[spec.name] = experiment
     spec.loader.exec_module(experiment)
+    return experiment
+
+
+def evaluate(race, original, kit, trial):
+    sys.path[:0] = [str(original), str(kit)]
+    import agent
+    experiment = load_candidate(trial)
     rows = {r['frame']: r for r in map(json.loads, (race / 'turns.jsonl').read_bytes().splitlines())}
     result = {}
     for tick in TICKS:
@@ -36,7 +44,7 @@ def evaluate(race, original, kit, trial):
         def action(moves):
             return ['sequence', {'steps': agent.race_key_steps(keys[m] for m in moves)}] if any(moves) else ['skip', {}]
         assert action(directions['original']) == [r['tool'], r['params']]
-        result[str(tick)] = dict(frame=tick, image=fact['image'], player=state['player'], moves=directions,
+        result[str(tick)] = dict(frame=tick, image=fact['image'], player=list(state['player']), moves=directions,
             hazard_pixels=[hazards.histogram()[255], orange.histogram()[255]],
             refill_pixels=[pickups.histogram()[255], blue.histogram()[255]],
             original=action(directions['original']), cleaned=action(directions['both']))
