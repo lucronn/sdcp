@@ -8,6 +8,8 @@ The racing game paints its score and health refills the same blue. My driver was
 
 Across five Linux courses the released driver crashed **five times**. The trial crashed **zero**. On new road O it scored **588 against 278**. On the Mac problem road it scored **663 against 342**, and the first crash disappeared. The trial lost three points on each of two other Linux roads and missed one scheduled decision on F. The current release stays selected. [Five Linux scorecards and clocks](https://github.com/lucronn/sdcp/blob/main/benchmarks/racing-health/pictured-refills/results.json) · [Mac finish](https://github.com/lucronn/sdcp/blob/main/benchmarks/racing-health/pictured-refills/mac-finish.jpg) · [Try the exact trial notebook](https://github.com/lucronn/sdcp/releases/download/pictured-refills/refill-trial.ipynb)
 
+I repeated F with both drivers receiving all 599 decisions. The trial scored **653 with no crashes** against **575 with one**. [Matched-clock repeat](https://github.com/lucronn/sdcp/blob/main/benchmarks/racing-health/pictured-refills/f-repeat.json) · [Next test on the scoring stripe](https://github.com/lucronn/sdcp/issues/155)
+
 ## Two pixels moved the car
 
 At 12.6 seconds the car sat at the same height on Mac and Linux. Two pixels inside the car changed color enough for the Linux driver to place it one row too high. That changed when it turned left. Reading the top and bottom edges gave both drivers the same position and the same steering. [Watch the cameras and the two pixels](benchmarks/racing-health/pictured-car-center/pictured-car-center.mp4#t=0.1)

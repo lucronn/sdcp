@@ -11,8 +11,8 @@ sys.path.insert(0,str(HERE.parent/'successive-obstacles'))
 from cards import cards
 
 
-def result(race, mac):
-    labels=read(HERE/'repeat-cards.json')
+def result(race, mac, study=HERE):
+    labels=read(study/'repeat-cards.json')
     used=set()
     reports={}
     for role in ('release','trial'):
@@ -34,7 +34,7 @@ def result(race, mac):
         reports[role]=dict(controls=row['matched'],complete=row['complete'],missing=row['decision_grid']['unobserved_points'],
              crashes=row['crashes'],best=max([row['hud_best'],*points]),final=row['final'],cards=points,layout=row['layout'])
     assert used==set(labels) and reports['release']['layout']==reports['trial']['layout']
-    return dict(linux=reports,compared_with_mac=compare(race,mac))
+    return dict(linux=reports,compared_with_mac=compare(race,mac,builds=read(study/'builds.json')))
 
 
 if __name__=='__main__':
