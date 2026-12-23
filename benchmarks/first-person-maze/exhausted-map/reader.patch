@@ -1,0 +1,69 @@
+--- a/corridor.py
++++ b/corridor.py
+@@ -705,0 +706,2 @@
++        self.frontier_revision = None
++        self.frontier_reachable_from = set()
+@@ -808 +810,3 @@
+-    def edge(self, direction):
++    def edge(self, direction, point=None):
++        if point is None:
++            point = self.point
+@@ -810,2 +814,26 @@
+-        other = (self.point[0] + dx, self.point[1] + dy)
+-        return tuple(sorted((self.point, other)))
++        other = (point[0] + dx, point[1] + dy)
++        return tuple(sorted((point, other)))
++
++    def reachable_untried_direction(self):
++        """Can a previously walked, still-open route lead to an uninspected direction?"""
++        revision = len(self.visits), len(self.closed)
++        if self.frontier_revision == revision and self.point in self.frontier_reachable_from:
++            return True
++        pending = [self.point]
++        seen = {self.point}
++        while pending:
++            point = pending.pop()
++            for heading in range(4):
++                edge = self.edge(heading, point)
++                if edge in self.closed:
++                    continue
++                if not self.visits[edge]:
++                    self.frontier_revision = revision
++                    self.frontier_reachable_from = seen
++                    return True
++                a, b = edge
++                neighbor = b if a == point else a
++                if neighbor not in seen:
++                    pending.append(neighbor)
++                    seen.add(neighbor)
++        return False
+@@ -983,0 +1012,2 @@
++        if self.visits[self.edge(next_dir)] and not self.reachable_untried_direction():
++            return self.fallback()
+--- a/tests/test_corridor.py
++++ b/tests/test_corridor.py
+@@ -70,0 +71,24 @@
++    def test_reachable_uninspected_branch_survives_a_local_dead_end(self):
++        survey = corridor.MazeSurvey()
++        survey.point = (0, 0)
++        survey.visits[survey.edge(0)] = 1
++        survey.closed.update(survey.edge(d) for d in (1, 2, 3))
++        self.assertTrue(survey.reachable_untried_direction())
++        survey.point = (0, 1)
++        survey.closed.update(survey.edge(d) for d in (0, 1, 3))
++        self.assertFalse(survey.reachable_untried_direction())
++
++    def test_closed_return_edge_separates_previously_reached_positions(self):
++        survey = corridor.MazeSurvey()
++        for point in ((0, 0), (0, 1)):
++            survey.visits[survey.edge(0, point)] = 2
++        for point in ((0, 1), (0, 2)):
++            survey.closed.update(survey.edge(d, point) for d in (1, 3))
++        survey.closed.add(survey.edge(0, (0, 2)))
++        survey.point = (0, 2)
++        self.assertTrue(survey.reachable_untried_direction())
++        survey.closed.add(survey.edge(2, (0, 1)))
++        self.assertFalse(survey.reachable_untried_direction())
++        survey.point = (0, 0)
++        self.assertTrue(survey.reachable_untried_direction())
++
