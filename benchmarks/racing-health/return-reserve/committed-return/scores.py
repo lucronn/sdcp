@@ -1,14 +1,48 @@
 """Read all eighteen native race scorecards and apply the preregistered transfer criteria."""
 import argparse
+from hashlib import sha256
 from pathlib import Path
 import sys
+from PIL import Image, ImageDraw, ImageFont
 
 from triplets import HERE,ROLES,ORDERS,COURSES
 sys.path.insert(0,str(HERE.parent))
 from assess import across_lives,steering
 from card_sheet import sheet
-from race_scorecards import audited_roads
+from race_scorecards import audited_roads, cards
 from pair import read,save
+
+
+def best_pictures(root, rows, destination):
+    """Display the actual pixels supporting each of the eighteen best-life scores."""
+    sheet = Image.new('RGB', (920, 575), '#f7f4e8')
+    draw = ImageDraw.Draw(sheet)
+    heading = ImageFont.load_default(size=26)
+    label = ImageFont.load_default(size=19)
+    draw.text((22, 15), 'Best score in one life', font=heading, fill='#192723')
+    columns = (196, 434, 672)
+    for x, title in zip(columns, ('Released driver', 'Returning only', 'All other turns'), strict=True):
+        draw.text((x, 65), title, font=label, fill='#192723')
+    for index, (road, entrants) in enumerate(rows.items()):
+        y = 110 + index * 77
+        name = 'Standard' if road == 'stock' else 'Road ' + road.upper()
+        if road in ('w', 'x'):
+            name += ' (new)'
+        draw.text((22, y + 10), name, font=label, fill='#192723')
+        for x, role in zip(columns, ROLES, strict=True):
+            race = root / road / (road + '-' + role)
+            row = entrants[role]
+            peak = read(race / 'practice.json')['racing_peak_picture']
+            if peak['score'] == row['best']:
+                path = race / peak['image']
+                assert sha256(path.read_bytes()).hexdigest() == peak['sha256']
+                with Image.open(path) as camera:
+                    photo = camera.convert('RGB').crop((70, 74, 184, 120))
+            else:
+                finish = row['cards'].index(row['best'])
+                photo = cards(race)[finish][1]
+            sheet.paste(photo, (x, y))
+    sheet.save(destination)
 
 
 def compare(root,players):
@@ -65,5 +99,7 @@ if __name__=='__main__':
     else:
         data=compare(root,a.players.resolve())
         if a.check:assert data==read(HERE/'results.json')
-        else:save(HERE/'results.json',data)
+        else:
+            best_pictures(root,data['roads'],HERE/'best-scores.png')
+            save(HERE/'results.json',data)
         print(data['checks'],data['qualified'])

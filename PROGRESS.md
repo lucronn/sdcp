@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## When the car is already steering home
+
+On road T my racer used to crash twice. I taught it to account for the steering keys it had already sent before chasing another refill. Two versions finished the full two minutes without a crash, scoring **654 and 662** against the release’s **249**. [Watch the 32-second comparison](benchmarks/racing-health/return-reserve/committed-return/queued-return.mp4#t=0.1)
+
+I ran all three drivers on six roads. The 662-point version also gained **13 and 4 points** on two previously unplayed roads. Road S still collected its toll. Both trials crashed there, so I kept the released driver. [All eighteen photographed scores](https://github.com/lucronn/sdcp/blob/main/benchmarks/racing-health/return-reserve/committed-return/best-scores.png) · [Scores and race clocks](https://github.com/lucronn/sdcp/blob/main/benchmarks/racing-health/return-reserve/committed-return/results.json)
+
 ## Can the racer afford the trip back?
 
 The car earns points on the green stripe. I taught it to check whether it has enough health to get back before it chases a refill. On road T its first life went from **34.5 seconds to 94.2**. Its best life more than doubled, **249 to 518**, and it crashed once instead of twice. [Watch the 37-second comparison](benchmarks/racing-health/return-reserve/return-reserve.mp4#t=0.1)

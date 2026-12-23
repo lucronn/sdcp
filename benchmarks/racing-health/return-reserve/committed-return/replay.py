@@ -53,18 +53,18 @@ def render(root,output):
                 text(d,46,32,'The car is already coming back.',48,bold=True)
                 text(d,48,112,'Road T, actual camera at 26.20 seconds',26,MUTED)
                 canvas.paste(board,(52,190))
-                text(d,548,205,'The camera puts the car at x = 140.',32,bold=True)
-                text(d,548,266,'Four frames of keys are already queued.',27)
-                text(d,548,310,'They bring it back to x = 128, on the stripe.',27)
-                text(d,548,422,'I tested two ways to price the next detour.',29,bold=True)
-                text(d,548,482,'One checks the return cost only in this situation.',25)
-                text(d,548,528,'The other checks it on all the other turns.',25)
+                text(d,548,205,'The car is 12 pixels right of center.',32,bold=True)
+                text(d,548,266,'The next four frames of steering are locked in.',27)
+                text(d,548,310,'The arrow shows where those keys will take it.',27)
+                text(d,548,422,'Can it afford another detour?',32,bold=True)
+                text(d,548,482,'One driver checks only when already steering back.',25)
+                text(d,548,528,'The other checks on every other turn.',25)
             elif tick<24*FPS:
                 target='t' if tick<16*FPS else held
                 frame=(t0+tick-6*FPS) if target=='t' else (v0+tick-16*FPS)
                 label='Road T' if target=='t' else 'Previously unseen road '+target.upper()
-                text(d,44,34,label+'   /   three full-length drivers',42,bold=True)
-                text(d,47,107,'Synchronized Linux cameras. The captions give the highest score in one life.',26,MUTED)
+                text(d,44,34,label+'   /   same course, three drivers',42,bold=True)
+                text(d,47,107,'Same moment in each race. Scores below show the best life of the full run.',26,MUTED)
                 for x,cam,role,title in zip((36,452,868),cameras[target],ROLES,LABELS):
                     text(d,x,181,title,29,bold=True);canvas.paste(cam.at(frame,366),(x,235))
                     r=roads[target][role]

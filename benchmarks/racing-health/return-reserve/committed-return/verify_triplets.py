@@ -9,6 +9,7 @@ import sys
 from triplets import HERE,ROLES,COURSES,build_players
 sys.path.insert(0,str(HERE.parent))
 from reproduce import restore,run,read
+from assess import steering
 
 
 def verify_players(root,earlier):
@@ -31,6 +32,7 @@ def verify_players(root,earlier):
         with ThreadPoolExecutor(max_workers=2) as pool:
             list(pool.map(lambda n:restore(earlier,n,source[n]),names))
     run(HERE/'partition.py',earlier,players,full,'--check')
+    run(HERE/'planners.py',earlier,players,'--check')
     return players
 
 
@@ -52,8 +54,21 @@ def verify_races(root,players):
     run(HERE/'scores.py',races,players,'--check')
 
 
+def verify_crossed_t(root):
+    previous = root / 't-switches'
+    previous.mkdir()
+    archives = read(HERE.parent / 't-archives.json')
+    for case, role in (('first-only', 'returning'), ('after-first', 'other')):
+        restore(previous, case, archives[case])
+        comparison = steering(previous / case / 't-player', root / 'linux/t' / ('t-' + role))
+        assert comparison['differing_requests'] == comparison['differing_pictures'] == 0
+        assert comparison['matched_prior_requests'] == 599 and comparison['matched_prior_pictures'] == 2396
+        print(f'{role} matched all 599 controls and 2,396 camera pictures from {case}', flush=True)
+
+
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('root',type=Path);p.add_argument('--previous',type=Path)
     a=p.parse_args();root=a.root.resolve()
     players=verify_players(root,a.previous.resolve() if a.previous else None)
     verify_races(root,players)
+    verify_crossed_t(root)

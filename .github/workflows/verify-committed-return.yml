@@ -1,0 +1,45 @@
+name: Replay the three general racers on six roads
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/verify-committed-return.yml'
+      - 'benchmarks/racing-health/return-reserve/committed-return/**'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /benchmarks/racing-health/return-reserve/
+            /benchmarks/racing-health/pictured-car-center/score_ink.py
+            /benchmarks/racing-health/successive-obstacles/cards.py
+            /benchmarks/racing-health/refill-value/results.json
+            /benchmarks/racing-health/refill-value/builds.json
+            /benchmarks/racing-health/refill-value/package.json
+            /benchmarks/racing-health/visible-lookahead/race_scorecards.py
+            /benchmarks/racing-health/visible-lookahead/race_archives.py
+            /benchmarks/racing-health/visible-lookahead/pair.py
+            /benchmarks/racing-health/last-clear-turn/
+            /benchmarks/racing-health/steering-timeline/observe.py
+            /benchmarks/racing-health/steering-timeline/run.py
+            /benchmarks/maze-control-clock/frame-pacing/draw-stages/inputs.json
+            /benchmarks/racing-health/visible-cap/race_packets.py
+            /benchmarks/submission-output/public-roster/hosted-linux/prepare.py
+            /benchmarks/submission-output/public-roster/hosted-linux/inputs.json
+            /benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install practice dependencies
+        run: |
+          python -m pip install -r benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
+          if ! pkg-config --exists libjpeg; then sudo apt-get install -y libjpeg-dev; fi
+      - name: Rebuild all three notebooks and replay the eighteen first-attempt games
+        run: python -u benchmarks/racing-health/return-reserve/committed-return/verify_triplets.py "$RUNNER_TEMP/originals"
