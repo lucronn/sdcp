@@ -1,0 +1,21 @@
+--- a/agent.py
++++ b/agent.py
+@@ -1052,0 +1053,16 @@
++def race_pickups_under_score(blue):
++    """Retain visible refill squares where score lettering shares their color."""
++    strip = (10, 8, 64, 24)
++    if blue.crop(strip).getbbox() is None:
++        return blue
++    # Measure both sides of a square straddling the number strip. Five pixels
++    # cover the solid-interior test and the reach back to its observed edges.
++    neighborhood = blue.crop((5, 3, 69, 29))
++    solid = neighborhood.filter(ImageFilter.BoxBlur(2)).point([0] * 255 + [255])
++    supported = solid.filter(ImageFilter.BoxBlur(3)).point([0] + [255] * 255)
++    marked = ImageChops.darker(neighborhood, supported)
++    result = blue.copy()
++    result.paste(marked.crop((5, 5, 59, 21)), strip)
++    return result
++
++
+@@ -1116,0 +1133 @@
++    colors = colors._replace(pickups=race_pickups_under_score(colors.pickups))
