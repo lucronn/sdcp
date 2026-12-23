@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The racing change that won on Mac and lost on Linux
+
+The racer looks 26 moves ahead. I tried charging it a little for planning beyond the top of the picture. On my Mac that took one road from **342 points and three crashes** to **650 and zero**. On Linux the same trial crashed twice and scored **501**. The released driver crashed once and scored **575**. I kept the released driver. [Watch the two Linux drivers](benchmarks/racing-health/visible-lookahead/seven-roads.mp4#t=0.1) · [Compare all seven roads](https://github.com/lucronn/sdcp/tree/main/benchmarks/racing-health/visible-lookahead)
+
+On one previously unseen road the trial reached **665**, up from **379**, and avoided a crash. On the other it dropped from **661 to 642**. One of the fourteen runs missed a scheduled decision. I kept that run in the results. [All pictured scores, crashes and decision counts](https://github.com/lucronn/sdcp/blob/main/benchmarks/racing-health/visible-lookahead/results.json) · [The first different command on Mac and Linux](https://github.com/lucronn/sdcp/blob/main/benchmarks/racing-health/visible-lookahead/first-different-turn/comparison.json)
+
 ## Where a game picture spends its time
 
 On x86 Linux the maze took **61 ms** to get a frame to Chromium's picture timestamp, then **24 ms** to deliver it to Python. In the space game those numbers were **54 ms** and **10 ms**. I tracked all 2,400 frames across four runs. Most of the wait happened before Chrome started encoding the picture. [Watch the game cameras and clocks](benchmarks/maze-control-clock/frame-pacing/draw-stages/game-picture-clocks.mp4#t=0.1) · [Both Linux workers and the original recordings](https://github.com/lucronn/sdcp/tree/main/benchmarks/maze-control-clock/frame-pacing/draw-stages)

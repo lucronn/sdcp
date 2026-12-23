@@ -31,26 +31,32 @@ def save(path, value):
     path.write_text(json.dumps(value, indent=2) + '\n')
 
 
-def role_report(root, road, role):
+def role_report(root, road, role, *, audit=False):
     sys.path[:0] = [str(root/role), str(root/'kit')]
     race = root/(road+'-'+role)
     replay = inspect(race, role, builds=read(STUDY/'builds.json'), include_crashes=True)
     practice = read(race/'practice.json')
     cards = practice['racing']
-    assert replay['complete'] and replay['matched'] == replay['turns']
+    assert replay['matched'] == replay['turns']
+    if not audit:
+        assert replay['complete']
     assert len(replay['native_crashes']) == len(cards['completed_scores'])
     assert replay['course'] == (COURSES[road][0] or 'stock')
     assert replay['raw'] is None and replay['saved'] == 0.
-    save(root/(role+'-result.json'), dict(
+    row = dict(
         road=road, role=role, seconds=practice['game_s'], turns=replay['turns'],
         matched=replay['matched'], camera_frames=replay['native_frames'], drawn=replay['drawn'],
         crashes=len(replay['native_crashes']), crash_frames=[r['frame'] for r in replay['native_crashes']],
         final=cards['ongoing_score'], hud_best=cards['best_visible'], printed_scores=cards['completed_scores'],
         life_hud_peaks=cards['completed_hud_peaks'], raw=replay['raw'], saved=replay['saved'],
-        book=practice['notebook_sha256'], layout=practice['racing_opening']['layout_sha256']))
+        book=practice['notebook_sha256'], layout=practice['racing_opening']['layout_sha256'])
+    if audit:
+        row['complete'] = replay['complete']
+        row['decision_grid'] = practice['decision_grid']
+    save(root/(role+('-audit.json' if audit else '-result.json')), row)
 
 
-def capture(root, road):
+def build(root):
     frozen = read(BENCH/'maze-control-clock/frame-pacing/draw-stages/inputs.json')
     stage(root, notebook_release=frozen)
     source = root/'source'
@@ -68,6 +74,10 @@ def capture(root, road):
         cell, = [c for c in read(book)['cells'] if c['id']=='native-helpers']
         subprocess.run([sys.executable,'-c',''.join(cell['source'])+'\nassert all(results.values())'],
                        cwd=root/role, check=True)
+
+
+def capture(root, road):
+    build(root)
     first = COURSES[road][2]
     order = [first, 'release' if first == 'trial' else 'trial']
     for role in order:
@@ -96,12 +106,13 @@ if __name__ == '__main__':
     mode = cli.add_mutually_exclusive_group()
     mode.add_argument('--play',choices=('release','trial'))
     mode.add_argument('--verify',choices=('release','trial'))
+    mode.add_argument('--audit',choices=('release','trial'),help='Retain the observed completeness and all actual controls.')
     a = cli.parse_args()
     root = a.root.resolve()
     if a.play:
         seed, seconds, _ = COURSES[a.road]
         game(root,a.road,a.play,minutes=seconds/60,seed=seed)
-    elif a.verify:
-        role_report(root,a.road,a.verify)
+    elif a.verify or a.audit:
+        role_report(root,a.road,a.verify or a.audit,audit=a.audit is not None)
     else:
         capture(root,a.road)
