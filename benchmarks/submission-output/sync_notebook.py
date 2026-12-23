@@ -4,8 +4,11 @@ import argparse
 import fcntl
 from hashlib import sha256
 import json
+import os
 from pathlib import Path
 import re
+import shutil
+import subprocess
 from tempfile import TemporaryDirectory
 from urllib.request import Request, urlopen
 
@@ -34,9 +37,14 @@ def selected_release():
     if len(matches) != 1:
         raise ValueError("Expected one selected notebook in the public project README")
     url, tag = matches[0]
-    meta = json.loads(
-        fetch(f"https://api.github.com/repos/{REPOSITORY}/releases/tags/{tag}")
-    )
+    endpoint = f"repos/{REPOSITORY}/releases/tags/{tag}"
+    if os.environ.get("GH_TOKEN") and shutil.which("gh"):
+        metadata = subprocess.check_output(
+            ["gh", "api", "--hostname", "github.com", endpoint], timeout=45
+        )
+    else:
+        metadata = fetch(f"https://api.github.com/{endpoint}")
+    meta = json.loads(metadata)
     (asset,) = [a for a in meta["assets"] if a["name"] == NAME]
     digest = asset.get("digest") or ""
     if (
