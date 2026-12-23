@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## How long the May players repeated the same views
+
+The released player repeated the same playfield pixels, held controls and chosen moves every **21 seconds** from 390.4 seconds to the end. The camera recorded 9 complete cycles. The camera-steering trial repeated the same playfield pixels, held controls and chosen moves every **11.6 seconds** from 76.4 seconds to the end. The camera recorded 45 complete cycles. The comparison uses every supplied decision picture and omits the game's clock. [Periods and the original control sequences](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/exhausted-map/repeated-camera.json) · [Method](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/camera_cycle.py)
+
 ## What happened after the May player ran out of routes
 
 At **55 seconds** the trial ran out of reachable directions on its map and switched to camera steering. It issued 1,886 more controls including that decision. Replaying the release on the trial's pictures confirmed the first different move at **55 seconds**. The released player timed out at ten minutes. The trial timed out at ten minutes. The release next received frame 8, with 0 missing decision slots and 0 action errors over the whole game. The trial next received frame 8, with 0 missing decision slots and 0 action errors over the whole game. [Both full clocks, the handoff and camera hashes](https://github.com/lucronn/sdcp/blob/main/benchmarks/first-person-maze/exhausted-map/native-may.json) · [Original trial camera](https://github.com/lucronn/sdcp/releases/download/first-person-maze-practice/exhausted-map-may-ubuntu-51203689867.tar.zst)
