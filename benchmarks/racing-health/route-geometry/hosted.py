@@ -20,7 +20,7 @@ COURSES = {ROAD: (REG["seed"], REG["seconds"], REG["order"][0])}
 
 def prepare(root):
     release = read(HERE / "release.json")
-    stage(root, notebook_release=release)
+    stage(root, notebook_release=release, keep_source_archive=True)
     (root / "release").symlink_to(root / "source", target_is_directory=True)
     (root / "release.ipynb").symlink_to(root / "sdcp-contest.ipynb")
     check_player(root, "release", IDS["release"])

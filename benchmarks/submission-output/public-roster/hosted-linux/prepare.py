@@ -42,7 +42,7 @@ def stage_kit(kit, pins, local_archive=None):
             )
 
 
-def stage(root, local_archive=None, *, notebook_release=None):
+def stage(root, local_archive=None, *, notebook_release=None, keep_source_archive=False):
     pins = json.loads((HERE / "inputs.json").read_bytes())
     if notebook_release is not None:
         pins.update({key: notebook_release[key] for key in ("release", "notebook", "source")})
@@ -58,6 +58,8 @@ def stage(root, local_archive=None, *, notebook_release=None):
         pins["source"],
         "practice-source.tar.gz",
     )
+    if keep_source_archive:
+        (root / "practice-source.tar.gz").write_bytes(package)
     with tarfile.open(fileobj=BytesIO(package)) as tar:
         tar.extractall(root / "source", filter="data")
     rebuilt = root / "rebuilt.ipynb"
