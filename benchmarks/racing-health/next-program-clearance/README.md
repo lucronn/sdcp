@@ -13,3 +13,7 @@ The eight further unopened layouts are 486597, 703201, 409469, 442089, 482755, 6
 ## Three fresh pairs
 
 The candidate scored **675 with zero crashes** on 680443. The released driver scored **259 with two crashes**. On 518136 both scored 374 with one crash and on O both scored 642 without crashing. Every one of the 599 controls and 2,396 camera frames matched on those last two roads. Across the selected racer's 38 archived histories, the new policy changed just two of 21,862 replies. Both were on 680443. [Scores and camera comparisons](primary.json) · [Archived control comparison](prior-decisions.json) · [35 other familiar roads](https://github.com/lucronn/sdcp/actions/runs/51321707106) · [Eight unopened roads](https://github.com/lucronn/sdcp/actions/runs/51321706894)
+
+## Eight new roads
+
+Both drivers scored 4,424 points across the eight new layouts and crashed 23 times. Every camera frame and every control matched. Road 669952 accounted for 21 crashes per driver. Two original pairs each missed a scheduled decision, and their registered repeats completed all 599 decisions per driver. The other three games matched the release and both notebook save layouts ran all 24 cells. [Eight-road scorecards](unseen.json) · [Original attempts](first-unseen.json) · [Two paired repeats](https://github.com/lucronn/sdcp/actions/runs/51323549956) · [Other games and notebook saves](stock-results.json)
