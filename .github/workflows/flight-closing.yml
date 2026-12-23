@@ -6,7 +6,7 @@ on:
         description: Flight evidence to check
         type: choice
         default: final-balance
-        options: [final-balance, stock-balance-pictures, visible-ship-steering]
+        options: [final-balance, stock-balance-pictures, visible-ship-steering, pictured-reserve-loss]
   release:
     types: [published]
 permissions:
@@ -67,7 +67,7 @@ jobs:
           path: ${{ runner.temp }}/flight-receipts.tar.zst
           if-no-files-found: warn
   steering:
-    if: github.event_name == 'workflow_dispatch' && inputs.study == 'visible-ship-steering'
+    if: github.event_name == 'workflow_dispatch' && (inputs.study == 'visible-ship-steering' || inputs.study == 'pictured-reserve-loss')
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -79,7 +79,11 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
+      - name: Install the optical replay dependencies
+        run: python -m pip install 'Pillow==13.0.0' 'polars==2.2.0'
+      - name: Reconstruct all four reserve-loss arms from the original game cameras
+        if: inputs.study == 'pictured-reserve-loss'
+        run: python benchmarks/flight-closing/stock-clock/steering/restore.py "$RUNNER_TEMP/flight-steering" --reserve-loss
       - name: Reconstruct both scorecards from the original game cameras
-        run: |
-          python -m pip install 'Pillow==13.0.0' 'polars==2.2.0'
-          python benchmarks/flight-closing/stock-clock/steering/restore.py "$RUNNER_TEMP/flight-steering"
+        if: inputs.study == 'visible-ship-steering'
+        run: python benchmarks/flight-closing/stock-clock/steering/restore.py "$RUNNER_TEMP/flight-steering"

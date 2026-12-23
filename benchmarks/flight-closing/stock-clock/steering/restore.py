@@ -14,7 +14,7 @@ sys.path.insert(0, str(HERE.parents[1]))
 from verify import fetch
 
 
-def restore(cache):
+def restore(cache, *, reserve_loss=False):
     cache.mkdir(parents=True, exist_ok=True)
     cameras = "flight-steering-cameras.tar.zst"
     source = "practice-source.tar.gz"
@@ -27,6 +27,22 @@ def restore(cache):
         library = root / "source"
         with tarfile.open(package) as archive:
             archive.extractall(library, filter="data")
+        if reserve_loss:
+            sys.path.insert(0, str(HERE / "reserves"))
+            from loss import score
+
+            filename = "reserve-loss-cameras.tar.zst"
+            manifest = read(HERE / "reserves/loss-downloads.json")
+            additional = fetch(cache, "flight-visible-position-trials", filename, manifest[filename]["sha256"])
+            subprocess.run(["tar", "-xf", film_data, "-C", root, "stock-released"], check=True)
+            subprocess.run(["tar", "-xf", additional, "-C", root], check=True)
+            assert read(root / "identity.json") == read(HERE / "reserves/loss-identity.json")
+            (root / "released").mkdir()
+            (root / "released/source").symlink_to(library, target_is_directory=True)
+            measured = score(root)
+            assert measured == read(HERE / "reserves/loss-result.json")
+            print("reserve loss", "cash", measured["cash"], "ships", measured["ships"], "advance", measured["advance"])
+            return
         subprocess.run(["tar", "-xf", film_data, "-C", root], check=True)
         assert read(root / "identity.json") == read(HERE / "identity.json")
         assert read(root / "waypoint-identity.json") == read(HERE / "waypoint-identity.json")
@@ -39,5 +55,6 @@ def restore(cache):
 if __name__ == "__main__":
     cli = ArgumentParser(description=__doc__)
     cli.add_argument("cache", type=Path)
+    cli.add_argument("--reserve-loss", action="store_true")
     args = cli.parse_args()
-    restore(args.cache.resolve())
+    restore(args.cache.resolve(), reserve_loss=args.reserve_loss)

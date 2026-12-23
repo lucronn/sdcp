@@ -66,7 +66,8 @@ def score(root):
                 last_count, last_frame = count, row["frame"]
             if row["frame"] == first:
                 observed = {"last_visible_reserves": last_count, "last_visible_frame": last_frame,
-                            "reserves": count, "current_native_reserves": row.get("ships"), "hull": hull}
+                            "reserves": count, "current_native_reserves": row.get("ships"),
+                            "hull": list(hull) if hull is not None else None}
         pair["first_loss"] = observed
     best = {name: sum(data["runs"][course+"-"+name]["best_game"] for course in data["pairs"])
             for name in ("released", "loss") if all(data["runs"][c+"-"+name]["best_game"] is not None for c in data["pairs"])}
