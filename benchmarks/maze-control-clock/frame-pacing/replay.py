@@ -9,7 +9,7 @@ import sys
 
 from PIL import Image, ImageDraw
 
-from measure import HERE, read
+from measure import DRAW_STAGES, FLAG, HERE, read
 sys.path.insert(0, str(HERE.parent))
 from film import BG, DIM, TEAL, WHITE, font, shots
 
@@ -28,6 +28,16 @@ def photo(path):
 
 def render(raw, output):
     report = read(raw / "results.json")
+    host = {"x86_64": "x86-64", "aarch64": "ARM64"}[report["machine"]["architecture"]]
+    labels = {FLAG: "Frame-rate limit switched off", DRAW_STAGES: "Finish all stages before drawing"}
+    launches = [read(raw / f"{game}-trial-A" / "launch.json")["options"] for game, _ in GAMES]
+    flag, = [flag for flag in labels if all(flag in args for args in launches)]
+    for game, _ in GAMES:
+        if flag in read(raw / f"{game}-stock-A" / "launch.json")["options"]:
+            raise ValueError("Both cameras used the trial switch")
+    if flag == DRAW_STAGES:
+        scale = max(report["games"][game]["A"]["arms"][role]["median_picture_wait_ms"]
+                    for game, _ in GAMES for role in ("stock", "trial"))
     command = ["ffmpeg","-y","-loglevel","error","-f","rawvideo","-pix_fmt","rgb24",
                "-s","1280x720","-r",str(FPS),"-i","-","-an","-c:v","libx264","-preset","veryfast",
                "-crf","19","-pix_fmt","yuv420p","-movflags","+faststart",str(output)]
@@ -46,10 +56,10 @@ def render(raw, output):
                 slide = Image.new("RGB", SIZE, BG)
                 pen = ImageDraw.Draw(slide)
                 pen.text((32,24), title, fill=WHITE, font=font(41,True))
-                pen.text((34,80), "First pair on x86-64 Ubuntu. Both cameras replay on the same wall clock.",
+                pen.text((34,80), f"First pair on {host} Ubuntu. Both cameras replay on the same wall clock.",
                          fill=DIM, font=font(22))
                 for x, role, name, (rows,times) in zip((32,656),("stock","trial"),
-                        ("Stock Chromium", "Frame-rate limit switched off"),streams):
+                        ("Stock Chromium", labels[flag]),streams):
                     current = rows[max(0, bisect_right(times, wall)-1)]
                     image = photo(raw / "pictures" / (current["image"]+".jpg"))
                     pen.text((x,143), name, fill=WHITE if role == "stock" else TEAL, font=font(26,True))
@@ -65,18 +75,29 @@ def render(raw, output):
         slide = Image.new("RGB", SIZE, BG)
         pen = ImageDraw.Draw(slide)
         pen.text((40,46), "How long did pictures take?", fill=WHITE, font=font(48,True))
-        pen.text((42,121), "30 game seconds on stock x86-64 Ubuntu. First run of each game.",
+        subtitle = (f"30 game seconds on stock {host} Ubuntu. First run of each game." if flag == FLAG
+                    else f"Median wait for one rendered picture on {host} Ubuntu. First pair of each game.")
+        pen.text((42,121), subtitle,
                  fill=DIM, font=font(26))
         for i, (game, title) in enumerate(reversed(GAMES)):
-            stock = report["games"][game]["A"]["arms"]["stock"]
+            pair = report["games"][game]["A"]["arms"]
+            stock = pair["stock"]
             wall = stock["episode_wall_s"]
             wait = stock["frame_timing"]["wait_for_picture_s"]
             y = 233 + 180*i
             pen.text((43,y), title, fill=WHITE, font=font(32,True))
-            pen.text((1235,y), f"{wait:.1f} of {wall:.1f} seconds waiting for pictures",
+            caption = f"{wait:.1f} of {wall:.1f} seconds waiting for pictures"
+            if flag == DRAW_STAGES:
+                standard, trial = (pair[r]["median_picture_wait_ms"] for r in ("stock", "trial"))
+                caption = f"Stock  {standard:.1f} ms     Trial  {trial:.1f} ms"
+            pen.text((1235,y), caption,
                      anchor="ra", fill=TEAL, font=font(30,True))
-            pen.rectangle((43,y+63,1235,y+94),fill="#354957")
-            pen.rectangle((43,y+63,43+round(1192*wait/wall),y+94),fill=TEAL)
+            if flag == FLAG:
+                pen.rectangle((43,y+63,1235,y+94),fill="#354957")
+                pen.rectangle((43,y+63,43+round(1192*wait/wall),y+94),fill=TEAL)
+            else:
+                pen.rectangle((43,y+58,43+round(1192*standard/scale),y+72),fill=WHITE)
+                pen.rectangle((43,y+82,43+round(1192*trial/scale),y+96),fill=TEAL)
         pen.text((43,626), "Measured from the end of each game update until Chromium supplied its picture.",
                  fill=DIM, font=font(24))
         for _ in range(FPS * 4):

@@ -5,7 +5,7 @@ on:
       phase:
         type: choice
         description: Play the registered games or verify the public camera archive
-        options: [play, verify]
+        options: [play, verify, stock-probe]
         default: play
       trial:
         type: choice
@@ -16,7 +16,7 @@ permissions:
   contents: read
 jobs:
   games:
-    if: inputs.phase == 'play'
+    if: inputs.phase == 'play' || inputs.phase == 'stock-probe'
     strategy:
       fail-fast: false
       matrix:
@@ -29,7 +29,7 @@ jobs:
     timeout-minutes: 75
     env:
       TRIAL: ${{ inputs.trial }}
-      RELEASE_FILE: ${{ inputs.trial == 'draw-stages' && 'benchmarks/maze-control-clock/frame-pacing/draw-stages/inputs.json' || 'benchmarks/first-person-maze/opening-bounds/stock-clock/inputs.json' }}
+      RELEASE_FILE: ${{ (inputs.trial == 'draw-stages' || inputs.phase == 'stock-probe') && 'benchmarks/maze-control-clock/frame-pacing/draw-stages/inputs.json' || 'benchmarks/first-person-maze/opening-bounds/stock-clock/inputs.json' }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -56,9 +56,21 @@ jobs:
       - name: Restore the released notebook and verified organizer
         run: python benchmarks/submission-output/public-roster/hosted-linux/prepare.py "$RUNNER_TEMP/stage" --release-file "$RELEASE_FILE"
       - name: Play both games in both orders
+        if: inputs.phase == 'play'
         run: python -u benchmarks/maze-control-clock/frame-pacing/run.py "$RUNNER_TEMP/stage" "$RUNNER_TEMP/originals" --trial "$TRIAL"
       - name: Reconstruct the comparisons from the original files
+        if: inputs.phase == 'play'
         run: python -u benchmarks/maze-control-clock/frame-pacing/run.py "$RUNNER_TEMP/stage" "$RUNNER_TEMP/originals" --trial "$TRIAL" --verify
+      - name: Record the stock browser's picture timestamps
+        if: inputs.phase == 'stock-probe'
+        env:
+          DEBUG: pw:browser
+        run: |
+          mkdir -p "$RUNNER_TEMP/originals"
+          for game in blarglike asteroid_capitalist; do
+            log="$RUNNER_TEMP/originals/$game.log"
+            python -u benchmarks/maze-control-clock/frame-pacing/draw-stages/probe.py "$RUNNER_TEMP/stage" "$RUNNER_TEMP/originals" "$game" --launch-log "$log" > "$log" 2>&1 || { tail -30 "$log"; exit 1; }
+          done
       - name: Preserve original cameras and organizer outputs
         if: always()
         run: |
