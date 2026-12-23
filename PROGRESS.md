@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Is another refill worth leaving the stripe?
+
+My racer gets points for staying on the stripe. At 77% health it used to leave the stripe for a refill. Now it stays put. At 42% health it still goes for the refill. On road E the revised driver scored **691**, up from **676** for the earlier refill reader. [Watch the 30-second comparison](benchmarks/racing-health/refill-value/refill-value.mp4#t=0.1)
+
+Across eight Linux practice courses the released notebook scored **3,751 with 12 crashes**. The earlier reader scored **4,627 with one**. The revision scored **4,748 with one**, winning seven courses and giving up three points on the standard course. Those totals add up the best photographed life on each road. All 13,026 decisions arrived. [Eight scorecards](https://github.com/lucronn/sdcp/blob/main/benchmarks/racing-health/refill-value/results.json) · [Original recordings and notebooks](https://github.com/lucronn/sdcp/releases/tag/racing-refill-value)
+
 ## The scoreboard was steering the racer
 
 The racing game paints its score and health refills the same blue. My driver was counting pieces of the score as things to collect. I taught it to look for a small solid square. In two recorded pictures it dropped every false pixel in the digits “67” and kept every pixel of the real refill. [Watch the 34-second comparison](benchmarks/racing-health/pictured-refills/score-and-refills.mp4#t=0.1)
