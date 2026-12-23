@@ -8,6 +8,8 @@ The orange debris hid the car. One picture earlier, I could still see whether it
 
 On a new road the first 391 decisions matched. At 78.40 seconds the new racer found its car under the debris and pressed up. Fourteen seconds later it had crashed again. Its best life scored **267**. The previous racer scored **374**. I kept the previous notebook. [Watch the extra crash](benchmarks/racing-health/previous-car-fill/unseen-road.mp4#t=0.1) · [All six first-round scores](https://github.com/lucronn/sdcp/blob/main/benchmarks/racing-health/previous-car-fill/primary.json) · [Original eight-road comparison](https://github.com/lucronn/sdcp/blob/main/benchmarks/racing-health/previous-car-fill/first-unseen.json)
 
+I finished all **38 paired roads**. Across the eight neither notebook had played, seven tied and the previous racer won the other one. The revised racer finished those eight with **5,003 points and three crashes**, against **5,110 and two**. [All 38 results, recordings and notebook checks](https://github.com/lucronn/sdcp/tree/main/benchmarks/racing-health/previous-car-fill#what-happened-across-all-38-roads)
+
 ## When should the racer trust its old camera?
 
 I kept the ordinary camera reading whenever it could still find the car. On road 680443 the racer finished with **677 points and zero crashes**, against **259 and two crashes** for the release. On T it scored **661**, up from the previous experiment’s 637 and one short of the release. [Watch three racers on the same roads](benchmarks/racing-health/post-impact-reacquisition/reacquire.mp4#t=0.1)

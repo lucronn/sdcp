@@ -19,3 +19,18 @@ The first stage passed. Run the same frozen candidate on the remaining 24 previo
 ## Where the extra crash came from
 
 On new road 518136 both cars crashed at 51.10 seconds. Their first 391 decisions matched. At 78.40 seconds the camera reader found the car beneath the debris with seven of its thirteen fill rows visible. The previous racer sent no new keys. The revised racer waited 50 ms and pressed up for 150 ms. Their pictures first differed at 78.70 seconds. The revision crashed again at 92.05 seconds and scored 267 against 374. On familiar road O it also lost three points, 639 against 642. [Watch the 18-second replay](unseen-road.mp4#t=0.1) · [Recovered car reading](events-fresh5.json) · [Original new roads](first-unseen.json) · [Original familiar roads](first-remaining.json)
+
+## What happened across all 38 roads?
+
+Adding the best score from each road gave **24,031** for the revised racer and **23,719** for the previous release. It scored higher on 4 roads, tied 32, and lost 2. It made up more on the original problem road than it lost on the new course. The registered comparison required the eight previously unplayed roads to hold up on their own. Seven tied. On road 518136 it lost 107 points and crashed once more. I kept the camera-horizon notebook. [Selected notebook](https://github.com/lucronn/sdcp/releases/tag/camera-horizon-racer) · [Qualification](qualification.json)
+
+| Courses | Previous points | Revised points | Previous crashes | Revised crashes |
+| --- | ---: | ---: | ---: | ---: |
+| First six roads | 3,363 | 3,780 | 3 | 1 |
+| Other 24 familiar roads | 15,246 | 15,248 | 0 | 0 |
+| Eight previously unplayed roads | 5,110 | 5,003 | 2 | 3 |
+| **All 38** | 23,719 | 24,031 | 5 | 4 |
+
+The clock missed two decisions in the revised racer's first run on W and another two on the third new road. I kept both original pairs and replayed both notebooks once on each course. All 38 scored pairs have complete clocks. The three other public games matched, and the notebook finished all 24 cells in both save layouts. The packaged source passed 733 tests and rebuilt the frozen notebook byte for byte. [24 familiar roads](remaining.json) · [Eight new roads](unseen.json) · [Other games and saves](stock-results.json) · [Every original recording and the trial notebook](https://github.com/lucronn/sdcp/releases/tag/racing-prior-fill-records)
+
+The next experiment can isolate the up-key sequence at 78.40 seconds on 518136. Exchange just that reply between the two drivers, match the cameras through the first possible effect, then let each driver finish the race.
