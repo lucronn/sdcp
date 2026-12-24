@@ -1,4 +1,5 @@
 name: Play the two crossing games and check the four stock games
+run-name: ${{ inputs.study }} ${{ inputs.study == 'river-clock' && inputs.course || '' }}
 on:
   workflow_dispatch:
     inputs:
@@ -7,6 +8,11 @@ on:
         default: monochrome
         type: choice
         options: [river-clock, monochrome, four-frogs-stock, river-edges, fast-steering, packed-motion, packed-onward, traffic-history, hop-region, deferred-camera, replay-memory, maze-walls-stock, maze-result-stock, maze-turn-stock, maze-nearer-stock, maze-return-stock, maze-floor-range, maze-floor-crop, maze-joined-stock, maze-opening-bounds, maze-sloping-stock, maze-repeat-stock, maze-side-floor-stock, maze-junction-stock]
+      course:
+        description: Ten-minute course for the river-clock comparison
+        default: july
+        type: choice
+        options: [july, january, february, march]
 permissions:
   contents: read
 jobs:
@@ -77,9 +83,11 @@ jobs:
       - name: Measure the lane reader on the three original color-game cameras
         if: matrix.case == 'motion'
         run: python benchmarks/moving-lanes/transfer/packed-motion/linux.py "$RUNNER_TEMP/crossing" --study "$GITHUB_WORKSPACE/$STUDY_DIR"
-      - name: Play the full July river on its original clock
+      - name: Play the registered river on its full clock
         if: startsWith(matrix.case, 'clock-')
-        run: python benchmarks/moving-lanes/transfer/decision-clock/full_game.py "$RUNNER_TEMP/crossing" "${CASE#clock-}"
+        env:
+          COURSE: ${{ inputs.course || 'july' }}
+        run: python benchmarks/moving-lanes/transfer/decision-clock/full_game.py "$RUNNER_TEMP/crossing" "${CASE#clock-}" --course "$COURSE"
       - name: Play the registered colorful crossing course
         if: matrix.case == 'history-live'
         run: python "$STUDY_DIR/live.py" "$RUNNER_TEMP/crossing"
