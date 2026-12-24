@@ -2,6 +2,14 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Reading the button before the next camera update
+
+The old player searched two resized copies of the screen for one button. I changed it to find the button shapes in a small picture and read their letters at full size. On the same Ubuntu opening, the first click took **103 ms**, down from **202 ms**. Both showed Level 8, but the old recording missed four frames. On a second opening on Mac, the old reader stayed on the menu for all 149 turns. The new one clicked correctly and cleared six rounds. [Watch the two recordings on the same clock](media/practice-demos/printed-menu-buttons/read-before-next-turn.mp4) · [Inspect the reader and measurements](benchmarks/four-color-memory/flash-format/independent-modes/printed-buttons/)
+
+Across four fresh games per host, median time to the first reply fell **from 109 to 80 ms on Mac** and **from 149 to 107 ms on Ubuntu**. The new player completed at least three verified rounds in seven of those eight games. The previous reader managed four. On nine separate browser menus the revision avoided two wrong selections and missed three valid buttons. [Mac results](benchmarks/four-color-memory/flash-format/independent-modes/printed-buttons/results-mac.json) · [Ubuntu results](benchmarks/four-color-memory/flash-format/independent-modes/printed-buttons/results-ubuntu.json) · [Nine browser menus](benchmarks/four-color-memory/flash-format/independent-modes/printed-buttons/browser-cards.json)
+
+I then cut startup work while keeping every character sample identical. On the three paired Ubuntu runs where both builds clicked the requested button, median time fell again **from 136 to 72 ms**. The revised player received all 596 frames in every run on both hosts. Two Ubuntu games still scored zero. At that screen size the board detector counted part of the title as a fifth pad and skipped the whole game. [See the five outlines on the original picture](benchmarks/four-color-memory/flash-format/independent-modes/printed-buttons/first-turn/november-ubuntu.png) · [Inspect the separate startup experiment](benchmarks/four-color-memory/flash-format/independent-modes/printed-buttons/first-turn/) · [Follow the issue](https://github.com/lucronn/sdcp/issues/211)
+
 ## The menu moved every pad
 
 An independent game moved all four controls **157 pixels** when the menu closed. The released player stayed on the menu. The experimental player read the button and found the colors again. On the Mac it completed **six rounds** when the game flashed the whole pattern and **seven** on a run that showed only the newest pad. [Watch the released and new players side by side](media/practice-demos/independent-memory-modes/when-the-pads-move.mp4) · [Inspect the pictured cues, clicks and code](benchmarks/four-color-memory/flash-format/independent-modes/)
