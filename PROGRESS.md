@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Measuring the walls after a crate moves
+
+The warehouse player used to locate every wall again when a single crate moved. I changed it to check the rows and columns the wall finder uses. It reuses coordinates only when those pixels still give the same answer. Through the winning push on a recorded four-crate game, player CPU fell **43% on Mac and 41% on Ubuntu**. The player still finished at five seconds on the game clock. [Watch the wall samples beside the original camera](media/practice-demos/warehouse-wall-scanlines/measuring-the-walls.mp4) · [Compare every timing and the implementation](benchmarks/crate-pushing/wall-scanlines/)
+
+On the two fresh boards, three of four host-and-board comparisons matched every control and camera frame. In the fourth, the earlier player missed a turn and finished at 6.8 seconds. The revision caught every turn and finished at 6.6 seconds. I kept that failed comparison in the results. [All eight native games and the frozen notebooks](https://github.com/lucronn/sdcp/releases/tag/warehouse-wall-scanlines) · [Issue 216](https://github.com/lucronn/sdcp/issues/216)
+
 ## One notebook across eight episodes
 
 I ran each notebook through four organizer games and four anonymous episodes in a single process on Mac and Ubuntu. The installed player waited at both Simon menus. The experimental notebook read the buttons and repeated the flashes. Completed rounds went from **0 to 8 on Hard** and **0 to 6 on Easy**. Both notebooks also won Connect Four and solved the four-crate Sokoban board. [Watch the two Mac players on the same game clocks](media/practice-demos/mixed-practice-roster/eight-episodes.mp4) · [See every game result and matching control](benchmarks/mixed-practice-roster/)
