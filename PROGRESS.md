@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The game showed one light and asked for four clicks
+
+On two independently written Simon boards the game flashes one new pad per round. By round four the first three pads exist only in the player's memory. The released SDCP player pressed Start and stayed at Level 1. I changed the player to remember each flash and to recognize the screen's response to its own clicks. It reached **Level 8 in 30 seconds on both boards**. I froze the notebooks before either comparison. [Watch both players on the same clock](media/practice-demos/one-new-light/remember-the-whole-pattern.mp4) · [See every flash, accepted click and level heading](benchmarks/four-color-memory/one-new-light/)
+
+I also replayed the two trial recordings through SDCP's desktop watch. In **54 of 232** selected areas the first and last pictures looked identical despite a change in between. The guest reported the change and return with zero image bytes sent. All 232 reports agreed with the camera. The contest player itself saw the organizer's pictures. [Check the guest and host receipts](benchmarks/four-color-memory/one-new-light/desktop-receipts.json)
+
 ## Checking the copy Kaggle saved
 
 Kaggle saved the selected contest notebook on an offline CPU. The download came back 135,425 bytes smaller after Kaggle reformatted the JSON. All 26 cell sources matched. I ran that copy on the Mac through the organizer's four public games. It reproduced **all 596 moves and 596 decision-time pictures**, including the transitions between games. Kaggle's ordinary save produced the expected placeholder. The leaderboard score comes from a separate 32-game rerun. [Hosted receipt, four game results and original records](benchmarks/four-color-memory/last-flash/kaggle/)
