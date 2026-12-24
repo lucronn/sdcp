@@ -5,7 +5,7 @@ on:
       notebook:
         description: Released notebook to rebuild and play
         type: choice
-        options: [original, responsive-minefield, faster-first-maze-picture, next-contact-racer]
+        options: [original, responsive-minefield, faster-first-maze-picture, next-contact-racer, pictured-column-player]
         default: original
   push:
     paths: &evidence
@@ -58,7 +58,8 @@ jobs:
     env:
       STUDY: benchmarks/submission-output/public-roster/hosted-linux
       RELEASE_FILE: >-
-        ${{ inputs.notebook == 'next-contact-racer' && 'benchmarks/racing-health/next-program-clearance/stock-clock/inputs.json'
+        ${{ inputs.notebook == 'pictured-column-player' && 'benchmarks/four-in-a-row/stable-install.json'
+        || inputs.notebook == 'next-contact-racer' && 'benchmarks/racing-health/next-program-clearance/stock-clock/inputs.json'
         || inputs.notebook == 'faster-first-maze-picture' && 'benchmarks/first-person-maze/opening-bounds/stock-clock/inputs.json'
         || inputs.notebook == 'responsive-minefield' && 'benchmarks/pictured-minefield/responsive-grid/stock-clock/inputs.json'
         || 'benchmarks/submission-output/public-roster/hosted-linux/inputs.json' }}
@@ -76,6 +77,7 @@ jobs:
             /benchmarks/pictured-minefield/responsive-grid/stock-clock/inputs.json
             /benchmarks/first-person-maze/opening-bounds/stock-clock/inputs.json
             /benchmarks/racing-health/next-program-clearance/stock-clock/inputs.json
+            /benchmarks/four-in-a-row/stable-install.json
             /benchmarks/submission-output/public-roster/games.json
             /benchmarks/submission-output/submission_output.py
             /benchmarks/submission-output/rehearse.py
