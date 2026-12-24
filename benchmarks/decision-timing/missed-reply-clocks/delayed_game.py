@@ -1,10 +1,10 @@
 """Place two known waits around a genuine local organizer exchange for calibration."""
 from argparse import ArgumentParser
-from contextlib import contextmanager
 from datetime import date
 import os
 from pathlib import Path
 import runpy
+import subprocess
 import sys
 from time import sleep
 from types import SimpleNamespace
@@ -45,22 +45,26 @@ def play(args):
     from play import play as play_game
 
     request = gga_gateway.GGAGateway._observation_request
-    process = practice.notebook_process
 
     def delayed_request(gateway, packet, tools):
         if packet["frame"] == args.prepare_frame:
             sleep(PAUSE_S)
         return request(gateway, packet, tools)
 
-    @contextmanager
-    def start(command, folder, env):
-        wrapped = [sys.executable, str(Path(__file__).resolve()), "--participant",
-                   str(args.project), str(args.player_frame), *command[2:]]
-        with process(wrapped, folder, env) as handle:
-            yield handle
+    class CalibrationProcess:
+        def __getattr__(self, name):
+            return getattr(subprocess, name)
+
+        def Popen(self, command, *positional, **options):
+            if (isinstance(command, (tuple, list)) and len(command) >= 4
+                    and command[0] == sys.executable and Path(command[1]) == args.project / "practice_notebook.py"
+                    and command[2] in ("--serve", "--serve-gap-clocks")):
+                command = [sys.executable, str(Path(__file__).resolve()), "--participant",
+                           str(args.project), str(args.player_frame), *command[2:]]
+            return subprocess.Popen(command, *positional, **options)
 
     gga_gateway.GGAGateway._observation_request = delayed_request
-    practice.notebook_process = start
+    practice.subprocess = CalibrationProcess()
     try:
         if args.game == "columns":
             play_game(args.project, args.kit, args.notebook, args.output, args.game,
@@ -72,7 +76,7 @@ def play(args):
             practice.practice(normal, args.kit)
     finally:
         gga_gateway.GGAGateway._observation_request = request
-        practice.notebook_process = process
+        practice.subprocess = subprocess
 
 
 if __name__ == "__main__":
