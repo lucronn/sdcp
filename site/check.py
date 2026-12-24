@@ -88,6 +88,13 @@ def check_desktop_archive(checkout, tracked):
 def check(root):
     from prepare_road_test import check_published
     check_published(root / 'road-test')
+    edits = json.loads((root / 'editor-test/cases.json').read_bytes())
+    assert [row['id'] for row in edits] == list(range(1,25))
+    assert [sum(row[method]['found'] for row in edits) for method in ('full','sdcp')] == [4,18]
+    for row in edits:
+        for kind in ('before','after','read'):
+            picture = root / 'editor-test/images' / f"{row['id']}-{kind}.png"
+            assert checksum(picture) == row['image_sha256'][kind], picture
     catalog = json.loads((root / "catalog.json").read_bytes())
     document = Document()
     document.feed((root / "index.html").read_text())

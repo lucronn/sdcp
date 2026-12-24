@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reading a desktop edit · SDCP</title>
+  <link rel="stylesheet" href="editor.css"><script defer src="editor.js"></script>
+</head>
+<body>
+<main>
+  <nav><a href="../">← SDCP progress</a><a href="https://github.com/lucronn/sdcp/tree/main/benchmarks/desktop-demos/first-changed-text">Source and timings ↗</a></nav>
+  <header><h1>Reading one edit.</h1>
+    <p>Two Linux editors. One text reader. Give it the entire area and it finds the expected word in <strong>4 of 24</strong> edits. Give it the line SDCP isolated and it finds <strong>18 of 24</strong>.</p>
+    <p class="detail">SDCP compares two pictures, keeps the letters around the change and checks whether the cursor moved. Median local processing fell from <b>38.7 ms</b> to <b>3.1 ms</b>.</p>
+  </header>
+  <section aria-label="Explore original edits" id="comparison" hidden>
+    <div class="controls">
+      <label>Edit <select id="case"></select></label>
+      <button type="button" id="prev" aria-label="Previous edit">←</button>
+      <button type="button" id="next" aria-label="Next edit">→</button>
+      <label class="miss"><input type="checkbox" id="miss"> Only SDCP misses</label>
+    </div>
+    <h2 id="target"></h2>
+    <p id="context"></p>
+    <div class="pair">
+      <article><h3>Full selected area</h3><div class="stage"><img id="full-image" width="256" height="256" alt="Original selection from the editor"></div>
+        <p class="meta" id="full-meta"></p><p class="reading">Text reader output</p><pre id="full-text"></pre></article>
+      <article><h3>What SDCP selected</h3><div class="stage crop"><img id="read-image" alt="Original pixels selected for this reading"></div>
+        <p class="meta" id="sdcp-meta"></p><p class="reading">Text reader output</p><pre id="sdcp-text"></pre></article>
+    </div>
+    <p><a id="before">Open the picture before the edit</a> · <a id="after">Open the first changed picture</a></p>
+    <p class="detail">Both inputs come from the same changed frame. The measurements include the shared text-reading step. Each edit counts once, including the six the revised reader missed.</p>
+  </section>
+  <p role="status" id="status">Loading the recorded edits…</p>
+</main>
+</body></html>
