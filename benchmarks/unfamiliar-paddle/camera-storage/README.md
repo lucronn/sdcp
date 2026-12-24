@@ -10,6 +10,8 @@ For downloadable archives, SDCP gives each group of JPEG blocks a restart bounda
 
 ## Reproduce
 
+The [interactive two-second replay](https://lucronn.github.io/sdcp/camera-replay/#frame-4952) sends one opening picture and the JPEG blocks that changed in each of the next 40 frames. Your browser assembles the current JPEG, decodes it and verifies its RGB against the original. The right side highlights the areas that need refreshing. The player fetched **1.86 MB of camera data**. The 41 original JPEGs total **3.11 MB**. The first approach sent differences between decoded RGB spans and used **12.78 MB**. Both figures for the working player exclude the HTML, JavaScript, fonts and frame index. On desktop Chrome all 41 displayed canvases matched the original RGB and the player fetched each update once. Mobile Chrome passed forward and reverse stepping. [Original camera hashes and three payload sizes](../../../site/camera-replay/camera.json) · [Browser checks](browser-check.json) · [Export the same clip](export_replay.py)
+
 Install Python 3.11 or later, Zstandard and the libjpeg-turbo command-line tools. Unpack the portable download into a new directory with the command below. The usual pictures, camera manifest and organizer receipts appear under `restored/cameras/`.
 
 ```sh

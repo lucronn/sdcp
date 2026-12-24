@@ -4,6 +4,8 @@
 
 ## Which parts of a game picture actually need refreshing?
 
+Step through the frog’s next move in your browser. It gets **one whole picture, then 40 updates**. The same 41 original JPEGs totaled **3.11 MB**. Sending the changed JPEG blocks brought that down to **1.86 MB** and reproduced every pixel on the displayed canvas. My first attempt, sending changed RGB spans, used **12.78 MB**. [Rebuild a frame yourself](https://lucronn.github.io/sdcp/camera-replay/#frame-4952) · [Inspect the camera bytes and hashes](site/camera-replay/camera.json)
+
 Watch the cars on the left and the refresh regions on the right. Across 398 pairs of original Frogger pictures on Mac and Linux, the block comparison could copy **80%** of each picture from the preceding one on average. I checked against the full RGB images. It missed **zero changed pixels**. [Watch 20 seconds of the original camera and the regions](media/practice-demos/exact-game-cameras/what-changed.mp4) · [Check every frame](benchmarks/unfamiliar-paddle/camera-storage/changed-blocks.json)
 
 Using repeatable JPEG blocks cut two ten-minute replay downloads from **1.08 GB to 31.5 MB**. Both restore every original picture and game receipt. The recorder also writes pictures during play. Its peak memory on one full camera fell from **1,020 MB to 39–41 MB**. In a separate live game the notebook repeated all **449** inputs with identical pictures. [Measurements and restore command](benchmarks/unfamiliar-paddle/camera-storage/) · [Download the original cameras in the new format](https://github.com/lucronn/sdcp/releases/tag/exact-game-cameras)
