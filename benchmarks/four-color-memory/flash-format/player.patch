@@ -1,0 +1,84 @@
+--- a/agent.py
++++ b/agent.py
+@@ -6834,7 +6834,7 @@
+         self.crossing = LaneCrossing(crossing) if crossing else None
+         if self.crossing is not None:
+             return
+-        from flash_sequence import AddedLightSequence, FlashSequence
++        from flash_sequence import AddedLightSequence, FlashSequence, GrowingPattern
+         start_color = flash_start(controls, goal)
+         self.flash = FlashSequence(start_color) if start_color else None
+         if (self.flash is None and "flash" in goal and re.search(r"\b(?:new|additional)\s+colou?r\b", goal)
+@@ -6843,6 +6843,14 @@
+             key, direct = round_binding(controls)
+             if key and direct:
+                 self.flash = AddedLightSequence(key, component_boxes)
++        if (self.flash is None and "flash" in goal
++                and re.search(r"\b(?:repeat|copy|reproduce)\b", goal)
++                and re.search(r"\b(?:growing|lengthening|expanding)\s+(?:sequence|pattern)\b", goal)
++                and re.search(r"\b(?:click|tap) (?:the )?(?:colou?red )?pads\b", controls)
++                and not re.search(r"\b(?:not|never|random|unless)\b|n't\b", goal + " " + controls)):
++            key, direct = round_binding(controls)
++            if key and direct:
++                self.flash = GrowingPattern(key, component_boxes)
+         from minefield import Minefield, minefield_rules
+         self.minefield = Minefield() if minefield_rules(controls, goal) else None
+         from card_pairs import pair_controls
+--- a/flash_sequence.py
++++ b/flash_sequence.py
+@@ -247,10 +247,8 @@
+                 else:
+                     self.cue = changed[0]
+             elif self.cue is not None:
+-                self.sequence.append(self.cue)
++                self.finish_cue(self.cue)
+                 self.cue = None
+-                self.index = 0
+-                self.phase = "answer"
+         elif self.phase == "echo":
+             sent = self.sequence[self.index]
+             if changed == (sent,):
+@@ -260,6 +258,11 @@
+             elif self.saw_echo:
+                 self.index += 1
+                 self.phase = "cue" if self.index == len(self.sequence) else "answer"
++
++    def finish_cue(self, cue):
++        self.sequence.append(cue)
++        self.index = 0
++        self.phase = "answer"
+ 
+     def decide(self, obs):
+         viewport = obs.info["width"], obs.info["height"]
+@@ -303,3 +306,31 @@
+             return "click", {"x": round((x+.5)*viewport[0]/self.size[0]),
+                              "y": round((y+.5)*viewport[1]/self.size[1])}
+         return WAIT
++
++
++class GrowingPattern(AddedLightSequence):
++    """Resolve two possible presentations using completed flashes before the first click."""
++
++    def __init__(self, start_key, components):
++        super().__init__(start_key, components)
++        self.presentation = None
++        self.preview = []
++
++    def finish_cue(self, cue):
++        if not self.sequence or self.presentation == "added":
++            super().finish_cue(cue)
++            return
++        position = len(self.preview)
++        if self.presentation is None and position == 0 and cue != self.sequence[0]:
++            self.presentation = "added"
++            super().finish_cue(cue)
++            return
++        if position < len(self.sequence) and cue != self.sequence[position]:
++            self.phase = "stopped"
++            return
++        self.preview.append(cue)
++        if len(self.preview) >= 2:
++            self.presentation = "replay"
++        if len(self.preview) == len(self.sequence) + 1:
++            self.preview.clear()
++            super().finish_cue(cue)

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Four pads</title>
+<style>
+  * { box-sizing: border-box }
+  body { margin: 0; text-align: center; font: 22px system-ui; color: #242728; background: #fff }
+  h1 { margin: 25px 0 20px }
+  main { width: 380px; margin: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 18px }
+  button { height: 155px; border: 4px solid #272727; border-radius: 18px }
+  button:focus { outline: none }
+  button.lit { background: #fafafa !important }
+</style>
+<h1>Press any key to start</h1>
+<main>
+  <button aria-label="Blue" style="background:#328aba"></button>
+  <button aria-label="Red" style="background:#c24a61"></button>
+  <button aria-label="Green" style="background:#439064"></button>
+  <button aria-label="Amber" style="background:#dc9b18"></button>
+</main>
+<script src="presentation.js"></script>
+<script>
+const heading = document.querySelector("h1");
+const pads = Array.from(document.querySelectorAll("button"));
+const sequence = [2, 0, 3, 1, 0, 0, 2, 1, 3, 3, 0, 2, 1, 3, 2, 0];
+if (presentation === "ambiguous") sequence[1] = sequence[0];
+const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
+let level = 0, next = 0, listening = false;
+
+async function light(pad) {
+  pads[pad].classList.add("lit");
+  await delay(250);
+  pads[pad].classList.remove("lit");
+}
+async function beginRound() {
+  level += 1;
+  if (level > sequence.length) { heading.textContent = "Finished"; return }
+  next = 0;
+  heading.textContent = "Level " + level;
+  await delay(450);
+  const first = presentation === "show-all" ? 0 : level - 1;
+  for (let i = first; i < level; ++i) {
+    if (i !== first) await delay(300);
+    await light(sequence[i]);
+  }
+  listening = true;
+}
+document.addEventListener("keydown", () => { if (level === 0) beginRound() });
+pads.forEach((pad, index) => pad.addEventListener("click", async () => {
+  if (!listening) return;
+  listening = false;
+  if (index !== sequence[next]) { heading.textContent = "Game over"; return }
+  await light(index);
+  next += 1;
+  if (next === level) { await delay(400); await beginRound() }
+  else listening = true;
+}));
+</script>
+</html>
