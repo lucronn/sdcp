@@ -5,7 +5,7 @@ on:
       phase:
         type: choice
         description: Play the reserved board or verify the installed package on standard games
-        options: [play, qualify, verify, current, flower-january, flower-linux, flower-stock, archived-january]
+        options: [play, qualify, verify, current, flower-january, flower-linux, flower-stock, archived-january, restore-flower-january]
         default: play
 permissions:
   contents: read
@@ -193,7 +193,7 @@ jobs:
           path: ${{ runner.temp }}/stock-compatibility.tar.zst
           if-no-files-found: warn
   verify:
-    if: inputs.phase == 'verify' || inputs.phase == 'archived-january'
+    if: inputs.phase == 'verify' || inputs.phase == 'archived-january' || inputs.phase == 'restore-flower-january'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -225,8 +225,13 @@ jobs:
           study=benchmarks/maze-control-clock/last-stairs/current-notebook
           python -m unittest discover -s "$study" -p test_archive_pictures.py
           python -u "$study/verify_archived_january.py" "$RUNNER_TEMP/january-originals" --output "$RUNNER_TEMP/january-audit.json"
+      - name: Check the dedicated Mac repeat from every original camera file
+        if: inputs.phase == 'restore-flower-january'
+        run: |
+          study=benchmarks/maze-control-clock/last-stairs/current-notebook/flower-then-stairs
+          python -u "$study/restore_january.py" "$RUNNER_TEMP/flower-originals" --output "$RUNNER_TEMP/january-audit.json"
       - uses: actions/upload-artifact@v6
-        if: success() && inputs.phase == 'archived-january'
+        if: success() && (inputs.phase == 'archived-january' || inputs.phase == 'restore-flower-january')
         with:
           name: archived-january-audit
           path: ${{ runner.temp }}/january-audit.json
