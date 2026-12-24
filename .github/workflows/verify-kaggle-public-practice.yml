@@ -1,0 +1,60 @@
+name: Verify the four-game Kaggle practice
+on:
+  workflow_dispatch:
+    inputs:
+      scope:
+        description: Evidence to reproduce
+        type: choice
+        default: source
+        options: [source, results]
+  push:
+    branches: [main]
+    paths:
+      - benchmarks/submission-output/kaggle-practice/kaggle.json
+      - benchmarks/submission-output/kaggle-practice/linux.json
+      - benchmarks/submission-output/kaggle-practice/comparison.json
+permissions:
+  contents: read
+jobs:
+  verify:
+    name: ${{ inputs.scope == 'source' && 'Check the released practice source' || 'Reproduce three-host game results' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      STUDY: benchmarks/submission-output/kaggle-practice
+      ARCHIVE: kaggle-public-games-20261224
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /benchmarks/submission-output/kaggle-practice/
+            /benchmarks/submission-output/submission_output.py
+            /benchmarks/submission-output/public-roster/hosted-linux/
+            /benchmarks/submission-output/public-roster/owned-reader/verify.py
+            /benchmarks/submission-output/public-roster/owned-reader/arm-linux/full/kit.json
+            /benchmarks/submission-output/public-roster/owned-reader/arm-linux/full/provenance.json
+            /benchmarks/submission-output/public-roster/games.json
+            /benchmarks/racing-health/car-ink-bounds/stock-linux/clock_budget.py
+            /benchmarks/racing-health/next-program-clearance/stock-clock/
+            /benchmarks/pictured-minefield/responsive-grid/stock-clock/cadence.py
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python -m pip install polars==2.2.0
+      - name: Check archived and interrupted game accounting
+        run: python -m unittest discover -s "$STUDY" -p test_review.py -v
+      - name: Compare the exact uploaded cell with the published entrant and runtime files
+        run: |
+          gh release download "$ARCHIVE" -D "$RUNNER_TEMP/originals" \
+            -p public-practice.ipynb -p kernel.json -p source-at-launch.json
+          tag=$(python -c 'import json,sys; print(json.load(open(sys.argv[1]))["release"])' "$RUNNER_TEMP/originals/kernel.json")
+          gh release download "$tag" -D "$RUNNER_TEMP/player" -p sdcp-contest.ipynb -p practice-source.tar.gz
+          python "$STUDY/reproduce.py" "$RUNNER_TEMP/originals" "$RUNNER_TEMP/player" --inputs-only
+      - name: Recalculate the original Kaggle and Linux game results
+        if: github.event_name == 'push' || inputs.scope == 'results'
+        run: |
+          gh release download "$ARCHIVE" -D "$RUNNER_TEMP/originals" \
+            -p public-games.tar.gz -p practice-record.json -p 'stock-*.zip'
+          python "$STUDY/reproduce.py" "$RUNNER_TEMP/originals" "$RUNNER_TEMP/player"

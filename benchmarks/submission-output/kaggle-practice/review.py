@@ -11,7 +11,11 @@ import tarfile
 from tempfile import TemporaryDirectory
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parent))
+BENCHMARKS = HERE.parents[1]
+sys.path[:0] = [str(HERE.parent), str(BENCHMARKS / "racing-health/car-ink-bounds/stock-linux"),
+                str(BENCHMARKS / "pictured-minefield/responsive-grid/stock-clock")]
+from cadence import analyze as delivery_counts
+from clock_budget import game_budget
 from submission_output import audit_file
 
 GAMES = ("off_line", "blarglike", "cavebots", "asteroid_capitalist")
@@ -26,25 +30,50 @@ def require(ok, message):
         raise ValueError(message)
 
 
-def cameras(folder, steps):
-    turns = [json.loads(line) for line in (folder / "turns.jsonl").read_text().splitlines()]
-    require(len(turns) == steps, f"{folder.name} has {len(turns)} observations for {steps} callbacks")
-    frames = [t["frame"] for t in turns]
-    require(frames == sorted(set(frames)), "Duplicate or unordered camera frames")
+def retained_pictures(folder, turns):
     sampled = {t["frame"]: t for t in turns if (t["frame"] <= 240 and t["frame"] % 8 == 0)
                or t["frame"] % 600 == 0}
     photos = {int(p.stem): p for p in (folder / "camera").glob("*.jpg")}
-    require(photos.keys() == sampled.keys(), f"Missing or unexpected {folder.name} camera samples")
+    require(photos.keys() <= sampled.keys(), f"Unexpected {folder.name} camera sample")
     for frame, photo in photos.items():
         row = sampled[frame]
         data = photo.read_bytes()
         require(sha256(data).hexdigest() == row["image_sha256"] and len(data) == row["image_bytes"],
                 f"Camera file differs from recorded observation {folder.name}/{frame}")
+    return {"verified_samples": len(photos), "missing_samples": len(sampled) - len(photos),
+            "pictured_seconds": [sampled[k]["seconds"] for k in sorted(photos)]}
+
+
+def cameras(folder, steps):
+    turns = [json.loads(line) for line in (folder / "turns.jsonl").read_text().splitlines()]
+    require(len(turns) == steps, f"{folder.name} has {len(turns)} observations for {steps} callbacks")
+    frames = [t["frame"] for t in turns]
+    require(frames == sorted(set(frames)), "Duplicate or unordered camera frames")
+    pictures = retained_pictures(folder, turns)
+    require(not pictures["missing_samples"], f"Missing {folder.name} camera samples")
     timings = sorted(t["relay_ms"] for t in turns)
     require(timings and all(math.isfinite(t) and t >= 0 for t in timings), "Missing or invalid reply time")
-    return {"verified_samples": len(photos), "first_s": turns[0]["seconds"], "last_s": turns[-1]["seconds"],
-            "request_to_reply_ms": {"median": round(median(timings), 3), "p95": timings[math.ceil(.95 * len(timings)) - 1]},
-            "pictured_seconds": [sampled[k]["seconds"] for k in sorted(sampled)]}
+    return {**pictures, "first_s": turns[0]["seconds"], "last_s": turns[-1]["seconds"],
+            "request_to_reply_ms": {"median": round(median(timings), 3), "p95": timings[math.ceil(.95 * len(timings)) - 1]}}
+
+
+def unfinished_attempts(circuit, game):
+    attempts = []
+    first = circuit / "games" / game
+    for attempt, folder in enumerate((first, first / "retry"), start=1):
+        log = folder / "turns.jsonl"
+        if not log.is_file():
+            continue
+        # The recorder terminates each finished row with a newline.
+        raw = log.read_bytes()
+        complete, _, tail = raw.rpartition(b"\n")
+        turns = [json.loads(line) for line in complete.splitlines()]
+        frames = [t["frame"] for t in turns]
+        require(frames == sorted(set(frames)), "Duplicate or unordered partial observations")
+        attempts.append({"attempt": attempt, "callback_rows": len(turns),
+                         "last_observed_s": turns[-1]["seconds"] if turns else None,
+                         "unfinished_row_bytes": len(tail), **retained_pictures(folder, turns)})
+    return attempts
 
 
 def clocks(row, episode, clean):
@@ -66,13 +95,21 @@ def clocks(row, episode, clean):
         problems.append("organizer recorded a crash or replay")
     if not clean:
         problems.append("participant log did not confirm one clean agent")
+    delivery = budget = None
+    if render.get("wall_s") == 840:
+        budget = game_budget(render, row["expected_s"])
+        if applied is not None and row["played_grid_points"] is not None and "lag" in cadence and "behind" in cadence:
+            delivery = delivery_counts({"per_game_results": [episode]})[row["game_id"]]
+            require(delivery["applied"] + delivery["unfilled_at_end"] + delivery["scheduled_after_end"] == row["scheduled"],
+                    "Applied, unfilled and unreachable replies did not account for the schedule")
     return dict(game=row["game_id"], seconds=row["rendered_s"], seconds_limit=row["expected_s"],
-                       drawn=frames, applied=applied, scheduled=row["scheduled"], legal_skips=skips,
-                       steps=row["steps"], refused=refused, dropped=row["dropped"], action_errors=row["action_errors"],
-                       cadence_dropped=row["cadence_dropped"], input_timeouts=render.get("input_timeouts"),
-                       relaunches=cadence.get("relaunches"), replaced=cadence.get("replaced"), reloads=cadence.get("reloads"),
-                       raw_score=row.get("raw_score"), score_reading=row["reading"], parquet_score=row["file_score"],
-                       wall_capped_s=row["wall_capped_s"], seed=episode.get("seed"), problems=problems)
+                drawn=frames, applied=applied, scheduled=row["scheduled"], legal_skips=skips,
+                steps=row["steps"], refused=refused, dropped=row["dropped"], action_errors=row["action_errors"],
+                cadence_dropped=row["cadence_dropped"], input_timeouts=render.get("input_timeouts"),
+                relaunches=cadence.get("relaunches"), replaced=cadence.get("replaced"), reloads=cadence.get("reloads"),
+                raw_score=row.get("raw_score"), score_reading=row["reading"], parquet_score=row["file_score"],
+                wall_capped_s=row["wall_capped_s"], seed=episode.get("seed"), problems=problems,
+                delivery=delivery, clock_budget=budget)
 
 
 def inspect(folder, record, kernel):
@@ -85,6 +122,10 @@ def inspect(folder, record, kernel):
               "archive_bytes": record["archive_bytes"], "machine": machine, "games": [], "qualified_games": 0}
     circuit = folder / "circuit"
     if not (circuit / "gga_run_details.json").is_file() or not (circuit / "submission.parquet").is_file():
+        result["missing_outputs"] = [name for name in ("gga_run_details.json", "submission.parquet")
+                                     if not (circuit / name).is_file()]
+        result["observed_attempts"] = {game: attempts for game in GAMES
+                                       if (attempts := unfinished_attempts(circuit, game))}
         result["result"] = "no complete organizer output"
         return result
     registry = HERE.parent / "public-roster/games.json"
@@ -113,6 +154,7 @@ def inspect(folder, record, kernel):
         receipt = witnessed.get(game)
         if receipt is None:
             problems.append("missing per-game practice receipt")
+            measurement["observed_attempts"] = unfinished_attempts(circuit, game)
         else:
             game_dir = circuit / receipt["evidence_directory"]
             require(game_dir.is_relative_to(circuit) and game_dir.resolve().is_relative_to(circuit.resolve()),
