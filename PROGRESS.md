@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Can the player move again before the next picture?
+
+On the same July maze, both players collected the battery at **3.85 s**. The release waited for its next picture. The revision checked the accepted key and the visible route, then confirmed each step in the following pictures. It reached the next **five squares 0.20 s earlier** and kept that lead through three floor changes. Both scored **20** in 30 seconds. My first attempt gained the same 0.20 s and gave it back on the second square. [Watch 18 seconds side by side](media/practice-demos/refill-continuation/one-move.mp4) · [Original camera readings and controls](benchmarks/maze-refill-continuation/results.json) · [Code and timing table](benchmarks/maze-refill-continuation/)
+
+The first trial repeated all **524** released decisions on April 17 and all **449** on September 18 in separate live games. The scores tied at **224** and **150**. The revision also repeated both recordings. The selected contest notebook stays in place. [Unscored practice checks](benchmarks/maze-refill-continuation/replays.json) · [Download the two trials and original game requests](https://github.com/lucronn/sdcp/releases/tag/verified-refill-walk)
+
 ## What did the desktop reader actually see?
 
 Pick any of 24 edits in two Linux text editors. Both sides use the same frame and the same OCR engine. The full selected area yielded the expected word **4 times**. Keeping the surrounding letters and checking where the cursor moved yielded **18**. Median local processing went from **38.7 ms to 3.1 ms**. You can inspect the original image, both readings, and all six misses. [Inspect an edit](https://lucronn.github.io/sdcp/editor-test/#edit-5) · [Watch the 16-second comparison](benchmarks/desktop-demos/first-changed-text/comparison.mp4) · [Read the measured results](benchmarks/desktop-demos/first-changed-text/controls.json)

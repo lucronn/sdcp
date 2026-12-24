@@ -1,0 +1,62 @@
+--- a/agent.py
++++ b/agent.py
+@@ -2621,6 +2621,7 @@
+     saw_middle: bool = False
+     timed_first: bool = False
+     recalled: bool = False
++    after_refill: bool = False
+ 
+ 
+ DUNGEON_STATIC = str.maketrans('@f', '..')
+@@ -3329,14 +3330,20 @@
+     def extend_walk(self, obs, cells, state, pair):
+         """Use the pictured arrival to check the move after an already accepted arrow."""
+         board = ''.join(cells)
++        spent = pair.board[pair.middle] == 'b'
++        original = pair.board[:pair.middle] + '.' + pair.board[pair.middle+1:] if spent else pair.board
+         if (len(board) != len(pair.board) or board[pair.middle] != '@' or board.count('@') != 1
+                 or board.count('>') != 1 or not set(board).issubset('#.@bf>')
+-                or board.translate(DUNGEON_STATIC) != pair.board.translate(DUNGEON_STATIC)):
++                or board.translate(DUNGEON_STATIC) != original.translate(DUNGEON_STATIC)):
+             return None
+         follow = dungeon_corridor(obs, cells, state, pair.second_key,
+                                   charge_route_radius=self.chase.radius if self.active_charge_route else None)
+         if follow is None or follow.middle != pair.end:
+             return None
++        if spent:
++            if follow.board[follow.end] != '.' or not battery_landing_fits(obs.info):
++                return None
++            follow.after_refill = True
+         if pair.recalled:
+             if not self.room_memory.crossings.supports_pair(follow):
+                 return None
+@@ -3422,7 +3429,8 @@
+                     if (age == 8 and receipt.get('tool') == 'press_key' and board[pair.middle] == '@'
+                             and state == (floor, pair.middle, food, fuel)):
+                         pair.saw_middle = True
+-                        return 'skip'
++                        key = self.extend_walk(obs, cells, state, pair)
++                        return key if key is not None else 'skip'
+                     if (age == 12 and pair.saw_middle and receipt.get('tool') == 'skip'
+                             and board[pair.end] == '@' and state == (floor, pair.end, food, fuel - 1)):
+                         self.corridor = None
+@@ -3430,6 +3438,19 @@
+             self.corridor = None
+             self.corridor_retry = frame + 20
+             return 'skip'
++        if pair.after_refill:
++            floor, _, food, charge = pair.state
++            landing = pair.middle if age == 8 else pair.end
++            board = ''.join(cells)
++            if (age not in (8, 12) or not compatible or not consistent_hud or not timed or ran <= frame - 4
++                    or receipt.get('ok') is not True or receipt.get('frame') != frame or receipt.get('dropped')
++                    or receipt.get('tool') != ('press_key' if age == 8 else 'skip')
++                    or state != (floor, landing, food, charge - (1 if age == 8 else 2))
++                    or board.count('@') != 1 or len(board) != len(pair.board) or board[landing] != '@'
++                    or board.translate(DUNGEON_STATIC) != pair.board.translate(DUNGEON_STATIC)):
++                self.corridor = None
++                self.corridor_retry = frame + 20
++                return 'skip'
+         pickup = pair.board[pair.end] == 'b'
+         if pair.room or pickup:
+             compatible = compatible and consistent_hud and timed

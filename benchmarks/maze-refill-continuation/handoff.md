@@ -1,0 +1,5 @@
+# Second trial after the pictured refill
+
+In the first July pair, the trial reaches square 340 at decision frame 84 and the release at 88. At frame 92 both are on square 341 again. The first trial waited even after the battery was visibly spent. Keep these first results. Test a second frozen notebook on the same 30-second July 23 game. At the already-verified pickup only, ask the existing ordinary two-step walker whether the second arrow it already sent and a third ordinary step qualify on that exact new board. Carry its strict receipt, board and charge checks through the next observation. Refuse a third step onto another item, an exit or an unread tile. Fall back to the first trial on a tie, a stale receipt, or an unqualified route.
+
+A sustained movement gain requires the original pixels to show at least three successive ordinary squares reached four game frames earlier than the released player. Report first floor change, best displayed score, missing turns and declines. This follow-up is exploratory on a known layout. The originally registered player still runs on April 17 and September 18.

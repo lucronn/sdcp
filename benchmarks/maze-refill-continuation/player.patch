@@ -1,0 +1,106 @@
+--- a/agent.py
++++ b/agent.py
+@@ -2690,6 +2690,60 @@
+             and remaining > 2 * info['grid_frames'] / info['fps'])
+ 
+ 
++def dungeon_refill_pair(obs, cells, state, key, radius):
++    """Accept one ordinary step beyond a pictured battery on a unique exit route."""
++    floor, start, food, charge = state
++    if key not in DUNGEON_KEYS or type(start) is not int or not 0 <= start < len(cells):
++        return None
++    middle = start + (-DUNGEON_WIDTH, DUNGEON_WIDTH, -1, 1)[DUNGEON_KEYS.index(key)]
++    if not 0 <= middle < len(cells) or cells[middle] != 'b':
++        return None
++    info = getattr(obs, 'info', {}) or {}
++    remaining = info.get('remaining_s')
++    board = ''.join(cells)
++    if (type(getattr(obs, 'frame', None)) is not int or info.get('fps') != 20 or info.get('grid_frames') != 4
++            or any(type(info.get(k)) is not int or info[k] <= 0 for k in ('width', 'height'))
++            or type(remaining) not in (int, float) or not isfinite(remaining) or remaining <= 0.6
++            or any(type(value) is not int for value in state) or min(floor, food) < 1 or not 8 <= charge <= 50
++            or len(board) != DUNGEON_WIDTH * DUNGEON_HEIGHT or board.count('@') != 1 or board[start] != '@'
++            or board.count('>') != 1 or board.count('b') > 5 or set(board) - set('#.@bf>')):
++        return None
++    walls = board.encode().translate(DUNGEON_WALLS)
++    passages = dungeon_passages(walls)
++    if (middle, key) not in passages[start]:
++        return None
++    distances = dungeon_routes(board, middle)
++    if any(ch == 'f' and cell in distances and distances[cell][0] <= max(4, radius) + 1
++           for cell, ch in enumerate(board)):
++        return None
++    stairs = board.index('>')
++    batteries = tuple(i for i, ch in enumerate(board) if ch == 'b')
++    left = tuple(i for i in batteries if i != middle)
++    fuel = min(49, charge + 5)
++    reserve, length = _waypoint_charge(walls, batteries, start, stairs, charge)[:2]
++    if (reserve <= 14 or length < 3
++            or _waypoint_charge(walls, left, middle, stairs, fuel)[:2] != (reserve, length - 1)):
++        return None
++
++    choices = []
++    for cell, direction in passages[middle]:
++        if cell == stairs:
++            onward = (fuel - 1, 0)
++        elif cell in left:
++            rest = tuple(i for i in left if i != cell)
++            onward = _waypoint_charge(walls, rest, cell, stairs, min(49, fuel + 5))[:2]
++        else:
++            onward = _waypoint_charge(walls, left, cell, stairs, fuel - 1)[:2]
++        if onward == (reserve, length - 2):
++            choices.append((cell, direction))
++    if len(choices) != 1:
++        return None
++    end, direction = choices[0]
++    if board[end] != '.':
++        return None
++    return DungeonMovePair(obs.frame, (info['width'], info['height']), state, board, middle, end, direction)
++
++
+ def dungeon_corridor(obs, cells, state, key, *, charge_route_radius=None):
+     info = getattr(obs, 'info', {})
+     if (info.get('fps') != 20 or info.get('grid_frames') != 4
+@@ -3349,6 +3403,33 @@
+         ran, received = receipt.get('run_frame'), receipt.get('received_frame')
+         timed = (type(ran) is int and type(received) is int and frame - 4 <= ran <= received <= frame
+                  and receipt.get('error') is None and not receipt.get('replaced') and not receipt.get('notice'))
++        if pair.board[pair.middle] == 'b':
++            floor, _, food, charge = pair.state
++            fuel = min(49, charge + 5)
++            board = ''.join(cells)
++            delivered = (timed and ran > frame - 4 and receipt.get('ok') is True
++                         and receipt.get('frame') == frame and not receipt.get('dropped'))
++            if compatible and consistent_hud and delivered:
++                if (age == 4 and not pair.sent and state == pair.state and board == pair.board
++                        and receipt.get('tool') == 'press_key' and info.get('remaining_s') is not None
++                        and battery_landing_fits(info)):
++                    self.pending_move = None
++                    pair.sent = True
++                    return pair.second_key
++                spent = pair.board[:pair.middle] + '.' + pair.board[pair.middle+1:]
++                if (pair.sent and board.count('@') == 1
++                        and board.translate(DUNGEON_STATIC) == spent.translate(DUNGEON_STATIC)):
++                    if (age == 8 and receipt.get('tool') == 'press_key' and board[pair.middle] == '@'
++                            and state == (floor, pair.middle, food, fuel)):
++                        pair.saw_middle = True
++                        return 'skip'
++                    if (age == 12 and pair.saw_middle and receipt.get('tool') == 'skip'
++                            and board[pair.end] == '@' and state == (floor, pair.end, food, fuel - 1)):
++                        self.corridor = None
++                        return None
++            self.corridor = None
++            self.corridor_retry = frame + 20
++            return 'skip'
+         pickup = pair.board[pair.end] == 'b'
+         if pair.room or pickup:
+             compatible = compatible and consistent_hud and timed
+@@ -3628,6 +3709,8 @@
+                         self.corridor = None
+                 if self.corridor is None and not crossing_key and self.active_charge_route and self.room_memory.reserves.target is None:
+                     self.corridor = dungeon_stair_pair(obs, pictured_cells, state, key, self.chase.radius)
++                    if self.corridor is None:
++                        self.corridor = dungeon_refill_pair(obs, pictured_cells, state, key, self.chase.radius)
+         return Action('press_key', {'key': key}) if key else Action('skip', {})
+ 
+ 
