@@ -4,6 +4,7 @@ from hashlib import sha256
 import gzip
 import json
 from math import ceil
+import re
 from pathlib import Path
 from statistics import median
 import tarfile
@@ -43,6 +44,7 @@ def verify(assets):
     assert pins["sdcp-contest.ipynb"]["sha256"]==package["notebook"]
     assert pins["practice-source.tar.gz"]["sha256"]==package["source"]
     both = {}
+    first_camera = None
     for host in ("mac","ubuntu"):
         with TemporaryDirectory() as td:
             root=Path(td)
@@ -54,13 +56,18 @@ def verify(assets):
         summary=read(HERE/("timing-"+host+".json"))
         with gzip.open(assets/(host+"-outlines.json.gz"),"rt") as file:
             evidence=json.load(file)
+        if first_camera is None:
+            first_camera = evidence
+        else:
+            assert evidence == first_camera, "The same archived camera produced different outline receipts"
         for case in CASES:
             run=summary[case]
             raw=evidence[case]["records"]
             assert len(raw)==run["masks"] and len(raw)>0
             assert sum(r["updated"] for r in raw)==run["updated"]
             assert sum(r["pixels"] for r in raw)==run["pixels"]
-            assert all(0<=r["updated"]<=r["pixels"] for r in raw)
+            assert all(0 <= r["updated"] <= r["pixels"] and re.fullmatch("[0-9a-f]{64}", r["sha256"])
+                       for r in raw)
             medians={k:median(run["samples_ms"][k]) for k in LANES}
             assert all(len(run["samples_ms"][k])==7 for k in LANES)
             assert run["medians_ms"]==medians and run["matched"]==149
