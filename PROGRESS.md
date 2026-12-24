@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Checking 38 races without unpacking 91,795 files
+
+The race score checker used to unpack both drivers’ recordings to find 33 finishes. It now reads the original turn logs, opens only the referenced pictures and checks the printed scores. On the same 19 roads, the check went from **33.7 to 2.45 seconds on Mac** and **9.09 to 3.87 seconds on Ubuntu**. [Watch the score appear](benchmarks/racing-health/one-extra-detour-tick/one-more-detour-tick.mp4#t=9.6) · [Mac timings](benchmarks/racing-health/streamed-scorecards/mac.json) · [Ubuntu timings](benchmarks/racing-health/streamed-scorecards/ubuntu.json)
+
+The largest extracted race took **40.3 MB** on disk. The new reader wrote **zero temporary files**. Across 60 races from two studies it reproduced all 63 score appearances, their frame numbers and both score sheets pixel for pixel. [Rebuilt scores](benchmarks/racing-health/streamed-scorecards/reconstructed.json) · [Reproduce the measurement](benchmarks/racing-health/streamed-scorecards/)
+
 ## The racer chose its own way through the five-crash road
 
 On the same two-minute Ubuntu road, the selected driver scored **635** and crashed five times. The new driver scored **670** without crashing. At 19.8 seconds a partly filled row in the health meter gave it 50 ms more to spend off the green stripe. It chose to turn right. [Watch the turn](benchmarks/racing-health/one-extra-detour-tick/one-more-detour-tick.mp4#t=0.1) · [See the finish](benchmarks/racing-health/one-extra-detour-tick/one-more-detour-tick.mp4#t=27.6) · [Check the turn](benchmarks/racing-health/one-extra-detour-tick/measurements.json)
