@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## What stopped three of the four stock games?
+
+On two native Linux machines the river notebook played the full organizer schedule. Both finished the ten-minute race. The other games stopped between **6:42 and 8:09**. Across eight games the player supplied **19,693 of 19,694** moves the organizer reached. Another **4,298** turns never opened. [See all eight game clocks and both original archives](benchmarks/moving-lanes/transfer/departure-window/selection/stock-clock/)
+
+In the six shortened games the player used **0.010–0.026 CPU cores** on average. The organizer, including the browser, used **1.78–2.38**. The test used the notebook selected at dispatch. The faster road player below has its own separate short-game and river measurements. [Checked CPU counters and coverage](benchmarks/moving-lanes/transfer/departure-window/selection/stock-clock/results.json)
+
 ## The same frog made the same move with less CPU
 
 The player used to check the same traffic gaps again for each route it considered. It now checks the reachable moves together, using the lane edges and speeds it measured from the camera. With the new color reader, complete decisions used **32–34% less CPU on Mac** and **19–29% less on Ubuntu** across three games. All **1,347 moves** matched. [Watch the actual camera beside the measured lanes](media/practice-demos/learned-color-ranges/pictures-to-lanes.mp4) · [See the timing chart and both implementations](benchmarks/moving-lanes/transfer/color-reads/learned-bounds/road-margins/)

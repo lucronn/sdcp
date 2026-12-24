@@ -25,6 +25,10 @@ The original and revised downloads each played the four standard 30-second games
 
 For the original receipts, extract the [Mac archive](https://github.com/lucronn/sdcp/releases/download/camera-road-margins/mac-stock.zip) or [Ubuntu archive](https://github.com/lucronn/sdcp/releases/download/camera-road-margins/ubuntu-stock.zip). Run `python ../check_play.py stock PREVIOUS CANDIDATE --road --check` on the two extracted directories. Add `--ubuntu` for the Ubuntu archive. The live September camera compares against the previous release and is scored by `../check_play.py live PREVIOUS_CAMERA CANDIDATE_CAMERA --source SOURCE --road --check`.
 
+## What the ordinary download ran
+
+A new Mac workspace and the existing workspace installed identical public bytes. The normal workspace link repeated all **149 moves** and camera hashes in a **168-point** race. On a fresh Ubuntu worker the public link started one participant and it answered **596/596 turns** in four games with zero callback errors. [Workspace selection](registry.json) · [Mac race](entry.json) · [Original Mac receipt](https://github.com/lucronn/sdcp/releases/download/camera-road-margins/mac-entry.zip) · [Ubuntu report](ubuntu-entry.json) · [Original Ubuntu files](https://github.com/lucronn/sdcp/releases/download/camera-road-margins/ubuntu-entry.zip)
+
 ## Download and reproduce
 
 [Download the tested notebook and matching source](https://github.com/lucronn/sdcp/releases/tag/camera-road-margins). The clean package rebuilt the same tested notebook, compiled six native helpers and passed 807 tests. The original scalar planner is still available when the native helper is missing. [Package checks](package.json) · [Installed tests](installed-tests.txt) · [Fallback and fractional-speed tests](test_road_margins.py)

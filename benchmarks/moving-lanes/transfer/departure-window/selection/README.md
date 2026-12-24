@@ -15,6 +15,10 @@ The photo in each panel is 0.35 seconds after that player jumped. The opening sp
 
 Each notebook played each course independently and received all 449 scheduled turns. On February all 1,796 camera pictures and every action matched. On the other courses the pictures matched up to and including the first different decision. The player's counts come from occupied bays on the game screen. A separate experiment reconstructed parts of a log hidden by the frog from earlier pictures. The player in these games used its current view of the log for support. [All eight endings](../outcomes.png) · [Course registration](../registration.md) · [Per-game measurements](../results.json)
 
+## Full game clocks
+
+The originally selected river notebook also ran a full ten-minute-per-game Linux circuit on two native workers. Both finished Off Line. The other three games stopped early on both hosts. Across all eight games the player supplied 19,693 of 19,694 reachable decisions. The full-clock test froze this notebook before the road-planner release. [Original scores, game clocks and measured CPU](stock-clock/)
+
 ## Did the four standard games change?
 
 Both notebooks independently played Off Line, Blarglike, Cavebots and Asteroid Capitalist for 30 seconds per game. All 596 controls, 596 camera hashes and four pictured scores matched on Mac. The same comparison had already passed on Ubuntu. These are short organizer practice runs. Ranked performance for this release remains unmeasured. [Mac measurements](mac-stock.json) · [Ubuntu measurements](../ubuntu-stock.json) · [Mac original receipts](https://github.com/lucronn/sdcp/releases/download/hidden-log-evidence/mac-stock-receipts.zip) · [Ubuntu original receipts](https://github.com/lucronn/sdcp/releases/download/hidden-log-evidence/ubuntu-stock-receipts.tar.zst)
