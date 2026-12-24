@@ -9,6 +9,7 @@ on:
         options:
           - endgames
           - earlier
+          - dispatch
 permissions:
   contents: read
 jobs:
@@ -38,7 +39,7 @@ jobs:
           pkg-config --exists libjpeg || sudo apt-get install -y libjpeg-dev
       - name: Play both released downloads and verify camera and save receipts
         env:
-          STUDY_DIR: ${{ inputs.study == 'earlier' && 'benchmarks/four-in-a-row/forced-wins/seventeenth-drop' || 'benchmarks/four-in-a-row/forced-wins' }}
+          STUDY_DIR: ${{ inputs.study == 'dispatch' && 'benchmarks/four-in-a-row/forced-wins/seventeenth-drop/opening-latency/stock' || inputs.study == 'earlier' && 'benchmarks/four-in-a-row/forced-wins/seventeenth-drop' || 'benchmarks/four-in-a-row/forced-wins' }}
         run: |
           python -u benchmarks/four-in-a-row/forced-wins/stock.py "$RUNNER_TEMP/originals" --root "$RUNNER_TEMP/players" --study "$STUDY_DIR"
           python benchmarks/four-in-a-row/forced-wins/stock.py "$RUNNER_TEMP/originals" --study "$STUDY_DIR"
