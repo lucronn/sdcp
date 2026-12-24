@@ -15,13 +15,15 @@ from prepare import stage
 from roster import compare_circuits, read_circuit, retain_circuit
 
 
-def compare_public(root):
+def compare_public(root, releases=None):
     root.mkdir(parents=True)
-    original={"release":"hidden-log-evidence","source":"5307b5782b000c4ff290fc6649d007c77cade7af82dc7e78306ba2c65adaa8ae",
-              "notebook":json.loads((HERE.parent/"notebooks.json").read_bytes())["previous"]}
-    trial=json.loads((HERE/"release.json").read_bytes())
+    if releases is None:
+        original = {"release": "hidden-log-evidence",
+                    "source": "5307b5782b000c4ff290fc6649d007c77cade7af82dc7e78306ba2c65adaa8ae",
+                    "notebook": json.loads((HERE.parent / "notebooks.json").read_bytes())["previous"]}
+        releases = (original, json.loads((HERE / "release.json").read_bytes()))
     records=[]
-    for role,pins in (("previous",original),("candidate",trial)):
+    for role, pins in zip(("previous", "candidate"), releases, strict=True):
         install=root/role
         stage(install,notebook_release=pins)
         book=install/"sdcp-contest.ipynb"
@@ -52,4 +54,8 @@ def compare_public(root):
 if __name__=="__main__":
     parser=ArgumentParser(description=__doc__)
     parser.add_argument("output",type=Path)
-    compare_public(parser.parse_args().output.resolve())
+    parser.add_argument("--releases", nargs=2, type=Path, metavar=("PREVIOUS", "CANDIDATE"),
+                        help="Two public release manifests, in playback order")
+    args = parser.parse_args()
+    registered = [json.loads(path.read_bytes()) for path in args.releases] if args.releases else None
+    compare_public(args.output.resolve(), registered)

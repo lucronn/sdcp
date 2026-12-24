@@ -22,6 +22,11 @@ def prepare(official, target):
         for name in archive.namelist():
             if name.startswith(("gga/", "kaggle_evaluation/")):
                 archive.extract(name, target)
+    prepare_games(target)
+
+
+def prepare_games(target, viewport=(1024, 768)):
+    """Install the frozen original games in a directory containing the organizer."""
     games, provenance = {}, {}
     for key, spec in json.loads((HERE / "games.json").read_bytes()).items():
         url = f"https://codeload.github.com/{spec['upstream']}/tar.gz/{spec['revision']}"
@@ -45,7 +50,7 @@ def prepare(official, target):
         provenance[key] = dict(repository=spec["upstream"], revision=spec["revision"], files=files)
         games[key] = dict(title="Practice", genre="Arcade", published=False,
                           entry=f"{key}/index.html", description=spec["description"], controls=spec["controls"])
-    (target / "games.json").write_text(json.dumps(dict(default_minutes=0.5, default_viewport=[1024, 768],
+    (target / "games.json").write_text(json.dumps(dict(default_minutes=0.5, default_viewport=list(viewport),
                                                        games=games), indent=2) + "\n")
     (target / "source.json").write_text(json.dumps(provenance, indent=2, sort_keys=True) + "\n")
     if (HERE / "source.json").is_file():
