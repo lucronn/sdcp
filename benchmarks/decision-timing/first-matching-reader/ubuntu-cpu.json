@@ -1,0 +1,2719 @@
+{
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+  "python": "3.12.16",
+  "pairs_per_game": 6,
+  "clock": "thread CPU inside normal Agent.step; one fresh participant process per sample",
+  "games": {
+    "river": {
+      "first_turn_cpu_ms": {
+        "release": 101.53475,
+        "trial": 54.4441
+      },
+      "saved_percent": 46.38,
+      "identical_controls": true,
+      "original_matches": [
+        8
+      ]
+    },
+    "lines": {
+      "first_turn_cpu_ms": {
+        "release": 106.1772,
+        "trial": 31.28885
+      },
+      "saved_percent": 70.53,
+      "identical_controls": true,
+      "original_matches": [
+        8
+      ]
+    },
+    "corridor": {
+      "first_turn_cpu_ms": {
+        "release": 93.7791,
+        "trial": 33.1257
+      },
+      "saved_percent": 64.68,
+      "identical_controls": true,
+      "original_matches": [
+        1
+      ]
+    }
+  },
+  "samples": [
+    {
+      "game": "river",
+      "pair": 1,
+      "role": "release",
+      "cpu_ms": [
+        99.7761,
+        8.7428,
+        8.4544,
+        8.2552,
+        8.17,
+        7.7042,
+        7.6087,
+        7.5128
+      ],
+      "controls": [
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ]
+      ],
+      "original_matches": 8,
+      "first_difference": null
+    },
+    {
+      "game": "river",
+      "pair": 1,
+      "role": "trial",
+      "cpu_ms": [
+        54.1177,
+        8.3919,
+        8.0343,
+        7.8561,
+        7.8724,
+        7.3148,
+        7.4463,
+        7.2508
+      ],
+      "controls": [
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ]
+      ],
+      "original_matches": 8,
+      "first_difference": null
+    },
+    {
+      "game": "lines",
+      "pair": 1,
+      "role": "trial",
+      "cpu_ms": [
+        31.1051,
+        0.0367,
+        10.417,
+        6.8238,
+        35.6209,
+        7.1362,
+        7.0123,
+        7.3212
+      ],
+      "controls": [
+        [
+          "skip",
+          {}
+        ],
+        [
+          "click",
+          {
+            "x": 478,
+            "y": 707
+          }
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "click",
+          {
+            "x": 480,
+            "y": 412
+          }
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ]
+      ],
+      "original_matches": 8,
+      "first_difference": null
+    },
+    {
+      "game": "lines",
+      "pair": 1,
+      "role": "release",
+      "cpu_ms": [
+        105.0826,
+        0.0357,
+        10.4497,
+        6.8616,
+        35.4808,
+        7.3552,
+        7.2984,
+        7.3434
+      ],
+      "controls": [
+        [
+          "skip",
+          {}
+        ],
+        [
+          "click",
+          {
+            "x": 478,
+            "y": 707
+          }
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "click",
+          {
+            "x": 480,
+            "y": 412
+          }
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ]
+      ],
+      "original_matches": 8,
+      "first_difference": null
+    },
+    {
+      "game": "corridor",
+      "pair": 1,
+      "role": "release",
+      "cpu_ms": [
+        92.8088,
+        0.0652,
+        0.0312,
+        0.0249,
+        0.0239,
+        0.0217,
+        0.0217,
+        5.3526
+      ],
+      "controls": [
+        [
+          "sequence",
+          {
+            "steps": [
+              {
+                "keys": [
+                  "ArrowRight"
+                ],
+                "duration_frames": 3
+              },
+              {
+                "keys": [],
+                "duration_frames": 0
+              }
+            ]
+          }
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "sequence",
+          {
+            "steps": [
+              {
+                "keys": [
+                  "ArrowRight"
+                ],
+                "duration_frames": 3
+              },
+              {
+                "keys": [],
+                "duration_frames": 0
+              }
+            ]
+          }
+        ]
+      ],
+      "original_matches": 1,
+      "first_difference": {
+        "frame": 4,
+        "seconds": 0.2,
+        "previous": [
+          "sequence",
+          {
+            "steps": [
+              {
+                "keys": [
+                  "w"
+                ],
+                "duration_frames": 3
+              },
+              {
+                "keys": [],
+                "duration_frames": 0
+              }
+            ]
+          }
+        ],
+        "candidate": [
+          "sequence",
+          {
+            "steps": [
+              {
+                "keys": [
+                  "ArrowRight"
+                ],
+                "duration_frames": 3
+              },
+              {
+                "keys": [],
+                "duration_frames": 0
+              }
+            ]
+          }
+        ],
+        "jpeg": "8f97c361e8f2adf8fedef966a0d1370a6e40ee9d5a28bc4d86815bb50b8e41e3"
+      }
+    },
+    {
+      "game": "corridor",
+      "pair": 1,
+      "role": "trial",
+      "cpu_ms": [
+        33.3706,
+        0.059,
+        0.0348,
+        0.0244,
+        0.0204,
+        0.0193,
+        0.0202,
+        5.4369
+      ],
+      "controls": [
+        [
+          "sequence",
+          {
+            "steps": [
+              {
+                "keys": [
+                  "ArrowRight"
+                ],
+                "duration_frames": 3
+              },
+              {
+                "keys": [],
+                "duration_frames": 0
+              }
+            ]
+          }
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "sequence",
+          {
+            "steps": [
+              {
+                "keys": [
+                  "ArrowRight"
+                ],
+                "duration_frames": 3
+              },
+              {
+                "keys": [],
+                "duration_frames": 0
+              }
+            ]
+          }
+        ]
+      ],
+      "original_matches": 1,
+      "first_difference": {
+        "frame": 4,
+        "seconds": 0.2,
+        "previous": [
+          "sequence",
+          {
+            "steps": [
+              {
+                "keys": [
+                  "w"
+                ],
+                "duration_frames": 3
+              },
+              {
+                "keys": [],
+                "duration_frames": 0
+              }
+            ]
+          }
+        ],
+        "candidate": [
+          "sequence",
+          {
+            "steps": [
+              {
+                "keys": [
+                  "ArrowRight"
+                ],
+                "duration_frames": 3
+              },
+              {
+                "keys": [],
+                "duration_frames": 0
+              }
+            ]
+          }
+        ],
+        "jpeg": "8f97c361e8f2adf8fedef966a0d1370a6e40ee9d5a28bc4d86815bb50b8e41e3"
+      }
+    },
+    {
+      "game": "river",
+      "pair": 2,
+      "role": "trial",
+      "cpu_ms": [
+        54.2802,
+        8.3081,
+        7.9652,
+        7.822,
+        7.7167,
+        7.2612,
+        7.1077,
+        7.1635
+      ],
+      "controls": [
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ]
+      ],
+      "original_matches": 8,
+      "first_difference": null
+    },
+    {
+      "game": "river",
+      "pair": 2,
+      "role": "release",
+      "cpu_ms": [
+        100.6414,
+        8.7556,
+        8.1288,
+        7.9332,
+        7.742,
+        7.4238,
+        7.159,
+        7.2176
+      ],
+      "controls": [
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ]
+      ],
+      "original_matches": 8,
+      "first_difference": null
+    },
+    {
+      "game": "lines",
+      "pair": 2,
+      "role": "release",
+      "cpu_ms": [
+        104.2014,
+        0.0366,
+        10.3772,
+        6.9596,
+        35.1612,
+        7.3342,
+        7.382,
+        7.3797
+      ],
+      "controls": [
+        [
+          "skip",
+          {}
+        ],
+        [
+          "click",
+          {
+            "x": 478,
+            "y": 707
+          }
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "click",
+          {
+            "x": 480,
+            "y": 412
+          }
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ]
+      ],
+      "original_matches": 8,
+      "first_difference": null
+    },
+    {
+      "game": "lines",
+      "pair": 2,
+      "role": "trial",
+      "cpu_ms": [
+        31.9457,
+        0.0325,
+        10.586,
+        6.6258,
+        34.7325,
+        6.9914,
+        6.9999,
+        7.0853
+      ],
+      "controls": [
+        [
+          "skip",
+          {}
+        ],
+        [
+          "click",
+          {
+            "x": 478,
+            "y": 707
+          }
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "click",
+          {
+            "x": 480,
+            "y": 412
+          }
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ]
+      ],
+      "original_matches": 8,
+      "first_difference": null
+    },
+    {
+      "game": "corridor",
+      "pair": 2,
+      "role": "trial",
+      "cpu_ms": [
+        33.0558,
+        0.0543,
+        0.0291,
+        0.0227,
+        0.0209,
+        0.0212,
+        0.0189,
+        5.429
+      ],
+      "controls": [
+        [
+          "sequence",
+          {
+            "steps": [
+              {
+                "keys": [
+                  "ArrowRight"
+                ],
+                "duration_frames": 3
+              },
+              {
+                "keys": [],
+                "duration_frames": 0
+              }
+            ]
+          }
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "sequence",
+          {
+            "steps": [
+              {
+                "keys": [
+                  "ArrowRight"
+                ],
+                "duration_frames": 3
+              },
+              {
+                "keys": [],
+                "duration_frames": 0
+              }
+            ]
+          }
+        ]
+      ],
+      "original_matches": 1,
+      "first_difference": {
+        "frame": 4,
+        "seconds": 0.2,
+        "previous": [
+          "sequence",
+          {
+            "steps": [
+              {
+                "keys": [
+                  "w"
+                ],
+                "duration_frames": 3
+              },
+              {
+                "keys": [],
+                "duration_frames": 0
+              }
+            ]
+          }
+        ],
+        "candidate": [
+          "sequence",
+          {
+            "steps": [
+              {
+                "keys": [
+                  "ArrowRight"
+                ],
+                "duration_frames": 3
+              },
+              {
+                "keys": [],
+                "duration_frames": 0
+              }
+            ]
+          }
+        ],
+        "jpeg": "8f97c361e8f2adf8fedef966a0d1370a6e40ee9d5a28bc4d86815bb50b8e41e3"
+      }
+    },
+    {
+      "game": "corridor",
+      "pair": 2,
+      "role": "release",
+      "cpu_ms": [
+        93.5147,
+        0.0731,
+        0.0323,
+        0.0246,
+        0.0226,
+        0.0211,
+        0.0307,
+        5.4284
+      ],
+      "controls": [
+        [
+          "sequence",
+          {
+            "steps": [
+              {
+                "keys": [
+                  "ArrowRight"
+                ],
+                "duration_frames": 3
+              },
+              {
+                "keys": [],
+                "duration_frames": 0
+              }
+            ]
+          }
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "sequence",
+          {
+            "steps": [
+              {
+                "keys": [
+                  "ArrowRight"
+                ],
+                "duration_frames": 3
+              },
+              {
+                "keys": [],
+                "duration_frames": 0
+              }
+            ]
+          }
+        ]
+      ],
+      "original_matches": 1,
+      "first_difference": {
+        "frame": 4,
+        "seconds": 0.2,
+        "previous": [
+          "sequence",
+          {
+            "steps": [
+              {
+                "keys": [
+                  "w"
+                ],
+                "duration_frames": 3
+              },
+              {
+                "keys": [],
+                "duration_frames": 0
+              }
+            ]
+          }
+        ],
+        "candidate": [
+          "sequence",
+          {
+            "steps": [
+              {
+                "keys": [
+                  "ArrowRight"
+                ],
+                "duration_frames": 3
+              },
+              {
+                "keys": [],
+                "duration_frames": 0
+              }
+            ]
+          }
+        ],
+        "jpeg": "8f97c361e8f2adf8fedef966a0d1370a6e40ee9d5a28bc4d86815bb50b8e41e3"
+      }
+    },
+    {
+      "game": "river",
+      "pair": 3,
+      "role": "release",
+      "cpu_ms": [
+        102.4281,
+        8.6306,
+        8.1272,
+        7.978,
+        7.7908,
+        7.4531,
+        7.5232,
+        7.233
+      ],
+      "controls": [
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ]
+      ],
+      "original_matches": 8,
+      "first_difference": null
+    },
+    {
+      "game": "river",
+      "pair": 3,
+      "role": "trial",
+      "cpu_ms": [
+        55.5089,
+        8.5892,
+        8.3143,
+        8.1717,
+        8.0296,
+        7.6548,
+        7.7662,
+        7.4159
+      ],
+      "controls": [
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ]
+      ],
+      "original_matches": 8,
+      "first_difference": null
+    },
+    {
+      "game": "lines",
+      "pair": 3,
+      "role": "trial",
+      "cpu_ms": [
+        31.2856,
+        0.0345,
+        10.3423,
+        6.7245,
+        36.1783,
+        7.1763,
+        7.2147,
+        7.3294
+      ],
+      "controls": [
+        [
+          "skip",
+          {}
+        ],
+        [
+          "click",
+          {
+            "x": 478,
+            "y": 707
+          }
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "click",
+          {
+            "x": 480,
+            "y": 412
+          }
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ]
+      ],
+      "original_matches": 8,
+      "first_difference": null
+    },
+    {
+      "game": "lines",
+      "pair": 3,
+      "role": "release",
+      "cpu_ms": [
+        106.1694,
+        0.0466,
+        10.5015,
+        6.8932,
+        34.9132,
+        7.3822,
+        7.3635,
+        7.5006
+      ],
+      "controls": [
+        [
+          "skip",
+          {}
+        ],
+        [
+          "click",
+          {
+            "x": 478,
+            "y": 707
+          }
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "click",
+          {
+            "x": 480,
+            "y": 412
+          }
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ]
+      ],
+      "original_matches": 8,
+      "first_difference": null
+    },
+    {
+      "game": "corridor",
+      "pair": 3,
+      "role": "release",
+      "cpu_ms": [
+        94.0435,
+        0.0641,
+        0.0325,
+        0.0243,
+        0.0222,
+        0.0364,
+        0.026,
+        5.328
+      ],
+      "controls": [
+        [
+          "sequence",
+          {
+            "steps": [
+              {
+                "keys": [
+                  "ArrowRight"
+                ],
+                "duration_frames": 3
+              },
+              {
+                "keys": [],
+                "duration_frames": 0
+              }
+            ]
+          }
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "sequence",
+          {
+            "steps": [
+              {
+                "keys": [
+                  "ArrowRight"
+                ],
+                "duration_frames": 3
+              },
+              {
+                "keys": [],
+                "duration_frames": 0
+              }
+            ]
+          }
+        ]
+      ],
+      "original_matches": 1,
+      "first_difference": {
+        "frame": 4,
+        "seconds": 0.2,
+        "previous": [
+          "sequence",
+          {
+            "steps": [
+              {
+                "keys": [
+                  "w"
+                ],
+                "duration_frames": 3
+              },
+              {
+                "keys": [],
+                "duration_frames": 0
+              }
+            ]
+          }
+        ],
+        "candidate": [
+          "sequence",
+          {
+            "steps": [
+              {
+                "keys": [
+                  "ArrowRight"
+                ],
+                "duration_frames": 3
+              },
+              {
+                "keys": [],
+                "duration_frames": 0
+              }
+            ]
+          }
+        ],
+        "jpeg": "8f97c361e8f2adf8fedef966a0d1370a6e40ee9d5a28bc4d86815bb50b8e41e3"
+      }
+    },
+    {
+      "game": "corridor",
+      "pair": 3,
+      "role": "trial",
+      "cpu_ms": [
+        33.1315,
+        0.0599,
+        0.0314,
+        0.0238,
+        0.0501,
+        0.0438,
+        0.0423,
+        6.4402
+      ],
+      "controls": [
+        [
+          "sequence",
+          {
+            "steps": [
+              {
+                "keys": [
+                  "ArrowRight"
+                ],
+                "duration_frames": 3
+              },
+              {
+                "keys": [],
+                "duration_frames": 0
+              }
+            ]
+          }
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "sequence",
+          {
+            "steps": [
+              {
+                "keys": [
+                  "ArrowRight"
+                ],
+                "duration_frames": 3
+              },
+              {
+                "keys": [],
+                "duration_frames": 0
+              }
+            ]
+          }
+        ]
+      ],
+      "original_matches": 1,
+      "first_difference": {
+        "frame": 4,
+        "seconds": 0.2,
+        "previous": [
+          "sequence",
+          {
+            "steps": [
+              {
+                "keys": [
+                  "w"
+                ],
+                "duration_frames": 3
+              },
+              {
+                "keys": [],
+                "duration_frames": 0
+              }
+            ]
+          }
+        ],
+        "candidate": [
+          "sequence",
+          {
+            "steps": [
+              {
+                "keys": [
+                  "ArrowRight"
+                ],
+                "duration_frames": 3
+              },
+              {
+                "keys": [],
+                "duration_frames": 0
+              }
+            ]
+          }
+        ],
+        "jpeg": "8f97c361e8f2adf8fedef966a0d1370a6e40ee9d5a28bc4d86815bb50b8e41e3"
+      }
+    },
+    {
+      "game": "river",
+      "pair": 4,
+      "role": "trial",
+      "cpu_ms": [
+        54.4552,
+        8.6522,
+        8.2861,
+        8.1351,
+        7.9879,
+        7.4898,
+        7.3282,
+        7.4372
+      ],
+      "controls": [
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ]
+      ],
+      "original_matches": 8,
+      "first_difference": null
+    },
+    {
+      "game": "river",
+      "pair": 4,
+      "role": "release",
+      "cpu_ms": [
+        103.1634,
+        8.7686,
+        8.2501,
+        8.0894,
+        8.0548,
+        7.6174,
+        7.487,
+        7.4692
+      ],
+      "controls": [
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ]
+      ],
+      "original_matches": 8,
+      "first_difference": null
+    },
+    {
+      "game": "lines",
+      "pair": 4,
+      "role": "release",
+      "cpu_ms": [
+        106.185,
+        0.0391,
+        10.4203,
+        6.9916,
+        35.0497,
+        7.4207,
+        7.4121,
+        7.4894
+      ],
+      "controls": [
+        [
+          "skip",
+          {}
+        ],
+        [
+          "click",
+          {
+            "x": 478,
+            "y": 707
+          }
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "click",
+          {
+            "x": 480,
+            "y": 412
+          }
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ]
+      ],
+      "original_matches": 8,
+      "first_difference": null
+    },
+    {
+      "game": "lines",
+      "pair": 4,
+      "role": "trial",
+      "cpu_ms": [
+        31.4145,
+        0.0383,
+        10.414,
+        6.8464,
+        35.3948,
+        7.2054,
+        7.378,
+        7.3005
+      ],
+      "controls": [
+        [
+          "skip",
+          {}
+        ],
+        [
+          "click",
+          {
+            "x": 478,
+            "y": 707
+          }
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "click",
+          {
+            "x": 480,
+            "y": 412
+          }
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ]
+      ],
+      "original_matches": 8,
+      "first_difference": null
+    },
+    {
+      "game": "corridor",
+      "pair": 4,
+      "role": "trial",
+      "cpu_ms": [
+        32.4573,
+        0.063,
+        0.0305,
+        0.0422,
+        0.0265,
+        0.021,
+        0.0198,
+        5.7171
+      ],
+      "controls": [
+        [
+          "sequence",
+          {
+            "steps": [
+              {
+                "keys": [
+                  "ArrowRight"
+                ],
+                "duration_frames": 3
+              },
+              {
+                "keys": [],
+                "duration_frames": 0
+              }
+            ]
+          }
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "sequence",
+          {
+            "steps": [
+              {
+                "keys": [
+                  "ArrowRight"
+                ],
+                "duration_frames": 3
+              },
+              {
+                "keys": [],
+                "duration_frames": 0
+              }
+            ]
+          }
+        ]
+      ],
+      "original_matches": 1,
+      "first_difference": {
+        "frame": 4,
+        "seconds": 0.2,
+        "previous": [
+          "sequence",
+          {
+            "steps": [
+              {
+                "keys": [
+                  "w"
+                ],
+                "duration_frames": 3
+              },
+              {
+                "keys": [],
+                "duration_frames": 0
+              }
+            ]
+          }
+        ],
+        "candidate": [
+          "sequence",
+          {
+            "steps": [
+              {
+                "keys": [
+                  "ArrowRight"
+                ],
+                "duration_frames": 3
+              },
+              {
+                "keys": [],
+                "duration_frames": 0
+              }
+            ]
+          }
+        ],
+        "jpeg": "8f97c361e8f2adf8fedef966a0d1370a6e40ee9d5a28bc4d86815bb50b8e41e3"
+      }
+    },
+    {
+      "game": "corridor",
+      "pair": 4,
+      "role": "release",
+      "cpu_ms": [
+        95.6966,
+        0.0712,
+        0.0308,
+        0.0231,
+        0.024,
+        0.0211,
+        0.0192,
+        5.4502
+      ],
+      "controls": [
+        [
+          "sequence",
+          {
+            "steps": [
+              {
+                "keys": [
+                  "ArrowRight"
+                ],
+                "duration_frames": 3
+              },
+              {
+                "keys": [],
+                "duration_frames": 0
+              }
+            ]
+          }
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "sequence",
+          {
+            "steps": [
+              {
+                "keys": [
+                  "ArrowRight"
+                ],
+                "duration_frames": 3
+              },
+              {
+                "keys": [],
+                "duration_frames": 0
+              }
+            ]
+          }
+        ]
+      ],
+      "original_matches": 1,
+      "first_difference": {
+        "frame": 4,
+        "seconds": 0.2,
+        "previous": [
+          "sequence",
+          {
+            "steps": [
+              {
+                "keys": [
+                  "w"
+                ],
+                "duration_frames": 3
+              },
+              {
+                "keys": [],
+                "duration_frames": 0
+              }
+            ]
+          }
+        ],
+        "candidate": [
+          "sequence",
+          {
+            "steps": [
+              {
+                "keys": [
+                  "ArrowRight"
+                ],
+                "duration_frames": 3
+              },
+              {
+                "keys": [],
+                "duration_frames": 0
+              }
+            ]
+          }
+        ],
+        "jpeg": "8f97c361e8f2adf8fedef966a0d1370a6e40ee9d5a28bc4d86815bb50b8e41e3"
+      }
+    },
+    {
+      "game": "river",
+      "pair": 5,
+      "role": "release",
+      "cpu_ms": [
+        100.2019,
+        8.7397,
+        8.0962,
+        7.9895,
+        7.8542,
+        7.3723,
+        7.3564,
+        7.3512
+      ],
+      "controls": [
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ]
+      ],
+      "original_matches": 8,
+      "first_difference": null
+    },
+    {
+      "game": "river",
+      "pair": 5,
+      "role": "trial",
+      "cpu_ms": [
+        54.433,
+        8.6669,
+        8.3568,
+        8.1125,
+        8.0484,
+        7.5121,
+        7.3811,
+        7.3529
+      ],
+      "controls": [
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ]
+      ],
+      "original_matches": 8,
+      "first_difference": null
+    },
+    {
+      "game": "lines",
+      "pair": 5,
+      "role": "trial",
+      "cpu_ms": [
+        31.2921,
+        0.0353,
+        10.4571,
+        6.8671,
+        35.4718,
+        7.2988,
+        7.217,
+        7.3793
+      ],
+      "controls": [
+        [
+          "skip",
+          {}
+        ],
+        [
+          "click",
+          {
+            "x": 478,
+            "y": 707
+          }
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "click",
+          {
+            "x": 480,
+            "y": 412
+          }
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ]
+      ],
+      "original_matches": 8,
+      "first_difference": null
+    },
+    {
+      "game": "lines",
+      "pair": 5,
+      "role": "release",
+      "cpu_ms": [
+        107.0797,
+        0.0481,
+        10.4652,
+        7.002,
+        35.0559,
+        7.322,
+        7.5753,
+        7.5373
+      ],
+      "controls": [
+        [
+          "skip",
+          {}
+        ],
+        [
+          "click",
+          {
+            "x": 478,
+            "y": 707
+          }
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "click",
+          {
+            "x": 480,
+            "y": 412
+          }
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ]
+      ],
+      "original_matches": 8,
+      "first_difference": null
+    },
+    {
+      "game": "corridor",
+      "pair": 5,
+      "role": "release",
+      "cpu_ms": [
+        92.3196,
+        0.078,
+        0.0307,
+        0.0237,
+        0.0224,
+        0.0224,
+        0.0198,
+        5.341
+      ],
+      "controls": [
+        [
+          "sequence",
+          {
+            "steps": [
+              {
+                "keys": [
+                  "ArrowRight"
+                ],
+                "duration_frames": 3
+              },
+              {
+                "keys": [],
+                "duration_frames": 0
+              }
+            ]
+          }
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "sequence",
+          {
+            "steps": [
+              {
+                "keys": [
+                  "ArrowRight"
+                ],
+                "duration_frames": 3
+              },
+              {
+                "keys": [],
+                "duration_frames": 0
+              }
+            ]
+          }
+        ]
+      ],
+      "original_matches": 1,
+      "first_difference": {
+        "frame": 4,
+        "seconds": 0.2,
+        "previous": [
+          "sequence",
+          {
+            "steps": [
+              {
+                "keys": [
+                  "w"
+                ],
+                "duration_frames": 3
+              },
+              {
+                "keys": [],
+                "duration_frames": 0
+              }
+            ]
+          }
+        ],
+        "candidate": [
+          "sequence",
+          {
+            "steps": [
+              {
+                "keys": [
+                  "ArrowRight"
+                ],
+                "duration_frames": 3
+              },
+              {
+                "keys": [],
+                "duration_frames": 0
+              }
+            ]
+          }
+        ],
+        "jpeg": "8f97c361e8f2adf8fedef966a0d1370a6e40ee9d5a28bc4d86815bb50b8e41e3"
+      }
+    },
+    {
+      "game": "corridor",
+      "pair": 5,
+      "role": "trial",
+      "cpu_ms": [
+        33.6727,
+        0.0666,
+        0.0318,
+        0.0235,
+        0.0214,
+        0.0203,
+        0.0207,
+        5.6155
+      ],
+      "controls": [
+        [
+          "sequence",
+          {
+            "steps": [
+              {
+                "keys": [
+                  "ArrowRight"
+                ],
+                "duration_frames": 3
+              },
+              {
+                "keys": [],
+                "duration_frames": 0
+              }
+            ]
+          }
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "sequence",
+          {
+            "steps": [
+              {
+                "keys": [
+                  "ArrowRight"
+                ],
+                "duration_frames": 3
+              },
+              {
+                "keys": [],
+                "duration_frames": 0
+              }
+            ]
+          }
+        ]
+      ],
+      "original_matches": 1,
+      "first_difference": {
+        "frame": 4,
+        "seconds": 0.2,
+        "previous": [
+          "sequence",
+          {
+            "steps": [
+              {
+                "keys": [
+                  "w"
+                ],
+                "duration_frames": 3
+              },
+              {
+                "keys": [],
+                "duration_frames": 0
+              }
+            ]
+          }
+        ],
+        "candidate": [
+          "sequence",
+          {
+            "steps": [
+              {
+                "keys": [
+                  "ArrowRight"
+                ],
+                "duration_frames": 3
+              },
+              {
+                "keys": [],
+                "duration_frames": 0
+              }
+            ]
+          }
+        ],
+        "jpeg": "8f97c361e8f2adf8fedef966a0d1370a6e40ee9d5a28bc4d86815bb50b8e41e3"
+      }
+    },
+    {
+      "game": "river",
+      "pair": 6,
+      "role": "trial",
+      "cpu_ms": [
+        54.9917,
+        9.9196,
+        9.1074,
+        8.1982,
+        8.1635,
+        8.2187,
+        7.8689,
+        8.1943
+      ],
+      "controls": [
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ]
+      ],
+      "original_matches": 8,
+      "first_difference": null
+    },
+    {
+      "game": "river",
+      "pair": 6,
+      "role": "release",
+      "cpu_ms": [
+        105.182,
+        9.3227,
+        8.9119,
+        9.0654,
+        8.5217,
+        8.0342,
+        8.5609,
+        7.563
+      ],
+      "controls": [
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ]
+      ],
+      "original_matches": 8,
+      "first_difference": null
+    },
+    {
+      "game": "lines",
+      "pair": 6,
+      "role": "release",
+      "cpu_ms": [
+        108.9507,
+        0.0363,
+        10.6755,
+        7.4309,
+        35.1722,
+        7.416,
+        7.5507,
+        7.8628
+      ],
+      "controls": [
+        [
+          "skip",
+          {}
+        ],
+        [
+          "click",
+          {
+            "x": 478,
+            "y": 707
+          }
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "click",
+          {
+            "x": 480,
+            "y": 412
+          }
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ]
+      ],
+      "original_matches": 8,
+      "first_difference": null
+    },
+    {
+      "game": "lines",
+      "pair": 6,
+      "role": "trial",
+      "cpu_ms": [
+        30.9405,
+        0.0327,
+        10.3421,
+        6.7598,
+        35.3922,
+        7.2043,
+        7.1879,
+        7.3741
+      ],
+      "controls": [
+        [
+          "skip",
+          {}
+        ],
+        [
+          "click",
+          {
+            "x": 478,
+            "y": 707
+          }
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "click",
+          {
+            "x": 480,
+            "y": 412
+          }
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ]
+      ],
+      "original_matches": 8,
+      "first_difference": null
+    },
+    {
+      "game": "corridor",
+      "pair": 6,
+      "role": "trial",
+      "cpu_ms": [
+        33.1199,
+        0.0625,
+        0.0307,
+        0.023,
+        0.021,
+        0.0205,
+        0.0193,
+        5.5265
+      ],
+      "controls": [
+        [
+          "sequence",
+          {
+            "steps": [
+              {
+                "keys": [
+                  "ArrowRight"
+                ],
+                "duration_frames": 3
+              },
+              {
+                "keys": [],
+                "duration_frames": 0
+              }
+            ]
+          }
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "sequence",
+          {
+            "steps": [
+              {
+                "keys": [
+                  "ArrowRight"
+                ],
+                "duration_frames": 3
+              },
+              {
+                "keys": [],
+                "duration_frames": 0
+              }
+            ]
+          }
+        ]
+      ],
+      "original_matches": 1,
+      "first_difference": {
+        "frame": 4,
+        "seconds": 0.2,
+        "previous": [
+          "sequence",
+          {
+            "steps": [
+              {
+                "keys": [
+                  "w"
+                ],
+                "duration_frames": 3
+              },
+              {
+                "keys": [],
+                "duration_frames": 0
+              }
+            ]
+          }
+        ],
+        "candidate": [
+          "sequence",
+          {
+            "steps": [
+              {
+                "keys": [
+                  "ArrowRight"
+                ],
+                "duration_frames": 3
+              },
+              {
+                "keys": [],
+                "duration_frames": 0
+              }
+            ]
+          }
+        ],
+        "jpeg": "8f97c361e8f2adf8fedef966a0d1370a6e40ee9d5a28bc4d86815bb50b8e41e3"
+      }
+    },
+    {
+      "game": "corridor",
+      "pair": 6,
+      "role": "release",
+      "cpu_ms": [
+        94.9835,
+        0.0706,
+        0.0303,
+        0.0255,
+        0.0219,
+        0.02,
+        0.0189,
+        5.4468
+      ],
+      "controls": [
+        [
+          "sequence",
+          {
+            "steps": [
+              {
+                "keys": [
+                  "ArrowRight"
+                ],
+                "duration_frames": 3
+              },
+              {
+                "keys": [],
+                "duration_frames": 0
+              }
+            ]
+          }
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "skip",
+          {}
+        ],
+        [
+          "sequence",
+          {
+            "steps": [
+              {
+                "keys": [
+                  "ArrowRight"
+                ],
+                "duration_frames": 3
+              },
+              {
+                "keys": [],
+                "duration_frames": 0
+              }
+            ]
+          }
+        ]
+      ],
+      "original_matches": 1,
+      "first_difference": {
+        "frame": 4,
+        "seconds": 0.2,
+        "previous": [
+          "sequence",
+          {
+            "steps": [
+              {
+                "keys": [
+                  "w"
+                ],
+                "duration_frames": 3
+              },
+              {
+                "keys": [],
+                "duration_frames": 0
+              }
+            ]
+          }
+        ],
+        "candidate": [
+          "sequence",
+          {
+            "steps": [
+              {
+                "keys": [
+                  "ArrowRight"
+                ],
+                "duration_frames": 3
+              },
+              {
+                "keys": [],
+                "duration_frames": 0
+              }
+            ]
+          }
+        ],
+        "jpeg": "8f97c361e8f2adf8fedef966a0d1370a6e40ee9d5a28bc4d86815bb50b8e41e3"
+      }
+    }
+  ]
+}

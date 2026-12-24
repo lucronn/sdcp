@@ -8,14 +8,14 @@ from play import CANDIDATE
 from full_game import PARENT as SELECTED
 
 
-def audit(root):
+def audit(root, *, driver=CANDIDATE, comparison=SELECTED['notebook']):
     def read(path):
         return json.loads((root/path).read_bytes())
     def lines(path):
         return [json.loads(line) for line in (root/path).read_bytes().splitlines()]
 
     pair=read('comparison/comparison.json')
-    assert pair['driver_notebook']==CANDIDATE and pair['comparison_notebook']==SELECTED['notebook']
+    assert pair['driver_notebook']==driver and pair['comparison_notebook']==comparison
     compared=lines('comparison/turns.jsonl')
     games={}
     for native in read('gga_run_details.json')['per_game_results']:
@@ -44,5 +44,7 @@ def audit(root):
 if __name__=='__main__':
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument('root',type=Path)
+    cli.add_argument('--driver',default=CANDIDATE)
+    cli.add_argument('--comparison',default=SELECTED['notebook'])
     args=cli.parse_args()
-    print(json.dumps(audit(args.root),indent=2))
+    print(json.dumps(audit(args.root,driver=args.driver,comparison=args.comparison),indent=2))

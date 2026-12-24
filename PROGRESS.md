@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The first move arrived in 65 ms instead of 123
+
+The contest player used to spend its first turn loading code for games it wasn’t playing. It now stops as soon as it recognizes the game. On two Ubuntu workers, the organizer received the first Frogger move in **65 ms instead of 123 ms** at the median. The revision caught the next camera update on both workers. The old player missed it once. All four runs got **three frogs home**. [Watch the 16-second comparison](media/practice-demos/first-matching-reader/first-reply.mp4) · [Check the original cameras and timings](benchmarks/decision-timing/first-matching-reader/)
+
+The same change cut the first tic-tac-toe decision from **54 to 13 ms** on Mac and **106 to 31 ms** on Ubuntu. Both versions chose the same first eight moves on all three tested games. [Timing method](benchmarks/decision-timing/first-matching-reader/openings.py) · [Mac measurements](benchmarks/decision-timing/first-matching-reader/mac-cpu.json) · [Ubuntu measurements](benchmarks/decision-timing/first-matching-reader/ubuntu-cpu.json)
+
 ## The frog missed by two pixels
 
 On March’s river, the earlier player got **one frog home** and lost at **44.4 seconds**. Checking whether the frog’s whole body fit the doorway got **all five home in 70.4 seconds**. The player measures the frog and the moving log from the game camera before deciding when to jump. [Watch the changed decision](media/practice-demos/bay-footprint/two-pixels.mp4) · [Four paired courses](benchmarks/moving-lanes/transfer/bay-footprint/)
