@@ -5,7 +5,7 @@ on:
       study:
         description: Registered driver pair
         type: choice
-        options: [racing-side-clearance, later-side-contact, turn-timing, keep-turn-direction, preserve-stripe-ticks, clear-the-whole-turn, keep-height-on-costly-turns, after-result-card, confirm-the-crash, cap-stripe-time, stripe-time-by-health, narrow-edge-width, before-the-descent, paired-refill-route, sideways-before-up, shorter-sideways-driver, stable-racing-edges, stable-racing-edges/obstacles, stable-racing-edges/refills, score-strip-shortcut, one-more-outward-tick, break-the-five-crash-loop, fractional-car-health, fractional-detour-budget, fractional-pickup-value, one-extra-detour-tick, straight-refill-detour]
+        options: [racing-side-clearance, later-side-contact, turn-timing, keep-turn-direction, preserve-stripe-ticks, clear-the-whole-turn, keep-height-on-costly-turns, after-result-card, confirm-the-crash, cap-stripe-time, stripe-time-by-health, narrow-edge-width, before-the-descent, paired-refill-route, sideways-before-up, shorter-sideways-driver, stable-racing-edges, stable-racing-edges/obstacles, stable-racing-edges/refills, score-strip-shortcut, one-more-outward-tick, break-the-five-crash-loop, fractional-car-health, fractional-detour-budget, fractional-pickup-value, one-extra-detour-tick, straight-refill-detour, remember-failed-road]
         default: racing-side-clearance
       cases:
         type: string
@@ -56,6 +56,7 @@ jobs:
             /benchmarks/racing-health/fractional-pickup-value/
             /benchmarks/racing-health/one-extra-detour-tick/
             /benchmarks/racing-health/straight-refill-detour/
+            /benchmarks/racing-health/remember-failed-road/
             /benchmarks/racing-health/return-reserve/
             /benchmarks/racing-health/steering-timeline/observe.py
             /benchmarks/racing-health/steering-timeline/run.py

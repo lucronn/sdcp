@@ -1,0 +1,101 @@
+--- a/agent.py
++++ b/agent.py
+@@ -859 +859,14 @@
+-def track_course(line, hazards, pickups, player, obs, scroll_speed=TRACK_SPEED, *, hit_cost=15, queued_contact=None, hazard_half_width=8):
++def reachable_retry_refill(column, start, y, shifts, blocked, healing):
++    """The car can drive sideways to a visible refill at its first arrival."""
++    steps = abs(column - start)
++    if not 0 < steps < len(shifts) or not healing.get(y - shifts[steps], 0) & (1 << column):
++        return False
++    side = 1 if column > start else -1
++    for tick in range(1, steps + 1):
++        hazards = blocked.get(y - shifts[tick])
++        if hazards is None or hazards & (1 << (start + tick * side)):
++            return False
++    return True
++
++
++def track_course(line, hazards, pickups, player, obs, scroll_speed=TRACK_SPEED, *, hit_cost=15, queued_contact=None, hazard_half_width=8, retry_refill=False):
+@@ -888,0 +902,7 @@
++    if retry_refill and reserve_price:
++        start = xs.index(x)
++        for column, px in enumerate(xs):
++            if racing_detour_ticks(x, px, center) > budget and reachable_retry_refill(
++                column, start, y, shifts_y, blocked, healing
++            ):
++                off_line[column] = 1.1 * (abs(px - center) > 7) + .014 * abs(px - center)
+@@ -1163,0 +1184,46 @@
++class FailedRoadApproaches:
++    """Remember consecutive measured road states before a pictured result card."""
++
++    def __init__(self):
++        self.recent = deque(maxlen=16)
++        self.losses = deque(maxlen=3)
++        self.next_update = None
++
++    def interrupted(self):
++        self.recent.clear()
++        self.next_update = None
++
++    @staticmethod
++    def accepted(obs):
++        ack = getattr(obs, 'last_action', None) or {}
++        return (ack.get('ok') is True
++                and not any(ack.get(key) for key in ('dropped', 'replaced', 'error', 'notice')))
++
++    def continuous(self, obs):
++        return self.next_update == (obs.frame, obs.info['grid_frames']) and self.accepted(obs)
++
++    def observe(self, obs, player, marks, speed):
++        cadence = obs.info['grid_frames']
++        if self.next_update != (obs.frame, cadence):
++            self.interrupted()
++        if not self.accepted(obs) or player is None or not 1 <= cadence <= 8 or not 2 <= len(marks) <= 24:
++            self.interrupted()
++            return False
++        x, y = player[:2]
++        movement = []
++        for frame in range(obs.frame, obs.frame + cadence):
++            x, y = track_position_at_tick(x, y, obs.program, frame)
++            movement.append((x, y))
++        state = (player, speed, tuple(sorted(marks)), tuple(movement))
++        pair = (self.recent[-1], state) if self.recent else None
++        self.recent.append(state)
++        self.next_update = obs.frame + cadence, cadence
++        return bool(pair and any(pair in loss for loss in self.losses))
++
++    def finish(self, obs, confirmed_loss):
++        if confirmed_loss and obs is not None and self.continuous(obs) and len(self.recent) >= 2:
++            states = tuple(self.recent)
++            self.losses.append(frozenset(zip(states, states[1:])))
++        self.interrupted()
++
++
+@@ -1169,0 +1236 @@
++        self.approaches = FailedRoadApproaches()
+@@ -1172,2 +1239,3 @@
+-    def observe_menu(self, blue):
+-        if not self.retry_clearance and blue.crop((97, 87, 144, 103)).histogram()[255] >= 90:
++    def observe_menu(self, blue, obs=None):
++        lost = False
++        if (self.saw_car or not self.retry_clearance) and blue.crop((97, 87, 144, 103)).histogram()[255] >= 90:
+@@ -1179 +1247,2 @@
+-                    self.retry_clearance = changed.histogram()[255] >= 12
++                    lost = changed.histogram()[255] >= 12
++                    self.retry_clearance |= lost
+@@ -1181,0 +1251 @@
++        self.approaches.finish(obs, lost)
+@@ -1404,0 +1475 @@
++            scroll.approaches.interrupted()
+@@ -1414 +1485 @@
+-            scroll.observe_menu(colors.menu_blue)
++            scroll.observe_menu(colors.menu_blue, obs)
+@@ -1441,0 +1513 @@
++    retry_refill = scroll is not None and scroll.approaches.observe(obs, player, scroll.squares, scroll_speed)
+@@ -1462 +1534 @@
+-                              hit_cost=hit_cost, queued_contact=contact)
++                              hit_cost=hit_cost, queued_contact=contact, retry_refill=retry_refill)
+@@ -1468 +1540,2 @@
+-                                 hit_cost=hit_cost, queued_contact=contact, hazard_half_width=9)
++                                 hit_cost=hit_cost, queued_contact=contact, hazard_half_width=9,
++                                 retry_refill=retry_refill)
