@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Two discs moved. Forty held still.
+
+At **6.20 seconds**, the player receives a fresh picture. It resizes the board rectangle, compares the pixels in each square and remeasures the colors of just **2 of 42**. The other 40 retain their verified readings. The green outlines in the replay show the two it checked again. [Watch the 18-second comparison](media/practice-demos/changed-disc-samples/read-the-board.mp4) · [Inspect the sample pixels and code](benchmarks/four-in-a-row/changed-disc-samples/board-region/)
+
+On Ubuntu, decision CPU through the winning drop fell from **719 to 375 ms** on the dashed board and **193 to 149 ms** on a second author’s canvas board. All **298 moves** and all **12,516 cell colors** matched. The first attempt missed its speed target on the dashed board. [First attempt](benchmarks/four-in-a-row/changed-disc-samples/) · [Mac and Ubuntu timings](benchmarks/four-in-a-row/changed-disc-samples/board-region/)
+
 ## The first move arrived in 65 ms instead of 123
 
 The contest player used to spend its first turn loading code for games it wasn’t playing. It now stops as soon as it recognizes the game. On two Ubuntu workers, the organizer received the first Frogger move in **65 ms instead of 123 ms** at the median. The revision caught the next camera update on both workers. The old player missed it once. All four runs got **three frogs home**. [Watch the 16-second comparison](media/practice-demos/first-matching-reader/first-reply.mp4) · [Check the original cameras and timings](benchmarks/decision-timing/first-matching-reader/)

@@ -65,8 +65,9 @@ def line(board, who):
     return None
 
 
-def review(folder, course):
-    judge = read(HERE / "judge-cameras.json")[course]
+def review(folder, course, *, judge=None):
+    if judge is None:
+        judge = read(HERE / "judge-cameras.json")[course]
     turns = [
         json.loads(row) for row in (folder / "turns.jsonl").read_bytes().splitlines()
     ]

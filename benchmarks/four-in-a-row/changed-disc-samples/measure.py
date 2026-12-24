@@ -87,17 +87,17 @@ def timed(role, source, kit, game, profile, study):
                 search_ms=sum(search_ns)/1e6 if profile else None)
 
 
-def panel(release, trial, kit, cameras, pairs, study):
+def panel(release, trial, kit, cameras, pairs, study, games=GAMES):
     samples = []
     for pair in range(pairs):
-        for idx, game in enumerate(GAMES):
+        for idx, game in enumerate(games):
             for role in ROLES if (pair+idx) % 2 == 0 else ROLES[::-1]:
                 command = [sys.executable, str(Path(__file__).resolve()), "one", role,
                            release if role == "release" else trial, kit, cameras / (game+"-trial"), "--study", study]
                 result = json.loads(subprocess.check_output(command))
                 samples.append(dict(game=game, role=role, pair=pair+1, **result))
     summaries = {}
-    for game in GAMES:
+    for game in games:
         rows = [row for row in samples if row["game"] == game]
         assert len({row["controls_sha256"] for row in rows}) == 1
         stats = {role:{metric:median(row[metric] for row in rows if row["role"] == role)
@@ -192,6 +192,7 @@ if __name__ == "__main__":
     for name in ("release","trial","kit","cameras"):
         batch.add_argument(name,type=Path)
     batch.add_argument("--pairs",type=int,default=6)
+    batch.add_argument("--games",nargs="+",choices=(*GAMES, "wide"),default=GAMES)
     check = sub.add_parser("audit")
     for name in ("trial","kit","game"):
         check.add_argument(name,type=Path)
@@ -201,7 +202,7 @@ if __name__ == "__main__":
     if args.command == "one":
         result = timed(args.role, args.source, args.kit, args.game, args.profile, args.study)
     elif args.command == "panel":
-        result = panel(args.release, args.trial, args.kit, args.cameras, args.pairs, args.study)
+        result = panel(args.release, args.trial, args.kit, args.cameras, args.pairs, args.study, args.games)
     else:
         result = audit(args.trial, args.kit, args.game, args.study)
     print(json.dumps(result, indent=2))
