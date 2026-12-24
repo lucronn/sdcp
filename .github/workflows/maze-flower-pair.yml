@@ -5,7 +5,7 @@ on:
       phase:
         type: choice
         description: Play the reserved board or verify the installed package on standard games
-        options: [play, qualify, verify, current, flower-january, flower-linux]
+        options: [play, qualify, verify, current, flower-january, flower-linux, flower-stock]
         default: play
 permissions:
   contents: read
@@ -128,7 +128,7 @@ jobs:
             ${{ runner.temp }}/games/trial/sdcp-contest.ipynb
           if-no-files-found: warn
   stock:
-    if: inputs.phase == 'qualify'
+    if: inputs.phase == 'qualify' || inputs.phase == 'flower-stock'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -138,6 +138,9 @@ jobs:
           sparse-checkout: |
             /benchmarks/maze-control-clock/last-stairs/
             /benchmarks/pictured-minefield/responsive-grid/stock.py
+            /benchmarks/flight-closing/stock-clock/steering/held-clearance/pack.py
+            /benchmarks/submission-output/submission_output.py
+            /benchmarks/submission-output/selected-notebook/report.py
             /benchmarks/pictured-minefield/responsive-grid/play.py
             /benchmarks/racing-health/steering-timeline/run.py
             /benchmarks/four-color-memory/sequences/save_layouts.py
@@ -157,9 +160,21 @@ jobs:
           python -m playwright install --only-shell chromium
           pkg-config --exists libjpeg || sudo apt-get install -y libjpeg-dev
       - name: Check installed suites, submission layouts and four standard games
+        if: inputs.phase == 'qualify'
         run: python -u benchmarks/maze-control-clock/last-stairs/two-flowers/qualify.py "$RUNNER_TEMP/stock-check"
+      - name: Test the downloaded flower notebook and current release
+        if: inputs.phase == 'flower-stock'
+        run: |
+          study=benchmarks/maze-control-clock/last-stairs/current-notebook/flower-then-stairs
+          python -u "$study/stock_pair.py" "$RUNNER_TEMP/flower-stock" --work "$RUNNER_TEMP/participants"
+      - uses: actions/upload-artifact@v6
+        if: always() && inputs.phase == 'flower-stock'
+        with:
+          name: flower-stock-originals
+          path: ${{ runner.temp }}/flower-stock/
+          if-no-files-found: error
       - name: Preserve the original qualification files
-        if: always()
+        if: always() && inputs.phase == 'qualify'
         run: |
           if [ -d "$RUNNER_TEMP/stock-check" ]; then
             cd "$RUNNER_TEMP/stock-check"
@@ -172,7 +187,7 @@ jobs:
             fi
           fi
       - uses: actions/upload-artifact@v6
-        if: always()
+        if: always() && inputs.phase == 'qualify'
         with:
           name: two-flowers-stock-check
           path: ${{ runner.temp }}/stock-compatibility.tar.zst
