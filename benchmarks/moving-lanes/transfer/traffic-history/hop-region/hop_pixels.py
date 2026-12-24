@@ -13,6 +13,10 @@ from replay import replay
 
 
 def check(source,kit,root,game):
+    return audit(source,kit,root/('onward-trial-'+game))
+
+
+def audit(source,kit,game_directory,samples=None):
     sys.path[:0]=[str(source),str(kit)]
     import moving_lanes as reader
     full=reader.half_image
@@ -31,6 +35,8 @@ def check(source,kit,root,game):
         counts['native_rectangle' if img is not None else 'fallback']+=1
         return img
     def band(picture,size,box):
+        cached=isinstance(picture,np.ndarray)
+        native_before=counts['native_rectangle']
         if isinstance(picture,np.ndarray):
             checked,jpeg=originals[id(picture)]
             assert checked is picture
@@ -42,6 +48,10 @@ def check(source,kit,root,game):
         x,y,r,b=box
         reference=img[y:b,x:r]
         assert got.dtype==reference.dtype and got.shape==reference.shape and np.array_equal(got,reference)
+        if samples is not None:
+            method='reuse' if cached else 'native' if counts['native_rectangle']>native_before else 'full'
+            samples.append(dict(image=sha256(jpeg).hexdigest(),box=list(box),method=method,
+                                rgb_sha256=sha256(got.astype(np.uint8).tobytes()).hexdigest()))
         proof.update(sha256(jpeg).digest()+json.dumps(list(box)).encode()+got.tobytes())
         counts['checks']+=1
         counts['crop_pixels']+=got.shape[0]*got.shape[1]
@@ -50,7 +60,7 @@ def check(source,kit,root,game):
     reader.half_image=decode
     reader.hop_band=band
     reader.read_rectangle=cropped
-    controls=replay(source,kit,root/('onward-trial-'+game))
+    controls=replay(source,kit,game_directory)
     assert controls['matching']==controls['turns'] and counts['checks']>0
     assert sum(counts[k] for k in ('already_decoded','native_rectangle','fallback'))==counts['checks']
     return dict(controls=controls,counts=counts,source_crop_sha256=proof.hexdigest())

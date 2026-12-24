@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Frogger makes the same 1,344 moves with less CPU
+
+To check a hop, the previous player decoded all 174,800 pixels in the game picture. The new player can read a 29 × 53 patch around the frog. It also remembers each visible traffic lane once per picture. On three recorded courses it made all **1,344 of the same moves**, using **12.8% less decision CPU on Mac and 12.4% less on Ubuntu**. Every pixel in all 530 hop checks matched a full decode. [Watch the game and the actual crop](media/practice-demos/traffic-history/hop-evidence.mp4) · [Mac and Ubuntu measurements](benchmarks/moving-lanes/transfer/traffic-history/hop-region/) · [See the pixel checks](benchmarks/moving-lanes/transfer/traffic-history/hop-region/pixels.json)
+
+I played both notebooks on a fresh course as well. Both reached bay 5 at 44.15 seconds on the Mac. On Ubuntu both also picked up bay 4 along the way. The practical gain here is spending less CPU to make a decision. The frog takes the same amount of time to get across. [Original game cameras](https://github.com/lucronn/sdcp/releases/tag/hop-camera-evidence)
+
 ## Reading the whole word when one letter changes
 
 I replayed 24 edits from two Linux text editors. Ordinary OCR got the whole 256 × 256 selection from the right frame and found the expected word **4 times in 24**. SDCP kept the printed line around the change and used cursor movement to separate the word from the vertical stroke. It found the word **18 times in 24**. Median local processing fell from **38.7 ms to 3.1 ms**. [Watch the same edit side by side](benchmarks/desktop-demos/first-changed-text/comparison.mp4) · [Three-way timing comparison](benchmarks/desktop-demos/first-changed-text/controls.json)

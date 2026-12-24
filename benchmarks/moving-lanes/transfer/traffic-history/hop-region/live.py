@@ -12,6 +12,26 @@ BENCH=LANES.parent
 sys.path.insert(0,str(LANES))
 from stage_transfer import stage
 from transfer_score import score
+sys.path[:0]=[str(LANES/'transfer'),str(LANES/'transfer/river-edges')]
+from bridge_review import review
+from occupied import bay_bounds, changes
+
+
+def confirmed_landings(directory,opening):
+    picture=(directory/'pictures'/(opening+'.jpg')).read_bytes()
+    assert sha256(picture).hexdigest()==opening
+    bays=bay_bounds(picture)
+    occupancy=changes(directory)
+    arrivals=[]
+    for route in review(directory,follow_respawns=True)['crossings']:
+        last=route['trajectory'][-1]
+        bay,=[i for i,(left,right) in enumerate(bays,1) if left<=last['x']<right]
+        confirm=round(route['confirmed']*20)
+        witness=next((x for x in occupancy if abs(x['frame']-confirm)<=2 and bay in x['bays']),None)
+        if witness:
+            arrivals.append(dict(landing=route['landing'],bay=bay,from_frame=route['trajectory'][0]['frame'],
+                                 through_frame=last['frame'],occupied=witness,new_frog=route['new_frog']))
+    return arrivals
 
 
 def compare(root):
@@ -20,6 +40,7 @@ def compare(root):
     for role,pin in json.loads((HERE/'builds.json').read_bytes()).items():
         directory=root/'cameras'/role
         results[role]=score(directory,pin['notebook'])
+        results[role]['confirmed_landings']=confirmed_landings(directory,results[role]['opening'])
         packets=json.loads((directory/'pictures.json').read_bytes())
         turns=[json.loads(x) for x in (directory/'turns.jsonl').read_bytes().splitlines()]
         camera[role]=[(p['frame'],p['image'],p['recent'],t['tool'],t['params']) for p,t in zip(packets,turns,strict=True)]
@@ -29,8 +50,10 @@ def compare(root):
                 acknowledged=all(r['acknowledgments']==r['turns']-1 for r in results.values()),
                 clean=all(not any(r[k] for k in ('refused','dropped','callback_errors')) for r in results.values()),
                 same_camera_and_controls=camera['release']==camera['trial'],
-                same_crossings=a['bridge_arrivals']==b['bridge_arrivals'],
-                crossings=len(b['bridge_arrivals']),same_middle_arrivals=a['middle_bank_arrivals']==b['middle_bank_arrivals'])
+                same_middle_arrivals=a['middle_bank_arrivals']==b['middle_bank_arrivals'],
+                same_initial_tracker_arrivals=a['bridge_arrivals']==b['bridge_arrivals'],
+                same_crossings=a['confirmed_landings']==b['confirmed_landings'],
+                crossings=len(b['confirmed_landings']))
     return dict(players=results,checks=checks,passed=all(checks.values()))
 
 
@@ -58,4 +81,14 @@ def play(root):
     return result['passed']
 
 if __name__=='__main__':
-    raise SystemExit(0 if play(Path(sys.argv[1]).resolve()) else 1)
+    from argparse import ArgumentParser
+    parser=ArgumentParser(description=__doc__)
+    parser.add_argument('root',type=Path)
+    parser.add_argument('--measure',type=Path,help='Read an existing first-attempt camera pair and save its scorecard.')
+    opts=parser.parse_args()
+    if opts.measure:
+        result=compare(opts.root.resolve())
+        opts.measure.write_text(json.dumps(result,indent=2)+'\n')
+        print(result['checks'])
+        raise SystemExit(0 if result['passed'] else 1)
+    raise SystemExit(0 if play(opts.root.resolve()) else 1)

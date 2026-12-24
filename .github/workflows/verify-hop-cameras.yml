@@ -1,0 +1,42 @@
+name: Read both first-attempt Frogger camera pairs
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  score:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      matrix:
+        include:
+          - host: mac
+            archive: mac-original-cameras.tar.zst
+            digest: 8104db3049ea78c8a412559f7dadd8f6d325045213a96e9a2c501422306f114b
+          - host: ubuntu
+            archive: crossing-history-live.tar.zst
+            digest: 033c702dac8ee1c2eddf76735add6e929164d0752989642926312410e8986184
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          sparse-checkout: benchmarks/moving-lanes
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'numpy==2.5.5' 'Pillow==13.0.0'
+      - name: Verify and read the original camera archive
+        env:
+          ARCHIVE: ${{ matrix.archive }}
+          DIGEST: ${{ matrix.digest }}
+          HOST: ${{ matrix.host }}
+        run: |
+          cd "$RUNNER_TEMP"
+          curl --fail --location --retry 3 -o "$ARCHIVE" "https://github.com/lucronn/sdcp/releases/download/hop-camera-evidence/$ARCHIVE"
+          echo "$DIGEST  $ARCHIVE" | sha256sum -c -
+          tar --zstd -xf "$ARCHIVE"
+          python "$GITHUB_WORKSPACE/benchmarks/moving-lanes/transfer/traffic-history/hop-region/live.py" "$RUNNER_TEMP" --measure "$RUNNER_TEMP/$HOST.json"
+          cmp "$HOST.json" "$GITHUB_WORKSPACE/benchmarks/moving-lanes/transfer/traffic-history/hop-region/$HOST-crossing.json"
+      - uses: actions/upload-artifact@v6
+        with:
+          name: verified-${{ matrix.host }}-cameras
+          path: ${{ runner.temp }}/${{ matrix.host }}.json

@@ -1,0 +1,16 @@
+# Timing a hop from the frog’s own patch of screen
+
+The Frogger player checks where a moving frog is in a hop before planning its next move. The previous player decoded an entire 460 × 380 image again for each check. The revision uses the frog’s last pictured position and the row spacing to request a narrow rectangle. It reuses the current decision’s RGB pixels when that exact JPEG is already available. Otherwise it asks the JPEG decoder for the rectangle. It falls back to a whole-picture decode when the native reader cannot supply it. Lane planning still uses the whole board. [Player change](reader.patch) · [Tests](test_hop_region.py)
+
+| Three recorded 90-second courses | Previous player | Revised player | Reduction |
+| --- | ---: | ---: | ---: |
+| Mac decision CPU | 4.990 s | 4.352 s | 12.8% |
+| Ubuntu decision CPU | 15.057 s | 13.193 s | 12.4% |
+
+Each row sums the median CPU time for each course across three fresh-process pairs. The clock starts at the public participant’s decision entry point. Camera delivery and game rendering are outside the clock. All 1,344 moves and all 1,260 traffic-period queries matched on each machine. The separate traffic query timing improved 17.2× on Mac and 21.3× on Ubuntu. Reusing traffic samples alone saved about 7.5% of decision CPU. [First revision](../) · [Registered test](registration.md) · [Mac timings](mac.json) · [Ubuntu timings](ubuntu.json) · [Original camera timing job](https://github.com/lucronn/sdcp/actions/runs/51541564976/job/159291506469)
+
+Both machines checked 530 hop rectangles against the same regions of independently decoded whole images. Every RGB value matched. Of those reads, 264 used pixels already decoded for the current decision and 266 used the native rectangle reader. Together the rectangles contained 814,292 pixels. The earlier hop reader produced 92,644,000 pixels at those same checks. These counts concern the hop reader only. [Pixel audit](pixels.json) · [Audit implementation](hop_pixels.py)
+
+The first live run on each system used both notebooks for 45 seconds on a fresh March course. The Mac pair each filled bay 5 at 44.15 seconds. The Ubuntu pair each filled bay 4 at 20.75 seconds and bay 5 at 44.15 seconds. Within each host, all 896 delivered pictures and 224 moves matched. Two optical measurements confirm each result, a continuous frog trajectory followed by a newly occupied bay. The initial Ubuntu reviewer missed both landings when the frog changed orientation. The original failing scorecard and cameras are preserved. [Mac scorecard](mac-crossing.json) · [Initial Ubuntu scorecard](ubuntu-first-review.json) · [Original cameras from both hosts](https://github.com/lucronn/sdcp/releases/tag/hop-camera-evidence)
+
+To recheck a live game, extract its original archive and run `python live.py /path/to/extraction --measure scorecard.json` from this directory with NumPy and Pillow installed. To reconstruct the film, pass `film.py` the extracted Mac `cameras/trial` directory, `mac-hop-trace.json`, `mac-crossing.json`, `mac.json` and an output MP4. The crop digest is checked before each magnified picture is drawn. [15-second replay](../../../../../media/practice-demos/traffic-history/hop-evidence.mp4) · [Measured crop trace](mac-hop-trace.json)
