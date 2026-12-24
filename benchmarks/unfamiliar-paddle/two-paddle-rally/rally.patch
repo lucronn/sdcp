@@ -1,0 +1,139 @@
+--- a/agent.py
++++ b/agent.py
+@@ -6856,3 +6856,7 @@
+-        from paddle import PaddlePlayer, paddle_controls
+-        binding = paddle_controls(controls, goal)
+-        self.paddle = PaddlePlayer(binding) if binding else None
++        from paddle import PaddlePlayer, RallyPlayer, paddle_controls, rally_bindings
++        rally = rally_bindings(controls, goal)
++        if rally is None:
++            binding = paddle_controls(controls, goal)
++            self.paddle = PaddlePlayer(binding) if binding else None
++        else:
++            self.paddle = RallyPlayer(rally)
+--- a/paddle.py
++++ b/paddle.py
+@@ -84,6 +84 @@
+-def court_picture(jpeg, side, thumbnail, boxes, *, enclosed=False, reader=None):
+-    gray = thumbnail(jpeg, 400).convert("L")
+-    if side in ("left", "right"):
+-        gray = gray.transpose(Image.Transpose.TRANSPOSE)
+-    if side in ("left", "top"):
+-        gray = gray.transpose(Image.Transpose.FLIP_TOP_BOTTOM)
++def court_shapes(gray, boxes, reader):
+@@ -110,0 +106,10 @@
++    return paddles, balls
++
++
++def court_picture(jpeg, side, thumbnail, boxes, *, enclosed=False, reader=None):
++    gray = thumbnail(jpeg, 400).convert("L")
++    if side in ("left", "right"):
++        gray = gray.transpose(Image.Transpose.TRANSPOSE)
++    if side in ("left", "top"):
++        gray = gray.transpose(Image.Transpose.FLIP_TOP_BOTTOM)
++    paddles, balls = court_shapes(gray, boxes, reader)
+@@ -464,0 +470,104 @@
++
++
++def rally_bindings(controls, goal):
++    """Recognize separate control clauses only when asked to operate both ends."""
++    if not (re.search(r"\bboth (?:the )?paddles\b", goal.lower())
++            and re.search(r"\bball\b", goal.lower())):
++        return None
++    bindings = {}
++    for clause in re.split(r"[.;\n]", controls.lower()):
++        sides = re.findall(r"\b(left|right) paddle\b", clause)
++        if not sides:
++            continue
++        if len(sides) != 1 or sides[0] in bindings or re.search(r"\b(?:not|never|opponent)\b", clause):
++            return {}
++        arrows = bool(re.search(r"\bup (?:and|/) down arrow", clause))
++        letters = re.search(r"\b([a-z])\s+(?:and|/)\s+([a-z])\b", clause)
++        if arrows == bool(letters):
++            return {}
++        if letters and not re.search(r"\bup and down\b", clause):
++            return {}
++        bindings[sides[0]] = ("ArrowUp", "ArrowDown") if arrows else letters.groups()
++    keys = [key for pair in bindings.values() for key in pair]
++    return bindings if len(bindings) == 2 and len(set(keys)) == 4 else {}
++
++
++class RallyPlayer:
++    def __init__(self, bindings):
++        from change_scan import ContrastOutline, contrast_reader
++        native = contrast_reader()
++        self.outline = ContrastOutline(native) if native else None
++        self.bindings = bindings
++        self.pulse = None
++        self.speed = {}
++
++    def picture(self, jpeg, thumbnail, boxes):
++        gray = thumbnail(jpeg, 400).convert("L").transpose(Image.Transpose.TRANSPOSE)
++        guards, balls = court_shapes(gray, boxes, self.outline)
++        pairs = [(left, right) for left in guards for right in guards
++                 if left.y < gray.height * 0.3 and right.y > gray.height * 0.7
++                 and abs(left.width - right.width) <= 3 and abs(left.height - right.height) <= 2]
++        return gray, (pairs[0] if len(pairs) == 1 else None), balls
++
++    def decide(self, obs, thumbnail, boxes):
++        held = set((getattr(obs, "held", None) or {}).get("keys") or ())
++        idle = ("wait", {"release_inputs": True, "duration_ms": 1}) if held else ("skip", {})
++        history = [(t, pic) for t, pic in obs.frames or ()
++                   if 0.035 <= obs.elapsed_s - t <= 0.17 and pic != obs.image]
++        if not self.bindings or not history:
++            self.pulse = None
++            return idle
++        stamp, previous = min(history, key=lambda row: abs(obs.elapsed_s - row[0] - 0.10))
++        old_gray, old_guards, old_balls = self.picture(previous, thumbnail, boxes)
++        gray, guards, balls = self.picture(obs.image, thumbnail, boxes)
++        if not guards or not old_guards or gray.size != old_gray.size or any(
++            abs(a.y - b.y) > 2 for a, b in zip(guards, old_guards)
++        ):
++            self.pulse = None
++            return idle
++        receipt = obs.last_action or {}
++        if self.pulse:
++            index, center, direction, duration, frame = self.pulse
++            moved = direction * (guards[index].x - center)
++            if (receipt.get("ok") and receipt.get("tool") == "hold_keys" and
++                    not receipt.get("dropped") and not receipt.get("replaced") and
++                    frame < obs.frame and 1.5 <= moved <= guards[index].width * 4):
++                measured = moved / duration
++                self.speed[index] = (measured + self.speed.get(index, measured)) / 2
++            self.pulse = None
++        toward_right = moving_ball(old_balls, balls, guards[1], gray.size)
++        toward_left = moving_ball(old_balls, balls, guards[1], gray.size, departing=True)
++        if bool(toward_right) == bool(toward_left):
++            return idle
++        a, b = toward_right or toward_left
++        index = int(bool(toward_right))
++        guard = guards[index]
++        direction = 1 if index else -1
++        remaining = direction * (guard.y - b.y) - (guard.height + b.height) / 2
++        if remaining <= 0 or not guards[0].y < b.y < guards[1].y:
++            return idle
++        # Read the strip on the playable side of the receiving paddle.
++        if index:
++            low, high = side_limits(gray, guard)
++        else:
++            mirrored = Shape(guard.x, gray.height - 1 - guard.y, guard.width, guard.height)
++            low, high = side_limits(gray.transpose(Image.Transpose.FLIP_TOP_BOTTOM), mirrored)
++        low += b.width / 2
++        high -= b.width / 2
++        span = high - low
++        if span <= guard.width or not low <= b.x <= high:
++            return idle
++        distance = b.x - low + (b.x - a.x) * remaining / abs(b.y - a.y)
++        target = low + span - abs(distance % (2 * span) - span)
++        error = target - guard.x
++        if abs(error) <= 0.22 * guard.width:
++            return idle
++        fps, grid = obs.info.get("fps", 20), obs.info.get("grid_frames", 4)
++        if fps <= 0 or grid < 2:
++            return idle
++        speed = self.speed.get(index, guard.width * 3)
++        frames = max(1, min(grid - 1, round(abs(error) / speed * fps)))
++        duration = round(frames * 1000 / fps)
++        self.pulse = index, guard.x, (1 if error > 0 else -1), duration / 1000, obs.frame
++        keys = self.bindings["right" if index else "left"]
++        return "hold_keys", {"keys": [keys[error > 0]], "duration_ms": duration}

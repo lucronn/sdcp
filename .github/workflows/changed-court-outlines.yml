@@ -5,7 +5,7 @@ on:
       study:
         type: choice
         description: Court reader to rebuild and compare
-        options: [outlines, scanlines, stock, mouse-control]
+        options: [outlines, scanlines, stock, mouse-control, rally]
         default: outlines
 permissions:
   contents: read
@@ -47,6 +47,7 @@ jobs:
           if [ "$STUDY" = scanlines ]; then runner=benchmarks/unfamiliar-paddle/changed-outlines/rail-scanlines/hosted_scanlines.py; fi
           if [ "$STUDY" = stock ]; then runner=benchmarks/unfamiliar-paddle/changed-outlines/rail-scanlines/stock.py; fi
           if [ "$STUDY" = mouse-control ]; then runner=benchmarks/unfamiliar-paddle/changed-outlines/rail-scanlines/mouse_control.py; fi
+          if [ "$STUDY" = rally ]; then runner=benchmarks/unfamiliar-paddle/two-paddle-rally/hosted.py; fi
           python -u "$runner" "$RUNNER_TEMP/changed-outlines"
       - uses: actions/upload-artifact@v6
         if: always()

@@ -1,0 +1,5 @@
+# Can one player keep both ends of Pong in play?
+
+Play the unmodified external Pong HTML through its practice gateway. Give both notebooks the same public brief to operate the two paddles with the game's documented controls. Freeze the selected notebook, the candidate and two layouts before play. At 800×600 and 960×680 collect 60 game seconds each. Require both sides to return the ball in the same rally, at least four consecutive alternating photographed returns including one more than the parent, and all 299 organizer replies at both sizes. A passage outside either paddle ends a rally. Verify exact opening pictures for each pair. Keep first attempts. Report any failed threshold. This experiment does not select a new contest default or measure a ranked score.
+
+Use dates 2028-04-19 and 2028-04-20, seed salt `two-paddle-rally`, respectively. The original point of comparison is the five-rail-rows notebook `3bb2b928eaef0df794cebb05faedb4c5031de5067b63680ff3520e66c85ef502`. Record both frozen notebooks before the first play.
