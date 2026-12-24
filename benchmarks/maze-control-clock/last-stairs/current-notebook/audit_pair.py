@@ -11,8 +11,8 @@ sys.path.insert(0, str(HERE.parent / "two-flowers"))
 from check import compare, first_settled_walls, read, rows_by_frame, shared_score
 
 
-def audit(stages, games, board):
-    identities = read(HERE / "builds.json")
+def audit(stages, games, board, *, builds=HERE / "builds.json"):
+    identities = read(builds)
     schedule = read(HERE / "schedule.json")
     expected = schedule["boards"][board]
     for role, folder in (("release", "released"), ("trial", "trial")):
@@ -99,9 +99,10 @@ if __name__ == "__main__":
     parser.add_argument("games", type=Path)
     parser.add_argument("board")
     parser.add_argument("output", type=Path)
+    parser.add_argument("--builds", type=Path, default=HERE / "builds.json")
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
-    result = audit(args.stages.resolve(), args.games.resolve(), args.board)
+    result = audit(args.stages.resolve(), args.games.resolve(), args.board, builds=args.builds)
     if args.check:
         assert result == read(args.output)
     else:

@@ -21,7 +21,7 @@ def picture_names(folder):
     return {key + ".jpg" for key in keys}
 
 
-def pack(baseline, trial, output):
+def pack(baseline, trial, output, *, folder_name="january-trial"):
     names = picture_names(trial)
     images = trial / "decision-pictures"
     if {p.name for p in images.iterdir()} != names:
@@ -29,7 +29,7 @@ def pack(baseline, trial, output):
     shared = 0
     with TemporaryDirectory(dir=output.parent) as temp:
         root = Path(temp)
-        delta = root / "january-trial"
+        delta = root / folder_name
         extra = delta / "decision-pictures"
         extra.mkdir(parents=True)
         for name in RECEIPTS:
@@ -46,7 +46,7 @@ def pack(baseline, trial, output):
             else:
                 shutil.copyfile(picture, extra / name)
         packed = root / "camera.tar.zst"
-        subprocess.run(["tar", "--zstd", "-cf", packed, "-C", root, "january-trial"], check=True)
+        subprocess.run(["tar", "--zstd", "-cf", packed, "-C", root, folder_name], check=True)
         packed.replace(output)
     return {"referenced": len(names), "shared": shared, "new": len(names) - shared,
             "bytes": output.stat().st_size, "sha256": digest(output)}

@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Four seconds changed the winner on the October maze
+
+At 116 seconds, the player that rushed upstairs led **285–266**. Both games stopped early in the original test. When the current contest notebook played the full two minutes on the same October board, it picked up one more flower, took the stairs at 117 seconds and reached **300**. The stair-first player peaked at **285**. Both completed all 599 decisions. [Watch the 26-second replay](benchmarks/maze-control-clock/last-stairs/current-notebook/one-more-flower.mp4#t=0.1) · [Scores on the original game pictures](benchmarks/maze-control-clock/last-stairs/current-notebook/mac-october.json) · [Next maze tests](https://github.com/lucronn/sdcp/issues/181)
+
 ## The racer made the same decisions with less CPU time
 
 The score digits and fuel refills are both blue. On eight recorded races, the driver could rule out a refill under the digits on 4,768 of 4,772 checks. Skipping the full search in those cases cut the CPU time for all 4,792 decisions by **3.1% on an Apple M4** and **3.6% on Ubuntu x86-64**. Every steering decision and every refill mask matched the original. [Watch the 27-second comparison](benchmarks/racing-health/score-strip-shortcut/reading-the-score.mp4#t=0.1) · [Timing on both hosts](benchmarks/racing-health/score-strip-shortcut/)

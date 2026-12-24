@@ -1,0 +1,50 @@
+--- a/agent.py
++++ b/agent.py
+@@ -2252,10 +2252,33 @@
+             if flowers == 2:
+                 return True
+     return False
+
+
++def affordable_flower_exit(cells, passages, player, stairs, proposed, charge, frame_budget, grid):
++    """Keep a harvest step when its walking route can still finish at the stairs."""
++    landing = next((dest for dest, arrow in passages[player] if arrow == proposed), None)
++    if landing is None or landing == stairs or 'f' not in cells:
++        return False
++    approach_board = list(cells)
++    approach_board[stairs] = '#'
++    approach = dungeon_routes(approach_board, player)
++    after_step = dungeon_routes(approach_board, landing)
++    from_stairs = dungeon_routes(cells, stairs)
++    for tile, item in enumerate(cells):
++        if item != 'f' or tile not in approach or tile not in after_step or tile not in from_stairs:
++            continue
++        walk = approach[tile][0]
++        if after_step[tile][0] + 1 != walk:
++            continue
++        # Allow one extra walking step for contact with the moving flower.
++        steps = walk + from_stairs[tile][0] + 1
++        if charge > steps and (2 * steps + 1) * grid <= frame_budget:
++            return True
++    return False
++
++
+ def deadline_stair_step(info, cells, player, stairs, hud, proposed):
+     """Bank the next floor when a visible walk fits on the remaining game clock."""
+     remaining = info.get('remaining_s')
+     if (type(remaining) not in (int, float) or not 0 < remaining <= 5
+             or info.get('fps') != 20 or info.get('grid_frames') != 4 or proposed not in DUNGEON_KEYS):
+@@ -2286,10 +2309,13 @@
+             if key == proposed:
+                 return proposed
+             shortest.append(key)
+     if shortest and 2 * floor > food and two_flowers_ahead(
+             cells, passages, player, proposed, charge, frame_budget, grid):
++        return proposed
++    if shortest and affordable_flower_exit(
++            cells, passages, player, stairs, proposed, charge, frame_budget, grid):
+         return proposed
+     return shortest[0] if shortest else proposed
+
+
+ def bank_retry_stairs(cells, player, stairs, charge, proposed):
