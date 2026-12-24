@@ -41,6 +41,14 @@ jobs:
           pkg-config --exists libjpeg || sudo apt-get install -y libjpeg-dev
       - name: Play both notebooks and check their cameras
         run: python -u benchmarks/maze-control-clock/last-stairs/current-notebook/linux.py "$RUNNER_TEMP/current" "${{ matrix.board }}"
+      - name: Retain a partial game if either capture failed before a paired archive existed
+        if: failure()
+        run: |
+          root="$RUNNER_TEMP/current"
+          if [ -d "$root/games" ] && [ ! -s "$root/evidence/archive.json" ]; then
+            mkdir -p "$root/evidence"
+            tar --zstd -cf "$root/evidence/partial.tar.zst" -C "$root" games
+          fi
       - uses: actions/upload-artifact@v6
         if: always()
         with:

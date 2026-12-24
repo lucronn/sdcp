@@ -75,8 +75,9 @@ def execute(root, board):
     setup = read(HERE / "schedule.json")["boards"][board]
     games = root / "games"
     games.mkdir()
+    exits = {}
     for role in setup["order"]:
-        subprocess.run(
+        capture = subprocess.run(
             [
                 sys.executable,
                 "-u",
@@ -90,8 +91,21 @@ def execute(root, board):
                 "--practice-date",
                 setup["date"],
             ],
-            check=True,
+            check=False,
         )
+        exits[role] = capture.returncode
+        folder = games / (board + "-" + role)
+        if capture.returncode and not all(
+            (folder / name).is_file()
+            for name in (
+                "practice.json",
+                "gga_run_details.json",
+                "submission.parquet",
+                "turns.jsonl",
+                "last-pair.json",
+            )
+        ):
+            capture.check_returncode()
     dest = root / "evidence"
     dest.mkdir()
     asset = pack_pair(games, board, dest / ("linux-" + board + ".tar.zst"))
@@ -103,6 +117,7 @@ def execute(root, board):
                 "machine": platform.machine(),
                 "run": os.getenv("GITHUB_RUN_ID"),
                 "order": setup["order"],
+                "capture_exit_codes": exits,
                 "stage": read(root / "released/stage.json"),
             },
             indent=2,
