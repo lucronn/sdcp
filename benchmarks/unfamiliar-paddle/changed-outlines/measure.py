@@ -1,13 +1,17 @@
 """Compare the selected and candidate players on the same three archived court cameras."""
 import argparse
 from collections import Counter
+from contextlib import ExitStack
 from hashlib import sha256
 from io import BytesIO
 import json
+import lzma
 from pathlib import Path
 from statistics import median
+import shutil
 import subprocess
 import sys
+from tempfile import TemporaryFile
 from time import thread_time_ns
 from unittest.mock import patch
 import tarfile
@@ -34,7 +38,16 @@ def source_path(source, kit):
 def packets(recording):
     from gga.protocol import Observation, tools
 
-    with tarfile.open(recording) as archive:
+    with ExitStack() as files:
+        if recording.suffix == ".xz":
+            # JPEG lookups revisit tar members. Decompress once, outside the participant clock.
+            raw = files.enter_context(TemporaryFile())
+            with lzma.open(recording, "rb") as packed:
+                shutil.copyfileobj(packed, raw)
+            raw.seek(0)
+            archive = files.enter_context(tarfile.open(fileobj=raw))
+        else:
+            archive = files.enter_context(tarfile.open(recording))
         def member(name):
             return archive.extractfile(name).read()
 
