@@ -6,7 +6,7 @@ on:
         description: Crossing notebook to verify
         default: monochrome
         type: choice
-        options: [monochrome, four-frogs-stock, river-edges, fast-steering, packed-motion, packed-onward, traffic-history, hop-region, deferred-camera, replay-memory, maze-walls-stock, maze-result-stock, maze-turn-stock, maze-nearer-stock, maze-return-stock, maze-floor-range, maze-floor-crop, maze-joined-stock, maze-opening-bounds, maze-sloping-stock, maze-repeat-stock, maze-side-floor-stock, maze-junction-stock]
+        options: [river-clock, monochrome, four-frogs-stock, river-edges, fast-steering, packed-motion, packed-onward, traffic-history, hop-region, deferred-camera, replay-memory, maze-walls-stock, maze-result-stock, maze-turn-stock, maze-nearer-stock, maze-return-stock, maze-floor-range, maze-floor-crop, maze-joined-stock, maze-opening-bounds, maze-sloping-stock, maze-repeat-stock, maze-side-floor-stock, maze-junction-stock]
 permissions:
   contents: read
 jobs:
@@ -14,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        case: ${{ fromJSON(inputs.study == 'hop-region' && '["motion","stock","history-live"]' || inputs.study == 'traffic-history' && '["motion"]' || inputs.study == 'replay-memory' && '["memory"]' || inputs.study == 'maze-opening-bounds' && '["stock","opening-a","opening-b","opening-c"]' || startsWith(inputs.study, 'maze-floor-') && '["stock","depth-a","depth-b"]' || (inputs.study == 'packed-motion' || inputs.study == 'deferred-camera') && '["a","b","stock","motion"]' || endsWith(inputs.study, '-stock') && '["stock"]' || '["a","b","stock"]') }}
+        case: ${{ fromJSON(inputs.study == 'river-clock' && '["clock-release","clock-trial"]' || inputs.study == 'hop-region' && '["motion","stock","history-live"]' || inputs.study == 'traffic-history' && '["motion"]' || inputs.study == 'replay-memory' && '["memory"]' || inputs.study == 'maze-opening-bounds' && '["stock","opening-a","opening-b","opening-c"]' || startsWith(inputs.study, 'maze-floor-') && '["stock","depth-a","depth-b"]' || (inputs.study == 'packed-motion' || inputs.study == 'deferred-camera') && '["a","b","stock","motion"]' || endsWith(inputs.study, '-stock') && '["stock"]' || '["a","b","stock"]') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
@@ -77,6 +77,9 @@ jobs:
       - name: Measure the lane reader on the three original color-game cameras
         if: matrix.case == 'motion'
         run: python benchmarks/moving-lanes/transfer/packed-motion/linux.py "$RUNNER_TEMP/crossing" --study "$GITHUB_WORKSPACE/$STUDY_DIR"
+      - name: Play the full July river on its original clock
+        if: startsWith(matrix.case, 'clock-')
+        run: python benchmarks/moving-lanes/transfer/decision-clock/full_game.py "$RUNNER_TEMP/crossing" "${CASE#clock-}"
       - name: Play the registered colorful crossing course
         if: matrix.case == 'history-live'
         run: python "$STUDY_DIR/live.py" "$RUNNER_TEMP/crossing"

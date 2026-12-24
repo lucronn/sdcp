@@ -1,0 +1,76 @@
+--- a/moving_lanes.py
++++ b/moving_lanes.py
+@@ -232,6 +232,64 @@
+     return max(paths, key=lambda path: path[2])[3]
+ 
+ 
++def timed_river_move(board, lanes, turn, delay, uncertainty, previous):
++    """Change the first move only when a single-slot wait opens an earlier complete crossing."""
++    if (not 0 < board.row < board.divider or not board.goals or lanes[0].kind != 'goal'
++            or not 0 < delay < 2*turn or not 0 <= uncertainty < turn
++            or any(lane.kind != 'water' or not lane.spans for lane in lanes[1:board.row+1])):
++        return previous
++    pitch = board.pitch
++    limit = 10
++    if 2 * board.row >= limit:
++        return previous
++    wait = (0, 0)
++    moves = ((-1,0), wait, (0,-1), (0,1))
++    # Keep the first action and the old-clock alternatives distinct. A path can
++    # run on the old clock precisely when all of its hops begin on even slots.
++    paths = [{} for _ in range(limit+1)]
++    paths[0][board.row, board.x, None, True] = float('inf')
++    for tick, current in enumerate(paths):
++        arrivals = [(first, aligned, margin) for (row, _, first, aligned), margin in current.items() if row == 0]
++        if arrivals:
++            if any(aligned or first == previous for first, aligned, _ in arrivals):
++                return previous
++            return max(arrivals, key=lambda item:item[2])[0]
++        start = tick * turn
++        for (row, x, first, aligned), margin in current.items():
++            home = lanes[row]
++            support = home.clearance(x, start, start) - .15*pitch
++            if support < 0:
++                continue
++            for move in moves:
++                dy, dx = move
++                dest = row + dy
++                waiting = move == wait
++                due = tick + (1 if waiting else 2)
++                if due + 2*dest > limit:
++                    continue
++                lane = lanes[dest]
++                if waiting:
++                    landing = final = x + home.speed*turn
++                    clearance = support
++                else:
++                    landing = x + home.speed*delay + dx*pitch
++                    contact = start + delay
++                    final = landing + lane.speed*(2*turn-delay)
++                    minimum = pitch * (.16 if dest == 0 else .15)
++                    # A slightly early or late contact changes relative position
++                    # by the difference between the two measured surface speeds.
++                    clearance = lane.clearance(landing, contact, contact) - minimum
++                    clearance -= abs(home.speed - lane.speed) * uncertainty
++                edge = min(x, landing, final, board.width-x, board.width-landing, board.width-final) - .48*pitch
++                worst = min(margin, support, clearance, edge)
++                if worst < 0:
++                    continue
++                key = (dest, round(final, 6), move if first is None else first,
++                       aligned and (waiting or tick % 2 == 0))
++                paths[due][key] = max(worst, paths[due].get(key, -1))
++    return previous
++
++
+ def road_to_pavement(board, lanes, turn, delay, camera_frame, partial=True):
+     """Prefer a complete road passage, or a safe approach within the visible traffic."""
+     if board.row <= board.divider:
+@@ -717,6 +775,8 @@
+             direction = next_hop(board, lanes, step, delay, uncertainty,
+                                  aim_for_opening=occupied and board.row <= board.divider,
+                                  sample_time=seconds if self.painted else 0.)
++            if self.painted and self.clock.samples:
++                direction = timed_river_move(board, lanes, turn/fps, delay, uncertainty, direction)
+         if direction in self.keys:
+             if self.painted:
+                 self.last_hop = obs.elapsed_s
