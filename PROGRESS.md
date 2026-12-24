@@ -4,9 +4,9 @@
 
 ## Where the log ends under the frog
 
-The frog covered 18 columns at the end of a moving log. I lined up four earlier pictures with the log still visible in the current one. Sixteen columns had matching evidence of support. Two stayed unknown. [Inspect the two camera pictures](benchmarks/moving-lanes/transfer/departure-window/hidden-log.png) · [Check each measured column](benchmarks/moving-lanes/transfer/departure-window/strip-june.json)
+The frog covered the end of the log it was riding. I lined up four earlier pictures and recovered 16 of the 18 hidden columns. Then I covered **1,372 visible patches** on three fresh courses to check the reader against the originals. It reported **24,106 correct samples**, left 590 unknown and made zero incorrect calls. The same reader struggled with scrolling desktop text. Only one moving patch qualified there. Three of its five reported ink samples were wrong. [Watch the 21-second comparison](media/practice-demos/hidden-log/previous-pictures.mp4) · [Inspect the measurements and desktop failure](benchmarks/moving-lanes/transfer/departure-window/)
 
-On the known June course, both players saw the same first 512 pictures. At 25.6 seconds the released player jumped and the new jump planner waited. The release got **two frogs home** and lost. The revision got **five home** and won. Both made all 449 decisions. The hidden-strip reader is a separate observation experiment. [See both finish screens](benchmarks/moving-lanes/transfer/departure-window/june-endings.png) · [Compare the two players and their original inputs](benchmarks/moving-lanes/transfer/departure-window/)
+In separate live games I changed how the player chooses its departure from the log. It measures the whole frog and tests whether waiting or stepping sideways would let it fit the opening. On three courses registered before play, frogs home went from **0 to 2**, **1 to 1** and **1 to 4**. On the known course the release lost with two frogs home and the revision won with five. Every pair saw identical pictures up to its first changed control. [See all eight final screens](benchmarks/moving-lanes/transfer/departure-window/outcomes.png) · [Check the inputs, seeds and counts](benchmarks/moving-lanes/transfer/departure-window/results.json)
 
 ## Loading the text reader while the editor is quiet
 

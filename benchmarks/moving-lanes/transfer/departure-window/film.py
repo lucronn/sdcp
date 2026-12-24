@@ -64,7 +64,7 @@ def historical(source,observation,tick,freeze):
     return im
 
 
-def main(root, output):
+def main(root, output, scorecard=None):
     older = camera(root/'history/cameras/trial')
     observation = json.loads((HERE/'strip-june.json').read_bytes())
     if output.suffix == '.png':
@@ -113,14 +113,37 @@ def main(root, output):
 
     def outcomes():
         im,d=page('Did the player get more frogs home?', '90 seconds each  /  Same starting course for each pair')
-        text(d,455,188,'Released player',27)
-        text(d,836,188,'New jump timing',27)
+        text(d,238,177,'Released player',27)
+        text(d,765,177,'New jump timing',27)
         for i,(name,case) in enumerate(scores['courses'].items()):
-            y=260+i*75
-            text(d,50,y,name.title()+('  (known)' if name=='june' else ''),30)
-            for x,role in zip((465,846),ROLES):
-                text(d,x,y,f"{len(case[role]['occupied_bays'])} / 5",33,INK,True)
+            y=237+i*87
+            text(d,48,y+12,name.title(),28)
+            if name=='june':
+                text(d,48,y+46,'Known course',16,MUTED)
+            for x,role in zip((238,765),ROLES):
+                run=case[role]
+                picture=raster(root/name/'cameras'/role/'pictures',run['last_jpeg'])
+                strip=picture.crop((0,0,860,112)).resize((412,54),Image.Resampling.LANCZOS)
+                im.paste(strip,(x,y))
+                text(d,x+423,y+14,f"{len(run['occupied_bays'])}/5",25,INK,True)
         text(d,50,612,'The hidden-strip reader was evaluated separately from these players.',23,MUTED)
+        return im
+
+    january = scores['courses']['january']
+    start = january['comparison']['inputs']['first_changed']
+    cameras = {r:camera(root/'january/cameras'/r) for r in ROLES}
+    assert start == 244 and cameras['release'][1][start] == cameras['trial'][1][start]
+    def live(tick):
+        im,d = page('When did the two players split?', 'January  /  First fresh course  /  Live jump timing test')
+        for x,role,title in ((47,'release','Released player'),(670,'trial','New jump timing')):
+            directory,frames,actions=cameras[role]
+            # Center the close-up on the frog at the first split in the two real games.
+            view=raster(directory,frames[tick]).crop((287,6,491,140))
+            im.paste(view.resize((559,367),Image.Resampling.NEAREST),(x,219))
+            text(d,x,167,title,27,INK,True)
+            last=max(f for f in actions if f<=tick)
+            text(d,x,613,f'{tick/20:.2f} s    {actions[last]}',27,YES)
+        text(d,47,675,'Both had received the same 244 pictures when the release jumped and the revision waited.',22,MUTED)
         return im
 
     cmd=['ffmpeg','-loglevel','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s','1280x720',
@@ -137,13 +160,22 @@ def main(root, output):
         write(historical(older,observation,1148,True),76)
         write(withheld(False),52)
         write(withheld(True),76)
+        for tick in range(start-6,start+19):
+            write(live(tick),40 if tick==start else 2)
         write(outcomes(),80)
         process.stdin.close()
         if process.wait():
             raise RuntimeError('FFmpeg could not render the camera comparison')
+    if scorecard:
+        outcomes().save(scorecard)
 
 
 if __name__ == '__main__':
-    root,output = (Path(arg).resolve() for arg in sys.argv[1:])
-    sys.path.insert(0,str(root/'source'))
-    main(root,output)
+    import argparse
+    cli = argparse.ArgumentParser(description=__doc__)
+    for name in ('root','output'):
+        cli.add_argument(name,type=Path)
+    cli.add_argument('--scorecard',type=Path)
+    args=cli.parse_args()
+    sys.path.insert(0,str(args.root.resolve()/'source'))
+    main(args.root.resolve(),args.output.resolve(),args.scorecard)
