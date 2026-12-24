@@ -8,6 +8,12 @@ The Linux editor showed “orbit” at both checks. In between, it briefly showe
 
 The interactive page now runs the Linux reader **in your browser**. Pick “flint” while the editor shows “orbit”. It runs the same C code on those pixels and gives you the answer. I checked all **1,320** combinations of word and recorded frame. On the shipped dashboard, twelve repeat word checks took **12.88 ms** at the median after setup. Across 20 ordinary dashboard jobs, **0 of 86** image requests fit this small single-word shortcut. [Try a different word](https://lucronn.github.io/sdcp/word-history/#orbit-420) · [Dashboard timings and eligibility](benchmarks/desktop-demos/between-two-reads/)
 
+## The Frogger player waited a fifth of a second and won
+
+Both players had three frogs home. At **247.6 s**, on identical pictures of the same moving log, the release jumped left. The revision waited **0.20 s**, then jumped right. Its fourth frog reached home a second after that decision. The release got **Game Over with 3 of 5 frogs**. The revision kept playing and won with **5 of 5 at 409.8 s**. Both were independent ten-minute Linux games. [Watch the log and both endings](media/practice-demos/river-decision-clock/wait-on-the-log.mp4) · [Compare the actual cameras, controls and scores](benchmarks/moving-lanes/transfer/decision-clock/)
+
+The revision uses the logs’ measured speed and the frog’s observed landing time. Waiting costs one decision and a hop costs two. On the three 90-second Mac courses, both players finished with **1, 5 and 2 frogs** and made all 1,347 moves identically. The revision is an experimental notebook. [Download it and all eight original games](https://github.com/lucronn/sdcp/releases/tag/river-decision-clock)
+
 ## Can the player move again before the next picture?
 
 On the same July maze, both players collected the battery at **3.85 s**. The release waited for its next picture. The revision checked the accepted key and the visible route, then confirmed each step in the following pictures. It reached the next **five squares 0.20 s earlier** and kept that lead through three floor changes. Both scored **20** in 30 seconds. My first attempt gained the same 0.20 s and gave it back on the second square. [Watch 18 seconds side by side](media/practice-demos/refill-continuation/one-move.mp4) · [Original camera readings and controls](benchmarks/maze-refill-continuation/results.json) · [Code and timing table](benchmarks/maze-refill-continuation/)
