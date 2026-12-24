@@ -5,7 +5,7 @@ on:
       study:
         description: Registered racing experiment
         type: choice
-        options: [right-turn-clearance, sideways-before-crash, refill-reach, first-contact-on-restart, hold-the-racing-escape, two-fresh-road-turns, shorter-sideways-turns]
+        options: [right-turn-clearance, sideways-before-crash, refill-reach, first-contact-on-restart, hold-the-racing-escape, two-fresh-road-turns, shorter-sideways-turns, score-strip-shortcut]
         default: right-turn-clearance
       cases:
         description: JSON array of cases (empty runs every case in the study)
@@ -18,7 +18,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        name: ${{ fromJSON(inputs.cases || (inputs.study == 'shorter-sideways-turns' && '["control-held2","one-held2","two-held2","control-held5","one-held5","two-held5"]' || inputs.study == 'two-fresh-road-turns' && '["selected-held6","turn-held6","selected-held7","turn-held7"]' || inputs.study == 'hold-the-racing-escape' && '["left-first","up-first","left-fifth","up-fifth","selected-target","selected-clean","camera-target","camera-clean"]' || inputs.study == 'first-contact-on-restart' && '["control","first","fifth","escape-first","escape-fifth"]' || inputs.study == 'refill-reach' && '["control","first-leading","first-trailing","second-leading","second-trailing"]' || inputs.study == 'sideways-before-crash' && '["control","first-life","second-life"]' || '["control","life1-early","life1-double","life1-triple","life2-early","life2-double","life2-triple"]')) }}
+        name: ${{ fromJSON(inputs.cases || (inputs.study == 'score-strip-shortcut' && '["profile"]' || inputs.study == 'shorter-sideways-turns' && '["control-held2","one-held2","two-held2","control-held5","one-held5","two-held5"]' || inputs.study == 'two-fresh-road-turns' && '["selected-held6","turn-held6","selected-held7","turn-held7"]' || inputs.study == 'hold-the-racing-escape' && '["left-first","up-first","left-fifth","up-fifth","selected-target","selected-clean","camera-target","camera-clean"]' || inputs.study == 'first-contact-on-restart' && '["control","first","fifth","escape-first","escape-fifth"]' || inputs.study == 'refill-reach' && '["control","first-leading","first-trailing","second-leading","second-trailing"]' || inputs.study == 'sideways-before-crash' && '["control","first-life","second-life"]' || '["control","life1-early","life1-double","life1-triple","life2-early","life2-double","life2-triple"]')) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 23
     steps:
@@ -35,6 +35,9 @@ jobs:
             /benchmarks/racing-health/sideways-before-crash/
             /benchmarks/racing-health/refill-reach/
             /benchmarks/racing-health/shorter-sideways-turns/
+            /benchmarks/racing-health/score-strip-shortcut/
+            /benchmarks/racing-health/shorter-sideways-driver/results.json
+            /benchmarks/racing-health/shorter-sideways-driver/archives.json
             /benchmarks/racing-health/two-fresh-road-turns/
             /benchmarks/racing-health/hold-the-racing-escape/
             /benchmarks/racing-health/first-contact-on-restart/
@@ -63,7 +66,7 @@ jobs:
         run: |
           runner=experiment.py
           if [ "$STUDY" = right-turn-clearance ]; then runner=race.py; fi
-          if [ "$STUDY/$CASE" = two-fresh-road-turns/profile-search ]; then
+          if [ "$STUDY/$CASE" = two-fresh-road-turns/profile-search ] || [ "$STUDY/$CASE" = score-strip-shortcut/profile ]; then
             python -u "benchmarks/racing-health/$STUDY/linux_replay.py" "$RUNNER_TEMP/recording"
           else
             python -u "benchmarks/racing-health/$STUDY/$runner" "$RUNNER_TEMP/recording" "$CASE"

@@ -1,0 +1,15 @@
+--- a/agent.py
++++ b/agent.py
+@@ -1352,0 +1353,10 @@
++    result = blue.copy()
++    if blue.mode == 'L' and blue.size == (TRACK_SIZE, TRACK_SIZE):
++        # A retained pixel needs a five-by-five bright interior within these
++        # 64 columns. Cross-row runs can only add candidates for the full reader.
++        bits = int.from_bytes(neighborhood.convert('1', dither=Image.Dither.NONE).tobytes(), 'big')
++        horizontal = bits & (bits >> 1) & (bits >> 2) & (bits >> 3) & (bits >> 4)
++        if not (horizontal & (horizontal >> 64) & (horizontal >> 128) &
++                (horizontal >> 192) & (horizontal >> 256)):
++            result.paste(0, strip)
++            return result
+@@ -1354 +1363,0 @@
+-    result = blue.copy()
