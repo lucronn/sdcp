@@ -69,6 +69,10 @@ def camera_turns(folder, steps, serialize):
                 raise ValueError(f"Restored organizer request differs at frame {frame}")
             if obs["last_action"] != turn["previous"] or turn.get("agent_error"):
                 raise ValueError(f"Original action receipt differs at frame {frame}")
+            if camera["info"] is not None and camera["info"] != obs["info"]:
+                raise ValueError(
+                    f"Opening camera and organizer description differ at frame {frame}"
+                )
             yield turn, context, obs, tools, request
 
 

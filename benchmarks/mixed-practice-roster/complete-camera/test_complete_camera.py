@@ -9,7 +9,7 @@ import unittest
 
 from kaggle_evaluation.core.relay import Client
 
-sys.path.append(str(Path(__file__).resolve().parents[1]))
+sys.path.append(str(Path(__file__).resolve().parents[2] / "unfamiliar-paddle"))
 from camera_replay import camera_turns
 from play import PictureRecorder
 

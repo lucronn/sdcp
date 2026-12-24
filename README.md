@@ -10,6 +10,8 @@ Running practice locally? [Sync your workspace to the selected notebook](benchma
 
 ## What changed inside SDCP?
 
+**The practice camera can reproduce the input queue the player saw.** On the same race, clearing that queue reproduced 115 of 149 steering decisions. Keeping it reproduced all 149. A full eight-game notebook replay matched 1,192 controls in 5.8 seconds. [Watch the first different decision](https://lucronn.github.io/sdcp/#replay-9e2986b03922064c) · [Camera and measurements](benchmarks/mixed-practice-roster/complete-camera/)
+
 **The warehouse player checks whether a wall moved before measuring the grid again.** On recorded four-crate games it used 43% less CPU on Mac and 41% less on Ubuntu through the winning push. On fresh boards three pairs matched every move. The earlier player missed one turn in the fourth. [Watch the exact pixels](https://lucronn.github.io/sdcp/#replay-558e628a60ebd59d) · [Measurements and code](benchmarks/crate-pushing/wall-scanlines/)
 
 **Both practice cameras now take 49.5% less space together.** The recorder reuses a matching JPEG after checking its exact bytes. All eight recordings remained readable after the reference copy was removed. [Watch the two players and the disk measurement](https://lucronn.github.io/sdcp/#replay-e1d65d1f7d783a3b) · [Reproduce the measurements](benchmarks/mixed-practice-roster/)

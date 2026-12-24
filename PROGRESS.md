@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Replaying the steering the notebook actually saw
+
+I replayed a race through the same notebook. Clearing just the scheduled steering changed 34 of its 149 decisions. Saving the organizer’s queued inputs restored **all 149**. The full eight-game Mac circuit took **371.5 s** live and **5.8 s** to replay all **1,192** controls. [Watch the first steering difference](media/practice-demos/mixed-camera-replay/same-picture-different-steering.mp4) · [Compare both inputs and the timing](benchmarks/mixed-practice-roster/complete-camera/)
+
+The Linux player missed one turn. The organizer supplied the four earlier pictures on its next call, and the recorder kept all 596 pictures plus the 148 actual replies. Beside the Mac JPEGs, the extra replay data took **1.18 MB**, down from **94.74 MB** for a compressed copy of every request. [Native Linux clocks](benchmarks/mixed-practice-roster/complete-camera/coverage-ubuntu.json) · [Disk measurements](benchmarks/mixed-practice-roster/complete-camera/storage-mac.json) · [Issue 217](https://github.com/lucronn/sdcp/issues/217)
+
 ## Measuring the walls after a crate moves
 
 The warehouse player used to locate every wall again when a single crate moved. I changed it to check the rows and columns the wall finder uses. It reuses coordinates only when those pixels still give the same answer. Through the winning push on a recorded four-crate game, player CPU fell **43% on Mac and 41% on Ubuntu**. The player still finished at five seconds on the game clock. [Watch the wall samples beside the original camera](media/practice-demos/warehouse-wall-scanlines/measuring-the-walls.mp4) · [Compare every timing and the implementation](benchmarks/crate-pushing/wall-scanlines/)

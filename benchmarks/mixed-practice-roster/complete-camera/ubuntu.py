@@ -2,6 +2,7 @@
 
 from hashlib import sha256
 import json
+import os
 from pathlib import Path
 from runpy import run_path
 import subprocess
@@ -24,6 +25,11 @@ def measure(root):
     ](package, notebook_release=pins)
     source, kit, book = (package / s for s in ("source", "kit", "sdcp-contest.ipynb"))
     assert sha256(book.read_bytes()).hexdigest() == pins["notebook"]
+    subprocess.run(
+        [sys.executable, "-m", "unittest", "discover", "-s", HERE, "-p", "test_*.py"],
+        env={**os.environ, "PYTHONPATH": str(kit)},
+        check=True,
+    )
     live = root / "camera"
     scripts = BENCH / "unfamiliar-paddle"
     start = monotonic()
