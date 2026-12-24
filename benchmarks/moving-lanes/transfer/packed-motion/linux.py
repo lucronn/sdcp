@@ -47,6 +47,9 @@ def run(root, study=HERE):
     }
     if study != HERE:
         commands = {"timing.json": [study / "timings.py", source, staged / "kit", originals, "--candidate", trial]}
+    if study == HERE.parent / "traffic-history/hop-region":
+        for course in ("may", "july", "august"):
+            commands["pixels-" + course + ".json"] = [study / "hop_pixels.py", trial, staged / "kit", originals, course]
     for name, command in commands.items():
         with (evidence / name).open("wb") as output:
             subprocess.run([sys.executable, *command], stdout=output, check=True)
@@ -61,6 +64,6 @@ if __name__ == "__main__":
     cli = ArgumentParser(description=__doc__)
     cli.add_argument("root", type=Path)
     cli.add_argument("--study", type=lambda value: Path(value).resolve(), default=HERE,
-                     choices=(HERE, HERE.parent / "defer-earlier-picture", HERE.parent / "traffic-history"))
+                     choices=(HERE, HERE.parent / "defer-earlier-picture", HERE.parent / "traffic-history", HERE.parent / "traffic-history/hop-region"))
     args = cli.parse_args()
     run(args.root.resolve(), args.study.resolve())
