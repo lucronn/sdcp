@@ -1,0 +1,18 @@
+--- a/agent.py
++++ b/agent.py
+@@ -6816,12 +6816,14 @@
+ 
+     def configure(self, controls, goal):
+         self.brief = controls, goal
++        self.columns = ColumnGame() if column_rules(controls, goal) else None
++        if self.columns is not None:
++            return
+         from corridor import CorridorPlayer, navigation_brief
+         self.corridor = CorridorPlayer() if navigation_brief(controls, goal) else None
+         from moving_lanes import LaneCrossing, crossing_keys
+         crossing = crossing_keys(controls, goal)
+         self.crossing = LaneCrossing(crossing) if crossing else None
+-        self.columns = ColumnGame() if column_rules(controls, goal) else None
+         role = line_role(controls, goal)
+         configure_side = role == 'O' or re.search(r'\b(?:select|choose|pick)\s+(?:x|your mark)\b', controls)
+         self.lines = (LineBoard(multiple_rounds(controls, goal), mark=role,
