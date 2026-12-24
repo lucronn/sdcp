@@ -1,0 +1,7 @@
+# Which disc cells need a new reading?
+
+Start with the selected first-matching-reader notebook. Compare the existing 42-cell scalar reader with one that reuses a median only when all sampled RGB bytes agree. A repeated JPEG can supply the same colors while the policy continues to run. Look for improvements before the last player drop as well as across 30 full seconds.
+
+Replay the archived December dashed-grid and March canvas rounds from pictured-winning-disc. Run six alternating, fresh-process pairs on each board. Time the complete SDK decision using thread CPU. Require exact colors for every measured cell, unchanged controls on every received observation, lower median active-play CPU on both boards and at least 20% lower full-round CPU on each. Also report the first reply and the separate cost of searching for moves. The latest issued drop defines the end of the active-play interval. Diagnose grid boundaries and unusual samples with a scalar fallback.
+
+Run four new independent 30-second organizer games using the same two authors and the existing course seeds. Reverse the player order between authors. Verify the actual board result, accepted drops, supplied camera pictures, controls and missing turns. Retain the earlier default if a behavior or measurement check fails. [Previous selected release](https://github.com/lucronn/sdcp/releases/tag/first-matching-reader) · [Source of the earlier camera rounds](https://github.com/lucronn/sdcp/releases/download/pictured-winning-disc/earlier-original-games.tar.zst)
