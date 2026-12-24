@@ -5,7 +5,7 @@ on:
       study:
         type: choice
         description: Court reader to rebuild and compare
-        options: [outlines, scanlines]
+        options: [outlines, scanlines, stock]
         default: outlines
 permissions:
   contents: read
@@ -27,6 +27,9 @@ jobs:
             benchmarks/racing-health/visible-cap
             benchmarks/submission-output/public-roster/hosted-linux
             benchmarks/submission-output/public-roster/owned-reader/arm-linux
+            benchmarks/crate-pushing/goal-check
+            benchmarks/submission-output/public-roster/rehearse-20261219.py
+            benchmarks/four-color-memory/sequences
             site/word-history
       - uses: actions/setup-python@v6
         with:
@@ -42,6 +45,7 @@ jobs:
         run: |
           runner=benchmarks/unfamiliar-paddle/changed-outlines/hosted.py
           if [ "$STUDY" = scanlines ]; then runner=benchmarks/unfamiliar-paddle/changed-outlines/rail-scanlines/hosted_scanlines.py; fi
+          if [ "$STUDY" = stock ]; then runner=benchmarks/unfamiliar-paddle/changed-outlines/rail-scanlines/stock.py; fi
           python -u "$runner" "$RUNNER_TEMP/changed-outlines"
       - uses: actions/upload-artifact@v6
         if: always()
