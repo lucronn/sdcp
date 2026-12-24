@@ -6,7 +6,7 @@
 
 An independent game moved all four controls **157 pixels** when the menu closed. The released player stayed on the menu. The experimental player read the button and found the colors again. On the Mac it completed **six rounds** when the game flashed the whole pattern and **seven** on a run that showed only the newest pad. [Watch the released and new players side by side](media/practice-demos/independent-memory-modes/when-the-pads-move.mp4) · [Inspect the pictured cues, clicks and code](benchmarks/four-color-memory/flash-format/independent-modes/)
 
-Two other Mac runs missed the target. One stalled on a repeated opening color after a single round. One lost four camera frames and could not be scored. The experiment stays out of the selected practice download. [Read the criteria frozen before play](benchmarks/four-color-memory/flash-format/independent-modes/registration.md) · [Follow the issue](https://github.com/lucronn/sdcp/issues/210)
+Two other Mac runs missed the target. One stalled on a repeated opening color after a single round. One lost four camera frames. On Ubuntu three runs lost the opening update, and the fourth could not read its button. The experiment stays out of the selected practice download. [Ubuntu receipts](benchmarks/four-color-memory/flash-format/independent-modes/results-ubuntu.json) · [Criteria frozen before play](benchmarks/four-color-memory/flash-format/independent-modes/registration.md) · [Follow the issue](https://github.com/lucronn/sdcp/issues/210)
 
 ## Two changes between identical screenshots
 
