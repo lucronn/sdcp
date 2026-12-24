@@ -1,0 +1,83 @@
+--- a/column_game.py
++++ b/column_game.py
+@@ -71,7 +71,7 @@
+     return possible & empty
+ 
+ 
+-def choose_column(ours, theirs, depth=6):
++def limited_column(ours, theirs, depth=6):
+     if won(ours) or won(theirs):
+         return None
+ 
+@@ -110,6 +110,71 @@
+         if score > best:
+             best, choice = score, column
+     return choice
++
++
++BOTTOM = sum(1 << (7 * x) for x in range(7))
++
++
++class SearchLimit(Exception):
++    pass
++
++
++def proven_column(ours, theirs, preferred, *, budget=6000):
++    """Improve the preferred result only when continued legal play proves it."""
++    cache = {}
++    visits = 0
++
++    def can_force(mine, other, needs_win):
++        nonlocal visits
++        key = (mine, other, needs_win)
++        if key in cache:
++            return cache[key]
++        visits += 1
++        if visits > budget:
++            raise SearchLimit
++        occupied = mine | other
++        empty = PLAYABLE ^ occupied
++        if not empty:
++            return not needs_win
++        drops = (occupied + BOTTOM) & PLAYABLE
++        if drops & threats(mine, empty):
++            return True
++        danger = threats(other, empty)
++        must_block = drops & danger
++        if must_block & (must_block - 1):
++            return False
++        # A disc immediately below their winning cell makes that cell playable.
++        safe = (must_block or drops) & ~(danger >> 1)
++        result = False
++        for column in ORDER:
++            stone = safe & COLUMNS[column]
++            if stone and not can_force(other, mine | stone, not needs_win):
++                result = True
++                break
++        cache[key] = result
++        return result
++
++    moves = legal_drops(ours | theirs)
++    preferred_move = next(move for move in moves if move[0] == preferred)
++    moves = (preferred_move,) + tuple(move for move in moves if move != preferred_move)
++    if won(ours | preferred_move[1]):
++        return preferred
++    try:
++        # Winning requires denying the opponent a draw. Drawing requires denying a win.
++        for needs_win in (True, False):
++            for column, stone in moves:
++                if not can_force(theirs, ours | stone, not needs_win):
++                    return column
++    except SearchLimit:
++        pass
++    return preferred
++
++
++def choose_column(ours, theirs, depth=6):
++    preferred = limited_column(ours, theirs, depth)
++    if preferred is None or (ours | theirs).bit_count() < 18:
++        return preferred
++    return proven_column(ours, theirs, preferred)
+ 
+ 
+ def regular_axes(centers, count, min_step, max_step):
