@@ -1,0 +1,37 @@
+--- a/agent.py
++++ b/agent.py
+@@ -581,6 +581,26 @@
+     if fringe.crop((left, top, right, bottom)).getbbox() is not None:
+         return directions
+     return (side, *directions[1:])
++
++
++def extend_corner_turn(directions, marks, player, obs, speed):
++    """Spend a second lateral tick when it clears the inside edge of an orange corner."""
++    if (len(directions) != 4 or obs.info['grid_frames'] != 4 or directions[0] not in (1, 2)
++            or tuple(directions[1:]) != (4, 4, 4) or not 0 < player[2] <= .5):
++        return directions
++    x, y = player[:2]
++    for tick in range(obs.frame, obs.frame + 4):
++        x, y = track_position_at_tick(x, y, obs.program, tick)
++    step = TRACK_SPEED if directions[0] == 2 else -TRACK_SPEED
++    if not 8 <= x + 2 * step <= 247 or y + 3 * TRACK_SPEED > 249:
++        return directions
++    ordinary_x = x + step
++    source_row = y + 3 * TRACK_SPEED - round(8 * speed)
++    for left, top, right, bottom in marks:
++        overlap = right - (ordinary_x - 8) if step > 0 else ordinary_x + 8 - left
++        if top < source_row + 8 and source_row - 8 < bottom and 0 < overlap <= abs(step):
++            return (directions[0], directions[0], 4, 4)
++    return directions
+ 
+ 
+ def racing_side_contacts(hazards, player, obs, speed, directions):
+@@ -1476,6 +1496,7 @@
+     if directions:
+         if scroll is not None and not confirmed_full and scroll.pending == scroll_speed:
+             directions = separate_descending_car(directions, scroll.squares, fringe, player, obs, scroll_speed)
++            directions = extend_corner_turn(directions, scroll.squares, player, obs, scroll_speed)
+         if not any(directions):
+             return Action('skip', {})
+         keys = ([], ['ArrowLeft'], ['ArrowRight'], ['ArrowUp'], ['ArrowDown'])
