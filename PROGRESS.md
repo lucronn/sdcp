@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## A right turn with 2.4 seconds left earned one more floor
+
+On a previously untested maze, both notebooks saw the same screen with 2.4 seconds left. The current player went up. The candidate went right and reached floor 17. Both had 24 nutrients, so the extra floor took the score from **384 to 408**. [Watch both moves](benchmarks/maze-control-clock/last-stairs/current-notebook/flower-then-stairs/early-reader/march-finish.mp4) · [Check the score and original pictures](benchmarks/maze-control-clock/last-stairs/current-notebook/flower-then-stairs/early-reader/native/first/march/scores.json)
+
+Both players answered all 599 turns. I read the original public recording twice to verify the scores. The six-board release comparison is still open. [Replay measurement](benchmarks/maze-control-clock/last-stairs/current-notebook/flower-then-stairs/early-reader/march-replay.json) · [Follow the comparison](https://github.com/lucronn/sdcp/issues/189)
+
 ## The racer kept its 670-point finish and recovered the points lost on two roads
 
 On the road where the selected driver scored 635 and crashed five times, the new driver scored **670 without crashing**. At 19.8 seconds it saw a refill eight sideways steps away and turned right. [Watch the comparison](benchmarks/racing-health/straight-refill-detour/straight-refill.mp4) · [Check the pictured path](benchmarks/racing-health/straight-refill-detour/geometry.json)
