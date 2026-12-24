@@ -23,6 +23,10 @@ Both versions played Off Line, Blarglike, Cavebots and Asteroid Capitalist in th
 
 On Ubuntu, both organizer save layouts executed all 26 notebook cells, compiled all six native helpers and produced the expected placeholder Parquet. The source archive rebuilt the tested notebook and passed 814 tests. [Package identity](package.json) · [Source suite output](installed-tests.txt) · [Notebook and rebuildable source](https://github.com/lucronn/sdcp/releases/tag/pictured-pending-shifts)
 
+## Installed practice entry
+
+I played board C again through the ordinary workspace link after selecting this release. All **299 moves**, all **299 decision pictures** and all **1,196 camera frames** matched the original candidate game. The installed player placed 13 pieces and cleared three rows. The public installer initially hit the anonymous release lookup limit. It now uses the available GitHub CLI for release metadata and falls back to public HTTP. A separate empty workspace downloaded the selected file and passed its digest check. [Game comparison](entry.json) · [Installation receipts](registry.json) · [Original camera and gateway receipt](https://github.com/lucronn/sdcp/releases/download/pictured-pending-shifts/mac-selected-c.zip) · [Download checksum](entry-archive.json)
+
 ## Reproduce the measurements
 
 Run `python verify_results.py NEW_DIRECTORY --download --check` to download the four release archives by checksum and recount the original files. Then run `python cross_host.py NEW_DIRECTORY --check` to compare Mac and Ubuntu camera bytes, decoded pictures, occupied squares and decisions. To repeat a live Ubuntu Tetris pair, run `python live_linux.py c NEW_DIRECTORY` or use board `d`. The stock runner accepts the two public release manifests; on Mac pass `--no-save-layouts`. [Live Linux runner](live_linux.py) · [Stock runner](../../../../../moving-lanes/transfer/color-reads/learned-bounds/road-margins/hosted_stock.py) · [Rebuild the source package](package.py)

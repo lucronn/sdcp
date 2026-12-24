@@ -34,6 +34,19 @@ def uploaded_asset(metadata, name, url):
     return asset
 
 
+def release_metadata(endpoint):
+    if shutil.which("gh"):
+        try:
+            return subprocess.check_output(
+                ["gh", "api", "--hostname", "github.com", endpoint],
+                timeout=45, stderr=subprocess.PIPE,
+            )
+        except (subprocess.CalledProcessError, subprocess.TimeoutExpired):
+            if os.environ.get("GH_TOKEN"):
+                raise
+    return fetch(f"https://api.github.com/{endpoint}")
+
+
 def selected_release(*, readme=None, include_source=False):
     pattern = (
         r"\[Download the selected contest notebook\]\(("
@@ -47,13 +60,7 @@ def selected_release(*, readme=None, include_source=False):
         raise ValueError("Expected one selected notebook in the public project README")
     url, tag = matches[0]
     endpoint = f"repos/{REPOSITORY}/releases/tags/{tag}"
-    if os.environ.get("GH_TOKEN") and shutil.which("gh"):
-        metadata = subprocess.check_output(
-            ["gh", "api", "--hostname", "github.com", endpoint], timeout=45
-        )
-    else:
-        metadata = fetch(f"https://api.github.com/{endpoint}")
-    meta = json.loads(metadata)
+    meta = json.loads(release_metadata(endpoint))
     if meta["tag_name"] != tag or meta["draft"]:
         raise ValueError(
             f"Release metadata disagrees with the selected notebook for {tag}"

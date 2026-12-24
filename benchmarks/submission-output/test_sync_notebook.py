@@ -1,5 +1,6 @@
 from hashlib import sha256
 import json
+import subprocess
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
@@ -19,7 +20,7 @@ class SelectedSourceTests(unittest.TestCase):
         book = asset(entry.NAME, b"tested notebook")
         source = asset("practice-source.tar.gz", b"tested source")
         metadata = {"tag_name": tag, "draft": False, "assets": [book, source]}
-        with patch.dict(entry.os.environ, {"GH_TOKEN": ""}), patch.object(entry, "fetch") as fetch:
+        with patch.object(entry.shutil, "which", return_value=None), patch.object(entry, "fetch") as fetch:
             fetch.return_value = json.dumps(metadata).encode()
             selected = entry.selected_release(readme=readme, include_source=True)
             self.assertEqual(selected["source"], sha256(b"tested source").hexdigest())
@@ -29,6 +30,28 @@ class SelectedSourceTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 entry.selected_release(readme=readme, include_source=True)
             self.assertNotIn("source", entry.selected_release(readme=readme))
+
+    def test_existing_cli_session_reads_public_metadata_without_exported_token(self):
+        endpoint = "repos/lucronn/sdcp/releases/tags/tested"
+        with (patch.dict(entry.os.environ, {"GH_TOKEN": ""}),
+              patch.object(entry.shutil, "which", return_value="/usr/bin/gh"),
+              patch.object(entry.subprocess, "check_output", return_value=b"public release") as cli,
+              patch.object(entry, "fetch") as web):
+            self.assertEqual(entry.release_metadata(endpoint), b"public release")
+            self.assertEqual(cli.call_args.args[0], ["gh", "api", "--hostname", "github.com", endpoint])
+            web.assert_not_called()
+
+    def test_unconfigured_cli_keeps_public_http_working(self):
+        endpoint = "repos/lucronn/sdcp/releases/tags/tested"
+        with (patch.dict(entry.os.environ, {"GH_TOKEN": ""}),
+              patch.object(entry.shutil, "which", return_value="/usr/bin/gh"),
+              patch.object(entry.subprocess, "check_output", side_effect=subprocess.CalledProcessError(1, "gh")),
+              patch.object(entry, "fetch", return_value=b"public release") as web):
+            self.assertEqual(entry.release_metadata(endpoint), b"public release")
+            web.assert_called_once_with("https://api.github.com/" + endpoint)
+            with patch.dict(entry.os.environ, {"GH_TOKEN": "example"}), self.assertRaises(subprocess.CalledProcessError):
+                entry.release_metadata(endpoint)
+            self.assertEqual(web.call_count, 1)
 
 
 class NotebookEntryTests(unittest.TestCase):
