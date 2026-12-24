@@ -71,7 +71,7 @@ def inspect(folder, model, seconds, *, build_record=HERE/"builds.json"):
     missing = sorted(set(range(4, seconds*20,4)) - {t["frame"] for t in turns})
     missing_pictures = sorted(set(range(1,seconds*20-3)) - times.keys())
     result = dict(decisions=len(turns), pictures=len(times), missing_decisions=missing, missing_pictures=missing_pictures,
-                  seed=official["seed"], opening=first, opening_player=opening["player"], crates=len(opening["gold"]+opening["green"]),
+                  seed=official["seed"], opening=first, opening_player=list(opening["player"]), crates=len(opening["gold"]+opening["green"]),
                   visible_targets=len(opening["green"]+opening["goals"]), arrows=len(moving), notebook=logs["notebook_sha256"],
                   win=None)
     if not missing and not missing_pictures:
@@ -91,9 +91,9 @@ def inspect(folder, model, seconds, *, build_record=HERE/"builds.json"):
             if not near_point(source["player"],after["player"]):
                 assert same_points(source["gold"]+source["green"],after["gold"]+after["green"])
                 result["first_walk"] = dict(request=first_move["frame"], key=first_move["key"], applied=receipt["run_frame"],
-                                            pictured=tick, after=key, source=source["player"], destination=after["player"],
+                                            pictured=tick, after=key, source=list(source["player"]), destination=list(after["player"]),
                                             exposed_target=any(near_point(source["player"], pt) for pt in after["goals"]),
-                                            target_centers_after=after["goals"])
+                                            target_centers_after=[list(point) for point in after["goals"]])
                 break
     result["finish_transcription"] = transcripts
     return result
