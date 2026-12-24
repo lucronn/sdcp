@@ -1,6 +1,8 @@
 # Which notebook does practice actually run?
 
-The public contest download and the local source build agreed. The normal local practice link pointed to an older notebook, `857bc765…`, from the first-person maze release. The selected download is `122ba54a…`, from the Hextris camera release. [Selected release](https://github.com/lucronn/sdcp/releases/tag/exact-puzzle-thumbnail)
+The current practice entry is the score-strip racing notebook, `69f3fa01a234…`. The public release and the local source build produced the same notebook. [Selected release](https://github.com/lucronn/sdcp/releases/tag/racing-score-strip-shortcut) · [Current qualification](../../racing-health/score-strip-shortcut/)
+
+The original handoff study below compared the Hextris camera release with an older local maze notebook. [Original study release](https://github.com/lucronn/sdcp/releases/tag/exact-puzzle-thumbnail)
 
 From this publishing checkout, sync the contest workspace before starting practice. The command reads the project's public selection, verifies the release asset and installs the notebook under its SHA-256. The local practice entry is `runs/verified-notebooks/current.ipynb` in the contest workspace. Older versions stay in `by-sha256`. Use `--check` for a read-only comparison.
 

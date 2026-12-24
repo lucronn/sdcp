@@ -30,6 +30,8 @@ Scores come from the pictured HUD and crash cards. Each complete clock contains 
 
 The two notebooks matched across 596 decisions and decision pictures in the four standard Mac openings. On Ubuntu the three other stock games each matched on all 149 replies and 596 pictures. The flat and nested notebook save layouts produced the expected row. An archived four-game replay including Hextris matched 746 decisions. The portable build passed 759 tests. [Stock games and saves](stock.json) · [Archived games](other-games.json) · [Qualification](qualification.json)
 
+The public practice installer downloaded and rebuilt the qualified notebook byte for byte. I selected this build for contest practice. [Download the notebook](https://github.com/lucronn/sdcp/releases/download/racing-score-strip-shortcut/sdcp-contest.ipynb)
+
 ## Reproduce
 
 Download this release’s assets into an empty directory. With Python 3.12, practice dependencies, libjpeg, tar with zstd, and a C compiler, stage the organizer kit and rebuild both notebooks. From this study directory run the following commands, replacing the shell variables with your paths.
