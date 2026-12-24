@@ -2,6 +2,14 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## A more precise health meter bought one point in eight races
+
+On eight new practice roads, the selected driver scored **5,381** and the new one scored **5,382**. Four scores rose, two fell and two tied. On a reference road the selected driver finished without a crash, the new driver crashed once. I kept the current contest notebook. [Watch the comparison](benchmarks/racing-health/fractional-car-health/health-reader.mp4#t=0.1) · [Eight-road scoreboard](benchmarks/racing-health/fractional-car-health/health-reader.mp4#t=50.5) · [Eleven-road measurements](benchmarks/racing-health/fractional-car-health/measurements.json)
+
+I changed how the racer reads the partly blue row in its health indicator. Mac and Ubuntu disagreed on 41 of 599 moves, down from 313. Both still crashed five times on the original road and scored 618. Agreement was the easy part. [Both cameras](benchmarks/racing-health/fractional-car-health/mac.json)
+
+I tried the reading in two places separately. Changing how much a pickup was worth reproduced all 599 moves of the 618-point run. Changing how far the car could leave the stripe bought 50 milliseconds before each crash and raised its total from 635 to 639. [Watch the two drivers](benchmarks/racing-health/fractional-car-health/health-reader.mp4#t=13.2) · [Detour-only controls](benchmarks/racing-health/fractional-detour-budget/measurements.json) · [Pickup-only controls](benchmarks/racing-health/fractional-pickup-value/measurements.json) · [Original recordings](https://github.com/lucronn/sdcp/releases/tag/racing-fractional-health)
+
 ## Eleven pixels sent the racer the other way
 
 Same notebook, same road, same first 98 moves. At 19.80 seconds the Ubuntu car turned left and the Mac car turned right. I traced the difference to **one row of 11 pixels** in the car’s health indicator. Swapping just that row reversed both decisions in replay. [Watch the cameras](benchmarks/racing-health/break-the-five-crash-loop/earlier-escape.mp4#t=0.1) · [See the eleven pixels](benchmarks/racing-health/break-the-five-crash-loop/first-turn/eleven-pixels.png)

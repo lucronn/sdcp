@@ -6,6 +6,8 @@
 
 Running practice locally? [Sync your workspace to the selected notebook](benchmarks/submission-output/selected-notebook/).
 
+**A more precise health meter bought one point in eight races.** The selected driver scored 5,381 across eight new roads. Counting partial pixels in its health bar brought the total to 5,382. On the original road, Mac and Ubuntu agreed on more moves. Both still crashed five times. [Watch the comparison](https://lucronn.github.io/sdcp/#replay-10d9c5e7a85b2256) · [Scores and recordings](benchmarks/racing-health/fractional-car-health/)
+
 **Eleven pixels sent the racer the other way.** On the same road, Ubuntu turned left and the Mac turned right. Swapping one row of the car’s health indicator reversed both decisions in replay. Taking the right turn once on Ubuntu cut five crashes to zero and raised the two-minute total from 635 to 670. [Watch the comparison](https://lucronn.github.io/sdcp/#replay-158a468a1ace4d7b) · [Read the results](benchmarks/racing-health/break-the-five-crash-loop/)
 
 **The racer found the 50 ms turn on its own.** Its first life went from 313 to 346 points on the original road. Across all eight new roads, the two drivers made identical moves. [Watch the comparison](https://lucronn.github.io/sdcp/#replay-11854bba0c999447) · [Inspect the runs](benchmarks/racing-health/one-more-outward-tick/)

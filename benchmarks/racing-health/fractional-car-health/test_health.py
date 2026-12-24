@@ -1,4 +1,5 @@
 """Run with the built contestant and the organizer kit on PYTHONPATH."""
+
 import unittest
 from PIL import Image
 from agent import fractional_car_health
@@ -18,17 +19,21 @@ class CarHealthTests(unittest.TestCase):
         self.assertAlmostEqual(fill, 0.5)
 
     def test_preserve_unreadable_or_complete_car(self):
-        for car in (None, (15, 15, 0), (15, 15, 1), (3, 15, .4), (15, 29, .6)):
+        for car in (None, (15, 15, 0), (15, 15, 1), (3, 15, 0.4), (15, 29, 0.6)):
             with self.subTest(car=car):
                 self.assertIs(fractional_car_health(self.image, car, self.hazards), car)
         self.hazards.putpixel((13, 15), 255)
-        self.assertIs(fractional_car_health(self.image, self.car, self.hazards), self.car)
+        self.assertIs(
+            fractional_car_health(self.image, self.car, self.hazards), self.car
+        )
         self.hazards.putpixel((13, 15), 0)
         for xy, value in [((15, 9), (80, 80, 80)), ((15, 21), (60, 90, 140))]:
             with self.subTest(xy=xy):
                 changed = self.image.copy()
                 changed.putpixel(xy, value)
-                self.assertIs(fractional_car_health(changed, self.car, self.hazards), self.car)
+                self.assertIs(
+                    fractional_car_health(changed, self.car, self.hazards), self.car
+                )
 
 
 if __name__ == "__main__":
