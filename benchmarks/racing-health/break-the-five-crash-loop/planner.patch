@@ -1,0 +1,10 @@
+--- a/agent.py
++++ b/agent.py
+@@ -556,0 +557 @@
++    overlap_limit = TRACK_SPEED if 0 < player[2] <= .5 else 1
+@@ -561 +562 @@
+-        if abs(x - 8 - right) <= 1:
++        if -1 <= right - (x - 8) <= overlap_limit:
+@@ -563 +564 @@
+-        elif abs(x + 8 - left) <= 1:
++        elif -1 <= x + 8 - left <= overlap_limit:
