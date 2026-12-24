@@ -15,6 +15,14 @@ def archive(root, dest):
             'notebook/agent-timings.jsonl', 'notebook/listening.json', 'gga_run_details.json', 'submission.parquet'))
         if name.startswith('games/'):
             files.append(name + '.status.json')
+    partial=root/'interrupted'
+    if partial.is_dir():
+        files.append('interrupted/partial.json')
+        for directory in sorted(path for path in partial.iterdir() if path.is_dir()):
+            for name in ('opening','turns.jsonl','notebook/listening.json','notebook/agent-timings.jsonl'):
+                path=directory/name
+                if path.exists():
+                    files.append(str(path.relative_to(root)))
     subprocess.run(['tar','--zstd','-cf',dest.resolve(),'-C',root.resolve(),*files],check=True)
 
 

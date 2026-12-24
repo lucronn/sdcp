@@ -11,11 +11,15 @@ ORDER = (('transfer','parent'),('transfer','trial'),('transfer','trial'),('trans
          ('development','parent'),('development','trial'),('transfer','trial'),('transfer','parent'))
 
 
-def play(parent,trial,kits,out):
-    out.mkdir()
+def play(parent,trial,kits,out,start=1):
+    out.mkdir(exist_ok=start>1)
     for i,(course,role) in enumerate(ORDER,1):
         package = parent if role == 'parent' else trial
         dest = out / f'{i:02}-{course}-{role}'
+        if i<start:
+            if json.loads(dest.with_suffix('.status.json').read_bytes())['exit_code']!=0:
+                raise ValueError(f'Incomplete earlier game: {dest.name}')
+            continue
         kit,day,salt = (('offline-organizer','2027-03-02','columns-mar02') if course=='transfer' else
                         ('development-organizer','2026-12-24','columns-dec24'))
         cmd = [sys.executable,BENCH/'unfamiliar-paddle/play.py',package/'installed',kits/kit,
@@ -31,5 +35,6 @@ if __name__=='__main__':
     p=ArgumentParser(description=__doc__)
     for name in ('parent','trial','kits','out'):
         p.add_argument(name,type=Path)
+    p.add_argument('--start',type=int,choices=range(1,len(ORDER)+1),default=1)
     a=p.parse_args()
-    play(a.parent,a.trial,a.kits,a.out)
+    play(a.parent,a.trial,a.kits,a.out,a.start)
