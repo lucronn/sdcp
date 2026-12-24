@@ -250,6 +250,8 @@ A fresh Mac run on those same 24 changes reproduced every OCR string. The full-a
 
 ## What did the same GPT model see?
 
+The comparison now shows what GPT asked the car to do on every turn. On turn nine it gave the same instruction to coast for 100 frames. The screenshot was 6,837 bytes and the reply took **2.23 seconds**. The car, stripe and obstacle measurements took 332 bytes and the reply took **1.14 seconds**. Five of the twelve pairs requested exactly the same controls. In eight later live races the two approaches each won two pairs, with total points favoring screenshots **274 to 237**. [Inspect turn nine](https://lucronn.github.io/sdcp/road-test/#turn-9) · [Check every public reply](site/road-test/turns.json) · [Eight live scores](benchmarks/held-out-racing/)
+
 Pick any of the twelve racing turns. The left side shows the original screenshot. The right draws the car, sampled lane stripe, obstacles and pickups from the exact numbers sent to GPT-6.2 Sol. You can open the raw numbers and see both reply times. With a 1.5-second cutoff the same model was on time **2 of 12** times with screenshots and **9 of 12** with SDCP. Each approach won one of four separate live races. [Inspect all twelve paired inputs](https://lucronn.github.io/sdcp/road-test/) · [Turn-by-turn timings](benchmarks/matched-turns.csv) · [Watch the live race](media/same-model-race.mp4)
 
 ## Rechecking 149 moves in three seconds

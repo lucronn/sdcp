@@ -33,8 +33,18 @@ function drawReading(reading) {
   }
 }
 
+function describeAction([tool, args]) {
+  if (tool === "skip") return "Keep the existing controls.";
+  const arrows = { ArrowLeft: "Left", ArrowRight: "Right" };
+  return args.steps.map(({keys, duration_frames: frames}) => {
+    const held = keys.map((key) => arrows[key] || key).join(" + ");
+    if (frames === 0) return held ? "Leave " + held + " held" : "Leave keys up";
+    return (held || "Coast") + " for " + frames + (frames === 1 ? " frame" : " frames");
+  }).join(" → ") + ".";
+}
+
 async function start() {
-  const response = await fetch("turns.json");
+  const response = await fetch("turns.json?v=2");
   if (!response.ok) throw Error("Could not open the original receipts");
   const turns = await response.json();
   const deadline = get("deadline");
@@ -91,7 +101,11 @@ async function start() {
         (row[key].ms / 1000).toFixed(2) + " s";
       get("bytes-" + target).textContent =
         number.format(row[key].bytes) + " bytes sent";
+      get("action-" + target).textContent = describeAction(row[key].action);
     }
+    const equal = JSON.stringify(row.screenshot.action) === JSON.stringify(row.measurements.action);
+    get("agreement").textContent = equal ? "Both replies requested the exact same controls."
+      : "The two replies requested different controls.";
     drawReading(reading);
     const obstacles = reading.orange.length,
       pickups = reading.blue.length;

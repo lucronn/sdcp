@@ -1,4 +1,4 @@
-"""Restore the two original model inputs for each published same-road comparison."""
+"""Restore the original inputs and public model replies for the same-road comparison."""
 import argparse
 import csv
 from hashlib import sha256
@@ -7,6 +7,8 @@ from pathlib import Path
 import tarfile
 
 HERE = Path(__file__).resolve().parent
+# Digest of (frame, lane, public action) from matched/turns.jsonl in public-races.tar.xz.
+REPLIES_SHA256 = '1a3cae9b47bb5312b8c11b0d70e4c39052fb51a3e0b9f650281ea901a8f08fcd'
 
 
 def generate(project, output):
@@ -37,7 +39,7 @@ def generate(project, output):
                 assert float(csv_row['dispatch_ms']) == record['dispatch_ms']
                 assert int(csv_row['observation_bytes']) == record['observation_bytes'] == len(content)
                 assert int(csv_row['legal']) == 1
-                turn[lane] = dict(ms=record['dispatch_ms'], bytes=len(content))
+                turn[lane] = dict(ms=record['dispatch_ms'], bytes=len(content), action=record['action'])
             result.append(turn)
             images[turn['photo']] = jpeg
     assert len(result) == 12
@@ -54,6 +56,7 @@ def check_published(output):
     turns = json.loads((output / 'turns.json').read_bytes())
     if len(original) != 24 or [turn['frame'] for turn in turns] != sorted({frame for frame, _ in original}):
         raise ValueError('The published comparison lost a paired turn')
+    replies = []
     for turn in turns:
         frame = turn['frame']
         photo = f'frames/{frame}.jpg'
@@ -64,8 +67,12 @@ def check_published(output):
             source = original[(frame, lane)]
             if (sha256(body).hexdigest() != source['content_sha256'] or
                     turn['sha256'] != source['photo'] or len(body) != int(source['observation_bytes']) or
-                    turn[lane] != {'bytes': len(body), 'ms': float(source['dispatch_ms'])}):
+                    turn[lane]['bytes'] != len(body) or turn[lane]['ms'] != float(source['dispatch_ms'])):
                 raise ValueError(f'Published input for {lane} differs at frame {frame}')
+            replies.append((frame, lane, turn[lane]['action']))
+    encoded = json.dumps(sorted(replies), separators=(',', ':'), sort_keys=True).encode()
+    if sha256(encoded).hexdigest() != REPLIES_SHA256:
+        raise ValueError('Published steering replies differ from the original model calls')
 
 
 if __name__ == '__main__':

@@ -9,7 +9,7 @@
       content="Inspect the original screenshots and optical measurements from twelve matched racing turns."
     />
     <link rel="stylesheet" href="style.css" />
-    <script src="road.js" defer></script>
+    <script src="road.js?v=2" defer></script>
   </head>
   <body>
     <main>
@@ -64,6 +64,7 @@
               <span><strong id="time-photo">—</strong> to reply</span
               ><span id="bytes-photo">—</span>
             </div>
+            <p class="decision"><b>GPT chose</b> <span id="action-photo">—</span></p>
           </article>
           <article>
             <h2>SDCP measurements</h2>
@@ -80,9 +81,11 @@
               <span><strong id="time-measure">—</strong> to reply</span
               ><span id="bytes-measure">—</span>
             </div>
+            <p class="decision"><b>GPT chose</b> <span id="action-measure">—</span></p>
           </article>
         </div>
         <div class="explain">
+          <p id="agreement" class="agreement" role="status"></p>
           <p id="reading">
             The right-hand diagram is drawn from the numbers the model received.
           </p>
@@ -98,6 +101,9 @@
           Each player ran the same course twice. SDCP won the first comparison
           80–46. Screenshots won the second 85–84.
         </p>
+        <p>In eight follow-up races each approach won two of four pairs.
+          Total points favored screenshots, 274 to 237.
+          <a href="https://github.com/lucronn/sdcp/tree/main/benchmarks/held-out-racing">See all eight scorecards.</a></p>
         <a
           href="https://github.com/lucronn/sdcp/releases/download/race-comparison/same-model-race.mp4"
           >Watch the live races ↗</a
