@@ -92,9 +92,12 @@ def check(root):
     for directory, first in ((replay, 4946), (replay / 'columns', 1), (replay / 'paddle', 1)):
         camera = json.loads((directory / 'camera.json').read_bytes())
         assert [row['frame'] for row in camera['frames']] == list(range(first, first+41))
-        for row in camera['frames']:
+        for i,row in enumerate(camera['frames']):
             update = directory / 'updates' / f"{row['frame']}.bin"
-            assert update.stat().st_size == row['bytes'] and checksum(update) == row['wire_sha256'], update
+            if row.get('repeat_previous'):
+                assert i and row['jpeg'] == camera['frames'][i-1]['jpeg'] and row['bytes'] == 0 and not update.exists()
+            else:
+                assert update.stat().st_size == row['bytes'] and checksum(update) == row['wire_sha256'], update
         assert sum(row['bytes'] for row in camera['frames']) == camera['update_bytes']
     history = root / 'word-history'
     readings = json.loads((history / 'readings.json').read_bytes())['cases']

@@ -69,6 +69,8 @@ def check(base):
             assert not errors,errors
             requests=[p for p in fetched if '/updates/' in p]
             assert len(requests)==len(set(requests)) and not any(p.endswith(('.jpg','.png')) for p in fetched)
+            reached=manifest['frames'] if width==1280 else manifest['frames'][:2]
+            assert len(requests)==sum(row['bytes']>0 for row in reached)
             measurement=dict(original_canvas_hashes=hashes,update_requests=len(requests),full_jpeg_requests=0,
                              page_errors=errors)
             if row_counts:

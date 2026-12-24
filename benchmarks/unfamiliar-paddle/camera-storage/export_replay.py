@@ -59,10 +59,17 @@ def export(game,destination,first=4946,count=41):
         for i in changed:
             wire.extend(struct.pack('<HI',i,len(units[i])))
             wire.extend(units[i])
-        encoded=zlib.compress(wire,9)
-        (root/f'{tick}.bin').write_bytes(encoded)
+        repeated=bool(records and key==records[-1]['jpeg'])
+        encoded=b'' if repeated else zlib.compress(wire,9)
+        packet_path=root/f'{tick}.bin'
+        if repeated:
+            assert not changed and marked==0
+            packet_path.unlink(missing_ok=True)
+        else:
+            packet_path.write_bytes(encoded)
         records.append(dict(frame=tick,rgb=sha256(rgb.tobytes()).hexdigest(),jpeg=key,
-                            canonical=sha256(blocks).hexdigest(),wire_sha256=sha256(encoded).hexdigest(),
+                            canonical=sha256(blocks).hexdigest(),repeat_previous=repeated,
+                            wire_sha256=None if repeated else sha256(encoded).hexdigest(),
                             original_bytes=len(jpeg),bytes=len(encoded),
                             rgb_span_bytes=rgb_bytes,marked=marked,
                             control=keys.get(max((f for f in keys if f<=tick),default=None),'opening')))

@@ -101,6 +101,19 @@ async function start() {
   }
 
   async function apply(index) {
+    const record = frames[index];
+    if (record.repeat_previous) {
+      const previous = frames[index - 1];
+      if (!previous || current !== index - 1 || record.bytes || record.marked ||
+          record.jpeg !== previous.jpeg || record.rgb !== previous.rgb || record.canonical !== previous.canonical) {
+        throw new Error("Repeated picture check failed");
+      }
+      marked.fill(0);
+      decodedRows = 0;
+      decodeMs = 0;
+      current = index;
+      return;
+    }
     const data = await payload(index);
     const view = new DataView(data.buffer, data.byteOffset, data.byteLength);
     const headSize = view.getUint32(0, true);
@@ -244,7 +257,7 @@ async function start() {
   const size = count => count >= 1000000 ? (count / 1000000).toFixed(2) + " MB" : (count / 1000).toFixed(1) + " kB";
   let sizes = frames.length + " original JPEGs totaled " + size(camera.original_bytes) +
     ". This replay’s opening picture and " + (frames.length - 1) + " updates total " + size(camera.update_bytes) + ".";
-  if (camera.distinct_jpegs === 1) sizes += " All original pictures were identical. Keeping one original JPEG costs " + size(camera.distinct_jpeg_bytes) + ".";
+  if (camera.distinct_jpegs === 1) sizes = "All " + frames.length + " original pictures were identical. Your browser fetches one " + size(camera.update_bytes) + " opening picture. Keeping one original JPEG costs " + size(camera.distinct_jpeg_bytes) + ".";
   get("size").textContent = sizes;
   const initial = Number(location.hash.replace("#frame-", ""));
   const index = frames.findIndex(r => r.frame === initial);
