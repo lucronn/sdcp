@@ -71,7 +71,8 @@ def camera(race, *, crash_windows):
             scene, score = read_race_score(board)
             approach[tick] = {
                 "image": key, "scene": scene, "score": score, "car": list(car) if car else None,
-                "orange": agent.road_marks(colors.hazards), "blue": agent.road_marks(colors.pickups),
+                "orange": [list(box) for box in agent.road_marks(colors.hazards)],
+                "blue": [list(box) for box in agent.road_marks(colors.pickups)],
                 "stripe": agent.scoring_stripe_center(colors.line),
             }
     if set(pictures) != set(range(1, 2397)):

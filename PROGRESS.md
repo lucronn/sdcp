@@ -2,6 +2,14 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## One 50 ms tap bought the racer 5.85 seconds
+
+At 54.80 seconds I changed one down tap to a second tap right. The first crash moved from **55.40 to 61.25 seconds**, and the car’s score went from **313 to 346**. The driver chose every move after that tap and finished the two-minute road with one crash instead of two. [Watch both cars](benchmarks/racing-health/two-crashes-on-606925/earlier-right-turn.mp4#t=0.1) · [Check the scores and clocks](benchmarks/racing-health/two-crashes-on-606925/measurements.json)
+
+On the second life I tried moving two existing right taps 100 ms earlier. That bought **0.30 seconds and one point**, from 284 to 285. The first attempt missed an opening turn, so I saved it and repeated the race. [Printed scores](benchmarks/racing-health/two-crashes-on-606925/scorecards.png) · [All four recordings](https://github.com/lucronn/sdcp/releases/tag/racing-606925-steering)
+
+I then asked whether the driver could recognize the first turn from the car and the orange obstacle on its screen. Across **6,589 recorded decisions on 11 roads**, the rule picked out that one turn. It reproduced all 599 moves from the improved race. I kept the current contest notebook. The next test is a fresh road where the rule changes a turn. [Camera rule and road-by-road check](benchmarks/racing-health/two-crashes-on-606925/other-roads.json)
+
 ## Opening the image reader before the first maze move
 
 I moved the image reader’s setup to before the game clock starts. Across three paired maze openings, the first decision was 43% shorter on Mac and 42% shorter on Ubuntu. The full wait for that move was 22% shorter on Mac and 20% shorter on Ubuntu. [Watch the two hosts](benchmarks/decision-timing/ordinary-practice/maze-opening/first-maze-reply.mp4#t=0.1) · [Check the timings](benchmarks/decision-timing/ordinary-practice/maze-opening/result.json)
