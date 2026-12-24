@@ -3,6 +3,7 @@ from pathlib import Path
 from runpy import run_path
 import json
 import sys
+import subprocess
 from audit import run as audit
 from play_pairs import run as play
 from prepare_courts import prepare_courts
@@ -21,8 +22,8 @@ def main(root):
     stage(parent, notebook_release=dict(release='five-rail-rows', notebook=pins['parent'], source=pins['parent_source']),
           keep_source_archive=True)
     trial, kit = root/'trial', parent/'kit'
-    build = run_path(str(HERE/'build.py'))['build']
-    built = build(parent/'practice-source.tar.gz', kit, trial)
+    subprocess.run([sys.executable,HERE/'build.py',parent/'practice-source.tar.gz',kit,trial], check=True)
+    built = json.loads((trial/'package.json').read_bytes())
     assert built == json.loads((HERE/'package.json').read_bytes())
     games = root/'games'
     games.mkdir()

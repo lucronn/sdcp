@@ -2,10 +2,10 @@
 import json
 from pathlib import Path
 import sys
+from runpy import run_path
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parent))
-from prepare import prepare
+prepare = run_path(str(HERE.parent/'prepare.py'))['prepare']
 
 
 def prepare_courts(official, assets, output):
