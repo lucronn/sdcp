@@ -13,6 +13,8 @@ def run(root, project, parent, trial):
     for role, path in [('parent', parent), ('trial', trial)]:
         assert sha256(path.read_bytes()).hexdigest() == pins[role]
     for name, day in [('standard', '2028-04-19'), ('wide', '2028-04-20')]:
+        registry = root / ('kit-' + name) / 'games.json'
+        assert sha256(registry.read_bytes()).hexdigest() == pins['registries'][name]
         for role, book in [('parent', parent), ('trial', trial)]:
             prefix = name + '-' + role
             with (root / (prefix + '.log')).open('x') as log:
