@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Where the log ends under the frog
+
+The frog covered 18 columns at the end of a moving log. I lined up four earlier pictures with the log still visible in the current one. Sixteen columns had matching evidence of support. Two stayed unknown. [Inspect the two camera pictures](benchmarks/moving-lanes/transfer/departure-window/hidden-log.png) · [Check each measured column](benchmarks/moving-lanes/transfer/departure-window/strip-june.json)
+
+On the known June course, both players saw the same first 512 pictures. At 25.6 seconds the released player jumped and the new jump planner waited. The release got **two frogs home** and lost. The revision got **five home** and won. Both made all 449 decisions. The hidden-strip reader is a separate observation experiment. [See both finish screens](benchmarks/moving-lanes/transfer/departure-window/june-endings.png) · [Compare the two players and their original inputs](benchmarks/moving-lanes/transfer/departure-window/)
+
 ## Loading the text reader while the editor is quiet
 
 A first edit used to arrive before the host started loading its text reader. It now starts when the owner chooses to watch for text, and its subprocess only loads what it needs to read. From the edit to its verified reading in Chrome, the cold median fell from **420 to 203 ms** in one run and **435 to 190 ms** with the order reversed. All 120 edit pairs returned the same words and native pixels. On Ubuntu the new worker matched the installed OCR command on 24 of 24 editor crops. These are local browser replays of two Linux editors. [Watch one measured edit](media/practice-demos/first-edit-wait/prepare-while-watching.mp4) · [Check the timings, warm results and original pixels](benchmarks/desktop-demos/text-watch-start/)

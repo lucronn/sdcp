@@ -1,0 +1,64 @@
+--- a/moving_lanes.py
++++ b/moving_lanes.py
+@@ -655,0 +656,56 @@
++def departure_move(board, lanes, turn, delay, uncertainty):
++    """Find the earliest whole-player landing reachable on the pictured last log."""
++    if board.row != 1 or not board.goals or lanes[1].kind != 'water':
++        return None
++    log = lanes[1]
++    if not log.speed or not 0 < uncertainty < min(turn, delay):
++        return None
++    hidden = np.flatnonzero(~board.visible[board.row])
++    if not len(hidden):
++        return None
++    left, right = int(hidden[0]), int(hidden[-1]) + 1
++    if (len(hidden) != right - left or not 0 < left <= board.x < right < board.width
++            or right - left > board.pitch):
++        return None
++
++    travel = log.speed * delay
++    slack = abs(log.speed) * uncertainty
++    center = board.x + travel
++    if not any(a <= center < b for a, b in board.goals):
++        return None
++
++    def bay_margin(offset):
++        return max(min(left + offset - slack - a, b - right - offset - slack)
++                   for a, b in board.goals)
++
++    if bay_margin(travel) >= 0:
++        return None
++    # In the moving log's coordinates, drifting costs no support. A sideways
++    # hop must stay on one observed span all the way to its new position.
++    options = []
++    for side in (0, -1, 1):
++        shift = side * board.pitch
++        if log.swept_clearance(board.x, 0, board.x + travel + shift, delay) < .15 * board.pitch:
++            continue
++        if side and (min(left, left + travel + shift - slack) < 0
++                     or max(right, right + travel + shift + slack) > board.width):
++            continue
++        options.append((side, shift))
++
++    for ticks in range(1, 11):
++        drift = log.speed * ticks * turn
++        choices = []
++        for side, shift in options:
++            if side and ticks < 2:  # The ordinary input cooldown lasts two decisions.
++                continue
++            offset = drift + shift
++            if left + offset < 0 or right + offset > board.width:
++                continue
++            margin = bay_margin(offset + travel)
++            if margin >= 0:
++                choices.append((side == 0, margin, side))
++        if choices:
++            return 0, max(choices)[2]
++    return None
++
++
+@@ -719,0 +776,4 @@
++        if self.painted and self.clock.samples and direction == (-1, 0) and board.row == 1:
++            alternative = departure_move(board, lanes, turn/fps, delay, uncertainty)
++            if alternative is not None:
++                direction = alternative

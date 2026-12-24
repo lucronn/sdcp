@@ -11,13 +11,13 @@ from audit import score_camera
 from measure import records, shared
 
 
-def score_course(course, directory, reader):
+def score_course(course, directory, reader, *, courses=COURSES, notebooks=(PARENT,CANDIDATE)):
     result = {}
     cameras = {}
     actions = {}
-    for role, book in (('release',PARENT),('trial',CANDIDATE)):
+    for role, book in zip(('release','trial'), notebooks, strict=True):
         game = directory/'cameras'/role
-        result[role] = score_camera(game, COURSES[course], book, 1.5, reader)
+        result[role] = score_camera(game, courses[course], book, 1.5, reader)
         cameras[role], actions[role], _ = records(game)
         result[role]['missing_decision_frames'] = sorted(set(range(4,1800,4)) - actions[role].keys())
         result[role]['missing_picture_frames'] = sorted(set(range(1,1797)) - cameras[role].keys())
