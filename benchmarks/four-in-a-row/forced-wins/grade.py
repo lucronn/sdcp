@@ -20,8 +20,9 @@ def load_strategy(source, digest, name):
     return mod
 
 
-def grade(boards, release, trial):
-    ids = json.loads((HERE/'players.json').read_bytes())
+def grade(boards, release, trial, ids=None):
+    if ids is None:
+        ids = json.loads((HERE/'players.json').read_bytes())
     policies = [load_strategy(p,ids[k+'_strategy'],k) for p,k in [(release,'released'),(trial,'trial')]]
     rows = []
     for i,case in enumerate(boards['cases']):

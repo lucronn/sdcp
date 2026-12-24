@@ -84,8 +84,9 @@ if __name__=='__main__':
     cli.add_argument('output',type=Path)
     cli.add_argument('--root',type=Path)
     cli.add_argument('--local-inputs',type=Path)
+    cli.add_argument('--study',type=Path,default=HERE)
     a=cli.parse_args()
-    pins=read(HERE/'releases.json')
+    pins=read(a.study/'releases.json')
     if a.root:
         run(a.root.resolve(),a.output.resolve(),pins,read(a.local_inputs) if a.local_inputs else None)
     else:

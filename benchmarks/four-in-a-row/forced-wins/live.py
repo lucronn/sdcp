@@ -9,8 +9,8 @@ sys.path.insert(0,str(HERE.parent))
 from review import review
 
 
-def check(root):
-    pins=json.loads((HERE/'players.json').read_bytes())
+def check(root,study=HERE):
+    pins=json.loads((study/'players.json').read_bytes())
     games={}
     for course in ('development','transfer'):
         paired={}

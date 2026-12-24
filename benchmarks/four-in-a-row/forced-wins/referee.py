@@ -80,13 +80,13 @@ def reachable(rng, holes):
     return board, history
 
 
-def sample(seed=2026122404):
+def sample(seed=2026122404, holes_counts=(8,10,12), per_group=16):
     rng = Random(seed)
     cases, used = [], set()
-    for holes in (8,10,12):
+    for holes in holes_counts:
         attempts = 0
         group = 0
-        while group < 16:
+        while group < per_group:
             attempts += 1
             generated = reachable(rng,holes)
             if generated is None:
