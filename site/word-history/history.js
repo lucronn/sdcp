@@ -1,6 +1,6 @@
-"use strict";
+import {loadMatcher} from "./matcher.js";
 const el = id => document.getElementById(id);
-let cases, current, index;
+let cases, current, index, match, request = 0;
 const names = {"mousepad":"Mousepad", "gnome-text-editor":"GNOME Text Editor"};
 
 function picture(image, key, width) {
@@ -8,14 +8,27 @@ function picture(image, key, width) {
   image.style.width = (width*3) + "px";
 }
 
+async function checkPixels(shot) {
+  const turn = ++request;
+  const target = cases.find(c=>c.word===el("target").value);
+  el("answer").textContent = "Checking the original pixels…";
+  try {
+    const accepted = await match(current,shot,target);
+    if (turn !== request) return;
+    el("answer").textContent = accepted ? "Confirmed “"+target.word+"”" : "No match for “"+target.word+"”";
+  } catch {
+    if (turn === request) el("answer").textContent = "Could not verify the camera pixels.";
+  }
+}
+
 function showFrame(i) {
   index = i;
   const s = current.sequence[i];
   picture(el("middleImage"),s.image,current.context_bounds[2]);
   const good = s.state === "present";
-  el("answer").textContent = good ? "Confirmed “"+current.word+"”" : "Previous reading interrupted";
-  el("detail").textContent = good ? "The painted letters still support the original reading." :
-    "The visible marks changed. SDCP withheld the earlier word.";
+  el("detail").textContent = good ? "Recorded on Linux: confirmed “"+current.word+"”." :
+    "Recorded on Linux: previous reading interrupted.";
+  checkPixels(s);
   el("clock").textContent = "Frame "+s.frame+" · "+((s.paint_ns-current.sequence[0].paint_ns)/1e9).toFixed(3)+" s";
   el("timeline").value = i;
   el("previous").disabled = i===0; el("next").disabled = i===current.sequence.length-1;
@@ -31,7 +44,9 @@ function openMiddle(i) {
 
 function selectCase(word,frame) {
   current = cases.find(v=>v.word===word) || cases.find(v=>v.word==="orbit");
+  ++request;
   el("case").value = current.word;
+  el("target").value = current.word;
   const seq = current.sequence;
   picture(el("startImage"),current.endpoint_images[0],current.field[2]);
   picture(el("endImage"),current.endpoint_images[1],current.field[2]);
@@ -53,10 +68,15 @@ async function init() {
   const response = await fetch("readings.json");
   if (!response.ok) throw Error();
   cases = (await response.json()).cases;
-  for (const v of cases) el("case").add(new Option(names[v.app]+" · "+v.word,v.word));
+  match = await loadMatcher();
+  for (const v of cases) {
+    el("case").add(new Option(names[v.app]+" · "+v.word,v.word));
+    el("target").add(new Option(v.word,v.word));
+  }
   const [word,frame] = location.hash.slice(1).split("-");
   selectCase(word,frame ? Number(frame) : undefined);
   el("case").onchange = () => selectCase(el("case").value);
+  el("target").onchange = () => checkPixels(current.sequence[index]);
   el("timeline").oninput = () => showFrame(Number(el("timeline").value));
   el("previous").onclick = () => showFrame(index-1);
   el("next").onclick = () => showFrame(index+1);

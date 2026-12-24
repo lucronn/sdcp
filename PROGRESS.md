@@ -6,7 +6,7 @@
 
 The Linux editor showed “orbit” at both checks. In between, it briefly showed “xorbit”. SDCP’s display watcher caught the change and recognized when the original letters came back. All **8 of 8** test selections had identical pixels at both ends. Each had an interruption that the two endpoint pictures missed. The watcher checked the local pixels and sent **192 bytes per reply, zero images**. [Inspect the original editor frames](https://lucronn.github.io/sdcp/word-history/#orbit-436) · [Watch the 16-second comparison](media/practice-demos/desktop-reading-history/between-two-reads.mp4) · [Native code and measurements](benchmarks/desktop-demos/between-two-reads/)
 
-On the shipped dashboard, twelve repeat word checks took **12.88 ms** at the median after setup. Across 20 ordinary dashboard jobs, **0 of 86** image requests fit this small single-word shortcut. [Dashboard timings and eligibility](benchmarks/desktop-demos/between-two-reads/)
+The interactive page now runs the Linux reader **in your browser**. Pick “flint” while the editor shows “orbit”. It runs the same C code on those pixels and gives you the answer. I checked all **1,320** combinations of word and recorded frame. On the shipped dashboard, twelve repeat word checks took **12.88 ms** at the median after setup. Across 20 ordinary dashboard jobs, **0 of 86** image requests fit this small single-word shortcut. [Try a different word](https://lucronn.github.io/sdcp/word-history/#orbit-420) · [Dashboard timings and eligibility](benchmarks/desktop-demos/between-two-reads/)
 
 ## Can the player move again before the next picture?
 

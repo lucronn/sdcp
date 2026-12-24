@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Between two screenshots · SDCP</title>
-  <link rel="stylesheet" href="history.css"><script src="history.js" defer></script>
+  <link rel="stylesheet" href="history.css"><script type="module" src="history.js"></script>
 </head>
 <body>
 <main>
@@ -21,13 +21,14 @@
     <button id="reveal" type="button" aria-controls="middle" aria-expanded="false">Show what happened between checks</button>
     <section id="middle" hidden>
       <div class="readout"><div><h2>What the editor displayed</h2><div class="paper"><img id="middleImage" alt="Original editor line at the selected time"></div></div>
-        <div><p class="caption">SDCP’s reading</p><strong id="answer"></strong><p id="detail"></p></div></div>
+        <div><label for="target">Check these pixels for</label> <select id="target"></select>
+          <p class="caption">Computed in your browser</p><strong id="answer" aria-live="polite"></strong><p id="detail"></p></div></div>
       <div class="scrub"><button type="button" id="previous" aria-label="Previous painted frame">←</button>
         <input type="range" id="timeline" min="0" step="1" aria-label="Painted frame">
         <button type="button" id="next" aria-label="Next painted frame">→</button><output id="clock" for="timeline"></output></div>
       <p id="measured"></p>
     </section>
-    <footer>SDCP read the word once. The Linux display then checked its letter shapes on each repaint. A matching shape could confirm the word even after highlighting changed its color. An extra stroke could interrupt the reading. Each reply was 192 bytes. The pictures on this page came from a separate camera used to check the answers.</footer>
+    <footer>SDCP read the word once. The Linux display then checked its letter shapes on each repaint and sent a 192-byte reply. This page runs the same C code on the original pixels from an independent camera. You can change the word under test without changing the picture.</footer>
   </section>
 </main>
 </body></html>
