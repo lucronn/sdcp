@@ -280,7 +280,7 @@ def qualification(attempts, courses, *, extra_studies=()):
     )
 
 
-def measure(archives, source, kit, *, study=HERE, decision=qualification):
+def measure(archives, source, kit, *, study=HERE, decision=qualification, inspect_trial=None):
     manifest = read(study / "archives.json")
     courses = read(study / "courses.json")
     seeds = {**courses["primary"], **courses["unseen"]}
@@ -313,6 +313,8 @@ def measure(archives, source, kit, *, study=HERE, decision=qualification):
                     row["storage"] = picture_storage(
                         {r: folder / (n + "-" + r) for r in ROLES}
                     )
+                    if inspect_trial is not None:
+                        row["trial_observations"] = inspect_trial(folder / (n + "-trial"))
                     attempts[group][n] = row
                     print(
                         group,

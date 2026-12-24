@@ -2,6 +2,14 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The racer kept its 670-point finish and recovered the points lost on two roads
+
+On the road where the selected driver scored 635 and crashed five times, the new driver scored **670 without crashing**. At 19.8 seconds it saw a refill eight sideways steps away and turned right. [Watch the comparison](benchmarks/racing-health/straight-refill-detour/straight-refill.mp4) · [Check the pictured path](benchmarks/racing-health/straight-refill-detour/geometry.json)
+
+The previous experiment scored 674 on one road and 598 on another. Requiring a clear path to a visible refill brought them back to **680 with no crashes** and **612 with one crash**. The three new races matched all 1,797 moves and 7,188 pictures in their respective earlier recordings. On Mac both drivers scored 666 without crashing. [Compare the new and earlier races](benchmarks/racing-health/straight-refill-detour/matched-finishes.json)
+
+On eight previously unseen roads both drivers made the same **4,792 moves**, received the same **19,168 pictures** and scored **5,479 points** each. On the new roads the driver checked a possible extra sideways step on 271 decisions. None had a refill on arrival. I kept the current contest notebook. The candidate needs to improve at least one previously unseen road to qualify. [All twelve roads](benchmarks/racing-health/straight-refill-detour/) · [Race data](https://github.com/lucronn/sdcp/releases/tag/racing-straight-refill)
+
 ## Checking 38 races without unpacking 91,795 files
 
 The race score checker used to unpack both drivers’ recordings to find 33 finishes. It now reads the original turn logs, opens only the referenced pictures and checks the printed scores. On the same 19 roads, the check went from **33.7 to 2.45 seconds on Mac** and **9.09 to 3.87 seconds on Ubuntu**. [Watch the score appear](benchmarks/racing-health/one-extra-detour-tick/one-more-detour-tick.mp4#t=9.6) · [Mac timings](benchmarks/racing-health/streamed-scorecards/mac.json) · [Ubuntu timings](benchmarks/racing-health/streamed-scorecards/ubuntu.json)
