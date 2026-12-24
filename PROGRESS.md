@@ -2,6 +2,11 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Four in a row against two independent computer opponents
+
+The selected notebook skipped every turn on two unfamiliar boards. The trial filled the first board for a draw in **8.6 seconds**, then beat a second author’s offline opponent in **3.35 seconds**. The game showed four red discs across the second row from the bottom. Each of the trial’s 29 drops matched an accepted click and a later game picture. [Watch both boards](benchmarks/four-in-a-row/four-in-a-row.mp4) · [All six game records](benchmarks/four-in-a-row/games.json)
+
+The first run of the second game stopped after one red disc. Its page referenced an external script. With the exact script served locally, the frozen notebook and the computer finished the round. Both players answered all 149 turns in all three comparisons. The two completed rounds qualify the trial for standard-game and save tests. [Qualification](benchmarks/four-in-a-row/qualification.json) · [Rebuild the games](benchmarks/four-in-a-row/) · [Original camera archive](https://github.com/lucronn/sdcp/releases/download/column-game-trial/column-games.tar.zst)
 ## The maze player gained 123 points in the full ten-minute game
 
 The notebook selected at the start of the test held **9,102** points on the January maze. The candidate held **9,225**. Each answered all 2,999 scheduled moves and drew 12,000 game frames. With 123 nutrients each, they reached floors 74 and 75. These are practice scores read from the screen. The public kit returned no score reading and saved 0 for both. [Watch the two notebooks](benchmarks/maze-control-clock/last-stairs/current-notebook/flower-then-stairs/early-reader/maze-finish.mp4) · [January scorecard](benchmarks/maze-control-clock/last-stairs/current-notebook/flower-then-stairs/early-reader/native/repeat/january/scores.json)
