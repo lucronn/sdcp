@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Two ten-minute maze runs added 1.79 MB to an existing recording
+
+Saved on its own, the new pair takes **510.3 MB**. The recorder found 4,710 of 4,714 picture files in an earlier recording and saved the 4 new ones alongside both turn logs. Keeping the earlier 511.2 MB archive brought the additional storage to **1.79 MB**. I rebuilt the standalone recording and checked every picture and both players’ original records. On a machine starting from scratch, the base and the small file together take 513.0 MB. [Rebuild the recording](benchmarks/maze-control-clock/last-stairs/current-notebook/flower-then-stairs/early-reader/STORAGE.md) · [Sizes and files](benchmarks/maze-control-clock/last-stairs/current-notebook/flower-then-stairs/early-reader/native/first/january/storage.json)
+
 ## A right turn with 2.4 seconds left earned one more floor
 
 On a previously untested maze, both notebooks saw the same screen with 2.4 seconds left. The current player went up. The candidate went right and reached floor 17. Both had 24 nutrients, so the extra floor took the score from **384 to 408**. [Watch both moves](benchmarks/maze-control-clock/last-stairs/current-notebook/flower-then-stairs/early-reader/march-finish.mp4) · [Check the score and original pictures](benchmarks/maze-control-clock/last-stairs/current-notebook/flower-then-stairs/early-reader/native/first/march/scores.json)

@@ -6,6 +6,8 @@
 
 Running practice locally? [Sync your workspace to the selected notebook](benchmarks/submission-output/selected-notebook/).
 
+**Two ten-minute maze runs added 1.79 MB to an existing recording.** The standalone game pair takes 510.3 MB. Four pictures needed new image bytes. The original move logs and all 4,714 recorded picture files survive reconstruction. [How to check it](benchmarks/maze-control-clock/last-stairs/current-notebook/flower-then-stairs/early-reader/STORAGE.md)
+
 **A right turn with 2.4 seconds left earned one more floor.** On a previously untested maze, both notebooks saw the same screen with 2.4 seconds left. The current player went up. The candidate went right and reached floor 17. Both had 24 nutrients, so the extra floor took the score from **384 to 408**. [Watch the turn](https://lucronn.github.io/sdcp/#replay-f169095390cd7411) · [March scorecard](benchmarks/maze-control-clock/last-stairs/current-notebook/flower-then-stairs/early-reader/native/first/march/scores.json)
 
 **The racer kept its 670-point finish and recovered the points lost on two roads.** On the road where the selected driver scored 635 and crashed five times, the new driver scored **670 without crashing**. At 19.8 seconds it saw a refill eight sideways steps away and turned right. On eight previously unseen roads both drivers made the same **4,792 moves**, received the same **19,168 pictures** and scored **5,479 points** each. I kept the current contest notebook. The candidate needs to improve at least one previously unseen road to qualify. [Watch the comparison](https://lucronn.github.io/sdcp/#replay-9294f875a844a423) · [Twelve roads and the Mac repeat](benchmarks/racing-health/straight-refill-detour/)
