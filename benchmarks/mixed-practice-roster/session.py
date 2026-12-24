@@ -13,7 +13,7 @@ from evidence import archive
 from stage_roster import HERE, BENCH, HOST, read, stage
 
 
-def session(root, hosted, kit, selected, trial, current):
+def session(root, hosted, kit, selected, trial, current, *, share_cameras=False):
     root.mkdir(parents=True)
     records = root/"records"
     records.mkdir()
@@ -43,9 +43,11 @@ def session(root, hosted, kit, selected, trial, current):
         book = current if current and role=="selected" else package/"sdcp-contest.ipynb"
         assert sha256(book.read_bytes()).hexdigest()==releases[role]["notebook"]
         assert sha256((source/"agent.py").read_bytes()).hexdigest()==releases[role]["agent"]
+        command = [sys.executable,HERE/"play.py",source,kit,book,records/role]
+        if share_cameras and role == order[1]:
+            command.extend(["--reuse-camera",records/order[0]])
         with (records/(role+".log")).open("x") as log:
-            subprocess.run([sys.executable,HERE/"play.py",source,kit,book,records/role],
-                           check=True,stdout=log,stderr=subprocess.STDOUT)
+            subprocess.run(command,check=True,stdout=log,stderr=subprocess.STDOUT)
         print(role,"finished",flush=True)
     target = root/"evidence"
     target.mkdir()
@@ -59,10 +61,12 @@ if __name__=="__main__":
     cli=ArgumentParser(description=__doc__)
     cli.add_argument("output",type=Path)
     cli.add_argument("--hosted",action="store_true")
+    cli.add_argument("--share-cameras",action="store_true",help="Reuse matching JPEGs from the first entrant")
     for name in ("kit","selected","trial","current"):
         cli.add_argument("--"+name,type=Path)
     args=cli.parse_args()
     if not args.hosted and any(p is None for p in (args.kit,args.selected,args.trial,args.current)):
         cli.error("A local comparison needs both packages, the current practice notebook and the staged mixed kit")
     session(args.output.resolve(),args.hosted,*(p.resolve() if p is not None else None
-                                                for p in (args.kit,args.selected,args.trial,args.current)))
+                                                for p in (args.kit,args.selected,args.trial,args.current)),
+            share_cameras=args.share_cameras)

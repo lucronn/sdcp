@@ -3,17 +3,19 @@
 import argparse
 from collections import deque
 from concurrent.futures import ThreadPoolExecutor
+import errno
 from hashlib import sha256
 import json
 import os
 from pathlib import Path
+import stat
 import sys
 
 
 class PictureRecorder:
     """Write original JPEGs off the request thread, with at most two queued batches."""
 
-    def __init__(self, output):
+    def __init__(self, output, *, reference=None):
         self.directory = output / "pictures"
         self.directory.mkdir()
         self.seen = set()
@@ -21,10 +23,41 @@ class PictureRecorder:
         self.writer = ThreadPoolExecutor(max_workers=1)
         self.batches = deque()
         self.error = None
+        self.reference = reference
+        self.shared_files = self.shared_bytes = 0
+
+    def _link_matching(self, destination, jpeg):
+        pending = destination.with_suffix(".link")
+        try:
+            os.link(self.reference / destination.name, pending, follow_symlinks=False)
+        except (NotImplementedError, FileNotFoundError, NotADirectoryError, PermissionError):
+            return False
+        except OSError as exc:
+            if exc.errno in {errno.EXDEV, errno.ENOTSUP, errno.EOPNOTSUPP, errno.EMLINK, errno.ENOSYS}:
+                return False
+            raise
+        try:
+            info = pending.lstat()
+            if not stat.S_ISREG(info.st_mode) or info.st_size != len(jpeg):
+                return False
+            try:
+                matches = pending.read_bytes() == jpeg
+            except OSError:
+                return False
+            if matches:
+                pending.replace(destination)
+            return matches
+        finally:
+            pending.unlink(missing_ok=True)
 
     def _write(self, batch):
         for key, jpeg in batch:
-            (self.directory / (key + ".jpg")).write_bytes(jpeg)
+            destination = self.directory / (key + ".jpg")
+            if self.reference is not None and self._link_matching(destination, jpeg):
+                self.shared_files += 1
+                self.shared_bytes += len(jpeg)
+            else:
+                destination.write_bytes(jpeg)
 
     def _wait_oldest(self):
         try:
@@ -68,9 +101,12 @@ class PictureRecorder:
         pending = output / "pictures.json.tmp"
         pending.write_text(json.dumps(self.history, separators=(",", ":")) + "\n")
         pending.replace(output / "pictures.json")
+        if self.reference is not None:
+            stats = dict(unique_files=len(self.seen), shared_files=self.shared_files, shared_bytes=self.shared_bytes)
+            (output / "camera-storage.json").write_text(json.dumps(stats, indent=2) + "\n")
 
 
-def play(project, kit, notebook, output, game, minutes, day, seed_salt=None, *, published=False, cave_digs=False, profile_decisions=False):
+def play(project, kit, notebook, output, game, minutes, day, seed_salt=None, *, published=False, cave_digs=False, profile_decisions=False, reference=None):
     from datetime import date
     from types import SimpleNamespace
 
@@ -91,7 +127,7 @@ def play(project, kit, notebook, output, game, minutes, day, seed_salt=None, *, 
         if not published:
             assert not {"title", "game_id", "genre"}.intersection(info)
         if recorder is None:
-            recorder = PictureRecorder(output)
+            recorder = PictureRecorder(output, reference=reference)
         recorder.observe(packet)
         return original(gateway, packet, tools)
 
@@ -123,7 +159,7 @@ def play(project, kit, notebook, output, game, minutes, day, seed_salt=None, *, 
             # A practice failure before the first picture has an empty camera.
             # Only the process that created pictures/ may publish its manifest.
             try:
-                empty = PictureRecorder(output)
+                empty = PictureRecorder(output, reference=reference)
             except FileExistsError:
                 pass
             else:
@@ -138,6 +174,8 @@ if __name__ == "__main__":
     p.add_argument("--minutes", type=float, default=0.5)
     p.add_argument("--day", default="2026-12-19")
     p.add_argument("--seed-salt")
+    p.add_argument("--reuse-camera", type=lambda path: Path(path).resolve(), metavar="PICTURES",
+                   help="Share exact JPEG files from an earlier recording's immutable pictures directory")
     p.add_argument("--published", action="store_true", help="Record an organizer-published game with its normal info fields")
     p.add_argument("--cave-digs", action="store_true", help="Record pictured excavation evidence in an anonymous Cavebots run")
     p.add_argument("--profile-decisions", action="store_true", help="Measure request preparation, participant time and reply delivery")
@@ -154,4 +192,5 @@ if __name__ == "__main__":
         published=args.published,
         cave_digs=args.cave_digs,
         profile_decisions=args.profile_decisions,
+        reference=args.reuse_camera,
     )

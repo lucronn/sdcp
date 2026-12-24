@@ -13,7 +13,7 @@ from unittest.mock import patch
 from stage_roster import ANONYMOUS, BENCH
 
 
-def play(source, kit, notebook, output):
+def play(source, kit, notebook, output, reference=None):
     os.environ.update(GGA_ROOT=str(kit), GGA_HEADLESS="1", GGA_GAMES="all", GGA_MINUTES=".5")
     sys.path[:0] = [str(source),str(kit)]
     import practice_notebook
@@ -24,7 +24,8 @@ def play(source, kit, notebook, output):
 
     def episode(gateway, game, game_id, published, *args, **kwargs):
         folder = gateway.current_observer.folder
-        camera = recorder_type(folder)
+        prior = reference / folder.relative_to(output) / "pictures" if reference is not None else None
+        camera = recorder_type(folder, reference=prior)
         gateway.mixed_camera = camera
         gateway.mixed_episode = dict(game=game_id,published=published,checked=0)
         assert published == (game_id not in ANONYMOUS)
@@ -66,5 +67,7 @@ if __name__=="__main__":
     cli=ArgumentParser(description=__doc__)
     for name in ("source","kit","notebook","output"):
         cli.add_argument(name,type=Path)
+    cli.add_argument("--reuse-camera",type=Path,help="Reuse identical files from a previous mixed circuit")
     args=cli.parse_args()
-    play(*(p.resolve() for p in (args.source,args.kit,args.notebook,args.output)))
+    play(*(p.resolve() for p in (args.source,args.kit,args.notebook,args.output)),
+         reference=args.reuse_camera.resolve() if args.reuse_camera else None)

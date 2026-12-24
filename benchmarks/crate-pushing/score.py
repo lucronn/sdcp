@@ -212,7 +212,9 @@ def reconcile_keys(rows, images, picture, win):
     )
 
 
-def audit(run):
+def audit(run, *, seconds=60):
+    if type(seconds) is not int or seconds < 1:
+        raise ValueError("The practice duration must be a positive whole number of seconds")
     read = lambda name: json.loads((run / name).read_bytes())
     rows = list(map(json.loads, (run / "turns.jsonl").read_bytes().splitlines()))
     packets = read("pictures.json")
@@ -223,7 +225,7 @@ def audit(run):
         == len(packets)
         == practice["steps"]
         == official["cadence_stats"]["replies"]
-        == 299
+        == seconds * 5 - 1
     )
     assert (
         not practice["agent_errors"]
@@ -235,7 +237,7 @@ def audit(run):
         for k in ("refused", "dropped", "replaced", "relaunches", "reloads")
     )
     assert (
-        practice["game_s"] == 60
+        practice["game_s"] == seconds
         and practice["wall_capped_s"] is None
         and official["score"] is None
     )
