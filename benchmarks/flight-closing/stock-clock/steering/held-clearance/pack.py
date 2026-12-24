@@ -13,6 +13,16 @@ from tempfile import TemporaryDirectory
 
 GAMES = tuple(f"fresh-{course}-{name}" for course in ("e", "f") for name in ("released", "clearance", "held"))
 RECEIPTS = ("turns.jsonl", "last-pair.json", "practice.json", "gga_run_details.json", "submission.parquet")
+PROFILE_RECEIPTS = ("camera-clock.json", "notebook/agent-timings.jsonl", "decision-timings.jsonl")
+
+
+def recording_receipts(folder):
+    if not (folder / "camera-clock.json").exists():
+        return RECEIPTS
+    for name in PROFILE_RECEIPTS:
+        if not (folder / name).is_file():
+            raise ValueError(f"Missing original profile receipt: {folder / name}")
+    return RECEIPTS + PROFILE_RECEIPTS
 
 
 def ordered_pictures(folder, order):
@@ -56,7 +66,7 @@ def write_archive(root, output, shared, games, picture_order="digest"):
                 for game in games:
                     folder = root / game
                     photos = ordered_pictures(folder, picture_order)
-                    for path in [*photos, *(folder / name for name in RECEIPTS)]:
+                    for path in [*photos, *(folder / name for name in recording_receipts(folder))]:
                         data = path.read_bytes()
                         member = tarfile.TarInfo(path.relative_to(root).as_posix())
                         member.mode = 0o644

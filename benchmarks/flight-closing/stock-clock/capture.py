@@ -33,7 +33,8 @@ def save_picture(folder, jpeg, reference=None):
 
 
 def capture(stage, output, minutes=10, *, seed_salt=None, game="asteroid_capitalist", score_strips_only=False,
-            practice_date=None, reference_pictures=None):
+            practice_date=None, reference_pictures=None, profile_decisions=False):
+    stage, output = stage.resolve(), output.resolve()
     if output.exists():
         raise FileExistsError(output)
     if score_strips_only and game != "blarglike":
@@ -50,7 +51,18 @@ def capture(stage, output, minutes=10, *, seed_salt=None, game="asteroid_capital
     original = Observations.record
     args = Namespace(notebook=stage/"sdcp-contest.ipynb", output=output, games=game,
                      minutes=minutes, hash_frames=True, headed=False, practice_seed_salt=seed_salt,
-                     practice_date=practice_date)
+                     practice_date=practice_date, profile_decisions=profile_decisions)
+
+    def run():
+        practice(args, kit)
+        if profile_decisions:
+            ready = (output / "notebook/listening.json").read_bytes()
+            metadata = json.loads(ready)
+            receipt = json.loads((output / "practice.json").read_bytes())
+            if (metadata["notebook_sha256"] != receipt["notebook_sha256"]
+                    or metadata["profile_clock"]["session"] != receipt["decision_timing"]["clock_session"]):
+                raise ValueError("The camera and participant clocks belong to different runs")
+            (output / "camera-clock.json").write_bytes(ready)
     if score_strips_only:
         sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "maze-control-clock/headless-mesa"))
         from strips import write_strips
@@ -62,7 +74,7 @@ def capture(stage, output, minutes=10, *, seed_salt=None, game="asteroid_capital
                 return original(observer, log, packet, reply, elapsed_ms)
 
             with patch.object(Observations, "record", record_score):
-                practice(args, kit)
+                run()
         return
 
     final_pair = []
@@ -73,7 +85,7 @@ def capture(stage, output, minutes=10, *, seed_salt=None, game="asteroid_capital
 
     try:
         with patch.object(Observations, "record", record):
-            practice(args, kit)
+            run()
     finally:
         if final_pair:
             photos = []
@@ -94,9 +106,11 @@ if __name__ == "__main__":
     cli.add_argument("--game", choices=("asteroid_capitalist", "blarglike"), default="asteroid_capitalist")
     cli.add_argument("--score-strips-only", action="store_true",
                      help="Archive the exact Blarglike scoreboard at each decision")
+    cli.add_argument("--profile-decisions", action="store_true",
+                     help="Retain the gateway and participant clocks with the decision pictures")
     cli.add_argument("--reference-pictures", type=Path, metavar="DIRECTORY",
                      help="Share identical original JPEGs with a completed recording on the same filesystem")
     args = cli.parse_args()
     capture(args.stage.resolve(), args.output.resolve(), args.minutes, seed_salt=args.seed_salt,
             game=args.game, score_strips_only=args.score_strips_only, practice_date=args.practice_date,
-            reference_pictures=args.reference_pictures)
+            reference_pictures=args.reference_pictures, profile_decisions=args.profile_decisions)

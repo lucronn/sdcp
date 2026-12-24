@@ -12,7 +12,7 @@ import tarfile
 HERE = Path(__file__).resolve().parent
 BENCH = HERE.parents[2]
 sys.path.insert(0, str(BENCH / "flight-closing/stock-clock/steering/held-clearance"))
-from pack import RECEIPTS, write_archive
+from pack import RECEIPTS, recording_receipts, write_archive
 
 
 def digest(path):
@@ -44,7 +44,7 @@ def pack_pair(folder, board, output):
         path = folder / name
         for photo in (path / "decision-pictures").iterdir():
             expected[photo.relative_to(folder).as_posix()] = photo.stem
-        for receipt in RECEIPTS:
+        for receipt in recording_receipts(path):
             expected[name + "/" + receipt] = digest(path / receipt)
     verified = {}
     with zstd_members(temp) as archive:
