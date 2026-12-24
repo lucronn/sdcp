@@ -1,0 +1,5 @@
+# Test the learned colors directly
+
+The current notebook learns its frog and lane colors from the camera. It computes three arrays of floating-point distances and their maximum to decide whether a pixel is close enough. The candidate will compute exact integer limits for those colors once and test pixels against them. The selected control is `b17b6bc94a57ed827d97a0ae081339b498ef2e6adb5178b0c4346f68a79ee4d7`.
+
+Use the selected notebook's original January, February and March 90-second cameras. Require 1,347 identical decisions and identical optical board results on both pictures examined per turn, including missing readings. Check fractional centers and exact-boundary samples. Time four alternating pairs of fresh processes per camera inside the full decision method. Require at least 15% lower median decision CPU total per course and no more than 5% higher p95 decision CPU. Report any miss. These are measurements on fixed organizer input. Only a separate live game can establish delivery or outcome.
