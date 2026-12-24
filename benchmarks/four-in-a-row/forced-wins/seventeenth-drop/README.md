@@ -23,6 +23,8 @@ One full repeat reversed which notebook ran first. Again the previous player dre
 
 The downloadable trial passed its 789 source tests, built all six native helpers and completed a private, unscored Kaggle CPU save. Kaggle executed the 26 released notebook cells and wrote its single expected placeholder row. [Trial download](https://github.com/lucronn/sdcp/releases/tag/pictured-winning-disc) · [Kaggle receipt](kaggle-save.json) · [Kaggle output](kaggle-save.parquet) · [Camera archive checksums](archives.json)
 
+The independently started Ubuntu compatibility run also finished. Both downloads made identical moves and received identical pictures on all 596 turns across the four official games. Both flat and nested notebook saves passed. The missed opening turn on the outside opponent still determines the release decision. [Ubuntu result](ubuntu-stock.json) · [Original stock receipts](https://github.com/lucronn/sdcp/releases/download/pictured-winning-disc/ubuntu-stock-receipts.tar.zst) · [CI run](https://github.com/lucronn/sdcp/actions/runs/51552730028) · [Opening-turn investigation](https://github.com/lucronn/sdcp/issues/194)
+
 ## Reproduce
 
 Run `python3 reproduce.py` with Python 3.12 or newer to download the two frozen notebooks, verify their identities, rebuild the 288 legal positions and grade both players. To inspect the live result, extract the original game archive and run the following commands from this directory. The camera check uses Pillow and PyArrow. The offline referee uses a C++17 compiler and the video uses FFmpeg.

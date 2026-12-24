@@ -8,6 +8,8 @@ Running practice locally? [Sync your workspace to the selected notebook](benchma
 
 ## What changed inside SDCP?
 
+**Giving GPT the road measurements.** On the same 12 racing frames, the same GPT model got a valid move back within 1.5 seconds **2 times with screenshots** and **9 times with SDCP**. SDCP measured the car and lane markings locally before calling the model. Each approach won one of the four live races. [Watch the matched-frame comparison](https://github.com/lucronn/sdcp/releases/download/race-comparison/same-model-race.mp4) · [Per-frame timings](benchmarks/matched-turns.csv)
+
 **Reading a desktop edit.** The screen already shows the letters around a blinking cursor. SDCP keeps those letters and checks which stroke moved. On 24 edits in two Linux text editors, the same OCR engine found the expected word **18 times** with SDCP and **4 times** when reading the whole selected area. Median local processing fell from **38.7 ms to 3.1 ms**. Six edits still failed. [Watch the same edit side by side](https://lucronn.github.io/sdcp/#replay-eecc411f61779b21) · [Original pixels, code and timings](benchmarks/desktop-demos/first-changed-text/)
 
 **Checking a jump in Frogger.** The old player decoded **174,800 pixels** to check one hop. The revised player can use **1,537** around the frog and reuse the traffic it already read. It made the same **1,344 moves** with **12.8% less decision CPU on Mac** and **12.4% less on Ubuntu**. On a fresh Mac course both players reached bay 5 at 44.15 seconds. [Watch the rectangle follow the frog](https://lucronn.github.io/sdcp/#replay-f40d3c59c933a6d9) · [Code change and pixel checks](benchmarks/moving-lanes/transfer/traffic-history/hop-region/)
