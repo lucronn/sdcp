@@ -1,0 +1,285 @@
+--- a/desktop/selected_change.py
++++ b/desktop/selected_change.py
+@@ -104,9 +104,11 @@
+     bounds = tuple(request['bounds'])
+     native = tuple(physical_bounds(bounds, request['scale']))
+     grid = request.get('change_grid')
+-    return_mode = request.get('watch_return') is True
++    count_cycles = request.get('watch_cycles') is True
++    return_mode = count_cycles or request.get('watch_return') is True
+     compare = None if return_mode else comparison_for(grid)
+     departure = None
++    edges = []
+     anchor = last = None
+     scope = last_source = None
+     checked_frame = checked_ns = 0
+@@ -152,7 +154,13 @@
+                     # A patch describes the difference from the last revision. The
+                     # anchor can be several revisions older, so compare the full field.
+                     if current.kind != 'same':
+-                        if current.rgba != anchor.rgba:
++                        away = current.rgba != anchor.rgba
++                        if count_cycles:
++                            if away != bool(len(edges) % 2):
++                                if len(edges) == 128:
++                                    break
++                                edges.append(str(frame))
++                        elif away:
+                             if departure is None:
+                                 departure = dict(changed_frame=str(frame), changed_ns=str(stamp))
+                         elif departure is not None:
+@@ -190,6 +198,13 @@
+                 last, last_source = current, source
+                 checked_frame, checked_ns = frame, stamp
+     except TimeoutError:
++        if count_cycles:
++            if (deadline.expired() and anchor is not None and checked_frame > anchor.frame_id
++                    and 0 <= time.monotonic_ns() - checked_ns <= 250_000_000):
++                return dict(status='cycles', run_id=run.hex(), selection=list(native), surface_id=str(scope[0]),
++                            baseline_frame=str(anchor.frame_id), frame_id=str(checked_frame),
++                            timestamp_ns=str(checked_ns), edges=edges)
++            return {'status': 'interrupted'}
+         if ((not return_mode or deadline.expired()) and anchor is not None and last.frame_id > anchor.frame_id and
+                 0 <= time.monotonic_ns() - last.timestamp_ns <= 250_000_000):
+             return dict(status='away' if departure else 'equal_samples', run_id=run.hex(), selection=list(native),
+--- a/desktop/text_readback.py
++++ b/desktop/text_readback.py
+@@ -51,10 +51,13 @@
+             fields | {'expected_surface','comparison'}, fields | {'expected_surface','watch_change'},
+             fields | {'watch_change','change_grid'}, fields | {'watch_change','change_grid','expected_surface'},
+             fields | {'watch_change','change_text'}, fields | {'watch_change','change_text','expected_surface'},
+-            fields | {'watch_change','watch_return'}, fields | {'watch_change','watch_return','expected_surface'}):
++            fields | {'watch_change','watch_return'}, fields | {'watch_change','watch_return','expected_surface'},
++            fields | {'watch_change','watch_cycles'}, fields | {'watch_change','watch_cycles','expected_surface'}):
+         raise ValueError('Invalid request fields')
+     if 'watch_return' in request and request['watch_return'] is not True:
+         raise ValueError('Unsupported return watch')
++    if 'watch_cycles' in request and request['watch_cycles'] is not True:
++        raise ValueError('Unsupported cycle watch')
+     if 'change_text' in request and request['change_text'] is not True:
+         raise ValueError('Unsupported change text format')
+     if 'watch_change' in request and request['watch_change'] is not True:
+--- a/deploy/vps/text_readback.py
++++ b/deploy/vps/text_readback.py
+@@ -366,9 +366,11 @@
+         grid = None
+         text_mode = isinstance(request, dict) and 'change_text' in request
+         return_mode = isinstance(request, dict) and 'watch_return' in request
+-        if text_mode or return_mode:
+-            flag = 'watch_return' if return_mode else 'change_text'
+-            if request[flag] is not True or 'change_grid' in request or (text_mode and return_mode):
++        count_cycles = isinstance(request, dict) and 'watch_cycles' in request
++        if text_mode or return_mode or count_cycles:
++            flags = [k for k in ('change_text', 'watch_return', 'watch_cycles', 'change_grid') if k in request]
++            flag = flags[0]
++            if len(flags) != 1 or request[flag] is not True:
+                 raise ReadError('Select one change format.', 400)
+             selection = list(check_selection({k: v for k, v in request.items() if k != flag}))
+         elif isinstance(request, dict) and 'change_grid' in request:
+@@ -389,6 +391,17 @@
+                         or not 0 < counter(reply['baseline_frame']) < counter(reply['frame_id'])):
+                     raise ValueError('Different selection or publication')
+                 fields = {'status', 'run_id', 'selection', 'surface_id', 'baseline_frame', 'frame_id', 'timestamp_ns'}
++                if count_cycles:
++                    if (reply['status'] != 'cycles' or set(reply) != fields | {'edges'}
++                            or not isinstance(reply['edges'], list) or len(reply['edges']) > 128):
++                        raise ValueError('Invalid cycle evidence')
++                    previous, end = counter(reply['baseline_frame']), counter(reply['frame_id'])
++                    for edge in reply['edges']:
++                        frame = counter(edge)
++                        if not previous < frame <= end:
++                            raise ValueError('Unordered change in selected area')
++                        previous = frame
++                    return reply
+                 if reply['status'] == 'equal_samples' and set(reply) == fields:
+                     return reply
+                 if return_mode:
+--- a/deploy/vps/desktop.js
++++ b/deploy/vps/desktop.js
+@@ -212,6 +212,7 @@
+     if(watching) selection.watch_change=true;
+     if(watching && $('change-format').value==='text') selection.change_text=true;
+     if(watching && $('change-format').value==='return') selection.watch_return=true;
++    if(watching && $('change-format').value==='cycles') selection.watch_cycles=true;
+     if(watching && $('change-format').value==='grid') {
+       const [x,y,w,h]=bounds;
+       selection.change_grid=[Math.min(8,Math.ceil((x+w)*scale)-Math.floor(x*scale)),
+@@ -231,7 +232,7 @@
+         readStatus.textContent='Watch interrupted. Select the area again to start a fresh watch.';
+         return;
+       }
+-      if(watching && result.status==='equal_samples') {
++      if(watching && !selection.watch_cycles && result.status==='equal_samples') {
+         readStatus.textContent='No change across checked frames '+result.baseline_frame+'–'+result.frame_id+'.';
+         return;
+       }
+@@ -240,6 +241,27 @@
+       let nativeHeight=Math.ceil((y+h)*scale)-Math.floor(y*scale);
+       const score=result.confidence;
+       if(watching) {
++        if(selection.watch_cycles) {
++          const expected=[Math.floor(x*scale),Math.floor(y*scale),nativeWidth,nativeHeight];
++          const positive=v=>typeof v==='string' && /^[1-9][0-9]{0,19}$/.test(v) && BigInt(v)<2n**64n;
++          if(result.status!=='cycles' || result.run_id!==run_id || !Array.isArray(result.selection) ||
++             result.selection.length!==4 || !expected.every((v,i)=>v===result.selection[i]) ||
++             ![result.surface_id,result.baseline_frame,result.frame_id,result.timestamp_ns].every(positive) ||
++             !Array.isArray(result.edges) || result.edges.length>128 || !result.edges.every(positive))
++            throw Error('Incomplete change count.');
++          let previous=BigInt(result.baseline_frame);
++          const end=BigInt(result.frame_id);
++          if(previous>=end) throw Error('Invalid observation interval.');
++          for(const edge of result.edges.map(BigInt)) {
++            if(edge<=previous || edge>end) throw Error('Invalid change order.');
++            previous=edge;
++          }
++          const count=Math.floor(result.edges.length/2);
++          const final=result.edges.length%2?' Different at the end.':' Matched at the end.';
++          readStatus.textContent=count+(count===1?' return':' returns')+' to the original pixels across frames '+
++            result.baseline_frame+'–'+result.frame_id+'.'+final;
++          return;
++        }
+         if(selection.watch_return) {
+           const expected=[Math.floor(x*scale),Math.floor(y*scale),nativeWidth,nativeHeight];
+           const counters=[result.baseline_frame,result.changed_frame,result.frame_id,result.changed_ns,result.timestamp_ns];
+--- a/deploy/vps/desktop.html
++++ b/deploy/vps/desktop.html
+@@ -24,7 +24,7 @@
+ <section id="read-panel" aria-label="Read text from the desktop" hidden>
+ <p>Drag to select an area on the live desktop, up to 256 × 256 native pixels.</p>
+ <label><input type="checkbox" id="read-change"> Show the next change in the selected area (2 seconds)</label>
+-<label id="change-format-label" hidden>Display <select id="change-format"><option value="pixels">Changed pixels</option><option value="grid">Changed cells on an 8 × 8 grid</option><option value="text">Text on the changed frame</option><option value="return">When the original pixels return</option></select></label>
++<label id="change-format-label" hidden>Display <select id="change-format"><option value="pixels">Changed pixels</option><option value="grid">Changed cells on an 8 × 8 grid</option><option value="text">Text on the changed frame</option><option value="return">When the original pixels return</option><option value="cycles">Count returns to the original pixels</option></select></label>
+ <details><summary>Enter coordinates</summary>
+ <form id="read-coordinates" class="control-row" aria-label="Selection in logical desktop pixels">
+ <label>X <input name="x" type="number" min="0" step="1" required></label>
+--- a/desktop/tests/test_selected_change.py
++++ b/desktop/tests/test_selected_change.py
+@@ -45,6 +45,38 @@
+         self.closed = True
+ 
+ class SelectedChangeTests(unittest.IsolatedAsyncioTestCase):
++    async def test_count_tracks_only_changes_of_equality_to_the_complete_anchor(self):
++        b = BLACK[:-1] + b'\x01'
++        c = b'\x02' + b[1:]
++        req = {**REQUEST, 'watch_cycles':True}
++        for samples, edges in (([BLACK,b,c,b,BLACK,b,BLACK], ['11','14','15','16']),
++                               ([BLACK,BLACK], []), ([BLACK,b,c], ['11'])):
++            feed = Frames(samples)
++            result = await watch(req,frames=feed,crops=feed,seconds=.02)
++            self.assertEqual((result['status'],result['edges']), ('cycles',edges))
++            self.assertEqual(result['frame_id'], str(9+len(samples)))
++            self.assertNotIn('png_base64',result)
++        # A verified same descriptor after the anchor extends the observation.
++        feed = Frames([BLACK,BLACK])
++        feed.generations = [10,10]
++        result = await watch(req,frames=feed,crops=feed,seconds=.02)
++        self.assertEqual((result['edges'],result['frame_id'],feed.reads), ([], '11', 1))
++
++    async def test_count_discards_partial_evidence_on_gap_overflow_or_transport_error(self):
++        b = BLACK[:-1] + b'\x01'
++        class Failure(Frames):
++            async def next(self):
++                pkt = await super().next()
++                if self.index == 3:
++                    if reason == 'timeout':
++                        raise TimeoutError
++                    pkt['frame_id'] = '90'
++                return pkt
++        for reason in ('gap', 'timeout', 'overflow'):
++            feed = Frames([BLACK,b]*66) if reason == 'overflow' else Failure([BLACK,b,BLACK,BLACK])
++            self.assertEqual(await watch({**REQUEST, 'watch_cycles':True},frames=feed,crops=feed),
++                             {'status':'interrupted'})
++
+     async def test_return_compares_complete_field_even_when_only_last_patch_restores(self):
+         from unittest.mock import patch
+         a = BLACK
+--- a/deploy/vps/test_text_readback.py
++++ b/deploy/vps/test_text_readback.py
+@@ -67,6 +67,22 @@
+ 
+ 
+ class ReadbackTests(unittest.IsolatedAsyncioTestCase):
++    async def test_count_is_bound_to_the_interval_and_cannot_return_an_image(self):
++        selection = {**SELECTION,'watch_cycles':True}
++        receipt = dict(status='cycles',run_id=SELECTION['run_id'],selection=[1,3,4,3],surface_id='9',
++                       baseline_frame='17',frame_id='22',timestamp_ns='310',edges=['18','19','21','22'])
++        for edges in ([], ['18'], receipt['edges']):
++            self.transport.exchange.return_value = {**receipt,'edges':edges}
++            self.assertEqual(await self.reader.read_change(selection), self.transport.exchange.return_value)
++        for update in ({'edges':['22','21']},{'edges':['17']},{'edges':['23']},{'edges':[18]},
++                       {'edges':['18']*129},{'png_base64':'aa'},{'status':'equal_samples'}):
++            self.transport.exchange.return_value = {**receipt,**update}
++            with self.assertRaises(ReadError):
++                await self.reader.read_change(selection)
++        for update in ({'watch_cycles':False},{'watch_return':True},{'change_grid':[2,2]}):
++            with self.assertRaises(ReadError):
++                await self.reader.read_change({**selection,**update})
++
+     async def test_return_receipt_is_ordered_and_has_no_image_or_ocr(self):
+         selection = {**SELECTION,'watch_return':True}
+         receipt = dict(status='returned',run_id=SELECTION['run_id'],selection=[1,3,4,3],surface_id='9',
+@@ -392,7 +408,7 @@
+                 host.text_reader.prepare.assert_awaited_once()
+                 host.text_reader.read.assert_not_awaited()
+                 host.change_reader.prepare = AsyncMock()
+-                for mode in ('pixels', 'grid', 'text'):
++                for mode in ('pixels', 'grid', 'text', 'return', 'cycles'):
+                     resp = await client.post('/desktop/agent/prepare-read', headers=headers, json={'watch': mode})
+                     self.assertEqual(resp.status, 204)
+                     host.change_reader.prepare.assert_awaited_with(text_watch=mode == 'text')
+--- a/desktop/web-tests/text_readback.mjs
++++ b/desktop/web-tests/text_readback.mjs
+@@ -23,7 +23,7 @@
+     assert.equal(req.headers.origin,origin);
+     let body='';
+     for await(const part of req) body+=part;
+-    if(body) assert.ok(['pixels','text','return'].includes(JSON.parse(body).watch));
++    if(body) assert.ok(['pixels','text','return','cycles'].includes(JSON.parse(body).watch));
+     preparations.push(res);
+     if(preparations.length>1) {res.writeHead(204);res.end();}
+   } else if (req.url === '/desktop/agent/read-text') {
+@@ -171,6 +171,22 @@
+   away.res.writeHead(200,{'Content-Type':'application/json'});
+   away.res.end(JSON.stringify({...history,status:'away'}));
+   await page.getByText('Changed on frame 83. Still different on frame 88.').waitFor();
++  await page.locator('#change-format').selectOption('cycles');
++  await form.locator('button').click();
++  const counted=await pending(8);
++  assert.equal(counted.body.watch_cycles,true);
++  assert.equal(counted.body.watch_return,undefined);
++  const cycles={status:'cycles',run_id:run,selection:[2,4,64,32],surface_id:'9',
++    baseline_frame:'81',frame_id:'90',timestamp_ns:'1200000000',edges:['83','84','88','89']};
++  counted.res.writeHead(200,{'Content-Type':'application/json'});
++  counted.res.end(JSON.stringify(cycles));
++  await page.getByText('2 returns to the original pixels across frames 81–90. Matched at the end.').waitFor();
++  assert.equal(await page.locator('#read-patch').getAttribute('src'),null);
++  await form.locator('button').click();
++  const unsorted=await pending(9);
++  unsorted.res.writeHead(200,{'Content-Type':'application/json'});
++  unsorted.res.end(JSON.stringify({...cycles,edges:['84','83']}));
++  await page.getByText('Invalid change order.').waitFor();
+   clearInterval(beat);beat=undefined;
+   await page.waitForFunction(()=>document.querySelector('#read-text').disabled);
+   assert.equal(await panel.isVisible(),false);
+@@ -179,8 +195,8 @@
+   sendFrame();
+   await page.waitForFunction(()=>document.body.dataset.live==='true');
+   assert.equal(await page.locator('#read-text').isVisible(),false);
+-  assert.equal(preparations.length,5); // Two opens, watch selection and two format changes.
+-  assert.equal(requests.length,8); // Exactly one per explicit valid selection.
++  assert.equal(preparations.length,6);
++  assert.equal(requests.length,10); // Exactly one per explicit valid selection.
+   assert.deepEqual(unexpected,[]);
+   assert.deepEqual(errors,[]);
+   console.log('Chromium verified nonblocking preparation, native-scale selection, letterboxing, physical cap, keyboard coordinates, OCR, empty text, stale results, missing video, and zero input or chat requests.');
+--- a/deploy/vps/desktop_host.py
++++ b/deploy/vps/desktop_host.py
+@@ -418,7 +418,7 @@
+                 choice = decode(await request.read())
+             except (ValueError, UnicodeError):
+                 raise web.HTTPBadRequest(text='Invalid watch format') from None
+-            if not isinstance(choice, dict) or set(choice) != {'watch'} or choice['watch'] not in ('text', 'pixels', 'grid', 'return'):
++            if not isinstance(choice, dict) or set(choice) != {'watch'} or choice['watch'] not in ('text', 'pixels', 'grid', 'return', 'cycles'):
+                 raise web.HTTPBadRequest(text='Invalid watch format')
+             mode = choice['watch']
+         try:

@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Two changes between identical screenshots
+
+In a Linux text editor, a word turned blue, went back to normal, changed again and came back. The first and last pictures match. The earlier SDCP watch reported the first return and stopped. I changed the guest and dashboard so one request can count every return during the watch. The new watch found both and sent four frame numbers with **zero image bytes**. [Watch the old and new results on the same recording](media/practice-demos/count-selected-returns/two-changes.mp4) · [Inspect the guest, host and dashboard changes](benchmarks/desktop-demos/count-selected-returns/watch.patch)
+
+I checked **264** selected areas from two editors and five game recordings against their original pixels. All 264 counts agreed. Eleven changed and returned twice. Their starting and ending pixels matched in all eleven. This was a local replay through the production guest and host. The largest JSON response was 200 bytes. [All counts, frame receipts and reproduction instructions](benchmarks/desktop-demos/count-selected-returns/) · [GitHub issue](https://github.com/lucronn/sdcp/issues/209)
+
 ## Seven remembered rounds on Mac and Ubuntu
 
 The same player learned the four pad positions on two authors’ Simon boards. On Ubuntu it cleared **seven rounds in 30 seconds on each board**, repeating the Mac result. The previous player cleared zero. Across hosts, all 64 acknowledged clicks hit the same pads in order, even though 57 landed at different coordinates. [Watch the two fourth rounds side by side](media/practice-demos/one-new-light/ubuntu-two-authors.mp4) · [See both original Ubuntu scoreboards and click positions](benchmarks/four-color-memory/one-new-light/selection/)
