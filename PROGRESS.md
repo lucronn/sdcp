@@ -2,11 +2,11 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
-## Two discs moved. Forty held still.
+## The player remeasured two squares and reused 40 readings
 
 At **6.20 seconds**, the player receives a fresh picture. It resizes the board rectangle, compares the pixels in each square and remeasures the colors of just **2 of 42**. The other 40 retain their verified readings. The green outlines in the replay show the two it checked again. [Watch the 18-second comparison](media/practice-demos/changed-disc-samples/read-the-board.mp4) · [Inspect the sample pixels and code](benchmarks/four-in-a-row/changed-disc-samples/board-region/)
 
-On Ubuntu, decision CPU through the winning drop fell from **719 to 375 ms** on the dashed board and **193 to 149 ms** on a second author’s canvas board. All **298 moves** and all **12,516 cell colors** matched. The first attempt missed its speed target on the dashed board. [First attempt](benchmarks/four-in-a-row/changed-disc-samples/) · [Mac and Ubuntu timings](benchmarks/four-in-a-row/changed-disc-samples/board-region/)
+On Ubuntu, decision CPU through the winning drop fell from **719 to 375 ms** on the dashed board and **193 to 149 ms** on a second author’s canvas board. All **298 decisions** and all **12,516 cell colors** matched. The first attempt missed its speed target on the dashed board. [First attempt](benchmarks/four-in-a-row/changed-disc-samples/) · [Mac and Ubuntu timings](benchmarks/four-in-a-row/changed-disc-samples/board-region/)
 
 ## The first move arrived in 65 ms instead of 123
 

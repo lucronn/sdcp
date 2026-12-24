@@ -1,6 +1,6 @@
 # Read the board rectangle after finding it once
 
-At 6.20 seconds, the camera shows two newly placed discs. The player remeasured **2 squares** and reused the readings for the other **40** after comparing all their sampled RGB bytes. The green borders in the film show exactly which samples changed. [18-second replay](../../../../media/practice-demos/changed-disc-samples/read-the-board.mp4) · [Every original per-frame sample trace](https://github.com/lucronn/sdcp/releases/download/pictured-disc-samples/disc-sample-traces.tar.gz)
+At 6.20 seconds, two of the 42 squares have changed since the previous camera reading. The player remeasured **2 squares** and reused the readings for the other **40** after comparing all their sampled RGB bytes. The green borders in the film show exactly which samples changed. [18-second replay](../../../../media/practice-demos/changed-disc-samples/read-the-board.mp4) · [Every original per-frame sample trace](https://github.com/lucronn/sdcp/releases/download/pictured-disc-samples/disc-sample-traces.tar.gz)
 
 The first picture locates the grid in a full thumbnail. Subsequent pictures use the existing bilinear resize routine for the rectangle covering the disc centers. It retains the full thumbnail’s coordinate system and filter neighbors. A missing region or a changed aspect ratio takes the existing full-thumbnail path. The player still receives the complete JPEG. This change reduces the resized output and repeated color measurements inside the participant. The policy continues to check the board, gravity and pending drop on each turn. [Participant source patch](reader.patch) · [Exactness and fallback tests](test_disc_samples.py)
 
@@ -20,3 +20,7 @@ To reproduce the timing panel, extract the [original paired camera archive](http
 ```sh
 python ../measure.py panel EARLIER_SOURCE REVISED_SOURCE ORGANIZER_KIT ORIGINAL_CAMERAS --study .
 ```
+
+Both releases won all three fresh live pairs. On the new 1100 × 820 board, the opening grid was 50 native pixels farther right. Both players landed 18 drops, won on frame 146 and made the same 149 decisions. Six replay pairs on this wider board put Mac decision CPU through the final drop at **305 ms before and 242 ms after**. All 6,258 cell readings matched. [Fresh live outcomes](live-results.json) · [Wider board timings](wide-timing.json) · [Wider board pixel trace](wide-pixels.json.gz) · [Original cameras and inputs for six games](https://github.com/lucronn/sdcp/releases/download/pictured-disc-samples/board-region-games.tar.zst)
+
+The revised canvas run missed three scheduled updates after winning. Both slow requests carried an unchanged end-screen picture. The native receipts show how long the replies took. [Measured delays and registered repeat](relay-check.md)

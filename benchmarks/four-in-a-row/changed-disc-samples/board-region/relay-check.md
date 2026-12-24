@@ -1,0 +1,5 @@
+# Three missed camera updates after the canvas win
+
+In the first live canvas pair both notebooks placed eight confirmed discs and won on frame 67. The revised run missed scheduled observations 336, 340 and 456. The organizer received two skip replies in 482 and 259 ms, beyond its 150 ms handout budget. Both requests showed the same 59,121-byte end-screen JPEG as their preceding request. The original trace measures the round trip. It cannot identify which process used that time. [All three first pairs](live-results.json)
+
+Freeze the notebooks, viewport, game date and seed. After the Mac standard-game circuit finishes, repeat two canvas pairs serially with the organizer's existing request and participant timers switched on for both notebooks. Use earlier then revised for pair one, revised then earlier for pair two. Report all four attempts, the visible result, received decisions, missing frames and the time spent in the player and relay at any gap. Compare the slowest reply in every run. Timing evidence from a repeat can distinguish its own delays. The three original missing observations remain on the record.
