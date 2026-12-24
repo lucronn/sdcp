@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The maze player took the extra flower and still made the stairs
+
+With five seconds left, the new player counts the steps to a flower and then to the exit. On the October board it kept the flower and matched the current contestant at **300**. On two fresh Mac boards it climbed one floor higher, finishing **408–384 in May** and **442–416 in November**. All three games finished. [Watch the three players side by side](benchmarks/maze-control-clock/last-stairs/current-notebook/flower-then-stairs/three-maze-players.mp4#t=0.1) · [Game-by-game scores](benchmarks/maze-control-clock/last-stairs/current-notebook/flower-then-stairs/mac-results.json)
+
+The new recordings reused 1,373 pictures from the controls. Saving the remaining 32 pictures and the three action logs took **7.52 MB**. The January and Ubuntu tests use the published notebook. [Reconstruct the original recordings](benchmarks/maze-control-clock/last-stairs/current-notebook/flower-then-stairs/mac-deltas.json) · [Follow the release tests](https://github.com/lucronn/sdcp/issues/181)
+
 ## Four seconds changed the winner on the October maze
 
 At 116 seconds, the player that rushed upstairs led **285–266**. Both games stopped early in the original test. When the current contest notebook played the full two minutes on the same October board, it picked up one more flower, took the stairs at 117 seconds and reached **300**. The stair-first player peaked at **285**. Both completed all 599 decisions. [Watch the 26-second replay](benchmarks/maze-control-clock/last-stairs/current-notebook/one-more-flower.mp4#t=0.1) · [Scores on the original game pictures](benchmarks/maze-control-clock/last-stairs/current-notebook/mac-october.json) · [Next maze tests](https://github.com/lucronn/sdcp/issues/181)

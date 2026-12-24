@@ -17,7 +17,7 @@ def check(archive, receipt, cameras, stages):
     assert archive.name == expected["asset"] and digest(archive) == expected["sha256"]
     identity = json.loads((HERE / "builds.json").read_bytes())["trial"]
     assert digest(stages / "trial/sdcp-contest.ipynb") == identity["notebook"]
-    with TemporaryDirectory(dir=stages) as directory:
+    with TemporaryDirectory() as directory:
         # Packed camera paths can refer to an earlier camera's identical pictures.
         subprocess.run(["tar", "--zstd", "-xf", archive, "-C", directory], check=True)
         reports = {}

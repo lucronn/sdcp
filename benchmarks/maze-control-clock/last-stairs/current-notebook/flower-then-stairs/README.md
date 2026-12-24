@@ -5,3 +5,19 @@ The current notebook on the complete October board picked up a flower and still 
 The candidate was frozen before inspecting either fresh date’s scores. Its package passed 775 tests and built all six native helpers. Compare it with the original contest notebook on October, May and November. Preserve October’s score and the old January and August decisions, gain on at least one fresh date, and avoid a loss on the other before further release checks. [Public registration](https://github.com/lucronn/sdcp/issues/181#issuecomment-8014848570) · [Notebook identity](builds.json) · [Rebuilt package](package.json)
 
 On the recorded October control the new player repeated all 599 moves. It followed the January winner for 2,980 of 2,999 moves before turning up at 596.2 seconds. On May it differed from the stair-first player's camera at 115.8 seconds and the control at 117.0. The new moves require fresh games to measure the outcome. A separate ten-minute January pair tests the published downloads against the historical 123-point gain. [October controls](october-control.json) · [January winner's camera](january-winner.json) · [Both May cameras](may-cameras.json) · [January registration](https://github.com/lucronn/sdcp/issues/181#issuecomment-8015011333)
+
+## Three live Mac games
+
+The new player kept October's extra flower and reached one more floor than the current contestant on both new dates. Every game finished with all 599 decisions and 2,400 drawn frames. On October the new player matched all 599 of the current player's moves and pictures. On May it waited until 117.0 seconds to take a different route and reached floor 17 by 119.4. On November the first different move came at 115.4 seconds. [Watch the three players](three-maze-players.mp4#t=0.1) · [Mac scorecards](mac-results.json)
+
+| Last visible practice score | Current contestant | Stairs first | Flower, then stairs |
+| --- | ---: | ---: | ---: |
+| October | 300 | 285 | **300** |
+| May | 384 | 408 | **408** |
+| November | 416 | 442 | **442** |
+
+May's current contestant reached 384 on its final decision. Its highest score on two successive decisions was 360. The stair-first player's October score disappeared after it ran out of charge. All displayed flower-then-stairs scores were also confirmed on successive decisions. The practice gateway saved 0.0 for each entry. [October originals](mac-october.json) · [May originals](mac-may.json) · [November originals](mac-november.json)
+
+Across the three games, 1,373 of the new player’s stored picture paths matched pictures already in the corresponding control archives. The 32 additional pictures and all three sets of original action and organizer receipts took **7.52 MB**. Restoring each recording from its control and its new files reproduced the complete score audit. [Three additional archives](mac-deltas.json) · [Control archives](../archives.json) · [Restoration and audit](compare_live.py)
+
+The three-date Mac scoring check passed. The native portability and January comparisons determine whether to select this notebook. [Ubuntu pairs](https://github.com/lucronn/sdcp/actions/runs/51476556699) · [Ten-minute January pair](https://github.com/lucronn/sdcp/actions/runs/51476283510) · [Four stock games and both save layouts](https://github.com/lucronn/sdcp/actions/runs/51477116888)
