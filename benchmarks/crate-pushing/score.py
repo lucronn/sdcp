@@ -64,7 +64,7 @@ def square_centers(mask):
     )
 
 
-def photograph(path, key):
+def photograph(path, key, *, confirm_win_text=None):
     assert sha256(path.read_bytes()).hexdigest() == key
     with Image.open(path) as source:
         rgb = source.convert("RGB")
@@ -91,6 +91,8 @@ def photograph(path, key):
                 np.count_nonzero(original & mask) / np.count_nonzero(original | mask)
                 >= 0.94
             ):
+                return dict(won=True)
+            if confirm_win_text is not None and confirm_win_text(key):
                 return dict(won=True)
     if len(buttons) != 1 or len(player) != 1 or not gold + green:
         raise ValueError(
@@ -212,7 +214,7 @@ def reconcile_keys(rows, images, picture, win):
     )
 
 
-def audit(run, *, seconds=60):
+def audit(run, *, seconds=60, confirm_win_text=None):
     if type(seconds) is not int or seconds < 1:
         raise ValueError("The practice duration must be a positive whole number of seconds")
     read = lambda name: json.loads((run / name).read_bytes())
@@ -259,7 +261,7 @@ def audit(run, *, seconds=60):
 
     @lru_cache(maxsize=1024)
     def picture(key):
-        return photograph(run / "pictures" / (key + ".jpg"), key)
+        return photograph(run / "pictures" / (key + ".jpg"), key, confirm_win_text=confirm_win_text)
 
     levels = []
     transitions = []

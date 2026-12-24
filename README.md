@@ -10,6 +10,8 @@ Running practice locally? [Sync your workspace to the selected notebook](benchma
 
 ## What changed inside SDCP?
 
+**Both practice cameras now take 49.5% less space together.** The recorder reuses a matching JPEG after checking its exact bytes. All eight recordings remained readable after the reference copy was removed. [Watch the two players and the disk measurement](https://lucronn.github.io/sdcp/#replay-e1d65d1f7d783a3b) · [Reproduce the measurements](benchmarks/mixed-practice-roster/)
+
 **The player can move on when it sees a click work.** On the same two-minute Hard game it cleared 19 rounds, up from 17. Easy stayed at 14. Replaying the clicks through the ordinary desktop watcher located all 553 visible responses without returning an image. [Watch the same twelve clicks side by side](https://lucronn.github.io/sdcp/#replay-c64e92f3d1fe97ba) · [Both notebook runs and the separate desktop receipts](benchmarks/four-color-memory/visible-click-response/)
 
 **The contest player can follow four colors through two strips of the camera.** Once it finds the board, the player asks the JPEG decoder for the rows crossing the pads. On a two-minute Hard recording, it rebuilt the full thumbnail twice instead of 492 times. All 599 moves matched. Jump to the comparison to see the rows it actually used. [Watch both readers](https://lucronn.github.io/sdcp/#replay-e503c036f2ccf016) · [Code and timed runs](benchmarks/four-color-memory/four-sampled-colors/)

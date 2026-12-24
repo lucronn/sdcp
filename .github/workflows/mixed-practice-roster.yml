@@ -1,5 +1,11 @@
 name: Play eight games in one participant process
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      share_cameras:
+        description: Share previously recorded matching JPEGs across the two participants
+        type: boolean
+        default: true
 permissions:
   contents: read
 jobs:
@@ -33,7 +39,12 @@ jobs:
           python -m playwright install chromium
           if ! pkg-config --exists libjpeg; then sudo apt-get install -y libjpeg-dev; fi
       - name: Play both circuits and exercise the offline saves
-        run: python -u benchmarks/mixed-practice-roster/session.py "$RUNNER_TEMP/mixed" --hosted
+        env:
+          SHARE_CAMERAS: ${{ inputs.share_cameras }}
+        run: |
+          args=(--hosted)
+          if [[ "$SHARE_CAMERAS" == "true" ]]; then args+=(--share-cameras); fi
+          python -u benchmarks/mixed-practice-roster/session.py "$RUNNER_TEMP/mixed" "${args[@]}"
       - uses: actions/upload-artifact@v6
         if: always()
         with:

@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## One notebook across eight episodes
+
+I ran each notebook through four organizer games and four anonymous episodes in a single process on Mac and Ubuntu. The installed player waited at both Simon menus. The experimental notebook read the buttons and repeated the flashes. Completed rounds went from **0 to 8 on Hard** and **0 to 6 on Easy**. Both notebooks also won Connect Four and solved the four-crate Sokoban board. [Watch the two Mac players on the same game clocks](media/practice-demos/mixed-practice-roster/eight-episodes.mp4) · [See every game result and matching control](benchmarks/mixed-practice-roster/)
+
+The recorder now checks each camera file against the earlier run before keeping another copy. Together the two Mac cameras used **284.8 MB, down from 564.0 MB**. After deleting the test reference I could still verify all eight experimental recordings. On a fresh race the recorder shared 586 of 586 distinct images and delivered every frame. [Disk allocation by episode](benchmarks/mixed-practice-roster/storage-mac.json) · [Live race](benchmarks/mixed-practice-roster/live-storage.json) · [Issue 215](https://github.com/lucronn/sdcp/issues/215)
+
 ## Clicking while the last button is still lit
 
 The memory player used to wait for each button to fade after the screen already showed that its click worked. I let it click a different button as soon as the camera confirmed the first one. On the same two-minute Mac Hard game, the time between different buttons fell from **600 to 400 ms**. It completed **19 rounds, up from 17**. Easy stayed at 14. The revised player entered all fifteen clicks in the next round, but the recording ended before the game confirmed it. [Watch both players on the same sequence](media/practice-demos/visible-click-response/same-two-minutes.mp4) · [Compare all cues, inputs and level advances](benchmarks/four-color-memory/visible-click-response/)

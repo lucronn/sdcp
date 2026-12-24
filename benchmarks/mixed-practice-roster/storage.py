@@ -85,7 +85,7 @@ def compare(records, work):
                 fraction_saved=saved/totals["ordinary_allocated"], restored_after_reference_removal=True)
 
 
-def live(run, reference):
+def live(run, reference, *, check_inodes=True):
     practice = read(run/"practice.json")
     native = read(run/"gga_run_details.json")["per_game_results"][0]
     packets = read(run/"pictures.json")
@@ -102,7 +102,12 @@ def live(run, reference):
     manifest = verify(run,run)
     actual, previous = inventory(run), inventory(reference)
     shared = actual.keys() & previous.keys()
-    assert shared and all(actual[k][0] == previous[k][0] for k in shared)
+    assert shared
+    if check_inodes:
+        assert all(actual[k][0] == previous[k][0] for k in shared)
+    else:
+        # Independent downloads cannot preserve hard links across distinct archives.
+        assert all((run/"pictures"/k).read_bytes() == (reference/"pictures"/k).read_bytes() for k in shared)
     stats = read(run/"camera-storage.json")
     assert stats == dict(unique_files=len(actual), shared_files=len(shared), shared_bytes=sum(actual[k][1] for k in shared))
     return dict(seed=native["seed"], decisions=len(turns), frames=596, manifest=manifest, **stats)

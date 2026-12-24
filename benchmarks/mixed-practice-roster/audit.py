@@ -53,11 +53,23 @@ def outcome(root, game, role, native, saved):
                       and len(data["winning_cells"] or [])==4 and not data["unresolved"])
             return dict(kind="columns",won=proved,details=data)
         if game=="warehouse":
-            data = CRATE_JUDGE(folder,seconds=30)
-            return dict(kind="warehouse",won=bool(data["win"]),details=data)
+            transcript = read(HERE/"ubuntu-win-text.json")
+            confirmed = set()
+
+            def confirm_win_text(key):
+                if key != transcript["picture_sha256"] or "A Winner is You!" not in transcript["text"].splitlines():
+                    return False
+                confirmed.add(key)
+                return True
+
+            data = CRATE_JUDGE(folder,seconds=30,confirm_win_text=confirm_win_text)
+            if confirmed:
+                assert data["win"] and confirmed == {data["win"]["after"]}
+            method = "full-frame transcription and English OCR" if confirmed else "original glyph template"
+            return dict(kind="warehouse",won=bool(data["win"]),terminal_reader=method,details=data)
         mode=game.removeprefix("memory_")
         titles=(labels() | read(MEMORY.parents[1]/"four-sampled-colors/headings.json") |
-                read(MEMORY.parents[1]/"visible-click-response/headings.json") | read(HERE/"headings.json"))
+                read(MEMORY.parents[1]/"visible-click-response/headings.json"))
         data=registered_case(folder,mode,role,titles,RELEASES)
         return dict(kind="memory",rounds=data["completed"],details=data)
 
@@ -108,16 +120,19 @@ def examine(root, role):
                 frames[frame]=key
         for key in set(frames.values()):
             assert sha256((directory/"pictures"/(key+".jpg")).read_bytes()).hexdigest()==key
-        clean=(ticks==list(range(4,600,4)) and list(frames)==list(range(1,597)) and game["status"]=="ok"
-               and game["elapsed_s"]==entry["game_s"]==30 and entry["wall_capped_s"] is None
-               and game["picture_stats"]["drawn"]==600 and not game["action_errors"]
-               and not any(entry[k] for k in ("agent_errors","dropped","refused"))
-               and not any(game["cadence_stats"][k] for k in ("dropped","refused","replaced","relaunches","reloads"))
-               and not any(game["render_stats"][k] for k in ("input_timeouts","hangs","relaunch_reasons","reader_lost","observer_failures","wall_capped_s")))
+        cadence = {k:game["cadence_stats"][k] for k in ("dropped","refused","replaced","relaunches","reloads")}
+        rendering = {k:game["render_stats"][k] for k in ("input_timeouts","hangs","relaunch_reasons","reader_lost",
+                                                            "observer_failures","wall_capped_s")}
+        errors = {k:entry[k] for k in ("agent_errors","dropped","refused")}
+        clean = (ticks==list(range(4,600,4)) and list(frames)==list(range(1,597)) and game["status"]=="ok"
+                 and game["elapsed_s"]==entry["game_s"]==30 and entry["wall_capped_s"] is None
+                 and game["picture_stats"]["drawn"]==600 and not game["action_errors"]
+                 and not any(errors.values()) and not any(cadence.values()) and not any(rendering.values()))
         row=dict(seed=game["seed"],seconds=game["elapsed_s"],decisions=len(ticks),frames=len(frames),
                  clean=clean,first=ticks[0],last=ticks[-1],first_camera=next(iter(frames.values())),
                  identifying_fields=sorted(present),organizer_score=game["score"],parquet_score=saved["score"],
-                 missing_decisions=sorted(set(range(4,600,4))-set(ticks)),missing_frames=sorted(set(range(1,597))-frames.keys()))
+                 missing_decisions=sorted(set(range(4,600,4))-set(ticks)),missing_frames=sorted(set(range(1,597))-frames.keys()),
+                 cadence=cadence,rendering=rendering,participant_errors=errors,action_errors=game["action_errors"])
         row["result"]=outcome(base,name,role,game,saved) if clean else dict(kind="incomplete")
         episodes[name]=row
         streams[name]=(frames,decision,replies)
@@ -144,6 +159,16 @@ def measure(root):
         comparison[name]=row
     report = dict(selected=selected,trial=trial,comparison=comparison)
     if (root/"saves").exists():
+        sdk = read(BENCH/"submission-output/public-roster/hosted-linux/inputs.json")
+        server_path, = (name for name in sdk["files"] if name.endswith("/gga_inference_server.py"))
+        stages = {}
+        for role,identity in RELEASES.items():
+            stage = read(root/(role+"-stage.json"))
+            assert stage == dict(notebook=identity["notebook"], source=identity["source"], agent=identity["agent"],
+                                 sdk_commit=sdk["commit"], verified_files=len(sdk["files"]),
+                                 game_assets=sum(name.startswith("assets/") for name in sdk["files"]))
+            stages[role] = stage
+        report["package_staging"] = stages
         saves = {}
         pins = read(BENCH/"four-color-memory/visible-click-response/package.json")
         for layout,mount in (("nested","competitions/generalist-gaming-agent"),("flat","generalist-gaming-agent")):
@@ -152,7 +177,7 @@ def measure(root):
             assert entry["agent_sha256"] == RELEASES["trial"]["agent"]
             assert entry["notebook_sha256"] == RELEASES["trial"]["notebook"]
             assert entry["cells"] == 27 and sorted(entry["compiled_helpers"]) == sorted(pins["native_helpers"])
-            assert entry["sdk_path"] == "/kaggle/input/" + mount + "/kaggle_evaluation/gga_inference_server.py"
+            assert entry["sdk_path"] == "/kaggle/input/" + mount + "/" + server_path
             rows = pq.read_table(case/"submission.parquet").to_pylist()
             assert rows == [{"game_id":"placeholder","score":0.0}]
             saves[layout] = dict(entry=entry,rows=rows)

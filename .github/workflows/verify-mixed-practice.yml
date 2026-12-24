@@ -1,0 +1,38 @@
+name: Recheck mixed practice from the released game cameras
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: |
+            benchmarks/mixed-practice-roster
+            benchmarks/four-color-memory
+            benchmarks/four-in-a-row
+            benchmarks/crate-pushing
+            benchmarks/unfamiliar-paddle
+            benchmarks/moving-lanes/transfer/decision-clock
+            benchmarks/submission-output/public-roster/hosted-linux
+            benchmarks/submission-output/public-roster/owned-reader/arm-linux
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install the pinned camera and table readers
+        run: |
+          python -m pip install tesserocr==2.13.0 -r benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
+      - name: Exercise recorder fallbacks
+        run: python -m unittest discover -s benchmarks/unfamiliar-paddle/camera-storage
+      - name: Download the original cameras and reproduce both scorecards
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download mixed-practice-roster --pattern '*.tar.gz' --dir "$RUNNER_TEMP/cameras"
+          mkdir -p "$RUNNER_TEMP/tessdata"
+          curl --fail --location --retry 2 --silent --show-error \
+            https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/87416418657359cb625c412a48b6e1d6d41c29bd/eng.traineddata \
+            -o "$RUNNER_TEMP/tessdata/eng.traineddata"
+          python -u benchmarks/mixed-practice-roster/verify.py "$RUNNER_TEMP/cameras" --scratch "$RUNNER_TEMP" --tessdata "$RUNNER_TEMP/tessdata"

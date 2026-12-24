@@ -2,6 +2,7 @@
 import errno
 from hashlib import sha256
 import json
+import os
 from pathlib import Path
 import shutil
 from tempfile import TemporaryDirectory
@@ -61,6 +62,39 @@ class ReferenceCameraTests(unittest.TestCase):
     def test_missing_reference_writes_normally(self):
         _,stats = self.capture()
         self.assertEqual(stats["shared_files"],0)
+
+    def test_reference_is_replaced_after_linking(self):
+        source = self.reference/self.name
+        source.write_bytes(self.jpeg)
+        wrong = b"x"*len(self.jpeg)
+        real_link = os.link
+
+        def replace_source_after_link(src, dst, **kwargs):
+            real_link(src, dst, **kwargs)
+            source.unlink()
+            source.write_bytes(wrong)
+
+        with patch("os.link", side_effect=replace_source_after_link):
+            new, stats = self.capture()
+        self.assertEqual(stats["shared_files"],1)
+        self.assertEqual(new.read_bytes(),self.jpeg)
+        self.assertEqual(source.read_bytes(),wrong)
+        self.assertFalse(source.samefile(new))
+
+    def test_unreadable_link_falls_back_without_publishing_it(self):
+        source = self.reference/self.name
+        source.write_bytes(self.jpeg)
+        original_read = Path.read_bytes
+
+        def cannot_read_pending(path):
+            if path.suffix == ".link":
+                raise PermissionError("Read denied")
+            return original_read(path)
+
+        with patch.object(Path,"read_bytes",cannot_read_pending):
+            new,stats = self.capture()
+        self.assertFalse(source.samefile(new))
+        self.assertEqual(stats["shared_bytes"],0)
 
     def test_cross_device_and_denied_links_write_normally(self):
         (self.reference/self.name).write_bytes(self.jpeg)
