@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Seven remembered rounds on Mac and Ubuntu
+
+The same player learned the four pad positions on two authors’ Simon boards. On Ubuntu it cleared **seven rounds in 30 seconds on each board**, repeating the Mac result. The previous player cleared zero. Across hosts, all 64 acknowledged clicks hit the same pads in order, even though 57 landed at different coordinates. [Watch the two fourth rounds side by side](media/practice-demos/one-new-light/ubuntu-two-authors.mp4) · [See both original Ubuntu scoreboards and click positions](benchmarks/four-color-memory/one-new-light/selection/)
+
+I selected the new notebook after all 596 standard-game moves and decision-time pictures matched on each host and both Ubuntu saves passed. Kaggle’s private copy also matched every move and picture on the Mac. Nine acknowledgments came a frame later in one game. Repeating the identical original file also shifted one acknowledgment by a frame. The score stayed at 20. [Download the selected player](https://github.com/lucronn/sdcp/releases/download/one-new-light/sdcp-contest.ipynb) · [Compare the original control clocks](benchmarks/four-color-memory/one-new-light/selection/qualification.json)
+
 ## The game showed one light and asked for four clicks
 
 On two independently written Simon boards the game flashes one new pad per round. By round four the first three pads exist only in the player's memory. The released SDCP player pressed Start and stayed at Level 1. I changed the player to remember each flash and to recognize the screen's response to its own clicks. It reached **Level 8 in 30 seconds on both boards**. I froze the notebooks before either comparison. [Watch both players on the same clock](media/practice-demos/one-new-light/remember-the-whole-pattern.mp4) · [See every flash, accepted click and level heading](benchmarks/four-color-memory/one-new-light/)
