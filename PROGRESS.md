@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Redrawing only the edges that moved
+
+At 17 seconds in Breakout the ball and paddle have moved. The old reader measures all **120,000** edge positions again. SDCP checks the pixels and measures **4,096**. The outlines match exactly. The same code runs on Pong and reproduced the full filter on **165 frames** from two Linux text editors. The replay shows the camera beside the edges the player actually used. [Watch the moving tiles](media/practice-demos/changed-court-outlines/only-the-moving-edges.mp4) · [Check the implementation and measurements](benchmarks/unfamiliar-paddle/changed-outlines/) · [Issue 219](https://github.com/lucronn/sdcp/issues/219)
+
 ## The target under the player
 
 The warehouse player saw four crates and three targets and waited all 30 seconds. I changed it to step off the square it was covering and look again. The fourth target appeared. It solved that board in **6.4 seconds** and two more in **8.0 and 6.2 seconds**. When I removed the target altogether it took one step, saw bare floor and left every crate alone. [Watch what the first step reveals](media/practice-demos/covered-warehouse-target/under-the-player.mp4) · [Inspect the moves, pictures and source](benchmarks/crate-pushing/covered-target/)

@@ -12,6 +12,8 @@ Running practice locally? [Sync your workspace to the selected notebook](benchma
 
 ## What changed inside SDCP?
 
+**The player can keep an outline when its source pixels stay the same.** At 17 seconds in Breakout, the ball and paddle moved. The old reader measured 120,000 edge positions. SDCP measured 4,096 and got the same outline. The replay shows which tiles needed work in Breakout and Pong. [Watch both courts](https://lucronn.github.io/sdcp/#replay-ae84c2f91878eda2) · [Code and measurements](benchmarks/unfamiliar-paddle/changed-outlines/)
+
 **The practice camera can reproduce the input queue the player saw.** On the same race, clearing that queue reproduced 115 of 149 steering decisions. Keeping it reproduced all 149. A full eight-game notebook replay matched 1,192 controls in 5.8 seconds. [Watch the first different decision](https://lucronn.github.io/sdcp/#replay-9e2986b03922064c) · [Camera and measurements](benchmarks/mixed-practice-roster/complete-camera/)
 
 **The warehouse player checks whether a wall moved before measuring the grid again.** On recorded four-crate games it used 43% less CPU on Mac and 41% less on Ubuntu through the winning push. On fresh boards three pairs matched every move. The earlier player missed one turn in the fourth. [Watch the exact pixels](https://lucronn.github.io/sdcp/#replay-558e628a60ebd59d) · [Measurements and code](benchmarks/crate-pushing/wall-scanlines/)
