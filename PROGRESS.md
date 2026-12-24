@@ -6,7 +6,11 @@
 
 With five seconds left, the new player counts the steps to a flower and then to the exit. On the October board it kept the flower and matched the current contestant at **300**. On two fresh Mac boards it climbed one floor higher, finishing **408–384 in May** and **442–416 in November**. All three games finished. [Watch the three players side by side](benchmarks/maze-control-clock/last-stairs/current-notebook/flower-then-stairs/three-maze-players.mp4#t=0.1) · [Game-by-game scores](benchmarks/maze-control-clock/last-stairs/current-notebook/flower-then-stairs/mac-results.json)
 
-The new recordings reused 1,373 pictures from the controls. Saving the remaining 32 pictures and the three action logs took **7.52 MB**. The January and Ubuntu tests use the published notebook. [Reconstruct the original recordings](benchmarks/maze-control-clock/last-stairs/current-notebook/flower-then-stairs/mac-deltas.json) · [Follow the release tests](https://github.com/lucronn/sdcp/issues/181)
+Six Ubuntu games reproduced all three Mac scores using the public downloads. Across the three Mac games, the new recordings reused 1,373 pictures from the controls. Saving the remaining 32 pictures and the three action logs took **7.52 MB**. [Ubuntu scores](benchmarks/maze-control-clock/last-stairs/current-notebook/flower-then-stairs/ubuntu-results.json) · [Reconstruct the original recordings](benchmarks/maze-control-clock/last-stairs/current-notebook/flower-then-stairs/mac-deltas.json) · [Follow the release tests](https://github.com/lucronn/sdcp/issues/181)
+
+August finished **504–504**, with identical decisions and pictures on all 599 turns. The candidate completed all four stock games on Ubuntu and passed 775 installed tests. The ten-minute January comparison is the remaining score check before choosing a contest entry. [August scorecard](benchmarks/maze-control-clock/last-stairs/current-notebook/flower-then-stairs/mac-august.json) · [Four-game results](benchmarks/maze-control-clock/last-stairs/current-notebook/flower-then-stairs/stock-qualification.json) · [January runs](https://github.com/lucronn/sdcp/issues/181#issuecomment-8015439817)
+
+The second player in a November replay used **8.9 MB** of additional picture data. An independent copy used **214.6 MB**. Sharing 455 identical pictures kept the full recording and reproduced the same scores. [Storage measurement](benchmarks/maze-control-clock/last-stairs/current-notebook/flower-then-stairs/capture-storage.json)
 
 ## Four seconds changed the winner on the October maze
 

@@ -8,12 +8,41 @@ import sys
 from unittest.mock import patch
 
 
+def save_picture(folder, jpeg, reference=None):
+    """Retain the delivered bytes, sharing an immutable reference picture when possible."""
+    key = sha256(jpeg).hexdigest()
+    target = folder / (key + ".jpg")
+    if target.is_file():
+        return key
+    folder.mkdir(exist_ok=True)
+    if reference is not None:
+        previous = reference / target.name
+        try:
+            if not previous.is_symlink() and previous.is_file() and previous.read_bytes() == jpeg:
+                target.hardlink_to(previous)
+                return key
+        except OSError:
+            # An unavailable reference or a cross-volume link still allows an independent recording.
+            pass
+    try:
+        target.write_bytes(jpeg)
+    except OSError:
+        target.unlink(missing_ok=True)
+        raise
+    return key
+
+
 def capture(stage, output, minutes=10, *, seed_salt=None, game="asteroid_capitalist", score_strips_only=False,
-            practice_date=None):
+            practice_date=None, reference_pictures=None):
     if output.exists():
         raise FileExistsError(output)
     if score_strips_only and game != "blarglike":
         raise ValueError("The score-strip region is defined only for Blarglike")
+    if reference_pictures is not None:
+        if score_strips_only:
+            raise ValueError("A picture reference applies only to complete picture captures")
+        if not reference_pictures.is_dir():
+            raise NotADirectoryError(reference_pictures)
     kit, source = stage/"kit", stage/"source"
     sys.path[:0] = [str(source), str(kit)]
     from practice_notebook import Observations, practice
@@ -38,11 +67,7 @@ def capture(stage, output, minutes=10, *, seed_salt=None, game="asteroid_capital
 
     final_pair = []
     def record(observer, log, packet, reply, elapsed_ms):
-        jpeg = packet["image"]
-        image = observer.folder/"decision-pictures"/(sha256(jpeg).hexdigest()+".jpg")
-        if not image.is_file():
-            image.parent.mkdir(exist_ok=True)
-            image.write_bytes(jpeg)
+        save_picture(observer.folder / "decision-pictures", packet["image"], reference_pictures)
         final_pair[:] = packet.get("frames", ())[-2:]
         return original(observer, log, packet, reply, elapsed_ms)
 
@@ -53,10 +78,7 @@ def capture(stage, output, minutes=10, *, seed_salt=None, game="asteroid_capital
         if final_pair:
             photos = []
             for seconds, jpeg in final_pair:
-                key = sha256(jpeg).hexdigest()
-                path = output/"decision-pictures"/(key+".jpg")
-                if not path.is_file():
-                    path.write_bytes(jpeg)
+                key = save_picture(output / "decision-pictures", jpeg, reference_pictures)
                 photos.append([seconds,key])
             (output/"last-pair.json").write_text(json.dumps(photos)+"\n")
 
@@ -72,6 +94,9 @@ if __name__ == "__main__":
     cli.add_argument("--game", choices=("asteroid_capitalist", "blarglike"), default="asteroid_capitalist")
     cli.add_argument("--score-strips-only", action="store_true",
                      help="Archive the exact Blarglike scoreboard at each decision")
+    cli.add_argument("--reference-pictures", type=Path, metavar="DIRECTORY",
+                     help="Share identical original JPEGs with a completed recording on the same filesystem")
     args = cli.parse_args()
     capture(args.stage.resolve(), args.output.resolve(), args.minutes, seed_salt=args.seed_salt,
-            game=args.game, score_strips_only=args.score_strips_only, practice_date=args.practice_date)
+            game=args.game, score_strips_only=args.score_strips_only, practice_date=args.practice_date,
+            reference_pictures=args.reference_pictures)

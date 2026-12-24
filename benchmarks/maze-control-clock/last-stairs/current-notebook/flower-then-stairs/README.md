@@ -20,4 +20,26 @@ May's current contestant reached 384 on its final decision. Its highest score on
 
 Across the three games, 1,373 of the new player’s stored picture paths matched pictures already in the corresponding control archives. The 32 additional pictures and all three sets of original action and organizer receipts took **7.52 MB**. Restoring each recording from its control and its new files reproduced the complete score audit. [Three additional archives](mac-deltas.json) · [Control archives](../archives.json) · [Restoration and audit](compare_live.py)
 
-The three-date Mac scoring check passed. The native portability and January comparisons determine whether to select this notebook. [Ubuntu pairs](https://github.com/lucronn/sdcp/actions/runs/51476556699) · [Ten-minute January pair](https://github.com/lucronn/sdcp/actions/runs/51476283510) · [Four stock games and both save layouts](https://github.com/lucronn/sdcp/actions/runs/51477116888)
+On November the new player matched every one of the stair-first player's 599 moves and decision pictures. On May it followed a third route, reaching floor 17 at 119.4 seconds. [Comparison with the stair-first recordings](compared-to-stairs.json)
+
+## Native Ubuntu results
+
+The public downloads played all three pairs again on Ubuntu x86-64. All six games finished and returned the same final and confirmed scores as the Mac. Each player delivered 599 replies and drew 2,400 frames per board. The October players also matched on every decision and picture. [Ubuntu scorecards](ubuntu-results.json) · [Original camera archives](ubuntu-archives.json) · [Host and notebook receipts](ubuntu-hosts.json)
+
+## August and the four stock games
+
+On August's board the two notebooks scored **504–504**. They matched on every one of the 599 decisions and pictures and completed all 2,400 frames apiece. The earlier stair-first player had scored 494 on this board. [August scorecard](mac-august.json) · [Original recording](august-archive.json) · [Registered August check](august-schedule.json)
+
+Both notebooks completed 30 seconds in each of the organizer's four stock games on Ubuntu. Each game delivered all 149 replies without a drop. Steering and decision pictures matched throughout the three games outside the maze. The candidate also produced a save from both supported input layouts, built six native helpers and passed 775 installed tests. [Compatibility results](stock-qualification.json) · [Original Ubuntu run](https://github.com/lucronn/sdcp/actions/runs/51477116888)
+
+The ten-minute January pair tests the remaining release condition. GitHub's Mac job ended before a runner started. The replacement uses the local Apple M4, the same two frozen downloads and the same pictured opening, seed and clock requirements. [Registered local pair](https://github.com/lucronn/sdcp/issues/181#issuecomment-8015439817) · [Hosted scheduling failure](https://github.com/lucronn/sdcp/actions/runs/51476283510/job/159077631990)
+
+## Storage for repeated practice games
+
+Re-recording the two November players' cameras tested whether the second player's JPEGs could share files with the first. Of its 474 distinct pictures, 455 matched byte for byte. This cut the additional picture data from **214.6 MB to 8.9 MB**, a **95.9% reduction**. All 599 decision images and both final frames were retained. Reading their scores again reproduced the original result. [Measured file sizes](capture-storage.json) · [Reproduce the measurement](capture_storage.py)
+
+To rebuild the comparison film, put the three `mac-first-*.tar.zst` controls and the three `mac-*-flower-delta.tar.zst` files in the same directory. With the practice Python dependencies, FFmpeg and Zstandard installed, run the following from this folder. The renderer checks each archive digest and reads the scoreboard from the original JPEG on every displayed turn.
+
+```sh
+python three_players.py "$CONTESTANT_SOURCE" "$CAMERA_ARCHIVES" three-maze-players.mp4
+```

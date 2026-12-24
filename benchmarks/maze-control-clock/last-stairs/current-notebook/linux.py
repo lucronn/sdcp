@@ -86,6 +86,7 @@ def execute(root, board, study=HERE, schedule_file=HERE / "schedule.json", label
     games.mkdir()
     exits = {}
     date = setup.get("requested_date", setup["date"])
+    reference = None
     for role in setup["order"]:
         capture = subprocess.run(
             [
@@ -99,6 +100,7 @@ def execute(root, board, study=HERE, schedule_file=HERE / "schedule.json", label
                 "--minutes",
                 str(schedule["seconds"] / 60),
                 *(["--practice-date", date] if date else []),
+                *(["--reference-pictures", reference] if reference else []),
             ],
             check=False,
         )
@@ -115,6 +117,8 @@ def execute(root, board, study=HERE, schedule_file=HERE / "schedule.json", label
             )
         ):
             capture.check_returncode()
+        if reference is None:
+            reference = folder / "decision-pictures"
     dest = root / "evidence"
     dest.mkdir()
     asset = pack_pair(games, board, dest / (label + "-" + board + ".tar.zst"))
