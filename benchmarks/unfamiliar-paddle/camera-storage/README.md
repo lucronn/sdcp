@@ -8,9 +8,13 @@ The practice recorder used to hold all original JPEGs until the game ended. A si
 
 For downloadable archives, SDCP gives each group of JPEG blocks a restart boundary before compressing pictures in time order. An unchanged group of blocks can then produce the same bytes in adjacent pictures even when a different part of the screen changes. The archive keeps this representation only when reversing it reproduces the original file byte for byte. Other JPEGs go into the archive untouched. Unpacking checks the digest of every JPEG and reconciles every picture with the original manifest. Notebook and opening-frame duplicates are excluded as in the earlier hosted archives.
 
-## Reproduce
+## Rebuild the picture in Chrome
 
 The [interactive two-second replay](https://lucronn.github.io/sdcp/camera-replay/#frame-4952) sends one opening picture and the JPEG blocks that changed in each of the next 40 frames. Your browser assembles the current JPEG, decodes it and verifies its RGB against the original. The right side highlights the areas that need refreshing. The player fetched **1.86 MB of camera data**. The 41 original JPEGs total **3.11 MB**. The first approach sent differences between decoded RGB spans and used **12.78 MB**. Both figures for the working player exclude the HTML, JavaScript, fonts and frame index. On desktop Chrome all 41 displayed canvases matched the original RGB and the player fetched each update once. Mobile Chrome passed forward and reverse stepping. [Original camera hashes and three payload sizes](../../../site/camera-replay/camera.json) · [Browser checks](browser-check.json) · [Export the same clip](export_replay.py)
+
+Switch the decoder between “Whole picture” and “Changed rows and their neighbors”. Both receive the same bytes. The whole-picture path decodes **760 rows** per update. The selective path builds a shorter JPEG containing the affected rows and the neighbors needed for accurate color. It decoded **533 rows on average** and copied the marked pixels into the previous picture. Both modes reproduced all 41 original RGB hashes. Across six counterbalanced Chrome runs, median local time to assemble, decode and copy an update fell from **5.0 ms to 3.1 ms**. This interval excludes fetching, hashing and painting the two demonstration canvases. [Every timing and row count](browser-row-timing.json) · [Run the measurement](check_replay.py)
+
+## Reproduce
 
 Install Python 3.11 or later, Zstandard and the libjpeg-turbo command-line tools. Unpack the portable download into a new directory with the command below. The usual pictures, camera manifest and organizer receipts appear under `restored/cameras/`.
 

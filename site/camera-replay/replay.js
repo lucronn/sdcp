@@ -21,6 +21,8 @@ async function start() {
   const picture = full.createImageData(width, height);
   const overlay = delta.createImageData(width, height);
   const cache = new Map();
+  const wholePicture = new URL(location.href).searchParams.get("decode") === "full";
+  get("decode").value = wholePicture ? "full" : "changed";
   let current = -1;
   let target = 0;
   let busy = false;
@@ -32,7 +34,11 @@ async function start() {
     if (!cache.has(index)) {
       cache.set(index, (async () => {
         const response = await fetchChecked("updates/" + frames[index].frame + ".bin");
-        const stream = response.body.pipeThrough(new DecompressionStream("deflate"));
+        const bytes = new Uint8Array(await response.arrayBuffer());
+        if (bytes.length !== frames[index].bytes || await digest(bytes) !== frames[index].wire_sha256) {
+          throw new Error("Update payload check failed");
+        }
+        const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate"));
         return new Uint8Array(await new Response(stream).arrayBuffer());
       })());
     }
@@ -40,7 +46,10 @@ async function start() {
   }
 
   let header;
+  let heightField;
   let blocks = [];
+  let decodedRows = 0;
+  let decodeMs = 0;
   const decoder = document.createElement("canvas");
   decoder.width = width;
   decoder.height = height;
@@ -48,6 +57,38 @@ async function start() {
   async function digest(data) {
     const bytes = new Uint8Array(await crypto.subtle.digest("SHA-256", data));
     return Array.from(bytes, b => b.toString(16).padStart(2, "0")).join("");
+  }
+
+  function startOfFrame(bytes) {
+    for (let pos = 2; pos + 9 < bytes.length && bytes[pos] === 255;) {
+      if (bytes[pos + 1] === 192) return pos + 5;
+      const length = 256 * bytes[pos + 2] + bytes[pos + 3];
+      if (length < 2) break;
+      pos += 2 + length;
+    }
+    throw new Error("Unsupported camera header");
+  }
+
+  function assemble(rows, columns, selectedHeight) {
+    let length = header.length;
+    for (const row of rows) {
+      for (let col = 0; col < columns; col++) length += blocks[row * columns + col].length + 2;
+    }
+    const jpeg = new Uint8Array(length);
+    jpeg.set(header);
+    new DataView(jpeg.buffer).setUint16(heightField, selectedHeight);
+    let pos = header.length;
+    let ordinal = 0;
+    for (const row of rows) {
+      for (let col = 0; col < columns; col++) {
+        const block = blocks[row * columns + col];
+        jpeg.set(block, pos);
+        pos += block.length;
+        jpeg[pos++] = 255;
+        jpeg[pos++] = ++ordinal === rows.length * columns ? 217 : 208 + (ordinal - 1) % 8;
+      }
+    }
+    return jpeg;
   }
 
   async function apply(index) {
@@ -62,10 +103,13 @@ async function start() {
     if (headSize) {
       if (replacements !== count || pos + headSize > data.length) throw new Error("Incomplete keyframe");
       header = data.slice(pos, pos + headSize);
+      heightField = startOfFrame(header);
       pos += headSize;
       blocks = new Array(count);
     }
     marked.fill(0);
+    const selected = new Uint8Array(Math.ceil(height / 16));
+    if (wholePicture || headSize) selected.fill(1);
     let last = -1;
     for (let i = 0; i < replacements; i++) {
       const unit = view.getUint16(pos, true);
@@ -77,35 +121,38 @@ async function start() {
       last = unit;
       const x = (unit % columns) * 16;
       const y = Math.floor(unit / columns) * 16;
+      // A 4:2:0 chroma sample can influence pixels in an adjacent row.
+      const blockRow = Math.floor(unit / columns);
+      selected.fill(1, Math.max(0, blockRow - 1), Math.min(selected.length, blockRow + 2));
       for (let row = Math.max(0, y - 1); row < Math.min(height, y + 17); row++) {
         marked.fill(1, row * width + Math.max(0, x - 1), row * width + Math.min(width, x + 17));
       }
     }
     if (pos !== data.length || !header) throw new Error("Unexpected update bytes");
-    const length = blocks.reduce((sum, block) => sum + block.length + 2, header.length);
-    const jpeg = new Uint8Array(length);
-    jpeg.set(header);
-    pos = header.length;
-    for (let i = 0; i < blocks.length; i++) {
-      const block = blocks[i];
-      jpeg.set(block, pos);
-      pos += block.length;
-      jpeg[pos++] = 255;
-      jpeg[pos++] = i === blocks.length - 1 ? 217 : 208 + i % 8;
+    const rows = Array.from(selected.keys()).filter(row => selected[row]);
+    decodedRows = rows.reduce((sum, row) => sum + Math.min(16, height - 16 * row), 0);
+    const started = performance.now();
+    if (decodedRows) {
+      const jpeg = assemble(rows, columns, decodedRows);
+      const bitmap = await createImageBitmap(new Blob([jpeg], {type: "image/jpeg"}), {colorSpaceConversion: "none"});
+      if (bitmap.height !== decodedRows || bitmap.width !== width) throw new Error("Decoded size check failed");
+      source.drawImage(bitmap, 0, 0);
+      bitmap.close();
+      const decoded = source.getImageData(0, 0, width, decodedRows).data;
+      let offset = 0;
+      for (const row of rows) {
+        const from = row * 16 * width;
+        const end = Math.min(n, from + 16 * width);
+        for (let i = from; i < end; i++, offset += 4) {
+          if (!wholePicture && !marked[i]) continue;
+          rgb[i*3] = decoded[offset];
+          rgb[i*3+1] = decoded[offset+1];
+          rgb[i*3+2] = decoded[offset+2];
+        }
+      }
     }
-    if (await digest(jpeg) !== frames[index].canonical) throw new Error("JPEG block check failed");
-    const bitmap = await createImageBitmap(new Blob([jpeg], {type: "image/jpeg"}), {colorSpaceConversion: "none"});
-    source.drawImage(bitmap, 0, 0);
-    bitmap.close();
-    const decoded = source.getImageData(0, 0, width, height).data;
-    let countMarked = 0;
-    for (let i = 0; i < n; i++) {
-      rgb[i*3] = decoded[i*4];
-      rgb[i*3+1] = decoded[i*4+1];
-      rgb[i*3+2] = decoded[i*4+2];
-      countMarked += marked[i];
-    }
-    if (countMarked !== frames[index].marked) throw new Error("Refresh area check failed");
+    decodeMs = performance.now() - started;
+    if (marked.reduce((a, b) => a + b, 0) !== frames[index].marked) throw new Error("Refresh area check failed");
     if (await digest(rgb) !== frames[index].rgb) throw new Error("Original RGB check failed");
     current = index;
   }
@@ -126,9 +173,11 @@ async function start() {
     const record = frames[current];
     slider.value = current;
     state.dataset.frame = record.frame;
+    state.dataset.rows = decodedRows;
+    state.dataset.decodeMs = decodeMs;
     state.textContent = (record.frame / camera.hz).toFixed(2) + " s   ·   " +
       record.control + "   ·   " + (100 - 100 * record.marked / n).toFixed(1) +
-      "% reused   ·   Original RGB verified";
+      "% reused   ·   " + decodedRows + "/" + height + " rows decoded   ·   Original RGB verified";
     get("back").disabled = current === 0;
     get("next").disabled = current === frames.length - 1;
   }
@@ -163,6 +212,12 @@ async function start() {
   }
 
   slider.addEventListener("input", () => { stop(); seek(Number(slider.value)); });
+  get("decode").onchange = () => {
+    const url = new URL(location.href);
+    url.searchParams.set("decode", get("decode").value);
+    if (current >= 0) url.hash = "frame-" + frames[current].frame;
+    location.href = url;
+  };
   get("back").onclick = () => { stop(); seek(current - 1); };
   get("next").onclick = () => { stop(); seek(current + 1); };
   play.onclick = () => {

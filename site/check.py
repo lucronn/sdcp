@@ -88,6 +88,13 @@ def check_desktop_archive(checkout, tracked):
 def check(root):
     from prepare_road_test import check_published
     check_published(root / 'road-test')
+    replay = root / 'camera-replay'
+    camera = json.loads((replay / 'camera.json').read_bytes())
+    assert [row['frame'] for row in camera['frames']] == list(range(4946, 4987))
+    for row in camera['frames']:
+        update = replay / 'updates' / f"{row['frame']}.bin"
+        assert update.stat().st_size == row['bytes'] and checksum(update) == row['wire_sha256'], update
+    assert sum(row['bytes'] for row in camera['frames']) == camera['update_bytes']
     history = root / 'word-history'
     readings = json.loads((history / 'readings.json').read_bytes())['cases']
     assert len(readings) == 8 and all(row['same_end_pixels'] for row in readings)

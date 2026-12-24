@@ -60,7 +60,8 @@ def export(game,destination):
         encoded=zlib.compress(wire,9)
         (root/f'{tick}.bin').write_bytes(encoded)
         records.append(dict(frame=tick,rgb=sha256(rgb.tobytes()).hexdigest(),jpeg=key,
-                            canonical=sha256(blocks).hexdigest(),original_bytes=len(jpeg),bytes=len(encoded),
+                            canonical=sha256(blocks).hexdigest(),wire_sha256=sha256(encoded).hexdigest(),
+                            original_bytes=len(jpeg),bytes=len(encoded),
                             rgb_span_bytes=rgb_bytes,marked=marked,
                             control=keys[max(f for f in keys if f<=tick)]))
         previous,prior_rgb=current,rgb

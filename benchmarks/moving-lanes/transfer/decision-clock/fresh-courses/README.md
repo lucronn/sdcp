@@ -12,4 +12,6 @@ Each notebook ran independently on a fresh Ubuntu worker for ten game minutes. A
 
 [Watch the three pairs](../../../../../media/practice-demos/fresh-river-courses/three-rivers.mp4) · [Download the cameras](https://github.com/lucronn/sdcp/releases/tag/fresh-river-courses) · [Restore the original JPEGs](../../../../unfamiliar-paddle/camera-storage/)
 
+The six original hosted downloads totaled **3.56 GB**. Their checked compact copies total **82.1 MB**. Each one was expanded, checked against every native picture and receipt, then matched to its published download digest. [Six archive inventories](archives.json)
+
 The hosted first attempts are [January](https://github.com/lucronn/sdcp/actions/runs/51588740705), [February](https://github.com/lucronn/sdcp/actions/runs/51588744726) and [March](https://github.com/lucronn/sdcp/actions/runs/51588748591). The earlier three 90-second courses tied. The selected contest release remains the previous notebook.

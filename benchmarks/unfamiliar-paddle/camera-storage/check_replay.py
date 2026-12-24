@@ -4,6 +4,7 @@ from functools import partial
 from http.server import SimpleHTTPRequestHandler,ThreadingHTTPServer
 import json
 from pathlib import Path
+from statistics import mean,median
 from threading import Thread
 from urllib.parse import urlparse
 from playwright.sync_api import sync_playwright
@@ -20,19 +21,21 @@ def check(base):
     result={}
     with sync_playwright() as pw:
         browser=pw.chromium.launch(channel='chrome',headless=True)
-        for width in (1280,380):
+        for width,mode in ((1280,'changed'),(1280,'full'),(380,'changed')):
             page=browser.new_page(viewport=dict(width=width,height=920))
             errors=[]
             fetched=[]
             page.on('pageerror',lambda e:errors.append(str(e)))
             page.on('response',lambda r:fetched.append(urlparse(r.url).path))
-            page.goto(base.rstrip('/')+'/#frame-4946')
+            page.goto(base.rstrip('/')+'/?decode='+mode+'#frame-4946')
             def wait(tick):
                 page.wait_for_function('n => { const s=document.querySelector("#state"); return s.dataset.frame===String(n) || s.textContent.includes("failed"); }',arg=tick,timeout=12000)
                 assert page.locator('#state').get_attribute('data-frame')==str(tick),page.locator('#state').inner_text()
             wait(4946)
             manifest=page.evaluate("async () => (await fetch('camera.json')).json()")
             hashes=0
+            row_counts=[]
+            durations=[]
             if width==1280:
                 for i,row in enumerate(manifest['frames']):
                     if i:
@@ -46,6 +49,9 @@ def check(base):
                       return Array.from(hash,b=>b.toString(16).padStart(2,'0')).join('');}""")
                     assert original==row['rgb']
                     hashes+=1
+                    if i:
+                        row_counts.append(int(page.locator('#state').get_attribute('data-rows')))
+                        durations.append(float(page.locator('#state').get_attribute('data-decode-ms')))
                 page.locator('#back').click()
                 wait(4985)
                 page.locator('#play').click()
@@ -60,27 +66,69 @@ def check(base):
             assert not errors,errors
             requests=[p for p in fetched if '/updates/' in p]
             assert len(requests)==len(set(requests)) and not any(p.endswith(('.jpg','.png')) for p in fetched)
-            result[str(width)]=dict(original_canvas_hashes=hashes,update_requests=len(requests),full_jpeg_requests=0,
-                                    page_errors=errors)
+            measurement=dict(original_canvas_hashes=hashes,update_requests=len(requests),full_jpeg_requests=0,
+                             page_errors=errors)
+            if row_counts:
+                measurement.update(rows_per_update=row_counts,mean_rows=mean(row_counts),
+                                   source_rows=manifest['height'],decode_ms=durations,median_decode_ms=median(durations))
+                if mode=='full':
+                    assert set(row_counts)=={manifest['height']}
+            result[f'{width}-{mode}']=measurement
             page.close()
         result['chrome']=browser.version
         browser.close()
     return result
 
 
+def timing(base):
+    runs=[]
+    with sync_playwright() as pw:
+        browser=pw.chromium.launch(channel='chrome',headless=True)
+        for mode in ('changed','full','full','changed','changed','full'):
+            page=browser.new_page(viewport=dict(width=1280,height=920))
+            page.goto(base.rstrip('/')+'/?decode='+mode+'#frame-4946')
+            page.wait_for_function('document.querySelector("#state").dataset.frame==="4946"')
+            observed=page.evaluate("""async () => {
+                const state=document.querySelector('#state'), slider=document.querySelector('#frame');
+                const times=[], rows=[];
+                for(let i=1;i<=40;i++){
+                    slider.value=i;
+                    slider.dispatchEvent(new Event('input'));
+                    const deadline=performance.now()+10000;
+                    while(state.dataset.frame!==String(4946+i)){
+                        if(performance.now()>deadline) throw Error(state.textContent);
+                        await new Promise(resolve=>setTimeout(resolve,1));
+                    }
+                    times.push(Number(state.dataset.decodeMs));
+                    rows.push(Number(state.dataset.rows));
+                }
+                return {times,rows};
+            }""")
+            runs.append(dict(mode=mode,**observed,median_ms=median(observed['times']),
+                             mean_rows=mean(observed['rows'])))
+            page.close()
+        version=browser.version
+        browser.close()
+    return dict(chrome=version,runs=runs,median_ms={
+        mode:median(t for run in runs if run['mode']==mode for t in run['times'])
+        for mode in ('changed','full')})
+
+
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--url')
     p.add_argument('--output',type=Path)
+    p.add_argument('--timing',action='store_true',help='Compare six counterbalanced receiver runs')
     args=p.parse_args()
+    run=timing if args.timing else check
     if args.url:
-        result=check(args.url)
+        result=run(args.url)
     else:
         with ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=SITE)) as server:
             thread=Thread(target=server.serve_forever,daemon=True)
             thread.start()
             try:
-                result=check(f'http://127.0.0.1:{server.server_port}/camera-replay/')
+                result=run(f'http://127.0.0.1:{server.server_port}/camera-replay/')
             finally:
                 server.shutdown()
                 thread.join()
