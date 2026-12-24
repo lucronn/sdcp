@@ -1,0 +1,80 @@
+--- a/agent.py
++++ b/agent.py
+@@ -452,0 +453,26 @@
++
++
++def fractional_car_health(image, player, hazards):
++    """Resolve a partially blue boundary row inside the located racer."""
++    if player is None or not 0 < player[2] < 1:
++        return player
++    x, y, _ = player
++    left, top, right, bottom = x - 5, y - 6, x + 6, y + 7
++    if left < 0 or top < 0 or right > image.width or bottom > image.height:
++        return player
++    if hazards.crop((left, top, right, bottom)).getbbox():
++        return player
++    pixels = image.load()
++    total = 0.0
++    for col in range(left, right):
++        r0, g0, b0 = pixels[col, top]
++        r1, g1, b1 = pixels[col, bottom - 1]
++        if not DARK_CAR[max(r0, g0, b0)] or b1 - r1 <= 80:
++            return player
++        dr, dg, db = r1 - r0, g1 - g0, b1 - b0
++        length_squared = dr * dr + dg * dg + db * db
++        for row in range(top, bottom):
++            r, g, b = pixels[col, row]
++            dot = (r - r0) * dr + (g - g0) * dg + (b - b0) * db
++            total += max(0.0, min(1.0, dot / length_squared))
++    return x, y, total / ((right - left) * (bottom - top))
+@@ -686,0 +713,21 @@
++def pictured_detour_allowance(health, measured_fill):
++    """Allow one extra off-stripe tick when the partial row covers its cost."""
++    ticks = racing_detour_budget(health)
++    if measured_fill is not None and measured_fill > health and racing_detour_budget(measured_fill) > ticks:
++        return ticks + 1
++    return ticks
++
++
++def straight_refill_column(column, start, y, shifts, blocked, healing):
++    """Check the car's footprint on a straight lateral drive to a visible refill."""
++    steps = abs(column - start)
++    if not 0 < steps < len(shifts) or not healing.get(y - shifts[steps], 0) & (1 << column):
++        return False
++    side = 1 if column > start else -1
++    for tick in range(1, steps + 1):
++        obstacles = blocked.get(y - shifts[tick])
++        if obstacles is None or obstacles & (1 << (start + side * tick)):
++            return False
++    return True
++
++
+@@ -858 +905 @@
+-def track_course(line, hazards, pickups, player, obs, scroll_speed=TRACK_SPEED, *, hit_cost=15, queued_contact=None, hazard_half_width=8):
++def track_course(line, hazards, pickups, player, obs, scroll_speed=TRACK_SPEED, *, hit_cost=15, measured_fill=None, queued_contact=None, hazard_half_width=8):
+@@ -884,0 +932 @@
++    allowed = pictured_detour_allowance(health, measured_fill)
+@@ -886,2 +934,9 @@
+-    off_line = [1.1 * (abs(px - center) > 7) + .014 * abs(px - center)
+-                + reserve_price * (racing_detour_ticks(x, px, center) > budget) for px in xs]
++    start_x = xs.index(x)
++    off_line = []
++    for column, px in enumerate(xs):
++        ticks = racing_detour_ticks(x, px, center)
++        surcharge = reserve_price if ticks > budget else 0.
++        if surcharge and ticks == allowed and straight_refill_column(column, start_x, y, shifts_y, blocked, healing):
++            surcharge = 0.
++        distance = abs(px - center)
++        off_line.append(1.1 * (distance > 7) + .014 * distance + surcharge)
+@@ -894 +949 @@
+-    start_x, start_y = xs.index(x), ys.index(y)
++    start_y = ys.index(y)
+@@ -1417,0 +1473,2 @@
++    measured = fractional_car_health(image, player, colors.hazards)
++    measured_fill = measured[2] if measured is not None else None
+@@ -1461 +1518 @@
+-                              hit_cost=hit_cost, queued_contact=contact)
++                              hit_cost=hit_cost, measured_fill=measured_fill, queued_contact=contact)
+@@ -1467 +1524 @@
+-                                 hit_cost=hit_cost, queued_contact=contact, hazard_half_width=9)
++                                 hit_cost=hit_cost, measured_fill=measured_fill, queued_contact=contact, hazard_half_width=9)
