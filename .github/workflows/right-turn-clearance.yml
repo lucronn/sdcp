@@ -5,7 +5,7 @@ on:
       study:
         description: Registered racing experiment
         type: choice
-        options: [right-turn-clearance, sideways-before-crash, refill-reach, first-contact-on-restart, hold-the-racing-escape, two-fresh-road-turns, shorter-sideways-turns, score-strip-shortcut]
+        options: [right-turn-clearance, sideways-before-crash, refill-reach, first-contact-on-restart, hold-the-racing-escape, two-fresh-road-turns, shorter-sideways-turns, score-strip-shortcut, two-crashes-on-606925]
         default: right-turn-clearance
       cases:
         description: JSON array of cases (empty runs every case in the study)
@@ -18,7 +18,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        name: ${{ fromJSON(inputs.cases || (inputs.study == 'score-strip-shortcut' && '["profile"]' || inputs.study == 'shorter-sideways-turns' && '["control-held2","one-held2","two-held2","control-held5","one-held5","two-held5"]' || inputs.study == 'two-fresh-road-turns' && '["selected-held6","turn-held6","selected-held7","turn-held7"]' || inputs.study == 'hold-the-racing-escape' && '["left-first","up-first","left-fifth","up-fifth","selected-target","selected-clean","camera-target","camera-clean"]' || inputs.study == 'first-contact-on-restart' && '["control","first","fifth","escape-first","escape-fifth"]' || inputs.study == 'refill-reach' && '["control","first-leading","first-trailing","second-leading","second-trailing"]' || inputs.study == 'sideways-before-crash' && '["control","first-life","second-life"]' || '["control","life1-early","life1-double","life1-triple","life2-early","life2-double","life2-triple"]')) }}
+        name: ${{ fromJSON(inputs.cases || (inputs.study == 'score-strip-shortcut' && '["profile"]' || inputs.study == 'shorter-sideways-turns' && '["control-held2","one-held2","two-held2","control-held5","one-held5","two-held5"]' || inputs.study == 'two-fresh-road-turns' && '["selected-held6","turn-held6","selected-held7","turn-held7"]' || inputs.study == 'hold-the-racing-escape' && '["left-first","up-first","left-fifth","up-fifth","selected-target","selected-clean","camera-target","camera-clean"]' || inputs.study == 'first-contact-on-restart' && '["control","first","fifth","escape-first","escape-fifth"]' || inputs.study == 'refill-reach' && '["control","first-leading","first-trailing","second-leading","second-trailing"]' || (inputs.study == 'sideways-before-crash' || inputs.study == 'two-crashes-on-606925') && '["control","first-life","second-life"]' || '["control","life1-early","life1-double","life1-triple","life2-early","life2-double","life2-triple"]')) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 23
     steps:
@@ -33,6 +33,7 @@ jobs:
             /benchmarks/racing-health/camera-road-horizon/package.json
             /benchmarks/racing-health/right-turn-clearance/
             /benchmarks/racing-health/sideways-before-crash/
+            /benchmarks/racing-health/two-crashes-on-606925/
             /benchmarks/racing-health/refill-reach/
             /benchmarks/racing-health/shorter-sideways-turns/
             /benchmarks/racing-health/score-strip-shortcut/
