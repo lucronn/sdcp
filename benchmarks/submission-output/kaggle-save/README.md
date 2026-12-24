@@ -1,5 +1,7 @@
 # Saving the selected notebook on Kaggle
 
+Kaggle completed the selected release as private version 1 on a CPU with Internet disabled. The service attached the competition data, preserved all 26 code cells and produced all six native helpers. Its ordinary save wrote one placeholder row. The independent Ubuntu check executed the same cells using Jupyter. The files had identical columns and values. Kaggle wrote 853 bytes and Ubuntu wrote 937. [Kaggle version receipt](hosted.json) · [Kaggle output](hosted-submission.parquet) · [Ubuntu run](ubuntu.json)
+
 The stage command downloads the notebook linked from the project's public registry and verifies its SHA-256. It creates a folder for Kaggle's CLI with the notebook and its metadata. The private CPU notebook has Internet disabled and mounts `generalist-gaming-agent` as a competition input. The title includes the release digest.
 
 From this directory, use your Kaggle account slug in the first command. Save a version through the official CLI. Kaggle prints its version number and private notebook link. [Kaggle CLI upload documentation](https://github.com/Kaggle/kaggle-cli/blob/52b3af22bbfe63d621b7be10303b0ee9d5058eb9/docs/kernels.md#kaggle-kernels-push)

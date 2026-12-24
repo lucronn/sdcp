@@ -2,6 +2,8 @@
 
 The current practice notebook also plays four in a row from the game picture. Its digest begins with `5179f24b0d4e`. [Selected release](https://github.com/lucronn/sdcp/releases/tag/pictured-column-player) · [Board and standard-game results](../../four-in-a-row/)
 
+The release also ran as a private Kaggle notebook with the official competition input. All 26 code cells matched the downloaded release and the ordinary save produced the expected Parquet. [Kaggle run and reproduction](../kaggle-save/)
+
 The original handoff study below compared the Hextris camera release with an older local maze notebook. [Original study release](https://github.com/lucronn/sdcp/releases/tag/exact-puzzle-thumbnail)
 
 From this publishing checkout, sync the contest workspace before starting practice. The command reads the project's public selection, verifies the release asset and installs the notebook under its SHA-256. The local practice entry is `runs/verified-notebooks/current.ipynb` in the contest workspace. Older versions stay in `by-sha256`. Use `--check` for a read-only comparison.

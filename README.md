@@ -6,6 +6,8 @@
 
 Running practice locally? [Sync your workspace to the selected notebook](benchmarks/submission-output/selected-notebook/).
 
+**Kaggle ran the selected notebook.** The private version loaded the competition data, built all six helpers and wrote the expected submission file. [Hosted result and original file](benchmarks/submission-output/kaggle-save/)
+
 **The new contest notebook won four in a row in 3.35 seconds.** The previous player skipped every turn. The new player drew against the first computer and won against a second author’s opponent on its eighth disc. It repeated all 596 earlier moves on the four standard games on both Mac and Ubuntu. [Watch both boards](https://lucronn.github.io/sdcp/#replay-d83efdc51f9f6f9f) · [Game records and release checks](benchmarks/four-in-a-row/)
 
 **The maze player gained 123 points in the full ten-minute game.** The notebook selected at the start of the test held **9,102** points on the January maze. The candidate held **9,225**. Each answered all 2,999 scheduled moves and drew 12,000 game frames. With 123 nutrients each, they reached floors 74 and 75. These are practice scores read from the screen. The public kit returned no score reading and saved 0 for both. I selected the combined maze notebook after it completed the four standard games and both Kaggle save layouts. [Watch the comparison](https://lucronn.github.io/sdcp/#replay-6b5d8d70468e1775) · [Six practice boards](benchmarks/maze-control-clock/last-stairs/current-notebook/flower-then-stairs/early-reader/)

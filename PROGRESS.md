@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Kaggle ran the selected contest notebook
+
+Kaggle completed private version 1 with the competition data attached. I downloaded that version and checked all **26 code cells** against the selected release. Its output included **six compiled helpers** and an **853-byte submission.parquet** with one row, `placeholder` scored `0.0`. That is the expected result of saving a notebook before a scored competition run. [Kaggle save receipt](benchmarks/submission-output/kaggle-save/hosted.json) · [Original Parquet](benchmarks/submission-output/kaggle-save/hosted-submission.parquet)
+
+Kaggle’s CLI converted the 957,370-byte notebook into an 824,951-byte upload, preserving every cell. An independent Ubuntu runner executed that upload with Jupyter and the public SDK. The files had identical columns and values. Kaggle wrote 853 bytes and Ubuntu wrote 937. The first Ubuntu check was missing the JPEG helper. After adding the JPEG development package, all six compiled there as well. [Ubuntu comparison](benchmarks/submission-output/kaggle-save/ubuntu.json) · [First Ubuntu run](https://github.com/lucronn/sdcp/actions/runs/51533112349) · [Reproduce the save](benchmarks/submission-output/kaggle-save/)
+
 ## Four in a row against two independent computer opponents
 
 The previous notebook skipped every turn on two unfamiliar boards. The trial filled the first board for a draw in **8.6 seconds of game time**, then beat a second author’s offline opponent in **3.35 seconds**. The game showed four red discs across the second row from the bottom. Each of the trial’s 29 drops matched an accepted click and a later game picture. [Watch both boards](benchmarks/four-in-a-row/four-in-a-row.mp4) · [All six game records](benchmarks/four-in-a-row/games.json)
