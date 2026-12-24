@@ -61,10 +61,10 @@ def measure(evidence, *, study=HERE):
             "saves": reports["trial"]["saves"], "games": outcomes, "compatible": compatible}
 
 
-def execute(root, evidence, *, study=HERE):
+def execute(root, evidence, *, study=HERE, control=HERE.parent / "release.json", assessor=measure):
     root.mkdir(parents=True)
     evidence.mkdir(parents=True)
-    build(root, study=study)
+    build(root, study=study, control=control)
     ids = read(study / "builds.json")
     for role, folder in (("release", "released"), ("trial", "trial")):
         stage = root / folder
@@ -101,7 +101,7 @@ def execute(root, evidence, *, study=HERE):
         save(evidence / (role+"-stage.json"), read(stage / "stage.json"))
     save(evidence / "host.json", {"os": platform.system(), "machine": platform.machine(),
                                   "run": os.getenv("GITHUB_RUN_ID")})
-    report = measure(evidence, study=study)
+    report = assessor(evidence, study=study)
     save(evidence / "comparison.json", report)
     print(report["suites"], report["compatible"], flush=True)
 

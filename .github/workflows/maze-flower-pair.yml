@@ -5,7 +5,7 @@ on:
       phase:
         type: choice
         description: Play the reserved board or verify the installed package on standard games
-        options: [play, qualify, verify, current, flower-january, flower-linux, flower-stock, archived-january, restore-flower-january, opening-clocks, early-readers, early-stock]
+        options: [play, qualify, verify, current, flower-january, flower-linux, flower-stock, archived-january, restore-flower-january, opening-clocks, early-readers, early-stock, warm-exit-stock]
         default: play
 permissions:
   contents: read
@@ -128,7 +128,7 @@ jobs:
             ${{ runner.temp }}/games/trial/sdcp-contest.ipynb
           if-no-files-found: warn
   stock:
-    if: inputs.phase == 'qualify' || inputs.phase == 'flower-stock' || inputs.phase == 'early-stock'
+    if: inputs.phase == 'qualify' || inputs.phase == 'flower-stock' || inputs.phase == 'early-stock' || inputs.phase == 'warm-exit-stock'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -136,6 +136,7 @@ jobs:
         with:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
+            /benchmarks/maze-control-clock/headless-mesa/camera.py
             /benchmarks/maze-control-clock/last-stairs/
             /benchmarks/pictured-minefield/responsive-grid/stock.py
             /benchmarks/decision-timing/ordinary-practice/maze-opening/
@@ -173,6 +174,17 @@ jobs:
         with:
           name: flower-stock-originals
           path: ${{ runner.temp }}/flower-stock/
+          if-no-files-found: error
+      - name: Check the maze candidate on the four games and both saves
+        if: inputs.phase == 'warm-exit-stock'
+        run: |
+          study=benchmarks/maze-control-clock/last-stairs/current-notebook/flower-then-stairs/early-reader
+          python -u "$study/stock.py" "$RUNNER_TEMP/warm-exit-stock" --work "$RUNNER_TEMP/participants"
+      - uses: actions/upload-artifact@v6
+        if: always() && inputs.phase == 'warm-exit-stock'
+        with:
+          name: warm-exit-stock-originals
+          path: ${{ runner.temp }}/warm-exit-stock/
           if-no-files-found: error
       - name: Compare the early JPEG reader on the four native games and both save layouts
         if: inputs.phase == 'early-stock'

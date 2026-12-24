@@ -84,15 +84,23 @@ def episode(clips, name, group):
                 text = f"{hud['score']:,} points" if hud else "Changing floor"
                 d.text((x, 583), text, font=font(31, True), fill=GREEN)
                 if hud:
-                    d.text((x, 627), f"Floor {hud['floor']}  ×  {hud['nutrients']} nutrients",
-                           font=font(21), fill=DIM)
+                    d.text(
+                        (x, 627),
+                        f"Floor {hud['floor']}  ×  {hud['nutrients']} nutrients",
+                        font=font(21),
+                        fill=DIM,
+                    )
                 key = turn["params"].get("key", turn["tool"]).removeprefix("Arrow")
                 d.text((x + 596, 590), key, font=font(22, True), fill=GOLD, anchor="ra")
             values = [scores["comparison"][r]["best"] for r in roles]
             caption = "Highest score held for two readings   " + "  /  ".join(
                 f"{a['score']:,}" if a else "unread" for a in values
             )
-            if frame == event and controls["release"][frame]["picture"] == controls["trial"][frame]["picture"]:
+            if (
+                frame == event
+                and controls["release"][frame]["picture"]
+                == controls["trial"][frame]["picture"]
+            ):
                 caption = "Same picture. This is the first move the players choose differently."
             d.text((30, 674), caption, font=font(23), fill=DIM)
             hold = 22 if frame == event else 16 if frame == shared[-1] else 2
@@ -150,7 +158,9 @@ if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
     for key in ("clips", "participant_source", "kit", "output"):
         parser.add_argument(key, type=Path)
-    parser.add_argument("--board", choices=("january", "october", "may", "november", "august", "march"))
+    parser.add_argument(
+        "--board", choices=("january", "october", "may", "november", "august", "march")
+    )
     parser.add_argument("--attempt", choices=("first", "repeat"), default="first")
     a = parser.parse_args()
     sys.path[:0] = [str(a.participant_source.resolve()), str(a.kit.resolve())]
