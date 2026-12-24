@@ -1,0 +1,912 @@
+{
+  "unit": "Native RGBA available in-process to OCR result. No network or compositor wait.",
+  "runs": 3,
+  "grading": "Expected word anywhere, case-folded only, punctuation retained.",
+  "summary": {
+    "full": {
+      "found": 4,
+      "median_ms": 38.683,
+      "median_pixels": 65536.0
+    },
+    "band": {
+      "found": 4,
+      "median_ms": 3.225,
+      "median_pixels": 6144.0
+    },
+    "moving_stroke": {
+      "found": 18,
+      "median_ms": 3.072,
+      "median_pixels": 1368.0
+    }
+  },
+  "results": [
+    {
+      "trial": "presence-trial-0cd1c3c25c95126a",
+      "action": "append",
+      "expected": "tulip",
+      "methods": {
+        "full": {
+          "text": "rv\nOpen v /tmp/pre\nObservation notes\ntulip",
+          "pixels": 65536,
+          "ms": [
+            21.683,
+            22.205,
+            21.929
+          ],
+          "found": true
+        },
+        "band": {
+          "text": "tulip",
+          "pixels": 6144,
+          "ms": [
+            2.84,
+            2.704,
+            2.873
+          ],
+          "found": true
+        },
+        "moving_stroke": {
+          "text": "tulip",
+          "pixels": 6144,
+          "ms": [
+            2.687,
+            3.009,
+            2.896
+          ],
+          "found": true
+        }
+      }
+    },
+    {
+      "trial": "presence-trial-0cd1c3c25c95126a",
+      "action": "backspace",
+      "expected": "tuli",
+      "methods": {
+        "band": {
+          "text": "tuLip",
+          "pixels": 9472,
+          "ms": [
+            2.904,
+            2.917,
+            2.934
+          ],
+          "found": false
+        },
+        "moving_stroke": {
+          "text": "tuLip",
+          "pixels": 9472,
+          "ms": [
+            2.971,
+            3.295,
+            2.943
+          ],
+          "found": false
+        },
+        "full": {
+          "text": "rv\nOpen v /tmp/pre\nObservation notes\ntulig",
+          "pixels": 65536,
+          "ms": [
+            21.207,
+            20.881,
+            20.896
+          ],
+          "found": false
+        }
+      }
+    },
+    {
+      "trial": "presence-trial-0d0fc3d70d121840",
+      "action": "append",
+      "expected": "cinder",
+      "methods": {
+        "moving_stroke": {
+          "text": "cinder",
+          "pixels": 1752,
+          "ms": [
+            4.18,
+            3.484,
+            3.263
+          ],
+          "found": true
+        },
+        "full": {
+          "text": "rv\nOpen v /tmp/pre\nObservation notes\ncinder",
+          "pixels": 65536,
+          "ms": [
+            24.006,
+            22.925,
+            23.533
+          ],
+          "found": true
+        },
+        "band": {
+          "text": "cinder",
+          "pixels": 6144,
+          "ms": [
+            3.502,
+            3.702,
+            3.425
+          ],
+          "found": true
+        }
+      }
+    },
+    {
+      "trial": "presence-trial-0d0fc3d70d121840",
+      "action": "backspace",
+      "expected": "cinde",
+      "methods": {
+        "full": {
+          "text": "rv\nOpen v /tmp/pre\nObservation notes\ncindd",
+          "pixels": 65536,
+          "ms": [
+            52.469,
+            33.594,
+            25.344
+          ],
+          "found": false
+        },
+        "band": {
+          "text": "cindd",
+          "pixels": 6144,
+          "ms": [
+            4.483,
+            7.313,
+            4.987
+          ],
+          "found": false
+        },
+        "moving_stroke": {
+          "text": "cindd",
+          "pixels": 6144,
+          "ms": [
+            6.49,
+            6.06,
+            28.471
+          ],
+          "found": false
+        }
+      }
+    },
+    {
+      "trial": "presence-trial-0ebee610d2b47b81",
+      "action": "append",
+      "expected": "tulip",
+      "methods": {
+        "band": {
+          "text": "tulip|",
+          "pixels": 6144,
+          "ms": [
+            3.687,
+            3.466,
+            3.252
+          ],
+          "found": false
+        },
+        "moving_stroke": {
+          "text": "tulip",
+          "pixels": 1152,
+          "ms": [
+            2.863,
+            2.898,
+            2.84
+          ],
+          "found": true
+        },
+        "full": {
+          "text": "r\n*/tmp/presence-trial-Oebee61\nFile Edit Search View Docur\nObservation notes\ntulip|",
+          "pixels": 65536,
+          "ms": [
+            39.172,
+            40.22,
+            39.351
+          ],
+          "found": false
+        }
+      }
+    },
+    {
+      "trial": "presence-trial-0ebee610d2b47b81",
+      "action": "backspace",
+      "expected": "tuli",
+      "methods": {
+        "moving_stroke": {
+          "text": "tuli",
+          "pixels": 936,
+          "ms": [
+            2.474,
+            2.415,
+            2.257
+          ],
+          "found": true
+        },
+        "full": {
+          "text": "r\n*/tmp/presence-trial-Oebee61\nFile Edit Search View Docur\nObservation notes\ntulil",
+          "pixels": 65536,
+          "ms": [
+            40.002,
+            39.442,
+            38.593
+          ],
+          "found": false
+        },
+        "band": {
+          "text": "tulil",
+          "pixels": 6144,
+          "ms": [
+            3.041,
+            2.816,
+            2.802
+          ],
+          "found": false
+        }
+      }
+    },
+    {
+      "trial": "presence-trial-27dfede05966fe4f",
+      "action": "append",
+      "expected": "tulip",
+      "methods": {
+        "full": {
+          "text": "r\n*/tmp/presence-trial-27dfede\nFile Edit Search View Docur\nObservation notes\ntulip|",
+          "pixels": 65536,
+          "ms": [
+            39.487,
+            38.56,
+            38.946
+          ],
+          "found": false
+        },
+        "band": {
+          "text": "tulip|",
+          "pixels": 6144,
+          "ms": [
+            3.271,
+            3.004,
+            3.132
+          ],
+          "found": false
+        },
+        "moving_stroke": {
+          "text": "tulip",
+          "pixels": 1152,
+          "ms": [
+            2.743,
+            2.538,
+            2.736
+          ],
+          "found": true
+        }
+      }
+    },
+    {
+      "trial": "presence-trial-27dfede05966fe4f",
+      "action": "backspace",
+      "expected": "tuli",
+      "methods": {
+        "band": {
+          "text": "tulil",
+          "pixels": 6144,
+          "ms": [
+            2.773,
+            2.879,
+            2.827
+          ],
+          "found": false
+        },
+        "moving_stroke": {
+          "text": "tuli",
+          "pixels": 936,
+          "ms": [
+            2.487,
+            2.416,
+            2.253
+          ],
+          "found": true
+        },
+        "full": {
+          "text": "r\n*/tmp/presence-trial-27dfede\nFile Edit Search View Docur\nObservation notes\ntulil",
+          "pixels": 65536,
+          "ms": [
+            39.059,
+            38.531,
+            38.806
+          ],
+          "found": false
+        }
+      }
+    },
+    {
+      "trial": "presence-trial-35dedbe2215e575b",
+      "action": "append",
+      "expected": "cinder",
+      "methods": {
+        "moving_stroke": {
+          "text": "cinder",
+          "pixels": 1368,
+          "ms": [
+            3.704,
+            3.309,
+            3.26
+          ],
+          "found": true
+        },
+        "full": {
+          "text": "r\n*/tmp/presence-trial-35dedbe\nFile Edit Search View Docur\nObservation notes\ncinder|",
+          "pixels": 65536,
+          "ms": [
+            40.982,
+            50.066,
+            39.086
+          ],
+          "found": false
+        },
+        "band": {
+          "text": "cinder|",
+          "pixels": 6144,
+          "ms": [
+            4.188,
+            3.528,
+            3.645
+          ],
+          "found": false
+        }
+      }
+    },
+    {
+      "trial": "presence-trial-35dedbe2215e575b",
+      "action": "backspace",
+      "expected": "cinde",
+      "methods": {
+        "full": {
+          "text": "r\n*/tmp/presence-trial-35dedbe\nFile Edit Search View Docur\nObservation notes\ncinde|",
+          "pixels": 65536,
+          "ms": [
+            41.516,
+            42.06,
+            41.845
+          ],
+          "found": false
+        },
+        "band": {
+          "text": "cinde|",
+          "pixels": 6144,
+          "ms": [
+            3.5,
+            3.588,
+            3.31
+          ],
+          "found": false
+        },
+        "moving_stroke": {
+          "text": "cinde",
+          "pixels": 1152,
+          "ms": [
+            3.212,
+            3.315,
+            3.452
+          ],
+          "found": true
+        }
+      }
+    },
+    {
+      "trial": "presence-trial-576412b922bedbc3",
+      "action": "append",
+      "expected": "cinder",
+      "methods": {
+        "band": {
+          "text": "cinder",
+          "pixels": 6144,
+          "ms": [
+            3.661,
+            3.216,
+            3.234
+          ],
+          "found": true
+        },
+        "moving_stroke": {
+          "text": "cinder",
+          "pixels": 1752,
+          "ms": [
+            3.412,
+            3.334,
+            3.136
+          ],
+          "found": true
+        },
+        "full": {
+          "text": "rv\nOpen v /tmp/pre\nObservation notes\ncinder",
+          "pixels": 65536,
+          "ms": [
+            22.378,
+            21.974,
+            21.761
+          ],
+          "found": true
+        }
+      }
+    },
+    {
+      "trial": "presence-trial-576412b922bedbc3",
+      "action": "backspace",
+      "expected": "cinde",
+      "methods": {
+        "moving_stroke": {
+          "text": "c[inder",
+          "pixels": 9472,
+          "ms": [
+            3.163,
+            3.113,
+            2.943
+          ],
+          "found": false
+        },
+        "full": {
+          "text": "rv\nOpen v /tmp/pre\nObservation notes\nc[inder",
+          "pixels": 65536,
+          "ms": [
+            21.896,
+            21.929,
+            21.741
+          ],
+          "found": false
+        },
+        "band": {
+          "text": "c[inder",
+          "pixels": 9472,
+          "ms": [
+            3.082,
+            3.111,
+            3.01
+          ],
+          "found": false
+        }
+      }
+    },
+    {
+      "trial": "presence-trial-9ebe70ac04fe5415",
+      "action": "append",
+      "expected": "cinder",
+      "methods": {
+        "full": {
+          "text": "r\n*/tmp/presence-trial-9ebe70a\nFile Edit Search View Docur\nObservation notes\ncinder|",
+          "pixels": 65536,
+          "ms": [
+            38.863,
+            38.362,
+            38.56
+          ],
+          "found": false
+        },
+        "band": {
+          "text": "cinder|",
+          "pixels": 6144,
+          "ms": [
+            3.56,
+            3.315,
+            3.368
+          ],
+          "found": false
+        },
+        "moving_stroke": {
+          "text": "cinder",
+          "pixels": 1368,
+          "ms": [
+            3.188,
+            3.076,
+            3.073
+          ],
+          "found": true
+        }
+      }
+    },
+    {
+      "trial": "presence-trial-9ebe70ac04fe5415",
+      "action": "backspace",
+      "expected": "cinde",
+      "methods": {
+        "band": {
+          "text": "cinde|",
+          "pixels": 6144,
+          "ms": [
+            3.14,
+            3.306,
+            3.216
+          ],
+          "found": false
+        },
+        "moving_stroke": {
+          "text": "cinde",
+          "pixels": 1152,
+          "ms": [
+            2.779,
+            2.848,
+            2.904
+          ],
+          "found": true
+        },
+        "full": {
+          "text": "r\n*/tmp/presence-trial-9ebe70a\nFile Edit Search View Docur\nObservation notes\ncinde|",
+          "pixels": 65536,
+          "ms": [
+            38.229,
+            43.546,
+            42.859
+          ],
+          "found": false
+        }
+      }
+    },
+    {
+      "trial": "presence-trial-bf1498c9a672f5b8",
+      "action": "append",
+      "expected": "tulip",
+      "methods": {
+        "moving_stroke": {
+          "text": "tulip",
+          "pixels": 1152,
+          "ms": [
+            2.885,
+            2.626,
+            3.063
+          ],
+          "found": true
+        },
+        "full": {
+          "text": "r\n*/tmp/presence-trial-bf1498c\nFile Edit Search View Docur\nObservation notes\ntulip|",
+          "pixels": 65536,
+          "ms": [
+            39.455,
+            39.555,
+            38.671
+          ],
+          "found": false
+        },
+        "band": {
+          "text": "tulip|",
+          "pixels": 6144,
+          "ms": [
+            3.172,
+            3.272,
+            3.14
+          ],
+          "found": false
+        }
+      }
+    },
+    {
+      "trial": "presence-trial-bf1498c9a672f5b8",
+      "action": "backspace",
+      "expected": "tuli",
+      "methods": {
+        "full": {
+          "text": "r\n*/tmp/presence-trial-bf1498c\nFile Edit Search View Docur\nObservation notes\ntulil",
+          "pixels": 65536,
+          "ms": [
+            38.413,
+            38.037,
+            37.867
+          ],
+          "found": false
+        },
+        "band": {
+          "text": "tulil",
+          "pixels": 6144,
+          "ms": [
+            2.716,
+            2.715,
+            2.699
+          ],
+          "found": false
+        },
+        "moving_stroke": {
+          "text": "tuli",
+          "pixels": 936,
+          "ms": [
+            2.308,
+            2.185,
+            2.325
+          ],
+          "found": true
+        }
+      }
+    },
+    {
+      "trial": "presence-trial-c32bb5a761d0fd8c",
+      "action": "append",
+      "expected": "cinder",
+      "methods": {
+        "band": {
+          "text": "cinder|",
+          "pixels": 6144,
+          "ms": [
+            5.101,
+            3.394,
+            3.419
+          ],
+          "found": false
+        },
+        "moving_stroke": {
+          "text": "cinder",
+          "pixels": 1368,
+          "ms": [
+            3.554,
+            3.18,
+            3.106
+          ],
+          "found": true
+        },
+        "full": {
+          "text": "r\n*/tmp/presence-trial-c32bb5a\nFile Edit Search View Docur\nObservation notes\ncinder|",
+          "pixels": 65536,
+          "ms": [
+            38.857,
+            38.914,
+            38.895
+          ],
+          "found": false
+        }
+      }
+    },
+    {
+      "trial": "presence-trial-c32bb5a761d0fd8c",
+      "action": "backspace",
+      "expected": "cinde",
+      "methods": {
+        "moving_stroke": {
+          "text": "cinde",
+          "pixels": 1152,
+          "ms": [
+            2.869,
+            2.711,
+            2.621
+          ],
+          "found": true
+        },
+        "full": {
+          "text": "r\n*/tmp/presence-trial-c32bb5a\nFile Edit Search View Docur\nObservation notes\ncinde|",
+          "pixels": 65536,
+          "ms": [
+            38.175,
+            38.311,
+            38.409
+          ],
+          "found": false
+        },
+        "band": {
+          "text": "cinde|",
+          "pixels": 6144,
+          "ms": [
+            2.96,
+            3.067,
+            2.852
+          ],
+          "found": false
+        }
+      }
+    },
+    {
+      "trial": "presence-trial-c9662c93351b3fc1",
+      "action": "append",
+      "expected": "cinder",
+      "methods": {
+        "full": {
+          "text": "r\n*/tmp/presence-trial-c9662c9\nFile Edit Search View Docur\nObservation notes\ncinder|",
+          "pixels": 65536,
+          "ms": [
+            39.538,
+            38.878,
+            39.133
+          ],
+          "found": false
+        },
+        "band": {
+          "text": "cinder|",
+          "pixels": 6144,
+          "ms": [
+            3.835,
+            3.362,
+            3.521
+          ],
+          "found": false
+        },
+        "moving_stroke": {
+          "text": "cinder",
+          "pixels": 1368,
+          "ms": [
+            3.354,
+            3.21,
+            3.155
+          ],
+          "found": true
+        }
+      }
+    },
+    {
+      "trial": "presence-trial-c9662c93351b3fc1",
+      "action": "backspace",
+      "expected": "cinde",
+      "methods": {
+        "band": {
+          "text": "cinder|",
+          "pixels": 8192,
+          "ms": [
+            3.613,
+            3.503,
+            3.509
+          ],
+          "found": false
+        },
+        "moving_stroke": {
+          "text": "cinder|",
+          "pixels": 8192,
+          "ms": [
+            3.545,
+            3.528,
+            3.318
+          ],
+          "found": false
+        },
+        "full": {
+          "text": "r\n*/tmp/presence-trial-c9662c9\nFile Edit Search View Docur\nObservation notes\ncinder|",
+          "pixels": 65536,
+          "ms": [
+            39.094,
+            38.538,
+            38.539
+          ],
+          "found": false
+        }
+      }
+    },
+    {
+      "trial": "presence-trial-e7e954f406d9f6e2",
+      "action": "append",
+      "expected": "tulip",
+      "methods": {
+        "moving_stroke": {
+          "text": "tulip",
+          "pixels": 1152,
+          "ms": [
+            2.993,
+            2.571,
+            2.491
+          ],
+          "found": true
+        },
+        "full": {
+          "text": "r\n*/tmp/presence-trial-e7e954f\nFile Edit Search View Docur\nObservation notes\ntulip|",
+          "pixels": 65536,
+          "ms": [
+            39.765,
+            38.559,
+            38.825
+          ],
+          "found": false
+        },
+        "band": {
+          "text": "tulip|",
+          "pixels": 6144,
+          "ms": [
+            3.224,
+            3.123,
+            2.947
+          ],
+          "found": false
+        }
+      }
+    },
+    {
+      "trial": "presence-trial-e7e954f406d9f6e2",
+      "action": "backspace",
+      "expected": "tuli",
+      "methods": {
+        "full": {
+          "text": "r\n*/tmp/presence-trial-e7e954f\nFile Edit Search View Docur\nObservation notes\ntulip|",
+          "pixels": 65536,
+          "ms": [
+            38.732,
+            42.002,
+            39.384
+          ],
+          "found": false
+        },
+        "band": {
+          "text": "tulip|",
+          "pixels": 8192,
+          "ms": [
+            3.668,
+            3.321,
+            3.409
+          ],
+          "found": false
+        },
+        "moving_stroke": {
+          "text": "tulip|",
+          "pixels": 8192,
+          "ms": [
+            3.4,
+            3.324,
+            3.372
+          ],
+          "found": false
+        }
+      }
+    },
+    {
+      "trial": "presence-trial-fdeda47960cc0a49",
+      "action": "append",
+      "expected": "tulip",
+      "methods": {
+        "band": {
+          "text": "tulip",
+          "pixels": 6144,
+          "ms": [
+            3.317,
+            3.107,
+            3.067
+          ],
+          "found": true
+        },
+        "moving_stroke": {
+          "text": "tulip",
+          "pixels": 6144,
+          "ms": [
+            2.965,
+            3.067,
+            3.391
+          ],
+          "found": true
+        },
+        "full": {
+          "text": "rv\nOpen v {tmp/pre\nObservation notes\ntulip",
+          "pixels": 65536,
+          "ms": [
+            23.202,
+            22.047,
+            22.002
+          ],
+          "found": true
+        }
+      }
+    },
+    {
+      "trial": "presence-trial-fdeda47960cc0a49",
+      "action": "backspace",
+      "expected": "tuli",
+      "methods": {
+        "moving_stroke": {
+          "text": "tulip",
+          "pixels": 6144,
+          "ms": [
+            3.648,
+            3.275,
+            3.152
+          ],
+          "found": false
+        },
+        "full": {
+          "text": "rv\nOpen v {tmp/pre\nObservation notes\ntulip",
+          "pixels": 65536,
+          "ms": [
+            22.256,
+            22.286,
+            22.096
+          ],
+          "found": false
+        },
+        "band": {
+          "text": "tulip",
+          "pixels": 6144,
+          "ms": [
+            3.25,
+            3.365,
+            3.231
+          ],
+          "found": false
+        }
+      }
+    }
+  ]
+}

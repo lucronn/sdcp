@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Reading the whole word when one letter changes
+
+I replayed 24 edits from two Linux text editors. Ordinary OCR got the whole 256 × 256 selection from the right frame and found the expected word **4 times in 24**. SDCP kept the printed line around the change and used cursor movement to separate the word from the vertical stroke. It found the word **18 times in 24**. Median local processing fell from **38.7 ms to 3.1 ms**. [Watch the same edit side by side](benchmarks/desktop-demos/first-changed-text/comparison.mp4) · [Three-way timing comparison](benchmarks/desktop-demos/first-changed-text/controls.json)
+
+The older change watch read only the altered pixels and got 0/24 whole words. The new reader got all 12 additions and missed six deletions. Sometimes the first picture after Backspace still shows the old word. Both watch formats requested the same two native revisions. This was a local replay of real Mousepad and GNOME Text Editor captures. [Every reading and miss](benchmarks/desktop-demos/first-changed-text/holdout.json) · [Implementation and reproduction](benchmarks/desktop-demos/first-changed-text/) · [Issue 192](https://github.com/lucronn/sdcp/issues/192)
+
 ## A picture from the race before it finishes
 
 On a 65-second Mac race, the new practice recorder delivered its first verifiable game update 18 seconds after launch, with 65 seconds of wall time left. The one-minute picture showed 350 points. I ran the same road again with reporting off. All 324 decisions and their camera images matched, and both runs ended at 378 points. [See the one-minute picture](benchmarks/submission-output/kaggle-practice/off-line-at-one-minute.jpg) · [Check the arrival clocks](benchmarks/submission-output/kaggle-practice/minute-check.json) · [Originals from both games](benchmarks/submission-output/kaggle-practice/minute-evidence.tar.gz)

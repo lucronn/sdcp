@@ -1,0 +1,262 @@
+--- a/deploy/vps/desktop.html
++++ b/deploy/vps/desktop.html
+@@ -24,7 +24,7 @@
+ <section id="read-panel" aria-label="Read text from the desktop" hidden>
+ <p>Drag to select an area on the live desktop, up to 256 × 256 native pixels.</p>
+ <label><input type="checkbox" id="read-change"> Show the next change in the selected area (2 seconds)</label>
+-<label id="change-format-label" hidden>Display <select id="change-format"><option value="pixels">Changed pixels</option><option value="grid">Changed cells on an 8 × 8 grid</option></select></label>
++<label id="change-format-label" hidden>Display <select id="change-format"><option value="pixels">Changed pixels</option><option value="grid">Changed cells on an 8 × 8 grid</option><option value="text">Text on the changed frame</option></select></label>
+ <details><summary>Enter coordinates</summary>
+ <form id="read-coordinates" class="control-row" aria-label="Selection in logical desktop pixels">
+ <label>X <input name="x" type="number" min="0" step="1" required></label>
+--- a/deploy/vps/desktop.js
++++ b/deploy/vps/desktop.js
+@@ -210,6 +210,7 @@
+     const watching=$('read-change').checked;
+     const selection={run_id,width,height,scale,bounds};
+     if(watching) selection.watch_change=true;
++    if(watching && $('change-format').value==='text') selection.change_text=true;
+     if(watching && $('change-format').value==='grid') {
+       const [x,y,w,h]=bounds;
+       selection.change_grid=[Math.min(8,Math.ceil((x+w)*scale)-Math.floor(x*scale)),
+@@ -239,7 +240,8 @@
+       const score=result.confidence;
+       if(watching) {
+         const grid=selection.change_grid;
+-        if(result.status!==(grid?'changed_cells':'changed') || result.run_id!==run_id || !Array.isArray(result.bounds) ||
++        const expectedStatus=grid?'changed_cells':selection.change_text?'changed_text':'changed';
++        if(result.status!==expectedStatus || result.run_id!==run_id || !Array.isArray(result.bounds) ||
+            result.bounds.length!==4 || !result.bounds.every(Number.isSafeInteger)) throw Error('Incomplete change evidence.');
+         const [left,top,cw,ch]=result.bounds;
+         if(cw<=0 || ch<=0 || left<Math.floor(x*scale) || top<Math.floor(y*scale) ||
+@@ -260,7 +262,20 @@
+           readStatus.textContent=count+' of '+(grid[0]*grid[1])+' cells changed · frames '+result.baseline_frame+'–'+result.frame_id;
+           return;
+         }
+-        nativeWidth=cw;nativeHeight=ch;
++        if(selection.change_text) {
++          const context=result.context_bounds;
++          if(!Array.isArray(context) || context.length!==4 || !context.every(Number.isSafeInteger) ||
++             context[0]!==Math.floor(x*scale) || context[2]!==nativeWidth ||
++             context[1]<Math.floor(y*scale) || context[1]>top || context[1]+context[3]<top+ch ||
++             context[1]+context[3]>Math.ceil((y+h)*scale) || typeof result.text!=='string' ||
++             (score!==null && (!Number.isFinite(score) || score<0 || score>100))) throw Error('Incomplete changed text evidence.');
++          nativeHeight=context[3];
++          const stroke=result.moving_stroke_x;
++          if(stroke!==null && (!Array.isArray(stroke) || stroke.length!==2 || !stroke.every(Number.isSafeInteger) ||
++              Math.min(...stroke)!==left || Math.max(...stroke)!==left+cw-1 || cw<3)) throw Error('Incomplete stroke evidence.');
++        } else {
++          nativeWidth=cw;nativeHeight=ch;
++        }
+       } else if(typeof result.text!=='string' || (score!==null && (!Number.isFinite(score) || score<0 || score>100)) ||
+                 !Number.isFinite(result.elapsed_ms) || result.elapsed_ms<0) throw Error('The text reading was incomplete.');
+       if(typeof result.png_base64!=='string' || !result.png_base64.length || result.png_base64.length>500000 ||
+@@ -274,6 +289,13 @@
+       if(image.naturalWidth!==nativeWidth || image.naturalHeight!==nativeHeight) throw Error('The native patch did not match the selection.');
+       if(watching) {
+         $('read-result').hidden=false;
++        if(selection.change_text) {
++          $('read-output').textContent=result.text;
++          const cropped=result.moving_stroke_x!==null;
++          const reading=result.text.trim()?(cropped?'Text left of the moving stroke on':'Read from'):'No readable text on';
++          readStatus.textContent=reading+' changed frame '+result.frame_id+' · baseline '+result.baseline_frame+'.';
++          return;
++        }
+         $('read-output').textContent=nativeWidth+' × '+nativeHeight+' native pixels at '+result.bounds.slice(0,2).join(', ');
+         readStatus.textContent='Change verified between frames '+result.baseline_frame+' and '+result.frame_id+'.';
+         return;
+--- a/deploy/vps/text_readback.py
++++ b/deploy/vps/text_readback.py
+@@ -22,6 +22,7 @@
+ from deploy.vps.form_crops import physical_edges, valid_display
+ from desktop.change_grid import valid_cells, valid_grid
+ from desktop.form_plan import native_rgba
++from desktop.patch_pixels import slice_rgba, trailing_stroke
+ 
+ 
+ OCR_SCALE = 3
+@@ -437,7 +438,12 @@
+ 
+     async def read_change(self, request):
+         grid = None
+-        if isinstance(request, dict) and 'change_grid' in request:
++        text_mode = isinstance(request, dict) and 'change_text' in request
++        if text_mode:
++            if request['change_text'] is not True or 'change_grid' in request:
++                raise ReadError('Select one change format.', 400)
++            selection = list(check_selection({k: v for k, v in request.items() if k != 'change_text'}))
++        elif isinstance(request, dict) and 'change_grid' in request:
+             request = request.copy()
+             grid = request.pop('change_grid')
+             selection = list(check_selection(request))
+@@ -459,6 +465,9 @@
+                     return reply
+                 status = 'changed' if grid is None else 'changed_cells'
+                 extra = {'pixel_sha256','png_base64'} if grid is None else {'change_grid','cells'}
++                if text_mode:
++                    status = 'changed_text'
++                    extra.update(('context_bounds', 'moving_stroke_x'))
+                 if reply['status'] != status or set(reply) != fields | {'bounds'} | extra:
+                     raise ValueError('Invalid change evidence')
+                 x, y, w, h = reply['bounds']
+@@ -471,11 +480,39 @@
+                             or not valid_cells(reply['cells'], sw, sh, (x-l, y-t, w, h), grid)):
+                         raise ValueError('Inconsistent change grid')
+                     return reply
++                if text_mode:
++                    left, top, width, height = reply['context_bounds']
++                    if (any(type(v) is not int for v in (left, top, width, height))
++                            or left != l or width != sw or not t <= top <= y
++                            or not y + h <= top + height <= t + sh):
++                        raise ValueError('Text band outside selection or missing changed pixels')
++                    stroke = reply['moving_stroke_x']
++                    if stroke is not None and (not isinstance(stroke, list) or len(stroke) != 2 or
++                            any(type(v) is not int for v in stroke) or sorted(stroke) != [x, x+w-1] or
++                            w < 3 or h < 8 or x <= left or x+w >= left+width or y <= top or y+h >= top+height):
++                        raise ValueError('Invalid moving stroke on text band')
++                    changed_height = h
++                    w, h = width, height
+                 pixels = native_rgba(base64.b64decode(reply['png_base64'], validate=True), w, h)
+                 if hashlib.sha256(pixels).hexdigest() != reply['pixel_sha256']:
+                     raise ValueError('Invalid changed pixels')
++                if text_mode and stroke is not None and trailing_stroke(pixels, w, 0, h, stroke[1]-left,
++                                                                         y-top, changed_height) is None:
++                    raise ValueError('Moving stroke absent from current image')
+             except (KeyError, TypeError, ValueError) as error:
+                 raise ReadError('The desktop could not verify the changed pixels.', 502) from error
++            if text_mode:
++                if stroke is not None:
++                    read_width = stroke[1] - left
++                    pixels = slice_rgba(pixels, w, (0, 0, read_width, h))
++                    w = read_width
++                job = asyncio.create_task(asyncio.to_thread(recognize, pixels, w, h, worker=self.ocr, run=request['run_id']))
++                try:
++                    words = await asyncio.shield(job)
++                except asyncio.CancelledError:
++                    await asyncio.gather(job, return_exceptions=True)
++                    raise
++                return {**reply, **transcription(words)}
+             return reply
+ 
+     async def read_projection(self, request, *, expected_surface, label_contrast=False):
+--- a/desktop/patch_pixels.py
++++ b/desktop/patch_pixels.py
+@@ -5,3 +5,22 @@
+     x, y, w, h = box
+     stride = width * 4
+     return b"".join(pixels[i:i + 4*w] for i in range(y*stride + 4*x, (y+h)*stride + 4*x, stride))
++
++
++def trailing_stroke(pixels, width, top, rows, column, y, height):
++    """Return ink and paper for a solid vertical stroke with a blank right margin."""
++    stride = 4 * width
++    corner = (top + 1) * stride
++    paper = pixels[corner-4:corner]
++    start = (y * width + column) * 4
++    ink = pixels[start:start+4]
++    if ink == paper:
++        return None
++    tail = paper * (width - column - 1)
++    for row in range(top, top + rows):
++        pos = (row * width + column) * 4
++        if pixels[pos:pos+4] != (ink if y <= row < y+height else paper):
++            return None
++        if pixels[pos+4:(row+1)*stride] != tail:
++            return None
++    return ink, paper
+--- a/desktop/selected_change.py
++++ b/desktop/selected_change.py
+@@ -10,7 +10,7 @@
+ from agent_bridge.crop_ring import CropError, encode_png
+ from desktop.change_grid import changed_cells
+ from desktop.game_feed import CompositorFrames
+-from desktop.patch_pixels import slice_rgba
++from desktop.patch_pixels import slice_rgba, trailing_stroke
+ from desktop.text_readback import physical_bounds, visible_surface
+ 
+ 
+@@ -51,6 +51,49 @@
+     change = changed_bounds(old, new, width, search)
+     cells = changed_cells(old, new, width, height, change, grid) if grid and change else None
+     return change, cells
++
++
++def text_band(pixels, width, height, change):
++    """Retain whole lines around a verified edit, using only its current RGBA field."""
++    _, top, _, changed_height = change
++    bottom = top + changed_height
++    stride = 4 * width
++
++    def edge(rows, default, offset):
++        previous = None
++        repeats = 0
++        for row in rows:
++            line = pixels[row * stride:(row + 1) * stride]
++            repeats = repeats + 1 if line == previous else 1
++            if repeats == 9:
++                return row + offset
++            previous = line
++        return default
++
++    # Everything outside the tight bounds matched the anchor. Nine identical
++    # scanlines separate text bands. Leave the nearest three as OCR margin.
++    first = edge(range(top - 1, -1, -1), 0, 6)
++    end = edge(range(bottom, height), height, -5)
++    return 0, first, width, end - first
++
++
++def moving_end_stroke(before, after, width, band, change):
++    """Locate a solid stroke that moved across a separate edit on an otherwise blank tail."""
++    x, y, w, h = change
++    _, top, _, rows = band
++    right = x + w - 1
++    if w < 3 or h < 8 or x == 0 or right + 1 >= width or y <= top or y + h >= top + rows:
++        return None
++    for old, new in ((x, right), (right, x)):
++        colors = trailing_stroke(before, width, top, rows, old, y, h)
++        if colors is None or trailing_stroke(after, width, top, rows, new, y, h) != colors:
++            continue
++        # A lone moving line provides no evidence of a separate text edit.
++        for row in range(y, y + h):
++            start, end = (row*width + x+1)*4, (row*width + right)*4
++            if before[start:end] != after[start:end]:
++                return old, new
++    return None
+ 
+ 
+ async def watch(request, *, frames=None, crops=None, seconds=2.0):
+@@ -118,8 +161,17 @@
+                                     bounds=[native[0]+x, native[1]+y, w, h])
+                         if grid is not None:
+                             return dict(reply, status='changed_cells', change_grid=grid, cells=cells)
+-                        pixels = slice_rgba(current.rgba, native[2], change)
+-                        return dict(reply, status='changed', pixel_sha256=hashlib.sha256(pixels).hexdigest(),
++                        box = change
++                        status = 'changed'
++                        if request.get('change_text'):
++                            box = text_band(current.rgba, *native[2:], change)
++                            reply['context_bounds'] = [native[0], native[1] + box[1], *box[2:]]
++                            stroke = moving_end_stroke(anchor.rgba, current.rgba, native[2], box, change)
++                            reply['moving_stroke_x'] = [native[0] + col for col in stroke] if stroke else None
++                            status = 'changed_text'
++                        pixels = slice_rgba(current.rgba, native[2], box)
++                        w, h = box[2:]
++                        return dict(reply, status=status, pixel_sha256=hashlib.sha256(pixels).hexdigest(),
+                                     png_base64=base64.b64encode(encode_png(w, h, pixels, fast=True)).decode('ascii'))
+                 last, last_source = current, source
+                 checked_frame, checked_ns = frame, stamp
+--- a/desktop/text_readback.py
++++ b/desktop/text_readback.py
+@@ -49,8 +49,11 @@
+     if not isinstance(request, dict) or set(request) not in (
+             fields, fields | {'watch_change'}, fields | {'expected_surface'}, fields | {'expected_surface','pixel_witness'},
+             fields | {'expected_surface','comparison'}, fields | {'expected_surface','watch_change'},
+-            fields | {'watch_change','change_grid'}, fields | {'watch_change','change_grid','expected_surface'}):
++            fields | {'watch_change','change_grid'}, fields | {'watch_change','change_grid','expected_surface'},
++            fields | {'watch_change','change_text'}, fields | {'watch_change','change_text','expected_surface'}):
+         raise ValueError('Invalid request fields')
++    if 'change_text' in request and request['change_text'] is not True:
++        raise ValueError('Unsupported change text format')
+     if 'watch_change' in request and request['watch_change'] is not True:
+         raise ValueError('Unsupported change watch')
+     if 'pixel_witness' in request and request['pixel_witness'] is not True:
