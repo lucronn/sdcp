@@ -1,0 +1,48 @@
+--- a/falling_blocks.py
++++ b/falling_blocks.py
+@@ -458,6 +458,35 @@
+                     return None
+                 return cls(sample, prior.origin, prior.issued + 1, key, target)
+         return cls(sample, sample.column, 1, key, target)
++
++
++def shift_and_descend(obs, piece, pile, target, height, sideways, down):
++    """Fit a one-column step and one drop inside a visibly clear approach."""
++    x = min(col for col, _ in piece)
++    if abs(target - x) < 2:
++        return None
++    info, held = getattr(obs, "info", None) or {}, getattr(obs, "held", None) or {}
++    receipt = obs.last_action or {}
++    if (info.get("grid_frames") != 4 or receipt.get("frame") != obs.frame
++            or receipt.get("ok") is not True or held.get("buttons") != []
++            or held.get("keys") not in ([], [sideways], [down])
++            or any(receipt.get(k) for k in ("error", "notice", "dropped", "replaced"))):
++        return None
++    offsets = range(min(0, target - x), max(0, target - x) + 1)
++    for col, row in piece:
++        if row + 2 >= height or any(
++            (col + dx, row + dy) in pile for dx in offsets for dy in (0, 1, 2)
++        ):
++            return None
++    steps = []
++    if held["keys"] == [sideways]:
++        steps.append({"keys": [], "duration_frames": 1})
++    steps.extend([
++        {"keys": [sideways], "duration_frames": 1},
++        {"keys": [down], "duration_frames": 1},
++        {"keys": [], "duration_frames": 0},
++    ])
++    return "sequence", {"steps": steps}
+ 
+ 
+ class BlockPlayer:
+@@ -576,4 +605,9 @@
+             self.horizontal_run = HorizontalRun.next_press(previous_run, obs, sample, target, key)
+             if self.horizontal_run is None:
+                 return SKIP
++            if self.on_nested_grid:
++                pair = shift_and_descend(obs, piece, self.pile, target, len(g.ys), key, self.down)
++                if pair is not None:
++                    self.horizontal_run = None
++                    return pair
+         return "press_key", {"key": key}
