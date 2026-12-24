@@ -1,0 +1,57 @@
+--- a/falling_blocks.py
++++ b/falling_blocks.py
+@@ -1,7 +1,7 @@
+ """Place a pictured falling piece on the visible pile using the supplied controls."""
+ 
+ from collections import Counter
+-from dataclasses import dataclass
++from dataclasses import dataclass, replace
+ from functools import lru_cache
+ from io import BytesIO
+ import re
+@@ -414,13 +414,13 @@
+     row: int
+     pile: frozenset
+ 
+-    def follows_press(self, obs, shape, row, pile):
++    def follows_press(self, obs, shape, row, pile, tool="press_key"):
+         receipt = obs.last_action or {}
+         cadence = (getattr(obs, "info", None) or {}).get("grid_frames")
+         ran, received = receipt.get("run_frame"), receipt.get("received_frame")
+         return (
+             type(cadence) is int and cadence > 0 and self.frame + cadence == obs.frame
+-            and receipt.get("frame") == obs.frame and receipt.get("tool") == "press_key"
++            and receipt.get("frame") == obs.frame and receipt.get("tool") == tool
+             and receipt.get("ok") is True
+             and not any(receipt.get(k) for k in ("error", "notice", "dropped", "replaced"))
+             and type(ran) is int and type(received) is int
+@@ -440,14 +440,18 @@
+     issued: int
+     key: str
+     target: int
++    paired_down: str | None = None
+ 
+     @classmethod
+     def next_press(cls, prior, obs, sample, target, key):
+         """Return the new run, or wait one decision for its last confirmed press."""
+         held = getattr(obs, "held", None) or {}
+-        if (prior and prior.target == target and prior.key == key
+-                and held.get("keys") == [key] and held.get("buttons") == []
+-                and prior.last.follows_press(obs, sample.shape, sample.row, sample.pile)
++        if prior is None or prior.target != target or prior.key != key:
++            return cls(sample, sample.column, 1, key, target)
++        expected = "sequence" if prior.paired_down else "press_key"
++        owned_keys = ([], [key], [prior.paired_down]) if prior.paired_down else ([key],)
++        if (held.get("keys") in owned_keys and held.get("buttons") == []
++                and prior.last.follows_press(obs, sample.shape, sample.row, sample.pile, expected)
+                 and sample.row - prior.last.row <= 2):
+             direction = 1 if target > sample.column else -1
+             step = direction * (sample.column - prior.last.column)
+@@ -608,6 +612,6 @@
+             if self.on_nested_grid:
+                 pair = shift_and_descend(obs, piece, self.pile, target, len(g.ys), key, self.down)
+                 if pair is not None:
+-                    self.horizontal_run = None
++                    self.horizontal_run = replace(self.horizontal_run, paired_down=self.down)
+                     return pair
+         return "press_key", {"key": key}
