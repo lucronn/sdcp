@@ -10,7 +10,7 @@ from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageStat
 from stage import CASES, GOAL, HERE, controls_for
 
 sys.path.insert(0, str(HERE.parents[1] / "one-new-light"))
-from score import read, read_game
+from score import expected_ticks, read, read_game
 
 FRESH = ("easy","hard","wide-easy","wide-hard")
 NAMES = ("red","green","yellow","blue")
@@ -104,8 +104,8 @@ def inventory(folders, target):
     return sorted(found)
 
 
-def audit(folder,case,role,labels,builds):
-    frames,turns,practice=read_game(folder,GOAL,controls_for(case))
+def audit(folder,case,role,labels,builds,*,seconds=30):
+    frames,turns,practice=read_game(folder,GOAL,controls_for(case),seconds=seconds)
     assert practice["notebook_sha256"]==builds[role]["notebook"]
     photos=folder/"pictures"
     unique=list(dict.fromkeys(k for _,k in frames))
@@ -201,19 +201,20 @@ def audit(folder,case,role,labels,builds):
                 completed=sum(r["completed"] for r in rounds),rounds=rounds)
 
 
-def registered_case(folder, case, role, labels, builds):
+def registered_case(folder, case, role, labels, builds, *, seconds=30):
     packets = read(folder/"pictures.json")
     actual = [round(seconds*20) for packet in packets for seconds, _ in packet["recent"]]
     ticks = [packet["frame"] for packet in packets]
-    if actual == list(range(1,597)) and ticks == list(range(4,597,4)):
-        return audit(folder,case,role,labels,builds)
+    expected_frames,expected_turns=expected_ticks(seconds)
+    if actual == expected_frames and ticks == expected_turns:
+        return audit(folder,case,role,labels,builds,seconds=seconds)
     practice = read(folder/"practice.json")
     assert practice["notebook_sha256"] == builds[role]["notebook"]
     opening = packets[0]["recent"][0][1]
     assert sha256((folder/"pictures"/(opening+".jpg")).read_bytes()).hexdigest() == opening
     return dict(seed=practice["seed"],opening=opening,frames=len(actual),decisions=len(ticks),
-                missing_frames=sorted(set(range(1,597))-set(actual)),
-                missing_decisions=sorted(set(range(4,597,4))-set(ticks)),
+                missing_frames=sorted(set(expected_frames)-set(actual)),
+                missing_decisions=sorted(set(expected_turns)-set(ticks)),
                 completed=None,rounds=[],reason="Incomplete camera or decision sequence")
 
 

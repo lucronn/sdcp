@@ -16,18 +16,26 @@ def read(path):
     return json.loads(path.read_bytes())
 
 
+def expected_ticks(seconds):
+    if type(seconds) is not int or seconds < 1:
+        raise ValueError("Game duration must be a positive whole number of seconds")
+    last = seconds * 20 - 4
+    return list(range(1,last+1)), list(range(4,last+1,4))
+
+
 def read_game(folder, description="Watch the new color flash each round. Repeat the entire growing sequence from the beginning.",
-              controls="Press any key to start. Click the colored pads in order."):
+              controls="Press any key to start. Click the colored pads in order.", *, seconds=30):
     packets = read(folder / "pictures.json")
     turns = [
         json.loads(line) for line in (folder / "turns.jsonl").read_bytes().splitlines()
     ]
     frames = [(round(s * 20), key) for packet in packets for s, key in packet["recent"]]
-    assert [tick for tick, _ in frames] == list(range(1, 597))
+    expected_frames, expected_turns = expected_ticks(seconds)
+    assert [tick for tick, _ in frames] == expected_frames
     assert (
         [p["frame"] for p in packets]
         == [t["frame"] for t in turns]
-        == list(range(4, 597, 4))
+        == expected_turns
     )
     assert all(
         p["image"] == t["image_sha256"] == p["recent"][-1][1]
@@ -50,8 +58,8 @@ def read_game(folder, description="Watch the new color flash each round. Repeat 
             "wall_capped_s",
         )
     )
-    assert game["elapsed_s"] == 30 and game["picture_stats"]["drawn"] == 600
-    assert game["cadence_stats"]["replies"] == 149 and not any(
+    assert game["elapsed_s"] == seconds and game["picture_stats"]["drawn"] == seconds*20
+    assert game["cadence_stats"]["replies"] == len(expected_turns) and not any(
         game["cadence_stats"][k]
         for k in ("refused", "dropped", "replaced", "reloads", "relaunches")
     )

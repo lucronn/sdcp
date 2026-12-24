@@ -1,0 +1,5 @@
+# How long a sequence can the same notebook repeat?
+
+The 30-second Ubuntu Easy repair reached six completed rounds. That time limit cannot tell us whether the same frozen player retains a substantially longer sequence. Run a separate two-minute native Ubuntu comparison with the same November seed, viewport, unmodified game, two original notebooks and ordering. Play Easy previous then trial, and Hard trial then previous. Only the requested button differs between modes. This uses a known opening and a longer clock.
+
+Require a correct acknowledged menu click, 2,396 consecutive camera frames, all 599 decisions, and at least **12 completed rounds per mode**. A completed round needs the pictured cues, every accepted pad click in order, a visible echo for each and at least two frames showing the following level. Keep the unmodified parent results and any stalled, incomplete or ambiguous attempts. Report the longest verified sequence actually played, including how many flashes the game showed in that round. Preserve the original 30-second study and its separate release decision.

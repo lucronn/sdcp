@@ -17,6 +17,7 @@ if __name__ == "__main__":
     cli.add_argument("--cases",nargs="+",choices=CASES,default=list(CASES))
     cli.add_argument("--hosted",action="store_true")
     cli.add_argument("--parallel",type=int,default=1)
+    cli.add_argument("--minutes",type=float,choices=(.5,2),default=.5)
     for field in ("sdk","cache","selected","previous","trial"):
         cli.add_argument("--"+field,type=Path)
     a=cli.parse_args()
@@ -26,12 +27,12 @@ if __name__ == "__main__":
         roles=CASES[case][4]
         pins={"selected":BENCH/"four-color-memory/one-new-light/selection/release.json",
               "previous":HERE/"release.json","trial":HERE/"candidate.json"}
-        hosted(case,root,settings=CASES[case],pins={k:pins[k] for k in roles})
+        hosted(case,root,settings=CASES[case],pins={k:pins[k] for k in roles},minutes=a.minutes)
     else:
         root.mkdir(parents=True,exist_ok=True)
         packages={role:getattr(a,role).resolve() for role in ("selected","previous","trial")}
         with ThreadPoolExecutor(max_workers=a.parallel) as pool:
-            jobs=[pool.submit(game,case,root,a.sdk.resolve(),a.cache.resolve(),packages,settings=CASES[case])
+            jobs=[pool.submit(game,case,root,a.sdk.resolve(),a.cache.resolve(),packages,settings=CASES[case],minutes=a.minutes)
                   for case in a.cases]
             for job in jobs:
                 job.result()

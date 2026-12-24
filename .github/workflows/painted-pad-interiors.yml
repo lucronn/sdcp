@@ -1,5 +1,11 @@
 name: Measure painted pad interiors on real Ubuntu games
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      endurance:
+        description: Run the separate two-minute November comparison
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -9,9 +15,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        case: [november-easy, november-hard, december-easy, december-hard, january-easy, january-hard, repeat-first, clipped, stock]
+        case: ${{ fromJSON(inputs.endurance && '["november-easy","november-hard"]' || '["november-easy","november-hard","december-easy","december-hard","january-easy","january-hard","repeat-first","clipped","stock"]') }}
     env:
       CASE: ${{ matrix.case }}
+      MINUTES: ${{ inputs.endurance && '2' || '0.5' }}
       STUDY: benchmarks/four-color-memory/flash-format/independent-modes/printed-buttons/first-turn/pad-surfaces
     steps:
       - uses: actions/checkout@v7
@@ -40,7 +47,7 @@ jobs:
           if ! pkg-config --exists libjpeg; then sudo apt-get install -y libjpeg-dev; fi
       - name: Play the registered notebooks in order
         if: matrix.case != 'stock'
-        run: python -u "$STUDY/play.py" "$RUNNER_TEMP/game" --cases "$CASE" --hosted
+        run: python -u "$STUDY/play.py" "$RUNNER_TEMP/game" --cases "$CASE" --minutes "$MINUTES" --hosted
       - name: Compare stock controls and pictures and run both saves
         if: matrix.case == 'stock'
         run: |

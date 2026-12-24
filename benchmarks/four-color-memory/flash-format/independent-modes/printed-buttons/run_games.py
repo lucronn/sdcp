@@ -18,7 +18,7 @@ sys.path.insert(0,str(HERE.parent))
 from stage import stage
 
 
-def game(case, root, sdk, cache, packages, *, settings=None):
+def game(case, root, sdk, cache, packages, *, settings=None, minutes=.5):
     mode, viewport, date, salt, roles = CASES[case] if settings is None else settings
     kit = root/("kit-"+case)
     stage(mode,sdk,kit,cache,viewport=viewport)
@@ -29,12 +29,12 @@ def game(case, root, sdk, cache, packages, *, settings=None):
         target = root/(case+"-"+role)
         with target.with_suffix(".log").open("w") as log:
             subprocess.run([sys.executable,recorder,source,kit,package/"sdcp-contest.ipynb",target,
-                            "memory","--day",date,"--seed-salt",salt,"--minutes",".5"],
+                            "memory","--day",date,"--seed-salt",salt,"--minutes",str(minutes)],
                            check=True,cwd=kit,stdout=log,stderr=subprocess.STDOUT)
         print(target.name,flush=True)
 
 
-def hosted(case, root, *, settings=None, pins=None):
+def hosted(case, root, *, settings=None, pins=None, minutes=.5):
     settings = CASES[case] if settings is None else settings
     if pins is None:
         pins = {"selected":BENCH/"four-color-memory/one-new-light/selection/release.json",
@@ -56,7 +56,7 @@ def hosted(case, root, *, settings=None, pins=None):
     assert sha256(data).hexdigest() == offline["sha256"]
     with tarfile.open(fileobj=BytesIO(data)) as tar:
         tar.extractall(root/"offline",filter="data")
-    game(case,root,packages["trial"]/"kit",root/"offline",packages,settings=settings)
+    game(case,root,packages["trial"]/"kit",root/"offline",packages,settings=settings,minutes=minutes)
     archive(root,evidence/(case+".tar.xz"),[case+"-"+role for role in packages])
 
 
