@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The menu moved every pad
+
+An independent game moved all four controls **157 pixels** when the menu closed. The released player stayed on the menu. The experimental player read the button and found the colors again. On the Mac it completed **six rounds** when the game flashed the whole pattern and **seven** on a run that showed only the newest pad. [Watch the released and new players side by side](media/practice-demos/independent-memory-modes/when-the-pads-move.mp4) · [Inspect the pictured cues, clicks and code](benchmarks/four-color-memory/flash-format/independent-modes/)
+
+Two other Mac runs missed the target. One stalled on a repeated opening color after a single round. One lost four camera frames and could not be scored. The experiment stays out of the selected practice download. [Read the criteria frozen before play](benchmarks/four-color-memory/flash-format/independent-modes/registration.md) · [Follow the issue](https://github.com/lucronn/sdcp/issues/210)
+
 ## Two changes between identical screenshots
 
 In a Linux text editor, a word turned blue, went back to normal, changed again and came back. The first and last pictures match. The earlier SDCP watch reported the first return and stopped. I changed the guest and dashboard so one request can count every return during the watch. The new watch found both and sent four frame numbers with **zero image bytes**. [Scrub the original editor pixels and compare both replies](https://lucronn.github.io/sdcp/change-history/) · [Watch the old and new results on the same recording](media/practice-demos/count-selected-returns/two-changes.mp4) · [Inspect the guest, host and dashboard changes](benchmarks/desktop-demos/count-selected-returns/watch.patch)

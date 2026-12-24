@@ -16,7 +16,8 @@ def read(path):
     return json.loads(path.read_bytes())
 
 
-def read_game(folder, description="Watch the new color flash each round. Repeat the entire growing sequence from the beginning."):
+def read_game(folder, description="Watch the new color flash each round. Repeat the entire growing sequence from the beginning.",
+              controls="Press any key to start. Click the colored pads in order."):
     packets = read(folder / "pictures.json")
     turns = [
         json.loads(line) for line in (folder / "turns.jsonl").read_bytes().splitlines()
@@ -34,9 +35,7 @@ def read_game(folder, description="Watch the new color flash each round. Repeat 
     )
     info = packets[0]["info"]
     assert not {"title", "game_id", "genre"}.intersection(info)
-    assert (
-        info["controls"] == "Press any key to start. Click the colored pads in order."
-    )
+    assert info["controls"] == controls
     assert info["description"] == description
     practice = read(folder / "practice.json")
     (game,) = read(folder / "gga_run_details.json")["per_game_results"]
