@@ -1,5 +1,11 @@
 name: Compare learned color ranges on three original cameras
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      road_margins:
+        description: Also compare the batched route margins on the registered cameras
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -26,7 +32,12 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y libjpeg-dev libjpeg-turbo-progs
       - name: Rebuild the notebooks and compare all boards and controls
-        run: python benchmarks/moving-lanes/transfer/color-reads/learned-bounds/hosted.py "$RUNNER_TEMP/colors"
+        env:
+          ROAD_MARGINS: ${{ inputs.road_margins }}
+        run: |
+          options=()
+          if [[ "$ROAD_MARGINS" == "true" ]]; then options+=(--road); fi
+          python benchmarks/moving-lanes/transfer/color-reads/learned-bounds/hosted.py "$RUNNER_TEMP/colors" "${options[@]}"
       - uses: actions/upload-artifact@v6
         if: always()
         with:
@@ -35,3 +46,4 @@ jobs:
             ${{ runner.temp }}/colors/installed/stage.json
             ${{ runner.temp }}/colors/boards.json
             ${{ runner.temp }}/colors/timing.json
+            ${{ runner.temp }}/colors/margins.json

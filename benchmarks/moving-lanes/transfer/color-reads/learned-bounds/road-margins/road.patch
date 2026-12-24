@@ -1,0 +1,168 @@
+--- a/moving_lanes.py
++++ b/moving_lanes.py
+@@ -8,7 +8,7 @@
+ import numpy as np
+ from PIL import Image
+ from jpeg_rows import read_rectangle
+-from change_scan import rgb_box_reader, rgb_column_reader
++from change_scan import rgb_box_reader, rgb_column_reader, road_margin_reader
+ 
+ 
+ def crossing_keys(controls, goal):
+@@ -235,6 +235,27 @@
+     return max(paths, key=lambda path: path[2])[3]
+ 
+ 
++class RoadMargins:
++    """Measured lane geometry, shared by the reachable positions of a road search."""
++    def __init__(self, native, lanes):
++        self.native = native
++        self.speeds = np.asarray([lane.speed for lane in lanes], dtype=np.float64)
++        self.offsets = np.cumsum([0] + [len(lane.spans) for lane in lanes], dtype=np.int32)
++        self.spans = np.asarray([span for lane in lanes for span in lane.spans],
++                                dtype=np.float64).reshape(-1, 2)
++
++    def read(self, frontier, origin, pitch, times):
++        if not frontier:
++            return None
++        positions = np.asarray(tuple(frontier), dtype=np.int32)
++        clocks = np.asarray(times, dtype=np.float64)
++        out = np.empty((len(positions), 5), dtype=np.float64)
++        ok = self.native(self.speeds.ctypes.data, self.offsets.ctypes.data, len(self.speeds),
++                         self.spans.ctypes.data, len(self.spans), positions.ctypes.data,
++                         len(positions), origin, pitch, clocks.ctypes.data, out.ctypes.data)
++        return out.tolist() if ok else None
++
++
+ def road_to_pavement(board, lanes, turn, delay, camera_frame, partial=True):
+     """Prefer a complete road passage, or a safe approach within the visible traffic."""
+     if board.row <= board.divider:
+@@ -245,6 +266,8 @@
+     paths = [{} for _ in range(slots + 1)]
+     paths[0][board.row, 0] = (None, float("inf"))
+     approach = None
++    native = road_margin_reader()
++    geometry = RoadMargins(native, lanes) if native else None
+     for tick, frontier in enumerate(paths):
+         arrived = [path for (row, _), path in frontier.items() if row == board.divider]
+         if arrived:
+@@ -252,23 +275,30 @@
+         start = tick * turn
+         enter = start + delay - camera_frame/2
+         leave = start + delay + camera_frame/2
+-        for (row, column), (first, worst) in frontier.items():
++        wait_end, hop_end = (tick + 1) * turn, (tick + 2) * turn
++        times = (start, enter, leave, max(start, enter-camera_frame),
++                 min(hop_end, leave+camera_frame), wait_end, hop_end)
++        margins = geometry.read(frontier, board.x, pitch, times) if geometry else None
++        for i, ((row, column), (first, worst)) in enumerate(frontier.items()):
++            measured = margins[i] if margins is not None else None
+             lane = lanes[row]
+             x = board.x + column*pitch
+             if first is not None and row < board.row:
+-                available = lane.clearance(x, start, leave)
++                available = measured[0] if measured is not None else lane.clearance(x, start, leave)
+                 if available >= pitch*.45:
+                     rank = (board.row-row, -tick, min(available, worst))
+                     if approach is None or rank > approach[0]:
+                         approach = rank, first
+-            for dy, dx in ((-1,0),(0,0),(0,-1),(0,1)):
++            for k, (dy, dx) in enumerate(((-1,0),(0,0),(0,-1),(0,1)), 1):
+                 waiting = (dy, dx) == (0,0)
+                 due = tick + (1 if waiting else 2)
+                 dest, target = row+dy, x+dx*pitch
+                 if due > slots or not pitch*.48 <= target <= board.width-pitch*.48:
+                     continue
+                 end = due*turn
+-                if waiting:
++                if measured is not None:
++                    clearance = measured[k]
++                elif waiting:
+                     clearance = lane.clearance(x, start, end)
+                 elif dx:
+                     # The frog moves horizontally while both it and traffic occupy this lane.
+--- a/sdcp_change_grid.c
++++ b/sdcp_change_grid.c
+@@ -211,3 +211,58 @@
+     }
+     return 1;
+ }
++
++/* A route's signed margin is its best fit inside one measured lane span over
++ * the entire time interval. Keep multiply and subtract separate as in Python. */
++static double smaller(double a, double b) { return a < b ? a : b; }
++static double larger(double a, double b) { return a > b ? a : b; }
++static double projected(double x, double velocity, double time) {
++    volatile double displacement = velocity * time;
++    return x - displacement;
++}
++static double road_margin(const double *speeds, const int32_t *offsets,
++        const double *spans, int lane, double x, double start, double target, double end) {
++    double first = projected(x, speeds[lane], start);
++    double last = projected(target, speeds[lane], end);
++    double left = smaller(first, last), right = larger(first, last);
++    int begin = offsets[lane], stop = offsets[lane + 1];
++    if (begin == stop) return -1e6;
++    double best = smaller(left - spans[2 * begin], spans[2 * begin + 1] - right);
++    for (int i = begin + 1; i < stop; ++i) {
++        double margin = smaller(left - spans[2 * i], spans[2 * i + 1] - right);
++        best = larger(best, margin);
++    }
++    return best;
++}
++
++/* Calculate the five scalar queries for each reachable road position at this
++ * search depth. The caller still ranks moves and discards unreachable states. */
++int sdcp_road_margins(const double *speeds, const int32_t *offsets, int lanes,
++        const double *spans, int span_count, const int32_t *positions, int count,
++        double origin, double pitch, const double times[7], double *out) {
++    if (!speeds || !offsets || !spans || !positions || !times || !out ||
++            lanes < 2 || lanes > 128 || span_count < 0 || span_count > 65536 ||
++            count < 1 || count > 65536 || offsets[0] || offsets[lanes] != span_count) return 0;
++    for (int lane = 0; lane < lanes; ++lane)
++        if (offsets[lane] > offsets[lane + 1]) return 0;
++    double start = times[0], enter = times[1], leave = times[2],
++           begins = times[3], finishes = times[4], wait_end = times[5], hop_end = times[6];
++    for (int i = 0; i < count; ++i) {
++        int lane = positions[2 * i], column = positions[2 * i + 1];
++        if (lane < 1 || lane >= lanes) return 0;
++        volatile double shift = column * pitch;
++        double x = origin + shift;
++        double *row = out + 5 * i;
++        row[0] = road_margin(speeds, offsets, spans, lane, x, start, x, leave);
++        row[1] = smaller(row[0], road_margin(speeds, offsets, spans, lane - 1, x, enter, x, hop_end));
++        row[2] = road_margin(speeds, offsets, spans, lane, x, start, x, wait_end);
++        double before = road_margin(speeds, offsets, spans, lane, x, start, x, begins);
++        for (int direction = 0; direction < 2; ++direction) {
++            double target = direction ? x + pitch : x - pitch;
++            double move = road_margin(speeds, offsets, spans, lane, x, begins, target, finishes);
++            double after = road_margin(speeds, offsets, spans, lane, target, finishes, target, hop_end);
++            row[3 + direction] = smaller(before, smaller(move, after));
++        }
++    }
++    return 1;
++}
+--- a/change_scan.py
++++ b/change_scan.py
+@@ -1,5 +1,5 @@
+ """Compare optical grids and measure color coverage in changed RGB cells."""
+-from ctypes import CDLL, POINTER, c_char_p, c_char, c_int, c_int16, c_size_t, c_void_p, create_string_buffer
++from ctypes import CDLL, POINTER, c_char_p, c_char, c_int, c_int16, c_double, c_size_t, c_void_p, create_string_buffer
+ from functools import lru_cache
+ from pathlib import Path
+ 
+@@ -181,3 +181,14 @@
+                   tables, len(tables), classes, target, len(output)):
+         raise ValueError('Invalid RGB coverage')
+     return tuple(bytes(output[i:i+n]) for i in range(0, len(output), n))
++
++@lru_cache(maxsize=1)
++def road_margin_reader():
++    for library in _rgb_libraries():
++        read = getattr(library, "sdcp_road_margins", None)
++        if read is not None:
++            read.argtypes = [c_void_p, c_void_p, c_int, c_void_p, c_int, c_void_p,
++                             c_int, c_double, c_double, c_void_p, c_void_p]
++            read.restype = c_int
++            return read
++    return None
