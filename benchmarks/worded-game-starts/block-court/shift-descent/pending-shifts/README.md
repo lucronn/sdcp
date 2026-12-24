@@ -22,6 +22,8 @@ Across C and D, the released player cleared **6** rows and the correction cleare
 
 The same correction reproduced all 899 original decisions on a separate plain Tetris board. The notebook’s six native helpers compiled, its source suite passed 807 tests and the seven focused movement tests passed. [Source suite](source-tests.txt) · [Plain-board comparison](plain-replay.json) · [Combined-move checks](../test_pair.py) · [Outstanding-tap checks](test_credit.py)
 
+On native Ubuntu the two live boards produced 6 versus 8 rows. These results qualify the revised notebook for ordinary contest practice. [Linux camera and stock qualification](selection/README.md)
+
 ## Replay or run the notebook
 
 [Download the tested practice notebook](https://raw.githubusercontent.com/lucronn/sdcp/main/benchmarks/worded-game-starts/block-court/shift-descent/pending-shifts/paired-moves.ipynb). Its SHA-256 is `2b1bcb3e0549b684072edb8ac44c3e251448f546be7a41e2b272e796f18054cb`. This is a local contest-practice result.

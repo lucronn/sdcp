@@ -42,6 +42,8 @@ jobs:
             /benchmarks/growing-trail/measure_trail.py
             /benchmarks/racing-health/pictured-road/public-games/
             /benchmarks/crate-pushing/goal-check/roster.py
+            /benchmarks/submission-output/public-roster/hosted-linux/inputs.json
+            /benchmarks/moving-lanes/transfer/color-reads/learned-bounds/road-margins/release.json
       - name: Reconcile every original observation and reproduce the four frozen notebooks
         working-directory: benchmarks/worded-game-starts/block-court
         run: |
@@ -94,6 +96,13 @@ jobs:
           "$py" pending-shifts/planned_column.py "$RUNNER_TEMP/paired-release.ipynb" release --check
           "$py" pending-shifts/planned_column.py "$RUNNER_TEMP/paired-trial.ipynb" candidate --check
           "$py" pending-shifts/planned_column.py "$RUNNER_TEMP/paired-revised.ipynb" revised --check
+
+      - name: Recount the Mac and Ubuntu release archives and compare the cameras
+        working-directory: benchmarks/worded-game-starts/block-court/shift-descent/pending-shifts/selection
+        run: |
+          py="$RUNNER_TEMP/check/bin/python"
+          "$py" verify_results.py "$RUNNER_TEMP/published-games" --download --check
+          "$py" cross_host.py "$RUNNER_TEMP/published-games" --check
 
   qualification:
     if: inputs.live_qualification

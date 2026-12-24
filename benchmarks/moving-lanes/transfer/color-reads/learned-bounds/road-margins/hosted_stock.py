@@ -15,7 +15,7 @@ from prepare import stage
 from roster import compare_circuits, read_circuit, retain_circuit
 
 
-def compare_public(root, releases=None):
+def compare_public(root, releases=None, *, save_layouts=True):
     root.mkdir(parents=True)
     if releases is None:
         original = {"release": "hidden-log-evidence",
@@ -30,7 +30,7 @@ def compare_public(root, releases=None):
         target=root/"evidence"/role
         target.mkdir(parents=True)
         shutil.copyfile(install/"stage.json",target/"stage.json")
-        if role=="candidate":
+        if role == "candidate" and save_layouts:
             subprocess.run(["sudo","install","-d","-o",str(os.getuid()),"-g",str(os.getgid()),"/kaggle"],check=True)
             subprocess.run(["sudo","install","-m","0444",book,"/entry.ipynb"],check=True)
             subprocess.run([sys.executable,BENCH/"four-color-memory/sequences/save_layouts.py",install,target/"saves",
@@ -56,6 +56,8 @@ if __name__=="__main__":
     parser.add_argument("output",type=Path)
     parser.add_argument("--releases", nargs=2, type=Path, metavar=("PREVIOUS", "CANDIDATE"),
                         help="Two public release manifests, in playback order")
+    parser.add_argument("--no-save-layouts", action="store_true",
+                        help="Play the two stock circuits without setting up Linux /kaggle mounts")
     args = parser.parse_args()
     registered = [json.loads(path.read_bytes()) for path in args.releases] if args.releases else None
-    compare_public(args.output.resolve(), registered)
+    compare_public(args.output.resolve(), registered, save_layouts=not args.no_save_layouts)
