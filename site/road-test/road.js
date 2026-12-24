@@ -37,6 +37,21 @@ async function start() {
   const response = await fetch("turns.json");
   if (!response.ok) throw Error("Could not open the original receipts");
   const turns = await response.json();
+  const deadline = get("deadline");
+  function countReplies() {
+    const limit = deadline.valueAsNumber;
+    const seconds = (limit / 1000).toFixed(1) + " s";
+    get("seconds").value = seconds;
+    deadline.setAttribute("aria-valuetext", seconds);
+    for (const lane of ["screenshot", "measurements"]) {
+      const count = turns.filter((row) => row[lane].ms <= limit).length;
+      get("meter-" + lane).value = count;
+      get("count-" + lane).textContent = count + " of " + turns.length;
+    }
+  }
+  countReplies();
+  deadline.addEventListener("input", countReplies);
+  deadline.disabled = false;
   const buttons = turns.map((row, i) => {
     const button = document.createElement("button");
     button.textContent = i + 1;

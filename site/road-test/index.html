@@ -23,11 +23,23 @@
       <header>
         <h1>What did GPT see?</h1>
         <p>
-          I gave GPT-6.2 Sol the same 12 racing frames twice. First it got the
-          screenshot. Then it got the positions SDCP measured from those pixels.
+          I gave GPT-6.2 Sol the same 12 racing turns in two forms. One request
+          carried the screenshot. The other carried positions SDCP measured from its pixels.
           The instructions and controls stayed the same.
         </p>
       </header>
+      <section class="deadline" aria-labelledby="deadline-title">
+        <div class="deadline-control">
+          <h2 id="deadline-title">How often was the move on time?</h2>
+          <label for="deadline">Reply deadline <output id="seconds" for="deadline">1.5 s</output></label>
+          <input id="deadline" type="range" min="500" max="3500" step="100" value="1500" disabled />
+        </div>
+        <div class="deadline-results" aria-live="polite" aria-atomic="true">
+          <div><span>Screenshot</span><meter id="meter-screenshot" aria-label="Timely screenshot replies" min="0" max="12" value="2"></meter><strong id="count-screenshot">2 of 12</strong></div>
+          <div><span>SDCP measurements</span><meter id="meter-measurements" aria-label="Timely measurement replies" min="0" max="12" value="9"></meter><strong id="count-measurements">9 of 12</strong></div>
+        </div>
+        <p>Slide the deadline to recount the 24 recorded replies. The clock runs from dispatch to reply.</p>
+      </section>
       <section aria-label="Inspect the original turns">
         <div class="selector">
           <strong>Choose a turn</strong>
@@ -81,12 +93,9 @@
         </div>
       </section>
       <section class="outcome">
-        <h2>Which replies arrived in time?</h2>
+        <h2>Did that win the race?</h2>
         <p>
-          With a 1.5-second cutoff, <strong>2 of 12</strong> screenshot replies
-          and <strong>9 of 12</strong> measurement replies arrived in time. All
-          24 replies were valid. In four separate live races, each approach won
-          once.
+          In four separate live races, each approach won once.
         </p>
         <a
           href="https://github.com/lucronn/sdcp/releases/download/race-comparison/same-model-race.mp4"

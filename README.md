@@ -1,5 +1,7 @@
 # SDCP · Semantic Draw Call Projection
 
+SDCP reads a screen locally so an agent can decide from measured positions. I gave the same GPT model 12 racing turns. With screenshots it met a 1.5-second deadline **2 times**. With SDCP it met it **9 times**. At 2.5 seconds both made all 12. In four live races each approach won once. [Change the deadline and inspect the original inputs](https://lucronn.github.io/sdcp/road-test/) · [Watch the live comparison](https://github.com/lucronn/sdcp/releases/download/race-comparison/same-model-race.mp4) · [Check the timings](benchmarks/matched-turns.csv)
+
 [Open the progress tracker](https://lucronn.github.io/sdcp/) · [Watch a demo](https://lucronn.github.io/sdcp/#demos) · [Latest milestone](https://lucronn.github.io/sdcp/#latest) · [Latest replay](https://lucronn.github.io/sdcp/#latest-replay) · [Browse all replays](https://lucronn.github.io/sdcp/#replays) · [Follow milestone updates (Atom)](https://github.com/lucronn/sdcp/commits/main/PROGRESS.md.atom)
 
 [Watch one contest notebook play all four public games](https://lucronn.github.io/sdcp/#milestone-one-notebook-four-public-games) · [Download the selected contest notebook](https://github.com/lucronn/sdcp/releases/download/last-pictured-flash/sdcp-contest.ipynb) · [Current release qualification](benchmarks/four-color-memory/last-flash/#selected-for-contest-practice) · [Full-length practice on two Linux machines](benchmarks/moving-lanes/transfer/departure-window/selection/stock-clock/) · [Notebook releases](https://github.com/lucronn/sdcp/releases)
@@ -7,8 +9,6 @@
 Running practice locally? [Sync your workspace to the selected notebook](benchmarks/submission-output/selected-notebook/). [Get the practice runner that records missed updates](benchmarks/decision-timing/missed-reply-clocks/#run-it).
 
 ## What changed inside SDCP?
-
-**Giving GPT the road measurements.** On the same 12 racing frames, the same GPT model got a valid move back within 1.5 seconds **2 times with screenshots** and **9 times with SDCP**. SDCP measured the car and lane markings locally. The median input was 326 bytes of measurements or 6,896 bytes for the screenshot, plus the same prompt. Each approach won one of the four live races. [Inspect all 12 original inputs](https://lucronn.github.io/sdcp/road-test/) · [Watch the matched-frame comparison](https://github.com/lucronn/sdcp/releases/download/race-comparison/same-model-race.mp4) · [Per-frame timings](benchmarks/matched-turns.csv)
 
 **A desktop move in one round trip.** In two Linux editors the pointer had to land on whichever of two words still looked the same after the screen changed. The earlier controller sent new pictures and made eight round trips for four moves. SDCP checked the fresh pixels inside the VM and made four. Both hit the same four pixels after the same three setup crops. Median time fell from 182 to 168 ms. [Try it on the original pixels](https://lucronn.github.io/sdcp/appearance-choice/) · [Original cameras and pointer events](benchmarks/desktop-demos/appearance-choice/)
 

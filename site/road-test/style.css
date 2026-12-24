@@ -87,6 +87,25 @@ header p {
   border-top: 1px solid var(--rule);
   justify-content: flex-start;
 }
+.deadline {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 32px;
+  border-top: 1px solid var(--rule);
+  padding: 17px 0 16px;
+}
+.deadline h2 { font-size: 1.6rem; margin-bottom: 5px; }
+.deadline label { display: block; }
+.deadline output, .deadline-results strong { font-variant-numeric: tabular-nums; }
+.deadline input { display: block; width: min(100%, 300px); accent-color: var(--green); margin: 8px 0; }
+.deadline-results { align-self: center; }
+.deadline-results div { display: grid; grid-template-columns: minmax(9.5em, 1fr) 1fr 4em; align-items: center; gap: 8px; margin: 5px 0; }
+.deadline-results meter { width: 100%; accent-color: var(--green); }
+.deadline p { grid-column: 1 / -1; font-size: .85rem; color: #4c5854; }
+@media (max-width: 700px) {
+  .deadline { grid-template-columns: 1fr; }
+  .deadline-results div { grid-template-columns: 9.5em 1fr 4em; }
+}
 .selector strong {
   margin-right: 10px;
   font-size: 0.92rem;
