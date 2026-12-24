@@ -1,0 +1,165 @@
+--- a/agent.py
++++ b/agent.py
+@@ -6796,6 +6796,15 @@
+     return start.group(1) if start else None
+ 
+ 
++def pictured_mode_start(jpeg, name):
++    # Small browser labels may lose letters when the first thumbnail is made.
++    hits = [point for width in (768,1024)
++            if (point := locate_game_label(game_thumbnail(jpeg,width),name)) is not None]
++    if hits and all(max(abs(x-u),abs(y-v)) < .015 for x,y in hits for u,v in hits):
++        return hits[0]
++    return None
++
++
+ class UnfamiliarGame:
+     def __init__(self):
+         self.brief = None
+@@ -6834,7 +6843,7 @@
+         self.crossing = LaneCrossing(crossing) if crossing else None
+         if self.crossing is not None:
+             return
+-        from flash_sequence import AddedLightSequence, FlashSequence, GrowingPattern
++        from flash_sequence import AddedLightSequence, FlashSequence, GrowingPattern, MenuGrowingPattern
+         start_color = flash_start(controls, goal)
+         self.flash = FlashSequence(start_color) if start_color else None
+         if (self.flash is None and "flash" in goal and re.search(r"\b(?:new|additional)\s+colou?r\b", goal)
+@@ -6849,7 +6858,10 @@
+                 and re.search(r"\b(?:click|tap) (?:the )?(?:colou?red )?pads\b", controls)
+                 and not re.search(r"\b(?:not|never|random|unless)\b|n't\b", goal + " " + controls)):
+             key, direct = round_binding(controls)
+-            if key and direct:
++            modes = re.findall(r"(?:^|[.!?]\s*)(?:click|tap) (?:the )?([a-z]+(?: [a-z]+)? mode) to (?:start|begin)\s*(?=[.!?]|$)", controls)
++            if len(modes)==1 and key is None:
++                self.flash = MenuGrowingPattern(component_boxes, lambda jpeg: pictured_mode_start(jpeg,modes[0]))
++            elif key and direct and not modes:
+                 self.flash = GrowingPattern(key, component_boxes)
+         from minefield import Minefield, minefield_rules
+         self.minefield = Minefield() if minefield_rules(controls, goal) else None
+--- a/flash_sequence.py
++++ b/flash_sequence.py
+@@ -3,7 +3,7 @@
+ from io import BytesIO
+ from statistics import median
+ 
+-from PIL import Image
++from PIL import Image, ImageChops
+ 
+ HUES = {"red": 0, "yellow": 40, "green": 86, "blue": 167}
+ WAIT = ("skip", {})
+@@ -199,11 +199,16 @@
+ 
+     def locate(self, picture):
+         mask = picture.getchannel("S").point(lambda value: 255 if value >= 55 else 0)
+-        area = picture.width * picture.height
++        return self.pad_centers(mask)
++
++    def pad_centers(self, mask, *, require_complete=False):
++        area = mask.width * mask.height
+         boxes = []
+         for l, t, r, b in self.components(mask):
+             w, h = r-l, b-t
+             if .012 * area <= w*h <= .22 * area and .55 <= w/h <= 1.8:
++                if require_complete and (l == 0 or t == 0 or r == mask.width or b == mask.height):
++                    return ()
+                 boxes.append((l, t, r, b))
+         if len(boxes) != 4:
+             return ()
+@@ -224,10 +229,13 @@
+             if not self.pads:
+                 return None
+             self.size = picture.size
++        self.last_jpeg = jpeg
++        self.values = self.read_pads(picture)
++        return self.values
++
++    def read_pads(self, picture):
+         rgb = picture.convert("RGB")
+-        self.last_jpeg = jpeg
+-        self.values = tuple(rgb.getpixel(point) for point in self.pads)
+-        return self.values
++        return tuple(rgb.getpixel(point) for point in self.pads)
+ 
+     def observe(self, values):
+         if not self.idle:
+@@ -298,14 +306,17 @@
+         if self.last_frame != obs.frame:
+             self.phase = "stopped"
+         if self.phase == "ready":
+-            self.phase, self.pending = "cue", "press_key"
+-            return "press_key", {"key": self.start_key}
++            return self.start(obs)
+         if self.phase == "answer":
+             x,y = self.pads[self.sequence[self.index]]
+             self.phase, self.pending, self.saw_echo = "echo", "click", False
+             return "click", {"x": round((x+.5)*viewport[0]/self.size[0]),
+                              "y": round((y+.5)*viewport[1]/self.size[1])}
+         return WAIT
++
++    def start(self, obs):
++        self.phase, self.pending = "cue", "press_key"
++        return "press_key", {"key": self.start_key}
+ 
+ 
+ class GrowingPattern(AddedLightSequence):
+@@ -334,3 +345,59 @@
+         if len(self.preview) == len(self.sequence) + 1:
+             self.preview.clear()
+             super().finish_cue(cue)
++
++
++def color_distance(left, right):
++    return max(abs(a-b) for a,b in zip(left,right))
++
++
++class MenuGrowingPattern(GrowingPattern):
++    """Start at the pictured menu label and keep pad identities if the board moves."""
++
++    def __init__(self, components, read_start):
++        super().__init__(None, components)
++        self.read_start = read_start
++        self.last_menu = None
++
++    def locate(self, picture):
++        rgb = picture.convert("RGB")
++        w, h = rgb.size
++        corners = [rgb.getpixel(p) for p in ((0,0),(w-1,0),(0,h-1),(w-1,h-1))]
++        mask = picture.getchannel("S").point(lambda s: 255 if s >= 55 else 0)
++        if all(color_distance(color,corners[0]) <= 12 for color in corners[1:]):
++            r,g,b = ImageChops.difference(rgb, Image.new("RGB", rgb.size, corners[0])).split()
++            contrast = ImageChops.lighter(ImageChops.lighter(r,g),b).point(lambda v: 255 if v >= 42 else 0)
++            mask = ImageChops.darker(mask,contrast)
++        centers = self.pad_centers(mask,require_complete=True)
++        colors = [rgb.getpixel(p) for p in centers]
++        if any(color_distance(color,other) < 48 for i,color in enumerate(colors) for other in colors[i+1:]):
++            return ()
++        return centers
++
++    def read_pads(self, picture):
++        rgb = picture.convert("RGB")
++        values = tuple(rgb.getpixel(p) for p in self.pads)
++        if not self.idle or sum(color_distance(v,b) >= 45 for v,b in zip(values,self.idle)) < 2:
++            return values
++        # A single flash can change one pad. Re-register only if we see all four
++        # original colors and every center moved by the same displacement.
++        centers = self.locate(picture)
++        matches = [[p for p in centers if color_distance(rgb.getpixel(p),color) <= 12] for color in self.idle]
++        if any(len(group) != 1 for group in matches):
++            return values
++        relocated = tuple(group[0] for group in matches)
++        delta = [(x-u,y-v) for (x,y),(u,v) in zip(relocated,self.pads)]
++        if len(set(relocated)) != 4 or any(max(axis)-min(axis)>3 for axis in zip(*delta)):
++            return values
++        self.pads = relocated
++        return tuple(rgb.getpixel(p) for p in self.pads)
++
++    def start(self, obs):
++        if obs.image == self.last_menu:
++            return WAIT
++        self.last_menu = obs.image
++        point = self.read_start(obs.image)
++        if point is None:
++            return WAIT
++        self.phase, self.pending = "cue", "click"
++        return "click", {"x":round(point[0]*self.viewport[0]), "y":round(point[1]*self.viewport[1])}
