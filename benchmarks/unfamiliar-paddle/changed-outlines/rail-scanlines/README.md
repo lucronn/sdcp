@@ -1,0 +1,11 @@
+# Five rows across the court
+
+The player samples five grayscale rows when it checks a paddle-shaped object for court walls. A vertical edge counts only if all five rows change brightness in the same direction by the same minimum amount. The old Python loop classified one column at a time, stored the signs, then walked them again to group adjacent columns. SDCP's native reader groups them as it reads them. The notebook still decodes the JPEG and makes its decision from the original picture. Each returned position, including a half-pixel edge, must agree with the original loop.
+
+On the archived keyboard Breakout game, all **1,726** five-row checks returned no common edge. Checking that more cheaply brought whole-player CPU from **167 to 114 ms** on the Mac. On Pong, 713 bands contained 1,702 edge runs in total. CPU fell from **132 to 113 ms**. The replay enlarges the exact five rows for one candidate in each picture. Where several were measured, it shows a pair that fits if one exists, otherwise the lowest candidate. [Watch both games](../../../../media/practice-demos/five-rail-rows/measuring-court-walls.mp4) · [Native implementation and fallback](reader.patch) · [Each Mac sample](timing-mac.json)
+
+## Reproduce
+
+The experiment freezes the selected notebook, the earlier edge-reader trial and the new trial. It compares all three on identical observations on Mac and Ubuntu. Whole-player thread CPU is the sum across all 149 decisions in a 30-second recording. The reported number is the median of seven complete episodes. Mouse Breakout uses a different path and supplies a control for timing variation. [Registered comparison](registration.md) · [Three frozen notebook identities](builds.json) · [Measurement harness](measure_players.py) · [Fresh games](fresh_games.py) · [Selection criteria](selection.md)
+
+With the dependencies from the Linux workflow installed, run `python hosted_scanlines.py /tmp/sdcp-rail-study` from this directory using a new output path. This rebuilds the notebooks, checks every sampled band against the scalar implementation, times the full players and runs four fresh native games. [Linux workflow](../../../../.github/workflows/changed-court-outlines.yml) · [Stock-game and notebook-save checks](stock.py)

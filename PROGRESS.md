@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Five rows across the court
+
+In keyboard Breakout the player checked five rows for a wall **1,726 times**. Every check returned no edge. Both readers agreed. Moving that work into SDCP's native reader cut the CPU for 149 decisions from **167 to 114 ms** on Mac. In Pong the same reader found 1,702 edge runs and used 113 ms, down from 132. [Watch the exact rows from both cameras](media/practice-demos/five-rail-rows/measuring-court-walls.mp4) · [Code and timed runs](benchmarks/unfamiliar-paddle/changed-outlines/rail-scanlines/) · [Issue 219](https://github.com/lucronn/sdcp/issues/219)
+
 ## Redrawing only the edges that moved
 
 At 17 seconds in Breakout the ball and paddle have moved. The old reader measures all **120,000** edge positions again. SDCP checks the pixels and measures **4,096**. The outlines match exactly. The same code runs on Pong and reproduced the full filter on **165 frames** from two Linux text editors. The replay shows the camera beside the edges the player actually used. [Watch the moving tiles](media/practice-demos/changed-court-outlines/only-the-moving-edges.mp4) · [Check the implementation and measurements](benchmarks/unfamiliar-paddle/changed-outlines/) · [Issue 219](https://github.com/lucronn/sdcp/issues/219)
