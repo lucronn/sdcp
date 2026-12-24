@@ -1,6 +1,7 @@
 """Verify a paired maze recording while retaining only the full pictures needed for board geometry."""
 
 from argparse import ArgumentParser
+from contextlib import nullcontext
 from hashlib import sha256
 import json
 from pathlib import Path, PurePosixPath
@@ -14,12 +15,12 @@ from measure import move, read, rows_by_frame
 from camera import read_panel, score_panel
 
 
-def copy_receipts(archive, work, games):
+def copy_receipts(archive, work, games, *, members=zstd_members):
     expected = {game + "/" + receipt for game in games for receipt in RECEIPTS}
     remaining = set(expected)
     for game in games:
         (work / game / "decision-pictures").mkdir(parents=True)
-    with zstd_members(archive) as stream:
+    with members(archive) as stream:
         for item in stream:
             name = item.name.removeprefix("./")
             if name in expected:
@@ -46,7 +47,7 @@ def pictures_to_keep(work, games):
     return needed
 
 
-def read_pictures(archive, work, needed):
+def read_pictures(archive, work, needed, *, members=zstd_members):
     shared = {}
     per_game = {game: {} for game in needed}
     seen_paths = {}
@@ -55,7 +56,7 @@ def read_pictures(archive, work, needed):
     sizes = {}
     photos = work / "selected"
     photos.mkdir()
-    with zstd_members(archive) as stream:
+    with members(archive) as stream:
         for item in stream:
             path = PurePosixPath(item.name)
             if len(path.parts) != 3 or path.parts[0] not in needed or path.parts[1] != "decision-pictures":
@@ -102,14 +103,18 @@ def read_pictures(archive, work, needed):
 def audit_archive(stages, archive, expected_sha, board, builds, schedule):
     if digest(archive) != expected_sha:
         raise ValueError("Compressed recording differs from its receipt")
+    return audit_members(stages, archive, board, builds, schedule)
+
+
+def audit_members(stages, archive, board, builds, schedule, *, members=zstd_members, work_dir=None):
     if board not in read(schedule)["boards"] or Path(board).name != board:
         raise ValueError("Unknown registered board")
     sys.path[:0] = [str(stages / "released/source"), str(stages / "released/kit")]
     games = [board + "-" + name for name in ("released", "trial")]
-    with TemporaryDirectory() as scratch:
+    with (TemporaryDirectory() if work_dir is None else nullcontext(work_dir)) as scratch:
         work = Path(scratch)
-        copy_receipts(archive, work, games)
-        per_game, storage = read_pictures(archive, work, pictures_to_keep(work, games))
+        copy_receipts(archive, work, games, members=members)
+        per_game, storage = read_pictures(archive, work, pictures_to_keep(work, games), members=members)
         pictures = {"release": per_game[games[0]], "trial": per_game[games[1]]}
         result = audit(stages, work, board, builds=builds, schedule_file=schedule, picture_scores=pictures)
     return result, storage

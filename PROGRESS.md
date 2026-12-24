@@ -6,7 +6,7 @@
 
 On a previously untested maze, both notebooks saw the same screen with 2.4 seconds left. The current player went up. The candidate went right and reached floor 17. Both had 24 nutrients, so the extra floor took the score from **384 to 408**. [Watch both moves](benchmarks/maze-control-clock/last-stairs/current-notebook/flower-then-stairs/early-reader/march-finish.mp4) · [Check the score and original pictures](benchmarks/maze-control-clock/last-stairs/current-notebook/flower-then-stairs/early-reader/native/first/march/scores.json)
 
-Both players answered all 599 turns. I read the original public recording twice to verify the scores. The six-board release comparison is still open. [Replay measurement](benchmarks/maze-control-clock/last-stairs/current-notebook/flower-then-stairs/early-reader/march-replay.json) · [Follow the comparison](https://github.com/lucronn/sdcp/issues/189)
+Both players answered all 599 turns. I read the original public recording twice to verify the scores. Both players answered all 599 turns in the August repeat. The current notebook scored 504 and the candidate scored 504. [Five Ubuntu scorecards](benchmarks/maze-control-clock/last-stairs/current-notebook/flower-then-stairs/early-reader/ubuntu.json) The six-board release comparison is still open. [Replay measurement](benchmarks/maze-control-clock/last-stairs/current-notebook/flower-then-stairs/early-reader/march-replay.json) · [Follow the comparison](https://github.com/lucronn/sdcp/issues/189)
 
 ## The racer kept its 670-point finish and recovered the points lost on two roads
 
