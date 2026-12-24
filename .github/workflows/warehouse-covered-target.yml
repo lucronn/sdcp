@@ -1,11 +1,21 @@
 name: Play warehouses with a covered target
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      qualify:
+        description: Test the isolated change on the current selection
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
   games:
     runs-on: ubuntu-24.04
     timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: ${{ fromJSON(inputs.qualify && '["stock","puzzles"]' || '["discovery"]') }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -20,6 +30,9 @@ jobs:
             benchmarks/mixed-practice-roster
             benchmarks/submission-output/public-roster/hosted-linux
             benchmarks/submission-output/public-roster/owned-reader/arm-linux
+            benchmarks/submission-output/public-roster/rehearse-20261219.py
+            benchmarks/four-color-memory/sequences
+          sparse-checkout-cone-mode: false
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
@@ -29,13 +42,18 @@ jobs:
           python -m playwright install chromium
           if ! pkg-config --exists libjpeg; then sudo apt-get install -y libjpeg-dev; fi
       - name: Play the original game and the covered starts
+        if: matrix.suite == 'discovery'
         run: python -u benchmarks/crate-pushing/covered-target/hosted.py "$RUNNER_TEMP/covered"
+      - name: Qualify the isolated change
+        if: matrix.suite != 'discovery'
+        run: python -u benchmarks/crate-pushing/covered-target/selection/qualify.py "$RUNNER_TEMP/covered" "${{ matrix.suite }}" --hosted
       - uses: actions/upload-artifact@v6
         if: always()
         with:
-          name: covered-target-games
+          name: covered-target-${{ matrix.suite }}
           path: |
             ${{ runner.temp }}/covered/evidence
             ${{ runner.temp }}/covered/candidate/installed-tests.txt
             ${{ runner.temp }}/covered/games/*.log
+            ${{ runner.temp }}/covered/*.log
           if-no-files-found: error

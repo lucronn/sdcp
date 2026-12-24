@@ -1,0 +1,7 @@
+# Which notebook should practice use?
+
+Apply only the covered-target change to the selected one-new-light notebook. Require that the crate module is the sole changed notebook cell. Freeze its digest before opening the additional layouts. Test the first two layouts at or after 20 that have a reachable target. Run the old selected notebook and this isolated revision on both Mac and Ubuntu. Use the original 30-second game, equal seeds and viewports within each pair, and alternate who plays first. Require two photographed wins and two observed target reveals on each host, clean 149-decision clocks and 596 unique frame positions per game. Keep all attempts.
+
+Play the regular four published July games once per host and compare them to the archived selected notebook on that host. Require all 596 actions and decision-time pictures to agree, complete clocks and the same displayed game results. Run both organizer save layouts on Ubuntu. The notebook must execute all cells, compile the six expected helpers and produce the ordinary save placeholder. If it qualifies, update the public selection and verify that the ordinary practice link fetches the same bytes. This selection concerns the single change to the current player.
+
+The discovery search skipped layouts 16, 17 and 18 because no target could be reached without a push. Its second case is layout 19. The selection search therefore starts at 20, after both discovery cases, before opening or playing its own layouts.
