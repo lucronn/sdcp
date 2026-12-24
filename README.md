@@ -6,6 +6,8 @@
 
 Running practice locally? [Sync your workspace to the selected notebook](benchmarks/submission-output/selected-notebook/).
 
+**The racer found the 50 ms turn on its own.** Its first life went from 313 to 346 points on the original road. Across all eight new roads, the two drivers made identical moves. [Watch the comparison](https://lucronn.github.io/sdcp/#replay-11854bba0c999447) · [Inspect the runs](benchmarks/racing-health/one-more-outward-tick/)
+
 **One 50 ms tap bought the racer 5.85 seconds.** On one practice road, I gave the car a second tap right as it passed an orange obstacle. Its first life went from 313 to 346 points. Over two minutes the car crashed once instead of twice. [Watch both drivers](https://lucronn.github.io/sdcp/#replay-ae058ab81850f23c) · [Check the race recordings](benchmarks/racing-health/two-crashes-on-606925/)
 
 **Opening the image reader before the first maze move.** The wait for the first move was 22% shorter on Mac and 20% shorter on Ubuntu across three timed starts per player. [Watch the comparison](https://lucronn.github.io/sdcp/#replay-8c67781e4250cf78) · [Every measured opening](benchmarks/decision-timing/ordinary-practice/maze-opening/)

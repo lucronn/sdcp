@@ -1,9 +1,6 @@
 --- a/agent.py
 +++ b/agent.py
-@@ -581,6 +581,26 @@
-     if fringe.crop((left, top, right, bottom)).getbbox() is not None:
-         return directions
-     return (side, *directions[1:])
+@@ -583,0 +584,20 @@
 +
 +
 +def extend_corner_turn(directions, marks, player, obs, speed):
@@ -24,14 +21,5 @@
 +        if top < source_row + 8 and source_row - 8 < bottom and 0 < overlap <= abs(step):
 +            return (directions[0], directions[0], 4, 4)
 +    return directions
- 
- 
- def racing_side_contacts(hazards, player, obs, speed, directions):
-@@ -1476,6 +1496,7 @@
-     if directions:
-         if scroll is not None and not confirmed_full and scroll.pending == scroll_speed:
-             directions = separate_descending_car(directions, scroll.squares, fringe, player, obs, scroll_speed)
+@@ -1478,0 +1499 @@
 +            directions = extend_corner_turn(directions, scroll.squares, player, obs, scroll_speed)
-         if not any(directions):
-             return Action('skip', {})
-         keys = ([], ['ArrowLeft'], ['ArrowRight'], ['ArrowUp'], ['ArrowDown'])

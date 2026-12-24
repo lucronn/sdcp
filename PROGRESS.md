@@ -2,6 +2,14 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The racer found the 50 ms turn on its own
+
+The racer saw the orange corner and held right for one extra tick. On the road that prompted the change, its first life went from **313 to 346 points**, and its first crash moved from **55.40 to 61.25 seconds**. Over two minutes it crashed once instead of twice. [Watch the side-by-side](benchmarks/racing-health/one-more-outward-tick/corner-driver.mp4#t=0.1) · [Recorded turns and scores](benchmarks/racing-health/one-more-outward-tick/measurements.json)
+
+On eight new roads, both versions made the same **4,792 decisions** and received the same **19,168 pictures**. Both finished the clean reference road at 680 points. I kept the current contest notebook. [Road-by-road comparison](benchmarks/racing-health/one-more-outward-tick/) · [Original race recordings](https://github.com/lucronn/sdcp/releases/tag/racing-outward-corner)
+
+On one new road, the car crashed five times, exactly 21.60 seconds apart. It earned 114 points each time. Its last 20 steering decisions repeated before every crash, and the right turn was scheduled for 50 ms after impact. The next test is whether turning earlier gets the car through. [Watch the first and fifth crashes together](benchmarks/racing-health/one-more-outward-tick/corner-driver.mp4#t=20.2) · [Five approaches and their accepted keys](benchmarks/racing-health/one-more-outward-tick/repeated-approach.json)
+
 ## One 50 ms tap bought the racer 5.85 seconds
 
 At 54.80 seconds I changed one down tap to a second tap right. The first crash moved from **55.40 to 61.25 seconds**, and the car’s score went from **313 to 346**. The driver chose every move after that tap and finished the two-minute road with one crash instead of two. [Watch both cars](benchmarks/racing-health/two-crashes-on-606925/earlier-right-turn.mp4#t=0.1) · [Check the scores and clocks](benchmarks/racing-health/two-crashes-on-606925/measurements.json)
