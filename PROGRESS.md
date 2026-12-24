@@ -8,6 +8,8 @@ Two runs showed the same four-in-a-row picture. Both replies took about half a s
 
 Ordinary practice now keeps an **88-byte** record of the last player callback. It saves the breakdown when the next picture establishes a gap. In two clean games, the previous and revised launchers each delivered all 149 decisions and won on the same frame. [Download the practice runner](https://github.com/lucronn/sdcp/releases/download/ordinary-missed-reply-clocks/practice-source-v2.tar.gz) · [Score and compare all five canvas games](benchmarks/decision-timing/missed-reply-clocks/mac-board.json)
 
+The public race also identified delays during active play on Ubuntu. In an unmodified four-game Mac circuit the runner used one clock file across 596 decisions. [Ubuntu racing timings](benchmarks/decision-timing/missed-reply-clocks/ubuntu-race.json) · [Mac circuit and scores](benchmarks/decision-timing/missed-reply-clocks/mac-circuit.json)
+
 ## The player remeasured two squares and reused 40 readings
 
 At **6.20 seconds**, the player receives a fresh picture. It resizes the board rectangle, compares the pixels in each square and remeasures the colors of just **2 of 42**. The other 40 retain their verified readings. The green outlines in the replay show the two it checked again. [Watch the 18-second comparison](media/practice-demos/changed-disc-samples/read-the-board.mp4) · [Inspect the sample pixels and code](benchmarks/four-in-a-row/changed-disc-samples/board-region/)

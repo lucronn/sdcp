@@ -9,17 +9,20 @@ def read(path):
     return json.loads(path.read_bytes())
 
 
-def inspect(folder):
-    receipt = read(folder / "practice.json")
-    native, = read(folder / "gga_run_details.json")["per_game_results"]
-    startup = read(folder / "notebook/listening.json")
+def inspect(folder, *, receipt=None, native=None, notebook_dir=None):
+    if receipt is None:
+        receipt = read(folder / "practice.json")
+    if native is None:
+        native, = read(folder / "gga_run_details.json")["per_game_results"]
+    notebook_dir = notebook_dir or folder / "notebook"
+    startup = read(notebook_dir / "listening.json")
     rows = [json.loads(line) for line in (folder / "turns.jsonl").read_bytes().splitlines()]
     assert receipt["steps"] == native["steps"] == len(rows)
     assert native["status"] == "ok" and receipt["notebook_sha256"] == startup["notebook_sha256"]
     assert len({r["frame"] for r in rows}) == len(rows)
     assert not any("gateway_clock" in row for row in rows)
-    assert not list((folder / "notebook").glob("agent-timings.*"))
-    slot = folder / "notebook/last-callback.bin"
+    assert not list(notebook_dir.glob("agent-timings.*"))
+    slot = notebook_dir / "last-callback.bin"
     revised = slot.is_file()
     assert revised == ("missed_reply_clocks" in receipt)
     if revised:
