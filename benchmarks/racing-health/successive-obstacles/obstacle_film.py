@@ -6,7 +6,7 @@ from pathlib import Path
 import subprocess
 
 from PIL import Image,ImageDraw,ImageFont
-from pair import HERE, PAIRS, read
+HERE=Path(__file__).resolve().parent
 
 FPS=20
 INK='#182b25'
@@ -53,7 +53,7 @@ def move(choice):
 def render(root,results,out):
     roads=results['roads'];e=roads['e']
     cams={k:[Camera(root,k,role) for role in ('release','trial')] for k in ('e','a')}
-    evidence=read(HERE/'encounter.json')
+    evidence=json.loads((HERE/'encounter.json').read_bytes())
     first=e['first_live_change']
     assert first and first['release_image']==first['trial_image']
     crash=e['release']['native_crashes'][0]['frame']
@@ -113,4 +113,4 @@ if __name__=='__main__':
     cli=argparse.ArgumentParser(description=__doc__)
     for name in ('races','result','output'):
         cli.add_argument(name,type=Path)
-    a=cli.parse_args();render(a.races,read(a.result),a.output)
+    a=cli.parse_args();render(a.races,json.loads(a.result.read_bytes()),a.output)

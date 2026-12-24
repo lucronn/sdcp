@@ -17,9 +17,9 @@ from pair import check_player, read
 ROLES = ("release", "trial")
 
 
-def prepare(root, source_archive, kit):
-    pins = read(HERE / "release.json")
-    builds = read(HERE / "builds.json")
+def prepare(root, source_archive, kit, *, study=HERE):
+    pins = read(study / "release.json")
+    builds = read(study / "builds.json")
     if sha256(source_archive.read_bytes()).hexdigest() != pins["source"]:
         raise ValueError("Wrong selected source package")
     inputs = read(
@@ -36,7 +36,7 @@ def prepare(root, source_archive, kit):
             package.extractall(folder, filter="data")
         if role == "trial":
             subprocess.run(
-                ["patch", "-p1", "-i", HERE / "planner.patch"], cwd=folder, check=True
+                ["patch", "-p1", "-i", study / "planner.patch"], cwd=folder, check=True
             )
         subprocess.run(
             [sys.executable, "build_submission.py", root / (role + ".ipynb")],
@@ -46,9 +46,9 @@ def prepare(root, source_archive, kit):
         check_player(root, role, builds[role])
 
 
-def audit(folder, road, players):
+def audit(folder, road, players, *, study=HERE):
     runner = HEALTH / "racing-side-clearance/courses.py"
-    env = {**os.environ, "SDCP_CLEARANCE_STUDY": HERE.name}
+    env = {**os.environ, "SDCP_CLEARANCE_STUDY": study.name}
     for name in ("kit", *ROLES):
         (folder / name).symlink_to(players / name, target_is_directory=True)
     for role in ROLES:
@@ -127,11 +127,11 @@ def picture_storage(races):
     )
 
 
-def pair(folder, road, seed, labels, *, order, expected_run):
+def pair(folder, road, seed, labels, *, order, expected_run, study=HERE, trace=candidate_trace):
     import agent
     from race_score import read_race_score
 
-    builds = read(HERE / "builds.json")
+    builds = read(study / "builds.json")
     host = read(folder / "host.json")
     if (
         (host["os"], host["machine"], host["order"], str(host["run"]))
@@ -150,18 +150,20 @@ def pair(folder, road, seed, labels, *, order, expected_run):
     if rows["release"]["layout"] != rows["trial"]["layout"]:
         raise ValueError("The runners saw different layouts")
     comp = steering(races["release"], races["trial"])
-    events = {r: candidate_trace(races[r], r) for r in ROLES}
+    events = {r: trace(races[r], r) for r in ROLES}
     first = comp["first_different_request"]
     aligned = False
     if first is None:
         aligned = not any(events.values()) and comp["differing_pictures"] == 0
     elif all(events[r] and events[r][0]["frame"] == first for r in ROLES):
         old, new = (events[r][0] for r in ROLES)
+        changed_tick = next(i for i, (a, b) in enumerate(zip(
+            old["ordinary_keys"], new["changed_keys"], strict=True)) if a != b)
         aligned = (
             old == new
             and comp["picture_at_request"] == [old["image"], new["image"]]
             and comp["matched_prior_requests"] == first // 4 - 1
-            and comp["matched_prior_pictures"] >= first + 5
+            and comp["matched_prior_pictures"] >= first + 4 + changed_tick
             and keys_at(races["release"], first) == old["ordinary_keys"]
             and keys_at(races["trial"], first) == new["changed_keys"]
         )

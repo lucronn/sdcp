@@ -1,4 +1,5 @@
 """Replay the candidate and identify every decision changed by the extra overlap allowance."""
+
 from hashlib import sha256
 from importlib.util import module_from_spec, spec_from_file_location
 from pathlib import Path
@@ -34,18 +35,33 @@ def trace(race, role, stock):
             x, y = car[:2]
             for tick in range(obs.frame, obs.frame + len(directions)):
                 x, y = agent.track_position_at_tick(x, y, obs.program, tick)
-            decisions.append(dict(frame=obs.frame, image=sha256(obs.image).hexdigest(),
-                                  car=list(car), queued_center=[x, y], scroll=speed,
-                                  orange=[list(box) for box in marks],
-                                  old_keys=[keys[k] for k in ordinary], new_keys=[keys[k] for k in changed]))
+            decisions.append(
+                dict(
+                    frame=obs.frame,
+                    image=sha256(obs.image).hexdigest(),
+                    car=list(car),
+                    queued_center=[x, y],
+                    scroll=speed,
+                    orange=[list(box) for box in marks],
+                    ordinary_keys=[keys[k] for k in ordinary],
+                    changed_keys=[keys[k] for k in changed],
+                )
+            )
         return changed
 
     with patch.object(agent, "separate_descending_car", compare):
         report = inspect(race, role, replay_only=True)
     with (race / "turns.jsonl").open() as src:
-        different = [recorded["frame"] for choice, recorded in zip(report["choices"], map(json.loads, src), strict=True)
-                     if [recorded["tool"], recorded["params"]] != choice["choice"]]
+        different = [
+            recorded["frame"]
+            for choice, recorded in zip(
+                report["choices"], map(json.loads, src), strict=True
+            )
+            if [recorded["tool"], recorded["params"]] != choice["choice"]
+        ]
     expected = [r["frame"] for r in decisions] if role == "release" else []
     if different != expected:
-        raise ValueError(f"Changes in the candidate replay disagree with its pictured edge measurements on {race.name}")
+        raise ValueError(
+            f"Changes in the candidate replay disagree with its pictured edge measurements on {race.name}"
+        )
     return decisions

@@ -2,6 +2,16 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Eleven pixels sent the racer the other way
+
+Same notebook, same road, same first 98 moves. At 19.80 seconds the Ubuntu car turned left and the Mac car turned right. I traced the difference to **one row of 11 pixels** in the car’s health indicator. Swapping just that row reversed both decisions in replay. [Watch the cameras](benchmarks/racing-health/break-the-five-crash-loop/earlier-escape.mp4#t=0.1) · [See the eleven pixels](benchmarks/racing-health/break-the-five-crash-loop/first-turn/eleven-pixels.png)
+
+I gave the Ubuntu driver the Mac’s right turn once, then let it drive. **Five crashes became zero.** The best life rose from 114 to 670 points. The score resets after a crash, so the two-minute total went from **635 to 670**. The Mac finished the same road at 666. [Watch the one-turn test](benchmarks/racing-health/break-the-five-crash-loop/earlier-escape.mp4#t=13.3) · [Original controls and scores](benchmarks/racing-health/break-the-five-crash-loop/first-turn/measured-turn.json) · [Both hosts](benchmarks/racing-health/break-the-five-crash-loop/mac-evidence.json)
+
+I also tested a turn the driver could choose on its own when it saw an orange square. That cut crashes from five to one. It banked 143 points on its first life and 501 on its second, for **644 total**. On eight new roads it made exactly the same 4,792 moves as the selected driver. I kept the current contest notebook. [Watch the driver choose its turn](benchmarks/racing-health/break-the-five-crash-loop/earlier-escape.mp4#t=19.5) · [All eleven paired roads](benchmarks/racing-health/break-the-five-crash-loop/measurements.json) · [Race recordings](https://github.com/lucronn/sdcp/releases/tag/racing-shallow-escape)
+
+A fractional health reading gave **49.2% on Ubuntu and 49.3% on Mac** for the disputed picture. Both archived decisions then turned right. This reader has been tested on that pair of pictures. [Readings and replayed moves](benchmarks/racing-health/break-the-five-crash-loop/first-turn/fractional-fill.json)
+
 ## The racer found the 50 ms turn on its own
 
 The racer saw the orange corner and held right for one extra tick. On the road that prompted the change, its first life went from **313 to 346 points**, and its first crash moved from **55.40 to 61.25 seconds**. Over two minutes it crashed once instead of twice. [Watch the side-by-side](benchmarks/racing-health/one-more-outward-tick/corner-driver.mp4#t=0.1) · [Recorded turns and scores](benchmarks/racing-health/one-more-outward-tick/measurements.json)

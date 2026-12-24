@@ -12,10 +12,10 @@ from race_archives import unpack_archive
 from score import cards
 
 
-def collect(archives):
+def collect(archives, study=HERE):
     images = {}
     exposures = {}
-    for group, entries in read(HERE / "archives.json").items():
+    for group, entries in read(study / "archives.json").items():
         for road, item in entries.items():
             with TemporaryDirectory() as tmp:
                 folder = Path(tmp) / road
@@ -49,15 +49,17 @@ def collect(archives):
 if __name__ == "__main__":
     cli = ArgumentParser(description=__doc__)
     cli.add_argument("archives", type=Path)
+    cli.add_argument("--study", type=Path, default=HERE)
     cli.add_argument("--write", action="store_true")
     args = cli.parse_args()
-    sheet, exposures, boxes = collect(args.archives.resolve())
+    study = args.study.resolve()
+    sheet, exposures, boxes = collect(args.archives.resolve(), study)
     if args.write:
-        sheet.save(HERE / "scorecards.png")
-        save(HERE / "score-crops.json", exposures)
+        sheet.save(study / "scorecards.png")
+        save(study / "score-crops.json", exposures)
     else:
-        retained = Image.open(HERE / "scorecards.png").convert("RGB")
-        if exposures != read(HERE / "score-crops.json") or any(
+        retained = Image.open(study / "scorecards.png").convert("RGB")
+        if exposures != read(study / "score-crops.json") or any(
             sha256(retained.crop(box).tobytes()).hexdigest() != key for key, box in boxes.items()
         ):
             raise ValueError("Printed score crops differ")

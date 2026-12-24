@@ -6,6 +6,8 @@
 
 Running practice locally? [Sync your workspace to the selected notebook](benchmarks/submission-output/selected-notebook/).
 
+**Eleven pixels sent the racer the other way.** On the same road, Ubuntu turned left and the Mac turned right. Swapping one row of the car’s health indicator reversed both decisions in replay. Taking the right turn once on Ubuntu cut five crashes to zero and raised the two-minute total from 635 to 670. [Watch the comparison](https://lucronn.github.io/sdcp/#replay-158a468a1ace4d7b) · [Read the results](benchmarks/racing-health/break-the-five-crash-loop/)
+
 **The racer found the 50 ms turn on its own.** Its first life went from 313 to 346 points on the original road. Across all eight new roads, the two drivers made identical moves. [Watch the comparison](https://lucronn.github.io/sdcp/#replay-11854bba0c999447) · [Inspect the runs](benchmarks/racing-health/one-more-outward-tick/)
 
 **One 50 ms tap bought the racer 5.85 seconds.** On one practice road, I gave the car a second tap right as it passed an orange obstacle. Its first life went from 313 to 346 points. Over two minutes the car crashed once instead of twice. [Watch both drivers](https://lucronn.github.io/sdcp/#replay-ae058ab81850f23c) · [Check the race recordings](benchmarks/racing-health/two-crashes-on-606925/)

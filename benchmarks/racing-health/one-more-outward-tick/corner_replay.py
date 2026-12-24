@@ -201,11 +201,7 @@ def shots(archives, work):
     yield img, 64
 
 
-if __name__ == "__main__":
-    cli = ArgumentParser(description=__doc__)
-    cli.add_argument("archives", type=Path)
-    cli.add_argument("output", type=Path)
-    args = cli.parse_args()
+def encode(output, frames):
     cmd = [
         "ffmpeg",
         "-v",
@@ -234,16 +230,22 @@ if __name__ == "__main__":
         "yuv420p",
         "-movflags",
         "+faststart",
-        args.output,
+        output,
     ]
-    with (
-        TemporaryDirectory() as tmp,
-        subprocess.Popen(cmd, stdin=subprocess.PIPE) as encoder,
-    ):
-        for frame, hold in shots(args.archives.resolve(), Path(tmp)):
+    with subprocess.Popen(cmd, stdin=subprocess.PIPE) as encoder:
+        for frame, hold in frames:
             raw = frame.tobytes()
             for _ in range(hold):
                 encoder.stdin.write(raw)
         encoder.stdin.close()
         if encoder.wait():
             raise ValueError("Replay encoding failed")
+
+
+if __name__ == "__main__":
+    cli = ArgumentParser(description=__doc__)
+    cli.add_argument("archives", type=Path)
+    cli.add_argument("output", type=Path)
+    args = cli.parse_args()
+    with TemporaryDirectory() as tmp:
+        encode(args.output, shots(args.archives.resolve(), Path(tmp)))
