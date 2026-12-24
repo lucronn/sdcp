@@ -26,6 +26,7 @@ jobs:
         run: |
           python -m pip install -r benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
           python -m playwright install --only-shell chromium
+          pkg-config --exists libjpeg || sudo apt-get install -y libjpeg-dev
       - name: Play both released downloads and verify camera and save receipts
         run: |
           python -u benchmarks/four-in-a-row/forced-wins/stock.py "$RUNNER_TEMP/originals" --root "$RUNNER_TEMP/players"
