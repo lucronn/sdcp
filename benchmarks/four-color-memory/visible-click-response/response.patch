@@ -1,0 +1,28 @@
+--- a/flash_sequence.py
++++ b/flash_sequence.py
+@@ -271,0 +272 @@
++        self.fading_pad = None
+@@ -324 +325 @@
+-    def observe(self, values):
++    def observe(self, values, *, applied=True):
+@@ -346 +347,4 @@
+-            if changed == (sent,):
++            if self.fading_pad is not None and changed == (self.fading_pad,):
++                return
++            self.fading_pad = None
++            if applied and changed == (sent,):
+@@ -385 +389,2 @@
+-            if accepted_at is not None and tick < accepted_at:
++            applied = accepted_at is None or tick >= accepted_at
++            if not applied and self.phase != "echo":
+@@ -389 +394 @@
+-                self.observe(values)
++                self.observe(values, applied=applied)
+@@ -393,0 +399,7 @@
++        if self.phase == "echo" and self.saw_echo and self.index + 1 < len(self.sequence):
++            confirmed, following = self.sequence[self.index:self.index + 2]
++            if following != confirmed:
++                # Only the confirmed pad is lit. The next pad can show a fresh response.
++                self.fading_pad = confirmed
++                self.index += 1
++                self.phase = "answer"
