@@ -1,39 +1,98 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>What did GPT see? · SDCP</title>
-<meta name="description" content="Inspect the original screenshots and optical measurements from twelve matched racing turns.">
-<link rel="stylesheet" href="style.css"><script src="road.js" defer></script>
-</head>
-<body>
-<main>
-<nav><a href="../">← SDCP progress</a><a href="https://github.com/lucronn/sdcp/blob/main/benchmarks/matched-turns.csv">Original timings ↗</a></nav>
-<header>
-<h1>What did GPT see?</h1>
-<p>I gave GPT-6.2 Sol the same 12 racing frames twice. First it got the screenshot. Then it got the positions SDCP measured from those pixels. The instructions and controls stayed the same.</p>
-</header>
-<section aria-label="Inspect the original turns">
-<div class="selector"><strong>Choose a turn</strong><div id="buttons" role="group" aria-label="Recorded turns"></div></div>
-<p id="frame" class="frame" aria-live="polite">Loading the recorded inputs…</p>
-<div class="pair">
-<article>
-<h2>Screenshot</h2>
-<figure class="road"><img id="photo" src="frames/48.jpg" width="640" height="640" alt="Original racing game camera"></figure>
-<div class="metrics"><span><strong id="time-photo">—</strong> to reply</span><span id="bytes-photo">—</span></div>
-</article>
-<article>
-<h2>SDCP measurements</h2>
-<figure class="road graph"><canvas id="measure" width="512" height="512" role="img" aria-label="Diagram of the recorded car, sampled stripe, orange obstacles and blue pickups"></canvas></figure>
-<div class="metrics"><span><strong id="time-measure">—</strong> to reply</span><span id="bytes-measure">—</span></div>
-</article>
-</div>
-<div class="explain"><p id="reading">The right-hand diagram is drawn from the numbers the model received.</p><details><summary>See the exact numbers sent to GPT</summary><pre id="payload"></pre></details></div>
-</section>
-<section class="outcome">
-<h2>Which replies arrived in time?</h2>
-<p>With a 1.5-second cutoff, <strong>2 of 12</strong> screenshot replies and <strong>9 of 12</strong> measurement replies arrived in time. All 24 replies were valid. In four separate live races, each approach won once.</p>
-<a href="https://github.com/lucronn/sdcp/releases/download/race-comparison/same-model-race.mp4">Watch the live races ↗</a>
-</section>
-</main>
-</body></html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>What did GPT see? · SDCP</title>
+    <meta
+      name="description"
+      content="Inspect the original screenshots and optical measurements from twelve matched racing turns."
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="road.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <nav>
+        <a href="../">← SDCP progress</a
+        ><a
+          href="https://github.com/lucronn/sdcp/blob/main/benchmarks/matched-turns.csv"
+          >Original timings ↗</a
+        >
+      </nav>
+      <header>
+        <h1>What did GPT see?</h1>
+        <p>
+          I gave GPT-6.2 Sol the same 12 racing frames twice. First it got the
+          screenshot. Then it got the positions SDCP measured from those pixels.
+          The instructions and controls stayed the same.
+        </p>
+      </header>
+      <section aria-label="Inspect the original turns">
+        <div class="selector">
+          <strong>Choose a turn</strong>
+          <div id="buttons" role="group" aria-label="Recorded turns"></div>
+        </div>
+        <p id="frame" class="frame" aria-live="polite">
+          Loading the recorded inputs…
+        </p>
+        <div class="pair">
+          <article>
+            <h2>Screenshot</h2>
+            <figure class="road">
+              <img
+                id="photo"
+                src="frames/48.jpg"
+                width="640"
+                height="640"
+                alt="Original racing game camera"
+              />
+            </figure>
+            <div class="metrics">
+              <span><strong id="time-photo">—</strong> to reply</span
+              ><span id="bytes-photo">—</span>
+            </div>
+          </article>
+          <article>
+            <h2>SDCP measurements</h2>
+            <figure class="road graph">
+              <canvas
+                id="measure"
+                width="512"
+                height="512"
+                role="img"
+                aria-label="Diagram of the recorded car, sampled stripe, orange obstacles and blue pickups"
+              ></canvas>
+            </figure>
+            <div class="metrics">
+              <span><strong id="time-measure">—</strong> to reply</span
+              ><span id="bytes-measure">—</span>
+            </div>
+          </article>
+        </div>
+        <div class="explain">
+          <p id="reading">
+            The right-hand diagram is drawn from the numbers the model received.
+          </p>
+          <details>
+            <summary>See the exact numbers sent to GPT</summary>
+            <pre id="payload"></pre>
+          </details>
+        </div>
+      </section>
+      <section class="outcome">
+        <h2>Which replies arrived in time?</h2>
+        <p>
+          With a 1.5-second cutoff, <strong>2 of 12</strong> screenshot replies
+          and <strong>9 of 12</strong> measurement replies arrived in time. All
+          24 replies were valid. In four separate live races, each approach won
+          once.
+        </p>
+        <a
+          href="https://github.com/lucronn/sdcp/releases/download/race-comparison/same-model-race.mp4"
+          >Watch the live races ↗</a
+        >
+      </section>
+    </main>
+  </body>
+</html>

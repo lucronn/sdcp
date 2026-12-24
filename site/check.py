@@ -86,6 +86,8 @@ def check_desktop_archive(checkout, tracked):
 
 
 def check(root):
+    from prepare_road_test import check_published
+    check_published(root / 'road-test')
     catalog = json.loads((root / "catalog.json").read_bytes())
     document = Document()
     document.feed((root / "index.html").read_text())

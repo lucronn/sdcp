@@ -48,6 +48,26 @@ def generate(project, output):
     (output / 'turns.json').write_text(json.dumps(result, indent=2) + '\n')
 
 
+def check_published(output):
+    with (HERE.parent / 'benchmarks/matched-turns.csv').open() as stream:
+        original = {(int(row['frame']), row['lane']): row for row in csv.DictReader(stream)}
+    turns = json.loads((output / 'turns.json').read_bytes())
+    if len(original) != 24 or [turn['frame'] for turn in turns] != sorted({frame for frame, _ in original}):
+        raise ValueError('The published comparison lost a paired turn')
+    for turn in turns:
+        frame = turn['frame']
+        photo = f'frames/{frame}.jpg'
+        if turn['photo'] != photo:
+            raise ValueError(f'Unexpected photo at frame {frame}')
+        image = (output / photo).read_bytes()
+        for lane, body in [('screenshot', image), ('measurements', turn['payload'].encode())]:
+            source = original[(frame, lane)]
+            if (sha256(body).hexdigest() != source['content_sha256'] or
+                    turn['sha256'] != source['photo'] or len(body) != int(source['observation_bytes']) or
+                    turn[lane] != {'bytes': len(body), 'ms': float(source['dispatch_ms'])}):
+                raise ValueError(f'Published input for {lane} differs at frame {frame}')
+
+
 if __name__ == '__main__':
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument('project', type=Path)
