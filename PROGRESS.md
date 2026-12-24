@@ -2,6 +2,18 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Four public games on Kaggle and two Linux machines
+
+The notebook selected at launch, `pictured-column-player`, completed the ten-minute qualification in **1/4 games on Kaggle**, **1/4 on ARM Linux** and **1/4 on x86 Linux**. The three machines ran the organizer’s clocks. A qualifying game needed 600 seconds, 12,000 displayed frames and at least 99% of scheduled replies. These were unscored practice runs. [Kaggle game pictures](benchmarks/submission-output/kaggle-practice/kaggle-practice.mp4) · [All clocks and decisions](benchmarks/submission-output/kaggle-practice/comparison.json) · [Download the originals](https://github.com/lucronn/sdcp/releases/tag/kaggle-public-games-20261224)
+
+| Game | Kaggle seconds | ARM seconds | x86 seconds |
+| --- | ---: | ---: | ---: |
+| Off Line | 600.0 | 600.0 | 600.0 |
+| Blarglike | 272.9 | 423.0 | 291.6 |
+| Cavebots | 291.8 | 469.6 | 293.2 |
+| Asteroid Capitalist | 298.9 | 402.3 | 332.7 |
+
+
 ## Frogger makes the same 1,344 moves with less CPU
 
 To check a hop, the previous player decoded all 174,800 pixels in the game picture. The new player can read a 29 × 53 patch around the frog. It also remembers each visible traffic lane once per picture. On three recorded courses it made all **1,344 of the same moves**, using **12.8% less decision CPU on Mac and 12.4% less on Ubuntu**. Every pixel in all 530 hop checks matched a full decode. [Watch the game and the actual crop](media/practice-demos/traffic-history/hop-evidence.mp4) · [Mac and Ubuntu measurements](benchmarks/moving-lanes/transfer/traffic-history/hop-region/) · [See the pixel checks](benchmarks/moving-lanes/transfer/traffic-history/hop-region/pixels.json)
