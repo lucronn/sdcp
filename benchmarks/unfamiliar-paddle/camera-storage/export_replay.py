@@ -12,7 +12,7 @@ from changed_blocks import groups,refresh
 from native import build
 
 
-def export(game,destination):
+def export(game,destination,first=4946,count=41):
     codec=build()
     rows=json.loads((game/'pictures.json').read_bytes())
     frames={round(t*20):k for row in rows for t,k in row['recent']}
@@ -22,10 +22,12 @@ def export(game,destination):
     root.mkdir(parents=True,exist_ok=True)
     records=[]
     previous=prior_rgb=None
-    for tick in range(4946,4987):
+    sizes={}
+    for tick in range(first,first+count):
         key=frames[tick]
         jpeg=(game/'pictures'/(key+'.jpg')).read_bytes()
         assert sha256(jpeg).hexdigest()==key
+        sizes[key]=len(jpeg)
         blocks=codec(jpeg,'-restart','1B')
         assert codec(blocks,'-optimize')==jpeg
         current=groups(blocks)
@@ -63,10 +65,11 @@ def export(game,destination):
                             canonical=sha256(blocks).hexdigest(),wire_sha256=sha256(encoded).hexdigest(),
                             original_bytes=len(jpeg),bytes=len(encoded),
                             rgb_span_bytes=rgb_bytes,marked=marked,
-                            control=keys[max(f for f in keys if f<=tick)]))
+                            control=keys.get(max((f for f in keys if f<=tick),default=None),'opening')))
         previous,prior_rgb=current,rgb
     manifest=dict(width=width,height=height,hz=20,frames=records,
-                  original_bytes=sum(r['original_bytes'] for r in records),
+                  original_bytes=sum(r['original_bytes'] for r in records),distinct_jpegs=len(sizes),
+                  distinct_jpeg_bytes=sum(sizes.values()),
                   update_bytes=sum(r['bytes'] for r in records),
                   rgb_span_bytes=sum(r['rgb_span_bytes'] for r in records))
     (destination/'camera.json').write_text(json.dumps(manifest,separators=(',',':'))+'\n')
@@ -77,5 +80,7 @@ if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('game',type=Path)
     p.add_argument('destination',type=Path)
+    p.add_argument('--first',type=int,default=4946)
+    p.add_argument('--count',type=int,default=41)
     args=p.parse_args()
-    export(args.game,args.destination)
+    export(args.game,args.destination,args.first,args.count)

@@ -21,18 +21,21 @@ def check(base):
     result={}
     with sync_playwright() as pw:
         browser=pw.chromium.launch(channel='chrome',headless=True)
-        for width,mode in ((1280,'changed'),(1280,'full'),(380,'changed')):
+        for width,mode,game in ((1280,'changed','river'),(1280,'full','river'),(380,'changed','river'),
+                                (1280,'changed','paddle'),(1280,'changed','columns')):
             page=browser.new_page(viewport=dict(width=width,height=920))
             errors=[]
             fetched=[]
             page.on('pageerror',lambda e:errors.append(str(e)))
             page.on('response',lambda r:fetched.append(urlparse(r.url).path))
-            page.goto(base.rstrip('/')+'/?decode='+mode+'#frame-4946')
+            first=4946 if game=='river' else 1
+            page.goto(base.rstrip('/')+f'/?decode={mode}&game={game}#frame-{first}')
             def wait(tick):
                 page.wait_for_function('n => { const s=document.querySelector("#state"); return s.dataset.frame===String(n) || s.textContent.includes("failed"); }',arg=tick,timeout=12000)
                 assert page.locator('#state').get_attribute('data-frame')==str(tick),page.locator('#state').inner_text()
-            wait(4946)
-            manifest=page.evaluate("async () => (await fetch('camera.json')).json()")
+            wait(first)
+            index_path='camera.json' if game=='river' else game+'/camera.json'
+            manifest=page.evaluate("async path => (await fetch(path)).json()",index_path)
             hashes=0
             row_counts=[]
             durations=[]
@@ -53,15 +56,15 @@ def check(base):
                         row_counts.append(int(page.locator('#state').get_attribute('data-rows')))
                         durations.append(float(page.locator('#state').get_attribute('data-decode-ms')))
                 page.locator('#back').click()
-                wait(4985)
+                wait(first+39)
                 page.locator('#play').click()
-                wait(4986)
+                wait(first+40)
                 assert page.locator('#next').is_disabled()
             else:
                 page.locator('#next').click()
-                wait(4947)
+                wait(first+1)
                 page.locator('#back').click()
-                wait(4946)
+                wait(first)
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
             assert not errors,errors
             requests=[p for p in fetched if '/updates/' in p]
@@ -73,7 +76,7 @@ def check(base):
                                    source_rows=manifest['height'],decode_ms=durations,median_decode_ms=median(durations))
                 if mode=='full':
                     assert set(row_counts)=={manifest['height']}
-            result[f'{width}-{mode}']=measurement
+            result[f'{game}-{width}-{mode}']=measurement
             page.close()
         result['chrome']=browser.version
         browser.close()

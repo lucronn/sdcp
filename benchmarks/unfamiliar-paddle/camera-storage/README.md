@@ -16,6 +16,10 @@ Switch the decoder between “Whole picture” and “Changed rows and their nei
 
 ## Reproduce
 
+The same block reader and browser decoder also handled the first 41 native frames from a brick-breaker and a four-in-a-row game. All 41 brick-breaker pictures were distinct. They went from **436.9 kB to 28.7 kB**, and the browser decoded an average **75 of 600 rows** per update. The board's first 41 pictures were identical. One original JPEG already stores that opening in **59.3 kB**. The update format used **56.2 kB** and decoded zero rows after the opening. All 123 independently checked canvases across the three games matched the original RGB. [Try the moving ball](https://lucronn.github.io/sdcp/camera-replay/?game=paddle#frame-20) · [Try the still board](https://lucronn.github.io/sdcp/camera-replay/?game=columns#frame-20) · [Brick-breaker source study](../README.md) · [Board source study](../../four-in-a-row/)
+
+To export either opening, run `python3 export_replay.py path/to/native/game destination --first 1`. The original Mac games were the December 19 `court_a` baseline A and the March 2 `columns-mar02` transfer control. The row decoder and encoder receive the native frame dimensions. The game selector only chooses a recording.
+
 Install Python 3.11 or later, Zstandard and the libjpeg-turbo command-line tools. Unpack the portable download into a new directory with the command below. The usual pictures, camera manifest and organizer receipts appear under `restored/cameras/`.
 
 ```sh

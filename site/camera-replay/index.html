@@ -3,8 +3,9 @@
 <title>Rebuild a game picture · SDCP</title><link rel="stylesheet" href="replay.css"></head>
 <body><main>
 <nav><a href="../">← SDCP progress</a></nav>
-<h1>Rebuild the frog’s next move</h1>
-<p>Step through two seconds of Frogger. Your browser gets one whole picture, then just the updates. It checks every rebuilt frame against the original.</p>
+<h1>Rebuild a game picture</h1>
+<p>Step through two seconds of a real recording. Your browser gets one whole picture, then just the updates. It checks every rebuilt frame against the original.</p>
+<label>Recording <select id="game"><option value="river">Frogger on a moving log</option><option value="paddle">Brick-breaker opening</option><option value="columns">Four-in-a-row opening</option></select></label>
 <div class="cameras">
 <figure><figcaption>Rebuilt picture</figcaption><canvas id="picture" width="920" height="760" aria-label="Reconstructed game picture"></canvas></figure>
 <figure><figcaption>Areas refreshed this frame</figcaption><canvas id="changes" width="920" height="760" aria-label="Updated pixels on dark background"></canvas></figure>

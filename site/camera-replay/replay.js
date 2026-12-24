@@ -11,11 +11,20 @@ async function fetchChecked(path) {
 }
 
 async function start() {
-  const camera = await (await fetchChecked("camera.json")).json();
+  const params = new URL(location.href).searchParams;
+  const selectedGame = params.get("game");
+  const game = ["columns", "paddle"].includes(selectedGame) ? selectedGame : "river";
+  get("game").value = game;
+  const directory = game === "river" ? "" : game + "/";
+  const camera = await (await fetchChecked(directory + "camera.json")).json();
   const {width, height, frames} = camera;
   const n = width * height;
   const rgb = new Uint8Array(3 * n);
   const marked = new Uint8Array(n);
+  for (const canvas of [get("picture"), get("changes")]) {
+    canvas.width = width;
+    canvas.height = height;
+  }
   const full = get("picture").getContext("2d");
   const delta = get("changes").getContext("2d");
   const picture = full.createImageData(width, height);
@@ -33,7 +42,7 @@ async function start() {
   function payload(index) {
     if (!cache.has(index)) {
       cache.set(index, (async () => {
-        const response = await fetchChecked("updates/" + frames[index].frame + ".bin");
+        const response = await fetchChecked(directory + "updates/" + frames[index].frame + ".bin");
         const bytes = new Uint8Array(await response.arrayBuffer());
         if (bytes.length !== frames[index].bytes || await digest(bytes) !== frames[index].wire_sha256) {
           throw new Error("Update payload check failed");
@@ -218,6 +227,12 @@ async function start() {
     if (current >= 0) url.hash = "frame-" + frames[current].frame;
     location.href = url;
   };
+  get("game").onchange = () => {
+    const url = new URL(location.href);
+    url.searchParams.set("game", get("game").value);
+    url.hash = "";
+    location.href = url;
+  };
   get("back").onclick = () => { stop(); seek(current - 1); };
   get("next").onclick = () => { stop(); seek(current + 1); };
   play.onclick = () => {
@@ -226,9 +241,11 @@ async function start() {
     play.textContent = "Pause";
     seek(current === frames.length - 1 ? 0 : current + 1);
   };
-  const mb = count => (count / 1000000).toFixed(2) + " MB";
-  get("size").textContent = "41 original JPEGs totaled " + mb(camera.original_bytes) +
-    ". This replay’s opening picture and 40 updates total " + mb(camera.update_bytes) + ".";
+  const size = count => count >= 1000000 ? (count / 1000000).toFixed(2) + " MB" : (count / 1000).toFixed(1) + " kB";
+  let sizes = frames.length + " original JPEGs totaled " + size(camera.original_bytes) +
+    ". This replay’s opening picture and " + (frames.length - 1) + " updates total " + size(camera.update_bytes) + ".";
+  if (camera.distinct_jpegs === 1) sizes += " All original pictures were identical. Keeping one original JPEG costs " + size(camera.distinct_jpeg_bytes) + ".";
+  get("size").textContent = sizes;
   const initial = Number(location.hash.replace("#frame-", ""));
   const index = frames.findIndex(r => r.frame === initial);
   await seek(index >= 0 ? index : 6);
