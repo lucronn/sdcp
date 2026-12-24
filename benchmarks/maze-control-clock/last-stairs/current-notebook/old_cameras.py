@@ -7,6 +7,7 @@ from pathlib import Path
 import subprocess
 import sys
 import tarfile
+from tempfile import TemporaryDirectory
 
 HERE = Path(__file__).resolve().parent
 
@@ -16,12 +17,16 @@ def digest(file):
         return file_digest(source, "sha256").hexdigest()
 
 
-def check_camera(folder, road, assets):
+def check_camera(folder, road, assets, scratch):
     archive = folder / (road + "-cameras.tar.zst")
     entry = assets[archive.name]
+    archive = archive.resolve(strict=True)
     assert digest(archive) == entry["sha256"] and archive.stat().st_size == entry["bytes"]
     prefix = road + "-released/"
     source = folder / (road + "-released")
+    if not (source / "decision-pictures").is_dir():
+        subprocess.run(["tar", "--zstd", "-xf", archive, "-C", scratch], check=True)
+        source = Path(scratch) / source.name
     expected = {}
     with subprocess.Popen(["zstd", "-dc", archive], stdout=subprocess.PIPE) as dec:
         with tarfile.open(fileobj=dec.stdout, mode="r|") as tar:
@@ -52,15 +57,16 @@ def compare(history, stages, study=HERE):
     data = {}
     for road in ("january", "august", "february", "march"):
         folder = history / ("dedicated" if road == "january" else road)
-        camera = check_camera(folder, road, assets)
-        recorded = json.loads((camera / "practice.json").read_bytes())
-        reports = {}
-        for role in ("released", "trial"):
-            stage = stages / role
-            run = json.loads(subprocess.check_output([sys.executable, HERE.parent / "replay_controls.py",
-                                                      stage / "source", stage / "kit", camera]))
-            assert run["agent"] == pins["release" if role == "released" else role]["agent"]
-            reports[role] = run
+        with TemporaryDirectory() as scratch:
+            camera = check_camera(folder, road, assets, scratch)
+            recorded = json.loads((camera / "practice.json").read_bytes())
+            reports = {}
+            for role in ("released", "trial"):
+                stage = stages / role
+                run = json.loads(subprocess.check_output([sys.executable, HERE.parent / "replay_controls.py",
+                                                          stage / "source", stage / "kit", camera]))
+                assert run["agent"] == pins["release" if role == "released" else role]["agent"]
+                reports[role] = run
         data[road] = {"archive": assets[road + "-cameras.tar.zst"], "original_notebook": recorded["notebook_sha256"],
                       "original_seconds": recorded["game_s"], "decisions": reports}
         print(road, {r: v["matched_before_change"] for r, v in reports.items()}, flush=True)

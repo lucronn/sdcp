@@ -13,3 +13,15 @@ Ubuntu x86-64 also plays each registered pair in order using the stock wall limi
 The two players saw the same opening and made the same decisions until 115.4 seconds. The current notebook went left for one more flower. The experiment took the stairs and reached 285 at 115.8 seconds. The current notebook reached 280 at 116.2, climbed at 117.0 and scored **300**. Both games delivered 599 decisions and drew 2,400 frames. The highest scores were each visible on two successive game pictures. The experiment ran out of charge, and its last two pictures no longer displayed a score. The organizer saved 0.0 for each practice entry. [26-second replay](one-more-flower.mp4#t=0.1) · [Original score readings and clock](mac-october.json) · [Camera archive digest](mac-october-archive.json)
 
 The stair-first experiment missed its October condition. The next player considers whether it can harvest one flower and still reach the stairs before the clock runs out. Replaying four older boards preserved the earlier January decision to take the stairs and all 599 recorded decisions on each of August, February and March. The dated native trials continue. [Second experiment and acceptance criteria](flower-then-stairs/) · [Historical decision replay](flower-then-stairs/earlier-cameras.json) · [Native Ubuntu games](https://github.com/lucronn/sdcp/actions/runs/51474762208)
+
+## All three finished on both hosts
+
+The Mac and Ubuntu games returned the same scores on each board. For this table, a score must appear on two successive decision pictures. The last delivered screen is listed when it changes the reading.
+
+| Board | Current contestant | Stairs first | Last screen |
+| --- | ---: | ---: | --- |
+| October | 300 | 285 | Current 300. The stair player exhausted its charge and its score disappeared. |
+| May | 360 | 408 | Current 384 and stair player 408. Both had 24 nutrients, on floors 16 and 17. |
+| November | 416 | 442 | Current 416 and stair player 442. Both had 26 nutrients, on floors 16 and 17. |
+
+Each of the 12 games delivered all 599 scheduled decisions and drew all 2,400 frames. On each host the two players received identical pictures and made identical moves before the five-second window. All 12 organizer outputs had an empty raw score and a saved score of 0.0. The stair player won both new boards and missed the required October improvement. The current contest entry stays selected. [Six paired measurements](completed-pairs.json) · [Original archives and hashes](archives.json) · [Native Ubuntu receipts](ubuntu-hosts.json)
