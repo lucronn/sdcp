@@ -1,6 +1,6 @@
 # How many times did the screen change and come back?
 
-In Mousepad on Linux, a word was highlighted and returned to normal. A few frames later the letters changed and came back again. The two endpoint screenshots match pixel for pixel. The previous SDCP watch reported the first return and stopped. The new dashboard option counted both. It sent four frame numbers to describe the changes and zero image bytes. [Watch the same ten seconds with both answers](../../../media/practice-demos/count-selected-returns/two-changes.mp4)
+In Mousepad on Linux, a word was highlighted and returned to normal. A few frames later the letters changed and came back again. The two endpoint screenshots match pixel for pixel. The previous SDCP watch reported the first return and stopped. The new dashboard option counted both. It sent four frame numbers to describe the changes and zero image bytes. [Inspect the two changes in your browser](https://lucronn.github.io/sdcp/change-history/) · [Watch the same ten seconds with both answers](../../../media/practice-demos/count-selected-returns/two-changes.mp4)
 
 ![The first watch ended at one return. The new watch recorded two.](comparison.png)
 

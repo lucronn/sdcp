@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>What happened between these frames? · SDCP</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body><main>
+  <nav><a href="../">← SDCP progress</a></nav>
+  <header><h1>Same pixels at both ends.<br>Two changes in between.</h1>
+    <p>SDCP watched a small part of a Linux text editor for just under a second. Compare the original pixels with the two versions of its answer.</p>
+  </header>
+  <section class="pictures" aria-label="Original camera pixels">
+    <figure><figcaption>First frame <small id="first"></small></figcaption><div><img id="original" alt="Selected editor pixels at the start"></div></figure>
+    <figure><figcaption>Inspected frame <small id="number"></small></figcaption><div><img id="current" alt="Selected editor pixels at the inspected frame"></div></figure>
+  </section>
+  <div class="controls">
+    <label for="scrub">Scrub the recording</label><output for="scrub" id="clock"></output>
+    <input type="range" min="0" max="9" value="9" id="scrub" step="1">
+    <div class="jumps"><button type="button" data-show="first">First change</button>
+      <button type="button" data-show="second">Second change</button>
+      <button type="button" data-show="last">Final frame</button></div>
+    <p role="status" id="match"></p>
+  </div>
+  <section class="answers" aria-label="Recorded replies">
+    <article><h2>Earlier SDCP</h2><strong id="old-count"></strong><p id="old-frames"></p></article>
+    <article><h2>Revised SDCP</h2><strong id="new-count"></strong><p id="new-frames"></p></article>
+  </section>
+  <p id="wire"></p>
+  <footer><a href="https://github.com/lucronn/sdcp/tree/main/benchmarks/desktop-demos/count-selected-returns">264 measured selections and source code</a><a href="example.json">Frames and recorded replies</a></footer>
+</main><script type="module" src="replay.js"></script></body></html>
