@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The driver remembered its first crash
+
+The released SDCP driver crashed five times on the same road. Each crash card read **114**. I gave the driver a short memory of the car, obstacles and steering before it lost a life. Both drivers still made the first mistake. At **41.4 seconds**, on its second life, the revised driver recognized the approach and turned right toward a blue health refill. It finished on that life with **550** points. Total points across the two-minute race went from **635 to 664**. [Watch both drivers at the turn](media/practice-demos/remembered-racing-approach/second-life.mp4#t=5) · [Check the accepted steering and original scorecards](benchmarks/racing-health/remember-failed-road/)
+
+On a second road the best life went from 247 to 252 and the total stayed at 603. Both players finished four fresh roads without crashing, so there was nothing for the new memory to learn there. Every one of their **2,396 decisions** on those roads matched. I kept the trial experimental. [All eight paired races](benchmarks/racing-health/remember-failed-road/measurements.json) · [Original recordings and experimental notebook](https://github.com/lucronn/sdcp/releases/tag/remembered-racing-approaches)
+
 ## Answer on the last light
 
 On two fresh Simon boards, the earlier SDCP waited **450 ms** after the last lit picture to start each established round. The revised player saw the last lamp go dark and answered after **50 ms**. Round seven finished **2.4 seconds earlier**. That was enough to complete **11 rounds in a minute instead of 10** on both boards on Mac and Ubuntu. [Watch the first different decision on the familiar board](media/practice-demos/last-pictured-flash/answer-on-the-last-light.mp4) · [Check the camera, click and counter for every round](benchmarks/four-color-memory/last-flash/)
