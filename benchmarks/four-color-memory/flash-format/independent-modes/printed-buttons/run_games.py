@@ -18,8 +18,8 @@ sys.path.insert(0,str(HERE.parent))
 from stage import stage
 
 
-def game(case, root, sdk, cache, packages):
-    mode, viewport, date, salt, roles = CASES[case]
+def game(case, root, sdk, cache, packages, *, settings=None):
+    mode, viewport, date, salt, roles = CASES[case] if settings is None else settings
     kit = root/("kit-"+case)
     stage(mode,sdk,kit,cache,viewport=viewport)
     recorder = BENCH/"unfamiliar-paddle/play.py"
@@ -34,15 +34,17 @@ def game(case, root, sdk, cache, packages):
         print(target.name,flush=True)
 
 
-def hosted(case, root):
-    pins = {"selected":BENCH/"four-color-memory/one-new-light/selection/release.json",
-            "previous":HERE.parent/"candidate.json","trial":HERE/"candidate.json"}
+def hosted(case, root, *, settings=None, pins=None):
+    settings = CASES[case] if settings is None else settings
+    if pins is None:
+        pins = {"selected":BENCH/"four-color-memory/one-new-light/selection/release.json",
+                "previous":HERE.parent/"candidate.json","trial":HERE/"candidate.json"}
     install = run_path(str(BENCH/"submission-output/public-roster/hosted-linux/prepare.py"))["stage"]
     archive = run_path(str(BENCH/"four-color-memory/one-new-light/archive.py"))["archive_group"]
     evidence = root/"evidence"
     evidence.mkdir(parents=True)
     packages = {}
-    for role in CASES[case][4]:
+    for role in settings[4]:
         folder = root/role
         install(folder,notebook_release=json.loads(pins[role].read_bytes()))
         (evidence/(role+"-stage.json")).write_bytes((folder/"stage.json").read_bytes())
@@ -54,7 +56,7 @@ def hosted(case, root):
     assert sha256(data).hexdigest() == offline["sha256"]
     with tarfile.open(fileobj=BytesIO(data)) as tar:
         tar.extractall(root/"offline",filter="data")
-    game(case,root,packages["trial"]/"kit",root/"offline",packages)
+    game(case,root,packages["trial"]/"kit",root/"offline",packages,settings=settings)
     archive(root,evidence/(case+".tar.xz"),[case+"-"+role for role in packages])
 
 

@@ -1,0 +1,7 @@
+# Will the first click leave time for the next picture?
+
+The frozen printed-button reader finished seven rounds on the earlier wide Ubuntu Hard game. On another run it clicked the right button in 135.728 ms and received frame 12 next. Frames 5–8 were lost. A local profile of the exact first packet spent 11.8 ms in base85 decoding and 24.5 ms configuring handlers. These profile times include instrumentation.
+
+This separate candidate uses the same 204-kilobyte decoded character data, recognizer and thresholds. It decodes the packed bytes in native code and finishes configuration as soon as it has selected the memory handler. Freeze the [two notebooks](builds.json) and [five paired games](cases.json) before testing them. No player receives the presentation rule from the menu label.
+
+Require the candidate to click the photographed requested button and receive all 596 consecutive camera frames and 149 decision opportunities in all five runs on each host. For the known repeated opening require one completed round and no second-round guess. For the two original wide games require at least three verified rounds of each presentation. Publish both fresh November outcomes, including any ambiguous sequence, and compare the median first reply across five pairs on each host. Target a further 15% reduction against the already revised reader. Keep the organizer's input receipts, displayed heading, flashes and echoed clicks as the scoring evidence. Retain all failures and both participants' original cameras. The broader practice qualification remains separate.
