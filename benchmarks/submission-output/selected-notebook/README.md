@@ -1,6 +1,6 @@
 # Which notebook does practice actually run?
 
-The current practice entry is the score-strip racing notebook, `69f3fa01a234…`. The public release and the local source build produced the same notebook. [Selected release](https://github.com/lucronn/sdcp/releases/tag/racing-score-strip-shortcut) · [Current qualification](../../racing-health/score-strip-shortcut/)
+The current practice notebook opens its image reader before the first move. It is `df917be49a32…`. The public source rebuilds the download byte for byte. [Selected release](https://github.com/lucronn/sdcp/releases/tag/maze-reader-before-play) · [Current qualification](../../decision-timing/ordinary-practice/maze-opening/)
 
 The original handoff study below compared the Hextris camera release with an older local maze notebook. [Original study release](https://github.com/lucronn/sdcp/releases/tag/exact-puzzle-thumbnail)
 

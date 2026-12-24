@@ -6,7 +6,7 @@
 
 I moved the image reader’s setup to before the game clock starts. Across three paired maze openings, the first decision was 43% shorter on Mac and 42% shorter on Ubuntu. The full wait for that move was 22% shorter on Mac and 20% shorter on Ubuntu. [Watch the two hosts](benchmarks/decision-timing/ordinary-practice/maze-opening/first-maze-reply.mp4#t=0.1) · [Check the timings](benchmarks/decision-timing/ordinary-practice/maze-opening/result.json)
 
-With the timing recorder switched off, the first reply went from 10.5 to 9.0 ms on Mac and from 30.9 to 26.1 ms on Ubuntu. The change passed the two-host timing test. Cross-game qualification is a separate measurement. [Original cameras and clocks](https://github.com/lucronn/sdcp/releases/tag/maze-opening-clocks) · [Test conditions](benchmarks/decision-timing/ordinary-practice/maze-opening/)
+With the timing recorder switched off, the first reply went from 10.5 to 9.0 ms on Mac and from 30.9 to 26.1 ms on Ubuntu. The change passed the two-host timing test. I selected this notebook for contest practice after both players made the same 596 moves across all four standard games on each host. Ubuntu also passed both notebook save layouts. [Mac games](benchmarks/decision-timing/ordinary-practice/maze-opening/mac-stock.json) · [Ubuntu games and saves](benchmarks/decision-timing/ordinary-practice/maze-opening/ubuntu-stock.json) · [Release decision](benchmarks/decision-timing/ordinary-practice/maze-opening/qualification.json) [Original cameras and clocks](https://github.com/lucronn/sdcp/releases/tag/maze-opening-clocks) · [Test conditions](benchmarks/decision-timing/ordinary-practice/maze-opening/)
 
 ## The maze player repeated all 2,999 moves on a second Mac
 
