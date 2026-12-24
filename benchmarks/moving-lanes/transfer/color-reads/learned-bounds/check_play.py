@@ -37,8 +37,11 @@ if __name__=="__main__":
     cli.add_argument("--source",type=Path,help="Installed candidate source for live camera decoding")
     cli.add_argument("--raw",action="store_true",help="Read the uncompressed original four-game directories")
     cli.add_argument("--road",action="store_true",help="Compare the combined vision and road trial")
+    cli.add_argument("--ubuntu",action="store_true",help="Check the combined notebook against the hosted short stock report")
     cli.add_argument("--check",action="store_true")
     args=cli.parse_args()
+    if args.ubuntu and (not args.road or args.mode!="stock"):
+        cli.error("--ubuntu applies to the combined notebook stock comparison")
     folder=HERE/"road-margins" if args.road else HERE
     pins=json.loads((HERE/"notebooks.json").read_bytes())
     book=json.loads((folder/"notebook.json").read_bytes())["candidate"] if args.road else pins["candidate"]
@@ -50,7 +53,8 @@ if __name__=="__main__":
     else:
         res=stock(old,new,books,args.raw)
     if args.check:
-        expected=json.loads((folder/(args.mode+".json")).read_bytes())
+        expected=(json.loads((folder/"ubuntu-stock.json").read_bytes())["stock"] if args.ubuntu else
+                  json.loads((folder/(args.mode+".json")).read_bytes()))
         assert json.loads(json.dumps(res))==expected
         print("Both sets of original receipts matched the published comparison.")
     else:

@@ -19,6 +19,12 @@ The independent runs saw all **1,796 identical pictures** and made all **449 ide
 
 The development workspace now uses the same vision and route code. Its existing suite with the new tests passed **826 tests** and its normal player reproduced all **1,347 recorded moves**. [Workspace replay](workspace-replay.json)
 
+## Selected for contest practice
+
+The original and revised downloads each played the four standard 30-second games through the organizer. On Mac and again on Ubuntu, **all 596 controls, all 596 pictures and all four practice outcomes matched**. The Ubuntu candidate verified the 102 organizer files, rebuilt the public notebook and executed all 26 cells in each of the two save layouts. Each compiled six native helpers and wrote the expected placeholder Parquet. I selected this notebook for practice after the live and stock checks passed. [Mac results](stock.json) · [Ubuntu results and saves](ubuntu-stock.json) · [Hosted stock run](https://github.com/lucronn/sdcp/actions/runs/51625803426)
+
+For the original receipts, extract the [Mac archive](https://github.com/lucronn/sdcp/releases/download/camera-road-margins/mac-stock.zip) or [Ubuntu archive](https://github.com/lucronn/sdcp/releases/download/camera-road-margins/ubuntu-stock.zip). Run `python ../check_play.py stock PREVIOUS CANDIDATE --road --check` on the two extracted directories. Add `--ubuntu` for the Ubuntu archive. The live September camera compares against the previous release and is scored by `../check_play.py live PREVIOUS_CAMERA CANDIDATE_CAMERA --source SOURCE --road --check`.
+
 ## Download and reproduce
 
 [Download the tested notebook and matching source](https://github.com/lucronn/sdcp/releases/tag/camera-road-margins). The clean package rebuilt the same tested notebook, compiled six native helpers and passed 807 tests. The original scalar planner is still available when the native helper is missing. [Package checks](package.json) · [Installed tests](installed-tests.txt) · [Fallback and fractional-speed tests](test_road_margins.py)

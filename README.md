@@ -2,11 +2,13 @@
 
 [Open the progress tracker](https://lucronn.github.io/sdcp/) · [Watch a demo](https://lucronn.github.io/sdcp/#demos) · [Latest milestone](https://lucronn.github.io/sdcp/#latest) · [Latest replay](https://lucronn.github.io/sdcp/#latest-replay) · [Browse all replays](https://lucronn.github.io/sdcp/#replays) · [Follow milestone updates (Atom)](https://github.com/lucronn/sdcp/commits/main/PROGRESS.md.atom)
 
-[Watch one contest notebook play all four public games](https://lucronn.github.io/sdcp/#milestone-one-notebook-four-public-games) · [Download the selected contest notebook](https://github.com/lucronn/sdcp/releases/download/hidden-log-evidence/sdcp-contest.ipynb) · [Current release qualification](benchmarks/moving-lanes/transfer/departure-window/selection/) · [Earlier full-length practice results](benchmarks/racing-health/next-program-clearance/stock-clock/) · [Notebook releases](https://github.com/lucronn/sdcp/releases)
+[Watch one contest notebook play all four public games](https://lucronn.github.io/sdcp/#milestone-one-notebook-four-public-games) · [Download the selected contest notebook](https://github.com/lucronn/sdcp/releases/download/camera-road-margins/sdcp-contest.ipynb) · [Current release qualification](benchmarks/moving-lanes/transfer/color-reads/learned-bounds/road-margins/) · [Earlier full-length practice results](benchmarks/racing-health/next-program-clearance/stock-clock/) · [Notebook releases](https://github.com/lucronn/sdcp/releases)
 
 Running practice locally? [Sync your workspace to the selected notebook](benchmarks/submission-output/selected-notebook/). [Get the practice runner that records missed updates](benchmarks/decision-timing/missed-reply-clocks/#run-it).
 
 ## What changed inside SDCP?
+
+**The contest player now checks reachable road moves together.** Across three Frogger games, it made the same 1,347 decisions using **19–29% less decision CPU on Ubuntu** and **32–34% less on Mac**. On a fourth course, the live organizer got its move back in **7.02 ms instead of 8.02 ms** at the median. Both players got one frog home. The revised notebook is the selected practice download. [Watch the player read the lanes](https://lucronn.github.io/sdcp/#replay-e371d33a8992ec94) · [Timings, code and stock qualification](benchmarks/moving-lanes/transfer/color-reads/learned-bounds/road-margins/)
 
 **A desktop move in one round trip.** In two Linux editors the pointer had to land on whichever of two words still looked the same after the screen changed. The earlier controller sent new pictures and made eight round trips for four moves. SDCP checked the fresh pixels inside the VM and made four. Both hit the same four pixels after the same three setup crops. Median time fell from 182 to 168 ms. [Try it on the original pixels](https://lucronn.github.io/sdcp/appearance-choice/) · [Original cameras and pointer events](benchmarks/desktop-demos/appearance-choice/)
 
