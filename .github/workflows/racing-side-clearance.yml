@@ -5,7 +5,7 @@ on:
       study:
         description: Registered driver pair
         type: choice
-        options: [racing-side-clearance, later-side-contact, turn-timing, keep-turn-direction, preserve-stripe-ticks, clear-the-whole-turn, keep-height-on-costly-turns, after-result-card, confirm-the-crash, cap-stripe-time, stripe-time-by-health, narrow-edge-width, before-the-descent, paired-refill-route, sideways-before-up, shorter-sideways-driver, stable-racing-edges, stable-racing-edges/obstacles, stable-racing-edges/refills]
+        options: [racing-side-clearance, later-side-contact, turn-timing, keep-turn-direction, preserve-stripe-ticks, clear-the-whole-turn, keep-height-on-costly-turns, after-result-card, confirm-the-crash, cap-stripe-time, stripe-time-by-health, narrow-edge-width, before-the-descent, paired-refill-route, sideways-before-up, shorter-sideways-driver, stable-racing-edges, stable-racing-edges/obstacles, stable-racing-edges/refills, score-strip-shortcut]
         default: racing-side-clearance
       cases:
         type: string
@@ -44,6 +44,7 @@ jobs:
             /benchmarks/racing-health/narrow-edge-width/
             /benchmarks/racing-health/paired-refill-route/
             /benchmarks/racing-health/stable-racing-edges/
+            /benchmarks/racing-health/score-strip-shortcut/
             /benchmarks/racing-health/shorter-sideways-driver/
             /benchmarks/racing-health/sideways-before-up/
             /benchmarks/racing-health/hold-the-racing-escape/fresh-roads.json
