@@ -73,18 +73,19 @@ def main(root, output):
     stats = json.loads((HERE/'strips.json').read_bytes())
     scores = json.loads((HERE/'results.json').read_bytes())
     masks = json.loads(gzip.decompress((HERE/'strips.windows.json.gz').read_bytes()))
-    # Choose the first January boundary that produced both classifications.
-    test = next(row for row in masks['january'] if row['foreground'] and row['background'])
-    selected = camera(root/'january/cameras/release')
+    # Choose the first original boundary, irrespective of either reader's answer.
+    course,test = next((name,row) for name,rows in masks.items() for row in rows
+                       if row['actual'] not in (0,(1<<row['width'])-1))
+    selected = camera(root/course/'cameras/release')
     assert selected[1][test['frame']] == test['jpeg']
     def withheld(reveal):
-        im,d = page('Can we check the answer?', 'January  /  A visible strip was covered before measurement.')
+        im,d = page('Can we check the answer?', course.title()+'  /  A visible strip was covered before measurement.')
         original = raster(selected[0],test['jpeg'])
         width = test['width']
         # The registered game uses the same native 920 × 760 court; locate the
         # crop with the already calibrated strip reader, just as in the study.
         from moving_lanes import PaintedCourt, half_image
-        packets = json.loads((root/'january/cameras/release/pictures.json').read_bytes())
+        packets = json.loads((root/course/'cameras/release/pictures.json').read_bytes())
         directory = selected[0]
         for p in packets:
             load = lambda k: half_image((directory/(k+'.jpg')).read_bytes())
