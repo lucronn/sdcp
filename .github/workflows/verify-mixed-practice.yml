@@ -24,6 +24,12 @@ jobs:
       - name: Install the pinned camera and table readers
         run: |
           python -m pip install tesserocr==2.13.0 -r benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
+      - name: Install the lossless JPEG and archive tools
+        run: |
+          if ! command -v jpegtran || ! command -v zstd; then
+            sudo apt-get update -qq
+            sudo apt-get install -y libjpeg-turbo-progs zstd
+          fi
       - name: Exercise recorder fallbacks
         run: python -m unittest discover -s benchmarks/unfamiliar-paddle/camera-storage
       - name: Download the original cameras and reproduce both scorecards
