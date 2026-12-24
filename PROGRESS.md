@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## When a keypress outruns the screen
+
+The released Tetris player cleared **3 and 1 rows** on two fresh boards. A trial that combined a sideways move and Down cleared **2 and 0**. At six seconds the trial had moved the same bar one square lower. It then sent an extra Right while the previous move was still on its way to the screen. The second piece landed **1.35 seconds later**. [Watch the original game pictures](media/practice-demos/paired-block-moves/one-decision.mp4) · [Check both boards and their final counters](benchmarks/worded-game-starts/block-court/shift-descent/) · [Follow the correction](https://github.com/lucronn/sdcp/issues/202)
+
 ## What stopped three of the four stock games?
 
 On two native Linux machines the river notebook played the full organizer schedule. Both finished the ten-minute race. The other games stopped between **6:42 and 8:09**. Across eight games the player supplied **19,693 of 19,694** moves the organizer reached. Another **4,298** turns never opened. [See all eight game clocks and both original archives](benchmarks/moving-lanes/transfer/departure-window/selection/stock-clock/)
