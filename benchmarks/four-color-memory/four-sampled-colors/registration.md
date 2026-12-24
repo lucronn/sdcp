@@ -1,0 +1,5 @@
+# Can the player read four points without rebuilding the whole board?
+
+Use the same two-minute Ubuntu Easy and Hard recordings, frozen parent and experimental notebook. Give each notebook all 2,396 pictures, 599 turns and original acknowledgments. Require identical controls, four-color readings and registered sample coordinates at every measured tick. Time the full callback in seven fresh processes for each notebook, alternating execution order. Target at least 15% less median callback CPU on each recording on both Mac and Ubuntu. Trace decoder calls separately. A partial read counts the RGB rows returned by libjpeg. Encoded JPEGs still arrive in full.
+
+Play a fresh half-minute Easy and Hard game on each host with the same seed, original camera and normal organizer controls. Preserve all first attempts. Require the complete 596-frame camera and compare independently verified accepted rounds, click counts and native reply times. No gameplay improvement or contest selection follows from a CPU reduction alone. [Cases and ordering](cases.json) · [Exact source change](reader.patch) · [Notebook identities](builds.json)

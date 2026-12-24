@@ -1,0 +1,80 @@
+--- a/flash_sequence.py
++++ b/flash_sequence.py
+@@ -2,0 +3 @@
++from functools import lru_cache
+@@ -3,0 +5 @@
++from math import ceil, floor
+@@ -20,0 +23,56 @@
++@lru_cache(maxsize=8)
++def pad_row_plan(viewport, size, pads):
++    """Keep the full thumbnail's filter support for just the registered rows."""
++    if not viewport or not size or len(pads) != 4:
++        return None
++    width, height = viewport
++    if not (0 < width <= 4096 and 0 < height <= 4096):
++        return None
++    reduction = next((s for s in (8, 4, 2) if min(viewport) >= 100*s), 1)
++    draft = (ceil(width / reduction), ceil(height / reduction))
++    if max(draft) > 512 or any(src > 2*dst for src, dst in zip(draft, size)):
++        return None
++    # Ask Pillow for the thumbnail dimensions, including its aspect rounding.
++    dimensions = Image.new("L", draft)
++    dimensions.thumbnail((140, 140), Image.Resampling.BILINEAR)
++    if dimensions.size != size:
++        return None
++    scale = draft[1] / size[1]
++    radius = max(1, scale)
++    intervals = []
++    for y in sorted({p[1] for p in pads}):
++        middle = (y + .5) * scale
++        first = max(0, floor(middle - radius - .5))
++        end = min(draft[1], ceil(middle + radius + .5))
++        if intervals and first <= intervals[-1][1]:
++            intervals[-1] = intervals[-1][0], max(intervals[-1][1], end)
++        else:
++            intervals.append((first, end))
++    return reduction, draft, tuple(intervals)
++
++
++def sample_registered_pads(jpeg, viewport, size, pads):
++    plan = pad_row_plan(viewport, size, pads)
++    if plan is None:
++        return None
++    from jpeg_rows import read_bands
++    reduction, draft, intervals = plan
++    bands = read_bands(jpeg, *viewport, reduction, intervals)
++    if bands is None:
++        return None
++    # Pillow rounds the horizontal pass before the vertical one. Retain the
++    # global vertical grid so odd sizes and edge samples use the same weights.
++    bands = bands.resize((size[0], bands.height), Image.Resampling.BILINEAR)
++    rows = Image.new("RGB", (size[0], draft[1]))
++    offset = 0
++    for first, end in intervals:
++        length = end - first
++        rows.paste(bands.crop((0, offset, size[0], offset + length)), (0, first))
++        offset += length
++    picture = rows.resize(size, Image.Resampling.BILINEAR)
++    colors = Image.new("RGB", (4, 1))
++    colors.putdata([picture.getpixel(p) for p in pads])
++    colors = colors.convert("HSV").convert("RGB")
++    return tuple(colors.getpixel((i, 0)) for i in range(4))
++
++
+@@ -239,0 +298,5 @@
++        if self.idle:
++            values = sample_registered_pads(jpeg, self.viewport, self.size, self.pads)
++            if values is not None and not self.needs_board_check(values):
++                self.last_jpeg, self.values = jpeg, values
++                return values
+@@ -257,0 +321,3 @@
++    def needs_board_check(self, values):
++        return False
++
+@@ -398 +464 @@
+-        if not self.idle or sum(color_distance(v,b) >= 45 for v,b in zip(values,self.idle)) < 2:
++        if not self.needs_board_check(values):
+@@ -412,0 +479,3 @@
++    def needs_board_check(self, values):
++        return bool(self.idle) and sum(color_distance(v, b) >= 45 for v, b in zip(values, self.idle)) >= 2
++
