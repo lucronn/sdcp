@@ -1,0 +1,322 @@
+--- a/practice_notebook.py
++++ b/practice_notebook.py
+@@ -94,7 +94,7 @@
+         yield extracted
+ 
+ 
+-def serve_notebook(notebook, *, profile=False, reply_clocks=False, mapped=False, profile_gc=False):
++def serve_notebook(notebook, *, profile=False, reply_clocks=False, mapped=False, profile_gc=False, gap_only=False):
+     from IPython.core.interactiveshell import InteractiveShell
+     from kaggle_evaluation.core import relay
+     from kaggle_evaluation.gga import gga_inference_server
+@@ -132,8 +132,12 @@
+         from practice_timing import new_clock, time_agent_calls
+         clock = new_clock() if reply_clocks else None
+         clock_path = Path('agent-timings.bin' if mapped else 'agent-timings.jsonl')
++        writer = None
++        if gap_only:
++            from practice_gap_clocks import latest_writer
++            clock_path, writer = Path('last-callback.bin'), latest_writer
+         timer = time_agent_calls(gga_inference_server, clock_path, mapped=mapped,
+-                                 session=clock['session'] if clock else None,
++                                 session=clock['session'] if clock else None, writer=writer,
+                                  gc_path=Path('decision-gc.jsonl') if profile_gc else None)
+     with timer:
+         for cell in cells:
+@@ -218,6 +222,8 @@
+                    previous=packet['last_action'], grid_frames=packet.get('grid_frames'), fps=packet.get('fps'))
+         if 'gateway_clock' in packet:
+             row['gateway_clock'] = packet['gateway_clock']
++        if 'preceding_gap_clock' in packet:
++            row['preceding_gap_clock'] = packet['preceding_gap_clock']
+         if (reply.get('meta') or {}).get('error'):
+             row['agent_error'] = reply['meta']['error']
+         if self.game == 'blarglike':
+@@ -378,7 +384,7 @@
+     return {**observation, 'info': public_info}
+ 
+ 
+-def run_games(port, games, *, withhold_game_labels=False, timings=None, profile_session=None, hash_frames=False, cave_digs=False, maze_motion=False, reuse_tool_catalog=False, profile_rendering=False, gap_pictures=None):
++def run_games(port, games, *, withhold_game_labels=False, timings=None, profile_session=None, gap_clock_path=None, hash_frames=False, cave_digs=False, maze_motion=False, reuse_tool_catalog=False, profile_rendering=False, gap_pictures=None):
+     from kaggle_evaluation import gga_gateway
+     from kaggle_evaluation.core import relay
+ 
+@@ -394,6 +400,11 @@
+             self.current_observer = Observations(game_id, folder, hash_frames=hash_frames, cave_digs=cave_digs,
+                                                 maze_motion=maze_motion)
+             self.current_observer.gap_pictures = gap_pictures
++            self.current_observer.gap_clocks_enabled = gap_clock_path is not None
++            self.gap_clocks = None
++            if gap_clock_path is not None:
++                from practice_gap_clocks import GapClocks
++                self.gap_clocks = GapClocks(gap_clock_path, profile_session)
+             observers[game_id] = self.current_observer
+             try:
+                 return super()._play_episode(game, game_id, *args, **kwargs)
+@@ -412,6 +423,10 @@
+             self.pending_observation = {name: obs_dict[name] for name in ('image', 'frame', 'elapsed_s', 'last_action')}
+             info = obs_dict.get('info') or {}
+             self.pending_observation.update(grid_frames=info.get('grid_frames'), fps=info.get('fps'))
++            if self.gap_clocks is not None:
++                detail = self.gap_clocks.following(self.pending_observation)
++                if detail is not None:
++                    self.pending_observation['preceding_gap_clock'] = detail
+             if self.current_observer.game == 'blarglike':
+                 self.pending_observation.update(frames=obs_dict.get('frames') or (),
+                                                 viewport=(obs_dict['info'].get('width'), obs_dict['info'].get('height')))
+@@ -441,6 +456,8 @@
+                     clock = self.pending_observation['gateway_clock']
+                     clock['reply_ns'] = time.perf_counter_ns()
+                     elapsed_ms = (clock['reply_ns'] - clock['request_start_ns']) / 1_000_000
++                    if self.gap_clocks is not None:
++                        self.gap_clocks.returned(self.pending_observation, reply, elapsed_ms)
+                 self.current_observer.receive(self.pending_observation, reply, elapsed_ms)
+                 self.pending_observation = None
+             return reply
+@@ -523,7 +540,7 @@
+     mapped = getattr(args, 'profile_decisions_mapped', False)
+     profile_gc = getattr(args, 'profile_gc', False)
+     profile = getattr(args, 'profile_decisions', False) or mapped or profile_gc
+-    serve_mode = '--serve-reply-clocks' if profile else '--serve'
++    serve_mode = '--serve-reply-clocks' if profile else '--serve-gap-clocks'
+     if mapped:
+         serve_mode = '--serve-mapped-reply-clocks'
+     command = [sys.executable, str(Path(__file__).resolve()), serve_mode, str(notebook)]
+@@ -541,15 +558,17 @@
+                 client_options['gap_pictures'] = gap_pictures
+             if getattr(args, 'profile_rendering', False):
+                 client_options['profile_rendering'] = True
++            from practice_timing import local_session
++            session = local_session(read_json(server_dir/'listening.json')['profile_clock'])
++            client_options['profile_session'] = session
+             if profile:
+-                from practice_timing import local_session
+-                session = local_session(read_json(server_dir/'listening.json')['profile_clock'])
+-                client_options['profile_session'] = session
+                 if mapped:
+                     from practice_clock_file import mapped_events
+                     timing_log = mapped_events(server_dir, session)
+                 else:
+                     timing_log = (server_dir/'agent-timings.jsonl').open(encoding='utf-8')
++            else:
++                client_options['gap_clock_path'] = server_dir/'last-callback.bin'
+             with timing_log as timings, practice_clock(day), practice_seed(seed_salt):
+                 observers = run_games(port, games, timings=timings, hash_frames=getattr(args, 'hash_frames', False),
+                                       cave_digs=getattr(args, 'cave_digs', False),
+@@ -807,6 +826,14 @@
+                 rendering=rendering, decision_grid=decision_grid(turns),
+                 wall_capped_s=render.get('wall_capped_s',run.get('wall_capped_s')),
+                 notebook_sha256=notebook_hash, source_sha256=source_hash)
++    if getattr(witness, 'gap_clocks_enabled', False):
++        gaps = [turn['preceding_gap_clock'] for turn in turns if 'preceding_gap_clock' in turn]
++        receipt['missed_reply_clocks'] = {
++            'gaps': len(gaps),
++            'measured': sum('intervals' in gap for gap in gaps),
++            'unavailable': sum('unavailable' in gap for gap in gaps),
++            'missed_observations': sum(gap['missed'] for gap in gaps),
++        }
+     if getattr(witness, 'hash_frames', False):
+         receipt['frame_hashes'] = {'frames': len(turns), 'jpeg_bytes': sum(t['image_bytes'] for t in turns)}
+     if game == 'blarglike':
+@@ -870,11 +897,12 @@
+ 
+ 
+ if __name__ == '__main__':
+-    if (len(sys.argv) >= 3 and sys.argv[1] in ('--serve', '--serve-profiled', '--serve-reply-clocks', '--serve-mapped-reply-clocks')
++    if (len(sys.argv) >= 3 and sys.argv[1] in ('--serve', '--serve-profiled', '--serve-reply-clocks', '--serve-mapped-reply-clocks', '--serve-gap-clocks')
+             and sys.argv[3:] in ([], ['--profile-gc'])):
+         serve_notebook(Path(sys.argv[2]), profile=sys.argv[1] != '--serve',
+-                       reply_clocks=sys.argv[1] in ('--serve-reply-clocks', '--serve-mapped-reply-clocks'),
+-                       mapped=sys.argv[1] == '--serve-mapped-reply-clocks', profile_gc=bool(sys.argv[3:]))
++                       reply_clocks=sys.argv[1] in ('--serve-reply-clocks', '--serve-mapped-reply-clocks', '--serve-gap-clocks'),
++                       mapped=sys.argv[1] == '--serve-mapped-reply-clocks', profile_gc=bool(sys.argv[3:]),
++                       gap_only=sys.argv[1] == '--serve-gap-clocks')
+     else:
+         parser = argparse.ArgumentParser(description=__doc__)
+         parser.add_argument('notebook', type=Path)
+--- a/practice_timing.py
++++ b/practice_timing.py
+@@ -37,10 +37,11 @@
+ 
+ 
+ @contextmanager
+-def time_agent_calls(server, path, *, session=None, mapped=False, gc_path=None):
++def time_agent_calls(server, path, *, session=None, mapped=False, gc_path=None, writer=None):
+     from practice_clock_file import mapped_writer
+     load_agent = server._load_agent
+-    writer = mapped_writer if mapped else text_writer
++    if writer is None:
++        writer = mapped_writer if mapped else text_writer
+     observer = nullcontext()
+     if gc_path is not None:
+         from practice_gc import decision_collections
+--- /dev/null
++++ b/practice_gap_clocks.py
+@@ -0,0 +1,84 @@
++"""Retain the preceding local callback until the next observation proves a gap."""
++from contextlib import contextmanager
++import mmap
++from threading import Lock
++from uuid import UUID
++
++from practice_clock_file import HEADER, RECORD, timing_event
++from practice_timing import following_gap, reply_intervals
++
++
++MAGIC = b"GGAGAP01"
++SLOT_BYTES = HEADER.size + RECORD.size
++
++
++@contextmanager
++def latest_writer(path, session):
++    """A synchronous SDK reply publishes exactly one complete clock before it returns."""
++    with path.open("xb+") as stream:
++        stream.write(HEADER.pack(MAGIC, UUID(session).bytes))
++        stream.truncate(SLOT_BYTES)
++        stream.flush()
++        with mmap.mmap(stream.fileno(), SLOT_BYTES) as pages:
++            sequence = 0
++            lock = Lock()
++
++            def record(frame, seconds, ok, started, ended, cpu_ns):
++                nonlocal sequence
++                with lock:
++                    sequence += 1
++                    RECORD.pack_into(pages, HEADER.size, sequence, frame, seconds,
++                                     started, ended, cpu_ns, ok, sequence)
++
++            yield record
++
++
++def latest_event(path, session, frame, seconds):
++    # A new decision cannot start until the gateway sends the following request.
++    with path.open("rb") as stream:
++        data = stream.read(SLOT_BYTES + 1)
++    if len(data) != SLOT_BYTES or data[:HEADER.size] != HEADER.pack(MAGIC, UUID(session).bytes):
++        raise ValueError("Different or incomplete participant clock file")
++    start_seq, observed, elapsed, start, end, cpu, ok, committed = RECORD.unpack_from(data, HEADER.size)
++    if not start_seq or start_seq != committed or (observed, elapsed) != (frame, seconds):
++        raise ValueError("Clock does not match the preceding frame and game time")
++    if end < start or ok not in (0, 1):
++        raise ValueError("Invalid participant clock values")
++    return timing_event(frame, seconds, bool(ok), start, end, cpu, session)
++
++
++class GapClocks:
++    def __init__(self, path, session):
++        self.path = path
++        self.session = session
++        self.previous = None
++
++    def returned(self, packet, reply, elapsed_ms):
++        # Never keep the image or the rest of the observation alive for this comparison.
++        self.previous = dict(frame=packet["frame"], seconds=packet["elapsed_s"],
++                             grid_frames=packet["grid_frames"], fps=packet["fps"],
++                             tool=reply.get("tool"), relay_ms=round(elapsed_ms, 3),
++                             gateway_clock=packet.pop("gateway_clock"))
++
++    def following(self, packet):
++        if self.previous is None:
++            return None
++        previous, self.previous = self.previous, None
++        current = dict(frame=packet["frame"], grid_frames=packet["grid_frames"],
++                       fps=packet["fps"], previous=packet["last_action"])
++        gap = following_gap(previous, current)
++        if gap is None:
++            return None
++        detail = dict(issued_frame=previous["frame"], next_frame=current["frame"],
++                      missed=gap["count"], accounting=gap["accounting"])
++        if "received_frame" not in gap["accounting"]:
++            detail["unavailable"] = "Organizer receipt does not confirm the preceding reply"
++            return detail
++        try:
++            event = latest_event(self.path, self.session, previous["frame"], previous["seconds"])
++            intervals = reply_intervals(previous, event, self.session)
++        except (OSError, ValueError) as error:
++            detail["unavailable"] = str(error)
++            return detail
++        detail.update(gateway_clock=previous["gateway_clock"], participant=event, intervals=intervals)
++        return detail
+--- /dev/null
++++ b/tests/test_practice_gap_clocks.py
+@@ -0,0 +1,80 @@
++import tempfile
++import unittest
++from pathlib import Path
++
++from practice_gap_clocks import GapClocks, SLOT_BYTES, latest_event, latest_writer
++from practice_timing import new_clock
++
++
++class GapClockTests(unittest.TestCase):
++    def setUp(self):
++        self.temp = tempfile.TemporaryDirectory()
++        self.addCleanup(self.temp.cleanup)
++        self.path = Path(self.temp.name) / "clock"
++        self.session = new_clock()["session"]
++        self.tracker = GapClocks(self.path, self.session)
++
++    def returned(self, start=1_000_000_000):
++        packet = dict(frame=4, elapsed_s=0.2, grid_frames=4, fps=20, image=b"camera",
++                      gateway_clock=dict(session=self.session, request_start_ns=start,
++                                         request_ready_ns=start+10_000_000,
++                                         preparation_cpu_ns=2_000_000, reply_ns=start+450_000_000))
++        self.tracker.returned(packet, {"tool": "skip"}, 450)
++        self.assertNotIn("gateway_clock", packet)
++        self.assertNotIn("image", self.tracker.previous)
++
++    def following(self, frame=16, **changes):
++        receipt = dict(frame=frame, tool="skip", ok=True, wall_latency_s=.45,
++                       run_frame=5, received_frame=14)
++        receipt.update(changes)
++        return self.tracker.following(dict(frame=frame, last_action=receipt, grid_frames=4, fps=20))
++
++    def test_many_calls_overwrite_one_slot_and_validate_the_last_call(self):
++        with latest_writer(self.path, self.session) as record:
++            for i in range(1, 4001):
++                record(i, i/20, True, 10, 20, 8)
++            self.assertEqual(self.path.stat().st_size, SLOT_BYTES)
++            self.assertEqual(latest_event(self.path, self.session, 4000, 200)["agent_thread_cpu_ns"], 8)
++            with self.assertRaises(ValueError):
++                latest_event(self.path, self.session, 3999, 199.95)
++            with self.assertRaises(ValueError):
++                latest_event(self.path, new_clock()["session"], 4000, 200)
++
++    def test_clock_is_read_only_for_a_confirmed_gap(self):
++        self.returned()
++        self.assertIsNone(self.following(frame=8))
++        self.assertIsNone(self.following())
++        self.returned()
++        detail = self.following(tool="click")
++        self.assertIn("unavailable", detail)
++        self.assertNotIn("intervals", detail)
++
++    def test_real_interval_arithmetic_and_episode_boundary(self):
++        self.returned()
++        with latest_writer(self.path, self.session) as record:
++            record(4, .2, True, 1_020_000_000, 1_425_000_000, 2_000_000)
++            detail = self.following()
++            self.assertEqual(detail["missed"], 2)
++            self.assertEqual(detail["intervals"]["agent_ns"], 405_000_000)
++            self.assertEqual(detail["intervals"]["agent_to_return_ns"], 25_000_000)
++            self.assertEqual(detail["accounting"]["wall_clock_only"], 2)
++            self.tracker = GapClocks(self.path, self.session)
++            self.assertIsNone(self.following())
++            self.returned(start=5_000_000_000)
++            self.assertIn("unavailable", self.following())
++
++    def test_missing_truncated_and_torn_slots_are_unattributed(self):
++        for contents in (None, b"", bytes(SLOT_BYTES)):
++            with self.subTest(contents=contents):
++                self.returned()
++                if contents is not None:
++                    self.path.write_bytes(contents)
++                self.assertIn("unavailable", self.following())
++        self.path.unlink()
++        with latest_writer(self.path, self.session) as record:
++            record(4, .2, True, 1_020_000_000, 1_425_000_000, 8)
++        data = bytearray(self.path.read_bytes())
++        data[-8:] = bytes(8)
++        self.path.write_bytes(data)
++        self.returned()
++        self.assertIn("unavailable", self.following())
