@@ -3,6 +3,7 @@
 import argparse
 from collections import deque
 from concurrent.futures import ThreadPoolExecutor
+from copy import deepcopy
 import errno
 from hashlib import sha256
 import json
@@ -25,6 +26,9 @@ class PictureRecorder:
         self.error = None
         self.reference = reference
         self.shared_files = self.shared_bytes = 0
+        self.full_requests = None
+        self.last_catalog = None
+        self.request_index = None
 
     def _link_matching(self, destination, jpeg):
         pending = destination.with_suffix(".link")
@@ -50,7 +54,7 @@ class PictureRecorder:
         finally:
             pending.unlink(missing_ok=True)
 
-    def _write(self, batch):
+    def _write(self, batch, request_line):
         for key, jpeg in batch:
             destination = self.directory / (key + ".jpg")
             if self.reference is not None and self._link_matching(destination, jpeg):
@@ -58,6 +62,8 @@ class PictureRecorder:
                 self.shared_bytes += len(jpeg)
             else:
                 destination.write_bytes(jpeg)
+        if request_line is not None:
+            self.request_index.write(request_line)
 
     def _wait_oldest(self):
         try:
@@ -66,9 +72,20 @@ class PictureRecorder:
             self.error = exc
             raise
 
-    def observe(self, packet):
+    def observe(self, packet, tools=None, request=None):
         if self.error is not None:
             raise self.error
+        try:
+            self._observe(packet, tools, request)
+        except BaseException as exc:
+            self.error = exc
+            raise
+
+    def _observe(self, packet, tools, request):
+        full = request is not None
+        if (tools is not None) != full or (self.full_requests is not None and full != self.full_requests):
+            raise ValueError("A complete camera needs the organizer request and catalog on every turn")
+        self.full_requests = full
         if len(self.batches) == 2:
             self._wait_oldest()
         new = []
@@ -83,11 +100,29 @@ class PictureRecorder:
 
         recent = [[elapsed, remember(jpg)] for elapsed, jpg in packet["frames"]]
         key = remember(packet["image"])
-        if new:
-            self.batches.append(self.writer.submit(self._write, new))
+        line = None
+        if full:
+            if self.request_index is None:
+                self.request_index = (self.directory.parent / "camera-requests.jsonl.tmp").open("xb")
+            # The camera already owns the current JPEG and recent strip. Only
+            # older history can introduce another image to its existing store.
+            extra = {k: v for k, v in packet.items() if k not in
+                     ("frame", "elapsed_s", "image", "frames", "held", "history")}
+            older = [[t, remember(jpg)] for t, jpg in packet["history"]]
+            wire = request.SerializeToString(deterministic=True)
+            context = dict(frame=packet["frame"], fields=extra, history=older,
+                           wire_bytes=len(wire), wire_sha256=sha256(wire).hexdigest())
+            catalog = json.dumps(tools, separators=(",", ":"), allow_nan=False)
+            if catalog != self.last_catalog:
+                context["tools"] = tools
+                self.last_catalog = catalog
+            # Freeze the current fields before the organizer mutates its next turn.
+            line = (json.dumps(context, separators=(",", ":"), allow_nan=False) + "\n").encode()
+        if new or line is not None:
+            self.batches.append(self.writer.submit(self._write, new, line))
         self.history.append(dict(frame=packet["frame"], seconds=packet["elapsed_s"],
-                                 image=key, recent=recent, held=packet["held"],
-                                 info=packet["info"] if not self.history else None))
+                                 image=key, recent=recent, held=deepcopy(packet["held"]),
+                                 info=deepcopy(packet["info"]) if not self.history else None))
 
     def finish(self):
         try:
@@ -97,9 +132,13 @@ class PictureRecorder:
                 self._wait_oldest()
         finally:
             self.writer.shutdown(wait=True)
+            if self.request_index is not None:
+                self.request_index.close()
         output = self.directory.parent
         pending = output / "pictures.json.tmp"
         pending.write_text(json.dumps(self.history, separators=(",", ":")) + "\n")
+        if self.request_index is not None:
+            (output / "camera-requests.jsonl.tmp").replace(output / "camera-requests.jsonl")
         pending.replace(output / "pictures.json")
         if self.reference is not None:
             stats = dict(unique_files=len(self.seen), shared_files=self.shared_files, shared_bytes=self.shared_bytes)
@@ -128,8 +167,9 @@ def play(project, kit, notebook, output, game, minutes, day, seed_salt=None, *, 
             assert not {"title", "game_id", "genre"}.intersection(info)
         if recorder is None:
             recorder = PictureRecorder(output, reference=reference)
-        recorder.observe(packet)
-        return original(gateway, packet, tools)
+        request = original(gateway, packet, tools)
+        recorder.observe(packet, tools, request)
+        return request
 
     gga_gateway.GGAGateway._observation_request = observed
     try:

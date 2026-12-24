@@ -49,8 +49,9 @@ def play(source, kit, notebook, output, reference=None):
             current["first_action"] = packet["last_action"]
         current["last_frame"] = packet["frame"]
         current["checked"] += 1
-        gateway.mixed_camera.observe(packet)
-        return original_request(gateway,packet,tools)
+        request = original_request(gateway, packet, tools)
+        gateway.mixed_camera.observe(packet, tools, request)
+        return request
 
     args = SimpleNamespace(games="all",minutes=.5,notebook=notebook,output=output,
                            practice_date=date(2028,6,18),practice_seed_salt="eight-game-handoff",
