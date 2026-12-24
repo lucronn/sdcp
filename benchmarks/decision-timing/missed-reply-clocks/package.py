@@ -23,7 +23,8 @@ def build(archive, out):
     source = out / "source"
     with tarfile.open(archive) as original:
         original.extractall(source, filter="data")
-    subprocess.run(["patch", "-p1", "-i", HERE / "runner.patch"], cwd=source, check=True)
+    for patch in ("runner.patch", "optional-frame.patch"):
+        subprocess.run(["patch", "-p1", "-i", HERE / patch], cwd=source, check=True)
     book = out / "sdcp-contest.ipynb"
     subprocess.run([sys.executable, "build_submission.py", book], cwd=source, check=True)
     assert digest(book) == NOTEBOOK
@@ -38,7 +39,8 @@ def build(archive, out):
                     with path.open("rb") as f:
                         tar.addfile(entry, f)
     record = dict(base_release="first-matching-reader", base_source=SOURCE, notebook=NOTEBOOK,
-                  patch=digest(HERE / "runner.patch"), source=digest(target))
+                  patch=digest(HERE / "runner.patch"), optional_frame_patch=digest(HERE / "optional-frame.patch"),
+                  source=digest(target))
     (out / "package.json").write_text(json.dumps(record, indent=2) + "\n")
 
 

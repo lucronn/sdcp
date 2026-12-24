@@ -1,0 +1,99 @@
+--- a/practice_notebook.py
++++ b/practice_notebook.py
+@@ -321,7 +321,7 @@
+                 row.update(card)
+                 if card.get('result_cash') is not None:
+                     self.last_result_card = (jpeg, dict(seconds=t, frame=frame, **card))
+-        if t <= 12:
++        if t <= 12 and type(frame) is int:
+             path = self.folder / 'opening' / f'{int(frame):05d}.jpg'
+             path.write_bytes(jpeg)
+         if t <= 12 or self.hash_frames or self.maze_motion is not None:
+@@ -834,6 +834,8 @@
+             'unavailable': sum('unavailable' in gap for gap in gaps),
+             'missed_observations': sum(gap['missed'] for gap in gaps),
+         }
++        if receipt['decision_grid'] is None:
++            receipt['missed_reply_clocks']['coverage'] = 'Frame cadence unavailable'
+     if getattr(witness, 'hash_frames', False):
+         receipt['frame_hashes'] = {'frames': len(turns), 'jpeg_bytes': sum(t['image_bytes'] for t in turns)}
+     if game == 'blarglike':
+--- a/practice_gap_clocks.py
++++ b/practice_gap_clocks.py
+@@ -4,7 +4,7 @@
+ from threading import Lock
+ from uuid import UUID
+ 
+-from practice_clock_file import HEADER, RECORD, timing_event
++from practice_clock_file import EMPTY, HEADER, RECORD, timing_event
+ from practice_timing import following_gap, reply_intervals
+ 
+ 
+@@ -26,6 +26,9 @@
+             def record(frame, seconds, ok, started, ended, cpu_ns):
+                 nonlocal sequence
+                 with lock:
++                    if type(frame) is not int or not 0 <= frame < 1 << 64:
++                        pages[HEADER.size:] = EMPTY
++                        return
+                     sequence += 1
+                     RECORD.pack_into(pages, HEADER.size, sequence, frame, seconds,
+                                      started, ended, cpu_ns, ok, sequence)
+@@ -55,15 +58,21 @@
+ 
+     def returned(self, packet, reply, elapsed_ms):
+         # Never keep the image or the rest of the observation alive for this comparison.
++        clock = packet.pop("gateway_clock")
++        if type(packet["frame"]) is not int:
++            self.previous = None
++            return
+         self.previous = dict(frame=packet["frame"], seconds=packet["elapsed_s"],
+                              grid_frames=packet["grid_frames"], fps=packet["fps"],
+                              tool=reply.get("tool"), relay_ms=round(elapsed_ms, 3),
+-                             gateway_clock=packet.pop("gateway_clock"))
++                             gateway_clock=clock)
+ 
+     def following(self, packet):
+         if self.previous is None:
+             return None
+         previous, self.previous = self.previous, None
++        if type(packet["frame"]) is not int:
++            return None
+         current = dict(frame=packet["frame"], grid_frames=packet["grid_frames"],
+                        fps=packet["fps"], previous=packet["last_action"])
+         gap = following_gap(previous, current)
+--- a/tests/test_practice_gap_clocks.py
++++ b/tests/test_practice_gap_clocks.py
+@@ -1,9 +1,10 @@
+ import tempfile
+ import unittest
+ from pathlib import Path
++from types import SimpleNamespace
+ 
+ from practice_gap_clocks import GapClocks, SLOT_BYTES, latest_event, latest_writer
+-from practice_timing import new_clock
++from practice_timing import new_clock, time_agent_calls
+ 
+ 
+ class GapClockTests(unittest.TestCase):
+@@ -78,3 +79,20 @@
+         self.path.write_bytes(data)
+         self.returned()
+         self.assertIn("unavailable", self.following())
++
++    def test_optional_sdk_frame_preserves_the_reply_and_clears_the_old_clock(self):
++        answer = object()
++        server = SimpleNamespace(_load_agent=lambda: SimpleNamespace(step=lambda obs, tools: answer))
++        with time_agent_calls(server, self.path, session=self.session, writer=latest_writer):
++            player = server._load_agent()
++            for frame in (4, None):
++                obs = SimpleNamespace(frame=frame, elapsed_s=.2)
++                self.assertIs(player.step(obs, []), answer)
++            with self.assertRaises(ValueError):
++                latest_event(self.path, self.session, 4, .2)
++        self.returned()
++        self.assertIsNone(self.tracker.following({"frame": None}))
++        packet = {"frame": None, "gateway_clock": {}}
++        self.tracker.returned(packet, {"tool": "skip"}, 1)
++        self.assertNotIn("gateway_clock", packet)
++        self.assertIsNone(self.following())

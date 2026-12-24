@@ -36,7 +36,8 @@ def run(out):
         old = public / "source"
         revised = root / "revised"
         shutil.copytree(old, revised)
-        subprocess.run(["patch", "-p1", "-i", HERE / "runner.patch"], cwd=revised, check=True)
+        for patch in ("runner.patch", "optional-frame.patch"):
+            subprocess.run(["patch", "-p1", "-i", HERE / patch], cwd=revised, check=True)
         book, kit = public / "sdcp-contest.ipynb", public / "kit"
         subprocess.run([sys.executable, "build_submission.py", root / "rebuilt.ipynb"], cwd=revised, check=True)
         assert (root / "rebuilt.ipynb").read_bytes() == book.read_bytes()
@@ -63,6 +64,7 @@ def run(out):
                 pauses(result, 76, 192, require_clocks=project == revised)
             report[name] = result
         report["patch_sha256"] = sha256((HERE / "runner.patch").read_bytes()).hexdigest()
+        report["optional_frame_patch_sha256"] = sha256((HERE / "optional-frame.patch").read_bytes()).hexdigest()
         (out / "results.json").write_text(json.dumps(report, indent=2) + "\n")
 
 

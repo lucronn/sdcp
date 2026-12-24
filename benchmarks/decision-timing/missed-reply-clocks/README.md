@@ -23,3 +23,5 @@ uv run practice_notebook.py sdcp-contest.ipynb practice-run --official /path/to/
 ```
 
 Look in the game's `practice.json` for `missed_reply_clocks`. When two delivered observations bracket a gap, the following row in `turns.jsonl` carries `preceding_gap_clock`. A matching action receipt, frame, game time, session and nested monotonic timestamps are needed for the split. Missing or inconsistent records are marked unavailable. A new episode starts with no pending reply. The participant overwrites one **88-byte** local file before returning. Clean runs have no extra per-turn timing records. Full profiles remain available with `--profile-decisions` and `--profile-decisions-mapped`. [Recompute intervals from native receipts](verify.py)
+
+The SDK also permits an observation with no frame number. For that case the launcher clears its last callback slot, preserves the player’s reply and marks frame-cadence coverage unavailable when it cannot establish the grid. The new regression test calls the regular timed participant with a known frame followed by an unnumbered one. [Optional-frame handling and test](optional-frame.patch)
