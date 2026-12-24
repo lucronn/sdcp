@@ -1,0 +1,383 @@
+{
+  "eligible": true,
+  "first_different_request": 396,
+  "prior_matching_decisions": 98,
+  "same_queued_program": true,
+  "same_held_keys": true,
+  "measured_region_xyxy": [
+    0,
+    26,
+    256,
+    256
+  ],
+  "region_pixels": 58880,
+  "unequal_rgb_pixels": 253,
+  "pictures": {
+    "ubuntu": {
+      "image": "307cb15fa341a1348c863a6d39ac70244d4ac0d12700ceaab2e14748bc1cb6cb",
+      "car": [
+        128,
+        190,
+        0.46153846153846156
+      ],
+      "orange": [
+        [
+          164,
+          80,
+          173,
+          94
+        ],
+        [
+          176,
+          138,
+          192,
+          146
+        ],
+        [
+          86,
+          181,
+          98,
+          188
+        ]
+      ]
+    },
+    "mac": {
+      "image": "69f7dc43b31a0361c894d34e63d88dfa94a37c34ffbdef5f58bad3d6f9da5430",
+      "car": [
+        128,
+        190,
+        0.5384615384615384
+      ],
+      "orange": [
+        [
+          164,
+          80,
+          173,
+          94
+        ],
+        [
+          176,
+          138,
+          192,
+          146
+        ],
+        [
+          86,
+          181,
+          98,
+          188
+        ]
+      ]
+    }
+  },
+  "actions": {
+    "ubuntu": {
+      "own": [
+        "sequence",
+        {
+          "steps": [
+            {
+              "keys": [
+                "ArrowLeft"
+              ],
+              "duration_frames": 2
+            },
+            {
+              "keys": [],
+              "duration_frames": 0
+            }
+          ]
+        }
+      ],
+      "swap_last": [
+        "sequence",
+        {
+          "steps": [
+            {
+              "keys": [
+                "ArrowRight"
+              ],
+              "duration_frames": 4
+            },
+            {
+              "keys": [],
+              "duration_frames": 0
+            }
+          ]
+        }
+      ],
+      "swap_four": [
+        "sequence",
+        {
+          "steps": [
+            {
+              "keys": [
+                "ArrowRight"
+              ],
+              "duration_frames": 4
+            },
+            {
+              "keys": [],
+              "duration_frames": 0
+            }
+          ]
+        }
+      ]
+    },
+    "mac": {
+      "own": [
+        "sequence",
+        {
+          "steps": [
+            {
+              "keys": [
+                "ArrowRight"
+              ],
+              "duration_frames": 4
+            },
+            {
+              "keys": [],
+              "duration_frames": 0
+            }
+          ]
+        }
+      ],
+      "swap_last": [
+        "sequence",
+        {
+          "steps": [
+            {
+              "keys": [
+                "ArrowLeft"
+              ],
+              "duration_frames": 2
+            },
+            {
+              "keys": [],
+              "duration_frames": 0
+            }
+          ]
+        }
+      ],
+      "swap_four": [
+        "sequence",
+        {
+          "steps": [
+            {
+              "keys": [
+                "ArrowLeft"
+              ],
+              "duration_frames": 2
+            },
+            {
+              "keys": [],
+              "duration_frames": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "car_fill_test": {
+    "eligible": true,
+    "health_rectangle_xyxy": [
+      123,
+      184,
+      134,
+      197
+    ],
+    "area_pixels": 143,
+    "classified_fill_pixels": {
+      "ubuntu": 66,
+      "mac": 77
+    },
+    "changed_health_pixels": [
+      [
+        123,
+        190
+      ],
+      [
+        124,
+        190
+      ],
+      [
+        125,
+        190
+      ],
+      [
+        126,
+        190
+      ],
+      [
+        127,
+        190
+      ],
+      [
+        128,
+        190
+      ],
+      [
+        129,
+        190
+      ],
+      [
+        130,
+        190
+      ],
+      [
+        131,
+        190
+      ],
+      [
+        132,
+        190
+      ],
+      [
+        133,
+        190
+      ]
+    ],
+    "actions": {
+      "ubuntu": {
+        "keep_own_crop": [
+          "sequence",
+          {
+            "steps": [
+              {
+                "keys": [
+                  "ArrowLeft"
+                ],
+                "duration_frames": 2
+              },
+              {
+                "keys": [],
+                "duration_frames": 0
+              }
+            ]
+          }
+        ],
+        "swap_changed_pixels": [
+          "sequence",
+          {
+            "steps": [
+              {
+                "keys": [
+                  "ArrowRight"
+                ],
+                "duration_frames": 4
+              },
+              {
+                "keys": [],
+                "duration_frames": 0
+              }
+            ]
+          }
+        ],
+        "swap_outside_changed_pixels": [
+          "sequence",
+          {
+            "steps": [
+              {
+                "keys": [
+                  "ArrowLeft"
+                ],
+                "duration_frames": 2
+              },
+              {
+                "keys": [],
+                "duration_frames": 0
+              }
+            ]
+          }
+        ],
+        "swap_fill_value": [
+          "sequence",
+          {
+            "steps": [
+              {
+                "keys": [
+                  "ArrowRight"
+                ],
+                "duration_frames": 4
+              },
+              {
+                "keys": [],
+                "duration_frames": 0
+              }
+            ]
+          }
+        ]
+      },
+      "mac": {
+        "keep_own_crop": [
+          "sequence",
+          {
+            "steps": [
+              {
+                "keys": [
+                  "ArrowRight"
+                ],
+                "duration_frames": 4
+              },
+              {
+                "keys": [],
+                "duration_frames": 0
+              }
+            ]
+          }
+        ],
+        "swap_changed_pixels": [
+          "sequence",
+          {
+            "steps": [
+              {
+                "keys": [
+                  "ArrowLeft"
+                ],
+                "duration_frames": 2
+              },
+              {
+                "keys": [],
+                "duration_frames": 0
+              }
+            ]
+          }
+        ],
+        "swap_outside_changed_pixels": [
+          "sequence",
+          {
+            "steps": [
+              {
+                "keys": [
+                  "ArrowRight"
+                ],
+                "duration_frames": 4
+              },
+              {
+                "keys": [],
+                "duration_frames": 0
+              }
+            ]
+          }
+        ],
+        "swap_fill_value": [
+          "sequence",
+          {
+            "steps": [
+              {
+                "keys": [
+                  "ArrowLeft"
+                ],
+                "duration_frames": 2
+              },
+              {
+                "keys": [],
+                "duration_frames": 0
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}
