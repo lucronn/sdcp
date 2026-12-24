@@ -2,6 +2,14 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Six blue pixels changed the racer’s next move
+
+At 22.4 seconds on road 242189, I replayed the same decision on both game cameras. Removing six blue pixels changed the car’s first move from waiting to tapping up. Putting just those six back restored the wait. The refill-only car finished at 655, one point ahead of its control. [Watch the 46-second replay](benchmarks/racing-health/refill-only-panel/six-blue-pixels.mp4#t=0.1)
+
+Across eight two-minute roads, the unfiltered driver scored **5,286 with no crashes**. The refill filter scored **4,989 with one crash**, winning one road and losing seven. I counted the best life on each road and kept the current contest download. The unfiltered driver scored 672 on road 601194 for the third time. The refill-only driver first changed its steering at five seconds and finished at 661. The earlier filter for both refills and obstacles scored 668. [Road-by-road scores and first turns](benchmarks/racing-health/refill-only-panel/) · [Native recordings](https://github.com/lucronn/sdcp/releases/tag/racing-refill-only-panel)
+
+On 820648, filtering only refills repeated the combined filter’s 390-point crash at 71.1 seconds. The two notebooks differed on only 1 of 599 replies across the whole race. The obstacle-only car finished cleanly at 648. [Both crash roads](benchmarks/racing-health/refill-only-panel/crash-comparison.json) · [Speed test on the selected notebook](https://github.com/lucronn/sdcp/issues/180)
+
 ## Ignoring small patches of color cost the racer 408 points
 
 Two recordings of the same road showed slightly different colors. At 13 seconds, 13 orange pixels were enough to send the same driver left in one recording and up in the other. I tried ignoring small patches of color. Both recordings then gave the same steering at 13.0 and 23.8 seconds. [Watch the pixels and native races](benchmarks/racing-health/stable-racing-edges/edge-filter.mp4#t=0.1)

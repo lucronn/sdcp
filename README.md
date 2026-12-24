@@ -6,6 +6,8 @@
 
 Running practice locally? [Sync your workspace to the selected notebook](benchmarks/submission-output/selected-notebook/).
 
+**Six blue pixels changed the racer’s next move.** The refill filter gained one point on its first road and lost 297 across all eight. [Watch the 46-second replay](https://lucronn.github.io/sdcp/#replay-98ade958d37cf1e9) · [Inspect the native races](benchmarks/racing-health/refill-only-panel/)
+
 **Ignoring small patches of color cost the racer 408 points.** The filtered driver reached 4,878 points with 2 crashes across eight familiar roads. The earlier driver reached 5,286 with 0 crashes. [Watch the 36-second replay](https://lucronn.github.io/sdcp/#replay-27723b5eb5f07591) · [Road-by-road results](benchmarks/racing-health/stable-racing-edges/)
 
 **Eight racing scores matched the forecast. Seven races matched every picture.** The camera driver scored 5,286 points with zero crashes across eight familiar roads. It gained 14 points over the previous experiment. [Watch the independent replay](https://lucronn.github.io/sdcp/#replay-924e18aefcf97d23) · [Turn-length comparison](https://lucronn.github.io/sdcp/#replay-ab497ca1d73b4a6a) · [Full results](benchmarks/racing-health/shorter-sideways-driver/)

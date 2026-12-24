@@ -11,18 +11,18 @@ sys.path.insert(0, str(HERE.parent / "sideways-before-up"))
 from portable_results import ROLES, cards, fingerprint, inspect_race, read, steering
 
 
-def one(root, road, seed, index, labels, candidate, kit):
+def one(root, road, seed, index, labels, candidate, kit, *, study=HERE, repeats=None):
     sys.path[:0] = [str(candidate), str(kit)]
     import agent
     from race_score import read_race_score
     from hashlib import sha256
 
-    builds = read(HERE / "builds.json")
+    builds = read(study / "builds.json")
     assert (
         sha256(Path(agent.__file__).read_bytes()).hexdigest()
         == builds["trial"]["agent"]
     )
-    repeated = road in read(HERE / "repeats.json")
+    repeated = road in (read(HERE / "repeats.json") if repeats is None else repeats)
     attempts = {}
     used = set()
     for group in ["roads", "repeat"] if repeated else ["roads"]:
