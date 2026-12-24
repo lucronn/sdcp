@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The same frog made the same move with less CPU
+
+The player used to check the same traffic gaps again for each route it considered. It now checks the reachable moves together, using the lane edges and speeds it measured from the camera. With the new color reader, complete decisions used **32–34% less CPU on Mac** and **19–29% less on Ubuntu** across three games. All **1,347 moves** matched. [Watch the actual camera beside the measured lanes](media/practice-demos/learned-color-ranges/pictures-to-lanes.mp4) · [See the timing chart and both implementations](benchmarks/moving-lanes/transfer/color-reads/learned-bounds/road-margins/)
+
+On a fourth camera the average turn went from **3.94 to 2.38 ms of CPU** on Mac. In the live game, median time for the organizer to get a move back went from **8.02 to 7.02 ms**. Both players got one frog home at **45.2 seconds**. [Original timings](benchmarks/moving-lanes/transfer/color-reads/learned-bounds/road-margins/september-timing.json) · [449 paired live moves](benchmarks/moving-lanes/transfer/color-reads/learned-bounds/road-margins/live.json)
+
 ## What the frog sees in a game picture
 
 The player now counts the frog and the moving objects in each lane as it scans the picture. The old code built three arrays of color differences, then threw them away. On the same three games the new reader used **9–22% less decision CPU on Mac** and **11–14% less on Ubuntu**. All 1,347 original moves matched. It missed the 15% target on several courses. In a new live game both got one frog home at **45.2 seconds**. [Watch the game camera beside the measured board](media/practice-demos/learned-color-ranges/pictures-to-lanes.mp4) · [See the comparison and raw timings](benchmarks/moving-lanes/transfer/color-reads/learned-bounds/)
