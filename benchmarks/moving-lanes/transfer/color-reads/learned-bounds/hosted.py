@@ -26,6 +26,7 @@ def stage(root):
     shutil.copytree(installed/"source",root/"previous")
     shutil.copytree(installed/"source",root/"candidate")
     subprocess.run(["patch","-p1","-i",HERE/"reader.patch"],cwd=root/"candidate",check=True)
+    subprocess.run(["patch","-p1","-i",HERE/"columns.patch"],cwd=root/"candidate",check=True)
     shutil.copyfile(HERE/"test_learned_color.py",root/"candidate/tests/test_learned_color.py")
     for role in ("previous","candidate"):
         folder=root/role

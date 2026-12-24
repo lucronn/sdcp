@@ -37,7 +37,7 @@ def audit(root):
     old = reader(root/"previous","old_lanes")
     new = reader(root/"candidate","candidate_lanes")
     assert new.rgb_box_reader() is not None
-    counts = {"masks":0,"pixels":0}
+    counts = {}
     original = new.LearnedColor.mask
     def checked(self, pixels):
         result = original(self,pixels)
@@ -48,9 +48,20 @@ def audit(root):
         counts["pixels"] += result.size
         return result
     new.LearnedColor.mask = checked
+    calculate = new.colored_columns
+    assert new.rgb_column_reader() is not None
+    def check_columns(band, foreground, background):
+        result = calculate(band, foreground, background)
+        first = old.color_distance(band,foreground.reference) < 44
+        second = old.color_distance(band[::2],background.reference) > 44
+        assert np.array_equal(result[0],first.sum(axis=0)) and np.array_equal(result[1],second.sum(axis=0))
+        counts["column_pairs"] += band.shape[1]
+        counts["column_pixel_tests"] += first.size + second.size
+        return result
+    new.colored_columns = check_columns
     records = {}
     for course in COURSES:
-        counts.update(masks=0,pixels=0)
+        counts.update(masks=0,pixels=0,column_pairs=0,column_pixel_tests=0)
         data = check([old,new],camera(root,course))
         assert data["pictures"]==898 and data["different"]==0, data
         records[course] = {**data, **counts}

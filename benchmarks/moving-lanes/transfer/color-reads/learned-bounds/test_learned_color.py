@@ -1,6 +1,7 @@
 import unittest
 import numpy as np
-from moving_lanes import LearnedColor, color_distance
+from unittest.mock import patch
+from moving_lanes import LearnedColor, color_distance, colored_columns
 
 
 class LearnedColorTests(unittest.TestCase):
@@ -27,3 +28,14 @@ class LearnedColorTests(unittest.TestCase):
         result = sensor.mask(data)
         result[:] = False
         self.assertTrue(sensor.mask(data).all())
+
+    def test_column_counts_include_all_foreground_and_only_alternating_background_rows(self):
+        field = np.arange(11*257*3, dtype=np.int16).reshape(11,257,3) % 256
+        frog = LearnedColor([76,109.5,130])
+        background = LearnedColor([32.5,27,37],outside=True)
+        for band in (field, field[1:10,6:239], field[::2], field[::-1], field[:1]):
+            expected = ((color_distance(band,frog.reference)<44).sum(axis=0),
+                        (color_distance(band[::2],background.reference)>44).sum(axis=0))
+            np.testing.assert_array_equal(colored_columns(band,frog,background),expected)
+            with patch("moving_lanes.rgb_column_reader",return_value=None):
+                np.testing.assert_array_equal(colored_columns(band,frog,background),expected)
