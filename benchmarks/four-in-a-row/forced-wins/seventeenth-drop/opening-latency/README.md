@@ -36,6 +36,8 @@ To check the live result, extract the camera archive and run `python audit.py OR
 
 Both the old default and this revision completed the same four official games on Mac and Ubuntu. All 596 controls and all 596 pictures matched on each host. The public source passed 790 tests and the updated development checkout passed 800. The exact notebook also ran on Kaggle with official competition input as a private CPU save. It executed 26 cells, built six native helpers and wrote the expected placeholder row. [Release](https://github.com/lucronn/sdcp/releases/tag/pictured-disc-opening) · [Mac](mac-stock.json) · [Ubuntu](ubuntu-stock.json) · [Kaggle](kaggle-save.json) · [Release selection](selection.json)
 
+A clean Ubuntu runner then installed the selected download through the normal practice link, rebuilt the notebook and played four fresh 30-second games with one participant. It answered all 596 scheduled turns. The original save files and game logs reproduce the CI report. Downloading the published camera archive also reproduced every number in the external-game report. [Clean installation and games](ubuntu-selected-entry.json) · [Workflow and downloadable receipts](https://github.com/lucronn/sdcp/actions/runs/51573773999)
+
 ## Reproduce
 
 The two notebook and source downloads are pinned in [releases.json](releases.json). Rebuild each notebook from its published source with the usual practice installer. Use the source directories with the appropriate compiled helpers, the pinned organizer kit and the [earlier original camera archive](https://github.com/lucronn/sdcp/releases/download/pictured-winning-disc/earlier-original-games.tar.zst). The first argument below represents the parent winning trial. The second is the faster dispatch trial.
