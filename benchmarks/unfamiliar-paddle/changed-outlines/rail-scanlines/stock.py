@@ -12,6 +12,10 @@ from build import BENCHMARKS, HERE, build
 
 
 def stock(root, kit, candidate, *, saves=False):
+    inputs = json.loads((BENCHMARKS/'submission-output/public-roster/hosted-linux/inputs.json').read_bytes())
+    for name, expected in inputs['files'].items():
+        if sha256((kit/name).read_bytes()).hexdigest() != expected:
+            raise ValueError(f'Public organizer file differs from the pinned kit: {name}')
     root.mkdir(parents=True)
     records = root / 'records'
     book = candidate / 'sdcp-contest.ipynb'
