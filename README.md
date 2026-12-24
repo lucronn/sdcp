@@ -16,6 +16,8 @@ Running practice locally? [Sync your workspace to the selected notebook](benchma
 
 **Choosing a move in four in a row.** The selected notebook reads the board and can prove that a drop forces a win. On the previously drawn game, it picked column 5 on move 17 and won at 7.3 seconds. Its opening now sets up just the reader it uses. Across four fresh rounds it answered all 596 turns. [Watch the opening](https://lucronn.github.io/sdcp/#replay-484c3430b12cb198) · [Watch the winning choice](https://lucronn.github.io/sdcp/#replay-28298e07592258a6) · [Measurements](benchmarks/four-in-a-row/forced-wins/seventeenth-drop/opening-latency/)
 
+**Rechecking a revised player.** After recording one maze, I could give a second notebook every picture, control acknowledgment and game time it would have seen. All 149 moves matched in **2.6–3.3 seconds** on Mac. An independent live run took **48.4 seconds**. On four-in-a-row the check stopped at the first differing move. [Watch both tests](media/practice-demos/recorded-requests/check-two-players.mp4) · [Reproduce the comparisons](benchmarks/submission-output/recorded-requests/)
+
 ## Contest progress
 
 **Kaggle ran the current four-in-a-row player.** Its private CPU notebook loaded the official competition input, ran all 26 cells, built six native helpers and saved the expected placeholder row. The earlier ten-minute practice test used `pictured-column-player`, which finished the full clock in one of four games. [Current hosted save](benchmarks/four-in-a-row/forced-wins/seventeenth-drop/opening-latency/kaggle-save.json) · [Earlier full-length practice clocks](benchmarks/submission-output/kaggle-practice/comparison.json)

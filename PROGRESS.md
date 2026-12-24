@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Rechecking 149 moves in three seconds
+
+A live maze took **48.35 seconds on Mac**. I recorded the exact requests the game sent, then started the earlier notebook twice. It repeated all **149 moves in 2.63 and 3.32 seconds**. On Ubuntu a live game took **88.17 seconds** and both rechecks finished within **4.55 seconds**. These timings include starting and stopping each notebook. [Watch the 16-second comparison](media/practice-demos/recorded-requests/check-two-players.mp4) · [Mac and Ubuntu timings](benchmarks/submission-output/recorded-requests/)
+
+On four-in-a-row the two notebooks agreed through move 16. Replay stopped on move 17 after **1.44 seconds**, with the same picture and the same two choices that I found in separate live games. Giving compression a longer history cut the maze recording from **286.1 MB to 35.4 MB**. Every request byte survived. [Check the first different move](benchmarks/submission-output/recorded-requests/mac-board.json) · [Download the original observations](https://github.com/lucronn/sdcp/releases/tag/recorded-organizer-requests)
+
 ## How long does the first click take?
 
 The four-in-a-row player used to prepare handlers for other games before looking at its board. I moved one check. On 12 fresh starts per version, the first canvas decision went from **38 to 27 ms**. In the three live starts per player, the organizer received the first click in **82.7 ms** with the previous player and **45.1 ms** with the revision, at the median. [Watch the clocks and the game](media/practice-demos/disc-opening/first-click.mp4) · [Code and every recorded launch](benchmarks/four-in-a-row/forced-wins/seventeenth-drop/opening-latency/)

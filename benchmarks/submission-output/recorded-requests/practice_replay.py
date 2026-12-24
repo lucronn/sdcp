@@ -5,6 +5,8 @@ from hashlib import file_digest, sha256
 import json
 import os
 from pathlib import Path
+import shutil
+import subprocess
 import sys
 
 from practice_compare import action, canonical
@@ -21,8 +23,21 @@ def request_stream(folder):
     import pyarrow as pa
 
     with (folder / 'requests.zst').open('xb') as raw:
-        with pa.CompressedOutputStream(raw, 'zstd') as stream:
-            yield stream
+        # A request can carry several megabytes of repeated camera history.
+        # A 64 MiB window can refer to earlier frames across request boundaries.
+        encoder = shutil.which('zstd')
+        if encoder is None:
+            with pa.CompressedOutputStream(raw, 'zstd') as stream:
+                yield stream
+            return
+        with subprocess.Popen([encoder, '-q', '-1', '-T1', '--long=26', '-c'],
+                              stdin=subprocess.PIPE, stdout=raw) as process:
+            try:
+                yield process.stdin
+            finally:
+                process.stdin.close()
+            if process.wait():
+                raise OSError('Zstandard did not finish writing the practice recording')
 
 
 def recording_receipt(folder, games, count):
@@ -37,14 +52,20 @@ def episodes(root):
     order = practice.get('game_order', [practice.get('game')])
     if not order or order != [run['game'] for run in runs] or len(set(order)) != len(order):
         raise ValueError('Incomplete or reordered practice circuit')
+    native = read_json(root / 'gga_run_details.json')['per_game_results']
+    if [entry['game_id'] for entry in native] != order:
+        raise ValueError('Original organizer and practice game order disagree')
     result = []
-    for run in runs:
+    for run, original in zip(runs, native, strict=True):
         game = run['game']
         if not game or Path(game).name != game or game in ('.', '..'):
             raise ValueError('Invalid recorded game')
         relative = Path('.') if len(order) == 1 else Path('games') / game
         if Path(run['evidence_directory']) != relative or (root / relative / 'retry').exists():
             raise ValueError('Retry history is unavailable for ordered replay')
+        if (original['status'] != 'ok' or original['steps'] != run['steps']
+                or original['render_stats'].get('input_timeouts') or run['agent_errors']):
+            raise ValueError('Original notebook request history is incomplete')
         folder = root / relative
         stamp = run.get('request_recording', {})
         if (stamp.get('version') != 1 or stamp.get('games') != order or stamp.get('turns') != run['steps']
@@ -73,15 +94,21 @@ def turns(run, folder):
                 raise ValueError('Invalid recorded request length')
             wire = stream.read(size)
             if len(wire) != size or sha256(wire).hexdigest() != record['sha256']:
-                raise ValueError('Request bytes disagree with the recorded turn')
+                raise ValueError(f'Original request bytes differ at recorded frame {row["frame"]}')
             request = proto.KaggleEvaluationRequest.FromString(wire)
             if request.name != 'predict' or len(request.args) != 1 or request.kwargs:
                 raise ValueError('Expected an original organizer observation request')
-            observation = request.args[0].dict_value.payload_map['observation'].dict_value.payload_map
+            fields = request.args[0].dict_value.payload_map
+            if 'observation' not in fields or 'tools' not in fields:
+                raise ValueError('Missing original observation or tools')
+            observation = fields['observation'].dict_value.payload_map
+            if not {'frame', 'image', 'elapsed_s'}.issubset(observation):
+                raise ValueError('Missing recorded frame, camera or game time')
             frame = observation['frame'].int_value
             jpeg = observation['image'].bytes_value
-            if frame <= last or frame != row['frame'] or not jpeg or sha256(jpeg).hexdigest() != row['image_sha256']:
-                raise ValueError('Turn order, frame or current camera differs from the receipt')
+            if (frame <= last or frame != row['frame'] or observation['elapsed_s'].float_value != row['seconds']
+                    or not jpeg or sha256(jpeg).hexdigest() != row['image_sha256']):
+                raise ValueError(f'Turn order, game clock or camera differs at recorded frame {row["frame"]}')
             if row.get('agent_error'):
                 raise ValueError('The original player failed on a recorded turn')
             last = frame
