@@ -14,6 +14,8 @@ The replay command starts an actual notebook server. It verifies the practice re
 
 The first compression pass used **286.1 MB** for the maze and **11.8 MB** for the board. With a 64 MiB window the same raw request bytes take **35.4 MB and 1.90 MB**. The encoder can refer back to a JPEG that appeared several requests earlier. Both streams restored byte for byte and both compact recordings went through fresh notebook processes. The live writer uses this setting when the Zstandard command is available and can also write using the bundled PyArrow codec. Both formats use the same reader. [Maze byte counts and digests](maze-storage.json) · [Board byte counts and digests](board-storage.json) · [Repacking code](pack.py)
 
+I also ran the compact writer directly in two new 30-second games. It used 35.38 MB for the maze and 1.89 MB for the board. Each matched the original 149 current images and actions. A single notebook process then repeated all 148 requests from a separate two-game circuit. Changing the recorded digest of frame 8 stopped another replay after its first verified turn. An initial three-second circuit was too short for the maze score reader. The successful repeat used 15 seconds per game. [Runtime, failure and source-suite checks](recording-checks.json) · [Fresh Ubuntu restoration without a browser](https://github.com/lucronn/sdcp/actions/runs/51576580838)
+
 ## Run it
 
 Start with the selected [practice source release](https://github.com/lucronn/sdcp/releases/tag/pictured-disc-opening) and the organizer SDK. From this benchmark directory, install the feature beside the extracted practice runner. The existing notebook stays byte-identical.

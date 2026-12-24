@@ -616,6 +616,7 @@ def build(out, metadata, preview_directory=None):
     for name in ("style.css", "tracker.js"):
         shutil.copyfile(SITE / name, out / name)
     shutil.copytree(SITE / "fonts", out / "fonts")
+    shutil.copytree(SITE / "road-test", out / "road-test")
     tracked = set(cmd("git", "ls-files", "-z").rstrip("\0").split("\0"))
     commit = cmd("git", "rev-parse", "HEAD").strip()
     entries = journal()

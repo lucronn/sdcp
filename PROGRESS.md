@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## What did the same GPT model see?
+
+Pick any of the twelve racing turns. The left side shows the original screenshot. The right draws the car, sampled lane stripe, obstacles and pickups from the exact numbers sent to GPT-6.2 Sol. You can open the raw numbers and see both reply times. With a 1.5-second cutoff the same model was on time **2 of 12** times with screenshots and **9 of 12** with SDCP. Each approach won one of four separate live races. [Inspect all twelve paired inputs](https://lucronn.github.io/sdcp/road-test/) · [Turn-by-turn timings](benchmarks/matched-turns.csv) · [Watch the live race](media/same-model-race.mp4)
+
 ## Rechecking 149 moves in three seconds
 
 A live maze took **48.35 seconds on Mac**. I recorded the exact requests the game sent, then started the earlier notebook twice. It repeated all **149 moves in 2.63 and 3.32 seconds**. On Ubuntu a live game took **88.17 seconds** and both rechecks finished within **4.55 seconds**. These timings include starting and stopping each notebook. [Watch the 16-second comparison](media/practice-demos/recorded-requests/check-two-players.mp4) · [Mac and Ubuntu timings](benchmarks/submission-output/recorded-requests/)

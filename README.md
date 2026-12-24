@@ -8,7 +8,7 @@ Running practice locally? [Sync your workspace to the selected notebook](benchma
 
 ## What changed inside SDCP?
 
-**Giving GPT the road measurements.** On the same 12 racing frames, the same GPT model got a valid move back within 1.5 seconds **2 times with screenshots** and **9 times with SDCP**. SDCP measured the car and lane markings locally before calling the model. Each approach won one of the four live races. [Watch the matched-frame comparison](https://github.com/lucronn/sdcp/releases/download/race-comparison/same-model-race.mp4) · [Per-frame timings](benchmarks/matched-turns.csv)
+**Giving GPT the road measurements.** On the same 12 racing frames, the same GPT model got a valid move back within 1.5 seconds **2 times with screenshots** and **9 times with SDCP**. SDCP measured the car and lane markings locally before calling the model. Each approach won one of the four live races. [Inspect all 12 original inputs](https://lucronn.github.io/sdcp/road-test/) · [Watch the matched-frame comparison](https://github.com/lucronn/sdcp/releases/download/race-comparison/same-model-race.mp4) · [Per-frame timings](benchmarks/matched-turns.csv)
 
 **Reading a desktop edit.** The screen already shows the letters around a blinking cursor. SDCP keeps those letters and checks which stroke moved. On 24 edits in two Linux text editors, the same OCR engine found the expected word **18 times** with SDCP and **4 times** when reading the whole selected area. Median local processing fell from **38.7 ms to 3.1 ms**. Six edits still failed. [Watch the same edit side by side](https://lucronn.github.io/sdcp/#replay-eecc411f61779b21) · [Original pixels, code and timings](benchmarks/desktop-demos/first-changed-text/)
 
