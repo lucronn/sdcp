@@ -2,6 +2,14 @@
 
 This private practice notebook runs the selected player against the organizer’s four public games for ten game minutes each. Each game keeps its original wall allowance. The participant receives the same observations and sends replies through the competition’s inference server. An independent observer retains selected pictures after delivery. This is an unscored practice run. [Registered conditions and earlier Linux clocks](https://github.com/lucronn/sdcp/issues/94#issuecomment-8024881813)
 
+## Seeing a game while it runs
+
+The first hosted version showed its browser install in the live log. Subsequent builds also print the game clock, frame number and JPEG digest after the first observation of each game minute. Follow your version with `kaggle kernels logs --follow OWNER/KERNEL/VERSION` and look for `SDCP_OBSERVATION`. Its JPEG and matching turn are kept in the practice output.
+
+In a 65-second Off Line test on Mac, the first receipt arrived 18.0 seconds after launch, **65.4 seconds before the process exited**. The second showed 350 points at one game minute. With and without live reporting, all 324 decisions and camera images matched and both runs reached 378 points. [Minute picture](off-line-at-one-minute.jpg) · [Arrival times and scores](minute-check.json) · [Original game files](minute-evidence.tar.gz)
+
+Run `python3 check_progress.py minute-evidence.tar.gz --check minute-check.json` to match the live records to the original JPEGs, Parquet rows and both move histories.
+
 ## Run it
 
 Install the Kaggle CLI and sign in with an enrolled account. From this directory, stage a new upload and check its metadata before starting the private CPU run.

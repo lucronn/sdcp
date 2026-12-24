@@ -45,6 +45,8 @@ jobs:
       - run: python -m pip install polars==2.2.0
       - name: Check archived and interrupted game accounting
         run: python -m unittest discover -s "$STUDY" -p test_review.py -v
+      - name: Check the live minute receipts against both original Mac games
+        run: python "$STUDY/check_progress.py" "$STUDY/minute-evidence.tar.gz" --check "$STUDY/minute-check.json"
       - name: Compare the exact uploaded cell with the published entrant and runtime files
         run: |
           gh release download "$ARCHIVE" -D "$RUNNER_TEMP/originals" \

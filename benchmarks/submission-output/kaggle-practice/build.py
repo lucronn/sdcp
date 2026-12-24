@@ -60,7 +60,7 @@ from pathlib import Path
         archive.extractall(work / 'source', filter='data')
     if hashlib.sha256((work / 'source/agent.py').read_bytes()).hexdigest() != pins['agent']:
         raise ValueError('Unexpected participant source')
-    subprocess.run([sys.executable, str(work / 'play.py'), str(work), '/kaggle/working'], check=True)
+    subprocess.run([sys.executable, '-u', str(work / 'play.py'), str(work), '/kaggle/working'], check=True)
 """
     notebook = {
         "nbformat": 4, "nbformat_minor": 5,

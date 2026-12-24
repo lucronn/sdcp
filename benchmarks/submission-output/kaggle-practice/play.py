@@ -1,6 +1,8 @@
 """Run the frozen practice entrant with the four original public games on Kaggle."""
 
 from argparse import Namespace
+from contextlib import contextmanager
+from hashlib import sha256
 from importlib.metadata import version
 import json
 import os
@@ -63,9 +65,12 @@ def setup_browser(kit, work):
     return {"playwright": version("playwright"), "chromium": name, "executable_sha256": digest(shell)}
 
 
-def practice(work, kit, proof):
-    from practice_notebook import Observations, practice as play
+@contextmanager
+def record_observations():
+    from practice_notebook import Observations
     original = Observations.record
+    last_minute, attempts = {}, {}
+
     def record(self, log, packet, reply, elapsed_ms):
         original(self, log, packet, reply, elapsed_ms)
         frame = packet["frame"]
@@ -74,21 +79,50 @@ def practice(work, kit, proof):
             folder = self.folder / "camera"
             folder.mkdir(exist_ok=True)
             (folder / f"{frame:05d}.jpg").write_bytes(packet["image"])
+        minute = int(packet["elapsed_s"] // 60)
+        if last_minute.get(self) == minute:
+            return
+        if self not in last_minute:
+            attempts[self.game] = attempts.get(self.game, 0) + 1
+        last_minute[self] = minute
+        name = f"{frame:05d}.jpg"
+        picture = self.folder / ("opening" if packet["elapsed_s"] <= 12 else "camera") / name
+        if not picture.is_file():
+            picture = self.folder / "progress" / name
+            picture.parent.mkdir(exist_ok=True)
+            picture.write_bytes(packet["image"])
+        entry = dict(game=self.game, attempt=attempts[self.game], frame=frame,
+                     seconds=packet["elapsed_s"], image=str(picture.relative_to(self.folder)),
+                     sha256=sha256(packet["image"]).hexdigest())
+        encoded = json.dumps(entry, separators=(",", ":"))
+        with (self.folder / "progress.jsonl").open("a") as stream:
+            stream.write(encoded + "\n")
+        try:
+            print("SDCP_OBSERVATION " + encoded, flush=True)
+        except BrokenPipeError:
+            pass
+
     Observations.record = record
     try:
-        args = Namespace(notebook=work / "entrant.ipynb", output=proof / "circuit", games="all",
-                         minutes=10.0, practice_date=None, practice_seed_salt=None,
-                         hash_frames=True, reuse_tool_catalog=False)
-        play(args, kit)
+        yield
     finally:
         Observations.record = original
+
+
+def practice(work, kit, proof):
+    from practice_notebook import practice as play
+    args = Namespace(notebook=work / "entrant.ipynb", output=proof / "circuit", games="all",
+                     minutes=10.0, practice_date=None, practice_seed_salt=None,
+                     hash_frames=True, reuse_tool_catalog=False)
+    with record_observations():
+        play(args, kit)
 
 
 def main(work, output):
     proof = work / "proof"
     proof.mkdir()
     pins = json.loads((work / "pins.json").read_bytes())
-    result = {"status": "setup", "selected": pins["release"], "notebook": pins["notebook"],
+    result = {"status": "setup", "minute_receipts": True, "selected": pins["release"], "notebook": pins["notebook"],
               "source": pins["source"], "python": platform.python_version(),
               "architecture": platform.machine(), "cpus": len(os.sched_getaffinity(0))}
     started = time.monotonic()

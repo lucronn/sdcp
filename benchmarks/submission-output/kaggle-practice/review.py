@@ -44,8 +44,25 @@ def retained_pictures(folder, turns):
             "pictured_seconds": [sampled[k]["seconds"] for k in sorted(photos)]}
 
 
-def cameras(folder, steps):
-    turns = [json.loads(line) for line in (folder / "turns.jsonl").read_text().splitlines()]
+def verify_progress(folder, turns, game, attempt):
+    expected = {}
+    for turn in turns:
+        expected.setdefault(int(turn["seconds"] // 60), turn)
+    entries = [json.loads(line) for line in (folder / "progress.jsonl").read_text().splitlines()]
+    require(len(entries) == len(expected), "Missing or duplicate minute receipt")
+    for entry, turn in zip(entries, expected.values(), strict=True):
+        require(entry["game"] == game and entry["attempt"] == attempt and entry["frame"] == turn["frame"]
+                and entry["seconds"] == turn["seconds"] and entry["sha256"] == turn["image_sha256"],
+                "Minute receipt differs from its original turn")
+        path = (folder / entry["image"]).resolve()
+        require(path.is_relative_to(folder.resolve()) and path.suffix == ".jpg", "Unexpected minute picture path")
+        require(sha256(path.read_bytes()).hexdigest() == entry["sha256"], "Minute picture digest differs")
+    return entries
+
+
+def cameras(folder, steps, *, turns=None):
+    if turns is None:
+        turns = [json.loads(line) for line in (folder / "turns.jsonl").read_text().splitlines()]
     require(len(turns) == steps, f"{folder.name} has {len(turns)} observations for {steps} callbacks")
     frames = [t["frame"] for t in turns]
     require(frames == sorted(set(frames)), "Duplicate or unordered camera frames")
@@ -164,7 +181,11 @@ def inspect(folder, record, kernel):
                     "Per-game receipt differs from organizer output")
             if receipt["agent_errors"] != 0:
                 problems.append("camera observer recorded a participant error")
-            measurement["camera"] = cameras(game_dir, receipt["steps"])
+            turns = [json.loads(line) for line in (game_dir / "turns.jsonl").read_text().splitlines()]
+            measurement["camera"] = cameras(game_dir, receipt["steps"], turns=turns)
+            if machine.get("minute_receipts") or (game_dir / "progress.jsonl").is_file():
+                attempt = 2 if receipt["evidence_directory"].endswith("/retry") else 1
+                measurement["minute_receipts"] = verify_progress(game_dir, turns, game, attempt)
             measurement["practice_score"] = receipt["practice_score"]
             measurement["rendering"] = receipt["rendering"]
         measurement["qualifies"] = not problems

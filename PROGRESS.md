@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## A picture from the race before it finishes
+
+On a 65-second Mac race, the new practice recorder delivered its first verifiable game update 18 seconds after launch, with 65 seconds of wall time left. The one-minute picture showed 350 points. I ran the same road again with reporting off. All 324 decisions and their camera images matched, and both runs ended at 378 points. [See the one-minute picture](benchmarks/submission-output/kaggle-practice/off-line-at-one-minute.jpg) · [Check the arrival clocks](benchmarks/submission-output/kaggle-practice/minute-check.json) · [Originals from both games](benchmarks/submission-output/kaggle-practice/minute-evidence.tar.gz)
+
 ## Kaggle ran the selected contest notebook
 
 I started a ten-minute test of each public game on Kaggle and on two Linux machines. A fresh Ubuntu runner compared the archived Kaggle upload with the released player. All 26 player cells, 75 runtime files and 102 public file hashes matched. [Public practice notebook](https://github.com/lucronn/sdcp/releases/tag/kaggle-public-games-20261224) · [Independent source check](https://github.com/lucronn/sdcp/actions/runs/51537418669) · [Linux game jobs](https://github.com/lucronn/sdcp/actions/runs/51536432367) · [Game clock updates](https://github.com/lucronn/sdcp/issues/94#issuecomment-8025051507)
