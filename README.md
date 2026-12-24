@@ -14,7 +14,7 @@ Running practice locally? [Sync your workspace to the selected notebook](benchma
 
 ## Contest progress
 
-**Kaggle ran the selected notebook.** The private version loaded the competition data, built all six helpers and wrote the expected submission file. [Hosted result and original file](benchmarks/submission-output/kaggle-save/)
+**Kaggle ran the previous player, `pictured-column-player`.** Its private notebook save loaded the competition data, built all six helpers and wrote the expected placeholder row. In a separate ten-minute practice test on Kaggle, that release finished the full game clock in one of four games. The current Frogger release has its own Mac and Ubuntu checks. [Hosted save and original file](benchmarks/submission-output/kaggle-save/) · [Full-length practice clocks](benchmarks/submission-output/kaggle-practice/comparison.json) · [Current release checks](benchmarks/moving-lanes/transfer/traffic-history/hop-region/)
 
 **The new contest notebook won four in a row in 3.35 seconds.** The previous player skipped every turn. The new player drew against the first computer and won against a second author’s opponent on its eighth disc. It repeated all 596 earlier moves on the four standard games on both Mac and Ubuntu. [Watch both boards](https://lucronn.github.io/sdcp/#replay-d83efdc51f9f6f9f) · [Game records and release checks](benchmarks/four-in-a-row/)
 
