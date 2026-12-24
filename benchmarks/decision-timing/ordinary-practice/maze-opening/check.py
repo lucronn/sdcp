@@ -8,7 +8,7 @@ from statistics import median
 import sys
 from tempfile import TemporaryDirectory
 
-from record import DATES, MAZE, read
+from record import DATES, EARLY_DATES, HERE, MAZE, read
 sys.path.insert(0, str(MAZE))
 from pack_pair import digest, zstd_members
 
@@ -81,13 +81,21 @@ def measure(folder, day, notebook, timed):
     return result, {r["frame"]: (r["image_sha256"],r["tool"],r["params"]) for r in turns}
 
 
-def audit(stage, output):
+def audit(stage, output, *, early_readers=False):
     sys.path[:0] = [str(stage / "source"), str(stage / "kit")]
     notebook = read(MAZE / "release.json")["notebook"]
-    if digest(stage / "sdcp-contest.ipynb") != notebook or read(output / "host.json")["notebook"] != notebook:
+    host = read(output / "host.json")
+    if digest(stage / "sdcp-contest.ipynb") != notebook or host["notebook"] != notebook:
         raise ValueError("Notebook identity disagrees with the host")
+    trial_notebook = notebook
+    if early_readers:
+        trial = read(HERE / "candidate.json")
+        if host.get("candidate") != trial:
+            raise ValueError("The host recorded a different candidate")
+        trial_notebook = trial["notebook"]
     result = {}
-    for board, day in DATES.items():
+    dates = EARLY_DATES if early_readers else DATES
+    for board, day in dates.items():
         manifest = read(output / (board + "-archive.json"))
         archive = output / manifest["asset"]
         if archive.stat().st_size != manifest["bytes"] or digest(archive) != manifest["sha256"]:
@@ -96,16 +104,17 @@ def audit(stage, output):
             folder = Path(tmp)
             with zstd_members(archive) as members:
                 members.extractall(folder, filter="data")
-            ordinary, a = measure(folder / (board+"-released"), day, notebook, False)
-            timed, b = measure(folder / (board+"-trial"), day, notebook, True)
-        if ordinary["seed"] != timed["seed"]:
+            before, a = measure(folder / (board+"-released"), day, notebook, early_readers and board != "july")
+            after, b = measure(folder / (board+"-trial"), day, trial_notebook, not early_readers or board != "july")
+        if before["seed"] != after["seed"]:
             raise ValueError("The two starts used different seeds")
         common = sorted(a.keys() & b.keys())
-        result[board] = {"date": day, "ordinary": ordinary, "timed": timed, "shared_frames": len(common),
+        roles = ("control", "candidate") if early_readers else ("ordinary", "timed")
+        result[board] = {"date": day, roles[0]: before, roles[1]: after, "shared_frames": len(common),
                          "matching_pictures": sum(a[f][0] == b[f][0] for f in common),
                          "matching_actions": sum(a[f][1:] == b[f][1:] for f in common),
                          "first_picture_and_action_match": a.get(4) is not None and a[4] == b.get(4)}
-    return {"notebook": notebook, "host": read(output/"host.json")["os"], "boards": result}
+    return {"notebook": notebook, "host": host["os"], "boards": result}
 
 
 if __name__ == "__main__":
@@ -113,8 +122,9 @@ if __name__ == "__main__":
     parser.add_argument("stage", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--check", action="store_true")
+    parser.add_argument("--early-readers", action="store_true")
     args = parser.parse_args()
-    result = audit(args.stage.resolve(), args.output.resolve())
+    result = audit(args.stage.resolve(), args.output.resolve(), early_readers=args.early_readers)
     path = args.output / "scores-and-clocks.json"
     if args.check:
         if result != read(path):
