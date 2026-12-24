@@ -1,0 +1,5 @@
+# Resize the measured board region
+
+The first revision returned all 298 original controls. It reduced active-play CPU on both boards, but the dashed-grid round saved only 13.35% across the full 30 seconds and missed the registered 20% requirement. Its background cycles among five pictures after the winning drop. During play it had to produce 31 fresh thumbnails in 35 turns.
+
+Keep the complete camera and its established resize grid. Once a board has been located by its pixels, ask the existing bilinear region reader for a rectangle covering its cell samples, including the filter’s neighboring source pixels. On incompatible geometry or a failed crop, resize the whole picture exactly as before. Retain the same maximum of one previous JPEG. Compare the selected release to this follow-up under the same active and whole-round thresholds on both original recordings. Before live play freeze both notebooks. Repeat both original rounds and add the dashed-grid author at a fresh 1100 × 820 viewport. Grade actual drops and visibly confirmed results using the pictures.

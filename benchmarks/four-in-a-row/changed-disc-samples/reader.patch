@@ -1,0 +1,78 @@
+--- a/column_game.py
++++ b/column_game.py
+@@ -278,0 +279,37 @@
++
++
++class DiscSamples:
++    """Keep the exact RGB patches that support the current 42 color readings."""
++
++    def __init__(self, grid):
++        xs, ys = grid
++        self.grid = grid
++        radius = max(1, round((xs[-1] - xs[0]) / 6 * 0.10))
++        offsets = np.arange(-radius, radius + 1)
++        self.rows = np.tile(ys[::-1], len(xs))[:, None, None] + offsets[None, :, None]
++        self.columns = np.repeat(xs, len(ys))[:, None, None] + offsets[None, None, :]
++        self.bounds = (min(xs) - radius, min(ys) - radius,
++                       max(xs) + radius + 1, max(ys) + radius + 1)
++        self.previous = None
++        self.colors = None
++
++    def read(self, image):
++        left, top, right, bottom = self.bounds
++        if not (image.mode == "RGB" and left >= 0 and top >= 0
++                and right <= image.width and bottom <= image.height):
++            self.previous = None
++            self.colors = cell_colors(image, self.grid)
++            return self.colors
++
++        patches = np.asarray(image)[self.rows, self.columns]
++        if self.previous is None:
++            self.colors = np.median(patches, axis=(1, 2)).astype(np.int16)
++        else:
++            changed = np.any(patches != self.previous, axis=(1, 2, 3))
++            if changed.any():
++                # The empty-board calibration can still refer to the old array.
++                colors = self.colors.copy()
++                colors[changed] = np.median(patches[changed], axis=(1, 2))
++                self.colors = colors
++        self.previous = patches
++        return self.colors
+@@ -283,0 +321,3 @@
++        self.samples = None
++        self.picture = None
++        self.thumbnail_size = None
+@@ -296,11 +336,17 @@
+-        image = thumbnail(obs.image, 600)
+-        if self.grid is None:
+-            self.next_scan = obs.elapsed_s + 0.6
+-            grid = board_grid(image, faces)
+-            if grid is None:
+-                return "skip", {}
+-            colors = cell_colors(image, grid)
+-            if np.ptp(colors, axis=0).max() > 32:
+-                return "skip", {}
+-            self.grid, self.empty = grid, colors
+-        colors = cell_colors(image, self.grid)
++        if self.picture is None or obs.image != self.picture:
++            image = thumbnail(obs.image, 600)
++            if self.grid is None:
++                self.next_scan = obs.elapsed_s + 0.6
++                grid = board_grid(image, faces)
++                if grid is None:
++                    return "skip", {}
++                samples = DiscSamples(grid)
++                colors = samples.read(image)
++                if np.ptp(colors, axis=0).max() > 32:
++                    return "skip", {}
++                self.grid, self.empty, self.samples = grid, colors, samples
++            else:
++                self.samples.read(image)
++            self.thumbnail_size = image.size
++            self.picture = obs.image if isinstance(obs.image, bytes) and 0 < len(obs.image) <= 1024 * 1024 else None
++        colors = self.samples.colors
+@@ -353,2 +399,2 @@
+-            "x": round(xs[column] * obs.info["width"] / image.width),
+-            "y": round(ys[-1] * obs.info["height"] / image.height),
++            "x": round(xs[column] * obs.info["width"] / self.thumbnail_size[0]),
++            "y": round(ys[-1] * obs.info["height"] / self.thumbnail_size[1]),
