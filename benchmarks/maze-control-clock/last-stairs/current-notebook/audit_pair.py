@@ -11,9 +11,9 @@ sys.path.insert(0, str(HERE.parent / "two-flowers"))
 from check import compare, first_settled_walls, read, rows_by_frame, shared_score
 
 
-def audit(stages, games, board, *, builds=HERE / "builds.json"):
+def audit(stages, games, board, *, builds=HERE / "builds.json", schedule_file=HERE / "schedule.json"):
     identities = read(builds)
-    schedule = read(HERE / "schedule.json")
+    schedule = read(schedule_file)
     expected = schedule["boards"][board]
     for role, folder in (("release", "released"), ("trial", "trial")):
         path = stages / folder / "sdcp-contest.ipynb"
@@ -32,7 +32,7 @@ def audit(stages, games, board, *, builds=HERE / "builds.json"):
     end = {}
     for role, folder in (("release", old), ("trial", new)):
         practice = read(folder / "practice.json")
-        assert practice["practice_date"] == expected["date"]
+        assert practice["practice_date"] == expected.get("requested_date", expected["date"])
         turns = rows_by_frame(folder)
         walls[role] = first_settled_walls(folder, turns)
         last = max(turns)
@@ -65,13 +65,15 @@ def audit(stages, games, board, *, builds=HERE / "builds.json"):
         and walls["release"]["walls_sha256"] == walls["trial"]["walls_sha256"]
     )
     clean = all(
-        result[k]["clean_delivery"] and result[k]["drawn_game_frames"] == 2400
+        result[k]["clean_delivery"] and result[k]["drawn_game_frames"] == schedule["seconds"] * 20
         for k in ("release", "trial")
     )
     qualifying = bool(
         clean
         and matched_layout
         and result["release"]["seed"] == result["trial"]["seed"]
+        and result["release"]["seed"] == expected.get("seed", result["release"]["seed"])
+        and walls["release"]["walls_sha256"] == expected.get("settled_walls_sha256", walls["release"]["walls_sha256"])
         and result["identical_prefix"]
         and all(
             result[k]["best"] is not None and result[k]["score_reader_differences"] == 0
@@ -100,9 +102,11 @@ if __name__ == "__main__":
     parser.add_argument("board")
     parser.add_argument("output", type=Path)
     parser.add_argument("--builds", type=Path, default=HERE / "builds.json")
+    parser.add_argument("--schedule", type=Path, default=HERE / "schedule.json")
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
-    result = audit(args.stages.resolve(), args.games.resolve(), args.board, builds=args.builds)
+    result = audit(args.stages.resolve(), args.games.resolve(), args.board, builds=args.builds,
+                   schedule_file=args.schedule)
     if args.check:
         assert result == read(args.output)
     else:

@@ -26,11 +26,9 @@ def digest(path):
         return file_digest(f, "sha256").hexdigest()
 
 
-def build(root):
+def build_stair_trial(root):
     released = root / "released"
-    stage(released, notebook_release=read(HERE / "release.json"))
     source = root / "trial/source"
-    ids = read(HERE / "builds.json")
     shutil.copytree(
         released / "source",
         source,
@@ -50,6 +48,16 @@ def build(root):
     subprocess.run(
         [sys.executable, "build_submission.py", book], cwd=source, check=True
     )
+
+
+def build(root, study=HERE):
+    released = root / "released"
+    stage(released, notebook_release=read(HERE / "release.json"))
+    ids = read(study / "builds.json")
+    if study == HERE:
+        build_stair_trial(root)
+    else:
+        stage(root / "trial", notebook_release=read(study / "download.json"))
     for role in ("release", "trial"):
         player = released if role == "release" else root / "trial"
         assert digest(player / "source/agent.py") == ids[role]["agent"]
@@ -62,20 +70,22 @@ def build(root):
         command = (
             "".join(helpers["source"])
             + "\nassert all(results.values()) and set(results) == "
-            + repr(set(read(HERE / "package.json")["native_helpers"]))
+            + repr(set(read(study / "package.json")["native_helpers"]))
         )
         subprocess.run(
             [sys.executable, "-c", command], cwd=player / "source", check=True
         )
 
 
-def execute(root, board):
+def execute(root, board, study=HERE, schedule_file=HERE / "schedule.json", label="linux"):
+    schedule = read(schedule_file)
+    setup = schedule["boards"][board]
     root.mkdir(parents=True)
-    build(root)
-    setup = read(HERE / "schedule.json")["boards"][board]
+    build(root, study)
     games = root / "games"
     games.mkdir()
     exits = {}
+    date = setup.get("requested_date", setup["date"])
     for role in setup["order"]:
         capture = subprocess.run(
             [
@@ -87,9 +97,8 @@ def execute(root, board):
                 "--game",
                 "blarglike",
                 "--minutes",
-                "2",
-                "--practice-date",
-                setup["date"],
+                str(schedule["seconds"] / 60),
+                *(["--practice-date", date] if date else []),
             ],
             check=False,
         )
@@ -108,7 +117,7 @@ def execute(root, board):
             capture.check_returncode()
     dest = root / "evidence"
     dest.mkdir()
-    asset = pack_pair(games, board, dest / ("linux-" + board + ".tar.zst"))
+    asset = pack_pair(games, board, dest / (label + "-" + board + ".tar.zst"))
     (dest / "archive.json").write_text(json.dumps(asset, indent=2) + "\n")
     (dest / "host.json").write_text(
         json.dumps(
@@ -132,6 +141,8 @@ def execute(root, board):
             games,
             board,
             dest / "scores.json",
+            "--builds", study / "builds.json",
+            "--schedule", schedule_file,
         ],
         check=True,
     )
@@ -140,6 +151,9 @@ def execute(root, board):
 if __name__ == "__main__":
     p = ArgumentParser(description=__doc__)
     p.add_argument("root", type=Path)
-    p.add_argument("board", choices=read(HERE / "schedule.json")["boards"])
+    p.add_argument("board")
+    p.add_argument("--study", type=Path, default=HERE)
+    p.add_argument("--schedule", type=Path, default=HERE / "schedule.json")
+    p.add_argument("--label", default="linux")
     a = p.parse_args()
-    execute(a.root.resolve(), a.board)
+    execute(a.root.resolve(), a.board, a.study.resolve(), a.schedule.resolve(), a.label)
