@@ -4,13 +4,12 @@ from hashlib import sha256
 from io import BytesIO
 import json
 from pathlib import Path
-import sys
+from runpy import run_path
 import tarfile
 from urllib.request import urlopen
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parents[1] / "one-new-light"))
-from stage_game import copy_organizer
+copy_organizer = run_path(str(HERE.parents[2] / "moving-lanes/stage.py"))["copy_organizer"]
 
 REVISION = "cf36595154a307ffd4f440702fa54b7e80a455cf"
 JQUERY = "https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"
