@@ -46,14 +46,14 @@ def observations(game):
         yield obs, tools(info["width"], info["height"]), row
 
 
-def setup(role, source, kit):
-    pins = read(HERE / "builds.json")[role]
+def setup(role, source, kit, study):
+    pins = read(study / "builds.json")[role]
     assert digest(source / "agent.py") == pins["agent"] and digest(source / "column_game.py") == pins["reader"]
     sys.path[:0] = [str(source.resolve()), str(kit.resolve())]
 
 
-def timed(role, source, kit, game, profile):
-    setup(role, source, kit)
+def timed(role, source, kit, game, profile, study):
+    setup(role, source, kit, study)
     from agent import Agent
     import column_game
 
@@ -79,21 +79,21 @@ def timed(role, source, kit, game, profile):
         assert control == [row["tool"], row["params"]], (row["frame"], control, row["tool"], row["params"])
         controls.append(control)
         if chosen.tool == "click":
-            clicks.append(len(cpu))
-    last = clicks[-1]
-    return dict(turns=len(cpu), drops=len(clicks), through_last_drop=last, last_drop_seconds=last*.2,
+            clicks.append((len(cpu), obs.elapsed_s))
+    last, seconds = clicks[-1]
+    return dict(turns=len(cpu), drops=len(clicks), through_last_drop=last, last_drop_seconds=seconds,
                 first_ms=cpu[0]/1e6, active_ms=sum(cpu[:last])/1e6, full_ms=sum(cpu)/1e6,
                 controls_sha256=sha256(json.dumps(controls, sort_keys=True).encode()).hexdigest(),
                 search_ms=sum(search_ns)/1e6 if profile else None)
 
 
-def panel(release, trial, kit, cameras, pairs):
+def panel(release, trial, kit, cameras, pairs, study):
     samples = []
     for pair in range(pairs):
         for idx, game in enumerate(GAMES):
             for role in ROLES if (pair+idx) % 2 == 0 else ROLES[::-1]:
                 command = [sys.executable, str(Path(__file__).resolve()), "one", role,
-                           release if role == "release" else trial, kit, cameras / (game+"-trial")]
+                           release if role == "release" else trial, kit, cameras / (game+"-trial"), "--study", study]
                 result = json.loads(subprocess.check_output(command))
                 samples.append(dict(game=game, role=role, pair=pair+1, **result))
     summaries = {}
@@ -111,8 +111,8 @@ def panel(release, trial, kit, cameras, pairs):
                 games=summaries, samples=samples)
 
 
-def audit(source, kit, game):
-    setup("trial", source, kit)
+def audit(source, kit, game, study):
+    setup("trial", source, kit, study)
     import numpy as np
     import agent
     import column_game
@@ -120,12 +120,14 @@ def audit(source, kit, game):
     player = agent.Agent()
     original_thumb = agent.game_thumbnail
     original_median = np.median
-    counts = Counter()
+    original_region = agent.game_thumbnail_region
     step = Counter()
 
     def thumbnail(*args):
         step["decoded"] += 1
-        return original_thumb(*args)
+        result = original_thumb(*args)
+        step["output_pixels"] += result.width * result.height
+        return result
 
     def counted(values, *args, **kwargs):
         axis = kwargs.get("axis")
@@ -135,6 +137,16 @@ def audit(source, kit, game):
             step["medians"] += 1
         return original_median(values, *args, **kwargs)
 
+    def region(jpeg, target, area):
+        result = original_region(jpeg, target, area)
+        if result is not None:
+            complete = original_thumb(jpeg, target[0])
+            assert result.tobytes() == complete.crop(area).tobytes()
+            step["regions"] += 1
+            step["output_pixels"] += result.width * result.height
+        return result
+
+    agent.game_thumbnail_region = region
     agent.game_thumbnail = thumbnail
     previous = None
     rows = []
@@ -155,16 +167,16 @@ def audit(source, kit, game):
                    for x in xs for y in reversed(ys)]
         changed = list(range(42)) if previous is None else [k for k in range(42) if patches[k] != previous[k]]
         assert np.array_equal(board.samples.colors, column_game.cell_colors(im, board.grid))
-        assert (step["decoded"], step["medians"]) == (int(not rows or rows[-1]["jpeg"] != row["image_sha256"]), len(changed))
+        assert (step["decoded"] + step["regions"], step["medians"]) == (int(not rows or rows[-1]["jpeg"] != row["image_sha256"]), len(changed))
         previous = patches
-        counts.update(step)
         rows.append(dict(frame=row["frame"], jpeg=row["image_sha256"], tool=chosen.tool, changed=changed,
                          thumbnail_size=im.size, xs=list(map(int,xs)), ys=list(map(int,ys)), radius=radius,
-                         decoded=step["decoded"], medians=step["medians"]))
+                         decoded=step["decoded"], regions=step["regions"], output_pixels=step["output_pixels"], medians=step["medians"]))
     active = max(i for i, row in enumerate(rows, 1) if row["tool"] == "click")
     def group(group_rows):
         return dict(turns=len(group_rows), exact_colors=42*len(group_rows),
-                    decoded=sum(r["decoded"] for r in group_rows), medians=sum(r["medians"] for r in group_rows))
+                    decoded=sum(r["decoded"] for r in group_rows), regions=sum(r["regions"] for r in group_rows),
+                    output_pixels=sum(r["output_pixels"] for r in group_rows), medians=sum(r["medians"] for r in group_rows))
     return dict(active=group(rows[:active]), full=group(rows), rows=rows)
 
 
@@ -183,11 +195,13 @@ if __name__ == "__main__":
     check = sub.add_parser("audit")
     for name in ("trial","kit","game"):
         check.add_argument(name,type=Path)
+    for child in (one, batch, check):
+        child.add_argument("--study", type=Path, default=HERE)
     args = parser.parse_args()
     if args.command == "one":
-        result = timed(args.role, args.source, args.kit, args.game, args.profile)
+        result = timed(args.role, args.source, args.kit, args.game, args.profile, args.study)
     elif args.command == "panel":
-        result = panel(args.release, args.trial, args.kit, args.cameras, args.pairs)
+        result = panel(args.release, args.trial, args.kit, args.cameras, args.pairs, args.study)
     else:
-        result = audit(args.trial, args.kit, args.game)
+        result = audit(args.trial, args.kit, args.game, args.study)
     print(json.dumps(result, indent=2))
