@@ -10,7 +10,7 @@ import polars as pl
 from trial import HERE
 
 sys.path.insert(0, str(HERE.parent / "headless-mesa"))
-from camera import read_camera
+from camera import read_camera, read_timeline
 
 
 def read(path):
@@ -26,14 +26,17 @@ def rows_by_frame(folder):
         return {row["frame"]: row for row in map(json.loads, stream)}
 
 
-def game(folder, source, identity, seconds):
+def game(folder, source, identity, seconds, picture_scores=None):
     practice = read(folder / "practice.json")
     original, = read(folder / "gga_run_details.json")["per_game_results"]
     row, = pl.read_parquet(folder / "submission.parquet").to_dicts()
     if (practice["source_sha256"] != identity["agent"] or row != practice["gateway_row"]
             or row["score"] != original["normalized_score"]):
         raise ValueError(f"The original game and notebook receipts differ in {folder.name}")
-    scores = read_camera(source, folder, None, expected_notebook=identity["notebook"])
+    if picture_scores is None:
+        scores = read_camera(source, folder, None, expected_notebook=identity["notebook"])
+    else:
+        scores = read_timeline(source, folder, None, picture_scores, expected_notebook=identity["notebook"])
     opening = practice["opening_layout"]
     rows = rows_by_frame(folder)
     if opening is not None and [rows[f]["image_sha256"] for f in opening["frames"]] != opening["images"]:
@@ -78,11 +81,12 @@ def decision(folder, row):
     return result
 
 
-def compare(stock, candidate, before, after, seconds, *, identities=None):
+def compare(stock, candidate, before, after, seconds, *, identities=None, picture_scores=None):
     if identities is None:
         identities = read(HERE / "identity.json")
-    old_rows, old = game(before, stock / "source", identities["release"], seconds)
-    new_rows, new = game(after, candidate / "source", identities["trial"], seconds)
+    scores = {} if picture_scores is None else picture_scores
+    old_rows, old = game(before, stock / "source", identities["release"], seconds, scores.get("release"))
+    new_rows, new = game(after, candidate / "source", identities["trial"], seconds, scores.get("trial"))
     identity_fields = ("seed","pictured_date","opening_walls_sha256")
     if any(old[k] is not None and new[k] is not None and old[k] != new[k] for k in identity_fields):
         raise ValueError("The two players did not receive the same dated maze")

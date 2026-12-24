@@ -11,7 +11,7 @@ sys.path.insert(0, str(HERE.parent / "two-flowers"))
 from check import compare, first_settled_walls, read, rows_by_frame, shared_score
 
 
-def audit(stages, games, board, *, builds=HERE / "builds.json", schedule_file=HERE / "schedule.json"):
+def audit(stages, games, board, *, builds=HERE / "builds.json", schedule_file=HERE / "schedule.json", picture_scores=None):
     identities = read(builds)
     schedule = read(schedule_file)
     expected = schedule["boards"][board]
@@ -27,12 +27,21 @@ def audit(stages, games, board, *, builds=HERE / "builds.json", schedule_file=HE
         new,
         schedule["seconds"],
         identities=identities,
+        picture_scores=picture_scores,
     )
     walls = {}
     end = {}
     for role, folder in (("release", old), ("trial", new)):
         practice = read(folder / "practice.json")
-        assert practice["practice_date"] == expected.get("requested_date", expected["date"])
+        requested_date = expected.get("requested_date", expected["date"])
+        if "practice_date" in practice:
+            assert practice["practice_date"] == requested_date
+        else:
+            # Older organizers had no date argument. Check their retained opening and pinned default seed.
+            opening = practice.get("opening_layout") or {}
+            if (requested_date is not None or expected.get("seed") is None or practice["seed"] != expected["seed"]
+                    or opening.get("pictured_date") != expected["date"]):
+                raise ValueError("A legacy recording does not establish the registered default board")
         turns = rows_by_frame(folder)
         walls[role] = first_settled_walls(folder, turns)
         last = max(turns)

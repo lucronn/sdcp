@@ -5,7 +5,7 @@ on:
       phase:
         type: choice
         description: Play the reserved board or verify the installed package on standard games
-        options: [play, qualify, verify, current, flower-january, flower-linux, flower-stock]
+        options: [play, qualify, verify, current, flower-january, flower-linux, flower-stock, archived-january]
         default: play
 permissions:
   contents: read
@@ -193,7 +193,7 @@ jobs:
           path: ${{ runner.temp }}/stock-compatibility.tar.zst
           if-no-files-found: warn
   verify:
-    if: inputs.phase == 'verify'
+    if: inputs.phase == 'verify' || inputs.phase == 'archived-january'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -205,6 +205,7 @@ jobs:
             /benchmarks/maze-control-clock/headless-mesa/camera.py
             /benchmarks/first-person-maze/opening-bounds/stock-clock/inputs.json
             /benchmarks/flight-closing/verify.py
+            /benchmarks/flight-closing/stock-clock/steering/held-clearance/pack.py
             /benchmarks/submission-output/public-roster/hosted-linux/prepare.py
             /benchmarks/submission-output/public-roster/hosted-linux/inputs.json
             /benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
@@ -216,4 +217,17 @@ jobs:
           python -m pip install -r benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
           pkg-config --exists libjpeg || sudo apt-get install -y libjpeg-dev
       - name: Verify the original wall-limited pair and both confirmed scores
+        if: inputs.phase == 'verify'
         run: python -u benchmarks/maze-control-clock/last-stairs/two-flowers/restore.py "$RUNNER_TEMP/october-originals"
+      - name: Rebuild the original January players and score both cameras from the compressed archive
+        if: inputs.phase == 'archived-january'
+        run: |
+          study=benchmarks/maze-control-clock/last-stairs/current-notebook
+          python -m unittest discover -s "$study" -p test_archive_pictures.py
+          python -u "$study/verify_archived_january.py" "$RUNNER_TEMP/january-originals" --output "$RUNNER_TEMP/january-audit.json"
+      - uses: actions/upload-artifact@v6
+        if: success() && inputs.phase == 'archived-january'
+        with:
+          name: archived-january-audit
+          path: ${{ runner.temp }}/january-audit.json
+          if-no-files-found: error

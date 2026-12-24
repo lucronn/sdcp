@@ -1,6 +1,7 @@
 """Archive the two original cameras and verify the compressed bytes against the source files."""
 
 from argparse import ArgumentParser
+from contextlib import contextmanager
 from hashlib import file_digest
 from pathlib import Path
 import json
@@ -19,6 +20,20 @@ def digest(path):
         return file_digest(source, "sha256").hexdigest()
 
 
+@contextmanager
+def zstd_members(archive):
+    """Read each member in order, including archives too large to expand beside the download."""
+    with subprocess.Popen(["zstd", "-dc", archive], stdout=subprocess.PIPE) as decoder:
+        try:
+            with tarfile.open(fileobj=decoder.stdout, mode="r|") as stream:
+                yield stream
+            decoder.stdout.read()
+        finally:
+            decoder.stdout.close()
+        if decoder.wait():
+            raise ValueError(f"Could not decompress {archive}")
+
+
 def pack_pair(folder, board, output):
     games = [board + "-" + role for role in ("released", "trial")]
     temp = output.with_suffix(".part")
@@ -32,20 +47,15 @@ def pack_pair(folder, board, output):
         for receipt in RECEIPTS:
             expected[name + "/" + receipt] = digest(path / receipt)
     verified = {}
-    with subprocess.Popen(["zstd", "-dc", temp], stdout=subprocess.PIPE) as decoder:
-        with tarfile.open(fileobj=decoder.stdout, mode="r|") as archive:
-            for member in archive:
-                if member.islnk():
-                    actual = verified[member.linkname]
-                else:
-                    assert member.isfile()
-                    actual = file_digest(
-                        archive.extractfile(member), "sha256"
-                    ).hexdigest()
-                assert member.name not in verified and actual == expected[member.name]
-                verified[member.name] = actual
-        decoder.stdout.read()
-        assert decoder.wait() == 0
+    with zstd_members(temp) as archive:
+        for member in archive:
+            if member.islnk():
+                actual = verified[member.linkname]
+            else:
+                assert member.isfile()
+                actual = file_digest(archive.extractfile(member), "sha256").hexdigest()
+            assert member.name not in verified and actual == expected[member.name]
+            verified[member.name] = actual
     assert verified == expected
     if output.exists():
         assert digest(output) == digest(temp)

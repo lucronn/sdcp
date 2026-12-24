@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Checking a ten-minute maze with 22 MB of temporary pictures
+
+I reran the score check on the January recording that originally gave the stair-first player **9,225** to the contest entry’s **9,102**. The verifier read all 2,375 distinct pictures directly from the compressed recording. It kept 55 full pictures on disk to check the opening walls, the first different move and the finish. Temporary picture data fell from **1.11 GB to 22.3 MB**. The complete scorecard matched the earlier one. [Watch the January finish](benchmarks/maze-control-clock/last-stairs/last-five-seconds.mp4#t=0.1) · [Measured storage](benchmarks/maze-control-clock/last-stairs/current-notebook/archived-january-storage.json) · [Run the check](benchmarks/maze-control-clock/last-stairs/current-notebook/#checking-the-original-archives-on-a-small-disk)
+
 ## The maze player took the extra flower and still made the stairs
 
 With five seconds left, the new player counts the steps to a flower and then to the exit. On the October board it kept the flower and matched the current contestant at **300**. On two fresh Mac boards it climbed one floor higher, finishing **408–384 in May** and **442–416 in November**. All three games finished. [Watch the three players side by side](benchmarks/maze-control-clock/last-stairs/current-notebook/flower-then-stairs/three-maze-players.mp4#t=0.1) · [Game-by-game scores](benchmarks/maze-control-clock/last-stairs/current-notebook/flower-then-stairs/mac-results.json)

@@ -25,3 +25,15 @@ The Mac and Ubuntu games returned the same scores on each board. For this table,
 | November | 416 | 442 | Current 416 and stair player 442. Both had 26 nutrients, on floors 16 and 17. |
 
 Each of the 12 games delivered all 599 scheduled decisions and drew all 2,400 frames. On each host the two players received identical pictures and made identical moves before the five-second window. All 12 organizer outputs had an empty raw score and a saved score of 0.0. The stair player won both new boards and missed the required October improvement. The current contest entry stays selected. [Six paired measurements](completed-pairs.json) · [Original archives and hashes](archives.json) · [Native Ubuntu receipts](ubuntu-hosts.json)
+
+## Checking the original archives on a small disk
+
+The ten-minute January archive contains 2,375 distinct JPEGs totalling 1.11 GB. The verifier reads every original, checks its bytes against the recorded digest and reads the visible scoreboard. It writes only the full pictures needed to inspect the opening walls, the first different move and the finish. That took **22,299,690 bytes across 55 pictures**, plus the small organizer receipts. Rebuilding both earlier notebooks and rereading the archive reproduced the full comparison, including the **9,225 and 9,102** scores witnessed on successive decisions. The compressed download is a separate 509 MB. [Original January measurement](archived-january-storage.json) · [Earlier game recordings](../archives.json)
+
+The same check reproduced the public Ubuntu November scorecard while keeping 21.6 MB of its 222.3 MB of distinct picture data on disk. A picture recorded only by one player cannot fill a gap in the other recording. [November measurement](archived-november-storage.json) · [Archive checks](test_archive_pictures.py)
+
+With the practice Python dependencies, native build tools and Zstandard installed, run the following from this directory. It downloads the original camera archive into the supplied cache, rebuilds both published participants and compares its result with the original scorecard.
+
+```sh
+python verify_archived_january.py /tmp/sdcp-january-camera
+```

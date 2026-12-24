@@ -34,6 +34,8 @@ Both notebooks completed 30 seconds in each of the organizer's four stock games 
 
 The ten-minute January pair tests the remaining release condition. GitHub's Mac job ended before a runner started. The replacement uses the local Apple M4, the same two frozen downloads and the same pictured opening, seed and clock requirements. [Registered local pair](https://github.com/lucronn/sdcp/issues/181#issuecomment-8015439817) · [Hosted scheduling failure](https://github.com/lucronn/sdcp/actions/runs/51476283510/job/159077631990)
 
+The local control reached 600 game seconds but missed five decisions after a 983.515 ms reply at 433.4 seconds. The pictures diverged before the deadline rule could act. Both runs are being retained. The registered repeat uses the same downloads and criteria on a dedicated Mac. [Repeat registration](https://github.com/lucronn/sdcp/issues/181#issuecomment-8015679948) · [Repeat job](https://github.com/lucronn/sdcp/actions/runs/51480276992)
+
 ## Storage for repeated practice games
 
 Re-recording the two November players' cameras tested whether the second player's JPEGs could share files with the first. Of its 474 distinct pictures, 455 matched byte for byte. This cut the additional picture data from **214.6 MB to 8.9 MB**, a **95.9% reduction**. All 599 decision images and both final frames were retained. Reading their scores again reproduced the original result. [Measured file sizes](capture-storage.json) · [Reproduce the measurement](capture_storage.py)
