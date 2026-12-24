@@ -6,6 +6,8 @@
 
 Running practice locally? [Sync your workspace to the selected notebook](benchmarks/submission-output/selected-notebook/).
 
+**Opening the image reader before the first maze move.** The wait for the first move was 22% shorter on Mac and 20% shorter on Ubuntu across three timed starts per player. [Watch the comparison](https://lucronn.github.io/sdcp/#replay-8c67781e4250cf78) · [Every measured opening](benchmarks/decision-timing/ordinary-practice/maze-opening/)
+
 **The maze player repeated all 2,999 moves on a second Mac.** It collected one more nutrient with a second left and reached floor 76 on its last move. It also gained a floor on two new practice boards. The current player missed turns in both January comparisons, so I kept the previous contest download. [Watch the January finish](https://lucronn.github.io/sdcp/#replay-8e6ed9a4bf2a7237) · [Game scores and release decision](benchmarks/maze-control-clock/last-stairs/current-notebook/flower-then-stairs/)
 
 **The racer made the same decisions with less CPU time.** Across 4,792 steering decisions, the new reader used 3.1% less CPU time on the Mac and 3.6% less on Ubuntu. [Watch the 27-second comparison](https://lucronn.github.io/sdcp/#replay-d841e361fb3d7164) · [Benchmarks and native races](benchmarks/racing-health/score-strip-shortcut/)

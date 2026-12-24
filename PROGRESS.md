@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Opening the image reader before the first maze move
+
+I moved the image reader’s setup to before the game clock starts. Across three paired maze openings, the first decision was 43% shorter on Mac and 42% shorter on Ubuntu. The full wait for that move was 22% shorter on Mac and 20% shorter on Ubuntu. [Watch the two hosts](benchmarks/decision-timing/ordinary-practice/maze-opening/first-maze-reply.mp4#t=0.1) · [Check the timings](benchmarks/decision-timing/ordinary-practice/maze-opening/result.json)
+
+With the timing recorder switched off, the first reply went from 10.5 to 9.0 ms on Mac and from 30.9 to 26.1 ms on Ubuntu. The change passed the two-host timing test. Cross-game qualification is a separate measurement. [Original cameras and clocks](https://github.com/lucronn/sdcp/releases/tag/maze-opening-clocks) · [Test conditions](benchmarks/decision-timing/ordinary-practice/maze-opening/)
+
 ## The maze player repeated all 2,999 moves on a second Mac
 
 With one second left, the player reached **9,225**. On its last move it took the stairs to floor 76 and the score rose to **9,348**. Two Macs recorded the same picture and move on every one of the **2,999** turns. The replay shows those closing decisions alongside an earlier player that headed straight for the stairs. [Watch the January finish](benchmarks/maze-control-clock/last-stairs/current-notebook/flower-then-stairs/january-final.mp4#t=0.1) · [Compare the two candidate recordings](benchmarks/maze-control-clock/last-stairs/current-notebook/flower-then-stairs/january-repeats.json)

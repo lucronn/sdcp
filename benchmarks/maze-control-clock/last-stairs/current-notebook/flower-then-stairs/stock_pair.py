@@ -22,8 +22,9 @@ def save(path, data):
     path.write_text(json.dumps(data, indent=2, allow_nan=False) + "\n")
 
 
-def measure(evidence):
-    ids = read(HERE / "builds.json")
+def measure(evidence, *, study=HERE):
+    ids = read(study / "builds.json")
+    label = "flower_then_stairs" if study == HERE else "early_reader"
     roles = ("release", "trial")
     reports = {}
     suites = {}
@@ -31,7 +32,8 @@ def measure(evidence):
         test_log = (evidence / (role + "-tests.log")).read_text()
         count = re.search(r"^Ran (\d+) tests? in ", test_log, re.MULTILINE)
         suites[role] = int(count[1]) if count else None
-        assert suites[role] == (759 if role == "release" else 775)
+        expected = 759 if role == "release" else read(study / "package.json")["installed_tests"]
+        assert suites[role] == expected
         assert test_log.rstrip().endswith("OK") and "skipped" not in test_log
         reports[role] = summarize(evidence / role, ids[role]["notebook"],
                                   evidence / "saves" if role == "trial" else None)
@@ -52,18 +54,18 @@ def measure(evidence):
             and not report["missing_frames"] and not report["problems"] and not any(report["errors"].values())
             for report in (before, after)))
         outcomes[name] = {"complete": complete, "matching_controls": match, "matching_pictures": pictures,
-                          "current": before, "flower_then_stairs": after}
-    compatible = all(row["complete"] and (name == "blarglike" or row["matching_controls"] == 149)
+                          "current": before, label: after}
+    compatible = all(row["complete"] and ((study == HERE and name == "blarglike") or row["matching_controls"] == 149)
                      for name, row in outcomes.items())
     return {"suites": suites, "notebooks": {role: ids[role]["notebook"] for role in roles},
             "saves": reports["trial"]["saves"], "games": outcomes, "compatible": compatible}
 
 
-def execute(root, evidence):
+def execute(root, evidence, *, study=HERE):
     root.mkdir(parents=True)
     evidence.mkdir(parents=True)
-    build(root, study=HERE)
-    ids = read(HERE / "builds.json")
+    build(root, study=study)
+    ids = read(study / "builds.json")
     for role, folder in (("release", "released"), ("trial", "trial")):
         stage = root / folder
         with (evidence / (role + "-tests.log")).open("w") as log:
@@ -75,7 +77,7 @@ def execute(root, evidence):
     subprocess.run(["sudo", "install", "-m", "0444", trial / "sdcp-contest.ipynb", "/entry.ipynb"], check=True)
     subprocess.run([sys.executable, BENCH / "four-color-memory/sequences/save_layouts.py", trial,
                     evidence / "saves", "--notebook-sha256", ids["trial"]["notebook"], "--expected-helpers",
-                    *read(HERE / "package.json")["native_helpers"]], check=True)
+                    *read(study / "package.json")["native_helpers"]], check=True)
 
     for role, folder in (("release", "released"), ("trial", "trial")):
         stage = root / folder
@@ -99,7 +101,7 @@ def execute(root, evidence):
         save(evidence / (role+"-stage.json"), read(stage / "stage.json"))
     save(evidence / "host.json", {"os": platform.system(), "machine": platform.machine(),
                                   "run": os.getenv("GITHUB_RUN_ID")})
-    report = measure(evidence)
+    report = measure(evidence, study=study)
     save(evidence / "comparison.json", report)
     print(report["suites"], report["compatible"], flush=True)
 
@@ -108,8 +110,9 @@ if __name__ == "__main__":
     p = ArgumentParser(description=__doc__)
     p.add_argument("evidence", type=Path)
     p.add_argument("--work", type=Path)
+    p.add_argument("--study", type=Path, default=HERE)
     a = p.parse_args()
     if a.work:
-        execute(a.work.resolve(), a.evidence.resolve())
+        execute(a.work.resolve(), a.evidence.resolve(), study=a.study.resolve())
     else:
-        assert measure(a.evidence.resolve()) == read(a.evidence / "comparison.json")
+        assert measure(a.evidence.resolve(), study=a.study.resolve()) == read(a.evidence / "comparison.json")
