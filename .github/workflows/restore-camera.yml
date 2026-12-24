@@ -1,0 +1,48 @@
+name: Restore a published SDCP camera on Linux
+on:
+  workflow_dispatch:
+    inputs:
+      release:
+        description: Release containing the full original-camera archive
+        required: true
+        type: string
+      archive:
+        description: Name of one compact camera asset
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  restore:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /benchmarks/unfamiliar-paddle/play.py
+            /benchmarks/unfamiliar-paddle/camera-storage/
+            /benchmarks/moving-lanes/transfer/decision-clock/release-ending.jpg
+      - name: Install JPEG command-line tools
+        run: command -v jpegtran || (sudo apt-get update -qq && sudo apt-get install -y libjpeg-turbo-progs)
+      - name: Check interrupted writes, mixed JPEGs and unpacking
+        run: python3 -m unittest discover -v -s benchmarks/unfamiliar-paddle/camera-storage
+      - name: Restore all delivered pictures and original manifests from the public asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE: ${{ inputs.release }}
+          ARCHIVE: ${{ inputs.archive }}
+        run: |
+          gh release download "$RELEASE" --pattern "$ARCHIVE" --dir "$RUNNER_TEMP"
+          python3 benchmarks/unfamiliar-paddle/camera-storage/pack.py --unpack "$RUNNER_TEMP/$ARCHIVE" "$RUNNER_TEMP/restored"
+          python3 - "$RUNNER_TEMP/restored" <<'PY'
+          import hashlib, json, pathlib, sys
+          root, = (pathlib.Path(sys.argv[1]) / 'cameras').iterdir()
+          rows = json.loads((root/'pictures.json').read_bytes())
+          turns = [json.loads(line) for line in (root/'turns.jsonl').read_bytes().splitlines()]
+          assert all(turn['image_sha256'] == row['image'] and turn['frame'] == row['frame']
+                     for turn,row in zip(turns,rows,strict=True))
+          print(len(rows), 'recorded decisions and matching original camera references')
+          print('Manifest SHA-256', hashlib.sha256((root/'pictures.json').read_bytes()).hexdigest())
+          PY

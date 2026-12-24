@@ -69,6 +69,7 @@ jobs:
             /benchmarks/submission-output/public-roster/hosted-linux/inputs.json
             /benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
             /benchmarks/unfamiliar-paddle/play.py
+            /benchmarks/unfamiliar-paddle/camera-storage/
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
@@ -83,6 +84,9 @@ jobs:
       - name: Measure the lane reader on the three original color-game cameras
         if: matrix.case == 'motion'
         run: python benchmarks/moving-lanes/transfer/packed-motion/linux.py "$RUNNER_TEMP/crossing" --study "$GITHUB_WORKSPACE/$STUDY_DIR"
+      - name: Install the lossless JPEG transform for complete camera archives
+        if: startsWith(matrix.case, 'clock-')
+        run: command -v jpegtran || (sudo apt-get update -qq && sudo apt-get install -y libjpeg-turbo-progs)
       - name: Play the registered river on its full clock
         if: startsWith(matrix.case, 'clock-')
         env:
@@ -123,10 +127,17 @@ jobs:
             files=(cameras)
           fi
           if [ "${#files[@]}" -eq 0 ]; then exit 0; fi
+          if [[ "$CASE" == clock-* && -f "cameras/${CASE#clock-}/pictures.json" ]] && command -v jpegtran; then
+            if python "$GITHUB_WORKSPACE/benchmarks/unfamiliar-paddle/camera-storage/pack.py" --restart "cameras/${CASE#clock-}" "$RUNNER_TEMP/crossing-$CASE.camera.tar.zst"; then
+              exit 0
+            fi
+            tar --zstd -cf "$RUNNER_TEMP/crossing-$CASE.tar.zst" --exclude='*/notebook' --exclude='*/opening' "${files[@]}"
+            exit 1
+          fi
           tar --zstd -cf "$RUNNER_TEMP/crossing-$CASE.tar.zst" --exclude='*/notebook' --exclude='*/opening' "${files[@]}"
       - uses: actions/upload-artifact@v6
         if: always()
         with:
           name: crossing-${{ matrix.case }}
-          path: ${{ runner.temp }}/crossing-${{ matrix.case }}.tar.zst
+          path: ${{ runner.temp }}/crossing-${{ matrix.case }}*.tar.zst
           if-no-files-found: warn

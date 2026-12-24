@@ -1,11 +1,73 @@
 """Play a saved notebook and archive the original JPEG observations delivered by the gateway."""
 
 import argparse
+from collections import deque
+from concurrent.futures import ThreadPoolExecutor
 from hashlib import sha256
 import json
 import os
 from pathlib import Path
 import sys
+
+
+class PictureRecorder:
+    """Write original JPEGs off the request thread, with at most two queued batches."""
+
+    def __init__(self, output):
+        self.directory = output / "pictures"
+        self.directory.mkdir()
+        self.seen = set()
+        self.history = []
+        self.writer = ThreadPoolExecutor(max_workers=1)
+        self.batches = deque()
+        self.error = None
+
+    def _write(self, batch):
+        for key, jpeg in batch:
+            (self.directory / (key + ".jpg")).write_bytes(jpeg)
+
+    def _wait_oldest(self):
+        try:
+            self.batches.popleft().result()
+        except BaseException as exc:
+            self.error = exc
+            raise
+
+    def observe(self, packet):
+        if self.error is not None:
+            raise self.error
+        if len(self.batches) == 2:
+            self._wait_oldest()
+        new = []
+
+        def remember(jpeg):
+            jpeg = bytes(jpeg)
+            key = sha256(jpeg).hexdigest()
+            if key not in self.seen:
+                self.seen.add(key)
+                new.append((key, jpeg))
+            return key
+
+        recent = [[elapsed, remember(jpg)] for elapsed, jpg in packet["frames"]]
+        key = remember(packet["image"])
+        if new:
+            self.batches.append(self.writer.submit(self._write, new))
+        self.history.append(dict(frame=packet["frame"], seconds=packet["elapsed_s"],
+                                 image=key, recent=recent, held=packet["held"],
+                                 info=packet["info"] if not self.history else None))
+
+    def finish(self):
+        try:
+            if self.error is not None:
+                raise self.error
+            while self.batches:
+                self._wait_oldest()
+        finally:
+            self.writer.shutdown(wait=True)
+        output = self.directory.parent
+        pending = output / "pictures.json.tmp"
+        pending.write_text(json.dumps(self.history, separators=(",", ":")) + "\n")
+        pending.replace(output / "pictures.json")
 
 
 def play(project, kit, notebook, output, game, minutes, day, seed_salt=None, *, published=False, cave_digs=False, profile_decisions=False):
@@ -20,32 +82,17 @@ def play(project, kit, notebook, output, game, minutes, day, seed_salt=None, *, 
     from kaggle_evaluation import gga_gateway
 
     original = gga_gateway.GGAGateway._observation_request
-    pictures = output / "pictures"
-    history = []
-    pending = {}
+    recorder = None
+    new_output = not output.exists()
 
     def observed(gateway, packet, tools):
+        nonlocal recorder
         info = packet["info"]
         if not published:
             assert not {"title", "game_id", "genre"}.intersection(info)
-        recent = []
-        for elapsed, jpg in packet["frames"]:
-            key = sha256(jpg).hexdigest()
-            pending.setdefault(key, bytes(jpg))
-            recent.append([elapsed, key])
-        current = bytes(packet["image"])
-        key = sha256(current).hexdigest()
-        pending.setdefault(key, current)
-        history.append(
-            dict(
-                frame=packet["frame"],
-                seconds=packet["elapsed_s"],
-                image=key,
-                recent=recent,
-                held=packet["held"],
-                info=info if not history else None,
-            )
-        )
+        if recorder is None:
+            recorder = PictureRecorder(output)
+        recorder.observe(packet)
         return original(gateway, packet, tools)
 
     gga_gateway.GGAGateway._observation_request = observed
@@ -64,17 +111,23 @@ def play(project, kit, notebook, output, game, minutes, day, seed_salt=None, *, 
             profile_decisions=profile_decisions,
         )
         practice.practice(args, kit)
+    except FileExistsError as exc:
+        if exc.filename and Path(exc.filename) == output:
+            new_output = False
+        raise
     finally:
         gga_gateway.GGAGateway._observation_request = original
-        if output.is_dir():
-            pictures.mkdir()
-            for key, jpeg in pending.items():
-                (pictures / (key + ".jpg")).write_bytes(jpeg)
-            # Readers can open this manifest as soon as the capture is complete.
-            manifest = output / "pictures.json"
-            pending_manifest = output / "pictures.json.tmp"
-            pending_manifest.write_text(json.dumps(history, separators=(",", ":")) + "\n")
-            pending_manifest.replace(manifest)
+        if recorder is not None:
+            recorder.finish()
+        elif new_output and output.is_dir():
+            # A practice failure before the first picture has an empty camera.
+            # Only the process that created pictures/ may publish its manifest.
+            try:
+                empty = PictureRecorder(output)
+            except FileExistsError:
+                pass
+            else:
+                empty.finish()
 
 
 if __name__ == "__main__":
