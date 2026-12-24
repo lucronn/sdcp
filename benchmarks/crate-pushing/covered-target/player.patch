@@ -1,0 +1,98 @@
+--- a/crate_puzzle.py
++++ b/crate_puzzle.py
+@@ -354,12 +354,41 @@
+         return None
+ 
+ 
++def accepted_arrow(obs, requested):
++    receipt = obs.last_action or {}
++    ran = receipt.get("run_frame")
++    received = receipt.get("received_frame")
++    return (
++        receipt.get("ok") is True
++        and receipt.get("tool") == "press_key"
++        and receipt.get("frame") == obs.frame
++        and type(ran) is int and type(received) is int
++        and requested < ran <= received <= obs.frame
++        and not any(receipt.get(k) for k in ("error", "dropped", "replaced", "notice"))
++    )
++
++
+ class CratePlayer:
+     def __init__(self, keys):
+         self.keys = keys
+         self.last_jpeg = self.picture = None
+         self.walls = WallRegistration()
+         self.layout = self.search = self.route = self.expected = None
++        self.probe = self.probed_room = None
++
++    def uncover(self, board, obs):
++        room = board.stride, board.floor
++        if len(board.goals) + 1 != len(board.boxes) or room == self.probed_room:
++            return "skip", {}
++        # A walk onto a known goal is also reversible, but covers a second mark.
++        choices = [(i, board.player + delta) for i, delta in enumerate(board.directions)
++                   if board.player + delta in board.floor and board.player + delta not in board.boxes]
++        if not choices:
++            return "skip", {}
++        index, destination = min(choices, key=lambda choice: choice[1] in board.goals)
++        self.probed_room = room
++        self.probe = obs.frame, board, destination
++        return "press_key", {"key": self.keys[index]}
+ 
+     def decide(self, obs):
+         wait = ("skip", {})
+@@ -368,16 +397,28 @@
+             self.last_jpeg = obs.image
+         board = self.picture
+         if board is None:
+-            self.route = self.expected = self.search = None
++            self.route = self.expected = self.search = self.probe = None
+             return wait
+         visible = board.goals
++        if self.probe is not None:
++            requested, before, destination = self.probe
++            self.probe = None
++            # All old marks stay visible except one the move may now cover.
++            # The previously hidden mark must actually appear where the player was.
++            if not (accepted_arrow(obs, requested) and board.stride == before.stride
++                    and board.floor == before.floor and board.boxes == before.boxes
++                    and board.player == destination
++                    and visible == (before.goals - {destination}) | {before.player}):
++                return wait
++            visible |= before.goals
+         if self.layout and (board.stride, board.floor) == self.layout[:2]:
+             previous = self.layout[2]
+             if visible <= previous and previous - visible <= {board.player}:
+                 visible = previous
+         if len(visible) != len(board.boxes):
+             self.route = self.expected = self.search = None
+-            return wait
++            return self.uncover(board, obs)
++        self.probed_room = None
+         layout = (board.stride, board.floor, visible)
+         state = board.player, board.boxes
+         if self.layout != layout:
+@@ -385,21 +426,7 @@
+             self.layout = layout
+         if self.expected:
+             frame, wanted, was_push = self.expected
+-            receipt = obs.last_action or {}
+-            ran = receipt.get("run_frame")
+-            received = receipt.get("received_frame")
+-            accepted = (
+-                receipt.get("ok") is True
+-                and receipt.get("tool") == "press_key"
+-                and receipt.get("frame") == obs.frame
+-                and type(ran) is int
+-                and type(received) is int
+-                and frame < ran <= received <= obs.frame
+-                and not any(
+-                    receipt.get(k) for k in ("error", "dropped", "replaced", "notice")
+-                )
+-            )
+-            if state != wanted or not accepted:
++            if state != wanted or not accepted_arrow(obs, frame):
+                 self.route = self.search = None
+             elif was_push:
+                 self.route.pop(0)
