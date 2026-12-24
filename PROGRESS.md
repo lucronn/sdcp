@@ -2,6 +2,14 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## How long does the first click take?
+
+The four-in-a-row player used to prepare handlers for other games before looking at its board. I moved one check. On 12 fresh starts per version, the first canvas decision went from **38 to 27 ms**. In the three live starts per player, the organizer received the first click in **82.7 ms** with the previous player and **45.1 ms** with the revision, at the median. [Watch the clocks and the game](media/practice-demos/disc-opening/first-click.mp4) · [Code and every recorded launch](benchmarks/four-in-a-row/forced-wins/seventeenth-drop/opening-latency/)
+
+The revision won **4 of 4** practice games and answered **596 of 596** scheduled turns. One baseline was interrupted after 21 replies and repeated from the same seed. Its partial timing record is public. [Live results](benchmarks/four-in-a-row/forced-wins/seventeenth-drop/opening-latency/live.json) · [Interrupted baseline](benchmarks/four-in-a-row/forced-wins/seventeenth-drop/opening-latency/interrupted.json)
+
+I selected this notebook after it repeated all 596 stock controls and game pictures on each of Mac and Ubuntu. Both Linux save layouts passed. Kaggle also ran the exact release as a private CPU notebook. [Selected download](https://github.com/lucronn/sdcp/releases/tag/pictured-disc-opening) · [Mac](benchmarks/four-in-a-row/forced-wins/seventeenth-drop/opening-latency/mac-stock.json) · [Ubuntu](benchmarks/four-in-a-row/forced-wins/seventeenth-drop/opening-latency/ubuntu-stock.json) · [Unscored Kaggle save](benchmarks/four-in-a-row/forced-wins/seventeenth-drop/opening-latency/kaggle-save.json)
+
 ## The move that turned a draw into a win
 
 At **3.4 seconds**, two contest notebooks saw the same sixteen discs. The old player clicked column 2 and eventually drew. The revised player spent **52 ms** on its reply and chose column 5, the only move that guaranteed a win. It finished with four dark discs across at **7.3 seconds**. I changed two search limits after studying the earlier draw. [Watch both games, paused at move 17](media/practice-demos/disc-endgames/winning-drop.mp4) · [Camera pictures, code and independent referee](benchmarks/four-in-a-row/forced-wins/seventeenth-drop/)

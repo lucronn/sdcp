@@ -1,8 +1,8 @@
 # Which notebook does practice actually run?
 
-The current practice notebook checks for forced wins and draws on a late four-in-a-row board. Its digest begins with `47760a77a7a5`. It kept the best outcome on all 240 tested endgames and repeated all 596 stock moves on each of two hosts. [Selected release](https://github.com/lucronn/sdcp/releases/tag/pictured-disc-endgames) · [Strategy, live games and qualification](../../four-in-a-row/forced-wins/)
+The current practice notebook starts a four-in-a-row round with its disc reader, then checks for forced wins from 16 visible discs. Its digest begins with `bca3881bd79c`. It won all four qualification rounds and repeated 596 stock-game controls and pictures on each of two hosts. [Selected notebook](https://github.com/lucronn/sdcp/releases/tag/pictured-disc-opening) · [Qualification](../../four-in-a-row/forced-wins/seventeenth-drop/opening-latency/)
 
-This exact release ran as a private Kaggle CPU notebook with the official competition input. All 26 cells matched the installed release and its ordinary save produced the expected Parquet row. [Kaggle save receipt](../../four-in-a-row/forced-wins/kaggle-save.json) · [Saved file](../../four-in-a-row/forced-wins/kaggle-save.parquet)
+This exact release ran as a private Kaggle CPU notebook with the official competition input. All 26 cells matched the installed release and its ordinary save produced the expected Parquet row. [Kaggle save receipt](../../four-in-a-row/forced-wins/seventeenth-drop/opening-latency/kaggle-save.json) · [Saved file](../../four-in-a-row/forced-wins/seventeenth-drop/opening-latency/kaggle-save.parquet)
 
 The original handoff study below compared the Hextris camera release with an older local maze notebook. [Original study release](https://github.com/lucronn/sdcp/releases/tag/exact-puzzle-thumbnail)
 
