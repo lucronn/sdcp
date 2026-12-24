@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Four colors from two strips of the game camera
+
+The old player rebuilt a complete reduced picture to check four pads. I changed it to ask the JPEG decoder for the rows crossing those four points. On the last complete round of the two-minute Hard game it needed **10 of 123 rows**. Across the whole game both notebooks made the same 599 decisions. The old reader rebuilt 492 full thumbnails. The revision needed two, including the one that found the board after it moved. [Watch the rows both players used](media/practice-demos/four-sampled-colors/two-strips.mp4) · [Inspect the source and the measurements](benchmarks/four-color-memory/four-sampled-colors/)
+
+On Ubuntu the two-minute Hard recording used **630 ms of player CPU before and 322 ms after**. The full JPEG still arrives, and the game still runs for two minutes. In a fresh Ubuntu Easy game the organizer’s median wait for a move on changed pictures fell from **6.48 to 4.21 ms**. Both players cleared six Easy rounds and seven Hard rounds on each host. [Ubuntu callback timings](benchmarks/four-color-memory/four-sampled-colors/cpu-ubuntu-hard.json) · [Mac timings](benchmarks/four-color-memory/four-sampled-colors/cpu-mac-hard.json) · [Fresh Ubuntu replies and camera evidence](benchmarks/four-color-memory/four-sampled-colors/fresh-ubuntu.json) · [Issue 213](https://github.com/lucronn/sdcp/issues/213)
+
 ## The player counted a piece of the title
 
 On Ubuntu, the previous player saw five boxes where a memory game had four pads. The fifth box was a piece of the title. I changed the detector to check how much of each box connects to the pixel it will actually sample. The title’s center was background. The upper-left pad had 386 connected pixels. On the same opening the old notebook waited all 149 turns, and the revision cleared **six Easy rounds and seven Hard rounds**. [Inspect all five regions yourself](https://lucronn.github.io/sdcp/pad-reader/) · [Watch both players on the same clock](media/practice-demos/painted-pad-interiors/five-boxes.mp4) · [Read the source and camera results](benchmarks/four-color-memory/flash-format/independent-modes/printed-buttons/first-turn/pad-surfaces/)
