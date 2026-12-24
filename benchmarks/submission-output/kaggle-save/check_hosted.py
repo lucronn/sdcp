@@ -14,7 +14,7 @@ from stage import COMPETITION, METADATA, NAME
 
 
 def cells(book):
-    return [(c["cell_type"], "".join(c["source"])) for c in book["cells"]]
+    return [(c["id"], c["cell_type"], "".join(c["source"])) for c in book["cells"]]
 
 
 def check(api, bundle, version, destination, seconds):

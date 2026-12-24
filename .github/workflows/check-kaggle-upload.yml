@@ -45,6 +45,7 @@ jobs:
           bench=benchmarks/submission-output
           out="$RUNNER_TEMP/kaggle-save"
           python -m pip install -r "$bench/public-roster/owned-reader/arm-linux/requirements.txt" ipykernel nbclient
+          if ! pkg-config --exists libjpeg; then sudo apt-get install -y libjpeg-dev; fi
           sudo install -d -o "$(id -u)" -g "$(id -g)" /kaggle/input/competitions /kaggle/working
           python - <<'PY'
           import json, sys
