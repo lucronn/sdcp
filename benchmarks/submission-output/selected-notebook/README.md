@@ -1,8 +1,8 @@
 # Which notebook does practice actually run?
 
-The current practice notebook starts a four-in-a-row round with its disc reader, then checks for forced wins from 16 visible discs. Its digest begins with `bca3881bd79c`. It won all four qualification rounds and repeated 596 stock-game controls and pictures on each of two hosts. [Selected notebook](https://github.com/lucronn/sdcp/releases/tag/pictured-disc-opening) · [Qualification](../../four-in-a-row/forced-wins/seventeenth-drop/opening-latency/)
+The current practice notebook starts only the game readers it needs. On two independent Ubuntu workers, the organizer received its first Frogger move in 65 ms at the median, down from 123 ms. Both notebooks repeated 596 standard game controls and pictures on each host. The selected digest begins with `5898db14e4b3`. [Selected release](https://github.com/lucronn/sdcp/releases/tag/first-matching-reader) · [Qualification](../../decision-timing/first-matching-reader/)
 
-This exact release ran as a private Kaggle CPU notebook with the official competition input. All 26 cells matched the installed release and its ordinary save produced the expected Parquet row. [Kaggle save receipt](../../four-in-a-row/forced-wins/seventeenth-drop/opening-latency/kaggle-save.json) · [Saved file](../../four-in-a-row/forced-wins/seventeenth-drop/opening-latency/kaggle-save.parquet)
+This release also ran as a private Kaggle CPU notebook with the competition input. All 26 cells matched the published notebook, all six native helpers compiled and the ordinary save produced its expected placeholder. [Kaggle receipt](../../decision-timing/first-matching-reader/kaggle-save.json) · [Saved file](../../decision-timing/first-matching-reader/kaggle-save.parquet)
 
 The original handoff study below compared the Hextris camera release with an older local maze notebook. [Original study release](https://github.com/lucronn/sdcp/releases/tag/exact-puzzle-thumbnail)
 

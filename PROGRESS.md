@@ -8,6 +8,8 @@ The contest player used to spend its first turn loading code for games it wasn鈥
 
 The same change cut the first tic-tac-toe decision from **54 to 13 ms** on Mac and **106 to 31 ms** on Ubuntu. Both versions chose the same first eight moves on all three tested games. [Timing method](benchmarks/decision-timing/first-matching-reader/openings.py) 路 [Mac measurements](benchmarks/decision-timing/first-matching-reader/mac-cpu.json) 路 [Ubuntu measurements](benchmarks/decision-timing/first-matching-reader/ubuntu-cpu.json)
 
+I selected this notebook for contest practice after both versions produced **596 identical decisions** on the four standard games on each host. Kaggle ran the private CPU notebook with the competition input and compiled all six native helpers. [Selected notebook and test evidence](benchmarks/decision-timing/first-matching-reader/selection.json) 路 [Private save receipt](benchmarks/decision-timing/first-matching-reader/kaggle-save.json)
+
 ## The frog missed by two pixels
 
 On March鈥檚 river, the earlier player got **one frog home** and lost at **44.4 seconds**. Checking whether the frog鈥檚 whole body fit the doorway got **all five home in 70.4 seconds**. The player measures the frog and the moving log from the game camera before deciding when to jump. [Watch the changed decision](media/practice-demos/bay-footprint/two-pixels.mp4) 路 [Four paired courses](benchmarks/moving-lanes/transfer/bay-footprint/)
