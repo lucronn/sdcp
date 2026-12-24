@@ -1,0 +1,3 @@
+# Isolate the pickup value in the racing planner
+
+Only the value of collecting a pickup uses the fractional reading. The allowed length of a detour and every other health decision use the selected driver’s ordinary reading. Both notebooks choose all their own moves. Play each for two minutes on Ubuntu road 523103 and independently replay all accepted choices. Retain one paired repeat only if a clock is incomplete. Compare the first changed turn, first-life score, crashes, total points and the ordinary comparison on the same road. This experiment covers one previously seen road. [Full reader study](../fractional-car-health/) · [Planner change](planner.patch)

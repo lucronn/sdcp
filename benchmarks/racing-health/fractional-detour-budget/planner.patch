@@ -1,0 +1,53 @@
+--- a/agent.py
++++ b/agent.py
+@@ -452,0 +453,26 @@
++
++
++def fractional_car_health(image, player, hazards):
++    """Resolve a partially blue boundary row inside the located racer."""
++    if player is None or not 0 < player[2] < 1:
++        return player
++    x, y, _ = player
++    left, top, right, bottom = x - 5, y - 6, x + 6, y + 7
++    if left < 0 or top < 0 or right > image.width or bottom > image.height:
++        return player
++    if hazards.crop((left, top, right, bottom)).getbbox():
++        return player
++    pixels = image.load()
++    total = 0.0
++    for col in range(left, right):
++        r0, g0, b0 = pixels[col, top]
++        r1, g1, b1 = pixels[col, bottom - 1]
++        if not DARK_CAR[max(r0, g0, b0)] or b1 - r1 <= 80:
++            return player
++        dr, dg, db = r1 - r0, g1 - g0, b1 - b0
++        length_squared = dr * dr + dg * dg + db * db
++        for row in range(top, bottom):
++            r, g, b = pixels[col, row]
++            dot = (r - r0) * dr + (g - g0) * dg + (b - b0) * db
++            total += max(0.0, min(1.0, dot / length_squared))
++    return x, y, total / ((right - left) * (bottom - top))
+@@ -709 +735 @@
+-def track_route(line, hazards, pickups, player, cadence, committed_dx, scroll_speed=TRACK_SPEED, *, hit_cost=14, queued_contact=None):
++def track_route(line, hazards, pickups, player, cadence, committed_dx, scroll_speed=TRACK_SPEED, *, hit_cost=14, measured_fill=None, queued_contact=None):
+@@ -732 +758 @@
+-    budget = racing_detour_budget(health)
++    budget = racing_detour_budget(health if measured_fill is None else measured_fill)
+@@ -858 +884 @@
+-def track_course(line, hazards, pickups, player, obs, scroll_speed=TRACK_SPEED, *, hit_cost=15, queued_contact=None, hazard_half_width=8):
++def track_course(line, hazards, pickups, player, obs, scroll_speed=TRACK_SPEED, *, hit_cost=15, measured_fill=None, queued_contact=None, hazard_half_width=8):
+@@ -884 +910 @@
+-    budget = racing_detour_budget(health)
++    budget = racing_detour_budget(health if measured_fill is None else measured_fill)
+@@ -1417,0 +1444,2 @@
++    measured = fractional_car_health(image, player, colors.hazards)
++    measured_fill = measured[2] if measured is not None else None
+@@ -1461 +1489 @@
+-                              hit_cost=hit_cost, queued_contact=contact)
++                              hit_cost=hit_cost, measured_fill=measured_fill, queued_contact=contact)
+@@ -1467 +1495 @@
+-                                 hit_cost=hit_cost, queued_contact=contact, hazard_half_width=9)
++                                 hit_cost=hit_cost, measured_fill=measured_fill, queued_contact=contact, hazard_half_width=9)
+@@ -1484 +1512 @@
+-                             hit_cost=.75 if confirmed_full else 14, queued_contact=contact)
++                             hit_cost=.75 if confirmed_full else 14, measured_fill=measured_fill, queued_contact=contact)
