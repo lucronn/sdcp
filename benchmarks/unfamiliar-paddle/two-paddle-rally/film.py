@@ -42,6 +42,7 @@ def render(root, scores, movie):
         return ImageFont.truetype(str(fonts/("dm-sans-bold.ttf" if heavy else "dm-sans.ttf")), size)
     title, head, text, caption = font(38,True), font(25,True), font(19), font(16)
     game = json.loads(scores.read_bytes())["standard"]
+    intercepts = {r["frame"]:r for r in json.loads((scores.parent/"intercepts.json").read_bytes())}
     cols = []
     for role, heading, x in (("parent","Previous player",26),("trial","Two-paddle player",572)):
         folder = root/("standard-"+role)
@@ -67,6 +68,13 @@ def render(root, scores, movie):
                 assert sha256(path.read_bytes()).hexdigest() == key
                 with Image.open(path) as image:
                     canvas.paste(image.convert("RGB").resize((522,392),Image.Resampling.LANCZOS),(x,147))
+                # Show a target only while that exact camera decision is current.
+                intercept = intercepts.get(tick//4*4, {}) if heading == "Two-paddle player" else {}
+                if "side" in intercept:
+                    px = x+round(522*intercept["horizontal"])
+                    py = 147+round(392*intercept["vertical"])
+                    inward = 1 if intercept["side"] == "left" else -1
+                    draw.polygon([(px,py),(px+inward*11,py-5),(px+inward*11,py+5)],fill="#50ffae")
                 if last and secs-last["t"] < 2.1:
                     word = " returned" if last["kind"]=="return" else " missed"
                     draw.text((x+510,114),last["side"].capitalize()+word,font=caption,anchor="ra",
@@ -79,7 +87,7 @@ def render(root, scores, movie):
                     good = event["kind"]=="return"
                     draw.line((pos,550,pos,565),fill=GREEN if good else RED,width=3)
                 draw.text((x,578),f"Rally  {count}      Longest  {best}      Misses  {passes}",font=head,fill=INK)
-            draw.text((27,624),"A return counts when the camera sees the ball reverse at the paddle.",font=caption,fill=INK)
+            draw.text((27,624),"The green marker shows where the player expects the ball to meet the receiving paddle.",font=caption,fill=INK)
             child.stdin.write(canvas.tobytes())
         child.stdin.close()
         if child.wait():
