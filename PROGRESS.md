@@ -6,6 +6,8 @@
 
 The warehouse player saw four crates and three targets and waited all 30 seconds. I changed it to step off the square it was covering and look again. The fourth target appeared. It solved that board in **6.4 seconds** and two more in **8.0 and 6.2 seconds**. When I removed the target altogether it took one step, saw bare floor and left every crate alone. [Watch what the first step reveals](media/practice-demos/covered-warehouse-target/under-the-player.mp4) · [Inspect the moves, pictures and source](benchmarks/crate-pushing/covered-target/)
 
+I selected the version that changes only the warehouse cell. On two additional boards the previous download made zero moves. The new one won in **10.4 and 9.0 seconds** on both Mac and Ubuntu. All **596** controls and decision-time pictures matched on the four regular games on each host. Kaggle’s private save also completed. [Selected notebook and the qualification results](benchmarks/crate-pushing/covered-target/selection/) · [Download the notebook](https://github.com/lucronn/sdcp/releases/download/covered-warehouse-target/sdcp-contest.ipynb)
+
 ## Replaying the steering the notebook actually saw
 
 I replayed a race through the same notebook. Clearing just the scheduled steering changed 34 of its 149 decisions. Saving the organizer’s queued inputs restored **all 149**. The full eight-game Mac circuit took **371.5 s** live and **5.8 s** to replay all **1,192** controls. [Watch the first steering difference](media/practice-demos/mixed-camera-replay/same-picture-different-steering.mp4) · [Compare both inputs and the timing](benchmarks/mixed-practice-roster/complete-camera/)
