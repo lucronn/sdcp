@@ -1,4 +1,5 @@
 """Keep the camera, controls and organizer receipts used for the independent round count."""
+
 import argparse
 from pathlib import Path
 import tarfile
@@ -9,8 +10,17 @@ def archive(games, case, target):
     files = [folder / "schedule.json"]
     for role in ("release", "trial"):
         game = folder / role
-        files.extend(game / name for name in ("turns.jsonl", "pictures.json", "practice.json",
-                     "gga_run_details.json", "submission.parquet", "notebook/listening.json"))
+        files.extend(
+            game / name
+            for name in (
+                "turns.jsonl",
+                "pictures.json",
+                "practice.json",
+                "gga_run_details.json",
+                "submission.parquet",
+                "notebook/listening.json",
+            )
+        )
         files.extend(sorted((game / "pictures").glob("*.jpg")))
     with tarfile.open(target, "x:xz") as output:
         for path in files:

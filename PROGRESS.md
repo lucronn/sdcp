@@ -4,7 +4,7 @@
 
 ## Answer on the last light
 
-Both Simon players saw the same 84 pictures. When the last pad went dark, the earlier SDCP waited another 400 ms before answering. The revised player had already seen the entire sequence and started clicking. It finished **11 rounds in one minute**, up from **10** on the first Mac board. Round seven came **2.4 seconds earlier**. [Watch the 13-second comparison](media/practice-demos/last-pictured-flash/answer-on-the-last-light.mp4) · [See exactly which pictures, clicks and counters changed](benchmarks/four-color-memory/last-flash/)
+On two fresh Simon boards, the earlier SDCP waited **450 ms** after the last lit picture to start each established round. The revised player saw the last lamp go dark and answered after **50 ms**. Round seven finished **2.4 seconds earlier**. That was enough to complete **11 rounds in a minute instead of 10** on both boards on Mac and Ubuntu. [Watch the first different decision on the familiar board](media/practice-demos/last-pictured-flash/answer-on-the-last-light.mp4) · [Check the camera, click and counter for every round](benchmarks/four-color-memory/last-flash/)
 
 ## What happened between two identical pictures?
 
