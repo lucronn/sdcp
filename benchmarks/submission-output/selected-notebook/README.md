@@ -1,6 +1,6 @@
 # Which notebook does practice actually run?
 
-The current practice notebook starts its picture reader before play and collects a reachable flower before taking the stairs. Its notebook digest begins with `9418d7f8a642`. [Selected release](https://github.com/lucronn/sdcp/releases/tag/maze-flower-before-stairs) · [Maze and standard-game qualification](../../maze-control-clock/last-stairs/current-notebook/flower-then-stairs/early-reader/)
+The current practice notebook also plays four in a row from the game picture. Its digest begins with `5179f24b0d4e`. [Selected release](https://github.com/lucronn/sdcp/releases/tag/pictured-column-player) · [Board and standard-game results](../../four-in-a-row/)
 
 The original handoff study below compared the Hextris camera release with an older local maze notebook. [Original study release](https://github.com/lucronn/sdcp/releases/tag/exact-puzzle-thumbnail)
 
