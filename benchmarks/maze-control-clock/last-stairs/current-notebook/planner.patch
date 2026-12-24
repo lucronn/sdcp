@@ -1,0 +1,74 @@
+--- a/agent.py
++++ b/agent.py
+@@ -2236,6 +2236,60 @@
+         offsets = (-DUNGEON_WIDTH, DUNGEON_WIDTH, -1, 1)
+         return DUNGEON_KEYS[offsets.index(stairs - player)]
+     return None
++
++
++def two_flowers_ahead(cells, passages, player, key, charge, frame_budget, grid):
++    """Look only as far along the original move as we can afford to walk."""
++    flowers = 0
++    for distance in range(1, charge):
++        if (2 * distance + 1) * grid > frame_budget:
++            break
++        player = next((dest for dest, arrow in passages[player] if arrow == key), None)
++        if player is None or cells[player] == '>':
++            break
++        if cells[player] == 'f':
++            flowers += 1
++            if flowers == 2:
++                return True
++    return False
++
++
++def deadline_stair_step(info, cells, player, stairs, hud, proposed):
++    """Bank the next floor when a visible walk fits on the remaining game clock."""
++    remaining = info.get('remaining_s')
++    if (type(remaining) not in (int, float) or not 0 < remaining <= 5
++            or info.get('fps') != 20 or info.get('grid_frames') != 4 or proposed not in DUNGEON_KEYS):
++        return proposed
++    food, floor, charge = (hud.get(k) for k in ('nutrients', 'floor', 'battery'))
++    if (not all(type(v) is int for v in (food, floor, charge)) or not food > floor > 0
++            or hud.get('score') != food * floor or len(cells) != DUNGEON_WIDTH * DUNGEON_HEIGHT
++            or cells.count('@') != 1 or cells.count('>') != 1 or any(c not in '#.@bf>' for c in cells)):
++        return proposed
++    # A flower can occupy its tile after contact. Count walking space from the exit.
++    ground = ''.join(cells).replace('f', '#')
++    routes = dungeon_routes(ground, stairs)
++    if player not in routes:
++        return proposed
++    distance = routes[player][0]
++    # Allow two decisions for each step and one to witness the new score.
++    needed = 2 * distance + 1
++    frame_budget = remaining * info['fps']
++    grid = info['grid_frames']
++    if charge <= distance or frame_budget < needed * grid:
++        return proposed
++    passages = dungeon_passages(tuple(c == '#' for c in cells))
++    shortest = []
++    for tile, key in passages[player]:
++        if key == proposed and cells[tile] == 'f' and frame_budget >= (needed + 2) * grid:
++            return proposed
++        if tile in routes and routes[tile][0] == distance - 1:
++            if key == proposed:
++                return proposed
++            shortest.append(key)
++    if shortest and 2 * floor > food and two_flowers_ahead(
++            cells, passages, player, proposed, charge, frame_budget, grid):
++        return proposed
++    return shortest[0] if shortest else proposed
+
+
+ def bank_retry_stairs(cells, player, stairs, charge, proposed):
+@@ -3521,6 +3575,10 @@
+         crossing_key = self.room_memory.crossings.key()
+         corridor_allowed = not redirected and recalled is None and (crossing_key is None or crossing_key == key)
+         key = crossing_key or recalled or key
++        finish_key = deadline_stair_step(getattr(obs, 'info', None) or {}, pictured_cells, player, stairs, hud, key)
++        if finish_key != key:
++            key = finish_key
++            corridor_allowed = False
+         if key and food is not None and floor is not None:
+             offset = {'ArrowUp': -DUNGEON_WIDTH, 'ArrowDown': DUNGEON_WIDTH,
+                       'ArrowLeft': -1, 'ArrowRight': 1}.get(key)
