@@ -621,6 +621,7 @@ def build(out, metadata, preview_directory=None):
     shutil.copytree(SITE / "editor-test", out / "editor-test")
     shutil.copytree(SITE / "word-history", out / "word-history")
     shutil.copytree(SITE / "change-history", out / "change-history")
+    shutil.copytree(SITE / "pad-reader", out / "pad-reader")
     shutil.copytree(SITE / "appearance-choice", out / "appearance-choice")
     shutil.copytree(SITE / "camera-replay", out / "camera-replay")
     tracked = set(cmd("git", "ls-files", "-z").rstrip("\0").split("\0"))

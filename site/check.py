@@ -103,6 +103,10 @@ def check(root):
     from prepare_road_test import check_published
     check_published(root / 'road-test')
     check_change_history(root / 'change-history')
+    pad_reader = root / "pad-reader"
+    regions = json.loads((pad_reader / "regions.json").read_bytes())
+    assert checksum(pad_reader / "opening.jpg") == regions["opening"]
+    assert all((pad_reader / name).stat().st_size for name in ("mask.png", "inspect.js", "index.html", "style.css"))
     replay = root / 'camera-replay'
     for directory, first in ((replay, 4946), (replay / 'columns', 1), (replay / 'paddle', 1)):
         camera = json.loads((directory / 'camera.json').read_bytes())

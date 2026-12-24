@@ -177,6 +177,20 @@ def check_working_footage(page, base):
     print("Filtered", total, "working recordings and played a fixture recording")
 
 
+def check_pad_reader(page, base):
+    page.goto(base.split("?")[0].rstrip("/")+"/pad-reader/",wait_until="domcontentloaded")
+    page.get_by_role("button",name="Title fragment").wait_for()
+    assert page.locator("#fill").inner_text()=="41 / 170 pixels"
+    assert page.locator("#connected").inner_text()=="0 pixels"
+    page.get_by_role("button",name="Revised reader").click()
+    assert page.locator('.region[data-rejected="true"]').count()==1
+    page.get_by_role("button",name="Upper-left pad").click()
+    assert page.locator("#connected").inner_text()=="386 pixels"
+    page.get_by_role("button",name="Previous reader").click()
+    assert page.locator('.region[data-rejected="true"]').count()==0
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
+
+
 def check(target):
     with serve(target) as base, sync_playwright() as playwright:
         browser = playwright.chromium.launch(channel="chrome")
@@ -212,6 +226,7 @@ def check(target):
             check_working_footage(page, url)
             check_bookmarks(page, url)
             check_selected_demos(page, url)
+            check_pad_reader(page, base)
             assert not requests, requests
             print(f"{width}px: searched the journal and played the feature and {count} latest recordings without requesting the catalog")
             page.close()
