@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The desktop chose the same four points with half the round trips
+
+I asked a Linux VM to point to whichever of two words still looked the same after a selection changed. An image-sending controller and SDCP landed on **the same four pixels** in two different editors. The controller needed eight round trips and received 8,903 bytes of new images. SDCP checked the fresh pixels inside the VM and used four round trips and zero new image bytes. Both had already seen three setup images. [Watch the four measured moves](media/practice-demos/appearance-choice/two-editor-routes.mp4) · [Try the comparison on the original pixels](https://lucronn.github.io/sdcp/appearance-choice/) · [Check the measurements](benchmarks/desktop-demos/appearance-choice/)
+
+Median request-to-return time went from **182 to 168 ms**. One of the four moves was 17 ms slower. Each move used the real Linux pointer. [Per-move results](site/appearance-choice/decisions.json)
+
 ## Waiting 0.20 seconds got the frog home
 
 At 12.2 seconds both players had seen the same 244 pictures. The older player jumped because the frog’s center would fit. Its left edge missed the opening by **8 pixels**. The revised player checked both edges and waited one turn. It landed **11 pixels inside**. Two more camera frames confirmed the bay was occupied. [See the two actual landings](benchmarks/moving-lanes/transfer/departure-window/selection/landing.png) · [Watch the first different move](media/practice-demos/hidden-log/previous-pictures.mp4) · [Frame numbers and measurements](benchmarks/moving-lanes/transfer/departure-window/selection/landing.json)

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which word still matches? · SDCP</title><link rel="stylesheet" href="style.css"></head>
+<body><main>
+<nav><a href="../">← SDCP progress</a><a href="../word-history/">Previous word test</a></nav>
+<header><h1>Which word still matches?</h1>
+<p>Two words were visible in a Linux editor. After a selection changed the screen, the pointer had to land on the word that still looked the same.</p></header>
+<fieldset><legend>Recorded move</legend><div id="choices"></div></fieldset>
+<section class="pictures" aria-label="Compare the original pixels">
+<article><h2>What it remembered</h2><div id="references"></div></article>
+<article><h2>What the editor showed</h2><div id="field"><canvas id="scene" aria-label="Current camera pixels with the recorded landing marked"></canvas></div>
+<p id="result" role="status"></p></article>
+</section>
+<section class="measure"><h2>What crossed the connection</h2>
+<p>Both routes started with three small images. The first sent a fresh crop to the controller to choose the target. SDCP compared the pixels inside the VM and returned its choice.</p>
+<table><thead><tr><th scope="col">This move</th><th scope="col">Image to controller</th><th scope="col">SDCP</th></tr></thead><tbody id="metrics"></tbody></table>
+<label for="route">Inspect the camera from</label> <select id="route"><option value="local">SDCP’s run</option><option value="native">The image-sending run</option></select>
+<p class="note" id="frame"></p></section>
+<footer><a href="decisions.json">Measurements for all four moves</a><a href="https://github.com/lucronn/sdcp/tree/main/benchmarks/desktop-demos/appearance-choice">Reproduce the comparison</a></footer>
+</main><script type="module" src="replay.js"></script></body></html>
