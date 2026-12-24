@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## What happened between two identical screenshots?
+
+The Linux editor showed “orbit” at both checks. In between, it briefly showed “xorbit”. SDCP’s display watcher caught the change and recognized when the original letters came back. All **8 of 8** test selections had identical pixels at both ends. Each had an interruption that the two endpoint pictures missed. The watcher checked the local pixels and sent **192 bytes per reply, zero images**. [Inspect the original editor frames](https://lucronn.github.io/sdcp/word-history/#orbit-436) · [Watch the 16-second comparison](media/practice-demos/desktop-reading-history/between-two-reads.mp4) · [Native code and measurements](benchmarks/desktop-demos/between-two-reads/)
+
+On the shipped dashboard, twelve repeat word checks took **12.88 ms** at the median after setup. Across 20 ordinary dashboard jobs, **0 of 86** image requests fit this small single-word shortcut. [Dashboard timings and eligibility](benchmarks/desktop-demos/between-two-reads/)
+
 ## Can the player move again before the next picture?
 
 On the same July maze, both players collected the battery at **3.85 s**. The release waited for its next picture. The revision checked the accepted key and the visible route, then confirmed each step in the following pictures. It reached the next **five squares 0.20 s earlier** and kept that lead through three floor changes. Both scored **20** in 30 seconds. My first attempt gained the same 0.20 s and gave it back on the second square. [Watch 18 seconds side by side](media/practice-demos/refill-continuation/one-move.mp4) · [Original camera readings and controls](benchmarks/maze-refill-continuation/results.json) · [Code and timing table](benchmarks/maze-refill-continuation/)

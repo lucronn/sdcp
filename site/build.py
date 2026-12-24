@@ -618,6 +618,7 @@ def build(out, metadata, preview_directory=None):
     shutil.copytree(SITE / "fonts", out / "fonts")
     shutil.copytree(SITE / "road-test", out / "road-test")
     shutil.copytree(SITE / "editor-test", out / "editor-test")
+    shutil.copytree(SITE / "word-history", out / "word-history")
     tracked = set(cmd("git", "ls-files", "-z").rstrip("\0").split("\0"))
     commit = cmd("git", "rev-parse", "HEAD").strip()
     entries = journal()
