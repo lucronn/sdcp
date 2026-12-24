@@ -1,10 +1,8 @@
 # Which notebook does practice actually run?
 
-The current practice notebook starts only the game readers it needs. On two independent Ubuntu workers, the organizer received its first Frogger move in 65 ms at the median, down from 123 ms. Both notebooks repeated 596 standard game controls and pictures on each host. The selected digest begins with `5898db14e4b3`. [Selected release](https://github.com/lucronn/sdcp/releases/tag/first-matching-reader) · [Qualification](../../decision-timing/first-matching-reader/)
+The selected notebook checks whether a moving log will carry the frog’s whole body into a bay. In paired games on three previously unseen courses the former player got **2 frogs home** in total and this one got **7**. The SHA-256 of the ordinary download starts with `b17b6bc94a57`. The matching source includes the practice runner that records missed camera updates. [Release](https://github.com/lucronn/sdcp/releases/tag/hidden-log-evidence) · [Qualification and original game receipts](../../moving-lanes/transfer/departure-window/selection/)
 
-This release also ran as a private Kaggle CPU notebook with the competition input. All 26 cells matched the published notebook, all six native helpers compiled and the ordinary save produced its expected placeholder. [Kaggle receipt](../../decision-timing/first-matching-reader/kaggle-save.json) · [Saved file](../../decision-timing/first-matching-reader/kaggle-save.parquet)
-
-The [current practice launcher](../../decision-timing/missed-reply-clocks/#run-it) retains a fixed-size clock for missed camera updates. The same selected notebook runs through it.
+The preceding release started only the game readers it needed. On two Ubuntu workers the first Frogger reply arrived in 65 ms at the median, down from 123 ms. That version also ran as a private Kaggle CPU notebook with the competition input. [Earlier timing qualification](../../decision-timing/first-matching-reader/) · [Private Kaggle receipt for that notebook](../../decision-timing/first-matching-reader/kaggle-save.json)
 
 The original handoff study below compared the Hextris camera release with an older local maze notebook. [Original study release](https://github.com/lucronn/sdcp/releases/tag/exact-puzzle-thumbnail)
 

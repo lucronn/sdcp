@@ -25,6 +25,8 @@ The new jump planner met the registered transfer criterion. Both players receive
 
 On Ubuntu the earlier and revised notebooks each played the four published organizer games independently for 30 seconds. They matched all **596 controls, 596 camera hashes and four pictured scores**. The revised notebook passed 797 tests in the hosted package and both save layouts. The source package with the newer practice runner passed 802 tests on Mac. These runs qualify the downloadable practice candidate. Ranked performance remains unmeasured. [Ubuntu comparison](ubuntu-stock.json) · [Hosted run](https://github.com/lucronn/sdcp/actions/runs/51612320533) · [Raw Linux receipts](https://github.com/lucronn/sdcp/releases/download/hidden-log-evidence/ubuntu-stock-receipts.tar.zst)
 
+The revised player is now the selected practice download. The Mac pair also matched all 596 controls and camera hashes. [See the first different landing and both release checks](selection/)
+
 ### How much of the hidden edge was right?
 
 On three fresh courses, I covered 18 consecutive readings in each of **1,372 visible patches**. The original readings were kept for scoring. Across all 24,696 samples the history reader reported 24,106, got all 24,106 right and left 590 unknown. Of the **255 patches that actually contained an edge**, it reported **4,079 of 4,590 samples** correctly and left 511 unknown. The old rule missed all 2,234 foreground samples in those edge patches. The new reader recovered 1,978 of them. These are foreground and background labels already extracted from the pictures. [All three courses and coverage](strips.json) · [Every concealed reference and both answers](strips.windows.json.gz) · [Independent recount](verify.py)

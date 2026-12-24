@@ -2,7 +2,7 @@
 
 [Open the progress tracker](https://lucronn.github.io/sdcp/) · [Watch a demo](https://lucronn.github.io/sdcp/#demos) · [Latest milestone](https://lucronn.github.io/sdcp/#latest) · [Latest replay](https://lucronn.github.io/sdcp/#latest-replay) · [Browse all replays](https://lucronn.github.io/sdcp/#replays) · [Follow milestone updates (Atom)](https://github.com/lucronn/sdcp/commits/main/PROGRESS.md.atom)
 
-[Watch one contest notebook play all four public games](https://lucronn.github.io/sdcp/#milestone-one-notebook-four-public-games) · [Download the selected contest notebook](https://github.com/lucronn/sdcp/releases/download/first-matching-reader/sdcp-contest.ipynb) · [Current release qualification](benchmarks/decision-timing/first-matching-reader/) · [Earlier full-length practice results](benchmarks/racing-health/next-program-clearance/stock-clock/) · [Notebook releases](https://github.com/lucronn/sdcp/releases)
+[Watch one contest notebook play all four public games](https://lucronn.github.io/sdcp/#milestone-one-notebook-four-public-games) · [Download the selected contest notebook](https://github.com/lucronn/sdcp/releases/download/hidden-log-evidence/sdcp-contest.ipynb) · [Current release qualification](benchmarks/moving-lanes/transfer/departure-window/selection/) · [Earlier full-length practice results](benchmarks/racing-health/next-program-clearance/stock-clock/) · [Notebook releases](https://github.com/lucronn/sdcp/releases)
 
 Running practice locally? [Sync your workspace to the selected notebook](benchmarks/submission-output/selected-notebook/). [Get the practice runner that records missed updates](benchmarks/decision-timing/missed-reply-clocks/#run-it).
 
@@ -24,7 +24,9 @@ Running practice locally? [Sync your workspace to the selected notebook](benchma
 
 ## Contest progress
 
-**Kaggle ran the selected contest player.** Its first Frogger reply took 65 ms at the median across two Ubuntu workers. Its private Kaggle CPU save loaded the competition input, ran all 26 cells and compiled all six native helpers. The earlier ten-minute practice test used `pictured-column-player`. [Current hosted save](benchmarks/decision-timing/first-matching-reader/kaggle-save.json) · [Earlier full-length practice clocks](benchmarks/submission-output/kaggle-practice/comparison.json)
+**The selected player checks whether the whole frog will fit.** At 12.2 seconds on a fresh river, both notebooks had seen the same 244 pictures. The old player jumped. The old frog missed by eight pixels. The new one waited 0.20 seconds and cleared the wall by eleven. On three fresh courses, frogs home went from **0 to 2**, **1 to 1** and **1 to 4**. [See the two landings](benchmarks/moving-lanes/transfer/departure-window/selection/landing.png) · [Watch the first different move](https://lucronn.github.io/sdcp/#replay-fc8ff1db53b8aea0) · [Compare the two players](benchmarks/moving-lanes/transfer/departure-window/selection/)
+
+**Kaggle ran the preceding practice release.** Its first Frogger reply took 65 ms at the median across two Ubuntu workers. Its private Kaggle CPU save loaded the competition input, ran all 26 cells and compiled all six native helpers. The earlier ten-minute practice test used `pictured-column-player`. [Hosted save for that release](benchmarks/decision-timing/first-matching-reader/kaggle-save.json) · [Earlier full-length practice clocks](benchmarks/submission-output/kaggle-practice/comparison.json)
 
 **The new contest notebook won four in a row in 3.35 seconds.** The previous player skipped every turn. The new player drew against the first computer and won against a second author’s opponent on its eighth disc. It repeated all 596 earlier moves on the four standard games on both Mac and Ubuntu. [Watch both boards](https://lucronn.github.io/sdcp/#replay-d83efdc51f9f6f9f) · [Game records and release checks](benchmarks/four-in-a-row/)
 

@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Waiting 0.20 seconds got the frog home
+
+At 12.2 seconds both players had seen the same 244 pictures. The older player jumped because the frog’s center would fit. Its left edge missed the opening by **8 pixels**. The revised player checked both edges and waited one turn. It landed **11 pixels inside**. Two more camera frames confirmed the bay was occupied. [See the two actual landings](benchmarks/moving-lanes/transfer/departure-window/selection/landing.png) · [Watch the first different move](media/practice-demos/hidden-log/previous-pictures.mp4) · [Frame numbers and measurements](benchmarks/moving-lanes/transfer/departure-window/selection/landing.json)
+
+I selected this player for contest practice. Across three previously unseen courses the old notebook got **2 frogs home** and the new one got **7**. On the four standard games each notebook made the same 596 moves and saw the same 596 pictures, on Mac and separately on Ubuntu. Each standard game ran for 30 seconds. [Download the selected notebook](https://github.com/lucronn/sdcp/releases/download/hidden-log-evidence/sdcp-contest.ipynb) · [Check the games and rebuild the release](benchmarks/moving-lanes/transfer/departure-window/selection/)
+
 ## Where the log ends under the frog
 
 The frog covered the end of the log it was riding. I lined up four earlier pictures and recovered 16 of the 18 hidden columns. Then I covered **1,372 visible patches** on three fresh courses to check the reader against the originals. It reported **24,106 correct samples**, left 590 unknown and made zero incorrect calls. The same reader struggled with scrolling desktop text. Only one moving patch qualified there. Three of its five reported ink samples were wrong. [Watch the 21-second comparison](media/practice-demos/hidden-log/previous-pictures.mp4) · [Inspect the measurements and desktop failure](benchmarks/moving-lanes/transfer/departure-window/)
