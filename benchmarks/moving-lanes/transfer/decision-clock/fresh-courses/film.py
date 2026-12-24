@@ -13,9 +13,11 @@ from PIL import Image, ImageDraw
 HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE.parent))
 from film import camera, text, PAPER, INK, BASE, TRIAL
+from measure import bay_bounds
 
 
 def show(root, results, output):
+    forecasts=json.loads((HERE/'forecasts.json').read_bytes())
     output.parent.mkdir(parents=True,exist_ok=True)
     command=['ffmpeg','-hide_banner','-loglevel','error','-y','-f','rawvideo','-pix_fmt','rgb24',
              '-s','1280x720','-r','20','-i','-','-an','-c:v','libx264','-crf','19',
@@ -27,6 +29,14 @@ def show(root, results, output):
                 proc.stdin.write(data)
         for name,case in results['courses'].items():
             sources={role:camera(root/name/'cameras'/role) for role in ('release','trial')}
+            forecast=forecasts.get(name)
+            if forecast:
+                bay,=forecast['predicted_bays']
+                assert forecast['next_confirmed_bays']==[bay]
+                directory,photos,_=sources['trial']
+                bounds=bay_bounds((directory/(photos[min(photos)]+'.jpg')).read_bytes())
+                observed=forecast['next_frame']
+                delay=forecast['predicted_seconds_from_decision']
             frames={role:sorted(cam[1]) for role,cam in sources.items()}
             moves={role:sorted(cam[2]) for role,cam in sources.items()}
             diff=case['comparison']['first_difference']
@@ -50,6 +60,10 @@ def show(root, results, output):
                     if index<0: continue
                     native=frames[role][index]
                     page.paste(photo(role,native),(x,157))
+                    if forecast and role=='trial' and not final and tick>=anchor:
+                        left,right=bounds[bay-1]
+                        draw.rectangle((x+round(left*560/920)-3,157+8,
+                                        x+round(right*560/920)+3,157+33),outline=TRIAL,width=3)
                     text(draw,x,123,label,24,color,True)
                     if final:
                         n=len(case[role]['occupied_bays'])
@@ -60,7 +74,13 @@ def show(root, results, output):
                         line=f'{native/20:.2f} s   ·   {key}'
                     text(draw,x,633,line,25,color,True)
                 if final:
-                    caption='Last delivered pictures of both games'
+                    caption='Last delivered pictures of both games.'
+                    if not case['comparison']['all_pictures_through_decision']:
+                        caption+=' The January release missed the 0.40 s observation.'
+                elif forecast and tick>=observed:
+                    caption=f'The camera confirms bay {bay} after {forecast["observed_seconds_from_decision"]:.2f} s.'
+                elif forecast and tick>=anchor:
+                    caption=f'Starting with a wait, the trial projects bay {bay} in {delay:.2f} s.'
                 elif diff and not case['comparison']['all_pictures_through_decision']:
                     missing=case['comparison']['missing_decision_frames']
                     role=next(r for r in ('release','trial') if missing[r])
@@ -76,8 +96,11 @@ def show(root, results, output):
             for tick in range(max(1,anchor-24),anchor):
                 write(scene(tick))
             write(scene(anchor),34)
-            for tick in range(anchor+1,min(anchor+26,max(frames['trial'])+1)):
+            through=observed+7 if forecast else anchor+25
+            for tick in range(anchor+1,min(through+1,max(frames['trial'])+1)):
                 write(scene(tick))
+                if forecast and tick==observed:
+                    write(scene(tick),31)
             write(scene(0,True),52)
         page=Image.new('RGB',(1280,720),PAPER)
         draw=ImageDraw.Draw(page)

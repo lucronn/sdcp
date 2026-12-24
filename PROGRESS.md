@@ -16,6 +16,8 @@ Using repeatable JPEG blocks cut two ten-minute replay downloads from **1.08 GB 
 
 On February’s course, both players received the same **764 pictures** before the release jumped and the revision waited. The release got **3 frogs home** and lost. The revision got **all 5** and won at **167.8 seconds**. On March’s course both got **1 frog home** and made all **2,999 moves** identically. [Watch all three courses side by side](media/practice-demos/fresh-river-courses/three-rivers.mp4) · [Inspect the first different moves](benchmarks/moving-lanes/transfer/decision-clock/fresh-courses/results.json)
 
+What did the player expect that wait to buy? Stopping its replay at the decision, it projected the rightmost bay **0.60 seconds** ahead. The live camera confirmed that bay **0.60 seconds later**. Its January projection also matched the next visible landing, in the fourth bay **1.40 seconds** later. [Predicted and actual landing times](benchmarks/moving-lanes/transfer/decision-clock/fresh-courses/forecasts.json)
+
 January ended **0 against 5**, but the released player missed an observation at 0.40 seconds. I kept that first attempt and registered a repeat before replaying either notebook. All six original games ran for ten minutes on independent Ubuntu workers. [Original endings, camera downloads and repeat conditions](benchmarks/moving-lanes/transfer/decision-clock/fresh-courses/)
 
 ## What happened between two identical screenshots?

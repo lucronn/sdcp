@@ -25,10 +25,10 @@ def read(game,key,engine):
     return dict(jpeg=key,text=value,confidence=confidence,white_pixels=pixels.histogram()[255])
 
 
-def confirm(root,model):
+def confirm(root,model,courses=('january','february','march')):
     result={}
     with tesserocr.PyTessBaseAPI(path=str(model),lang='eng',psm=tesserocr.PSM.SINGLE_LINE) as engine:
-        for course in ('january','february','march'):
+        for course in courses:
             pair={}
             for role in ('release','trial'):
                 game=root/course/'cameras'/role
@@ -54,5 +54,6 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     for name in ('games','model','output'):
         parser.add_argument(name,type=Path)
+    parser.add_argument('--courses',nargs='+',default=['january','february','march'])
     args=parser.parse_args()
-    args.output.write_text(json.dumps(confirm(args.games,args.model),indent=2)+'\n')
+    args.output.write_text(json.dumps(confirm(args.games,args.model,args.courses),indent=2)+'\n')
