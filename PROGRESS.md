@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The move that turned a draw into a win
+
+At **3.4 seconds**, two contest notebooks saw the same sixteen discs. The old player clicked column 2 and eventually drew. The revised player spent **52 ms** on its reply and chose column 5, the only move that guaranteed a win. It finished with four dark discs across at **7.3 seconds**. I changed two search limits after studying the earlier draw. [Watch both games, paused at move 17](media/practice-demos/disc-endgames/winning-drop.mp4) · [Camera pictures, code and independent referee](benchmarks/four-in-a-row/forced-wins/seventeenth-drop/)
+
+Both versions also beat a second author's opponent and found the best first move on all 288 endgames. In the first comparison the old player missed one scheduled turn against the second opponent. The revised player answered all 149 turns in each game. [All four first attempts](benchmarks/four-in-a-row/forced-wins/seventeenth-drop/live.json) · [Registered timing repeat](benchmarks/four-in-a-row/forced-wins/seventeenth-drop/repeat.md)
+
 ## Finding the win nine drops ahead
 
 I gave both four-in-a-row players 240 legal endgames. The previous player kept the best available result on **227**. The revised player kept it on **all 240**. On one board the old move allowed a draw. The new move guaranteed a win within nine drops, even with the best defense. Two separate referees can replay every legal choice. [Watch the 19-second side-by-side](media/practice-demos/disc-endgames/forced-win.mp4) · [Boards, source and reproduction](benchmarks/four-in-a-row/forced-wins/)
