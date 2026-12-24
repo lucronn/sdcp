@@ -1,0 +1,111 @@
+--- a/practice_notebook.py
++++ b/practice_notebook.py
+@@ -378,7 +378,7 @@
+     return {**observation, 'info': public_info}
+ 
+ 
+-def run_games(port, games, *, withhold_game_labels=False, timings=None, profile_session=None, hash_frames=False, cave_digs=False, maze_motion=False, reuse_tool_catalog=False, profile_rendering=False, gap_pictures=None):
++def run_games(port, games, *, withhold_game_labels=False, timings=None, profile_session=None, hash_frames=False, cave_digs=False, maze_motion=False, reuse_tool_catalog=False, profile_rendering=False, gap_pictures=None, comparison=None):
+     from kaggle_evaluation import gga_gateway
+     from kaggle_evaluation.core import relay
+ 
+@@ -433,7 +433,12 @@
+             return request
+ 
+         def predict(self, *args, **kwargs):
+-            reply = super().predict(*args, **kwargs)
++            try:
++                reply = super().predict(*args, **kwargs)
++            except Exception as error:
++                if comparison is not None and getattr(self, 'pending_observation', None) is not None:
++                    comparison.stop_at(self.current_observer.game, self.pending_observation['frame'], 'driver_transport_error', str(error))
++                raise
+             if getattr(self, 'pending_observation', None) is not None:
+                 if profile_session is None:
+                     elapsed_ms = 1000 * (time.perf_counter() - self.started)
+@@ -442,6 +447,8 @@
+                     clock['reply_ns'] = time.perf_counter_ns()
+                     elapsed_ms = (clock['reply_ns'] - clock['request_start_ns']) / 1_000_000
+                 self.current_observer.receive(self.pending_observation, reply, elapsed_ms)
++                if comparison is not None:
++                    comparison.observe(self.current_observer.game, self.pending_observation, args[0], reply)
+                 self.pending_observation = None
+             return reply
+ 
+@@ -483,11 +490,30 @@
+     return server['port'], server['notebook_sha256']
+ 
+ 
++@contextmanager
++def notebook_process(command, folder, env):
++    with (folder/'server.log').open('w') as log:
++        proc = subprocess.Popen(command, cwd=folder, env=env, stdout=log, stderr=subprocess.STDOUT)
++        try:
++            yield wait_for_server(proc, folder)
++        finally:
++            if proc.poll() is None:
++                proc.terminate()
++                try:
++                    proc.wait(timeout=10)
++                except subprocess.TimeoutExpired:
++                    proc.kill()
++                    proc.wait()
++
++
+ def practice(args, official, *, racing_layout=None):
+     import polars as pl
+     from submission_output import classify
+ 
+     notebook = args.notebook.resolve()
++    secondary = getattr(args, 'compare_notebook', None)
++    if secondary is not None:
++        secondary = secondary.resolve()
+     output = args.output.resolve()
+     registry = read_json(official / 'games.json')['games']
+     games = list(registry) if args.games == 'all' else [name.strip() for name in args.games.split(',')]
+@@ -529,12 +555,17 @@
+     command = [sys.executable, str(Path(__file__).resolve()), serve_mode, str(notebook)]
+     if profile_gc:
+         command.append('--profile-gc')
+-    with (server_dir / 'server.log').open('w') as log:
+-        proc = subprocess.Popen(command, cwd=server_dir, env=env, stdout=log, stderr=subprocess.STDOUT)
+-        try:
+-            port, notebook_hash = wait_for_server(proc, server_dir)
++    with notebook_process(command, server_dir, env) as (port, notebook_hash):
++        paired = nullcontext()
++        if secondary is not None:
++            from practice_compare import compare_server
++            paired = compare_server(output/'comparison', env, notebook_hash, notebook_process,
++                                    [sys.executable, str(Path(__file__).resolve()), '--serve', str(secondary)])
++        with paired as comparison:
+             timing_log = nullcontext()
+             client_options = {'reuse_tool_catalog': True} if getattr(args, 'reuse_tool_catalog', False) else {}
++            if comparison is not None:
++                client_options['comparison'] = comparison
+             if getattr(args, 'withhold_game_labels', False):
+                 client_options['withhold_game_labels'] = True
+             if gap_pictures is not None:
+@@ -554,14 +585,6 @@
+                 observers = run_games(port, games, timings=timings, hash_frames=getattr(args, 'hash_frames', False),
+                                       cave_digs=getattr(args, 'cave_digs', False),
+                                       maze_motion=getattr(args, 'maze_motion', False), **client_options)
+-        finally:
+-            if proc.poll() is None:
+-                proc.terminate()
+-                try:
+-                    proc.wait(timeout=10)
+-                except subprocess.TimeoutExpired:
+-                    proc.kill()
+-                    proc.wait()
+     if gap_pictures is not None:
+         write_json(output/'gap-pictures.json', gap_pictures.summary())
+     details = read_json('gga_run_details.json')
+@@ -908,6 +931,8 @@
+                             help='Keep the two delivered JPEGs around a missed turn within this run-wide byte budget.')
+         parser.add_argument('--hash-frames', action='store_true',
+                             help='Record the SHA-256 and size of every delivered JPEG for replay comparison.')
++        parser.add_argument('--compare-notebook', type=Path, metavar='SECOND.ipynb',
++                            help='Send the same live requests to a second notebook and record its first different action.')
+         parser.add_argument('--link-opening-frames', action='store_true',
+                             help='After play, hard-link identical opening JPEGs within each attempt. '
+                                  'Replace a linked file to edit a single frame independently.')
