@@ -5,8 +5,8 @@ on:
       notebook:
         description: Released notebook to rebuild and play
         type: choice
-        options: [original, responsive-minefield, faster-first-maze-picture, next-contact-racer, pictured-column-player]
-        default: original
+        options: [selected, original, responsive-minefield, faster-first-maze-picture, next-contact-racer, pictured-column-player]
+        default: selected
   push:
     paths: &evidence
       - 'benchmarks/submission-output/public-roster/hosted-linux/**'
@@ -16,6 +16,8 @@ on:
       - 'benchmarks/submission-output/public-roster/games.json'
       - 'benchmarks/submission-output/submission_output.py'
       - 'benchmarks/racing-health/car-ink-bounds/stock-linux/clock_budget.py'
+      - 'benchmarks/racing-health/car-ink-bounds/stock-linux/observe.py'
+      - 'benchmarks/submission-output/sync_notebook.py'
       - '.github/workflows/hosted-stock-roster.yml'
   pull_request:
     paths: *evidence
@@ -42,8 +44,35 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install polars==2.2.0
       - run: python benchmarks/submission-output/public-roster/hosted-linux/verify_archives.py
-  practice:
+  release:
     if: github.event_name == 'workflow_dispatch'
+    name: Pin the release for both workers
+    runs-on: ubuntu-24.04
+    outputs:
+      release: ${{ steps.resolve.outputs.release }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /README.md
+            /benchmarks/submission-output/sync_notebook.py
+            /benchmarks/submission-output/public-roster/hosted-linux/resolve_release.py
+            /benchmarks/submission-output/public-roster/hosted-linux/inputs.json
+            /benchmarks/pictured-minefield/responsive-grid/stock-clock/inputs.json
+            /benchmarks/first-person-maze/opening-bounds/stock-clock/inputs.json
+            /benchmarks/racing-health/next-program-clearance/stock-clock/inputs.json
+            /benchmarks/four-in-a-row/stable-install.json
+      - id: resolve
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CHOICE: ${{ inputs.notebook }}
+        run: |
+          release=$(python3 benchmarks/submission-output/public-roster/hosted-linux/resolve_release.py "$CHOICE")
+          echo "release=$release" >> "$GITHUB_OUTPUT"
+          echo "$release"
+  practice:
+    needs: release
     name: Full organizer on ${{ matrix.arch }}
     strategy:
       fail-fast: false
@@ -57,12 +86,7 @@ jobs:
     timeout-minutes: 90
     env:
       STUDY: benchmarks/submission-output/public-roster/hosted-linux
-      RELEASE_FILE: >-
-        ${{ inputs.notebook == 'pictured-column-player' && 'benchmarks/four-in-a-row/stable-install.json'
-        || inputs.notebook == 'next-contact-racer' && 'benchmarks/racing-health/next-program-clearance/stock-clock/inputs.json'
-        || inputs.notebook == 'faster-first-maze-picture' && 'benchmarks/first-person-maze/opening-bounds/stock-clock/inputs.json'
-        || inputs.notebook == 'responsive-minefield' && 'benchmarks/pictured-minefield/responsive-grid/stock-clock/inputs.json'
-        || 'benchmarks/submission-output/public-roster/hosted-linux/inputs.json' }}
+      RELEASE_JSON: ${{ needs.release.outputs.release }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -74,16 +98,16 @@ jobs:
             /benchmarks/submission-output/public-roster/owned-reader/arm-linux/full/provenance.json
             /benchmarks/submission-output/public-roster/owned-reader/verify.py
             /benchmarks/submission-output/public-roster/retain.py
-            /benchmarks/pictured-minefield/responsive-grid/stock-clock/inputs.json
-            /benchmarks/first-person-maze/opening-bounds/stock-clock/inputs.json
-            /benchmarks/racing-health/next-program-clearance/stock-clock/inputs.json
-            /benchmarks/four-in-a-row/stable-install.json
             /benchmarks/submission-output/public-roster/games.json
             /benchmarks/submission-output/submission_output.py
             /benchmarks/submission-output/rehearse.py
             /benchmarks/racing-health/car-ink-bounds/stock-linux/clock_budget.py
+            /benchmarks/racing-health/car-ink-bounds/stock-linux/observe.py
       - name: Verify the public organizer and rebuild the released notebook
-        run: python3 "$STUDY/prepare.py" "$RUNNER_TEMP/stock" --release-file "$RELEASE_FILE"
+        run: |
+          printf '%s\n' "$RELEASE_JSON" > "$RUNNER_TEMP/release.json"
+          python3 "$STUDY/prepare.py" "$RUNNER_TEMP/stock" --release-file "$RUNNER_TEMP/release.json"
+          cp "$RUNNER_TEMP/release.json" "$RUNNER_TEMP/stock/release.json"
       - name: Build the Debian Chromium practice environment
         run: |
           mkdir "$RUNNER_TEMP/image-context"
@@ -91,17 +115,25 @@ jobs:
           cp "$STUDY/../owned-reader/arm-linux/requirements.txt" "$RUNNER_TEMP/image-context/"
           docker build -t sdcp-stock-practice "$RUNNER_TEMP/image-context"
       - name: Run both saves and the default four-game schedule
-        run: python3 -u "$STUDY/hosted_runner.py" "$RUNNER_TEMP/stock" sdcp-stock-practice
+        env:
+          CHOICE: ${{ inputs.notebook }}
+        run: |
+          runner=hosted_runner.py
+          if [ "$CHOICE" = selected ]; then runner=cpu_watch.py; fi
+          python3 -u "$STUDY/$runner" "$RUNNER_TEMP/stock" sdcp-stock-practice
       - name: Check the original Parquet, picture counts and clocks
         run: |
           docker run --rm --network none --user "$(id -u):$(id -g)" -v "$PWD:/repo:ro" \
-            -v "$RUNNER_TEMP/stock/proof:/proof" sdcp-stock-practice \
-            python "/repo/$STUDY/check.py" /proof "${{ matrix.arch }}" --record --release-file "/repo/$RELEASE_FILE"
+            -v "$RUNNER_TEMP/stock/proof:/proof" \
+            -v "$RUNNER_TEMP/stock/release.json:/release.json:ro" sdcp-stock-practice \
+            python "/repo/$STUDY/check.py" /proof "${{ matrix.arch }}" --record --release-file /release.json
       - uses: actions/upload-artifact@v6
         if: always()
         with:
           name: stock-${{ matrix.arch }}
           path: |
+            ${{ runner.temp }}/stock/release.json
+            ${{ runner.temp }}/stock/cpu-samples.jsonl
             ${{ runner.temp }}/stock/proof/
             ${{ runner.temp }}/stock/stage.json
             ${{ runner.temp }}/stock/machine.json

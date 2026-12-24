@@ -25,7 +25,16 @@ def fetch(url):
         return response.read()
 
 
-def selected_release():
+def uploaded_asset(metadata, name, url):
+    asset, = [item for item in metadata["assets"] if item["name"] == name]
+    digest = asset.get("digest") or ""
+    if (asset["state"] != "uploaded" or asset["browser_download_url"] != url
+            or not re.fullmatch(r"sha256:[0-9a-f]{64}", digest)):
+        raise ValueError(f"Missing or inconsistent release asset {name}")
+    return asset
+
+
+def selected_release(*, readme=None, include_source=False):
     pattern = (
         r"\[Download the selected contest notebook\]\(("
         + re.escape(PUBLIC)
@@ -33,7 +42,7 @@ def selected_release():
         + re.escape(NAME)
         + r")\)"
     )
-    matches = re.findall(pattern, fetch(README).decode())
+    matches = re.findall(pattern, fetch(README).decode() if readme is None else readme)
     if len(matches) != 1:
         raise ValueError("Expected one selected notebook in the public project README")
     url, tag = matches[0]
@@ -45,24 +54,22 @@ def selected_release():
     else:
         metadata = fetch(f"https://api.github.com/{endpoint}")
     meta = json.loads(metadata)
-    (asset,) = [a for a in meta["assets"] if a["name"] == NAME]
-    digest = asset.get("digest") or ""
-    if (
-        meta["tag_name"] != tag
-        or meta["draft"]
-        or asset["state"] != "uploaded"
-        or asset["browser_download_url"] != url
-        or not re.fullmatch(r"sha256:[0-9a-f]{64}", digest)
-    ):
+    if meta["tag_name"] != tag or meta["draft"]:
         raise ValueError(
             f"Release metadata disagrees with the selected notebook for {tag}"
         )
-    return dict(
+    asset = uploaded_asset(meta, NAME, url)
+    release = dict(
         release=tag,
-        notebook=digest.removeprefix("sha256:"),
+        notebook=asset["digest"].removeprefix("sha256:"),
         size=asset["size"],
         url=url,
     )
+    if include_source:
+        name = "practice-source.tar.gz"
+        source = uploaded_asset(meta, name, f"{PUBLIC}{tag}/{name}")
+        release["source"] = source["digest"].removeprefix("sha256:")
+    return release
 
 
 def verify(data, selected):

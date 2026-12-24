@@ -1,0 +1,9 @@
+# Full-clock practice registration
+
+The selected river notebook has answered all 596 scheduled turns of a four-game, 30-second rehearsal. The most recent full-clock Linux pair tested an earlier notebook. On each host only Off Line met the complete delivery threshold. This run tests the current public download on native x86-64 and ARM64 workers. [Short selected-entry check](../ubuntu-entry.json) · [Previous full Linux results](../../../../../submission-output/kaggle-practice/linux.json)
+
+Freeze one public release identity from the dispatch revision's README for both workers. The selected notebook SHA-256 is `b17b6bc94a57ed827d97a0ae081339b498ef2e6adb5178b0c4346f68a79ee4d7`. Its source SHA-256 is `5307b5782b000c4ff290fc6649d007c77cade7af82dc7e78306ba2c65adaa8ae`. Verify all 102 organizer files and rebuild the notebook byte for byte before play.
+
+Run both save layouts, then let one participant serve the original Off Line, Blarglike, Cavebots and Asteroid Capitalist schedule. Each host gets the organizer’s default seeds, clocks, rendering and controls. A qualifying game must reach 600 game seconds, draw all 12,000 frames and apply at least 99% of 2,999 scheduled decisions with zero callback or action errors, retries, refused or dropped commands, input timeouts or browser restarts. Keep the first actual games and the original output rows, including missing raw scores.
+
+An outside observer reads the player container and the organizer container's cumulative CPU counters about every three seconds. The organizer total includes Chromium and the game. Summarize only adjacent readings from a single game and the same two container identities. Report missing counters, resets, restarts, gaps above ten seconds and coverage outside 95–105% of the organizer's logged wall time. Such a window cannot establish CPU attribution. Keep unopened decision slots separate from delivery inside the reached game clock. The two runs measure practice on different hosts.

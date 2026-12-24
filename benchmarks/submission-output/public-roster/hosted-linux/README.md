@@ -38,3 +38,11 @@ python verify_archives.py
 [x86-64 scorecard](x86_64/summary.json) · [x86-64 originals](x86_64/originals.tar.gz) · [ARM64 scorecard](aarch64/summary.json) · [ARM64 originals](aarch64/originals.tar.gz) · [Archive checksums](archives.json)
 
 [Test registered before play](https://github.com/lucronn/sdcp/issues/94#issuecomment-7929963608) · [Original hosted run](https://github.com/lucronn/sdcp/actions/runs/50923478221) · [Released notebook](https://github.com/lucronn/sdcp/releases/tag/moving-card-prints)
+
+## Run the current download
+
+Choose `selected` in the full organizer workflow. It reads the notebook link at the dispatch commit, resolves the notebook and source digests once, and sends that same pair to the two workers. The five historical choices retain their original manifests. The selected run also records three-second CPU samples outside the participant and organizer containers.
+
+```sh
+gh workflow run hosted-stock-roster.yml -f notebook=selected
+```

@@ -1,10 +1,34 @@
 from hashlib import sha256
+import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
 import sync_notebook as entry
+
+
+class SelectedSourceTests(unittest.TestCase):
+    def test_pinned_readme_and_matching_source(self):
+        tag = "tested"
+        base = f"{entry.PUBLIC}{tag}/"
+        readme = f"[Download the selected contest notebook]({base}{entry.NAME})"
+        def asset(name, content):
+            return {"name": name, "state": "uploaded", "browser_download_url": base + name,
+                    "digest": "sha256:" + sha256(content).hexdigest(), "size": len(content)}
+        book = asset(entry.NAME, b"tested notebook")
+        source = asset("practice-source.tar.gz", b"tested source")
+        metadata = {"tag_name": tag, "draft": False, "assets": [book, source]}
+        with patch.dict(entry.os.environ, {"GH_TOKEN": ""}), patch.object(entry, "fetch") as fetch:
+            fetch.return_value = json.dumps(metadata).encode()
+            selected = entry.selected_release(readme=readme, include_source=True)
+            self.assertEqual(selected["source"], sha256(b"tested source").hexdigest())
+            fetch.assert_called_once_with(f"https://api.github.com/repos/{entry.REPOSITORY}/releases/tags/{tag}")
+            source["browser_download_url"] = base + "unrelated.tar.gz"
+            fetch.return_value = json.dumps(metadata).encode()
+            with self.assertRaises(ValueError):
+                entry.selected_release(readme=readme, include_source=True)
+            self.assertNotIn("source", entry.selected_release(readme=readme))
 
 
 class NotebookEntryTests(unittest.TestCase):
