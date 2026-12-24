@@ -6,6 +6,8 @@
 
 Running practice locally? [Sync your workspace to the selected notebook](benchmarks/submission-output/selected-notebook/).
 
+**The racer made the same decisions with less CPU time.** Across 4,792 steering decisions, the new reader used 3.1% less CPU time on the Mac and 3.6% less on Ubuntu. [Watch the 27-second comparison](https://lucronn.github.io/sdcp/#replay-d841e361fb3d7164) · [Benchmarks and native races](benchmarks/racing-health/score-strip-shortcut/)
+
 **Six blue pixels changed the racer’s next move.** The refill filter gained one point on its first road and lost 297 across all eight. [Watch the 46-second replay](https://lucronn.github.io/sdcp/#replay-98ade958d37cf1e9) · [Inspect the native races](benchmarks/racing-health/refill-only-panel/)
 
 **Ignoring small patches of color cost the racer 408 points.** The filtered driver reached 4,878 points with 2 crashes across eight familiar roads. The earlier driver reached 5,286 with 0 crashes. [Watch the 36-second replay](https://lucronn.github.io/sdcp/#replay-27723b5eb5f07591) · [Road-by-road results](benchmarks/racing-health/stable-racing-edges/)

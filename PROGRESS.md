@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The racer made the same decisions with less CPU time
+
+The score digits and fuel refills are both blue. On eight recorded races, the driver could rule out a refill under the digits on 4,768 of 4,772 checks. Skipping the full search in those cases cut the CPU time for all 4,792 decisions by **3.1% on an Apple M4** and **3.6% on Ubuntu x86-64**. Every steering decision and every refill mask matched the original. [Watch the 27-second comparison](benchmarks/racing-health/score-strip-shortcut/reading-the-score.mp4#t=0.1) · [Timing on both hosts](benchmarks/racing-health/score-strip-shortcut/)
+
+On two new two-minute roads, both notebooks scored 658 and 662. All 1,198 steering replies and 4,792 camera frames matched. [Native road scores](benchmarks/racing-health/score-strip-shortcut/fresh-roads.json) · [Original notebooks and recordings](https://github.com/lucronn/sdcp/releases/tag/racing-score-strip-shortcut)
+
 ## Six blue pixels changed the racer’s next move
 
 At 22.4 seconds on road 242189, I replayed the same decision on both game cameras. Removing six blue pixels changed the car’s first move from waiting to tapping up. Putting just those six back restored the wait. The refill-only car finished at 655, one point ahead of its control. [Watch the 46-second replay](benchmarks/racing-health/refill-only-panel/six-blue-pixels.mp4#t=0.1)

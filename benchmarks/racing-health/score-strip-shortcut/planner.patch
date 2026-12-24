@@ -1,6 +1,8 @@
 --- a/agent.py
 +++ b/agent.py
-@@ -1352,0 +1353,10 @@
+@@ -1351,6 +1351,15 @@
+     # cover the solid-interior test and the reach back to its observed edges.
+     neighborhood = blue.crop((5, 3, 69, 29))
 +    result = blue.copy()
 +    if blue.mode == 'L' and blue.size == (TRACK_SIZE, TRACK_SIZE):
 +        # A retained pixel needs a five-by-five bright interior within these
@@ -11,5 +13,7 @@
 +                (horizontal >> 192) & (horizontal >> 256)):
 +            result.paste(0, strip)
 +            return result
-@@ -1354 +1363,0 @@
+     marked = solid_racing_marks(neighborhood)
 -    result = blue.copy()
+     result.paste(marked.crop((5, 5, 59, 21)), strip)
+     return result
