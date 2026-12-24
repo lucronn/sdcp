@@ -35,8 +35,8 @@ def check():
     rows=[]
     with ZipFile(previous/'watch-patches.zip') as images:
         parent,child=socket.socketpair()
-        with parent,child,subprocess.Popen([sys.executable,'-S',str(worker),str(child.fileno())],
-                                           pass_fds=(child.fileno(),)) as job:
+        with subprocess.Popen([sys.executable,'-S',str(worker),str(child.fileno())],
+                              pass_fds=(child.fileno(),)) as job, parent, child:
             child.close()
             parent.settimeout(5)
             assert receive_exact(parent,1)==b'1'
