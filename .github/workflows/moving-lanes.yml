@@ -1,5 +1,5 @@
 name: Play the two crossing games and check the four stock games
-run-name: ${{ inputs.study }} ${{ inputs.study == 'river-clock' && inputs.course || '' }}
+run-name: ${{ inputs.study }} ${{ startsWith(inputs.study, 'river-') && inputs.course || '' }}
 on:
   workflow_dispatch:
     inputs:
@@ -7,12 +7,12 @@ on:
         description: Crossing notebook to verify
         default: monochrome
         type: choice
-        options: [river-clock, monochrome, four-frogs-stock, river-edges, fast-steering, packed-motion, packed-onward, traffic-history, hop-region, deferred-camera, replay-memory, maze-walls-stock, maze-result-stock, maze-turn-stock, maze-nearer-stock, maze-return-stock, maze-floor-range, maze-floor-crop, maze-joined-stock, maze-opening-bounds, maze-sloping-stock, maze-repeat-stock, maze-side-floor-stock, maze-junction-stock]
+        options: [river-footprint, river-clock, monochrome, four-frogs-stock, river-edges, fast-steering, packed-motion, packed-onward, traffic-history, hop-region, deferred-camera, replay-memory, maze-walls-stock, maze-result-stock, maze-turn-stock, maze-nearer-stock, maze-return-stock, maze-floor-range, maze-floor-crop, maze-joined-stock, maze-opening-bounds, maze-sloping-stock, maze-repeat-stock, maze-side-floor-stock, maze-junction-stock]
       course:
-        description: Ten-minute course for the river-clock comparison
+        description: Course for the selected river comparison
         default: july
         type: choice
-        options: [july, january, february, march]
+        options: [july, january, february, march, april, june, august]
 permissions:
   contents: read
 jobs:
@@ -20,7 +20,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        case: ${{ fromJSON(inputs.study == 'river-clock' && '["clock-release","clock-trial"]' || inputs.study == 'hop-region' && '["motion","stock","history-live"]' || inputs.study == 'traffic-history' && '["motion"]' || inputs.study == 'replay-memory' && '["memory"]' || inputs.study == 'maze-opening-bounds' && '["stock","opening-a","opening-b","opening-c"]' || startsWith(inputs.study, 'maze-floor-') && '["stock","depth-a","depth-b"]' || (inputs.study == 'packed-motion' || inputs.study == 'deferred-camera') && '["a","b","stock","motion"]' || endsWith(inputs.study, '-stock') && '["stock"]' || '["a","b","stock"]') }}
+        case: ${{ fromJSON((inputs.study == 'river-clock' || inputs.study == 'river-footprint') && '["clock-release","clock-trial"]' || inputs.study == 'hop-region' && '["motion","stock","history-live"]' || inputs.study == 'traffic-history' && '["motion"]' || inputs.study == 'replay-memory' && '["memory"]' || inputs.study == 'maze-opening-bounds' && '["stock","opening-a","opening-b","opening-c"]' || startsWith(inputs.study, 'maze-floor-') && '["stock","depth-a","depth-b"]' || (inputs.study == 'packed-motion' || inputs.study == 'deferred-camera') && '["a","b","stock","motion"]' || endsWith(inputs.study, '-stock') && '["stock"]' || '["a","b","stock"]') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
@@ -88,10 +88,15 @@ jobs:
         if: startsWith(matrix.case, 'clock-')
         run: command -v jpegtran || (sudo apt-get update -qq && sudo apt-get install -y libjpeg-turbo-progs)
       - name: Play the registered river on its full clock
-        if: startsWith(matrix.case, 'clock-')
+        if: inputs.study == 'river-clock'
         env:
           COURSE: ${{ inputs.course || 'july' }}
         run: python benchmarks/moving-lanes/transfer/decision-clock/full_game.py "$RUNNER_TEMP/crossing" "${CASE#clock-}" --course "$COURSE"
+      - name: Play the registered bay-width comparison
+        if: inputs.study == 'river-footprint'
+        env:
+          COURSE: ${{ inputs.course }}
+        run: python benchmarks/moving-lanes/transfer/bay-footprint/play.py "$RUNNER_TEMP/crossing" "${CASE#clock-}" "$COURSE"
       - name: Play the registered colorful crossing course
         if: matrix.case == 'history-live'
         run: python "$STUDY_DIR/live.py" "$RUNNER_TEMP/crossing"

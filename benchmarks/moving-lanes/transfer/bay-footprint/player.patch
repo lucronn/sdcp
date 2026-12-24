@@ -1,0 +1,47 @@
+--- a/moving_lanes.py
++++ b/moving_lanes.py
+@@ -290,6 +290,35 @@
+     return previous
+ 
+ 
++def wait_for_bay_width(board, lanes, turn, delay, uncertainty):
++    """Wait on the last log if one more decision puts the entire frog in the bay."""
++    if (board.row != 1 or len(lanes) < 2 or lanes[0].kind != 'goal'
++            or lanes[1].kind != 'water' or not 0 < delay < 2 * turn
++            or not 0 <= uncertainty < turn):
++        return False
++    log = lanes[1]
++    hidden = np.flatnonzero(~board.visible[board.row])
++    if (not len(hidden) or hidden[-1] - hidden[0] + 1 != len(hidden)
++            or hidden[0] == 0 or hidden[-1] == board.width - 1
++            or not hidden[0] <= board.x <= hidden[-1]
++            or log.clearance(board.x, 0., 0.) < .15 * board.pitch):
++        return False
++
++    # The occlusion already includes the reader's two-pixel outline guard.
++    travel = log.speed * delay
++    timing_slack = abs(log.speed) * uncertainty
++    left = hidden[0] + travel - timing_slack
++    right = hidden[-1] + 1 + travel + timing_slack
++    advance = log.speed * turn
++    if min(board.x, board.x + advance) < .48 * board.pitch or (
++            max(board.x, board.x + advance) > board.width - .48 * board.pitch):
++        return False
++    for start, end in board.goals:
++        if start <= board.x + travel < end and not (start <= left and right <= end):
++            return start <= left + advance and right + advance <= end
++    return False
++
++
+ def road_to_pavement(board, lanes, turn, delay, camera_frame, partial=True):
+     """Prefer a complete road passage, or a safe approach within the visible traffic."""
+     if board.row <= board.divider:
+@@ -777,6 +806,8 @@
+                                  sample_time=seconds if self.painted else 0.)
+             if self.painted and self.clock.samples:
+                 direction = timed_river_move(board, lanes, turn/fps, delay, uncertainty, direction)
++                if direction == (-1, 0) and wait_for_bay_width(board, lanes, turn/fps, delay, uncertainty):
++                    direction = (0, 0)
+         if direction in self.keys:
+             if self.painted:
+                 self.last_hop = obs.elapsed_s

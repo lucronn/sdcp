@@ -20,7 +20,7 @@ COURSES = {
 }
 
 
-def play(root, role, course='july'):
+def prepare(root, base_clock):
     sys.path.insert(0, str(LANES))
     from stage_transfer import stage
     base = root / 'base'
@@ -28,19 +28,27 @@ def play(root, role, course='july'):
         base, notebook_release=PARENT)
     source = base/'source'
     book = base/'sdcp-contest.ipynb'
-    if role == 'trial':
+    if base_clock:
         subprocess.run(['patch','-p1','-i',str(HERE/'player.patch')],cwd=source,check=True)
         book = root/'trial.ipynb'
         subprocess.run([sys.executable,'build_submission.py',str(book)],cwd=source,check=True)
-    assert sha256(book.read_bytes()).hexdigest() == (TRIAL if role == 'trial' else PARENT['notebook'])
+    assert sha256(book.read_bytes()).hexdigest() == (TRIAL if base_clock else PARENT['notebook'])
     kit = root/'fixture'
     stage(base/'kit',root/'original-game.tar.gz',kit)
+    return source, book, kit
+
+
+def record(root, role, source, book, kit, day, salt, minutes):
     directory = root/'cameras'/role
     directory.parent.mkdir()
-    day, salt = COURSES[course]
     subprocess.run([sys.executable,str(BENCH/'unfamiliar-paddle/play.py'),str(source),str(kit),
-                    str(book),str(directory),'crossing','--minutes','10','--day',day,
+                    str(book),str(directory),'crossing','--minutes',str(minutes),'--day',day,
                     '--seed-salt',salt],check=True)
+
+
+def play(root, role, course='july'):
+    source, book, kit = prepare(root, role == 'trial')
+    record(root, role, source, book, kit, *COURSES[course], 10)
 
 
 if __name__ == '__main__':
