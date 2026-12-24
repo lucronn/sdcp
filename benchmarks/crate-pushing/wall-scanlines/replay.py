@@ -74,7 +74,9 @@ def controls(jpeg):
     shifted.paste(image,(38,26))
     occluded=shifted.copy()
     occluded.paste('#222222',(image.width//3,image.height//5,image.width,image.height))
-    for name,frame in [('shift',shifted),('size',shifted.resize((1211,943))),
+    larger=Image.new('RGB',(1211,943),'#222222')
+    larger.paste(shifted,(10,10))
+    for name,frame in [('shift',shifted),('size',larger),('stretched',shifted.resize((1211,943))),
                        ('occlusion',occluded),('blank',Image.new('RGB',image.size)),('return',image)]:
         stream=BytesIO()
         frame.save(stream,'JPEG',quality=90)
@@ -117,7 +119,7 @@ def observations(source,kit,root,host,role):
     for name,data in controls((openings/'03.jpg').read_bytes()):
         others[name]=analyze(data)
     assert others['shift'][0]!=others['03.jpg'][0] and others['size'][0]!=others['shift'][0]
-    assert others['blank'] is None and others['return'] is not None
+    assert others['stretched'] is None and others['blank'] is None and others['return'] is not None
     return dict(photos=readings,controls=others,receipts=receipts,axes_measured=archived_axes)
 
 
