@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Which parts of a game picture actually need refreshing?
+
+Watch the cars on the left and the refresh regions on the right. Across 398 pairs of original Frogger pictures on Mac and Linux, the block comparison could copy **80%** of each picture from the preceding one on average. I checked against the full RGB images. It missed **zero changed pixels**. [Watch 20 seconds of the original camera and the regions](media/practice-demos/exact-game-cameras/what-changed.mp4) · [Check every frame](benchmarks/unfamiliar-paddle/camera-storage/changed-blocks.json)
+
+Using repeatable JPEG blocks cut two ten-minute replay downloads from **1.08 GB to 31.5 MB**. Both restore every original picture and game receipt. The recorder also writes pictures during play. Its peak memory on one full camera fell from **1,020 MB to 39–41 MB**. In a separate live game the notebook repeated all **449** inputs with identical pictures. [Measurements and restore command](benchmarks/unfamiliar-paddle/camera-storage/) · [Download the original cameras in the new format](https://github.com/lucronn/sdcp/releases/tag/exact-game-cameras)
+
 ## What happened between two identical screenshots?
 
 The Linux editor showed “orbit” at both checks. In between, it briefly showed “xorbit”. SDCP’s display watcher caught the change and recognized when the original letters came back. All **8 of 8** test selections had identical pixels at both ends. Each had an interruption that the two endpoint pictures missed. The watcher checked the local pixels and sent **192 bytes per reply, zero images**. [Inspect the original editor frames](https://lucronn.github.io/sdcp/word-history/#orbit-436) · [Watch the 16-second comparison](media/practice-demos/desktop-reading-history/between-two-reads.mp4) · [Native code and measurements](benchmarks/desktop-demos/between-two-reads/)
