@@ -16,4 +16,10 @@ I replayed the first different decision on each trial, stopping before it receiv
 
 The six original hosted downloads totaled **3.56 GB**. Their checked compact copies total **82.1 MB**. Each one was expanded, checked against every native picture and receipt, then matched to its published download digest. [Six archive inventories](archives.json)
 
+## The complete January repeat
+
+Both frozen notebooks received **2,999 of 2,999 decisions**. Their first **1,852 pictures** matched through the choice at **92.6 s**. The release jumped up and again reached **Game Over with zero frogs at 125.4 s**. The trial waited and again won with **five frogs at 221.0 s**. Every available picture and control in each first attempt matched its repeat. The repeat supplied the four early January release pictures that were missing. Across the fully observed January repeat, February and March pairs, the trial won twice and both players lost on March. [Repeat results and matched inputs](january-repeat-results.json) · [Repeated ending text](january-repeat-endings.json) · [Independent January repeat](https://github.com/lucronn/sdcp/actions/runs/51591066766)
+
 The hosted first attempts are [January](https://github.com/lucronn/sdcp/actions/runs/51588740705), [February](https://github.com/lucronn/sdcp/actions/runs/51588744726) and [March](https://github.com/lucronn/sdcp/actions/runs/51588748591). The earlier three 90-second courses tied. The selected contest release remains the previous notebook.
+
+The repeat cameras are named `january-repeat-release.camera.tar.zst` and `january-repeat-trial.camera.tar.zst` in the same release. [Repeat archive inventories](https://github.com/lucronn/sdcp/releases/download/fresh-river-courses/january-repeat-archives.json)

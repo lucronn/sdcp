@@ -34,7 +34,7 @@ def check(base):
                 page.wait_for_function('n => { const s=document.querySelector("#state"); return s.dataset.frame===String(n) || s.textContent.includes("failed"); }',arg=tick,timeout=12000)
                 assert page.locator('#state').get_attribute('data-frame')==str(tick),page.locator('#state').inner_text()
             wait(first)
-            index_path='camera.json' if game=='river' else game+'/camera.json'
+            index_path='camera.json?v=3' if game=='river' else game+'/camera.json?v=3'
             manifest=page.evaluate("async path => (await fetch(path)).json()",index_path)
             hashes=0
             row_counts=[]

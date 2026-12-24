@@ -16,7 +16,7 @@ async function start() {
   const game = ["columns", "paddle"].includes(selectedGame) ? selectedGame : "river";
   get("game").value = game;
   const directory = game === "river" ? "" : game + "/";
-  const camera = await (await fetchChecked(directory + "camera.json")).json();
+  const camera = await (await fetchChecked(directory + "camera.json?v=3")).json();
   const {width, height, frames} = camera;
   const n = width * height;
   const rgb = new Uint8Array(3 * n);
@@ -42,7 +42,8 @@ async function start() {
   function payload(index) {
     if (!cache.has(index)) {
       cache.set(index, (async () => {
-        const response = await fetchChecked(directory + "updates/" + frames[index].frame + ".bin");
+        const record = frames[index];
+        const response = await fetchChecked(directory + "updates/" + record.frame + ".bin?v=" + record.wire_sha256.slice(0, 16));
         const bytes = new Uint8Array(await response.arrayBuffer());
         if (bytes.length !== frames[index].bytes || await digest(bytes) !== frames[index].wire_sha256) {
           throw new Error("Update payload check failed");

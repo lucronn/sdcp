@@ -22,6 +22,8 @@ What did the player expect that wait to buy? Stopping its replay at the decision
 
 January ended **0 against 5**, but the released player missed an observation at 0.40 seconds. I kept that first attempt and registered a repeat before replaying either notebook. All six original games ran for ten minutes on independent Ubuntu workers. [Original endings, camera downloads and repeat conditions](benchmarks/moving-lanes/transfer/decision-clock/fresh-courses/)
 
+The January repeat reproduced **0 against 5** and both ending times. This time both players received **all 2,999 decisions**. Their pictures matched through the first different input at **92.6 seconds**. Across three courses with complete comparisons the revision won twice and tied the released player on the third. [Every picture and control checked against the first attempt](benchmarks/moving-lanes/transfer/decision-clock/fresh-courses/january-repeat-results.json)
+
 ## What happened between two identical screenshots?
 
 The Linux editor showed “orbit” at both checks. In between, it briefly showed “xorbit”. SDCP’s display watcher caught the change and recognized when the original letters came back. All **8 of 8** test selections had identical pixels at both ends. Each had an interruption that the two endpoint pictures missed. The watcher checked the local pixels and sent **192 bytes per reply, zero images**. [Inspect the original editor frames](https://lucronn.github.io/sdcp/word-history/#orbit-436) · [Watch the 16-second comparison](media/practice-demos/desktop-reading-history/between-two-reads.mp4) · [Native code and measurements](benchmarks/desktop-demos/between-two-reads/)
