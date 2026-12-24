@@ -34,7 +34,9 @@ Both notebooks completed 30 seconds in each of the organizer's four stock games 
 
 The ten-minute January pair tests the remaining release condition. GitHub's Mac job ended before a runner started. The replacement uses the local Apple M4, the same two frozen downloads and the same pictured opening, seed and clock requirements. [Registered local pair](https://github.com/lucronn/sdcp/issues/181#issuecomment-8015439817) · [Hosted scheduling failure](https://github.com/lucronn/sdcp/actions/runs/51476283510/job/159077631990)
 
-The local control reached 600 game seconds but missed five decisions after a 983.515 ms reply at 433.4 seconds. The pictures diverged before the deadline rule could act. Both runs are being retained. The registered repeat uses the same downloads and criteria on a dedicated Mac. [Repeat registration](https://github.com/lucronn/sdcp/issues/181#issuecomment-8015679948) · [Repeat job](https://github.com/lucronn/sdcp/actions/runs/51480276992)
+The local control reached 600 game seconds with 9,102 pictured points but missed five decisions after a 983.515 ms reply. The candidate played all 2,999 moves and held 9,225 points, reaching 9,348 on its last decision. All 808 final control pictures and actions matched the historical control at a one-second offset. The registered repeat uses the same downloads and criteria on a dedicated Mac. [Both original scorecards and the replay](january-first-attempt/) · [Repeat registration](https://github.com/lucronn/sdcp/issues/181#issuecomment-8015679948) · [Repeat job](https://github.com/lucronn/sdcp/actions/runs/51480276992)
+
+An isolated Mac practice entry installed the public candidate and rebuilt its notebook byte for byte from the 102 pinned organizer files and published source. In a private copy of the development workspace the four changed contestant files produced that notebook and passed all 777 workspace tests. [Public download receipt](candidate-install.json) · [Workspace build](workspace-preview.json)
 
 ## Storage for repeated practice games
 

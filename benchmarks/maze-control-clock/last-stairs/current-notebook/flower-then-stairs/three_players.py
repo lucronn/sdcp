@@ -24,6 +24,27 @@ def read(path):
     return json.loads(path.read_bytes())
 
 
+def camera_frame(title, clock, subtitle, panels, caption):
+    canvas = Image.new("RGB", (1280, 720), "#101b24")
+    draw = ImageDraw.Draw(canvas)
+    draw.text((28, 20), title, font=font(44, True), fill=INK)
+    draw.text((1252, 33), clock, font=font(28, True), fill=INK, anchor="ra")
+    draw.text((28, 89), subtitle,
+              font=font(23), fill=DIM)
+    for i, (label, img, shown, live, key) in enumerate(panels):
+        x = 28 + 414 * i
+        draw.text((x, 161), label, font=font(27, True), fill=INK)
+        canvas.paste(img, (x, 211))
+        if shown:
+            draw.text((x, 477), f"{shown['score']} points", font=font(32, True), fill=GREEN)
+            detail = (f"Floor {shown['floor']}  ×  {shown['nutrients']} nutrients"
+                      if live else "Last visible score")
+            draw.text((x, 531), detail, font=font(21), fill=DIM)
+        draw.text((x + 394, 485), key, font=font(21, True), fill=GOLD, anchor="ra")
+    draw.text((28, 638), caption, font=font(27), fill=INK)
+    return canvas.tobytes()
+
+
 def frames(board, assets, records):
     from agent import dungeon_scene
 
@@ -60,14 +81,8 @@ def frames(board, assets, records):
         start, end = 2300, 2396
         previous = [None] * 3
         for frame in range(start, end + 1, 4):
-            canvas = Image.new("RGB", (1280, 720), "#101b24")
-            draw = ImageDraw.Draw(canvas)
-            draw.text((28, 20), board.title() + " practice maze", font=font(44, True), fill=INK)
-            draw.text((1252, 33), f"{frame/20:.1f} / 120 s", font=font(28, True), fill=INK, anchor="ra")
-            draw.text((28, 89), "Yellow is the player. Pink flowers add nutrients. Blue stairs add a floor.",
-                      font=font(23), fill=DIM)
+            panels = []
             for i, (folder, turns) in enumerate(zip(folders, logs)):
-                x = 28 + 414 * i
                 row = turns[frame]
                 img, hud = picture(folder / "decision-pictures" / (row["image_sha256"] + ".jpg"))
                 live = hud.get("score") is not None
@@ -75,16 +90,8 @@ def frames(board, assets, records):
                     assert hud["score"] == hud["floor"] * hud["nutrients"]
                     assert row["hud"]["score"] == hud["score"]
                     previous[i] = hud
-                shown = previous[i]
-                draw.text((x, 161), titles[i], font=font(27, True), fill=INK)
-                canvas.paste(img, (x, 211))
-                if shown:
-                    draw.text((x, 477), f"{shown['score']} points", font=font(32, True), fill=GREEN)
-                    detail = (f"Floor {shown['floor']}  ×  {shown['nutrients']} nutrients"
-                              if live else "Last visible score")
-                    draw.text((x, 531), detail, font=font(21), fill=DIM)
                 key = (row.get("key") or "Wait").removeprefix("Arrow")
-                draw.text((x + 394, 485), key, font=font(21, True), fill=GOLD, anchor="ra")
+                panels.append((titles[i], img, previous[i], live, key))
             if first is None:
                 caption = "All three players made the same moves on this board."
             elif frame < first:
@@ -97,24 +104,29 @@ def frames(board, assets, records):
                 caption = "End of the two-minute game."
             else:
                 caption = "Points are the floor number multiplied by nutrients collected."
-            draw.text((28, 638), caption, font=font(27), fill=INK)
             hold = 14 if frame == start else 23 if frame == first else 18 if frame == end else 2
-            yield canvas.tobytes(), hold
+            yield camera_frame(board.title() + " practice maze", f"{frame/20:.1f} / 120 s",
+                               "Yellow is the player. Pink flowers add nutrients. Blue stairs add a floor.",
+                               panels, caption), hold
 
 
-def render(source, assets, records, output):
-    sys.path.insert(0, str(source.resolve()))
+def write_video(output, pictures):
     command = ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "1280x720",
                "-r", "10", "-i", "-", "-an", "-c:v", "libx264", "-threads", "2", "-preset", "veryfast",
                "-crf", "18", "-pix_fmt", "yuv420p", "-movflags", "+faststart", output]
     with subprocess.Popen(command, stdin=subprocess.PIPE) as encoder:
-        for board in ("october", "may", "november"):
-            for image, hold in frames(board, assets, records):
-                for _ in range(hold):
-                    encoder.stdin.write(image)
+        for image, hold in pictures:
+            for _ in range(hold):
+                encoder.stdin.write(image)
         encoder.stdin.close()
         if encoder.wait():
             raise RuntimeError("Encoding the maze cameras failed")
+
+
+def render(source, assets, records, output):
+    sys.path.insert(0, str(source.resolve()))
+    write_video(output, (shot for board in ("october", "may", "november")
+                         for shot in frames(board, assets, records)))
 
 
 if __name__ == "__main__":

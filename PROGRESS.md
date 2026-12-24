@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## One slow reply shifted the last 808 maze decisions
+
+The contest entry took **984 ms** to answer a picture that the earlier control answered in **27 ms**. Five turns went missing. After that, the two recordings looked different at the same game time. Shift one camera by exactly one second and all **808** final pictures and moves line up. [Watch the 22-second replay](benchmarks/maze-control-clock/last-stairs/current-notebook/flower-then-stairs/january-first-attempt/five-missing-turns.mp4#t=0.1) · [Check the alignment](benchmarks/maze-control-clock/last-stairs/current-notebook/flower-then-stairs/january-first-attempt/gap-alignment.json)
+
+The new maze player answered all **2,999** turns and held **9,225** points. Its final decision showed **9,348**. The local control held **9,102** with five missing turns, so I’m using the registered dedicated Mac repeat for the release decision. Storing the new player’s recording added **13.5 MB** of picture data. [Scores, recordings and timings](benchmarks/maze-control-clock/last-stairs/current-notebook/flower-then-stairs/january-first-attempt/) · [Dedicated Mac repeat](https://github.com/lucronn/sdcp/actions/runs/51480276992)
+
 ## Checking a ten-minute maze with 22 MB of temporary pictures
 
 I reran the score check on the January recording that originally gave the stair-first player **9,225** to the contest entry’s **9,102**. The verifier read all 2,375 distinct pictures directly from the compressed recording. It kept 55 full pictures on disk to check the opening walls, the first different move and the finish. Temporary picture data fell from **1.11 GB to 22.3 MB**. The complete scorecard matched the earlier one. [Watch the January finish](benchmarks/maze-control-clock/last-stairs/last-five-seconds.mp4#t=0.1) · [Measured storage](benchmarks/maze-control-clock/last-stairs/current-notebook/archived-january-storage.json) · [Run the check](benchmarks/maze-control-clock/last-stairs/current-notebook/#checking-the-original-archives-on-a-small-disk)

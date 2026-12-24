@@ -32,6 +32,8 @@ The ten-minute January archive contains 2,375 distinct JPEGs totalling 1.11 GB. 
 
 The same check reproduced the public Ubuntu November scorecard while keeping 21.6 MB of its 222.3 MB of distinct picture data on disk. A picture recorded only by one player cannot fill a gap in the other recording. [November measurement](archived-november-storage.json) · [Archive checks](test_archive_pictures.py)
 
+A fresh Ubuntu worker rebuilt the earlier January notebooks, read all 2,375 pictures and reproduced the Mac's complete report. [Ubuntu receipt](archived-january-ubuntu.json) · [Native run](https://github.com/lucronn/sdcp/actions/runs/51480912167)
+
 With the practice Python dependencies, native build tools and Zstandard installed, run the following from this directory. It downloads the original camera archive into the supplied cache, rebuilds both published participants and compares its result with the original scorecard.
 
 ```sh
