@@ -1,6 +1,6 @@
 # Eleven pixels and one turn
 
-On road 523103 the selected notebook on the Mac scored 666 without crashing. On the prior Ubuntu recording it scored 114 and crashed five times. Both cameras showed the same road opening. The first 98 requests matched. At 19.80 seconds, Ubuntu asked for two ticks left and the Mac asked for four right.
+On road 523103 the selected notebook on the Mac scored 666 without crashing. On Ubuntu it crashed five times, each time at 114 points, and earned 635 points across all six lives. Both cameras showed the same road opening. The first 98 requests matched. At 19.80 seconds, Ubuntu asked for two ticks left and the Mac asked for four right.
 
 In offline replay, swapping only eleven pixels from one recorded car to the other reversed both choices. Swapping every other pixel while retaining those eleven kept both choices. The driver's car-fill reader counted 66 of 143 filled pixels on Ubuntu and 77 on the Mac. [Frozen comparison of the two cameras](camera-exchange.json)
 
