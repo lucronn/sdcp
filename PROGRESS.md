@@ -98,6 +98,8 @@ The first trial repeated all **524** released decisions on April 17 and all **44
 
 Pick any of 24 edits in two Linux text editors. Both sides use the same frame and the same OCR engine. The full selected area yielded the expected word **4 times**. Keeping the surrounding letters and checking where the cursor moved yielded **18**. Median local processing went from **38.7 ms to 3.1 ms**. You can inspect the original image, both readings, and all six misses. [Inspect an edit](https://lucronn.github.io/sdcp/editor-test/#edit-5) · [Watch the 16-second comparison](benchmarks/desktop-demos/first-changed-text/comparison.mp4) · [Read the measured results](benchmarks/desktop-demos/first-changed-text/controls.json)
 
+A fresh Mac run on those same 24 changes reproduced every OCR string. The full-area reader again found 4 words and the revised reader found 18. This time the medians were **62.1 ms and 5.3 ms**. [Repeat timings for every edit](benchmarks/desktop-demos/first-changed-text/repeat.json)
+
 ## What did the same GPT model see?
 
 Pick any of the twelve racing turns. The left side shows the original screenshot. The right draws the car, sampled lane stripe, obstacles and pickups from the exact numbers sent to GPT-6.2 Sol. You can open the raw numbers and see both reply times. With a 1.5-second cutoff the same model was on time **2 of 12** times with screenshots and **9 of 12** with SDCP. Each approach won one of four separate live races. [Inspect all twelve paired inputs](https://lucronn.github.io/sdcp/road-test/) · [Turn-by-turn timings](benchmarks/matched-turns.csv) · [Watch the live race](media/same-model-race.mp4)
