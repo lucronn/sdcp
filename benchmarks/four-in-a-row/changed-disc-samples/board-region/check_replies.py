@@ -38,6 +38,10 @@ def compare(original, repeats, study):
             assert judged["seed"] == previous["seed"]
             times = [json.loads(line) for line in (game / "decision-timings.jsonl").read_bytes().splitlines()]
             assert len(times) == judged["replies"] and all(row["ok"] for row in times)
+            traces[role] = index(game)
+            controls = traces[role][1]
+            last_drop = max(frame for frame, (tool, _) in controls.items() if tool == "click")
+            active = [row for row in times if row["frame"] <= last_drop]
             slowest = max(times, key=lambda row: row["relay_ms"])
             pair[role] = {
                 key: judged[key] for key in (
@@ -48,9 +52,13 @@ def compare(original, repeats, study):
             pair[role].update(
                 slowest=reply(slowest),
                 median_reply_ms=median(row["relay_ms"] for row in times),
+                through_last_drop={
+                    "decisions": len(active),
+                    "sum_round_trips_ms": round(sum(row["relay_ms"] for row in active), 3),
+                    "sum_player_cpu_ms": round(sum(row["agent_thread_cpu_ns"] for row in active) / 1_000_000, 3),
+                },
                 gap_replies=[reply(row) for row in times if row.get("following_gap")],
             )
-            traces[role] = index(game)
         pair["actions"] = common(traces["release"][1], traces["trial"][1])
         pair["photos"] = common(traces["release"][0], traces["trial"][0])
         pairs.append(pair)

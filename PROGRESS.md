@@ -8,7 +8,7 @@ At **6.20 seconds**, the player receives a fresh picture. It resizes the board r
 
 On Ubuntu, decision CPU through the winning drop fell from **719 to 375 ms** on the dashed board and **193 to 149 ms** on a second author’s canvas board. All **298 decisions** and all **12,516 cell colors** matched. The first attempt missed its speed target on the dashed board. [First attempt](benchmarks/four-in-a-row/changed-disc-samples/) · [Mac and Ubuntu timings](benchmarks/four-in-a-row/changed-disc-samples/board-region/)
 
-Both versions won on three fresh board setups. On the canvas board, the revised player missed three scheduled updates after the win. Four timed repeats completed every update. I kept the earlier practice default because the original delay is still unexplained. [All live outcomes](benchmarks/four-in-a-row/changed-disc-samples/board-region/live-results.json) · [Repeat timings](benchmarks/four-in-a-row/changed-disc-samples/board-region/relay-check.md)
+Both versions won on three fresh board setups. On the canvas board, the revised player missed three scheduled updates after the win. Four timed repeats completed every update. I kept the earlier practice default because the original delay is still unexplained. [All live outcomes](benchmarks/four-in-a-row/changed-disc-samples/board-region/live-results.json) · [Repeat timings](benchmarks/four-in-a-row/changed-disc-samples/board-region/relay-check.md) · [Practice selection and standard-game checks](benchmarks/four-in-a-row/changed-disc-samples/board-region/qualification.json)
 
 ## The first move arrived in 65 ms instead of 123
 
