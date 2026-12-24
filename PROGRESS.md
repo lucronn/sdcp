@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## What happened between two identical pictures?
+
+A red car crossed a patch of road and left. The first and last pictures both showed empty road. SDCP caught the change and measured **750 ms** until those pixels returned. The same watch caught all **8** temporary changes in recordings from two Linux editors. The guest compared the selected pixels locally and returned frame numbers and times with **zero images**. [Watch both cases in 16 seconds](media/practice-demos/selected-pixel-return/between-two-looks.mp4) · [Check all 152 selections and the actual dashboard change](benchmarks/desktop-demos/selected-pixel-return/)
+
+I checked every region in a fixed grid across three game cameras. Two regions changed and returned, 42 changed without returning during the interval, and 100 stayed equal. Every answer agreed with the original camera pixels. The guest and host ran locally on recorded footage. [Original receipts](benchmarks/desktop-demos/selected-pixel-return/results.json)
+
 ## The Tetris correction played live on Linux
 
 On Ubuntu, the released player cleared **6 rows** across two one-minute boards. The player that remembers an outstanding sideways tap cleared **8**. The Mac comparison was 6 to 8. Both notebooks also played the four standard games on each host. On Mac 596 of 596 moves matched, and on Ubuntu 596 matched. Across the two Tetris boards, all 598 Mac and Ubuntu pictures differed at the pixel level. The revised player made the same 598 moves on both hosts. Both Ubuntu save layouts passed. These results qualify the revised notebook for ordinary contest practice. [See the four original Linux counters](benchmarks/worded-game-starts/block-court/shift-descent/pending-shifts/selection/linux-counters.png) · [Check the qualification and raw files](benchmarks/worded-game-starts/block-court/shift-descent/pending-shifts/selection/) · [Watch the corrected move](media/practice-demos/paired-block-moves/one-extra-right.mp4)

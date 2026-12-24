@@ -1,0 +1,28 @@
+name: Check selected pixel returns against the original cameras
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/verify-selected-pixel-return.yml
+      - benchmarks/desktop-demos/selected-pixel-return/**
+      - site/word-history/**
+      - site/camera-replay/**
+permissions:
+  contents: read
+jobs:
+  cameras:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: |
+            benchmarks/desktop-demos/selected-pixel-return
+            site/word-history
+            site/camera-replay
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.14'
+      - run: python -m pip install --only-binary=:all: pillow==13.0.0
+      - run: python benchmarks/desktop-demos/selected-pixel-return/verify.py
