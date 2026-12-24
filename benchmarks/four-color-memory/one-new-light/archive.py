@@ -22,23 +22,27 @@ GROUPS = {
 }
 
 
+def archive_group(root, target, folders):
+    with tarfile.open(target, "w:xz", format=tarfile.GNU_FORMAT, preset=3) as tar:
+        for folder in folders:
+            path = root / folder
+            for item in sorted(
+                [path / f for f in FIELDS] + list((path / "pictures").glob("*.jpg"))
+            ):
+                info = tarfile.TarInfo(
+                    (Path(folder) / item.relative_to(path)).as_posix()
+                )
+                info.size = item.stat().st_size
+                with item.open("rb") as content:
+                    tar.addfile(info, content)
+
+
 def archive(root, output):
     output.mkdir(exist_ok=True)
     assets = {}
     for name, folders in GROUPS.items():
         target = output / (name + ".tar.xz")
-        with tarfile.open(target, "w:xz", format=tarfile.GNU_FORMAT, preset=3) as tar:
-            for folder in folders:
-                path = root / folder
-                for item in sorted(
-                    [path / f for f in FIELDS] + list((path / "pictures").glob("*.jpg"))
-                ):
-                    info = tarfile.TarInfo(
-                        (Path(folder) / item.relative_to(path)).as_posix()
-                    )
-                    info.size = item.stat().st_size
-                    with item.open("rb") as content:
-                        tar.addfile(info, content)
+        archive_group(root, target, folders)
         assets[target.name] = {
             "bytes": target.stat().st_size,
             "sha256": sha256(target.read_bytes()).hexdigest(),
