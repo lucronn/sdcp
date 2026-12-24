@@ -1,0 +1,9 @@
+# When is the last flash over?
+
+On the familiar December board the player waited 450 ms from the last lit picture to the first answer request on all seven scored rounds. The trial starts an established round when the prior sequence plus one observed cue is complete and the latest organizer frame shows all pads dark. The opening keeps its existing wait because the start click can light a pad. Conflicting cues, a frame gap or a refused click still stop the player.
+
+Play the selected December Tetris release and the frozen trial on the familiar A board, then on two new seeds E and F. Use one native Mac organizer, 60 game seconds per run, the original 720 × 720 Simon game and the corrected yellow-pad brief. Reverse the order on E. The player cannot see the fixture name. Verify the complete published SDK pin set before mounting the anonymous fixture and preserve every attempt. [Seed schedule](cases.json) · [Frozen notebooks and player module](builds.json)
+
+Require round seven at least one second earlier on both fresh seeds, with at least one additional complete round on one fresh seed and zero rounds lost on the other. Every completed round must have its full color sequence matched by accepted clicks and the next counter on two consecutive pictures. Each game needs all 299 replies and 1,196 camera frames without a dropped or refused action or agent error. Check that the cameras and controls agree before the first altered reply. Score solely from the original pictures and organizer receipts. Any unfamiliar counter crop requires human transcription on a shuffled hash-ordered contact sheet; an unreadable field stays unknown.
+
+If the first early click is ignored, keep that diagnostic, inspect its visible response and register any revised rule before testing it. Keep the Kaggle practice download in place until a candidate also qualifies on the stock games and notebook saves. [Original game and scorer](../sequences/)

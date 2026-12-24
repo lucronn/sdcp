@@ -1,0 +1,29 @@
+--- a/flash_sequence.py
++++ b/flash_sequence.py
+@@ -158,13 +158,19 @@
+             self.phase = "opening"
+             self.opening_color = None
+             return self.click(self.start_color, obs.info)
+-        if self.quiet_since is not None and now - self.quiet_since >= .35:
+-            if self.phase == "opening" and self.opening_color:
+-                self.observed = [self.opening_color]
+-            if self.phase in ("opening", "listen") and len(self.observed) == len(self.previous_round) + 1:
+-                self.previous_round = tuple(self.observed)
+-                self.remaining, self.observed = self.observed, []
+-                self.phase = "play"
++        # The start click can light a pad before the opening cue. Keep its settling interval.
++        if (self.phase == "opening" and self.opening_color and self.quiet_since is not None
++                and now - self.quiet_since >= .35):
++            self.observed = [self.opening_color]
++            self.phase = "listen"
++        # Established rounds repeat the witnessed sequence and add one cue. The
++        # first dark picture after that cue is evidence that the last light ended.
++        if (self.phase == "listen" and self.quiet_since is not None
++                and self.previous_frame == round(now * obs.info["fps"])
++                and len(self.observed) == len(self.previous_round) + 1):
++            self.previous_round = tuple(self.observed)
++            self.remaining, self.observed = self.observed, []
++            self.phase = "play"
+         if self.phase == "play":
+             self.sent_color = self.remaining.pop(0)
+             self.saw_echo = False
