@@ -1,0 +1,102 @@
+--- a/moving_lanes.py
++++ b/moving_lanes.py
+@@ -291,6 +291,26 @@
+     return None
+ 
+ 
++@dataclass
++class TrafficPicture:
++    seconds: float
++    strips: np.ndarray
++    visible: np.ndarray
++    sampled_width: int
++    marks: tuple
++    seen: tuple
++
++    @classmethod
++    def read(cls, seconds, board):
++        marks = board.strips[:, 3:-3:3]
++        seen = board.visible[:, 3:-3:3]
++
++        def packed(rows):
++            return tuple(int.from_bytes(row, 'little') for row in np.packbits(rows, axis=1, bitorder='little'))
++
++        return cls(seconds, board.strips, board.visible, marks.shape[1], packed(marks), packed(seen))
++
++
+ class TrafficHistory:
+     """Reconstruct incoming road margins once consecutive pictures repeat."""
+     def __init__(self):
+@@ -300,9 +320,9 @@
+         if board is None:
+             return
+         cameras = self.cameras
+-        if cameras and (seconds <= cameras[-1][0] or cameras[-1][1].shape != board.strips.shape):
++        if cameras and (seconds <= cameras[-1].seconds or cameras[-1].strips.shape != board.strips.shape):
+             cameras.clear()
+-        cameras.append((seconds, board.strips, board.visible))
++        cameras.append(TrafficPicture.read(seconds, board))
+         if len(cameras) > 240:
+             del cameras[0]
+ 
+@@ -310,26 +330,26 @@
+         cameras = self.cameras
+         if len(cameras) < 10:
+             return None
+-        now, current, visible = cameras[-1]
+-        sample = slice(3,-3,3)
+-        signature = current[row,sample]
+-        if min(signature.sum(), (~signature).sum()) < 5:
+-            return None
++        current = cameras[-1]
++        count = current.marks[row].bit_count()
++        if min(count, current.sampled_width - count) < 5:
++            return None
++
+         def difference(earlier, later):
+-            _, a, va = earlier
+-            _, b, vb = later
+-            valid = va[row,sample] & vb[row,sample]
+-            if valid.mean() < .70:
++            valid = earlier.seen[row] & later.seen[row]
++            covered = valid.bit_count()
++            if covered / later.sampled_width < .70:
+                 return 1.
+-            return float(np.count_nonzero((a[row,sample] ^ b[row,sample]) & valid) / valid.sum())
++            return ((earlier.marks[row] ^ later.marks[row]) & valid).bit_count() / covered
++
+         candidates = []
+         for i in range(3,len(cameras)-5):
+-            period = now-cameras[i][0]
+-            if difference(cameras[i], cameras[-1]) > .04:
++            period = current.seconds - cameras[i].seconds
++            if difference(cameras[i], current) > .04:
+                 continue
+             differences = []
+             for back in (1,2,3):
+-                if abs(now-cameras[-1-back][0] - (cameras[i][0]-cameras[i-back][0])) > turn*.2:
++                if abs(current.seconds - cameras[-1-back].seconds - (cameras[i].seconds-cameras[i-back].seconds)) > turn*.2:
+                     break
+                 differences.append(difference(cameras[i-back], cameras[-1-back]))
+             if len(differences) == 3 and max(differences) <= .04:
+@@ -339,7 +359,7 @@
+     def extend(self, board, lanes, turn, horizon):
+         if not self.cameras:
+             return
+-        now = self.cameras[-1][0]
++        now = self.cameras[-1].seconds
+         for row in range(board.divider+1, len(lanes)-1):
+             lane = lanes[row]
+             if not lane.spans or abs(lane.speed)*horizon < board.pitch:
+@@ -351,8 +371,9 @@
+             origin = pad if lane.speed > 0 else 0
+             known = np.zeros(board.width+pad, dtype=np.int16)
+             blocked = np.zeros_like(known)
+-            for earlier, strips, visible in self.cameras:
+-                ahead = earlier + period - now
++            for picture in self.cameras:
++                strips, visible = picture.strips, picture.visible
++                ahead = picture.seconds + period - now
+                 if not 0 < ahead <= min(horizon, period):
+                     continue
+                 # Bring the old photograph forward by one observed cycle, then

@@ -1,0 +1,7 @@
+# Timing the contestant’s traffic memory
+
+Use release `pictured-column-player` and change only `moving_lanes.py`. The candidate precomputes each picture’s existing every-third-column traffic and visibility samples. It must preserve the exact supported period, including absence, and the complete control output on all original May, July and August cameras. Three alternating fresh-process pairs time the ordinary participant on each host. Three additional pairs instrument period queries. Timing starts immediately before the SDK participant step.
+
+Require at least 2× faster pooled time in period queries, at least 10% lower pooled decision CPU on Mac and Ubuntu, and no course over 5% slower on either host. Inputs, per-course CPU, p95, controls and every period decision must remain independently checkable. Timing is a processor measure on previously recorded pictures.
+
+Run the usual four public game pairs and both supported saves. For live transfer use the pinned independently authored colorful Frogger from `stage_transfer.py`, March 11, 2027 and seed salt `lane-history-mar11`. Run the unchanged player followed by the candidate for 45 seconds each through the public organizer. Keep the first completed runs, each picture, native action record and picture-derived crossing evidence. A release decision requires clean live runs and preserved crossings as well as the timing and stock gates.

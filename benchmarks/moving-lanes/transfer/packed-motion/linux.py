@@ -61,6 +61,6 @@ if __name__ == "__main__":
     cli = ArgumentParser(description=__doc__)
     cli.add_argument("root", type=Path)
     cli.add_argument("--study", type=lambda value: Path(value).resolve(), default=HERE,
-                     choices=(HERE, HERE.parent / "defer-earlier-picture"))
+                     choices=(HERE, HERE.parent / "defer-earlier-picture", HERE.parent / "traffic-history"))
     args = cli.parse_args()
     run(args.root.resolve(), args.study.resolve())
