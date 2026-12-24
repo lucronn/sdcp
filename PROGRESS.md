@@ -6,7 +6,7 @@
 
 To check a hop, the previous player decoded all 174,800 pixels in the game picture. The new player can read a 29 × 53 patch around the frog. It also remembers each visible traffic lane once per picture. On three recorded courses it made all **1,344 of the same moves**, using **12.8% less decision CPU on Mac and 12.4% less on Ubuntu**. Every pixel in all 530 hop checks matched a full decode. [Watch the game and the actual crop](media/practice-demos/traffic-history/hop-evidence.mp4) · [Mac and Ubuntu measurements](benchmarks/moving-lanes/transfer/traffic-history/hop-region/) · [See the pixel checks](benchmarks/moving-lanes/transfer/traffic-history/hop-region/pixels.json)
 
-I played both notebooks on a fresh course as well. Both reached bay 5 at 44.15 seconds on the Mac. On Ubuntu both also picked up bay 4 along the way. The practical gain here is spending less CPU to make a decision. The frog takes the same amount of time to get across. [Original game cameras](https://github.com/lucronn/sdcp/releases/tag/hop-camera-evidence)
+I played both notebooks on a fresh course as well. Both reached bay 5 at 44.15 seconds on the Mac. On Ubuntu both also picked up bay 4 along the way. The frog takes the same amount of time to get across. I selected the new notebook after it repeated all 596 moves in the four standard games on each machine and passed both Kaggle save layouts. [Original game cameras](https://github.com/lucronn/sdcp/releases/tag/hop-camera-evidence) · [Download the player](https://github.com/lucronn/sdcp/releases/tag/pictured-hop-player) · [Selection record](benchmarks/moving-lanes/transfer/traffic-history/hop-region/selection.json)
 
 ## Reading the whole word when one letter changes
 

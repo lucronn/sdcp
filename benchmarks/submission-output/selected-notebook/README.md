@@ -1,6 +1,6 @@
 # Which notebook does practice actually run?
 
-The current practice notebook also plays four in a row from the game picture. Its digest begins with `5179f24b0d4e`. [Selected release](https://github.com/lucronn/sdcp/releases/tag/pictured-column-player) · [Board and standard-game results](../../four-in-a-row/)
+The current practice notebook checks the frog’s hop with a small patch of the delivered picture. Its digest begins with `fb184860d97e`. [Selected release](https://github.com/lucronn/sdcp/releases/tag/pictured-hop-player) · [Two-host timing, game cameras and qualification](../../moving-lanes/transfer/traffic-history/hop-region/)
 
 The release also ran as a private Kaggle notebook with the official competition input. All 26 code cells matched the downloaded release and the ordinary save produced the expected Parquet. [Kaggle run and reproduction](../kaggle-save/)
 
