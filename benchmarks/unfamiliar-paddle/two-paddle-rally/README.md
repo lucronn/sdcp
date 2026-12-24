@@ -14,8 +14,10 @@ Each pair uses the same initial camera strip and the same minute of the same und
 | --- | --- | ---: | ---: | ---: | ---: |
 | Mac | 800 × 600 | 1 → 7 | 1 → 8 | 13 → 3 | 299 / 299 |
 | Mac | 960 × 680 | 1 → 1 | 1 → 4 | 13 → 8 | 299 / 299 |
+| Ubuntu | 800 × 600 | 1 → 7 | 1 → 8 | 13 → 3 | 299 / 299 |
+| Ubuntu | 960 × 680 | 1 → 1 | 1 → 4 | 13 → 8 | 299 / 299 |
 
-[Mac camera scorecards](mac.json) · [Original camera archives](https://github.com/lucronn/sdcp/releases/tag/two-paddle-rally)
+[Mac camera scorecards](mac.json) · [Ubuntu camera scorecards](ubuntu.json) · [Original camera archives](https://github.com/lucronn/sdcp/releases/tag/two-paddle-rally) · [Ubuntu gateway run](https://github.com/lucronn/sdcp/actions/runs/51688932548)
 
 ## How early did it see the return?
 

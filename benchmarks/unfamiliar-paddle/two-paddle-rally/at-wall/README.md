@@ -11,10 +11,13 @@ In a new minute on the wider court its longest rally reached **9 returns**, and 
 | Mac | 800 × 600 | 7 → 9 | 8 → 9 | 3 → 1 | 299 / 299 |
 | Mac | 960 × 680 | 1 → 9 | 4 → 9 | 8 → 1 | 299 / 299 |
 | Mac | 1024 × 720 | 1 → 9 | 4 → 9 | 8 → 1 | 299 / 299 |
+| Ubuntu | 960 × 680 | 1 → 9 | 4 → 9 | 8 → 1 | 299 / 299 |
 
-The 1024 × 720 window was held out until the second notebook was frozen. All three sizes use the same external Pong game and the same underlying court. Every pair started with matching pictures. A return requires the ball to reverse at a paddle. A passage beyond either one ends a rally. [Mac scorecards](mac.json) · [Criteria frozen before play](registration.md) · [Original recordings and packaged source](https://github.com/lucronn/sdcp/releases/tag/paddle-at-the-wall)
+The 1024 × 720 window was held out until the second notebook was frozen. All three sizes use the same external Pong game and the same underlying court. Every pair started with matching pictures. A return requires the ball to reverse at a paddle. A passage beyond either one ends a rally. [Mac scorecards](mac.json) · [Ubuntu scorecard](ubuntu.json) · [Ubuntu run](https://github.com/lucronn/sdcp/actions/runs/51689531557) · [Criteria frozen before play](registration.md) · [Original recordings and packaged source](https://github.com/lucronn/sdcp/releases/tag/paddle-at-the-wall)
 
 The package built from the previous release, compiled six native helpers and passed **838 tests**. On the previous three single-paddle cameras, all 447 moves still matched the selected notebook. This is an experimental practice notebook. [Package receipt](package.json) · [Single-paddle controls](single-paddle-controls.json)
+
+![The original paddle touches the bottom wall. The two marked strips locate its center at 579.8 pixels.](one-frame.png)
 
 ## Reproduction
 
