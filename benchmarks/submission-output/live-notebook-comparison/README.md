@@ -10,7 +10,7 @@ On a fresh Ubuntu runner, the two separate commands took **168.1 seconds** toget
 
 ## Use the comparison
 
-Extract the [pictured-hop-player practice source](https://github.com/lucronn/sdcp/releases/download/pictured-hop-player/practice-source.tar.gz), install the normal practice dependencies and supply the public organizer kit. Apply the practice-only change using this directory's installer. Run from the source directory with a fresh output path.
+Extract the [pictured-disc-endgames practice source](https://github.com/lucronn/sdcp/releases/download/pictured-disc-endgames/practice-source.tar.gz) or the [original measured release](https://github.com/lucronn/sdcp/releases/download/pictured-hop-player/practice-source.tar.gz). Both contain the same verified practice entry point. Install the normal practice dependencies, supply the public organizer kit, and apply the practice-only change using this directory's installer. Run from the source directory with a fresh output path.
 
 ```sh
 python /path/to/live-notebook-comparison/install.py .

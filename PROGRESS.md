@@ -8,6 +8,8 @@ I gave both four-in-a-row players 240 legal endgames. The previous player kept t
 
 Against the two outside opponents, both versions still drew one game in 8.6 seconds and won the other in 3.35. The improvement showed up on the generated endgames. [Live camera results](benchmarks/four-in-a-row/forced-wins/live.json) · [Original game recordings and receipts](https://github.com/lucronn/sdcp/releases/download/pictured-disc-endgames/four-original-games.tar.zst)
 
+I selected the revised notebook after it repeated all **596** public-game moves on both Mac and Ubuntu. Kaggle ran all 26 cells and built all six helpers on its private CPU save. [Selected download](https://github.com/lucronn/sdcp/releases/tag/pictured-disc-endgames) · [Mac checks](benchmarks/four-in-a-row/forced-wins/mac-stock.json) · [Ubuntu checks and both save layouts](benchmarks/four-in-a-row/forced-wins/ubuntu-stock.json) · [Kaggle receipt](benchmarks/four-in-a-row/forced-wins/kaggle-save.json)
+
 ## Checking two contest players on one live game
 
 I added a way to run two released players on the same game camera. Only the first plays. The second sees the same pictures and last move, then records what it would do. On the Mac, two separate maze runs took **99.1 seconds**. One shared run took **57.4 seconds**. On Ubuntu it went from **168.1 to 84.5 seconds**. On each machine all 149 decisions and pictures agreed with the separate games. Each game drew 600 frames. [Watch the 16-second comparison](media/practice-demos/live-notebook-comparison/comparison.mp4) · [Timing records and code](benchmarks/submission-output/live-notebook-comparison/)

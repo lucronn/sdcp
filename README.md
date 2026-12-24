@@ -2,7 +2,7 @@
 
 [Open the progress tracker](https://lucronn.github.io/sdcp/) · [Watch a demo](https://lucronn.github.io/sdcp/#demos) · [Latest milestone](https://lucronn.github.io/sdcp/#latest) · [Latest replay](https://lucronn.github.io/sdcp/#latest-replay) · [Browse all replays](https://lucronn.github.io/sdcp/#replays) · [Follow milestone updates (Atom)](https://github.com/lucronn/sdcp/commits/main/PROGRESS.md.atom)
 
-[Watch one contest notebook play all four public games](https://lucronn.github.io/sdcp/#milestone-one-notebook-four-public-games) · [Download the selected contest notebook](https://github.com/lucronn/sdcp/releases/download/pictured-hop-player/sdcp-contest.ipynb) · [Current release qualification](benchmarks/moving-lanes/transfer/traffic-history/hop-region/) · [Earlier full-length practice results](benchmarks/racing-health/next-program-clearance/stock-clock/) · [Notebook releases](https://github.com/lucronn/sdcp/releases)
+[Watch one contest notebook play all four public games](https://lucronn.github.io/sdcp/#milestone-one-notebook-four-public-games) · [Download the selected contest notebook](https://github.com/lucronn/sdcp/releases/download/pictured-disc-endgames/sdcp-contest.ipynb) · [Current release qualification](benchmarks/four-in-a-row/forced-wins/) · [Earlier full-length practice results](benchmarks/racing-health/next-program-clearance/stock-clock/) · [Notebook releases](https://github.com/lucronn/sdcp/releases)
 
 Running practice locally? [Sync your workspace to the selected notebook](benchmarks/submission-output/selected-notebook/).
 
@@ -12,9 +12,11 @@ Running practice locally? [Sync your workspace to the selected notebook](benchma
 
 **Checking a jump in Frogger.** The old player decoded **174,800 pixels** to check one hop. The revised player can use **1,537** around the frog and reuse the traffic it already read. It made the same **1,344 moves** with **12.8% less decision CPU on Mac** and **12.4% less on Ubuntu**. On a fresh Mac course both players reached bay 5 at 44.15 seconds. [Watch the rectangle follow the frog](https://lucronn.github.io/sdcp/#replay-f40d3c59c933a6d9) · [Code change and pixel checks](benchmarks/moving-lanes/transfer/traffic-history/hop-region/)
 
+**Choosing a move in four in a row.** With ten spaces left, the previous player allowed a draw. The revised player found a win nine drops ahead. It kept the best result on **240 of 240** generated endgames, up from **227**. Against the two outside opponents both versions drew one game and won one. [Watch the two choices](https://lucronn.github.io/sdcp/#replay-6c22ce5253b8c6d7) · [Check the board decisions](benchmarks/four-in-a-row/forced-wins/)
+
 ## Contest progress
 
-**Kaggle ran the previous player, `pictured-column-player`.** Its private notebook save loaded the competition data, built all six helpers and wrote the expected placeholder row. In a separate ten-minute practice test on Kaggle, that release finished the full game clock in one of four games. The current Frogger release has its own Mac and Ubuntu checks. [Hosted save and original file](benchmarks/submission-output/kaggle-save/) · [Full-length practice clocks](benchmarks/submission-output/kaggle-practice/comparison.json) · [Current release checks](benchmarks/moving-lanes/transfer/traffic-history/hop-region/)
+**Kaggle ran the current four-in-a-row player.** Its private CPU notebook loaded the official competition input, ran all 26 cells, built six native helpers and saved the expected placeholder row. The earlier ten-minute practice test used `pictured-column-player`, which finished the full clock in one of four games. [Current hosted save](benchmarks/four-in-a-row/forced-wins/kaggle-save.json) · [Earlier full-length practice clocks](benchmarks/submission-output/kaggle-practice/comparison.json)
 
 **The new contest notebook won four in a row in 3.35 seconds.** The previous player skipped every turn. The new player drew against the first computer and won against a second author’s opponent on its eighth disc. It repeated all 596 earlier moves on the four standard games on both Mac and Ubuntu. [Watch both boards](https://lucronn.github.io/sdcp/#replay-d83efdc51f9f6f9f) · [Game records and release checks](benchmarks/four-in-a-row/)
 

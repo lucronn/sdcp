@@ -16,6 +16,10 @@ In one position the previous move allowed a draw. Dropping into the second colum
 
 Both players drew the full 42-disc board against the first external opponent at 8.6 game seconds. Both won against the second opponent at 3.35 seconds. All 29 drops per player matched accepted clicks and visible placements. All four runs delivered 149 turns, drew 600 frames and exported an unscored organizer row of 0.0. A separate search through 49 possible two-reply openings in baseline self-play found no position where the moves differed. No additional live round was claimed from that search. [Live game records](live.json) · [Original game cameras and receipts](https://github.com/lucronn/sdcp/releases/download/pictured-disc-endgames/four-original-games.tar.zst) · [Sparring course result](sparring-result.json)
 
+## Released contest notebook
+
+Both notebooks made all 596 identical moves on four official games on the Mac and again on Ubuntu. Every delivered camera hash matched within each host. The first Ubuntu setup stopped before any game because it lacked JPEG development headers. The corrected worker compiled all six helpers and passed 783 baseline and 787 revised package tests, four complete 30-second games per player, and both notebook save layouts. The exact revised player separately ran on Kaggle as a private CPU notebook with the official data. Its ordinary save returned one placeholder row. [Mac stock](mac-stock.json) · [Ubuntu stock and saves](ubuntu-stock.json) · [Kaggle receipt](kaggle-save.json) · [Kaggle output](kaggle-save.parquet) · [Two-referee Ubuntu reproduction](https://github.com/lucronn/sdcp/actions/runs/51550452737)
+
 ## Reproduce
 
 From this directory run `python3 verify.py` using Python 3.12 or later. It downloads the two frozen notebooks, verifies their identities, regenerates all 240 boards, and recomputes the choices and outcome of every legal root move using two distinct board representations. The player never receives either referee's results.

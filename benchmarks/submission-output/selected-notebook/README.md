@@ -1,8 +1,8 @@
 # Which notebook does practice actually run?
 
-The current practice notebook checks the frog’s hop with a small patch of the delivered picture. Its digest begins with `fb184860d97e`. [Selected release](https://github.com/lucronn/sdcp/releases/tag/pictured-hop-player) · [Two-host timing, game cameras and qualification](../../moving-lanes/transfer/traffic-history/hop-region/)
+The current practice notebook checks for forced wins and draws on a late four-in-a-row board. Its digest begins with `47760a77a7a5`. It kept the best outcome on all 240 tested endgames and repeated all 596 stock moves on each of two hosts. [Selected release](https://github.com/lucronn/sdcp/releases/tag/pictured-disc-endgames) · [Strategy, live games and qualification](../../four-in-a-row/forced-wins/)
 
-The release also ran as a private Kaggle notebook with the official competition input. All 26 code cells matched the downloaded release and the ordinary save produced the expected Parquet. [Kaggle run and reproduction](../kaggle-save/)
+This exact release ran as a private Kaggle CPU notebook with the official competition input. All 26 cells matched the installed release and its ordinary save produced the expected Parquet row. [Kaggle save receipt](../../four-in-a-row/forced-wins/kaggle-save.json) · [Saved file](../../four-in-a-row/forced-wins/kaggle-save.parquet)
 
 The original handoff study below compared the Hextris camera release with an older local maze notebook. [Original study release](https://github.com/lucronn/sdcp/releases/tag/exact-puzzle-thumbnail)
 
