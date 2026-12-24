@@ -16,7 +16,7 @@ The two clean runs matched all 149 controls and 595 of 596 delivered photos. Bot
 
 ## Run it
 
-Extract the [practice source](https://github.com/lucronn/sdcp/releases/download/ordinary-missed-reply-clocks/practice-source.tar.gz) and use the existing command from its directory. The source rebuilds the [selected contest notebook](https://github.com/lucronn/sdcp/releases/download/first-matching-reader/sdcp-contest.ipynb) byte for byte. [Release hashes](package.json) · [Runner source changes](runner.patch)
+Extract the [practice source](https://github.com/lucronn/sdcp/releases/download/ordinary-missed-reply-clocks/practice-source-v2.tar.gz) and use the existing command from its directory. The source rebuilds the [selected contest notebook](https://github.com/lucronn/sdcp/releases/download/first-matching-reader/sdcp-contest.ipynb) byte for byte. [Current release hashes](package-v2.json) · [Runner source changes](runner.patch)
 
 ```sh
 uv run practice_notebook.py sdcp-contest.ipynb practice-run --official /path/to/competition.zip --games off_line --minutes .5
@@ -25,3 +25,5 @@ uv run practice_notebook.py sdcp-contest.ipynb practice-run --official /path/to/
 Look in the game's `practice.json` for `missed_reply_clocks`. When two delivered observations bracket a gap, the following row in `turns.jsonl` carries `preceding_gap_clock`. A matching action receipt, frame, game time, session and nested monotonic timestamps are needed for the split. Missing or inconsistent records are marked unavailable. A new episode starts with no pending reply. The participant overwrites one **88-byte** local file before returning. Clean runs have no extra per-turn timing records. Full profiles remain available with `--profile-decisions` and `--profile-decisions-mapped`. [Recompute intervals from native receipts](verify.py)
 
 The SDK also permits an observation with no frame number. For that case the launcher clears its last callback slot, preserves the player’s reply and marks frame-cadence coverage unavailable when it cannot establish the grid. The new regression test calls the regular timed participant with a known frame followed by an unnumbered one. [Optional-frame handling and test](optional-frame.patch)
+
+On the public racing game, the Mac launcher returned the same 149 controls and received the same 149 camera hashes as the earlier selected notebook’s archived run. Both scored 168 points. In separate six-second runs, both full profiling options recorded all 29 participant callbacks. [Cross-check the race](mac-race.json) · [Download and full-profile checks](installation.json) · [Compare the stock originals](stock_compare.py)
