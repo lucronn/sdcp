@@ -1,0 +1,152 @@
+--- a/paddle.py
++++ b/paddle.py
+@@ -79,13 +79,15 @@
+     return Image.fromarray(((high - low) >= EDGE_THRESHOLD).astype(np.uint8) * 255)
+ 
+ 
+-def court_picture(jpeg, side, thumbnail, boxes, *, enclosed=False):
++def court_picture(jpeg, side, thumbnail, boxes, *, enclosed=False, reader=None):
+     gray = thumbnail(jpeg, 400).convert("L")
+     if side in ("left", "right"):
+         gray = gray.transpose(Image.Transpose.TRANSPOSE)
+     if side in ("left", "top"):
+         gray = gray.transpose(Image.Transpose.FLIP_TOP_BOTTOM)
+-    outline = court_outline(gray)
++    outline = reader.read(gray, EDGE_THRESHOLD) if reader is not None else None
++    if outline is None:
++        outline = court_outline(gray)
+     paddles, balls = [], []
+     scale = min(gray.size)
+     for l, t, r, b in boxes(outline):
+@@ -317,6 +319,9 @@
+ 
+ class PaddlePlayer:
+     def __init__(self, binding):
++        from change_scan import ContrastOutline, contrast_reader
++        function = contrast_reader()
++        self.outline = ContrastOutline(function) if function is not None else None
+         self.side, self.keys = binding
+         self.pulse = None
+         self.speed = None
+@@ -341,9 +346,10 @@
+         stamp, previous = min(
+             history, key=lambda entry: abs(obs.elapsed_s - entry[0] - 0.10)
+         )
+-        gray, guard, balls = court_picture(obs.image, self.side, thumbnail, boxes, enclosed=bool(self.keys))
++        gray, guard, balls = court_picture(obs.image, self.side, thumbnail, boxes,
++                                           enclosed=bool(self.keys), reader=self.outline)
+         old_gray, old_guard, old_balls = court_picture(
+-            previous, self.side, thumbnail, boxes, enclosed=bool(self.keys)
++            previous, self.side, thumbnail, boxes, enclosed=bool(self.keys), reader=self.outline
+         )
+         rails = None
+         if self.keys:
+--- a/change_scan.py
++++ b/change_scan.py
+@@ -32,6 +32,46 @@
+         return tuple(bounds), None
+     bits = cells.raw[:cols * rows].decode('ascii')
+     return tuple(bounds), [bits[i:i+cols] for i in range(0, len(bits), cols)]
++
++
++
++@lru_cache(maxsize=1)
++def contrast_reader():
++    for library in _rgb_libraries():
++        function = getattr(library, 'sdcp_contrast_outline_v1', None)
++        if function is not None:
++            function.argtypes = [c_char_p, c_char_p, c_size_t, c_int, c_int, c_int, c_void_p, c_size_t]
++            function.restype = c_int
++            return function
++    return None
++
++
++class ContrastOutline:
++    """An episode's previous grayscale evidence and its exact local-contrast mask."""
++
++    def __init__(self, function):
++        self.function = function
++        self.previous = self.geometry = self.mask = None
++        self.updated = None
++
++    def read(self, image, threshold):
++        from PIL import Image
++
++        width, height = image.size
++        if (image.mode != 'L' or type(threshold) is not int or not 0 <= threshold <= 255 or
++                not 0 < width <= 4096 or not 0 < height <= 4096 or width * height > 4194304):
++            return None
++        current = image.tobytes()
++        geometry = (width, height, threshold)
++        previous = self.previous if self.geometry == geometry else None
++        if previous is None:
++            self.mask = create_string_buffer(len(current))
++        updated = self.function(current, previous, len(current), width, height, threshold, self.mask, len(self.mask))
++        if updated < 0:
++            self.previous = self.geometry = self.mask = self.updated = None
++            return None
++        self.previous, self.geometry, self.updated = current, geometry, updated
++        return Image.frombytes('L', image.size, memoryview(self.mask).cast('B'))
+ 
+ 
+ def _rgb_libraries():
+--- a/sdcp_change_grid.c
++++ b/sdcp_change_grid.c
+@@ -2,6 +2,57 @@
+ #include <stddef.h>
+ #include <stdint.h>
+ #include <string.h>
++
++/* Compute local contrast only where a contributing grayscale sample changed.
++ * The caller owns the mask for the previous frame with this size and threshold. */
++int sdcp_contrast_outline_v1(const uint8_t *pixels, const uint8_t *previous,
++        size_t length, int width, int height, int threshold, uint8_t *mask, size_t capacity) {
++    if (!pixels || !mask || width < 1 || width > 4096 || height < 1 || height > 4096 ||
++            length != (size_t)width * height || length > 4194304 || capacity != length ||
++            threshold < 0 || threshold > 255) return -1;
++
++    enum { tile_width = 32, tile_height = 8 };
++    int updated = 0;
++    for (int top = 0; top < height; top += tile_height) {
++        int bottom = top + tile_height < height ? top + tile_height : height;
++        int first = top > 0 ? top - 1 : 0;
++        int end = bottom < height ? bottom + 1 : height;
++        if (previous && !memcmp(pixels + (size_t)first * width, previous + (size_t)first * width,
++                               (size_t)(end - first) * width)) continue;
++        for (int left = 0; left < width; left += tile_width) {
++            int right = left + tile_width < width ? left + tile_width : width;
++            if (previous) {
++                int start = left > 0 ? left - 1 : 0;
++                int stop = right < width ? right + 1 : width;
++                int row = first;
++                for (; row < end; row++) {
++                    size_t offset = (size_t)row * width + start;
++                    if (memcmp(pixels + offset, previous + offset, (size_t)(stop - start))) break;
++                }
++                if (row == end) continue;
++            }
++            for (int y = top; y < bottom; y++) {
++                int above = y > 0 ? y - 1 : y;
++                int below = y + 1 < height ? y + 1 : y;
++                for (int x = left; x < right; x++) {
++                    int x0 = x > 0 ? x - 1 : x;
++                    int x1 = x + 1 < width ? x + 1 : x;
++                    int low = 255, high = 0;
++                    for (int dy = above; dy <= below; dy++) {
++                        const uint8_t *line = pixels + (size_t)dy * width;
++                        for (int dx = x0; dx <= x1; dx++) {
++                            if (line[dx] < low) low = line[dx];
++                            if (line[dx] > high) high = line[dx];
++                        }
++                    }
++                    mask[(size_t)y * width + x] = high - low >= threshold ? 255 : 0;
++                }
++            }
++            updated += (right - left) * (bottom - top);
++        }
++    }
++    return updated;
++}
+ 
+ static int rgb16_layout(int width, int height, size_t stride) {
+     return width >= 1 && width <= 4096 && height >= 1 && height <= 4096 &&
