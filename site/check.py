@@ -85,9 +85,24 @@ def check_desktop_archive(checkout, tracked):
                    for row in matches for record in row["outcomes"])
 
 
+def check_change_history(directory):
+    sample = json.loads((directory / "example.json").read_bytes())
+    frames = sample["frames"]
+    digests = {f["image"]: checksum(directory / f["image"]) for f in frames}
+    ordered = [digests[f["image"]] for f in frames]
+    assert ordered[0] == ordered[-1]
+    edges = [frames[i]["frame"] for i in range(1,len(frames))
+             if (ordered[i-1] == ordered[0]) != (ordered[i] == ordered[0])]
+    assert sample["old"] == edges[:2] and sample["new"] == edges and len(edges) == 4
+    assert sample["image_bytes"] == 0 and 0 < sample["receipt_bytes"] <= 200
+    for asset in ("index.html","replay.js","style.css"):
+        assert (directory/asset).stat().st_size > 0
+
+
 def check(root):
     from prepare_road_test import check_published
     check_published(root / 'road-test')
+    check_change_history(root / 'change-history')
     replay = root / 'camera-replay'
     for directory, first in ((replay, 4946), (replay / 'columns', 1), (replay / 'paddle', 1)):
         camera = json.loads((directory / 'camera.json').read_bytes())
