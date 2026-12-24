@@ -1,0 +1,68 @@
+name: Execute the selected notebook in Kaggle's upload format
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/check-kaggle-upload.yml'
+      - 'benchmarks/submission-output/kaggle-save/*.py'
+permissions:
+  contents: read
+jobs:
+  save:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /benchmarks/submission-output/sync_notebook.py
+            /benchmarks/submission-output/submission_output.py
+            /benchmarks/submission-output/kaggle-save/
+            /benchmarks/submission-output/public-roster/hosted-linux/prepare.py
+            /benchmarks/submission-output/public-roster/hosted-linux/inputs.json
+            /benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Prepare the release and capture the official client's request locally
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bench=benchmarks/submission-output
+          study="$bench/kaggle-save"
+          out="$RUNNER_TEMP/kaggle-save"
+          mkdir -p "$out"
+          python -m pip install kaggle==2.2.6 kagglesdk==0.1.40
+          python -m unittest discover -s "$study" -p test_stage.py
+          python "$study/stage.py" "$out/bundle" --owner sdcpformatcheck > "$out/selection.json"
+          python "$study/stage.py" "$out/bundle" --owner sdcpformatcheck > "$out/repeat.json"
+          cmp "$out/selection.json" "$out/repeat.json"
+          python "$study/check_upload.py" "$out/bundle" "$out/selection.json" "$out/serialized"
+      - name: Execute the request's cells with Jupyter and the public competition SDK
+        run: |
+          bench=benchmarks/submission-output
+          out="$RUNNER_TEMP/kaggle-save"
+          python -m pip install -r "$bench/public-roster/owned-reader/arm-linux/requirements.txt" ipykernel nbclient
+          sudo install -d -o "$(id -u)" -g "$(id -g)" /kaggle/input/competitions /kaggle/working
+          python - <<'PY'
+          import json, sys
+          from pathlib import Path
+          tools = Path("benchmarks/submission-output/public-roster/hosted-linux")
+          sys.path.insert(0, str(tools.resolve()))
+          from prepare import stage_kit
+          stage_kit(Path("/kaggle/input/competitions/generalist-gaming-agent"), json.loads((tools / "inputs.json").read_bytes()))
+          PY
+          python "$bench/kaggle-save/run_save.py" "$out/serialized" /kaggle/working "$out/execution.json"
+          cp /kaggle/working/submission.parquet "$out/submission.parquet"
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: kaggle-upload-rehearsal
+          path: |
+            ${{ runner.temp }}/kaggle-save/selection.json
+            ${{ runner.temp }}/kaggle-save/serialized/serialization.json
+            ${{ runner.temp }}/kaggle-save/execution.json
+            ${{ runner.temp }}/kaggle-save/submission.parquet
+          if-no-files-found: error
