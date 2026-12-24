@@ -11,7 +11,7 @@ Each player answered all 299 requests on each board. The trial missed the minimu
 
 ![Original counters at the end of the four games](final-counters.png)
 
-On board A the trial sent a fourth Right after the third had been accepted but before it appeared on screen. The bar passed its destination. The original player settled that second piece at 8.85 seconds and the trial took 10.20 seconds. I registered a second comparison that carries an acknowledged sideways tap until the next picture accounts for it. [Correction and board selection](pending-shifts/registration.md) · [Experiment issue](https://github.com/lucronn/sdcp/issues/202)
+On board A the trial sent a fourth Right after the third had been accepted but before it appeared on screen. The bar passed its destination. The original player settled that second piece at 8.85 seconds and the trial took 10.20 seconds. The correction kept track of the outstanding tap and landed the same bar at 8.40 seconds. It cleared 8 rows against 6 on the two comparison boards C and D. [Watch the correction and check all three boards](pending-shifts/README.md) · [Experiment issue](https://github.com/lucronn/sdcp/issues/202)
 
 ## Reproduce the comparison
 

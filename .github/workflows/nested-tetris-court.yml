@@ -75,3 +75,16 @@ jobs:
           "$py" rebuild.py "$RUNNER_TEMP/preview.ipynb" "$RUNNER_TEMP/preview-timed.ipynb" --study horizontal-steps/preview
           "$py" horizontal-steps/audit.py "$RUNNER_TEMP/racing.ipynb" "$RUNNER_TEMP/single-timed.ipynb" "$RUNNER_TEMP/preview.ipynb" "$RUNNER_TEMP/preview-timed.ipynb" --check
           "$py" horizontal-steps/verify_qualification.py
+
+      - name: Recount all three players on the paired-movement boards
+        working-directory: benchmarks/worded-game-starts/block-court/shift-descent
+        run: |
+          py="$RUNNER_TEMP/check/bin/python"
+          curl --fail --location --retry 3 --output "$RUNNER_TEMP/paired-release.ipynb" https://github.com/lucronn/sdcp/releases/download/camera-road-margins/sdcp-contest.ipynb
+          "$py" rebuild.py "$RUNNER_TEMP/paired-release.ipynb" "$RUNNER_TEMP/paired-trial.ipynb"
+          "$py" rebuild.py "$RUNNER_TEMP/paired-trial.ipynb" "$RUNNER_TEMP/paired-revised.ipynb" --pending
+          "$py" audit.py --check
+          "$py" pending-shifts/measure.py --check
+          "$py" pending-shifts/planned_column.py "$RUNNER_TEMP/paired-release.ipynb" release --check
+          "$py" pending-shifts/planned_column.py "$RUNNER_TEMP/paired-trial.ipynb" candidate --check
+          "$py" pending-shifts/planned_column.py "$RUNNER_TEMP/paired-revised.ipynb" revised --check

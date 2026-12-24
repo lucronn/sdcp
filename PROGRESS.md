@@ -4,7 +4,9 @@
 
 ## When a keypress outruns the screen
 
-The released Tetris player cleared **3 and 1 rows** on two fresh boards. A trial that combined a sideways move and Down cleared **2 and 0**. At six seconds the trial had moved the same bar one square lower. It then sent an extra Right while the previous move was still on its way to the screen. The second piece landed **1.35 seconds later**. [Watch the original game pictures](media/practice-demos/paired-block-moves/one-decision.mp4) · [Check both boards and their final counters](benchmarks/worded-game-starts/block-court/shift-descent/) · [Follow the correction](https://github.com/lucronn/sdcp/issues/202)
+At **6.20 seconds**, two Tetris players saw the same bar one column short. The first trial sent another Right. The correction remembered the Right already in flight and waited. The first trial overshot and landed at **10.20 seconds**. The correction landed at **8.40**. The released player took **8.85**. [Watch the three cameras](media/practice-demos/paired-block-moves/one-extra-right.mp4) · [See the exact pictures, intended columns and original receipts](benchmarks/worded-game-starts/block-court/shift-descent/pending-shifts/)
+
+On two comparison boards, the release cleared **6 rows** in total and the correction cleared **8**. Board C went from 1 to 3 rows (230 to 430 points). D stayed at 5 rows (547 to 639 points). On the board used to diagnose the issue, both cleared 3 rows and the correction placed 17 pieces against 14. All eight 60-second games answered all 299 turns. The correction met the registered line and reply thresholds on these boards. [Check the original final counters](benchmarks/worded-game-starts/block-court/shift-descent/pending-shifts/final-counters.png) · [See the first two-key trial](media/practice-demos/paired-block-moves/one-decision.mp4) · [Download the tested practice notebook](https://raw.githubusercontent.com/lucronn/sdcp/main/benchmarks/worded-game-starts/block-court/shift-descent/pending-shifts/paired-moves.ipynb)
 
 ## What stopped three of the four stock games?
 
