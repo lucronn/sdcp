@@ -3,13 +3,11 @@
 from argparse import ArgumentParser
 from hashlib import sha256
 from pathlib import Path
-from tempfile import TemporaryDirectory
 from PIL import Image, ImageDraw, ImageFont
 
 from practice_pair import HERE, ROLES, read
 from pair import save
-from race_archives import unpack_archive
-from score import cards
+from archived_cards import archived_cards
 
 
 def collect(archives, study=HERE):
@@ -17,18 +15,14 @@ def collect(archives, study=HERE):
     exposures = {}
     for group, entries in read(study / "archives.json").items():
         for road, item in entries.items():
-            with TemporaryDirectory() as tmp:
-                folder = Path(tmp) / road
-                unpack_archive(item, archives / item["asset"], folder)
-                for role in ROLES:
-                    for card, image in cards(folder / (road + "-" + role)):
-                        key = card["score_crop"]
-                        if key in images and images[key].tobytes() != image.tobytes():
-                            raise ValueError("Different score crops with the same name")
-                        images[key] = image.copy()
-                        exposures.setdefault(key, []).append(
-                            [group, road, role, card["frame"]]
-                        )
+            recorded = archived_cards(item, archives / item["asset"], road)
+            for role in ROLES:
+                for card, image in recorded[role]:
+                    key = card["score_crop"]
+                    if key in images and images[key].tobytes() != image.tobytes():
+                        raise ValueError("Different score crops with the same name")
+                    images[key] = image
+                    exposures.setdefault(key, []).append([group, road, role, card["frame"]])
     sheet = Image.new("RGB", (880, max(1, (len(images) + 1) // 2) * 66), "#faf8ef")
     draw = ImageDraw.Draw(sheet)
     boxes = {}

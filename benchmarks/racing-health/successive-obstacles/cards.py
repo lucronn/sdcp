@@ -1,6 +1,7 @@
 """Catalog the printed score line on actual result cards for independent transcription."""
 import argparse
 from hashlib import sha256
+from io import BytesIO
 import json
 from pathlib import Path
 
@@ -12,21 +13,32 @@ def lines(path):
     return [json.loads(line) for line in path.read_bytes().splitlines()]
 
 
-def cards(race):
-    """Record the first full participant picture of each transition back to the menu."""
-    result=[]
-    previous='menu'
-    for row in lines(race/'turns.jsonl'):
-        if row['race_screen']=='menu' and previous=='racing':
-            path=race/'pictures'/(row['image_sha256']+'.jpg')
-            assert sha256(path.read_bytes()).hexdigest()==row['image_sha256']
-            with Image.open(path) as source:
-                assert source.size==(640,640)
-                score=source.convert('RGB').crop((236,232,426,267))
-            result.append((dict(frame=row['frame'],image=row['image_sha256'],
-                                score_crop=sha256(score.tobytes()).hexdigest()),score))
-        previous=row['race_screen']
+def result_frames(turns):
+    """The first decision picture after each return to the menu."""
+    previous = 'menu'
+    for row in turns:
+        if row['race_screen'] == 'menu' and previous == 'racing':
+            yield row['frame'], row['image_sha256']
+        previous = row['race_screen']
+
+
+def read_cards(frames, picture):
+    result = []
+    for frame, key in frames:
+        raw = picture(key)
+        if sha256(raw).hexdigest() != key:
+            raise ValueError(f'Wrong original score picture at frame {frame}')
+        with Image.open(BytesIO(raw)) as source:
+            if source.size != (640, 640):
+                raise ValueError(f'Unexpected racing picture dimensions: {source.size}')
+            score = source.convert('RGB').crop((236, 232, 426, 267))
+        result.append((dict(frame=frame, image=key, score_crop=sha256(score.tobytes()).hexdigest()), score))
     return result
+
+
+def cards(race):
+    frames = result_frames(lines(race / 'turns.jsonl'))
+    return read_cards(frames, lambda key: (race / 'pictures' / (key + '.jpg')).read_bytes())
 
 
 def sheet(root,target, *, pairs=None):

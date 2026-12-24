@@ -1,0 +1,71 @@
+name: Verify printed scores from racing archives
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/verify-archived-racing-scorecards.yml'
+      - 'benchmarks/racing-health/one-more-outward-tick/archived_cards.py'
+      - 'benchmarks/racing-health/one-more-outward-tick/scorecards.py'
+      - 'benchmarks/racing-health/one-more-outward-tick/test_archived_cards.py'
+      - 'benchmarks/racing-health/successive-obstacles/cards.py'
+      - 'benchmarks/racing-health/visible-lookahead/race_archives.py'
+      - 'benchmarks/racing-health/streamed-scorecards/*.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /benchmarks/racing-health/**/*.py
+            /benchmarks/racing-health/break-the-five-crash-loop/archives.json
+            /benchmarks/racing-health/break-the-five-crash-loop/score-crops.json
+            /benchmarks/racing-health/break-the-five-crash-loop/scorecards.png
+            /benchmarks/racing-health/one-extra-detour-tick/archives.json
+            /benchmarks/racing-health/one-extra-detour-tick/score-crops.json
+            /benchmarks/racing-health/one-extra-detour-tick/scorecards.png
+            /benchmarks/submission-output/public-roster/hosted-linux/prepare.py
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Prepare both reader versions and the original recordings
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python -m pip install Pillow==13.0.0 polars==2.2.0
+          git fetch --filter=blob:none --depth=1 origin 9732d2e6de3b07dcafb53652e0243a1d0c809de4
+          python - <<'PY'
+          import json, os, subprocess
+          from pathlib import Path
+          for study, tag in (
+              ("one-extra-detour-tick", "racing-one-extra-detour-tick"),
+              ("break-the-five-crash-loop", "racing-shallow-escape"),
+          ):
+              folder = Path(os.environ["RUNNER_TEMP"]) / study
+              folder.mkdir()
+              manifest = json.loads((Path("benchmarks/racing-health") / study / "archives.json").read_bytes())
+              patterns = [arg for group in manifest.values() for item in group.values() for arg in ("-p", item["asset"])]
+              subprocess.run(["gh", "release", "download", tag, "--dir", folder, *patterns], check=True)
+          PY
+      - name: Check both command modes and measure the nineteen-road comparison
+        env:
+          HEALTH: benchmarks/racing-health
+        run: |
+          python -m unittest discover -s "$HEALTH/one-more-outward-tick" -p test_archived_cards.py
+          for study in one-extra-detour-tick break-the-five-crash-loop; do
+            python "$HEALTH/streamed-scorecards/check_output.py" "$RUNNER_TEMP/$study" "$HEALTH/$study" > "$RUNNER_TEMP/$study.json"
+          done
+          python "$HEALTH/streamed-scorecards/compare.py" "$RUNNER_TEMP/one-extra-detour-tick" > "$RUNNER_TEMP/ubuntu.json"
+      - uses: actions/upload-artifact@v6
+        with:
+          name: scorecard-comparison
+          path: |
+            ${{ runner.temp }}/one-extra-detour-tick.json
+            ${{ runner.temp }}/break-the-five-crash-loop.json
+            ${{ runner.temp }}/ubuntu.json
+          if-no-files-found: error
