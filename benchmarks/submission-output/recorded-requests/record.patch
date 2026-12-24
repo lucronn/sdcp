@@ -1,0 +1,97 @@
+--- a/practice_notebook.py
++++ b/practice_notebook.py
+@@ -144,7 +144,8 @@
+ class Observations:
+     """Read evidence off the game thread. Bounded storage keeps one run small."""
+ 
+-    def __init__(self, game, folder=Path('.'), *, hash_frames=False, cave_digs=False, maze_motion=False):
++    def __init__(self, game, folder=Path('.'), *, hash_frames=False, cave_digs=False, maze_motion=False, record_requests=False):
++        self.record_requests = record_requests
+         self.game = game
+         self.folder = folder
+         self.hash_frames = hash_frames
+@@ -201,8 +202,17 @@
+ 
+     def consume(self):
+         try:
+-            with (self.folder/'turns.jsonl').open('w', buffering=1) as log:
++            capture = nullcontext()
++            if self.record_requests:
++                from practice_replay import request_stream
++                capture = request_stream(self.folder)
++            with (self.folder/'turns.jsonl').open('w', buffering=1) as log, capture as stream:
+                 while (item := self.queue.get()) is not None:
++                    if stream is not None:
++                        packet = item[0]
++                        wire = packet.pop('organizer_request').SerializeToString(deterministic=True)
++                        stream.write(wire)
++                        packet['recorded_request'] = {'bytes': len(wire), 'sha256': hashlib.sha256(wire).hexdigest()}
+                     self.record(log, *item)
+         except Exception as exc:
+             self.error = exc
+@@ -318,7 +328,9 @@
+         if t <= 12:
+             path = self.folder / 'opening' / f'{int(frame):05d}.jpg'
+             path.write_bytes(jpeg)
+-        if t <= 12 or self.hash_frames or self.maze_motion is not None:
++        if 'recorded_request' in packet:
++            row['recorded_request'] = packet['recorded_request']
++        if t <= 12 or self.hash_frames or self.maze_motion is not None or self.record_requests:
+             row['image_sha256'] = hashlib.sha256(jpeg).hexdigest()
+         if self.hash_frames or self.maze_motion is not None:
+             row['image_bytes'] = len(jpeg)
+@@ -378,7 +390,7 @@
+     return {**observation, 'info': public_info}
+ 
+ 
+-def run_games(port, games, *, withhold_game_labels=False, timings=None, profile_session=None, hash_frames=False, cave_digs=False, maze_motion=False, reuse_tool_catalog=False, profile_rendering=False, gap_pictures=None, comparison=None):
++def run_games(port, games, *, withhold_game_labels=False, timings=None, profile_session=None, hash_frames=False, cave_digs=False, maze_motion=False, reuse_tool_catalog=False, profile_rendering=False, gap_pictures=None, comparison=None, record_requests=False):
+     from kaggle_evaluation import gga_gateway
+     from kaggle_evaluation.core import relay
+ 
+@@ -392,7 +404,7 @@
+                 folder = folder/'retry'
+             (folder/'opening').mkdir(parents=True)
+             self.current_observer = Observations(game_id, folder, hash_frames=hash_frames, cave_digs=cave_digs,
+-                                                maze_motion=maze_motion)
++                                                maze_motion=maze_motion, record_requests=record_requests)
+             self.current_observer.gap_pictures = gap_pictures
+             observers[game_id] = self.current_observer
+             try:
+@@ -446,6 +458,8 @@
+                     clock = self.pending_observation['gateway_clock']
+                     clock['reply_ns'] = time.perf_counter_ns()
+                     elapsed_ms = (clock['reply_ns'] - clock['request_start_ns']) / 1_000_000
++                if record_requests:
++                    self.pending_observation['organizer_request'] = args[0]
+                 self.current_observer.receive(self.pending_observation, reply, elapsed_ms)
+                 if comparison is not None:
+                     comparison.observe(self.current_observer.game, self.pending_observation, args[0], reply)
+@@ -568,6 +582,8 @@
+                 client_options['comparison'] = comparison
+             if getattr(args, 'withhold_game_labels', False):
+                 client_options['withhold_game_labels'] = True
++            if getattr(args, 'record_requests', False):
++                client_options['record_requests'] = True
+             if gap_pictures is not None:
+                 client_options['gap_pictures'] = gap_pictures
+             if getattr(args, 'profile_rendering', False):
+@@ -621,6 +637,9 @@
+         if getattr(args, 'reuse_tool_catalog', False):
+             receipt['practice_request_builder'] = 'reuse-tool-catalog'
+         receipt['evidence_directory'] = str(witness.folder.relative_to(output))
++        if getattr(args, 'record_requests', False):
++            from practice_replay import recording_receipt
++            receipt['request_recording'] = recording_receipt(witness.folder, games, run['steps'])
+         if getattr(args, 'link_opening_frames', False):
+             from practice_opening_storage import opening_storage
+             first_attempt = output if len(games) == 1 else output/'games'/game
+@@ -931,6 +950,8 @@
+                             help='Keep the two delivered JPEGs around a missed turn within this run-wide byte budget.')
+         parser.add_argument('--hash-frames', action='store_true',
+                             help='Record the SHA-256 and size of every delivered JPEG for replay comparison.')
++        parser.add_argument('--record-requests', action='store_true',
++                            help='Save exact organizer requests for later notebook comparisons without a browser.')
+         parser.add_argument('--compare-notebook', type=Path, metavar='SECOND.ipynb',
+                             help='Send the same live requests to a second notebook and record its first different action.')
+         parser.add_argument('--link-opening-frames', action='store_true',
