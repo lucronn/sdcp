@@ -1,0 +1,158 @@
+--- a/crate_puzzle.py
++++ b/crate_puzzle.py
+@@ -9,6 +9,7 @@
+ import re
+ 
+ from PIL import Image
++from change_scan import neutral_scanlines
+ 
+ try:
+     import numpy as np
+@@ -42,7 +43,10 @@
+ 
+ def wall_centers(mask):
+     """Find regular wall faces, allowing whole rows or columns without a face."""
+-    scan = mask[::4]
++    return centers_from_lines(mask[::4])
++
++
++def centers_from_lines(scan):
+     pad = np.pad(scan, ((0, 0), (1, 1)), constant_values=False)
+     _, starts = np.nonzero(~pad[:, :-1] & pad[:, 1:])
+     _, ends = np.nonzero(pad[:, :-1] & ~pad[:, 1:])
+@@ -78,18 +82,43 @@
+     r, g, b = pixels.transpose(2, 0, 1)
+     gray = (r > 105) & (r < 166) & (abs(r - g) < 7) & (abs(g - b) < 7)
+     x, y = wall_centers(gray), wall_centers(gray.T)
++    return join_axes(x, y)
++
++
++def join_axes(x, y):
+     if x and y and abs(x[1] - y[1]) <= 1.8:
+         return x[0], y[0], round(min(x[1], y[1]) * 0.12)
+     return None
+ 
+ 
+-def read_board(jpeg, axes=None):
++class WallRegistration:
++    def __init__(self):
++        self.size = None
++        self.masks = (None, None)
++        self.axes = [None, None]
++
++    def locate(self, rgb, pixels):
++        height, width = pixels.shape[:2]
++        masks = neutral_scanlines(rgb, width, height, 4, 106, 165, 6)
++        if masks is None:
++            return geometry(pixels.astype(np.int16))
++        for axis, length in enumerate((width, height)):
++            if self.size != (width, height) or masks[axis] != self.masks[axis]:
++                lines = np.frombuffer(masks[axis], dtype=np.bool_).reshape(-1, length)
++                self.axes[axis] = centers_from_lines(lines)
++        self.size, self.masks = (width, height), masks
++        return join_axes(*self.axes)
++
++
++def read_board(jpeg, axes=None, *, registration=None):
+     with Image.open(BytesIO(jpeg)) as im:
+         w, h = im.size
+         im.draft("RGB", (max(1, w // 2), max(1, h // 2)))
+-        pixels = np.asarray(im.convert("RGB")).astype(np.int16)
++        image = im if im.mode == "RGB" else im.convert("RGB")
++        rgb = image.tobytes()
++        pixels = np.frombuffer(rgb, dtype=np.uint8).reshape(image.height, image.width, 3)
+     if axes is None:
+-        axes = geometry(pixels)
++        axes = registration.locate(rgb, pixels) if registration is not None else geometry(pixels.astype(np.int16))
+     if not axes:
+         return None, None
+     xs, ys, offset = axes
+@@ -329,12 +358,13 @@
+     def __init__(self, keys):
+         self.keys = keys
+         self.last_jpeg = self.picture = None
++        self.walls = WallRegistration()
+         self.layout = self.search = self.route = self.expected = None
+ 
+     def decide(self, obs):
+         wait = ("skip", {})
+         if obs.image != self.last_jpeg:
+-            self.picture, _ = read_board(obs.image)
++            self.picture, _ = read_board(obs.image, registration=self.walls)
+             self.last_jpeg = obs.image
+         board = self.picture
+         if board is None:
+--- a/change_scan.py
++++ b/change_scan.py
+@@ -192,3 +192,33 @@
+             read.restype = c_int
+             return read
+     return None
++
++
++@lru_cache(maxsize=1)
++def neutral_line_reader():
++    for library in _rgb_libraries():
++        reader = getattr(library, 'sdcp_neutral_scanlines', None)
++        if reader is not None:
++            reader.argtypes = [c_char_p, c_size_t, c_int, c_int, c_int, c_int, c_int, c_int,
++                               POINTER(c_char), c_size_t, POINTER(c_char), c_size_t]
++            reader.restype = c_int
++            return reader
++    return None
++
++
++def neutral_scanlines(rgb, width, height, step, low, high, delta):
++    """Two independent byte masks on horizontal and vertical lines of the current RGB frame."""
++    if (type(rgb) is not bytes or not all(type(v) is int for v in (width, height, step, low, high, delta))
++            or not 1 <= width <= 4096 or not 1 <= height <= 4096 or width * height > 4194304
++            or len(rgb) != 3 * width * height or not 1 <= step <= 64
++            or not 0 <= low <= high <= 255 or not 0 <= delta <= 255):
++        return None
++    reader = neutral_line_reader()
++    if reader is None:
++        return None
++    horizontal = create_string_buffer(((height + step - 1) // step) * width)
++    vertical = create_string_buffer(((width + step - 1) // step) * height)
++    if reader(rgb, len(rgb), width, height, step, low, high, delta,
++              horizontal, len(horizontal), vertical, len(vertical)):
++        return horizontal.raw, vertical.raw
++    return None
+--- a/sdcp_change_grid.c
++++ b/sdcp_change_grid.c
+@@ -266,3 +266,35 @@
+     }
+     return 1;
+ }
++
++/* Sample horizontal and vertical lines using an inclusive red range and
++ * maximum adjacent-channel difference. Both outputs use scan-major order. */
++int sdcp_neutral_scanlines(const uint8_t *rgb, size_t bytes, int width, int height,
++        int step, int low, int high, int delta, uint8_t *horizontal, size_t hbytes,
++        uint8_t *vertical, size_t vbytes) {
++    if (!rgb || !horizontal || !vertical || width < 1 || width > 4096 ||
++            height < 1 || height > 4096 || (size_t)width * height > 4194304 ||
++            step < 1 || step > 64 || low < 0 || high > 255 || low > high ||
++            delta < 0 || delta > 255 || bytes != 3 * (size_t)width * height ||
++            hbytes != (size_t)((height + step - 1) / step) * width ||
++            vbytes != (size_t)((width + step - 1) / step) * height) return 0;
++
++    for (int y = 0; y < height; y++) {
++        const uint8_t *row = rgb + 3 * (size_t)y * width;
++        uint8_t *line = y % step == 0 ? horizontal + (size_t)(y / step) * width : NULL;
++        int stride = line ? 1 : step;
++        for (int x = 0; x < width; x += stride) {
++            const uint8_t *p = row + 3 * x;
++            int rg = p[0] - p[1], gb = p[1] - p[2];
++            uint8_t inside = (p[0] >= low) & (p[0] <= high) &
++                (rg >= -delta) & (rg <= delta) & (gb >= -delta) & (gb <= delta);
++            if (line) line[x] = inside;
++            else vertical[(size_t)(x / step) * height + y] = inside;
++        }
++        /* Each intersection was already classified by the horizontal pass. */
++        if (line)
++            for (int x = 0; x < width; x += step)
++                vertical[(size_t)(x / step) * height + y] = line[x];
++    }
++    return 1;
++}
