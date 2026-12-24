@@ -1,0 +1,24 @@
+--- a/agent.py
++++ b/agent.py
+@@ -6797,6 +6797,11 @@
+ 
+ 
+ def pictured_mode_start(jpeg, name):
++    if np is not None:
++        from button_print import locate_printed_button
++        scanned, point = locate_printed_button(jpeg,game_thumbnail(jpeg,320),name,component_boxes)
++        if scanned:
++            return point
+     # Small browser labels may lose letters when the first thumbnail is made.
+     hits = [point for width in (768,1024)
+             if (point := locate_game_label(game_thumbnail(jpeg,width),name)) is not None]
+--- a/build_submission.py
++++ b/build_submission.py
+@@ -85,6 +85,7 @@
+             code_cell('corridor', '%%writefile corridor.py\n' + corridor),
+             code_cell('moving-lanes', '%%writefile moving_lanes.py\n' + crossing),
+             code_cell('flash-sequence', '%%writefile flash_sequence.py\n' + flashes),
++            code_cell('button-print', '%%writefile button_print.py\n' + Path(__file__).with_name('button_print.py').read_text(encoding='utf-8')),
+             code_cell('minefield', '%%writefile minefield.py\n' + mines),
+             code_cell('numbered-tile-fonts', '%%writefile numbered_tile_fonts.py\n' + digit_fonts),
+             code_cell('crate-puzzle', '%%writefile crate_puzzle.py\n' + crates),

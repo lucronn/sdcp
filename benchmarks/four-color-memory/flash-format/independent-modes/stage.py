@@ -54,8 +54,9 @@ def resource(name, cache):
     return data
 
 
-def stage(case, sdk, output, cache=None):
-    label, viewport, _, _ = CASES[case]
+def stage(case, sdk, output, cache=None, *, viewport=None):
+    if viewport is None:
+        viewport = CASES[case][1]
     copy_organizer(sdk, output)
     assets = output / "assets"
     with tarfile.open(fileobj=BytesIO(resource("upstream.tar.gz",cache))) as archive:
