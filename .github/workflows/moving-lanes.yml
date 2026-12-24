@@ -7,7 +7,7 @@ on:
         description: Crossing notebook to verify
         default: monochrome
         type: choice
-        options: [river-footprint, river-clock, monochrome, four-frogs-stock, river-edges, fast-steering, packed-motion, packed-onward, traffic-history, hop-region, deferred-camera, replay-memory, maze-walls-stock, maze-result-stock, maze-turn-stock, maze-nearer-stock, maze-return-stock, maze-floor-range, maze-floor-crop, maze-joined-stock, maze-opening-bounds, maze-sloping-stock, maze-repeat-stock, maze-side-floor-stock, maze-junction-stock]
+        options: [opening-readers, river-footprint, river-clock, monochrome, four-frogs-stock, river-edges, fast-steering, packed-motion, packed-onward, traffic-history, hop-region, deferred-camera, replay-memory, maze-walls-stock, maze-result-stock, maze-turn-stock, maze-nearer-stock, maze-return-stock, maze-floor-range, maze-floor-crop, maze-joined-stock, maze-opening-bounds, maze-sloping-stock, maze-repeat-stock, maze-side-floor-stock, maze-junction-stock]
       course:
         description: Course for the selected river comparison
         default: july
@@ -20,7 +20,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        case: ${{ fromJSON((inputs.study == 'river-clock' || inputs.study == 'river-footprint') && '["clock-release","clock-trial"]' || inputs.study == 'hop-region' && '["motion","stock","history-live"]' || inputs.study == 'traffic-history' && '["motion"]' || inputs.study == 'replay-memory' && '["memory"]' || inputs.study == 'maze-opening-bounds' && '["stock","opening-a","opening-b","opening-c"]' || startsWith(inputs.study, 'maze-floor-') && '["stock","depth-a","depth-b"]' || (inputs.study == 'packed-motion' || inputs.study == 'deferred-camera') && '["a","b","stock","motion"]' || endsWith(inputs.study, '-stock') && '["stock"]' || '["a","b","stock"]') }}
+        case: ${{ fromJSON(inputs.study == 'opening-readers' && '["route-ab","route-ba"]' || (inputs.study == 'river-clock' || inputs.study == 'river-footprint') && '["clock-release","clock-trial"]' || inputs.study == 'hop-region' && '["motion","stock","history-live"]' || inputs.study == 'traffic-history' && '["motion"]' || inputs.study == 'replay-memory' && '["memory"]' || inputs.study == 'maze-opening-bounds' && '["stock","opening-a","opening-b","opening-c"]' || startsWith(inputs.study, 'maze-floor-') && '["stock","depth-a","depth-b"]' || (inputs.study == 'packed-motion' || inputs.study == 'deferred-camera') && '["a","b","stock","motion"]' || endsWith(inputs.study, '-stock') && '["stock"]' || '["a","b","stock"]') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
@@ -31,6 +31,7 @@ jobs:
         with:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
+            /benchmarks/decision-timing/first-matching-reader/
             /benchmarks/moving-lanes/
             /benchmarks/first-person-maze/remembered-walls/
             /benchmarks/first-person-maze/result-screen/
@@ -85,13 +86,16 @@ jobs:
         if: matrix.case == 'motion'
         run: python benchmarks/moving-lanes/transfer/packed-motion/linux.py "$RUNNER_TEMP/crossing" --study "$GITHUB_WORKSPACE/$STUDY_DIR"
       - name: Install the lossless JPEG transform for complete camera archives
-        if: startsWith(matrix.case, 'clock-')
+        if: startsWith(matrix.case, 'clock-') || startsWith(matrix.case, 'route-')
         run: command -v jpegtran || (sudo apt-get update -qq && sudo apt-get install -y libjpeg-turbo-progs)
       - name: Play the registered river on its full clock
         if: inputs.study == 'river-clock'
         env:
           COURSE: ${{ inputs.course || 'july' }}
         run: python benchmarks/moving-lanes/transfer/decision-clock/full_game.py "$RUNNER_TEMP/crossing" "${CASE#clock-}" --course "$COURSE"
+      - name: Compare two fresh first replies on the same worker
+        if: startsWith(matrix.case, 'route-')
+        run: python benchmarks/decision-timing/first-matching-reader/live.py "$RUNNER_TEMP/crossing" "${CASE#route-}"
       - name: Play the registered bay-width comparison
         if: inputs.study == 'river-footprint'
         env:
@@ -128,6 +132,11 @@ jobs:
             files=(memory)
           elif [ "$CASE" = motion ] && [ -d motion ]; then
             files=(motion)
+          elif [[ "$CASE" == route-* && -d routing ]]; then
+            files=(routing)
+            for role in release trial; do
+              if [[ ! -r "routing/$role.camera.tar.zst" && -d "$role/cameras" ]]; then files+=("$role/cameras"); fi
+            done
           elif [ -d cameras ]; then
             files=(cameras)
           fi
