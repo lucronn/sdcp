@@ -217,7 +217,7 @@ def read_pair(folder, name, seed, labels, expected_host, order, *, study=HERE):
     )
 
 
-def qualification(attempts, courses):
+def qualification(attempts, courses, *, extra_studies=()):
     names = list(courses["primary"]) + list(courses["unseen"])
     assert set(attempts["first"]) == set(names)
     repeats = attempts.get("repeat", {})
@@ -227,7 +227,7 @@ def qualification(attempts, courses):
     chosen = {n: ("repeat" if n in repeats else "first") for n in names}
     rows = {n: attempts[g][n] for n, g in chosen.items()}
     known = set(read(HEALTH / "one-more-outward-tick/earlier-layouts.json"))
-    for study in (HEALTH / "one-more-outward-tick", PREVIOUS):
+    for study in (HEALTH / "one-more-outward-tick", PREVIOUS, *extra_studies):
         for group in read(study / "measurements.json")["attempts"].values():
             known.update(v["release"]["layout"] for v in group.values())
     new = {rows[n]["release"]["layout"] for n in courses["unseen"]}
@@ -280,15 +280,15 @@ def qualification(attempts, courses):
     )
 
 
-def measure(archives, source, kit):
-    manifest = read(HERE / "archives.json")
-    courses = read(HERE / "courses.json")
+def measure(archives, source, kit, *, study=HERE, decision=qualification):
+    manifest = read(study / "archives.json")
+    courses = read(study / "courses.json")
     seeds = {**courses["primary"], **courses["unseen"]}
-    labels = read(HERE / "score-labels.json")
+    labels = read(study / "score-labels.json")
     attempts = {}
     with TemporaryDirectory() as tmp:
         players = Path(tmp) / "players"
-        prepare(players, source, kit, study=HERE)
+        prepare(players, source, kit, study=study)
         sys.path[:0] = [str(players / "trial"), str(kit)]
         for group, entries in manifest.items():
             attempts[group] = {}
@@ -297,12 +297,18 @@ def measure(archives, source, kit):
                     folder = Path(temp) / n
                     unpack_archive(entry, archives / entry["asset"], folder)
                     assert str(read(folder / "host.json")["run"]) == str(entry["run"])
-                    audit(folder, n, players, study=HERE)
+                    audit(folder, n, players, study=study)
                     order = list(
                         ROLES[::-1] if list(seeds).index(n) % 2 == 0 else ROLES
                     )
                     row = read_pair(
-                        folder, n, seeds[n], labels, ("Linux", "x86_64"), order
+                        folder,
+                        n,
+                        seeds[n],
+                        labels,
+                        ("Linux", "x86_64"),
+                        order,
+                        study=study,
                     )
                     row["storage"] = picture_storage(
                         {r: folder / (n + "-" + r) for r in ROLES}
@@ -315,7 +321,7 @@ def measure(archives, source, kit):
                         [(row[r]["total"], len(row[r]["crash_frames"])) for r in ROLES],
                         flush=True,
                     )
-    return dict(attempts=attempts, qualification=qualification(attempts, courses))
+    return dict(attempts=attempts, qualification=decision(attempts, courses))
 
 
 if __name__ == "__main__":

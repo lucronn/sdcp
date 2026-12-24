@@ -2,6 +2,14 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The racer chose its own way through the five-crash road
+
+On the same two-minute Ubuntu road, the selected driver scored **635** and crashed five times. The new driver scored **670** without crashing. At 19.8 seconds a partly filled row in the health meter gave it 50 ms more to spend off the green stripe. It chose to turn right. [Watch the turn](benchmarks/racing-health/one-extra-detour-tick/one-more-detour-tick.mp4#t=0.1) · [See the finish](benchmarks/racing-health/one-extra-detour-tick/one-more-detour-tick.mp4#t=27.6) · [Check the turn](benchmarks/racing-health/one-extra-detour-tick/measurements.json)
+
+The new live driver reproduced all 599 moves and all 2,396 pictures from the earlier 670-point Ubuntu race where I had supplied the right turn once. On Mac both drivers finished with 666 points and no crashes. [Independent recordings](benchmarks/racing-health/one-extra-detour-tick/related-cameras.json)
+
+On 15 of 16 new roads both drivers made the same moves. On the remaining road the candidate scored **598** to the selected driver’s **612** and crashed four times instead of once. Across all sixteen the total fell from **10,604 to 10,590**. The planner had the extra 50 ms available at least once on every new road, on 772 of 9,584 decisions in total. On another road the selected car finished with 680 points and no crashes. The candidate crashed at 39.05 seconds and scored 674 across two lives. I kept the current contest notebook. [Watch the reference road](benchmarks/racing-health/one-extra-detour-tick/one-more-detour-tick.mp4#t=32.4) · [Nineteen-road comparison](benchmarks/racing-health/one-extra-detour-tick/) · [Download the original races](https://github.com/lucronn/sdcp/releases/tag/racing-one-extra-detour-tick)
+
 ## A more precise health meter bought one point in eight races
 
 On eight new practice roads, the selected driver scored **5,381** and the new one scored **5,382**. Four scores rose, two fell and two tied. On a reference road the selected driver finished without a crash, the new driver crashed once. I kept the current contest notebook. [Watch the comparison](benchmarks/racing-health/fractional-car-health/health-reader.mp4#t=0.1) · [Eight-road scoreboard](benchmarks/racing-health/fractional-car-health/health-reader.mp4#t=50.5) · [Eleven-road measurements](benchmarks/racing-health/fractional-car-health/measurements.json)
