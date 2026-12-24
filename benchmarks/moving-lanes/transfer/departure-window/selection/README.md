@@ -21,6 +21,12 @@ Both notebooks independently played Off Line, Blarglike, Cavebots and Asteroid C
 
 Extract the Mac receipts and run `python check_mac.py /path/to/extracted-receipts` from this directory with the practice Python environment. The comparison reads the organizer output, saved scores, frame-numbered inputs and original score pictures from each run.
 
+## What the ordinary practice link ran
+
+A new Mac workspace and the existing one both installed the same public notebook. A second check in each found the same bytes. Launching the existing link on Off Line repeated all 149 moves, all 149 camera hashes and the pictured 168-point score. [Both local installs](registry.json) · [Mac race](workspace-race.json) · [Original Mac receipts](https://github.com/lucronn/sdcp/releases/download/hidden-log-evidence/workspace-entry-mac.zip)
+
+On a fresh Ubuntu worker the public link rebuilt the same notebook, ran all 26 cells in both organizer save layouts and compiled six native helpers in each. One participant then answered **596 of 596 scheduled turns** in the four 30-second games with zero callback errors. [Ubuntu report](ubuntu-entry.json) · [Hosted workflow](https://github.com/lucronn/sdcp/actions/runs/51617465768) · [Original Ubuntu receipts and saves](https://github.com/lucronn/sdcp/releases/download/hidden-log-evidence/selected-entry-ubuntu.zip)
+
 ## Rebuild the download
 
 The public notebook and source archive rebuilt byte for byte in two clean Mac directories. Each build compiled six native helpers and passed 802 tests. A separate install downloaded the published archive, verified 102 organizer files and rebuilt the published notebook. [Download the notebook](https://github.com/lucronn/sdcp/releases/download/hidden-log-evidence/sdcp-contest.ipynb) · [Download its source](https://github.com/lucronn/sdcp/releases/download/hidden-log-evidence/practice-source.tar.gz) · [File hashes](package.json) · [Installed tests](installed-tests.txt) · [Clean download check](download.json)
