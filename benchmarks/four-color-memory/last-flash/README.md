@@ -15,6 +15,8 @@ On both fresh boards the first requested answer in each established round came 5
 
 ## Selected for contest practice
 
+Kaggle completed a private offline CPU save of this release. Its returned notebook contains the same 26 executable cells. [Hosted output and the four-game return check](kaggle/)
+
 Both public downloads played the four standard games on each host. All 596 controls and 596 pictures matched on Mac, and all 596 matched on Ubuntu. Both Ubuntu notebook save layouts ran all 26 cells, loaded the six native helpers and produced the expected Parquet output. The installed source passed 818 tests on Mac. Only the Simon player's notebook cell changed. [Selected notebook](https://github.com/lucronn/sdcp/releases/download/last-pictured-flash/sdcp-contest.ipynb) · [Stock results, save layouts and fresh Ubuntu rounds](qualification.json) · [Original Ubuntu run](https://github.com/lucronn/sdcp/actions/runs/51639978835) · [Archive digests](archives.json)
 
 To reproduce the result, extract the [ten Simon games](https://github.com/lucronn/sdcp/releases/download/last-pictured-flash/memory-games.tar.xz) and the [stock and save evidence](https://github.com/lucronn/sdcp/releases/download/last-pictured-flash/stock-and-saves.tar.xz) into the same directory. Run these commands from this study directory in a checkout of the public repository with Python 3.12, Pillow and Polars. Use the selected notebook download above.

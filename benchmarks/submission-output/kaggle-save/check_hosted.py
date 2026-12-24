@@ -17,7 +17,7 @@ def cells(book):
     return [(c["id"], c["cell_type"], "".join(c["source"])) for c in book["cells"]]
 
 
-def check(api, bundle, version, destination, seconds):
+def check(api, bundle, version, destination, seconds, *, retain_notebook=False):
     settings = json.loads((bundle / METADATA).read_bytes())
     source = (bundle / NAME).read_bytes()
     if version < 1:
@@ -50,7 +50,8 @@ def check(api, bundle, version, destination, seconds):
         file = Path(remote["code_file"])
         if file.name != str(file):
             raise ValueError("Unexpected source filename from Kaggle")
-        loaded = cells(json.loads((pulled / file).read_bytes()))
+        returned = (pulled / file).read_bytes()
+        loaded = cells(json.loads(returned))
         if loaded != cells(json.loads(source)):
             raise ValueError("The version downloaded from Kaggle has different cells")
         api.kernels_output(tag, str(output), file_pattern=r"^(?:submission\.parquet|[a-z_]+_v1\.so)$",
@@ -59,11 +60,14 @@ def check(api, bundle, version, destination, seconds):
         result = check_output(saved)
         helpers = sorted(p.name for p in output.glob("*.so") if p.read_bytes().startswith(b"\x7fELF"))
         report = {"version": version, "status": status, "source_cells": len(loaded),
+                  "returned_sha256": sha256(returned).hexdigest(), "returned_bytes": len(returned),
                   "release_notebook": sha256(source).hexdigest(), "is_private": remote["is_private"],
                   "enable_internet": remote["enable_internet"], "enable_gpu": remote["enable_gpu"],
                   "enable_tpu": remote["enable_tpu"], "competition_sources": remote["competition_sources"],
                   "compiled_helpers_in_output": helpers, "output": result}
         saved.replace(destination / "submission.parquet")
+        if retain_notebook:
+            (pulled / file).replace(destination / "returned.ipynb")
         (work / "report.json").write_text(json.dumps(report, indent=2) + "\n")
         (work / "report.json").replace(destination / "hosted.json")
     return report
@@ -75,7 +79,10 @@ if __name__ == "__main__":
     parser.add_argument("version", type=int)
     parser.add_argument("evidence", type=Path)
     parser.add_argument("--wait-seconds", type=int, default=900)
+    parser.add_argument("--retain-notebook", action="store_true",
+                        help="Keep the verified private version as returned.ipynb in the evidence directory.")
     args = parser.parse_args()
     api = KaggleApi()
     api.authenticate()
-    print(json.dumps(check(api, args.bundle, args.version, args.evidence, args.wait_seconds), indent=2))
+    print(json.dumps(check(api, args.bundle, args.version, args.evidence, args.wait_seconds,
+                           retain_notebook=args.retain_notebook), indent=2))

@@ -18,4 +18,6 @@ Check that exact version with the number returned by Kaggle. This downloads its 
 uv run --no-project --with kaggle==2.2.6 --with pyarrow --with polars python check_hosted.py my-upload 1 ./save-evidence
 ```
 
+The receipt includes the SHA-256 and byte count of the private version Kaggle returned. Add `--retain-notebook` to keep that verified file locally as `save-evidence/returned.ipynb`. Pass it to the ordinary practice runner to check how the returned copy plays.
+
 The offline check captures the request prepared by Kaggle's own client at the point where it would send it to the service. The Ubuntu workflow uses Jupyter to execute that request with the pinned competition SDK. Each of these measurements has its own receipt. [Ubuntu workflow](../../../.github/workflows/check-kaggle-upload.yml) · [Kaggle's metadata fields](https://github.com/Kaggle/kaggle-cli/blob/52b3af22bbfe63d621b7be10303b0ee9d5058eb9/docs/kernels_metadata.md)

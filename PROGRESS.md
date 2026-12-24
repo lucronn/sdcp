@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Checking the copy Kaggle saved
+
+Kaggle saved the selected contest notebook on an offline CPU. The download came back 135,425 bytes smaller after Kaggle reformatted the JSON. All 26 cell sources matched. I ran that copy on the Mac through the organizer's four public games. It reproduced **all 596 moves and 596 decision-time pictures**, including the transitions between games. Kaggle's ordinary save produced the expected placeholder. The leaderboard score comes from a separate 32-game rerun. [Hosted receipt, four game results and original records](benchmarks/four-color-memory/last-flash/kaggle/)
+
 ## The driver remembered its first crash
 
 The released SDCP driver crashed five times on the same road. Each crash card read **114**. I gave the driver a short memory of the car, obstacles and steering before it lost a life. Both drivers still made the first mistake. At **41.4 seconds**, on its second life, the revised driver recognized the approach and turned right toward a blue health refill. It finished on that life with **550** points. Total points across the two-minute race went from **635 to 664**. [Watch both drivers at the turn](media/practice-demos/remembered-racing-approach/second-life.mp4#t=5) · [Check the accepted steering and original scorecards](benchmarks/racing-health/remember-failed-road/)
