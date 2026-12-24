@@ -1,0 +1,54 @@
+name: Measure painted pad interiors on real Ubuntu games
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  practice:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [november-easy, november-hard, december-easy, december-hard, january-easy, january-hard, repeat-first, clipped, stock]
+    env:
+      CASE: ${{ matrix.case }}
+      STUDY: benchmarks/four-color-memory/flash-format/independent-modes/printed-buttons/first-turn/pad-surfaces
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /benchmarks/four-color-memory/flash-format/independent-modes/
+            /benchmarks/four-color-memory/one-new-light/archive.py
+            /benchmarks/four-color-memory/one-new-light/selection/release.json
+            /benchmarks/four-color-memory/sequences/save_layouts.py
+            /benchmarks/moving-lanes/stage.py
+            /benchmarks/moving-lanes/transfer/color-reads/learned-bounds/road-margins/hosted_stock.py
+            /benchmarks/unfamiliar-paddle/play.py
+            /benchmarks/crate-pushing/goal-check/roster.py
+            /benchmarks/submission-output/public-roster/hosted-linux/inputs.json
+            /benchmarks/submission-output/public-roster/hosted-linux/prepare.py
+            /benchmarks/submission-output/public-roster/rehearse-20261219.py
+            /benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install the organizer dependencies
+        run: |
+          python -m pip install -r benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
+          python -m playwright install chromium
+          if ! pkg-config --exists libjpeg; then sudo apt-get install -y libjpeg-dev; fi
+      - name: Play the registered notebooks in order
+        if: matrix.case != 'stock'
+        run: python -u "$STUDY/play.py" "$RUNNER_TEMP/game" --cases "$CASE" --hosted
+      - name: Compare stock controls and pictures and run both saves
+        if: matrix.case == 'stock'
+        run: |
+          python -u benchmarks/moving-lanes/transfer/color-reads/learned-bounds/road-margins/hosted_stock.py \
+            "$RUNNER_TEMP/game" --releases benchmarks/four-color-memory/one-new-light/selection/release.json "$STUDY/candidate.json"
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: painted-pads-${{ matrix.case }}
+          path: ${{ runner.temp }}/game/evidence/
+          if-no-files-found: error

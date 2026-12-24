@@ -1,0 +1,66 @@
+--- a/flash_sequence.py
++++ b/flash_sequence.py
+@@ -3,7 +3,7 @@
+ from io import BytesIO
+ from statistics import median
+ 
+-from PIL import Image, ImageChops
++from PIL import Image, ImageChops, ImageDraw
+ 
+ HUES = {"red": 0, "yellow": 40, "green": 86, "blue": 167}
+ WAIT = ("skip", {})
+@@ -179,6 +179,21 @@
+         return WAIT
+ 
+ 
++def painted_interior(mask, box):
++    """The sampled center must belong to a filled surface reaching all four sides."""
++    patch = mask.crop(box)
++    width, height = patch.size
++    center = (width-1)//2, (height-1)//2
++    if not patch.getpixel(center) or patch.histogram()[255]*2 <= width*height:
++        return False
++    # Mark only the foreground connected to the point that will supply the color.
++    ImageDraw.floodfill(patch, center, 128)
++    if patch.histogram()[128]*2 <= width*height:
++        return False
++    marked = patch.point([255 if value==128 else 0 for value in range(256)])
++    return marked.getbbox() == (0, 0, width, height)
++
++
+ class AddedLightSequence:
+     """Play a documented one-new-cue round using locations and idle colors from the camera."""
+ 
+@@ -201,12 +216,14 @@
+         mask = picture.getchannel("S").point(lambda value: 255 if value >= 55 else 0)
+         return self.pad_centers(mask)
+ 
+-    def pad_centers(self, mask, *, require_complete=False):
++    def pad_centers(self, mask, *, require_complete=False, require_painted=False):
+         area = mask.width * mask.height
+         boxes = []
+         for l, t, r, b in self.components(mask):
+             w, h = r-l, b-t
+             if .012 * area <= w*h <= .22 * area and .55 <= w/h <= 1.8:
++                if require_painted and not painted_interior(mask, (l,t,r,b)):
++                    continue
+                 if require_complete and (l == 0 or t == 0 or r == mask.width or b == mask.height):
+                     return ()
+                 boxes.append((l, t, r, b))
+@@ -227,6 +244,7 @@
+         if not self.pads:
+             self.pads = self.locate(picture)
+             if not self.pads:
++                self.last_jpeg, self.values = jpeg, None
+                 return None
+             self.size = picture.size
+         self.last_jpeg = jpeg
+@@ -368,7 +386,7 @@
+             r,g,b = ImageChops.difference(rgb, Image.new("RGB", rgb.size, corners[0])).split()
+             contrast = ImageChops.lighter(ImageChops.lighter(r,g),b).point(lambda v: 255 if v >= 42 else 0)
+             mask = ImageChops.darker(mask,contrast)
+-        centers = self.pad_centers(mask,require_complete=True)
++        centers = self.pad_centers(mask,require_complete=True,require_painted=True)
+         colors = [rgb.getpixel(p) for p in centers]
+         if any(color_distance(color,other) < 48 for i,color in enumerate(colors) for other in colors[i+1:]):
+             return ()
