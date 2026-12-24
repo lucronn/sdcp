@@ -1,0 +1,21 @@
+name: Reproduce the 240 disc endgames
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          sparse-checkout: benchmarks/four-in-a-row/forced-wins
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Check both released players and two independent referees
+        run: python -u benchmarks/four-in-a-row/forced-wins/verify.py "$RUNNER_TEMP/endgames.json"
+      - uses: actions/upload-artifact@v6
+        with:
+          name: independent-endgame-scores
+          path: ${{ runner.temp }}/endgames.json

@@ -80,8 +80,8 @@ def reachable(rng, holes):
     return board, history
 
 
-def sample():
-    rng = Random(2026122404)
+def sample(seed=2026122404):
+    rng = Random(seed)
     cases, used = [], set()
     for holes in (8,10,12):
         attempts = 0
@@ -103,7 +103,7 @@ def sample():
             used.add(board)
             cases.append(dict(holes=holes,board=board,history=history,scores=scores,draw=attempts))
             group += 1
-    return dict(seed=2026122404, cases=cases)
+    return dict(seed=seed, cases=cases)
 
 
 if __name__ == '__main__':
