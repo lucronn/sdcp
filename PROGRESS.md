@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Loading the text reader while the editor is quiet
+
+A first edit used to arrive before the host started loading its text reader. It now starts when the owner chooses to watch for text, and its subprocess only loads what it needs to read. From the edit to its verified reading in Chrome, the cold median fell from **420 to 203 ms** in one run and **435 to 190 ms** with the order reversed. All 120 edit pairs returned the same words and native pixels. On Ubuntu the new worker matched the installed OCR command on 24 of 24 editor crops. These are local browser replays of two Linux editors. [Watch one measured edit](media/practice-demos/first-edit-wait/prepare-while-watching.mp4) · [Check the timings, warm results and original pixels](benchmarks/desktop-demos/text-watch-start/)
+
+The reverse run missed the warm response-time target. Its 95th percentile went from **53 to 58 ms**, a 9% increase. The limit was 5%. The change remains in development. [All 30 warm pairs](benchmarks/desktop-demos/text-watch-start/reversed.json)
+
 ## Where did the half-second go?
 
 Two runs showed the same four-in-a-row picture. Both replies took about half a second and both missed two updates. I put the delay in a different place each time. In the first run, preparing the request took **453 ms** and choosing the move took **0.12 ms**. In the second, the player took **459 ms**. [Watch both waits](media/practice-demos/missed-reply-clocks/two-late-replies.mp4) · [Inspect the original timing records](benchmarks/decision-timing/missed-reply-clocks/)

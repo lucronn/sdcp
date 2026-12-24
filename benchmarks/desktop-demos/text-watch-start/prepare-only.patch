@@ -1,0 +1,84 @@
+--- a/deploy/vps/text_readback.py
++++ b/deploy/vps/text_readback.py
+@@ -414,16 +414,16 @@
+         self.warm_on_connect = warm_on_connect
+         self.ocr_start = None
+
+-    async def prepare(self):
++    async def prepare(self, *, text_watch=False):
+         async with self.connection_lock:
+             if self.relay is not None and self.relay.process is not None and self.relay.process.returncode is not None:
+                 await self._close_transport()
++            if (self.warm_on_connect or text_watch) and self.ocr_start is None:
++                self.ocr_start = asyncio.create_task(asyncio.to_thread(self.ocr.prepare))
+             if self.relay is None:
+                 relay = self.relay_factory()
+                 if self.warm_on_connect and self.presented is not None:
+                     self.presented.warm()
+-                if self.warm_on_connect and self.ocr_start is None:
+-                    self.ocr_start = asyncio.create_task(asyncio.to_thread(self.ocr.prepare))
+                 start = asyncio.create_task(relay.start())
+                 try:
+                     await asyncio.shield(start)
+@@ -537,7 +537,7 @@
+         async with self.lock:
+             try:
+                 async with asyncio.timeout(7):
+-                    await self.prepare()
++                    await self.prepare(text_watch=request.get('watch_change') is True and request.get('change_text') is True)
+                     reply = await self.relay.exchange(request)
+             except BaseException as error:
+                 await self._close_transport()
+--- a/deploy/vps/desktop_host.py
++++ b/deploy/vps/desktop_host.py
+@@ -410,11 +410,22 @@
+
+     async def prepare_read(self, request):
+         self.require_owner(request)
++        mode = None
+         if request.can_read_body:
+-            raise web.HTTPBadRequest(text='No body is accepted')
+-        try:
+-            reader = self.change_reader if request.query.get('watch_change') == '1' else self.text_reader
+-            await reader.prepare()
++            if request.content_type != 'application/json':
++                raise web.HTTPBadRequest(text='A JSON watch format is required')
++            try:
++                choice = decode(await request.read())
++            except (ValueError, UnicodeError):
++                raise web.HTTPBadRequest(text='Invalid watch format') from None
++            if not isinstance(choice, dict) or set(choice) != {'watch'} or choice['watch'] not in ('text', 'pixels', 'grid'):
++                raise web.HTTPBadRequest(text='Invalid watch format')
++            mode = choice['watch']
++        try:
++            if mode is not None:
++                await self.change_reader.prepare(text_watch=mode == 'text')
++            else:
++                await self.text_reader.prepare()
+         except (OSError, ValueError):
+             raise web.HTTPServiceUnavailable(text='Text reader could not start') from None
+         return web.Response(status=204, headers={'Cache-Control': 'no-store'})
+--- a/deploy/vps/desktop.js
++++ b/deploy/vps/desktop.js
+@@ -311,12 +311,19 @@
+     }
+   }
+   function prepareReader() {
+-    const path='/desktop/agent/prepare-read'+($('read-change').checked?'?watch_change=1':'');
+-    void fetch(path,{method:'POST',credentials:'same-origin'}).catch(()=>{});
++    const options={method:'POST',credentials:'same-origin'};
++    if($('read-change').checked) {
++      options.headers={'Content-Type':'application/json'};
++      options.body=JSON.stringify({watch:$('change-format').value});
++    }
++    void fetch('/desktop/agent/prepare-read',options).catch(()=>{});
+   }
+   $('read-change').onchange=()=>{
+     $('change-format-label').hidden=!$('read-change').checked;
+     if(readFrame) prepareReader();
++  };
++  $('change-format').onchange=()=>{
++    if(readFrame && $('read-change').checked) prepareReader();
+   };
+   readButton.onclick=()=>{
+     if(readFrame) {closeRead();return;}
