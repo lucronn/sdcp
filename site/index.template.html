@@ -31,14 +31,17 @@
       <section class="showcase">
         <div class="shell intro">
           <div class="intro-copy">
-            <h1>Screen-only<br />agent progress.</h1>
-            <p>
-              A word changed and changed back while the agent was away.
-              Its two screenshots look identical. SDCP recorded when the reading broke and when it returned.
-            </p>
-            <p><a href="word-history/#orbit-436">See the edit between two identical pictures →</a></p>
-            <p><a href="editor-test/">See why the same OCR found the word on 18 of 24 edits, up from 4 →</a></p>
-            <p><a href="road-test/#turn-3">Compare the same GPT on the same road, with a screenshot or measured positions →</a></p>
+            <h1>What changed<br />inside SDCP?</h1>
+            <p>SDCP checked which word still matched inside a Linux VM and pointed to it.
+              The original controller needed two network round trips per move. SDCP needed one.</p>
+            <ul class="comparisons">
+              <li><a href="appearance-choice/">Try all four moves on the original pixels</a></li>
+              <li><a href="road-test/">Same GPT, same road. See why 9 moves arrived on time instead of 2.</a></li>
+            </ul>
+            <details class="earlier-reads"><summary>Earlier desktop comparisons</summary>
+              <p><a href="word-history/#orbit-436">An edit between two identical pictures</a></p>
+              <p><a href="editor-test/">How the same OCR recovered 18 of 24 edits, up from 4</a></p>
+            </details>
             <a class="contest-download" href="$notebook_url">Download the contest notebook</a>
             <div class="latest">
               <span>Latest milestone</span><a href="#$latest_id">$latest</a>

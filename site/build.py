@@ -26,9 +26,10 @@ REPO = "lucronn/sdcp"
 GH = "https://github.com/" + REPO
 VIDEO = {".mp4", ".webm", ".mov", ".m4v", ".gif"}
 SELECTED_DEMOS = {
-    "media/practice-demos/vision-agent-race/same-race-two-drivers.mp4": "GPT and SDCP drive the same track",
+    "media/practice-demos/appearance-choice/two-editor-routes.mp4": "The same four moves with half the round trips",
+    "media/same-model-race.mp4": "The same GPT drives from two kinds of input",
+    "media/practice-demos/learned-color-ranges/pictures-to-lanes.mp4": "What the frog sees in a game picture",
     "benchmarks/four-games/released-notebook/four-games.mp4": "One notebook plays four contest games",
-    "media/desktop-demos/fixture/sdcp-demo.mp4": "Three clicks on a Linux desktop",
 }
 MD = MarkdownIt("commonmark", {"html": False}).enable("table")
 
