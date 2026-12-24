@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The maze player repeated all 2,999 moves on a second Mac
+
+With one second left, the player reached **9,225**. On its last move it took the stairs to floor 76 and the score rose to **9,348**. Two Macs recorded the same picture and move on every one of the **2,999** turns. The replay shows those closing decisions alongside an earlier player that headed straight for the stairs. [Watch the January finish](benchmarks/maze-control-clock/last-stairs/current-notebook/flower-then-stairs/january-final.mp4#t=0.1) · [Compare the two candidate recordings](benchmarks/maze-control-clock/last-stairs/current-notebook/flower-then-stairs/january-repeats.json)
+
+The current contest entry held **9,102** in both games. It missed five turns in the first game and three in the first second of the dedicated repeat. January required every turn from both players, so I kept the current download. The new player still finished one floor higher on the May and November practice boards on both Mac and Ubuntu. [Release decision](benchmarks/maze-control-clock/last-stairs/current-notebook/flower-then-stairs/qualification.json) · [Dedicated Mac scorecard](benchmarks/maze-control-clock/last-stairs/current-notebook/flower-then-stairs/mac-january.json) · [All dated games](benchmarks/maze-control-clock/last-stairs/current-notebook/flower-then-stairs/)
+
 ## One slow reply shifted the last 808 maze decisions
 
 The contest entry took **984 ms** to answer a picture that the earlier control answered in **27 ms**. Five turns went missing. After that, the two recordings looked different at the same game time. Shift one camera by exactly one second and all **808** final pictures and moves line up. [Watch the 22-second replay](benchmarks/maze-control-clock/last-stairs/current-notebook/flower-then-stairs/january-first-attempt/five-missing-turns.mp4#t=0.1) · [Check the alignment](benchmarks/maze-control-clock/last-stairs/current-notebook/flower-then-stairs/january-first-attempt/gap-alignment.json)
