@@ -1,5 +1,12 @@
 name: Recheck changed outlines on Pong and Breakout
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      study:
+        type: choice
+        description: Court reader to rebuild and compare
+        options: [outlines, scanlines]
+        default: outlines
 permissions:
   contents: read
 jobs:
@@ -30,7 +37,12 @@ jobs:
           python -m playwright install chromium
           if ! pkg-config --exists libjpeg; then sudo apt-get install -y libjpeg-dev; fi
       - name: Check every outline and play both courts
-        run: python -u benchmarks/unfamiliar-paddle/changed-outlines/hosted.py "$RUNNER_TEMP/changed-outlines"
+        env:
+          STUDY: ${{ inputs.study }}
+        run: |
+          runner=benchmarks/unfamiliar-paddle/changed-outlines/hosted.py
+          if [ "$STUDY" = scanlines ]; then runner=benchmarks/unfamiliar-paddle/changed-outlines/rail-scanlines/hosted_scanlines.py; fi
+          python -u "$runner" "$RUNNER_TEMP/changed-outlines"
       - uses: actions/upload-artifact@v6
         if: always()
         with:

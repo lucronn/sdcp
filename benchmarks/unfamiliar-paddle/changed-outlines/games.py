@@ -16,8 +16,9 @@ def read(path):
     return json.loads(path.read_bytes())
 
 
-def play(root, kit, source, parent, trial):
-    pins = read(HERE/"builds.json")
+def play(root, kit, source, parent, trial, *, pins=None, day="2028-08-04", seed_salt="changed-outlines"):
+    if pins is None:
+        pins = read(HERE/"builds.json")
     books = dict(parent=parent, trial=trial)
     for role,book in books.items():
         assert sha256(book.read_bytes()).hexdigest() == pins[role]["notebook"]
@@ -27,13 +28,14 @@ def play(root, kit, source, parent, trial):
             name = game+"-"+role
             with (root/(name+".log")).open("wb") as log:
                 subprocess.run([sys.executable,HERE.parent/"play.py",source,kit,books[role],root/name,game,
-                                "--minutes",".5","--day","2028-08-04","--seed-salt","changed-outlines",
+                                "--minutes",".5","--day",day,"--seed-salt",seed_salt,
                                 "--profile-decisions"],stdout=log,stderr=subprocess.STDOUT,check=True)
             print(name, "finished", flush=True)
 
 
-def audit(root):
-    pins = read(HERE/"builds.json")
+def audit(root, *, pins=None):
+    if pins is None:
+        pins = read(HERE/"builds.json")
     report = {}
     for game in ("court_a","court_b"):
         runs = {}
