@@ -70,7 +70,7 @@ def rounds(timeline, clicks, first_seen):
     return evidence
 
 
-def score(path, labels, identity):
+def score(path, labels, identity, *, seconds=30):
     game, = read(path/"gga_run_details.json")["per_game_results"]
     practice = read(path/"practice.json")
     row, = pl.read_parquet(path/"submission.parquet").to_dicts()
@@ -111,10 +111,11 @@ def score(path, labels, identity):
         if a[1] is not None and a[1]==b[1] and round(20*(b[0]-a[0]))==1:
             seen.setdefault(a[1],a[0])
     receipts = rounds(timeline,clicks,seen)
-    complete = (ack_clean and clock_clean(game) and game["picture_stats"]["drawn"]==600 and
-                [p["frame"] for p in packets]==list(range(4,600,4)) and
-                [round(t*20) for t,_ in camera]==list(range(1,597)) and
-                game["elapsed_s"]==30 and not practice["agent_errors"] and not game["action_errors"] and not game["dropped"])
+    ticks = seconds * 20
+    complete = (ack_clean and clock_clean(game) and game["picture_stats"]["drawn"]==ticks and
+                [p["frame"] for p in packets]==list(range(4,ticks,4)) and
+                [round(t*20) for t,_ in camera]==list(range(1,ticks-3)) and
+                game["elapsed_s"]==seconds and not practice["agent_errors"] and not game["action_errors"] and not game["dropped"])
     return dict(seed=game["seed"],notebook=identity,turns=len(turns),pictures=len(camera),
                 unread=sum(digit is None for _,digit,_ in timeline),pictured_peak=max(seen,default=None),
                 first_seen_s={str(k):v for k,v in seen.items()},rounds=receipts,accepted_clicks=clicks,
