@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Clicking while the last button is still lit
+
+The memory player used to wait for each button to fade after the screen already showed that its click worked. I let it click a different button as soon as the camera confirmed the first one. On the same two-minute Mac Hard game, the time between different buttons fell from **600 to 400 ms**. It completed **19 rounds, up from 17**. Easy stayed at 14. The revised player entered all fifteen clicks in the next round, but the recording ended before the game confirmed it. [Watch both players on the same sequence](media/practice-demos/visible-click-response/same-two-minutes.mp4) · [Compare all cues, inputs and level advances](benchmarks/four-color-memory/visible-click-response/)
+
+I also gave the ordinary desktop watcher the click coordinates from both notebooks’ fresh Mac games. In local replay it reported the first changed frame for **553 of 553** responses, sent zero image bytes, and stayed quiet in all 64 checks on a different pad. The contest player received the organizer’s camera. [All desktop responses](benchmarks/four-color-memory/visible-click-response/desktop-mac.json) · [Issue 214](https://github.com/lucronn/sdcp/issues/214)
+
 ## Four colors from two strips of the game camera
 
 The old player rebuilt a complete reduced picture to check four pads. I changed it to ask the JPEG decoder for the rows crossing those four points. On the last complete round of the two-minute Hard game it needed **10 of 123 rows**. Across the whole game both notebooks made the same 599 decisions. The old reader rebuilt 492 full thumbnails. The revision needed two, including the one that found the board after it moved. [Watch the rows both players used](media/practice-demos/four-sampled-colors/two-strips.mp4) · [Inspect the source and the measurements](benchmarks/four-color-memory/four-sampled-colors/)

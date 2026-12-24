@@ -10,6 +10,8 @@ Running practice locally? [Sync your workspace to the selected notebook](benchma
 
 ## What changed inside SDCP?
 
+**The player can move on when it sees a click work.** On the same two-minute Hard game it cleared 19 rounds, up from 17. Easy stayed at 14. Replaying the clicks through the ordinary desktop watcher located all 553 visible responses without returning an image. [Watch the same twelve clicks side by side](https://lucronn.github.io/sdcp/#replay-c64e92f3d1fe97ba) · [Both notebook runs and the separate desktop receipts](benchmarks/four-color-memory/visible-click-response/)
+
 **The contest player can follow four colors through two strips of the camera.** Once it finds the board, the player asks the JPEG decoder for the rows crossing the pads. On a two-minute Hard recording, it rebuilt the full thumbnail twice instead of 492 times. All 599 moves matched. Jump to the comparison to see the rows it actually used. [Watch both readers](https://lucronn.github.io/sdcp/#replay-e503c036f2ccf016) · [Code and timed runs](benchmarks/four-color-memory/four-sampled-colors/)
 
 **The desktop can report changes that screenshots miss.** A word in a Linux editor changed twice and returned to its original appearance both times. The first and last pictures are identical. The old watch stopped after the first return. The new guest watch reported both, sending four frame numbers and zero image bytes. All 264 region counts agreed with the recorded pixels in a local replay. [Scrub the actual editor recording](https://lucronn.github.io/sdcp/change-history/) · [Guest and dashboard changes](benchmarks/desktop-demos/count-selected-returns/watch.patch) · [Earlier single-return comparison](benchmarks/desktop-demos/selected-pixel-return/)
