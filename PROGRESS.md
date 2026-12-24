@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Answer on the last light
+
+Both Simon players saw the same 84 pictures. When the last pad went dark, the earlier SDCP waited another 400 ms before answering. The revised player had already seen the entire sequence and started clicking. It finished **11 rounds in one minute**, up from **10** on the first Mac board. Round seven came **2.4 seconds earlier**. [Watch the 13-second comparison](media/practice-demos/last-pictured-flash/answer-on-the-last-light.mp4) · [See exactly which pictures, clicks and counters changed](benchmarks/four-color-memory/last-flash/)
+
 ## What happened between two identical pictures?
 
 A red car crossed a patch of road and left. The first and last pictures both showed empty road. SDCP caught the change and measured **750 ms** until those pixels returned. The same watch caught all **8** temporary changes in recordings from two Linux editors. The guest compared the selected pixels locally and returned frame numbers and times with **zero images**. [Watch both cases in 16 seconds](media/practice-demos/selected-pixel-return/between-two-looks.mp4) · [Check all 152 selections and the actual dashboard change](benchmarks/desktop-demos/selected-pixel-return/)

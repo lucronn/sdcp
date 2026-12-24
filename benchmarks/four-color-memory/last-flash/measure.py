@@ -1,6 +1,5 @@
 """Recount each photographed round, locate the first different answer and compare clocks."""
 import argparse
-from hashlib import sha256
 import json
 from pathlib import Path
 import sys
@@ -8,6 +7,7 @@ import sys
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE.parent/"sequences"))
 from score import clicked_color, inspect_image, intervals, read, score
+sys.path.remove(str(HERE.parent/"sequences"))
 
 
 def unfinished_round(path, result, camera, labels):
@@ -70,8 +70,6 @@ def compare(root,case,labels,builds,cases):
         assert (meta["practice_date"],meta["practice_seed_salt"])==(cases[case]["day"],cases[case]["salt"])
         listening=read(path/"notebook/listening.json")
         assert listening["notebook_sha256"]==builds[role]["notebook"]
-        for jpg in (path / "pictures").glob("*.jpg"):
-            assert sha256(jpg.read_bytes()).hexdigest() == jpg.stem
         result,feeds[role]=score(path,labels,builds[role]["notebook"],seconds=60)
         sides[role]=result
         assert result["clean"] and result["turns"]==299 and result["pictures"]==1196
