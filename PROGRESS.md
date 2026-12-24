@@ -8,6 +8,12 @@ In a Linux text editor, a word turned blue, went back to normal, changed again a
 
 I checked **264** selected areas from two editors and five game recordings against their original pixels. All 264 counts agreed. Eleven changed and returned twice. Their starting and ending pixels matched in all eleven. This was a local replay through the production guest and host. The largest JSON response was 200 bytes. [All counts, frame receipts and reproduction instructions](benchmarks/desktop-demos/count-selected-returns/) · [GitHub issue](https://github.com/lucronn/sdcp/issues/209)
 
+## When one flash has two explanations
+
+Three identical-looking boards asked the same player to repeat a growing pattern. With the rule hint removed, the selected release made zero pad clicks. I changed the player to distinguish the two ways a game can show the pattern. In 30 seconds it cleared **seven rounds** when it saw just the newest pad and **six** when it saw the entire sequence. On the third board, the single flash fit either rule. It waited and made **zero second-round clicks**. [Watch the same player face all three boards](media/practice-demos/flash-format/which-pattern.mp4) · [Inspect each pictured cue and accepted click](benchmarks/four-color-memory/flash-format/)
+
+It also cleared seven rounds on three fresh independently authored boards. In all three the camera showed a single new pad. The full-replay result comes from the controlled board. The trial remains a practice experiment. [All eight paired results and the original recordings](https://github.com/lucronn/sdcp/releases/tag/infer-flash-format) · [Public issue](https://github.com/lucronn/sdcp/issues/208)
+
 ## Seven remembered rounds on Mac and Ubuntu
 
 The same player learned the four pad positions on two authors’ Simon boards. On Ubuntu it cleared **seven rounds in 30 seconds on each board**, repeating the Mac result. The previous player cleared zero. Across hosts, all 64 acknowledged clicks hit the same pads in order, even though 57 landed at different coordinates. [Watch the two fourth rounds side by side](media/practice-demos/one-new-light/ubuntu-two-authors.mp4) · [See both original Ubuntu scoreboards and click positions](benchmarks/four-color-memory/one-new-light/selection/)
