@@ -20,6 +20,8 @@ Both players drew the full 42-disc board against the first external opponent at 
 
 Both notebooks made all 596 identical moves on four official games on the Mac and again on Ubuntu. Every delivered camera hash matched within each host. The first Ubuntu setup stopped before any game because it lacked JPEG development headers. The corrected worker compiled all six helpers and passed 783 baseline and 787 revised package tests, four complete 30-second games per player, and both notebook save layouts. The exact revised player separately ran on Kaggle as a private CPU notebook with the official data. Its ordinary save returned one placeholder row. [Mac stock](mac-stock.json) · [Ubuntu stock and saves](ubuntu-stock.json) · [Kaggle receipt](kaggle-save.json) · [Kaggle output](kaggle-save.parquet) · [Two-referee Ubuntu reproduction](https://github.com/lucronn/sdcp/actions/runs/51550452737)
 
+After selection, a fresh Ubuntu runner fetched the notebook through the normal public practice link, rebuilt it from the downloadable source, checked both save layouts and played all four official games for 30 seconds. All 596 scheduled replies arrived. [Practice entry rehearsal](https://github.com/lucronn/sdcp/actions/runs/51552081020) · [Organizer report](ubuntu-selected-entry.json)
+
 ## Reproduce
 
 From this directory run `python3 verify.py` using Python 3.12 or later. It downloads the two frozen notebooks, verifies their identities, regenerates all 240 boards, and recomputes the choices and outcome of every legal root move using two distinct board representations. The player never receives either referee's results.

@@ -17,6 +17,12 @@ The original camera and click logs show the same inputs up to the first differen
 
 On 240 previous endgames and 48 additional positions from the registered fresh seed, both versions made an optimal first move on **288/288**. An independent referee using a different board representation checked each legal root move. The additional search changed the live game. It contributed no additional correct answers on this set. [Every group with CPU timings](tactics.json) · [Two-referee comparison](grade_earlier.py)
 
+## Why the default download stays on the previous release
+
+One full repeat reversed which notebook ran first. Again the previous player drew in 8.6 seconds and the trial won in 7.3. At move 17 the trial took 52.1 ms, after 52.4 ms in the first comparison. The trial also won against the second author, but its opening reply arrived while frame 8 was being rendered. It answered **148 of 149** turns in that game. The baseline had missed the same frame in the first comparison. The trial missed the registered timing requirement. The default remains `pictured-disc-endgames`. [Repeat outcomes](repeat.json) · [Opening timing for all four canvas runs](opening.json) · [Second set of original cameras](https://github.com/lucronn/sdcp/releases/download/pictured-winning-disc/earlier-repeat-games.tar.zst) · [Selection receipt](selection.json)
+
+The downloadable trial passed its 789 source tests, built all six native helpers and completed a private, unscored Kaggle CPU save. Kaggle executed the 26 released notebook cells and wrote its single expected placeholder row. [Trial download](https://github.com/lucronn/sdcp/releases/tag/pictured-winning-disc) · [Kaggle receipt](kaggle-save.json) · [Kaggle output](kaggle-save.parquet) · [Camera archive checksums](archives.json)
+
 ## Reproduce
 
 Run `python3 reproduce.py` with Python 3.12 or newer to download the two frozen notebooks, verify their identities, rebuild the 288 legal positions and grade both players. To inspect the live result, extract the original game archive and run the following commands from this directory. The camera check uses Pillow and PyArrow. The offline referee uses a C++17 compiler and the video uses FFmpeg.
@@ -25,6 +31,7 @@ Run `python3 reproduce.py` with Python 3.12 or newer to download the two frozen 
 python3 audit_game.py originals replay-results.json
 python3 diagnose.py originals column-grades.json
 python3 make_replay.py originals replay.mp4
+python3 opening.py originals repeated-originals opening-result.json
 ```
 
 The camera check reconstructs the drops from original JPEGs and requires an accepted click in the pictured column. The diagnostic also checks its answers against every legal move on 48 reference boards. [Tracking issue](https://github.com/lucronn/sdcp/issues/193)

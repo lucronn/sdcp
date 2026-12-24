@@ -12,7 +12,7 @@ Running practice locally? [Sync your workspace to the selected notebook](benchma
 
 **Checking a jump in Frogger.** The old player decoded **174,800 pixels** to check one hop. The revised player can use **1,537** around the frog and reuse the traffic it already read. It made the same **1,344 moves** with **12.8% less decision CPU on Mac** and **12.4% less on Ubuntu**. On a fresh Mac course both players reached bay 5 at 44.15 seconds. [Watch the rectangle follow the frog](https://lucronn.github.io/sdcp/#replay-f40d3c59c933a6d9) · [Code change and pixel checks](benchmarks/moving-lanes/transfer/traffic-history/hop-region/)
 
-**Choosing a move in four in a row.** With ten spaces left, the previous player allowed a draw. The revised player found a win nine drops ahead. It kept the best result on **240 of 240** generated endgames, up from **227**. Against the two outside opponents both versions drew one game and won one. [Watch the two choices](https://lucronn.github.io/sdcp/#replay-6c22ce5253b8c6d7) · [Check the board decisions](benchmarks/four-in-a-row/forced-wins/)
+**Choosing a move in four in a row.** On exactly the same game picture the default release chose column 2 and drew. A trial spent 52 ms checking replies, chose column 5 and won. It repeated the win, but missed a scheduled opening turn against a second opponent and remains a trial. [Watch both games at move 17](https://lucronn.github.io/sdcp/#replay-28298e07592258a6) · [Original pictures and move checks](benchmarks/four-in-a-row/forced-wins/seventeenth-drop/)
 
 ## Contest progress
 

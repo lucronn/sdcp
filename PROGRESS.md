@@ -8,6 +8,8 @@ At **3.4 seconds**, two contest notebooks saw the same sixteen discs. The old pl
 
 Both versions also beat a second author's opponent and found the best first move on all 288 endgames. In the first comparison the old player missed one scheduled turn against the second opponent. The revised player answered all 149 turns in each game. [All four first attempts](benchmarks/four-in-a-row/forced-wins/seventeenth-drop/live.json) · [Registered timing repeat](benchmarks/four-in-a-row/forced-wins/seventeenth-drop/repeat.md)
 
+The reversed-order repeat reproduced the draw and the win at the same times. On the second opponent the revised player also won, but missed frame 8 on its opening move. I kept the previous default. [Repeat outcomes](benchmarks/four-in-a-row/forced-wins/seventeenth-drop/repeat.json) · [Opening timing](benchmarks/four-in-a-row/forced-wins/seventeenth-drop/opening.json) · [Trial download](https://github.com/lucronn/sdcp/releases/tag/pictured-winning-disc)
+
 ## Finding the win nine drops ahead
 
 I gave both four-in-a-row players 240 legal endgames. The previous player kept the best available result on **227**. The revised player kept it on **all 240**. On one board the old move allowed a draw. The new move guaranteed a win within nine drops, even with the best defense. Two separate referees can replay every legal choice. [Watch the 19-second side-by-side](media/practice-demos/disc-endgames/forced-win.mp4) · [Boards, source and reproduction](benchmarks/four-in-a-row/forced-wins/)
