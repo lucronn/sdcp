@@ -4,7 +4,7 @@
 
 [Watch one contest notebook play all four public games](https://lucronn.github.io/sdcp/#milestone-one-notebook-four-public-games) · [Download the selected contest notebook](https://github.com/lucronn/sdcp/releases/download/first-matching-reader/sdcp-contest.ipynb) · [Current release qualification](benchmarks/decision-timing/first-matching-reader/) · [Earlier full-length practice results](benchmarks/racing-health/next-program-clearance/stock-clock/) · [Notebook releases](https://github.com/lucronn/sdcp/releases)
 
-Running practice locally? [Sync your workspace to the selected notebook](benchmarks/submission-output/selected-notebook/).
+Running practice locally? [Sync your workspace to the selected notebook](benchmarks/submission-output/selected-notebook/). [Get the practice runner that records missed updates](benchmarks/decision-timing/missed-reply-clocks/#run-it).
 
 ## What changed inside SDCP?
 

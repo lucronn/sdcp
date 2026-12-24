@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Where did the half-second go?
+
+Two runs showed the same four-in-a-row picture. Both replies took about half a second and both missed two updates. I put the delay in a different place each time. In the first run, preparing the request took **453 ms** and choosing the move took **0.12 ms**. In the second, the player took **459 ms**. [Watch both waits](media/practice-demos/missed-reply-clocks/two-late-replies.mp4) · [Inspect the original timing records](benchmarks/decision-timing/missed-reply-clocks/)
+
+Ordinary practice now keeps an **88-byte** record of the last player callback. It saves the breakdown when the next picture establishes a gap. In two clean games, the previous and revised launchers each delivered all 149 decisions and won on the same frame. [Download the practice runner](https://github.com/lucronn/sdcp/releases/download/ordinary-missed-reply-clocks/practice-source.tar.gz) · [Score and compare all five canvas games](benchmarks/decision-timing/missed-reply-clocks/mac-board.json)
+
 ## The player remeasured two squares and reused 40 readings
 
 At **6.20 seconds**, the player receives a fresh picture. It resizes the board rectangle, compares the pixels in each square and remeasures the colors of just **2 of 42**. The other 40 retain their verified readings. The green outlines in the replay show the two it checked again. [Watch the 18-second comparison](media/practice-demos/changed-disc-samples/read-the-board.mp4) · [Inspect the sample pixels and code](benchmarks/four-in-a-row/changed-disc-samples/board-region/)

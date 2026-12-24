@@ -4,6 +4,8 @@ The current practice notebook starts only the game readers it needs. On two inde
 
 This release also ran as a private Kaggle CPU notebook with the competition input. All 26 cells matched the published notebook, all six native helpers compiled and the ordinary save produced its expected placeholder. [Kaggle receipt](../../decision-timing/first-matching-reader/kaggle-save.json) · [Saved file](../../decision-timing/first-matching-reader/kaggle-save.parquet)
 
+The [current practice launcher](../../decision-timing/missed-reply-clocks/#run-it) retains a fixed-size clock for missed camera updates. The same selected notebook runs through it.
+
 The original handoff study below compared the Hextris camera release with an older local maze notebook. [Original study release](https://github.com/lucronn/sdcp/releases/tag/exact-puzzle-thumbnail)
 
 From this publishing checkout, sync the contest workspace before starting practice. The command reads the project's public selection, verifies the release asset and installs the notebook under its SHA-256. The local practice entry is `runs/verified-notebooks/current.ipynb` in the contest workspace. Older versions stay in `by-sha256`. Use `--check` for a read-only comparison.
