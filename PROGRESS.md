@@ -6,6 +6,8 @@
 
 On two fresh Simon boards, the earlier SDCP waited **450 ms** after the last lit picture to start each established round. The revised player saw the last lamp go dark and answered after **50 ms**. Round seven finished **2.4 seconds earlier**. That was enough to complete **11 rounds in a minute instead of 10** on both boards on Mac and Ubuntu. [Watch the first different decision on the familiar board](media/practice-demos/last-pictured-flash/answer-on-the-last-light.mp4) · [Check the camera, click and counter for every round](benchmarks/four-color-memory/last-flash/)
 
+I selected the revised notebook for contest practice after both downloads played the four standard games. All 596 controls and pictures matched on each host. Both Ubuntu save layouts passed. [Download the selected player](https://github.com/lucronn/sdcp/releases/download/last-pictured-flash/sdcp-contest.ipynb) · [Reproduce the qualification](benchmarks/four-color-memory/last-flash/#selected-for-contest-practice)
+
 ## What happened between two identical pictures?
 
 A red car crossed a patch of road and left. The first and last pictures both showed empty road. SDCP caught the change and measured **750 ms** until those pixels returned. The same watch caught all **8** temporary changes in recordings from two Linux editors. The guest compared the selected pixels locally and returned frame numbers and times with **zero images**. [Watch both cases in 16 seconds](media/practice-demos/selected-pixel-return/between-two-looks.mp4) · [Check all 152 selections and the actual dashboard change](benchmarks/desktop-demos/selected-pixel-return/)

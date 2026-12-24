@@ -12,3 +12,14 @@ On the first one-minute Mac game, the players received 84 identical pictures bef
 | F | Mac and Ubuntu | 29.0 s | 26.6 s | 10 → 11 |
 
 On both fresh boards the first requested answer in each established round came 50 ms after the last lit picture, down from 450 ms. The opening kept its original delay. Each game supplied 299 replies and 1,196 camera samples. The scorer checked the full pictured sequence, the acknowledged color of each click and the counter in two consecutive frames. It checked the colors of unfinished answers separately. A click on the last turn can have no following acknowledgment. The scorer records such a request separately. [Mac round data](results.json) · [Mac counter crops](mac-counters.png) · [Ubuntu counter crops](linux-counters.png) · [Original Mac and Ubuntu games](https://github.com/lucronn/sdcp/releases/download/last-pictured-flash/memory-games.tar.xz)
+
+## Selected for contest practice
+
+Both public downloads played the four standard games on each host. All 596 controls and 596 pictures matched on Mac, and all 596 matched on Ubuntu. Both Ubuntu notebook save layouts ran all 26 cells, loaded the six native helpers and produced the expected Parquet output. The installed source passed 818 tests on Mac. Only the Simon player's notebook cell changed. [Selected notebook](https://github.com/lucronn/sdcp/releases/download/last-pictured-flash/sdcp-contest.ipynb) · [Stock results, save layouts and fresh Ubuntu rounds](qualification.json) · [Original Ubuntu run](https://github.com/lucronn/sdcp/actions/runs/51639978835) · [Archive digests](archives.json)
+
+To reproduce the result, extract the [ten Simon games](https://github.com/lucronn/sdcp/releases/download/last-pictured-flash/memory-games.tar.xz) and the [stock and save evidence](https://github.com/lucronn/sdcp/releases/download/last-pictured-flash/stock-and-saves.tar.xz) into the same directory. Run these commands from this study directory in a checkout of the public repository with Python 3.12, Pillow and Polars. Use the selected notebook download above.
+
+```sh
+python measure.py /path/to/evidence/mac-games
+python qualify.py /path/to/evidence /path/to/sdcp-contest.ipynb
+```
