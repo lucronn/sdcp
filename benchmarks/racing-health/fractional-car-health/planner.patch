@@ -1,0 +1,31 @@
+--- a/agent.py
++++ b/agent.py
+@@ -452,0 +453,26 @@
++
++
++def fractional_car_health(image, player, hazards):
++    """Resolve a partially blue boundary row inside the located racer."""
++    if player is None or not 0 < player[2] < 1:
++        return player
++    x, y, _ = player
++    left, top, right, bottom = x - 5, y - 6, x + 6, y + 7
++    if left < 0 or top < 0 or right > image.width or bottom > image.height:
++        return player
++    if hazards.crop((left, top, right, bottom)).getbbox():
++        return player
++    pixels = image.load()
++    total = 0.0
++    for col in range(left, right):
++        r0, g0, b0 = pixels[col, top]
++        r1, g1, b1 = pixels[col, bottom - 1]
++        if not DARK_CAR[max(r0, g0, b0)] or b1 - r1 <= 80:
++            return player
++        dr, dg, db = r1 - r0, g1 - g0, b1 - b0
++        length_squared = dr * dr + dg * dg + db * db
++        for row in range(top, bottom):
++            r, g, b = pixels[col, row]
++            dot = (r - r0) * dr + (g - g0) * dg + (b - b0) * db
++            total += max(0.0, min(1.0, dot / length_squared))
++    return x, y, total / ((right - left) * (bottom - top))
+@@ -1417,0 +1444 @@
++    player = fractional_car_health(image, player, colors.hazards)

@@ -14,13 +14,15 @@ if __name__ == "__main__":
     cli = ArgumentParser(description=__doc__)
     for arg in ("root", "source", "kit"):
         cli.add_argument(arg, type=Path)
+    cli.add_argument("--study", type=Path, default=HERE)
     args = cli.parse_args()
+    study = args.study.resolve()
     if platform.system() != "Darwin" or platform.machine() != "arm64":
         raise ValueError("This replication is for the native Apple Silicon runtime")
     kit_pins = read(
         HEALTH.parent / "submission-output/public-roster/hosted-linux/inputs.json"
     )
-    os.environ["SDCP_CLEARANCE_STUDY"] = HERE.name
+    os.environ["SDCP_CLEARANCE_STUDY"] = study.name
 
     def build(root, study):
         prepare(root, args.source.resolve(), args.kit.resolve(), study=study)
@@ -39,7 +41,7 @@ if __name__ == "__main__":
     capture(
         args.root.resolve(),
         "corner2",
-        study=HERE,
+        study=study,
         courses={"corner2": (523103, 120, "release")},
         runner=HEALTH / "racing-side-clearance/courses.py",
         audit=True,
