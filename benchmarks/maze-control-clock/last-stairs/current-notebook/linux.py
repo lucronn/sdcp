@@ -50,9 +50,9 @@ def build_stair_trial(root):
     )
 
 
-def build(root, study=HERE):
+def build(root, study=HERE, *, control=HERE / "release.json"):
     released = root / "released"
-    stage(released, notebook_release=read(HERE / "release.json"))
+    stage(released, notebook_release=read(control))
     ids = read(study / "builds.json")
     if study == HERE:
         build_stair_trial(root)
@@ -77,11 +77,12 @@ def build(root, study=HERE):
         )
 
 
-def execute(root, board, study=HERE, schedule_file=HERE / "schedule.json", label="linux"):
+def execute(root, board, study=HERE, schedule_file=HERE / "schedule.json", label="linux",
+            *, control=HERE / "release.json"):
     schedule = read(schedule_file)
     setup = schedule["boards"][board]
     root.mkdir(parents=True)
-    build(root, study)
+    build(root, study, control=control)
     games = root / "games"
     games.mkdir()
     exits = {}
@@ -159,5 +160,7 @@ if __name__ == "__main__":
     p.add_argument("--study", type=Path, default=HERE)
     p.add_argument("--schedule", type=Path, default=HERE / "schedule.json")
     p.add_argument("--label", default="linux")
+    p.add_argument("--control", type=Path, default=HERE / "release.json")
     a = p.parse_args()
-    execute(a.root.resolve(), a.board, a.study.resolve(), a.schedule.resolve(), a.label)
+    execute(a.root.resolve(), a.board, a.study.resolve(), a.schedule.resolve(), a.label,
+            control=a.control.resolve())
