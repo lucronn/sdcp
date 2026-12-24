@@ -1,0 +1,151 @@
+--- a/agent.py
++++ b/agent.py
+@@ -6834,9 +6834,15 @@
+         self.crossing = LaneCrossing(crossing) if crossing else None
+         if self.crossing is not None:
+             return
+-        from flash_sequence import FlashSequence
++        from flash_sequence import AddedLightSequence, FlashSequence
+         start_color = flash_start(controls, goal)
+         self.flash = FlashSequence(start_color) if start_color else None
++        if (self.flash is None and "flash" in goal and re.search(r"\b(?:new|additional)\s+colou?r\b", goal)
++                and re.search(r"\b(?:repeat|copy|reproduce)\b", goal)
++                and re.search(r"\b(?:sequence|pattern)\b", goal) and re.search(r"\b(?:click|tap)\b", controls)):
++            key, direct = round_binding(controls)
++            if key and direct:
++                self.flash = AddedLightSequence(key, component_boxes)
+         from minefield import Minefield, minefield_rules
+         self.minefield = Minefield() if minefield_rules(controls, goal) else None
+         from card_pairs import pair_controls
+--- a/flash_sequence.py
++++ b/flash_sequence.py
+@@ -177,3 +177,129 @@
+             self.phase = "echo"
+             return self.click(self.sent_color, obs.info)
+         return WAIT
++
++
++class AddedLightSequence:
++    """Play a documented one-new-cue round using locations and idle colors from the camera."""
++
++    def __init__(self, start_key, components):
++        self.start_key = start_key
++        self.components = components
++        self.size = self.viewport = None
++        self.pads = ()
++        self.idle = ()
++        self.last_frame = None
++        self.last_jpeg = self.values = None
++        self.phase = "board"
++        self.pending = None
++        self.cue = None
++        self.sequence = []
++        self.index = 0
++        self.saw_echo = False
++
++    def locate(self, picture):
++        mask = picture.getchannel("S").point(lambda value: 255 if value >= 55 else 0)
++        area = picture.width * picture.height
++        boxes = []
++        for l, t, r, b in self.components(mask):
++            w, h = r-l, b-t
++            if .012 * area <= w*h <= .22 * area and .55 <= w/h <= 1.8:
++                boxes.append((l, t, r, b))
++        if len(boxes) != 4:
++            return ()
++        areas = [(r-l)*(b-t) for l,t,r,b in boxes]
++        if min(areas) < .62 * max(areas):
++            return ()
++        return tuple(((l+r-1)//2, (t+b-1)//2) for l,t,r,b in sorted(boxes))
++
++    def sample(self, jpeg):
++        if jpeg == self.last_jpeg:
++            return self.values
++        picture = thumbnail(jpeg)
++        if self.size is not None and self.size != picture.size:
++            self.phase = "stopped"
++            return None
++        if not self.pads:
++            self.pads = self.locate(picture)
++            if not self.pads:
++                return None
++            self.size = picture.size
++        rgb = picture.convert("RGB")
++        self.last_jpeg = jpeg
++        self.values = tuple(rgb.getpixel(point) for point in self.pads)
++        return self.values
++
++    def observe(self, values):
++        if not self.idle:
++            self.idle = values
++            return
++        changed = tuple(i for i, (now, idle) in enumerate(zip(values, self.idle))
++                        if max(abs(a-b) for a,b in zip(now, idle)) >= 45)
++        if self.phase == "board":
++            if not changed:
++                self.phase = "ready"
++        elif self.phase in ("ready", "answer") and changed:
++            self.phase = "stopped"
++        elif self.phase == "cue":
++            if changed:
++                if len(changed) != 1 or self.cue not in (None, changed[0]):
++                    self.phase = "stopped"
++                else:
++                    self.cue = changed[0]
++            elif self.cue is not None:
++                self.sequence.append(self.cue)
++                self.cue = None
++                self.index = 0
++                self.phase = "answer"
++        elif self.phase == "echo":
++            sent = self.sequence[self.index]
++            if changed == (sent,):
++                self.saw_echo = True
++            elif changed:
++                self.phase = "stopped"
++            elif self.saw_echo:
++                self.index += 1
++                self.phase = "cue" if self.index == len(self.sequence) else "answer"
++
++    def decide(self, obs):
++        viewport = obs.info["width"], obs.info["height"]
++        if self.viewport is not None and viewport != self.viewport:
++            self.phase = "stopped"
++        self.viewport = viewport
++        accepted_at = None
++        if self.pending is not None:
++            ack = obs.last_action or {}
++            if (ack.get("tool") != self.pending or ack.get("ok") is not True
++                    or any(ack.get(k) for k in ("dropped", "replaced", "error", "notice"))
++                    or type(ack.get("run_frame")) is not int
++                    or not self.last_frame < ack["run_frame"] <= obs.frame):
++                self.phase = "stopped"
++            accepted_at = ack.get("run_frame")
++            self.pending = None
++        for seconds, jpeg in (*getattr(obs, "history", ()), *obs.frames):
++            if self.phase == "stopped":
++                return WAIT
++            tick = round(seconds * obs.info["fps"])
++            if self.last_frame is not None:
++                if tick <= self.last_frame:
++                    continue
++                if tick != self.last_frame + 1:
++                    self.phase = "stopped"
++                    return WAIT
++            self.last_frame = tick
++            if accepted_at is not None and tick < accepted_at:
++                continue
++            values = self.sample(jpeg)
++            if values is not None:
++                self.observe(values)
++        if self.last_frame != obs.frame:
++            self.phase = "stopped"
++        if self.phase == "ready":
++            self.phase, self.pending = "cue", "press_key"
++            return "press_key", {"key": self.start_key}
++        if self.phase == "answer":
++            x,y = self.pads[self.sequence[self.index]]
++            self.phase, self.pending, self.saw_echo = "echo", "click", False
++            return "click", {"x": round((x+.5)*viewport[0]/self.size[0]),
++                             "y": round((y+.5)*viewport[1]/self.size[1])}
++        return WAIT
