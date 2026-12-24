@@ -19,6 +19,16 @@ def trace(source, kit, root):
     for turn, _, fields, tools, _ in camera_turns(root,299,Client("localhost").serialize_request):
         row = dict(frame=turn["frame"])
         def observe(frame,event,arg):
+            if frame.f_code is RallyPlayer.picture.__code__:
+                if event == 'return':
+                    v=frame.f_locals
+                    recovered=v.get('recovered')
+                    if recovered and all(recovered) and v['jpeg']==fields['image']:
+                        row['stripes']=[dict(columns=[(y+.5)/v['gray'].height for y in reader.rows],
+                                             vertical=(guard.x+.5)/v['gray'].width,
+                                             length=guard.width/v['gray'].width)
+                                        for reader,guard in zip(v['self'].stripes,recovered)]
+                return observe
             if frame.f_code is not RallyPlayer.decide.__code__:
                 return None
             if event == "return":
@@ -26,6 +36,7 @@ def trace(source, kit, root):
                 if "target" in values:
                     pic = values["gray"]
                     row.update(side="right" if values["index"] else "left",
+                               ball_vertical=(values["b"].x+.5)/pic.width,
                                horizontal=(values["guard"].y+.5)/pic.height,
                                vertical=(values["target"]+.5)/pic.width)
             return observe

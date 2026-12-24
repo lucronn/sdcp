@@ -1,0 +1,72 @@
+--- a/paddle.py
++++ b/paddle.py
+@@ -492,0 +493,52 @@
++
++
++@dataclass(frozen=True)
++class PaddleStripes:
++    size: tuple
++    guard: Shape
++    rows: tuple
++    flanks: tuple
++    sign: int
++
++    @classmethod
++    def learn(cls, gray, guard):
++        y, x = round(guard.y), round(guard.x)
++        offset = max(1, round(guard.height / 5))
++        rows = y-offset, y+offset
++        flanks = y-guard.height-1, y+guard.height+1
++        if flanks[0] < 0 or flanks[1] >= gray.height:
++            return None
++        transitions = [gray.getpixel((x,row))-gray.getpixel((x,edge))
++                       for row in rows for edge in flanks]
++        if min(transitions) >= 45:
++            sign = 1
++        elif max(transitions) <= -45:
++            sign = -1
++        else:
++            return None
++        reader = cls(gray.size,guard,rows,flanks,sign)
++        current = reader.read(gray)
++        return reader if current and abs(current.x-guard.x) <= 2 else None
++
++    def read(self, gray):
++        if gray.size != self.size:
++            return None
++        def line(y):
++            return gray.crop((0,y,gray.width,y+1)).tobytes()
++        before, after = map(line, self.flanks)
++        centers = []
++        for y in self.rows:
++            mask = (self.sign*(v-a)>=45 and self.sign*(v-b)>=45
++                    for v,a,b in zip(line(y),before,after))
++            valid = []
++            for lit, group in groupby(enumerate(mask),key=lambda item:item[1]):
++                if lit:
++                    run = [i for i,_ in group]
++                    if .70*self.guard.width <= len(run) <= 1.2*self.guard.width:
++                        valid.append((run[0]+run[-1])/2)
++            if len(valid) != 1:
++                return None
++            centers.extend(valid)
++        if abs(centers[0]-centers[1]) > 1.5:
++            return None
++        return Shape(sum(centers)/2,self.guard.y,self.guard.width,self.guard.height)
+@@ -502,0 +555 @@
++        self.stripes = None
+@@ -510 +563,6 @@
+-        return gray, (pairs[0] if len(pairs) == 1 else None), balls
++        guards = pairs[0] if len(pairs) == 1 else None
++        if not pairs and self.stripes:
++            recovered = tuple(reader.read(gray) for reader in self.stripes)
++            if all(recovered):
++                guards = recovered
++        return gray, guards, balls
+@@ -527,0 +586,6 @@
++        if self.stripes is None or self.stripes[0].size != gray.size:
++            readers = tuple(PaddleStripes.learn(gray, guard) for guard in guards)
++            if all(readers):
++                prior = tuple(reader.read(old_gray) for reader in readers)
++                if all(p and abs(p.x-g.x) <= 2 for p,g in zip(prior,old_guards)):
++                    self.stripes = readers

@@ -1,0 +1,5 @@
+# Recovering a paddle near a wall
+
+The original rally player returned seven consecutive balls at 800 × 600 and one at 960 × 680 on Mac. Replaying the 299 decisions at each size reached the missing or inconsistent two-paddle geometry check on 139 and 252 turns. Test a second notebook that learns two lines across each visible paddle and can reread its position when its outline joins another object. Geometry alone cannot establish a ball or a return.
+
+Freeze its notebook before playing. Reuse both prior Mac control games with the same registered dates and instructions. Play the new notebook for 60 seconds on both, and play the previous rally notebook and its revision at a third window size of 1024 × 720 with practice date 2028-04-21 and the same salt and game HTML. Require four consecutive alternating returns on every layout, retain at least the seven already seen at 800 × 600, and reduce misses versus the first rally notebook on the wider two sizes. Require identical opening strips within each pair and all 299 replies. Count every attempt. These are viewport variations of one practice game.

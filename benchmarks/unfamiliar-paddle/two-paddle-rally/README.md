@@ -6,6 +6,21 @@ Both notebooks use the unmodified external Pong game and the organizer’s keybo
 
 The first ball was already close to the right paddle and both players missed. The successful rally started at 4.75 game seconds. At 50.50 seconds the left paddle missed again. The recording includes every passage. The independent scorer checks for a reversal at the paddle across five camera samples and counts a miss when the ball appears beyond the paddle. [Camera scorer](audit.py) · [Original recordings and frozen notebook](https://github.com/lucronn/sdcp/releases/tag/two-paddle-rally)
 
+## Both window sizes
+
+Each pair uses the same initial camera strip and the same minute of the same underlying game. The larger window changes the size of the game in the participant's thumbnail.
+
+| Host | Window | Longest rally | Total returns | Misses | Replies, previous / trial |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Mac | 800 × 600 | 1 → 7 | 1 → 8 | 13 → 3 | 299 / 299 |
+| Mac | 960 × 680 | 1 → 1 | 1 → 4 | 13 → 8 | 299 / 299 |
+
+[Mac camera scorecards](mac.json) · [Original camera archives](https://github.com/lucronn/sdcp/releases/tag/two-paddle-rally)
+
+## How early did it see the return?
+
+After scoring the standard Mac game, I compared each recorded target with the ball’s pictured height as it reached the paddle. On **5 of 11** approaches the player produced a target between 1.0 and 1.4 seconds ahead. Its median error on those five was **5.5 pixels**. Using the ball’s height at the time of the prediction would have missed by **105.5 pixels** at the median. The other six approaches had no forecast in that window, including all three misses. [All eleven approaches](forecast-mac.json) · [Reproduce the reading](forecast_error.py)
+
 ## Reproduction
 
 Use the public organizer SDK, the practice Python environment with Chromium installed, and the source archive and notebook from the five-rail-rows release. The registry builder checks the upstream HTML hashes. Both window sizes use the same underlying playing surface. The comparison is a practice experiment. [Frozen criteria](registration.md) · [Build and fixture identities](pins.json) · [Parent release](https://github.com/lucronn/sdcp/releases/tag/five-rail-rows)

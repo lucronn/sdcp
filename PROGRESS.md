@@ -6,6 +6,8 @@
 
 I gave the old and new players both paddles for a minute. The old player returned one ball. The new one returned **seven in a row**, switching sides six times. Misses fell from **13 to 3**. The green marker shows where the new player expected the ball to reach the paddle. At 50.50 seconds you can watch the left side miss. [Watch the same minute side by side](media/practice-demos/two-paddle-rally/both-ends-of-pong.mp4) · [Check the picture behind every return](benchmarks/unfamiliar-paddle/two-paddle-rally/) · [Issue 220](https://github.com/lucronn/sdcp/issues/220)
 
+In the wider window the first two-paddle reader returned four balls but never two in a row. It had valid positions for both paddles on only 35 of 299 turns. [Both Mac scorecards and the failed target](benchmarks/unfamiliar-paddle/two-paddle-rally/mac.json)
+
 ## Five rows across the court
 
 In keyboard Breakout the player checked five rows for a wall **1,726 times**. Every check returned no edge. Both readers agreed. Moving that work into SDCP's native reader cut the CPU for 149 decisions from **167 to 114 ms** on Mac. In Pong the same reader found 1,702 edge runs and used 113 ms, down from 132. [Watch the exact rows from both cameras](media/practice-demos/five-rail-rows/measuring-court-walls.mp4) · [Code and timed runs](benchmarks/unfamiliar-paddle/changed-outlines/rail-scanlines/) · [Issue 219](https://github.com/lucronn/sdcp/issues/219)
