@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The maze player gained 123 points in the full ten-minute game
+
+The previous notebook reached floor 74. The candidate reached floor 75. Both collected 123 nutrients, so the extra floor took the score from **9,102 to 9,225**. Both answered all 2,999 moves. Over six practice boards the candidate won four and tied two. [Watch the 34-second comparison](benchmarks/maze-control-clock/last-stairs/current-notebook/flower-then-stairs/early-reader/maze-finish.mp4) · [Six-board scorecard](benchmarks/maze-control-clock/last-stairs/current-notebook/flower-then-stairs/early-reader/qualification.json)
+
+Both notebooks answered all 596 turns across the four standard games on Mac and Ubuntu. Ubuntu also wrote both contest save layouts. The Ubuntu checker failed loading its score reader after play. Reading the original games with the packaged reader reproduced the scores. [Mac runs](benchmarks/maze-control-clock/last-stairs/current-notebook/flower-then-stairs/early-reader/mac-stock.json) · [First Ubuntu games and saves](benchmarks/maze-control-clock/last-stairs/current-notebook/flower-then-stairs/early-reader/ubuntu-stock-first.json) · [Fresh Ubuntu check](https://github.com/lucronn/sdcp/actions/runs/51522066260)
+
 ## Two ten-minute maze runs added 1.79 MB to an existing recording
 
 Saved on its own, the new pair takes **510.3 MB**. The recorder found 4,710 of 4,714 picture files in an earlier recording and saved the 4 new ones alongside both turn logs. Keeping the earlier 511.2 MB archive brought the additional storage to **1.79 MB**. I rebuilt the standalone recording and checked every picture and both players’ original records. On a machine starting from scratch, the base and the small file together take 513.0 MB. [Rebuild the recording](benchmarks/maze-control-clock/last-stairs/current-notebook/flower-then-stairs/early-reader/STORAGE.md) · [Sizes and files](benchmarks/maze-control-clock/last-stairs/current-notebook/flower-then-stairs/early-reader/native/first/january/storage.json)
@@ -10,7 +16,7 @@ Saved on its own, the new pair takes **510.3 MB**. The recorder found 4,710 of 4
 
 On a previously untested maze, both notebooks saw the same screen with 2.4 seconds left. The current player went up. The candidate went right and reached floor 17. Both had 24 nutrients, so the extra floor took the score from **384 to 408**. [Watch both moves](benchmarks/maze-control-clock/last-stairs/current-notebook/flower-then-stairs/early-reader/march-finish.mp4) · [Check the score and original pictures](benchmarks/maze-control-clock/last-stairs/current-notebook/flower-then-stairs/early-reader/native/first/march/scores.json)
 
-Both players answered all 599 turns. I read the original public recording twice to verify the scores. Both players answered all 599 turns in the August repeat. The current notebook scored 504 and the candidate scored 504. [Five Ubuntu scorecards](benchmarks/maze-control-clock/last-stairs/current-notebook/flower-then-stairs/early-reader/ubuntu.json) The six-board release comparison is still open. [Replay measurement](benchmarks/maze-control-clock/last-stairs/current-notebook/flower-then-stairs/early-reader/march-replay.json) · [Follow the comparison](https://github.com/lucronn/sdcp/issues/189)
+Both players answered all 599 turns. I read the original public recording twice to verify the scores. Both players answered all 599 turns in the August repeat. The current notebook scored 504 and the candidate scored 504. [Five Ubuntu scorecards](benchmarks/maze-control-clock/last-stairs/current-notebook/flower-then-stairs/early-reader/ubuntu.json) The six-board comparison is complete. [Replay measurement](benchmarks/maze-control-clock/last-stairs/current-notebook/flower-then-stairs/early-reader/march-replay.json) · [Follow the comparison](https://github.com/lucronn/sdcp/issues/189)
 
 ## The racer kept its 670-point finish and recovered the points lost on two roads
 
