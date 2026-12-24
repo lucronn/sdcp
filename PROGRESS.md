@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The frog missed by two pixels
+
+On March’s river, the earlier player got **one frog home** and lost at **44.4 seconds**. Checking whether the frog’s whole body fit the doorway got **all five home in 70.4 seconds**. The player measures the frog and the moving log from the game camera before deciding when to jump. [Watch the changed decision](media/practice-demos/bay-footprint/two-pixels.mp4) · [Four paired courses](benchmarks/moving-lanes/transfer/bay-footprint/)
+
+On a new river, June, both notebooks saw the same **512 pictures**. The earlier frog clipped the wall by **two pixels**. Waiting **0.20 seconds** let the revised frog clear it by **seven**. Both won, in **84.2 and 78.8 seconds**. April and August also tied on frogs home. The revision stays experimental. [Inspect the prediction](benchmarks/moving-lanes/transfer/bay-footprint/june-forecast.json) · [Original inputs, pictures and outcomes](benchmarks/moving-lanes/transfer/bay-footprint/results.json)
+
 ## Which parts of a game picture actually need refreshing?
 
 Step through the frog’s next move in your browser. It gets **one whole picture, then 40 updates**. The same 41 original JPEGs totaled **3.11 MB**. Sending the changed JPEG blocks brought that down to **1.86 MB** and reproduced every pixel on the displayed canvas. My first attempt, sending changed RGB spans, used **12.78 MB**. [Rebuild a frame yourself](https://lucronn.github.io/sdcp/camera-replay/#frame-4952) · [Inspect the camera bytes and hashes](site/camera-replay/camera.json)

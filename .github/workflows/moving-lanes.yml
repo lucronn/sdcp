@@ -1,5 +1,5 @@
 name: Play the two crossing games and check the four stock games
-run-name: ${{ inputs.study }} ${{ startsWith(inputs.study, 'river-') && inputs.course || '' }}
+run-name: ${{ inputs.study }} ${{ (inputs.study == 'river-clock' || inputs.study == 'river-footprint') && inputs.course || '' }}
 on:
   workflow_dispatch:
     inputs:

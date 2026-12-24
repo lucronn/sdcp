@@ -32,11 +32,16 @@ def lettering(rgb):
 
 
 def read_game(game, course, role, read_rows):
+    notebook = PARENT['notebook'] if role == 'release' else TRIAL
+    return score_camera(game, COURSES[course], notebook, 10, read_rows)
+
+
+def score_camera(game, identity, notebook, minutes, read_rows=None):
     run = json.loads((game/'practice.json').read_bytes())
     native, = json.loads((game/'gga_run_details.json').read_bytes())['per_game_results']
-    assert (run['practice_date'],run['practice_seed_salt']) == COURSES[course]
-    assert run['notebook_sha256'] == (PARENT['notebook'] if role == 'release' else TRIAL)
-    assert run['minutes'] == 10 and run['seed'] == native['seed']
+    assert (run['practice_date'],run['practice_seed_salt']) == identity
+    assert run['notebook_sha256'] == notebook
+    assert run['minutes'] == minutes and run['seed'] == native['seed']
     frames, moves, acks = records(game)
     assert len(moves) == native['steps'] == run['steps']
     def original(key):
@@ -78,7 +83,7 @@ def read_game(game, course, role, read_rows):
     last=max(frames)
     return dict(notebook=run['notebook_sha256'],day=run['practice_date'],salt=run['practice_seed_salt'],
                 seed=run['seed'],status=native['status'],game_seconds=run['game_s'],turns=len(moves),
-                expected_turns=2999,missing_decisions=run['decision_grid']['unobserved_points'],
+                expected_turns=round(minutes*60*20/4)-1,missing_decisions=run['decision_grid']['unobserved_points'],
                 wall_limit_reached=run['wall_capped_s'],pictures=len(frames),drawn=native['picture_stats']['drawn'],
                 input_timeouts=native['render_stats']['input_timeouts'],acknowledged=sum(acks),
                 expected_acknowledgments=len(acks),refused=run['refused'],dropped=run['dropped'],
