@@ -88,8 +88,12 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("sdcp","records","scores","output"):
         parser.add_argument(name,type=Path)
+    parser.add_argument("--cases",nargs="+",help="Restrict the replay to these scored cases")
     args = parser.parse_args()
     sys.path.insert(0, str(args.sdcp.resolve()))
-    results = asyncio.run(check(args.records,json.loads(args.scores.read_bytes())))
+    scores = json.loads(args.scores.read_bytes())
+    if args.cases:
+        scores = {name:scores[name] for name in args.cases}
+    results = asyncio.run(check(args.records,scores))
     args.output.write_text(json.dumps(results,separators=(",",":"))+"\n")
     print(results["same_frame"], "of", results["inputs"], "on the independent camera's first response frame")

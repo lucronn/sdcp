@@ -8,6 +8,8 @@ The memory player used to wait for each button to fade after the screen already 
 
 I also gave the ordinary desktop watcher the click coordinates from both notebooks’ fresh Mac games. In local replay it reported the first changed frame for **553 of 553** responses, sent zero image bytes, and stayed quiet in all 64 checks on a different pad. The contest player received the organizer’s camera. [All desktop responses](benchmarks/four-color-memory/visible-click-response/desktop-mac.json) · [Issue 214](https://github.com/lucronn/sdcp/issues/214)
 
+Ubuntu reproduced both fresh scores and the 600-to-400 ms interval. On a previously tested Hard board the Mac rematch improved from **17 to 20 rounds**. The revision remains experimental because the fresh Easy score tied. [All five paired comparisons](benchmarks/four-color-memory/visible-click-response/summary.json) · [Raw organizer recordings and notebooks](https://github.com/lucronn/sdcp/releases/tag/visible-click-response)
+
 ## Four colors from two strips of the game camera
 
 The old player rebuilt a complete reduced picture to check four pads. I changed it to ask the JPEG decoder for the rows crossing those four points. On the last complete round of the two-minute Hard game it needed **10 of 123 rows**. Across the whole game both notebooks made the same 599 decisions. The old reader rebuilt 492 full thumbnails. The revision needed two, including the one that found the board after it moved. [Watch the rows both players used](media/practice-demos/four-sampled-colors/two-strips.mp4) · [Inspect the source and the measurements](benchmarks/four-color-memory/four-sampled-colors/)
