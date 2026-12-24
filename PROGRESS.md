@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Checking two contest players on one live game
+
+I added a way to run two released players on the same game camera. Only the first plays. The second sees the same pictures and last move, then records what it would do. On the Mac, two separate maze runs took **99.1 seconds**. One shared run took **57.4 seconds**. On Ubuntu it went from **168.1 to 84.5 seconds**. On each machine all 149 decisions and pictures agreed with the separate games. Each game drew 600 frames. [Watch the 16-second comparison](media/practice-demos/live-notebook-comparison/comparison.mp4) · [Timing records and code](benchmarks/submission-output/live-notebook-comparison/)
+
+I also tried a pair that disagrees. At **0.2 seconds** on an empty four-in-a-row board, one clicked the center column and the other waited. Two independent games confirmed those decisions. After the split, only the driving player's result counts. [First different move and independent checks](benchmarks/submission-output/live-notebook-comparison/mac-board-comparison.json)
+
 ## Four public games on Kaggle and two Linux machines
 
 The notebook selected at launch, `pictured-column-player`, completed the ten-minute qualification in **1/4 games on Kaggle**, **1/4 on ARM Linux** and **1/4 on x86 Linux**. The three machines ran the organizer’s clocks. A qualifying game needed 600 seconds, 12,000 displayed frames and at least 99% of scheduled replies. These were unscored practice runs. [Kaggle game pictures](benchmarks/submission-output/kaggle-practice/kaggle-practice.mp4) · [All clocks and decisions](benchmarks/submission-output/kaggle-practice/comparison.json) · [Download the originals](https://github.com/lucronn/sdcp/releases/tag/kaggle-public-games-20261224)

@@ -6,6 +6,14 @@
 
 Running practice locally? [Sync your workspace to the selected notebook](benchmarks/submission-output/selected-notebook/).
 
+## What changed inside SDCP?
+
+**Reading a desktop edit.** The screen already shows the letters around a blinking cursor. SDCP keeps those letters and checks which stroke moved. On 24 edits in two Linux text editors, the same OCR engine found the expected word **18 times** with SDCP and **4 times** when reading the whole selected area. Median local processing fell from **38.7 ms to 3.1 ms**. Six edits still failed. [Watch the same edit side by side](https://lucronn.github.io/sdcp/#replay-eecc411f61779b21) · [Original pixels, code and timings](benchmarks/desktop-demos/first-changed-text/)
+
+**Checking a jump in Frogger.** The old player decoded **174,800 pixels** to check one hop. The revised player can use **1,537** around the frog and reuse the traffic it already read. It made the same **1,344 moves** with **12.8% less decision CPU on Mac** and **12.4% less on Ubuntu**. On a fresh Mac course both players reached bay 5 at 44.15 seconds. [Watch the rectangle follow the frog](https://lucronn.github.io/sdcp/#replay-f40d3c59c933a6d9) · [Code change and pixel checks](benchmarks/moving-lanes/transfer/traffic-history/hop-region/)
+
+## Contest progress
+
 **Kaggle ran the selected notebook.** The private version loaded the competition data, built all six helpers and wrote the expected submission file. [Hosted result and original file](benchmarks/submission-output/kaggle-save/)
 
 **The new contest notebook won four in a row in 3.35 seconds.** The previous player skipped every turn. The new player drew against the first computer and won against a second author’s opponent on its eighth disc. It repeated all 596 earlier moves on the four standard games on both Mac and Ubuntu. [Watch both boards](https://lucronn.github.io/sdcp/#replay-d83efdc51f9f6f9f) · [Game records and release checks](benchmarks/four-in-a-row/)

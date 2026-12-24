@@ -1,6 +1,5 @@
 """Time complete practice commands, including notebook installation and game loading."""
 import json
-from pathlib import Path
 import subprocess
 import sys
 import time

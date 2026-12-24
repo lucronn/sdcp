@@ -1,0 +1,81 @@
+{
+  "qualified": true,
+  "checks": {
+    "release_identities": true,
+    "complete_games": true,
+    "original_draw_and_input": true,
+    "decision_grid": true,
+    "driver_actions": true,
+    "driver_cameras": true,
+    "driver_acknowledgments": true,
+    "driver_result": true,
+    "candidate_cameras_until_stop": true,
+    "candidate_acknowledgments_until_stop": true,
+    "paired_prefix": true,
+    "first_difference": true,
+    "all_driver_replies_accounted_for": true
+  },
+  "roles": [
+    "selected",
+    "older",
+    "paired"
+  ],
+  "seeds": [
+    882978721,
+    882978721,
+    882978721
+  ],
+  "seconds": 15,
+  "turns": [
+    74,
+    74,
+    74
+  ],
+  "drawn": [
+    300,
+    300,
+    300
+  ],
+  "paired_status": "different_action",
+  "matched_prefix": 0,
+  "first_difference": {
+    "game": "columns",
+    "frame": 4,
+    "image_sha256": "feac5bca1061501917066b8b56229cbf20a8690c4fa35541e33ecf785789772c",
+    "request_sha256": "479b4cdda180886f7c57275b1d14370ac1341c37da86a12035aee3f15b0f9464",
+    "driver": {
+      "tool": "click",
+      "params": {
+        "y": 398,
+        "x": 423
+      }
+    },
+    "comparison": {
+      "tool": "skip",
+      "params": {}
+    },
+    "reason": "different_action"
+  },
+  "elapsed_seconds": {
+    "selected": 34.24732041696552,
+    "older": 33.5318417919334,
+    "paired": 34.681841459008865
+  },
+  "paired_ratio": 0.5116888484416142,
+  "driver_run_frames_different_between_runs": 4,
+  "driver_peak": null,
+  "gateway_rows": [
+    {
+      "game_id": "columns",
+      "score": 0.0
+    },
+    {
+      "game_id": "columns",
+      "score": 0.0
+    },
+    {
+      "game_id": "columns",
+      "score": 0.0
+    }
+  ]
+}
