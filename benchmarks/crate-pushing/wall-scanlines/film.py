@@ -177,7 +177,7 @@ def render(original, timing, dest):
                     )
                 pen.text(
                     (35, 520),
-                    f"{before} grid-axis measurements became {after}. All 149 moves matched.",
+                    f"{before} grid-axis measurements became {after}. All 149 decisions matched.",
                     fill=TEAL,
                     font=font(28, True),
                 )
