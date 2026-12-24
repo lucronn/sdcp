@@ -2,6 +2,14 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## What the frog sees in a game picture
+
+The player now counts the frog and the moving objects in each lane as it scans the picture. The old code built three arrays of color differences, then threw them away. On the same three games the new reader used **9–22% less decision CPU on Mac** and **11–14% less on Ubuntu**. All 1,347 original moves matched. It missed the 15% target on several courses. In a new live game both got one frog home at **45.2 seconds**. [Watch the game camera beside the measured board](media/practice-demos/learned-color-ranges/pictures-to-lanes.mp4) · [See the comparison and raw timings](benchmarks/moving-lanes/transfer/color-reads/learned-bounds/)
+
+## When Backspace reaches the screen
+
+Mousepad erased the pointer before it erased the letter. Reading the first redraw gave the wrong word. Checking for a change at the end of the printed line recovered **20 of 24** known edits, up from **18**. Waiting a fixed refresh recovered only **12**. On six separate recordings the old and new readers tied at **12 of 12** focal edits. [See the two actual frames and repeat the OCR](benchmarks/desktop-demos/first-changed-text/settled/)
+
 ## The desktop chose the same four points with half the round trips
 
 I asked a Linux VM to point to whichever of two words still looked the same after a selection changed. An image-sending controller and SDCP landed on **the same four pixels** in two different editors. The controller needed eight round trips and received 8,903 bytes of new images. SDCP checked the fresh pixels inside the VM and used four round trips and zero new image bytes. Both had already seen three setup images. [Watch the four measured moves](media/practice-demos/appearance-choice/two-editor-routes.mp4) · [Try the comparison on the original pixels](https://lucronn.github.io/sdcp/appearance-choice/) · [Check the measurements](benchmarks/desktop-demos/appearance-choice/)

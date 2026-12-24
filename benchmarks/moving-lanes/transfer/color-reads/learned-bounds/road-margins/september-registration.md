@@ -1,0 +1,3 @@
+# A fourth camera for the same timing test
+
+The 2031-09-05 camera was recorded to check live actions and the visible outcome of the color-only player. Its CPU has not been timed. Use the original selected player's camera from that run for a fourth comparison of complete decision CPU, using the same original and combined notebooks. Require all 449 moves to match. Run four alternating fresh-process pairs on Mac, with at least 15% lower CPU total and at most 5% higher p95 as in the prior courses. Publish the result even if it misses. The separately launched game still verifies real delivered frames and controls.
