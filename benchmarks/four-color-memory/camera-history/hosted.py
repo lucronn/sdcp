@@ -10,7 +10,6 @@ from urllib.request import Request, urlopen
 
 from common import HERE, PAIRED, read
 from recheck import audit, save
-from replay import replay
 from check_controls import check
 
 
@@ -50,7 +49,8 @@ def run(work):
         bundle.extractall(diagnostic / "games", filter="data")
     shutil.copyfile(HERE / "diagnostic-builds.json", diagnostic / "builds.json")
     shutil.copyfile(HERE / "delay-games.json", diagnostic / "games.json")
-    replayed = replay(diagnostic, kit, package, work / "servers")
+    replay_history = run_path(str(HERE / "replay.py"))["replay"]
+    replayed = replay_history(diagnostic, kit, package, work / "servers")
     assert replayed == read(HERE / "replay.json")
     import os, platform
 
