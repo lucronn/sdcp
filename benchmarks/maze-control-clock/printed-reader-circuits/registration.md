@@ -1,0 +1,9 @@
+# Does the public menu reader repeat the Mac maze loss?
+
+The candidate missed five decisions in its original Mac stock maze and scored 16 points. The selected historical run scored 20. All four original Ubuntu stock games matched, and both machines matched all 6,418 moves in each order of the 32-episode fixed-camera replay. The first divergent decision picture on the Mac was frame 156. [Original release checks](../../four-color-memory/flash-format/independent-modes/printed-buttons/stable-spelling/desktop-reader/prepared/short-lines/paired-views/label-regions/)
+
+Use the exact current selected notebook (recurring-color-readings) and candidate (printed-menu-regions) rebuilt from their publicly downloaded source. Use the same Mac, pinned 102-file organizer kit, ordinary 30-second stock circuit, fresh process per notebook, standard game order, date 2026-07-23, frame hashes, ordinary gap clocks and tool catalog reuse. Run A in selected/candidate order and B in candidate/selected order. Run one circuit at a time and publish every attempt.
+
+Check all four circuits against the original selected Mac archive, and compare the two downloads directly within each pair. Use the existing stock comparator. Each circuit must have all four games pass, with all 596 picture and control pairs, the same seeds, clean organizer receipts and matching visible scores. Only a pass in all four circuits and both matched pairs can clear this replication check. Verify the other gates against the original records and keep the first failed Mac circuit in the record. The selected practice link changes only on a complete qualification.
+
+For each original or fresh missed turn, recompute elapsed intervals and the observed deadline range from the source clocks and receipt. Report time on the participant thread separately from callback wall time. A same-input replay can verify the reply but cannot recreate an earlier scheduling delay.
