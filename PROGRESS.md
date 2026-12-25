@@ -10,6 +10,8 @@ I mirrored a Pong court so the arrow keys moved the left paddle. The previous do
 
 I selected this notebook after both machines matched the preceding download on all 596 controls and decision pictures in the four public games. Both notebook layouts ran on Ubuntu. The notebook returned by Kaggle's private save reproduced 598 controls. [Qualification](benchmarks/unfamiliar-paddle/two-paddle-rally/at-wall/qualification/qualification.json) · [Download the selected release](https://github.com/lucronn/sdcp/releases/tag/paddle-at-the-wall)
 
+After syncing the download, the normal Mac practice entry reproduced all 299 moves and 1,196 pictures in a fresh game. [Installed-entry check](benchmarks/unfamiliar-paddle/two-paddle-rally/at-wall/qualification/normal-entry.json)
+
 ## Reading a paddle when it touches the wall
 
 When a paddle reached the wall, its white outline became part of the wall. My first two-paddle player could locate both paddles on **35 of 299 turns** in the wider Pong window. I taught it to read two narrow strips along each paddle’s path and compare them with the surrounding pixels. On the same 299 turns it found both **283 times**. The largest position error was just over five pixels. [Inspect the paired readings](benchmarks/unfamiliar-paddle/two-paddle-rally/at-wall/replayed-paddles.json)

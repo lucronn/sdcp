@@ -34,6 +34,8 @@ To verify the release, download the source, notebook, two original wide trials, 
 python qualify.py ASSETS BASELINES KIT /tmp/qualification
 ```
 
+I synced the normal Mac practice entry and played another full minute through its selected link. All 299 moves and all 1,196 delivered pictures matched the earlier trial. The longest rally was nine, with one miss. An empty registry installed the same notebook and a second sync left the selection unchanged. [New game](normal-entry.json) · [Public selection and local install](installation.json) · [Fresh camera archive](https://github.com/lucronn/sdcp/releases/download/paddle-at-the-wall/normal-entry-mac.tar.gz)
+
 ## Reproduce the desktop measurement
 
 Unpack `qualification-mac.tar.gz` from the release into `MAC`. Use the desktop checkout's Python environment with Pillow installed. [Original assets and notebook](https://github.com/lucronn/sdcp/releases/tag/paddle-at-the-wall)
