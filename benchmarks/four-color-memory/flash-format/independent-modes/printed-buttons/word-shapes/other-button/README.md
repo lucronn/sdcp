@@ -10,4 +10,6 @@ The original contest reader read “Cancel” as “cancei” on a saved GTK dia
 
 ## Rebuild and replay
 
+On a different pair of labels at 1600 × 1000 both notebooks completed six rounds on Mac and Ubuntu. Both completed six rounds on the original labels and withheld every click on duplicate buttons. On Ubuntu neither started the original renamed game. One weak word had removed a legible word elsewhere on the line. [Every Mac game](mac-games.json) · [Every native Ubuntu game](ubuntu-games.json) · [The per-word follow-up](per-word/)
+
 From the parent directory, run `python build.py PREVIOUS_SOURCE.tar.gz ORGANIZER_KIT OUTPUT --other-button` using the [selected source release](https://github.com/lucronn/sdcp/releases/tag/recurring-color-readings). The build checks the original source, frozen notebook and installed tests. `python games.py run-followup RECORDINGS ORGANIZER_KIT FIRST_EXPERIMENT FINAL_EXPERIMENT` stages the pinned independent game and changes only its visible button labels and the instruction that names the requested button. Then run `python games.py score-followup RECORDINGS results.json`. The game's code, startup mechanics and clocks are the same on both sides. [Game runner and independent scorer](../games.py) · [Exact tested build](package.json)

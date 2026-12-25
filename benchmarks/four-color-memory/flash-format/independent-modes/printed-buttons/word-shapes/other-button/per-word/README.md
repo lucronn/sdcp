@@ -1,0 +1,9 @@
+# One unreadable word erased a good reading
+
+On native Ubuntu, the second player still waited for all 149 moves on the menu that the Mac had learned to enter. On the strongest contrast cut, one weak character made the optical reader drop the whole line. The middle word was readable in every cut. The third reader keeps confidence for each word, so it can exclude a rival on independent visible letters at opposite ends of that word. Clicking still requires a complete reading of the requested button. [Five cuts of each actual Mac and Ubuntu label](word-views.json) · [Source](reader.patch) · [Frozen comparison](registration.md)
+
+I sent the byte-identical opening request from each host to fresh servers running the second and third notebooks. Both clicked the same Mac point. The older notebook skipped the Ubuntu opening and the new one clicked the requested control at (652, 345). Actual rounds require separate timed games. [Original request sizes, hashes and replies](opening-requests.json) · [Replay against the actual prediction endpoints](replay_openings.py)
+
+On the known Chromium layouts the final reader found four of eight available targets. The released reader had found zero and the first revision found three. All six absent or ambiguous requests were withheld. All six original development targets were found. These are known regression cases after the first frozen evaluation. [All fourteen answers](cards.json) · [Nine development cases](development.json) · [First unseen comparison](../../held-out.json)
+
+Rebuild using `python build.py PREVIOUS_SOURCE.tar.gz ORGANIZER_KIT OUTPUT --per-word` from the [word-shapes directory](../../). The three frozen experiments each change the same single notebook cell. The final package passed 883 installed tests and compiled six native helpers on Mac. [Package identity](package.json) · [Experimental notebook and source](https://github.com/lucronn/sdcp/releases/tag/printed-control-words)
