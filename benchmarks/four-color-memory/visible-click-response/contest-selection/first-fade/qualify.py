@@ -37,9 +37,9 @@ def archive_fresh(root, dest):
         archive(camera, dest)
 
 
-def standard(host, work, kit, trial, evidence, previous=None):
-    identity = read(HERE / "package.json")
-    parent = read(HERE.parent / "release.json")
+def standard(host, work, kit, trial, evidence, previous=None, *, study=HERE, reference=HERE.parent):
+    identity = read(study / "package.json")
+    parent = read(reference / "release.json")
     command = [sys.executable, BENCH / "unfamiliar-paddle/changed-outlines/rail-scanlines/stock.py", work,
                "--kit", kit, "--candidate", trial, "--expected-notebook", identity["notebook"]]
     if host == "ubuntu":
@@ -47,7 +47,7 @@ def standard(host, work, kit, trial, evidence, previous=None):
     subprocess.run(command, check=True)
     archive(work / "records", evidence / (host + "-stock.tar.gz"))
     name = host + "-stock.tar.gz"
-    meta = read(HERE.parent / "archives.json")[name]
+    meta = read(reference / "archives.json")[name]
     if previous is None:
         previous = work / "previous.tar.gz"
         with urlopen("https://github.com/lucronn/sdcp/releases/download/" + parent["release"] + "/" + name,

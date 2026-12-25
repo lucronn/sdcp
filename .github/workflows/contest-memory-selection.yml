@@ -5,7 +5,7 @@ on:
       study:
         description: Which contest reader to check
         type: choice
-        options: [selection, first-fade, full-clock]
+        options: [selection, first-fade, full-clock, recurring-colors]
         default: selection
 permissions:
   contents: read
@@ -14,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        mode: ${{ fromJSON(inputs.study == 'full-clock' && '["before","after"]' || '["fresh","stock"]') }}
+        mode: ${{ fromJSON(inputs.study == 'full-clock' && '["before","after"]' || inputs.study == 'recurring-colors' && '["timing","fresh","stock"]' || '["fresh","stock"]') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -52,6 +52,7 @@ jobs:
           runner="$study/qualification.py"
           if [ "$STUDY" = first-fade ]; then runner="$study/first-fade/qualify.py"; fi
           if [ "$STUDY" = full-clock ]; then runner="$study/first-fade/full_clock.py"; fi
+          if [ "$STUDY" = recurring-colors ]; then runner="benchmarks/four-color-memory/four-sampled-colors/recurring-readings/hosted.py"; fi
           python -u "$runner" "$MODE" "$RUNNER_TEMP/contest-player"
       - uses: actions/upload-artifact@v6
         if: always()

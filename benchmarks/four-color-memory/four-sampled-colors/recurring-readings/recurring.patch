@@ -1,0 +1,26 @@
+--- a/flash_sequence.py
++++ b/flash_sequence.py
+@@ -14,0 +15 @@
++MAX_REGISTERED_JPEG_BYTES = 64 * 1024
+@@ -266,0 +268 @@
++        self.registered_readings = OrderedDict()
+@@ -296,0 +299,16 @@
++    def registered_values(self, jpeg):
++        geometry = self.viewport, self.size, self.pads
++        if not isinstance(jpeg, bytes) or len(jpeg) > MAX_REGISTERED_JPEG_BYTES:
++            return sample_registered_pads(jpeg, *geometry)
++        key = jpeg, geometry
++        values = self.registered_readings.get(key)
++        if values is not None:
++            self.registered_readings.move_to_end(key)
++            return values
++        values = sample_registered_pads(jpeg, *geometry)
++        if values is not None:
++            self.registered_readings[key] = values
++            if len(self.registered_readings) > MAX_RETAINED_PICTURES:
++                self.registered_readings.popitem(last=False)
++        return values
++
+@@ -301 +319 @@
+-            values = sample_registered_pads(jpeg, self.viewport, self.size, self.pads)
++            values = self.registered_values(jpeg)

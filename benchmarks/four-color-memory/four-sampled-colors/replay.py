@@ -18,8 +18,8 @@ def load(path):
     return json.loads(path.read_bytes())
 
 
-def one(source, kit, episode, role, trace):
-    pins = load(HERE / "builds.json")[role]
+def one(source, kit, episode, role, trace, builds=HERE / "builds.json"):
+    pins = load(builds)[role]
     for module in ("agent", "flash_sequence"):
         assert sha256((source / (module + ".py")).read_bytes()).hexdigest() == pins[module]
     sys.path[:0] = [str(source), str(kit)]
@@ -81,10 +81,10 @@ def one(source, kit, episode, role, trace):
     return dict(total_cpu_ms=sum(costs)/1e6, per_turn_ns=costs)
 
 
-def compare(previous, trial, kit, episode, count=7):
+def compare(previous, trial, kit, episode, count=7, *, builds=HERE / "builds.json"):
     def run(role, trace=False):
         source = previous if role == "previous" else trial
-        cmd = [sys.executable, __file__, "--one", source, kit, episode, "--role", role]
+        cmd = [sys.executable, __file__, "--one", source, kit, episode, "--role", role, "--builds", builds]
         if trace:
             cmd.append("--trace")
         return json.loads(subprocess.check_output(cmd))
@@ -109,10 +109,11 @@ if __name__ == "__main__":
     cli.add_argument("--trace", action="store_true")
     cli.add_argument("--compare", type=Path, nargs=4)
     cli.add_argument("--output", type=Path)
+    cli.add_argument("--builds", type=Path, default=HERE / "builds.json")
     args = cli.parse_args()
     if args.one:
-        print(json.dumps(one(*args.one, args.role, args.trace)))
+        print(json.dumps(one(*args.one, args.role, args.trace, args.builds)))
     else:
-        result = compare(*args.compare)
+        result = compare(*args.compare, builds=args.builds)
         args.output.write_text(json.dumps(result, separators=(",",":"))+"\n")
         print(result["median_callback_total_ms"],result["percent_less"],flush=True)
