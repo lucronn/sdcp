@@ -55,7 +55,7 @@ def install(kit, case, assets=None):
         with urlopen(url, timeout=60) as response:
             archive = response.read()
         if numbers:
-            assert sha256(archive).hexdigest() == fixture["upstream_tar"]
+            assert sha256(archive).hexdigest() == read(BENCH / "animated-number-merge/linux-release/sources.json")["game_archive"]
         with tarfile.open(fileobj=BytesIO(archive)) as tree:
             files = {m.name.partition("/")[2]:m for m in tree if m.isfile()}
             raw = {name:tree.extractfile(files[name]).read() for name in pins}

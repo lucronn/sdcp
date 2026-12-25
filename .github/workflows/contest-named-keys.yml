@@ -1,5 +1,12 @@
 name: Play with the movement keys in the brief
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      suite:
+        description: Which frozen games to run
+        type: choice
+        default: all
+        options: [all, tiles]
 permissions:
   contents: read
 jobs:
@@ -7,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        test: [numbers-previous, numbers-trial, walk-previous, walk-trial, reverse-previous, reverse-trial, arrows-previous, arrows-trial, stock]
+        test: ${{ fromJSON(inputs.suite == 'tiles' && '["numbers-previous","numbers-trial","arrows-previous","arrows-trial"]' || '["numbers-previous","numbers-trial","walk-previous","walk-trial","reverse-previous","reverse-trial","arrows-previous","arrows-trial","stock"]') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 22
     steps:
@@ -16,6 +23,7 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /benchmarks/worded-game-starts/direction-bindings/
+            /benchmarks/animated-number-merge/linux-release/sources.json
             /benchmarks/animated-number-merge/fixture.json
             /benchmarks/animated-number-merge/check.py
             /benchmarks/animated-number-merge/score.py
