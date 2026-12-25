@@ -1,0 +1,74 @@
+--- a/agent.py
++++ b/agent.py
+@@ -6866,0 +6867,2 @@
++            quoted = re.findall(r"""(?:^|[.!?]\s*)(?:click|tap) (?:the )?button labell?ed (["'])([a-z]+(?: [a-z]+){0,3})\1 to (?:start|begin)\s*(?=[.!?]|$)""", controls)
++            modes.extend(name for _, name in quoted if len(name) <= 64)
+--- a/menu_readback.py
++++ b/menu_readback.py
+@@ -8 +8 @@
+-from PIL import Image
++from PIL import Image, ImageOps, ImageStat
+@@ -84,0 +85,39 @@
++def same_word_box(a, b):
++    x, y, w, h = a
++    u, v, width, height = b
++    overlap = max(0, min(x+w, u+width)-max(x,u)) * max(0, min(y+h, v+height)-max(y,v))
++    union = w*h + width*height - overlap
++    return union > 0 and overlap >= .65 * union
++
++
++def excludes_rival(gray, requested):
++    """Exclude a rival only by a different word confirmed at the same position."""
++    from ocr_client import confirm_words
++
++    raw = gray.convert("RGBA").tobytes()
++    wanted = requested.split()
++    with _pair_lock:
++        reader = worker()
++        if not ready(reader):
++            return False
++        views = [recognize(raw, *gray.size, worker=reader, run="printed-controls", label_contrast=c)
++                 for c in (False, True)]
++        for words in views:
++            if len(words) != len(wanted) or len({word.line for word in words}) != 1:
++                return False
++        ordinary, contrast = views
++        for left, right in zip(ordinary, contrast):
++            if (not re.fullmatch(r"[a-z]+", left.text.casefold())
++                    or left.text.casefold() != right.text.casefold() or not same_word_box(left.box, right.box)):
++                return False
++        rivals = [(a, b) for a, b, target in zip(ordinary, contrast, wanted)
++                  if a.confidence >= 80 and stem_shapes(a.text.casefold()) != stem_shapes(target)]
++        if any(b.confidence >= 80 for _, b in rivals):
++            return True
++        # Recheck only the differing words. Read them away from their neighbors
++        # using the original gray ink, with the same box-overlap and spelling checks.
++        ink = ImageOps.invert(gray) if ImageStat.Stat(gray).median[0] < 128 else gray
++        confirmed = confirm_words(ink, [b for _, b in rivals], reader, "printed-controls", confidence_floor=80)
++        return any(word.confidence >= 80 for word in confirmed)
++
++
+@@ -90,0 +130 @@
++    uncertain = []
+@@ -99 +139,4 @@
+-            return None
++            if optical and label_match(optical, requested)[0]:
++                return None
++            uncertain.append(gray)
++            continue
+@@ -106 +149,6 @@
+-    return hits[0] if len(hits) == 1 else None
++    if len(hits) != 1:
++        return None
++    try:
++        return hits[0] if all(excludes_rival(gray, requested) for gray in uncertain) else None
++    except (OSError, EOFError, ValueError, ReadError):
++        return None
+--- a/ocr_client.py
++++ b/ocr_client.py
+@@ -143 +143 @@
+-def confirm_words(gray, words, worker, run):
++def confirm_words(gray, words, worker, run, *, confidence_floor=65):
+@@ -149 +149 @@
+-        if word.confidence >= 65 or len(word.text) < 2:
++        if word.confidence >= confidence_floor or len(word.text) < 2:
