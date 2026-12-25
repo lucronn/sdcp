@@ -34,7 +34,8 @@ def pack(root, host, dest):
         return archive(staged,dest)
 
 
-def check(archive, previous, kit, book, host):
+def check(archive, previous, kit, book, host, original_court):
+    from opening import verify as verify_opening
     sys.path.insert(0,str(kit))
     sys.path.insert(0,str(PADDLE))
     from kaggle_evaluation.core.relay import Client
@@ -63,7 +64,8 @@ def check(archive, previous, kit, book, host):
                 replies=results[case][role]["replies"]
                 wires[name]=sum(1 for _ in camera_turns(records/name,replies,serialize))
                 assert wires[name]==replies
-        summary=dict(cases=results,wire_requests=wires,stock=games,fixtures=read(records/"fixtures.json"))
+        openings={case:verify_opening(original_court,records/(case+"-trial"),case,host) for case in cases}
+        summary=dict(cases=results,wire_requests=wires,stock=games,fixtures=read(records/"fixtures.json"),openings=openings)
         if host=="ubuntu":
             summary["saves"]=grading["verify_saves"](root/"candidate/stock/saves",PINS["trial"],book,
                                                     read(HERE.parent/"package.json")["native_helpers"])
@@ -82,7 +84,8 @@ if __name__=="__main__":
     audit_cli=sub.add_parser("check")
     for name in ("archive","baseline","kit","book"):audit_cli.add_argument(name,type=Path)
     audit_cli.add_argument("host",choices=("mac","ubuntu"))
+    audit_cli.add_argument("original_court",type=Path)
     audit_cli.add_argument("output",type=Path)
     a=cli.parse_args()
     if a.mode=="pack":print(pack(a.root,a.host,a.output))
-    else:a.output.write_text(json.dumps(check(a.archive,a.baseline,a.kit,a.book,a.host),indent=2)+"\n")
+    else:a.output.write_text(json.dumps(check(a.archive,a.baseline,a.kit,a.book,a.host,a.original_court),indent=2)+"\n")

@@ -25,4 +25,10 @@ This is a local replay of four recorded Linux editor sessions and three contest 
 
 ## Reproduce
 
+To run the same guest watch and host reader on an area of an archived 20 Hz practice camera, pass the SDCP checkout, camera directory, inclusive frame interval and native rectangle. The adapter checks the original JPEGs and rejects gaps. In the mirrored Pong recording this command reports a change on frame 817 and a return on frame 836. [See the original pictures](../../unfamiliar-paddle/two-paddle-rally/at-wall/qualification/ball-crossing.png)
+
+```sh
+python practice_camera.py /path/to/sdcp /path/to/mirrored-inverted-trial --frames 801 841 --bounds 360 453 120 113
+```
+
 Run `python3 verify.py` in this directory with Pillow installed. It reconstructs every complete game image, checks it against the original decoded RGB digest and recomputes the 152 outcomes from the public pixels and recorded receipts. With a development checkout and its guest and host dependencies installed, run `python3 verify.py /path/to/sdcp` to exercise the production code again. The regression tests cover partial updates, loss of visibility, stale frames, skipped frames, a relay timeout and out-of-order replies. [Verifier](verify.py) · [Before and after source digests](sources.json) · [Film renderer](film.py)
