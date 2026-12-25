@@ -90,15 +90,20 @@ def run(root, kit, previous, trial, offline, *, followup=False, per_word=False, 
 
 def score(root, output, *, followup=False, per_word=False, only=None):
     titles = labels() | read(REFERENCE.parents[1]/"headings.json") | read(SELECTED.parent/"headings.json") | read(REFERENCE/"full-headings.json")
+    if per_word:
+        titles.update(read(HERE/"other-button/per-word/scoring-headings.json"))
     pins = participants(followup,per_word)
     result = {}
     for case in cases_for(followup,per_word):
         if only is not None and case != only:
             continue
         roles = {}
+        controls = audit_camera.controls_for("easy")
+        names, _ = CASES[case]
+        if names:
+            controls = controls.replace("Easy Mode", names[0])
         for role in pins:
             folder = root/case/role
-            controls = read(root/case/"board/games.json")["games"]["memory"]["controls"]
             # The oracle knows which visible label the fixture placed on each side.
             # Its existing menu boxes and flash/echo checks operate on camera pixels.
             with patch.object(audit_camera,"controls_for",return_value=controls):
@@ -118,9 +123,9 @@ def score(root, output, *, followup=False, per_word=False, only=None):
 
 if __name__ == "__main__":
     paths = [Path(arg).resolve() for arg in sys.argv[2:]]
-    if sys.argv[1] in ("run","run-followup"):
-        run(*paths, **({"offline":None} if len(paths)==4 else {}), followup=sys.argv[1]=="run-followup")
-    elif sys.argv[1] in ("score","score-followup"):
-        score(*paths, followup=sys.argv[1]=="score-followup")
+    if sys.argv[1] in ("run", "run-followup", "run-per-word"):
+        run(*paths, **({"offline":None} if len(paths)==4 else {}), followup=sys.argv[1]=="run-followup", per_word=sys.argv[1]=="run-per-word")
+    elif sys.argv[1] in ("score", "score-followup", "score-per-word"):
+        score(*paths, followup=sys.argv[1]=="score-followup", per_word=sys.argv[1]=="score-per-word")
     else:
         raise SystemExit("Use run or score")
