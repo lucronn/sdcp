@@ -1,0 +1,3 @@
+# Two independent keyboard-start boards
+
+After freezing the notebook, record the preceding player for 30 seconds per board through the ordinary practice gateway. Use the pinned Rohinsai4529 and Ankita15k originals staged as added-fresh and replay-fresh in the existing neutral-brief experiment. Use practice date 2029-05-14 and salt recurring-independent-colors. Both installations must answer every original callback identically and produce the same color, coordinate, phase and tick traces. Report native reads on both cameras whether or not the cache helps. This supplemental Mac replay measures transfer of the reader. It is separate from the registered fresh Mac and Ubuntu gameplay pairs.

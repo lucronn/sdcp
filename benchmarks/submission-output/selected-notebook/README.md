@@ -1,6 +1,8 @@
 # Which notebook does practice actually run?
 
-The selected notebook recognizes a translated board when three photographed controls are steady and one has started fading. It repaired the first response in a new Easy game and matched every recorded move in each of two 32-episode orders on Mac and Ubuntu. [Download the player](https://github.com/lucronn/sdcp/releases/download/first-fading-control/sdcp-contest.ipynb) · [Full selection checks](../../four-color-memory/visible-click-response/contest-selection/first-fade/)
+The selected notebook reuses four color readings when exact camera bytes and positions recur. Both versions cleared ten rounds in separate fresh one-minute Easy games on Mac and Ubuntu. On both hosts the Kaggle-saved revision matched all 6,418 recorded moves in each order of a 32-episode replay. [Download the notebook](https://github.com/lucronn/sdcp/releases/download/recurring-color-readings/sdcp-contest.ipynb) · [Qualification](../../four-color-memory/four-sampled-colors/recurring-readings/qualification.json)
+
+The preceding notebook recognizes a translated board when three photographed controls are steady and one has started fading. It repaired the first response in a new Easy game and matched every recorded move in each of two 32-episode orders on Mac and Ubuntu. [Download the player](https://github.com/lucronn/sdcp/releases/download/first-fading-control/sdcp-contest.ipynb) · [Full selection checks](../../four-color-memory/visible-click-response/contest-selection/first-fade/)
 
 The preceding notebook combines the previously tested memory-game reader with paddle control feedback. On Mac and Ubuntu it completed six Easy and eight Hard rounds and reproduced every recorded turn across two 32-episode orders. [Download the player](https://github.com/lucronn/sdcp/releases/download/contest-memory-paddle/sdcp-contest.ipynb) · [Qualification](../../four-color-memory/visible-click-response/contest-selection/)
 
