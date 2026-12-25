@@ -1,0 +1,93 @@
+--- a/merge_board.c
++++ b/merge_board.c
+@@ -91 +91 @@
+-static int supported(uint64_t board) {
++static unsigned supported_mass(uint64_t board) {
+@@ -97 +97 @@
+-    return mass > 0 && mass < 65536-16;
++    return mass < 65536-16 ? mass : 0;
+@@ -101 +101 @@
+-    if (!table || !out || direction>3 || !supported(board)) return 0;
++    if (!table || !out || direction>3 || !supported_mass(board)) return 0;
+@@ -118 +118,6 @@
+-struct search { const struct line *table; struct entry slots[CACHE_SIZE]; };
++struct search {
++    const struct line *table;
++    struct entry slots[CACHE_SIZE];
++    unsigned remaining;
++    int exhausted;
++};
+@@ -129,0 +135 @@
++        if (search->exhausted) return 0;
+@@ -138,0 +145,5 @@
++    if (search->remaining == 0) {
++        search->exhausted = 1;
++        return 0;
++    }
++    --search->remaining;
+@@ -143,0 +155 @@
++        if (search->exhausted) return 0;
+@@ -150,3 +162,22 @@
+-int sdcp_merge_direction(const void *table, uint64_t board) {
+-    if (!table || !supported(board)) return -1;
+-    struct search *search=calloc(1,sizeof(*search));
++static int root_direction(struct search *search, uint64_t board, unsigned depth) {
++    const unsigned order[4] = {2, 1, 0, 3};
++    int chosen = -1;
++    float best = 0;
++    for (unsigned i = 0; i < 4; ++i) {
++        unsigned direction = order[i];
++        uint64_t next = slide(search->table, board, direction);
++        if (next == board) continue;
++        float value = after_slide(search, next, depth);
++        if (search->exhausted) return -1;
++        if (chosen < 0 || value > best) {
++            chosen = (int)direction;
++            best = value;
++        }
++    }
++    return chosen;
++}
++
++static int choose_direction(const void *table, uint64_t board, unsigned extra_positions) {
++    unsigned mass = supported_mass(board);
++    if (!table || !mass) return -1;
++    struct search *search = calloc(1, sizeof(*search));
+@@ -154,13 +185,19 @@
+-    search->table=table;
+-    unsigned open=0;
+-    for (unsigned i=0; i<64; i+=4) open+=((board >> i) & 15)==0;
+-    unsigned depth=open<=6 ? 4 : 3;
+-    float best=0;
+-    int chosen=-1;
+-    const unsigned order[4]={2,1,0,3};
+-    for (unsigned i=0; i<4; ++i) {
+-        unsigned d=order[i];
+-        uint64_t next=slide(table,board,d);
+-        if (next==board) continue;
+-        float value=after_slide(search,next,depth);
+-        if (chosen<0 || value>best) { best=value; chosen=(int)d; }
++    search->table = table;
++    search->remaining = UINT32_MAX;
++    unsigned open = 0;
++    for (unsigned shift = 0; shift < 64; shift += 4) {
++        if (!((board >> shift) & 15)) ++open;
++    }
++    unsigned depth = open <= 6 ? 4 : 3;
++    int chosen = root_direction(search, board, depth);
++    if (chosen >= 0 && open <= 3) {
++        // Keep the previous complete result if any root move runs out of work.
++        search->remaining = extra_positions;
++        unsigned last_depth = open <= 2 ? 6 : 5;
++        // A longer search can add five 4 tiles. Keep every rank representable.
++        if (mass + 4 * (last_depth - 1) >= 65536) last_depth = 5;
++        for (++depth; depth <= last_depth; ++depth) {
++            int deeper = root_direction(search, board, depth);
++            if (deeper < 0) break;
++            chosen = deeper;
++        }
+@@ -170,0 +208,4 @@
++
++int sdcp_merge_direction(const void *table, uint64_t board) {
++    return choose_direction(table, board, 24000);
++}
