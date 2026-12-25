@@ -5,7 +5,7 @@ on:
       study:
         description: Which contest reader to check
         type: choice
-        options: [selection, first-fade, full-clock, recurring-colors, printed-words, other-button, per-word, stable-spelling, desktop-print, desktop-prepared, desktop-short-lines, desktop-short-repeats, desktop-short-stock, desktop-paired-views]
+        options: [selection, first-fade, full-clock, recurring-colors, printed-words, other-button, per-word, stable-spelling, desktop-print, desktop-prepared, desktop-short-lines, desktop-short-repeats, desktop-short-stock, desktop-paired-views, desktop-paired-stock]
         default: selection
 permissions:
   contents: read
@@ -14,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        mode: ${{ fromJSON(inputs.study == 'full-clock' && '["before","after"]' || inputs.study == 'recurring-colors' && '["timing","fresh","stock"]' || inputs.study == 'other-button' && '["renamed","transfer","duplicate","original","stock"]' || inputs.study == 'per-word' && '["renamed","new-transfer","duplicate","original","stock"]' || inputs.study == 'stable-spelling' && '["recovery","unseen","duplicate","stock"]' || inputs.study == 'desktop-paired-views' && '["readings","serif","serif-duplicate","repeat-a","repeat-b","repeat-c"]' || inputs.study == 'desktop-short-stock' && '["stock"]' || inputs.study == 'desktop-short-repeats' && '["repeat-a","repeat-b","repeat-c"]' || inputs.study == 'desktop-short-lines' && '["readings","serif","serif-duplicate"]' || startsWith(inputs.study, 'desktop-') && '["serif","serif-duplicate","stock"]' || '["fresh","stock"]') }}
+        mode: ${{ fromJSON(inputs.study == 'full-clock' && '["before","after"]' || inputs.study == 'recurring-colors' && '["timing","fresh","stock"]' || inputs.study == 'other-button' && '["renamed","transfer","duplicate","original","stock"]' || inputs.study == 'per-word' && '["renamed","new-transfer","duplicate","original","stock"]' || inputs.study == 'stable-spelling' && '["recovery","unseen","duplicate","stock"]' || inputs.study == 'desktop-paired-views' && '["readings","serif","serif-duplicate","repeat-a","repeat-b","repeat-c"]' || (inputs.study == 'desktop-short-stock' || inputs.study == 'desktop-paired-stock') && '["stock"]' || inputs.study == 'desktop-short-repeats' && '["repeat-a","repeat-b","repeat-c"]' || inputs.study == 'desktop-short-lines' && '["readings","serif","serif-duplicate"]' || startsWith(inputs.study, 'desktop-') && '["serif","serif-duplicate","stock"]' || '["fresh","stock"]') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -68,11 +68,11 @@ jobs:
             else
               echo "Local English engine already installed" > "$root/evidence/native-engine.txt"
             fi
-            if [[ "$STUDY" == desktop-short-* || "$STUDY" == desktop-paired-views ]]; then
+            if [[ "$STUDY" == desktop-short-* || "$STUDY" == desktop-paired-* ]]; then
               runner="${runner%/*}/prepared/short-lines/run.py"
               if [[ "$MODE" == readings ]]; then python -m pip install psutil==7.2.2; fi
             fi
-            if [[ "$STUDY" == desktop-paired-views ]]; then args+=(--paired-views); fi
+            if [[ "$STUDY" == desktop-paired-* ]]; then args+=(--paired-views); fi
             if [[ "$STUDY" == desktop-prepared ]]; then args+=(--prepared); fi
             python -u "$runner" hosted "$MODE" "$root" "${args[@]}"
             exit
