@@ -31,17 +31,20 @@ def asset(root, tag, filename, expected):
     return target
 
 
-def main(root, assets):
+def main(root, assets, release=None, saved=None):
     root.mkdir(parents=True, exist_ok=False)
     assets.mkdir(parents=True, exist_ok=True)
     read = lambda p: json.loads(p.read_bytes())
-    hosted = read(MOTION / "steady/kaggle-check.json")["save"]
+    hosted = read(saved) if saved is not None else read(MOTION / "steady/kaggle-check.json")["save"]
     package = root / "package"
     hashes = read(MOTION / "archives.json")
     prepare = run_path(str(BENCH / "submission-output/public-roster/hosted-linux/prepare.py"))
-    prepare["stage"](package, notebook_release={
+    pins = read(release) if release is not None else {
         "release": TAG, "notebook": hosted["release_notebook"], "source": hashes["practice-source.tar.gz"]["sha256"]
-    })
+    }
+    if pins["notebook"] != hosted["release_notebook"]:
+        raise ValueError("The alternate release and private save identify different notebooks")
+    prepare["stage"](package, notebook_release=pins)
     released = package / "sdcp-contest.ipynb"
     # Kaggle's returned JSON joins source lines and strips whitespace between fields.
     document = read(released)
@@ -75,6 +78,10 @@ if __name__ == "__main__":
     cli = ArgumentParser(description=__doc__)
     cli.add_argument("fresh_workdir", type=Path)
     cli.add_argument("--assets", type=Path, help="Optional existing directory of pinned public game archives")
+    cli.add_argument("--release", type=Path, help="An alternate release record to test on the identical cameras")
+    cli.add_argument("--hosted", type=Path, help="The verified Kaggle save receipt for that alternate release")
     args = cli.parse_args()
+    if (args.release is None) != (args.hosted is None):
+        cli.error("--release and --hosted must be supplied together")
     root = args.fresh_workdir.resolve()
-    main(root, args.assets.resolve() if args.assets else root / "downloads")
+    main(root, args.assets.resolve() if args.assets else root / "downloads", args.release, args.hosted)
