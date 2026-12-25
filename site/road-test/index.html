@@ -6,27 +6,28 @@
     <title>What did GPT see? · SDCP</title>
     <meta
       name="description"
-      content="Inspect the original screenshots and optical measurements from twelve matched racing turns."
+      content="Inspect the original screenshots and optical measurements from matched racing turns."
     />
     <link rel="stylesheet" href="style.css" />
-    <script src="road.js?v=2" defer></script>
+    <script src="road.js?v=3" defer></script>
   </head>
   <body>
     <main>
       <nav>
         <a href="../">← SDCP progress</a
         ><a
-          href="https://github.com/lucronn/sdcp/blob/main/benchmarks/matched-turns.csv"
+          id="timings" href="https://github.com/lucronn/sdcp/blob/main/benchmarks/matched-turns.csv"
           >Original timings ↗</a
         >
       </nav>
       <header>
         <h1>What did GPT see?</h1>
-        <p>
-          I gave GPT-6.2 Sol the same 12 racing turns in two forms. One request
+        <p id="sample-description">
+          I gave GPT-6.2 Sol the same racing turns in two forms. One request
           carried the screenshot. The other carried positions SDCP measured from its pixels.
           The instructions and controls stayed the same.
         </p>
+        <p><a id="other-sample" href="?sample=fresh">See the nine follow-up turns.</a></p>
       </header>
       <section class="deadline" aria-labelledby="deadline-title">
         <div class="deadline-control">
@@ -35,10 +36,10 @@
           <input id="deadline" type="range" min="500" max="3500" step="100" value="1500" disabled />
         </div>
         <div class="deadline-results" aria-live="polite" aria-atomic="true">
-          <div><span>Screenshot</span><meter id="meter-screenshot" aria-label="Timely screenshot replies" min="0" max="12" value="2"></meter><strong id="count-screenshot">2 of 12</strong></div>
-          <div><span>SDCP measurements</span><meter id="meter-measurements" aria-label="Timely measurement replies" min="0" max="12" value="9"></meter><strong id="count-measurements">9 of 12</strong></div>
+          <div><span>Screenshot</span><meter id="meter-screenshot" aria-label="Timely screenshot replies" min="0" max="12" value="0"></meter><strong id="count-screenshot">—</strong></div>
+          <div><span>SDCP measurements</span><meter id="meter-measurements" aria-label="Timely measurement replies" min="0" max="12" value="0"></meter><strong id="count-measurements">—</strong></div>
         </div>
-        <p>Slide the deadline to recount the 24 replies. Timing includes preparing the input, calling GPT and checking its answer.</p>
+        <p id="timing-note">Slide the deadline to recount the replies. Timing includes preparing the input, calling GPT and checking its answer.</p>
       </section>
       <section aria-label="Inspect the original turns">
         <div class="selector">
@@ -54,7 +55,6 @@
             <figure class="road">
               <img
                 id="photo"
-                src="frames/48.jpg"
                 width="640"
                 height="640"
                 alt="Original racing game camera"
@@ -97,7 +97,7 @@
       </section>
       <section class="outcome">
         <h2>Did that win the race?</h2>
-        <p>
+        <p id="earlier-races">
           Each player ran the same course twice. SDCP won the first comparison
           80–46. Screenshots won the second 85–84.
         </p>

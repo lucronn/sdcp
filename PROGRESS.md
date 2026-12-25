@@ -3226,7 +3226,7 @@ The guard discarded **2** steering replies on confirmed finish screens. Stale st
 
 ## What faster replies did in eight races
 
-On **9 new pictures** taken from live driving, GPT returned a valid move within 1.5 seconds on **2/9** screenshot turns and **7/9** turns with SDCP road measurements. Median response time was 2.12 and 1.19 seconds, respectively. All nine pictures came from the first course.
+On **9 new pictures** taken from live driving, GPT returned a valid move within 1.5 seconds on **2/9** screenshot turns and **7/9** turns with SDCP road measurements. Median response time was 2.12 and 1.19 seconds, respectively. All nine pictures came from the first course. [Inspect all nine turns and change the deadline](https://lucronn.github.io/sdcp/road-test/?sample=fresh#turn-9)
 
 | One-minute race | Screenshot peak | SDCP peak |
 | --- | ---: | ---: |

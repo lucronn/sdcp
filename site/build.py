@@ -19,6 +19,7 @@ from urllib.parse import quote, unquote, urlsplit
 from markdown_it import MarkdownIt
 
 import preview_cache
+from prepare_road_test import publish_held_out
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
@@ -618,6 +619,7 @@ def build(out, metadata, preview_directory=None):
         shutil.copyfile(SITE / name, out / name)
     shutil.copytree(SITE / "fonts", out / "fonts")
     shutil.copytree(SITE / "road-test", out / "road-test")
+    publish_held_out(out / "road-test")
     shutil.copytree(SITE / "editor-test", out / "editor-test")
     shutil.copytree(SITE / "word-history", out / "word-history")
     shutil.copytree(SITE / "change-history", out / "change-history")

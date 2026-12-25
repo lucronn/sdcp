@@ -44,9 +44,20 @@ function describeAction([tool, args]) {
 }
 
 async function start() {
-  const response = await fetch("turns.json?v=2");
+  const fresh = new URLSearchParams(location.search).get("sample") === "fresh";
+  const response = await fetch(fresh ? "held-out/turns.json" : "turns.json?v=2");
   if (!response.ok) throw Error("Could not open the original receipts");
   const turns = await response.json();
+  if (fresh) {
+    get("sample-description").textContent =
+      "GPT-6.2 Sol saw nine previously unseen turns from one course. Each time it received the same instructions and either the screenshot or the positions SDCP measured from it.";
+    get("other-sample").textContent = "See the original twelve turns.";
+    get("other-sample").href = location.pathname;
+    get("timings").href = "https://github.com/lucronn/sdcp/tree/main/benchmarks/held-out-racing/fresh";
+    get("timing-note").textContent =
+      "Slide the deadline to recount the 18 replies. The clock starts when the picture is available and stops when the model’s move is ready. Median time was 2.12 seconds with screenshots and 1.19 seconds with measurements.";
+    get("earlier-races").hidden = true;
+  }
   const deadline = get("deadline");
   function countReplies() {
     const limit = deadline.valueAsNumber;
@@ -55,6 +66,7 @@ async function start() {
     deadline.setAttribute("aria-valuetext", seconds);
     for (const lane of ["screenshot", "measurements"]) {
       const count = turns.filter((row) => row[lane].ms <= limit).length;
+      get("meter-" + lane).max = turns.length;
       get("meter-" + lane).value = count;
       get("count-" + lane).textContent = count + " of " + turns.length;
     }

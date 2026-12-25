@@ -5,6 +5,7 @@ from hashlib import sha256
 import json
 from pathlib import Path
 import tarfile
+from statistics import median
 
 HERE = Path(__file__).resolve().parent
 # Digest of (frame, lane, public action) from matched/turns.jsonl in public-races.tar.xz.
@@ -50,7 +51,58 @@ def generate(project, output):
     (output / 'turns.json').write_text(json.dumps(result, indent=2) + '\n')
 
 
+def held_out_turns():
+    """Read the nine matched turns directly from the original follow-up study."""
+    source = HERE.parent / 'benchmarks/held-out-racing'
+    summary = json.loads((source / 'fresh-results.json').read_bytes())
+    lanes = ('screenshot', 'measurements')
+    turns = []
+    photos = {}
+    for course in ('a', 'b'):
+        directory = source / 'fresh' / course
+        game = json.loads((directory / 'decisions.json').read_bytes())
+        replies = {(r['frame'], r['lane']): r for r in game['turns']}
+        assert len(game['turns']) == len(replies) == 2 * len(game['bank'])
+        for entry in game['bank']:
+            frame = entry['frame']
+            image = (directory / f'{frame}.jpg').read_bytes()
+            digest = sha256(image).hexdigest()
+            assert digest == entry['sha256'] and digest not in photos
+            measured = replies[frame, 'measurements']
+            payload = json.dumps(measured['reading'], separators=(',', ':'))
+            assert measured['prompt'] == replies[frame, 'screenshot']['prompt'] + '\nObserved pixels: ' + payload
+            turn = dict(frame=frame, photo=f'held-out/{digest}.jpg', payload=payload, sha256=digest)
+            for lane, content in zip(lanes, (image, payload.encode()), strict=True):
+                row = replies[frame, lane]
+                assert row['model'] == 'gpt-6.2-sol' and 'format_error' not in row
+                assert row['content_sha256'] == sha256(content).hexdigest() and row['photo'] == digest
+                assert len(content) == row['observation_bytes']
+                ready_ms = (row['ready_ns'] - row['seen_ns']) / 1_000_000
+                turn[lane] = dict(ms=ready_ms, bytes=len(content), action=row['action'])
+            photos[digest] = image
+            turns.append(turn)
+    assert len(turns) == summary['unique_pictures'] == 9
+    for lane in lanes:
+        times = [turn[lane]['ms'] for turn in turns]
+        assert sum(ms <= 1500 for ms in times) == summary['lanes'][lane]['within_1500ms']
+        assert round(median(times), 3) == summary['lanes'][lane]['median_ms']
+    return turns, photos
+
+
+def publish_held_out(output):
+    turns, photos = held_out_turns()
+    directory = output / 'held-out'
+    directory.mkdir(exist_ok=True)
+    for digest, content in photos.items():
+        (directory / f'{digest}.jpg').write_bytes(content)
+    (directory / 'turns.json').write_text(json.dumps(turns, indent=2) + '\n')
+
+
 def check_published(output):
+    fresh, photos = held_out_turns()
+    assert fresh == json.loads((output / 'held-out/turns.json').read_bytes())
+    for digest, source in photos.items():
+        assert (output / 'held-out' / f'{digest}.jpg').read_bytes() == source
     with (HERE.parent / 'benchmarks/matched-turns.csv').open() as stream:
         original = {(int(row['frame']), row['lane']): row for row in csv.DictReader(stream)}
     turns = json.loads((output / 'turns.json').read_bytes())
