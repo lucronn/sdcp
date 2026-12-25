@@ -9,3 +9,32 @@ At 0.55 seconds on the original camera, all four pads had moved up by 14 or 15 t
 In a fresh 30-second Easy game the first flash was **red**. I made both notebooks receive their previous picture again at 0.50 seconds. The earlier player clicked the menu and waited, completing **zero rounds**. The revision completed **six**. The old run’s camera had naturally repeated the menu picture. The revised run’s camera had shown the board, so the harness replaced that single picture with the preceding menu picture. Later live pictures could differ between runs. When I replayed each exact sequence of requests through both notebooks, only the revision answered red on either camera. [Watch the fresh games](../../../../../media/practice-demos/first-fading-control/catching-the-first-flash.mp4) · [Both notebooks on identical requests](mac-crossed.json) · [Camera-delay harness](delay_frame.py)
 
 The first practice harness attached the delay to an optional label-removal step that these anonymous games bypass. It stopped without a delay receipt. Its result is excluded from the comparison. The corrected harness records the original JPEGs and verifies what the organizer delivered. The two notebook pins stayed the same. [First Ubuntu run](https://github.com/lucronn/sdcp/actions/runs/51701188440) · [Corrected native run](https://github.com/lucronn/sdcp/actions/runs/51701310891) · [Round-verification protocol](registration.md) · [Ten-minute comparison](full-clock.md) · [Notebook and source](https://github.com/lucronn/sdcp/releases/tag/first-fading-control) · [Issue 226](https://github.com/lucronn/sdcp/issues/226)
+
+## Native practice results
+
+| Native host and game | Previous rounds | Revised rounds |
+| --- | ---: | ---: |
+| Mac Easy | 6 | 6 |
+| Mac Hard | 8 | 8 |
+| Mac Easy, one repeated picture | 0 | 6 |
+| Ubuntu Easy | 6 | 6 |
+| Ubuntu Hard | 8 | 8 |
+| Ubuntu Easy, one repeated picture | 0 | 6 |
+
+Each game ran for 30 seconds. The independent scorer requires a visible cue, accepted clicks on the corresponding pads, visible responses and the next level heading. [Mac scorecards](mac-fresh.json) · [Ubuntu scorecards](ubuntu-fresh.json) · [Both notebooks on the Ubuntu camera inputs, replayed on Mac](ubuntu-crossed.json)
+
+Each native host matched every one of the 596 ordinary controls and decision-time pictures in the four public games. The Kaggle-saved notebook matched all 6,418 recorded requests’ actions in each of two orders of 32 short episodes on both machines. All 870 installed tests, both Linux save layouts and a private Kaggle CPU save passed. [Standard Mac games](mac-stock.json) · [Standard Ubuntu games](ubuntu-stock.json) · [Mac episode replays](mac-boundaries.json) · [Ubuntu episode replays](ubuntu-boundaries.json) · [Kaggle receipt](hosted.json) · [Selection checks](qualification.json)
+
+## Reproduce
+
+Build from the source archive in the preceding [contest-memory-paddle release](https://github.com/lucronn/sdcp/releases/tag/contest-memory-paddle), with the original organizer kit. With the dependencies used in CI, run the following from this directory. The prefix test takes the restored `mac-fresh.tar.gz` recordings from that preceding release. Each package directory needs its frozen notebook and its `source` or `installed` directory.
+
+```sh
+python build.py BEFORE/practice-source.tar.gz KIT AFTER
+python replay_prefix.py ORIGINAL_MAC_GAMES NEW_PREFIX AFTER/installed KIT BEFORE/sdcp-contest.ipynb AFTER/sdcp-contest.ipynb
+python fresh_trial.py NEW_GAMES KIT BEFORE AFTER
+python paired_prefix.py NEW_GAMES NEW_CROSS KIT AFTER/installed BEFORE/sdcp-contest.ipynb AFTER/sdcp-contest.ipynb
+python selection.py
+```
+
+[Public release assets and checksums](archives.json) · [Native practice workflow](https://github.com/lucronn/sdcp/actions/runs/51701310891) · [Native 32-episode verification](https://github.com/lucronn/sdcp/actions/runs/51701474288)

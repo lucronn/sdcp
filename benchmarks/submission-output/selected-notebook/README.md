@@ -1,6 +1,8 @@
 # Which notebook does practice actually run?
 
-The selected notebook combines the previously tested memory-game reader with paddle control feedback. On Mac and Ubuntu it completed six Easy and eight Hard rounds and reproduced every recorded turn across two 32-episode orders. [Download the player](https://github.com/lucronn/sdcp/releases/download/contest-memory-paddle/sdcp-contest.ipynb) · [Qualification](../../four-color-memory/visible-click-response/contest-selection/)
+The selected notebook recognizes a translated board when three photographed controls are steady and one has started fading. It repaired the first response in a new Easy game and matched every recorded move in each of two 32-episode orders on Mac and Ubuntu. [Download the player](https://github.com/lucronn/sdcp/releases/download/first-fading-control/sdcp-contest.ipynb) · [Full selection checks](../../four-color-memory/visible-click-response/contest-selection/first-fade/)
+
+The preceding notebook combines the previously tested memory-game reader with paddle control feedback. On Mac and Ubuntu it completed six Easy and eight Hard rounds and reproduced every recorded turn across two 32-episode orders. [Download the player](https://github.com/lucronn/sdcp/releases/download/contest-memory-paddle/sdcp-contest.ipynb) · [Qualification](../../four-color-memory/visible-click-response/contest-selection/)
 
 The preceding notebook checks whether an acknowledged key moves the expected paddle. On the mirrored court with incorrect labels it made eight consecutive returns, up from zero. It also recognized a physical controller swap during live practice. All 596 controls and decision pictures across the four standard games matched the previous download on both hosts. [Download the player](https://github.com/lucronn/sdcp/releases/download/paddle-key-feedback/sdcp-contest.ipynb) · [Measurements](../../unfamiliar-paddle/two-paddle-rally/at-wall/control-motion/)
 
