@@ -39,7 +39,10 @@ def hosted(mode, root):
     identity = build(previous / "practice-source.tar.gz", kit, trial)
     if identity != games.read(HERE / "package.json"):
         raise ValueError("The Ubuntu build differs from the frozen package")
-    if mode == "readings":
+    if mode == "stock":
+        check = run_path(str(games.REFERENCE / "qualify.py"))["standard"]
+        check("ubuntu", root / "stock", kit, trial, evidence, study=HERE, reference=games.SELECTED)
+    elif mode == "readings":
         compare = run_path(str(HERE / "measure.py"))["compare"]
         compare(previous, trial, kit, evidence / "readings.json")
     else:
@@ -63,7 +66,7 @@ if __name__ == "__main__":
         local.add_argument(arg, type=Path)
     local.add_argument("--offline", type=Path)
     native = sub.add_parser("hosted")
-    native.add_argument("mode", choices=["readings","repeat-a","repeat-b","repeat-c", *contest_check.CASES])
+    native.add_argument("mode", choices=["stock","readings","repeat-a","repeat-b","repeat-c", *contest_check.CASES])
     native.add_argument("root", type=Path)
     args = cli.parse_args()
     if args.command == "play":

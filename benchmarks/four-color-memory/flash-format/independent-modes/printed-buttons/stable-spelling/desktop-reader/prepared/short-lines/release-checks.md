@@ -1,0 +1,5 @@
+## Check the public download
+
+The isolated latency experiment has a recorded miss on its 20% target. The native OCR worker used 75% less CPU and the first fresh game retained the missed camera frame. The three additional native game pairs are in flight.
+
+For practice selection, use the existing stock, 32-episode, private-save and clean-download checks. The candidate must match all 596 control and picture pairs across four stock games on Mac and Ubuntu, plus all 6,418 original actions in each order of the 32-episode replay on each host. Require both Ubuntu offline save layouts. Compare the actual public prerelease download with the current practice download on a 30-second Mac run with the same rendered opening and seed. Require three or more confirmed rounds and all 596 pictures for the new player. Require zero accidental clicks on duplicate menus, every one of the three fresh Ubuntu rematches to pass its recorded complete-game requirement, and more complete Ubuntu games than the prepared comparison build. Report the failed isolated latency target separately in any release decision.
