@@ -15,58 +15,77 @@ from play_fresh import REFERENCE, cache, labels, read, stage
 import audit_camera
 
 
-def prepare(root, kit, offline):
-    board = root / "board"
-    stage("easy", kit, board, offline, viewport=[1512,982])
-    return board
+ORIGINAL = (1512, 982, "2029-06-09", "printed-control-words")
+TRANSFER = (1600, 1000, "2029-07-21", "printed-word-transfer")
+CASES = {
+    "renamed": (("Open Field Mode","Quiet Lake Mode"), ORIGINAL),
+    "original": (None, ORIGINAL),
+    "transfer": (("Calm Lake Mode","Deep River Mode"), TRANSFER),
+    "duplicate": (("Open Field Mode","Open Field Mode"), ORIGINAL),
+}
 
 
-def relabel(board):
+def participants(followup):
+    first = HERE/"candidate.json"
+    if followup:
+        return {"previous":read(first), "trial":read(HERE/"other-button/candidate.json")}
+    return {"previous":read(SELECTED/"release.json"), "trial":read(first)}
+
+
+def relabel(board, names):
     registry = board / "games.json"
     info = read(registry)
     game = info["games"]["memory"]
     html = board / "assets" / game["entry"]
     content = html.read_text()
-    for before,after in (("Easy Mode","Open Field Mode"),("Hard Mode","Quiet Lake Mode")):
+    for before,after in zip(("Easy Mode","Hard Mode"),names,strict=True):
         old = ">" + before + "</button>"
         if content.count(old) != 1:
             raise ValueError("Unexpected visible game labels")
         content = content.replace(old, ">" + after + "</button>")
     html.write_text(content)
     assert game["controls"].count("Easy Mode") == 1
-    game["controls"] = game["controls"].replace("Easy Mode", "Open Field Mode")
+    game["controls"] = game["controls"].replace("Easy Mode", names[0])
     registry.write_text(json.dumps(info,indent=2)+"\n")
 
 
-def run(root, kit, previous, trial, offline):
+def run(root, kit, previous, trial, offline, *, followup=False, only=None):
     root.mkdir(parents=True)
     if offline is None:
         offline = root / "offline"
         cache(offline)
     packages = {"previous":previous, "trial":trial}
-    pins = {"previous":read(SELECTED / "release.json"), "trial":read(HERE / "candidate.json")}
+    pins = participants(followup)
     for role, package in packages.items():
         assert sha256((package/"sdcp-contest.ipynb").read_bytes()).hexdigest() == pins[role]["notebook"]
-    for case,order in (("renamed",("previous","trial")),("original",("trial","previous"))):
-        board = prepare(root/case,kit,offline)
-        if case == "renamed":
-            relabel(board)
+    cases = CASES if followup else ("renamed","original")
+    for i,case in enumerate(cases):
+        if only is not None and case != only:
+            continue
+        names,(width,height,day,salt) = CASES[case]
+        board = root/case/"board"
+        stage("easy",kit,board,offline,viewport=[width,height])
+        if names:
+            relabel(board,names)
+        order = ("trial","previous") if i % 2 else ("previous","trial")
         for role in order:
             package = packages[role]
             source = package / ("installed" if (package/"installed").is_dir() else "source")
             folder = root/case/role
             cmd = [sys.executable, BENCH/"unfamiliar-paddle/play.py",source,board,package/"sdcp-contest.ipynb",folder,
-                   "memory","--minutes",".5","--day","2029-06-09","--seed-salt","printed-control-words"]
+                   "memory","--minutes",".5","--day",day,"--seed-salt",salt]
             with folder.with_suffix(".log").open("wb") as log:
                 subprocess.run(cmd,check=True,stdout=log,stderr=subprocess.STDOUT)
             print(case,role,flush=True)
 
 
-def score(root, output):
+def score(root, output, *, followup=False, only=None):
     titles = labels() | read(REFERENCE.parents[1]/"headings.json") | read(SELECTED.parent/"headings.json") | read(REFERENCE/"full-headings.json")
-    pins = {"previous":read(SELECTED / "release.json"), "trial":read(HERE / "candidate.json")}
+    pins = participants(followup)
     result = {}
-    for case in ("renamed","original"):
+    for case in (CASES if followup else ("renamed","original")):
+        if only is not None and case != only:
+            continue
         roles = {}
         for role in pins:
             folder = root/case/role
@@ -90,9 +109,9 @@ def score(root, output):
 
 if __name__ == "__main__":
     paths = [Path(arg).resolve() for arg in sys.argv[2:]]
-    if sys.argv[1]=="run":
-        run(*paths, **({"offline":None} if len(paths)==4 else {}))
-    elif sys.argv[1]=="score":
-        score(*paths)
+    if sys.argv[1] in ("run","run-followup"):
+        run(*paths, **({"offline":None} if len(paths)==4 else {}), followup=sys.argv[1]=="run-followup")
+    elif sys.argv[1] in ("score","score-followup"):
+        score(*paths, followup=sys.argv[1]=="score-followup")
     else:
         raise SystemExit("Use run or score")
