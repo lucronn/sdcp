@@ -21,9 +21,11 @@ The first practice harness attached the delay to an optional label-removal step 
 | Ubuntu Hard | 8 | 8 |
 | Ubuntu Easy, one repeated picture | 0 | 6 |
 
-Each game ran for 30 seconds. The independent scorer requires a visible cue, accepted clicks on the corresponding pads, visible responses and the next level heading. [Mac scorecards](mac-fresh.json) · [Ubuntu scorecards](ubuntu-fresh.json) · [Both notebooks on the Ubuntu camera inputs, replayed on Mac](ubuntu-crossed.json)
+Each game ran for 30 seconds. The independent scorer requires a visible cue, accepted clicks on the corresponding pads, visible responses and the next level heading. On Ubuntu both delayed games originally had a new picture at 0.50 seconds. The recorder confirmed that both players received the preceding menu picture instead. [Mac scorecards](mac-fresh.json) · [Ubuntu scorecards](ubuntu-fresh.json) · [Both notebooks on the Ubuntu camera inputs, replayed on Mac](ubuntu-crossed.json)
 
-Each native host matched every one of the 596 ordinary controls and decision-time pictures in the four public games. The Kaggle-saved notebook matched all 6,418 recorded requests’ actions in each of two orders of 32 short episodes on both machines. All 870 installed tests, both Linux save layouts and a private Kaggle CPU save passed. [Standard Mac games](mac-stock.json) · [Standard Ubuntu games](ubuntu-stock.json) · [Mac episode replays](mac-boundaries.json) · [Ubuntu episode replays](ubuntu-boundaries.json) · [Kaggle receipt](hosted.json) · [Selection checks](qualification.json)
+Each native host matched all 596 controls and decision-time pictures in the four public games. The Kaggle-saved notebook matched all 6,418 recorded moves in each of two orders of 32 short episodes on both machines. All 870 installed tests, both Linux save layouts and a private Kaggle CPU save passed. [Standard Mac games](mac-stock.json) · [Standard Ubuntu games](ubuntu-stock.json) · [Mac episode replays](mac-boundaries.json) · [Ubuntu episode replays](ubuntu-boundaries.json) · [Kaggle receipt](hosted.json) · [Selection checks](qualification.json)
+
+I installed the public download in the contest workspace and in an empty workspace. Each copy played a fresh delayed Easy game and cleared six rounds. Both matched all 149 earlier Mac decisions. The first matched 595 of 596 camera pictures and the clean install matched all 596. [Both public installs and game results](normal-entry.json)
 
 ## Reproduce
 
