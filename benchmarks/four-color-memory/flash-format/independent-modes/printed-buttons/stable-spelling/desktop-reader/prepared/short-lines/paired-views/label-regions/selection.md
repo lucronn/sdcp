@@ -1,0 +1,5 @@
+# Practice download checks
+
+The crop and cadence thresholds are in [registration.md](registration.md) and [rematches.md](rematches.md). The new notebook also goes through the same full-download checks used for the previous text readers. Rebuild the notebook from its public source and compare it with the current selected public download in fresh games on the same named-button menu, using the same seed and opening. The selected player previously stayed on this menu. Require at least three rounds for the candidate, both complete cameras, all 149 decisions each and zero organizer errors.
+
+On Mac and Ubuntu, require all four stock games to match the current selected download's 596 pictures and controls. The offline Ubuntu save must work with flat and nested files. A private Kaggle CPU save with internet off must return the exact source cells and six compiled helpers. In both orders of the 32-episode replay, require all 6,418 actions and 32 first actions to match, with the sensitivity control differing on frame 48. Only promote the practice download when the recorded pixel, cadence, stock, save, public-download and replay checks all pass.

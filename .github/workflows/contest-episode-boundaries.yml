@@ -5,7 +5,7 @@ on:
       player:
         description: Notebook to replay on the frozen practice cameras
         type: choice
-        options: [paddle-key-feedback, contest-memory-paddle, first-fading-control, recurring-color-readings, prepared-desktop-ocr, one-thread-menu-reader]
+        options: [paddle-key-feedback, contest-memory-paddle, first-fading-control, recurring-color-readings, prepared-desktop-ocr, one-thread-menu-reader, printed-menu-regions]
         default: paddle-key-feedback
 permissions:
   contents: read
@@ -29,6 +29,8 @@ jobs:
             /benchmarks/four-color-memory/flash-format/independent-modes/printed-buttons/stable-spelling/desktop-reader/prepared/hosted.json
             /benchmarks/four-color-memory/flash-format/independent-modes/printed-buttons/stable-spelling/desktop-reader/prepared/short-lines/release.json
             /benchmarks/four-color-memory/flash-format/independent-modes/printed-buttons/stable-spelling/desktop-reader/prepared/short-lines/hosted.json
+            /benchmarks/four-color-memory/flash-format/independent-modes/printed-buttons/stable-spelling/desktop-reader/prepared/short-lines/paired-views/label-regions/release.json
+            /benchmarks/four-color-memory/flash-format/independent-modes/printed-buttons/stable-spelling/desktop-reader/prepared/short-lines/paired-views/label-regions/hosted.json
             /benchmarks/submission-output/public-roster/hosted-linux/prepare.py
             /benchmarks/submission-output/public-roster/hosted-linux/inputs.json
             /benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
@@ -46,7 +48,7 @@ jobs:
         run: |
           python -m pip install -r benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
           if ! pkg-config --exists libjpeg; then sudo apt-get install -y libjpeg-dev; fi
-          if [[ "${{ inputs.player }}" == prepared-desktop-ocr || "${{ inputs.player }}" == one-thread-menu-reader ]]; then sudo apt-get update -qq && sudo apt-get install -y libtesseract5 tesseract-ocr-eng; fi
+          if [[ "${{ inputs.player }}" == prepared-desktop-ocr || "${{ inputs.player }}" == one-thread-menu-reader || "${{ inputs.player }}" == printed-menu-regions ]]; then sudo apt-get update -qq && sudo apt-get install -y libtesseract5 tesseract-ocr-eng; fi
       - name: Restore both cameras, compile the notebook and check every decision
         env:
           PLAYER: ${{ inputs.player }}
@@ -58,6 +60,7 @@ jobs:
             if [[ "$PLAYER" == "recurring-color-readings" ]]; then study=benchmarks/four-color-memory/four-sampled-colors/recurring-readings; fi
             if [[ "$PLAYER" == "prepared-desktop-ocr" ]]; then study=benchmarks/four-color-memory/flash-format/independent-modes/printed-buttons/stable-spelling/desktop-reader/prepared; fi
             if [[ "$PLAYER" == "one-thread-menu-reader" ]]; then study=benchmarks/four-color-memory/flash-format/independent-modes/printed-buttons/stable-spelling/desktop-reader/prepared/short-lines; fi
+            if [[ "$PLAYER" == "printed-menu-regions" ]]; then study=benchmarks/four-color-memory/flash-format/independent-modes/printed-buttons/stable-spelling/desktop-reader/prepared/short-lines/paired-views/label-regions; fi
             args=(--release "$study/release.json" --hosted "$study/hosted.json")
           fi
           python -u benchmarks/submission-output/episode-boundaries/public_run.py "$RUNNER_TEMP/episode-boundaries" "${args[@]}"
