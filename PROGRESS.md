@@ -2,6 +2,16 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## What changed in the desktop reader
+
+I reran the current desktop reader on 24 saved edits from two Linux text editors. The same OCR engine found the expected word **4/24** times reading the whole selected area. Reading just the changed line still got **4/24**. When SDCP used the previous picture to isolate the moving cursor stroke, it got **18/24**. Median local processing fell from **36.6 ms to 2.8 ms**. Six edits still failed. These timings start with the native pixels in memory. [Scrub individual edits](https://lucronn.github.io/sdcp/editor-test/#edit-5) · [Watch both readers](benchmarks/desktop-demos/first-changed-text/comparison.mp4) · [All 24 results and timings](benchmarks/desktop-demos/first-changed-text/dec-25-repeat.json) · [Issue 192](https://github.com/lucronn/sdcp/issues/192)
+
+## Same board, different keys
+
+Two copies of Sokoban showed the same picture. The organizer said D moved right in one and A moved right in the other. My previous player stood still for both 45-second games. I changed the step that turns a planned move into a keypress. The new player won both in **7 seconds**. The same change took 2048 from **0 to 46 verified slides** with H/J/K/L. [Watch the two layouts and 2048](media/practice-demos/named-movement-keys/same-board-different-keys.mp4) · [Exact keys, clocks and pictures](benchmarks/worded-game-starts/direction-bindings/sentences/) · [Issue 238](https://github.com/lucronn/sdcp/issues/238)
+
+On one identical photo with 216 different complete instructions, correct keys went from **0 to 144 to 216** across the three notebooks. In the ordinary arrow-key 2048 game the revision missed one turn. It verified 44 slides against the earlier 46 and both reached at least 448 pictured points. The new public download preserved every choice across two orders of 32 archived practice episodes. [Same-picture results](benchmarks/worded-game-starts/direction-bindings/sentences/same-picture.json) · [Selection checks](benchmarks/worded-game-starts/direction-bindings/sentences/qualification.json) · [Download the notebook](https://github.com/lucronn/sdcp/releases/download/movement-instructions/sdcp-contest.ipynb)
+
 ## One more move ahead on a crowded 2048 board
 
 The players made the same first 34 moves. At 18.6 seconds, both saw two empty squares on exactly the same screen. Looking four moves ahead chose right. Looking five ahead chose left. The revised player finished this browser game **40 points behind** and tied the other at **20,920**. I kept the current contest download. [Watch the exact decision and both 90-second games](media/practice-demos/crowded-2048/two-saved-games.mp4) · [Inspect the final counters and each move](benchmarks/animated-number-merge/crowded-search/) · [Issue 237](https://github.com/lucronn/sdcp/issues/237)
