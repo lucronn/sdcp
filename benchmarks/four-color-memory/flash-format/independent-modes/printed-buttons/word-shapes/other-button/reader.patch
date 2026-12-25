@@ -1,0 +1,77 @@
+--- a/button_print.py
++++ b/button_print.py
+@@ -82,5 +82,5 @@
+ 
+ 
+-def printed_label(gray):
++def inspect_label(gray):
+     low,high = gray.getextrema()
+     mid = (low+high)//2
+@@ -88,10 +88,12 @@
+     corners = [gray.getpixel(p) for p in ((0,0),(0,h-1),(w-1,0),(w-1,h-1))]
+     if high-low < 60 or min(corners) <= mid < max(corners):
+-        return None
++        return None, ()
+     ink = ImageOps.autocontrast(ImageChops.invert(gray) if min(corners)>mid else gray)
+     seen = {}
++    readings = []
+     printed = False
+     for level in (100,134,160,179,191):
+         text = read_letters(ink,level)
++        readings.append(text)
+         if text is not None:
+             printed = True
+@@ -101,7 +103,33 @@
+         word,count = next(iter(seen.items()))
+         if count >= 2:
+-            return word
++            return word, ()
+     # None is a decorative shape. An empty string is unresolved printed text.
+-    return "" if printed else None
++    return ("" if printed else None), readings
++
++
++def printed_label(gray):
++    return inspect_label(gray)[0]
++
++
++def compatible_letter(seen, wanted):
++    return seen == wanted or (seen == "|" and wanted in "li")
++
++
++def rules_out_label(readings, requested):
++    """Five views must agree on a whole word that differs at both ends."""
++    if len(readings) != 5 or not all(readings):
++        return False
++    expected = requested.split()
++    words = [text.split() for text in readings]
++    if any(len(row) != len(expected) for row in words):
++        return False
++    for wanted, alternatives in zip(expected, zip(*words)):
++        observed = alternatives[0]
++        if (len(wanted) >= 2 and len(observed) >= 2
++                and all(word == observed for word in alternatives)
++                and not compatible_letter(observed[0], wanted[0])
++                and not compatible_letter(observed[-1], wanted[-1])):
++            return True
++    return False
+ 
+ 
+@@ -114,5 +142,5 @@
+         if seen == wanted:
+             continue
+-        if seen != "|" or wanted not in "li":
++        if not compatible_letter(seen, wanted):
+             return False, False
+         if wanted == "i" and index and requested[index-1] != " ":
+@@ -136,6 +164,9 @@
+             box = (round((left+w*.08)*sx),round((top+h*.18)*sy),
+                    round((right-w*.08)*sx),round((bottom-h*.18)*sy))
+-            label = printed_label(source.crop(box).convert("L"))
++            label, readings = inspect_label(source.crop(box).convert("L"))
+             if label == "":
++                if rules_out_label(readings, name.casefold()):
++                    found_print = True
++                    continue
+                 return True, None
+             if label is not None:
