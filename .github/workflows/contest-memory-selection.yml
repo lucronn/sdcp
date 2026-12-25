@@ -5,7 +5,7 @@ on:
       study:
         description: Which contest reader to check
         type: choice
-        options: [selection, first-fade, full-clock, recurring-colors, printed-words, other-button, per-word, stable-spelling, desktop-print, desktop-prepared, desktop-short-lines, desktop-short-repeats, desktop-short-stock, desktop-paired-views, desktop-paired-stock, desktop-history, desktop-label-regions]
+        options: [selection, first-fade, full-clock, recurring-colors, printed-words, other-button, per-word, stable-spelling, desktop-print, desktop-prepared, desktop-short-lines, desktop-short-repeats, desktop-short-stock, desktop-paired-views, desktop-paired-stock, desktop-history, desktop-label-regions, quoted-menu]
         default: selection
 permissions:
   contents: read
@@ -14,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        mode: ${{ fromJSON(inputs.study == 'full-clock' && '["before","after"]' || inputs.study == 'recurring-colors' && '["timing","fresh","stock"]' || inputs.study == 'other-button' && '["renamed","transfer","duplicate","original","stock"]' || inputs.study == 'per-word' && '["renamed","new-transfer","duplicate","original","stock"]' || inputs.study == 'stable-spelling' && '["recovery","unseen","duplicate","stock"]' || inputs.study == 'desktop-label-regions' && '["readings","serif","serif-duplicate","repeat-a","repeat-b","repeat-c","stock"]' || inputs.study == 'desktop-history' && '["verified-history"]' || inputs.study == 'desktop-paired-views' && '["readings","serif","serif-duplicate","repeat-a","repeat-b","repeat-c"]' || (inputs.study == 'desktop-short-stock' || inputs.study == 'desktop-paired-stock') && '["stock"]' || inputs.study == 'desktop-short-repeats' && '["repeat-a","repeat-b","repeat-c"]' || inputs.study == 'desktop-short-lines' && '["readings","serif","serif-duplicate"]' || startsWith(inputs.study, 'desktop-') && '["serif","serif-duplicate","stock"]' || '["fresh","stock"]') }}
+        mode: ${{ fromJSON(inputs.study == 'quoted-menu' && '["reader"]' || inputs.study == 'full-clock' && '["before","after"]' || inputs.study == 'recurring-colors' && '["timing","fresh","stock"]' || inputs.study == 'other-button' && '["renamed","transfer","duplicate","original","stock"]' || inputs.study == 'per-word' && '["renamed","new-transfer","duplicate","original","stock"]' || inputs.study == 'stable-spelling' && '["recovery","unseen","duplicate","stock"]' || inputs.study == 'desktop-label-regions' && '["readings","serif","serif-duplicate","repeat-a","repeat-b","repeat-c","stock"]' || inputs.study == 'desktop-history' && '["verified-history"]' || inputs.study == 'desktop-paired-views' && '["readings","serif","serif-duplicate","repeat-a","repeat-b","repeat-c"]' || (inputs.study == 'desktop-short-stock' || inputs.study == 'desktop-paired-stock') && '["stock"]' || inputs.study == 'desktop-short-repeats' && '["repeat-a","repeat-b","repeat-c"]' || inputs.study == 'desktop-short-lines' && '["readings","serif","serif-duplicate"]' || startsWith(inputs.study, 'desktop-') && '["serif","serif-duplicate","stock"]' || '["fresh","stock"]') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -22,6 +22,9 @@ jobs:
         with:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
+            /benchmarks/printed-menu-ink/
+            /benchmarks/maze-control-clock/printed-reader-circuits/package.json
+            /benchmarks/four-in-a-row/build.py
             /benchmarks/four-color-memory/
             /benchmarks/moving-lanes/stage.py
             /benchmarks/unfamiliar-paddle/
@@ -48,6 +51,13 @@ jobs:
           STUDY: ${{ inputs.study }}
           MODE: ${{ matrix.mode }}
         run: |
+          if [[ "$STUDY" == quoted-menu ]]; then
+            if ! ldconfig -p | grep libtesseract >/dev/null || ! ls /usr/share/tesseract-ocr/*/tessdata/eng.traineddata >/dev/null 2>&1; then
+              sudo apt-get update -qq && sudo apt-get install -y libtesseract5 tesseract-ocr-eng
+            fi
+            python -u benchmarks/printed-menu-ink/hosted.py "$RUNNER_TEMP/contest-player"
+            exit
+          fi
           study=benchmarks/four-color-memory/visible-click-response/contest-selection
           runner="$study/qualification.py"
           if [ "$STUDY" = first-fade ]; then runner="$study/first-fade/qualify.py"; fi
