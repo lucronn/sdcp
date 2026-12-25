@@ -34,8 +34,8 @@ def main(mode, root):
     if mode != "timing":
         raise ValueError("Unrecognized study")
     helper, = [cell for cell in read(before / "sdcp-contest.ipynb")["cells"] if cell["id"] == "native-helpers"]
-    subprocess.run([sys.executable,"-c","".join(helper["source"])+"\\nassert len(results)==6 and all(results.values())"],
-                   cwd=before / "source", check=True)
+    helper_code = "\n".join(("".join(helper["source"]), "assert len(results) == 6 and all(results.values())"))
+    subprocess.run([sys.executable, "-c", helper_code], cwd=before / "source", check=True)
     for case,asset,episode in (("hard","hard-full-after.tar.gz",""), ("easy","mac-fresh.tar.gz","delayed-easy-after")):
         dest = root / ("recorded-" + case)
         with urlopen("https://github.com/lucronn/sdcp/releases/download/"+pin["release"]+"/"+asset, timeout=90) as response:

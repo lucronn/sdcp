@@ -5,7 +5,7 @@ on:
       player:
         description: Notebook to replay on the frozen practice cameras
         type: choice
-        options: [paddle-key-feedback, contest-memory-paddle, first-fading-control]
+        options: [paddle-key-feedback, contest-memory-paddle, first-fading-control, recurring-color-readings]
         default: paddle-key-feedback
 permissions:
   contents: read
@@ -23,6 +23,8 @@ jobs:
             /benchmarks/four-color-memory/visible-click-response/contest-selection/hosted.json
             /benchmarks/four-color-memory/visible-click-response/contest-selection/first-fade/release.json
             /benchmarks/four-color-memory/visible-click-response/contest-selection/first-fade/hosted.json
+            /benchmarks/four-color-memory/four-sampled-colors/recurring-readings/release.json
+            /benchmarks/four-color-memory/four-sampled-colors/recurring-readings/hosted.json
             /benchmarks/submission-output/public-roster/hosted-linux/prepare.py
             /benchmarks/submission-output/public-roster/hosted-linux/inputs.json
             /benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
@@ -48,6 +50,7 @@ jobs:
           if [[ "$PLAYER" != "paddle-key-feedback" ]]; then
             study=benchmarks/four-color-memory/visible-click-response/contest-selection
             if [[ "$PLAYER" == "first-fading-control" ]]; then study="$study/first-fade"; fi
+            if [[ "$PLAYER" == "recurring-color-readings" ]]; then study=benchmarks/four-color-memory/four-sampled-colors/recurring-readings; fi
             args=(--release "$study/release.json" --hosted "$study/hosted.json")
           fi
           python -u benchmarks/submission-output/episode-boundaries/public_run.py "$RUNNER_TEMP/episode-boundaries" "${args[@]}"

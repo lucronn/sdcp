@@ -2,6 +2,9 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Reading the same flash twice
+
+On a ten-minute Hard recording, the old notebook decoded rows from 2,950 pictures. I changed it to remember four measured colors when exactly the same picture and pad positions return. It needed 504 decodes. On Mac, the whole player used **269 milliseconds of CPU, down from 1,051**, and made the same 2,999 moves. A separate Easy camera saved 45%. The film shows the counters on the same eight seconds of level 49. [Watch the flash return](media/practice-demos/recurring-color-readings/should-this-flash-be-decoded.mp4) · [Source, inputs and timings](benchmarks/four-color-memory/four-sampled-colors/recurring-readings/) · [Issue 227](https://github.com/lucronn/sdcp/issues/227)
 ## The first flash after the board moves
 
 When the menu disappeared, all four pads moved, and one was already fading. The previous player lost the board. I changed it to follow three steady colors and the fourth pad’s measured position. It answered green on four of four original openings, up from two. In a fresh game the first flash was red. The old player completed **zero rounds** and the revision completed **six**. On each of the two recorded streams, only the revision answered red when both players received identical requests. [Watch both fresh games](media/practice-demos/first-fading-control/catching-the-first-flash.mp4) · [The three pictures and eight original traces](benchmarks/four-color-memory/visible-click-response/contest-selection/first-fade/) · [Issue 226](https://github.com/lucronn/sdcp/issues/226)
