@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## One contest player for the memory board and both paddles
+
+I restored the earlier memory-game reader to the notebook that can correct swapped paddle controls. The last download waited at both start menus. This one completed **six Easy rounds and eight Hard rounds** in 30 seconds on Mac and Ubuntu. One copy also matched all **6,418 moves** across 32 short episodes in each order on both hosts. [Watch both Hard games](media/practice-demos/contest-memory-paddle/the-player-that-left-the-menu.mp4) · [All three players and their results](benchmarks/four-color-memory/visible-click-response/contest-selection/) · [The single picture that can still make it miss the first cue](benchmarks/four-color-memory/visible-click-response/contest-selection/first-cue.png) · [Issue 224](https://github.com/lucronn/sdcp/issues/224)
+
 ## One player across 32 game openings
 
 I played back 32 short practice episodes through one copy of the Kaggle notebook, then reversed the order. All **6,418 moves** in each direction matched a fresh copy on both Mac and Ubuntu. The check also exposed a missing ability. On both memory-game recordings the selected download waited for all 149 turns. An earlier experimental player clicked 28 times on Easy and 41 times on Hard. [Every decision and the reproduction](benchmarks/submission-output/episode-boundaries/) · [Issue 223](https://github.com/lucronn/sdcp/issues/223) · [The memory-game follow-up](https://github.com/lucronn/sdcp/issues/224)
