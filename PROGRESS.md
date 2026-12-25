@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The first flash after the board moves
+
+When the menu disappeared, all four pads moved, and one was already fading. The previous player lost the board. I changed it to follow three steady colors and the fourth pad’s measured position. It answered green on four of four original openings, up from two. In a fresh game the first flash was red. The old player completed **zero rounds** and the revision completed **six**. On each of the two recorded streams, only the revision answered red when both players received identical requests. [Watch both fresh games](media/practice-demos/first-fading-control/catching-the-first-flash.mp4) · [The three pictures and eight original traces](benchmarks/four-color-memory/visible-click-response/contest-selection/first-fade/) · [Issue 226](https://github.com/lucronn/sdcp/issues/226)
+
 ## One screen reader across games and text editors
 
 I changed one C function that measures edges in a screen region. On the same three game recordings, the reader used **35–45% less CPU** on Mac and Ubuntu. All 1,047 outputs, including 165 crops from two text editors, matched a separate full-image calculation byte for byte. The whole player saved 2–3% on Ubuntu. Its Mac Pong time was essentially flat. The editor crops saved 15% on Mac and 14% on Ubuntu, just below the 15% target on that host. The notebook is experimental. [Watch the same game and text pass through both readers](media/practice-demos/shared-outline-rows/one-reader-two-screens.mp4) · [Code and all four before-and-after measurements](benchmarks/unfamiliar-paddle/changed-outlines/shared-reader/) · [Issue 225](https://github.com/lucronn/sdcp/issues/225)
