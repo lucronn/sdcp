@@ -1,0 +1,67 @@
+--- a/practice_gap_clocks.py
++++ b/practice_gap_clocks.py
+@@ -2,0 +3 @@
++from fractions import Fraction
+@@ -93,0 +95,55 @@
++
++
++def gap_budget(previous, current):
++    """Reconcile one gap off the game clock. Compare measured intervals with each missed deadline."""
++    if any(type(row.get("frame")) is not int or row["frame"] < 0 for row in (previous, current)):
++        return None
++    gap = following_gap(previous, current)
++    if gap is None:
++        return None
++    detail = current.get("preceding_gap_clock") or {}
++    row = dict(frame=previous["frame"], next_frame=current["frame"], missed=gap["count"])
++    accounting = gap["accounting"]
++    if ("handout_frame_range" not in accounting or not isinstance(detail, dict) or detail.get("accounting") != accounting
++            or detail.get("issued_frame") != row["frame"] or detail.get("next_frame") != row["next_frame"]
++            or detail.get("missed") != row["missed"]):
++        return dict(row, unavailable="No matching receipt and handout range")
++    participant = detail.get("participant") or {}
++    gateway = detail.get("gateway_clock") or {}
++    if (not isinstance(participant, dict) or not isinstance(gateway, dict) or "seconds" not in previous
++            or participant.get("frame") != row["frame"] or participant.get("seconds") != previous["seconds"]
++            or participant.get("ok") is not True or not gateway.get("session")
++            or type(previous.get("relay_ms")) not in (int, float)):
++        return dict(row, unavailable="No matching participant and gateway clocks")
++    try:
++        times = reply_intervals(dict(previous, gateway_clock=gateway), participant, gateway["session"])
++    except (KeyError, ValueError, TypeError, OverflowError):
++        return dict(row, unavailable="Inconsistent timestamps")
++    cpu = participant.get("agent_thread_cpu_ns")
++    if times != detail.get("intervals") or type(cpu) is not int or not 0 <= cpu <= times["agent_ns"]:
++        return dict(row, unavailable="Invalid recorded intervals or thread CPU")
++    outside = times["elapsed_ns"] - times["agent_ns"]
++    residual = times["elapsed_ns"] - cpu
++    low, high = accounting["handout_frame_range"]
++    rate = Fraction(str(previous["fps"]))
++    deadlines = []
++    for frame in range(gap["first"], gap["last"]+1, previous["grid_frames"]):
++        if frame <= accounting["run_frame"] or frame > accounting["received_frame"]:
++            continue
++        earliest = 1_000_000_000 * max(0, frame-high) / rate
++        latest = 1_000_000_000 * max(0, frame-low) / rate
++        deadlines.append(dict(frame=frame, earliest_ms=float(earliest/1_000_000), latest_ms=float(latest/1_000_000),
++                              outside_callback_exhausts_budget=outside >= latest,
++                              without_thread_cpu_exhausts_budget=residual >= latest))
++    return dict(row, intervals_ns=times, thread_cpu_ns=cpu, outside_callback_ns=outside,
++                elapsed_less_thread_cpu_ns=residual, deadlines=deadlines)
++
++
++def missed_decision_budget(turns):
++    """Summarize captured gaps between adjacent decisions without inferring missing end frames."""
++    rows = [row for earlier, later in zip(turns, turns[1:]) if (row := gap_budget(earlier, later)) is not None]
++    deadlines = [d for row in rows for d in row.get("deadlines", ())]
++    return dict(gaps=len(rows), missed=sum(row["missed"] for row in rows), measured_deadlines=len(deadlines),
++                outside_callback_exhausts_budget=sum(d["outside_callback_exhausts_budget"] for d in deadlines),
++                without_thread_cpu_exhausts_budget=sum(d["without_thread_cpu_exhausts_budget"] for d in deadlines),
++                replies=rows)
+--- a/practice_notebook.py
++++ b/practice_notebook.py
+@@ -836,0 +837,2 @@
++        from practice_gap_clocks import missed_decision_budget
++        receipt['missed_decision_budget'] = missed_decision_budget(turns)
+@@ -838,0 +841 @@
++            receipt['missed_decision_budget']['coverage'] = 'Frame cadence unavailable'
