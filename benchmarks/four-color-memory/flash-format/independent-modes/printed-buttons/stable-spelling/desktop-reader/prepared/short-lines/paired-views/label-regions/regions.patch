@@ -1,0 +1,169 @@
+--- a/button_print.py
++++ b/button_print.py
+@@ -180,0 +181,16 @@
++def label_regions(jpeg, small_size, faces):
++    """Map the observed faces back to the same half-open native label crops."""
++    from jpeg_rows import read_regions
++    with Image.open(BytesIO(jpeg)) as source:
++        sx, sy = source.width / small_size[0], source.height / small_size[1]
++        boxes = []
++        for left, top, right, bottom in faces:
++            w, h = right - left, bottom - top
++            boxes.append((round((left+w*.08)*sx), round((top+h*.18)*sy),
++                          round((right-w*.08)*sx), round((bottom-h*.18)*sy)))
++        patches = read_regions(jpeg, source.width, source.height, boxes)
++        for i, box in enumerate(boxes):
++            patch = source.crop(box) if patches is None else patches[i]
++            yield patch.convert("L")
++
++
+@@ -192,19 +208,13 @@
+-    with Image.open(BytesIO(jpeg)) as source:
+-        sx,sy = source.width/small.width,source.height/small.height
+-        for left,top,right,bottom in faces:
+-            w,h = right-left,bottom-top
+-            box = (round((left+w*.08)*sx),round((top+h*.18)*sy),
+-                   round((right-w*.08)*sx),round((bottom-h*.18)*sy))
+-            gray = source.crop(box).convert("L")
+-            label, word_views = inspect_label(gray)
+-            if label is None:
+-                continue
+-            point = ((left+right)/(2*small.width),(top+bottom)/(2*small.height))
+-            printed.append((gray, label, point))
+-            if label == "":
+-                unresolved |= not rules_out_words(word_views, requested)
+-                continue
+-            compatible, supported = label_match(label, requested)
+-            possible += int(compatible)
+-            if supported:
+-                hits.append(point)
++    for (left, top, right, bottom), gray in zip(faces, label_regions(jpeg, small.size, faces), strict=True):
++        label, word_views = inspect_label(gray)
++        if label is None:
++            continue
++        point = ((left+right)/(2*small.width),(top+bottom)/(2*small.height))
++        printed.append((gray, label, point))
++        if label == "":
++            unresolved |= not rules_out_words(word_views, requested)
++            continue
++        compatible, supported = label_match(label, requested)
++        possible += int(compatible)
++        if supported:
++            hits.append(point)
+--- a/jpeg_rows.py
++++ b/jpeg_rows.py
+@@ -65,0 +66,6 @@
++    regions = getattr(library, 'sdcp_jpeg_regions_v1', None)
++    if regions is not None:
++        regions.argtypes = [ctypes.c_char_p, ctypes.c_size_t, ctypes.c_uint, ctypes.c_uint,
++                            ctypes.POINTER(ctypes.c_uint), ctypes.c_uint, ctypes.c_void_p, ctypes.c_size_t]
++        regions.restype = ctypes.c_int
++    decode.regions = regions
+@@ -88,0 +95,37 @@
++
++
++def read_regions(jpeg, width, height, boxes):
++    """Read bounded full-resolution RGB crops together, in the caller's order."""
++    if not _supported_image(jpeg, width, height, 1) or not isinstance(boxes, (list, tuple)) or not 1 <= len(boxes) <= 16:
++        return None
++    sizes = []
++    coordinates = []
++    for box in boxes:
++        if not isinstance(box, (list, tuple)) or len(box) != 4 or any(type(value) is not int for value in box):
++            return None
++        left, top, right, bottom = box
++        if not (0 <= left < right <= width and 0 <= top < bottom <= height):
++            return None
++        sizes.append((right - left, bottom - top))
++        coordinates.extend(box)
++    pixels = sum(w*h for w, h in sizes)
++    if pixels > 1024*1024:
++        return None
++    decoder = _decoder()
++    if decoder is None or decoder.regions is None:
++        return None
++    try:
++        storage = ctypes.create_string_buffer(3*pixels)
++    except MemoryError:
++        return None
++    bounds = (ctypes.c_uint * len(coordinates))(*coordinates)
++    if not decoder.regions(jpeg, len(jpeg), width, height, bounds, len(boxes), storage, len(storage)):
++        return None
++    data = memoryview(storage).cast("B")
++    offset = 0
++    crops = []
++    for w, h in sizes:
++        end = offset + 3*w*h
++        crops.append(Image.frombytes("RGB", (w, h), data[offset:end]))
++        offset = end
++    return crops
+--- a/jpeg_rows.c
++++ b/jpeg_rows.c
+@@ -354,0 +355,67 @@
++
++/* Copy full-resolution label regions into caller order from a single JPEG pass.
++ * Only the current RGB scanline and the requested output pixels are retained. */
++enum { MAX_LABEL_BOXES = 16, MAX_LABEL_PIXELS = 1024 * 1024 };
++
++static int copy_regions(struct jpeg_decompress_struct *codec, const unsigned char *jpeg,
++                        size_t bytes, unsigned width, unsigned height, const unsigned *boxes,
++                        unsigned count, const size_t *offsets, unsigned char *out) {
++    if (!start_rgb(codec, jpeg, bytes, width, height, 1)) return 0;
++    unsigned char scratch[4096 * 3];
++    while (codec->output_scanline < height) {
++        unsigned y = codec->output_scanline;
++        unsigned next = height;
++        for (unsigned i = 0; i < count; i++) {
++            const unsigned *box = boxes + 4*i;
++            if (y >= box[3]) continue;
++            if (box[1] <= y) {
++                next = y;
++                break;
++            }
++            if (box[1] < next) next = box[1];
++        }
++        if (next == height) break;
++        if (next != y) {
++            if (!advance_to(codec, next, 16, scratch)) return 0;
++            continue;
++        }
++        JSAMPROW row = scratch;
++        if (jpeg_read_scanlines(codec, &row, 1) != 1) return 0;
++        for (unsigned i = 0; i < count; i++) {
++            const unsigned *box = boxes + 4*i;
++            if (box[1] <= y && y < box[3]) {
++                size_t stride = (box[2] - box[0]) * 3;
++                memcpy(out + offsets[i] + (y - box[1]) * stride, scratch + box[0]*3, stride);
++            }
++        }
++    }
++    return finish_rgb(codec, scratch);
++}
++
++int sdcp_jpeg_regions_v1(const unsigned char *jpeg, size_t bytes, unsigned width, unsigned height,
++                         const unsigned *boxes, unsigned count, unsigned char *out, size_t capacity) {
++    if (!complete_jpeg(jpeg, bytes) || !width || width > 4096 || !height || height > 4096 ||
++        !boxes || !count || count > MAX_LABEL_BOXES || !out) return 0;
++    size_t offsets[MAX_LABEL_BOXES], total = 0;
++    for (unsigned i = 0; i < count; i++) {
++        const unsigned *b = boxes + 4*i;
++        if (b[0] >= b[2] || b[2] > width || b[1] >= b[3] || b[3] > height) return 0;
++        offsets[i] = 3 * total;
++        total += (size_t)(b[2] - b[0]) * (b[3] - b[1]);
++    }
++    if (total > MAX_LABEL_PIXELS || capacity != 3*total) return 0;
++    struct reader *reader = calloc(1, sizeof(*reader));
++    if (!reader) return 0;
++    reader->codec.err = jpeg_std_error(&reader->errors.standard);
++    reader->errors.standard.error_exit = fail;
++    reader->errors.standard.emit_message = message;
++    int result = 0;
++    if (setjmp(reader->errors.recover) == 0) {
++        jpeg_create_decompress(&reader->codec);
++        result = copy_regions(&reader->codec, jpeg, bytes, width, height, boxes, count, offsets, out);
++    }
++    jpeg_destroy_decompress(&reader->codec);
++    free(reader);
++    return result;
++}
++

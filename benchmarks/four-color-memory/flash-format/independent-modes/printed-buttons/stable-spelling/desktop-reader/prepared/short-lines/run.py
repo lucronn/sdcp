@@ -69,9 +69,13 @@ if __name__ == "__main__":
     native.add_argument("mode", choices=["stock","readings","repeat-a","repeat-b","repeat-c", *contest_check.CASES])
     native.add_argument("root", type=Path)
     for command in (local,native):
-        command.add_argument("--paired-views", action="store_true")
+        versions = command.add_mutually_exclusive_group()
+        versions.add_argument("--paired-views", action="store_true")
+        versions.add_argument("--label-regions", action="store_true")
     args = cli.parse_args()
     study = HERE / "paired-views" if args.paired_views else HERE
+    if args.label_regions:
+        study = HERE / "paired-views/label-regions"
     if args.command == "play":
         play(*(getattr(args, k).resolve() for k in ("root","kit","previous","trial","output")), offline=args.offline, study=study)
     else:
