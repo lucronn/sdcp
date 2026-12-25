@@ -1,0 +1,35 @@
+--- a/agent.py
++++ b/agent.py
+@@ -5088,0 +5089,18 @@
++_SPOKEN_DIRECTION = re.compile(
++    r"""(?<!\w)(?:(?:press|tap|use|hit)\s+)?(?:the\s+)?(?P<quote>['"]?)(?P<key>[a-z0-9])(?P=quote)(?:\s+key)?"""
++    r"\s+(?:to\s+(?:go|move|step|walk|slide)|takes\s+you)\s+(?P<direction>right|down|left|up)\b"
++)
++
++
++def _listed_pair(field):
++    phrase = _SPOKEN_DIRECTION.fullmatch(field)
++    if phrase:
++        return phrase["direction"], phrase["key"]
++    pair = _DIRECTION_PAIR.fullmatch(field)
++    if not pair:
++        return None
++    first, parenthesized, bare = pair.groups()
++    second = parenthesized or bare
++    return (first, second) if first in DIRECTION_WORDS else (second, first)
++
++
+@@ -5095 +5113 @@
+-        parts = re.split(r'\s*(?::|\busing\b|\bwith\b)\s*', sentence, maxsplit=1)
++        parts = re.split(r'\s*(?::|,|\bby pressing\b|\busing\b|\bwith\b)\s*', sentence, maxsplit=1)
+@@ -5104 +5122 @@
+-        if not _DIRECTION_PAIR.search(legend):
++        if not (_DIRECTION_PAIR.search(legend) or _SPOKEN_DIRECTION.search(legend)):
+@@ -5109 +5127 @@
+-            pair = _DIRECTION_PAIR.fullmatch(field)
++            pair = _listed_pair(field)
+@@ -5112,3 +5130 @@
+-            first, parenthesized, bare = pair.groups()
+-            second = parenthesized or bare
+-            direction, key = (first, second) if first in DIRECTION_WORDS else (second, first)
++            direction, key = pair

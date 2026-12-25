@@ -33,7 +33,7 @@ def briefs():
         yield "invalid", brief, None, name
 
 
-def measure(game, package, kit, output):
+def measure(game, package, kit, output, *, extended=False):
     sys.path[:0] = [str(kit), str(package/"installed")]
     from kaggle_evaluation.gga_gateway import _parse_action
     report = {"rows":[]}
@@ -54,14 +54,20 @@ def measure(game, package, kit, output):
         assert direction in DIRECTIONS
         report.update(notebook=identity, frame=first["frame"], picture=first["image_sha256"],
                       original_request=context["wire_sha256"], reference=reference)
-        for style, brief, mapping, order in briefs():
+        from itertools import chain
+        from runpy import run_path
+        variants = briefs()
+        if extended:
+            extra = run_path(str(BENCH / "worded-game-starts/direction-bindings/sentences/more_briefs.py"))
+            variants = chain(variants, extra["additional"]())
+        for style, brief, mapping, order in variants:
             expected = ["press_key", {"key":mapping[direction]}] if mapping else ["skip", {}]
             actual = send(brief)
             report["rows"].append(dict(style=style, permutation=order, controls=brief,
                                        expected=expected, actual=actual, correct=actual==expected))
         assert send(ARROWS) == reference
     report["outcomes"] = {}
-    for style in ("equals", "parentheses", "for", "sentences", "invalid"):
+    for style in sorted({r["style"] for r in report["rows"]}):
         sample = [r for r in report["rows"] if r["style"]==style]
         report["outcomes"][style] = {"total":len(sample),"matched":sum(r["correct"] for r in sample)}
     (output/"results.json").write_text(json.dumps(report,indent=2)+"\n")
@@ -69,4 +75,10 @@ def measure(game, package, kit, output):
 
 
 if __name__ == "__main__":
-    measure(*(Path(arg).resolve() for arg in sys.argv[1:]))
+    from argparse import ArgumentParser
+    cli = ArgumentParser(description=__doc__)
+    for name in ("game", "package", "kit", "output"):
+        cli.add_argument(name, type=Path)
+    cli.add_argument("--extended", action="store_true")
+    args = cli.parse_args()
+    measure(args.game.resolve(), args.package.resolve(), args.kit.resolve(), args.output.resolve(), extended=args.extended)

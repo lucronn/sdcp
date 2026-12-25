@@ -24,6 +24,14 @@ CASES = {
 }
 
 
+SENTENCES = {
+    "arrows": CASES["arrows"],
+    "numbers": "To slide the tiles, press H to go left, press L to go right, press K to go up and press J to go down.",
+    "walk": "To walk one square, tap the W key to step up, tap the D key to step right, tap the A key to step left and tap the S key to step down.",
+    "reverse": "To walk one square, A takes you right, W takes you down, S takes you up and D takes you left.",
+}
+
+
 def read(path):
     return json.loads(path.read_bytes())
 
@@ -32,7 +40,7 @@ def put(path, value):
     path.write_text(json.dumps(value, indent=2) + "\n")
 
 
-def install(kit, case, assets=None):
+def install(kit, case, assets=None, *, sentences=False):
     numbers = case in NUMBER_CASES
     if numbers:
         fixture = read(BENCH / "animated-number-merge/fixture.json")
@@ -70,16 +78,17 @@ def install(kit, case, assets=None):
         path.parent.mkdir(exist_ok=True, parents=True)
         path.write_bytes(contents)
     game, = registry["games"]
-    registry["games"][game]["controls"] = CASES[case]
+    registry["games"][game]["controls"] = (SENTENCES if sentences else CASES)[case]
     put(kit / "games.json", registry)
     return game
 
 
-def run(root, case, role, local=None):
+def run(root, case, role, local=None, *, sentences=False):
     folder = root / (case + "-" + role)
     folder.mkdir(parents=True)
     package = folder / "package"
-    pin = read((PARENT if role == "previous" else HERE) / "release.json")
+    trial = HERE / "sentences" if sentences else HERE
+    pin = read((PARENT if role == "previous" else trial) / "release.json")
     if local:
         source, kit, assets = local
         from shutil import copytree
@@ -92,7 +101,7 @@ def run(root, case, role, local=None):
         book, modules, assets = package / "sdcp-contest.ipynb", package / "source", None
     kit = package / "kit"
     assert sha256(book.read_bytes()).hexdigest() == pin["notebook"]
-    game = install(kit, case, assets)
+    game = install(kit, case, assets, sentences=sentences)
     seconds = 30 if case in NUMBER_CASES else 45
     with (folder / "game.log").open("w") as log:
         subprocess.run([sys.executable, BENCH / "unfamiliar-paddle/play.py", modules, kit, book,
@@ -105,7 +114,8 @@ def run(root, case, role, local=None):
         for name in ("turns.jsonl","pictures","pictures.json","camera-requests.jsonl","practice.json",
                      "submission.parquet","gga_run_details.json"):
             bundle.add(camera/name, arcname=name)
-    subprocess.run([sys.executable, HERE / "score_game.py", camera, out, case, pin["notebook"], kit], check=True)
+    subprocess.run([sys.executable, HERE / "score_game.py", camera, out, case, pin["notebook"], kit,
+                    "sentences" if sentences else "legends"], check=True)
 
 
 if __name__ == "__main__":
@@ -114,5 +124,7 @@ if __name__ == "__main__":
     parser.add_argument("case", choices=CASES)
     parser.add_argument("role", choices=("previous", "trial"))
     parser.add_argument("--local", type=Path, nargs=3, metavar=("PACKAGE", "PUBLIC_KIT", "GAME_ASSETS"))
+    parser.add_argument("--sentences", action="store_true")
     args = parser.parse_args()
-    run(args.root.resolve(), args.case, args.role, [p.resolve() for p in args.local] if args.local else None)
+    run(args.root.resolve(), args.case, args.role, [p.resolve() for p in args.local] if args.local else None,
+        sentences=args.sentences)

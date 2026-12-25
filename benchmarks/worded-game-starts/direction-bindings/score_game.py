@@ -8,7 +8,7 @@ import sys
 
 from PIL import Image
 import polars as pl
-from play import BENCH, CASES, NUMBER_CASES, DATE, read, put
+from play import BENCH, CASES, SENTENCES, NUMBER_CASES, DATE, read, put
 
 # The referee knows the fixture's physical keys. Neither these tables nor the scorer enter the notebook.
 KEYS = {"arrows":{"Arrow"+d:d for d in ("Left","Right","Up","Down")},
@@ -17,7 +17,7 @@ KEYS = {"arrows":{"Arrow"+d:d for d in ("Left","Right","Up","Down")},
         "reverse":{"a":"Right","w":"Down","d":"Left","s":"Up"}}
 
 
-def measure(game, out, case, notebook, kit):
+def measure(game, out, case, notebook, kit, wording):
     sys.path.insert(0, str(kit))
     check = run_path(str(BENCH / "animated-number-merge/check.py"))
     practice = read(game/"practice.json")
@@ -30,7 +30,7 @@ def measure(game, out, case, notebook, kit):
     seconds = 30 if case in NUMBER_CASES else 45
     assert practice["game_s"] == seconds and practice["practice_date"] == DATE
     assert practice["notebook_sha256"] == notebook and practice["steps"] == len(raw) == len(pictures)
-    assert pictures[0]["info"]["controls"] == CASES[case]
+    assert pictures[0]["info"]["controls"] == (SENTENCES if wording=="sentences" else CASES)[case]
     frames = [r["frame"] for r in raw]
     assert frames == sorted(set(frames))
     missing = sorted(set(range(4,seconds * 20,4)) - set(frames))
@@ -50,7 +50,7 @@ def measure(game, out, case, notebook, kit):
     first = next((r for r in timeline if r["key"]), None)
     confirmed = [a["frame"] for a,b in zip(raw,raw[1:]) if a["tool"]=="press_key" and
                  a["frame"]+4 == b["frame"] and check["confirmed"](b["previous"],"press_key",b["frame"])]
-    result = dict(notebook=notebook, seed=practice["seed"], seconds=seconds, replies=len(raw), missing=missing,
+    result = dict(controls=pictures[0]["info"]["controls"], notebook=notebook, seed=practice["seed"], seconds=seconds, replies=len(raw), missing=missing,
                   opening=timeline[0]["picture"], first_control=first, keys=dict(counts), tools=dict(terms),
                   confirmed_keys=len(confirmed), errors={k:practice[k] for k in ("refused","agent_errors","dropped")},
                   gateway_row=score_row)
@@ -96,5 +96,5 @@ def measure(game, out, case, notebook, kit):
 
 
 if __name__ == "__main__":
-    game, out, case, notebook, kit = sys.argv[1:]
-    print(measure(Path(game),Path(out),case,notebook,Path(kit)))
+    game, out, case, notebook, kit, wording = sys.argv[1:]
+    print(measure(Path(game),Path(out),case,notebook,Path(kit),wording))

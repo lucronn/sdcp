@@ -6,7 +6,7 @@ on:
         description: Which frozen games to run
         type: choice
         default: all
-        options: [all, tiles]
+        options: [all, tiles, sentences]
 permissions:
   contents: read
 jobs:
@@ -58,12 +58,15 @@ jobs:
       - name: Play the frozen public notebook
         env:
           CASE: ${{ matrix.test }}
+          SUITE: ${{ inputs.suite }}
         run: |
           study=benchmarks/worded-game-starts/direction-bindings
+          args=()
+          if [[ "$SUITE" == sentences ]]; then args+=(--sentences); fi
           if [[ "$CASE" == stock ]]; then
-            python -u "$study/stock.py" "$RUNNER_TEMP/named"
+            python -u "$study/stock.py" "$RUNNER_TEMP/named" "${args[@]}"
           else
-            python -u "$study/play.py" "$RUNNER_TEMP/named" "${CASE%-*}" "${CASE#*-}"
+            python -u "$study/play.py" "$RUNNER_TEMP/named" "${CASE%-*}" "${CASE#*-}" "${args[@]}"
           fi
       - uses: actions/upload-artifact@v6
         if: always()
