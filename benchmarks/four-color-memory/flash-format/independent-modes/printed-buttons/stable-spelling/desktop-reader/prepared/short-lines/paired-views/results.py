@@ -39,7 +39,8 @@ def results():
     checks["unique_and_duplicate_controls"]=game["same_opening_click"] and game["duplicate_withheld"]
     return dict(notebook=package["notebook"],installed_tests=package["installed_tests"],checks=checks,
                 practice_status="experimental" if not checks["complete_timed_games"] else "requires full boundary check",
-                ubuntu_complete_games=game["complete_games"],
+                ubuntu_complete_games=game["complete_games"],ubuntu_six_round_games=game["six_round_games"],
+                ubuntu_full_camera=game["all_pictures"],
                 public_download_rounds={k:v["rounds"] for k,v in actual.items()},
                 boundary_replay="not run for this release")
 

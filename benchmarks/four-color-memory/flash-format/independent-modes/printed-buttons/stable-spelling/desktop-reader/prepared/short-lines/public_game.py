@@ -18,7 +18,7 @@ def play(root, previous, candidate, kit, offline, output, *, study=HERE):
     cases = TRIAL["contest_check"].CASES
     games.run(root,kit,previous,candidate,offline,only="serif",fixtures=cases,builds=pins,
               prepare_board=TRIAL["contest_check"].typography)
-    games.score(root,output,only="serif",fixtures=cases,builds=pins,headings=games.read(optics/"headings.json"))
+    games.score(root,output,only="serif",fixtures=cases,builds=pins,headings=games.read(optics/"headings.json"),kit=kit)
 
 
 if __name__=="__main__":

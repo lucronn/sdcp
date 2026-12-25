@@ -11,6 +11,7 @@ from stage import CASES, GOAL, HERE, controls_for
 
 sys.path.insert(0, str(HERE.parents[1] / "one-new-light"))
 from score import expected_ticks, read, read_game
+sys.path.insert(0,str(HERE.parents[2]/"unfamiliar-paddle"))
 
 FRESH = ("easy","hard","wide-easy","wide-hard")
 NAMES = ("red","green","yellow","blue")
@@ -104,8 +105,8 @@ def inventory(folders, target):
     return sorted(found)
 
 
-def audit(folder,case,role,labels,builds,*,seconds=30):
-    frames,turns,practice=read_game(folder,GOAL,controls_for(case),seconds=seconds)
+def audit(folder,case,role,labels,builds,*,seconds=30,verified_frames=None):
+    frames,turns,practice=read_game(folder,GOAL,controls_for(case),seconds=seconds,verified_frames=verified_frames)
     assert practice["notebook_sha256"]==builds[role]["notebook"]
     photos=folder/"pictures"
     unique=list(dict.fromkeys(k for _,k in frames))
@@ -201,21 +202,57 @@ def audit(folder,case,role,labels,builds,*,seconds=30):
                 completed=sum(r["completed"] for r in rounds),rounds=rounds)
 
 
-def registered_case(folder, case, role, labels, builds, *, seconds=30):
+def contains_history(index):
+    with index.open("rb") as stream:
+        return any(json.loads(line)["history"] for line in stream)
+
+
+def registered_case(folder, case, role, labels, builds, *, seconds=30, serialize=None):
     packets = read(folder/"pictures.json")
     actual = [round(seconds*20) for packet in packets for seconds, _ in packet["recent"]]
     ticks = [packet["frame"] for packet in packets]
     expected_frames,expected_turns=expected_ticks(seconds)
-    if actual == expected_frames and ticks == expected_turns:
+    complete_recent = actual == expected_frames and ticks == expected_turns
+    index = folder/"camera-requests.jsonl"
+    if complete_recent and (not index.is_file() or serialize is None and not contains_history(index)):
         return audit(folder,case,role,labels,builds,seconds=seconds)
     practice = read(folder/"practice.json")
     assert practice["notebook_sha256"] == builds[role]["notebook"]
     opening = packets[0]["recent"][0][1]
     assert sha256((folder/"pictures"/(opening+".jpg")).read_bytes()).hexdigest() == opening
-    return dict(seed=practice["seed"],opening=opening,frames=len(actual),decisions=len(ticks),
-                missing_frames=sorted(set(expected_frames)-set(actual)),
-                missing_decisions=sorted(set(expected_turns)-set(ticks)),
-                completed=None,rounds=[],reason="Incomplete camera or decision sequence")
+    missing_turns = sorted(set(expected_turns)-set(ticks))
+    recent_missing = sorted(set(expected_frames)-set(actual))
+    receipt = dict(seed=practice["seed"],opening=opening,frames=len(set(actual)),decisions=len(ticks),
+                   unverified_frames=recent_missing,recent_frames=len(set(actual)),missing_decisions=missing_turns,completed=None,rounds=[],
+                   reason="Incomplete recent camera; original history unavailable")
+    if not index.is_file():
+        return receipt
+    if serialize is None:
+        try:
+            from kaggle_evaluation.core.relay import Client
+        except ModuleNotFoundError as exc:
+            if exc.name != "kaggle_evaluation":
+                raise
+            receipt["reason"] = "Original history present; supply the organizer kit on PYTHONPATH to verify it"
+            return receipt
+        serialize = Client().serialize_request
+    from camera_replay import verified_pictures
+    seen = verified_pictures(folder, 20, serialize)
+    if not set(seen).issubset(expected_frames):
+        raise ValueError("Delivered picture is outside the registered camera window")
+    missing = sorted(set(expected_frames)-seen.keys())
+    supplied = [dict(frame=t,received=seen[t]["received"],jpeg=seen[t]["jpeg"])
+                for t in recent_missing if t in seen]
+    coverage = dict(recent_frames=len(set(actual)),history_only=supplied,missing_frames=missing,
+                    missing_decisions=missing_turns,verified_requests=len(ticks))
+    if missing:
+        receipt.pop("unverified_frames")
+        return receipt | coverage | {"frames":len(seen),"reason":"Verified history and recent strips leave missing pictures"}
+    if complete_recent:
+        return audit(folder,case,role,labels,builds,seconds=seconds)
+    scored = audit(folder,case,role,labels,builds,seconds=seconds,
+                   verified_frames=[(tick,row["jpeg"]) for tick,row in seen.items()])
+    return scored | coverage
 
 
 def report(root, include_clipped=True):

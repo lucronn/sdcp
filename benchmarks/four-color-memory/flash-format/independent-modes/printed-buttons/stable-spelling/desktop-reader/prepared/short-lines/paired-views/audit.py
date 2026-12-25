@@ -10,7 +10,8 @@ from tempfile import TemporaryDirectory
 
 HERE = Path(__file__).resolve().parent
 RUN = run_path(str(HERE.parent/"run.py"))
-summarize = run_path(str(HERE.parent/"rematches.py"))["summarize"]
+rematches = run_path(str(HERE.parent/"rematches.py"))
+summarize = rematches["summarize"]
 read = RUN["games"].read
 ROLES = ("previous","trial")
 MODES = ("serif","repeat-a","repeat-b","repeat-c","serif-duplicate")
@@ -36,7 +37,7 @@ def audit(archives):
                 folder = root/case/role
                 for picture in (folder/"pictures").glob("*.jpg"):
                     assert picture.stem==sha256(picture.read_bytes()).hexdigest()
-                assert scores[role]==read(archives/(mode+"-games.json"))[case][role]
+                rematches["check_original"](scores[role],read(archives/(mode+"-games.json"))[case][role])
             pair = {r:dict(**summarize(scores[r], root/case/r),clicks=scores[r]["clicks"],
                            decisions=scores[r]["decisions"]) for r in ROLES}
             assert scores["previous"]["opening"]==scores["trial"]["opening"]
@@ -51,6 +52,8 @@ def audit(archives):
     return dict(pairs=rows,complete_games=counts,median_first_ms=latency,duplicate_withheld=duplicate,
                 same_opening_click=all(p["previous"]["first_control"]==p["trial"]["first_control"]=="click"
                         and p["previous"]["first_point"]==p["trial"]["first_point"] for p in rows[:4]),
+                all_pictures={role:sum(r[role]["pictures"]==596 for r in rows[:4]) for role in ROLES},
+                six_round_games={role:sum(r[role]["rounds"]==6 for r in rows[:4]) for role in ROLES},
                 reading_checks=agree,ubuntu_timing_pass=measures["ubuntu"]["reduction"]>=.20,
                 game_check=counts["trial"]>=3 and counts["trial"]>counts["previous"] and duplicate)
 

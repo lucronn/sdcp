@@ -1,4 +1,4 @@
-"""Show both original Ubuntu cameras and their first missing or received packet."""
+"""Show both original Ubuntu cameras and their capture and delivery of frame 8."""
 from functools import lru_cache
 from hashlib import sha256
 from pathlib import Path
@@ -22,13 +22,22 @@ def picture(path, size):
         return im.convert("RGB").resize(size,Image.Resampling.LANCZOS)
 
 
+def delivered(folder):
+    bench=next(p for p in HERE.parents if p.name=="benchmarks")
+    sys.path.insert(0,str(bench/"unfamiliar-paddle"))
+    from camera_replay import verified_pictures
+    from kaggle_evaluation.core.relay import Client
+    return verified_pictures(folder,20,Client().serialize_request)
+
+
 def render(root, output):
     pair = read(HERE/"ubuntu-games.json")["serif"]
     previous, trial = (pair[r] for r in ROLES)
     assert previous["seed"]==trial["seed"] and previous["opening"]==trial["opening"]
-    assert previous["camera"]["missing_frames"]==[5,6,7,8] and previous["rounds"] is None
+    assert previous["camera"]["missing_decisions"]==[8] and previous["rounds"]==6
     assert trial["pictures"]==596 and trial["rounds"]>=3
-    feeds = {role:index(root/role) for role in ROLES}
+    feeds = {role:delivered(root/role) for role in ROLES}
+    assert all(sorted(feed)==list(range(1,597)) for feed in feeds.values())
     replies = {role:round(pair[role]["first_reply_ms"]) for role in ROLES}
     output.parent.mkdir(parents=True,exist_ok=True)
     cmd = ["ffmpeg","-y","-loglevel","error","-f","rawvideo","-pix_fmt","rgb24","-s","1120x632",
@@ -45,7 +54,7 @@ def render(root, output):
                 text(draw,(38,83),"Ubuntu  ·  both notebooks received frame 4",24,color=GRAY)
             elif seconds<7.5:
                 tick=8
-                text(draw,(36,19),"The next camera update",42,True)
+                text(draw,(36,19),"When did picture 8 arrive?",42,True)
                 text(draw,(38,83),"Frame 8  ·  0.40 seconds on the game clock",24,color=GRAY)
             else:
                 tick=min(596,490+int((seconds-7.5)*20))
@@ -54,17 +63,13 @@ def render(root, output):
             for i,role in enumerate(ROLES):
                 x=28+554*i
                 text(draw,(x,143),("Default English reader","One-thread English reader")[i],26,True)
-                if tick in feeds[role]:
-                    path=root/role/"pictures"/(feeds[role][tick]+".jpg")
-                    frame.paste(picture(path,(510,330)),(x,191))
-                else:
-                    draw.rectangle((x,191,x+509,520),fill="#e5e3dc")
-                    text(draw,(x+37,320),"No picture received",29,True,color=GRAY)
-                    text(draw,(x+37,377),"Frames 5–8 are missing.",22,color=GRAY)
+                captured=feeds[role][tick]
+                path=root/role/"pictures"/(captured["jpeg"]+".jpg")
+                frame.paste(picture(path,(510,330)),(x,191))
                 if seconds<3.5:
                     caption=f"Opening reply in {replies[role]} ms"
                 elif seconds<7.5:
-                    caption=("Next decision on frame 12","Next decision on frame 8")[i]
+                    caption=f"Picture 8 arrived on decision {captured['received']}"
                 else:
                     caption=f"{pair[role]['pictures']} of 596 pictures received"
                 text(draw,(x,545),caption,24,True,color=GREEN if i else INK)

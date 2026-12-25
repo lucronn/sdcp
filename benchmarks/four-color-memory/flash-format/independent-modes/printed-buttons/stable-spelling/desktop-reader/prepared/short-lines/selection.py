@@ -49,7 +49,8 @@ def selection():
                                          for r in downloads.values()))
     return dict(notebook=package["notebook"], eligible=all(gates.values()), checks=gates,
                 isolated_latency_target_met=ubuntu["checks"]["twenty_percent_faster"],
-                public_rounds=[old["rounds"],new["rounds"]], complete_linux_games=paired["complete_games"])
+                public_rounds=[old["rounds"],new["rounds"]], complete_linux_games=paired["complete_games"],
+                linux_six_round_games=paired["six_round_games"],linux_full_camera=paired["all_pictures"])
 
 
 if __name__=="__main__":

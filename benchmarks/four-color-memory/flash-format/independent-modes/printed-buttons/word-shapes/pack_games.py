@@ -27,18 +27,27 @@ def pack(root,output,cases):
                     os.link(jpeg,target/"pictures"/jpeg.name)
         run_path(str(BENCH/"mixed-practice-roster/evidence.py"))["archive"](groups,output)
     frames={}
+    recent_frames={}
     with tarfile.open(output) as archived:
         for case in cases:
             for role in ("previous","trial"):
                 prefix=f"{case}/{role}/"
                 packets=json.load(archived.extractfile(prefix+"pictures.json"))
-                keys={k for row in packets for _,k in row["recent"]}
+                contexts=[json.loads(line) for line in archived.extractfile(prefix+"camera-requests.jsonl")]
+                timeline={}
+                for packet,context in zip(packets,contexts,strict=True):
+                    assert packet["frame"]==context["frame"]
+                    for seconds,key in (*context["history"],*packet["recent"]):
+                        if timeline.setdefault(seconds,key)!=key:
+                            raise ValueError(f"Conflicting camera images at {seconds} s")
+                keys=set(timeline.values())
                 for key in keys:
                     assert sha256(archived.extractfile(prefix+"pictures/"+key+".jpg").read()).hexdigest()==key
                 for f in FIELDS:
                     assert archived.extractfile(prefix+f).read()==(root/case/role/f).read_bytes()
-                frames[prefix]=sum(len(p["recent"]) for p in packets)
-    return dict(frames=frames,bytes=output.stat().st_size,sha256=sha256(output.read_bytes()).hexdigest())
+                frames[prefix]=len(timeline)
+                recent_frames[prefix]=sum(len(p["recent"]) for p in packets)
+    return dict(frames=frames,recent_frames=recent_frames,bytes=output.stat().st_size,sha256=sha256(output.read_bytes()).hexdigest())
 
 
 if __name__=="__main__":

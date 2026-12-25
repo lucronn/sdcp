@@ -91,7 +91,15 @@ def run(root, kit, previous, trial, offline, *, followup=False, per_word=False, 
             print(case,role,flush=True)
 
 
-def score(root, output, *, followup=False, per_word=False, only=None, fixtures=None, builds=None, headings=None):
+def score(root, output, *, followup=False, per_word=False, only=None, fixtures=None, builds=None, headings=None, kit=None):
+    serialize = None
+    if kit is not None:
+        sys.path.insert(0,str(kit.resolve()))
+        try:
+            from kaggle_evaluation.core.relay import Client
+        finally:
+            sys.path.pop(0)
+        serialize = Client().serialize_request
     titles = labels() | read(REFERENCE.parents[1]/"headings.json") | read(SELECTED.parent/"headings.json") | read(REFERENCE/"full-headings.json")
     if per_word:
         titles.update(read(HERE/"other-button/per-word/scoring-headings.json"))
@@ -114,7 +122,7 @@ def score(root, output, *, followup=False, per_word=False, only=None, fixtures=N
             # The oracle knows which visible label the fixture placed on each side.
             # Its existing menu boxes and flash/echo checks operate on camera pixels.
             with patch.object(audit_camera,"controls_for",return_value=controls):
-                score = audit_camera.registered_case(folder,"easy",role,titles,pins)
+                score = audit_camera.registered_case(folder,"easy",role,titles,pins,serialize=serialize)
             turns = [json.loads(s) for s in (folder/"turns.jsonl").read_bytes().splitlines()]
             practice = read(folder/"practice.json")
             roles[role] = dict(rounds=score["completed"],decisions=score["decisions"],pictures=score["frames"],

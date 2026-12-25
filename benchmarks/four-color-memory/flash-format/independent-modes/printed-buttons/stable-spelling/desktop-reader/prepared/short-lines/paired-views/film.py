@@ -70,7 +70,7 @@ def render(archive_root, movie, poster):
         opening=im.convert("RGB")
         full=opening.resize((510,331),Image.Resampling.LANCZOS)
         labels=opening.crop((542,307,970,384)).resize((514,92),Image.Resampling.LANCZOS)
-    feeds={r:index(archive_root/"serif"/r) for r in ("previous","trial")}
+    feeds={r:COMMON["delivered"](archive_root/"serif"/r) for r in ("previous","trial")}
     movie.parent.mkdir(parents=True,exist_ok=True)
     snapshot=Image.new("RGB",SIZE,PAPER)
     intervals(snapshot,pair,1)
@@ -102,14 +102,12 @@ def render(archive_root, movie, poster):
                     x=35+i*554
                     title=("Serial reads","Paired reads")[i]
                     text(draw,(x,140),title,26,True)
-                    if tick in feeds[role]:
-                        path=archive_root/"serif"/role/"pictures"/(feeds[role][tick]+".jpg")
-                        frame.paste(picture(path,(501,325)),(x,193))
-                    else:
-                        draw.rectangle((x,193,x+500,517),fill="#e8e6e2")
-                        text(draw,(x+42,334),"Camera update missing",25,True,color=GRAY)
-                    count=result["complete_games"][role]
-                    text(draw,(x,546),f"{count} of 4 games kept all 596 pictures",22,True)
+                    capture=feeds[role][tick]
+                    path=archive_root/"serif"/role/"pictures"/(capture["jpeg"]+".jpg")
+                    frame.paste(picture(path,(501,325)),(x,193))
+                    summary=(f"Picture 8 arrived on decision {capture['received']}" if tick==8 else
+                             f"{result['six_round_games'][role]} of 4 games reached six rounds")
+                    text(draw,(x,546),summary,22,True)
             encoder.stdin.write(frame.tobytes())
         encoder.stdin.close()
         if encoder.wait():

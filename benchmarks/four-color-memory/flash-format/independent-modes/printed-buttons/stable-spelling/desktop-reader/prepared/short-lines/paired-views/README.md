@@ -1,6 +1,6 @@
 # Read the button before the first flash
 
-The camera keeps running while the player reads the opening menu. If the first reply takes too long, the organizer can skip the next camera update. In the older notebook, one English reader checked each button at ordinary and higher contrast, one view after the other. The new notebook gives the second view its own reader. SDCP still checks the other button for a duplicate before clicking.
+The camera keeps running while the player reads the opening menu. If the first reply takes too long, the organizer can skip the next decision and forward older pictures in the following request. In the older notebook, one English reader checked each button at ordinary and higher contrast, one view after the other. The new notebook gives the second view its own reader. SDCP still checks the other button for a duplicate before clicking.
 
 The green and blue bars in the film show the actual native read intervals. The menus, camera updates, and clicks came from the organizer. The last scene uses the first registered Ubuntu game pair. [Watch the 15-second trace and replay](https://lucronn.github.io/sdcp/#replay-f5f585fae4b8b27c) · [Download the notebook, source and original games](https://github.com/lucronn/sdcp/releases/tag/paired-menu-views)
 
@@ -26,16 +26,16 @@ The native calls overlapped for a median of 19.5 ms on Ubuntu. Across the separa
 
 ## Four Ubuntu games per player
 
-Each row used its own Ubuntu VM. Within a row the notebooks played the same seed with the same opening. A complete game required the next decision on frame 8, all 596 camera pictures, all 149 decisions and at least three camera-confirmed rounds. Median first replies were 135 and 116 ms. The serial player met the complete-game requirement 2/4 times and the paired player 2/4 times. Both players received every picture and cleared six rounds in B and C. Both missed frames 5–8 in the initial game and A. The separate duplicate-label game produced 0 and 0 clicks respectively.
+Each row used its own Ubuntu VM. Within a row the notebooks played the same seed with the same opening. A complete game required the next decision on frame 8, all 596 camera pictures, all 149 decisions and at least three camera-confirmed rounds. Median first replies were 135 and 116 ms. The serial player met the complete-game requirement 2/4 times and the paired player 2/4 times. Both players received every picture and cleared six rounds in all four runs. In the initial game and A, their frame-12 requests carried pictures 5–8. The separate duplicate-label game produced 0 and 0 clicks respectively.
 
 | Ubuntu start | Serial read · pictures · rounds | Paired reads · pictures · rounds |
 | --- | --- | --- |
-| serif | 151 ms · 592/596 · rounds unverified | 139 ms · 592/596 · rounds unverified |
-| repeat-a | 149 ms · 592/596 · rounds unverified | 131 ms · 592/596 · rounds unverified |
+| serif | 151 ms · 596/596 · 6 rounds | 139 ms · 596/596 · 6 rounds |
+| repeat-a | 149 ms · 596/596 · 6 rounds | 131 ms · 596/596 · 6 rounds |
 | repeat-b | 122 ms · 596/596 · 6 rounds | 102 ms · 596/596 · 6 rounds |
 | repeat-c | 84 ms · 596/596 · 6 rounds | 71 ms · 596/596 · 6 rounds |
 
-The registered target was at least three complete paired-reader games and more complete games than the serial reader. It missed that target and stays an experimental download. Missing pictures leave the round total unverified. All four current unique games shared the same seed, so the comparison measures timing variation across machines on one opening. [Recomputed outcomes](ubuntu-games.json) · [Clock and machine records](https://github.com/lucronn/sdcp/actions/runs/51714825031) · [Registered thresholds](registration.md)
+The registered target was at least three complete paired-reader games and more complete games than the serial reader. It missed that target and stays an experimental download. The missed decision is recorded separately from picture availability. All four current unique games shared the same seed, so the comparison measures timing variation across machines on one opening. [Recomputed outcomes](ubuntu-games.json) · [Clock and machine records](https://github.com/lucronn/sdcp/actions/runs/51714825031) · [Registered thresholds](registration.md)
 
 On Mac both versions cleared six rounds on the unique menu and withheld every click on the duplicate. An independent, private Kaggle CPU save completed offline with all 30 notebook cells and six compiled helpers. [Mac games](mac-games.json) · [Kaggle save receipt](hosted.json)
 
@@ -45,6 +45,8 @@ The four stock games matched all 596 pictures and all 596 controls per host agai
 
 ## Reproduce
 
-Apply the patch to the pinned serial source and build the notebook with `build.py PARENT_SOURCE KIT OUT`. The test runner in the parent directory accepts `--paired-views`. For the game audit, download the five game archives and `scores.tar.gz` from the release, unpack `scores.tar.gz` beside them, then run `audit.py ARCHIVE_DIR results.json`. To render the film, unpack `serif.tar.gz` into an empty directory and run `film.py EXTRACTED before-the-flash.mp4 trace.png`.
+Apply the patch to the pinned serial source and build the notebook with `build.py PARENT_SOURCE KIT OUT`. The test runner in the parent directory accepts `--paired-views`. For the game audit and timing film, set `PYTHONPATH` to the pinned organizer kit. Download the five game archives and `scores.tar.gz` from the release, unpack `scores.tar.gz` beside them, then run `audit.py ARCHIVE_DIR results.json`. To render the film, unpack `serif.tar.gz` into an empty directory and run `film.py EXTRACTED before-the-flash.mp4 trace.png`.
 
 For the public-download comparison use the parent directory’s `public_game.py` with `--paired-views`. Unpack `public-game.tar.gz` and run `public_film.py EXTRACTED/serif the-renamed-button.mp4` to render both organizer cameras.
+
+[Correction and verification of the organizer’s original request history](https://github.com/lucronn/sdcp/tree/main/benchmarks/four-color-memory/camera-history)

@@ -24,7 +24,7 @@ def play(root, kit, previous, trial, output, case=None, offline=None, trial_firs
     games.run(root, kit, previous, trial, offline, only=case, fixtures=fixtures,
               builds=builds(study), prepare_board=contest_check.typography)
     games.score(root, output, only=case, fixtures=contest_check.CASES, builds=builds(study),
-                headings=games.read(OPTICS / "headings.json"))
+                headings=games.read(OPTICS / "headings.json"), kit=kit)
 
 
 def hosted(mode, root, study=HERE):

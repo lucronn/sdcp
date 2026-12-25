@@ -76,6 +76,33 @@ def camera_turns(folder, steps, serialize):
             yield turn, context, obs, tools, request
 
 
+def verified_pictures(folder, fps, serialize):
+    """Index original capture ticks by the first verified request that delivered them."""
+    packets = read(folder / "pictures.json")
+    frames = {}
+    for packet, (turn, context, obs, _, _) in zip(packets, camera_turns(folder, len(packets), serialize), strict=True):
+        received = turn["frame"]
+        if obs["info"]["fps"] != fps or abs(obs["elapsed_s"]*fps-received) > 1e-6:
+            raise ValueError(f"Camera clock disagrees at decision {received}")
+        if not packet["recent"] or packet["recent"][-1][1] != packet["image"]:
+            raise ValueError(f"Current picture differs from the recent strip at decision {received}")
+        for source, strip in (("history", context["history"]), ("recent", packet["recent"])):
+            last = 0
+            for seconds, key in strip:
+                tick = round(seconds*fps)
+                if abs(seconds*fps-tick)>1e-6 or not last < tick <= received:
+                    raise ValueError(f"Invalid {source} picture clock at decision {received}")
+                last = tick
+                if tick in frames:
+                    if frames[tick]["jpeg"] != key:
+                        raise ValueError(f"Conflicting pictures for frame {tick}")
+                else:
+                    frames[tick] = dict(jpeg=key, received=received, source=source)
+            if source=="recent" and last!=received:
+                raise ValueError(f"Recent strip ends before decision {received}")
+    return dict(sorted(frames.items()))
+
+
 def episodes(root):
     practice = read(root / "practice.json")
     runs = practice.get("episodes", [practice])

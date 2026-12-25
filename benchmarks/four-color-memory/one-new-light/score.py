@@ -24,19 +24,22 @@ def expected_ticks(seconds):
 
 
 def read_game(folder, description="Watch the new color flash each round. Repeat the entire growing sequence from the beginning.",
-              controls="Press any key to start. Click the colored pads in order.", *, seconds=30):
+              controls="Press any key to start. Click the colored pads in order.", *, seconds=30, verified_frames=None):
     packets = read(folder / "pictures.json")
     turns = [
         json.loads(line) for line in (folder / "turns.jsonl").read_bytes().splitlines()
     ]
     frames = [(round(s * 20), key) for packet in packets for s, key in packet["recent"]]
+    if verified_frames is not None:
+        frames = verified_frames
     expected_frames, expected_turns = expected_ticks(seconds)
     assert [tick for tick, _ in frames] == expected_frames
-    assert (
-        [p["frame"] for p in packets]
-        == [t["frame"] for t in turns]
-        == expected_turns
-    )
+    ticks = [t["frame"] for t in turns]
+    assert [p["frame"] for p in packets] == ticks
+    if verified_frames is None:
+        assert ticks == expected_turns
+    else:
+        assert ticks == sorted(set(ticks)) and set(ticks).issubset(expected_turns)
     assert all(
         p["image"] == t["image_sha256"] == p["recent"][-1][1]
         for p, t in zip(packets, turns)
@@ -59,12 +62,18 @@ def read_game(folder, description="Watch the new color flash each round. Repeat 
         )
     )
     assert game["elapsed_s"] == seconds and game["picture_stats"]["drawn"] == seconds*20
-    assert game["cadence_stats"]["replies"] == len(expected_turns) and not any(
+    assert game["cadence_stats"]["replies"] == len(ticks) and not any(
         game["cadence_stats"][k]
         for k in ("refused", "dropped", "replaced", "reloads", "relaunches")
     )
     assert not any(practice[k] for k in ("agent_errors", "dropped", "refused"))
-    assert not game["action_errors"] and not practice["decision_grid"]["gaps"]
+    assert not game["action_errors"]
+    grid = practice["decision_grid"]
+    if verified_frames is None:
+        assert not grid["gaps"]
+    else:
+        assert grid["observed_points"] == len(ticks)
+        assert grid["unobserved_points"] == len(expected_turns)-len(ticks)
     return frames, turns, practice
 
 
