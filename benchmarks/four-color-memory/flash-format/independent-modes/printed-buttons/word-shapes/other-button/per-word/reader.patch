@@ -1,0 +1,109 @@
+--- a/button_print.py
++++ b/button_print.py
+@@ -40,12 +40,12 @@
+ 
+ 
+-def read_letters(gray, level):
++def read_cut(gray, level):
+     mask = gray.point([0]*(level+1)+[255]*(255-level))
+     bounds = mask.getbbox()
+     if not bounds or bounds[0] == 0 or bounds[1] == 0 or bounds[2] == gray.width or bounds[3] == gray.height:
+-        return None
++        return None, ()
+     runs = [m.span() for m in re.finditer(b"\x01+", bytes(mask.getprojection()[0]))]
+     if not 2 <= len(runs) <= 48:
+-        return None
++        return None, ()
+     glyphs, aspects, boxes = [], [], []
+     for left,right in runs:
+@@ -62,6 +62,4 @@
+     winners = distance.argmin(axis=1)
+     errors = distance[np.arange(len(winners)),winners]
+-    if errors.max() > .115 or errors.mean() > .065:
+-        return ""
+     gaps = sorted(b[0] - a[1] for a, b in zip(runs, runs[1:]))
+     typical_gap = gaps[(len(gaps)-1)//2]
+@@ -69,8 +67,9 @@
+     if typical_gap < space:
+         space = max(space, 2*typical_gap+1)
+-    words = []
++    letters = []
++    starts = [0]
+     for i,winner in enumerate(winners):
+         if i and runs[i][0] - runs[i-1][1] >= space:
+-            words.append(" ")
++            starts.append(i)
+         char = ascii_letters[winner//20]
+         # The isolated shapes of uppercase I and lowercase l can be identical.
+@@ -78,6 +77,17 @@
+         if char in "Il" and all(mask.crop(boxes[i]).getprojection()[1]):
+             char = "|"
+-        words.append(char.lower())
+-    return "".join(words)
++        letters.append(char.lower())
++    words, supported = [], []
++    for start, end in zip(starts, starts[1:]+[len(letters)]):
++        word = "".join(letters[start:end])
++        costs = errors[start:end]
++        words.append(word)
++        supported.append(word if costs.max() <= .115 and costs.mean() <= .065 else None)
++    complete = " ".join(words) if errors.max() <= .115 and errors.mean() <= .065 else ""
++    return complete, tuple(supported)
++
++
++def read_letters(gray, level):
++    return read_cut(gray, level)[0]
+ 
+ 
+@@ -91,9 +101,9 @@
+     ink = ImageOps.autocontrast(ImageChops.invert(gray) if min(corners)>mid else gray)
+     seen = {}
+-    readings = []
++    word_views = []
+     printed = False
+     for level in (100,134,160,179,191):
+-        text = read_letters(ink,level)
+-        readings.append(text)
++        text, words = read_cut(ink,level)
++        word_views.append(words)
+         if text is not None:
+             printed = True
+@@ -105,5 +115,5 @@
+             return word, ()
+     # None is a decorative shape. An empty string is unresolved printed text.
+-    return ("" if printed else None), readings
++    return ("" if printed else None), word_views
+ 
+ 
+@@ -117,14 +127,17 @@
+ 
+ def rules_out_label(readings, requested):
+-    """Five views must agree on a whole word that differs at both ends."""
+-    if len(readings) != 5 or not all(readings):
++    return rules_out_words([text.split() if text else () for text in readings], requested)
++
++
++def rules_out_words(words, requested):
++    """A poorly read neighbor cannot supply or erase another word's evidence."""
++    if len(words) != 5:
+         return False
+     expected = requested.split()
+-    words = [text.split() for text in readings]
+     if any(len(row) != len(expected) for row in words):
+         return False
+     for wanted, alternatives in zip(expected, zip(*words)):
+         observed = alternatives[0]
+-        if (len(wanted) >= 2 and len(observed) >= 2
++        if (observed and len(wanted) >= 2 and len(observed) >= 2
+                 and all(word == observed for word in alternatives)
+                 and not compatible_letter(observed[0], wanted[0])
+@@ -164,7 +177,7 @@
+             box = (round((left+w*.08)*sx),round((top+h*.18)*sy),
+                    round((right-w*.08)*sx),round((bottom-h*.18)*sy))
+-            label, readings = inspect_label(source.crop(box).convert("L"))
++            label, word_views = inspect_label(source.crop(box).convert("L"))
+             if label == "":
+-                if rules_out_label(readings, name.casefold()):
++                if rules_out_words(word_views, name.casefold()):
+                     found_print = True
+                     continue

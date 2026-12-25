@@ -13,9 +13,10 @@ sys.path.insert(0, str(BENCH / "racing-health/racing-side-clearance"))
 from release_package import pack_staged
 
 
-def build(archive, kit, output, *, other_button=False):
+def build(archive, kit, output, *, other_button=False, per_word=False):
     parent = json.loads((BENCH / "four-color-memory/four-sampled-colors/recurring-readings/release.json").read_bytes())
-    study = HERE / "other-button" if other_button else HERE
+    rival = HERE / "other-button"
+    study = rival / "per-word" if per_word else (rival if other_button else HERE)
     trial = json.loads((study / "candidate.json").read_bytes())
     if sha256(archive.read_bytes()).hexdigest() != parent["source"]:
         raise ValueError("Unexpected starting notebook source")
@@ -24,8 +25,10 @@ def build(archive, kit, output, *, other_button=False):
     with tarfile.open(archive) as packed:
         packed.extractall(staged, filter="data")
     steps = [(HERE, "test_word_shapes.py")]
-    if other_button:
-        steps.append((study, "test_other_button.py"))
+    if other_button or per_word:
+        steps.append((rival, "test_other_button.py"))
+    if per_word:
+        steps.append((study, "test_per_word.py"))
     for directory, test in steps:
         subprocess.run(["patch", "-p1", "-i", directory / "reader.patch"], cwd=staged, check=True)
         shutil.copyfile(directory / test, staged / "tests" / test)
@@ -40,5 +43,7 @@ if __name__ == "__main__":
     for field in ("archive","kit","output"):
         cli.add_argument(field,type=Path)
     cli.add_argument("--other-button",action="store_true")
+    cli.add_argument("--per-word",action="store_true")
     args = cli.parse_args()
-    print(build(args.archive.resolve(),args.kit.resolve(),args.output.resolve(),other_button=args.other_button))
+    print(build(args.archive.resolve(),args.kit.resolve(),args.output.resolve(),
+                other_button=args.other_button,per_word=args.per_word))
