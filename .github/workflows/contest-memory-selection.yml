@@ -5,7 +5,7 @@ on:
       study:
         description: Which contest reader to check
         type: choice
-        options: [selection, first-fade, full-clock, recurring-colors, printed-words, other-button, per-word, stable-spelling, desktop-print, desktop-prepared, desktop-short-lines, desktop-short-repeats, desktop-short-stock, desktop-paired-views, desktop-paired-stock, desktop-history, desktop-label-regions, quoted-menu, quoted-menu-stock, quoted-menu-replay, quoted-menu-crop]
+        options: [selection, first-fade, full-clock, recurring-colors, printed-words, other-button, per-word, stable-spelling, desktop-print, desktop-prepared, desktop-short-lines, desktop-short-repeats, desktop-short-stock, desktop-paired-views, desktop-paired-stock, desktop-history, desktop-label-regions, quoted-menu, quoted-menu-stock, quoted-menu-replay, quoted-menu-crop, quoted-menu-crop-stock]
         default: selection
 permissions:
   contents: read
@@ -59,7 +59,12 @@ jobs:
             if [[ "$STUDY" == quoted-menu-stock ]]; then runner=benchmarks/printed-menu-ink/stock.py; fi
             if [[ "$STUDY" == quoted-menu-replay ]]; then runner=benchmarks/printed-menu-ink/hosted_replay.py; fi
             if [[ "$STUDY" == quoted-menu-crop ]]; then runner=benchmarks/printed-menu-ink/clipped-label/hosted.py; fi
-            python -u "$runner" "$RUNNER_TEMP/contest-player"
+            args=()
+            if [[ "$STUDY" == quoted-menu-crop-stock ]]; then
+              runner=benchmarks/printed-menu-ink/stock.py
+              args+=(benchmarks/printed-menu-ink/clipped-label)
+            fi
+            python -u "$runner" "$RUNNER_TEMP/contest-player" "${args[@]}"
             exit
           fi
           study=benchmarks/four-color-memory/visible-click-response/contest-selection
