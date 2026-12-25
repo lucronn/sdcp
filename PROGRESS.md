@@ -6,6 +6,8 @@
 
 Two buttons said the same thing. My player clicked one because its crop cut off the bottom of a letter on the other. I changed it to read a little more of that button when ink reaches the edge. On **32 new Ubuntu menus**, it found **16/16** available targets, up from **13/16**, and left **16/16** missing or duplicated targets alone. Across all **120 menus**, wrong clicks went from **2 to 0**. [Watch the old and new crops](media/practice-demos/clipped-menu-label/one-more-row.mp4) · [Every decision and the reader change](benchmarks/printed-menu-ink/clipped-label/) · [Issue 236](https://github.com/lucronn/sdcp/issues/236)
 
+A fresh download then played all four stock games on Ubuntu and matched the earlier player on all 149 pictures and moves per game. [Stock results and both offline save layouts](benchmarks/printed-menu-ink/clipped-label/ubuntu-stock.json) · [Download the experimental notebook](https://github.com/lucronn/sdcp/releases/tag/complete-menu-labels)
+
 ## Read the other button before clicking
 
 The earlier contest player spent 30 seconds staring at the start screen. The revised player read the requested button, checked the uncertain word on its neighbor and **cleared six rounds**. Replaying the same opening with only the new instruction parser still produced zero clicks. On a separate set of fresh menus, both players made the same wrong click. That led to the crop repair above. [Watch both game cameras](media/practice-demos/quoted-menu-reader/read-the-other-button.mp4) · [Results, opening comparison and code](benchmarks/printed-menu-ink/) · [Issue 235](https://github.com/lucronn/sdcp/issues/235)
