@@ -1,0 +1,5 @@
+## Three independent Ubuntu rematches
+
+The first native paired game on the frozen 19 px serif menu produced a complete six-round run for the single-thread reader. The previous build missed frame 8. The eight isolated pairs showed a 75% reduction in worker CPU and a 4.3% reduction in decision latency. The registered 20% latency target was missed.
+
+Repeat just the unique menu on three fresh native CI runners. Use the same two frozen public notebooks, visible labels, seed, organizer clock and independent camera scorer. In rematches A and C run the single-thread version first. In B run the previous version first. Including the initial pair, each role runs first twice. Record each runner’s CPU model and allowed processor count, all eight original games, all first-reply times, opening pictures, missed camera frames, accepted clicks and camera-confirmed rounds. For a repeatable recovery require all three new single-thread runs to receive 596 pictures, respond at frame 4 with the next update at 8, and finish at least three rounds. Report the corresponding number of complete baseline runs. The first pair remains visible regardless of the rematch outcome.

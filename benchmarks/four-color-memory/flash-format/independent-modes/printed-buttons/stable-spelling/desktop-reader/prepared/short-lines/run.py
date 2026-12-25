@@ -1,6 +1,9 @@
 """Run and score the registered memory game through the unmodified organizer."""
 from argparse import ArgumentParser
+import json
+import os
 from pathlib import Path
+import platform
 from runpy import run_path
 import sys
 
@@ -16,8 +19,9 @@ def builds():
             for role, study in (("previous", HERE.parent), ("trial", HERE))}
 
 
-def play(root, kit, previous, trial, output, case=None, offline=None):
-    games.run(root, kit, previous, trial, offline, only=case, fixtures=contest_check.CASES,
+def play(root, kit, previous, trial, output, case=None, offline=None, trial_first=False):
+    fixtures = dict(reversed(contest_check.CASES.items())) if trial_first else contest_check.CASES
+    games.run(root, kit, previous, trial, offline, only=case, fixtures=fixtures,
               builds=builds(), prepare_board=contest_check.typography)
     games.score(root, output, only=case, fixtures=contest_check.CASES, builds=builds(),
                 headings=games.read(OPTICS / "headings.json"))
@@ -39,8 +43,16 @@ def hosted(mode, root):
         compare = run_path(str(HERE / "measure.py"))["compare"]
         compare(previous, trial, kit, evidence / "readings.json")
     else:
-        play(root / "games", kit, previous, trial, evidence / "games.json", case=mode)
-        print(contest_check.pack(root / "games", evidence / (mode + ".tar.gz"), [mode]))
+        case = "serif" if mode.startswith("repeat-") else mode
+        trial_first = mode in {"repeat-a","repeat-c"}
+        cpu = Path("/proc/cpuinfo").read_text().splitlines()
+        model = next(line.partition(":")[2].strip() for line in cpu if line.startswith("model name"))
+        machine = dict(system=platform.platform(), cpu=model, allowed_cpus=len(os.sched_getaffinity(0)),
+                       run=os.environ.get("GITHUB_RUN_ID"), mode=mode,
+                       order=(["trial","previous"] if trial_first or mode=="serif-duplicate" else ["previous","trial"]))
+        (evidence / "machine.json").write_text(json.dumps(machine,indent=2)+"\n")
+        play(root / "games", kit, previous, trial, evidence / "games.json", case=case, trial_first=trial_first)
+        print(contest_check.pack(root / "games", evidence / (mode + ".tar.gz"), [case]))
 
 
 if __name__ == "__main__":
@@ -51,7 +63,7 @@ if __name__ == "__main__":
         local.add_argument(arg, type=Path)
     local.add_argument("--offline", type=Path)
     native = sub.add_parser("hosted")
-    native.add_argument("mode", choices=["readings", *contest_check.CASES])
+    native.add_argument("mode", choices=["readings","repeat-a","repeat-b","repeat-c", *contest_check.CASES])
     native.add_argument("root", type=Path)
     args = cli.parse_args()
     if args.command == "play":
