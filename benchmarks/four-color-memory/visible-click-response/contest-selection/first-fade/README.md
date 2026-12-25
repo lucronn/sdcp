@@ -27,6 +27,12 @@ Each native host matched all 596 controls and decision-time pictures in the four
 
 I installed the public download in the contest workspace and in an empty workspace. Each copy played a fresh delayed Easy game and cleared six rounds. Both matched all 149 earlier Mac decisions. The first matched 595 of 596 camera pictures and the clean install matched all 596. [Both public installs and game results](normal-entry.json)
 
+## A full ten minutes on Hard
+
+With the ordinary camera, both versions cleared **49 rounds** and were playing level 50 when time ran out. They played on separate Ubuntu workers with the same seed and starting picture. They made the same 2,999 decisions, including 1,252 clicks. Eleven of the 11,996 pictures differed between the two cameras. Each completed round has a visible cue, an accepted sequence of clicks, visible responses and a new level heading. The practice gateway returned no raw score and saved 0.0 for both. [Game results](full-clock.json) · [Previous player's rounds](full-before-rounds.json) · [Revised player's rounds](full-after-rounds.json) · [Headings from the original pictures](full-headings.png) · [Both Linux workers](https://github.com/lucronn/sdcp/actions/runs/51701474241)
+
+![Both original cameras show level 50 at 599.80 seconds](full-clock.png)
+
 ## Reproduce
 
 Build from the source archive in the preceding [contest-memory-paddle release](https://github.com/lucronn/sdcp/releases/tag/contest-memory-paddle), with the original organizer kit. With the dependencies used in CI, run the following from this directory. The prefix test takes the restored `mac-fresh.tar.gz` recordings from that preceding release. Each package directory needs its frozen notebook and its `source` or `installed` directory.
@@ -40,3 +46,5 @@ python selection.py
 ```
 
 [Public release assets and checksums](archives.json) · [Native practice workflow](https://github.com/lucronn/sdcp/actions/runs/51701310891) · [Native 32-episode verification](https://github.com/lucronn/sdcp/actions/runs/51701474288)
+
+Extract the release's two `hard-full-*.tar.gz` files into `GAMES/before` and `GAMES/after`, then run `python full_audit.py GAMES CAPTIONS full-clock.json` to regenerate the ten-minute counts and final picture.
