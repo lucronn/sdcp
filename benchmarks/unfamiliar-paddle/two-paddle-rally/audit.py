@@ -18,13 +18,13 @@ def read(path):
     return json.loads(path.read_bytes())
 
 
-def observations(raw, viewport):
+def observations(raw, viewport, *, dark_ink=False):
     with Image.open(BytesIO(raw)) as photo:
         assert photo.size == viewport
         # The upstream game centers a fixed-size playing surface in the browser.
         dx, dy = (viewport[0]-800)//2, (viewport[1]-600)//2
         field = np.asarray(photo.convert("RGB").crop((dx, dy, dx+800, dy+600)))
-    ink = field.min(axis=2) > 235
+    ink = field.max(axis=2) < 20 if dark_ink else field.min(axis=2) > 235
     sides = {}
     for side, view in (("right", ink), ("left", ink[:, ::-1])):
         guard = longest(view[:, 736])
@@ -78,7 +78,7 @@ def events(frames, side):
     return result
 
 
-def score(folder, expected_pin):
+def score(folder, expected_pin, *, dark_ink=False):
     practice = read(folder/"practice.json")
     official, = read(folder/"gga_run_details.json")["per_game_results"]
     packets = read(folder/"pictures.json")
@@ -98,7 +98,7 @@ def score(folder, expected_pin):
     def decode(key):
         data = (folder/"pictures"/(key+".jpg")).read_bytes()
         assert sha256(data).hexdigest() == key
-        return observations(data, size)
+        return observations(data, size, dark_ink=dark_ink)
     ordered = [(t,k,decode(k)) for t,k in sorted(times.items())]
     complete = (list(sorted(times)) == [i/20 for i in range(1,1197)] and
                 [m["frame"] for m in moves] == list(range(4,1200,4)))

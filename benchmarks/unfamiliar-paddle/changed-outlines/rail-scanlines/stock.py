@@ -11,7 +11,7 @@ import sys
 from build import BENCHMARKS, HERE, build
 
 
-def stock(root, kit, candidate, *, saves=False):
+def stock(root, kit, candidate, *, saves=False, expected_notebook=None):
     inputs = json.loads((BENCHMARKS/'submission-output/public-roster/hosted-linux/inputs.json').read_bytes())
     for name, expected in inputs['files'].items():
         if sha256((kit/name).read_bytes()).hexdigest() != expected:
@@ -19,7 +19,7 @@ def stock(root, kit, candidate, *, saves=False):
     root.mkdir(parents=True)
     records = root / 'records'
     book = candidate / 'sdcp-contest.ipynb'
-    identity = json.loads((HERE / 'builds.json').read_bytes())['trial']['notebook']
+    identity = expected_notebook or json.loads((HERE / 'builds.json').read_bytes())['trial']['notebook']
     assert sha256(book.read_bytes()).hexdigest() == identity
     with (root/'stock.log').open('wb') as log:
         subprocess.run([sys.executable, 'practice_notebook.py', book, root/'circuit', '--official', kit,
@@ -59,10 +59,12 @@ if __name__ == '__main__':
     parser.add_argument('root', type=Path)
     parser.add_argument('--kit', type=Path)
     parser.add_argument('--candidate', type=Path)
+    parser.add_argument('--saves', action='store_true', help='Run both organizer save layouts in an isolated Linux runner')
+    parser.add_argument('--expected-notebook', help='SHA-256 of a separately frozen local candidate')
     args = parser.parse_args()
     if args.kit is None and args.candidate is None:
         hosted(args.root.resolve())
     elif args.kit is not None and args.candidate is not None:
-        stock(args.root.resolve(), args.kit.resolve(), args.candidate.resolve())
+        stock(args.root.resolve(), args.kit.resolve(), args.candidate.resolve(), expected_notebook=args.expected_notebook, saves=args.saves)
     else:
         parser.error('Local play needs both --kit and --candidate')
