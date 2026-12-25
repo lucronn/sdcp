@@ -1,5 +1,4 @@
 """Score the frozen notebook against the evaluator's independent menu boxes."""
-from argparse import ArgumentParser
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -15,7 +14,14 @@ PANELS = {
 }
 
 
-def decisions(source, book):
+def panels(clipped):
+    if not clipped:
+        return PANELS
+    crop = HERE/"clipped-label"
+    return {**PANELS, "next32": (crop/"panel.json", crop/"pictures.zip")}
+
+
+def decisions(source, book, clipped=False):
     sys.path.insert(0,str(source))
     import agent
     import menu_readback
@@ -27,7 +33,7 @@ def decisions(source, book):
     if not menu_readback.prepare_readers():
         raise RuntimeError("Native English reader did not start")
     data={}
-    for name,(record,photos) in PANELS.items():
+    for name,(record,photos) in panels(clipped).items():
         rows=[]
         with ZipFile(photos) as z:
             for item in read(record)["cases"]:
@@ -45,17 +51,18 @@ def decisions(source, book):
     return data
 
 
-def compare(previous,candidate,out):
+def compare(previous,candidate,out,clipped=False):
     roles={}
-    for role,package,pin in (("previous",previous,PARENT),("trial",candidate,HERE)):
+    parent, trial = (HERE, HERE/"clipped-label") if clipped else (PARENT, HERE)
+    for role,package,pin in (("previous",previous,parent),("trial",candidate,trial)):
         book=package/"sdcp-contest.ipynb"
         source=package/("installed" if (package/"installed").is_dir() else "source")
         assert sha256(book.read_bytes()).hexdigest()==read(pin/"candidate.json")["notebook"]
         output=out/(role+"-panel.json")
-        subprocess.run([sys.executable, __file__, "read", source, book, output],check=True)
+        subprocess.run([sys.executable, __file__, "read", source, book, output, *(["--clipped"] if clipped else [])],check=True)
         roles[role]=read(output)
     counts={}
-    for name in PANELS:
+    for name in panels(clipped):
         before,after=(roles[role][name] for role in roles)
         assert [(r["camera"],r["expected"]) for r in before]==[(r["camera"],r["expected"]) for r in after]
         totals={}
@@ -72,8 +79,11 @@ def compare(previous,candidate,out):
 
 
 if __name__=="__main__":
+    clipped = sys.argv[-1]=="--clipped"
+    if clipped:
+        sys.argv.pop()
     if sys.argv[1]=="read":
         source,book,out=map(Path,sys.argv[2:])
-        out.write_text(json.dumps(decisions(source,book),indent=2)+"\n")
+        out.write_text(json.dumps(decisions(source,book,clipped),indent=2)+"\n")
     elif sys.argv[1]=="compare":
-        compare(*(Path(p).resolve() for p in sys.argv[2:]))
+        compare(*(Path(p).resolve() for p in sys.argv[2:]),clipped=clipped)

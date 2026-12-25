@@ -51,8 +51,9 @@ def score(root,kit,pins):
     return results
 
 
-def run(root,kit,previous,trial,out,offline=None):
-    pins={"previous": read(PARENT/"candidate.json"),"trial": read(HERE/"candidate.json")}
+def run(root,kit,previous,trial,out,offline=None, *, clipped=False):
+    parent, candidate = (HERE, HERE/"clipped-label") if clipped else (PARENT, HERE)
+    pins={"previous": read(parent/"candidate.json"),"trial": read(candidate/"candidate.json")}
     games.run(root,kit,previous,trial,offline,fixtures=CASES,builds=pins,prepare_board=prepare)
     pack(root,out/"game-cameras.tar.gz",CASES)
     sys.path.insert(0,str(kit))
@@ -62,4 +63,7 @@ def run(root,kit,previous,trial,out,offline=None):
 
 
 if __name__=="__main__":
-    run(*(Path(v).resolve() for v in sys.argv[1:]))
+    clipped=sys.argv[-1]=="--clipped"
+    if clipped:
+        sys.argv.pop()
+    run(*(Path(v).resolve() for v in sys.argv[1:]),clipped=clipped)
