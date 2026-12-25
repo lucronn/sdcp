@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Four OCR threads read two buttons
+
+The Linux text reader used four CPU threads to read two small button labels. I gave it one. Across eight pairs on the same picture, the worker used **40 ms of CPU, down from 160 ms**, and returned exactly the same words, confidence scores and click. The time to choose the button fell from **74 to 71 ms**. [See both measurements on the same scale](benchmarks/four-color-memory/flash-format/independent-modes/printed-buttons/stable-spelling/desktop-reader/prepared/short-lines/ubuntu-timings.png) · [Inspect every reading](benchmarks/four-color-memory/flash-format/independent-modes/printed-buttons/stable-spelling/desktop-reader/prepared/short-lines/ubuntu-readings.json)
+
+With the game running, the new notebook answered the first turn sooner in **all four Ubuntu pairs**. The median fell from **175 to 136 ms**. It received all 596 pictures and cleared six rounds in **two of four** games. The earlier build missed the next update in all four. Two of the new runs still missed it, so the notebook stays experimental. The film shows the first pair, including the point where one camera has no picture. [Watch the 13-second comparison](media/practice-demos/one-thread-menu-reader/the-missing-camera.mp4) · [All eight games and the notebook](benchmarks/four-color-memory/flash-format/independent-modes/printed-buttons/stable-spelling/desktop-reader/prepared/short-lines/) · [Issue 230](https://github.com/lucronn/sdcp/issues/230)
+
 ## A desktop reader starts the game
 
 On one menu, “Read Later” sat beside “Ready Later”. The contest player already knew where both buttons were. I gave it SDCP’s desktop text reader for the cropped labels it couldn’t resolve. On 12 new menus with a valid choice, it picked the right button **10 times, up from 2**. On 12 more with a missing or duplicate label, it clicked zero times. A private Kaggle CPU run reproduced all 24 answers with internet off. [Watch the 17-second comparison](media/practice-demos/desktop-ocr-menus/read-the-button.mp4) · [Inspect the 24 original screens and answers](benchmarks/four-color-memory/flash-format/independent-modes/printed-buttons/stable-spelling/desktop-reader/) · [Issue 229](https://github.com/lucronn/sdcp/issues/229)
