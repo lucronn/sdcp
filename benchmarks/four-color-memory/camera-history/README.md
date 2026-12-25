@@ -22,6 +22,8 @@ One diagnostic held an already computed reply for 240 ms on frame 12. The game c
 
 On replay the released notebook reproduced **148 of 148 live replies**. I then removed just those four history pictures from the frame-20 request. The current picture, instructions and remaining recorded inputs were identical. The first difference was immediate. The player waited on frame 20. Across the fixed recording, 24 replies differed. Only the original live game supplies a round total. [Request and reply comparisons](replay.json) · [Fresh ordinary games and duplicate controls](fresh-games.json) · [Registered diagnostic](delay-test.md)
 
+A fresh Ubuntu runner independently downloaded the original archives and experimental player, reproduced all 44 per-game results and matched all 148 recorded replies. It reproduced the click-to-wait change on frame 20. [Ubuntu receipt](ubuntu-verification.json) · [Public verification run](https://github.com/lucronn/sdcp/actions/runs/51718599092)
+
 ## How a round is verified
 
 The scorer reconstructs the organizer request and checks it against the recorded byte length and digest. It verifies each referenced JPEG. Each picture has a capture frame and a decision on which the player received it. Repeated identical pictures at the same capture time count once. Conflicting evidence fails verification. A complete picture timeline passes to the existing independent scorer, which checks the level heading, flashed pad sequence, actual click acknowledgements and visible pad responses. Decisions retain their original timestamps. [Timeline implementation](../../unfamiliar-paddle/camera_replay.py) · [Round scorer](../flash-format/independent-modes/audit_camera.py) · [Missing or conflicting evidence tests](controls.json)
