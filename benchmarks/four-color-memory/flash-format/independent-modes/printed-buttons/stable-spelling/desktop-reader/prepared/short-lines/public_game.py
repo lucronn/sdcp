@@ -9,8 +9,8 @@ games = TRIAL["games"]
 optics = TRIAL["OPTICS"]
 
 
-def play(root, previous, candidate, kit, offline, output):
-    pins = {"previous":games.read(games.SELECTED/"release.json"),"trial":games.read(HERE/"release.json")}
+def play(root, previous, candidate, kit, offline, output, *, study=HERE):
+    pins = {"previous":games.read(games.SELECTED/"release.json"),"trial":games.read(study/"release.json")}
     for role, package in (("previous",previous),("trial",candidate)):
         staged = games.read(package/"stage.json")
         if staged["verified_files"]!=102 or any(staged[k]!=pins[role][k] for k in ("notebook","source")):
@@ -22,4 +22,11 @@ def play(root, previous, candidate, kit, offline, output):
 
 
 if __name__=="__main__":
-    play(*(Path(p).resolve() for p in sys.argv[1:]))
+    from argparse import ArgumentParser
+    cli=ArgumentParser(description=__doc__)
+    for field in ("root","previous","candidate","kit","offline","output"):
+        cli.add_argument(field,type=Path)
+    cli.add_argument("--paired-views",action="store_true")
+    args=cli.parse_args()
+    play(*(getattr(args,field).resolve() for field in ("root","previous","candidate","kit","offline","output")),
+         study=HERE/"paired-views" if args.paired_views else HERE)

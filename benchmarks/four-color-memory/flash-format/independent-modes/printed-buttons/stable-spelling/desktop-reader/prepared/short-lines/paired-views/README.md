@@ -6,6 +6,10 @@ The green and blue bars in the film show the actual native read intervals. The m
 
 ![Actual time spent reading the original menu on one paired Ubuntu start](native-intervals.png)
 
+## What the public player can do today
+
+Two fresh downloads ran against the same organizer game, instructions, opening pixels and seed on Mac. The start buttons had new labels and a different font. The current practice download made zero clicks for 30 seconds. The experimental notebook clicked the requested button and cleared six rounds. Both received all 596 pictures. This comparison includes the earlier work on finding buttons and confirming text. The serial-versus-paired tests below isolate the change in this release. [Watch the 16-second side-by-side](https://lucronn.github.io/sdcp/#replay-01c4c704f1e4e5c0) · [Actual camera and control counts](public-game.json) · [Download both cameras](https://github.com/lucronn/sdcp/releases/download/paired-menu-views/public-game.tar.gz)
+
 ## Fresh processes, same picture
 
 Eight paired openings on each host ran in alternating order. All four native inputs, all four native outputs and the click were identical within each pair. The new reader finished sooner in every pair on both hosts. In the Mac check a missing companion and a companion that exited mid-read both yielded the original click and withheld all twelve absent or ambiguous choices. All 895 installed tests passed. [Implementation](worker.patch) · [Fault checks](mac-recovery.json) · [Installed tests](installed-tests.txt)
@@ -35,6 +39,12 @@ The registered target was at least three complete paired-reader games and more c
 
 On Mac both versions cleared six rounds on the unique menu and withheld every click on the duplicate. An independent, private Kaggle CPU save completed offline with all 30 notebook cells and six compiled helpers. [Mac games](mac-games.json) · [Kaggle save receipt](hosted.json)
 
+## Other games and selection
+
+The four stock games matched all 596 pictures and all 596 controls per host against the current public practice release. The two Ubuntu save layouts passed. The new notebook stays experimental because the fresh Ubuntu game comparison missed the registered repeatability requirement. The 32-episode boundary replay was not run for this release. [Mac stock games](mac-stock.json) · [Ubuntu stock games](ubuntu-stock.json) · [Selection checks](qualification.json) · [Verified release downloads](archives.json)
+
 ## Reproduce
 
 Apply the patch to the pinned serial source and build the notebook with `build.py PARENT_SOURCE KIT OUT`. The test runner in the parent directory accepts `--paired-views`. For the game audit, download the five game archives and `scores.tar.gz` from the release, unpack `scores.tar.gz` beside them, then run `audit.py ARCHIVE_DIR results.json`. To render the film, unpack `serif.tar.gz` into an empty directory and run `film.py EXTRACTED before-the-flash.mp4 trace.png`.
+
+For the public-download comparison use the parent directory’s `public_game.py` with `--paired-views`. Unpack `public-game.tar.gz` and run `public_film.py EXTRACTED/serif the-renamed-button.mp4` to render both organizer cameras.
