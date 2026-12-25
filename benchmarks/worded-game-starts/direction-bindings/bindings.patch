@@ -1,0 +1,57 @@
+--- a/agent.py
++++ b/agent.py
+@@ -5080,0 +5081,46 @@
++DIRECTION_WORDS = ('right', 'down', 'left', 'up')
++_DIRECTION_TOKEN = r'(?:right|down|left|up|[a-z0-9])'
++_DIRECTION_PAIR = re.compile(
++    rf'(?<!\w)({_DIRECTION_TOKEN})\s*(?:\(\s*({_DIRECTION_TOKEN})\s*\)|'
++    rf'(?:=|:|\bfor\b|\bto\b|\bmoves?\b)\s*({_DIRECTION_TOKEN}))(?!\w)'
++)
++
++
++@lru_cache(maxsize=64)
++def listed_direction_keys(controls, *, tiles=False):
++    """Read an explicit movement legend. None leaves conventional bindings eligible."""
++    motion = r'\b(?:slide|shift|push|move)\b' if tiles else r'\b(?:move|movement|walk|step|navigate|steer|fly)\b'
++    result = None
++    for sentence in re.split(r'[.!?]', controls.lower()):
++        parts = re.split(r'\s*(?::|\busing\b|\bwith\b)\s*', sentence, maxsplit=1)
++        if len(parts) != 2:
++            continue
++        scope, legend = parts
++        if not re.search(motion, scope) or re.search(
++                r"\b(?:camera|cursor|menu|select|pointer|pan|scroll|never|avoid|don't|not)\b", scope):
++            continue
++        if tiles and re.search(r'\b(?:player|avatar|character)\b', scope):
++            continue
++        if not _DIRECTION_PAIR.search(legend):
++            continue
++        fields = re.split(r'\s*[,;]\s*(?:and\s+)?|\s+and\s+', legend.strip())
++        mapping = {}
++        for field in fields:
++            pair = _DIRECTION_PAIR.fullmatch(field)
++            if not pair:
++                return ()
++            first, parenthesized, bare = pair.groups()
++            second = parenthesized or bare
++            direction, key = (first, second) if first in DIRECTION_WORDS else (second, first)
++            if direction not in DIRECTION_WORDS or len(key) != 1 or direction in mapping:
++                return ()
++            mapping[direction] = key
++        if len(mapping) != 4 or len(set(mapping.values())) != 4:
++            return ()
++        ordered = tuple(mapping[d] for d in DIRECTION_WORDS)
++        if result is not None and result != ordered:
++            return ()
++        result = ordered
++    return result
++
++
+@@ -5081,0 +5128,3 @@
++    listed = listed_direction_keys(controls)
++    if listed is not None:
++        return listed
+@@ -6080,0 +6130,3 @@
++    listed = listed_direction_keys(controls, tiles=True)
++    if listed is not None:
++        return listed
