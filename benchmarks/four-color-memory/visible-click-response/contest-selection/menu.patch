@@ -1,0 +1,38 @@
+--- a/agent.py
++++ b/agent.py
+@@ -6798,0 +6799,14 @@
++def pictured_mode_start(jpeg, name):
++    if np is not None:
++        from button_print import locate_printed_button
++        scanned, point = locate_printed_button(jpeg,game_thumbnail(jpeg,320),name,component_boxes)
++        if scanned:
++            return point
++    # Small browser labels may lose letters when the first thumbnail is made.
++    hits = [point for width in (768,1024)
++            if (point := locate_game_label(game_thumbnail(jpeg,width),name)) is not None]
++    if hits and all(max(abs(x-u),abs(y-v)) < .015 for x,y in hits for u,v in hits):
++        return hits[0]
++    return None
++
++
+@@ -6837 +6851 @@
+-        from flash_sequence import AddedLightSequence, FlashSequence
++        from flash_sequence import AddedLightSequence, FlashSequence, GrowingPattern, MenuGrowingPattern
+@@ -6845,0 +6860,13 @@
++        if (self.flash is None and "flash" in goal
++                and re.search(r"\b(?:repeat|copy|reproduce)\b", goal)
++                and re.search(r"\b(?:growing|lengthening|expanding)\s+(?:sequence|pattern)\b", goal)
++                and re.search(r"\b(?:click|tap) (?:the )?(?:colou?red )?pads\b", controls)
++                and not re.search(r"\b(?:not|never|random|unless)\b|n't\b", goal + " " + controls)):
++            key, direct = round_binding(controls)
++            modes = re.findall(r"(?:^|[.!?]\s*)(?:click|tap) (?:the )?([a-z]+(?: [a-z]+)? mode) to (?:start|begin)\s*(?=[.!?]|$)", controls)
++            if len(modes)==1 and key is None:
++                self.flash = MenuGrowingPattern(component_boxes, lambda jpeg: pictured_mode_start(jpeg,modes[0]))
++            elif key and direct and not modes:
++                self.flash = GrowingPattern(key, component_boxes)
++        if self.flash is not None:
++            return
+--- a/build_submission.py
++++ b/build_submission.py
+@@ -87,0 +88 @@
++            code_cell('button-print', '%%writefile button_print.py\n' + Path(__file__).with_name('button_print.py').read_text(encoding='utf-8')),
