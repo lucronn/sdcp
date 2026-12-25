@@ -1,0 +1,61 @@
+--- a/button_print.py
++++ b/button_print.py
+@@ -186,26 +186,34 @@
+         return True, None
+     hits = []
+     possible = 0
+-    found_print = False
++    unresolved = False
++    printed = []
++    requested = name.casefold()
+     with Image.open(BytesIO(jpeg)) as source:
+         sx,sy = source.width/small.width,source.height/small.height
+         for left,top,right,bottom in faces:
+             w,h = right-left,bottom-top
+             box = (round((left+w*.08)*sx),round((top+h*.18)*sy),
+                    round((right-w*.08)*sx),round((bottom-h*.18)*sy))
+-            label, word_views = inspect_label(source.crop(box).convert("L"))
++            gray = source.crop(box).convert("L")
++            label, word_views = inspect_label(gray)
++            if label is None:
++                continue
++            point = ((left+right)/(2*small.width),(top+bottom)/(2*small.height))
++            printed.append((gray, label, point))
+             if label == "":
+-                if rules_out_words(word_views, name.casefold()):
+-                    found_print = True
+-                    continue
+-                return True, None
+-            if label is not None:
+-                found_print = True
+-                compatible, supported = label_match(label, name.casefold())
+-                possible += int(compatible)
+-                if supported:
+-                    hits.append(((left+right)/(2*small.width),(top+bottom)/(2*small.height)))
+-    return found_print, hits[0] if possible == 1 and len(hits) == 1 else None
++                unresolved |= not rules_out_words(word_views, requested)
++                continue
++            compatible, supported = label_match(label, requested)
++            possible += int(compatible)
++            if supported:
++                hits.append(point)
++    if not printed or possible > 1:
++        return bool(printed), None
++    if not unresolved and len(hits) == possible == 1:
++        return True, hits[0]
++    from menu_readback import resolve
++    return True, resolve(printed, requested)
+ 
+ # Grayscale character references rendered from Pillow’s default face and Arimo.
+ # Copyright 2026 The Arimo Project Authors (https://github.com/googlefonts/arimo)
+--- a/build_submission.py
++++ b/build_submission.py
+@@ -86,6 +86,8 @@
+             code_cell('moving-lanes', '%%writefile moving_lanes.py\n' + crossing),
+             code_cell('flash-sequence', '%%writefile flash_sequence.py\n' + flashes),
+             code_cell('button-print', '%%writefile button_print.py\n' + Path(__file__).with_name('button_print.py').read_text(encoding='utf-8')),
++            *[code_cell(name.replace('_','-'), f'%%writefile {name}.py\n' + Path(__file__).with_name(name+'.py').read_text(encoding='utf-8'))
++              for name in ('ocr_worker', 'ocr_client', 'menu_readback')],
+             code_cell('minefield', '%%writefile minefield.py\n' + mines),
+             code_cell('numbered-tile-fonts', '%%writefile numbered_tile_fonts.py\n' + digit_fonts),
+             code_cell('crate-puzzle', '%%writefile crate_puzzle.py\n' + crates),

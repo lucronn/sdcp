@@ -58,7 +58,7 @@ def relabel(board, names):
     registry.write_text(json.dumps(info,indent=2)+"\n")
 
 
-def run(root, kit, previous, trial, offline, *, followup=False, per_word=False, only=None, fixtures=None, builds=None):
+def run(root, kit, previous, trial, offline, *, followup=False, per_word=False, only=None, fixtures=None, builds=None, prepare_board=None):
     root.mkdir(parents=True)
     if offline is None:
         offline = root / "offline"
@@ -77,6 +77,8 @@ def run(root, kit, previous, trial, offline, *, followup=False, per_word=False, 
         stage("easy",kit,board,offline,viewport=[width,height])
         if names:
             relabel(board,names)
+        if prepare_board:
+            prepare_board(board)
         order = ("trial","previous") if i % 2 else ("previous","trial")
         for role in order:
             package = packages[role]
