@@ -10,6 +10,25 @@ import sync_notebook as entry
 
 
 class SelectedSourceTests(unittest.TestCase):
+    def test_normal_sync_uses_the_readme_from_the_advertised_main_commit(self):
+        revision = "a" * 40
+        tag = "new-player"
+        url = f"{entry.PUBLIC}{tag}/{entry.NAME}"
+        package = b"new notebook"
+        digest = sha256(package).hexdigest()
+        readme = f"[Download the selected contest notebook]({url})".encode()
+        head = {"object": {"type": "commit", "sha": revision}}
+        release = {"tag_name": tag, "draft": False, "assets": [
+            {"name": entry.NAME, "state": "uploaded", "browser_download_url": url,
+             "size": len(package), "digest": "sha256:" + digest}]}
+        with patch.object(entry, "release_metadata", side_effect=[json.dumps(head), json.dumps(release)]) as metadata:
+            with patch.object(entry, "fetch", return_value=readme) as fetch:
+                selected = entry.selected_release()
+        self.assertEqual(selected["notebook"], digest)
+        self.assertEqual([c.args[0] for c in metadata.call_args_list], [
+            f"repos/{entry.REPOSITORY}/git/ref/heads/main", f"repos/{entry.REPOSITORY}/releases/tags/{tag}"])
+        fetch.assert_called_once_with(f"https://raw.githubusercontent.com/{entry.REPOSITORY}/{revision}/README.md")
+
     def test_pinned_readme_and_matching_source(self):
         tag = "tested"
         base = f"{entry.PUBLIC}{tag}/"

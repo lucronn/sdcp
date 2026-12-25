@@ -25,6 +25,12 @@ The first Ubuntu timing worker stopped before taking samples because its setup p
 
 The same reader was also replayed on fresh keyboard-start boards by two other authors. The original player supplied the live cameras. On Rohinsai4529’s game, the two readers made 245 and 178 native reads. On Ankita15k’s game they made 107 and 50. Both versions reproduced all 149 original moves and every sampled color in each game. [Transfer measurements](transfer.json) · [Original board sources](../../flash-format/stage_boards.py).
 
+## Check the ordinary download
+
+GitHub's main commit selected this release while the raw main-branch README still linked to the preceding notebook. The practice installer now reads the README at the commit GitHub advertises, then verifies the selected asset and its bytes. I ran it in the existing contest workspace and an empty workspace. The empty workspace’s copy cleared six rounds in a fresh delayed Easy game. It matched 149 of 149 decisions and 596 of 596 pictures from the earlier release's game. [Observed release disagreement](registry-observation.json) · [Installed game and camera check](installed-entry.json) · [Installer](../../../submission-output/sync_notebook.py)
+
+The repeated Ubuntu jobs also have separate receipts. [Second fresh pair](ubuntu-fresh-repeat.json) · [Second standard-game check](ubuntu-stock-repeat.json)
+
 ## Reproduce
 
 Extract the preceding [first-fading-control](https://github.com/lucronn/sdcp/releases/tag/first-fading-control) source archive into `BEFORE` and prepare the original organizer kit. Build the previous notebook's native helper cell in `BEFORE`. Extract `hard-full-after.tar.gz` for the Hard camera and the `delayed-easy-after` directory from `mac-fresh.tar.gz` for the Easy camera. Then run the following from this directory.

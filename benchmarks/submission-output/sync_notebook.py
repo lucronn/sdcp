@@ -15,7 +15,6 @@ from urllib.request import Request, urlopen
 
 REPOSITORY = "lucronn/sdcp"
 PUBLIC = f"https://github.com/{REPOSITORY}/releases/download/"
-README = f"https://raw.githubusercontent.com/{REPOSITORY}/main/README.md"
 NAME = "sdcp-contest.ipynb"
 
 
@@ -48,6 +47,11 @@ def release_metadata(endpoint):
 
 
 def selected_release(*, readme=None, include_source=False):
+    if readme is None:
+        head = json.loads(release_metadata(f"repos/{REPOSITORY}/git/ref/heads/main"))["object"]
+        if head["type"] != "commit" or not re.fullmatch(r"[0-9a-f]{40}", head["sha"]):
+            raise ValueError("Expected the current main commit from GitHub")
+        readme = fetch(f"https://raw.githubusercontent.com/{REPOSITORY}/{head['sha']}/README.md").decode()
     pattern = (
         r"\[Download the selected contest notebook\]\(("
         + re.escape(PUBLIC)
@@ -55,7 +59,7 @@ def selected_release(*, readme=None, include_source=False):
         + re.escape(NAME)
         + r")\)"
     )
-    matches = re.findall(pattern, fetch(README).decode() if readme is None else readme)
+    matches = re.findall(pattern, readme)
     if len(matches) != 1:
         raise ValueError("Expected one selected notebook in the public project README")
     url, tag = matches[0]
