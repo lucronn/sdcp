@@ -5,7 +5,7 @@ on:
       study:
         description: Which contest reader to check
         type: choice
-        options: [selection, first-fade, full-clock, recurring-colors, printed-words, other-button, per-word]
+        options: [selection, first-fade, full-clock, recurring-colors, printed-words, other-button, per-word, stable-spelling]
         default: selection
 permissions:
   contents: read
@@ -14,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        mode: ${{ fromJSON(inputs.study == 'full-clock' && '["before","after"]' || inputs.study == 'recurring-colors' && '["timing","fresh","stock"]' || inputs.study == 'other-button' && '["renamed","transfer","duplicate","original","stock"]' || inputs.study == 'per-word' && '["renamed","new-transfer","duplicate","original","stock"]' || '["fresh","stock"]') }}
+        mode: ${{ fromJSON(inputs.study == 'full-clock' && '["before","after"]' || inputs.study == 'recurring-colors' && '["timing","fresh","stock"]' || inputs.study == 'other-button' && '["renamed","transfer","duplicate","original","stock"]' || inputs.study == 'per-word' && '["renamed","new-transfer","duplicate","original","stock"]' || inputs.study == 'stable-spelling' && '["recovery","unseen","duplicate","stock"]' || '["fresh","stock"]') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -57,6 +57,7 @@ jobs:
           if [[ "$STUDY" == printed-words || "$STUDY" == other-button || "$STUDY" == per-word ]]; then runner="benchmarks/four-color-memory/flash-format/independent-modes/printed-buttons/word-shapes/hosted.py"; fi
           if [[ "$STUDY" == other-button ]]; then args+=(--other-button); fi
           if [[ "$STUDY" == per-word ]]; then args+=(--per-word); fi
+          if [[ "$STUDY" == stable-spelling ]]; then runner="benchmarks/four-color-memory/flash-format/independent-modes/printed-buttons/stable-spelling/linux.py"; fi
           python -u "$runner" "$MODE" "$RUNNER_TEMP/contest-player" "${args[@]}"
       - uses: actions/upload-artifact@v6
         if: always()

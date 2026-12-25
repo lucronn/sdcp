@@ -1,0 +1,45 @@
+--- a/button_print.py
++++ b/button_print.py
+@@ -129,21 +129,38 @@
+     return rules_out_words([text.split() if text else () for text in readings], requested)
+ 
+ 
++def minimum_letter_edits(observed, wanted):
++    """Fewest edits even if every ambiguous stem takes its most favorable reading."""
++    previous = list(range(len(wanted) + 1))
++    for row, seen in enumerate(observed, 1):
++        current = [row]
++        for col, expected in enumerate(wanted, 1):
++            substitution = previous[col - 1] + (not compatible_letter(seen, expected))
++            current.append(min(current[-1] + 1, previous[col] + 1, substitution))
++        previous = current
++    return previous[-1]
++
++
+ def rules_out_words(words, requested):
+-    """A poorly read neighbor cannot supply or erase another word's evidence."""
++    """Compare only whole words that are legible and stable across every cut."""
+     if len(words) != 5:
+         return False
+     expected = requested.split()
+     if any(len(row) != len(expected) for row in words):
+         return False
++    stable = []
+     for wanted, alternatives in zip(expected, zip(*words)):
+         observed = alternatives[0]
+-        if (observed and len(wanted) >= 2 and len(observed) >= 2
+-                and all(word == observed for word in alternatives)
++        if not observed or any(word != observed for word in alternatives):
++            continue
++        if (len(wanted) >= 2 and len(observed) >= 2
+                 and not compatible_letter(observed[0], wanted[0])
+                 and not compatible_letter(observed[-1], wanted[-1])):
+             return True
+-    return False
++        stable.append((observed, wanted))
++    if not any(len(seen) != len(wanted) for seen, wanted in stable):
++        return False
++    return sum(minimum_letter_edits(seen, wanted) for seen, wanted in stable) >= 3
+ 
+ 
+ def label_match(label, requested):

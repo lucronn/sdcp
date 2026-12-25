@@ -58,20 +58,21 @@ def relabel(board, names):
     registry.write_text(json.dumps(info,indent=2)+"\n")
 
 
-def run(root, kit, previous, trial, offline, *, followup=False, per_word=False, only=None):
+def run(root, kit, previous, trial, offline, *, followup=False, per_word=False, only=None, fixtures=None, builds=None):
     root.mkdir(parents=True)
     if offline is None:
         offline = root / "offline"
         cache(offline)
     packages = {"previous":previous, "trial":trial}
-    pins = participants(followup,per_word)
+    pins = participants(followup,per_word) if builds is None else builds
     for role, package in packages.items():
         assert sha256((package/"sdcp-contest.ipynb").read_bytes()).hexdigest() == pins[role]["notebook"]
-    cases = cases_for(followup,per_word)
+    catalog = CASES if fixtures is None else fixtures
+    cases = cases_for(followup,per_word) if fixtures is None else fixtures.keys()
     for i,case in enumerate(cases):
         if only is not None and case != only:
             continue
-        names,(width,height,day,salt) = CASES[case]
+        names,(width,height,day,salt) = catalog[case]
         board = root/case/"board"
         stage("easy",kit,board,offline,viewport=[width,height])
         if names:
@@ -88,18 +89,22 @@ def run(root, kit, previous, trial, offline, *, followup=False, per_word=False, 
             print(case,role,flush=True)
 
 
-def score(root, output, *, followup=False, per_word=False, only=None):
+def score(root, output, *, followup=False, per_word=False, only=None, fixtures=None, builds=None, headings=None):
     titles = labels() | read(REFERENCE.parents[1]/"headings.json") | read(SELECTED.parent/"headings.json") | read(REFERENCE/"full-headings.json")
     if per_word:
         titles.update(read(HERE/"other-button/per-word/scoring-headings.json"))
-    pins = participants(followup,per_word)
+    if headings:
+        titles.update(headings)
+    pins = participants(followup,per_word) if builds is None else builds
+    catalog = CASES if fixtures is None else fixtures
+    cases = cases_for(followup,per_word) if fixtures is None else fixtures.keys()
     result = {}
-    for case in cases_for(followup,per_word):
+    for case in cases:
         if only is not None and case != only:
             continue
         roles = {}
         controls = audit_camera.controls_for("easy")
-        names, _ = CASES[case]
+        names, _ = catalog[case]
         if names:
             controls = controls.replace("Easy Mode", names[0])
         for role in pins:
