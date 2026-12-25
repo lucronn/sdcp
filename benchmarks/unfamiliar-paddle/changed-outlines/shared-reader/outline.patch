@@ -1,0 +1,52 @@
+--- a/sdcp_change_grid.c
++++ b/sdcp_change_grid.c
+@@ -30,0 +31,21 @@
++}
++
++static inline uint8_t min3(uint8_t a, uint8_t b, uint8_t c) {
++    uint8_t ab = a < b ? a : b;
++    return ab < c ? ab : c;
++}
++
++static inline uint8_t max3(uint8_t a, uint8_t b, uint8_t c) {
++    uint8_t ab = a > b ? a : b;
++    return ab > c ? ab : c;
++}
++
++static inline uint8_t outline_pixel(const uint8_t *above, const uint8_t *line,
++        const uint8_t *below, int left, int x, int right, int threshold) {
++    uint8_t low = min3(min3(above[left], line[left], below[left]),
++                       min3(above[x], line[x], below[x]),
++                       min3(above[right], line[right], below[right]));
++    uint8_t high = max3(max3(above[left], line[left], below[left]),
++                        max3(above[x], line[x], below[x]),
++                        max3(above[right], line[right], below[right]));
++    return high - low >= threshold ? 255 : 0;
+@@ -62,15 +83,12 @@
+-                int above = y > 0 ? y - 1 : y;
+-                int below = y + 1 < height ? y + 1 : y;
+-                for (int x = left; x < right; x++) {
+-                    int x0 = x > 0 ? x - 1 : x;
+-                    int x1 = x + 1 < width ? x + 1 : x;
+-                    int low = 255, high = 0;
+-                    for (int dy = above; dy <= below; dy++) {
+-                        const uint8_t *line = pixels + (size_t)dy * width;
+-                        for (int dx = x0; dx <= x1; dx++) {
+-                            if (line[dx] < low) low = line[dx];
+-                            if (line[dx] > high) high = line[dx];
+-                        }
+-                    }
+-                    mask[(size_t)y * width + x] = high - low >= threshold ? 255 : 0;
+-                }
++                const uint8_t *line = pixels + (size_t)y * width;
++                const uint8_t *above = y == 0 ? line : line - width;
++                const uint8_t *below = y + 1 == height ? line : line + width;
++                uint8_t *row = mask + (size_t)y * width;
++                if (left == 0)
++                    row[0] = outline_pixel(above, line, below, 0, 0, width > 1, threshold);
++                int start = left == 0 ? 1 : left;
++                int stop = right == width ? width - 1 : right;
++                for (int x = start; x < stop; x++)
++                    row[x] = outline_pixel(above, line, below, x - 1, x, x + 1, threshold);
++                if (right == width && width > 1)
++                    row[width - 1] = outline_pixel(above, line, below, width - 2, width - 1, width - 1, threshold);
