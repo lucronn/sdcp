@@ -35,9 +35,9 @@ def run(root):
         for name in ("practice.json", "gga_run_details.json", "submission.parquet", "notebook/listening.json"):
             (dest / name).parent.mkdir(exist_ok=True)
             shutil.copyfile(work / name, dest / name)
-        raw = (work / "games/off_line/turns.jsonl").read_bytes()
+        episode = read(dest / "practice.json")
+        raw = (work / episode["evidence_directory"] / "turns.jsonl").read_bytes()
         (dest / "turns.jsonl.gz").write_bytes(gzip.compress(raw, mtime=0))
-        episode, = read(dest / "practice.json")["episodes"]
         record, = read(dest / "gga_run_details.json")["per_game_results"]
         assert record["status"] == "ok" and not record["action_errors"] and not record["dropped"]
         assert episode["notebook_sha256"] == package["notebook"]
