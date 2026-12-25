@@ -14,36 +14,36 @@ import contest_check
 from contest_check import games
 
 
-def builds():
-    return {role: games.read(study / "candidate.json")
-            for role, study in (("previous", HERE.parent), ("trial", HERE))}
+def builds(study=HERE):
+    return {role: games.read(path / "candidate.json")
+            for role, path in (("previous", study.parent), ("trial", study))}
 
 
-def play(root, kit, previous, trial, output, case=None, offline=None, trial_first=False):
+def play(root, kit, previous, trial, output, case=None, offline=None, trial_first=False, study=HERE):
     fixtures = dict(reversed(contest_check.CASES.items())) if trial_first else contest_check.CASES
     games.run(root, kit, previous, trial, offline, only=case, fixtures=fixtures,
-              builds=builds(), prepare_board=contest_check.typography)
-    games.score(root, output, only=case, fixtures=contest_check.CASES, builds=builds(),
+              builds=builds(study), prepare_board=contest_check.typography)
+    games.score(root, output, only=case, fixtures=contest_check.CASES, builds=builds(study),
                 headings=games.read(OPTICS / "headings.json"))
 
 
-def hosted(mode, root):
+def hosted(mode, root, study=HERE):
     evidence = root / "evidence"
     evidence.mkdir(parents=True, exist_ok=True)
     previous, trial = root / "previous", root / "trial"
     kit = previous / "kit"
     prepare = games.BENCH / "submission-output/public-roster/hosted-linux/prepare.py"
-    run_path(str(prepare))["stage"](previous, notebook_release=games.read(HERE.parent / "release.json"),
+    run_path(str(prepare))["stage"](previous, notebook_release=games.read(study.parent / "release.json"),
                                      keep_source_archive=True)
-    build = run_path(str(HERE / "build.py"))["build"]
+    build = run_path(str(study / "build.py"))["build"]
     identity = build(previous / "practice-source.tar.gz", kit, trial)
-    if identity != games.read(HERE / "package.json"):
+    if identity != games.read(study / "package.json"):
         raise ValueError("The Ubuntu build differs from the frozen package")
     if mode == "stock":
         check = run_path(str(games.REFERENCE / "qualify.py"))["standard"]
-        check("ubuntu", root / "stock", kit, trial, evidence, study=HERE, reference=games.SELECTED)
+        check("ubuntu", root / "stock", kit, trial, evidence, study=study, reference=games.SELECTED)
     elif mode == "readings":
-        compare = run_path(str(HERE / "measure.py"))["compare"]
+        compare = run_path(str(study / "measure.py"))["compare"]
         compare(previous, trial, kit, evidence / "readings.json")
     else:
         case = "serif" if mode.startswith("repeat-") else mode
@@ -54,7 +54,7 @@ def hosted(mode, root):
                        run=os.environ.get("GITHUB_RUN_ID"), mode=mode,
                        order=(["trial","previous"] if trial_first or mode=="serif-duplicate" else ["previous","trial"]))
         (evidence / "machine.json").write_text(json.dumps(machine,indent=2)+"\n")
-        play(root / "games", kit, previous, trial, evidence / "games.json", case=case, trial_first=trial_first)
+        play(root / "games", kit, previous, trial, evidence / "games.json", case=case, trial_first=trial_first, study=study)
         print(contest_check.pack(root / "games", evidence / (mode + ".tar.gz"), [case]))
 
 
@@ -68,8 +68,11 @@ if __name__ == "__main__":
     native = sub.add_parser("hosted")
     native.add_argument("mode", choices=["stock","readings","repeat-a","repeat-b","repeat-c", *contest_check.CASES])
     native.add_argument("root", type=Path)
+    for command in (local,native):
+        command.add_argument("--paired-views", action="store_true")
     args = cli.parse_args()
+    study = HERE / "paired-views" if args.paired_views else HERE
     if args.command == "play":
-        play(*(getattr(args, k).resolve() for k in ("root","kit","previous","trial","output")), offline=args.offline)
+        play(*(getattr(args, k).resolve() for k in ("root","kit","previous","trial","output")), offline=args.offline, study=study)
     else:
-        hosted(args.mode, args.root.resolve())
+        hosted(args.mode, args.root.resolve(), study=study)

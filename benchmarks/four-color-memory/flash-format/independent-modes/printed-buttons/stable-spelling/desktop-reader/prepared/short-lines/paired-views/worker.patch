@@ -1,0 +1,95 @@
+--- a/build_submission.py
++++ b/build_submission.py
+@@ -70 +70 @@
+-    from menu_readback import worker
++    from menu_readback import prepare_readers
+@@ -72,3 +72 @@
+-    reader = worker()
+-    reader.prepare()
+-    ready = reader.process is not None and reader.process.poll() is None
++    ready = prepare_readers()
+--- a/menu_readback.py
++++ b/menu_readback.py
+@@ -2,0 +3,2 @@
++from concurrent.futures import ThreadPoolExecutor
++from threading import Lock
+@@ -10,2 +12,6 @@
+-@lru_cache(maxsize=1)
+-def worker():
++_pair_lock = Lock()
++_lane = ThreadPoolExecutor(max_workers=1, thread_name_prefix="contrast")
++
++
++@lru_cache(maxsize=2)
++def worker(companion=False):
+@@ -17,3 +23 @@
+-@lru_cache(maxsize=32)
+-def stable_text(size, pixels):
+-    reader = worker()
++def ready(reader):
+@@ -24,9 +28,47 @@
+-    if reader.process is None:
+-        raise OSError("Local English reader unavailable")
+-    patch = Image.frombytes("L", size, pixels).convert("RGBA")
+-    raw = patch.tobytes()
+-    views = []
+-    for contrast in (False, True):
+-        words = recognize(raw, *size, worker=reader, run="printed-controls", label_contrast=contrast)
+-        result = transcription(words)
+-        if result["confidence"] is None or result["confidence"] < 80:
++    return reader.process is not None
++
++
++def submit(function, *args):
++    try:
++        return _lane.submit(function, *args)
++    except (RuntimeError, OSError):
++        return None
++
++
++def prepare_readers():
++    with _pair_lock:
++        companion = submit(ready, worker(True))
++        primary = ready(worker())
++        if companion is not None:
++            companion.result()
++        return primary
++
++
++def read_view(reader, raw, size, contrast):
++    words = recognize(raw, *size, worker=reader, run="printed-controls", label_contrast=contrast)
++    result = transcription(words)
++    if result["confidence"] is None or result["confidence"] < 80:
++        return None
++    line = result["text"].casefold()
++    return line if re.fullmatch(r"[a-z]+(?: [a-z]+)*", line) else None
++
++
++@lru_cache(maxsize=32)
++def stable_text(size, pixels):
++    raw = Image.frombytes("L", size, pixels).convert("RGBA").tobytes()
++    with _pair_lock:
++        primary = worker()
++        if not ready(primary):
++            raise OSError("Local English reader unavailable")
++        secondary = worker(True)
++        pending = submit(read_view, secondary, raw, size, True) if ready(secondary) else None
++        enhanced = None
++        try:
++            ordinary = read_view(primary, raw, size, False)
++        finally:
++            if pending is not None:
++                try:
++                    enhanced = pending.result()
++                except (OSError, EOFError, ValueError):
++                    pending = None
++        if ordinary is None:
+@@ -34,5 +76,3 @@
+-        line = result["text"].casefold()
+-        if not re.fullmatch(r"[a-z]+(?: [a-z]+)*", line):
+-            return None
+-        views.append(line)
+-    return views[0] if views[0] == views[1] else None
++        if pending is None:
++            enhanced = read_view(primary, raw, size, True)
++        return ordinary if ordinary == enhanced else None
