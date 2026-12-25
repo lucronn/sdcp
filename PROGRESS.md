@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Read the button before the first flash
+
+The old contest reader checked each button twice, one contrast after the other. I let those reads run together. On the same Ubuntu menu the time to locate the button fell from **59 to 41 ms** across eight pairs, with identical words, confidence scores and clicks. The extra reader used **25 MiB** more memory. [Watch four actual reads on the clock](media/practice-demos/paired-menu-views/before-the-flash.mp4) · [Native calls and timings](benchmarks/four-color-memory/flash-format/independent-modes/printed-buttons/stable-spelling/desktop-reader/prepared/short-lines/paired-views/ubuntu-readings.json)
+
+In four fresh Ubuntu games per player, the serial reader kept every picture and cleared at least three rounds in **2/4** games. The paired reader did it in **2/4**. The median first reply fell from **135 to 116 ms**. Both versions cleared six rounds on the two complete runs and withheld every click on duplicate labels. The new notebook stays experimental. [All four game pairs](benchmarks/four-color-memory/flash-format/independent-modes/printed-buttons/stable-spelling/desktop-reader/prepared/short-lines/paired-views/) · [Download the source and original games](https://github.com/lucronn/sdcp/releases/tag/paired-menu-views)
+
 ## Four OCR threads read two buttons
 
 The Linux text reader used four CPU threads to read two small button labels. I gave it one. Across eight pairs on the same picture, the worker used **40 ms of CPU, down from 160 ms**, and returned exactly the same words, confidence scores and click. The time to choose the button fell from **74 to 71 ms**. [See both measurements on the same scale](benchmarks/four-color-memory/flash-format/independent-modes/printed-buttons/stable-spelling/desktop-reader/prepared/short-lines/ubuntu-timings.png) · [Inspect every reading](benchmarks/four-color-memory/flash-format/independent-modes/printed-buttons/stable-spelling/desktop-reader/prepared/short-lines/ubuntu-readings.json)
