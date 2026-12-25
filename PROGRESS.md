@@ -2,6 +2,11 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## When the controllers switch
+
+The game changed which paddle the keys moved at **15.6 seconds**. The previous player kept following the instructions. The revision checked the paddle positions after its own keypresses and switched assignments at **32.0 seconds**. In the last half minute the old player returned **zero balls** and the revision returned **four**. Both answered 299 turns. [Watch the same minute side by side](media/practice-demos/paddle-key-feedback/the-controllers-switched.mp4) · [Measured key responses and original pictures](benchmarks/unfamiliar-paddle/two-paddle-rally/at-wall/control-motion/steady/mac-handoff.json) · [Issue 222](https://github.com/lucronn/sdcp/issues/222)
+
+When the labels were wrong from the start, S moved the right paddle down 18 pixels. W moved it back up 18. The left paddle stayed put. The player corrected its controls in **2.4 seconds** and returned **eight balls in a row**. The first version forgot that evidence during a short pause and returned zero. [Inspect the two keypresses](benchmarks/unfamiliar-paddle/two-paddle-rally/at-wall/control-motion/two-keypresses.png) · [The failed version and the repair](benchmarks/unfamiliar-paddle/two-paddle-rally/at-wall/control-motion/)
 ## Which paddle do the arrow keys move?
 
 I mirrored a Pong court so the arrow keys moved the left paddle. The previous download made **zero returns and 15 misses**. The new player returned **nine balls in a row and missed once**, even when I swapped black and white. Then I played the same notebook twice and changed only “left” and “right” in the instructions. The mislabeled copy missed fifteen. Both complete runs answered all 299 turns. [Watch both copies side by side](media/practice-demos/mirrored-court-controls/which-paddle-do-the-keys-move.mp4) · [All games, source and the incomplete first control](benchmarks/unfamiliar-paddle/two-paddle-rally/at-wall/qualification/) · [Issue 221](https://github.com/lucronn/sdcp/issues/221)

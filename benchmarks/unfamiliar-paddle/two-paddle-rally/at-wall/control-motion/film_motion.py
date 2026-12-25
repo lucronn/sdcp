@@ -18,6 +18,10 @@ def font(size, bold=False):
     return ImageFont.truetype(str(FONTS/("dm-sans-bold.ttf" if bold else "dm-sans.ttf")),size)
 
 
+def key_name(key):
+    return {"ArrowUp":"Up arrow","ArrowDown":"Down arrow"}.get(key,key.upper())
+
+
 def jpeg(folder,key):
     path=folder/"pictures"/(key+".jpg")
     assert sha256(path.read_bytes()).hexdigest()==key
@@ -54,7 +58,7 @@ def render(root,scorecard,movie):
                 d.rectangle((x-1,146,x+522,517),outline="#9caba0")
                 _,best,misses,_=FILM["board_state"](score["events"],t)
                 returned=sum(mark["kind"]=="return" and mark["t"]<=t for mark in score["events"])
-                key=" + ".join(keys.get(tick//4*4,[])) or "—"
+                key=" + ".join(key_name(k) for k in keys.get(tick//4*4,[])) or "—"
                 d.text((x,529),f"Key request   {key}",font=small,fill=INK)
                 d.text((x,563),f"Returns  {returned}     Longest  {best}     Misses  {misses}",font=head,fill=INK)
             switched=tick>=data["trial"]["switch_frame"]
@@ -68,7 +72,7 @@ def render(root,scorecard,movie):
                         if evidence["confirmed"]<=tick<evidence["confirmed"]+23:
                             delta=abs(evidence["pictures"][-1]["centers"][int(evidence["moving_side"]=="right")]
                                       -evidence["pictures"][0]["centers"][int(evidence["moving_side"]=="right")])
-                            note=f'{evidence["key"]} moved the {evidence["moving_side"]} paddle {evidence["direction"]} {delta:g} px.'
+                            note=f'{key_name(evidence["key"])} moved the {evidence["moving_side"]} paddle {evidence["direction"]} {delta:g} px.'
                     if flip["frame"]+23<=tick:
                         note=f'At {flip["seconds"]:.2f} s the player changed its key assignments.'
             d.text((25,633),note,font=font(22,True),fill=GREEN if corrections and tick>=corrections[0]["frame"] else GOLD if switched else INK)
