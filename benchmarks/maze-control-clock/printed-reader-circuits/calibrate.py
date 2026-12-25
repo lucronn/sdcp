@@ -50,6 +50,20 @@ def run(root):
                   missed_outside_callback=any(d["outside_callback_exhausts_budget"] for d in gaps.get(64, {}).get("deadlines", [])),
                   inside_callback_without_thread_cpu=any(d["without_thread_cpu_exhausts_budget"] and not d["outside_callback_exhausts_budget"]
                                                          for d in gaps.get(128, {}).get("deadlines", [])))
+    outcome["original_calibration_target"] = checks
+    # The organizer can render continuously while the player waits. These
+    # rendered turns have no handout-derived deadline; their stage clocks remain valid.
+    def recorded_gap(frame):
+        row = gaps.get(frame, {})
+        stage = row.get("intervals_ns") or {}
+        if not stage or row.get("unresolved") != 0 or row["missed"] < 1:
+            return False
+        return row["already_rendered"] + len(row["deadlines"]) == row["missed"]
+
+    checks = dict(measured_preparation=checks["preparation_delay"], measured_callback=checks["player_delay"],
+                  preparation_outside_callback=gaps.get(64, {}).get("outside_callback_ns", 0) > 400_000_000,
+                  callback_sleep_off_cpu=gaps.get(128, {}).get("thread_cpu_ns", 500_000_000) < 50_000_000,
+                  pause_receipts=all(recorded_gap(frame) for frame in (64,128)))
     outcome["checks"] = checks
     (evidence / "calibration.json").write_text(json.dumps(outcome, indent=2) + "\n")
     assert all(checks.values()), checks

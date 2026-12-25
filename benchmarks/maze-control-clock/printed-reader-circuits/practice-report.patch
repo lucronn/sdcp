@@ -2,7 +2,7 @@
 +++ b/practice_gap_clocks.py
 @@ -2,0 +3 @@
 +from fractions import Fraction
-@@ -93,0 +95,55 @@
+@@ -93,0 +95,58 @@
 +
 +
 +def gap_budget(previous, current):
@@ -15,10 +15,10 @@
 +    detail = current.get("preceding_gap_clock") or {}
 +    row = dict(frame=previous["frame"], next_frame=current["frame"], missed=gap["count"])
 +    accounting = gap["accounting"]
-+    if ("handout_frame_range" not in accounting or not isinstance(detail, dict) or detail.get("accounting") != accounting
++    if (not isinstance(detail, dict) or detail.get("accounting") != accounting
 +            or detail.get("issued_frame") != row["frame"] or detail.get("next_frame") != row["next_frame"]
 +            or detail.get("missed") != row["missed"]):
-+        return dict(row, unavailable="No matching receipt and handout range")
++        return dict(row, unavailable="No matching gap receipt")
 +    participant = detail.get("participant") or {}
 +    gateway = detail.get("gateway_clock") or {}
 +    if (not isinstance(participant, dict) or not isinstance(gateway, dict) or "seconds" not in previous
@@ -35,19 +35,22 @@
 +        return dict(row, unavailable="Invalid recorded intervals or thread CPU")
 +    outside = times["elapsed_ns"] - times["agent_ns"]
 +    residual = times["elapsed_ns"] - cpu
++    result = dict(row, intervals_ns=times, thread_cpu_ns=cpu, outside_callback_ns=outside,
++                  elapsed_less_thread_cpu_ns=residual, already_rendered=accounting["already_rendered"],
++                  unresolved=accounting["unresolved"], wall_clock_only=accounting["wall_clock_only"], deadlines=[])
++    if "handout_frame_range" not in accounting:
++        return dict(result, deadline_unavailable="No bounded handout frame in the receipt")
 +    low, high = accounting["handout_frame_range"]
 +    rate = Fraction(str(previous["fps"]))
-+    deadlines = []
 +    for frame in range(gap["first"], gap["last"]+1, previous["grid_frames"]):
 +        if frame <= accounting["run_frame"] or frame > accounting["received_frame"]:
 +            continue
 +        earliest = 1_000_000_000 * max(0, frame-high) / rate
 +        latest = 1_000_000_000 * max(0, frame-low) / rate
-+        deadlines.append(dict(frame=frame, earliest_ms=float(earliest/1_000_000), latest_ms=float(latest/1_000_000),
++        result["deadlines"].append(dict(frame=frame, earliest_ms=float(earliest/1_000_000), latest_ms=float(latest/1_000_000),
 +                              outside_callback_exhausts_budget=outside >= latest,
 +                              without_thread_cpu_exhausts_budget=residual >= latest))
-+    return dict(row, intervals_ns=times, thread_cpu_ns=cpu, outside_callback_ns=outside,
-+                elapsed_less_thread_cpu_ns=residual, deadlines=deadlines)
++    return result
 +
 +
 +def missed_decision_budget(turns):

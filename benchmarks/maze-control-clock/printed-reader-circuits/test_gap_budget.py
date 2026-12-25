@@ -65,6 +65,16 @@ class TestBudget(unittest.TestCase):
         self.assertEqual((report["missed"], report["measured_deadlines"]), (2, 1))
         self.assertEqual([d["frame"] for d in report["replies"][0]["deadlines"]], [12])
 
+    def test_callback_intervals_survive_when_rendering_passes_both_frames(self):
+        before, after = gap()
+        after["previous"]["run_frame"] = after["previous"]["received_frame"]
+        after["preceding_gap_clock"]["accounting"] = following_gap(before, after)["accounting"]
+        report = missed_decision_budget([before, after])
+        row, = report["replies"]
+        self.assertEqual((row["already_rendered"], row["wall_clock_only"], row["unresolved"]), (2, 0, 0))
+        self.assertEqual(row["intervals_ns"]["elapsed_ns"], 450_000_000)
+        self.assertEqual((row["deadlines"], report["measured_deadlines"]), ([], 0))
+
     def test_unnumbered_and_adjacent_do_not_create_end_gaps(self):
         before, after = gap()
         after["frame"]=8
