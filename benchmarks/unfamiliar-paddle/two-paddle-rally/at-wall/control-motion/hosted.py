@@ -1,5 +1,6 @@
 """Rebuild and play the held-out physical handoff on native Ubuntu."""
 import json
+from argparse import ArgumentParser
 from pathlib import Path
 from runpy import run_path
 import subprocess
@@ -8,7 +9,7 @@ import sys
 from match import HERE, PADDLE, PINS, play
 
 
-def main(root):
+def main(root, stock=False):
     root.mkdir()
     parent = root/"parent"
     bench = PADDLE.parent
@@ -18,11 +19,17 @@ def main(root):
     trial = root/"trial"
     subprocess.run([sys.executable,HERE/"build.py",parent/"practice-source.tar.gz",parent/"kit",trial],check=True)
     assert (trial/"package.json").read_bytes() == (HERE/"package.json").read_bytes()
-    games = root/"games"
-    play(games,parent/"kit",trial/"installed",parent/"sdcp-contest.ipynb",trial/"sdcp-contest.ipynb",None,["handoff"],1)
     output = root/"evidence"
     output.mkdir()
     archive = run_path(str(bench/"mixed-practice-roster/evidence.py"))["archive"]
+    if stock:
+        circuit = root/"stock"
+        subprocess.run([sys.executable,PADDLE/"changed-outlines/rail-scanlines/stock.py",circuit,
+                        "--kit",parent/"kit","--candidate",trial,"--expected-notebook",PINS["trial"],"--saves"],check=True)
+        print(archive(circuit/"records",output/"ubuntu-stock.tar.gz"))
+        return
+    games = root/"games"
+    play(games,parent/"kit",trial/"installed",parent/"sdcp-contest.ipynb",trial/"sdcp-contest.ipynb",None,["handoff"],1)
     for role in ("selected","trial"):
         name="handoff-"+role
         print(archive(games/name,output/("ubuntu-"+name+".tar.gz")))
@@ -30,4 +37,8 @@ def main(root):
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1]).resolve())
+    cli = ArgumentParser(description=__doc__)
+    cli.add_argument("root",type=Path)
+    cli.add_argument("--stock",action="store_true")
+    args = cli.parse_args()
+    main(args.root.resolve(),args.stock)
