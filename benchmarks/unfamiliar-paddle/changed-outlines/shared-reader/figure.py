@@ -6,6 +6,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.font_manager import fontManager
+from matplotlib.lines import Line2D
 
 HERE = Path(__file__).resolve().parent
 fonts = HERE.parents[3] / "site/fonts"
@@ -45,7 +46,8 @@ for axis, title, data in zip(axs, ["Mac", "Ubuntu"], results, strict=True):
     axis.set_xlabel("Reduction in CPU time (%)",color=ink,labelpad=7)
 fig.text(.048,.92,"How much CPU did the same pictures take?",fontsize=21,fontweight="bold",color=ink)
 fig.text(.048,.84,"1,047 identical outlines across three game recordings and two text editors.",fontsize=12,color=ink)
-fig.text(.048,.075,"●  Screen reader",color=teal,fontsize=12,fontweight="bold")
-fig.text(.237,.075,"■  Whole player",color=gold,fontsize=12,fontweight="bold")
+for x, label, marker, color in ((.05, "Screen reader", "o", teal), (.242, "Whole player", "s", gold)):
+    fig.add_artist(Line2D([x], [.088], marker=marker, ls="none", ms=8, color=color, transform=fig.transFigure))
+    fig.text(x + .014, .075, label, color=color, fontsize=12, fontweight="bold")
 fig.text(.435,.075,"Seven alternating runs per host. A negative value means slower.",fontsize=10,color=ink)
 fig.savefig(HERE / "same-inputs.png",dpi=170,facecolor=paper)
