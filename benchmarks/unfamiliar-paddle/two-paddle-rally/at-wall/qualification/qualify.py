@@ -7,7 +7,7 @@ import tarfile
 from tempfile import TemporaryDirectory
 
 from courts import HERE, PINS
-from evidence import check, read
+from evidence import BENCH, check, read
 from returned import check as check_kaggle
 from control_labels import compare
 
@@ -17,6 +17,9 @@ def verify(assets, baselines, kit, results):
     book=assets/"sdcp-contest.ipynb"
     source=assets/"practice-source.tar.gz"
     assert sha256(source.read_bytes()).hexdigest()==PINS["trial"]["source"]
+    organizer = read(BENCH/"submission-output/public-roster/hosted-linux/inputs.json")
+    for name, digest in organizer["files"].items():
+        assert sha256((kit/name).read_bytes()).hexdigest() == digest, name
     hosts={}
     for host in ("mac","ubuntu"):
         hosts[host]=check(assets/("qualification-"+host+".tar.gz"),baselines/(host+"-stock.tar.gz"),
@@ -57,7 +60,7 @@ def verify(assets, baselines, kit, results):
                           wire_requests=sum(r["wire_requests"].values()))
     checks["ubuntu"]["save_layouts"]=hosts["ubuntu"]["saves"]
     hosted_replays=sum(v["matching_controls"] for v in saved["replays"].values())
-    summary=dict(releases=PINS,hosts=checks,returned_kaggle_controls=hosted_replays,
+    summary=dict(releases=PINS,hosts=checks,organizer_files=len(organizer["files"]),returned_kaggle_controls=hosted_replays,
                  same_controls_after_inversion=matched,
                  eligible=(all(r["passed"] for r in hosts.values()) and hosted_replays==598
                            and hosts["ubuntu"]["saves"]==["flat","nested"]))

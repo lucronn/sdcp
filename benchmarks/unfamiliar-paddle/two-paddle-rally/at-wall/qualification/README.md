@@ -16,6 +16,24 @@ At 40.05 s and 42.05 s the selected patch of court is identical, byte for byte. 
 
 I applied the guest watch and host reader to every patch of an 8 × 6 grid in three two-second intervals beginning 0.05, 20.05 and 40.05 seconds into the new recording. Seven of 144 selections changed and returned while their endpoints matched. Thirteen changed without returning within the interval and 124 stayed equal. An independent check compared every answer with the native pixels. The figure shows the longest of the seven returns. The local replay supplies display updates and timestamps from the camera. This experiment measures visible events at 20 Hz. [All 144 results](desktop-watch.json) · [Generic practice-camera adapter](../../../../desktop-demos/selected-pixel-return/practice_camera.py) · [Same production watcher on road and text-editor recordings](../../../../desktop-demos/selected-pixel-return/)
 
+## Release qualification
+
+| Host | Court | Longest rally, previous → new | Misses, previous → new | Replies, previous / new |
+| --- | --- | ---: | ---: | ---: |
+| Mac | mirrored | 0 → 9 | 15 → 1 | 299 / 299 |
+| Mac | mirrored-inverted | 0 → 9 | 15 → 1 | 299 / 299 |
+| Ubuntu | mirrored-inverted | 0 → 9 | 15 → 1 | 299 / 299 |
+
+All paired games started with matching pictures. The runner reconstructed every organizer request from the retained original JPEGs and control ledger. Reversing the colors preserved all 299 trial controls on Mac. The wrong-label comparison was a separate experiment. Its first run missed the scheduled request at frame 8 and received 1,192 of 1,196 pictures. It recorded zero returns and 15 misses. The complete repeat received all 1,196 pictures and produced the same tally. The replay uses the complete repeat. [Mac scorecard](mac.json) · [Ubuntu scorecard](ubuntu.json) · [Correct and exchanged controls](control-labels.json) · [First attempt](first-label-control.json)
+
+On each host the new notebook matched the previous download on all 596 controls, the 596 pictures at those decisions and the visible outcomes across the four regular 30-second practice games. The runner verified all 102 files in the pinned organizer kit. Ubuntu rebuilt the identical release, passed 838 package tests and ran both supported notebook input layouts. Kaggle completed a private offline CPU save. The returned notebook reproduced all 598 controls from the two Mac trial cameras when served locally. The save produced the organizer's placeholder row. The experiment used public practice and produced no ranked submission. [Qualification decision](qualification.json) · [Hosted notebook and replay receipts](kaggle.json) · [Ubuntu job](https://github.com/lucronn/sdcp/actions/runs/51692396497)
+
+To verify the release, download the source, notebook, two original wide trials, three qualification archives and both exchanged-label archives from this release into `ASSETS`. Put the two stock circuit archives from the previous five-rail-rows release into `BASELINES` and use the pinned official kit for `KIT`. Run with the organizer's Python environment. [Asset digests](../archives.json) · [Previous release](https://github.com/lucronn/sdcp/releases/tag/five-rail-rows)
+
+```sh
+python qualify.py ASSETS BASELINES KIT /tmp/qualification
+```
+
 ## Reproduce the desktop measurement
 
 Unpack `qualification-mac.tar.gz` from the release into `MAC`. Use the desktop checkout's Python environment with Pillow installed. [Original assets and notebook](https://github.com/lucronn/sdcp/releases/tag/paddle-at-the-wall)

@@ -2,6 +2,14 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Which paddle do the arrow keys move?
+
+I mirrored a Pong court so the arrow keys moved the left paddle. The previous download made **zero returns and 15 misses**. The new player returned **nine balls in a row and missed once**, even when I swapped black and white. Then I played the same notebook twice and changed only “left” and “right” in the instructions. The mislabeled copy missed fifteen. Both complete runs answered all 299 turns. [Watch both copies side by side](media/practice-demos/mirrored-court-controls/which-paddle-do-the-keys-move.mp4) · [All games, source and the incomplete first control](benchmarks/unfamiliar-paddle/two-paddle-rally/at-wall/qualification/) · [Issue 221](https://github.com/lucronn/sdcp/issues/221)
+
+**The desktop watcher caught a crossing that two screenshots missed.** On one patch the first and last pictures matched pixel for pixel. The ball crossed in between. SDCP's desktop code measured **950 ms** from the first change to the return. It sent two times and zero images. Across 144 patch-and-time combinations, the watcher found seven such changes. I ran it locally on the original game recording. [See the exact three pictures](benchmarks/unfamiliar-paddle/two-paddle-rally/at-wall/qualification/ball-crossing.png) · [Check all 144 results](benchmarks/unfamiliar-paddle/two-paddle-rally/at-wall/qualification/desktop-watch.json)
+
+I selected this notebook after both machines matched the preceding download on all 596 controls and decision pictures in the four public games. Both notebook layouts ran on Ubuntu. The notebook returned by Kaggle's private save reproduced 598 controls. [Qualification](benchmarks/unfamiliar-paddle/two-paddle-rally/at-wall/qualification/qualification.json) · [Download the selected release](https://github.com/lucronn/sdcp/releases/tag/paddle-at-the-wall)
+
 ## Reading a paddle when it touches the wall
 
 When a paddle reached the wall, its white outline became part of the wall. My first two-paddle player could locate both paddles on **35 of 299 turns** in the wider Pong window. I taught it to read two narrow strips along each paddle’s path and compare them with the surrounding pixels. On the same 299 turns it found both **283 times**. The largest position error was just over five pixels. [Inspect the paired readings](benchmarks/unfamiliar-paddle/two-paddle-rally/at-wall/replayed-paddles.json)

@@ -70,9 +70,13 @@ def main():
     parser.add_argument("--bounds", type=int, nargs=4, required=True, metavar=("X", "Y", "WIDTH", "HEIGHT"))
     args = parser.parse_args()
     sys.path.insert(0, str(args.sdcp.resolve()))
-    frames = pictures(args.camera, history(args.camera), *args.frames)
-    run = sha256((args.camera / "pictures.json").read_bytes()).hexdigest()[:32]
-    print(json.dumps(asyncio.run(evaluate(frames, args.bounds, run)), indent=2))
+    try:
+        frames = pictures(args.camera, history(args.camera), *args.frames)
+        run = sha256((args.camera / "pictures.json").read_bytes()).hexdigest()[:32]
+        result = asyncio.run(evaluate(frames, args.bounds, run))
+    except (OSError, ValueError) as exc:
+        parser.exit(1, f"{exc}\n")
+    print(json.dumps(result, indent=2))
 
 
 if __name__ == "__main__":

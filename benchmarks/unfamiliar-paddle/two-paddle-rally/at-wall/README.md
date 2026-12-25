@@ -4,7 +4,7 @@ The first two-paddle reader lost sight of both ends as soon as one paddle ran in
 
 The revision measures the light or dark paddle on two lines while the outline is clear. If it loses the outline, it compares both lines with their neighbors. It accepts the position only when each line still shows a single paddle-width run and the two agree on the center. On those very same 299 decisions it could locate both paddles 283 times. Its largest error on the accepted centers was 5.25 original pixels. [Every position compared with the independent camera](replayed-paddles.json) · [Participant source change](recovery.patch)
 
-In a new minute on the wider court its longest rally reached **9 returns**, and **1 balls** went past the paddles. The first two-paddle notebook had let 8 go past. The recording covers the full minute at twice game speed. Amber lines mark frames where the new player had to recover the paddles. The green marker is its own predicted intercept. [Watch the full comparison](../../../../media/practice-demos/paddle-at-the-wall/both-paddles-at-the-wall.mp4) · [All 299 reproduced controls and visual marks](intercepts.json)
+In a new minute on the wider court its longest rally reached **9 returns**, and **one ball** went past the paddles. The first two-paddle notebook had let 8 go past. The recording covers the full minute at twice game speed. Amber lines mark frames where the new player had to recover the paddles. The green marker is its own predicted intercept. [Watch the full comparison](../../../../media/practice-demos/paddle-at-the-wall/both-paddles-at-the-wall.mp4) · [All 299 reproduced controls and visual marks](intercepts.json)
 
 | Host | Window | Longest rally | Total returns | Misses | Replies, previous / trial |
 | --- | --- | ---: | ---: | ---: | ---: |
@@ -15,7 +15,7 @@ In a new minute on the wider court its longest rally reached **9 returns**, and 
 
 The 1024 × 720 window was held out until the second notebook was frozen. All three sizes use the same external Pong game and the same underlying court. Every pair started with matching pictures. A return requires the ball to reverse at a paddle. A passage beyond either one ends a rally. [Mac scorecards](mac.json) · [Ubuntu scorecard](ubuntu.json) · [Ubuntu run](https://github.com/lucronn/sdcp/actions/runs/51689531557) · [Criteria frozen before play](registration.md) · [Original recordings and packaged source](https://github.com/lucronn/sdcp/releases/tag/paddle-at-the-wall)
 
-The package built from the previous release, compiled six native helpers and passed **838 tests**. On the previous three single-paddle cameras, all 447 moves still matched the selected notebook. This is an experimental practice notebook. [Package receipt](package.json) · [Single-paddle controls](single-paddle-controls.json)
+The package built from the previous release, compiled six native helpers and passed **838 tests**. On the previous three single-paddle cameras, all 447 moves still matched the selected notebook. This notebook subsequently passed selection on reflected courts and the four standard games. [Selection evidence](qualification/) [Package receipt](package.json) · [Single-paddle controls](single-paddle-controls.json)
 
 ![The original paddle touches the bottom wall. The two marked strips locate its center at 579.8 pixels.](one-frame.png)
 
