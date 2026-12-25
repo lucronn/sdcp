@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## One player across 32 game openings
+
+I played back 32 short practice episodes through one copy of the Kaggle notebook, then reversed the order. All **6,418 moves** in each direction matched a fresh copy on both Mac and Ubuntu. The check also exposed a missing ability. On both memory-game recordings the selected download waited for all 149 turns. An earlier experimental player clicked 28 times on Easy and 41 times on Hard. [Every decision and the reproduction](benchmarks/submission-output/episode-boundaries/) · [Issue 223](https://github.com/lucronn/sdcp/issues/223) · [The memory-game follow-up](https://github.com/lucronn/sdcp/issues/224)
+
 ## When the controllers switch
 
 I changed which paddle the keys moved **15.6 seconds** into a game of Pong. The old player kept following the instructions. The new player watched which paddle moved after each keypress. When two different keys moved the wrong paddle, it switched at **32.0 seconds**. In the last 30 seconds the old player returned **0 balls** and the revision returned **4**. [Watch both players through the switch](media/practice-demos/paddle-key-feedback/the-controllers-switched.mp4) · [All four cases and the first failed revision](benchmarks/unfamiliar-paddle/two-paddle-rally/at-wall/control-motion/) · [Issue 222](https://github.com/lucronn/sdcp/issues/222)
