@@ -1,0 +1,74 @@
+--- a/button_print.py
++++ b/button_print.py
+@@ -48,8 +48,9 @@
+     if not 2 <= len(runs) <= 48:
+         return None
+-    glyphs, aspects = [], []
++    glyphs, aspects, boxes = [], [], []
+     for left,right in runs:
+         _,top,_,bottom = mask.crop((left,0,right,gray.height)).getbbox()
+         crop = gray.crop((left,top,right,bottom))
++        boxes.append((left,top,right,bottom))
+         glyphs.append(np.asarray(crop.resize((12,16),Image.Resampling.BILINEAR)).ravel())
+         aspects.append(crop.width / crop.height)
+@@ -63,10 +64,19 @@
+     if errors.max() > .115 or errors.mean() > .065:
+         return ""
+-    space = max(3,round((bounds[3]-bounds[1])*.25))
++    gaps = sorted(b[0] - a[1] for a, b in zip(runs, runs[1:]))
++    typical_gap = gaps[(len(gaps)-1)//2]
++    space = max(3, round((bounds[3]-bounds[1])*.30))
++    if typical_gap < space:
++        space = max(space, 2*typical_gap+1)
+     words = []
+     for i,winner in enumerate(winners):
+         if i and runs[i][0] - runs[i-1][1] >= space:
+             words.append(" ")
+-        words.append(ascii_letters[winner//20].lower())
++        char = ascii_letters[winner//20]
++        # The isolated shapes of uppercase I and lowercase l can be identical.
++        # Keep that ambiguity when the source ink is one uninterrupted stem.
++        if char in "Il" and all(mask.crop(boxes[i]).getprojection()[1]):
++            char = "|"
++        words.append(char.lower())
+     return "".join(words)
+ 
+@@ -96,4 +106,19 @@
+ 
+ 
++def label_match(label, requested):
++    """Distinguish a supported target from another shape that could match it."""
++    if len(label) != len(requested):
++        return False, False
++    supported = True
++    for index, (seen, wanted) in enumerate(zip(label, requested)):
++        if seen == wanted:
++            continue
++        if seen != "|" or wanted not in "li":
++            return False, False
++        if wanted == "i" and index and requested[index-1] != " ":
++            supported = False
++    return True, supported
++
++
+ def locate_printed_button(jpeg, small, name, components):
+     faces = button_faces(small,components)
+@@ -103,4 +128,5 @@
+         return True, None
+     hits = []
++    possible = 0
+     found_print = False
+     with Image.open(BytesIO(jpeg)) as source:
+@@ -115,7 +141,9 @@
+             if label is not None:
+                 found_print = True
+-            if label == name.casefold():
+-                hits.append(((left+right)/(2*small.width),(top+bottom)/(2*small.height)))
+-    return found_print, hits[0] if len(hits)==1 else None
++                compatible, supported = label_match(label, name.casefold())
++                possible += int(compatible)
++                if supported:
++                    hits.append(((left+right)/(2*small.width),(top+bottom)/(2*small.height)))
++    return found_print, hits[0] if possible == 1 and len(hits) == 1 else None
+ 
+ # Grayscale character references rendered from Pillow’s default face and Arimo.
