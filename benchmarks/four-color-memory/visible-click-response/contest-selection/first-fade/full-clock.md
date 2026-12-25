@@ -1,0 +1,3 @@
+# Run a complete ten-minute Hard game
+
+Give each frozen notebook one unmodified, anonymous ten-minute game of Hard on a separate native Ubuntu worker. Use the same original game, 1512 × 982 viewport, 2029-03-27 date and first-fade-full-clock salt. Neither contestant receives game titles or internal state. The game runs while it decides. Preserve every camera, the authentic gateway score, input receipts and late or omitted replies. Count independently verified rounds and compare only where seed and opening match. Publish complete response coverage and the last evidenced level. Separately report incomplete traces. This extension does not change the short experiment's requirements or supply a leaderboard score.
