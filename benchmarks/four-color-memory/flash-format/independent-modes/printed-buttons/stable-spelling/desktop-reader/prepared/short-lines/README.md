@@ -23,6 +23,12 @@ Three fresh CI machines repeated the unique menu with the order reversed in A an
 | B | 211 ms | 160 ms | 592 / 592 |
 | C | 143 ms | 103 ms | 592 / 596 |
 
+## Practice release checks
+
+Two clean public downloads rebuilt with all 102 pinned organizer files. On the same 30-second Mac opening, the selected download waited through 149 turns and the one-thread prerelease cleared six rounds. Both received all 596 pictures. [Download identities](public-downloads.json) · [Original games](public-game.json)
+
+Across the four stock games, each host matched all 596 controls and decision-time pictures. Each also matched 6,418 recorded controls in both orders of the 32-episode replay. The deliberately different comparison first diverged at frame 48. Both Ubuntu offline save layouts passed. Thirteen of the 14 practice selection checks passed. The two missed Ubuntu openings kept the new build experimental. [Selection decision](qualification.json) · [Mac stock games](mac-stock.json) · [Ubuntu stock games](ubuntu-stock.json) · [Mac episode replay](mac-boundaries.json) · [Ubuntu episode replay](ubuntu-boundaries.json)
+
 ## Reproduce
 
 Run `python build.py PREPARED_SOURCE ORGANIZER_KIT EMPTY_OUTPUT` to rebuild from the prepared reader’s source. With both packages installed and psutil available, run `python measure.py PREPARED_PACKAGE NEW_PACKAGE ORGANIZER_KIT measurements.json` to replay all eight pairs and both engine conditions. Run `python verify.py` to recheck the original registered measurements. Run `python rematches.py INITIAL_UBUNTU_ARCHIVE WORKFLOW_DOWNLOAD_DIRECTORY report.json` to rescore all four pairs from the original organizer cameras.
