@@ -2,6 +2,14 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## When the crop cuts through a letter
+
+Two buttons said the same thing. My player clicked one because its crop cut off the bottom of a letter on the other. I changed it to read a little more of that button when ink reaches the edge. On **32 new Ubuntu menus**, it found **16/16** available targets, up from **13/16**, and left **16/16** missing or duplicated targets alone. Across all **120 menus**, wrong clicks went from **2 to 0**. [Watch the old and new crops](media/practice-demos/clipped-menu-label/one-more-row.mp4) · [Every decision and the reader change](benchmarks/printed-menu-ink/clipped-label/) · [Issue 236](https://github.com/lucronn/sdcp/issues/236)
+
+## Read the other button before clicking
+
+The earlier contest player spent 30 seconds staring at the start screen. The revised player read the requested button, checked the uncertain word on its neighbor and **cleared six rounds**. Replaying the same opening with only the new instruction parser still produced zero clicks. On a separate set of fresh menus, both players made the same wrong click. That led to the crop repair above. [Watch both game cameras](media/practice-demos/quoted-menu-reader/read-the-other-button.mp4) · [Results, opening comparison and code](benchmarks/printed-menu-ink/) · [Issue 235](https://github.com/lucronn/sdcp/issues/235)
+
 ## Where the maze lost two turns
 
 The menu reader once spent **463 ms** answering a maze turn. The practice runner now shows how much of each missed turn’s budget went to the decision thread and how much of the reply elapsed outside the decision function. The original receipt shows **254 ms outside** and **17 ms of decision-thread CPU**. Two turns came due at 150 and 350 ms. Subtracting those 17 ms still leaves both late, with the other measured times held fixed. [Watch the original game frames](media/practice-demos/stock-maze-deadlines/where-the-turn-went.mp4) · [Report and implementation](benchmarks/maze-control-clock/printed-reader-circuits/) · [Issue 234](https://github.com/lucronn/sdcp/issues/234)

@@ -1,0 +1,17 @@
+# Reading a named start button
+
+The earlier contest player stayed on the start screen for 30 seconds. Its successor clicked the requested button and cleared six rounds of the four-pad memory game in the same time. The two notebooks received the same start picture and seed. Each received 596 pictures. The revised player made 24 clicks in 148 decisions. Both players waited for the entire second game when two buttons had the requested label. The recorder counted completed rounds from the organizer's camera. [Watch the two games](../../media/practice-demos/quoted-menu-reader/read-the-other-button.mp4) · [Game measurements](ubuntu-games.json) · [Original game cameras and installable notebook](https://github.com/lucronn/sdcp/releases/tag/quoted-menu-reader)
+
+Two changes made the opening possible. The player can extract the exact quoted label from the game instructions. When it reads the target confidently and one word on the *other* button is uncertain, it checks the rival's spelling and word position in the original pixels. The target still needs complete positive evidence. I replayed the original opening request with just the instruction change. It still waited. The full player clicked at (673, 347). All three builds waited on the duplicate opening. [Participant replies on identical inputs](ablation.json) · [Reader patch](reader.patch) · [Reader tests](test_rival_word.py)
+
+| Ubuntu browser menus | Earlier targets found | Revised targets found | Wrong clicks, earlier → revised |
+| --- | ---: | ---: | ---: |
+| 32 earlier images, 16 targets | 14 | 14 | 0 → 0 |
+| 24 earlier images, 12 targets | 10 | 11 | 0 → 0 |
+| 32 new images, 16 targets | 16 | 16 | 1 → 1 |
+
+The first version met the practice game threshold and missed the registered panel threshold. Both players clicked one of two identical buttons on the fresh panel. The next study traces that wrong click to an incomplete crop. On Mac, the two players found 10 and 12 targets on the earlier 24 images. The Mac run preloaded the English reader with a longer startup allowance after a startup timeout. Those rows measure recognition after preparation. [Registration](registration.md) · [Ubuntu counts](ubuntu-panels.json) · [All earlier decisions](ubuntu-previous-panel.json) · [All revised decisions](ubuntu-trial-panel.json) · [Mac decisions and preparation](mac-warm.json) · [Mac replay driver](warm_panel.py) · [Follow-up repair](clipped-label/)
+
+A clean Ubuntu download reproduced 149 of 149 moves and pictures in each of four stock games. Both offline save layouts passed, with 102 organizer files verified. Installation passed 908 tests. [Stock results](ubuntu-stock.json) · [Test output](installed-tests.txt) · [Game run](https://github.com/lucronn/sdcp/actions/runs/51727710931) · [Opening comparison](https://github.com/lucronn/sdcp/actions/runs/51728365144) · [Clean-download run](https://github.com/lucronn/sdcp/actions/runs/51727992899)
+
+The participant receives the organizer's game instructions and pictures. The fixture sets the game up and checks coordinates after each decision. To repeat the study on Ubuntu with the organizer dependencies installed, run `python3 hosted.py /tmp/menu-game` from this directory, then `python3 hosted_replay.py /tmp/menu-openings` for the isolated instruction comparison. Use fresh output directories. [Workflow](../../.github/workflows/contest-memory-selection.yml) · [Package checksums](package.json)
