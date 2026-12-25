@@ -1,0 +1,13 @@
+# The other button kept the player on the menu
+
+I changed the visible names on a four-color game and asked the player to select the left button. The first experimental reader could read that button at five contrast thresholds. On the right it saw an uncertain letter in the first word. The next word was clear in all five views and differed from the requested word at both ends. The revised reader used that evidence to rule out the rival and start the game. The five views came from the same picture. [Every reading and the two native boxes](opening.json) · [Reader and checks](reader.patch) · [Criteria fixed before replay](registration.md)
+
+In two fresh 30-second Mac games, the earlier reader waited through all 149 turns. The revision clicked at frame 4, the game accepted the click at frame 6, and the player completed six rounds. Both received the same opening JPEG, seed and 596 consecutive pictures. The independent scorer checked flashes, accepted pad clicks, visible echoes and the next level. The film runs the two recordings on the same clock and jumps ahead to the end. [Watch the 16-second comparison](https://lucronn.github.io/sdcp/#replay-841edceb216b9a8c) · [Game records and round evidence](mac-renamed.json)
+
+## Two native Linux controls
+
+The original contest reader read “Cancel” as “cancei” on a saved GTK dialog. The revised reader recognized “Cancel” and withheld a match for “Cancei”. Both read “Save”. All four recordings had identical pixels inside the two button labels, giving **two distinct native crops**. The evaluator supplied the bounds. The Mac ran the offline reader on those original pixels. SDCP’s existing desktop OCR also read both labels with label contrast enabled. Its ordinary setting read “Cancel” and missed “Save”. These checks measure the letters inside the crop. [Two crops and original coordinates](gtk-crops/) · [Contest reader answers](desktop.json) · [Existing desktop OCR](desktop-ocr.json) · [Reproduce the checks](gtk_controls.py)
+
+## Rebuild and replay
+
+From the parent directory, run `python build.py PREVIOUS_SOURCE.tar.gz ORGANIZER_KIT OUTPUT --other-button` using the [selected source release](https://github.com/lucronn/sdcp/releases/tag/recurring-color-readings). The build checks the original source, frozen notebook and installed tests. `python games.py run-followup RECORDINGS ORGANIZER_KIT FIRST_EXPERIMENT FINAL_EXPERIMENT` stages the pinned independent game and changes only its visible button labels and the instruction that names the requested button. Then run `python games.py score-followup RECORDINGS results.json`. The game's code, startup mechanics and clocks are the same on both sides. [Game runner and independent scorer](../games.py) · [Exact tested build](package.json)

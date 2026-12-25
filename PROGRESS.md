@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The other button kept the player on the menu
+
+I gave two contest notebooks the same starting picture. Both could read the requested button. One uncertain letter on the other button made the first reader wait for all 149 turns. The revision checked the rest of the lettering, ruled out the other button and completed **six rounds in 30 seconds**. The game acknowledged its opening click on frame 6. [Watch both games on the same clock](media/practice-demos/printed-control-words/the-other-button.mp4) · [See the five readings and the actual camera](benchmarks/four-color-memory/flash-format/independent-modes/printed-buttons/word-shapes/other-button/README.md) · [Issue 228](https://github.com/lucronn/sdcp/issues/228)
+
+On unfamiliar Chromium layouts the broader change found **3 of 8** available targets, up from zero, and withheld all six absent or ambiguous choices. Five targets still went unread. On original Linux dialog pixels, the released contest reader mistook the last letter of “Cancel” for an “i”. The revision recognized both “Cancel” and “Save”. Four captures contained only two distinct labels. [All browser outcomes](benchmarks/four-color-memory/flash-format/independent-modes/printed-buttons/word-shapes/held-out.json) · [Native dialog pixels and readings](benchmarks/four-color-memory/flash-format/independent-modes/printed-buttons/word-shapes/other-button/desktop.json)
+
 ## Reading the same flash twice
 
 On a ten-minute Hard recording, the old notebook decoded rows from 2,950 pictures. I changed it to remember four measured colors when exactly the same picture and pad positions return. It needed 504 decodes. On Mac, the whole player used **269 milliseconds of CPU, down from 1,051**, and made the same 2,999 moves. A separate Easy camera saved 45%. The film shows the counters on the same eight seconds of level 49. [Watch the flash return](media/practice-demos/recurring-color-readings/should-this-flash-be-decoded.mp4) · [Source, inputs and timings](benchmarks/four-color-memory/four-sampled-colors/recurring-readings/) · [Issue 227](https://github.com/lucronn/sdcp/issues/227)
