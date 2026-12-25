@@ -10,7 +10,7 @@ I switched the controls later in a fresh game, at 23.6 seconds. The revision rec
 
 When the instructions were wrong from the start, S moved the right paddle down 18 pixels and W moved it back up 18. The left paddle stayed put. The new player changed its assignments in **2.4 seconds** and returned **eight balls in a row**. The former download missed fifteen without a return. [See both keypresses](benchmarks/unfamiliar-paddle/two-paddle-rally/at-wall/control-motion/two-keypresses.png) · [Original camera evidence](benchmarks/unfamiliar-paddle/two-paddle-rally/at-wall/control-motion/steady/mac-exchanged.json)
 
-The new player is the selected contest download. In the four regular practice games it made the same 596 decisions as the previous player on both Mac and Ubuntu. The notebook saved by Kaggle reproduced all 897 decisions from the three control-swap games when I replayed them locally. [Download the player](https://github.com/lucronn/sdcp/releases/tag/paddle-key-feedback) · [Check the results](benchmarks/unfamiliar-paddle/two-paddle-rally/at-wall/control-motion/steady/qualification.json)
+The new player is the selected contest download. In the four regular practice games it made the same 596 decisions as the previous player on both Mac and Ubuntu. The notebook saved by Kaggle reproduced all 897 decisions from the three control-swap games when I replayed them locally. [Download the player](https://github.com/lucronn/sdcp/releases/tag/paddle-key-feedback) · [Check the results](benchmarks/unfamiliar-paddle/two-paddle-rally/at-wall/control-motion/steady/qualification.json) · [Fresh game from the public download](benchmarks/unfamiliar-paddle/two-paddle-rally/at-wall/control-motion/normal-entry.json)
 
 ## Which paddle do the arrow keys move?
 

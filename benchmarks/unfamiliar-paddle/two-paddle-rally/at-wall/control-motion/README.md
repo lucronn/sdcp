@@ -33,6 +33,8 @@ Both machines reproduced all 596 previous controls and decision pictures on the 
 
 Three archived single-paddle cameras also reproduced all 447 previous actions. [Control counts](steady/single-paddle-controls.json) · [Private save receipt for the first revision](first-private-save.json)
 
+I synced the selected GitHub download into a fresh local registry and checked the project’s normal practice entry. Playing the later controller swap through that entry reproduced all 299 controls and all 1,196 camera pictures. [Download and game receipt](normal-entry.json) · [Raw game](https://github.com/lucronn/sdcp/releases/download/paddle-key-feedback/normal-entry-mac.tar.gz)
+
 ## Reproduce
 
 Install the organizer practice environment, including the pinned SDK and its browser. Download the previous paddle-at-the-wall source for `PARENT` and its selected notebook for `PREVIOUS`. The release includes both experimental source packages, their notebooks, the captured games and the full ordinary circuits. The development checkout contains the original game recordings used for the progress tracker. [Raw release assets](https://github.com/lucronn/sdcp/releases/tag/paddle-key-feedback) · [SHA-256 and size of every archive](archives.json)
