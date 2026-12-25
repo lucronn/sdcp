@@ -1,5 +1,12 @@
 name: Qualify the contest memory and paddle player
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      study:
+        description: Which contest reader to check
+        type: choice
+        options: [selection, first-fade]
+        default: selection
 permissions:
   contents: read
 jobs:
@@ -37,7 +44,14 @@ jobs:
           python -m playwright install chromium
           if ! pkg-config --exists libjpeg; then sudo apt-get install -y libjpeg-dev; fi
       - name: Run the frozen player
-        run: python -u benchmarks/four-color-memory/visible-click-response/contest-selection/qualification.py "${{ matrix.mode }}" "$RUNNER_TEMP/contest-player"
+        env:
+          STUDY: ${{ inputs.study }}
+          MODE: ${{ matrix.mode }}
+        run: |
+          study=benchmarks/four-color-memory/visible-click-response/contest-selection
+          runner="$study/qualification.py"
+          if [ "$STUDY" = first-fade ]; then runner="$study/first-fade/qualify.py"; fi
+          python -u "$runner" "$MODE" "$RUNNER_TEMP/contest-player"
       - uses: actions/upload-artifact@v6
         if: always()
         with:

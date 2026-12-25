@@ -1,0 +1,52 @@
+--- a/flash_sequence.py
++++ b/flash_sequence.py
+@@ -11,0 +12 @@
++FLASH_DELTA = 45
+@@ -330 +331 @@
+-                        if max(abs(a-b) for a,b in zip(now, idle)) >= 45)
++                        if max(abs(a-b) for a,b in zip(now, idle)) >= FLASH_DELTA)
+@@ -449,0 +451,28 @@
++def translated_pads(previous, idle, painted):
++    """Match complete current centers to idle appearances and one common displacement."""
++    if len(painted) != 4:
++        return ()
++    matches = [[point for point, rgb in painted.items() if color_distance(rgb, color) <= 12]
++               for color in idle]
++    if any(len(group) > 1 for group in matches):
++        return ()
++    anchored = {group[0] for group in matches if group}
++    missing = [i for i, group in enumerate(matches) if not group]
++    if len(anchored) + len(missing) != 4 or len(missing) > 1:
++        return ()
++    if missing:
++        i = missing[0]
++        point, = painted.keys() - anchored
++        # The fourth center has to be visible in its own right. Its color must
++        # still indicate only its previous idle pad, even during an early fade.
++        plausible = [j for j, color in enumerate(idle) if color_distance(painted[point], color) < FLASH_DELTA]
++        if plausible != [i]:
++            return ()
++        matches[i] = [point]
++    points = tuple(group[0] for group in matches)
++    offsets = [(x - old_x, y - old_y) for (x, y), (old_x, old_y) in zip(points, previous)]
++    if any(max(axis) - min(axis) > 3 for axis in zip(*offsets)):
++        return ()
++    return points
++
++
+@@ -478,2 +506,0 @@
+-        # A single flash can change one pad. Re-register only if we see all four
+-        # original colors and every center moved by the same displacement.
+@@ -481,6 +508,3 @@
+-        matches = [[p for p in centers if color_distance(rgb.getpixel(p),color) <= 12] for color in self.idle]
+-        if any(len(group) != 1 for group in matches):
+-            return values
+-        relocated = tuple(group[0] for group in matches)
+-        delta = [(x-u,y-v) for (x,y),(u,v) in zip(relocated,self.pads)]
+-        if len(set(relocated)) != 4 or any(max(axis)-min(axis)>3 for axis in zip(*delta)):
++        painted = {point: rgb.getpixel(point) for point in centers}
++        relocated = translated_pads(self.pads, self.idle, painted)
++        if not relocated:
+@@ -492 +516 @@
+-        return bool(self.idle) and sum(color_distance(v, b) >= 45 for v, b in zip(values, self.idle)) >= 2
++        return bool(self.idle) and sum(color_distance(v, b) >= FLASH_DELTA for v, b in zip(values, self.idle)) >= 2
