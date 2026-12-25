@@ -1,0 +1,13 @@
+--- a/build_submission.py
++++ b/build_submission.py
+@@ -65,0 +66 @@
++import os
+@@ -66,0 +68,8 @@
++
++if os.getenv('KAGGLE_IS_COMPETITION_RERUN'):
++    from menu_readback import worker
++    preparing = perf_counter()
++    reader = worker()
++    reader.prepare()
++    ready = reader.process is not None and reader.process.poll() is None
++    print(f"[SDCP] Desktop OCR ready={ready} preparation_ms={(perf_counter()-preparing)*1000:.3f}", flush=True)
