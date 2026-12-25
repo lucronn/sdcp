@@ -1,0 +1,51 @@
+--- a/button_print.py
++++ b/button_print.py
+@@ -181 +181,23 @@
+-def label_regions(jpeg, small_size, faces):
++def clipped_print(gray):
++    """Look for separated strokes and a partial stroke crossing a crop boundary."""
++    low, high = gray.getextrema()
++    if high - low < 60:
++        return False
++    w, h = gray.size
++    mid = (low + high) // 2
++    corners = [gray.getpixel(p) for p in ((0,0), (w-1,0), (0,h-1), (w-1,h-1))]
++    if min(corners) <= mid < max(corners):
++        return False
++    light_ink = min(corners) <= mid
++    mask = gray.point([255 * ((v > mid) == light_ink) for v in range(256)])
++    box = mask.getbbox()
++    if not box or (box[0] > 0 and box[1] > 0 and box[2] < w and box[3] < h):
++        return False
++    runs = len(re.findall(b"\\x01+", bytes(mask.getprojection()[0])))
++    if not 2 <= runs <= 48:
++        return False
++    strips = [((0,0,w,1),w), ((0,h-1,w,h),w), ((0,0,1,h),h), ((w-1,0,w,h),h)]
++    return any(0 < mask.crop(bounds).histogram()[255] <= length/3 for bounds,length in strips)
++
++
++def label_regions(jpeg, small_size, faces, *, inset=(.08, .18)):
+@@ -185,0 +208 @@
++        inset_x, inset_y = inset
+@@ -189,2 +212,2 @@
+-            boxes.append((round((left+w*.08)*sx), round((top+h*.18)*sy),
+-                          round((right-w*.08)*sx), round((bottom-h*.18)*sy)))
++            boxes.append((round((left+w*inset_x)*sx), round((top+h*inset_y)*sy),
++                          round((right-w*inset_x)*sx), round((bottom-h*inset_y)*sy)))
+@@ -208 +231,10 @@
+-    for (left, top, right, bottom), gray in zip(faces, label_regions(jpeg, small.size, faces), strict=True):
++    regions = list(label_regions(jpeg, small.size, faces))
++    clipped = [i for i, gray in enumerate(regions) if clipped_print(gray)]
++    if clipped:
++        # Decode all affected labels in one more pass over the same delivered JPEG.
++        extended = label_regions(jpeg, small.size, [faces[i] for i in clipped], inset=(.04, .06))
++        for i, wider in zip(clipped, extended, strict=True):
++            if clipped_print(wider):
++                return True, None
++            regions[i] = wider
++    for i, ((left, top, right, bottom), gray) in enumerate(zip(faces, regions, strict=True)):
+@@ -211 +243,3 @@
+-            continue
++            if i not in clipped:
++                continue
++            label = ""  # A previously clipped rival still needs a complete reading.
