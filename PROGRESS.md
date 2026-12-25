@@ -2,6 +2,14 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Reading two buttons used to take a whole picture
+
+I changed how the contest player reads a menu. After finding the buttons in a thumbnail, it used to expand **1,484,784 full-resolution pixels** to read their labels. Now it returns **10,782 pixels**. Across 25 recorded menus, every crop and every decision matched. On Ubuntu it took **3.21 → 1.02 ms** to prepare the crops. The complete button decision took **61.6 → 62.7 ms**. [Watch the pixels each reader returned](media/practice-demos/printed-menu-regions/read-three-regions.mp4) · [Every timing and game](benchmarks/four-color-memory/flash-format/independent-modes/printed-buttons/stable-spelling/desktop-reader/prepared/short-lines/paired-views/label-regions/) · [Issue 233](https://github.com/lucronn/sdcp/issues/233)
+
+Across the four Ubuntu pairs, median first replies were **124.7 → 116.4 ms** and complete games were **2/4 → 3/4**. Both versions made zero clicks in the separate duplicate-label game. The new player met the registered game timing threshold. [All four pairs](benchmarks/four-color-memory/flash-format/independent-modes/printed-buttons/stable-spelling/desktop-reader/prepared/short-lines/paired-views/label-regions/results.json) · [Download the notebook and original game cameras](https://github.com/lucronn/sdcp/releases/tag/printed-menu-regions)
+
+Two clean downloads played the same 30 seconds on the Mac. The previous practice player made 0 clicks and cleared 0 rounds. The new reader made 25 clicks and cleared 6 rounds. This compares the whole text reader with the current practice download. The new notebook stays experimental. In the Mac stock maze it missed 5 decisions and scored 16 points against the previous download's 20. The longest reply before a missed turn took 463 ms. [Verified downloads](benchmarks/four-color-memory/flash-format/independent-modes/printed-buttons/stable-spelling/desktop-reader/prepared/short-lines/paired-views/label-regions/public-game.json) · [Both 32-episode replays](benchmarks/four-color-memory/flash-format/independent-modes/printed-buttons/stable-spelling/desktop-reader/prepared/short-lines/paired-views/label-regions/qualification.json)
+
 ## Four pictures arrived one turn late
 
 I found a mistake in the scorekeeper. When the organizer skipped a decision, it sometimes sent the intervening pictures with the next request. I rebuilt **6,523 original requests across 44 games** and recovered 80 pictures from history. In the last four Ubuntu game pairs, both builds got every picture and cleared **six rounds in all four games**. Each made the frame-8 decision twice. One older Mac run genuinely lacked 52 pictures, so its round total is still unknown. [All corrected game records](benchmarks/four-color-memory/camera-history/rechecked.json)
