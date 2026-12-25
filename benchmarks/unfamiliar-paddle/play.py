@@ -145,7 +145,7 @@ class PictureRecorder:
             (output / "camera-storage.json").write_text(json.dumps(stats, indent=2) + "\n")
 
 
-def play(project, kit, notebook, output, game, minutes, day, seed_salt=None, *, published=False, cave_digs=False, profile_decisions=False, reference=None):
+def play(project, kit, notebook, output, game, minutes, day, seed_salt=None, *, published=False, cave_digs=False, profile_decisions=False, reference=None, camera_filter=None):
     from datetime import date
     from types import SimpleNamespace
 
@@ -162,6 +162,8 @@ def play(project, kit, notebook, output, game, minutes, day, seed_salt=None, *, 
 
     def observed(gateway, packet, tools):
         nonlocal recorder
+        if camera_filter is not None:
+            packet = camera_filter(packet)
         info = packet["info"]
         if not published:
             assert not {"title", "game_id", "genre"}.intersection(info)

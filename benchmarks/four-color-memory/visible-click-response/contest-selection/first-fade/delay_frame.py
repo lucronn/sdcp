@@ -3,16 +3,13 @@ from hashlib import sha256
 import json
 from pathlib import Path
 import sys
-from unittest.mock import patch
 
 HERE = Path(__file__).resolve().parent
 
 
 def play_delayed(source, kit, book, output):
     sys.path[:0] = [str(source), str(kit), str(HERE.parents[3] / "unfamiliar-paddle")]
-    import practice_notebook as practice
     from play import play
-    from_labelled = practice.without_game_labels
     original = {}
 
     def remember(tick, jpeg):
@@ -21,7 +18,6 @@ def play_delayed(source, kit, book, output):
             raise ValueError("Camera changed an already observed frame")
 
     def delay(packet):
-        packet = from_labelled(packet)
         fps = packet["info"]["fps"]
         assert fps == 20
         for key in ("frames", "history"):
@@ -39,8 +35,7 @@ def play_delayed(source, kit, book, output):
             patch_fields["image"] = original[9]
         return dict(packet, **patch_fields) if patch_fields else packet
 
-    with patch.object(practice, "without_game_labels", delay):
-        play(source, kit, book, output, "memory", .5, "2029-03-17", "first-fading-control")
+    play(source, kit, book, output, "memory", .5, "2029-03-17", "first-fading-control", camera_filter=delay)
     if set(original) != {9, 10}:
         raise ValueError("The two registered pictures never reached the gateway")
     hashes = {}
