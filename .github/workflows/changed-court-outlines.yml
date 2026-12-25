@@ -5,7 +5,7 @@ on:
       study:
         type: choice
         description: Court reader to rebuild and compare
-        options: [outlines, scanlines, stock, mouse-control, rally, rally-wall, rally-qualification, rally-motion, rally-motion-stock]
+        options: [outlines, scanlines, stock, mouse-control, rally, rally-wall, rally-qualification, rally-motion, rally-motion-stock, rally-steady, rally-steady-stock]
         default: outlines
 permissions:
   contents: read
@@ -51,11 +51,15 @@ jobs:
           if [ "$STUDY" = rally-wall ]; then runner=benchmarks/unfamiliar-paddle/two-paddle-rally/at-wall/hosted_wall.py; fi
           if [ "$STUDY" = rally-qualification ]; then runner=benchmarks/unfamiliar-paddle/two-paddle-rally/at-wall/qualification/hosted_qualification.py; fi
           if [ "$STUDY" = rally-motion ]; then runner=benchmarks/unfamiliar-paddle/two-paddle-rally/at-wall/control-motion/hosted.py; fi
-          if [ "$STUDY" = rally-motion-stock ]; then
-            python -u benchmarks/unfamiliar-paddle/two-paddle-rally/at-wall/control-motion/hosted.py "$RUNNER_TEMP/changed-outlines" --stock
-          else
-            python -u "$runner" "$RUNNER_TEMP/changed-outlines"
-          fi
+          flags=()
+          case "$STUDY" in
+            rally-motion-stock|rally-steady|rally-steady-stock)
+              runner=benchmarks/unfamiliar-paddle/two-paddle-rally/at-wall/control-motion/hosted.py
+              [[ "$STUDY" != *-stock ]] || flags+=(--stock)
+              [[ "$STUDY" != rally-steady* ]] || flags+=(--steady)
+              ;;
+          esac
+          python -u "$runner" "$RUNNER_TEMP/changed-outlines" "${flags[@]}"
       - uses: actions/upload-artifact@v6
         if: always()
         with:

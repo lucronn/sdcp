@@ -108,15 +108,15 @@ def marker(folder, timeline):
     raise ValueError("The camera never pictured the control handoff")
 
 
-def summarize(root,case,source,kit):
+def summarize(root,case,source,kit,pins=PINS):
     scores={}
     traces={}
     for role in ("selected","trial"):
         folder=root/(case+"-"+role)
-        score=SENSOR["score"](folder,PINS[role],dark_ink=True)
+        score=SENSOR["score"](folder,pins[role],dark_ink=True)
         scores[role]=score
         traces[role]=capture(folder)
-        if case=="handoff":
+        if case in ("handoff","late"):
             score["switch_frame"]=marker(folder,traces[role][0])
         late=[e for e in score["events"] if e["t"]>=30]
         best=length=0
@@ -155,9 +155,11 @@ if __name__=="__main__":
     p=ArgumentParser(description=__doc__)
     for name in ("root","source","official_kit","output"):
         p.add_argument(name,type=Path)
-    p.add_argument("--case",choices=("correct","exchanged","handoff"),required=True)
+    p.add_argument("--case",choices=("correct","exchanged","handoff","late"),required=True)
+    p.add_argument("--steady",action="store_true")
     args=p.parse_args()
-    result=summarize(args.root,args.case,args.source,args.official_kit)
+    pins=read(HERE/"steady/pins.json") if args.steady else PINS
+    result=summarize(args.root,args.case,args.source,args.official_kit,pins)
     args.output.write_text(json.dumps(result,indent=2)+"\n")
     print({role: (s["longest"],s["passes"],s["replies"]) for role,s in result.items() if role in ("selected","trial")},
           "corrections",[e["frame"] for e in result["corrections"]],"passed",result["passed"])

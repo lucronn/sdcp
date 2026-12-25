@@ -1,0 +1,46 @@
+--- a/paddle.py
++++ b/paddle.py
+@@ -557,0 +558 @@
++        self.last_image = None
+@@ -575,0 +577,21 @@
++    @staticmethod
++    def full_grid(obs):
++        grid, fps = obs.info.get("grid_frames", 4), obs.info.get("fps", 20)
++        if type(grid) is not int or grid < 2 or fps <= 0:
++            return False
++        ends = range(obs.frame - grid + 1, obs.frame + 1)
++        strip = obs.frames or ()
++        return len(strip) == grid and all(abs(t * fps - tick) <= 0.02
++                                          for (t, _), tick in zip(strip, ends))
++
++    def unchanged(self, obs):
++        """A delivered static strip can connect two completed measurements."""
++        if (self.last_image is None or not self.full_grid(obs)
++                or self.last_frame != obs.frame - obs.info.get("grid_frames", 4)
++                or obs.image != self.last_image
++                or any(pic != self.last_image for _, pic in obs.frames)):
++            self.reset()
++            return
++        self.window = None
++        self.last_frame = obs.frame
++
+@@ -577,2 +599 @@
+-        grid, fps = obs.info.get("grid_frames", 4), obs.info.get("fps", 20)
+-        if grid < 2 or fps <= 0:
++        if not self.full_grid(obs):
+@@ -581,6 +602,2 @@
+-        first = obs.frame - grid
+-        ticks = [t * fps for t, _ in (obs.frames or ()) if t * fps > first + 0.01]
+-        if (len(ticks) != grid or any(abs(t - expected) > 0.02 for t, expected
+-                                      in zip(ticks, range(first + 1, obs.frame + 1)))):
+-            self.reset()
+-            return False
++        fps = obs.info.get("fps", 20)
++        first = obs.frame - obs.info.get("grid_frames", 4)
+@@ -589 +606 @@
+-        self.size, self.last_frame = size, obs.frame
++        self.size, self.last_frame, self.last_image = size, obs.frame, obs.image
+@@ -642 +659,2 @@
+-            self.motion.reset()
++            if self.bindings:
++                self.motion.unchanged(obs)

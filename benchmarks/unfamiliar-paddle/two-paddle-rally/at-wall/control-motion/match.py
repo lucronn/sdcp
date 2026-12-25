@@ -13,10 +13,10 @@ HERE = Path(__file__).resolve().parent
 PADDLE = HERE.parents[2]
 PINS = json.loads((HERE/"pins.json").read_bytes())
 PRIOR = HERE.parent/"qualification"
-CASES = ("correct","exchanged","handoff")
+CASES = ("correct","exchanged","handoff","late")
 
 
-def rewire(path):
+def rewire(path, updates):
     source = path.read_text()
     before, handlers = source.split("// listen to keyboard events to move the paddles")
     state = """
@@ -36,7 +36,7 @@ body.controllers-changed::after { background: #d030a0; }
 """
     assert before.count("function loop() {") == before.count("// move paddles by their velocity") == 1
     before = before.replace("function loop() {", state+"\nfunction loop() {")
-    before = before.replace("// move paddles by their velocity", tick+"\n  // move paddles by their velocity")
+    before = before.replace("// move paddles by their velocity", tick.replace("=== 300",f"=== {updates}")+"\n  // move paddles by their velocity")
     before = before.replace("</style>", marker+"\n</style>")
     assert handlers.count("rightPaddle.dy") == handlers.count("leftPaddle.dy") == 3
     handlers = handlers.replace("rightPaddle.dy", "arrows.dy").replace("leftPaddle.dy", "letters.dy")
@@ -58,7 +58,7 @@ def prepare(kit, assets, root):
     (root/"kit-mirrored-inverted").rename(base)
     sys.path.insert(0,str(PRIOR))
     from control_labels import exchanged_controls
-    for case in ("exchanged","handoff"):
+    for case in ("exchanged","handoff","late"):
         target = root/("kit-"+case)
         shutil.copytree(base,target)
         if case == "exchanged":
@@ -67,7 +67,7 @@ def prepare(kit, assets, root):
             config["games"]["court_b"]["controls"] = exchanged_controls()
             registry.write_text(json.dumps(config)+"\n")
         else:
-            rewire(target/"assets/pong.html")
+            rewire(target/"assets/pong.html",460 if case=="late" else 300)
     for case in CASES:
         t = root/("kit-"+case)
         meta[case] = {path:sha256((t/path).read_bytes()).hexdigest() for path in ("assets/pong.html","games.json")}
@@ -76,16 +76,18 @@ def prepare(kit, assets, root):
     (root/"fixtures.json").write_text(json.dumps(meta,indent=2)+"\n")
 
 
-def play(root, kit, project, selected, trial, assets, cases, workers):
+def play(root, kit, project, selected, trial, assets, cases, workers, pins=PINS):
     books = dict(selected=selected, trial=trial)
     for role,book in books.items():
-        assert sha256(book.read_bytes()).hexdigest() == PINS[role]
+        assert sha256(book.read_bytes()).hexdigest() == pins[role]
     root.mkdir()
     prepare(kit,assets,root)
     def one(job):
         case,role = job
         name = case+"-"+role
         date,salt = ("2028-06-17","paddle-controller-handoff") if case=="handoff" else ("2028-04-22","mirrored-court-selection")
+        if case=="late":
+            date,salt="2029-01-13","paddle-later-handoff"
         with (root/(name+".log")).open("x") as log:
             subprocess.run([sys.executable,PADDLE/"play.py",project,root/("kit-"+case),books[role],root/name,"court_b",
                             "--minutes","1","--seed-salt",salt,"--day",date,"--profile-decisions"],
@@ -99,7 +101,9 @@ if __name__ == "__main__":
     for arg in ("root","kit","project","selected","trial"):
         cli.add_argument(arg,type=Path)
     cli.add_argument("--assets",type=Path)
-    cli.add_argument("--cases",nargs="+",choices=CASES,default=CASES)
+    cli.add_argument("--cases",nargs="+",choices=CASES,default=CASES[:3])
+    cli.add_argument("--steady",action="store_true")
     cli.add_argument("--workers",type=int,default=2)
     a=cli.parse_args()
-    play(a.root,a.kit,a.project,a.selected,a.trial,a.assets,a.cases,a.workers)
+    pins = json.loads((HERE/"steady/pins.json").read_bytes()) if a.steady else PINS
+    play(a.root,a.kit,a.project,a.selected,a.trial,a.assets,a.cases,a.workers,pins)
