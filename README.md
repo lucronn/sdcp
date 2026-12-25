@@ -30,6 +30,8 @@ Running practice locally? [Sync your workspace to the selected notebook](benchma
 
 ## What changed inside SDCP?
 
+**The contest experiment reads buttons that used to leave it stuck.** I gave the game player SDCP’s existing desktop text reader when it couldn’t read a button on its own. It picked 10 of 12 unfamiliar targets, up from 2, and made zero wrong clicks. On Mac it got past the menu and cleared six rounds. On Ubuntu the first reply still missed a camera update. [Watch the 17-second comparison](https://lucronn.github.io/sdcp/#replay-fab3742f3f73d31f) · [Measurements and experimental notebook](benchmarks/four-color-memory/flash-format/independent-modes/printed-buttons/stable-spelling/desktop-reader/prepared/)
+
 **The player can keep an outline when its source pixels stay the same.** At 17 seconds in Breakout, the ball and paddle moved. The old reader measured 120,000 edge positions. SDCP measured 4,096 and got the same outline. The replay shows which tiles needed work in Breakout and Pong. [Watch both courts](https://lucronn.github.io/sdcp/#replay-ae84c2f91878eda2) · [Code and measurements](benchmarks/unfamiliar-paddle/changed-outlines/)
 
 **The practice camera can reproduce the input queue the player saw.** On the same race, clearing that queue reproduced 115 of 149 steering decisions. Keeping it reproduced all 149. A full eight-game notebook replay matched 1,192 controls in 5.8 seconds. [Watch the first different decision](https://lucronn.github.io/sdcp/#replay-9e2986b03922064c) · [Camera and measurements](benchmarks/mixed-practice-roster/complete-camera/)

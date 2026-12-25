@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## A desktop reader starts the game
+
+On one menu, “Read Later” sat beside “Ready Later”. The contest player already knew where both buttons were. I gave it SDCP’s desktop text reader for the cropped labels it couldn’t resolve. On 12 new menus with a valid choice, it picked the right button **10 times, up from 2**. On 12 more with a missing or duplicate label, it clicked zero times. A private Kaggle CPU run reproduced all 24 answers with internet off. [Watch the 17-second comparison](media/practice-demos/desktop-ocr-menus/read-the-button.mp4) · [Inspect the 24 original screens and answers](benchmarks/four-color-memory/flash-format/independent-modes/printed-buttons/stable-spelling/desktop-reader/) · [Issue 229](https://github.com/lucronn/sdcp/issues/229)
+
+I also moved reader startup ahead of the game clock. In eight paired Mac tests the median first reply fell from **169 to 69 ms**, at a cost of **102 ms** in startup time. On the same 30-second Mac game, the current public download stayed on the menu. The experimental download cleared six rounds. On Ubuntu the new reader took **212 ms**, missed the next camera update, and fell short of the release requirement. The experiment is available as a prerelease. [Timings and original games](benchmarks/four-color-memory/flash-format/independent-modes/printed-buttons/stable-spelling/desktop-reader/prepared/) · [Experimental download](https://github.com/lucronn/sdcp/releases/tag/prepared-desktop-ocr)
+
 ## The other button kept the player on the menu
 
 I gave two contest notebooks the same starting picture. Both could read the requested button. One uncertain letter on the other button made the first reader wait for all 149 turns. The revision checked the rest of the lettering, ruled out the other button and completed **six rounds in 30 seconds**. The game acknowledged its opening click on frame 6. [Watch both games on the same clock](media/practice-demos/printed-control-words/the-other-button.mp4) · [See the five readings and the actual camera](benchmarks/four-color-memory/flash-format/independent-modes/printed-buttons/word-shapes/other-button/README.md) · [Issue 228](https://github.com/lucronn/sdcp/issues/228)
