@@ -91,13 +91,14 @@ def fresh_positions(decide):
     return starts
 
 
-def continue_game(start, seed, decide, stream):
+def continue_game(start, seed, decide, stream, *, limit=64, generator=None):
     board = start["board"].copy()
-    generator = random.Random(seed)
+    if generator is None:
+        generator = random.Random(seed)
     gain = 0
     moves = []
     costs = []
-    for _ in range(64):
+    for _ in range(limit):
         start_ns = thread_time_ns()
         direction = decide(board)
         costs.append((thread_time_ns() - start_ns) / 1e6)
