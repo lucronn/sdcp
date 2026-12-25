@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## One more move ahead on a crowded 2048 board
+
+The players made the same first 34 moves. At 18.6 seconds, both saw two empty squares on exactly the same screen. Looking four moves ahead chose right. Looking five ahead chose left. The revised player finished this browser game **40 points behind** and tied the other at **20,920**. I kept the current contest download. [Watch the exact decision and both 90-second games](media/practice-demos/crowded-2048/two-saved-games.mp4) · [Inspect the final counters and each move](benchmarks/animated-number-merge/crowded-search/) · [Issue 237](https://github.com/lucronn/sdcp/issues/237)
+
+Deeper search did help on positions taken from earlier losses. Across **96 paired continuations**, survival rose from **93 to 96** and wins within 64 moves from **37 to 41**. The Ubuntu decision time at the 95th percentile rose from **0.77 to 1.38 ms**. From ordinary two-tile openings **both won 16/16** on Mac and on Ubuntu. [All seeds and timings](benchmarks/animated-number-merge/crowded-search/full-games.json) · [Archived continuations on Ubuntu](benchmarks/animated-number-merge/crowded-search/ubuntu-continuations.json) · [Download the experimental notebook and original games](https://github.com/lucronn/sdcp/releases/tag/crowded-number-search)
+
 ## When the crop cuts through a letter
 
 Two buttons said the same thing. My player clicked one because its crop cut off the bottom of a letter on the other. I changed it to read a little more of that button when ink reaches the edge. On **32 new Ubuntu menus**, it found **16/16** available targets, up from **13/16**, and left **16/16** missing or duplicated targets alone. Across all **120 menus**, wrong clicks went from **2 to 0**. [Watch the old and new crops](media/practice-demos/clipped-menu-label/one-more-row.mp4) · [Every decision and the reader change](benchmarks/printed-menu-ink/clipped-label/) · [Issue 236](https://github.com/lucronn/sdcp/issues/236)

@@ -1,6 +1,7 @@
 """Reconcile each move, spawn, score and outcome from the two continuation archives."""
 import gzip
 import json
+import random
 from pathlib import Path
 import sys
 
@@ -20,12 +21,16 @@ def audit(folder):
                 identity = (result["start"], result["seed"])
                 assert identity not in records
                 board = starts[identity[0]]["board"]
+                generator = random.Random(result["seed"])
                 money = 0
                 for turn in row["moves"]:
                     assert turn["board"] == board and turn["key"] in KEYS
                     moved, points = slide(board,turn["key"])
                     assert moved != board and points == turn["gain"]
                     location,value = turn["spawn"]
+                    empty = [i for i, tile in enumerate(moved) if tile == 0]
+                    drawn = 2 if generator.random() < 0.9 else 4
+                    assert (empty[generator.randrange(len(empty))], drawn) == (location, value)
                     assert 0 <= location < 16 and moved[location]==0 and value in (2,4)
                     moved[location]=value
                     assert sum(moved)==sum(board)+value
