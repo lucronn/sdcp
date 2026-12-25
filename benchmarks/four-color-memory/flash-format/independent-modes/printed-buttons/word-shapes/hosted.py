@@ -6,32 +6,35 @@ import subprocess
 import sys
 from zipfile import ZipFile
 
-from games import HERE, BENCH, SELECTED, REFERENCE, CASES, read, run, score
+from games import HERE, BENCH, SELECTED, REFERENCE, CASES, cases_for, read, run, score
 from score_cards import compare
 
 
-def hosted(mode, root, *, followup=False):
+def hosted(mode, root, *, followup=False, per_word=False):
     evidence = root / "evidence"
     evidence.mkdir(parents=True)
     old, trial = root / "previous", root / "trial"
     stage = run_path(str(BENCH/"submission-output/public-roster/hosted-linux/prepare.py"))["stage"]
     stage(old, notebook_release=read(SELECTED/"release.json"), keep_source_archive=True)
     kit = old/"kit"
-    study = HERE/"other-button" if followup else HERE
+    study = HERE/"other-button/per-word" if per_word else (HERE/"other-button" if followup else HERE)
     build = [sys.executable,HERE/"build.py",old/"practice-source.tar.gz",kit]
-    subprocess.run([*build,trial, *(["--other-button"] if followup else [])],check=True)
+    flags = ["--per-word"] if per_word else (["--other-button"] if followup else [])
+    subprocess.run([*build,trial,*flags],check=True)
     assert read(trial/"package.json") == read(study/"package.json")
     if mode == "stock":
         run_path(str(REFERENCE/"qualify.py"))["standard"]("ubuntu",root/"stock",kit,trial,evidence,
                                                          study=study,reference=SELECTED)
         return
-    if (followup and mode not in CASES) or (not followup and mode != "fresh"):
+    paired = followup or per_word
+    if (paired and mode not in cases_for(followup,per_word)) or (not paired and mode != "fresh"):
         raise ValueError(mode)
     baseline = old
-    if followup:
+    if paired:
         baseline = root/"first-reader"
-        subprocess.run([*build,baseline],check=True)
-        assert read(baseline/"package.json") == read(HERE/"package.json")
+        subprocess.run([*build,baseline, *(["--other-button"] if per_word else [])],check=True)
+        parent = HERE/"other-button" if per_word else HERE
+        assert read(baseline/"package.json") == read(parent/"package.json")
     else:
         (old/"installed").symlink_to(old/"source",target_is_directory=True)
     screens = root/"screens"
@@ -40,9 +43,9 @@ def hosted(mode, root, *, followup=False):
     compare(screens,baseline,trial,kit,evidence/"ubuntu-cards.json")
     games = root/"games"
     try:
-        only = mode if followup else None
-        run(games,kit,baseline,trial,None,followup=followup,only=only)
-        score(games,evidence/"ubuntu-games.json",followup=followup,only=only)
+        only = mode if paired else None
+        run(games,kit,baseline,trial,None,followup=followup,per_word=per_word,only=only)
+        score(games,evidence/"ubuntu-games.json",followup=followup,per_word=per_word,only=only)
     finally:
         archive = run_path(str(BENCH/"mixed-practice-roster/evidence.py"))["archive"]
         for case in CASES:
@@ -55,4 +58,4 @@ def hosted(mode, root, *, followup=False):
 
 
 if __name__ == "__main__":
-    hosted(sys.argv[1],Path(sys.argv[2]).resolve(),followup="--other-button" in sys.argv[3:])
+    hosted(sys.argv[1],Path(sys.argv[2]).resolve(),followup="--other-button" in sys.argv[3:],per_word="--per-word" in sys.argv[3:])

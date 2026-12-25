@@ -22,14 +22,23 @@ CASES = {
     "original": (None, ORIGINAL),
     "transfer": (("Calm Lake Mode","Deep River Mode"), TRANSFER),
     "duplicate": (("Open Field Mode","Open Field Mode"), ORIGINAL),
+    "new-transfer": (("Open Plain Mode","Swift Pool Mode"), (1560,990,"2029-09-12","per-word-print")),
 }
 
 
-def participants(followup):
+def participants(followup, per_word=False):
     first = HERE/"candidate.json"
+    if per_word:
+        return {"previous":read(HERE/"other-button/candidate.json"), "trial":read(HERE/"other-button/per-word/candidate.json")}
     if followup:
         return {"previous":read(first), "trial":read(HERE/"other-button/candidate.json")}
     return {"previous":read(SELECTED/"release.json"), "trial":read(first)}
+
+
+def cases_for(followup, per_word):
+    if per_word:
+        return ("renamed","original","new-transfer","duplicate")
+    return ("renamed","original","transfer","duplicate") if followup else ("renamed","original")
 
 
 def relabel(board, names):
@@ -49,16 +58,16 @@ def relabel(board, names):
     registry.write_text(json.dumps(info,indent=2)+"\n")
 
 
-def run(root, kit, previous, trial, offline, *, followup=False, only=None):
+def run(root, kit, previous, trial, offline, *, followup=False, per_word=False, only=None):
     root.mkdir(parents=True)
     if offline is None:
         offline = root / "offline"
         cache(offline)
     packages = {"previous":previous, "trial":trial}
-    pins = participants(followup)
+    pins = participants(followup,per_word)
     for role, package in packages.items():
         assert sha256((package/"sdcp-contest.ipynb").read_bytes()).hexdigest() == pins[role]["notebook"]
-    cases = CASES if followup else ("renamed","original")
+    cases = cases_for(followup,per_word)
     for i,case in enumerate(cases):
         if only is not None and case != only:
             continue
@@ -79,11 +88,11 @@ def run(root, kit, previous, trial, offline, *, followup=False, only=None):
             print(case,role,flush=True)
 
 
-def score(root, output, *, followup=False, only=None):
+def score(root, output, *, followup=False, per_word=False, only=None):
     titles = labels() | read(REFERENCE.parents[1]/"headings.json") | read(SELECTED.parent/"headings.json") | read(REFERENCE/"full-headings.json")
-    pins = participants(followup)
+    pins = participants(followup,per_word)
     result = {}
-    for case in (CASES if followup else ("renamed","original")):
+    for case in cases_for(followup,per_word):
         if only is not None and case != only:
             continue
         roles = {}
