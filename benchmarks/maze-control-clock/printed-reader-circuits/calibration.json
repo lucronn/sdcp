@@ -1,0 +1,84 @@
+{
+  "clean": {
+    "report": {
+      "gaps": 0,
+      "missed": 0,
+      "measured_deadlines": 0,
+      "outside_callback_exhausts_budget": 0,
+      "without_thread_cpu_exhausts_budget": 0,
+      "replies": []
+    },
+    "turns": 53,
+    "seed": 3297739537,
+    "opening": "cb47f92c7786881858cf7a1aba143e866e42108ae0bf44b95085f063b4c37d9d"
+  },
+  "paused": {
+    "report": {
+      "gaps": 2,
+      "missed": 4,
+      "measured_deadlines": 0,
+      "outside_callback_exhausts_budget": 0,
+      "without_thread_cpu_exhausts_budget": 0,
+      "replies": [
+        {
+          "frame": 64,
+          "next_frame": 76,
+          "missed": 2,
+          "intervals_ns": {
+            "prepare_ns": 450519283,
+            "ready_to_agent_ns": 1144341,
+            "agent_ns": 4525986,
+            "agent_to_return_ns": 354216,
+            "elapsed_ns": 456543826,
+            "preparation_cpu_ns": 461126
+          },
+          "thread_cpu_ns": 4523026,
+          "outside_callback_ns": 452017840,
+          "elapsed_less_thread_cpu_ns": 452020800,
+          "already_rendered": 2,
+          "unresolved": 0,
+          "wall_clock_only": 0,
+          "deadlines": [],
+          "deadline_unavailable": "No bounded handout frame in the receipt"
+        },
+        {
+          "frame": 128,
+          "next_frame": 140,
+          "missed": 2,
+          "intervals_ns": {
+            "prepare_ns": 398893,
+            "ready_to_agent_ns": 1225671,
+            "agent_ns": 452544369,
+            "agent_to_return_ns": 624062,
+            "elapsed_ns": 454792995,
+            "preparation_cpu_ns": 395429
+          },
+          "thread_cpu_ns": 2493694,
+          "outside_callback_ns": 2248626,
+          "elapsed_less_thread_cpu_ns": 452299301,
+          "already_rendered": 2,
+          "unresolved": 0,
+          "wall_clock_only": 0,
+          "deadlines": [],
+          "deadline_unavailable": "No bounded handout frame in the receipt"
+        }
+      ]
+    },
+    "turns": 49,
+    "seed": 3297739537,
+    "opening": "cb47f92c7786881858cf7a1aba143e866e42108ae0bf44b95085f063b4c37d9d"
+  },
+  "original_calibration_target": {
+    "preparation_delay": true,
+    "player_delay": true,
+    "missed_outside_callback": false,
+    "inside_callback_without_thread_cpu": false
+  },
+  "checks": {
+    "measured_preparation": true,
+    "measured_callback": true,
+    "preparation_outside_callback": true,
+    "callback_sleep_off_cpu": true,
+    "pause_receipts": true
+  }
+}

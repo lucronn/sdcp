@@ -2,6 +2,14 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Where the maze lost two turns
+
+The menu reader once spent **463 ms** answering a maze turn. The practice runner now shows how much of each missed turn’s budget went to the decision thread and how much of the reply elapsed outside the decision function. The original receipt shows **254 ms outside** and **17 ms of decision-thread CPU**. Two turns came due at 150 and 350 ms. Subtracting those 17 ms still leaves both late, with the other measured times held fixed. [Watch the original game frames](media/practice-demos/stock-maze-deadlines/where-the-turn-went.mp4) · [Report and implementation](benchmarks/maze-control-clock/printed-reader-circuits/) · [Issue 234](https://github.com/lucronn/sdcp/issues/234)
+
+In a separate race, I inserted two 450 ms waits. The first report discarded both timings when the game kept drawing. The revised runner measured **451 ms** preparing one request and **453 ms** inside the other decision. [Ubuntu calibration](benchmarks/maze-control-clock/printed-reader-circuits/calibration.json)
+
+Both downloadable players then played the four stock games twice on the same Mac. **4/4** fresh mazes reached 20 points with all 149 turns. Across the entire four-game circuit, **3/4** fresh runs matched every reference picture, move and score. The menu reader matched twice. The default player missed one racing turn. The registered test required all four runs to match, so the menu reader stays experimental. [All four runs](benchmarks/maze-control-clock/printed-reader-circuits/results.json) · [Downloads and original cameras](https://github.com/lucronn/sdcp/releases/tag/mac-stock-clock-comparison)
+
 ## Reading two buttons used to take a whole picture
 
 I changed how the contest player reads a menu. After finding the buttons in a thumbnail, it used to expand **1,484,784 full-resolution pixels** to read their labels. Now it returns **10,782 pixels**. Across 25 recorded menus, every crop and every decision matched. On Ubuntu it took **3.21 → 1.02 ms** to prepare the crops. The complete button decision took **61.6 → 62.7 ms**. [Watch the pixels each reader returned](media/practice-demos/printed-menu-regions/read-three-regions.mp4) · [Every timing and game](benchmarks/four-color-memory/flash-format/independent-modes/printed-buttons/stable-spelling/desktop-reader/prepared/short-lines/paired-views/label-regions/) · [Issue 233](https://github.com/lucronn/sdcp/issues/233)
