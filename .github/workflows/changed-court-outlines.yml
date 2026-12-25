@@ -5,7 +5,7 @@ on:
       study:
         type: choice
         description: Court reader to rebuild and compare
-        options: [outlines, scanlines, stock, mouse-control, rally, rally-wall, rally-qualification]
+        options: [outlines, scanlines, stock, mouse-control, rally, rally-wall, rally-qualification, rally-motion]
         default: outlines
 permissions:
   contents: read
@@ -50,6 +50,7 @@ jobs:
           if [ "$STUDY" = rally ]; then runner=benchmarks/unfamiliar-paddle/two-paddle-rally/hosted.py; fi
           if [ "$STUDY" = rally-wall ]; then runner=benchmarks/unfamiliar-paddle/two-paddle-rally/at-wall/hosted_wall.py; fi
           if [ "$STUDY" = rally-qualification ]; then runner=benchmarks/unfamiliar-paddle/two-paddle-rally/at-wall/qualification/hosted_qualification.py; fi
+          if [ "$STUDY" = rally-motion ]; then runner=benchmarks/unfamiliar-paddle/two-paddle-rally/at-wall/control-motion/hosted.py; fi
           python -u "$runner" "$RUNNER_TEMP/changed-outlines"
       - uses: actions/upload-artifact@v6
         if: always()

@@ -1,0 +1,80 @@
+--- a/paddle.py
++++ b/paddle.py
+@@ -546,0 +547,64 @@
++class PaddleMotion:
++    """Check which paddle moves during the interval after an acknowledged key."""
++
++    def __init__(self):
++        self.reset()
++
++    def reset(self):
++        self.window = None
++        self.contrary = None
++        self.size = None
++        self.last_frame = None
++
++    @staticmethod
++    def moving_side(start, middle, end, direction):
++        moving = []
++        for index, (a, b, c) in enumerate(zip(start, middle, end)):
++            if any(abs(v.y - a.y) > 2 or abs(v.width - a.width) > 3
++                   or abs(v.height - a.height) > 2 for v in (b, c)):
++                return None
++            halfway = direction * (b.x - a.x)
++            travel = direction * (c.x - a.x)
++            if max(abs(halfway), abs(travel)) <= 1.5:
++                continue
++            if not (max(2, 0.06 * a.width) <= travel <= 4 * a.width
++                    and -1 <= halfway <= travel + 1):
++                return None
++            moving.append(index)
++        return moving[0] if len(moving) == 1 else None
++
++    def update(self, obs, size, middle, end, pulse, bindings):
++        grid, fps = obs.info.get("grid_frames", 4), obs.info.get("fps", 20)
++        if grid < 2 or fps <= 0:
++            self.reset()
++            return False
++        first = obs.frame - grid
++        ticks = [t * fps for t, _ in (obs.frames or ()) if t * fps > first + 0.01]
++        if (len(ticks) != grid or any(abs(t - expected) > 0.02 for t, expected
++                                      in zip(ticks, range(first + 1, obs.frame + 1)))):
++            self.reset()
++            return False
++        if self.size != size or self.last_frame != first:
++            self.reset()
++        self.size, self.last_frame = size, obs.frame
++        window, self.window = self.window, None
++        if window:
++            index, key, direction, start = window
++            side = self.moving_side(start, middle, end, direction)
++            if side == index:
++                self.contrary = None
++            elif side is not None:
++                if (self.contrary and self.contrary[0] != key
++                        and obs.frame - self.contrary[1] <= 5 * fps):
++                    self.contrary = None
++                    return True
++                self.contrary = (key, obs.frame)
++        if pulse:
++            index, _, direction, _, sent = pulse
++            key = bindings["right" if index else "left"][direction > 0]
++            receipt = obs.last_action or {}
++            if (sent == first and receipt.get("frame") == obs.frame and receipt.get("ok")
++                    and receipt.get("tool") == "hold_keys" and not receipt.get("dropped")
++                    and not receipt.get("replaced") and (obs.held or {}).get("keys") == [key]):
++                self.window = index, key, direction, end
++        return False
+@@ -552 +616,2 @@
+-        self.bindings = bindings
++        self.bindings = dict(bindings)
++        self.motion = PaddleMotion()
+@@ -576,0 +642 @@
++            self.motion.reset()
+@@ -584,0 +651 @@
++            self.motion.reset()
+@@ -591,0 +659,4 @@
++        if self.motion.update(obs, gray.size, old_guards, guards, self.pulse, self.bindings):
++            self.bindings["left"], self.bindings["right"] = self.bindings["right"], self.bindings["left"]
++            self.speed.clear()
++            self.pulse = None
