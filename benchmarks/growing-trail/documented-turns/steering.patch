@@ -1,0 +1,49 @@
+--- a/agent.py
++++ b/agent.py
+@@ -5107,5 +5107,7 @@
+ @lru_cache(maxsize=64)
+-def listed_direction_keys(controls, *, tiles=False):
++def listed_direction_keys(controls, *, tiles=False, steering=False):
+     """Read an explicit movement legend. None leaves conventional bindings eligible."""
+     motion = r'\b(?:slide|shift|push|move)\b' if tiles else r'\b(?:move|movement|walk|step|navigate|steer|fly)\b'
++    if steering:
++        motion = r'\b(?:turn|steer|move|movement|navigate)\b'
+     result = None
+@@ -6948,3 +6950,3 @@
+         from growing_trail import TrailPlayer, trail_keys
+-        trail = trail_keys(controls, goal)
++        trail = trail_keys(controls, goal, read_legend=listed_direction_keys)
+         self.trail = TrailPlayer(*trail) if trail else None
+--- a/growing_trail.py
++++ b/growing_trail.py
+@@ -14,3 +14,3 @@
+
+-def trail_keys(controls, goal):
++def trail_keys(controls, goal, *, read_legend=None):
+     rules = (controls + " " + goal).lower()
+@@ -27,8 +27,14 @@
+         return None
+-    if "arrow" in controls.lower():
+-        keys = ("ArrowRight", "ArrowDown", "ArrowLeft", "ArrowUp")
+-    elif re.search(r"\bwasd\b", controls.lower()):
+-        keys = ("d", "s", "a", "w")
+-    else:
+-        return None
++    keys = read_legend(controls, steering=True) if read_legend else None
++    if keys is None:
++        clauses = re.split(r"[.!?;]", controls.lower())
++        steering = " ".join(clause for clause in clauses if not re.search(
++            r"\b(?:camera|cursor|menu|pointer|pan|scroll|not|never|avoid)\b|n't\b", clause
++        ))
++        if "arrow" in steering:
++            keys = ("ArrowRight", "ArrowDown", "ArrowLeft", "ArrowUp")
++        elif re.search(r"\bwasd\b", steering):
++            keys = ("d", "s", "a", "w")
++        else:
++            return None
+     wraps = bool(re.search(r"\bwrap(?:s|ping)?\b", rules))
+@@ -367,2 +373,4 @@
+     def decide(self, obs, boxes):
++        if not self.keys:
++            return SKIP
+         frames = obs.frames
