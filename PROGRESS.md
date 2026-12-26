@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Fewer steps to park four crates
+
+Walking around a crate costs just as much as pushing it. I changed the warehouse player to count both. On four fresh puzzles it used **144 arrow presses**, down from **156**. On the clearest board it took two crates along different paths, made the same 17 pushes and cut the walk from 33 steps to 25. It won in **8.8 seconds**, down from **10.4**. [Watch both players](media/practice-demos/warehouse-footsteps/fewer-steps.mp4) · [See the original cameras](https://github.com/lucronn/sdcp/releases/tag/warehouse-footsteps)
+
+On Mac, both players won all four. The new route finished earlier on two boards and tied on two. Total game time fell from **33.0 to 30.6 seconds**. Ubuntu reproduced the move totals. After a repeat, two Ubuntu games still missed the second decision slot, one per player. The new notebook stays experimental. [Full measurements](benchmarks/crate-pushing/walking-cost/alternate-pushes/) · [Issue 243](https://github.com/lucronn/sdcp/issues/243)
+
 ## The warehouse player is now the contest download
 
 The public practice download now learns mirrored arrow keys from the character’s actual movement. On a separate warehouse with a target hidden under the starting character, the downloaded player uncovered it with one step and parked all four crates in **6.4 seconds**. I ran the regular practice command separately. All 59 actions and decision pictures matched the camera run. [Watch the side-by-side](media/practice-demos/pictured-warehouse-movement/reversed-arrows.mp4) · [Download the player](https://github.com/lucronn/sdcp/releases/download/pictured-warehouse-movement/sdcp-contest.ipynb)

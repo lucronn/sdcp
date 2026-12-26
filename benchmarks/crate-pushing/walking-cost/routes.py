@@ -11,7 +11,7 @@ from results import HERE, read
 from score import near_point, photograph
 
 
-def follow(folder):
+def follow(folder, *, confirm_win_text=None):
     with TemporaryDirectory() as tmp, tarfile.open(folder / "game.tar.gz") as archive:
         archive.extractall(tmp, filter="data")
         root = Path(tmp)
@@ -24,7 +24,7 @@ def follow(folder):
 
         @lru_cache(maxsize=128)
         def picture(key):
-            return photograph(root / "pictures" / (key + ".jpg"), key)
+            return photograph(root / "pictures" / (key + ".jpg"), key, confirm_win_text=confirm_win_text)
 
         first = picture(pictures[1])
         paths = [[list(cell)] for cell in sorted(first["gold"] + first["green"])]
