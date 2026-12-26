@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Kaggle’s saved player on a new sliding puzzle
+
+On a new 4×4 puzzle, both the previous release and the notebook downloaded from Kaggle finished in **50 slides and 20.2 s**. The new board could be solved in **48 slides**. Both players pressed Down first. From there, **49 more slides** were necessary, and that is exactly what both used. [Watch the two games](media/practice-demos/kaggle-column-route/saved-on-a-new-board.mp4)
+
+On the earlier 71-move puzzle, the Kaggle copy and the selected release both finished in **63 moves and 25.4 s**. They matched **449/449 decisions**, **1,796/1,796 pictures** and **448/448** input acknowledgments on the same game frames. The returned player reproduced **1,347/1,347** original decisions on the three earlier Linux puzzles. [Code and measurements](benchmarks/numbered-tiles/keyboard-shortcuts/column-first/kaggle/) · [Issue 280](https://github.com/lucronn/sdcp/issues/280)
+
 ## A second route through the same sliding puzzle
 
 On the original Mac puzzle, the previous player used **97 moves in 39.2 s**. The new player finished in **85 moves and 34.4 s**. At 7.0 seconds the candidate checked the same pictured board with the left column first. Its remaining plan went from 82 arrows to 68. [Watch the actual game](media/practice-demos/fifteen-column-route/two-routes.mp4)

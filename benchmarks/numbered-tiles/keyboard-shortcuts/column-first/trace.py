@@ -28,14 +28,20 @@ def verify_route(board, route):
         raise ValueError("The remaining route does not reach the pictured goal")
 
 
-def replay(game, source, kit):
+def replay(game, source, kit, *, hosted=None):
     pin = json.loads((HERE / "package.json").read_bytes())
+    notebook = pin["notebook"]
+    if hosted is not None:
+        receipt = json.loads(hosted.read_bytes())
+        if receipt["status"] != "COMPLETE" or receipt["release_notebook"] != notebook:
+            raise ValueError("The saved notebook receipt belongs to another release")
+        notebook = receipt["returned_sha256"]
     if (
         sha256((source / "agent.py").read_bytes()).hexdigest() != pin["agent"]
         or json.loads((game / "notebook/listening.json").read_bytes())[
             "notebook_sha256"
         ]
-        != pin["notebook"]
+        != notebook
     ):
         raise ValueError("Participant identity differs from the candidate")
     sys.path[:0] = [str(kit), str(source)]
@@ -94,8 +100,9 @@ if __name__ == "__main__":
     cli = ArgumentParser(description=__doc__)
     for key in ("game", "source", "kit", "output"):
         cli.add_argument(key, type=lambda value: Path(value).resolve())
+    cli.add_argument("--hosted", type=Path, help="Verified receipt for the Kaggle-saved copy")
     args = cli.parse_args()
-    report = replay(args.game, args.source, args.kit)
+    report = replay(args.game, args.source, args.kit, hosted=args.hosted)
     args.output.write_text(json.dumps(report, indent=2) + "\n")
     print(
         report["matching_decisions"],
