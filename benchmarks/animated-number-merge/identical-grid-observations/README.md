@@ -38,6 +38,10 @@ The sum of the three original Ubuntu camera medians fell by **18.31%**. The revi
 
 Each version played an independent 30-second game from the same pictured opening and seed within each pair. A verified slide needed an acknowledged keypress and a compatible change in the pictured board. Points come from the highest mutually corroborated score counters. The practice gateway reports zero. The host reports include unresolved moves and any missed frame numbers. [Raw asset digests](archives.json) · [Ubuntu jobs](https://github.com/lucronn/sdcp/actions/runs/51880332351)
 
+## Follow-up during active play
+
+I tried a separate change while the tiles were moving. The player searched near the last confirmed board position and checked all 16 numbers before using it. It made the same **594 decisions** across four replays on Ubuntu and used **3.34–4.83% less CPU**. All four missed the 5% target. [Moving-board comparison and source](https://github.com/lucronn/sdcp/blob/d61243c7045c0512848a3e057006d19944ed0b70/benchmarks/animated-number-merge/identical-grid-observations/NEARBY.md)
+
 ## Reproduce
 
 Run `python run.py hosted NEW_DIRECTORY CASE` from this directory using the dependencies in the workflow. Use a registered case name from `cameras.json`, `win-screen`, or `seed-1-previous`, `seed-1-trial`, `seed-2-previous`, `seed-2-trial`. It restores and checks the two original notebook downloads, builds their native helpers and uses the pinned organizer camera or game. To evaluate the recorded comparison, extract the host’s readings archive and run `python evaluate.py EXTRACTED HOST output.json`. [Hosted workflow](../../../.github/workflows/measure-exact-grid-search.yml) · [Notebook and source digests](release.json)
