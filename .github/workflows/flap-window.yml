@@ -9,6 +9,7 @@ on:
         options:
           - flap-window
           - native-print
+          - shared-reader
 permissions:
   contents: read
 jobs:
@@ -40,6 +41,7 @@ jobs:
         run: |
           study=benchmarks/flapping-gaps/court-and-opening/flap-window
           if [ "$FLIGHT_VARIANT" = native-print ]; then study="$study/native-print"; fi
+          if [ "$FLIGHT_VARIANT" = shared-reader ]; then study="$study/native-print/shared-reader"; fi
           python -u "$study/native.py" "$RUNNER_TEMP/flap-window"
       - uses: actions/upload-artifact@v6
         if: always()
@@ -48,5 +50,6 @@ jobs:
           path: |
             ${{ runner.temp }}/flap-window/candidate/installed-tests.txt
             ${{ runner.temp }}/flap-window/linux-flap-window.tar.gz
+            ${{ runner.temp }}/flap-window/reader-evidence/
           if-no-files-found: warn
           compression-level: 0

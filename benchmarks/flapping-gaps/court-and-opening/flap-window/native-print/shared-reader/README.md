@@ -1,0 +1,5 @@
+# Read several labels from one stationary picture
+
+A Linux practice notebook returned its frame-528 decision after the organizer had already rendered frame 532. The game had stopped moving. The notebook was trying several possible labels on the same picture. Each lookup repeated the grayscale conversion, blur, masks and search for connected letters. The prototype keeps those intermediate images for one decision. The word shapes, acceptance thresholds and action rules stay the same. [Original timing receipt](../first-native-attempt.json) · [Implementation](apply_reader.py)
+
+On a Mac, the original Linux frame took **42.0 ms** of median decision CPU. Reusing its image processing reduced that to **15.2 ms**, across 21 alternating measurements. An active frame still took **1.5 ms**. The earlier Ubuntu restart picture remained readable and the controller still returned R. The eight probes included input from both operating systems and checked all 96 individual label readings. [Test conditions](protocol.md) · [Mac measurements and original camera digests](mac-timing.json)
