@@ -2,6 +2,14 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The racer reads boxes from an earlier picture
+
+On the ten-minute road, my racer opened **2,853** earlier pictures to locate orange obstacles. It used to build a color image and split it into channels each time. Now it reads the boxes directly from the decoder’s pixels. The JPEG still gets decoded. [Watch the reader work](media/practice-demos/racing-earlier-landmarks/read-the-boxes.mp4)
+
+Across two recorded roads all **11,058 obstacle boxes** and **4,198 steering decisions** matched. On the ten-minute replay, the trial used **8.4% less decision CPU on Mac** and **26.2% more on Ubuntu**. In a separate two-minute Linux game the scores were **670 and 670**. I kept the previous notebook selected for contest practice. [Measurements and source](benchmarks/racing-health/earlier-camera-landmarks/) · [Notebook and original races](https://github.com/lucronn/sdcp/releases/tag/racing-earlier-landmarks) · [Issue 276](https://github.com/lucronn/sdcp/issues/276)
+
+In two separate processes pinned to the same Linux CPU, the timing difference changed direction across repeats. Switching just the earlier-picture reader inside one Linux process used **22.3% less CPU in that reader** and **8.3% less for whole decisions**, using the median percentage change across four sweeps. The trial used less complete-decision CPU in 4 of 4. [Read the two follow-ups](benchmarks/racing-health/earlier-camera-landmarks/#following-up-on-the-linux-variation)
+
 ## Inside the turn
 
 I gave SDCP and GPT-6.3 Astra the same road and a minute to drive it. Watch each live road beside what the driver actually saw. At 1:05, four frames of SDCP steering fit into one fifth of a second. At 1:13, Astra’s screenshot and the road have visibly parted company. [Watch Inside the turn](media/practice-demos/astra-ultra-fast-duel/inside-the-turn.mp4)
