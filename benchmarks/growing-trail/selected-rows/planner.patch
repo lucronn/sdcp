@@ -1,0 +1,155 @@
+--- a/growing_trail.py
++++ b/growing_trail.py
+@@ -1,14 +1,15 @@
+ """Follow a moving chain of cells using the supplied rules and game pictures."""
+
+ from collections import deque
+ from dataclasses import dataclass
+-from functools import lru_cache
++from functools import cached_property, lru_cache
+ from io import BytesIO
+ import re
+
+ import numpy as np
+ from PIL import Image
++from jpeg_rows import covering_intervals, read_bands
+
+ DIRECTIONS = ((1, 0), (0, 1), (-1, 0), (0, -1))
+ SKIP = ("skip", {})
+
+@@ -61,22 +62,44 @@
+     border: np.ndarray
+     background: np.ndarray
+     image_size: tuple
+
+-    def valid(self, rgb):
+-        if rgb.shape[:2] != self.image_size:
+-            return False
++    @cached_property
++    def border_points(self):
+         left, top, right, bottom = self.edges
+         cx, cy = (left + right) // 2, (top + bottom) // 2
+-        return bool(
+-            np.all(
+-                distance(rgb[[top, bottom, cy, cy], [cx, cx, left, right]], self.border)
+-                < 50
+-            )
+-        )
++        return (top, bottom, cy, cy), (cx, cx, left, right)
++
++    def border_matches(self, pixels):
++        return bool(np.all(distance(pixels, self.border) < 50))
++
++    def valid(self, rgb):
++        return rgb.shape[:2] == self.image_size and self.border_matches(rgb[self.border_points])
++
++    @cached_property
++    def row_plan(self):
++        border_y, _ = self.border_points
++        intervals = covering_intervals((*map(int, self.ys), *border_y))
++        rows = (y for start, end in intervals for y in range(start, end))
++        offset = {y: i for i, y in enumerate(rows)}
++        return intervals, [offset[y] for y in border_y], np.array([offset[y] for y in self.ys])
++
++    def selected_centers(self, jpeg):
++        height, width = self.image_size
++        intervals, border_rows, center_rows = self.row_plan
++        packed = read_bands(jpeg, width, height, 1, intervals)
++        if packed is None:
++            return None
++        rgb = np.asarray(packed)
++        _, border_x = self.border_points
++        if not self.border_matches(rgb[border_rows, border_x]):
++            return None
++        return rgb[center_rows[:, None], self.xs]
+
+     def read(self, rgb):
+-        centers = rgb[self.ys[:, None], self.xs]
++        return self.read_centers(rgb[self.ys[:, None], self.xs])
++
++    def read_centers(self, centers):
+         active = np.argwhere(distance(centers, self.background) > 45)
+         paints, groups = [], []
+         for y, x in active:
+             color = centers[y, x].astype(np.int16)
+@@ -366,9 +389,20 @@
+     def observe(self, rgb, boxes, now):
+         if self.grid is None or not self.grid.valid(rgb):
+             self.clear()
+             self.grid = calibrate(rgb, boxes)
+-        reading = self.grid.read(rgb) if self.grid else None
++        self.track(self.grid.read(rgb) if self.grid else None, now)
++
++    def observe_picture(self, jpeg, boxes, now):
++        if self.grid is not None:
++            centers = self.grid.selected_centers(jpeg)
++            if centers is not None:
++                self.track(self.grid.read_centers(centers), now)
++                return
++        with Image.open(BytesIO(jpeg)) as image:
++            self.observe(np.asarray(image.convert("RGB")), boxes, now)
++
++    def track(self, reading, now):
+         if reading is None:
+             self.clear()
+             return
+         body, self.food = reading
+@@ -427,10 +461,9 @@
+                 self.clear()
+             self.stamp = now
+             if jpeg == self.jpeg:
+                 continue
+-            with Image.open(BytesIO(jpeg)) as image:
+-                self.observe(np.asarray(image.convert("RGB")), boxes, now)
++            self.observe_picture(jpeg, boxes, now)
+             self.jpeg = jpeg
+         if (
+             self.head is None
+             or self.heading is None
+--- a/jpeg_rows.py
++++ b/jpeg_rows.py
+@@ -244,8 +244,24 @@
+         stride = self.size[0] * 3
+         return frozenset(offset // stride for channel in (0, 2) for offset in self._taps[channel::8])
+
+
++def covering_intervals(needed):
++    """Cover all requested rows using the native decoder's 32-interval limit."""
++    rows = sorted(set(needed))
++    if not rows:
++        return ()
++    # Keeping the largest 31 gaps minimizes the number of RGB rows returned.
++    gaps = sorted(((b-a-1, a+1, b) for a, b in zip(rows, rows[1:]) if b > a+1), reverse=True)[:31]
++    intervals = []
++    first = rows[0]
++    for _, end, following in sorted(gaps, key=lambda gap: gap[1]):
++        intervals.append((first, end))
++        first = following
++    intervals.append((first, rows[-1]+1))
++    return tuple(intervals)
++
++
+ class SampledRowPlan:
+     """Row coverage for one point filter and its explicitly requested neighboring fields."""
+
+     @classmethod
+@@ -260,18 +276,9 @@
+             first, end = pair
+             if type(first) is not int or type(end) is not int or not 0 <= first < end <= height:
+                 return None
+             needed.update(range(first, end))
+-        rows = sorted(needed)
+-        # The native decoder accepts 32 intervals. Keeping the largest 31 gaps
+-        # minimizes the total number of RGB rows produced by a single decode.
+-        gaps = sorted(((b-a-1, a+1, b) for a, b in zip(rows, rows[1:]) if b > a+1), reverse=True)[:31]
+-        intervals = []
+-        first = rows[0]
+-        for _, end, following in sorted(gaps, key=lambda gap: gap[1]):
+-            intervals.append((first, end))
+-            first = following
+-        intervals.append((first, rows[-1]+1))
++        intervals = covering_intervals(needed)
+
+         indices = [-1] * height
+         count = 0
+         for first, end in intervals:

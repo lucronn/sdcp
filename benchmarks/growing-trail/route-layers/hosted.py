@@ -20,19 +20,19 @@ def native_modules(package):
                    cwd=package/"source", check=True)
 
 
-def stage(out):
+def stage(out, *, study=HERE, test_name="test_trail_routes.py"):
     previous, candidate = out / "previous", out / "candidate"
     stage_release = run_path(str(BENCH/"submission-output/public-roster/hosted-linux/prepare.py"))["stage"]
-    stage_release(previous, notebook_release=read(HERE/"release.json"), keep_source_archive=True)
+    stage_release(previous, notebook_release=read(study/"release.json"), keep_source_archive=True)
     src = candidate / "source"
     src.mkdir(parents=True)
     with tarfile.open(previous/"practice-source.tar.gz") as archive:
         archive.extractall(src, filter="data")
-    subprocess.run(["patch", "-p1", "-i", HERE/"planner.patch"], cwd=src, check=True)
-    shutil.copyfile(HERE/"test_trail_routes.py", src/"tests/test_trail_routes.py")
+    subprocess.run(["patch", "-p1", "-i", study/"planner.patch"], cwd=src, check=True)
+    shutil.copyfile(study/test_name, src/"tests"/test_name)
     book = candidate/"sdcp-contest.ipynb"
     subprocess.run([sys.executable, "build_submission.py", book], cwd=src, check=True)
-    assert digest(book) == read(HERE/"builds.json")["trial"]["notebook"]
+    assert digest(book) == read(study/"builds.json")["trial"]["notebook"]
     for package in (previous, candidate):
         native_modules(package)
     return previous, candidate, previous/"kit"

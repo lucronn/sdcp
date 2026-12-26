@@ -13,16 +13,16 @@ SALT = "trail-route-layers-2026-12-26"
 PINS = {"previous": HERE/"release.json", "candidate": HERE/"candidate.json"}
 
 
-def run(out, kit, previous, candidate, asset):
+def run(out, kit, previous, candidate, asset, *, pins=PINS, salt=SALT):
     out.mkdir(parents=True)
     (out/"evidence").mkdir()
     pkgs = {"previous": previous, "candidate": candidate}
     for layout, roles in (("arrows", ("previous", "candidate")), ("sentences", ("candidate", "previous"))):
         for role in roles:
-            play(out, kit, pkgs[role], role, "tall", layout, asset, release=PINS[role], seed_salt=SALT)
+            play(out, kit, pkgs[role], role, "tall", layout, asset, release=pins[role], seed_salt=salt)
 
 
-def score(folder, output):
+def score(folder, output, *, pins=PINS, salt=SALT):
     results = {}
     for layout in ("arrows", "sentences"):
         traces = []
@@ -30,10 +30,10 @@ def score(folder, output):
         for role in ("previous", "candidate"):
             files = original_files(folder/f"tall-{layout}-{role}.tar.gz")
             practice = json.loads(files["practice.json"])
-            assert practice["practice_seed_salt"] == SALT
+            assert practice["practice_seed_salt"] == salt
             day, size = SEEDS["tall"]
             description = read(TRAIL/"protocol.json")["description"]
-            game = score_game(files, read(PINS[role])["notebook"], FIELD, size, day, 30,
+            game = score_game(files, read(pins[role])["notebook"], FIELD, size, day, 30,
                               description, LAYOUTS[layout][1], False)
             native, = json.loads(files["gga_run_details.json"])["per_game_results"]
             assert not native["action_errors"] and not native["dropped"]

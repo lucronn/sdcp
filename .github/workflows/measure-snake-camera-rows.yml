@@ -1,0 +1,41 @@
+name: Measure selected Snake camera rows
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  camera:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /benchmarks/growing-trail/selected-rows/
+            /benchmarks/growing-trail/route-layers/benchmark.py
+            /benchmarks/growing-trail/route-layers/hosted.py
+            /benchmarks/growing-trail/route-layers/compare_boards.py
+            /benchmarks/growing-trail/measure_trail.py
+            /benchmarks/growing-trail/long-games/audit.py
+            /benchmarks/growing-trail/long-games/archived_trail_player.py
+            /benchmarks/growing-trail/vacated/trial-wide.tar.xz
+            /benchmarks/growing-trail/vacated/trial-holdout.tar.xz
+            /benchmarks/submission-output/public-roster/hosted-linux/prepare.py
+            /benchmarks/submission-output/public-roster/hosted-linux/inputs.json
+            /benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install the practice environment
+        run: |
+          python -m pip install -r benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
+          if ! pkg-config --exists libjpeg; then sudo apt-get update -qq && sudo apt-get install -y libjpeg-dev; fi
+      - name: Rebuild the notebooks and compare full decisions and native pixels
+        run: python -u benchmarks/growing-trail/selected-rows/camera.py hosted "$RUNNER_TEMP/rows"
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: snake-camera-rows
+          path: ${{ runner.temp }}/rows/evidence/
+          if-no-files-found: error
