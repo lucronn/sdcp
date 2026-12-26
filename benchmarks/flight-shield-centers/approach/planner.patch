@@ -1,0 +1,73 @@
+--- a/agent.py
++++ b/agent.py
+@@ -7682,6 +7682,32 @@
+         return self.roam(image, now)
+ 
+ 
++def confirmed_flight_keys(obs):
++    receipt = obs.last_action or {}
++    if (receipt.get('tool') != 'sequence' or not receipt.get('ok') or
++            any(receipt.get(k) for k in ('error', 'dropped', 'replaced', 'notice'))):
++        return None
++    frame, applied = getattr(obs, 'frame', None), receipt.get('run_frame')
++    if not isinstance(frame, int) or not isinstance(applied, int) or not 0 <= frame - applied < 4:
++        return None
++    keys = (obs.held or {}).get('keys')
++    if keys is None or any(key not in ('w', 'a', 's', 'd') for key in keys):
++        return None
++    if ('a' in keys and 'd' in keys) or ('w' in keys and 's' in keys):
++        return None
++    return tuple(keys)
++
++
++def shield_approach_drift(ship, shield, drift, held):
++    if shield is None or held is None or hypot(ship[0] - shield[0], ship[1] - shield[1]) > 24:
++        return drift
++    dx = int('d' in held) - int('a' in held)
++    dy = int('s' in held) - int('w' in held)
++    # Measured in the 200-pixel flight image at the four-frame decision cadence.
++    gain = 7.5 / max(1, hypot(dx, dy))
++    return .26 * drift[0] + gain * dx, .26 * drift[1] + gain * dy
++
++
+ class Agent:
+     # The corners stay inside the visible play area, clear of the HUD and edges.
+     ROUTE = ((.11, .19), (.12, .82), (.18, .78), (.15, .22))
+@@ -7706,6 +7732,7 @@
+         self.last_ship = None
+         self.missing = 0
+         self.seen_shields = set()
++        self.confirmed_flight_keys = None
+ 
+     def movement(self, ship, red, wings, blue, drift, *, shield=None):
+         width, height = red.size
+@@ -7779,10 +7806,12 @@
+         else:
+             ship = player_ship(red, green, blue, white)
+             drift = (0, 0)
++            observed_drift = False
+             if consecutive and ship is not None and self.last_ship is not None and self.missing == 0:
+                 dx, dy = ship[0] - self.last_ship[0], ship[1] - self.last_ship[1]
+                 if hypot(dx, dy) <= size[0] * .075:
+                     drift = (dx, dy)
++                    observed_drift = True
+             if ship is None:
+                 self.missing += 1
+                 if self.missing > 2:
+@@ -7798,6 +7827,8 @@
+                 shield = min(stable, key=lambda pos: hypot(pos[0]-sx, pos[1]-sy), default=None)
+                 if shield is not None and hypot(shield[0]-sx, shield[1]-sy) > 74:
+                     shield = None
++                if observed_drift:
++                    drift = shield_approach_drift(ship, shield, drift, self.confirmed_flight_keys)
+                 keys = self.movement(self.last_ship, red, wings, blue, drift, shield=shield)
+             point = sprite_point(red, green, blue, white, self.last_ship, wings=wings)
+             if point is None:
+@@ -7895,6 +7926,7 @@
+             if dungeon_action is not None:
+                 return dungeon_action
+         decoded = self.prepare_flight_frame(obs)
++        self.confirmed_flight_keys = confirmed_flight_keys(obs) if consecutive else None
+         choice = self.choose(obs.image, obs.info, consecutive=consecutive)
+         if choice.reason == 'unrecognized game':
+             return Action(*self.unfamiliar.decide(obs))
