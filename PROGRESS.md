@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Which OpenAI model returns a usable desktop decision fastest?
+
+On the VPS, GPT‑6.2 Sol Ultrafast returned the correct crop coordinates in **690 ms** at the median. The previous GPT‑6.1 Terra Fast profile took **1,008 ms**. Both were correct on **24/24 timed turns**, half using structured screen data and half using a small image. I switched the VPS to Sol. The Mac console now uses GPT‑5.6 Terra Fast. In four paired reads it took **2.79 s** at the median, down from **5.75 s** for Sol Fast. [Timings and deployment checks](benchmarks/desktop-demos/openai-model-latency/) · [Issue 278](https://github.com/lucronn/sdcp/issues/278)
+
 ## The puzzle notebook Kaggle returned
 
 I downloaded the private version Kaggle saved and gave it the same sliding puzzle as the selected release. Both notebooks solved the fresh Linux puzzle in **39.0 seconds with the same 97 moves**. Each received its second camera update at frame 8. [Watch both games](media/practice-demos/kaggle-fifteen-openings/saved-second-turn.mp4)
