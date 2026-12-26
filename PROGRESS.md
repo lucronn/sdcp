@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Finding a shorter finish mid-puzzle
+
+At 2.6 seconds, both players had made six moves on the same sliding puzzle. The trial checked its route again and found a 74-move finish where it had been planning 112. At 3 seconds the selected player pressed Right and the trial pressed Up, on exactly the same picture. The trial finished in **32.4 seconds and 80 moves**. The selected player took **47.6 seconds and 118 moves**. [Watch the two players](media/practice-demos/fifteen-keyboard-route/shorter-finish.mp4)
+
+The two fresh Ubuntu shuffles took **170 moves instead of 200** and **68.6 seconds instead of 80.6**. On one board, both players missed the second turn. Its four pictures arrived on the next turn. My test required a reply on every turn, so I kept the current contest notebook. [Originals and measurements](benchmarks/numbered-tiles/keyboard-shortcuts/) · [Experimental notebook](https://github.com/lucronn/sdcp/releases/tag/fifteen-keyboard-route) · [Issue 272](https://github.com/lucronn/sdcp/issues/272)
+
 ## Where the ship goes before a new key takes effect
 
 At 25 seconds, both pilots saw the same green ship. The current pilot missed its next position by **10 pixels**. I let the trial read the direction the game was already holding. It missed by **0.7 pixels** and reached the second shield **2.65 seconds sooner**. [Watch the two estimates and the pickups](media/practice-demos/flight-shield-approach/held-keys.mp4)
