@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Timing individual flaps
+
+The old notebook stayed on the game-over screen. A camera-guided player restarted the bird and passed **four gates in one life**. The visible score hit 4 at **25.65 seconds**. Both used the same one-line restart repair. The first different viewport and independent game both scored zero. [Watch the paired cameras](media/practice-demos/flapping-gaps/timing-the-flap.mp4) · [Measurements and fixture change](benchmarks/flapping-gaps/) · [Issue 290](https://github.com/lucronn/sdcp/issues/290)
+
 ## The puzzle decoder takes a break
 
 On a 90-second sliding puzzle the Mac notebook decoded **94 pictures instead of 449**. It still checked every decision. Across six paired runs, that cut total decision CPU by **54.0% on Mac** and **67.8% on Ubuntu**. [Watch the two decode counters](media/practice-demos/numbered-picture-reuse/puzzle-decodes.mp4) · [Timing samples and game results](benchmarks/numbered-tiles/unchanged-picture/)
