@@ -7,7 +7,7 @@ from runpy import run_path
 import subprocess
 import sys
 
-from score import HERE, SALTS, recount
+from score import HERE, SALTS, duration, recount
 
 BENCH = HERE.parents[1]
 
@@ -18,14 +18,14 @@ def play(root, course, sdk, harness, selected, candidate):
     builds = json.loads((HERE / "builds.json").read_bytes())
     pack = run_path(str(BENCH / "unfamiliar-paddle/pack.py"))["pack"]
     books = {"release": selected, "trial": candidate}
-    order = ("trial", "release") if course == "b" else ("release", "trial")
+    order = ("trial", "release") if course in ("b", "a-long", "c-long") else ("release", "trial")
     for role in order:
         book = books[role]
         assert sha256(book.read_bytes()).hexdigest() == builds[role]["notebook"]
         name = f"{course}-{role}"
         run = root / name
         command = [sys.executable, BENCH / "unfamiliar-paddle/play.py", harness, sdk, book, run,
-                   "field-a", "--day", "2026-12-26", "--minutes", "2" if course == "original" else "1"]
+                   "field-a", "--day", "2026-12-26", "--minutes", str(duration(course) / 60)]
         if SALTS[course]:
             command += ["--seed-salt", SALTS[course]]
         if role == order[1]:

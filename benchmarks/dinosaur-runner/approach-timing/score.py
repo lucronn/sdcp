@@ -13,12 +13,17 @@ sys.path.insert(0, str(HERE.parent))
 from read_game import Game, game_over_reader, outcome, templates
 
 SALTS = {"original": None, "a": "sdcp-runner-approach-a-20261226", "b": "sdcp-runner-approach-b-20261226"}
+SALTS.update({"a-long": SALTS["a"], "b-long": SALTS["b"], "c-long": "sdcp-runner-approach-c-20261226"})
+
+
+def duration(course):
+    return 60 if course in ("a", "b") else 120
 
 
 class Recording(Game):
     def verify(self, case):
         course, role = case
-        seconds = 120 if course == "original" else 60
+        seconds = duration(course)
         builds = json.loads((HERE / "builds.json").read_bytes())
         served = self.json("served.json")
         run, gateway = self.practice, self.gateway

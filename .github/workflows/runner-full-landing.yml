@@ -1,6 +1,12 @@
 name: Test a runner landing on native Linux
 on:
   workflow_dispatch:
+    inputs:
+      schedule:
+        description: Registered course lengths
+        type: choice
+        options: [initial, endurance]
+        default: initial
 permissions:
   contents: read
 jobs:
@@ -10,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        course: [original, a, b]
+        course: ${{ fromJSON(inputs.schedule == 'endurance' && '["a-long","b-long","c-long"]' || '["original","a","b"]') }}
     steps:
       - uses: actions/checkout@v7
         with:
