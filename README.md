@@ -12,6 +12,8 @@ SDCP measures the rendered screen on the machine running the application. An age
 
 [Watch one contest notebook play all four public games](https://lucronn.github.io/sdcp/#milestone-one-notebook-four-public-games) · [Download the selected contest notebook](https://github.com/lucronn/sdcp/releases/download/maze-last-point-pickup/sdcp-contest.ipynb) · [Current release qualification](benchmarks/maze-reserves/visible-charge/last-point/) · [Full-length practice on two Linux machines](benchmarks/moving-lanes/transfer/departure-window/selection/stock-clock/) · [Notebook releases](https://github.com/lucronn/sdcp/releases)
 
+**Reading one square of the maze.** Checking one original square cut full-size reads from 783 to 58. Across 999 turns the player used 13.1% less decision CPU on Mac and 15.0% less on Ubuntu. [Watch the staircase](https://lucronn.github.io/sdcp/#replay-e6189016125389b2) · [All three boards](benchmarks/maze-reserves/visible-charge/last-point/reduced-camera/)
+
 **Playing the version Kaggle saved.** The Kaggle download reproduced all 3,390 moves and pictures across two computers, including the one-charge battery pickup at 192 seconds. [Measurements and original pictures](benchmarks/maze-reserves/visible-charge/last-point/kaggle/) · [Watch the pickup](https://lucronn.github.io/sdcp/#replay-5bb5759e38408fb6)
 
 **Jump to a contest picture.** Verified lookup at 3:36 took 277 → 48 ms on Mac and 613 → 57 ms on Ubuntu. [Watch the lookup](https://lucronn.github.io/sdcp/#replay-b8f00f62a5020021) · [Times, sizes and source](benchmarks/maze-flower-approach/shared-arrow/ten-minutes/seek/)

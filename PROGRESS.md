@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Reading one square of the maze
+
+At 43.8 seconds the smaller camera mistook the stairs for a wall. The player checked one square in the original picture and found the stairs. Full-size reads fell from **783 to 58** in the 999-turn recording. [Watch that turn](media/practice-demos/maze-camera-resolution/one-square.mp4)
+
+The player used **13.1% less decision CPU on Mac and 15.0% less on Ubuntu**. Both hosts matched every move, board and counter on two held-out recordings. The 95th-percentile decision took longer on the November 16 recording on both hosts. [Every timing, including the two slower designs](benchmarks/maze-reserves/visible-charge/last-point/reduced-camera/) · [Issue 264](https://github.com/lucronn/sdcp/issues/264)
+
 ## Playing the version Kaggle saved
 
 I downloaded the version Kaggle saved and played the same games again. All **3,390 moves and pictures matched** across Mac and Ubuntu. With one charge left, the player took the battery at 192 seconds. It reached **192 points** in the 200-second maze and **408** in the four-minute run. [Watch the original release make that turn](media/practice-demos/maze-last-point-pickup/last-charge.mp4)

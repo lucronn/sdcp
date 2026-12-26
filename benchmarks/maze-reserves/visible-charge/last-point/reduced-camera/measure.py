@@ -15,8 +15,6 @@ from build import BENCH, HERE, build, digest
 
 ROLES = ("release", "first", "second", "tile")
 FIELDS = ("cells", "hud", "terrain", "corrections", "action")
-sys.path.insert(0, str(HERE.parent / "kaggle"))
-from reproduce import require_asset
 
 
 def read(path):
@@ -28,6 +26,9 @@ def save(path, value):
 
 
 def camera(case, cache, work):
+    sys.path.insert(0, str(HERE.parent / "kaggle"))
+    from reproduce import require_asset
+
     if case == "nov12":
         tag, member = "maze-visible-charge", "mac200"
         names = ("mac-checks-records.tar.gz", "mac200-decisions.zst")
