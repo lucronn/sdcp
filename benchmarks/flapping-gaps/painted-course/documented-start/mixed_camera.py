@@ -8,17 +8,17 @@ import sys
 HERE=Path(__file__).resolve().parent
 
 
-def compare(recording,kit,selected,trial,output):
+def compare(recording,kit,selected,trial,output,*,trial_package=HERE/"package.json",trial_name="shared-start"):
     sys.path[:0]=[str(kit),str(selected/"installed"),str(HERE.parents[2]/"unfamiliar-paddle")]
     from camera_replay import camera_turns,episodes,participant
     from kaggle_evaluation.gga_gateway import _parse_action
     output.mkdir()
     games={}
     pins=(json.loads((HERE.parent/"players.json").read_bytes())["selected"],
-          json.loads((HERE/"package.json").read_bytes())["notebook"])
+          json.loads(trial_package.read_bytes())["notebook"])
     with ExitStack() as stack:
         clients=[]
-        for folder,name,pin in zip((selected,trial),("selected","shared-start"),pins,strict=True):
+        for folder,name,pin in zip((selected,trial),("selected",trial_name),pins,strict=True):
             client,book=stack.enter_context(participant(folder/"installed",kit,folder/"sdcp-contest.ipynb",output/name))
             if book!=pin:
                 raise ValueError("Incorrect participant notebook")
