@@ -1,0 +1,114 @@
+--- a/agent.py
++++ b/agent.py
+@@ -2628,0 +2629,59 @@
++@dataclass
++class DungeonFlowerPair(DungeonMovePair):
++    flower: int = -1
++    harvest: bool = False
++
++
++def dungeon_flower_pair(obs, cells, state, key):
++    """Find one second arrow shared by every shortest approach after a flower drifts."""
++    floor, player, food, charge = state
++    info = getattr(obs, 'info', {}) or {}
++    remaining = info.get('remaining_s')
++    if (not all(type(x) is int for x in state) or min(floor, food) < 1 or not 10 <= charge <= 50
++            or type(getattr(obs, 'frame', None)) is not int or info.get('fps') != 20 or info.get('grid_frames') != 4
++            or any(type(info.get(k)) is not int or info[k] <= 0 for k in ('width', 'height'))
++            or type(remaining) not in (int, float) or not isfinite(remaining) or remaining <= .6
++            or key not in DUNGEON_KEYS):
++        return None
++    board = ''.join(cells)
++    if (len(board) != DUNGEON_WIDTH * DUNGEON_HEIGHT or not 0 <= player < len(board)
++            or board[player] != '@' or board.count('@') != 1 or board.count('>') != 1
++            or 'f' not in board or set(board) - set('#.@bf>')):
++        return None
++    walls = board.replace('>', '#').encode().translate(DUNGEON_WALLS)
++    passages = dungeon_passages(walls)
++    middle = next((n for n, direction in passages[player] if direction == key), None)
++    if middle is None or board[middle] != '.':
++        return None
++    routes = grid_routes(DUNGEON_WIDTH, walls, middle, DUNGEON_KEYS)
++    flowers = sorted((routes[n][0], n) for n, c in enumerate(board) if c == 'f' and n in routes)
++    if not flowers:
++        return None
++    distance, flower = flowers[0]
++    if distance not in (2, 4) or (len(flowers) > 1 and flowers[1][0] <= distance + 2):
++        return None
++    if grid_routes(DUNGEON_WIDTH, walls, player, DUNGEON_KEYS)[flower][0] != distance + 1:
++        return None
++    # Treat even a flower that stays put as a possible outcome. If it could
++    # enter the exit, the player cannot follow it without changing floors.
++    floor_passages = dungeon_passages(board.encode().translate(DUNGEON_WALLS))
++    destinations = [flower] + [n for n, _ in floor_passages[flower]]
++    if board.index('>') in destinations:
++        return None
++    directions = {routes[n][1] for n in destinations}
++    if len(directions) != 1:
++        return None
++    second_key, = directions
++    end = next(n for n, direction in passages[middle] if direction == second_key)
++    if board[end] != '.':
++        return None
++    # A canonical BFS direction alone would hide tied shortest paths.
++    for other, direction in passages[middle]:
++        if direction != second_key:
++            alternatives = grid_routes(DUNGEON_WIDTH, walls, other, DUNGEON_KEYS)
++            if any(alternatives[n][0] + 1 == routes[n][0] for n in destinations):
++                return None
++    return DungeonFlowerPair(obs.frame, (info['width'], info['height']), state, board,
++                             middle, end, second_key, flower=flower)
++
++
+@@ -3297,0 +3357,40 @@
++
++    def flower_action(self, obs, cells, hud):
++        pair = self.corridor
++        receipt = getattr(obs, 'last_action', None) or {}
++        info = getattr(obs, 'info', {}) or {}
++        frame = getattr(obs, 'frame', None)
++        age = frame - pair.frame if type(frame) is int else None
++        ran, received = receipt.get('run_frame'), receipt.get('received_frame')
++        expected_tool = 'skip' if age == 12 else 'press_key'
++        valid = (age in (4, 8, 12) and info.get('fps') == 20 and info.get('grid_frames') == 4
++                 and (info.get('width'), info.get('height')) == pair.viewport
++                 and receipt.get('tool') == expected_tool and receipt.get('ok') is True and receipt.get('frame') == frame
++                 and not any(receipt.get(k) for k in ('dropped', 'error', 'notice', 'replaced'))
++                 and type(ran) is int and type(received) is int and frame-4 < ran <= received <= frame)
++        board = ''.join(cells) if cells else ''
++        floor, _, food, charge = pair.state
++        valid = (valid and len(board) == len(pair.board) and board.count('@') == 1
++                 and board.translate(DUNGEON_STATIC) == pair.board.translate(DUNGEON_STATIC)
++                 and hud and hud.get('floor') == floor and type(hud.get('nutrients')) is int
++                 and hud.get('score') == floor * hud['nutrients'])
++        if valid and age == 4 and not pair.sent and board == pair.board and battery_landing_fits(info):
++            if (info.get('remaining_s') is not None and hud['nutrients'] == food and hud.get('battery') == charge):
++                pair.sent = True
++                self.pending_move = None
++                return pair.second_key
++        if valid and age == 8 and pair.sent and board[pair.middle] == '@':
++            drift = dungeon_passages(pair.board.encode().translate(DUNGEON_WALLS))[pair.flower]
++            if (hud['nutrients'] == food and hud.get('battery') == charge - 1
++                    and (board[pair.flower] == 'f' or any(board[n] == 'f' for n, _ in drift))):
++                pair.saw_middle = True
++                pair.harvest = board[pair.end] == 'f'
++                return 'skip'
++        self.corridor = None
++        if valid and age == 12 and pair.saw_middle:
++            expected = ((pair.middle, food + 1, min(49, charge + 9)) if pair.harvest
++                        else (pair.end, food, charge - 2))
++            if (board.index('@'), hud['nutrients'], hud.get('battery')) == expected:
++                return None
++        self.corridor_retry = (frame if type(frame) is int else pair.frame) + 20
++        return 'skip'
+@@ -3494,0 +3594,7 @@
++        if isinstance(self.corridor, DungeonFlowerPair):
++            follow = self.flower_action(obs, cells, hud)
++            if follow == 'skip':
++                return Action('skip', {})
++            if follow:
++                self.last_move = now
++                return Action('press_key', {'key': follow})
+@@ -3630,0 +3737,2 @@
++                    if self.corridor is None and self.room_memory.override is None:
++                        self.corridor = dungeon_flower_pair(obs, pictured_cells, state, key)

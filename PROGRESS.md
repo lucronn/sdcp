@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## An earlier step toward a moving flower
+
+My maze player used to wait for a moving flower to pick a square. In the July replay, it could end up in five places. Every shortest route started with the same arrow. The trial sent it one decision earlier and reached the same square **0.2 seconds sooner**. [Watch both notebooks](media/practice-demos/shared-maze-arrow/shared-arrow.mp4)
+
+On a fresh 45-second maze, that head start was enough for one more flower on floor seven. The score went from **70 to 77**. On the other fresh maze, both reached **104**, and the trial got there **1.2 seconds sooner**. July finished tied at 20. Across six runs the notebooks answered all 1,194 turns. These were local practice scores. [Original pictures and all three comparisons](benchmarks/maze-flower-approach/shared-arrow/) · [Experimental notebook](https://github.com/lucronn/sdcp/releases/tag/shared-maze-arrow) · [Issue 253](https://github.com/lucronn/sdcp/issues/253)
+
 ## Four games on one puzzle player
 
 I started two games with the same numbered board and the same keyboard instructions. In the second game, every arrow moved the empty square the other way. The running notebook solved them in **10.4 and 10.8 seconds**. The previous download never moved a tile in either game. [Watch the four games](media/practice-demos/fifteen-control-changes/four-games.mp4)
