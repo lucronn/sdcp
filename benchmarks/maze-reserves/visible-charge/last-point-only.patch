@@ -1,0 +1,11 @@
+--- a/agent.py
++++ b/agent.py
+@@ -3744,7 +3744,7 @@
+         if finish_key != key:
+             key = finish_key
+             corridor_allowed = False
+-        elif (key and (charge == 1 or failed_route_pickup) and type(prior_frame) is int
++        elif (key and charge == 1 and type(prior_frame) is int
+                 and getattr(obs, 'frame', None) == prior_frame + 4
+                 and type(info.get('remaining_s')) in (int, float) and info['remaining_s'] > 5
+                 and budget_move is None and recalled is None and crossing_key is None

@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Taking the battery one square away
+
+My maze player walked past a battery twice. The revised player took the first one and its charge went **from 10 to 15**. To replay the second mistake I switched on only the last-charge rule. After 957 matching moves, it turned right with one charge left, picked up the battery, and made it to floor 12. [Watch both pickups](media/practice-demos/maze-visible-charge/two-batteries.mp4)
+
+The organizer acknowledged each arrow. The charge increase appeared 0.4 seconds later in both games. All 499 and 999 decisions replayed from the original Mac pictures. [Camera, notebook and receipts](benchmarks/maze-reserves/visible-charge/) · [Paired Ubuntu runs](https://github.com/lucronn/sdcp/actions/runs/51931541771) · [Issue 260](https://github.com/lucronn/sdcp/issues/260)
+
 ## Remembering an empty staircase
 
 My maze player made it upstairs on its last battery point. The nearest charger was nine steps away. On the next attempt the revised player arrived with nine points left. The selected notebook arrived empty again. Their best scores over four minutes were **42 and 72**. [Watch the two notebooks](media/practice-demos/maze-last-charge-crossing/last-battery.mp4)
