@@ -1,0 +1,9 @@
+# Turn once after a repeated empty walk
+
+On November 18 the selected one-square notebook walked between the same two positions on floor 14. At 94.2 seconds, with 37 charge and 19 nutrients, it proposed another trip back. The current picture supported a different first arrow toward stairs, with a projected 17 charge at exit. It then spent four more seconds alternating on three nearby pairs of squares. [Original release and November 18 camera](https://github.com/lucronn/sdcp/releases/tag/maze-camera-one-square)
+
+Keep `02f3209c7f9107c93c20adbebccf963c6e2822af64704a9c61450e71040bb138` as the reference. Test one high-charge step away from a confirmed, unrewarded alternating walk. Protect adjacent pictured flowers and batteries, incomplete receipts and ordinary low-charge recovery. The trial cannot use the date, seed, expected score or a stored board coordinate.
+
+On Mac compare a fresh 200-second November 18, 2035 game with the selected notebook's retained 999-turn original from the preceding milestone. On native Ubuntu use first 240-second pairs on November 18 (diagnostic), November 13 (previous 1,392-point board), and unopened November 19 and 20. Alternate order across pairs. Check every raw decision JPEG and reproduce each player's own actions, seed and start, accepted inputs, clean clocks, first changed arrow, printed peak and score at 200 seconds. Preserve scores at both durations even when they disagree.
+
+Selection requires a confirmed first different decision on the same diagnostic image, a higher 200-second diagnostic peak on both hosts, no 240-second peak regression on any native board, and an actual intervention on at least one fresh board. A qualifying notebook must also pass the stock circuit and save checks. Retain the previous release if any gate fails. [Selected notebook](https://github.com/lucronn/sdcp/releases/download/maze-camera-one-square/sdcp-contest.ipynb)

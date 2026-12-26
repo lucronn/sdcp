@@ -1,0 +1,87 @@
+name: Test one different step in the maze
+on:
+  workflow_dispatch:
+    inputs:
+      circuit:
+        description: Run the stock games and save checks instead of the four daily boards
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      matrix:
+        case: ${{ fromJSON(inputs.circuit && '["stock"]' || '["diagnostic","control","nov19","nov20"]') }}
+    env:
+      STUDY: benchmarks/maze-reserves/repeated-walk
+      CASE: ${{ matrix.case }}
+      GGA_PER_GAME_CAP_S: "900"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /benchmarks/**/*.py
+            /benchmarks/submission-output/public-roster/hosted-linux/inputs.json
+            /benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
+            /benchmarks/maze-reserves/visible-charge/last-point/reduced-camera/*.json
+            /benchmarks/maze-reserves/repeated-walk/*.json
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install the organizer environment
+        run: |
+          python -m pip install -r benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
+          python -m playwright install chromium
+          if ! pkg-config --exists libjpeg; then sudo apt-get install -y libjpeg-dev; fi
+      - name: Play the registered notebooks
+        run: python -u benchmarks/maze-flower-approach/shared-arrow/pictured-landings/qualification/native.py run "$RUNNER_TEMP/maze" "$CASE" --study "$STUDY/study.json"
+      - name: Score the pictures and prepare the paired cameras
+        if: matrix.case != 'stock'
+        run: |
+          python "$STUDY/score.py" "$RUNNER_TEMP/maze" "$CASE"
+          python "$STUDY/archive.py" "$RUNNER_TEMP/maze/evidence/pair" "ubuntu-$CASE" "$RUNNER_TEMP/permanent"
+      - name: Retain the original stock circuit
+        if: matrix.case == 'stock'
+        run: |
+          mkdir "$RUNNER_TEMP/permanent"
+          cp "$RUNNER_TEMP/maze/evidence/ubuntu-stock.tar.gz" "$RUNNER_TEMP/permanent/"
+      - uses: actions/upload-artifact@v6
+        with:
+          name: walk-assets-${{ matrix.case }}
+          path: ${{ runner.temp }}/permanent/
+          if-no-files-found: error
+          compression-level: 0
+      - uses: actions/upload-artifact@v6
+        with:
+          name: walk-score-${{ matrix.case }}
+          path: |
+            ${{ runner.temp }}/maze/evidence/score.json
+            ${{ runner.temp }}/maze/evidence/environment.json
+            ${{ runner.temp }}/maze/evidence/*-stage.json
+            ${{ runner.temp }}/maze/evidence/installed-tests.txt
+            ${{ runner.temp }}/maze/evidence/operations.json
+            ${{ runner.temp }}/permanent/*-archives.json
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v6
+        if: failure()
+        with:
+          name: walk-first-clock-${{ matrix.case }}
+          path: ${{ runner.temp }}/maze/evidence/
+  retain:
+    needs: compare
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - name: Retain the measured cameras on the fixed trial release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --pattern 'walk-assets-*' --dir "$RUNNER_TEMP/cameras"
+          gh release upload maze-repeated-walk-trial --repo "$GITHUB_REPOSITORY" "$RUNNER_TEMP"/cameras/walk-assets-*/*

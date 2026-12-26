@@ -1,0 +1,92 @@
+--- a/agent.py
++++ b/agent.py
+@@ -2867,10 +2867,50 @@
+     def __init__(self):
+         self.steps = deque(maxlen=4)
+         self.recovering = False
++        self.high_frame = None
+ 
+     def clear(self):
+         self.steps.clear()
+         self.recovering = False
++        self.high_frame = None
++
++    def observe_camera(self, obs, floor, stairs, food, charge, player):
++        if charge <= 24:
++            if self.high_frame is not None:
++                self.clear()
++            self.observe(floor, stairs, food, charge, player)
++            return
++        frame = getattr(obs, 'frame', None)
++        info = getattr(obs, 'info', None) or {}
++        receipt = getattr(obs, 'last_action', None) or {}
++        run, received = receipt.get('run_frame'), receipt.get('received_frame')
++        if (type(frame) is not int or info.get('fps') != 20 or info.get('grid_frames') != 4
++                or receipt.get('frame') != frame or receipt.get('ok') is not True
++                or receipt.get('tool') not in ('press_key', 'skip')
++                or type(run) is not int or type(received) is not int or not frame-4 < run <= received <= frame
++                or any(receipt.get(k) for k in ('error', 'dropped', 'refused', 'notice', 'replaced'))):
++            self.clear()
++            return
++        if self.high_frame != frame-4:
++            self.clear()
++        self.observe(floor, stairs, food, charge, player)
++        self.high_frame = frame
++
++    def diversion(self, cells, player, stairs, charge, proposed):
++        """Take one affordable exit step only if the proposed arrow repeats this empty walk."""
++        if self.high_frame is None or not self.recovering or len(self.steps) != 4:
++            return None
++        a, b, c, d = (step[2] for step in self.steps)
++        if a != c or b != d or d != player:
++            return None
++        walls = bytes(cell == '#' for cell in cells)
++        neighbors = dungeon_passages(walls)[player]
++        if any(cells[target] in 'fb' for target, _ in neighbors):
++            return None
++        if not any(target == c and cells[target] == '.' and key == proposed for target,key in neighbors):
++            return None
++        step = self.route(cells, player, stairs, charge)
++        return step if step != proposed else None
+ 
+     def observe(self, floor, stairs, food, charge, player):
+         room = (floor, stairs, food)
+@@ -3681,12 +3721,12 @@
+             (getattr(obs, 'info', None) or {}).get('grid_frames'), getattr(obs, 'last_action', None))
+         board_visible = cells.count('@') == 1 and cells.count('>') == 1
+         charge = hud.get('battery')
+-        if (board_visible and type(charge) is int and 0 < charge <= 24
++        if (board_visible and type(charge) is int and charge > 0
+                 and type(hud.get('floor')) is int and type(hud.get('nutrients')) is int
+                 and hud.get('score') == hud['floor'] * hud['nutrients']
+                 and not (getattr(obs, 'last_action', None) or {}).get('dropped')
+                 and all(cell in '#.@bf>' for cell in cells)):
+-            self.reversals.observe(hud['floor'], cells.index('>'), hud['nutrients'], charge, cells.index('@'))
++            self.reversals.observe_camera(obs, hud['floor'], cells.index('>'), hud['nutrients'], charge, cells.index('@'))
+         else:
+             self.reversals.clear()
+         if require_match and not self.recognized:
+@@ -3798,7 +3838,8 @@
+                                                     remaining, first, key, protect_exit=(
+                                                         self.room_memory.reserves.target is None
+                                                         and hud.get('score') == floor * food))
+-        key = self.reversals.route(cells, player, stairs, charge) or key
++        if self.reversals.high_frame is None:
++            key = self.reversals.route(cells, player, stairs, charge) or key
+         if key is None:
+             if self.active_charge_route:
+                 key = dungeon_charge_route(cells, player, stairs, hud.get('battery'))
+@@ -3829,6 +3870,13 @@
+             pickup_key = pictured_battery_step(obs, cells, hud, player, key, failed_route_pickup)
+             if pickup_key:
+                 key = pickup_key
++                corridor_allowed = False
++        elif (self.reversals.high_frame is not None and budget_move is None and crossing_key is None and recalled is None
++                and type(info.get('remaining_s')) in (int, float) and info['remaining_s'] > 5
++                and cells == self.last_scene[0]):
++            diversion = self.reversals.diversion(cells, player, stairs, charge, key)
++            if diversion:
++                key = diversion
+                 corridor_allowed = False
+         if key and food is not None and floor is not None:
+             offset = {'ArrowUp': -DUNGEON_WIDTH, 'ArrowDown': DUNGEON_WIDTH,
