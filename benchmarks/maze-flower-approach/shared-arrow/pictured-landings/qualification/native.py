@@ -19,6 +19,7 @@ PINS = {
     "parent": BENCH / "numbered-tiles/line-clicks/qualification/release.json",
     "trial": HERE / "release.json",
 }
+TRIAL_PACKAGE = HERE.parent / "package.json"
 DAYS = {"oct18": ("2033-10-18", ("parent", "trial")), "oct19": ("2033-10-19", ("trial", "parent"))}
 
 
@@ -39,7 +40,7 @@ def stage(root, role):
     (package / "installed").symlink_to("source", target_is_directory=True)
     shutil.copyfile(package / "stage.json", root / "evidence" / (role + "-stage.json"))
     if role == "trial":
-        shutil.copyfile(HERE.parent / "package.json", package / "package.json")
+        shutil.copyfile(TRIAL_PACKAGE, package / "package.json")
         expected = read(package / "package.json")
         assert sorted(p.name for p in (package / "source").glob("*.so")) == expected["native_helpers"]
         assert read(package / "stage.json")["agent"] == expected["agent"]
@@ -89,7 +90,7 @@ def one(operation, root, day, role):
               expected_seconds=120, day=board_date, pins=read(PINS[role]), opening_reader=opening_after_first_arrow)
 
 
-def pair(root, day):
+def pair(root, day, study=None):
     evidence = root / "evidence"
     _, order = DAYS[day]
     for role in order:
@@ -100,7 +101,8 @@ def pair(root, day):
         codes[role] = {}
         for operation in ("play", "audit"):
             with (evidence / f"{role}-{operation}.log").open("wb") as log:
-                run = subprocess.run([sys.executable, __file__, operation, root, day, role],
+                study_args = ["--study", str(study)] if study else []
+                run = subprocess.run([sys.executable, __file__, operation, root, day, role, *study_args],
                                      stdout=log, stderr=subprocess.STDOUT)
             codes[role][operation] = run.returncode
             save(evidence / "operations.json", codes)
@@ -118,12 +120,22 @@ def pair(root, day):
 
 
 def main():
+    global DAYS, PINS, TRIAL_PACKAGE
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("operation", choices=("run", "play", "audit"))
     parser.add_argument("root", type=Path)
-    parser.add_argument("case", choices=(*DAYS, "stock"))
+    parser.add_argument("case")
     parser.add_argument("role", nargs="?", choices=PINS)
+    parser.add_argument("--study", type=Path, help="Registered board dates, play order and package pins")
     args = parser.parse_args()
+    if args.study:
+        args.study = args.study.resolve()
+        study = read(args.study)
+        DAYS = study["days"]
+        PINS = {role: args.study.parent / study["pins"][role] for role in ("parent", "trial")}
+        TRIAL_PACKAGE = args.study.parent / study["trial_package"]
+    if args.case not in (*DAYS, "stock"):
+        parser.error(f"Unknown study case: {args.case}")
     root = args.root.resolve()
     if args.operation != "run":
         one(args.operation, root, args.case, args.role)
@@ -136,7 +148,7 @@ def main():
     if args.case == "stock":
         stock(root, stage(root, "trial"))
     else:
-        pair(root, args.case)
+        pair(root, args.case, args.study)
 
 
 if __name__ == "__main__":

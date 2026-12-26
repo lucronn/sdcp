@@ -1,0 +1,153 @@
+--- a/agent.py
++++ b/agent.py
+@@ -2255,7 +2255,90 @@
+     return False
+ 
+ 
+-def affordable_flower_exit(cells, passages, player, stairs, proposed, charge, frame_budget, grid):
++@dataclass
++class FlowerStep:
++    frame: int
++    budget: int
++    board: str
++    counters: tuple
++    key: str
++    landing: int
++    flower: int
++    walk: int
++    back: int
++    waited: bool = False
++
++
++class LateFlowerWalk:
++    """Keep one actual approach until its pictured result or the next unrelated input."""
++
++    def __init__(self):
++        self.pending = None
++        self.board = None
++
++    def observe(self, obs, cells, hud):
++        self.board = None
++        info = getattr(obs, 'info', None) or {}
++        frame = getattr(obs, 'frame', None)
++        remaining = info.get('remaining_s')
++        if (type(frame) is not int or (info.get('width'), info.get('height')) != (1600, 1000)
++                or (info.get('fps'), info.get('grid_frames')) != (20, 4)
++                or type(remaining) not in (int, float) or not 0 < remaining <= 5):
++            self.pending = None
++            return
++        board = ''.join(cells)
++        counters = tuple(hud.get(k) for k in ('floor', 'nutrients', 'battery'))
++        if (len(board) != DUNGEON_WIDTH * DUNGEON_HEIGHT or set(board) - set('#.@bf>')
++                or any(board.count(c) != 1 for c in '@>f') or any(type(v) is not int for v in counters)
++                or hud.get('score') != counters[0] * counters[1]):
++            self.pending = None
++            return
++        self.frame, self.budget = frame, remaining * 20
++        self.board, self.counters = board, counters
++        old = self.pending
++        if old is None:
++            return
++        age = frame - old.frame
++        ack = getattr(obs, 'last_action', None) or {}
++        run, received = ack.get('run_frame'), ack.get('received_frame')
++        if (age not in (4, 8) or (age == 8 and not old.waited) or abs(old.budget - self.budget - age) > 1e-6
++                or ack.get('ok') is not True or ack.get('frame') != frame
++                or ack.get('tool') != ('press_key' if age == 4 else 'skip')
++                or type(run) is not int or type(received) is not int or not frame - 4 < run <= received <= frame
++                or any(ack.get(k) for k in ('error', 'dropped', 'replaced', 'notice'))
++                or board.translate(DUNGEON_STATIC) != old.board.translate(DUNGEON_STATIC)
++                or not ((board == old.board and counters == old.counters)
++                        or (board[old.landing] == '@' and counters == (*old.counters[:2], old.counters[2] - 1)))):
++            self.pending = None
++
++    def allow(self, cells, key, landing, flower, walk, back, spare):
++        if self.board is None or ''.join(cells) != self.board:
++            return True
++        old = self.pending
++        if old is not None and self.board[old.landing] == '@':
++            fy, fx = divmod(flower, DUNGEON_WIDTH)
++            oy, ox = divmod(old.flower, DUNGEON_WIDTH)
++            if (abs(fy - oy) + abs(fx - ox) == 1 and walk >= old.walk and back > old.back
++                    and spare < self.frame - old.frame - 1e-6):
++                self.pending = None
++                return False
++        self.pending = FlowerStep(self.frame, self.budget, self.board, self.counters, key, landing, flower, walk, back)
++        return True
++
++    def sent(self, action):
++        old = self.pending
++        if old is None:
++            return
++        if self.frame == old.frame:
++            keep = action and action.tool == 'press_key' and action.params.get('key') == old.key
++        else:
++            keep = self.frame == old.frame + 4 and action and action.tool == 'skip' and self.board == old.board
++            old.waited = bool(keep)
++        if not keep:
++            self.pending = None
++
++
++def affordable_flower_exit(cells, passages, player, stairs, proposed, charge, frame_budget, grid, chase=None):
+     """Keep a harvest step when its walking route can still finish at the stairs."""
+     landing = next((dest for dest, arrow in passages[player] if arrow == proposed), None)
+     if landing is None or landing == stairs or 'f' not in cells:
+@@ -2273,12 +2356,13 @@
+             continue
+         # Allow one extra walking step for contact with the moving flower.
+         steps = walk + from_stairs[tile][0] + 1
+-        if charge > steps and (2 * steps + 1) * grid <= frame_budget:
+-            return True
++        spare = frame_budget - (2 * steps + 1) * grid
++        if charge > steps and spare >= 0:
++            return chase is None or chase.allow(cells, proposed, landing, tile, walk, from_stairs[tile][0], spare)
+     return False
+ 
+ 
+-def deadline_stair_step(info, cells, player, stairs, hud, proposed):
++def deadline_stair_step(info, cells, player, stairs, hud, proposed, chase=None):
+     """Bank the next floor when a visible walk fits on the remaining game clock."""
+     remaining = info.get('remaining_s')
+     if (type(remaining) not in (int, float) or not 0 < remaining <= 5
+@@ -2314,7 +2398,7 @@
+             cells, passages, player, proposed, charge, frame_budget, grid):
+         return proposed
+     if shortest and affordable_flower_exit(
+-            cells, passages, player, stairs, proposed, charge, frame_budget, grid):
++            cells, passages, player, stairs, proposed, charge, frame_budget, grid, chase):
+         return proposed
+     return shortest[0] if shortest else proposed
+ 
+@@ -3324,6 +3408,7 @@
+ 
+     def __init__(self):
+         self.chase = BloomChase(*self.OPENING)
++        self.late_flower = LateFlowerWalk()
+         self.reversals = DungeonReversals()
+         self.last_image = None
+         self.last_scene = None
+@@ -3569,6 +3654,7 @@
+ 
+     def step(self, obs, *, require_match=False):
+         action = self._step(obs, require_match=require_match)
++        self.late_flower.sent(action)
+         self.room_memory.crossings.last_reply = action.params.get('key') if action and action.tool=='press_key' else None
+         return action
+ 
+@@ -3587,6 +3673,7 @@
+             self.last_scene = dungeon_scene(obs.image, self.readings)
+             self.last_image = obs.image
+         cells, hud = self.last_scene
++        self.late_flower.observe(obs, cells, hud)
+         cells = self.readings.terrain.resolve(
+             self.readings.terrain_view, cells, hud, getattr(obs, 'frame', None),
+             (getattr(obs, 'info', None) or {}).get('grid_frames'), getattr(obs, 'last_action', None))
+@@ -3731,7 +3818,7 @@
+         crossing_key = self.room_memory.crossings.key()
+         corridor_allowed = not redirected and recalled is None and (crossing_key is None or crossing_key == key)
+         key = crossing_key or recalled or key
+-        finish_key = deadline_stair_step(getattr(obs, 'info', None) or {}, pictured_cells, player, stairs, hud, key)
++        finish_key = deadline_stair_step(info, pictured_cells, player, stairs, hud, key, self.late_flower)
+         if finish_key != key:
+             key = finish_key
+             corridor_allowed = False
