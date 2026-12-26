@@ -10,6 +10,8 @@ The previous player finished the matched 200-second game at **154 points**. The 
 
 The organizer acknowledged each arrow. The charge increase appeared 0.4 seconds later in both games. All 499 and 999 decisions replayed from the original Mac pictures. [Camera, notebook and receipts](benchmarks/maze-reserves/visible-charge/) · [Paired Ubuntu runs](https://github.com/lucronn/sdcp/actions/runs/51931541771) · [Issue 260](https://github.com/lucronn/sdcp/issues/260)
 
+In the four-minute Ubuntu comparison the broader rule took the November 12 score from **154 to 352**. On another board it took a battery with 19 charge and the score fell **from 1,392 to 120**. The fresh boards tied at **1,215** and **110**. I’m testing the one-charge rule against the contest download. [Watch the four-minute runs and the loss](media/practice-demos/maze-visible-charge/four-mazes.mp4) · [All five scores](benchmarks/maze-reserves/visible-charge/results.json) · [Follow-up qualification](https://github.com/lucronn/sdcp/issues/261)
+
 ## Remembering an empty staircase
 
 My maze player made it upstairs on its last battery point. The nearest charger was nine steps away. On the next attempt the revised player arrived with nine points left. The selected notebook arrived empty again. Their best scores over four minutes were **42 and 72**. [Watch the two notebooks](media/practice-demos/maze-last-charge-crossing/last-battery.mp4)

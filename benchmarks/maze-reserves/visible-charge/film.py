@@ -52,7 +52,7 @@ def tile_view(jpeg, cells, origin, battery):
     return zoom
 
 
-def card(records, results, output):
+def card(records, prior_folder, results, output):
     pair = results["pairs"]["diagnostic"]
     diff = pair["first_different_action"]
     witness = next(
@@ -184,8 +184,52 @@ def card(records, results, output):
                 ),
                 1,
             )
+        prior = read(HERE / "prior/results.json")
+        first = prior["first_different_action"]
+        event = next(
+            e
+            for e in prior["changes"]
+            if e["picture"]["frame"] == first["frame"]
+            and e["status"] == "pictured pickup"
+        )
         im, draw = scene(
-            "Four mazes, four score comparisons",
+            "A battery the player could afford to pass",
+            "November 13   ·   The next pictures after the two different arrows",
+        )
+        for i, role in enumerate(ROLES):
+            folder = prior_folder / role
+            row, jpeg, _ = next(
+                sampled(folder, ledger(folder), {event["landing"]["frame"]})
+            )
+            cells = row.get("maze_tiles") or row["maze_scene"]["cells"]
+            zoom = tile_view(
+                jpeg, cells, event["picture"]["player"], event["destination"]
+            )
+            arrow = (
+                first["previous" if i == 0 else "trial"][1]["key"]
+                .removeprefix("Arrow")
+                .lower()
+            )
+            points = prior["players"][role]["pictured_peak"]["score"]
+            panel(
+                im,
+                draw,
+                i,
+                NAMES[i],
+                COLORS[i],
+                zoom,
+                f"Moved {arrow}   ·   Charge {row['hud']['battery']}",
+                f"Final best   {points:,} points",
+            )
+        draw.text(
+            (47, 675),
+            "Both started with 19 charge. Collecting the battery changed the rest of the run.",
+            font=font(22),
+            fill=art["DIM"],
+        )
+        hold(im.tobytes(), 45)
+        im, draw = scene(
+            "Four registered mazes and one extra check",
             "Highest score visible on either player's camera during four minutes",
         )
         xs = (60, 570, 870)
@@ -197,9 +241,10 @@ def card(records, results, output):
                 ("fresh14", "November 14 · fresh"),
                 ("fresh15", "November 15 · fresh"),
                 ("october", "October 18 · earlier test"),
+                ("prior", "November 13 · extra check"),
             )
         ):
-            scores = results["pairs"][case]["players"]
+            scores = (prior if case == "prior" else results["pairs"][case])["players"]
             parts = [title] + [
                 f"{scores[role]['pictured_peak']['score']:,}" for role in ROLES
             ]
@@ -220,6 +265,12 @@ def card(records, results, output):
 if __name__ == "__main__":
     cli = ArgumentParser(description=__doc__)
     cli.add_argument("records", type=Path)
+    cli.add_argument("prior_records", type=Path)
     cli.add_argument("output", type=Path)
     args = cli.parse_args()
-    card(args.records.resolve(), read(HERE / "results.json"), args.output.resolve())
+    card(
+        args.records.resolve(),
+        args.prior_records.resolve(),
+        read(HERE / "results.json"),
+        args.output.resolve(),
+    )

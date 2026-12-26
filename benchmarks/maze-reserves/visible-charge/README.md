@@ -24,3 +24,17 @@ I played the previous notebook on the same Mac, daily maze and 200-second clock 
 The direct comparison uses the previous maze-last-charge-crossing notebook. The competition download is whole-line-fifteen. The four-minute comparison has one known failing board, two fresh boards and an October control. I added a separate check of a previously high-scoring November board when the new player chose a different move on its archived camera. [Registered scores and eligibility](registration.md) · [November 13 check](prior-board.md) · [Frozen notebook digests](candidate.json) · [Run the comparison](reproduce.md) · [Issue 260](https://github.com/lucronn/sdcp/issues/260)
 
 On the previously high-scoring November 13 board, the broader rule picked up a battery at 19 charge. The next picture showed 24. Over four minutes the peak fell **from 1,392 to 120**. I kept the broader rule experimental and registered the last-charge-only notebook for testing against the current contest download. [Two complete clocks and the pickup](prior/results.json) · [Original camera digests](prior/archives.json) · [Follow-up qualification](https://github.com/lucronn/sdcp/issues/261)
+
+## Four-minute scores
+
+Both versions started each maze on the same original pictures. On the November 12 board they made the same first 441 decisions. The revised player took the battery from 10 to 15 charge on its first attempt. On its changed second attempt it found another battery with one charge at 196.8 seconds. It reached floor 16 with 22 nutrients. Its best score was **352**, up from **154**. [Watch the complete runs and the regression](https://lucronn.github.io/sdcp/#replay-a19d076a05bb2245)
+
+| Maze | Previous | Revised | Confirmed pickups caused by the new rule |
+| --- | ---: | ---: | ---: |
+| 2035-11-12 · original problem | 154 | 352 | 2 |
+| 2035-11-14 · fresh | 1,215 | 1,215 | 0 |
+| 2035-11-15 · fresh | 110 | 110 | 0 |
+| 2033-10-18 · earlier improvement | 72 | 72 | 0 |
+| 2035-11-13 · extra known-board check | 1,392 | 120 | 1 |
+
+The broader rule met the originally registered four-board criterion. The additional 1,392-to-120 loss rules out selecting it for the contest. The regular four-game check on both Mac and Ubuntu served 149 turns per game with the previous scores of 168, 20, 29 and 540. Both Ubuntu save layouts loaded successfully. [Four registered results](results.json) · [Native workers and stages](native-runs.json) · [Original archive checksums](archives.json) · [Mac roster](mac-stock.json) · [Ubuntu roster](ubuntu-stock.json) · [Contest download and isolated rule on the original cameras](archived-controls.json)
