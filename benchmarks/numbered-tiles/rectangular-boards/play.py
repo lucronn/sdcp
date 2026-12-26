@@ -14,8 +14,8 @@ CASES = {"development": (3,4,481926,"tile",12), "portrait": (3,4,619273,"tile",4
          "landscape": (4,3,832741,"gap",40), "square": (3,3,418937,"tile",20)}
 
 
-def play(root, upstream, sdk, package, case, role):
-    cols, rows, seed, preference, clock = CASES[case]
+def play(root, upstream, sdk, package, case, role, *, cases=CASES, study=HERE):
+    cols, rows, seed, preference, clock = cases[case]
     reference = role == "reference"
     if reference:
         clock = 2
@@ -23,7 +23,7 @@ def play(root, upstream, sdk, package, case, role):
     folder.mkdir(parents=True)
     kit = FIXTURE["prepare"](folder, upstream, sdk, cols, preference, reference, seed=seed, height=rows)
     book = package / "sdcp-contest.ipynb"
-    pin_file = HERE / ("builds.json" if role == "trial" else "release.json")
+    pin_file = study / ("builds.json" if role == "trial" else "release.json")
     pin = json.loads(pin_file.read_bytes())
     expected = (pin["trial"] if role == "trial" else pin)["notebook"]
     if sha256(book.read_bytes()).hexdigest() != expected:

@@ -15,7 +15,7 @@ def read(path):
     return json.loads(path.read_bytes())
 
 
-def compare(square, stock, kit, selected, trial, output):
+def compare(square, stock, kit, selected, trial, output, *, study=HERE, clicks=None):
     output.mkdir(parents=True)
     sys.path[:0] = [str(kit), str(selected / "installed")]
     suite = run_path(str(HERE.parents[1] / "submission-output/episode-boundaries/rehearse.py"))
@@ -23,13 +23,17 @@ def compare(square, stock, kit, selected, trial, output):
     _, folder, steps = next(suite["episodes"](square))
     cameras["square"] = folder, steps
     baseline, results = {}, {}
-    pins = {"selected": read(HERE / "release.json")["notebook"], "trial": read(HERE / "package.json")["notebook"]}
+    if clicks is not None:
+        _, folder, steps = next(suite["episodes"](clicks))
+        cameras["clicks"] = folder, steps
+    names = ("square", *STOCK) if clicks is None else ("square", "clicks", *STOCK)
+    pins = {"selected": read(study / "release.json")["notebook"], "trial": read(study / "package.json")["notebook"]}
     for role, package in (("selected", selected), ("trial", trial)):
         book = package / "sdcp-contest.ipynb"
         if sha256(book.read_bytes()).hexdigest() != pins[role]:
             raise ValueError("The notebook differs from the registered player.")
         with suite["server"](package / "installed", kit, book, output / role) as (client, _):
-            for name in ("square", *STOCK):
+            for name in names:
                 path = output / f"{role}-{name}.jsonl.gz"
                 with gzip.open(path, "wt") as ledger:
                     actions, score = suite["play"](client, cameras[name], ledger, expected=baseline.get(name))
@@ -44,7 +48,8 @@ def compare(square, stock, kit, selected, trial, output):
                                          first_difference=score["first_difference"],
                                          request_and_action_sha256=sha256(json.dumps(observed, separators=(",", ":")).encode()).hexdigest())
     (output / "controls.json").write_text(json.dumps(dict(notebooks=pins, games=results), indent=2) + "\n")
-    if any(v["matching_controls"] != v["turns"] or v["turns"] != (99 if name=="square" else 149)
+    if any(v["matching_controls"] != v["turns"] or v["turns"] != cameras[name][1]
+           or (name != "clicks" and v["turns"] != (99 if name=="square" else 149))
            for name, v in results.items()):
         raise ValueError("A control differed. See controls.json.")
     print({name:v["matching_controls"] for name,v in results.items()})

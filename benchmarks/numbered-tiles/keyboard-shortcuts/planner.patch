@@ -1,0 +1,19 @@
+--- a/agent.py
++++ b/agent.py
+@@ -6973,0 +6974,6 @@
++@lru_cache(maxsize=2)
++def slide_neighbors(side):
++    return tuple(tuple(j for j in (i-side, i+side, i-1, i+1) if 0 <= j < side*side
++                       and abs(i//side-j//side) + abs(i%side-j%side) == 1) for i in range(side*side))
++
++
+@@ -6987,2 +6993 @@
+-    adjacent = [tuple(j for j in (i-side, i+side, i-1, i+1) if 0 <= j < n
+-                      and abs(i//side-j//side) + abs(i%side-j%side) == 1) for i in range(n)]
++    adjacent = slide_neighbors(side)
+@@ -7294,0 +7300,5 @@
++        if self.arrows and board == self.expected and len(board) == 16 and self.moves:
++            # A confirmed step changes the search origin. Keep the known finish on a miss.
++            shorter = shorter_slide_tail(board, 4, slide_neighbors(4), len(self.moves), 1200)
++            if shorter is not None:
++                self.moves = deque(shorter)

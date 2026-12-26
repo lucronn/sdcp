@@ -69,11 +69,11 @@ def clock_evidence(game, seconds, decode, goal, won):
                 unreadable_after_win=unreadable_after_win, clean_clock=clean)
 
 
-def measure(live, case, sdk, source, output):
+def measure(live, case, sdk, source, output, *, cases=CASES, study=HERE):
     sys.path[:0] = [str(sdk), str(source)]
     base = run_path(str(HERE.parent / "arrow-direction/measure.py"))
     glyphs = run_path(str(HERE.parent / "portable-digits/browser-regular/original_fixture.py"))
-    cols, rows, seed, preference, seconds = CASES[case]
+    cols, rows, seed, preference, seconds = cases[case]
     reader = {key: partial(glyphs[key], height=rows) for key in ("labels", "decode")}
     reference = base["template"](live, cols, reader, folder=live/f"{case}-reference/game", cells=cols*rows)
     goal = [*range(1, cols*rows), 0]
@@ -83,7 +83,7 @@ def measure(live, case, sdk, source, output):
     for role in ("selected", "trial"):
         folder = live / (case + "-" + role)
         row, moves = base["score"](folder, cols, preference, role, reference, reader,
-                                   study=HERE, cells=cols*rows, seconds=seconds)
+                                   study=study, cells=cols*rows, seconds=seconds)
         game = folder / "game"
         decoded = {}
         def decode(key):
