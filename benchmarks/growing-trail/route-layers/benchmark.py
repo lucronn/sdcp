@@ -37,16 +37,20 @@ def runtime(package):
 
 
 def setup(package, kit, board):
-    sys.path[:0] = [str(runtime(package)), str(kit), str(TRAIL / "long-games"), str(TRAIL)]
+    sys.path[:0] = [str(runtime(package)), str(kit)]
+    import agent
+    import growing_trail
+    assert Path(agent.__file__).resolve() == runtime(package)/"agent.py"
+    assert Path(growing_trail.__file__).resolve() == runtime(package)/"growing_trail.py"
+    sys.path.extend([str(TRAIL / "long-games"), str(TRAIL)])
     from archived_trail_player import gateway_observations
     from measure_trail import contents
-    from agent import Agent
-    import growing_trail
+    sys.path.insert(0, str(runtime(package)))
 
     archive = TRAIL / "vacated" / f"trial-{board}.tar.xz"
     files = contents(archive)
     catalog, observations = gateway_observations(files)
-    return Agent(), growing_trail, catalog, list(observations), archive
+    return agent.Agent(), growing_trail, catalog, list(observations), archive
 
 
 def trace(package, kit, board, destination):
