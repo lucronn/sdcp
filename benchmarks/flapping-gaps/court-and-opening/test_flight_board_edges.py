@@ -7,6 +7,16 @@ from flap_flight import FlapFlight, read_flight
 
 
 class CourtAndOpeningTests(unittest.TestCase):
+    def test_short_lower_rim_is_not_the_bird_at_the_same_x(self):
+        image=Image.new("RGB",(320,240),"white")
+        d=ImageDraw.Draw(image)
+        d.rectangle((80,0,239,239),fill="skyblue")
+        d.rectangle((111,0,129,141),fill="green")
+        d.rectangle((111,215,129,239),fill="green")
+        d.ellipse((114,169,129,184),fill="gold")
+        x,y,*_=read_flight(image,component_boxes,42)
+        self.assertAlmostEqual(y,177,delta=2)
+
     def test_paired_rims_end_at_court_before_page_margin(self):
         image=Image.new("RGB",(320,260),"white")
         d=ImageDraw.Draw(image)
@@ -30,3 +40,23 @@ class CourtAndOpeningTests(unittest.TestCase):
         self.assertEqual(player.decide(obs,read,component_boxes,locate),("press_key",{"key":"Space"}))
         obs.elapsed_s=.4
         self.assertEqual(player.decide(obs,read,component_boxes,locate),("skip",{}))
+
+    def test_a_lost_flyer_cannot_reopen_the_start_panel_during_play(self):
+        live=Image.new("RGB",(320,240),"white")
+        d=ImageDraw.Draw(live)
+        d.rectangle((70,0,249,239),fill="skyblue")
+        d.rectangle((174,0,195,78),fill="green")
+        d.rectangle((174,150,195,239),fill="green")
+        d.ellipse((96,108,111,123),fill="gold")
+        panel=Image.new("RGB",(320,240),"white")
+        d=ImageDraw.Draw(panel)
+        d.rectangle((70,0,249,239),fill="skyblue")
+        d.rectangle((92,92,227,143),fill="darkslategray")
+        obs=SimpleNamespace(image=b"field",elapsed_s=.2,info={"width":800,"height":600})
+        player=FlapFlight("Space","press space to flap.")
+        pictures={b"field":live,b"overlap":panel}
+        read=lambda data,width:pictures[data]
+        player.decide(obs,read,component_boxes,lambda *_:None)
+        obs.elapsed_s=.4
+        obs.image=b"overlap"
+        self.assertEqual(player.decide(obs,read,component_boxes,lambda *_:None),("skip",{}))

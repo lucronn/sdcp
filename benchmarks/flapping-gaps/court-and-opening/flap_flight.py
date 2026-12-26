@@ -69,6 +69,11 @@ def read_flight(image, components, anchor=None):
             continue
         if anchor is not None and abs(cx-anchor) > .05*w:
             continue
+        # Short pillars have sprite-sized bounding boxes. Their aligned
+        # opposing rim identifies them even when they pass the bird's x.
+        if any(min(r,right)-max(x,left) >= .75*bw and
+               (b <= high+2 or t >= low-2) for left,right,high,low in gates):
+            continue
         filled = ink[t:b, x:r].mean()
         if filled >= .48:
             actors.append((bw*bh*filled, cx, cy, bw, bh))
@@ -98,6 +103,8 @@ class FlapFlight:
         self.last_image = picture
         small = thumbnail(picture,320)
         scene = read_flight(small, components, self.x)
+        if scene and scene[-1]:
+            self.opening_sent = True
         if not self.opening_sent and np is not None:
             # Try the documented flap once on a pictured start panel.
             # A broad central banner and side margins distinguish it from
@@ -118,6 +125,7 @@ class FlapFlight:
             self.checked_picture = picture
             full = thumbnail(picture, min(800, obs.info["width"]))
             if self.retry and any(locate(full, word) for word in ("game over!", "game over")):
+                self.opening_sent = True
                 self.x = self.last_y = None
                 self.last_flap = -100
                 return "press_key", {"key": self.retry}
