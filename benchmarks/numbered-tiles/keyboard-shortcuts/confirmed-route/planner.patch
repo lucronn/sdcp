@@ -1,0 +1,21 @@
+--- a/agent.py
++++ b/agent.py
+@@ -7296,0 +7297 @@
++        self.retry_native_route = False
+@@ -7312,0 +7314,6 @@
++
++    def try_native_route(self, board, moves):
++        shorter = bounded_fifteen_route(board, moves)
++        self.retry_native_route = (len(shorter) == len(moves) and len(moves) > 12
++                                   and native_fifteen_search() is not None)
++        return shorter
+@@ -7347,0 +7355 @@
++            self.retry_native_route = False
+@@ -7350,2 +7358,2 @@
+-            if side == 4 and self.arrows and self.arrows.sense is not None:
+-                moves = bounded_fifteen_route(board, moves)
++            if side == 4 and len(board) == 16 and self.arrows and self.arrows.sense is not None:
++                moves = self.try_native_route(board, moves)
+@@ -7360,0 +7369,2 @@
++            if self.retry_native_route and self.confirmed_slides % 4 == 0 and len(self.moves) > 12:
++                self.moves = deque(self.try_native_route(board, self.moves))

@@ -11,11 +11,11 @@ from time import process_time_ns
 from unittest.mock import patch
 
 
-def replay(game, package, kit, keyboard):
+def replay(game, package, kit, keyboard, *, builds=None):
     source = package / "installed"
-    pin = json.loads((Path(__file__).resolve().parent / "builds.json").read_bytes())[
-        "trial"
-    ]
+    if builds is None:
+        builds = Path(__file__).resolve().parent / "builds.json"
+    pin = json.loads(builds.read_bytes())["trial"]
     receipt = json.loads((game / "notebook/listening.json").read_bytes())
     if (
         sha256((source / "agent.py").read_bytes()).hexdigest() != pin["agent"]
