@@ -2,6 +2,7 @@ from hashlib import sha256
 from pathlib import Path
 import unittest
 from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
 from camera_seek import indexed_writer, read_table
 from camera_stream import frame_at, frames, writer
@@ -65,6 +66,18 @@ class IndexedCamera(unittest.TestCase):
             frame_at(self.path, iter(self.rows), self.rows[-1]["frame"])
         with self.assertRaises(ValueError):
             list(frames(self.path, self.rows))
+
+    def test_fallback_with_only_the_zstd_executable(self):
+        self.record(indexed_writer(self.path, block_bytes=2500))
+        with patch("camera_seek.block_decoder", return_value=None):
+            self.assertEqual(frame_at(self.path, self.rows, 24)[1], self.photos[5])
+            data = bytearray(self.path.read_bytes())
+            with self.path.open("rb") as source:
+                first_packed = read_table(source)[0][0]
+            data[first_packed - 1] ^= 1
+            self.path.write_bytes(data)
+            with self.assertRaises(ValueError):
+                frame_at(self.path, self.rows, 4)
 
     def test_interrupted_clock_keeps_completed_inputs(self):
         with self.assertRaisesRegex(RuntimeError, "clock stopped"):

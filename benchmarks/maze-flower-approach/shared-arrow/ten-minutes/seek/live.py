@@ -15,7 +15,6 @@ STUDY = BENCH / "maze-reserves/visible-charge/last-point"
 sys.path.insert(0, str(HERE.parent))
 from camera_stream import frame_at
 from camera_seek import indexed_writer, read_table
-from play import play
 
 
 def play_clock(work, output, package, kit):
@@ -30,8 +29,15 @@ def play_clock(work, output, package, kit):
         shutil.copyfile(STUDY / "package.json", package / "package.json")
         kit = package / "kit"
     folder = work / "clock"
+    play = run_path(str(HERE.parent / "play.py"))["play"]
     play("trial", package, kit, folder, pins=pins, board_date=date(2035, 11, 12),
          seconds=30, camera_writer=indexed_writer)
+    audit_clock(work, output, package, kit)
+
+
+def audit_clock(work, output, package, kit):
+    pins = json.loads((STUDY / "candidate.json").read_bytes())
+    folder = work / "clock"
     # The existing stock auditor reruns the selected notebook from every original image.
     public = BENCH / "maze-reserves/visible-charge"
     sys.path.insert(0, str(public))
@@ -59,5 +65,10 @@ if __name__ == "__main__":
     cli.add_argument("output", type=Path)
     cli.add_argument("--package", type=Path)
     cli.add_argument("--kit", type=Path)
+    cli.add_argument("--audit-only", action="store_true", help="Recheck a clock already retained on disk")
     args=cli.parse_args()
-    play_clock(args.work.resolve(), args.output.resolve(), args.package, args.kit)
+    if args.audit_only:
+        package = args.package or args.work / "package"
+        audit_clock(args.work.resolve(), args.output.resolve(), package, args.kit or package / "kit")
+    else:
+        play_clock(args.work.resolve(), args.output.resolve(), args.package, args.kit)

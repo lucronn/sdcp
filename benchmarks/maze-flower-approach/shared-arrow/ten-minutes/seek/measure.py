@@ -24,7 +24,7 @@ FROZEN = "486c94e91f33e73bd605eb8553d3af615dfde771"
 CAMERA_REL = "benchmarks/maze-flower-approach/shared-arrow/ten-minutes/camera_stream.py"
 sys.path.insert(0, str(CAMERA))
 from camera_stream import frame_at, frames
-from camera_seek import indexed_writer, read_table
+from camera_seek import block_decoder, indexed_writer, read_table
 
 
 def digest(path):
@@ -32,14 +32,13 @@ def digest(path):
         return file_digest(source, "sha256").hexdigest()
 
 
-def assets(folder):
-    names = ["mac-checks-records.tar.gz", *(k + "-decisions.zst" for k in CASES)]
-    pins = json.loads(PINS.read_bytes())
+def assets(folder, release, names, index):
+    pins = json.loads(index.read_bytes())
     folder.mkdir(parents=True, exist_ok=True)
     for name in names:
         path = folder / name
         if not path.exists():
-            subprocess.run(["gh", "release", "download", "maze-visible-charge", "-R", "lucronn/sdcp",
+            subprocess.run(["gh", "release", "download", release, "-R", "lucronn/sdcp",
                             "-p", name, "-D", folder], check=True)
         if path.stat().st_size != pins[name]["bytes"] or digest(path) != pins[name]["sha256"]:
             raise ValueError(f"Unexpected original asset {name}")
@@ -55,9 +54,9 @@ def timed(script, folder, frame, output, expected):
     return ms
 
 
-def compare(case, source, work, old_cli, old_verify):
+def compare(case, source, work, old_cli, old_verify, expected_count):
     rows = list(map(json.loads, gzip.decompress((source / "turns.jsonl.gz").read_bytes()).splitlines()))
-    assert len(rows) == CASES[case]
+    assert len(rows) == expected_count
     original = source / "decisions.zst"
     revised = work / case
     revised.mkdir()
@@ -108,7 +107,14 @@ def compare(case, source, work, old_cli, old_verify):
 
 
 def run(storage, work, output):
-    assets(storage)
+    cases = {k: (n, "mac-checks-records.tar.gz", k + "/turns.jsonl.gz", k + "-decisions.zst")
+             for k, n in CASES.items()}
+    previous = ["mac-checks-records.tar.gz", *(case[3] for case in cases.values())]
+    assets(storage, "maze-visible-charge", previous, PINS)
+    records = "ubuntu-nov17-practice-records.tar.gz"
+    camera = "ubuntu-nov17-trial-decisions.zst"
+    assets(storage, "maze-last-point-pickup", [records, camera], PINS.parent / "last-point/archives.json")
+    cases["nov17"] = (1199, records, "trial/turns.jsonl.gz", camera)
     work.mkdir(parents=True)
     old = work / "old.py"
     raw = subprocess.check_output(["git", "show", f"{FROZEN}:{CAMERA_REL}"], cwd=BENCH)
@@ -116,19 +122,19 @@ def run(storage, work, output):
     from runpy import run_path
     old_frames = run_path(str(old))["frames"]
     results = {}
-    with tarfile.open(storage / "mac-checks-records.tar.gz") as records:
-        for case in CASES:
-            source = work / ("previous-" + case)
-            source.mkdir()
-            (source / "turns.jsonl.gz").write_bytes(records.extractfile(case + "/turns.jsonl.gz").read())
-            archive = storage / (case + "-decisions.zst")
-            try:
-                (source / "decisions.zst").hardlink_to(archive)
-            except OSError:
-                shutil.copyfile(archive, source / "decisions.zst")
-            results[case] = compare(case, source, work, old, old_frames)
+    for case, (count, bundle, ledger, stream) in cases.items():
+        source = work / ("previous-" + case)
+        source.mkdir()
+        with tarfile.open(storage / bundle) as records:
+            (source / "turns.jsonl.gz").write_bytes(records.extractfile(ledger).read())
+        try:
+            (source / "decisions.zst").hardlink_to(storage / stream)
+        except OSError:
+            shutil.copyfile(storage / stream, source / "decisions.zst")
+        results[case] = compare(case, source, work, old, old_frames, count)
     result = dict(host=platform.platform(), machine=platform.machine(), python=platform.python_version(),
                   zstd=subprocess.check_output(["zstd","--version"], text=True).strip(),
+                  native_block_decoder=block_decoder() is not None,
                   original_cli_sha256=sha256(raw).hexdigest(), cases=results,
                   passed=all(case["passed"] for case in results.values()))
     output.write_text(json.dumps(result, indent=2) + "\n")

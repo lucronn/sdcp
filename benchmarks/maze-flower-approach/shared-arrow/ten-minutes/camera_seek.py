@@ -3,10 +3,15 @@
 import os
 import struct
 import subprocess
+import sys
 from contextlib import contextmanager
+from functools import lru_cache
+from pathlib import Path
+from shutil import which
 from tempfile import TemporaryFile
 
-BLOCK_BYTES = 32 * 1024 * 1024
+MAX_BLOCK = 32 * 1024 * 1024
+BLOCK_BYTES = 16 * 1024 * 1024
 MAX_JPEG = 8 * 1024 * 1024
 TABLE_MAGIC = 0x184D2A5E
 FOOTER_MAGIC = 0x8F92EAB1
@@ -36,7 +41,7 @@ class CameraBlocks:
         start = self.output.tell()
         try:
             subprocess.run(
-                ["zstd", "-q", "-1", "-T1", "--long=26", "-c"],
+                ["zstd", "-q", "-8", "-T1", "--long=26", "-c"],
                 input=self.pending, stdout=self.output, check=True,
             )
         except BaseException:
@@ -56,7 +61,7 @@ class CameraBlocks:
 
 @contextmanager
 def indexed_writer(path, *, block_bytes=BLOCK_BYTES):
-    if not 0 < block_bytes <= BLOCK_BYTES:
+    if not 0 < block_bytes <= MAX_BLOCK:
         raise ValueError("Invalid camera block size")
     with path.open("xb", buffering=0) as output:
         blocks = CameraBlocks(output, block_bytes)
@@ -96,7 +101,7 @@ def read_table(source):
     record = struct.Struct("<II4x") if entry_size == 12 else PAIR
     sizes = list(record.iter_unpack(table))
     if sum(packed for packed, _ in sizes) != start or any(
-        not (0 < packed <= 2 * BLOCK_BYTES and 0 < raw <= BLOCK_BYTES)
+        not (0 < packed <= 2 * MAX_BLOCK and 0 < raw <= MAX_BLOCK)
         for packed, raw in sizes
     ):
         raise ValueError("Camera block lengths disagree with the file")
@@ -113,6 +118,28 @@ def copy_exact(source, count, target=None):
         count -= len(data)
 
 
+@lru_cache(maxsize=1)
+def block_decoder():
+    """Use the library supplied with zstd; the CLI remains sufficient on its own."""
+    import ctypes
+    if sys.platform == "darwin":
+        executable = which("zstd")
+        names = ["libzstd.dylib"]
+        if executable:
+            names.append(str(Path(executable).resolve().parents[1] / "lib/libzstd.dylib"))
+    else:
+        names = ["libzstd.so.1"] if os.name == "posix" else ["libzstd.dll"]
+    for name in names:
+        try:
+            decode = ctypes.CDLL(name).ZSTD_decompress
+        except (OSError, AttributeError):
+            continue
+        decode.argtypes = [ctypes.c_void_p, ctypes.c_size_t, ctypes.c_char_p, ctypes.c_size_t]
+        decode.restype = ctypes.c_size_t
+        return decode
+    return None
+
+
 def read_range(source, table, start, size):
     """Decode just the containing block and consume its checksum before returning."""
     packed_start = raw_start = 0
@@ -127,6 +154,14 @@ def read_range(source, table, start, size):
     if prefix + size > raw:
         raise ValueError("Decision crosses an indexed camera boundary")
     source.seek(packed_start)
+    decode = block_decoder()
+    if decode is not None:
+        import ctypes
+        compressed = source.read(packed)
+        buffer = ctypes.create_string_buffer(raw)
+        if len(compressed) != packed or decode(buffer, raw, compressed, packed) != raw:
+            raise ValueError("Incomplete indexed camera block")
+        return ctypes.string_at(ctypes.addressof(buffer) + prefix, size)
     # Constrain the ordinary zstd reader to exactly one compressed frame.
     # Neither corrupt dimensions nor data can grow the Python output buffer.
     with TemporaryFile() as bounded:
