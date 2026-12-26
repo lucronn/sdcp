@@ -5,12 +5,13 @@ on:
       schedule:
         description: Registered course lengths
         type: choice
-        options: [initial, endurance]
+        options: [initial, endurance, recount]
         default: initial
 permissions:
   contents: read
 jobs:
   race:
+    if: inputs.schedule != 'recount'
     runs-on: ubuntu-24.04
     timeout-minutes: 18
     strategy:
@@ -51,3 +52,40 @@ jobs:
             ${{ runner.temp }}/runner-pair/*.log
           if-no-files-found: warn
           compression-level: 0
+  recount:
+    if: inputs.schedule == 'recount'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /benchmarks/dinosaur-runner/approach-timing/
+            /benchmarks/dinosaur-runner/*.py
+            /benchmarks/dinosaur-runner/protocol.json
+            /benchmarks/dinosaur-runner/mac-installed.tar.xz
+            /benchmarks/dinosaur-runner/mac-control.tar.xz
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow==13.0.0 numpy==2.5.5 polars==2.2.0
+      - uses: actions/download-artifact@v7
+        with:
+          run-id: 52004434143
+          github-token: ${{ github.token }}
+          pattern: runner-*
+          path: ${{ runner.temp }}/recordings
+      - name: Rescore the original recordings on the organizer's clock
+        run: |
+          mkdir "$RUNNER_TEMP/recount"
+          for course in a-long b-long c-long; do
+            python benchmarks/dinosaur-runner/approach-timing/score.py "$RUNNER_TEMP/recordings/runner-$course/evidence" "$course" > "$RUNNER_TEMP/recount/$course.json"
+          done
+      - uses: actions/upload-artifact@v6
+        with:
+          name: native-recount
+          path: ${{ runner.temp }}/recount/

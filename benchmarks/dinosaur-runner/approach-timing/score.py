@@ -49,12 +49,19 @@ class Recording(Game):
         cadence = gateway["cadence_stats"]
         assert run["steps"] == gateway["steps"] == cadence["replies"] == len(self.controls)
         assert not (cadence["dropped"] or cadence["refused"] or cadence["replaced"] or gateway["action_errors"])
+        clock_adjustments = []
         for prev, cur in zip(self.turns, self.turns[1:]):
             receipt = cur["previous"]
             assert receipt["ok"] and not receipt["error"] and receipt["tool"] == prev["tool"]
-            assert prev["frame"] < receipt["received_frame"] <= receipt["run_frame"] <= cur["frame"]
-        return dict(seed=run["seed"], replies=len(self.controls), delivered_frames=len(self.images),
-                    due_receipts=len(self.turns)-1, max_reply_ms=max(t["relay_ms"] for t in self.turns))
+            assert prev["frame"] <= receipt["run_frame"] <= receipt["received_frame"] <= receipt["frame"] == cur["frame"]
+            if receipt["received_frame"] != receipt["run_frame"]:
+                clock_adjustments.append({"reply_to":prev["frame"], "ran":receipt["run_frame"],
+                                          "counted":receipt["received_frame"], "effect":receipt["frame"]})
+        result = dict(seed=run["seed"], replies=len(self.controls), delivered_frames=len(self.images),
+                      due_receipts=len(self.turns)-1, max_reply_ms=max(t["relay_ms"] for t in self.turns))
+        if clock_adjustments:
+            result["clock_adjustments"] = clock_adjustments
+        return result
 
 
 def recount(root, course):
@@ -68,6 +75,8 @@ def recount(root, course):
         rows[role] = {k:report[k] for k in ("seed", "replies", "delivered_frames", "due_receipts", "max_reply_ms",
                                             "first_game_over", "moving_at_limit", "last_reading", "peak_readable_distance")}
         rows[role].update(groups=len(report["clearances"]), collision_sha256=game.images[over] if over else None)
+        if "clock_adjustments" in report:
+            rows[role]["clock_adjustments"] = report["clock_adjustments"]
     before, after = records
     different = next((f for f in before.controls if before.controls[f] != after.controls[f]), None)
     common = next((f for f in before.images if before.images[f] != after.images[f]), None)
