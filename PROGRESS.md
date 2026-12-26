@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Jumping to one contest picture
+
+I asked for the picture at 3:36 in a four-minute maze replay. On the Mac it took **277 → 48 ms**. On Ubuntu it took **613 → 57 ms**. The recording also shrank from **133.8 MB to 126.8 MB**. Both formats returned the same original JPEG. [Watch the lookup](media/practice-demos/contest-camera-seek/one-picture.mp4)
+
+The ordinary contest practice recorder now writes this format. The old reader recovered all 2,697 pictures from three repacked games. [All six comparisons and raw times](benchmarks/maze-flower-approach/shared-arrow/ten-minutes/seek/) · [Download a real recording and try frame 596](https://github.com/lucronn/sdcp/releases/tag/contest-camera-seek) · [Issue 262](https://github.com/lucronn/sdcp/issues/262)
+
 ## Saving the last charge
 
 I kept the battery rule for one charge left and tested it against the contest download. Over four minutes it scored **408** on the board where the old player scored **154**. Both scored **1,392** on November 13. The two fresh boards tied at **468** and **910**. [Watch the same turn and all four scores](media/practice-demos/maze-last-point-pickup/last-charge.mp4)

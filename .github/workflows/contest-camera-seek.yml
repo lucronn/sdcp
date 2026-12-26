@@ -38,7 +38,7 @@ jobs:
           python -m pip install -r benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
           python -m playwright install chromium
           if ! pkg-config --exists libjpeg; then sudo apt-get install -y libjpeg-dev; fi
-          python "$STUDY/live.py" "$RUNNER_TEMP/new-game" "$RUNNER_TEMP/report/ubuntu-live.json"
+          python "$STUDY/live.py" "$RUNNER_TEMP/new-game" "$RUNNER_TEMP/report/ubuntu-live.json" --ordinary
       - name: Keep the original game even if the audit reports a failure
         if: always()
         run: |

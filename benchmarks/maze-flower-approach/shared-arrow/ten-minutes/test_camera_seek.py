@@ -5,7 +5,7 @@ from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
 from camera_seek import indexed_writer, read_table
-from camera_stream import frame_at, frames, writer
+from camera_stream import frame_at, frames, legacy_writer
 
 
 class IndexedCamera(unittest.TestCase):
@@ -25,7 +25,7 @@ class IndexedCamera(unittest.TestCase):
     def test_seek_every_position_legacy_and_indexed(self):
         for indexed in (False, True):
             with self.subTest(indexed=indexed):
-                self.record(indexed_writer(self.path, block_bytes=2500) if indexed else writer(self.path))
+                self.record(indexed_writer(self.path, block_bytes=2500) if indexed else legacy_writer(self.path))
                 with self.path.open("rb") as source:
                     table = read_table(source)
                 self.assertEqual(len(table) if table else 0, 4 if indexed else 0)
@@ -55,7 +55,7 @@ class IndexedCamera(unittest.TestCase):
                     frame_at(self.path, iter(self.rows), 4)
 
     def test_sequential_reader_uses_the_open_file_for_linked_recordings(self):
-        self.record(writer(self.path))
+        self.record(legacy_writer(self.path))
         link = self.path.with_name("linked.zst")
         link.symlink_to(self.path)
         self.assertEqual(list(frames(link, self.rows)), list(zip(self.rows, self.photos)))

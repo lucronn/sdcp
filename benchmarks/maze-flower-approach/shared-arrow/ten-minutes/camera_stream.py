@@ -5,10 +5,11 @@ import subprocess
 from contextlib import closing, contextmanager
 from hashlib import sha256
 from camera_seek import MAX_JPEG, read_range, read_table
+from camera_seek import indexed_writer as writer
 
 
 @contextmanager
-def writer(path):
+def legacy_writer(path):
     with (
         path.open("xb") as output,
         subprocess.Popen(

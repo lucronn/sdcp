@@ -1,0 +1,124 @@
+{
+  "host": "macOS-27.3-arm64-arm-64bit",
+  "machine": "arm64",
+  "python": "3.12.11",
+  "zstd": "*** Zstandard CLI (64-bit) v1.6.0, by Yann Collet ***",
+  "original_cli_sha256": "6deb7cc91b94f02d292341e6e308a8191e6378f19b50e7b6c1458fc2f5457149",
+  "cases": {
+    "mac100": {
+      "decisions": 499,
+      "blocks": 7,
+      "checked_boundary_frames": [
+        4,
+        308,
+        312,
+        596,
+        600,
+        884,
+        888,
+        1168,
+        1172,
+        1444,
+        1448,
+        1720,
+        1724,
+        1996
+      ],
+      "target_frame": 1800,
+      "target_seconds": 90.0,
+      "target_sha256": "6a2f5f23acd2b73a43d6e85500faf600660a1158410a9fdf1828084586a0f587",
+      "original_sha256": "7268625214c00669aaf38ce7e6f42b42d7d9a9394929ca45e5656cc4ba9a7ee2",
+      "seekable_sha256": "d2d5695f97ac35abc9a0cfe472798dd3ec9c33122505e32776711920ab9dc238",
+      "sizes": {
+        "original": 52489858,
+        "seekable": 66032945
+      },
+      "growth": 0.25801340518010174,
+      "lookup_ms": {
+        "original": [
+          142.386458,
+          139.934167,
+          143.081667,
+          140.530875
+        ],
+        "seekable": [
+          59.523042,
+          63.0855,
+          62.083041,
+          58.436542
+        ]
+      },
+      "median_ms": {
+        "original": 141.4586665,
+        "seekable": 60.8030415
+      },
+      "speedup": 2.3265064215578755,
+      "passed": false
+    },
+    "mac200": {
+      "decisions": 999,
+      "blocks": 14,
+      "checked_boundary_frames": [
+        4,
+        308,
+        312,
+        596,
+        600,
+        884,
+        888,
+        1168,
+        1172,
+        1444,
+        1448,
+        1720,
+        1724,
+        2032,
+        2036,
+        2316,
+        2320,
+        2604,
+        2608,
+        2892,
+        2896,
+        3172,
+        3176,
+        3448,
+        3452,
+        3724,
+        3728,
+        3996
+      ],
+      "target_frame": 3600,
+      "target_seconds": 180.0,
+      "target_sha256": "352bab1f9a1b57086afe61d0c20de27e928af2bf81f1727f89eaf1aa56c76f50",
+      "original_sha256": "7bb9e0832a434ee55eb86ff6871001d59a1f72fe67f95037e7e5da16d28ac544",
+      "seekable_sha256": "e53f189a950697cd9708dac1b2e6c15a80899bcb2754e031a9b67d5d723deb4e",
+      "sizes": {
+        "original": 102926905,
+        "seekable": 132378452
+      },
+      "growth": 0.2861404119748865,
+      "lookup_ms": {
+        "original": [
+          238.068459,
+          230.1275,
+          238.870459,
+          238.870416
+        ],
+        "seekable": [
+          66.101459,
+          58.640542,
+          65.790084,
+          59.549541
+        ]
+      },
+      "median_ms": {
+        "original": 238.4694375,
+        "seekable": 62.66981249999999
+      },
+      "speedup": 3.8051723467339245,
+      "passed": false
+    }
+  },
+  "passed": false
+}
