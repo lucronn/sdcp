@@ -16,10 +16,10 @@ def read(path):
     return json.loads(path.read_bytes())
 
 
-def compare(host, baseline, candidate, book):
-    prior = read(SELECTED/"package.json")
-    trial = read(HERE/"package.json")
-    pins = read(SELECTED/"live-archives.json")["files"][host+"-stock.tar.gz"]
+def compare(host, baseline, candidate, book, *, selected=SELECTED, study=HERE, archives="live-archives.json"):
+    prior = read(selected/"package.json")
+    trial = read(study/"package.json")
+    pins = read(selected/archives)["files"][host+"-stock.tar.gz"]
     with baseline.open("rb") as f:
         if baseline.stat().st_size != pins["bytes"] or file_digest(f, "sha256").hexdigest() != pins["sha256"]:
             raise ValueError("Wrong reference circuit")

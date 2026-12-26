@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## A second route through the same sliding puzzle
+
+On the original Mac puzzle, the previous player used **97 moves in 39.2 s**. The new player finished in **85 moves and 34.4 s**. At 7.0 seconds the candidate checked the same pictured board with the left column first. Its remaining plan went from 82 arrows to 68. [Watch the actual game](media/practice-demos/fifteen-column-route/two-routes.mp4)
+
+Both players solved the first unseen Ubuntu board in **58 moves**. On the second, the new player used **63 moves instead of 71** and finished **3.2 seconds sooner**. I selected the new notebook for contest practice. [Measurements and source](benchmarks/numbered-tiles/keyboard-shortcuts/column-first/) · [Issue 279](https://github.com/lucronn/sdcp/issues/279)
+
 ## Which OpenAI model returns a usable desktop decision fastest?
 
 On the VPS, GPT‑6.2 Sol Ultrafast returned the correct crop coordinates in **690 ms** at the median. The previous GPT‑6.1 Terra Fast profile took **1,008 ms**. Both were correct on **24/24 timed turns**, half using structured screen data and half using a small image. I switched the VPS to Sol. The Mac console now uses GPT‑5.6 Terra Fast. In four paired reads it took **2.79 s** at the median, down from **5.75 s** for Sol Fast. [Timings and deployment checks](benchmarks/desktop-demos/openai-model-latency/) · [Issue 278](https://github.com/lucronn/sdcp/issues/278)

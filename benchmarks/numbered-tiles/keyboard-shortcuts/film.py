@@ -19,7 +19,9 @@ def read(path):
     return json.loads(path.read_bytes())
 
 
-def movie(case, live, evidence, trace, destination):
+def movie(case, live, evidence, trace, destination, *,
+          labels=("Selected notebook","Revised keyboard route"),
+          revision_title="A shorter finish comes into view", first_difference=None):
     report=read(evidence/case/"result.json")
     routes=read(trace)["shorter_routes"]
     cut=next(iter(routes),None)
@@ -40,10 +42,10 @@ def movie(case, live, evidence, trace, destination):
     speed=4
     events=[
         (1, min(change,latest), 2, "Both start on the same puzzle", "Each arrow moves one tile. Each move has to show up on camera first."),
-        (change,change,1, "A shorter finish comes into view",
+        (change,change,1, revision_title,
          f"The trial checks this board again. Its route drops from {cut['old_moves']} moves to {cut['new_moves']}."),
     ]
-    branches=report.get("first_difference",{})
+    branches=report.get("first_difference",{}) if first_difference is None else first_difference
     resume=change+1
     if branches and branches["selected"]["image_sha256"]==branches["trial"]["image_sha256"]:
         left,right=branches["selected"],branches["trial"]
@@ -75,7 +77,7 @@ def movie(case, live, evidence, trace, destination):
                 draw.text((44,22),headline,font=title,fill=INK)
                 draw.text((44,85),caption,font=body,fill=DIM)
                 draw.line((44,135,1036,135),fill="#bac8bf",width=2)
-                for x,name,(shots,moves,row) in zip((273,807),("Selected notebook","Revised keyboard route"),cameras):
+                for x,name,(shots,moves,row) in zip((273,807),labels,cameras):
                     draw.text((x,157),name,anchor="mt",font=label,fill=INK)
                     board=style["board_crop"](shots[tick],4,4)
                     image.paste(board,(x-board.width//2,350-board.height//2))
