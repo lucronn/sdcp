@@ -1,0 +1,78 @@
+{
+  "astra": {
+    "identity": {
+      "model": "gpt-6.3-astra",
+      "modelProvider": "no_tk",
+      "serviceTier": "priority",
+      "reasoningEffort": "ultra"
+    },
+    "seconds": 60,
+    "frames": 1200,
+    "seed": 996208181,
+    "calls": 7,
+    "applied": 6,
+    "median_ms": 1939.152582999668,
+    "p95_ms": 177171.9704999996,
+    "best": 46,
+    "peak_frame": 162,
+    "first_image": "dc1ef4ebb225ac250cf937928db35347956bb914c90e0c26237d517b9f43a9e4",
+    "end_score": 46,
+    "score": {
+      "completed_scores": [
+        46,
+        46,
+        46
+      ],
+      "completed_hud_peaks": [
+        46,
+        46,
+        46
+      ],
+      "ongoing_score": null,
+      "ongoing_through_frame": null,
+      "best_visible": 46
+    }
+  },
+  "sdcp": {
+    "identity": {
+      "notebook": "a60381c8f06a3924ddf6f38abbe0ad873b0498484e14d8b27f39efa4a49ee176",
+      "agent": "611e5c227aa169344376602381a543ff0a061446b1f16a5286791cf13b9225c2"
+    },
+    "seconds": 60,
+    "frames": 1200,
+    "seed": 996208181,
+    "calls": 297,
+    "applied": 297,
+    "median_ms": 1.825875006034039,
+    "p95_ms": 3.4595420002005994,
+    "best": 350,
+    "peak_frame": 1200,
+    "first_image": "dc1ef4ebb225ac250cf937928db35347956bb914c90e0c26237d517b9f43a9e4",
+    "end_score": 350,
+    "score": {
+      "completed_scores": [],
+      "completed_hud_peaks": [],
+      "ongoing_score": 350,
+      "ongoing_through_frame": 1200,
+      "best_visible": 350
+    }
+  },
+  "comparison": {
+    "matching_start_frames": [
+      4,
+      8,
+      12
+    ],
+    "matching_start_hashes": [
+      "0f33ef90c51e8e4354570a591210b79301bca54b5ce72caaf5dcbe8749975ddd",
+      "0f33ef90c51e8e4354570a591210b79301bca54b5ce72caaf5dcbe8749975ddd",
+      "dc1ef4ebb225ac250cf937928db35347956bb914c90e0c26237d517b9f43a9e4"
+    ],
+    "sdcp_replayed": 297,
+    "fps": 20,
+    "seconds": 60,
+    "excluded_start_calls": 2,
+    "seed": 996208181,
+    "timing": "First dispatch to the hosted drive call, or local Agent.step return. Both include command generation; hosted timing also includes transport and its public caption."
+  }
+}

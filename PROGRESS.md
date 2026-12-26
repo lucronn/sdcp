@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Inside the turn
+
+I gave SDCP and GPT-6.3 Astra the same road and a minute to drive it. Watch each live road beside what the driver actually saw. At 1:05, four frames of SDCP steering fit into one fifth of a second. At 1:13, Astra’s screenshot and the road have visibly parted company. [Watch Inside the turn](media/practice-demos/astra-ultra-fast-duel/inside-the-turn.mp4)
+
+Best verified scores were **350 for SDCP and 46 for Astra**. SDCP’s local policy returned a command in a median **1.83 ms**. Astra, running Ultra with Fast service, took **1.94 s**. Its last call took 177 seconds and missed the finish. This was one course and one run per driver. [Public captions and tool calls](benchmarks/racing-health/astra-ultra-fast-duel/transcript.md) · [Measurements and original cameras](benchmarks/racing-health/astra-ultra-fast-duel/) · [Issue 275](https://github.com/lucronn/sdcp/issues/275)
+
 ## Watching the road speed up
 
 I taught the racer to recheck two earlier pictures when the road speed changes. In the replay, the old driver misses the orange block’s future position by 18 pixels. The new driver puts the box right over it. [Watch the two forecasts and the race](media/practice-demos/racing-scroll-between-turns/before-the-turn.mp4)
