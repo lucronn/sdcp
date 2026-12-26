@@ -1,5 +1,8 @@
 """Check the original camera wire records, pictured score changes and first different actions."""
 from collections import Counter
+from functools import lru_cache
+from hashlib import sha256
+from itertools import groupby
 import json
 from pathlib import Path
 import sys
@@ -8,7 +11,6 @@ from counter import digit, identify, title_ink
 from run_pairs import CASES
 
 HERE = Path(__file__).resolve().parent
-EXAMPLES = {0:160, 1:260, 2:300, 3:340, 4:400, 5:440}
 
 
 def read(path):
@@ -26,9 +28,17 @@ def frames(folder):
 
 
 def templates(root):
-    folder=root/"mark-pilot"
-    pics=frames(folder)
-    return {n:digit((folder/"pictures"/(pics[f]+".jpg")).read_bytes())[0] for n,f in EXAMPLES.items()}
+    indexes=lru_cache(maxsize=4)(frames)
+    masks={}
+    for number,sample in read(HERE/"counter-examples.json").items():
+        folder=root/sample["folder"]
+        key=indexes(folder)[sample["frame"]]
+        raw=(folder/"pictures"/(key+".jpg")).read_bytes()
+        if key!=sample["jpeg"] or sha256(raw).hexdigest()!=key:
+            raise ValueError(f"Wrong calibration picture for {number}")
+        mask,=digit(raw)
+        masks[int(number)]=mask
+    return masks
 
 
 def score(folder, refs, serialize):
@@ -55,6 +65,9 @@ def score(folder, refs, serialize):
         changes.append(dict(score=n,frame=tick,seconds=tick/20,jpeg=timeline[tick]))
         current=n
     unknown=[i for i,n in numbers.items() if n is None and changes and i>=changes[0]["frame"]]
+    longest=max((sum(1 for _ in group) for _,group in groupby(enumerate(unknown),lambda pair:pair[1]-pair[0])),default=0)
+    if longest>=20:
+        raise ValueError(f"Counter unreadable for {longest} consecutive pictures in {folder.name}")
     title_frames=0
     if not changes and all(r["tool"]=="skip" for r in turns.values()):
         first=title_ink((folder/"pictures"/(timeline[min(timeline)]+".jpg")).read_bytes())
@@ -69,6 +82,8 @@ def score(folder, refs, serialize):
         if title_frames!=len(timeline):
             raise ValueError(f"An unscored picture lost the opening title in {folder.name}")
     peak=max((r["score"] for r in changes),default=None)
+    if peak is None and not title_frames:
+        raise ValueError(f"No verified title hold or pictured score in {folder.name}")
     result=dict(seed=summary["seed"], notebook=summary["notebook_sha256"], wire_decisions=len(turns),
                 camera_frames=len(timeline), complete=valid, actions=dict(Counter(r["tool"] for r in turns.values())),
                 failures={k:summary[k] for k in ("dropped","refused","agent_errors")},

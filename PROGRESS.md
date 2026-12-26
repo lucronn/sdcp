@@ -8,6 +8,8 @@ I put the contest notebook on another author's Flappy Bird game. The selected pl
 
 On two fresh courses, both notebooks stayed on the animated title screen for all 149 decisions. The organizer had already supplied the start key. I separated that opening failure from the in-flight result. [Trial conditions and source](benchmarks/flapping-gaps/painted-course/) · [Issue 291](https://github.com/lucronn/sdcp/issues/291)
 
+I wired the documented start key into the flight controller and replayed both courses. The scores went from **0 to 4** and **0 to 10**. On a third, untouched course it started, mistook a cloud for the bird, and scored **0**. All six recordings delivered every scheduled picture and decision. [Watch the 10-gate game in real time](media/practice-demos/painted-flight/ten-gates.mp4) · [See the cloud it followed](benchmarks/flapping-gaps/painted-course/documented-start/missed-bird.png) · [Course results and eight-game control comparison](benchmarks/flapping-gaps/painted-course/documented-start/)
+
 ## One more frame before the flap
 
 SDCP measured how far a flap lifted the bird and recovered both previous upper-pipe misses. The scores went from **0 to 4** and **1 to 4**. On the second course the notebooks received the same picture at **12.60 seconds**. Waiting one extra camera frame, **50 ms**, let the revised bird clear the pipe. [Watch the same picture and both decisions](media/practice-demos/flap-clearance/one-camera-frame.mp4) · [Measurements and test conditions](benchmarks/flapping-gaps/court-and-opening/flap-window/) · [Issue 290](https://github.com/lucronn/sdcp/issues/290)
