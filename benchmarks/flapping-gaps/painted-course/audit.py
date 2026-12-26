@@ -41,7 +41,7 @@ def templates(root):
     return masks
 
 
-def score(folder, refs, serialize):
+def score(folder, refs, serialize, *, classify_tail=None):
     from camera_replay import camera_turns
     summary=read(folder/"practice.json")
     turns={turn["frame"]:turn for turn,*_ in camera_turns(folder,summary["steps"],serialize)}
@@ -65,6 +65,11 @@ def score(folder, refs, serialize):
         changes.append(dict(score=n,frame=tick,seconds=tick/20,jpeg=timeline[tick]))
         current=n
     unknown=[i for i,n in numbers.items() if n is None and changes and i>=changes[0]["frame"]]
+    title_return=None
+    if classify_tail is not None and changes:
+        title_return=classify_tail(folder,timeline,numbers,turns)
+        if title_return:
+            unknown=[i for i in unknown if i<title_return["first_frame"]]
     longest=max((sum(1 for _ in group) for _,group in groupby(enumerate(unknown),lambda pair:pair[1]-pair[0])),default=0)
     if longest>=20:
         raise ValueError(f"Counter unreadable for {longest} consecutive pictures in {folder.name}")
@@ -91,6 +96,8 @@ def score(folder, refs, serialize):
                 gates_in_one_life=0 if title_frames else peak,
                 changes=changes,unreadable_after_first_counter=len(unknown),
                 unreadable_frames=unknown,last_picture=timeline[max(timeline)])
+    if title_return:
+        result["title_after_retry"]=title_return
     return result,turns,timeline
 
 

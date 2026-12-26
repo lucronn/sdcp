@@ -8,6 +8,8 @@ The first-flap player scored **1** on the May 21 course. The ordinary tracker ha
 
 The two courses that had genuinely mistaken a cloud for the bird still scored **10 and 3**. On each, all 149 inputs and 596 pictures matched the previous successful flight. [Mac score changes](benchmarks/flapping-gaps/painted-course/documented-start/launch-response/established-actor/mac-results.json) · [Per-course input and picture checks](benchmarks/flapping-gaps/painted-course/documented-start/launch-response/established-actor/continuity.json)
 
+Ubuntu recovered the same May 21 course from **0 to 6**. The two unopened Linux courses went from **10 to 10** and **7 to 8**. Kaggle's private build reproduced every picture and input from the four public starter openings, **596 of 596**. I selected this notebook as the practice download. The June 18 game still spent the final 3.6 seconds on its title screen after a retry. [Linux comparisons and photographed ending](benchmarks/flapping-gaps/painted-course/documented-start/launch-response/established-actor/) · [Download the selected release](https://github.com/lucronn/sdcp/releases/tag/corroborated-flight-opening)
+
 ## Which one moved when I pressed Space?
 
 The previous contest notebook picked a cloud and scored **0**. I changed the player to check which shape actually rose when it pressed Space. It found the bird at **0.60 seconds** and passed **10 gates** on the same course. Both players received identical pictures until the revised one queued its next flap. [Watch both runs](media/practice-demos/painted-flight/which-one-moved.mp4) · [Score and first different decision](benchmarks/flapping-gaps/painted-course/documented-start/launch-response/repair.json)

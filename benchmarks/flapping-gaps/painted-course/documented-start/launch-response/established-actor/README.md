@@ -13,3 +13,17 @@ On May 21 the first-flap player sent an extra flap at **1.20 seconds**. The revi
 | May 9 | 3 | 3 |
 
 All six games delivered 149 decisions and 596 pictures. The new May 9 and April 30 flights repeated every input and picture from the first-flap player, while May 21 repeated the six-gate run from the preceding notebook. On older recordings this revision also matched the selected player's 2,386 flight decisions and 1,192 mixed-game decisions. [Score changes](mac-results.json) · [Live camera and input comparison](continuity.json) · [Earlier organizer requests](regressions.json)
+
+| Ubuntu 24.04 practice course | First-flap notebook | Checks both sightings |
+| --- | ---: | ---: |
+| May 21 | 0 | 6 |
+| June 7, unopened | 10 | 10 |
+| June 18, unopened | 7 | 8 |
+
+All six Linux games also delivered every decision. On June 18 the players received identical pictures until they timed a flap differently at **16.20 seconds**. The revision reached its eighth gate at **23.20 seconds**. After the loss, Space returned the game to its title screen. The last **72 pictures** match the pictured opening title, with at least 98.38% overlap of the title ink in each picture. The participant stayed there through the end of the episode. [Linux score, input receipts and request hashes](ubuntu-results.json) · [Three original pictures of that ending](return-to-title.jpg) · [Ubuntu organizer run](https://github.com/lucronn/sdcp/actions/runs/52023870854)
+
+Kaggle completed a private CPU build. Its downloaded notebook reproduced **596 of 596 pictures and inputs** from the four public starter openings. The installed participant passed **973 tests on both Mac and Ubuntu**. This notebook is the selected contest-practice release. [Download the notebook](https://github.com/lucronn/sdcp/releases/download/corroborated-flight-opening/sdcp-contest.ipynb) · [Kaggle build](kaggle/hosted.json) · [Starter-game comparisons](kaggle/starters.json) · [Qualification](qualification.json)
+
+## Reproduce the scores
+
+The release includes the source package and two original camera archives. Rebuild with `python build.py FIRST_FLAP_SOURCE ORGANIZER_KIT OUTPUT`. To recount an archive, run `python cameras.py ARCHIVE PLATFORM ORIGINAL_MAC ORIGINAL_UBUNTU ORGANIZER_KIT` with `mac` or `ubuntu` as the platform. The original directories contain the extracted painted-flight reference cameras. The recount verifies the organizer requests, then checks the printed counters. [Release files and cameras](https://github.com/lucronn/sdcp/releases/tag/corroborated-flight-opening) · [File digests](archives.json) · [Prior reference cameras](https://github.com/lucronn/sdcp/releases/tag/painted-flight-practice)
