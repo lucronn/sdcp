@@ -18,15 +18,17 @@ The final two unused seeds were the March 11 and March 14 matches. Previous runs
 
 ## What changed
 
-The player finds the sky's lower edge, the bird and both sides of the next pipe opening in the camera. It estimates the bird's fall between pictures and can schedule a flap between two decision times. A visible pair of pipe rims rules out the pipe itself as the bird. Once a gate appears, a momentary loss of the bird cannot trigger another start command. The original independent game includes an animated opening panel; the documented flap key starts play there. [Participant implementation](flap_flight.py) · [Before the pipe and opening corrections](pilot-results.json) · [Intermediate retest](pipe-exclusion-results.json)
+The player finds the sky's lower edge, the bird and both sides of the next pipe opening in the camera. It estimates the bird's fall between pictures and can schedule a flap between two decision times. A visible pair of pipe rims rules out the pipe itself as the bird. Once a gate appears, a momentary loss of the bird cannot trigger another start command. The documented flap key starts play from the independent game’s animated opening panel. [Participant implementation](flap_flight.py) · [Before the pipe and opening corrections](pilot-results.json) · [Intermediate retest](pipe-exclusion-results.json)
 
-Both remaining misses touched the upper pipe. The March 5 game stopped at eight seconds with a score of zero. The March 11 game reached one point before stopping at 13.85 seconds. These are local practice scores; the release is experimental. [Trial notebook, source and camera archive](https://github.com/lucronn/sdcp/releases/tag/pictured-flight-courts) · [Issue 290](https://github.com/lucronn/sdcp/issues/290)
+Both remaining misses touched the upper pipe. The March 5 game stopped at eight seconds with a score of zero. The March 11 game reached one point before stopping at 13.85 seconds. These local practice scores are from the experimental release. [Trial notebook, source and camera archive](https://github.com/lucronn/sdcp/releases/tag/pictured-flight-courts) · [Issue 290](https://github.com/lucronn/sdcp/issues/290)
 
 ## Checks on Ubuntu and Kaggle
 
 A fresh Ubuntu runner rebuilt the exact notebook, passed all 958 installed tests and played the unmodified March 14 game. Its earlier flight notebook scored zero. The revised player scored at frames **277, 397 and 517**, the same three frames as on Mac. Both Linux games returned all 149 decisions. [Native run](https://github.com/lucronn/sdcp/actions/runs/52012877872) · [Linux camera scores](ubuntu.json)
 
 The notebook downloaded from Kaggle matched the previous Kaggle download on **596 of 596 camera pictures and controls** across the four contest starter openings. The private build used the competition's ordinary save path. [Per-game starter comparison](kaggle/starters.json) · [Registered practice outcomes](qualification.json)
+
+The public tracker served the recorded MP4 byte for byte. Chrome opened the replay at four seconds and played it at both 390 and 1440 pixels wide. [Play the comparison](https://lucronn.github.io/sdcp/#replay-2fad52485c477402) · [Playback verification](pages.json)
 
 ## Reproduction
 
