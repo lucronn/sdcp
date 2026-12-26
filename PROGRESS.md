@@ -6,6 +6,8 @@
 
 On three 4×4 puzzles, checking the route again after confirmed moves cut **210 slides to 200**. The new player solved both previously unseen boards sooner. Across all three, it saved **4.0 seconds** on each host, taking **81.2 seconds on Mac** and **80.6 seconds on Ubuntu**. [Watch the two original cameras](media/practice-demos/fifteen-confirmed-route/checking-again.mp4) · [Per-board results and source](benchmarks/numbered-tiles/keyboard-shortcuts/confirmed-route/) · [Issue 286](https://github.com/lucronn/sdcp/issues/286)
 
+Kaggle built the candidate in a private save. The downloaded copy reproduced **596/596 pictures and decisions** across the four starter games. [Hosted notebook and game records](benchmarks/numbered-tiles/keyboard-shortcuts/confirmed-route/kaggle/replay.json)
+
 ## The Kaggle notebook plays the full starter schedule
 
 The notebook downloaded from Kaggle played **40 minutes across four starter games**. It delivered **11,996 decisions** and missed zero decision intervals. The first 596 pictures and controls matched the earlier opening trials. The official Kaggle client also prepared a version-specific submission in a dry run. [Per-game results and verification](benchmarks/submission-output/first-ranked-entry/) · [Issue 285](https://github.com/lucronn/sdcp/issues/285)
