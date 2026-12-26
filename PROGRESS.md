@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The runner jumps before it lands
+
+On the same Dinosaur course, the released player waited for its feet to touch the ground. The revision saw it descending and queued the next jump **0.20 seconds earlier**. It cleared **70 cactus groups instead of 44** and ran **32.55 seconds longer**. [Watch the identical picture and the two decisions](media/practice-demos/runner-full-landing/next-jump.mp4) · [See the game’s final scores](benchmarks/dinosaur-runner/approach-timing/first-collision-huds.png)
+
+Both players finished the next two one-minute courses, tied at 54 and 51 groups. Across eight other recorded games, all 1,192 decisions matched. [Courses, source and measurements](benchmarks/dinosaur-runner/approach-timing/) · [Issue 287](https://github.com/lucronn/sdcp/issues/287)
+
 ## A shorter puzzle route after a second look
 
 On three 4×4 puzzles, checking the route again after confirmed moves cut **210 slides to 200**. The new player solved both previously unseen boards sooner. Across all three, it saved **4.0 seconds** on each host, taking **81.2 seconds on Mac** and **80.6 seconds on Ubuntu**. [Watch the two original cameras](media/practice-demos/fifteen-confirmed-route/checking-again.mp4) · [Per-board results and source](benchmarks/numbered-tiles/keyboard-shortcuts/confirmed-route/) · [Issue 286](https://github.com/lucronn/sdcp/issues/286)
