@@ -1,0 +1,44 @@
+{
+  "files": {
+    "mac-nov18-records.tar.gz": {
+      "bytes": 5278389,
+      "sha256": "3967190472c9e62a16a7497aef3351271011d60e7f19fd418be70d8dabb2f8cb"
+    },
+    "nov18-camera-ec05d1f7d44d3c47.zst": {
+      "bytes": 98552626,
+      "sha256": "ec05d1f7d44d3c478efcaeeac4c0609158acdc5954c1930f3cba1f87334138fa"
+    },
+    "ubuntu-nov18-records.tar.gz": {
+      "bytes": 5280086,
+      "sha256": "4a8fe502887bb984991d2a9f65697c9e1213a047e9c6131bf45323be01a4d14d"
+    },
+    "nov18-camera-dfd83d632cb91d29.zst": {
+      "bytes": 99407497,
+      "sha256": "dfd83d632cb91d2937967b68ec7f05dbcb3a6195e4266f1a63db40bb8176370b"
+    },
+    "mac-stock.tar.gz": {
+      "bytes": 2345199,
+      "sha256": "c826294a00932209319fb6dbf00a02ba4809d3cdd4d157936081c84d15a7b893"
+    },
+    "ubuntu-stock.tar.gz": {
+      "bytes": 2350480,
+      "sha256": "a3d2feea57d5360d1ad2a6c9a788f3d073bbf9ee4c5393f74bddc54f6c43c629"
+    }
+  },
+  "hosts": {
+    "mac": {
+      "cameras": {
+        "parent": "nov18-camera-ec05d1f7d44d3c47.zst",
+        "trial": "nov18-camera-ec05d1f7d44d3c47.zst"
+      },
+      "records": "mac-nov18-records.tar.gz"
+    },
+    "ubuntu": {
+      "cameras": {
+        "parent": "nov18-camera-dfd83d632cb91d29.zst",
+        "trial": "nov18-camera-dfd83d632cb91d29.zst"
+      },
+      "records": "ubuntu-nov18-records.tar.gz"
+    }
+  }
+}

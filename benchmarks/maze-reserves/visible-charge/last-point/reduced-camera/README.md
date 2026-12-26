@@ -38,4 +38,17 @@ The trial matched every tool and parameter, eligible 600-cell board, printed HUD
 
 Download the two replay evidence archives from the release and unpack both into one empty directory. Run `python aggregate.py DIRECTORY results.json` from this study. It recomputes timing from every decision and compares the raw board, HUD, terrain and action ledgers. To time your own host, install the [pinned organizer dependencies](../../../../submission-output/public-roster/owned-reader/arm-linux/requirements.txt) and run `python measure.py NEW_RUN CACHE nov12` from this directory. Use `nov16` and `nov17` in separate new directories for the two held-out cameras. Each run verifies the source, reconstructs the executable notebook and checks the original JPEG hashes. [Archive hashes](replay-archives.json) · [Notebook builder](build.py) · [Qualification issue](https://github.com/lucronn/sdcp/issues/264)
 
-The November 18 live comparison is running on Mac and Ubuntu. The previous public notebook remains selected during qualification. [Frozen fresh-game criteria](https://github.com/lucronn/sdcp/issues/264#issuecomment-8092375282) · [Native organizer run](https://github.com/lucronn/sdcp/actions/runs/51944379778)
+### First live game on the new board
+
+The one-square reader passed the registered checks and is now the selected contest download. The independent November 18 daily games lasted 200 seconds per notebook. Each original recording was replayed against its own organizer receipts. Relay time is the elapsed time recorded for the reply during play. It includes work beyond the CPU measured above. [Mac comparison](mac-live.json) · [Ubuntu comparison](ubuntu-live.json) · [First native run](https://github.com/lucronn/sdcp/actions/runs/51944379778)
+
+| Host | Pictured score, previous → trial | Matched moves / pictures of 999 | Median relay | p95 relay | Inputs executed earlier / same / later |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Mac | 972 → 972 | 999 / 999 | 6.96 → 6.15 ms | 8.76 → 8.36 ms | 0 / 997 / 1 |
+| Ubuntu | 972 → 972 | 999 / 999 | 13.04 → 10.91 ms | 21.82 → 20.93 ms | 281 / 670 / 47 |
+
+Ubuntu rendered the 200 game seconds in 439.5 seconds for the previous notebook and 447.4 seconds for the trial. The faster replies did not shorten this software-rendered run. The organizer provided 998 next-observation acknowledgments per complete game. The final move has no later observation in the 200-second clock. Practice peaks come from the printed game counter. The organizer's stock Blarglike score row is zero.
+
+The normal Mac project entry loaded the published candidate and played the four public games. The Ubuntu stock run also exercised both the flat and nested save layouts. Both hosts matched every one of the 596 controls and 596 pictures in the four-game circuit. [Mac circuit](mac-stock.json) · [Ubuntu circuit](ubuntu-stock.json) · [Release decision](selection.json)
+
+The release keeps each byte-identical compressed live camera once. Sharing an original between both notebook runs saved 198.0 MB across the two pairs. Download the records and camera named for your host in [live-archives.json](live-archives.json), then run `python restore.py mac ASSETS NEW_DIRECTORY` or substitute `ubuntu`. The checker verifies the original JPEGs, action receipts and game counters. The separate [stock checker](stock.py) reads the four-game circuit. [Release assets](https://github.com/lucronn/sdcp/releases/tag/maze-camera-one-square) · [Reproduction code](restore.py)

@@ -19,6 +19,8 @@ def inspect(root, role, pin):
     rows = ledger(folder)
     if audit["notebook"] != pin["notebook"] or practice["notebook_sha256"] != pin["notebook"]:
         raise ValueError(f"Unregistered {role} notebook")
+    if audit["agent"] != pin["agent"] or practice["source_sha256"] != pin["agent"]:
+        raise ValueError(f"Unexpected installed {role} participant")
     acks = [clean_receipt(right, left) for left, right in zip(rows, rows[1:])]
     cadence = native["cadence_stats"]
     latency = [r["relay_ms"] for r in rows]
@@ -38,8 +40,8 @@ def inspect(root, role, pin):
 
 
 def compare(root):
-    left, originals = inspect(root, "parent", read(HERE.parent / "candidate.json"))
-    right, trials = inspect(root, "trial", read(HERE / "candidate.json"))
+    left, originals = inspect(root, "parent", read(HERE.parent / "package.json"))
+    right, trials = inspect(root, "trial", read(HERE / "package.json"))
     counts = dict.fromkeys(("jpeg", "tool_and_parameters", "hud", "maze_tiles"), 0)
     first = {}
     timing = Counter()

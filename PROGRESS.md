@@ -8,6 +8,8 @@ At 43.8 seconds the smaller camera mistook the stairs for a wall. The player che
 
 The player used **13.1% less decision CPU on Mac and 15.0% less on Ubuntu**. Both hosts matched every move, board and counter on two held-out recordings. The 95th-percentile decision took longer on the November 16 recording on both hosts. [Every timing, including the two slower designs](benchmarks/maze-reserves/visible-charge/last-point/reduced-camera/) · [Issue 264](https://github.com/lucronn/sdcp/issues/264)
 
+On a fresh 200-second maze both notebooks scored **972** on both hosts. All 999 pictures and moves matched. Median live reply time fell from **6.96 to 6.15 ms** on Mac and **13.04 to 10.91 ms** on Ubuntu. The one-square reader is now the selected contest download. [Original live cameras](https://github.com/lucronn/sdcp/releases/tag/maze-camera-one-square) · [Native game and stock circuit](https://github.com/lucronn/sdcp/actions/runs/51944379778)
+
 ## Playing the version Kaggle saved
 
 I downloaded the version Kaggle saved and played the same games again. All **3,390 moves and pictures matched** across Mac and Ubuntu. With one charge left, the player took the battery at 192 seconds. It reached **192 points** in the 200-second maze and **408** in the four-minute run. [Watch the original release make that turn](media/practice-demos/maze-last-point-pickup/last-charge.mp4)
