@@ -1,0 +1,11 @@
+--- a/agent.py
++++ b/agent.py
+@@ -6307,7 +6307,7 @@
+                   and .65 * aw <= b[2] - b[0] <= 1.4 * aw and b[3] - b[1] >= .72 * ah]
+         if actors:
+             actor = min(actors, key=lambda b: abs((b[0] + b[2]) / 2 - self.anchor))
+-        elif (self.jump_recovery == .30 and .25 <= now - self.last_jump <= .65
++        elif (self.jump_recovery <= now - self.last_jump <= .65
+               and returning_to_ground(image, obs, self.anchor, aw, ah, floor)):
+             actor = self.anchor - aw / 2, floor - ah, self.anchor + aw / 2, floor
+         else:
