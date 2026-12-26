@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The game needed one more Space press
+
+Both players passed eight gates. After the loss, the game sent them back to its title screen. The previous player stayed there. The revised player recognized the opening at **26.40 seconds**, pressed Space, and flew for the remaining **3.2 seconds**. The second life scored zero. On two fresh one-minute courses both players scored **4** and **1** and finished on the Game Over panel. [Watch the side-by-side](media/practice-demos/painted-flight/the-second-space-press.mp4) · [Scores, inputs and original pictures](benchmarks/flapping-gaps/painted-course/documented-start/launch-response/established-actor/pictured-restart/)
+
 ## The bird was in the right place
 
 The first-flap player scored **1** on the May 21 course. The ordinary tracker had already seen the bird twice before it touched a cloud. When I made the player check those sightings before switching trackers, it scored **6**. Its live rerun reproduced all 596 pictures from the earlier six-gate flight. The April 30 course still scored **10**. [Watch both May 21 flights](media/practice-demos/painted-flight/the-bird-was-in-the-right-place.mp4) · [Where the tracker saw the bird on each opening](benchmarks/flapping-gaps/painted-course/documented-start/launch-response/established-actor/opening-readings.json)

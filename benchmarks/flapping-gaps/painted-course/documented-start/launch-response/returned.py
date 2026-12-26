@@ -9,7 +9,7 @@ import sys
 from trials import BENCH, HERE, STUDY, load
 
 
-def returned(root, sdk, previous_archive, *, study=HERE):
+def returned(root, sdk, previous_archive, *, study=HERE, previous_study=None):
     host = root/"private-kaggle/hosted"
     pkg = load(study/"package.json")
     report = load(host/"hosted.json")
@@ -39,7 +39,7 @@ def returned(root, sdk, previous_archive, *, study=HERE):
     archive = root/"returned-starters.tar.gz"
     run_path(str(BENCH/"mixed-practice-roster/evidence.py"))["archive"](root/"stock/records",archive)
     result = run_path(str(STUDY.parent/"court-and-opening/starters.py"))["check"](
-        previous_archive,archive,studies=(selected,study))
+        previous_archive,archive,studies=(previous_study or selected,study))
     (public/"starters.json").write_text(json.dumps(result,indent=2)+"\n")
     return result
 
