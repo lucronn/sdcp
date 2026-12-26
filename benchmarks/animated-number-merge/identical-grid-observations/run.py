@@ -48,7 +48,7 @@ def hosted(root, case):
     if is_live:
         fresh(root, role, case.split("-")[1], root / role, root / role / "kit")
         return
-    pin = read(HERE / "cameras.json")[case]
+    pin = read(HERE / "cameras.json")["crowded-b" if case == "win-screen" else case]
     archive = root / "camera.tar.gz"
     with urlopen(pin["url"], timeout=120) as response, archive.open("wb") as out:
         from shutil import copyfileobj
@@ -62,6 +62,17 @@ def hosted(root, case):
     camera.mkdir()
     with tarfile.open(archive) as bundle:
         bundle.extractall(camera, filter="data")
+    if case == "win-screen":
+        from win_screen import panel as section_panel
+
+        section_panel(
+            root / "previous",
+            root / "trial",
+            root / "trial/kit",
+            camera,
+            root / "evidence" / case,
+        )
+        return
     panel(
         root / "previous",
         root / "trial",

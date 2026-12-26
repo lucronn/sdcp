@@ -1,6 +1,12 @@
 name: Measure exact grid searches
 on:
   workflow_dispatch:
+    inputs:
+      panel:
+        description: Select the registered comparison or the victory-screen diagnostic
+        type: choice
+        options: [registered, victory]
+        default: registered
 permissions:
   contents: read
 jobs:
@@ -10,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        case: [opening, crowded-a, crowded-b, unseen-1, unseen-2, seed-1-previous, seed-1-trial, seed-2-previous, seed-2-trial]
+        case: ${{ fromJSON(inputs.panel == 'victory' && '["win-screen"]' || '["opening","crowded-a","crowded-b","unseen-1","unseen-2","seed-1-previous","seed-1-trial","seed-2-previous","seed-2-trial"]') }}
     steps:
       - uses: actions/checkout@v7
         with:
