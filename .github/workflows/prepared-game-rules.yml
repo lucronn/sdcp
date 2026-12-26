@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       cases:
-        description: JSON list of registered startup cases, stock, or snake-stock
+        description: JSON list of registered startup cases, stock, snake-stock, or fifteen-stock
         type: string
         default: '["79-1","79-2","79-3","100-1","100-2","100-3","153-1","mirrored-1","stock"]'
 permissions:
@@ -24,6 +24,10 @@ jobs:
             /benchmarks/growing-trail/selected-rows/candidate.json
             /benchmarks/growing-trail/selected-rows/package.json
             /benchmarks/growing-trail/selected-rows/qualification/stock.py
+            /benchmarks/growing-trail/selected-rows/qualification/release.json
+            /benchmarks/growing-trail/selected-rows/qualification/archives.json
+            /benchmarks/numbered-tiles/line-clicks/candidate.json
+            /benchmarks/numbered-tiles/line-clicks/package.json
             /benchmarks/crate-pushing/walking-cost/alternate-pushes/
             /benchmarks/crate-pushing/walking-cost/transfer.py
             /benchmarks/crate-pushing/walking-cost/openings/boxoban-test.txt.gz
@@ -59,7 +63,9 @@ jobs:
         env:
           CASE: ${{ matrix.case }}
         run: |
-          if [[ "$CASE" == snake-stock ]]; then
+          if [[ "$CASE" == fifteen-stock ]]; then
+            python -u benchmarks/growing-trail/selected-rows/qualification/stock.py "$RUNNER_TEMP/races" --fifteen
+          elif [[ "$CASE" == snake-stock ]]; then
             python -u benchmarks/growing-trail/selected-rows/qualification/stock.py "$RUNNER_TEMP/races"
           else
             python -u benchmarks/crate-pushing/walking-cost/alternate-pushes/startup/run.py "$RUNNER_TEMP/races" "$CASE"
