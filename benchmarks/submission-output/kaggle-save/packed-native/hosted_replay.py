@@ -63,18 +63,28 @@ def replay(work, case):
     original = read(LINUX / "traces.json")[case]
 
     def choices(trace):
+        # The live reader returns a tuple. JSON represents the same ordered cells as a list.
         return [
-            {k: v for k, v in row.items() if k != "comparison_cpu_ms"}
+            {
+                **{k: v for k, v in row.items() if k != "comparison_cpu_ms"},
+                "board": list(row["board"]),
+            }
             for row in trace["comparisons"]
         ]
 
-    if (
-        not mapped
-        or result["matching_decisions"] != original["matching_decisions"]
-        or result["matching_decisions"] != 449
-        or choices(result) != choices(original)
-    ):
-        raise ValueError("The Kaggle-built library did not reproduce the original game")
+    if not mapped:
+        raise ValueError(
+            "The Kaggle puzzle library was absent from the replay's executable mappings"
+        )
+    if result["matching_decisions"] != 449 or original["matching_decisions"] != 449:
+        raise ValueError(
+            f"Incomplete replay: {result['matching_decisions']} matching decisions"
+        )
+    actual_choices, expected_choices = choices(result), choices(original)
+    if actual_choices != expected_choices:
+        raise ValueError(
+            f"Different pictured route choice: {actual_choices!r} != {expected_choices!r}"
+        )
     report = {
         "board": read(LINUX / "scores.json")[case]["shuffle"],
         "recorded_notebook": read(LINUX / "selection.json")["notebook"],

@@ -3,7 +3,11 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['benchmarks/submission-output/kaggle-save/packed-native/selection.json']
+    paths:
+      - 'benchmarks/submission-output/kaggle-save/packed-native/selection.json'
+      - 'benchmarks/submission-output/kaggle-save/packed-native/hosted_replay.py'
+      - 'benchmarks/submission-output/kaggle-save/packed-native/reproduce.py'
+      - '.github/workflows/packed-kaggle-puzzle.yml'
 permissions:
   contents: read
 jobs:
