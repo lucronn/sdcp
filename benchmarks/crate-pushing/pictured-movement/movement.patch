@@ -1,0 +1,97 @@
+--- a/crate_puzzle.py
++++ b/crate_puzzle.py
+@@ -339,9 +339,70 @@
+     )
+ 
+ 
++class PicturedDirections:
++    """Relate a physical key to a grid axis using one acknowledged, pictured move."""
++
++    def __init__(self):
++        self.room = self.pending = self.failed_step = None
++        self.flipped = [False, False]
++        self.failures = 0
++        self.tried_opposite = False
++
++    def observe(self, board, obs):
++        room = (board.stride, board.floor) if board is not None else None
++        if room != self.room:
++            self.__init__()
++            self.room = room
++        previous, self.pending = self.pending, None
++        if previous is None:
++            return
++        frame, before, desired, physical = previous
++        cadence = (getattr(obs, "info", None) or {}).get("grid_frames")
++        if (not cadence or obs.frame - frame != cadence or not accepted_arrow(obs, frame)):
++            self.failed_step = None
++            return
++        if before == board:
++            step = before, desired
++            if self.failed_step != step:
++                self.failed_step = step
++                self.failures = 0
++                self.tried_opposite = False
++            self.failures += 1
++            return
++        self.failed_step = None
++        displacement = board.player - before.player
++        axis_step = before.directions[physical]
++        if displacement not in (axis_step, -axis_step):
++            return
++        # A walk may uncover or hide one target. A push must move exactly one crate.
++        if (before.goals ^ board.goals) - {before.player, board.player}:
++            return
++        boxes = before.boxes
++        if board.player in boxes:
++            beyond = board.player + displacement
++            if beyond not in before.floor or beyond in boxes:
++                return
++            boxes = (boxes - {board.player}) | {beyond}
++        if boxes == board.boxes:
++            self.flipped[physical % 2] = displacement != axis_step
++
++    def press(self, board, frame, desired):
++        physical = (desired + 2) % 4 if self.flipped[desired % 2] else desired
++        if self.failed_step == (board, desired) and self.failures >= 2:
++            # A wall bump has no direction. Try the other key once; the picture
++            # still has to show a legal move before this axis can change.
++            behind = board.player - board.directions[desired]
++            if not self.tried_opposite and behind not in board.boxes:
++                physical = (physical + 2) % 4
++                self.tried_opposite = True
++        self.pending = frame, board, desired, physical
++        return physical
++
++
+ class CratePlayer:
+     def __init__(self, keys):
+         self.keys = keys
++        self.directions = PicturedDirections()
+         self.last_jpeg = self.picture = None
+         self.layout = self.search = self.route = self.expected = None
+         self.probe = self.probed_room = None
+@@ -358,7 +419,7 @@
+         index, destination = min(choices, key=lambda choice: choice[1] in board.goals)
+         self.probed_room = room
+         self.probe = obs.frame, board, destination
+-        return "press_key", {"key": self.keys[index]}
++        return "press_key", {"key": self.keys[self.directions.press(board, obs.frame, index)]}
+ 
+     def decide(self, obs):
+         wait = ("skip", {})
+@@ -366,6 +427,7 @@
+             self.picture, _ = read_board(obs.image)
+             self.last_jpeg = obs.image
+         board = self.picture
++        self.directions.observe(board, obs)
+         if board is None:
+             self.route = self.expected = self.search = self.probe = None
+             return wait
+@@ -426,4 +488,5 @@
+         step = delta if pushing else paths[stand]
+         boxes = board.boxes - {box} | {box + delta} if pushing else board.boxes
+         self.expected = obs.frame, (board.player + step, boxes), pushing
+-        return "press_key", {"key": self.keys[board.directions.index(step)]}
++        physical = self.directions.press(board, obs.frame, board.directions.index(step))
++        return "press_key", {"key": self.keys[physical]}

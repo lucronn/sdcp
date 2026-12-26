@@ -1,0 +1,43 @@
+name: Play warehouses with mirrored arrows
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  game:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [ordinary, horizontal, both, transfer]
+        role: [selected, candidate]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /benchmarks/crate-pushing/pictured-movement/
+            /benchmarks/crate-pushing/goal-check/board-*-source.tar.gz
+            /benchmarks/crate-pushing/goal-check/fixture-*.json
+            /benchmarks/worded-game-starts/direction-bindings/sentences/release.json
+            /benchmarks/submission-output/public-roster/
+            /benchmarks/four-in-a-row/build.py
+            /benchmarks/unfamiliar-paddle/play.py
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install the practice environment
+        run: |
+          python -m pip install -r benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
+          if ! pkg-config --exists libjpeg; then sudo apt-get update -qq && sudo apt-get install -y libjpeg-dev; fi
+          python -m playwright install chromium
+      - name: Play and preserve the organizer camera
+        env:
+          CASE: ${{ matrix.case }}
+          ROLE: ${{ matrix.role }}
+        run: python -u benchmarks/crate-pushing/pictured-movement/hosted.py "$RUNNER_TEMP/warehouse" "$CASE" "$ROLE"
+      - uses: actions/upload-artifact@v6
+        with:
+          name: ${{ matrix.case }}-${{ matrix.role }}
+          path: ${{ runner.temp }}/warehouse/evidence/*.tar.gz
+          if-no-files-found: error
