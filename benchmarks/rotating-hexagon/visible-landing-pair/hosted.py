@@ -23,9 +23,9 @@ def save(path, value):
     path.write_text(json.dumps(value, indent=2, allow_nan=False) + "\n")
 
 
-def prepare(players):
+def prepare(players, study=HERE, test="test_landing_group.py"):
     stage(
-        players, notebook_release=read(HERE / "release.json"), keep_source_archive=True
+        players, notebook_release=read(study / "release.json"), keep_source_archive=True
     )
     (players / "release").symlink_to(players / "source", target_is_directory=True)
     (players / "release.ipynb").symlink_to(players / "sdcp-contest.ipynb")
@@ -38,16 +38,16 @@ def prepare(players):
             players / "kit",
             portable,
             "--study",
-            HERE,
+            study,
             "--tests",
-            "test_landing_group.py",
+            test,
         ],
         check=True,
     )
-    assert read(portable / "package.json") == read(HERE / "package.json")
+    assert read(portable / "package.json") == read(study / "package.json")
     (players / "trial").symlink_to(portable / "installed", target_is_directory=True)
     (players / "trial.ipynb").symlink_to(portable / "sdcp-contest.ipynb")
-    for role, pin in read(HERE / "builds.json").items():
+    for role, pin in read(study / "builds.json").items():
         check_player(players, role, pin)
         assert (
             sha256((players / role / "hexagon.py").read_bytes()).hexdigest()
@@ -55,17 +55,17 @@ def prepare(players):
         )
 
 
-def run(root, name):
+def run(root, name, study=HERE, test="test_landing_group.py", first_only=False):
+    course = read(study / "courses.json")[name]
     root.mkdir(parents=True)
     players = root / "players"
-    prepare(players)
+    prepare(players, study, test)
     game = root / "game.tar.gz"
     game.write_bytes(
         fetch("https://codeload.github.com/Hextris/hextris/tar.gz/" + REVISION)
     )
     kit = root / "puzzle-kit"
     stage_puzzle(game, players / "kit", kit)
-    course = read(HERE / "courses.json")[name]
     evidence = root / "evidence"
     evidence.mkdir()
     save(
@@ -76,11 +76,11 @@ def run(root, name):
             arch=platform.machine(),
             course=name,
             stage=read(players / "stage.json"),
-            builds=read(HERE / "builds.json"),
+            builds=read(study / "builds.json"),
             package=read(players / "portable/package.json"),
         ),
     )
-    for attempt in ("first", "repeat"):
+    for attempt in (("first",) if first_only else ("first", "repeat")):
         dest = evidence / attempt
         dest.mkdir()
         for role in course["order"]:
@@ -111,6 +111,9 @@ def run(root, name):
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("root", type=Path)
-    cli.add_argument("course", choices=read(HERE / "courses.json"))
+    cli.add_argument("course")
+    cli.add_argument("--study", type=Path, default=HERE)
+    cli.add_argument("--test", default="test_landing_group.py")
+    cli.add_argument("--first-only", action="store_true")
     a = cli.parse_args()
-    run(a.root.resolve(), a.course)
+    run(a.root.resolve(), a.course, a.study.resolve(), a.test, a.first_only)

@@ -1,0 +1,130 @@
+--- a/agent.py
++++ b/agent.py
+@@ -7384,7 +7384,7 @@
+                 opening = self.enter(obs, image, now)
+                 if opening is not None:
+                     return opening
+-            return self.hexagon.decide(image, now, component_boxes)
++            return self.hexagon.decide(image, now, component_boxes, obs=obs, decode=game_thumbnail)
+         if self.blocks:
+             if self.opening:
+                 opening = self.enter(obs, game_thumbnail(obs.image, 256), now)
+--- a/hexagon.py
++++ b/hexagon.py
+@@ -1,5 +1,6 @@
+ """Read six stacks of colored pieces from an anonymous rotating puzzle camera."""
+ from colorsys import rgb_to_hsv
++from dataclasses import dataclass
+ from itertools import groupby
+ from math import sqrt
+ import re
+@@ -102,20 +103,101 @@
+     return max((0,1,-1,2,-2,3), key=rank)
+ 
+ 
++@dataclass
++class PendingRotation:
++    frame: int
++    viewport: tuple
++    expected: tuple
++    steps: int
++    approach: tuple
++    accepted: bool = False
++
++
++def rotation_clock(obs, now):
++    info = getattr(obs, 'info', None) or {}
++    frame = getattr(obs, 'frame', None)
++    if (type(frame) is int and frame > 0 and frame % 4 == 0
++            and info.get('fps') == 20 and info.get('grid_frames') == 4
++            and abs(now - frame / 20) < .00001):
++        return frame
++    return None
++
++
++def rotation_receipt(obs, frame, tool):
++    receipt = getattr(obs, 'last_action', None) or {}
++    ran, seen = receipt.get('run_frame'), receipt.get('received_frame')
++    return (receipt.get('ok') is True and receipt.get('tool') == tool and receipt.get('frame') == frame
++            and type(ran) is int and type(seen) is int and frame - 4 < ran <= seen <= frame
++            and not any(receipt.get(k) for k in ('error', 'dropped', 'notice', 'replaced')))
++
++
+ class ColorHexagon:
+     def __init__(self):
+         self.next_turn = 0
+-
+-    def decide(self, image, now, components):
++        self.pending = None
++
++    def continue_turn(self, image, components, obs, frame, decode):
++        pending = self.pending
++        if pending is None:
++            return None
++        info = getattr(obs, 'info', None) or {}
++        self.pending = None
++        if frame is None or (info.get('width'), info.get('height')) != pending.viewport:
++            return None
++        if frame == pending.frame + 4:
++            if rotation_receipt(obs, frame, 'press_key'):
++                pending.accepted = True
++                self.pending = pending
++            return None
++        if (frame != pending.frame + 8 or not pending.accepted or not rotation_receipt(obs, frame, 'skip')
++                or decode is None):
++            return None
++        board = read_board(image, components)
++        if board is None or tuple(map(tuple, board[0])) != pending.expected or len(board[1]) != 1:
++            return None
++        gap, lane, tone = board[1][0]
++        if (lane, tone) != pending.approach[1:] or gap >= pending.approach[0]:
++            return None
++        steps = steering(board[0], lane, tone)
++        if steps != pending.steps - (1 if pending.steps > 0 else -1):
++            return None
++        recent = getattr(obs, 'frames', None) or ()
++        if len(recent) < 2:
++            return None
++        (before_time, before_jpeg), (current_time, current_jpeg) = recent[-2:]
++        if (current_jpeg != obs.image or abs(current_time - frame / 20) >= .00001
++                or abs(before_time - (frame - 1) / 20) >= .00001):
++            return None
++        before = read_board(decode(before_jpeg, 256), components)
++        if (before is None or before[0] != board[0] or len(before[1]) != 1
++                or before[1][0][1:] != (lane, tone) or before[1][0][0] < gap):
++            return None
++        return board, steps
++
++    def decide(self, image, now, components, *, obs=None, decode=None):
++        frame = rotation_clock(obs, now)
+         if now < self.next_turn:
+-            return 'skip', {}
+-        board = read_board(image, components)
+-        if board is None or not board[1]:
+-            return 'skip', {}
++            continuation = self.continue_turn(image, components, obs, frame, decode)
++            if continuation is None:
++                return 'skip', {}
++            board, steps = continuation
++        else:
++            self.pending = None
++            board = read_board(image, components)
++            if board is None or not board[1]:
++                return 'skip', {}
++            _, lane, tone = board[1][0]
++            steps = steering(board[0], lane, tone)
+         stacks, incoming = board
+-        _, lane, tone = incoming[0]
+-        steps = steering(stacks, lane, tone)
+         if not steps:
+             return 'skip', {}
++        if frame is not None and abs(steps) > 1 and len(incoming) == 1:
++            lanes = tuple(map(tuple, stacks))
++            if all(lanes != lanes[i:] + lanes[:i] for i in range(1, 6)):
++                shift = 1 if steps > 0 else -1
++                expected = lanes[-shift:] + lanes[:-shift]
++                viewport = obs.info.get('width'), obs.info.get('height')
++                if all(type(v) is int and v > 0 for v in viewport):
++                    self.pending = PendingRotation(frame, viewport, expected, steps, incoming[0])
+         self.next_turn = now + .45
+         return 'press_key', {'key':'ArrowRight' if steps > 0 else 'ArrowLeft'}

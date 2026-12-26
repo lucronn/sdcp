@@ -17,17 +17,20 @@ from records import closing_crop, photo, timeline
 ROLES = ("release", "trial")
 
 
-def replay(folder, source, kit, role):
+def replay(folder, source, kit, role, *, pins=None, recorded=None, stop_at_difference=False):
     sys.path[:0] = [str(source), str(kit)]
     from agent import Agent
     import hexagon
     from gga.protocol import Observation, tools
 
-    pins = read(HERE / "builds.json")[role]
+    if pins is None:
+        pins = read(HERE / "builds.json")[role]
     assert sha256((source / "agent.py").read_bytes()).hexdigest() == pins["agent"]
     assert sha256(Path(hexagon.__file__).read_bytes()).hexdigest() == pins["hexagon"]
     receipt = read(folder / "practice.json")
-    assert receipt["notebook_sha256"] == pins["notebook"]
+    recorded = pins if recorded is None else recorded
+    assert receipt["notebook_sha256"] == recorded["notebook"]
+    assert receipt["source_sha256"] == recorded["agent"]
     packets, frames = timeline(folder)
     turns = lines(folder / "turns.jsonl")
     brief = packets[0]["info"]
@@ -41,7 +44,7 @@ def replay(folder, source, kit, role):
         assert sha256(raw).hexdigest() == key
         return raw
 
-    for pkt, turn in zip(packets, turns, strict=True):
+    for index, (pkt, turn) in enumerate(zip(packets, turns, strict=True)):
         assert (pkt["frame"], pkt["image"]) == (turn["frame"], turn["image_sha256"])
         info = {
             **brief,
@@ -58,6 +61,10 @@ def replay(folder, source, kit, role):
             last_action=turn["previous"],
         )
         action = player.step(obs, catalog)
+        if stop_at_difference and (action.tool, action.params) != (turn["tool"], turn["params"]):
+            return dict(matching_replies=index, frame=pkt["frame"], seconds=pkt["seconds"],
+                        picture=pkt["image"], recorded=[turn["tool"], turn["params"]],
+                        replayed=[action.tool, action.params])
         assert (action.tool, action.params) == (turn["tool"], turn["params"]), (
             folder,
             pkt["frame"],
