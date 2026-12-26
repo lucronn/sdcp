@@ -16,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        case: ${{ fromJSON(inputs.panel == 'victory' && '["win-screen"]' || '["opening","crowded-a","crowded-b","unseen-1","unseen-2","seed-1-previous","seed-1-trial","seed-2-previous","seed-2-trial"]') }}
+        case: [mac-1, mac-2, ubuntu-1, ubuntu-2]
     steps:
       - uses: actions/checkout@v7
         with:
@@ -45,10 +45,10 @@ jobs:
       - name: Compare the full archived camera or play a new board
         env:
           CASE: ${{ matrix.case }}
-        run: python -u benchmarks/animated-number-merge/identical-grid-observations/run.py hosted "$RUNNER_TEMP/grids" "$CASE"
+        run: python -u benchmarks/animated-number-merge/identical-grid-observations/time_nearby.py "$RUNNER_TEMP/grids" "$CASE"
       - uses: actions/upload-artifact@v6
         if: always()
         with:
-          name: grids-${{ matrix.case }}
+          name: local-grid-${{ matrix.case }}
           path: ${{ runner.temp }}/grids/evidence/
           if-no-files-found: error
