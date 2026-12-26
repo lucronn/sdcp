@@ -12,6 +12,8 @@ SDCP measures the rendered screen on the machine running the application. An age
 
 [Watch one contest notebook play all four public games](https://lucronn.github.io/sdcp/#milestone-one-notebook-four-public-games) · [Download the selected contest notebook](https://github.com/lucronn/sdcp/releases/download/maze-last-point-pickup/sdcp-contest.ipynb) · [Current release qualification](benchmarks/maze-reserves/visible-charge/last-point/) · [Full-length practice on two Linux machines](benchmarks/moving-lanes/transfer/departure-window/selection/stock-clock/) · [Notebook releases](https://github.com/lucronn/sdcp/releases)
 
+**Playing the version Kaggle saved.** The Kaggle download reproduced all 3,390 moves and pictures across two computers, including the one-charge battery pickup at 192 seconds. [Measurements and original pictures](benchmarks/maze-reserves/visible-charge/last-point/kaggle/) · [Watch the pickup](https://lucronn.github.io/sdcp/#replay-5bb5759e38408fb6)
+
 **Jump to a contest picture.** Verified lookup at 3:36 took 277 → 48 ms on Mac and 613 → 57 ms on Ubuntu. [Watch the lookup](https://lucronn.github.io/sdcp/#replay-b8f00f62a5020021) · [Times, sizes and source](benchmarks/maze-flower-approach/shared-arrow/ten-minutes/seek/)
 
 **Saving the last charge.** The one-charge rule scored 408 against 154 on the original four-minute maze and reached 1,392 on the earlier high-scoring board. The two fresh boards tied at **468** and **910**. [Watch the four games](https://lucronn.github.io/sdcp/#replay-5bb5759e38408fb6) · [Original records](benchmarks/maze-reserves/visible-charge/last-point/)

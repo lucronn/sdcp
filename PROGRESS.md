@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Playing the version Kaggle saved
+
+I downloaded the version Kaggle saved and played the same games again. All **3,390 moves and pictures matched** across Mac and Ubuntu. With one charge left, the player took the battery at 192 seconds. It reached **192 points** in the 200-second maze and **408** in the four-minute run. [Watch the original release make that turn](media/practice-demos/maze-last-point-pickup/last-charge.mp4)
+
+Some Ubuntu inputs landed on a different game frame. The published records reproduce both recordings byte for byte and avoid **214.9 MB** of duplicate footage. These are organizer practice scores. [Game counter, timing differences and reproduction commands](benchmarks/maze-reserves/visible-charge/last-point/kaggle/) · [Native runs](https://github.com/lucronn/sdcp/actions/runs/51939974206) · [Issue 263](https://github.com/lucronn/sdcp/issues/263)
+
 ## Jumping to one contest picture
 
 I asked for the picture at 3:36 in a four-minute maze replay. On the Mac it took **277 → 48 ms**. On Ubuntu it took **613 → 57 ms**. The recording also shrank from **133.8 MB to 126.8 MB**. Both formats returned the same original JPEG. [Watch the lookup](media/practice-demos/contest-camera-seek/one-picture.mp4)
