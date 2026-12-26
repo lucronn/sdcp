@@ -6,12 +6,38 @@ import json
 from pathlib import Path
 import shutil
 import tarfile
-from tempfile import TemporaryDirectory
+from tempfile import NamedTemporaryFile, TemporaryDirectory
+from urllib.request import Request, urlopen
 
 
 def digest(path):
     with path.open("rb") as src:
         return file_digest(src,"sha256").hexdigest()
+
+
+def require_asset(directory, tag, name, pins):
+    record = pins[name]
+    path = directory / name
+    def verify(candidate):
+        if candidate.stat().st_size != record["bytes"] or digest(candidate) != record["sha256"]:
+            raise ValueError(f"Downloaded file differs from the published receipt: {name}")
+
+    if not path.exists():
+        url = f"https://github.com/lucronn/sdcp/releases/download/{tag}/{name}"
+        request = Request(url, headers={"User-Agent": "SDCP-practice-replay"})
+        with NamedTemporaryFile(dir=directory) as transfer:
+            with urlopen(request, timeout=120) as source:
+                shutil.copyfileobj(source, transfer)
+            transfer.flush()
+            temporary = Path(transfer.name)
+            verify(temporary)
+            try:
+                path.hardlink_to(temporary)
+                return path
+            except FileExistsError:
+                pass
+    verify(path)
+    return path
 
 
 def restore_notebook(released, hosted, destination):

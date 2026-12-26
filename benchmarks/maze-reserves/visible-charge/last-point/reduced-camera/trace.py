@@ -13,7 +13,7 @@ from hashlib import sha256
 from replay import play
 
 
-def trace(source, kit, camera, notebook, expected, destination):
+def trace(source, kit, camera, notebook, expected, destination, *, replay_output=None):
     sys.path[:0] = [str(source), str(kit)]
     import agent
     import jpeg_rows
@@ -49,7 +49,7 @@ def trace(source, kit, camera, notebook, expected, destination):
             method = getattr(jpeg_rows, name, None)
             if method is not None:
                 stack.enter_context(patch.object(jpeg_rows, name, watch(name, method)))
-        out = Path(temp) / "clock"
+        out = replay_output if replay_output is not None else Path(temp) / "clock"
         play(source, kit, camera, notebook, out)
         import gzip
         with gzip.open(out/"states.json.gz","rt") as live, gzip.open(expected/"states.json.gz","rt") as measured:

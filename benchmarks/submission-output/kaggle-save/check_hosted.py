@@ -17,7 +17,7 @@ def cells(book):
     return [(c["id"], c["cell_type"], "".join(c["source"])) for c in book["cells"]]
 
 
-def check(api, bundle, version, destination, seconds, *, retain_notebook=False):
+def check(api, bundle, version, destination, seconds, *, retain_notebook=False, retain_helpers=False):
     settings = json.loads((bundle / METADATA).read_bytes())
     source = (bundle / NAME).read_bytes()
     if version < 1:
@@ -59,6 +59,22 @@ def check(api, bundle, version, destination, seconds, *, retain_notebook=False):
         saved = output / "submission.parquet"
         result = check_output(saved)
         helpers = sorted(p.name for p in output.glob("*.so") if p.read_bytes().startswith(b"\x7fELF"))
+        if retain_helpers:
+            built = sorted(output.glob("*.so"))
+            if not built or [p.name for p in built] != helpers:
+                raise ValueError("Expected ELF files in the Kaggle native outputs")
+            collected = work / "helpers"
+            collected.mkdir()
+            for path in built:
+                path.replace(collected / path.name)
+            existing = destination / "helpers"
+            if existing.exists():
+                if sorted(p.name for p in existing.iterdir()) != helpers or any(
+                    (existing / name).read_bytes() != (collected / name).read_bytes() for name in helpers
+                ):
+                    raise ValueError("The existing native helpers belong to a different output")
+            else:
+                collected.rename(existing)
         report = {"version": version, "status": status, "source_cells": len(loaded),
                   "returned_sha256": sha256(returned).hexdigest(), "returned_bytes": len(returned),
                   "release_notebook": sha256(source).hexdigest(), "is_private": remote["is_private"],
@@ -81,8 +97,10 @@ if __name__ == "__main__":
     parser.add_argument("--wait-seconds", type=int, default=900)
     parser.add_argument("--retain-notebook", action="store_true",
                         help="Keep the verified private version as returned.ipynb in the evidence directory.")
+    parser.add_argument("--retain-helpers", action="store_true",
+                        help="Keep the version's ELF outputs for an independent native replay.")
     args = parser.parse_args()
     api = KaggleApi()
     api.authenticate()
     print(json.dumps(check(api, args.bundle, args.version, args.evidence, args.wait_seconds,
-                           retain_notebook=args.retain_notebook), indent=2))
+                           retain_notebook=args.retain_notebook, retain_helpers=args.retain_helpers), indent=2))

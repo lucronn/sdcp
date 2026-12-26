@@ -18,8 +18,8 @@ sys.path.insert(0, str(BENCH / "submission-output/kaggle-save"))
 from recheck_circuit import verify_notebooks
 
 
-def verify_save(original, fetched):
-    package = json.loads((HERE.parent / "package.json").read_bytes())
+def verify_save(original, fetched, *, package_file=HERE.parent / "package.json"):
+    package = json.loads(package_file.read_bytes())
     hosted = json.loads((fetched / "hosted.json").read_bytes())
     book = fetched / "returned.ipynb"
     source = original / "practice-source.tar.gz"

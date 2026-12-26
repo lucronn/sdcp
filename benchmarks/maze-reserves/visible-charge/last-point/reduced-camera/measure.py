@@ -27,7 +27,7 @@ def save(path, value):
 
 def camera(case, cache, work):
     sys.path.insert(0, str(HERE.parent / "kaggle"))
-    from reproduce import require_asset
+    from records import require_asset
 
     if case == "nov12":
         tag, member = "maze-visible-charge", "mac200"
