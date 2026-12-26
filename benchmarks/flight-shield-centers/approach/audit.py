@@ -140,7 +140,7 @@ def score(live,case,role,kit,source,out):
     with gzip.open(out/"frames.json.gz","wt") as dest:
         json.dump(observations,dest,separators=(",",":"))
     save(out/"result.json",output)
-    print(role,case,best,previous,output["reserve_losses"],[e["seconds"] for e in accepted],clean,flush=True)
+    print(role,case,best,final_ships,output["reserve_losses"],[e["seconds"] for e in accepted],clean,flush=True)
     return output
 
 
