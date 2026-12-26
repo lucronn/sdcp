@@ -1,0 +1,5 @@
+# Frozen cross-host trial
+
+Before opening the November 16 and 17 reference cameras, freeze trial notebook `02f3209c7f9107c93c20adbebccf963c6e2822af64704a9c61450e71040bb138` and patch `bf88d7fe2d384269c55165e429fd0229f7b654fb930fff1bf866fe0dd7fff31c`. In the development pilot the selected notebook used 3,168 ms of decision CPU and this version used 2,765 ms across 999 moves. Those are single runs. All cells, printed counters, terrain corrections and moves matched. On ten current images, the native reader returned 94 full-resolution tile crops identical to the released full board, including outer edges and the ambiguous exit.
+
+Run four alternating blocks on the 200-second November 12 recording on both systems, using release, first, second and tile builds and the reverse order on even blocks. Report every CPU sample. Check the frozen tile build and the release on both independent four-minute recordings. An eligible frozen build must pass the previously registered fidelity and timing gates and a fresh paired November 18 practice game on each host before promotion. [All four notebook digests](builds.json)

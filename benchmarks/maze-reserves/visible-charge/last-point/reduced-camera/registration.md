@@ -1,0 +1,5 @@
+# Read the maze at a smaller size
+
+The selected `maze-last-point-pickup` notebook has SHA-256 `c008d94cdb399af7e210e031a08285644abb576fd64cd966df3de11a618fd246`. A 220-turn profile on November 12 attributed 0.591 of 0.907 seconds to reading full-scale RGB. A preliminary half-sized board matched 157 of the first 160 raw boards. Three images near startup differed.
+
+Use the November 12 Mac game for development. Freeze the candidate before checking the selected November 16 and November 17 four-minute recordings. Require matching current HUD values, all 600 eligible game cells per picture and every tool and parameter. Exercise any fallback, account for its work, and retain the first mismatch. Compare the median from at least three alternating pairs of whole-decision CPU measurements and the 95th percentile across the decisions. Selection requires at least 10% lower median total CPU on both Mac and Ubuntu, no higher p95 and one clean matched fresh organizer game per host. A failed fidelity gate keeps the existing player. [Selected build](../package.json) · [Original cameras](https://github.com/lucronn/sdcp/releases/tag/maze-last-point-pickup)
