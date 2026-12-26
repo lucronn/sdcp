@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Ten minutes on the October maze
+
+My maze trial beat the selected notebook **850 to 825** over ten minutes on the board where it had won the short game. Both reached floor 25. The trial picked up one more nutrient there. The selected player reached 825 six seconds sooner and had the stronger third attempt. [Watch both runs in 29 seconds](media/practice-demos/maze-full-clock-october/ten-minutes.mp4)
+
+Each notebook answered all 2,999 turns. The recorder kept every original decision picture in **546 MB**, down from **2.77 GB** of JPEGs. The pictures also explain two extra waits. Both moves landed correctly, but a pickup message and a fading marker changed what the player saw elsewhere in the room. [Scores, pictures and source](benchmarks/maze-flower-approach/shared-arrow/ten-minutes/) · [Issue 254](https://github.com/lucronn/sdcp/issues/254)
+
 ## An earlier step toward a moving flower
 
 My maze player used to wait for a moving flower to pick a square. In the July replay, it could end up in five places. Every shortest route started with the same arrow. The trial sent it one decision earlier and reached the same square **0.2 seconds sooner**. [Watch both notebooks](media/practice-demos/shared-maze-arrow/shared-arrow.mp4)

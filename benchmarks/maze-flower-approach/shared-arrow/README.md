@@ -16,6 +16,8 @@ On October's seventh floor, the trial collected an eleventh nutrient before the 
 
 Seven early arrows ended on the expected square. The eighth collected a flower, which left the player on the intermediate square and increased its nutrients and charge. The first paired move on each daily maze produced the same position and counters **0.2 seconds earlier**. [Eight reconciled approaches](replay.json)
 
+Both released notebooks also played a full ten-minute clock on October's board. [Long-game results and replay](ten-minutes/)
+
 ## What the player checks
 
 The first arrow comes from the existing navigator. The new rule checks a complete visible room, one reachable target with enough separation from competing flowers, and every shortest path after a possible flower move. It declines when choices disagree. After issuing the common arrow, it waits for the pictured intermediate tile and the next movement or harvest. It checks the score and battery at both points. [Participant patch](planner.patch) · [Tests of movement, harvest, timing and ambiguity](test_shared_flower_arrow.py)

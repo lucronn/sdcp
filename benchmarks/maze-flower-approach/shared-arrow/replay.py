@@ -48,16 +48,22 @@ def check_paths(board, pair):
 
 
 def replay(folder, registry, seconds):
-    from agent import DungeonFlowerPair, DungeonNavigator
+    with (folder / "turns.jsonl").open() as ledger:
+        pictures = ((row, picture(folder, row["frame"]).read_bytes()) for row in map(json.loads, ledger))
+        return replay_decisions(pictures, registry, seconds)
 
-    nav = DungeonNavigator()
+
+def replay_decisions(pictures, registry, seconds):
+    import agent
+
+    nav = agent.DungeonNavigator()
+    flower_pair = getattr(agent, "DungeonFlowerPair", ())
     info = {k: registry[k] for k in ("controls", "description")}
     info.update(width=1600, height=1000, grid_frames=4, fps=20)
     events = []
     turns = 0
-    for row in map(json.loads, (folder / "turns.jsonl").read_text().splitlines()):
+    for row, raw in pictures:
         frame = row["frame"]
-        raw = picture(folder, frame).read_bytes()
         assert sha256(raw).hexdigest() == row["image_sha256"]
         info["remaining_s"] = seconds - row["seconds"]
         obs = SimpleNamespace(
@@ -71,7 +77,7 @@ def replay(folder, registry, seconds):
             row["params"],
         )
         pair = nav.corridor
-        if isinstance(old, DungeonFlowerPair):
+        if isinstance(old, flower_pair):
             event = events[-1]
             if frame == old.frame + 4 and old.sent:
                 event["sent"] = frame
@@ -85,7 +91,7 @@ def replay(folder, registry, seconds):
                     if (old.saw_middle and frame == old.frame + 12 and nav.corridor_retry < frame)
                     else "abandoned"
                 )
-        if isinstance(pair, DungeonFlowerPair) and pair is not old:
+        if isinstance(pair, flower_pair) and pair is not old:
             events.append(
                 {
                     "start": frame,
