@@ -7,9 +7,9 @@ import sys
 HERE = Path(__file__).resolve().parent
 
 
-def checks(earlier, mixed, sdk, selected, trial, output):
+def checks(earlier, mixed, sdk, selected, trial, output, *, study=HERE):
     output.mkdir()
-    package = HERE/"package.json"
+    package = study/"package.json"
     flight = run_path(str(HERE.parents[1]/"earlier_cameras.py"))["check"](
         earlier,trial,sdk,output/"flight",candidate_manifest=package)
     eight = run_path(str(HERE.parent/"mixed_camera.py"))["compare"](

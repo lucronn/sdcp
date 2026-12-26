@@ -10,9 +10,7 @@ from audit import frames,score,split,templates
 from counter import digit
 
 
-def verify(camera, old_linux, old_mac, sdk):
-    sys.path[:0] = [str(sdk),str(BENCH/"unfamiliar-paddle")]
-    from kaggle_evaluation.core.relay import Client
+def references(old_linux, old_mac):
     refs = templates(old_mac)
     pictures = frames(old_linux/"april8-shared-start")
     for number,example in load(HERE.parent/"ubuntu-counter.json").items():
@@ -22,6 +20,13 @@ def verify(camera, old_linux, old_mac, sdk):
             raise ValueError("Mismatched Ubuntu reference")
         mask,=digit(jpg)
         refs[int(number)] = mask
+    return refs
+
+
+def verify(camera, old_linux, old_mac, sdk):
+    sys.path[:0] = [str(sdk),str(BENCH/"unfamiliar-paddle")]
+    from kaggle_evaluation.core.relay import Client
+    refs=references(old_linux,old_mac)
     serialize=Client("127.0.0.1").serialize_request
     results=[]
     for role,study in (("parent",HERE.parent),("revised",HERE)):

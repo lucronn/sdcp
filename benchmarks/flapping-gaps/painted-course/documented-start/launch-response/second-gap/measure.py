@@ -1,5 +1,4 @@
 """Compare the known loss and the look-ahead pilot on the same verified organizer requests."""
-from hashlib import sha256
 import json
 from pathlib import Path
 import sys

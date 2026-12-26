@@ -1,6 +1,5 @@
 """Reconstruct the exact organizer requests and read photographed scores in every pair."""
 from pathlib import Path
-from hashlib import sha256
 import json
 import sys
 from trials import BENCH, CASES, HERE, STUDY, load

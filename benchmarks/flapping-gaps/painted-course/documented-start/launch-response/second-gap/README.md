@@ -1,0 +1,5 @@
+# A flap for the next pipe
+
+At 4.40 seconds on May 21, the first opening spanned rows 88–141 of the thumbnail and the next spanned rows 38–89. The player had measured a flap rise of about 18.5 pixels. It had enough information to start climbing while still clearing the first pipe. The timing pilot pressed Space at 4.40 seconds. The first-flap notebook skipped. All earlier pictures and actions matched. The pilot passed the second gate at **8.20 seconds** and ended with **2**. The parent ended with **1** and the earlier shared-start notebook had reached **6**. [Matched score changes, camera digests and input split](results.json) · [Trial conditions](protocol.md)
+
+Build the pilot with `python pilot.py FIRST_FLAP_SOURCE_ARCHIVE NEW_DIRECTORY`. It adds one height constraint when two gates are visible. [Exact notebook](https://github.com/lucronn/sdcp/releases/download/verified-flap-response/second-opening-timing.ipynb) · [Input cameras and release source](https://github.com/lucronn/sdcp/releases/tag/verified-flap-response)
