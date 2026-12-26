@@ -21,6 +21,14 @@ I ran Off-Line, Blarglike, Cavebots and Asteroid Capitalist for 30 seconds each.
 
 ## Repeat the checks
 
+### Does preparing early change later play?
+
+I replayed the same 32 episodes in both orders, keeping one player alive through each order. The prepared and unprepared walking-cost planners gave identical answers on all **12,836 decisions**. Both differed from the selected contest download on 36 warehouse decisions in each order. Every other decision matched the download. In a fresh play-through of that original warehouse, both saw its archived starting picture and seed. The selected download won in **5.0 seconds with 24 arrows**. The prepared walking-cost player won in **4.8 seconds with 23 arrows**. Both answered all 149 turns. [Results](compatibility.json) · [Decision ledgers and both live cameras](https://github.com/lucronn/sdcp/releases/download/prepared-game-rules/startup-compatibility.tar.gz)
+
+I also gave both notebooks each of the two complete Ubuntu recordings of warehouse 153. Both reproduced all **298 original actions** when they received the same pictures, controls and receipts. Run `python compare_histories.py startup-compatibility.tar.gz ubuntu-boundaries.tar.gz` with the second archive from the selected release to verify the comparisons. [Replay check](compare_histories.py)
+
+### Rebuild the live scorecards
+
 Download the assets from the experimental release and both stock archives from the selected release. Run `python verify.py ASSETS SELECTED_ASSETS` with the practice Python environment. It checks each download’s hash, scores the original camera frames, matches the organizer’s receipts, recalculates CPU and reply times, and compares the standard games and save records. Each host’s pairs archive contains a separate compressed recording for every configured pair. The film shows Ubuntu pair 79-2, the first pair in the registered order with a recovered turn. [Experimental release](https://github.com/lucronn/sdcp/releases/tag/prepared-game-rules) · [Selected practice release](https://github.com/lucronn/sdcp/releases/tag/pictured-warehouse-movement) · [Native workflow](https://github.com/lucronn/sdcp/actions/runs/51890354320) · [Film receipt](film.json)
 
 The Mac warehouse runs used the existing isolated practice kit. A rebuild from the full 102-file organizer distribution matched every game asset, runtime module, viewport and control definition they used. The three ordinary fixtures had different registry defaults for game length and an extra comment in the full distribution. The command explicitly set all eight local games to 30 seconds and the organizer recorded that duration for each. [Per-file check](mac-kit.json)

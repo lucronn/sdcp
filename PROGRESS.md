@@ -8,6 +8,8 @@ My contest player used to load its rule reader after the clock started. I moved 
 
 On a separate warehouse both players finished in 6.4 seconds with 31 presses. Their pictures and routes diverged at the fourth keypress. On the four standard games all 596 inputs and decision pictures matched the selected practice download on both Ubuntu and Mac. [Standard games and notebook save checks](benchmarks/crate-pushing/walking-cost/alternate-pushes/startup/ubuntu-stock.json) · [Issue 244](https://github.com/lucronn/sdcp/issues/244)
 
+I replayed 32 episodes in both orders. Every one of the 12,836 decisions matched the same planner before its startup change. On the original warehouse, the planner won in **23 presses**, one fewer than the selected contest download. [All decisions and both live results](benchmarks/crate-pushing/walking-cost/alternate-pushes/startup/compatibility.json)
+
 ## Fewer steps to park four crates
 
 Walking around a crate costs just as much as pushing it. I changed the warehouse player to count both. On four fresh puzzles it used **144 arrow presses**, down from **156**. On the clearest board it took two crates along different paths, made the same 17 pushes and cut the walk from 33 steps to 25. It won in **8.8 seconds**, down from **10.4**. [Watch both players](media/practice-demos/warehouse-footsteps/fewer-steps.mp4) · [See the original cameras](https://github.com/lucronn/sdcp/releases/tag/warehouse-footsteps)
