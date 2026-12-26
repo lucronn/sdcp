@@ -1,0 +1,5 @@
+# Rehearse the selected notebook after Kaggle saves it
+
+Freeze the selected `maze-last-point-pickup` notebook, SHA-256 `c008d94cdb399af7e210e031a08285644abb576fd64cd966df3de11a618fd246`. Save it privately on Kaggle CPU with the competition input attached and Internet disabled. Pull the exact version number returned by the platform. Compare every cell and require the six compiled helpers and the placeholder Parquet. [Frozen package](../package.json)
+
+Use the ordinary organizer to play the bytes Kaggle returns. Compare them to the selected release's original Mac runs. Require the four-game 30-second circuit to finish with 149 decisions per game, all 596 input choices and decision JPEGs matching. On the 200-second November 12 game, require all 999 inputs and JPEGs, a peak of 192, one charge and a right arrow at frame 3832, its organizer acknowledgment, and six charge at frame 3840. Report any acknowledgment timing differences separately. Keep each first actual run. The competition submission list and leaderboard are separate from these practice measurements. [Four-game control](../mac-stock.json) · [Original 200-second control](../selected-entry.json)

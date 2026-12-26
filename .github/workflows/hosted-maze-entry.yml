@@ -1,0 +1,54 @@
+name: Play the exact notebook returned by Kaggle
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  practice:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [stock, maze]
+    env:
+      STUDY: benchmarks/maze-reserves/visible-charge/last-point/kaggle
+      GH_TOKEN: ${{ github.token }}
+      GGA_PER_GAME_CAP_S: '900'
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /benchmarks/**/*.py
+            /benchmarks/submission-output/public-roster/hosted-linux/inputs.json
+            /benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
+            /benchmarks/maze-reserves/visible-charge/last-point/*.json
+            /benchmarks/maze-reserves/visible-charge/last-point/kaggle/hosted.json
+            /benchmarks/maze-reserves/visible-charge/last-point/kaggle/hosted-placeholder.parquet
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install the pinned practice environment
+        run: |
+          python -m pip install -r benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
+          python -m playwright install chromium
+          if ! pkg-config --exists libjpeg; then sudo apt-get install -y libjpeg-dev; fi
+          zstd --version
+      - name: Recreate the hosted bytes and play the first clock
+        env:
+          CASE: ${{ matrix.case }}
+        run: python -u "$STUDY/ubuntu.py" "$RUNNER_TEMP/rehearse" "$CASE"
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: hosted-maze-entry-${{ matrix.case }}
+          path: |
+            ${{ runner.temp }}/rehearse/evidence/
+            ${{ runner.temp }}/rehearse/play/maze/decisions.zst
+            ${{ runner.temp }}/rehearse/play/maze/turns.jsonl
+            ${{ runner.temp }}/rehearse/play/maze/practice.json
+            ${{ runner.temp }}/rehearse/play/maze/gga_run_details.json
+            ${{ runner.temp }}/rehearse/play/maze/submission.parquet
+            ${{ runner.temp }}/rehearse/play/stock/records/current/
+          if-no-files-found: error
