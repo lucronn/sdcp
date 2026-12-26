@@ -1,0 +1,52 @@
+--- a/agent.py
++++ b/agent.py
+@@ -6158,0 +6159,4 @@
++def square_sample(image):
++    return image.resize((image.width // 2, max(1, image.height // 2)), Image.Resampling.BOX)
++
++
+@@ -6160 +6164,4 @@
+-    small = image.resize((image.width // 2, max(1, image.height // 2)), Image.Resampling.BOX)
++    return sampled_square_faces(square_sample(image), divisor, tolerance)
++
++
++def sampled_square_faces(small, divisor, tolerance=9):
+@@ -6168,2 +6175,8 @@
+-        rgb = palette[color]
+-        nearby = [255 if max(abs(a - b) for a, b in zip(other, rgb)) <= tolerance else 0 for other in palette]
++        red, green, blue = palette[color]
++        r0, r1 = red - tolerance, red + tolerance
++        g0, g1 = green - tolerance, green + tolerance
++        b0, b1 = blue - tolerance, blue + tolerance
++        nearby = [
++            255 if r0 <= r <= r1 and g0 <= g <= g1 and b0 <= b <= b1 else 0
++            for r, g, b in palette
++        ]
+@@ -6183,2 +6196,20 @@
+-def sliding_geometry(image):
+-    squares = square_faces(image, 4)
++@dataclass
++class PreviousGridSearch:
++    sample: tuple | None = None
++    geometry: tuple | None = None
++
++
++def sliding_geometry(image, previous=None):
++    small = square_sample(image)
++    sample = None
++    if previous is not None and small.mode == 'RGB' and small.width * small.height * 3 <= 256 * 1024:
++        sample = (small.size, small.tobytes())
++        if sample == previous.sample:
++            return previous.geometry
++    geometry = grid_from_square_faces(sampled_square_faces(small, 4))
++    if previous is not None:
++        previous.sample, previous.geometry = sample, geometry
++    return geometry
++
++
++def grid_from_square_faces(squares):
+@@ -6489,0 +6521 @@
++        self.grid_search = PreviousGridSearch()
+@@ -6501 +6533 @@
+-            self.geometry = sliding_geometry(image)
++            self.geometry = sliding_geometry(image, self.grid_search)
