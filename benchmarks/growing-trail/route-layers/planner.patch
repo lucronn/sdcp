@@ -1,0 +1,82 @@
+--- a/growing_trail.py
++++ b/growing_trail.py
+@@ -1,8 +1,9 @@
+ """Follow a moving chain of cells using the supplied rules and game pictures."""
+
+ from collections import deque
+ from dataclasses import dataclass
++from functools import lru_cache
+ from io import BytesIO
+ import re
+
+ import numpy as np
+@@ -179,27 +180,51 @@
+         return x % w, y % h
+     return (x, y) if 0 <= x < w and 0 <= y < h else None
+
+
++@lru_cache(maxsize=16)
++def board_masks(width, height):
++    board = (1 << (width * height)) - 1
++    left = board // ((1 << width) - 1)
++    return board, left, left << (width - 1)
++
++
+ def route(head, heading, body, food, size, wrap):
+-    # Prefer continuing straight when routes are equally short. Occupied cells
+-    # stay blocked until a subsequent picture shows that the tail has left.
+-    order = (heading, (heading + 1) % 4, (heading - 1) % 4, (heading + 2) % 4)
+-    queue = deque([(head, None)])
+-    seen = set(body)
+-    while queue:
+-        cell, first = queue.popleft()
+-        for direction in order:
+-            if first is None and direction == (heading + 2) % 4:
+-                continue
+-            step = neighbor(cell, direction, size, wrap)
+-            if step is None or step in seen:
+-                continue
+-            initial = direction if first is None else first
+-            if step == food:
+-                return initial
+-            seen.add(step)
+-            queue.append((step, initial))
++    width, height = size
++    if food in body or not (0 <= food[0] < width and 0 <= food[1] < height):
++        return None
++
++    # The first layer to reach a legal neighbor gives the shortest food route.
++    # On a tie, keep the same straight, clockwise, counterclockwise preference.
++    moves = []
++    targets = 0
++    for direction in (heading, (heading + 1) % 4, (heading - 1) % 4):
++        step = neighbor(head, direction, size, wrap)
++        if step is not None and step not in body:
++            bit = 1 << (step[1] * width + step[0])
++            moves.append((bit, direction))
++            targets |= bit
++    if not targets:
++        return None
++
++    board, left, right = board_masks(width, height)
++    layer = 1 << (food[1] * width + food[0])
++    occupied = 0
++    for x, y in body:
++        occupied |= 1 << (y * width + x)
++    available = board & ~(occupied | layer)
++    across = width - 1
++    vertical = width * (height - 1)
++    while layer:
++        if layer & targets:
++            return next(direction for bit, direction in moves if bit & layer)
++        adjacent = ((layer & ~right) << 1) | ((layer & ~left) >> 1)
++        adjacent |= (layer << width) | (layer >> width)
++        if wrap:
++            adjacent |= ((layer & left) << across) | ((layer & right) >> across)
++            adjacent |= (layer << vertical) | (layer >> vertical)
++        layer = adjacent & available
++        available ^= layer
+     return None
+
+
+ def avoid_small_region(start, heading, intended, occupied, size, wrap, needed, vacated=None):
