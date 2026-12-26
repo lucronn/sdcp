@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Fifteen in fewer clicks
+
+My previous player finished this sliding puzzle in **116 clicks and 46.8 seconds**. The new one finished the same shuffle in **44 clicks and 18.0 seconds**. Fifteen lets one click slide a whole row or column. Just combining straight runs in the old route would still take 94 clicks. After the fourth click, the player read the new board and found a 40-click finish. [Watch both notebooks](media/practice-demos/numbered-line-clicks/whole-row.mp4)
+
+The original 40-second run ended before the previous notebook finished the fresh 4×4. I gave both players 80 seconds on that same board for the full comparison in the film. Both reproduced their original click sequences up to the first game's cutoff. On Ubuntu the trial solved all three registered boards in 19.2, 6.2 and 18.0 seconds. [Original games, route comparison and tests](benchmarks/numbered-tiles/line-clicks/) · [Experimental notebook](https://github.com/lucronn/sdcp/releases/tag/whole-line-fifteen)
+
 ## Which way does the empty square move?
 
 I gave both notebooks the same keyboard instructions. The previous download made **zero moves in four games**. The new one solved **all four**. On the 4×4 puzzle, its first Up press moved the empty square down in one game and up in the other. It read the result and used that setting for the rest of the game. [Watch the two settings](media/practice-demos/tile-arrow-direction/opposite-arrows.mp4)
