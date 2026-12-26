@@ -27,8 +27,9 @@ def verify_elf(data, name):
         raise ValueError(f"Expected a little-endian Linux x86-64 shared library: {name}")
 
 
-def collect(package_dir, fetched, dest):
-    package, hosted = verify_save(package_dir, fetched, package_file=HERE.parent / "package.json")
+def collect(package_dir, fetched, dest, *, package_file=HERE.parent / "package.json",
+            release_file=HERE.parent / "candidate.json"):
+    package, hosted = verify_save(package_dir, fetched, package_file=package_file)
     if hosted["version"] != 1:
         raise ValueError("This release receipt requires private version 1")
     helpers = fetched / "helpers"
@@ -53,7 +54,7 @@ def collect(package_dir, fetched, dest):
     blob = out.getvalue()
     asset.write_bytes(blob)
     receipt = {"returned_notebook": hosted["returned_sha256"], "version": hosted["version"],
-               "release": json.loads((HERE.parent / "candidate.json").read_bytes())["release"],
+               "release": json.loads(release_file.read_bytes())["release"],
                "helpers": {name: identity(data) for name, data in payloads.items()}, "asset": {ASSET: identity(blob)}}
     (dest / "readers.json").write_text(json.dumps(receipt, indent=2) + "\n")
     return receipt
@@ -63,5 +64,8 @@ if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
     for name in ("package", "fetched", "destination"):
         parser.add_argument(name, type=Path)
+    parser.add_argument("--package-file", type=Path, default=HERE.parent / "package.json")
+    parser.add_argument("--release-file", type=Path, default=HERE.parent / "candidate.json")
     args = parser.parse_args()
-    print(json.dumps(collect(args.package, args.fetched, args.destination), indent=2))
+    print(json.dumps(collect(args.package, args.fetched, args.destination,
+                             package_file=args.package_file, release_file=args.release_file), indent=2))
