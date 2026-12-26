@@ -19,7 +19,7 @@ An independent search found a 41-move solution from the opening. After both play
 
 The player first learns whether the arrow moves a tile or the empty square from the next picture. Once that picture confirms the convention, it can try a shorter route. The optional native search counts how far tiles need to travel between rows and columns. It explores up to 250,000 board positions and keeps the previous plan unless it verifies a shorter route all the way to the goal. On the known board its first search replaced a plan of 82 remaining slides with 42. [Planner patch](planner.patch) · [Known-board decisions](known-trace.json) · [Unseen-board decisions](unseen-trace.json)
 
-The candidate reproduced all 449 original decisions on each of its two game recordings. With its new library removed, it also reproduced all 449 decisions and 63 arrow presses from the selected player's earlier Linux recording. The rebuilt package passed 941 tests, including all 414 boards within seven slides of the goal. The contest download still points to the previously selected release pending Linux qualification. [Fallback replay](fallback.json) · [Rebuilt package](package.json)
+The candidate reproduced all 449 original decisions on each of its two game recordings. With its new library removed, it also reproduced all 449 decisions and 63 arrow presses from the selected player's earlier Linux recording. The rebuilt package passed 941 tests, including all 414 boards within seven slides of the goal. The later [Linux qualification](linux/) selected the candidate after it saved 12 slides on one unseen board and tied on the other. [Fallback replay](fallback.json) · [Rebuilt package](package.json)
 
 ## Reproduce
 

@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Two unseen sliding puzzles on Linux
+
+On board 368159, both players used **54 slides in 21.8 seconds**. On board 847321, the new player used **51 slides in 20.6 seconds**, down from **63 slides in 25.4 seconds**. [Watch the paired Linux games](media/practice-demos/fifteen-native-linux/two-unseen-boards.mp4)
+
+The Linux control reproduced the earlier **63 versus 43 slides**, finishing in 25.4 and 17.4 seconds. The frozen candidate passed the registered checks and is now the selected practice notebook. [Measurements and reproduction](benchmarks/numbered-tiles/keyboard-shortcuts/native-route-pilot/linux/) · [Issue 282](https://github.com/lucronn/sdcp/issues/282)
+
 ## A faster search for a sliding puzzle
 
 The selected player took **63 slides and 25.6 seconds** on the known board. The candidate finished in **43 slides and 17.6 seconds**. [Watch both games](media/practice-demos/fifteen-native-route/known-board.mp4)
