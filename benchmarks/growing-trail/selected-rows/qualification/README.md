@@ -20,4 +20,6 @@ The first Ubuntu replay job stopped before game one when GitHub returned HTTP 40
 
 ## Reproduce the results
 
+A fresh workspace and the normal practice project both installed the public download. The normal command then played the final letter layout again. All 149 decisions and their pictures matched the qualifying game. [Installation receipt](installed-entry.json) · [Original practice records](installed-entry.tar.gz)
+
 Download the previous and new releases into separate directories. Run `python verify.py PREVIOUS_DIRECTORY NEW_DIRECTORY` with the practice environment. The verifier uses the original control packets, camera pictures, Parquet files and both hosts’ decision logs. For an offline check, pass the pinned original Snake HTML using `--asset PATH`. [Previous download](https://github.com/lucronn/sdcp/releases/tag/prepared-game-rules) · [Selected release and original archives](https://github.com/lucronn/sdcp/releases/tag/snake-selected-camera-rows) · [File checksums](archives.json) · [Issue 249](https://github.com/lucronn/sdcp/issues/249)

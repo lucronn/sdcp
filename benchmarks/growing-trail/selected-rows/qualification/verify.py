@@ -101,4 +101,6 @@ if __name__ == "__main__":
         args.write.write_text(json.dumps(report,indent=2)+"\n")
     else:
         assert report == read(HERE / "qualification.json")
+        from installed import verify_install
+        verify_install(HERE / "installed-entry.tar.gz",args.candidate / "snake-control-circuit.tar.gz",read(HERE / "installed-entry.json"))
     print(report)
