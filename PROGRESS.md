@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## When the Down key moves you up
+
+I reversed the arrow keys without changing the puzzle or its instructions. The game acknowledged **148 Up presses** from the released player without the character moving. The revision tried Down, saw the character move up and parked all four crates in **5.8 seconds**. It solved a different warehouse with both axes reversed in **12 seconds**. [Watch the side-by-side](media/practice-demos/pictured-warehouse-movement/reversed-arrows.mp4)
+
+The released player won **1 of 4** fresh practice games on Mac and **1 of 4** on Ubuntu. The revision won **4 of 4** on each. In a separate replay, SDCP watched 16 × 16 pixels under the character. It reported the first change at **0.80 seconds** and returned zero image bytes. [Game measurements and code](benchmarks/crate-pushing/pictured-movement/) · [Desktop receipts](benchmarks/crate-pushing/pictured-movement/desktop.json) · [Issue 241](https://github.com/lucronn/sdcp/issues/241)
+
 ## After 2048 says you won
 
 The game stopped moving at 17 seconds. My previous player searched for the board **365 times** on the same victory picture. The revision needed **one search**. Player CPU during that stretch fell from **5.85 to 3.27 seconds**. Before that screen it went from 1.17 to 1.15 seconds. All 1,344 decisions matched on five recordings. On the two held-out recordings CPU fell 1.26% and 1.36%. The revision missed the requirement for 5% on a held-out recording. The candidate remains experimental. [Watch the searches](media/practice-demos/exact-grid-search/after-the-win.mp4) · [Timing and fresh game scores](benchmarks/animated-number-merge/identical-grid-observations/) · [Issue 240](https://github.com/lucronn/sdcp/issues/240)

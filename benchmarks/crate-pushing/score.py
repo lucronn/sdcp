@@ -214,11 +214,16 @@ def reconcile_keys(rows, images, picture, win):
     )
 
 
-def audit(run, *, seconds=60, confirm_win_text=None):
+def audit(run, *, seconds=60, confirm_win_text=None, arrow_directions=None, include_history=False):
     if type(seconds) is not int or seconds < 1:
         raise ValueError("The practice duration must be a positive whole number of seconds")
     read = lambda name: json.loads((run / name).read_bytes())
     rows = list(map(json.loads, (run / "turns.jsonl").read_bytes().splitlines()))
+    issued_keys = Counter(r["key"] for r in rows if r["tool"] == "press_key")
+    if arrow_directions is not None:
+        # The external referee expresses physical keys in pictured-board coordinates.
+        # Keep issued_keys and the archived organizer receipts in physical coordinates.
+        rows = [dict(r, key=arrow_directions[r["key"]]) if r["tool"] == "press_key" else r for r in rows]
     packets = read("pictures.json")
     practice = read("practice.json")
     official = read("gga_run_details.json")["per_game_results"][0]
@@ -227,8 +232,9 @@ def audit(run, *, seconds=60, confirm_win_text=None):
         == len(packets)
         == practice["steps"]
         == official["cadence_stats"]["replies"]
-        == seconds * 5 - 1
     )
+    if not include_history:
+        assert len(rows) == seconds * 5 - 1
     assert (
         not practice["agent_errors"]
         and not official["action_errors"]
@@ -245,19 +251,35 @@ def audit(run, *, seconds=60, confirm_win_text=None):
     )
     assert not {"game_id", "title", "genre"}.intersection(packets[0]["info"])
     images = {}
+    if include_history:
+        camera = (run / "camera-requests.jsonl").read_bytes().splitlines()
+        for context, row in zip(map(json.loads, camera), rows, strict=True):
+            assert context["frame"] == row["frame"]
+            for elapsed, key in context["history"]:
+                tick = round(elapsed * 20)
+                assert abs(tick - elapsed * 20) < 1e-5 and 0 < tick <= row["frame"]
+                assert images.setdefault(tick, key) == key
+    receipts = {r["frame"]:following["previous"] for r, following in zip(rows, rows[1:])}
     for i, (r, p) in enumerate(zip(rows, packets, strict=True)):
-        frame = 4 * (i + 1)
+        frame = r["frame"]
+        if include_history:
+            assert frame % 4 == 0 and (not i or rows[i-1]["frame"] < frame)
+        else:
+            assert frame == 4 * (i + 1)
         assert r["frame"] == p["frame"] == frame and r["image_sha256"] == p["image"]
         assert [round(stamp * 20) for stamp, key in p["recent"]] == list(
             range(frame - 3, frame + 1)
         )
-        images.update((round(stamp * 20), key) for stamp, key in p["recent"])
+        for stamp, key in p["recent"]:
+            assert images.setdefault(round(stamp * 20), key) == key
         assert images[frame] == p["image"]
         if i:
             a = r["previous"]
             assert a["ok"] and a["tool"] == rows[i - 1]["tool"] and a["frame"] == frame
-            assert frame - 4 < a["run_frame"] <= a["received_frame"] <= frame
+            assert rows[i-1]["frame"] < a["run_frame"] <= a["received_frame"] <= frame
             assert not any(a.get(k) for k in ("error", "dropped", "replaced", "notice"))
+
+    assert set(images) == set(range(1, seconds * 20 - 3))
 
     @lru_cache(maxsize=1024)
     def picture(key):
@@ -276,7 +298,7 @@ def audit(run, *, seconds=60, confirm_win_text=None):
                 ]
                 final = recent[-1]
                 request = final["frame"]
-                reply = rows[request // 4]["previous"]
+                reply = receipts[request]
                 assert (
                     reply["tool"] == "press_key"
                     and request < reply["run_frame"] <= tick
@@ -327,9 +349,9 @@ def audit(run, *, seconds=60, confirm_win_text=None):
         )
         if changed:
             if previous is not None:
-                request = 4 * ((tick - 1) // 4)
-                row = rows[request // 4 - 1]
-                following = rows[request // 4]["previous"]
+                row = next(r for r in reversed(rows) if r["frame"] < tick)
+                request = row["frame"]
+                following = receipts[request]
                 assert (
                     row["frame"] == request
                     and row["tool"] == "press_key"
@@ -382,7 +404,7 @@ def audit(run, *, seconds=60, confirm_win_text=None):
         viewport=[packets[0]["info"][k] for k in ("width", "height")],
         replies=len(rows),
         frames=len(images),
-        keys=dict(Counter(r["key"] for r in rows if r["tool"] == "press_key")),
+        keys=dict(issued_keys),
         levels=levels,
         transitions=transitions,
         win=win,
