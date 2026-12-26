@@ -1,0 +1,41 @@
+name: Fly the independent pipe course
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  practice:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /benchmarks/**/*.py
+            /benchmarks/flapping-gaps/
+            /benchmarks/submission-output/public-roster/hosted-linux/inputs.json
+            /benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install organizer dependencies and Chromium
+        run: |
+          python -m pip install -r benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
+          python -m playwright install chromium
+          if ! pkg-config --exists libjpeg; then sudo apt-get update -qq && sudo apt-get install -y libjpeg-dev; fi
+      - name: Build the frozen notebook and play both sides
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: python -u benchmarks/flapping-gaps/court-and-opening/native.py "$RUNNER_TEMP/flight"
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: linux-flight
+          path: |
+            ${{ runner.temp }}/flight/candidate/installed-tests.txt
+            ${{ runner.temp }}/flight/observed/
+            ${{ runner.temp }}/flight/linux-flight.tar.gz
+          if-no-files-found: warn
+          compression-level: 0
