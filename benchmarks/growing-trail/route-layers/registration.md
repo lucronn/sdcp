@@ -1,0 +1,8 @@
+# Searching the photographed Snake board a layer at a time
+
+The comparison starts with the released `scoped-snake-turns` practice notebook (`272a094ceefbd628b685ee839c1261f71a1342b5e5e4f0003e5f93578d05606d`). Its Snake player currently expands one square at a time. The alternative expands whole distance layers. A tie must produce the same turn, including at a wrapping edge. The game sees the same picture reader, timing, safety checks and controls.
+
+* Compare the route result with the frozen original on every occupancy mask, head, heading and food coordinate of a 3 × 3 board, with and without wrapping and the head occupied. Check narrow, non-square and larger boards separately.
+* Use the original ten-minute [wide](../vacated/trial-wide.tar.xz) and [tall](../vacated/trial-holdout.tar.xz) cameras. Count and compare every decision with the saved actions. Measure route CPU independently from the complete player step. Run three alternating pairs per recording per host on Mac and Ubuntu. Report every sample, median CPU and same decisions. Targets are at least **2× faster route search** and **5% less complete player CPU** on both recordings on each host.
+* On a new seed salt `trail-route-layers-2026-12-26`, run the corrected preceding notebook and the candidate for 30 game seconds each on both the ordinary-arrow board and the board with letter instructions in sentences. Compare the recorded food pickups, resets, all actual replies, and all delivered frames between versions within each layout. Retain failures and missing turns. Use the pinned external game and the organizer's actual practice gateway.
+* Keep the previous public selection while measuring this experimental notebook. Publish a result even if a performance target fails.
