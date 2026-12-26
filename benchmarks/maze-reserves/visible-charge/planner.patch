@@ -1,0 +1,79 @@
+--- a/agent.py
++++ b/agent.py
+@@ -2276,6 +2276,37 @@
+         if charge > steps and (2 * steps + 1) * grid <= frame_budget:
+             return True
+     return False
++
++
++def pictured_battery_step(obs, cells, hud, player, proposed, failed_route_pickup):
++    """Save an otherwise empty step when the current picture shows a reachable supply."""
++    charge = hud.get('battery')
++    if proposed not in DUNGEON_KEYS or (charge != 1 and failed_route_pickup is None):
++        return None
++    info = getattr(obs, 'info', None) or {}
++    frame = getattr(obs, 'frame', None)
++    receipt = getattr(obs, 'last_action', None) or {}
++    if ((info.get('width'), info.get('height'), info.get('fps'), info.get('grid_frames')) != (1600, 1000, 20, 4)
++            or type(frame) is not int or frame < 8 or frame % 4
++            or abs(obs.elapsed_s - frame / 20) > .00001 or receipt.get('ok') is not True
++            or receipt.get('frame') != frame or receipt.get('tool') not in ('skip', 'press_key')
++            or type(receipt.get('run_frame')) is not int or not frame - 4 < receipt['run_frame'] <= frame
++            or any(receipt.get(k) for k in ('dropped', 'error', 'notice', 'replaced', 'refused'))):
++        return None
++    floor, food = hud.get('floor'), hud.get('nutrients')
++    if (not all(type(v) is int and v > 0 for v in (floor, food, charge))
++            or charge > 24 or hud.get('score') != floor * food or not TerminalMazeExit.valid_board(cells)
++            or cells[player] != '@'):
++        return None
++    neighbors = dungeon_passages(tuple(c == '#' for c in cells))[player]
++    if not any(key == proposed and cells[dest] == '.' for dest, key in neighbors):
++        return None
++    pickups = [key for dest, key in neighbors if cells[dest] == 'b']
++    if failed_route_pickup in pickups:
++        return failed_route_pickup
++    if charge == 1 and len(pickups) == 1:
++        return pickups[0]
++    return None
+ 
+ 
+ def deadline_stair_step(info, cells, player, stairs, hud, proposed):
+@@ -3588,6 +3619,7 @@
+         self.observe_run(cells, hud, board_visible)
+         base = self.setting, self.use_charge_route
+         previous = self.room_memory.override
++        prior_frame = self.room_memory.frame
+         self.room_memory.observe(cells, hud, obs, base, board_visible)
+         self.room_memory.crossings.observe(self.room_memory.visit,cells,hud,obs,board_visible,self.room_memory.recall_target)
+         self.flower_visits.observe(self.room_memory.visit, cells, hud, board_visible)
+@@ -3665,11 +3697,14 @@
+                 key = turn
+                 self.wall_turn = visible, now
+         charge = hud.get('battery')
++        failed_route_pickup = None
+         if charge is not None and 0 < charge <= 24 and self.active_charge_route:
+             batteries = tuple(i for i, c in enumerate(cells) if c == 'b')
+             if len(batteries) <= 5:
+                 walls = tuple(c == '#' for c in cells)
+                 remaining, first, refill = dungeon_charge_plan(walls, batteries, player, stairs, charge)
++                if remaining < 0:
++                    failed_route_pickup = refill
+                 if remaining <= 14:
+                     # A barely affordable exit can still strand the player on the next floor.
+                     # Spend a turn on a flower only when its short intercept has enough support.
+@@ -3709,6 +3744,15 @@
+         if finish_key != key:
+             key = finish_key
+             corridor_allowed = False
++        elif (key and (charge == 1 or failed_route_pickup) and type(prior_frame) is int
++                and getattr(obs, 'frame', None) == prior_frame + 4
++                and type(info.get('remaining_s')) in (int, float) and info['remaining_s'] > 5
++                and budget_move is None and recalled is None and crossing_key is None
++                and cells == self.last_scene[0]):
++            pickup_key = pictured_battery_step(obs, cells, hud, player, key, failed_route_pickup)
++            if pickup_key:
++                key = pickup_key
++                corridor_allowed = False
+         if key and food is not None and floor is not None:
+             offset = {'ArrowUp': -DUNGEON_WIDTH, 'ArrowDown': DUNGEON_WIDTH,
+                       'ArrowLeft': -1, 'ArrowRight': 1}.get(key)
