@@ -1,0 +1,12 @@
+--- a/agent.py
++++ b/agent.py
+@@ -7221,5 +7221,9 @@
+     def __init__(self):
+         Image.preinit()
++        # Load rule modules and compile their patterns before the organizer starts the clock.
++        # The real episode starts with a fresh reader and its own brief.
++        if np is not None:
++            UnfamiliarGame().configure("", "")
+         self.dungeon = DungeonNavigator()
+         self.cave = CaveManager()
+         self.unfamiliar = UnfamiliarGame()

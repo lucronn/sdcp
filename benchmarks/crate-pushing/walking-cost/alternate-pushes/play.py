@@ -17,12 +17,13 @@ FILES = ("turns.jsonl", "pictures", "pictures.json", "camera-requests.jsonl", "p
          "submission.parquet", "gga_run_details.json")
 
 
-def play(root, kit, previous, candidate, case):
+def play(root, kit, previous, candidate, case, *, pins=None, order=None):
     root.mkdir(exist_ok=True, parents=True)
     gamekit = root / ("kit-" + case)
     packages = {"previous":previous, "candidate":candidate}
-    parent = json.loads((CRATES/"pictured-movement/release.json").read_bytes())
-    trial = json.loads((HERE/"builds.json").read_bytes())
+    if pins is None:
+        pins = {"previous": json.loads((CRATES/"pictured-movement/release.json").read_bytes())["notebook"],
+                "candidate": json.loads((HERE/"builds.json").read_bytes())["notebook"]}
     if case == "mirrored":
         shutil.copytree(kit, gamekit, ignore=shutil.ignore_patterns("assets", ".git", "__pycache__"))
         run_path(str(CRATES/"pictured-movement/play.py"))["install"](gamekit, "both")
@@ -31,13 +32,15 @@ def play(root, kit, previous, candidate, case):
         stage = run_path(str(CRATES/"wall-scanlines/games.py"))["stage"]
         stage(kit, gamekit, int(case), [1050,880])
         game = "warehouse"
-    roles = list(packages)
-    if CASES.index(case) % 2:
+    roles = list(order) if order is not None else list(packages)
+    if order is None and CASES.index(case) % 2:
         roles.reverse()
+    if sorted(roles) != sorted(packages):
+        raise ValueError("Each notebook must play exactly once")
     for role in roles:
         package = packages[role]
         book = package/"sdcp-contest.ipynb"
-        assert sha256(book.read_bytes()).hexdigest() == (parent if role=="previous" else trial)["notebook"]
+        assert sha256(book.read_bytes()).hexdigest() == pins[role]
         source = package/"installed" if (package/"installed").is_dir() else package/"source"
         out = root/f"{case}-{role}"
         command = [sys.executable, BENCH/"unfamiliar-paddle/play.py", source, gamekit, book, out, game,
