@@ -1,0 +1,45 @@
+name: Compare warehouse routes by total movement
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        case: ['37','58','79','100','mirrored']
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /benchmarks/crate-pushing/walking-cost/alternate-pushes/
+            /benchmarks/crate-pushing/walking-cost/transfer.py
+            /benchmarks/crate-pushing/walking-cost/openings/boxoban-test.txt.gz
+            /benchmarks/crate-pushing/wall-scanlines/games.py
+            /benchmarks/crate-pushing/pictured-movement/play.py
+            /benchmarks/crate-pushing/pictured-movement/release.json
+            /benchmarks/crate-pushing/goal-check/board-0-source.tar.gz
+            /benchmarks/crate-pushing/goal-check/fixture-0.json
+            /benchmarks/submission-output/public-roster/
+            /benchmarks/four-in-a-row/build.py
+            /benchmarks/unfamiliar-paddle/play.py
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install the practice environment
+        run: |
+          python -m pip install -r benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
+          if ! pkg-config --exists libjpeg; then sudo apt-get update -qq && sudo apt-get install -y libjpeg-dev; fi
+          python -m playwright install chromium
+      - name: Play both frozen notebooks
+        env:
+          CASE: ${{ matrix.case }}
+        run: python -u benchmarks/crate-pushing/walking-cost/alternate-pushes/play.py "$RUNNER_TEMP/races" "$CASE"
+      - uses: actions/upload-artifact@v6
+        with:
+          name: warehouse-${{ matrix.case }}
+          path: ${{ runner.temp }}/races/*.tar.gz
+          if-no-files-found: error

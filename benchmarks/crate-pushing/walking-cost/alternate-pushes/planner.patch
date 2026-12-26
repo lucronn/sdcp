@@ -1,0 +1,79 @@
+--- a/crate_puzzle.py
++++ b/crate_puzzle.py
+@@ -296,6 +296,66 @@
+             (steps + 2 * estimate, estimate, next(self.ids), steps, key, player),
+         )
+ 
++    def fewer_footsteps(self, route, budget=320):
++        """Try other pushes, retaining a complete route as an upper bound on arrow presses."""
++        if not (2 <= len(self.goals) <= 6 and len(self.floor) <= 100 and 2 <= len(route) <= 40):
++            return route
++
++        # A different approach can rejoin a solved suffix from any position
++        # that can reach the standing square for its first push.
++        boxes, player = self.board.boxes, self.board.player
++        incumbent_cost = 0
++        joins = {}
++        for index, (box, delta) in enumerate(route):
++            standing = box - delta
++            distances = walk(self.floor, boxes, player, self.deltas, distances=True)
++            incumbent_cost += distances[standing]
++            joins.setdefault(boxes, []).append((standing, index, incumbent_cost))
++            incumbent_cost += 1
++            boxes, player = boxes - {box} | {box + delta}, box
++
++        best_route, best_cost = route, incumbent_cost
++        start = self.board.boxes, self.board.player
++        cheapest = {start: 0}
++        queue = [(0, 0, 0, start, ())]
++        order = count(1)
++        goal_mask = (1 << len(self.goals)) - 1
++        for _ in range(min(400, budget)):
++            if not queue:
++                break
++            _, cost, _, (boxes, player), prefix = heappop(queue)
++            if cost != cheapest[boxes, player] or cost >= best_cost:
++                continue
++            distances = walk(self.floor, boxes, player, self.deltas, distances=True)
++            for standing, index, spent in joins.get(boxes, ()):
++                if standing in distances:
++                    total = cost + distances[standing] + incumbent_cost - spent
++                    if total < best_cost:
++                        best_cost = total
++                        best_route = list(prefix) + route[index:]
++
++            for box in sorted(boxes):
++                for delta in self.deltas:
++                    destination, standing = box + delta, box - delta
++                    if destination not in self.viable or destination in boxes or standing not in distances:
++                        continue
++                    next_cost = cost + distances[standing] + 1
++                    moved = boxes - {box} | {destination}
++                    key = moved, box
++                    if next_cost >= min(best_cost, cheapest.get(key, best_cost)):
++                        continue
++                    remaining = self.assign(tuple(sorted(moved)), goal_mask)
++                    if next_cost + remaining >= best_cost:
++                        continue
++                    path = prefix + ((box, delta),)
++                    if moved == self.goals:
++                        best_route, best_cost = list(path), next_cost
++                        continue
++                    cheapest[key] = next_cost
++                    # Weight only the exploration order. Pruning uses the lower bound.
++                    heappush(queue, (next_cost + 3 * remaining, next_cost, next(order), key, path))
++        return best_route
++
+     def advance(self, budget=24):
+         expansions = min(budget, max(1, 8000 // (len(self.floor) * len(self.goals))))
+         for _ in range(expansions):
+@@ -311,7 +371,8 @@
+                 while self.parent[key][0] is not None:
+                     key, push = self.parent[key]
+                     route.append(push)
+-                return shorter_walks(self.board, list(reversed(route)))
++                incumbent = shorter_walks(self.board, list(reversed(route)))
++                return self.fewer_footsteps(incumbent)
+             reachable = walk(self.floor, boxes, player, self.deltas)
+             for box in sorted(boxes):
+                 for d in self.deltas:

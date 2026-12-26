@@ -1,0 +1,7 @@
+# Count the walk to the next push
+
+The public warehouse player minimizes pushes first and then reorders the same crate paths. Test a player that can choose different push paths when walking to them costs fewer arrow presses. Count one turn for a walk and one for a push. Preserve the existing complete route whenever the added bounded search cannot find a strictly cheaper finish.
+
+Use the ten archived opening photographs for Boxoban levels 3–12 in development. Before opening the evaluation games, freeze the candidate notebook. Play levels 37, 58, 79 and 100 with ordinary arrows, at 1050 × 880, in the original practice organizer for 30 simulated seconds per player. Alternate which notebook runs first. Both players receive identical seeds, pictures at the start and generic instructions. A valid pair has 149 replies and 596 frames per player, no input losses, and photographed legal final pushes followed by a persistent win. Report each result and any incomplete games. A single paired repeat is allowed only for an incomplete organizer clock. Also repeat the board with both arrow axes reversed to guard the prior release's capability.
+
+Count a gameplay gain when all four fresh games are won by both players, total keypresses and time to win decrease, at least two fresh boards finish earlier, and no board needs more keys. Report the added planning CPU and organizer reply latency. Planning may explore at most 400 further push states on an eligible board and must keep the complete fallback. These comparisons measure public practice.
