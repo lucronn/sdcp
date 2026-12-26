@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## One notebook plays Dinosaur and Fifteen
+
+The new practice download cleared **70 cactus groups** and solved a **55-move sliding puzzle** without restarting between games. The previous download managed 44 groups and needed 57 slides on the same course and puzzle. Reversing the order reproduced both results on Mac and Ubuntu. [Watch both games in 24 seconds](media/practice-demos/runner-and-fifteen/two-games.mp4) · [Original game records and results](benchmarks/submission-output/runner-and-fifteen/)
+
+Kaggle built the combined notebook. Its downloaded copy matched the previous release on **all 596 decisions and pictures** from the four public starter openings. [Download the notebook](https://github.com/lucronn/sdcp/releases/download/runner-and-fifteen/sdcp-contest.ipynb) · [Issue 288](https://github.com/lucronn/sdcp/issues/288)
+
 ## The runner jumps before it lands
 
 On the same Dinosaur course, the released player waited for its feet to touch the ground. The revision saw it descending and queued the next jump **0.20 seconds earlier**. It cleared **70 cactus groups instead of 44** and ran **32.55 seconds longer**. [Watch the identical picture and the two decisions](media/practice-demos/runner-full-landing/next-jump.mp4) · [See the game’s final scores](benchmarks/dinosaur-runner/approach-timing/first-collision-huds.png)
