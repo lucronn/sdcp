@@ -1,0 +1,5 @@
+# One contest notebook for Dinosaur and Fifteen
+
+The current practice download predates two measured changes. Build a single entrant from the frozen [runner source](../../dinosaur-runner/approach-timing/) and [puzzle source](../../numbered-tiles/keyboard-shortcuts/confirmed-route/). Applying the patches in either order must produce the same sources and notebook. Require all installed tests, all seven compiled helpers, and agreement on every action from the six original practice recordings.
+
+Use the unmodified public organizer. Give the original runner and the 4×4 puzzle shuffled with 462817 one 90-second episode each, without identifying labels. One notebook listener must survive both games. Test the opposite order with the notebook downloaded after an ordinary private Kaggle save. Require 70 visible obstacle clearances, the runner’s first collision at 85.35 seconds, and the puzzle solved in 55 legal slides. Every decision and subsequent input receipt must be present. Qualify the four starter openings, the returned code cells and native helpers, and the normal fresh registry download before changing the public practice link.
