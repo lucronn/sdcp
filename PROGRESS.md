@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## After 2048 says you won
+
+The game stopped moving at 17 seconds. My previous player searched for the board **365 times** on the same victory picture. The revision needed **one search**. Player CPU during that stretch fell from **5.85 to 3.27 seconds**. Before that screen it went from 1.17 to 1.15 seconds. All 1,344 decisions matched on five recordings. On the two held-out recordings CPU fell 1.26% and 1.36%. The revision missed the requirement for 5% on a held-out recording. The candidate remains experimental. [Watch the searches](media/practice-demos/exact-grid-search/after-the-win.mp4) · [Timing and fresh game scores](benchmarks/animated-number-merge/identical-grid-observations/) · [Issue 240](https://github.com/lucronn/sdcp/issues/240)
+
 ## Reading the same 2048 tile once
 
 The contest player now checks whether it has already read a tile with exactly the same pixels. On a 30-second 2048 recording, that cut digit reads from **2,305 to 574**. Both players made the same **1,046 decisions** across three recordings. The whole player used **2.7–2.9% less CPU on Ubuntu**. Scores tied in both fresh Ubuntu games. I set a 5% target for promoting the revision, so it stays experimental. [Watch which tiles needed another read](media/practice-demos/repeated-merge-faces/which-tiles-need-reading.mp4) · [All CPU timings and eight fresh games](benchmarks/animated-number-merge/repeated-faces/) · [Issue 239](https://github.com/lucronn/sdcp/issues/239)
