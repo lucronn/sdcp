@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Playing with the image reader Kaggle built
+
+Kaggle saved the selected notebook and built its six libraries. I took those files to a fresh Ubuntu machine and replayed the same 200-second maze. The player made **999 of 999 matching moves**. At 43.8 seconds it checked one square in the original picture and found the stairs. All **94 square images** matched the originals byte for byte. The player read the full-resolution picture **58 times**. [Watch the original stairs decision](media/practice-demos/maze-camera-resolution/one-square.mp4) · [Linux measurement](benchmarks/maze-reserves/visible-charge/last-point/reduced-camera/kaggle/linux.json)
+
+I also ran the notebook Kaggle returned through all four public games on Mac. All **596 pictures and moves** matched the selected release. The organizer received and executed all **592 acknowledged moves** on the same frames. Kaggle’s private save produced the usual placeholder. [Four-game comparison](benchmarks/maze-reserves/visible-charge/last-point/reduced-camera/kaggle/mac-stock.json) · [Reproduce both tests](benchmarks/maze-reserves/visible-charge/last-point/reduced-camera/kaggle/) · [Native replay](https://github.com/lucronn/sdcp/actions/runs/51958834472) · [Issue 269](https://github.com/lucronn/sdcp/issues/269)
+
 ## Recognizing a maze after the wall appears
 
 A yellow animation covered one wall in the first picture of floor 4. Six tenths of a second later, the brick was visible. On the next visit, the selected notebook treated it as a different room. The trial recognized the room, turned up, and collected two nutrients the selected player missed. [Watch the two actual turns](media/practice-demos/maze-uncovered-wall/remember-the-wall.mp4)
