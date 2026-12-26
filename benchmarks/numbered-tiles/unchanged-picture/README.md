@@ -28,6 +28,10 @@ Kaggle completed a private version 1 save, returned all 27 source cells and buil
 
 ## Reproduce
 
+The organizer's median live reply time over each full game fell on both boards on both hosts. Up to the solution, three pairs had a lower median. On the Mac tile-arrow board it rose from 3.28 to 3.77 ms. These are elapsed times from one live game per notebook and board. The CPU table above uses six paired replay samples per host. [Live reply times by phase](relay.json) · [Recount from the release cameras](relay.py)
+
+### Run the checks
+
 The [Ubuntu workflow](../../../.github/workflows/repeated-puzzle-picture.yml) runs [native.py](native.py) on a fresh x86-64 host. It fetches the pinned parent, original camera and independent game assets, rebuilds both notebook packages, and runs all paired timings and fresh games. Each timing sample includes the complete participant step. Request reconstruction and picture verification happen before the timer starts.
 
 To rerun the timing separately, use the Python environment and directories produced by that workflow. The previous and revised participant folders must include their seven native helpers. The JSON contains every CPU and elapsed-time sample, phase boundary, matched request digest and decode count.
