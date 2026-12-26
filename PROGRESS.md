@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Four games on one puzzle player
+
+I started two games with the same numbered board and the same keyboard instructions. In the second game, every arrow moved the empty square the other way. The running notebook solved them in **10.4 and 10.8 seconds**. The previous download never moved a tile in either game. [Watch the four games](media/practice-demos/fifteen-control-changes/four-games.mp4)
+
+Game three switched to clicks on a 4×4 board. The trial made 44 clicks, including 23 that moved more than one tile. The previous download sent 75 clicks during the same 30-second clock. The Fifteen notebook is the selected download. [Recorded results and qualification](benchmarks/numbered-tiles/line-clicks/qualification/)
+
 ## Fifteen in fewer clicks
 
 My previous player finished this sliding puzzle in **116 clicks and 46.8 seconds**. The new one finished the same shuffle in **44 clicks and 18.0 seconds**. Fifteen lets one click slide a whole row or column. Just combining straight runs in the old route would still take 94 clicks. After the fourth click, the player read the new board and found a 40-click finish. [Watch both notebooks](media/practice-demos/numbered-line-clicks/whole-row.mp4)
