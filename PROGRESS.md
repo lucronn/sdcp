@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The maze player on native Ubuntu
+
+On the first Ubuntu maze, the revised notebook reached the exact same 42-point picture **0.8 seconds sooner**. Both scored **390** on the new board. Selecting the trial required one win, so I kept the Fifteen notebook as the default. [Watch both clocks](media/practice-demos/maze-native-qualification/ubuntu-maze.mp4)
+
+The revised player entered floor 14 **1.2 seconds ahead**. One step from the exit, it went left twice and right twice. It came back with the same 25 nutrients and four fewer battery points. The selected player went straight out. [Watch the four moves](media/practice-demos/maze-native-qualification/ubuntu-maze.mp4#t=36.2) · [Scores, inputs and original cameras](benchmarks/maze-flower-approach/shared-arrow/pictured-landings/qualification/) · [Issue 256](https://github.com/lucronn/sdcp/issues/256)
+
 ## Confirming a maze move through an overlay
 
 My maze player paused when a pickup message covered a tile across the room. The player had already moved. I changed it to check the landing square and counters before waiting. In two live examples, the same next picture arrived in **0.4 seconds instead of 0.6**. On that two-minute clock the revised player reached floor 17 and scored **357**. The previous release finished on floor 16 with **336**. [Watch the original pictures side by side](media/practice-demos/maze-pictured-landings/landing.mp4)
