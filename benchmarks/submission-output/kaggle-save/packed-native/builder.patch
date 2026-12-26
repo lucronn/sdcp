@@ -1,0 +1,16 @@
+--- a/build_submission.py
++++ b/build_submission.py
+@@ -2,0 +3 @@
++import base64
+@@ -3,0 +5 @@
++import zlib
+@@ -23,0 +26,3 @@
++    # Ship the compiler inputs losslessly inside Kaggle's notebook size limit.
++    packed = zlib.compress(json.dumps(sources, ensure_ascii=False).encode('utf-8'), level=9)
++    encoded = base64.b64encode(packed).decode('ascii')
+@@ -26 +31,4 @@
+-            + prepare + "\nresults = build_native_helpers(" + repr(sources) + ")\n"
++            + prepare
++            + "\nimport base64\nimport json\nimport zlib\n"
++            + f"native_sources = json.loads(zlib.decompress(base64.b64decode({encoded!r})))\n"
++            + "results = build_native_helpers(native_sources)\n"
