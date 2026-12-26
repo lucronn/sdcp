@@ -1,6 +1,11 @@
 name: Compare the adjacent maze battery on four original clocks
 on:
   workflow_dispatch:
+    inputs:
+      prior_board:
+        description: Recheck the previously high-scoring November 13 board
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -8,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        case: [diagnostic, fresh14, fresh15, october, stock]
+        case: ${{ fromJSON(inputs.prior_board && '["nov13"]' || '["diagnostic", "fresh14", "fresh15", "october", "stock"]') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
@@ -32,8 +37,9 @@ jobs:
       - name: Run the frozen notebooks and retain the first clocks
         env:
           GGA_PER_GAME_CAP_S: "900"
+          STUDY: ${{ inputs.prior_board && 'prior-board.json' || 'study.json' }}
           CASE: ${{ matrix.case }}
-        run: python -u benchmarks/maze-flower-approach/shared-arrow/pictured-landings/qualification/native.py run "$RUNNER_TEMP/maze" "$CASE" --study benchmarks/maze-reserves/visible-charge/study.json
+        run: python -u benchmarks/maze-flower-approach/shared-arrow/pictured-landings/qualification/native.py run "$RUNNER_TEMP/maze" "$CASE" --study "benchmarks/maze-reserves/visible-charge/$STUDY"
       - uses: actions/upload-artifact@v6
         if: always()
         with:
