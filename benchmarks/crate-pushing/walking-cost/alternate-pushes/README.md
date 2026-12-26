@@ -26,6 +26,12 @@ I changed one notebook cell. The installed source passed 890 tests. The developm
 
 ## Reproduce the measurements
 
+### Timing the first decision
+
+I replayed the two Ubuntu openings that still missed a decision, using fresh Python processes on the Mac. Each pair ran nine times in alternating order. In one process I initialized the game rules with an empty brief before reading the camera. The experimental player's first decision fell from **52.2 to 8.3 ms** of thread CPU. Preparing the rules took **43.2 ms** before the turn. The previous player fell from **46.9 to 3.2 ms** with **42.8 ms** of preparation. Every replay gave the same reply as the corresponding live game. These runs measure where setup time is spent. The live Linux deadline still needs its own test. [Individual CPU readings](opening-cpu.json) · [Replay both first decisions](opening_cpu.py)
+
+### Rebuild the scorecards
+
 With Python 3.12, NumPy, Pillow and Polars installed, download the assets and run the checker in this directory. It checks the file sizes and SHA-256 digests before reconstructing the three scorecards from the original cameras and organizer records.
 
 ```sh
