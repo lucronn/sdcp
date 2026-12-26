@@ -16,7 +16,7 @@ def read(path):
     return json.loads(path.read_bytes())
 
 
-def audit(circuit, source, kit, reference, notebook, reverse):
+def audit(circuit, source, kit, reference, notebook, reverse, events=None):
     sys.path[:0]=[str(kit),str(source),str(BENCH/"unfamiliar-paddle"),str(BENCH/"dinosaur-runner")]
     import polars as pl
     from camera_replay import camera_turns, episodes
@@ -36,19 +36,26 @@ def audit(circuit, source, kit, reference, notebook, reverse):
     claim={k:listener[k] for k in ("pid","port","notebook_sha256")}
     assert all(e["listener"]==claim and e["first_frame"]==4 and e["first_action"]=={} and not e["published"] and e["checked"]==449 for e in logs)
     result={"notebook":notebook,"same_listener":True,"order":order,"games":{}}
+    changes={}
     for (name,folder,steps),gateway in zip(episodes(circuit),official,strict=True):
         trial=read(folder/"practice.json")
         assert trial["game"]==name and trial["notebook_sha256"]==notebook and trial["source_sha256"]==pkg["agent"]
-        assert steps==449 and gateway["picture_stats"]["drawn"]==1800 and gateway["elapsed_s"]==90
+        assert trial["agent_errors"]==0 and trial["wall_capped_s"] is None
+        assert steps==gateway["steps"]==449 and trial["game_s"]==gateway["elapsed_s"]==90
+        assert gateway["status"]=="ok" and gateway["action_errors"]==gateway["dropped"]==0
+        assert gateway["picture_stats"]["drawn"]==1800
         assert all(gateway["cadence_stats"][k]==0 for k in ("dropped","replaced","refused","relaunches","reloads"))
         timeline={}; wire=sha256(); controls=sha256(); prev=None; max_ms=0.
         for turn,ctx,obs,_,_ in camera_turns(folder,steps,Client("127.0.0.1").serialize_request):
             assert turn["frame"]==4+(0 if prev is None else prev["frame"])
             assert not {"title","genre","game_id"}.intersection(obs["info"])
             assert obs["info"]["fps"]==20 and obs["info"]["grid_frames"]==4
-            if prev is not None:
-                receipt=turn["previous"]
+            receipt=turn["previous"]
+            if prev is None:
+                assert receipt=={}
+            else:
                 assert receipt["tool"]==prev["tool"] and receipt["ok"] and not receipt.get("error")
+                assert not any(receipt.get(key) for key in ("dropped","replaced","notice"))
                 assert prev["frame"]<=receipt["run_frame"]<=receipt["received_frame"]<=receipt["frame"]==turn["frame"]
             for stamp,jpeg in obs["frames"]:
                 tick=round(stamp*20)
@@ -69,6 +76,7 @@ def audit(circuit, source, kit, reference, notebook, reverse):
             row,_=pictured_outcome(Pictures(),{},templates(),game_over_reader())
             evidence.update(groups=len(row["clearances"]),first_collision_s=row["first_game_over"]/20,
                             last_readable_distance=row["peak_readable_distance"])
+            changes[name]=[p["behind"] for p in row["clearances"]]
             assert (evidence["groups"],evidence["first_collision_s"])==(70,85.35)
         else:
             glyph=run_path(str(BENCH/"numbered-tiles/portable-digits/browser-regular/original_fixture.py"))
@@ -78,7 +86,10 @@ def audit(circuit, source, kit, reference, notebook, reverse):
             row,moves=measure["score_camera"](folder,4,"tile","combined",labeled,reader,trial,gateway,16)
             assert not row["faults"] and row["final"]==[*range(1,16),0] and len(moves)==55 and row["won_s"] is not None
             evidence.update(confirmed_slides=len(moves),won_s=row["won_s"],initial=row["initial"],final=row["final"])
+            changes[name]=[m["frame"] for m in moves]
         result["games"][name]=evidence
+    if events is not None:
+        events.write_text(json.dumps(changes,indent=2)+"\n")
     return result
 
 
@@ -86,5 +97,5 @@ if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     for n in ("circuit","source","kit","reference"):
         p.add_argument(n,type=lambda s:Path(s).resolve())
-    p.add_argument("notebook");p.add_argument("--reverse",action="store_true")
+    p.add_argument("notebook");p.add_argument("--reverse",action="store_true");p.add_argument("--events",type=Path)
     print(json.dumps(audit(**vars(p.parse_args())),indent=2))

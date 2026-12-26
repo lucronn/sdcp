@@ -53,9 +53,9 @@ def main(root):
     installed=root/"candidate/installed"
     book=root/"candidate/sdcp-contest.ipynb"
     subprocess.run([sys.executable,HERE/"mixed.py","play",installed,mixed,book,root/"games","--reverse"],check=True)
-    with (root/"result.json").open("x") as f:
-        subprocess.run([sys.executable,HERE/"audit.py",root/"games",installed,mixed,HERE/"reference",built["package"]["notebook"],"--reverse"],stdout=f,check=True)
     subprocess.run([sys.executable,HERE/"recording.py",root/"games",root/"ubuntu-camera.tar.gz"],check=True)
+    with (root/"result.json").open("x") as f:
+        subprocess.run([sys.executable,HERE/"audit.py",root/"games",installed,mixed,HERE/"reference-ubuntu",built["package"]["notebook"],"--reverse"],stdout=f,check=True)
 
 
 if __name__=="__main__":
