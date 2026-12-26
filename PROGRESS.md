@@ -2,11 +2,15 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The puzzle notebook fits on Kaggle
+
+Kaggle accepted a **996,613-byte** notebook after rejecting the **1,054,269-byte** upload. It built all seven native helpers. The copy downloaded from Kaggle matched the previous player on all **596 decisions and game pictures** across four starter games. [Watch the qualified puzzle player](media/practice-demos/fifteen-native-linux/two-unseen-boards.mp4) · [Measurements and reproduction](benchmarks/submission-output/kaggle-save/packed-native/) · [Issue 283](https://github.com/lucronn/sdcp/issues/283)
+
 ## Two unseen sliding puzzles on Linux
 
 On board 368159, both players used **54 slides in 21.8 seconds**. On board 847321, the new player used **51 slides in 20.6 seconds**, down from **63 slides in 25.4 seconds**. [Watch the paired Linux games](media/practice-demos/fifteen-native-linux/two-unseen-boards.mp4)
 
-The Linux control reproduced the earlier **63 versus 43 slides**, finishing in 25.4 and 17.4 seconds. The frozen candidate passed the registered checks and is now the selected practice notebook. [Measurements and reproduction](benchmarks/numbered-tiles/keyboard-shortcuts/native-route-pilot/linux/) · [Issue 282](https://github.com/lucronn/sdcp/issues/282)
+The Linux control reproduced the earlier **63 versus 43 slides**, finishing in 25.4 and 17.4 seconds. The candidate passed the Linux game checks. The current download uses the [same player in the Kaggle-qualified package](benchmarks/submission-output/kaggle-save/packed-native/). [Measurements and reproduction](benchmarks/numbered-tiles/keyboard-shortcuts/native-route-pilot/linux/) · [Issue 282](https://github.com/lucronn/sdcp/issues/282)
 
 ## A faster search for a sliding puzzle
 

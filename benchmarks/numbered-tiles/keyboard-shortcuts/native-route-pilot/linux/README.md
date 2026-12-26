@@ -2,7 +2,7 @@
 
 On board 368159, both players used **54 slides in 21.8 seconds**. On board 847321, the new player used **51 slides in 20.6 seconds**, down from **63 slides in 25.4 seconds**. [Watch both first attempts](https://lucronn.github.io/sdcp/#replay-3a31025af6f09c00) · [Original scorecards](scores.json)
 
-The Linux control reproduced the earlier **63 versus 43 slides**, finishing in 25.4 and 17.4 seconds. The frozen candidate passed the registered checks and is now the selected practice notebook. [Registered thresholds](registration.md) · [Qualification result](qualification.json) · [Verified notebook download](selection.json)
+The Linux control reproduced the earlier **63 versus 43 slides**, finishing in 25.4 and 17.4 seconds. The frozen candidate passed the Linux game checks. A subsequent [Kaggle save](../../../../submission-output/kaggle-save/packed-native/) qualified a smaller package with the same player. [Registered thresholds](registration.md) · [Qualification result](qualification.json) · [Verified notebook download](selection.json)
 
 | Four-by-four board | Player | Camera-confirmed slides | Pictured finish | Decisions | Longest reply |
 | --- | --- | ---: | ---: | ---: | ---: |
