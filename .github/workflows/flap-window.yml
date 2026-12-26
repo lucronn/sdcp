@@ -11,6 +11,7 @@ on:
           - native-print
           - shared-reader
           - shared-reader-live
+          - painted-course
 permissions:
   contents: read
 jobs:
@@ -45,6 +46,7 @@ jobs:
           if [ "$FLIGHT_VARIANT" = shared-reader ]; then study="$study/native-print/shared-reader"; fi
           script="$study/native.py"
           if [ "$FLIGHT_VARIANT" = shared-reader-live ]; then script="$study/native-print/shared-reader/live_pairs.py"; fi
+          if [ "$FLIGHT_VARIANT" = painted-course ]; then script="benchmarks/flapping-gaps/painted-course/documented-start/native.py"; fi
           python -u "$script" "$RUNNER_TEMP/flap-window"
       - uses: actions/upload-artifact@v6
         if: always()
