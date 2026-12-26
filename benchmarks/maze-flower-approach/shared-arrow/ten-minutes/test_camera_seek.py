@@ -54,6 +54,13 @@ class IndexedCamera(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     frame_at(self.path, iter(self.rows), 4)
 
+    def test_sequential_reader_uses_the_open_file_for_linked_recordings(self):
+        self.record(writer(self.path))
+        link = self.path.with_name("linked.zst")
+        link.symlink_to(self.path)
+        self.assertEqual(list(frames(link, self.rows)), list(zip(self.rows, self.photos)))
+        self.assertEqual(frame_at(link, iter(self.rows), 12)[1], self.photos[2])
+
     def test_damage_outside_requested_block_is_reported_by_full_audit(self):
         self.record(indexed_writer(self.path, block_bytes=2500))
         with self.path.open("rb") as source:
