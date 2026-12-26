@@ -66,6 +66,9 @@ def restore(host, case, assets, work, packages=None):
     result = score(work, case, study)
     if result != read(HERE / (label + ".json")):
         raise ValueError("Restored pictures or score differ from the published comparison")
+    evidence = work / "evidence"
+    evidence.mkdir(exist_ok=True)
+    (evidence / "score.json").write_text(json.dumps(result, indent=2) + "\n")
     return result
 
 

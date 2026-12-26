@@ -6,10 +6,16 @@ on:
         description: Run the stock games and save checks instead of the four daily boards
         type: boolean
         default: false
+      replay:
+        description: Reproduce already published game cameras
+        type: choice
+        options: [none, mac, ubuntu]
+        default: none
 permissions:
   contents: read
 jobs:
   compare:
+    if: inputs.replay == 'none'
     runs-on: ubuntu-24.04
     timeout-minutes: 55
     strategy:
@@ -85,3 +91,40 @@ jobs:
         run: |
           gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --pattern 'walk-assets-*' --dir "$RUNNER_TEMP/cameras"
           gh release upload maze-repeated-walk-trial --repo "$GITHUB_REPOSITORY" "$RUNNER_TEMP"/cameras/walk-assets-*/*
+  replay:
+    if: inputs.replay != 'none'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        case: ${{ fromJSON(inputs.replay == 'mac' && '["diagnostic"]' || '["diagnostic","control","nov19","nov20"]') }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      HOST: ${{ inputs.replay }}
+      CASE: ${{ matrix.case }}
+      STUDY: benchmarks/maze-reserves/repeated-walk
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /benchmarks/**/*.py
+            /benchmarks/submission-output/public-roster/hosted-linux/inputs.json
+            /benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
+            /benchmarks/maze-reserves/visible-charge/last-point/reduced-camera/*.json
+            /benchmarks/maze-reserves/repeated-walk/*.json
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install the pinned replay dependencies
+        run: |
+          python -m pip install -r benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
+          if ! pkg-config --exists libjpeg; then sudo apt-get install -y libjpeg-dev; fi
+      - name: Install the two releases and replay the archived pictures
+        run: python "$STUDY/restore.py" "$HOST" "$CASE" "$RUNNER_TEMP/assets" "$RUNNER_TEMP/clock"
+      - uses: actions/upload-artifact@v6
+        with:
+          name: reproduced-${{ inputs.replay }}-${{ matrix.case }}
+          path: ${{ runner.temp }}/clock/evidence/score.json
+          if-no-files-found: error
