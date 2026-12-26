@@ -50,8 +50,10 @@ def install_readers(returned, released_source, archive_path, destination, helper
     return sorted(written)
 
 
-def game_library_maps(source, helpers):
+def game_library_maps(source, helpers, decoder):
     mapped = {}
+    address = ctypes.cast(decoder, ctypes.c_void_p).value
+    decoder_found = False
     for line in Path("/proc/self/maps").read_text().splitlines():
         cols = line.split(maxsplit=5)
         if len(cols) != 6 or not cols[5].startswith("/"):
@@ -61,6 +63,11 @@ def game_library_maps(source, helpers):
             if path != source / path.name:
                 raise ValueError(f"Game loaded {path.name} outside the verified installation")
             mapped[path.name] = helpers[path.name]["sha256"]
+            if path.name == "jpeg_rows_v1.so" and "x" in cols[1]:
+                start, end = (int(v, 16) for v in cols[0].split("-"))
+                decoder_found |= address is not None and start <= address < end
+    if not decoder_found:
+        raise ValueError("The active JPEG function is outside the saved library's executable mapping")
     return dict(sorted(mapped.items()))
 
 
@@ -110,9 +117,7 @@ def run(work, cache):
             or actual["calls"]["_maze_tile"] != 94 or actual["calls"]["read_rgb_source"] != 58):
         raise ValueError("The frozen camera differs from its registered thresholds")
     import jpeg_rows
-    active = game_library_maps(source, native["helpers"])
-    if (Path(jpeg_rows._decoder()._name) != source / "jpeg_rows_v1.so" or "jpeg_rows_v1.so" not in active):
-        raise ValueError("The running contest player did not load the Kaggle JPEG helper")
+    active = game_library_maps(source, native["helpers"], jpeg_rows._decoder())
     for name, receipt in native["helpers"].items():
         path = source / name
         if identity(path.read_bytes()) != receipt:
