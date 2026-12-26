@@ -48,6 +48,11 @@ def score(folder, side, pref, role, glyphs, reader, *, study=HERE, cells=None, s
     assert listener["notebook_sha256"] == practice["notebook_sha256"] == (pin if role=="selected" else pin["trial"])["notebook"]
     assert official["status"] == "ok" and official["action_errors"] == practice["agent_errors"] == 0
     assert official["elapsed_s"] == practice["game_s"] == seconds
+    return score_camera(game, side, pref, role, glyphs, reader, practice, official, cells)
+
+
+def score_camera(game, side, pref, role, glyphs, reader, practice, official, cells):
+    """Read legal swaps and their receipts after the caller verifies this episode's identity."""
     turns = [json.loads(l) for l in (game / "turns.jsonl").read_text().splitlines()]
     camera = read(game / "pictures.json")
     assert len(camera) == len(turns) == official["steps"] == practice["steps"]

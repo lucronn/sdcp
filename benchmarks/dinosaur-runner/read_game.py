@@ -266,6 +266,11 @@ def game_over_reader():
 
 def outcome(game, study, fonts, terminal):
     run = game.verify(study)
+    return pictured_outcome(game, run, fonts, terminal)
+
+
+def pictured_outcome(game, run, fonts, terminal):
+    """Count pictured clearances and first impact after validating the organizer recording."""
     snapshots = {}
     cached = {}
     for n, key in sorted(game.images.items()):
