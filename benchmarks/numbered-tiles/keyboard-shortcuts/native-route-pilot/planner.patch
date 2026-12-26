@@ -1,0 +1,213 @@
+--- a/agent.py
++++ b/agent.py
+@@ -7190,6 +7190,43 @@
+     return best
+
+
++@lru_cache(maxsize=1)
++def native_fifteen_search():
++    try:
++        library = ctypes.CDLL(str(Path(__file__).with_name("fifteen_walk_v1.so")))
++        search = library.shorter_fifteen_route
++    except (OSError, AttributeError):
++        return None
++    pointer = ctypes.POINTER(ctypes.c_int)
++    search.argtypes = (pointer, ctypes.c_int, pointer, ctypes.c_int)
++    search.restype = ctypes.c_int
++    return search
++
++
++def bounded_fifteen_route(board, fallback):
++    if len(board) != 16 or len(fallback) < 2:
++        return fallback
++    search = native_fifteen_search()
++    if search is None:
++        return fallback
++    tiles = (ctypes.c_int * 16)(*board)
++    capacity = min(len(fallback) - 1, 96)
++    output = (ctypes.c_int * capacity)()
++    length = search(tiles, len(fallback), output, capacity)
++    if not 0 <= length <= capacity:
++        return fallback
++    # Only consume adjacent swaps that lead all the way to the numbered goal.
++    check = list(board)
++    blank = check.index(0)
++    route = tuple(output[:length])
++    for cell in route:
++        if not 0 <= cell < 16 or abs(cell // 4 - blank // 4) + abs(cell % 4 - blank % 4) != 1:
++            return fallback
++        check[blank], check[cell] = check[cell], check[blank]
++        blank = cell
++    return route if check == [*range(1, 16), 0] else fallback
++
++
+ class TileArrowDirection:
+     """Learn whether an arrow moves the gap or the numbered tile."""
+     def __init__(self):
+@@ -7310,6 +7347,8 @@
+             self.confirmed_slides = 0
+             side = len(self.grid[0])
+             moves = ordered_route(board, side) or ()
++            if side == 4 and self.arrows and self.arrows.sense is not None:
++                moves = bounded_fifteen_route(board, moves)
+             self.moves = deque(coalesce_slides(board, moves) if self.line_clicks else moves)
+         if self.arrows and board == self.expected and len(board) == 16 and self.moves:
+             # A confirmed step changes the search origin. Keep the known finish on a miss.
+--- a/notebook_build.py
++++ b/notebook_build.py
+@@ -20,7 +20,12 @@
+         try:
+             with tempfile.TemporaryDirectory(dir=destination.parent) as work:
+                 output = Path(work) / destination.name
+-                command = [compiler, "-std=c11", "-O3", "-fPIC", "-shared", "-x", "c", "-", "-o", str(output)]
++                language, standard, driver = "c", "c11", compiler
++                if name == "fifteen_walk_v1.so":
++                    language, standard, driver = "c++", "c++17", shutil.which("c++")
++                    if driver is None:
++                        return False
++                command = [driver, "-std=" + standard, "-O3", "-fPIC", "-shared", "-x", language, "-", "-o", str(output)]
+                 result = subprocess.run(command, input=sources[name], text=True, capture_output=True, timeout=15,
+                                         check=False)
+                 if result.returncode:
+--- a/build_submission.py
++++ b/build_submission.py
+@@ -15,6 +15,7 @@
+         ('jpeg_rows.c', 'jpeg_rows_v1.so'),
+         ('mask_windows.c', 'mask_windows_v1.so'),
+         ('clear_search.c', 'clear_search_v1.so'),
++        ('fifteen_walk.cpp', 'fifteen_walk_v1.so'),
+         ('merge_board.c', 'merge_board_v1.so'),
+         ('sdcp_change_grid.c', 'change_grid_v1.so'),
+         ('race_resize.c', 'race_resize_v1.so'),
+--- /dev/null
++++ b/fifteen_walk.cpp
+@@ -0,0 +1,129 @@
++// Bounded exact search on a 4x4 numbered sliding puzzle. The blank is tile zero.
++#include <algorithm>
++#include <array>
++#include <cstdint>
++#include <cstdlib>
++#include <unordered_map>
++#include <vector>
++
++using Board = std::array<int, 16>;
++using Key = std::uint64_t;
++
++Key unit(int current, int goal) { return Key{1} << (3 * (4 * current + goal)); }
++
++struct Row {
++    std::array<int,8> next{};
++    int distance = 0;
++};
++
++struct Walking {
++    std::vector<Row> states;
++    std::unordered_map<Key,int> ids;
++
++    Walking() {
++        Key solved = 0;
++        for (int i=0; i<4; ++i) solved += (i == 3 ? 3 : 4) * unit(i,i);
++        std::vector<Key> keys{solved};
++        std::vector<int> blanks{3};
++        ids.emplace(solved, 0);
++        states.emplace_back();
++        for (std::size_t p=0; p<keys.size(); ++p) {
++            const Key key = keys[p];
++            const int blank = blanks[p];
++            for (int direction : {-1,1}) {
++                const int from = blank + direction;
++                if (from < 0 || from > 3) continue;
++                for (int goal=0; goal<4; ++goal) {
++                    Key sub = unit(from,goal);
++                    if ((key & (7 * sub)) == 0) continue;
++                    Key next = key - sub + unit(blank,goal);
++                    auto id = ids.emplace(next, static_cast<int>(keys.size()));
++                    if (id.second) {
++                        keys.push_back(next);
++                        blanks.push_back(from);
++                        Row row;
++                        row.distance = states[p].distance + 1;
++                        states.push_back(row);
++                    }
++                    states[p].next[(direction>0 ? 4 : 0)+goal] = id.first->second;
++                }
++            }
++        }
++    }
++};
++
++struct Candidate { int cell, row, col, estimate; };
++struct Search {
++    const Walking &walking;
++    int budget, used = 0;
++    std::vector<int> route;
++    bool visit(Board &board, int blank, int previous, int row, int col, int left) {
++        const auto &r = walking.states[row], &c = walking.states[col];
++        if (r.distance + c.distance == 0) return true;
++        if (used >= budget) return false;
++        ++used;
++        std::array<Candidate,4> options;
++        int count = 0;
++        for (int step : {-4,4,-1,1}) {
++            int cell = blank + step;
++            if (cell<0 || cell>15 || cell==previous || (std::abs(step)==1 && cell/4!=blank/4)) continue;
++            const int target = board[cell]-1;
++            int rr = row, cc = col;
++            if (std::abs(step)==4) rr = r.next[(step>0?4:0)+target/4];
++            else cc = c.next[(step>0?4:0)+target%4];
++            const int estimate = walking.states[rr].distance + walking.states[cc].distance;
++            if (estimate < left) {
++                int i=count++;
++                while (i>0 && options[i-1].estimate>estimate) { options[i]=options[i-1]; --i; }
++                options[i]={cell,rr,cc,estimate};
++            }
++        }
++        for (int i=0; i<count && used<budget; ++i) {
++            const Candidate next = options[i];
++            std::swap(board[blank],board[next.cell]);
++            route.push_back(next.cell);
++            if (visit(board,next.cell,blank,next.row,next.col,left-1)) return true;
++            route.pop_back();
++            std::swap(board[blank],board[next.cell]);
++        }
++        return false;
++    }
++};
++
++
++// Inputs come from a complete, validated reading of the current game picture.
++// Return a shorter route in blank-cell coordinates, or -1 for the existing plan.
++extern "C" int shorter_fifteen_route(const int* tiles, int limit, int* result, int capacity) {
++    if (!tiles || !result || limit <= 1 || capacity < 1) return -1;
++    try {
++        Board board;
++        std::array<bool,16> seen{};
++        Key rowKey = 0, colKey = 0;
++        int blank = -1;
++        for (int i=0; i<16; ++i) {
++            int tile = tiles[i];
++            if (tile < 0 || tile > 15 || seen[tile]) return -1;
++            seen[tile] = true;
++            board[i] = tile;
++            if (tile == 0) {
++                blank = i;
++            } else {
++                rowKey += unit(i/4,(tile-1)/4);
++                colKey += unit(i%4,(tile-1)%4);
++            }
++        }
++        static const Walking walking;
++        const int row = walking.ids.at(rowKey), col = walking.ids.at(colKey);
++        const int lower = walking.states[row].distance + walking.states[col].distance;
++        Search search{walking,250000,0,{}};
++        for (int depth=lower; depth<limit && depth<=capacity && search.used<search.budget; depth+=2) {
++            if (search.visit(board,blank,-1,row,col,depth)) {
++                std::copy(search.route.begin(),search.route.end(),result);
++                return static_cast<int>(search.route.size());
++            }
++        }
++    } catch (...) {
++        // The notebook can always continue with its ordinary Python route.
++    }
++    return -1;
++}

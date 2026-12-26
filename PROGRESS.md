@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## A faster search for a sliding puzzle
+
+The selected player took **63 slides and 25.6 seconds** on the known board. The candidate finished in **43 slides and 17.6 seconds**. [Watch both games](media/practice-demos/fifteen-native-route/known-board.mp4)
+
+On the previously unmeasured board, both players used **72 slides in 29.2 seconds**. The scorer checked all 1,796 camera frames and 448 input receipts in each of the four games. [Scores and reproduction](benchmarks/numbered-tiles/keyboard-shortcuts/native-route-pilot/) · [Issue 281](https://github.com/lucronn/sdcp/issues/281)
+
 ## Kaggle’s saved player on a new sliding puzzle
 
 On a new 4×4 puzzle, both the previous release and the notebook downloaded from Kaggle finished in **50 slides and 20.2 s**. The new board could be solved in **48 slides**. Both players pressed Down first. From there, **49 more slides** were necessary, and that is exactly what both used. [Watch the two games](media/practice-demos/kaggle-column-route/saved-on-a-new-board.mp4)

@@ -21,7 +21,7 @@ def read(path):
 
 def movie(case, live, evidence, trace, destination, *,
           labels=("Selected notebook","Revised keyboard route"),
-          revision_title="A shorter finish comes into view", first_difference=None):
+          revision_title="A shorter finish comes into view", first_difference=None, finish_card=None):
     report=read(evidence/case/"result.json")
     routes=read(trace)["shorter_routes"]
     cut=next(iter(routes),None)
@@ -58,6 +58,9 @@ def movie(case, live, evidence, trace, destination, *,
             resume=tick+1
     events.append((resume,min(latest,max(first,second)+4),speed,"Follow the two routes",
                    "The counters below come from the actual tile swaps."))
+    if finish_card:
+        finish_tick = events[-1][1]
+        events.append((finish_tick, finish_tick, 1, *finish_card))
     title,label,body,small=FONT(43,True),FONT(30,True),FONT(25),FONT(21)
     dest=destination
     dest.parent.mkdir(parents=True,exist_ok=True)
@@ -70,7 +73,7 @@ def movie(case, live, evidence, trace, destination, *,
             if index==0: timeline=[start]*22+timeline
             paused=start==end
             if paused: timeline=[start]*55
-            if index==len(events)-1: timeline+=[end]*40
+            if index==len(events)-1 and not paused: timeline+=[end]*40
             for tick in timeline:
                 image=Image.new("RGB",(W,H),PAPER)
                 draw=ImageDraw.Draw(image)
@@ -81,7 +84,9 @@ def movie(case, live, evidence, trace, destination, *,
                     draw.text((x,157),name,anchor="mt",font=label,fill=INK)
                     board=style["board_crop"](shots[tick],4,4)
                     image.paste(board,(x-board.width//2,350-board.height//2))
-                    draw.text((x,519),f"{bisect_right(moves,tick)} verified moves",anchor="mt",font=body,fill=DIM)
+                    count_at_tick = bisect_right(moves, tick)
+                    unit = "move" if count_at_tick == 1 else "moves"
+                    draw.text((x,519),f"{count_at_tick} verified {unit}",anchor="mt",font=body,fill=DIM)
                     if row["won_s"] is not None and tick>=round(row["won_s"]*20):
                         draw.text((x,559),f"Solved at {row['won_s']:.1f} s",anchor="mt",font=label,fill=GREEN)
                 speed_note="Paused on the verified picture" if paused else f"Playback {step}×"
