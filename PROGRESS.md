@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## When a cloud touches the bird
+
+I put the contest notebook on another author's Flappy Bird game. The selected player hit the first pipe and scored **0**. Measuring the bird's fall from four camera positions got it to **2**. Following its yellow body when a white cloud touched its outline got it to **5**. All three flights used the same opening, seed and clock. At **8.40 seconds** the measured players scheduled their flap **100 ms earlier**. [Watch all three flights](media/practice-demos/painted-flight/the-cloud-and-the-bird.mp4) · [Inspect the matched pictures and inputs](benchmarks/flapping-gaps/painted-course/results.json)
+
+On two fresh courses, both notebooks stayed on the animated title screen for all 149 decisions. The organizer had already supplied the start key. I separated that opening failure from the in-flight result. [Trial conditions and source](benchmarks/flapping-gaps/painted-course/) · [Issue 291](https://github.com/lucronn/sdcp/issues/291)
+
 ## One more frame before the flap
 
 SDCP measured how far a flap lifted the bird and recovered both previous upper-pipe misses. The scores went from **0 to 4** and **1 to 4**. On the second course the notebooks received the same picture at **12.60 seconds**. Waiting one extra camera frame, **50 ms**, let the revised bird clear the pipe. [Watch the same picture and both decisions](media/practice-demos/flap-clearance/one-camera-frame.mp4) · [Measurements and test conditions](benchmarks/flapping-gaps/court-and-opening/flap-window/) · [Issue 290](https://github.com/lucronn/sdcp/issues/290)
