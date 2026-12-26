@@ -25,9 +25,12 @@ def clock_evidence(game, seconds, decode, goal, won):
     cadence = official["cadence_stats"]
     seen, ticks = set(), []
     held_win = changed_after_win = unreadable_after_win = 0
+    if not pictures or not pictures[0]["info"]:
+        raise ValueError("The opening camera request omitted its instructions")
     for view in pictures:
-        if (view["info"]["controls"] != FIXTURE["CONTROLS"] or view["info"]["description"] != FIXTURE["GOAL"]
-                or "game_id" in view["info"]):
+        info = view["info"]
+        if info is not None and (info.get("controls") != FIXTURE["CONTROLS"] or
+                                 info.get("description") != FIXTURE["GOAL"] or "game_id" in info):
             raise ValueError("The participant received different instructions")
         for elapsed, key in view["recent"]:
             tick = round(elapsed * 20)

@@ -1,4 +1,5 @@
 """Reproduce the frozen contestants and play a paired upstream game on native Linux."""
+from argparse import ArgumentParser
 from io import BytesIO
 import json
 from pathlib import Path
@@ -47,5 +48,25 @@ def run(root, case):
         raise SystemExit("The original games missed a registered requirement. See result.json.")
 
 
+def score_retained(root, case, proof):
+    if json.loads((proof / "package.json").read_bytes()) != json.loads((HERE / "package.json").read_bytes()):
+        raise ValueError("The measured run used a different trial")
+    root.mkdir(parents=True)
+    parent = root / "selected"
+    prep = run_path(str(BENCH / "submission-output/public-roster/hosted-linux/prepare.py"))
+    prep["stage"](parent, notebook_release=json.loads((HERE / "release.json").read_bytes()))
+    with tarfile.open(proof / ("ubuntu-" + case + ".tar.gz")) as tar:
+        tar.extractall(root / "games", filter="data")
+    if not measure(root / "games", case, parent / "kit", parent / "source", proof)["passed"]:
+        raise SystemExit("See the preserved result.json for the missed requirement.")
+
 if __name__ == "__main__":
-    run(Path(sys.argv[1]).resolve(), sys.argv[2])
+    cli = ArgumentParser(description=__doc__)
+    cli.add_argument("root", type=Path)
+    cli.add_argument("case", choices=("portrait", "landscape", "square"))
+    cli.add_argument("--evidence", type=Path, help="Score a completed native run using its original evidence.")
+    args = cli.parse_args()
+    if args.evidence:
+        score_retained(args.root.resolve(), args.case, args.evidence.resolve())
+    else:
+        run(args.root.resolve(), args.case)
