@@ -24,9 +24,10 @@ def native(root):
     prepare=run_path(str(HERE.parent/"prepare.py"))["prepare"]
     fixture=root/"fixture"
     prepare("transfer",kit,fixture,860,640)
-    for name,participant in (("previous",previous),("revised",candidate)):
+    for name,participant,source in (("previous",previous,previous/"source"),
+                                    ("revised",candidate,candidate/"installed")):
         out=root/("game-"+name)
-        subprocess.run([sys.executable,BENCH/"unfamiliar-paddle/play.py",participant/"installed",fixture,
+        subprocess.run([sys.executable,BENCH/"unfamiliar-paddle/play.py",source,fixture,
                         participant/"sdcp-contest.ipynb",out,"course","--minutes",".5","--day","2031-03-14",
                         "--seed-salt","flight-last-independent-v4"],check=True)
         info=json.loads((out/"practice.json").read_bytes())
