@@ -1,0 +1,142 @@
+"""Run the registered first Ubuntu games and retain their receipts even if the clock stops."""
+
+import argparse
+from datetime import date
+import json
+import os
+from pathlib import Path
+import platform
+import re
+from runpy import run_path
+import shutil
+import subprocess
+import sys
+
+HERE = Path(__file__).resolve().parent
+BENCH = HERE.parents[3]
+TEN_MINUTES = HERE.parents[1] / "ten-minutes"
+PINS = {
+    "parent": BENCH / "numbered-tiles/line-clicks/qualification/release.json",
+    "trial": HERE / "release.json",
+}
+DAYS = {"oct18": ("2033-10-18", ("parent", "trial")), "oct19": ("2033-10-19", ("trial", "parent"))}
+
+
+def read(path):
+    return json.loads(path.read_bytes())
+
+
+def save(path, value):
+    path.write_text(json.dumps(value, indent=2) + "\n")
+
+
+def stage(root, role):
+    package = root / "packages" / role
+    pin = read(PINS[role])
+    prepare = run_path(str(BENCH / "submission-output/public-roster/hosted-linux/prepare.py"))
+    prepare["stage"](package, notebook_release=pin, keep_source_archive=True)
+    run_path(str(BENCH / "four-in-a-row/build.py"))["install_helpers"](package)
+    (package / "installed").symlink_to("source", target_is_directory=True)
+    shutil.copyfile(package / "stage.json", root / "evidence" / (role + "-stage.json"))
+    if role == "trial":
+        shutil.copyfile(HERE.parent / "package.json", package / "package.json")
+        expected = read(package / "package.json")
+        assert sorted(p.name for p in (package / "source").glob("*.so")) == expected["native_helpers"]
+        assert read(package / "stage.json")["agent"] == expected["agent"]
+    return package
+
+
+def check_suite(root, package):
+    log = root / "evidence/installed-tests.txt"
+    with log.open("wb") as out:
+        subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", "tests"],
+                       cwd=package / "source", env={**os.environ, "PYTHONPATH": str(package / "kit")},
+                       stdout=out, stderr=subprocess.STDOUT, check=True)
+    result = log.read_text()
+    count = read(package / "package.json")["installed_tests"]
+    assert re.search(rf"^Ran {count} tests in ", result, re.M) and result.rstrip().endswith("OK")
+    assert "skipped" not in result
+
+
+def stock(root, package):
+    check_suite(root, package)
+    subprocess.run([sys.executable, BENCH / "unfamiliar-paddle/changed-outlines/rail-scanlines/stock.py",
+                    root / "stock", "--candidate", package, "--kit", package / "kit", "--saves",
+                    "--expected-notebook", read(PINS["trial"])["notebook"]], check=True)
+    run_path(str(BENCH / "mixed-practice-roster/evidence.py"))["archive"](
+        root / "stock/records", root / "evidence/ubuntu-stock.tar.gz")
+
+
+def one(operation, root, day, role):
+    sys.path.insert(0, str(TEN_MINUTES))
+    package = root / "packages" / role
+    folder = root / "games" / role
+    board_date = DAYS[day][0]
+    if operation == "play":
+        from play import play
+        play(role, package, package / "kit", folder, pins=read(PINS[role]),
+             board_date=date.fromisoformat(board_date), seconds=120)
+    else:
+        from audit import audit
+        from camera_stream import verify
+        part = folder.with_name(role + "-camera.zst.part")
+        if part.exists():
+            receipt = verify(part, folder / "turns.jsonl")
+            part.rename(folder / "decisions.zst")
+            save(folder / "camera.json", receipt)
+        audit(role, package / "installed", package / "kit", folder, root / "records" / role,
+              expected_seconds=120, day=board_date, pins=read(PINS[role]))
+
+
+def pair(root, day):
+    evidence = root / "evidence"
+    _, order = DAYS[day]
+    for role in order:
+        stage(root, role)
+    (root / "games").mkdir()
+    codes = {}
+    for role in order:
+        codes[role] = {}
+        for operation in ("play", "audit"):
+            with (evidence / f"{role}-{operation}.log").open("wb") as log:
+                run = subprocess.run([sys.executable, __file__, operation, root, day, role],
+                                     stdout=log, stderr=subprocess.STDOUT)
+            codes[role][operation] = run.returncode
+            save(evidence / "operations.json", codes)
+    if all(codes[role]["audit"] == 0 for role in order):
+        sys.path.insert(0, str(TEN_MINUTES))
+        from pack import pack
+        pack(root / "games", root / "records", evidence / "pair")
+    else:
+        # Keep the first actual camera, clock and ledger for a separate audit.
+        for folder in ("games", "records"):
+            if (root / folder).exists():
+                (root / folder).rename(evidence / folder)
+    if any(code for results in codes.values() for code in results.values()):
+        raise SystemExit("One or more native operations failed; first receipts retained.")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("operation", choices=("run", "play", "audit"))
+    parser.add_argument("root", type=Path)
+    parser.add_argument("case", choices=(*DAYS, "stock"))
+    parser.add_argument("role", nargs="?", choices=PINS)
+    args = parser.parse_args()
+    root = args.root.resolve()
+    if args.operation != "run":
+        one(args.operation, root, args.case, args.role)
+        return
+    evidence = root / "evidence"
+    evidence.mkdir(parents=True)
+    save(evidence / "environment.json", {"system": platform.platform(), "machine": platform.machine(),
+         "python": platform.python_version(), "os_release": platform.freedesktop_os_release()["PRETTY_NAME"],
+         "run_id": os.environ.get("GITHUB_RUN_ID"), "commit": os.environ.get("GITHUB_SHA"), "case": args.case})
+    if args.case == "stock":
+        stock(root, stage(root, "trial"))
+    else:
+        pair(root, args.case)
+
+
+if __name__ == "__main__":
+    main()
