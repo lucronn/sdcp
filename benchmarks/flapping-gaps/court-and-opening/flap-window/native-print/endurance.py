@@ -6,7 +6,7 @@ import sys
 from compare import HERE, actions, camera
 
 
-def check(root, kit):
+def check(root, kit, studies=(HERE.parent,HERE)):
     sys.path[:0] = [str(kit), str(HERE.parents[3] / "unfamiliar-paddle"), str(HERE.parents[1])]
     from camera_replay import camera_turns
     from independent_score import ink, read_score
@@ -20,7 +20,7 @@ def check(root, kit):
         refs[int(value)]=ink(raw)
     results={}
     folders=[root/"endurance-previous",root/"endurance-new"]
-    for name,folder,study in zip(("previous","trial"),folders,(HERE.parent,HERE),strict=True):
+    for name,folder,study in zip(("previous","trial"),folders,studies,strict=True):
         meta=json.loads((folder/"practice.json").read_bytes())
         assert meta["practice_date"]=="2031-05-08" and meta["practice_seed_salt"]=="flight-duration-v1"
         assert meta["notebook_sha256"]==json.loads((study/"package.json").read_bytes())["notebook"]

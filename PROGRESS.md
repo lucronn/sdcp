@@ -10,6 +10,8 @@ Across **13 matched courses**, the revised notebook cleared three gates in one l
 
 Both versions also cleared **13 consecutive gates** on a fresh 90-second course in the independent game. The thirteenth point appeared at **85.85 seconds**. [Watch the full flight](media/practice-demos/flap-clearance/thirteen-gates.mp4) · [Every score change](benchmarks/flapping-gaps/court-and-opening/flap-window/endurance.json)
 
+On Ubuntu, repeatedly checking the same stopped screen made the previous notebook miss its next decision. The selected notebook finds the letter groups once and checks each possible label against them. That decision fell from **114 ms to 41 ms** of CPU time. It delivered all 149 decisions on the timed flight and kept all 13 Mac course scores. The private Kaggle download also matched all 596 previous starter moves and pictures. [Timing and selected notebook](benchmarks/flapping-gaps/court-and-opening/flap-window/native-print/shared-reader/) · [Linux camera receipt](benchmarks/flapping-gaps/court-and-opening/flap-window/native-print/shared-reader/timed-game.json)
+
 ## Flying through pipe gaps
 
 The previous notebook scored zero in all nine 30-second matches. SDCP cleared **at least three gates in one life on seven of nine**, including all four runs on an independently authored game. In the replay it uses 17 flaps and scores its third point at **25.85 seconds**. On the two misses, the bird clipped the upper pipe at scores of 0 and 1. [Watch the paired cameras](media/practice-demos/flapping-gaps/independent-court.mp4) · [All nine matches and source](benchmarks/flapping-gaps/court-and-opening/) · [Private Kaggle build](benchmarks/flapping-gaps/court-and-opening/kaggle/hosted.json) · [Issue 290](https://github.com/lucronn/sdcp/issues/290)

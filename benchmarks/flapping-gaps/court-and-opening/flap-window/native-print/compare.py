@@ -16,8 +16,8 @@ def actions(folder):
     return {t["frame"]: (t["tool"],t["params"]) for t in map(json.loads,(folder/"turns.jsonl").read_text().splitlines())}
 
 
-def compare(root, kit):
-    result = audit(root, kit, studies=(HERE.parent, HERE))
+def compare(root, kit, studies=(HERE.parent, HERE)):
+    result = audit(root, kit, studies=studies)
     for name, row in result["courses"].items():
         a,b = (root/(name+suffix) for suffix in ("-before","-after"))
         for label, read, count in (("matching_pictures",camera,596),("matching_controls",actions,149)):

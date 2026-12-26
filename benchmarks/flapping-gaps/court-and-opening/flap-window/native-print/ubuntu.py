@@ -14,7 +14,8 @@ def result(bundle,kit):
     with TemporaryDirectory() as dest,tarfile.open(bundle) as tar:
         root=Path(dest)
         tar.extractall(root,filter="data")
-        return check(root,kit,root/"last-author-before",studies=(HERE.parent,HERE))
+        return check(root,kit,root/"last-author-before",studies=(HERE.parent,HERE),report_schedule=True,
+                     extra_calibration={"third-author":(root/"third-author-after",HERE/"ubuntu-840-anchors.json")})
 
 if __name__=="__main__":
     print(json.dumps(result(*map(Path,sys.argv[1:])),indent=2))
