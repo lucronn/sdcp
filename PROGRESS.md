@@ -6,7 +6,7 @@
 
 On the same Dinosaur course, the released player waited for its feet to touch the ground. The revision saw it descending and queued the next jump **0.20 seconds earlier**. It cleared **70 cactus groups instead of 44** and ran **32.55 seconds longer**. [Watch the identical picture and the two decisions](media/practice-demos/runner-full-landing/next-jump.mp4) · [See the game’s final scores](benchmarks/dinosaur-runner/approach-timing/first-collision-huds.png)
 
-Both players finished the next two one-minute courses, tied at 54 and 51 groups. Across eight other recorded games, all 1,192 decisions matched. [Courses, source and measurements](benchmarks/dinosaur-runner/approach-timing/) · [Issue 287](https://github.com/lucronn/sdcp/issues/287)
+On three unseen two-minute courses, two tied. On the third, the new player cleared **36 groups instead of 16** and lasted **42.25 seconds instead of 21.40**. All 596 actions and pictures matched the reference on the four Kaggle starter openings. [Courses, source and measurements](benchmarks/dinosaur-runner/approach-timing/) · [Issue 287](https://github.com/lucronn/sdcp/issues/287)
 
 ## A shorter puzzle route after a second look
 

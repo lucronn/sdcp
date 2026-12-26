@@ -18,13 +18,13 @@ def read(path):
     return json.loads(path.read_bytes())
 
 
-def compare(reference, candidate):
+def compare(reference, candidate, *, study=HERE):
     expected = read(HOSTED / "archives.json")["files"]["mac-returned-stock.tar.gz"]
     if sha256(reference.read_bytes()).hexdigest() != expected["sha256"]:
         raise ValueError("Unexpected Kaggle reference circuit")
     checks = run_path(str(BENCH / "submission-output/public-roster/hosted-linux/qualification.py"))
     previous = read(HOSTED / "hosted.json")["returned_sha256"]
-    current = read(HERE / "builds.json")["trial"]
+    current = read(study / "builds.json")["trial"]
     with TemporaryDirectory() as temp:
         circuits = []
         for role, archive, notebook, agent in (
