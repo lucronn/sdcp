@@ -21,7 +21,7 @@ def load(path):
     return json.loads(path.read_bytes())
 
 
-def trials(root, previous, candidate, cases=CASES, *, study=HERE):
+def trials(root, previous, candidate, cases=CASES, *, study=HERE, minutes=.5):
     packages = {"parent":previous, "revised":candidate}
     pins = {role:load(folder/"package.json")["notebook"]
             for role,folder in (("parent",study.parent),("revised",study))}
@@ -36,7 +36,7 @@ def trials(root, previous, candidate, cases=CASES, *, study=HERE):
                 other = "parent" if role == "revised" else "revised"
                 ref = root/f"{name}-{other}"/"pictures"
                 cmd = [sys.executable, BENCH/"unfamiliar-paddle/play.py", previous/"installed",
-                       root/f"kit-{name}",book,dest,"course","--day",day,"--seed-salt",salt,"--minutes",".5"]
+                       root/f"kit-{name}",book,dest,"course","--day",day,"--seed-salt",salt,"--minutes",str(minutes)]
                 if ref.is_dir():
                     cmd.extend(["--reuse-camera",ref])
                 with (root/f"{name}-{role}.log").open("x") as log:

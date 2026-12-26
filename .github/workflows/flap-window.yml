@@ -14,6 +14,7 @@ on:
           - painted-course
           - launch-response
           - established-actor
+          - pictured-restart
 permissions:
   contents: read
 jobs:
@@ -51,6 +52,7 @@ jobs:
           if [ "$FLIGHT_VARIANT" = painted-course ]; then script="benchmarks/flapping-gaps/painted-course/documented-start/native.py"; fi
           if [ "$FLIGHT_VARIANT" = launch-response ]; then script="benchmarks/flapping-gaps/painted-course/documented-start/launch-response/native.py"; fi
           if [ "$FLIGHT_VARIANT" = established-actor ]; then script="benchmarks/flapping-gaps/painted-course/documented-start/launch-response/established-actor/native.py"; fi
+          if [ "$FLIGHT_VARIANT" = pictured-restart ]; then script="benchmarks/flapping-gaps/painted-course/documented-start/launch-response/established-actor/pictured-restart/native.py"; fi
           python -u "$script" "$RUNNER_TEMP/flap-window"
       - uses: actions/upload-artifact@v6
         if: always()
