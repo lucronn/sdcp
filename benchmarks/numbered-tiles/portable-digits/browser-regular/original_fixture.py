@@ -25,11 +25,11 @@ def package(path):
 def observation(browser,jpeg,ack):
  width,height=browser.viewport
  return Observation(jpeg,browser.elapsed(),{'controls':CONTROLS,'description':GOAL,'width':width,'height':height,'fps':20,'grid_frames':4},held=browser.held(),last_action=ack,frame=browser.episode_frame)
-def labels(jpeg,side,width,y0):
+def labels(jpeg,side,width,y0,*,height=None):
  # Fixture-side centers come from the independently rendered, labeled reference.
  im=Image.open(BytesIO(jpeg)).convert('L').resize((width,700),Image.Resampling.BOX); x0=width//2-24*(side-1)
  out=[]
- for r in range(side):
+ for r in range(side if height is None else height):
   for c in range(side):
    x=x0+c*48;y=y0+r*48
    area=im.crop((x-15,y-14,x+16,y+15)); lo,hi=area.getextrema()
@@ -37,10 +37,10 @@ def labels(jpeg,side,width,y0):
    pixels=area.point([255 if z<(hi+lo)/2 else 0 for z in range(256)])
    out.append(int.from_bytes(pixels.convert('1').tobytes(),'big'))
  return out
-def decode(jpeg,side,width,reference):
+def decode(jpeg,side,width,reference,*,height=None):
  values=[]
  y0,glyphs=reference
- for ink in labels(jpeg,side,width,y0):
+ for ink in labels(jpeg,side,width,y0,height=height):
   if not ink: values.append(0);continue
   scores=sorted((((ink^glyph).bit_count()/max(1,(ink|glyph).bit_count())),i+1) for i,glyph in enumerate(glyphs[:-1]))
   values.append(scores[0][1] if scores[0][0]<.19 and scores[1][0]-scores[0][0]>.075 else -1)

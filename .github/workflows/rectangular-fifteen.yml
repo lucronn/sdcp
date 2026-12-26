@@ -1,0 +1,42 @@
+name: Play rectangular Fifteen on Linux
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  game:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 22
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [portrait, landscape, square]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /benchmarks/**/*.py
+            /benchmarks/numbered-tiles/rectangular-boards/
+            /benchmarks/numbered-tiles/arrow-direction/archives.json
+            /benchmarks/submission-output/public-roster/hosted-linux/inputs.json
+            /benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install pinned public game dependencies
+        run: |
+          python -m pip install -r benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
+          python -m playwright install chromium
+          if ! pkg-config --exists libjpeg; then sudo apt-get update -qq && sudo apt-get install -y libjpeg-dev; fi
+      - name: Rebuild both notebooks and play the original game
+        env:
+          CASE: ${{ matrix.case }}
+        run: python -u benchmarks/numbered-tiles/rectangular-boards/ubuntu.py "$RUNNER_TEMP/rectangular" "$CASE"
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: rectangular-fifteen-${{ matrix.case }}
+          path: ${{ runner.temp }}/rectangular/evidence/
+          if-no-files-found: warn
+          compression-level: 0

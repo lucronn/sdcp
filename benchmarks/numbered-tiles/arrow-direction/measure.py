@@ -17,8 +17,9 @@ def read(path):
     return json.loads(path.read_bytes())
 
 
-def template(live, side, reader):
-    folder = live / f"reference-{side}/game"
+def template(live, side, reader, *, folder=None, cells=None):
+    folder = live / f"reference-{side}/game" if folder is None else folder
+    cells = side**2 if cells is None else cells
     opening = read(folder / "pictures.json")[0]["image"]
     jpeg = (folder / "pictures" / (opening + ".jpg")).read_bytes()
     assert sha256(jpeg).hexdigest() == opening
@@ -33,19 +34,20 @@ def template(live, side, reader):
     line = next(v for v in spans if 6 <= len(v) <= 20)
     y = round((line[0] + line[-1])/2)
     reference = y, reader["labels"](jpeg, side, 840, y)
-    assert reader["decode"](jpeg,side,840,reference) == [*range(1,side**2),0]
+    assert reader["decode"](jpeg,side,840,reference) == [*range(1,cells),0]
     return reference
 
 
-def score(folder, side, pref, role, glyphs, reader):
+def score(folder, side, pref, role, glyphs, reader, *, study=HERE, cells=None, seconds=30):
+    cells = side**2 if cells is None else cells
     game = folder / "game"
     practice = read(game / "practice.json")
     official, = read(game / "gga_run_details.json")["per_game_results"]
     listener = read(game / "notebook/listening.json")
-    pin = read(HERE / ("release.json" if role=="selected" else "builds.json"))
+    pin = read(study / ("release.json" if role=="selected" else "builds.json"))
     assert listener["notebook_sha256"] == practice["notebook_sha256"] == (pin if role=="selected" else pin["trial"])["notebook"]
     assert official["status"] == "ok" and official["action_errors"] == practice["agent_errors"] == 0
-    assert official["elapsed_s"] == practice["game_s"] == 30.0
+    assert official["elapsed_s"] == practice["game_s"] == seconds
     turns = [json.loads(l) for l in (game / "turns.jsonl").read_text().splitlines()]
     camera = read(game / "pictures.json")
     assert len(camera) == len(turns) == official["steps"] == practice["steps"]
@@ -55,9 +57,9 @@ def score(folder, side, pref, role, glyphs, reader):
         data = (game / "pictures" / (key + ".jpg")).read_bytes()
         assert sha256(data).hexdigest() == key
         found = reader["decode"](data, side, 840, glyphs)
-        return found if sorted(found) == list(range(side**2)) else None
+        return found if sorted(found) == list(range(cells)) else None
 
-    goal = [*range(1,side**2),0]
+    goal = [*range(1,cells),0]
     moves, faults, pending = [], [], []
     initial = last = win = None
     uncertain = 0
