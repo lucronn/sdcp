@@ -5,7 +5,7 @@ on:
       player:
         description: Notebook to replay on the frozen practice cameras
         type: choice
-        options: [paddle-key-feedback, contest-memory-paddle, first-fading-control, recurring-color-readings, prepared-desktop-ocr, one-thread-menu-reader, printed-menu-regions, movement-instructions, pictured-warehouse-movement, prepared-game-rules, snake-selected-camera-rows]
+        options: [paddle-key-feedback, contest-memory-paddle, first-fading-control, recurring-color-readings, prepared-desktop-ocr, one-thread-menu-reader, printed-menu-regions, movement-instructions, pictured-warehouse-movement, prepared-game-rules, snake-selected-camera-rows, whole-line-fifteen]
         default: paddle-key-feedback
 permissions:
   contents: read
@@ -20,6 +20,8 @@ jobs:
           sparse-checkout: |
             /benchmarks/growing-trail/selected-rows/qualification/release.json
             /benchmarks/growing-trail/selected-rows/qualification/hosted.json
+            /benchmarks/numbered-tiles/line-clicks/qualification/release.json
+            /benchmarks/numbered-tiles/line-clicks/qualification/hosted.json
             /benchmarks/crate-pushing/walking-cost/alternate-pushes/startup/release.json
             /benchmarks/crate-pushing/walking-cost/alternate-pushes/startup/hosted.json
             /benchmarks/crate-pushing/pictured-movement/release.json
@@ -71,6 +73,7 @@ jobs:
             if [[ "$PLAYER" == "printed-menu-regions" ]]; then study=benchmarks/four-color-memory/flash-format/independent-modes/printed-buttons/stable-spelling/desktop-reader/prepared/short-lines/paired-views/label-regions; fi
             if [[ "$PLAYER" == "prepared-game-rules" ]]; then study=benchmarks/crate-pushing/walking-cost/alternate-pushes/startup; fi
             if [[ "$PLAYER" == "snake-selected-camera-rows" ]]; then study=benchmarks/growing-trail/selected-rows/qualification; fi
+            if [[ "$PLAYER" == "whole-line-fifteen" ]]; then study=benchmarks/numbered-tiles/line-clicks/qualification; fi
             if [[ "$PLAYER" == "pictured-warehouse-movement" ]]; then study=benchmarks/crate-pushing/pictured-movement; fi
             if [[ "$PLAYER" == "movement-instructions" ]]; then study=benchmarks/worded-game-starts/direction-bindings/sentences; fi
             args=(--release "$study/release.json" --hosted "$study/hosted.json")
