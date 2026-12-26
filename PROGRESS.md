@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The Kaggle notebook plays the full starter schedule
+
+The notebook downloaded from Kaggle played **40 minutes across four starter games**. It delivered **11,996 decisions** and missed zero decision intervals. The first 596 pictures and controls matched the earlier opening trials. The official Kaggle client also prepared a version-specific submission in a dry run. [Per-game results and verification](benchmarks/submission-output/first-ranked-entry/) · [Issue 285](https://github.com/lucronn/sdcp/issues/285)
+
 ## Start a fresh conversation on the live VM
 
 The desktop admin now has a **Reset context** button beside **Stop**. It stops an active task and clears the chat. In a two-tab Chrome test, both tabs cleared, the history stayed empty after reload, and the next request reached the test runner with **zero previous turns**. The same VM session stayed online during rollout. [Verification results](benchmarks/desktop-agent-context/reset.json) · [Issue #284](https://github.com/lucronn/sdcp/issues/284)

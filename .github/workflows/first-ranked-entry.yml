@@ -1,0 +1,38 @@
+name: Verify the first ranked entry rehearsal
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'benchmarks/submission-output/first-ranked-entry/**'
+      - '.github/workflows/first-ranked-entry.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /benchmarks/submission-output/first-ranked-entry/
+            /benchmarks/submission-output/kaggle-save/*.py
+            /benchmarks/submission-output/kaggle-save/packed-native/
+            /benchmarks/submission-output/sync_notebook.py
+            /benchmarks/submission-output/submission_output.py
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python -m pip install kaggle==2.2.6 pyarrow polars==2.2.0
+      - name: Exercise the code request without a Kaggle account
+        working-directory: benchmarks/submission-output/first-ranked-entry
+        run: python -m unittest -v test_qualify
+      - name: Recount the original game turns and receipts
+        working-directory: benchmarks/submission-output/first-ranked-entry
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download fifteen-kaggle-package -R "$GITHUB_REPOSITORY" -p mac-returned-stock.tar.gz -D "$RUNNER_TEMP"
+          python practice_report.py records "$RUNNER_TEMP/mac-returned-stock.tar.gz" --check practice.json
