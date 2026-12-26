@@ -139,13 +139,13 @@ def pickups(folder, package, kit, *, manifest_path=HERE / "package.json"):
     return events
 
 
-def compare(case, folder, package, kit, study):
+def compare(case, folder, package, kit, study, *, study_dir=HERE):
     pair = compare_day(
         case,
         folder,
         days=study["days"],
         seconds=study["seconds"],
-        pins={k: HERE / v for k, v in study["pins"].items()},
+        pins={k: study_dir / v for k, v in study["pins"].items()},
     )
     pair["trial_minus_previous"] = pair.pop("trial_minus_selected")
     if difference := pair["first_different_action"]:
@@ -162,7 +162,9 @@ def compare(case, folder, package, kit, study):
             (a["tool"], a["params"]) == (b["tool"], b["params"]) for a, b in pairs
         ),
     )
-    pair["changes"] = pickups(folder / "trial", package, kit)
+    pair["changes"] = pickups(
+        folder / "trial", package, kit, manifest_path=study_dir / study["trial_package"]
+    )
     pair["verified_pickups"] = sum(
         e["status"] == "pictured pickup" for e in pair["changes"]
     )
