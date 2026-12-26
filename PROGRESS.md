@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Making the second turn of Fifteen
+
+Across four paired Linux games, the median time to return the first arrow fell from **171 ms to 96 ms**. I moved the digit templates and a table of puzzle distances to startup. The new player received the second turn in **4 of 4** games. [Watch the two Linux players](media/practice-demos/fifteen-prepared-opening/second-turn.mp4)
+
+The previous player missed the second turn in every Linux game. The new player received all 449 turns each time and solved each board 0.2 seconds sooner, using exactly the same moves. I selected this notebook for contest practice. [Measurements and original games](benchmarks/numbered-tiles/keyboard-shortcuts/prepared/) · [Notebook and source](https://github.com/lucronn/sdcp/releases/tag/fifteen-prepared-opening) · [Issue 272](https://github.com/lucronn/sdcp/issues/272)
+
 ## Finding a shorter finish mid-puzzle
 
 At 2.6 seconds, both players had made six moves on the same sliding puzzle. The trial checked its route again and found a 74-move finish where it had been planning 112. At 3 seconds the selected player pressed Right and the trial pressed Up, on exactly the same picture. The trial finished in **32.4 seconds and 80 moves**. The selected player took **47.6 seconds and 118 moves**. [Watch the two players](media/practice-demos/fifteen-keyboard-route/shorter-finish.mp4)
