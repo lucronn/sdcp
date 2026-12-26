@@ -1,5 +1,11 @@
 name: Compare warehouse routes by total movement
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      cases:
+        description: JSON list of registered cases to run
+        type: string
+        default: '["37","58","79","100","mirrored"]'
 permissions:
   contents: read
 jobs:
@@ -9,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        case: ['37','58','79','100','mirrored']
+        case: ${{ fromJSON(inputs.cases) }}
     steps:
       - uses: actions/checkout@v7
         with:
