@@ -1,0 +1,14 @@
+--- a/agent.py
++++ b/agent.py
+@@ -7300,0 +7301,8 @@
++        self.last_thumbnail = None
++
++    def thumbnail(self, jpeg, width):
++        jpeg = bytes(jpeg)
++        saved = self.last_thumbnail
++        if saved is None or saved[0] != jpeg or saved[1] != width:
++            self.last_thumbnail = (jpeg, width, game_thumbnail(jpeg, width))
++        return self.last_thumbnail[2]
+@@ -7722 +7730 @@
+-        image = game_thumbnail(obs.image, width)
++        image = self.ordered.thumbnail(obs.image, width) if self.ordered else game_thumbnail(obs.image, width)
