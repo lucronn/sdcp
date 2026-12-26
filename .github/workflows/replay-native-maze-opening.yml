@@ -1,0 +1,42 @@
+name: Recheck the saved October 19 maze opening
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /benchmarks/maze-flower-approach/shared-arrow/**/*.py
+            /benchmarks/maze-flower-approach/shared-arrow/pictured-landings/package.json
+            /benchmarks/maze-flower-approach/shared-arrow/pictured-landings/qualification/release.json
+            /benchmarks/numbered-tiles/line-clicks/qualification/release.json
+            /benchmarks/submission-output/public-roster/hosted-linux/inputs.json
+            /benchmarks/submission-output/public-roster/hosted-linux/prepare.py
+            /benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
+            /benchmarks/four-in-a-row/build.py
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Rebuild both releases and replay the original Ubuntu pictures
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python -m pip install -r benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
+          if ! pkg-config --exists libjpeg; then sudo apt-get install -y libjpeg-dev; fi
+          gh run download 51916117999 --repo lucronn/sdcp -n maze-native-oct19 -D "$RUNNER_TEMP/original"
+          python -u benchmarks/maze-flower-approach/shared-arrow/pictured-landings/qualification/recheck.py "$RUNNER_TEMP/original/evidence" "$RUNNER_TEMP/recheck"
+      - uses: actions/upload-artifact@v6
+        with:
+          name: replayed-native-opening
+          path: |
+            ${{ runner.temp }}/recheck/evidence/recheck.json
+            ${{ runner.temp }}/recheck/records/*/audit.json
+            ${{ runner.temp }}/recheck/records/*/pairs.json
+          if-no-files-found: error

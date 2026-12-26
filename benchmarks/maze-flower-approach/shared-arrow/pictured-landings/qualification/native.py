@@ -79,13 +79,14 @@ def one(operation, root, day, role):
     else:
         from audit import audit
         from camera_stream import verify
+        from opening_evidence import opening_after_first_arrow
         part = folder.with_name(role + "-camera.zst.part")
         if part.exists():
             receipt = verify(part, folder / "turns.jsonl")
             part.rename(folder / "decisions.zst")
             save(folder / "camera.json", receipt)
         audit(role, package / "installed", package / "kit", folder, root / "records" / role,
-              expected_seconds=120, day=board_date, pins=read(PINS[role]))
+              expected_seconds=120, day=board_date, pins=read(PINS[role]), opening_reader=opening_after_first_arrow)
 
 
 def pair(root, day):

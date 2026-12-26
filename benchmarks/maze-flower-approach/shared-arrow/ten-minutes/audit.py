@@ -42,7 +42,8 @@ def best(rows):
     }
 
 
-def audit(role, installed, kit, folder, output, *, expected_seconds=SECONDS, day=DAY, pins=None):
+def audit(role, installed, kit, folder, output, *, expected_seconds=SECONDS, day=DAY, pins=None,
+          opening_reader=None):
     sys.path[:0] = [str(installed), str(kit), str(HERE.parent)]
     from hashlib import sha256
 
@@ -69,6 +70,10 @@ def audit(role, installed, kit, folder, output, *, expected_seconds=SECONDS, day
     assert parquet == receipt["gateway_row"] and native["score"] == receipt["raw_score"]
 
     layout = receipt["opening_layout"]
+    if layout is None and opening_reader is not None:
+        layout = opening_reader(folder, rows)
+    if layout is None:
+        raise ValueError("No camera-backed opening layout")
     assert len(layout["frames"]) == len(layout["images"]) == 2 and layout["pictured_date"] == day
     date_frames = dict(zip(layout["frames"], layout["images"], strict=True))
     peak, ending = best(rows), next(row for row in reversed(rows) if row.get("hud"))
