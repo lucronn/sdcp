@@ -1,42 +1,55 @@
-name: Recheck the saved October 19 maze opening
+name: Replay the public Ubuntu maze qualification
 on:
   workflow_dispatch:
 permissions:
   contents: read
-  actions: read
 jobs:
   replay:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 20
+    env:
+      STUDY: benchmarks/maze-flower-approach/shared-arrow/pictured-landings/qualification
     steps:
       - uses: actions/checkout@v7
         with:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
-            /benchmarks/maze-flower-approach/shared-arrow/**/*.py
+            /benchmarks/**/*.py
+            /${{ env.STUDY }}/*.json
+            /${{ env.STUDY }}/ubuntu-tests.txt
+            /benchmarks/maze-flower-approach/shared-arrow/pictured-landings/installed-tests.txt
             /benchmarks/maze-flower-approach/shared-arrow/pictured-landings/package.json
-            /benchmarks/maze-flower-approach/shared-arrow/pictured-landings/qualification/release.json
             /benchmarks/numbered-tiles/line-clicks/qualification/release.json
+            /benchmarks/numbered-tiles/line-clicks/qualification/archives.json
+            /benchmarks/submission-output/episode-boundaries/schedule.json
             /benchmarks/submission-output/public-roster/hosted-linux/inputs.json
-            /benchmarks/submission-output/public-roster/hosted-linux/prepare.py
             /benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
-            /benchmarks/four-in-a-row/build.py
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
-      - name: Rebuild both releases and replay the original Ubuntu pictures
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Install the pinned practice environment
         run: |
           python -m pip install -r benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
           if ! pkg-config --exists libjpeg; then sudo apt-get install -y libjpeg-dev; fi
-          gh run download 51916117999 --repo lucronn/sdcp -n maze-native-oct19 -D "$RUNNER_TEMP/original"
-          python -u benchmarks/maze-flower-approach/shared-arrow/pictured-landings/qualification/recheck.py "$RUNNER_TEMP/original/evidence" "$RUNNER_TEMP/recheck"
-      - uses: actions/upload-artifact@v6
-        with:
-          name: replayed-native-opening
-          path: |
-            ${{ runner.temp }}/recheck/evidence/recheck.json
-            ${{ runner.temp }}/recheck/records/*/audit.json
-            ${{ runner.temp }}/recheck/records/*/pairs.json
-          if-no-files-found: error
+      - name: Restore the published notebooks, original game cameras and organizer kit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          work="$RUNNER_TEMP/qualification"
+          gh release download whole-line-fifteen --repo lucronn/sdcp -D "$work/previous" \
+            -p sdcp-contest.ipynb -p practice-source.tar.gz -p mac-stock.tar.gz -p ubuntu-stock.tar.gz
+          gh release download maze-pictured-landings --repo lucronn/sdcp -D "$work/trial" \
+            -p sdcp-contest.ipynb -p practice-source.tar.gz
+          gh release download maze-native-qualification --repo lucronn/sdcp -D "$work/evidence"
+          cmp "$work/evidence/archives.json" "$STUDY/archives.json"
+          python - "$work/kit" <<'PY'
+          import json, sys
+          from pathlib import Path
+          from runpy import run_path
+          host = Path("benchmarks/submission-output/public-roster/hosted-linux")
+          run_path(str(host / "prepare.py"))["stage_kit"](Path(sys.argv[1]), json.loads((host / "inputs.json").read_bytes()))
+          PY
+      - name: Recheck every decision picture, score, clock swap and selection condition
+        run: |
+          work="$RUNNER_TEMP/qualification"
+          python -u "$STUDY/qualify.py" "$work/previous" "$work/trial" "$work/evidence" --kit "$work/kit"

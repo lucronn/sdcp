@@ -96,6 +96,21 @@ def replay_cameras(previous, trial, assets, kit, root):
             assert inspect(case / "games", root / "packages/trial/installed", kit) == read(
                 HERE / "floor-detour.json"
             )
+            for role in PINS:
+                output = case / (role + "-clock.json")
+                subprocess.run(
+                    [
+                        sys.executable,
+                        HERE / "clock_probe.py",
+                        role,
+                        case / "games" / role,
+                        root / "packages" / role / "installed",
+                        kit,
+                        output,
+                    ],
+                    check=True,
+                )
+                assert read(output) == read(HERE / output.name)
         for role in PINS:
             (case / "games" / role / "decisions.zst").unlink()
 
@@ -203,4 +218,7 @@ if __name__ == "__main__":
         save(args.output, result)
     else:
         assert result == read(HERE / "qualification.json")
-        print("Verified native qualification:", result["qualified"])
+        print(
+            "Reproduced the registered outcome. Selected download:",
+            result["trial"] if result["qualified"] else result["baseline"],
+        )
