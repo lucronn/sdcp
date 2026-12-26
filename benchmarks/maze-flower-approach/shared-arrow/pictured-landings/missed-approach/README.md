@@ -20,6 +20,10 @@ Three pairs played two minutes apiece on native Ubuntu 24.04. Each pair had the 
 
 The historical pickup board played out differently this time. Both notebooks collected the last flower at 113.6 seconds, before the final five-second rule began. In a separate replay of the original close call, the revised rule kept all 12 recorded decisions, including the pickup at 116.2 and the ascent at 117.0. The fresh pair reached the same 418-point picture at 114.8. [Historical control and its original picture hashes](historical-pickup.json) · [Earlier control camera](https://github.com/lucronn/sdcp/releases/download/maze-current-deadline/mac-first-october.tar.zst)
 
+## A live chase worth keeping
+
+In a separate 14-second practice pair on Mac, both frozen notebooks had **4.4 seconds left** when they decided to chase a moving flower. It moved twice. Both picked it up at **10.6 seconds** and climbed at **12.6**. All 69 inputs and pictures matched between players. I chose this short clock after seeing the pickup on the longer October 20 recording. It tests the closing rule on a known opportunity. [Watch the successful chase](https://lucronn.github.io/sdcp/#replay-30cf40c40de32ea8?t=15.6) · [Targeted control design](short-control.md) · [Pictured result](short-result.json) · [Original games](https://github.com/lucronn/sdcp/releases/download/maze-missed-approach/mac-14s-flower.tar.gz)
+
 The change tracks one issued arrow. To abandon a chase, the notebook needs the organizer's acknowledgment, a pictured one-square move, one battery spent, the same nutrient count and a visibly moving flower. It compares the remaining time with the walking time it just observed. All 938 installed tests passed on Mac and Ubuntu. The four stock games repeated their scores, and both offline save layouts produced the expected file. The notebook remains experimental. [Planner change](planner.patch) · [Ubuntu suite](ubuntu-tests.txt) · [Four-game comparison](ubuntu-stock.json) · [Notebook and original game recordings](https://github.com/lucronn/sdcp/releases/tag/maze-missed-approach)
 
 ## Reproduce the comparison

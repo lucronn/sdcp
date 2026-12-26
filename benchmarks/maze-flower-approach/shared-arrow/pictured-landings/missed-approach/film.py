@@ -17,9 +17,9 @@ scene, panel, view, sampled, font = (film[k] for k in ("scene", "panel", "view",
 SIDES = (("parent", "Previous player", "#a9c7ff"), ("trial", "Revised player", "#84e0ae"))
 
 
-def card(title, sub, footer, shots):
+def card(title, sub, footer, shots, *, sides=SIDES):
     image, draw = scene(title, sub)
-    for i, ((role, label, color), (row, jpeg, last)) in enumerate(zip(SIDES, shots, strict=True)):
+    for i, ((role, label, color), (row, jpeg, last)) in enumerate(zip(sides, shots, strict=True)):
         hud = row.get("hud")
         line = (
             f"Floor {hud['floor']}     {hud['nutrients']} nutrients     {hud['battery']} battery"
@@ -108,7 +108,43 @@ def scorecard(records, comparison, case, field, title, footer):
     return card(title, pair["date"] + "    ·    Native Ubuntu practice", footer, shots)
 
 
-def render(records, results, destination):
+def successful_chase(control):
+    proof = json.loads((HERE / "short-result.json").read_bytes())
+    assert proof["qualified"] and proof["same_actions_and_pictures"]
+    event = proof["sides"]["trial"]["confirmed"]
+    start, gain, ascent = (event[key] for key in ("approach", "pickup", "ascent"))
+    folder = control / "trial"
+    wanted = set(range(start["frame"], ascent["frame"] + 1, 4))
+    samples = list(sampled(folder, ledger(folder), wanted))
+    first, first_image, _ = samples[0]
+    assert first["image_sha256"] == start["jpeg"]
+    left = (first, first_image, f"{first['seconds']:.1f} s   ·   Start the chase")
+    sides = (("start", "First decision", "#a9c7ff"), ("later", "What the robot saw next", "#84e0ae"))
+    for row, jpeg, _ in samples[1:]:
+        is_gain = row["frame"] == gain["frame"]
+        if is_gain:
+            assert row["image_sha256"] == gain["jpeg"]
+        if row["frame"] == ascent["frame"]:
+            assert row["image_sha256"] == ascent["jpeg"]
+        status = (
+            "Flower collected"
+            if is_gain
+            else "Next floor"
+            if row["frame"] == ascent["frame"]
+            else "In play"
+        )
+        shots = (left, (row, jpeg, f"{row['seconds']:.1f} s   ·   {status}"))
+        frame = card(
+            "What if the chase is worth it?",
+            "Revised player    ·    14-second practice control on Mac",
+            "Both players kept chasing, collected the flower, and made it upstairs.",
+            shots,
+            sides=sides,
+        )
+        yield from [frame] * (23 if is_gain or row["frame"] == ascent["frame"] else 3)
+
+
+def render(records, results, destination, control=None):
     comparison = json.loads(results.read_bytes())
     pair = comparison["pairs"]["diagnostic"]["players"]
     a, b = (pair[role]["arrows_on_floor_14"] for role, _, _ in SIDES)
@@ -126,6 +162,8 @@ def render(records, results, destination):
                     f"Floor 14 took {a} arrows for the previous player and {b} for the revised player.",
                 )
             ] * 38
+        if control is not None:
+            yield from successful_chase(control)
         for case, title in (
             ("diagnostic", "How did the two-minute game end?"),
             ("pickup", "The historical pickup board"),
@@ -183,5 +221,8 @@ if __name__ == "__main__":
     cli = ArgumentParser(description=__doc__)
     for name in ("records", "results", "output"):
         cli.add_argument(name, type=Path)
+    cli.add_argument(
+        "--control", type=Path, help="Paired 14-second game folders for the live pickup segment"
+    )
     args = cli.parse_args()
-    render(args.records, args.results, args.output)
+    render(args.records, args.results, args.output, args.control)

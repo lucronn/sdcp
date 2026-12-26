@@ -6,7 +6,7 @@
 
 My maze player took one step toward a flower and was still three squares away. The old version tried again. The revised version turned back. It reached floor 15 **0.8 seconds sooner**, with two more battery points and the same 25 nutrients. [Watch both players](media/practice-demos/maze-missed-approach/turning-back.mp4)
 
-That saved two moves and earned exactly zero extra points. The three practice boards finished tied at **390, 300 and 418**. All six games ran the full two minutes. [See the original pictures and scores](benchmarks/maze-flower-approach/shared-arrow/pictured-landings/missed-approach/) · [Issue 257](https://github.com/lucronn/sdcp/issues/257)
+That saved two moves and earned exactly zero extra points. The three practice boards finished tied at **390, 300 and 418**. All six games ran the full two minutes. I also gave the players a 14-second clock with a flower they could catch. Both collected it at 10.6 seconds and made it upstairs at 12.6. [Watch that chase](media/practice-demos/maze-missed-approach/turning-back.mp4#t=15.6) · [See the original pictures and scores](benchmarks/maze-flower-approach/shared-arrow/pictured-landings/missed-approach/) · [Issue 257](https://github.com/lucronn/sdcp/issues/257)
 
 ## The maze player on native Ubuntu
 
