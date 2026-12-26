@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The puzzle decoder takes a break
+
+On a 90-second sliding puzzle the Mac notebook decoded **94 pictures instead of 449**. It still checked every decision. Across six paired runs, that cut total decision CPU by **54.0% on Mac** and **67.8% on Ubuntu**. [Watch the two decode counters](media/practice-demos/numbered-picture-reuse/puzzle-decodes.mp4) · [Timing samples and game results](benchmarks/numbered-tiles/unchanged-picture/)
+
+Both notebooks solved two fresh boards in the same number of moves and the same game time on each host. The revised notebook is now the practice download. [Practice selection](benchmarks/numbered-tiles/unchanged-picture/selection.json) · [Issue 289](https://github.com/lucronn/sdcp/issues/289)
+
 ## One notebook plays Dinosaur and Fifteen
 
 The new practice download cleared **70 cactus groups** and solved a **55-move sliding puzzle** without restarting between games. The previous download managed 44 groups and needed 57 slides on the same course and puzzle. Reversing the order reproduced both results on Mac and Ubuntu. [Watch both games in 24 seconds](media/practice-demos/runner-and-fifteen/two-games.mp4) · [Original game records and results](benchmarks/submission-output/runner-and-fifteen/)
