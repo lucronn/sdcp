@@ -209,4 +209,12 @@ if __name__ == "__main__":
         write(a.write, result)
     else:
         assert result == read(HERE / "qualification.json")
+        if result["qualified"]:
+            from installed import verify as verify_install
+
+            verify_install(
+                a.trial / "fifteen-control-circuit.tar.gz",
+                HERE / "installed-entry.tar.gz",
+                read(HERE / "installed-entry.json"),
+            )
     print(json.dumps(result, indent=2))

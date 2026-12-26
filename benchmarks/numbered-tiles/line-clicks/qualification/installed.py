@@ -36,6 +36,10 @@ def verify(original, archive, report):
         )
     with tarfile.open(original) as live, tarfile.open(archive) as current:
         events = actions(live.extractfile(f"trial/games/{GAME}/turns.jsonl").read())
+        assert (
+            json.load(live.extractfile(f"trial/games/{GAME}/practice.json"))["seed"]
+            == report["seed"]
+        )
         rerun = actions(current.extractfile("turns.jsonl").read())
         game = json.load(current.extractfile("practice.json"))
         (native,) = json.load(current.extractfile("gga_run_details.json"))[
@@ -61,14 +65,19 @@ def verify(original, archive, report):
             == 0
         )
         assert len(events) == len(rerun) == game["steps"] == native["steps"] == 149
+        assert report["identical_decisions"] == len(events)
         assert all(a[:3] == b[:3] for a, b in zip(events, rerun, strict=True))
         assert (
             sum(a == b for a, b in zip(events, rerun, strict=True))
             == report["identical_decision_pictures"]
         )
+        assert [
+            a[0] for a, b in zip(events, rerun, strict=True) if a[3] != b[3]
+        ] == report["different_picture_frames"]
         row = read(HERE / "control-games.json")["players"]["trial"]["games"][GAME]
         assert sum(r[1] == "click" for r in rerun) == row["actions"]["click"]
         frame = round(row["won_s"] * 20)
+        assert row["won_s"] == report["pictured_finish_s"]
         assert next(r for r in rerun if r[0] == frame) == next(
             r for r in events if r[0] == frame
         )
@@ -149,6 +158,12 @@ def install(project, kit, original, out):
         identical_decision_pictures=sum(
             a == b for a, b in zip(before, after, strict=True)
         ),
+        different_picture_frames=[
+            a[0] for a, b in zip(before, after, strict=True) if a[3] != b[3]
+        ],
+        pictured_finish_s=read(HERE / "control-games.json")["players"]["trial"][
+            "games"
+        ][GAME]["won_s"],
     )
     verify(original, archive, report)
     write(out / "installed-entry.json", report)
