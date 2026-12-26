@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## What one more pickup cost
+
+At 78.2 seconds both players were beside the stairs with 31 charge. The selected player went down. The trial went left after a flower. It reached the flower’s old square four moves later. The counter finally went up at 83.4 seconds. The detour brought one more nutrient onto floor 4 and left the trial with **25 charge**, down from **30**. [Watch the chase and the actual counters](media/practice-demos/maze-short-crossing/one-more-pickup.mp4)
+
+The 100-second Mac score went from **24 to 36**. Over four minutes on Ubuntu the best score rose from **32 to 36**. Both players stopped on floor 4. The diagnostic required an extra pickup and more charge at the crossing, plus floor 5 and more than 32 points on Ubuntu. I kept the selected notebook and left the three qualification boards unopened. [First-game scores and release criteria](benchmarks/maze-reserves/short-crossing/) · [Native run](https://github.com/lucronn/sdcp/actions/runs/51951976113) · [Issue 266](https://github.com/lucronn/sdcp/issues/266)
+
 ## One different step in the maze
 
 At 94.2 seconds the old maze player turned back onto the empty square it had just left. The trial turned down and reached the next floor **10.6 seconds sooner**. It reached floor 27 seven seconds earlier and had time to collect three nutrients there. On the 200-second Mac clock the score rose from **972 to 1,026**. [Watch both turns and the original score displays](media/practice-demos/maze-repeated-walk/one-different-step.mp4)

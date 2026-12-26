@@ -1,0 +1,119 @@
+{
+  "roles": [
+    "parent",
+    "trial"
+  ],
+  "boards": {
+    "mac-diagnostic": {
+      "seconds": 100,
+      "matched": [
+        499,
+        499
+      ],
+      "peak": [
+        24,
+        36
+      ],
+      "floor": [
+        4,
+        4
+      ],
+      "crossing": [
+        {
+          "battery": 30,
+          "nutrients": 6,
+          "floor": 4,
+          "score": 24
+        },
+        {
+          "battery": 25,
+          "nutrients": 7,
+          "floor": 4,
+          "score": 28
+        }
+      ],
+      "first_difference": {
+        "seconds": 78.2,
+        "frame": 1564,
+        "same_picture": true,
+        "selected": [
+          "press_key",
+          {
+            "key": "ArrowDown"
+          }
+        ],
+        "trial": [
+          "press_key",
+          {
+            "key": "ArrowLeft"
+          }
+        ]
+      },
+      "pickup_seconds": 83.4,
+      "crossing_gain": {
+        "battery": -5,
+        "nutrients": 1
+      }
+    },
+    "ubuntu-diagnostic": {
+      "seconds": 240,
+      "matched": [
+        1199,
+        1199
+      ],
+      "peak": [
+        32,
+        36
+      ],
+      "floor": [
+        4,
+        4
+      ],
+      "crossing": [
+        {
+          "battery": 30,
+          "nutrients": 6,
+          "floor": 4,
+          "score": 24
+        },
+        {
+          "battery": 25,
+          "nutrients": 7,
+          "floor": 4,
+          "score": 28
+        }
+      ],
+      "first_difference": {
+        "seconds": 78.2,
+        "frame": 1564,
+        "same_picture": true,
+        "selected": [
+          "press_key",
+          {
+            "key": "ArrowDown"
+          }
+        ],
+        "trial": [
+          "press_key",
+          {
+            "key": "ArrowLeft"
+          }
+        ]
+      },
+      "pickup_seconds": 83.4,
+      "crossing_gain": {
+        "battery": -5,
+        "nutrients": 1
+      }
+    }
+  },
+  "checks": {
+    "mac_complete": true,
+    "mac_pickup_and_charge": false,
+    "ubuntu_complete": true,
+    "ubuntu_pickup_and_charge": false,
+    "ubuntu_floor_five": false,
+    "ubuntu_above_32": true
+  },
+  "primary_passed": false
+}
