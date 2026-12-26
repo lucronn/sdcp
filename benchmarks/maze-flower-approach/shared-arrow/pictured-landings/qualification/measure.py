@@ -65,7 +65,7 @@ def compare_stock(host, previous, trial, notebook, *, pins=PINS, previous_pin=No
     }
 
 
-def compare_day(day, folder, *, days=DAYS, pins=PINS):
+def compare_day(day, folder, *, days=DAYS, pins=PINS, seconds=120):
     results = {}
     rows = {}
     openings = []
@@ -108,8 +108,8 @@ def compare_day(day, folder, *, days=DAYS, pins=PINS):
         results[role]["complete"] = (
             audit["clock_complete"]
             and audit["clean_inputs"]
-            and audit["decision_slots"] == 599
-            and [r["frame"] for r in rows[role]] == list(range(4, 2400, 4))
+            and audit["decision_slots"] == seconds * 5 - 1
+            and [r["frame"] for r in rows[role]] == list(range(4, seconds * 20, 4))
             and not any(cadence[k] for k in ("replaced", "refused", "dropped", "relaunches", "reloads"))
         )
     same = openings[0] == openings[1]

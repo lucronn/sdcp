@@ -1,0 +1,153 @@
+--- a/agent.py
++++ b/agent.py
+@@ -2848,10 +2848,10 @@
+                 low = charge + 1
+         return low if low <= 50 else None
+ 
+-    def deplete(self, opening):
++    def deplete(self, opening, *, target=1, crossings=None):
+         key = self.opening_key(opening)
+-        target = 1
+-        for room, gain in [(key, None), *reversed(self.crossings)]:
++        path = self.crossings if crossings is None else crossings
++        for room, gain in [(key, None), *reversed(path)]:
+             if room not in self.targets and len(self.targets) >= 96:
+                 del self.targets[next(iter(self.targets))]
+             self.targets[room] = max(target, self.targets.get(room, 0))
+@@ -3144,12 +3144,47 @@
+                 and bool(middle_pictures) and all(picture[0] == pair.middle for picture in middle_pictures))
+ 
+ 
++@dataclass
++class TerminalMazeExit:
++    frame: int
++    viewport: tuple
++    visit: tuple
++    board: str
++    food: int
++    arrow: str
++    sent: tuple
++    waited: bool = False
++    arrival: str | None = None
++    path: tuple = ()
++
++    @staticmethod
++    def valid_board(board):
++        return (len(board) == 600 and board.count('@') == board.count('>') == 1
++                and not set(board) - set('#.@bf>'))
++
++    @staticmethod
++    def station_cost(first, second):
++        def markers(board):
++            return tuple((i, c) for i, c in enumerate(board) if c in '@b>')
++        if markers(first) != markers(second):
++            return None
++        player, stairs = first.index('@'), first.index('>')
++        supplies = tuple(i for i, c in markers(first) if c != '@')
++        def cost(walls):
++            routes = first_contacts(DUNGEON_WIDTH, walls, player, supplies, DUNGEON_KEYS)
++            return min((distance + (target == stairs) for target, (distance, _) in routes.items()), default=51)
++        open_cost = cost(bytes(a == b == '#' for a, b in zip(first, second)))
++        closed_cost = cost(bytes(a == '#' or b == '#' for a, b in zip(first, second)))
++        return open_cost if open_cost == closed_cost and 1 <= open_cost <= 50 else None
++
++
+ class MazeRoomMemory:
+     """Compare completed settings at an exact pictured opening within one episode."""
+     def __init__(self):
+         self.outcomes = {}
+         self.crossings = CrossingRoutes()
+         self.reserves = MazeReserves()
++        self.terminal_exit = None
+         self.saw_entry_shortage = False
+         self.visit = None
+         self.floor = None
+@@ -3188,6 +3223,71 @@
+             del samples[next(iter(samples))]
+         samples[key] = RoomYield(policy, start_charge, food - start_food, charge - start_charge)
+ 
++    def issued(self, obs, scene, action):
++        pending = self.terminal_exit
++        if pending is not None:
++            pending.sent = (action.tool, action.params.get('key')) if action else None
++            return
++        if not scene or scene[1].get('battery') != 1 or self.visit is None or not action:
++            return
++        cells, hud = scene
++        key = action.params.get('key')
++        frame = getattr(obs, 'frame', None)
++        info = getattr(obs, 'info', None) or {}
++        viewport = info.get('width'), info.get('height')
++        floor, food = hud.get('floor'), hud.get('nutrients')
++        if (action.tool != 'press_key' or key not in DUNGEON_KEYS or type(frame) is not int
++                or frame != self.frame or frame % 4 or info.get('fps') != 20 or self.cadence != 4
++                or abs(obs.elapsed_s - frame / 20) > .00001 or not all(type(v) is int and v > 0 for v in viewport)
++                or floor != self.visit[0][0] or type(floor) is not int or type(food) is not int or food < 1
++                or hud.get('score') != floor * food or not TerminalMazeExit.valid_board(cells)):
++            return
++        player, stairs = cells.index('@'), cells.index('>')
++        if adjacent_stair_arrow(player, stairs) == key:
++            self.terminal_exit = TerminalMazeExit(frame, viewport, self.visit, ''.join(cells), food,
++                                                  key, ('press_key', key))
++
++    def read_terminal_exit(self, cells, hud, obs, clean):
++        order, self.terminal_exit = self.terminal_exit, None
++        info = getattr(obs, 'info', None) or {}
++        frame = getattr(obs, 'frame', None)
++        if (not clean or frame != order.frame + 4 or info.get('fps') != 20 or self.cadence != 4
++                or abs(obs.elapsed_s - frame / 20) > .00001
++                or (info.get('width'), info.get('height')) != order.viewport or not hud or order.sent is None):
++            return
++        ack = obs.last_action
++        run, received = ack.get('run_frame'), ack.get('received_frame')
++        if (ack.get('tool') != order.sent[0] or type(run) is not int or type(received) is not int
++                or not order.frame < run <= received <= frame):
++            return
++        floor = order.visit[0][0]
++        food = order.food
++        arrival = (hud.get('floor'), hud.get('nutrients'), hud.get('battery'), hud.get('score'))
++        landed = arrival == (floor + 1, food, 0, (floor + 1) * food) and all(type(v) is int for v in arrival)
++        if order.arrival is not None:
++            if landed and order.sent in (('skip', None), ('press_key', 'r')) and order.valid_board(cells):
++                target = order.station_cost(order.arrival, cells)
++                if target is not None and target > 1:
++                    self.reserves.deplete(order.visit[0], target=target, crossings=order.path)
++            return
++        expected = ('skip', None) if order.waited else ('press_key', order.arrow)
++        if self.visit is not order.visit or order.sent != expected:
++            return
++        board = ''.join(cells)
++        if landed:
++            if board == order.board:
++                return
++            order.path = tuple(self.reserves.crossings)
++            self.reserves.deplete(order.visit[0])
++            if order.valid_board(board):
++                order.arrival = board
++                order.frame = frame
++                self.terminal_exit = order
++        elif not order.waited and arrival == (floor, food, 1, floor * food) and board == order.board:
++            order.frame = frame
++            order.waited = True
++            self.terminal_exit = order
++
+     def observe(self, cells, hud, obs, base, board_visible):
+         frame = getattr(obs, 'frame', None)
+         cadence = (getattr(obs, 'info', None) or {}).get('grid_frames')
+@@ -3197,6 +3297,8 @@
+                  and prior.get('ok') is True and prior.get('frame') == frame
+                  and not any(prior.get(k) for k in ('dropped', 'error', 'notice', 'replaced')))
+         self.frame, self.cadence = frame, cadence
++        if self.terminal_exit is not None:
++            self.read_terminal_exit(cells, hud, obs, clean)
+         if not clean:
+             self.reserves.reset_chain()
+             self.visit = self.override = self.food = self.floor = None
+@@ -3448,6 +3550,7 @@
+     def step(self, obs, *, require_match=False):
+         action = self._step(obs, require_match=require_match)
+         self.room_memory.crossings.last_reply = action.params.get('key') if action and action.tool=='press_key' else None
++        self.room_memory.issued(obs, self.last_scene, action)
+         return action
+ 
+     def _step(self, obs, *, require_match=False):

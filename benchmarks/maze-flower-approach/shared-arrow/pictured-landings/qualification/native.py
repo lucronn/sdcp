@@ -23,6 +23,9 @@ TRIAL_PACKAGE = HERE.parent / "package.json"
 DAYS = {"oct18": ("2033-10-18", ("parent", "trial")), "oct19": ("2033-10-19", ("trial", "parent"))}
 
 
+SECONDS = 120
+
+
 def read(path):
     return json.loads(path.read_bytes())
 
@@ -76,7 +79,7 @@ def one(operation, root, day, role):
     if operation == "play":
         from play import play
         play(role, package, package / "kit", folder, pins=read(PINS[role]),
-             board_date=date.fromisoformat(board_date), seconds=120)
+             board_date=date.fromisoformat(board_date), seconds=SECONDS)
     else:
         from audit import audit
         from camera_stream import verify
@@ -87,7 +90,7 @@ def one(operation, root, day, role):
             part.rename(folder / "decisions.zst")
             save(folder / "camera.json", receipt)
         audit(role, package / "installed", package / "kit", folder, root / "records" / role,
-              expected_seconds=120, day=board_date, pins=read(PINS[role]), opening_reader=opening_after_first_arrow)
+              expected_seconds=SECONDS, day=board_date, pins=read(PINS[role]), opening_reader=opening_after_first_arrow)
 
 
 def pair(root, day, study=None):
@@ -120,7 +123,7 @@ def pair(root, day, study=None):
 
 
 def main():
-    global DAYS, PINS, TRIAL_PACKAGE
+    global DAYS, PINS, TRIAL_PACKAGE, SECONDS
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("operation", choices=("run", "play", "audit"))
     parser.add_argument("root", type=Path)
@@ -132,6 +135,9 @@ def main():
         args.study = args.study.resolve()
         study = read(args.study)
         DAYS = study["days"]
+        SECONDS = study.get("seconds", 120)
+        if type(SECONDS) is not int or SECONDS <= 0:
+            parser.error("Study seconds must be a positive integer")
         PINS = {role: args.study.parent / study["pins"][role] for role in ("parent", "trial")}
         TRIAL_PACKAGE = args.study.parent / study["trial_package"]
     if args.case not in (*DAYS, "stock"):
