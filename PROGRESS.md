@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The puzzle notebook Kaggle returned
+
+I downloaded the private version Kaggle saved and gave it the same sliding puzzle as the selected release. Both notebooks solved the fresh Linux puzzle in **39.0 seconds with the same 97 moves**. Each received its second camera update at frame 8. [Watch both games](media/practice-demos/kaggle-fifteen-openings/saved-second-turn.mp4)
+
+The saved player reproduced **1,796 of 1,796 decisions** on the four original Linux recordings. On the four public starter games, the Mac run matched **596/596 controls**, **596/596 pictures** and **591/592** input acknowledgments on the same frame. One Cavebots click landed one frame later (50 ms). All fresh-game checks passed. [Measurement and code](benchmarks/numbered-tiles/keyboard-shortcuts/prepared/kaggle/) · [Issue 277](https://github.com/lucronn/sdcp/issues/277)
+
 ## The racer reads boxes from an earlier picture
 
 On the ten-minute road, my racer opened **2,853** earlier pictures to locate orange obstacles. It used to build a color image and split it into channels each time. Now it reads the boxes directly from the decoder’s pixels. The JPEG still gets decoded. [Watch the reader work](media/practice-demos/racing-earlier-landmarks/read-the-boxes.mp4)

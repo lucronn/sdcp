@@ -21,8 +21,10 @@ def read(path):
     return json.loads(path.read_bytes())
 
 
-def film(case, live, evidence, destination):
-    report = read(evidence/"comparison.json")
+def film(case, live, evidence, destination, *, report=None, labels=("Previous player","Tables ready before play"),
+         opening_title="One puzzle. Two first replies."):
+    if report is None:
+        report = read(evidence/"comparison.json")
     players = []
     for role in ("selected", "trial"):
         game = live/f"{case}-{role}"/"game"
@@ -36,7 +38,7 @@ def film(case, live, evidence, destination):
         players.append((shots, turns, [r["frame"] for r in moves], report["runs"][role]))
     assert players[0][0][4].stem == players[1][0][4].stem
     section = [
-        ("One puzzle. Two first replies.", "Both players read this picture and choose the same arrow.", [4]*62),
+        (opening_title, "Both players read this picture and choose the same arrow.", [4]*62),
         ("Did the next turn arrive?", "The organizer asks for a decision every four game frames.", [8]*68),
         ("Follow the actual play", "Each counter advances when the camera confirms a legal tile swap.", list(range(12, min(1796,
           max(round(row[3]["game"]["won_s"]*20) for row in players)+10), 4))),
@@ -54,7 +56,7 @@ def film(case, live, evidence, destination):
                 draw.text((44,22), title, font=FONT(44,True), fill=INK)
                 draw.text((44,85), caption, font=FONT(23), fill=DIM)
                 draw.line((44,132,1036,132), fill="#bac8bf", width=2)
-                for x,label,(shots,turns,moves,row) in zip((274,806),("Previous player","Tables ready before play"),players):
+                for x,label,(shots,turns,moves,row) in zip((274,806),labels,players):
                     draw.text((x,155), label, anchor="mt", font=FONT(29,True), fill=INK)
                     board = STYLE["board_crop"](shots[tick],4,4)
                     image.paste(board,(x-board.width//2,351-board.height//2))

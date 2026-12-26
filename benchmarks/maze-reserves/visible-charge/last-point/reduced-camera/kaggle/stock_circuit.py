@@ -19,14 +19,15 @@ sys.path.insert(0, str(BENCH / "submission-output"))
 from sync_notebook import fetch
 
 
-def circuit(project, kit, work, assets, returned=None):
+def circuit(project, kit, work, assets, returned=None, *, study=HERE, original_manifest=None):
     work.mkdir(parents=True)
     assets.mkdir(parents=True, exist_ok=True)
-    package = json.loads((HERE.parent / "package.json").read_bytes())
-    hosted = json.loads((HERE / "hosted.json").read_bytes())
-    natives = json.loads((HERE / "readers.json").read_bytes())
+    package = json.loads((study.parent / "package.json").read_bytes())
+    hosted = json.loads((study / "hosted.json").read_bytes())
+    natives = json.loads((study / "readers.json").read_bytes())
     tag = natives["release"]
-    meta = json.loads((HERE.parent / "live-archives.json").read_bytes())
+    manifest = original_manifest or study.parent / "live-archives.json"
+    meta = json.loads(manifest.read_bytes())
     book = work / "returned.ipynb"
     if returned is None:
         released = work / "selected.ipynb"
