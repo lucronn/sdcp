@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Flying through pipe gaps
+
+The previous notebook scored zero in all nine 30-second matches. SDCP cleared **at least three gates in one life on seven of nine**, including all four runs on an independently authored game. In the replay it uses 17 flaps and scores its third point at **25.85 seconds**. On the two misses, the bird clipped the upper pipe at scores of 0 and 1. [Watch the paired cameras](media/practice-demos/flapping-gaps/independent-court.mp4) · [All nine matches and source](benchmarks/flapping-gaps/court-and-opening/) · [Private Kaggle build](benchmarks/flapping-gaps/court-and-opening/kaggle/hosted.json) · [Issue 290](https://github.com/lucronn/sdcp/issues/290)
+
 ## Timing individual flaps
 
 The old notebook stayed on the game-over screen. A camera-guided player restarted the bird and passed **four gates in one life**. The visible score hit 4 at **25.65 seconds**. Both used the same one-line restart repair. The first different viewport and independent game both scored zero. [Watch the paired cameras](media/practice-demos/flapping-gaps/timing-the-flap.mp4) · [Measurements and fixture change](benchmarks/flapping-gaps/) · [Issue 290](https://github.com/lucronn/sdcp/issues/290)
