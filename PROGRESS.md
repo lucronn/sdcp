@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Reading the same 2048 tile once
+
+The contest player now checks whether it has already read a tile with exactly the same pixels. On a 30-second 2048 recording, that cut digit reads from **2,305 to 574**. Both players made the same **1,046 decisions** across three recordings. The whole player used **2.7–2.9% less CPU on Ubuntu**. Scores tied in both fresh Ubuntu games. I set a 5% target for promoting the revision, so it stays experimental. [Watch which tiles needed another read](media/practice-demos/repeated-merge-faces/which-tiles-need-reading.mp4) · [All CPU timings and eight fresh games](benchmarks/animated-number-merge/repeated-faces/) · [Issue 239](https://github.com/lucronn/sdcp/issues/239)
+
 ## What changed in the desktop reader
 
 I reran the current desktop reader on 24 saved edits from two Linux text editors. The same OCR engine found the expected word **4/24** times reading the whole selected area. Reading just the changed line still got **4/24**. When SDCP used the previous picture to isolate the moving cursor stroke, it got **18/24**. Median local processing fell from **36.6 ms to 2.8 ms**. Six edits still failed. These timings start with the native pixels in memory. [Scrub individual edits](https://lucronn.github.io/sdcp/editor-test/#edit-5) · [Watch both readers](benchmarks/desktop-demos/first-changed-text/comparison.mp4) · [All 24 results and timings](benchmarks/desktop-demos/first-changed-text/dec-25-repeat.json) · [Issue 192](https://github.com/lucronn/sdcp/issues/192)
