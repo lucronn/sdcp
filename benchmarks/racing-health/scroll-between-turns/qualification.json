@@ -1,0 +1,119 @@
+{
+  "checks": {
+    "complete": true,
+    "all_replies": true,
+    "same_layout": true,
+    "same_until_changed_reply": true,
+    "no_extra_crash": true,
+    "no_score_loss": false,
+    "distinct_layouts": true,
+    "enough_measured_targets": false,
+    "lower_forecast_error": true,
+    "consistent_fresh_forecasts": true,
+    "score_gain": false,
+    "native_jobs_succeeded": true
+  },
+  "eligible_for_starter_checks": false,
+  "improved": [
+    "fresh-a"
+  ],
+  "unchanged_or_better_forecast": [
+    "fresh-b",
+    "fresh-c",
+    "fresh-d"
+  ],
+  "changed_tracks": 15,
+  "fresh_absolute_error_sum": {
+    "release": 150.5,
+    "trial": 1.5
+  },
+  "fresh_mean": {
+    "release": 10.033333333333333,
+    "trial": 0.1
+  },
+  "stock_reference": {
+    "release": {
+      "game": "off_line",
+      "unit": "points",
+      "minutes": 10.0,
+      "game_s": 600.0,
+      "complete": true,
+      "rule": {
+        "metric": "score",
+        "direction": "maximize",
+        "reference": 781
+      },
+      "raw_score": null,
+      "gateway_row": {
+        "game_id": "off_line",
+        "score": 0.0
+      },
+      "comparisons": {
+        "observed": {
+          "value": 3530,
+          "normalized": 1.0,
+          "evidence": "corroborated_racing_hud",
+          "lower_bound": false,
+          "unavailable": null
+        }
+      }
+    },
+    "trial": {
+      "game": "off_line",
+      "unit": "points",
+      "minutes": 10.0,
+      "game_s": 600.0,
+      "complete": true,
+      "rule": {
+        "metric": "score",
+        "direction": "maximize",
+        "reference": 781
+      },
+      "raw_score": null,
+      "gateway_row": {
+        "game_id": "off_line",
+        "score": 0.0
+      },
+      "comparisons": {
+        "observed": {
+          "value": 3529,
+          "normalized": 1.0,
+          "evidence": "corroborated_racing_hud",
+          "lower_bound": false,
+          "unavailable": null
+        }
+      }
+    }
+  },
+  "registration_commit": "a8227d58e4456b403c35f408414300d451920e1c",
+  "native_run": "https://github.com/lucronn/sdcp/actions/runs/51973843978",
+  "native_jobs": {
+    "race (fresh-b)": "success",
+    "race (stock-trial)": "success",
+    "race (fresh-d)": "success",
+    "race (fresh-a)": "success",
+    "race (stock-release)": "success",
+    "race (development)": "success",
+    "race (fresh-c)": "success"
+  },
+  "previous": {
+    "release": "fifteen-prepared-opening",
+    "source": "84ffc8207851065b2b3ed429d51aa916acfee2d549ade42bd3c5327315ea8c1c",
+    "notebook": "a60381c8f06a3924ddf6f38abbe0ad873b0498484e14d8b27f39efa4a49ee176"
+  },
+  "trial": {
+    "parent": "84ffc8207851065b2b3ed429d51aa916acfee2d549ade42bd3c5327315ea8c1c",
+    "source": "4986134525d577d3acf5bef7ec969b69112589c132e9fe406f39c966757d21f4",
+    "notebook": "58645f8230c418dea9d8e84a132cfec6b6d93e32d57e1145d620582d24e1bfaa",
+    "agent": "6ba86492061912a1a713733cc272083fb9dc5b329610b45435bc60e7aba9c59d",
+    "installed_tests": 939,
+    "native_helpers": [
+      "change_grid_v1.so",
+      "clear_search_v1.so",
+      "jpeg_rows_v1.so",
+      "mask_windows_v1.so",
+      "merge_board_v1.so",
+      "race_resize_v1.so"
+    ]
+  }
+}

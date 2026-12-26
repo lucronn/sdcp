@@ -35,11 +35,10 @@ def stage(root, local, *, study=HERE, test_pattern="test_race_finish.py"):
         (previous/"installed").symlink_to(previous/"source",target_is_directory=True)
         kit=previous/"kit"
         candidate=root/"candidate-package"
-        scripts=HERE.parent/"racing-side-clearance"
-        sys.path.insert(0,str(scripts))
-        pack=run_path(str(scripts/"release_package.py"))["package"]
-        built=pack(previous/"practice-source.tar.gz",kit,candidate,study=study,test_pattern=test_pattern)
-        if built!=read(study/"package.json"):
+        builder=HERE.parent/"racing-side-clearance/release_package.py"
+        subprocess.run([sys.executable,builder,previous/"practice-source.tar.gz",kit,candidate,
+                        "--study",study,"--tests",test_pattern],check=True)
+        if read(candidate/"package.json")!=read(study/"package.json"):
             raise ValueError("Native notebook build differs from the frozen entrant")
     if (root/"kit").resolve()!=kit.resolve():
         (root/"kit").symlink_to(kit,target_is_directory=True)

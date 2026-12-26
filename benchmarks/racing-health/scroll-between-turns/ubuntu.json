@@ -1,0 +1,2777 @@
+{
+  "development": {
+    "case": "development",
+    "course": 606156,
+    "seconds": 120,
+    "first_different_request": null,
+    "first_different_accepted_key": null,
+    "first_different_picture": null,
+    "observation_prefix": {
+      "requests_compared": 599,
+      "differing_fields": {
+        "last_action.received_frame": 1,
+        "last_action.run_frame": 1,
+        "last_action.wall_latency_s": 86
+      },
+      "first_different_packet": 8,
+      "first_difference_other_than_relay_time": 1884
+    },
+    "contrast": {},
+    "roles": {
+      "release": {
+        "notebook": "a60381c8f06a3924ddf6f38abbe0ad873b0498484e14d8b27f39efa4a49ee176",
+        "seconds": 120.0,
+        "best": 665,
+        "final": 665,
+        "last_confirmed_score": 665,
+        "last_confirmed_frame": 2396,
+        "turns": 599,
+        "reproduced": 599,
+        "complete": true,
+        "received": 598,
+        "pictures": 2396,
+        "drawn": 2400,
+        "colors": {
+          "menu": 8,
+          "green": 2217,
+          "purple": 167,
+          "unknown": 4
+        },
+        "crashes": [],
+        "final_picture": "4ea299fcee24dded6b78857cd9515a0fbd3127e782617459510dd7a2b1e0986c",
+        "final_frame": 2396,
+        "raw": null,
+        "saved": 0.0,
+        "peak": {
+          "frame": 2396,
+          "screen": "racing",
+          "score": 665,
+          "image": "race-peak.jpg",
+          "sha256": "4ea299fcee24dded6b78857cd9515a0fbd3127e782617459510dd7a2b1e0986c"
+        },
+        "layout": "1c42bf9908fa97dba4f0ada91b071591591ff9c73870f30c5b70f1cd7f44a0da",
+        "practice_layout": {
+          "seed": 606156,
+          "stock_seed": 20260927,
+          "entry": "practice-racing-courses/606156/index.html",
+          "stock_script_sha256": "9a5bdb2ef5087c8f4d6561299d996147952642ac4634053018e41733282cce30",
+          "practice_script_sha256": "7f93ce8fcb78b4c31f190b21ac084d5ec7234f6004d06f0d4024f1da4df19c98"
+        }
+      },
+      "trial": {
+        "notebook": "58645f8230c418dea9d8e84a132cfec6b6d93e32d57e1145d620582d24e1bfaa",
+        "seconds": 120.0,
+        "best": 665,
+        "final": 665,
+        "last_confirmed_score": 665,
+        "last_confirmed_frame": 2396,
+        "turns": 599,
+        "reproduced": 599,
+        "complete": true,
+        "received": 598,
+        "pictures": 2396,
+        "drawn": 2400,
+        "colors": {
+          "menu": 8,
+          "green": 2217,
+          "purple": 167,
+          "unknown": 4
+        },
+        "crashes": [],
+        "final_picture": "4ea299fcee24dded6b78857cd9515a0fbd3127e782617459510dd7a2b1e0986c",
+        "final_frame": 2396,
+        "raw": null,
+        "saved": 0.0,
+        "peak": {
+          "frame": 2396,
+          "screen": "racing",
+          "score": 665,
+          "image": "race-peak.jpg",
+          "sha256": "4ea299fcee24dded6b78857cd9515a0fbd3127e782617459510dd7a2b1e0986c"
+        },
+        "layout": "1c42bf9908fa97dba4f0ada91b071591591ff9c73870f30c5b70f1cd7f44a0da",
+        "practice_layout": {
+          "seed": 606156,
+          "stock_seed": 20260927,
+          "entry": "practice-racing-courses/606156/index.html",
+          "stock_script_sha256": "9a5bdb2ef5087c8f4d6561299d996147952642ac4634053018e41733282cce30",
+          "practice_script_sha256": "7f93ce8fcb78b4c31f190b21ac084d5ec7234f6004d06f0d4024f1da4df19c98"
+        }
+      }
+    },
+    "checks": {
+      "complete": true,
+      "all_replies": true,
+      "same_layout": true,
+      "same_until_changed_reply": true,
+      "no_extra_crash": true,
+      "no_score_loss": true
+    },
+    "forecast": {
+      "lookahead": 12,
+      "decisions": 599,
+      "racing_measurements": 597,
+      "changed_rates": 5,
+      "changed_steering": 0,
+      "all": {
+        "tracks": 1186,
+        "absolute_error_sum": {
+          "release": 366.0,
+          "trial": 318.0
+        },
+        "mean_absolute_error": {
+          "release": 0.3086003372681282,
+          "trial": 0.26812816188870153
+        }
+      },
+      "changed": {
+        "tracks": 6,
+        "absolute_error_sum": {
+          "release": 48.0,
+          "trial": 0.0
+        },
+        "mean_absolute_error": {
+          "release": 8.0,
+          "trial": 0.0
+        }
+      },
+      "changes": [
+        {
+          "frame": 1364,
+          "picture": "94d537fc17ba345f4dd757f5cb852ee0c286b244e3ac412875c78c5f4ddfcc7a",
+          "release": 7.5,
+          "trial": 9.0,
+          "targets": [
+            {
+              "start": [
+                88,
+                8,
+                97,
+                17
+              ],
+              "end": [
+                88,
+                116,
+                97,
+                125
+              ],
+              "end_frame": 1376,
+              "end_picture": "d82971cf1856d7b18be11ac30d7e58b39886dbcbb7b9ac4f81e485b26ca30fd6",
+              "displacement": 108.0,
+              "release_error": 18.0,
+              "trial_error": 0.0
+            }
+          ]
+        },
+        {
+          "frame": 1876,
+          "picture": "c24bc86602c7ebfbce1b49ea8f8dc58a3a09746008485e711eb06be6d6b56cc9",
+          "release": 10.0,
+          "trial": 10.5,
+          "targets": []
+        },
+        {
+          "frame": 1880,
+          "picture": "cdc1b7df9109590c0939c6374c3b48d2958a3ebdb2400c9ee5a83c65d6f8ea6f",
+          "release": 10.0,
+          "trial": 10.5,
+          "targets": []
+        },
+        {
+          "frame": 1884,
+          "picture": "dbe1ac528cf55fcfbddd96095a8eb6cb5229bad40e59178f5e22ada8d2b937b7",
+          "release": 10.0,
+          "trial": 10.5,
+          "targets": [
+            {
+              "start": [
+                139,
+                41,
+                155,
+                57
+              ],
+              "end": [
+                139,
+                167,
+                155,
+                183
+              ],
+              "end_frame": 1896,
+              "end_picture": "018695f50b025f3b8943049f22e4163513db586f331c53a256c611683a9ca1b1",
+              "displacement": 126.0,
+              "release_error": 6.0,
+              "trial_error": 0.0
+            }
+          ]
+        },
+        {
+          "frame": 1888,
+          "picture": "13f1ffcf13be8f0551e2b149123b785815e27ea8896f8dd25181fc9edbb65e1b",
+          "release": 10.0,
+          "trial": 10.5,
+          "targets": [
+            {
+              "start": [
+                171,
+                6,
+                184,
+                16
+              ],
+              "end": [
+                171,
+                132,
+                184,
+                142
+              ],
+              "end_frame": 1900,
+              "end_picture": "8b956e00e7cbd0cc9c49dd5dd1809ab0a7b6e50c8e8ffb3aec68168366d3806a",
+              "displacement": 126.0,
+              "release_error": 6.0,
+              "trial_error": 0.0
+            },
+            {
+              "start": [
+                132,
+                22,
+                142,
+                31
+              ],
+              "end": [
+                132,
+                148,
+                141,
+                157
+              ],
+              "end_frame": 1900,
+              "end_picture": "8b956e00e7cbd0cc9c49dd5dd1809ab0a7b6e50c8e8ffb3aec68168366d3806a",
+              "displacement": 126.0,
+              "release_error": 6.0,
+              "trial_error": 0.0
+            },
+            {
+              "start": [
+                185,
+                33,
+                195,
+                48
+              ],
+              "end": [
+                185,
+                159,
+                195,
+                174
+              ],
+              "end_frame": 1900,
+              "end_picture": "8b956e00e7cbd0cc9c49dd5dd1809ab0a7b6e50c8e8ffb3aec68168366d3806a",
+              "displacement": 126.0,
+              "release_error": 6.0,
+              "trial_error": 0.0
+            },
+            {
+              "start": [
+                140,
+                83,
+                156,
+                99
+              ],
+              "end": [
+                139,
+                209,
+                155,
+                225
+              ],
+              "end_frame": 1900,
+              "end_picture": "8b956e00e7cbd0cc9c49dd5dd1809ab0a7b6e50c8e8ffb3aec68168366d3806a",
+              "displacement": 126.0,
+              "release_error": 6.0,
+              "trial_error": 0.0
+            }
+          ]
+        }
+      ],
+      "steering": []
+    },
+    "restored_rate": {
+      "frame": null
+    }
+  },
+  "stock": {
+    "case": "stock",
+    "course": "stock",
+    "seconds": 600,
+    "first_different_request": 3384,
+    "first_different_accepted_key": 3388,
+    "first_different_picture": 3389,
+    "observation_prefix": {
+      "requests_compared": 846,
+      "differing_fields": {
+        "last_action.wall_latency_s": 822
+      },
+      "first_different_packet": 8,
+      "first_difference_other_than_relay_time": null
+    },
+    "contrast": {
+      "release": {
+        "picture": "1c9d55655047e3d34cc0fac937052715c5b4d17d840826f1e74cefde3fd5a6c6",
+        "reply": [
+          "sequence",
+          {
+            "steps": [
+              {
+                "duration_frames": 2,
+                "keys": [
+                  "ArrowDown"
+                ]
+              },
+              {
+                "duration_frames": 0,
+                "keys": []
+              }
+            ]
+          }
+        ],
+        "next_keys": [
+          [
+            "ArrowDown"
+          ],
+          [
+            "ArrowDown"
+          ],
+          [],
+          []
+        ]
+      },
+      "trial": {
+        "picture": "1c9d55655047e3d34cc0fac937052715c5b4d17d840826f1e74cefde3fd5a6c6",
+        "reply": [
+          "sequence",
+          {
+            "steps": [
+              {
+                "keys": [],
+                "duration_frames": 3
+              },
+              {
+                "keys": [
+                  "ArrowLeft"
+                ],
+                "duration_frames": 1
+              },
+              {
+                "keys": [],
+                "duration_frames": 0
+              }
+            ]
+          }
+        ],
+        "next_keys": [
+          [],
+          [],
+          [],
+          [
+            "ArrowLeft"
+          ]
+        ]
+      }
+    },
+    "roles": {
+      "release": {
+        "notebook": "a60381c8f06a3924ddf6f38abbe0ad873b0498484e14d8b27f39efa4a49ee176",
+        "seconds": 600.0,
+        "best": 3530,
+        "final": 3530,
+        "last_confirmed_score": 3530,
+        "last_confirmed_frame": 11996,
+        "turns": 2999,
+        "reproduced": 2999,
+        "complete": true,
+        "received": 2998,
+        "pictures": 11996,
+        "drawn": 12000,
+        "colors": {
+          "menu": 8,
+          "green": 11745,
+          "purple": 219,
+          "unknown": 24
+        },
+        "crashes": [],
+        "final_picture": "2a29cc3fae2f444336d47b291cf42b0cc52184235d6fa50ad212b0695f171d25",
+        "final_frame": 11996,
+        "raw": null,
+        "saved": 0.0,
+        "peak": {
+          "frame": 11996,
+          "screen": "racing",
+          "score": 3530,
+          "image": "race-peak.jpg",
+          "sha256": "2a29cc3fae2f444336d47b291cf42b0cc52184235d6fa50ad212b0695f171d25"
+        },
+        "layout": "062e1bba569feb75279df34809bf00a6a3f149baaf965e364b02246cf6e78abd",
+        "practice_layout": null
+      },
+      "trial": {
+        "notebook": "58645f8230c418dea9d8e84a132cfec6b6d93e32d57e1145d620582d24e1bfaa",
+        "seconds": 600.0,
+        "best": 3529,
+        "final": 3529,
+        "last_confirmed_score": 3529,
+        "last_confirmed_frame": 11996,
+        "turns": 2999,
+        "reproduced": 2999,
+        "complete": true,
+        "received": 2998,
+        "pictures": 11996,
+        "drawn": 12000,
+        "colors": {
+          "menu": 8,
+          "green": 11742,
+          "purple": 222,
+          "unknown": 24
+        },
+        "crashes": [],
+        "final_picture": "8c9a2210f272c93ccb04b6eb8bbade378f56157d2c57da72d371a9d6cbdfe9d0",
+        "final_frame": 11996,
+        "raw": null,
+        "saved": 0.0,
+        "peak": {
+          "frame": 11996,
+          "screen": "racing",
+          "score": 3529,
+          "image": "race-peak.jpg",
+          "sha256": "8c9a2210f272c93ccb04b6eb8bbade378f56157d2c57da72d371a9d6cbdfe9d0"
+        },
+        "layout": "062e1bba569feb75279df34809bf00a6a3f149baaf965e364b02246cf6e78abd",
+        "practice_layout": null
+      }
+    },
+    "checks": {
+      "complete": true,
+      "all_replies": true,
+      "same_layout": true,
+      "same_until_changed_reply": true,
+      "no_extra_crash": true,
+      "no_score_loss": false
+    },
+    "forecast": {
+      "lookahead": 12,
+      "decisions": 2999,
+      "racing_measurements": 2997,
+      "changed_rates": 11,
+      "changed_steering": 3,
+      "all": {
+        "tracks": 1534,
+        "absolute_error_sum": {
+          "release": 551.0,
+          "trial": 446.0
+        },
+        "mean_absolute_error": {
+          "release": 0.35919165580182527,
+          "trial": 0.2907431551499348
+        }
+      },
+      "changed": {
+        "tracks": 8,
+        "absolute_error_sum": {
+          "release": 107.0,
+          "trial": 2.0
+        },
+        "mean_absolute_error": {
+          "release": 13.375,
+          "trial": 0.25
+        }
+      },
+      "changes": [
+        {
+          "frame": 1876,
+          "picture": "dcab8c8f8f42ad774812e14cb32f08e03fb109d6bf6fcc656ad194c561f9d2b8",
+          "release": 10.0,
+          "trial": 10.5,
+          "targets": [
+            {
+              "start": [
+                113,
+                5,
+                125,
+                16
+              ],
+              "end": [
+                113,
+                131,
+                125,
+                142
+              ],
+              "end_frame": 1888,
+              "end_picture": "7956c911fb68a79c0270f972210ae094e932fd2b9b633da9b3d1208e9f2313b7",
+              "displacement": 126.0,
+              "release_error": 6.0,
+              "trial_error": 0.0
+            }
+          ]
+        },
+        {
+          "frame": 2324,
+          "picture": "ac2f3adc5037b1a6a58a602995a3f620cd862a6c4a6825ade28a1086f2b3bc23",
+          "release": 11.0,
+          "trial": 12.0,
+          "targets": [
+            {
+              "start": [
+                83,
+                33,
+                91,
+                48
+              ],
+              "end": [
+                83,
+                177,
+                91,
+                192
+              ],
+              "end_frame": 2336,
+              "end_picture": "7b6e3ab3ef441e310ceb5ce8e3158f2e2c9f62cea71772c2769601fee6565c79",
+              "displacement": 144.0,
+              "release_error": 12.0,
+              "trial_error": 0.0
+            },
+            {
+              "start": [
+                115,
+                43,
+                127,
+                53
+              ],
+              "end": [
+                115,
+                187,
+                127,
+                197
+              ],
+              "end_frame": 2336,
+              "end_picture": "7b6e3ab3ef441e310ceb5ce8e3158f2e2c9f62cea71772c2769601fee6565c79",
+              "displacement": 144.0,
+              "release_error": 12.0,
+              "trial_error": 0.0
+            }
+          ]
+        },
+        {
+          "frame": 3068,
+          "picture": "c97ec2d576d4f9accfa4f01146152a3304a2f1abd3d6076106f1e131e1422ab6",
+          "release": 13.5,
+          "trial": 15.0,
+          "targets": [
+            {
+              "start": [
+                92,
+                19,
+                102,
+                32
+              ],
+              "end": [
+                92,
+                198,
+                102,
+                212
+              ],
+              "end_frame": 3080,
+              "end_picture": "2e292bd8e40350913dd9b57fcf8333ff692490ed95aec3923b12f305ab087238",
+              "displacement": 179.5,
+              "release_error": 17.5,
+              "trial_error": 0.5
+            },
+            {
+              "start": [
+                140,
+                20,
+                150,
+                29
+              ],
+              "end": [
+                139,
+                200,
+                150,
+                210
+              ],
+              "end_frame": 3080,
+              "end_picture": "2e292bd8e40350913dd9b57fcf8333ff692490ed95aec3923b12f305ab087238",
+              "displacement": 180.5,
+              "release_error": 18.5,
+              "trial_error": 0.5
+            },
+            {
+              "start": [
+                189,
+                27,
+                197,
+                42
+              ],
+              "end": [
+                189,
+                207,
+                197,
+                221
+              ],
+              "end_frame": 3080,
+              "end_picture": "2e292bd8e40350913dd9b57fcf8333ff692490ed95aec3923b12f305ab087238",
+              "displacement": 179.5,
+              "release_error": 17.5,
+              "trial_error": 0.5
+            },
+            {
+              "start": [
+                124,
+                62,
+                137,
+                73
+              ],
+              "end": [
+                124,
+                242,
+                137,
+                253
+              ],
+              "end_frame": 3080,
+              "end_picture": "2e292bd8e40350913dd9b57fcf8333ff692490ed95aec3923b12f305ab087238",
+              "displacement": 180.0,
+              "release_error": 18.0,
+              "trial_error": 0.0
+            }
+          ]
+        },
+        {
+          "frame": 3384,
+          "picture": "1c9d55655047e3d34cc0fac937052715c5b4d17d840826f1e74cefde3fd5a6c6",
+          "release": 16.0,
+          "trial": 16.5,
+          "targets": [
+            {
+              "start": [
+                88,
+                18,
+                99,
+                32
+              ],
+              "end": [
+                87,
+                216,
+                99,
+                229
+              ],
+              "end_frame": 3396,
+              "end_picture": "2e40e4eafd41d247901df898177ee02f2051a1168d173204f4a7d2a632fba1f0",
+              "displacement": 197.5,
+              "release_error": 5.5,
+              "trial_error": 0.5
+            }
+          ]
+        },
+        {
+          "frame": 3940,
+          "picture": "2047ec70c2e0e5846fb3711b95d212c3867d31e0acefd2bf5a2744549f1b4a7e",
+          "release": 18.0,
+          "trial": 19.5,
+          "targets": []
+        },
+        {
+          "frame": 4188,
+          "picture": "94a2c92b69bd24b73a950e2562e228b9293bd56f9288d257be109a9e3353ada4",
+          "release": 19.5,
+          "trial": 21.0,
+          "targets": []
+        },
+        {
+          "frame": 4416,
+          "picture": "a50da9e0754748483db40b57ceb2ef950da6801b88851bdecd3f009bc6be16fd",
+          "release": 21.5,
+          "trial": 22.0,
+          "targets": []
+        },
+        {
+          "frame": 4420,
+          "picture": "7f4a3cccb604290933eabe3f9e308bc8509a744b4aaf54615a319dccd4900787",
+          "release": 21.5,
+          "trial": 23.0,
+          "targets": []
+        },
+        {
+          "frame": 4424,
+          "picture": "49f3f7d9c407457aa9c5a866f551f5daaa09e7548b76924f57c755fd47cf67c3",
+          "release": 21.5,
+          "trial": 23.0,
+          "targets": []
+        },
+        {
+          "frame": 4632,
+          "picture": "38f564a974695f29eea83b52e14727db6fda54234dd6f86f43b7cac9c3d14730",
+          "release": 23.5,
+          "trial": 24.0,
+          "targets": []
+        },
+        {
+          "frame": 4836,
+          "picture": "76545c8a756244653aecbea96f7c0a2e5a5f3f1c189f05b97c64dc4e431fd408",
+          "release": 24.0,
+          "trial": 25.5,
+          "targets": []
+        }
+      ],
+      "steering": [
+        {
+          "frame": 3384,
+          "picture": "1c9d55655047e3d34cc0fac937052715c5b4d17d840826f1e74cefde3fd5a6c6",
+          "release": [
+            "sequence",
+            {
+              "steps": [
+                {
+                  "keys": [
+                    "ArrowDown"
+                  ],
+                  "duration_frames": 2
+                },
+                {
+                  "keys": [],
+                  "duration_frames": 0
+                }
+              ]
+            }
+          ],
+          "trial": [
+            "sequence",
+            {
+              "steps": [
+                {
+                  "keys": [],
+                  "duration_frames": 3
+                },
+                {
+                  "keys": [
+                    "ArrowLeft"
+                  ],
+                  "duration_frames": 1
+                },
+                {
+                  "keys": [],
+                  "duration_frames": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "frame": 4188,
+          "picture": "94a2c92b69bd24b73a950e2562e228b9293bd56f9288d257be109a9e3353ada4",
+          "release": [
+            "sequence",
+            {
+              "steps": [
+                {
+                  "keys": [
+                    "ArrowDown"
+                  ],
+                  "duration_frames": 2
+                },
+                {
+                  "keys": [
+                    "ArrowLeft"
+                  ],
+                  "duration_frames": 1
+                },
+                {
+                  "keys": [],
+                  "duration_frames": 0
+                }
+              ]
+            }
+          ],
+          "trial": [
+            "sequence",
+            {
+              "steps": [
+                {
+                  "keys": [],
+                  "duration_frames": 1
+                },
+                {
+                  "keys": [
+                    "ArrowLeft"
+                  ],
+                  "duration_frames": 1
+                },
+                {
+                  "keys": [
+                    "ArrowDown"
+                  ],
+                  "duration_frames": 1
+                },
+                {
+                  "keys": [
+                    "ArrowRight"
+                  ],
+                  "duration_frames": 1
+                },
+                {
+                  "keys": [],
+                  "duration_frames": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "frame": 4632,
+          "picture": "38f564a974695f29eea83b52e14727db6fda54234dd6f86f43b7cac9c3d14730",
+          "release": [
+            "sequence",
+            {
+              "steps": [
+                {
+                  "keys": [],
+                  "duration_frames": 1
+                },
+                {
+                  "keys": [
+                    "ArrowRight"
+                  ],
+                  "duration_frames": 1
+                },
+                {
+                  "keys": [],
+                  "duration_frames": 0
+                }
+              ]
+            }
+          ],
+          "trial": [
+            "sequence",
+            {
+              "steps": [
+                {
+                  "keys": [
+                    "ArrowRight"
+                  ],
+                  "duration_frames": 1
+                },
+                {
+                  "keys": [],
+                  "duration_frames": 0
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "restored_rate": {
+      "frame": 3384,
+      "picture": "1c9d55655047e3d34cc0fac937052715c5b4d17d840826f1e74cefde3fd5a6c6",
+      "current_rate_changed": true,
+      "release_speed": 16.0,
+      "trial_speed": 16.5,
+      "actual_trial": [
+        "sequence",
+        {
+          "steps": [
+            {
+              "keys": [],
+              "duration_frames": 3
+            },
+            {
+              "keys": [
+                "ArrowLeft"
+              ],
+              "duration_frames": 1
+            },
+            {
+              "keys": [],
+              "duration_frames": 0
+            }
+          ]
+        }
+      ],
+      "actual_control": [
+        "sequence",
+        {
+          "steps": [
+            {
+              "keys": [
+                "ArrowDown"
+              ],
+              "duration_frames": 2
+            },
+            {
+              "keys": [],
+              "duration_frames": 0
+            }
+          ]
+        }
+      ],
+      "restored": [
+        "sequence",
+        {
+          "steps": [
+            {
+              "keys": [
+                "ArrowDown"
+              ],
+              "duration_frames": 2
+            },
+            {
+              "keys": [],
+              "duration_frames": 0
+            }
+          ]
+        }
+      ],
+      "restored_control_steering": true
+    }
+  },
+  "fresh-a": {
+    "case": "fresh-a",
+    "course": 129708317,
+    "seconds": 240,
+    "first_different_request": 3384,
+    "first_different_accepted_key": 3390,
+    "first_different_picture": 3391,
+    "observation_prefix": {
+      "requests_compared": 846,
+      "differing_fields": {
+        "last_action.received_frame": 1,
+        "last_action.run_frame": 1,
+        "last_action.wall_latency_s": 325
+      },
+      "first_different_packet": 8,
+      "first_difference_other_than_relay_time": 1744
+    },
+    "contrast": {
+      "release": {
+        "picture": "3dd44d169a896c0f15ec5b706e8dc9569aebce5c5281e967779aa71a0e4467f6",
+        "reply": [
+          "sequence",
+          {
+            "steps": [
+              {
+                "duration_frames": 3,
+                "keys": []
+              },
+              {
+                "duration_frames": 1,
+                "keys": [
+                  "ArrowLeft"
+                ]
+              },
+              {
+                "duration_frames": 0,
+                "keys": []
+              }
+            ]
+          }
+        ],
+        "next_keys": [
+          [],
+          [],
+          [],
+          [
+            "ArrowLeft"
+          ]
+        ]
+      },
+      "trial": {
+        "picture": "3dd44d169a896c0f15ec5b706e8dc9569aebce5c5281e967779aa71a0e4467f6",
+        "reply": [
+          "sequence",
+          {
+            "steps": [
+              {
+                "keys": [],
+                "duration_frames": 2
+              },
+              {
+                "keys": [
+                  "ArrowLeft"
+                ],
+                "duration_frames": 1
+              },
+              {
+                "keys": [],
+                "duration_frames": 0
+              }
+            ]
+          }
+        ],
+        "next_keys": [
+          [],
+          [],
+          [
+            "ArrowLeft"
+          ],
+          []
+        ]
+      }
+    },
+    "roles": {
+      "release": {
+        "notebook": "a60381c8f06a3924ddf6f38abbe0ad873b0498484e14d8b27f39efa4a49ee176",
+        "seconds": 240.0,
+        "best": 1382,
+        "final": 1382,
+        "last_confirmed_score": 1382,
+        "last_confirmed_frame": 4796,
+        "turns": 1199,
+        "reproduced": 1199,
+        "complete": true,
+        "received": 1198,
+        "pictures": 4796,
+        "drawn": 4800,
+        "colors": {
+          "menu": 8,
+          "green": 4598,
+          "purple": 180,
+          "unknown": 10
+        },
+        "crashes": [],
+        "final_picture": "3270c527c14aff52b55c57cb4685ad985f41f7901cfb5899fce0cc38c29d70f2",
+        "final_frame": 4796,
+        "raw": null,
+        "saved": 0.0,
+        "peak": {
+          "frame": 4796,
+          "screen": "racing",
+          "score": 1382,
+          "image": "race-peak.jpg",
+          "sha256": "3270c527c14aff52b55c57cb4685ad985f41f7901cfb5899fce0cc38c29d70f2"
+        },
+        "layout": "9965b336756074c5257d3085338d0929b3bbebedbfd147e539f1961399044efd",
+        "practice_layout": {
+          "seed": 129708317,
+          "stock_seed": 20260927,
+          "entry": "practice-racing-courses/129708317/index.html",
+          "stock_script_sha256": "9a5bdb2ef5087c8f4d6561299d996147952642ac4634053018e41733282cce30",
+          "practice_script_sha256": "2adacd48f0361298881468b4cd73cf5fd6632de9714db15abcb40d1e860fdc8c"
+        }
+      },
+      "trial": {
+        "notebook": "58645f8230c418dea9d8e84a132cfec6b6d93e32d57e1145d620582d24e1bfaa",
+        "seconds": 240.0,
+        "best": 1383,
+        "final": 1383,
+        "last_confirmed_score": 1383,
+        "last_confirmed_frame": 4796,
+        "turns": 1199,
+        "reproduced": 1199,
+        "complete": true,
+        "received": 1198,
+        "pictures": 4796,
+        "drawn": 4800,
+        "colors": {
+          "menu": 8,
+          "green": 4601,
+          "purple": 177,
+          "unknown": 10
+        },
+        "crashes": [],
+        "final_picture": "dedcef52b3a17f556c09c715acd96497dee4958956c834c3ba2aa06ace1df057",
+        "final_frame": 4796,
+        "raw": null,
+        "saved": 0.0,
+        "peak": {
+          "frame": 4796,
+          "screen": "racing",
+          "score": 1383,
+          "image": "race-peak.jpg",
+          "sha256": "dedcef52b3a17f556c09c715acd96497dee4958956c834c3ba2aa06ace1df057"
+        },
+        "layout": "9965b336756074c5257d3085338d0929b3bbebedbfd147e539f1961399044efd",
+        "practice_layout": {
+          "seed": 129708317,
+          "stock_seed": 20260927,
+          "entry": "practice-racing-courses/129708317/index.html",
+          "stock_script_sha256": "9a5bdb2ef5087c8f4d6561299d996147952642ac4634053018e41733282cce30",
+          "practice_script_sha256": "2adacd48f0361298881468b4cd73cf5fd6632de9714db15abcb40d1e860fdc8c"
+        }
+      }
+    },
+    "checks": {
+      "complete": true,
+      "all_replies": true,
+      "same_layout": true,
+      "same_until_changed_reply": true,
+      "no_extra_crash": true,
+      "no_score_loss": true
+    },
+    "forecast": {
+      "lookahead": 12,
+      "decisions": 1199,
+      "racing_measurements": 1197,
+      "changed_rates": 6,
+      "changed_steering": 1,
+      "all": {
+        "tracks": 1565,
+        "absolute_error_sum": {
+          "release": 549.5,
+          "trial": 549.5
+        },
+        "mean_absolute_error": {
+          "release": 0.3511182108626198,
+          "trial": 0.3511182108626198
+        }
+      },
+      "changed": {
+        "tracks": 0,
+        "absolute_error_sum": {
+          "release": 0,
+          "trial": 0
+        },
+        "mean_absolute_error": {
+          "release": null,
+          "trial": null
+        }
+      },
+      "changes": [
+        {
+          "frame": 3384,
+          "picture": "3dd44d169a896c0f15ec5b706e8dc9569aebce5c5281e967779aa71a0e4467f6",
+          "release": 16.0,
+          "trial": 16.5,
+          "targets": []
+        },
+        {
+          "frame": 3940,
+          "picture": "33465a01483ca5db82e9c03d181aed6e0e53f0a33455e46457cb906c3ba58b39",
+          "release": 19.0,
+          "trial": 19.5,
+          "targets": []
+        },
+        {
+          "frame": 4188,
+          "picture": "54ba8dbfb58e20cd994fdebf8aa4dcee9c992095289fc53fa50414b9a13b28f4",
+          "release": 19.5,
+          "trial": 21.0,
+          "targets": []
+        },
+        {
+          "frame": 4416,
+          "picture": "71e39738dea0f1447b3703fbf6ccc5c7cae800b13d1b7a6430c81ba5d3410c5a",
+          "release": 21.5,
+          "trial": 22.0,
+          "targets": []
+        },
+        {
+          "frame": 4632,
+          "picture": "2aeadb6c5647e081e7725277232f8e950d2732156202e1b2351d8775197de055",
+          "release": 23.5,
+          "trial": 24.0,
+          "targets": []
+        },
+        {
+          "frame": 4636,
+          "picture": "9a324f7be5b6544f162bff3919721cc866214517d3cfc4728162266d4f6a156f",
+          "release": 23.5,
+          "trial": 24.0,
+          "targets": []
+        }
+      ],
+      "steering": [
+        {
+          "frame": 3384,
+          "picture": "3dd44d169a896c0f15ec5b706e8dc9569aebce5c5281e967779aa71a0e4467f6",
+          "release": [
+            "sequence",
+            {
+              "steps": [
+                {
+                  "keys": [],
+                  "duration_frames": 3
+                },
+                {
+                  "keys": [
+                    "ArrowLeft"
+                  ],
+                  "duration_frames": 1
+                },
+                {
+                  "keys": [],
+                  "duration_frames": 0
+                }
+              ]
+            }
+          ],
+          "trial": [
+            "sequence",
+            {
+              "steps": [
+                {
+                  "keys": [],
+                  "duration_frames": 2
+                },
+                {
+                  "keys": [
+                    "ArrowLeft"
+                  ],
+                  "duration_frames": 1
+                },
+                {
+                  "keys": [],
+                  "duration_frames": 0
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "restored_rate": {
+      "frame": 3384,
+      "picture": "3dd44d169a896c0f15ec5b706e8dc9569aebce5c5281e967779aa71a0e4467f6",
+      "current_rate_changed": true,
+      "release_speed": 16.0,
+      "trial_speed": 16.5,
+      "actual_trial": [
+        "sequence",
+        {
+          "steps": [
+            {
+              "keys": [],
+              "duration_frames": 2
+            },
+            {
+              "keys": [
+                "ArrowLeft"
+              ],
+              "duration_frames": 1
+            },
+            {
+              "keys": [],
+              "duration_frames": 0
+            }
+          ]
+        }
+      ],
+      "actual_control": [
+        "sequence",
+        {
+          "steps": [
+            {
+              "keys": [],
+              "duration_frames": 3
+            },
+            {
+              "keys": [
+                "ArrowLeft"
+              ],
+              "duration_frames": 1
+            },
+            {
+              "keys": [],
+              "duration_frames": 0
+            }
+          ]
+        }
+      ],
+      "restored": [
+        "sequence",
+        {
+          "steps": [
+            {
+              "keys": [],
+              "duration_frames": 3
+            },
+            {
+              "keys": [
+                "ArrowLeft"
+              ],
+              "duration_frames": 1
+            },
+            {
+              "keys": [],
+              "duration_frames": 0
+            }
+          ]
+        }
+      ],
+      "restored_control_steering": true
+    }
+  },
+  "fresh-b": {
+    "case": "fresh-b",
+    "course": 533108179,
+    "seconds": 240,
+    "first_different_request": 4192,
+    "first_different_accepted_key": 4196,
+    "first_different_picture": 4197,
+    "observation_prefix": {
+      "requests_compared": 1048,
+      "differing_fields": {
+        "last_action.received_frame": 1,
+        "last_action.run_frame": 1,
+        "last_action.wall_latency_s": 409
+      },
+      "first_different_packet": 8,
+      "first_difference_other_than_relay_time": 1736
+    },
+    "contrast": {
+      "release": {
+        "picture": "67356b590ba9d809d697ed8793e483d16e9c2e39b6bf755da824076024af9dbb",
+        "reply": [
+          "sequence",
+          {
+            "steps": [
+              {
+                "keys": [],
+                "duration_frames": 1
+              },
+              {
+                "keys": [
+                  "ArrowRight"
+                ],
+                "duration_frames": 1
+              },
+              {
+                "keys": [
+                  "ArrowLeft"
+                ],
+                "duration_frames": 1
+              },
+              {
+                "keys": [],
+                "duration_frames": 0
+              }
+            ]
+          }
+        ],
+        "next_keys": [
+          [],
+          [
+            "ArrowRight"
+          ],
+          [
+            "ArrowLeft"
+          ],
+          []
+        ]
+      },
+      "trial": {
+        "picture": "67356b590ba9d809d697ed8793e483d16e9c2e39b6bf755da824076024af9dbb",
+        "reply": [
+          "sequence",
+          {
+            "steps": [
+              {
+                "keys": [
+                  "ArrowRight"
+                ],
+                "duration_frames": 1
+              },
+              {
+                "keys": [],
+                "duration_frames": 1
+              },
+              {
+                "keys": [
+                  "ArrowLeft"
+                ],
+                "duration_frames": 1
+              },
+              {
+                "keys": [],
+                "duration_frames": 0
+              }
+            ]
+          }
+        ],
+        "next_keys": [
+          [
+            "ArrowRight"
+          ],
+          [],
+          [
+            "ArrowLeft"
+          ],
+          []
+        ]
+      }
+    },
+    "roles": {
+      "release": {
+        "notebook": "a60381c8f06a3924ddf6f38abbe0ad873b0498484e14d8b27f39efa4a49ee176",
+        "seconds": 240.0,
+        "best": 1346,
+        "final": 1346,
+        "last_confirmed_score": 1346,
+        "last_confirmed_frame": 4796,
+        "turns": 1199,
+        "reproduced": 1199,
+        "complete": true,
+        "received": 1198,
+        "pictures": 4796,
+        "drawn": 4800,
+        "colors": {
+          "menu": 8,
+          "green": 4486,
+          "purple": 301,
+          "unknown": 1
+        },
+        "crashes": [],
+        "final_picture": "4166cd6edf9bbebe83a02c314e0a70bc56fd15610619869347b8df8b71fdd47b",
+        "final_frame": 4796,
+        "raw": null,
+        "saved": 0.0,
+        "peak": {
+          "frame": 4796,
+          "screen": "racing",
+          "score": 1346,
+          "image": "race-peak.jpg",
+          "sha256": "4166cd6edf9bbebe83a02c314e0a70bc56fd15610619869347b8df8b71fdd47b"
+        },
+        "layout": "9b67e90784449a290c938da544f7c06302a383fb4fdd7a7fe38e47634bd5c12d",
+        "practice_layout": {
+          "seed": 533108179,
+          "stock_seed": 20260927,
+          "entry": "practice-racing-courses/533108179/index.html",
+          "stock_script_sha256": "9a5bdb2ef5087c8f4d6561299d996147952642ac4634053018e41733282cce30",
+          "practice_script_sha256": "62e63ece2307ae2ce615c5f0131c1794c4b77cb6c11de4ddf8d81fe81afe1703"
+        }
+      },
+      "trial": {
+        "notebook": "58645f8230c418dea9d8e84a132cfec6b6d93e32d57e1145d620582d24e1bfaa",
+        "seconds": 240.0,
+        "best": 1343,
+        "final": 1343,
+        "last_confirmed_score": 1343,
+        "last_confirmed_frame": 4796,
+        "turns": 1199,
+        "reproduced": 1199,
+        "complete": true,
+        "received": 1198,
+        "pictures": 4796,
+        "drawn": 4800,
+        "colors": {
+          "menu": 8,
+          "green": 4477,
+          "purple": 310,
+          "unknown": 1
+        },
+        "crashes": [],
+        "final_picture": "13eaa19b41e430541ae5b55d408f39f1d9d3c633bbe3b248f3a8416c6747bbbf",
+        "final_frame": 4796,
+        "raw": null,
+        "saved": 0.0,
+        "peak": {
+          "frame": 4796,
+          "screen": "racing",
+          "score": 1343,
+          "image": "race-peak.jpg",
+          "sha256": "13eaa19b41e430541ae5b55d408f39f1d9d3c633bbe3b248f3a8416c6747bbbf"
+        },
+        "layout": "9b67e90784449a290c938da544f7c06302a383fb4fdd7a7fe38e47634bd5c12d",
+        "practice_layout": {
+          "seed": 533108179,
+          "stock_seed": 20260927,
+          "entry": "practice-racing-courses/533108179/index.html",
+          "stock_script_sha256": "9a5bdb2ef5087c8f4d6561299d996147952642ac4634053018e41733282cce30",
+          "practice_script_sha256": "62e63ece2307ae2ce615c5f0131c1794c4b77cb6c11de4ddf8d81fe81afe1703"
+        }
+      }
+    },
+    "checks": {
+      "complete": true,
+      "all_replies": true,
+      "same_layout": true,
+      "same_until_changed_reply": true,
+      "no_extra_crash": true,
+      "no_score_loss": false
+    },
+    "forecast": {
+      "lookahead": 12,
+      "decisions": 1199,
+      "racing_measurements": 1197,
+      "changed_rates": 9,
+      "changed_steering": 1,
+      "all": {
+        "tracks": 1557,
+        "absolute_error_sum": {
+          "release": 570.0,
+          "trial": 498.0
+        },
+        "mean_absolute_error": {
+          "release": 0.36608863198458574,
+          "trial": 0.3198458574181118
+        }
+      },
+      "changed": {
+        "tracks": 7,
+        "absolute_error_sum": {
+          "release": 72.0,
+          "trial": 0.0
+        },
+        "mean_absolute_error": {
+          "release": 10.285714285714286,
+          "trial": 0.0
+        }
+      },
+      "changes": [
+        {
+          "frame": 1876,
+          "picture": "2e8990ac809589508650fb3d38ece33afdf00eeb74bfcb47ac8decdcbb775181",
+          "release": 10.0,
+          "trial": 10.5,
+          "targets": [
+            {
+              "start": [
+                115,
+                28,
+                129,
+                38
+              ],
+              "end": [
+                115,
+                154,
+                129,
+                164
+              ],
+              "end_frame": 1888,
+              "end_picture": "c3f2dce5bd87a45f45c10e8c8522a526b8eb497c87ad42479f841888d241bf35",
+              "displacement": 126.0,
+              "release_error": 6.0,
+              "trial_error": 0.0
+            },
+            {
+              "start": [
+                130,
+                65,
+                143,
+                76
+              ],
+              "end": [
+                130,
+                191,
+                143,
+                202
+              ],
+              "end_frame": 1888,
+              "end_picture": "c3f2dce5bd87a45f45c10e8c8522a526b8eb497c87ad42479f841888d241bf35",
+              "displacement": 126.0,
+              "release_error": 6.0,
+              "trial_error": 0.0
+            }
+          ]
+        },
+        {
+          "frame": 2324,
+          "picture": "805a6aa85fc21cc56c1f5e14d635a484d90aee7e18273edacde85edeed594f27",
+          "release": 11.0,
+          "trial": 12.0,
+          "targets": []
+        },
+        {
+          "frame": 2328,
+          "picture": "8e0ce07f12ee865ece88b5ac92492a5c77221ac4cee40b79d794166a63fc2c58",
+          "release": 11.0,
+          "trial": 12.0,
+          "targets": [
+            {
+              "start": [
+                170,
+                3,
+                185,
+                13
+              ],
+              "end": [
+                170,
+                147,
+                185,
+                157
+              ],
+              "end_frame": 2340,
+              "end_picture": "015af4bebf79de91cc90703538289bdb4c92760a69f492adeb9b890e8c7e4a3e",
+              "displacement": 144.0,
+              "release_error": 12.0,
+              "trial_error": 0.0
+            }
+          ]
+        },
+        {
+          "frame": 2332,
+          "picture": "cab8e733957c02e97e6b4536f388eccc161584b70e326477cb1ebd32fca82324",
+          "release": 11.0,
+          "trial": 12.0,
+          "targets": [
+            {
+              "start": [
+                80,
+                17,
+                90,
+                29
+              ],
+              "end": [
+                80,
+                161,
+                90,
+                173
+              ],
+              "end_frame": 2344,
+              "end_picture": "bd2a21775b897caec7493d4b66d42a5fc526ccab236138df5fbcf0b8798ecf2e",
+              "displacement": 144.0,
+              "release_error": 12.0,
+              "trial_error": 0.0
+            },
+            {
+              "start": [
+                112,
+                21,
+                125,
+                29
+              ],
+              "end": [
+                112,
+                165,
+                125,
+                173
+              ],
+              "end_frame": 2344,
+              "end_picture": "bd2a21775b897caec7493d4b66d42a5fc526ccab236138df5fbcf0b8798ecf2e",
+              "displacement": 144.0,
+              "release_error": 12.0,
+              "trial_error": 0.0
+            },
+            {
+              "start": [
+                142,
+                49,
+                156,
+                60
+              ],
+              "end": [
+                142,
+                193,
+                156,
+                204
+              ],
+              "end_frame": 2344,
+              "end_picture": "bd2a21775b897caec7493d4b66d42a5fc526ccab236138df5fbcf0b8798ecf2e",
+              "displacement": 144.0,
+              "release_error": 12.0,
+              "trial_error": 0.0
+            },
+            {
+              "start": [
+                170,
+                51,
+                185,
+                61
+              ],
+              "end": [
+                170,
+                195,
+                185,
+                205
+              ],
+              "end_frame": 2344,
+              "end_picture": "bd2a21775b897caec7493d4b66d42a5fc526ccab236138df5fbcf0b8798ecf2e",
+              "displacement": 144.0,
+              "release_error": 12.0,
+              "trial_error": 0.0
+            }
+          ]
+        },
+        {
+          "frame": 3384,
+          "picture": "3f90957434bcec93be714cffd3f5f50a08aafc999cbaca0340ebe9830a3f3e33",
+          "release": 16.0,
+          "trial": 16.5,
+          "targets": []
+        },
+        {
+          "frame": 3672,
+          "picture": "7aaccf19f02e83fad8013976a211dd7bc82a1259f2ed6e28b344e5caeba2b46e",
+          "release": 17.0,
+          "trial": 17.5,
+          "targets": []
+        },
+        {
+          "frame": 3940,
+          "picture": "038df0d590aa68f3b1b5391b77130db1f0b44a4efeb2ce6f2e3f076a01be7725",
+          "release": 19.0,
+          "trial": 19.5,
+          "targets": []
+        },
+        {
+          "frame": 4188,
+          "picture": "170769b5a9f034e083dee23207443bf75f81871b74e204753b4478eb68edc03d",
+          "release": 20.5,
+          "trial": 21.0,
+          "targets": []
+        },
+        {
+          "frame": 4192,
+          "picture": "67356b590ba9d809d697ed8793e483d16e9c2e39b6bf755da824076024af9dbb",
+          "release": 20.5,
+          "trial": 21.0,
+          "targets": []
+        }
+      ],
+      "steering": [
+        {
+          "frame": 4192,
+          "picture": "67356b590ba9d809d697ed8793e483d16e9c2e39b6bf755da824076024af9dbb",
+          "release": [
+            "sequence",
+            {
+              "steps": [
+                {
+                  "keys": [],
+                  "duration_frames": 1
+                },
+                {
+                  "keys": [
+                    "ArrowRight"
+                  ],
+                  "duration_frames": 1
+                },
+                {
+                  "keys": [
+                    "ArrowLeft"
+                  ],
+                  "duration_frames": 1
+                },
+                {
+                  "keys": [],
+                  "duration_frames": 0
+                }
+              ]
+            }
+          ],
+          "trial": [
+            "sequence",
+            {
+              "steps": [
+                {
+                  "keys": [
+                    "ArrowRight"
+                  ],
+                  "duration_frames": 1
+                },
+                {
+                  "keys": [],
+                  "duration_frames": 1
+                },
+                {
+                  "keys": [
+                    "ArrowLeft"
+                  ],
+                  "duration_frames": 1
+                },
+                {
+                  "keys": [],
+                  "duration_frames": 0
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "restored_rate": {
+      "frame": 4192,
+      "picture": "67356b590ba9d809d697ed8793e483d16e9c2e39b6bf755da824076024af9dbb",
+      "current_rate_changed": true,
+      "release_speed": 20.5,
+      "trial_speed": 21.0,
+      "actual_trial": [
+        "sequence",
+        {
+          "steps": [
+            {
+              "keys": [
+                "ArrowRight"
+              ],
+              "duration_frames": 1
+            },
+            {
+              "keys": [],
+              "duration_frames": 1
+            },
+            {
+              "keys": [
+                "ArrowLeft"
+              ],
+              "duration_frames": 1
+            },
+            {
+              "keys": [],
+              "duration_frames": 0
+            }
+          ]
+        }
+      ],
+      "actual_control": [
+        "sequence",
+        {
+          "steps": [
+            {
+              "keys": [],
+              "duration_frames": 1
+            },
+            {
+              "keys": [
+                "ArrowRight"
+              ],
+              "duration_frames": 1
+            },
+            {
+              "keys": [
+                "ArrowLeft"
+              ],
+              "duration_frames": 1
+            },
+            {
+              "keys": [],
+              "duration_frames": 0
+            }
+          ]
+        }
+      ],
+      "restored": [
+        "sequence",
+        {
+          "steps": [
+            {
+              "keys": [],
+              "duration_frames": 1
+            },
+            {
+              "keys": [
+                "ArrowRight"
+              ],
+              "duration_frames": 1
+            },
+            {
+              "keys": [
+                "ArrowLeft"
+              ],
+              "duration_frames": 1
+            },
+            {
+              "keys": [],
+              "duration_frames": 0
+            }
+          ]
+        }
+      ],
+      "restored_control_steering": true
+    }
+  },
+  "fresh-c": {
+    "case": "fresh-c",
+    "course": 720426541,
+    "seconds": 240,
+    "first_different_request": 4188,
+    "first_different_accepted_key": 4194,
+    "first_different_picture": 4195,
+    "observation_prefix": {
+      "requests_compared": 1047,
+      "differing_fields": {
+        "last_action.received_frame": 1,
+        "last_action.run_frame": 1,
+        "last_action.wall_latency_s": 326
+      },
+      "first_different_packet": 8,
+      "first_difference_other_than_relay_time": 1992
+    },
+    "contrast": {
+      "release": {
+        "picture": "59ea9cfc6717206b8a6af8d823cf93b75846cb4ed57cf2ff586463d0336bd675",
+        "reply": [
+          "skip",
+          {}
+        ],
+        "next_keys": [
+          [],
+          [],
+          [],
+          []
+        ]
+      },
+      "trial": {
+        "picture": "59ea9cfc6717206b8a6af8d823cf93b75846cb4ed57cf2ff586463d0336bd675",
+        "reply": [
+          "sequence",
+          {
+            "steps": [
+              {
+                "keys": [],
+                "duration_frames": 2
+              },
+              {
+                "keys": [
+                  "ArrowUp"
+                ],
+                "duration_frames": 1
+              },
+              {
+                "keys": [
+                  "ArrowLeft"
+                ],
+                "duration_frames": 1
+              },
+              {
+                "keys": [],
+                "duration_frames": 0
+              }
+            ]
+          }
+        ],
+        "next_keys": [
+          [],
+          [],
+          [
+            "ArrowUp"
+          ],
+          [
+            "ArrowLeft"
+          ]
+        ]
+      }
+    },
+    "roles": {
+      "release": {
+        "notebook": "a60381c8f06a3924ddf6f38abbe0ad873b0498484e14d8b27f39efa4a49ee176",
+        "seconds": 240.0,
+        "best": 1382,
+        "final": 1382,
+        "last_confirmed_score": 1382,
+        "last_confirmed_frame": 4796,
+        "turns": 1199,
+        "reproduced": 1199,
+        "complete": true,
+        "received": 1198,
+        "pictures": 4796,
+        "drawn": 4800,
+        "colors": {
+          "menu": 8,
+          "green": 4594,
+          "purple": 179,
+          "unknown": 15
+        },
+        "crashes": [],
+        "final_picture": "6a98ff5f0a997e0b2911a439deac924aea4820aa2ef777b3ae9e4a7a74c01c97",
+        "final_frame": 4796,
+        "raw": null,
+        "saved": 0.0,
+        "peak": {
+          "frame": 4796,
+          "screen": "racing",
+          "score": 1382,
+          "image": "race-peak.jpg",
+          "sha256": "6a98ff5f0a997e0b2911a439deac924aea4820aa2ef777b3ae9e4a7a74c01c97"
+        },
+        "layout": "a34c6b235a0400a1e96fb6cd7c1c3126cb799cc9d007dcbdb9f13cede974793e",
+        "practice_layout": {
+          "seed": 720426541,
+          "stock_seed": 20260927,
+          "entry": "practice-racing-courses/720426541/index.html",
+          "stock_script_sha256": "9a5bdb2ef5087c8f4d6561299d996147952642ac4634053018e41733282cce30",
+          "practice_script_sha256": "711c7b170eda3af777f51dea9d05729c6a254dbe360210bc06a62bd600d029e1"
+        }
+      },
+      "trial": {
+        "notebook": "58645f8230c418dea9d8e84a132cfec6b6d93e32d57e1145d620582d24e1bfaa",
+        "seconds": 240.0,
+        "best": 1382,
+        "final": 1382,
+        "last_confirmed_score": 1382,
+        "last_confirmed_frame": 4796,
+        "turns": 1199,
+        "reproduced": 1199,
+        "complete": true,
+        "received": 1198,
+        "pictures": 4796,
+        "drawn": 4800,
+        "colors": {
+          "menu": 8,
+          "green": 4594,
+          "purple": 179,
+          "unknown": 15
+        },
+        "crashes": [],
+        "final_picture": "6a98ff5f0a997e0b2911a439deac924aea4820aa2ef777b3ae9e4a7a74c01c97",
+        "final_frame": 4796,
+        "raw": null,
+        "saved": 0.0,
+        "peak": {
+          "frame": 4796,
+          "screen": "racing",
+          "score": 1382,
+          "image": "race-peak.jpg",
+          "sha256": "6a98ff5f0a997e0b2911a439deac924aea4820aa2ef777b3ae9e4a7a74c01c97"
+        },
+        "layout": "a34c6b235a0400a1e96fb6cd7c1c3126cb799cc9d007dcbdb9f13cede974793e",
+        "practice_layout": {
+          "seed": 720426541,
+          "stock_seed": 20260927,
+          "entry": "practice-racing-courses/720426541/index.html",
+          "stock_script_sha256": "9a5bdb2ef5087c8f4d6561299d996147952642ac4634053018e41733282cce30",
+          "practice_script_sha256": "711c7b170eda3af777f51dea9d05729c6a254dbe360210bc06a62bd600d029e1"
+        }
+      }
+    },
+    "checks": {
+      "complete": true,
+      "all_replies": true,
+      "same_layout": true,
+      "same_until_changed_reply": true,
+      "no_extra_crash": true,
+      "no_score_loss": true
+    },
+    "forecast": {
+      "lookahead": 12,
+      "decisions": 1199,
+      "racing_measurements": 1197,
+      "changed_rates": 6,
+      "changed_steering": 1,
+      "all": {
+        "tracks": 1573,
+        "absolute_error_sum": {
+          "release": 560.5,
+          "trial": 537.5
+        },
+        "mean_absolute_error": {
+          "release": 0.35632549268912905,
+          "trial": 0.34170375079465987
+        }
+      },
+      "changed": {
+        "tracks": 4,
+        "absolute_error_sum": {
+          "release": 24.5,
+          "trial": 1.5
+        },
+        "mean_absolute_error": {
+          "release": 6.125,
+          "trial": 0.375
+        }
+      },
+      "changes": [
+        {
+          "frame": 1876,
+          "picture": "7e8f2e534d717e1541f4fda5c65416748563b993211dc6dae80cd2093c468178",
+          "release": 10.0,
+          "trial": 10.5,
+          "targets": [
+            {
+              "start": [
+                126,
+                7,
+                136,
+                19
+              ],
+              "end": [
+                126,
+                134,
+                135,
+                145
+              ],
+              "end_frame": 1888,
+              "end_picture": "a291603331a3f723ba0d9a63cc8352e2c0970fcf559c667f66b1d7abbf07d923",
+              "displacement": 126.5,
+              "release_error": 6.5,
+              "trial_error": 0.5
+            },
+            {
+              "start": [
+                179,
+                17,
+                187,
+                26
+              ],
+              "end": [
+                179,
+                144,
+                187,
+                152
+              ],
+              "end_frame": 1888,
+              "end_picture": "a291603331a3f723ba0d9a63cc8352e2c0970fcf559c667f66b1d7abbf07d923",
+              "displacement": 126.5,
+              "release_error": 6.5,
+              "trial_error": 0.5
+            },
+            {
+              "start": [
+                147,
+                78,
+                161,
+                92
+              ],
+              "end": [
+                147,
+                204,
+                161,
+                218
+              ],
+              "end_frame": 1888,
+              "end_picture": "a291603331a3f723ba0d9a63cc8352e2c0970fcf559c667f66b1d7abbf07d923",
+              "displacement": 126.0,
+              "release_error": 6.0,
+              "trial_error": 0.0
+            },
+            {
+              "start": [
+                178,
+                98,
+                191,
+                107
+              ],
+              "end": [
+                178,
+                224,
+                191,
+                232
+              ],
+              "end_frame": 1888,
+              "end_picture": "a291603331a3f723ba0d9a63cc8352e2c0970fcf559c667f66b1d7abbf07d923",
+              "displacement": 125.5,
+              "release_error": 5.5,
+              "trial_error": 0.5
+            }
+          ]
+        },
+        {
+          "frame": 3384,
+          "picture": "346ac63dd2685b00d7ed7c6bbe767181525bcbb863bf0490b292cfce6d573c10",
+          "release": 16.0,
+          "trial": 16.5,
+          "targets": []
+        },
+        {
+          "frame": 3940,
+          "picture": "a7ff2ab971a92ab6a47d84fb870e148a8a6a5cf49f0b489248df45d5d54a2516",
+          "release": 18.0,
+          "trial": 19.5,
+          "targets": []
+        },
+        {
+          "frame": 4188,
+          "picture": "59ea9cfc6717206b8a6af8d823cf93b75846cb4ed57cf2ff586463d0336bd675",
+          "release": 19.5,
+          "trial": 21.0,
+          "targets": []
+        },
+        {
+          "frame": 4632,
+          "picture": "90bfb9922ade6ae3be694332d9ad9bcedc93a335acc7d1f11382219db1458c2d",
+          "release": 23.5,
+          "trial": 24.0,
+          "targets": []
+        },
+        {
+          "frame": 4636,
+          "picture": "29ffd8348a3c78e46ad4c6a3fc4bacd58c6c9da5e80bec9099ee47f6eb9956d2",
+          "release": 23.5,
+          "trial": 24.0,
+          "targets": []
+        }
+      ],
+      "steering": [
+        {
+          "frame": 4188,
+          "picture": "59ea9cfc6717206b8a6af8d823cf93b75846cb4ed57cf2ff586463d0336bd675",
+          "release": [
+            "skip",
+            {}
+          ],
+          "trial": [
+            "sequence",
+            {
+              "steps": [
+                {
+                  "keys": [],
+                  "duration_frames": 2
+                },
+                {
+                  "keys": [
+                    "ArrowUp"
+                  ],
+                  "duration_frames": 1
+                },
+                {
+                  "keys": [
+                    "ArrowLeft"
+                  ],
+                  "duration_frames": 1
+                },
+                {
+                  "keys": [],
+                  "duration_frames": 0
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "restored_rate": {
+      "frame": 4188,
+      "picture": "59ea9cfc6717206b8a6af8d823cf93b75846cb4ed57cf2ff586463d0336bd675",
+      "current_rate_changed": true,
+      "release_speed": 19.5,
+      "trial_speed": 21.0,
+      "actual_trial": [
+        "sequence",
+        {
+          "steps": [
+            {
+              "keys": [],
+              "duration_frames": 2
+            },
+            {
+              "keys": [
+                "ArrowUp"
+              ],
+              "duration_frames": 1
+            },
+            {
+              "keys": [
+                "ArrowLeft"
+              ],
+              "duration_frames": 1
+            },
+            {
+              "keys": [],
+              "duration_frames": 0
+            }
+          ]
+        }
+      ],
+      "actual_control": [
+        "skip",
+        {}
+      ],
+      "restored": [
+        "skip",
+        {}
+      ],
+      "restored_control_steering": true
+    }
+  },
+  "fresh-d": {
+    "case": "fresh-d",
+    "course": 901187262,
+    "seconds": 240,
+    "first_different_request": 2716,
+    "first_different_accepted_key": 2721,
+    "first_different_picture": 2722,
+    "observation_prefix": {
+      "requests_compared": 679,
+      "differing_fields": {
+        "last_action.wall_latency_s": 53
+      },
+      "first_different_packet": 8,
+      "first_difference_other_than_relay_time": null
+    },
+    "contrast": {
+      "release": {
+        "picture": "1402a72d80568762e36dc5605fd6ff6830261f8388d561ae683ee871bdead2f4",
+        "reply": [
+          "sequence",
+          {
+            "steps": [
+              {
+                "keys": [],
+                "duration_frames": 2
+              },
+              {
+                "keys": [
+                  "ArrowLeft"
+                ],
+                "duration_frames": 2
+              },
+              {
+                "keys": [],
+                "duration_frames": 0
+              }
+            ]
+          }
+        ],
+        "next_keys": [
+          [],
+          [],
+          [
+            "ArrowLeft"
+          ],
+          [
+            "ArrowLeft"
+          ]
+        ]
+      },
+      "trial": {
+        "picture": "1402a72d80568762e36dc5605fd6ff6830261f8388d561ae683ee871bdead2f4",
+        "reply": [
+          "sequence",
+          {
+            "steps": [
+              {
+                "duration_frames": 1,
+                "keys": []
+              },
+              {
+                "duration_frames": 2,
+                "keys": [
+                  "ArrowLeft"
+                ]
+              },
+              {
+                "duration_frames": 0,
+                "keys": []
+              }
+            ]
+          }
+        ],
+        "next_keys": [
+          [],
+          [
+            "ArrowLeft"
+          ],
+          [
+            "ArrowLeft"
+          ],
+          []
+        ]
+      }
+    },
+    "roles": {
+      "release": {
+        "notebook": "a60381c8f06a3924ddf6f38abbe0ad873b0498484e14d8b27f39efa4a49ee176",
+        "seconds": 240.0,
+        "best": 1351,
+        "final": 1351,
+        "last_confirmed_score": 1351,
+        "last_confirmed_frame": 4796,
+        "turns": 1199,
+        "reproduced": 1199,
+        "complete": true,
+        "received": 1198,
+        "pictures": 4796,
+        "drawn": 4800,
+        "colors": {
+          "menu": 8,
+          "green": 4493,
+          "purple": 282,
+          "unknown": 13
+        },
+        "crashes": [],
+        "final_picture": "6e0753bbef538e6ef8abfc40c00d1cd40f081d3531994ea9f82b4ffb10e3f837",
+        "final_frame": 4796,
+        "raw": null,
+        "saved": 0.0,
+        "peak": {
+          "frame": 4796,
+          "screen": "racing",
+          "score": 1351,
+          "image": "race-peak.jpg",
+          "sha256": "6e0753bbef538e6ef8abfc40c00d1cd40f081d3531994ea9f82b4ffb10e3f837"
+        },
+        "layout": "b3b3ab6b41988f73afb5381b21b69e802ce5dff4666b62b1e3e0043be72e1abc",
+        "practice_layout": {
+          "seed": 901187262,
+          "stock_seed": 20260927,
+          "entry": "practice-racing-courses/901187262/index.html",
+          "stock_script_sha256": "9a5bdb2ef5087c8f4d6561299d996147952642ac4634053018e41733282cce30",
+          "practice_script_sha256": "d52b3447b84c0140f5c599c9937a74647796c941497b72e48ae6b51e6044ca5b"
+        }
+      },
+      "trial": {
+        "notebook": "58645f8230c418dea9d8e84a132cfec6b6d93e32d57e1145d620582d24e1bfaa",
+        "seconds": 240.0,
+        "best": 1350,
+        "final": 1350,
+        "last_confirmed_score": 1350,
+        "last_confirmed_frame": 4796,
+        "turns": 1199,
+        "reproduced": 1199,
+        "complete": true,
+        "received": 1198,
+        "pictures": 4796,
+        "drawn": 4800,
+        "colors": {
+          "menu": 8,
+          "green": 4489,
+          "purple": 286,
+          "unknown": 13
+        },
+        "crashes": [],
+        "final_picture": "3c68741764931cbe92088dbd836e289f2478a2c4f9bb6ac67d27306b7dfbbc16",
+        "final_frame": 4796,
+        "raw": null,
+        "saved": 0.0,
+        "peak": {
+          "frame": 4796,
+          "screen": "racing",
+          "score": 1350,
+          "image": "race-peak.jpg",
+          "sha256": "3c68741764931cbe92088dbd836e289f2478a2c4f9bb6ac67d27306b7dfbbc16"
+        },
+        "layout": "b3b3ab6b41988f73afb5381b21b69e802ce5dff4666b62b1e3e0043be72e1abc",
+        "practice_layout": {
+          "seed": 901187262,
+          "stock_seed": 20260927,
+          "entry": "practice-racing-courses/901187262/index.html",
+          "stock_script_sha256": "9a5bdb2ef5087c8f4d6561299d996147952642ac4634053018e41733282cce30",
+          "practice_script_sha256": "d52b3447b84c0140f5c599c9937a74647796c941497b72e48ae6b51e6044ca5b"
+        }
+      }
+    },
+    "checks": {
+      "complete": true,
+      "all_replies": true,
+      "same_layout": true,
+      "same_until_changed_reply": true,
+      "no_extra_crash": true,
+      "no_score_loss": false
+    },
+    "forecast": {
+      "lookahead": 12,
+      "decisions": 1199,
+      "racing_measurements": 1197,
+      "changed_rates": 9,
+      "changed_steering": 2,
+      "all": {
+        "tracks": 1430,
+        "absolute_error_sum": {
+          "release": 517.0,
+          "trial": 463.0
+        },
+        "mean_absolute_error": {
+          "release": 0.36153846153846153,
+          "trial": 0.3237762237762238
+        }
+      },
+      "changed": {
+        "tracks": 4,
+        "absolute_error_sum": {
+          "release": 54.0,
+          "trial": 0.0
+        },
+        "mean_absolute_error": {
+          "release": 13.5,
+          "trial": 0.0
+        }
+      },
+      "changes": [
+        {
+          "frame": 1368,
+          "picture": "320e03a1a99ae6b445172c0a804e38f336e8aca9c104f9b115f4c430a19e2f25",
+          "release": 7.5,
+          "trial": 9.0,
+          "targets": []
+        },
+        {
+          "frame": 1876,
+          "picture": "aeccdfb0d55ef97cc68ca896248fdb0ca873e9579ca0859685ee4db0ddecef1c",
+          "release": 10.0,
+          "trial": 10.5,
+          "targets": [
+            {
+              "start": [
+                114,
+                111,
+                127,
+                125
+              ],
+              "end": [
+                114,
+                237,
+                127,
+                251
+              ],
+              "end_frame": 1888,
+              "end_picture": "35de6f59467e81a1aacfad6c33238a8440fc9c4465dae1cb1c9434c5c34f4136",
+              "displacement": 126.0,
+              "release_error": 6.0,
+              "trial_error": 0.0
+            }
+          ]
+        },
+        {
+          "frame": 2324,
+          "picture": "cfda76428579d1c92334f3d12baf69e5ffa02e32b6e46de0ff1b2ef61d000a9a",
+          "release": 11.0,
+          "trial": 12.0,
+          "targets": [
+            {
+              "start": [
+                146,
+                5,
+                161,
+                18
+              ],
+              "end": [
+                146,
+                149,
+                161,
+                162
+              ],
+              "end_frame": 2336,
+              "end_picture": "36eb253c443eadb2c3d13f6af298a756a77ca5548e2db3171a2cdce539917fdd",
+              "displacement": 144.0,
+              "release_error": 12.0,
+              "trial_error": 0.0
+            }
+          ]
+        },
+        {
+          "frame": 2716,
+          "picture": "1402a72d80568762e36dc5605fd6ff6830261f8388d561ae683ee871bdead2f4",
+          "release": 12.0,
+          "trial": 13.5,
+          "targets": [
+            {
+              "start": [
+                76,
+                36,
+                91,
+                50
+              ],
+              "end": [
+                76,
+                198,
+                91,
+                212
+              ],
+              "end_frame": 2728,
+              "end_picture": "1a46bfde905d4ad2a5d3dbfc166ecc4cc7de98063e9c3844b0d36fb0edb04dd9",
+              "displacement": 162.0,
+              "release_error": 18.0,
+              "trial_error": 0.0
+            },
+            {
+              "start": [
+                179,
+                42,
+                195,
+                55
+              ],
+              "end": [
+                180,
+                204,
+                194,
+                217
+              ],
+              "end_frame": 2728,
+              "end_picture": "1a46bfde905d4ad2a5d3dbfc166ecc4cc7de98063e9c3844b0d36fb0edb04dd9",
+              "displacement": 162.0,
+              "release_error": 18.0,
+              "trial_error": 0.0
+            }
+          ]
+        },
+        {
+          "frame": 3384,
+          "picture": "35ef284fcb531e4f48274bfd37217a7a6061c5f114bf745e046b15835951dde0",
+          "release": 16.0,
+          "trial": 16.5,
+          "targets": []
+        },
+        {
+          "frame": 3672,
+          "picture": "c3120057a3db1c8d1098da686ed54d2925ffb8d78a5d47d5f91ee98b538d4ca6",
+          "release": 17.0,
+          "trial": 17.5,
+          "targets": []
+        },
+        {
+          "frame": 3676,
+          "picture": "9b1550bc90bd3c155940194be1f6f6b5c766aa4860e1f09e9761d7a80c7bba15",
+          "release": 17.0,
+          "trial": 18.0,
+          "targets": []
+        },
+        {
+          "frame": 3940,
+          "picture": "ca5025de2f357a084066b3cec63a791f7aa8e38823440d340031b4d7cbab4ac0",
+          "release": 19.0,
+          "trial": 19.5,
+          "targets": []
+        },
+        {
+          "frame": 3944,
+          "picture": "26c2aedf3e46b71b1a036d707a71ac8e3394738e52e33f298a57133f78fe2978",
+          "release": 19.0,
+          "trial": 19.5,
+          "targets": []
+        }
+      ],
+      "steering": [
+        {
+          "frame": 2716,
+          "picture": "1402a72d80568762e36dc5605fd6ff6830261f8388d561ae683ee871bdead2f4",
+          "release": [
+            "sequence",
+            {
+              "steps": [
+                {
+                  "keys": [],
+                  "duration_frames": 2
+                },
+                {
+                  "keys": [
+                    "ArrowLeft"
+                  ],
+                  "duration_frames": 2
+                },
+                {
+                  "keys": [],
+                  "duration_frames": 0
+                }
+              ]
+            }
+          ],
+          "trial": [
+            "sequence",
+            {
+              "steps": [
+                {
+                  "keys": [],
+                  "duration_frames": 1
+                },
+                {
+                  "keys": [
+                    "ArrowLeft"
+                  ],
+                  "duration_frames": 2
+                },
+                {
+                  "keys": [],
+                  "duration_frames": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "frame": 3672,
+          "picture": "c3120057a3db1c8d1098da686ed54d2925ffb8d78a5d47d5f91ee98b538d4ca6",
+          "release": [
+            "sequence",
+            {
+              "steps": [
+                {
+                  "keys": [],
+                  "duration_frames": 1
+                },
+                {
+                  "keys": [
+                    "ArrowUp"
+                  ],
+                  "duration_frames": 1
+                },
+                {
+                  "keys": [
+                    "ArrowRight"
+                  ],
+                  "duration_frames": 2
+                },
+                {
+                  "keys": [],
+                  "duration_frames": 0
+                }
+              ]
+            }
+          ],
+          "trial": [
+            "sequence",
+            {
+              "steps": [
+                {
+                  "keys": [],
+                  "duration_frames": 2
+                },
+                {
+                  "keys": [
+                    "ArrowRight"
+                  ],
+                  "duration_frames": 2
+                },
+                {
+                  "keys": [],
+                  "duration_frames": 0
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "restored_rate": {
+      "frame": 2716,
+      "picture": "1402a72d80568762e36dc5605fd6ff6830261f8388d561ae683ee871bdead2f4",
+      "current_rate_changed": true,
+      "release_speed": 12.0,
+      "trial_speed": 13.5,
+      "actual_trial": [
+        "sequence",
+        {
+          "steps": [
+            {
+              "keys": [],
+              "duration_frames": 1
+            },
+            {
+              "keys": [
+                "ArrowLeft"
+              ],
+              "duration_frames": 2
+            },
+            {
+              "keys": [],
+              "duration_frames": 0
+            }
+          ]
+        }
+      ],
+      "actual_control": [
+        "sequence",
+        {
+          "steps": [
+            {
+              "keys": [],
+              "duration_frames": 2
+            },
+            {
+              "keys": [
+                "ArrowLeft"
+              ],
+              "duration_frames": 2
+            },
+            {
+              "keys": [],
+              "duration_frames": 0
+            }
+          ]
+        }
+      ],
+      "restored": [
+        "sequence",
+        {
+          "steps": [
+            {
+              "keys": [],
+              "duration_frames": 2
+            },
+            {
+              "keys": [
+                "ArrowLeft"
+              ],
+              "duration_frames": 2
+            },
+            {
+              "keys": [],
+              "duration_frames": 0
+            }
+          ]
+        }
+      ],
+      "restored_control_steering": true
+    }
+  }
+}

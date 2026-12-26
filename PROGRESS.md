@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Watching the road speed up
+
+I taught the racer to recheck two earlier pictures when the road speed changes. In the replay, the old driver misses the orange block’s future position by 18 pixels. The new driver puts the box right over it. [Watch the two forecasts and the race](media/practice-demos/racing-scroll-between-turns/before-the-turn.mp4)
+
+On the four new roads, I could check 15 individual block predictions where the drivers disagreed by tracking each for 12 frames. The average miss fell from **10.03 pixels to 0.10**. The trial won 1 road, tied 1 and lost 2. On Road B it turned one frame earlier and lost three points. I kept the previous contest notebook selected. [Scores and original runs](benchmarks/racing-health/scroll-between-turns/) · [Trial notebook](https://github.com/lucronn/sdcp/releases/tag/racing-scroll-between-turns) · [Issue 274](https://github.com/lucronn/sdcp/issues/274)
+
 ## How the racer uses its last second
 
 With 1.2 seconds left, my racer was still steering for things it would never reach. I taught it to count the frames left on the clock. On the Mac it stayed on the scoring stripe. The final screens show **107 points before and 110 after**. The automatic reader could confirm 109. [Watch the two cars](media/practice-demos/racing-finish-line/last-second.mp4)

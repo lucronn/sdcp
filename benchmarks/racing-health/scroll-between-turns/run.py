@@ -5,7 +5,7 @@ import subprocess
 import sys
 
 HERE=Path(__file__).resolve().parent
-sys.path.insert(0,str(HERE.parent/"finish-line"))
+sys.path.append(str(HERE.parent/"finish-line"))
 from race import ROLES,archive,play,read,save,score,stage
 
 

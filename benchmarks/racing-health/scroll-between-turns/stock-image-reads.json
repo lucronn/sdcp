@@ -1,0 +1,43 @@
+{
+  "release": {
+    "role": "release",
+    "requests": 2999,
+    "checks": {
+      "existing_check": 1788
+    },
+    "earlier_image_reads": {
+      "existing_check": 2853
+    },
+    "reads_per_check": {
+      "existing_check": {
+        "0": 4,
+        "1": 715,
+        "2": 1069
+      }
+    }
+  },
+  "trial": {
+    "role": "trial",
+    "requests": 2999,
+    "checks": {
+      "existing_check": 1788,
+      "new_two_interval_check": 19
+    },
+    "earlier_image_reads": {
+      "existing_check": 2853,
+      "new_two_interval_check": 38
+    },
+    "reads_per_check": {
+      "existing_check": {
+        "0": 4,
+        "1": 715,
+        "2": 1069
+      },
+      "new_two_interval_check": {
+        "0": 0,
+        "1": 0,
+        "2": 19
+      }
+    }
+  }
+}
