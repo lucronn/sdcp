@@ -1,0 +1,236 @@
+--- a/agent.py
++++ b/agent.py
+@@ -6805,13 +6805,13 @@
+                 and not re.search(r'\b(?:never|avoid|merge|swap|descending|diagonal|column.by.column)\b|\bdo not\b', text))
+ 
+ 
+-def ordered_axes(values, size, side):
++def ordered_axes(values, size, side, across):
+     groups = []
+     for value in sorted(values):
+         if not groups or value - groups[-1][0] > .13 * size:
+             groups.append([])
+         groups[-1].append(value)
+-    centers = [round(sum(g) / len(g)) for g in groups if len(g) >= side - 1]
++    centers = [round(sum(g) / len(g)) for g in groups if len(g) >= across - 1]
+     for i in range(len(centers) - side + 1):
+         span = tuple(centers[i:i + side])
+         pitch = (span[-1] - span[0]) / (side - 1)
+@@ -6836,22 +6836,22 @@
+         points = {(x, y) for x, y, s in squares if .88 * size <= s <= 1.13 * size}
+         if len(points) > 96:
+             continue
+-        for side in (4, 3):
+-            if len(points) < side * side - 1:
++        for cols, rows in ((4, 4), (3, 3), (3, 4), (4, 3)):
++            if len(points) < cols * rows - 1:
+                 continue
+-            for xs in ordered_axes((x for x, _ in points), size, side):
+-                for ys in ordered_axes((y for _, y in points), size, side):
+-                    dx, dy = (xs[-1] - xs[0]) / (side - 1), (ys[-1] - ys[0]) / (side - 1)
++            for xs in ordered_axes((x for x, _ in points), size, cols, rows):
++                for ys in ordered_axes((y for _, y in points), size, rows, cols):
++                    dx, dy = (xs[-1] - xs[0]) / (cols - 1), (ys[-1] - ys[0]) / (rows - 1)
+                     if abs(dx - dy) > .08 * dx:
+                         continue
+                     cells = {(round((x - xs[0]) / dx), round((y - ys[0]) / dy)) for x, y in points
+                              if abs((x - xs[0]) / dx - round((x - xs[0]) / dx)) < .13
+                              and abs((y - ys[0]) / dy - round((y - ys[0]) / dy)) < .13}
+-                    if any(sum((c, r) in cells for c in range(side)) >= 2 for r in (-1, side)):
++                    if any(sum((c, r) in cells for c in range(cols)) >= 2 for r in (-1, rows)):
+                         continue
+-                    if any(sum((c, r) in cells for r in range(side)) >= 2 for c in (-1, side)):
++                    if any(sum((c, r) in cells for r in range(rows)) >= 2 for c in (-1, cols)):
+                         continue
+-                    if sum((c, r) in cells for c in range(side) for r in range(side)) >= side * side - 1:
++                    if sum((c, r) in cells for c in range(cols) for r in range(rows)) >= cols * rows - 1:
+                         found.add((xs, ys))
+     return sorted(found)
+ 
+@@ -6860,7 +6860,7 @@
+     if read_number is None:
+         read_number = slide_number
+     xs, ys = grid
+-    side = len(xs)
++    digit_set = max(len(xs), len(ys))
+     half = round(.36 * min(xs[1] - xs[0], ys[1] - ys[0]))
+     if xs[0]-half < 0 or ys[0]-half < 0 or xs[-1]+half >= image.width or ys[-1]+half >= image.height:
+         return None
+@@ -6868,20 +6868,21 @@
+     values = []
+     for y in ys:
+         for x in xs:
+-            value = read_number(image.crop((x-half, y-half, x+half+1, y+half+1)), side)
+-            if value is None or value in seen:
++            value = read_number(image.crop((x-half, y-half, x+half+1, y+half+1)), digit_set)
++            if value is None or not 0 <= value < len(xs) * len(ys) or value in seen:
+                 return None
+             seen.add(value)
+             values.append(value)
+     return tuple(values)
+ 
+ 
+-@lru_cache(maxsize=2)
+-def slide_walking_distances(side):
++@lru_cache(maxsize=4)
++def slide_walking_distances(side, across=None):
+     """Minimum vertical moves in a board that remembers only each tile's goal row."""
+     # Three bits hold the number of tiles in current row r belonging in row k.
+     unit = [[1 << (3 * (r * side + k)) for k in range(side)] for r in range(side)]
+-    goal = sum(side * unit[k][k] for k in range(side)) - unit[-1][-1]
++    capacity = side if across is None else across
++    goal = sum(capacity * unit[k][k] for k in range(side)) - unit[-1][-1]
+     distances = {goal: 0}
+     pending = deque([(goal, side - 1)])
+     while pending:
+@@ -6900,10 +6901,12 @@
+ 
+ def shorter_slide_tail(board, side, adjacent, limit, budget):
+     """Find a legal finish shorter than limit, within a fixed number of expansions."""
+-    unit, distances = slide_walking_distances(side)
+-    rows = sum(unit[i // side][(tile - 1) // side] for i, tile in enumerate(board) if tile)
+-    columns = sum(unit[i % side][(tile - 1) % side] for i, tile in enumerate(board) if tile)
+-    lower = distances[rows] + distances[columns]
++    height = len(board) // side
++    row_unit, row_distance = slide_walking_distances(height, side)
++    col_unit, col_distance = slide_walking_distances(side, height)
++    rows = sum(row_unit[i // side][(tile - 1) // side] for i, tile in enumerate(board) if tile)
++    columns = sum(col_unit[i % side][(tile - 1) % side] for i, tile in enumerate(board) if tile)
++    lower = row_distance[rows] + col_distance[columns]
+     if lower >= limit:
+         return None
+ 
+@@ -6935,11 +6938,11 @@
+             new_rows, new_columns = rows, columns
+             if cell // side != blank // side:
+                 target = (tile - 1) // side
+-                new_rows += unit[blank // side][target] - unit[cell // side][target]
++                new_rows += row_unit[blank // side][target] - row_unit[cell // side][target]
+             else:
+                 target = (tile - 1) % side
+-                new_columns += unit[blank % side][target] - unit[cell % side][target]
+-            estimate = distances[new_rows] + distances[new_columns]
++                new_columns += col_unit[blank % side][target] - col_unit[cell % side][target]
++            estimate = row_distance[new_rows] + col_distance[new_columns]
+             if length + estimate >= limit:
+                 continue
+             parent[after] = (state, cell, length)
+@@ -6973,11 +6976,12 @@
+ 
+ def ordered_route(board, side):
+     """Place a row or column at a time while leaving solved cells untouched."""
+-    n = side * side
+-    if side not in (3, 4) or sorted(board) != list(range(n)):
+-        return None
++    n = len(board)
++    if side not in (3, 4) or n % side or n // side not in (3, 4) or sorted(board) != list(range(n)):
++        return None
++    height = n // side
+     inversions = sum(a > b for i, a in enumerate(board) if a for b in board[i+1:] if b)
+-    if (inversions if side % 2 else inversions + side - board.index(0) // side - 1) % 2:
++    if (inversions if side % 2 else inversions + height - board.index(0) // side - 1) % 2:
+         return None
+     initial = tuple(board)
+     goal = list(range(1, n)) + [0]
+@@ -7017,14 +7021,14 @@
+             blank = cell
+         fixed.update(destinations)
+         return True
+-    for row in range(side-2):
++    for row in range(height-2):
+         first = row * side
+         for col in range(side-2):
+             if not place((first+col,)):
+                 return None
+         if not place((first+side-2, first+side-1)):
+             return None
+-    bottom = (side-2)*side
++    bottom = (height-2)*side
+     for col in range(side-2):
+         if not place((bottom+col, bottom+side+col)):
+             return None
+@@ -7051,16 +7055,17 @@
+     return False
+ 
+ 
+-@lru_cache(maxsize=2)
+-def slide_rays(side):
++@lru_cache(maxsize=4)
++def slide_rays(side, height=None):
++    height = side if height is None else height
+     rays = []
+-    for cell in range(side * side):
++    for cell in range(side * height):
+         row, col = divmod(cell, side)
+         directions = []
+         for dr, dc in ((-1, 0), (0, 1), (1, 0), (0, -1)):
+             r, c = row + dr, col + dc
+             line = []
+-            while 0 <= r < side and 0 <= c < side:
++            while 0 <= r < height and 0 <= c < side:
+                 line.append(r * side + c)
+                 r, c = r + dr, c + dc
+             if line:
+@@ -7071,7 +7076,7 @@
+ 
+ def line_outcomes(board, side):
+     blank = board.index(0)
+-    for line in slide_rays(side)[blank]:
++    for line in slide_rays(side, len(board) // side)[blank]:
+         after = list(board)
+         gap = blank
+         for cell in line:
+@@ -7094,10 +7099,10 @@
+     return tuple(endpoints)
+ 
+ 
+-@lru_cache(maxsize=2)
+-def short_click_finishes(side):
++@lru_cache(maxsize=4)
++def short_click_finishes(side, height=None):
+     """Each stored board has a shortest click route through its parent to the goal."""
+-    goal = tuple(range(1, side * side)) + (0,)
++    goal = tuple(range(1, side * (side if height is None else height))) + (0,)
+     finishes = {goal: (0, None, None)}
+     frontier = [goal]
+     for _ in range(5):
+@@ -7118,7 +7123,8 @@
+     best = tuple(clicks)
+     if len(best) < 2 or budget <= 0:
+         return best
+-    finishes = short_click_finishes(side)
++    height = len(board) // side
++    finishes = short_click_finishes(side, height)
+     # The incumbent supplies additional targets when the starting board is far
+     # from the goal. Joining any of them gives a complete, verifiable route.
+     endings = {}
+@@ -7127,13 +7133,14 @@
+         endings[current] = best[index:]
+         current = next(after for pos, after in line_outcomes(current, side) if pos == cell)
+ 
+-    units, distance = slide_walking_distances(side)
+-    rows = [[units[i // side][(v-1) // side] for v in range(1, side**2)] for i in range(side**2)]
+-    cols = [[units[i % side][(v-1) % side] for v in range(1, side**2)] for i in range(side**2)]
++    row_units, row_distance = slide_walking_distances(height, side)
++    col_units, col_distance = slide_walking_distances(side, height)
++    rows = [[row_units[i // side][(v-1) // side] for v in range(1, len(board))] for i in range(len(board))]
++    cols = [[col_units[i % side][(v-1) % side] for v in range(1, len(board))] for i in range(len(board))]
+     def estimate(state):
+         r = sum(rows[i][v-1] for i, v in enumerate(state) if v)
+         c = sum(cols[i][v-1] for i, v in enumerate(state) if v)
+-        return distance[r], distance[c]
++        return row_distance[r], col_distance[c]
+ 
+     parents = {board: (0, None, None)}
+     queue = [(0, 0, board)]
+@@ -7164,8 +7171,8 @@
+             if after in parents and parents[after][0] <= length:
+                 continue
+             row_moves, column_moves = estimate(after)
+-            # One click changes only one axis, by at most side-1 single slides.
+-            lower = (row_moves + side-2) // (side-1) + (column_moves + side-2) // (side-1)
++            # A vertical click spans at most height-1 moves; a horizontal one spans side-1.
++            lower = (row_moves + height-2) // (height-1) + (column_moves + side-2) // (side-1)
+             if length + lower >= len(best):
+                 continue
+             parents[after] = length, state, end
