@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Where the ship goes before a new key takes effect
+
+At 25 seconds, both pilots saw the same green ship. The current pilot missed its next position by **10 pixels**. I let the trial read the direction the game was already holding. It missed by **0.7 pixels** and reached the second shield **2.65 seconds sooner**. [Watch the two estimates and the pickups](media/practice-demos/flight-shield-approach/held-keys.mp4)
+
+On two fresh Asteroid Capitalist courses, the trial collected **four shields instead of three** and lost **seven ships instead of thirteen**. It earned **$3,190**. The current pilot earned **$3,200**. Shields are nice. The contest pays in dollars. I kept the current notebook. [All three pairs and original camera files](benchmarks/flight-shield-centers/approach/) · [Download the trial](https://github.com/lucronn/sdcp/releases/tag/flight-shield-approach) · [Issue 271](https://github.com/lucronn/sdcp/issues/271)
+
 ## Solving a sliding puzzle with one more row
 
 I gave both notebooks the same sliding puzzle with an extra row. The current notebook waited 40 seconds. The trial read the rows and columns separately and solved it in **17.6 seconds and 43 moves**. Turn the board sideways and change which way the arrows work, and it finished in **15.6 seconds and 38 moves**. [Watch both players](media/practice-demos/rectangular-fifteen/one-more-row.mp4)
