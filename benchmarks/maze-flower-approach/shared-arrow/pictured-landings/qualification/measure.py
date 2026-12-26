@@ -23,9 +23,10 @@ def extract(path, out):
         archive.extractall(out, filter="data")
 
 
-def compare_stock(host, previous, trial, notebook):
+def compare_stock(host, previous, trial, notebook, *, pins=PINS, previous_pin=None,
+                  package=HERE.parent / "package.json"):
     name = host + "-stock.tar.gz"
-    pin = read(PINS["parent"].with_name("archives.json"))[name]
+    pin = previous_pin or read(pins["parent"].with_name("archives.json"))[name]
     assert digest(previous) == pin["sha256"] and previous.stat().st_size == pin["bytes"]
     core = run_path(str(BENCH / "submission-output/public-roster/hosted-linux/qualification.py"))
     with TemporaryDirectory() as temp:
@@ -33,7 +34,7 @@ def compare_stock(host, previous, trial, notebook):
         for role, path in (("parent", previous), ("trial", trial)):
             root = Path(temp) / role
             extract(path, root)
-            inputs.append(core["read_circuit"](root / "current", read(PINS[role])["notebook"]))
+            inputs.append(core["read_circuit"](root / "current", read(pins[role])["notebook"]))
         games = core["compare_circuits"](*inputs)
         maze = games["blarglike"]
         a, b = maze["installed"], maze["trial"]
@@ -50,9 +51,9 @@ def compare_stock(host, previous, trial, notebook):
         layouts = (
             core["verify_saves"](
                 root / "saves",
-                read(PINS["trial"]),
+                read(pins["trial"]),
                 notebook,
-                read(HERE.parent / "package.json")["native_helpers"],
+                read(package)["native_helpers"],
             )
             if host == "ubuntu"
             else []
@@ -64,15 +65,15 @@ def compare_stock(host, previous, trial, notebook):
     }
 
 
-def compare_day(day, folder):
+def compare_day(day, folder, *, days=DAYS, pins=PINS):
     results = {}
     rows = {}
     openings = []
-    for role in DAYS[day][1]:
+    for role in days[day][1]:
         side = folder / role
         audit = read(side / "audit.json")
-        assert audit["role"] == role and audit["notebook"] == read(PINS[role])["notebook"]
-        assert audit["pictured_date"] == DAYS[day][0]
+        assert audit["role"] == role and audit["notebook"] == read(pins[role])["notebook"]
+        assert audit["pictured_date"] == days[day][0]
         openings.append(audit["opening"])
         with gzip.open(side / "turns.jsonl.gz", "rt") as ledger:
             rows[role] = list(map(json.loads, ledger))
@@ -132,8 +133,8 @@ def compare_day(day, folder):
             }
             break
     return {
-        "date": DAYS[day][0],
-        "order": list(DAYS[day][1]),
+        "date": days[day][0],
+        "order": list(days[day][1]),
         "same_opening": same,
         "opening_images": [r["images"] for r in openings],
         "eligible": same and a["seed"] == b["seed"] and all(r["complete"] for r in results.values()),
