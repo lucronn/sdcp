@@ -23,7 +23,7 @@ I replayed the first two seconds of the same Mac recordings through SDCP's guest
 
 ## Reproduce
 
-The experimental source and notebook, both complete camera sets and their SHA-256 hashes are available publicly. The build begins with the selected `movement-instructions` source. It runs the full installed suite of **888 tests**. This practice result covers two warehouses and mirrored axes. The selected contest download remains a separate build. [Candidate and cameras](https://github.com/lucronn/sdcp/releases/tag/pictured-warehouse-movement) · [Archive hashes](archives.json) · [Package identity](package.json) · [Installed tests](installed-tests.txt) · [Public comparison issue](https://github.com/lucronn/sdcp/issues/241)
+The source and notebook, both complete camera sets and their SHA-256 hashes are available publicly. The build begins with the selected `movement-instructions` source. It runs the full installed suite of **888 tests**. This practice result covers two warehouses and mirrored axes. This notebook subsequently passed its release checks and became the public practice download. [Release qualification](qualification/) [Notebook and cameras](https://github.com/lucronn/sdcp/releases/tag/pictured-warehouse-movement) · [Archive hashes](archives.json) · [Package identity](package.json) · [Installed tests](installed-tests.txt) · [Public comparison issue](https://github.com/lucronn/sdcp/issues/241)
 
 With the public organizer kit and its Python 3.12 dependencies installed, rebuild from the selected release and replay the raw cameras as follows. If running new games, use a fresh output directory for each role and case.
 

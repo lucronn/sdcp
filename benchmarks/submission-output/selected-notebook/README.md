@@ -1,6 +1,8 @@
 # Which notebook does practice actually run?
 
-The selected notebook reads which physical key moves the player or tiles in each direction. It won both Sokoban layouts in 7.0 seconds and made 46 verified 2048 slides with unfamiliar controls. The original four stock games kept all 596 actions and pictures on Ubuntu. [Download the selected player](https://github.com/lucronn/sdcp/releases/download/movement-instructions/sdcp-contest.ipynb) · [Release checks](../../worded-game-starts/direction-bindings/sentences/)
+The selected notebook learns mirrored warehouse controls from acknowledged, visible movement and retains the ordinary four-game circuit. [Download the selected player](https://github.com/lucronn/sdcp/releases/download/pictured-warehouse-movement/sdcp-contest.ipynb) · [Release evidence](../../crate-pushing/pictured-movement/qualification/)
+
+The preceding notebook reads which physical key moves the player or tiles in each direction. It won both Sokoban layouts in 7.0 seconds and made 46 verified 2048 slides with unfamiliar controls. The original four stock games kept all 596 actions and pictures on Ubuntu. [Download the selected player](https://github.com/lucronn/sdcp/releases/download/movement-instructions/sdcp-contest.ipynb) · [Release checks](../../worded-game-starts/direction-bindings/sentences/)
 
 The preceding notebook reuses four color readings when exact camera bytes and positions recur. Both versions cleared ten rounds in separate fresh one-minute Easy games on Mac and Ubuntu. On both hosts the Kaggle-saved revision matched all 6,418 recorded moves in each order of a 32-episode replay. [Download the notebook](https://github.com/lucronn/sdcp/releases/download/recurring-color-readings/sdcp-contest.ipynb) · [Qualification](../../four-color-memory/four-sampled-colors/recurring-readings/qualification.json)
 

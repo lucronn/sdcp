@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The warehouse player is now the contest download
+
+The public practice download now learns mirrored arrow keys from the character’s actual movement. On a separate warehouse with a target hidden under the starting character, the downloaded player uncovered it with one step and parked all four crates in **6.4 seconds**. I ran the regular practice command separately. All 59 actions and decision pictures matched the camera run. [Watch the side-by-side](media/practice-demos/pictured-warehouse-movement/reversed-arrows.mp4) · [Download the player](https://github.com/lucronn/sdcp/releases/download/pictured-warehouse-movement/sdcp-contest.ipynb)
+
+Across Off-Line, Blarglike, Cavebots and Asteroid Capitalist, all **596 inputs and 596 pictures** matched the previous download on Ubuntu. The Mac repeat also matched all 596. Across 32 archived episodes, both run orders preserved all 6,418 earlier decisions. Kaggle completed the private offline save. [Qualification and original records](benchmarks/crate-pushing/pictured-movement/qualification/) · [Issue 242](https://github.com/lucronn/sdcp/issues/242)
+
 ## When the Down key moves you up
 
 I reversed the arrow keys without changing the puzzle or its instructions. The game acknowledged **148 Up presses** from the released player without the character moving. The revision tried Down, saw the character move up and parked all four crates in **5.8 seconds**. It solved a different warehouse with both axes reversed in **12 seconds**. [Watch the side-by-side](media/practice-demos/pictured-warehouse-movement/reversed-arrows.mp4)
