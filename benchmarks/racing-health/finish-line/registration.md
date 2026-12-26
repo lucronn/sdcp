@@ -1,0 +1,9 @@
+# How much of the road is left?
+
+The selected racer looks 26 frames beyond the four frames already owned by its last decision. The trial reads the organizer's remaining seconds and frame rate. Close to the finish it prices only positions the car can still reach before the clock stops. Its collision costs, value of a blue refill and choice of steering are otherwise those of the selected notebook.
+
+I picked the development finish after looking through the first 45 seconds of an earlier Mac race on layout 523103. At 19.8 seconds, giving the planner 0.8 seconds to finish changed four predicted stripe frames. This is a development example. Play both notebooks for a real 20.6-second organizer clock on Mac and Linux. Separately, run the unmodified organizer Off Line course for its normal ten minutes in two independent Ubuntu jobs and play the four previously untested practice layouts for two minutes each. Only their course seed changes. Alternate who plays first in the four fresh pairs. [Courses, clocks and order](courses.json) · [Frozen players](builds.json)
+
+Count the best corroborated score within any life, every crash and all visible frames on the green stripe. Keep the ongoing last visible reading separate from points on a crash card. A tie stays a tie. The primary score is the highest visible score in one life. Count no points after the last organizer picture. Retain first attempts and replay every camera request with the notebook that actually played it.
+
+For selection require a complete clock, matching camera and controls before the shortened horizon, no additional crashes and no lower best score on the official course or any fresh course. Require either a higher best score on the full unmodified course or a higher best score on two fresh courses. The development finish contributes no qualification points. A qualifying release must also preserve the other three starter games and pass the two offline Linux save layouts.

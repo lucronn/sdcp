@@ -1,0 +1,46 @@
+name: Compare the race planner at the finish
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  race:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        entrant: [stock-release, stock-trial, development, fresh-a, fresh-b, fresh-c, fresh-d]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /benchmarks/**/*.py
+            /benchmarks/racing-health/finish-line/
+            /benchmarks/submission-output/public-roster/hosted-linux/inputs.json
+            /benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install the pinned organizer dependencies
+        run: |
+          python -m pip install -r benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
+          python -m playwright install chromium
+          if ! pkg-config --exists libjpeg; then sudo apt-get update -qq && sudo apt-get install -y libjpeg-dev; fi
+      - name: Play the registered first attempt
+        env:
+          ENTRANT: ${{ matrix.entrant }}
+        run: |
+          runner=benchmarks/racing-health/finish-line/race.py
+          case "$ENTRANT" in
+            stock-*) python -u "$runner" "$RUNNER_TEMP/race" stock --role "${ENTRANT#stock-}" ;;
+            *) python -u "$runner" "$RUNNER_TEMP/race" "$ENTRANT" ;;
+          esac
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: finish-line-${{ matrix.entrant }}
+          path: ${{ runner.temp }}/race/evidence/
+          compression-level: 0
+          if-no-files-found: warn

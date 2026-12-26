@@ -1,0 +1,58 @@
+--- a/agent.py
++++ b/agent.py
+@@ -710 +710 @@
+-def track_route(line, hazards, pickups, player, cadence, committed_dx, scroll_speed=TRACK_SPEED, *, hit_cost=14, queued_contact=None):
++def track_route(line, hazards, pickups, player, cadence, committed_dx, scroll_speed=TRACK_SPEED, *, hit_cost=14, queued_contact=None, remaining_ticks=None):
+@@ -719,0 +720,4 @@
++    if remaining_ticks is not None:
++        horizon = min(horizon, remaining_ticks)
++        if horizon == 0:
++            return ()
+@@ -826 +830,14 @@
+-def scoring_lane_blocked_twice(boxes, contact, cadence, speed, line):
++def racing_horizon(info):
++    """Count the game frames a new steering program could still affect."""
++    remaining, fps = info.get('remaining_s'), info.get('fps')
++    if (type(remaining) not in (float, int) or not isfinite(remaining)
++            or type(fps) not in (int, float) or not isfinite(fps) or fps <= 0):
++        return TRACK_PLAN_TICKS
++    cadence = info['grid_frames']
++    if remaining >= (cadence + TRACK_PLAN_TICKS) / fps:
++        return TRACK_PLAN_TICKS
++    # The current program owns the frames up to the next grid point.
++    return max(0, round(max(0, remaining) * fps) - cadence)
++
++
++def scoring_lane_blocked_twice(boxes, contact, cadence, speed, line, horizon=TRACK_PLAN_TICKS):
+@@ -832 +849 @@
+-    far = y - 8 - round(speed * (cadence + TRACK_PLAN_TICKS))
++    far = y - 8 - round(speed * (cadence + horizon))
+@@ -872 +889,4 @@
+-    horizon = TRACK_PLAN_TICKS
++    horizon = racing_horizon(obs.info)
++    if horizon == 0:
++        return ()
++    prefix = min(cadence, horizon)
+@@ -898 +918 @@
+-    plan = footprint_route(blocked, healing, ys, shifts_y[1:], off_line, center_cost, start_x, start_y, cadence,
++    plan = footprint_route(blocked, healing, ys, shifts_y[1:], off_line, center_cost, start_x, start_y, prefix,
+@@ -905 +925 @@
+-                                   cadence, normal_cost, healing_bonus, first_contact)
++                                   prefix, normal_cost, healing_bonus, first_contact)
+@@ -908 +928 @@
+-    return solver(len(xs), ys, shifts_y, row_costs, center_cost, start_x, start_y, cadence)
++    return solver(len(xs), ys, shifts_y, row_costs, center_cost, start_x, start_y, prefix)
+@@ -1407,0 +1428 @@
++    horizon = racing_horizon(getattr(obs, 'info', {}))
+@@ -1415 +1436 @@
+-        return Action('press_key', {'key': 'Space'})
++        return Action('press_key', {'key': 'Space'}) if horizon else Action('skip', {})
+@@ -1429,0 +1451,2 @@
++    if horizon == 0:
++        return Action('skip', {})
+@@ -1457 +1480 @@
+-    if contact is not None and scoring_lane_blocked_twice(scroll.squares, contact, cadence, scroll_speed, line):
++    if contact is not None and scoring_lane_blocked_twice(scroll.squares, contact, cadence, scroll_speed, line, horizon):
+@@ -1485 +1508 @@
+-                             hit_cost=.75 if confirmed_full else 14, queued_contact=contact)
++                             hit_cost=.75 if confirmed_full else 14, queued_contact=contact, remaining_ticks=horizon)
