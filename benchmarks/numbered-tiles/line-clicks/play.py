@@ -14,8 +14,10 @@ BRIEF = ("Click a tile to slide it toward the blank. A click in the same row or 
          "moves all the tiles between the blank and the clicked tile.")
 
 
-def play(root, upstream, sdk, package, role, case):
+def play(root, upstream, sdk, package, role, case, *, clock_seconds=None):
     side, seed, seconds = CASES[case]
+    if clock_seconds is not None:
+        seconds = clock_seconds
     folder = root / (case + "-" + role)
     folder.mkdir(parents=True)
     kit = FIXTURE["prepare"](folder, upstream, sdk, side, "click", seed=seed)
@@ -41,6 +43,7 @@ if __name__=="__main__":
         p.add_argument(n,type=lambda s:Path(s).resolve())
     p.add_argument("role",choices=("previous","trial"))
     p.add_argument("cases",nargs="+",choices=CASES)
+    p.add_argument("--clock-seconds",type=int)
     a=p.parse_args()
     for case in a.cases:
-        play(a.output,a.upstream,a.organizer,a.package,a.role,case)
+        play(a.output,a.upstream,a.organizer,a.package,a.role,case,clock_seconds=a.clock_seconds)

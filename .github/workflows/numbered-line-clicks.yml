@@ -1,7 +1,14 @@
 name: Play whole-line Fifteen on Linux
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      camera_run:
+        description: Optional workflow run containing the original Ubuntu cameras to re-score
+        type: string
+        required: false
 permissions:
   contents: read
+  actions: read
 jobs:
   puzzle:
     runs-on: ubuntu-24.04
@@ -30,7 +37,21 @@ jobs:
           python -m playwright install chromium
           if ! pkg-config --exists libjpeg; then sudo apt-get update -qq && sudo apt-get install -y libjpeg-dev; fi
       - name: Rebuild the notebooks and play all six original timed games
+        if: inputs.camera_run == ''
         run: python -u benchmarks/numbered-tiles/line-clicks/hosted.py "$RUNNER_TEMP/line-clicks"
+      - name: Re-score the original camera decisions
+        if: inputs.camera_run != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CAMERA_RUN: ${{ inputs.camera_run }}
+        run: |
+          [[ "$CAMERA_RUN" =~ ^[0-9]+$ ]]
+          original="$RUNNER_TEMP/original"
+          mkdir -p "$original" "$RUNNER_TEMP/line-clicks"
+          gh run view "$CAMERA_RUN" --repo "$GITHUB_REPOSITORY" --json databaseId,workflowName,headSha,status,conclusion > "$original/workflow.json"
+          jq -e '.workflowName=="Play whole-line Fifteen on Linux" and .status=="completed"' "$original/workflow.json"
+          gh run download "$CAMERA_RUN" --repo "$GITHUB_REPOSITORY" -n line-clicks-ubuntu -D "$original"
+          python -u benchmarks/numbered-tiles/line-clicks/recheck_linux.py "$original" "$RUNNER_TEMP/line-clicks"
       - uses: actions/upload-artifact@v6
         if: always()
         with:

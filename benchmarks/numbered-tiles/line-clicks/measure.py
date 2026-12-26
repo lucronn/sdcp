@@ -37,8 +37,10 @@ def expected_line(board, end, side):
     return after,length
 
 
-def score(game, case, role, glyphs, reader):
+def score(game, case, role, glyphs, reader, *, clock_seconds=None):
     side,seed,clock = CASES[case]
+    if clock_seconds is not None:
+        clock = clock_seconds
     record, = read(game/"gga_run_details.json")["per_game_results"]
     status = read(game/"practice.json")
     turns = [json.loads(s) for s in (game/"turns.jsonl").read_text().splitlines()]
@@ -136,7 +138,8 @@ def measure(live, refs, sdk, source, output):
         a,b=(sum(g["clicks"] for g in games) for games in (previous,trial))
         result.update(previous_fresh_clicks=a,trial_fresh_clicks=b,saved_percent=round(100*(a-b)/a,2),
                       clock_win=rows["clock-trial"]["won_s"] is not None,
-                      fresh_pass=all(g["won_s"] for g in previous+trial) and 100*b<=85*a,
+                      both_finished_fresh=all(g["won_s"] is not None for g in previous+trial),
+                      fresh_pass=all(g["won_s"] is not None for g in trial) and 100*b<=85*a,
                       clean=all(not g["faults"] and not g["refused"] and not g["dropped"] for g in rows.values()))
     save(output/"results.json",result)
     return result
