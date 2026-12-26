@@ -1,0 +1,92 @@
+--- a/agent.py
++++ b/agent.py
+@@ -26 +26 @@
+-from mask_windows import footprint_route, footprint_rows, native_supported_pixels, shield_centers, supported_pixels, trace_components
++from mask_windows import earlier_road_components, footprint_route, footprint_rows, native_supported_pixels, shield_centers, supported_pixels, trace_components
+@@ -1034,2 +1034,6 @@
+-    return [box for box in component_boxes(mask)
+-            if box[1] > 1 and box[3] < mask.height - 1
++    return interior_road_marks(component_boxes(mask), mask.height)
++
++
++def interior_road_marks(boxes, height):
++    return [box for box in boxes
++            if box[1] > 1 and box[3] < height - 1
+@@ -1085,0 +1090,4 @@
++    if expected_size == (640, 640):
++        boxes = earlier_road_components(jpeg)
++        if boxes is not None:
++            return interior_road_marks(boxes, TRACK_SIZE)
+--- a/jpeg_rows.py
++++ b/jpeg_rows.py
+@@ -139,2 +139,2 @@
+-def read_half_contrast(jpeg, width, height, high, low, threshold):
+-    """Measure a square or landscape JPEG. Return (box, RGB), (None, None) if empty, or None if unsupported."""
++def half_contrast_storage(jpeg, width, height, high, low, threshold):
++    """Return the measured bounds and their packed RGB prefix in an owned native decode buffer."""
+@@ -157 +157,10 @@
+-    size = (bounds[2]-bounds[0], bounds[3]-bounds[1])
++    return tuple(bounds), storage
++
++
++def read_half_contrast(jpeg, width, height, high, low, threshold):
++    """Measure a square or landscape JPEG. Return (box, RGB), (None, None) if empty, or None if unsupported."""
++    measured = half_contrast_storage(jpeg, width, height, high, low, threshold)
++    if measured is None or measured[0] is None:
++        return measured
++    bounds, storage = measured
++    size = (bounds[2] - bounds[0], bounds[3] - bounds[1])
+@@ -159 +168 @@
+-    return tuple(bounds), Image.frombytes('RGB', size, pixels)
++    return bounds, Image.frombytes('RGB', size, pixels)
+--- a/mask_windows.py
++++ b/mask_windows.py
+@@ -163,0 +164,32 @@
++def native_road_components():
++    try:
++        read = ctypes.CDLL(str(Path(__file__).with_name("mask_windows_v1.so"))).sdcp_road_components_v1
++    except (AttributeError, OSError):
++        return None
++    read.argtypes = (ctypes.c_void_p, ctypes.c_size_t, ctypes.POINTER(ctypes.c_int32), ctypes.c_int)
++    read.restype = ctypes.c_int
++    return read
++
++
++def earlier_road_components(jpeg):
++    """Read components directly when the earlier 640-pixel camera yields an unresized 256-square field."""
++    read = native_road_components()
++    if read is None:
++        return None
++    from jpeg_rows import half_contrast_storage
++    measured = half_contrast_storage(jpeg, 640, 640, 0, 2, 45)
++    if measured is None or measured[0] is None:
++        return None
++    (l, t, r, b), pixels = measured
++    if (r-l, b-t) != (256, 256):
++        return None
++    capacity = 512
++    boxes = (ctypes.c_int32 * (4 * capacity))()
++    count = read(pixels, 256 * 256 * 3, boxes, capacity)
++    if count < 0:
++        return None
++    values = iter(boxes[:4*count])
++    return list(zip(values, values, values, values))
++
++
++@lru_cache(maxsize=1)
+--- a/mask_windows.c
++++ b/mask_windows.c
+@@ -170,0 +171,13 @@
++/* A racing history request uses only the orange components of the normalized
++   road. Keep the selected reader's strict inequalities and component order. */
++int sdcp_road_components_v1(const uint8_t *rgb, size_t bytes, int32_t *boxes, int capacity) {
++    enum { side = 256, area = side * side };
++    if (!rgb || bytes != 3u * area || !boxes || capacity < 1) return -1;
++    uint8_t mask[area];
++    for (size_t i = 0; i < area; ++i) {
++        const uint8_t *p = rgb + 3 * i;
++        mask[i] = p[0] - p[1] > 55 && p[1] - p[2] > 85 ? 255 : 0;
++    }
++    return sdcp_components_v1(mask, area, side, side, 255, 0, boxes, capacity);
++}
++
