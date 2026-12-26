@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## One Snake turn, two searches
+
+At 5.4 seconds both Snake players wanted to turn down. My earlier player took 462 squares off its search queue. The new one started at the food and searched 17 distance layers covering 476 squares in total. [Watch the turn](media/practice-demos/snake-route-layers/same-turn.mp4)
+
+Across two ten-minute recordings on Mac and Ubuntu, route search was **6.4–6.8× faster**. Reading the pictures and choosing the controls together used **5.7–7.7% less CPU**. Both players made the same **5,998 decisions** on the two recordings on each host. On a new food sequence, both notebooks collected **10 apples in 30 seconds** under each keyboard layout. On ordinary arrows and on the reassigned letters, the two versions matched all **149 replies and 596 camera frames** per game. [Timings and original games](benchmarks/growing-trail/route-layers/) · [Experimental notebook](https://github.com/lucronn/sdcp/releases/tag/snake-route-layers)
+
 ## The same Snake turn on different keys
 
 I gave Snake the same four letters twice and changed what they meant. In one game, J turned the snake down. In the other it took K. My previous contest download collected **no apples** under either layout. The new player collected **eight on one food sequence and nine on another**, matching the ordinary-arrow route in every camera frame on Mac and Ubuntu. [Watch the three runs together](media/practice-demos/documented-snake-turns/turning-keys.mp4) · [Food counts and original games](benchmarks/growing-trail/documented-turns/)
