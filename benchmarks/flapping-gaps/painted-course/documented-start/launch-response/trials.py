@@ -21,10 +21,10 @@ def load(path):
     return json.loads(path.read_bytes())
 
 
-def trials(root, previous, candidate, cases=CASES):
+def trials(root, previous, candidate, cases=CASES, *, study=HERE):
     packages = {"parent":previous, "revised":candidate}
-    pins = {role:load(study/"package.json")["notebook"]
-            for role,study in (("parent",HERE.parent),("revised",HERE))}
+    pins = {role:load(folder/"package.json")["notebook"]
+            for role,folder in (("parent",study.parent),("revised",study))}
     for role,path in packages.items():
         if sha256((path/"sdcp-contest.ipynb").read_bytes()).hexdigest() != pins[role]:
             raise ValueError(f"Unexpected {role} notebook")

@@ -1,0 +1,7 @@
+The May 21 opening gave the original tracker two clear readings of the bird before a cloud joined its outline. The first-flap notebook treated the short disappearance as a conflicting identification. That changed the first approach. On the two earlier cloud failures the tracker had instead selected a different shape at both readings.
+
+Keep the same two-interval rise and measured colors. Compare the material that rose with the ordinary actor at the start decision and on the first receipt. When both readings uniquely corroborate that same actor and the current outline is temporarily missing, preserve the established tracker. Correct a visibly conflicting shape, or an unestablished identity, using the measured response as before.
+
+Freeze before two unopened Linux organizer courses. Use June 7, 2031 at 864 × 648 with salt `painted-actor-june7-v1` and June 18, 2031 at 944 × 704 with salt `painted-actor-june18-v1`. Play both the first-flap parent and the revised notebook for 30 seconds from the same opening. Reverse their order on the second course. Score the actual game counter and count every missing reply. Target three in one life on each. Check the real May 21 rerun and retain the zero-to-ten and zero-to-three courses on their original organizer requests.
+
+The increase from one to two on May 21 with a two-gate timing change is a separate diagnostic. This build changes the opening identification only.

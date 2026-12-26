@@ -8,6 +8,8 @@ The previous contest notebook picked a cloud and scored **0**. I changed the pla
 
 On thirteen earlier courses and one longer flight, the rebuilt notebook reproduced **2,386 of 2,386** decisions made by the selected player. On eight other games, all **1,192** actions matched. [Earlier courses and starter-game replays](benchmarks/flapping-gaps/painted-course/documented-start/launch-response/regressions.json)
 
+On two fresh Mac courses the scores went from **0 to 3** and **6 to 1**. In the second game the new player found the bird, then hit the lower rim of the second pipe. On Ubuntu, the known cloud failure went from **0 to 7**. All twelve Mac and Ubuntu games answered all 149 turns. [Five Mac pairs](benchmarks/flapping-gaps/painted-course/documented-start/launch-response/results.json) · [Ubuntu pair](benchmarks/flapping-gaps/painted-course/documented-start/launch-response/linux-results.json)
+
 ## When a cloud touches the bird
 
 I put the contest notebook on another author's Flappy Bird game. The selected player hit the first pipe and scored **0**. Measuring the bird's fall from four camera positions got it to **2**. Following its yellow body when a white cloud touched its outline got it to **5**. All three flights used the same opening, seed and clock. At **8.40 seconds** the measured players scheduled their flap **100 ms earlier**. [Watch all three flights](media/practice-demos/painted-flight/the-cloud-and-the-bird.mp4) · [Inspect the matched pictures and inputs](benchmarks/flapping-gaps/painted-course/results.json)
