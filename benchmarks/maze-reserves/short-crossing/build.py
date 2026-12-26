@@ -18,7 +18,7 @@ def digest(file):
         return file_digest(data,"sha256").hexdigest()
 
 
-def build(archive, kit, root):
+def build(archive, kit, root, *, study=HERE, patch_name="approach.patch", test_name="test_short_crossing.py"):
     parent = json.loads(PARENT.read_bytes())
     if digest(archive) != parent["source"]:
         raise ValueError("Wrong parent source")
@@ -29,12 +29,12 @@ def build(archive, kit, root):
     subprocess.run([sys.executable,"build_submission.py",root/"parent.ipynb"],cwd=stage,check=True)
     if digest(root/"parent.ipynb") != parent["notebook"]:
         raise ValueError("Parent notebook did not reproduce")
-    subprocess.run(["patch","-s","-p1","-i",HERE/"approach.patch"],cwd=stage,check=True)
-    shutil.copyfile(HERE/"test_short_crossing.py",stage/"tests/test_short_crossing.py")
+    subprocess.run(["patch","-s","-p1","-i",study/patch_name],cwd=stage,check=True)
+    shutil.copyfile(study/test_name,stage/"tests"/test_name)
     trial = root/"candidate.ipynb"
     subprocess.run([sys.executable,"build_submission.py",trial],cwd=stage,check=True)
     expected = dict(notebook=digest(trial),agent=digest(stage/"agent.py"))
-    pin = HERE/"candidate.json"
+    pin = study/"candidate.json"
     if pin.exists() and json.loads(pin.read_bytes())["notebook"] != expected["notebook"]:
         raise ValueError("Different candidate than the frozen notebook")
     sys.path.insert(0,str(BENCH/"racing-health/racing-side-clearance"))

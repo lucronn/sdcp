@@ -1,4 +1,5 @@
 """Run the frozen trial for four minutes and re-audit the original selected game on this host."""
+from argparse import ArgumentParser
 import gzip
 from hashlib import file_digest
 import json
@@ -42,7 +43,7 @@ def restore_selected(root):
         shutil.copyfileobj(src, dest)
 
 
-def primary(root):
+def primary(root, study=HERE / "study.json"):
     evidence = root / "evidence"
     evidence.mkdir(parents=True)
     save(evidence / "environment.json", dict(system=platform.platform(), machine=platform.machine(),
@@ -54,7 +55,7 @@ def primary(root):
         for op in operations:
             with (evidence / f"{role}-{op}.log").open("wb") as log:
                 run = subprocess.run([sys.executable, QUAL / "native.py", op, root, "diagnostic", role,
-                                      "--study", HERE / "study.json"], stdout=log, stderr=subprocess.STDOUT)
+                                      "--study", study], stdout=log, stderr=subprocess.STDOUT)
             steps[role][op] = run.returncode
             save(evidence / "operations.json", steps)
             run.check_returncode()
@@ -66,4 +67,8 @@ def primary(root):
 
 
 if __name__ == "__main__":
-    primary(Path(sys.argv[1]).resolve())
+    cli = ArgumentParser(description=__doc__)
+    cli.add_argument("root", type=Path)
+    cli.add_argument("--study", type=Path, default=HERE / "study.json")
+    args = cli.parse_args()
+    primary(args.root.resolve(), args.study.resolve())

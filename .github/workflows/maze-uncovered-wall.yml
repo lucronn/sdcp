@@ -1,0 +1,100 @@
+name: Test a wall uncovered after the maze opens
+on:
+  workflow_dispatch:
+    inputs:
+      phase:
+        description: Registered organizer comparison
+        type: choice
+        options: [primary, qualification, stock, replay]
+        default: primary
+permissions:
+  contents: read
+jobs:
+  maze:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        case: ${{ fromJSON(inputs.phase == 'qualification' && '["control","nov21","nov22"]' || inputs.phase == 'stock' && '["stock"]' || '["diagnostic"]') }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PHASE: ${{ inputs.phase }}
+      CASE: ${{ matrix.case }}
+      STUDY: benchmarks/maze-reserves/uncovered-wall
+      SHORT: benchmarks/maze-reserves/short-crossing
+      QUAL: benchmarks/maze-flower-approach/shared-arrow/pictured-landings/qualification
+      GGA_PER_GAME_CAP_S: "900"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /benchmarks/**/*.py
+            /benchmarks/submission-output/public-roster/hosted-linux/inputs.json
+            /benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
+            /benchmarks/maze-reserves/visible-charge/last-point/reduced-camera/*.json
+            /benchmarks/maze-reserves/repeated-walk/archives.json
+            /benchmarks/maze-reserves/short-crossing/*.json
+            /benchmarks/maze-reserves/uncovered-wall/*.json
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install organizer dependencies
+        run: |
+          python -m pip install -r benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
+          if ! pkg-config --exists libjpeg; then sudo apt-get install -y libjpeg-dev; fi
+          if [ "$PHASE" != replay ]; then python -m playwright install chromium; fi
+      - name: Run the registered comparison
+        run: |
+          case "$PHASE" in
+            primary) python -u "$SHORT/primary.py" "$RUNNER_TEMP/maze" --study "$STUDY/study.json" ;;
+            replay) python -u "$STUDY/restore.py" "$CASE" "$RUNNER_TEMP/assets" "$RUNNER_TEMP/maze" ;;
+            *) python -u "$QUAL/native.py" run "$RUNNER_TEMP/maze" "$CASE" --study "$STUDY/study.json" ;;
+          esac
+      - name: Score the original game pictures and prepare verified downloads
+        if: inputs.phase == 'primary' || inputs.phase == 'qualification'
+        run: |
+          python "$STUDY/score.py" "$RUNNER_TEMP/maze" "$CASE"
+          python "$SHORT/archives.py" "$RUNNER_TEMP/maze/evidence/pair" "ubuntu-$CASE" "$RUNNER_TEMP/for-release" --release maze-uncovered-wall-trial
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: receipts-${{ matrix.case }}
+          path: |
+            ${{ runner.temp }}/maze/evidence/score.json
+            ${{ runner.temp }}/maze/evidence/*-stage.json
+            ${{ runner.temp }}/maze/evidence/operations.json
+            ${{ runner.temp }}/maze/evidence/environment.json
+            ${{ runner.temp }}/maze/evidence/ubuntu-stock.tar.gz
+            ${{ runner.temp }}/maze/evidence/*.log
+            ${{ runner.temp }}/for-release/*.json
+      - uses: actions/upload-artifact@v6
+        if: failure()
+        with:
+          name: first-camera-${{ matrix.case }}
+          path: |
+            ${{ runner.temp }}/maze/games/trial/
+            ${{ runner.temp }}/maze/games/trial-camera.zst.part
+      - uses: actions/upload-artifact@v6
+        if: inputs.phase == 'primary' || inputs.phase == 'qualification'
+        with:
+          name: camera-${{ matrix.case }}
+          path: ${{ runner.temp }}/for-release
+          compression-level: 0
+  retain:
+    needs: maze
+    if: inputs.phase == 'primary' || inputs.phase == 'qualification'
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - name: Retain verified game cameras, receipts and indexes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --pattern 'camera-*' --dir "$RUNNER_TEMP/cameras"
+          for batch in "$RUNNER_TEMP"/cameras/camera-*; do
+            gh release upload maze-uncovered-wall-trial --repo "$GITHUB_REPOSITORY" "$batch"/*
+          done

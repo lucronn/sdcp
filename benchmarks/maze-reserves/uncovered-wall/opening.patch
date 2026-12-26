@@ -1,0 +1,74 @@
+--- a/agent.py
++++ b/agent.py
+@@ -3286,0 +3287,50 @@
++
++
++class UncoveredOpening:
++    """Recognize one wall exposed during the first eight readings of a room."""
++    def __init__(self, opening, frame, cadence):
++        self.floor, self.board = opening
++        self.initial = self.board.translate(DUNGEON_STATIC)
++        self.deadline = frame + 8 * cadence
++        self.wall = self.settled = self.sample = None
++        self.confirmed = False
++
++    def observe(self, cells, hud, frame):
++        if self.confirmed:
++            return cells[self.wall] == '#' and TerminalMazeExit.valid_board(cells)
++        if frame > self.deadline or not TerminalMazeExit.valid_board(cells):
++            return False
++        terrain = ''.join(cells).translate(DUNGEON_STATIC)
++        if terrain == self.initial:
++            return self.wall is None
++        player = cells.index('@')
++        if self.wall is None:
++            differences = [i for i, (old, new) in enumerate(zip(self.initial, terrain)) if old != new]
++            if len(differences) != 1:
++                return False
++            wall = differences[0]
++            if self.board[wall] != '.' or terrain[wall] != '#':
++                return False
++            for marker in (self.board.index('@'), player):
++                if abs(wall % DUNGEON_WIDTH - marker % DUNGEON_WIDTH) + abs(wall // DUNGEON_WIDTH - marker // DUNGEON_WIDTH) <= 2:
++                    return False
++            self.wall = wall
++            self.settled = terrain
++            self.sample = player, hud['battery'], hud['nutrients']
++        elif terrain != self.settled:
++            return False
++        else:
++            before, charge, food = self.sample
++            distance = abs(before % DUNGEON_WIDTH - player % DUNGEON_WIDTH) + abs(before // DUNGEON_WIDTH - player // DUNGEON_WIDTH)
++            if distance or (charge, food) != (hud['battery'], hud['nutrients']):
++                self.confirmed = distance == 1 and (charge-1, food) == (hud['battery'], hud['nutrients'])
++                return self.confirmed
++        return True
++
++    def depleted_key(self, cells):
++        if not self.confirmed or not TerminalMazeExit.valid_board(cells):
++            return None
++        board = ''.join(cells).translate(DUNGEON_STATIC).replace('b', '.')
++        if board != self.settled.replace('b', '.'):
++            return None
++        return self.floor, self.board[:self.wall] + '#' + self.board[self.wall+1:]
+@@ -3296,0 +3347 @@
++        self.uncovered = None
+@@ -3410,0 +3462 @@
++            self.uncovered = None
+@@ -3413,0 +3466 @@
++            self.uncovered = None
+@@ -3416,0 +3470 @@
++            self.uncovered = None
+@@ -3423,0 +3478,3 @@
++                settled = self.uncovered.depleted_key(cells) if self.uncovered else None
++                if settled is not None:
++                    self.reserves.deplete(settled, crossings=())
+@@ -3427,0 +3485 @@
++            self.uncovered = None
+@@ -3431,0 +3490,2 @@
++        if floor == self.floor and self.uncovered and not self.uncovered.observe(cells, hud, frame):
++            self.uncovered = None
+@@ -3432,0 +3493 @@
++            self.uncovered = None
+@@ -3442,0 +3504 @@
++                self.uncovered = UncoveredOpening(opening, frame, cadence)

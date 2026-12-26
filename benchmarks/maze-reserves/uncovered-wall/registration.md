@@ -1,0 +1,7 @@
+# Can the maze player recognize a room after an animation clears?
+
+At 22.0 s on the selected player's November 20 maze, a yellow effect covers a wall. At 22.6 s the original camera shows the brick. On all four subsequent entrances to floor 4, the opening agrees with that settled picture. The selected notebook missed its first learned reserve on the second visit. The screen images and the standard game receipts are the only evidence available to the player.
+
+Freeze a candidate that can save a second exact room key after a previously obscured wall is independently confirmed and the player actually runs out of charge. Compare with the selected one-square notebook on the first four-minute Ubuntu organizer run for November 20, 2035. Replay its already published control and both complete action streams. Report the first memory hit, the first changed move and its actual pictured outcome, every floor-four visit, and the pictured peak. A memory fix qualifies if the real second visit retrieves the reserve and cleanly reproduces. A player promotion additionally needs a pictured floor 5 and a peak above 32, no lower four-minute score on the November 18 control and the unopened November 21 and 22 boards, and a passing stock circuit and both save layouts. Keep the current notebook if a promotion requirement fails.
+
+[Source recording and original results](https://github.com/lucronn/sdcp/tree/main/benchmarks/maze-reserves/short-crossing)
