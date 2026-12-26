@@ -11,8 +11,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 
 
-def restore(assets, records):
-    files = json.loads((HERE / "archives.json").read_bytes())
+def restore(assets, records, *, study=HERE):
+    files = json.loads((study / "archives.json").read_bytes())
     for name, pin in files.items():
         source = assets / name
         with source.open("rb") as data:
@@ -22,7 +22,7 @@ def restore(assets, records):
             ):
                 raise ValueError(f"Release file differs: {name}")
     records.mkdir(parents=True, exist_ok=False)
-    for case in json.loads((HERE / "study.json").read_bytes())["days"]:
+    for case in json.loads((study / "study.json").read_bytes())["days"]:
         folder = records / case
         prefix = "ubuntu-" + case + "-"
         with tarfile.open(assets / (prefix + "practice-records.tar.gz")) as archive:
@@ -42,5 +42,6 @@ if __name__ == "__main__":
     cli = ArgumentParser(description=__doc__)
     cli.add_argument("assets", type=Path)
     cli.add_argument("records", type=Path)
+    cli.add_argument("--study", type=Path, default=HERE, help="Directory containing study.json and archives.json")
     args = cli.parse_args()
-    restore(args.assets.resolve(), args.records.resolve())
+    restore(args.assets.resolve(), args.records.resolve(), study=args.study.resolve())

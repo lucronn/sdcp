@@ -125,7 +125,7 @@ def pair(root, day, study=None):
 def main():
     global DAYS, PINS, TRIAL_PACKAGE, SECONDS
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("operation", choices=("run", "play", "audit"))
+    parser.add_argument("operation", choices=("run", "play", "audit", "stage"))
     parser.add_argument("root", type=Path)
     parser.add_argument("case")
     parser.add_argument("role", nargs="?", choices=PINS)
@@ -143,6 +143,12 @@ def main():
     if args.case not in (*DAYS, "stock"):
         parser.error(f"Unknown study case: {args.case}")
     root = args.root.resolve()
+    if args.operation != "run" and args.role is None:
+        parser.error(f"{args.operation} requires a role")
+    if args.operation == "stage":
+        (root / "evidence").mkdir(parents=True, exist_ok=True)
+        stage(root, args.role)
+        return
     if args.operation != "run":
         one(args.operation, root, args.case, args.role)
         return

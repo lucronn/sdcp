@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Remembering an empty staircase
+
+My maze player made it upstairs on its last battery point. The nearest charger was nine steps away. On the next attempt the revised player arrived with nine points left. The selected notebook arrived empty again. Their best scores over four minutes were **42 and 72**. [Watch the two notebooks](media/practice-demos/maze-last-charge-crossing/last-battery.mp4)
+
+Both players made the same first 617 decisions. At 123.6 seconds they saw the same picture and chose different arrows. The two fresh mazes tied at **154 and 640** before the organizer stopped their clocks early. I kept those runs and started both pairs again with more wall time. [Game pictures, memory and score records](benchmarks/maze-reserves/last-charge-crossing/) · [Trial notebook](https://github.com/lucronn/sdcp/releases/tag/maze-last-charge-crossing) · [Issue 259](https://github.com/lucronn/sdcp/issues/259)
+
 ## When the hexagon can turn again
 
 My Hextris player used to wait 0.6 seconds between two turns. Now it can see when the first turn has landed and send the next arrow after 0.4. At the first opportunity on each of four practice boards, the second turn finished on screen **0.2 seconds sooner**. On the board I developed it on, the old player reached Game Over at **151**. The trial was still playing at **1,501**. [Watch both notebooks](media/practice-demos/hextris-confirmed-rotation/turning-sooner.mp4)
