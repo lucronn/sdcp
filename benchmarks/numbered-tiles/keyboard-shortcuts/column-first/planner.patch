@@ -1,0 +1,23 @@
+--- a/agent.py
++++ b/agent.py
+@@ -7042,0 +7043,12 @@
++def column_first_route(board, incumbent):
++    """Replan a 4x4 keyboard finish with rows and goal labels transposed."""
++    side = 4
++    cells = tuple((i % side) * side + i // side for i in range(side * side))
++    transposed = tuple(cells[board[i] - 1] + 1 if board[i] else 0 for i in cells)
++    route = ordered_route(transposed, side)
++    # The incumbent also improves between checks. Require a full interval of savings.
++    if route is None or len(incumbent) - len(route) < 8:
++        return incumbent
++    return tuple(cells[cell] for cell in route)
++
++
+@@ -7246,0 +7259 @@
++        self.confirmed_slides = 0
+@@ -7296,0 +7310 @@
++            self.confirmed_slides = 0
+@@ -7304,0 +7319,3 @@
++            self.confirmed_slides += 1
++            if self.confirmed_slides % 8 == 0 and len(self.moves) > 12:
++                self.moves = deque(column_first_route(board, self.moves))
