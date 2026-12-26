@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## One more frame before the flap
+
+SDCP measured how far a flap lifted the bird and recovered both previous upper-pipe misses. The scores went from **0 to 4** and **1 to 4**. On the second course the notebooks received the same picture at **12.60 seconds**. Waiting one extra camera frame, **50 ms**, let the revised bird clear the pipe. [Watch the same picture and both decisions](media/practice-demos/flap-clearance/one-camera-frame.mp4) · [Measurements and test conditions](benchmarks/flapping-gaps/court-and-opening/flap-window/) · [Issue 290](https://github.com/lucronn/sdcp/issues/290)
+
 ## Flying through pipe gaps
 
 The previous notebook scored zero in all nine 30-second matches. SDCP cleared **at least three gates in one life on seven of nine**, including all four runs on an independently authored game. In the replay it uses 17 flaps and scores its third point at **25.85 seconds**. On the two misses, the bird clipped the upper pipe at scores of 0 and 1. [Watch the paired cameras](media/practice-demos/flapping-gaps/independent-court.mp4) · [All nine matches and source](benchmarks/flapping-gaps/court-and-opening/) · [Private Kaggle build](benchmarks/flapping-gaps/court-and-opening/kaggle/hosted.json) · [Issue 290](https://github.com/lucronn/sdcp/issues/290)
