@@ -12,12 +12,12 @@ STUDY = BENCH / "submission-output/episode-boundaries"
 PARENT = BENCH / "four-color-memory/four-sampled-colors/recurring-readings"
 
 
-def audit(before, after):
+def audit(before, after, *, previous_release=PARENT, new_release=HERE):
     report = {}
     clock = (STUDY/"schedule.json").read_bytes()
     schedule = json.loads(clock)
     verifier = run_path(str(STUDY/"verify_ledgers.py"))["verify"]
-    for name, folder, release in (("previous",before,PARENT),("new",after,HERE)):
+    for name, folder, release in (("previous",before,previous_release),("new",after,new_release)):
         source = json.loads((release/"release.json").read_bytes())
         saved = json.loads((release/"hosted.json").read_bytes())
         run = json.loads((folder/"results.json").read_bytes())
