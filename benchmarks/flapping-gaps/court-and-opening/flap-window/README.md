@@ -19,7 +19,11 @@ The revised notebook cleared at least three gates in one life on **13 of 13 cour
 
 ## What a single flap changed
 
-A third notebook ran the previous controller on the March 11 course. We changed just the delay it sent at 12.60 seconds and let the previous controller handle every later decision. All three runs had received identical pictures through that decision. The organizer accepted the delayed command. The camera then matched the revised player through frame 344, including the second point at **16.65 seconds**. The old controller finished with two points after that one intervention. The full revision scored four. [Intervention protocol](single-flap-protocol.md) · [Camera digests, accepted command and score changes](intervention.json) · [Rebuild the diagnostic notebook](single_flap.py)
+A third notebook ran the previous controller on the March 11 course. A test changed just the delay it sent at 12.60 seconds and let the previous controller handle every later decision. All three runs had received identical pictures through that decision. The organizer accepted the delayed command. The camera then matched the revised player through frame 344, including the second point at **16.65 seconds**. The old controller finished with two points after that one intervention. The full revision scored four. [Intervention protocol](single-flap-protocol.md) · [Camera digests, accepted command and score changes](intervention.json) · [Rebuild the diagnostic notebook](single_flap.py)
+
+## A full 90 seconds on the independent game
+
+Both notebooks flew through **13 consecutive gates** on a fresh course in the independently authored game. The thirteenth point appeared at **85.85 seconds** in each run. The video shows all 1,796 pictures the revised notebook received, in order at the original 20 frames per second. The referee read every pictured score and verified all 449 organizer decisions on both runs. This separate endurance test used a seed outside the 13-course comparison. [Watch the whole flight](../../../../media/practice-demos/flap-clearance/thirteen-gates.mp4) · [Score changes and original JPEG digests](endurance.json) · [Trial conditions](endurance-protocol.md) · [Original cameras](https://github.com/lucronn/sdcp/releases/download/measured-flap-window/endurance-cameras.tar.gz)
 
 ## Recount the recordings
 
