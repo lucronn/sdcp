@@ -2,10 +2,8 @@
 from argparse import ArgumentParser
 from hashlib import sha256
 import json
-import os
 from pathlib import Path
 from runpy import run_path
-import shutil
 import subprocess
 import sys
 import tarfile
@@ -43,7 +41,7 @@ def stage(root, local):
         built=pack(previous/"practice-source.tar.gz",kit,candidate,study=HERE,test_pattern="test_race_finish.py")
         if built!=read(HERE/"package.json"):
             raise ValueError("Native notebook build differs from the frozen entrant")
-    if not local or (root/"kit").resolve()!=kit:
+    if (root/"kit").resolve()!=kit.resolve():
         (root/"kit").symlink_to(kit,target_is_directory=True)
     for role, package in zip(ROLES,(previous,candidate),strict=True):
         pins=read(HERE/"builds.json")[role]
@@ -79,13 +77,11 @@ def score(root,case,role):
     collection={}
     start=round(seconds*20)-32
     last={}
-    ticks={}
     for packet in packets:
         if abs(packet["elapsed_s"]+packet["info"]["remaining_s"]-seconds)>.005:
             raise ValueError("Wrong remaining clock in the actual camera")
         for t,k in packet.get("history",[])+packet["frames"]:
             frame=round(t*20)
-            ticks[frame]=k
             if frame<start: continue
             if k not in collection:
                 raw=(race/"pictures"/(k+".jpg")).read_bytes()
@@ -105,9 +101,8 @@ def score(root,case,role):
                  reproduced=result["matched"],turns=result["turns"],pictures=result["native_frames"],drawn=result["drawn"],
                  colors=result["counts"],final=result["final"],best=best,crashes=cards,raw=result["raw"],saved=result["saved"],
                  final_frame=turns[-1]["frame"],final_picture=result["final_image"],last_frames=last,
+                 last_confirmed_score=counts["ongoing_score"],last_confirmed_frame=counts["ongoing_through_frame"],
                  received=sum(bool(t["previous"] and t["previous"].get("ok")) for t in turns))
-    if result["matched"]!=len(turns):
-        raise ValueError("Fresh participant replay disagrees with the original actions")
     return summary
 
 

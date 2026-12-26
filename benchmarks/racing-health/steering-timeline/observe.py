@@ -22,7 +22,7 @@ def read(path):
 
 def inspect(race, role, replay_only=False, *, builds=None, include_crashes=False):
     from agent import Agent, race_colors, track_image, track_player
-    from race_score import read_race_score, read_racing_line
+    from race_score import read_race_score, read_racing_line, summarize_races
 
     receipt=read(race/'practice.json')
     official,=read(race/'gga_run_details.json')['per_game_results']
@@ -83,8 +83,16 @@ def inspect(race, role, replay_only=False, *, builds=None, include_crashes=False
               and official['cadence_stats']['replies']==len(expected) and not any((receipt['agent_errors'],receipt['wall_capped_s'],
                  official['action_errors'],official['dropped'],official['cadence_stats']['refused'],official['render_stats']['input_timeouts'])))
     final_key=last['image_sha256']
-    assert digest_file(race/'last-hud.jpg')==final_key and frames[last['frame']][1]==receipt['racing']['ongoing_score']
-    assert receipt['racing']['ongoing_through_frame']==last['frame']
+    # The recorder saves the last readable racing HUD, even if subsequent pictures arrive.
+    samples=[(row['frame'], *frames[row['frame']][:2]) for row in rows]
+    rebuilt=summarize_races(samples)
+    assert all(rebuilt[key]==value for key,value in receipt['racing'].items())
+    hud=next((row for row in reversed(rows) if row['race_screen']=='racing' and row['race_score'] is not None),None)
+    if hud is None:
+        assert not (race/'last-hud.jpg').exists() and not (race/'last-hud.json').exists()
+    else:
+        assert digest_file(race/'last-hud.jpg')==hud['image_sha256']
+        assert read(race/'last-hud.json')==dict(frame=hud['frame'],seconds=hud['seconds'],score=hud['race_score'])
     window={str(t):dict(score=frames[t][1],stripe=frames[t][2],image=camera[t]) for t in range(340,377) if t in camera}
     if race.name.startswith('a-'):
         for row in window.values():

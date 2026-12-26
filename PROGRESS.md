@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## How the racer uses its last second
+
+With 1.2 seconds left, my racer was still steering for things it would never reach. I taught it to count the frames left on the clock. On the Mac it stayed on the scoring stripe. The final screens show **107 points before and 110 after**. The automatic reader could confirm 109. [Watch the two cars](media/practice-demos/racing-finish-line/last-second.mp4)
+
+Both cars scored **3,530** on the ten-minute unmodified course and tied on all four fresh roads. I kept the Fifteen notebook selected for contest practice. On the fresh roads, 595 of 600 off-stripe frames happened earlier in the race. [Measurements and original games](benchmarks/racing-health/finish-line/) · [Trial notebook](https://github.com/lucronn/sdcp/releases/tag/racing-finish-line) · [Issue 273](https://github.com/lucronn/sdcp/issues/273)
+
 ## Making the second turn of Fifteen
 
 Across four paired Linux games, the median time to return the first arrow fell from **171 ms to 96 ms**. I moved the digit templates and a table of puzzle distances to startup. The new player received the second turn in **4 of 4** games. [Watch the two Linux players](media/practice-demos/fifteen-prepared-opening/second-turn.mp4)
