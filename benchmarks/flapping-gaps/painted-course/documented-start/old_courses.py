@@ -13,7 +13,7 @@ sys.path.insert(0,str(WINDOW.parent))
 from scores import digit_templates,fixed_counter
 
 
-def run(root,records,kit,trial):
+def run(root,records,kit,trial=None):
     root.mkdir(exist_ok=True)
     prior=json.loads((STUDY/"earlier-results.json").read_bytes())
     changed={key.removesuffix("-after") for key,r in prior.items() if r["status"]=="different_action"}
@@ -32,12 +32,14 @@ def run(root,records,kit,trial):
             raise ValueError("Expected an earlier repaired fixture")
         old=records/(name+"-after")
         new=root/("game-"+name)
-        fixture=root/(name+"-kit")
-        if not fixture.exists():
-            original=root/(name+"-original")
-            run_path(str(FLIGHT/"prepare.py"))["prepare"]("dev",kit,original,*case["viewport"])
-            run_path(str(FLIGHT/"repair_restart.py"))["repair"](original,fixture)
         if not new.exists():
+            if trial is None:
+                raise ValueError(f"Missing recorded flight on {name}")
+            fixture=root/(name+"-kit")
+            if not fixture.exists():
+                original=root/(name+"-original")
+                run_path(str(FLIGHT/"prepare.py"))["prepare"]("dev",kit,original,*case["viewport"])
+                run_path(str(FLIGHT/"repair_restart.py"))["repair"](original,fixture)
             args=[sys.executable,STUDY.parents[1]/"unfamiliar-paddle/play.py",trial/"installed",fixture,
                   trial/"sdcp-contest.ipynb",new,"course","--day",case["day"],"--seed-salt",case["salt"],
                   "--minutes",".5","--reuse-camera",old/"pictures"]

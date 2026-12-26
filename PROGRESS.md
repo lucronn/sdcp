@@ -10,6 +10,10 @@ On two fresh courses, both notebooks stayed on the animated title screen for all
 
 I wired the documented start key into the flight controller and replayed both courses. The scores went from **0 to 4** and **0 to 10**. On a third, untouched course it started, mistook a cloud for the bird, and scored **0**. All six recordings delivered every scheduled picture and decision. [Watch the 10-gate game in real time](media/practice-demos/painted-flight/ten-gates.mp4) · [See the cloud it followed](benchmarks/flapping-gaps/painted-course/documented-start/missed-bird.png) · [Course results and eight-game control comparison](benchmarks/flapping-gaps/painted-course/documented-start/)
 
+On Ubuntu the same April 8 course went from **0 to 8**. Both notebooks answered all 149 turns. I checked the score against the numbers the Linux game actually drew. [Ubuntu cameras and score changes](benchmarks/flapping-gaps/painted-course/documented-start/ubuntu-results.json) · [Original games and experimental notebooks](https://github.com/lucronn/sdcp/releases/tag/painted-flight-practice)
+
+I also played out four older courses where the new controller changed a flap. Two stayed at **4**. The others fell from **4 to 2** and **4 to 3**. I kept the existing contest download. [Every score and original camera](benchmarks/flapping-gaps/painted-course/documented-start/#earlier-flight-courses)
+
 ## One more frame before the flap
 
 SDCP measured how far a flap lifted the bird and recovered both previous upper-pipe misses. The scores went from **0 to 4** and **1 to 4**. On the second course the notebooks received the same picture at **12.60 seconds**. Waiting one extra camera frame, **50 ms**, let the revised bird clear the pipe. [Watch the same picture and both decisions](media/practice-demos/flap-clearance/one-camera-frame.mp4) · [Measurements and test conditions](benchmarks/flapping-gaps/court-and-opening/flap-window/) · [Issue 290](https://github.com/lucronn/sdcp/issues/290)
