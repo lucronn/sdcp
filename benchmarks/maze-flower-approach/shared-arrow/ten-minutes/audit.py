@@ -42,7 +42,7 @@ def best(rows):
     }
 
 
-def audit(role, installed, kit, folder, output, *, expected_seconds=SECONDS):
+def audit(role, installed, kit, folder, output, *, expected_seconds=SECONDS, day=DAY, pins=None):
     sys.path[:0] = [str(installed), str(kit), str(HERE.parent)]
     from hashlib import sha256
 
@@ -55,18 +55,21 @@ def audit(role, installed, kit, folder, output, *, expected_seconds=SECONDS):
     rows = ledger(folder)
     receipt = read(folder / "practice.json")
     (native,) = read(folder / "gga_run_details.json")["per_game_results"]
-    pins = read(HERE.parent / ("release.json" if role == "parent" else "package.json"))
+    if pins is None:
+        pins = read(HERE.parent / ("release.json" if role == "parent" else "package.json"))
     assert native["game_id"] == receipt["game"] == "blarglike"
     assert native["seed"] == receipt["seed"]
-    assert receipt["practice_date"] == DAY and receipt["minutes"] == expected_seconds / 60
+    assert receipt["practice_date"] == day and receipt["minutes"] == expected_seconds / 60
     assert receipt["steps"] == native["steps"] == len(rows)
     assert receipt["notebook_sha256"] == pins["notebook"]
     assert receipt["source_sha256"] == sha256((installed / "agent.py").read_bytes()).hexdigest()
+    if "agent" in pins:
+        assert receipt["source_sha256"] == pins["agent"]
     (parquet,) = pl.read_parquet(folder / "submission.parquet").to_dicts()
     assert parquet == receipt["gateway_row"] and native["score"] == receipt["raw_score"]
 
     layout = receipt["opening_layout"]
-    assert len(layout["frames"]) == len(layout["images"]) == 2 and layout["pictured_date"] == DAY
+    assert len(layout["frames"]) == len(layout["images"]) == 2 and layout["pictured_date"] == day
     date_frames = dict(zip(layout["frames"], layout["images"], strict=True))
     peak, ending = best(rows), next(row for row in reversed(rows) if row.get("hud"))
     evidence_frames = {*date_frames, peak["frame"], ending["frame"]}
@@ -101,7 +104,7 @@ def audit(role, installed, kit, folder, output, *, expected_seconds=SECONDS):
                 }
                 attempts.observe(packet, reply, hud)
                 if frame in date_frames:
-                    assert pictured_daily_date(raw) == DAY and row["image_sha256"] == date_frames[frame]
+                    assert pictured_daily_date(raw) == day and row["image_sha256"] == date_frames[frame]
                 if frame in evidence_frames:
                     name = f"{frame:05d}.jpg"
                     (output / name).write_bytes(raw)
@@ -151,7 +154,7 @@ def audit(role, installed, kit, folder, output, *, expected_seconds=SECONDS):
         "role": role,
         "notebook": receipt["notebook_sha256"],
         "agent": receipt["source_sha256"],
-        "pictured_date": DAY,
+        "pictured_date": day,
         "seed": receipt["seed"],
         "opening": layout,
         "organizer_status": native["status"],

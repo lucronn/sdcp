@@ -29,6 +29,8 @@ The trial sent ten early arrows. It confirmed six walks and two pickups while pl
 
 ![Two groups of original game frames showing the pickup text and fading marker](terrain-crops.png)
 
+The next notebook tested a narrower landing check on these original pictures and two live boards. [Revised player, side-by-side replay and scores](../pictured-landings/)
+
 ## Reproduce
 
 Download the two camera streams and practice records from the data release. The archive includes the native run details, local output rows, action ledgers and original attempt pictures. Each notebook and its installable source come from its own release. [Full-clock data](https://github.com/lucronn/sdcp/releases/tag/maze-full-clock-october) · [Selected player](https://github.com/lucronn/sdcp/releases/tag/whole-line-fifteen) · [Experimental player](https://github.com/lucronn/sdcp/releases/tag/shared-maze-arrow)

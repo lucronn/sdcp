@@ -1,0 +1,30 @@
+--- a/agent.py
++++ b/agent.py
+@@ -2634,0 +2635,21 @@
++def dungeon_flower_terrain(pair, board, closing):
++    before = pair.board.translate(DUNGEON_STATIC)
++    after = board.translate(DUNGEON_STATIC)
++    if before == after:
++        return True
++    if not closing:
++        return False
++    # A distant overlaid tile may hide ground. Keep the original exit, supplies
++    # and immediate surroundings, and never infer a new passage from the overlay.
++    anchors = (pair.state[1], pair.middle, pair.end, pair.flower)
++    for tile, (old, new) in enumerate(zip(before, after, strict=True)):
++        if old == new:
++            continue
++        if (old, new) != ('.', '#'):
++            return False
++        y, x = divmod(tile, DUNGEON_WIDTH)
++        if any(abs(x - a % DUNGEON_WIDTH) + abs(y - a // DUNGEON_WIDTH) <= 1 for a in anchors):
++            return False
++    return True
++
++
+@@ -3374 +3395 @@
+-                 and board.translate(DUNGEON_STATIC) == pair.board.translate(DUNGEON_STATIC)
++                 and dungeon_flower_terrain(pair, board, age == 12 and pair.saw_middle)
+@@ -3393,0 +3415,2 @@
++                if pair.harvest and board[pair.end] == 'f':
++                    self.harvest_order = pair.middle, pair.end, floor, food, self.last_move

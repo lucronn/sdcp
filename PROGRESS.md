@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Confirming a maze move through an overlay
+
+My maze player paused when a pickup message covered a tile across the room. The player had already moved. I changed it to check the landing square and counters before waiting. In two live examples, the same next picture arrived in **0.4 seconds instead of 0.6**. On that two-minute clock the revised player reached floor 17 and scored **357**. The previous release finished on floor 16 with **336**. [Watch the original pictures side by side](media/practice-demos/maze-pictured-landings/landing.mp4)
+
+On the held-out board, the old player stepped toward a flower it had already collected. The revised player read the higher count and turned away. The pictured peak rose from **35 to 42**. Both notebooks answered every turn in all four games. [Scores, receipts and source](benchmarks/maze-flower-approach/shared-arrow/pictured-landings/) · [Experimental notebook](https://github.com/lucronn/sdcp/releases/tag/maze-pictured-landings) · [Issue 255](https://github.com/lucronn/sdcp/issues/255)
+
 ## Ten minutes on the October maze
 
 My maze trial beat the selected notebook **850 to 825** over ten minutes on the board where it had won the short game. Both reached floor 25. The trial picked up one more nutrient there. The selected player reached 825 six seconds sooner and had the stronger third attempt. [Watch both runs in 29 seconds](media/practice-demos/maze-full-clock-october/ten-minutes.mp4)

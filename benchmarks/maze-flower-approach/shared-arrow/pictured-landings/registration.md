@@ -1,0 +1,9 @@
+# Can a maze player trust a landing when a distant tile changes?
+
+In the October ten-minute game, the early-arrow player waited twice after a walk or pickup reached the expected square with the expected counters. A pickup message and a fading marker each changed a distant tile's appearance. The closing picture sometimes also showed a flower that the score had already counted.
+
+Build on the released `shared-maze-arrow` notebook. On the original ten recorded approaches, compare the two versions on the same pictures and receipts. Require both old waits to resolve, all eight earlier confirmations to survive, and failures for wrong geometry, local terrain, receipts, counters and new openings. Only the final landing may tolerate a distant obstruction. A confirmed pickup can use the existing delayed-flower logic for the next decision.
+
+Freeze the new notebook before playing four 120-second organizer games. Play October 17, 2033 with the parent first, then the candidate. Play October 18, 2033 with the candidate first, then the parent. The first date is the development board. The next calendar day is the held-out board. Each game gets a fresh listener on the same Mac, the default seed, 20 FPS and a decision every four frames. Keep the first complete run of each and disclose any incomplete run.
+
+Verify the printed dates, opening layout within each pair, every delivered decision picture, the actual replies and their receipts. Report missing decisions out of 599 and any errors, refusals, replacements or drops. Compare the best pictured score and time to the lower peak on each board, including ties or losses. Report whether a real wait was removed, whether the next movement was visible sooner, and whether choices diverged. Claim a scoring improvement only for boards with a strictly higher peak. The currently selected contest download is outside this experiment.

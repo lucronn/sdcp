@@ -25,14 +25,14 @@ def add(archive, name, data):
     archive.addfile(info, io.BytesIO(data))
 
 
-def pack(runs, records, release, replay=None):
+def pack(runs, records, release, replay=None, *, cases=("parent", "trial"), extra_assets=()):
     release.mkdir()
     with (
         (release / "practice-records.tar.gz").open("xb") as packed,
         gzip.GzipFile(fileobj=packed, mode="wb", filename="", mtime=0) as compressed,
         tarfile.open(fileobj=compressed, mode="w|", format=tarfile.GNU_FORMAT) as archive,
     ):
-        for role in ("parent", "trial"):
+        for role in cases:
             folder, dest = runs / role, records / role
             audit = read(dest / "audit.json")
             receipt = read(folder / "practice.json")
@@ -78,6 +78,11 @@ def pack(runs, records, release, replay=None):
                 shutil.copyfile(stream, output)
     if replay is not None:
         shutil.copyfile(replay, release / "ten-minutes.mp4")
+    for path in extra_assets:
+        target = release / path.name
+        if target.exists():
+            raise FileExistsError(target)
+        shutil.copyfile(path, target)
     manifest = {
         path.name: {"bytes": path.stat().st_size, "sha256": digest(path)}
         for path in sorted(release.iterdir())

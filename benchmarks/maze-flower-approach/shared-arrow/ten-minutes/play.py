@@ -18,8 +18,9 @@ def digest(path):
         return file_digest(data, "sha256").hexdigest()
 
 
-def play(role, package, kit, output):
-    pins = json.loads((HERE.parent / ("release.json" if role == "parent" else "package.json")).read_bytes())
+def play(role, package, kit, output, *, pins=None, board_date=date(2033, 10, 17), seconds=600):
+    if pins is None:
+        pins = json.loads((HERE.parent / ("release.json" if role == "parent" else "package.json")).read_bytes())
     notebook = package / "sdcp-contest.ipynb"
     source = package / "practice-source.tar.gz"
     if digest(notebook) != pins["notebook"] or digest(source) != pins["source"]:
@@ -42,8 +43,8 @@ def play(role, package, kit, output):
 
         Observations.record = capture
         options = Namespace(
-            games="blarglike", minutes=10, notebook=notebook, output=output,
-            practice_date=date(2033, 10, 17), hash_frames=True, maze_motion=True, reuse_tool_catalog=True,
+            games="blarglike", minutes=seconds / 60, notebook=notebook, output=output,
+            practice_date=board_date, hash_frames=True, maze_motion=True, reuse_tool_catalog=True,
         )
         try:
             practice(options, official)
