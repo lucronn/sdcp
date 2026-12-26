@@ -42,6 +42,8 @@ Running practice locally? [Sync your workspace to the selected notebook](benchma
 
 ## What changed inside SDCP?
 
+**Snake now reads 28 rows from a 600-row camera picture.** Across two ten-minute recordings, the complete experimental player used 38.0–50.5% less decision CPU on Mac and Ubuntu and preserved all 5,998 decisions. [Watch the two readers](https://lucronn.github.io/sdcp/#replay-03cf12c1847eee96) · [Recorded measurements](benchmarks/growing-trail/selected-rows/)
+
 **The Snake player can read a new keyboard layout while moving.** With the same four letters reassigned, the next turn needed J in one game and K in the other. On Ubuntu the experimental player collected eight pieces of food on one seed and nine on another with either layout. The selected download collected none on those layouts. [Watch the physical keys and the resulting turns](https://lucronn.github.io/sdcp/#replay-b64485eacee79f6e) · [Original cameras and code](benchmarks/growing-trail/documented-turns/)
 
 The next Snake notebook searched all squares at the same distance together. On two ten-minute recordings the complete player used **5.7–7.7% less CPU** on Mac and Ubuntu, with all 5,998 controls matching on each host. [Watch one turn](https://lucronn.github.io/sdcp/#replay-f67a20affb7a007a) · [Measurements](benchmarks/growing-trail/route-layers/)

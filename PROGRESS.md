@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Snake reads 28 rows
+
+My Snake player used to build an 800 × 600 RGB image to check 625 squares and four points on the border. Now it locates the board once and asks the JPEG decoder for 28 rows on each changed picture. The RGB data returned to the reader fell from **1.44 MB to 67.2 kB** on the wide board. The organizer still sends the same JPEG. [Watch both readers on the same game](media/practice-demos/snake-selected-camera-rows/seeing-the-grid.mp4)
+
+Across two ten-minute recordings on Mac and Ubuntu, the complete player used **38.0–50.5% less decision CPU** and matched all **5,998 decisions** on each host. Every one of the **3,772,742 sampled colors** matched the previous full reader on each host. On a new food sequence, both notebooks collected **7 apples in 30 seconds** under each of two keyboard layouts. All **149 decisions and 596 camera frames** matched within each pair. [Timings, original pictures and source](benchmarks/growing-trail/selected-rows/) · [Experimental notebook](https://github.com/lucronn/sdcp/releases/tag/snake-selected-camera-rows)
+
 ## One Snake turn, two searches
 
 At 5.4 seconds both Snake players wanted to turn down. My earlier player took 462 squares off its search queue. The new one started at the food and searched 17 distance layers covering 476 squares in total. [Watch the turn](media/practice-demos/snake-route-layers/same-turn.mp4)
