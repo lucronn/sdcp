@@ -33,7 +33,7 @@ def complete(row):
     )
 
 
-def run(args):
+def run(args, *, cases=CASES, selected_first=("known",)):
     sys.path.insert(0, str(args.keyboard))
     from experiment import export, measure, play
 
@@ -52,7 +52,11 @@ def run(args):
             raise FileExistsError(
                 "Choose a new game directory. The first attempts are retained."
             )
-        order = ("selected", "trial") if args.case == "known" else ("trial", "selected")
+        order = (
+            ("selected", "trial")
+            if args.case in selected_first
+            else ("trial", "selected")
+        )
         for role in (*order, "reference"):
             play(
                 games,
@@ -61,7 +65,7 @@ def run(args):
                 args.trial if role == "trial" else args.selected,
                 args.case,
                 role,
-                cases=CASES,
+                cases=cases,
                 study=HERE,
             )
         export(games, args.case, output / (args.case + ".tar.gz"))
@@ -71,7 +75,7 @@ def run(args):
         args.kit,
         args.selected / "installed",
         output / args.case,
-        cases=CASES,
+        cases=cases,
         study=HERE,
     )
     for role, row in report["runs"].items():
