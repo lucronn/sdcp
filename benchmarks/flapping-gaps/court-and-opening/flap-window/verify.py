@@ -36,11 +36,11 @@ def first_difference(before,after):
     return None
 
 
-def audit(root,kit):
+def audit(root,kit,studies=(HERE.parent,HERE)):
     cases=json.loads((HERE/"cases.json").read_bytes())
     names=[c["name"]+ending for c in cases for ending in ("-before","-after")]
     records=recount(root,kit,{name:name for name in names})
-    books=[json.loads((folder/"package.json").read_bytes())["notebook"] for folder in (HERE.parent,HERE)]
+    books=[json.loads((folder/"package.json").read_bytes())["notebook"] for folder in studies]
     table={}
     for case in cases:
         name=case["name"]

@@ -27,6 +27,8 @@ Both notebooks flew through **13 consecutive gates** on a fresh course in the in
 
 ## Recount the recordings
 
+A fresh Ubuntu build passed 961 installed tests. On the March 11 flight it reproduced the change from one point to four. On March 5 both notebooks scored zero. A stationary “Game Over!” message was visible in every Ubuntu picture and the participant skipped all 149 decisions. Rechecking the same letters at full camera size explains that difference. The measured-flap-window release stayed experimental. Its private Kaggle download matched all 596 starter moves and pictures from the previous selected release. [Ubuntu results](ubuntu.json) · [Native run](https://github.com/lucronn/sdcp/actions/runs/52015518007) · [Kaggle comparison](kaggle/selected-starters.json) · [Restart follow-up](native-print/)
+
 Download the camera bundle and unpack the pinned organizer kit using the [Ubuntu practice workflow](../../../../.github/workflows/flap-window.yml). In the practice Python environment, run the following from this directory with the path to the kit. This extracts the bundle into a temporary directory, reconstructs the wire requests, reads the score changes and checks the results against both published measurements. [Release files](https://github.com/lucronn/sdcp/releases/tag/measured-flap-window)
 
 ```sh

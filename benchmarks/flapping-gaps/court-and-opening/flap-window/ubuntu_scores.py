@@ -1,5 +1,6 @@
 """Read both pairs of publicly replayed Ubuntu games through the organizer camera."""
 import json
+from hashlib import sha256
 from pathlib import Path
 import sys
 
@@ -8,13 +9,12 @@ sys.path.insert(0, str(HERE.parent))
 from scores import fixed_counter, printed_counter
 
 
-def check(root, kit, calibration):
+def check(root, kit, calibration, studies=(HERE.parent, HERE)):
     sys.path[:0] = [str(kit), str(HERE.parents[2] / "unfamiliar-paddle")]
     from kaggle_evaluation.core.relay import Client
     from camera_replay import camera_turns
     serialize = Client("127.0.0.1").serialize_request
     anchors = json.loads((HERE / "ubuntu-anchors.json").read_bytes())
-    from hashlib import sha256
     refs = {}
     packets = json.loads((calibration / "pictures.json").read_bytes())
     pictures = {p["frame"]: p["image"] for p in packets}
@@ -27,7 +27,7 @@ def check(root, kit, calibration):
     for case in cases:
         if case["name"] not in {"third-author", "last-author"}:
             continue
-        for suffix, study in (("before", HERE.parent), ("after", HERE)):
+        for suffix, study in zip(("before", "after"), studies, strict=True):
             name = f"{case['name']}-{suffix}"
             folder = root / name
             summary = json.loads((folder / "practice.json").read_bytes())

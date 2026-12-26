@@ -25,6 +25,7 @@ def native(root, *, parent_study=HERE.parent, trial_study=HERE, release="picture
     prepare=run_path(str(HERE.parents[1]/"prepare.py"))["prepare"]
     repair=run_path(str(HERE.parents[1]/"repair_restart.py"))["repair"]
     pairs=set()
+    incomplete=[]
     for case in json.loads((HERE/"cases.json").read_bytes()):
         name=case["name"]
         if name not in ("third-author","last-author"):
@@ -41,10 +42,12 @@ def native(root, *, parent_study=HERE.parent, trial_study=HERE, release="picture
                             "--minutes",".5","--day",case["day"],"--seed-salt",case["salt"]],check=True)
             result=json.loads((dest/"practice.json").read_bytes())
             if result["steps"]!=149 or any(result[k] for k in ("agent_errors","refused","dropped")):
-                raise ValueError("Incomplete Linux match: "+role)
+                incomplete.append(role)
             pairs.add(role)
     pack=run_path(str(HERE.parent/"pack_cameras.py"))["pack"]
     pack(root,root/"linux-flap-window.tar.gz",pairs)
+    if incomplete:
+        raise ValueError("Incomplete Linux matches (recordings retained): "+", ".join(incomplete))
 
 
 if __name__=="__main__":
