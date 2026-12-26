@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Solving a sliding puzzle with one more row
+
+I gave both notebooks the same sliding puzzle with an extra row. The current notebook waited 40 seconds. The trial read the rows and columns separately and solved it in **17.6 seconds and 43 moves**. Turn the board sideways and change which way the arrows work, and it finished in **15.6 seconds and 38 moves**. [Watch both players](media/practice-demos/rectangular-fifteen/one-more-row.mp4)
+
+Linux repeated both wins in **17.4 and 15.4 seconds**. Both players still made the same 596 decisions on recordings of the four Kaggle starter games. These are public practice results. [Measurements and original pictures](benchmarks/numbered-tiles/rectangular-boards/) · [Download the trial](https://github.com/lucronn/sdcp/releases/tag/rectangular-fifteen-practice) · [Issue 270](https://github.com/lucronn/sdcp/issues/270)
+
 ## Playing with the image reader Kaggle built
 
 Kaggle saved the selected notebook and built its six libraries. I took those files to a fresh Ubuntu machine and replayed the same 200-second maze. The player made **999 of 999 matching moves**. At 43.8 seconds it checked one square in the original picture and found the stairs. All **94 square images** matched the originals byte for byte. The player read the full-resolution picture **58 times**. [Watch the original stairs decision](media/practice-demos/maze-camera-resolution/one-square.mp4) · [Linux measurement](benchmarks/maze-reserves/visible-charge/last-point/reduced-camera/kaggle/linux.json)
