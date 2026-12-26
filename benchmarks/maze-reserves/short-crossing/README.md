@@ -17,6 +17,8 @@ The diagnostic required an extra pickup and more charge at the crossing, plus fl
 
 ## Reproduce either pair
 
+The ordinary restore command selects the verified compact camera download for the measured pairs. Add `--index` with this study’s `archives.json` to choose the original full-file release. [Camera sizes and restore checks](https://github.com/lucronn/sdcp/tree/main/benchmarks/maze-flower-approach/shared-arrow/ten-minutes/seek/paired/)
+
 Use Python 3.12, GitHub CLI, Zstandard, a C compiler and libjpeg. From the publishing checkout run the commands below. Pass `ubuntu` in place of `mac` and a fresh work directory to reproduce the four-minute pair.
 
 ```sh

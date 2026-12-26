@@ -27,6 +27,8 @@ The four-minute peak fell from **1,320 to 1,302** on November 18. The trial reac
 
 ## Reproduce a comparison
 
+The ordinary restore command selects the verified compact camera download for the measured pairs. Add `--index` with this study’s `archives.json` to choose the original full-file release. [Camera sizes and restore checks](https://github.com/lucronn/sdcp/tree/main/benchmarks/maze-flower-approach/shared-arrow/ten-minutes/seek/paired/)
+
 Use Python 3.12, the organizer dependencies, GitHub CLI, Zstandard, a C compiler and libjpeg. From the publishing checkout run the following commands. The first command installs the host Python dependencies. The second downloads the two registered releases and their organizer kit, checks the archive digests and reproduces both notebooks' moves from their recorded JPEGs. It compares the original pictured counters, landings and receipts with the published scorecard.
 
 ```sh

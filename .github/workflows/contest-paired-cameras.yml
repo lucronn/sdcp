@@ -1,6 +1,12 @@
 name: Reconstruct the paired contest cameras
 on:
   workflow_dispatch:
+    inputs:
+      phase:
+        description: Repack the original cameras or reproduce the published default download
+        type: choice
+        options: [measure, published]
+        default: measure
   push:
     branches: [test/contest-paired-camera]
 permissions:
@@ -12,7 +18,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        case: [ubuntu-short, ubuntu-walk]
+        case: ${{ fromJSON(inputs.phase == 'published' && '["mac-short","mac-walk","ubuntu-short","ubuntu-walk"]' || '["ubuntu-short","ubuntu-walk"]') }}
     env:
       GH_TOKEN: ${{ github.token }}
       CASE: ${{ matrix.case }}
@@ -38,8 +44,19 @@ jobs:
       - name: Check interrupted, corrupt, repeated and unrelated cameras
         run: python -m unittest discover -s "$STUDY" -p 'test_compact.py' -v
       - name: Archive, restore, seek and replay both original notebooks
+        if: inputs.phase != 'published'
         run: python -u "$STUDY/measure.py" "$CASE" "$RUNNER_TEMP/paired"
+      - name: Restore through the default public download
+        if: inputs.phase == 'published'
+        run: python -u "$STUDY/verify_public.py" "$CASE" "$RUNNER_TEMP/paired"
       - uses: actions/upload-artifact@v6
+        if: inputs.phase == 'published'
+        with:
+          name: public-${{ matrix.case }}
+          path: ${{ runner.temp }}/paired/public.json
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v6
+        if: inputs.phase != 'published'
         with:
           name: measurements-${{ matrix.case }}
           path: |
@@ -48,6 +65,7 @@ jobs:
             ${{ runner.temp }}/paired/restored/evidence/score.json
           if-no-files-found: error
       - uses: actions/upload-artifact@v6
+        if: inputs.phase != 'published'
         with:
           name: cameras-${{ matrix.case }}
           path: ${{ runner.temp }}/paired/publish

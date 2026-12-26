@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Two complete replays in less space
+
+The second player’s 38.7 MB recording took **4.3 MB** to store alongside the first. Both complete Mac cameras and their index took **47.2 MB**, down from **81.5 MB**. The downloaded difference reconstructed the original recording byte for byte. [Watch the two players and the restored picture](media/practice-demos/paired-camera-storage/two-replays.mp4)
+
+On two independent four-minute Ubuntu comparisons, the camera archives shrank from **436.5 MB to 288.2 MB**. The trial files took 0.73 and 1.16 seconds to rebuild after download. All four comparisons reproduced **7,792 decisions** and the original scores. The ordinary packer and the four published pair downloads now use the smaller format. [Measurements and download commands](benchmarks/maze-flower-approach/shared-arrow/ten-minutes/seek/paired/) · [Ubuntu comparisons](https://github.com/lucronn/sdcp/actions/runs/51953548250) · [Issue 267](https://github.com/lucronn/sdcp/issues/267)
+
 ## What one more pickup cost
 
 At 78.2 seconds both players were beside the stairs with 31 charge. The selected player went down. The trial went left after a flower. It reached the flower’s old square four moves later. The counter finally went up at 83.4 seconds. The detour brought one more nutrient onto floor 4 and left the trial with **25 charge**, down from **30**. [Watch the chase and the actual counters](media/practice-demos/maze-short-crossing/one-more-pickup.mp4)

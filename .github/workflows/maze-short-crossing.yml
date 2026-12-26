@@ -58,7 +58,7 @@ jobs:
         if: inputs.phase == 'primary' || inputs.phase == 'qualification'
         run: |
           python "$STUDY/score.py" "$RUNNER_TEMP/maze" "$CASE"
-          python "$STUDY/archives.py" "$RUNNER_TEMP/maze/evidence/pair" "ubuntu-$CASE" "$RUNNER_TEMP/permanent"
+          python "$STUDY/archives.py" "$RUNNER_TEMP/maze/evidence/pair" "ubuntu-$CASE" "$RUNNER_TEMP/permanent" --full
       - name: Retain stock qualification
         if: inputs.phase == 'stock'
         run: |

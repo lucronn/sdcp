@@ -53,7 +53,13 @@ def restore_pair(host, case, assets, work, packages, *, study_dir, qualification
     if case not in config["days"]:
         raise ValueError(f"No registered {host} clock for {case}")
     label = f"{host}-{case}"
-    archives = read(archive_index or study_dir / "archives.json")
+    if archive_index is None:
+        compact = study_dir / "compact-archives.json"
+        archives = read(compact) if compact.is_file() else {}
+        if label not in archives.get("pairs", {}):
+            archives = read(study_dir / "archives.json")
+    else:
+        archives = read(archive_index)
     sources = archives["pairs"][label]
     assets.mkdir(parents=True, exist_ok=True)
     for name in set(sources.values()):
