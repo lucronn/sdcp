@@ -1,6 +1,12 @@
 name: Measure earlier racing camera landmarks
 on:
   workflow_dispatch:
+    inputs:
+      suite:
+        description: Native comparison to run
+        type: choice
+        default: all
+        options: [all, roster]
 permissions:
   contents: read
 jobs:
@@ -10,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        check: [benchmark, live]
+        check: ${{ fromJSON(inputs.suite == 'roster' && '["roster"]' || '["benchmark","live","roster"]') }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -19,6 +25,8 @@ jobs:
             /benchmarks/**/*.py
             /benchmarks/racing-health/earlier-camera-landmarks/
             /benchmarks/racing-health/scroll-between-turns/archives.json
+            /benchmarks/numbered-tiles/keyboard-shortcuts/prepared/archives.json
+            /benchmarks/numbered-tiles/keyboard-shortcuts/prepared/package.json
             /benchmarks/submission-output/public-roster/hosted-linux/inputs.json
             /benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
       - uses: actions/setup-python@v6
@@ -32,7 +40,13 @@ jobs:
       - name: Run the registered comparison
         env:
           CHECK: ${{ matrix.check }}
-        run: python -u benchmarks/racing-health/earlier-camera-landmarks/run.py "$RUNNER_TEMP/race" "--$CHECK"
+        run: |
+          study=benchmarks/racing-health/earlier-camera-landmarks
+          if [ "$CHECK" = roster ]; then
+            python -u "$study/roster.py" "$RUNNER_TEMP/race"
+          else
+            python -u "$study/run.py" "$RUNNER_TEMP/race" "--$CHECK"
+          fi
       - uses: actions/upload-artifact@v6
         if: always()
         with:
