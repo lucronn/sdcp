@@ -1,0 +1,63 @@
+name: Play the fresh maze with the reduced camera
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  practice:
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [nov18, stock]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /benchmarks/**/*.py
+            /benchmarks/submission-output/public-roster/hosted-linux/inputs.json
+            /benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
+            /benchmarks/maze-reserves/visible-charge/last-point/*.json
+            /benchmarks/maze-reserves/visible-charge/last-point/reduced-camera/*.json
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install the organizer practice environment
+        run: |
+          python -m pip install -r benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
+          python -m playwright install chromium
+          if ! pkg-config --exists libjpeg; then sudo apt-get install -y libjpeg-dev; fi
+          zstd --version
+      - name: Run the frozen notebooks and retain the first clocks
+        env:
+          GGA_PER_GAME_CAP_S: "900"
+          CASE: ${{ matrix.case }}
+        run: python -u benchmarks/maze-flower-approach/shared-arrow/pictured-landings/qualification/native.py run "$RUNNER_TEMP/maze" "$CASE" --study benchmarks/maze-reserves/visible-charge/last-point/reduced-camera/study.json
+      - name: Compare every original JPEG, HUD and accepted action
+        if: success() && matrix.case != 'stock'
+        env:
+          CASE: ${{ matrix.case }}
+        run: python benchmarks/maze-reserves/visible-charge/last-point/reduced-camera/live.py "$RUNNER_TEMP/maze"
+      - uses: actions/upload-artifact@v6
+        if: success() && matrix.case != 'stock'
+        with:
+          name: one-square-score-${{ matrix.case }}
+          path: |
+            ${{ runner.temp }}/maze/evidence/live.json
+            ${{ runner.temp }}/maze/evidence/environment.json
+            ${{ runner.temp }}/maze/evidence/*-stage.json
+            ${{ runner.temp }}/maze/evidence/operations.json
+            ${{ runner.temp }}/maze/evidence/pair/archives.json
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: one-square-${{ matrix.case }}
+          path: |
+            ${{ runner.temp }}/maze/evidence/
+            ${{ runner.temp }}/maze/stock/stock.log
+            ${{ runner.temp }}/maze/stock/circuit/practice.json
+            ${{ runner.temp }}/maze/stock/circuit/gga_run_details.json
+          if-no-files-found: error
