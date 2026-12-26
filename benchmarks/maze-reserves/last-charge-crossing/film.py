@@ -146,7 +146,7 @@ def historical(camera):
     )
 
 
-def playbacks(records, results):
+def playbacks(records, results, extended_records=None):
     sides = (
         ("parent", "Selected notebook", PREV),
         ("trial", "Revised notebook", TRIAL),
@@ -277,15 +277,26 @@ def playbacks(records, results):
                 ),
                 (22 if frame == last else 1),
             )
+    additional = (
+        json.loads((HERE / "extended/results.json").read_bytes())
+        if extended_records
+        else {}
+    )
     for case, title in (
         ("diagnostic", "October 18"),
         ("fresh12", "November 12"),
         ("fresh13", "November 13"),
     ):
-        pair = results["pairs"][case]
+        original = results["pairs"][case]
+        pair = original
+        source = records / case
+        if extended_records and case != "diagnostic":
+            new_case = {"fresh12": "extended12", "fresh13": "extended13"}[case]
+            source = extended_records / new_case
+            pair = additional["pairs"][new_case]
         panels = []
         for role, label, color in sides:
-            folder = records / case / role
+            folder = source / role
             audit = json.loads((folder / "audit.json").read_bytes())
             peak = audit["pictured_peak"]
             raw = (folder / audit["peak_image"]).read_bytes()
@@ -313,6 +324,18 @@ def playbacks(records, results):
         subtitle = (
             "Highest score visible on each player's screen during its four-minute game"
         )
+        if pair is not original and pair["eligible"]:
+            subtitle = (
+                "Complete four-minute games    ·    Same notebooks, dates and renderer"
+            )
+            note = (
+                f"All {common['shared_frames']:,} inputs and pictures matched."
+                if common["same_reply"]
+                == common["same_jpeg"]
+                == common["shared_frames"]
+                else note
+            )
+            note += " The original pair stopped at the shorter wall allowance."
         if not pair["eligible"]:
             selected, revised = (
                 pair["players"][r]["game_s"] for r in ("parent", "trial")
@@ -330,7 +353,7 @@ def playbacks(records, results):
         )
 
 
-def render(camera, records, results, dest):
+def render(camera, records, results, dest, *, extended_records=None):
     dest.parent.mkdir(parents=True, exist_ok=True)
     cmd = [
         "ffmpeg",
@@ -364,7 +387,7 @@ def render(camera, records, results, dest):
         import itertools
 
         for image, count in itertools.chain(
-            historical(camera), playbacks(records, results)
+            historical(camera), playbacks(records, results, extended_records)
         ):
             data = image.tobytes()
             for _ in range(count):
@@ -378,6 +401,9 @@ if __name__ == "__main__":
     cli = ArgumentParser(description=__doc__)
     for key in ("camera", "records", "package", "kit", "output"):
         cli.add_argument(key, type=Path)
+    cli.add_argument(
+        "--extended-records", type=Path, help="Include the completed November clocks"
+    )
     args = cli.parse_args()
     sys.path[:0] = [str(args.package.resolve() / "installed"), str(args.kit.resolve())]
     render(
@@ -385,4 +411,5 @@ if __name__ == "__main__":
         args.records,
         json.loads((HERE / "results.json").read_bytes()),
         args.output,
+        extended_records=args.extended_records,
     )

@@ -1,4 +1,4 @@
-"""Check the four standard Ubuntu games and both offline saves against the selected notebook."""
+"""Compare the four standard games on the same host and check both Ubuntu save layouts."""
 
 from argparse import ArgumentParser
 from pathlib import Path
@@ -18,18 +18,19 @@ if __name__ == "__main__":
     cli = ArgumentParser(description=__doc__)
     for name in ("selected_archive", "trial_archive", "trial_notebook", "output"):
         cli.add_argument(name, type=Path)
+    cli.add_argument("--host", choices=("ubuntu", "mac"), default="ubuntu")
     args = cli.parse_args()
     previous = BENCH / "numbered-tiles/line-clicks/qualification"
     pins = {
         role: HERE / path for role, path in read(HERE / "study.json")["pins"].items()
     }
     result = compare_stock(
-        "ubuntu",
+        args.host,
         args.selected_archive,
         args.trial_archive,
         args.trial_notebook,
         pins=pins,
-        previous_pin=read(previous / "archives.json")["ubuntu-stock.tar.gz"],
+        previous_pin=read(previous / "archives.json")[args.host + "-stock.tar.gz"],
         package=HERE / "package.json",
     )
     save(args.output, result)

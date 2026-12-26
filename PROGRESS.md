@@ -6,7 +6,7 @@
 
 My maze player made it upstairs on its last battery point. The nearest charger was nine steps away. On the next attempt the revised player arrived with nine points left. The selected notebook arrived empty again. Their best scores over four minutes were **42 and 72**. [Watch the two notebooks](media/practice-demos/maze-last-charge-crossing/last-battery.mp4)
 
-Both players made the same first 617 decisions. At 123.6 seconds they saw the same picture and chose different arrows. The two fresh mazes tied at **154 and 640** before the organizer stopped their clocks early. I kept those runs and started both pairs again with more wall time. [Game pictures, memory and score records](benchmarks/maze-reserves/last-charge-crossing/) · [Trial notebook](https://github.com/lucronn/sdcp/releases/tag/maze-last-charge-crossing) · [Issue 259](https://github.com/lucronn/sdcp/issues/259)
+Both players made the same first 617 decisions. At 123.6 seconds they saw the same picture and chose different arrows. The two fresh mazes finished tied at **154 and 1,392**. All 1,199 pictures and inputs matched on each board. The first November runs stopped early, so I kept them and repeated both pairs with a longer organizer wall allowance. [Game pictures, memory and score records](benchmarks/maze-reserves/last-charge-crossing/) · [Trial notebook](https://github.com/lucronn/sdcp/releases/tag/maze-last-charge-crossing) · [Issue 259](https://github.com/lucronn/sdcp/issues/259)
 
 ## When the hexagon can turn again
 
