@@ -3,6 +3,7 @@ from contextlib import contextmanager
 from hashlib import file_digest, sha256
 from pathlib import Path
 from tempfile import NamedTemporaryFile
+import json
 import os
 import subprocess
 
@@ -49,7 +50,21 @@ def unpack_bytes(reference, delta, expected, output=None):
         raise ValueError("Reconstructed camera does not match the original")
 
 
-def compact(pair, release_dir, manifest):
+def release_index(manifest, label, release):
+    files = {name: {**pin, "release": release} for name, pin in manifest["files"].items()}
+    files.update(manifest.get("external", {}))
+    index = {"pairs": {label: manifest["sources"]}, "files": files}
+    if manifest.get("virtual"):
+        index["virtual"] = manifest["virtual"]
+    return index
+
+
+def metadata_bytes(manifest, label, release):
+    documents = (manifest, release_index(manifest, label, release))
+    return sum(len(json.dumps(doc, indent=2).encode("utf-8")) + 1 for doc in documents)
+
+
+def compact(pair, release_dir, manifest, *, label="pair", release=""):
     """Replace only the release-directory link to a full trial after verifying a smaller representation."""
     sources = manifest["sources"]
     selected, trial = (sources[role + "-decisions.zst"] for role in ("parent", "trial"))
@@ -72,11 +87,17 @@ def compact(pair, release_dir, manifest):
             return
         patch_pin = identity(candidate)
         patch_name = f"camera-{expected['sha256'][:16]}-from-{ref_pin['sha256'][:16]}-{patch_pin['sha256'][:16]}.zstpatch"
+        files = dict(manifest["files"])
+        del files[trial]
+        files[patch_name] = patch_pin
+        virtual = {**manifest.get("virtual", {}), trial: {**expected, "reference": selected, "patch": patch_name}}
+        proposal = {**manifest, "files": files, "virtual": virtual}
+        overhead = metadata_bytes(proposal, label, release) - metadata_bytes(manifest, label, release)
+        if patch_pin["bytes"] + overhead >= expected["bytes"]:
+            return
         unpack_bytes(ref_path, candidate, expected)
         os.replace(candidate, release_dir / patch_name)
-        manifest.setdefault("virtual", {})[trial] = {**expected, "reference": selected, "patch": patch_name}
-        manifest["files"][patch_name] = patch_pin
-        del manifest["files"][trial]
+        manifest.update(proposal)
         full_path.unlink()
 
 

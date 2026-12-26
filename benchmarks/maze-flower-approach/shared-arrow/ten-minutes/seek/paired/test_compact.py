@@ -1,5 +1,7 @@
 import os
 from pathlib import Path
+from random import Random
+import subprocess
 import sys
 from tempfile import TemporaryDirectory
 import unittest
@@ -86,8 +88,20 @@ class PairedCameras(unittest.TestCase):
         self.assertNotIn("virtual", self.manifest)
         self.assertTrue((self.pack / "trial.zst").is_file())
         self.manifest["sources"]["trial-decisions.zst"] = "parent.zst"
-        compact(self.root,self.pack,self.manifest)
+        compact(self.root, self.pack, self.manifest)
         self.assertNotIn("virtual", self.manifest)
+
+    def test_small_difference_keeps_the_smaller_complete_archive(self):
+        rng = Random(307)
+        reference = rng.randbytes(1024)
+        self.parent.write_bytes(reference)
+        self.trial.write_bytes(reference[:64] + rng.randbytes(1024)[64:])
+        self.manifest["files"] = {"parent.zst": identity(self.parent), "trial.zst": identity(self.trial)}
+        patch = subprocess.check_output(["zstd", "-q", "-3", "-T1", "--patch-from=" + str(self.parent), "-c", self.trial])
+        self.assertLess(len(patch), self.trial.stat().st_size)
+        compact(self.root, self.pack, self.manifest)
+        self.assertNotIn("virtual", self.manifest)
+        self.assertTrue((self.pack / "trial.zst").is_file())
 
 
 if __name__ == "__main__":

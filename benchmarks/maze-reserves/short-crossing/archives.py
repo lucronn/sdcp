@@ -5,7 +5,7 @@ from runpy import run_path
 from tempfile import TemporaryDirectory
 
 from score import HERE, read, save
-from camera_delta import compact
+from camera_delta import compact, release_index
 
 
 def assemble(pair, host_case, dest, use_difference, release):
@@ -24,13 +24,8 @@ def assemble(pair, host_case, dest, use_difference, release):
         manifest["external"][original] = pin
         (dest/name).unlink()
     if use_difference:
-        compact(pair, dest, manifest)
-        index = dict(pairs={host_case: manifest["sources"]},
-                     files={name: {**pin, "release": release} for name, pin in manifest["files"].items()})
-        index["files"].update(manifest["external"])
-        if manifest.get("virtual"):
-            index["virtual"] = manifest["virtual"]
-        save(dest / (host_case + "-index.json"), index)
+        compact(pair, dest, manifest, label=host_case, release=release)
+        save(dest / (host_case + "-index.json"), release_index(manifest, host_case, release))
     save(dest / (host_case + "-archives.json"), manifest)
     return manifest
 
