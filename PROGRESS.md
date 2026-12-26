@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Saving the last charge
+
+I kept the battery rule for one charge left and tested it against the contest download. Over four minutes it scored **408** on the board where the old player scored **154**. Both scored **1,392** on November 13. The two fresh boards tied at **468** and **910**. [Watch the same turn and all four scores](media/practice-demos/maze-last-point-pickup/last-charge.mp4)
+
+The last-charge rule passed every threshold and is now the selected contest notebook. The ordinary practice command reproduced all 999 pictures and moves from the 192-point Mac game. [All four native clocks and selection criteria](benchmarks/maze-reserves/visible-charge/last-point/) · [Notebook and original cameras](https://github.com/lucronn/sdcp/releases/tag/maze-last-point-pickup) · [Issue 261](https://github.com/lucronn/sdcp/issues/261)
+
 ## Taking the battery one square away
 
 My maze player walked past a battery twice. The revised player took the first one and its charge went **from 10 to 15**. To replay the second mistake I switched on only the last-charge rule. After 957 matching moves, it turned right with one charge left, picked up the battery, and made it to floor 12. [Watch both pickups](media/practice-demos/maze-visible-charge/two-batteries.mp4)
