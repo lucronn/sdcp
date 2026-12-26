@@ -1,0 +1,10 @@
+--- a/agent.py
++++ b/agent.py
+@@ -7700,0 +7701,7 @@
++        # These two tables are shared across all 4x4 pictures and need no game observation.
++        slide_walking_distances(4)
++        try:
++            number_models(4)
++        except (OSError, ImportError):
++            # Optional font support should not prevent other games from starting.
++            pass
