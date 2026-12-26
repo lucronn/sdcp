@@ -6,7 +6,7 @@ on:
         description: Native comparison to run
         type: choice
         default: all
-        options: [all, roster, paired-cpu]
+        options: [all, roster, paired-cpu, within-process]
 permissions:
   contents: read
 jobs:
@@ -16,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        check: ${{ fromJSON(inputs.suite == 'paired-cpu' && '["paired-cpu"]' || inputs.suite == 'roster' && '["roster"]' || '["benchmark","live","roster"]') }}
+        check: ${{ fromJSON(inputs.suite == 'all' && '["benchmark","live","roster"]' || format('["{0}"]', inputs.suite)) }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -46,6 +46,8 @@ jobs:
             python -u "$study/roster.py" "$RUNNER_TEMP/race"
           elif [ "$CHECK" = paired-cpu ]; then
             python -u "$study/paired_cpu.py" "$RUNNER_TEMP/race"
+          elif [ "$CHECK" = within-process ]; then
+            python -u "$study/within_process.py" "$RUNNER_TEMP/race"
           else
             python -u "$study/run.py" "$RUNNER_TEMP/race" "--$CHECK"
           fi
