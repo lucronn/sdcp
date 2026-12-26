@@ -8,10 +8,11 @@ import tarfile
 
 HERE=Path(__file__).resolve().parent
 
-def pack(root,out):
-    folders={"dev-3","independent-pilot"}
-    for file in ("pilot-roles.json","roles.json","final-roles.json"):
-        folders.update(json.loads((HERE/file).read_bytes()).values())
+def pack(root,out,folders=None):
+    if folders is None:
+        folders={"dev-3","independent-pilot"}
+        for file in ("pilot-roles.json","roles.json","final-roles.json"):
+            folders.update(json.loads((HERE/file).read_bytes()).values())
     stored={}
     def add(tar,path,data=None,target=None):
         header=tarfile.TarInfo(path)

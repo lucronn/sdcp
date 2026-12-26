@@ -22,7 +22,7 @@ def native(root):
         raise ValueError("The rebuilt notebook differs from the frozen participant")
     prepare=run_path(str(HERE.parents[1]/"prepare.py"))["prepare"]
     repair=run_path(str(HERE.parents[1]/"repair_restart.py"))["repair"]
-    pairs={}
+    pairs=set()
     for case in json.loads((HERE/"cases.json").read_bytes()):
         name=case["name"]
         if name not in ("third-author","last-author"):
@@ -40,8 +40,9 @@ def native(root):
             result=json.loads((dest/"practice.json").read_bytes())
             if result["steps"]!=149 or any(result[k] for k in ("agent_errors","refused","dropped")):
                 raise ValueError("Incomplete Linux match: "+role)
-            pairs[role]=role
-    run_path(str(HERE.parents[1]/"receipts.py"))["archive"](root,pairs,root/"linux-flap-window.tar.gz")
+            pairs.add(role)
+    pack=run_path(str(HERE.parent/"pack_cameras.py"))["pack"]
+    pack(root,root/"linux-flap-window.tar.gz",pairs)
 
 
 if __name__=="__main__":

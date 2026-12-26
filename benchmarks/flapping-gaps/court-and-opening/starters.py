@@ -9,10 +9,11 @@ from tempfile import TemporaryDirectory
 HERE=Path(__file__).resolve().parent
 BENCH=HERE.parents[1]
 
-def check(previous,current):
+def check(previous,current,*,studies=None):
     sys.path.insert(0,str(BENCH/"submission-output/kaggle-save"))
     from recheck_circuit import acknowledgments, compare_circuits,read_circuit
-    studies=(BENCH/"numbered-tiles/unchanged-picture",HERE)
+    if studies is None:
+        studies=(BENCH/"numbered-tiles/unchanged-picture",HERE)
     books=[json.loads((s/"kaggle/hosted.json").read_bytes())["returned_sha256"] for s in studies]
     circuits=[]
     with TemporaryDirectory() as folder:
