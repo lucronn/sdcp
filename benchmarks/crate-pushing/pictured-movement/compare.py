@@ -17,25 +17,27 @@ def read(path):
     return json.loads(path.read_bytes())
 
 
-def inspect(game, case, role):
+def inspect(game, case, role, *, seconds=30, expected_notebook=None, day="2030-01-13", seed_salt="pictured-warehouse"):
     keys = {"Arrow"+physical:"Arrow"+direction for direction,physical in zip(CASES["ordinary"][1],CASES[case][1],strict=True)}
     transcripts = read(BENCH/"worded-game-starts/direction-bindings/sentences/banner-readings.json")["games"]
     known = {key for r in transcripts.values() for key,txt in r["text"].items() if "A Winner is You!" in txt.splitlines()}
     prior = read(HERE.parent/"covered-target/ubuntu.json")["games"]
     for record in prior.values():
         known.update(key for key, text in record["finish_transcription"].items() if "A Winner is You!" in text.splitlines())
-    result = audit(game, seconds=30, confirm_win_text=known.__contains__, arrow_directions=keys, include_history=True)
+    result = audit(game, seconds=seconds, confirm_win_text=known.__contains__, arrow_directions=keys, include_history=True)
     receipts = [json.loads(line) for line in (game/"turns.jsonl").read_bytes().splitlines()]
-    result["missing_decisions"] = sorted(set(range(4,600,4)) - {r["frame"] for r in receipts})
+    result["missing_decisions"] = sorted(set(range(4,seconds*20,4)) - {r["frame"] for r in receipts})
     assert set(r["tool"] for r in receipts) <= {"press_key","skip"}
     camera = read(game/"pictures.json")
     run = read(game/"practice.json")
     details, = read(game/"gga_run_details.json")["per_game_results"]
     row, = pl.read_parquet(game/"submission.parquet").to_dicts()
     assert row == run["gateway_row"] and run["seed"] == details["seed"]
-    assert run["practice_seed_salt"] == "pictured-warehouse" and run["practice_date"] == "2030-01-13"
-    parent = BENCH/"worded-game-starts/direction-bindings/sentences/release.json"
-    assert result["notebook"] == read(parent if role=="selected" else HERE/"candidate.json")["notebook"]
+    assert run["practice_seed_salt"] == seed_salt and run["practice_date"] == day
+    if expected_notebook is None:
+        parent = BENCH/"worded-game-starts/direction-bindings/sentences/release.json"
+        expected_notebook = read(parent if role=="selected" else HERE/"candidate.json")["notebook"]
+    assert result["notebook"] == expected_notebook
     fixture = read(HERE.parent/"goal-check"/f"fixture-{CASES[case][0]}.json")
     assert camera[0]["info"]["controls"] == fixture["controls"]
     result["opening"] = camera[0]["recent"][0][1]

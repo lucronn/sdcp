@@ -19,10 +19,10 @@ def turns(folder):
     return [json.loads(line) for line in (folder/"turns.jsonl").read_bytes().splitlines()]
 
 
-def run(project, hidden, output):
+def run(project, hidden, output, *, release=HERE.parent/"release.json"):
     output.mkdir(parents=True)
     official=run_path(str(BENCH/"submission-output/sync_notebook.py"))
-    pin=read(HERE.parent/"release.json")
+    pin=read(release)
     public=official["selected_release"](include_source=True)
     assert all(public[k]==pin[k] for k in ("release","notebook","source"))
     results={}
@@ -54,5 +54,6 @@ if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     for name in ("project","hidden","output"):
         p.add_argument(name,type=Path)
+    p.add_argument("--release",type=Path,default=HERE.parent/"release.json")
     args=p.parse_args()
-    run(args.project.resolve(),args.hidden.resolve(),args.output.resolve())
+    run(args.project.resolve(),args.hidden.resolve(),args.output.resolve(),release=args.release.resolve())

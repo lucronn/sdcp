@@ -1,6 +1,8 @@
 # Which notebook does practice actually run?
 
-The selected notebook learns mirrored warehouse controls from acknowledged, visible movement and retains the ordinary four-game circuit. [Download the selected player](https://github.com/lucronn/sdcp/releases/download/pictured-warehouse-movement/sdcp-contest.ipynb) · [Release evidence](../../crate-pushing/pictured-movement/qualification/)
+The selected notebook prepares its rule reader before the opening picture and counts the walking between crate pushes. Across three consecutive games with different controls it solved the same warehouse in 75 keypresses. The previous download took 78. [Download the selected player](https://github.com/lucronn/sdcp/releases/download/prepared-game-rules/sdcp-contest.ipynb) · [Release qualification](../../crate-pushing/walking-cost/alternate-pushes/startup/qualification/)
+
+The preceding notebook learns mirrored warehouse controls from acknowledged, visible movement and retains the ordinary four-game circuit. [Download the earlier player](https://github.com/lucronn/sdcp/releases/download/pictured-warehouse-movement/sdcp-contest.ipynb) · [Release evidence](../../crate-pushing/pictured-movement/qualification/)
 
 The preceding notebook reads which physical key moves the player or tiles in each direction. It won both Sokoban layouts in 7.0 seconds and made 46 verified 2048 slides with unfamiliar controls. The original four stock games kept all 596 actions and pictures on Ubuntu. [Download the selected player](https://github.com/lucronn/sdcp/releases/download/movement-instructions/sdcp-contest.ipynb) · [Release checks](../../worded-game-starts/direction-bindings/sentences/)
 

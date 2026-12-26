@@ -13,8 +13,9 @@ from unittest.mock import patch
 from stage_roster import ANONYMOUS, BENCH
 
 
-def play(source, kit, notebook, output, reference=None):
-    os.environ.update(GGA_ROOT=str(kit), GGA_HEADLESS="1", GGA_GAMES="all", GGA_MINUTES=".5")
+def play(source, kit, notebook, output, reference=None, *, games="all", anonymous=ANONYMOUS,
+         minutes=.5, day=date(2028,6,18), seed_salt="eight-game-handoff", record_listener=False):
+    os.environ.update(GGA_ROOT=str(kit), GGA_HEADLESS="1", GGA_GAMES=games, GGA_MINUTES=str(minutes))
     sys.path[:0] = [str(source),str(kit)]
     import practice_notebook
     from kaggle_evaluation.gga_gateway import GGAGateway
@@ -28,11 +29,19 @@ def play(source, kit, notebook, output, reference=None):
         camera = recorder_type(folder, reference=prior)
         gateway.mixed_camera = camera
         gateway.mixed_episode = dict(game=game_id,published=published,checked=0)
-        assert published == (game_id not in ANONYMOUS)
+        assert published == (game_id not in anonymous)
+        if record_listener:
+            listener_path = output / "notebook/listening.json"
+            listener = json.loads(listener_path.read_bytes())
+            os.kill(listener["pid"], 0)
+            gateway.mixed_episode["listener"] = {k:listener[k] for k in ("pid","port","notebook_sha256")}
         try:
             return original_episode(gateway,game,game_id,published,*args,**kwargs)
         finally:
             camera.finish()
+            if record_listener:
+                assert json.loads(listener_path.read_bytes()) == listener
+                os.kill(listener["pid"], 0)
             records.append(gateway.mixed_episode)
             del gateway.mixed_camera, gateway.mixed_episode
 
@@ -53,8 +62,8 @@ def play(source, kit, notebook, output, reference=None):
         gateway.mixed_camera.observe(packet, tools, request)
         return request
 
-    args = SimpleNamespace(games="all",minutes=.5,notebook=notebook,output=output,
-                           practice_date=date(2028,6,18),practice_seed_salt="eight-game-handoff",
+    args = SimpleNamespace(games=games,minutes=minutes,notebook=notebook,output=output,
+                           practice_date=day,practice_seed_salt=seed_salt,
                            hash_frames=True,cave_digs=True,maze_motion=False,reuse_tool_catalog=True)
     with patch.object(GGAGateway,"_play_episode",episode), patch.object(GGAGateway,"_observation_request",observed):
         try:

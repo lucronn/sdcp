@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Three control schemes on one contest player
+
+I played one warehouse three times without restarting the contest player. Every game opened on the same picture with the same instructions. In the first, pressing Up moved the character up. In the second, it took Down to get there. In the third, only left and right were reversed. Both notebooks solved all three. The new one took **75 arrow presses**, down from **78**, and **15.6 seconds** of total game time, down from **16.2**. Both answered all 222 turns. [Watch the three games on the same clock](media/practice-demos/prepared-contest-selection/three-control-schemes.mp4) · [Results for each control scheme](benchmarks/crate-pushing/walking-cost/alternate-pushes/startup/qualification/changed-controls.json)
+
+I selected the notebook that prepares its rules before the first picture and counts the walking needed between pushes. It kept all 596 decisions and pictures on the four standard games on each of Mac and Ubuntu. The private Kaggle save also passed both 32-episode replay orders on native Ubuntu. [Qualification and download](benchmarks/crate-pushing/walking-cost/alternate-pushes/startup/qualification/) · [Issue 245](https://github.com/lucronn/sdcp/issues/245)
+
 ## Catching the second turn
 
 My contest player used to load its rule reader after the clock started. I moved that work into startup. Across six Ubuntu warehouse games the old player missed three turns. The revision answered **894 of 894** and won all six with the same keys. On the two boards its median first reply fell from **113 to 15 milliseconds** and **107 to 31 milliseconds**. Startup took about 84 milliseconds more CPU. [Watch the missed turn and the recovery](media/practice-demos/prepared-game-rules/first-reply.mp4) · [Every timing and original camera](benchmarks/crate-pushing/walking-cost/alternate-pushes/startup/)

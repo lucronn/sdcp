@@ -1,17 +1,15 @@
 """Reconcile both complete sessions with the camera, applied inputs and native organizer files."""
 from argparse import ArgumentParser
-from contextlib import contextmanager
 from hashlib import sha256
 import json
 from pathlib import Path
 from runpy import run_path
 import sys
-from tempfile import TemporaryDirectory
 from zlib import crc32
 
-import pyarrow as pa
 import pyarrow.parquet as pq
 
+from episode_view import view
 from stage_roster import HERE, BENCH, ANONYMOUS, CRATES, COLUMNS, MEMORY, read
 
 ORDER = ["memory_hard","off_line","memory_easy","blarglike","columns","cavebots","asteroid_capitalist","warehouse"]
@@ -23,20 +21,6 @@ from compare import labels, registered_case
 
 def save(path, data):
     path.write_text(json.dumps(data,indent=2)+"\n")
-
-
-@contextmanager
-def view(root, game, native, saved):
-    """Present one original episode to the existing independent single-game scorers."""
-    with TemporaryDirectory() as temp:
-        dest = Path(temp)
-        folder = root/"games"/game
-        for name in ("practice.json","turns.jsonl","pictures","pictures.json"):
-            (dest/name).symlink_to((folder/name).resolve())
-        (dest/"notebook").symlink_to((root/"notebook").resolve())
-        save(dest/"gga_run_details.json", {"per_game_results":[native]})
-        pq.write_table(pa.Table.from_pylist([saved]),dest/"submission.parquet")
-        yield dest
 
 
 def outcome(root, game, role, native, saved):

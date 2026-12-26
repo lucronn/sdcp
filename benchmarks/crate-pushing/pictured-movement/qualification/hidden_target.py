@@ -24,8 +24,8 @@ def turns(folder):
     return [json.loads(line) for line in (folder/"turns.jsonl").read_bytes().splitlines()]
 
 
-def check(root, book):
-    pins = read(STUDY/"release.json")
+def check(root, book, release=STUDY/"release.json"):
+    pins = read(release)
     photo = run_path(str(CRATES/"score.py"))
     camera, normal = root/"camera", root/"normal"
     result = photo["audit"](camera, seconds=12, include_history=True)
@@ -59,11 +59,11 @@ def check(root, book):
                 normal_entry=dict(matching_controls_and_pictures=len(b),first_confirmed_win=displayed[0],second=displayed[1]))
 
 
-def run(root, package, book):
+def run(root, package, book, *, release=STUDY/"release.json", sdk=None):
     root.mkdir(parents=True)
     fixture=run_path(str(CRATES/"covered-target/fixture.py"))["stage"]
     kit=root/"kit"
-    fixture(package/"kit",kit,13,[1050,880])
+    fixture(sdk or package/"kit",kit,13,[1050,880])
     modules=package/"installed"
     for name, command in [("camera",[sys.executable,BENCH/"unfamiliar-paddle/play.py",modules,kit,book,root/"camera","warehouse",
                                     "--minutes",".2","--day","2028-07-20","--seed-salt","covered-square-13"]),
@@ -72,7 +72,7 @@ def run(root, package, book):
                                     "--reuse-tool-catalog","--hash-frames"])]:
         with (root/(name+".log")).open("w") as log:
             subprocess.run(command,cwd=modules,stdout=log,stderr=subprocess.STDOUT,check=True)
-    output=check(root,book)
+    output=check(root,book,release)
     (root/"result.json").write_text(json.dumps(output,indent=2)+"\n")
     with tarfile.open(root/"hidden-target.tar.gz","w:gz",compresslevel=3) as archive:
         for folder in ("camera","normal"):
@@ -90,5 +90,8 @@ if __name__=="__main__":
     cli.add_argument("root",type=Path)
     cli.add_argument("package",type=Path)
     cli.add_argument("notebook",type=Path)
+    cli.add_argument("--release",type=Path,default=STUDY/"release.json")
+    cli.add_argument("--sdk",type=Path)
     args=cli.parse_args()
-    run(args.root.resolve(),args.package.resolve(),args.notebook.resolve())
+    run(args.root.resolve(),args.package.resolve(),args.notebook.resolve(),
+        release=args.release.resolve(),sdk=args.sdk.resolve() if args.sdk else None)
