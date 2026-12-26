@@ -15,6 +15,8 @@ PARENT = BENCH / "crate-pushing/walking-cost/alternate-pushes/startup"
 HOST = BENCH / "submission-output/public-roster/hosted-linux"
 FIELD = "field"
 SEEDS = {"wide": ("2031-04-08", [800, 600]), "tall": ("2031-11-17", [640, 720])}
+SEEDS["fresh-tall"] = SEEDS["tall"]
+SALTS = {"wide":"worded-trail", "tall":"worded-trail", "fresh-tall":"worded-trail-2031-11-17"}
 DIRECTIONS = ("right", "down", "left", "up")
 ORIGINAL = ("ArrowRight", "ArrowDown", "ArrowLeft", "ArrowUp")
 LAYOUTS = {
@@ -64,7 +66,7 @@ def play(root, sdk, package, role, seed, layout, asset):
     game = folder / "game"
     with (folder / "practice.log").open("x") as log:
         subprocess.run([sys.executable, BENCH/"unfamiliar-paddle/play.py", modules, kit, book, game, FIELD,
-                        "--minutes", ".5", "--day", SEEDS[seed][0], "--seed-salt", "worded-trail"],
+                        "--minutes", ".5", "--day", SEEDS[seed][0], "--seed-salt", SALTS[seed]],
                        stdout=log,stderr=subprocess.STDOUT,check=True)
     listener = read(game/"notebook/listening.json")
     served = dict(notebook=listener["notebook_sha256"], agent=sha256((game/"notebook/agent.py").read_bytes()).hexdigest())
@@ -92,7 +94,7 @@ def run(root, seeds, layouts, local=None):
         sdk, asset = packages["selected"]/"kit", None
     for seed in seeds:
         for layout in layouts:
-            idx = list(SEEDS).index(seed)*len(LAYOUTS) + list(LAYOUTS).index(layout)
+            idx = (0 if seed=="wide" else len(LAYOUTS)) + list(LAYOUTS).index(layout)
             roles = ("selected", "candidate") if idx%2==0 else ("candidate","selected")
             for role in roles:
                 play(root,sdk,packages[role],role,seed,layout,asset)

@@ -1,6 +1,12 @@
 name: Play Snake with documented turning keys
 on:
   workflow_dispatch:
+    inputs:
+      board:
+        description: Registered tall-board food sequence
+        type: choice
+        options: [tall, fresh-tall]
+        default: tall
 permissions:
   contents: read
 jobs:
@@ -35,7 +41,8 @@ jobs:
       - name: Play the registered pair
         env:
           LAYOUT: ${{ matrix.layout }}
-        run: python -u benchmarks/growing-trail/documented-turns/play.py "$RUNNER_TEMP/trail" --seeds tall --layouts "$LAYOUT"
+          BOARD: ${{ inputs.board }}
+        run: python -u benchmarks/growing-trail/documented-turns/play.py "$RUNNER_TEMP/trail" --seeds "$BOARD" --layouts "$LAYOUT"
       - uses: actions/upload-artifact@v6
         if: always()
         with:

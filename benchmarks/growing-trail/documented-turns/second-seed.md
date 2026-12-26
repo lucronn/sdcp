@@ -1,0 +1,5 @@
+# Second food sequence
+
+The first Mac wide game and the first Ubuntu tall game both report seed 1724899942 and the same eight food locations. The organizer derives its game seed from the seed salt and game ID. The practice date does not enter that calculation. The first registration specified the same salt and ID for both dates.
+
+Keep all original games and both viewport comparisons. Use the byte-identical notebooks and controls for six additional tall games on each of Mac and Ubuntu. Keep November 17, 2031 and the same game ID. Set the new salt to `worded-trail-2031-11-17` by appending the already registered date. Run the same two notebooks and three layouts, starting with the candidate on arrows and sentences and the selected notebook on the table. Count the first food after the fixed opening apple and require a different pictured food sequence. Apply the original food, reset, acknowledgement, decision and camera thresholds without adjustment. Report both the original shared-seed games and these additional trials, regardless of outcome.
