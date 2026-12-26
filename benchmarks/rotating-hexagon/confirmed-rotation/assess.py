@@ -1,6 +1,7 @@
 """Audit both running notebooks, the early rotations and final pictured scores."""
 
 import argparse
+from collections import Counter
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -99,6 +100,35 @@ def verify_player(folder, source, kit, role):
     return result
 
 
+def arrow_sequence(inputs):
+    presses = {
+        role: [
+            (frame, params["key"])
+            for frame, (tool, params) in turns.items()
+            if tool == "press_key"
+        ]
+        for role, turns in inputs.items()
+    }
+    pairs = list(zip(presses["release"], presses["trial"]))
+    first = next((i for i, (a, b) in enumerate(pairs) if a[1] != b[1]), len(pairs))
+    same = first == len(presses["release"]) == len(presses["trial"])
+    result = dict(
+        counts={r: len(p) for r, p in presses.items()},
+        common_direction_prefix=first,
+        identical_directions=same,
+    )
+    if same:
+        offsets = Counter(b[0] - a[0] for a, b in pairs)
+        result["trial_minus_release_frames"] = {
+            str(k): offsets[k] for k in sorted(offsets)
+        }
+    else:
+        result["next_press"] = {
+            r: (list(p[first]) if first < len(p) else None) for r, p in presses.items()
+        }
+    return result
+
+
 def assess(root, release, trial, kit):
     ids = read(HERE / "builds.json")
     labels = read(HERE / "scores.json")
@@ -159,6 +189,7 @@ def assess(root, release, trial, kit):
             players=results,
             first_change=first_change,
             controls=controls,
+            arrows=arrow_sequence(inputs),
             pictures=cameras,
             shared_opening=shared_opening,
             run=host["run"],

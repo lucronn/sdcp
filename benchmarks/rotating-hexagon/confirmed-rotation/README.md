@@ -17,6 +17,8 @@ These are the scores visible in the final pictures at 119.8 seconds. Each indepe
 
 On June the release reached Game Over. The trial was still playing at the time limit. On the three fresh boards the total rose from **4,375 to 4,831**. January had 20 different decisions and February had 32, but both games ended on exactly the same pixels as their respective controls. I registered a requirement for two fresh wins, a higher total and no fresh loss. One fresh win keeps this notebook experimental. [Registered thresholds](registration.md) · [Download the experimental notebook and raw cameras](https://github.com/lucronn/sdcp/releases/tag/hextris-confirmed-rotation)
 
+January gives a concrete example of a tie. Both players sent the same 92 arrows in the same order. The trial sent seven arrows 0.2 seconds earlier and three more 0.4 seconds earlier. On June the first 59 arrow directions matched. At 80.0 seconds the release went left and the trial went right. [Arrow sequence comparison](results.json)
+
 ## How early was the result visible?
 
 At the first different decision on each board, both notebooks saw the same JPEG. In all four pairs, two consecutive pictures showed the second turn complete **0.20 seconds sooner** with the trial. The table gives the time of the second confirming picture. Both pictures had to show the expected orientation and the same approaching piece. [Frame numbers, picture hashes and receipts](landings.json) · [Measurement code](landings.py)
