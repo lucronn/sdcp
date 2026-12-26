@@ -1,0 +1,249 @@
+--- a/agent.py
++++ b/agent.py
+@@ -6560,9 +6560,9 @@
+         return 'press_key', {'key': self.keys[direction]}
+
+
+ def ordered_input(controls):
+-    if re.search(r'\b(?:click|tap)\b[^.;]{0,40}\btile\b', controls):
++    if re.search(r'\b(?:click|tap)\b[^.;]{0,40}\btile\b', controls) or ordered_line_controls(controls):
+         return 'click'
+     arrows = r'(?:the )?arrow keys?'
+     motion = r'(?:slide|move|shift) (?:an? |the )?(?:numbered |adjacent )?(?:pieces?|tiles?|hole|gap|blank|empty (?:space|square|cell))\b'
+     if re.search(r'\b' + arrows + r' (?:to )?' + motion, controls) or re.search(
+@@ -6810,8 +6810,146 @@
+         return None
+     return shorten_slide_route(initial, side, adjacent, route) if board == goal else None
+
+
++def ordered_line_controls(controls):
++    """A row or column click must explicitly move all the intervening tiles."""
++    if 'row' not in controls or 'column' not in controls:
++        return False
++    if re.search(r"\b(?:cannot|never|only one|adjacent only|do not|don't)\b", controls):
++        return False
++    for clause in re.split(r'[.;]', controls):
++        if (re.search(r'\b(?:click|tap)\b', clause)
++                and re.search(r'\b(?:row (?:or|and) column|column (?:or|and) row)\b', clause)
++                and re.search(r'\b(?:hole|gap|blank|empty (?:space|square|cell))\b', clause)
++                and re.search(r'\b(?:moves?|slides?|shifts?) (?:all (?:the )?(?:intervening )?tiles|'
++                              r'every (?:intervening )?tile|as many tiles as necessary)\b', clause)):
++            return True
++    return False
++
++
++@lru_cache(maxsize=2)
++def slide_rays(side):
++    rays = []
++    for cell in range(side * side):
++        row, col = divmod(cell, side)
++        directions = []
++        for dr, dc in ((-1, 0), (0, 1), (1, 0), (0, -1)):
++            r, c = row + dr, col + dc
++            line = []
++            while 0 <= r < side and 0 <= c < side:
++                line.append(r * side + c)
++                r, c = r + dr, c + dc
++            if line:
++                directions.append(tuple(line))
++        rays.append(tuple(directions))
++    return tuple(rays)
++
++
++def line_outcomes(board, side):
++    blank = board.index(0)
++    for line in slide_rays(side)[blank]:
++        after = list(board)
++        gap = blank
++        for cell in line:
++            after[gap], after[cell] = after[cell], 0
++            yield cell, tuple(after)
++            gap = cell
++
++
++def coalesce_slides(board, moves):
++    endpoints = []
++    blank = board.index(0)
++    direction = None
++    for cell in moves:
++        step = cell - blank
++        if step == direction:
++            endpoints[-1] = cell
++        else:
++            endpoints.append(cell)
++        blank, direction = cell, step
++    return tuple(endpoints)
++
++
++@lru_cache(maxsize=2)
++def short_click_finishes(side):
++    """Each stored board has a shortest click route through its parent to the goal."""
++    goal = tuple(range(1, side * side)) + (0,)
++    finishes = {goal: (0, None, None)}
++    frontier = [goal]
++    for _ in range(5):
++        following = []
++        for board in frontier:
++            blank = board.index(0)
++            depth = finishes[board][0]
++            for _, after in line_outcomes(board, side):
++                if after not in finishes:
++                    finishes[after] = depth + 1, blank, board
++                    following.append(after)
++        frontier = following
++    return finishes
++
++
++def plan_line_clicks(board, side, clicks, budget=1400):
++    """Search in clicks. Every retained alternative has a complete legal finish."""
++    best = tuple(clicks)
++    if len(best) < 2 or budget <= 0:
++        return best
++    finishes = short_click_finishes(side)
++    # The incumbent supplies additional targets when the starting board is far
++    # from the goal. Joining any of them gives a complete, verifiable route.
++    endings = {}
++    current = board
++    for index, cell in enumerate(best):
++        endings[current] = best[index:]
++        current = next(after for pos, after in line_outcomes(current, side) if pos == cell)
++
++    units, distance = slide_walking_distances(side)
++    rows = [[units[i // side][(v-1) // side] for v in range(1, side**2)] for i in range(side**2)]
++    cols = [[units[i % side][(v-1) % side] for v in range(1, side**2)] for i in range(side**2)]
++    def estimate(state):
++        r = sum(rows[i][v-1] for i, v in enumerate(state) if v)
++        c = sum(cols[i][v-1] for i, v in enumerate(state) if v)
++        return distance[r], distance[c]
++
++    parents = {board: (0, None, None)}
++    queue = [(0, 0, board)]
++    for _ in range(budget):
++        if not queue:
++            break
++        _, steps, state = heappop(queue)
++        if parents[state][0] != steps:
++            continue
++        tail = endings.get(state)
++        if state in finishes and (tail is None or finishes[state][0] < len(tail)):
++            cell_board = state
++            tail = []
++            while finishes[cell_board][0]:
++                _, cell, cell_board = finishes[cell_board]
++                tail.append(cell)
++        if tail is not None and steps + len(tail) < len(best):
++            prefix = []
++            node = state
++            while node != board:
++                _, node, end = parents[node]
++                prefix.append(end)
++            best = (*reversed(prefix), *tail)
++        if state in finishes:
++            continue
++        for end, after in line_outcomes(state, side):
++            length = steps + 1
++            if after in parents and parents[after][0] <= length:
++                continue
++            row_moves, column_moves = estimate(after)
++            # One click changes only one axis, by at most side-1 single slides.
++            lower = (row_moves + side-2) // (side-1) + (column_moves + side-2) // (side-1)
++            if length + lower >= len(best):
++                continue
++            parents[after] = length, state, end
++            heappush(queue, (length + row_moves + column_moves, length, after))
++    return best
++
++
+ class TileArrowDirection:
+     """Learn whether an arrow moves the gap or the numbered tile."""
+     def __init__(self):
+         self.sense = None
+@@ -6872,9 +7010,11 @@
+         return None if self.sense else ('skip', {})
+
+
+ class OrderedPuzzle:
+-    def __init__(self, keyboard=False):
++    def __init__(self, keyboard=False, line_clicks=False):
++        self.line_clicks = line_clicks
++        self.unexpected = None
+         self.arrows = TileArrowDirection() if keyboard else None
+         self.grid = self.expected = self.before = None
+         self.moves = deque()
+         self.recognized_tiles = {}
+@@ -6897,39 +7037,58 @@
+         if board is None:
+             readings = [(grid, values) for grid in ordered_grids(image)
+                         if (values := ordered_board(image, grid, self.read_number)) is not None]
+             if not readings:
++                self.unexpected = None
+                 return 'skip', {}
+             grid, board = readings[0]
+             # Antialiasing can shift measured centers by a pixel across palette
+             # masks. Accept them only when the cells and their readings agree.
+             for other, values in readings[1:]:
+                 if values != board or any(abs(a-b) > 2 for a,b in zip(grid[0]+grid[1], other[0]+other[1])):
++                    self.unexpected = None
+                     return 'skip', {}
+             if grid != self.grid:
+-                self.expected = self.before = None
++                self.unexpected = self.expected = self.before = None
+                 if self.arrows:
+                     self.arrows = TileArrowDirection()
+             self.grid = grid
+         if self.arrows and self.arrows.sense is None:
+             probe = self.arrows.calibrate(board, len(self.grid[0]), obs.frame)
+             if probe is not None:
+                 return probe
+         if board == self.before and not (obs.last_action or {}).get('dropped'):
++            self.unexpected = None
+             return 'skip', {}
++        if self.line_clicks and self.expected is not None and board not in (self.expected, self.before):
++            if self.unexpected != board:
++                self.unexpected = board
++                return 'skip', {}
++        self.unexpected = None
+         if board != self.expected:
+-            self.moves = deque(ordered_route(board, len(self.grid[0])) or ())
++            side = len(self.grid[0])
++            moves = ordered_route(board, side) or ()
++            self.moves = deque(coalesce_slides(board, moves) if self.line_clicks else moves)
++        if self.line_clicks and self.moves:
++            # Use the newly confirmed board as a fresh search origin. A valid
++            # remaining route stays available even when the search budget ends.
++            self.moves = deque(plan_line_clicks(board, len(self.grid[0]), self.moves))
+         if not self.moves:
+             self.before = self.expected = None
+             return 'skip', {}
+         tile = self.moves.popleft()
+         blank = board.index(0)
+         side = len(self.grid[0])
+-        if abs(tile//side - blank//side) + abs(tile%side - blank%side) != 1:
++        if self.line_clicks:
++            following = next((after for end, after in line_outcomes(board, side) if end == tile), None)
++        elif abs(tile//side - blank//side) + abs(tile%side - blank%side) == 1:
++            following = list(board)
++            following[tile], following[blank] = following[blank], following[tile]
++        else:
++            following = None
++        if following is None:
+             self.expected = self.before = None
+             return 'skip', {}
+-        following = list(board)
+-        following[tile], following[blank] = following[blank], following[tile]
+         self.before, self.expected = board, tuple(following)
+         if self.arrows:
+             return self.arrows.press((tile - blank) * self.arrows.sense, side)
+         x, y = self.grid[0][tile%side], self.grid[1][tile//side]
+@@ -7048,9 +7207,10 @@
+         key, direct = round_binding(controls)
+         self.opening = ('press_key', key) if key else documented_start(controls)
+         self.guarded_start = key if not direct else None
+         self.puzzle_rule = pointer_rule(controls,goal)
+-        self.ordered = (OrderedPuzzle(keyboard=ordered_input(controls) == "arrows")
++        self.ordered = (OrderedPuzzle(keyboard=ordered_input(controls) == "arrows",
++                                      line_clicks=ordered_line_controls(controls))
+                         if ordered_rule(controls, goal) else None)
+         self.merge_keys = sliding_keys(controls, goal)
+         self.keys = self.merge_keys or direction_keys(controls)
+         from crate_puzzle import crate_rule

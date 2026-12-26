@@ -20,7 +20,7 @@ CLICK = "Click on a tile to slide it towards the hole."
 GOAL = "Slide the tiles into numerical order from the top left, with the hole in the bottom right corner."
 
 
-def prepare(root, upstream, sdk, side, preference, reference=False):
+def prepare(root, upstream, sdk, side, preference, reference=False, *, seed=None):
     kit = root / "kit"
     assets = kit / "assets"
     assets.mkdir(parents=True)
@@ -31,7 +31,7 @@ def prepare(root, upstream, sdk, side, preference, reference=False):
         assert sha256(original).hexdigest() == expected
         if suffix == "html":
             start = (":" + ",".join(map(str, [*range(1, side**2), 0])) if reference
-                     else "%23" + str(SEEDS[side]))
+                     else "%23" + str(SEEDS[side] if seed is None else seed))
             settings = (f'<script>history.replaceState(null, "", "#{side}x{side}{start}");</script>\n'
                         + (f'<script type="text/plain" class="preferences">arrow-semantics={preference}\n</script>\n'
                            if preference != "click" else ""))
