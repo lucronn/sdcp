@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Recognizing a maze after the wall appears
+
+A yellow animation covered one wall in the first picture of floor 4. Six tenths of a second later, the brick was visible. On the next visit, the selected notebook treated it as a different room. The trial recognized the room, turned up, and collected two nutrients the selected player missed. [Watch the two actual turns](media/practice-demos/maze-uncovered-wall/remember-the-wall.mp4)
+
+The trial reached **32 points at 90.8 seconds**. The selected player reached 32 at **179.8 seconds**. Both topped out at 32 on floor 4 over the four-minute Ubuntu game, so I kept the current notebook. All **2,398 decisions** replayed from their original camera pictures. [Scores and download commands](benchmarks/maze-reserves/uncovered-wall/) · [Native game](https://github.com/lucronn/sdcp/actions/runs/51955677734) · [Issue 268](https://github.com/lucronn/sdcp/issues/268)
+
 ## Two complete replays in less space
 
 The second player’s 38.7 MB recording took **4.3 MB** to store alongside the first. Both complete Mac cameras and their index took **47.2 MB**, down from **81.5 MB**. The downloaded difference reconstructed the original recording byte for byte. [Watch the two players and the restored picture](media/practice-demos/paired-camera-storage/two-replays.mp4)

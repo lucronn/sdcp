@@ -30,6 +30,7 @@ jobs:
         with:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
+            /site/fonts/*.ttf
             /benchmarks/**/*.py
             /benchmarks/submission-output/public-roster/hosted-linux/inputs.json
             /benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
@@ -57,6 +58,11 @@ jobs:
         run: |
           python "$STUDY/score.py" "$RUNNER_TEMP/maze" "$CASE"
           python "$SHORT/archives.py" "$RUNNER_TEMP/maze/evidence/pair" "ubuntu-$CASE" "$RUNNER_TEMP/for-release" --release maze-uncovered-wall-trial
+      - name: Render the verified pictures from the public downloads
+        if: inputs.phase == 'replay'
+        run: |
+          if ! command -v ffmpeg >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y ffmpeg; fi
+          python "$STUDY/film.py" "$RUNNER_TEMP/maze" "$RUNNER_TEMP/maze/evidence/remember-the-wall.mp4"
       - uses: actions/upload-artifact@v6
         if: always()
         with:
@@ -67,6 +73,7 @@ jobs:
             ${{ runner.temp }}/maze/evidence/operations.json
             ${{ runner.temp }}/maze/evidence/environment.json
             ${{ runner.temp }}/maze/evidence/ubuntu-stock.tar.gz
+            ${{ runner.temp }}/maze/evidence/remember-the-wall.mp4
             ${{ runner.temp }}/maze/evidence/*.log
             ${{ runner.temp }}/for-release/*.json
       - uses: actions/upload-artifact@v6
