@@ -1,0 +1,139 @@
+--- a/agent.py
++++ b/agent.py
+@@ -6559,11 +6559,22 @@
+         self.motion = SlideInMotion.watch(image, self.geometry, board, direction, obs)
+         return 'press_key', {'key': self.keys[direction]}
+
+
++def ordered_input(controls):
++    if re.search(r'\b(?:click|tap)\b[^.;]{0,40}\btile\b', controls):
++        return 'click'
++    arrows = r'(?:the )?arrow keys?'
++    motion = r'(?:slide|move|shift) (?:an? |the )?(?:numbered |adjacent )?(?:pieces?|tiles?|hole|gap|blank|empty (?:space|square|cell))\b'
++    if re.search(r'\b' + arrows + r' (?:to )?' + motion, controls) or re.search(
++            r'\b' + motion + r' (?:with|using) ' + arrows + r'\b', controls):
++        return 'arrows'
++    return None
++
++
+ def ordered_rule(controls, goal):
+     text = controls + ' ' + goal
+-    return bool(re.search(r'\b(?:click|tap)\b[^.;]{0,40}\btile\b', controls)
++    return bool(ordered_input(controls)
+                 and re.search(r'\bslid(?:e|ing)\b', text)
+                 and re.search(r'\b(?:numerical|numeric|ascending|number) order\b', goal)
+                 and re.search(r'\b(?:hole|gap|blank|empty (?:space|square|cell))\b', text)
+                 and re.search(r'\b(?:bottom|lower)[ -]right\b', goal)
+@@ -6799,10 +6810,72 @@
+         return None
+     return shorten_slide_route(initial, side, adjacent, route) if board == goal else None
+
+
++class TileArrowDirection:
++    """Learn whether an arrow moves the gap or the numbered tile."""
++    def __init__(self):
++        self.sense = None
++        self.before = None
++        self.probes = []
++        self.first_frame = None
++
++    @staticmethod
++    def press(offset, side):
++        key = {1: 'ArrowRight', -1: 'ArrowLeft', side: 'ArrowDown', -side: 'ArrowUp'}[offset]
++        return 'press_key', {'key': key}
++
++    @staticmethod
++    def neighbors(board, side):
++        blank = board.index(0)
++        return {cell - blank for cell in range(len(board))
++                if abs(cell // side - blank // side) + abs(cell % side - blank % side) == 1}
++
++    def calibrate(self, board, side, frame):
++        if self.before is None:
++            route = ordered_route(board, side)
++            if not route:
++                return 'skip', {}
++            offsets = self.neighbors(board, side)
++            desired = route[0] - board.index(0)
++            # On an interior axis either convention produces visible evidence.
++            first = next((d for d in (desired, 1, side) if d in offsets and -d in offsets), desired)
++            self.before = board
++            self.first_frame = frame
++            self.probes = [first]
++            return self.press(first, side)
++
++        if board == self.before:
++            if len(self.probes) == 1 and frame - self.first_frame >= 8:
++                first = self.probes[0]
++                offsets = self.neighbors(board, side)
++                if -first not in offsets:
++                    # A corner can swallow the first arrow. Probe the other axis
++                    # so even a late first move still identifies the correct key.
++                    other = next(d for d in offsets if abs(d) != abs(first))
++                    self.probes.append(-other)
++                    return self.press(-other, side)
++            return 'skip', {}
++
++        blank = self.before.index(0)
++        moved = board.index(0)
++        offset = moved - blank
++        if offset in self.neighbors(self.before, side):
++            swapped = list(self.before)
++            swapped[blank], swapped[moved] = swapped[moved], swapped[blank]
++            if tuple(swapped) == board:
++                for probe in self.probes:
++                    if abs(probe) == abs(offset):
++                        self.sense = 1 if probe == offset else -1
++                        break
++        self.before = None
++        self.probes.clear()
++        return None if self.sense else ('skip', {})
++
++
+ class OrderedPuzzle:
+-    def __init__(self):
++    def __init__(self, keyboard=False):
++        self.arrows = TileArrowDirection() if keyboard else None
+         self.grid = self.expected = self.before = None
+         self.moves = deque()
+         self.recognized_tiles = {}
+
+@@ -6833,9 +6906,15 @@
+                 if values != board or any(abs(a-b) > 2 for a,b in zip(grid[0]+grid[1], other[0]+other[1])):
+                     return 'skip', {}
+             if grid != self.grid:
+                 self.expected = self.before = None
++                if self.arrows:
++                    self.arrows = TileArrowDirection()
+             self.grid = grid
++        if self.arrows and self.arrows.sense is None:
++            probe = self.arrows.calibrate(board, len(self.grid[0]), obs.frame)
++            if probe is not None:
++                return probe
+         if board == self.before and not (obs.last_action or {}).get('dropped'):
+             return 'skip', {}
+         if board != self.expected:
+             self.moves = deque(ordered_route(board, len(self.grid[0])) or ())
+@@ -6850,8 +6929,10 @@
+             return 'skip', {}
+         following = list(board)
+         following[tile], following[blank] = following[blank], following[tile]
+         self.before, self.expected = board, tuple(following)
++        if self.arrows:
++            return self.arrows.press((tile - blank) * self.arrows.sense, side)
+         x, y = self.grid[0][tile%side], self.grid[1][tile//side]
+         return 'click', {'x': round(x * obs.info['width'] / image.width),
+                          'y': round(y * obs.info['height'] / image.height)}
+
+@@ -6967,9 +7048,10 @@
+         key, direct = round_binding(controls)
+         self.opening = ('press_key', key) if key else documented_start(controls)
+         self.guarded_start = key if not direct else None
+         self.puzzle_rule = pointer_rule(controls,goal)
+-        self.ordered = OrderedPuzzle() if ordered_rule(controls, goal) else None
++        self.ordered = (OrderedPuzzle(keyboard=ordered_input(controls) == "arrows")
++                        if ordered_rule(controls, goal) else None)
+         self.merge_keys = sliding_keys(controls, goal)
+         self.keys = self.merge_keys or direction_keys(controls)
+         from crate_puzzle import crate_rule
+         self.crate_keys = self.keys if self.keys and crate_rule(controls, goal) else ()

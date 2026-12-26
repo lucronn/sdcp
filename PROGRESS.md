@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Which way does the empty square move?
+
+I gave both notebooks the same keyboard instructions. The previous download made **zero moves in four games**. The new one solved **all four**. On the 4×4 puzzle, its first Up press moved the empty square down in one game and up in the other. It read the result and used that setting for the rest of the game. [Watch the two settings](media/practice-demos/tile-arrow-direction/opposite-arrows.mp4)
+
+The 3×3 games took **10.4 and 10.8 seconds**. The 4×4 games took **24.8 and 24.0 seconds**. In the mouse control both notebooks solved the puzzle in 10.8 seconds and issued the same 149 actions. Three camera pictures differed by 41–44 pixels each. That missed my exact-picture check, so this is an experimental download. [Game records](benchmarks/numbered-tiles/arrow-direction/) · [Trial notebook and original cameras](https://github.com/lucronn/sdcp/releases/tag/numbered-tile-arrow-direction)
+
 ## When Snake’s controls change between games
 
 Each notebook stayed running for three 30-second games. Both collected **9 apples** using arrows. I switched to letter keys for game two and reassigned all four in game three. The previous download collected **zero apples in both**. The new download collected **12, then 8**. [Watch both downloads](media/practice-demos/snake-episode-key-selection/keys-between-games.mp4)
