@@ -35,11 +35,11 @@ def save(path, value):
     path.write_text(json.dumps(value, indent=2) + "\n")
 
 
-def stage(root):
-    package = read(PREPARED / "package.json")
-    entry = read(PREPARED / "selected-entry.json")
-    host = read(HERE / "hosted.json")
-    bins = read(HERE / "readers.json")
+def stage(root, *, study=HERE):
+    package = read(study.parent / "package.json")
+    entry = read(study.parent / "selected-entry.json")
+    host = read(study / "hosted.json")
+    bins = read(study / "readers.json")
     if not (
         host["release_notebook"] == entry["notebook"] == package["notebook"]
         and host["returned_sha256"] == bins["returned_notebook"]
@@ -78,12 +78,12 @@ def loaded_helpers(source, expected):
     return result
 
 
-def replay(root, evidence, selected, returned, bins):
+def replay(root, evidence, selected, returned, bins, *, study=HERE, cases=CASES):
     if (platform.system(), platform.machine()) != ("Linux", "x86_64"):
         raise RuntimeError("Use native Linux x86-64 for the Kaggle binaries")
     cache = root / "cache"
     cache.mkdir()
-    assets = read(PREPARED / "archives.json")["files"]
+    assets = read(study.parent / "archives.json")["files"]
     (archive_name,) = bins["asset"]
     archive = require_asset(cache, bins["release"], archive_name, bins["asset"])
     source = returned / "installed"
@@ -98,7 +98,7 @@ def replay(root, evidence, selected, returned, bins):
     camera_turns = run_path(str(BENCH / "unfamiliar-paddle/camera_replay.py"))["camera_turns"]
     before = loaded_helpers(source, bins["helpers"])
     results = {}
-    for case in CASES:
+    for case in cases:
         archive = require_asset(cache, bins["release"], f"ubuntu-{case}.tar.gz", assets)
         folder = root / case
         with tarfile.open(archive) as tar:
@@ -106,7 +106,7 @@ def replay(root, evidence, selected, returned, bins):
         game = folder / f"{case}-trial/game"
         if (
             read(game / "notebook/listening.json")["notebook_sha256"]
-            != read(HERE / "hosted.json")["release_notebook"]
+            != read(study / "hosted.json")["release_notebook"]
         ):
             raise ValueError("The original organizer loaded another release")
         server._agent = server._load_agent(source)
