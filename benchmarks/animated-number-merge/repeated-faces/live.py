@@ -15,8 +15,8 @@ from play import DATE, install, read
 from score_game import measure
 
 
-def play(root, role, seed, package, kit, assets):
-    study = KEYS/"sentences" if role=="previous" else HERE
+def play(root, role, seed, package, kit, assets, *, trial_study=HERE, seed_prefix="merge-faces-"):
+    study = KEYS/"sentences" if role=="previous" else trial_study
     pin = read(study/"release.json")["notebook"]
     book = package/"sdcp-contest.ipynb"
     assert sha256(book.read_bytes()).hexdigest() == pin
@@ -30,7 +30,7 @@ def play(root, role, seed, package, kit, assets):
     camera = target/"game"
     with (target/"game.log").open("w") as log:
         subprocess.run([sys.executable, BENCH/"unfamiliar-paddle/play.py",modules,target/"kit",book,camera,game,
-                        "--minutes",".5","--day",DATE,"--seed-salt","merge-faces-"+seed],
+                        "--minutes",".5","--day",DATE,"--seed-salt",seed_prefix+seed],
                        stdout=log,stderr=subprocess.STDOUT,check=True)
     dest = root/"evidence"/name
     dest.mkdir(parents=True)
