@@ -4,6 +4,7 @@ import json
 import subprocess
 from contextlib import closing, contextmanager
 from hashlib import sha256
+from camera_seek import MAX_JPEG, read_range, read_table
 
 
 @contextmanager
@@ -22,34 +23,62 @@ def writer(path):
             raise RuntimeError("Could not finish the JPEG stream")
 
 
+def extent(row, previous):
+    size, frame = row["image_bytes"], row["frame"]
+    if type(size) is not int or not 0 < size <= MAX_JPEG or type(frame) is not int or frame <= previous:
+        raise ValueError("Invalid camera ledger order or length")
+    return size, frame
+
+
+def check_picture(raw, row):
+    if (len(raw) != row["image_bytes"] or not raw.startswith(b"\xff\xd8")
+            or sha256(raw).hexdigest() != row["image_sha256"]):
+        raise ValueError(f"Decision JPEG differs at frame {row['frame']}")
+
+
 def frames(stream_path, rows):
+    with stream_path.open("rb") as stream:
+        read_table(stream)
     previous = -1
     with subprocess.Popen(
         ["zstd", "-qdc", str(stream_path)], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL
     ) as decoder:
         with decoder.stdout as source:
             for row in rows:
-                size, frame = row["image_bytes"], row["frame"]
-                if (
-                    type(size) is not int
-                    or not 0 < size <= 8 * 1024 * 1024
-                    or type(frame) is not int
-                    or frame <= previous
-                ):
-                    raise ValueError("Invalid camera ledger order or length")
+                size, frame = extent(row, previous)
                 raw = source.read(size)
-                if (
-                    len(raw) != size
-                    or not raw.startswith(b"\xff\xd8")
-                    or sha256(raw).hexdigest() != row["image_sha256"]
-                ):
-                    raise ValueError(f"Decision JPEG differs at frame {frame}")
+                check_picture(raw, row)
                 previous = frame
                 yield row, raw
             if previous == -1 or source.read(1):
                 raise ValueError("Empty ledger or extra camera data")
         if decoder.wait():
             raise ValueError("Incomplete compressed camera stream")
+
+
+def frame_at(stream_path, rows, wanted):
+    with stream_path.open("rb") as source:
+        table = read_table(source)
+        if table is not None:
+            offset, previous, selected = 0, -1, None
+            for row in rows:
+                size, previous = extent(row, previous)
+                if previous == wanted:
+                    selected = offset, row
+                offset += size
+            if offset != sum(raw for _, raw in table):
+                raise ValueError("Camera ledger length differs from index")
+            if selected is not None:
+                start, row = selected
+                raw = read_range(source, table, start, row["image_bytes"])
+                check_picture(raw, row)
+                return row, raw
+        else:
+            with closing(frames(stream_path, rows)) as pictures:
+                for row, raw in pictures:
+                    if row["frame"] == wanted:
+                        return row, raw
+    raise ValueError("That frame was not a delivered decision")
 
 
 def verify(stream_path, ledger):
@@ -74,14 +103,11 @@ if __name__ == "__main__":
     parser.add_argument("output", type=Path)
     args = parser.parse_args()
     plain = args.folder / "turns.jsonl"
-    with (
-        plain.open() if plain.exists() else gzip.open(args.folder / "turns.jsonl.gz", "rt")
-    ) as log, closing(frames(args.folder / "decisions.zst", map(json.loads, log))) as pictures:
-        for row, raw in pictures:
-            if row["frame"] == args.frame:
-                with args.output.open("xb") as output:
-                    output.write(raw)
-                print(args.output, row["image_sha256"])
-                break
-        else:
-            parser.error("That frame was not a delivered decision")
+    try:
+        with (plain.open() if plain.exists() else gzip.open(args.folder / "turns.jsonl.gz", "rt")) as log:
+            row, raw = frame_at(args.folder / "decisions.zst", map(json.loads, log), args.frame)
+    except ValueError as error:
+        parser.error(str(error))
+    with args.output.open("xb") as output:
+        output.write(raw)
+    print(args.output, row["image_sha256"])

@@ -1,0 +1,9 @@
+# Go straight to a recorded contest turn
+
+The last battery decision came 191.6 seconds into the maze. The existing frame command decompresses the recording from the beginning and checks all earlier decision pictures before showing that turn.
+
+Keep the selected notebook and the organizer unchanged. Compare the released 100- and 200-second Mac camera streams from [the visible-charge study](../../../../maze-reserves/visible-charge/mac-archives.json) with independent Zstandard frames targeting 32 MiB of original JPEGs per block. Include the seek table in the reported size. Verify all 499 and 999 camera frames with their original ledger hashes. Check the first and last decision of each block and both ends of each game.
+
+On Mac and native Ubuntu, use each game's decision at 90% of the ordered ledger (one-based, rounded up). Warm each command once, then run four pairs in alternating order in fresh processes on that host. Measure wall time through completion of the same frame CLI, including ledger parsing, extraction, digest verification and writing a new output JPEG. The old-format control uses the original frozen command. Verify each output outside the timer as well. Require at least **3× faster** median extraction on both games and hosts, and at most **15% more camera bytes** on either game. Keep every sample.
+
+Exercise the writer during a fresh 30-second Blarglike game with the selected notebook, the regular practice recorder, a 4-frame decision grid and the published November 12 board. Verify all 149 receipts and original picture hashes, including a direct read in the final block. Check the earlier archive through the updated command too. Switch the normal recorder only after the comparison and live clock pass. [Zstandard seekable format](https://github.com/facebook/zstd/blob/dev/contrib/seekable_format/zstd_seekable_compression_format.md)

@@ -18,7 +18,8 @@ def digest(path):
         return file_digest(data, "sha256").hexdigest()
 
 
-def play(role, package, kit, output, *, pins=None, board_date=date(2033, 10, 17), seconds=600):
+def play(role, package, kit, output, *, pins=None, board_date=date(2033, 10, 17), seconds=600,
+         camera_writer=writer):
     if pins is None:
         pins = json.loads((HERE.parent / ("release.json" if role == "parent" else "package.json")).read_bytes())
     notebook = package / "sdcp-contest.ipynb"
@@ -36,7 +37,7 @@ def play(role, package, kit, output, *, pins=None, board_date=date(2033, 10, 17)
     if output.exists():
         raise FileExistsError(output)
     record = Observations.record
-    with official_dataset(kit) as official, writer(part) as stream:
+    with official_dataset(kit) as official, camera_writer(part) as stream:
         def capture(self, log, packet, reply, elapsed_ms):
             record(self, log, packet, reply, elapsed_ms)
             stream.write(packet["image"])
