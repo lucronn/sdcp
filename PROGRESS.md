@@ -6,6 +6,8 @@
 
 My maze player walked past a battery twice. The revised player took the first one and its charge went **from 10 to 15**. To replay the second mistake I switched on only the last-charge rule. After 957 matching moves, it turned right with one charge left, picked up the battery, and made it to floor 12. [Watch both pickups](media/practice-demos/maze-visible-charge/two-batteries.mp4)
 
+The previous player finished the matched 200-second game at **154 points**. The last-charge rule scored **192**. All 958 pictures through the different arrow matched byte for byte. [See both landings and scores](benchmarks/maze-reserves/visible-charge/short-pair.json)
+
 The organizer acknowledged each arrow. The charge increase appeared 0.4 seconds later in both games. All 499 and 999 decisions replayed from the original Mac pictures. [Camera, notebook and receipts](benchmarks/maze-reserves/visible-charge/) · [Paired Ubuntu runs](https://github.com/lucronn/sdcp/actions/runs/51931541771) · [Issue 260](https://github.com/lucronn/sdcp/issues/260)
 
 ## Remembering an empty staircase
