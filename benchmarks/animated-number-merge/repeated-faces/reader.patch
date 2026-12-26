@@ -1,0 +1,87 @@
+--- a/agent.py
++++ b/agent.py
+@@ -6295,7 +6295,21 @@
+     return number_match(label_shape(mask.crop(box)), round((r - l) / (b - t), 2), side)
+ 
+ 
+-def sliding_board(image, geometry):
++def read_printed_number(cell, side, recognized_tiles, max_bytes):
++    if cell.mode != 'RGB' or cell.width * cell.height * 3 > max_bytes:
++        return slide_number(cell, side)
++    key = (side, cell.size, cell.tobytes())
++    value = recognized_tiles.get(key)
++    if value is None:
++        value = slide_number(cell, side)
++        if value is not None:
++            if len(recognized_tiles) == 64:
++                del recognized_tiles[next(iter(recognized_tiles))]
++            recognized_tiles[key] = value
++    return value
++
++
++def sliding_board(image, geometry, read_number=slide_number):
+     x, y, dx, dy, size = geometry
+     if (x - dx / 2 < 0 or y - size / 2 < 0 or x + 3 * dx + size / 2 >= image.width
+             or y + 3 * dy + size / 2 >= image.height):
+@@ -6309,11 +6323,11 @@
+             face = image.getpixel((round(a - size * .36), round(b - size * .3)))
+             borders += max(abs(i - j) for i, j in zip(gutter, face)) >= 9
+             box = tuple(round(v) for v in (a - size * .46, b - size * .42, a + size * .46, b + size * .42))
+-            power = slide_number(image.crop(box))
++            power = read_number(image.crop(box))
+             if power is None:
+                 # A long label can reach close to the edge of a tile.
+                 wider = (round(a - size * .49), box[1], round(a + size * .49), box[3])
+-                power = slide_number(image.crop(wider))
++                power = read_number(image.crop(wider))
+             if power is None:
+                 return None
+             board.append(power)
+@@ -6487,21 +6501,25 @@
+ class SlidingPuzzle:
+     def __init__(self, keys):
+         self.keys = keys
++        self.recognized_tiles = {}
+         self.geometry = self.last_board = None
+         self.confirmed_geometry = self.pending_recovery = None
+         self.last_press = -1.
+         self.motion = self.settling = None
+ 
++    def read_number(self, cell):
++        return read_printed_number(cell, 0, self.recognized_tiles, 16384)
++
+     def observed_board(self, image, now):
+         if self.geometry:
+-            board = sliding_board(image, self.geometry)
++            board = sliding_board(image, self.geometry, self.read_number)
+         else:
+             board = None
+         if board is None:
+             self.geometry = sliding_geometry(image)
+-            board = sliding_board(image, self.geometry) if self.geometry else None
++            board = sliding_board(image, self.geometry, self.read_number) if self.geometry else None
+         if board is None and self.confirmed_geometry and self.geometry != self.confirmed_geometry:
+-            board = sliding_board(image, self.confirmed_geometry)
++            board = sliding_board(image, self.confirmed_geometry, self.read_number)
+             if board is not None:
+                 previous = self.pending_recovery
+                 self.pending_recovery = (board, now)
+@@ -6805,17 +6823,7 @@
+         self.recognized_tiles = {}
+ 
+     def read_number(self, cell, side):
+-        if cell.mode != 'RGB' or cell.width * cell.height * 3 > 8192:
+-            return slide_number(cell, side)
+-        key = (side, cell.size, cell.tobytes())
+-        value = self.recognized_tiles.get(key)
+-        if value is None:
+-            value = slide_number(cell, side)
+-            if value is not None:
+-                if len(self.recognized_tiles) == 64:
+-                    del self.recognized_tiles[next(iter(self.recognized_tiles))]
+-                self.recognized_tiles[key] = value
+-        return value
++        return read_printed_number(cell, side, self.recognized_tiles, 8192)
+ 
+     def decide(self, image, obs):
+         board = ordered_board(image, self.grid, self.read_number) if self.grid else None
