@@ -1,0 +1,111 @@
+--- a/agent.py
++++ b/agent.py
+@@ -2923,10 +2923,17 @@
+         self.targets = {}
+         self.crossings = deque(maxlen=24)
+         self.target = None
++        self.reset_pursuit()
++
++    def reset_pursuit(self):
++        self.pursuit_left = None
++        self.pursuit_nutrients = None
++        self.taking_pickup_step = False
+
+     def reset_chain(self):
+         self.crossings.clear()
+         self.target = None
++        self.reset_pursuit()
+
+     @staticmethod
+     def opening_key(opening):
+@@ -2935,6 +2942,7 @@
+
+     def enter(self, opening):
+         self.target = self.targets.get(self.opening_key(opening))
++        self.reset_pursuit()
+
+     def complete_room(self, opening, gain):
+         self.crossings.append((self.opening_key(opening), gain))
+@@ -2971,7 +2979,39 @@
+                 break
+             target = required
+
+-    def route(self, cells, player, stairs, charge, proposed, headings):
++    def pickup_approach(self, cells, player, stairs, charge, proposed, fallback, nutrients):
++        """Keep one short approach when the reserve would leave immediately below target."""
++        if self.pursuit_left == 0 or type(nutrients) is not int:
++            return fallback
++        starting = self.pursuit_left is None
++        if starting:
++            if proposed == fallback or adjacent_stair_arrow(player, stairs) != fallback:
++                return fallback
++        elif nutrients != self.pursuit_nutrients:
++            self.pursuit_left = 0
++            return fallback
++
++        ground = list(cells)
++        ground[stairs] = '#'
++        paths = dungeon_routes(ground, player)
++        pickups = [(dist, tile, key) for tile, (dist, key) in paths.items()
++                   if cells[tile] == 'f' and dist <= 5]
++        if pickups:
++            distance, flower, key = min(pickups)
++            return_path = dungeon_routes(cells, stairs).get(flower)
++            if return_path and distance + return_path[0] < charge and (not starting or key == proposed):
++                if starting:
++                    self.pursuit_nutrients = nutrients
++                    self.pursuit_left = 5
++                self.pursuit_left -= 1
++                self.taking_pickup_step = True
++                return key
++        if not starting:
++            self.pursuit_left = 0
++        return fallback
++
++    def route(self, cells, player, stairs, charge, proposed, headings, nutrients=None):
++        self.taking_pickup_step = False
+         target = self.target
+         if target is None or not 0 < charge <= 50 or proposed not in DUNGEON_KEYS:
+             return None
+@@ -2982,15 +3022,20 @@
+         neighbors = dungeon_passages(walls)[player]
+         adjacent = next((key for cell, key in neighbors if cells[cell] == 'f'), None)
+         if adjacent:
++            if self.pursuit_left is not None:
++                self.pursuit_left = 0
+             return adjacent
+         budget, first, recharge = dungeon_charge_plan(walls, batteries, player, stairs, charge)
+         if budget < target:
+             harvest = rescue_flower(cells, player, stairs, charge, headings, minimum_chance=.35)
+-            if harvest:
+-                return harvest
+-            if first is None:
+-                return recharge or proposed
+-            return equal_charge_flower(cells, player, stairs, charge, batteries, walls, first)
++            if harvest or first is None:
++                if self.pursuit_left is not None:
++                    self.pursuit_left = 0
++                return harvest or recharge or proposed
++            fallback = equal_charge_flower(cells, player, stairs, charge, batteries, walls, first)
++            return self.pickup_approach(cells, player, stairs, charge, proposed, fallback, nutrients)
++        if self.pursuit_left is not None:
++            self.pursuit_left = 0
+         dest = next((cell for cell, key in neighbors if key == proposed), player)
+         pickup = dest in batteries
+         after = min(49, charge + 5) if pickup else charge - 1
+@@ -3810,12 +3855,13 @@
+                     key = bank_adjacent_stairs(cells, player, stairs, charge, key)
+             elif not self.use_charge_route and 2 <= charge <= 3 and food >= floor:
+                 key = bank_retry_stairs(pictured_cells, player, stairs, charge, key)
+-        budget_move = self.room_memory.reserves.route(cells, player, stairs, charge, key, self.chase.heading)
++        budget_move = self.room_memory.reserves.route(cells, player, stairs, charge, key, self.chase.heading, food)
+         redirected = budget_move is not None and budget_move != key
+         key = budget_move or key
+         recalled = self.flower_visits.route(cells, player, stairs, charge, self.room_memory.recall_target, key)
+         crossing_key = self.room_memory.crossings.key()
+-        corridor_allowed = not redirected and recalled is None and (crossing_key is None or crossing_key == key)
++        corridor_allowed = (not redirected and not self.room_memory.reserves.taking_pickup_step
++                            and recalled is None and (crossing_key is None or crossing_key == key))
+         key = crossing_key or recalled or key
+         finish_key = deadline_stair_step(getattr(obs, 'info', None) or {}, pictured_cells, player, stairs, hud, key)
+         if finish_key != key:

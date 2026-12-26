@@ -1,0 +1,106 @@
+name: Test the pickup before a short crossing
+on:
+  workflow_dispatch:
+    inputs:
+      phase:
+        description: Registered experiment
+        type: choice
+        options: [primary, qualification, stock, replay-primary]
+        default: primary
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      matrix:
+        case: ${{ fromJSON(inputs.phase == 'qualification' && '["control","nov21","nov22"]' || inputs.phase == 'stock' && '["stock"]' || inputs.phase == 'replay-primary' && '["mac","ubuntu"]' || '["diagnostic"]') }}
+    env:
+      STUDY: benchmarks/maze-reserves/short-crossing
+      QUAL: benchmarks/maze-flower-approach/shared-arrow/pictured-landings/qualification
+      CASE: ${{ matrix.case }}
+      PHASE: ${{ inputs.phase }}
+      GH_TOKEN: ${{ github.token }}
+      GGA_PER_GAME_CAP_S: "900"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /benchmarks/**/*.py
+            /benchmarks/submission-output/public-roster/hosted-linux/inputs.json
+            /benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
+            /benchmarks/maze-reserves/visible-charge/last-point/reduced-camera/*.json
+            /benchmarks/maze-reserves/repeated-walk/archives.json
+            /benchmarks/maze-reserves/short-crossing/*.json
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install the pinned organizer environment
+        run: |
+          python -m pip install -r benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
+          if ! pkg-config --exists libjpeg; then sudo apt-get install -y libjpeg-dev; fi
+          if [ "$PHASE" != replay-primary ]; then python -m playwright install chromium; fi
+      - name: Run the registered clock
+        if: inputs.phase != 'replay-primary'
+        run: |
+          if [ "$PHASE" = primary ]; then
+            python -u "$STUDY/primary.py" "$RUNNER_TEMP/maze"
+          else
+            python -u "$QUAL/native.py" run "$RUNNER_TEMP/maze" "$CASE" --study "$STUDY/study.json"
+          fi
+      - name: Reproduce the public cameras and receipts
+        if: inputs.phase == 'replay-primary'
+        run: python "$STUDY/restore.py" "$CASE" diagnostic "$RUNNER_TEMP/assets" "$RUNNER_TEMP/maze"
+      - name: Reconcile and retain the first games
+        if: inputs.phase == 'primary' || inputs.phase == 'qualification'
+        run: |
+          python "$STUDY/score.py" "$RUNNER_TEMP/maze" "$CASE"
+          python "$STUDY/archives.py" "$RUNNER_TEMP/maze/evidence/pair" "ubuntu-$CASE" "$RUNNER_TEMP/permanent"
+      - name: Retain stock qualification
+        if: inputs.phase == 'stock'
+        run: |
+          mkdir "$RUNNER_TEMP/permanent"
+          cp "$RUNNER_TEMP/maze/evidence/ubuntu-stock.tar.gz" "$RUNNER_TEMP/permanent/"
+      - uses: actions/upload-artifact@v6
+        with:
+          name: crossing-score-${{ matrix.case }}
+          path: |
+            ${{ runner.temp }}/maze/evidence/score.json
+            ${{ runner.temp }}/maze/evidence/environment.json
+            ${{ runner.temp }}/maze/evidence/operations.json
+            ${{ runner.temp }}/maze/evidence/*-stage.json
+            ${{ runner.temp }}/maze/evidence/installed-tests.txt
+            ${{ runner.temp }}/permanent/*-archives.json
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v6
+        if: inputs.phase != 'replay-primary'
+        with:
+          name: crossing-assets-${{ matrix.case }}
+          path: ${{ runner.temp }}/permanent/
+          compression-level: 0
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v6
+        if: failure() && inputs.phase != 'replay-primary'
+        with:
+          name: crossing-first-clock-${{ matrix.case }}
+          path: |
+            ${{ runner.temp }}/maze/evidence/
+            ${{ runner.temp }}/maze/games/trial/
+            ${{ runner.temp }}/maze/games/trial-camera.zst.part
+  retain:
+    if: inputs.phase != 'replay-primary'
+    needs: compare
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - name: Publish the original first-game evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --pattern 'crossing-assets-*' --dir "$RUNNER_TEMP/cameras"
+          gh release upload maze-short-crossing-trial --repo "$GITHUB_REPOSITORY" "$RUNNER_TEMP"/cameras/crossing-assets-*/*
