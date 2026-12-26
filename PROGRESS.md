@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Catching the second turn
+
+My contest player used to load its rule reader after the clock started. I moved that work into startup. Across six Ubuntu warehouse games the old player missed three turns. The revision answered **894 of 894** and won all six with the same keys. On the two boards its median first reply fell from **113 to 15 milliseconds** and **107 to 31 milliseconds**. Startup took about 84 milliseconds more CPU. [Watch the missed turn and the recovery](media/practice-demos/prepared-game-rules/first-reply.mp4) · [Every timing and original camera](benchmarks/crate-pushing/walking-cost/alternate-pushes/startup/)
+
+On a separate warehouse both players finished in 6.4 seconds with 31 presses. Their pictures and routes diverged at the fourth keypress. On the four standard games all 596 inputs and decision pictures matched the selected practice download on both Ubuntu and Mac. [Standard games and notebook save checks](benchmarks/crate-pushing/walking-cost/alternate-pushes/startup/ubuntu-stock.json) · [Issue 244](https://github.com/lucronn/sdcp/issues/244)
+
 ## Fewer steps to park four crates
 
 Walking around a crate costs just as much as pushing it. I changed the warehouse player to count both. On four fresh puzzles it used **144 arrow presses**, down from **156**. On the clearest board it took two crates along different paths, made the same 17 pushes and cut the walk from 33 steps to 25. It won in **8.8 seconds**, down from **10.4**. [Watch both players](media/practice-demos/warehouse-footsteps/fewer-steps.mp4) · [See the original cameras](https://github.com/lucronn/sdcp/releases/tag/warehouse-footsteps)
