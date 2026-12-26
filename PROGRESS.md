@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The bird was in the right place
+
+The first-flap player scored **1** on the May 21 course. The ordinary tracker had already seen the bird twice before it touched a cloud. When I made the player check those sightings before switching trackers, it scored **6**. Its live rerun reproduced all 596 pictures from the earlier six-gate flight. The April 30 course still scored **10**. [Watch both May 21 flights](media/practice-demos/painted-flight/the-bird-was-in-the-right-place.mp4) · [Where the tracker saw the bird on each opening](benchmarks/flapping-gaps/painted-course/documented-start/launch-response/established-actor/opening-readings.json)
+
+The two courses that had genuinely mistaken a cloud for the bird still scored **10 and 3**. On each, all 149 inputs and 596 pictures matched the previous successful flight. [Mac score changes](benchmarks/flapping-gaps/painted-course/documented-start/launch-response/established-actor/mac-results.json) · [Per-course input and picture checks](benchmarks/flapping-gaps/painted-course/documented-start/launch-response/established-actor/continuity.json)
+
 ## Which one moved when I pressed Space?
 
 The previous contest notebook picked a cloud and scored **0**. I changed the player to check which shape actually rose when it pressed Space. It found the bird at **0.60 seconds** and passed **10 gates** on the same course. Both players received identical pictures until the revised one queued its next flap. [Watch both runs](media/practice-demos/painted-flight/which-one-moved.mp4) · [Score and first different decision](benchmarks/flapping-gaps/painted-course/documented-start/launch-response/repair.json)

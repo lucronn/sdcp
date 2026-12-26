@@ -14,8 +14,8 @@ from audit import frames
 font=run_path(str(STUDY.parent/"court-and-opening/film.py"))["font"]
 
 
-def film(root,dest):
-    result=load(HERE/"mac-results.json")["may21"]
+def film(root,dest,measurement=None):
+    result=load(measurement or HERE/"mac-results.json")["may21"]
     roles=("parent","revised")
     if any(not result[role]["complete"] for role in roles) or result["first_different_action"]["decision"]!=24:
         raise ValueError("Unexpected May 21 camera")
