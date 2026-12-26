@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## When the hexagon can turn again
+
+My Hextris player used to wait 0.6 seconds between two turns. Now it can see when the first turn has landed and send the next arrow after 0.4. At the first opportunity on each of four practice boards, the second turn finished on screen **0.2 seconds sooner**. On the board I developed it on, the old player reached Game Over at **151**. The trial was still playing at **1,501**. [Watch both notebooks](media/practice-demos/hextris-confirmed-rotation/turning-sooner.mp4)
+
+I tried three new boards. March went from **1,998 to 2,454**. January and February tied, right down to the last pixel. I set the bar at two fresh wins before playing, so this version stays experimental. [Scores and original pictures](benchmarks/rotating-hexagon/confirmed-rotation/) · [Trial notebook](https://github.com/lucronn/sdcp/releases/tag/hextris-confirmed-rotation) · [Issue 258](https://github.com/lucronn/sdcp/issues/258)
+
 ## When the maze player turns back
 
 My maze player took one step toward a flower and was still three squares away. The old version tried again. The revised version turned back. It reached floor 15 **0.8 seconds sooner**, with two more battery points and the same 25 nutrients. [Watch both players](media/practice-demos/maze-missed-approach/turning-back.mp4)

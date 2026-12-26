@@ -203,10 +203,11 @@ def assess(root, players):
     )
 
 
-def print_cards(root, output):
+def print_cards(root, output, courses=None):
     from PIL import Image, ImageDraw, ImageFont
 
-    courses = read(HERE / "courses.json")
+    if courses is None:
+        courses = read(HERE / "courses.json")
     folders = [
         (n, a, r, root / n / "evidence" / a / r)
         for n in courses

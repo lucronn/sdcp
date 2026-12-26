@@ -12,6 +12,8 @@ SDCP measures the rendered screen on the machine running the application. An age
 
 [Watch one contest notebook play all four public games](https://lucronn.github.io/sdcp/#milestone-one-notebook-four-public-games) · [Download the selected contest notebook](https://github.com/lucronn/sdcp/releases/download/whole-line-fifteen/sdcp-contest.ipynb) · [Current release qualification](benchmarks/numbered-tiles/line-clicks/qualification/) · [Full-length practice on two Linux machines](benchmarks/moving-lanes/transfer/departure-window/selection/stock-clock/) · [Notebook releases](https://github.com/lucronn/sdcp/releases)
 
+**Two turns in Hextris.** Checking the rotated board let my player finish its second turn 0.2 seconds sooner on four boards. On three fresh boards it gained 456 points in one game and tied the other two. [Watch both players](https://lucronn.github.io/sdcp/#replay-101d3585cb41d0c5) · [Scores and camera timings](benchmarks/rotating-hexagon/confirmed-rotation/)
+
 **When to give up on a flower.** My maze player spotted a wasted step, turned back and reached the next floor 0.8 seconds sooner. All three practice scores tied. [Watch the two players](https://lucronn.github.io/sdcp/#replay-30cf40c40de32ea8) · [Measurements](benchmarks/maze-flower-approach/shared-arrow/pictured-landings/missed-approach/)
 
 **The maze player on Ubuntu.** On the first Ubuntu maze, the revised notebook reached the exact same 42-point picture **0.8 seconds sooner**. Both scored **390** on the new board. Selecting the trial required one win, so I kept the Fifteen notebook as the default. [Watch the boards](https://lucronn.github.io/sdcp/#replay-161ba1d4d3ea2006) · [Read the results](benchmarks/maze-flower-approach/shared-arrow/pictured-landings/qualification/)
