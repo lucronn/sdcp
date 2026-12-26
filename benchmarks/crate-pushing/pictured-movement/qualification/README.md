@@ -18,3 +18,7 @@ Only the crate-puzzle cell changed among the 27 notebook cells. The installed ca
 The private Kaggle CPU save completed with internet disabled, the competition attached, and six native helpers compiled. I downloaded the saved version, compared all 27 cells, and checked the Parquet output. Its row is the ordinary save placeholder. Both standard organizer save layouts also passed. This qualification establishes the practice download. Ranked performance remains unmeasured. [Kaggle receipt](../hosted.json) · [Selection checks](qualification.json) · [Raw public downloads](https://github.com/lucronn/sdcp/releases/tag/pictured-warehouse-movement) · [SHA-256 manifest](../archives.json) · [Issue 242](https://github.com/lucronn/sdcp/issues/242)
 
 To rerun the source comparison, give `python check.py identity BEFORE AFTER identity.json` directories containing the two released notebooks and source archives. For the historical comparison, extract both releases’ `ubuntu-boundaries.tar.gz` and run `python check.py history BEFORE_LEDGERS AFTER_LEDGERS compatibility.json`. Run `python check.py qualification qualification.json` in this directory to evaluate the published results.
+
+## Public practice entry
+
+After the release changed, I downloaded it into a fresh workspace and refreshed the usual practice link on my Mac. Both resolved to the same notebook. Playing through that link reproduced all **59 decisions and pictures**, including the **6.4-second win**. [Installed-entry receipt](installed-entry.json) · [Repeat the check](installed_entry.py)
