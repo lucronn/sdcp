@@ -1,0 +1,31 @@
+--- a/growing_trail.py
++++ b/growing_trail.py
+@@ -36,6 +36,9 @@
+         elif re.search(r"\bwasd\b", steering):
+             keys = ("d", "s", "a", "w")
++        elif read_legend is None:
++            return None
+         else:
+-            return None
++            # Keep an identified trail out of generic movement when no keys were assigned.
++            keys = ()
+     wraps = bool(re.search(r"\bwrap(?:s|ping)?\b", rules))
+     if re.search(
+--- a/tests/test_trail_legend.py
++++ b/tests/test_trail_legend.py
+@@ -34,5 +34,12 @@
+-
++
+     def test_a_complete_camera_mapping_has_no_trail_binding(self):
+-        self.assertIsNone(configured("Turn the camera using L (right), H (left), J (down), K (up)."))
++        self.assertEqual(configured("Turn the camera using L (right), H (left), J (down), K (up).").keys, ())
++
++    def test_rejected_trail_keys_do_not_fall_through_to_generic_motion(self):
++        for brief in ("Move the camera with the arrow keys. Turn the moving chain.",
++                      "Never steer with WASD.", "Use WASD to move the menu cursor. The chain keeps moving."):
++            trail = configured(brief)
++            self.assertEqual(trail.keys, ())
++            self.assertEqual(trail.decide(SimpleNamespace(), None), ("skip", {}))
+-
++
+     def test_conventional_and_nontrail_rules(self):

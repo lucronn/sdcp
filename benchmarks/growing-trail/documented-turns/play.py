@@ -51,8 +51,8 @@ def prepare(sdk, kit, seed, layout, asset=None):
     return dict(original=source["asset_sha256"], served=sha256(html).hexdigest(), keys=keys,
                 layout=layout, controls=brief, size=size)
 
-def play(root, sdk, package, role, seed, layout, asset):
-    pin = read((PARENT if role == "selected" else HERE) / "release.json")
+def play(root, sdk, package, role, seed, layout, asset, *, release=None, seconds=30, controls=None):
+    pin = read(release or (PARENT if role == "selected" else HERE) / "release.json")
     book = package / "sdcp-contest.ipynb"
     modules = package / "installed"
     if not modules.is_dir():
@@ -62,11 +62,16 @@ def play(root, sdk, package, role, seed, layout, asset):
     folder.mkdir()
     kit = folder / "kit"
     fixture = prepare(sdk, kit, seed, layout, asset)
+    if controls is not None:
+        registry=read(kit/"games.json")
+        registry["games"][FIELD]["controls"]=controls
+        save(kit/"games.json",registry)
+        fixture["controls"]=controls
     save(folder / "fixture.json", fixture)
     game = folder / "game"
     with (folder / "practice.log").open("x") as log:
         subprocess.run([sys.executable, BENCH/"unfamiliar-paddle/play.py", modules, kit, book, game, FIELD,
-                        "--minutes", ".5", "--day", SEEDS[seed][0], "--seed-salt", SALTS[seed]],
+                        "--minutes", str(seconds/60), "--day", SEEDS[seed][0], "--seed-salt", SALTS[seed]],
                        stdout=log,stderr=subprocess.STDOUT,check=True)
     listener = read(game/"notebook/listening.json")
     served = dict(notebook=listener["notebook_sha256"], agent=sha256((game/"notebook/agent.py").read_bytes()).hexdigest())

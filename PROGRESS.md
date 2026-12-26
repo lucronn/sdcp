@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The same Snake turn on different keys
+
+I gave Snake the same four letters twice and changed what they meant. In one game, J turned the snake down. In the other it took K. My previous contest download collected **no apples** under either layout. The new player collected **eight on one food sequence and nine on another**, matching the ordinary-arrow route in every camera frame on Mac and Ubuntu. [Watch the three runs together](media/practice-demos/documented-snake-turns/turning-keys.mp4) · [Food counts and original games](benchmarks/growing-trail/documented-turns/)
+
+One instruction said the arrows moved the camera. My first revision sent **13 movement commands** anyway. I fixed a fallback to generic movement. The corrected notebook sent **zero** in the same 12-second game and collected nine apples in a fresh game that actually assigned it the keys. [Original and corrected replies](benchmarks/growing-trail/documented-turns/scope/) · [Experimental notebook](https://github.com/lucronn/sdcp/releases/tag/scoped-snake-turns) · [Issue 246](https://github.com/lucronn/sdcp/issues/246)
+
 ## Three control schemes on one contest player
 
 I played one warehouse three times without restarting the contest player. Every game opened on the same picture with the same instructions. In the first, pressing Up moved the character up. In the second, it took Down to get there. In the third, only left and right were reversed. Both notebooks solved all three. The new one took **75 arrow presses**, down from **78**, and **15.6 seconds** of total game time, down from **16.2**. Both answered all 222 turns. [Watch the three games on the same clock](media/practice-demos/prepared-contest-selection/three-control-schemes.mp4) · [Results for each control scheme](benchmarks/crate-pushing/walking-cost/alternate-pushes/startup/qualification/changed-controls.json)

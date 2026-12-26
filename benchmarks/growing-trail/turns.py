@@ -56,15 +56,17 @@ def trace(files):
     return readings
 
 
-def measure(files):
+def measure(files, *, key_to_arrow=None):
     pictures = trace(files)
     replies = [json.loads(line) for line in files["turns.jsonl"].splitlines()]
     accepted = {}
     for row, following in zip(replies, replies[1:]):
         frame, receipt = row["frame"], following["previous"]
+        key = row.get("key")
+        arrow = key_to_arrow.get(key) if key_to_arrow is not None else key
         if (
             row["tool"] == "press_key"
-            and row["key"] in VECTORS
+            and arrow in VECTORS
             and following["frame"] == frame + 4
             and receipt["tool"] == "press_key"
             and receipt.get("ok") is True
@@ -76,7 +78,7 @@ def measure(files):
             <= receipt["received_frame"]
             <= following["frame"]
         ):
-            accepted[frame] = (row["key"], receipt["run_frame"])
+            accepted[frame] = (arrow, receipt["run_frame"])
     events = []
     for frame, (wanted, run) in accepted.items():
         if events and frame < events[-1]["effect_frame"]:
