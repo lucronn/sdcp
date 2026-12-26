@@ -1,0 +1,23 @@
+--- a/agent.py
++++ b/agent.py
+@@ -1095 +1095 @@
+-def recent_road_speed(obs, current, height, *, correction_cadence=None):
++def recent_road_speed(obs, current, height, *, correction_cadence=None, require_two_intervals=False):
+@@ -1135 +1135 @@
+-    return speed if count >= 2 else None
++    return speed if count >= 2 and not require_two_intervals else None
+@@ -1234,0 +1235 @@
++        previous_speed = self.speed
+@@ -1251 +1252,11 @@
+-            if 1 <= cadence <= 8 and (self.pending is None or self.speed * cadence >= .40 * mask.height):
++            # A whole-grid displacement can average two different scroll rates.
++            # Check the last two native intervals only when the grid estimate changes.
++            if (elapsed == cadence and 1 <= cadence <= 8 and self.pending is not None
++                    and self.pending != previous_speed
++                    and max(self.speed, self.pending) * cadence < .40 * mask.height):
++                recent = recent_road_speed(obs, boxes, mask.height, require_two_intervals=True)
++                if recent is not None:
++                    latest = round(2 * recent) / 2
++                    if abs(latest - self.pending) <= 1:
++                        self.speed = latest
++            elif 1 <= cadence <= 8 and (self.pending is None or self.speed * cadence >= .40 * mask.height):

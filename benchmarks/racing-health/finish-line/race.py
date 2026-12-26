@@ -23,14 +23,14 @@ def save(path,value):
     path.write_text(json.dumps(value,indent=2)+"\n")
 
 
-def stage(root, local):
+def stage(root, local, *, study=HERE, test_pattern="test_race_finish.py"):
     if local:
         previous, candidate, kit = local
         root.mkdir(parents=True)
     else:
         tool=run_path(str(BENCH/"submission-output/public-roster/hosted-linux/prepare.py"))
         previous=root/"baseline-package"
-        tool["stage"](previous,notebook_release=read(HERE/"release.json"),keep_source_archive=True)
+        tool["stage"](previous,notebook_release=read(study/"release.json"),keep_source_archive=True)
         run_path(str(BENCH/"four-in-a-row/build.py"))["install_helpers"](previous)
         (previous/"installed").symlink_to(previous/"source",target_is_directory=True)
         kit=previous/"kit"
@@ -38,13 +38,13 @@ def stage(root, local):
         scripts=HERE.parent/"racing-side-clearance"
         sys.path.insert(0,str(scripts))
         pack=run_path(str(scripts/"release_package.py"))["package"]
-        built=pack(previous/"practice-source.tar.gz",kit,candidate,study=HERE,test_pattern="test_race_finish.py")
-        if built!=read(HERE/"package.json"):
+        built=pack(previous/"practice-source.tar.gz",kit,candidate,study=study,test_pattern=test_pattern)
+        if built!=read(study/"package.json"):
             raise ValueError("Native notebook build differs from the frozen entrant")
     if (root/"kit").resolve()!=kit.resolve():
         (root/"kit").symlink_to(kit,target_is_directory=True)
     for role, package in zip(ROLES,(previous,candidate),strict=True):
-        pins=read(HERE/"builds.json")[role]
+        pins=read(study/"builds.json")[role]
         book=package/"sdcp-contest.ipynb"
         source=package/"installed"
         if sha256(book.read_bytes()).hexdigest()!=pins["notebook"] or sha256((source/"agent.py").read_bytes()).hexdigest()!=pins["agent"]:
@@ -53,24 +53,24 @@ def stage(root, local):
         (root/(role+".ipynb")).symlink_to(book)
 
 
-def play(root,case,role):
-    seed,seconds,_=read(HERE/"courses.json")[case]
+def play(root,case,role,*,study=HERE):
+    seed,seconds,_=read(study/"courses.json")[case]
     runner=run_path(str(HERE.parent/"steering-timeline/run.py"))
     runner["SEEDS"][case]=seed
     runner["game"](root,case,role,minutes=seconds/60,seed=seed)
 
 
-def score(root,case,role):
+def score(root,case,role,*,study=HERE):
     sys.path[:0]=[str(root/role),str(root/"kit")]
     from agent import track_image
     from race_score import read_race_score, read_racing_line
     replay=run_path(str(HERE.parent/"steering-timeline/observe.py"))["inspect"]
     race=root/(case+"-"+role)
-    result=replay(race,role,builds=read(HERE/"builds.json"),include_crashes=True)
+    result=replay(race,role,builds=read(study/"builds.json"),include_crashes=True)
     practice=read(race/"practice.json")
     turns=[json.loads(line) for line in (race/"turns.jsonl").read_bytes().splitlines()]
     packets=[json.loads(line) for line in (race/"packets.jsonl").read_bytes().splitlines()]
-    seed,seconds,_=read(HERE/"courses.json")[case]
+    seed,seconds,_=read(study/"courses.json")[case]
     if result["course"]!=(seed or "stock") or abs(practice["game_s"]-seconds)>.0001:
         raise ValueError("Organizer clock or course differs from registration")
     counts=practice["racing"]
