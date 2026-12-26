@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Which one moved when I pressed Space?
+
+The previous contest notebook picked a cloud and scored **0**. I changed the player to check which shape actually rose when it pressed Space. It found the bird at **0.60 seconds** and passed **10 gates** on the same course. Both players received identical pictures until the revised one queued its next flap. [Watch both runs](media/practice-demos/painted-flight/which-one-moved.mp4) · [Score and first different decision](benchmarks/flapping-gaps/painted-course/documented-start/launch-response/repair.json)
+
+On thirteen earlier courses and one longer flight, the rebuilt notebook reproduced **2,386 of 2,386** decisions made by the selected player. On eight other games, all **1,192** actions matched. [Earlier courses and starter-game replays](benchmarks/flapping-gaps/painted-course/documented-start/launch-response/regressions.json)
+
 ## When a cloud touches the bird
 
 I put the contest notebook on another author's Flappy Bird game. The selected player hit the first pipe and scored **0**. Measuring the bird's fall from four camera positions got it to **2**. Following its yellow body when a white cloud touched its outline got it to **5**. All three flights used the same opening, seed and clock. At **8.40 seconds** the measured players scheduled their flap **100 ms earlier**. [Watch all three flights](media/practice-demos/painted-flight/the-cloud-and-the-bird.mp4) · [Inspect the matched pictures and inputs](benchmarks/flapping-gaps/painted-course/results.json)
