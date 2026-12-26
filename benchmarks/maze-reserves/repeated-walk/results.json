@@ -1,0 +1,95 @@
+{
+  "roles": [
+    "parent",
+    "trial"
+  ],
+  "boards": {
+    "mac-diagnostic": {
+      "seconds": 200,
+      "peak_200": [
+        972,
+        1026
+      ],
+      "peak_full": [
+        972,
+        1026
+      ],
+      "interventions": 2,
+      "pictured_landings": 2,
+      "decisions_per_player": 999
+    },
+    "ubuntu-diagnostic": {
+      "seconds": 240,
+      "peak_200": [
+        936,
+        1026
+      ],
+      "peak_full": [
+        1320,
+        1302
+      ],
+      "interventions": 2,
+      "pictured_landings": 2,
+      "decisions_per_player": 1199
+    },
+    "ubuntu-control": {
+      "seconds": 240,
+      "peak_200": [
+        1000,
+        1092
+      ],
+      "peak_full": [
+        1392,
+        1519
+      ],
+      "interventions": 2,
+      "pictured_landings": 2,
+      "decisions_per_player": 1199
+    },
+    "ubuntu-nov19": {
+      "seconds": 240,
+      "peak_200": [
+        1248,
+        1344
+      ],
+      "peak_full": [
+        1824,
+        1888
+      ],
+      "interventions": 2,
+      "pictured_landings": 2,
+      "decisions_per_player": 1199
+    },
+    "ubuntu-nov20": {
+      "seconds": 240,
+      "peak_200": [
+        32,
+        32
+      ],
+      "peak_full": [
+        32,
+        32
+      ],
+      "interventions": 0,
+      "pictured_landings": 0,
+      "decisions_per_player": 1199
+    }
+  },
+  "checks": {
+    "mac-diagnostic_clock": true,
+    "mac-diagnostic_first_turn": true,
+    "mac-diagnostic_200s_gain": true,
+    "ubuntu-diagnostic_clock": true,
+    "ubuntu-diagnostic_first_turn": true,
+    "ubuntu-diagnostic_200s_gain": true,
+    "ubuntu-diagnostic_240s_score": false,
+    "ubuntu-control_clock": true,
+    "ubuntu-control_240s_score": true,
+    "ubuntu-nov19_clock": true,
+    "ubuntu-nov19_240s_score": true,
+    "ubuntu-nov20_clock": true,
+    "ubuntu-nov20_240s_score": true,
+    "fresh_intervention": true
+  },
+  "gameplay_passed": false
+}

@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## One different step in the maze
+
+At 94.2 seconds the old maze player turned back onto the empty square it had just left. The trial turned down and reached the next floor **10.6 seconds sooner**. It reached floor 27 seven seconds earlier and had time to collect three nutrients there. On the 200-second Mac clock the score rose from **972 to 1,026**. [Watch both turns and the original score displays](media/practice-demos/maze-repeated-walk/one-different-step.mp4)
+
+On November 13 the four-minute score rose from **1,392 to 1,519**. The previously unopened boards finished at **1,824 → 1,888** and **32 → 32**. The four-minute peak fell from **1,320 to 1,302** on November 18. The trial reached floor 31 with 42 nutrients. The selected player reached floor 30 with 44. I kept the one-square notebook as the contest download. [Five paired comparisons](benchmarks/maze-reserves/repeated-walk/) · [Native games](https://github.com/lucronn/sdcp/actions/runs/51947864094) · [Issue 265](https://github.com/lucronn/sdcp/issues/265)
+
 ## Reading one square of the maze
 
 At 43.8 seconds the smaller camera mistook the stairs for a wall. The player checked one square in the original picture and found the stairs. Full-size reads fell from **783 to 58** in the 999-turn recording. [Watch that turn](media/practice-demos/maze-camera-resolution/one-square.mp4)

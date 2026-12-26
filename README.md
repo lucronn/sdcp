@@ -12,6 +12,8 @@ SDCP measures the rendered screen on the machine running the application. An age
 
 [Watch one contest notebook play all four public games](https://lucronn.github.io/sdcp/#milestone-one-notebook-four-public-games) · [Download the selected contest notebook](https://github.com/lucronn/sdcp/releases/download/maze-camera-one-square/sdcp-contest.ipynb) · [Current release qualification](benchmarks/maze-reserves/visible-charge/last-point/reduced-camera/) · [Full-length practice on two Linux machines](benchmarks/moving-lanes/transfer/departure-window/selection/stock-clock/) · [Notebook releases](https://github.com/lucronn/sdcp/releases)
 
+**Learning when to turn around.** On the same maze the trial reached the next floor 10.6 seconds sooner and raised its 200-second Mac score from 972 to 1,026. At four minutes on Ubuntu the score went from 1,320 to 1,302. The previous notebook stays selected. [Watch the two players](https://lucronn.github.io/sdcp/#replay-40feb237e8da7b7e) · [Four longer boards](benchmarks/maze-reserves/repeated-walk/)
+
 **Reading one square of the maze.** Checking one original square cut full-size reads from 783 to 58. Across 999 turns the player used 13.1% less decision CPU on Mac and 15.0% less on Ubuntu. [Watch the staircase](https://lucronn.github.io/sdcp/#replay-e6189016125389b2) · [All three boards](benchmarks/maze-reserves/visible-charge/last-point/reduced-camera/)
 
 **Playing the version Kaggle saved.** The Kaggle download reproduced all 3,390 moves and pictures across two computers, including the one-charge battery pickup at 192 seconds. [Measurements and original pictures](benchmarks/maze-reserves/visible-charge/last-point/kaggle/) · [Watch the pickup](https://lucronn.github.io/sdcp/#replay-5bb5759e38408fb6)

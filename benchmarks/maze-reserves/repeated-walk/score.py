@@ -42,6 +42,10 @@ def replay(root, seconds):
             action=player.step(obs,[])
             if (action.tool,action.params)!=(row["tool"],row["params"]):
                 raise ValueError(f"Trial failed to reproduce frame {row['frame']}")
+            if records and records[-1]["frame"] == row["frame"]:
+                chosen = records[-1]["chosen"]
+                if (row["tool"], row["params"]) != ("press_key", {"key": chosen}):
+                    raise ValueError(f"The alternate step was not issued at frame {row['frame']}")
     return records
 
 
