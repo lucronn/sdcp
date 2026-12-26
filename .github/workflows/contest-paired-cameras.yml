@@ -1,0 +1,55 @@
+name: Reconstruct the paired contest cameras
+on:
+  workflow_dispatch:
+  push:
+    branches: [test/contest-paired-camera]
+permissions:
+  contents: read
+jobs:
+  restore:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [ubuntu-short, ubuntu-walk]
+    env:
+      GH_TOKEN: ${{ github.token }}
+      CASE: ${{ matrix.case }}
+      STUDY: benchmarks/maze-flower-approach/shared-arrow/ten-minutes/seek/paired
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /benchmarks/**/*.py
+            /benchmarks/submission-output/public-roster/hosted-linux/inputs.json
+            /benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
+            /benchmarks/maze-reserves/visible-charge/last-point/reduced-camera/*.json
+            /benchmarks/maze-reserves/repeated-walk/*.json
+            /benchmarks/maze-reserves/short-crossing/*.json
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install pinned replay dependencies
+        run: |
+          python -m pip install -r benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
+          if ! pkg-config --exists libjpeg; then sudo apt-get install -y libjpeg-dev; fi
+      - name: Check interrupted, corrupt, repeated and unrelated cameras
+        run: python -m unittest discover -s "$STUDY" -p 'test_compact.py' -v
+      - name: Archive, restore, seek and replay both original notebooks
+        run: python -u "$STUDY/measure.py" "$CASE" "$RUNNER_TEMP/paired"
+      - uses: actions/upload-artifact@v6
+        with:
+          name: measurements-${{ matrix.case }}
+          path: |
+            ${{ runner.temp }}/paired/measurement.json
+            ${{ runner.temp }}/paired/*-index.json
+            ${{ runner.temp }}/paired/restored/evidence/score.json
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v6
+        with:
+          name: cameras-${{ matrix.case }}
+          path: ${{ runner.temp }}/paired/publish
+          compression-level: 0
+          if-no-files-found: error

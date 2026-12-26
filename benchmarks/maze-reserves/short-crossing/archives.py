@@ -1,12 +1,13 @@
 """Retain the candidate pictures once and reuse the selected diagnostic camera from its release."""
+from argparse import ArgumentParser
 from pathlib import Path
 from runpy import run_path
-import sys
 
 from score import HERE, read, save
+from camera_delta import compact
 
 
-def prepare(pair, host_case, dest):
+def prepare(pair, host_case, dest, *, use_difference=False):
     archive = run_path(str(HERE.parent / "repeated-walk/archive.py"))
     manifest = archive["prepare"](pair, host_case, dest)
     manifest["external"] = {}
@@ -21,9 +22,17 @@ def prepare(pair, host_case, dest):
         del manifest["files"][name]
         manifest["external"][original] = pin
         (dest/name).unlink()
+    if use_difference:
+        compact(pair, dest, manifest)
     save(dest / (host_case + "-archives.json"), manifest)
     return manifest
 
 
 if __name__ == "__main__":
-    prepare(Path(sys.argv[1]), sys.argv[2], Path(sys.argv[3]))
+    cli = ArgumentParser(description=__doc__)
+    cli.add_argument("pair", type=Path)
+    cli.add_argument("host_case")
+    cli.add_argument("dest", type=Path)
+    cli.add_argument("--compact", action="store_true", help="Keep a verified camera difference when smaller")
+    args = cli.parse_args()
+    prepare(args.pair, args.host_case, args.dest, use_difference=args.compact)
