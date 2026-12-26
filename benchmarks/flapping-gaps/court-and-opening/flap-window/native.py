@@ -5,20 +5,22 @@ import json
 import subprocess
 import sys
 
-from build import build, BENCH, HERE
+HERE=Path(__file__).resolve().parent
+BENCH=HERE.parents[2]
+build=run_path(str(HERE/"build.py"))["build"]
 
 
-def native(root):
+def native(root, *, parent_study=HERE.parent, trial_study=HERE, release="pictured-flight-courts", builder=build):
     root.mkdir()
     parent=root/"previous"
-    pins=json.loads((HERE.parent/"package.json").read_bytes())
-    pins["release"]="pictured-flight-courts"
+    pins=json.loads((parent_study/"package.json").read_bytes())
+    pins["release"]=release
     run_path(str(BENCH/"submission-output/public-roster/hosted-linux/prepare.py"))["stage"](
         parent,notebook_release=pins,keep_source_archive=True)
     kit=parent/"kit"
     trial=root/"candidate"
-    result=build(parent/"practice-source.tar.gz",kit,trial)
-    if result!=json.loads((HERE/"package.json").read_bytes()):
+    result=builder(parent/"practice-source.tar.gz",kit,trial)
+    if result!=json.loads((trial_study/"package.json").read_bytes()):
         raise ValueError("The rebuilt notebook differs from the frozen participant")
     prepare=run_path(str(HERE.parents[1]/"prepare.py"))["prepare"]
     repair=run_path(str(HERE.parents[1]/"repair_restart.py"))["repair"]

@@ -5,7 +5,7 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
-from scores import digit_templates, fixed_counter
+from scores import fixed_counter, printed_counter
 
 
 def check(root, kit, calibration):
@@ -13,7 +13,15 @@ def check(root, kit, calibration):
     from kaggle_evaluation.core.relay import Client
     from camera_replay import camera_turns
     serialize = Client("127.0.0.1").serialize_request
-    refs = digit_templates(calibration)
+    anchors = json.loads((HERE / "ubuntu-anchors.json").read_bytes())
+    from hashlib import sha256
+    refs = {}
+    packets = json.loads((calibration / "pictures.json").read_bytes())
+    pictures = {p["frame"]: p["image"] for p in packets}
+    for digit, (tick, key) in anchors.items():
+        raw = (calibration / "pictures" / (key + ".jpg")).read_bytes()
+        assert pictures[tick] == key == sha256(raw).hexdigest()
+        refs[int(digit)] = printed_counter(raw)[0]
     cases = json.loads((HERE / "cases.json").read_bytes())
     result = {}
     for case in cases:

@@ -13,16 +13,19 @@ HERE = Path(__file__).resolve().parent
 BENCH = HERE.parents[2]
 
 
-def build(parent, kit, output):
-    pins = json.loads((HERE.parent / "package.json").read_bytes())
+def build(parent, kit, output, *, base=HERE.parent, updates=None):
+    pins = json.loads((base / "package.json").read_bytes())
     if sha256(parent.read_bytes()).hexdigest() != pins["source"]:
-        raise ValueError("Expected the pictured-flight-courts source archive")
+        raise ValueError("Expected the pinned parent source archive")
     staged = output / "staged"
     staged.mkdir(parents=True)
     with tarfile.open(parent) as archive:
         archive.extractall(staged, filter="data")
-    shutil.copyfile(HERE / "flap_flight.py", staged / "flap_flight.py")
-    shutil.copyfile(HERE / "test_flap_window.py", staged / "tests/test_flap_window.py")
+    if updates is None:
+        updates = {HERE / "flap_flight.py": "flap_flight.py",
+                   HERE / "test_flap_window.py": "tests/test_flap_window.py"}
+    for source, destination in updates.items():
+        shutil.copyfile(source, staged / destination)
     book = output / "from-source.ipynb"
     subprocess.run([sys.executable, "build_submission.py", book], cwd=staged, check=True,
                    env={**os.environ, "PYTHONDONTWRITEBYTECODE":"1"})

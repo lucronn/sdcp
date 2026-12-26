@@ -1,6 +1,14 @@
 name: Check the flap window on Ubuntu
 on:
   workflow_dispatch:
+    inputs:
+      variant:
+        description: Flight notebook to check
+        type: choice
+        default: flap-window
+        options:
+          - flap-window
+          - native-print
 permissions:
   contents: read
 jobs:
@@ -28,7 +36,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           PYTHONDONTWRITEBYTECODE: '1'
-        run: python -u benchmarks/flapping-gaps/court-and-opening/flap-window/native.py "$RUNNER_TEMP/flap-window"
+          FLIGHT_VARIANT: ${{ inputs.variant }}
+        run: |
+          study=benchmarks/flapping-gaps/court-and-opening/flap-window
+          if [ "$FLIGHT_VARIANT" = native-print ]; then study="$study/native-print"; fi
+          python -u "$study/native.py" "$RUNNER_TEMP/flap-window"
       - uses: actions/upload-artifact@v6
         if: always()
         with:
