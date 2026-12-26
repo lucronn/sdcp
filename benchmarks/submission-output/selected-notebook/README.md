@@ -1,6 +1,8 @@
 # Which notebook does practice actually run?
 
-The selected notebook prepares its rule reader before the opening picture and counts the walking between crate pushes. Across three consecutive games with different controls it solved the same warehouse in 75 keypresses. The previous download took 78. [Download the selected player](https://github.com/lucronn/sdcp/releases/download/prepared-game-rules/sdcp-contest.ipynb) · [Release qualification](../../crate-pushing/walking-cost/alternate-pushes/startup/qualification/)
+The selected notebook changes its Snake controls between games and reads the calibrated grid in 28 camera rows. Each notebook stayed running for three 30-second games. Both collected **9 apples** using arrows. I switched to letter keys for game two and reassigned all four in game three. The previous download collected **zero apples in both**. The new download collected **12, then 8**. [Download the selected player](https://github.com/lucronn/sdcp/releases/download/snake-selected-camera-rows/sdcp-contest.ipynb) · [Release qualification](../../growing-trail/selected-rows/qualification/)
+
+The preceding notebook prepares its rule reader before the opening picture and counts the walking between crate pushes. Across three consecutive games with different controls it solved the same warehouse in 75 keypresses. The previous download took 78. [Download the earlier player](https://github.com/lucronn/sdcp/releases/download/prepared-game-rules/sdcp-contest.ipynb) · [Release qualification](../../crate-pushing/walking-cost/alternate-pushes/startup/qualification/)
 
 The preceding notebook learns mirrored warehouse controls from acknowledged, visible movement and retains the ordinary four-game circuit. [Download the earlier player](https://github.com/lucronn/sdcp/releases/download/pictured-warehouse-movement/sdcp-contest.ipynb) · [Release evidence](../../crate-pushing/pictured-movement/qualification/)
 

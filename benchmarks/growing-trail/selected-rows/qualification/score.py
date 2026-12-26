@@ -5,6 +5,7 @@ from hashlib import sha256
 import json
 from pathlib import Path
 import sys
+from urllib.request import urlopen
 
 import polars as pl
 from circuit import ARROWS, DATE, MIXED, PINS, ROOMS, SALT, SELECTED, SIZE, TRAIL, layout_html, read, write
@@ -37,16 +38,24 @@ def inspect(base, role, name, identity, native, saved, session):
     score.update(pictured_turns=turns, presses=dict(presses), missing_decisions=sorted(set(range(4,600,4))-actions.keys()))
     return score, actions, times
 
-def measure(root):
+def measure(root, asset=None):
     kit = root / "kit"
     registry = read(kit / "games.json")["games"]
-    original = (kit / "assets/field.html").read_bytes()
-    assert sha256(original).hexdigest() == read(TRAIL / "protocol.json")["asset_sha256"]
+    protocol = read(TRAIL / "protocol.json")
+    original_file = asset or kit / "assets/field.html"
+    if original_file.is_file():
+        original = original_file.read_bytes()
+    else:
+        with urlopen(protocol["asset_url"], timeout=30) as response:
+            original = response.read()
+    assert sha256(original).hexdigest() == protocol["asset_sha256"]
+    hashes = read(kit / "fixture-hashes.json")
+    assert hashes["field.html"] == protocol["asset_sha256"]
     assert list(registry) == list(ROOMS)
     for name,(keys,brief) in ROOMS.items():
         g = registry[name]
         assert not g["published"] and g["controls"] == brief and g["viewport"] == SIZE
-        assert (kit / "assets" / g["entry"]).read_bytes() == layout_html(original, keys)
+        assert hashes[g["entry"]] == sha256(layout_html(original, keys)).hexdigest()
 
     results, readings = {}, {}
     for role,pin in PINS.items():
@@ -75,7 +84,7 @@ def measure(root):
         diff = sorted(k for k in left.keys() | right.keys() if left.get(k) != right.get(k))
         return dict(total=len(left.keys() | right.keys()), differences=len(diff), first=diff[0] if diff else None)
     ordinary = {k:compare(a,b) for k,a,b in zip(("actions","frames"), older, newer, strict=True)}
-    keys_ok = all(set(trial[name]["presses"]).issubset(keys) and trial[name]["pictured_turns"]["verified_turns"] > 0
+    keys_ok = all(set(trial[name]["actions"]) <= {"press_key","skip"} and set(trial[name]["presses"]).issubset(keys) and trial[name]["pictured_turns"]["verified_turns"] > 0
                   for name,(keys,_) in ROOMS.items())
     pickups_ok = all(trial[n]["pickups"] >= prior[n]["pickups"] + 3 for n in ("field-b", "field-c"))
     complete = all(row["turns"] == 149 and row["pictures"] == 596 and not row["missing_decisions"]
@@ -87,8 +96,9 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("root", type=Path)
     p.add_argument("report", type=Path)
+    p.add_argument("--asset", type=Path, help="Pinned original Snake HTML for offline verification")
     a = p.parse_args()
-    result = measure(a.root)
+    result = measure(a.root, a.asset)
     write(a.report, result)
     print({role:[g["pickups"] for g in row["games"].values()] for role,row in result["players"].items()})
     print("Registered criteria", result["passed"])

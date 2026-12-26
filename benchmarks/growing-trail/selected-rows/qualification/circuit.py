@@ -61,8 +61,11 @@ def play(package, kit, target):
     )
 
 def retain(root):
+    kit = root / "kit"
+    hashes = {p.name:sha256(p.read_bytes()).hexdigest() for p in sorted((kit / "assets").glob("*.html"))}
+    write(kit / "fixture-hashes.json", hashes)
     with tarfile.open(root / "snake-control-circuit.tar.gz", "w:gz", compresslevel=4) as tar:
-        for rel in ("kit/games.json", "kit/assets"):
+        for rel in ("kit/games.json", "kit/fixture-hashes.json"):
             tar.add(root / rel, arcname=rel)
         for role in PINS:
             base = root / role

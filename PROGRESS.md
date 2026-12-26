@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## When Snake’s controls change between games
+
+Each notebook stayed running for three 30-second games. Both collected **9 apples** using arrows. I switched to letter keys for game two and reassigned all four in game three. The previous download collected **zero apples in both**. The new download collected **12, then 8**. [Watch both downloads](media/practice-demos/snake-episode-key-selection/keys-between-games.mp4)
+
+On the first letter layout, the game accepted **N** at 2.05 seconds and the snake turned down at 2.40. On the second, it accepted **V** at 2.05 seconds and turned down at 2.40. On the four public games, all 596 decisions and their pictures matched the previous release on both Mac and Ubuntu. Kaggle completed a private offline CPU save. On native Ubuntu, the returned notebook also matched all 6,418 previous replies on each of two 32-episode practice orders. [Measurements and original game records](benchmarks/growing-trail/selected-rows/qualification/) · [Selected notebook](https://github.com/lucronn/sdcp/releases/download/snake-selected-camera-rows/sdcp-contest.ipynb)
+
 ## Snake reads 28 rows
 
 My Snake player used to build an 800 × 600 RGB image to check 625 squares and four points on the border. Now it locates the board once and asks the JPEG decoder for 28 rows on each changed picture. The RGB data returned to the reader fell from **1.44 MB to 67.2 kB** on the wide board. The organizer still sends the same JPEG. [Watch both readers on the same game](media/practice-demos/snake-selected-camera-rows/seeing-the-grid.mp4)
