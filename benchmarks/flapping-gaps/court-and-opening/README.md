@@ -22,6 +22,12 @@ The player finds the sky's lower edge, the bird and both sides of the next pipe 
 
 Both remaining misses touched the upper pipe. The March 5 game stopped at eight seconds with a score of zero. The March 11 game reached one point before stopping at 13.85 seconds. These are local practice scores; the release is experimental. [Trial notebook, source and camera archive](https://github.com/lucronn/sdcp/releases/tag/pictured-flight-courts) · [Issue 290](https://github.com/lucronn/sdcp/issues/290)
 
+## Checks on Ubuntu and Kaggle
+
+A fresh Ubuntu runner rebuilt the exact notebook, passed all 958 installed tests and played the unmodified March 14 game. Its earlier flight notebook scored zero. The revised player scored at frames **277, 397 and 517**, the same three frames as on Mac. Both Linux games returned all 149 decisions. [Native run](https://github.com/lucronn/sdcp/actions/runs/52012877872) · [Linux camera scores](ubuntu.json)
+
+The notebook downloaded from Kaggle matched the previous Kaggle download on **596 of 596 camera pictures and controls** across the four contest starter openings. The private build used the competition's ordinary save path. [Per-game starter comparison](kaggle/starters.json) · [Registered practice outcomes](qualification.json)
+
 ## Reproduction
 
 Rebuild from the first [flapping trial's source archive](https://github.com/lucronn/sdcp/releases/tag/flapping-gap-trial) with `python build.py PARENT_ARCHIVE ORGANIZER_KIT OUTPUT`. The frozen package passed **958** installed tests with seven native helpers. Kaggle completed an internet-disabled private save containing all 28 cells and all seven helpers. [Package hashes](package.json) · [Kaggle verification](kaggle/hosted.json)
