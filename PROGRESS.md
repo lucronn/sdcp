@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Buying the same generator
+
+At **16.0 seconds**, both Cavebots players could see a generator for sale. Both had the stone. The selected player waited three more turns. The trial checked the same offer in two pictures and pressed Q. Its stone counter dropped from eight to two at **16.4 seconds**. The selected player's payment appeared at **17.0**. Each finished this 30-second game with 11 excavations and one building. [Watch the two purchases](media/practice-demos/cave-first-offer/buying-the-generator.mp4) · [Original decision and payment frames](benchmarks/cavebots/first-visible-offer/)
+
 ## Reading the board after a nearby dig
 
 In this 12.5-second Cavebots clip, 23 dig checks took **31 JPEG reads** with the previous reader and **23** with the trial. Both players picked the same moves. The trial keeps board pixels when the target is within three blocks of the last confirmed excavation. Across two 90-second Mac games, the packaged player used **5.69% and 5.25% less decision CPU** than the selected notebook. A third map saved **2.44%**. [Watch the game and both read counts](media/practice-demos/cave-dig-checks/one-picture-after-a-dig.mp4) · [Moves, original crops and paired timings](benchmarks/cavebots/sampled-block-votes/dig-rows/nearby/)
