@@ -1,0 +1,55 @@
+name: Test the first tap with and without paired descent
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  play:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        board: [c, d]
+        group: [plain, paired]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /benchmarks/**/*.py
+            /benchmarks/falling-blocks/entry-frame/
+            /benchmarks/falling-blocks/early-reveal/
+            /benchmarks/falling-blocks/placement/last-column/games.json
+            /benchmarks/maze-reserves/harvest-step/selection.json
+            /benchmarks/maze-reserves/harvest-step/package.json
+            /benchmarks/submission-output/public-roster/hosted-linux/inputs.json
+            /benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install the public organizer dependencies
+        run: |
+          python -m pip install -r benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
+          python -m playwright install chromium
+          if ! pkg-config --exists libjpeg; then sudo apt-get update -qq && sudo apt-get install -y libjpeg-dev; fi
+      - name: Rebuild the notebooks and play two three-minute games
+        env:
+          BOARD: ${{ matrix.board }}
+          PAIR: ${{ matrix.group }}
+        run: python -B -u benchmarks/falling-blocks/early-reveal/host.py "$RUNNER_TEMP/board" "$BOARD" "$PAIR"
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: board-${{ matrix.board }}-${{ matrix.group }}
+          path: ${{ runner.temp }}/board/evidence/
+          if-no-files-found: error
+          compression-level: 0
+      - uses: actions/upload-artifact@v6
+        if: failure()
+        with:
+          name: first-attempt-${{ matrix.board }}-${{ matrix.group }}
+          path: |
+            ${{ runner.temp }}/board/games/
+            ${{ runner.temp }}/board/*/installed-tests.txt
+          if-no-files-found: warn

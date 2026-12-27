@@ -1,0 +1,87 @@
+--- a/falling_blocks.py
++++ b/falling_blocks.py
+@@ -407,4 +407,46 @@
+
+
++def accepted_action(obs, requested, tool):
++    receipt = obs.last_action or {}
++    cadence = (getattr(obs, "info", None) or {}).get("grid_frames")
++    ran, received = receipt.get("run_frame"), receipt.get("received_frame")
++    return (
++        type(cadence) is int and cadence > 0 and requested + cadence == obs.frame
++        and receipt.get("frame") == obs.frame and receipt.get("tool") == tool
++        and receipt.get("ok") is True
++        and not any(receipt.get(k) for k in ("error", "notice", "dropped", "replaced"))
++        and type(ran) is int and type(received) is int
++        and requested < ran <= received <= obs.frame
++    )
++
++
++def can_reveal(obs, last_time, strip, pile, centers):
++    """A single soft drop can expose the rest of a piece entering above a settled board."""
++    if len(strip) not in (2, 3) or any(y != 0 for _, y in strip):
++        return False
++    if not pile or min(y for _, y in pile) < 8:
++        return False
++    colors = np.array([centers[y, x] for x, y in strip], dtype=np.int16)
++    if np.ptp(colors, axis=0).max() > 50:
++        return False
++
++    info = getattr(obs, "info", None) or {}
++    frame = getattr(obs, "frame", None)
++    if (type(frame) is not int or info.get("grid_frames") != 4 or info.get("fps") != 20
++            or obs.elapsed_s != frame / 20 or last_time != (frame - 4) / 20
++            or not accepted_action(obs, frame - 4, "skip")):
++        return False
++    held = getattr(obs, "held", None) or {}
++    program = getattr(obs, "program", None)
++    if held.get("keys") != [] or held.get("buttons") != [] or program is None:
++        return False
++    if any(step.get("keys") != [] or step.get("buttons") != [] for step in program):
++        return False
++    return bool(re.search(
++        r"\bdown(?: arrow(?: key)?)? (?:moves? (?:it|the piece) down faster|"
++        r"speeds? (?:up )?(?:its|the) fall)\b", info.get("controls", "").lower()
++    ))
++
++
+ @dataclass(frozen=True)
+ class Rotation:
+@@ -416,16 +458,7 @@
+
+     def follows_press(self, obs, shape, row, pile, tool="press_key"):
+-        receipt = obs.last_action or {}
+-        cadence = (getattr(obs, "info", None) or {}).get("grid_frames")
+-        ran, received = receipt.get("run_frame"), receipt.get("received_frame")
+         return (
+-            type(cadence) is int and cadence > 0 and self.frame + cadence == obs.frame
+-            and receipt.get("frame") == obs.frame and receipt.get("tool") == tool
+-            and receipt.get("ok") is True
+-            and not any(receipt.get(k) for k in ("error", "notice", "dropped", "replaced"))
+-            and type(ran) is int and type(received) is int
+-            and self.frame < ran <= received <= obs.frame
+-            and self.shape == shape and self.row <= row
+-            and self.pile == pile
++            accepted_action(obs, self.frame, tool)
++            and self.shape == shape and self.row <= row and self.pile == pile
+         )
+
+@@ -511,4 +544,5 @@
+         previous_rotation, self.last_rotation = self.last_rotation, None
+         previous_run, self.horizontal_run = self.horizontal_run, None
++        last_time = self.stamp
+         if obs.elapsed_s < self.stamp:
+             self.grid = self.pile = self.jpeg = self.previous_cells = self.nested_opening = None
+@@ -569,5 +603,11 @@
+             and all(y > max(v for _, v in upper) + 1 for _, y in lower)
+         ):
+-            self.pile = lower
++            old_pile, self.pile = self.pile, lower
++            # A newly settled piece adds four cells, less any complete lines.
++            if (not self.on_nested_grid and previous == lower and old_pile is not None
++                    and old_pile != lower and len(lower) <= len(old_pile) + 4
++                    and (len(old_pile) + 4 - len(lower)) % len(g.xs) == 0
++                    and can_reveal(obs, last_time, upper, lower, centers)):
++                return "press_key", {"key": self.down}
+         if self.on_nested_grid and (self.pile is None or len(cells - self.pile) != 4 or not self.pile <= cells):
+             inferred = pile_below_falling_piece(previous, cells)
