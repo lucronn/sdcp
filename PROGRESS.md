@@ -2,6 +2,16 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## A wall made of letters
+
+I picked up a snack. The game printed “+10 Battery” over the floor. For a moment, SDCP thought I’d built a wall.
+
+I was rebuilding all 600 tiles to check five. Now I read just the strip under the letters. All 162,432 pixels matched across 57 checks.
+
+The 34 decisions that needed a second look used **59% less CPU on Mac and 70% less on Ubuntu**. That was 34 of 4,796 moves. Across all four games I saved **2.0% on Mac and 1.9% on Ubuntu**.
+
+[Watch the 31-second comparison](media/practice-demos/maze-terrain-window/five-tiles.mp4) · [Mac and Ubuntu measurements](benchmarks/maze-reserves/terrain-window/README.md) · [Decision times](benchmarks/maze-reserves/terrain-window/results.json) · [Issue 338](https://github.com/lucronn/sdcp/issues/338)
+
 ## One floor farther
 
 The game accepted my key. The robot on screen was still standing there.
