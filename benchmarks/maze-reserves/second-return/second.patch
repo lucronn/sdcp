@@ -1,0 +1,81 @@
+--- a/agent.py
++++ b/agent.py
+@@ -2916,6 +2916,30 @@
+             if a[2] == c[2] and b[2] == d[2]:
+                 self.recovering = True
+
++    def protect_exit(self, obs, cells, player, stairs, charge, proposed):
++        """Avoid paying for a second empty round trip when it spends the exit reserve."""
++        if self.recovering or len(self.steps) < 3 or self.steps[-3][2] != player:
++            return None
++        previous = self.steps[-2][2]
++        if (not current_maze_receipt(obs) or not TerminalMazeExit.valid_board(cells)
++                or cells.count('b') > 5):
++            return None
++        walls = bytes(c == '#' for c in cells)
++        neighbors = dungeon_passages(walls)[player]
++        if (previous, proposed) not in neighbors or any(cells[p] != '.' for p, _ in neighbors):
++            return None
++        if any(cells[p] == 'f' for step, _ in neighbors for p, _ in dungeon_passages(walls)[step]):
++            return None
++        batteries = tuple(i for i, c in enumerate(cells) if c == 'b')
++        reserve, key, _ = dungeon_charge_plan(walls, batteries, player, stairs, charge)
++        if reserve < 4 or not key or key == proposed:
++            return None
++        repeated = dungeon_charge_plan(walls, batteries, previous, stairs, charge - 1)[0]
++        if repeated >= 4:
++            return None
++        self.recovering = True
++        return key
++
+     def route(self, cells, player, stairs, charge):
+         if not self.recovering:
+             return None
+@@ -3569,18 +3593,21 @@
+         return None
+
+
++def current_maze_receipt(obs):
++    if HarvestWalk.clock(obs) != (1600, 1000) or obs.info['remaining_s'] <= 5:
++        return False
++    receipt = getattr(obs, 'last_action', None) or {}
++    ran, seen = receipt.get('run_frame'), receipt.get('received_frame')
++    return (receipt.get('ok') is True and receipt.get('frame') == obs.frame
++            and receipt.get('tool') in ('skip', 'press_key')
++            and type(ran) is int and type(seen) is int and obs.frame - 4 < ran <= seen <= obs.frame
++            and not any(receipt.get(k) for k in ('error', 'notice', 'dropped', 'replaced', 'refused')))
++
++
+ def station_approach(obs, cells, player, stairs, charge, batteries):
+     """Price a short walk to a battery near a flower, giving no credit for a future catch."""
+     if (len(batteries) < 2 or 'f' not in cells
+-            or not TerminalMazeExit.valid_board(cells) or HarvestWalk.clock(obs) != (1600, 1000)
+-            or obs.info['remaining_s'] <= 5):
+-        return None
+-    receipt = getattr(obs, 'last_action', None) or {}
+-    ran, seen = receipt.get('run_frame'), receipt.get('received_frame')
+-    if (receipt.get('ok') is not True or receipt.get('frame') != obs.frame
+-            or receipt.get('tool') not in ('skip', 'press_key')
+-            or type(ran) is not int or type(seen) is not int or not obs.frame - 4 < ran <= seen <= obs.frame
+-            or any(receipt.get(k) for k in ('error', 'notice', 'dropped', 'replaced', 'refused'))):
++            or not TerminalMazeExit.valid_board(cells) or not current_maze_receipt(obs)):
+         return None
+
+     walls = bytes(c == '#' for c in cells)
+@@ -4028,6 +4055,16 @@
+             if pickup_key:
+                 key = pickup_key
+                 corridor_allowed = False
++        if (key and corridor_allowed and crossing_key is None and budget_move is None
++                and self.active_charge_route and not self.trials and not self.charge_trials and not self.exhausted
++                and self.room_memory.override is None and self.room_memory.reserves.target is None
++                and type(prior_frame) is int and getattr(obs, 'frame', None) == prior_frame + 4
++                and cells == pictured_cells and all(type(n) is int and n > 0 for n in (floor, food, charge))
++                and hud.get('score') == floor * food):
++            departure = self.reversals.protect_exit(obs, cells, player, stairs, charge, key)
++            if departure:
++                key = departure
++                corridor_allowed = False
+         if key and food is not None and floor is not None:
+             offset = {'ArrowUp': -DUNGEON_WIDTH, 'ArrowDown': DUNGEON_WIDTH,
+                       'ArrowLeft': -1, 'ArrowRight': 1}.get(key)

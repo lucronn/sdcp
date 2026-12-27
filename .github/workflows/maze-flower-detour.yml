@@ -13,6 +13,7 @@ on:
           - return-intercept
           - harvest-step
           - station-approach
+          - second-return
       boards:
         description: Diagnostic, previous flower-return, or fresh boards
         type: choice
@@ -34,7 +35,7 @@ jobs:
             inputs.boards == 'fresh' && inputs.participant == 'return-intercept' && '["nov29","nov30","dec01","dec02"]' ||
             inputs.boards == 'fresh' && inputs.participant == 'harvest-step' && '["dec03","dec04","dec05","dec06"]' ||
             inputs.boards == 'fresh' && '["nov27","nov28"]' ||
-            inputs.participant == 'station-approach' && '["dec06"]' ||
+            (inputs.participant == 'station-approach' || inputs.participant == 'second-return') && '["dec06"]' ||
             inputs.participant == 'harvest-step' && '["nov25"]' ||
             (inputs.participant == 'early-refill' || inputs.participant == 'return-intercept') && '["nov28"]' ||
             '["nov26"]') }}
@@ -63,6 +64,7 @@ jobs:
             /benchmarks/maze-reserves/return-intercept/*.json
             /benchmarks/maze-reserves/harvest-step/*.json
             /benchmarks/maze-reserves/station-approach/*.json
+            /benchmarks/maze-reserves/second-return/*.json
             /benchmarks/ring-stacking/brief/package.json
             /benchmarks/ring-stacking/brief/selection.json
             /benchmarks/maze-reserves/nearby-exit/*.json
