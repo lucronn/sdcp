@@ -4,6 +4,8 @@ After the player buys a building, it reads its stone balance to find out whether
 
 In two ten-minute recordings, the earlier reader opened the JPEG twice on each of 25 purchase decisions. Reading it once cut those decisions’ CPU time by 38.9% on August and 38.7% on November. Both readers returned the original move on all 5,998 turns. The figures below time complete games, including turns without purchases. [Original measurements and affected frames](../build-read-diagnostic.json)
 
+A separate check ran each published notebook’s installed player and native helpers in its own process. Both players reproduced all 5,998 moves. The original inventory pixels and balances matched on all 25 purchases. The selected notebook made 50 decoder calls on those turns and the packaged experiment made 25. [Counts and purchase frames](full-games.json) · [Independent replay](full_games.py)
+
 ## What changed over a full recording
 
 | Host and 90-second map | Decision CPU saved | Lower CPU in paired runs | p95 decision CPU, selected → trial |
@@ -29,6 +31,14 @@ From the public checkout, the native comparison builds both experiments from the
 
 ```sh
 python benchmarks/cavebots/sampled-block-votes/native.py /tmp/cave-purchase --purchase
+```
+
+To check the ten-minute purchases, unpack `full-aug-trial.tar.zst` and `full-nov-trial.tar.zst` from the [full-game recordings](https://github.com/lucronn/sdcp/releases/tag/mine-scouting-full-games). Supply the two recording directories that contain `practice.json`.
+
+```sh
+python benchmarks/cavebots/sampled-block-votes/purchase/full_games.py \
+  /tmp/cave-purchase/base/source /tmp/cave-purchase/trial/installed \
+  /tmp/cave-purchase/base/kit AUGUST_RECORDING NOVEMBER_RECORDING
 ```
 
 The release includes request ledgers for the January map on each host. With the corresponding original camera archive from the [first experiment](https://github.com/lucronn/sdcp/releases/tag/cave-sampled-block-votes), this command restores the pictures, checks each serialized organizer request against its recorded digest and compares the two games. Supply the public organizer kit directory as the final argument.
