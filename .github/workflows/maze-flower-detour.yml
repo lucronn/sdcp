@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       participant:
-        description: Trial for the diagnostic board
+        description: Trial for the diagnostic board or fresh pair series
         type: choice
         default: flower-detour
         options:
@@ -12,7 +12,7 @@ on:
           - early-refill
           - return-intercept
       boards:
-        description: Diagnostic or follow-up boards for the return trial
+        description: Diagnostic, previous flower-return, or fresh boards
         type: choice
         default: diagnostic
         options:
@@ -26,12 +26,18 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        case: ${{ fromJSON(inputs.boards == 'previous' && '["nov13","nov18","nov25"]' || inputs.boards == 'fresh' && '["nov27","nov28"]' || (inputs.participant == 'early-refill' || inputs.participant == 'return-intercept') && '["nov28"]' || '["nov26"]') }}
+        case: >-
+          ${{ fromJSON(
+            inputs.boards == 'previous' && '["nov13","nov18","nov25"]' ||
+            inputs.boards == 'fresh' && inputs.participant == 'return-intercept' && '["nov29","nov30","dec01","dec02"]' ||
+            inputs.boards == 'fresh' && '["nov27","nov28"]' ||
+            (inputs.participant == 'early-refill' || inputs.participant == 'return-intercept') && '["nov28"]' ||
+            '["nov26"]') }}
         role: ${{ fromJSON(inputs.boards == 'fresh' && '["parent","trial"]' || '["trial"]') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     env:
-      STUDY: benchmarks/maze-reserves/${{ inputs.boards == 'diagnostic' && inputs.participant || 'flower-return' }}
+      STUDY: benchmarks/maze-reserves/${{ (inputs.boards == 'diagnostic' || (inputs.boards == 'fresh' && inputs.participant == 'return-intercept')) && inputs.participant || 'flower-return' }}
       NATIVE: benchmarks/maze-flower-approach/shared-arrow/pictured-landings/qualification/native.py
       CASE: ${{ matrix.case }}
       ROLE: ${{ matrix.role }}
@@ -76,7 +82,7 @@ jobs:
           if [ "$SETTINGS" = study.json ]; then
             python benchmarks/maze-reserves/flower-detour/package_clock.py "$RUNNER_TEMP/maze" ubuntu "$RUNNER_TEMP/assets" --case "$CASE"
           else
-            python "$STUDY/collect.py" "$RUNNER_TEMP/maze" "$CASE" "$ROLE" "$RUNNER_TEMP/assets"
+            python benchmarks/maze-reserves/flower-return/collect.py "$RUNNER_TEMP/maze" "$CASE" "$ROLE" "$RUNNER_TEMP/assets" --study "$STUDY"
           fi
       - uses: actions/upload-artifact@v6
         with:
@@ -117,6 +123,6 @@ jobs:
       - name: Publish the original camera and game receipts
         env:
           GH_TOKEN: ${{ github.token }}
-          PARTICIPANT: ${{ inputs.boards == 'diagnostic' && inputs.participant || 'flower-return' }}
+          PARTICIPANT: ${{ (inputs.boards == 'diagnostic' || (inputs.boards == 'fresh' && inputs.participant == 'return-intercept')) && inputs.participant || 'flower-return' }}
         run: |
           gh release upload "maze-$PARTICIPANT" --repo "$GITHUB_REPOSITORY" "$RUNNER_TEMP"/recording/*
