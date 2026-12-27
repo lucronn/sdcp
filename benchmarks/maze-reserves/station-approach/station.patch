@@ -1,0 +1,93 @@
+--- a/agent.py
++++ b/agent.py
+@@ -3567,6 +3567,54 @@
+             if board[self.flower] != 'f':
+                 return 'landed'
+         return None
++
++
++def station_approach(obs, cells, player, stairs, charge, batteries):
++    """Price a short walk to a battery near a flower, giving no credit for a future catch."""
++    if (len(batteries) < 2 or 'f' not in cells
++            or not TerminalMazeExit.valid_board(cells) or HarvestWalk.clock(obs) != (1600, 1000)
++            or obs.info['remaining_s'] <= 5):
++        return None
++    receipt = getattr(obs, 'last_action', None) or {}
++    ran, seen = receipt.get('run_frame'), receipt.get('received_frame')
++    if (receipt.get('ok') is not True or receipt.get('frame') != obs.frame
++            or receipt.get('tool') not in ('skip', 'press_key')
++            or type(ran) is not int or type(seen) is not int or not obs.frame - 4 < ran <= seen <= obs.frame
++            or any(receipt.get(k) for k in ('error', 'notice', 'dropped', 'replaced', 'refused'))):
++        return None
++
++    walls = bytes(c == '#' for c in cells)
++    neighbors = dungeon_passages(walls)[player]
++    if any(cells[pos] != '.' for pos, _ in neighbors):
++        return None
++    ground = ''.join(cells).replace('>', '#')
++    flowers = [i for i, c in enumerate(cells) if c == 'f']
++    routes = dungeon_routes(ground, player)
++    if any(f in routes and routes[f][0] <= 4 for f in flowers):
++        return None
++
++    directions = set()
++    for station in batteries:
++        if station not in routes or routes[station][0] > min(charge, 4):
++            continue
++        nearby = dungeon_routes(ground, station)
++        if not any(f in nearby and nearby[f][0] <= 4 for f in flowers):
++            continue
++        # A different pickup ends the approach. Only price a clear shortest path.
++        left = tuple(cell for cell in batteries if cell != station)
++        clear = list(ground)
++        for cell in left:
++            clear[cell] = '#'
++        toward = dungeon_routes(clear, station)
++        distance = routes[station][0]
++        if player not in toward or toward[player][0] != distance:
++            continue
++        after = min(49, charge - distance + 6)
++        exit_charge = _waypoint_charge(walls, left, station, stairs, after)[0]
++        # The best original exit has at most six. Four limits the detour to two charge.
++        if exit_charge >= 4:
++            directions.update(key for pos, key in neighbors if pos in toward and toward[pos][0] == distance - 1)
++    return directions.pop() if len(directions) == 1 else None
+
+
+ class DungeonNavigator:
+@@ -3917,6 +3965,7 @@
+                 self.wall_turn = visible, now
+         charge = hud.get('battery')
+         failed_route_pickup = None
++        station_move = None
+         if charge is not None and 0 < charge <= 24 and self.active_charge_route:
+             batteries = tuple(i for i, c in enumerate(cells) if c == 'b')
+             if len(batteries) <= 5:
+@@ -3940,10 +3989,16 @@
+                                                     remaining, first, key, protect_exit=(
+                                                         self.room_memory.reserves.target is None
+                                                         and hud.get('score') == floor * food))
++                if (key is None and 4 <= remaining <= 6 and not self.trials and not self.charge_trials
++                        and not self.exhausted and self.room_memory.override is None
++                        and self.room_memory.reserves.target is None and cells == pictured_cells
++                        and all(type(n) is int and n > 0 for n in (floor, food, charge))
++                        and hud.get('score') == floor * food):
++                    station_move = station_approach(obs, cells, player, stairs, charge, batteries)
+         key = self.reversals.route(cells, player, stairs, charge) or key
+         if key is None:
+             if self.active_charge_route:
+-                key = dungeon_charge_route(cells, player, stairs, hud.get('battery'))
++                key = station_move or dungeon_charge_route(cells, player, stairs, charge)
+             else:
+                 key = dungeon_direction(cells, player, stairs)
+         if self.room_memory.reserves.target is None and hud.get('score') == floor * food:
+@@ -3957,7 +4012,8 @@
+         key = budget_move or key
+         recalled = self.flower_visits.route(cells, player, stairs, charge, self.room_memory.recall_target, key)
+         crossing_key = self.room_memory.crossings.key()
+-        corridor_allowed = not redirected and recalled is None and (crossing_key is None or crossing_key == key)
++        corridor_allowed = (station_move is None and not redirected and recalled is None
++                            and (crossing_key is None or crossing_key == key))
+         key = crossing_key or recalled or key
+         finish_key = deadline_stair_step(getattr(obs, 'info', None) or {}, pictured_cells, player, stairs, hud, key)
+         if finish_key != key:

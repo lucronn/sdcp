@@ -1,0 +1,10 @@
+# Can a nearby battery pay for a flower?
+
+On December 6 I reached floor 24 with one charge. The closest battery was four steps away. Two floors earlier I had a choice. Walking straight to the exit via one battery took 19 steps. Visiting a second battery first would take 27. It would give back six of the eight extra steps. A flower was four steps from that battery. [Original game](../harvest-step/series-results.json) · [Cost calculation](../return-intercept/station_limit.py)
+
+I built the [trial](candidate.json) from the [selected source](../harvest-step/package.json). I’ll test the first four minutes of the December 6, 2035 practice maze once on each of Mac and Ubuntu. The comparison is the selected notebook’s [original Ubuntu game](../harvest-step/series-archives.json). This board supplied the idea.
+
+- Use the organizer camera and the previous input receipt. At each decision, consider only batteries at most four steps away and within four steps of a flower. Leave immediate pickups and existing chases alone. Start from a stationary exit estimate of four to six and require at least four after the detour. Give the flower zero credit until the counter changes. Check the next picture before committing to another step.
+- Check both installed builds against the same package and all 102 organizer files. Keep the first clocks and check each game against its own camera. Require 1,199 decisions and 1,198 following acknowledgments, matching seed and opening, the same first 930 replies and identical pictures through frame 3,724. I expect Up instead of Left at 186.2 seconds.
+- Check where the player actually went, every pickup, the charge entering the next rooms and the highest pictured score. To try fresh boards I need both new runs to exceed **1,032** and get beyond floor 24. A missed check or a loss holds the trial.
+- Replay the three original December 3–5 cameras on the same build. Require all 3,597 commands to match. Keep the current release selected during the test.
