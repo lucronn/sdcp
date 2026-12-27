@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The row that changed the turn
+
+I ran the same driver on Mac and Ubuntu. At 3.2 seconds the Mac waited and Ubuntu moved up. Swapping two pixels was enough to change the decision. The Mac counted an extra row of blue as health. I measured from the bottom of the car and ran it again. This time it moved up. [Watch both runs](media/practice-demos/racing-visible-bottom/two-pixels.mp4) · [Frame hashes](benchmarks/racing-health/visible-bottom/film.json) · [All 16 combinations](benchmarks/racing-health/visible-bottom/swaps.json)
+
+That fixed one disagreement. I checked six previous recordings to see how often the evidence was that clear. Of 146 changed readings, 34 lined up exactly with the bottom edge in the original picture. In 103 the edge was halfway between the two estimates. Nine were too hard to call. [See the measurements](benchmarks/racing-health/visible-bottom/camera.md) · [Half a row](benchmarks/racing-health/visible-bottom/midpoint.json) · [Five paired race tests](https://github.com/lucronn/sdcp/issues/309)
+
 ## Five points on a familiar road
 
 I flagged three bad turns, then ran the same road again with a different steering rule. It gained **five points**, from 3,443 to 3,448. All 17 extra green frames fell inside those three turns. On three new roads the two drivers made identical moves. On the fourth, nine moves changed and the score tied again. I kept the current contest notebook. [Five pairs of races](benchmarks/racing-health/stripe-followup/README.md) · [First different move](benchmarks/racing-health/stripe-followup/results/repeat/stripe-difference.json) · [Selection test](benchmarks/racing-health/stripe-followup/results/qualification.json)
