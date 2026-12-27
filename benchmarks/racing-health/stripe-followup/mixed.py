@@ -1,4 +1,5 @@
 """Compare both notebooks through the end of the same eight archived episodes."""
+from argparse import ArgumentParser
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -16,11 +17,12 @@ def fingerprint(rows):
     return sha256(json.dumps(rows, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
 
 
-def mixed(camera, release, trial, kit, source, output):
+def mixed(camera, release, trial, kit, source, output, *, trial_package=STRIPE):
     games = GAMES | {"memory_hard", "memory_easy", "columns", "warehouse"}
     output.mkdir()
-    report = compare(camera, release, trial, kit, source, output / "mixed", packages=(BASE, STRIPE), games=games)
-    starters = compare(camera, release, trial, kit, source, output / "starters", packages=(BASE, STRIPE))
+    packages = (BASE, trial_package)
+    report = compare(camera, release, trial, kit, source, output / "mixed", packages=packages, games=games)
+    starters = compare(camera, release, trial, kit, source, output / "starters", packages=packages)
     controls = [json.loads(row) for row in (output / "mixed/controls.jsonl").read_bytes().splitlines()]
     isolated = [json.loads(row) for row in (output / "starters/controls.jsonl").read_bytes().splitlines()]
     assert [row for row in controls if row["game"] in GAMES] == isolated
@@ -50,4 +52,9 @@ def mixed(camera, release, trial, kit, source, output):
 
 
 if __name__ == "__main__":
-    print(json.dumps(mixed(*(Path(p).resolve() for p in sys.argv[1:])), indent=2))
+    parser = ArgumentParser(description=__doc__)
+    for name in ("camera", "release", "trial", "kit", "source", "output"):
+        parser.add_argument(name, type=Path)
+    parser.add_argument("--trial-package", type=Path, default=STRIPE)
+    paths = {name: path.resolve() for name, path in vars(parser.parse_args()).items()}
+    print(json.dumps(mixed(**paths), indent=2))

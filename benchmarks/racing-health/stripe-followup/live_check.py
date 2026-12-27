@@ -43,6 +43,12 @@ def play(root):
 
 
 def check(root, reader, kit):
+    reference = read(HERE.parent / "one-step-in-reserve/results/crash/trial-off_line.json")
+    expected_photo = read(HERE / "scores/crash.json")["games"]["trial"]["recovered"]
+    return compare_finish(root, reader, kit, reference, expected_photo)
+
+
+def compare_finish(root, reader, kit, reference, expected_photo):
     sys.path[:0] = [str(reader), str(kit)]
     from agent import track_image
     from practice_notebook import racing_samples
@@ -51,7 +57,6 @@ def check(root, reader, kit):
     record = read(root / "practice.json")
     native, = read(root / "gga_run_details.json")["per_game_results"]
     rows = [json.loads(row) for row in (root / "turns.jsonl").read_bytes().splitlines()]
-    reference = read(HERE.parent / "one-step-in-reserve/results/crash/trial-off_line.json")
     assert record["notebook_sha256"] == reference["notebook"]
     assert sha256((reader / "practice_notebook.py").read_bytes()).hexdigest() == read(
         HERE / "scores/tested.json")["practice_notebook.py"]
@@ -84,7 +89,6 @@ def check(root, reader, kit):
     for row in rows:
         if "race_finish" in row:
             transitions.append({k: row[k] for k in ("frame", "race_screen", "race_score", "race_finish")})
-    expected_photo = read(HERE / "scores/crash.json")["games"]["trial"]["recovered"]
     pictured = any(item["image_sha256"] == photo["sha256"] and item["frame"] == photo["frame"]
                    for transition in transitions for item in transition["race_finish"])
     return dict(notebook=record["notebook_sha256"], reader=sha256((reader/"practice_notebook.py").read_bytes()).hexdigest(),
