@@ -4,7 +4,7 @@ from hashlib import sha256
 import json
 
 from build_player import HERE, BASE, read
-from measure_bar import comparison, recording, witness
+from measure_bar import comparison, matches, recording, witness
 from score import score
 
 
@@ -70,6 +70,32 @@ def verify_redrawn_clear(game, clear):
         game["failures"].remove("unverified_clears")
 
 
+def ending_after_clear(camera, game):
+    """A complete final packet can show only the remainder, with no new piece."""
+    if game["terminal"] or game["failures"] or not game["clears"]:
+        return None
+    event = game["clears"][-1]
+    tick = event["frame"]
+    last = len(camera.timeline)
+    if (tick != last - 3 or not event.get("observed_at_final_position")
+            or event["piece_frame"] != tick - 1 or not all(e["verified"] for e in game["clears"])
+            or any(camera.timeline[t] != event["after"] for t in range(tick, last + 1))):
+        return None
+    before, final = camera.board_at(tick - 1), camera.board_at(last)
+    rows = [r for r in range(20) if all((r, col) in before for col in range(10))]
+    remaining = {(r + sum(row > r for row in rows), col): rgb
+                 for (r, col), rgb in before.items() if r not in rows}
+    if (not rows or rows != event["rows"] or final.keys() != remaining.keys()
+            or not matches(remaining, final) or camera.timeline[tick - 1] != event["before"]):
+        return None
+    removed = sum(len(e["rows"]) for e in game["clears"]) * 10
+    total = len(final) + removed
+    if total % 4 or removed != game["pictured_rows"] * 10:
+        return None
+    return dict(clear_frame=tick, before=event["before"], final_picture=event["after"],
+                fixed_cells=len(final), removed_cells=removed, pieces_placed=total // 4)
+
+
 def totals(pairs):
     counts = {}
     for role in ROLES:
@@ -81,7 +107,7 @@ def totals(pairs):
     return counts
 
 
-def assess():
+def assess(check=False):
     protocol = read(HERE / "protocol.json")
     goals = protocol["goals"]
     run = read(HERE / "run.json")
@@ -95,6 +121,18 @@ def assess():
         assert receipt["verified_kit_files"] == 102
         assert receipt["tests"]["trial"] == read(HERE / "package.json")["installed_tests"]
         boards[case] = pair(case, protocol, receipt, replays)
+    if check:
+        initial = summary(boards, goals, replays)
+        assert read(HERE / "initial-count.json") == json.loads(json.dumps(initial, allow_nan=False))
+    for case, games in boards.items():
+        for role in ROLES:
+            if games[role]["ending_pile"] is None:
+                camera = recording(HERE / f"{case}-{role}.tar.xz")
+                games[role]["ending_pile"] = ending_after_clear(camera, games[role])
+    return summary(boards, goals, replays)
+
+
+def summary(boards, goals, replays):
     known = boards[goals["diagnostic"]]
     fresh = totals([boards[case] for case in goals["fresh"]])
     games = [p[role] for p in boards.values() for role in ROLES]
@@ -103,8 +141,14 @@ def assess():
                                 and g["pictures"] == 3596 for g in games),
         seeds=len({p["trial"]["seed"] for p in boards.values()}) == len(boards),
         survival=all(p["survived"] for p in boards.values()),
-        original=known["first_change"] == goals["frame"] and known["both_taps_seen"],
-        fresh_motion=fresh["visible_pairs"] >= goals["minimum_restores"],
+        original=(known["first_change"] == goals["frame"] and known["bar"]["passed"]
+                  and any(r["frame"] == goals["frame"] for r in known["trial"]["restores"])),
+        original_rows=(known["trial"]["rows"] >= goals["minimum_original_rows"]
+                       and known["trial"]["rows"] > known["selected"]["rows"]),
+        original_pieces=(all(known[r]["ending_pile"] is not None for r in ROLES)
+                         and known["trial"]["ending_pile"]["pieces_placed"] >= goals["minimum_original_pieces"]
+                         and known["trial"]["ending_pile"]["pieces_placed"]
+                         > known["selected"]["ending_pile"]["pieces_placed"]),
         fresh_pieces=(fresh["trial"]["pieces"] is not None and fresh["selected"]["pieces"] is not None
                       and fresh["trial"]["pieces"] - fresh["selected"]["pieces"] >= goals["minimum_piece_gain"]),
         fresh_gain=fresh["trial"]["rows"] - fresh["selected"]["rows"] >= goals["minimum_fresh_gain"],
@@ -120,8 +164,9 @@ if __name__ == "__main__":
     cli.add_argument("--check", action="store_true")
     if not __debug__:
         cli.error("Run with assertions enabled")
-    result = assess()
-    if cli.parse_args().check:
+    args = cli.parse_args()
+    result = assess(check=args.check)
+    if args.check:
         # The row checker uses coordinate tuples. JSON stores them as arrays.
         assert read(HERE / "results.json") == json.loads(json.dumps(result, allow_nan=False))
         print(result["checks"], result["fresh"], result["totals"])

@@ -2,6 +2,16 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Four missing cells
+
+The orange piece disappeared for **50 milliseconds**. SDCP spent **28.6 seconds** considering the matter.
+
+I taught it to remember where the piece landed for one more turn. This time it moved the bar left and cleared the row in **4.45 seconds**. Same three-minute board, **13 rows instead of 6**.
+
+I tried six new boards. The fix never kicked in. Both versions made the same 5,394 decisions and cleared 68 rows.
+
+[Watch the 33-second comparison](media/practice-demos/bar-redraw/four-missing-cells.mp4) · [All seven pairs](benchmarks/falling-blocks/bar-redraw/README.md) · [Measurements](benchmarks/falling-blocks/bar-redraw/results.json) · [Issue 345](https://github.com/lucronn/sdcp/issues/345)
+
 ## One picture late
 
 The game accepted the key. The picture showing it worked arrived 50 milliseconds late. I taught SDCP to remember what it pressed.
