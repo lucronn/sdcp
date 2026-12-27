@@ -1,0 +1,107 @@
+--- a/falling_blocks.py
++++ b/falling_blocks.py
+@@ -225,18 +225,56 @@
+     }
+
+
++def supported_piece(previous, pile, height):
++    if previous is None or len(previous) != len(pile) + 4 or not pile <= previous:
++        return None
++    fixed = previous - pile
++    if not connected(fixed) or not any(y + 1 == height or (x, y + 1) in pile for x, y in fixed):
++        return None
++    return fixed
++
++
+ def missed_entry(obs, grid, centers, previous, pile, piece):
+     """Verify an entry above the same landing in this four-frame observation."""
+-    if previous is None or not pile <= previous:
+-        return None
+-    fixed = previous - pile
+-    falling = piece - fixed
+-    if len(fixed) != 4 or len(falling) != 4 or not connected(fixed) or not connected(falling):
+-        return None
+-    if not any(y + 1 == len(grid.ys) or (x, y + 1) in pile for x, y in fixed):
++    fixed = supported_piece(previous, pile, len(grid.ys))
++    if fixed is None:
++        return None
++    return observed_entry(obs, grid, centers, previous, piece - fixed, fixed)
++
++
++def cleared_entry(obs, grid, centers, previous, pile, cells, last_time):
++    """Reconstruct a clear only when the next piece has already left row zero."""
++    width, height = len(grid.xs), len(grid.ys)
++    # Count the four cells that landed and the four that just entered.
++    removed = len(pile) + 8 - len(cells)
++    if not 0 < removed <= 4 * width or removed % width:
++        return None
++    if supported_piece(previous, pile, height) is None or width in Counter(y for _, y in pile).values():
++        return None
++
++    frame = getattr(obs, "frame", None)
++    info = getattr(obs, "info", None) or {}
++    receipt = getattr(obs, "last_action", None) or {}
++    tool = receipt.get("tool")
++    if (type(frame) is not int or info.get("fps") != 20 or info.get("grid_frames") != 4
++            or last_time != (frame - 4) / 20 or tool not in ("skip", "press_key", "sequence")
++            or receipt.get("refused") or not accepted_action(obs, frame - 4, tool)):
++        return None
++
++    columns = columns_after(previous, width, height)
++    settled = {(x, height - 1 - bit) for x, column in enumerate(columns)
++               for bit in range(column.bit_length()) if column & (1 << bit)}
++    if not settled <= cells:
++        return None
++    return observed_entry(obs, grid, centers, settled, cells - settled)
++
++
++def observed_entry(obs, grid, centers, settled, falling, fixed=None):
++    """Confirm the same stationary pile and the moving piece in two pictures."""
++    if len(falling) != 4 or not connected(falling):
+         return None
+     drop = min(y for _, y in falling)
+-    if drop not in (1, 2) or max(y for _, y in falling) + 1 >= min(y for _, y in previous):
++    if drop not in (1, 2) or (settled and max(y for _, y in falling) + 1 >= min(y for _, y in settled)):
+         return None
+
+     frames = getattr(obs, "frames", ())
+@@ -250,7 +288,8 @@
+         return None
+
+     entered = {(x, y - drop) for x, y in falling}
+-    for group in (fixed, falling):
++    groups = (falling,) if fixed is None else (fixed, falling)
++    for group in groups:
+         colors = np.array([centers[y, x] for x, y in group], dtype=np.int16)
+         if np.ptp(colors, axis=0).max() > 50:
+             return None
+@@ -259,13 +298,13 @@
+     if not entry:
+         return None
+     earlier = grid.selected_centers(entry)
+-    if earlier is None or occupied_cells(earlier, grid.background) != previous | entered:
+-        return None
+-    if any(distance(earlier[y, x], centers[y, x]) > 50 for x, y in previous):
++    if earlier is None or occupied_cells(earlier, grid.background) != settled | entered:
++        return None
++    if any(distance(earlier[y, x], centers[y, x]) > 50 for x, y in settled):
+         return None
+     if any(distance(earlier[y, x], centers[y + drop, x]) > 50 for x, y in entered):
+         return None
+-    return previous
++    return settled
+
+
+ def landed(pile, shape, left, top, height):
+@@ -724,6 +763,11 @@
+                     and (len(old_pile) + 4 - len(lower)) % len(g.xs) == 0
+                     and can_reveal(obs, last_time, upper, lower, centers)):
+                 return "press_key", {"key": self.down}
++        elif not self.on_nested_grid and self.pile is not None:
++            recovered = cleared_entry(obs, g, centers, previous, self.pile, cells, last_time)
++            if recovered is not None:
++                self.pile = recovered
++                previous_rotation = previous_run = previous_down = None
+         if self.on_nested_grid and (self.pile is None or len(cells - self.pile) != 4 or not self.pile <= cells):
+             inferred = pile_below_falling_piece(previous, cells)
+             if inferred is not None:
