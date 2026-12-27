@@ -6,7 +6,7 @@ on:
         description: Cavebots comparison
         type: choice
         default: scouting
-        options: [scouting, sampled-votes, purchase-rows, nearby-dig, visible-offer]
+        options: [scouting, sampled-votes, purchase-rows, nearby-dig, visible-offer, generator-line]
   release:
     types: [published]
 
@@ -51,7 +51,7 @@ jobs:
   sampled-votes:
     if: github.event_name == 'workflow_dispatch' && inputs.comparison != 'scouting'
     runs-on: ubuntu-24.04
-    timeout-minutes: 18
+    timeout-minutes: ${{ inputs.comparison == 'generator-line' && 32 || 18 }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -59,6 +59,7 @@ jobs:
           sparse-checkout: |
             /benchmarks/**/*.py
             /benchmarks/cavebots/sampled-block-votes/
+            /benchmarks/cavebots/generator-line/
             /benchmarks/cavebots/first-visible-offer/
             /benchmarks/cavebots/scouting-order/**/archives.json
             /benchmarks/flapping-gaps/**/retry-outcome/package.json
@@ -77,6 +78,10 @@ jobs:
           PYTHONDONTWRITEBYTECODE: '1'
           COMPARISON: ${{ inputs.comparison }}
         run: |
+          if [ "$COMPARISON" = generator-line ]; then
+            python -u benchmarks/cavebots/generator-line/native.py "$RUNNER_TEMP/cave-votes"
+            exit
+          fi
           if [ "$COMPARISON" = visible-offer ]; then
             python -u benchmarks/cavebots/first-visible-offer/native.py "$RUNNER_TEMP/cave-votes"
             exit
@@ -86,7 +91,7 @@ jobs:
           if [ "$COMPARISON" = nearby-dig ]; then args+=(--nearby); fi
           python -u benchmarks/cavebots/sampled-block-votes/native.py "$RUNNER_TEMP/cave-votes" "${args[@]}"
       - uses: actions/upload-artifact@v6
-        if: always() && inputs.comparison != 'visible-offer'
+        if: always() && inputs.comparison != 'visible-offer' && inputs.comparison != 'generator-line'
         with:
           name: ${{ inputs.comparison == 'nearby-dig' && 'cave-nearby-results' || inputs.comparison == 'purchase-rows' && 'cave-purchase-results' || 'cave-block-votes' }}
           compression-level: 0
@@ -122,3 +127,12 @@ jobs:
           name: cave-dig-march-ubuntu
           compression-level: 0
           path: ${{ runner.temp }}/cave-votes/cave-dig-march-ubuntu.tar.gz
+      - uses: actions/upload-artifact@v6
+        if: always() && inputs.comparison == 'generator-line'
+        with:
+          name: cave-generator-games
+          compression-level: 0
+          path: |
+            ${{ runner.temp }}/cave-votes/linux-games.tar.zst
+            ${{ runner.temp }}/cave-votes/optical.json
+            ${{ runner.temp }}/cave-votes/tests.txt

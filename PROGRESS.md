@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Reading the generator price
+
+Both Cavebots players saw the same generator for sale at **62.8 seconds**. They had one iron and 23 stone. The old reader looked at three letters, missed the offer and ordered another dig. The revised reader checked the full price and pressed Q. At **63.2 seconds**, its stone counter dropped from **23 to 17**. With the same purchase timing, it finished April with **four buildings instead of two**, and one fewer excavation. [Watch the two decisions](media/practice-demos/cave-generator-price/the-generator-offer.mp4) · [Source, original pictures and measured outcomes](benchmarks/cavebots/generator-line/)
+
 ## Why the miners chose different robots
 
 Both Cavebots players dug the same iron and had exactly the same resources. The nearby block looked different in their pictures. One player read a bonus and went three blocks north for a patrol robot. The other read the words “Contains Patrol bot” beside the iron and took the one-block trip. I replayed all **898 moves** from the two April games. [Watch the two choices](media/practice-demos/cave-purchase-opening/the-next-robot.mp4) · [Pictures and decisions](benchmarks/cavebots/first-visible-offer/opening/)
