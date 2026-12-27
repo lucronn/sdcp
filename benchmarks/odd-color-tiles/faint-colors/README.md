@@ -27,3 +27,5 @@ Both notebooks received identical recorded organizer requests from all four publ
 ## Reproduce
 
 Extract either fresh-course archive into a directory and run `python advances.py DIRECTORY` with Python 3.12, NumPy, Pillow and Polars. For an original-course archive add `--original`. Save the resulting JSON and run `python terminal.py DIRECTORY RESULT.json mac`, using `ubuntu` for Ubuntu recordings. The four public games can be restored from the [original mixed practice camera](../../mixed-practice-roster/complete-camera/) and compared with `public_replay.py`. Run `python qualification.py` to check the published result. [Archive hashes](archives.json) · [Source and notebook build](build.py)
+
+The later win-screen comparison used two unopened courses. The revision won both on both hosts. [Win-screen result and final pictures](win-check/)

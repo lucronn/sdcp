@@ -11,17 +11,16 @@ sys.path.insert(0,str(COLOR))
 from film import DIM,INK,PAPER,font
 
 
-def render(roots,results,dest):
-    order=("wide","square","original")
+def render(roots,results,dest,order=("wide","square","original")):
     hosts=("mac","ubuntu")
-    canvas=Image.new("RGB",(1260,1388),PAPER)
+    canvas=Image.new("RGB",(1260,122+422*len(order)),PAPER)
     d=ImageDraw.Draw(canvas)
     d.text((24,14),"Where each game ended",font=font(38,True),fill=INK)
     d.text((24,69),"Original pictures at 29.8 game seconds. The top strip enlarges the level and hearts.",font=font(21),fill=DIM)
     details={}
     for h,host in enumerate(hosts):
         for c,case in enumerate(order):
-            y=112+(h*3+c)*211
+            y=112+(h*len(order)+c)*211
             for j,role in enumerate(("selected","revised")):
                 name=role+"-"+case
                 card=results[host][name]
@@ -57,5 +56,12 @@ def render(roots,results,dest):
 if __name__=="__main__":
     root=Path(sys.argv[1])
     folders={"mac":(root/"games",root/"known"),"ubuntu":(root/"ubuntu-games",root/"original-ubuntu/ubuntu-games")}
-    reports={h:{**json.loads((root/(h+"-results.json")).read_bytes()),**json.loads((root/("mac-known.json" if h=="mac" else "original-ubuntu/ubuntu-results.json")).read_bytes())} for h in folders}
-    print(json.dumps(render(folders,reports,Path(sys.argv[2])),indent=2))
+    reports={h:json.loads((root/(h+"-results.json")).read_bytes()) for h in folders}
+    if sys.argv[3:]==["--win-check"]:
+        cases=("oblong","compact")
+    else:
+        cases=("wide","square","original")
+        for h,report in reports.items():
+            original="mac-known.json" if h=="mac" else "original-ubuntu/ubuntu-results.json"
+            report.update(json.loads((root/original).read_bytes()))
+    print(json.dumps(render(folders,reports,Path(sys.argv[2]),cases),indent=2))
