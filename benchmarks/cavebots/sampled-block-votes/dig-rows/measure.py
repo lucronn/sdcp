@@ -1,5 +1,5 @@
 """Time three independent installed players and check their actual picture reads."""
-from collections import Counter
+import argparse
 from contextlib import ExitStack
 from functools import wraps
 from hashlib import sha256
@@ -67,6 +67,7 @@ def confirmation_reads(module, reference, sequence):
             calls.clear()
             requested_board = False
             order = player.cave.order
+            core = player.cave.core
             action = player.step(obs, [])
             assert (action.tool, action.params) == expected
             if not views:
@@ -82,14 +83,15 @@ def confirmation_reads(module, reference, sequence):
                 rgb = view.crop(box).tobytes()
                 assert rgb == full.crop(box).tobytes(), (obs.frame, box)
                 digest.update(rgb)
-            rows.append({"frame":obs.frame, "point":[x,y], "board":requested_board,
+            rows.append({"frame":obs.frame, "point":[x,y], "distance":abs(x-core[0])+abs(y-core[1]),
+                         "board":requested_board,
                          "crops":digest.hexdigest(), "decodes":captured})
     return rows
 
 
-def worker(role, package, selected, kit, course):
+def worker(role, package, selected, kit, course, trial_study):
     sys.path[:0] = [str(package), str(kit)]
-    pins = {"selected":PARENT, "purchase":HERE.parent/"purchase", "dig":HERE}
+    pins = {"selected":PARENT, "purchase":HERE.parent/"purchase", "dig":trial_study}
     expected = read(pins[role]/"package.json")["notebook"]
     assert sha256((package.parent/"sdcp-contest.ipynb").read_bytes()).hexdigest() == expected
     module = installed(package, "cave_player")
@@ -118,11 +120,11 @@ def receive(process):
     return json.loads(line)
 
 
-def compare(installs, kit, course):
+def compare(installs, kit, course, trial_study):
     players, proofs, runs = {}, {}, []
     with ExitStack() as stack:
         for role, package in installs.items():
-            cmd = [sys.executable, __file__, "--worker", role, package, installs["selected"], kit, course]
+            cmd = [sys.executable, __file__, "--worker", role, package, installs["selected"], kit, course, trial_study]
             proc = stack.enter_context(subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True))
             stack.callback(proc.stdin.close)
             players[role] = proc
@@ -132,7 +134,7 @@ def compare(installs, kit, course):
             for key in ("turns","surveys","blocks","boards_sha256"):
                 assert proof[key] == first[key]
             for a, b in zip(first["digs"], proof["digs"], strict=True):
-                assert all(a[key] == b[key] for key in ("frame","point","board","crops"))
+                assert all(a[key] == b[key] for key in ("frame","point","distance","board","crops"))
         for index in range(8):
             order = list(players) if index%2 == 0 else list(reversed(players))
             clocks = {}
@@ -154,9 +156,18 @@ def compare(installs, kit, course):
 
 
 if __name__ == "__main__":
-    if sys.argv[1] == "--worker":
+    if sys.argv[1:2] == ["--worker"]:
         worker(sys.argv[2], *map(Path, sys.argv[3:]))
     else:
-        selected, purchase, dig, kit, july, november = map(Path, sys.argv[1:])
-        installs = {"selected":selected, "purchase":purchase, "dig":dig}
-        print(json.dumps({k:compare(installs, kit, path) for k,path in (("july",july),("november",november))}, indent=2))
+        parser = argparse.ArgumentParser(description=__doc__)
+        for name in ("selected", "purchase", "dig", "kit", "july", "november"):
+            parser.add_argument(name, type=Path)
+        parser.add_argument("--nearby", action="store_true")
+        parser.add_argument("--august", type=Path)
+        args = parser.parse_args()
+        installs = {"selected":args.selected, "purchase":args.purchase, "dig":args.dig}
+        courses = {"july":args.july, "november":args.november}
+        if args.august:
+            courses["august"] = args.august
+        study = HERE / "nearby" if args.nearby else HERE
+        print(json.dumps({k:compare(installs, args.kit, path, study) for k,path in courses.items()}, indent=2))

@@ -1,0 +1,35 @@
+--- a/agent.py
++++ b/agent.py
+@@ -4081,2 +4081,11 @@
+ def cave_image(jpeg, *, bands=False, resource_first=False, requested=(), packed=False, survey_rows=()):
++    if bands and packed and (requested or not resource_first):
++        try:
++            plan = cave_survey_plan(requested or survey_rows)
++        except ImportError:
++            plan = None
++        if plan is not None:
++            frame = plan.decode(jpeg, 1600, 900, 2)
++            if frame is not None:
++                return CaveSurveyView(jpeg, frame)
+     if bands and requested:
+@@ -4108,10 +4117,2 @@
+         else:
+-            try:
+-                plan = cave_survey_plan(survey_rows)
+-            except ImportError:
+-                plan = None
+-            if plan is not None:
+-                frame = plan.decode(jpeg, 1600, 900, 2)
+-                if frame is not None:
+-                    return CaveSurveyView(jpeg, frame)
+             frame = read_frame(jpeg, 1600, 900, 2)
+@@ -4694,4 +4695,7 @@
+         elif read_reach:
+-            y = order.point[1]
+-            image = cave_image(obs.image, bands=True, requested=((y-6, y+7), (y+31, y+47), (498, 526)))
++            x, y = order.point
++            distance = abs(x - self.core[0]) + abs(y - self.core[1])
++            # A nearby dig often needs the next board from this very same picture.
++            image = cave_image(obs.image, bands=True, packed=distance <= 3 * 32,
++                               requested=((y-6, y+7), (y+31, y+47), (498, 526)))
+         else:
