@@ -1,4 +1,5 @@
 """Rebuild practice receipts from original SDK requests and check every supplied picture."""
+from argparse import ArgumentParser
 from functools import partial
 from hashlib import sha256
 from io import BytesIO
@@ -115,12 +116,18 @@ def check_pair(root):
 
 
 if __name__ == "__main__":
-    source, kit, target = (Path(p).resolve() for p in sys.argv[1:4])
-    sys.path[:0] = [str(source), str(kit)]
-    target.mkdir(exist_ok=True)
-    for course in sys.argv[4:]:
-        report = check_pair(ORIGINAL / course)
-        (target / (course + ".json")).write_text(json.dumps(report, indent=2) + "\n")
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("source", type=Path)
+    parser.add_argument("kit", type=Path)
+    parser.add_argument("target", type=Path)
+    parser.add_argument("courses", nargs="+")
+    parser.add_argument("--results", type=Path, default=ORIGINAL)
+    args = parser.parse_args()
+    sys.path[:0] = [str(args.source.resolve()), str(args.kit.resolve())]
+    args.target.mkdir(exist_ok=True)
+    for course in args.courses:
+        report = check_pair(args.results / course)
+        (args.target / (course + ".json")).write_text(json.dumps(report, indent=2) + "\n")
         for role, entry in report["games"].items():
             print(course, role, entry["original"]["score"], entry["recovered"]["score"],
                   entry["full_camera"]["score"], len(entry["extra"]), entry["agrees"], flush=True)

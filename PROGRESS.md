@@ -2,6 +2,18 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Five points on a familiar road
+
+I flagged three bad turns, then ran the same road again with a different steering rule. It gained **five points**, from 3,443 to 3,448. All 17 extra green frames fell inside those three turns. On three new roads the two drivers made identical moves. On the fourth, nine moves changed and the score tied again. I kept the current contest notebook. [Five pairs of races](benchmarks/racing-health/stripe-followup/README.md) · [First different move](benchmarks/racing-health/stripe-followup/results/repeat/stripe-difference.json) · [Selection test](benchmarks/racing-health/stripe-followup/results/qualification.json)
+
+On one of the new roads both drivers got 2,124. My original scorer gave them 2,123 each. At least it was impartial. Reading 21 extra pictures across 18 races gave me the same 18 scores as checking all 215,928 pictures. [Result card](benchmarks/racing-health/stripe-followup/scores/b-7475.jpg) · [Scorer checks](benchmarks/racing-health/stripe-followup/scores/followup/) · [Live Ubuntu run](benchmarks/racing-health/stripe-followup/scores/ubuntu.json)
+
+## Two pixels changed the steering
+
+I ran the same notebook on Mac and Ubuntu. Both drivers made the same first 15 moves. At **3.20 seconds** the Ubuntu driver moved up for four ticks. The Mac driver waited. The score was 16 on both screens. [First steering difference](benchmarks/racing-health/stripe-followup/scores/two-pixels.png) · [Original Mac picture](benchmarks/racing-health/stripe-followup/scores/mac-64.jpg) · [Original Ubuntu picture](benchmarks/racing-health/stripe-followup/scores/ubuntu-64.jpg)
+
+I swapped colors between the two pictures at three spots on the edge of the car. I tried every combination. Swapping one pixel kept the same move. Swapping any two shifted the estimated center of the car by one row. That changed its health reading enough to flip the move. [All 16 checks](benchmarks/racing-health/stripe-followup/scores/first-split.json) · [Reproduce the comparison](benchmarks/racing-health/stripe-followup/finish.md)
+
 ## The point between two decisions
 
 The game said 1,909. My scorer said 1,908. For once I could blame the scorekeeper. I wrote that too. [Watch the missing point](media/practice-demos/racing-last-point/last-point.mp4) · [Five frames](benchmarks/racing-health/stripe-followup/film.json)
