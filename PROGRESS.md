@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Turning back after the refill
+
+At 17.80 seconds both cars were headed for the same blue square. The old player kept driving toward it. The revision could see that two keys already in the queue would collect it, so it turned back toward the scoring stripe. Both took the refill at 17.90. The revision got back on the stripe **0.20 seconds sooner** and finished **170 to 168**. [Watch the 12-second side-by-side](media/practice-demos/racing-queued-refill/already-on-the-route.mp4) · [Both games and the first different move](benchmarks/racing-health/queued-refill/mac-known.json)
+
+On a new 45-second layout the revision gained **3 points on Mac** and **1 on Ubuntu**. The second layout tied at **243** on both hosts. In all eight instances where the player counted on its scheduled steering to collect a refill, the car’s fill visibly rose within two frames. [Six paired races](benchmarks/racing-health/queued-refill/qualification.json) · [Picture-by-picture check](benchmarks/racing-health/queued-refill/) · [Full ten-minute public course](https://github.com/lucronn/sdcp/actions/runs/52067766459)
+
 ## Which rows repeat in the racing camera
 
 About **62% of the resized rows** in two Off Line recordings could be copied from the row above. The revised reader returned the same pixels on **1,168 pictures** and made the same **297 steering decisions**. On a new run of the standard course, both notebooks scored **168** on Mac and Ubuntu. All **149** decision pictures and controls matched within each pair. [Watch the 10-second row overlay](media/practice-demos/racing-camera-rows/repeated-rows.mp4) · [Pictures and controls from the fresh race](benchmarks/held-out-racing/equal-camera-rows/mac-fresh.json)
