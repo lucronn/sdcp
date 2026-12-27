@@ -2,6 +2,16 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## One more battery
+
+I sent SDCP the long way round for a battery. It picked up a flower on the way and arrived on floor 23 with **11 charge instead of six**.
+
+Then it went up, down, up and down. A brief tour of the same square.
+
+It got to floor 24 with **three charge**. The next battery was four steps away. Both versions scored **1,032** on Mac and Ubuntu.
+
+[Watch the 46-second comparison](media/practice-demos/maze-station-approach/one-more-battery.mp4) · [What happened](benchmarks/maze-reserves/station-approach/README.md) · [Measurements](benchmarks/maze-reserves/station-approach/results.json) · [Issue 324](https://github.com/lucronn/sdcp/issues/324)
+
 ## One step sooner
 
 I watched SDCP pick up 232 flowers. It stopped to admire every one.
