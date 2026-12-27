@@ -4,6 +4,8 @@
 
 ## Reading the finished smelter
 
+On the August development map the miner waited for the stone counter to confirm a purchase. Reading the finished building let it click its next target at **441.80 seconds**. The previous miner waited until **443.00 seconds**. Both saw identical decision pictures through the first different click. The revised miner dug **83 blocks** by the end of the game, the earlier miner dug **81**, and both had ten purchases with exact stone payments. [Watch the two live games side by side](media/practice-demos/cave-smelter-controls/when-the-miner-moves.mp4) · [Original frames, actions and outcomes](benchmarks/cavebots/completed-smelter/participant/august-mac.json)
+
 On a live Cavebots replay the miner ordered a smelter at **42.0 seconds**. At **42.25 seconds** the game printed “Smelter [HP: 100%]” and stone fell from 15 to 10. An independent check found the same full-health heading in four of five distinct archived purchases. On the fifth, the tooltip disappeared. The reader left that one open. [Five original picture sequences](benchmarks/cavebots/completed-smelter/smelter-headings.png) · [Live game and measurements](benchmarks/cavebots/completed-smelter/)
 
 On the August replay the smelter cost **five stone**, and the stone counter fell by four. The first full-health building and the new balance appeared together at **441.65 seconds**, 0.25 seconds after the order. The next decision could read them at 441.80 seconds. All 2,249 decisions and 2,248 input receipts were present. [Watch the two purchases](media/practice-demos/cave-smelter-heading/did-the-smelter-build.mp4) · [Measured frames and balances](benchmarks/cavebots/completed-smelter/august-live.json)

@@ -10,6 +10,12 @@ The fixed source package regenerated the exact played notebook on the Mac, compi
 
 On Ubuntu the August parent reached **319.6 of 450 game seconds** before the organizer's wall-clock cutoff. Software rendering averaged 0.50× real time. That run ended before the disputed purchase and the trial did not start on that runner. [Organizer timing and platform](ubuntu-august-incomplete.json)
 
+Ubuntu then rebuilt the exact played notebook and passed all **994 tests**. A second independent 60-second game per notebook again produced **299 identical moves and pictures** within the pair. Each miner had three paid buildings, 15 excavations and 59 seconds of continuous battle. [Repeated games](november-ubuntu.json) · [Ubuntu build, games and suite](https://github.com/lucronn/sdcp/actions/runs/52055342882)
+
+## The miner’s next click
+
+Both notebooks ordered the same smelter at 441.40 seconds on the registered August course. Both saw the completed building by 441.80. The trial clicked its next target immediately. The parent waited until 443.00 for its purchase timer to expire. The trial moved **1.20 seconds earlier**, six decision intervals. The first different picture arrived at 442.20 seconds. Each game included all 2,249 decisions and 2,248 prior-action receipts. At the end of 450 game seconds the trial had excavated 83 blocks and the parent 81. Both had ten purchases with exact stone payments and 449 seconds of continuous battle. Both organizer practice rows were 0.0 with no raw score. [Live comparison](august-mac.json) · [Frames used in the film](august-film.json) · [Watch the decisions](https://lucronn.github.io/sdcp/#replay-283d7d1332900cb4)
+
 ## Reproduce
 
 Use the public repository, the organizer dependencies and the [pinned full-price notebook](../../generator-line/). `source` is the installed full-price source with its compiled helpers. The original calibration photograph and frozen heading reader are in the parent directory.
