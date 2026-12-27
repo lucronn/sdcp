@@ -2,6 +2,16 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## One step sooner
+
+I watched SDCP pick up 232 flowers. It stopped to admire every one.
+
+I let it take the next step as soon as the game acknowledged the key, when the route was clear. On the November 25 practice maze that saved **0.2 seconds** on 26 pickups.
+
+Same first 703 keys. **5.2 seconds earlier** to floor 31. Enough time for two more floors and **1,716 points**, up from 1,612 on Ubuntu. The Mac caught one more flower and scored 1,749.
+
+[Watch the 35-second comparison](media/practice-demos/maze-harvest-step/one-step-sooner.mp4) · [How it works](benchmarks/maze-reserves/harvest-step/README.md) · [Measurements](benchmarks/maze-reserves/harvest-step/results.json) · [Issue 321](https://github.com/lucronn/sdcp/issues/321)
+
 ## The last flower
 
 It took my player 17 moves to catch a flower. Then it did it again. At least it was consistent.
