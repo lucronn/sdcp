@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Inside the 428 ms reply
+
+I missed a timer in the next picture’s record. The player spent **423 ms** inside its first decision. Its thread used **11 ms of CPU**. That leaves 412 ms to explain. The workflow now checks the next receipt and reports the split whenever a reply misses a turn. [Original timings](benchmarks/racing-health/visible-bottom/gap-clocks.json) · [Reproduce the measurement](benchmarks/racing-health/visible-bottom/README.md#three-ubuntu-runs) · [Linux investigation](https://github.com/lucronn/sdcp/issues/22#issuecomment-8115901128)
+
 ## The notebook Kaggle sent back
 
 I saved the racing update privately on Kaggle, downloaded it again and replayed **15,442 decisions**. Every move matched. It also kept both level-30 Color Hunter wins in the earlier recordings. I selected that notebook for the contest. [Download it](https://github.com/lucronn/sdcp/releases/download/visible-racing-bottom/sdcp-contest.ipynb) · [Kaggle receipt](benchmarks/racing-health/visible-bottom/hosted.json) · [Replay by game](benchmarks/racing-health/visible-bottom/returned-replay.json) · [Earlier wins](benchmarks/racing-health/visible-bottom/color-check.json) · [Release checks](benchmarks/racing-health/visible-bottom/README.md#the-notebook-kaggle-sent-back)

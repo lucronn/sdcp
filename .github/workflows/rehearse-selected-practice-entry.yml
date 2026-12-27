@@ -8,6 +8,7 @@ on:
       - 'benchmarks/submission-output/sync_notebook.py'
       - 'benchmarks/submission-output/test_sync_notebook.py'
       - 'benchmarks/submission-output/selected-notebook/report.py'
+      - 'benchmarks/submission-output/selected-notebook/test_report.py'
 permissions:
   contents: read
 jobs:
@@ -24,6 +25,7 @@ jobs:
             /benchmarks/submission-output/test_sync_notebook.py
             /benchmarks/submission-output/submission_output.py
             /benchmarks/submission-output/selected-notebook/report.py
+            /benchmarks/submission-output/selected-notebook/test_report.py
             /benchmarks/submission-output/public-roster/hosted-linux/prepare.py
             /benchmarks/submission-output/public-roster/hosted-linux/inputs.json
             /benchmarks/submission-output/public-roster/rehearse-20261219.py
@@ -64,6 +66,7 @@ jobs:
           PY
           python benchmarks/submission-output/public-roster/hosted-linux/prepare.py "$out/stage" --release-file "$out/release.json"
           cmp "$out/runs/verified-notebooks/current.ipynb" "$out/stage/rebuilt.ipynb"
+          PYTHONPATH="$out/stage/source" python -m unittest discover -s benchmarks/submission-output/selected-notebook -p test_report.py
       - name: Install the practice runtime and test both notebook save layouts
         run: |
           python -m pip install -r benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
@@ -80,7 +83,8 @@ jobs:
           out="$RUNNER_TEMP/contest"
           python -u "$out/stage/source/practice_notebook.py" "$out/runs/verified-notebooks/current.ipynb" "$out/circuit" \
             --official "$out/stage/kit" --games all --minutes .5 --practice-date 2026-12-23 --practice-seed-salt selected-entry-dec23 --hash-frames
-          python benchmarks/submission-output/selected-notebook/report.py "$out/circuit" --saves "$out/saves" --selection "$out/release.json" > "$out/report.json"
+          PYTHONPATH="$out/stage/source" python benchmarks/submission-output/selected-notebook/report.py "$out/circuit" \
+            --saves "$out/saves" --selection "$out/release.json" --gap-clocks "$out/gap-clocks.json" > "$out/report.json"
           jq -r '
             "### Public practice decisions",
             "",
@@ -89,6 +93,17 @@ jobs:
             (.games | to_entries[] |
               "| \(.key) | \(.value.replies) | \(.value.scheduled) | \(.value.missing_frames | join(", ")) |")
           ' "$out/report.json" >> "$GITHUB_STEP_SUMMARY"
+          jq -r '
+            select(any(.[]; length > 0)) |
+            "### Replies before missed decisions", "",
+            (to_entries[] | .key as $game | .value[] |
+              "- \($game), command at frame \(.issued_frame), next observation at \(.next_frame). " +
+              if .timing_unavailable then "Timing unavailable."
+              else "Ran at frame \(.run_frame). Round trip \(.elapsed_ms) ms. " +
+                "Preparation \(.prepare_ms) ms, delivery \(.to_callback_ms) ms, " +
+                "callback \(.callback_ms) ms (thread CPU \(.thread_cpu_ms) ms), return \(.return_ms) ms."
+              end)
+          ' "$out/gap-clocks.json" >> "$GITHUB_STEP_SUMMARY"
           jq -r '
             .games | to_entries[] | select(.value.missing_frames | length > 0) |
             "::warning title=Missed practice decisions::\(.key) skipped frames \(.value.missing_frames | join(", "))"
@@ -101,6 +116,7 @@ jobs:
             ${{ runner.temp }}/contest/selection.json
             ${{ runner.temp }}/contest/release.json
             ${{ runner.temp }}/contest/report.json
+            ${{ runner.temp }}/contest/gap-clocks.json
             ${{ runner.temp }}/contest/stage/stage.json
             ${{ runner.temp }}/contest/saves/
             ${{ runner.temp }}/contest/circuit/practice.json

@@ -57,6 +57,8 @@ The second run answered **594 of 596** scheduled decisions. It took 428 ms to re
 
 The [third Ubuntu run](https://github.com/lucronn/sdcp/actions/runs/52080837062) used the new summary. The opening reply took 30 ms and ran at frame 5. All 596 commands and decision pictures matched the first run. The racing score returned to 168. The cause of the 428 ms delay is still open.
 
+I missed a clock attached to the next observation in the middle run. Frame 16 recorded the reply to frame 4. It took 1.891 ms to prepare the request, 2.270 ms to reach the player, 423.005 ms inside the callback and 0.787 ms to return. The callback thread used 10.964 ms of CPU. The clock leaves 412.041 ms inside the callback unexplained. The workflow now checks the session, command receipt and timestamps before reporting the split. [Measured stages](gap-clocks.json) · [Timing check](../../submission-output/selected-notebook/report.py)
+
 The local response time starts when the gateway prepares a request and ends when it gets the notebook’s reply. The frame counts use the game’s own record of when each action ran. One frame is 50 ms of game time.
 
 I checked private version 1 with the Kaggle client. The client prepared a request for `submission.parquet` and stopped before sending. The ordinary save contains a placeholder score of zero. [Submission rehearsal](handoff.json)
@@ -67,6 +69,14 @@ To recheck the recorded games, run these commands here with Python 3.12. The che
 gh release download visible-racing-bottom -R lucronn/sdcp -p mac-entry.zip -p first-ubuntu-entry.zip -p ubuntu-entry.zip -p summary-ubuntu-entry.zip
 uv run --no-project --with pyarrow --with polars python -B check_delivery.py mac-entry.zip first-ubuntu-entry.zip ubuntu-entry.zip summary-ubuntu-entry.zip > check.json
 cmp delivery.json check.json
+```
+
+To recover the earlier reply clock from the unmodified second archive, set `SOURCE` to the directory extracted from this release’s [practice source](https://github.com/lucronn/sdcp/releases/download/visible-racing-bottom/practice-source.tar.gz).
+
+```sh
+unzip -q ubuntu-entry.zip -d repeat
+PYTHONPATH="$SOURCE" uv run --no-project --with polars python -B ../../submission-output/selected-notebook/report.py repeat/circuit --saves repeat/saves --selection repeat/release.json --check repeat/report.json --gap-clocks clocks.json
+cmp gap-clocks.json clocks.json
 ```
 
 To repeat the account check, set `BUNDLE` to the private staging directory containing this notebook and its Kaggle metadata.
