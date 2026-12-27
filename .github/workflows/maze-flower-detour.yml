@@ -31,6 +31,7 @@ jobs:
           ${{ fromJSON(
             inputs.boards == 'previous' && '["nov13","nov18","nov25"]' ||
             inputs.boards == 'fresh' && inputs.participant == 'return-intercept' && '["nov29","nov30","dec01","dec02"]' ||
+            inputs.boards == 'fresh' && inputs.participant == 'harvest-step' && '["dec03","dec04","dec05","dec06"]' ||
             inputs.boards == 'fresh' && '["nov27","nov28"]' ||
             inputs.participant == 'harvest-step' && '["nov25"]' ||
             (inputs.participant == 'early-refill' || inputs.participant == 'return-intercept') && '["nov28"]' ||
@@ -39,7 +40,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     env:
-      STUDY: benchmarks/maze-reserves/${{ (inputs.boards == 'diagnostic' || (inputs.boards == 'fresh' && inputs.participant == 'return-intercept')) && inputs.participant || 'flower-return' }}
+      STUDY: benchmarks/maze-reserves/${{ (inputs.boards == 'diagnostic' || (inputs.boards == 'fresh' && (inputs.participant == 'return-intercept' || inputs.participant == 'harvest-step'))) && inputs.participant || 'flower-return' }}
       NATIVE: benchmarks/maze-flower-approach/shared-arrow/pictured-landings/qualification/native.py
       CASE: ${{ matrix.case }}
       ROLE: ${{ matrix.role }}
@@ -126,6 +127,6 @@ jobs:
       - name: Publish the original camera and game receipts
         env:
           GH_TOKEN: ${{ github.token }}
-          PARTICIPANT: ${{ (inputs.boards == 'diagnostic' || (inputs.boards == 'fresh' && inputs.participant == 'return-intercept')) && inputs.participant || 'flower-return' }}
+          PARTICIPANT: ${{ (inputs.boards == 'diagnostic' || (inputs.boards == 'fresh' && (inputs.participant == 'return-intercept' || inputs.participant == 'harvest-step'))) && inputs.participant || 'flower-return' }}
         run: |
           gh release upload "maze-$PARTICIPANT" --repo "$GITHUB_REPOSITORY" "$RUNNER_TEMP"/recording/*
