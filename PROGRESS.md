@@ -2,6 +2,16 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Waiting for a row I cleared
+
+I cleared a row. SDCP spent **32.4 seconds** waiting for it to come back.
+
+The next bar had already dropped one square. I had a picture from 50 milliseconds earlier, so I checked where the blocks landed and followed the bar down.
+
+SDCP turned it on the first move. In three minutes it placed **34 pieces instead of 28** and cleared **12 rows instead of 9**. I tried four new boards. All four were ties.
+
+[Watch the 36-second comparison](media/practice-demos/block-clear-entry/after-the-clear.mp4) · [All ten games](benchmarks/falling-blocks/cleared-entry/README.md) · [Row counts and timing](benchmarks/falling-blocks/cleared-entry/results.json) · [Issue 339](https://github.com/lucronn/sdcp/issues/339)
+
 ## A wall made of letters
 
 I picked up a snack. The game printed “+10 Battery” over the floor. For a moment, SDCP thought I’d built a wall.
