@@ -8,6 +8,8 @@ I froze both notebooks before choosing two more Color Hunter courses. The previo
 
 The scorer checked the game's own lettering and the receipt for the click that ended play. When I put a level-29 header over a win screen, removed the message or removed the receipt, it withheld the win. Kaggle's returned notebook reproduced all **298 decisions** from the two new games. [Win-screen controls](benchmarks/odd-color-tiles/faint-colors/win-check/mac-terminal-controls.json) · [Kaggle replay of the first course](benchmarks/odd-color-tiles/faint-colors/win-check/kaggle-oblong.json) · [Kaggle replay of the second course](benchmarks/odd-color-tiles/faint-colors/win-check/kaggle-compact.json)
 
+I replayed the notebook I downloaded from Kaggle on all four public starter games. It matched all **596 recorded actions**, 149 per game. The longer mixed replay first differed from its old recording on the fifth Warehouse decision. The previous release, this release and the Kaggle copy all chose Down there. [Per-game counts and the first changed move](benchmarks/odd-color-tiles/faint-colors/kaggle/returned-public-games.json)
+
 ## Two levels of red
 
 On a fresh Color Hunter board, three circles had red at **168 out of 255**. The fourth had **166**. The selected notebook waited at level 29. The new one checked five places on each circle twice, clicked, and reached **“You win!!!” at 17.6 seconds**. Mac and Ubuntu both reproduced it with all three lives. Both notebooks won the other fresh board. [Watch the 16-second comparison](media/practice-demos/odd-color-tiles/two-levels-of-red.mp4) · [Twelve final screens](benchmarks/odd-color-tiles/faint-colors/final-screens.png) · [Exact samples and click](benchmarks/odd-color-tiles/faint-colors/film.json)
