@@ -65,7 +65,9 @@ def replay_decisions(pictures, registry, seconds):
     for row, raw in pictures:
         frame = row["frame"]
         assert sha256(raw).hexdigest() == row["image_sha256"]
-        info["remaining_s"] = seconds - row["seconds"]
+        # The organizer rounds this clock independently. One lost fraction of a
+        # frame can drop the last affordable stair move at the deadline.
+        info["remaining_s"] = round(max(0.0, seconds - row["seconds"]), 2)
         obs = SimpleNamespace(
             frame=frame, elapsed_s=row["seconds"], info=info, image=raw, last_action=row["previous"]
         )

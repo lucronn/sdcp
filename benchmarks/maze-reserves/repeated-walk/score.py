@@ -36,7 +36,7 @@ def replay(root, seconds):
         return chosen
     with patch.object(agent.DungeonReversals,"diversion",watch):
         for row, jpeg in frames(game/"decisions.zst",ledger(game)):
-            info["remaining_s"] = seconds-row["seconds"]
+            info["remaining_s"] = round(max(0.0, seconds - row["seconds"]), 2)
             obs=SimpleNamespace(frame=row["frame"],elapsed_s=row["seconds"],image=jpeg,
                                 info=info,last_action=row["previous"],held={"keys":[],"buttons":[]})
             action=player.step(obs,[])

@@ -2,12 +2,17 @@ name: Check four-minute maze scores after breaking a nearby loop
 on:
   workflow_dispatch:
     inputs:
+      replay_first:
+        description: Recheck the preserved November cameras with the organizer clock
+        type: boolean
+        default: false
       circuit:
         description: Run the stock games and save checks instead of the four daily boards
         type: boolean
         default: false
 permissions:
   contents: read
+  actions: read
 jobs:
   compare:
     runs-on: ubuntu-24.04
@@ -15,7 +20,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        case: ${{ fromJSON(inputs.circuit && '["stock"]' || '["nov13","nov18","nov25","nov26"]') }}
+        case: ${{ fromJSON(inputs.circuit && !inputs.replay_first && '["stock"]' || '["nov13","nov18","nov25","nov26"]') }}
     env:
       STUDY: benchmarks/maze-reserves/nearby-exit
       CASE: ${{ matrix.case }}
@@ -39,10 +44,16 @@ jobs:
           python -m pip install -r benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
           python -m playwright install chromium
           if ! pkg-config --exists libjpeg; then sudo apt-get install -y libjpeg-dev; fi
+      - name: Replay the original pictures and commands
+        if: inputs.replay_first
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -u "$STUDY/recheck.py" "$CASE" "$RUNNER_TEMP/maze" "$RUNNER_TEMP/permanent"
       - name: Play the registered notebooks
+        if: ${{ !inputs.replay_first }}
         run: python -u benchmarks/maze-flower-approach/shared-arrow/pictured-landings/qualification/native.py run "$RUNNER_TEMP/maze" "$CASE" --study "$STUDY/study.json"
       - name: Score the pictures and prepare the paired cameras
-        if: matrix.case != 'stock'
+        if: matrix.case != 'stock' && (!inputs.replay_first || matrix.case == 'nov26')
         run: |
           python benchmarks/maze-reserves/repeated-walk/score.py "$RUNNER_TEMP/maze" "$CASE" --study "$STUDY/study.json"
           python benchmarks/maze-reserves/repeated-walk/archive.py "$RUNNER_TEMP/maze/evidence/pair" "ubuntu-$CASE" "$RUNNER_TEMP/permanent"
