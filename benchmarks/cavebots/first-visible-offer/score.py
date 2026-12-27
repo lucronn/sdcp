@@ -1,5 +1,4 @@
 """Compare two real Cavebots runs from their pictures, input receipts, and organizer score rows."""
-from collections import Counter
 from hashlib import sha256
 import json
 from pathlib import Path
