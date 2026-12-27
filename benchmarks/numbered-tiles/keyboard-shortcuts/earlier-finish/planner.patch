@@ -1,0 +1,234 @@
+--- a/agent.py
++++ b/agent.py
+@@ -7497,11 +7497,15 @@
+     return best
+
+
+-@lru_cache(maxsize=1)
+-def native_fifteen_search():
++class EstimatedFifteenRoute(tuple):
++    """A checked finish that may still benefit from the periodic exact search."""
++
++
++@lru_cache(maxsize=2)
++def native_fifteen_search(estimate=False):
+     try:
+         library = ctypes.CDLL(str(Path(__file__).with_name("fifteen_walk_v1.so")))
+-        search = library.shorter_fifteen_route
++        search = library.estimated_fifteen_route if estimate else library.shorter_fifteen_route
+     except (OSError, AttributeError):
+         return None
+     pointer = ctypes.POINTER(ctypes.c_int)
+@@ -7520,6 +7524,13 @@
+     capacity = min(len(fallback) - 1, 96)
+     output = (ctypes.c_int * capacity)()
+     length = search(tiles, len(fallback), output, capacity)
++    # The exact helper returns -2 only on exhausting its position budget.
++    estimated = length == -2 and len(fallback) > 12
++    if estimated:
++        alternative = native_fifteen_search(estimate=True)
++        if alternative is None:
++            return fallback
++        length = alternative(tiles, len(fallback), output, capacity)
+     if not 0 <= length <= capacity:
+         return fallback
+     # Only consume adjacent swaps that lead all the way to the numbered goal.
+@@ -7531,7 +7542,9 @@
+             return fallback
+         check[blank], check[cell] = check[cell], check[blank]
+         blank = cell
+-    return route if check == [*range(1, 16), 0] else fallback
++    if check != [*range(1, 16), 0]:
++        return fallback
++    return EstimatedFifteenRoute(route) if estimated else route
+
+
+ class TileArrowDirection:
+@@ -7629,8 +7642,8 @@
+
+     def try_native_route(self, board, moves):
+         shorter = bounded_fifteen_route(board, moves)
+-        self.retry_native_route = (len(shorter) == len(moves) and len(moves) > 12
+-                                   and native_fifteen_search() is not None)
++        exact = len(shorter) < len(moves) and not isinstance(shorter, EstimatedFifteenRoute)
++        self.retry_native_route = not exact and len(shorter) > 12 and native_fifteen_search() is not None
+         return shorter
+
+     def decide(self, image, obs):
+--- a/fifteen_walk.cpp
++++ b/fifteen_walk.cpp
+@@ -1,8 +1,10 @@
+-// Bounded exact search on a 4x4 numbered sliding puzzle. The blank is tile zero.
++// Bounded route searches on a 4x4 numbered sliding puzzle. The blank is tile zero.
+ #include <algorithm>
+ #include <array>
+ #include <cstdint>
+ #include <cstdlib>
++#include <functional>
++#include <queue>
+ #include <unordered_map>
+ #include <vector>
+
+@@ -53,6 +55,29 @@
+ };
+
+ struct Candidate { int cell, row, col, estimate; };
++
++int candidates(const Walking& walking, const Board& board, int blank, int previous,
++               int row, int col, int left, std::array<Candidate, 4>& options) {
++    const auto& r = walking.states[row];
++    const auto& c = walking.states[col];
++    int count = 0;
++    for (int step : {-4,4,-1,1}) {
++        int cell = blank + step;
++        if (cell<0 || cell>15 || cell==previous || (std::abs(step)==1 && cell/4!=blank/4)) continue;
++        const int target = board[cell]-1;
++        int rr = row, cc = col;
++        if (std::abs(step)==4) rr = r.next[(step>0?4:0)+target/4];
++        else cc = c.next[(step>0?4:0)+target%4];
++        const int estimate = walking.states[rr].distance + walking.states[cc].distance;
++        if (estimate < left) {
++            int i=count++;
++            while (i>0 && options[i-1].estimate>estimate) { options[i]=options[i-1]; --i; }
++            options[i]={cell,rr,cc,estimate};
++        }
++    }
++    return count;
++}
++
+ struct Search {
+     const Walking &walking;
+     int budget, used = 0;
+@@ -63,21 +88,7 @@
+         if (used >= budget) return false;
+         ++used;
+         std::array<Candidate,4> options;
+-        int count = 0;
+-        for (int step : {-4,4,-1,1}) {
+-            int cell = blank + step;
+-            if (cell<0 || cell>15 || cell==previous || (std::abs(step)==1 && cell/4!=blank/4)) continue;
+-            const int target = board[cell]-1;
+-            int rr = row, cc = col;
+-            if (std::abs(step)==4) rr = r.next[(step>0?4:0)+target/4];
+-            else cc = c.next[(step>0?4:0)+target%4];
+-            const int estimate = walking.states[rr].distance + walking.states[cc].distance;
+-            if (estimate < left) {
+-                int i=count++;
+-                while (i>0 && options[i-1].estimate>estimate) { options[i]=options[i-1]; --i; }
+-                options[i]={cell,rr,cc,estimate};
+-            }
+-        }
++        int count = candidates(walking, board, blank, previous, row, col, left, options);
+         for (int i=0; i<count && used<budget; ++i) {
+             const Candidate next = options[i];
+             std::swap(board[blank],board[next.cell]);
+@@ -90,10 +101,76 @@
+     }
+ };
+
++// A node's parent is immutable. If a cheaper path reopens a board, queued
++// descendants still reconstruct the exact sequence that generated them.
++struct Position {
++    Board board;
++    int blank, row, col, steps, parent;
++};
++
++Key arrangement(const Board& board) {
++    Key key = 0;
++    for (int tile : board) key = (key << 4) | tile;
++    return key;
++}
++
++int estimated_route(const Walking& walking, const Position& start, int limit, int* result) {
++    constexpr int budget = 20000;
++    using Rank = std::array<int, 3>;  // weighted cost, remaining distance, insertion order
++    std::priority_queue<Rank, std::vector<Rank>, std::greater<Rank>> queue;
++    std::vector<Position> nodes;
++    std::unordered_map<Key, int> steps;
++    nodes.reserve(2 * budget);
++    steps.reserve(2 * budget);
++    nodes.push_back(start);
++    steps.emplace(arrangement(start.board), 0);
++    const int initial = walking.states[start.row].distance + walking.states[start.col].distance;
++    queue.push({9 * initial, initial, 0});
++    // Rank walking distance at 1.8 times the cost of a slide. Pruning still
++    // uses the unweighted lower bound so a later route can beat the first.
++    int finish = -1;
++    int expanded = 0;
++    while (expanded < budget && !queue.empty()) {
++        const int remaining = queue.top()[1];
++        const int index = queue.top()[2];
++        queue.pop();
++        const Position current = nodes[index];
++        if (current.steps + remaining >= limit) continue;
++        if (current.steps != steps.at(arrangement(current.board))) continue;
++        ++expanded;
++        int previous = current.parent < 0 ? -1 : nodes[current.parent].blank;
++        std::array<Candidate, 4> moves;
++        int count = candidates(walking, current.board, current.blank, previous,
++                               current.row, current.col, limit - current.steps - 1, moves);
++        for (int i = 0; i < count; ++i) {
++            const auto move = moves[i];
++            int distance = current.steps + 1;
++            if (distance + move.estimate >= limit) continue;
++            Board next = current.board;
++            std::swap(next[current.blank], next[move.cell]);
++            auto [cost, fresh] = steps.emplace(arrangement(next), distance);
++            if (!fresh && cost->second <= distance) continue;
++            cost->second = distance;
++            int id = static_cast<int>(nodes.size());
++            nodes.push_back({next, move.cell, move.row, move.col, distance, index});
++            if (move.estimate == 0) {
++                finish = id;
++                limit = distance;
++            } else {
++                queue.push({5 * distance + 9 * move.estimate, move.estimate, id});
++            }
++        }
++    }
++    if (finish < 0) return -1;
++    for (int id = finish; nodes[id].parent >= 0; id = nodes[id].parent) {
++        result[nodes[id].steps - 1] = nodes[id].blank;
++    }
++    return nodes[finish].steps;
++}
+
+ // Inputs come from a complete, validated reading of the current game picture.
+-// Return a shorter route in blank-cell coordinates, or -1 for the existing plan.
+-extern "C" int shorter_fifteen_route(const int* tiles, int limit, int* result, int capacity) {
++// Return a shorter route, -1 on failure, or -2 when the exact search hit its position limit.
++int find_route(const int* tiles, int limit, int* result, int capacity, bool estimate) {
+     if (!tiles || !result || limit <= 1 || capacity < 1) return -1;
+     try {
+         Board board;
+@@ -115,6 +192,12 @@
+         static const Walking walking;
+         const int row = walking.ids.at(rowKey), col = walking.ids.at(colKey);
+         const int lower = walking.states[row].distance + walking.states[col].distance;
++        if (estimate) {
++            if (lower == 0) return 0;
++            if (lower >= limit || lower > capacity) return -1;
++            const int bound = std::min(limit - 1, std::min(capacity, 96)) + 1;
++            return estimated_route(walking, {board, blank, row, col, 0, -1}, bound, result);
++        }
+         Search search{walking,250000,0,{}};
+         for (int depth=lower; depth<limit && depth<=capacity && search.used<search.budget; depth+=2) {
+             if (search.visit(board,blank,-1,row,col,depth)) {
+@@ -122,8 +205,17 @@
+                 return static_cast<int>(search.route.size());
+             }
+         }
++        if (search.used >= search.budget) return -2;
+     } catch (...) {
+         // The notebook can always continue with its ordinary Python route.
+     }
+     return -1;
+ }
++
++extern "C" int shorter_fifteen_route(const int* tiles, int limit, int* result, int capacity) {
++    return find_route(tiles, limit, result, capacity, false);
++}
++
++extern "C" int estimated_fifteen_route(const int* tiles, int limit, int* result, int capacity) {
++    return find_route(tiles, limit, result, capacity, true);
++}
