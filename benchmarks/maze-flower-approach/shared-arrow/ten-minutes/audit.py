@@ -118,7 +118,8 @@ def audit(role, installed, kit, folder, output, *, expected_seconds=SECONDS, day
                 yield row, raw
 
         registry = read(kit / "games.json")["games"]["blarglike"]
-        events = replay_decisions(checked_pictures(), registry, expected_seconds)
+        events = replay_decisions(checked_pictures(), registry, expected_seconds,
+                                  allow_tied_paths=pins.get("allow_tied_paths") is True)
         attempts.finish()
         assert len(saved) == len(evidence_frames)
         assert attempts.attempts == receipt["maze_attempts"]

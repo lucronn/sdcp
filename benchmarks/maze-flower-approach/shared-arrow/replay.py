@@ -12,7 +12,7 @@ from measure import picture
 from play import CASES
 
 
-def check_paths(board, pair):
+def check_paths(board, pair, *, allow_tied_paths=False):
     """Independent reverse BFS from each pictured flower destination."""
     width = 30
     steps = ((0, -1, "ArrowUp"), (0, 1, "ArrowDown"), (-1, 0, "ArrowLeft"), (1, 0, "ArrowRight"))
@@ -40,7 +40,9 @@ def check_paths(board, pair):
         options = [
             key for n, key in neighbors(pair.middle) if distance.get(n) == distance[pair.middle] - 1
         ]
-        assert options == [pair.second_key]
+        assert pair.second_key in options
+        if not allow_tied_paths:
+            assert len(options) == 1
         evidence.append(
             {"destination": dest, "steps_from_middle": distance[pair.middle], "arrows": options}
         )
@@ -53,7 +55,7 @@ def replay(folder, registry, seconds):
         return replay_decisions(pictures, registry, seconds)
 
 
-def replay_decisions(pictures, registry, seconds):
+def replay_decisions(pictures, registry, seconds, *, allow_tied_paths=False):
     import agent
 
     nav = agent.DungeonNavigator()
@@ -103,7 +105,7 @@ def replay_decisions(pictures, registry, seconds):
                     "middle": pair.middle,
                     "end": pair.end,
                     "flower": pair.flower,
-                    "paths": check_paths(row["maze_tiles"], pair),
+                    "paths": check_paths(row["maze_tiles"], pair, allow_tied_paths=allow_tied_paths),
                 }
             )
         turns += 1

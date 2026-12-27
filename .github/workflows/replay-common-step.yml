@@ -1,0 +1,68 @@
+name: Replay the eight original maze games
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'benchmarks/maze-reserves/common-step/results.json'
+      - 'benchmarks/maze-reserves/common-step/series-archives.json'
+      - 'benchmarks/maze-reserves/common-step/check_steps.py'
+      - 'benchmarks/maze-reserves/common-step/route_check.py'
+      - '.github/workflows/replay-common-step.yml'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      STUDY: benchmarks/maze-reserves/common-step
+      NATIVE: benchmarks/maze-flower-approach/shared-arrow/pictured-landings/qualification/native.py
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /benchmarks/**/*.py
+            /benchmarks/submission-output/public-roster/hosted-linux/inputs.json
+            /benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
+            /benchmarks/maze-reserves/common-step/*.json
+            /benchmarks/falling-blocks/first-shift/package.json
+            /benchmarks/falling-blocks/first-shift/selection.json
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install the organizer environment
+        run: |
+          python -m pip install -r benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
+          if ! pkg-config --exists libjpeg; then sudo apt-get install -y libjpeg-dev; fi
+      - name: Rebuild both players and test the two route rules
+        run: |
+          python -B "$STUDY/test_route_check.py"
+          for role in parent trial; do
+            python "$NATIVE" stage "$RUNNER_TEMP/maze" dec11 "$role" --study "$STUDY/series.json"
+          done
+          cp benchmarks/falling-blocks/first-shift/package.json "$RUNNER_TEMP/maze/packages/parent/"
+          python - "$RUNNER_TEMP/maze" "$NATIVE" <<'PY'
+          from pathlib import Path
+          from runpy import run_path
+          import json
+          import sys
+
+          root = Path(sys.argv[1])
+          check_suite = run_path(sys.argv[2])["check_suite"]
+          for role in ("parent", "trial"):
+              package = root / "packages" / role
+              pin = json.loads((package / "package.json").read_text())
+              assert sorted(p.name for p in (package / "installed").glob("*.so")) == pin["native_helpers"]
+              check_suite(root, package)
+              print(role, pin["installed_tests"], "tests passed")
+          PY
+      - name: Check 9,592 replies and reproduce every measurement from the original cameras
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          packages="$RUNNER_TEMP/maze/packages"
+          python -B "$STUDY/check_steps.py" "$RUNNER_TEMP/cameras" "$packages/parent/kit" \
+            "$packages/parent/installed" "$packages/trial/installed" > "$RUNNER_TEMP/replayed.json"
+          diff -u "$STUDY/results.json" "$RUNNER_TEMP/replayed.json"

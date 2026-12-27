@@ -2,6 +2,16 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## One floor farther
+
+The game accepted my key. The robot on screen was still standing there.
+
+I let SDCP send the next key early when one move would bring it closer to every possible flower position. On the board in the video, lunch arrived **0.2 seconds earlier**. By the end, SDCP reached 1,519 points **5.6 seconds sooner** and had time for one more floor.
+
+I checked all 133 early moves against the recordings. Scores went up on three of four new practice boards. The fourth tied. On one board, SDCP took longer to beat the old score and pulled ahead with 0.4 seconds left.
+
+[Watch the 37-second replay](media/practice-demos/maze-common-step/the-next-step.mp4) · [See the four scores](benchmarks/maze-reserves/common-step/README.md) · [Check all eight games](benchmarks/maze-reserves/common-step/results.json) · [Issue 336](https://github.com/lucronn/sdcp/issues/336)
+
 ## One press instead of 26
 
 SDCP pressed Left. The game accepted it. The picture still showed the piece in the same column, so SDCP pressed Left again. It pressed Right twice to make up for it. This went on for a while.
