@@ -1,0 +1,16 @@
+--- a/agent.py
++++ b/agent.py
+@@ -874,0 +875,5 @@
++    shifts_y = [round(scroll_speed * (cadence + tick)) for tick in range(horizon + 1)]
++    # If only one new tick can meet a pictured obstacle, keep room to dodge down.
++    last_contact_row = 249 + 8  # Lowest car center plus the footprint radius.
++    reserve = TRACK_SPEED if shifts_y[1] <= last_contact_row < shifts_y[2] else 0
++    rear = 242
+@@ -876,2 +881 @@
+-          if min(y, 140) <= py <= max(y, 242)]
+-    shifts_y = [round(scroll_speed * (cadence + tick)) for tick in range(horizon + 1)]
++          if min(y, 140) <= py <= max(y, rear + reserve)]
+@@ -892 +896,2 @@
+-        center_cost = [.008 * abs(py - 242) for py in ys]
++        target = rear - reserve
++        center_cost = [.008 * abs(py - target) for py in ys]

@@ -13,7 +13,7 @@ BENCH=HERE.parents[1]
 BASE=BENCH/"odd-color-tiles/faint-colors"
 
 
-def build(parent,kit,dest):
+def build(parent,kit,dest,*,study=HERE,test='test_fast_stripe.py'):
     pins=json.loads((BASE/"package.json").read_bytes())
     if sha256(parent.read_bytes()).hexdigest()!=pins["source"]:
         raise ValueError("Unexpected selected source archive")
@@ -21,10 +21,10 @@ def build(parent,kit,dest):
         source=Path(directory)/"agent.py"
         with tarfile.open(parent) as archive:
             source.write_bytes(archive.extractfile("agent.py").read())
-        subprocess.run(["patch","-p1","-i",str(HERE/"planner.patch")],cwd=directory,check=True)
+        subprocess.run(["patch","-p1","-i",str(study/"planner.patch")],cwd=directory,check=True)
         package=run_path(str(BENCH/"flapping-gaps/court-and-opening/flap-window/build.py"))
         return package["build"](parent,kit,dest,base=BASE,updates={
-            source:"agent.py",HERE/"test_fast_stripe.py":"tests/test_fast_stripe.py"})
+            source:"agent.py",study/test:"tests/"+test})
 
 
 if __name__=="__main__":
