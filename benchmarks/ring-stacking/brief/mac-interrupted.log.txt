@@ -1,0 +1,32 @@
+I1227 04:08:00.455444 3972916 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(8, generation: 1)
+I1227 04:08:32.937301 3977093 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(8, generation: 1)
+Traceback (most recent call last):
+  File "[PROGRESS_PROJECT]/benchmarks/unfamiliar-paddle/play.py", line 191, in play
+    practice.practice(args, kit)
+  File "[PRACTICE_PROJECT]/runs/ring-count-20261227/candidate/installed/practice_notebook.py", line 573, in practice
+    observers = run_games(port, games, timings=timings, hash_frames=getattr(args, 'hash_frames', False),
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[PRACTICE_PROJECT]/runs/ring-count-20261227/candidate/installed/practice_notebook.py", line 477, in run_games
+    gateway.run()
+  File "[PRACTICE_PROJECT]/runs/ring-brief-20261227/mac/kit-five/kaggle_evaluation/core/telemetry.py", line 407, in wrapper
+    return _fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "[PRACTICE_PROJECT]/runs/ring-brief-20261227/mac/kit-five/kaggle_evaluation/core/base_gateway.py", line 537, in run
+    raise error
+kaggle_evaluation.core.base_gateway.GatewayRuntimeError: (<GatewayRuntimeErrorType.GATEWAY_RAISED_EXCEPTION: 5>, 'Traceback (most recent call last):\n  File "[PRACTICE_PROJECT]/runs/ring-brief-20261227/mac/kit-five/kaggle_evaluation/core/base_gateway.py", line 515, in run\n    predictions, row_ids = self.get_all_predictions()\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "[PRACTICE_PROJECT]/runs/ring-brief-20261227/mac/kit-five/kaggle_evaluation/core/telemetry.py", line 407, in wrapper\n    return _fn(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^\n  File "[PRACTICE_PROJECT]/runs/ring-brief-20261227/mac/kit-five/kaggle_evaluation/core/templates.py", line 147, in get_all_predictions\n    for predictions, row_ids in self.generate_game_results():\n                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "[PRACTICE_PROJECT]/runs/ring-brief-20261227/mac/kit-five/kaggle_evaluation/core/telemetry.py", line 398, in gen_wrapper\n    yield from _fn(*args, **kwargs)\n  File "[PRACTICE_PROJECT]/runs/ring-brief-20261227/mac/kit-five/kaggle_evaluation/gga_gateway.py", line 829, in generate_game_results\n    self._write_run_details(results, time.monotonic() - run_t0)\n  File "[PRACTICE_PROJECT]/runs/ring-brief-20261227/mac/kit-five/kaggle_evaluation/gga_gateway.py", line 870, in _write_run_details\n    with open(\'gga_run_details.json\', \'w\') as f:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nOSError: [Errno 28] No space left on device: \'gga_run_details.json\'\n')
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "[PROGRESS_PROJECT]/benchmarks/unfamiliar-paddle/play.py", line 130, in finish
+    raise self.error
+  File "[PRACTICE_PROJECT]/runs/ring-brief-20261227/mac/kit-five/kaggle_evaluation/gga_gateway.py", line 549, in _run_single_game
+    self._play_episode(game, game_id, spec.published, deadline_s, game_t0, result)
+  File "[PRACTICE_PROJECT]/runs/ring-count-20261227/candidate/installed/practice_notebook.py", line 410, in _play_episode
+    return super()._play_episode(game, game_id, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[PRACTICE_PROJECT]/runs/ring-brief-20261227/mac/kit-five/kaggle_evaluation/gga_gateway.py", line 601, in _play_episode
+    request = self._observation_request(_serialize_observation(obs, game_id=game_id, published=published), tools)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+lost sys.stderr

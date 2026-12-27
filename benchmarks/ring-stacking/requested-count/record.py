@@ -4,10 +4,10 @@ from hashlib import sha256
 import json
 from pathlib import Path
 from runpy import run_path
+import shutil
 import subprocess
 import sys
 import tarfile
-from tempfile import TemporaryDirectory
 
 HERE = Path(__file__).resolve().parent
 BENCH = HERE.parents[1]
@@ -83,27 +83,28 @@ def play_pair(root, case, kit, reader, books, spec, pins):
         name = role + "-" + case
         if digest(book) != pins[role]["notebook"]:
             raise ValueError("Notebook mismatch for " + role)
-        with TemporaryDirectory(dir=root) as temp:
-            folder = Path(temp) / name
-            log = out / (name + ".log")
-            command = [
-                sys.executable, "-B", BENCH / "unfamiliar-paddle/play.py", reader, game_kit,
-                book, folder, "board", "--day", spec["day"], "--seed-salt", spec["salt"],
-                "--minutes", str(spec["seconds"] / 60),
-            ]
-            try:
-                with log.open("x") as stream:
-                    subprocess.run(command, stdout=stream, stderr=subprocess.STDOUT, check=True)
-                run = read(folder / "practice.json")
-                assert run["notebook_sha256"] == digest(book)
-                archive = out / (name + ".tar.gz")
-                archive_game(folder, archive)
-            except Exception:
-                if folder.exists():
-                    folder.rename(out / (name + "-failed"))
-                if log.exists():
-                    print(log.read_text()[-1200:])
-                raise
+        # Keep raw pictures in place when storage errors prevent even a rename.
+        folder = out / (name + "-unarchived")
+        if folder.exists():
+            raise FileExistsError(folder)
+        log = out / (name + ".log")
+        command = [
+            sys.executable, "-B", BENCH / "unfamiliar-paddle/play.py", reader, game_kit,
+            book, folder, "board", "--day", spec["day"], "--seed-salt", spec["salt"],
+            "--minutes", str(spec["seconds"] / 60),
+        ]
+        try:
+            with log.open("x") as stream:
+                subprocess.run(command, stdout=stream, stderr=subprocess.STDOUT, check=True)
+            run = read(folder / "practice.json")
+            assert run["notebook_sha256"] == digest(book)
+            archive = out / (name + ".tar.gz")
+            archive_game(folder, archive)
+        except Exception:
+            if log.exists():
+                print(log.read_text()[-1200:])
+            raise
+        shutil.rmtree(folder)
         print(name, run["steps"], digest(archive), flush=True)
 
 
