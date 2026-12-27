@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Waiting for the ring to move
+
+The first player pressed Space again before the game showed the lift. It put the ring back twice and finished in **25.3 seconds with 17 drops**. Waiting for the ring to visibly move brought that down to **24.1 seconds and 15 drops**, the shortest solution. The replay pauses on the exact picture where the players chose differently. [Watch the two players](media/practice-demos/ring-stacking/after-the-lift.mp4) · [The two keys and the shared picture](benchmarks/ring-stacking/confirmed-moves/original-board-mac.json)
+
+On a fresh square board, the earlier notebook accidentally clicked the plus twice and set up five rings. It lifted one and stayed there. The revision clicked once and solved the four-ring game. The original game counters read **0/31 and 15/15** on Mac. [See the four final game screens](benchmarks/ring-stacking/confirmed-moves/mac-counters.png) · [Reproduce the comparison](benchmarks/ring-stacking/confirmed-moves/)
+
 ## Moving a stack of rings
 
 The previous contest notebook watched a three-ring puzzle for 30 seconds and moved nothing. The new player solved it in **10.90 seconds** on both a wide and a narrow board. Each finish took exactly seven drops. On a fresh four-ring board it clicked the plus button, moved the stack to the right in **25.30 seconds**, and finished with **17 drops against a minimum of 15**. Two early lifts put the ring straight back. [Watch the two notebooks side by side](media/practice-demos/ring-stacking/three-and-four-rings.mp4) · [All six Mac games and their input receipts](benchmarks/ring-stacking/mac-results.json)

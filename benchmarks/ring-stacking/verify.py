@@ -59,7 +59,8 @@ def read_frame(photo, centers, top, bottom):
                 continue
             pieces.append((len(ring),peg,y,y<top))
     pieces.sort()
-    if not 3<=len(pieces)<=4 or any(b[0]-a[0]<3 for a,b in zip(pieces,pieces[1:])):
+    # A repeated setup click can leave five visible rings on the four-ring course.
+    if not 3<=len(pieces)<=5 or any(b[0]-a[0]<3 for a,b in zip(pieces,pieces[1:])):
         return None
     lifted = [i for i,(_,_,_,air) in enumerate(pieces) if air]
     if len(lifted)>1:
