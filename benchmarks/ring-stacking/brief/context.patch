@@ -1,0 +1,48 @@
+--- a/ring_stack.py
++++ b/ring_stack.py
+@@ -168,0 +169,20 @@
++SIZE_WORDS = ("zero", "one", "two", "three", "four", "five", "six", "seven",
++              "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen",
++              "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty")
++NUMBER = r"\b(?:\d+|" + "|".join(SIZE_WORDS) + r")"
++STACK_SIZE = re.compile(r"(" + NUMBER + r")(?:\s+(?:rings|dis[ck]s)\b|-(?:ring|dis[ck])\b)")
++OPENING = re.compile(
++    r"\b(?:starts? out with|starts with|begins with|you (?:start|begin) with|"
++    r"(?:board|puzzle|game|stack|peg) (?:initially |currently )?(?:has|shows|contains)|"
++    r"there are|(?:initially|currently) you have|from)\s+$"
++)
++REQUESTED_STATE = re.compile(
++    r"\b(?:until|so that|make sure|ensure) (?:the )?(?:board|puzzle|stack|game|you|there) "
++    r"(?:has|have|shows|contains|are|starts? with|begins? with) $"
++)
++MOVE_LIMIT = re.compile(
++    r"\b(?:never|do not|don't|cannot|can't|must not)\s+(?:lift|move|carry|pick up)"
++    r"(?:\s+(?:more than|even))?\s+$"
++)
++
++
+@@ -170,5 +190,2 @@
+-    """Return None for the default stack, or zero for an unusable size request."""
+-    words = ("zero", "one", "two", "three", "four", "five", "six", "seven",
+-             "eight", "nine", "ten", "eleven", "twelve")
+-    pattern = (r"\b(\d+|" + "|".join(words)
+-               + r")(?:\s+(?:rings|dis[ck]s)\b|-(?:ring|dis[ck])\b)")
++    """Return None for the initial stack, or zero for an unusable request."""
++    text = " ".join(goal.lower().split())
+@@ -176,3 +193,13 @@
+-    for word in re.findall(pattern, goal.lower()):
+-        if word in words:
+-            size = words.index(word)
++    for match in STACK_SIZE.finditer(text):
++        before, after = text[:match.start()], text[match.end():]
++        # An opening description and a per-move restriction can share the goal sentence.
++        if not REQUESTED_STATE.search(before):
++            if OPENING.search(before) or re.match(r" (?:are|sit) (?:initially |already )?on\b", after):
++                continue
++        if MOVE_LIMIT.search(before) or re.match(r" (?:at (?:a time|once)|together|simultaneously)\b", after):
++            continue
++        if re.search(NUMBER + r" (?:or|to) $", before) and not re.search(r"\bfrom " + NUMBER + " to $", before):
++            return 0
++        word = match.group(1)
++        if word in SIZE_WORDS:
++            size = SIZE_WORDS.index(word)

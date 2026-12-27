@@ -28,8 +28,10 @@ def serializer(kit):
 
 
 def inspect_archive(archive, case, role, serialize):
-    spec = CASES[case]
-    book = BOOKS[role]
+    return inspect_recording(archive, case, CASES[case], BOOKS[role], serialize)
+
+
+def inspect_recording(archive, case, spec, book, serialize):
     settings = spec["seconds"], spec["count"], spec["day"], spec["salt"]
     with TemporaryDirectory() as temp, tarfile.open(archive) as bundle:
         bundle.extractall(temp, filter="data")

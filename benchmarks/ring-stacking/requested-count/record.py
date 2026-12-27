@@ -58,7 +58,10 @@ def archive_game(folder, dest):
 
 
 def play(root, case, kit, reader, selected, trial):
-    spec = CASES[case]
+    play_pair(root, case, kit, reader, {"selected": selected, "trial": trial}, CASES[case], BOOKS)
+
+
+def play_pair(root, case, kit, reader, books, spec, pins):
     out = root / "evidence"
     out.mkdir(exist_ok=True, parents=True)
     for name, checksum in read(SDK)["files"].items():
@@ -75,11 +78,10 @@ def play(root, case, kit, reader, selected, trial):
     save(game_kit / "games.json", manifest)
     save(out / (case + "-game.json"), manifest)
 
-    books = {"selected": selected, "trial": trial}
     for role in spec["order"]:
         book = books[role]
         name = role + "-" + case
-        if digest(book) != BOOKS[role]["notebook"]:
+        if digest(book) != pins[role]["notebook"]:
             raise ValueError("Notebook mismatch for " + role)
         with TemporaryDirectory(dir=root) as temp:
             folder = Path(temp) / name
