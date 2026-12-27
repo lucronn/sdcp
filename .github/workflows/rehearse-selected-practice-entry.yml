@@ -1,6 +1,12 @@
 name: Rehearse the current contest download from its practice link
 on:
   workflow_dispatch:
+    inputs:
+      notebook:
+        description: Notebook to rehearse in the temporary practice registry
+        type: choice
+        options: [selected, maze-harvest-step]
+        default: selected
   push:
     branches: [main]
     paths:
@@ -21,6 +27,7 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /benchmarks/**/package.json
+            /benchmarks/maze-reserves/harvest-step/candidate.json
             /benchmarks/submission-output/sync_notebook.py
             /benchmarks/submission-output/test_sync_notebook.py
             /benchmarks/submission-output/submission_output.py
@@ -37,12 +44,36 @@ jobs:
       - name: Test the registry and install the selected download
         env:
           GH_TOKEN: ${{ github.token }}
+          NOTEBOOK: ${{ inputs.notebook }}
         run: |
           python -m unittest discover -s benchmarks/submission-output -p test_sync_notebook.py
           out="$RUNNER_TEMP/contest"
           mkdir "$out"
-          python benchmarks/submission-output/sync_notebook.py "$out" > "$out/selection.json"
-          python benchmarks/submission-output/sync_notebook.py "$out" --check
+          if [ "$NOTEBOOK" = maze-harvest-step ]; then
+            PYTHONPATH=benchmarks/submission-output python - "$out" <<'PY' > "$out/selection.json"
+          import json, sys
+          from pathlib import Path
+          from sync_notebook import NAME, PUBLIC, REPOSITORY, reconcile, release_metadata, uploaded_asset
+
+          pin = json.loads(Path("benchmarks/maze-reserves/harvest-step/candidate.json").read_bytes())
+          tag = pin["release"]
+          release = json.loads(release_metadata(f"repos/{REPOSITORY}/releases/tags/{tag}"))
+          assert release["tag_name"] == tag and not release["draft"]
+          source = uploaded_asset(release, "practice-source.tar.gz", f"{PUBLIC}{tag}/practice-source.tar.gz")
+          book = uploaded_asset(release, NAME, f"{PUBLIC}{tag}/{NAME}")
+          assert source["digest"] == "sha256:" + pin["source"]
+          assert book["digest"] == "sha256:" + pin["notebook"]
+          pin.update(size=book["size"], url=book["browser_download_url"])
+          registry = Path(sys.argv[1]) / "runs/verified-notebooks"
+          registry.mkdir(parents=True)
+          reconcile(registry, pin)
+          reconcile(registry, pin, check=True)
+          print(json.dumps(pin, indent=2))
+          PY
+          else
+            python benchmarks/submission-output/sync_notebook.py "$out" > "$out/selection.json"
+            python benchmarks/submission-output/sync_notebook.py "$out" --check
+          fi
           tag=$(jq -er .release "$out/selection.json")
           source=$(gh release view "$tag" --json assets --jq '.assets[] | select(.name == "practice-source.tar.gz") | .digest')
           python - "$out" "${source#sha256:}" <<'PY'
