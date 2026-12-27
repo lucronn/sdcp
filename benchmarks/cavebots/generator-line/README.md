@@ -13,3 +13,15 @@ The April repair finished with **four paid buildings and 26 excavations**. Its o
 The August map was chosen because an older recording had 45 newly legible offers. The selected notebook reproduced all 2,999 actions and all 2,999 decision pictures from that recording. Its opponent used the same notebook with the full-price fallback. At 26.2 seconds the trial pressed Q where the selected miner ordered a dig. The game delivered Q on frame 525. At 26.6 seconds its six stone were gone. The trial finished with **120 excavations to 94**, **ten exact-debit purchases each**, and the same 599 seconds of continuous battle. [Full-length protocol](full-length.md)
 
 At 441.4 seconds the trial ordered a smelter for three energy, two iron and five stone. By 441.8 seconds the same hover read “Smelter [HP: 100%]”. Stone fell from 58 to 54. The registered five-stone test leaves this eleventh order unconfirmed. All five before-and-after smelter pairs across the two notebooks show the new building and its health. Four have the exact five-stone debit. [Read the five pairs](smelter-pictures.png) · [Original image hashes and inventories](smelter-pictures.json)
+
+## Independent 90-second maps
+
+On July and August, the revised and selected notebooks returned all 449 moves identically on each host. In April, Ubuntu repeated the repair at 63.2 seconds and the trade of one excavation for two buildings. All six Ubuntu games returned 449 decisions and 448 prior action receipts apiece. The independently built candidate passed 994 tests. [Ubuntu game results](ubuntu-results.json) · [Native build and six games](https://github.com/lucronn/sdcp/actions/runs/52042874595) · [Test output](ubuntu-tests.txt)
+
+| Map and host | Selected buildings / digs | Revised buildings / digs |
+| --- | ---: | ---: |
+| July, Mac | 3 / 17 | 3 / 17 |
+| July, Ubuntu | 2 / 18 | 2 / 18 |
+| August, Mac and Ubuntu | 2 / 16 | 2 / 16 |
+
+The July totals differed between hosts. Within each host the two July notebooks received identical decision pictures and chose identical moves. Neither fresh map cleared the registered improvement threshold, so the selected practice download remains `nearby-cave-dig`.

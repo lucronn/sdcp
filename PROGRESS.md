@@ -8,6 +8,8 @@ Both Cavebots players saw the same generator for sale at **62.8 seconds**. They 
 
 In a ten-minute August practice game, the revised miner excavated **120 blocks**, up from **94** on the same map. Both miners had **ten purchases with exact stone debits** and showed 599 seconds of continuous battle. One additional smelter visibly reached full health. Its posted price was five stone and the counter fell by four, so the payment check left it unconfirmed. On two fresh 90-second maps every move matched. [Original smelter pictures](benchmarks/cavebots/generator-line/smelter-pictures.png) · [Offer, resource counters and frame digests](benchmarks/cavebots/generator-line/smelter-pictures.json)
 
+Ubuntu reproduced the April purchase at **63.2 seconds**. The selected and revised notebooks made **449 identical moves** on each of the two fresh maps on each machine. July ended with different totals on the Mac and Ubuntu, but the two players tied within each host. The selected notebook remains `nearby-cave-dig`. [Six Ubuntu games](benchmarks/cavebots/generator-line/ubuntu-results.json) · [Independent build and tests](https://github.com/lucronn/sdcp/actions/runs/52042874595)
+
 ## Why the miners chose different robots
 
 Both Cavebots players dug the same iron and had exactly the same resources. The nearby block looked different in their pictures. One player read a bonus and went three blocks north for a patrol robot. The other read the words “Contains Patrol bot” beside the iron and took the one-block trip. I replayed all **898 moves** from the two April games. [Watch the two choices](media/practice-demos/cave-purchase-opening/the-next-robot.mp4) · [Pictures and decisions](benchmarks/cavebots/first-visible-offer/opening/)
