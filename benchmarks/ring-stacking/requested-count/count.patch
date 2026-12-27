@@ -1,0 +1,55 @@
+--- a/ring_stack.py
++++ b/ring_stack.py
+@@ -168,0 +169,20 @@
++def requested_count(goal):
++    """Return None for the default stack, or zero for an unusable size request."""
++    words = ("zero", "one", "two", "three", "four", "five", "six", "seven",
++             "eight", "nine", "ten", "eleven", "twelve")
++    pattern = (r"\b(\d+|" + "|".join(words)
++               + r")(?:\s+(?:rings|dis[ck]s)\b|-(?:ring|dis[ck])\b)")
++    sizes = set()
++    for word in re.findall(pattern, goal.lower()):
++        if word in words:
++            size = words.index(word)
++        else:
++            size = int(word) if len(word) <= 2 else 0
++        if not 2 <= size <= 10:
++            return 0
++        sizes.add(size)
++    if len(sizes) > 1:
++        return 0
++    return next(iter(sizes), None)
++
++
+@@ -171 +191,3 @@
+-        self.required = 4 if re.search(r"\b(?:four|4)\s+(?:rings|dis[ck]s)\b",goal) else None
++        self.required = requested_count(goal)
++        self.expected_count = None
++        self.started = False
+@@ -180 +202 @@
+-        if self.done:
++        if self.done or self.required == 0:
+@@ -188,0 +211 @@
++                    self.expected_count = None
+@@ -192 +215 @@
+-        board = read_board(obs.image, self.required is not None)
++        board = read_board(obs.image, self.required is not None and not self.started)
+@@ -195,0 +219,7 @@
++        if board.lifted is not None or any(positions):
++            self.started = True
++        if self.expected_count is not None:
++            # A successful receipt can precede the picture of the new ring.
++            if self.started or len(positions) != self.expected_count:
++                return skip
++            self.expected_count = None
+@@ -200,4 +230,4 @@
+-            if (len(positions) + 1 != self.required or board.plus is None or board.lifted is not None
+-                    or any(p != 0 for p in positions)):
+-                return skip
+-            command = "click", {"x":board.plus[0], "y":board.plus[1]}
++            if self.started or len(positions) > self.required or board.plus is None:
++                return skip
++            self.expected_count = len(positions) + 1
++            command = "click", {"x": board.plus[0], "y": board.plus[1]}
+@@ -204,0 +235 @@
++            self.started = True
