@@ -2,6 +2,14 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## One tap before the piece appears in full
+
+I stopped waiting for gravity. With one tap, SDCP saw the whole piece within a quarter of a second on **57 of 57 tries**. Waiting got there that quickly 9 times out of 80.
+
+The faster player also found time to bury seven holes on one board. It cleared **19 rows** across two games. The selected player cleared 17 and my previous trial cleared 20. I kept the selected player.
+
+[Watch the two boards](media/practice-demos/early-reveal/one-tap.mp4) · [Check all eight games](benchmarks/falling-blocks/early-reveal/README.md) · [Every row and timing](benchmarks/falling-blocks/early-reveal/results.json) · [Issue 333](https://github.com/lucronn/sdcp/issues/333)
+
 ## One picture back
 
 I spent 21.6 seconds watching a bar fall. The picture I needed was already in memory, 50 milliseconds back. Reading it got the player moving on the first turn of all three recorded pauses.
