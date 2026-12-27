@@ -2,6 +2,16 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## One fewer return
+
+I taught SDCP to check how much battery it would have left before taking the same round trip twice.
+
+That saved **two moves**. It reached the battery, climbed one more floor and scored **1,075 instead of 1,032** on the December 6 practice maze.
+
+On the next floor it ran out of charge. The battery was four steps away. Again.
+
+[Watch the 34-second comparison](media/practice-demos/maze-second-return/one-fewer-return.mp4) · [The move that changed](benchmarks/maze-reserves/second-return/README.md) · [Measurements](benchmarks/maze-reserves/second-return/results.json) · [Issue 325](https://github.com/lucronn/sdcp/issues/325)
+
 ## One more battery
 
 I sent SDCP the long way round for a battery. It picked up a flower on the way and arrived on floor 23 with **11 charge instead of six**.
