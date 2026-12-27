@@ -42,6 +42,7 @@ def verify_archive(archive, expected_sha256, architecture, release_file):
 
 def verify(folder, architecture, *, release_file=None):
     pins = read(HERE / "inputs.json")
+    release = {}
     if release_file is not None:
         release = read(release_file)
         pins.update({key: release[key] for key in ("release", "notebook", "source")})
@@ -65,7 +66,8 @@ def verify(folder, architecture, *, release_file=None):
         and machine["cpus"] > 0
         and machine["playwright"] == "1.60.0"
     )
-    required = {
+    # Earlier archive pins predate the compiler input list.
+    legacy = {
         "jpeg_rows_v1.so",
         "change_grid_v1.so",
         "clear_search_v1.so",
@@ -73,8 +75,10 @@ def verify(folder, architecture, *, release_file=None):
         "merge_board_v1.so",
         "race_resize_v1.so",
     }
+    required = release.get("native_helpers", sorted(legacy))
+    assert required and required == sorted(set(required))
     helpers = read(folder / "helpers.json")
-    assert set(helpers) == required and all(
+    assert sorted(helpers) == required and all(
         item["machine"] == {"x86_64": 62, "aarch64": 183}[architecture]
         for item in helpers.values()
     )
@@ -89,7 +93,7 @@ def verify(folder, architecture, *, release_file=None):
         )
         assert (
             entry["cells"] == len(notebook["code_cells"])
-            and set(entry["compiled_helpers"]) == required
+            and sorted(entry["compiled_helpers"]) == required
         )
         prefix = "" if role == "save-dataset" else "competitions/"
         assert (
