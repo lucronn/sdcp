@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Reading the same five colors again
+
+At 10.6 seconds in Cavebots, **308 of 336 blocks** had shown the player the same five colors before. It reused those answers and calculated the other 28. On two recorded Mac maps that saved **2.2% of complete decision CPU**. Every move and surveyed block matched. On a fresh map the two notebooks dug 14 blocks each. [Watch the live camera beside the counted blocks](media/practice-demos/cave-block-votes/reading-the-mine.mp4) · [Timings, original moves and fresh-game check](benchmarks/cavebots/sampled-block-votes/)
+
 ## Reading Game Over while the sky keeps moving
 
 The final notebook kept the Mac gain and matched every camera frame and control on four Ubuntu courses. On the two new courses, both readers passed **13** and **16** gates in one life. On the 13-gate course the first life ended at one. The player read Game Over and earned the 13 on its second life. [All lives, inputs and game scores](benchmarks/flapping-gaps/painted-course/documented-start/launch-response/established-actor/pictured-restart/moving-scorecard/retry-outcome/ubuntu-results.json) · [Private Kaggle copy across four public starters](benchmarks/flapping-gaps/painted-course/documented-start/launch-response/established-actor/pictured-restart/moving-scorecard/retry-outcome/kaggle/starters.json)
