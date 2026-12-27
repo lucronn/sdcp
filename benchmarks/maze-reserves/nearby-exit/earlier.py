@@ -21,14 +21,14 @@ from camera_stream import frames
 from restore_pair import read, restore_member
 
 
-def first_change(installed, kit, case, role, cache):
+def first_change(installed, kit, case, role, cache, *, study=HERE, previous=HERE.parent / "repeated-walk"):
     sys.path[:0] = [str(installed), str(kit)]
     import agent
 
-    participant = read(HERE / "package.json")
+    participant = read(study / "package.json")
     if sha256((installed / "agent.py").read_bytes()).hexdigest() != participant["agent"]:
         raise ValueError("The installed agent differs from the trial")
-    old = read(HERE.parent / "repeated-walk/archives.json")
+    old = read(previous / "archives.json")
     pair = old["pairs"]["ubuntu-" + case]
     archive = restore_member(pair["practice-records.tar.gz"], old, cache)
     with tarfile.open(archive) as source, gzip.open(source.extractfile(role + "/turns.jsonl.gz")) as log:

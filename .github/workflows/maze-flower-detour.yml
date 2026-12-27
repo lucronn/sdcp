@@ -1,0 +1,78 @@
+name: Check the battery detour against the original maze cameras
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  play:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      STUDY: benchmarks/maze-reserves/flower-detour
+      NATIVE: benchmarks/maze-flower-approach/shared-arrow/pictured-landings/qualification/native.py
+      GGA_PER_GAME_CAP_S: "900"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /benchmarks/**/*.py
+            /benchmarks/submission-output/public-roster/hosted-linux/inputs.json
+            /benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
+            /benchmarks/maze-reserves/visible-charge/last-point/reduced-camera/*.json
+            /benchmarks/maze-reserves/flower-detour/*.json
+            /benchmarks/maze-reserves/nearby-exit/*.json
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install the organizer environment
+        run: |
+          python -m pip install -r benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
+          python -m playwright install chromium
+          if ! pkg-config --exists libjpeg; then sudo apt-get install -y libjpeg-dev; fi
+      - name: Stage the pinned participant and check its installation
+        run: |
+          python "$NATIVE" stage "$RUNNER_TEMP/maze" nov26 trial --study "$STUDY/study.json"
+          python -c 'from pathlib import Path; import runpy, sys; root = Path(sys.argv[1]); runpy.run_path(sys.argv[2])["check_suite"](root, root / "packages/trial")' "$RUNNER_TEMP/maze" "$NATIVE"
+      - name: Play the first four minutes and replay all replies
+        run: |
+          mkdir "$RUNNER_TEMP/maze/games"
+          python "$NATIVE" play "$RUNNER_TEMP/maze" nov26 trial --study "$STUDY/study.json"
+          python "$NATIVE" audit "$RUNNER_TEMP/maze" nov26 trial --study "$STUDY/study.json"
+          python "$STUDY/package_clock.py" "$RUNNER_TEMP/maze" ubuntu "$RUNNER_TEMP/assets"
+      - uses: actions/upload-artifact@v6
+        with:
+          name: detour-clock
+          path: ${{ runner.temp }}/assets
+          compression-level: 0
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v6
+        with:
+          name: detour-records
+          path: |
+            ${{ runner.temp }}/assets/*-archives.json
+            ${{ runner.temp }}/assets/*-practice-records.tar.gz
+            ${{ runner.temp }}/maze/evidence/installed-tests.txt
+            ${{ runner.temp }}/maze/evidence/trial-stage.json
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v6
+        if: failure()
+        with:
+          name: original-attempt
+          path: |
+            ${{ runner.temp }}/maze/games/
+            ${{ runner.temp }}/maze/evidence/
+            ${{ runner.temp }}/maze/records/
+  retain:
+    needs: play
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - name: Publish the original camera and game receipts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --name detour-clock --dir "$RUNNER_TEMP/recording"
+          gh release upload maze-flower-detour --repo "$GITHUB_REPOSITORY" "$RUNNER_TEMP"/recording/*

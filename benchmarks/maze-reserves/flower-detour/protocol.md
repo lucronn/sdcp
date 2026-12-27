@@ -1,0 +1,11 @@
+# Can the player take the longer route and still finish ahead?
+
+The [previous trial](../nearby-exit/) entered floor 2 on November 26 with ten more charge than the selected notebook. It collected two of the three visible flowers. The selected player got all three. Both reached floor 31, where the missing nutrient was worth 31 points.
+
+Test an empty step toward a battery and a flower only on the charge planner's ordinary fallback. Require more than 24 charge now, a projected exit reserve of 1 through 14 and time to complete the longer route. Keep the same maximum exit charge and spend exactly six extra moves, the cost one additional battery can cover. Require at least 0.15 improvement in the existing five-action intercept estimate, no adjacent pickups and a clean picture and delivery record. Take one step and read the game again. [Patch](detour.patch) · [Boundary checks](test_battery_flower.py)
+
+On the archived Ubuntu camera the trial matched 99 replies and changed Up to Left at 20.0 seconds. The pictured player was on floor 2 with 28 charge and one nutrient. The choice made it closer to the battery and flower on the left. Only the new game can show whether it gets them. [Archived fork](prefix.json) · [Trial identity](package.json)
+
+Use the first four minutes of the November 26, 2035 practice game on Ubuntu. Keep the original controls on the same seed and opening. Compare commands from the same picture up to the first change against the previous trial, then verify each player's own path. Require all 1,199 replies, 1,198 confirmations, the actual turn and landing, a complete clock and exact replay from the original JPEGs. Run a supplemental Mac game and compare its recognized board, counters and replies to Ubuntu. Differences in JPEG encoding are expected across systems.
+
+Require four nutrients on first reaching floor 3 and a four-minute pictured peak above the previous trial's 1,302 and at least the selected player's 1,333. Use the first qualifying comparison to decide whether to expand. Any loss or incomplete evidence keeps the selected practice notebook. A successful diagnostic still needs the other three earlier boards and at least one gain on two new boards without a loss, followed by broader notebook and stock checks. [First controls](../nearby-exit/ubuntu-nov26.json) · [Retained cameras](../nearby-exit/archives.json)

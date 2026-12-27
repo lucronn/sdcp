@@ -1,0 +1,82 @@
+--- a/agent.py
++++ b/agent.py
+@@ -2606,6 +2606,61 @@
+         future, steps, _, _, _ = _waypoint_charge(walls, left, cell, stairs, after)
+         if future == budget and steps + 1 == length:
+             best, choice = proximity, key
++    return choice
++
++
++def battery_flower_step(cells, player, stairs, charge, proposed, seconds):
++    """Trade six steps for a stronger intercept only when a battery covers the cost."""
++    if not 24 < charge <= 50 or 'b' not in cells or 'f' not in cells:
++        return None
++    batteries = tuple(i for i, tile in enumerate(cells) if tile == 'b')
++    if len(batteries) > 5:
++        return None
++    walls = bytes(tile == '#' for tile in cells)
++    neighbors = dungeon_passages(walls)[player]
++    if any(cells[tile] != '.' for tile, _ in neighbors):
++        return None
++    reserve, length, _, _, _ = _waypoint_charge(walls, batteries, player, stairs, charge)
++    if not 0 < reserve <= 14 or seconds <= 5 or (2 * (length + 6) + 1) * 4 > seconds * 20:
++        return None
++
++    ordinary = next((cell for cell, key in neighbors if key == proposed), None)
++    if ordinary is None:
++        return None
++    budget, steps, *_ = _waypoint_charge(walls, batteries, ordinary, stairs, charge - 1)
++    if budget != reserve or steps + 1 != length:
++        return None
++
++    ground = list(cells)
++    ground[stairs] = '#'
++    distances = dungeon_routes(ground, player)
++    flowers = [cell for cell, (d, _) in distances.items() if cells[cell] == 'f' and d <= 9]
++    if not flowers:
++        return None
++    options = []
++    for cell, key in neighbors:
++        if key == proposed:
++            continue
++        after, steps, *_ = _waypoint_charge(walls, batteries, cell, stairs, charge - 1)
++        if after != reserve or steps + 1 != length + 6:
++            continue
++        routes = dungeon_routes(ground, cell)
++        if not any(b in routes and routes[b][0] < distances[b][0] for b in batteries):
++            continue
++        for flower in flowers:
++            if routes[flower][0] < distances[flower][0]:
++                options.append((cell, key, flower))
++    if not options:
++        return None
++
++    blocked = tuple(2 if i == stairs else int(c == '#') for i, c in enumerate(cells))
++    _, intercept = flower_intercept_board(blocked)
++    baseline = max(intercept(ordinary, flower, 5) for flower in flowers)
++    best, choice = baseline, None
++    for cell, key, flower in options:
++        chance = intercept(cell, flower, 5)
++        if chance >= baseline + .15 and chance > best:
++            best, choice = chance, key
+     return choice
+
+
+@@ -3873,6 +3928,7 @@
+                                                         and hud.get('score') == floor * food))
+         if self.reversals.high_frame is None:
+             key = self.reversals.route(cells, player, stairs, charge) or key
++        fallback = key is None and self.active_charge_route
+         if key is None:
+             if self.active_charge_route:
+                 key = dungeon_charge_route(cells, player, stairs, hud.get('battery'))
+@@ -3910,6 +3966,9 @@
+                 and isfinite(info['remaining_s']) and info['remaining_s'] > 5
+                 and cells == self.last_scene[0]):
+             diversion = self.reversals.diversion(cells, player, stairs, charge, key)
++            if (not diversion and fallback and self.room_memory.reserves.target is None
++                    and type(prior_frame) is int and prior_frame + 4 == self.reversals.high_frame):
++                diversion = battery_flower_step(cells, player, stairs, charge, key, info['remaining_s'])
+             if diversion:
+                 key = diversion
+                 corridor_allowed = False
