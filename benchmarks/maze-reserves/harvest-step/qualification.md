@@ -39,3 +39,5 @@ diff -u entry.json verified-entry.json
 The [checker](check_entry.py) reads local zip files if present and downloads the others. It verifies each archive's size and SHA-256 digest, then checks the original game logs, image hashes, actions, following acknowledgments, scores and save outputs. [Mac](mac-entry-archive.json) · [Ubuntu](ubuntu-earlier-step.json) · [Ubuntu control](ubuntu-previous-entry.json) · [Previous release](../../ring-stacking/brief/README.md)
 
 The frozen package passed **1,039 tests**. I applied the same change to the separate development build. It passed **1,020 tests** before the change and **1,028** in staging and again after installation. [Package](package.json) · [Development builds](development.json) · [Eight new tests](test_harvest_step.py)
+
+I checked the [selected download](https://github.com/lucronn/sdcp/releases/tag/maze-harvest-step) against the saved version again. I intercepted the official client request locally before transmission. [Rehearsal](handoff.json) · [Issue 323](https://github.com/lucronn/sdcp/issues/323)
