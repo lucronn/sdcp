@@ -1,0 +1,102 @@
+--- a/agent.py
++++ b/agent.py
+@@ -41,6 +41,7 @@
+     reason: str
+     point: tuple[int, int] | None = None
+     keys: tuple[str, ...] = ()
++    cockpit: tuple[float, float] | None = None
+
+
+ def threshold(limit):
+@@ -247,6 +248,36 @@
+
+ def white_pixels(red, green, blue):
+     return flight_mask(ImageChops.darker(ImageChops.darker(red, green), blue), BRIGHT)
++
++
++def cockpit_center(image, cell):
++    """Estimate a white cockpit's center in viewport pixels on the 8:1 flight thumbnail."""
++    x, y = cell
++    if x < 2 or y < 3 or x + 2 >= image.width or y + 3 >= image.height:
++        return None
++    pixels = image.load()
++    total = moment_x = moment_y = 0
++    upper = lower = 0
++    bright = False
++    for j in range(-3, 4):
++        for i in range(-2, 3):
++            red, green, blue = pixels[x+i, y+j]
++            if red - green > 37 and abs(green - blue) < 19:
++                upper += j < 0
++                lower += j > 0
++            if abs(j) <= 1:
++                brightness = min(red, green, blue)
++                if brightness > 160 and abs(i) <= 1:
++                    bright = True
++                weight = max(0, brightness - 115)
++                total += weight
++                moment_x += i * weight
++                moment_y += j * weight
++    # Require a bright center flanked by both red wings. A border flash can move
++    # the centroid too far from the cockpit originally found by the pilot.
++    if not bright or min(upper, lower) < 2 or not 95 <= total <= 760 or hypot(moment_x, moment_y) > total:
++        return None
++    return (x + .5 + moment_x / total) * 8, (y + .5 + moment_y / total) * 8
+
+
+ def previous_sprite(jpeg, point, viewport, *, image=None):
+@@ -8116,7 +8147,10 @@
+         width, height = int(info.get('width', native_width)), int(info.get('height', native_height))
+         x = min(width - 1, int((point[0] + .5) * width / size[0]))
+         y = min(height - 1, int((point[1] + .5) * height / size[1]))
+-        return Choice(reason, (x, y), keys)
++        center = None
++        if reason == 'sprite' and size == (200, 125) and (native_width, native_height) == (1600, 1000):
++            center = cockpit_center(image, point)
++        return Choice(reason, (x, y), keys, center)
+
+     def prepare_flight_frame(self, obs):
+         # Pillow can decode the previous JPEG while the main thread reads
+@@ -8136,7 +8170,7 @@
+             return None
+         return self.pending_decode
+
+-    def pointer_positions(self, obs, point, *, decoded=None):
++    def pointer_positions(self, obs, point, *, decoded=None, cockpit=None):
+         if len(obs.frames) < 3:
+             return [point]
+         before, jpeg = obs.frames[-3]
+@@ -8144,7 +8178,7 @@
+         if not .075 <= dt <= .125:
+             return [point]
+         width, height = obs.info['width'], obs.info['height']
+-        image = decoded.result()[0] if decoded is not None else None
++        image, native = decoded.result() if decoded is not None else game_frame(jpeg)
+         old = previous_sprite(jpeg, point, (width, height), image=image)
+         if old is None:
+             return [point]
+@@ -8160,6 +8194,16 @@
+             distance = hypot(point[0] / width - sx / FRAME_WIDTH,
+                              point[1] / width - sy / FRAME_WIDTH)
+         lead = .18 if distance < .12 else .38 if distance < .25 else .58
++        if (cockpit is not None and (width, height) == native == (1600, 1000)
++                and image.size == (200, 125) and abs(dt - .1) < 1e-6
++                and obs.info.get('fps') == 20 and obs.info.get('grid_frames') == 4
++                and obs.frames[-1][0] == obs.elapsed_s and obs.frames[-1][1] == obs.image
++                and abs(obs.elapsed_s - obs.frames[-2][0] - .05) < 1e-6):
++            prior = cockpit_center(image, (int(old[0] / 8), int(old[1] / 8)))
++            if prior is not None:
++                mx, my = cockpit[0] - prior[0], cockpit[1] - prior[1]
++                if .002 < hypot(mx, my) / width < .025 and hypot(mx - dx, my - dy) <= 12:
++                    point, dx, dy = cockpit, mx, my
+         bottom = min(height, round(width * 9 / 16)) - 1
+         positions = []
+         for frame in range(4):
+@@ -8217,6 +8261,6 @@
+                 return Action('skip', {})
+             return Action('sequence', {'steps': [{'keys': keys, 'buttons': [], 'duration_frames': 0}]})
+         steps = [{'keys': keys, 'buttons': ['left'], 'x': x, 'y': y, 'duration_frames': 1}
+-                 for x, y in self.pointer_positions(obs, choice.point, decoded=decoded)]
++                 for x, y in self.pointer_positions(obs, choice.point, decoded=decoded, cockpit=choice.cockpit)]
+         steps[-1]['duration_frames'] = 0
+         return Action('sequence', {'steps': steps})
