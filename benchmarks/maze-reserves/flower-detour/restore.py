@@ -18,7 +18,7 @@ from audit import ledger
 from camera_stream import frames
 
 
-def trace(game, package, seconds):
+def trace(game, package, seconds, *, watch_return=False):
     sys.path[:0] = [str(package / "installed"), str(package / "kit")]
     import agent
 
@@ -27,7 +27,11 @@ def trace(game, package, seconds):
     info.update(fps=20, grid_frames=4, width=1600, height=1000)
     player = agent.Agent()
     changes = []
-    original = agent.battery_flower_step
+    if watch_return:
+        target, method = player.dungeon.reversals, "flower_after_return"
+    else:
+        target, method = agent, "battery_flower_step"
+    original = getattr(target, method)
 
     def observe(cells, start, stairs, charge, proposed, remaining):
         choice = original(cells, start, stairs, charge, proposed, remaining)
@@ -40,7 +44,7 @@ def trace(game, package, seconds):
 
     rows = ledger(game)
     matched = 0
-    with patch.object(agent, "battery_flower_step", observe):
+    with patch.object(target, method, observe):
         for row, jpeg in frames(game / "decisions.zst", rows):
             info["remaining_s"] = round(max(0.0, seconds - row["seconds"]), 2)
             obs = SimpleNamespace(frame=row["frame"], elapsed_s=row["seconds"], info=info, image=jpeg,
@@ -49,6 +53,9 @@ def trace(game, package, seconds):
             assert (action.tool, action.params) == (row["tool"], row["params"]), row["frame"]
             matched += 1
     assert matched == len(rows) == seconds * 5 - 1
+    if watch_return:
+        assert target is player.dungeon.reversals
+        return dict(replayed=matched, changes=changes)
     # Isolate the clock on the final photographed junction. No moves are sent.
     turn = rows[4776 // 4 - 1]
     board = turn["maze_tiles"]
@@ -62,12 +69,12 @@ def trace(game, package, seconds):
     return dict(replayed=matched, changes=changes, final_clock_probe=probe)
 
 
-def restore(host, assets, work, packages):
+def restore(host, assets, work, packages, *, study_dir=HERE, watch_return=False):
     work = work.resolve()
     work.mkdir(parents=True)
     assets.mkdir(parents=True, exist_ok=True)
     label = host + "-nov26"
-    index = read(HERE / "archives.json")
+    index = read(study_dir / "archives.json")
     sources = index["pairs"][label]
     records = restore_member(sources["practice-records.tar.gz"], index, assets)
     stream = restore_member(sources["trial-decisions.zst"], index, assets)
@@ -75,7 +82,7 @@ def restore(host, assets, work, packages):
         archive.extractall(work / "games", filter="data")
     game = work / "games/trial"
     (game / "decisions.zst").symlink_to(stream.resolve())
-    study = HERE / "study.json"
+    study = study_dir / "study.json"
     args = [work, "nov26", "trial", "--study", study]
     native = [sys.executable, "-B", QUAL / "native.py"]
     if packages:
@@ -83,7 +90,7 @@ def restore(host, assets, work, packages):
     else:
         subprocess.run([*native, "stage", *args], check=True)
     package = work / "packages/trial"
-    pin = read(HERE / "package.json")
+    pin = read(study_dir / "package.json")
     checked(package / "sdcp-contest.ipynb", pin["notebook"])
     checked(package / "practice-source.tar.gz", pin["source"])
     checked(package / "installed/agent.py", pin["agent"])
@@ -93,7 +100,7 @@ def restore(host, assets, work, packages):
     subprocess.run([*native, "audit", *args], check=True)
     if read(game / "audit.json") != read(work / "records/trial/audit.json"):
         raise ValueError("Original clock audit differs from the replay")
-    result = trace(game, package, read(study)["seconds"])
+    result = trace(game, package, read(study)["seconds"], watch_return=watch_return)
     (work / "trace.json").write_text(json.dumps(result, indent=2) + "\n")
     print(json.dumps(result, indent=2))
 

@@ -2,6 +2,14 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Up again?
+
+My player went up, came back and decided to go up again. I suggested right.
+
+It took one step toward a flower and waited against a wall for the flower to come to it. It reached the next floor **1.2 seconds earlier**, with an extra nutrient and 13 more units of charge.
+
+On this board I got **1,364 points** on both Mac and Ubuntu. That’s 93 more than the previous trial and 31 more than the current notebook. The new rule kicked in once in 1,199 decisions. [Watch the 28-second comparison](media/practice-demos/maze-flower-return/one-turn.mp4) · [Scores and recordings](benchmarks/maze-reserves/flower-return/README.md) · [Issue 317](https://github.com/lucronn/sdcp/issues/317)
+
 ## One flower for two seconds
 
 I fixed the missed flower. My score went down.

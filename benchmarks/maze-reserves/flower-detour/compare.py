@@ -21,23 +21,32 @@ def load_game(folder, host, assets, role="trial"):
     sources = manifest["pairs"][host + "-nov26"]
     file = restore_member(sources["practice-records.tar.gz"], manifest, assets)
     config = read(folder / "study.json")
-    notebook = read(folder / config["pins"][role])["notebook"]
     if folder == OLD:
+        pin = read(folder / config["pins"][role])
         card = read(OLD / "ubuntu-nov26.json")["players"][role]
     else:
+        pin = read(folder / config["trial_package"])
+        assert pin["notebook"] == read(folder / config["pins"][role])["notebook"]
+        card = None
+    return verified_game(file, role, DATE, SECONDS, pin, card)
+
+
+def verified_game(file, role, day, seconds, pin, card=None):
+    if card is None:
         with tarfile.open(file) as archive:
             meta = json.load(archive.extractfile(role + "/audit.json"))
             rows = turns(archive, role)
-        assert meta["agent"] == read(HERE / "package.json")["agent"]
+        assert meta["agent"] == pin["agent"]
         card = dict(meta, complete=meta["clock_complete"] and meta["wall_capped_s"] is None,
                     peak_200=max(r["hud"]["score"] for r in rows if r.get("hud") and r["seconds"] < 200),
                     clean_acknowledgments=sum(clean_receipt(b, a) for a, b in zip(rows, rows[1:])))
-    rows, opening, valid = check_game(file, role, card, DATE, SECONDS, notebook)
-    assert valid, (host, role)
-    arrival = next(r for r in rows if (r.get("hud") or {}).get("floor") == 3)
-    view = dict(notebook=notebook, seed=card["seed"], replies=card["matched_actions"],
+    rows, opening, valid = check_game(file, role, card, day, seconds, pin["notebook"])
+    assert valid, (day, role)
+    arrival = next((r for r in rows if (r.get("hud") or {}).get("floor") == 3), None)
+    view = dict(notebook=pin["notebook"], seed=card["seed"], replies=card["matched_actions"],
                 receipts=card["clean_acknowledgments"], peak=card["pictured_peak"],
-                floor_three=dict(frame=arrival["frame"], seconds=arrival["seconds"], **arrival["hud"]))
+                floor_three=dict(frame=arrival["frame"], seconds=arrival["seconds"], **arrival["hud"])
+                if arrival else None)
     return rows, opening, view
 
 
@@ -81,7 +90,7 @@ def check_pickup(rows):
             for n in (400, 408, 432, 440, 444, 456)]
 
 
-def nutrients_by_floor(earlier, detour):
+def nutrients_by_floor(earlier, trial, *, trial_label="detour"):
     """Find when the extra nutrient first appears and when the lead changes."""
     def entries(rows):
         seen = {}
@@ -91,15 +100,15 @@ def nutrients_by_floor(earlier, detour):
                 seen.setdefault(hud["floor"], (row["seconds"], hud["nutrients"]))
         return seen
 
-    left, right = entries(earlier), entries(detour)
+    left, right = entries(earlier), entries(trial)
     changes = []
     last = 0
     for floor in sorted(left.keys() & right.keys()):
         before, after = left[floor], right[floor]
         delta = after[1] - before[1]
         if delta != last:
-            changes.append(dict(floor=floor, earlier_s=before[0], detour_s=after[0],
-                                earlier=before[1], detour=after[1], difference=delta))
+            changes.append({"floor": floor, "earlier_s": before[0], trial_label + "_s": after[0],
+                            "earlier": before[1], trial_label: after[1], "difference": delta})
             last = delta
     return changes
 
