@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The stairs looked like a wall
+
+In eight seconds my player checked the same staircase 30 times. It was still there.
+
+I changed when it reads the full picture and sped up the score reader. Extra checks near the bottom fell from **122 to 4** over the full game. The player used **6.3% less decision CPU on Mac and 7.3% less on Ubuntu**. All 3,397 recorded decisions matched across three games. Live reply times were mixed. [Watch the 19-second comparison](media/practice-demos/maze-deep-stairs/one-pass.mp4) · [Timings and four fresh games](benchmarks/maze-reserves/deep-stairs/README.md) · [Practice build and raw data](https://github.com/lucronn/sdcp/releases/tag/maze-deep-stairs) · [Issue 314](https://github.com/lucronn/sdcp/issues/314)
+
 ## One picture for two checks
 
 At 8.6 seconds the miner finished one dig and clicked the next block. My recorder opened the same picture three times to tell me that.
