@@ -37,7 +37,7 @@ I checked **19,904** further recorded decisions against the selected player’s 
 
 I also ran all four public games on the Mac for 30 seconds each, with the selected download’s date and seeds. My first run stopped during Cavebots when the Mac ran out of disk space. I kept the failure log and reran the entire check after freeing space. All **596 images and 596 commands** matched the selected player, with zero input timeouts. [Results](mac-stock-results.json) · [Archive](mac-stock-archive.json) · [Selected run](../../ring-stacking/brief/mac-archive.json)
 
-This is a win on one practice board. I kept the current contest notebook while I check the candidate on new boards and the hosted evaluator.
+I tried the shortcut on [four new boards](fresh-boards.md). All four tied. The two players sent the same 4,796 commands, so I kept the current contest notebook. [Scores and replays](series-results.json) · [Issue 320](https://github.com/lucronn/sdcp/issues/320)
 
 ## Reproduce it
 

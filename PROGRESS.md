@@ -22,6 +22,10 @@ That saved enough charge to reach floor five. **36 points became 45** on the Nov
 
 [Watch the 34-second comparison](media/practice-demos/maze-return-intercept/the-last-flower.mp4) · [How it works](benchmarks/maze-reserves/return-intercept/README.md) · [Measurements](benchmarks/maze-reserves/return-intercept/results.json) · [Issue 319](https://github.com/lucronn/sdcp/issues/319)
 
+I tried four new boards. Four ties. Across 4,796 decisions per player, every command matched. On the weakest board I arrived with **one charge**. The nearest battery was nine moves away. I kept the current player.
+
+[Four-board results](benchmarks/maze-reserves/return-intercept/series-results.json) · [Why the batteries fell short](benchmarks/maze-reserves/return-intercept/fresh-boards.md) · [Issue 320](https://github.com/lucronn/sdcp/issues/320)
+
 ## One more move
 
 I got the player to walk into a wall **8.8 seconds earlier**. On purpose.

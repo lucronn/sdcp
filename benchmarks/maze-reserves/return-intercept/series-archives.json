@@ -1,0 +1,253 @@
+{
+  "run": 52103509458,
+  "commit": "e4ecf6e223ac739db43d87710a5375da32308381",
+  "attempts": 2,
+  "jobs": {
+    "play (nov29, trial)": "success",
+    "play (nov30, trial)": "success",
+    "play (dec01, parent)": "success",
+    "play (nov29, parent)": "success",
+    "play (dec02, trial)": "success",
+    "play (nov30, parent)": "success",
+    "play (dec02, parent)": "success",
+    "play (dec01, trial)": "success"
+  },
+  "setup_timeout": {
+    "job": 161109734988,
+    "name": "play (nov29, parent)",
+    "attempt": 1,
+    "step": "Stage the pinned participant and check its installation",
+    "error": "Organizer kit download timed out",
+    "play": "skipped"
+  },
+  "installations": {
+    "ubuntu-nov29-parent": {
+      "attempt": 2,
+      "clock_artifact": 17974053616,
+      "clock_sha256": "b9a2b6a2d173cfb58143d26ece9fbce0940e5ae2d25534be5f69bab755c927c9",
+      "records_artifact": 17974362759,
+      "records_sha256": "effddde735fc5ecdfc940c439f2f4bc938a8cba27bd5be743c1a4e7c7a760b74",
+      "tests": 1031,
+      "kit_files": 102
+    },
+    "ubuntu-nov29-trial": {
+      "attempt": 1,
+      "clock_artifact": 17974062422,
+      "clock_sha256": "3d1e2f8d45905427c9763599da7325eedb74439274dd0474a146faf54b8dce44",
+      "records_artifact": 17974650381,
+      "records_sha256": "c2e0441efb5268b61489201325a96f178d2b738363e511e2d3f9f308070fee21",
+      "tests": 1039,
+      "kit_files": 102
+    },
+    "ubuntu-nov30-parent": {
+      "attempt": 1,
+      "clock_artifact": 17974541288,
+      "clock_sha256": "2ab7240307c8d91b3870f36259adc5106958719c914102a44cca85966e7b4110",
+      "records_artifact": 17974590983,
+      "records_sha256": "89a957240d53a85395bdbfe46ceaaa601f4007e923eb9a00220dd9cf9d5be3d7",
+      "tests": 1031,
+      "kit_files": 102
+    },
+    "ubuntu-nov30-trial": {
+      "attempt": 1,
+      "clock_artifact": 17973739373,
+      "clock_sha256": "3608041bc4174cc43efe0f994dbdaab357cb156486af469b1393a77778ce0a2d",
+      "records_artifact": 17974341503,
+      "records_sha256": "96204e982322c23fde415ba8aa8e763abf75ea81273258b05f56bcff4631e502",
+      "tests": 1039,
+      "kit_files": 102
+    },
+    "ubuntu-dec01-parent": {
+      "attempt": 1,
+      "clock_artifact": 17974770164,
+      "clock_sha256": "6deb7e0c148989c11dbdf1bcc1eace7ab7c977a3545c98037e65ca20f086a555",
+      "records_artifact": 17973474486,
+      "records_sha256": "a23c3dc0abd27ee1f76dbae86d144f3101ff437ec41b9e87deee785a5b08db42",
+      "tests": 1031,
+      "kit_files": 102
+    },
+    "ubuntu-dec01-trial": {
+      "attempt": 1,
+      "clock_artifact": 17974430645,
+      "clock_sha256": "c5336648fa4d3917ed8bc089ec80f9a20173fd942ed1b21780bf5282b4a0116f",
+      "records_artifact": 17973393660,
+      "records_sha256": "1784feca7162f85597327ce277297e6ad686ce36e07d1d767f85efa31171ed56",
+      "tests": 1039,
+      "kit_files": 102
+    },
+    "ubuntu-dec02-parent": {
+      "attempt": 1,
+      "clock_artifact": 17973294489,
+      "clock_sha256": "6d418f590154b404348d03491e7a80ea59e2e60f93527b7b6c0666e044575191",
+      "records_artifact": 17974396130,
+      "records_sha256": "84fbe1226296bdc11b412729f465b11c08cca2914dc6d10a7635b27886c6f859",
+      "tests": 1031,
+      "kit_files": 102
+    },
+    "ubuntu-dec02-trial": {
+      "attempt": 1,
+      "clock_artifact": 17973793441,
+      "clock_sha256": "38efe0463d53518ebc560db82f2615766323d30d12734941a7a2ac16a859ee88",
+      "records_artifact": 17974645496,
+      "records_sha256": "8503ab7f34a6250229d428ef60a10ab65dea6db0600cb55741424f15d962aaa0",
+      "tests": 1039,
+      "kit_files": 102
+    }
+  },
+  "pairs": {
+    "ubuntu-nov29-parent": {
+      "parent-decisions.zst": "ubuntu-nov29-parent-camera-f5a14618bb854356.zst",
+      "practice-records.tar.gz": "ubuntu-nov29-parent-practice-records.tar.gz"
+    },
+    "ubuntu-nov29-trial": {
+      "practice-records.tar.gz": "ubuntu-nov29-trial-practice-records.tar.gz",
+      "trial-decisions.zst": "ubuntu-nov29-trial-camera-f5a14618bb854356.zst"
+    },
+    "ubuntu-nov30-parent": {
+      "parent-decisions.zst": "ubuntu-nov30-parent-camera-3c59f9217f0ea708.zst",
+      "practice-records.tar.gz": "ubuntu-nov30-parent-practice-records.tar.gz"
+    },
+    "ubuntu-nov30-trial": {
+      "practice-records.tar.gz": "ubuntu-nov30-trial-practice-records.tar.gz",
+      "trial-decisions.zst": "ubuntu-nov30-trial-camera-3c59f9217f0ea708.zst"
+    },
+    "ubuntu-dec01-parent": {
+      "parent-decisions.zst": "ubuntu-dec01-parent-camera-bd4081a88100db73.zst",
+      "practice-records.tar.gz": "ubuntu-dec01-parent-practice-records.tar.gz"
+    },
+    "ubuntu-dec01-trial": {
+      "practice-records.tar.gz": "ubuntu-dec01-trial-practice-records.tar.gz",
+      "trial-decisions.zst": "ubuntu-dec01-trial-camera-bd4081a88100db73.zst"
+    },
+    "ubuntu-dec02-parent": {
+      "parent-decisions.zst": "ubuntu-dec02-parent-camera-2b6c68b94be11952.zst",
+      "practice-records.tar.gz": "ubuntu-dec02-parent-practice-records.tar.gz"
+    },
+    "ubuntu-dec02-trial": {
+      "practice-records.tar.gz": "ubuntu-dec02-trial-practice-records.tar.gz",
+      "trial-decisions.zst": "ubuntu-dec02-trial-camera-2b6c68b94be11952.zst"
+    }
+  },
+  "files": {
+    "ubuntu-nov29-parent-archives.json": {
+      "sha256": "c5a3340d078a9087f7a0454c140540c4fa0d369545e9a040c6600ba5df7a587a",
+      "bytes": 536,
+      "release": "maze-return-intercept"
+    },
+    "ubuntu-nov29-parent-camera-f5a14618bb854356.zst": {
+      "bytes": 122869157,
+      "sha256": "f5a14618bb854356544101979b47bec5beaae7ec32cac012607591ae574aaa8a",
+      "release": "maze-return-intercept"
+    },
+    "ubuntu-nov29-parent-practice-records.tar.gz": {
+      "bytes": 5087863,
+      "sha256": "8e86a0e0ddd5fc352a677ebd98524f5be09cc1fcce81d7f67a3791cd4513dee3",
+      "release": "maze-return-intercept"
+    },
+    "ubuntu-nov29-trial-archives.json": {
+      "sha256": "ec9df3254778b5c4b1817d4f2e90e7c785eb07dacc6b0d571cd309ec6ab095c1",
+      "bytes": 531,
+      "release": "maze-return-intercept"
+    },
+    "ubuntu-nov29-trial-practice-records.tar.gz": {
+      "bytes": 5087785,
+      "sha256": "d56fc03621601d0d5eaa252d6e9791d562f1f9bace48ac451dd52b98ed03e21f",
+      "release": "maze-return-intercept"
+    },
+    "ubuntu-nov29-trial-camera-f5a14618bb854356.zst": {
+      "bytes": 122869157,
+      "sha256": "f5a14618bb854356544101979b47bec5beaae7ec32cac012607591ae574aaa8a",
+      "release": "maze-return-intercept"
+    },
+    "ubuntu-nov30-parent-archives.json": {
+      "sha256": "38666d855eb0f173db09d94a88a174e2d1fe31f170cc4cfd979f3ba7a46ce9b2",
+      "bytes": 536,
+      "release": "maze-return-intercept"
+    },
+    "ubuntu-nov30-parent-camera-3c59f9217f0ea708.zst": {
+      "bytes": 123061623,
+      "sha256": "3c59f9217f0ea7082de4abb29b542f11ab341b67c6e8ee87005edda943c1f7c2",
+      "release": "maze-return-intercept"
+    },
+    "ubuntu-nov30-parent-practice-records.tar.gz": {
+      "bytes": 3852582,
+      "sha256": "17fdd5fe7e6759a5d56787b2b250980888e027bfc2e1eebfe4c33cfb9f75e4d7",
+      "release": "maze-return-intercept"
+    },
+    "ubuntu-nov30-trial-archives.json": {
+      "sha256": "19d62edeadffc6aeb4469277072cff3da85bcca15dde05d73cf3c845c6ffce03",
+      "bytes": 531,
+      "release": "maze-return-intercept"
+    },
+    "ubuntu-nov30-trial-practice-records.tar.gz": {
+      "bytes": 3852328,
+      "sha256": "db1a36a1758ed1f374256ab98a334b57457c3c373bedc0d7333047ff10e9563e",
+      "release": "maze-return-intercept"
+    },
+    "ubuntu-nov30-trial-camera-3c59f9217f0ea708.zst": {
+      "bytes": 123061623,
+      "sha256": "3c59f9217f0ea7082de4abb29b542f11ab341b67c6e8ee87005edda943c1f7c2",
+      "release": "maze-return-intercept"
+    },
+    "ubuntu-dec01-parent-archives.json": {
+      "sha256": "45a00f5393bce0412fee214aa07fbdb1bf2a2e734d8adb6745f2e9989d6f6fe7",
+      "bytes": 536,
+      "release": "maze-return-intercept"
+    },
+    "ubuntu-dec01-parent-camera-bd4081a88100db73.zst": {
+      "bytes": 114575919,
+      "sha256": "bd4081a88100db73e1537e4d7a7e1dae3f9d7071006f1004f083d6f68633fee5",
+      "release": "maze-return-intercept"
+    },
+    "ubuntu-dec01-parent-practice-records.tar.gz": {
+      "bytes": 5030782,
+      "sha256": "0f9d2f38bb2b0e7d583a259f198fd2ebee73727883533d273d7094a2854811a6",
+      "release": "maze-return-intercept"
+    },
+    "ubuntu-dec01-trial-archives.json": {
+      "sha256": "ea07d4d69e9c51fc97353ac45931d9979175288d411c8f6817f765de7368efdd",
+      "bytes": 531,
+      "release": "maze-return-intercept"
+    },
+    "ubuntu-dec01-trial-practice-records.tar.gz": {
+      "bytes": 5029899,
+      "sha256": "2ef46abc826b7647787f9ea2b448f66a9f102d4ddb36fd9a5270f2ceaf8946e8",
+      "release": "maze-return-intercept"
+    },
+    "ubuntu-dec01-trial-camera-bd4081a88100db73.zst": {
+      "bytes": 114575919,
+      "sha256": "bd4081a88100db73e1537e4d7a7e1dae3f9d7071006f1004f083d6f68633fee5",
+      "release": "maze-return-intercept"
+    },
+    "ubuntu-dec02-parent-archives.json": {
+      "sha256": "06580c6a38178f22abd73162b9dfcd811550c25a70d2557ab120a860e23cd059",
+      "bytes": 536,
+      "release": "maze-return-intercept"
+    },
+    "ubuntu-dec02-parent-camera-2b6c68b94be11952.zst": {
+      "bytes": 126003468,
+      "sha256": "2b6c68b94be119529af13903aa53d0ccbc8a94eef4aafc96870ee6f695801243",
+      "release": "maze-return-intercept"
+    },
+    "ubuntu-dec02-parent-practice-records.tar.gz": {
+      "bytes": 2629093,
+      "sha256": "a258725c6603a82a4ffbd9a77603152f6b54fccb14cdd292389dc062b367ff81",
+      "release": "maze-return-intercept"
+    },
+    "ubuntu-dec02-trial-archives.json": {
+      "sha256": "710bde2af51dd8eeb65428caf8cecf005057fa96ef447e90a86875625639dfdc",
+      "bytes": 531,
+      "release": "maze-return-intercept"
+    },
+    "ubuntu-dec02-trial-practice-records.tar.gz": {
+      "bytes": 2629174,
+      "sha256": "18a08cb53815b357449d708d4753129f89fb72eedfc46be22e1596866a68175d",
+      "release": "maze-return-intercept"
+    },
+    "ubuntu-dec02-trial-camera-2b6c68b94be11952.zst": {
+      "bytes": 126003468,
+      "sha256": "2b6c68b94be119529af13903aa53d0ccbc8a94eef4aafc96870ee6f695801243",
+      "release": "maze-return-intercept"
+    }
+  }
+}
