@@ -8,6 +8,8 @@ The previous contest notebook watched a three-ring puzzle for 30 seconds and mov
 
 Kaggle saved the notebook privately with internet off. The returned copy reproduced all **299 decisions** from the four-ring game. The trial also matched every one of the **449 decisions** from an older sliding puzzle. [Hosted run and ordinary output](benchmarks/ring-stacking/kaggle/hosted.json) · [Solved puzzle, source and measurements](benchmarks/ring-stacking/)
 
+Ubuntu reproduced the Mac finishes, including both extra drops on the four-ring board. Across the four public starter games the new player and the selected contestant made the same **596 decisions**. [All six Ubuntu games](benchmarks/ring-stacking/ubuntu-results.json) · [Starter comparison](benchmarks/ring-stacking/public-starters.json) · [Download the notebook and game records](https://github.com/lucronn/sdcp/releases/tag/pictured-ring-stacks)
+
 ## Reading the finished smelter
 
 On the August development map the miner waited for the stone counter to confirm a purchase. Reading the finished building let it click its next target at **441.80 seconds**. The previous miner waited until **443.00 seconds**. Both saw identical decision pictures through the first different click. The revised miner dug **83 blocks** by the end of the game, the earlier miner dug **81**, and both had ten purchases with exact stone payments. [Watch the two live games side by side](media/practice-demos/cave-smelter-controls/when-the-miner-moves.mp4) · [Original frames, actions and outcomes](benchmarks/cavebots/completed-smelter/participant/august-mac.json)
