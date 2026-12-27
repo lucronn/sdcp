@@ -19,6 +19,8 @@ In three additional Mac passes, calls that read the JPEG took a median **92.3%**
 
 On two complete ten-minute Mac recordings, a separate diagnostic prepared the same inventory rows and board samples in the first read after a building order. Across ten August purchases and fifteen November purchases the decoder ran **25 times instead of 50**. Those decisions used **38.9% and 38.7% less CPU** respectively in four alternating replays. Every inventory, affected board and all 5,998 original moves matched. These timings apply to the 25 affected decisions. [Per-purchase frames and timings](build-read-diagnostic.json) · [Replay intervention](build_read_diagnostic.py)
 
+The follow-up packaged this change with the five-color cache. It saved 3.63% and 3.69% of complete decision CPU on Ubuntu. The same notebook saved 2.88% and 3.05% on Mac. July on Mac missed the 3% target. [Four timing comparisons and notebook](purchase/)
+
 ### Reproduce the comparison
 
 With Python 3.12, the pinned organizer dependencies, Playwright Chromium, libjpeg, a C compiler and Zstandard, run the following from the public checkout. Use a fresh output directory. The runner verifies the selected notebook and practice source, rebuilds the trial, restores the two original practice recordings and plays both notebooks on the new map. [Requirements](../../submission-output/public-roster/owned-reader/arm-linux/requirements.txt)

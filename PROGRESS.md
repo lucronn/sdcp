@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## One picture for the purchase and the board
+
+Buying a building in Cavebots made the player decode the same JPEG twice. Across 25 purchases it decoded the picture 25 times instead of 50. Those decisions used about **39% less CPU** on Mac. On two 90-second recordings the packaged notebook saved **3.63% and 3.69% on Ubuntu** and **2.88% and 3.05% on Mac**. It reproduced all 898 moves. The July Mac result fell short of the 3% target, so the notebook remains experimental. [Timings, game pictures and inputs](benchmarks/cavebots/sampled-block-votes/purchase/) · [Watch the board readings](media/practice-demos/cave-block-votes/reading-the-mine.mp4)
+
+I also ran two new four-game circuits. The selected and experimental notebooks picked identical controls on **1,192 of 1,192** shared decisions. The trial played each game. The public organizer produced eight 0.0 practice rows and supplied no raw scores. [Inputs, results and seeds](benchmarks/cavebots/sampled-block-votes/purchase/fresh-starters.json) · [Experimental notebook](https://github.com/lucronn/sdcp/releases/tag/cave-purchase-rows)
+
 ## Reading the same five colors again
 
 At 10.6 seconds in Cavebots, **308 of 336 blocks** had shown the player the same five colors before. It reused those answers and calculated the other 28. On two recorded Mac maps that saved **2.2% of complete decision CPU**. Every move and surveyed block matched. On a fresh map the two notebooks dug 14 blocks each. [Watch the live camera beside the counted blocks](media/practice-demos/cave-block-votes/reading-the-mine.mp4) · [Timings, original moves and fresh-game check](benchmarks/cavebots/sampled-block-votes/)
