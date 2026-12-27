@@ -15,8 +15,8 @@ CAMERAS = OTHER / "block-court/shift-descent/pending-shifts"
 Episode = run_path(str(OTHER / "results.py"))["Episode"]
 
 
-def run(sources):
-    pins = json.loads((HERE / "protocol.json").read_bytes())
+def run(sources, protocol=HERE / "protocol.json"):
+    pins = json.loads(protocol.read_bytes())
     sys.path.insert(0, str(sources["selected"]))
     import agent
 

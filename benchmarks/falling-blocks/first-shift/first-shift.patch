@@ -1,0 +1,46 @@
+--- a/falling_blocks.py
++++ b/falling_blocks.py
+@@ -526,6 +526,22 @@
+     paired_down: str | None = None
+
++    def first_shift_pending(self, obs, sample, direction, width):
++        # Gravity can change the picture before the accepted key is visible.
++        # At the wall a second press cannot move beyond the chosen column.
++        if (width is None or self.issued != 1 or self.paired_down
++                or sample.row <= self.last.row or sample.column != self.last.column
++                or obs.info.get("fps") != 20 or obs.info.get("grid_frames") != 4
++                or obs.last_action.get("refused")):
++            return False
++        if any(not 0 <= self.target + direction + x < width for x, _ in sample.shape):
++            return False
++        program = getattr(obs, "program", None)
++        return bool(program) and all(
++            step.get("keys") in ([], [self.key]) and step.get("buttons") == []
++            for step in program
++        )
++
+     @classmethod
+-    def next_press(cls, prior, obs, sample, target, key):
++    def next_press(cls, prior, obs, sample, target, key, *, plain_width=None):
+         """Return the new run, or wait one decision for its last confirmed press."""
+         held = getattr(obs, "held", None) or {}
+@@ -542,6 +558,7 @@
+             pending = prior.issued - traveled
+             if 0 <= step <= 2 and 0 <= pending <= 1:
+-                if pending == 1 and traveled >= 1 and abs(target - sample.column) == 1:
+-                    return None
++                if pending == 1 and abs(target - sample.column) == 1:
++                    if traveled >= 1 or prior.first_shift_pending(obs, sample, direction, plain_width):
++                        return None
+                 return cls(sample, prior.origin, prior.issued + 1, key, target)
+         return cls(sample, sample.column, 1, key, target)
+@@ -750,5 +767,8 @@
+             sample = Rotation(obs.frame, normalize(piece), x, min(y for _, y in piece),
+                               frozenset(self.pile))
+-            self.horizontal_run = HorizontalRun.next_press(previous_run, obs, sample, target, key)
++            self.horizontal_run = HorizontalRun.next_press(
++                previous_run, obs, sample, target, key,
++                plain_width=None if self.on_nested_grid else len(g.xs),
++            )
+             if self.horizontal_run is None:
+                 return SKIP

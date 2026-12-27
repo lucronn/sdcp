@@ -1,0 +1,76 @@
+{
+  "seconds": 180,
+  "date": "2026-12-26",
+  "asset": "https://gist.githubusercontent.com/straker/3c98304f8a6a9174efd8292800891ea1/raw/0bf5bd4627400e9079b965b014e10488a5269109/tetris.html",
+  "asset_sha256": "557384e8392a242c03c1c457c7f9aea81582df8a5f32c148a3b23bc95d76b6e8",
+  "selected": "maze-harvest-step",
+  "boards": {
+    "c": {
+      "salt": "sdcp-partial-reveal-c",
+      "shift": [
+        "combined",
+        "trial"
+      ]
+    },
+    "e": {
+      "salt": "sdcp-first-shift-e",
+      "shift": [
+        "trial",
+        "combined"
+      ],
+      "reference": [
+        "selected",
+        "descent"
+      ]
+    },
+    "f": {
+      "salt": "sdcp-first-shift-f",
+      "shift": [
+        "combined",
+        "trial"
+      ],
+      "reference": [
+        "descent",
+        "selected"
+      ]
+    },
+    "g": {
+      "salt": "sdcp-first-shift-g",
+      "shift": [
+        "trial",
+        "combined"
+      ],
+      "reference": [
+        "selected",
+        "descent"
+      ]
+    }
+  },
+  "modules": {
+    "selected": "b18dd1169732a2d0ef8b67a7c852e13f3fc4d29f5564e72c07ff77311c020061",
+    "descent": "851237ee32cf6ef4fdf86b318bf8bcb017cd2906d9361fab309720b05e0bc3b9",
+    "reveal": "08c09455057fd9be0771193df417e412a7e3bfcef336c093a0536f45c793dca5",
+    "combined": "4ed49eea60de698167a86f08664bd88c71aeb1ecd3a9999bfa807ce22fffd0c0",
+    "trial": "5a00a9c5dfd15c5a236c06c65c464a1521ba5231a0141b69209d02eea154f6cd"
+  },
+  "goals": {
+    "diagnostic": "c",
+    "first_repeat_frame": 852,
+    "fresh": [
+      "e",
+      "f",
+      "g"
+    ],
+    "total_gain_over_selected": 3,
+    "total_gain_over_descent": 1,
+    "total_gain_over_combined": 1,
+    "minimum_per_board_change_vs_selected": 0,
+    "minimum_fresh_matched_corrections": 1,
+    "maximum_overshoots_after_wait": 0,
+    "no_earlier_loss": true,
+    "required_replies_per_game": 899,
+    "required_receipts_per_game": 898,
+    "unverified_clears": 0,
+    "missing_controls": 0
+  }
+}
