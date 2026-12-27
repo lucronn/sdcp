@@ -2,6 +2,14 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Seven libraries and one finish
+
+I found a way for a rehearsal to pass with a missing C++ puzzle solver. The checker expected six libraries. The notebook had seven. I fixed the build and made the checker read the list from the notebook.
+
+Both Linux hosts built all seven. **Only the race finished ten minutes** on each host. The other three games ran out of wall time. SDCP supplied **17,332 of 17,334** moves that had time to take effect.
+
+[See the clocks and CPU use](benchmarks/maze-reserves/harvest-step/stock-clock/README.md) · [All sixteen current and previous game records](benchmarks/maze-reserves/harvest-step/stock-clock/results.json) · [Full rehearsal](https://github.com/lucronn/sdcp/actions/runs/52118338176) · [Issue 94](https://github.com/lucronn/sdcp/issues/94)
+
 ## Six tenths of a second
 
 I went back to the first ship I lost. The red ship was crossing my path. I held Down.
