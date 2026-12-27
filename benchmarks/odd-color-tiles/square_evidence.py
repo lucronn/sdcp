@@ -11,6 +11,12 @@ from PIL import Image, ImageDraw
 
 
 def intervals(mask):
+    mask=mask.copy()
+    # JPEG shading can leave isolated one- or two-pixel holes inside a piece.
+    holes=np.flatnonzero(np.diff(np.r_[False,~mask,False])).reshape(-1,2)
+    for a,b in holes:
+        if a and b<len(mask) and b-a<=2:
+            mask[a:b]=True
     changes = np.flatnonzero(np.diff(np.r_[False, mask, False])).reshape(-1,2)
     return [(int(a),int(b)) for a,b in changes if b-a >= 10]
 
@@ -105,7 +111,13 @@ def verify(root, image_dest=None):
             x,y=z%2*320,z//2*90
             draw.text((x+3,y+3),f'{row["seconds"]:.1f}s    {row["tool"]}   {row["params"]}',fill="white")
             # Show the printed round next to the three life indicators.
-            sheet.paste(im.crop((im.width//7,0,im.width*6//7,78)).resize((320,49)),(x,y+24))
+            if im.height>im.width:
+                # The narrow UI draws the counter on the row just above its timer bar.
+                width,height=im.size
+                source=im.crop((0,round(height*.142),width,round(height*.22)))
+            else:
+                source=im.crop((im.width//7,0,im.width*6//7,78))
+            sheet.paste(source.resize((320,49)),(x,y+24))
         sheet.save(image_dest)
     return {"notebook":practice["notebook_sha256"],"seconds":practice["game_s"],"decisions":len(rows),
             "receipts":len(rows)-1,"unique_decision_jpegs":len(set(row["image_sha256"] for row in rows)),

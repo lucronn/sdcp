@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Finding the different shade
+
+The previous notebook watched the opening menu for 30 seconds. The new one picked **24 tiles in 30 seconds**, then did it again on a narrow board it had never played. In Color Hunter, a separate game with circles, it picked **28 correctly** and kept all three lives. It stopped when the biggest difference between the four colors fell to **3 out of 255**. [Watch the two notebooks and inspect the first tile](media/practice-demos/odd-color-tiles/reading-the-grid.mp4) · [Six final screens](benchmarks/odd-color-tiles/mac-final.png) · [Every contact and level change](benchmarks/odd-color-tiles/mac-results.json)
+
 ## Making room in the contest notebook
 
 The selected notebook had **4,608 bytes** of upload room left. Packing five large game readers cut the official Kaggle request from **1,043,968 to 922,885 bytes**. The next build has **125,691 bytes** to spend. I downloaded all **27 Python files** Kaggle actually ran and compared all 981,859 bytes with the parent. Every byte matched. The compact build also matched **596 of 596 controls** over four public practice games. [Exact upload sizes](benchmarks/submission-output/compact-policy-sources/measurement.json) · [Kaggle’s output files and source receipt](benchmarks/submission-output/compact-policy-sources/hosted-sources.json) · [Starter games and reproduction](benchmarks/submission-output/compact-policy-sources/)
