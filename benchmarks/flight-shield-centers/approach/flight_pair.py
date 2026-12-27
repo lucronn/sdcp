@@ -18,14 +18,18 @@ def read(path):
 
 
 def play(live, case, role, package, kit):
+    expected = read(HERE / "release.json")["notebook"] if role == "selected" else read(HERE / "builds.json")["trial"]["notebook"]
+    play_registered(live, case, role, package, kit, expected, SALTS[case])
+
+
+def play_registered(live, case, role, package, kit, expected, salt):
     dest = live / f"{case}-{role}"
     book = package / "sdcp-contest.ipynb"
-    expected = read(HERE / "release.json")["notebook"] if role == "selected" else read(HERE / "builds.json")["trial"]["notebook"]
     if sha256(book.read_bytes()).hexdigest() != expected:
         raise ValueError("Notebook differs from the registered participant.")
     live.mkdir(exist_ok=True, parents=True)
     cmd = [sys.executable, BENCH / "unfamiliar-paddle/play.py", package / "installed", kit, book, dest, GAME,
-           "--minutes", str(SECONDS / 60), "--day", "2026-12-22", "--seed-salt", SALTS[case], "--published"]
+           "--minutes", str(SECONDS / 60), "--day", "2026-12-22", "--seed-salt", salt, "--published"]
     other = live / (case + ("-selected" if role == "trial" else "-trial"))
     if (other / "practice.json").is_file():
         cmd.extend(("--reuse-camera", other / "pictures"))

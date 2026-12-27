@@ -1,0 +1,66 @@
+name: Measure flight earnings with finer cockpit tracking
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  flight:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        course: [i, j]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /benchmarks/**/*.py
+            /benchmarks/flight-shield-centers/tracking/
+            /benchmarks/maze-reserves/harvest-step/selection.json
+            /benchmarks/maze-reserves/harvest-step/package.json
+            /benchmarks/submission-output/public-roster/hosted-linux/inputs.json
+            /benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install the public organizer dependencies
+        run: |
+          python -m pip install -r benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
+          python -m playwright install chromium
+          if ! pkg-config --exists libjpeg; then sudo apt-get update -qq && sudo apt-get install -y libjpeg-dev; fi
+      - name: Rebuild the notebooks and play both 85-second flights
+        env:
+          COURSE: ${{ matrix.course }}
+        run: python -u benchmarks/flight-shield-centers/tracking/ubuntu.py "$RUNNER_TEMP/motion" "$COURSE"
+      - uses: actions/upload-artifact@v6
+        with:
+          name: motion-${{ matrix.course }}
+          path: ${{ runner.temp }}/motion/evidence/
+          if-no-files-found: error
+          compression-level: 0
+      - uses: actions/upload-artifact@v6
+        if: failure()
+        with:
+          name: first-attempt-${{ matrix.course }}
+          path: |
+            ${{ runner.temp }}/motion/live/
+            ${{ runner.temp }}/motion/evidence/
+            ${{ runner.temp }}/motion/trial/installed-tests.txt
+  retain:
+    needs: flight
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: motion-*
+          merge-multiple: true
+          path: ${{ runner.temp }}/recordings
+      - name: Keep both first game pairs with the trial
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload flight-cockpit-motion --repo "$GITHUB_REPOSITORY" "$RUNNER_TEMP"/recordings/ubuntu-{i,j}.tar.gz
