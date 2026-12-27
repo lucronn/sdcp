@@ -42,6 +42,10 @@ Each game ran for 30 seconds on the game clock. On each host all 596 decision pi
 
 The first two local checks of the block and maze replays stopped because macOS reported one temporary directory under two paths. I resolved both paths before checking which code loaded and repeated those checks from the beginning.
 
+## Entry rehearsal
+
+I fetched the selected download, checked the active practice notebook against its 1,103,917 bytes and verified the output of the saved version again. The Kaggle client prepared the request for `submission.parquet` from version 1. I stopped the request before transport. This rehearsal used zero ranked submissions. [Client record](handoff.json) · [Rehearsal code](../../submission-output/first-ranked-entry/qualify.py) · [Fresh Ubuntu installation](https://github.com/lucronn/sdcp/actions/runs/52158676578)
+
 ## Replay the checks
 
 Start in this directory in a full checkout. Use the [organizer environment and camera inputs](README.md#reproduce-the-comparison). Set CACHE to a writable folder. The checks download the [Ubuntu records](ubuntu-records.json) and [Mac archive](mac-entry-archive.json), then verify lengths and hashes.
