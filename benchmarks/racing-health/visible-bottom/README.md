@@ -37,6 +37,42 @@ python3 -B replay_release.py "$BOOK" "$READER" "$KIT" --restore > returned-check
 cmp returned-replay.json returned-check.json
 ```
 
+## Four fresh games
+
+I ran the public download and the copy Kaggle returned on the same Mac. Each played four 30-second games with the same seeds. All **596 decision pictures and 596 commands** matched, along with the four practice results. Each game had 149 commands and 148 later observations carrying receipts. All 592 receipts arrived in each run. Execution and acknowledgment frames matched on **590 of 592**.
+
+Both differences were Down presses in Blarglike. At frame 112 the public copy ran the command at 114 and the returned copy at 113. At frame 224 both ran it at 225. The public copy received confirmation one frame later. The strict timing comparison passed three games and failed Blarglike.
+
+I ran Blarglike again, this time starting the second copy after the first finished. All 149 pictures and actions matched the original run for each copy. Both still scored nine points. Five commands ran one frame apart, all at different points from the first pair. [Every difference and the local response times](delivery.json) · [Original run archives](entry-archives.json)
+
+### Two Ubuntu runs
+
+The [first Ubuntu run](https://github.com/lucronn/sdcp/actions/runs/52079575638) completed **596 of 596** decisions. Both SDK layouts built the same seven libraries as the hosted notebook. I checked the names against the selected package and tried two altered copies of the save records. The checker rejected both a missing library and a substituted name that kept the count at seven.
+
+The public download made identical moves on Ubuntu and Mac throughout Off Line, Blarglike and Cavebots. In Asteroid Capitalist they first differed at frame 272. Both aimed at the same four locations. The Mac pressed S and Ubuntu pressed D. The Mac earned 590 dollars in the game and Ubuntu earned 570. Only three of the 596 decision pictures across the four games had identical JPEG bytes on both hosts.
+
+The first archive left out the maze score picture. I [fixed the recording list](https://github.com/lucronn/sdcp/commit/f259e003) and [ran it again](https://github.com/lucronn/sdcp/actions/runs/52080006543). The saved picture has the exact SHA-256 recorded in both runs. The checker supplies it to the first run in a temporary directory after verifying that digest.
+
+The second run answered **594 of 596** scheduled decisions. It took 428 ms to return the first Space press, up from 14 ms on the same frame. The game ran it at frame 13 instead of frame 5. Decisions 8 and 12 were missing. The racing score fell from 168 to 165. The other three games reproduced all 447 moves and pictures. Both runs recorded zero input timeouts. The [practice workflow](https://github.com/lucronn/sdcp/commit/11a920ea) now reports missing frames separately.
+
+The local response time starts when the gateway prepares a request and ends when it gets the notebook’s reply. The frame counts use the game’s own record of when each action ran. One frame is 50 ms of game time.
+
+I checked private version 1 with the Kaggle client. The client prepared a request for `submission.parquet` and stopped before sending. The ordinary save contains a placeholder score of zero. [Submission rehearsal](handoff.json)
+
+To recheck the recorded games, run these commands here with Python 3.12. The checker verifies all three ZIP digests, reads the original clocks, picture hashes and output records, and prints the measured differences. The field `mac_all_receipts_and_decisions_match` records the strict result.
+
+```sh
+gh release download visible-racing-bottom -R lucronn/sdcp -p mac-entry.zip -p first-ubuntu-entry.zip -p ubuntu-entry.zip
+uv run --no-project --with pyarrow --with polars python -B check_delivery.py mac-entry.zip first-ubuntu-entry.zip ubuntu-entry.zip > check.json
+cmp delivery.json check.json
+```
+
+To repeat the account check, set `BUNDLE` to the private staging directory containing this notebook and its Kaggle metadata.
+
+```sh
+uv run --no-project --with kaggle==2.2.6 --with pyarrow --with polars python ../../submission-output/first-ranked-entry/qualify.py "$BUNDLE" --evidence .
+```
+
 ## Offline notebook check
 
 I captured the notebook that Kaggle CLI 2.2.6 prepared for upload using the project's offline check. The 935,972-byte notebook preserved all 31 cells. On Mac, IPython ran those cells in order with the public SDK pointed at a temporary working directory. The entry point built all seven helpers and wrote the expected one-row placeholder. The client's copy replayed **15,442 of 15,442** original decisions across the five trial races and three other games. [Results by game](offline.json) · [Serializer](../../submission-output/kaggle-save/check_upload.py) · [Output check](../../submission-output/kaggle-save/run_save.py)
