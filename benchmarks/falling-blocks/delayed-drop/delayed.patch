@@ -1,0 +1,83 @@
+--- a/falling_blocks.py
++++ b/falling_blocks.py
+@@ -673,13 +673,42 @@ def shift_and_descend(obs, piece, pile, target, height, sideways, down):
+     return "sequence", {"steps": steps}
+
+
++def drop_packet(obs, keys, *, steady=False):
++    """Verify the entire four-frame sample and the held keys including their release."""
++    held = getattr(obs, "held", None) or {}
++    program = getattr(obs, "program", None) or []
++    frames = entry_frames(obs)
++    if (not frames or obs.info["fps"] != 20 or obs.elapsed_s != obs.frame / 20
++            or held.get("keys") != keys or held.get("buttons") != []
++            or any(step.get("buttons") != [] for step in program)):
++        return False
++    expected = [keys, []] if keys else [[]]
++    if [step.get("keys") for step in program] != expected:
++        return False
++    return not steady or all(image == obs.image for _, image in frames)
++
++
+ @dataclass(frozen=True)
+ class Descent:
+     last: Rotation
+     tool: str
+     acknowledged: bool
++    started_idle: bool = False
++
++    def after_repeat(self, obs, down):
++        # The receipt picture precedes the press. Keep this pose for one wait.
++        if (not self.started_idle or self.tool != "press_key"
++                or not accepted_action(obs, self.last.frame, self.tool)
++                or obs.last_action.get("refused") or not drop_packet(obs, [down], steady=True)):
++            return None
++        return Descent(replace(self.last, frame=obs.frame), "skip", True)
+
+     def continues(self, obs, sample):
++        if self.tool == "skip" and (
++            sample.row != self.last.row + 1 or not drop_packet(obs, [], steady=True)
++            or (obs.last_action or {}).get("refused")
++        ):
++            return False
+         return (
+             self.last.column == sample.column
+             and sample.row - self.last.row <= 3
+@@ -700,7 +729,7 @@ def descend(obs, piece, pile, height, down, prior):
+     sample = Rotation(obs.frame, normalize(piece), min(x for x, _ in piece),
+                       min(y for _, y in piece), frozenset(pile))
+     if prior is None or not prior.continues(obs, sample):
+-        return single, Descent(sample, "press_key", False)
++        return single, Descent(sample, "press_key", False, started_idle=drop_packet(obs, []))
+
+     # The picture precedes the input on its frame. Only a receipt from the
+     # previous decision has had time to show movement. Leave room for both
+@@ -711,7 +740,8 @@ def descend(obs, piece, pile, height, down, prior):
+         return single, Descent(sample, "press_key", True)
+
+     steps = []
+-    if held["keys"]:
++    # Start with a neutral frame after a delayed confirmation, too.
++    if held["keys"] or prior.tool == "skip":
+         steps.append({"keys": [], "duration_frames": 1})
+     steps.extend([
+         {"keys": [down], "duration_frames": 1},
+@@ -753,6 +783,8 @@ class BlockPlayer:
+         if not obs.image:
+             return SKIP
+         if obs.image == self.jpeg and not (obs.last_action or {}).get("error"):
++            if previous_down is not None and not self.on_nested_grid:
++                self.descent = previous_down.after_repeat(obs, self.down)
+             return SKIP
+         self.jpeg = obs.image
+         with Image.open(BytesIO(obs.image)) as im:
+@@ -789,7 +821,8 @@ class BlockPlayer:
+         ):
+             # A lone four-cell shape has moved with empty space beneath it.
+             self.pile = set()
+-        if previous_down is not None and not self.on_nested_grid and cells == self.pile:
++        if (previous_down is not None and previous_down.tool != "skip"
++                and not self.on_nested_grid and cells == self.pile):
+             self.redraw_pile = landing_before_redraw(obs, g, centers, cells, previous_down, last_time, self.down)
+             return SKIP
+         # A piece entering at the top can identify the pile left by the prior
