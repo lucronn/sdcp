@@ -2,6 +2,16 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The missing square
+
+The yellow square disappears for 50 milliseconds. SDCP spends 1.6 seconds getting over it.
+
+I taught the player to remember where it saw the square land and check that spot again. On all six new boards, the first time that mattered, it saw the whole next piece in **0.25 seconds**.
+
+That bought four extra pieces and **one more row** in 18 minutes. The extra row came on board P. The other five tied.
+
+[Watch the 28-second comparison](media/practice-demos/landing-frame/the-missing-square.mp4) · [All seven pairs](benchmarks/falling-blocks/landing-frame/README.md) · [Measurements](benchmarks/falling-blocks/landing-frame/results.json) · [Issue 343](https://github.com/lucronn/sdcp/issues/343)
+
 ## A shortcut on the second move
 
 Watch tile **4** on the left and **5** on the right. Same puzzle, same first move. The new search found a way to finish in 60 more slides. It won in **24.8 seconds**. The current player took **31.2**.
