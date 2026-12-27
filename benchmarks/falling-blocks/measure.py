@@ -31,18 +31,17 @@ def board(jpeg, size):
 
 
 def split_clear(landing, pile, after):
-    """A piece can vanish for one picture before its completed row disappears."""
+    """Count completed rows when the game hides the landing for one picture."""
     if not pile < landing or len(landing) - len(pile) != 4:
-        return False
+        return 0
     full = [r for r, n in Counter(r for r, _ in landing).items() if n == 10]
-    if len(full) != 1:
-        return False
-    row = full[0]
-    if all((row, c) in pile for c in range(10)):
-        return False
-    remains = {(r + (r < row), c) for r, c in landing if r != row}
+    if not full or any(all((row, c) in pile for c in range(10)) for row in full):
+        return 0
+    remains = {(r + sum(row > r for row in full), c) for r, c in landing if r not in full}
     entering = after - remains
-    return remains <= after and 2 <= len(entering) <= 4 and all(r < 4 for r, _ in entering)
+    if not remains <= after or len(entering) > 4 or any(r >= 4 for r, _ in entering):
+        return 0
+    return len(full)
 
 
 def count_pile(timeline, picture, viewport):
@@ -71,16 +70,18 @@ def count_pile(timeline, picture, viewport):
             old_tick, old_key, old = previous
             loss = len(old) - len(cells)
             consecutive = tick == old_tick + 1
-            if consecutive and loss > 4:
+            # Two cleared rows can look like one if the four landing cells
+            # disappeared a tick early and three new cells have just arrived.
+            rows = 0
+            if consecutive and previous_landing is not None and loss >= 2:
+                rows = split_clear(previous_landing, old, cells)
+            if consecutive and not rows and loss > 4:
                 # At most four active squares may enter or leave the visible field.
                 possible = [n for n in range(1, 5) if abs(loss - 10 * n) <= 4]
                 assert len(possible) == 1
-                clears.append(
-                    dict(frame=tick, rows=possible[0], before=old_key, after=key)
-                )
-            elif (consecutive and 2 <= loss <= 4 and previous_landing is not None
-                  and split_clear(previous_landing, old, cells)):
-                clears.append(dict(frame=tick, rows=1, before=old_key, after=key))
+                rows = possible[0]
+            if rows:
+                clears.append(dict(frame=tick, rows=rows, before=old_key, after=key))
             previous_landing = old if consecutive and loss == 4 else None
         # Each placement contributes four fixed cells. A row clear removes ten.
         # Up to four cells in this picture can still belong to the falling piece.

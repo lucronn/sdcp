@@ -7,9 +7,15 @@ from measure import HERE, board, contents, count_pile, split_clear
 
 class SplitClearTest(unittest.TestCase):
     def test_recorded_landings(self):
-        for game, frame in (("c-reveal", 2149), ("d-combined", 3517), ("d-reveal", 2005)):
+        for study, game, frame, rows in (
+            ("early-reveal", "c-reveal", 2149, 1),
+            ("early-reveal", "d-combined", 3517, 1),
+            ("early-reveal", "d-reveal", 2005, 1),
+            ("first-shift", "c-trial", 3517, 2),
+            ("first-shift", "f-trial", 1537, 2),
+        ):
             with self.subTest(game=game):
-                files = contents(HERE / "early-reveal" / (game + ".tar.xz"))
+                files = contents(HERE / study / (game + ".tar.xz"))
                 timeline = {round(t * 20): key for packet in json.loads(files["pictures.json"])
                             for t, key in packet["recent"]}
                 frames = {i: timeline[i] for i in range(frame - 2, frame + 1)}
@@ -18,10 +24,10 @@ class SplitClearTest(unittest.TestCase):
                     return files["pictures/" + key + ".jpg"]
 
                 landing, pile, after = [board(picture(k), (848, 720))[0] for k in frames.values()]
-                self.assertEqual((len(landing) - len(pile), len(pile) - len(after)), (4, 3))
+                self.assertEqual((len(landing) - len(pile), len(pile) - len(after)), (4, 10 * rows - 7))
                 counted = count_pile(frames, picture, (848, 720))
                 self.assertEqual(counted["clears"], [
-                    dict(frame=frame, rows=1, before=frames[frame - 1], after=frames[frame])
+                    dict(frame=frame, rows=rows, before=frames[frame - 1], after=frames[frame])
                 ])
                 incomplete = {frame - 2: frames[frame - 2], frame: frames[frame]}
                 self.assertFalse(count_pile(incomplete, picture, (848, 720))["clears"])

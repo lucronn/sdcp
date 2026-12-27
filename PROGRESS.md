@@ -2,6 +2,16 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## One press instead of 26
+
+SDCP pressed Left. The game accepted it. The picture still showed the piece in the same column, so SDCP pressed Left again. It pressed Right twice to make up for it. This went on for a while.
+
+I gave the first press one more turn to show up. The piece landed on target with **one sideways press instead of 26**. The next piece arrived 3.95 seconds sooner.
+
+On three fresh practice boards I cleared **29 rows**, up from 25 with the previous experiment and 21 with the selected player. The new build is available for practice.
+
+[Watch the 32-second replay](media/practice-demos/first-shift/wait-one-turn.mp4) · [Check all 14 games](benchmarks/falling-blocks/first-shift/README.md) · [Every row and timing](benchmarks/falling-blocks/first-shift/results.json) · [Practice notebook](https://github.com/lucronn/sdcp/releases/tag/first-shift-wait) · [Issue 334](https://github.com/lucronn/sdcp/issues/334)
+
 ## One tap before the piece appears in full
 
 I stopped waiting for gravity. With one tap, SDCP saw the whole piece within a quarter of a second on **57 of 57 tries**. Waiting got there that quickly 9 times out of 80.
