@@ -14,6 +14,8 @@ On the recorded August decision at **441.80 seconds**, a trial notebook recogniz
 
 In the first live November comparison, both notebooks made the same **299 decisions**, bought **three buildings** and excavated **15 blocks**. A source-rebuild test caught an omitted module after both games finished. [Game-by-game receipts](benchmarks/cavebots/completed-smelter/participant/november-first.json) · [Source build and test status](benchmarks/cavebots/completed-smelter/participant/)
 
+On a fresh 30-second run of each public starter game, the new miner and the selected notebook made **596 identical decisions** when given the same game observations. All **592** previous inputs were acknowledged. This covers racing, maze navigation, mining and flight. The selected contest notebook remains `nearby-cave-dig`. [Four-game results](benchmarks/cavebots/completed-smelter/participant/public-starters.json) · [Download the experimental notebook and original games](https://github.com/lucronn/sdcp/releases/tag/pictured-smelter)
+
 ## Reading the generator price
 
 Both Cavebots players saw the same generator for sale at **62.8 seconds**. They had one iron and 23 stone. The old reader looked at three letters, missed the offer and ordered another dig. The revised reader checked the full price and pressed Q. At **63.2 seconds**, its stone counter dropped from **23 to 17**. With the same purchase timing, it finished April with **four buildings instead of two**, and one fewer excavation. [Watch the two decisions](media/practice-demos/cave-generator-price/the-generator-offer.mp4) · [Source, original pictures and measured outcomes](benchmarks/cavebots/generator-line/)

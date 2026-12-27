@@ -16,6 +16,10 @@ Ubuntu then rebuilt the exact played notebook and passed all **994 tests**. A se
 
 Both notebooks ordered the same smelter at 441.40 seconds on the registered August course. Both saw the completed building by 441.80. The trial clicked its next target immediately. The parent waited until 443.00 for its purchase timer to expire. The trial moved **1.20 seconds earlier**, six decision intervals. The first different picture arrived at 442.20 seconds. Each game included all 2,249 decisions and 2,248 prior-action receipts. At the end of 450 game seconds the trial had excavated 83 blocks and the parent 81. Both had ten purchases with exact stone payments and 449 seconds of continuous battle. Both organizer practice rows were 0.0 with no raw score. [Live comparison](august-mac.json) · [Frames used in the film](august-film.json) · [Watch the decisions](https://lucronn.github.io/sdcp/#replay-283d7d1332900cb4)
 
+## Four public starter games
+
+On a fresh 30-second run of each public starter game, the new miner and the selected notebook made **596 identical decisions** when given the same game observations. All **592** previous inputs were acknowledged. This covers racing, maze navigation, mining and flight. [Four games and the comparison results](public-starters.json)
+
 ## Reproduce
 
 Use the public repository, the organizer dependencies and the [pinned full-price notebook](../../generator-line/). `source` is the installed full-price source with its compiled helpers. The original calibration photograph and frozen heading reader are in the parent directory.
@@ -27,4 +31,26 @@ python "$study/participant/native.py" "$out/august" august
 python "$study/participant/evaluate.py" "$out/august/games" "$source" august
 python "$study/participant/native.py" "$out/november" november
 python "$study/participant/evaluate.py" "$out/november/games" "$source" november
+```
+
+### Check the original games
+
+The [experimental release](https://github.com/lucronn/sdcp/releases/tag/pictured-smelter) includes both original August games, both November pairs from Ubuntu, and the four starter games. The compressed games include the recorded controls, camera evidence and organizer output. The [asset manifest](archives.json) lists the size and SHA-256 of every download. The [selected contestant](https://github.com/lucronn/sdcp/releases/tag/nearby-cave-dig) has its own release.
+
+From the public checkout, use Python 3.12 with the [organizer dependencies](../../../submission-output/public-roster/owned-reader/arm-linux/requirements.txt), Zstandard and the compiled full-price source used above. The following commands restore and independently score the August games. The last comparison checks the entire result, including the pictures at the first difference.
+
+```sh
+study=benchmarks/cavebots/completed-smelter
+restore=benchmarks/cavebots/first-visible-offer/opening/receipts.py
+out=$(mktemp -d)
+gh release download pictured-smelter --repo lucronn/sdcp -D "$out"
+for role in parent trial; do
+  python "$restore" restore "$out/mac-august-$role.tar.zst" "$out/august"
+done
+python "$study/participant/evaluate.py" "$out/august" "$source" august > "$out/august.json"
+cmp "$out/august.json" "$study/participant/august-mac.json"
+mkdir "$out/starters"
+tar -xzf "$out/public-starter-records.tar.gz" -C "$out/starters"
+python "$study/participant/starters_check.py" --verify "$out/starters" > "$out/starters.json"
+cmp "$out/starters.json" "$study/participant/public-starters.json"
 ```
