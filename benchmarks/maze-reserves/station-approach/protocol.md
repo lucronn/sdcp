@@ -8,3 +8,7 @@ I built the [trial](candidate.json) from the [selected source](../harvest-step/p
 - Check both installed builds against the same package and all 102 organizer files. Keep the first clocks and check each game against its own camera. Require 1,199 decisions and 1,198 following acknowledgments, matching seed and opening, the same first 930 replies and identical pictures through frame 3,724. I expect Up instead of Left at 186.2 seconds.
 - Check where the player actually went, every pickup, the charge entering the next rooms and the highest pictured score. To try fresh boards I need both new runs to exceed **1,032** and get beyond floor 24. A missed check or a loss holds the trial.
 - Replay the three original December 3–5 cameras on the same build. Require all 3,597 commands to match. Keep the current release selected during the test.
+
+## Same-host check
+
+In the first nine seconds, 44 of 45 JPEG digests differed between the Mac and the original Ubuntu camera. All commands, decoded boards and counters agreed. I’m adding a Mac game with the selected notebook before the trial reaches its first possible change. I’ll keep the original Ubuntu comparison and the full cross-host counts. I’ll also check each pair on the same host for byte-identical pictures through frame 3,724. The score, control and clock thresholds in the [original plan](https://github.com/lucronn/sdcp/blob/dd391a29a07e46f47472ad9b4ddc351fadf614f1/benchmarks/maze-reserves/station-approach/protocol.md) stand. I’ll report the original cross-host picture check separately.
