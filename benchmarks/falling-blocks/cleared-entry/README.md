@@ -44,7 +44,7 @@ I checked 35,960 pictures, 8,990 replies and all 8,980 available receipts. Each 
 
 The [practice release](https://github.com/lucronn/sdcp/releases/tag/cleared-entry) builds on the [five-tile maze reader](../../maze-reserves/terrain-window/README.md). The [selected notebook](../../maze-reserves/common-step/selection.json) and that parent shared the same falling-block code. The trial passed 1,088 installed tests. I also matched 24,700 decisions across the other games and all 897 moves on a second block layout. [Other games](regression.json) · [Second layout](../first-shift/archive.json)
 
-I installed the fix in development. The only notebook cell that changed was `falling-blocks`. The development build passed 1,077 tests and repeated all 4,495 trial replies. The selected contest notebook is still `maze-common-step`. [Development checks](development.json) · [Candidate identity](candidate.json)
+I installed the fix in development. The only notebook cell that changed was `falling-blocks`. The development build passed 1,077 tests and repeated all 4,495 trial replies. I selected this release after [checking the copy Kaggle saved](qualification.md). [Development checks](development.json) · [Candidate identity](candidate.json)
 
 ## Mac practice check
 

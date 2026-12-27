@@ -1,13 +1,70 @@
-# Does the saved notebook make the same move?
+# The first move after a clear
 
-The [trial](README.md) includes the faster maze reader and a fix for a 32.4-second wait after clearing a row. The previous entry is [maze-common-step](../../maze-reserves/common-step/selection.json). I will compare the new [public download](candidate.json), the serialized upload and the copy Kaggle returns.
+On the old board the player waited for 32.4 seconds. The [practice trial](README.md) turned the bar on the next move. I wanted to see that same turn come back from Kaggle.
 
-## Conditions for selection
+[Watch the comparison](https://lucronn.github.io/sdcp/#replay-2e95ff8c8aa3aed0) · [Registered conditions](https://github.com/lucronn/sdcp/blob/057575d860bdc74dad583dcd3e79f9d4b67011dc/benchmarks/falling-blocks/cleared-entry/qualification.md) · [Checksums before the save](https://github.com/lucronn/sdcp/issues/340#issuecomment-8128228243) · [Issue 340](https://github.com/lucronn/sdcp/issues/340)
 
-1. Check the source, notebook and seven compiled helpers against the [package](package.json). Rebuild the public file from source and the private file from the 31 ordered cells. Verify all 29 installed Python files.
-2. Replay **32,791 replies** on each copy. Match the 24,700 [other decisions](regression.json), including four mazes, then match the trial's [3,596 older block decisions](controls/original-trial.json) and [4,495 new ones](controls/live-trial.json). On the older E camera the first change must be Up at frame 2652. Use the actual paired runs for score comparisons.
-3. Run the [Ubuntu rehearsal](../../../.github/workflows/rehearse-selected-practice-entry.yml) on the selected download and the trial. Verify all 102 organizer files, both competition input layouts and all four 30-second practice games. Compare the Mac private copy to the previous private player on the same host. Each comparison must match the seeds, 596 decision pictures and commands, four visible results and 592 following receipts, with zero input timeouts.
-4. Verify the private CPU version with Internet off, competition data attached and the expected placeholder parquet output. Freeze the public and upload evidence before saving. Keep a failed attempt and withhold promotion if a check fails.
-5. If the checks pass, verify the selected download and a fresh Ubuntu installation. Rehearse the versioned client request with transport stopped locally. This qualification uses zero ranked submissions.
+## What the saved player did
 
-[Watch the comparison](https://lucronn.github.io/sdcp/#replay-2e95ff8c8aa3aed0) · [Pictures and timing](results.json) · [Previous qualification](../../maze-reserves/common-step/qualification.md)
+| Camera set | Decisions checked |
+| --- | ---: |
+| Racing and other starter games | 15,293 |
+| Mixed games | 3,189 |
+| Game instructions | 1,124 |
+| Two earlier maze samples | 298 |
+| Four full maze runs | 4,796 |
+| Earlier falling-block recordings | 3,596 |
+| Five new falling-block runs | 4,495 |
+| **Total per copy** | **32,791** |
+
+The old recording on E still shows the game after the original player waited. The trial changed 19 decisions on those pictures. The first change was Up at 132.60 seconds. Kaggle’s copy repeated all 19 changes. It also reproduced all 4,495 moves in the five games the trial actually played. I measured the gain from the [paired games](results.json). E went from 9 rows to 12. The four new boards tied at 41 rows apiece in total.
+
+On the maze cameras the player repeated all 4,796 moves, including 133 confirmed steps. Those games use the [faster maze reader](../../maze-reserves/terrain-window/README.md). Across the full set I matched the command and its arguments on every turn. [Frozen decisions](controls.json) · [Serialized copy](preflight.json) · [Saved copy](delivery.json)
+
+## What Kaggle saved
+
+The [release](https://github.com/lucronn/sdcp/releases/tag/cleared-entry) has 1,103,917 bytes. The client sent 963,915 bytes and Kaggle returned 963,514. All 31 cells kept their order and source. I reconstructed the returned file byte for byte, checked the 29 Python files in the installed player and verified all seven native libraries. Private version 1 ran on CPU with Internet off and the competition files attached. The ordinary save produced one placeholder row in `submission.parquet`. [Upload receipt](serialization.json) · [Private save receipt](hosted.json) · [Release identity](selection.json)
+
+The public package passed 1,088 tests. The separate development notebook passed 1,077 after installation and repeated the 4,495 moves on the new block cameras. [Development evidence](development.json)
+
+## Four starter games
+
+I compared the new and previous players on each host. Ubuntu used two fresh release downloads. On the Mac I compared the player Kaggle returned with the [saved player from the previous entry](../../maze-reserves/common-step/qualification.md). Both Ubuntu installations also ran all 31 cells with the competition files in each of the two supported locations.
+
+| Visible result | Ubuntu before → after | Mac before → after |
+| --- | ---: | ---: |
+| Off Line points | 168 → 168 | 168 → 168 |
+| Blarglike points | 9 → 9 | 9 → 9 |
+| Cavebots seconds visible in battle, minimum | 29 → 29 | 29 → 29 |
+| Asteroid Capitalist dollars | 570 → 570 | 590 → 590 |
+
+Each game ran for 30 seconds on the game clock. On each host all 596 decision pictures and commands matched. Each four-game run had 592 clean receipts and zero input timeouts. The last command in each game has no following packet. The runner reported 0.0 separately for every game. [Ubuntu results](ubuntu.json) · [Mac results](entry.json) · [Control run](https://github.com/lucronn/sdcp/actions/runs/52157206265) · [Trial run](https://github.com/lucronn/sdcp/actions/runs/52157211280)
+
+The first two local checks of the block and maze replays stopped because macOS reported one temporary directory under two paths. I resolved both paths before checking which code loaded and repeated those checks from the beginning.
+
+## Replay the checks
+
+Start in this directory in a full checkout. Use the [organizer environment and camera inputs](README.md#reproduce-the-comparison). Set CACHE to a writable folder. The checks download the [Ubuntu records](ubuntu-records.json) and [Mac archive](mac-entry-archive.json), then verify lengths and hashes.
+
+```sh
+python -B check_starters.py "$CACHE" --ubuntu --check
+python -B check_starters.py "$CACHE" --check
+```
+
+For the three notebook replays, use the [original readers and recordings](../first-shift/README.md#replay-the-measurements) with the public download, client upload and private download in turn. BOOK is the exact notebook file. Use a fresh OUT per copy. IDENTITY is a JSON file with the SHA-256 of that copy in the `notebook` field. For the last pass, add `--participant "$PARTICIPANT"` to installed_games.py to use the notebook directory left by the Mac run.
+
+```sh
+python -B ../../racing-health/visible-bottom/replay_release.py "$BOOK" "$RACING_READER" "$KIT" --trace-maze > "$OUT/racing.json"
+python -B ../../maze-reserves/nearby-exit/instructions.py "$BOOK" "$READER" "$KIT" "$INSTRUCTIONS" --package "$IDENTITY" > "$OUT/instructions.json"
+python -B installed_games.py "$BOOK" "$READER" "$KIT" "$CACHE" > "$OUT/installed-games.json"
+```
+
+Use the output folder for each matching copy below. The final command checks the 31 cells, the running participant and the two delivered copies against the public reference.
+
+```sh
+python -B check_controls.py "$PUBLIC_OUT" --mixed "$RELEASE" "$READER" "$KIT" "$RINGS" "$STARTERS" "$LARGER" > "$CACHE/baseline.json"
+diff -u controls.json "$CACHE/baseline.json"
+python -B check_controls.py "$UPLOAD_OUT" --receipt serialization.json --mixed "$UPLOAD" "$READER" "$KIT" "$RINGS" "$STARTERS" "$LARGER"
+python -B check_controls.py "$SAVED_OUT" --receipt hosted.json --mixed "$RETURNED" "$READER" "$KIT" "$RINGS" "$STARTERS" "$LARGER"
+python -B check_delivery.py "$RELEASE" "$UPLOAD" "$RETURNED" "$PARTICIPANT" "$UPLOAD_OUT" "$SAVED_OUT" --check
+```

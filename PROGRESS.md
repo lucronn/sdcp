@@ -2,6 +2,16 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## One bar, three notebook files
+
+A bar appeared, dropped one square and cost SDCP 32.4 seconds. I fixed the wait. Then I checked whether the fix survived the trip to Kaggle.
+
+The file came back 140,403 bytes smaller. It still turned the bar on the first move and matched **32,791 of 32,791 decisions**.
+
+I selected `cleared-entry` for the contest. It also includes the [faster maze reader](benchmarks/maze-reserves/terrain-window/README.md).
+
+[Watch the 36-second comparison](media/practice-demos/block-clear-entry/after-the-clear.mp4) · [Check the saved notebook](benchmarks/falling-blocks/cleared-entry/qualification.md) · [Decision counts and hashes](benchmarks/falling-blocks/cleared-entry/delivery.json) · [Issue 340](https://github.com/lucronn/sdcp/issues/340)
+
 ## Waiting for a row I cleared
 
 I cleared a row. SDCP spent **32.4 seconds** waiting for it to come back.
