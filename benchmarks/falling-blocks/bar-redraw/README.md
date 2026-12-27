@@ -39,7 +39,7 @@ On AB the [first count](initial-count.json) failed the placement check because t
 
 ## Reproduction and development
 
-The two public notebooks differ in one cell. All 1,112 candidate tests passed. The rebuilt players reproduced 12,586 replies. I checked 12,572 receipts and 50,344 pictures across the 14 games. All 24,700 other-game decisions and 897 alternate-layout moves matched the previous build. The development notebook passed 1,106 tests and reproduced all 6,293 candidate replies. The [Kaggle selection](https://github.com/lucronn/sdcp/releases/tag/cleared-entry) has separate qualification.
+The two public notebooks differ in one cell. All 1,112 candidate tests passed. The rebuilt players reproduced 12,586 replies. I checked 12,572 receipts and 50,344 pictures across the 14 games. All 24,700 other-game decisions and 897 alternate-layout moves matched the previous build. The development notebook passed 1,106 tests and reproduced all 6,293 candidate replies. I qualified the three changes together on [eight more boards](qualification.md) and selected this release for the contest.
 
 [Practice download](https://github.com/lucronn/sdcp/releases/tag/bar-redraw) · [Notebook identity](package.json) · [Development build](development.json) · [Installed replay](installed-replay.json) · [Other games](regression.json) · [Previous replies](controls/live-selected.json) · [Trial replies](controls/live-trial.json)
 

@@ -2,6 +2,16 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Twelve seconds and two more rows
+
+I paused both recordings just after row 12. Every pixel matched. One clock read **175.65 seconds**. The other read **163.05**.
+
+The game ends at 180. The new player had time to clear two more rows.
+
+I tested three fixes together on eight new boards. SDCP cleared more rows on five and tied on three, **100 rows to 92**. It placed more pieces on all eight, **286 to 268**. The copy I downloaded from Kaggle repeated all 59,759 recorded decisions. These are practice results.
+
+[Watch the 37-second comparison](media/practice-demos/bar-qualification/twelve-seconds.mp4) · [All eight pairs](benchmarks/falling-blocks/bar-redraw/qualification.md) · [Measurements](benchmarks/falling-blocks/bar-redraw/comparison/results.json) · [Film timing](benchmarks/falling-blocks/bar-redraw/comparison/film.json) · [Issue 346](https://github.com/lucronn/sdcp/issues/346)
+
 ## Four missing cells
 
 The orange piece disappeared for **50 milliseconds**. SDCP spent **28.6 seconds** considering the matter.
