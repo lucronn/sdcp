@@ -1,0 +1,95 @@
+--- a/agent.py
++++ b/agent.py
+@@ -278,6 +278,33 @@
+     if not bright or min(upper, lower) < 2 or not 95 <= total <= 760 or hypot(moment_x, moment_y) > total:
+         return None
+     return (x + .5 + moment_x / total) * 8, (y + .5 + moment_y / total) * 8
++
++
++def flight_turn_offset(track, obs, earlier, current):
++    """Vertical correction for a continuous, leftward flight in four 100 ms samples."""
++    if track is None:
++        return 0.
++    frame, seconds, first, second = track
++    ack = obs.last_action or {}
++    if (obs.frame != frame + 4 or abs(obs.elapsed_s - seconds - .2) > 1e-6
++            or not ack.get('ok') or ack.get('frame') != obs.frame or ack.get('tool') != 'sequence'
++            or any(ack.get(flag) for flag in ('error', 'notice', 'refused', 'dropped', 'replaced'))):
++        return 0.
++    # A switch to the next red ship usually breaks either the lateral speed
++    # or the middle vertical step. Reject those before extending the track.
++    xs = first[0], second[0], earlier[0], current[0]
++    if any(not 12 <= a - b <= 18 for a, b in zip(xs, xs[1:])):
++        return 0.
++    start = second[1] - first[1]
++    middle = earlier[1] - second[1]
++    end = current[1] - earlier[1]
++    change = end - start
++    if (max(abs(start), abs(middle), abs(end)) > 35 or abs(middle - (start + end) / 2) > 5
++            or not 2 <= abs(change) <= 10):
++        return 0.
++    # The 580 ms lead on course D favored a damped change in velocity.
++    # Apply one bounded shift to the burst, keeping its original spacing.
++    return 8 * change - end
+
+
+ def previous_sprite(jpeg, point, viewport, *, image=None):
+@@ -8043,6 +8070,7 @@
+         self.reset_flight()
+
+     def reset_flight(self):
++        self.flight_motion = None
+         self.corner = 0
+         self.last_ship = None
+         self.missing = 0
+@@ -8170,7 +8198,7 @@
+             return None
+         return self.pending_decode
+
+-    def pointer_positions(self, obs, point, *, decoded=None, cockpit=None):
++    def pointer_positions(self, obs, point, *, decoded=None, cockpit=None, track=None):
+         if len(obs.frames) < 3:
+             return [point]
+         before, jpeg = obs.frames[-3]
+@@ -8194,6 +8222,7 @@
+             distance = hypot(point[0] / width - sx / FRAME_WIDTH,
+                              point[1] / width - sy / FRAME_WIDTH)
+         lead = .18 if distance < .12 else .38 if distance < .25 else .58
++        offset = 0.
+         if (cockpit is not None and (width, height) == native == (1600, 1000)
+                 and image.size == (200, 125) and abs(dt - .1) < 1e-6
+                 and obs.info.get('fps') == 20 and obs.info.get('grid_frames') == 4
+@@ -8204,12 +8233,16 @@
+                 mx, my = cockpit[0] - prior[0], cockpit[1] - prior[1]
+                 if .002 < hypot(mx, my) / width < .025 and hypot(mx - dx, my - dy) <= 12:
+                     point, dx, dy = cockpit, mx, my
++                    if getattr(obs, 'frame', None) is not None:
++                        self.flight_motion = obs.frame, obs.elapsed_s, prior, cockpit
++                        if lead == .58:
++                            offset = flight_turn_offset(track, obs, prior, cockpit)
+         bottom = min(height, round(width * 9 / 16)) - 1
+         positions = []
+         for frame in range(4):
+             ahead = lead + frame * .05
+             x = max(0, min(width - 1, round(point[0] + dx * ahead / dt)))
+-            y = max(0, min(bottom, round(point[1] + dy * ahead / dt)))
++            y = max(0, min(bottom, round(point[1] + dy * ahead / dt + offset)))
+             positions.append((x, y))
+         return positions
+
+@@ -8223,6 +8256,7 @@
+             self.dungeon = DungeonNavigator()
+             self.cave = CaveManager()
+             self.unfamiliar = UnfamiliarGame()
++        track, self.flight_motion = self.flight_motion, None
+         consecutive = .15 <= obs.elapsed_s - self.elapsed <= .25
+         self.elapsed = obs.elapsed_s
+         controls = str(obs.info.get('controls', '')).lower()
+@@ -8261,6 +8295,6 @@
+                 return Action('skip', {})
+             return Action('sequence', {'steps': [{'keys': keys, 'buttons': [], 'duration_frames': 0}]})
+         steps = [{'keys': keys, 'buttons': ['left'], 'x': x, 'y': y, 'duration_frames': 1}
+-                 for x, y in self.pointer_positions(obs, choice.point, decoded=decoded, cockpit=choice.cockpit)]
++                 for x, y in self.pointer_positions(obs, choice.point, decoded=decoded, cockpit=choice.cockpit, track=track)]
+         steps[-1]['duration_frames'] = 0
+         return Action('sequence', {'steps': steps})
