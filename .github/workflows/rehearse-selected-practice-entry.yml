@@ -5,7 +5,7 @@ on:
       notebook:
         description: Notebook to rehearse in the temporary practice registry
         type: choice
-        options: [selected, maze-harvest-step, first-shift-wait]
+        options: [selected, maze-harvest-step, first-shift-wait, maze-common-step]
         default: selected
   push:
     branches: [main]
@@ -29,6 +29,7 @@ jobs:
             /benchmarks/**/package.json
             /benchmarks/maze-reserves/harvest-step/candidate.json
             /benchmarks/falling-blocks/first-shift/candidate.json
+            /benchmarks/maze-reserves/common-step/candidate.json
             /benchmarks/submission-output/sync_notebook.py
             /benchmarks/submission-output/test_sync_notebook.py
             /benchmarks/submission-output/submission_output.py
@@ -59,6 +60,7 @@ jobs:
           studies = {
               "maze-harvest-step": "maze-reserves/harvest-step",
               "first-shift-wait": "falling-blocks/first-shift",
+              "maze-common-step": "maze-reserves/common-step",
           }
           tag = sys.argv[2]
           pin = json.loads((Path("benchmarks") / studies[tag] / "candidate.json").read_bytes())
