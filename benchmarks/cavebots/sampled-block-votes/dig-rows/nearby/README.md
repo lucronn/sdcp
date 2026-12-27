@@ -1,5 +1,7 @@
 # Reading a nearby dig
 
+`nearby-cave-dig` is the selected practice notebook. The timing tables compare it with the previously selected `confirmed-flight-retry` release and the later, experimental purchase reader. [Download the notebook](https://github.com/lucronn/sdcp/releases/download/nearby-cave-dig/sdcp-contest.ipynb) · [Selection record](selection.json)
+
 The player measures the distance between its last confirmed excavation and the current block. Within three block widths, it keeps board rows while checking the dig. Beyond that distance it reads only the requested evidence first. Either path can still use the board if the dig completes. The distance selects the JPEG read. The same inventory, target and notice decide what happened. [Frozen rule](protocol.md) · [Reader patch](reader.patch) · [Watch 23 actual checks](https://lucronn.github.io/sdcp/#replay-8ce9a7388d5e510f)
 
 | Mac 90-second recording | Eligible digs | Old → trial decoder calls on those digs | Decision CPU saved vs. selected | Decision CPU saved vs. purchase experiment |
