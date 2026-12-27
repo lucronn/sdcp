@@ -1,0 +1,5 @@
+# Checking the refill against later pictures
+
+Replay every trial decision in the three registered short courses on each host. Include every call where the frozen planner actually removes a blue square. Capture the current picture, verified original request, area, scheduled keys and car fill reading before looking at later frames. Cross-check all original replies from the instrumented player against the recorded controls. In the second pass read the car fill in the four following actual organizer pictures, up to the boundary where the next command starts.
+
+Count a fill increase of at least 15 percentage points over the decision picture as visible confirmation during the scheduled keys. Report every event, including readings too close to full to show that rise, unrecognizable frames and cases with no such increase. Also report the reliability of the first held-out course and second held-out course separately. This diagnoses the steering rule and leaves the original course selection criteria in place.
