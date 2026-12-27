@@ -22,6 +22,8 @@ Ubuntu reproduced the April purchase at **63.2 seconds**. The selected and revis
 
 The selected miner finished September with **58 excavations and nine paid buildings**. Two attempts with the new reader each missed one of 2,999 decisions. On those replies, **139 ms** and **128 ms** elapsed before the notebook callback started. The callbacks took less than 0.03 ms each. Both attempts missed the registered timing requirement. [Graphic](benchmarks/cavebots/generator-line/mac-september-timing.png) · [Game clocks](benchmarks/cavebots/generator-line/mac-september-clocks.json)
 
+On a fresh ten-minute September map, Ubuntu's software renderer reached **394.55 seconds** in 791.9 seconds of play. The selected miner answered all 1,972 decisions available before the cutoff. The trial never started. Neither host produced a complete September pair. The earlier August gain and the two short-map ties leave `nearby-cave-dig` selected. [Ubuntu clock](benchmarks/cavebots/generator-line/ubuntu-september-clocks.json) · [Comparison across hosts](benchmarks/cavebots/generator-line/qualification.json) · [Original game files](https://github.com/lucronn/sdcp/releases/tag/full-generator-price)
+
 ## Why the miners chose different robots
 
 Both Cavebots players dug the same iron and had exactly the same resources. The nearby block looked different in their pictures. One player read a bonus and went three blocks north for a patrol robot. The other read the words “Contains Patrol bot” beside the iron and took the one-block trip. I replayed all **898 moves** from the two April games. [Watch the two choices](media/practice-demos/cave-purchase-opening/the-next-robot.mp4) · [Pictures and decisions](benchmarks/cavebots/first-visible-offer/opening/)

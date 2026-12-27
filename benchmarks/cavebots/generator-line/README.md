@@ -35,3 +35,39 @@ The first ten-minute September trial missed the decision at **97.8 seconds**. Th
 ### What the Mac clock recorded
 
 On the repeated September trial a different turn was missing, at **410.4 seconds**. Both attempts had 2,998 of the required 2,999 decisions. For the affected replies, **139 ms** and **128 ms** elapsed between the gateway preparing the request and the participant starting its callback. The callbacks themselves took **0.022 ms** and **0.020 ms**. Neither trial qualifies for a paired comparison under the registered clock requirement. The selected notebook completed its September game with 58 excavations, nine exact-debit buildings and a longest continuous battle of 462.2 seconds. [Timing breakdown](mac-september-timing.png) · [Clocks and successful receipts](mac-september-clocks.json) · [Selected game](mac-september-selected.json) · [Eight complete paired Mac games](mac-results.json)
+
+The Ubuntu software renderer reached 394.55 of 600 game seconds before the organizer's wall-clock cutoff. It delivered all 1,972 decision points it reached. The second notebook never started. Neither host supplied a complete September pair. The selected release stays at `nearby-cave-dig`. [Ubuntu clock and official row](ubuntu-september-clocks.json) · [Both-host comparison](qualification.json) · [Mac comparison](mac-qualification.json)
+
+## Reproduce
+
+The prerelease contains the two experimental notebooks, the source that rebuilds the full-price notebook byte for byte, and the original game records. The selected notebook has a separate release. [Experimental files](https://github.com/lucronn/sdcp/releases/tag/full-generator-price) · [Selected download](https://github.com/lucronn/sdcp/releases/tag/nearby-cave-dig) · [Asset sizes and digests](archives.json)
+
+From the public checkout, use Python 3.12 with the [organizer dependencies](../../submission-output/public-roster/owned-reader/arm-linux/requirements.txt), Chromium, Zstandard and a C/C++ compiler with libjpeg development headers. To play the short comparisons from scratch, run `python benchmarks/cavebots/generator-line/native.py /tmp/generator-short`. The `--full-september` option plays the ten-minute pair. The long run requires a renderer fast enough to complete each game within the organizer's time limit.
+
+To check the saved observations and receipts:
+
+```sh
+study=benchmarks/cavebots/generator-line
+restore=benchmarks/cavebots/first-visible-offer/opening/receipts.py
+trial_data=$(mktemp -d)
+gh release download full-generator-price --repo lucronn/sdcp --dir "$trial_data"
+mkdir "$trial_data/source"
+tar -xzf "$trial_data/practice-source.tar.gz" -C "$trial_data/source"
+python "$trial_data/source/build_submission.py" "$trial_data/from-source.ipynb"
+cmp "$trial_data/from-source.ipynb" "$trial_data/sdcp-contest.ipynb"
+
+python "$restore" restore "$trial_data/mac-short-games.tar.zst" "$trial_data/mac"
+python "$restore" restore "$trial_data/mac-full-august.tar.zst" "$trial_data/mac"
+python "$restore" restore "$trial_data/linux-games.tar.zst" "$trial_data/ubuntu"
+python "$restore" restore "$trial_data/mac-september-incomplete.tar.zst" "$trial_data/first"
+python "$restore" restore "$trial_data/mac-september-serial.tar.zst" "$trial_data/serial"
+
+python "$study/verify.py" "$trial_data/mac" "$trial_data/source" "$study/packages.json" "$study/menu-transcriptions.json" --cases april july august full-august > "$trial_data/mac.json"
+python "$study/verify.py" "$trial_data/ubuntu" "$trial_data/source" "$study/packages.json" "$study/menu-transcriptions.json" --cases april july august > "$trial_data/ubuntu.json"
+python "$study/verify.py" "$trial_data/first" "$trial_data/source" "$study/packages.json" "$study/menu-transcriptions.json" --cases full-september --single-role selected > "$trial_data/selected.json"
+cmp "$trial_data/mac.json" "$study/mac-results.json"
+cmp "$trial_data/ubuntu.json" "$study/ubuntu-results.json"
+cmp "$trial_data/selected.json" "$study/mac-september-selected.json"
+python "$study/schedule.py" "$trial_data/first/full-september/trial" trial
+python "$study/schedule.py" "$trial_data/serial/full-september/trial" trial
+```

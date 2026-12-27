@@ -40,3 +40,13 @@ python benchmarks/cavebots/first-visible-offer/opening/receipts.py restore "$stu
 python "$study/live.py" /tmp/smelter-live "$reference" "$source" --case november > /tmp/smelter-live.json
 cmp /tmp/smelter-live.json "$study/november-live.json"
 ```
+
+The August camera archive contains the full ledger and the original four-frame packets around Q. Its reconstructed scorecard matches the one above. [Download the August cameras](https://github.com/lucronn/sdcp/releases/download/full-generator-price/august-smelter-cameras.tar.zst)
+
+```sh
+python benchmarks/cavebots/first-visible-offer/opening/receipts.py restore "$august_archive" /tmp/smelter-august
+python "$study/live.py" /tmp/smelter-august "$study/calibration.jpg" "$source" --case august > /tmp/smelter-august.json
+cmp /tmp/smelter-august.json "$study/august-live.json"
+python "$study/film.py" "$source" /tmp/smelter-live /tmp/smelter-august "$study/november-live.json" "$study/august-live.json" /tmp/smelter.mp4 > /tmp/smelter-film.json
+cmp /tmp/smelter-film.json "$study/film.json"
+```
