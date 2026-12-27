@@ -1,0 +1,8 @@
+# Can two saved moves help on other boards?
+
+On December 6, a battery detour and a check for repeated moves took my score from 1,032 to 1,075. I learned both tricks on that board. I’m testing them together on the next four practice mazes. [December 6 comparison](README.md) · [Film](../../../media/practice-demos/maze-second-return/one-fewer-return.mp4)
+
+- I picked December 7, 8, 9 and 10, 2035 before playing. Run the [selected notebook](../harvest-step/selection.json) and the [trial](candidate.json) once per date in separate Ubuntu jobs. Take the first four minutes of each game. Retain failed attempts. A failed setup can be retried before the first game starts. [Schedule](series.json)
+- Verify the installed files, public notebook and source digests, 102 organizer files and both test suites. I expect 1,039 tests for the selected player and 1,055 for the trial. Require 4,800 frames, 1,199 replayed decisions and 1,198 clean following receipts in each game.
+- Require four distinct opening layouts. For each pair check the same seed, opening, clock and identical pictures through the first different command, or through the entire game if the commands match. Replay each player against its own pictures. Check which new choices reached the game and where the player landed. Trace the first different command to a change in the trial. Count a suggested key only if it actually changes play.
+- Compare the highest score shown in each game, including retries. I need at least one win, zero losses, a confirmed change and complete checks to consider the trial for further testing. If the scores tie, I’ll count repeated moves and check where the player ran out of time or charge. I’m keeping the current notebook selected during this test.
