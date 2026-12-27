@@ -22,8 +22,8 @@ def lines(path):
     return [json.loads(line) for line in path.read_bytes().splitlines()]
 
 
-def check(root, only=None):
-    expected=[read(p/"package.json")["notebook"] for p in (HERE,HERE.parent/"ring-stacking/confirmed-moves")]
+def check(root, only=None, *, trial=HERE, date=DATE, salt=SALT):
+    expected=[read(p/"package.json")["notebook"] for p in (trial,HERE.parent/"ring-stacking/confirmed-moves")]
     comparison=read(root/"comparison/comparison.json")
     assert [comparison["driver_notebook"],comparison["comparison_notebook"]]==expected
     witness=lines(root/"comparison/turns.jsonl")
@@ -40,7 +40,7 @@ def check(root, only=None):
         game=episode["game"]
         folder=root/"games"/game if only is None else root
         assert episode==read(folder/"practice.json")
-        assert (episode["game_s"],episode["practice_date"],episode["practice_seed_salt"],episode["notebook_sha256"])==(30,DATE,SALT,expected[0])
+        assert (episode["game_s"],episode["practice_date"],episode["practice_seed_salt"],episode["notebook_sha256"])==(30,date,salt,expected[0])
         turns=lines(folder/"turns.jsonl")
         checks=[r for r in witness if r["game"]==game]
         assert len(checks)==len(turns)==episode["steps"]==official[game]["steps"]
@@ -75,12 +75,12 @@ def check(root, only=None):
     assert count==comparison["observed"]==len(witness)
     if comparison["status"]=="matched_observations":
         assert matched==count==comparison["matched_prefix"] and comparison["first_stop"] is None
-    return {"date":DATE,"salt":SALT,"driver":expected[0],"comparison":expected[1],"status":comparison["status"],
+    return {"date":date,"salt":salt,"driver":expected[0],"comparison":expected[1],"status":comparison["status"],
             "observed":count,"matched":matched,"first_stop":comparison["first_stop"],"games":games}
 
 
-def pack(first,extras,output):
-    result={"first":check(first),"supplemental":{name:check(folder,name) for name,folder in extras.items()}}
+def pack(first,extras,output,**conditions):
+    result={"first":check(first,**conditions),"supplemental":{name:check(folder,name,**conditions) for name,folder in extras.items()}}
     with tarfile.open(output,"x:gz") as bundle:
         for name,root in [("first",first),*extras.items()]:
             files=[root/n for n in ("practice.json","submission.parquet","gga_run_details.json","comparison/turns.jsonl","comparison/comparison.json")]
@@ -91,8 +91,8 @@ def pack(first,extras,output):
                 bundle.add(f,Path(name)/f.relative_to(root),recursive=False)
     with TemporaryDirectory() as temp,tarfile.open(output) as bundle:
         bundle.extractall(temp,filter="data")
-        assert check(Path(temp)/"first")==result["first"]
-        assert all(check(Path(temp)/g,g)==s for g,s in result["supplemental"].items())
+        assert check(Path(temp)/"first",**conditions)==result["first"]
+        assert all(check(Path(temp)/g,g,**conditions)==s for g,s in result["supplemental"].items())
     return result
 
 

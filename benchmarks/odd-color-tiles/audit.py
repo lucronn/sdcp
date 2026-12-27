@@ -12,10 +12,10 @@ from stage import CASES
 HERE = Path(__file__).resolve().parent
 
 
-def audit(folder, case, role):
+def audit(folder, case, role, *, package=None, conditions=None):
     expected = HERE if role == "trial" else HERE.parent/"ring-stacking/confirmed-moves"
-    book = json.loads((expected/"package.json").read_bytes())["notebook"]
-    _, size, day, salt = CASES[case]
+    book = json.loads(((package or expected)/"package.json").read_bytes())["notebook"]
+    size, day, salt = conditions or CASES[case][1:]
     p = json.loads((folder/"practice.json").read_bytes())
     cams = json.loads((folder/"pictures.json").read_bytes())
     official, = json.loads((folder/"gga_run_details.json").read_bytes())["per_game_results"]

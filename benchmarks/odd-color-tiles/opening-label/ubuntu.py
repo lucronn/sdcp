@@ -6,7 +6,7 @@ import sys
 import tarfile
 
 from build import build
-from courses import HERE,PARENT,CASES,play
+from opening_courses import HERE,PARENT,CASES,play
 
 
 def main(root):
