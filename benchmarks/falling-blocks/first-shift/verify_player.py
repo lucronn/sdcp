@@ -11,14 +11,18 @@ from review import HERE, packets, read
 
 
 def verify_install(folder, expected):
-    from notebook_imports import python_cells
-
     pin = read(HERE / "candidate.json")
     url = f"https://github.com/lucronn/sdcp/releases/download/{pin['release']}/sdcp-contest.ipynb"
     with urlopen(url, timeout=30) as response:
         book = response.read()
     package = read(HERE / "package.json")
     assert sha256(book).hexdigest() == pin["notebook"] == package["notebook"]
+    return verify_modules(folder, book, package, expected)
+
+
+def verify_modules(folder, book, package, expected):
+    from notebook_imports import python_cells
+
     cells = json.loads(book)
     assert len(cells["cells"]) == 31
     files = {}
@@ -28,28 +32,41 @@ def verify_install(folder, expected):
     assert len(files) == 29 and files["agent.py"] == package["agent"]
     assert files["falling_blocks.py"] == expected
     assert sorted(path.name for path in folder.glob("*.so")) == package["native_helpers"]
+    return files
 
 
 def verify(folder, kit):
     sys.path[:0] = [str(folder), str(kit)]
     protocol = read(HERE / "protocol.json")
     verify_install(folder, protocol["modules"]["trial"])
-    from agent import Agent
+    return replay_boards(folder, protocol)
 
-    player = Agent()
+
+def replay_boards(folder, protocol):
+    import agent
+
+    assert Path(agent.__file__).resolve().parent == folder.resolve()
+    player = agent.Agent()
     records = read(HERE / "controls.json")["games"]
+    package = read(HERE / "package.json")
+    matched = {}
     for case in protocol["boards"]:
         name = case + "-trial"
         path = HERE / (name + ".tar.xz")
         assert sha256(path.read_bytes()).hexdigest() == records[name]["archive_sha256"]
         with tarfile.open(path) as archive:
+            served = json.load(archive.extractfile("served.json"))
+            assert served["notebook"] == package["notebook"] and served["agent"] == package["agent"]
+            assert served["falling_blocks"] == protocol["modules"]["trial"]
             frames = json.load(archive.extractfile("pictures.json"))
         for row, (obs, expected) in zip(frames, packets(path), strict=True):
             obs.program = row["program"]
             reply = player.step(obs, [])
             assert (reply.tool, reply.params) == expected, (name, obs.frame)
-        assert len(frames) == records[name]["replies"]
-        print(name, len(frames), "matching replies")
+        assert len(frames) == records[name]["replies"] == protocol["goals"]["required_replies_per_game"]
+        matched[name] = dict(replies=len(frames), recording=records[name]["archive_sha256"])
+    assert Path(sys.modules["falling_blocks"].__file__).resolve().parent == folder.resolve()
+    return matched
 
 
 if __name__ == "__main__":
@@ -59,4 +76,5 @@ if __name__ == "__main__":
     if not __debug__:
         parser.error("Run with assertions enabled")
     args = parser.parse_args()
-    verify(args.folder.resolve(), args.kit.resolve())
+    for name, game in verify(args.folder.resolve(), args.kit.resolve()).items():
+        print(name, game["replies"], "matching replies")

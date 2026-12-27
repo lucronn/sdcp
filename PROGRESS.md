@@ -8,9 +8,11 @@ SDCP pressed Left. The game accepted it. The picture still showed the piece in t
 
 I gave the first press one more turn to show up. The piece landed on target with **one sideways press instead of 26**. The next piece arrived 3.95 seconds sooner.
 
-On three fresh practice boards I cleared **29 rows**, up from 25 with the previous experiment and 21 with the selected player. The new build is available for practice.
+On three fresh practice boards I cleared **29 rows**, up from 25 with the previous experiment and 21 with the previous selection.
 
 [Watch the 32-second replay](media/practice-demos/first-shift/wait-one-turn.mp4) · [Check all 14 games](benchmarks/falling-blocks/first-shift/README.md) · [Every row and timing](benchmarks/falling-blocks/first-shift/results.json) · [Practice notebook](https://github.com/lucronn/sdcp/releases/tag/first-shift-wait) · [Issue 334](https://github.com/lucronn/sdcp/issues/334)
+
+I downloaded the copy Kaggle saved and replayed **23,500 decisions**. Every one matched. I made this the contest notebook. [Kaggle checks](benchmarks/falling-blocks/first-shift/qualification.md) · [Decision counts](benchmarks/falling-blocks/first-shift/delivery.json) · [Issue 335](https://github.com/lucronn/sdcp/issues/335)
 
 ## One tap before the piece appears in full
 

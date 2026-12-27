@@ -6,14 +6,14 @@ SDCP needed to move one column left. After 26 sideways presses it landed one col
 
 I gave each player three minutes on each board and kept the first attempt. The last two columns isolate the new wait. The numbers link to the original pictures and commands. [Targets set before play](https://github.com/lucronn/sdcp/issues/334) · [Frozen builds and order](https://github.com/lucronn/sdcp/tree/2cb287b29170becfefd878fb5ec500fc38d2020f/benchmarks/falling-blocks/first-shift) · [All results](results.json)
 
-| Rows cleared | Selected | Paired drops | Paired drops + early tap | Add one wait |
+| Rows cleared | Previous selection | Paired drops | Paired drops + early tap | Add one wait |
 | --- | ---: | ---: | ---: | ---: |
 | E | [7](e-selected.tar.xz) | [11](e-descent.tar.xz) | [10](e-combined.tar.xz) | [9](e-trial.tar.xz) |
 | F | [8](f-selected.tar.xz) | [8](f-descent.tar.xz) | [6](f-combined.tar.xz) | [9](f-trial.tar.xz) |
 | G | [6](g-selected.tar.xz) | [6](g-descent.tar.xz) | [9](g-combined.tar.xz) | [11](g-trial.tar.xz) |
 | **Total** | **21** | **25** | **25** | **29** |
 
-The new player beat the selected one on all three boards. It lost a row to the previous experiment on E. The four extra rows across E, F and G passed the target for a separate [practice prerelease](https://github.com/lucronn/sdcp/releases/tag/first-shift-wait). These are row counts from three external practice boards. I kept the [current selection](../../maze-reserves/harvest-step/selection.json) until I can verify a private Kaggle save of the new notebook and complete the release checks.
+The new player beat the previous selection on all three boards. It lost a row to the previous experiment on E. After the three practice boards, I checked the copy I got back from Kaggle. All 23,500 recorded decisions matched. I selected the new build. [Release checks](qualification.md) · [Notebook](https://github.com/lucronn/sdcp/releases/tag/first-shift-wait) · [Previous selection](../../maze-reserves/harvest-step/selection.json)
 
 ## The first different decision
 
@@ -41,15 +41,15 @@ Over those three games the previous player pressed sideways 483 times and the re
 
 I initially counted two double clears as singles. On C at frame 3,517 the number of occupied squares went from 40 to 36 to 23. On F at frame 1,537 it went from 30 to 26 to 13. Both times the piece disappeared a picture early. Two rows then vanished and three squares arrived at the top. The counter now checks the complete rows and the exact shifted pile. I reran the earlier comparisons and got their original totals. [Counter](../measure.py) · [Recorded test cases](../test_measure.py) · [Independent landing check](../placement/check_games.py)
 
-All 14 first games lasted three minutes. I reproduced all 12,586 replies and checked all 12,572 following receipts. The final command of each game has only aggregate delivery counts. The organizer reported zero dropped, refused or replaced inputs. I could verify every row, though the final pile on F for the selected player was unclear. I left its placement total blank. [Ubuntu games](https://github.com/lucronn/sdcp/actions/runs/52132178982) · [Scoring code](results.py)
+All 14 first games lasted three minutes. I reproduced all 12,586 replies and checked all 12,572 following receipts. The final command of each game has only aggregate delivery counts. The organizer reported zero dropped, refused or replaced inputs. I could verify every row, though the final pile on F for the previous selection was unclear. I left its placement total blank. [Ubuntu games](https://github.com/lucronn/sdcp/actions/runs/52132178982) · [Scoring code](results.py)
 
 I also replayed the previous eight games and checked 897 decisions on three boards with a different layout. The wait picked out all 100 earlier cases with room to overshoot and excluded 22 at the wall. [Earlier recordings](archive.json)
 
 ## Download checks
 
-The [practice notebook and source](https://github.com/lucronn/sdcp/releases/tag/first-shift-wait) passed 1,067 installed tests. I checked all 29 Python files against the notebook, including five compressed files. The full agent reproduced all **3,596** commands in its four recorded games. It also matched the selected notebook on **19,904** earlier requests from other games. [Full agent check](verify_player.py) · [Other games](regression.json)
+The [practice notebook and source](https://github.com/lucronn/sdcp/releases/tag/first-shift-wait) passed 1,067 installed tests. I checked all 29 Python files against the notebook, including five compressed files. The full agent reproduced all **3,596** commands in its four recorded games. It also matched the previous selection on **19,904** earlier requests from other games. [Full agent check](verify_player.py) · [Other games](regression.json)
 
-I played the four starter games for 30 seconds apiece. On each host the trial matched the selected player on all **596 pictures and commands**, with 592 following acknowledgments and zero input timeouts. The scores matched within each host. The asteroid game finished at $590 on Mac and $570 on Ubuntu. The Ubuntu control also matched its earlier recording. Each Ubuntu run verified 102 organizer files. Both save layouts ran 31 cells, built seven libraries and produced one placeholder row each.
+I played the four starter games for 30 seconds apiece. On each host the trial matched the previous selection on all **596 pictures and commands**, with 592 following acknowledgments and zero input timeouts. The scores matched within each host. The asteroid game finished at $590 on Mac and $570 on Ubuntu. The Ubuntu control also matched its earlier recording. Each Ubuntu run verified 102 organizer files. Both save layouts ran 31 cells, built seven libraries and produced one placeholder row each.
 
 The first [Ubuntu download of the selected build](https://github.com/lucronn/sdcp/actions/runs/52133508921/attempts/1) returned HTTP 503 before any game started. I retried the same revision. [Selected run](https://github.com/lucronn/sdcp/actions/runs/52133508921/attempts/2) · [Trial run](https://github.com/lucronn/sdcp/actions/runs/52133523022/attempts/1) · [Ubuntu records and hashes](ubuntu-records.json) · [Scores and clocks](ubuntu.json) · [Mac results](starters.json) · [Mac recording](mac-games.zip)
 
