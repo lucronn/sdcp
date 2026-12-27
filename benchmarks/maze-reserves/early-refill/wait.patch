@@ -1,0 +1,81 @@
+--- a/agent.py
++++ b/agent.py
+@@ -3261,6 +3261,65 @@
+
+     def key(self):
+         return self.follow[len(self.steps)][1] if self.follow else None
++
++    @classmethod
++    def saves_wait(cls, route, fuel, target):
++        """Reprice a paid wall turn before the next refill, keeping the other observed costs."""
++        old = cls.priced(route, fuel)
++        if not 0 < old < target:
++            return False
++        refill = False
++        wait = None
++        for index, (pictures, key, delta) in enumerate(route):
++            if delta == 10:
++                if wait is None:
++                    return False
++                shifted = route[:wait] + route[wait + 1:]
++                return cls.priced(shifted, fuel - 1) > old
++            if delta == 5:
++                refill = True
++            elif refill and wait is None and pictures:
++                direction = DUNGEON_KEYS.index(key)
++                if all(edge[direction] == '#' for _, edge, _, _ in pictures):
++                    wait = index
++        return False
++
++    def wait_before_refill(self, cells, proposed, target, obs):
++        """Only shift a wait on a matching retry immediately after a full harvest."""
++        if (not self.steps or self.follow or self.steps[-1][2] != 10 or self.last[2] != 49
++                or target is None or proposed not in DUNGEON_KEYS):
++            return None
++        info = obs.info
++        remaining = info.get('remaining_s')
++        receipt = obs.last_action
++        run, received = receipt.get('run_frame'), receipt.get('received_frame')
++        if (info.get('fps') != 20 or info.get('grid_frames') != 4
++                or type(remaining) not in (int, float) or not isfinite(remaining)
++                or self.frame != obs.frame or self.frame % 4 or abs(obs.elapsed_s - self.frame / 20) > .00001
++                or type(run) is not int or type(received) is not int or not self.frame - 4 < run <= received <= self.frame
++                or receipt.get('tool') not in ('skip', 'press_key') or receipt.get('refused')
++                or not TerminalMazeExit.valid_board(cells)):
++            return None
++        picture = self.last[0]
++        player, edge, batteries, _ = picture
++        if ('#' not in edge or not 1 <= len(batteries) <= 5 or edge[DUNGEON_KEYS.index(proposed)] != '.'
++                or 'f' in self.picture(cells)[1]):
++            return None
++        walls = bytes(cell == '#' for cell in cells)
++        stairs = cells.index('>')
++        best = _waypoint_charge(walls, batteries, player, stairs, 49)
++        after = _waypoint_charge(walls, batteries, player, stairs, 48)
++        if not 0 < best[0] < target or best[:3] != after[:3] or best[2] != proposed:
++            return None
++        prefix = tuple(self.steps)
++        for route in self.rooms.get(self.visit[0], ()):
++            rest = route[len(prefix):]
++            if (not rest or route[:len(prefix)] != prefix or picture not in rest[0][0]
++                    or rest[0][1] != proposed or (2 * len(rest) + 1) * 4 > remaining * 20):
++                continue
++            if self.saves_wait(rest, 49, target):
++                return DUNGEON_KEYS[edge.index('#')]
++        return None
+
+     def supports_pair(self, pair):
+         """Check both proposed steps against the recalled positions, directions and costs."""
+@@ -3847,6 +3906,12 @@
+         if finish_key != key:
+             key = finish_key
+             corridor_allowed = False
++        elif charge == 49 and budget_move and recalled is None and not crossing_key:
++            wait = self.room_memory.crossings.wait_before_refill(
++                cells, key, self.room_memory.reserves.target, obs)
++            if wait:
++                key = wait
++                corridor_allowed = False
+         elif (key and charge == 1 and type(prior_frame) is int
+                 and getattr(obs, 'frame', None) == prior_frame + 4
+                 and type(info.get('remaining_s')) in (int, float) and info['remaining_s'] > 5

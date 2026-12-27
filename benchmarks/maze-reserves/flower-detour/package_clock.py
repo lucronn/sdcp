@@ -15,7 +15,8 @@ if __name__ == "__main__":
     cli.add_argument("work", type=Path)
     cli.add_argument("host", choices=["mac", "ubuntu"])
     cli.add_argument("output", type=Path)
+    cli.add_argument("--case", choices=("nov26", "nov28"), default="nov26")
     args = cli.parse_args()
     pair = args.work / "evidence/pair"
     pack(args.work / "games", args.work / "records", pair, cases=("trial",))
-    prepare(pair, args.host + "-nov26", args.output)
+    prepare(pair, f"{args.host}-{args.case}", args.output)

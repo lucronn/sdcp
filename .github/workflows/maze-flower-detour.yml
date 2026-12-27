@@ -3,14 +3,15 @@ on:
   workflow_dispatch:
     inputs:
       participant:
-        description: Participant for the November 26 diagnostic
+        description: Trial for the diagnostic board
         type: choice
         default: flower-detour
         options:
           - flower-detour
           - flower-return
+          - early-refill
       boards:
-        description: November 26 diagnostic or follow-up boards for the return trial
+        description: Diagnostic or follow-up boards for the return trial
         type: choice
         default: diagnostic
         options:
@@ -24,7 +25,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        case: ${{ fromJSON(inputs.boards == 'previous' && '["nov13","nov18","nov25"]' || inputs.boards == 'fresh' && '["nov27","nov28"]' || '["nov26"]') }}
+        case: ${{ fromJSON(inputs.boards == 'previous' && '["nov13","nov18","nov25"]' || inputs.boards == 'fresh' && '["nov27","nov28"]' || inputs.participant == 'early-refill' && '["nov28"]' || '["nov26"]') }}
         role: ${{ fromJSON(inputs.boards == 'fresh' && '["parent","trial"]' || '["trial"]') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 35
@@ -46,6 +47,7 @@ jobs:
             /benchmarks/maze-reserves/visible-charge/last-point/reduced-camera/*.json
             /benchmarks/maze-reserves/flower-detour/*.json
             /benchmarks/maze-reserves/flower-return/*.json
+            /benchmarks/maze-reserves/early-refill/*.json
             /benchmarks/ring-stacking/brief/package.json
             /benchmarks/ring-stacking/brief/selection.json
             /benchmarks/maze-reserves/nearby-exit/*.json
@@ -69,20 +71,20 @@ jobs:
           mkdir "$RUNNER_TEMP/maze/games"
           python "$NATIVE" play "$RUNNER_TEMP/maze" "$CASE" "$ROLE" --study "$STUDY/$SETTINGS"
           python "$NATIVE" audit "$RUNNER_TEMP/maze" "$CASE" "$ROLE" --study "$STUDY/$SETTINGS"
-          if [ "$CASE" = nov26 ]; then
-            python benchmarks/maze-reserves/flower-detour/package_clock.py "$RUNNER_TEMP/maze" ubuntu "$RUNNER_TEMP/assets"
+          if [ "$SETTINGS" = study.json ]; then
+            python benchmarks/maze-reserves/flower-detour/package_clock.py "$RUNNER_TEMP/maze" ubuntu "$RUNNER_TEMP/assets" --case "$CASE"
           else
             python "$STUDY/collect.py" "$RUNNER_TEMP/maze" "$CASE" "$ROLE" "$RUNNER_TEMP/assets"
           fi
       - uses: actions/upload-artifact@v6
         with:
-          name: detour-clock${{ matrix.case != 'nov26' && format('-{0}-{1}', matrix.case, matrix.role) || '' }}
+          name: detour-clock${{ inputs.boards != 'diagnostic' && format('-{0}-{1}', matrix.case, matrix.role) || '' }}
           path: ${{ runner.temp }}/assets
           compression-level: 0
           if-no-files-found: error
       - uses: actions/upload-artifact@v6
         with:
-          name: detour-records${{ matrix.case != 'nov26' && format('-{0}-{1}', matrix.case, matrix.role) || '' }}
+          name: detour-records${{ inputs.boards != 'diagnostic' && format('-{0}-{1}', matrix.case, matrix.role) || '' }}
           path: |
             ${{ runner.temp }}/assets/*-archives.json
             ${{ runner.temp }}/assets/*-practice-records.tar.gz
