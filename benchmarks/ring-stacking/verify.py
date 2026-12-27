@@ -37,7 +37,7 @@ def posts(photo):
     return posts, int(mid[0]), int(mid[-1])
 
 
-def read_frame(photo, centers, top, bottom):
+def read_frame(photo, centers, top, bottom, *, max_count=5):
     h,w = photo.shape[:2]
     middle = h//2
     whites = groups(photo[middle].min(axis=1)>200)
@@ -60,7 +60,7 @@ def read_frame(photo, centers, top, bottom):
             pieces.append((len(ring),peg,y,y<top))
     pieces.sort()
     # A repeated setup click can leave five visible rings on the four-ring course.
-    if not 3<=len(pieces)<=5 or any(b[0]-a[0]<3 for a,b in zip(pieces,pieces[1:])):
+    if not 3<=len(pieces)<=max_count or any(b[0]-a[0]<3 for a,b in zip(pieces,pieces[1:])):
         return None
     lifted = [i for i,(_,_,_,air) in enumerate(pieces) if air]
     if len(lifted)>1:
@@ -85,6 +85,12 @@ def pictured_plus(photo, x, y):
 
 
 def verify(folder, case, expected, *, settings=None):
+    # Preserve the queue timestamps reported by the original three- and four-ring studies.
+    card, _ = inspect_game(folder, case, expected, settings=settings, delivery_clock="run_frame")
+    return card
+
+
+def inspect_game(folder, case, expected, *, settings=None, delivery_clock="frame"):
     seconds, count, date, salt = CASES[case] if settings is None else settings
     p = json.loads((folder/"practice.json").read_bytes())
     cams = json.loads((folder/"pictures.json").read_bytes())
@@ -95,7 +101,7 @@ def verify(folder, case, expected, *, settings=None):
     assert p["seed"]==official["seed"] and not {"game_id","title","genre"}.intersection(cams[0]["info"])
     assert len(cams)==len(turns)==p["steps"]
     photos, delivered = {}, []
-    receipt_count=0
+    receipts = {}
     for idx,(c,t) in enumerate(zip(cams,turns,strict=True)):
         frame=t["frame"]
         assert (c["frame"],c["image"])==(frame,t["image_sha256"])
@@ -105,12 +111,17 @@ def verify(folder, case, expected, *, settings=None):
             photos[f]=key
         if idx:
             prev=turns[idx-1]
-            receipt=t["previous"]
-            if (receipt.get("ok") and not receipt.get("error") and receipt["tool"]==prev["tool"]
-                    and receipt["frame"]==frame and prev["frame"]<receipt["run_frame"]<=frame):
-                receipt_count+=1
+            receipt=t.get("previous") or {}
+            run, received = receipt.get("run_frame"), receipt.get("received_frame")
+            if (receipt.get("ok") is True and receipt.get("tool")==prev["tool"]
+                    and not any(receipt.get(k) for k in ("error", "dropped", "replaced"))
+                    and receipt.get("frame")==frame==prev["frame"]+4
+                    and type(run) is int and type(received) is int
+                    and prev["frame"]<run<=received<frame):
+                receipts[prev["frame"]] = receipt
                 if prev["tool"]!="skip":
-                    delivered.append((receipt["run_frame"],prev["tool"],prev["params"]))
+                    delivered.append((receipt[delivery_clock],prev["tool"],prev["params"]))
+    receipt_count=len(receipts)
     target_frames=list(range(4,seconds*20,4))
     schedule=([t["frame"] for t in turns]==target_frames and sorted(photos)==list(range(1,seconds*20-3))
               and p["game_s"]==seconds and receipt_count==len(turns)-1
@@ -119,7 +130,7 @@ def verify(folder, case, expected, *, settings=None):
     layout=posts(pixels(folder,first_id))
     states={}
     for key in dict.fromkeys(photos.values()):
-        states[key]=read_frame(pixels(folder,key),*layout)
+        states[key]=read_frame(pixels(folder,key),*layout,max_count=6 if count>=5 else 5)
     last_rest=None
     last_key=None
     lifted=None
@@ -150,6 +161,9 @@ def verify(folder, case, expected, *, settings=None):
         last_key=key
         if air is not None:
             if lifted is None and last_rest is not None:
+                if len(pos)!=len(last_rest):
+                    anomalies.append({"frame":f,"reason":"ring count changed during lift"})
+                    continue
                 space=match_space(f)
                 lifted={"rank":air,"frame":f,"photo":key,"command":space,"from":last_rest[air]}
                 lifts.append(lifted)
@@ -184,7 +198,7 @@ def verify(folder, case, expected, *, settings=None):
             lifted=None
         last_rest=pos
     allowed=all((t=="press_key" and params.get("key") in {"ArrowLeft","ArrowRight","Space"}) or
-                (count == 4 and t=="click") for _,t,params in delivered)
+                (count >= 4 and t=="click") for _,t,params in delivered)
     clicks=[]
     for turn in turns:
         if turn["tool"]=="click":
@@ -193,13 +207,14 @@ def verify(folder, case, expected, *, settings=None):
                            "pictured_plus":pictured_plus(pixels(folder,turn["image_sha256"]),x,y)})
     if clicks:
         keys=[t["frame"] for t in turns if t["tool"]=="press_key"]
-        allowed=allowed and len(clicks)==1 and clicks[0]["pictured_plus"] and (not keys or clicks[0]["frame"]<min(keys))
-    if count == 4 and any(entry["count"]==4 for entry in counts):
-        allowed=allowed and len(clicks)==1
+        allowed=(allowed and len(clicks)==count-3 and all(c["pictured_plus"] for c in clicks)
+                 and (not keys or clicks[-1]["frame"]<min(keys)))
+    if count >= 4 and any(entry["count"]==count for entry in counts):
+        allowed=allowed and len(clicks)==count-3
     success=bool(schedule and allowed and len(final)>=2 and len(changes)==2**count-1 and not anomalies
                  and next_space==len(spaces) and last_rest==(2,)*count)
     drops=len(returns)+len(changes)
-    return {"case":case,"notebook":expected,"seed":p["seed"],"game_seconds":p["game_s"],
+    card = {"case":case,"notebook":expected,"seed":p["seed"],"game_seconds":p["game_s"],
             "decisions":len(turns),"receipts":receipt_count,"camera_frames":len(photos),
             "complete_schedule":schedule,"controls":dict(Counter(t["tool"] for t in turns)),
             "delivered_controls_allowed":allowed,"orders":len(delivered),
@@ -209,6 +224,8 @@ def verify(folder, case, expected, *, settings=None):
             "minimum_met":success and drops==2**count-1,"first_final_s":final[0]/20 if final else None,"final_frames":len(final),
             "last_settled":last_rest,"official":p["gateway_row"],"raw":official["score"],
             "first_photo":first_id,"final_photo":photos[final[-1]] if final else None}
+    return card, dict(practice=p, official=official, cameras=cams, turns=turns,
+                      photos=photos, states=states, lifts=lifts, receipts=receipts)
 
 
 if __name__=="__main__":

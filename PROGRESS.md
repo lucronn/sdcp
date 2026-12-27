@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## When the player solved the wrong puzzle
+
+I asked for six rings. The player moved three in 10.9 seconds and called it a day.
+
+I taught it to check the stack after each click on the plus button. It now moves **five rings in 31 moves** and **six in 63**, the minimum for both. The six-ring game took 101.7 seconds on Mac and Ubuntu. I checked every lift and drop against the game pictures. [Watch the 25-second comparison](media/practice-demos/requested-ring-count/six-rings.mp4) · [Both boards and the interrupted Mac run](benchmarks/ring-stacking/requested-count/README.md) · [Original frames](benchmarks/ring-stacking/requested-count/film.json) · [Play the practice build](https://github.com/lucronn/sdcp/releases/tag/requested-ring-count)
+
 ## Timing the first racing reply
 
 I changed how the driver reads colors and loaded three image functions at startup. The median first reply went from **8.95 to 6.63 ms on Mac** and **9.51 to 6.81 ms on Ubuntu**. Starting the player and getting that reply took 161 ms longer on Mac and 41 ms longer on Ubuntu. All 32 six-second starts scored 32 points.
