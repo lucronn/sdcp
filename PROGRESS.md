@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Timing the first racing reply
+
+I changed how the driver reads colors and loaded three image functions at startup. The median first reply went from **8.95 to 6.63 ms on Mac** and **9.51 to 6.81 ms on Ubuntu**. Starting the player and getting that reply took 161 ms longer on Mac and 41 ms longer on Ubuntu. All 32 six-second starts scored 32 points.
+
+The new player matched **15,442 recorded moves**. It also answered all 596 requests in four fresh Ubuntu games. I put the change in development. [Both experiments](benchmarks/racing-health/diagonal-tables/README.md) · [Replay by game](benchmarks/racing-health/diagonal-tables/prepared/replay.json) · [Original timings and practice build](https://github.com/lucronn/sdcp/releases/tag/racing-channel-differences) · [Timing investigation](https://github.com/lucronn/sdcp/issues/22)
+
 ## Inside the 428 ms reply
 
 I missed a timer in the next picture’s record. The player spent **423 ms** inside its first decision. Its thread used **11 ms of CPU**. That leaves 412 ms to explain. The workflow now checks the next receipt and reports the split whenever a reply misses a turn. [Original timings](benchmarks/racing-health/visible-bottom/gap-clocks.json) · [Reproduce the measurement](benchmarks/racing-health/visible-bottom/README.md#three-ubuntu-runs) · [Linux investigation](https://github.com/lucronn/sdcp/issues/22#issuecomment-8115901128)
