@@ -1,0 +1,43 @@
+name: Replay a refill on the racer's scheduled keys
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  race:
+    strategy:
+      fail-fast: false
+      matrix:
+        course: [standard, a, b]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /benchmarks/racing-health/queued-refill/
+            /benchmarks/**/*.py
+            /benchmarks/odd-color-tiles/faint-colors/package.json
+            /benchmarks/submission-output/public-roster/hosted-linux/
+            /benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install organizer dependencies
+        run: |
+          python -m pip install -r benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
+          python -m playwright install chromium
+          if ! pkg-config --exists libjpeg; then sudo apt-get install -y libjpeg-dev; fi
+      - name: Play and score the two first runs
+        run: python -Bu benchmarks/racing-health/queued-refill/ubuntu.py "$RUNNER_TEMP/refill" "${{ matrix.course }}"
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: ubuntu-queued-refill-${{ matrix.course }}
+          path: |
+            ${{ runner.temp }}/refill/evidence/
+            ${{ runner.temp }}/refill/trial/installed-tests.txt
+            ${{ runner.temp }}/refill/games/*.log
+            ${{ runner.temp }}/refill/games/*/practice.json
+            ${{ runner.temp }}/refill/games/*/layout.json
+          if-no-files-found: warn
