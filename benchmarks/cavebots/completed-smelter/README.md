@@ -16,6 +16,10 @@ In an independent 60-second organizer game, the selected notebook answered **299
 
 At **441.4 seconds** the August miner again ordered the five-stone smelter. The order was delivered on frame 8829. At 441.60 seconds the offer was still on screen. At 441.75 seconds the same hover showed the completed building and the stone counter read 54, down from 58. The run had all 2,249 scheduled replies and 2,248 preceding action receipts. The practice recorder kept the last two images in each four-frame packet, which bounds the transition to that 0.15-second interval. [Recorded pictures, resource balances and frame hashes](august-partial-window.json)
 
+### A fresh September course
+
+The selected miner placed nine building orders on this ten-minute course. All five smelter offers changed to a full-health smelter at the photographed site. The other four became full-health generators. The reader matched those five smelters and none of the four generators. The compact archive has the original order and post-order decision photos. It records the starting hover and the intervening input receipts. [Read all nine pairs](september-selected.jpg) · [Decision frames and picture hashes](september-selected.json)
+
 ### Trying the reading in the notebook
 
 In the 450-second August recording, the miner waited until **443.00 seconds** for its next click after the disputed Q. A trial notebook now checks the complete heading at the original hover and requires the delivered Q and every intervening skip. On the recorded decision at **441.80 seconds** the parent kept waiting and the trial marked the site built. On the ordinary November payment both made the same next move. Ten altered input or camera sequences left the construction unresolved. The comparison starts from a pending inspection at each pictured site. The registered live games exercise the full trajectory. [Two picture checks and ten controls](participant/checks.json) · [Trial code](participant/agent.patch) · [Live comparison criteria](participant/protocol.md)

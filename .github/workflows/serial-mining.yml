@@ -7,6 +7,11 @@ on:
         type: choice
         default: scouting
         options: [scouting, sampled-votes, purchase-rows, nearby-dig, visible-offer, generator-line, generator-long, completed-smelter]
+      smelter_course:
+        description: Course for the completed-smelter comparison
+        type: choice
+        default: both
+        options: [both, november, august]
   release:
     types: [published]
 
@@ -157,7 +162,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        course: [august, november]
+        course: ${{ fromJSON(inputs.smelter_course == 'november' && '["november"]' || inputs.smelter_course == 'august' && '["august"]' || '["august","november"]') }}
     steps:
       - uses: actions/checkout@v7
         with:

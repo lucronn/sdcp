@@ -57,6 +57,11 @@ def play_pair(root, case):
                     shutil.copyfile(p,installed / p.name)
             assert sha256((installed/"agent.py").read_bytes()).hexdigest()==pins["agent"]
             assert sha256((installed/"smelter_heading.py").read_bytes()).hexdigest()==pins["heading_module"]
+            from package_source import update_builder
+            update_builder(installed)
+            rebuilt = root / "installed-rebuild.ipynb"
+            run(installed / "build_submission.py", rebuilt, cwd=installed)
+            assert rebuilt.read_bytes() == (trial / "sdcp-contest.ipynb").read_bytes()
             with (root/"installed-tests.txt").open("w") as out:
                 run("-m","unittest","discover","-s","tests",cwd=installed,stdout=out,stderr=subprocess.STDOUT,
                     env={**os.environ,"PYTHONPATH":str(kit)})

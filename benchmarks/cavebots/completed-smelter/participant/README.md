@@ -1,0 +1,20 @@
+# Notebook comparison
+
+The miner already knows the displayed smelter price. In one game the stone counter fell from 58 to 54 and the completed smelter was visible. The parent waited out its 1.6-second purchase timer. This trial keeps the original hover and reads the completed building at an ordinary decision. A broken receipt or changed pointer cancels that option. [Entered criteria](protocol.md) · [Participant change](agent.patch)
+
+The pictured August inspection produced a new move at 441.8 seconds in the trial. The parent returned skip. On the November purchase both continued on the same decision. Ten changed input or picture sequences left the site unresolved. These checks start with the already-pending inspection and use the actual before/after camera and receipts. The full organizer games start at game launch. [Recorded checks](checks.json) · [Notebook digest](package.json) · [Live organizer run](https://github.com/lucronn/sdcp/actions/runs/52054530564)
+
+On the first Ubuntu November pair, the notebooks made **299 identical decisions** on **299 identical decision pictures**. Both bought three buildings, excavated 15 blocks and had 59 seconds of continuous battle. The post-game suite found one packaging error. The source test rebuilt a notebook using the previous source builder, which omitted the new heading module. The played notebook contained the module. The corrected source builder is required to reproduce the played notebook byte for byte before testing it. [Complete game results](november-first.json) · [First Ubuntu job](https://github.com/lucronn/sdcp/actions/runs/52054530564/job/160953105101)
+
+## Reproduce
+
+Use the public repository, the organizer dependencies and the [pinned full-price notebook](../../generator-line/). `source` is the installed full-price source with its compiled helpers. The original calibration photograph and frozen heading reader are in the parent directory.
+
+```sh
+study=benchmarks/cavebots/completed-smelter
+python "$study/participant/build.py" "$parent_notebook" "$source" "$study/calibration.jpg" "$out/book"
+python "$study/participant/native.py" "$out/august" august
+python "$study/participant/evaluate.py" "$out/august/games" "$source" august
+python "$study/participant/native.py" "$out/november" november
+python "$study/participant/evaluate.py" "$out/november/games" "$source" november
+```

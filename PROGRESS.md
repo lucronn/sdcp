@@ -10,6 +10,8 @@ The disputed August purchase repeated. At **441.60 seconds** the construction of
 
 On the recorded August decision at **441.80 seconds**, a trial notebook recognized the finished smelter and moved on. The previous notebook kept waiting. The ordinary November purchase gave both the same next move. Ten altered pictures or input sequences kept the optical check from confirming a build. [Notebook comparison and controls](benchmarks/cavebots/completed-smelter/participant/checks.json) · [Registered live test](benchmarks/cavebots/completed-smelter/participant/protocol.md)
 
+In the first live November comparison, both notebooks made the same **299 decisions**, bought **three buildings** and excavated **15 blocks**. A source-rebuild test caught an omitted module after both games finished. [Game-by-game receipts](benchmarks/cavebots/completed-smelter/participant/november-first.json) · [Source build and test status](benchmarks/cavebots/completed-smelter/participant/)
+
 ## Reading the generator price
 
 Both Cavebots players saw the same generator for sale at **62.8 seconds**. They had one iron and 23 stone. The old reader looked at three letters, missed the offer and ordered another dig. The revised reader checked the full price and pressed Q. At **63.2 seconds**, its stone counter dropped from **23 to 17**. With the same purchase timing, it finished April with **four buildings instead of two**, and one fewer excavation. [Watch the two decisions](media/practice-demos/cave-generator-price/the-generator-offer.mp4) · [Source, original pictures and measured outcomes](benchmarks/cavebots/generator-line/)
@@ -17,6 +19,8 @@ Both Cavebots players saw the same generator for sale at **62.8 seconds**. They 
 In a ten-minute August practice game, the revised miner excavated **120 blocks**, up from **94** on the same map. Both miners had **ten purchases with exact stone debits** and showed 599 seconds of continuous battle. One additional smelter visibly reached full health. Its posted price was five stone and the counter fell by four, so the payment check left it unconfirmed. On two fresh 90-second maps every move matched. [Original smelter pictures](benchmarks/cavebots/generator-line/smelter-pictures.png) · [Offer, resource counters and frame digests](benchmarks/cavebots/generator-line/smelter-pictures.json)
 
 Ubuntu reproduced the April purchase at **63.2 seconds**. The selected and revised notebooks made **449 identical moves** on each of the two fresh maps on each machine. July ended with different totals on the Mac and Ubuntu, but the two players tied within each host. The selected notebook remains `nearby-cave-dig`. [Six Ubuntu games](benchmarks/cavebots/generator-line/ubuntu-results.json) · [Independent build and tests](https://github.com/lucronn/sdcp/actions/runs/52042874595)
+
+The selected miner finished September with **58 excavations and nine paid buildings**. Two attempts with the new reader each missed one of 2,999 decisions. On those replies, **139 ms** and **128 ms** elapsed before the notebook callback started. The callbacks took less than 0.03 ms each. Both attempts missed the registered timing requirement. [Graphic](benchmarks/cavebots/generator-line/mac-september-timing.png) · [Game clocks](benchmarks/cavebots/generator-line/mac-september-clocks.json)
 
 ## Why the miners chose different robots
 
