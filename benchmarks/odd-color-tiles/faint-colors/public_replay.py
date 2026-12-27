@@ -9,11 +9,11 @@ from faint_courses import BASE,COLOR,HERE
 GAMES={"off_line","blarglike","cavebots","asteroid_capitalist"}
 
 
-def compare(recording,selected,trial,kit,source,output):
+def compare(recording,selected,trial,kit,source,output,*,packages=(BASE,HERE)):
     sys.path[:0]=[str(kit),str(source)]
     from kaggle_evaluation.gga_gateway import _parse_action
     driver=run_path(str(COLOR.parent/"unfamiliar-paddle/camera_replay.py"))
-    for book,folder in ((selected,BASE),(trial,HERE)):
+    for book,folder in zip((selected,trial),packages,strict=True):
         assert sha256(book.read_bytes()).hexdigest()==json.loads((folder/"package.json").read_bytes())["notebook"]
     episodes=[r for r in driver["episodes"](recording) if r[0] in GAMES]
     assert {r[0] for r in episodes}==GAMES
