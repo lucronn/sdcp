@@ -1,0 +1,28 @@
+# Recognizing a finished smelter
+
+After the miner presses Q, two things can change in the picture. The stone balance can fall, and the construction offer can become a building with its name and health. On one August purchase the displayed price was five stone and the balance fell by four. The tooltip showed the completed smelter. [The original disagreement](../generator-line/smelter-pictures.png)
+
+I used one previously paid August smelter to calibrate a reader for the entire printed heading. It checks the letters, punctuation, spaces and health percentage at one position. An accepted transition requires a pictured affordable smelter offer, a delivered Q, the same pointer position and the new heading. [Frozen heading reader](heading.py) · [Protocol](protocol.md)
+
+Across four archived ten-minute games there were **43 Q orders**, including eight smelter orders. The two November players produced the same three smelter photo sequences. That leaves five distinct smelter purchases. Four showed the new heading five camera frames after the order (0.25 seconds), including the calibration purchase. The next scheduled decision that could read it was eight frames after Q (0.40 seconds). On the fifth, the smelter was paid for and the tooltip disappeared. The reader withheld a completion. Across the other 35 orders, none of 488 inspected post-Q camera frames matched. [Five distinct picture sequences](smelter-headings.png) · [Every order, receipt frame and first match](archived-orders.json)
+
+The four archived games supplied 2,999, 2,997, 2,999 and 2,999 turns respectively in the JSON file order. The incomplete game had all the before/after frames and receipts used in its reported smelter transition. Six altered controls or sequences and all sixteen single-glyph erasures were rejected. [Run the checks](check.py) · [Results](checks.json)
+
+### A live November replay
+
+In an independent 60-second organizer game, the selected notebook answered **299 decisions** with **298 successful prior receipts**. Q landed on frame 841. The first full-health smelter heading and the first five-stone drop both appeared on frame 845, at **42.25 seconds**. They were available to the ordinary decision loop on frame 848. Both generator orders stayed outside the smelter count. The ordinary practice row was 0.0. [Live scorecard](november-live.json) · [Original cameras around Q and the full action ledger](november-q-cameras.tar.zst)
+
+### Reproduce
+
+Use the selected notebook's installed source and native helpers, the organizer environment from the [generator-price study](../generator-line/), and the [four original full-game archives](https://github.com/lucronn/sdcp/releases/tag/mine-scouting-full-games). Extract each historical game into a directory named for its archive under the same root. Set `games` to that root and `source` to the installed selected source. Run from the public repository.
+
+```sh
+study=benchmarks/cavebots/completed-smelter
+reference="$games/full-aug-trial/cave_build_spend-7896.jpg"
+python "$study/check.py" "$source" "$games/full-aug-trial"
+python "$study/replay.py" "$source" "$games" > /tmp/smelter-orders.json
+cmp /tmp/smelter-orders.json "$study/archived-orders.json"
+python benchmarks/cavebots/first-visible-offer/opening/receipts.py restore "$study/november-q-cameras.tar.zst" /tmp/smelter-live
+python "$study/live.py" /tmp/smelter-live "$reference" "$source" --case november > /tmp/smelter-live.json
+cmp /tmp/smelter-live.json "$study/november-live.json"
+```

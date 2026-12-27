@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Reading the finished smelter
+
+On a live Cavebots replay the miner ordered a smelter at **42.0 seconds**. At **42.25 seconds** the game printed “Smelter [HP: 100%]” and stone fell from 15 to 10. An independent check found the same full-health heading in four of five distinct archived purchases. On the fifth, the tooltip disappeared. The reader left that one open. [Five original picture sequences](benchmarks/cavebots/completed-smelter/smelter-headings.png) · [Live game and measurements](benchmarks/cavebots/completed-smelter/)
+
 ## Reading the generator price
 
 Both Cavebots players saw the same generator for sale at **62.8 seconds**. They had one iron and 23 stone. The old reader looked at three letters, missed the offer and ordered another dig. The revised reader checked the full price and pressed Q. At **63.2 seconds**, its stone counter dropped from **23 to 17**. With the same purchase timing, it finished April with **four buildings instead of two**, and one fewer excavation. [Watch the two decisions](media/practice-demos/cave-generator-price/the-generator-offer.mp4) · [Source, original pictures and measured outcomes](benchmarks/cavebots/generator-line/)
