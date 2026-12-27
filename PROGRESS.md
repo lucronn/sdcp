@@ -2,6 +2,16 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## One more move
+
+I got the player to walk into a wall **8.8 seconds earlier**. On purpose.
+
+Waiting for a flower costs one charge. I moved the wait to just before a battery. Both players left with **49**. The original player still had to pay for its wait later.
+
+I made it to floor five with **one move left**. The nearest battery was three steps away.
+
+**36 points each** on the November 28 practice board. I kept the current player. [Watch the 32-second comparison](media/practice-demos/maze-early-refill/one-charge.mp4) · [Mac and Ubuntu results](benchmarks/maze-reserves/early-refill/README.md) · [Measurements](benchmarks/maze-reserves/early-refill/results.json) · [Issue 318](https://github.com/lucronn/sdcp/issues/318)
+
 ## Up again?
 
 My player went up, came back and decided to go up again. I suggested right.

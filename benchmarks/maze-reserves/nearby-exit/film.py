@@ -40,7 +40,7 @@ def canvas(title, lead, stamp):
     return image, draw
 
 
-def pane(image, d, slot, data, focus, end, *, sides=SIDES):
+def pane(image, d, slot, data, focus, end, *, sides=SIDES, action_label=None):
     _, name, color = sides[slot]
     row, jpeg = data
     pos = row["maze_tiles"].index("@")
@@ -56,7 +56,7 @@ def pane(image, d, slot, data, focus, end, *, sides=SIDES):
     label = f"Floor {hud['floor']}  /  {row['seconds']:.1f} s"
     text(d, x + 638, 266, label, 26, PAPER, False, "rm")
     image.paste(view, (x, 300))
-    label = "Arrived" if done else (key.removeprefix("Arrow") or "Wait")
+    label = "Arrived" if done else (action_label or key.removeprefix("Arrow") or "Wait")
     text(d, x + 22, 728, label, 27, color, True)
     unit = "nutrient" if hud["nutrients"] == 1 else "nutrients"
     text(d, x + 638, 728, f"{hud['battery']} charge   /   {hud['nutrients']} {unit}",
