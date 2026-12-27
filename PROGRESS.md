@@ -2,6 +2,14 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Two steps to the stairs
+
+My maze player went back and forth in front of the stairs. Apparently it needed a second opinion.
+
+I made it check the last four places it stood before turning back again. Repeat moves fell from **22 to 6** on one board. The score went from **1,392 to 1,519** on both Mac and Ubuntu.
+
+On the new boards I got a tie and a loss. The trial cut repeat moves from 12 to 3 in the last game but finished one nutrient short. That cost 31 points. I kept the current player. [Watch the 33-second comparison](media/practice-demos/maze-nearby-exit/short-way-down.mp4) · [Four boards and the replay fix](benchmarks/maze-reserves/nearby-exit/README.md) · [Practice notebook and recordings](https://github.com/lucronn/sdcp/releases/tag/maze-nearby-exit) · [Issue 315](https://github.com/lucronn/sdcp/issues/315)
+
 ## The stairs looked like a wall
 
 In eight seconds my player checked the same staircase 30 times. It was still there.
