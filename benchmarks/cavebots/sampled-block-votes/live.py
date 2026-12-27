@@ -13,16 +13,17 @@ def read(path):
     return json.loads(path.read_bytes())
 
 
-def check(folder, expected, serialize):
+def check(folder, expected, serialize, day, salt, seconds):
     camera = run_path(str(BENCH / "unfamiliar-paddle/camera_replay.py"))
     frames = camera["verified_pictures"](folder, 20, serialize)
     receipt = read(folder / "practice.json")
     turns = [json.loads(line) for line in (folder / "turns.jsonl").read_text().splitlines()]
     assert receipt["notebook_sha256"] == expected
     assert (receipt["game"], receipt["practice_date"], receipt["practice_seed_salt"]) == (
-        "cavebots", "2032-01-14", "cave-vote-january14-v1")
-    assert receipt["game_s"] == 45 and not any(receipt[k] for k in ("dropped", "refused", "agent_errors"))
-    assert list(frames) == list(range(1, 897)) and len(turns) == receipt["steps"] == 224
+        "cavebots", day, salt)
+    assert receipt["game_s"] == seconds and not any(receipt[k] for k in ("dropped", "refused", "agent_errors"))
+    moves = (seconds * 20 - 1) // 4
+    assert list(frames) == list(range(1, moves*4+1)) and len(turns) == receipt["steps"] == moves
     received = []
     for old, new in zip(turns, turns[1:]):
         ack = new["previous"]
@@ -44,12 +45,12 @@ def check(folder, expected, serialize):
     return summary, photos, moves, received
 
 
-def compare(root, kit, trial_study=HERE):
+def compare(root, kit, trial_study=HERE, *, day="2032-01-14", salt="cave-vote-january14-v1", seconds=45):
     sys.path.insert(0, str(kit))
     from kaggle_evaluation.core.relay import Client
     from build import PARENT
     serialize = Client("127.0.0.1").serialize_request
-    a, b = (check(root / ("live-" + role), read(pins / "package.json")["notebook"], serialize)
+    a, b = (check(root / ("live-" + role), read(pins / "package.json")["notebook"], serialize, day, salt, seconds)
             for role, pins in (("parent", PARENT), ("trial", trial_study)))
     assert a[0]["seed"] == b[0]["seed"]
     matched = [sum(x == y for x, y in zip(left, right, strict=True)) for left, right in zip(a[1:], b[1:])]
