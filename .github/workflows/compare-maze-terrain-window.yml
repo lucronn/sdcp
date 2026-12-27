@@ -1,0 +1,73 @@
+name: Measure the five-tile wall check
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'benchmarks/maze-reserves/terrain-window/window.patch'
+      - 'benchmarks/maze-reserves/terrain-window/pair_clocks.py'
+      - 'benchmarks/maze-reserves/terrain-window/trace_window.py'
+      - '.github/workflows/compare-maze-terrain-window.yml'
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      STUDY: benchmarks/maze-reserves/terrain-window
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /benchmarks/**/*.py
+            /benchmarks/submission-output/public-roster/hosted-linux/inputs.json
+            /benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
+            /benchmarks/maze-reserves/common-step/*.json
+            /benchmarks/maze-reserves/terrain-window/*
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install the organizer runtime
+        run: |
+          python -m pip install -r benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
+          if ! pkg-config --exists libjpeg; then sudo apt-get install -y libjpeg-dev; fi
+          python -m playwright install chromium
+          zstd --version
+      - name: Rebuild both notebooks, run both suites and alternate four pairs per camera
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -Bu "$STUDY/pair_clocks.py" "$RUNNER_TEMP/window"
+      - name: Play the first two live practice games
+        run: |
+          cd "$RUNNER_TEMP/window"
+          cp evidence/installed-tests.txt selected-tests.txt
+          cp candidate/installed-tests.txt trial-tests.txt
+          python -Bu "$GITHUB_WORKSPACE/$STUDY/live.py" live --play packages/trial/kit packages/trial/source packages/trial/sdcp-contest.ipynb candidate
+      - name: Compare pictures, counters, moves, windows and decision clocks
+        working-directory: benchmarks/maze-reserves/terrain-window
+        run: |
+          python -B - "$RUNNER_TEMP/window" <<'PY'
+          from pathlib import Path
+          from verify_clocks import verify
+          import json, sys
+          result = verify(Path(sys.argv[1]), "Linux", {})
+          print(json.dumps(result, indent=2))
+          PY
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: terrain-window-linux
+          if-no-files-found: error
+          path: |
+            ${{ runner.temp }}/window/*-tests.txt
+            ${{ runner.temp }}/window/evidence/
+            ${{ runner.temp }}/window/candidate/package.json
+            ${{ runner.temp }}/window/candidate/installed-tests.txt
+            ${{ runner.temp }}/window/live/evidence/summary.json
+            ${{ runner.temp }}/window/live/evidence/*/practice.json
+            ${{ runner.temp }}/window/live/evidence/*/gga_run_details.json
+            ${{ runner.temp }}/window/live/evidence/*/best.jpg
+            ${{ runner.temp }}/window/live/evidence/*/turns.jsonl

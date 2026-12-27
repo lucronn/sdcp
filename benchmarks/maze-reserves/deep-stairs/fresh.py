@@ -14,12 +14,12 @@ DAY = "2035-11-24"
 SALT = "maze-one-pass-2035"
 
 
-def check(root, role, pin):
+def check(root, role, pin, day=DAY, salt=SALT):
     receipt = read(root / "practice.json")
     native, = read(root / "gga_run_details.json")["per_game_results"]
     rows = [json.loads(line) for line in (root / "turns.jsonl").read_text().splitlines()]
     if (receipt["notebook_sha256"] != pin["notebook"] or receipt["source_sha256"] != pin["agent"]
-            or receipt["practice_date"] != DAY or receipt["practice_seed_salt"] != SALT):
+            or receipt["practice_date"] != day or receipt["practice_seed_salt"] != salt):
         raise ValueError(f"Unexpected {role} setup")
     acknowledged = 0
     for before, now in zip(rows, rows[1:]):
@@ -45,9 +45,9 @@ def check(root, role, pin):
                 ledger=sha256((root / "turns.jsonl").read_bytes()).hexdigest()), {r["frame"]: r for r in rows}
 
 
-def compare(root):
-    selected, a = check(root / "selected", "selected", read(PARENT / "package.json"))
-    trial, b = check(root / "trial", "trial", read(HERE / "package.json"))
+def compare(root, *, parent=PARENT, study=HERE, day=DAY, salt=SALT):
+    selected, a = check(root / "selected", "selected", read(parent / "package.json"), day, salt)
+    trial, b = check(root / "trial", "trial", read(study / "package.json"), day, salt)
     common = a.keys() & b.keys()
     fields = dict(pictures=["image_sha256"], actions=["tool", "params"], hud=["hud"],
                   tiles=["maze_tiles", "maze_scene", "terrain_corrections"])
@@ -62,16 +62,16 @@ def compare(root):
                 passed=passed)
 
 
-def play(root, kit, source, book, trial):
+def play(root, kit, source, book, trial, *, parent=PARENT, study=HERE, day=DAY, salt=SALT):
     evidence = root / "evidence"
     evidence.mkdir()
     for role, path in (("selected", book), ("trial", trial / "sdcp-contest.ipynb")):
         command = [sys.executable, "-Bu", source / "practice_notebook.py", path, evidence / role,
-                   "--official", kit, "--games", "blarglike", "--minutes", ".5", "--practice-date", DAY,
-                   "--practice-seed-salt", SALT, "--hash-frames", "--maze-motion"]
+                   "--official", kit, "--games", "blarglike", "--minutes", ".5", "--practice-date", day,
+                   "--practice-seed-salt", salt, "--hash-frames", "--maze-motion"]
         with (root / (role + ".log")).open("x") as log:
             subprocess.run(command, stdout=log, stderr=subprocess.STDOUT, check=True)
-    result = compare(evidence)
+    result = compare(evidence, parent=parent, study=study, day=day, salt=salt)
     (evidence / "summary.json").write_text(json.dumps(result, indent=2) + "\n")
     print(result, flush=True)
 

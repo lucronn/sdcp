@@ -1,0 +1,141 @@
+--- a/agent.py
++++ b/agent.py
+@@ -1955,10 +1955,18 @@
+     def __init__(self, jpeg):
+         self.jpeg = jpeg
+         self.board = None
++        self.window = None
+ 
+     def crop(self, box):
+         if self.board is None:
+-            from jpeg_rows import MazeBoardFilter, read_rgb_source
++            from jpeg_rows import MazeBoardFilter, _maze_strip, read_rgb_source
++            # A second, different suspect in this picture justifies the full board.
++            if self.window is None:
++                strip = _maze_strip(self.jpeg, box)
++                if strip is not None:
++                    self.window = tuple(box), strip
++            if self.window is not None and self.window[0] == tuple(box):
++                return self.window[1].copy()
+             packed = read_rgb_source(self.jpeg, 1600, 1000)
+             if packed is not None:
+                 source = packed.rows(0, 1000)
+@@ -1966,6 +1974,7 @@
+                 with Image.open(BytesIO(self.jpeg)) as image:
+                     source = image.convert('RGB')
+             self.board = source.resize((720, 480), Image.Resampling.BILINEAR, box=MazeBoardFilter.box)
++            self.window = None
+         return self.board.crop(box)
+ 
+ 
+--- a/jpeg_rows.py
++++ b/jpeg_rows.py
+@@ -89,6 +89,12 @@
+         tile.argtypes = [ctypes.c_char_p, ctypes.c_size_t, ctypes.c_uint, ctypes.c_void_p, ctypes.c_size_t]
+         tile.restype = ctypes.c_int
+     decode.maze_tile = tile
++    strip = getattr(library, 'sdcp_maze_strip_v1', None)
++    if strip is not None:
++        strip.argtypes = [ctypes.c_char_p, ctypes.c_size_t, ctypes.c_uint, ctypes.c_uint,
++                          ctypes.c_void_p, ctypes.c_size_t]
++        strip.restype = ctypes.c_int
++    decode.maze_strip = strip
+     thumbnail = getattr(library, 'sdcp_puzzle_thumbnail_v1', None)
+     if thumbnail is not None:
+         thumbnail.argtypes = (ctypes.c_void_p, ctypes.c_size_t) * 4
+@@ -487,6 +493,25 @@
+     tile = ctypes.create_string_buffer(24 * 24 * 3)
+     if decoder.maze_tile(jpeg, len(jpeg), index, tile, len(tile)):
+         return tile.raw
++    return None
++
++
++def _maze_strip(jpeg, box):
++    """Read adjacent tiles from a JPEG already validated by the reduced decoder."""
++    if (not _supported_image(jpeg, 1600, 1000, 1) or not isinstance(box, (tuple, list))
++            or len(box) != 4 or any(type(v) is not int or v % 24 for v in box)):
++        return None
++    left, top, right, bottom = box
++    width = right - left
++    if not (0 <= left < right <= 720 and width <= 120 and 0 <= top < bottom <= 480 and bottom - top == 24):
++        return None
++    reader = _decoder()
++    if reader is None or reader.maze_strip is None:
++        return None
++    start = top // 24 * 30 + left // 24
++    data = ctypes.create_string_buffer(width * 24 * 3)
++    if reader.maze_strip(jpeg, len(jpeg), start, width // 24, data, len(data)):
++        return Image.frombytes('RGB', (width, 24), data.raw)
+     return None
+ 
+ 
+--- a/jpeg_rows.c
++++ b/jpeg_rows.c
+@@ -543,24 +543,28 @@
+     return 1;
+ }
+ 
+-/* The reduced decoder has consumed the complete JPEG before a cell can be
+- * adjudicated. Apply exactly the full board's kernels to its source footprint. */
+-int sdcp_maze_tile_v1(const unsigned char *jpeg, size_t bytes, unsigned index,
+-                      unsigned char *output, size_t capacity) {
+-    enum { SIDE = 24, MAX_SOURCE = 64 };
+-    if (!complete_jpeg(jpeg, bytes) || index >= 600 || !output || capacity != SIDE * SIDE * RGB)
++/* The reduced decoder has already consumed the complete JPEG. Keep both
++ * passes on the full board's sampling grid, including the outer taps. */
++int sdcp_maze_strip_v1(const unsigned char *jpeg, size_t bytes, unsigned index,
++                       unsigned count, unsigned char *output, size_t capacity) {
++    enum { MAX_TILES = 5, MAX_WIDTH = 256, MAX_HEIGHT = 64 };
++    if (!complete_jpeg(jpeg, bytes) || !output || index >= 600 ||
++        !count || count > MAX_TILES || index % COLUMNS + count > COLUMNS ||
++        capacity != count * TILE_W * TILE_W * RGB)
+         return 0;
++    const unsigned columns = count * TILE_W;
+     const double tile = MAZE_H / 22.0;
+     const double left = (MAZE_W - 30 * tile) / 2, top = (MAZE_H - 20 * tile) / 2;
+     struct bilinear_kernel xs[BOARD_W], ys[BOARD_H];
+     if (!bilinear_axis(xs, BOARD_W, MAZE_W, (float)left, (float)(left + 30 * tile)) ||
+         !bilinear_axis(ys, BOARD_H, MAZE_H, (float)top, (float)(top + 20 * tile))) return 0;
+-    struct bilinear_kernel *x = xs + index % 30 * SIDE, *y = ys + index / 30 * SIDE;
+-    unsigned box[4] = {x[0].first, y[0].first, x[SIDE - 1].first + 4, y[SIDE - 1].first + 4};
++    struct bilinear_kernel *x = xs + index % COLUMNS * TILE_W;
++    struct bilinear_kernel *y = ys + index / COLUMNS * TILE_W;
++    unsigned box[4] = {x[0].first, y[0].first, x[columns - 1].first + 4, y[TILE_W - 1].first + 4};
+     const unsigned width = box[2] - box[0], height = box[3] - box[1];
+-    if (!width || !height || width > MAX_SOURCE || height > MAX_SOURCE) return 0;
+-
+-    unsigned char source[MAX_SOURCE * MAX_SOURCE * RGB], rows[MAX_SOURCE * SIDE * RGB];
++    if (!width || !height || width > MAX_WIDTH || height > MAX_HEIGHT) return 0;
++
++    unsigned char source[MAX_HEIGHT * MAX_WIDTH * RGB], rows[MAX_HEIGHT * MAX_TILES * TILE_W * RGB];
+     struct reader *reader = calloc(1, sizeof(*reader));
+     if (!reader) return 0;
+     reader->codec.err = jpeg_std_error(&reader->errors.standard);
+@@ -574,14 +578,17 @@
+     jpeg_destroy_decompress(&reader->codec);
+     free(reader);
+     if (!result) return 0;
+-    for (unsigned i = 0; i < SIDE; ++i) {
+-        x[i].first -= box[0];
+-        y[i].first -= box[1];
+-    }
++    for (unsigned i = 0; i < columns; ++i) x[i].first -= box[0];
++    for (unsigned i = 0; i < TILE_W; ++i) y[i].first -= box[1];
++    const unsigned stride = columns * RGB;
+     for (unsigned i = 0; i < height; ++i)
+-        bilinear_horizontal(source + i * width * RGB, rows + i * SIDE * RGB, x, SIDE);
+-    for (unsigned i = 0; i < SIDE; ++i)
+-        bilinear_vertical(rows + y[i].first * SIDE * RGB, output + i * SIDE * RGB,
+-                          y[i].weight, SIDE * RGB, SIDE);
+-    return 1;
+-}
++        bilinear_horizontal(source + i * width * RGB, rows + i * stride, x, columns);
++    for (unsigned i = 0; i < TILE_W; ++i)
++        bilinear_vertical(rows + y[i].first * stride, output + i * stride, y[i].weight, stride, columns);
++    return 1;
++}
++
++int sdcp_maze_tile_v1(const unsigned char *jpeg, size_t bytes, unsigned index,
++                      unsigned char *output, size_t capacity) {
++    return sdcp_maze_strip_v1(jpeg, bytes, index, 1, output, capacity);
++}
