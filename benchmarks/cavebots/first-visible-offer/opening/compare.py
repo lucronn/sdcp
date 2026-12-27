@@ -30,7 +30,7 @@ def compare(mac_archive, games, source):
         expected = json.loads((HERE / "notebooks.json").read_bytes())
         scores, ledgers = {}, {}
         controls = {"selected": root/"selected", "trial": root/"trial"}
-        original = json.loads((HERE.parent / "mac-april.json").read_bytes())
+        original = json.loads((HERE.parent / "mac-results.json").read_bytes())["april"]
         for name, folder in {**controls, "opening":games/"opening", "later":games/"later"}.items():
             pin = original[name]["notebook"] if name in controls else expected[name]
             rows, result = score(folder, pin, "april")
