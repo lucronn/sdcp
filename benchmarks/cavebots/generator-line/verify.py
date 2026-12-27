@@ -23,7 +23,7 @@ def original(folder, row, filename):
 def verify(folder, pin, case, labels):
     from cave_practice import read_scene, cave_number
     from cave_excavation import applied
-    OLD_CASES[case]=(*CASES[case],600 if case=="full-august" else 90)
+    OLD_CASES[case]=CASES[case]
     rows,summary=score(folder,pin,case)
     legacy=summary.pop("purchases")
     summary["legacy_recognized_purchases"]=len(legacy)
@@ -103,9 +103,19 @@ def qualification(cases):
 
 
 if __name__=="__main__":
-    root,source,pinfile,labelsfile=map(Path,sys.argv[1:])
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    for name in ("root", "source", "pins", "labels"):
+        parser.add_argument(name, type=Path)
+    parser.add_argument("--cases", choices=tuple(CASES), nargs="+", default=list(CASES))
+    args = parser.parse_args()
+    root, source, pinfile, labelsfile = args.root, args.source, args.pins, args.labels
     sys.path.insert(0,str(source))
     pins=json.loads(pinfile.read_bytes())
     labels=json.loads(labelsfile.read_bytes())
-    cases={k:evaluate(root,pins,labels,k) for k in CASES}
-    print(json.dumps(dict(cases=cases,qualification=qualification(cases)),indent=2))
+    cases={k:evaluate(root,pins,labels,k) for k in args.cases}
+    result={"cases": cases}
+    if {"april", "july", "august"} <= cases.keys():
+        result["qualification"] = qualification(cases)
+    print(json.dumps(result, indent=2))

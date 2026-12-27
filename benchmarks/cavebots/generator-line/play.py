@@ -7,15 +7,17 @@ from pathlib import Path
 import sys
 from types import SimpleNamespace
 
-CASES = {"april": ("2032-04-07", "cave-offer-april7-v1"),
-         "july": ("2032-07-23", "cave-price-july23-v1"),
-         "august": ("2032-08-29", "cave-price-aug29-v1"),
-         "full-august": ("2026-08-16", "mine-full-shift-aug16")}
+CASES = {"april": ("2032-04-07", "cave-offer-april7-v1", 90),
+         "july": ("2032-07-23", "cave-price-july23-v1", 90),
+         "august": ("2032-08-29", "cave-price-aug29-v1", 90),
+         "full-august": ("2026-08-16", "mine-full-shift-aug16", 600),
+         "full-september": ("2032-09-19", "cave-full-price-sept19-v1", 600)}
 
 
 def play(source, kit, book, output, case):
     sys.path[:0] = [str(source), str(kit)]
-    minutes = 10 if case=="full-august" else 1.5
+    day, salt, seconds = CASES[case]
+    minutes = seconds / 60
     os.environ.update(GGA_ROOT=str(kit), GGA_HEADLESS="1", GGA_GAMES="cavebots", GGA_MINUTES=str(minutes))
     from cave_practice import read_scene, cave_number
     from PIL import Image
@@ -62,7 +64,6 @@ def play(source, kit, book, output, case):
             purchases.append(pending)
             (output/f"order-{frame}.jpg").write_bytes(pic)
 
-    day,salt = CASES[case]
     practice_notebook.Observations.record = record
     try:
         args=SimpleNamespace(games="cavebots",minutes=minutes,notebook=book,output=output,
