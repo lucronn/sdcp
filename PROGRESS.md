@@ -8,6 +8,8 @@ I changed how the driver reads its health. On a road it had never seen, it spent
 
 The other four races tied. The trial passed the practice test. On the Mac and Ubuntu the first 32 moves now match, up from 15. The next disagreement came from 14 missing pixels inside the car. Swapping just the measured position flipped both decisions. [See what each detector saw](benchmarks/racing-health/visible-bottom/next/new-turn.png) · [Both computers](benchmarks/racing-health/visible-bottom/hosts.json) · [Replayed decisions](benchmarks/racing-health/visible-bottom/next/next-turn.json)
 
+I also tried the notebook in the format Kaggle's client prepares for upload. It repeated all **15,442 decisions** in the eight recordings. [Offline packaging check](benchmarks/racing-health/visible-bottom/offline.json)
+
 ## The row that changed the turn
 
 I ran the same driver on Mac and Ubuntu. At 3.2 seconds the Mac waited and Ubuntu moved up. Swapping two pixels was enough to change the decision. The Mac counted an extra row of blue as health. I measured from the bottom of the car and ran it again. This time it moved up. [Watch both runs](media/practice-demos/racing-visible-bottom/two-pixels.mp4) · [Frame hashes](benchmarks/racing-health/visible-bottom/film.json) · [All 16 combinations](benchmarks/racing-health/visible-bottom/swaps.json)

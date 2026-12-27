@@ -24,6 +24,12 @@ The original practice logs and all-picture checks agreed on every peak. The prac
 
 The three other public games matched on every command, decision picture and score. Blarglike scored 15, Cavebots 29 and Asteroid Capitalist 540. These checks cover 447 decisions per notebook. A separate eight-game replay matched on another 1,192 inputs. [Live controls](results/starters/) · [Mixed replay](mixed.json) · [Reader, 1,016 tests and original experiments](camera.md)
 
+## Offline notebook check
+
+I captured the notebook that Kaggle CLI 2.2.6 prepared for upload using the project's offline check. The 935,972-byte notebook preserved all 31 cells. On Mac, IPython ran those cells in order with the public SDK pointed at a temporary working directory. The entry point built all seven helpers and wrote the expected one-row placeholder. The client's copy replayed **15,442 of 15,442** original decisions across the five trial races and three other games. A hosted Kaggle save is a separate check. [Results by game](offline.json) · [Serializer](../../submission-output/kaggle-save/check_upload.py) · [Output check](../../submission-output/kaggle-save/run_save.py)
+
+To reproduce the replay, pass the trial package hash, release tag and byte count to the serializer's `capture` function with the [private CPU settings](../../submission-output/kaggle-save/stage.py). Save the returned bytes as `upload.ipynb`. Extract each entire paired archive, including the shared pictures. Run [camera_replay.py](../../unfamiliar-paddle/camera_replay.py) with the extracted `trial/GAME` folder, `upload.ipynb`, a fresh output directory, `--official "$KIT"` and `--practice-source "$READER"`. Each comparison must report `matched` with 2,999 controls per race or 149 per other game. Each digest in the report covers successive UTF-8 lines of compact, key-sorted JSON containing the original request hash and the parsed action as a two-element array.
+
 ## Where the computers disagreed
 
 I ran both notebooks again on the Mac for 336 seconds on the known road. I compared each run with the first 1,679 commands from the same notebook on Ubuntu. Both Mac runs had 1,678 subsequent receipts and zero timeouts. The opening pictures at 3.2 seconds matched the ones in the film byte for byte. [Watch the 25-second comparison](../../../media/practice-demos/racing-visible-bottom/two-pixels.mp4) · [Film sources](film.json) · [Mac recording](mac-archive.json) · [Comparison](hosts.json)
