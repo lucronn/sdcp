@@ -65,13 +65,13 @@ def read_road(folder, pictures, run, turns):
     }
 
 
-def audit(folder, run, kit, source):
+def audit(folder, run, kit, source, *, trial_dir=HERE):
     sys.path[:0] = [str(source), str(kit)]
     from kaggle_evaluation.core.relay import Client
     from practice_scores import practice_score
 
     game, role = run["game"], run["role"]
-    package = {"selected": BASE, "trial": HERE}[role]
+    package = {"selected": BASE, "trial": trial_dir}[role]
     notebook = read(package/"package.json")["notebook"]
     camera = run_path(str(BENCH/"unfamiliar-paddle/camera_replay.py"))
     episode, = camera["episodes"](folder)
