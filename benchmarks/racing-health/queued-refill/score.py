@@ -20,7 +20,7 @@ def first_difference(left,right):
     return next((f for f in sorted(left.keys()|right.keys()) if left.get(f)!=right.get(f)),None)
 
 
-def assess(folder,kit,source):
+def assess(folder,kit,source,*,day=DAY,salt=SALT):
     sys.path[:0]=[str(source),str(kit)]
     from agent import track_image
     from race_score import read_race_score,read_racing_line
@@ -28,7 +28,7 @@ def assess(folder,kit,source):
     camera=run_path(str(BENCH/"unfamiliar-paddle/camera_replay.py"))
     practice=read(folder/"practice.json")
     game,=list(camera["episodes"](folder))
-    assert game[0]=="off_line" and practice["practice_seed_salt"]==SALT and practice["practice_date"]==DAY
+    assert game[0]=="off_line" and practice["practice_seed_salt"]==salt and practice["practice_date"]==day
     frames=camera["verified_pictures"](folder,20,partial(Client.serialize_request,None))
     turns=[json.loads(row) for row in (folder/"turns.jsonl").read_bytes().splitlines()]
     inputs={row["frame"]:[row["tool"],row["params"]] for row in turns}
@@ -51,7 +51,8 @@ def assess(folder,kit,source):
             "receipts":sum(r["previous"].get("ok") is True for r in turns),"dropped":practice["dropped"],
             "refused":practice["refused"],"agent_errors":practice["agent_errors"],
             "score":pictured,"crash_scores":practice["racing"]["completed_scores"],"stripe":dict(totals),
-            "opening":practice["racing_opening"]["layout_sha256"], "course":read(folder/"layout.json"),
+            "opening":practice["racing_opening"]["layout_sha256"],
+            "course":read(folder/"layout.json") if (folder/"layout.json").is_file() else practice.get("practice_racing_layout"),
             "raw":practice["raw_score"],"organizer_output":practice["gateway_row"]}
     return report,{f:r["jpeg"] for f,r in frames.items()},inputs,stripe
 
