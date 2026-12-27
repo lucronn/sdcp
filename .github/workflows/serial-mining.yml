@@ -6,7 +6,7 @@ on:
         description: Cavebots comparison
         type: choice
         default: scouting
-        options: [scouting, sampled-votes, purchase-rows, nearby-dig]
+        options: [scouting, sampled-votes, purchase-rows, nearby-dig, visible-offer]
   release:
     types: [published]
 
@@ -59,6 +59,7 @@ jobs:
           sparse-checkout: |
             /benchmarks/**/*.py
             /benchmarks/cavebots/sampled-block-votes/
+            /benchmarks/cavebots/first-visible-offer/
             /benchmarks/cavebots/scouting-order/**/archives.json
             /benchmarks/flapping-gaps/**/retry-outcome/package.json
             /benchmarks/submission-output/public-roster/hosted-linux/inputs.json
@@ -76,12 +77,16 @@ jobs:
           PYTHONDONTWRITEBYTECODE: '1'
           COMPARISON: ${{ inputs.comparison }}
         run: |
+          if [ "$COMPARISON" = visible-offer ]; then
+            python -u benchmarks/cavebots/first-visible-offer/native.py "$RUNNER_TEMP/cave-votes"
+            exit
+          fi
           args=()
           if [ "$COMPARISON" = purchase-rows ]; then args+=(--purchase); fi
           if [ "$COMPARISON" = nearby-dig ]; then args+=(--nearby); fi
           python -u benchmarks/cavebots/sampled-block-votes/native.py "$RUNNER_TEMP/cave-votes" "${args[@]}"
       - uses: actions/upload-artifact@v6
-        if: always()
+        if: always() && inputs.comparison != 'visible-offer'
         with:
           name: ${{ inputs.comparison == 'nearby-dig' && 'cave-nearby-results' || inputs.comparison == 'purchase-rows' && 'cave-purchase-results' || 'cave-block-votes' }}
           compression-level: 0
@@ -90,6 +95,21 @@ jobs:
             ${{ runner.temp }}/cave-votes/cave-votes-ubuntu.tar.gz
             ${{ runner.temp }}/cave-votes/ubuntu-purchase-receipts.tar.gz
             ${{ runner.temp }}/cave-votes/trial/installed-tests.txt
+      - uses: actions/upload-artifact@v6
+        if: always() && inputs.comparison == 'visible-offer'
+        with:
+          name: cave-visible-offer-results
+          path: |
+            ${{ runner.temp }}/cave-votes/*.json
+            ${{ runner.temp }}/cave-votes/trial/installed-tests.txt
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@v6
+        if: always() && inputs.comparison == 'visible-offer'
+        with:
+          name: cave-visible-offer-games
+          compression-level: 0
+          path: ${{ runner.temp }}/cave-votes/*-games.tar.zst
+          if-no-files-found: warn
       - uses: actions/upload-artifact@v6
         if: always() && inputs.comparison == 'purchase-rows'
         with:
