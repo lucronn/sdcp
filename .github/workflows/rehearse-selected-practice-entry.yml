@@ -7,6 +7,7 @@ on:
       - '.github/workflows/rehearse-selected-practice-entry.yml'
       - 'benchmarks/submission-output/sync_notebook.py'
       - 'benchmarks/submission-output/test_sync_notebook.py'
+      - 'benchmarks/submission-output/selected-notebook/report.py'
 permissions:
   contents: read
 jobs:
@@ -18,6 +19,7 @@ jobs:
         with:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
+            /benchmarks/**/package.json
             /benchmarks/submission-output/sync_notebook.py
             /benchmarks/submission-output/test_sync_notebook.py
             /benchmarks/submission-output/submission_output.py
@@ -41,7 +43,25 @@ jobs:
           python benchmarks/submission-output/sync_notebook.py "$out" --check
           tag=$(jq -er .release "$out/selection.json")
           source=$(gh release view "$tag" --json assets --jq '.assets[] | select(.name == "practice-source.tar.gz") | .digest')
-          jq --arg source "${source#sha256:}" '. + {source: $source}' "$out/selection.json" > "$out/release.json"
+          python - "$out" "${source#sha256:}" <<'PY'
+          import json, sys
+          from pathlib import Path
+
+          out = Path(sys.argv[1])
+          release = json.loads((out / "selection.json").read_bytes())
+          release["source"] = sys.argv[2]
+          packages = (json.loads(path.read_bytes()) for path in Path("benchmarks").rglob("package.json"))
+          matches = {
+              tuple(sorted(package["native_helpers"]))
+              for package in packages
+              if isinstance(package, dict) and package.get("notebook") == release["notebook"]
+              and package.get("source") == release["source"] and package.get("native_helpers")
+          }
+          if len(matches) != 1:
+              raise ValueError("Expected one helper list for the selected notebook and source")
+          release["native_helpers"] = matches.pop()
+          (out / "release.json").write_text(json.dumps(release, indent=2) + "\n")
+          PY
           python benchmarks/submission-output/public-roster/hosted-linux/prepare.py "$out/stage" --release-file "$out/release.json"
           cmp "$out/runs/verified-notebooks/current.ipynb" "$out/stage/rebuilt.ipynb"
       - name: Install the practice runtime and test both notebook save layouts
@@ -52,7 +72,9 @@ jobs:
           out="$RUNNER_TEMP/contest"
           sudo install -d -o "$(id -u)" -g "$(id -g)" /kaggle
           sudo install -m 0444 "$out/runs/verified-notebooks/current.ipynb" /entry.ipynb
-          python benchmarks/four-color-memory/sequences/save_layouts.py "$out/stage" "$out/saves" --notebook-sha256 "$(jq -er .notebook "$out/release.json")"
+          mapfile -t helpers < <(jq -er '.native_helpers[]' "$out/release.json")
+          python benchmarks/four-color-memory/sequences/save_layouts.py "$out/stage" "$out/saves" \
+            --notebook-sha256 "$(jq -er .notebook "$out/release.json")" --expected-helpers "${helpers[@]}"
       - name: Play four 30-second public games with one notebook participant
         run: |
           out="$RUNNER_TEMP/contest"

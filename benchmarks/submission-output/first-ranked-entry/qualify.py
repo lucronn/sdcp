@@ -72,9 +72,9 @@ def rehearse_request(api, kernel, version, digest):
             "version": version, "description": description}, command
 
 
-def qualify(api, bundle):
-    pin = read(SAVES / "packed-native/selection.json")
-    expected = read(SAVES / "packed-native/hosted.json")
+def qualify(api, bundle, evidence=SAVES / "packed-native"):
+    pin = read(evidence / "selection.json")
+    expected = read(evidence / "hosted.json")
     selected = selected_release(include_source=True)
     owner = api.get_config_value(api.CONFIG_NAME_USER)
     kernel = verify_selection(bundle, selected, pin, owner)
@@ -101,12 +101,14 @@ def qualify(api, bundle):
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("bundle", type=Path, help="Local staging directory for the selected private Kaggle version")
+    cli.add_argument("--evidence", type=Path, default=SAVES / "packed-native",
+                     help="Directory with the selected release's selection.json and hosted.json")
     cli.add_argument("--report", type=Path, help="Write the account-redacted result as JSON")
     cli.add_argument("--print-command", action="store_true", help="Print the private submission command locally")
     args = cli.parse_args()
     api = KaggleApi()
     api.authenticate()
-    report, command = qualify(api, args.bundle)
+    report, command = qualify(api, args.bundle, args.evidence)
     serialized = json.dumps(report, indent=2) + "\n"
     if args.report:
         public = {key: value for key, value in report.items()

@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The notebook Kaggle sent back
+
+I saved the racing update privately on Kaggle, downloaded it again and replayed **15,442 decisions**. Every move matched. It also kept both level-30 Color Hunter wins in the earlier recordings. I selected that notebook for the contest. [Download it](https://github.com/lucronn/sdcp/releases/download/visible-racing-bottom/sdcp-contest.ipynb) · [Kaggle receipt](benchmarks/racing-health/visible-bottom/hosted.json) · [Replay by game](benchmarks/racing-health/visible-bottom/returned-replay.json) · [Earlier wins](benchmarks/racing-health/visible-bottom/color-check.json) · [Release checks](benchmarks/racing-health/visible-bottom/README.md#the-notebook-kaggle-sent-back)
+
 ## Three frames and one point
 
 I changed how the driver reads its health. On a road it had never seen, it spent an extra **0.15 seconds** on the green line. Both cars hit the same obstacle at the same time. The old one scored 2,226. The new one scored **2,227**. I checked 119,960 pictures to find that point. [Watch the 19-second race](media/practice-demos/racing-visible-bottom/one-point.mp4) · [Frames and scores](benchmarks/racing-health/visible-bottom/one-point.json) · [Both finish screens](benchmarks/racing-health/visible-bottom/README.md) · [Five paired races](benchmarks/racing-health/visible-bottom/results/qualification.json)

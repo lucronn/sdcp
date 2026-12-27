@@ -1,6 +1,6 @@
 # Three frames and one point
 
-I changed where the driver measures the blue health bar on a damaged car. On one of three unseen roads it scored **2,227 instead of 2,226**. All four other pairs tied. Both notebooks crashed at the same times. The trial passed the registered practice test and qualifies for the separate release checks. The current selection is [faint-piece-colors](https://github.com/lucronn/sdcp/releases/tag/faint-piece-colors). [Watch the 19-second race comparison](../../../media/practice-demos/racing-visible-bottom/one-point.mp4) · [Recording measurements](one-point.json) · [Test registered before play](protocol.md) · [Decision](results/qualification.json)
+I changed where the driver measures the blue health bar on a damaged car. On one of three unseen roads it scored **2,227 instead of 2,226**. All four other pairs tied. Both notebooks crashed at the same times. The trial passed the registered practice test and the private save check. I selected [visible-racing-bottom](https://github.com/lucronn/sdcp/releases/tag/visible-racing-bottom) for the contest. [Watch the 19-second race comparison](../../../media/practice-demos/racing-visible-bottom/one-point.mp4) · [Recording measurements](one-point.json) · [Test registered before play](protocol.md) · [Decision](results/qualification.json)
 
 | Original at 381.15 seconds | Trial at 381.15 seconds |
 | --- | --- |
@@ -10,7 +10,7 @@ On road A the first 385 commands matched. At 77.20 seconds both drivers saw 453 
 
 ## Five pairs on Ubuntu
 
-Each pair shows the selected notebook first and the trial second. Points are the best visible score in ten minutes of public SDK practice. Green frames count the whole recording, including restarts. Each game supplied 2,999 decisions and 11,996 pictures. Roads A, B and C were new to this test.
+Each pair shows the previous release first and the newly selected trial second. Points are the best visible score in ten minutes of public SDK practice. Green frames count the whole recording, including restarts. Each game supplied 2,999 decisions and 11,996 pictures. Roads A, B and C were new to this test.
 
 | Course | Peak points | Green frames | Crashes | Different commands |
 | --- | ---: | ---: | ---: | ---: |
@@ -20,13 +20,26 @@ Each pair shows the selected notebook first and the trial second. Points are the
 | [B · 994059351](results/b/stripe-difference.json) | 3,090 / 3,090 | 11,459 / 11,459 | 1 / 1 | 2 |
 | [C · 4198654861](results/c/stripe-difference.json) | 2,766 / 2,766 | 11,363 / 11,363 | 1 / 1 | 0 |
 
-The original practice logs and all-picture checks agreed on every peak. The practice reader checked 14 extra pictures between decisions. The native runner recorded all 29,990 replies, 29,980 subsequent receipts and zero input timeouts. Each notebook replayed every command from its own recordings. All 119,960 pictures passed the archive checks. [First attempts](https://github.com/lucronn/sdcp/actions/runs/52076169375) · [Recordings and exact notebooks](https://github.com/lucronn/sdcp/releases/tag/visible-racing-bottom) · [Selection code](verify.py)
+The original practice logs and all-picture checks agreed on every peak. The practice reader checked 14 extra pictures between decisions. The native runner recorded all 29,990 replies, 29,980 subsequent receipts and zero input timeouts. Each notebook replayed every command from its own recordings. All 119,960 pictures passed the archive checks. [First attempts](https://github.com/lucronn/sdcp/actions/runs/52076169375) · [Recordings and selected notebook](https://github.com/lucronn/sdcp/releases/tag/visible-racing-bottom) · [Selection code](verify.py)
 
 The three other public games matched on every command, decision picture and score. Blarglike scored 15, Cavebots 29 and Asteroid Capitalist 540. These checks cover 447 decisions per notebook. A separate eight-game replay matched on another 1,192 inputs. [Live controls](results/starters/) · [Mixed replay](mixed.json) · [Reader, 1,016 tests and original experiments](camera.md)
 
+## The notebook Kaggle sent back
+
+Kaggle completed private version 1 on CPU with Internet disabled. I compared all 31 source cells and checked the seven compiled libraries. The saved file contained the expected placeholder row. I replayed the actual download on the Mac. It reproduced all 14,995 racing commands and 447 commands from the other games. The selected release also matched all 298 commands from the two earlier Color Hunter wins. [Public selection](selection.json) · [Kaggle receipt](hosted.json) · [Returned notebook replay](returned-replay.json) · [Two color games](color-check.json)
+
+The development player contains separate work on other games. I applied the same racing change there, ran 998 tests and reproduced the same 15,442 commands. The public release comes from the 1,016-test package used in the paired races. [Development build](development.json) · [Development replay](development-replay.json) · [Published package](package.json) · [Release issue](https://github.com/lucronn/sdcp/issues/310)
+
+To verify the returned copy using the public download, set `BOOK` to the selected notebook and use the [reader and kit below](#reproduce-the-checks). The reconstruction must match Kaggle’s returned byte count and SHA-256 before play. The command downloads the eight paired archives, validates all original requests, starts a fresh local SDK participant per game and checks every action and the combined digests. [Replay code](replay_release.py)
+
+```sh
+python3 -B replay_release.py "$BOOK" "$READER" "$KIT" --restore > returned-check.json
+cmp returned-replay.json returned-check.json
+```
+
 ## Offline notebook check
 
-I captured the notebook that Kaggle CLI 2.2.6 prepared for upload using the project's offline check. The 935,972-byte notebook preserved all 31 cells. On Mac, IPython ran those cells in order with the public SDK pointed at a temporary working directory. The entry point built all seven helpers and wrote the expected one-row placeholder. The client's copy replayed **15,442 of 15,442** original decisions across the five trial races and three other games. A hosted Kaggle save is a separate check. [Results by game](offline.json) · [Serializer](../../submission-output/kaggle-save/check_upload.py) · [Output check](../../submission-output/kaggle-save/run_save.py)
+I captured the notebook that Kaggle CLI 2.2.6 prepared for upload using the project's offline check. The 935,972-byte notebook preserved all 31 cells. On Mac, IPython ran those cells in order with the public SDK pointed at a temporary working directory. The entry point built all seven helpers and wrote the expected one-row placeholder. The client's copy replayed **15,442 of 15,442** original decisions across the five trial races and three other games. [Results by game](offline.json) · [Serializer](../../submission-output/kaggle-save/check_upload.py) · [Output check](../../submission-output/kaggle-save/run_save.py)
 
 To reproduce the replay, pass the trial package hash, release tag and byte count to the serializer's `capture` function with the [private CPU settings](../../submission-output/kaggle-save/stage.py). Save the returned bytes as `upload.ipynb`. Extract each entire paired archive, including the shared pictures. Run [camera_replay.py](../../unfamiliar-paddle/camera_replay.py) with the extracted `trial/GAME` folder, `upload.ipynb`, a fresh output directory, `--official "$KIT"` and `--practice-source "$READER"`. Each comparison must report `matched` with 2,999 controls per race or 149 per other game. Each digest in the report covers successive UTF-8 lines of compact, key-sorted JSON containing the original request hash and the parsed action as a two-element array.
 
@@ -36,10 +49,10 @@ I ran both notebooks again on the Mac for 336 seconds on the known road. I compa
 
 | Same notebook on two computers | First disagreement | Matching commands | Matching score readings | Mac peak |
 | --- | ---: | ---: | ---: | ---: |
-| Selected | 3.20 s, command 16 | 1,221 | 159 | 1,900 |
+| Previous release | 3.20 s, command 16 | 1,221 | 159 | 1,900 |
 | Trial | 6.60 s, command 33 | 1,281 | 93 | 1,902 |
 
-The trial kept both computers steering together for 32 commands, up from 15. They agreed 60 more times in total. Matching the exact score at the same instant became less frequent. On Ubuntu both drivers reached 1,908 and crashed at 335.30 seconds. The score reader left the crash card blank in both logs. The [original card](results/crash/frame-6706.jpg) shows 1,908 and has the same hash in both recordings. All 28 extra green frames came after the restart, when the trial reached 1,478 and the selected driver reached 1,469 in the last picture. [Turn by turn](results/crash/stripe-difference.json)
+The trial kept both computers steering together for 32 commands, up from 15. They agreed 60 more times in total. Matching the exact score at the same instant became less frequent. On Ubuntu both drivers reached 1,908 and crashed at 335.30 seconds. The score reader left the crash card blank in both logs. The [original card](results/crash/frame-6706.jpg) shows 1,908 and has the same hash in both recordings. All 28 extra green frames came after the restart, when the trial reached 1,478 and the previous driver reached 1,469 in the last picture. [Turn by turn](results/crash/stripe-difference.json)
 
 ## What happened at 6.60 seconds
 
@@ -53,7 +66,7 @@ Across six earlier recordings the rule accepted 3,196 of 17,649 detections, move
 
 ## Reproduce the checks
 
-Use the [trial build instructions](camera.md#repeat-the-measurements), the [common practice reader](../stripe-followup/finish.md#reproduce-the-check) and the public organizer kit. Set `READER` to the patched practice source, `KIT` to the organizer kit and `SELECTED` to the installed selected package. Set `MAC` to the directory containing the two folders extracted from [mac-openings.tar.gz](https://github.com/lucronn/sdcp/releases/download/visible-racing-bottom/mac-openings.tar.gz). Each Mac folder includes the complete command log, peak picture and first 60 decision pictures. The Ubuntu archives include every supplied camera picture. Run these commands here with Python 3.12 and FFmpeg available.
+Use the [trial build instructions](camera.md#repeat-the-measurements), the [common practice reader](../stripe-followup/finish.md#reproduce-the-check) and the public organizer kit. Set `READER` to the patched practice source, `KIT` to the organizer kit and `SELECTED` to the installed previous package, faint-piece-colors. Set `MAC` to the directory containing the two folders extracted from [mac-openings.tar.gz](https://github.com/lucronn/sdcp/releases/download/visible-racing-bottom/mac-openings.tar.gz). Each Mac folder includes the complete command log, peak picture and first 60 decision pictures. The Ubuntu archives include every supplied camera picture. Run these commands here with Python 3.12 and FFmpeg available.
 
 ```sh
 python3 -B verify.py results --recheck "$READER" "$KIT"

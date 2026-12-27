@@ -14,7 +14,7 @@ def read(path):
     return json.loads(path.read_bytes())
 
 
-def summarize(circuit, identity, saves=None):
+def summarize(circuit, identity, saves=None, expected_helpers=None):
     receipt = read(circuit / "practice.json")
     details = read(circuit / "gga_run_details.json")
     actual = read(circuit / "notebook/listening.json")
@@ -82,10 +82,14 @@ def summarize(circuit, identity, saves=None):
                 entry["sdk_path"] == original[layout]["sdk"]
                 and saved["rows"] == original[layout]["rows"]
             )
-            assert (
-                entry["cells"] == original[layout]["cells"]
-                and len(entry["compiled_helpers"]) == 6
-            )
+            assert entry["cells"] == original[layout]["cells"]
+            helpers = entry["compiled_helpers"]
+            if expected_helpers is None:
+                # The original six-library records predate the package manifest.
+                assert len(set(helpers)) == len(helpers) == 6
+            else:
+                assert helpers == original[layout]["compiled_helpers"]
+                assert sorted(helpers) == sorted(expected_helpers)
             report["saves"][layout] = original[layout]
     return report
 
@@ -101,7 +105,8 @@ if __name__ == "__main__":
         help="Compare the recomputed report to a saved measurement",
     )
     args = cli.parse_args()
-    report = summarize(args.circuit, read(args.selection)["notebook"], args.saves)
+    selection = read(args.selection)
+    report = summarize(args.circuit, selection["notebook"], args.saves, selection.get("native_helpers"))
     if args.check:
         assert report == read(args.check)
     print(json.dumps(report, indent=2, allow_nan=False))
