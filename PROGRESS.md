@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Why the miners chose different robots
+
+Both Cavebots players dug the same iron and had exactly the same resources. The nearby block looked different in their pictures. One player read a bonus and went three blocks north for a patrol robot. The other read the words “Contains Patrol bot” beside the iron and took the one-block trip. I replayed all **898 moves** from the two April games. [Watch the two choices](media/practice-demos/cave-purchase-opening/the-next-robot.mp4) · [Pictures and decisions](benchmarks/cavebots/first-visible-offer/opening/)
+
 ## Buying the same generator
 
 At **16.0 seconds**, both Cavebots players could see a generator for sale. Both had the stone. The selected player waited three more turns. The trial checked the same offer in two pictures and pressed Q. Its stone counter dropped from eight to two at **16.4 seconds**. The selected player's payment appeared at **17.0**. Each finished this 30-second game with 11 excavations and one building. [Watch the two purchases](media/practice-demos/cave-first-offer/buying-the-generator.mp4) · [Original decision and payment frames](benchmarks/cavebots/first-visible-offer/)

@@ -1,0 +1,3 @@
+# June holdout
+
+Before the April comparison is scored, reserve a new 90-second game with organizer date 2032-06-19 and salt `cave-purchase-june19-v1`. Select the opening-only or later-only research notebook with the most photographed April buildings, breaking ties by number of confirmed excavations, longest continuous battle, then the later-only rule. Play it and the selected practice notebook independently on the same June map. Require 449 valid scheduled decisions each and a confirmed payment for every Q. Compare first differing control and image, payments, excavations, battle and the organizer's score. Equal outcomes are reported as a tie. A single fresh map cannot justify promotion.
