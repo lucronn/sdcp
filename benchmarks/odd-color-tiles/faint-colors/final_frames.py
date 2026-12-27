@@ -41,7 +41,10 @@ def render(roots,results,dest):
                 canvas.paste(board,(x+322,y+35))
                 if card["outcomes"].get("changed final level without a board"):
                     # This white play area contains the game's own final message.
-                    body=(max(0,w//2-292),82,min(w,w//2+292),min(hgt,192))
+                    top=82
+                    band=image.crop((0,top,w,min(hgt,192))).convert("L")
+                    l,t,r,b=band.point(lambda value:255 if value<125 else 0).getbbox()
+                    body=(max(0,l-8),top+t-4,min(w,r+30),min(hgt,top+b+4))
                     snippet=ImageOps.contain(image.crop(body),(308,68),Image.Resampling.LANCZOS)
                     canvas.paste(snippet,(x,y+109))
                 else:

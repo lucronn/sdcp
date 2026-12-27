@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Two levels of red
+
+On a fresh Color Hunter board, three circles had red at **168 out of 255**. The fourth had **166**. The selected notebook waited at level 29. The new one checked five places on each circle twice, clicked, and reached **“You win!!!” at 17.6 seconds**. Mac and Ubuntu both reproduced it with all three lives. Both notebooks won the other fresh board. [Watch the 16-second comparison](media/practice-demos/odd-color-tiles/two-levels-of-red.mp4) · [Twelve final screens](benchmarks/odd-color-tiles/faint-colors/final-screens.png) · [Exact samples and click](benchmarks/odd-color-tiles/faint-colors/film.json)
+
+My first test counted changes from one playable board to another. Winning removes the board altogether, so that count tied. I kept the result and registered two new courses that count the game's win screen directly. The candidate matched all **596 public-game controls** and both earlier square-game replays. [Original selection result](benchmarks/odd-color-tiles/faint-colors/qualification.json) · [Fresh win-screen test](benchmarks/odd-color-tiles/faint-colors/win-check/protocol.md) · [Practice notebook and original camera records](https://github.com/lucronn/sdcp/releases/tag/faint-piece-colors)
+
 ## Reading the Play button
 
 On two fresh Ubuntu boards the previous player spent all 30 seconds at the menu. The revision read the label inside the button, reached the first grid in **0.90 and 0.85 seconds**, and picked **23 correct tiles on each board**. All three lives were still visible at the end. On Mac both versions reached round 25. [Watch the 17-second comparison](media/practice-demos/odd-color-tiles/reading-the-play-button.mp4) · [All eight final screens](benchmarks/odd-color-tiles/opening-label/final-screens.png) · [Every Ubuntu click](benchmarks/odd-color-tiles/opening-label/ubuntu-results.json)
