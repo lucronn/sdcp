@@ -33,6 +33,31 @@ Kaggle completed private version 1 on CPU with Internet disabled. I compared all
 | [Five and six rings on both hosts](returned-controls.json) | 1,846 |
 | [The six new trials](results.json) | 1,124 |
 
+## The selected notebook in four public games
+
+I ran Kaggle’s returned copy on the Mac and the public download on Ubuntu. Each participant played a 30-second round of each starter game in sequence. I used the same date and seed as the [previous release](../../racing-health/visible-bottom/entry-archives.json) and compared pictures, commands, delivery records and pictured results separately on each host. The Ubuntu workflow also installed the public download from the registry. It verified the organizer’s 102 files and built all seven native libraries in both supported save layouts. [Ubuntu workflow](https://github.com/lucronn/sdcp/actions/runs/52086339106) · [Mac recording](mac-archive.json) · [Ubuntu recording](entry-archive.json) · [Results and timings](entry.json)
+
+All 596 scheduled decisions arrived on each host. All 592 decisions with a subsequent observation on each host had a valid receipt. There were zero input timeouts. All 1,192 decision pictures and commands matched the corresponding practice run from the previous release on the same platform.
+
+| Game | Mac | Ubuntu |
+| --- | ---: | ---: |
+| Off Line | 168 points | 168 points |
+| Blarglike | 9 points | 9 points |
+| Cavebots | At least 29 seconds | At least 29 seconds |
+| Asteroid Capitalist | 590 game dollars | 570 game dollars |
+
+The first racing reply arrived sooner in these runs. The median across the 149 replies moved in opposite directions on the two machines. Each time covers request preparation through the reply. I was running additional checks on the Mac during play. These figures describe one round per build per host. The [repeated startup study](../../racing-health/diagonal-tables/README.md) measures launch time and first replies separately.
+
+| Racing reply | Previous Mac | Current Mac | Previous Ubuntu | Current Ubuntu |
+| --- | ---: | ---: | ---: | ---: |
+| First | 11.40 ms | 6.49 ms | 30.13 ms | 9.50 ms |
+| Median | 3.01 ms | 4.12 ms | 6.30 ms | 5.35 ms |
+| 95th percentile | 6.98 ms | 9.53 ms | 7.29 ms | 6.21 ms |
+
+I verified the selected notebook against Kaggle again and rehearsed the official client request for version 1 and `submission.parquet`. The rehearsal intercepted the request locally before sending. [Rehearsal receipt](handoff.json)
+
+Run `python3 -B entry.py records > entry-check.json` and `cmp entry.json entry-check.json` to repeat the comparison. The verifier downloads any missing archives and checks their hashes before reading the turns.
+
 ## Reproduce the checks
 
 Use Python 3.12 with the [practice dependencies](../../submission-output/public-roster/owned-reader/arm-linux/requirements.txt). From this directory, set `KIT` to the [pinned organizer kit](../../submission-output/public-roster/hosted-linux/inputs.json), `ORIGINAL` to the earlier [contest notebook](https://github.com/lucronn/sdcp/releases/download/visible-racing-bottom/sdcp-contest.ipynb), and `READER` to the directory extracted from its [source archive](https://github.com/lucronn/sdcp/releases/download/visible-racing-bottom/practice-source.tar.gz). The following checks restore the private download from the release and require its byte count and digest to agree with the captured version. The independent scorer verifies all pictures and replies against the [archives](archives.json).
