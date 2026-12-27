@@ -1,0 +1,58 @@
+--- a/agent.py
++++ b/agent.py
+@@ -1801,8 +1801,9 @@
+         self.native_frame = None
+         self.maze_filter = None
+         self.small_filter = None
+         self.last_exit = None
++        self.full_exit = None
+         self.terrain_view = None
+         self.terrain = MazeTerrain()
+         self.stripes = ()
+         self.prior_rgb = None
+@@ -2004,24 +2005,31 @@
+         if original is not None:
+             exact = rgb_coverage(reader[1], original, 24, 24, 1, 1, b'1', dungeon_mask_bytes(), 6, ())
+             if dungeon_classes(exact) == ['>']:
+                 cells[previous_exit] = '>'
++                # Reading a late JPEG row twice can cost more than a full pass.
++                if previous_exit >= DUNGEON_WIDTH * DUNGEON_HEIGHT // 2:
++                    readings.full_exit = (hud['floor'], previous_exit)
+     if cells.count('>') != 1:
+         return None
+     readings.last_exit = cells.index('>')
+     readings.hud, readings.hud_pixels = hud.copy(), evidence
+     readings.terrain_view = (1600, 1000), NativeMazePatch(jpeg)
+     return cells, hud
++
++
+ def dungeon_scene(jpeg, readings=None):
+-    if readings is not None:
++    if readings is not None and readings.full_exit is None:
+         reduced = reduced_dungeon_scene(jpeg, readings)
+         if reduced is not None:
+             return reduced
+     with Image.open(BytesIO(jpeg)) as source:
+         image = source if source.mode == 'RGB' else source.convert('RGB')
+         w, h = image.size
+         if readings is not None:
+             readings.terrain_view = None
++            if (w, h) != (1600, 1000):
++                readings.full_exit = None
+         # Keep the source RGB history under 7.5 MB for each navigator.
+         if w * h > 2_500_000:
+             readings = None
+         # The board has one tile of vertical margin on each side for the HUD.
+@@ -2049,8 +2057,12 @@
+     levels = readings.read_tiles(board) if readings is not None else dungeon_tile_levels(board)
+     cells = dungeon_classes(levels)
+     if readings is not None:
+         readings.last_exit = cells.index('>') if hud and cells.count('>') == cells.count('@') == 1 else None
++        if readings.full_exit is not None and (
++                packed is None or readings.full_exit != (hud.get('floor'), readings.last_exit)
++                or hud['battery'] <= 0 or hud['nutrients'] <= 0):
++            readings.full_exit = None
+     return cells, hud
+
+
+ def dungeon_classes(levels):

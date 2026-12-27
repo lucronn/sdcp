@@ -1,0 +1,185 @@
+--- a/agent.py
++++ b/agent.py
+@@ -23,7 +23,8 @@
+ from group_puzzle import GroupPuzzle, group_removal_rule
+ from tile_toggle import TogglePuzzle, toggle_goal
+ from grid_routes import corridor_prefix, first_contacts, grid_routes
+-from mask_windows import footprint_route, footprint_rows, native_supported_pixels, shield_centers, supported_pixels, trace_components
++from mask_windows import (counter_ink, footprint_route, footprint_rows, native_supported_pixels,
++                          shield_centers, supported_pixels, trace_components)
+ from merge_board import merge_direction, slide_groups
+
+ from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
+@@ -1583,23 +1584,31 @@
+         return None
+     value = 0
+     for box in boxes:
+-        glyph = mask.crop(box)
+-        reader = dungeon_digit if glyph.width * glyph.height <= 1024 else dungeon_digit.__wrapped__
+-        digit = reader(glyph.size, glyph.tobytes())
++        if isinstance(mask, dict):
++            left, top, right, bottom = box
++            size, ink = (right - left, bottom - top), mask[box]
++        else:
++            glyph = mask.crop(box)
++            size, ink = glyph.size, glyph.tobytes()
++        reader = dungeon_digit if len(ink) <= 1024 else dungeon_digit.__wrapped__
++        digit = reader(size, ink)
+         if digit is None:
+             return None
+         value = value * 10 + digit
+     return value
+
+
+-def dungeon_hud(panel):
+-    mask = channel_mask(panel.convert('L'), track_threshold(99))
+-    spans = re.finditer(rb'\x01+', bytes(mask.getprojection()[0]))
+-    boxes = []
+-    for span in spans:
+-        x, end = span.span()
+-        _, y, _, bottom = mask.crop((x, 0, end, mask.height)).getbbox()
+-        boxes.append((x, y, end, bottom))
++def dungeon_hud(panel, pixels=None):
++    mask = counter_ink(pixels, *panel.size) if pixels is not None and panel.mode == 'RGB' else None
++    if mask is None:
++        mask = channel_mask(panel.convert('L'), track_threshold(99))
++        boxes = []
++        for span in re.finditer(rb'\x01+', bytes(mask.getprojection()[0])):
++            x, end = span.span()
++            _, y, _, bottom = mask.crop((x, 0, end, mask.height)).getbbox()
++            boxes.append((x, y, end, bottom))
++    else:
++        boxes = mask.keys()
+     if not boxes:
+         return {}
+     height = max(b - t for _, t, _, b in boxes)
+@@ -1876,7 +1885,7 @@
+     def read_hud(self, panel):
+         pixels = panel.size, panel.tobytes()
+         if pixels != self.hud_pixels:
+-            self.hud = dungeon_hud(panel)
++            self.hud = dungeon_hud(panel, pixels[1])
+             self.hud_pixels = pixels
+         return self.hud.copy()
+
+@@ -1983,7 +1992,7 @@
+     if panel is None:
+         return None
+     evidence = panel.size, panel.tobytes()
+-    hud = previous.copy() if evidence == readings.hud_pixels else dungeon_hud(panel)
++    hud = previous.copy() if evidence == readings.hud_pixels else dungeon_hud(panel, evidence[1])
+     if not hud or hud['floor'] != previous['floor'] or hud['battery'] <= 0 or hud['nutrients'] <= 0:
+         return None
+     # The header chose a route. Only a complete JPEG can supply an observation.
+--- a/mask_windows.c
++++ b/mask_windows.c
+@@ -4,6 +4,62 @@
+ #include <stdint.h>
+ #include <stddef.h>
+ #include <string.h>
++
++/* Threshold one RGB strip, then pack the tight crops of occupied column runs.
++   The crops are disjoint in x, so they fit in the first half of workspace. */
++int sdcp_counter_ink_v1(const uint8_t *rgb, size_t length, int width, int height,
++                        uint8_t *workspace, size_t size, int32_t *boxes, int capacity) {
++    enum { max_width = 4096, max_height = 256 };
++    if (!rgb || !workspace || !boxes || width < 1 || width > max_width ||
++        height < 1 || height > max_height) return -1;
++    size_t area = (size_t)width * height;
++    if (length != 3 * area || size != 2 * area || capacity < 1) return -1;
++
++    uint8_t *mask = workspace + area;
++    uint16_t top[max_width], bottom[max_width];
++    for (int x = 0; x < width; ++x) {
++        top[x] = height;
++        bottom[x] = 0;
++    }
++    for (int y = 0; y < height; ++y) {
++        uint8_t *row = mask + y * width;
++        for (int x = 0; x < width; ++x, rgb += 3) {
++            /* Pillow's fixed-point RGB to L conversion, rounded before > 99. */
++            int luma = 19595 * rgb[0] + 38470 * rgb[1] + 7471 * rgb[2] + 32768;
++            int ink = luma >= (100 << 16);
++            row[x] = ink ? 255 : 0;
++            if (ink) {
++                if (!bottom[x]) top[x] = y;
++                bottom[x] = y + 1;
++            }
++        }
++    }
++
++    int count = 0;
++    uint8_t *out = workspace;
++    for (int x = 0; x < width;) {
++        if (!bottom[x]) {
++            ++x;
++            continue;
++        }
++        if (count == capacity) return -1;
++        int left = x, first = top[x], end = bottom[x];
++        while (++x < width && bottom[x]) {
++            if (top[x] < first) first = top[x];
++            if (bottom[x] > end) end = bottom[x];
++        }
++        int32_t *box = boxes + 4 * count++;
++        box[0] = left;
++        box[1] = first;
++        box[2] = x;
++        box[3] = end;
++        for (int y = first; y < end; ++y) {
++            memcpy(out, mask + y * width + left, x - left);
++            out += x - left;
++        }
++    }
++    return count;
++}
+
+ /* Retain measured intensities within one pixel of a nonzero seed. */
+ int sdcp_supported_pixels_v1(const uint8_t *seeds, size_t seed_length,
+--- a/mask_windows.py
++++ b/mask_windows.py
+@@ -6,6 +6,44 @@
+ import ctypes
+ from functools import lru_cache
+ from pathlib import Path
++import struct
++
++
++@lru_cache(maxsize=1)
++def native_counter_ink():
++    try:
++        library = ctypes.CDLL(str(Path(__file__).with_name("mask_windows_v1.so")))
++        read = library.sdcp_counter_ink_v1
++    except (AttributeError, OSError):
++        return None
++    read.argtypes = (ctypes.c_char_p, ctypes.c_size_t, ctypes.c_int, ctypes.c_int,
++                     ctypes.c_void_p, ctypes.c_size_t, ctypes.POINTER(ctypes.c_int32), ctypes.c_int)
++    read.restype = ctypes.c_int
++    return read
++
++
++def counter_ink(pixels, width, height):
++    """Return tight binary glyphs in column order, or None for the Pillow fallback."""
++    if not (type(width) is int and type(height) is int and 1 <= width <= 4096 and 1 <= height <= 256
++            and isinstance(pixels, bytes) and len(pixels) == 3 * width * height):
++        return None
++    read = native_counter_ink()
++    if read is None:
++        return None
++    capacity = (width + 1) // 2
++    boxes = (ctypes.c_int32 * (4 * capacity))()
++    workspace = ctypes.create_string_buffer(2 * width * height)
++    count = read(pixels, len(pixels), width, height, workspace, len(workspace), boxes, capacity)
++    if not 0 <= count <= capacity:
++        return None
++    glyphs = {}
++    offset = 0
++    for box in struct.iter_unpack('=4i', memoryview(boxes).cast('B')[:16 * count]):
++        left, top, right, bottom = box
++        end = offset + (right - left) * (bottom - top)
++        glyphs[box] = workspace[offset:end]
++        offset = end
++    return glyphs
+
+
+ @lru_cache(maxsize=1)
