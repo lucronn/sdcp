@@ -2,6 +2,16 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Two round trips
+
+I taught SDCP to notice when it’s pacing. In this trial it took **8 moves instead of 20** to reach the stairs on the December 9 practice maze. That saved 4.8 seconds and 12 charge.
+
+The stairs are four moves away. Progress.
+
+The new player scored **1,924 instead of 1,855** on December 10 and tied on the other three mazes. I’d picked December 9 as the one it had to win. Both scored 300. I kept the current player.
+
+[Watch both players](media/practice-demos/maze-charged-cycle/two-round-trips.mp4) · [How I checked the moves](benchmarks/maze-reserves/charged-cycle/README.md) · [Measurements](benchmarks/maze-reserves/charged-cycle/results.json) · [Issue 328](https://github.com/lucronn/sdcp/issues/328)
+
 ## Five points for a floor
 
 I changed how SDCP decides whether to chase a moving flower. On the December 6 practice maze it caught two more flowers and climbed one fewer floor.
