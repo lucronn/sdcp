@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Three to start, five to finish
+
+I told the player it had three disks, needed five, and could never move two together. It counted three different answers and took the minute off.
+
+I fixed how it reads the instructions. It now solves all three boards in the fewest moves on Mac and Ubuntu. I selected the notebook after Kaggle returned a copy that matched **19,904 recorded decisions**. [Watch the three games together](media/practice-demos/ring-setup-instructions/three-boards.mp4) · [Every move and the release checks](benchmarks/ring-stacking/brief/README.md) · [Kaggle receipt](benchmarks/ring-stacking/brief/hosted.json) · [Get the notebook](https://github.com/lucronn/sdcp/releases/tag/ring-setup-instructions)
+
 ## When the player solved the wrong puzzle
 
 I asked for six rings. The player moved three in 10.9 seconds and called it a day.
