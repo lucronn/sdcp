@@ -1,0 +1,23 @@
+--- a/agent.py
++++ b/agent.py
+@@ -7846,0 +7847,18 @@
++def prepare_pixel_readers():
++    """Bind optional native readers without decoding a frame or computing labels."""
++    readers = []
++    try:
++        from jpeg_rows import _decoder
++    except ImportError:
++        pass
++    else:
++        readers.append(_decoder)
++    if np is not None:
++        readers.extend((getattr(change_scan, "label_reader", None),
++                        getattr(change_scan, "plane_reader", None)))
++    for reader in readers:
++        if reader is not None and reader() is None:
++            # Keep the normal first-use retry if a helper is installed later.
++            reader.cache_clear()
++
++
+@@ -7852,0 +7871 @@
++        prepare_pixel_readers()

@@ -1,9 +1,17 @@
 name: Compare cold racing color tables and the first live reply
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      prepared:
+        description: Bind optional image readers at startup
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
   measure:
+    env:
+      MODE: ${{ inputs.prepared && '--prepared' || '' }}
     strategy:
       fail-fast: false
       matrix:
@@ -33,8 +41,8 @@ jobs:
         working-directory: benchmarks/racing-health/diagonal-tables
         run: |
           root="$RUNNER_TEMP/measure"
-          python -Bu play.py "$root" "${{ matrix.group }}"
-          python -B compare_tables.py "$root/selected/source" "$root/trial/installed" > "$root/evidence/tables.json"
+          python -Bu play.py "$root" "${{ matrix.group }}" $MODE
+          python -B compare_tables.py "$root/selected/source" "$root/trial/installed" $MODE > "$root/evidence/tables.json"
       - uses: actions/upload-artifact@v6
         if: always()
         with:

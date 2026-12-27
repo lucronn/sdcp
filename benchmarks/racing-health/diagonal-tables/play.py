@@ -31,21 +31,20 @@ def save(path, data):
     path.write_text(json.dumps(data, indent=2, allow_nan=False) + "\n")
 
 
-def prepare(root):
+def prepare(root, prepared, candidate):
     selected, trial = root / "selected", root / "trial"
     stage = run_path(str(HOSTED / "prepare.py"))["stage"]
     stage(selected, notebook_release=read(BASE / "selection.json"), keep_source_archive=True)
     kit = selected / "kit"
     build = run_path(str(HERE / "build.py"))["build"]
-    built = build(selected / "practice-source.tar.gz", kit, trial)
-    if built != read(HERE / "package.json"):
+    built = build(selected / "practice-source.tar.gz", kit, trial, prepared=prepared)
+    if built != candidate:
         raise ValueError("Built trial differs from the registered package")
     return kit, selected / "source", selected / "sdcp-contest.ipynb", trial / "sdcp-contest.ipynb"
 
 
-def record(dest, source, kit, book, role, tag, game, seconds):
+def record(dest, source, kit, book, role, tag, game, seconds, pins):
     timed = game == "off_line"
-    pins = read((BASE if role == "selected" else HERE) / "package.json")
     archive = dest / (tag + ".tar.xz")
     assert digest(book) == pins["notebook"]
     pack = run_path(str(BENCH / "unfamiliar-paddle/pack.py"))["pack"]
@@ -88,7 +87,7 @@ def record(dest, source, kit, book, role, tag, game, seconds):
         print(tag, card["sha256"], flush=True)
 
 
-def play(dest, group, kit, source, selected, trial):
+def play(dest, group, kit, source, selected, trial, candidate):
     kit_pin = read(HOSTED / "inputs.json")
     for name, checksum in kit_pin["files"].items():
         if digest(kit / name) != checksum:
@@ -99,12 +98,13 @@ def play(dest, group, kit, source, selected, trial):
         sdk=kit_pin["commit"], python=sys.version, platform=sys.platform,
     ))
     books = {"selected": selected, "trial": trial}
+    packages = {"selected": read(BASE / "package.json"), "trial": candidate}
     if group in ORDERS:
         for i, role in enumerate(ORDERS[group], 1):
-            record(dest, source, kit, books[role], role, f"{i}-{role}", "off_line", 6)
+            record(dest, source, kit, books[role], role, f"{i}-{role}", "off_line", 6, packages[role])
     else:
         game, seconds = {"circuit": ("all", 30), "minute": ("cavebots", 60)}[group]
-        record(dest, source, kit, trial, "trial", group, game, seconds)
+        record(dest, source, kit, trial, "trial", group, game, seconds, candidate)
 
 
 if __name__ == "__main__":
@@ -112,7 +112,10 @@ if __name__ == "__main__":
     cli.add_argument("root", type=Path)
     cli.add_argument("group", choices=(*ORDERS, "circuit", "minute"))
     cli.add_argument("--local", type=Path, nargs=4, metavar=("KIT", "SOURCE", "SELECTED", "TRIAL"))
+    cli.add_argument("--prepared", action="store_true")
     args = cli.parse_args()
+    variant = HERE / "prepared" if args.prepared else HERE
+    candidate = read(variant / "package.json")
     root = args.root.resolve()
-    paths = [p.resolve() for p in args.local] if args.local else prepare(root)
-    play(root / "evidence", args.group, *paths)
+    paths = [p.resolve() for p in args.local] if args.local else prepare(root, args.prepared, candidate)
+    play(root / "evidence", args.group, *paths, candidate)
