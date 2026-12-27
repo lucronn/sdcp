@@ -1,0 +1,142 @@
+--- a/falling_blocks.py
++++ b/falling_blocks.py
+@@ -242,6 +242,55 @@ def missed_entry(obs, grid, centers, previous, pile, piece):
+     return observed_entry(obs, grid, centers, previous, piece - fixed, fixed)
+
+
++def entry_frames(obs):
++    """Require the full packet ending at this decision before using an earlier picture."""
++    frames = getattr(obs, "frames", ())
++    info = getattr(obs, "info", None) or {}
++    fps = info.get("fps")
++    if (info.get("grid_frames") != 4 or not isinstance(fps, (int, float)) or not np.isfinite(fps) or fps <= 0
++            or type(getattr(obs, "frame", None)) is not int or not frames or len(frames) != 4
++            or frames[-1][1] != obs.image or frames[-1][0] != obs.elapsed_s
++            or any(not abs(t * fps - (obs.frame - 3 + i)) <= 0.001
++                   for i, (t, _) in enumerate(frames))):
++        return None
++    return frames
++
++
++def settled_cells(cells, width, height):
++    columns = columns_after(cells, width, height)
++    return {(x, height - 1 - bit) for x, column in enumerate(columns)
++            for bit in range(column.bit_length()) if column & (1 << bit)}
++
++
++def landing_before_redraw(obs, grid, centers, pile, descent, last_time, down):
++    """Check the last picture before the moving piece vanished from the board."""
++    if descent is None or descent.tool != "press_key" or descent.last.pile != pile:
++        return None
++    sample = descent.last
++    frames = entry_frames(obs)
++    held = getattr(obs, "held", None) or {}
++    if (not frames or obs.info["fps"] != 20 or obs.elapsed_s != obs.frame / 20
++            or last_time != sample.frame / 20 or not accepted_action(obs, sample.frame, "press_key")
++            or obs.last_action.get("refused") or held.get("buttons") != [] or held.get("keys") != [down]):
++        return None
++
++    width, height = len(grid.xs), len(grid.ys)
++    piece = {(sample.column + x, sample.row + 1 + y) for x, y in sample.shape}
++    landed = pile | piece
++    if (any(y >= height for _, y in piece) or supported_piece(landed, pile, height) is None
++            or width in Counter(y for _, y in pile).values()):
++        return None
++    before = grid.selected_centers(frames[-2][1])
++    if before is None or occupied_cells(before, grid.background) != landed:
++        return None
++    if any(distance(before[y, x], centers[y, x]) > 50 for x, y in pile):
++        return None
++    colors = np.array([before[y, x] for x, y in piece], dtype=np.int16)
++    if np.ptp(colors, axis=0).max() > 50:
++        return None
++    return settled_cells(landed, width, height)
++
++
+ def cleared_entry(obs, grid, centers, previous, pile, cells, last_time):
+     """Reconstruct a clear only when the next piece has already left row zero."""
+     width, height = len(grid.xs), len(grid.ys)
+@@ -261,9 +310,7 @@ def cleared_entry(obs, grid, centers, previous, pile, cells, last_time):
+             or receipt.get("refused") or not accepted_action(obs, frame - 4, tool)):
+         return None
+
+-    columns = columns_after(previous, width, height)
+-    settled = {(x, height - 1 - bit) for x, column in enumerate(columns)
+-               for bit in range(column.bit_length()) if column & (1 << bit)}
++    settled = settled_cells(previous, width, height)
+     if not settled <= cells:
+         return None
+     return observed_entry(obs, grid, centers, settled, cells - settled)
+@@ -277,14 +324,8 @@ def observed_entry(obs, grid, centers, settled, falling, fixed=None):
+     if drop not in (1, 2) or (settled and max(y for _, y in falling) + 1 >= min(y for _, y in settled)):
+         return None
+
+-    frames = getattr(obs, "frames", ())
+-    info = getattr(obs, "info", None) or {}
+-    fps = info.get("fps")
+-    if (info.get("grid_frames") != 4 or not isinstance(fps, (int, float)) or not np.isfinite(fps) or fps <= 0
+-            or type(getattr(obs, "frame", None)) is not int or not frames or len(frames) != 4
+-            or frames[-1][1] != obs.image or frames[-1][0] != obs.elapsed_s
+-            or any(not abs(t * fps - (obs.frame - 3 + i)) <= 0.001
+-                   for i, (t, _) in enumerate(frames))):
++    frames = entry_frames(obs)
++    if not frames:
+         return None
+
+     entered = {(x, y - drop) for x, y in falling}
+@@ -691,19 +732,22 @@ class BlockPlayer:
+         self.nested_opening = None
+         self.on_nested_grid = False
+         self.descent = None
++        self.redraw_pile = None
+         self.stamp = -1
+         self.last_rotation = None
+         self.horizontal_run = None
+         self.preview = PreviewWitness()
+
+     def decide(self, obs):
++        # A landing can only be confirmed by the very next observation.
++        redraw_pile, self.redraw_pile = self.redraw_pile, None
+         previous_down, self.descent = self.descent, None
+         previous_rotation, self.last_rotation = self.last_rotation, None
+         previous_run, self.horizontal_run = self.horizontal_run, None
+         last_time = self.stamp
+         if obs.elapsed_s < self.stamp:
+             self.grid = self.pile = self.jpeg = self.previous_cells = self.nested_opening = None
+-            previous_rotation = None
++            previous_rotation = redraw_pile = None
+             previous_run = previous_down = None
+         self.stamp = obs.elapsed_s
+         if not obs.image:
+@@ -715,7 +759,7 @@ class BlockPlayer:
+             rgb = np.asarray(im.convert("RGB"))
+         if self.grid is None or not self.grid.valid(rgb):
+             self.pile = self.previous_cells = None
+-            previous_rotation = None
++            previous_rotation = redraw_pile = None
+             previous_run = previous_down = None
+             self.preview = PreviewWitness()
+             self.grid = calibrate(rgb, cell_boxes)
+@@ -745,6 +789,9 @@ class BlockPlayer:
+         ):
+             # A lone four-cell shape has moved with empty space beneath it.
+             self.pile = set()
++        if previous_down is not None and not self.on_nested_grid and cells == self.pile:
++            self.redraw_pile = landing_before_redraw(obs, g, centers, cells, previous_down, last_time, self.down)
++            return SKIP
+         # A piece entering at the top can identify the pile left by the prior
+         # placement, even after a full line vanished with that placement.
+         upper = {(x, y) for x, y in cells if y < 4}
+@@ -758,9 +805,11 @@ class BlockPlayer:
+         ):
+             old_pile, self.pile = self.pile, lower
+             # A newly settled piece adds four cells, less any complete lines.
+-            if (not self.on_nested_grid and previous == lower and old_pile is not None
++            if (not self.on_nested_grid and (previous == lower or redraw_pile == lower)
++                    and old_pile is not None
+                     and old_pile != lower and len(lower) <= len(old_pile) + 4
+                     and (len(old_pile) + 4 - len(lower)) % len(g.xs) == 0
++                    and (redraw_pile is None or (entry_frames(obs) and not (obs.last_action or {}).get("refused")))
+                     and can_reveal(obs, last_time, upper, lower, centers)):
+                 return "press_key", {"key": self.down}
+         elif not self.on_nested_grid and self.pile is not None:
