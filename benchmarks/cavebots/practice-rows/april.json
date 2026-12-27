@@ -1,0 +1,153 @@
+{
+  "game": "cavebots",
+  "minutes": 0.5,
+  "game_s": 30.0,
+  "seed": 3652357000,
+  "raw_score": null,
+  "gateway_row": {
+    "game_id": "cavebots",
+    "score": 0.0
+  },
+  "displayed_peak": null,
+  "steps": 149,
+  "agent_errors": 0,
+  "refused": 0,
+  "dropped": 0,
+  "last_observation_s": 29.8,
+  "rendering": {
+    "load_s": 16.6,
+    "episode_wall_s": 30.0,
+    "wall_s": 270.0,
+    "speed": 1.0,
+    "gl_renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Version 27.3 (Build 26C5047e))",
+    "browser": "148.0.7778.96",
+    "webgl": "enabled",
+    "cpus": 10,
+    "wall_left_before_teardown_s": 223.4
+  },
+  "decision_grid": {
+    "first_frame": 4,
+    "last_frame": 596,
+    "grid_frames": 4,
+    "observed_points": 149,
+    "unobserved_points": 0,
+    "gaps": 0,
+    "unobserved_with_timed_reply": 0,
+    "examples": [],
+    "missed_points": {
+      "already_rendered": 0,
+      "wall_clock_only": 0,
+      "unresolved": 0
+    },
+    "gap_receipts": []
+  },
+  "wall_capped_s": null,
+  "notebook_sha256": "845d4a1aa92095c6a4f740b0a52a47f549c6bda1fff3ba039102c300738dcda4",
+  "source_sha256": "7a403b948983f6fd922193207d962faa9600ce6357cb506498a9bc840978d6d6",
+  "missed_reply_clocks": {
+    "gaps": 0,
+    "measured": 0,
+    "unavailable": 0,
+    "missed_observations": 0
+  },
+  "frame_hashes": {
+    "frames": 149,
+    "jpeg_bytes": 25516177
+  },
+  "cave_digs": {
+    "pictured_clicks": 13,
+    "excavated": 10,
+    "unchanged": 0,
+    "repeat_unchanged": 0,
+    "unverified": 2,
+    "pending_at_end": 1
+  },
+  "jpeg_readback": {
+    "rows_only": 149,
+    "rows_then_full": 0,
+    "full_only": 0
+  },
+  "cave_survival": {
+    "best_displayed_defeat_duration_s": null,
+    "open_battle_hud_interval_s": 29.0,
+    "best_battle_hud_interval": {
+      "duration_s": 29.0,
+      "start_s": 0.8,
+      "end_s": 29.8,
+      "start_frame": 16,
+      "end_frame": 596,
+      "images": {
+        "start": {
+          "image": "cave-battle-16.jpg",
+          "sha256": "01894f8648d4e1911a288061fa784e8c89cdc0acbbe577c583703e66d4fb4d75"
+        },
+        "end": {
+          "image": "cave-battle-596.jpg",
+          "sha256": "6a236240a6ad110493bf8bb5ab7ad42a56a1bc0db3de43b9d2e83aa7f7606469"
+        }
+      }
+    },
+    "dialogs": []
+  },
+  "cave_builds": {
+    "verified": [
+      {
+        "frame": 280,
+        "seconds": 14.0,
+        "point": [
+          300,
+          252
+        ],
+        "recipe": "power",
+        "energy": 9,
+        "iron": 2,
+        "stone": 6,
+        "cost": 6,
+        "applied_frame": 284,
+        "observed_frame": 288,
+        "stone_after": 0,
+        "image": "cave_build_spend-288.jpg"
+      }
+    ],
+    "unconfirmed": [],
+    "q_presses": 1
+  },
+  "practice_score": {
+    "game": "cavebots",
+    "value": 29.0,
+    "unit": "seconds",
+    "evidence": "continuous_battle_hud",
+    "lower_bound": true,
+    "picture": null
+  },
+  "gateway_reading": "unavailable",
+  "practice_reference": {
+    "game": "cavebots",
+    "unit": "seconds",
+    "minutes": 0.5,
+    "game_s": 30.0,
+    "complete": true,
+    "rule": {
+      "metric": "survival_seconds",
+      "direction": "maximize",
+      "reference": 600
+    },
+    "raw_score": null,
+    "gateway_row": {
+      "game_id": "cavebots",
+      "score": 0.0
+    },
+    "comparisons": {
+      "observed": {
+        "value": 29,
+        "normalized": 0.04833333333333333,
+        "evidence": "continuous_battle_hud",
+        "lower_bound": true,
+        "unavailable": null
+      }
+    }
+  },
+  "practice_date": "2032-04-17",
+  "practice_seed_salt": "practice-picture-rows",
+  "evidence_directory": "."
+}

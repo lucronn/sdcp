@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## One picture for two checks
+
+At 8.6 seconds the miner finished one dig and clicked the next block. My recorder opened the same picture three times to tell me that.
+
+I made the two checks share one read. Across **672 turns**, current picture reads fell from **1,113 to 672**. Recording those changes used **31–38% less CPU** on my Mac. All 40 dig sheets matched byte for byte. The timer starts after the player replies. [See the three original pictures](benchmarks/cavebots/practice-rows/iron.png) · [Measurements and fresh game](benchmarks/cavebots/practice-rows/README.md) · [Issue 313](https://github.com/lucronn/sdcp/issues/313)
+
 ## Three to start, five to finish
 
 I told the player it had three disks, needed five, and could never move two together. It counted three different answers and took the minute off.
