@@ -7,4 +7,6 @@ The trial kept the target, notice, inventory and possible board survey in a sing
 | July | 13 / 63 | 76 → 63 | 6.22% | 1.45% | 2.29 → 2.10 ms |
 | November | 10 / 74 | 84 → 74 | 1.99% | −1.19% | 3.28 → 2.03 ms |
 
-All 23 second reads disappeared. On 114 other checks the player had prepared board rows it never used. November missed the throughput target, so this version stays unselected. [Code and installed tests](reader.patch) · [Issue 293](https://github.com/lucronn/sdcp/issues/293)
+All 23 second reads disappeared. On 114 other checks the player had prepared board rows it never used. November missed the throughput target, so this version stays unselected. [Reader change](reader.patch) · [Installed suite](mac-tests.txt) · [Issue 293](https://github.com/lucronn/sdcp/issues/293)
+
+The follow-up kept board rows only when the block was within three widths of the last confirmed excavation. It met the timing target on July and November on both Mac and Ubuntu. [Three-block reader and independent August comparison](nearby/)

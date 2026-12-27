@@ -13,7 +13,7 @@ def read(path):
     return json.loads(path.read_bytes())
 
 
-def check(folder, expected, serialize, day, salt, seconds):
+def check(folder, expected, serialize, day="2032-01-14", salt="cave-vote-january14-v1", seconds=45):
     camera = run_path(str(BENCH / "unfamiliar-paddle/camera_replay.py"))
     frames = camera["verified_pictures"](folder, 20, serialize)
     receipt = read(folder / "practice.json")
@@ -22,8 +22,8 @@ def check(folder, expected, serialize, day, salt, seconds):
     assert (receipt["game"], receipt["practice_date"], receipt["practice_seed_salt"]) == (
         "cavebots", day, salt)
     assert receipt["game_s"] == seconds and not any(receipt[k] for k in ("dropped", "refused", "agent_errors"))
-    moves = (seconds * 20 - 1) // 4
-    assert list(frames) == list(range(1, moves*4+1)) and len(turns) == receipt["steps"] == moves
+    expected_moves = (seconds * 20 - 1) // 4
+    assert list(frames) == list(range(1, expected_moves*4+1)) and len(turns) == receipt["steps"] == expected_moves
     received = []
     for old, new in zip(turns, turns[1:]):
         ack = new["previous"]
