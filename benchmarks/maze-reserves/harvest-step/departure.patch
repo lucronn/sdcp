@@ -1,0 +1,152 @@
+--- a/agent.py
++++ b/agent.py
+@@ -3473,6 +3473,102 @@
+         self.floor, self.food = floor, food
+
+
++@dataclass
++class HarvestWalk:
++    """One acknowledged harvest, one ordinary departure and two visible outcomes."""
++    frame: int
++    viewport: tuple
++    board: str
++    state: tuple
++    flower: int
++    destination: int
++    key: str
++    sent: bool = False
++    credited: bool = False
++
++    @staticmethod
++    def clock(obs):
++        info = getattr(obs, 'info', None) or {}
++        frame, elapsed = getattr(obs, 'frame', None), getattr(obs, 'elapsed_s', None)
++        remaining = info.get('remaining_s')
++        viewport = info.get('width'), info.get('height')
++        if (type(frame) is int and frame > 0 and frame % 4 == 0 and info.get('fps') == 20
++                and info.get('grid_frames') == 4 and all(type(v) is int and v > 0 for v in viewport)
++                and type(elapsed) in (int, float) and abs(elapsed - frame / 20) < .00001
++                and type(remaining) in (int, float) and isfinite(remaining) and remaining > 0):
++            return viewport
++        return None
++
++    @classmethod
++    def plan(cls, obs, cells, state, flower, radius):
++        floor, player, food, charge = state
++        board = ''.join(cells)
++        viewport = cls.clock(obs)
++        if (not viewport or obs.info['remaining_s'] <= .6 or not TerminalMazeExit.valid_board(board)
++                or not all(type(n) is int for n in state) or min(floor, food) < 1 or not 16 <= charge <= 50
++                or board.index('@') != player or board.count('b') > 5 or type(flower) is not int
++                or not 0 <= flower < len(board) or board[flower] != 'f'
++                or abs(player // 30 - flower // 30) + abs(player % 30 - flower % 30) != 1):
++            return None
++        cleared = board[:flower] + '.' + board[flower+1:]
++        walls = bytes(c == '#' for c in board)
++        stairs = board.index('>')
++        batteries = tuple(i for i, c in enumerate(board) if c == 'b')
++        paths = dungeon_routes(cleared, player)
++        nearest = min((paths[i][0] for i, c in enumerate(cleared) if c == 'f' and i in paths), default=600)
++        if nearest <= max(4, radius) + 1:
++            return None
++        fuel = min(49, charge + 10)
++        budget, length, key, ambiguous, _ = _waypoint_charge(walls, batteries, player, stairs, fuel)
++        if budget <= 0 or length < 2 or ambiguous:
++            return None
++        options = dungeon_passages(walls)[player]
++        dest = next((cell for cell, direction in options if direction == key), None)
++        if dest is None or cleared[dest] != '.':
++            return None
++        # A flower can drift one step into the planner's 15-step tie breaker.
++        if nearest <= 16:
++            for cell, direction in options:
++                if direction == key or cell == stairs:
++                    continue
++                left = tuple(i for i in batteries if i != cell)
++                after = min(49, fuel + 5) if cell in batteries else fuel - 1
++                if _waypoint_charge(walls, left, cell, stairs, after)[:2] == (budget, length - 1):
++                    return None
++        return cls(obs.frame, viewport, board, state, flower, dest, key)
++
++    def follow(self, obs, cells, hud):
++        if self.clock(obs) != self.viewport or not hud:
++            return None
++        age = obs.frame - self.frame
++        receipt = getattr(obs, 'last_action', None) or {}
++        ran, received = receipt.get('run_frame'), receipt.get('received_frame')
++        if (receipt.get('frame') != obs.frame or receipt.get('ok') is not True
++                or receipt.get('tool') != ('skip' if age == 12 else 'press_key')
++                or any(receipt.get(k) for k in ('error', 'replaced', 'refused', 'notice', 'dropped'))
++                or type(ran) is not int or type(received) is not int or not obs.frame-4 < ran <= received <= obs.frame):
++            return None
++        board = ''.join(cells)
++        floor, player, food, charge = self.state
++        if (not TerminalMazeExit.valid_board(board) or board.translate(DUNGEON_STATIC) != self.board.translate(DUNGEON_STATIC)
++                or hud.get('floor') != floor or not all(type(hud.get(k)) is int for k in ('floor', 'nutrients', 'battery', 'score'))
++                or hud['score'] != floor * hud['nutrients']):
++            return None
++        landing = board.index('@'), hud['nutrients'], hud['battery']
++        if age == 4 and not self.sent and board == self.board and obs.info['remaining_s'] > .4:
++            if landing == (player, food, charge):
++                self.sent = True
++                return self.key
++        fuel = min(49, charge + 10)
++        if age == 8 and self.sent and not self.credited and landing == (player, food + 1, fuel):
++            self.credited = True
++            return 'skip'
++        if age == 12 and self.credited and landing == (self.destination, food + 1, fuel - 1):
++            if board[self.flower] != 'f':
++                return 'landed'
++        return None
++
++
+ class DungeonNavigator:
+     # Try other chase distances only after an exhausted run on the same layout.
+     SETTINGS = ((7, 7), (5, 4), (9, 8), (5, 10), (11, 4))
+@@ -3495,6 +3591,7 @@
+         self.flower_visits = FlowerVisits()
+         self.exhausted = False
+         self.harvest_order = None
++        self.harvest_walk = None
+         self.last_position = None
+         self.last_move = -10.
+         self.last_menu_key = -10.
+@@ -3730,6 +3827,25 @@
+             setting, _ = self.room_memory.override or base
+             self.chase = BloomChase(*setting)
+         now = obs.elapsed_s
++        walk = self.harvest_walk
++        if walk is not None:
++            result = walk.follow(obs, cells, hud)
++            if result in DUNGEON_KEYS:
++                self.pending_move = None
++                self.last_move = now
++                return Action('press_key', {'key': result})
++            if result == 'skip':
++                # The counter can confirm a catch before its sprite vanishes.
++                cleared = list(cells)
++                cleared[walk.flower] = '.'
++                self.chase.decide(cleared, walk.state[1], cleared.index('>'), hud, now)
++                return Action('skip', {})
++            self.harvest_walk = None
++            if walk.sent:
++                self.harvest_order = None
++                if result != 'landed':
++                    self.corridor_retry = walk.frame + 24
++                    return Action('skip', {})
+         if self.corridor is not None and self.corridor.board[self.corridor.end] == '>':
+             follow = self.stair_action(obs, cells, hud)
+             if follow == 'skip':
+@@ -3864,6 +3980,12 @@
+                 if (0 <= target < len(cells) and abs(target % DUNGEON_WIDTH - player % DUNGEON_WIDTH) <= 1
+                         and cells[target] == 'f'):
+                     self.harvest_order = player, target, floor, food, now
++                    if (corridor_allowed and not self.trials and not self.charge_trials and not self.exhausted
++                            and self.active_charge_route and self.room_memory.override is None
++                            and self.room_memory.reserves.target is None and crossing_key is None
++                            and budget_move is None and hud.get('score') == floor * food and cells == pictured_cells
++                            and type(getattr(obs, 'frame', None)) is int and obs.frame >= self.corridor_retry):
++                        self.harvest_walk = HarvestWalk.plan(obs, cells, state, target, self.chase.radius)
+         if key in ('ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'):
+             self.pending_move = state, player + offset, now
+             frame = getattr(obs, 'frame', None)

@@ -11,6 +11,7 @@ on:
           - flower-return
           - early-refill
           - return-intercept
+          - harvest-step
       boards:
         description: Diagnostic, previous flower-return, or fresh boards
         type: choice
@@ -31,6 +32,7 @@ jobs:
             inputs.boards == 'previous' && '["nov13","nov18","nov25"]' ||
             inputs.boards == 'fresh' && inputs.participant == 'return-intercept' && '["nov29","nov30","dec01","dec02"]' ||
             inputs.boards == 'fresh' && '["nov27","nov28"]' ||
+            inputs.participant == 'harvest-step' && '["nov25"]' ||
             (inputs.participant == 'early-refill' || inputs.participant == 'return-intercept') && '["nov28"]' ||
             '["nov26"]') }}
         role: ${{ fromJSON(inputs.boards == 'fresh' && '["parent","trial"]' || '["trial"]') }}
@@ -56,6 +58,7 @@ jobs:
             /benchmarks/maze-reserves/flower-return/*.json
             /benchmarks/maze-reserves/early-refill/*.json
             /benchmarks/maze-reserves/return-intercept/*.json
+            /benchmarks/maze-reserves/harvest-step/*.json
             /benchmarks/ring-stacking/brief/package.json
             /benchmarks/ring-stacking/brief/selection.json
             /benchmarks/maze-reserves/nearby-exit/*.json
