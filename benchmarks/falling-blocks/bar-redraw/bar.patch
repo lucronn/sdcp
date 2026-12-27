@@ -1,0 +1,102 @@
+--- a/falling_blocks.py
++++ b/falling_blocks.py
+@@ -262,7 +262,7 @@ def settled_cells(cells, width, height):
+             for bit in range(column.bit_length()) if column & (1 << bit)}
+
+
+-def landing_before_redraw(obs, grid, centers, pile, descent, last_time, down):
++def landing_picture(obs, grid, centers, pile, descent, last_time, down):
+     """Check the last picture before the moving piece vanished from the board."""
+     if descent is None or descent.tool != "press_key" or descent.last.pile != pile:
+         return None
+@@ -288,7 +288,42 @@ def landing_before_redraw(obs, grid, centers, pile, descent, last_time, down):
+     colors = np.array([before[y, x] for x, y in piece], dtype=np.int16)
+     if np.ptp(colors, axis=0).max() > 50:
+         return None
+-    return settled_cells(landed, width, height)
++    return landed, before
++
++
++def landing_before_redraw(obs, grid, centers, pile, descent, last_time, down):
++    picture = landing_picture(obs, grid, centers, pile, descent, last_time, down)
++    if picture is not None:
++        return settled_cells(picture[0], len(grid.xs), len(grid.ys))
++
++
++@dataclass(frozen=True)
++class BarRedraw:
++    """One picture of a supported pile, pending the first sideways press."""
++    pile: frozenset
++    colors: tuple
++
++    @classmethod
++    def observe(cls, obs, grid, centers, pile, bar, descent, last_time, down):
++        if not drop_packet(obs, [down]):
++            return None
++        picture = landing_picture(obs, grid, centers, pile, descent, last_time, down)
++        if picture is None:
++            return None
++        landed, before = picture
++        if min(y for _, y in landed) <= 2 or len(grid.xs) in Counter(y for _, y in landed).values():
++            return None
++        colors = [(x, y, tuple(before[y, x])) for x, y in landed]
++        colors.extend((x, 1, tuple(centers[0, x])) for x, _ in bar)
++        return cls(frozenset(landed), tuple(colors))
++
++    def confirmed(self, obs, run, centers, cells):
++        if (not accepted_action(obs, run.last.frame, "press_key")
++                or obs.last_action.get("refused") or not drop_packet(obs, [run.key], steady=True)):
++            return False
++        return len(cells) == len(self.colors) and all(
++            (x, y) in cells and distance(centers[y, x], rgb) <= 50 for x, y, rgb in self.colors
++        )
+
+
+ def cleared_entry(obs, grid, centers, previous, pile, cells, last_time):
+@@ -604,6 +639,7 @@ class HorizontalRun:
+     key: str
+     target: int
+     paired_down: str | None = None
++    redraw: BarRedraw | None = None
+
+     def first_shift_pending(self, obs, sample, direction, width):
+         # Gravity can change the picture before the accepted key is visible.
+@@ -857,8 +893,16 @@ class BlockPlayer:
+         if self.pile is None or not self.pile <= cells:
+             return SKIP
+         piece = cells - self.pile
++        redraw = None
+         if len(piece) == 8 and not self.on_nested_grid:
+-            landed_pile = missed_entry(obs, g, centers, previous, self.pile, piece)
++            redraw = previous_run.redraw if previous_run else None
++            if redraw is not None:
++                if not redraw.confirmed(obs, previous_run, centers, cells):
++                    return SKIP
++                landed_pile = redraw.pile
++                previous_run = replace(previous_run, last=replace(previous_run.last, pile=landed_pile))
++            else:
++                landed_pile = missed_entry(obs, g, centers, previous, self.pile, piece)
+             if landed_pile is not None:
+                 self.pile = landed_pile
+                 piece = cells - self.pile
+@@ -874,6 +918,9 @@ class BlockPlayer:
+         if not plan:
+             return SKIP
+         turns, target = plan
++        if redraw is not None and (turns or target != previous_run.target
++                                   or abs(target - previous_run.origin) == 1):
++            return SKIP
+         x = min(col for col, _ in piece)
+         if turns and type(getattr(obs, "frame", None)) is int:
+             shape, y = normalize(piece), min(row for _, row in piece)
+@@ -898,6 +945,10 @@ class BlockPlayer:
+             )
+             if self.horizontal_run is None:
+                 return SKIP
++            if (not self.on_nested_grid and previous_down is not None
++                    and self.horizontal_run.issued == 1 and all(y == 0 for _, y in piece)):
++                pending = BarRedraw.observe(obs, g, centers, self.pile, piece, previous_down, last_time, self.down)
++                self.horizontal_run = replace(self.horizontal_run, redraw=pending)
+             if self.on_nested_grid:
+                 pair = shift_and_descend(obs, piece, self.pile, target, len(g.ys), key, self.down)
+                 if pair is not None:
