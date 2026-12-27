@@ -1,0 +1,3 @@
+# Reading a faint color difference
+
+On the original Color Hunter board, all five samples inside one circle differed from its neighbors by three RGB levels. The selected player waited at level 29 on both Mac and Ubuntu. The new reader requires the faint color to persist across each piece and across two observations. On both archived recordings it took the first 85 decisions identically and then clicked the different circle. Moving that circle moved the click. Equal pieces, two different pieces and a change confined to the center all produced a wait. [Recorded organizer requests](archive-replays.json) · [Edited pictures](altered.json) · [Frozen package](package.json) · [Registered live courses](protocol.md)
