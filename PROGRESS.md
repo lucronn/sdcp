@@ -2,6 +2,14 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Six tenths of a second
+
+I went back to the first ship I lost. The red ship was crossing my path. I held Down.
+
+I measured how far it moved between two pictures. On the replay that gave me **0.6 seconds of warning**. Across four other flights the same idea flagged **four of 22 losses**. I needed six to try it in a game.
+
+[See the crossing](benchmarks/flight-shield-centers/crossing/README.md) · [First loss](benchmarks/flight-shield-centers/crossing/i-trial.json) · [Issue 331](https://github.com/lucronn/sdcp/issues/331)
+
 ## Four positions before a turn
 
 I kept two positions from the last decision. That gave SDCP four looks at a ship without decoding another picture.
