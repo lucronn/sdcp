@@ -3,7 +3,10 @@ import json
 from pathlib import Path
 import sys
 
-from native import HERE, SEEDS
+from runpy import run_path
+
+HERE = Path(__file__).resolve().parent
+SEEDS = run_path(str(HERE/"native.py"))["SEEDS"]
 
 sys.path.insert(0, str(HERE.parent/"queued-refill"))
 from audit_game import audit, read
@@ -14,10 +17,10 @@ ROADS = ("stock", "a", "b")
 ROLES = ("selected", "trial")
 
 
-def check_game(folder, run, case, source, kit):
+def check_game(folder, run, case, source, kit, *, study=HERE, seeds=SEEDS):
     game = run["game"]
-    assert case in SEEDS and game in (STARTERS if case == "starters" else ("off_line",))
-    result = audit(folder, run, kit, source, trial_dir=HERE)
+    assert case in seeds and game in (STARTERS if case == "starters" else ("off_line",))
+    result = audit(folder, run, kit, source, trial_dir=study)
     assert run["day"] == "2026-12-27"
     assert result["notebook"] == run["replay"]["notebook"]
     assert run["decisions"] == result["decisions"] and result["confirmed_receipts"] == run["receipts"]
@@ -25,7 +28,7 @@ def check_game(folder, run, case, source, kit):
     if game == "off_line":
         from practice_racing_course import racing_course
 
-        with racing_course(kit, "off_line", SEEDS[case]) as (_, expected):
+        with racing_course(kit, "off_line", seeds[case]) as (_, expected):
             layout = read(folder/"layout.json") if (folder/"layout.json").is_file() else None
             assert layout == run["race"]["course"] == expected
         assert read(folder/"practice.json")["racing_opening"]["layout_sha256"] == run["race"]["opening"]
@@ -36,13 +39,13 @@ def check_game(folder, run, case, source, kit):
     return result
 
 
-def compare_pair(folder, game):
+def compare_pair(folder, game, *, study=HERE, seeds=SEEDS, require_stock_gain=True):
     runs = [read(folder/f"{role}-{game}.json") for role in ROLES]
     audits = [read(folder/f"{role}-{game}.audit.json") for role in ROLES]
     racing = game == "off_line"
     seconds = 600 if racing else 30
     expected = seconds * 5 - 1
-    for role, package, run, check in zip(ROLES, (BASE, HERE), runs, audits):
+    for role, package, run, check in zip(ROLES, (BASE, study), runs, audits):
         assert run["notebook"] == check["notebook"] == read(package/"package.json")["notebook"]
         assert run["role"] == check["role"] == role and run["game"] == check["game"] == game
         assert run["actions_sha256"] == check["actions_sha256"]
@@ -67,12 +70,12 @@ def compare_pair(folder, game):
     left, right = [item["race"] for item in runs]
     assert left["opening"] == right["opening"] and left["course"] == right["course"]
     layout = left["course"]
-    assert (layout["seed"] if layout else None) == SEEDS[folder.name]
+    assert (layout["seed"] if layout else None) == seeds[folder.name]
     crashes = [len(a["race"]["crashes"]) for a in audits]
     green = [a["race"]["stripe"].get("green",0) for a in audits]
     passed = (complete and all(a["race"]["agrees_with_recorded_game"] for a in audits)
               and scores[1] >= scores[0] and crashes[1] <= crashes[0])
-    if folder.name == "stock":
+    if require_stock_gain and folder.name == "stock":
         passed = (passed and scores[1] > scores[0] and scores[1] >= 3530 and green[1] > green[0]
                   and green[1] >= 11745 and crashes[1] == 0)
     return dict(**card, course=layout, opening=left["opening"], crashes=crashes, green=green, passed=passed)
