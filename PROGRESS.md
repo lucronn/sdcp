@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The point between two decisions
+
+The game said 1,909. My scorer said 1,908. For once I could blame the scorekeeper. I wrote that too. [Watch the missing point](media/practice-demos/racing-last-point/last-point.mp4) · [Five frames](benchmarks/racing-health/stripe-followup/film.json)
+
+The game sends four pictures at a time. At the finish, the scorer now checks the pictures just before the menu. That took **five extra reads across eight races**. All eight scores agreed with a separate check of 95,968 pictures. [The scorer and all eight results](benchmarks/racing-health/stripe-followup/finish.md) · [The original run](benchmarks/racing-health/stripe-followup/scores/crash.json)
+
 ## Two more frames before the crash
 
 I left the car six pixels of room to dodge. It crashed **0.10 seconds later**. The extra time was worth a point, which my scorer promptly missed. It checked every fourth frame. The score went from 1,908 to 1,909 on frame 6,707. Frame 6,708 was the start screen. [See both cars and the scores](benchmarks/racing-health/one-step-in-reserve/turn-photos.png) · [Check the readings](benchmarks/racing-health/one-step-in-reserve/turn-photos.json)

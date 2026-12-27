@@ -1,0 +1,149 @@
+--- a/practice_notebook.py
++++ b/practice_notebook.py
+@@ -147,0 +148,42 @@
++def race_finish_pictures(packet, previous_frame):
++    """Read the last supplied ticks of a race before recording a menu decision."""
++    from agent import track_image
++    from frame_response import at_frame, valid_clock
++    from race_score import read_race_score
++
++    fps, cadence = packet.get('fps'), packet.get('grid_frames')
++    end, frames = packet['frame'], packet.get('frames')
++    if (not valid_clock(fps, cadence) or type(end) is not int or type(previous_frame) is not int
++            or previous_frame < 0 or end - previous_frame != cadence
++            or not isinstance(frames, (list, tuple)) or len(frames) < cadence):
++        return []
++    strip = frames[-cadence:]
++    if not all(at_frame(entry, tick, fps) for tick, entry in enumerate(strip, previous_frame + 1)):
++        return []
++    if strip[-1][1] != packet['image']:
++        return []
++
++    # Validate the whole strip before changing any running score or saved picture.
++    readings = []
++    for tick, (stamp, jpeg) in enumerate(strip[:-1], previous_frame + 1):
++        try:
++            screen, value = read_race_score(track_image(jpeg))
++        except (OSError, ValueError):
++            return []
++        if screen == 'unknown':
++            return []
++        readings.append((tick, stamp, jpeg, screen, value))
++        if screen == 'menu':
++            break
++    return readings
++
++
++def racing_samples(turns):
++    """Older ledgers contain just the reading at each decision."""
++    for turn in turns:
++        for reading in turn.get('race_finish', ()):
++            yield reading['frame'], reading['screen'], reading['score']
++        if 'race_screen' in turn:
++            yield turn['frame'], turn['race_screen'], turn['race_score']
++
++
+@@ -169,0 +212 @@
++            self.last_race_frame = None
+@@ -212,0 +256,11 @@
++
++    def record_race_score(self, frame, seconds, jpeg, screen, value):
++        if self.race_scores.observe(frame, screen, value):
++            self.race_peak_jpeg = jpeg
++        if value is None:
++            return
++        evidence = (jpeg, dict(seconds=seconds, frame=frame, score=value))
++        if screen == 'racing':
++            self.last_hud = evidence
++        elif screen == 'menu' and value > 0:
++            self.last_result_card = evidence
+@@ -298,2 +352,10 @@
+-            if self.race_scores.observe(frame, screen, value):
+-                self.race_peak_jpeg = jpeg
++            if screen == 'menu' and self.last_race_frame is not None:
++                finish = race_finish_pictures(packet, self.last_race_frame)
++                if finish:
++                    row['race_finish'] = []
++                    for tick, stamp, picture, scene, points in finish:
++                        self.record_race_score(tick, stamp, picture, scene, points)
++                        row['race_finish'].append(dict(frame=tick, screen=scene, score=points,
++                                                       image_sha256=hashlib.sha256(picture).hexdigest()))
++            self.record_race_score(frame, t, jpeg, screen, value)
++            self.last_race_frame = frame if screen == 'racing' else None
+@@ -302,6 +363,0 @@
+-            if value is not None:
+-                evidence = (jpeg, dict(seconds=t, frame=frame, score=value))
+-                if screen == 'racing':
+-                    self.last_hud = evidence
+-                elif screen == 'menu' and value > 0:
+-                    self.last_result_card = evidence
+@@ -432,0 +489,4 @@
++            if self.current_observer.game == 'off_line':
++                frames = obs_dict.get('frames')
++                if isinstance(frames, (tuple, list)):
++                    self.pending_observation['frames'] = frames[-8:]
+@@ -886,2 +946 @@
+-        receipt['racing'] = summarize_races(
+-            (turn['frame'], turn['race_screen'], turn['race_score']) for turn in turns if 'race_screen' in turn)
++        receipt['racing'] = summarize_races(racing_samples(turns))
+--- a/tests/test_notebook_practice.py
++++ b/tests/test_notebook_practice.py
+@@ -154,0 +155,58 @@
++    def test_last_racing_frame_is_scored_without_adding_a_decision(self):
++        from hashlib import sha256
++        pictures = {i: f'picture {i}'.encode() for i in range(260, 273)}
++        readings = {pictures[i]: ('racing', 89 if i == 260 else 90) for i in range(260, 267)}
++        readings[pictures[267]] = ('racing', 91)
++        readings[pictures[268]] = readings[pictures[272]] = ('menu', None)
++        with tempfile.TemporaryDirectory() as temporary:
++            folder = Path(temporary)
++            with patch('agent.track_image', side_effect=lambda jpeg: jpeg), \
++                    patch('race_score.read_race_score', side_effect=readings.__getitem__), \
++                    patch('race_score.read_racing_line', return_value='green'):
++                observer = Observations('off_line', folder, hash_frames=True)
++                for frame in (260, 264, 268, 272):
++                    strip = [(i / 20, pictures[i]) for i in range(max(frame - 3, 260), frame + 1)]
++                    packet = dict(frame=frame, elapsed_s=frame / 20, fps=20, grid_frames=4,
++                                  frames=strip, image=pictures[frame], last_action={})
++                    observer.receive(packet, {'tool': 'skip', 'params': {}}, 1)
++                observer.finish()
++            turns = [json.loads(line) for line in (folder/'turns.jsonl').read_text().splitlines()]
++            self.assertEqual([row['frame'] for row in turns], [260, 264, 268, 272])
++            self.assertEqual([p['frame'] for p in turns[2]['race_finish']], [265, 266, 267])
++            self.assertIsNone(turns[2]['race_score'])
++            self.assertNotIn('race_finish', turns[3])
++            run = dict(score=None, action_errors=0, dropped=0, render_stats={'game_s': 14})
++            receipt = game_receipt('off_line', 14/60, run, {}, observer, 'nb', 'agent')
++            self.assertEqual(receipt['racing']['completed_scores'], [None])
++            self.assertEqual(receipt['racing']['completed_hud_peaks'], [91])
++            self.assertEqual(receipt['racing_line']['green'], 2)
++            peak = receipt['practice_score']['picture']
++            self.assertEqual((peak['score'], peak['frame']), (91, 267))
++            self.assertEqual(peak['sha256'], sha256(pictures[267]).hexdigest())
++            self.assertEqual((folder/peak['image']).read_bytes(), pictures[267])
++            self.assertEqual((folder/'last-hud.jpg').read_bytes(), pictures[267])
++
++    def test_race_finish_requires_a_contiguous_strip_ending_on_the_current_picture(self):
++        from practice_notebook import race_finish_pictures
++        strip = [(i / 20, bytes([i])) for i in range(5, 9)]
++        packet = dict(frame=8, fps=20, grid_frames=4, frames=strip, image=strip[-1][1])
++        with patch('agent.track_image') as decode:
++            for change in (dict(fps=None), dict(grid_frames=0), dict(frames=strip[1:]),
++                           dict(image=b'other'), dict(frames=[strip[0], *strip[:1], *strip[2:]]),
++                           dict(frames=[*strip[:-1], (.45, strip[-1][1])])):
++                self.assertEqual(race_finish_pictures({**packet, **change}, 4), [])
++            self.assertEqual(race_finish_pictures(packet, 3), [])
++            decode.assert_not_called()
++            decode.side_effect = [None, OSError('damaged picture')]
++            with patch('race_score.read_race_score', return_value=('racing', 84)):
++                self.assertEqual(race_finish_pictures(packet, 4), [])
++
++    def test_race_finish_stops_at_the_first_menu(self):
++        from practice_notebook import race_finish_pictures
++        strip = [(i / 20, bytes([i])) for i in range(5, 9)]
++        packet = dict(frame=8, fps=20, grid_frames=4, frames=strip, image=strip[-1][1])
++        with patch('agent.track_image'), patch('race_score.read_race_score',
++                                                side_effect=[('racing', 4), ('menu', 4)]):
++            result = race_finish_pictures(packet, 4)
++        self.assertEqual([(tick, scene) for tick, _, _, scene, _ in result], [(5, 'racing'), (6, 'menu')])
++
