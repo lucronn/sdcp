@@ -1,0 +1,28 @@
+--- a/agent.py
++++ b/agent.py
+@@ -421,0 +422,19 @@
++def racing_fill_row(ink, filled, x, y):
++    """Keep the bottom margin of the health sample on a damaged 16-row car."""
++    if not (8 <= x <= ink.width - 8 and ink.height // 2 + 9 <= y < ink.height - 8):
++        return y
++    # A centered sample normally leaves one more colored row below it.
++    if ink.getpixel((x, y + 7)):
++        return y
++    left, right = x - 5, x + 6
++    if ink.crop((left, y + 7, right, y + 9)).getbbox():
++        return y
++    if filled.crop((left, y + 5, right, y + 7)).getextrema()[0] != 255:
++        return y
++    # The replacement row must be a visible dark cap, never additional fill.
++    cap = (left, y - 7, right, y - 6)
++    if filled.crop(cap).getbbox() or ink.crop(cap).histogram()[255] < 9:
++        return y
++    return y - 1
++
++
+@@ -441,0 +461 @@
++        sample_y = racing_fill_row(ink, filled, x, y)
+@@ -452 +472,2 @@
+-    health = filled.crop((x - 5, y - 6, x + 6, y + 7)).histogram()[255] / 143
++        sample_y = y
++    health = filled.crop((x - 5, sample_y - 6, x + 6, sample_y + 7)).histogram()[255] / 143

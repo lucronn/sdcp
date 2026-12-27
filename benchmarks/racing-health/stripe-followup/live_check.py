@@ -11,6 +11,14 @@ sys.path.insert(0, str(HERE.parent / "queued-refill"))
 from audit_game import check_receipt, read
 
 
+def prepare_reader(reader):
+    tested = read(HERE / "scores/tested.json")
+    patch = HERE / "race-finish.patch"
+    assert sha256(patch.read_bytes()).hexdigest() == tested["patch"]
+    subprocess.run(["patch", "-p1", "-i", patch], cwd=reader, check=True)
+    assert sha256((reader / "practice_notebook.py").read_bytes()).hexdigest() == tested["practice_notebook.py"]
+
+
 def play(root):
     """Use the verified practice reader with the notebook from the original crash."""
     bench = HERE.parents[1]
@@ -18,11 +26,7 @@ def play(root):
     pins = read(bench / "odd-color-tiles/faint-colors/package.json")
     stage["stage"](root, notebook_release=dict(pins, release="faint-piece-colors"))
     reader = root / "source"
-    tested = read(HERE / "scores/tested.json")
-    patch = HERE / "race-finish.patch"
-    assert sha256(patch.read_bytes()).hexdigest() == tested["patch"]
-    subprocess.run(["patch", "-p1", "-i", patch], cwd=reader, check=True)
-    assert sha256((reader / "practice_notebook.py").read_bytes()).hexdigest() == tested["practice_notebook.py"]
+    prepare_reader(reader)
     trial = root / "trial.ipynb"
     digest = read(HERE / "scores/crash.json")["games"]["trial"]["notebook"]
     url = "https://github.com/lucronn/sdcp/releases/download/reserve-racing-step/sdcp-contest.ipynb"

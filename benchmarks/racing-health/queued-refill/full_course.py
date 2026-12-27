@@ -13,7 +13,8 @@ DAY = "2026-12-27"
 CIRCUITS = {"stock": {"off_line": 10}, "starters": dict.fromkeys(("blarglike","cavebots","asteroid_capitalist"), .5)}
 
 
-def native(root, circuit, role, *, trial_builder=build, trial_dir=HERE, course_seed=None):
+def native(root, circuit, role, *, trial_builder=build, trial_dir=HERE, course_seed=None,
+           prepare_reader=None):
     selected = root/"input"
     prepare = run_path(str(BENCH/"submission-output/public-roster/hosted-linux/prepare.py"))["stage"]
     pins = json.loads((BASE/"package.json").read_bytes())
@@ -26,6 +27,8 @@ def native(root, circuit, role, *, trial_builder=build, trial_dir=HERE, course_s
         assert pins == json.loads((trial_dir/"package.json").read_bytes())
     book = bundle/"sdcp-contest.ipynb"
     assert sha256(book.read_bytes()).hexdigest() == pins["notebook"]
+    if prepare_reader is not None:
+        prepare_reader(source)
     out = root/"evidence"
     out.mkdir()
     sys.path.insert(0, str(source))
@@ -52,6 +55,8 @@ def native(root, circuit, role, *, trial_builder=build, trial_dir=HERE, course_s
                "errors":recorded["agent_errors"],"dropped":recorded["dropped"],"refused":recorded["refused"],
                "receipts":sum(t["previous"].get("ok") is True for t in turns),
                "actions_sha256":sha256(json.dumps(actions,sort_keys=True,separators=(",",":")).encode()).hexdigest()}
+        if prepare_reader is not None:
+            run["practice_reader"] = sha256((source / "practice_notebook.py").read_bytes()).hexdigest()
         assert recorded["notebook_sha256"]==pins["notebook"] and checked["notebook"]==pins["notebook"]
         assert checked["matching_controls"]==checked["verified_requests"]==len(turns) and checked["status"]=="matched"
         if game=="off_line":
