@@ -16,6 +16,10 @@ In an independent 60-second organizer game, the selected notebook answered **299
 
 At **441.4 seconds** the August miner again ordered the five-stone smelter. The order was delivered on frame 8829. At 441.60 seconds the offer was still on screen. At 441.75 seconds the same hover showed the completed building and the stone counter read 54, down from 58. The run had all 2,249 scheduled replies and 2,248 preceding action receipts. The practice recorder kept the last two images in each four-frame packet, which bounds the transition to that 0.15-second interval. [Recorded pictures, resource balances and frame hashes](august-partial-window.json)
 
+### Trying the reading in the notebook
+
+In the 450-second August recording, the miner waited until **443.00 seconds** for its next click after the disputed Q. A trial notebook now checks the complete heading at the original hover and requires the delivered Q and every intervening skip. On the recorded decision at **441.80 seconds** the parent kept waiting and the trial marked the site built. On the ordinary November payment both made the same next move. Ten altered input or camera sequences left the construction unresolved. The comparison starts from a pending inspection at each pictured site. The registered live games exercise the full trajectory. [Two picture checks and ten controls](participant/checks.json) · [Trial code](participant/agent.patch) · [Live comparison criteria](participant/protocol.md)
+
 ### Reproduce
 
 Use the selected notebook's installed source and native helpers, the organizer environment from the [generator-price study](../generator-line/), and the [four original full-game archives](https://github.com/lucronn/sdcp/releases/tag/mine-scouting-full-games). Extract each historical game into a directory named for its archive under the same root. Set `games` to that root and `source` to the installed selected source. Run from the public repository.

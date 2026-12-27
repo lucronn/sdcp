@@ -8,6 +8,8 @@ On a live Cavebots replay the miner ordered a smelter at **42.0 seconds**. At **
 
 The disputed August purchase repeated. At **441.60 seconds** the construction offer was still visible. By **441.75 seconds** the site showed a full-health smelter and the stone counter fell by four. The camera recorder kept two of the four frames around each decision. [Pictures and game clock](benchmarks/cavebots/completed-smelter/august-partial-window.json)
 
+On the recorded August decision at **441.80 seconds**, a trial notebook recognized the finished smelter and moved on. The previous notebook kept waiting. The ordinary November purchase gave both the same next move. Ten altered pictures or input sequences kept the optical check from confirming a build. [Notebook comparison and controls](benchmarks/cavebots/completed-smelter/participant/checks.json) · [Registered live test](benchmarks/cavebots/completed-smelter/participant/protocol.md)
+
 ## Reading the generator price
 
 Both Cavebots players saw the same generator for sale at **62.8 seconds**. They had one iron and 23 stone. The old reader looked at three letters, missed the offer and ordered another dig. The revised reader checked the full price and pressed Q. At **63.2 seconds**, its stone counter dropped from **23 to 17**. With the same purchase timing, it finished April with **four buildings instead of two**, and one fewer excavation. [Watch the two decisions](media/practice-demos/cave-generator-price/the-generator-offer.mp4) · [Source, original pictures and measured outcomes](benchmarks/cavebots/generator-line/)

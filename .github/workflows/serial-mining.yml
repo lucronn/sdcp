@@ -6,7 +6,7 @@ on:
         description: Cavebots comparison
         type: choice
         default: scouting
-        options: [scouting, sampled-votes, purchase-rows, nearby-dig, visible-offer, generator-line]
+        options: [scouting, sampled-votes, purchase-rows, nearby-dig, visible-offer, generator-line, completed-smelter]
   release:
     types: [published]
 
@@ -49,7 +49,7 @@ jobs:
         run: python benchmarks/cavebots/scouting-order/confirmation/check_release.py "$RUNNER_TEMP/serial-mining"
 
   sampled-votes:
-    if: github.event_name == 'workflow_dispatch' && inputs.comparison != 'scouting'
+    if: github.event_name == 'workflow_dispatch' && inputs.comparison != 'scouting' && inputs.comparison != 'completed-smelter'
     runs-on: ubuntu-24.04
     timeout-minutes: ${{ inputs.comparison == 'generator-line' && 32 || 18 }}
     steps:
@@ -136,3 +136,48 @@ jobs:
             ${{ runner.temp }}/cave-votes/linux-games.tar.zst
             ${{ runner.temp }}/cave-votes/optical.json
             ${{ runner.temp }}/cave-votes/tests.txt
+
+  completed-smelter:
+    if: github.event_name == 'workflow_dispatch' && inputs.comparison == 'completed-smelter'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 28
+    strategy:
+      fail-fast: false
+      matrix:
+        course: [august, november]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /benchmarks/**/*.py
+            /benchmarks/cavebots/sampled-block-votes/
+            /benchmarks/cavebots/completed-smelter/
+            /benchmarks/cavebots/generator-line/
+            /benchmarks/cavebots/first-visible-offer/
+            /benchmarks/cavebots/scouting-order/**/archives.json
+            /benchmarks/flapping-gaps/**/retry-outcome/package.json
+            /benchmarks/submission-output/public-roster/hosted-linux/inputs.json
+            /benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install the public organizer and Chromium
+        run: |
+          python -m pip install -r benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
+          python -m playwright install chromium
+          if ! pkg-config --exists libjpeg; then sudo apt-get update -qq && sudo apt-get install -y libjpeg-dev; fi
+      - name: Play the two notebooks on the same runner
+        env:
+          COURSE: ${{ matrix.course }}
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: python -u benchmarks/cavebots/completed-smelter/participant/native.py "$RUNNER_TEMP/smelter" "$COURSE"
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: smelter-${{ matrix.course }}
+          compression-level: 0
+          path: |
+            ${{ runner.temp }}/smelter/*.tar.zst
+            ${{ runner.temp }}/smelter/installed-tests.txt
+            ${{ runner.temp }}/smelter/games/*/practice.json

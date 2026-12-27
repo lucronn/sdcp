@@ -1,0 +1,46 @@
+--- agent.py
++++ agent.py
+@@ -18,0 +19 @@
++from smelter_heading import visible as cave_finished_smelter
+@@ -4522,0 +4524 @@
++    build_receipt_frame: int | None = None
+@@ -4630 +4632 @@
+-    def reconcile(self, image, tiles, now, energy, iron, stone, role=None, *, unreachable=False):
++    def reconcile(self, image, tiles, now, energy, iron, stone, role=None, *, unreachable=False, frame=None):
+@@ -4667,0 +4670,3 @@
++                    if recipe == 'smelter' and frame is not None and not cave_finished_smelter(image, hover):
++                        self.order.frame = self.order.build_receipt_frame = frame
++                        self.order.hover = hover
+@@ -4676 +4681,3 @@
+-            if order.stone - stone >= (6 if order.tile == 'power' else 5):
++            spent = order.stone - stone >= (6 if order.tile == 'power' else 5)
++            if spent or (frame is not None and order.build_receipt_frame == frame
++                         and cave_finished_smelter(image, order.hover)):
+@@ -4713,0 +4721,20 @@
++    def note_build_receipt(self, obs, order):
++        previous = order.build_receipt_frame
++        order.build_receipt_frame = None
++        frame = getattr(obs, 'frame', None)
++        grid = obs.info.get('grid_frames')
++        if type(grid) is not int or grid <= 0 or type(frame) is not int or frame != previous + grid:
++            return
++        receipt = getattr(obs, 'last_action', {}) or {}
++        tool = 'press_key' if previous == order.frame else 'skip'
++        ran, received = receipt.get('run_frame'), receipt.get('received_frame')
++        if (receipt.get('tool') != tool or receipt.get('ok') is not True or receipt.get('frame') != frame
++                or receipt.get('error') is not None or receipt.get('replaced') or receipt.get('dropped')
++                or receipt.get('notice') or type(ran) is not int or type(received) is not int
++                or not previous < ran <= received <= frame):
++            return
++        x, y = order.hover
++        target = [round(x * obs.info['width'] / 960), round(y * obs.info['height'] / 540)]
++        if (getattr(obs, 'held', None) or {}).get('pointer') == target:
++            order.build_receipt_frame = frame
++
+@@ -4738,0 +4766,2 @@
++        if order and order.build_receipt_frame is not None:
++            self.note_build_receipt(obs, order)
+@@ -4833 +4862,2 @@
+-            action = self.reconcile(image, pending, now, energy, iron, stone, role, unreachable=unreachable)
++            action = self.reconcile(image, pending, now, energy, iron, stone, role,
++                                    unreachable=unreachable, frame=getattr(obs, 'frame', None))
