@@ -1,0 +1,27 @@
+--- a/agent.py
++++ b/agent.py
+@@ -4480,0 +4481,5 @@
++@lru_cache(maxsize=512)
++def cave_sample_vote(sample):
++    return cave_vote(*struct.unpack('3s3s3s3s3s', sample))
++
++
+@@ -4484 +4489 @@
+-    sampled = None
++    colors = None
+@@ -4487,3 +4492 @@
+-        if colors is not None:
+-            sampled = Image.frombytes('RGB', (len(CAVE_BLOCK_PROBES), len(CAVE_BLOCK_CENTERS)), colors)
+-    if sampled is None and isinstance(image, CaveView) and np is not None and image.raster is None:
++    if colors is None and isinstance(image, CaveView) and np is not None and image.raster is None:
+@@ -4493,3 +4496,2 @@
+-            sampled = cave_block_samples(source)
+-    if sampled is not None:
+-        pixels = sampled.load()
++            colors = cave_block_samples(source).tobytes()
++    if colors is not None:
+@@ -4497,2 +4499,2 @@
+-        for i, point in enumerate(CAVE_BLOCK_CENTERS):
+-            kind = cave_vote(pixels[0,i], pixels[1,i], pixels[2,i], pixels[3,i], pixels[4,i])
++        for point, (sample,) in zip(CAVE_BLOCK_CENTERS, struct.iter_unpack('15s', colors), strict=True):
++            kind = cave_sample_vote(sample)

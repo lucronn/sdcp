@@ -1,0 +1,7 @@
+# Read the five current colors once
+
+The development recording is the July trial from the serial mining study. The second board is the separately published November 90-second trial from the scouting study. The comparator is the selected `confirmed-flight-retry` notebook. Only the five-sample vote on an already sampled Cavebots board may change. Hold at most 512 entries. Leave the existing classifier and full-image fallback available.
+
+Require the same ordered classifications, occupied cells and controls on every survey and recorded turn. Record all cache misses and hits. Time eight complete passes per notebook on each map, alternating which starts, with a new player and cold vote cache at the start of each pass. Keep JPEG loading and independent evidence checks outside the player clock. Report whole-decision thread CPU, the 95th percentile and sampled survey CPU separately. To qualify a host, require at least 3% lower total decision CPU on each map, at least six of eight paired totals lower on each, and no more than 10% slower p95 on either. Report a miss.
+
+Use one new 45-second standard Cavebots map on each tested host, with the date 2032-01-14 and salt `cave-vote-january14-v1`. On each host, play both packaged notebooks and check all 224 actions and their 896 delivered pictures, the game clock, previous-action receipts, displayed outcome and official output. An experimental result may be published separately from the selected contest entry. [July camera](../scouting-order/confirmation/) · [November camera](../scouting-order/)
