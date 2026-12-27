@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Three frames and one point
+
+I changed how the driver reads its health. On a road it had never seen, it spent an extra **0.15 seconds** on the green line. Both cars hit the same obstacle at the same time. The old one scored 2,226. The new one scored **2,227**. I checked 119,960 pictures to find that point. [Watch the 19-second race](media/practice-demos/racing-visible-bottom/one-point.mp4) · [Frames and scores](benchmarks/racing-health/visible-bottom/one-point.json) · [Both finish screens](benchmarks/racing-health/visible-bottom/README.md) · [Five paired races](benchmarks/racing-health/visible-bottom/results/qualification.json)
+
+The other four races tied. The trial passed the practice test. On the Mac and Ubuntu the first 32 moves now match, up from 15. The next disagreement came from 14 missing pixels inside the car. Swapping just the measured position flipped both decisions. [See what each detector saw](benchmarks/racing-health/visible-bottom/next/new-turn.png) · [Both computers](benchmarks/racing-health/visible-bottom/hosts.json) · [Replayed decisions](benchmarks/racing-health/visible-bottom/next/next-turn.json)
+
 ## The row that changed the turn
 
 I ran the same driver on Mac and Ubuntu. At 3.2 seconds the Mac waited and Ubuntu moved up. Swapping two pixels was enough to change the decision. The Mac counted an extra row of blue as health. I measured from the bottom of the car and ran it again. This time it moved up. [Watch both runs](media/practice-demos/racing-visible-bottom/two-pixels.mp4) · [Frame hashes](benchmarks/racing-health/visible-bottom/film.json) · [All 16 combinations](benchmarks/racing-health/visible-bottom/swaps.json)
