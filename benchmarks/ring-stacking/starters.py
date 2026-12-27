@@ -17,26 +17,26 @@ def pins():
     return [json.loads((p/"package.json").read_bytes())["notebook"] for p in (HERE,CAVE/"dig-rows/nearby")]
 
 
-def verify(folder):
-    trial, selected=pins()
+def verify(folder, *, books=None, date=DATE, salt=SALT):
+    trial, selected=pins() if books is None else books
     report=json.loads((folder/"comparison/comparison.json").read_bytes())
     assert (report["driver_notebook"],report["comparison_notebook"])==(trial,selected)
-    card={"date":DATE,"salt":SALT,"driver":trial,"comparison":selected,"status":report["status"],
+    card={"date":date,"salt":salt,"driver":trial,"comparison":selected,"status":report["status"],
           "matched":report["matched_prefix"],"first_stop":report["first_stop"]}
     if report["status"]=="matched_observations":
         check=run_path(str(CAVE/"purchase/starters.py"))["check_circuit"]
-        card["games"]=check(folder,DATE,SALT,trial,selected)
+        card["games"]=check(folder,date,salt,trial,selected)
     return card
 
 
-def play(folder,harness,kit,trial,selected):
+def play(folder,harness,kit,trial,selected, *, books=None, date=DATE, salt=SALT):
     assert sha256(harness.read_bytes()).hexdigest()==RECORDER
-    assert [sha256(b.read_bytes()).hexdigest() for b in (trial,selected)]==pins()
+    assert [sha256(b.read_bytes()).hexdigest() for b in (trial,selected)]==(pins() if books is None else books)
     with folder.with_suffix(".log").open("x") as log:
         subprocess.run([sys.executable,"-B",harness,trial,folder,"--official",kit,"--game","all",
-                        "--minutes",".5","--practice-date",DATE,"--practice-seed-salt",SALT,"--hash-frames",
+                        "--minutes",".5","--practice-date",date,"--practice-seed-salt",salt,"--hash-frames",
                         "--compare-notebook",selected],cwd=harness.parent,stdout=log,stderr=subprocess.STDOUT,check=True)
-    return verify(folder)
+    return verify(folder,books=books,date=date,salt=salt)
 
 
 if __name__=="__main__":

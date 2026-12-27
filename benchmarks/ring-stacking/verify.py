@@ -83,8 +83,8 @@ def pictured_plus(photo, x, y):
                 and all(ink[a:a+3,b:b+3].sum()<=2 for a in (2,12) for b in (2,12)))
 
 
-def verify(folder, case, expected):
-    seconds, count, date, salt = CASES[case]
+def verify(folder, case, expected, *, settings=None):
+    seconds, count, date, salt = CASES[case] if settings is None else settings
     p = json.loads((folder/"practice.json").read_bytes())
     cams = json.loads((folder/"pictures.json").read_bytes())
     turns = [json.loads(l) for l in (folder/"turns.jsonl").read_bytes().splitlines()]
@@ -183,7 +183,7 @@ def verify(folder, case, expected):
             lifted=None
         last_rest=pos
     allowed=all((t=="press_key" and params.get("key") in {"ArrowLeft","ArrowRight","Space"}) or
-                (case=="four" and t=="click") for _,t,params in delivered)
+                (count == 4 and t=="click") for _,t,params in delivered)
     clicks=[]
     for turn in turns:
         if turn["tool"]=="click":
@@ -193,7 +193,7 @@ def verify(folder, case, expected):
     if clicks:
         keys=[t["frame"] for t in turns if t["tool"]=="press_key"]
         allowed=allowed and len(clicks)==1 and clicks[0]["pictured_plus"] and (not keys or clicks[0]["frame"]<min(keys))
-    if case=="four" and any(entry["count"]==4 for entry in counts):
+    if count == 4 and any(entry["count"]==4 for entry in counts):
         allowed=allowed and len(clicks)==1
     success=bool(schedule and allowed and len(final)>=2 and len(changes)==2**count-1 and not anomalies
                  and next_space==len(spaces) and last_rest==(2,)*count)

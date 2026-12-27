@@ -29,23 +29,27 @@ def from_archive(archive):
         return score({name:Path(temp)/name for name,_,_ in NAMES})
 
 
+def add_game(out, name, root):
+    files=[root/entry for entry in RECORDS]
+    index=root/"camera-requests.jsonl"
+    if index.is_file():
+        files.append(index)
+    keys={key for row in json.loads((root/"pictures.json").read_bytes()) for _,key in row["recent"]}
+    for key in sorted(keys):
+        path=root/"pictures"/(key+".jpg")
+        if sha256(path.read_bytes()).hexdigest()!=key:
+            raise ValueError(f"Unexpected camera file {key}")
+        files.append(path)
+    for p in files:
+        out.add(p,str(Path(name)/p.relative_to(root)),recursive=False)
+
+
 def pack(games,archive):
     cards=score(games)
     with tarfile.open(archive,"x:gz",compresslevel=4) as out:
         for name,_,_ in NAMES:
             root=games[name]
-            files=[root/entry for entry in RECORDS]
-            index=root/"camera-requests.jsonl"
-            if index.is_file():
-                files.append(index)
-            keys={key for row in json.loads((root/"pictures.json").read_bytes()) for _,key in row["recent"]}
-            for key in sorted(keys):
-                path=root/"pictures"/(key+".jpg")
-                if sha256(path.read_bytes()).hexdigest()!=key:
-                    raise ValueError(f"Unexpected camera file {key}")
-                files.append(path)
-            for p in files:
-                out.add(p,str(Path(name)/p.relative_to(root)),recursive=False)
+            add_game(out, name, root)
     assert from_archive(archive)==cards
     return cards
 
