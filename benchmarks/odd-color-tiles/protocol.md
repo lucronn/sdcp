@@ -1,0 +1,7 @@
+# Find the differently shaded tile
+
+Use the organizer's ordinary offline camera and click input on two independently published perception games. The task asks for the one piece that differs in color from its peers. Withhold the title, genre and game identifier. A player may use the supplied goal and controls. Keep the upstream game logic unchanged. Record any asset URL relocation required for offline hosting.
+
+Use [Faint](https://github.com/rahulatrkm/faint/tree/74f7e25e3d83cf2031e66dbc82887460f0f04510) at 840 × 680 for development on 2033-06-03, salt `shade-wide-v1`. Play 30 seconds per notebook. First run the selected ring release. Freeze the candidate before playing a 494 × 760 Faint board on 2033-06-07, salt `shade-narrow-v1`, and [Color Hunter](https://github.com/jesusgm/color-hunter/tree/53f9aeb5212bc389b137bb8c814ad79a1b5f3b40) at 990 × 620 on 2033-06-11, salt `shade-circles-v1`. Keep the first game per notebook per condition. Compare all three pairs against the currently selected notebook. The compact source parent restores identical policy files.
+
+Count a correct click only when the differing piece is visible at the delivered coordinates and a subsequent picture confirms progress. Record mistakes, unchanged boards, incomplete schedules and ambiguous evidence separately. Aim for six confirmed correct choices on each square game and four in the independent circle game. Check each input receipt and the organizer's output. Compare both notebooks on the four public starter games before changing the selected download.
