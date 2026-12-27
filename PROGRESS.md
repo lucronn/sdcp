@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Making room in the contest notebook
+
+The selected notebook had **4,608 bytes** of upload room left. Packing five large game readers cut the official Kaggle request from **1,043,968 to 922,885 bytes**. The next build has **125,691 bytes** to spend. I downloaded all **27 Python files** Kaggle actually ran and compared all 981,859 bytes with the parent. Every byte matched. The compact build also matched **596 of 596 controls** over four public practice games. [Exact upload sizes](benchmarks/submission-output/compact-policy-sources/measurement.json) · [Kaggle’s output files and source receipt](benchmarks/submission-output/compact-policy-sources/hosted-sources.json) · [Starter games and reproduction](benchmarks/submission-output/compact-policy-sources/)
+
 ## Waiting for the ring to move
 
 The first player pressed Space again before the game showed the lift. It put the ring back twice and finished in **25.3 seconds with 17 drops**. Waiting for the ring to visibly move brought that down to **24.1 seconds and 15 drops**, the shortest solution. The replay pauses on the exact picture where the players chose differently. [Watch the two players](media/practice-demos/ring-stacking/after-the-lift.mp4) · [The two keys and the shared picture](benchmarks/ring-stacking/confirmed-moves/original-board-mac.json)
