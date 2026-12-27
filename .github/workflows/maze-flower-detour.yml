@@ -16,6 +16,7 @@ on:
           - second-return
           - open-approach
           - charged-cycle
+          - common-step
       boards:
         description: Diagnostic, previous comparison, or fresh boards
         type: choice
@@ -28,6 +29,7 @@ permissions:
   contents: read
 jobs:
   play:
+    if: inputs.participant != 'common-step' || inputs.boards == 'fresh'
     strategy:
       fail-fast: false
       matrix:
@@ -38,6 +40,7 @@ jobs:
             inputs.boards == 'fresh' && inputs.participant == 'return-intercept' && '["nov29","nov30","dec01","dec02"]' ||
             inputs.boards == 'fresh' && inputs.participant == 'harvest-step' && '["dec03","dec04","dec05","dec06"]' ||
             inputs.boards == 'fresh' && inputs.participant == 'second-return' && '["dec07","dec08","dec09","dec10"]' ||
+            inputs.boards == 'fresh' && inputs.participant == 'common-step' && '["dec11","dec12","dec13","dec14"]' ||
             inputs.boards == 'fresh' && '["nov27","nov28"]' ||
             (inputs.participant == 'station-approach' || inputs.participant == 'second-return' || inputs.participant == 'open-approach') && '["dec06"]' ||
             inputs.participant == 'harvest-step' && '["nov25"]' ||
@@ -47,7 +50,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     env:
-      STUDY: benchmarks/maze-reserves/${{ (inputs.boards == 'diagnostic' || (inputs.boards == 'previous' && inputs.participant == 'charged-cycle') || (inputs.boards == 'fresh' && (inputs.participant == 'return-intercept' || inputs.participant == 'harvest-step' || inputs.participant == 'second-return'))) && inputs.participant || 'flower-return' }}
+      STUDY: benchmarks/maze-reserves/${{ (inputs.boards == 'diagnostic' || (inputs.boards == 'previous' && inputs.participant == 'charged-cycle') || (inputs.boards == 'fresh' && (inputs.participant == 'return-intercept' || inputs.participant == 'harvest-step' || inputs.participant == 'second-return' || inputs.participant == 'common-step'))) && inputs.participant || 'flower-return' }}
       NATIVE: benchmarks/maze-flower-approach/shared-arrow/pictured-landings/qualification/native.py
       CASE: ${{ matrix.case }}
       ROLE: ${{ matrix.role }}
@@ -71,6 +74,9 @@ jobs:
             /benchmarks/maze-reserves/second-return/*.json
             /benchmarks/maze-reserves/open-approach/*.json
             /benchmarks/maze-reserves/charged-cycle/*.json
+            /benchmarks/maze-reserves/common-step/*.json
+            /benchmarks/falling-blocks/first-shift/package.json
+            /benchmarks/falling-blocks/first-shift/selection.json
             /benchmarks/ring-stacking/brief/package.json
             /benchmarks/ring-stacking/brief/selection.json
             /benchmarks/maze-reserves/nearby-exit/*.json
@@ -147,6 +153,6 @@ jobs:
       - name: Publish the original camera and game receipts
         env:
           GH_TOKEN: ${{ github.token }}
-          PARTICIPANT: ${{ (inputs.boards == 'diagnostic' || (inputs.boards == 'previous' && inputs.participant == 'charged-cycle') || (inputs.boards == 'fresh' && (inputs.participant == 'return-intercept' || inputs.participant == 'harvest-step' || inputs.participant == 'second-return'))) && inputs.participant || 'flower-return' }}
+          PARTICIPANT: ${{ (inputs.boards == 'diagnostic' || (inputs.boards == 'previous' && inputs.participant == 'charged-cycle') || (inputs.boards == 'fresh' && (inputs.participant == 'return-intercept' || inputs.participant == 'harvest-step' || inputs.participant == 'second-return' || inputs.participant == 'common-step'))) && inputs.participant || 'flower-return' }}
         run: |
           gh release upload "maze-$PARTICIPANT" --repo "$GITHUB_REPOSITORY" "$RUNNER_TEMP"/recording/*
