@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Which rows repeat in the racing camera
+
+About **62% of the resized rows** in two Off Line recordings could be copied from the row above. The revised reader returned the same pixels on **1,168 pictures** and made the same **297 steering decisions**. On a fresh race, both notebooks scored **168** on Mac and Ubuntu. All **149** decision pictures and controls matched within each pair. [Watch the 10-second row overlay](media/practice-demos/racing-camera-rows/repeated-rows.mp4) · [Pictures and controls from the fresh race](benchmarks/held-out-racing/equal-camera-rows/mac-fresh.json)
+
+On the first recording, the revised reader used 1.7% less decision CPU on Mac and 0.8% less on Ubuntu. On the second, it used 6.8% more on Mac and 16.9% more on Ubuntu. A same-thread Mac follow-up measured less than a 1% change either way. I kept the current contest release. [Paired timings, accuracy and independent Linux tests](benchmarks/held-out-racing/equal-camera-rows/) · [Selection criteria](benchmarks/held-out-racing/equal-camera-rows/qualification.json)
+
 ## Finishing two unopened color games
 
 I froze both notebooks before choosing two more Color Hunter courses. The previous notebook stopped at **levels 28 and 29**. The revision reached the game's **level-30 win screen on both courses in 17.6 seconds**, first on Mac and again on Ubuntu. Every game kept all three lives. [Watch both Ubuntu finishes](media/practice-demos/odd-color-tiles/two-unopened-boards.mp4) · [Eight final screens](benchmarks/odd-color-tiles/faint-colors/win-check/final-screens.png) · [Registered conditions and all results](benchmarks/odd-color-tiles/faint-colors/win-check/)
