@@ -2,6 +2,16 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## One flower for two seconds
+
+I fixed the missed flower. My score went down.
+
+The new route cost two seconds. Ten floors later the player went up, down and up again while another flower got away.
+
+At the last staircase both players had 41 nutrients. One had **1.4 seconds** left and picked up a flower on the way out. The other had **1.2** and took the stairs. That fifth of a second was worth **31 points**.
+
+The detour scored **1,271**. The earlier trial scored **1,302**. I kept the current player at **1,333**. [Watch the 42-second comparison](media/practice-demos/maze-flower-detour/one-flower.mp4) · [Measurements](benchmarks/maze-reserves/flower-detour/README.md) · [Practice notebook and cameras](https://github.com/lucronn/sdcp/releases/tag/maze-flower-detour) · [Issue 316](https://github.com/lucronn/sdcp/issues/316)
+
 ## Two steps to the stairs
 
 My maze player went back and forth in front of the stairs. Apparently it needed a second opinion.

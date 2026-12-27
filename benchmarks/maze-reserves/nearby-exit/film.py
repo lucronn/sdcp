@@ -40,8 +40,8 @@ def canvas(title, lead, stamp):
     return image, draw
 
 
-def pane(image, d, slot, data, focus, end):
-    _, name, color = SIDES[slot]
+def pane(image, d, slot, data, focus, end, *, sides=SIDES):
+    _, name, color = sides[slot]
     row, jpeg = data
     pos = row["maze_tiles"].index("@")
     hud = row["hud"]
@@ -58,12 +58,13 @@ def pane(image, d, slot, data, focus, end):
     image.paste(view, (x, 300))
     label = "Arrived" if done else (key.removeprefix("Arrow") or "Wait")
     text(d, x + 22, 728, label, 27, color, True)
-    text(d, x + 638, 728, f"{hud['battery']} charge   /   {hud['nutrients']} nutrients",
+    unit = "nutrient" if hud["nutrients"] == 1 else "nutrients"
+    text(d, x + 638, 728, f"{hud['battery']} charge   /   {hud['nutrients']} {unit}",
          26, PAPER, False, "rm")
 
 
-def overview(samples, tick, peaks, host, *, freeze=False):
-    before, after = [peaks[role] for role, _, _ in SIDES]
+def overview_heading(peaks, sides, host, freeze):
+    before, after = [peaks[role] for role, _, _ in sides]
     title = "The next two minutes in six seconds."
     lead = "Each camera stops at its highest score. Watch the circles."
     stamp = "20× SPEED"
@@ -72,8 +73,12 @@ def overview(samples, tick, peaks, host, *, freeze=False):
         lead = (f"The game multiplies floor by nutrients. {before['floor']} × {before['nutrients']} became "
                 f"{after['floor']} × {after['nutrients']}.")
         stamp = "BEST SCORES"
-    image, draw = canvas(title, lead, f"NOVEMBER 13     /     {host}     /     {stamp}")
-    for i, (role, name, color) in enumerate(SIDES):
+    return title, lead, f"NOVEMBER 13     /     {host}     /     {stamp}"
+
+
+def overview(samples, tick, peaks, host, *, freeze=False, sides=SIDES, heading=None):
+    image, draw = canvas(*(heading or overview_heading(peaks, sides, host, freeze)))
+    for i, (role, name, color) in enumerate(sides):
         row, jpeg = samples[role][min(tick, peaks[role]["frame"])]
         hud = row["hud"]
         x = 48 + i * 684

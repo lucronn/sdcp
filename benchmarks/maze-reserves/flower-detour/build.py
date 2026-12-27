@@ -1,4 +1,4 @@
-"""Rebuild the battery detour participant against the exact selected source."""
+"""Rebuild the battery detour participant from the preceding nearby-exit trial."""
 from pathlib import Path
 from runpy import run_path
 import subprocess
