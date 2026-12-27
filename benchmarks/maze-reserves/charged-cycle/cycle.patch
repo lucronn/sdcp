@@ -1,0 +1,114 @@
+--- a/agent.py
++++ b/agent.py
+@@ -3569,6 +3569,78 @@
+         return None
+
+
++class PaidExitLoop:
++    """Two witnessed round trips on one empty edge, followed by at most two exit steps."""
++    def __init__(self):
++        self.path = deque(maxlen=5)
++        self.frame = self.room = self.charge = self.board = None
++        self.expected = self.departure = None
++
++    def observe(self, obs, cells, hud, last_key):
++        viewport = HarvestWalk.clock(obs)
++        receipt = getattr(obs, 'last_action', None) or {}
++        ran, received = receipt.get('run_frame'), receipt.get('received_frame')
++        floor, food, charge = (hud.get(k) for k in ('floor', 'nutrients', 'battery'))
++        if (not viewport or obs.info['remaining_s'] <= 5
++                or not all(type(n) is int for n in (floor, food, charge, hud.get('score')))
++                or not 0 < floor < food or not 24 < charge <= 50 or hud['score'] != floor * food
++                or not TerminalMazeExit.valid_board(cells)
++                or receipt.get('frame') != obs.frame or receipt.get('ok') is not True
++                or receipt.get('tool') != ('press_key' if last_key else 'skip')
++                or type(ran) is not int or type(received) is not int or not obs.frame - 4 < ran <= received <= obs.frame
++                or any(receipt.get(k) for k in ('error', 'notice', 'dropped', 'replaced', 'refused'))):
++            self.path.clear()
++            self.departure = self.expected = None
++            return
++        player = cells.index('@')
++        board = ''.join(cells)
++        room = viewport, floor, food, board.translate(DUNGEON_STATIC)
++        if self.path and self.frame + 4 == obs.frame and self.room == room:
++            # An acknowledged key still shows the old position. The next skip must show its cost.
++            if (last_key in DUNGEON_KEYS and self.expected is None
++                    and self.path[-1] == player and charge == self.charge):
++                dest = player + CrossingRoutes.OFFSETS[DUNGEON_KEYS.index(last_key)]
++                if (0 <= dest < len(cells) and abs(dest % 30 - player % 30) <= 1
++                        and self.board[dest] == cells[dest] == '.'):
++                    self.expected = dest
++                    self.frame = obs.frame
++                    return
++            if last_key is None and player == self.expected and charge == self.charge - 1:
++                self.path.append(player)
++                self.frame, self.charge, self.board, self.expected = obs.frame, charge, board, None
++                return
++        self.path.clear()
++        self.path.append(player)
++        self.frame, self.room, self.charge, self.board = obs.frame, room, charge, board
++        self.expected = self.departure = None
++
++    def redirect(self, cells, player, stairs, proposed):
++        if self.expected is not None or len(self.path) < 5 or proposed not in DUNGEON_KEYS:
++            return None
++        a, b, c, d, e = self.path
++        if player != e or player + CrossingRoutes.OFFSETS[DUNGEON_KEYS.index(proposed)] != d:
++            return None
++        repeated = a == c == e and b == d
++        if not repeated and self.departure != (self.frame - 8, d, e):
++            return None
++        walls = bytes(tile == '#' for tile in cells)
++        exits = dungeon_passages(walls)[player]
++        if any(cells[dest] in 'fb' for dest, _ in exits):
++            return None
++        batteries = tuple(i for i, tile in enumerate(cells) if tile == 'b')
++        if len(batteries) > 5:
++            return None
++        route = dungeon_routes(cells, player).get(stairs)
++        if not route or route[0] > (2 if repeated else 1) or route[1] == proposed:
++            return None
++        key = dungeon_charge_plan(walls, batteries, player, stairs, self.charge)[1]
++        if key != route[1]:
++            return None
++        dest = player + CrossingRoutes.OFFSETS[DUNGEON_KEYS.index(key)]
++        self.departure = (self.frame, player, dest) if dest != stairs else None
++        return key
++
++
+ class DungeonNavigator:
+     # Try other chase distances only after an exhausted run on the same layout.
+     SETTINGS = ((7, 7), (5, 4), (9, 8), (5, 10), (11, 4))
+@@ -3577,6 +3649,7 @@
+     def __init__(self):
+         self.chase = BloomChase(*self.OPENING)
+         self.reversals = DungeonReversals()
++        self.exit_loop = PaidExitLoop()
+         self.last_image = None
+         self.last_scene = None
+         self.readings = DungeonReadings()
+@@ -3817,6 +3890,10 @@
+                 return None
+             self.recognized = True
+         self.observe_run(cells, hud, board_visible)
++        if not self.charge_trials and not self.trials and not self.exhausted and cells == self.last_scene[0]:
++            self.exit_loop.observe(obs, cells, hud, self.room_memory.crossings.last_reply)
++        else:
++            self.exit_loop.path.clear()
+         base = self.setting, self.use_charge_route
+         previous = self.room_memory.override
+         prior_frame = self.room_memory.frame
+@@ -3972,6 +4049,13 @@
+             if pickup_key:
+                 key = pickup_key
+                 corridor_allowed = False
++        elif (corridor_allowed and budget_move is None and crossing_key is None and recalled is None
++                and self.active_charge_route and self.room_memory.reserves.target is None
++                and self.room_memory.override is None and cells == pictured_cells):
++            exit_key = self.exit_loop.redirect(cells, player, stairs, key)
++            if exit_key:
++                key = exit_key
++                corridor_allowed = False
+         if key and food is not None and floor is not None:
+             offset = {'ArrowUp': -DUNGEON_WIDTH, 'ArrowDown': DUNGEON_WIDTH,
+                       'ArrowLeft': -1, 'ArrowRight': 1}.get(key)
