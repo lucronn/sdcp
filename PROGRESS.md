@@ -8,6 +8,8 @@ The first player pressed Space again before the game showed the lift. It put the
 
 On a fresh square board, the earlier notebook accidentally clicked the plus twice and set up five rings. It lifted one and stayed there. The revision clicked once and solved the four-ring game. The original game counters read **0/31 and 15/15** on Mac. [See the four final game screens](benchmarks/ring-stacking/confirmed-moves/mac-counters.png) · [Reproduce the comparison](benchmarks/ring-stacking/confirmed-moves/)
 
+Ubuntu reproduced both Mac finishes in **24.1 seconds and 15 drops**. The revised player also matched all **596 decisions** from the preceding ring player on the four public starter games. Kaggle’s private copy reproduced all **598 decisions** on the original and square four-ring boards. [Ubuntu counters](benchmarks/ring-stacking/confirmed-moves/ubuntu-counters.png) · [Four-game comparison](benchmarks/ring-stacking/confirmed-moves/public-starters.json) · [Qualified notebook and source](https://github.com/lucronn/sdcp/releases/tag/confirmed-ring-moves)
+
 ## Moving a stack of rings
 
 The previous contest notebook watched a three-ring puzzle for 30 seconds and moved nothing. The new player solved it in **10.90 seconds** on both a wide and a narrow board. Each finish took exactly seven drops. On a fresh four-ring board it clicked the plus button, moved the stack to the right in **25.30 seconds**, and finished with **17 drops against a minimum of 15**. Two early lifts put the ring straight back. [Watch the two notebooks side by side](media/practice-demos/ring-stacking/three-and-four-rings.mp4) · [All six Mac games and their input receipts](benchmarks/ring-stacking/mac-results.json)
