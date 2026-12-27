@@ -1,0 +1,60 @@
+--- a/agent.py
++++ b/agent.py
+@@ -2976,6 +2976,47 @@
+             self.clear()
+         self.observe(floor, stairs, food, charge, player)
+         self.high_frame = frame
++
++    def flower_after_return(self, cells, player, stairs, charge, proposed, seconds):
++        """Use a wall beside a flower instead of starting the same empty trip again."""
++        if self.high_frame is None or len(self.steps) < 3 or not 24 < charge <= 50:
++            return None
++        if self.steps[-3][2] != player or self.steps[-1][2] != player:
++            return None
++        previous = self.steps[-2][2]
++        walls = bytes(tile == '#' for tile in cells)
++        links = dungeon_passages(walls)
++        junction = links[player]
++        if len(junction) != 4 or (previous, proposed) not in junction:
++            return None
++        if any(cells[cell] != '.' for cell, _ in junction):
++            return None
++
++        # A wall lets the player spend a turn in place to meet the moving flower.
++        options = [(cell, key, target) for cell, key in junction if cell != previous
++                   for target, _ in links[cell] if cells[target] == 'f']
++        if not options:
++            return None
++        exit_path = dungeon_routes(cells, player).get(stairs)
++        batteries = tuple(i for i, tile in enumerate(cells) if tile == 'b')
++        if not exit_path or exit_path[0] <= 3 or len(batteries) > 5:
++            return None
++        reserve, length, *_ = _waypoint_charge(walls, batteries, previous, stairs, charge - 1)
++        blocked = tuple(2 if i == stairs else wall for i, wall in enumerate(walls))
++        walks, intercept = flower_intercept_board(blocked)
++        best, choice = 0., None
++        for cell, key, flower in options:
++            if not any(dest == cell for dest, _ in walks[cell]):
++                continue
++            budget, steps, *_ = _waypoint_charge(walls, batteries, cell, stairs, charge - 1)
++            if budget <= 14 or budget < reserve - 2 or steps > length + 2:
++                continue
++            if (2 * (steps + 1) + 1) * 4 > seconds * 20:
++                continue
++            chance = intercept(cell, flower, 5)
++            if chance >= .55 and chance >= intercept(previous, flower, 5) + .15 and chance > best:
++                best, choice = chance, key
++        return choice
+
+     def diversion(self, cells, player, stairs, charge, proposed):
+         """Take one affordable exit step only if the proposed arrow repeats this empty walk."""
+@@ -3969,6 +4010,9 @@
+             if (not diversion and fallback and self.room_memory.reserves.target is None
+                     and type(prior_frame) is int and prior_frame + 4 == self.reversals.high_frame):
+                 diversion = battery_flower_step(cells, player, stairs, charge, key, info['remaining_s'])
++                if not diversion:
++                    diversion = self.reversals.flower_after_return(
++                        cells, player, stairs, charge, key, info['remaining_s'])
+             if diversion:
+                 key = diversion
+                 corridor_allowed = False

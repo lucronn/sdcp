@@ -1,6 +1,14 @@
-name: Check the battery detour against the original maze cameras
+name: Check a flower approach against the original maze cameras
 on:
   workflow_dispatch:
+    inputs:
+      participant:
+        description: Practice notebook to check
+        type: choice
+        default: flower-detour
+        options:
+          - flower-detour
+          - flower-return
 permissions:
   contents: read
 jobs:
@@ -8,7 +16,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     env:
-      STUDY: benchmarks/maze-reserves/flower-detour
+      STUDY: benchmarks/maze-reserves/${{ inputs.participant }}
       NATIVE: benchmarks/maze-flower-approach/shared-arrow/pictured-landings/qualification/native.py
       GGA_PER_GAME_CAP_S: "900"
     steps:
@@ -21,6 +29,7 @@ jobs:
             /benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
             /benchmarks/maze-reserves/visible-charge/last-point/reduced-camera/*.json
             /benchmarks/maze-reserves/flower-detour/*.json
+            /benchmarks/maze-reserves/flower-return/*.json
             /benchmarks/maze-reserves/nearby-exit/*.json
       - uses: actions/setup-python@v6
         with:
@@ -39,7 +48,7 @@ jobs:
           mkdir "$RUNNER_TEMP/maze/games"
           python "$NATIVE" play "$RUNNER_TEMP/maze" nov26 trial --study "$STUDY/study.json"
           python "$NATIVE" audit "$RUNNER_TEMP/maze" nov26 trial --study "$STUDY/study.json"
-          python "$STUDY/package_clock.py" "$RUNNER_TEMP/maze" ubuntu "$RUNNER_TEMP/assets"
+          python benchmarks/maze-reserves/flower-detour/package_clock.py "$RUNNER_TEMP/maze" ubuntu "$RUNNER_TEMP/assets"
       - uses: actions/upload-artifact@v6
         with:
           name: detour-clock
@@ -73,6 +82,7 @@ jobs:
       - name: Publish the original camera and game receipts
         env:
           GH_TOKEN: ${{ github.token }}
+          PARTICIPANT: ${{ inputs.participant }}
         run: |
           gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --name detour-clock --dir "$RUNNER_TEMP/recording"
-          gh release upload maze-flower-detour --repo "$GITHUB_REPOSITORY" "$RUNNER_TEMP"/recording/*
+          gh release upload "maze-$PARTICIPANT" --repo "$GITHUB_REPOSITORY" "$RUNNER_TEMP"/recording/*
