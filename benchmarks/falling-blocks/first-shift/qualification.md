@@ -31,6 +31,10 @@ Each game ends before the last command gets a following picture. I also checked 
 
 The release package passed 1,067 tests. The separate development build passed 1,028 tests before the change, then 1,056 in staging and 1,056 after installation. Only the falling-block cell changed in that build. The installed development player also matched all 3,596 recorded board decisions. [Development identities](development.json)
 
+## Selected download and submission rehearsal
+
+I checked that the [selected download](https://github.com/lucronn/sdcp/releases/download/first-shift-wait/sdcp-contest.ipynb) and the local practice entry contain the same 1,092,461 bytes. I fetched Kaggle version 1 again. The official client prepared a request for `submission.parquet` from that version. I intercepted the request locally, so the rehearsal used zero ranked submissions. [Rehearsal](handoff.json) · [Client check](../../submission-output/first-ranked-entry/qualify.py) · [Issue 335](https://github.com/lucronn/sdcp/issues/335)
+
 ## Reproduce the checks
 
 Use the [practice environment and archives](README.md#replay-the-measurements) and run these commands from this directory. The circuit check downloads and verifies the original records when the files are absent locally.
