@@ -7,7 +7,7 @@ import sys
 import tarfile
 
 from assess import HOSTS
-from games import HERE, KEYBOARD, PILOT, check_player, read
+from games import HERE, KEYBOARD, PILOT, check_player, read, save
 
 
 def untimed(trace):
@@ -39,8 +39,9 @@ def recount(host, case, work, kit, selected, trial, archive):
     assert read(work / case / "result.json") == expected
     trace = read(HERE / "traces.json")[host][case]
     assert untimed(read(work / case / "trace.json")) == untimed(trace)
-    baseline = selected_trace(case, work / "games", kit, selected)
-    assert baseline == read(HERE / "selected_traces.json")[host][case]
+    baseline = work / case / "selected_trace.json"
+    save(baseline, selected_trace(case, work / "games", kit, selected))
+    assert read(baseline) == read(HERE / "selected_traces.json")[host][case]
     return {role: (row["confirmed_swaps"], row["won_s"]) for role, row in expected["runs"].items()}
 
 
