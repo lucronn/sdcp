@@ -1,0 +1,34 @@
+--- a/agent.py
++++ b/agent.py
+@@ -4953,1 +4953,16 @@
++    def prepare_dig_board(self, order, frame, read_reach):
++        """Decide which rows to decode. Completion still needs the current stone and tile."""
++        x, y = order.point
++        distance = abs(x - self.core[0]) + abs(y - self.core[1])
++        age = None
++        if order.delivered and type(frame) is int and type(order.frame) is int:
++            age = frame - order.frame
++        if read_reach:
++            # Adjacent digs usually need the board on the second check (frame 16).
++            if distance == 32 and age in (8, 24, 32):
++                return False
++            return distance <= 3 * 32
++        # Four blocks away, catch the first check after the notice window.
++        return distance == 4 * 32 and age == 40
++
+     def decide(self, obs, *, require_match=False):
+@@ -4969,6 +4984,5 @@
+         elif read_reach:
+-            x, y = order.point
+-            distance = abs(x - self.core[0]) + abs(y - self.core[1])
+-            # A nearby dig often needs the next board from this very same picture.
+-            image = cave_image(obs.image, bands=True, packed=distance <= 3 * 32,
++            y = order.point[1]
++            packed = self.prepare_dig_board(order, getattr(obs, 'frame', None), read_reach)
++            image = cave_image(obs.image, bands=True, packed=packed,
+                                requested=((y-6, y+7), (y+31, y+47), (498, 526)))
+@@ -4984,2 +4998,4 @@
+                     rows = ((y-6, y+7),)
++                    if self.prepare_dig_board(order, getattr(obs, 'frame', None), read_reach):
++                        waiting_on_balance = False
+             image = cave_image(obs.image, bands=True, resource_first=waiting_on_balance,

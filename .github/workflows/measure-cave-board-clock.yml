@@ -1,0 +1,73 @@
+name: Compare the Cavebots board reads
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'benchmarks/cavebots/board-clock/board-clock.patch'
+      - 'benchmarks/cavebots/board-clock/reader.py'
+      - 'benchmarks/cavebots/board-clock/trace.py'
+      - 'benchmarks/cavebots/board-clock/match.py'
+      - 'benchmarks/cavebots/board-clock/live_pair.py'
+      - '.github/workflows/measure-cave-board-clock.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  comparison:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      STUDY: benchmarks/cavebots/board-clock
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /benchmarks/**/*.py
+            /benchmarks/submission-output/public-roster/hosted-linux/inputs.json
+            /benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
+            /benchmarks/falling-blocks/cleared-entry/selection.json
+            /benchmarks/falling-blocks/cleared-entry/package.json
+            /benchmarks/cavebots/scouting-order/archives.json
+            /benchmarks/cavebots/scouting-order/confirmation/archives.json
+            /benchmarks/cavebots/board-clock/*
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install the organizer runtime
+        run: |
+          python -m pip install -r benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
+          if ! pkg-config --exists libjpeg; then sudo apt-get install -y libjpeg-dev; fi
+          python -m playwright install chromium
+          zstd --version
+      - name: Verify both installed notebooks and their complete test suites
+        run: python -Bu "$STUDY/prepare_players.py" "$RUNNER_TEMP/board-clock"
+      - name: Verify 7345 commands, crops and boards and time eight pairs per short recording
+        run: python -Bu "$STUDY/match.py" "$RUNNER_TEMP/board-clock"
+      - name: Play the two new 30-second games
+        run: |
+          cd "$RUNNER_TEMP/board-clock"
+          python -Bu "$GITHUB_WORKSPACE/$STUDY/live_pair.py" live selected/kit selected/source selected/sdcp-contest.ipynb trial/sdcp-contest.ipynb
+      - name: Retain the organizer cameras
+        if: always()
+        run: |
+          cd "$RUNNER_TEMP/board-clock"
+          if [ -d live ]; then
+            tar --zstd -cf cameras.tar.zst live/live-{parent,trial}/{pictures,pictures.json,turns.jsonl,practice.json,gga_run_details.json,submission.parquet,camera-requests.jsonl}
+          fi
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: cave-board-clock-ubuntu
+          if-no-files-found: error
+          path: |
+            ${{ runner.temp }}/board-clock/selected-tests.txt
+            ${{ runner.temp }}/board-clock/selected/stage.json
+            ${{ runner.temp }}/board-clock/trial/package.json
+            ${{ runner.temp }}/board-clock/trial/installed-tests.txt
+            ${{ runner.temp }}/board-clock/evidence
+            ${{ runner.temp }}/board-clock/live/summary.json
+            ${{ runner.temp }}/board-clock/cameras.tar.zst
