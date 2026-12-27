@@ -72,6 +72,17 @@ def read_frame(photo, centers, top, bottom):
     return tuple(p for _,p,_,_ in pieces), (lifted[0] if lifted else None)
 
 
+def pictured_plus(photo, x, y):
+    h,w=photo.shape[:2]
+    if not (10<=x<w-10 and 10<=y<h-10):
+        return False
+    ink=photo[y-8:y+9,x-8:x+9].mean(axis=2)>45
+    # The two strokes intersect near the click. A minus and a play triangle fail this check.
+    return bool(ink[6:11,3:14].sum(axis=1).max()>=9
+                and ink[3:14,6:11].sum(axis=0).max()>=9
+                and all(ink[a:a+3,b:b+3].sum()<=2 for a in (2,12) for b in (2,12)))
+
+
 def verify(folder, case, expected):
     seconds, count, date, salt = CASES[case]
     p = json.loads((folder/"practice.json").read_bytes())
@@ -106,19 +117,26 @@ def verify(folder, case, expected):
     first_id=photos[min(photos)]
     layout=posts(pixels(folder,first_id))
     states={}
-    checked={}
     for key in dict.fromkeys(photos.values()):
         states[key]=read_frame(pixels(folder,key),*layout)
     last_rest=None
     last_key=None
     lifted=None
     lifts=[]
+    returns=[]
     changes=[]
     anomalies=[]
     counts=[]
     final=[]
-    def last_space(f):
-        return next((t for t,tool,args in reversed(delivered) if t<=f and tool=="press_key" and args["key"]=="Space"),None)
+    spaces=[t for t,tool,args in delivered if tool=="press_key" and args["key"]=="Space"]
+    next_space=0
+    def match_space(f):
+        nonlocal next_space
+        if next_space==len(spaces) or spaces[next_space]>f:
+            return None
+        tick=spaces[next_space]
+        next_space+=1
+        return tick
     for f,key in sorted(photos.items()):
         state=states[key]
         if state is None:
@@ -131,7 +149,7 @@ def verify(folder, case, expected):
         last_key=key
         if air is not None:
             if lifted is None and last_rest is not None:
-                space=last_space(f)
+                space=match_space(f)
                 lifted={"rank":air,"frame":f,"photo":key,"command":space,"from":last_rest[air]}
                 lifts.append(lifted)
             continue
@@ -143,7 +161,7 @@ def verify(folder, case, expected):
             diff=[i for i,(a,b) in enumerate(zip(last_rest,pos,strict=True)) if a!=b]
             rank=diff[0]
             src,dst=last_rest[rank],pos[rank]
-            space=last_space(f)
+            space=match_space(f)
             legal=(len(diff)==1 and not any(p in (src,dst) for p in last_rest[:rank])
                    and lifted is not None and lifted["rank"]==rank and lifted["from"]==src
                    and lifted["command"] is not None and 0<=lifted["frame"]-lifted["command"]<=20
@@ -154,18 +172,40 @@ def verify(folder, case, expected):
                 anomalies.append({"frame":f,"reason":"unverified transfer"})
             lifted=None
         else:
+            if lifted is not None:
+                drop=match_space(f)
+                valid=(lifted["command"] is not None and drop is not None and lifted["command"]<drop<=f
+                       and f-drop<=32 and 0<=lifted["frame"]-lifted["command"]<=20)
+                returns.append({"frame":f,"photo":key,"ring":lifted["rank"]+1,"peg":lifted["from"]+1,
+                                "lift":lifted,"drop_delivered":drop,"verified":valid})
+                if not valid:
+                    anomalies.append({"frame":f,"reason":"unverified same-peg drop"})
             lifted=None
         last_rest=pos
     allowed=all((t=="press_key" and params.get("key") in {"ArrowLeft","ArrowRight","Space"}) or
                 (case=="four" and t=="click") for _,t,params in delivered)
+    clicks=[]
+    for turn in turns:
+        if turn["tool"]=="click":
+            x,y=(turn["params"][k] for k in ("x","y"))
+            clicks.append({"frame":turn["frame"],"photo":turn["image_sha256"],"point":[x,y],
+                           "pictured_plus":pictured_plus(pixels(folder,turn["image_sha256"]),x,y)})
+    if clicks:
+        keys=[t["frame"] for t in turns if t["tool"]=="press_key"]
+        allowed=allowed and len(clicks)==1 and clicks[0]["pictured_plus"] and (not keys or clicks[0]["frame"]<min(keys))
+    if case=="four" and any(entry["count"]==4 for entry in counts):
+        allowed=allowed and len(clicks)==1
     success=bool(schedule and allowed and len(final)>=2 and len(changes)==2**count-1 and not anomalies
-                 and last_rest==(2,)*count)
+                 and next_space==len(spaces) and last_rest==(2,)*count)
+    drops=len(returns)+len(changes)
     return {"case":case,"notebook":expected,"seed":p["seed"],"game_seconds":p["game_s"],
             "decisions":len(turns),"receipts":receipt_count,"camera_frames":len(photos),
             "complete_schedule":schedule,"controls":dict(Counter(t["tool"] for t in turns)),
             "delivered_controls_allowed":allowed,"orders":len(delivered),
-            "setup":counts,"transfers":changes,"unverified":anomalies,"completed":success,
-            "first_final_s":final[0]/20 if final else None,"final_frames":len(final),
+            "setup":counts,"clicks":clicks,"transfers":changes,"unverified":anomalies,"completed":success,
+            "space_presses":len(spaces),"credited_lifts_and_drops":next_space,
+            "same_peg_returns":returns,"game_drops":drops,"minimum_drops":2**count-1,
+            "minimum_met":success and drops==2**count-1,"first_final_s":final[0]/20 if final else None,"final_frames":len(final),
             "last_settled":last_rest,"official":p["gateway_row"],"raw":official["score"],
             "first_photo":first_id,"final_photo":photos[final[-1]] if final else None}
 
