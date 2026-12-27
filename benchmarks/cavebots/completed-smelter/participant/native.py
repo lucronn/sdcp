@@ -40,14 +40,14 @@ def play_pair(root, case):
     games = root / "games"
     for role, book in (("parent", parent), ("trial", trial)):
         folder = games / role
-        run(STUDY / "disputed_game.py", source, kit, book / "sdcp-contest.ipynb", folder, "--case", case)
+        try:
+            run(STUDY / "disputed_game.py", source, kit, book / "sdcp-contest.ipynb", folder, "--case", case)
+        finally:
+            from pack_game import LEDGERS, pack
+            if all((folder / name).is_file() for name in LEDGERS):
+                pack(folder, role, root / (role + ".tar.zst"))
         assert json.loads((folder / "practice.json").read_bytes())["notebook_sha256"] == pins[
             "parent" if role == "parent" else "notebook"]
-        raw = [p.relative_to(games).as_posix() for p in sorted(folder.iterdir())
-               if p.name in ("practice.json","pictures.json","turns.jsonl","submission.parquet","pictures")
-               or p.name.startswith(("cave-battle-","cave-dig-","cave_build_"))]
-        subprocess.run(["tar", "--zstd", "-cf", str(root / (role + ".tar.zst")), "-C", str(games),
-                        *raw], check=True)
     if case == "november":
         with TemporaryDirectory() as temp:
             installed = Path(temp) / "installed"

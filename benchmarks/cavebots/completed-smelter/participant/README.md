@@ -8,6 +8,8 @@ On the first Ubuntu November pair, the notebooks made **299 identical decisions*
 
 The fixed source package regenerated the exact played notebook on the Mac, compiled seven native helpers and passed all **994 inherited tests**. [Source and notebook digests](mac-build.json) · [Source packager](package_source.py)
 
+On Ubuntu the August parent reached **319.6 of 450 game seconds** before the organizer's wall-clock cutoff. Software rendering averaged 0.50× real time. That run ended before the disputed purchase and the trial did not start on that runner. [Organizer timing and platform](ubuntu-august-incomplete.json)
+
 ## Reproduce
 
 Use the public repository, the organizer dependencies and the [pinned full-price notebook](../../generator-line/). `source` is the installed full-price source with its compiled helpers. The original calibration photograph and frozen heading reader are in the parent directory.

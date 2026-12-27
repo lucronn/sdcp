@@ -65,7 +65,9 @@ def play(source, kit, notebook, destination, case="august"):
     finally:
         practice.Observations.record = record
         GGAGateway._observation_request = prepare
-    (destination / "pictures.json").write_text(json.dumps(cameras, separators=(",",":")) + "\n")
+        # The organizer can cap a slow render after it has written practice.json.
+        if cameras and (destination / "practice.json").is_file():
+            (destination / "pictures.json").write_text(json.dumps(cameras, separators=(",",":")) + "\n")
 
 
 if __name__ == "__main__":

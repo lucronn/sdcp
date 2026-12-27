@@ -109,13 +109,26 @@ if __name__=="__main__":
     for name in ("root", "source", "pins", "labels"):
         parser.add_argument(name, type=Path)
     parser.add_argument("--cases", choices=tuple(CASES), nargs="+", default=list(CASES))
+    parser.add_argument("--single-role", choices=("parent", "selected", "trial"),
+                        help="Score just one completed game on the specified case")
     args = parser.parse_args()
     root, source, pinfile, labelsfile = args.root, args.source, args.pins, args.labels
     sys.path.insert(0,str(source))
     pins=json.loads(pinfile.read_bytes())
     labels=json.loads(labelsfile.read_bytes())
-    cases={k:evaluate(root,pins,labels,k) for k in args.cases}
-    result={"cases": cases}
-    if {"april", "july", "august"} <= cases.keys():
-        result["qualification"] = qualification(cases)
+    if args.single_role:
+        if len(args.cases) != 1:
+            parser.error("--single-role requires exactly one case")
+        case, = args.cases
+        control = "parent" if case == "april" else "selected"
+        if args.single_role not in (control, "trial"):
+            parser.error(f"{case} uses {control} and trial")
+        pair = pins["later" if case == "april" else "scheduled"]
+        pin = pair["notebook" if args.single_role == "trial" else "parent"]
+        _, result = verify(root/case/args.single_role, pin, case, labels)
+    else:
+        cases={k:evaluate(root,pins,labels,k) for k in args.cases}
+        result={"cases": cases}
+        if {"april", "july", "august"} <= cases.keys():
+            result["qualification"] = qualification(cases)
     print(json.dumps(result, indent=2))
