@@ -2,6 +2,16 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Six on the retry
+
+I tried the battery fix on four new mazes. Four ties. Both versions sent exactly the same commands.
+
+Then I watched the same player try the same room twice. From one battery to the stairs it took **20 steps the first time and six on the retry**. It got there **5.6 seconds sooner** with the same food and **14 more charge**.
+
+The stairs were four steps away.
+
+[Watch both attempts](media/practice-demos/maze-retry/six-on-the-retry.mp4) · [Why the player turned](benchmarks/maze-reserves/second-return/fresh-boards.md) · [Four comparisons](benchmarks/maze-reserves/second-return/series-results.json) · [Replay measurements](benchmarks/maze-reserves/second-return/retry.json) · [Issue 326](https://github.com/lucronn/sdcp/issues/326)
+
 ## One fewer return
 
 I taught SDCP to check how much battery it would have left before taking the same round trip twice.

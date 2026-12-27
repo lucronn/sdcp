@@ -27,6 +27,10 @@ I replayed the full four minutes against the original pictures and recovered all
 
 All 1,055 installed tests passed on Mac and Ubuntu. I checked the 102 organizer files on both. On the earlier Mac camera I found the same first change at 201.4 seconds. I matched all **3,597** decisions on the other three boards. The new rule never fired there. This qualifies the player for fresh comparisons. I kept the [selected notebook](../harvest-step/selection.json) for now. [Earlier camera checks](original.json) · [Trial notebook and recordings](https://github.com/lucronn/sdcp/releases/tag/maze-second-return)
 
+## Four fresh boards
+
+The two players tied on all four new mazes. I counted 52 repeated steps on their first attempts. Each still left enough for a direct walk to the stairs with at least four charge to spare. [Read the follow-up](fresh-boards.md) · [Measurements](series-results.json) · [Two attempts by the selected player](../../../media/practice-demos/maze-retry/six-on-the-retry.mp4)
+
 ## Reproduce
 
 Use the [same setup as the detour](../station-approach/README.md#reproduce). Start here with the [detour source](https://github.com/lucronn/sdcp/releases/tag/maze-station-approach) as `practice-source.tar.gz` and the organizer files in `kit`.
