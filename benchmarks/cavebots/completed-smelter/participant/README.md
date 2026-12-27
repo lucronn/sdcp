@@ -6,6 +6,8 @@ The pictured August inspection produced a new move at 441.8 seconds in the trial
 
 On the first Ubuntu November pair, the notebooks made **299 identical decisions** on **299 identical decision pictures**. Both bought three buildings, excavated 15 blocks and had 59 seconds of continuous battle. The post-game suite found one packaging error. The source test rebuilt a notebook using the previous source builder, which omitted the new heading module. The played notebook contained the module. The corrected source builder is required to reproduce the played notebook byte for byte before testing it. [Complete game results](november-first.json) · [First Ubuntu job](https://github.com/lucronn/sdcp/actions/runs/52054530564/job/160953105101)
 
+The fixed source package regenerated the exact played notebook on the Mac, compiled seven native helpers and passed all **994 inherited tests**. [Source and notebook digests](mac-build.json) · [Source packager](package_source.py)
+
 ## Reproduce
 
 Use the public repository, the organizer dependencies and the [pinned full-price notebook](../../generator-line/). `source` is the installed full-price source with its compiled helpers. The original calibration photograph and frozen heading reader are in the parent directory.
