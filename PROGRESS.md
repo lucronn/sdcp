@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Reading the Play button
+
+On two fresh Ubuntu boards the previous player spent all 30 seconds at the menu. The revision read the label inside the button, reached the first grid in **0.90 and 0.85 seconds**, and picked **23 correct tiles on each board**. All three lives were still visible at the end. On Mac both versions reached round 25. [Watch the 17-second comparison](media/practice-demos/odd-color-tiles/reading-the-play-button.mp4) · [All eight final screens](benchmarks/odd-color-tiles/opening-label/final-screens.png) · [Every Ubuntu click](benchmarks/odd-color-tiles/opening-label/ubuntu-results.json)
+
+Reading the archived wide Ubuntu menu took **7.5 ms of CPU, down from 23.4 ms**, with both players timed on the same Mac. The revision still decodes the picture but only checks the lettering inside the button. It also matched **596 of 596 decisions** from the selected ring player across the four public games. [All 21 timing pairs per picture](benchmarks/odd-color-tiles/opening-label/decision-cost.json) · [Four-game comparison](benchmarks/odd-color-tiles/opening-label/public-starters.json) · [Frozen build and qualification](benchmarks/odd-color-tiles/opening-label/)
+
 ## Finding the different shade
 
 The previous notebook watched the opening menu for 30 seconds. The new one picked **24 tiles in 30 seconds**, then did it again on a narrow board it had never played. In Color Hunter, a separate game with circles, it picked **28 correctly** and kept all three lives. It stopped when the biggest difference between the four colors fell to **3 out of 255**. [Watch the two notebooks and inspect the first tile](media/practice-demos/odd-color-tiles/reading-the-grid.mp4) · [Six final screens](benchmarks/odd-color-tiles/mac-final.png) · [Every contact and level change](benchmarks/odd-color-tiles/mac-results.json)
