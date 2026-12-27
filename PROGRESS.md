@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Two more frames before the crash
+
+I left the car six pixels of room to dodge. It crashed **0.10 seconds later**. The extra time was worth a point, which my scorer promptly missed. It checked every fourth frame. The score went from 1,908 to 1,909 on frame 6,707. Frame 6,708 was the start screen. [See both cars and the scores](benchmarks/racing-health/one-step-in-reserve/turn-photos.png) · [Check the readings](benchmarks/racing-health/one-step-in-reserve/turn-photos.json)
+
+The new driver gained **five points** on one fresh road and tied on the other two clean runs. Both drivers still crashed on the road I wanted to fix, so I kept the released notebook. [Four roads and three other games](benchmarks/racing-health/one-step-in-reserve/README.md) · [The three turns that cost points](benchmarks/racing-health/one-step-in-reserve/late-turns.json) · [All seven pairs](https://github.com/lucronn/sdcp/releases/tag/reserve-racing-step)
+
 ## When the car detector is wrong
 
 Six minutes into a race, the tracker put the car ten pixels to the left of where it was. The driver steered right and drove off the line. The new version checked the line first. It was green, so the car was already scoring. Doing nothing was worth seven frames. [Watch the two drivers](media/practice-demos/racing-green-stripe/hold-the-line.mp4) · [The picture and both commands](benchmarks/racing-health/late-departures/results/stock/stripe-difference.json)

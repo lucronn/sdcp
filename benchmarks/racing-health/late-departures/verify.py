@@ -17,7 +17,7 @@ ROADS = ("stock", "a", "b")
 ROLES = ("selected", "trial")
 
 
-def check_game(folder, run, case, source, kit, *, study=HERE, seeds=SEEDS):
+def audit_record(folder, run, case, source, kit, *, study=HERE, seeds=SEEDS):
     game = run["game"]
     assert case in seeds and game in (STARTERS if case == "starters" else ("off_line",))
     result = audit(folder, run, kit, source, trial_dir=study)
@@ -33,6 +33,12 @@ def check_game(folder, run, case, source, kit, *, study=HERE, seeds=SEEDS):
             assert layout == run["race"]["course"] == expected
         assert read(folder/"practice.json")["racing_opening"]["layout_sha256"] == run["race"]["opening"]
         assert run["race"]["score"] == run["peak"]
+    return result
+
+
+def check_game(folder, run, case, source, kit, *, study=HERE, seeds=SEEDS):
+    result = audit_record(folder, run, case, source, kit, study=study, seeds=seeds)
+    if run["game"] == "off_line":
         assert run["peak"]["picture"]["score"] == result["race"]["best"]
         assert result["race"]["completed_scores"] == run["race"]["crash_scores"]
         assert result["race"]["agrees_with_recorded_game"]

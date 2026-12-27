@@ -16,8 +16,8 @@ sys.path.insert(0, str(PREVIOUS))
 from diagnose import load_policy, read, BASE, BENCH
 
 
-def recording():
-    metadata = read(PREVIOUS/"results/a/off_line-archive.json")
+def recording(manifest=PREVIOUS/"results/a/off_line-archive.json"):
+    metadata = read(manifest)
     with urlopen(metadata["url"], timeout=120) as response:
         blob = response.read()
     assert sha256(blob).hexdigest() == metadata["sha256"]

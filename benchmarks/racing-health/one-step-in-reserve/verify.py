@@ -1,5 +1,4 @@
 """Check the four measured courses and the independent starter controls."""
-from functools import partial
 import json
 from pathlib import Path
 from runpy import run_path
@@ -11,7 +10,27 @@ shared = run_path(str(HERE.parent/"late-departures/verify.py"))
 STARTERS = shared["STARTERS"]
 ROLES = shared["ROLES"]
 ROADS = ("crash", "stock", "a", "b")
-check_game = partial(shared["check_game"], study=HERE, seeds=SEEDS)
+
+
+def check_game(folder, run, case, source, kit):
+    result = shared["audit_record"](folder, run, case, source, kit, study=HERE, seeds=SEEDS)
+    if run["game"] != "off_line":
+        return result
+    from race_score import RaceScores
+
+    # Reproduce what the live scorer sampled separately from the complete film.
+    # The independent comparison below still requires agreement for qualification.
+    sampled = RaceScores()
+    for line in (folder/"turns.jsonl").read_bytes().splitlines():
+        turn = json.loads(line)
+        sampled.observe(turn["frame"], turn["race_screen"], turn["race_score"])
+    peak = run["peak"]["picture"]
+    assert sampled.peak == {key: peak[key] for key in ("frame", "score", "screen")}
+    assert sampled.summary()["best_visible"] == run["peak"]["value"]
+    assert sampled.summary()["completed_scores"] == run["race"]["crash_scores"]
+    assert result["race"]["peak_picture_verified"]
+    assert result["race"]["completed_scores"] == run["race"]["crash_scores"]
+    return result
 
 
 def compare_pair(folder, game):
@@ -19,11 +38,16 @@ def compare_pair(folder, game):
     if game != "off_line":
         return result
     first = []
+    full_scores = []
     for role in ROLES:
         audit = shared["read"](folder/f"{role}-{game}.audit.json")
+        full_scores.append(audit["race"]["best"])
         crashes = audit["race"]["crashes"]
         first.append(crashes[0]["frame"] if crashes else None)
     result["first_crash"] = first
+    result["all_picture_peaks"] = full_scores
+    result["scores_agree"] = result["scores"] == full_scores
+    result["passed"] = result["passed"] and result["scores_agree"]
     if folder.name == "crash":
         old, new = result["scores"]
         result["rescue"] = first[0] == 6706 and first[1] is None and new > old
