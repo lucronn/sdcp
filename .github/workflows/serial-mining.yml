@@ -6,7 +6,7 @@ on:
         description: Cavebots comparison
         type: choice
         default: scouting
-        options: [scouting, sampled-votes, purchase-rows, nearby-dig, visible-offer, generator-line, completed-smelter]
+        options: [scouting, sampled-votes, purchase-rows, nearby-dig, visible-offer, generator-line, generator-long, completed-smelter]
   release:
     types: [published]
 
@@ -51,7 +51,7 @@ jobs:
   sampled-votes:
     if: github.event_name == 'workflow_dispatch' && inputs.comparison != 'scouting' && inputs.comparison != 'completed-smelter'
     runs-on: ubuntu-24.04
-    timeout-minutes: ${{ inputs.comparison == 'generator-line' && 32 || 18 }}
+    timeout-minutes: ${{ (inputs.comparison == 'generator-line' || inputs.comparison == 'generator-long') && 35 || 18 }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -78,6 +78,10 @@ jobs:
           PYTHONDONTWRITEBYTECODE: '1'
           COMPARISON: ${{ inputs.comparison }}
         run: |
+          if [ "$COMPARISON" = generator-long ]; then
+            python -u benchmarks/cavebots/generator-line/native.py "$RUNNER_TEMP/cave-votes" --full-september
+            exit
+          fi
           if [ "$COMPARISON" = generator-line ]; then
             python -u benchmarks/cavebots/generator-line/native.py "$RUNNER_TEMP/cave-votes"
             exit
@@ -91,7 +95,7 @@ jobs:
           if [ "$COMPARISON" = nearby-dig ]; then args+=(--nearby); fi
           python -u benchmarks/cavebots/sampled-block-votes/native.py "$RUNNER_TEMP/cave-votes" "${args[@]}"
       - uses: actions/upload-artifact@v6
-        if: always() && inputs.comparison != 'visible-offer' && inputs.comparison != 'generator-line'
+        if: always() && inputs.comparison != 'visible-offer' && inputs.comparison != 'generator-line' && inputs.comparison != 'generator-long'
         with:
           name: ${{ inputs.comparison == 'nearby-dig' && 'cave-nearby-results' || inputs.comparison == 'purchase-rows' && 'cave-purchase-results' || 'cave-block-votes' }}
           compression-level: 0
@@ -136,6 +140,15 @@ jobs:
             ${{ runner.temp }}/cave-votes/linux-games.tar.zst
             ${{ runner.temp }}/cave-votes/optical.json
             ${{ runner.temp }}/cave-votes/tests.txt
+
+      - uses: actions/upload-artifact@v6
+        if: always() && inputs.comparison == 'generator-long'
+        with:
+          name: cave-full-september-ubuntu
+          compression-level: 0
+          path: |
+            ${{ runner.temp }}/cave-votes/linux-full-september.tar.zst
+            ${{ runner.temp }}/cave-votes/full-september/*/practice.json
 
   completed-smelter:
     if: github.event_name == 'workflow_dispatch' && inputs.comparison == 'completed-smelter'
