@@ -34,6 +34,10 @@ Sending the key a turn earlier helped on the longer maze runs. The time to answe
 
 The separate [development build](development.json) passed 1,056 tests before the change, 1,065 in staging and 1,065 after installation. Only the agent cell changed. I checked the four new mazes against the installed build again. All 4,796 replies matched. The frozen [practice package](package.json) passed 1,076 tests.
 
+## Rehearsing the entry
+
+I installed the [public download](https://github.com/lucronn/sdcp/releases/download/maze-common-step/sdcp-contest.ipynb) and checked it against all 1,099,435 bytes in the active practice entry. I fetched the private version again and verified its output. The Kaggle client prepared a request for `submission.parquet` from version 1. I stopped the request locally, using zero ranked submissions. [Rehearsal record](handoff.json) · [Client check](../../submission-output/first-ranked-entry/qualify.py) · [Issue 337](https://github.com/lucronn/sdcp/issues/337)
+
 ## Reproduce the checks
 
 Use the [practice environment and camera archives](../../falling-blocks/first-shift/README.md#replay-the-measurements). Start in this directory. The [Ubuntu archives](ubuntu-records.json) and the Mac archives contain the original practice records. The checker verifies their lengths and hashes before reading them.
