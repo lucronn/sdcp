@@ -14,6 +14,7 @@ on:
           - harvest-step
           - station-approach
           - second-return
+          - open-approach
       boards:
         description: Diagnostic, previous flower-return, or fresh boards
         type: choice
@@ -36,7 +37,7 @@ jobs:
             inputs.boards == 'fresh' && inputs.participant == 'harvest-step' && '["dec03","dec04","dec05","dec06"]' ||
             inputs.boards == 'fresh' && inputs.participant == 'second-return' && '["dec07","dec08","dec09","dec10"]' ||
             inputs.boards == 'fresh' && '["nov27","nov28"]' ||
-            (inputs.participant == 'station-approach' || inputs.participant == 'second-return') && '["dec06"]' ||
+            (inputs.participant == 'station-approach' || inputs.participant == 'second-return' || inputs.participant == 'open-approach') && '["dec06"]' ||
             inputs.participant == 'harvest-step' && '["nov25"]' ||
             (inputs.participant == 'early-refill' || inputs.participant == 'return-intercept') && '["nov28"]' ||
             '["nov26"]') }}
@@ -66,6 +67,7 @@ jobs:
             /benchmarks/maze-reserves/harvest-step/*.json
             /benchmarks/maze-reserves/station-approach/*.json
             /benchmarks/maze-reserves/second-return/*.json
+            /benchmarks/maze-reserves/open-approach/*.json
             /benchmarks/ring-stacking/brief/package.json
             /benchmarks/ring-stacking/brief/selection.json
             /benchmarks/maze-reserves/nearby-exit/*.json

@@ -1,0 +1,66 @@
+--- a/agent.py
++++ b/agent.py
+@@ -3602,6 +3602,36 @@
+             and receipt.get('tool') in ('skip', 'press_key')
+             and type(ran) is int and type(seen) is int and obs.frame - 4 < ran <= seen <= obs.frame
+             and not any(receipt.get(k) for k in ('error', 'notice', 'dropped', 'replaced', 'refused')))
++
++
++def open_approach_exit(obs, cells, player, stairs, charge, proposed, reserve, first):
++    """Prefer the exit when only that step can lead to a catch in the local search."""
++    if (charge < 5 or not first or first == proposed or not current_maze_receipt(obs)
++            or not TerminalMazeExit.valid_board(cells)):
++        return None
++    walls = tuple(tile == '#' for tile in cells)
++    neighbors = dungeon_passages(walls)[player]
++    if len(neighbors) != 4 or any(cells[pos] != '.' for pos, _ in neighbors):
++        return None
++    steps = {key: pos for pos, key in neighbors}
++    toward, exit_step = steps[proposed], steps[first]
++    batteries = tuple(i for i, tile in enumerate(cells) if tile == 'b')
++    after = dungeon_charge_plan(walls, batteries, toward, stairs, charge - 1)[0]
++    if after >= reserve:
++        return None
++
++    # Keep short walks to a visible battery even if the flower moves away.
++    if batteries:
++        ground = ''.join(cells).replace('>', '#')
++        routes = dungeon_routes(ground, toward)
++        if any(b in routes and routes[b][0] <= 3 for b in batteries):
++            return None
++    blocked = tuple(2 if i == stairs else int(tile == '#') for i, tile in enumerate(cells))
++    _, catch_after = flower_intercept_board(blocked)
++    flowers = [i for i, tile in enumerate(cells) if tile == 'f']
++    if any(catch_after(toward, flower, 5) > 0 for flower in flowers):
++        return None
++    return first if any(catch_after(exit_step, flower, 5) > 0 for flower in flowers) else None
+
+
+ def station_approach(obs, cells, player, stairs, charge, batteries):
+@@ -3993,6 +4023,7 @@
+         charge = hud.get('battery')
+         failed_route_pickup = None
+         station_move = None
++        open_approach = None
+         if charge is not None and 0 < charge <= 24 and self.active_charge_route:
+             batteries = tuple(i for i, c in enumerate(cells) if c == 'b')
+             if len(batteries) <= 5:
+@@ -4016,6 +4047,8 @@
+                                                     remaining, first, key, protect_exit=(
+                                                         self.room_memory.reserves.target is None
+                                                         and hud.get('score') == floor * food))
++                    elif remaining >= 4:
++                        open_approach = turn, remaining, first
+                 if (key is None and 4 <= remaining <= 6 and not self.trials and not self.charge_trials
+                         and not self.exhausted and self.room_memory.override is None
+                         and self.room_memory.reserves.target is None and cells == pictured_cells
+@@ -4062,6 +4095,9 @@
+                 and cells == pictured_cells and all(type(n) is int and n > 0 for n in (floor, food, charge))
+                 and hud.get('score') == floor * food):
+             departure = self.reversals.protect_exit(obs, cells, player, stairs, charge, key)
++            if (not departure and not self.reversals.recovering and open_approach
++                    and key == open_approach[0]):
++                departure = open_approach_exit(obs, cells, player, stairs, charge, *open_approach)
+             if departure:
+                 key = departure
+                 corridor_allowed = False
