@@ -1,0 +1,123 @@
+--- a/agent.py
++++ b/agent.py
+@@ -4572,6 +4572,17 @@
+         step = min(max(step, minimum), len(self.dig_retry_delays) - 1)
+         self.stalled[order.point] = (order.tile, step, now + self.dig_retry_delays[step])
+
++    def purchase(self, order, now, recipe, balances):
++        if balances is None or None in balances:
++            return None
++        energy, iron, stone = balances
++        if ((recipe == 'power' and iron >= 1 and stone >= 6) or
++                (recipe == 'smelter' and energy >= 3 and iron >= 2 and stone >= 5)):
++            self.sites[order.point] = now + 6
++            self.order = CaveOrder('build', order.point, now, stone, recipe)
++            return 'press_key', {'key': 'q'}
++        return None
++
+     def reconcile(self, image, tiles, now, energy, iron, stone, role=None, *, unreachable=False):
+         order = self.order
+         point = order.point
+@@ -4605,10 +4616,9 @@
+             hover = order.hover or point
+             if cave_tooltip(image, hover, (8, 34), CAVE_SITE):
+                 recipe = cave_tooltip(image, hover, (64, 56), CAVE_RECIPES)
+-                if ((recipe == 'power' and iron >= 1 and stone >= 6) or
+-                        (recipe == 'smelter' and energy >= 3 and iron >= 2 and stone >= 5)):
+-                    self.order = CaveOrder('build', point, now, stone, recipe)
+-                    return 'press_key', {'key': 'q'}
++                action = self.purchase(order, now, recipe, (energy, iron, stone))
++                if action:
++                    return action
+             else:
+                 # A unit standing on the building site can own the tooltip.
+                 # Change the next visit without adding more visits to this turn.
+@@ -4654,33 +4664,74 @@
+             choices.append((priority.get(role, 9) + self.travel_cost(point), point, tile))
+         return min(choices) if choices else None
+
+-    def note_dig_receipt(self, obs, order):
++    @staticmethod
++    def pointer_applied(obs, previous, tool, point):
+         frame = getattr(obs, 'frame', None)
+         grid = obs.info.get('grid_frames')
++        if (type(previous) is not int or type(frame) is not int or type(grid) is not int
++                or grid <= 0 or frame - previous != grid):
++            return None
++        receipt = getattr(obs, 'last_action', {}) or {}
++        ran, received = receipt.get('run_frame'), receipt.get('received_frame')
++        if (receipt.get('tool') != tool or receipt.get('ok') is not True
++                or receipt.get('frame') != frame or receipt.get('error') is not None
++                or receipt.get('notice') or receipt.get('replaced') or receipt.get('dropped')
++                or type(ran) is not int or type(received) is not int or not previous < ran <= received <= frame):
++            return None
++        x, y = point
++        target = [round(x * obs.info['width'] / 960), round(y * obs.info['height'] / 540)]
++        if (getattr(obs, 'held', None) or {}).get('pointer') == target:
++            return ran
++        return None
++
++    def note_dig_receipt(self, obs, order):
+         previous = order.pointer_frame if order.delivered else order.frame
+         if previous is None:
+             return
+         order.pointer_frame = None
+-        if type(frame) is not int or type(grid) is not int or grid <= 0 or frame - previous != grid:
+-            return
+-        receipt = getattr(obs, 'last_action', {}) or {}
+-        ran, received = receipt.get('run_frame'), receipt.get('received_frame')
+-        if (receipt.get('tool') != ('skip' if order.delivered else 'click') or receipt.get('ok') is not True
+-                or receipt.get('frame') != frame or receipt.get('error') is not None
+-                or receipt.get('notice') or receipt.get('replaced') or receipt.get('dropped')
+-                or type(ran) is not int or type(received) is not int or not previous < ran <= received <= frame):
+-            return
+-        x, y = order.point
+-        target = [round(x * obs.info['width'] / 960), round(y * obs.info['height'] / 540)]
+-        if (getattr(obs, 'held', None) or {}).get('pointer') == target:
++        tool = 'skip' if order.delivered else 'click'
++        if self.pointer_applied(obs, previous, tool, order.point) is not None:
+             order.delivered = True
+-            order.pointer_frame = frame
++            order.pointer_frame = obs.frame
++
++    def first_site_offer(self, obs, order):
++        hover = order.hover or order.point
++        ran = self.pointer_applied(obs, order.frame, 'move', hover)
++        if ran is None or ran >= obs.frame - 1:
++            return None
++        frames = getattr(obs, 'frames', None)
++        fps = obs.info.get('fps')
++        if (not isinstance(frames, (list, tuple)) or len(frames) < 2
++                or type(fps) not in (float, int) or not 0 < fps <= 240):
++            return None
++        rows = cave_site_rows(hover[1])
++        previous_recipe = None
++        for tick, entry in zip((obs.frame - 1, obs.frame), frames[-2:]):
++            if not isinstance(entry, (list, tuple)) or len(entry) != 2:
++                return None
++            stamp, photo = entry
++            if (type(stamp) not in (float, int) or not abs(stamp - tick / fps) <= .00051
++                    or not isinstance(photo, bytes) or not photo or tick == obs.frame and photo != obs.image):
++                return None
++            image = cave_image(photo, bands=True, requested=rows)
++            if not cave_tooltip(image, hover, (8, 34), CAVE_SITE):
++                return None
++            recipe = cave_tooltip(image, hover, (64, 56), CAVE_RECIPES)
++            if not recipe or previous_recipe is not None and recipe != previous_recipe:
++                return None
++            previous_recipe = recipe
++        return self.purchase(order, obs.elapsed_s, recipe, self.read_balances(image))
+
+     def decide(self, obs, *, require_match=False):
+         now = obs.elapsed_s
+         order = self.order
+         if order and order.action == 'dig' and order.frame is not None and now - order.time <= 1.6:
+             self.note_dig_receipt(obs, order)
++        if self.active and order and order.action == 'inspect site' and now > self.last and 0 < now - order.time < self.site_wait:
++            action = self.first_site_offer(obs, order)
++            if action:
++                self.last = now
++                return action
+         inspecting = self.order is not None and self.order.action == 'inspect'
+         if now <= self.last or not inspecting and now - self.last < .39:
+             return 'skip', {}
