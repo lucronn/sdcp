@@ -1,5 +1,6 @@
 """Check the trial on the other five selected maze recordings, stopping at any changed decision."""
 from argparse import ArgumentParser
+from contextlib import nullcontext
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -26,15 +27,23 @@ def control(case, installed, kit, cache):
     assert card["notebook"] == read(HERE.parents[1] / "ring-stacking/brief/package.json")["notebook"]
     assert card["replies"] == len(rows) == 1199 and card["receipts"] == 1198
     name = index["pairs"][camera]["parent-decisions.zst"]
+    pin = read(HERE / "package.json")
+    result = replay_camera(installed, kit, cache, name, index, rows, pin, monitor=watch)
+    print(case, result["matched"], result["first_change"], file=sys.stderr, flush=True)
+    return dict(result, selected=card)
+
+
+def replay_camera(installed, kit, cache, name, index, rows, pin, *, monitor=None):
+    """Use the complete installed player, checking only observed actions."""
     sys.path[:0] = [str(installed), str(kit)]
     import agent
-    assert sha256(Path(agent.__file__).read_bytes()).hexdigest() == read(HERE / "package.json")["agent"]
+    assert sha256(Path(agent.__file__).read_bytes()).hexdigest() == pin["agent"]
     config = read(kit / "games.json")["games"]["blarglike"]
     info = {k: config[k] for k in ("description", "controls")}
     info.update(fps=20, grid_frames=4, width=1600, height=1000)
     player = agent.Agent()
     matched, changed, events = 0, None, []
-    with watch(agent, events):
+    with monitor(agent, events) if monitor else nullcontext():
         for row, jpeg in pictures(name, index, cache, rows):
             info["remaining_s"] = round(240 - row["seconds"], 2)
             obs = SimpleNamespace(frame=row["frame"], elapsed_s=row["seconds"], info=info, image=jpeg,
@@ -46,9 +55,8 @@ def control(case, installed, kit, cache):
                 break
             matched += 1
     assert changed or matched == len(rows)
-    print(case, matched, changed, file=sys.stderr, flush=True)
     return dict(matched=matched, first_change=changed, decisions=events,
-                camera_sha256=index["files"][name]["sha256"], selected=card)
+                camera_sha256=index["files"][name]["sha256"])
 
 
 def check(installed, kit, cache):
