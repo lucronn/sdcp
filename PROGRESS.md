@@ -2,6 +2,16 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The last flower
+
+It took my player 17 moves to catch a flower. Then it did it again. At least it was consistent.
+
+I gave it a short memory of the chase. On the next try it went to meet the flower and caught it in **four moves**. It checked the screen after each step in case the flower had other plans.
+
+That saved enough charge to reach floor five. **36 points became 45** on the November 28 practice board. Same result on Mac and Ubuntu. On five other maze recordings all 5,995 decisions matched the current player.
+
+[Watch the 34-second comparison](media/practice-demos/maze-return-intercept/the-last-flower.mp4) · [How it works](benchmarks/maze-reserves/return-intercept/README.md) · [Measurements](benchmarks/maze-reserves/return-intercept/results.json) · [Issue 319](https://github.com/lucronn/sdcp/issues/319)
+
 ## One more move
 
 I got the player to walk into a wall **8.8 seconds earlier**. On purpose.

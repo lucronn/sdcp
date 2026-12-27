@@ -49,14 +49,17 @@ def observe_wait(agent, events):
     return patch.object(agent.CrossingRoutes, "wait_before_refill", observe)
 
 
-def replay(host, installed, kit, cache, study=HERE, monitor=observe_wait, prefix=671):
+def saved_frames(name, index, cache, rows):
+    return frames(restore_member(name, index, cache), rows)
+
+
+def replay(host, installed, kit, cache, study=HERE, monitor=observe_wait, prefix=671, camera=saved_frames):
     pin = read(study / "package.json")
     assert sha256((installed / "agent.py").read_bytes()).hexdigest() == pin["agent"]
     sys.path[:0] = [str(installed), str(kit)]
     import agent
 
     rows, card, name, index = source(host, cache, study)
-    camera = restore_member(name, index, cache)
     public = read(kit / "games.json")["games"]["blarglike"]
     info = {k: public[k] for k in ("description", "controls")}
     info.update(fps=20, grid_frames=4, width=1600, height=1000)
@@ -64,7 +67,7 @@ def replay(host, installed, kit, cache, study=HERE, monitor=observe_wait, prefix
     events = []
     matched = 0
     with monitor(agent, events):
-        for row, jpeg in frames(camera, rows):
+        for row, jpeg in camera(name, index, cache, rows):
             info["remaining_s"] = round(240 - row["seconds"], 2)
             obs = SimpleNamespace(frame=row["frame"], elapsed_s=row["seconds"], info=info, image=jpeg,
                                   last_action=row["previous"], held={"keys": [], "buttons": []})

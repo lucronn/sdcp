@@ -24,11 +24,11 @@ def circuit(root, archive, package, identity):
         return games, timeouts
 
 
-def compare(cache):
+def compare(cache, study=HERE):
     reference = read(SELECTED / "hosted.json")["returned_sha256"]
-    trial = read(HERE / "package.json")["notebook"]
+    trial = read(study / "package.json")["notebook"]
     old, before = circuit(cache, SELECTED / "mac-archive.json", SELECTED / "package.json", reference)
-    new, after = circuit(cache, HERE / "mac-stock-archive.json", HERE / "package.json", trial)
+    new, after = circuit(cache, study / "mac-stock-archive.json", study / "package.json", trial)
     games = compare_circuits(old, new)
     passed = all(item["qualifies"] for item in games.values()) and not any(before.values()) and not any(after.values())
     return dict(selected_copy=reference, trial=trial, comparison=games, passed=passed,
@@ -38,8 +38,9 @@ def compare(cache):
 
 if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
+    parser.add_argument("--study", type=Path, default=HERE, help="Study folder for the trial archives")
     parser.add_argument("cache", type=Path, help="Reuse downloaded archives here when available")
     args = parser.parse_args()
     if not __debug__:
         parser.error("Run with assertions enabled")
-    print(json.dumps(compare(args.cache), indent=2, allow_nan=False))
+    print(json.dumps(compare(args.cache, args.study), indent=2, allow_nan=False))
