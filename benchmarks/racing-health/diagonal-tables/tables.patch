@@ -1,0 +1,32 @@
+--- a/agent.py
++++ b/agent.py
+@@ -1297,12 +1297,17 @@
+-    # A bit survives when all three channel pairs admit that color. Each
+-    # 256x256 table uses its first named channel as the low byte of the index.
+-    high, low = np.ogrid[:256, :256]
+-    r, g = low, high
+-    rg = (_BLUE | _PURPLE*(r-g > 2) | _DARK*((r < 65) & (g < 65)) | _HAZARD*(r-g > 55)
+-          | _LINE*(g-r > 10) | _PICKUP*(g-r > 40) | _MIXED*(r-g > 42))
+-    g, b = low, high
+-    gb = (_BLUE | _PURPLE*(b-g > 52) | _DARK*(b < 65) | _HAZARD*(g-b > 85)
+-          | _LINE*(g-b > 50) | _PICKUP | _MIXED*(g-b > 65))
+-    r, b = low, high
+-    rb = ((_BLUE | _PICKUP)*(b-r > 80) | _PURPLE | _DARK | _HAZARD | _LINE | _MIXED)
+-    return b''.join(table.astype(np.uint8).tobytes() for table in (rg, gb, rb))
++    # Each table is indexed by low + 256 * high. The same difference
++    # (low - high) repeats along every diagonal, except for absolute darkness.
++    delta = np.arange(-255, 256, dtype=np.int16)
++
++    def expand(flags):
++        # The row for high=0 begins at delta=0, the last at delta=-255.
++        windows = np.lib.stride_tricks.sliding_window_view(flags.astype(np.uint8), 256)
++        return windows[::-1].copy()
++
++    rg = expand(_BLUE | _PURPLE*(delta > 2) | _HAZARD*(delta > 55)
++                | _LINE*(delta < -10) | _PICKUP*(delta < -40) | _MIXED*(delta > 42))
++    gb = expand(_BLUE | _PURPLE*(delta < -52) | _HAZARD*(delta > 85)
++                | _LINE*(delta > 50) | _PICKUP | _MIXED*(delta > 65))
++    rb = expand((_BLUE | _PICKUP)*(delta < -80) | _PURPLE | _DARK | _HAZARD | _LINE | _MIXED)
++    rg[:65, :65] |= _DARK
++    gb[:65, :] |= _DARK
++    return b''.join(table.tobytes() for table in (rg, gb, rb))
