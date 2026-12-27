@@ -42,7 +42,7 @@ On Mac the same 26 early steps worked. There was one additional 0.2-second diffe
 
 Both installations passed 1,039 tests and verified 102 organizer files. Each game drew 4,800 frames. I reproduced all 1,199 replies in each trial and checked the 1,198 following receipts. The final reply has no later picture. Every early step showed the expected catch and landing, **26 of 26 on each host**. [Mac decisions](mac-trace.json) · [Ubuntu decisions](ubuntu-trace.json) · [Ubuntu run](https://github.com/lucronn/sdcp/actions/runs/52104017243)
 
-I used this board to develop the rule. On [four fresh practice boards](fresh-boards.md) I got **one win and three ties**. The player confirmed all 78 early steps. I’m keeping the current notebook selected until the candidate passes the save and hosted checks. [Measurements](series-results.json) · [Issue 322](https://github.com/lucronn/sdcp/issues/322)
+I used this board to develop the rule. On [four fresh practice boards](fresh-boards.md) I got **one win and three ties**. The player confirmed all 78 early steps. I selected the earlier step after checking the copy I got back from Kaggle. [Release checks](qualification.md) [Measurements](series-results.json) · [Issue 322](https://github.com/lucronn/sdcp/issues/322)
 
 ## Other games
 

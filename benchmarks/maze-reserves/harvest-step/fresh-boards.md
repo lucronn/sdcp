@@ -20,7 +20,7 @@ I got **131 more points** on the December 5 practice board. The faster player se
 
 On December 3 I reached floor 31 earlier and spent the time on that same floor. On December 6 both players arrived on floor 24 with one charge each. They ran dry and restarted. The faster player reached floor six on the second attempt, two floors farther. Both scores peaked on the first attempt.
 
-I checked all **78** early steps. In each case the next picture showed a nutrient and the expected charge, followed by the new position and one charge spent. I saw four different starting layouts, one win and zero losses. That qualifies this notebook for the save and hosted checks. [All game results](series-results.json) · [Checks](check_series.py) · [Original plan](https://github.com/lucronn/sdcp/blob/5f75728aeff42ba519ecc77d41e0a4ef40ae0f69/benchmarks/maze-reserves/harvest-step/fresh-boards.md)
+I checked all **78** early steps. In each case the next picture showed a nutrient and the expected charge, followed by the new position and one charge spent. I saw four different starting layouts, one win and zero losses. I then checked the copy Kaggle sent back and selected the [new notebook](qualification.md). [All game results](series-results.json) · [Checks](check_series.py) · [Original plan](https://github.com/lucronn/sdcp/blob/5f75728aeff42ba519ecc77d41e0a4ef40ae0f69/benchmarks/maze-reserves/harvest-step/fresh-boards.md)
 
 ## Same picture, opposite directions
 

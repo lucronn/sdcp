@@ -77,10 +77,24 @@ if __name__ == "__main__":
     cli = ArgumentParser(description=__doc__)
     for name in ("notebook", "reader", "kit", "rings", "starters", "larger"):
         cli.add_argument(name, type=Path)
+    cli.add_argument("--receipt", type=Path, help="Serialization or hosted receipt for this release")
     args = cli.parse_args()
     if not __debug__:
         cli.error("Run with checks enabled")
-    assert digest(args.notebook) == read(HERE / "package.json")["notebook"]
+    released = read(HERE / "package.json")["notebook"]
+    expected = released
+    if args.receipt:
+        receipt = read(args.receipt)
+        if "upload_sha256" in receipt:
+            assert receipt["released_sha256"] == released
+            expected = receipt["upload_sha256"]
+        else:
+            assert receipt["release_notebook"] == released and receipt["status"] == "COMPLETE"
+            expected = receipt["returned_sha256"]
+    assert digest(args.notebook) == expected
     sys.path[:0] = [str(args.kit), str(args.reader)]
     report = mixed(args.notebook, args.reader, args.kit, args.rings, args.starters, args.larger)
+    if args.receipt:
+        controls = read(HERE / "controls.json")
+        assert controls["notebook"] == released and report == dict(controls["mixed"], notebook=expected)
     print(json.dumps(report, indent=2))

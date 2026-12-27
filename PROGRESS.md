@@ -16,6 +16,8 @@ I tried four fresh mazes. **One win, three ties.** All 78 early moves landed whe
 
 [Four-board results](benchmarks/maze-reserves/harvest-step/series-results.json) · [Why the clock changed the next key](benchmarks/maze-reserves/harvest-step/fresh-boards.md) · [Issue 322](https://github.com/lucronn/sdcp/issues/322)
 
+I selected the earlier step for the contest notebook. The copy I got back from Kaggle reproduced **19,904 recorded commands** and **4,796 more** on the four new mazes. On both Mac and Ubuntu, all four starter games matched the previous release. [Release checks](benchmarks/maze-reserves/harvest-step/qualification.md) · [Game logs and timings](benchmarks/maze-reserves/harvest-step/entry.json) · [Download](https://github.com/lucronn/sdcp/releases/tag/maze-harvest-step) · [Issue 323](https://github.com/lucronn/sdcp/issues/323)
+
 ## The last flower
 
 It took my player 17 moves to catch a flower. Then it did it again. At least it was consistent.
