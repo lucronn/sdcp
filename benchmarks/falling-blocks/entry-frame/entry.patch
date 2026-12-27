@@ -1,0 +1,83 @@
+--- a/falling_blocks.py
++++ b/falling_blocks.py
+@@ -216,6 +216,56 @@
+     if dy > 0 and {(x, y + dy) for x, y in earlier} == piece:
+         return pile
+     return None
++
++
++def occupied_cells(centers, background):
++    return {
++        (int(x), int(y))
++        for y, x in np.argwhere(distance(centers, background) > 45)
++    }
++
++
++def missed_entry(obs, grid, centers, previous, pile, piece):
++    """Verify an entry above the same landing in this four-frame observation."""
++    if previous is None or not pile <= previous:
++        return None
++    fixed = previous - pile
++    falling = piece - fixed
++    if len(fixed) != 4 or len(falling) != 4 or not connected(fixed) or not connected(falling):
++        return None
++    if not any(y + 1 == len(grid.ys) or (x, y + 1) in pile for x, y in fixed):
++        return None
++    drop = min(y for _, y in falling)
++    if drop not in (1, 2) or max(y for _, y in falling) + 1 >= min(y for _, y in previous):
++        return None
++
++    frames = getattr(obs, "frames", ())
++    info = getattr(obs, "info", None) or {}
++    fps = info.get("fps")
++    if (info.get("grid_frames") != 4 or not isinstance(fps, (int, float)) or not np.isfinite(fps) or fps <= 0
++            or type(getattr(obs, "frame", None)) is not int or not frames or len(frames) != 4
++            or frames[-1][1] != obs.image or frames[-1][0] != obs.elapsed_s
++            or any(not abs(t * fps - (obs.frame - 3 + i)) <= 0.001
++                   for i, (t, _) in enumerate(frames))):
++        return None
++
++    entered = {(x, y - drop) for x, y in falling}
++    for group in (fixed, falling):
++        colors = np.array([centers[y, x] for x, y in group], dtype=np.int16)
++        if np.ptp(colors, axis=0).max() > 50:
++            return None
++    # Read the last distinct picture before the current one, once at most.
++    entry = next((jpeg for _, jpeg in reversed(frames[:-1]) if jpeg != obs.image), None)
++    if not entry:
++        return None
++    earlier = grid.selected_centers(entry)
++    if earlier is None or occupied_cells(earlier, grid.background) != previous | entered:
++        return None
++    if any(distance(earlier[y, x], centers[y, x]) > 50 for x, y in previous):
++        return None
++    if any(distance(earlier[y, x], centers[y + drop, x]) > 50 for x, y in entered):
++        return None
++    return previous
+
+
+ def landed(pile, shape, left, top, height):
+@@ -540,10 +590,7 @@
+             self.nested_opening = None
+         g = self.grid
+         centers = rgb[g.ys[:, None], g.xs]
+-        cells = {
+-            (int(x), int(y))
+-            for y, x in np.argwhere(distance(centers, g.background) > 45)
+-        }
++        cells = occupied_cells(centers, g.background)
+         previous = self.previous_cells
+         self.previous_cells = cells
+         if (
+@@ -576,6 +623,11 @@
+         if self.pile is None or not self.pile <= cells:
+             return SKIP
+         piece = cells - self.pile
++        if len(piece) == 8 and not self.on_nested_grid:
++            landed_pile = missed_entry(obs, g, centers, previous, self.pile, piece)
++            if landed_pile is not None:
++                self.pile = landed_pile
++                piece = cells - self.pile
+         if len(piece) != 4 or not connected(piece):
+             return SKIP
+         paint = np.array([centers[y, x] for x, y in piece], dtype=np.int16)

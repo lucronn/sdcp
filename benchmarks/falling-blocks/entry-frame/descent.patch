@@ -1,0 +1,97 @@
+--- a/falling_blocks.py
++++ b/falling_blocks.py
+@@ -543,6 +543,55 @@
+     return "sequence", {"steps": steps}
+
+
++@dataclass(frozen=True)
++class Descent:
++    last: Rotation
++    tool: str
++    acknowledged: bool
++
++    def continues(self, obs, sample):
++        return (
++            self.last.column == sample.column
++            and sample.row - self.last.row <= 3
++            and self.last.follows_press(obs, sample.shape, sample.row, sample.pile, self.tool)
++        )
++
++
++def descend(obs, piece, pile, height, down, prior):
++    """Allow two taps only after an accepted press has visibly moved the piece."""
++    single = "press_key", {"key": down}
++    info, held = getattr(obs, "info", None) or {}, getattr(obs, "held", None) or {}
++    if (info.get("grid_frames") != 4 or held.get("buttons") != []
++            or held.get("keys") not in ([], [down])
++            or not re.search(r"\bdown(?: arrow(?: key)?)? (?:moves? (?:it|the piece) down faster|"
++                             r"speeds? (?:up )?(?:its|the) fall)\b", info.get("controls", "").lower())):
++        return single, None
++
++    sample = Rotation(obs.frame, normalize(piece), min(x for x, _ in piece),
++                      min(y for _, y in piece), frozenset(pile))
++    if prior is None or not prior.continues(obs, sample):
++        return single, Descent(sample, "press_key", False)
++
++    # The picture precedes the input on its frame. Only a receipt from the
++    # previous decision has had time to show movement. Leave room for both
++    # taps, a pair in flight and gravity before reaching the landing.
++    if (not prior.acknowledged or sample.row == prior.last.row or any(
++            y + dy >= height or (x, y + dy) in pile
++            for x, y in piece for dy in range(1, 7))):
++        return single, Descent(sample, "press_key", True)
++
++    steps = []
++    if held["keys"]:
++        steps.append({"keys": [], "duration_frames": 1})
++    steps.extend([
++        {"keys": [down], "duration_frames": 1},
++        {"keys": [], "duration_frames": 1},
++        {"keys": [down], "duration_frames": 1},
++        {"keys": [], "duration_frames": 0},
++    ])
++    return ("sequence", {"steps": steps}), Descent(sample, "sequence", True)
++
++
+ class BlockPlayer:
+     def __init__(self, keys):
+         self.left, self.right, self.rotate, self.down = keys
+@@ -552,18 +601,20 @@
+         self.previous_cells = None
+         self.nested_opening = None
+         self.on_nested_grid = False
++        self.descent = None
+         self.stamp = -1
+         self.last_rotation = None
+         self.horizontal_run = None
+         self.preview = PreviewWitness()
+
+     def decide(self, obs):
++        previous_down, self.descent = self.descent, None
+         previous_rotation, self.last_rotation = self.last_rotation, None
+         previous_run, self.horizontal_run = self.horizontal_run, None
+         if obs.elapsed_s < self.stamp:
+             self.grid = self.pile = self.jpeg = self.previous_cells = self.nested_opening = None
+             previous_rotation = None
+-            previous_run = None
++            previous_run = previous_down = None
+         self.stamp = obs.elapsed_s
+         if not obs.image:
+             return SKIP
+@@ -575,7 +626,7 @@
+         if self.grid is None or not self.grid.valid(rgb):
+             self.pile = self.previous_cells = None
+             previous_rotation = None
+-            previous_run = None
++            previous_run = previous_down = None
+             self.preview = PreviewWitness()
+             self.grid = calibrate(rgb, cell_boxes)
+             self.on_nested_grid = self.grid is None
+@@ -666,4 +717,7 @@
+                 if pair is not None:
+                     self.horizontal_run = replace(self.horizontal_run, paired_down=self.down)
+                     return pair
++        if key == self.down and not self.on_nested_grid and type(getattr(obs, "frame", None)) is int:
++            action, self.descent = descend(obs, piece, self.pile, len(g.ys), key, previous_down)
++            return action
+         return "press_key", {"key": key}
