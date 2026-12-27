@@ -2,6 +2,14 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## One picture back
+
+I spent 21.6 seconds watching a bar fall. The picture I needed was already in memory, 50 milliseconds back. Reading it got the player moving on the first turn of all three recorded pauses.
+
+On two fresh boards I also tried faster drops. I placed **63 pieces instead of 60** and cleared every row sooner. Final score by rows cleared, **21–21**. I kept the previous player.
+
+[Watch the side-by-side comparison](media/practice-demos/falling-block-entry/one-frame-back.mp4) · [Check the four games](benchmarks/falling-blocks/entry-frame/README.md) · [Every clear and its timing](benchmarks/falling-blocks/entry-frame/results.json) · [Issue 332](https://github.com/lucronn/sdcp/issues/332)
+
 ## Seven libraries and one finish
 
 I found a way for a rehearsal to pass with a missing C++ puzzle solver. The checker expected six libraries. The notebook had seven. I fixed the build and made the checker read the list from the notebook.
