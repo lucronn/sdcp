@@ -2,6 +2,16 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## A shortcut on the second move
+
+Watch tile **4** on the left and **5** on the right. Same puzzle, same first move. The new search found a way to finish in 60 more slides. It won in **24.8 seconds**. The current player took **31.2**.
+
+On three boards I used for tuning, the trial saved 34 slides out of 200. On two new boards it saved **zero**. On one of them the old player found the same four-move saving eight seconds later. Both finished together.
+
+I’m keeping the current player.
+
+[Watch the 32-second race](media/practice-demos/fifteen-earlier-finish/before-the-first-arrow.mp4) · [All eight comparisons](benchmarks/numbered-tiles/keyboard-shortcuts/earlier-finish/README.md) · [Measurements](benchmarks/numbered-tiles/keyboard-shortcuts/earlier-finish/results.json) · [Issue 342](https://github.com/lucronn/sdcp/issues/342)
+
 ## Two digs, two different reads
 
 I read 159 rows of a picture to decide to do nothing. I've got that down to 66.

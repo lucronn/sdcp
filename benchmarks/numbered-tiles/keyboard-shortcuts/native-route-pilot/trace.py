@@ -11,18 +11,18 @@ from time import process_time_ns
 from unittest.mock import patch
 
 
-def replay(game, package, kit, keyboard, *, builds=None):
+def replay(game, package, kit, keyboard, *, builds=None, role="trial"):
     source = package / "installed"
     if builds is None:
         builds = Path(__file__).resolve().parent / "builds.json"
-    pin = json.loads(builds.read_bytes())["trial"]
+    pin = json.loads(builds.read_bytes())[role]
     receipt = json.loads((game / "notebook/listening.json").read_bytes())
     if (
         sha256((source / "agent.py").read_bytes()).hexdigest() != pin["agent"]
         or receipt["notebook_sha256"] != pin["notebook"]
     ):
         raise ValueError(
-            "The recorded player or installed source differs from the candidate"
+            f"The recorded player or installed source differs from the {role} build"
         )
     sys.path[:0] = [str(kit), str(source)]
     from kaggle_evaluation.core.relay import Client
@@ -76,7 +76,7 @@ def replay(game, package, kit, keyboard, *, builds=None):
                 turn["params"],
             ]:
                 raise ValueError(
-                    "Candidate did not reproduce frame " + str(turn["frame"])
+                    f"The {role} build did not reproduce frame " + str(turn["frame"])
                 )
             matched += 1
     return {
