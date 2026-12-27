@@ -17,7 +17,7 @@ from audit import frames
 font = run_path(str(STUDY.parent/"court-and-opening/film.py"))["font"]
 
 
-def render(root,measurement,name,out):
+def render(root,measurement,name,out,platform="Ubuntu"):
     data=json.loads(measurement.read_bytes())[name]
     change=data["first_different_action"]
     events=data["recognition"]["scorecard_requests"]
@@ -88,7 +88,7 @@ def render(root,measurement,name,out):
             else:
                 line="The title has cleared. The revised notebook is playing another life."
             draw.text((30,588),line,font=body,fill="white")
-            draw.text((30,632),f"Original Ubuntu cameras   /   Complete {round((last+4)/20)}-second course   /   Brief holds on recorded decisions",font=small,fill="#a9bdc7")
+            draw.text((30,632),f"Original {platform} cameras   /   Complete {round((last+4)/20)}-second course   /   Brief holds on recorded decisions",font=small,fill="#a9bdc7")
             encoder.stdin.write(panel.tobytes())
     finally:
         encoder.stdin.close()
@@ -98,5 +98,5 @@ def render(root,measurement,name,out):
 
 
 if __name__=="__main__":
-    root,report,name,out=sys.argv[1:]
-    print(json.dumps(render(Path(root),Path(report),name,Path(out)),indent=2))
+    root,report,name,out,*platform=sys.argv[1:]
+    print(json.dumps(render(Path(root),Path(report),name,Path(out),*platform),indent=2))
