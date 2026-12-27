@@ -1,0 +1,9 @@
+--- a/agent.py
++++ b/agent.py
+@@ -4686,5 +4686,5 @@
+         order = self.order
++        # A completed purchase needs both the inventory and the next board survey.
+         waiting_on_balance = bool(self.active and order and (
+             order.action == 'dig' and now - order.time < self.dig_wait or
+-            order.action == 'build' and now - order.time < self.build_wait or
+             order.action == 'inspect site' and now - order.time < self.site_wait))

@@ -44,13 +44,13 @@ def check(folder, expected, serialize):
     return summary, photos, moves, received
 
 
-def compare(root, kit):
+def compare(root, kit, trial_study=HERE):
     sys.path.insert(0, str(kit))
     from kaggle_evaluation.core.relay import Client
     from build import PARENT
     serialize = Client("127.0.0.1").serialize_request
     a, b = (check(root / ("live-" + role), read(pins / "package.json")["notebook"], serialize)
-            for role, pins in (("parent", PARENT), ("trial", HERE)))
+            for role, pins in (("parent", PARENT), ("trial", trial_study)))
     assert a[0]["seed"] == b[0]["seed"]
     matched = [sum(x == y for x, y in zip(left, right, strict=True)) for left, right in zip(a[1:], b[1:])]
     return {"selected": a[0], "trial": b[0], "matching_pictures": matched[0],

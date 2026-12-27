@@ -1,0 +1,5 @@
+# Read the inventory and board after a building order
+
+Freeze one further change to the sampled-block notebook. While a building purchase awaits its visible balance change, prepare the existing inventory rows and five board samples in one JPEG read. An unconfirmed debit still waits. Keep the original purchase timeout, confirmation and block vote.
+
+Compare this complete notebook to the selected confirmed-flight-retry notebook on the same July and November recordings, using the eight-pair whole-decision criteria already published. On each tested host replay all moves and full normalized board surveys. Repeat the January 14 organizer game from the normal participant entry. Compare controls, four original pictures per decision, accepted receipts, excavation counts, paid buildings and pictured battle duration. The January map has previously been seen. Test two fresh 30-second starter seeds if the candidate meets the native timing criteria. [Original procedure](../protocol.md) · [25 measured purchase decisions](../build-read-diagnostic.json)

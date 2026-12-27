@@ -6,7 +6,7 @@ on:
         description: Cavebots comparison
         type: choice
         default: scouting
-        options: [scouting, sampled-votes]
+        options: [scouting, sampled-votes, purchase-rows]
   release:
     types: [published]
 
@@ -15,7 +15,7 @@ permissions:
 
 jobs:
   replay:
-    if: (github.event_name == 'workflow_dispatch' && inputs.comparison != 'sampled-votes') || github.event.release.tag_name == 'serial-cave-mining'
+    if: (github.event_name == 'workflow_dispatch' && inputs.comparison == 'scouting') || github.event.release.tag_name == 'serial-cave-mining'
     runs-on: ubuntu-24.04
     timeout-minutes: 50
     steps:
@@ -49,7 +49,7 @@ jobs:
         run: python benchmarks/cavebots/scouting-order/confirmation/check_release.py "$RUNNER_TEMP/serial-mining"
 
   sampled-votes:
-    if: github.event_name == 'workflow_dispatch' && inputs.comparison == 'sampled-votes'
+    if: github.event_name == 'workflow_dispatch' && inputs.comparison != 'scouting'
     runs-on: ubuntu-24.04
     timeout-minutes: 18
     steps:
@@ -74,13 +74,24 @@ jobs:
       - name: Replay the recorded votes and play the fresh cave map
         env:
           PYTHONDONTWRITEBYTECODE: '1'
-        run: python -u benchmarks/cavebots/sampled-block-votes/native.py "$RUNNER_TEMP/cave-votes"
+          COMPARISON: ${{ inputs.comparison }}
+        run: |
+          args=()
+          if [ "$COMPARISON" = purchase-rows ]; then args+=(--purchase); fi
+          python -u benchmarks/cavebots/sampled-block-votes/native.py "$RUNNER_TEMP/cave-votes" "${args[@]}"
       - uses: actions/upload-artifact@v6
         if: always()
         with:
-          name: cave-block-votes
+          name: ${{ inputs.comparison == 'purchase-rows' && 'cave-purchase-results' || 'cave-block-votes' }}
           compression-level: 0
           path: |
             ${{ runner.temp }}/cave-votes/ubuntu-*.json
             ${{ runner.temp }}/cave-votes/cave-votes-ubuntu.tar.gz
+            ${{ runner.temp }}/cave-votes/ubuntu-purchase-receipts.tar.gz
             ${{ runner.temp }}/cave-votes/trial/installed-tests.txt
+      - uses: actions/upload-artifact@v6
+        if: always() && inputs.comparison == 'purchase-rows'
+        with:
+          name: cave-purchase-original-cameras
+          compression-level: 0
+          path: ${{ runner.temp }}/cave-votes/cave-purchase-originals.tar.gz

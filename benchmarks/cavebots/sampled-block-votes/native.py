@@ -13,7 +13,7 @@ def run(*args, output=None, cwd=None):
     subprocess.run([sys.executable, *args], stdout=output, cwd=cwd, check=True)
 
 
-def native(root):
+def native(root, *, purchase=False):
     prepare = run_path(str(BENCH / "submission-output/public-roster/hosted-linux/prepare.py"))
     earlier = run_path(str(BENCH / "maze-control-clock/verify.py"))
     parent = root / "base"
@@ -24,9 +24,17 @@ def native(root):
     book = json.loads((parent / "sdcp-contest.ipynb").read_bytes())
     helpers, = ["".join(c["source"]) for c in book["cells"] if c.get("id") == "native-helpers"]
     run("-c", helpers + "\nassert len(results) == 7 and all(results.values())", cwd=selected)
-    trial = root / "trial"
+    trial = root / ("votes" if purchase else "trial")
     actual = build(parent / "practice-source.tar.gz", kit, trial)
     assert actual == json.loads((HERE / "package.json").read_bytes())
+    study = HERE
+    if purchase:
+        study = HERE / "purchase"
+        sys.path.insert(0, str(study))
+        from build_purchase import purchase as build_purchase
+        votes, trial = trial, root / "trial"
+        actual = build_purchase(votes / "practice-source.tar.gz", kit, trial)
+        assert actual == json.loads((study / "package.json").read_bytes())
 
     maps = []
     for folder, tag, name in (("confirmation", "serial-cave-mining", "july-trial"),
@@ -47,11 +55,20 @@ def native(root):
         if role == "trial":
             args.extend(["--reuse-camera", root/"live-parent/pictures"])
         run(*args)
-    result = compare(root, kit)
+    result = compare(root, kit, study)
     (root/"ubuntu-live.json").write_text(json.dumps(result, indent=2)+"\n")
     pack = run_path(str(BENCH / "flapping-gaps/court-and-opening/pack_cameras.py"))["pack"]
-    pack(root, root/"cave-votes-ubuntu.tar.gz", ["live-parent", "live-trial"])
+    name = "cave-purchase-originals.tar.gz" if purchase else "cave-votes-ubuntu.tar.gz"
+    pack(root, root/name, ["live-parent", "live-trial"])
+    if purchase:
+        from receipts import pack as pack_ledgers
+        pack_ledgers(root, root/"ubuntu-purchase-receipts.tar.gz")
 
 
 if __name__ == "__main__":
-    native(Path(sys.argv[1]).resolve())
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("root", type=Path)
+    parser.add_argument("--purchase", action="store_true")
+    args = parser.parse_args()
+    native(args.root.resolve(), purchase=args.purchase)
