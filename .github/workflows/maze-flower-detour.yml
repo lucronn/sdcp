@@ -105,10 +105,14 @@ jobs:
       actions: read
       contents: write
     steps:
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: detour-clock*
+          merge-multiple: true
+          path: ${{ runner.temp }}/recording
       - name: Publish the original camera and game receipts
         env:
           GH_TOKEN: ${{ github.token }}
           PARTICIPANT: ${{ inputs.boards == 'diagnostic' && inputs.participant || 'flower-return' }}
         run: |
-          gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --pattern 'detour-clock*' --merge-multiple --dir "$RUNNER_TEMP/recording"
           gh release upload "maze-$PARTICIPANT" --repo "$GITHUB_REPOSITORY" "$RUNNER_TEMP"/recording/*
