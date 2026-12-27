@@ -1,0 +1,3 @@
+The first selected run on the fresh wide Mac course displayed **Level 30, You win!!!** and three hearts. The game's terminal screen contains no next playable board. Keep the registered board-to-board counts unchanged. Report terminal wins separately with the final picture, original input receipt and retained lives.
+
+Also run both frozen notebooks on the original 990 × 620 course, 2033-06-11, salt `shade-circles-v1`, for 30 seconds. This is the known development case where the old player stopped at level 29. Compare the original live requests through the first changed action, and keep the first live outcomes. Report this case separately from the fresh-course selection criteria.

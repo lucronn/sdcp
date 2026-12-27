@@ -9,7 +9,7 @@ from build import build
 from faint_courses import BASE, CASES, COLOR, HERE, play
 
 
-def run(root):
+def run(root, original=False):
     prepare=run_path(str(COLOR.parent/"submission-output/public-roster/hosted-linux/prepare.py"))["stage"]
     source=root/"input"
     pins=json.loads((BASE/"package.json").read_bytes())
@@ -22,7 +22,12 @@ def run(root):
     ring=COLOR.parent/"ring-stacking"
     sys.path.insert(0,str(ring))
     add=run_path(str(ring/"archives.py"))["add_game"]
-    for case in CASES:
+    cases=tuple(CASES)
+    if original:
+        from original_course import ORIGINAL
+        CASES["original"]=ORIGINAL
+        cases=("original",)
+    for case in cases:
         games=root/"games"
         play(source/"source",source/"kit",source/"sdcp-contest.ipynb",root/"build/sdcp-contest.ipynb",games,[case])
         with tarfile.open(output/(case+".tar.gz"),"x:gz",compresslevel=3) as out:
@@ -32,4 +37,4 @@ def run(root):
 
 
 if __name__=="__main__":
-    run(Path(sys.argv[1]).resolve())
+    run(Path(sys.argv[1]).resolve(),sys.argv[2:]==["--original"])

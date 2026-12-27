@@ -9,6 +9,7 @@ on:
           - first
           - opening
           - faint
+          - original-faint
         default: first
 permissions:
   contents: read
@@ -44,6 +45,9 @@ jobs:
       - name: Play the two faint-color course pairs
         if: inputs.study == 'faint'
         run: python -Bu benchmarks/odd-color-tiles/faint-colors/ubuntu_trial.py "$RUNNER_TEMP/shades"
+      - name: Play the original level-29 course
+        if: inputs.study == 'original-faint'
+        run: python -Bu benchmarks/odd-color-tiles/faint-colors/ubuntu_trial.py "$RUNNER_TEMP/shades" --original
       - uses: actions/upload-artifact@v6
         if: always()
         with:
