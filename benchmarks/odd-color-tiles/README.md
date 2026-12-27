@@ -10,4 +10,12 @@ The trial stopped clicking at 16.6 seconds in Color Hunter. On its last board th
 
 The rebuilt player passed 1,005 installed-source tests. Kaggle ran version 1 privately with internet off. Its returned notebook reproduced all 447 decisions on the three recorded Mac games. [Hosted notebook and output](kaggle/hosted.json) · [Wide](kaggle/wide-replay.json) · [Narrow](kaggle/narrow-replay.json) · [Circles](kaggle/circles-replay.json)
 
-The first frozen build is recorded in [package.json](package.json). The four public starter games and a second host are being checked. [Registered conditions](protocol.md) · [Live milestone](https://github.com/lucronn/sdcp/issues/300)
+## Ubuntu and release decision
+
+Ubuntu also reached level 29 with all three hearts in Color Hunter. On both Faint boards the same notebook skipped all 149 turns at the opening menu. The Mac and Ubuntu notebooks were byte-identical. The ring notebook remains the selected contest download. The color notebook and the original game records are available as a prerelease. [Six Ubuntu final screens](ubuntu-final.png) · [Ubuntu clicks](ubuntu-results.json) · [Exact hosted artifact](ubuntu-receipt.json) · [Practice prerelease and source](https://github.com/lucronn/sdcp/releases/tag/different-colored-piece) · [Follow-up on reading the Play button](https://github.com/lucronn/sdcp/issues/301)
+
+The two notebooks chose identical controls on all **595 requests actually delivered** in the four-game starter circuit. The organizer skipped the 18.8-second decision on Blarglike. A supplemental run at the same seed covered every one of its 149 decision times, including 18.8 seconds, and the two notebooks again matched throughout. The first run and its missed tick are preserved. [First circuit and supplemental run](public-starters.json) · [Qualification decision](qualification.json)
+
+## Reproduce
+
+Run `python build.py PARENT_SOURCE.tar.gz ORGANIZER_KIT EMPTY_BUILD_DIR` using the [compact parent source](https://github.com/lucronn/sdcp/releases/tag/compact-policy-sources). Extract either released six-game archive to an empty folder and run `python evidence.py FOLDER` to check the original JPEGs, inputs and organizer output. Extract the public-starter archive and run `python starters.py FOLDER/first` and `python starters.py FOLDER/blarglike blarglike`. The [file sizes and hashes](archives.json), [first frozen build](package.json) and [registered game conditions](protocol.md) identify the inputs.
