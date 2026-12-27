@@ -1,0 +1,5 @@
+# Tower of Hanoi from the game camera
+
+On the 960 × 720 board, the selected contest notebook returned skip on all 149 decisions. Its camera stayed on three rings at the left. The trial transferred all three to the right in **10.90 seconds**, in the seven legal moves required by this opening. An independent reader checked every lift and drop against the original pictures and the input receipts. Each notebook had all 596 game frames, 149 decisions and 148 prior-action receipts. [Selected run](release-wide.json) · [Trial transfers](trial-wide.json) · [Registered cases](protocol.md)
+
+The frozen trial is `e275a90c949946fd9592519cffc1951509cd32cdf5964d867b29068ac44a474a`. The source rebuilt the played notebook, compiled seven native helpers and passed 996 tests on Mac. One test checks the proposed move against the shortest legal route for every arrangement of one through five rings, with each of the three pegs as destination. [Build receipt](package.json) · [Player](ring_stack.py) · [Independent camera scorer](verify.py)
