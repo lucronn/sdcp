@@ -1,4 +1,4 @@
-"""Run both notebooks on identical archived, serialized requests from the four public games."""
+"""Compare notebooks on archived requests, defaulting to the four public games."""
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -9,14 +9,14 @@ from faint_courses import BASE,COLOR,HERE
 GAMES={"off_line","blarglike","cavebots","asteroid_capitalist"}
 
 
-def compare(recording,selected,trial,kit,source,output,*,packages=(BASE,HERE)):
+def compare(recording,selected,trial,kit,source,output,*,packages=(BASE,HERE),games=GAMES):
     sys.path[:0]=[str(kit),str(source)]
     from kaggle_evaluation.gga_gateway import _parse_action
     driver=run_path(str(COLOR.parent/"unfamiliar-paddle/camera_replay.py"))
     for book,folder in zip((selected,trial),packages,strict=True):
         assert sha256(book.read_bytes()).hexdigest()==json.loads((folder/"package.json").read_bytes())["notebook"]
-    episodes=[r for r in driver["episodes"](recording) if r[0] in GAMES]
-    assert {r[0] for r in episodes}==GAMES
+    episodes=[r for r in driver["episodes"](recording) if r[0] in games]
+    assert games and {r[0] for r in episodes}==set(games)
     output.mkdir()
     summary={"games":{},"first_difference":None}
     with (driver["participant"](source,kit,selected,output/"selected") as (first,old),
