@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## When the car detector is wrong
+
+Six minutes into a race, the tracker put the car ten pixels to the left of where it was. The driver steered right and drove off the line. The new version checked the line first. It was green, so the car was already scoring. Doing nothing was worth seven frames. [Watch the two drivers](media/practice-demos/racing-green-stripe/hold-the-line.mp4) · [The picture and both commands](benchmarks/racing-health/late-departures/results/stock/stripe-difference.json)
+
+Over ten minutes, the revision finished **3,533 to 3,530**. The two new courses tied at **1,908** and **3,505**. I wanted a win on a fresh course before switching, so I kept the released notebook. The other three games matched on all 447 decisions. [Six full races and all three controls](benchmarks/racing-health/late-departures/) · [Original recordings](https://github.com/lucronn/sdcp/releases/tag/green-stripe-check)
+
 ## Turning back after the refill
 
 At 17.80 seconds both cars were headed for the same blue square. The old player kept driving toward it. The revision could see that two keys already in the queue would collect it, so it turned back toward the scoring stripe. Both took the refill at 17.90. The revision got back on the stripe **0.20 seconds sooner** and finished **170 to 168**. [Watch the 12-second side-by-side](media/practice-demos/racing-queued-refill/already-on-the-route.mp4) · [Both games and the first different move](benchmarks/racing-health/queued-refill/mac-known.json)
