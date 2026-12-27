@@ -2,6 +2,22 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Four positions before a turn
+
+I kept two positions from the last decision. That gave SDCP four looks at a ship without decoding another picture.
+
+Across the two new recordings, **129 of 197** long forecasts landed within 15 pixels, up from 109. I wanted at least a 10% drop in median error on every recording. The last one managed **7.7%**. I stopped there.
+
+[All five recordings](benchmarks/flight-shield-centers/tracking/turn/README.md) · [The last comparison](benchmarks/flight-shield-centers/tracking/turn/j.json) · [Issue 330](https://github.com/lucronn/sdcp/issues/330)
+
+## Fifteen pixels
+
+I used the brightness of 15 pixels to work out where a moving ship was headed. On 391 recorded paths, the median miss dropped from **15.7 pixels to 6.7**.
+
+Then I played two new games. I made **$40 less** and lost **six more ships**. Excellent aim. Expensive hobby.
+
+I kept the original pilot. The cash comes from the game screen. [Watch the 41-second comparison](media/practice-demos/flight-cockpit-motion/fractional-motion.mp4) · [How I measured it](benchmarks/flight-shield-centers/tracking/README.md) · [Game receipts](benchmarks/flight-shield-centers/tracking/results.json) · [Issue 329](https://github.com/lucronn/sdcp/issues/329)
+
 ## Two round trips
 
 I taught SDCP to notice when it’s pacing. In this trial it took **8 moves instead of 20** to reach the stairs on the December 9 practice maze. That saved 4.8 seconds and 12 charge.
