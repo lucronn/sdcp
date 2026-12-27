@@ -5,7 +5,7 @@ on:
       notebook:
         description: Notebook to rehearse in the temporary practice registry
         type: choice
-        options: [selected, maze-harvest-step]
+        options: [selected, maze-harvest-step, first-shift-wait]
         default: selected
   push:
     branches: [main]
@@ -28,6 +28,7 @@ jobs:
           sparse-checkout: |
             /benchmarks/**/package.json
             /benchmarks/maze-reserves/harvest-step/candidate.json
+            /benchmarks/falling-blocks/first-shift/candidate.json
             /benchmarks/submission-output/sync_notebook.py
             /benchmarks/submission-output/test_sync_notebook.py
             /benchmarks/submission-output/submission_output.py
@@ -49,14 +50,19 @@ jobs:
           python -m unittest discover -s benchmarks/submission-output -p test_sync_notebook.py
           out="$RUNNER_TEMP/contest"
           mkdir "$out"
-          if [ "$NOTEBOOK" = maze-harvest-step ]; then
-            PYTHONPATH=benchmarks/submission-output python - "$out" <<'PY' > "$out/selection.json"
+          if [ "${NOTEBOOK:-selected}" != selected ]; then
+            PYTHONPATH=benchmarks/submission-output python - "$out" "$NOTEBOOK" <<'PY' > "$out/selection.json"
           import json, sys
           from pathlib import Path
           from sync_notebook import NAME, PUBLIC, REPOSITORY, reconcile, release_metadata, uploaded_asset
 
-          pin = json.loads(Path("benchmarks/maze-reserves/harvest-step/candidate.json").read_bytes())
-          tag = pin["release"]
+          studies = {
+              "maze-harvest-step": "maze-reserves/harvest-step",
+              "first-shift-wait": "falling-blocks/first-shift",
+          }
+          tag = sys.argv[2]
+          pin = json.loads((Path("benchmarks") / studies[tag] / "candidate.json").read_bytes())
+          assert pin["release"] == tag
           release = json.loads(release_metadata(f"repos/{REPOSITORY}/releases/tags/{tag}"))
           assert release["tag_name"] == tag and not release["draft"]
           source = uploaded_asset(release, "practice-source.tar.gz", f"{PUBLIC}{tag}/practice-source.tar.gz")
