@@ -1,0 +1,192 @@
+--- a/agent.py
++++ b/agent.py
+@@ -3312,11 +3312,146 @@
+         return open_cost if open_cost == closed_cost and 1 <= open_cost <= 50 else None
+
+
++class LastFlower:
++    """Shorten a completed first-room chase only when its opening repeats."""
++    def __init__(self):
++        self.prior = self.completed = None
++        self.frame = None
++        self.points = deque(maxlen=24)
++        self.clear()
++
++    def clear(self):
++        self.points.clear()
++        self.scene = self.direction = self.issued = None
++        self.expected = ()
++
++    def retry(self):
++        if self.completed:
++            self.prior = self.completed
++        self.completed = None
++        self.clear()
++
++    def delivered(self, obs, last_key):
++        frame, prior = getattr(obs, 'frame', None), self.frame
++        self.frame = frame
++        info = getattr(obs, 'info', None) or {}
++        receipt = getattr(obs, 'last_action', None) or {}
++        ran, received = receipt.get('run_frame'), receipt.get('received_frame')
++        remaining = info.get('remaining_s')
++        clean = (type(frame) is int and type(prior) is int and frame == prior + 4 and frame % 4 == 0
++                 and info.get('fps') == 20 and info.get('grid_frames') == 4
++                 and type(remaining) in (int, float) and isfinite(remaining) and remaining > 0
++                 and abs(obs.elapsed_s - frame / 20) < .00001
++                 and receipt.get('ok') is True and receipt.get('frame') == frame
++                 and receipt.get('tool') == ('press_key' if last_key else 'skip')
++                 and not any(receipt.get(k) for k in ('error', 'notice', 'refused', 'replaced', 'dropped'))
++                 and type(ran) is int and type(received) is int and prior < ran <= received <= frame)
++        if not clean:
++            self.clear()
++        return clean
++
++    def shortcut(self, cells, remaining):
++        if not self.prior or self.scene != self.prior[0] or len(self.points) < 2:
++            return None
++        _, history = self.prior
++        previous, current = self.points[-2], self.points[-1]
++        player, _, charge = current
++        old_end, _, old_charge = history[-1]
++        stairs = cells.index('>')
++        exits = dungeon_routes(cells, stairs)
++        if old_end not in exits:
++            return None
++        old_exit = min(49, old_charge + 10) - exits[old_end][0]
++        for start in range(1, len(history) - 3):
++            if history[start - 1:start + 1] != (previous, current):
++                continue
++            for steps in range(2, min(5, len(history) - start - 1)):
++                target = history[start + steps][1]
++                distance = steps + 1
++                if (target - player) % distance or charge <= steps:
++                    continue
++                offset = (target - player) // distance
++                if offset not in CrossingRoutes.OFFSETS or abs(target % 30 - player % 30) > distance:
++                    continue
++                landing = target - offset
++                if landing not in exits or any(cells[player + offset * i] != '.' for i in range(1, distance + 1)):
++                    continue
++                walk = exits[landing][0]
++                if min(49, charge - steps + 10) - walk <= max(0, old_exit) or remaining * 20 < 8 * (distance + walk):
++                    continue
++                # These are expected pictures, never an instruction to send a batch of keys.
++                expected = tuple((player + i * offset, history[start + i][1], charge - i)
++                                 for i in range(1, steps + 1))
++                if any(pos == flower for pos, flower, _ in expected):
++                    continue
++                self.expected = expected
++                self.direction = DUNGEON_KEYS[CrossingRoutes.OFFSETS.index(offset)]
++                return self.direction
++        return None
++
++    def choose(self, cells, hud, proposed, obs):
++        food, charge = hud['nutrients'], hud['battery']
++        if (hud.get('floor') != 1 or type(food) is not int or food < 2 or hud.get('score') != food
++                or type(charge) is not int or not 0 < charge < 50 or proposed not in DUNGEON_KEYS
++                or not TerminalMazeExit.valid_board(cells)):
++            self.clear()
++            return None
++        player = cells.index('@')
++        terrain = ''.join(cells).translate(DUNGEON_STATIC)
++        if self.points:
++            if obs.frame - self.issued_frame not in (4, 8):
++                self.clear()
++                return None
++            pos, flower, fuel = self.points[-1]
++            dest = pos + CrossingRoutes.OFFSETS[DUNGEON_KEYS.index(self.issued)]
++            if (self.scene == (terrain, food - 1) and self.adjacent(pos, flower) and dest == flower and player == pos
++                    and charge == min(49, fuel + 10) and 'f' not in cells):
++                self.completed = self.scene, tuple(self.points)
++            if (self.scene != (terrain, food) or player != dest or not self.adjacent(pos, player)
++                    or charge != fuel - 1):
++                self.clear()
++                return None
++        if cells.count('f') != 1:
++            self.clear()
++            return None
++        point = player, cells.index('f'), charge
++        if self.points and not self.adjacent(self.points[-1][1], point[1]):
++            self.clear()
++            return None
++        self.scene = terrain, food
++        self.points.append(point)
++        self.issued, self.issued_frame = proposed, obs.frame
++        if self.expected:
++            if self.expected[0] != point:
++                self.clear()
++                return None
++            self.expected = self.expected[1:]
++            if not self.expected:
++                return None  # Let the ordinary adjacent harvest confirm contact.
++            key = self.direction
++        else:
++            if self.adjacent(player, point[1]):
++                return None
++            key = self.shortcut(cells, obs.info['remaining_s'])
++        if key:
++            offset = CrossingRoutes.OFFSETS[DUNGEON_KEYS.index(key)]
++            if cells[player + offset] != '.' or obs.info['remaining_s'] * 20 < 8 * (len(self.expected) + 1):
++                self.clear()
++                return None
++            self.issued = key
++        return key
++
++    @staticmethod
++    def adjacent(a, b):
++        return abs(a // 30 - b // 30) + abs(a % 30 - b % 30) == 1
++
++
+ class MazeRoomMemory:
+     """Compare completed settings at an exact pictured opening within one episode."""
+     def __init__(self):
+         self.outcomes = {}
+         self.crossings = CrossingRoutes()
++        self.last_flower = LastFlower()
+         self.reserves = MazeReserves()
+         self.terminal_exit = None
+         self.saw_entry_shortage = False
+@@ -3667,6 +3802,7 @@
+                      bytes(c == '#' for c in cells))
+             if self.exhausted:
+                 if board == self.start_board:
++                    self.room_memory.last_flower.retry()
+                     self.choose_retry()
+                 else:
+                     self.trials.clear()
+@@ -3726,6 +3862,10 @@
+         self.room_memory.observe(cells, hud, obs, base, board_visible)
+         self.room_memory.crossings.observe(self.room_memory.visit,cells,hud,obs,board_visible,self.room_memory.recall_target)
+         self.flower_visits.observe(self.room_memory.visit, cells, hud, board_visible)
++        last_flower = self.room_memory.last_flower
++        delivered = last_flower.delivered(obs, self.room_memory.crossings.last_reply)
++        if not board_visible or hud.get('floor') != 1:
++            last_flower.clear()
+         if previous != self.room_memory.override:
+             setting, _ = self.room_memory.override or base
+             self.chase = BloomChase(*setting)
+@@ -3844,7 +3984,8 @@
+         corridor_allowed = not redirected and recalled is None and (crossing_key is None or crossing_key == key)
+         key = crossing_key or recalled or key
+         finish_key = deadline_stair_step(getattr(obs, 'info', None) or {}, pictured_cells, player, stairs, hud, key)
+-        if finish_key != key:
++        finishing = finish_key != key
++        if finishing:
+             key = finish_key
+             corridor_allowed = False
+         elif (key and charge == 1 and type(prior_frame) is int
+@@ -3856,6 +3997,13 @@
+             if pickup_key:
+                 key = pickup_key
+                 corridor_allowed = False
++        if delivered and floor == 1 and not (finishing or crossing_key or recalled or budget_move):
++            intercept = last_flower.choose(cells, hud, key, obs)
++            if intercept:
++                key = intercept
++                corridor_allowed = False
++        else:
++            last_flower.clear()
+         if key and food is not None and floor is not None:
+             offset = {'ArrowUp': -DUNGEON_WIDTH, 'ArrowDown': DUNGEON_WIDTH,
+                       'ArrowLeft': -1, 'ArrowRight': 1}.get(key)

@@ -10,6 +10,7 @@ on:
           - flower-detour
           - flower-return
           - early-refill
+          - return-intercept
       boards:
         description: Diagnostic or follow-up boards for the return trial
         type: choice
@@ -25,7 +26,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        case: ${{ fromJSON(inputs.boards == 'previous' && '["nov13","nov18","nov25"]' || inputs.boards == 'fresh' && '["nov27","nov28"]' || inputs.participant == 'early-refill' && '["nov28"]' || '["nov26"]') }}
+        case: ${{ fromJSON(inputs.boards == 'previous' && '["nov13","nov18","nov25"]' || inputs.boards == 'fresh' && '["nov27","nov28"]' || (inputs.participant == 'early-refill' || inputs.participant == 'return-intercept') && '["nov28"]' || '["nov26"]') }}
         role: ${{ fromJSON(inputs.boards == 'fresh' && '["parent","trial"]' || '["trial"]') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 35
@@ -48,6 +49,7 @@ jobs:
             /benchmarks/maze-reserves/flower-detour/*.json
             /benchmarks/maze-reserves/flower-return/*.json
             /benchmarks/maze-reserves/early-refill/*.json
+            /benchmarks/maze-reserves/return-intercept/*.json
             /benchmarks/ring-stacking/brief/package.json
             /benchmarks/ring-stacking/brief/selection.json
             /benchmarks/maze-reserves/nearby-exit/*.json
