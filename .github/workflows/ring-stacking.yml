@@ -1,0 +1,40 @@
+name: Play the pictured ring puzzle on Ubuntu
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  boards:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /benchmarks/ring-stacking/
+            /benchmarks/cavebots/sampled-block-votes/dig-rows/nearby/package.json
+            /benchmarks/unfamiliar-paddle/play.py
+            /benchmarks/animated-number-merge/pack_game.py
+            /benchmarks/flapping-gaps/court-and-opening/flap-window/build.py
+            /benchmarks/racing-health/racing-side-clearance/
+            /benchmarks/submission-output/public-roster/hosted-linux/
+            /benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install the organizer
+        run: |
+          python -m pip install -r benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
+          python -m playwright install chromium
+          if ! pkg-config --exists libjpeg; then sudo apt-get install -y libjpeg-dev; fi
+      - name: Rebuild the frozen player and run the three paired games
+        run: python -Bu benchmarks/ring-stacking/ubuntu.py "$RUNNER_TEMP/rings"
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: ring-stacking-ubuntu
+          path: |
+            ${{ runner.temp }}/rings/evidence/
+            ${{ runner.temp }}/rings/build/installed-tests.txt
+            ${{ runner.temp }}/rings/games/*/practice.json
+          if-no-files-found: warn
