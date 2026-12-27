@@ -1,0 +1,42 @@
+name: Test a green stripe check on three complete roads and the other starters
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  circuit:
+    strategy:
+      fail-fast: false
+      matrix:
+        circuit: [stock, starters, a, b]
+        role: [selected, trial]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /benchmarks/racing-health/late-departures/
+            /benchmarks/**/*.py
+            /benchmarks/odd-color-tiles/faint-colors/package.json
+            /benchmarks/submission-output/public-roster/hosted-linux/
+            /benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install pinned organizer dependencies
+        run: |
+          python -m pip install -r benchmarks/submission-output/public-roster/owned-reader/arm-linux/requirements.txt
+          python -m playwright install chromium
+          if ! pkg-config --exists libjpeg; then sudo apt-get install -y libjpeg-dev; fi
+      - name: Play and replay the first organizer runs
+        run: python -Bu benchmarks/racing-health/late-departures/native.py "$RUNNER_TEMP/long-race" "${{ matrix.circuit }}" "${{ matrix.role }}"
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: stripe-${{ matrix.circuit }}-${{ matrix.role }}
+          path: |
+            ${{ runner.temp }}/long-race/evidence/
+            ${{ runner.temp }}/long-race/*/practice.json
+            ${{ runner.temp }}/long-race/*-replay/comparison.json
+          if-no-files-found: warn

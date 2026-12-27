@@ -1,0 +1,35 @@
+--- a/agent.py
++++ b/agent.py
+@@ -1392,0 +1393,24 @@
++def conflicting_stripe(colors, player, obs, speed):
++    """Discard an off-stripe car estimate contradicted by the green road."""
++    cadence = obs.info['grid_frames']
++    # Even the lowest reachable car cannot meet a pictured mark on the first new tick.
++    if not 1 <= cadence <= 8 or round(speed * (cadence + 1)) <= 249 + 8:
++        return False
++    center = scoring_stripe_center(colors.line)
++    if center is None or abs(player[0] - center) <= 7:
++        return False
++    for step in obs.program:
++        if step['start_frame'] < obs.frame + cadence and step['end_frame'] > obs.frame:
++            if 'ArrowLeft' in step['keys'] or 'ArrowRight' in step['keys']:
++                return False
++
++    # The line plane includes purple. Require one column of green support
++    # across at least three quarters of the mid-field, away from the car and HUD.
++    column = round(center)
++    band = (column - 2, 48, column + 3, 144)
++    stripe = colors.line.crop(band)
++    filled = colors.filled.crop(band)
++    green = ImageChops.subtract(stripe, filled)
++    return max(green.resize((5, 1), Image.Resampling.BOX).tobytes()) >= 191
++
++
+@@ -1429,0 +1454,4 @@
++    hazards = colors.hazards
++    scroll_speed = scroll.observe(hazards, obs.frame, obs) if scroll is not None else TRACK_SPEED
++    if player is not None and conflicting_stripe(colors, player, obs, scroll_speed):
++        player = None
+@@ -1440,2 +1467,0 @@
+-    hazards = colors.hazards
+-    scroll_speed = scroll.observe(hazards, obs.frame, obs) if scroll is not None else TRACK_SPEED

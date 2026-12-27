@@ -13,7 +13,7 @@ DAY = "2026-12-27"
 CIRCUITS = {"stock": {"off_line": 10}, "starters": dict.fromkeys(("blarglike","cavebots","asteroid_capitalist"), .5)}
 
 
-def native(root, circuit, role):
+def native(root, circuit, role, *, trial_builder=build, trial_dir=HERE, course_seed=None):
     selected = root/"input"
     prepare = run_path(str(BENCH/"submission-output/public-roster/hosted-linux/prepare.py"))["stage"]
     pins = json.loads((BASE/"package.json").read_bytes())
@@ -22,17 +22,23 @@ def native(root, circuit, role):
     bundle = selected
     if role == "trial":
         bundle = root/"trial"
-        pins = build(selected/"practice-source.tar.gz", kit, bundle)
-        assert pins == json.loads((HERE/"package.json").read_bytes())
+        pins = trial_builder(selected/"practice-source.tar.gz", kit, bundle)
+        assert pins == json.loads((trial_dir/"package.json").read_bytes())
     book = bundle/"sdcp-contest.ipynb"
     assert sha256(book.read_bytes()).hexdigest() == pins["notebook"]
     out = root/"evidence"
     out.mkdir()
+    sys.path.insert(0, str(source))
+    from practice_racing_course import racing_course
+
     for game,minutes in CIRCUITS[circuit].items():
         folder = root/game
         replay = root/(game+"-replay")
-        subprocess.run([sys.executable,"-B",BENCH/"unfamiliar-paddle/play.py",source,kit,book,folder,game,
-                        "--minutes",str(minutes),"--day",DAY,"--published"], check=True)
+        with racing_course(kit, game, course_seed) as (dataset, layout):
+            subprocess.run([sys.executable,"-B",BENCH/"unfamiliar-paddle/play.py",source,dataset,book,folder,game,
+                            "--minutes",str(minutes),"--day",DAY,"--published"], check=True)
+            if layout is not None:
+                (folder/"layout.json").write_text(json.dumps(layout, indent=2)+"\n")
         subprocess.run([sys.executable,"-B",BENCH/"unfamiliar-paddle/camera_replay.py",folder,book,replay,
                         "--official",kit,"--practice-source",source],check=True)
         recorded = json.loads((folder/"practice.json").read_bytes())
