@@ -12,6 +12,8 @@ I checked all 133 early moves against the recordings. Scores went up on three of
 
 [Watch the 37-second replay](media/practice-demos/maze-common-step/the-next-step.mp4) · [See the four scores](benchmarks/maze-reserves/common-step/README.md) · [Check all eight games](benchmarks/maze-reserves/common-step/results.json) · [Issue 336](https://github.com/lucronn/sdcp/issues/336)
 
+I downloaded the notebook Kaggle saved and replayed **28,296 decisions**. All matched the trial. Every one of the 23,202 decisions outside the maze also matched the previous player. I selected this notebook for the contest. [Kaggle checks](benchmarks/maze-reserves/common-step/qualification.md) · [Delivery report](benchmarks/maze-reserves/common-step/delivery.json) · [Issue 337](https://github.com/lucronn/sdcp/issues/337)
+
 ## One press instead of 26
 
 SDCP pressed Left. The game accepted it. The picture still showed the piece in the same column, so SDCP pressed Left again. It pressed Right twice to make up for it. This went on for a while.

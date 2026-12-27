@@ -21,7 +21,7 @@ On Dec 12 the trial needed **5.4 seconds longer** to beat 405. It jumped to 416 
 
 I checked all **133** early keys against the next two pictures and the movement receipts. The robot landed on the second square 109 times and collected a flower 24 times. On 88 moves there was more than one shortest path for at least one possible flower position. One more pair was planned on Dec 14. At 28.8 seconds a tile that had looked open read as a wall, so SDCP held back the second key.
 
-All 9,592 decisions matched on replay. I checked 9,584 acknowledgments because each game ends before the last reply gets a receipt. The trial passed the [registered practice criteria](protocol.md). These scores cover the whole change, including the 45 moves without a fork. The next step is qualification against the other games. The selected contest notebook is [first-shift-wait](../../falling-blocks/first-shift/selection.json).
+All 9,592 decisions matched on replay. I checked 9,584 acknowledgments because each game ends before the last reply gets a receipt. The trial passed the [registered practice criteria](protocol.md). These scores cover the whole change, including the 45 moves without a fork. Kaggle’s saved copy reproduced all 28,296 decisions. I selected this build for the contest. [Qualification](qualification.md) · [Previous player](../../falling-blocks/first-shift/selection.json)
 
 ## How to check it
 
