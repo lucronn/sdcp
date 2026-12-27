@@ -23,9 +23,14 @@ def insert(path, before, addition):
 def install_helpers(trial):
     cells = json.loads((trial / "sdcp-contest.ipynb").read_bytes())["cells"]
     (cell,) = (c for c in cells if c["id"] == "native-helpers")
-    command = (
-        "".join(cell["source"]) + "\nassert len(results) == 6 and all(results.values())"
-    )
+    # Older cells pass six sources inline. Newer ones expose the named source map.
+    command = "".join(cell["source"]) + """
+if "native_sources" in globals():
+    assert results and set(results) == set(native_sources)
+else:
+    assert len(results) == 6
+assert all(results.values())
+"""
     subprocess.run([sys.executable, "-c", command], cwd=trial / "source", check=True)
 
 
