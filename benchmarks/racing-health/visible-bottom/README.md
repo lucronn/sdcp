@@ -45,7 +45,7 @@ Both differences were Down presses in Blarglike. At frame 112 the public copy ra
 
 I ran Blarglike again, this time starting the second copy after the first finished. All 149 pictures and actions matched the original run for each copy. Both still scored nine points. Five commands ran one frame apart, all at different points from the first pair. [Every difference and the local response times](delivery.json) · [Original run archives](entry-archives.json)
 
-### Two Ubuntu runs
+### Three Ubuntu runs
 
 The [first Ubuntu run](https://github.com/lucronn/sdcp/actions/runs/52079575638) completed **596 of 596** decisions. Both SDK layouts built the same seven libraries as the hosted notebook. I checked the names against the selected package and tried two altered copies of the save records. The checker rejected both a missing library and a substituted name that kept the count at seven.
 
@@ -55,15 +55,17 @@ The first archive left out the maze score picture. I [fixed the recording list](
 
 The second run answered **594 of 596** scheduled decisions. It took 428 ms to return the first Space press, up from 14 ms on the same frame. The game ran it at frame 13 instead of frame 5. Decisions 8 and 12 were missing. The racing score fell from 168 to 165. The other three games reproduced all 447 moves and pictures. Both runs recorded zero input timeouts. The [practice workflow](https://github.com/lucronn/sdcp/commit/11a920ea) now reports missing frames separately.
 
+The [third Ubuntu run](https://github.com/lucronn/sdcp/actions/runs/52080837062) used the new summary. The opening reply took 30 ms and ran at frame 5. All 596 commands and decision pictures matched the first run. The racing score returned to 168. The cause of the 428 ms delay is still open.
+
 The local response time starts when the gateway prepares a request and ends when it gets the notebook’s reply. The frame counts use the game’s own record of when each action ran. One frame is 50 ms of game time.
 
 I checked private version 1 with the Kaggle client. The client prepared a request for `submission.parquet` and stopped before sending. The ordinary save contains a placeholder score of zero. [Submission rehearsal](handoff.json)
 
-To recheck the recorded games, run these commands here with Python 3.12. The checker verifies all three ZIP digests, reads the original clocks, picture hashes and output records, and prints the measured differences. The field `mac_all_receipts_and_decisions_match` records the strict result.
+To recheck the recorded games, run these commands here with Python 3.12. The checker verifies all four ZIP digests, reads the original clocks, picture hashes and output records, and prints the measured differences. The field `mac_all_receipts_and_decisions_match` records the strict result.
 
 ```sh
-gh release download visible-racing-bottom -R lucronn/sdcp -p mac-entry.zip -p first-ubuntu-entry.zip -p ubuntu-entry.zip
-uv run --no-project --with pyarrow --with polars python -B check_delivery.py mac-entry.zip first-ubuntu-entry.zip ubuntu-entry.zip > check.json
+gh release download visible-racing-bottom -R lucronn/sdcp -p mac-entry.zip -p first-ubuntu-entry.zip -p ubuntu-entry.zip -p summary-ubuntu-entry.zip
+uv run --no-project --with pyarrow --with polars python -B check_delivery.py mac-entry.zip first-ubuntu-entry.zip ubuntu-entry.zip summary-ubuntu-entry.zip > check.json
 cmp delivery.json check.json
 ```
 

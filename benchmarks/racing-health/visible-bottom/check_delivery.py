@@ -159,7 +159,7 @@ def check_repeat(repeat, package, original, baseline):
     return report
 
 
-def inspect(mac, ubuntu, repeat):
+def inspect(mac, ubuntu, repeat, summary=None):
     package, host = read(HERE / "package.json"), read(HERE / "hosted.json")
     released = package["notebook"]
     comparison = compare(package, host, mac / "download", mac / "returned")
@@ -230,7 +230,7 @@ def inspect(mac, ubuntu, repeat):
             mac / "single" / label, identity, package["agent"], original
         )
     repeats["receipt_differences"] = receipt_differences(rows["download"], rows["returned"])
-    return dict(
+    results = dict(
         stage=stage,
         ubuntu=report,
         ubuntu_repeat=check_repeat(repeat, package, report, circuits["ubuntu"]),
@@ -239,6 +239,11 @@ def inspect(mac, ubuntu, repeat):
         public_download_across_hosts=observations,
         single_game_mac=repeats,
     )
+    if summary is not None:
+        assert read(summary / "release.json") == pin
+        assert read(summary / "stage/stage.json") == stage
+        results["ubuntu_summary_run"] = check_repeat(summary, package, report, circuits["ubuntu"])
+    return results
 
 
 if __name__ == "__main__":
@@ -246,16 +251,20 @@ if __name__ == "__main__":
     cli.add_argument("mac", type=Path)
     cli.add_argument("ubuntu", type=Path)
     cli.add_argument("repeat", type=Path)
+    cli.add_argument("summary", type=Path, nargs="?", help="Ubuntu run with workflow gap reporting")
     args = cli.parse_args()
     pins = read(HERE / "entry-archives.json")
     with TemporaryDirectory() as scratch:
         root = Path(scratch)
         for name, path in vars(args).items():
+            if path is None:
+                continue
             assert path.stat().st_size == pins[name]["bytes"]
             assert sha256(path.read_bytes()).hexdigest() == pins[name]["sha256"]
             with ZipFile(path) as linked:
                 linked.extractall(root / name)
         photo = complete_photo_set(root / "ubuntu", root / "repeat")
-        results = inspect(root / "mac", root / "ubuntu", root / "repeat")
+        summary = root / "summary" if args.summary else None
+        results = inspect(root / "mac", root / "ubuntu", root / "repeat", summary)
         results["maze_picture_from_repeat_sha256"] = photo
     print(json.dumps(results, indent=2, allow_nan=False))
