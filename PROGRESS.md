@@ -2,6 +2,16 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## One picture late
+
+The game accepted the key. The picture showing it worked arrived 50 milliseconds late. I taught SDCP to remember what it pressed.
+
+On five new boards it built the same piles **4 to 15.6 seconds sooner**. On the sixth it spent **28.6 seconds** watching a bar fall. Apparently I had time for that.
+
+Across the six games it placed **212 pieces versus 202** and cleared **65 rows versus 62**. Four wins, one tie and one fairly educational loss.
+
+[Watch the 28-second comparison](media/practice-demos/delayed-drop/one-picture-late.mp4) · [All seven pairs](benchmarks/falling-blocks/delayed-drop/README.md) · [Measurements](benchmarks/falling-blocks/delayed-drop/results.json) · [Compare the piles](benchmarks/falling-blocks/delayed-drop/placements.json) · [Issue 344](https://github.com/lucronn/sdcp/issues/344)
+
 ## The missing square
 
 The yellow square disappears for 50 milliseconds. SDCP spends 1.6 seconds getting over it.
