@@ -2,6 +2,16 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Two digs, two different reads
+
+I read 159 rows of a picture to decide to do nothing. I've got that down to 66.
+
+The robot was still digging. A couple of seconds later the next dig finished, and the old player had to open the same picture twice. SDCP now uses the time since the click and the distance to the block to decide how much of the picture to read.
+
+The 32 turns that changed used **21% less CPU on Mac and 20% less on Ubuntu**. Over all 1,347 timed turns, that saved 2.7% and 0.9%. All 7,345 replayed decisions matched.
+
+[Watch both digs in 30 seconds](media/practice-demos/cave-board-clock/two-digs.mp4) · [See the measurements](benchmarks/cavebots/board-clock/README.md) · [Mac](benchmarks/cavebots/board-clock/mac.json) · [Ubuntu](benchmarks/cavebots/board-clock/ubuntu.json) · [Issue 341](https://github.com/lucronn/sdcp/issues/341)
+
 ## One bar, three notebook files
 
 A bar appeared, dropped one square and cost SDCP 32.4 seconds. I fixed the wait. Then I checked whether the fix survived the trip to Kaggle.
