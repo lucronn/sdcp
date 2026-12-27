@@ -12,12 +12,12 @@ sys.path.insert(0, str(PARENT))
 from verify_pairs import replay_trial, read, digest
 
 
-def instructions(book, reader, kit, recordings):
+def instructions(book, reader, kit, recordings, package=HERE / "package.json"):
     reference = read(PARENT / "results.json")
     assert reference["trial"] == read(PARENT / "package.json")["notebook"]
     assert digest(reader / "practice_notebook.py") == read(PARENT / "returned-controls.json")["reader"]
     identity = digest(book)
-    assert identity == read(HERE / "package.json")["notebook"]
+    assert identity == read(package)["notebook"]
     sys.path[:0] = [str(kit), str(reader)]
     games = {}
     for host, pin in read(PARENT / "archives.json")["games"].items():
@@ -38,4 +38,5 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for option in ("book", "reader", "kit", "recordings"):
         parser.add_argument(option, type=lambda s: Path(s).resolve())
+    parser.add_argument("--package", type=Path, default=HERE / "package.json")
     print(json.dumps(instructions(**vars(parser.parse_args())), indent=2))

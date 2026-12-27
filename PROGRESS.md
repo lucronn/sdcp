@@ -10,6 +10,10 @@ It took one step toward a flower and waited against a wall for the flower to com
 
 On this board I got **1,364 points** on both Mac and Ubuntu. That’s 93 more than the previous trial and 31 more than the current notebook. The new rule kicked in once in 1,199 decisions. [Watch the 28-second comparison](media/practice-demos/maze-flower-return/one-turn.mp4) · [Scores and recordings](benchmarks/maze-reserves/flower-return/README.md) · [Issue 317](https://github.com/lucronn/sdcp/issues/317)
 
+Across six boards I cut repeat commands from **45 to 24**. Two wins, four ties. I needed a win on a new board and got two ties, so I kept the current player.
+
+On the last board both players scored **36**. Both had exactly enough battery to reach floor five. Staying alive cost extra. [All six games](benchmarks/maze-reserves/flower-return/series-results.json) · [Same picture, different clocks](benchmarks/maze-reserves/flower-return/clock-results.json) · [Four public games on Mac](benchmarks/maze-reserves/flower-return/mac-stock-results.json)
+
 ## One flower for two seconds
 
 I fixed the missed flower. My score went down.
