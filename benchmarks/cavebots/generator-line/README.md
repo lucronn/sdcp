@@ -25,3 +25,9 @@ On July and August, the revised and selected notebooks returned all 449 moves id
 | August, Mac and Ubuntu | 2 / 16 | 2 / 16 |
 
 The July totals differed between hosts. Within each host the two July notebooks received identical decision pictures and chose identical moves. Neither fresh map cleared the registered improvement threshold, so the selected practice download remains `nearby-cave-dig`.
+
+## Repeated games and missing decisions
+
+After a Mac restart cleared the temporary RAM disk, I repeated the six short games and both ten-minute August games on persistent storage. The original scorecards survived. All eight repeated outcomes matched, and all 37 orders occurred at the same decision and had the same original offer-picture hash. Five Q deliveries landed on a different intervening frame. Both ten-minute miners answered all 2,999 decisions and had 2,998 confirmed prior replies. [Repeat comparison](repeated-games.json)
+
+The first ten-minute September trial missed the decision at **97.8 seconds**. The organizer counted zero errors, refusals and dropped replies. Comparing the ledger with the expected game clock found 2,998 decisions out of 2,999. I excluded that attempt. [Incomplete game record](september-first-attempt.json) · [Fresh-map protocol](fresh-full-map.md)

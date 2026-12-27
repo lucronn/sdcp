@@ -12,6 +12,10 @@ The four archived games supplied 2,999, 2,997, 2,999 and 2,999 turns respectivel
 
 In an independent 60-second organizer game, the selected notebook answered **299 decisions** with **298 successful prior receipts**. Q landed on frame 841. The first full-health smelter heading and the first five-stone drop both appeared on frame 845, at **42.25 seconds**. They were available to the ordinary decision loop on frame 848. Both generator orders stayed outside the smelter count. The ordinary practice row was 0.0. [Live scorecard](november-live.json) · [Original cameras around Q and the full action ledger](november-q-cameras.tar.zst)
 
+### An independent replay of the disputed order
+
+At **441.4 seconds** the August miner again ordered the five-stone smelter. The order was delivered on frame 8829. At 441.60 seconds the offer was still on screen. At 441.75 seconds the same hover showed the completed building and the stone counter read 54, down from 58. The run had all 2,249 scheduled replies and 2,248 preceding action receipts. The practice recorder kept the last two images in each four-frame packet, which bounds the transition to that 0.15-second interval. [Recorded pictures, resource balances and frame hashes](august-partial-window.json)
+
 ### Reproduce
 
 Use the selected notebook's installed source and native helpers, the organizer environment from the [generator-price study](../generator-line/), and the [four original full-game archives](https://github.com/lucronn/sdcp/releases/tag/mine-scouting-full-games). Extract each historical game into a directory named for its archive under the same root. Set `games` to that root and `source` to the installed selected source. Run from the public repository.
