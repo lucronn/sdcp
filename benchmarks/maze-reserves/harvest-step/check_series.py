@@ -4,6 +4,7 @@ import json
 from trace_departure import HERE, observe, read
 from verify_departure import compare_progress, summary, verify_walk
 from fresh import compare_pair, measure_boards, run_series
+from series import same_picture_choice
 
 
 def first_attempt(rows):
@@ -26,6 +27,7 @@ def compare(selected, trial, events):
     seconds = {floor: (frame - times[floor]) / 20 for floor, frame in a["first_floor_frames"].items()
                if floor in times}
     return dict(pair, departures=steps, confirmed=sum(step["confirmed"] for step in steps),
+                same_picture_choice=same_picture_choice(left, right),
                 progress=compare_progress(left, right, steps),
                 first_attempt=dict(selected=a, trial=b, seconds_ahead_at_entry=seconds))
 

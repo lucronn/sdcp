@@ -16,7 +16,6 @@ def probe(scores, case, side, installed, kit, cache):
     if not match:
         raise ValueError("No shared picture with two distinct, unique arrow choices")
     selected = side == "selected"
-    other = "trial" if selected else "selected"
     role = "parent" if selected else "trial"
     plan = read(HERE / "series.json")
     package = read(HERE / plan[role + "_package"])
@@ -40,14 +39,20 @@ def probe(scores, case, side, installed, kit, cache):
             index = read(CONTROLS / "archives.json")
     assert card == comparison[side]
     stream = restore_member(index["pairs"][label][role + "-decisions.zst"], index, cache)
+    return replay_choice(agent, kit, plan["seconds"], match, side, frames(stream, rows))
+
+
+def replay_choice(agent, kit, seconds, match, side, pictures):
+    """Replay the original history and change only the remaining time on the given picture."""
+    other = "trial" if side == "selected" else "selected"
     public = read(kit / "games.json")["games"]["blarglike"]
     info = {key: public[key] for key in ("description", "controls")}
     info.update(fps=20, grid_frames=4, width=1600, height=1000)
     player = agent.Agent()
     target = match[side]
     swapped = match[other]["remaining_s"]
-    for number, (row, jpeg) in enumerate(frames(stream, rows)):
-        remaining = round(plan["seconds"] - row["seconds"], 2)
+    for number, (row, jpeg) in enumerate(pictures):
+        remaining = round(seconds - row["seconds"], 2)
         at_choice = row["frame"] == target["frame"]
         info["remaining_s"] = swapped if at_choice else remaining
         obs = SimpleNamespace(frame=row["frame"], elapsed_s=row["seconds"], info=info, image=jpeg,

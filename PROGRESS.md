@@ -12,6 +12,10 @@ Same first 703 keys. **5.2 seconds earlier** to floor 31. Enough time for two mo
 
 [Watch the 35-second comparison](media/practice-demos/maze-harvest-step/one-step-sooner.mp4) · [How it works](benchmarks/maze-reserves/harvest-step/README.md) · [Measurements](benchmarks/maze-reserves/harvest-step/results.json) · [Issue 321](https://github.com/lucronn/sdcp/issues/321)
 
+I tried four fresh mazes. **One win, three ties.** All 78 early moves landed where I expected. On December 5 I sent the same first 695 keys and had time for nine more. **1,519 became 1,650.** The other three gave me the same score sooner.
+
+[Four-board results](benchmarks/maze-reserves/harvest-step/series-results.json) · [Why the clock changed the next key](benchmarks/maze-reserves/harvest-step/fresh-boards.md) · [Issue 322](https://github.com/lucronn/sdcp/issues/322)
+
 ## The last flower
 
 It took my player 17 moves to catch a flower. Then it did it again. At least it was consistent.
