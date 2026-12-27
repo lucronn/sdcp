@@ -105,9 +105,9 @@ def transitions(folder):
             "hearts_per_unique_picture":dict(hearts),"first_image":turns[0]["image_sha256"],"last_image":turns[-1]["image_sha256"]}
 
 
-def grade(root):
+def grade(root, cases=None):
     results={}
-    for case,settings in CASES.items():
+    for case,settings in (CASES if cases is None else cases).items():
         for role,pkg in (("selected",BASE),("revised",HERE)):
             name=role+"-"+case
             folder=root/name
@@ -120,8 +120,8 @@ def grade(root):
     return results
 
 
-def pack(root,dest):
-    first=grade(root)
+def pack(root,dest,cases=None):
+    first=grade(root,cases)
     ring=COLOR.parent/"ring-stacking"
     sys.path.insert(0,str(ring))
     add=run_path(str(ring/"archives.py"))["add_game"]
@@ -130,10 +130,23 @@ def pack(root,dest):
             add(out,name,root/name)
     with TemporaryDirectory() as tmp,tarfile.open(dest) as source:
         source.extractall(tmp,filter="data")
-        assert grade(Path(tmp))==first
+        assert grade(Path(tmp),cases)==first
     return first
 
 
 if __name__=="__main__":
-    args=[Path(arg).resolve() for arg in sys.argv[1:]]
-    print(json.dumps(grade(args[0]) if len(args)==1 else pack(*args),indent=2))
+    from argparse import ArgumentParser
+    from original_course import ORIGINAL
+    cli=ArgumentParser(description=__doc__)
+    cli.add_argument("root",type=Path)
+    cli.add_argument("archive",nargs="?",type=Path)
+    modes=cli.add_mutually_exclusive_group()
+    modes.add_argument("--original",action="store_true")
+    modes.add_argument("--win-courses",action="store_true")
+    opts=cli.parse_args()
+    cases={"original":ORIGINAL} if opts.original else CASES
+    if opts.win_courses:
+        from faint_courses import WIN_COURSES
+        cases=WIN_COURSES
+    result=pack(opts.root,opts.archive,cases) if opts.archive else grade(opts.root,cases)
+    print(json.dumps(result,indent=2))

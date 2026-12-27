@@ -11,8 +11,7 @@ ORIGINAL=((990,620),"2033-06-11","shade-circles-v1")
 def run(source,kit,selected,revised,root):
     from runpy import run_path
     assert run_path(str(COLOR/"stage.py"))["CASES"]["circles"][1:]==ORIGINAL
-    CASES["original"]=ORIGINAL
-    play(source,kit,selected,revised,root,["original"])
+    play(source,kit,selected,revised,root,["original"],{"original":ORIGINAL})
 
 
 if __name__=="__main__":
