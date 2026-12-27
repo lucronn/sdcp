@@ -39,11 +39,11 @@ cmp returned-replay.json returned-check.json
 
 ## Four fresh games
 
-I ran the public download and the copy Kaggle returned on the same Mac. Each played four 30-second games with the same seeds. All **596 decision pictures and 596 commands** matched, along with the four practice results. Each game had 149 commands and 148 later observations carrying receipts. All 592 receipts arrived in each run. Execution and acknowledgment frames matched on **590 of 592**.
+I ran the public download and the copy Kaggle returned on the same Mac. Each played four 30-second games with the same seeds. All **596 decision pictures and 596 commands** matched, along with the four practice results. Each game had 149 commands and 148 later observations carrying receipts. All **592 confirmed commands** took effect on the same frames in both runs. The arrival and counted receipt frames matched on **590 of 592**.
 
-Both differences were Down presses in Blarglike. At frame 112 the public copy ran the command at 114 and the returned copy at 113. At frame 224 both ran it at 225. The public copy received confirmation one frame later. The strict timing comparison passed three games and failed Blarglike.
+Both differences were Down presses in Blarglike. For the decision at frame 112, the public copy's reply arrived at frame 114 and the returned copy's at 113. Both took effect at 116. For the decision at 224, both replies arrived at 225. The organizer counted the public copy's reply at 226 and the returned copy's at 225. Both took effect at 228. The strict timing comparison passed three games and failed Blarglike.
 
-I ran Blarglike again, this time starting the second copy after the first finished. All 149 pictures and actions matched the original run for each copy. Both still scored nine points. Five commands ran one frame apart, all at different points from the first pair. [Every difference and the local response times](delivery.json) · [Original run archives](entry-archives.json)
+I ran Blarglike again, this time starting the second copy after the first finished. All 149 pictures and actions matched the original run for each copy. Both still scored nine points. Five replies arrived one frame apart, all at different points from the first pair. All 148 confirmed commands took effect on matching frames. [Every difference and the local response times](delivery.json) · [Original run archives](entry-archives.json)
 
 ### Three Ubuntu runs
 
@@ -53,13 +53,15 @@ The public download made identical moves on Ubuntu and Mac throughout Off Line, 
 
 The first archive left out the maze score picture. I [fixed the recording list](https://github.com/lucronn/sdcp/commit/f259e003) and [ran it again](https://github.com/lucronn/sdcp/actions/runs/52080006543). The saved picture has the exact SHA-256 recorded in both runs. The checker supplies it to the first run in a temporary directory after verifying that digest.
 
-The second run answered **594 of 596** scheduled decisions. It took 428 ms to return the first Space press, up from 14 ms on the same frame. The game ran it at frame 13 instead of frame 5. Decisions 8 and 12 were missing. The racing score fell from 168 to 165. The other three games reproduced all 447 moves and pictures. Both runs recorded zero input timeouts. The [practice workflow](https://github.com/lucronn/sdcp/commit/11a920ea) now reports missing frames separately.
+The second run answered **594 of 596** scheduled decisions. It took 428 ms to return the first Space press, up from 14 ms on the same frame. In the first run that reply arrived at frame 5 and took effect at 8. In the second it arrived at 13 and took effect at 16. Decisions 8 and 12 were missing. The racing score fell from 168 to 165. The other three games reproduced all 447 moves and pictures. Both runs recorded zero input timeouts. The [practice workflow](https://github.com/lucronn/sdcp/commit/11a920ea) now reports missing frames separately.
 
-The [third Ubuntu run](https://github.com/lucronn/sdcp/actions/runs/52080837062) used the new summary. The opening reply took 30 ms and ran at frame 5. All 596 commands and decision pictures matched the first run. The racing score returned to 168. The cause of the 428 ms delay is still open.
+The [third Ubuntu run](https://github.com/lucronn/sdcp/actions/runs/52080837062) used the new summary. The opening reply took 30 ms, arrived at frame 5 and took effect at 8. All 596 commands and decision pictures matched the first run. The racing score returned to 168. The cause of the 428 ms delay is still open.
 
 I missed a clock attached to the next observation in the middle run. Frame 16 recorded the reply to frame 4. It took 1.891 ms to prepare the request, 2.270 ms to reach the player, 423.005 ms inside the callback and 0.787 ms to return. The callback thread used 10.964 ms of CPU. The clock leaves 412.041 ms inside the callback unexplained. The workflow now checks the session, command receipt and timestamps before reporting the split. [Measured stages](gap-clocks.json) · [Timing check](../../submission-output/selected-notebook/report.py)
 
-The local response time starts when the gateway prepares a request and ends when it gets the notebook’s reply. The frame counts use the game’s own record of when each action ran. One frame is 50 ms of game time.
+The local response time starts when the gateway prepares a request and ends when it gets the notebook’s reply. One frame is 50 ms of game time. I previously used the organizer's `run_frame` as the execution frame. It counts the frames simulated when the reply arrived. The organizer uses the later of that count and its full-speed clock as `received_frame`. The reply takes effect at the first four-frame grid point strictly after that, recorded as `previous.frame`.
+
+In [delivery.json](delivery.json), `first_run_frame`, `first_received_frame` and `first_execution` give the three frame numbers for the first Ubuntu reply in each game. The `arrival_frames` and `execution_frames` tables count replies by frames elapsed since the decision. Of 3,254 receipts across all four archives, 3,253 show the reply took effect four frames after the decision. The delayed Space press took 12 frames.
 
 I checked private version 1 with the Kaggle client. The client prepared a request for `submission.parquet` and stopped before sending. The ordinary save contains a placeholder score of zero. [Submission rehearsal](handoff.json)
 

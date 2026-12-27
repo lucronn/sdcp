@@ -40,23 +40,47 @@ def differences(left, right, fields):
     return dict(matched=len(left) - len(changed), first_difference=changed[0] if changed else None)
 
 
-def execution_frames(rows):
-    """Count game frames from the observation to the recorded execution of its reply."""
-    turns = list(rows.values())
-    offsets = Counter(
-        after["previous"]["run_frame"] - before["frame"]
-        for before, after in zip(turns, turns[1:])
+def first_reply(rows):
+    turns = iter(rows.values())
+    first = next(turns)
+    receipt = next(turns)["previous"]
+    return dict(
+        first_relay_ms=first["relay_ms"],
+        first_run_frame=receipt["run_frame"],
+        first_received_frame=receipt["received_frame"],
+        first_execution=receipt["frame"],
     )
-    assert sum(offsets.values()) == 148 and set(offsets) <= {1, 2, 3, 4}
-    return dict(sorted(offsets.items()))
 
 
-def receipt_differences(download, returned):
+def receipt_offsets(rows):
+    """Count frames from the issuing observation to arrival and to input effect."""
+    turns = list(rows.values())
+    assert turns[0]["frame"] == 4 and not turns[0]["previous"]
+    assert all(turn["grid_frames"] == 4 and turn["fps"] == 20 for turn in turns)
+    arrivals, effects = Counter(), Counter()
+    for before, after in zip(turns, turns[1:]):
+        assert check_receipt(before, after)
+        receipt = after["previous"]
+        assert all(type(receipt[k]) is int for k in ("run_frame", "received_frame", "frame"))
+        # The first grid point strictly after the counted receipt can skip turns.
+        assert receipt["frame"] == (receipt["received_frame"] // 4 + 1) * 4
+        arrivals[receipt["run_frame"] - before["frame"]] += 1
+        effects[receipt["frame"] - before["frame"]] += 1
+    return dict(
+        arrival_frames=dict(sorted(arrivals.items())),
+        execution_frames=dict(sorted(effects.items())),
+    )
+
+
+def compare_receipts(download, returned):
     left, right = acknowledgments(download), acknowledgments(returned)
     assert list(left) == list(right) == list(range(8, 600, 4))
     changes = []
+    matched = 0
     for frame in left:
-        if left[frame] == right[frame]:
+        same_effect = download[frame]["previous"]["frame"] == returned[frame]["previous"]["frame"]
+        matched += same_effect
+        if same_effect and left[frame] == right[frame]:
             continue
         # Each receipt first appears in the observation following the command.
         command = frame - 4
@@ -68,10 +92,11 @@ def receipt_differences(download, returned):
                 params=turns[command]["params"],
                 run_frame=receipt["run_frame"],
                 received_frame=receipt["received_frame"],
+                effect_frame=receipt["frame"],
                 relay_ms=turns[command]["relay_ms"],
             )
         changes.append(row)
-    return changes
+    return dict(matching_effect_frames=matched, receipt_differences=changes)
 
 
 def single_game(folder, identity, source, reference):
@@ -93,11 +118,10 @@ def single_game(folder, identity, source, reference):
     data = gzip.decompress((folder / "turns.jsonl.gz").read_bytes())
     turns = [json.loads(line) for line in data.splitlines()]
     assert len(turns) == episode["steps"] == coverage["replies"] == 149
-    assert all(check_receipt(a, b) for a, b in zip(turns, turns[1:]))
     rows = {turn["frame"]: turn for turn in turns}
     return rows, dict(
         practice_points=episode["practice_score"]["value"],
-        execution_frames=execution_frames(rows),
+        **receipt_offsets(rows),
         relay_ms=timings(rows),
         commands_vs_original=differences(reference[0], rows, ("tool", "params")),
         images_vs_original=differences(reference[0], rows, ("image_sha256",)),
@@ -141,13 +165,12 @@ def check_repeat(repeat, package, original, baseline):
         assert not result["problems"] and not any(result["errors"].values())
         assert result["pictures"] == 600 and result["scheduled"] == 149
         assert result["replies"] + len(result["missing_frames"]) == result["scheduled"]
-        turns = list(rows.values())
-        assert all(check_receipt(a, b) for a, b in zip(turns, turns[1:]))
+        assert len(rows) == result["replies"]
         result.update(
             practice_value=stats["value"],
             confirmed_replies=len(rows) - 1,
-            first_relay_ms=turns[0]["relay_ms"],
-            first_execution=turns[1]["previous"]["run_frame"],
+            **first_reply(rows),
+            **receipt_offsets(rows),
             original_images_matched=sum(
                 row["image_sha256"] == before[frame]["image_sha256"] for frame, row in rows.items()
             ),
@@ -203,16 +226,18 @@ def inspect(mac, ubuntu, repeat, summary=None):
             raise ValueError(f"Incomplete observation clock or delivery receipt in {game}")
         mac_rows = readings["mac_download"][0]
         linux_rows = readings["ubuntu"][0]
-        changes = receipt_differences(mac_rows, readings["mac_returned"][0])
-        assert len(changes) + comparison[game]["matching_acknowledgments"] == 148
-        comparison[game]["receipt_differences"] = changes
+        offsets = {label: receipt_offsets(rows) for label, (rows, _) in readings.items()}
+        receipts = compare_receipts(mac_rows, readings["mac_returned"][0])
+        differences_count = len(receipts["receipt_differences"])
+        assert differences_count + comparison[game]["matching_acknowledgments"] == 148
+        comparison[game].update(receipts)
         cross_host = dict(
             commands=differences(mac_rows, linux_rows, ("tool", "params")),
             decision_images=differences(mac_rows, linux_rows, ("image_sha256",)),
-            first_relay_ms=linux_rows[4]["relay_ms"],
-            first_execution=linux_rows[8]["previous"]["run_frame"],
+            **first_reply(linux_rows),
             practice_scores={label: data[1]["value"] for label, data in readings.items()},
-            execution_frames={label: execution_frames(rows) for label, (rows, _) in readings.items()},
+            arrival_frames={label: data["arrival_frames"] for label, data in offsets.items()},
+            execution_frames={label: data["execution_frames"] for label, data in offsets.items()},
             relay_ms={label: timings(rows) for label, (rows, _) in readings.items()},
         )
         first = cross_host["commands"]["first_difference"]
@@ -229,7 +254,7 @@ def inspect(mac, ubuntu, repeat, summary=None):
         rows[label], repeats[label] = single_game(
             mac / "single" / label, identity, package["agent"], original
         )
-    repeats["receipt_differences"] = receipt_differences(rows["download"], rows["returned"])
+    repeats.update(compare_receipts(rows["download"], rows["returned"]))
     results = dict(
         stage=stage,
         ubuntu=report,

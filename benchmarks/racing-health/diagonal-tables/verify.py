@@ -72,7 +72,11 @@ def inspect(folder, tag, role, game, seconds, candidate):
         turns = list(games[name].values())
         assert all(row["grid_frames"] == 4 and row["fps"] == 20 for row in turns)
         stats = card["games"][name]
-        ack = sum(check_receipt(x, y) for x, y in zip(turns, turns[1:]))
+        ack = sum(
+            check_receipt(x, y)
+            and y["previous"]["frame"] == (y["previous"]["received_frame"] // 4 + 1) * 4
+            for x, y in zip(turns, turns[1:])
+        )
         errors = [stats["refused"], stats["dropped"], stats["errors"], sdk["action_errors"]]
         cadence = sdk["cadence_stats"]
         errors += [cadence[k] for k in ("refused", "dropped", "replaced", "reloads", "relaunches")]
@@ -123,7 +127,7 @@ def opening(folder, tag, role, candidate):
             gaps.append(dict(
                 issued_frame=turn["frame"], next_frame=turns[index + 1]["frame"],
                 missed=gap["count"], run_frame=gap["receipt"]["run_frame"],
-                received_frame=gap["receipt"]["received_frame"],
+                received_frame=gap["receipt"]["received_frame"], execution_frame=gap["receipt"]["frame"],
                 elapsed_ms=pair["intervals"]["elapsed_ns"] / 1e6, **stages(pair),
             ))
     first = turns[0]
@@ -139,7 +143,8 @@ def opening(folder, tag, role, candidate):
     return dict(
         role=role, trial_id=tag, first_picture=first["image_sha256"],
         first_command=[first["tool"], first["params"]], next_frame=second.get("frame"),
-        execution_frame=receipt.get("run_frame"), received_frame=receipt.get("received_frame"),
+        run_frame=receipt.get("run_frame"), received_frame=receipt.get("received_frame"),
+        execution_frame=receipt.get("frame"),
         startup_ms=startup, game_load_s=render["load_s"], first_ms=clock["elapsed_ns"] / 1e6,
         startup_plus_reply_ms=startup + clock["elapsed_ns"] / 1e6,
         **stages(joined[0]), gaps=gaps, practice=race,
@@ -170,7 +175,7 @@ def starts(root, platform, candidate):
                 and old["practice"]["seed"] == new["practice"]["seed"]
                 and new["practice"]["practice_value"] >= old["practice"]["practice_value"]
                 and old["practice"]["clean"] and new["practice"]["clean"]
-                and new["practice"]["missed"] == 0 and new["next_frame"] == 8
+                and new["practice"]["missed"] == 0 and new["next_frame"] == new["execution_frame"] == 8
                 and new["first_ms"] <= 150
                 and (not complete or common["same_move"] == common["same_picture"] == 29)
             )
