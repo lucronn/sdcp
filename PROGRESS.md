@@ -2,6 +2,16 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Five points for a floor
+
+I changed how SDCP decides whether to chase a moving flower. On the December 6 practice maze it caught two more flowers and climbed one fewer floor.
+
+The game multiplies the floor by the amount of food. **25 × 43 = 1,075.** This time **24 × 45 = 1,080.**
+
+I’d said it had to beat 1,075 and reach floor 25. An inconvenient thing to have written down.
+
+[Watch both runs](media/practice-demos/maze-open-approach/five-points.mp4) · [The first different move](benchmarks/maze-reserves/open-approach/README.md) · [Measurements](benchmarks/maze-reserves/open-approach/results.json) · [Issue 327](https://github.com/lucronn/sdcp/issues/327)
+
 ## Six on the retry
 
 I tried the battery fix on four new mazes. Four ties. Both versions sent exactly the same commands.
