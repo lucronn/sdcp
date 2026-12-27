@@ -28,7 +28,7 @@ def assess(folder,kit,source,*,day=DAY,salt=SALT):
     camera=run_path(str(BENCH/"unfamiliar-paddle/camera_replay.py"))
     practice=read(folder/"practice.json")
     game,=list(camera["episodes"](folder))
-    assert game[0]=="off_line" and practice["practice_seed_salt"]==salt and practice["practice_date"]==day
+    assert game[0]=="off_line" and practice.get("practice_seed_salt")==salt and practice["practice_date"]==day
     frames=camera["verified_pictures"](folder,20,partial(Client.serialize_request,None))
     turns=[json.loads(row) for row in (folder/"turns.jsonl").read_bytes().splitlines()]
     inputs={row["frame"]:[row["tool"],row["params"]] for row in turns}
