@@ -2,6 +2,16 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Six milliseconds was too soon
+
+I checked six recorded clicks on a test button in a Linux VM. While the pointer covered the button, SDCP held back its usual summary of what changed. That took about 300 milliseconds, mostly spent moving the mouse.
+
+In **five of six clicks**, a small image saved within **19 ms** of release already showed the new pixels above the pointer. I checked them against the expected image afterward. In those five cases the pixels were available at least **289 ms** before the summary.
+
+One image was on disk within 6 ms. Lovely picture of the old button.
+
+[All six measurements](benchmarks/desktop-demos/three-loops/cursor-timing.json) · [Issue 355](https://github.com/lucronn/sdcp/issues/355)
+
 ## Five hits in Whack-a-Mole
 
 SDCP tracked the moles on screen in a live Linux VM and hit **all five in five clicks**. It saw the fifth checkmark 5.68 seconds after the fresh board appeared. One click on Verify took it from Level 10 of Neal.fun’s *I’m Not a Robot* to Level 11, Waldo.

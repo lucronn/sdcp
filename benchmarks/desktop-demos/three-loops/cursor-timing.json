@@ -1,0 +1,131 @@
+{
+  "date_utc": "2026-12-28",
+  "scope": "Retrospective synthetic Linux click checks in two KVM runs, idle, active and 1.5x scale. The fixture moves the pointer away immediately after saving the requested PNG.",
+  "time_origin": "End of the button-up event write on the guest monotonic clock. The next move starts after the PNG write completes, giving an upper bound on file availability.",
+  "signature": "First complete same-target packet with the new edge hash. The compositor omits the signature while the cursor overlaps the target. No missing frames, incomplete packets or reported drops from click observation through signature.",
+  "comparison": "Exploratory. Compare the top 28 of 64 logical rows against the pre-click pixels, ending four rows above the click. Verify the entire strip against independent before and after references. Full-crop counts include every pixel differing between the two references.",
+  "interpretation": "The lead is a lower bound for recorded pixel evidence in this pointer sequence. Verification ran offline. A stale PNG earns no lead.",
+  "trials": 6,
+  "changed_early": 5,
+  "max_confirmed_png_bound_ns": 18074392,
+  "min_verified_lead_ns": 289170901,
+  "groups": [
+    {
+      "core_sha256": "07bcfac29907387ed69ee444bf4504a0a851e299b8ec18371fcca10c1a4a6326",
+      "cases": [
+        {
+          "scenario": "idle",
+          "evidence_sha256": "7e6429531b8e6ae756a801bc7fb0a8c5736403ee76410967c335e0ebefbc7f18",
+          "click_frame": 620,
+          "move_frame": 703,
+          "signature_frame": 739,
+          "post_release_frames_without_signature": 36,
+          "png_available_by_ns": 5898461,
+          "signature_time_ns": 292955327,
+          "early_strip": "unchanged",
+          "strip_pixels": 4480,
+          "strip_changes": 0,
+          "full_crop_changed_pixels": 127,
+          "matching_new": 0,
+          "matching_old": 89,
+          "matching_neither": 38
+        },
+        {
+          "scenario": "active",
+          "evidence_sha256": "5ad250191e0f37a58501ddaf8b52731a229c119eece0600d2dae7a8d671a93e1",
+          "click_frame": 611,
+          "move_frame": 697,
+          "signature_frame": 735,
+          "post_release_frames_without_signature": 38,
+          "png_available_by_ns": 15045432,
+          "signature_time_ns": 315554071,
+          "verified_pixel_lead_at_least_ns": 300508639,
+          "early_strip": "changed",
+          "strip_pixels": 4480,
+          "strip_changes": 26,
+          "full_crop_changed_pixels": 127,
+          "matching_new": 89,
+          "matching_old": 0,
+          "matching_neither": 38
+        },
+        {
+          "scenario": "scale",
+          "evidence_sha256": "b308558813b01176917add036c251adcdf3b4fbf5322571c41bb69a178fb01a3",
+          "click_frame": 621,
+          "move_frame": 706,
+          "signature_frame": 742,
+          "post_release_frames_without_signature": 36,
+          "png_available_by_ns": 17330916,
+          "signature_time_ns": 306501817,
+          "verified_pixel_lead_at_least_ns": 289170901,
+          "early_strip": "changed",
+          "strip_pixels": 10080,
+          "strip_changes": 73,
+          "full_crop_changed_pixels": 361,
+          "matching_new": 268,
+          "matching_old": 0,
+          "matching_neither": 93
+        }
+      ]
+    },
+    {
+      "core_sha256": "f9007fdf67197acbf1f25763cd5ea3363c817d5ff3251dc9b443c0ea696bd17f",
+      "cases": [
+        {
+          "scenario": "idle",
+          "evidence_sha256": "7e63cea8d3c2c043d4e8f4e1adf8c638f8c1dbcb2bd552ee95c6418bc3c2043c",
+          "click_frame": 618,
+          "move_frame": 703,
+          "signature_frame": 741,
+          "post_release_frames_without_signature": 38,
+          "png_available_by_ns": 14856066,
+          "signature_time_ns": 315780917,
+          "verified_pixel_lead_at_least_ns": 300924851,
+          "early_strip": "changed",
+          "strip_pixels": 4480,
+          "strip_changes": 26,
+          "full_crop_changed_pixels": 127,
+          "matching_new": 89,
+          "matching_old": 0,
+          "matching_neither": 38
+        },
+        {
+          "scenario": "active",
+          "evidence_sha256": "c4aaba5e0d337cca93d9ae753c86dc072d7891c6ea29bbcb0de90e053994ddb5",
+          "click_frame": 608,
+          "move_frame": 694,
+          "signature_frame": 732,
+          "post_release_frames_without_signature": 39,
+          "png_available_by_ns": 18074392,
+          "signature_time_ns": 319615959,
+          "verified_pixel_lead_at_least_ns": 301541567,
+          "early_strip": "changed",
+          "strip_pixels": 4480,
+          "strip_changes": 26,
+          "full_crop_changed_pixels": 127,
+          "matching_new": 89,
+          "matching_old": 0,
+          "matching_neither": 38
+        },
+        {
+          "scenario": "scale",
+          "evidence_sha256": "143c2a65de08825c25f1e93e4908c1b4384ee6eb6570de1b4756956589729259",
+          "click_frame": 615,
+          "move_frame": 699,
+          "signature_frame": 736,
+          "post_release_frames_without_signature": 37,
+          "png_available_by_ns": 15992147,
+          "signature_time_ns": 311765868,
+          "verified_pixel_lead_at_least_ns": 295773721,
+          "early_strip": "changed",
+          "strip_pixels": 10080,
+          "strip_changes": 73,
+          "full_crop_changed_pixels": 361,
+          "matching_new": 268,
+          "matching_old": 0,
+          "matching_neither": 93
+        }
+      ]
+    }
+  ]
+}
