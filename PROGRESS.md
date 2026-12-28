@@ -2,6 +2,14 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Three processes in under two seconds
+
+Eyes read a small patch of the screen. Hands checked the input device. Brain waited for a reply from GPT‑6.2‑Sol. From the moment the player got the game screen, all three checked in within **1.97 seconds** on one run and **1.69 seconds** on the other. I gave them ten.
+
+I tried again with the input device, screen access and model connection missing one at a time. Each attempt stopped before play and named the problem. Across all five tests, Hands pressed a grand total of **zero keys**.
+
+[Timing and failure tests](benchmarks/desktop-demos/three-loops/supervisor.json) · [Issue 352](https://github.com/lucronn/sdcp/issues/352)
+
 ## Starting without a cheat sheet
 
 I want the agent to figure out the controls itself. First I checked whether I was accidentally giving it the answers. I launched Freedoom twice. Both times the instructions, environment and settings contained zero hints about the game’s name, controls or level.

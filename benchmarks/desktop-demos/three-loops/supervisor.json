@@ -1,0 +1,186 @@
+{
+  "scope": "Development startup only. Three read-only stubs on the isolated game guest and its host. Each run began at a visible Freedoom surface. Gameplay and scores are outside this test.",
+  "core_sha256": "07bcfac29907387ed69ee444bf4504a0a851e299b8ec18371fcca10c1a4a6326",
+  "extension_sha256": "3d6a77e335a5552352affe79ccf3c81d5bf8b568aa69f69cb73c06d83899d575",
+  "loop_source_sha256": {
+    "eyes": "0cd1f9fe975274dd7821dfbf7bd65e4609ae63f5642491697a81abe94c0eb15f",
+    "hands": "cd6d848b63842e8c5d253e337be72c35f0401e94e8e2dea5bbdde207d604dcc2",
+    "brain": "d00955195d840a7670fe0f1f5075e885722b12a8615da8172b2abac43bc01c5a"
+  },
+  "package_sha256": "4a47ab78418942d614557a0f795a996123c2358612d780d3b09448412b31c179",
+  "browser": "Chromium 156.0.8078.79 built on Debian GNU/Linux forky/sid",
+  "linux_regressions": 27,
+  "timing": "Start the guest clock at the test player's receipt of the connection details. An independent observer waits for the startup message and reads the same guest clock over SSH. The bound includes delivery of the startup message and the trip back to the guest. Host startup is timed independently.",
+  "startup_limit_ms": 10000,
+  "heartbeat_limit_ms": 1000,
+  "heartbeat": "Each of four numbered challenges went to all three processes. The round-trip time to receive all replies bounds the age of the oldest reply.",
+  "starts": [
+    {
+      "case": "ready",
+      "supervisor_ms": 1616.874675,
+      "handoff_upper_ms": 1965.243975,
+      "heartbeat_age_upper_ms": [
+        1.624243,
+        3.764728,
+        4.790814,
+        1.852973
+      ],
+      "proofs": {
+        "brain": {
+          "calls": 1,
+          "input_image_bytes": 0,
+          "input_text_bytes": 17,
+          "model": "gpt-6.2-sol",
+          "requested_tier": "ultrafast",
+          "served_tier": "ultrafast"
+        },
+        "eyes": {
+          "frame": 46,
+          "height": 128,
+          "width": 128
+        },
+        "hands": {
+          "input_events": 0
+        }
+      },
+      "outcome": {
+        "event": "stopped"
+      },
+      "exit": 0
+    },
+    {
+      "case": "child_exit",
+      "supervisor_ms": 1350.393755,
+      "handoff_upper_ms": 1694.282438,
+      "heartbeat_age_upper_ms": [
+        1.518154,
+        1.634011,
+        1.618222,
+        2.899437
+      ],
+      "proofs": {
+        "brain": {
+          "calls": 1,
+          "input_image_bytes": 0,
+          "input_text_bytes": 17,
+          "model": "gpt-6.2-sol",
+          "requested_tier": "ultrafast",
+          "served_tier": "ultrafast"
+        },
+        "eyes": {
+          "frame": 46,
+          "height": 128,
+          "width": 128
+        },
+        "hands": {
+          "input_events": 0
+        }
+      },
+      "outcome": {
+        "event": "failed",
+        "reason": "loop_exited",
+        "role": "brain"
+      },
+      "exit": 1
+    }
+  ],
+  "missing_prerequisites": [
+    {
+      "case": "no_device",
+      "exit": 1,
+      "started": false,
+      "event": "failed",
+      "reason": "device_unavailable",
+      "role": "hands"
+    },
+    {
+      "case": "no_pixels",
+      "exit": 1,
+      "started": false,
+      "event": "failed",
+      "reason": "pixel_grant_refused",
+      "role": "eyes"
+    },
+    {
+      "case": "no_provider",
+      "exit": 1,
+      "started": false,
+      "event": "failed",
+      "reason": "provider_unreachable",
+      "role": "brain"
+    }
+  ],
+  "first_attempt": {
+    "scope": "Earlier check read the guest clock just before publishing the startup message. Retained separately because that excludes publication time.",
+    "supervisor_ms": [
+      1429.136805,
+      1600.292475
+    ],
+    "guest_before_publication_ms": [
+      1785.657724,
+      1988.352906
+    ],
+    "extension_sha256": "c989a37b259a543d04d16972f9d290386ddc120d00f7807bf56d34e579ead085"
+  },
+  "controls": "One process at a time lost access to the input device or crop socket inside its own mount namespace. A closed local port refused the test provider request. The child exit run stopped the Brain stub after the fourth heartbeat.",
+  "isolation_scope": "Separate regression tests with fixture data and instrumented process starts. These paths exercise the real dispatch code with test substitutes for external components.",
+  "isolation": [
+    {
+      "job": "desktop",
+      "test": "deploy.vps.test_agent_screen_read.AgentScreenReadTests.test_direct_measurements_use_one_current_frame_and_no_provider",
+      "process_starts": [],
+      "loop_calls": []
+    },
+    {
+      "job": "reading",
+      "test": "deploy.vps.test_agent_screen_read.AgentScreenReadTests.test_one_instruction_checked_pixels_and_audit",
+      "process_starts": [],
+      "loop_calls": []
+    },
+    {
+      "job": "form",
+      "test": "deploy.vps.test_form_reasoning.FormReasoningTests.test_read_only_opening_and_proven_final_result_followed_by_high_planning",
+      "process_starts": [],
+      "loop_calls": []
+    },
+    {
+      "job": "viewer",
+      "test": "deploy.vps.test_text_readback.ReadbackTests.test_admin_navigation_starts_transport_only_after_authentication",
+      "process_starts": [],
+      "loop_calls": []
+    },
+    {
+      "job": "contest",
+      "test": "test_pointer_puzzles.PointerPuzzleTests.test_blue_pieces_remain_distinct_from_a_dark_blue_board",
+      "process_starts": [],
+      "loop_calls": []
+    }
+  ],
+  "entry_check": "A separate process ran the desktop, form and reading routing rules, requested the public viewer page over local HTTP, and ran the contest Agent.step using the official SDK and a generated image. The observer recorded actual process creation and Python entry points.",
+  "entrypoints": [
+    {
+      "public_viewer_status": 200,
+      "response_bytes": 7296
+    },
+    {
+      "route": "read",
+      "game": false
+    },
+    {
+      "route": "form",
+      "game": false
+    },
+    {
+      "route": "desktop",
+      "game": false
+    },
+    {
+      "contest_sdk": "73cb5a7adfc55544d8d6a1e328858a3adc4719aa09b0631ee1a27f59f40d93a6",
+      "action_received": true
+    },
+    {
+      "process_events": [],
+      "loop_calls": []
+    }
+  ]
+}
