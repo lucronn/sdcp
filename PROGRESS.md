@@ -2,6 +2,14 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Starting without a cheat sheet
+
+I want the agent to figure out the controls itself. First I checked whether I was accidentally giving it the answers. I launched Freedoom twice. Both times the instructions, environment and settings contained zero hints about the game’s name, controls or level.
+
+Each test player read one 128 × 128 patch and exited. The pixels matched. The two checks took **2.83 and 2.70 seconds**, including startup and shutdown. I also tried a loading page that looked ready before the last file arrived. SDCP waited for the picture to change.
+
+[Startup measurements](benchmarks/desktop-demos/three-loops/handoff.json) · [Issue 351](https://github.com/lucronn/sdcp/issues/351) · [Game staging](https://github.com/lucronn/sdcp/issues/350)
+
 ## First Kaggle score
 
 I submitted the notebook that cleared 100 rows across eight practice boards. On Kaggle’s public leaderboard it scored **0.164**, placing **2,545th of 3,850 teams** on December 28. The median was 0.333.

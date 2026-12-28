@@ -1,0 +1,132 @@
+{
+  "scope": "Freedoom Phase 2 in offline Chromium. Development staging and startup only. The test player requested a crop and exited without sending input.",
+  "core_sha256": "07bcfac29907387ed69ee444bf4504a0a851e299b8ec18371fcca10c1a4a6326",
+  "browser": "Chromium 156.0.8078.79 built on Debian GNU/Linux forky/sid",
+  "profile": {
+    "state_directory": "game",
+    "architecture": "x86_64",
+    "accelerator": "kvm",
+    "graphics": "virtio-2d",
+    "cpus": 4,
+    "memory_mib": 2048,
+    "network": "isolated",
+    "display": {
+      "width": 1280,
+      "height": 720,
+      "refresh_millihz": 60000,
+      "scale": 1,
+      "renderer": "pixman"
+    }
+  },
+  "archive_sha256": "4a47ab78418942d614557a0f795a996123c2358612d780d3b09448412b31c179",
+  "prerequisites": "Transfer the index and all four pinned assets. Count visible changes in a 128 by 128 patch for 60 seconds after one second of motion warm-up. Require 1800 changes.",
+  "controls": {
+    "missing": "An extra required digest is absent from the archive.",
+    "unrequested": "An extra required digest exists in the archive but the browser never fetches it.",
+    "delivered": "The browser fetches all four required assets."
+  },
+  "staging": [
+    {
+      "source_sha256": "7ce54fabd260e8665e5bcf9bf5a092db137b8e184941827ba5cc74859ec136f9",
+      "case_exit_codes": {
+        "missing": 1,
+        "unrequested": 1,
+        "delivered": 0
+      },
+      "visible_changes": 2021,
+      "distinct_fps": 33.683
+    },
+    {
+      "source_sha256": "9133aabbf63e07c94c82b5055884b344a99c64f8117b4a2b104166a54d9afd2f",
+      "case_exit_codes": {
+        "missing": 1,
+        "unrequested": 1,
+        "delivered": 0
+      },
+      "visible_changes": 2026,
+      "distinct_fps": 33.767
+    }
+  ],
+  "handoff": "After delivery, observe detail across three 96 by 96 crops on a single presentation. Confirm the same run, surface and display epoch again after 250 ms. Start a separate process with a fresh home.",
+  "player_receipts": [
+    {
+      "brief_checked": true,
+      "configuration_keys": [
+        "run_id",
+        "surface_id",
+        "telemetry"
+      ],
+      "elapsed_s": 2.829,
+      "environment_keys": [
+        "HOME",
+        "LC_ALL",
+        "PATH",
+        "XDG_RUNTIME_DIR"
+      ],
+      "exit": 0,
+      "frame": 29,
+      "native_size": [
+        1280,
+        720
+      ],
+      "patch_sha256": "131f90a95302920556135cc0d7246a869262cbc17a4b2fa3b4ca4157529910c2",
+      "same_presentation_source": true
+    },
+    {
+      "brief_checked": true,
+      "configuration_keys": [
+        "run_id",
+        "surface_id",
+        "telemetry"
+      ],
+      "elapsed_s": 2.696,
+      "environment_keys": [
+        "HOME",
+        "LC_ALL",
+        "PATH",
+        "XDG_RUNTIME_DIR"
+      ],
+      "exit": 0,
+      "frame": 29,
+      "native_size": [
+        1280,
+        720
+      ],
+      "patch_sha256": "131f90a95302920556135cc0d7246a869262cbc17a4b2fa3b4ca4157529910c2",
+      "same_presentation_source": true
+    }
+  ],
+  "distinct_processes": 4,
+  "patch_bounds": [
+    512,
+    256,
+    128,
+    128
+  ],
+  "patches_match": true,
+  "fixture": "A separate page changed from black to magenta at the sampled location after a delayed download. The 128 by 128 sample matched the expected RGBA digest.",
+  "fixture_result": {
+    "expected": "6a2b3d98f1666f53af2235da55d0bc05d321c112ae1a5529e60a0aab87566f7f",
+    "seen": "6a2b3d98f1666f53af2235da55d0bc05d321c112ae1a5529e60a0aab87566f7f",
+    "after_delivery_ns": 19057965,
+    "front": 6,
+    "checked": 6
+  },
+  "linux_checks_passed": 24,
+  "intake": {
+    "pending": {
+      "checklists": 5,
+      "refused": 5,
+      "exit": 1,
+      "observations": 0
+    },
+    "incomplete": {
+      "checklists": 4,
+      "refused": 0,
+      "exit": 1,
+      "observations": 0
+    },
+    "observed_game_data": false
+  },
+  "sealed_games_launched": 0
+}
