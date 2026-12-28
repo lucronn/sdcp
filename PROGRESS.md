@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Five hits in Whack-a-Mole
+
+SDCP tracked the moles on screen in a live Linux VM and hit **all five in five clicks**. It saw the fifth checkmark 5.68 seconds after the fresh board appeared. One click on Verify took it from Level 10 of Neal.fun’s *I’m Not a Robot* to Level 11, Waldo.
+
+[Watch the 10-second round](media/desktop-demos/screen-to-action/whack-a-mole.mp4) · [Click and checkmark times](benchmarks/desktop-demos/whack-a-mole.json)
+
 ## Skipping 3,240 updates on purpose
 
 If the game sends 60 updates a second and the agent checks six times a second, I want it looking at the game as it is now. Catching up on last Tuesday can wait.
