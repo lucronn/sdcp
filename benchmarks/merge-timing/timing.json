@@ -1,0 +1,273 @@
+{
+  "control": "5a7b7d25245458d3464682c41190ba6da5b51c5a8bbcf6e7717da5e60b37ce28",
+  "challenger": "eba4cb099b2a1ea799c1dcadd7e5bb0d85afdc02ffa4ce3ec7f5f5e87bd933f8",
+  "environment": {
+    "platform": [
+      "Darwin",
+      "arm64"
+    ],
+    "python": "3.12.11",
+    "pillow": "13.0.0",
+    "helpers": {
+      "change_grid_v1.so": "fb5882a1a9019ae2616cb4a95c6897bdbef607242172f1ab360c1e21acecfe88",
+      "clear_search_v1.so": "ec23b401320556b269e9a8424d5253391b51646532712a168fddff42447aeb8b",
+      "fifteen_walk_v1.so": "14a01cb513e85a673d975d7847f039dc926fda08799d907eee11fde96275741a",
+      "jpeg_rows_v1.so": "7b573009a84a5b1716453a5f826dda2d280769c1d6b1726da467a249761c5087",
+      "mask_windows_v1.so": "9d500ada82b9bdadced99ce11e11bebe9c855b63714f09417416a54c82926352",
+      "merge_board_v1.so": "7f69a2a8dbb13e7454090ebba9386456b94151223e47360b96d7108eba9de041",
+      "race_resize_v1.so": "aa0743f85a37bffc958f909a7b4b5d74400971f445b9b8c62ea8c9184882fd5b"
+    },
+    "columns": [
+      "frame",
+      "thread_ns",
+      "elapsed_ns"
+    ]
+  },
+  "per_run": {
+    "a1": {
+      "thread_ms": {
+        "p95": 14.8552,
+        "p99": 23.5345,
+        "count": 1189,
+        "median": 7.5658,
+        "max": 39.9768,
+        "total": 9813.1822
+      },
+      "elapsed_ms": {
+        "p95": 14.8562,
+        "p99": 23.5352,
+        "count": 1189,
+        "median": 7.5738,
+        "max": 40.0159,
+        "total": 9838.0091
+      },
+      "sha256": "a253f73572d7853b734de60069783f000d4ab618031cebca7a8e126cd5e5159e"
+    },
+    "b1": {
+      "thread_ms": {
+        "p95": 9.8696,
+        "p99": 17.6217,
+        "count": 1189,
+        "median": 3.3967,
+        "max": 24.3597,
+        "total": 5501.9611
+      },
+      "elapsed_ms": {
+        "p95": 9.8701,
+        "p99": 17.6395,
+        "count": 1189,
+        "median": 3.4076,
+        "max": 24.6758,
+        "total": 5510.4072
+      },
+      "sha256": "efa6b13b4b261c47c39124f33a4fd5e450713809bd6f96a0ad78ccdbe2360498"
+    },
+    "b2": {
+      "thread_ms": {
+        "p95": 9.7196,
+        "p99": 17.1753,
+        "count": 1189,
+        "median": 3.2743,
+        "max": 21.1518,
+        "total": 5376.5275
+      },
+      "elapsed_ms": {
+        "p95": 9.7226,
+        "p99": 17.1758,
+        "count": 1189,
+        "median": 3.2849,
+        "max": 21.1523,
+        "total": 5378.4939
+      },
+      "sha256": "14278ef1ac857b0db86f88c9c430ad5c32d6796295d5f4e4f686e1b54599b529"
+    },
+    "a2": {
+      "thread_ms": {
+        "p95": 14.9284,
+        "p99": 23.1028,
+        "count": 1189,
+        "median": 7.4431,
+        "max": 39.0423,
+        "total": 9747.6923
+      },
+      "elapsed_ms": {
+        "p95": 14.9775,
+        "p99": 23.1033,
+        "count": 1189,
+        "median": 7.4474,
+        "max": 39.0428,
+        "total": 9779.577
+      },
+      "sha256": "683bc27b381ca5b5ed8776733b93f64e2069df0becafec625856531ef729c970"
+    }
+  },
+  "pooled": {
+    "a": {
+      "thread_ms": {
+        "p95": 14.9037,
+        "p99": 23.1417,
+        "count": 2378,
+        "median": 7.5049,
+        "max": 39.9768,
+        "total": 19560.8746
+      },
+      "elapsed_ms": {
+        "p95": 14.9359,
+        "p99": 23.1425,
+        "count": 2378,
+        "median": 7.5111,
+        "max": 40.0159,
+        "total": 19617.5861
+      }
+    },
+    "b": {
+      "thread_ms": {
+        "p95": 9.7836,
+        "p99": 17.1753,
+        "count": 2378,
+        "median": 3.3406,
+        "max": 24.3597,
+        "total": 10878.4886
+      },
+      "elapsed_ms": {
+        "p95": 9.7844,
+        "p99": 17.1758,
+        "count": 2378,
+        "median": 3.3446,
+        "max": 24.6758,
+        "total": 10888.9011
+      }
+    }
+  },
+  "reduction_percent": {
+    "thread_ms": {
+      "median": 55.488,
+      "p95": 34.355,
+      "p99": 25.782,
+      "max": 39.065,
+      "total": 44.386
+    },
+    "elapsed_ms": {
+      "median": 55.471,
+      "p95": 34.491,
+      "p99": 25.782,
+      "max": 38.335,
+      "total": 44.494
+    }
+  },
+  "historical_stalls": [
+    {
+      "name": "missing-frame",
+      "issued": 264,
+      "following": 272,
+      "history": 4,
+      "recorded_ns": 145820166,
+      "recorded_cpu_ns": 33099667,
+      "replay_thread_and_elapsed_ns": {
+        "a1": [
+          17404417,
+          17404959
+        ],
+        "b1": [
+          13593000,
+          13594166
+        ],
+        "b2": [
+          13192541,
+          13193042
+        ],
+        "a2": [
+          17510125,
+          17510667
+        ]
+      }
+    },
+    {
+      "name": "interrupted-trial",
+      "issued": 540,
+      "following": 548,
+      "history": 4,
+      "recorded_ns": 155092625,
+      "recorded_cpu_ns": 32551375,
+      "replay_thread_and_elapsed_ns": {
+        "a1": [
+          13181292,
+          13188334
+        ],
+        "b1": [
+          9424167,
+          9442834
+        ],
+        "b2": [
+          9098541,
+          9099167
+        ],
+        "a2": [
+          13178000,
+          13178583
+        ]
+      }
+    },
+    {
+      "name": "repeat-trial",
+      "issued": 268,
+      "following": 276,
+      "history": 4,
+      "recorded_ns": 237558708,
+      "recorded_cpu_ns": 16938208,
+      "replay_thread_and_elapsed_ns": {
+        "a1": [
+          7552875,
+          7574750
+        ],
+        "b1": [
+          3249125,
+          3250083
+        ],
+        "b2": [
+          3143125,
+          3143750
+        ],
+        "a2": [
+          7250500,
+          7251125
+        ]
+      }
+    }
+  ],
+  "separate_profiles": {
+    "a": {
+      "calls": {
+        "game_thumbnail": 1425,
+        "sliding_geometry": 1034,
+        "sliding_board": 1769,
+        "merge_direction": 12460,
+        "witnessed": 570
+      },
+      "inclusive_cpu_ns": {
+        "game_thumbnail": 3796895369,
+        "sliding_geometry": 4024142009,
+        "sliding_board": 479972456,
+        "merge_direction": 1264270784,
+        "witnessed": 638572046
+      }
+    },
+    "b": {
+      "calls": {
+        "game_thumbnail": 1425,
+        "sliding_geometry": 35,
+        "sliding_board": 1213,
+        "merge_direction": 10515,
+        "witnessed": 570
+      },
+      "inclusive_cpu_ns": {
+        "game_thumbnail": 3830457065,
+        "sliding_geometry": 133913583,
+        "sliding_board": 382802693,
+        "merge_direction": 1075678508,
+        "witnessed": 641227296
+      }
+    }
+  },
+  "passed": true
+}

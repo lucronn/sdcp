@@ -1,0 +1,184 @@
+{
+  "notebook": "eba4cb099b2a1ea799c1dcadd7e5bb0d85afdc02ffa4ce3ec7f5f5e87bd933f8",
+  "parent": "5a7b7d25245458d3464682c41190ba6da5b51c5a8bbcf6e7717da5e60b37ce28",
+  "patch": "634f1613b72794c6e4965ee86101d05c19c7ba986c9ea614beec2e48803dbb6a",
+  "installed_tests": {
+    "notebook": "eba4cb099b2a1ea799c1dcadd7e5bb0d85afdc02ffa4ce3ec7f5f5e87bd933f8",
+    "verified_imported_agent": "e54e8034d23526cac44d82b1283cccda7b3b2ae7262030aaec651e09f85b43cb",
+    "python": "3.12.11",
+    "packages": {
+      "Pillow": "13.0.0",
+      "numpy": "2.5.5",
+      "polars": "2.2.0"
+    },
+    "changed": [
+      "agent.py",
+      "directed.py",
+      "movement.py",
+      "targeting.py"
+    ],
+    "discovered": 1112,
+    "tests": 1112,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "expected_failures": 0,
+    "unexpected_successes": 0,
+    "elapsed_s": 6.288,
+    "successful": true
+  },
+  "focused_tests": 19,
+  "first_draft": "3ec7e2ca3434096c35de6857f457af2ccce6e040b2e92136b580946c9f634a89",
+  "decision_cpu": {
+    "a": {
+      "thread_ms": {
+        "p95": 14.9037,
+        "p99": 23.1417,
+        "count": 2378,
+        "median": 7.5049,
+        "max": 39.9768,
+        "total": 19560.8746
+      },
+      "elapsed_ms": {
+        "p95": 14.9359,
+        "p99": 23.1425,
+        "count": 2378,
+        "median": 7.5111,
+        "max": 40.0159,
+        "total": 19617.5861
+      }
+    },
+    "b": {
+      "thread_ms": {
+        "p95": 9.7836,
+        "p99": 17.1753,
+        "count": 2378,
+        "median": 3.3406,
+        "max": 24.3597,
+        "total": 10878.4886
+      },
+      "elapsed_ms": {
+        "p95": 9.7844,
+        "p99": 17.1758,
+        "count": 2378,
+        "median": 3.3446,
+        "max": 24.6758,
+        "total": 10888.9011
+      }
+    }
+  },
+  "live_relay": {
+    "a": {
+      "p50": 15.372,
+      "p95": 26.071,
+      "p99": 35.923,
+      "max": 41.141,
+      "total": 4477.921,
+      "decisions": 298,
+      "over_50_ms": 0,
+      "over_100_ms": 0,
+      "median_game_total": 2238.9605,
+      "missed_decisions": 0,
+      "skip_replies": 152
+    },
+    "b": {
+      "p50": 9.675,
+      "p95": 19.575,
+      "p99": 32.382,
+      "max": 38.386,
+      "total": 3087.013,
+      "decisions": 298,
+      "over_50_ms": 0,
+      "over_100_ms": 0,
+      "median_game_total": 1543.5065,
+      "missed_decisions": 0,
+      "skip_replies": 152
+    }
+  },
+  "openings": {
+    "legacy": {
+      "total": 216,
+      "correct": 216,
+      "skips": 0
+    },
+    "ambiguous": {
+      "total": 8,
+      "correct": 8,
+      "skips": 8
+    },
+    "table": {
+      "total": 96,
+      "correct": 96,
+      "skips": 0
+    },
+    "conflict": {
+      "total": 14,
+      "correct": 14,
+      "skips": 14
+    }
+  },
+  "target_replay": {
+    "episodes": 24,
+    "windows": 144,
+    "decisions": 288,
+    "clicks": 144,
+    "hits": 144,
+    "hit_rate": 1.0,
+    "precision": 1.0,
+    "current_center_hits": 48,
+    "gain": 0.6666666666666666,
+    "expired_actions": 0,
+    "unexpected_or_late": 0,
+    "failed_exclusions": [],
+    "passed": true,
+    "latency_ms": {
+      "50": 4.054,
+      "95": 12.94175,
+      "99": 17.517333,
+      "100": 22.792125
+    }
+  },
+  "drag_assignments": {
+    "episodes": 120,
+    "decisions": 1200,
+    "tools": {
+      "drag": 120,
+      "skip": 1080
+    },
+    "correct": 120,
+    "reversed": 0,
+    "held": 630,
+    "late": 0,
+    "passed": true
+  },
+  "layouts": {
+    "episodes": 112,
+    "decisions": 1120,
+    "hits": 112,
+    "abstentions": 0,
+    "wrong": 0,
+    "duplicates": 0,
+    "late": 0,
+    "unexpected": 0,
+    "matched_scenes": true,
+    "passed": true
+  },
+  "serialization": {
+    "release": "merge-timing",
+    "released_sha256": "eba4cb099b2a1ea799c1dcadd7e5bb0d85afdc02ffa4ce3ec7f5f5e87bd933f8",
+    "released_bytes": 1134560,
+    "upload_sha256": "5657a0932e5641c0dc9380b421a6ae353673b24eb01fe4a60b9f4a40238a7981",
+    "upload_bytes": 989901,
+    "cells": 34,
+    "source_bytes": 961967,
+    "kaggle_cli": "2.2.6",
+    "kaggle_sdk": "0.1.40",
+    "is_private": true,
+    "enable_gpu": false,
+    "enable_tpu": false,
+    "enable_internet": false,
+    "competition_sources": [
+      "generalist-gaming-agent"
+    ]
+  }
+}

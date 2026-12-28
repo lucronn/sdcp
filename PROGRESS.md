@@ -2,6 +2,16 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The board was still there
+
+I went through eight recordings and discovered that my player had looked for the board 1,034 times. It was where I’d left it.
+
+Now it checks the edges first. It needed 35 full searches, made the same 1,189 decisions and used **44% less CPU time**.
+
+I played the troublesome board four more times. Same pictures, same moves, 788 points every time. The typical reply took **9.7 ms**, down from **15.4 ms**.
+
+[How I measured it](benchmarks/merge-timing/README.md) · [Replay timings](benchmarks/merge-timing/timing.json) · [Live tests](benchmarks/merge-timing/live.json) · [Issue 360](https://github.com/lucronn/sdcp/issues/360)
+
 ## I stopped waiting for the tiles to stop
 
 The player gets four pictures every 200 milliseconds. I was checking the last one. Occasionally I’d missed the entire point of the other three.
