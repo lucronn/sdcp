@@ -2,6 +2,16 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## My player needed a thesaurus
+
+I changed “push” to “give a crate a shove” and a few other words. My warehouse player finished with zero crates parked. I fixed how it reads the instructions. Same puzzle, all seven parked in **7.4 seconds**.
+
+An independent writer rewrote the rules for eight games six ways each. The player repeated the entire opening in **36 of 48** cases, up from **10**. It still missed all six ways to explain the ring puzzle.
+
+I played four of the misses out in a browser. The new player also won four in a row on its eighth drop, won Reversi 43–21 and opened 69 safe squares in Minesweeper. That last one is still a work in progress.
+
+[Watch all four pairs](media/practice-demos/rewritten-objectives/objectives.mp4) · [48 openings](benchmarks/rewritten-objectives/transfer.json) · [Browser results](benchmarks/rewritten-objectives/comparison.json) · [How I scored the last push](benchmarks/rewritten-objectives/README.md) · [Kaggle download](benchmarks/rewritten-objectives/download.json) · [Issue 373](https://github.com/lucronn/sdcp/issues/373)
+
 ## I gave Minesweeper back 8.2 seconds
 
 I watched my player click a square, see the answer and sit there for another fifth of a second. It did this 41 times.

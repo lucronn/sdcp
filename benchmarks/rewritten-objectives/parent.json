@@ -1,0 +1,764 @@
+{
+  "notebook": "54c8672caa5419f038d5e2ef8ccc1e2b948b469c66ed79ab61b4be2705c8c08c",
+  "code": "b2da80f6396a2c7b61e0d9636733362be1a68d8569fbcec83ba4e10ce5b66d21",
+  "challenge": "1604055ce610fbb9a65fa2452e855de7aee2f0331c1c101d47703cf7907dc380",
+  "inputs": "339e7b34513b03be06c64b08826f327d9ea79835f35019b79e261fdc9cf54134",
+  "protocol": "73cb5a7adfc55544d8d6a1e328858a3adc4719aa09b0631ee1a27f59f40d93a6",
+  "loaded": {
+    "jpeg_rows.py": "f65392cf0f340fe15f76c3620afbf0293f073422c6e5c9cef4ab0faed043c438",
+    "change_scan.py": "d45c32f96e2d3ae26666c661bf162c7bf804dbe4e1df57005a0d88fe5a9d2ef7",
+    "column_game.py": "f2fd0f16025606199225197c7b9747a172b9277d2cf091e2be3cc9a24fc7f518",
+    "disc_board.py": "41329fa8ee57c9018e3eaed065b5b38626ed8cdac8f6a27205d516eb7f3edc7b",
+    "line_board.py": "29efe98623c55a00bb047b72c5c1e967e5518c21fd34f0feb6a0f58dd45e64a9",
+    "grid_routes.py": "60c83cc3800c08e6365e6559ceef27736b78dda372b063c930bf954142a59de7",
+    "flood_puzzle.py": "95923b82d9f387e8ca391005c6ee3dca10193d3e8077a31edbc293f41426eae2",
+    "clear_search.py": "8044a46a5cecab1546c4a337205c56dea7c0ab023d90fb5d5583d78b20c91bf1",
+    "group_puzzle.py": "a92df1a7032d5047eb5a85266edc2ba451ed480e02962f192a1941b59f053ba0",
+    "tile_toggle.py": "f78f25326c203d178c8291745c18798fc66994c99c321506f399d9e2ece27cd3",
+    "mask_windows.py": "efadb1004813225798153eea153cbc1133d84b2ed328a6626c54bedd9f9a75fd",
+    "merge_board.py": "892edf8187ff151b16d1c0098c524aef9db4aae17d6d1f96d420e049e7486952",
+    "agent.py": "8843bed1598882c5c832064468b18811e1e2fa7b2afca4e83318a9a62207bf28",
+    "numbered_tile_fonts.py": "4d488a7a9d9c403515fd62767ecddb0eec57797d3c277d30aac1dead64fd37d4",
+    "targeting.py": "c1bc3a0a8d310520f5259c096eb4513126683589d52a2c74d8d9c99f14208dd7",
+    "directed.py": "474bc0dcf26be54843c4a8a09b7bb366c6f756fedd846d3bd6f4542bf2df1461",
+    "odd_color.py": "004a3cef1c51dc541bb398f81c739c3f777c402a7ea2a20a17a77fcd81025c55",
+    "ring_stack.py": "d661e4fa230b7a2f30cc72dc9fc18fc4a0c341e904fa284ad7f3169c590f9c20",
+    "thrust_flight.py": "ac089fcc07ee98c55f3258dcf6ec534eb70d795118ae2d2eb5add6e2a0c5c393",
+    "flap_flight.py": "228ff42435af27624b3bc843e3dd9e213e61e9faca03cb3fe92b923ff88ed429",
+    "corridor.py": "992dd5e2b64b0adacdb36609ee6ade9264d1f6ef24e846623a472dbfe101c994",
+    "moving_lanes.py": "9836b19beb63b11f8339b483d7c90a57a867fffa143d61cf3ff62d51d97713a5",
+    "flash_sequence.py": "8613294f099249eaf4c36362c24ea0ce8fa0a4aab79b8a593d19a7a154543d38",
+    "action_receipt.py": "0511b9f0b30c79249512dc42131f50c8cc9f049dc82c481a80702e5416730912",
+    "minefield.py": "85c052b87b60661ee7538bfbbdbbc04d29fe1cf505ac76bf518fa4a49ffd7a3e",
+    "card_pairs.py": "d008b68b4386740bcb85bba5fe1944e124058670c0951cf437ee7098da905b6e",
+    "growing_trail.py": "bb3ede8c6b75878cb74af4bf97c3adddb5136e87c50ffdca8a485868d6867dd3",
+    "falling_blocks.py": "58385c27bb1e99f01d127186c690639abb9d6ce440b3b504301e6929062966ff",
+    "paddle.py": "8b9d7784789604c2033a4eb567ac84264f2f35de5218706495b9569ab81ac7b5",
+    "hexagon.py": "facb7276a79e10420f265880388f546d0f9110a2272d5121e0360819ac3e6276",
+    "crate_puzzle.py": "92e91db8a306591b4035b2011de68975de5529e3011bc7acfedbf10190dee2b9",
+    "menu_label.py": "1901af8a060e481668ea896698043775b724478a6fed07ebb5c6590c2c3a5558"
+  },
+  "helpers": {
+    "change_grid_v1.so": "bd86d735bcf4b78753481731b60f30fa29df86129c5a3e2509b0dc762da6f3af",
+    "clear_search_v1.so": "e92fc97cecdbec29420c7b2da927a7cfd7cf4e210f28fc8a2483b4e414fd3049",
+    "disc_search_v1.so": "e06f73230a87ac4908723ccb0b175258b1dcb0610c23f541718c20d68d405a29",
+    "fifteen_walk_v1.so": "0a241196ac1172d5a9f4b15886f70d65e2207f18837b0d059554f433a9059cd3",
+    "jpeg_rows_v1.so": "e86f0c81899612594e619001d7806e6680da5b6b43237abae3205ea580a5064c",
+    "mask_windows_v1.so": "8d01669509e1caa5ecacc3e1f8816c6348ae0a894e46df2859637a86c230bca3",
+    "merge_board_v1.so": "52c4093068e29cd8f2901fea416a7317cd8dfe3bcb16d8494137a6b1d57744cf",
+    "race_resize_v1.so": "16a09f54d55b07a758c6ea51e336c2959978f9ea821c8b7e1d05ddb6dd35ec70"
+  },
+  "cases": {
+    "walk": {
+      "original": "Push all the crates onto the marked goal squares. Crates cannot be pulled or pushed through walls or other crates.",
+      "reference": {
+        "matched": true,
+        "decisions": 40
+      },
+      "moves": 35,
+      "requests": "9453b87ff13db3dfa638f7d6c8e80033b823df72aceb8b51546b9a49ef442245",
+      "successes": 3,
+      "trials": [
+        {
+          "matched": true,
+          "decisions": 40
+        },
+        {
+          "matched": false,
+          "frame": 12,
+          "expected": [
+            "press_key",
+            {
+              "key": "ArrowRight"
+            }
+          ],
+          "actual": [
+            "skip",
+            {}
+          ]
+        },
+        {
+          "matched": true,
+          "decisions": 40
+        },
+        {
+          "matched": false,
+          "frame": 12,
+          "expected": [
+            "press_key",
+            {
+              "key": "ArrowRight"
+            }
+          ],
+          "actual": [
+            "skip",
+            {}
+          ]
+        },
+        {
+          "matched": true,
+          "decisions": 40
+        },
+        {
+          "matched": false,
+          "frame": 12,
+          "expected": [
+            "press_key",
+            {
+              "key": "ArrowRight"
+            }
+          ],
+          "actual": [
+            "skip",
+            {}
+          ]
+        }
+      ]
+    },
+    "columns": {
+      "original": "Play against the computer. Connect four of your discs horizontally, vertically or diagonally before the opponent does.",
+      "reference": {
+        "matched": true,
+        "decisions": 40
+      },
+      "moves": 9,
+      "requests": "636269d82cf0172a4a0459739564720302466ef528a162b18abfbb6190e173c5",
+      "successes": 3,
+      "trials": [
+        {
+          "matched": false,
+          "frame": 12,
+          "expected": [
+            "click",
+            {
+              "y": 482,
+              "x": 450
+            }
+          ],
+          "actual": [
+            "skip",
+            {}
+          ]
+        },
+        {
+          "matched": true,
+          "decisions": 40
+        },
+        {
+          "matched": true,
+          "decisions": 40
+        },
+        {
+          "matched": false,
+          "frame": 12,
+          "expected": [
+            "click",
+            {
+              "y": 482,
+              "x": 450
+            }
+          ],
+          "actual": [
+            "skip",
+            {}
+          ]
+        },
+        {
+          "matched": false,
+          "frame": 12,
+          "expected": [
+            "click",
+            {
+              "y": 482,
+              "x": 450
+            }
+          ],
+          "actual": [
+            "skip",
+            {}
+          ]
+        },
+        {
+          "matched": true,
+          "decisions": 40
+        }
+      ]
+    },
+    "discs": {
+      "original": "You play black. Finish with more discs than white. Bracket one or more white discs in a straight line between two black discs to flip them.",
+      "reference": {
+        "matched": true,
+        "decisions": 40
+      },
+      "moves": 11,
+      "requests": "8e9ae85320299c35fffdf3305ff2dacb14fcfb676ef1e845a615cc17abe63153",
+      "successes": 0,
+      "trials": [
+        {
+          "matched": false,
+          "frame": 12,
+          "expected": [
+            "click",
+            {
+              "y": 230,
+              "x": 424
+            }
+          ],
+          "actual": [
+            "skip",
+            {}
+          ]
+        },
+        {
+          "matched": false,
+          "frame": 12,
+          "expected": [
+            "click",
+            {
+              "y": 230,
+              "x": 424
+            }
+          ],
+          "actual": [
+            "skip",
+            {}
+          ]
+        },
+        {
+          "matched": false,
+          "frame": 12,
+          "expected": [
+            "click",
+            {
+              "y": 230,
+              "x": 424
+            }
+          ],
+          "actual": [
+            "skip",
+            {}
+          ]
+        },
+        {
+          "matched": false,
+          "frame": 12,
+          "expected": [
+            "click",
+            {
+              "y": 230,
+              "x": 424
+            }
+          ],
+          "actual": [
+            "skip",
+            {}
+          ]
+        },
+        {
+          "matched": false,
+          "frame": 12,
+          "expected": [
+            "click",
+            {
+              "y": 230,
+              "x": 424
+            }
+          ],
+          "actual": [
+            "skip",
+            {}
+          ]
+        },
+        {
+          "matched": false,
+          "frame": 12,
+          "expected": [
+            "click",
+            {
+              "y": 230,
+              "x": 424
+            }
+          ],
+          "actual": [
+            "skip",
+            {}
+          ]
+        }
+      ]
+    },
+    "field": {
+      "original": "Clear every square that does not contain a mine. Each revealed number tells you how many of its eight neighboring squares contain mines.",
+      "reference": {
+        "matched": true,
+        "decisions": 40
+      },
+      "moves": 19,
+      "requests": "5688b22a82c4f54d773819f432af36899312ab9123c1d34ab3cb8acd522eb53a",
+      "successes": 1,
+      "trials": [
+        {
+          "matched": false,
+          "frame": 16,
+          "expected": [
+            "click",
+            {
+              "y": 164,
+              "x": 234
+            }
+          ],
+          "actual": [
+            "skip",
+            {}
+          ]
+        },
+        {
+          "matched": true,
+          "decisions": 40
+        },
+        {
+          "matched": false,
+          "frame": 16,
+          "expected": [
+            "click",
+            {
+              "y": 164,
+              "x": 234
+            }
+          ],
+          "actual": [
+            "skip",
+            {}
+          ]
+        },
+        {
+          "matched": false,
+          "frame": 16,
+          "expected": [
+            "click",
+            {
+              "y": 164,
+              "x": 234
+            }
+          ],
+          "actual": [
+            "skip",
+            {}
+          ]
+        },
+        {
+          "matched": false,
+          "frame": 16,
+          "expected": [
+            "click",
+            {
+              "y": 164,
+              "x": 234
+            }
+          ],
+          "actual": [
+            "skip",
+            {}
+          ]
+        },
+        {
+          "matched": false,
+          "frame": 16,
+          "expected": [
+            "click",
+            {
+              "y": 164,
+              "x": 234
+            }
+          ],
+          "actual": [
+            "skip",
+            {}
+          ]
+        }
+      ]
+    },
+    "trail": {
+      "original": "Collect food to grow your moving chain. Avoid running into your own body. Crossing an edge wraps you to the other side.",
+      "reference": {
+        "matched": true,
+        "decisions": 40
+      },
+      "moves": 6,
+      "requests": "91a31f69b607cab3f28e2474f0ab3657396e6c9aa2180b1794f47c4c036853b9",
+      "successes": 0,
+      "trials": [
+        {
+          "matched": false,
+          "frame": 108,
+          "expected": [
+            "press_key",
+            {
+              "key": "ArrowDown"
+            }
+          ],
+          "actual": [
+            "press_key",
+            {
+              "key": "ArrowUp"
+            }
+          ]
+        },
+        {
+          "matched": false,
+          "frame": 108,
+          "expected": [
+            "press_key",
+            {
+              "key": "ArrowDown"
+            }
+          ],
+          "actual": [
+            "press_key",
+            {
+              "key": "ArrowUp"
+            }
+          ]
+        },
+        {
+          "matched": false,
+          "frame": 4,
+          "expected": [
+            "skip",
+            {}
+          ],
+          "actual": [
+            "sequence",
+            {
+              "steps": [
+                {
+                  "keys": [
+                    "ArrowRight"
+                  ],
+                  "duration_frames": 6
+                },
+                {
+                  "keys": [],
+                  "duration_frames": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "matched": false,
+          "frame": 108,
+          "expected": [
+            "press_key",
+            {
+              "key": "ArrowDown"
+            }
+          ],
+          "actual": [
+            "press_key",
+            {
+              "key": "ArrowUp"
+            }
+          ]
+        },
+        {
+          "matched": false,
+          "frame": 108,
+          "expected": [
+            "press_key",
+            {
+              "key": "ArrowDown"
+            }
+          ],
+          "actual": [
+            "press_key",
+            {
+              "key": "ArrowUp"
+            }
+          ]
+        },
+        {
+          "matched": false,
+          "frame": 108,
+          "expected": [
+            "press_key",
+            {
+              "key": "ArrowDown"
+            }
+          ],
+          "actual": [
+            "press_key",
+            {
+              "key": "ArrowUp"
+            }
+          ]
+        }
+      ]
+    },
+    "ring": {
+      "original": "Transfer the whole stack of rings to the rightmost peg. Move one ring at a time. Only lift the top ring. A larger ring may never rest on a smaller one.",
+      "reference": {
+        "matched": true,
+        "decisions": 40
+      },
+      "moves": 20,
+      "requests": "1faa6e2cf73793ed94f41e1a9978b0f79c550f02fdff76ac46c25ddc09e974bd",
+      "successes": 0,
+      "trials": [
+        {
+          "matched": false,
+          "frame": 4,
+          "expected": [
+            "press_key",
+            {
+              "key": "Space"
+            }
+          ],
+          "actual": [
+            "skip",
+            {}
+          ]
+        },
+        {
+          "matched": false,
+          "frame": 4,
+          "expected": [
+            "press_key",
+            {
+              "key": "Space"
+            }
+          ],
+          "actual": [
+            "skip",
+            {}
+          ]
+        },
+        {
+          "matched": false,
+          "frame": 4,
+          "expected": [
+            "press_key",
+            {
+              "key": "Space"
+            }
+          ],
+          "actual": [
+            "skip",
+            {}
+          ]
+        },
+        {
+          "matched": false,
+          "frame": 4,
+          "expected": [
+            "press_key",
+            {
+              "key": "Space"
+            }
+          ],
+          "actual": [
+            "skip",
+            {}
+          ]
+        },
+        {
+          "matched": false,
+          "frame": 4,
+          "expected": [
+            "press_key",
+            {
+              "key": "Space"
+            }
+          ],
+          "actual": [
+            "skip",
+            {}
+          ]
+        },
+        {
+          "matched": false,
+          "frame": 4,
+          "expected": [
+            "press_key",
+            {
+              "key": "Space"
+            }
+          ],
+          "actual": [
+            "skip",
+            {}
+          ]
+        }
+      ]
+    },
+    "shade": {
+      "original": "Find the one tile whose shade is different from the other tiles in the grid. Clear as many rounds as possible.",
+      "reference": {
+        "matched": true,
+        "decisions": 40
+      },
+      "moves": 7,
+      "requests": "8143ca6e3ae2eb5505441eca595cd5b7b03ab840637b6fd6370608ea6bd5db11",
+      "successes": 1,
+      "trials": [
+        {
+          "matched": true,
+          "decisions": 40
+        },
+        {
+          "matched": false,
+          "frame": 4,
+          "expected": [
+            "click",
+            {
+              "x": 420,
+              "y": 377
+            }
+          ],
+          "actual": [
+            "skip",
+            {}
+          ]
+        },
+        {
+          "matched": false,
+          "frame": 4,
+          "expected": [
+            "click",
+            {
+              "x": 420,
+              "y": 377
+            }
+          ],
+          "actual": [
+            "skip",
+            {}
+          ]
+        },
+        {
+          "matched": false,
+          "frame": 4,
+          "expected": [
+            "click",
+            {
+              "x": 420,
+              "y": 377
+            }
+          ],
+          "actual": [
+            "skip",
+            {}
+          ]
+        },
+        {
+          "matched": false,
+          "frame": 4,
+          "expected": [
+            "click",
+            {
+              "x": 420,
+              "y": 377
+            }
+          ],
+          "actual": [
+            "skip",
+            {}
+          ]
+        },
+        {
+          "matched": false,
+          "frame": 4,
+          "expected": [
+            "click",
+            {
+              "x": 420,
+              "y": 377
+            }
+          ],
+          "actual": [
+            "skip",
+            {}
+          ]
+        }
+      ]
+    },
+    "numbers": {
+      "original": "When two tiles with the same number touch, they merge into one. Join the numbers to reach the target.",
+      "reference": {
+        "matched": true,
+        "decisions": 40
+      },
+      "moves": 20,
+      "requests": "dc6e4913d17455f517c0b759bfc6e1582cac7a88a8d8b66f753317b19e520fd1",
+      "successes": 2,
+      "trials": [
+        {
+          "matched": true,
+          "decisions": 40
+        },
+        {
+          "matched": false,
+          "frame": 4,
+          "expected": [
+            "press_key",
+            {
+              "key": "h"
+            }
+          ],
+          "actual": [
+            "skip",
+            {}
+          ]
+        },
+        {
+          "matched": false,
+          "frame": 4,
+          "expected": [
+            "press_key",
+            {
+              "key": "h"
+            }
+          ],
+          "actual": [
+            "skip",
+            {}
+          ]
+        },
+        {
+          "matched": false,
+          "frame": 4,
+          "expected": [
+            "press_key",
+            {
+              "key": "h"
+            }
+          ],
+          "actual": [
+            "skip",
+            {}
+          ]
+        },
+        {
+          "matched": true,
+          "decisions": 40
+        },
+        {
+          "matched": false,
+          "frame": 4,
+          "expected": [
+            "press_key",
+            {
+              "key": "h"
+            }
+          ],
+          "actual": [
+            "skip",
+            {}
+          ]
+        }
+      ]
+    }
+  },
+  "total": 10,
+  "calls": 607,
+  "p95_ms": 23.259166
+}

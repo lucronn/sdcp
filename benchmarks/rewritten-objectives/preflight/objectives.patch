@@ -1,0 +1,206 @@
+--- a/column_game.py
++++ b/column_game.py
+@@ -29,8 +29,8 @@
+                 r"\b(?:drop|fall|lowest)\w*\b",
+                 r"\b(?:disc|disk|checker|counter|token|piece)s?\b",
+                 r"\b(?:click|tap)\b",
+-                r"\b(?:connect|align|line up|in a row)\b",
+-                r"\bdiagonal",
++                r"\b(?:connect\w*|align\w*|lin(?:e|es|ing)|rows?|straight|consecutive)\b",
++                r"\b(?:diagonal\w*|slant\w*|at an angle|on a bias)\b",
+             )
+         )
+         and re.search(
+@@ -39,7 +39,9 @@
+         )
+         is not None
+         and not re.search(
+-            r"\b(?:avoid|must not|do not|never)\s+(?:connect|align|make|form)|\byou (?:go|move|play) second",
++            r"\b(?:avoid|must not|do not|never|don't|lose (?:by|if you))\s+"
++            r"(?:connect|align|make|form|get|build|lin|creat|plac)|"
++            r"\byou (?:go|move|play) second|\b(?:computer|opponent) (?:moves?|plays?|goes?) first\b",
+             text,
+         )
+     )
+--- a/disc_board.py
++++ b/disc_board.py
+@@ -27,19 +27,25 @@
+     if not (re.search(r'\b(?:click|clicking|tap|tapping)\b', controls)
+             and re.search(r'\b(?:square|cell)s?\b', controls)
+             and re.search(r'\bdis[ck]s?\b', brief)
+-            and re.search(r'\b(?:bracket|surround|enclose|outflank)\w*', goal)
+-            and re.search(r'\b(?:flip|capture|turn)\w*', goal)
+-            and re.search(r'\b(?:most|more)\b', goal)):
++            and re.search(r'\b(?:bracket|surround|enclos|outflank|sandwich|flank|trap|between|bound|pinn|bookend|either end|both ends|in a straight line)\w*', goal)
++            and re.search(r'\b(?:flip|captur|turn|convert|chang|switch|becom|revers|claim|yours|take over)\w*', goal)
++            and re.search(r'\b(?:most|more|outnumber\w*|majority|greater|larger|higher|exceed\w*)\b', goal)):
++        return None
++    if re.search(r"\b(?:fewest|fewer|minority|less than|least|lose by|do not flip|avoid flipping)\b", goal):
+         return None
+     if re.search(r'\b(?:black|white)\s*(?:and|or|/)\s*(?:white|black)\b', brief):
+         return None
+     roles = re.findall(r'(?:\byou (?:play(?: as)?|are)|\byour (?:dis[ck]s|pieces) are|'
+                        r'(?:^|[.!?] )as) (black|white)\b', brief)
++    roles += re.findall(r"\b(?:you're|you control|your colou?r is|you take|you have) (black|white)\b", brief)
++    opponent = re.findall(r'\b(?:computer|opponent) (?:plays?(?: as)?|is|uses) (black|white)\b', brief)
++    placed = re.findall(r'\bplace (?:a |an |your )?(black|white) dis[ck]\b', controls)
++    # A declared placement and an opposing computer color can assign the side together.
++    if not roles and placed and opponent:
++        roles = placed
+     if len(set(roles)) != 1:
+         return None
+     side = roles[0]
+-    opponent = re.findall(r'\b(?:computer|opponent) (?:plays?(?: as)?|is) (black|white)\b', brief)
+-    placed = re.findall(r'\bplace (?:a |an |your )?(black|white) dis[ck]\b', controls)
+     if side in opponent or any(color != side for color in placed):
+         return None
+     return side
+--- a/crate_puzzle.py
++++ b/crate_puzzle.py
+@@ -18,13 +18,17 @@
+ 
+ def crate_rule(controls, goal):
+     controls, goal = controls.lower(), goal.lower()
+-    return (
+-        np is not None
+-        and re.search(r"\bpush\w*\b", goal)
+-        and re.search(r"\b(?:crates?|boxes|box)\b", goal)
+-        and re.search(r"\b(?:goals?|targets?|marked squares?)\b", goal)
+-        and re.search(r"\b(?:walk|move|arrow|wasd)\b", controls)
+-    )
++    if np is None or not re.search(r"\b(?:walk|move|arrow|wasd)\w*\b", controls):
++        return False
++    if re.search(r"\b(?:avoid|never|do not|don't) (?:pushing|moving|placing|parking) (?:onto|to)|"
++                 r"\b(?:away from|off (?:all|the)|pull (?:the |each |all )?(?:boxes|crates) (?:onto|to))\b", goal):
++        return False
++    cargo = re.search(r"\b(?:crates?|box(?:es)?)\b", goal)
++    destination = re.search(
++        r"\b(?:goals?|targets?|destinations?|storage|marks?|marked|designated|highlighted|outlined)\b", goal)
++    push = re.search(r"\b(?:push|shov|nudg)\w*", goal)
++    delivery = re.search(r"\b(?:get|park|move|put|cover|place|bring|position|guide|slide|deliver|shift|fill)\b", goal)
++    return bool(cargo and destination and (push or (delivery and "push" in controls)))
+ 
+ 
+ @dataclass(frozen=True)
+--- a/minefield.py
++++ b/minefield.py
+@@ -19,9 +19,13 @@
+ 
+ def minefield_rules(controls, goal):
+     controls, goal = controls.lower(), goal.lower()
+-    return bool(re.search(r"\b(?:click|tap)\b", controls)
+-                and "reveal" in controls and re.search(r"\bmines?\b", goal)
+-                and "number" in goal and re.search(r"\b(?:neighbou?r\w*|adjacent)\b", goal))
++    if not re.search(r"\b(?:click|tap)\b", controls) or "reveal" not in controls:
++        return False
++    if re.search(r"\b(?:detonate|trigger|hit|click|uncover|reveal) (?:every|all|the most) (?:mines?|bombs?)\b", goal):
++        return False
++    return bool(re.search(r"\b(?:mines?|mined|bombs?)\b", goal)
++                and re.search(r"\b(?:numbers?|numbered|digits?|numerals?|counts?|tall(?:y|ies)|how many)\b", goal)
++                and re.search(r"\b(?:neighbou?r\w*|adjacent|adjoining|surround\w*|around|bordering|touching|nearby)\b", goal))
+ 
+ 
+ def fences(gray, axis):
+--- a/odd_color.py
++++ b/odd_color.py
+@@ -8,10 +8,17 @@
+ 
+ 
+ def shade_task(controls, goal):
+-    return ("click" in controls and bool(re.search(r"\b(colou?r|shade)\b", goal))
+-            and bool(re.search(r"\b(different|differs|distinct)\b", goal))
+-            and bool(re.search(r"\b(piece|tile|circle|square)s?\b", goal))
+-            and bool(re.search(r"\b(one|single|odd)\b", goal)))
++    if "click" not in controls or re.search(
++        r"\b(?:pairs?|two|both|all matching|avoid (?:the )?(?:odd|different)|same colou?r as)\b", goal
++    ):
++        return False
++    return all(re.search(pattern, goal) for pattern in (
++        r"\b(?:colou?rs?|colou?red|shade[ds]?|hue|tint|tone|shading|lighter|darker|brightness)\b",
++        r"\b(?:different\w*|differs?|distinct\w*|odd|mismatch\w*|unique|unlike|outlier|"
++        r"stands? out|doesn['’]t match|does not match|off|deviates?|varies|except|departs?|contrast\w*|lighter|darker)\b",
++        r"\b(?:piece|tile|circle|square|cell|block|grid|box|patch)s?\b",
++        r"\b(?:one|single|sole|odd|only|unique|outlier|lone|which|stands? out|doesn['’]t match|does not match)\b",
++    ))
+ 
+ 
+ def axis_centers(values, side):
+--- a/ring_stack.py
++++ b/ring_stack.py
+@@ -8,10 +8,17 @@
+ 
+ 
+ def ring_task(controls, goal):
+-    return (bool(re.search(r"\b(?:rings?|dis[ck]s?)\b", goal))
+-            and "peg" in goal and "rightmost" in goal
+-            and "larger" in goal and "smaller" in goal
+-            and all(word in controls for word in ("left", "right", "space", "lift", "drop")))
++    if not all(word in controls for word in ("left", "right", "space", "lift", "drop")):
++        return False
++    if re.search(r"\b(?:to|onto|on) (?:the )?(?:leftmost|middle|central|center)\b", goal):
++        return False
++    return all(re.search(pattern, goal) for pattern in (
++        r"\b(?:rings?|dis[ck]s?)\b",
++        r"\b(?:pegs?|posts?|rods?|poles?|pins?|spindles?)\b",
++        r"\b(?:rightmost|right[- ](?:most|hand)|far right|on (?:the )?right|right (?:peg|post|rod|pole|pin))\b",
++        r"\b(?:larger|bigger|wider|heavier|large|big)\b",
++        r"\b(?:smaller|narrower|lighter|small)\b",
++    ))
+ 
+ 
+ def next_transfer(positions, target):
+--- a/growing_trail.py
++++ b/growing_trail.py
+@@ -19,13 +19,15 @@
+     if not all(
+         re.search(pattern, rules)
+         for pattern in (
+-            r"\b(?:grow|grows|growing|longer|lengthen)\b",
+-            r"\b(?:food|fruit|apple|pellets?)\b",
+-            r"\b(?:body|chain|tail|trail|snake|worm)\b",
++            r"\b(?:grow\w*|longer|length\w*|extend\w*|add\w*|gain\w*|increas\w*)\b",
++            r"\b(?:food|fruit|apples?|pellets?|snacks?|morsels?|eat\w*|fed|feed\w*)\b",
++            r"\b(?:body|chain|tail|trail|snake|worm|segments?)\b",
+         )
+     ):
+         return None
+     if not re.search(r"\b(?:turn|steer|move|direction)\b", controls.lower()):
++        return None
++    if re.search(r"\b(?:avoid (?:all |the )?(?:food|pellets?|fruit)|shrink\w*|shorten\w*|do not eat|don't eat)\b", goal):
+         return None
+     keys = read_legend(controls, steering=True) if read_legend else None
+     if keys is None:
+@@ -42,9 +44,10 @@
+         else:
+             # Keep an identified trail out of generic movement when no keys were assigned.
+             keys = ()
+-    wraps = bool(re.search(r"\bwrap(?:s|ping)?\b", rules))
++    wraps = bool(re.search(r"\bwrap(?:s|ping)?\b|\b(?:other|opposite|far) (?:side|edge|end|border|boundary|wall)|across (?:the )?board|edges? (?:are )?(?:linked|connected)\b", rules))
+     if re.search(
+-        r"\b(?:no|not|never|cannot|can't|doesn't)\s+wrap|\bwrapping is disabled", rules
++        r"\b(?:no|not|never|cannot|can't|doesn't)\s+wrap|\bwrapping is disabled|"
++        r"\b(?:edges?|walls?|borders?) (?:kill|end|stop)|\b(?:dies?|lose) (?:at|on) (?:the )?edge", rules
+     ):
+         wraps = False
+     return keys, wraps
+--- a/agent.py
++++ b/agent.py
+@@ -6696,12 +6696,13 @@
+ 
+ def sliding_keys(controls, goal):
+     rules = controls + ' ' + goal
+-    if not (re.search(r'\btiles?\b', rules)
+-            and re.search(r'\b(?:same|equal|identical|matching)\b', rules)
+-            and re.search(r'\b(?:merge|combine|double|join)\w*\b', rules)
+-            and re.search(r'\b(?:numbers?|numbered|values?|doubles?|powers? of two)\b', rules)):
++    if not (re.search(r'\b(?:tiles?|blocks?|squares?)\b', rules)
++            and re.search(r'\b(?:same|equal|identical|match(?:ing)?|like|alike|pairs? of equal value)\b', rules)
++            and re.search(r'\b(?:merg|combin|doubl|join|fus|collaps|unit(?:e|ing)|become|add together|turn into)\w*', rules)
++            and re.search(r'\b(?:numbers?|numbered|numerals?|values?|valued|digits?|doubles?|powers? of two)\b', rules)):
+         return ()
+-    if re.search(r'\b(?:do not|never|avoid) (?:merge|combine|join)|\b(?:swap|match three|match 3)\b', rules):
++    if re.search(r"\b(?:do not|never|avoid|don't|cannot) (?:merg|combin|join|fus|doubl)|"
++                 r"\b(?:swap|match three|match 3|unequal|different values)\b", rules):
+         return ()
+     listed = listed_direction_keys(controls, tiles=True)
+     if listed is not None:
