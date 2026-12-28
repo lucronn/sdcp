@@ -2,6 +2,16 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## A minute in the browser
+
+I want to check that an unfamiliar game runs fast enough without seeing it before the first attempt. I tried the check on one I already know, Freedoom.
+
+I booted the VM three times and let the game run offline in Chromium. SDCP counted changes in the same small patch for one minute each time. **2,021, 2,020 and 2,024 changes.** That’s about 33.7 a second on the CPU. The cutoff is 30.
+
+The first ten-second check came in at 29.9. The longer runs gave the game a second to warm up once it started moving. The sealed games still need their own checks.
+
+[Measurements and earlier attempts](benchmarks/desktop-demos/three-loops/browser.json) · [Issue 350](https://github.com/lucronn/sdcp/issues/350)
+
 ## The same start, twice
 
 I let Freedoom run, rewound the whole VM and compared every pixel with the opening screen. **921,600 out of 921,600 matched.** I tried again after a fresh boot and got the same picture.

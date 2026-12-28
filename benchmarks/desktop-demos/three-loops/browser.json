@@ -1,0 +1,118 @@
+{
+  "scope": "Development only. Freedoom Phase 2, offline browser, no player or input.",
+  "profile": {
+    "state_directory": "game",
+    "architecture": "x86_64",
+    "accelerator": "kvm",
+    "graphics": "virtio-2d",
+    "cpus": 4,
+    "memory_mib": 2048,
+    "network": "isolated",
+    "display": {
+      "width": 1280,
+      "height": 720,
+      "refresh_millihz": 60000,
+      "scale": 1,
+      "renderer": "pixman"
+    }
+  },
+  "core_sha256": "07bcfac29907387ed69ee444bf4504a0a851e299b8ec18371fcca10c1a4a6326",
+  "browser": "Chromium 156.0.8078.79 built on Debian GNU/Linux forky/sid",
+  "browser_renderer": "ANGLE SwiftShader",
+  "archive": {
+    "bytes": 36420621,
+    "sha256": "4a47ab78418942d614557a0f795a996123c2358612d780d3b09448412b31c179"
+  },
+  "inputs": {
+    "source_archive": {
+      "source": "https://github.com/freedoom/freedoom/releases/download/v0.13.0/freedoom-0.13.0.zip",
+      "sha256": "3f9b264f3e3ce503b4fb7f6bdcb1f419d93c7b546f4df3e874dd878db9688f59",
+      "bytes": 24143781
+    },
+    "assets": {
+      "COPYING": {
+        "bytes": 17984,
+        "sha256": "edaef632cbb643e4e7a221717a6c441a4c1a7c918e6e4d56debc3d8739b233f6"
+      },
+      "default.cfg": {
+        "bytes": 1593,
+        "sha256": "eacd68e8e254bd250bc559c1535ab88df437340d0460cae6085f5f29b49fb6e2"
+      },
+      "websockets-doom.js": {
+        "bytes": 266499,
+        "sha256": "f8670d5e86cc7a96426b56da7a164b46473879f2338f2fe24c192cb1628a30b1"
+      },
+      "websockets-doom.wasm": {
+        "bytes": 7318145,
+        "sha256": "4a55e4381d374b9bf347116e8c6f52547bb990fd7fc28a5e21af354830f80f78"
+      },
+      "index.html": {
+        "bytes": 806,
+        "sha256": "58c8d3bb06fceaf92bc4959d91a390a28d5fd145cb2dac541e55749f49d8810e"
+      },
+      "freedoom2.wad": {
+        "bytes": 28787748,
+        "sha256": "a8772e088847032510d97ba2312406a6998f21cbab44d4ff10696faa9c0ecd4b"
+      },
+      "CREDITS.txt": {
+        "bytes": 15872,
+        "sha256": "72364333d295c598d75ef9553d3b3661ad0b60e27271c87b7637c74b2f46918a"
+      },
+      "COPYING.txt": {
+        "bytes": 1644,
+        "sha256": "7c62f2c520769c798774f416637eec4921e5f0aafdac1245ae7c8a8cf65fe102"
+      },
+      "CREDITS-MUSIC.txt": {
+        "bytes": 9388,
+        "sha256": "2bb77677bbc4e587bba44ccb6514ee0f5397c7bb8ae9580b9188d3d6a57c0a31"
+      }
+    },
+    "engine_url": "https://raw.githubusercontent.com/danborden1/doom-web/e0ba81004e27e7d66141925dfebb091a558e2fe8/"
+  },
+  "licenses": [
+    "https://github.com/danborden1/doom-web/blob/e0ba81004e27e7d66141925dfebb091a558e2fe8/COPYING",
+    "https://github.com/freedoom/freedoom/blob/v0.13.0/COPYING.adoc"
+  ],
+  "probe_sha256": "6cfa2e6c7a0181a3c60094df6e256daf9fc6889e924f2a55e8539afcab570203",
+  "staging_sha256": "2ac9512eb0450d52f43a40748d0a9c6bfbcda7bfd4d01d2e8e91fac7846eb21c",
+  "procedure": {
+    "patch_xywh": [
+      416,
+      224,
+      128,
+      128
+    ],
+    "warmup_after_first_visible_change_seconds": 1,
+    "window_seconds": 60,
+    "threshold_fps": 30,
+    "count": "Adjacent digest changes on advancing presented frames in one fixed patch. Movement outside this patch can go uncounted."
+  },
+  "runs": [
+    {
+      "finished_utc": "2026-12-28T09:29:17.855949+00:00",
+      "loaded": true,
+      "changed_presentations": 2021,
+      "distinct_fps": 33.68333333333333
+    },
+    {
+      "finished_utc": "2026-12-28T09:31:36.930991+00:00",
+      "loaded": true,
+      "changed_presentations": 2020,
+      "distinct_fps": 33.666666666666664
+    },
+    {
+      "finished_utc": "2026-12-28T09:34:21.028546+00:00",
+      "loaded": true,
+      "changed_presentations": 2024,
+      "distinct_fps": 33.733333333333334
+    }
+  ],
+  "earlier_trials": [
+    "The initial probe and a diagnostic saw no verified motion.",
+    "A diagnostic failed to start because of an escaping error.",
+    "A 10-second diagnostic with loopback enabled counted 299 changes including startup. The timed runs above use a one-second warm-up and the same minute-long window as the native benchmark."
+  ],
+  "record_correction": "The first two runs cited the wrong file extension for the Freedoom license. The data archive contained COPYING.txt in all three runs. The third run used the corrected source link to COPYING.adoc with identical archive, code and settings.",
+  "sealed_titles_run": 0,
+  "private_receipt_sha256": "801fb5d190905528c6e10a7d752e2be1f4be3d877609a70dd072e447f66a7673"
+}
