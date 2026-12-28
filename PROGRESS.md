@@ -2,6 +2,16 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Restoring the same desktop between trials
+
+I saved a running Linux desktop, changed one value on disk and another in memory, then restored it. Both original values came back. The same process kept drawing the screen for five seconds on each of two checks.
+
+This matters when I compare two players. A fresh start can put them in different situations. I want both to face the same first frame.
+
+The test ran in **83.3 seconds** on the current 554-file build. It also caught a failed launch and a crash I caused on purpose. Next I’ll measure how many different frames a game can draw while one CPU core handles vision.
+
+[Test results and build hashes](benchmarks/desktop-demos/three-loops/phase-1.json) · [Issue 347](https://github.com/lucronn/sdcp/issues/347)
+
 ## Twelve seconds and two more rows
 
 I paused both recordings just after row 12. Every pixel matched. One clock read **175.65 seconds**. The other read **163.05**.

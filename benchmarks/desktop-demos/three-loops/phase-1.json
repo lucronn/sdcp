@@ -1,0 +1,94 @@
+{
+  "finished_utc": "2026-12-28T07:39:57+00:00",
+  "test": "tests/verify_phase_1.sh",
+  "phase": 1,
+  "exit_code": 0,
+  "gate_duration_s": 83.329,
+  "source_sha256": "f6701b1dd5089263453cb32f37ddc62a5354e95443b630cfdebb207e40ef0098",
+  "source_files": 554,
+  "private_result_sha256": "309a8fee33801f56eae2b8ba5d7f70cb282ad729b96c3cb1bfcb38ed618215ab",
+  "plan_at_start_sha256": "7d33ada64bda209a2eec22dc9b5040d81933e02d66c243916fa4e1def1b9dff6",
+  "plan_files": 13,
+  "host": {
+    "host_os": "Linux",
+    "architecture": "x86_64",
+    "accelerator": "kvm",
+    "graphics": "virtio-2d",
+    "qemu_version": "QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.18)"
+  },
+  "guest": {
+    "kernel": "7.3.5+deb14-amd64",
+    "python": "3.14.10 (main, Oct 26 2026, 15:12:11) [GCC 16.2.0]",
+    "wlroots": "0.20.2",
+    "network_probes_blocked": true,
+    "uinput_access": true
+  },
+  "machine": {
+    "cpus": 2,
+    "memory_mib": 2048,
+    "packages_sha256": "66e4f0790316ccb23955fd7af702561673d0f0782609cf6d5035fb12cff3c3af",
+    "configuration_sha256": "e2136eec085895901c0f3f68a11a6444e0add7d5cd3b035c2dde690b850846ba"
+  },
+  "network": "isolated",
+  "baseline": "p1-f6701b1dd508-c063d3d3cb3c",
+  "private_baseline_manifest_sha256": "92d65d9f48a759fe8a8e3bf399a5c088aec435fd08a5933feb88260b4ddbcd0c",
+  "disk_and_memory": {
+    "both_markers_changed": true,
+    "both_originals_restored": true,
+    "same_compositor_pid_on_both_render_checks": true,
+    "extra_restore_renewed_run_identity": true,
+    "snapshot_status": "verified"
+  },
+  "rendering": {
+    "restored_render": {
+      "frame_progress_markers": 5,
+      "liveness_seconds": 5.019305537000001
+    },
+    "final_render": {
+      "frame_progress_markers": 5,
+      "liveness_seconds": 5.019412187
+    },
+    "surfaces": {
+      "frame_progress_markers": 5,
+      "liveness_seconds": 5.019909550000001
+    },
+    "flat": {
+      "frame_progress_markers": 5,
+      "liveness_seconds": 5.0192776949999995
+    }
+  },
+  "joint_windows": {
+    "mapped_toplevels": 2,
+    "alive_seconds": 5.017743828
+  },
+  "check_exit_codes": {
+    "build-compositor": 0,
+    "build-fixture": 0,
+    "clean-compositor": 0,
+    "clean-fixture": 0,
+    "crash-failure": 1,
+    "flat": 0,
+    "guest-profile": 0,
+    "joint-windows": 0,
+    "output-directory": 0,
+    "probe-mutate-7": 0,
+    "probe-render-20": 0,
+    "probe-render-9": 0,
+    "probe-start-6": 0,
+    "probe-status-8": 0,
+    "probe-stop-10": 0,
+    "probe-stop-12": 0,
+    "probe-stop-14": 0,
+    "probe-stop-16": 0,
+    "probe-stop-18": 0,
+    "probe-stop-21": 0,
+    "startup-failure": 1,
+    "surfaces": 0
+  },
+  "expected_failures": {
+    "startup-failure": "Desktop readiness deadline expired",
+    "crash-failure": "fixture exited unexpectedly: -9"
+  },
+  "service_vm_pids_stable": true,
+  "test_vm_stopped": true
+}
