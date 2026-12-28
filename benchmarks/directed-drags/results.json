@@ -1,0 +1,191 @@
+{
+  "candidate": "dc80406f5258e4459cfd81596d437bf0e9db724d894124864bf05bc228174742",
+  "parent": "fc1ad2a73c39245754a0a3fb077f8af9857a918a3a76c5971fedf20bc90e0cec",
+  "scored_release": "74f5ff0be189bd87abca610dff5d48040c83b156e17f017cf2ecc44571d29b0f",
+  "sdk": {
+    "protocol.py": "73cb5a7adfc55544d8d6a1e328858a3adc4719aa09b0631ee1a27f59f40d93a6",
+    "inputs.py": "dbb7b98e59107dab2b88866ba908f5c2c373f569f868af665c114da1ada85db2",
+    "lockstep.py": "070cd06303fc877f56c85b0a55d26cb6f3b56a390286b3a9aa216664e08640c2"
+  },
+  "fps": 20,
+  "grid": 4,
+  "test_python": "3.14.6",
+  "pillow": "12.3.0",
+  "assignments": {
+    "control": {
+      "episodes": 120,
+      "decisions": 1200,
+      "tools": {
+        "skip": 1200
+      },
+      "correct": 0,
+      "reversed": 0,
+      "held": 0,
+      "late": 0,
+      "passed": true
+    },
+    "trial": {
+      "episodes": 120,
+      "decisions": 1200,
+      "tools": {
+        "drag": 120,
+        "skip": 1080
+      },
+      "correct": 120,
+      "reversed": 0,
+      "held": 630,
+      "late": 0,
+      "passed": true
+    },
+    "distinct_pictures": 8,
+    "first_decision_latency": {
+      "count": 120,
+      "median_ms": 6.340896,
+      "p95_ms": 9.995208,
+      "max_ms": 13.436,
+      "late": 0
+    },
+    "referee": "bc3285a2bbf0da7ed4d247da9f38647ac53eaa4e70406965fa43a7591b757857"
+  },
+  "transfer": {
+    "seed": 2026122807,
+    "summary": {
+      "control": {
+        "episodes": 112,
+        "decisions": 1120,
+        "hits": 0,
+        "abstentions": 112,
+        "wrong": 0,
+        "duplicates": 0,
+        "late": 0,
+        "unexpected": 0
+      },
+      "trial": {
+        "episodes": 112,
+        "decisions": 1120,
+        "hits": 112,
+        "abstentions": 0,
+        "wrong": 0,
+        "duplicates": 0,
+        "late": 0,
+        "unexpected": 0
+      }
+    },
+    "referee": "78c6819ff59a7124f0540ed0d6f647b40a90c80b16d1e3ae5a233f7e1d1ac2ff",
+    "unique_pairs": 56,
+    "first_decision_latency": {
+      "count": 112,
+      "median_ms": 7.705458,
+      "p95_ms": 11.492333,
+      "max_ms": 17.695916,
+      "late": 0
+    }
+  },
+  "openings": {
+    "groups": {
+      "legacy": {
+        "total": 216,
+        "correct": 216,
+        "skips": 0
+      },
+      "ambiguous": {
+        "total": 8,
+        "correct": 8,
+        "skips": 8
+      },
+      "table": {
+        "total": 96,
+        "correct": 96,
+        "skips": 0
+      },
+      "conflict": {
+        "total": 14,
+        "correct": 14,
+        "skips": 14
+      }
+    },
+    "pictures": {
+      "Walk": "ab6759d1c75c7276d902faec9482e806dc912088e4aec9205fcf07eb65997fdd",
+      "Slide": "3b5f010c0c91dc690dbb9e46da0b1c348cd944895f3b5140ef3c4e551a6edd0b"
+    }
+  },
+  "targets": {
+    "seed": 79425873893519,
+    "summary": {
+      "episodes": 24,
+      "windows": 144,
+      "decisions": 288,
+      "clicks": 144,
+      "hits": 144,
+      "hit_rate": 1.0,
+      "precision": 1.0,
+      "current_center_hits": 48,
+      "gain": 0.6666666666666666,
+      "expired_actions": 0,
+      "unexpected_or_late": 0,
+      "failed_exclusions": [],
+      "passed": true,
+      "latency_ms": {
+        "50": 2.404958,
+        "95": 6.506667,
+        "99": 6.913084,
+        "100": 13.077208
+      }
+    },
+    "exclusions": [
+      "missing_color",
+      "disappeared",
+      "forbidden",
+      "conflicting",
+      "ambiguous",
+      "secondary",
+      "drag",
+      "sequence",
+      "unreadable",
+      "reset_single_frame"
+    ]
+  },
+  "installed_tests": {
+    "notebook": "dc80406f5258e4459cfd81596d437bf0e9db724d894124864bf05bc228174742",
+    "verified_imported_agent": "0f0426cf9d940697a178f0baf6845d5d01fcec05aa0a22c2fa9b15cf91d32e79",
+    "python": "3.12.11",
+    "packages": {
+      "Pillow": "13.0.0",
+      "numpy": "2.5.5",
+      "polars": "2.2.0"
+    },
+    "changed": [
+      "agent.py",
+      "directed.py",
+      "movement.py",
+      "targeting.py"
+    ],
+    "discovered": 1112,
+    "tests": 1112,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "expected_failures": 0,
+    "unexpected_successes": 0,
+    "elapsed_s": 6.615,
+    "successful": true
+  },
+  "serialization": {
+    "release": "directed-drags",
+    "released_sha256": "dc80406f5258e4459cfd81596d437bf0e9db724d894124864bf05bc228174742",
+    "released_bytes": 1127026,
+    "upload_sha256": "b325c9587f8f4baea05fc55e04672c635e9aabd8d7eec0d252c7713c50d1ba40",
+    "upload_bytes": 983447,
+    "cells": 34,
+    "source_bytes": 955660,
+    "kaggle_cli": "2.2.6",
+    "kaggle_sdk": "0.1.40",
+    "is_private": true,
+    "enable_gpu": false,
+    "enable_tpu": false,
+    "enable_internet": false,
+    "competition_sources": [
+      "generalist-gaming-agent"
+    ]
+  }
+}

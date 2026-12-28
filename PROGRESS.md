@@ -2,6 +2,16 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## I taught the player to let go of the mouse
+
+I gave it 30 seconds to drag a red ball onto a blue square. My previous build took the full 30 seconds to do nothing.
+
+The new one finished **all eight drops in 14.95 seconds**. I checked the release and the next two pictures each time. The player also picked the right endpoints on **112 new layouts** across eight colors.
+
+Kaggle ran the new notebook privately. All 596 decisions and pictures in the four public openings matched the scored copy. My official score is still **0.164**.
+
+[How I tested it](benchmarks/directed-drags/README.md) · [Eight releases](benchmarks/directed-drags/browser.json) · [Fresh layouts](benchmarks/directed-drags/layouts.json) · [Issue 357](https://github.com/lucronn/sdcp/issues/357)
+
 ## I put the controls in a table and broke the player
 
 I changed four lines of instructions. Same keys, same warehouse, same crates. My Kaggle player considered the situation for 45 seconds and took the afternoon off.
