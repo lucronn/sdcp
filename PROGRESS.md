@@ -2,6 +2,16 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## I finally took a turn
+
+I gave my contest player two minutes of Reversi. It spent all 598 chances to act thinking very highly of the opening position.
+
+I put my board reader back in the notebook and gave it two ways to plan. The older search won **1 of 5 games**. The new one won **3 of 5**. In the replay, a 31–33 loss became a 47–17 win.
+
+I checked every move against the pictures. The notebook I downloaded from Kaggle repeated all 1,495 decisions.
+
+[Watch both games](media/practice-demos/disc-captures/reversi.mp4) · [Five pairs](benchmarks/disc-captures/comparison.json) · [How I tested it](benchmarks/disc-captures/README.md) · [Kaggle download](benchmarks/disc-captures/download.json) · [Issue 368](https://github.com/lucronn/sdcp/issues/368)
+
 ## I lost two games to punctuation
 
 I put each movement key in its own sentence. My player spent the next 75 seconds standing still.

@@ -1,0 +1,39 @@
+--- a/agent.py
++++ b/agent.py
+@@ -18,6 +18,7 @@
+ import change_scan
+ from change_scan import changed_rgb_cells, rgb_coverage, rgb_reader
+ from column_game import ColumnGame, column_rules
++from disc_board import DiscPlayer, disc_side
+ from line_board import LineBoard, line_role, line_rules, multiple_rounds
+ from flood_puzzle import FloodPuzzle, flood_rule
+ from group_puzzle import GroupPuzzle, group_removal_rule
+@@ -8078,6 +8079,10 @@
+ 
+     def configure(self, controls, goal):
+         self.brief = controls, goal
++        side = disc_side(controls, goal)
++        self.discs = DiscPlayer(side) if side else None
++        if self.discs:
++            return
+         from odd_color import OddColor, shade_task
+         self.shade = OddColor() if shade_task(controls, goal) else None
+         if self.shade is not None:
+@@ -8310,6 +8315,8 @@
+             self.confirmed_title = False
+             self.start_attempts = 0
+             self.next_look = now
++        if self.discs:
++            return self.discs.decide(obs, game_thumbnail)
+         if self.shade is not None:
+             return self.shade.decide(obs, square_faces)
+         if self.rings is not None:
+@@ -8657,7 +8664,7 @@
+             race = race_action(obs, self.race_scroll, require_match=True)
+             if race is not None:
+                 return race
+-        if column_rules(controls, goal):
++        if disc_side(controls, goal) or column_rules(controls, goal):
+             return Action(*self.unfamiliar.decide(obs))
+         if (line_rules(controls, goal) or flash_start(controls, goal) or ordered_rule(controls, goal)
+                 or toggle_goal(controls, goal) is not None):
