@@ -2,6 +2,18 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## I put the controls in a table and broke the player
+
+I changed four lines of instructions. Same keys, same warehouse, same crates. My Kaggle player considered the situation for 45 seconds and took the afternoon off.
+
+I taught it to read the table. It solved the warehouse in **7 seconds**. On a sliding puzzle it went from zero moves to **46 verified slides in 30 seconds**. Ten more inputs are still unconfirmed.
+
+I also tested a 200 ms delay between aiming and clicking. Clicking the last visible center would have hit **48 of 144** moving targets. Tracking their motion hit **144 of 144**. These were synthetic targets moving in straight lines.
+
+The combined notebook repeated all 596 decisions and images on the four public openings. Kaggle ran it privately and returned all 33 cells intact. My official Kaggle score is still **0.164**. The new results are from practice.
+
+[Paired games, timing and code](benchmarks/unfamiliar-game-coverage/README.md) · [Moving targets](benchmarks/unfamiliar-game-coverage/targets.json) · [Four public games](benchmarks/unfamiliar-game-coverage/stock.json) · [Issue 356](https://github.com/lucronn/sdcp/issues/356)
+
 ## Did both windows still match?
 
 I took a 32 × 32 pixel sample from each of two windows. One window changed between readings. I brought it back, covered part of it, then uncovered it. I tested four ways to check whether both samples still matched the screen, 48 checks each.
