@@ -2,6 +2,14 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## One frame too many
+
+For the game VM, I set the cutoff at **1,800 visible changes in a minute**. In a test with 1,799, I hid the last frame of warm-up. Both counters gave me 1,800. Apparently the easiest way to make the cutoff was to look away.
+
+I fixed how the browser and native tests count a change when a frame goes missing. The 1,799 case now falls short, and a change on the first timed frame still counts. I ran both versions of the native counter over eight recorded minutes from the VM. They agreed on every total, from 2,018 to 2,020.
+
+[Four timing tests and eight VM checks](benchmarks/desktop-demos/three-loops/presentation-boundary.json) · [Issue 350](https://github.com/lucronn/sdcp/issues/350)
+
 ## Can the game keep up with three processes open?
 
 I ran Freedoom in an offline browser and counted how often a small patch of the screen changed. I got **33.72 changes per second** with the browser alone and **33.66** with Eyes, Hands and Brain open for a minute. Both cleared 30. These early versions checked in within 1.73 seconds and then waited. Hands had the easiest job. Zero clicks.

@@ -1,0 +1,130 @@
+{
+  "scope": "Screen change counter for offline browser eligibility and native VM load tests. No game inputs.",
+  "rule": "Count a change across the start of a timed minute only when the two observed presentations were consecutive. Within the minute two different endpoints prove at least one change.",
+  "prior_build_sha256": "65ba5b6d23db07906234bfddcfaa9d7bffbd846a1227c58ec2b978570f489787",
+  "corrected_build_sha256": "2ad05b07a6395b2e63a3e67bb2ebff2c64c34e26accb100911542bcd50178699",
+  "synthetic_60hz_both_counters": [
+    {
+      "case": "warmup fully observed",
+      "actual_changes": 1799,
+      "previous": {
+        "changes": 1799,
+        "changes_per_second": 29.98333,
+        "meets_30": false
+      },
+      "corrected": {
+        "changes": 1799,
+        "changes_per_second": 29.98333,
+        "meets_30": false
+      }
+    },
+    {
+      "case": "last warmup presentation missed",
+      "actual_changes": 1799,
+      "previous": {
+        "changes": 1800,
+        "changes_per_second": 30.0,
+        "meets_30": true
+      },
+      "corrected": {
+        "changes": 1799,
+        "changes_per_second": 29.98333,
+        "meets_30": false
+      }
+    },
+    {
+      "case": "changed on first timed presentation",
+      "actual_changes": 1800,
+      "previous": {
+        "changes": 1800,
+        "changes_per_second": 30.0,
+        "meets_30": true
+      },
+      "corrected": {
+        "changes": 1800,
+        "changes_per_second": 30.0,
+        "meets_30": true
+      }
+    },
+    {
+      "case": "missed an unchanged timed presentation",
+      "actual_changes": 1800,
+      "previous": {
+        "changes": 1800,
+        "changes_per_second": 30.0,
+        "meets_30": true
+      },
+      "corrected": {
+        "changes": 1800,
+        "changes_per_second": 30.0,
+        "meets_30": true
+      }
+    }
+  ],
+  "retained_native_vm_checks": [
+    {
+      "samples_sha256": "cfb01386844b0a3255077be1648ba049bdef06c1a542631289aced8143b68117",
+      "cases": {
+        "both": {
+          "changes": 2020,
+          "changes_per_second": 33.667,
+          "skipped_presentations": 0,
+          "seconds": 60
+        },
+        "timer": {
+          "changes": 2020,
+          "changes_per_second": 33.667,
+          "skipped_presentations": 0,
+          "seconds": 60
+        },
+        "perception": {
+          "changes": 2020,
+          "changes_per_second": 33.667,
+          "skipped_presentations": 0,
+          "seconds": 60
+        },
+        "idle": {
+          "changes": 2018,
+          "changes_per_second": 33.633,
+          "skipped_presentations": 0,
+          "seconds": 60
+        }
+      }
+    },
+    {
+      "samples_sha256": "ce03a7326cc5f999c84dcbd72b7d3b4932fe1cca4415fe3202f9284dcf7c64b2",
+      "cases": {
+        "idle": {
+          "changes": 2020,
+          "changes_per_second": 33.667,
+          "skipped_presentations": 0,
+          "seconds": 60
+        },
+        "both": {
+          "changes": 2020,
+          "changes_per_second": 33.667,
+          "skipped_presentations": 0,
+          "seconds": 60
+        },
+        "perception": {
+          "changes": 2019,
+          "changes_per_second": 33.65,
+          "skipped_presentations": 1,
+          "seconds": 60
+        },
+        "timer": {
+          "changes": 2020,
+          "changes_per_second": 33.667,
+          "skipped_presentations": 0,
+          "seconds": 60
+        }
+      }
+    }
+  ],
+  "retained_counts_changed": 0,
+  "tests_passed_per_host": {
+    "macOS": 63,
+    "Linux": 63
+  },
+  "tests_skipped": 0
+}
