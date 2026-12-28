@@ -2,6 +2,16 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## I gave the player credit for doing nothing
+
+I was checking the board in the middle of an animation. I fixed the judge and found two wasted key presses. One had earned credit.
+
+My revised player eliminated both. Its verified score went from **452 to 460** on the first board. Then I changed the seed and it fell from **420 to 396**. I’m keeping the previous build ahead of this one.
+
+All 596 decisions and pictures in the public Kaggle openings matched. My official score remains **0.164**.
+
+[How I checked the moves](benchmarks/settled-slides/README.md) · [First board](benchmarks/settled-slides/after.json) · [Second board](benchmarks/settled-slides/fresh.json) · [Issue 358](https://github.com/lucronn/sdcp/issues/358)
+
 ## I taught the player to let go of the mouse
 
 I gave it 30 seconds to drag a red ball onto a blue square. My previous build took the full 30 seconds to do nothing.
