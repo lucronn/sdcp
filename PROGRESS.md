@@ -2,6 +2,14 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## First Kaggle score
+
+I submitted the notebook that cleared 100 rows across eight practice boards. On Kaggle’s public leaderboard it scored **0.164**, placing **2,545th of 3,850 teams** on December 28. The median was 0.333.
+
+The practice test measured one game. Kaggle averages 16 for the public score. I have a baseline and a fairly generous amount of room above it.
+
+[Score and standings](benchmarks/falling-blocks/bar-redraw/leaderboard.json) · [Notebook and practice results](benchmarks/falling-blocks/bar-redraw/qualification.md) · [Live leaderboard](https://www.kaggle.com/competitions/generalist-gaming-agent/leaderboard) · [Issue 346](https://github.com/lucronn/sdcp/issues/346)
+
 ## A minute in the browser
 
 I want to check that an unfamiliar game runs fast enough without seeing it before the first attempt. I tried the check on one I already know, Freedoom.
