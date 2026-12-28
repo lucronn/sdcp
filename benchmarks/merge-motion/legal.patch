@@ -1,0 +1,24 @@
+--- a/agent.py
++++ b/agent.py
+@@ -7000,13 +7000,15 @@
+         if choice is None:
+             return None
+         votes[choice] += 9 if index % 2 == 0 else 1
++    # A popular move can be blocked by just one spawn. Keep only
++    # supported moves that work for every possible new tile.
++    for direction, weight in enumerate(votes):
++        if weight and any(slide_move(child, direction)[0] == child for child in possibilities):
++            votes[direction] = 0
+     best = max(votes)
+-    if best * 2 <= sum(votes):
+-        return None
+-    choice = votes.index(best)
+-    if any(slide_move(child, choice)[0] == child for child in possibilities):
+-        return None
+-    return choice, possibilities
++    if not best or votes.count(best) != 1:
++        return None
++    return votes.index(best), possibilities
+
+
+ def tile_mass(board):

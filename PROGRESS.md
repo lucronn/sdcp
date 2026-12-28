@@ -2,6 +2,18 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## I stopped waiting for the tiles to stop
+
+The player gets four pictures every 200 milliseconds. I was checking the last one. Occasionally I’d missed the entire point of the other three.
+
+I used the earlier pictures to catch movement, then checked which directions still work wherever the next tile appears. My first build won twice and lost on the third board.
+
+The revision raised my score across those three boards from **1,336 to 2,188**. I froze it and drew a fourth. It won **788 to 420** in the complete comparison. Two earlier attempts missed a decision each. I kept both in the report.
+
+This is one practice game. My Kaggle score is **0.164**.
+
+[How it works](benchmarks/merge-motion/README.md) · [First loss](benchmarks/merge-motion/fresh.json) · [Fourth board](benchmarks/merge-motion/fourth.json) · [All results](benchmarks/merge-motion/results.json) · [Issue 359](https://github.com/lucronn/sdcp/issues/359)
+
 ## I gave the player credit for doing nothing
 
 I was checking the board in the middle of an animation. I fixed the judge and found two wasted key presses. One had earned credit.

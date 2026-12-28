@@ -1,0 +1,177 @@
+--- a/agent.py
++++ b/agent.py
+@@ -6930,23 +6930,35 @@
+
+
+ def slide_crossings(image, geometry, board, direction):
+-    """Sample separators and the empty cells immediately beyond moving tiles."""
++    """Watch travel into an empty square or a confirmed adjacent merge."""
+     x, y, dx, dy, size = geometry
+     ux, uy = ((1, 0), (0, 1), (-1, 0), (0, -1))[direction]
+     pitch = dx if ux else dy
++    # On each packed prefix only the first touching pair is unambiguous.
++    merging = set()
++    for line in SLIDE_LINES[direction]:
++        for ahead, behind in zip(line, line[1:]):
++            if not board[ahead] or not board[behind]:
++                break
++            if board[ahead] == board[behind]:
++                merging.add(behind)
++                break
+     crossings = []
+     for index, rank in enumerate(board):
+         col, row = index % 4, index // 4
+         if not rank or not (0 <= col + ux < 4 and 0 <= row + uy < 4):
+             continue
+-        if board[index + ux + 4 * uy]:
++        if board[index + ux + 4 * uy] and index not in merging:
+             continue
++        # Two same-colored tile faces share a narrow strip of background.
++        offsets = (.48, .52) if index in merging else (.50, .68)
+         a, b = x + col * dx, y + row * dy
+         samples = []
+         for side in (-.24 * size, .24 * size):
+             sx, sy = a - uy * side, b + ux * side
+             face = image.getpixel((round(sx + ux * .24 * size), round(sy + uy * .24 * size)))
+-            for along in (.50 * pitch, .68 * pitch):
++            for fraction in offsets:
++                along = fraction * pitch
+                 point = (round(sx + ux * along), round(sy + uy * along))
+                 if tile_color_distance(image.getpixel(point), face) >= 16:
+                     samples.append((point, face))
+@@ -6981,18 +6993,24 @@
+         return None
+     possibilities = possible_merge_spawns(moved)
+     votes = [0] * 4
+-    for child in possibilities:
++    # Each vacant square yields the two ranks in order. Use the same
++    # 9:1 prior as the search, but check legality even for rare spawns.
++    for index, child in enumerate(possibilities):
+         choice = merge_direction(child)
+         if choice is None:
+             return None
+-        votes[choice] += 1
++        votes[choice] += 9 if index % 2 == 0 else 1
+     best = max(votes)
+-    if best * 2 <= len(possibilities):
++    if best * 2 <= sum(votes):
+         return None
+     choice = votes.index(best)
+     if any(slide_move(child, choice)[0] == child for child in possibilities):
+         return None
+     return choice, possibilities
++
++
++def tile_mass(board):
++    return sum(1 << rank for rank in board if rank)
+
+
+ def matches_merge_spawn(moved, observed):
+@@ -7035,12 +7053,41 @@
+         anchors = tuple((p, image.getpixel(p)) for p in corners)
+         return cls(board, direction, frame, grid, image.size, anchors, tuple(crossings))
+
++    def aligned(self, image):
++        return image.size == self.image_size and all(
++            tile_color_distance(image.getpixel(p), color) <= 10 for p, color in self.anchors)
++
+     def crossed(self, image):
+-        if image.size != self.image_size or any(
+-                tile_color_distance(image.getpixel(p), color) > 10 for p, color in self.anchors):
++        if not self.aligned(image):
+             return False
+         return any(all(tile_color_distance(image.getpixel(p), color) <= 10 for p, color in crossing)
+                    for crossing in self.crossings)
++
++    def witnessed(self, image, obs):
++        if self.crossed(image):
++            return True
++        if not self.aligned(image):
++            return False
++        # Consult only pictures after the key took effect, in this skip grid.
++        fps = obs.info.get('fps')
++        frames = getattr(obs, 'frames', ())
++        if type(fps) is not int or fps <= 0 or len(frames) != self.grid or self.grid > 4:
++            return False
++        try:
++            for offset, (seconds, _) in enumerate(frames, 1):
++                if round(seconds * fps) != obs.frame - self.grid + offset:
++                    return False
++            if frames[-1][1] != obs.image:
++                return False
++            for _, jpeg in reversed(frames[:-1]):
++                frame = game_thumbnail(jpeg, self.image_size[0])
++                if not self.aligned(frame):
++                    return False
++                if self.crossed(frame):
++                    return True
++        except (OSError, TypeError, ValueError, OverflowError, Image.DecompressionBombError):
++            return False
++        return False
+
+
+ class SlidingPuzzle:
+@@ -7050,6 +7097,7 @@
+         self.confirmed_geometry = self.pending_recovery = None
+         self.last_press = -1.
+         self.motion = self.settling = None
++        self.handoff_frame = None
+         self.expected = None
+
+     def observed_board(self, image, now):
+@@ -7084,8 +7132,14 @@
+                 return None
+         self.motion = None
+         if (frame != motion.frame + 2 * motion.grid or not motion.acknowledged
+-                or board is not None or self.pending_recovery is not None or now - self.last_press > .55
+-                or not merge_receipt(obs, 'skip') or not motion.crossed(image)):
++                or self.pending_recovery is not None or now - self.last_press > .55
++                or not merge_receipt(obs, 'skip')):
++            return None
++        if board is not None:
++            # A readable intermediate must conserve the previous tile mass.
++            if board == motion.board or tile_mass(board) != tile_mass(motion.board):
++                return None
++        if not motion.witnessed(image, obs):
+             return None
+         turn = unanimous_merge_turn(motion.board, motion.direction)
+         if turn is None:
+@@ -7094,10 +7148,17 @@
+             return None
+         direction, middle = turn
+         self.settling = (now, middle, direction)
++        self.handoff_frame = frame + motion.grid
+         self.expected = None
+         return direction
+
+     def decide(self, image, now, obs=None):
++        info = getattr(obs, 'info', {})
++        remaining = info.get('remaining_s')
++        fps, grid = info.get('fps'), info.get('grid_frames')
++        if remaining is not None and fps and grid and remaining * fps <= grid:
++            # The earliest effect is at or past the last frame.
++            return 'skip', {}
+         board = self.observed_board(image, now)
+         early = self.early_turn(image, board, obs, now)
+         if early is not None:
+@@ -7106,6 +7167,20 @@
+             return 'skip', {}
+         if self.settling is not None:
+             sent, middle, direction = self.settling
++            # On this frame the first move has settled. The second key
++            # has just been applied, so we can start watching from real pixels.
++            if (self.handoff_frame is not None and getattr(obs, 'frame', None) == self.handoff_frame
++                    and board in middle and merge_receipt(obs, 'press_key') and self.geometry
++                    and now - sent <= .3):
++                self.settling = self.handoff_frame = None
++                self.last_press, self.last_board = sent, board
++                self.expected = slide_move(board, direction)[0]
++                self.motion = SlideInMotion.watch(image, self.geometry, board, direction, obs)
++                if self.motion:
++                    self.motion.frame -= self.motion.grid
++                    self.motion.acknowledged = True
++                return 'skip', {}
++            self.handoff_frame = None
+             if now - sent < .85:
+                 if board in middle or not any(matches_merge_spawn(slide_move(child, direction)[0], board)
+                                               for child in middle):
