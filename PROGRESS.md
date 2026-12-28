@@ -2,6 +2,16 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The same start, twice
+
+I let Freedoom run, rewound the whole VM and compared every pixel with the opening screen. **921,600 out of 921,600 matched.** I tried again after a fresh boot and got the same picture.
+
+A screenshot could pass that part. I also changed one value in memory and another on disk. Both came back. The same game process kept drawing, and SDCP saw movement under a new run ID.
+
+That gives two players the same starting point. All six core checks passed, three after retries. The measurement includes the failed attempts.
+
+[Tile hashes, motion and test results](benchmarks/desktop-demos/three-loops/first-screen.json) · [Issue 349](https://github.com/lucronn/sdcp/issues/349)
+
 ## The game kept up. The timer slipped.
 
 I gave one of the VM’s four CPU cores a full-time job hashing the same 64 KiB to simulate the load of a vision worker. It seemed happy enough.
