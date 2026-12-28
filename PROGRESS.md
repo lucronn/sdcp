@@ -2,6 +2,16 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## I gave Minesweeper back 8.2 seconds
+
+I watched my player click a square, see the answer and sit there for another fifth of a second. It did this 41 times.
+
+The game sends four pictures per turn. If the last three agree on one new number and the clues prove the next square is safe, the player can move straight away.
+
+Both versions won in the same 86 clicks. The time dropped from **51.7 to 43.5 seconds**. At the 20-second mark it had opened 72 safe squares. The earlier player had opened 48.
+
+[Watch the race](media/practice-demos/reveal-time/reveal.mp4) · [Three comparisons](benchmarks/reveal-time/comparison.json) · [The change and the failed first attempt](benchmarks/reveal-time/README.md) · [Kaggle download](benchmarks/reveal-time/download.json) · [Issue 372](https://github.com/lucronn/sdcp/issues/372)
+
 ## I forgot to press Start
 
 I added a start screen to four practice games. My player knew how to win three of them and how to start zero.

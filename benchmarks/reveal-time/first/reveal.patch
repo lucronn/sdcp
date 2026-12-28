@@ -1,0 +1,113 @@
+--- a/minefield.py
++++ b/minefield.py
+@@ -6,6 +6,7 @@
+ import re
+ 
+ from PIL import Image
++from action_receipt import applied as action_applied
+ from numbered_tile_fonts import counter_alphabet, serif_flag_letters
+ 
+ try:
+@@ -494,6 +495,18 @@
+     return buttons[0] if len(buttons) == 1 else None
+ 
+ 
++def confirmed_packet(obs, tool):
++    """An on-time receipt and the entire current 200 ms camera interval."""
++    receipt = obs.last_action or {}
++    frames = getattr(obs, "frames", ())
++    return (obs.info.get("fps") == 20 and obs.info.get("grid_frames") == 4
++            and len(frames) == 4 and frames[-1][1] == obs.image
++            and all(jpeg and time == tick / 20
++                    for tick, (time, jpeg) in enumerate(frames, obs.frame - 3))
++            and not receipt.get("refused")
++            and action_applied(receipt, tool, obs.frame - 4, obs.frame))
++
++
+ class Minefield:
+     def __init__(self):
+         self.grid = None
+@@ -501,6 +514,7 @@
+         self.size = None
+         self.pending = None
+         self.sent_frame = None
++        self.reveal_due = None
+         self.last_jpeg = None
+         self.board = None
+         self.tile_readings = TileReadings()
+@@ -623,7 +637,45 @@
+         self.sent_frame = frame
+         return "click", self.grid.center(*divmod(index, self.grid.width))
+ 
++    def reveal_pressed(self, obs, sent):
++        if (self.pending is None or self.board is None or self.stable is None
++                or obs.frame != sent + 4 or not confirmed_packet(obs, "click")
++                or any(jpeg != self.last_jpeg for _, jpeg in obs.frames)):
++            return False
++        point = self.grid.center(*divmod(self.pending, self.grid.width))
++        return (obs.held.get("buttons") == ["left"] and obs.held.get("keys") == []
++                and obs.held.get("pointer") == [point["x"], point["y"]])
++
++    def isolated_reveal(self, obs, previous, seen):
++        """Only a single new number may short-circuit the usual second observation."""
++        index = self.pending
++        if (index is None or self.mark_board is not None or self.spent_from is not None
++                or self.reconciling or previous is None or previous[1:] != seen[1:]
++                or not confirmed_packet(obs, "skip") or obs.program_left_s != 0
++                or obs.held.get("keys") != [] or obs.held.get("buttons") != []
++                or any(step.get("keys") or step.get("buttons") for step in obs.program)
++                or any(jpeg != obs.image for _, jpeg in obs.frames[-3:])):
++            return False
++        old, board = previous[0], seen[0]
++        return (old is not None and board is not None and UNREAD not in board
++                and len(old) == len(board) and index < len(board)
++                and old[index] == COVERED and 1 <= board[index] <= 8
++                and old[:index] == board[:index] and old[index+1:] == board[index+1:]
++                and self.flags == self.confirmed_flags and self.button is not None and not self.button[0])
++
++    def early_click(self, board, frame):
++        # Limit the early turn to an ordinary, clue-forced reveal. Leave endgame
++        # counting, hints, flagging and conflicting evidence to the normal path.
++        if self.flag_total is None or self.balance != self.flag_total - len(self.flags):
++            return "skip", {}
++        safe, mines = forced_squares(board, self.grid.width, self.confirmed_flags)
++        safe_left = board.count(COVERED) - self.flag_total
++        if not safe or len(safe) > safe_left or len(mines) > self.flag_total:
++            return "skip", {}
++        return self.click(min(safe), frame)
++
+     def decide(self, obs, read_number):
++        due, self.reveal_due = self.reveal_due, None
+         if np is None or not obs.image:
+             return "skip", {}
+         if self.sent_frame is not None:
+@@ -632,7 +684,7 @@
+             if (receipt.get("tool") != "click" or not isinstance(applied, int)
+                     or not self.sent_frame < applied <= obs.frame):
+                 return "skip", {}
+-            self.sent_frame = None
++            sent, self.sent_frame = self.sent_frame, None
+             if (receipt.get("ok") is not True or receipt.get("error")
+                     or receipt.get("dropped") or receipt.get("replaced")):
+                 if self.mark_board is not None:
+@@ -644,6 +696,8 @@
+                     self.opened = False
+                 self.pending = self.stable = self.last_jpeg = None
+                 return "skip", {}
++            if self.reveal_pressed(obs, sent):
++                self.reveal_due = (obs.frame + 4, self.pending)
+         if self.last_jpeg != obs.image or not self.opened:
+             with Image.open(BytesIO(obs.image)) as original:
+                 if original.size != (obs.info["width"], obs.info["height"]):
+@@ -680,7 +734,10 @@
+         board = self.board
+         seen = (board, self.flags, self.help, self.button, self.balance)
+         if self.stable != seen:
+-            self.stable = seen
++            previous, self.stable = self.stable, seen
++            if (due == (obs.frame, self.pending) and seen != self.stalled
++                    and self.isolated_reveal(obs, previous, seen)):
++                return self.early_click(board, obs.frame)
+             return "skip", {}
+         if board is None or UNREAD in board or seen == self.stalled:
+             return "skip", {}
