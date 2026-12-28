@@ -1,0 +1,100 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Moving targets</title>
+<style>
+  body { margin: 0; background: #15191f; }
+  canvas { display: block; touch-action: none; }
+</style>
+<canvas width="640" height="400"></canvas>
+<script>
+"use strict";
+const board = document.querySelector("canvas");
+const paint = board.getContext("2d");
+const radius = 16;
+const duration = 2000;
+const play = {x: 320, y: 212, radius: 68};
+
+// Sample every lane before play so both notebooks get the same seeded course.
+const lanes = Array.from({length: 14}, () => {
+  const sign = Math.random() < .5 ? 1 : -1;
+  const inset = 60 + Math.random() * 290;
+  return {
+    x: sign > 0 ? inset : board.width - inset,
+    y: 130 + Math.random() * 180,
+    dx: sign * (98 + Math.random() * 20),
+    dy: Math.random() * 50 - 25
+  };
+});
+let start = null;
+let target = null;
+const results = [];
+
+function circle(x, y, r, color) {
+  paint.fillStyle = color;
+  paint.beginPath();
+  paint.arc(x, y, r, 0, Math.PI * 2);
+  paint.fill();
+}
+
+function draw() {
+  paint.fillStyle = "#15191f";
+  paint.fillRect(0, 0, board.width, board.height);
+  lanes.forEach((_, i) => {
+    const color = results[i] === undefined ? "#41474e" : results[i] ? "#ffffff" : "#ffcb42";
+    circle(60 + 40 * i, 32, 9, color);
+  });
+  if (target) {
+    circle(640 - target.x, 80, radius, "#29bdde");
+    circle(target.x, 369, radius, "#25ce53");
+    circle(target.x, target.y, radius, "#f32b2b");
+  }
+}
+
+function tick() {
+  const elapsed = performance.now() - start;
+  const index = Math.floor(elapsed / duration);
+  const seconds = (elapsed % duration) / 1000;
+  while (results.length < Math.min(index, lanes.length)) results.push(false);
+  target = null;
+  if (index < lanes.length && results.length === index) {
+    if (seconds >= 1.6) {
+      results.push(false);
+    } else {
+      const lane = lanes[index];
+      target = {x: lane.x + seconds * lane.dx, y: lane.y + seconds * lane.dy};
+    }
+  }
+  draw();
+  if (index < lanes.length) requestAnimationFrame(tick);
+}
+
+board.onpointerdown = event => {
+  if (event.button !== 0) return;
+  const {offsetX: x, offsetY: y} = event;
+  if (start === null) {
+    if (Math.hypot(x - play.x, y - play.y) > play.radius) return;
+    start = performance.now();
+    tick();
+    return;
+  }
+  if (target) {
+    results.push(Math.hypot(x - target.x, y - target.y) <= radius);
+    target = null;
+    draw();
+  }
+};
+
+paint.fillStyle = "#356479";
+paint.fillRect(0, 0, board.width, board.height);
+paint.fillStyle = "#ffffff";
+paint.textAlign = "center";
+paint.font = "bold 34px sans-serif";
+paint.fillText("Moving targets", 320, 88);
+circle(play.x, play.y, play.radius, "#112833");
+paint.fillStyle = "#ffffff";
+paint.beginPath();
+paint.moveTo(300, 176);
+paint.lineTo(360, 212);
+paint.lineTo(300, 248);
+paint.fill();
+</script>

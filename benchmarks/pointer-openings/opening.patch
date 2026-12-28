@@ -1,0 +1,192 @@
+--- a/agent.py
++++ b/agent.py
+@@ -7875,6 +7875,127 @@
+     return None
+
+
++def pointer_gameplay(controls, goal, opening):
++    """Remove only an entire, unambiguous start binding. Leave restrictions intact."""
++    from directed import requested_pair
++    from targeting import requested_color
++
++    clauses = list(re.finditer(r'[^.!?;\n]+', controls))
++    starts = [m for m in clauses if re.search(
++        r'\b(?:start|begin|launch|play|continue|new game)(?:s|ing)?\b', m[0])]
++    if len(starts) != 1 or not opening:
++        return None
++    start = starts[0]
++    clause = start[0].strip()
++    tool, value = opening
++    if tool == 'press_key':
++        if round_binding(clause)[0] != value:
++            return None
++    elif value:
++        label = rf"""(?:click|tap|select) (?:the )?['"]?{re.escape(value)}['"]?"""
++        if not re.fullmatch(label + r'(?: to (?:start|begin|play)(?: the (?:game|round))?)?', clause):
++            return None
++    elif documented_start(clause) != opening:
++        return None
++    gameplay = (controls[:start.start()] + controls[start.end():]).strip(' .!?;\n')
++    if requested_pair(gameplay, goal, COLOR_NAME) or requested_color(gameplay, goal, COLOR_NAME):
++        return gameplay
++    return None
++
++
++def opening_point(obs, image, label):
++    if label is None:
++        point = pictured_play_symbol(image)
++    else:
++        point = locate_game_label(game_thumbnail(obs.image, 512), label)
++    if point is None:
++        return None
++    x, y = point
++    return {
++        'x': min(obs.info['width'] - 1, round(x * obs.info['width'])),
++        'y': min(obs.info['height'] - 1, round(y * obs.info['height'])),
++    }
++
++
++class PointerOpening:
++    """Own a single start until both the organizer and the playfield confirm it."""
++    def __init__(self, gameplay):
++        self.controls = gameplay
++        self.title = None
++        self.pending = None
++        self.applied = None
++        self.playing = False
++        self.attempts = 0
++        self.next_try = 0
++        self.last_frame = -1
++
++    def advance(self, obs, opening, guarded, drag):
++        skip = 'skip', {}
++        frame, fps, grid = obs.frame, obs.info.get('fps'), obs.info.get('grid_frames')
++        if (not self.controls or type(frame) is not int or frame <= self.last_frame
++                or type(fps) is not int or fps <= 0 or type(grid) is not int or grid <= 0):
++            return skip
++        self.last_frame = frame
++        tool, value = opening
++        if self.pending is not None:
++            if frame < self.pending or not merge_receipt(obs, tool):
++                self.controls = None
++                return skip
++            self.applied = frame
++            self.pending = None
++        if (obs.held.get('buttons') or obs.held.get('keys') or obs.program_left_s > 0
++                or any(step.get('buttons') for step in obs.program)):
++            return skip
++        if (not obs.frames or not obs.image or obs.frames[-1][1] != obs.image
++                or round(obs.frames[-1][0] * fps) != frame):
++            return skip
++        try:
++            image = game_thumbnail(obs.image, 256)
++            return self.observe(obs, image, tool, value, guarded, drag)
++        except (OSError, ValueError, Image.DecompressionBombError):
++            return skip
++
++    def observe(self, obs, image, tool, value, guarded, drag):
++        skip = 'skip', {}
++        frame, fps = obs.frame, obs.info['fps']
++        scene = round_scene(image)
++        stamp = game_stamp(scene)
++        if self.title is None:
++            self.title = stamp
++            if guarded:
++                self.next_try = frame + round(.8 * fps)
++                earlier = round_scene(game_thumbnail(obs.frames[0][1], 256))
++                if round_scene_changed(earlier, scene):
++                    self.controls = None
++                    return skip
++        change = stamp_change(self.title, stamp)
++        if guarded and self.applied is None and change >= 2:
++            self.controls = None
++            return skip
++        if self.playing and change < 2:
++            self.applied = None
++            self.playing = False
++            self.attempts = 0
++            drag.attempt = None
++            self.next_try = frame + round(.8 * fps) if guarded else frame
++        if change >= 4.5 and self.applied is not None and frame > self.applied:
++            if not self.playing and tool == 'click' and opening_point(obs, image, value):
++                return skip
++            self.playing = True
++            return None
++        if self.playing or change >= 2 or frame < self.next_try or self.attempts >= 2:
++            return skip
++        params = opening_point(obs, image, value) if tool == 'click' else {'key': value}
++        if params is None:
++            if not self.attempts:
++                self.title = None
++            return skip
++        self.pending = frame + obs.info['grid_frames']
++        self.next_try = frame + round(1.6 * fps)
++        self.attempts += 1
++        return tool, params
++
++
+ class UnfamiliarGame:
+     def __init__(self):
+         from directed import DirectedDrag
+@@ -8005,6 +8126,15 @@
+         else:
+             self.thrust_key = thrust_key(controls, goal)
+             self.flight_retry = flight_retry_key(controls) if self.thrust_key else None
++        self.pointer_start = None
++        self.drag.attempt = None
++        instruction = goal + " " + controls
++        possible_start = re.search(
++            r"\b(?:start|begin|launch)(?:s|ing)?\b|\b(?:click|press|tap)\b[^.!?;\n]*\bto play\b", controls)
++        if (re.search(r'\b(?:drag|hold|click|hit|shoot|pop|select|tap|catch|place|move|pull)\b', instruction)
++                and re.search(COLOR_NAME, instruction)
++                and (self.opening or possible_start)):
++            self.pointer_start = PointerOpening(pointer_gameplay(controls, goal, self.opening))
+         self.jump_key = runner_key(controls, goal)
+         self.colors = color_instructions(goal)
+         self.reset_navigation()
+@@ -8078,21 +8208,11 @@
+         self.next_look = now + 0.75
+         tool, value = self.opening
+         if tool == 'click':
+-            if value is None:
+-                if self.attempt is not None:
+-                    return None
+-                point = pictured_play_symbol(image)
+-            else:
+-                point = locate_game_label(game_thumbnail(obs.image, 512), value)
+-            if point is None:
+-                # A game can hand over the first observation after the opening menu.
+-                # Continue looking for the label while allowing documented movement.
++            if value is None and self.attempt is not None:
+                 return None
+-            x, y = point
+-            params = {
+-                'x': min(obs.info['width'] - 1, round(x * obs.info['width'])),
+-                'y': min(obs.info['height'] - 1, round(y * obs.info['height'])),
+-            }
++            params = opening_point(obs, image, value)
++            if params is None:
++                return None
+         else:
+             params = {'key': value}
+         self.attempt = now
+@@ -8189,8 +8309,18 @@
+                 if opening is not None:
+                     return opening
+             return self.paddle.decide(obs, game_thumbnail, component_boxes)
+-        if not self.opening and not self.keys and not self.puzzle and not self.runner and not self.ordered and not self.flood and not self.group_game and not self.toggles:
++        if ((self.pointer_start or not self.opening) and not self.keys and not self.puzzle
++                and not self.runner and not self.ordered and not self.flood and not self.group_game and not self.toggles):
+             from targeting import target_action
++            if self.pointer_start:
++                from copy import copy
++                start = self.pointer_start
++                response = start.advance(obs, self.opening, self.guarded_start, self.drag)
++                if response is not None:
++                    return response
++                obs = copy(obs)
++                obs.info = dict(obs.info, controls=start.controls)
++                obs.frames = [(t, jpeg) for t, jpeg in obs.frames if round(t * obs.info['fps']) > start.applied]
+             gesture = self.drag.decide(obs, COLOR_NAME, hue_mask, component_boxes)
+             if gesture is not None:
+                 return gesture

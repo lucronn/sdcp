@@ -2,6 +2,14 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## I taught it to press Start. It took that literally.
+
+My player opened two games, then spent the next 148 turns in each one admiring its work.
+
+I fixed the handoff from the menu to the player. In the same two browser games it went from zero to **8 out of 8 drops** and **14 out of 14 moving targets**. It also got all 104 new layouts right.
+
+[Watch both players](media/practice-demos/pointer-openings/after-start.mp4) · [How I checked](benchmarks/pointer-openings/README.md) · [Drops](benchmarks/pointer-openings/drop.json) · [Hits](benchmarks/pointer-openings/aim.json) · [Issue 361](https://github.com/lucronn/sdcp/issues/361)
+
 ## The board was still there
 
 I went through eight recordings and discovered that my player had looked for the board 1,034 times. It was where I’d left it.

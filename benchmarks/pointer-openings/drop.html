@@ -1,0 +1,100 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Ball placement</title>
+<style>
+  body { margin: 0; background: #15191f; }
+  canvas { display: block; touch-action: none; }
+</style>
+<canvas width="640" height="400" aria-label="Drag the red ball onto the blue square"></canvas>
+<script>
+"use strict";
+const board = document.querySelector("canvas");
+const paint = board.getContext("2d");
+const positions = [
+  [80, 130], [240, 106], [400, 152], [560, 110],
+  [104, 306], [272, 264], [392, 320], [544, 286]
+];
+// The organizer seeds Math.random. Each position serves as the source and
+// as the destination exactly once, in a different round.
+for (let i = positions.length - 1; i > 0; i--) {
+  const j = Math.floor(Math.random() * (i + 1));
+  [positions[i], positions[j]] = [positions[j], positions[i]];
+}
+let started = false;
+let placed = 0;
+let carrying = false;
+let settled = false;
+let ball = positions[0];
+
+function circle([x, y], radius, color) {
+  paint.fillStyle = color;
+  paint.beginPath();
+  paint.arc(x, y, radius, 0, Math.PI * 2);
+  paint.fill();
+}
+
+function draw() {
+  paint.fillStyle = "#15191f";
+  paint.fillRect(0, 0, board.width, board.height);
+  positions.forEach((point, i) => {
+    circle([180 + i * 40, 32], 9, i < placed ? "#ffffff" : "#41474e");
+    if (i === 0) return;
+    if (i % 2 === 0) {
+      circle(point, 23, "#ffdc29");
+    } else {
+      paint.fillStyle = i === 3 ? "#235aff" : "#2ac567";
+      paint.fillRect(point[0] - 36, point[1] - 36, 72, 72);
+    }
+  });
+  circle(ball, 23, "#f32b2b");
+}
+
+board.onpointerdown = event => {
+  if (!started || settled || event.button !== 0 || carrying) return;
+  if (Math.hypot(event.offsetX - ball[0], event.offsetY - ball[1]) > 23) return;
+  carrying = true;
+  board.setPointerCapture(event.pointerId);
+};
+board.onpointermove = event => {
+  if (!carrying) return;
+  ball = [event.offsetX, event.offsetY];
+  draw();
+};
+board.onlostpointercapture = () => {
+  if (!carrying) return;
+  carrying = false;
+  ball = positions[0];
+  draw();
+};
+board.onpointerup = event => {
+  if (!carrying || event.button !== 0) return;
+  carrying = false;
+  const [x, y] = positions[3];
+  settled = Math.abs(event.offsetX - x) < 36 && Math.abs(event.offsetY - y) < 36;
+  ball = settled ? positions[3] : positions[0];
+  if (settled) placed++;
+  draw();
+  if (settled && placed < positions.length) {
+    setTimeout(() => {
+      positions.push(positions.shift());
+      ball = positions[0];
+      settled = false;
+      draw();
+    }, 600);
+  }
+};
+paint.fillStyle = "#356479";
+paint.fillRect(0, 0, board.width, board.height);
+paint.textAlign = "center";
+paint.fillStyle = "#ffffff";
+paint.font = "bold 38px sans-serif";
+paint.fillText("Ball placement", 320, 172);
+paint.font = "24px sans-serif";
+paint.fillText("Press Space to start", 320, 232);
+window.addEventListener("keydown", event => {
+  if (event.code !== "Space" || started) return;
+  event.preventDefault();
+  started = true;
+  draw();
+});
+</script>
