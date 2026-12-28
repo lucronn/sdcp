@@ -1,0 +1,92 @@
+{
+  "scope": "Freedoom Phase 2 in offline Chromium, isolated development VM. Two sequential runs. The supervised run holds three startup stubs open. A separate observer counts changes to the same 128 \u00d7 128 patch. No gameplay inputs.",
+  "source_sha256": "f9007fdf67197acbf1f25763cd5ea3363c817d5ff3251dc9b443c0ea696bd17f",
+  "source_bundle_sha256": "2ad05b07a6395b2e63a3e67bb2ebff2c64c34e26accb100911542bcd50178699",
+  "browser_probe_sha256": "89d7b162b79beb3a9c05fa62b45729649b06c04bc9f79bd926354b0f955385f5",
+  "timestamp_ns_utc": 1798479462864537837,
+  "browser": "Chromium 156.0.8078.79 built on Debian GNU/Linux forky/sid",
+  "development_package_sha256": "aafa14920945d8909c0dfebf7358473531804a97f5580f851b339bcc74a40f27",
+  "profile": {
+    "state_directory": "game",
+    "architecture": "x86_64",
+    "accelerator": "kvm",
+    "graphics": "virtio-2d",
+    "cpus": 4,
+    "memory_mib": 2048,
+    "network": "isolated",
+    "display": {
+      "width": 1280,
+      "height": 720,
+      "refresh_millihz": 60000,
+      "scale": 1,
+      "renderer": "pixman"
+    }
+  },
+  "tests_passed": 63,
+  "native_load_tests": {
+    "both": {
+      "patch_changes": 2020,
+      "min_distinct_fps": 33.667,
+      "skipped_fronts": 0,
+      "bytes_during": 0
+    },
+    "idle": {
+      "patch_changes": 2019,
+      "min_distinct_fps": 33.65,
+      "skipped_fronts": 0,
+      "bytes_during": 0
+    },
+    "perception": {
+      "patch_changes": 2020,
+      "min_distinct_fps": 33.667,
+      "skipped_fronts": 0,
+      "bytes_during": 0
+    },
+    "timer": {
+      "patch_changes": 2020,
+      "min_distinct_fps": 33.667,
+      "skipped_fronts": 0,
+      "bytes_during": 0
+    }
+  },
+  "native_samples_sha256": "afeb36c096450f7a6216886b2134296b46e7e9ec553227ae030dd000cb9565c7",
+  "messaging_test": {
+    "published": 3600,
+    "latest_reads": 360,
+    "superseded": 3240,
+    "overlapping_reads": 0,
+    "rss_initial_kib": 46832,
+    "rss_max_kib": 46832,
+    "wire_evidence_sha256": "a14ba06c84323f523ba7d7bf64b554553dcf66fde66aea5bedf84a74bcd08ee8"
+  },
+  "handoffs_checked": 2,
+  "supervisor_cases_checked": 5,
+  "field_xywh": [
+    416,
+    224,
+    128,
+    128
+  ],
+  "browser_alone": {
+    "window_seconds": 60,
+    "changes": 2032,
+    "changes_per_second": 33.86666666666667,
+    "reached_30": true
+  },
+  "with_three_stubs": {
+    "handoff_upper_ms": 1800.874536,
+    "input_events": 0,
+    "text_only_calls": 1,
+    "heartbeats": 279,
+    "window_seconds": 60.035799237,
+    "presentations": 2090,
+    "changes": 2024,
+    "changes_per_second": 33.71321820852201,
+    "eyes_stub_vcpu": 0.0004997010402108554,
+    "reached_30": true,
+    "samples_sha256": "1ead3fa939814b81ce5a394987d2ca8390831fccb479a60a0606fa752e2aa179"
+  },
+  "services_stable": true,
+  "guest_stopped": true,
+  "private_report_sha256": "9f6dd36d4ac2115ce3201d3d250d567858317d587923c5fb3f28fa565d2c28a0"
+}

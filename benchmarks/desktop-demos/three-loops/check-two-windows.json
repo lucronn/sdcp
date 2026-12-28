@@ -1,0 +1,491 @@
+{
+  "scope": "Controlled two-window fixture on the isolated Linux desktop. Two explicit 32 by 32 crops per trial followed by 12 questions. Four independently restored trials per method. No model calls or game inputs.",
+  "question": "Do both patches currently match the two reference readings? Which presentation first showed both at once?",
+  "methods": {
+    "history": "Recheck the current held presentation against the local record of changes to both requested fields. A held image may predate the check by up to 50 ms.",
+    "paced_history": "Use the same history but wait for a fresh presentation.",
+    "recapture": "Request two fresh crops concurrently and compare only a common presentation.",
+    "latest": "Use the two previously delivered values without checking whether they still match."
+  },
+  "referee": "All 16 trials regraded from separately recorded composed pixels. One setup with four states, each queried three times per trial. Report unknown for a covered patch.",
+  "timing": "Follow-up timing begins after setup and the fixture input. The median and nearest-rank p95 include 48 calls per method. The total adds two initial readings to 12 checks per trial and excludes waits between them. History keeps a local record and uses CPU between checks.",
+  "source_sha256": "f9007fdf67197acbf1f25763cd5ea3363c817d5ff3251dc9b443c0ea696bd17f",
+  "phase_5_sha256": "1dd32f63b325a5c0692777be49542cbca494e8e8721d3fe10c15112346848d8d",
+  "private_trials_sha256": "a863a816d1146046934174ff57df1662986eece41d17f55a1b41a3a4e208a513",
+  "time_from_observation_to_history_check_ms": {
+    "median": 4.3958,
+    "max": 17.0864
+  },
+  "question_order": [
+    "changed before second reading",
+    "changed before second reading",
+    "changed before second reading",
+    "returned",
+    "returned",
+    "returned",
+    "covered",
+    "covered",
+    "covered",
+    "uncovered",
+    "uncovered",
+    "uncovered"
+  ],
+  "methods_measured": {
+    "history": {
+      "questions": 48,
+      "counts": {
+        "current_correct": 36,
+        "common_witness": 48,
+        "earliest_correct": 48,
+        "current_unknown": 12
+      },
+      "per_run_median_ns": [
+        376295.5,
+        524128.0,
+        343203.5,
+        314449.5
+      ],
+      "median_of_run_medians_ns": 359749.5,
+      "held_rechecks": 48,
+      "followup_png_bytes": 0,
+      "followup_control_wire_bytes": 39216,
+      "followup_shm_bytes": 0,
+      "source_png_bytes": 944,
+      "compositor_cpu_during_queries_ns": 7052684,
+      "controller_cpu_during_queries_ns": 13269588,
+      "maximum_requested_history_bytes": 73704,
+      "median_initial_pair_ms": 5.9471,
+      "median_ms": 0.3649,
+      "p95_ms": 0.7976,
+      "max_ms": 0.9901,
+      "median_total_reads_per_run_ms": 10.4905,
+      "followup_crops": 0
+    },
+    "paced_history": {
+      "questions": 48,
+      "counts": {
+        "current_correct": 36,
+        "common_witness": 48,
+        "earliest_correct": 48,
+        "current_unknown": 12
+      },
+      "per_run_median_ns": [
+        18229081.0,
+        18574835.0,
+        18687555.0,
+        18576477.0
+      ],
+      "median_of_run_medians_ns": 18575656.0,
+      "held_rechecks": 0,
+      "followup_png_bytes": 0,
+      "followup_control_wire_bytes": 39216,
+      "followup_shm_bytes": 0,
+      "source_png_bytes": 944,
+      "compositor_cpu_during_queries_ns": 12453755,
+      "controller_cpu_during_queries_ns": 51931407,
+      "maximum_requested_history_bytes": 73704,
+      "median_initial_pair_ms": 6.7333,
+      "median_ms": 18.601,
+      "p95_ms": 19.7959,
+      "max_ms": 20.0929,
+      "median_total_reads_per_run_ms": 230.2873,
+      "followup_crops": 0
+    },
+    "latest": {
+      "questions": 48,
+      "counts": {
+        "current_wrong": 24,
+        "current_correct": 24
+      },
+      "per_run_median_ns": [
+        8566.0,
+        7258.5,
+        8361.0,
+        8235.0
+      ],
+      "median_of_run_medians_ns": 8298.0,
+      "held_rechecks": 0,
+      "followup_png_bytes": 0,
+      "followup_control_wire_bytes": 0,
+      "followup_shm_bytes": 0,
+      "source_png_bytes": 944,
+      "compositor_cpu_during_queries_ns": 0,
+      "controller_cpu_during_queries_ns": 367109,
+      "maximum_requested_history_bytes": 0,
+      "median_initial_pair_ms": 5.9211,
+      "median_ms": 0.0082,
+      "p95_ms": 0.0143,
+      "max_ms": 0.0224,
+      "median_total_reads_per_run_ms": 6.0308,
+      "followup_crops": 0
+    },
+    "recapture": {
+      "questions": 48,
+      "counts": {
+        "current_correct": 36,
+        "common_witness": 36,
+        "earliest_correct": 0,
+        "current_unknown": 12
+      },
+      "per_run_median_ns": [
+        3198021.5,
+        3943945.0,
+        3216782.0,
+        2844563.5
+      ],
+      "median_of_run_medians_ns": 3207401.75,
+      "held_rechecks": 0,
+      "followup_png_bytes": 11100,
+      "followup_control_wire_bytes": 100992,
+      "followup_shm_bytes": 393216,
+      "source_png_bytes": 944,
+      "compositor_cpu_during_queries_ns": 36745350,
+      "controller_cpu_during_queries_ns": 355672701,
+      "maximum_requested_history_bytes": 0,
+      "median_initial_pair_ms": 5.7662,
+      "median_ms": 3.2049,
+      "p95_ms": 5.8432,
+      "max_ms": 123.5903,
+      "median_total_reads_per_run_ms": 46.9703,
+      "followup_crops": 96
+    }
+  },
+  "trial_order": [
+    {
+      "arm": "history",
+      "initial_pair_ns": 6255560,
+      "followups_ns": [
+        481113,
+        437620,
+        387286,
+        365305,
+        287760,
+        468680,
+        329136,
+        263264,
+        314079,
+        450385,
+        443973,
+        341291
+      ],
+      "local_record_cpu_ns": 260887,
+      "followup_crops": 0,
+      "independent_frames": 13
+    },
+    {
+      "arm": "paced_history",
+      "initial_pair_ns": 5733532,
+      "followups_ns": [
+        16995518,
+        16409700,
+        18794371,
+        19286814,
+        18144762,
+        18162586,
+        19305439,
+        18835586,
+        18164069,
+        20092906,
+        18017444,
+        18294093
+      ],
+      "local_record_cpu_ns": 249415,
+      "followup_crops": 0,
+      "independent_frames": 13
+    },
+    {
+      "arm": "latest",
+      "initial_pair_ns": 10054002,
+      "followups_ns": [
+        9598,
+        7674,
+        8105,
+        12263,
+        6472,
+        6663,
+        11231,
+        6472,
+        6453,
+        10579,
+        9027,
+        14277
+      ],
+      "local_record_cpu_ns": 0,
+      "followup_crops": 0,
+      "independent_frames": 13
+    },
+    {
+      "arm": "recapture",
+      "initial_pair_ns": 5176255,
+      "followups_ns": [
+        3616803,
+        3981856,
+        3033989,
+        3180894,
+        2538220,
+        2608732,
+        3606522,
+        3215149,
+        3291722,
+        3820784,
+        3097507,
+        2855334
+      ],
+      "local_record_cpu_ns": 0,
+      "followup_crops": 24,
+      "independent_frames": 13
+    },
+    {
+      "arm": "paced_history",
+      "initial_pair_ns": 29798515,
+      "followups_ns": [
+        15229497,
+        18780766,
+        17761534,
+        19714427,
+        18667624,
+        18267393,
+        19356384,
+        18180601,
+        19051484,
+        19524230,
+        18482046,
+        17840492
+      ],
+      "local_record_cpu_ns": 235210,
+      "followup_crops": 0,
+      "independent_frames": 13
+    },
+    {
+      "arm": "recapture",
+      "initial_pair_ns": 5137945,
+      "followups_ns": [
+        3746534,
+        89680548,
+        123590323,
+        5838147,
+        5472412,
+        4458851,
+        3958653,
+        3929237,
+        3080206,
+        3331137,
+        2911529,
+        2749706
+      ],
+      "local_record_cpu_ns": 0,
+      "followup_crops": 24,
+      "independent_frames": 13
+    },
+    {
+      "arm": "history",
+      "initial_pair_ns": 9577520,
+      "followups_ns": [
+        918102,
+        604504,
+        324528,
+        797626,
+        990097,
+        748763,
+        482165,
+        355166,
+        450644,
+        564739,
+        380804,
+        483517
+      ],
+      "local_record_cpu_ns": 303984,
+      "followup_crops": 0,
+      "independent_frames": 13
+    },
+    {
+      "arm": "latest",
+      "initial_pair_ns": 6343856,
+      "followups_ns": [
+        22372,
+        8827,
+        6512,
+        11061,
+        6782,
+        6161,
+        10930,
+        7234,
+        6332,
+        13445,
+        7084,
+        7283
+      ],
+      "local_record_cpu_ns": 0,
+      "followup_crops": 0,
+      "independent_frames": 13
+    },
+    {
+      "arm": "recapture",
+      "initial_pair_ns": 7377633,
+      "followups_ns": [
+        5843205,
+        3921833,
+        4372518,
+        3427868,
+        2994866,
+        3006327,
+        3238974,
+        3194590,
+        3116023,
+        3447334,
+        3103109,
+        2872506
+      ],
+      "local_record_cpu_ns": 0,
+      "followup_crops": 24,
+      "independent_frames": 13
+    },
+    {
+      "arm": "latest",
+      "initial_pair_ns": 5498421,
+      "followups_ns": [
+        9057,
+        8746,
+        8396,
+        10740,
+        6612,
+        6252,
+        14327,
+        8326,
+        7865,
+        10349,
+        8166,
+        6452
+      ],
+      "local_record_cpu_ns": 0,
+      "followup_crops": 0,
+      "independent_frames": 14
+    },
+    {
+      "arm": "paced_history",
+      "initial_pair_ns": 7733120,
+      "followups_ns": [
+        16514907,
+        18746640,
+        18795012,
+        19496407,
+        18536728,
+        18628470,
+        19602236,
+        17834511,
+        18985029,
+        19497829,
+        18596189,
+        18092215
+      ],
+      "local_record_cpu_ns": 237035,
+      "followup_crops": 0,
+      "independent_frames": 13
+    },
+    {
+      "arm": "history",
+      "initial_pair_ns": 5638563,
+      "followups_ns": [
+        398066,
+        311063,
+        340068,
+        565050,
+        285685,
+        336560,
+        381405,
+        346339,
+        438994,
+        476803,
+        317516,
+        319458
+      ],
+      "local_record_cpu_ns": 180606,
+      "followup_crops": 0,
+      "independent_frames": 13
+    },
+    {
+      "arm": "latest",
+      "initial_pair_ns": 4916980,
+      "followups_ns": [
+        10760,
+        7604,
+        7994,
+        11332,
+        6572,
+        6291,
+        10278,
+        8476,
+        13155,
+        10399,
+        7534,
+        6692
+      ],
+      "local_record_cpu_ns": 0,
+      "followup_crops": 0,
+      "independent_frames": 13
+    },
+    {
+      "arm": "history",
+      "initial_pair_ns": 4794890,
+      "followups_ns": [
+        348844,
+        279764,
+        364453,
+        384381,
+        331732,
+        310132,
+        315622,
+        288341,
+        277750,
+        394910,
+        286117,
+        313277
+      ],
+      "local_record_cpu_ns": 185853,
+      "followup_crops": 0,
+      "independent_frames": 13
+    },
+    {
+      "arm": "recapture",
+      "initial_pair_ns": 6356099,
+      "followups_ns": [
+        3513579,
+        3513017,
+        2945963,
+        3424631,
+        2924745,
+        2664145,
+        2856746,
+        2654067,
+        2690735,
+        2832381,
+        2422733,
+        2794421
+      ],
+      "local_record_cpu_ns": 0,
+      "followup_crops": 24,
+      "independent_frames": 13
+    },
+    {
+      "arm": "paced_history",
+      "initial_pair_ns": 5670012,
+      "followups_ns": [
+        17123037,
+        18605908,
+        18547046,
+        19801329,
+        18229883,
+        18194577,
+        19795899,
+        18747122,
+        18389812,
+        19464467,
+        17967200,
+        18978979
+      ],
+      "local_record_cpu_ns": 288879,
+      "followup_crops": 0,
+      "independent_frames": 13
+    }
+  ]
+}

@@ -2,6 +2,26 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Did both windows still match?
+
+I took a 32 × 32 pixel sample from each of two windows. One window changed between readings. I brought it back, covered part of it, then uncovered it. I tested four ways to check whether both samples still matched the screen, 48 checks each.
+
+Reusing the two old samples was quick. It was also wrong **24 times**.
+
+Taking two fresh samples each time took **3.20 ms** at the median. Checking SDCP’s local record of the two areas took **0.36 ms**, with zero additional image requests. Both got the 36 visible cases right and reported “unknown” for the 12 covered ones. SDCP also found the first frame where both images appeared together in all 48 checks.
+
+These timings start after the first two samples. SDCP checked the image already on display. Waiting for a fresh frame took 18.60 ms at the median. I verified all four methods against a separate recording of the test desktop.
+
+[All 192 checks and timings](benchmarks/desktop-demos/three-loops/check-two-windows.json)
+
+## The compressed game package in the VM
+
+I ran the 13.42 MB package in offline Chromium. The same patch of Freedoom changed **33.87 times a second** by itself and **33.71** with the three startup processes open. Both cleared 30. I counted for a minute each. The player sent zero game inputs.
+
+All 63 tests passed inside the VM. In a separate messaging test, a writer sent 3,600 updates and a slower reader checked 360 times. It got the newest update every time. The other 3,240 went straight into retirement.
+
+[VM measurements](benchmarks/desktop-demos/three-loops/compressed-browser.json) · [Package timings](benchmarks/desktop-demos/three-loops/package-delivery.json) · [Issue 350](https://github.com/lucronn/sdcp/issues/350)
+
 ## One frame too many
 
 For the game VM, I set the cutoff at **1,800 visible changes in a minute**. In a test with 1,799, I hid the last frame of warm-up. Both counters gave me 1,800. Apparently the easiest way to make the cutoff was to look away.
