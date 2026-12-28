@@ -2,6 +2,16 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## I got the player past turn two
+
+It pressed Space. The game said that worked. My player crashed trying to read the good news.
+
+Two controllers depended on a file I’d left on my laptop. I added five lines to the notebook and a check for missing files.
+
+The player solved the rings in **10.9 seconds** and picked **24 correct tiles with zero mistakes**. I downloaded the new player from Kaggle and replayed both games. All 298 decisions matched.
+
+[How I tested it](benchmarks/notebook-receipts/README.md) · [The crashes](benchmarks/notebook-receipts/same-failure.json) · [Live results](benchmarks/notebook-receipts/scored.json) · [Download check](benchmarks/notebook-receipts/download.json) · [Issue 366](https://github.com/lucronn/sdcp/issues/366)
+
 ## I checked whether the snake would fit
 
 The snake was 85 squares long. Straight ahead there was room for 48. It kept going.
