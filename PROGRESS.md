@@ -2,6 +2,16 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## I rearranged a sentence and lost the Start button
+
+“Click Hard Mode to start” worked. “Start by clicking Hard Mode” got me 30 seconds of staring at the menu. The button was still there.
+
+I changed how the player links actions to keys, mouse buttons and menu labels. A separate writer described the controls six ways for each of eight games. The earlier player repeated **2 of 48** openings. The new one repeated **44**.
+
+I played four of the misses out in the browser. It finished **eight rounds** on Hard Mode, flew through five gates in one flight, made eight confirmed drops and hit 14 moving targets.
+
+[Watch the four comparisons](media/practice-demos/rewritten-controls/controls.mp4) · [48 openings](benchmarks/rewritten-controls/transfer.json) · [Game results](benchmarks/rewritten-controls/comparison.json) · [How I checked](benchmarks/rewritten-controls/README.md) · [Kaggle download](benchmarks/rewritten-controls/download.json) · [Issue 374](https://github.com/lucronn/sdcp/issues/374)
+
 ## My player needed a thesaurus
 
 I changed “push” to “give a crate a shove” and a few other words. My warehouse player finished with zero crates parked. I fixed how it reads the instructions. Same puzzle, all seven parked in **7.4 seconds**.

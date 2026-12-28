@@ -1,0 +1,286 @@
+--- a/agent.py
++++ b/agent.py
+@@ -6485,12 +6485,90 @@
+         }
+ 
+ 
++def shared_action_key(controls, action):
++    """Resolve a single button that starts play and also performs an impulse."""
++    words = re.sub(r"\b(\w+)['’]s\b", r"\1 is", controls)
++    if re.search(r"\b(?:not|never|unless|avoid|instead|except|hold|holding|pause|automatic\w*|"
++                 r"mouse|click|arrow\w*|enter|return|shift|ctrl|escape|tab|[b-z0-9])\b|n't\b|\|", words):
++        return False
++    key = r"\bspace(?:[ -]?bar)?\b"
++    launch = r"\b(?:start(?:s|ing)?|begin(?:s|ning)?|launch(?:es)?|play|take[ -]?off|get(?:s you)? (?:started|going|airborne))\b"
++    motion = r"\b(?:" + action + r")(?:s|ped|ping|ing)?\b"
++    if not all(re.search(pattern, words) for pattern in (key, launch, motion)):
++        return False
++    # An omitted repeated key must refer to the one named by this instruction.
++    for clause in re.split(r"[.!?;\n]", words):
++        if not re.search(launch, clause) and not re.search(motion, clause):
++            continue
++        if not re.search(key, clause) and not re.search(r"\b(?:it|again|each press|same (?:button|key))\b", clause):
++            return False
++    return True
++
++
++def mode_for_pattern(controls):
++    """Bind the requested printed menu label separately from later pad clicks."""
++    words = re.sub(r"""['"“”‘’]""", "", controls)
++    if re.search(r"\b(?:right|middle|double|disabled|automatic\w*|press|instead|reverse|avoid)\b", words):
++        return None
++    modes = re.findall(r"\b([a-z]+ mode)\b", words)
++    if len(modes) != 1 or not re.search(r"\b(?:click|tap|select|choose|pick)\w*\b", words):
++        return None
++    if not re.search(r"\b(?:pads?|panels?|colou?rs?|buttons?|squares?)\b", words):
++        return None
++    mode = re.escape(modes[0])
++    choose = r"(?:click(?:ing)?|tap(?:ping)?|select(?:ing)?|choos(?:e|ing)|pick(?:ing)?)"
++    if re.search(r"\b" + choose + r"(?: on)? (?:the )?" + mode + r"\b", words):
++        return modes[0]
++    if re.search(mode + r"(?: button)?\s*[:,-]?\s*(?:(?:is )?(?:clicked|selected|first\b)|by " + choose + r" it\b)", words):
++        return modes[0]
++    return None
++
++
++def pointer_bindings(controls, goal):
++    """Read the opening gesture and the later mouse action as distinct bindings."""
++    from directed import requested_pair
++    from targeting import requested_color
++
++    if re.search(r"\b(?:not|never|unless|except|instead|right|middle|secondary|double|alternate|"
++                 r"automatic\w*|disabled|cancel\w*|reload\w*|ctrl|shift|hold space|avoid)\b|n['’]t\b", controls):
++        return None
++    start = r"\b(?:start(?:s|ing)?|begin(?:s|ning)?|play|launch(?:es)?|get started)\b"
++    if not re.search(start, controls):
++        return None
++    primary = r"\b(?:left[ -]?(?:mouse[ -]?)?(?:button|click\w*)|primary (?:mouse )?button|lmb)\b"
++    if not re.search(primary, controls):
++        return None
++    if re.search(r"\b(?:drag\w*|hold\w*)\b", controls) and requested_pair("drag", goal, COLOR_NAME):
++        if re.search(r"\b(?:enter|return|arrow\w*|click once|select|toggle|[b-z0-9])\b", controls):
++            return None
++        if not re.search(r"\bspace(?:[ -]?bar)?\b", controls):
++            return None
++        if re.search(r"\b(?:drop\w*|release\w*|let go|drag[- ]and[- ]drop)\b", controls):
++            return ("press_key", "Space"), "drag and drop"
++    if re.search(r"\b(?:shoot\w*|shots?|fires?|firing|hit\w*)\b", controls):
++        if re.search(r"\b(?:space\w*|enter|return|press [a-z]|hold|drag|menu|pause|select|click (?:on )?(?:the )?targets?)\b", controls):
++            return None
++        if not re.search(r"\bclick\w*\b", controls) or not requested_color("left click to shoot", goal, COLOR_NAME):
++            return None
++        if not re.search(r"\b(?:click\w*|press\w*|button)\b[^.;!?]*" + start + "|" + start +
++                         r"[^.;!?]*\b(?:click\w*|press\w*|button)\b", controls):
++            return None
++        return ("click", None), "left click to shoot"
++    return None
++
++
++def automatic_runner(text):
++    return re.search(r'\b(?:auto[- ]?runn?(?:er|ing)?|endless runner|'
++                     r'(?:run\w*|mov\w*|scroll\w*) (?:automatically|on (?:its|their|your) own)|'
++                     r'automatically (?:runs?|moves?|scrolls?))\b', text)
++
++
+ def runner_key(controls, goal):
+     """Find a documented jump key in an automatically scrolling runner."""
+     text = controls + ' ' + goal
+     if direction_keys(controls) or re.search(r'\b(?:hold|press) (?:the )?(?:left|right|[ad])(?: arrow)? to (?:run|move|walk)\b', controls):
+         return None
+-    if not re.search(r'\b(?:auto[- ]?runn?(?:er|ing)?|endless runner|(?:run\w*|mov\w*|scroll\w*) (?:automatically|on (?:its|their|your) own)|automatically (?:runs?|moves?|scrolls?))\b', text):
++    if not automatic_runner(text):
+         return None
+     key = r'(space\s?bar|space|up[- ]arrow|arrow\s?up|w|z|x|j)'
+     jump = r'(?:jump|hop|leap)'
+@@ -7294,6 +7372,8 @@
+ 
+ 
+ def ordered_input(controls):
++    if re.search(r"\b(?:disabled|not|never|cursor|scroll|select|right[- ]click|drag|highlight|cancel)\b|n't\b", controls):
++        return None
+     if re.search(r'\b(?:click|tap)\b[^.;]{0,40}\btile\b', controls) or ordered_line_controls(controls):
+         return 'click'
+     arrows = r'(?:the )?arrow keys?'
+@@ -7301,6 +7381,12 @@
+     if re.search(r'\b' + arrows + r' (?:to )?' + motion, controls) or re.search(
+             r'\b' + motion + r' (?:with|using) ' + arrows + r'\b', controls):
+         return 'arrows'
++    arrows = re.search(r"\b(?:arrow keys?|arrows|directional keys?)\b", controls) or set("↑↓←→") <= set(controls)
++    if (arrows
++            and re.search(r"\b(?:mov|steer|slid|shift|push|shuffl|navigat)\w*\b", controls)
++            and re.search(r"\b(?:tiles?|pieces?|blocks?|numbers?|blank|hole|gap)\b", controls)
++            and not re.search(r"\b(?:enter|mouse|click|tap|wasd|space|menu|rotate)\b", controls)):
++        return "arrows"
+     return None
+ 
+ 
+@@ -7563,9 +7649,10 @@
+ 
+ def ordered_line_controls(controls):
+     """A row or column click must explicitly move all the intervening tiles."""
+-    if 'row' not in controls or 'column' not in controls:
++    aligned = ("row" in controls and "column" in controls) or ("horizontal" in controls and "vertical" in controls)
++    if not aligned:
+         return False
+-    if re.search(r"\b(?:cannot|never|only one|adjacent only|do not|don't)\b", controls):
++    if re.search(r"\b(?:cannot|never|only one|adjacent only|not|don't|right[- ]click|select|highlight|drag|enter|gravity)\b", controls):
+         return False
+     for clause in re.split(r'[.;]', controls):
+         if (re.search(r'\b(?:click|tap)\b', clause)
+@@ -7574,7 +7661,14 @@
+                 and re.search(r'\b(?:moves?|slides?|shifts?) (?:all (?:the )?(?:intervening )?tiles|'
+                               r'every (?:intervening )?tile|as many tiles as necessary)\b', clause)):
+             return True
+-    return False
++    # The consequence of clicking can be described in the next sentence.
++    return all(re.search(pattern, controls) for pattern in (
++        r"\b(?:click|tap)\w*\b", r"\b(?:tiles?|pieces?|blocks?)\b",
++        r"\b(?:empty|open|vacant|free|hole|gap|blank|space)\b",
++        r"\b(?:mov|slid|shift|push)\w*\b",
++        r"\b(?:between|intervening|in[- ]between|whole (?:row|line|column)|"
++        r"entire (?:row|line|column)|all (?:the |of the )?(?:tiles|pieces)|every (?:tile|piece))\b",
++    ))
+ 
+ 
+ @lru_cache(maxsize=2)
+@@ -8168,9 +8262,17 @@
+         if self.rings is not None:
+             return
+         from flap_flight import FlapFlight, flap_key
++        from thrust_flight import gap_flight_goal
+         key = flap_key(controls, goal)
+-        self.flap = FlapFlight(key, controls, round_binding(controls)) if key else None
++        shared_flap = gap_flight_goal(goal) and shared_action_key(controls, "flap")
++        if shared_flap:
++            key = "Space"
++        start = (key, True) if shared_flap else round_binding(controls)
++        self.flap = FlapFlight(key, controls, start) if key else None
+         if self.flap:
++            if shared_flap and re.search(r"\b(?:restart\w*|retry|play again|starts? (?:over|again)|"
++                                         r"try again|another (?:game|round)|new (?:game|round))\b", controls):
++                self.flap.retry = key
+             return
+         self.columns = ColumnGame() if column_rules(controls, goal) else None
+         if self.columns is not None:
+@@ -8203,13 +8305,14 @@
+         if (self.flash is None and "flash" in goal
+                 and re.search(r"\b(?:repeat|copy|reproduce)\b", goal)
+                 and re.search(r"\b(?:growing|lengthening|expanding)\s+(?:sequence|pattern)\b", goal)
+-                and re.search(r"\b(?:click|tap) (?:the )?(?:colou?red )?pads\b", controls)
++                and re.search(r"\b(?:click|tap)\w*\b", controls)
+                 and not re.search(r"\b(?:not|never|random|unless)\b|n't\b", goal + " " + controls)):
+             key, direct = round_binding(controls)
+-            modes = re.findall(r"(?:^|[.!?]\s*)(?:click|tap) (?:the )?([a-z]+(?: [a-z]+)? mode) to (?:start|begin)\s*(?=[.!?]|$)", controls)
+-            if len(modes)==1 and key is None:
+-                self.flash = MenuGrowingPattern(component_boxes, lambda jpeg: pictured_mode_start(jpeg,modes[0]))
+-            elif key and direct and not modes:
++            mode = mode_for_pattern(controls)
++            if mode and key is None:
++                self.flash = MenuGrowingPattern(component_boxes, lambda jpeg: pictured_mode_start(jpeg, mode))
++            elif key and direct and "mode" not in controls and re.search(
++                    r"\b(?:click|tap) (?:the )?(?:colou?red )?pads\b", controls):
+                 self.flash = GrowingPattern(key, component_boxes)
+         if self.flash is not None:
+             return
+@@ -8258,7 +8361,7 @@
+             controls,
+         )
+         self.restart = restart.group(1) if restart else None
+-        from thrust_flight import flight_key_table, flight_retry_key, flight_table_columns, gap_flight_goal, thrust_key
++        from thrust_flight import flight_key_table, flight_retry_key, flight_table_columns, thrust_key
+         if "|" in controls and gap_flight_goal(goal) and any(flight_table_columns(line) for line in controls.splitlines()):
+             table = flight_key_table(controls, goal)
+             self.thrust_key = table.hold if table else None
+@@ -8270,14 +8373,23 @@
+             self.flight_retry = flight_retry_key(controls) if self.thrust_key else None
+         self.pointer_start = None
+         self.drag.attempt = None
++        binding = pointer_bindings(controls, goal)
+         instruction = goal + " " + controls
+         possible_start = re.search(
+             r"\b(?:start|begin|launch)(?:s|ing)?\b|\b(?:click|press|tap)\b[^.!?;\n]*\bto play\b", controls)
+-        if (re.search(r'\b(?:drag|hold|click|hit|shoot|pop|select|tap|catch|place|move|pull)\b', instruction)
++        if binding:
++            self.opening, gameplay = binding
++            self.guarded_start = None
++            self.pointer_start = PointerOpening(gameplay)
++        elif (re.search(r'\b(?:drag|hold|click|hit|shoot|pop|select|tap|catch|place|move|pull)\b', instruction)
+                 and re.search(COLOR_NAME, instruction)
+                 and (self.opening or possible_start)):
+             self.pointer_start = PointerOpening(pointer_gameplay(controls, goal, self.opening))
+         self.jump_key = runner_key(controls, goal)
++        if automatic_runner(goal) and shared_action_key(controls, "jump|hop|leap"):
++            self.jump_key = "Space"
++            self.opening = ("press_key", self.jump_key)
++            self.guarded_start = None
+         self.colors = color_instructions(goal)
+         self.reset_navigation()
+         if self.crates or self.minefield:
+--- a/paddle.py
++++ b/paddle.py
+@@ -469,27 +469,49 @@
+         }
+ 
+ 
++def vertical_pair(clause):
++    """Read one side. The first listed letter normally means up."""
++    clause = re.sub(r"\b(?:paddle|player|side)['’]s\b", "", clause)
++    letters = re.findall(r"\b([a-z])\b", clause)
++    arrows = "arrow" in clause and all(re.search(rf"\b{word}\b", clause) for word in ("up", "down"))
++    if arrows and not letters:
++        return "ArrowUp", "ArrowDown"
++    if arrows or len(letters) != 2 or letters[0] == letters[1]:
++        return None
++    directions = re.findall(r"\b(up|down|rais\w*|lower\w*)\b", clause)
++    if directions and (directions[0] == "down" or directions[0].startswith("lower")):
++        letters.reverse()
++    if not directions and set(letters) != {"w", "s"}:
++        return None
++    return tuple(letters)
++
++
+ def rally_bindings(controls, goal):
+     """Recognize separate control clauses only when asked to operate both ends."""
+     if not (re.search(r"\bboth (?:the )?paddles\b", goal.lower())
+             and re.search(r"\bball\b", goal.lower())):
+         return None
+-    bindings = {}
+-    for clause in re.split(r"[.;\n]", controls.lower()):
+-        sides = re.findall(r"\b(left|right) paddle\b", clause)
+-        if not sides:
+-            continue
+-        if len(sides) != 1 or sides[0] in bindings or re.search(r"\b(?:not|never|opponent)\b", clause):
+-            return {}
+-        arrows = bool(re.search(r"\bup (?:and|/) down arrow", clause))
+-        letters = re.search(r"\b([a-z])\s+(?:and|/)\s+([a-z])\b", clause)
+-        if arrows == bool(letters):
+-            return {}
+-        if letters and not re.search(r"\bup and down\b", clause):
+-            return {}
+-        bindings[sides[0]] = ("ArrowUp", "ArrowDown") if arrows else letters.groups()
+-    keys = [key for pair in bindings.values() for key in pair]
+-    return bindings if len(bindings) == 2 and len(set(keys)) == 4 else {}
++    words = controls.lower().replace("↑", " up arrow ").replace("↓", " down arrow ")
++    words = re.sub(r"\barrow(up|down)\b", r"arrow \1", words)
++    words = re.sub(r"\b(up|down)arrow\b", r"\1 arrow", words)
++    if re.search(r"\b(?:not|never|opponent|automatic\w*|instead|speed|volume|unless|disabled)\b|n['’]t\b", words):
++        return {}
++    sides = list(re.finditer(r"\b(?:left|right)\b", words))
++    if len(sides) != 2 or sides[0][0] == sides[1][0] or "paddle" not in words:
++        return {}
++    # A conjunction can separate the two players or two keys for one player.
++    # Accept a cut only when both sides have a complete, disjoint assignment.
++    pairs = set()
++    for split in re.finditer(r"[,.;\n]|\b(?:and|while|whereas|but)\b", words):
++        if sides[0].end() <= split.start() < sides[1].start():
++            first = vertical_pair(words[:split.start()])
++            second = vertical_pair(words[split.end():])
++            if first and second and len(set(first + second)) == 4:
++                pairs.add((first, second))
++    if len(pairs) != 1:
++        return {}
++    first, second = pairs.pop()
++    return {sides[0][0]: first, sides[1][0]: second}
+ 
+ 
+ @dataclass(frozen=True)

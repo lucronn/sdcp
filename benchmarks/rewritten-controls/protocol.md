@@ -1,0 +1,9 @@
+# What if the same keys are explained a different way?
+
+The notebook from issue 373 repeats all 320 recorded decisions on eight openings. When I rewrote just the controls in development it still matched one of eight. Five times it missed the very first move. I want to see if it can pick up the same controls when someone else writes the instructions.
+
+An independent writer saw the eight original control strings and wrote six alternatives for each. The SHA-256 of the unopened set is `786aeb92b2ffe4904e857b09b39ecfd3bcb854fad35c0710ef60683ea3335fdf`. Freeze both notebooks before reading the alternatives. Keep each original goal, tool list and picture. Replay from a fresh player, validating every response with the organizer. Stop at the first different action or argument. Count all 40 decisions as one complete match. Require 38 of 48, three or more of six in each game, at least twelve recoveries across four games, no previous matches lost and all eight originals. Also require zero new unsupported bindings on 32 or more adverse instructions and all 36 previous objective successes.
+
+Play four matched pairs in the offline browser. Use the first wording in file order that the previous player missed in each game, or the first if it missed none. Alternate the running order. Give each player 30 seconds for eight confirmed drops, 30 seconds for twelve moving targets, 30 seconds for six full rounds on hard memory and 45 seconds for a pictured score of five in one flight on course B. Require three of four targets with at least two recovered from the previous player, full clocks, 1,342 decisions, 5,368 pictures and 1,334 receipts across the eight games.
+
+Check the build, installed tests, 596 decisions and images from the public starters, upload size and private Kaggle return. Keep any failed attempt and require a fresh independent set to judge a subsequent revision. The leaderboard uses other games.
