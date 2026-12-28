@@ -2,6 +2,14 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## I found a battery. Once.
+
+At seven charge, my player walked away from a battery and ran out 2.8 seconds later. I taught it to pick up the battery on its way upstairs. The best score went from **416 to 450**.
+
+I tried seven more layouts. The players made the same **8,393 decisions**. I kept the earlier player.
+
+[The two attempts](benchmarks/battery-exit/comparison.png) · [How I checked](benchmarks/battery-exit/README.md) · [The turn](benchmarks/battery-exit/diagnostic.json) · [Earlier games](benchmarks/battery-exit/opportunities.json) · [Seven comparisons](benchmarks/battery-exit/layouts.json) · [Issue 363](https://github.com/lucronn/sdcp/issues/363)
+
 ## I told it to avoid green. It avoided the game.
 
 I added three words to a game my player could already beat. “Avoid green targets.” It spent the next 30 seconds looking at the Start button.

@@ -1,0 +1,1093 @@
+{
+  "eligible": true,
+  "passed": true,
+  "command": "compare",
+  "auditor_sha256": "6e29abcd0b538d4d155752d1447d5530e66e18231cacf664fe9c0df1a376f172",
+  "helpers_sha256": "44fb0490edf947ad9779bc8d9ffd797b51571062f9266329efb67715af2cae03",
+  "kit_evidence": "The recorder omits kit hashes. Kit verification is separate.",
+  "camera_evidence": "Route checks use the recorder's tile and HUD readings with frame hashes. Opening, peak and depletion checks decode the saved JPEGs.",
+  "coordinates": "Zero-based columns and rows on a 30 by 20 board",
+  "distance_model": "Shortest walks on the pictured board with flowers held still",
+  "control": {
+    "notebook": "aed52b7748489191d4bcdafab4c85e35f71b2f87e7722a3ee3314375e419e84f",
+    "source": "f7736c1069e1a4e307fb4dda07fbaae70a85198516d1834183c108dbefa176cb",
+    "other_cells_sha256": "56d0f40f3adad8f46fcc4ea2e6bbf9cc154d194f89407ef239eca6340ca3433b",
+    "settings": {
+      "date": "2035-12-12",
+      "seed": 1899057164,
+      "salt": "gga-v1",
+      "browser": "148.0.7778.96",
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Version 27.3 (Build 26C5047e))",
+      "game_seconds": 240.0,
+      "wall_allowance": 900.0,
+      "drawn": 4800,
+      "turns": 1199,
+      "receipts": 1198
+    },
+    "opening": {
+      "walls_sha256": "5ac697f7e1b6e2dac62c2295bafe42a87431d6552d3e9213439850a3bf582579",
+      "images": [
+        "376693c0ea2a83493fd3b7ee0631c84f3f3b57f5b77845a783405ebbfcbeca1b",
+        "e6a8fb29e4eb81f511f5edc3b1770de716d688349da83ba8a5a76ac3cedb9d52"
+      ],
+      "frames": [
+        64,
+        68
+      ]
+    },
+    "attempts": [
+      {
+        "opening": {
+          "frame": 64,
+          "seconds": 3.2,
+          "sha256": "376693c0ea2a83493fd3b7ee0631c84f3f3b57f5b77845a783405ebbfcbeca1b",
+          "battery": 50,
+          "nutrients": 1,
+          "floor": 1,
+          "score": 0
+        },
+        "peak": {
+          "frame": 2008,
+          "seconds": 100.4,
+          "sha256": "032a64e8a5b2e5b6f865c8cfee477f66c85385839254c1fad8491e3f29f29af8",
+          "battery": 19,
+          "nutrients": 24,
+          "floor": 16,
+          "score": 384
+        },
+        "depletion": {
+          "frame": 2160,
+          "seconds": 108.0,
+          "sha256": "c0e2d8fb5f1492cbd888b31fdf4d8cd0777d6c1290bd36b266a580fc4fb0c6cb",
+          "battery": 0,
+          "nutrients": 24,
+          "floor": 16,
+          "score": 384
+        },
+        "restart": null,
+        "last_hud": {
+          "frame": 2164,
+          "seconds": 108.2,
+          "sha256": "57e07e955b5546bd1b5e5cbfdd6ca8364a0d5d416b30eb79290acc81d7906a2b",
+          "battery": 0,
+          "nutrients": 24,
+          "floor": 16,
+          "score": 384
+        },
+        "status": "depleted"
+      },
+      {
+        "opening": {
+          "frame": 2220,
+          "seconds": 111.0,
+          "sha256": "f718153936b67018efbd6aa455835a42309285dee2ee8da27e1159fc0e4237c2",
+          "battery": 50,
+          "nutrients": 1,
+          "floor": 1,
+          "score": 0
+        },
+        "peak": {
+          "frame": 4792,
+          "seconds": 239.6,
+          "sha256": "08f5d7366aa1f0430bc93bbf27602973bcaed746236226c8b2e49f245f3a45ae",
+          "battery": 27,
+          "nutrients": 26,
+          "floor": 16,
+          "score": 416
+        },
+        "depletion": null,
+        "restart": {
+          "issued_frame": 2160,
+          "acknowledged_frame": 2164
+        },
+        "last_hud": {
+          "frame": 4796,
+          "seconds": 239.8,
+          "sha256": "902aa57d86082c2b5350607716ee0c747e406cf7aace895c0f1f513c4b0bb9ff",
+          "battery": 27,
+          "nutrients": 26,
+          "floor": 16,
+          "score": 416
+        },
+        "status": "open"
+      }
+    ],
+    "first": 384,
+    "best": 416,
+    "gateway_raw_score": null,
+    "gateway_row_score": 0.0,
+    "sha256": {
+      "practice.json": "ca4ef25cc8c726b9a3cd5eea9b849706e32dc7098db12f1b2354d4b5e96b320d",
+      "turns.jsonl": "8939cf9da783555c14a3deb4c7cb527d9fca3c7135eebd88816ef3a3655464a5",
+      "gga_run_details.json": "ce8ef339e251ec26a82908a237ae243eb61a9666cdb959d37da4d1e2c5c46b30",
+      "submission.parquet": "d4f34188aa3737b0fb170ea2f0b38433dab22e133a8b368d5c2c749d85001656",
+      "best.jpg": "08f5d7366aa1f0430bc93bbf27602973bcaed746236226c8b2e49f245f3a45ae"
+    },
+    "first_death": {
+      "depletion": {
+        "frame": 2160,
+        "seconds": 108.0,
+        "sha256": "c0e2d8fb5f1492cbd888b31fdf4d8cd0777d6c1290bd36b266a580fc4fb0c6cb",
+        "battery": 0,
+        "nutrients": 24,
+        "floor": 16,
+        "score": 384
+      },
+      "last_moves": [
+        {
+          "frame": 2064,
+          "key": "ArrowRight",
+          "player": 288,
+          "battery": 12,
+          "nutrients": 24,
+          "floor": 16,
+          "score": 384
+        },
+        {
+          "frame": 2072,
+          "key": "ArrowRight",
+          "player": 289,
+          "battery": 11,
+          "nutrients": 24,
+          "floor": 16,
+          "score": 384
+        },
+        {
+          "frame": 2080,
+          "key": "ArrowUp",
+          "player": 290,
+          "battery": 10,
+          "nutrients": 24,
+          "floor": 16,
+          "score": 384
+        },
+        {
+          "frame": 2088,
+          "key": "ArrowDown",
+          "player": 260,
+          "battery": 9,
+          "nutrients": 24,
+          "floor": 16,
+          "score": 384
+        },
+        {
+          "frame": 2096,
+          "key": "ArrowRight",
+          "player": 290,
+          "battery": 8,
+          "nutrients": 24,
+          "floor": 16,
+          "score": 384
+        },
+        {
+          "frame": 2104,
+          "key": "ArrowUp",
+          "player": 291,
+          "battery": 7,
+          "nutrients": 24,
+          "floor": 16,
+          "score": 384
+        },
+        {
+          "frame": 2112,
+          "key": "ArrowRight",
+          "player": 261,
+          "battery": 6,
+          "nutrients": 24,
+          "floor": 16,
+          "score": 384
+        },
+        {
+          "frame": 2120,
+          "key": "ArrowRight",
+          "player": 262,
+          "battery": 5,
+          "nutrients": 24,
+          "floor": 16,
+          "score": 384
+        },
+        {
+          "frame": 2128,
+          "key": "ArrowLeft",
+          "player": 262,
+          "battery": 4,
+          "nutrients": 24,
+          "floor": 16,
+          "score": 384
+        },
+        {
+          "frame": 2136,
+          "key": "ArrowLeft",
+          "player": 261,
+          "battery": 3,
+          "nutrients": 24,
+          "floor": 16,
+          "score": 384
+        },
+        {
+          "frame": 2144,
+          "key": "ArrowUp",
+          "player": 260,
+          "battery": 2,
+          "nutrients": 24,
+          "floor": 16,
+          "score": 384
+        },
+        {
+          "frame": 2152,
+          "key": "ArrowLeft",
+          "player": 230,
+          "battery": 1,
+          "nutrients": 24,
+          "floor": 16,
+          "score": 384
+        }
+      ],
+      "final_decision": {
+        "frame": 2152,
+        "key": "ArrowLeft",
+        "hud": {
+          "battery": 1,
+          "nutrients": 24,
+          "floor": 16,
+          "score": 384
+        },
+        "sha256": "4ab53ff1523ec9a621f8501d428f7a0e468648f54511821ad76774b45f1233ee",
+        "player": {
+          "index": 230,
+          "column": 20,
+          "row": 7
+        },
+        "stairs": {
+          "index": 320,
+          "column": 20,
+          "row": 10
+        },
+        "batteries": [
+          {
+            "index": 168,
+            "column": 18,
+            "row": 5
+          },
+          {
+            "index": 321,
+            "column": 21,
+            "row": 10
+          },
+          {
+            "index": 492,
+            "column": 12,
+            "row": 16
+          }
+        ],
+        "static_distances": {
+          "stairs": 3,
+          "battery": 4,
+          "flower": 3
+        },
+        "target_tile": ".",
+        "step": {
+          "before": {
+            "frame": 2152,
+            "seconds": 107.6,
+            "sha256": "4ab53ff1523ec9a621f8501d428f7a0e468648f54511821ad76774b45f1233ee",
+            "battery": 1,
+            "nutrients": 24,
+            "floor": 16,
+            "score": 384
+          },
+          "player": {
+            "index": 230,
+            "column": 20,
+            "row": 7
+          },
+          "destination": {
+            "index": 229,
+            "column": 19,
+            "row": 7
+          },
+          "action": {
+            "tool": "press_key",
+            "params": {
+              "key": "ArrowLeft"
+            }
+          },
+          "receipt": {
+            "tool": "press_key",
+            "ok": true,
+            "error": null,
+            "received_frame": 2153,
+            "run_frame": 2153,
+            "wall_latency_s": 0.007,
+            "frame": 2156
+          },
+          "first_visible_frame": 2157,
+          "after": {
+            "frame": 2160,
+            "seconds": 108.0,
+            "sha256": "c0e2d8fb5f1492cbd888b31fdf4d8cd0777d6c1290bd36b266a580fc4fb0c6cb",
+            "battery": 0,
+            "nutrients": 24,
+            "floor": 16,
+            "score": 384
+          },
+          "first_visible_sha256": "bfb71480c1afef7a349eb1f7062c7f019ab810ce6b4d07f75f09f9d1534e0f9b"
+        },
+        "landed": 229
+      }
+    },
+    "at_2104": {
+      "frame": 2104,
+      "key": "ArrowUp",
+      "hud": {
+        "battery": 7,
+        "nutrients": 24,
+        "floor": 16,
+        "score": 384
+      },
+      "sha256": "069791e788eb040affebe287b65f420131b653e2620011399ff9e605ce6dc85a",
+      "player": {
+        "index": 291,
+        "column": 21,
+        "row": 9
+      },
+      "stairs": {
+        "index": 320,
+        "column": 20,
+        "row": 10
+      },
+      "batteries": [
+        {
+          "index": 168,
+          "column": 18,
+          "row": 5
+        },
+        {
+          "index": 321,
+          "column": 21,
+          "row": 10
+        },
+        {
+          "index": 492,
+          "column": 12,
+          "row": 16
+        }
+      ],
+      "static_distances": {
+        "stairs": 2,
+        "battery": 1,
+        "flower": 4
+      },
+      "target_tile": ".",
+      "step": {
+        "before": {
+          "frame": 2104,
+          "seconds": 105.2,
+          "sha256": "069791e788eb040affebe287b65f420131b653e2620011399ff9e605ce6dc85a",
+          "battery": 7,
+          "nutrients": 24,
+          "floor": 16,
+          "score": 384
+        },
+        "player": {
+          "index": 291,
+          "column": 21,
+          "row": 9
+        },
+        "destination": {
+          "index": 261,
+          "column": 21,
+          "row": 8
+        },
+        "action": {
+          "tool": "press_key",
+          "params": {
+            "key": "ArrowUp"
+          }
+        },
+        "receipt": {
+          "tool": "press_key",
+          "ok": true,
+          "error": null,
+          "received_frame": 2105,
+          "run_frame": 2105,
+          "wall_latency_s": 0.008,
+          "frame": 2108
+        },
+        "first_visible_frame": 2109,
+        "after": {
+          "frame": 2112,
+          "seconds": 105.6,
+          "sha256": "fc35285c5e0c3569f323b17fdfcfc25f3c8b04a998e618f3ce88ffb0709be112",
+          "battery": 6,
+          "nutrients": 24,
+          "floor": 16,
+          "score": 384
+        },
+        "first_visible_sha256": "feefb11394ec500772424619fee789589ded19e75e35ed9e81c49a9ff4b9bd2c"
+      },
+      "landed": 261
+    }
+  },
+  "trial": {
+    "notebook": "751421c082d5bf76f51b5b6f75e1284b59dae0f679521e064cd9df85931340f0",
+    "source": "451142a9e22fddf54446032a93d284e0c8655e7c7da49b588cbcd841fd253d24",
+    "other_cells_sha256": "56d0f40f3adad8f46fcc4ea2e6bbf9cc154d194f89407ef239eca6340ca3433b",
+    "settings": {
+      "date": "2035-12-12",
+      "seed": 1899057164,
+      "salt": "gga-v1",
+      "browser": "148.0.7778.96",
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Version 27.3 (Build 26C5047e))",
+      "game_seconds": 240.0,
+      "wall_allowance": 900.0,
+      "drawn": 4800,
+      "turns": 1199,
+      "receipts": 1198
+    },
+    "opening": {
+      "walls_sha256": "5ac697f7e1b6e2dac62c2295bafe42a87431d6552d3e9213439850a3bf582579",
+      "images": [
+        "376693c0ea2a83493fd3b7ee0631c84f3f3b57f5b77845a783405ebbfcbeca1b",
+        "e6a8fb29e4eb81f511f5edc3b1770de716d688349da83ba8a5a76ac3cedb9d52"
+      ],
+      "frames": [
+        64,
+        68
+      ]
+    },
+    "attempts": [
+      {
+        "opening": {
+          "frame": 64,
+          "seconds": 3.2,
+          "sha256": "376693c0ea2a83493fd3b7ee0631c84f3f3b57f5b77845a783405ebbfcbeca1b",
+          "battery": 50,
+          "nutrients": 1,
+          "floor": 1,
+          "score": 0
+        },
+        "peak": {
+          "frame": 2192,
+          "seconds": 109.6,
+          "sha256": "ae0384411a28e921761f71585bb3e68ce8894157e5065427026d45213ee3ba4a",
+          "battery": 13,
+          "nutrients": 25,
+          "floor": 18,
+          "score": 450
+        },
+        "depletion": {
+          "frame": 2296,
+          "seconds": 114.8,
+          "sha256": "444dbfa541390ca77c5a2b38ba56521b2011dc7afc08a63d6df0b6dfc1050ec6",
+          "battery": 0,
+          "nutrients": 25,
+          "floor": 18,
+          "score": 450
+        },
+        "restart": null,
+        "last_hud": {
+          "frame": 2300,
+          "seconds": 115.0,
+          "sha256": "4dc6a5271681b452e42a8c1c8d819c0d8195a9f894f1e0f2ac76af93ca4d00e1",
+          "battery": 0,
+          "nutrients": 25,
+          "floor": 18,
+          "score": 450
+        },
+        "status": "depleted"
+      },
+      {
+        "opening": {
+          "frame": 2356,
+          "seconds": 117.8,
+          "sha256": "247b5d24040e7d4fbaf5a2a331c2c0e2f076e41252f40e96f58fc327ad7a77fc",
+          "battery": 50,
+          "nutrients": 1,
+          "floor": 1,
+          "score": 0
+        },
+        "peak": {
+          "frame": 4656,
+          "seconds": 232.8,
+          "sha256": "94e6f01de5c14af5671b9177d8fc94fe0ba938179328525649444c49ab41cd53",
+          "battery": 33,
+          "nutrients": 25,
+          "floor": 15,
+          "score": 375
+        },
+        "depletion": null,
+        "restart": {
+          "issued_frame": 2296,
+          "acknowledged_frame": 2300
+        },
+        "last_hud": {
+          "frame": 4796,
+          "seconds": 239.8,
+          "sha256": "2f589ea88b22550cbc9b31837e562d28542d523fabc50ca614c40bb1af74e0be",
+          "battery": 28,
+          "nutrients": 25,
+          "floor": 15,
+          "score": 375
+        },
+        "status": "open"
+      }
+    ],
+    "first": 450,
+    "best": 450,
+    "gateway_raw_score": null,
+    "gateway_row_score": 0.0,
+    "sha256": {
+      "practice.json": "9d8e24bcb8f7b559371f86c4c5d74cd75a2e897d8de3ba388c15852d26f6bce7",
+      "turns.jsonl": "18043b628c44c0a3db75348cf276fe24d19d0af3d5c541a112ee38b9bd74cc07",
+      "gga_run_details.json": "522eacabcc5c872d68334f5c1794d48792e867a90e59e6877385cdb70827bad6",
+      "submission.parquet": "d4f34188aa3737b0fb170ea2f0b38433dab22e133a8b368d5c2c749d85001656",
+      "best.jpg": "ae0384411a28e921761f71585bb3e68ce8894157e5065427026d45213ee3ba4a"
+    },
+    "first_death": {
+      "depletion": {
+        "frame": 2296,
+        "seconds": 114.8,
+        "sha256": "444dbfa541390ca77c5a2b38ba56521b2011dc7afc08a63d6df0b6dfc1050ec6",
+        "battery": 0,
+        "nutrients": 25,
+        "floor": 18,
+        "score": 450
+      },
+      "last_moves": [
+        {
+          "frame": 2200,
+          "key": "ArrowRight",
+          "player": 129,
+          "battery": 12,
+          "nutrients": 25,
+          "floor": 18,
+          "score": 450
+        },
+        {
+          "frame": 2208,
+          "key": "ArrowDown",
+          "player": 130,
+          "battery": 11,
+          "nutrients": 25,
+          "floor": 18,
+          "score": 450
+        },
+        {
+          "frame": 2216,
+          "key": "ArrowDown",
+          "player": 160,
+          "battery": 10,
+          "nutrients": 25,
+          "floor": 18,
+          "score": 450
+        },
+        {
+          "frame": 2224,
+          "key": "ArrowDown",
+          "player": 190,
+          "battery": 9,
+          "nutrients": 25,
+          "floor": 18,
+          "score": 450
+        },
+        {
+          "frame": 2232,
+          "key": "ArrowDown",
+          "player": 220,
+          "battery": 8,
+          "nutrients": 25,
+          "floor": 18,
+          "score": 450
+        },
+        {
+          "frame": 2240,
+          "key": "ArrowDown",
+          "player": 250,
+          "battery": 7,
+          "nutrients": 25,
+          "floor": 18,
+          "score": 450
+        },
+        {
+          "frame": 2248,
+          "key": "ArrowRight",
+          "player": 250,
+          "battery": 6,
+          "nutrients": 25,
+          "floor": 18,
+          "score": 450
+        },
+        {
+          "frame": 2256,
+          "key": "ArrowUp",
+          "player": 251,
+          "battery": 5,
+          "nutrients": 25,
+          "floor": 18,
+          "score": 450
+        },
+        {
+          "frame": 2264,
+          "key": "ArrowRight",
+          "player": 221,
+          "battery": 4,
+          "nutrients": 25,
+          "floor": 18,
+          "score": 450
+        },
+        {
+          "frame": 2272,
+          "key": "ArrowUp",
+          "player": 222,
+          "battery": 3,
+          "nutrients": 25,
+          "floor": 18,
+          "score": 450
+        },
+        {
+          "frame": 2280,
+          "key": "ArrowRight",
+          "player": 192,
+          "battery": 2,
+          "nutrients": 25,
+          "floor": 18,
+          "score": 450
+        },
+        {
+          "frame": 2288,
+          "key": "ArrowRight",
+          "player": 193,
+          "battery": 1,
+          "nutrients": 25,
+          "floor": 18,
+          "score": 450
+        }
+      ],
+      "final_decision": {
+        "frame": 2288,
+        "key": "ArrowRight",
+        "hud": {
+          "battery": 1,
+          "nutrients": 25,
+          "floor": 18,
+          "score": 450
+        },
+        "sha256": "77dadd250b156c7567c5dad06ddbe7df61e1a586ca3c8e43b36051ec3579b6e7",
+        "player": {
+          "index": 193,
+          "column": 13,
+          "row": 6
+        },
+        "stairs": {
+          "index": 139,
+          "column": 19,
+          "row": 4
+        },
+        "batteries": [
+          {
+            "index": 110,
+            "column": 20,
+            "row": 3
+          },
+          {
+            "index": 171,
+            "column": 21,
+            "row": 5
+          },
+          {
+            "index": 346,
+            "column": 16,
+            "row": 11
+          }
+        ],
+        "static_distances": {
+          "stairs": 8,
+          "battery": 9,
+          "flower": 3
+        },
+        "target_tile": ".",
+        "step": {
+          "before": {
+            "frame": 2288,
+            "seconds": 114.4,
+            "sha256": "77dadd250b156c7567c5dad06ddbe7df61e1a586ca3c8e43b36051ec3579b6e7",
+            "battery": 1,
+            "nutrients": 25,
+            "floor": 18,
+            "score": 450
+          },
+          "player": {
+            "index": 193,
+            "column": 13,
+            "row": 6
+          },
+          "destination": {
+            "index": 194,
+            "column": 14,
+            "row": 6
+          },
+          "action": {
+            "tool": "press_key",
+            "params": {
+              "key": "ArrowRight"
+            }
+          },
+          "receipt": {
+            "tool": "press_key",
+            "ok": true,
+            "error": null,
+            "received_frame": 2289,
+            "run_frame": 2289,
+            "wall_latency_s": 0.007,
+            "frame": 2292
+          },
+          "first_visible_frame": 2293,
+          "after": {
+            "frame": 2296,
+            "seconds": 114.8,
+            "sha256": "444dbfa541390ca77c5a2b38ba56521b2011dc7afc08a63d6df0b6dfc1050ec6",
+            "battery": 0,
+            "nutrients": 25,
+            "floor": 18,
+            "score": 450
+          },
+          "first_visible_sha256": "91de93344ecb0c4c72f5a5d05f3c3d4939ddc29c774bf155630673b462f18db0"
+        },
+        "landed": 194
+      }
+    },
+    "at_2104": {
+      "frame": 2104,
+      "key": "ArrowDown",
+      "hud": {
+        "battery": 7,
+        "nutrients": 24,
+        "floor": 16,
+        "score": 384
+      },
+      "sha256": "069791e788eb040affebe287b65f420131b653e2620011399ff9e605ce6dc85a",
+      "player": {
+        "index": 291,
+        "column": 21,
+        "row": 9
+      },
+      "stairs": {
+        "index": 320,
+        "column": 20,
+        "row": 10
+      },
+      "batteries": [
+        {
+          "index": 168,
+          "column": 18,
+          "row": 5
+        },
+        {
+          "index": 321,
+          "column": 21,
+          "row": 10
+        },
+        {
+          "index": 492,
+          "column": 12,
+          "row": 16
+        }
+      ],
+      "static_distances": {
+        "stairs": 2,
+        "battery": 1,
+        "flower": 4
+      },
+      "target_tile": "b",
+      "step": {
+        "before": {
+          "frame": 2104,
+          "seconds": 105.2,
+          "sha256": "069791e788eb040affebe287b65f420131b653e2620011399ff9e605ce6dc85a",
+          "battery": 7,
+          "nutrients": 24,
+          "floor": 16,
+          "score": 384
+        },
+        "player": {
+          "index": 291,
+          "column": 21,
+          "row": 9
+        },
+        "destination": {
+          "index": 321,
+          "column": 21,
+          "row": 10
+        },
+        "action": {
+          "tool": "press_key",
+          "params": {
+            "key": "ArrowDown"
+          }
+        },
+        "receipt": {
+          "tool": "press_key",
+          "ok": true,
+          "error": null,
+          "received_frame": 2105,
+          "run_frame": 2105,
+          "wall_latency_s": 0.01,
+          "frame": 2108
+        },
+        "first_visible_frame": 2109,
+        "after": {
+          "frame": 2112,
+          "seconds": 105.6,
+          "sha256": "185a108bb80156688ba1819c3da28ed45fc289edc929f1057fda05320a948723",
+          "battery": 12,
+          "nutrients": 24,
+          "floor": 16,
+          "score": 384
+        },
+        "first_visible_sha256": "e5cb89a4e87abcdabe0d769d09b9cd0fa54c1b907f151dcfdd55d39b4b110f54"
+      },
+      "landed": 321
+    }
+  },
+  "diagnostic": true,
+  "reasons": [],
+  "first_delta": 66,
+  "best_delta": 34,
+  "win": true,
+  "outcome": "win",
+  "matching_controls": 525,
+  "matching_pictures": 527,
+  "first_changed_reply": {
+    "frame": 2104,
+    "seconds": 105.2,
+    "image_sha256": "069791e788eb040affebe287b65f420131b653e2620011399ff9e605ce6dc85a",
+    "hud": {
+      "battery": 7,
+      "nutrients": 24,
+      "floor": 16,
+      "score": 384
+    },
+    "control": "ArrowUp",
+    "trial": "ArrowDown"
+  },
+  "first_changed_picture": {
+    "frame": 2112,
+    "control": "fc35285c5e0c3569f323b17fdfcfc25f3c8b04a998e618f3ce88ffb0709be112",
+    "trial": "185a108bb80156688ba1819c3da28ed45fc289edc929f1057fda05320a948723"
+  },
+  "route": {
+    "verified": true,
+    "player": {
+      "index": 291,
+      "column": 21,
+      "row": 9
+    },
+    "battery": {
+      "index": 321,
+      "column": 21,
+      "row": 10
+    },
+    "stairs": {
+      "index": 320,
+      "column": 20,
+      "row": 10
+    },
+    "pickup": {
+      "before": {
+        "frame": 2104,
+        "seconds": 105.2,
+        "sha256": "069791e788eb040affebe287b65f420131b653e2620011399ff9e605ce6dc85a",
+        "battery": 7,
+        "nutrients": 24,
+        "floor": 16,
+        "score": 384
+      },
+      "player": {
+        "index": 291,
+        "column": 21,
+        "row": 9
+      },
+      "destination": {
+        "index": 321,
+        "column": 21,
+        "row": 10
+      },
+      "action": {
+        "tool": "press_key",
+        "params": {
+          "key": "ArrowDown"
+        }
+      },
+      "receipt": {
+        "tool": "press_key",
+        "ok": true,
+        "error": null,
+        "received_frame": 2105,
+        "run_frame": 2105,
+        "wall_latency_s": 0.01,
+        "frame": 2108
+      },
+      "first_visible_frame": 2109,
+      "after": {
+        "frame": 2112,
+        "seconds": 105.6,
+        "sha256": "185a108bb80156688ba1819c3da28ed45fc289edc929f1057fda05320a948723",
+        "battery": 12,
+        "nutrients": 24,
+        "floor": 16,
+        "score": 384
+      },
+      "first_visible_sha256": "e5cb89a4e87abcdabe0d769d09b9cd0fa54c1b907f151dcfdd55d39b4b110f54"
+    },
+    "ascent": {
+      "before": {
+        "frame": 2112,
+        "seconds": 105.6,
+        "sha256": "185a108bb80156688ba1819c3da28ed45fc289edc929f1057fda05320a948723",
+        "battery": 12,
+        "nutrients": 24,
+        "floor": 16,
+        "score": 384
+      },
+      "player": {
+        "index": 321,
+        "column": 21,
+        "row": 10
+      },
+      "destination": {
+        "index": 320,
+        "column": 20,
+        "row": 10
+      },
+      "action": {
+        "tool": "press_key",
+        "params": {
+          "key": "ArrowLeft"
+        }
+      },
+      "receipt": {
+        "tool": "press_key",
+        "ok": true,
+        "error": null,
+        "received_frame": 2113,
+        "run_frame": 2113,
+        "wall_latency_s": 0.009,
+        "frame": 2116
+      },
+      "first_visible_frame": 2117,
+      "after": {
+        "frame": 2120,
+        "seconds": 106.0,
+        "sha256": "0f07af658451f565ecfca3e25b757ff8719726949055fc9a6aa7939c3fe32e50",
+        "battery": 11,
+        "nutrients": 24,
+        "floor": 17,
+        "score": 408
+      },
+      "first_visible_sha256": "17af06aaafe75a2c36c6cb010211b685ea3c10bbc57653d8acd96e2658d7b01c"
+    },
+    "floor_transition": {
+      "old_floor": 16,
+      "new_floor": 17,
+      "last_old_frame": 2116,
+      "first_new_frame": 2117,
+      "last_old_sha256": "19bd3bb554a2c4e13270b37ba4469fe985c9d19ee97af1ae77a7660592191ade",
+      "first_new_sha256": "17af06aaafe75a2c36c6cb010211b685ea3c10bbc57653d8acd96e2658d7b01c",
+      "before_decision_ms": 150.0
+    },
+    "next_decision": {
+      "frame": 2120,
+      "key": "ArrowDown",
+      "hud": {
+        "battery": 11,
+        "nutrients": 24,
+        "floor": 17,
+        "score": 408
+      },
+      "sha256": "0f07af658451f565ecfca3e25b757ff8719726949055fc9a6aa7939c3fe32e50",
+      "player": {
+        "index": 314,
+        "column": 14,
+        "row": 10
+      },
+      "stairs": {
+        "index": 350,
+        "column": 20,
+        "row": 11
+      },
+      "batteries": [
+        {
+          "index": 124,
+          "column": 4,
+          "row": 4
+        },
+        {
+          "index": 412,
+          "column": 22,
+          "row": 13
+        },
+        {
+          "index": 416,
+          "column": 26,
+          "row": 13
+        }
+      ],
+      "static_distances": {
+        "stairs": 7,
+        "battery": 11,
+        "flower": 4
+      },
+      "target_tile": ".",
+      "step": {
+        "before": {
+          "frame": 2120,
+          "seconds": 106.0,
+          "sha256": "0f07af658451f565ecfca3e25b757ff8719726949055fc9a6aa7939c3fe32e50",
+          "battery": 11,
+          "nutrients": 24,
+          "floor": 17,
+          "score": 408
+        },
+        "player": {
+          "index": 314,
+          "column": 14,
+          "row": 10
+        },
+        "destination": {
+          "index": 344,
+          "column": 14,
+          "row": 11
+        },
+        "action": {
+          "tool": "press_key",
+          "params": {
+            "key": "ArrowDown"
+          }
+        },
+        "receipt": {
+          "tool": "press_key",
+          "ok": true,
+          "error": null,
+          "received_frame": 2121,
+          "run_frame": 2121,
+          "wall_latency_s": 0.012,
+          "frame": 2124
+        },
+        "first_visible_frame": 2125,
+        "after": {
+          "frame": 2128,
+          "seconds": 106.4,
+          "sha256": "cdbdd698d12417fe29012c72aa6841ebd101804eae89565082291a3dcdb6943e",
+          "battery": 10,
+          "nutrients": 24,
+          "floor": 17,
+          "score": 408
+        },
+        "first_visible_sha256": "6953e2ef7b380b33d98e37f878b234b60c87317321ee39b425036c1042ae4d95"
+      },
+      "landed": 344
+    },
+    "first_attempt": true
+  }
+}

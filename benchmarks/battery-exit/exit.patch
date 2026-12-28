@@ -1,0 +1,167 @@
+--- a/agent.py
++++ b/agent.py
+@@ -3482,6 +3482,100 @@
+         self.floor, self.food = floor, food
+
+
++def maze_receipt(obs, tool):
++    receipt = getattr(obs, 'last_action', None) or {}
++    ran, received = receipt.get('run_frame'), receipt.get('received_frame')
++    return (receipt.get('frame') == obs.frame and receipt.get('ok') is True
++            and receipt.get('tool') == tool
++            and not any(receipt.get(k) for k in ('error', 'replaced', 'refused', 'notice', 'dropped'))
++            and type(ran) is int and type(received) is int and obs.frame-4 < ran <= received <= obs.frame)
++
++
++@dataclass
++class BatteryExit:
++    """Choose a low-charge detour, then verify the pickup before taking the exit."""
++    frame: int
++    board: str
++    state: tuple
++    pickup: int
++    key: str
++    applied: bool = False
++
++    @classmethod
++    def plan(cls, obs, cells, state, proposed):
++        floor, player, food, charge = state
++        if (not all(type(v) is int for v in state) or not 2 <= charge <= 7 or not food > floor > 0
++                or proposed not in DUNGEON_KEYS or HarvestWalk.clock(obs) != (1600, 1000)
++                or obs.info['remaining_s'] <= 5 or getattr(obs, 'program_left_s', 0) > 0):
++            return None
++        held = getattr(obs, 'held', {}) or {}
++        if held.get('buttons') or held.get('keys'):
++            return None
++        previous = (getattr(obs, 'last_action', None) or {}).get('tool')
++        if previous not in ('press_key', 'skip') or not maze_receipt(obs, previous):
++            return None
++        board = ''.join(cells)
++        if not TerminalMazeExit.valid_board(board) or board.index('@') != player:
++            return None
++        stairs = board.index('>')
++        walls = bytes(cell == '#' for cell in board)
++        passages = dungeon_passages(walls)
++        neighbors = passages[player]
++        destination = next((i for i, key in neighbors if key == proposed), None)
++        if destination is None or board[destination] != '.' or any(board[i] in 'f>' for i, _ in neighbors):
++            return None
++        # Preserve a short chase even when the drift model expects a flower to move away.
++        if any(board[i] == 'f' for i, _ in passages[destination]):
++            return None
++        pickups = [(i, key) for i, key in neighbors if board[i] == 'b']
++        if len(pickups) != 1:
++            return None
++        pickup, key = pickups[0]
++        if not adjacent_stair_arrow(pickup, stairs):
++            return None
++        batteries = tuple(i for i, cell in enumerate(board) if cell == 'b')
++        # Preserve a better exit via other supplies, or a realistic catch on this approach.
++        best, first, _ = dungeon_charge_plan(walls, batteries, player, stairs, charge)
++        if first != key or best != charge + 4:
++            return None
++        blocked = tuple(2 if i == stairs else wall for i, wall in enumerate(walls))
++        _, catch = flower_intercept_board(blocked)
++        if any(cell == 'f' and catch(destination, i, min(charge, 3)) > 0 for i, cell in enumerate(board)):
++            return None
++        return cls(obs.frame, board, state, pickup, key)
++
++    def follow(self, obs, cells, hud):
++        if HarvestWalk.clock(obs) != (1600, 1000) or obs.info['remaining_s'] <= 5:
++            return None
++        expected = 'skip' if self.applied else 'press_key'
++        if obs.frame != self.frame + (8 if self.applied else 4) or not maze_receipt(obs, expected):
++            return None
++        floor, player, food, charge = self.state
++        board = ''.join(cells)
++        if (not TerminalMazeExit.valid_board(board) or not hud
++                or any(type(hud.get(k)) is not int for k in ('floor', 'nutrients', 'battery', 'score'))
++                or hud['floor'] != floor or hud['nutrients'] != food or hud['score'] != floor * food):
++            return None
++        before = self.board.translate(DUNGEON_STATIC)
++        current = board.translate(DUNGEON_STATIC)
++        waiting = board[player] == '@' and hud['battery'] == charge and current == before
++        landed = (board[self.pickup] == '@' and hud['battery'] == charge + 5
++                  and current == before[:self.pickup] + '.' + before[self.pickup + 1:])
++        if not waiting and not landed:
++            return None
++        # The first receipt can show the arrow still held and the old picture.
++        held = getattr(obs, 'held', {}) or {}
++        busy = getattr(obs, 'program_left_s', 0) > 0 or held.get('keys')
++        if held.get('buttons') or (busy and held.get('keys') != [self.key]):
++            return None
++        if waiting or busy:
++            if self.applied:
++                return None
++            self.applied = True
++            return 'skip'
++        return adjacent_stair_arrow(self.pickup, board.index('>'))
++
++
+ @dataclass
+ class HarvestWalk:
+     """One acknowledged harvest, one ordinary departure and two visible outcomes."""
+@@ -3548,12 +3642,7 @@
+
+     @staticmethod
+     def received(obs, age):
+-        receipt = getattr(obs, 'last_action', None) or {}
+-        ran, received = receipt.get('run_frame'), receipt.get('received_frame')
+-        return (receipt.get('frame') == obs.frame and receipt.get('ok') is True
+-                and receipt.get('tool') == ('skip' if age == 12 else 'press_key')
+-                and not any(receipt.get(k) for k in ('error', 'replaced', 'refused', 'notice', 'dropped'))
+-                and type(ran) is int and type(received) is int and obs.frame-4 < ran <= received <= obs.frame)
++        return maze_receipt(obs, 'skip' if age == 12 else 'press_key')
+
+     def follow(self, obs, cells, hud):
+         if self.clock(obs) != self.viewport or not hud:
+@@ -3679,6 +3768,7 @@
+         self.stalled = 0
+         self.wall_turn = None
+         self.pending_move = None
++        self.battery_exit = None
+         self.corridor = None
+         self.corridor_retry = -1
+
+@@ -3931,6 +4021,8 @@
+             if not hud or not board_visible:
+                 return None
+             self.recognized = True
++        battery_exit = self.battery_exit
++        self.battery_exit = None
+         self.observe_run(cells, hud, board_visible)
+         base = self.setting, self.use_charge_route
+         previous = self.room_memory.override
+@@ -4018,6 +4110,12 @@
+             if follow:
+                 self.last_move = now
+                 return Action('press_key', {'key': follow})
++        exit_key = None
++        if battery_exit is not None and cells == self.last_scene[0]:
++            exit_key = battery_exit.follow(obs, cells, hud)
++            if exit_key == 'skip':
++                self.battery_exit = battery_exit
++                return Action('skip', {})
+         if self.pending_move is not None:
+             previous, target, issued = self.pending_move
+             previous_floor, origin, previous_food, previous_charge = previous
+@@ -4085,6 +4183,19 @@
+         if finish_key != key:
+             key = finish_key
+             corridor_allowed = False
++        elif exit_key:
++            key = exit_key
++            corridor_allowed = False
++        elif (key and 2 <= charge <= 7 and food > floor and hud.get('score') == floor * food
++                and type(prior_frame) is int and getattr(obs, 'frame', None) == prior_frame + 4
++                and self.active_charge_route and not self.trials and not self.charge_trials and not self.exhausted
++                and self.room_memory.override is None and self.room_memory.reserves.target is None
++                and budget_move is None and recalled is None and crossing_key is None
++                and cells == self.last_scene[0]):
++            self.battery_exit = BatteryExit.plan(obs, cells, state, key)
++            if self.battery_exit:
++                key = self.battery_exit.key
++                corridor_allowed = False
+         elif (key and charge == 1 and type(prior_frame) is int
+                 and getattr(obs, 'frame', None) == prior_frame + 4
+                 and type(info.get('remaining_s')) in (int, float) and info['remaining_s'] > 5

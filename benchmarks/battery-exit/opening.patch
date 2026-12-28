@@ -1,0 +1,45 @@
+--- a/audit.py
++++ b/audit.py
+@@ -55,7 +55,7 @@
+     return result
+
+
+-def pictured(jpeg):
++def pictured(jpeg, *, opening_transition=False):
+     with Image.open(BytesIO(jpeg)) as image:
+         strip = image.crop((0, 0, image.width, round(image.height * .04)))
+     mask = strip.convert("L").point([0] * 100 + [255] * 156)
+@@ -75,6 +75,8 @@
+             "Unreadable status strip")
+     numeric = [fields[0][8:-3], fields[1][10:], fields[2][6:], fields[3][6:]]
+     hud = {name: int(number(letters)) for name, letters in zip(FIELDS, numeric)}
++    if opening_transition:
++        return number(calendar[-5:]), hud
+     return date.fromisoformat(number(calendar[-8:])).isoformat(), hud
+
+
+@@ -185,7 +187,23 @@
+     row = rows[f//4-1]
+     name = f"maze-{attempt['ordinal']:03d}-{role}.jpg"
+     jpeg = (folder / name).read_bytes()
+-    pictured_day, hud = pictured(jpeg)
++    try:
++        pictured_day, hud = pictured(jpeg)
++    except Invalid:
++        # Some openings show the four counters before the date finishes drawing.
++        # Only accept a visible matching suffix and two full dates in the next
++        # scheduled pictures. The first intervening decision must be a skip.
++        if role != "opening" or attempt["ordinal"] != 1 or row["tool"] != "skip":
++            raise
++        suffix, hud = pictured(jpeg, opening_transition=True)
++        require(day.replace("-", "").endswith(suffix), "Conflicting date fragment")
++        for tick in (f + 4, f + 8):
++            following = (folder / "opening" / f"{tick:05d}.jpg").read_bytes()
++            observed = rows[tick//4-1]
++            require(observed["frame"] == tick and sha256(following).hexdigest() == observed["image_sha256"],
++                    "Missing picture in opening sequence")
++            pictured_day, counters = pictured(following)
++            require(pictured_day == day and counters == hud, "Inconsistent opening pictures")
+     require(saved["image"] == name and f == row["frame"] and row["seconds"] == saved["seconds"]
+             and sha256(jpeg).hexdigest() == saved["sha256"] == row["image_sha256"]
+             and pictured_day == day and hud == {k: saved[k] for k in FIELDS},

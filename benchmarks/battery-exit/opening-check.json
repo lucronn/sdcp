@@ -1,0 +1,73 @@
+{
+  "frozen_rejection": {
+    "eligible": false,
+    "passed": false,
+    "command": "compare",
+    "auditor_sha256": "6e29abcd0b538d4d155752d1447d5530e66e18231cacf664fe9c0df1a376f172",
+    "helpers_sha256": "44fb0490edf947ad9779bc8d9ffd797b51571062f9266329efb67715af2cae03",
+    "kit_evidence": "The recorder omits kit hashes. Kit verification is separate.",
+    "camera_evidence": "Route checks use the recorder's tile and HUD readings with frame hashes. Opening, peak and depletion checks decode the saved JPEGs.",
+    "coordinates": "Zero-based columns and rows on a 30 by 20 board",
+    "distance_model": "Shortest walks on the pictured board with flowers held still",
+    "reasons": [
+      "Unclear status digit"
+    ]
+  },
+  "supplement_sha256": "c9f145d4c1a703a6a661dc9ec91db8a48ce34f97db023b7f5acedd49b947e2fe",
+  "supplemental_auditor": "e9b27b0a060927d8f182f0d21c9e4266bbc19bd2188bf51988479272da8c4fc4",
+  "patch": "32669d9d63f27b53fd18a0ab7c6e4102430bad59da989dbe457976f1afbf13a8",
+  "visible_trailing_digits": "60418",
+  "full_dates": [
+    "2096-04-18",
+    "2096-04-18"
+  ],
+  "matched_pictures": [
+    {
+      "frame": 60,
+      "file": "maze-001-opening.jpg",
+      "sha256": "d523c20159d4e46c7fa629e1c2723bfc4ffe2422cfc6b776210f9036aad0f3c3"
+    },
+    {
+      "frame": 64,
+      "file": "opening/00064.jpg",
+      "sha256": "ed4a67ac98689bfa8c688471860587ead8a3a943994c45e739798bfcdb37da88"
+    },
+    {
+      "frame": 68,
+      "file": "opening/00068.jpg",
+      "sha256": "ceac09646bfc5d2226358c73b09c6b255fc49867a5ec4c4db379bb5357ca94b9"
+    },
+    {
+      "frame": 4784,
+      "file": "best.jpg",
+      "sha256": "fd513f1143c78128b939631b29ada02dba1441c6e29fd0d73984ac304f4e6bf0"
+    }
+  ],
+  "refused_inputs": [
+    [
+      "input",
+      "Unclear status digit"
+    ],
+    [
+      "different_day",
+      "Conflicting date fragment"
+    ],
+    [
+      "different_prefix",
+      "Inconsistent opening pictures"
+    ],
+    [
+      "missing_receipt_picture",
+      "Missing picture in opening sequence"
+    ],
+    [
+      "changed_opening",
+      "Uncorroborated opening at 60"
+    ],
+    [
+      "later_attempt",
+      "Missing later attempt picture"
+    ]
+  ],
+  "figure": "268c9c28e3b89d77d13dd7e85dcbcfb925d6ed0a36894af787e847d1bce95c1c"
+}
