@@ -2,6 +2,14 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## I had 13 KB left for new game skills
+
+I packed seven more Python files. That took the space left in my Kaggle upload from **13 KB to 127 KB**. I can fit another skill without evicting one.
+
+The smaller notebook repeated all **596 moves** in the four starter games and **671 moves** from the last four recordings. Kaggle returned HTTP 401, so the private run is pending.
+
+[How I checked](benchmarks/notebook-headroom/README.md) · [Upload sizes](benchmarks/notebook-headroom/measurement.json) · [Starter games](benchmarks/notebook-headroom/stock-comparison.json) · [Replay results](benchmarks/notebook-headroom/local-replay.json) · [Issue 375](https://github.com/lucronn/sdcp/issues/375)
+
 ## I rearranged a sentence and lost the Start button
 
 “Click Hard Mode to start” worked. “Start by clicking Hard Mode” got me 30 seconds of staring at the menu. The button was still there.

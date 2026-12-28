@@ -1,0 +1,24 @@
+--- a/build_submission.py
++++ b/build_submission.py
+@@ -6,7 +6,20 @@
+ from pathlib import Path
+ 
+ 
+-PACKED_POLICIES = {"corridor", "moving-lanes", "flap-flight", "minefield", "paddle"}
++PACKED_POLICIES = {
++    "card-pairs",
++    "corridor",
++    "crate-puzzle",
++    "falling-blocks",
++    "flap-flight",
++    "flash-sequence",
++    "growing-trail",
++    "jpeg-rows-module",
++    "minefield",
++    "moving-lanes",
++    "paddle",
++    "thrust-flight",
++}
+ 
+ 
+ def code_cell(cell_id, source):
