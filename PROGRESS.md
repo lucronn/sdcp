@@ -44,7 +44,9 @@ I booted the VM three times and let the game run offline in Chromium. SDCP count
 
 The first ten-second check came in at 29.9. The longer runs gave the game a second to warm up once it started moving.
 
-I verified the size and checksum of demo files for **four of five candidates**. I still need an offline browser build and permission for automated play for each of the four games in the blind test. Zero qualify so far. The check stopped before the VM booted.
+I verified demo files for **four of five candidates** and browser engine downloads for two. The blind test needs four complete offline builds with permission for automated play. Zero qualify so far.
+
+A broken download used to stop the whole test. I cut a test download short on purpose. SDCP picked the reserve, put the original back after a successful retry and used the cached copy on the third run.
 
 [Browser measurements](benchmarks/desktop-demos/three-loops/browser.json) · [Admission checks](benchmarks/desktop-demos/three-loops/preflight.json) · [Issue 350](https://github.com/lucronn/sdcp/issues/350)
 

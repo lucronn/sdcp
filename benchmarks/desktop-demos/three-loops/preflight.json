@@ -6,7 +6,7 @@
     "exit_code": 0,
     "result_sha256": "025e80b65ea19eafcbb995751fe0b65ed788430e6eed4a31d89b2cfcc1802308"
   },
-  "checks_sha256": "5ff6647e50c7f27f8feacf8f2398eb32ac43c0f7a8620e03e38a14361dab01a3",
+  "checks_sha256": "5cc7b6cd70d6fe13bfe5a4dd2f81e9784ebf74cabb985a8177d4b46ce0855124",
   "ordinary_jobs": {
     "exit_code": 0,
     "tested": [
@@ -21,8 +21,8 @@
   },
   "game_gate": {
     "exit_code": 1,
-    "manifest_sha256": "e67937278e4f9fcb3ea1b54853de26b0c7c069a1491dafe7a93bd64fe2dbebc5",
-    "seconds": 9.748,
+    "manifest_sha256": "831f4d7cd6bb48d452a94e5b07e3aec617243a0d2745ef20cd1e9148a8e1a337",
+    "seconds": 4.575,
     "checklists": 5,
     "qualified_candidate_engines": 0,
     "required_engines": 4,
@@ -42,6 +42,51 @@
     "total_candidates": 5,
     "verified_offline_browser_packages": 0,
     "confirmed_automated_play_permissions": 0,
-    "catalog_sha256": "cab53f7f10d6f4081a9ba371aea7ab7d4c572baee7c2d50c6fc73da21694a011"
+    "catalog_sha256": "cab53f7f10d6f4081a9ba371aea7ab7d4c572baee7c2d50c6fc73da21694a011",
+    "matched_engine_dependencies": 2,
+    "engine_dependency_bytes": 1462648,
+    "engine_versions_checked_by": "Registry SHA-512 and matching source revision",
+    "private_engine_receipts_sha256": "033ed8a29e9f0277af1f27864f088241721e7881d631cc8aedc139afd680b048"
+  },
+  "download_recovery": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "downloads": 1,
+        "files": 2,
+        "primary": "archive_failed",
+        "probes": 2,
+        "reserve_selected": true
+      },
+      {
+        "attempt": 2,
+        "downloads": 2,
+        "files": 3,
+        "primary": "passed",
+        "probes": 3,
+        "reserve_selected": false
+      },
+      {
+        "attempt": 3,
+        "downloads": 2,
+        "files": 3,
+        "primary": "passed",
+        "probes": 3,
+        "reserve_selected": false
+      }
+    ],
+    "files": {
+      "loops/checks/test_cohorts.py": "a25213fe63198260fc0cd9cc112fd5f109d2da6abd9a75ca95cd8ce908f5159e",
+      "loops/organizer/cohorts.py": "39dd49e429d5e85f550983f11053f540d2e9ca71fadc6b8d0f50c30ae65ebe4f"
+    },
+    "parser": "http.client.HTTPResponse",
+    "python": "3.12.3",
+    "synthetic": true
+  },
+  "unit_tests": {
+    "mac_passed": 61,
+    "linux_host_passed": 61,
+    "skipped": 0,
+    "first_linux_host_run": "Missing msgpack and pydantic. Retried with the project lockfile wheels in the test directory."
   }
 }
