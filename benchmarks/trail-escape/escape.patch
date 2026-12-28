@@ -1,0 +1,73 @@
+--- a/growing_trail.py
++++ b/growing_trail.py
+@@ -274,35 +274,47 @@
+     return intended
+
+
+-def escape_turn(start, heading, occupied, size, wrap):
+-    """Turn only if continuing straight would enter a visibly occupied cell or wall."""
++def escape_turn(start, heading, occupied, size, wrap, length=0, vacated=None):
++    """Turn out of a pocket only when the forward route lacks both room and a tail exit."""
+     def open_cell(cell, direction):
+         step = neighbor(cell, direction, size, wrap)
+         return step if step is not None and step not in occupied else None
+
+-    if open_cell(start, heading) is not None:
+-        return None
+-    choices = []
+-    for direction in ((heading + 1) % 4, (heading - 1) % 4):
+-        step = open_cell(start, direction)
+-        if step is None:
+-            continue
+-        # A cul-de-sac can look just as clear as a passage for the first step.
++    def region(step, limit=None):
+         seen = {step}
+         pending = [step]
+-        while pending:
++        while pending and (limit is None or len(seen) < limit):
+             cell = pending.pop()
+             for turn in range(4):
+                 nearby = open_cell(cell, turn)
+                 if nearby is not None and nearby not in seen:
+                     seen.add(nearby)
+                     pending.append(nearby)
++        return seen
++
++    minimum = 1
++    forward = open_cell(start, heading)
++    if forward is not None:
++        room = region(forward, length)
++        if len(room) >= length or vacated in room:
++            return None
++        # A small gain is easy to lose as the tail advances. Require both margins.
++        minimum = max(2 * len(room), len(room) + 4)
++
++    choices = []
++    for direction in ((heading + 1) % 4, (heading - 1) % 4):
++        step = open_cell(start, direction)
++        if step is None:
++            continue
++        space = len(region(step))
++        if space < minimum:
++            continue
+         straight = {step}
+         ahead = open_cell(step, direction)
+         while ahead is not None and ahead not in straight:
+             straight.add(ahead)
+             ahead = open_cell(ahead, direction)
+-        choices.append((len(seen), len(straight), direction))
++        choices.append((space, len(straight), direction))
+     if not choices:
+         return None
+     return max(choices, key=lambda item: item[:2])[2]
+@@ -489,7 +501,9 @@
+                     start, heading, direction, occupied, size, self.wrap, len(self.body), self.vacated
+                 )
+         if direction is None and self.timing.measured_steps() in (0, 1):
+-            direction = escape_turn(start, heading, occupied, size, self.wrap)
++            direction = escape_turn(
++                start, heading, occupied, size, self.wrap, len(self.body), self.vacated
++            )
+         if direction is None or direction == heading:
+             return SKIP
+         self.timing.issue(

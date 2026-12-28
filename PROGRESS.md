@@ -2,6 +2,16 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## I checked whether the snake would fit
+
+The snake was 85 squares long. Straight ahead there was room for 48. It kept going.
+
+I made it count before deciding. It turned down into 491 open squares and survived the rest of the ten-minute game. **Two crashes became one. Peak length went from 86 to 106.** It collected four fewer pieces of food.
+
+On the tall board I bought it twelve more seconds before the same crash. That cost five pickups.
+
+[Watch the 17-second comparison](media/practice-demos/trail-escape/one-turn.mp4) · [How I tested it](benchmarks/trail-escape/README.md) · [Three decisions](benchmarks/trail-escape/comparison.png) · [Wide](benchmarks/trail-escape/wide.json) · [Tall](benchmarks/trail-escape/tall.json) · [4,096 positions](benchmarks/trail-escape/positions.json) · [Issue 365](https://github.com/lucronn/sdcp/issues/365)
+
 ## I found a battery. Once.
 
 At seven charge, my player walked away from a battery and ran out 2.8 seconds later. I taught it to pick up the battery on its way upstairs. The best score went from **416 to 450**.
