@@ -1,0 +1,123 @@
+{
+  "result": {
+    "case": "holdout2",
+    "inputs": {
+      "case": "holdout2",
+      "notebook": "67e4b636aee1bf57422f7e35e17c7904d269358ba0a96949fbab467ecefe04f6",
+      "agent": "8d4a895f67e6bab901ed3712fd1a1611912b96750ce8e5c34d4f5932903b82c6",
+      "modules_sha256": "5fd76c8121ceaf713811258429df6c1b95fab916608f3fa88f45e90b944d8032",
+      "native_sources": {
+        "jpeg_rows_v1.so": "353f5c68df15dd6fe075bb22edf63d2e3c0df04d3cca42afd41fe2851a340599",
+        "mask_windows_v1.so": "0e9fafee7a4b18f857b9539fde894855dd546ba5b7b81db6f4d606257353d74d",
+        "clear_search_v1.so": "e5eb07236894f6a81f486b46d3aaa674e3f07ce16414f90df865859b588cbb78",
+        "fifteen_walk_v1.so": "9da3365bc5d515f8a849d9723bf226e26af09ebe68079aff0f3cce5c9e2b12cd",
+        "merge_board_v1.so": "449a328a53a95d5844a23f7065d1a3e10297f2ea27eeda9e65740a1278b88db1",
+        "change_grid_v1.so": "1046c717e3bee09728fe8426f48f6ed930e98fde1864b45fef931c460e8aad20",
+        "race_resize_v1.so": "bbd7a98c539808b5b30a6e5c229c5152d18575c4c73e11b39a237c54d6982c04",
+        "disc_search_v1.so": "0ed8812204b07653167ae5fc4152b613ce0d405247b7d71ae414a7add8d3e74c"
+      },
+      "date": "2026-12-23",
+      "salt": "discs-dec28-b",
+      "seed": 1731412257,
+      "viewport": [
+        900,
+        820
+      ],
+      "description": "You play black. Finish with more discs than white. Bracket one or more white discs in a straight line between two black discs to flip them.",
+      "controls": "Click an empty square on the board to place a black disc. The computer plays white.",
+      "revision": "0a65f3838de0accf130400272d35093279cd9352",
+      "archive": "1a68b5be7175c21e273e0302875aff23e6efb8f5912fc33ba38d297c626d217f",
+      "registry": "725ac68020d0c73d92cdee5f2a7ea57dd0ff154f0f39b722738c985364c4d6fc",
+      "sdk": "7d89074041d87269db9b5d98b4df0aaa78cb2bb8a329134b90765a6d150e4b7d",
+      "practice": "9ae07c56bb88a37b8b8cd98b29352eb67dc8da7da83cebfe74cd28367adc79d8",
+      "public": {
+        "disc-placement/assess.py": "eed4acab628ea96e46c488a14a3d6dd457de25286538292b6be93c15df252a2e",
+        "disc-placement/fixed-depth/review.py": "99bc338f4f01ac9655694b7c3e25a579bc3c4a6d32df60bf73c646d19d4a1b85",
+        "disc-placement/courses.json": "e6fcf644f2ac774defbf34d6ba81b7c3334cd38bea5054df66d2ef00296e49a9",
+        "unfamiliar-paddle/play.py": "ec4b4069eff548521129b7c794bd7175d16b86e2646fb950eaa95e13f1c68cee",
+        "unfamiliar-paddle/camera_replay.py": "d7fad3b1fa0668f5fcf3e0b5ab4fa9c52e06dd732ac71c937933617c84fa5fdb"
+      }
+    },
+    "eligible": false,
+    "passed": false,
+    "reasons": [
+      "Incomplete 60-second schedule"
+    ]
+  },
+  "grid": {
+    "first_frame": 4,
+    "last_frame": 1196,
+    "grid_frames": 4,
+    "observed_points": 298,
+    "unobserved_points": 1,
+    "gaps": 1,
+    "unobserved_with_timed_reply": 1,
+    "examples": [
+      {
+        "first_frame": 200,
+        "last_frame": 200,
+        "reply_received_frame": 200
+      }
+    ],
+    "missed_points": {
+      "already_rendered": 1,
+      "wall_clock_only": 0,
+      "unresolved": 0
+    },
+    "gap_receipts": [
+      {
+        "issued_frame": 196,
+        "next_frame": 204,
+        "already_rendered": 1,
+        "wall_clock_only": 0,
+        "unresolved": 0,
+        "run_frame": 200,
+        "received_frame": 200,
+        "wall_latency_s": 0.123
+      }
+    ]
+  },
+  "requests": 298,
+  "missing": [
+    200
+  ],
+  "late": {
+    "seconds": 9.8,
+    "frame": 196,
+    "tool": "click",
+    "params": {
+      "x": 424,
+      "y": 126
+    },
+    "key": null,
+    "relay_ms": 123.109,
+    "previous": {
+      "tool": "skip",
+      "ok": true,
+      "error": null,
+      "received_frame": 193,
+      "run_frame": 193,
+      "wall_latency_s": 0.011,
+      "frame": 196
+    },
+    "grid_frames": 4,
+    "fps": 20,
+    "image_sha256": "6c70c20323ccb28aefb2453ef09ed8ab469064d2f3e9e8f57c44854ecedb0910",
+    "image_bytes": 40876
+  },
+  "feedback": {
+    "tool": "click",
+    "ok": true,
+    "error": null,
+    "received_frame": 200,
+    "run_frame": 200,
+    "wall_latency_s": 0.123,
+    "frame": 204
+  },
+  "hashes": {
+    "turns.jsonl": "0f0d069341bd3f37f20ede31da632b0ccd1a6d8d8e40d0cc7956fe221bd81076",
+    "pictures.json": "02c7a177e49e7b6ff9c1894d17616099b5af6c9793afe3dbcaf2860ecf32aa52",
+    "practice.json": "1b22c41d0dec7e59b48b197fbf71f567134aa585aa0943a665d5463a88d913c3",
+    "camera-requests.jsonl": "c55a577e191e3905a6b25fa483ef68c44ccd1a61a0c7571804bd44b7ea465cd8"
+  }
+}

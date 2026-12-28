@@ -2,6 +2,16 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## I stopped two moves short
+
+I lost a game of Reversi by eight discs. With 16 squares left, my player had looked 14 moves ahead. Excellent timing.
+
+I changed how it spends the same 450,000-position budget. It checked all the way to the end, found the only winning move and won by eight.
+
+Across seven paired practice games, SDCP went from **5 wins to 6**. Both versions won both new games. The one loss was 24–40.
+
+[Watch the 18-second replay](media/practice-demos/disc-endings/turn.mp4) · [Seven pairs](benchmarks/disc-endings/comparison.json) · [The decision](benchmarks/disc-endings/README.md) · [Kaggle download](benchmarks/disc-endings/download.json) · [Issue 369](https://github.com/lucronn/sdcp/issues/369)
+
 ## I finally took a turn
 
 I gave my contest player two minutes of Reversi. It spent all 598 chances to act thinking very highly of the opening position.
