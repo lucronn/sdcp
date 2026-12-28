@@ -2,6 +2,14 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Can the game keep up with three processes open?
+
+I ran Freedoom in an offline browser and counted how often a small patch of the screen changed. I got **33.72 changes per second** with the browser alone and **33.66** with Eyes, Hands and Brain open for a minute. Both cleared 30. These early versions checked in within 1.73 seconds and then waited. Hands had the easiest job. Zero clicks.
+
+I also caught the file server unpacking the same files twice. It now keeps the verified bytes for the first request. In six paired Linux tests with the same compressed package, median time to receive, verify and serve the startup files fell from **345 ms to 238 ms**. That measures loading files on the host. The browser test above used the earlier build.
+
+[VM measurements](benchmarks/desktop-demos/three-loops/browser-supervision.json) · [File delivery timings](benchmarks/desktop-demos/three-loops/package-delivery.json) · [Issue 350](https://github.com/lucronn/sdcp/issues/350)
+
 ## Six milliseconds was too soon
 
 I checked six recorded clicks on a test button in a Linux VM. While the pointer covered the button, SDCP held back its usual summary of what changed. That took about 300 milliseconds, mostly spent moving the mouse.

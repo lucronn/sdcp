@@ -1,0 +1,210 @@
+{
+  "date_utc": "2026-12-28",
+  "scope": "Freedoom development archive. All nine archive members are checked before timing each package. Each trial sends the same page and four startup files over localhost. Both versions verify the same four startup hashes. Six pairs per format per host, each version first in three pairs.",
+  "timing": "All times are medians in milliseconds. HTTP starts when the server is listening and ends after all five responses. Validation includes ZIP opening, checking the startup pins and starting the server. The receiver starts with bytes in memory. Browser rendering, SSH and gameplay are outside this test.",
+  "change": "Keep up to 64 MiB of decompressed startup payloads until their first request. Reopen the ZIP for later reads. Check the server stop signal every 50 ms. Allow a backlog of 16 connections at startup.",
+  "old_server_sha256": "428c10c8a276bf90cab56a6d7d75b25948b42b01a7f5d28fbef16932250c3260",
+  "new_server_sha256": "fc868c0957bfb55a9477c9474b7988cb8816a95a828babd57f8dfcf2dbd09377",
+  "core_sha256": "f9007fdf67197acbf1f25763cd5ea3363c817d5ff3251dc9b443c0ea696bd17f",
+  "unit_tests_per_host": 62,
+  "receipts_sha256": {
+    "mac-final.stderr": "ee881cd5d822fa157e453fcce35df6cf74868065dea463a7e5f54ed8c9ed7a28",
+    "linux-final.stderr": "8cfad5a6395b157894702b1d9e249504423e9bcd68fed86e267eb3dae5893b2f",
+    "paired-3.json": "3c494f8db27ead07934464a2d18a43942fd9ed9fb3330987c62eb774cd0a6171",
+    "linux.json": "39f5615eaacfcb350cee388a85e58ee05cc5f70d72b187d742aba92f8e92c777"
+  },
+  "hosts": [
+    {
+      "host": "macOS",
+      "python": "3.14.4",
+      "packages": {
+        "stored": {
+          "bytes": 36420621,
+          "sha256": "4a47ab78418942d614557a0f795a996123c2358612d780d3b09448412b31c179",
+          "baseline": {
+            "receive": 67.3,
+            "validation": 17.552,
+            "http": 10.234,
+            "validation_and_http": 27.801,
+            "receive_through_delivery": 95.398,
+            "receive_through_shutdown": 598.858,
+            "http_samples_ms": [
+              10.712,
+              10.878,
+              9.679,
+              9.392,
+              10.068,
+              10.399
+            ]
+          },
+          "candidate": {
+            "receive": 66.314,
+            "validation": 18.29,
+            "http": 9.889,
+            "validation_and_http": 28.41,
+            "receive_through_delivery": 95.217,
+            "receive_through_shutdown": 141.211,
+            "http_samples_ms": [
+              9.588,
+              12.433,
+              9.599,
+              10.317,
+              9.891,
+              9.888
+            ]
+          }
+        },
+        "deflate6": {
+          "bytes": 13417315,
+          "sha256": "aafa14920945d8909c0dfebf7358473531804a97f5580f851b339bcc74a40f27",
+          "baseline": {
+            "receive": 22.082,
+            "validation": 57.006,
+            "http": 47.303,
+            "validation_and_http": 106.688,
+            "receive_through_delivery": 128.848,
+            "receive_through_shutdown": 596.416,
+            "http_samples_ms": [
+              50.412,
+              51.017,
+              47.669,
+              46.868,
+              46.937,
+              46.604
+            ]
+          },
+          "candidate": {
+            "receive": 35.699,
+            "validation": 68.266,
+            "http": 10.337,
+            "validation_and_http": 78.864,
+            "receive_through_delivery": 115.189,
+            "receive_through_shutdown": 164.209,
+            "http_samples_ms": [
+              10.66,
+              8.912,
+              10.015,
+              8.956,
+              11.58,
+              12.453
+            ]
+          }
+        },
+        "zstd3": {
+          "bytes": 13230360,
+          "sha256": "23bc0d840e33afb6cf09eb330be1d4bf88fa34af65fb39c035a483e374973df8",
+          "baseline": {
+            "receive": 28.277,
+            "validation": 41.012,
+            "http": 34.459,
+            "validation_and_http": 77.046,
+            "receive_through_delivery": 105.986,
+            "receive_through_shutdown": 583.942,
+            "http_samples_ms": [
+              34.254,
+              39.183,
+              34.665,
+              33.215,
+              34.899,
+              32.962
+            ]
+          },
+          "candidate": {
+            "receive": 35.826,
+            "validation": 47.925,
+            "http": 9.304,
+            "validation_and_http": 58.262,
+            "receive_through_delivery": 92.053,
+            "receive_through_shutdown": 140.88,
+            "http_samples_ms": [
+              11.913,
+              8.683,
+              8.761,
+              11.969,
+              9.846,
+              8.5
+            ]
+          }
+        }
+      }
+    },
+    {
+      "host": "Linux",
+      "python": "3.12.3",
+      "packages": {
+        "stored": {
+          "bytes": 36420621,
+          "sha256": "4a47ab78418942d614557a0f795a996123c2358612d780d3b09448412b31c179",
+          "baseline": {
+            "receive": 1302.617,
+            "validation": 39.66,
+            "http": 85.304,
+            "validation_and_http": 124.963,
+            "receive_through_delivery": 1425.191,
+            "receive_through_shutdown": 1881.857,
+            "http_samples_ms": [
+              85.46,
+              83.701,
+              79.296,
+              144.101,
+              87.688,
+              85.148
+            ]
+          },
+          "candidate": {
+            "receive": 1290.82,
+            "validation": 39.183,
+            "http": 81.992,
+            "validation_and_http": 120.671,
+            "receive_through_delivery": 1414.765,
+            "receive_through_shutdown": 1570.575,
+            "http_samples_ms": [
+              82.34,
+              81.644,
+              74.156,
+              87.479,
+              78.901,
+              85.229
+            ]
+          }
+        },
+        "deflate6": {
+          "bytes": 13417315,
+          "sha256": "aafa14920945d8909c0dfebf7358473531804a97f5580f851b339bcc74a40f27",
+          "baseline": {
+            "receive": 20.851,
+            "validation": 142.491,
+            "http": 182.347,
+            "validation_and_http": 323.584,
+            "receive_through_delivery": 344.99,
+            "receive_through_shutdown": 717.782,
+            "http_samples_ms": [
+              190.395,
+              173.52,
+              179.885,
+              176.254,
+              184.808,
+              198.541
+            ]
+          },
+          "candidate": {
+            "receive": 20.282,
+            "validation": 165.489,
+            "http": 52.014,
+            "validation_and_http": 218.429,
+            "receive_through_delivery": 238.318,
+            "receive_through_shutdown": 309.78,
+            "http_samples_ms": [
+              46.858,
+              52.272,
+              51.756,
+              50.219,
+              54.123,
+              52.968
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

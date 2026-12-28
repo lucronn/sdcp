@@ -1,0 +1,86 @@
+{
+  "scope": "Freedoom Phase 2 in offline Chromium, isolated development VM. Two sequential runs. The supervised run holds three startup stubs open. A separate observer counts changes to the same 128 \u00d7 128 patch. No gameplay inputs.",
+  "source_sha256": "f9007fdf67197acbf1f25763cd5ea3363c817d5ff3251dc9b443c0ea696bd17f",
+  "source_bundle_sha256": "b4cba0c67fe1efaa88b8871cc71eb679973fc6f26f4f349bfcb512f8915f153f",
+  "browser_probe_sha256": "428c10c8a276bf90cab56a6d7d75b25948b42b01a7f5d28fbef16932250c3260",
+  "timestamp_ns_utc": 1798476338144500852,
+  "browser": "Chromium 156.0.8078.79 built on Debian GNU/Linux forky/sid",
+  "development_package_sha256": "4a47ab78418942d614557a0f795a996123c2358612d780d3b09448412b31c179",
+  "profile": {
+    "state_directory": "game",
+    "architecture": "x86_64",
+    "accelerator": "kvm",
+    "graphics": "virtio-2d",
+    "cpus": 4,
+    "memory_mib": 2048,
+    "network": "isolated",
+    "display": {
+      "width": 1280,
+      "height": 720,
+      "refresh_millihz": 60000,
+      "scale": 1,
+      "renderer": "pixman"
+    }
+  },
+  "tests_passed": 61,
+  "handoffs_checked": 2,
+  "supervisor_cases_checked": 5,
+  "field_xywh": [
+    416,
+    224,
+    128,
+    128
+  ],
+  "browser_alone": {
+    "window_seconds": 60,
+    "changes": 2023,
+    "changes_per_second": 33.71666666666667,
+    "reached_30": true
+  },
+  "with_three_stubs": {
+    "handoff_upper_ms": 1731.572249,
+    "input_events": 0,
+    "text_only_calls": 1,
+    "heartbeats": 279,
+    "window_seconds": 60.019179543,
+    "presentations": 2088,
+    "changes": 2020,
+    "changes_per_second": 33.65590825100826,
+    "eyes_stub_vcpu": 0.000499843085942835,
+    "reached_30": true,
+    "samples_sha256": "5c2b839d8a5e7840d3140ca901c376255b7f591f03444028d1315c95a0c85aea"
+  },
+  "services_stable": true,
+  "guest_stopped": true,
+  "private_report_sha256": "6425bd84774987708caea820c98f97f342f161e2d85e1632f932a3360f554a59",
+  "native_trials": {
+    "both": {
+      "seconds": 60,
+      "changes": 2020,
+      "changes_per_second": 33.667
+    },
+    "idle": {
+      "seconds": 60,
+      "changes": 2020,
+      "changes_per_second": 33.667
+    },
+    "perception": {
+      "seconds": 60,
+      "changes": 2019,
+      "changes_per_second": 33.65
+    },
+    "timer": {
+      "seconds": 60,
+      "changes": 2020,
+      "changes_per_second": 33.667
+    }
+  },
+  "supervisor_outcomes": {
+    "no_device": "device_unavailable",
+    "no_pixels": "pixel_grant_refused",
+    "no_provider": "provider_unreachable",
+    "ready": "stopped",
+    "child_exit": "loop_exited"
+  },
+  "note": "The browser used the original ZIP and original server. One run per condition. A change counts when consecutive presentations have different pixels inside the observed patch. The sampling windows differ slightly in length."
+}
