@@ -1,0 +1,118 @@
+--- a/agent.py
++++ b/agent.py
+@@ -7036,6 +7036,8 @@
+     image_size: tuple
+     anchors: tuple
+     crossings: tuple
++    geometry: tuple
++    edges: tuple | None
+     acknowledged: bool = False
+
+     @classmethod
+@@ -7053,7 +7055,8 @@
+         if not crossings:
+             return None
+         anchors = tuple((p, image.getpixel(p)) for p in corners)
+-        return cls(board, direction, frame, grid, image.size, anchors, tuple(crossings))
++        edges = slide_edges(image, geometry)
++        return cls(board, direction, frame, grid, image.size, anchors, tuple(crossings), geometry, edges)
+
+     def aligned(self, image):
+         return image.size == self.image_size and all(
+@@ -7064,6 +7067,10 @@
+             return False
+         return any(all(tile_color_distance(image.getpixel(p), color) <= 10 for p, color in crossing)
+                    for crossing in self.crossings)
++
++    def on_grid(self, image):
++        return (self.edges is not None and self.aligned(image)
++                and slide_edges_visible(image, self.geometry, self.edges))
+
+     def witnessed(self, image, obs):
+         if self.crossed(image):
+@@ -7086,32 +7093,60 @@
+                 if not self.aligned(frame):
+                     return False
+                 if self.crossed(frame):
+-                    return True
++                    return self.on_grid(frame)
+         except (OSError, TypeError, ValueError, OverflowError, Image.DecompressionBombError):
+             return False
+         return False
+
+-
+-def slide_edges_visible(image, geometry):
+-    """Check the outer face-to-gutter transitions on all four sides."""
++def slide_edge_offset(image, pixels, center, direction, face, gutter):
++    if tile_color_distance(gutter, face) < 9:
++        return None
++    x, y = center
++    ux, uy = direction
++    for step in range(-5, 6):
++        px, py = x + ux * step, y + uy * step
++        if 0 <= px < image.width and 0 <= py < image.height:
++            color = pixels[px, py]
++            if tile_color_distance(color, gutter) < tile_color_distance(color, face):
++                return step
++    return None
++
++
++def slide_edges(image, geometry):
++    """Measure the outer tile boundaries relative to this grid, in thumbnail pixels."""
+     x, y, dx, dy, size = geometry
+     if (round(x - dx / 2) < 0 or round(y - dy / 2) < 0
+             or round(x + 3.5 * dx) >= image.width or round(y + 3.5 * dy) >= image.height):
+-        return False
++        return None
++    pixels = image.load()
++    sides = []
+     for ux, uy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+-        edges = 0
++        offsets = []
+         for lane in range(4):
+             col = lane if ux == 0 else max(0, 3 * ux)
+             row = lane if uy == 0 else max(0, 3 * uy)
+             a, b = x + col * dx, y + row * dy
+-            gutter = (round(a + ux * dx / 2), round(b + uy * dy / 2))
+-            face = (round(a + ux * size * .45), round(b + uy * size * .45))
+-            if tile_color_distance(image.getpixel(gutter), image.getpixel(face)) >= 9:
+-                edges += 1
+-        if edges < 3:
++            gutter = pixels[round(a + ux * dx / 2), round(b + uy * dy / 2)]
++            face = pixels[round(a + ux * size * .45), round(b + uy * size * .45)]
++            center = round(a + ux * size / 2), round(b + uy * size / 2)
++            offsets.append(slide_edge_offset(image, pixels, center, (ux, uy), face, gutter))
++        if offsets.count(None) > 1:
++            return None
++        sides.append(tuple(offsets))
++    return tuple(sides)
++
++
++def slide_edges_visible(image, geometry, reference=None):
++    current = slide_edges(image, geometry)
++    if current is None:
++        return False
++    if reference is None:
++        return True
++    for side, old in zip(current, reference):
++        matches = sum(a is not None and b is not None and abs(a - b) <= 2 for a, b in zip(side, old))
++        if matches < 3:
+             return False
+     return True
+-
+
+ class SlidingPuzzle:
+     def __init__(self, keys):
+@@ -7185,7 +7220,11 @@
+         # before looking for all sixteen faces again in the moving picture.
+         watching = (self.motion and self.motion.acknowledged and self.geometry
+                     and self.geometry == self.confirmed_geometry and self.pending_recovery is None
+-                    and self.motion.aligned(image) and slide_edges_visible(image, self.geometry))
++                    and self.motion.geometry == self.geometry and self.motion.on_grid(image))
++        if self.motion and self.motion.acknowledged and not watching:
++            # Rediscovery can fail on a displaced board with one unreadable tile.
++            # Never vote from the old grid after losing its visual reference.
++            self.motion = None
+         board = sliding_board(image, self.geometry) if watching else self.observed_board(image, now)
+         early = self.early_turn(image, board, obs, now)
+         if watching and early is None and board is None:

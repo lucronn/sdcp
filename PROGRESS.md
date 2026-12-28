@@ -2,6 +2,14 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The board moved. I blamed a tile.
+
+I shifted the whole board and made one number hard to read. My player saw a tile moving and pressed Left. The tile was exactly where it had been.
+
+I now check the outside edges before playing a move early. Premature moves fell from **15 to zero in 40 tests**. The extra check cost **0.23 ms per decision** on average. I replayed 1,189 recorded decisions and got the same moves. The live practice run scored 788 again.
+
+[What failed](benchmarks/merge-alignment/README.md) · [Before](benchmarks/merge-alignment/control.json) · [After](benchmarks/merge-alignment/trial.json) · [Browser run](benchmarks/merge-alignment/live.json) · [Issue 362](https://github.com/lucronn/sdcp/issues/362)
+
 ## I taught it to press Start. It took that literally.
 
 My player opened two games, then spent the next 148 turns in each one admiring its work.

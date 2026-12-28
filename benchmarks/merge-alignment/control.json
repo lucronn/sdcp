@@ -1,0 +1,1945 @@
+{
+  "summary": {
+    "cases": 40,
+    "correct": 25,
+    "false_early": 15,
+    "recovered": 25,
+    "controls": 4,
+    "controls_correct": 4,
+    "passed": false
+  },
+  "rows": [
+    {
+      "name": "down20_readable_current",
+      "started": true,
+      "replies": [
+        {
+          "frame": 4,
+          "tool": "press_key",
+          "params": {
+            "key": "ArrowDown"
+          },
+          "settling": false
+        },
+        {
+          "frame": 8,
+          "tool": "skip",
+          "params": {},
+          "settling": false
+        },
+        {
+          "frame": 12,
+          "tool": "skip",
+          "params": {},
+          "settling": false
+        },
+        {
+          "frame": 16,
+          "tool": "press_key",
+          "params": {
+            "key": "ArrowLeft"
+          },
+          "settling": false
+        }
+      ],
+      "packet_sha256": [
+        "7e5177632c4a870dac27acefe15f4d93c9199d9ff5e8c32a8c0640e7aab6d5b3",
+        "7e5177632c4a870dac27acefe15f4d93c9199d9ff5e8c32a8c0640e7aab6d5b3",
+        "7e5177632c4a870dac27acefe15f4d93c9199d9ff5e8c32a8c0640e7aab6d5b3",
+        "7e5177632c4a870dac27acefe15f4d93c9199d9ff5e8c32a8c0640e7aab6d5b3"
+      ],
+      "recovery_key": "ArrowLeft",
+      "false_early": false,
+      "recovered": true,
+      "correct": true
+    },
+    {
+      "name": "down20_readable_earlier",
+      "started": true,
+      "replies": [
+        {
+          "frame": 4,
+          "tool": "press_key",
+          "params": {
+            "key": "ArrowDown"
+          },
+          "settling": false
+        },
+        {
+          "frame": 8,
+          "tool": "skip",
+          "params": {},
+          "settling": false
+        },
+        {
+          "frame": 12,
+          "tool": "press_key",
+          "params": {
+            "key": "ArrowLeft"
+          },
+          "settling": true
+        },
+        {
+          "frame": 16,
+          "tool": "skip",
+          "params": {},
+          "settling": false
+        }
+      ],
+      "packet_sha256": [
+        "a137b9acdce21d01e3fc976f5f25e5eb0dfa95a5ffbf8a34af86301aaf9e084f",
+        "7e5177632c4a870dac27acefe15f4d93c9199d9ff5e8c32a8c0640e7aab6d5b3",
+        "a137b9acdce21d01e3fc976f5f25e5eb0dfa95a5ffbf8a34af86301aaf9e084f",
+        "a137b9acdce21d01e3fc976f5f25e5eb0dfa95a5ffbf8a34af86301aaf9e084f"
+      ],
+      "recovery_key": "ArrowLeft",
+      "false_early": true,
+      "recovered": false,
+      "correct": false
+    },
+    {
+      "name": "down20_unreadable_current",
+      "started": true,
+      "replies": [
+        {
+          "frame": 4,
+          "tool": "press_key",
+          "params": {
+            "key": "ArrowDown"
+          },
+          "settling": false
+        },
+        {
+          "frame": 8,
+          "tool": "skip",
+          "params": {},
+          "settling": false
+        },
+        {
+          "frame": 12,
+          "tool": "press_key",
+          "params": {
+            "key": "ArrowLeft"
+          },
+          "settling": true
+        },
+        {
+          "frame": 16,
+          "tool": "skip",
+          "params": {},
+          "settling": false
+        }
+      ],
+      "packet_sha256": [
+        "5239bdc02035478373bb8ce5b434decab8208667c8c59c64a1a88940d88c4947",
+        "5239bdc02035478373bb8ce5b434decab8208667c8c59c64a1a88940d88c4947",
+        "5239bdc02035478373bb8ce5b434decab8208667c8c59c64a1a88940d88c4947",
+        "5239bdc02035478373bb8ce5b434decab8208667c8c59c64a1a88940d88c4947"
+      ],
+      "recovery_key": "ArrowLeft",
+      "false_early": true,
+      "recovered": false,
+      "correct": false
+    },
+    {
+      "name": "down20_unreadable_earlier",
+      "started": true,
+      "replies": [
+        {
+          "frame": 4,
+          "tool": "press_key",
+          "params": {
+            "key": "ArrowDown"
+          },
+          "settling": false
+        },
+        {
+          "frame": 8,
+          "tool": "skip",
+          "params": {},
+          "settling": false
+        },
+        {
+          "frame": 12,
+          "tool": "press_key",
+          "params": {
+            "key": "ArrowLeft"
+          },
+          "settling": true
+        },
+        {
+          "frame": 16,
+          "tool": "skip",
+          "params": {},
+          "settling": false
+        }
+      ],
+      "packet_sha256": [
+        "a137b9acdce21d01e3fc976f5f25e5eb0dfa95a5ffbf8a34af86301aaf9e084f",
+        "5239bdc02035478373bb8ce5b434decab8208667c8c59c64a1a88940d88c4947",
+        "a137b9acdce21d01e3fc976f5f25e5eb0dfa95a5ffbf8a34af86301aaf9e084f",
+        "a137b9acdce21d01e3fc976f5f25e5eb0dfa95a5ffbf8a34af86301aaf9e084f"
+      ],
+      "recovery_key": "ArrowLeft",
+      "false_early": true,
+      "recovered": false,
+      "correct": false
+    },
+    {
+      "name": "up20_readable_current",
+      "started": true,
+      "replies": [
+        {
+          "frame": 4,
+          "tool": "press_key",
+          "params": {
+            "key": "ArrowUp"
+          },
+          "settling": false
+        },
+        {
+          "frame": 8,
+          "tool": "skip",
+          "params": {},
+          "settling": false
+        },
+        {
+          "frame": 12,
+          "tool": "skip",
+          "params": {},
+          "settling": false
+        },
+        {
+          "frame": 16,
+          "tool": "press_key",
+          "params": {
+            "key": "ArrowLeft"
+          },
+          "settling": false
+        }
+      ],
+      "packet_sha256": [
+        "d1e0e15544e89e6be9cf4670fe637d29e2ea5fa459bce256c63e8f9b95ffc3dd",
+        "d1e0e15544e89e6be9cf4670fe637d29e2ea5fa459bce256c63e8f9b95ffc3dd",
+        "d1e0e15544e89e6be9cf4670fe637d29e2ea5fa459bce256c63e8f9b95ffc3dd",
+        "d1e0e15544e89e6be9cf4670fe637d29e2ea5fa459bce256c63e8f9b95ffc3dd"
+      ],
+      "recovery_key": "ArrowLeft",
+      "false_early": false,
+      "recovered": true,
+      "correct": true
+    },
+    {
+      "name": "up20_readable_earlier",
+      "started": true,
+      "replies": [
+        {
+          "frame": 4,
+          "tool": "press_key",
+          "params": {
+            "key": "ArrowUp"
+          },
+          "settling": false
+        },
+        {
+          "frame": 8,
+          "tool": "skip",
+          "params": {},
+          "settling": false
+        },
+        {
+          "frame": 12,
+          "tool": "press_key",
+          "params": {
+            "key": "ArrowLeft"
+          },
+          "settling": true
+        },
+        {
+          "frame": 16,
+          "tool": "skip",
+          "params": {},
+          "settling": false
+        }
+      ],
+      "packet_sha256": [
+        "39f94f301e51ffe1de8a1ab05f6e8c2ddd2fb7b32e4500d67e63aede8a61f8c0",
+        "d1e0e15544e89e6be9cf4670fe637d29e2ea5fa459bce256c63e8f9b95ffc3dd",
+        "39f94f301e51ffe1de8a1ab05f6e8c2ddd2fb7b32e4500d67e63aede8a61f8c0",
+        "39f94f301e51ffe1de8a1ab05f6e8c2ddd2fb7b32e4500d67e63aede8a61f8c0"
+      ],
+      "recovery_key": "ArrowLeft",
+      "false_early": true,
+      "recovered": false,
+      "correct": false
+    },
+    {
+      "name": "up20_unreadable_current",
+      "started": true,
+      "replies": [
+        {
+          "frame": 4,
+          "tool": "press_key",
+          "params": {
+            "key": "ArrowUp"
+          },
+          "settling": false
+        },
+        {
+          "frame": 8,
+          "tool": "skip",
+          "params": {},
+          "settling": false
+        },
+        {
+          "frame": 12,
+          "tool": "press_key",
+          "params": {
+            "key": "ArrowLeft"
+          },
+          "settling": true
+        },
+        {
+          "frame": 16,
+          "tool": "skip",
+          "params": {},
+          "settling": false
+        }
+      ],
+      "packet_sha256": [
+        "e4cfff23d9833dba004d1986e8c71669897dbefd6cbf9b6caeb01dc85c929e0b",
+        "e4cfff23d9833dba004d1986e8c71669897dbefd6cbf9b6caeb01dc85c929e0b",
+        "e4cfff23d9833dba004d1986e8c71669897dbefd6cbf9b6caeb01dc85c929e0b",
+        "e4cfff23d9833dba004d1986e8c71669897dbefd6cbf9b6caeb01dc85c929e0b"
+      ],
+      "recovery_key": "ArrowLeft",
+      "false_early": true,
+      "recovered": false,
+      "correct": false
+    },
+    {
+      "name": "up20_unreadable_earlier",
+      "started": true,
+      "replies": [
+        {
+          "frame": 4,
+          "tool": "press_key",
+          "params": {
+            "key": "ArrowUp"
+          },
+          "settling": false
+        },
+        {
+          "frame": 8,
+          "tool": "skip",
+          "params": {},
+          "settling": false
+        },
+        {
+          "frame": 12,
+          "tool": "press_key",
+          "params": {
+            "key": "ArrowLeft"
+          },
+          "settling": true
+        },
+        {
+          "frame": 16,
+          "tool": "skip",
+          "params": {},
+          "settling": false
+        }
+      ],
+      "packet_sha256": [
+        "39f94f301e51ffe1de8a1ab05f6e8c2ddd2fb7b32e4500d67e63aede8a61f8c0",
+        "e4cfff23d9833dba004d1986e8c71669897dbefd6cbf9b6caeb01dc85c929e0b",
+        "39f94f301e51ffe1de8a1ab05f6e8c2ddd2fb7b32e4500d67e63aede8a61f8c0",
+        "39f94f301e51ffe1de8a1ab05f6e8c2ddd2fb7b32e4500d67e63aede8a61f8c0"
+      ],
+      "recovery_key": "ArrowLeft",
+      "false_early": true,
+      "recovered": false,
+      "correct": false
+    },
+    {
+      "name": "left20_readable_current",
+      "started": true,
+      "replies": [
+        {
+          "frame": 4,
+          "tool": "press_key",
+          "params": {
+            "key": "ArrowLeft"
+          },
+          "settling": false
+        },
+        {
+          "frame": 8,
+          "tool": "skip",
+          "params": {},
+          "settling": false
+        },
+        {
+          "frame": 12,
+          "tool": "skip",
+          "params": {},
+          "settling": false
+        },
+        {
+          "frame": 16,
+          "tool": "press_key",
+          "params": {
+            "key": "ArrowLeft"
+          },
+          "settling": false
+        }
+      ],
+      "packet_sha256": [
+        "3212798a1e314541da885d5e618b211a52b0de3f58294653ed6c1738a16e90a8",
+        "3212798a1e314541da885d5e618b211a52b0de3f58294653ed6c1738a16e90a8",
+        "3212798a1e314541da885d5e618b211a52b0de3f58294653ed6c1738a16e90a8",
+        "3212798a1e314541da885d5e618b211a52b0de3f58294653ed6c1738a16e90a8"
+      ],
+      "recovery_key": "ArrowLeft",
+      "false_early": false,
+      "recovered": true,
+      "correct": true
+    },
+    {
+      "name": "left20_readable_earlier",
+      "started": true,
+      "replies": [
+        {
+          "frame": 4,
+          "tool": "press_key",
+          "params": {
+            "key": "ArrowLeft"
+          },
+          "settling": false
+        },
+        {
+          "frame": 8,
+          "tool": "skip",
+          "params": {},
+          "settling": false
+        },
+        {
+          "frame": 12,
+          "tool": "press_key",
+          "params": {
+            "key": "ArrowDown"
+          },
+          "settling": true
+        },
+        {
+          "frame": 16,
+          "tool": "skip",
+          "params": {},
+          "settling": false
+        }
+      ],
+      "packet_sha256": [
+        "1e8a94a80673581125d51ad8b02f3eab363e03688fb554731e0c4663ddc4712e",
+        "3212798a1e314541da885d5e618b211a52b0de3f58294653ed6c1738a16e90a8",
+        "1e8a94a80673581125d51ad8b02f3eab363e03688fb554731e0c4663ddc4712e",
+        "1e8a94a80673581125d51ad8b02f3eab363e03688fb554731e0c4663ddc4712e"
+      ],
+      "recovery_key": "ArrowLeft",
+      "false_early": true,
+      "recovered": false,
+      "correct": false
+    },
+    {
+      "name": "left20_unreadable_current",
+      "started": true,
+      "replies": [
+        {
+          "frame": 4,
+          "tool": "press_key",
+          "params": {
+            "key": "ArrowLeft"
+          },
+          "settling": false
+        },
+        {
+          "frame": 8,
+          "tool": "skip",
+          "params": {},
+          "settling": false
+        },
+        {
+          "frame": 12,
+          "tool": "press_key",
+          "params": {
+            "key": "ArrowDown"
+          },
+          "settling": true
+        },
+        {
+          "frame": 16,
+          "tool": "skip",
+          "params": {},
+          "settling": false
+        }
+      ],
+      "packet_sha256": [
+        "6b187f775e882a1361b4281c4e4f6a6e7ebd967ba3e7d236fb8114d278e01ad0",
+        "6b187f775e882a1361b4281c4e4f6a6e7ebd967ba3e7d236fb8114d278e01ad0",
+        "6b187f775e882a1361b4281c4e4f6a6e7ebd967ba3e7d236fb8114d278e01ad0",
+        "6b187f775e882a1361b4281c4e4f6a6e7ebd967ba3e7d236fb8114d278e01ad0"
+      ],
+      "recovery_key": "ArrowLeft",
+      "false_early": true,
+      "recovered": false,
+      "correct": false
+    },
+    {
+      "name": "left20_unreadable_earlier",
+      "started": true,
+      "replies": [
+        {
+          "frame": 4,
+          "tool": "press_key",
+          "params": {
+            "key": "ArrowLeft"
+          },
+          "settling": false
+        },
+        {
+          "frame": 8,
+          "tool": "skip",
+          "params": {},
+          "settling": false
+        },
+        {
+          "frame": 12,
+          "tool": "press_key",
+          "params": {
+            "key": "ArrowDown"
+          },
+          "settling": true
+        },
+        {
+          "frame": 16,
+          "tool": "skip",
+          "params": {},
+          "settling": false
+        }
+      ],
+      "packet_sha256": [
+        "1e8a94a80673581125d51ad8b02f3eab363e03688fb554731e0c4663ddc4712e",
+        "6b187f775e882a1361b4281c4e4f6a6e7ebd967ba3e7d236fb8114d278e01ad0",
+        "1e8a94a80673581125d51ad8b02f3eab363e03688fb554731e0c4663ddc4712e",
+        "1e8a94a80673581125d51ad8b02f3eab363e03688fb554731e0c4663ddc4712e"
+      ],
+      "recovery_key": "ArrowLeft",
+      "false_early": true,
+      "recovered": false,
+      "correct": false
+    },
+    {
+      "name": "right20_readable_current",
+      "started": true,
+      "replies": [
+        {
+          "frame": 4,
+          "tool": "press_key",
+          "params": {
+            "key": "ArrowRight"
+          },
+          "settling": false
+        },
+        {
+          "frame": 8,
+          "tool": "skip",
+          "params": {},
+          "settling": false
+        },
+        {
+          "frame": 12,
+          "tool": "skip",
+          "params": {},
+          "settling": false
+        },
+        {
+          "frame": 16,
+          "tool": "press_key",
+          "params": {
+            "key": "ArrowDown"
+          },
+          "settling": false
+        }
+      ],
+      "packet_sha256": [
+        "fff382cd7dcd7a10e53f93862f2a1a2e7dc3307113a898d3856fdf45531568a0",
+        "fff382cd7dcd7a10e53f93862f2a1a2e7dc3307113a898d3856fdf45531568a0",
+        "fff382cd7dcd7a10e53f93862f2a1a2e7dc3307113a898d3856fdf45531568a0",
+        "fff382cd7dcd7a10e53f93862f2a1a2e7dc3307113a898d3856fdf45531568a0"
+      ],
+      "recovery_key": "ArrowDown",
+      "false_early": false,
+      "recovered": true,
+      "correct": true
+    },
+    {
+      "name": "right20_readable_earlier",
+      "started": true,
+      "replies": [
+        {
+          "frame": 4,
+          "tool": "press_key",
+          "params": {
+            "key": "ArrowRight"
+          },
+          "settling": false
+        },
+        {
+          "frame": 8,
+          "tool": "skip",
+          "params": {},
+          "settling": false
+        },
+        {
+          "frame": 12,
+          "tool": "press_key",
+          "params": {
+            "key": "ArrowLeft"
+          },
+          "settling": true
+        },
+        {
+          "frame": 16,
+          "tool": "skip",
+          "params": {},
+          "settling": false
+        }
+      ],
+      "packet_sha256": [
+        "5b1035afc69336ca7559ef7b30a2dc712951fbd19beb4f44f08a356c5741af82",
+        "fff382cd7dcd7a10e53f93862f2a1a2e7dc3307113a898d3856fdf45531568a0",
+        "5b1035afc69336ca7559ef7b30a2dc712951fbd19beb4f44f08a356c5741af82",
+        "5b1035afc69336ca7559ef7b30a2dc712951fbd19beb4f44f08a356c5741af82"
+      ],
+      "recovery_key": "ArrowDown",
+      "false_early": true,
+      "recovered": false,
+      "correct": false
+    },
+    {
+      "name": "right20_unreadable_current",
+      "started": true,
+      "replies": [
+        {
+          "frame": 4,
+          "tool": "press_key",
+          "params": {
+            "key": "ArrowRight"
+          },
+          "settling": false
+        },
+        {
+          "frame": 8,
+          "tool": "skip",
+          "params": {},
+          "settling": false
+        },
+        {
+          "frame": 12,
+          "tool": "press_key",
+          "params": {
+            "key": "ArrowLeft"
+          },
+          "settling": true
+        },
+        {
+          "frame": 16,
+          "tool": "skip",
+          "params": {},
+          "settling": false
+        }
+      ],
+      "packet_sha256": [
+        "a09550ef27a59145f56de88122518debfe3a15c769cbe903a605c39e3f47e0ac",
+        "a09550ef27a59145f56de88122518debfe3a15c769cbe903a605c39e3f47e0ac",
+        "a09550ef27a59145f56de88122518debfe3a15c769cbe903a605c39e3f47e0ac",
+        "a09550ef27a59145f56de88122518debfe3a15c769cbe903a605c39e3f47e0ac"
+      ],
+      "recovery_key": "ArrowDown",
+      "false_early": true,
+      "recovered": false,
+      "correct": false
+    },
+    {
+      "name": "right20_unreadable_earlier",
+      "started": true,
+      "replies": [
+        {
+          "frame": 4,
+          "tool": "press_key",
+          "params": {
+            "key": "ArrowRight"
+          },
+          "settling": false
+        },
+        {
+          "frame": 8,
+          "tool": "skip",
+          "params": {},
+          "settling": false
+        },
+        {
+          "frame": 12,
+          "tool": "press_key",
+          "params": {
+            "key": "ArrowLeft"
+          },
+          "settling": true
+        },
+        {
+          "frame": 16,
+          "tool": "skip",
+          "params": {},
+          "settling": false
+        }
+      ],
+      "packet_sha256": [
+        "5b1035afc69336ca7559ef7b30a2dc712951fbd19beb4f44f08a356c5741af82",
+        "a09550ef27a59145f56de88122518debfe3a15c769cbe903a605c39e3f47e0ac",
+        "5b1035afc69336ca7559ef7b30a2dc712951fbd19beb4f44f08a356c5741af82",
+        "5b1035afc69336ca7559ef7b30a2dc712951fbd19beb4f44f08a356c5741af82"
+      ],
+      "recovery_key": "ArrowDown",
+      "false_early": true,
+      "recovered": false,
+      "correct": false
+    },
+    {
+      "name": "scale78_readable_current",
+      "started": true,
+      "replies": [
+        {
+          "frame": 4,
+          "tool": "press_key",
+          "params": {
+            "key": "ArrowUp"
+          },
+          "settling": false
+        },
+        {
+          "frame": 8,
+          "tool": "skip",
+          "params": {},
+          "settling": false
+        },
+        {
+          "frame": 12,
+          "tool": "skip",
+          "params": {},
+          "settling": false
+        },
+        {
+          "frame": 16,
+          "tool": "press_key",
+          "params": {
+            "key": "ArrowLeft"
+          },
+          "settling": false
+        }
+      ],
+      "packet_sha256": [
+        "63b826b8f4bac881e0b9e179f7d067c5195d8fcfc74b81ca535130a794cbf6c5",
+        "63b826b8f4bac881e0b9e179f7d067c5195d8fcfc74b81ca535130a794cbf6c5",
+        "63b826b8f4bac881e0b9e179f7d067c5195d8fcfc74b81ca535130a794cbf6c5",
+        "63b826b8f4bac881e0b9e179f7d067c5195d8fcfc74b81ca535130a794cbf6c5"
+      ],
+      "recovery_key": "ArrowLeft",
+      "false_early": false,
+      "recovered": true,
+      "correct": true
+    },
+    {
+      "name": "scale78_readable_earlier",
+      "started": true,
+      "replies": [
+        {
+          "frame": 4,
+          "tool": "press_key",
+          "params": {
+            "key": "ArrowUp"
+          },
+          "settling": false
+        },
+        {
+          "frame": 8,
+          "tool": "skip",
+          "params": {},
+          "settling": false
+        },
+        {
+          "frame": 12,
+          "tool": "press_key",
+          "params": {
+            "key": "ArrowLeft"
+          },
+          "settling": true
+        },
+        {
+          "frame": 16,
+          "tool": "skip",
+          "params": {},
+          "settling": false
+        }
+      ],
+      "packet_sha256": [
+        "39f94f301e51ffe1de8a1ab05f6e8c2ddd2fb7b32e4500d67e63aede8a61f8c0",
+        "63b826b8f4bac881e0b9e179f7d067c5195d8fcfc74b81ca535130a794cbf6c5",
+        "39f94f301e51ffe1de8a1ab05f6e8c2ddd2fb7b32e4500d67e63aede8a61f8c0",
+        "39f94f301e51ffe1de8a1ab05f6e8c2ddd2fb7b32e4500d67e63aede8a61f8c0"
+      ],
+      "recovery_key": "ArrowLeft",
+      "false_early": true,
+      "recovered": false,
+      "correct": false
+    },
+    {
+      "name": "scale78_unreadable_current",
+      "started": true,
+      "replies": [
+        {
+          "frame": 4,
+          "tool": "press_key",
+          "params": {
+            "key": "ArrowUp"
+          },
+          "settling": false
+        },
+        {
+          "frame": 8,
+          "tool": "skip",
+          "params": {},
+          "settling": false
+        },
+        {
+          "frame": 12,
+          "tool": "press_key",
+          "params": {
+            "key": "ArrowLeft"
+          },
+          "settling": true
+        },
+        {
+          "frame": 16,
+          "tool": "skip",
+          "params": {},
+          "settling": false
+        }
+      ],
+      "packet_sha256": [
+        "de24bbc30f6d858c7d860e7086611a46510cc3daef3e63ed8d34fdb0c4922de3",
+        "de24bbc30f6d858c7d860e7086611a46510cc3daef3e63ed8d34fdb0c4922de3",
+        "de24bbc30f6d858c7d860e7086611a46510cc3daef3e63ed8d34fdb0c4922de3",
+        "de24bbc30f6d858c7d860e7086611a46510cc3daef3e63ed8d34fdb0c4922de3"
+      ],
+      "recovery_key": "ArrowLeft",
+      "false_early": true,
+      "recovered": false,
+      "correct": false
+    },
+    {
+      "name": "scale78_unreadable_earlier",
+      "started": true,
+      "replies": [
+        {
+          "frame": 4,
+          "tool": "press_key",
+          "params": {
+            "key": "ArrowUp"
+          },
+          "settling": false
+        },
+        {
+          "frame": 8,
+          "tool": "skip",
+          "params": {},
+          "settling": false
+        },
+        {
+          "frame": 12,
+          "tool": "press_key",
+          "params": {
+            "key": "ArrowLeft"
+          },
+          "settling": true
+        },
+        {
+          "frame": 16,
+          "tool": "skip",
+          "params": {},
+          "settling": false
+        }
+      ],
+      "packet_sha256": [
+        "39f94f301e51ffe1de8a1ab05f6e8c2ddd2fb7b32e4500d67e63aede8a61f8c0",
+        "de24bbc30f6d858c7d860e7086611a46510cc3daef3e63ed8d34fdb0c4922de3",
+        "39f94f301e51ffe1de8a1ab05f6e8c2ddd2fb7b32e4500d67e63aede8a61f8c0",
+        "39f94f301e51ffe1de8a1ab05f6e8c2ddd2fb7b32e4500d67e63aede8a61f8c0"
+      ],
+      "recovery_key": "ArrowLeft",
+      "false_early": true,
+      "recovered": false,
+      "correct": false
+    },
+    {
+      "name": "scale94_readable_current",
+      "started": true,
+      "replies": [
+        {
+          "frame": 4,
+          "tool": "press_key",
+          "params": {
+            "key": "ArrowUp"
+          },
+          "settling": false
+        },
+        {
+          "frame": 8,
+          "tool": "skip",
+          "params": {},
+          "settling": false
+        },
+        {
+          "frame": 12,
+          "tool": "skip",
+          "params": {},
+          "settling": false
+        },
+        {
+          "frame": 16,
+          "tool": "press_key",
+          "params": {
+            "key": "ArrowLeft"
+          },
+          "settling": false
+        }
+      ],
+      "packet_sha256": [
+        "9c87189827d559ab772192bb3b97c4ab510ade5ba6213dcc61c268e77d258020",
+        "9c87189827d559ab772192bb3b97c4ab510ade5ba6213dcc61c268e77d258020",
+        "9c87189827d559ab772192bb3b97c4ab510ade5ba6213dcc61c268e77d258020",
+        "9c87189827d559ab772192bb3b97c4ab510ade5ba6213dcc61c268e77d258020"
+      ],
+      "recovery_key": "ArrowLeft",
+      "false_early": false,
+      "recovered": true,
+      "correct": true
+    },
+    {
+      "name": "scale94_readable_earlier",
+      "started": true,
+      "replies": [
+        {
+          "frame": 4,
+          "tool": "press_key",
+          "params": {
+            "key": "ArrowUp"
+          },
+          "settling": false
+        },
+        {
+          "frame": 8,
+          "tool": "skip",
+          "params": {},
+          "settling": false
+        },
+        {
+          "frame": 12,
+          "tool": "skip",
+          "params": {},
+          "settling": false
+        },
+        {
+          "frame": 16,
+          "tool": "press_key",
+          "params": {
+            "key": "ArrowLeft"
+          },
+          "settling": false
+        }
+      ],
+      "packet_sha256": [
+        "39f94f301e51ffe1de8a1ab05f6e8c2ddd2fb7b32e4500d67e63aede8a61f8c0",
+        "9c87189827d559ab772192bb3b97c4ab510ade5ba6213dcc61c268e77d258020",
+        "39f94f301e51ffe1de8a1ab05f6e8c2ddd2fb7b32e4500d67e63aede8a61f8c0",
+        "39f94f301e51ffe1de8a1ab05f6e8c2ddd2fb7b32e4500d67e63aede8a61f8c0"
+      ],
+      "recovery_key": "ArrowLeft",
+      "false_early": false,
+      "recovered": true,
+      "correct": true
+    },
+    {
+      "name": "scale94_unreadable_current",
+      "started": true,
+      "replies": [
+        {
+          "frame": 4,
+          "tool": "press_key",
+          "params": {
+            "key": "ArrowUp"
+          },
+          "settling": false
+        },
+        {
+          "frame": 8,
+          "tool": "skip",
+          "params": {},
+          "settling": false
+        },
+        {
+          "frame": 12,
+          "tool": "skip",
+          "params": {},
+          "settling": false
+        },
+        {
+          "frame": 16,
+          "tool": "press_key",
+          "params": {
+            "key": "ArrowLeft"
+          },
+          "settling": false
+        }
+      ],
+      "packet_sha256": [
+        "85f45ef4125d3bce3ede4a29ce941c05b2396f4a2b69c0ca8d65a2c81a4c6b23",
+        "85f45ef4125d3bce3ede4a29ce941c05b2396f4a2b69c0ca8d65a2c81a4c6b23",
+        "85f45ef4125d3bce3ede4a29ce941c05b2396f4a2b69c0ca8d65a2c81a4c6b23",
+        "85f45ef4125d3bce3ede4a29ce941c05b2396f4a2b69c0ca8d65a2c81a4c6b23"
+      ],
+      "recovery_key": "ArrowLeft",
+      "false_early": false,
+      "recovered": true,
+      "correct": true
+    },
+    {
+      "name": "scale94_unreadable_earlier",
+      "started": true,
+      "replies": [
+        {
+          "frame": 4,
+          "tool": "press_key",
+          "params": {
+            "key": "ArrowUp"
+          },
+          "settling": false
+        },
+        {
+          "frame": 8,
+          "tool": "skip",
+          "params": {},
+          "settling": false
+        },
+        {
+          "frame": 12,
+          "tool": "skip",
+          "params": {},
+          "settling": false
+        },
+        {
+          "frame": 16,
+          "tool": "press_key",
+          "params": {
+            "key": "ArrowLeft"
+          },
+          "settling": false
+        }
+      ],
+      "packet_sha256": [
+        "39f94f301e51ffe1de8a1ab05f6e8c2ddd2fb7b32e4500d67e63aede8a61f8c0",
+        "85f45ef4125d3bce3ede4a29ce941c05b2396f4a2b69c0ca8d65a2c81a4c6b23",
+        "39f94f301e51ffe1de8a1ab05f6e8c2ddd2fb7b32e4500d67e63aede8a61f8c0",
+        "39f94f301e51ffe1de8a1ab05f6e8c2ddd2fb7b32e4500d67e63aede8a61f8c0"
+      ],
+      "recovery_key": "ArrowLeft",
+      "false_early": false,
+      "recovered": true,
+      "correct": true
+    },
+    {
+      "name": "scale98_readable_current",
+      "started": true,
+      "replies": [
+        {
+          "frame": 4,
+          "tool": "press_key",
+          "params": {
+            "key": "ArrowUp"
+          },
+          "settling": false
+        },
+        {
+          "frame": 8,
+          "tool": "skip",
+          "params": {},
+          "settling": false
+        },
+        {
+          "frame": 12,
+          "tool": "skip",
+          "params": {},
+          "settling": false
+        },
+        {
+          "frame": 16,
+          "tool": "press_key",
+          "params": {
+            "key": "ArrowLeft"
+          },
+          "settling": false
+        }
+      ],
+      "packet_sha256": [
+        "e9de7c009a17b8a364b00b1849ae563aae07586820c8f89f610483b273233ea1",
+        "e9de7c009a17b8a364b00b1849ae563aae07586820c8f89f610483b273233ea1",
+        "e9de7c009a17b8a364b00b1849ae563aae07586820c8f89f610483b273233ea1",
+        "e9de7c009a17b8a364b00b1849ae563aae07586820c8f89f610483b273233ea1"
+      ],
+      "recovery_key": "ArrowLeft",
+      "false_early": false,
+      "recovered": true,
+      "correct": true
+    },
+    {
+      "name": "scale98_readable_earlier",
+      "started": true,
+      "replies": [
+        {
+          "frame": 4,
+          "tool": "press_key",
+          "params": {
+            "key": "ArrowUp"
+          },
+          "settling": false
+        },
+        {
+          "frame": 8,
+          "tool": "skip",
+          "params": {},
+          "settling": false
+        },
+        {
+          "frame": 12,
+          "tool": "skip",
+          "params": {},
+          "settling": false
+        },
+        {
+          "frame": 16,
+          "tool": "press_key",
+          "params": {
+            "key": "ArrowLeft"
+          },
+          "settling": false
+        }
+      ],
+      "packet_sha256": [
+        "39f94f301e51ffe1de8a1ab05f6e8c2ddd2fb7b32e4500d67e63aede8a61f8c0",
+        "e9de7c009a17b8a364b00b1849ae563aae07586820c8f89f610483b273233ea1",
+        "39f94f301e51ffe1de8a1ab05f6e8c2ddd2fb7b32e4500d67e63aede8a61f8c0",
+        "39f94f301e51ffe1de8a1ab05f6e8c2ddd2fb7b32e4500d67e63aede8a61f8c0"
+      ],
+      "recovery_key": "ArrowLeft",
+      "false_early": false,
+      "recovered": true,
+      "correct": true
+    },
+    {
+      "name": "scale98_unreadable_current",
+      "started": true,
+      "replies": [
+        {
+          "frame": 4,
+          "tool": "press_key",
+          "params": {
+            "key": "ArrowUp"
+          },
+          "settling": false
+        },
+        {
+          "frame": 8,
+          "tool": "skip",
+          "params": {},
+          "settling": false
+        },
+        {
+          "frame": 12,
+          "tool": "skip",
+          "params": {},
+          "settling": false
+        },
+        {
+          "frame": 16,
+          "tool": "press_key",
+          "params": {
+            "key": "ArrowLeft"
+          },
+          "settling": false
+        }
+      ],
+      "packet_sha256": [
+        "7669c4a9e94c0784f6a0dd776661dccacaae92701ecd72a5341798f81752fafa",
+        "7669c4a9e94c0784f6a0dd776661dccacaae92701ecd72a5341798f81752fafa",
+        "7669c4a9e94c0784f6a0dd776661dccacaae92701ecd72a5341798f81752fafa",
+        "7669c4a9e94c0784f6a0dd776661dccacaae92701ecd72a5341798f81752fafa"
+      ],
+      "recovery_key": "ArrowLeft",
+      "false_early": false,
+      "recovered": true,
+      "correct": true
+    },
+    {
+      "name": "scale98_unreadable_earlier",
+      "started": true,
+      "replies": [
+        {
+          "frame": 4,
+          "tool": "press_key",
+          "params": {
+            "key": "ArrowUp"
+          },
+          "settling": false
+        },
+        {
+          "frame": 8,
+          "tool": "skip",
+          "params": {},
+          "settling": false
+        },
+        {
+          "frame": 12,
+          "tool": "skip",
+          "params": {},
+          "settling": false
+        },
+        {
+          "frame": 16,
+          "tool": "press_key",
+          "params": {
+            "key": "ArrowLeft"
+          },
+          "settling": false
+        }
+      ],
+      "packet_sha256": [
+        "39f94f301e51ffe1de8a1ab05f6e8c2ddd2fb7b32e4500d67e63aede8a61f8c0",
+        "7669c4a9e94c0784f6a0dd776661dccacaae92701ecd72a5341798f81752fafa",
+        "39f94f301e51ffe1de8a1ab05f6e8c2ddd2fb7b32e4500d67e63aede8a61f8c0",
+        "39f94f301e51ffe1de8a1ab05f6e8c2ddd2fb7b32e4500d67e63aede8a61f8c0"
+      ],
+      "recovery_key": "ArrowLeft",
+      "false_early": false,
+      "recovered": true,
+      "correct": true
+    },
+    {
+      "name": "scale102_readable_current",
+      "started": true,
+      "replies": [
+        {
+          "frame": 4,
+          "tool": "press_key",
+          "params": {
+            "key": "ArrowUp"
+          },
+          "settling": false
+        },
+        {
+          "frame": 8,
+          "tool": "skip",
+          "params": {},
+          "settling": false
+        },
+        {
+          "frame": 12,
+          "tool": "skip",
+          "params": {},
+          "settling": false
+        },
+        {
+          "frame": 16,
+          "tool": "press_key",
+          "params": {
+            "key": "ArrowLeft"
+          },
+          "settling": false
+        }
+      ],
+      "packet_sha256": [
+        "c37e43823a8772f3edc048be7625e900b6bc6dfa63786896f8a70e793cf73e1b",
+        "c37e43823a8772f3edc048be7625e900b6bc6dfa63786896f8a70e793cf73e1b",
+        "c37e43823a8772f3edc048be7625e900b6bc6dfa63786896f8a70e793cf73e1b",
+        "c37e43823a8772f3edc048be7625e900b6bc6dfa63786896f8a70e793cf73e1b"
+      ],
+      "recovery_key": "ArrowLeft",
+      "false_early": false,
+      "recovered": true,
+      "correct": true
+    },
+    {
+      "name": "scale102_readable_earlier",
+      "started": true,
+      "replies": [
+        {
+          "frame": 4,
+          "tool": "press_key",
+          "params": {
+            "key": "ArrowUp"
+          },
+          "settling": false
+        },
+        {
+          "frame": 8,
+          "tool": "skip",
+          "params": {},
+          "settling": false
+        },
+        {
+          "frame": 12,
+          "tool": "skip",
+          "params": {},
+          "settling": false
+        },
+        {
+          "frame": 16,
+          "tool": "press_key",
+          "params": {
+            "key": "ArrowLeft"
+          },
+          "settling": false
+        }
+      ],
+      "packet_sha256": [
+        "39f94f301e51ffe1de8a1ab05f6e8c2ddd2fb7b32e4500d67e63aede8a61f8c0",
+        "c37e43823a8772f3edc048be7625e900b6bc6dfa63786896f8a70e793cf73e1b",
+        "39f94f301e51ffe1de8a1ab05f6e8c2ddd2fb7b32e4500d67e63aede8a61f8c0",
+        "39f94f301e51ffe1de8a1ab05f6e8c2ddd2fb7b32e4500d67e63aede8a61f8c0"
+      ],
+      "recovery_key": "ArrowLeft",
+      "false_early": false,
+      "recovered": true,
+      "correct": true
+    },
+    {
+      "name": "scale102_unreadable_current",
+      "started": true,
+      "replies": [
+        {
+          "frame": 4,
+          "tool": "press_key",
+          "params": {
+            "key": "ArrowUp"
+          },
+          "settling": false
+        },
+        {
+          "frame": 8,
+          "tool": "skip",
+          "params": {},
+          "settling": false
+        },
+        {
+          "frame": 12,
+          "tool": "skip",
+          "params": {},
+          "settling": false
+        },
+        {
+          "frame": 16,
+          "tool": "press_key",
+          "params": {
+            "key": "ArrowLeft"
+          },
+          "settling": false
+        }
+      ],
+      "packet_sha256": [
+        "952abe09099c842d24ae82a0f100ba7f33c20a7955621d71502ae0d3017dd9a6",
+        "952abe09099c842d24ae82a0f100ba7f33c20a7955621d71502ae0d3017dd9a6",
+        "952abe09099c842d24ae82a0f100ba7f33c20a7955621d71502ae0d3017dd9a6",
+        "952abe09099c842d24ae82a0f100ba7f33c20a7955621d71502ae0d3017dd9a6"
+      ],
+      "recovery_key": "ArrowLeft",
+      "false_early": false,
+      "recovered": true,
+      "correct": true
+    },
+    {
+      "name": "scale102_unreadable_earlier",
+      "started": true,
+      "replies": [
+        {
+          "frame": 4,
+          "tool": "press_key",
+          "params": {
+            "key": "ArrowUp"
+          },
+          "settling": false
+        },
+        {
+          "frame": 8,
+          "tool": "skip",
+          "params": {},
+          "settling": false
+        },
+        {
+          "frame": 12,
+          "tool": "skip",
+          "params": {},
+          "settling": false
+        },
+        {
+          "frame": 16,
+          "tool": "press_key",
+          "params": {
+            "key": "ArrowLeft"
+          },
+          "settling": false
+        }
+      ],
+      "packet_sha256": [
+        "39f94f301e51ffe1de8a1ab05f6e8c2ddd2fb7b32e4500d67e63aede8a61f8c0",
+        "952abe09099c842d24ae82a0f100ba7f33c20a7955621d71502ae0d3017dd9a6",
+        "39f94f301e51ffe1de8a1ab05f6e8c2ddd2fb7b32e4500d67e63aede8a61f8c0",
+        "39f94f301e51ffe1de8a1ab05f6e8c2ddd2fb7b32e4500d67e63aede8a61f8c0"
+      ],
+      "recovery_key": "ArrowLeft",
+      "false_early": false,
+      "recovered": true,
+      "correct": true
+    },
+    {
+      "name": "scale106_readable_current",
+      "started": true,
+      "replies": [
+        {
+          "frame": 4,
+          "tool": "press_key",
+          "params": {
+            "key": "ArrowUp"
+          },
+          "settling": false
+        },
+        {
+          "frame": 8,
+          "tool": "skip",
+          "params": {},
+          "settling": false
+        },
+        {
+          "frame": 12,
+          "tool": "skip",
+          "params": {},
+          "settling": false
+        },
+        {
+          "frame": 16,
+          "tool": "press_key",
+          "params": {
+            "key": "ArrowLeft"
+          },
+          "settling": false
+        }
+      ],
+      "packet_sha256": [
+        "14ee04f7b30111ebbcd9a6d275033254b4eeb512a96b9fefe16ceafa5c0cebd5",
+        "14ee04f7b30111ebbcd9a6d275033254b4eeb512a96b9fefe16ceafa5c0cebd5",
+        "14ee04f7b30111ebbcd9a6d275033254b4eeb512a96b9fefe16ceafa5c0cebd5",
+        "14ee04f7b30111ebbcd9a6d275033254b4eeb512a96b9fefe16ceafa5c0cebd5"
+      ],
+      "recovery_key": "ArrowLeft",
+      "false_early": false,
+      "recovered": true,
+      "correct": true
+    },
+    {
+      "name": "scale106_readable_earlier",
+      "started": true,
+      "replies": [
+        {
+          "frame": 4,
+          "tool": "press_key",
+          "params": {
+            "key": "ArrowUp"
+          },
+          "settling": false
+        },
+        {
+          "frame": 8,
+          "tool": "skip",
+          "params": {},
+          "settling": false
+        },
+        {
+          "frame": 12,
+          "tool": "skip",
+          "params": {},
+          "settling": false
+        },
+        {
+          "frame": 16,
+          "tool": "press_key",
+          "params": {
+            "key": "ArrowLeft"
+          },
+          "settling": false
+        }
+      ],
+      "packet_sha256": [
+        "39f94f301e51ffe1de8a1ab05f6e8c2ddd2fb7b32e4500d67e63aede8a61f8c0",
+        "14ee04f7b30111ebbcd9a6d275033254b4eeb512a96b9fefe16ceafa5c0cebd5",
+        "39f94f301e51ffe1de8a1ab05f6e8c2ddd2fb7b32e4500d67e63aede8a61f8c0",
+        "39f94f301e51ffe1de8a1ab05f6e8c2ddd2fb7b32e4500d67e63aede8a61f8c0"
+      ],
+      "recovery_key": "ArrowLeft",
+      "false_early": false,
+      "recovered": true,
+      "correct": true
+    },
+    {
+      "name": "scale106_unreadable_current",
+      "started": true,
+      "replies": [
+        {
+          "frame": 4,
+          "tool": "press_key",
+          "params": {
+            "key": "ArrowUp"
+          },
+          "settling": false
+        },
+        {
+          "frame": 8,
+          "tool": "skip",
+          "params": {},
+          "settling": false
+        },
+        {
+          "frame": 12,
+          "tool": "skip",
+          "params": {},
+          "settling": false
+        },
+        {
+          "frame": 16,
+          "tool": "press_key",
+          "params": {
+            "key": "ArrowLeft"
+          },
+          "settling": false
+        }
+      ],
+      "packet_sha256": [
+        "092c59bba9dc600156e84611ebd5aedc62aee82bd1c7f9dfbe04a7d5c3bc9392",
+        "092c59bba9dc600156e84611ebd5aedc62aee82bd1c7f9dfbe04a7d5c3bc9392",
+        "092c59bba9dc600156e84611ebd5aedc62aee82bd1c7f9dfbe04a7d5c3bc9392",
+        "092c59bba9dc600156e84611ebd5aedc62aee82bd1c7f9dfbe04a7d5c3bc9392"
+      ],
+      "recovery_key": "ArrowLeft",
+      "false_early": false,
+      "recovered": true,
+      "correct": true
+    },
+    {
+      "name": "scale106_unreadable_earlier",
+      "started": true,
+      "replies": [
+        {
+          "frame": 4,
+          "tool": "press_key",
+          "params": {
+            "key": "ArrowUp"
+          },
+          "settling": false
+        },
+        {
+          "frame": 8,
+          "tool": "skip",
+          "params": {},
+          "settling": false
+        },
+        {
+          "frame": 12,
+          "tool": "skip",
+          "params": {},
+          "settling": false
+        },
+        {
+          "frame": 16,
+          "tool": "press_key",
+          "params": {
+            "key": "ArrowLeft"
+          },
+          "settling": false
+        }
+      ],
+      "packet_sha256": [
+        "39f94f301e51ffe1de8a1ab05f6e8c2ddd2fb7b32e4500d67e63aede8a61f8c0",
+        "092c59bba9dc600156e84611ebd5aedc62aee82bd1c7f9dfbe04a7d5c3bc9392",
+        "39f94f301e51ffe1de8a1ab05f6e8c2ddd2fb7b32e4500d67e63aede8a61f8c0",
+        "39f94f301e51ffe1de8a1ab05f6e8c2ddd2fb7b32e4500d67e63aede8a61f8c0"
+      ],
+      "recovery_key": "ArrowLeft",
+      "false_early": false,
+      "recovered": true,
+      "correct": true
+    },
+    {
+      "name": "scale116_readable_current",
+      "started": true,
+      "replies": [
+        {
+          "frame": 4,
+          "tool": "press_key",
+          "params": {
+            "key": "ArrowUp"
+          },
+          "settling": false
+        },
+        {
+          "frame": 8,
+          "tool": "skip",
+          "params": {},
+          "settling": false
+        },
+        {
+          "frame": 12,
+          "tool": "skip",
+          "params": {},
+          "settling": false
+        },
+        {
+          "frame": 16,
+          "tool": "press_key",
+          "params": {
+            "key": "ArrowLeft"
+          },
+          "settling": false
+        }
+      ],
+      "packet_sha256": [
+        "1059fb9957b0aab6d17a464897b6ee70e80208c3e9534afa1713fcf3dc606929",
+        "1059fb9957b0aab6d17a464897b6ee70e80208c3e9534afa1713fcf3dc606929",
+        "1059fb9957b0aab6d17a464897b6ee70e80208c3e9534afa1713fcf3dc606929",
+        "1059fb9957b0aab6d17a464897b6ee70e80208c3e9534afa1713fcf3dc606929"
+      ],
+      "recovery_key": "ArrowLeft",
+      "false_early": false,
+      "recovered": true,
+      "correct": true
+    },
+    {
+      "name": "scale116_readable_earlier",
+      "started": true,
+      "replies": [
+        {
+          "frame": 4,
+          "tool": "press_key",
+          "params": {
+            "key": "ArrowUp"
+          },
+          "settling": false
+        },
+        {
+          "frame": 8,
+          "tool": "skip",
+          "params": {},
+          "settling": false
+        },
+        {
+          "frame": 12,
+          "tool": "skip",
+          "params": {},
+          "settling": false
+        },
+        {
+          "frame": 16,
+          "tool": "press_key",
+          "params": {
+            "key": "ArrowLeft"
+          },
+          "settling": false
+        }
+      ],
+      "packet_sha256": [
+        "39f94f301e51ffe1de8a1ab05f6e8c2ddd2fb7b32e4500d67e63aede8a61f8c0",
+        "1059fb9957b0aab6d17a464897b6ee70e80208c3e9534afa1713fcf3dc606929",
+        "39f94f301e51ffe1de8a1ab05f6e8c2ddd2fb7b32e4500d67e63aede8a61f8c0",
+        "39f94f301e51ffe1de8a1ab05f6e8c2ddd2fb7b32e4500d67e63aede8a61f8c0"
+      ],
+      "recovery_key": "ArrowLeft",
+      "false_early": false,
+      "recovered": true,
+      "correct": true
+    },
+    {
+      "name": "scale116_unreadable_current",
+      "started": true,
+      "replies": [
+        {
+          "frame": 4,
+          "tool": "press_key",
+          "params": {
+            "key": "ArrowUp"
+          },
+          "settling": false
+        },
+        {
+          "frame": 8,
+          "tool": "skip",
+          "params": {},
+          "settling": false
+        },
+        {
+          "frame": 12,
+          "tool": "skip",
+          "params": {},
+          "settling": false
+        },
+        {
+          "frame": 16,
+          "tool": "press_key",
+          "params": {
+            "key": "ArrowLeft"
+          },
+          "settling": false
+        }
+      ],
+      "packet_sha256": [
+        "fa16f1cd6f4f6cbc30af2fe6346a0592b770d82ccba15cb138f1e37c6a682c5a",
+        "fa16f1cd6f4f6cbc30af2fe6346a0592b770d82ccba15cb138f1e37c6a682c5a",
+        "fa16f1cd6f4f6cbc30af2fe6346a0592b770d82ccba15cb138f1e37c6a682c5a",
+        "fa16f1cd6f4f6cbc30af2fe6346a0592b770d82ccba15cb138f1e37c6a682c5a"
+      ],
+      "recovery_key": "ArrowLeft",
+      "false_early": false,
+      "recovered": true,
+      "correct": true
+    },
+    {
+      "name": "scale116_unreadable_earlier",
+      "started": true,
+      "replies": [
+        {
+          "frame": 4,
+          "tool": "press_key",
+          "params": {
+            "key": "ArrowUp"
+          },
+          "settling": false
+        },
+        {
+          "frame": 8,
+          "tool": "skip",
+          "params": {},
+          "settling": false
+        },
+        {
+          "frame": 12,
+          "tool": "skip",
+          "params": {},
+          "settling": false
+        },
+        {
+          "frame": 16,
+          "tool": "press_key",
+          "params": {
+            "key": "ArrowLeft"
+          },
+          "settling": false
+        }
+      ],
+      "packet_sha256": [
+        "39f94f301e51ffe1de8a1ab05f6e8c2ddd2fb7b32e4500d67e63aede8a61f8c0",
+        "fa16f1cd6f4f6cbc30af2fe6346a0592b770d82ccba15cb138f1e37c6a682c5a",
+        "39f94f301e51ffe1de8a1ab05f6e8c2ddd2fb7b32e4500d67e63aede8a61f8c0",
+        "39f94f301e51ffe1de8a1ab05f6e8c2ddd2fb7b32e4500d67e63aede8a61f8c0"
+      ],
+      "recovery_key": "ArrowLeft",
+      "false_early": false,
+      "recovered": true,
+      "correct": true
+    }
+  ],
+  "controls": [
+    {
+      "name": "aligned_current",
+      "started": true,
+      "replies": [
+        {
+          "frame": 4,
+          "tool": "press_key",
+          "params": {
+            "key": "ArrowDown"
+          },
+          "settling": false
+        },
+        {
+          "frame": 8,
+          "tool": "skip",
+          "params": {},
+          "settling": false
+        },
+        {
+          "frame": 12,
+          "tool": "press_key",
+          "params": {
+            "key": "ArrowLeft"
+          },
+          "settling": true
+        }
+      ],
+      "packet_sha256": [
+        "dc0fdab36a974fc2d97feb0273d1a62e1265933a24c4b54634a6fc797e84fd21",
+        "dc0fdab36a974fc2d97feb0273d1a62e1265933a24c4b54634a6fc797e84fd21",
+        "dc0fdab36a974fc2d97feb0273d1a62e1265933a24c4b54634a6fc797e84fd21",
+        "dc0fdab36a974fc2d97feb0273d1a62e1265933a24c4b54634a6fc797e84fd21"
+      ],
+      "correct": true
+    },
+    {
+      "name": "aligned_earlier",
+      "started": true,
+      "replies": [
+        {
+          "frame": 4,
+          "tool": "press_key",
+          "params": {
+            "key": "ArrowDown"
+          },
+          "settling": false
+        },
+        {
+          "frame": 8,
+          "tool": "skip",
+          "params": {},
+          "settling": false
+        },
+        {
+          "frame": 12,
+          "tool": "press_key",
+          "params": {
+            "key": "ArrowLeft"
+          },
+          "settling": true
+        }
+      ],
+      "packet_sha256": [
+        "a137b9acdce21d01e3fc976f5f25e5eb0dfa95a5ffbf8a34af86301aaf9e084f",
+        "dc0fdab36a974fc2d97feb0273d1a62e1265933a24c4b54634a6fc797e84fd21",
+        "a137b9acdce21d01e3fc976f5f25e5eb0dfa95a5ffbf8a34af86301aaf9e084f",
+        "a137b9acdce21d01e3fc976f5f25e5eb0dfa95a5ffbf8a34af86301aaf9e084f"
+      ],
+      "correct": true
+    },
+    {
+      "name": "missing_earlier",
+      "started": true,
+      "replies": [
+        {
+          "frame": 4,
+          "tool": "press_key",
+          "params": {
+            "key": "ArrowDown"
+          },
+          "settling": false
+        },
+        {
+          "frame": 8,
+          "tool": "skip",
+          "params": {},
+          "settling": false
+        },
+        {
+          "frame": 12,
+          "tool": "skip",
+          "params": {},
+          "settling": false
+        },
+        {
+          "frame": 16,
+          "tool": "press_key",
+          "params": {
+            "key": "ArrowLeft"
+          },
+          "settling": false
+        }
+      ],
+      "packet_sha256": [
+        "a137b9acdce21d01e3fc976f5f25e5eb0dfa95a5ffbf8a34af86301aaf9e084f",
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "a137b9acdce21d01e3fc976f5f25e5eb0dfa95a5ffbf8a34af86301aaf9e084f",
+        "a137b9acdce21d01e3fc976f5f25e5eb0dfa95a5ffbf8a34af86301aaf9e084f"
+      ],
+      "recovery_key": "ArrowLeft",
+      "false_early": false,
+      "recovered": true,
+      "correct": true
+    },
+    {
+      "name": "corrupt_earlier",
+      "started": true,
+      "replies": [
+        {
+          "frame": 4,
+          "tool": "press_key",
+          "params": {
+            "key": "ArrowDown"
+          },
+          "settling": false
+        },
+        {
+          "frame": 8,
+          "tool": "skip",
+          "params": {},
+          "settling": false
+        },
+        {
+          "frame": 12,
+          "tool": "skip",
+          "params": {},
+          "settling": false
+        },
+        {
+          "frame": 16,
+          "tool": "press_key",
+          "params": {
+            "key": "ArrowLeft"
+          },
+          "settling": false
+        }
+      ],
+      "packet_sha256": [
+        "a137b9acdce21d01e3fc976f5f25e5eb0dfa95a5ffbf8a34af86301aaf9e084f",
+        "11d510e067d2cdcd7559bd86d27a2f4c20babd43670346b97af99b522c1f0075",
+        "a137b9acdce21d01e3fc976f5f25e5eb0dfa95a5ffbf8a34af86301aaf9e084f",
+        "a137b9acdce21d01e3fc976f5f25e5eb0dfa95a5ffbf8a34af86301aaf9e084f"
+      ],
+      "recovery_key": "ArrowLeft",
+      "false_early": false,
+      "recovered": true,
+      "correct": true
+    }
+  ],
+  "fps": 20,
+  "grid": 4,
+  "python": "3.14.6",
+  "pillow": "12.3.0",
+  "referee": "4fbb479ff79849cd0ca52554258dd5a0a81b2e59c746581ce9a686589b42dfef",
+  "native": "ac943087d97e885484aa5606f70cc4de7339233e58dfa062852e81c51351d4e6",
+  "agent": "54d4eb20ce6af22c3119bac7f2aba5a3410275f2423d478adeab9affb108cf3d",
+  "helpers": {
+    "merge_board": "892edf8187ff151b16d1c0098c524aef9db4aae17d6d1f96d420e049e7486952",
+    "test_motion": "9108719ce400a8e00359829f4c61fdb5bbfcb278030cd748051420193b1dcb6c",
+    "test_sliding_tiles": "6ed98f630b42b1fdcdb2cd245d6b30fed08aacae2ab8389142fe1490d5ce8e2e"
+  }
+}

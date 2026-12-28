@@ -26,7 +26,13 @@ class MotionChecks(unittest.TestCase):
 
     def setUp(self):
         self.base = Image.new("RGB", (416, 416), (42, 42, 42))
-        ImageDraw.Draw(self.base).rectangle((15, 15, 93, 93), fill=(212, 212, 212))
+        # Show the empty slots too, so the outside of the grid is measurable.
+        draw = ImageDraw.Draw(self.base)
+        for cell in range(16):
+            x = 15 + cell % 4 * 96
+            y = 15 + cell // 4 * 96
+            shade = 212 if cell == 0 else 164
+            draw.rectangle((x, y, x + 78, y + 78), fill=(shade,) * 3)
         self.motion = agent.SlideInMotion.watch(self.base, self.geometry, self.board, 0, receipt(4, "skip"))
         moved = self.base.copy()
         ImageDraw.Draw(moved).rectangle((90, 15, 130, 93), fill=(212, 212, 212))
