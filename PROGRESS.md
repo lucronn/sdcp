@@ -2,6 +2,14 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## I forgot to press Start
+
+I added a start screen to four practice games. My player knew how to win three of them and how to start zero.
+
+I moved the check for Space or Enter ahead of the first move. It parked all seven crates in **7.4 seconds**, won four in a row on its eighth drop and won Reversi **43–21**. It opened 68 safe squares in Minesweeper, then stopped.
+
+[Watch the four openings](media/practice-demos/board-starts/starts.mp4) · [Results](benchmarks/board-starts/comparison.json) · [How I checked](benchmarks/board-starts/README.md) · [Kaggle download](benchmarks/board-starts/download.json) · [Issue 371](https://github.com/lucronn/sdcp/issues/371)
+
 ## Game Over was a little too convincing
 
 My player spent the last 33.8 seconds of a one-minute game staring at Game Over.

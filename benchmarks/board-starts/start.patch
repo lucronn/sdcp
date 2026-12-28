@@ -1,0 +1,123 @@
+--- a/agent.py
++++ b/agent.py
+@@ -8057,6 +8057,79 @@
+         return tool, params
+ 
+ 
++class BoardStart:
++    """Wait for a playable board after one documented keyboard start."""
++
++    @classmethod
++    def from_controls(cls, controls, board):
++        key, _ = round_binding(controls)
++        if key not in ("Space", "Enter"):
++            return None
++        starts = [clause.strip() for clause in re.split(r'[.!?;\n]+', controls)
++                  if re.search(r'\b(?:start|begin|launch)(?:s|ing)?\b|\bto play\b', clause)]
++        if len(starts) != 1 or round_binding(starts[0])[0] != key:
++            return None
++        if re.search(r'\bany key\b', starts[0]):
++            return None
++        return cls(key, board)
++
++    def __init__(self, key, board):
++        self.key = key
++        self.board = board
++        self.sent = None
++        self.accepted = False
++
++    def visible(self, jpeg, image):
++        # Reuse the same geometry as the planner, without advancing its state.
++        if self.board == "discs":
++            from disc_board import read_board
++            return read_board(game_thumbnail(jpeg, min(512, image.width))) is not None
++        if self.board == "columns":
++            from column_game import board_grid
++            return board_grid(game_thumbnail(jpeg, 600), square_faces) is not None
++        if self.board == "crates":
++            from crate_puzzle import read_board
++            return read_board(jpeg)[0] is not None
++        from minefield import opening_grid
++        return opening_grid(np.asarray(image.convert("L"), dtype=np.int16)) is not None
++
++    def advance(self, obs):
++        skip = "skip", {}
++        frame, grid, fps = obs.frame, obs.info.get("grid_frames"), obs.info.get("fps")
++        if np is None or not all(type(n) is int and n > 0 for n in (frame, grid, fps)):
++            return skip
++        if self.sent is not None and not self.accepted:
++            tick = (obs.last_action or {}).get("run_frame")
++            if (frame != self.sent + grid or not merge_receipt(obs, "press_key")
++                    or type(tick) is not int or not self.sent < tick <= frame):
++                return skip
++            self.accepted = True
++        if (obs.program_left_s > 0 or obs.held.get("keys") or obs.held.get("buttons")
++                or any(step.get("keys") or step.get("buttons") for step in obs.program)):
++            return skip
++        recent = obs.frames[-grid:]
++        if (grid < 2 or len(recent) != grid or not obs.image or recent[-1][1] != obs.image
++                or any(not jpeg or round(t * fps) != frame - grid + i
++                       for i, (t, jpeg) in enumerate(recent, 1))):
++            return skip
++        try:
++            with Image.open(BytesIO(obs.image)) as image:
++                if image.size != (obs.info["width"], obs.info["height"]):
++                    return skip
++                if self.visible(obs.image, image):
++                    return None
++                if self.sent is not None or any(jpeg != obs.image for _, jpeg in recent):
++                    return skip
++                # A blank loading frame cannot establish a waiting screen.
++                low, high = round_scene(image).convert("L").getextrema()
++                if high - low < 40:
++                    return skip
++        except (OSError, ValueError, Image.DecompressionBombError):
++            return skip
++        self.sent = frame
++        return "press_key", {"key": self.key}
++
++
+ class UnfamiliarGame:
+     def __init__(self):
+         from directed import DirectedDrag
+@@ -8079,9 +8152,11 @@
+ 
+     def configure(self, controls, goal):
+         self.brief = controls, goal
++        self.board_start = None
+         side = disc_side(controls, goal)
+         self.discs = DiscPlayer(side) if side else None
+         if self.discs:
++            self.board_start = BoardStart.from_controls(controls, "discs")
+             return
+         from odd_color import OddColor, shade_task
+         self.shade = OddColor() if shade_task(controls, goal) else None
+@@ -8098,6 +8173,7 @@
+             return
+         self.columns = ColumnGame() if column_rules(controls, goal) else None
+         if self.columns is not None:
++            self.board_start = BoardStart.from_controls(controls, "columns")
+             return
+         role = line_role(controls, goal)
+         configure_side = role == 'O' or re.search(r'\b(?:select|choose|pick)\s+(?:x|your mark)\b', controls)
+@@ -8203,6 +8279,8 @@
+         self.jump_key = runner_key(controls, goal)
+         self.colors = color_instructions(goal)
+         self.reset_navigation()
++        if self.crates or self.minefield:
++            self.board_start = BoardStart.from_controls(controls, "crates" if self.crates else "mines")
+ 
+     def reset_navigation(self):
+         from card_pairs import CardPairs
+@@ -8315,6 +8393,11 @@
+             self.confirmed_title = False
+             self.start_attempts = 0
+             self.next_look = now
++        if self.board_start is not None:
++            response = self.board_start.advance(obs)
++            if response is not None:
++                return response
++            self.board_start = None
+         if self.discs:
+             return self.discs.decide(obs, game_thumbnail)
+         if self.shade is not None:

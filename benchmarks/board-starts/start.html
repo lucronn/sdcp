@@ -1,0 +1,21 @@
+<!-- Offline practice title. The board and its timers run in the primary page. -->
+<script>
+(() => {
+    const cover = document.createElement("div");
+    cover.style.cssText = [
+        "all:initial", "position:fixed", "inset:0", "z-index:2147483647", "display:grid",
+        "place-items:center", "background:#15314a", "color:white", "font:600 4.8vw system-ui"
+    ].join(";");
+    cover.textContent = "Press START_KEY to start";
+    document.body.appendChild(cover);
+
+    function start(event) {
+        if (event.code !== "START_KEY" || event.repeat) return;
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        window.removeEventListener("keydown", start, true);
+        cover.remove();
+    }
+    window.addEventListener("keydown", start, true);
+})();
+</script>

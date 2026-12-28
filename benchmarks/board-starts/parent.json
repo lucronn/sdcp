@@ -1,0 +1,85 @@
+{
+  "notebook": "04e4ba1f4ba919a8aec3a59d41c652ac3d7c15825dc169757d51404bff2de441",
+  "agent": "8d4a895f67e6bab901ed3712fd1a1611912b96750ce8e5c34d4f5932903b82c6",
+  "api": "1.3",
+  "protocol": "73cb5a7adfc55544d8d6a1e328858a3adc4719aa09b0631ee1a27f59f40d93a6",
+  "games": {
+    "discs": {
+      "registry": "725ac68020d0c73d92cdee5f2a7ea57dd0ff154f0f39b722738c985364c4d6fc",
+      "description": "You play black. Finish with more discs than white. Bracket one or more white discs in a straight line between two black discs to flip them.",
+      "controls": "Click an empty square on the board to place a black disc. The computer plays white.",
+      "Space": {
+        "title": "bfe32d3f1ebf188ed1372b1f7b38eb70e3f15627eb17514f4f7bc0690b5caba6",
+        "planner": "DiscPlayer",
+        "calls": 149,
+        "skips": 149,
+        "seconds": 0.0147
+      },
+      "Enter": {
+        "title": "f5a6eb5ebb8aa80ee281cda63843ad951faabc69fa6d0be04aa47ad09ba7f97c",
+        "planner": "DiscPlayer",
+        "calls": 149,
+        "skips": 149,
+        "seconds": 0.0072
+      }
+    },
+    "columns": {
+      "registry": "f1294d7e98a8aa782280d0fea645c1230c8e5e37096c25e89dbfcf5f7f13e790",
+      "description": "Play against the computer. Connect four of your discs horizontally, vertically or diagonally before the opponent does.",
+      "controls": "Click a column to drop one disc into its lowest empty space. Take your turn on the empty board and after each computer reply. Keep the default settings.",
+      "Space": {
+        "title": "bfe32d3f1ebf188ed1372b1f7b38eb70e3f15627eb17514f4f7bc0690b5caba6",
+        "planner": "ColumnGame",
+        "calls": 149,
+        "skips": 149,
+        "seconds": 0.3939
+      },
+      "Enter": {
+        "title": "f5a6eb5ebb8aa80ee281cda63843ad951faabc69fa6d0be04aa47ad09ba7f97c",
+        "planner": "ColumnGame",
+        "calls": 149,
+        "skips": 149,
+        "seconds": 0.3821
+      }
+    },
+    "crates": {
+      "registry": "fd0eb87e180ace3c729cb1824c2a3f74d5741dd518631c49410c3fb5d984ba10",
+      "description": "Push all the crates onto the marked goal squares. Crates cannot be pulled or pushed through walls or other crates.",
+      "controls": "Use the arrow keys to walk one square per press and push a crate in front of you.",
+      "Space": {
+        "title": "bfe32d3f1ebf188ed1372b1f7b38eb70e3f15627eb17514f4f7bc0690b5caba6",
+        "planner": "CratePlayer",
+        "calls": 149,
+        "skips": 149,
+        "seconds": 0.0051
+      },
+      "Enter": {
+        "title": "f5a6eb5ebb8aa80ee281cda63843ad951faabc69fa6d0be04aa47ad09ba7f97c",
+        "planner": "CratePlayer",
+        "calls": 149,
+        "skips": 149,
+        "seconds": 0.0051
+      }
+    },
+    "minefield": {
+      "registry": "dfb44362cf1566abd09b120b5c75b966a751703c56a9dec36fdc5938b3075ef6",
+      "description": "Clear every square that does not contain a mine. Each revealed number tells you how many of its eight neighboring squares contain mines.",
+      "controls": "Left-click a covered square to reveal it.",
+      "Space": {
+        "title": "bfe32d3f1ebf188ed1372b1f7b38eb70e3f15627eb17514f4f7bc0690b5caba6",
+        "planner": "Minefield",
+        "calls": 149,
+        "skips": 149,
+        "seconds": 0.1267
+      },
+      "Enter": {
+        "title": "f5a6eb5ebb8aa80ee281cda63843ad951faabc69fa6d0be04aa47ad09ba7f97c",
+        "planner": "Minefield",
+        "calls": 149,
+        "skips": 149,
+        "seconds": 0.1095
+      }
+    }
+  },
+  "skips": 1192
+}
