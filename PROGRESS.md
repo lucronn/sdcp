@@ -2,6 +2,16 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The game kept up. The timer slipped.
+
+I gave one of the VM’s four CPU cores a full-time job hashing the same 64 KiB to simulate the load of a vision worker. It seemed happy enough.
+
+I ran the same minute of Freedoom four times. SDCP saw **33.63 visible changes a second** in one patch of the screen with the game alone and **33.67** with the busy core and an 8 ms timer. Each run had 2,100 output frames. The patch sometimes stayed still, so I only counted changes I could see.
+
+The timer had a harder time. With the game alone, 99% of wakes were within **1.76 ms** of schedule. With the extra work, that rose to **3.21 ms**. One wake was over a full tick late. I’ll test the timing on a separate core before relying on it for game input.
+
+[Four runs](benchmarks/desktop-demos/three-loops/headroom/result.json) · [How I counted frames](benchmarks/desktop-demos/three-loops/headroom/README.md) · [Raw samples](benchmarks/desktop-demos/three-loops/headroom/samples.json.gz) · [Recalculate](benchmarks/desktop-demos/three-loops/headroom/check.py) · [Issue 348](https://github.com/lucronn/sdcp/issues/348)
+
 ## Restoring the same desktop between trials
 
 I saved a running Linux desktop, changed one value on disk and another in memory, then restored it. Both original values came back. The same process kept drawing the screen for five seconds on each of two checks.
