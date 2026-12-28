@@ -2,6 +2,16 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Game Over was a little too convincing
+
+My player spent the last 33.8 seconds of a one-minute game staring at Game Over.
+
+I taught it to recognize a flight that ended before the first gate. It tried again, cleared two gates, crashed, then cleared seven more. **5 gates became 14** in the same minute. Its best flight went from 5 to 7.
+
+On two fresh practice courses the two versions made the same 448 decisions. Each cleared 24 gates across the pair.
+
+[Watch the replay](media/practice-demos/early-flight/retry.mp4) · [Three pairs](benchmarks/early-flight/comparison.json) · [The fix](benchmarks/early-flight/README.md) · [Kaggle download](benchmarks/early-flight/download.json) · [Issue 370](https://github.com/lucronn/sdcp/issues/370)
+
 ## I stopped two moves short
 
 I lost a game of Reversi by eight discs. With 16 squares left, my player had looked 14 moves ahead. Excellent timing.

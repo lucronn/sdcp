@@ -1,0 +1,103 @@
+--- a/flap_flight.py
++++ b/flap_flight.py
+@@ -224,7 +224,7 @@
+ 
+ 
+ class FlightTitle:
+-    """Remember opening edges that disappear when the pictured gates arrive."""
++    """Remember opening edges that disappear during verified play."""
+ 
+     def __init__(self, frame, view, bounds, ink):
+         self.start = frame
+@@ -235,6 +235,8 @@
+         self.gate_frame = None
+         self.first_absent = None
+         self.features = None
++        self.last_seen = frame
++        self.departure = self.early_features = None
+ 
+     @staticmethod
+     def edges(image, bounds):
+@@ -263,20 +265,47 @@
+             return None
+         return cls(frame, (obs.info["width"], obs.info["height"]), bounds, ink)
+ 
+-    def returned(self, obs, frame, grid, fps, small, thumbnail, gates):
++    def observe_departure(self, frame, grid, small, actor):
++        """Keep title evidence from consecutive views of a moving flyer."""
++        if frame != self.last_seen + grid:
++            self.departure = self.early_features = None
++        self.last_seen = frame
++        prior = self.departure
++        self.departure = None
++        if actor is None or self.early_features is not None:
++            return
++        absent = self.ink & ~self.edges(small, self.bounds)
++        if 2 * absent.sum() <= self.ink.sum():
++            return
++        self.departure = actor, absent
++        if prior is None:
++            return
++        (x, y, w, h), first = prior
++        nx, ny, nw, nh = actor
++        if (abs(nx - x) > max(1, w / 4) or abs(nw - w) > w / 4
++                or abs(nh - h) > h / 4 or not h / 2 <= abs(ny - y) <= 4 * h):
++            return
++        rows, cols = np.nonzero(first & absent)
++        if (len(cols) >= 64 and 2 * len(cols) > self.ink.sum()
++                and np.ptp(cols) >= self.ink.shape[1] // 4):
++            self.early_features = rows, cols
++            self.departure = None
++
++    def returned(self, obs, frame, grid, fps, small, thumbnail, gates, actor=None):
+         if self.ink is None or self.view != (obs.info["width"], obs.info["height"]):
+-            self.ink = None
++            self.ink = self.departure = self.early_features = None
+             return False
+         if not self.accepted:
+             receipt = getattr(obs, "last_action", None) or {}
+             tick = receipt.get("run_frame")
+-            if (frame != self.start + grid or not receipt.get("ok")
++            if (frame != self.start + grid or receipt.get("ok") is not True
+                     or receipt.get("tool") != "press_key" or type(tick) is not int
+                     or not self.start <= tick <= frame):
+                 self.ink = None
+                 return False
+             self.accepted = True
+         if self.features is None:
++            self.observe_departure(frame, grid, small, None if gates else actor)
+             if gates:
+                 absent = self.ink & ~self.edges(small, self.bounds)
+                 if self.gate_frame == frame - grid:
+@@ -531,7 +560,10 @@
+         self.heading_accepted = False
+ 
+     def scorecard_visible(self, obs, frame, grid, fps, scene, thumbnail, components):
+-        if not self.retry or self.title is None or self.title.ink is None or self.title.features is None:
++        if not self.retry or self.title is None or self.title.ink is None:
++            return False
++        early = self.title.features is None
++        if early and (scene is not None or self.title.early_features is None):
+             return False
+         gates = scene[-1] if scene else ()
+         x = gates[0][0] if gates else None
+@@ -561,6 +593,9 @@
+         other = flight_end_heading(thumbnail(before,480), components)
+         if other is None or max(abs(a-b) for a,b in zip(heading,other)) > 2:
+             return False
++        if early:
++            # Only a confirmed loss makes these edges eligible to restart play.
++            self.title.features = self.title.early_features
+         self.heading_tries += 1
+         self.heading_sent_at = frame
+         self.heading_accepted = False
+@@ -642,7 +677,8 @@
+         if self.launch_track is not None:
+             scene = self.check_launch(obs,frame,grid,fps,small,thumbnail,components,scene)
+         returned = self.title is not None and self.title.returned(
+-            obs, frame, grid, fps, small, thumbnail, scene and scene[-1])
++            obs, frame, grid, fps, small, thumbnail, scene and scene[-1],
++            scene[:4] if self.retry and scene else None)
+         if returned:
+             self.x = self.last_y = self.body_height = self.previous_frame = None
+             self.mark = FlightMark()
