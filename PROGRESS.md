@@ -2,6 +2,14 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## I told it to avoid green. It avoided the game.
+
+I added three words to a game my player could already beat. “Avoid green targets.” It spent the next 30 seconds looking at the Start button.
+
+The player now reads which color to hit and which to leave alone. It went from **0 to 14 hits in 14 shots**. I froze the code and tried all 56 color pairs at three screen sizes. **167 hits, one skipped shot and zero clicks on the forbidden color.**
+
+[Side by side](benchmarks/target-exclusions/comparison.png) · [How it works](benchmarks/target-exclusions/README.md) · [Browser run](benchmarks/target-exclusions/browser.json) · [Fresh trials](benchmarks/target-exclusions/fresh.json) · [Issue 364](https://github.com/lucronn/sdcp/issues/364)
+
 ## The board moved. I blamed a tile.
 
 I shifted the whole board and made one number hard to read. My player saw a tile moving and pressed Left. The tile was exactly where it had been.

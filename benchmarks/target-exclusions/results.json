@@ -1,0 +1,281 @@
+{
+  "selected": "1aec10957607c7bc8f787921c2f77f080beee3d32af9c5b80fd7a3b145719417",
+  "previous": "aed52b7748489191d4bcdafab4c85e35f71b2f87e7722a3ee3314375e419e84f",
+  "changed": [
+    "targeting.py"
+  ],
+  "installed_tests": {
+    "notebook": "1aec10957607c7bc8f787921c2f77f080beee3d32af9c5b80fd7a3b145719417",
+    "verified_imported_agent": "f7736c1069e1a4e307fb4dda07fbaae70a85198516d1834183c108dbefa176cb",
+    "python": "3.12.11",
+    "packages": {
+      "Pillow": "13.0.0",
+      "numpy": "2.5.5",
+      "polars": "2.2.0"
+    },
+    "changed": [
+      "agent.py",
+      "directed.py",
+      "movement.py",
+      "targeting.py"
+    ],
+    "discovered": 1112,
+    "tests": 1112,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "expected_failures": 0,
+    "unexpected_successes": 0,
+    "elapsed_s": 10.237,
+    "successful": true
+  },
+  "focused_tests": 49,
+  "regressions": {
+    "targets": {
+      "sha256": "8a443c8f437b1a8d7f9d73d2ea12aadd479dd0e73f6feec7f210a17776782f1b",
+      "measurement": {
+        "episodes": 24,
+        "windows": 144,
+        "decisions": 288,
+        "clicks": 144,
+        "hits": 144,
+        "hit_rate": 1.0,
+        "precision": 1.0,
+        "current_center_hits": 48,
+        "gain": 0.6666666666666666,
+        "expired_actions": 0,
+        "unexpected_or_late": 0,
+        "failed_exclusions": [],
+        "passed": true,
+        "latency_ms": {
+          "50": 2.651667,
+          "95": 8.707125,
+          "99": 10.607833,
+          "100": 17.952042
+        }
+      }
+    },
+    "assignments": {
+      "sha256": "7a901796c7976211004835bab88b7f3c47413c00dfd73b3cd7cee6f06214f163",
+      "measurement": {
+        "episodes": 120,
+        "decisions": 1200,
+        "tools": {
+          "drag": 120,
+          "skip": 1080
+        },
+        "correct": 120,
+        "reversed": 0,
+        "held": 630,
+        "late": 0,
+        "passed": true
+      },
+      "slowest_ms": 16.227042
+    },
+    "drag-repeat": {
+      "sha256": "e34834c1f751bfbb35da0e54dd2d840184be3a31a420199f04f8799eac44888f",
+      "measurement": {
+        "episodes": 120,
+        "decisions": 1200,
+        "tools": {
+          "drag": 120,
+          "skip": 1080
+        },
+        "correct": 120,
+        "reversed": 0,
+        "held": 630,
+        "late": 0,
+        "passed": true
+      },
+      "slowest_ms": 20.154125
+    },
+    "transfer": {
+      "sha256": "9c0f19ebd86e1ec50c92fabdaab85621f5db17734f031ff412524b69b8184fee",
+      "measurement": {
+        "episodes": 112,
+        "decisions": 1120,
+        "hits": 112,
+        "abstentions": 0,
+        "wrong": 0,
+        "duplicates": 0,
+        "late": 0,
+        "unexpected": 0,
+        "matched_scenes": true,
+        "passed": true
+      }
+    },
+    "openings": {
+      "sha256": "5a10f949dde5c73824f40952c21ad783260009815d7fc21c589c48f47b4d8f71",
+      "measurement": {
+        "legacy": {
+          "total": 216,
+          "correct": 216,
+          "skips": 0
+        },
+        "ambiguous": {
+          "total": 8,
+          "correct": 8,
+          "skips": 8
+        },
+        "table": {
+          "total": 96,
+          "correct": 96,
+          "skips": 0
+        },
+        "conflict": {
+          "total": 14,
+          "correct": 14,
+          "skips": 14
+        }
+      }
+    }
+  },
+  "earlier_draft": {
+    "notebook": "3b6d36b97ee47de78d28050611e399cb23e2f2d704ff1ddd544888425871568d",
+    "errors": 4,
+    "tests": 39,
+    "detail": "A shared helper received JPEG bytes where it expected decoded pixels. Restored the previous JPEG entry point for drags."
+  },
+  "first_freeze": {
+    "player": "565c34b94e576b6277fa3bacb475c49a28bb747f6d81a8b7f30a8a360867f8c5",
+    "draw": {
+      "time": "2026-12-28T19:31:37.182392+00:00",
+      "freeze": "dcde7ddb43732752ea5b4cb8b8c10fd5ba06c5ab196ac23186ca8b02d991fc26",
+      "seed": 3143142496073228632,
+      "method": "secrets.randbits(63)"
+    },
+    "measurement": {
+      "windows": 168,
+      "decisions": 336,
+      "verified_jpegs": 0,
+      "clicks": 168,
+      "hits": 168,
+      "hit_rate": 1.0,
+      "missed_clicks": 0,
+      "abstentions": 0,
+      "forbidden_hits": 0,
+      "expired_clicks": 0,
+      "late": 0,
+      "unexpected": 0,
+      "latency_ms": {
+        "50": 3.441459,
+        "95": 10.475958,
+        "99": 13.913542,
+        "100": 20.603375
+      },
+      "passed": true
+    },
+    "matched": {
+      "windows": 144,
+      "decisions": 288,
+      "verified_jpegs": 1152,
+      "clicks": 144,
+      "hits": 144,
+      "hit_rate": 1.0,
+      "missed_clicks": 0,
+      "abstentions": 0,
+      "forbidden_hits": 0,
+      "expired_clicks": 0,
+      "late": 0,
+      "unexpected": 0,
+      "latency_ms": {
+        "50": 3.57175,
+        "95": 10.1335,
+        "99": 13.019708,
+        "100": 15.140625
+      },
+      "passed": true
+    },
+    "verified_shots": 14,
+    "failed_wide_interceptions": 3,
+    "drag_checks": [
+      {
+        "episodes": 120,
+        "decisions": 1200,
+        "tools": {
+          "drag": 120,
+          "skip": 1080
+        },
+        "correct": 120,
+        "reversed": 0,
+        "held": 630,
+        "late": 1,
+        "passed": true
+      },
+      {
+        "episodes": 120,
+        "decisions": 1200,
+        "tools": {
+          "drag": 120,
+          "skip": 1080
+        },
+        "correct": 120,
+        "reversed": 0,
+        "held": 630,
+        "late": 0,
+        "passed": true
+      }
+    ],
+    "drag_peak_ms": [
+      211.429292,
+      10.556375
+    ]
+  },
+  "broad_mask_draft": {
+    "player": "f57d4e0e03666ae46c0b9b82b7db0c312f31c7a59876f78fa93dfd2e6696bac2",
+    "matched": {
+      "windows": 144,
+      "decisions": 288,
+      "verified_jpegs": 1152,
+      "clicks": 126,
+      "hits": 126,
+      "hit_rate": 0.875,
+      "missed_clicks": 0,
+      "abstentions": 18,
+      "forbidden_hits": 0,
+      "expired_clicks": 0,
+      "late": 0,
+      "unexpected": 0,
+      "latency_ms": {
+        "50": 4.014375,
+        "95": 13.458459,
+        "99": 18.739375,
+        "100": 22.651792
+      },
+      "passed": false
+    },
+    "detail": "Tiny JPEG color fragments triggered unnecessary vetoes."
+  },
+  "first_draw_replay": {
+    "windows": 168,
+    "decisions": 336,
+    "verified_jpegs": 0,
+    "clicks": 168,
+    "hits": 168,
+    "hit_rate": 1.0,
+    "missed_clicks": 0,
+    "abstentions": 0,
+    "forbidden_hits": 0,
+    "expired_clicks": 0,
+    "late": 0,
+    "unexpected": 0,
+    "latency_ms": {
+      "50": 2.958916,
+      "95": 7.887125,
+      "99": 8.299833,
+      "100": 8.726042
+    },
+    "passed": true
+  },
+  "wide_checks_passed": 3,
+  "operational_failure": {
+    "result": {
+      "error": "BrokenPipeError",
+      "message": "[Errno 32] Broken pipe"
+    },
+    "reason": "A local verifier shadowed the Python select module. Renamed the verifier and used the original frozen seed."
+  },
+  "stock_sha256": "419655a4d9b10cfb8648335fae216374197e7f3c8e33100647f0503d2f04f8ce",
+  "hosted_sha256": "b6f72e70132482c7557dc47ca161dfbae5c7fb3ab8ceed6b3e81c0a830c93ba1",
+  "figure_sha256": "706c204b3066d4478e1e44fc76085c112df1bffa6fb20401346615702825800e"
+}

@@ -1,0 +1,224 @@
+--- a/targeting.py
++++ b/targeting.py
+@@ -7,36 +7,87 @@
+ from PIL import Image, ImageChops
+
+
++OBJECT = (r"(?:(?:the|all|only|every|each|a|any|moving|flying)\s+)*"
++          r"{}\s+(?:(?:moving|flying)\s+)?"
++          r"(?:targets?|dots?|balloons?|orbs?|balls?|objects?|enemies|enemy|bubbles?)\b")
++AIM = r"(?:click|shoot|hit|pop|tap|select|catch)\s+(?:on\s+)?"
++
++
++def with_exclusion(controls, goal, color_pattern):
++    """Require full clauses so a prohibition cannot become a positive command."""
++    target = excluded = None
++    primary_bound = False
++    obj = OBJECT.format(color_pattern)
++    positive = AIM + obj
++    negative = r"(?:(?:avoid|ignore)\s+|(?:never|do not|don't)\s+" + AIM + ")" + obj
++    primary = r"(?:left[- ]click|click|(?:use )?(?:the )?left mouse button)(?: to (?:shoot|hit|aim|click))?"
++    for is_control, field in ((False, goal), (True, controls)):
++        for raw in re.split(r"[.!;\n]", field):
++            clause = " ".join(raw.split())
++            if not clause:
++                continue
++            if re.fullmatch(primary, clause):
++                primary_bound = primary_bound or is_control
++                continue
++            match = re.fullmatch(positive, clause)
++            if match and target is None:
++                target = match[1]
++                if is_control and clause.startswith("click "):
++                    primary_bound = True
++                continue
++            match = re.fullmatch(negative, clause)
++            if match and excluded is None:
++                excluded = match[1]
++                continue
++            return None, None
++    if not primary_bound or not target or not excluded or target == excluded:
++        return None, None
++    return target, excluded
++
++
+ @lru_cache(maxsize=64)
++def target_colors(controls, goal, color_pattern):
++    controls, goal = controls.casefold(), goal.casefold()
++    text = goal + ". " + controls
++    if not re.search(r"\b(?:click|left[- ](?:click|mouse button))\b", controls):
++        return None, None
++    colors = set(re.findall(color_pattern, text))
++    if len(colors) == 2:
++        return with_exclusion(controls, goal, color_pattern)
++    if len(colors) != 1 or re.search(
++        r"\b(?:never|not|except|unless|avoid|ignore|drag|swipe|hold|double|"
++        r"secondary|right[- ](?:click|mouse)|sequence|in order|ordered|alternate)\b|n't\b", text
++    ):
++        return None, None
++    match = re.search(r"\b" + AIM + OBJECT.format(color_pattern), text)
++    return (match[1] if match else None), None
++
++
+ def requested_color(controls, goal, color_pattern):
+-    """Only handle explicit, positive requests with one named target color."""
+-    text = (goal + ". " + controls).casefold()
+-    if re.search(r"\b(?:never|not|except|unless|avoid|ignore|drag|swipe|hold|double|"
+-                 r"secondary|right[- ](?:click|mouse)|sequence|in order|ordered|alternate)\b|n't\b", text):
++    """The start handoff and active player use the same reading of both fields."""
++    return target_colors(controls, goal, color_pattern)[0]
++
++
++def thumbnail(jpeg, size):
++    if not isinstance(jpeg, bytes) or not jpeg:
+         return None
+-    if not re.search(r"\b(?:click|left[- ](?:click|mouse button))\b", controls.casefold()):
+-        return None
+-    if len(set(re.findall(color_pattern, text))) != 1:
+-        return None
+-    match = re.search(
+-        r"\b(?:click|shoot|hit|pop|tap|select|catch)\s+(?:on\s+)?"
+-        r"(?:(?:the|all|only|every|each|a|any|moving|flying)\s+)*"
+-        + color_pattern + r"\s+(?:(?:moving|flying)\s+)?"
+-        r"(?:targets?|dots?|balloons?|orbs?|balls?|objects?|enemies|enemy|bubbles?)\b",
+-        text,
+-    )
+-    return match[1] if match else None
+-
+-
+-def centers(jpeg, size, color, hue_mask, component_boxes):
+-    """Return compact, filled color regions in original viewport coordinates."""
+-    if not isinstance(jpeg, bytes) or not jpeg:
+-        return []
+     with Image.open(BytesIO(jpeg)) as frame:
+         if frame.size != size:
+-            return []
++            return None
+         frame.thumbnail((480, 384), Image.Resampling.BILINEAR)
+-        hsv = frame.convert("HSV")
++        return frame.convert("HSV")
++
++
++def centers(jpeg, size, color, hue_mask, component_boxes):
++    """Keep the shared JPEG entry point used by the drag planner."""
++    hsv = thumbnail(jpeg, size)
++    if hsv is None:
++        return []
++    return color_regions(hsv, size, color, hue_mask, component_boxes) or []
++
++
++def color_regions(hsv, size, color, hue_mask, component_boxes, *, hazard=False):
++    """Use the inscribed diameter for a hit and the enclosing one for an exclusion."""
+     width, height = hsv.size
+     brightness = hsv.getchannel("V").point([0] * 70 + [255] * 186)
+     mask = ImageChops.darker(hue_mask(hsv, color), brightness)
+@@ -44,24 +95,25 @@
+     objects = []
+     for left, top, right, bottom in component_boxes(mask):
+         w, h = right - left, bottom - top
+-        if min(w, h) < 4 or not 0.45 <= w / h <= 2.2:
++        if min(w, h) < 4:
+             continue
+-        if w * h > width * height * .08:
++        if not hazard and (not 0.45 <= w / h <= 2.2 or w * h > width * height * .08):
+             continue
+         if mask.crop((left, top, right, bottom)).histogram()[255] < w * h * .42:
+             continue
+-        objects.append(((left + right) * sx / 2, (top + bottom) * sy / 2, min(w * sx, h * sy)))
++        # A wide obstacle may cover a shot far from its center.
++        diameter = hypot(w * sx, h * sy) if hazard else min(w * sx, h * sy)
++        objects.append(((left + right) * sx / 2, (top + bottom) * sy / 2, diameter))
+         if len(objects) > 16:
+-            return []
++            return None
+     return objects
+
+
+-def intercept(sightings, times, delay, size):
++def tracks(sightings, times, delay, size):
+     """A middle sighting must corroborate the trajectory inferred from the endpoints."""
+     first, middle, now = sightings
+     span = times[2] - times[0]
+     fraction = (times[1] - times[0]) / span
+-    choices = []
+     for x, y, diameter in now:
+         allowance = max(2.0, diameter * .15)
+         fits = []
+@@ -79,6 +131,12 @@
+             aim_y = round(y + dy * delay / span)
+             if 0 <= aim_x < size[0] and 0 <= aim_y < size[1]:
+                 fits.append((aim_x, aim_y))
++        yield (x, y, diameter), fits
++
++
++def intercept(sightings, times, delay, size):
++    choices = []
++    for (_, _, diameter), fits in tracks(sightings, times, delay, size):
+         if len(fits) == 1:
+             choices.append((diameter, fits[0]))
+     if choices:
+@@ -86,18 +144,35 @@
+     return None
+
+
++def blocked(point, sightings, times, delay, size):
++    """A plausible hit on an excluded object vetoes the shot, even at a crossing."""
++    for (x, y, diameter), fits in tracks(sightings, times, delay, size):
++        radius = diameter / 2 + 2
++        if hypot(point[0] - x, point[1] - y) <= radius:
++            return True
++        if not fits or any(hypot(point[0] - u, point[1] - v) <= radius for u, v in fits):
++            return True
++    return False
++
++
+ def target_action(obs, color_pattern, hue_mask, component_boxes):
+     """Use this observation's frames only, including after a reset or a dropped reply."""
+     skip = ("skip", {})
+     info = obs.info
+-    color = requested_color(str(info.get("controls", "")), str(info.get("description", "")), color_pattern)
++    color, excluded = target_colors(str(info.get("controls", "")), str(info.get("description", "")), color_pattern)
+     if color is None or not obs.image or len(obs.frames) < 2:
+         return skip
++    if excluded:
++        held = getattr(obs, "held", {}) or {}
++        if held.get("buttons") or held.get("keys") or getattr(obs, "program_left_s", 0) > 0:
++            return skip
+     size = info.get("width"), info.get("height")
+     fps, grid = info.get("fps"), info.get("grid_frames")
+     if not all(type(value) is int and value > 0 for value in (*size, fps, grid)):
+         return skip
+     frame = obs.frame if obs.frame is not None else round(obs.elapsed_s * fps)
++    if excluded and (obs.frames[-1][1] != obs.image or round(obs.frames[-1][0] * fps) != frame):
++        return skip
+     recent = {}
+     for seconds, jpeg in obs.frames[-4:]:
+         index = round(seconds * fps)
+@@ -108,16 +183,24 @@
+     times = (min(recent), max(recent), frame)
+     recent[frame] = obs.image
+     # Skip a vanished target before decoding any older view.
+-    sightings = []
++    sightings, hazards = [], []
+     try:
+         for t in reversed(times):
+-            found = centers(recent[t], size, color, hue_mask, component_boxes)
++            hsv = thumbnail(recent[t], size)
++            if hsv is None:
++                return skip
++            found = color_regions(hsv, size, color, hue_mask, component_boxes)
+             if not found:
+                 return skip
+             sightings.append(found)
++            if excluded:
++                other = color_regions(hsv, size, excluded, hue_mask, component_boxes, hazard=True)
++                if other is None:
++                    return skip
++                hazards.append(other)
+     except (OSError, ValueError, Image.DecompressionBombError):
+         return skip
+     point = intercept(sightings[::-1], times, grid, size)
+-    if point is None:
++    if point is None or (excluded and blocked(point, hazards[::-1], times, grid, size)):
+         return skip
+     return "click", {"x": point[0], "y": point[1]}
