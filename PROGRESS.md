@@ -42,9 +42,11 @@ I want to check that an unfamiliar game runs fast enough without seeing it befor
 
 I booted the VM three times and let the game run offline in Chromium. SDCP counted changes in the same small patch for one minute each time. **2,021, 2,020 and 2,024 changes.** That’s about 33.7 a second on the CPU. The cutoff is 30.
 
-The first ten-second check came in at 29.9. The longer runs gave the game a second to warm up once it started moving. The sealed games still need their own checks.
+The first ten-second check came in at 29.9. The longer runs gave the game a second to warm up once it started moving.
 
-[Measurements and earlier attempts](benchmarks/desktop-demos/three-loops/browser.json) · [Issue 350](https://github.com/lucronn/sdcp/issues/350)
+I need four unfamiliar games for the blind test. Of five candidates, **zero** have both a verified offline browser package and confirmed permission for automated play. The check stopped before the VM booted.
+
+[Browser measurements](benchmarks/desktop-demos/three-loops/browser.json) · [Admission checks](benchmarks/desktop-demos/three-loops/preflight.json) · [Issue 350](https://github.com/lucronn/sdcp/issues/350)
 
 ## The same start, twice
 

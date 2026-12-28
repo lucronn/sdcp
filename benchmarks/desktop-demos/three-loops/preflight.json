@@ -1,0 +1,40 @@
+{
+  "date_utc": "2026-12-28",
+  "scope": "Phase 1 host prerequisites before game launch",
+  "core_sha256": "f9007fdf67197acbf1f25763cd5ea3363c817d5ff3251dc9b443c0ea696bd17f",
+  "core_phase_1": {
+    "exit_code": 0,
+    "result_sha256": "025e80b65ea19eafcbb995751fe0b65ed788430e6eed4a31d89b2cfcc1802308"
+  },
+  "checks_sha256": "5ff6647e50c7f27f8feacf8f2398eb32ac43c0f7a8620e03e38a14361dab01a3",
+  "ordinary_jobs": {
+    "exit_code": 0,
+    "tested": [
+      "desktop",
+      "reading",
+      "form",
+      "viewer",
+      "contest"
+    ],
+    "game_process_starts": 0,
+    "supervisor_calls": 0
+  },
+  "game_gate": {
+    "exit_code": 1,
+    "manifest_sha256": "8ce3f0072880bfdcef6d48a5063c173d6975265a3fd2f88d683e84b700c8fcf7",
+    "seconds": 10.244,
+    "checklists": 5,
+    "qualified_candidate_engines": 0,
+    "required_engines": 4,
+    "development_title_checklists_complete": 1,
+    "reason": "Insufficient complete browser checklists",
+    "game_vm_started": false,
+    "disk_changes": 0
+  },
+  "local_negative_checks_exit_codes": {
+    "missing_core_receipt": 1,
+    "stale_core_receipt": 1,
+    "shared_guest_state": 1
+  },
+  "coverage": "Existing regression fixtures exercised the five ordinary jobs on the Linux host. The isolated game guest stayed off. The full game check remains open."
+}
