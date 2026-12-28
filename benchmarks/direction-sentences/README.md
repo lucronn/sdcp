@@ -31,17 +31,29 @@ All 1,112 installed tests passed. All 596 starter actions and pictures matched. 
 
 ## Reproduce
 
-Run from this directory with Python 3.12 and the [bar-redraw practice source and kit](../unfamiliar-game-coverage/README.md). Set `INSTALLED` to the practice source directory with its seven native helpers compiled for the local machine. Use an empty output folder for each build. The archives contain the original public JPEGs and organizer records needed by the replay tools.
+Run from this directory with Python 3.12, the practice runner’s dependencies and a C compiler available as `cc`. Set `SOURCE` to the extracted [bar-redraw source](https://github.com/lucronn/sdcp/releases/download/bar-redraw/practice-source.tar.gz) and `KIT` to the extracted API 1.3 organizer kit. Use fresh output paths. The [setup notes](../unfamiliar-game-coverage/README.md) give the archive digest. The [helper installer](../four-in-a-row/build.py) runs the notebook’s build cell locally.
 
 ```sh
 python -B ../notebook-receipts/rebuild.py "$SOURCE" "$KIT" .. builds
 python -B build_legends.py builds/receipts/sdcp-contest.ipynb "$SOURCE" "$KIT" .. revised
 python -I -B test_legends.py revised/modules "$KIT"
+export INSTALLED="$PWD/revised/source"
+cp -R revised/modules "$INSTALLED"
+cp "$SOURCE/notebook_imports.py" "$INSTALLED/"
+python -B - <<'PY'
+from pathlib import Path
+from runpy import run_path
+
+install_helpers = run_path("../four-in-a-row/build.py")["install_helpers"]
+install_helpers(Path("revised"))
+PY
 tar -xf openings.tar.xz
 tar -xf cameras.tar.xz
 python -I -B openings.py "$INSTALLED" "$KIT" .. revised/sdcp-contest.ipynb openings/walk openings/numbers check.json --seed 456689436339718
 python -I -B replay_live.py "$INSTALLED" "$KIT" .. revised/sdcp-contest.ipynb candidate/walk/game candidate/numbers/game replies.json
 python -B figure.py control candidate paired.png
 ```
+
+I tested these commands from a fresh extraction of the release. The rebuilt notebook matched byte for byte, the two replays matched every decision and all four board crops matched pixel for pixel. Local compiler and font differences can change the compiled file hashes and the lettering in the figure.
 
 The [opening archive](openings.tar.xz) includes the pictures needed for the first five walk decisions and first sixteen slide decisions. The trail uses the earlier [wide recording](../growing-trail/vacated/trial-wide.tar.xz). For new live games, [play.py](play.py) uses the staged public fixtures. The full audit also checks the installed notebook files and the organizer's server receipt in the original game directory. [Build](build.json) · [Issue 367](https://github.com/lucronn/sdcp/issues/367)
