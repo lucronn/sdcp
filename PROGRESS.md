@@ -2,6 +2,14 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## I lost two games to punctuation
+
+I put each movement key in its own sentence. My player spent the next 75 seconds standing still.
+
+I fixed the instruction reader. On the same boards it parked all seven crates in **7 seconds** and made **70 verified slides in 30 seconds**. I left three more moves out because the pictures couldn’t confirm them.
+
+[Side by side](benchmarks/direction-sentences/comparison.png) · [How I counted](benchmarks/direction-sentences/README.md) · [Live results](benchmarks/direction-sentences/verified.json) · [Kaggle download](benchmarks/direction-sentences/download-live.json) · [Issue 367](https://github.com/lucronn/sdcp/issues/367)
+
 ## I got the player past turn two
 
 It pressed Space. The game said that worked. My player crashed trying to read the good news.

@@ -1,0 +1,48 @@
+--- a/agent.py
++++ b/agent.py
+@@ -5635,6 +5635,27 @@
+     return (first, second) if first in DIRECTION_WORDS else (second, first)
+ 
+ 
++_DIRECTION_FIELDS = re.compile(r"\s*[,;]\s*(?:and\s+)?|\s+and\s+|\s*[\r\n]+\s*")
++
++
++def _direction_sentences(controls):
++    """Attach only adjacent key instructions to a scope. Keep contradictions for rejection."""
++    group = []
++    for text in re.split(r"[.!?]+", controls.lower()):
++        sentence = text.strip()
++        if not sentence:
++            continue
++        first = _DIRECTION_FIELDS.split(sentence, maxsplit=1)[0]
++        restricted = re.match(r"(?:never|avoid|do not|don't|except|instead|or|and)\b", sentence)
++        conflict = restricted and (_DIRECTION_PAIR.search(sentence) or _SPOKEN_DIRECTION.search(sentence))
++        if group and not (_listed_pair(first) or conflict):
++            yield "; ".join(group)
++            group = []
++        group.append(sentence)
++    if group:
++        yield "; ".join(group)
++
++
+ @lru_cache(maxsize=64)
+ def listed_direction_keys(controls, *, tiles=False, steering=False):
+     """Read an explicit movement legend. None leaves conventional bindings eligible."""
+@@ -5647,7 +5668,7 @@
+     if steering:
+         motion = r'\b(?:turn|steer|move|movement|navigate)\b'
+     result = None
+-    for sentence in re.split(r'[.!?]', controls.lower()):
++    for sentence in _direction_sentences(controls):
+         parts = re.split(r'\s*(?::|,|\bby pressing\b|\busing\b|\bwith\b)\s*', sentence, maxsplit=1)
+         if len(parts) != 2:
+             continue
+@@ -5659,7 +5680,7 @@
+             continue
+         if not (_DIRECTION_PAIR.search(legend) or _SPOKEN_DIRECTION.search(legend)):
+             continue
+-        fields = re.split(r'\s*[,;]\s*(?:and\s+)?|\s+and\s+', legend.strip())
++        fields = _DIRECTION_FIELDS.split(legend.strip())
+         mapping = {}
+         for field in fields:
+             pair = _listed_pair(field)
