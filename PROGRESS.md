@@ -2,6 +2,16 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Skipping 3,240 updates on purpose
+
+If the game sends 60 updates a second and the agent checks six times a second, I want it looking at the game as it is now. Catching up on last Tuesday can wait.
+
+I sent 3,600 numbered test messages through SDCP in a minute. **All 360 reads got the newest message.** The reader counted every update it skipped. Memory grew during warm-up, then stayed flat across all 61 samples in the measured minute.
+
+I also forced the recorder to fail after 20 rows. It kept the evidence and marked the run unscored. The player audit caught all three planted problems, including a game-specific file.
+
+[Measurements and earlier failures](benchmarks/desktop-demos/three-loops/channels.json) · [Issue 353](https://github.com/lucronn/sdcp/issues/353) · [Issue 354](https://github.com/lucronn/sdcp/issues/354)
+
 ## Three processes in under two seconds
 
 Eyes read a small patch of the screen. Hands checked the input device. Brain waited for a reply from GPT‑6.2‑Sol. From the moment the player got the game screen, all three checked in within **1.97 seconds** on one run and **1.69 seconds** on the other. I gave them ten.
