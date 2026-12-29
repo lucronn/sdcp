@@ -2,6 +2,28 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## I lost a yellow cat on a yellow sidewalk
+
+I fixed how SDCP tracks a truck when a painted arrow gets in the way. Quay Shift went from two lanes to all eight in 28 seconds. Across eight familiar games, the score went from **28 to 55 out of 64**.
+
+Then I tried four new games. **Four ties at zero.** Three sets of instructions tripped it up. In the fourth game, half the pavement qualified as a cat.
+
+The earlier version did win one of its four first attempts. It finished Ferry Fox in 23.6 seconds. I needed two wins in a single set. Both attempts fell short.
+
+Kaggle still showed #389 as pending at 08:04 UTC on December 29. The public score of 0.164 belongs to the December 28 entry.
+
+[Quay Shift and the first four rematches](media/practice-demos/unseen-roads/prior.mp4) · [Three crossings in four rematches](media/practice-demos/unseen-roads/repeat.mp4) · [Four new games](media/practice-demos/unseen-roads/fresh.mp4) · [Parcel Dash with the revised player](media/practice-demos/unseen-roads/known.mp4)
+
+[Earlier player on Ferry Fox and three new games](media/practice-demos/unseen-roads/transfer.mp4) · [Earlier player on Parcel Dash](media/practice-demos/unseen-roads/rematch.mp4)
+
+[How it works](benchmarks/unseen-roads/README.md) · [Latest results](benchmarks/unseen-roads/outcomes.json) · [53 more traffic estimates](benchmarks/unseen-roads/scan-report.json) · [Where it stopped](benchmarks/unseen-roads/bindings.json) · [Issue #397](https://github.com/lucronn/sdcp/issues/397)
+
+[Parcel Dash](benchmarks/unseen-roads/repair/known/results.json) · [First four rematches](benchmarks/unseen-roads/repair/prior/results.json) · [Second four rematches](benchmarks/unseen-roads/repair/repeat/results.json) · [Four new games](benchmarks/unseen-roads/repair/fresh/results.json)
+
+[Earlier verdict](benchmarks/unseen-roads/summary.json) · [Action comparison](benchmarks/unseen-roads/transfer/contrast.json) · [Earlier Parcel Dash settings](benchmarks/unseen-roads/rematch/registration.json) · [Results](benchmarks/unseen-roads/rematch/results.json) · [Replay](benchmarks/unseen-roads/rematch/trial-replay.json)
+
+[Earlier four settings](benchmarks/unseen-roads/transfer/registration.json) · [Results](benchmarks/unseen-roads/transfer/results.json) · [Replay](benchmarks/unseen-roads/transfer/trial-replay.json)
+
 ## I taught SDCP to cross the road
 
 My player spent 30 seconds waiting for a log to float past. It was a road.

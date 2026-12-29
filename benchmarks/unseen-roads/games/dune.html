@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Gecko Gap</title>
+  <style>
+    body { margin: 0; background: #171e2b; }
+    canvas { display: block; width: 640px; height: 400px; }
+  </style>
+</head>
+<body>
+<canvas width="640" height="400" aria-label="Gecko Gap. Hop from the bottom curb to the oasis with W, A, S and D."></canvas>
+<script>
+(() => {
+  'use strict';
+
+  const pen = document.querySelector('canvas').getContext('2d');
+  const road = '#34364a';
+  const ink = '#191e31';
+  const sand = '#f4b560';
+  const sandInk = '#633523';
+  const startX = 320;
+  const startY = 376;
+  const hop = 40;
+  const goal = 8;
+  let frame = 0;
+  let x = startX;
+  let row = 0;
+  let best = 0;
+
+  // Bottom to top. Speed is measured in pixels per 20 Hz frame.
+  const lanes = [
+    { type: 'cab',   width: 54, pitch: 210, offset:   0, speed:  2,   paint: '#ffbc33' },
+    { type: 'truck', width: 76, pitch: 266, offset: 173, speed: -2.5, paint: '#c186f2' },
+    { type: 'coupe', width: 48, pitch: 204, offset: 134, speed:  3,   paint: '#fa5e59' },
+    { type: 'bus',   width: 84, pitch: 285, offset:  18, speed: -2,   paint: '#42c3de' },
+    { type: 'truck', width: 68, pitch: 230, offset:  62, speed:  2.5, paint: '#ff8748' },
+    { type: 'coupe', width: 54, pitch: 200, offset: 122, speed: -3,   paint: '#d78df7' },
+    { type: 'cab',   width: 54, pitch: 236, offset:  70, speed:  2,   paint: '#63baf8' }
+  ];
+
+  function laneOffset(lane) {
+    return Math.round(lane.offset + frame * lane.speed) % lane.pitch;
+  }
+
+  function checkPosition() {
+    const lane = lanes[row - 1];
+    if (lane) {
+      const distance = (x - laneOffset(lane)) % lane.pitch;
+      const nearest = Math.abs(distance);
+      if (Math.min(nearest, lane.pitch - nearest) < lane.width / 2 + 11) {
+        row = 0;
+        x = startX;
+        return;
+      }
+    }
+    best = Math.max(row, best);
+  }
+
+  function rect(left, top, width, height, color) {
+    pen.fillStyle = color;
+    pen.fillRect(left, top, width, height);
+  }
+
+  function panel(left, top, width, height, color) {
+    rect(left + 2, top, width - 4, height, color);
+    rect(left, top + 2, width, height - 4, color);
+  }
+
+  function label(value, center, baseline, size, color) {
+    pen.font = 'bold ' + size + 'px "Courier New", monospace';
+    pen.fillStyle = color;
+    pen.textAlign = 'center';
+    pen.fillText(value, center, baseline);
+  }
+
+  function drawScore() {
+    rect(0, 0, 640, 32, ink);
+    // A striped sunset on the left edge of the sign.
+    panel(15, 5, 16, 16, '#ffca52');
+    rect(12, 11, 22, 4, '#ff9941');
+    rect(10, 16, 26, 4, '#fe735e');
+    rect(10, 20, 26, 2, ink);
+    rect(13, 22, 20, 3, '#fe735e');
+    label('GECKO GAP', 109, 23, 21, '#ffda82');
+    for (let i = 0; i < goal; i++) {
+      rect(199 + 32 * i, 8, 18, 16, i < best ? '#ffffff' : '#434853');
+    }
+    label('BEST', 509, 22, 17, '#a5bad2');
+    label(best + ' / 8', 584, 23, 21, '#ffffff');
+  }
+
+  function palm(left) {
+    rect(left - 2, 61, 24, 4, '#bf7841');
+    rect(left - 4, 45, 8, 18, '#673c36');
+    rect(left - 2, 46, 4, 14, '#ac5e32');
+    rect(left - 2, 52, 4, 2, '#ed9f47');
+    rect(left - 2, 57, 4, 2, '#ed9f47');
+    for (const side of [-1, 1]) {
+      pen.save();
+      pen.translate(left, 46);
+      pen.scale(side, 1);
+      rect(0, -5, 8, 6, '#10615e');
+      rect(5, -8, 10, 5, '#10615e');
+      rect(12, -6, 5, 5, '#10615e');
+      rect(0, -3, 14, 6, '#10615e');
+      rect(8, 1, 9, 5, '#10615e');
+      rect(14, 4, 4, 5, '#10615e');
+      rect(3, -8, 6, 5, '#289678');
+      rect(7, -10, 8, 4, '#5cc28b');
+      rect(2, -2, 12, 3, '#41b689');
+      rect(12, 1, 5, 3, '#41b689');
+      pen.restore();
+    }
+    rect(left - 3, 46, 6, 5, '#824332');
+  }
+
+  function drawCurbside() {
+    rect(0, 32, 640, 44, '#ffd47e');
+    rect(0, 356, 640, 44, sand);
+    for (const left of [0, 640]) {
+      pen.save();
+      pen.translate(left, 0);
+      pen.scale(left === 0 ? 1 : -1, 1);
+      rect(0, 32, 166, 14, '#71e8e4');
+      rect(0, 46, 130, 6, '#71e8e4');
+      rect(0, 52, 103, 6, '#71e8e4');
+      rect(0, 58, 65, 4, '#71e8e4');
+      rect(0, 32, 123, 16, '#25b6c7');
+      rect(0, 48, 69, 8, '#25b6c7');
+      rect(39, 36, 23, 2, '#d5fff3');
+      rect(98, 42, 14, 2, '#d5fff3');
+      rect(60, 50, 9, 2, '#d5fff3');
+      palm(23);
+      palm(150);
+
+      // Checkered flags at the finish.
+      rect(211, 40, 3, 26, sandInk);
+      for (let i = 0; i < 4; i++) {
+        for (let j = 0; j < 3; j++) {
+          rect(214 + i * 5, 40 + j * 5, 5, 5, (i + j) % 2 ? ink : '#fffcf2');
+        }
+      }
+      rect(206, 65, 14, 2, '#c77c44');
+
+      // Saguaro cactus by the starting curb.
+      rect(13, 392, 32, 3, '#c77c44');
+      panel(21, 367, 10, 26, '#185c58');
+      panel(12, 374, 7, 12, '#185c58');
+      rect(16, 381, 7, 5, '#185c58');
+      panel(34, 371, 7, 12, '#185c58');
+      rect(28, 378, 9, 5, '#185c58');
+      rect(23, 369, 3, 21, '#4cb38d');
+      rect(14, 376, 2, 7, '#4cb38d');
+      rect(36, 373, 2, 7, '#4cb38d');
+      rect(22, 365, 8, 4, '#e34358');
+      rect(25, 363, 3, 4, '#ff7080');
+      pen.restore();
+    }
+
+    for (let left = 0; left < 640; left += 20) {
+      const tile = left % 40 ? '#e46a4b' : '#fff0c4';
+      rect(left, 70, 20, 6, tile);
+      rect(left, 356, 20, 6, tile);
+    }
+    if (best === goal) {
+      label('OASIS REACHED!', 320, 389, 23, sandInk);
+    } else {
+      label('OASIS', 320, 62, 25, sandInk);
+      for (let i = 0; i < 4; i++) {
+        const keyX = 69 + i * 28;
+        panel(keyX - 11, 371, 22, 22, sandInk);
+        panel(keyX - 11, 369, 22, 21, '#fff1cd');
+        label('WASD'[i], keyX, 386, 17, sandInk);
+      }
+      label('HOP', 209, 387, 19, sandInk);
+      label('1 NEW ROW = 1 LAMP', 494, 386, 16, sandInk);
+    }
+  }
+
+  function drawRoad() {
+    rect(0, 76, 640, 280, road);
+    for (let i = 0; i < lanes.length; i++) {
+      const y = startY - (i + 1) * hop;
+      if (i % 2) rect(0, y - 20, 640, 40, '#3e4054');
+      if (i) {
+        for (let left = 7; left < 640; left += 32) {
+          rect(left, y + 19, 18, 2, '#aaa3a0');
+        }
+      }
+      for (let left = 78; left < 640; left += 160) {
+        const direction = Math.sign(lanes[i].speed);
+        for (let step = 0; step < 4; step++) {
+          const mark = left + direction * step * 2;
+          rect(mark, y - 7 + step * 2, 5, 2, '#686777');
+          rect(mark, y + 5 - step * 2, 5, 2, '#686777');
+        }
+      }
+    }
+    rect(0, 76, 640, 3, '#262837');
+    rect(0, 353, 640, 3, '#262837');
+  }
+
+  function drawVehicle(lane, center, y) {
+    pen.save();
+    pen.translate(center, y);
+    pen.scale(Math.sign(lane.speed), 1);
+    const width = lane.width;
+    const half = width / 2;
+    const glass = '#25395a';
+    panel(-half, -8, width, 24, '#252735');
+    for (const axle of [-half + 6, half - 16]) {
+      panel(axle, -14, 10, 28, '#111523');
+    }
+    panel(-half, -12, width, 24, ink);
+    panel(2 - half, -10, width - 4, 20, lane.paint);
+    rect(4 - half, -10, width - 8, 2, '#ffffff85');
+    rect(4 - half, 8, width - 8, 2, '#34153055');
+    for (const light of [-8, 4]) {
+      rect(half - 4, light, 3, 4, '#fffbce');
+      rect(1 - half, light, 3, 4, '#b52e45');
+    }
+    if (lane.type === 'truck') {
+      panel(2 - half, -13, width - 23, 26, ink);
+      panel(4 - half, -11, width - 27, 22, '#e1dbc8');
+      rect(6 - half, -11, width - 31, 3, '#fff7df');
+      rect(6 - half, 8, width - 31, 3, '#aa9f99');
+      for (let rib = 9 - half; rib < half - 25; rib += 6) {
+        rect(rib, -7, 2, 14, '#baafa7');
+      }
+      panel(half - 12, -8, 7, 16, glass);
+      rect(half - 10, -6, 2, 6, '#719dc8');
+    } else if (lane.type === 'bus') {
+      panel(-half + 5, -9, width - 11, 18, glass);
+      rect(-half + 9, -6, width - 25, 12, '#dcfaf3');
+      for (let bar = -half + 11; bar < half - 14; bar += 10) {
+        rect(bar, -9, 2, 18, lane.paint);
+      }
+      rect(half - 14, -9, 2, 18, lane.paint);
+      rect(half - 10, -7, 2, 8, '#719dc8');
+    } else {
+      panel(-16, -9, 28, 18, glass);
+      rect(-13, -7, 3, 8, '#719dc8');
+      rect(8, -7, 2, 9, '#719dc8');
+      panel(-9, -7, 15, 14, lane.paint);
+      if (lane.type === 'cab') {
+        rect(-6, -4, 9, 8, ink);
+        rect(-5, -3, 7, 6, '#fff4bc');
+      } else {
+        rect(14, -3, half - 17, 6, '#ffefd8');
+        rect(3 - half, -3, half - 20, 6, '#ffefd8');
+      }
+    }
+    pen.restore();
+  }
+
+  const sprite = [
+    '...###...###...',
+    '..#www###www#..',
+    '.#ww#wwgww#ww#.',
+    '.#ww#wwgww#ww#.',
+    '.#GwwwglgwwwG#.',
+    '..#ggggggggg#..',
+    '#..#GGgggGG#..#',
+    '#g###gglgg###g#',
+    '.#gggglglgggg#.',
+    '..###gglgg###..',
+    '....#GgggG#....',
+    '..###GGgGG###..',
+    '.#ggg##g##ggg#.',
+    '#g###.#gg#.##g#',
+    '#.....##g#..#.#',
+    '.......#gggg#..',
+    '........####...'
+  ];
+  const colors = { '#': '#102428', g: '#acff16', G: '#5cc606', l: '#ecff8c', w: '#ffffff' };
+
+  function drawGecko() {
+    const y = startY - row * hop;
+    for (let line = 0; line < sprite.length; line++) {
+      for (let pixel = 0; pixel < sprite[line].length; pixel++) {
+        const color = colors[sprite[line][pixel]];
+        if (color) rect(x - 15 + 2 * pixel, y - 17 + 2 * line, 2, 2, color);
+      }
+    }
+  }
+
+  function draw() {
+    drawScore();
+    drawCurbside();
+    drawRoad();
+    lanes.forEach((lane, index) => {
+      const y = startY - (index + 1) * hop;
+      const first = laneOffset(lane) - lane.pitch;
+      for (let center = first; center < 640 + lane.width / 2; center += lane.pitch) {
+        if (center >= -lane.width / 2) drawVehicle(lane, center, y);
+      }
+    });
+    drawGecko();
+  }
+
+  window.addEventListener('keydown', event => {
+    if (event.repeat || best === goal) return;
+    switch (event.key.toLowerCase()) {
+      case 'w': row++; break;
+      case 's': row = Math.max(0, row - 1); break;
+      case 'a': x = Math.max(hop, x - hop); break;
+      case 'd': x = Math.min(640 - hop, x + hop); break;
+      default: return;
+    }
+    event.preventDefault();
+    checkPosition();
+    draw();
+  });
+
+  function tick() {
+    if (best === goal) return;
+    frame++;
+    checkPosition();
+    draw();
+    requestAnimationFrame(tick);
+  }
+
+  draw();
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

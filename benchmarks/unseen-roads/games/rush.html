@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Orbit Diner</title>
+<style>
+  body { margin: 0; background: #121125; }
+  canvas { display: block; width: 640px; height: 400px; }
+</style>
+<canvas width="640" height="400" aria-label="Orbit Diner. Hop the lime-green alien to the right with WASD."></canvas>
+<script>
+"use strict";
+const screen2d = document.querySelector("canvas").getContext("2d");
+const routes = [
+  { y: 135, velocity: -1.5, spacing: 330, size: 52, hull: "#65d8ff" },
+  { y: 181, velocity:  2.1, spacing: 239, size: 62, hull: "#eb8af0" },
+  { y:  94, velocity:  2.6, spacing: 207, size: 47, hull: "#ffb576" },
+  { y:  36, velocity: -1.9, spacing: 263, size: 70, hull: "#aaa2ff" },
+  { y:  22, velocity:  3.0, spacing: 214, size: 57, hull: "#ef799e" },
+  { y: 105, velocity: -2.5, spacing: 240, size: 52, hull: "#67c2fb" },
+  { y: 190, velocity: -1.8, spacing: 205, size: 49, hull: "#ffcb78" }
+];
+let frame = 0;
+let column = 0;
+let altitude = 216;
+let record = 0;
+
+function rect(x, y, w, h, color) {
+  screen2d.fillStyle = color;
+  screen2d.fillRect(x, y, w, h);
+}
+
+function oval(x, y, rx, ry, color) {
+  screen2d.beginPath();
+  screen2d.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2);
+  screen2d.fillStyle = color;
+  screen2d.fill();
+}
+
+function shape(color, points) {
+  screen2d.beginPath();
+  screen2d.moveTo(...points[0]);
+  for (const point of points.slice(1)) screen2d.lineTo(...point);
+  screen2d.closePath();
+  screen2d.fillStyle = color;
+  screen2d.fill();
+}
+
+function sign(text, x, y, size, color) {
+  screen2d.font = "italic 900 " + size + "px Arial, sans-serif";
+  screen2d.textAlign = "center";
+  screen2d.fillStyle = color;
+  screen2d.fillText(text, x, y);
+}
+
+function terminal(center, diner) {
+  const tint = diner ? "#fc8dc8" : "#76cfff";
+  rect(center - 38, 32, 76, 368, "#2a2148");
+  rect(center - 31, 32, 62, 368, "#433565");
+  rect(center - 28, 32, 56, 368, "#362956");
+  for (const y of [110, 180, 250, 320, 390]) {
+    rect(center - 28, y, 56, 2, "#514375");
+    rect(center - 25, y - 5, 3, 3, "#72639b");
+    rect(center + 22, y - 5, 3, 3, "#72639b");
+  }
+  for (const y of [144, 286]) {
+    for (const x of [center - 15, center + 1]) {
+      shape(tint, [[x, y - 11], [x + 7, y - 11], [x + 17, y],
+        [x + 7, y + 11], [x, y + 11], [x + 10, y]]);
+    }
+  }
+  rect(center - 32, 48, 64, 39, "#18162d");
+  rect(center - 28, 51, 56, 2, tint);
+  rect(center - 28, 82, 56, 2, tint);
+  sign(diner ? "DINER" : "BASE", center, 73, 16, tint);
+  if (diner) {
+    oval(center + 10, 353, 9, 8, tint);
+    oval(center + 10, 353, 6, 5, "#362956");
+    oval(center, 366, 21, 3, "#ad83c8");
+    oval(center - 2, 355, 12, 10, tint);
+    rect(center - 14, 345, 24, 10, tint);
+    oval(center - 2, 345, 12, 3, "#ffdec8");
+    oval(center - 2, 345, 10, 2, "#733650");
+    oval(center - 5, 337, 2, 4, "#ffdec8");
+    oval(center + 2, 332, 2, 5, "#ffdec8");
+  } else {
+    oval(center, 351, 18, 18, "#514979");
+    oval(center, 351, 15, 15, tint);
+    oval(center - 7, 346, 4, 4, "#579dd7");
+    oval(center + 5, 355, 6, 6, "#579dd7");
+    oval(center - 6, 359, 2, 2, "#579dd7");
+  }
+}
+
+function shuttle(x, y, route) {
+  screen2d.save();
+  screen2d.translate(x, y);
+  screen2d.scale(1, Math.sign(route.velocity) * route.size / 60);
+  const shadow = "#100f29";
+  const rim = "#51426f";
+  for (const side of [-1, 1]) {
+    screen2d.save();
+    screen2d.scale(side, 1);
+    shape("#6bc9ff", [[8, -20], [13, -32], [17, -20]]);
+    shape(shadow, [[6, -24], [18, -24], [23, -5], [6, 15]]);
+    shape(route.hull, [[9, -21], [16, -21], [20, -6], [9, 7]]);
+    rect(13, -15, 3, 9, rim);
+    screen2d.restore();
+  }
+  shape(shadow, [[-10, -28], [10, -28], [14, 11], [6, 30], [-6, 30], [-14, 11]]);
+  shape(route.hull, [[-8, -25], [8, -25], [11, 10], [4, 27], [-4, 27], [-11, 10]]);
+  shape("#ffffff42", [[-8, -25], [0, -25], [0, 27], [-4, 27], [-11, 10]]);
+  shape("#221e48", [[-8, 0], [8, 0], [8, 8], [4, 17], [-4, 17], [-8, 8]]);
+  shape("#7c86c2", [[-6, 3], [3, 3], [-4, 11], [-6, 8]]);
+  rect(-5, -19, 10, 3, rim);
+  rect(-5, -13, 10, 3, rim);
+  rect(-3, 22, 6, 3, "#fff3da");
+  screen2d.restore();
+}
+
+function alien() {
+  screen2d.save();
+  screen2d.translate(40 + column * 70, altitude);
+  const lime = "#adff36";
+  const edge = "#120f28";
+  oval(0, 15, 16, 4, "#0d0d265e");
+  for (const side of [-1, 1]) {
+    oval(7 * side, 13, 6, 5, edge);
+    oval(7 * side, 13, 4, 3, lime);
+    oval(14 * side, 5, 6, 5, edge);
+    oval(14 * side, 5, 4, 3, lime);
+  }
+  rect(-6, -18, 3, 10, lime);
+  oval(-5, -18, 5, 5, edge);
+  oval(-5, -18, 3, 3, lime);
+  oval(0, 0, 17, 15, edge);
+  oval(0, 0, 15, 13, lime);
+  oval(4, -1, 11, 8, "#24183e");
+  oval(1, -2, 2, 4, "#efffee");
+  oval(9, -2, 2, 4, "#efffee");
+  oval(-8, -7, 3, 2, "#e4ff96");
+  screen2d.restore();
+}
+
+function origin(route) {
+  return route.y + Math.round(frame * route.velocity);
+}
+
+function paint() {
+  rect(0, 0, 640, 32, "#121125");
+  sign("ORBIT DINER", 89, 22, 18, "#fc8dc8");
+  sign(record === 8 ? "LUNCH TIME!" : record + " / 8", 548, 22, 17, "#aeedff");
+  for (let i = 0; i < 8; i++) {
+    rect(199 + i * 32, 8, 18, 16, i < record ? "#ffffff" : "#434853");
+  }
+  screen2d.save();
+  screen2d.beginPath();
+  screen2d.rect(0, 32, 640, 368);
+  screen2d.clip();
+  terminal(38, false);
+  terminal(602, true);
+  routes.forEach((route, index) => {
+    const x = 110 + 70 * index;
+    rect(x - 35, 32, 70, 368, index % 2 ? "#231c40" : "#1a1936");
+    rect(x - 35, 32, 2, 368, "#43396b");
+    for (let y = 40; y < 400; y += 40) {
+      rect(x - 30, y, 2, 19, "#55477d");
+      rect(x + 28, y, 2, 19, "#55477d");
+    }
+    for (let i = 0; i < 18; i++) {
+      const sx = x - 24 + (i * 23 + index * 13) % 49;
+      const sy = 32 + (i * 43 + index * 19) % 368;
+      rect(sx, sy, 2, 2, "#514576");
+      if (i % 5 === 0) {
+        rect(sx - 2, sy, 6, 1, "#736698");
+        rect(sx, sy - 2, 1, 6, "#736698");
+      }
+    }
+    const first = origin(route) % route.spacing;
+    for (let y = first - route.spacing; y < 400 + route.size; y += route.spacing) {
+      if (y + route.size >= 32) shuttle(x, y, route);
+    }
+  });
+  alien();
+  screen2d.restore();
+}
+
+function checkContact() {
+  const route = routes[column - 1];
+  if (!route) return;
+  const relative = altitude - origin(route);
+  const separation = relative - Math.round(relative / route.spacing) * route.spacing;
+  if (Math.abs(separation) < route.size / 2 + 10) {
+    column = 0;
+    altitude = 216;
+  }
+}
+
+window.addEventListener("keydown", event => {
+  if (event.repeat || record === 8) return;
+  switch (event.key.toLowerCase()) {
+    case "w": altitude = Math.max(56, altitude - 32); break;
+    case "s": altitude = Math.min(376, altitude + 32); break;
+    case "a": column = Math.max(0, column - 1); break;
+    case "d": column++; break;
+    default: return;
+  }
+  event.preventDefault();
+  checkContact();
+  record = Math.max(record, column);
+  paint();
+});
+
+let startTime;
+function run(time) {
+  if (startTime === undefined) startTime = time;
+  const nextFrame = Math.floor((time - startTime) / 50);
+  if (nextFrame > frame && record < 8) {
+    while (frame < nextFrame) {
+      frame++;
+      checkContact();
+    }
+    paint();
+  }
+  if (record < 8) requestAnimationFrame(run);
+}
+paint();
+requestAnimationFrame(run);
+</script>
+</html>

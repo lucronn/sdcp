@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Flurry Ferry</title>
+<style>
+  html, body { margin: 0; background: #102e49; }
+  canvas { display: block; width: 640px; height: 400px; }
+</style>
+<canvas width="640" height="400" aria-label="Flurry Ferry"></canvas>
+<script>
+"use strict";
+const pen = document.querySelector("canvas").getContext("2d");
+const tracks = [
+  { start: 155, gap: 280, speed:  3.4, width: 62, color: "#f07730" },
+  { start: 360, gap: 230, speed: -4.4, width: 54, color: "#3463a2" },
+  { start: 145, gap: 275, speed:  4.9, width: 56, color: "#008782" },
+  { start: 288, gap: 332, speed: -3.6, width: 76, color: "#4367a2" },
+  { start: 88,  gap: 258, speed:  4.4, width: 64, color: "#dd5716" },
+  { start: 480, gap: 259, speed: -5.2, width: 52, color: "#037982" },
+  { start: 186, gap: 274, speed:  3.2, width: 70, color: "#2f5391" }
+];
+const moves = new Map([
+  ["w", [0, -1]], ["a", [-36, 0]], ["s", [0, 1]], ["d", [36, 0]]
+]);
+let x = 320;
+let row = 0;
+let record = 0;
+let step = 0;
+let lastCrash = -40;
+
+function slab(left, top, width, height, color) {
+  pen.fillStyle = color;
+  pen.fillRect(left, top, width, height);
+}
+
+function oval(cx, cy, rx, ry, color) {
+  pen.beginPath();
+  pen.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
+  pen.fillStyle = color;
+  pen.fill();
+}
+
+function label(words, cx, cy, font, color) {
+  pen.fillStyle = color;
+  pen.font = font;
+  pen.textAlign = "center";
+  pen.textBaseline = "middle";
+  pen.fillText(words, cx, cy);
+}
+
+function snowflake(cx, cy, size, color) {
+  pen.save();
+  pen.translate(cx, cy);
+  pen.fillStyle = color;
+  for (let arm = 0; arm < 6; arm++) {
+    pen.fillRect(-1, -size, 2, size);
+    pen.fillRect(-3, -size + 3, 6, 1.5);
+    pen.rotate(Math.PI / 3);
+  }
+  pen.restore();
+}
+
+function harbor() {
+  slab(0, 32, 640, 36, "#f3fbff");
+  slab(0, 64, 640, 4, "#9dc8d8");
+  for (const cx of [35, 185, 455, 605]) {
+    snowflake(cx, 48, 11, "#aedbe7");
+  }
+  for (const cx of [110, 530]) {
+    label("SHORE", cx, 50, "bold 13px monospace", "#53768d");
+  }
+  for (let i = 0; i < tracks.length; i++) {
+    const top = 68 + 36 * i;
+    slab(0, top, 640, 36, i % 2 ? "#add5e6" : "#bedfec");
+    slab(0, top + 6, 640, 2, "#8fc2d5");
+    slab(0, top + 28, 640, 2, "#8fc2d5");
+    for (let j = (i % 2) * 17; j < 640; j += 34) {
+      slab(j, top, 18, 2, "#e3f5ff");
+    }
+    for (let j = 28 + (i * 59) % 112; j < 640; j += 112) {
+      slab(j, top + 14, 12, 2, "#d7eff7");
+      slab(j - 7, top + 18, 9, 2, "#d7eff7");
+    }
+  }
+  slab(0, 320, 640, 36, "#3280a4");
+  slab(0, 320, 640, 4, "#e2fcff");
+  slab(0, 325, 640, 26, "#225373");
+  for (let j = 19; j < 640; j += 43) {
+    oval(j, 338, 9, 9, "#80bed2");
+    oval(j, 338, 6, 6, "#143653");
+    slab(j - 3, 334, 4, 2, "#d1f2fa");
+  }
+  for (const cx of [144, 496]) {
+    slab(cx - 57, 326, 114, 24, "#225373");
+    label("↓ FERRY ↓", cx, 339, "bold 17px monospace", "#cbf7ff");
+  }
+}
+
+function penguin() {
+  pen.save();
+  pen.translate(x, 50 + row * 36);
+  const outline = "#321f44";
+  const pink = "#ff168e";
+  oval(0, 12, 14, 4, "#234c6b55");
+  for (const side of [-1, 1]) {
+    oval(side * 10, 3, 5, 7, outline);
+    oval(side * 10, 3, 3, 5, "#d60c74");
+    oval(side * 5, 11, 5, 4, outline);
+    oval(side * 5, 11, 3.5, 2, "#ffb02d");
+  }
+  oval(0, 0, 12, 14, outline);
+  oval(0, 0, 10, 12, pink);
+  oval(0, 5, 6, 5, "#ffe7ea");
+  for (const side of [-1, 1]) {
+    oval(side * 4, -4, 3, 3.5, "#fff9fb");
+    oval(side * 4, -3, 1.7, 2, outline);
+  }
+  oval(0, 0, 3.2, 2.3, "#ffb02d");
+  pen.restore();
+}
+
+function snowcat(cx, cy, track) {
+  pen.save();
+  pen.translate(cx, cy);
+  if (track.speed < 0) pen.scale(-1, 1);
+  const width = track.width;
+  const left = -width / 2;
+  const nose = width / 2;
+  const metal = "#1e3953";
+  for (const top of [-13, 7]) {
+    slab(left + 2, top, width - 8, 6, metal);
+    for (let j = left + 5; j < nose - 7; j += 5) {
+      slab(j, top + 1, 2, 4, "#577289");
+    }
+  }
+  slab(left, -9, width - 3, 18, metal);
+  slab(left + 2, -7, width - 7, 14, track.color);
+  slab(left + 6, -5, width - 35, 10, "#17395266");
+  for (let j = left + 8; j < nose - 30; j += 6) {
+    slab(j, -5, 2, 10, "#ffffff50");
+  }
+  slab(nose - 24, -6, 7, 12, "#ffffff60");
+  slab(nose - 14, -7, 7, 14, "#123349");
+  slab(nose - 12, -6, 2, 8, "#9cd7e9");
+  slab(nose - 5, -5, 5, 10, metal);
+  slab(nose - 2, -11, 2, 22, "#456478");
+  slab(nose - 3, -11, 3, 4, "#fff4c7");
+  slab(nose - 3, 7, 3, 4, "#fff4c7");
+  pen.restore();
+}
+
+function forEachSnowcat(track, visit) {
+  const distance = track.start + step * track.speed;
+  const first = Math.round(distance % track.gap);
+  for (let center = first - track.gap; center < 680; center += track.gap) {
+    if (center > -40) visit(center);
+  }
+}
+
+function resolve() {
+  const track = tracks[row - 1];
+  if (track) {
+    forEachSnowcat(track, center => {
+      if (Math.abs(center - x) < track.width / 2 + 10) {
+        lastCrash = step;
+        x = 320;
+        row = 0;
+      }
+    });
+  }
+  record = Math.max(record, row);
+}
+
+function paint() {
+  harbor();
+  tracks.forEach((track, i) => {
+    forEachSnowcat(track, center => snowcat(center, 86 + 36 * i, track));
+  });
+  penguin();
+  slab(0, 0, 640, 32, "#102e49");
+  snowflake(19, 16, 12, "#9fe6ef");
+  label("FLURRY FERRY", 112, 17, "bold 19px monospace", "#f2faff");
+  let status = "↓  SOUTH  ↓";
+  if (step - lastCrash < 18) status = "BACK ON SHORE";
+  if (record === 8) status = "ON BOARD";
+  label(status, 550, 17, "bold 15px monospace", "#9fe6ef");
+  for (let i = 0; i < 8; i++) {
+    slab(208 + 32 * i - 9, 8, 18, 16, i < record ? "#ffffff" : "#434853");
+  }
+  slab(0, 356, 640, 44, "#102e49");
+  if (record === 8) {
+    label("All aboard! The pink penguin made the ferry.", 320, 379,
+      "bold 19px sans-serif", "#fff1a0");
+  } else {
+    label("Tap W A S D to move the pink penguin. Go from the top down to the ferry with S.",
+      320, 369, "bold 14px sans-serif", "#ebfcff");
+    label("Each new row lights a lamp. Snowcats knock you back to shore, but your lamps stay lit.",
+      320, 388, "13px sans-serif", "#b4dfe9");
+  }
+}
+
+window.addEventListener("keydown", event => {
+  const move = moves.get(event.key.toLowerCase());
+  if (!move || event.repeat || record === 8) return;
+  event.preventDefault();
+  x = Math.max(32, Math.min(608, x + move[0]));
+  row = Math.max(0, Math.min(8, row + move[1]));
+  resolve();
+  paint();
+});
+
+function advance() {
+  if (record === 8) return;
+  step++;
+  resolve();
+  paint();
+  requestAnimationFrame(advance);
+}
+
+paint();
+requestAnimationFrame(advance);
+</script>
+</html>

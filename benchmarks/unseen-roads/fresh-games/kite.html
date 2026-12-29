@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Apricot Avenue</title>
+<style>
+  html, body { margin: 0; background: #182630; }
+  canvas { display: block; width: 640px; height: 400px; }
+</style>
+<canvas width="640" height="400" aria-label="Apricot Avenue"></canvas>
+<script>
+"use strict";
+const ctx = document.querySelector("canvas").getContext("2d");
+const lanes = [
+  { y: 71,  pitch: 233, speed:  2.4, length: 54, paint: "#e57462" },
+  { y: 224, pitch: 237, speed: -3.0, length: 62, paint: "#8bb4d8" },
+  { y: 20,  pitch: 208, speed:  3.8, length: 52, paint: "#c5a7db" },
+  { y: 275, pitch: 223, speed: -2.6, length: 64, paint: "#e1d4be" },
+  { y: 250, pitch: 212, speed: -3.4, length: 54, paint: "#d45953" },
+  { y: 78,  pitch: 195, speed:  2.1, length: 66, paint: "#7fcaba" },
+  { y: 180, pitch: 255, speed: -3.6, length: 56, paint: "#98bdeb" }
+];
+const steps = new Map([
+  ["ArrowRight", [1, 0]], ["ArrowLeft", [-1, 0]],
+  ["ArrowUp", [0, -40]], ["ArrowDown", [0, 40]]
+]);
+let frame = 0;
+let column = 0;
+let catY = 196;
+let lamps = 0;
+let bump = -20;
+
+function box(x, y, width, height, fill) {
+  ctx.fillStyle = fill;
+  ctx.fillRect(x, y, width, height);
+}
+
+function text(message, x, y, font, color, align = "left") {
+  ctx.font = font;
+  ctx.textAlign = align;
+  ctx.textBaseline = "middle";
+  ctx.fillStyle = color;
+  ctx.fillText(message, x, y);
+}
+
+function disc(x, y, radius, color) {
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.arc(x, y, radius, 0, Math.PI * 2);
+  ctx.fill();
+}
+
+function drawStreet() {
+  box(0, 32, 640, 328, "#e8be95");
+  for (let y = 32; y < 360; y += 41) {
+    box(0, y, 96, 2, "#d09c7f");
+    box(30 + (y % 2) * 27, y, 2, 41, "#d09c7f");
+  }
+  box(544, 32, 96, 328, "#9ad09a");
+  for (let y = 42; y < 360; y += 19) {
+    box(568 + (y % 3) * 14, y, 4, 3, "#7fba87");
+    box(573 + (y % 3) * 14, y - 3, 2, 4, "#7fba87");
+  }
+  for (const x of [7, 633]) {
+    for (const y of [64, 140, 252, 328]) {
+      disc(x, y + 6, 24, "#497a5e");
+      disc(x - 5, y, 22, "#478964");
+      disc(x + 6, y - 7, 15, "#72ae75");
+      disc(x + 2, y - 12, 4, "#fa9e54");
+      disc(x - 9, y + 6, 4, "#ed8545");
+    }
+  }
+  box(96, 32, 448, 328, "#384855");
+  for (let x = 160; x < 544; x += 64) {
+    for (let y = 43; y < 351; y += 30) {
+      box(x - 1, y, 2, 15, "#859095");
+    }
+  }
+  for (let y = 32; y < 360; y += 41) {
+    box(87, y, 9, 39, "#ffe5c9");
+    box(544, y, 9, 39, "#f4ecd5");
+  }
+  for (let y = 32; y < 360; y += 8) {
+    box(554 + ((y / 8) % 2) * 8, y, 8, 8, "#4c906a");
+  }
+  text("PARK", 591, 48, "bold 12px sans-serif", "#26533e", "center");
+  text("➜", 592, 196, "bold 32px sans-serif", "#397859", "center");
+}
+
+function drawCar(x, y, lane) {
+  ctx.save();
+  ctx.translate(x, y);
+  if (lane.speed > 0) ctx.rotate(Math.PI);
+  const end = lane.length / 2;
+  for (const axle of [-end + 7, end - 17]) {
+    box(-20, axle, 40, 10, "#172738");
+  }
+  ctx.beginPath();
+  ctx.roundRect(-18, -end, 36, lane.length, 7);
+  ctx.fillStyle = lane.paint;
+  ctx.fill();
+  box(-15, -end + 6, 2, lane.length - 12, "#ffffff4f");
+  box(13, -end + 6, 2, lane.length - 12, "#13253530");
+  for (const edge of [-13, 6]) {
+    box(edge, -end + 1, 7, 3, "#f6ebda");
+    box(edge, end - 4, 7, 3, "#9c3b43");
+  }
+  box(-13, -end + 10, 26, 10, "#253946");
+  box(-11, -end + 11, 18, 2, "#7190a0");
+  if (lane.length >= 60) {
+    box(-15, -end + 24, 30, lane.length - 30, "#ffffff42");
+    for (let i = -10; i <= 10; i += 5) {
+      box(i, -end + 27, 2, lane.length - 36, "#26334225");
+    }
+  } else {
+    box(-13, end - 14, 26, 7, "#243847");
+    box(-13, -end + 22, 3, 11, "#314657");
+    box(10, -end + 22, 3, 11, "#314657");
+  }
+  ctx.restore();
+}
+
+function drawCat() {
+  ctx.save();
+  ctx.translate(64 + 64 * column, catY);
+  const ink = "#33232b";
+  const fur = "#ffe024";
+  disc(0, 5, 14, ink);
+  disc(0, 5, 11, fur);
+  for (const [color, width] of [[ink, 8], [fur, 4]]) {
+    ctx.strokeStyle = color;
+    ctx.lineCap = "round";
+    ctx.lineWidth = width;
+    ctx.beginPath();
+    ctx.moveTo(-9, 10);
+    ctx.quadraticCurveTo(-21, 10, -19, -3);
+    ctx.stroke();
+  }
+  ctx.beginPath();
+  ctx.moveTo(-10, -5);
+  ctx.lineTo(-11, -17);
+  ctx.lineTo(-2, -12);
+  ctx.lineTo(7, -12);
+  ctx.lineTo(15, -17);
+  ctx.lineTo(15, -3);
+  ctx.quadraticCurveTo(16, 8, 2, 8);
+  ctx.quadraticCurveTo(-10, 8, -10, -5);
+  ctx.lineJoin = "round";
+  ctx.strokeStyle = ink;
+  ctx.lineWidth = 5;
+  ctx.stroke();
+  ctx.fillStyle = fur;
+  ctx.fill();
+  box(-4, -6, 3, 5, ink);
+  box(9, -6, 3, 5, ink);
+  box(3, 0, 3, 2, ink);
+  box(-6, 10, 14, 3, "#ee8646");
+  ctx.restore();
+}
+
+// The same wrapped positions drive both the paint and the hit test.
+function firstCar(lane) {
+  const offset = Math.round(lane.y + frame * lane.speed);
+  return ((offset % lane.pitch) + lane.pitch) % lane.pitch - lane.pitch;
+}
+
+function checkLanding() {
+  const lane = lanes[column - 1];
+  if (lane) {
+    for (let y = firstCar(lane); y < 396; y += lane.pitch) {
+      if (Math.abs(y - catY) < lane.length / 2 + 12) {
+        column = 0;
+        catY = 196;
+        bump = frame;
+        return;
+      }
+    }
+  }
+  lamps = Math.max(lamps, column);
+}
+
+function draw() {
+  drawStreet();
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(96, 32, 448, 328);
+  ctx.clip();
+  lanes.forEach((lane, index) => {
+    for (let y = firstCar(lane); y < 396; y += lane.pitch) {
+      drawCar(128 + index * 64, y, lane);
+    }
+  });
+  ctx.restore();
+  drawCat();
+  box(0, 0, 640, 32, "#182630");
+  text("APRICOT AVENUE", 14, 17, "italic bold 18px sans-serif", "#ffbf88");
+  const status = lamps === 8 ? "IN THE PARK!" : frame - bump < 15 ? "BACK HOME" : "TO THE PARK ➜";
+  text(status, 625, 17, "bold 14px sans-serif", "#f3e3ca", "right");
+  for (let i = 0; i < 8; i++) {
+    box(199 + i * 32, 8, 18, 16, i < lamps ? "#ffffff" : "#434853");
+  }
+  box(0, 360, 640, 40, "#182630");
+  if (lamps === 8) {
+    text("Made it!  All eight lamps are lit.", 320, 381, "bold 19px sans-serif", "#ffe024", "center");
+  } else {
+    text("Tap the arrow keys to get the yellow cat from the left curb to the park on the right.",
+      320, 371, "bold 14px sans-serif", "#ffedcb", "center");
+    text("Each new lane and the park light a lamp. A bump sends you back with your lamps.",
+      320, 389, "13px sans-serif", "#d4e4e3", "center");
+  }
+}
+
+window.addEventListener("keydown", event => {
+  const step = steps.get(event.key);
+  if (!step || event.repeat || lamps === 8) return;
+  event.preventDefault();
+  column = Math.max(0, Math.min(8, column + step[0]));
+  catY = Math.max(76, Math.min(316, catY + step[1]));
+  checkLanding();
+  draw();
+});
+
+function tick() {
+  if (lamps === 8) return;
+  frame++;
+  checkLanding();
+  draw();
+  requestAnimationFrame(tick);
+}
+
+draw();
+requestAnimationFrame(tick);
+</script>
+</html>

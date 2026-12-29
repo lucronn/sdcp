@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Ferry Fox</title>
+<style>
+  body { margin: 0; background: #172333; }
+  canvas { display: block; width: 640px; height: 400px; }
+</style>
+<canvas width="640" height="400" aria-label="Ferry Fox. Hop the orange fox down to the ferry with the arrow keys."></canvas>
+<script>
+"use strict";
+const ctx = document.querySelector("canvas").getContext("2d");
+const lanes = [
+  { start: 385, speed:  1.9, gap: 360, length: 58, paint: "#87dccd" },
+  { start:  85, speed: -2.3, gap: 285, length: 84, paint: "#dba9ea" },
+  { start: 168, speed:  2.8, gap: 223, length: 48, paint: "#f5db79" },
+  { start: 118, speed:  1.6, gap: 295, length: 70, paint: "#77bdf3" },
+  { start:  90, speed: -3.2, gap: 256, length: 76, paint: "#f58ea6" },
+  { start: 117, speed:  2.4, gap: 212, length: 56, paint: "#b9d983" },
+  { start: 226, speed: -1.9, gap: 286, length: 88, paint: "#c5bcff" }
+];
+const fox = [
+  "..##.......##..",
+  "..#o#.....#o#..",
+  "..#oo#####oo#..",
+  "..#ooooooooo#..",
+  ".#ooooooooooo#.",
+  ".#ooooooooooo#.",
+  "#ooo#ooooo#ooo#",
+  "#ooo#ooooo#ooo#",
+  ".#wwoooooooww#.",
+  "..#www###www#..",
+  "...##wwwww##...",
+  "..#oo#####oo#..",
+  "..#ooowwwooo#..",
+  "...#oo###oo#...",
+  "...###...###..."
+];
+const fur = { "#": "#24172b", o: "#ff681b", w: "#fff4d4" };
+let tick = 0;
+let row = 0;
+let x = 320;
+let lamps = 0;
+
+function box(left, top, width, height, color) {
+  ctx.fillStyle = color;
+  ctx.fillRect(left, top, width, height);
+}
+
+function lettering(words, center, baseline, color) {
+  ctx.font = "bold 16px Menlo, monospace";
+  ctx.fillStyle = color;
+  ctx.textAlign = "center";
+  ctx.fillText(words, center, baseline);
+}
+
+function drawFox() {
+  const y = 56 + row * 40;
+  box(x - 13, y + 12, 26, 5, "#14233466");
+  fox.forEach((line, iy) => {
+    for (let ix = 0; ix < line.length; ix++) {
+      const pixel = fur[line[ix]];
+      if (pixel) box(x - 15 + ix * 2, y - 15 + iy * 2, 2, 2, pixel);
+    }
+  });
+}
+
+function pier(top, finish) {
+  for (let plank = 0; plank < 4; plank++) {
+    const y = top + plank * 11;
+    box(0, y, 640, 11, "#75535b");
+    box(0, y + 1, 640, 9, plank % 2 ? "#ac8276" : "#bb8d7b");
+    box(0, y + 1, 640, 1, "#d8ae86");
+    for (let seam = (plank % 2) * 74; seam < 640; seam += 148) {
+      box(seam, y + 1, 2, 9, "#795460");
+      box(seam + 5, y + 4, 2, 2, "#795460");
+      box(seam - 5, y + 4, 2, 2, "#795460");
+    }
+  }
+  const edge = finish ? top : top + 39;
+  box(0, edge, 640, 5, "#624958");
+  for (let left = 0; left < 640; left += 32) {
+    box(left, edge, 30, 4, left % 64 ? "#e9dbc4" : "#347678");
+  }
+  for (const post of [24, 68, 572, 616]) {
+    box(post - 8, top + 13, 16, 21, "#453a4c");
+    box(post - 10, top + 11, 20, 17, "#31535d");
+    box(post - 8, top + 11, 16, 4, "#66959a");
+    box(post - 10, top + 21, 20, 3, "#ede4c3");
+  }
+  for (const side of [-1, 1]) {
+    const center = 320 + 152 * side;
+    box(center - 43, top + 11, 86, 23, "#684854");
+    box(center - 43, top + 9, 86, 23, "#214654");
+    lettering(finish ? "FERRY" : "DOCK", center, top + 26, "#fff0c2");
+    for (let step = 0; step < 4; step++) {
+      const arrow = 320 + 44 * side;
+      box(arrow - 10 + step * 3, top + 17 + step * 3, 20 - step * 6, 3, "#fff0c2");
+    }
+  }
+}
+
+function drawVehicle(center, y, lane) {
+  ctx.save();
+  ctx.translate(center, y);
+  ctx.scale(Math.sign(lane.speed), 1);
+  const half = lane.length / 2;
+  const ink = "#132433";
+  box(-half + 2, -9, lane.length - 4, 25, "#12253499");
+  box(-half + 6, -14, 10, 28, ink);
+  box(half - 16, -14, 10, 28, ink);
+  box(-half, -9, lane.length, 18, ink);
+  box(-half + 3, -12, lane.length - 6, 24, ink);
+  box(-half + 1, -8, lane.length - 2, 16, lane.paint);
+  box(-half + 4, -11, lane.length - 8, 22, lane.paint);
+  box(-half + 5, -10, lane.length - 10, 2, "#ffffff80");
+  box(-half + 5, 8, lane.length - 10, 3, "#16203840");
+  box(-half + 9, -8, lane.length - 19, 16, "#21394e");
+  box(half - 16, -6, 4, 12, "#58829b");
+  if (lane.length >= 70) {
+    for (let bar = -half + 12; bar < half - 17; bar += 10) {
+      box(bar, -8, 2, 16, lane.paint);
+    }
+    box(-half + 8, -5, lane.length - 25, 10, lane.paint);
+    box(-half + 14, -4, 12, 8, "#ffffff66");
+  } else {
+    box(-half + 14, -7, lane.length - 31, 14, lane.paint);
+    box(-half + 16, -6, lane.length - 36, 2, "#ffffff55");
+  }
+  for (const light of [-7, 4]) {
+    box(-half + 1, light, 3, 4, "#cf365f");
+    box(half - 4, light, 3, 4, "#fff6c8");
+  }
+  ctx.restore();
+}
+
+function firstCenter(lane) {
+  const offset = lane.start + Math.round(tick * lane.speed);
+  return ((offset % lane.gap) + lane.gap) % lane.gap - lane.gap;
+}
+
+function draw() {
+  box(0, 0, 640, 32, "#172333");
+  lettering("FERRY FOX", 91, 22, "#ffe4a1");
+  lettering(lamps === 8 ? "ALL ABOARD!" : lamps + " / 8 LAMPS", 547, 22, "#a8e3d9");
+  for (let i = 0; i < 8; i++) {
+    box(199 + i * 32, 8, 18, 16, i < lamps ? "#ffffff" : "#434853");
+  }
+  pier(32, false);
+  pier(356, true);
+  lanes.forEach((lane, i) => {
+    const y = 96 + 40 * i;
+    box(0, y - 20, 640, 40, i % 2 ? "#365362" : "#304958");
+    if (i) {
+      for (let left = 4; left < 640; left += 40) {
+        box(left, y - 20, 22, 2, "#728c92");
+      }
+    }
+    for (let center = firstCenter(lane); center < 640 + lane.length / 2; center += lane.gap) {
+      drawVehicle(center, y, lane);
+    }
+  });
+  drawFox();
+}
+
+function checkTraffic() {
+  const lane = lanes[row - 1];
+  if (!lane) return;
+  const distance = (x - firstCenter(lane)) % lane.gap;
+  if (Math.min(distance, lane.gap - distance) < lane.length / 2 + 11) {
+    x = 320;
+    row = 0;
+  }
+}
+
+window.addEventListener("keydown", event => {
+  if (event.repeat || lamps === 8) return;
+  switch (event.key) {
+    case "ArrowDown": row++; break;
+    case "ArrowUp": row = Math.max(0, row - 1); break;
+    case "ArrowLeft": x = Math.max(32, x - 32); break;
+    case "ArrowRight": x = Math.min(608, x + 32); break;
+    default: return;
+  }
+  event.preventDefault();
+  checkTraffic();
+  lamps = Math.max(lamps, row);
+  draw();
+});
+
+let epoch;
+function advance(time) {
+  if (epoch === undefined) epoch = time;
+  const target = Math.floor((time - epoch) / 50);
+  if (tick < target && lamps < 8) {
+    while (tick < target) {
+      tick++;
+      checkTraffic();
+    }
+    draw();
+  }
+  if (lamps < 8) requestAnimationFrame(advance);
+}
+draw();
+requestAnimationFrame(advance);
+</script>
+</html>

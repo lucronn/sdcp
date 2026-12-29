@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rosehip Road</title>
+<style>
+  html, body { margin: 0; background: #1d2332; overflow: hidden; }
+  canvas { display: block; width: 640px; height: 400px; }
+</style>
+</head>
+<body>
+<canvas width="640" height="400"></canvas>
+<script>
+(() => {
+  "use strict";
+  const pen = document.querySelector("canvas").getContext("2d");
+  const ink = "#232331";
+  const cream = "#fff0c5";
+  const lanes = [
+    // Ordered from the meadow to the barn. Speeds are pixels per tick.
+    { offset: 212, spacing: 216, speed:  2.25, width: 60, color: "#51c9bd", load: null },
+    { offset: 367, spacing: 252, speed: -2,    width: 84, color: "#e5673e", load: "hay" },
+    { offset: 226, spacing: 208, speed:  3.25, width: 56, color: "#f3bc41", load: null },
+    { offset: 272, spacing: 266, speed: -2.5,  width: 76, color: "#50a2db", load: "apples" },
+    { offset: 368, spacing: 236, speed:  2.75, width: 64, color: "#e96942", load: null },
+    { offset: 455, spacing: 278, speed: -2.25, width: 86, color: "#8ab849", load: "hay" },
+    { offset: 244, spacing: 222, speed:  2.5,  width: 58, color: "#69b9e6", load: null }
+  ];
+  let tick = 0;
+  let row = 0;
+  let x = 320;
+  let lamps = 0;
+  let dust = null;
+
+  function box(left, top, width, height, fill) {
+    pen.fillStyle = fill;
+    pen.fillRect(left, top, width, height);
+  }
+
+  function label(text, center, baseline, size, fill) {
+    pen.fillStyle = fill;
+    pen.textAlign = "center";
+    pen.font = "bold " + size + "px monospace";
+    pen.fillText(text, center, baseline);
+  }
+
+  function scoreboard() {
+    box(0, 0, 640, 32, "#1d2332");
+    label("ROSEHIP ROAD", 94, 22, 17, "#ff92c6");
+    for (let i = 0; i < 8; i++) {
+      box(199 + 32 * i, 8, 18, 16, i < lamps ? "#ffffff" : "#434853");
+    }
+    label(lamps === 8 ? "HOME!" : "↑ TO THE BARN", 546, 21, 15, cream);
+  }
+
+  function fence(left, top, posts) {
+    const length = 28 * (posts - 1) + 6;
+    box(left, top + 8, length, 12, "#5a823c");
+    for (const rail of [5, 12]) {
+      box(left, top + rail, length, 5, "#ac7646");
+      box(left, top + rail, length, 3, "#f7ce8d");
+    }
+    for (let i = 0; i < posts; i++) {
+      const post = left + 28 * i;
+      box(post, top + 2, 6, 18, "#bb824a");
+      box(post, top, 4, 18, "#ffe2a8");
+    }
+  }
+
+  function rosebush(cx, cy) {
+    box(cx - 18, cy - 5, 36, 13, "#31573a");
+    box(cx - 14, cy - 10, 28, 20, "#31573a");
+    box(cx - 16, cy - 6, 32, 10, "#388555");
+    box(cx - 9, cy - 12, 18, 14, "#66ab50");
+    box(cx - 14, cy - 8, 12, 5, "#94c454");
+    for (const [dx, dy] of [[-11, -3], [1, -9], [8, 0]]) {
+      box(cx + dx, cy + dy, 5, 5, "#bc3b37");
+      box(cx + dx, cy + dy, 4, 3, "#ff7842");
+    }
+  }
+
+  function barn() {
+    box(283, 47, 74, 24, "#704537");
+    box(285, 48, 70, 20, "#cf4935");
+    for (let i = 287; i < 355; i += 6) box(i, 48, 2, 20, "#ec6945");
+    box(301, 50, 38, 18, cream);
+    box(304, 53, 32, 15, "#573133");
+    for (let i = 0; i < 8; i++) {
+      box(280 + i * 4, 46 - i * 2, 80 - i * 8, 4, "#3b3740");
+      box(284 + i * 4, 46 - i * 2, 72 - i * 8, 2, "#f7c879");
+    }
+    box(315, 38, 10, 9, cream);
+    box(317, 40, 6, 5, "#573133");
+  }
+
+  function countryside() {
+    box(0, 32, 640, 368, "#92ba51");
+    box(0, 32, 640, 24, "#75a34b");
+    box(293, 64, 54, 16, "#e4b46a");
+    box(293, 360, 54, 40, "#e4b46a");
+    for (let i = 0; i < 56; i++) {
+      const left = (i * 97) % 640;
+      const top = i % 2 ? 40 + i * 13 % 32 : 369 + i * 7 % 31;
+      if (left > 284 && left < 347) continue;
+      box(left, top, 6, 2, "#729736");
+      box(left + 2, top - 2, 2, 3, "#729736");
+      if (i % 3 === 0) box(left + 4, top - 3, 3, 3, "#ffe981");
+    }
+    fence(6, 40, 10);
+    fence(376, 40, 10);
+    fence(12, 381, 8);
+    fence(426, 381, 8);
+    for (const left of [38, 69, 203, 394, 550, 609]) rosebush(left, 59);
+    for (const left of [36, 148, 181, 436, 529, 601]) rosebush(left, 390);
+    barn();
+
+    box(0, 80, 640, 280, "#494f5c");
+    for (let i = 0; i < 7; i++) {
+      const top = 80 + 40 * i;
+      box(0, top + 7, 640, 6, "#444a56");
+      box(0, top + 27, 640, 6, "#444a56");
+      if (i === 0) continue;
+      for (let left = 6; left < 640; left += 40) {
+        box(left, top - 1, 21, 2, "#a8a99f");
+      }
+    }
+    for (const top of [74, 360]) {
+      box(0, top, 640, 6, "#79634a");
+      for (let left = 0; left < 640; left += 24) {
+        box(left, top, 22, 4, "#f0d2a0");
+      }
+    }
+  }
+
+  function vehicle(lane, center, cy) {
+    const width = lane.width;
+    const paint = lane.color;
+    pen.save();
+    pen.translate(center, cy);
+    if (lane.speed < 0) pen.scale(-1, 1);
+    pen.translate(-width / 2, -14);
+    box(2, 5, width - 3, 25, "#363945");
+    for (const axle of [7, width - 17]) {
+      box(axle, -1, 10, 30, "#171b26");
+    }
+    box(0, 4, width, 20, ink);
+    box(3, 1, width - 6, 26, ink);
+    box(2, 6, width - 4, 16, paint);
+    box(5, 3, width - 10, 22, paint);
+    box(6, 3, width - 12, 2, "#ffffff70");
+    box(6, 22, width - 12, 3, "#1b1c323d");
+    for (const lamp of [6, 18]) {
+      box(1, lamp, 3, 4, "#ff4836");
+      box(width - 4, lamp, 3, 4, "#fff4a1");
+    }
+
+    if (lane.load) {
+      const bed = width - 36;
+      box(4, 2, bed, 24, "#6a422f");
+      box(6, 4, bed - 4, 20, "#ac7043");
+      for (let left = 7; left < bed - 4; left += 10) {
+        if (lane.load === "hay") {
+          box(left, 5, 9, 18, "#f8c053");
+          box(left, 5, 8, 3, "#ffe099");
+          box(left + 3, 5, 2, 18, "#bb7e34");
+        } else {
+          for (const top of [6, 15]) {
+            box(left, top, 8, 7, "#b52e28");
+            box(left, top, 6, 5, "#ff6543");
+            box(left + 4, top - 1, 3, 3, "#9bbb49");
+          }
+        }
+      }
+      box(bed + 4, 2, 3, 24, ink);
+    } else {
+      box(10, 5, width - 22, 18, ink);
+      box(12, 7, 6, 14, "#6993a2");
+      box(19, 4, width - 39, 20, paint);
+      box(21, 6, width - 43, 2, "#ffffff61");
+    }
+    box(width - 20, 5, 9, 18, ink);
+    box(width - 18, 7, 6, 14, "#518097");
+    box(width - 18, 7, 6, 4, "#a1d9dc");
+    box(width - 18, 11, 3, 3, "#a1d9dc");
+    pen.restore();
+  }
+
+  const rabbit = [
+    "  ###    ###  ",
+    " #ppp#  #ppp# ",
+    " #prp#  #prp# ",
+    " #prp#  #prp# ",
+    " #prp####prp# ",
+    " #pppppppppp# ",
+    "#pppppppppppp#",
+    "#pp##pppp##pp#",
+    "#pp##pppp##pp#",
+    "#rrppw##wpprr#",
+    " #ppwwwwwwpp# ",
+    "  ##pppppp##  ",
+    " #pp#wwww#pp# ",
+    " #ppwwwwwwpp# ",
+    "  #ppwwwwpp#  ",
+    " #ppp####ppp# ",
+    "  ###    ###  "
+  ];
+  const colors = { "#": "#3b203c", p: "#ff83cd", r: "#db387e", w: "#ffeedc" };
+
+  function rowY(index) {
+    return 380 - 40 * index;
+  }
+
+  function drawRabbit() {
+    const y = rowY(row);
+    box(x - 13, y + 12, 26, 6, "#1813266e");
+    rabbit.forEach((line, j) => {
+      for (let i = 0; i < line.length; i++) {
+        const color = colors[line[i]];
+        if (color) box(x - 14 + i * 2, y - 17 + j * 2, 2, 2, color);
+      }
+    });
+  }
+
+  function phase(lane) {
+    const position = Math.round(lane.offset + tick * lane.speed);
+    return ((position % lane.spacing) + lane.spacing) % lane.spacing;
+  }
+
+  function draw() {
+    countryside();
+    lanes.forEach((lane, index) => {
+      for (let cx = phase(lane) - lane.spacing; cx < 640 + lane.width / 2; cx += lane.spacing) {
+        vehicle(lane, cx, rowY(index + 1));
+      }
+    });
+    if (dust && tick - dust.when < 7) {
+      const radius = 6 + 3 * (tick - dust.when);
+      for (const side of [-1, 1]) {
+        box(dust.x + side * radius - 3, dust.y - 2, 6, 4, cream);
+        box(dust.x + side * 5, dust.y - radius, 4, 4, "#ffcf62");
+      }
+    }
+    drawRabbit();
+    if (lamps === 8) {
+      box(175, 170, 290, 60, ink);
+      box(179, 174, 282, 52, "#89406a");
+      label("SAFE AT THE BARN!", 320, 207, 23, cream);
+    }
+    scoreboard();
+  }
+
+  function resolve() {
+    const lane = lanes[row - 1];
+    if (lane) {
+      const gap = Math.abs(x - phase(lane)) % lane.spacing;
+      if (Math.min(gap, lane.spacing - gap) < lane.width / 2 + 11) {
+        dust = { x, y: rowY(row), when: tick };
+        row = 0;
+        x = 320;
+      }
+    }
+    lamps = Math.max(lamps, row);
+    draw();
+  }
+
+  window.addEventListener("keydown", event => {
+    if (event.repeat || lamps === 8) return;
+    switch (event.key) {
+      case "ArrowUp": row++; break;
+      case "ArrowDown": row = Math.max(0, row - 1); break;
+      case "ArrowRight": x = Math.min(600, x + 40); break;
+      case "ArrowLeft": x = Math.max(40, x - 40); break;
+      default: return;
+    }
+    event.preventDefault();
+    resolve();
+  });
+
+  function step() {
+    if (lamps === 8) return;
+    tick++;
+    resolve();
+    requestAnimationFrame(step);
+  }
+
+  draw();
+  requestAnimationFrame(step);
+})();
+</script>
+</body>
+</html>

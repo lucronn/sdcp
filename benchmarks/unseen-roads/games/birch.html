@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Quay Crab</title>
+  <style>
+    html, body { margin: 0; background: #101a26; }
+    canvas { display: block; width: 640px; height: 400px; }
+  </style>
+</head>
+<body>
+<canvas width="640" height="400" aria-label="Quay Crab. Tap the arrow keys to hop from the right curb to the left."></canvas>
+<script>
+(() => {
+  "use strict";
+  const pen = document.querySelector("canvas").getContext("2d");
+  const lanes = [
+    // Listed from the right curb. Speed is in tenths of a pixel per frame.
+    { origin: 138, speed: -19, gap: 286, length: 62, paint: "#66d3d9" },
+    { origin:  76, speed:  22, gap: 244, length: 70, paint: "#e88cac" },
+    { origin: 227, speed: -25, gap: 270, length: 62, paint: "#9faefb" },
+    { origin:   5, speed:  28, gap: 288, length: 78, paint: "#cedce3" },
+    { origin: 177, speed:  19, gap: 224, length: 62, paint: "#64cbb0" },
+    { origin: 102, speed: -26, gap: 248, length: 70, paint: "#ab9dde" },
+    { origin: 112, speed:  23, gap: 282, length: 62, paint: "#72bde6" }
+  ];
+  let frame = 0;
+  let row = 0;
+  let crabY = 216;
+  let lamps = 0;
+
+  function rowX(index) {
+    return 608 - index * 72;
+  }
+
+  function firstCenter(lane) {
+    const position = lane.origin + Math.round(frame * lane.speed / 10);
+    return ((position % lane.gap + lane.gap) % lane.gap) - lane.gap;
+  }
+
+  function resolvePosition() {
+    const lane = lanes[row - 1];
+    if (lane) {
+      const offset = (crabY - firstCenter(lane)) % lane.gap;
+      if (Math.min(offset, lane.gap - offset) < lane.length / 2 + 13) {
+        row = 0;
+        crabY = 216;
+        return;
+      }
+    }
+    lamps = Math.max(lamps, row);
+  }
+
+  function box(x, y, width, height, color, radius = 0) {
+    pen.fillStyle = color;
+    if (!radius) {
+      pen.fillRect(x, y, width, height);
+      return;
+    }
+    pen.beginPath();
+    pen.roundRect(x, y, width, height, radius);
+    pen.fill();
+  }
+
+  function oval(x, y, rx, ry, color) {
+    pen.fillStyle = color;
+    pen.beginPath();
+    pen.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2);
+    pen.fill();
+  }
+
+  function line(points, color, width) {
+    pen.strokeStyle = color;
+    pen.lineWidth = width;
+    pen.lineJoin = "round";
+    pen.lineCap = "round";
+    pen.beginPath();
+    for (const [x, y] of points) pen.lineTo(x, y);
+    pen.stroke();
+  }
+
+  function label(words, x, y, size, color) {
+    pen.font = "bold " + size + "px Arial, sans-serif";
+    pen.fillStyle = color;
+    pen.textAlign = "center";
+    pen.textBaseline = "middle";
+    pen.fillText(words, x, y);
+  }
+
+  function pier() {
+    box(0, 32, 640, 368, "#102e3b");
+    for (let i = 0; i < 23; i++) {
+      const y = 32 + i * 16;
+      box(5, y, 60, 15, i % 3 ? "#296b70" : "#2d7377");
+      box(575, y, 60, 15, i % 3 ? "#425c72" : "#466077");
+      for (const x of [8, 45, 589, 630]) {
+        box(x, y + 6, 2, 2, "#19334b");
+      }
+    }
+    box(52, 32, 12, 368, "#13333d");
+    for (let i = 0; i < 62; i++) {
+      box(52 + (i % 2) * 6, 32 + 6 * i, 6, 6, "#b1f4dd");
+    }
+    box(65, 32, 3, 368, "#66ddbc");
+    box(572, 32, 3, 368, "#9bb5c4");
+    for (let y = 32; y < 400; y += 32) {
+      box(576, y, 7, 16, "#93aaba");
+      box(576, y + 16, 7, 16, "#263e52");
+    }
+    for (const y of [88, 344]) {
+      for (const x of [24, 602]) {
+        const color = x === 24 ? "#8fd7c6" : "#94b4c9";
+        line([[x, y - 7], [x - 7, y], [x, y + 7]], color, 4);
+        line([[x + 11, y - 7], [x + 4, y], [x + 11, y + 7]], color, 4);
+      }
+    }
+    label("HOME", 28, 54, 10, "#b3f6df");
+    label("START", 609, 54, 10, "#c0daeb");
+  }
+
+  function roadway() {
+    box(68, 32, 504, 368, "#263547");
+    lanes.forEach((lane, i) => {
+      const x = rowX(i + 1);
+      if (i % 2) box(x - 35, 32, 70, 368, "#29394c");
+      for (const track of [x - 21, x + 11]) {
+        box(track, 32, 10, 368, "#162b3a33");
+      }
+      if (i > 0) {
+        for (let y = 40; y < 400; y += 32) box(x + 35, y, 2, 16, "#738495");
+      }
+      const direction = Math.sign(lane.speed);
+      for (const y of [80, 352]) {
+        line([[x - 8, y], [x, y + 7 * direction], [x + 8, y]], "#46596b", 3);
+        line([[x, y - 8 * direction], [x, y + 7 * direction]], "#46596b", 3);
+      }
+    });
+  }
+
+  function vehicle(x, y, lane) {
+    pen.save();
+    pen.translate(x, y);
+    const half = lane.length / 2;
+    box(-21, 4 - half, 46, lane.length, "#081622a6", 11);
+    if (lane.speed > 0) pen.rotate(Math.PI);
+    for (const tire of [-23, 16]) {
+      box(tire, 9 - half, 7, 13, "#0e1a27", 2);
+      box(tire, half - 22, 7, 13, "#0e1a27", 2);
+    }
+    box(-21, -half, 42, lane.length, "#12212f", 10);
+    box(-19, 1 - half, 38, lane.length - 3, lane.paint, 9);
+    box(-18, half - 8, 36, 6, "#0a2c4240", 3);
+    box(-10, 2 - half, 20, 3, "#26364b", 1);
+    for (const side of [-1, 1]) {
+      box(side * 13 - 3, 4 - half, 7, 4, "#fff5c4", 2);
+      box(side * 13 - 3, half - 7, 7, 4, "#bf3557", 1);
+      box(side * 20 - 3, 17 - half, 6, 5, lane.paint, 2);
+    }
+    box(-16, 12 - half, 32, lane.length - 22, "#132b40", 6);
+    box(-13, 14 - half, 26, 6, "#365773", 3);
+    line([[-10, 19 - half], [-4, 15 - half]], "#7495aa", 2);
+    box(-13, 22 - half, 26, lane.length - 39, lane.paint, 4);
+    box(-11, 23 - half, 22, 2, "#ffffff61", 1);
+    if (lane.length === 78) {
+      for (let top = -10; top <= 14; top += 6) {
+        box(-9, top, 18, 2, "#8ea9b9", 1);
+      }
+    } else if (lane.length === 70) {
+      box(-10, -8, 20, 12, "#31536a", 3);
+      box(-9, -7, 18, 4, "#46708b", 2);
+    }
+    pen.restore();
+  }
+
+  function crab() {
+    pen.save();
+    pen.translate(rowX(row), crabY);
+    const ink = "#341e23";
+    oval(1, 11, 21, 6, "#08172580");
+    for (const side of [-1, 1]) {
+      pen.save();
+      pen.scale(side, 1);
+      for (const height of [3, 8, 13]) {
+        const leg = [[9, height - 5], [19 - height / 3, height - 3], [21 - height / 3, height]];
+        line(leg, ink, 6);
+        line(leg, "#ff8523", 3);
+      }
+      line([[10, 0], [19, -3], [20, -8]], ink, 8);
+      line([[10, 0], [19, -3], [20, -8]], "#ff8824", 4);
+      oval(21, -8, 7, 8, ink);
+      oval(21, -8, 5, 6, "#ff781c");
+      line([[19, -15], [22, -10], [25, -15]], ink, 2);
+      pen.restore();
+    }
+    oval(0, 1, 17, 14, ink);
+    oval(0, 1, 15, 12, "#ff7015");
+    oval(0, -1, 14, 9, "#ff9224");
+    for (const x of [-7, 7]) {
+      oval(x, -9, 6, 7, ink);
+      oval(x, -9, 4, 5, "#fff5d4");
+      oval(x - 1, -9, 2, 3, "#1b222b");
+    }
+    line([[-4, 2], [-2, 4], [2, 4], [4, 2]], ink, 2);
+    pen.restore();
+  }
+
+  function scoreboard() {
+    box(0, 0, 640, 32, "#101a26");
+    for (const y of [13, 19]) {
+      line([[13, y], [17, y - 2], [22, y + 1], [27, y - 2], [31, y]], "#7fe4cb", 2);
+    }
+    label("QUAY CRAB", 85, 17, 14, "#e1f4f5");
+    label("ROWS", 169, 17, 10, "#9db9cc");
+    for (let i = 0; i < 8; i++) {
+      box(199 + i * 32, 8, 18, 16, i < lamps ? "#ffffff" : "#434853");
+    }
+    if (lamps === 8) {
+      label("CROSSING COMPLETE!", 540, 17, 14, "#80efc7");
+    } else {
+      label("TAP ARROWS TO HOP", 540, 17, 12, "#b2cedf");
+    }
+  }
+
+  function draw() {
+    pier();
+    roadway();
+    lanes.forEach((lane, i) => {
+      for (let y = firstCenter(lane); y < 400 + lane.length / 2; y += lane.gap) {
+        if (y + lane.length / 2 >= 28) vehicle(rowX(i + 1), y, lane);
+      }
+    });
+    crab();
+    scoreboard();
+  }
+
+  window.addEventListener("keydown", event => {
+    if (event.repeat || lamps === 8) return;
+    switch (event.key) {
+      case "ArrowLeft": row++; break;
+      case "ArrowRight": row = Math.max(0, row - 1); break;
+      case "ArrowUp": crabY = Math.max(56, crabY - 40); break;
+      case "ArrowDown": crabY = Math.min(376, crabY + 40); break;
+      default: return;
+    }
+    event.preventDefault();
+    resolvePosition();
+    draw();
+  });
+
+  function advance() {
+    if (lamps === 8) return;
+    frame++;
+    resolvePosition();
+    draw();
+    requestAnimationFrame(advance);
+  }
+
+  draw();
+  requestAnimationFrame(advance);
+})();
+</script>
+</body>
+</html>

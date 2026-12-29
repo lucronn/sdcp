@@ -1,0 +1,64 @@
+--- a/moving_lanes.py
++++ b/moving_lanes.py
+@@ -1104,10 +1104,14 @@
+     return pieces
+
+
+-def road_traffic(picture, center, pitch):
+-    pad = round(.17 * pitch)
++def road_traffic(picture, center, pitch, side=0):
+     y = round(center)
+-    band = picture[y - pad:y + pad + 1]
++    if side:
++        rows = y + side * np.arange(round(.18 * pitch), round(.26 * pitch) + 1)
++        band = picture[rows]
++    else:
++        pad = round(.17 * pitch)
++        band = picture[y - pad:y + pad + 1]
+     background = common_color(band[::3, ::3])
+     occupied = (color_distance(band, background) > 34).mean(axis=0) > .22
+     spans = []
+@@ -1133,8 +1137,41 @@
+             change = min((end - start for start in old), key=abs)
+             if 0 < abs(change) < pitch * 1.35:
+                 shifts.append(change)
+-    if not shifts:
+-        return None
++    if len(shifts) < 2:
++        # Fixed paint can join vehicle silhouettes along the center. Require
++        # two independent views of the same moving edges off the centerline.
++        blocked = np.zeros(width, dtype=bool)
++        for left, right in later:
++            blocked[left:right] = True
++        tracks = []
++        for side in (-1, 1):
++            old = road_traffic(before, center, pitch, side)
++            new = road_traffic(now, center, pitch, side)
++            if len(old) != len(new):
++                return None
++            edges = []
++            for first, last in zip(old, new):
++                left, right = last
++                blocked[left:right] = True
++                if first == last:
++                    continue
++                if not any(a <= (left + right) / 2 < b for a, b in later):
++                    return None
++                for edge, (a, b) in enumerate(zip(first, last)):
++                    if 2 < min(a, b) and max(a, b) < width - 2:
++                        edges.append((edge, b))
++                        shifts.append(b - a)
++            if len(edges) < 2:
++                return None
++            tracks.append(edges)
++        if len(tracks[0]) != len(tracks[1]) or any(
++                i != j or abs(x - y) > .10 * pitch for (i, x), (j, y) in zip(*tracks)):
++            return None
++        if (max(shifts) - min(shifts) > 1
++                or any(not 0 < abs(d) < pitch * 1.35 for d in shifts)):
++            return None
++        # Reserve the full observed envelope, including all center markings.
++        later = runs(blocked)
+     shift = float(np.median(shifts))
+     support = sum(abs(delta - shift) <= 2 for delta in shifts)
+     if abs(shift) < 1 or support < max(2, len(shifts) * .6):

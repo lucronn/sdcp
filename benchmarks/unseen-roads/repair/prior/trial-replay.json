@@ -1,0 +1,478 @@
+{
+  "role": "trial",
+  "notebook": "ee8983ab5844b01fcfd31b0ec8d7f96e6869a1ddae9809e18319f842871b2397",
+  "registration": "ce0acd5f7aa00094bf3dc1f942f9e3b91b64227b5be0413ba3eed40146842ce9",
+  "modules": {
+    "agent.py": "d04fad91ec01edf7a271836639c66a5b4ddb3023d00a218ef40a5fcbf9d2cc36",
+    "flood_puzzle.py": "95923b82d9f387e8ca391005c6ee3dca10193d3e8077a31edbc293f41426eae2",
+    "flap_flight.py": "228ff42435af27624b3bc843e3dd9e213e61e9faca03cb3fe92b923ff88ed429",
+    "thrust_flight.py": "e26f473fc8fc69c8b6b3da6699a1c13e0c79c8b7fc1b619757645ddc62cd074f",
+    "hexagon.py": "facb7276a79e10420f265880388f546d0f9110a2272d5121e0360819ac3e6276",
+    "paddle.py": "eb771002f7e51be3473355b38f7f379cec5cb52e1e4fb9cefc85be91ce569319",
+    "card_pairs.py": "d008b68b4386740bcb85bba5fe1944e124058670c0951cf437ee7098da905b6e",
+    "column_game.py": "1fddd07993cd0be92aad187f435e82e3df245274b6e9b696379996d7ecce0587",
+    "line_board.py": "29efe98623c55a00bb047b72c5c1e967e5518c21fd34f0feb6a0f58dd45e64a9",
+    "corridor.py": "992dd5e2b64b0adacdb36609ee6ade9264d1f6ef24e846623a472dbfe101c994",
+    "moving_lanes.py": "896e96ac9e96efc9c4f77257b870704164f9750a877d86a66a5b536b82d1502f",
+    "flash_sequence.py": "8613294f099249eaf4c36362c24ea0ce8fa0a4aab79b8a593d19a7a154543d38",
+    "button_print.py": "0958b8d46b8c6430a694577192de1de05b6bf8497d464c717488c75fc44b842a",
+    "menu_label.py": "1901af8a060e481668ea896698043775b724478a6fed07ebb5c6590c2c3a5558",
+    "odd_color.py": "5fcb8ca26d82ed4b49bcebb62b7b45681d4344fb5f21900adde17eb1aa5baa44",
+    "ring_stack.py": "0a73e143e6b2a04c999f40ee36fab44da009ff8dea96fc2aa8e265c77fb3d4b6",
+    "minefield.py": "f5fd6e1cb148171c89f55895ca4df7635a69e1f332d48b24ccf0426131d2e01c",
+    "numbered_tile_fonts.py": "4d488a7a9d9c403515fd62767ecddb0eec57797d3c277d30aac1dead64fd37d4",
+    "crate_puzzle.py": "cd302ad703d51d7a31f8eabe0656d3596b1dd3a95367f5d9601b4432bdba03d6",
+    "growing_trail.py": "602853db5051b7045358172a6b76e33d311a87a89968a9c7ba053143a97c80bb",
+    "falling_blocks.py": "58385c27bb1e99f01d127186c690639abb9d6ce440b3b504301e6929062966ff",
+    "clear_search.py": "8044a46a5cecab1546c4a337205c56dea7c0ab023d90fb5d5583d78b20c91bf1",
+    "group_puzzle.py": "aefa1036b281e9ee5927a034d758798b59e5c725cad9af80d4be065dab8768d0",
+    "tile_toggle.py": "f78f25326c203d178c8291745c18798fc66994c99c321506f399d9e2ece27cd3",
+    "mask_windows.py": "efadb1004813225798153eea153cbc1133d84b2ed328a6626c54bedd9f9a75fd",
+    "merge_board.py": "892edf8187ff151b16d1c0098c524aef9db4aae17d6d1f96d420e049e7486952",
+    "change_scan.py": "d45c32f96e2d3ae26666c661bf162c7bf804dbe4e1df57005a0d88fe5a9d2ef7",
+    "grid_routes.py": "60c83cc3800c08e6365e6559ceef27736b78dda372b063c930bf954142a59de7",
+    "jpeg_rows.py": "f65392cf0f340fe15f76c3620afbf0293f073422c6e5c9cef4ab0faed043c438",
+    "movement.py": "5f573f0bfeb328bac75b9f6f4fbe17db6c52714e1ab1712a5519d8ae91d4fe38",
+    "targeting.py": "ae3cd7aecfcef7100b78254ebadea7d29be076b7abcda6e5b34550d1d34225c2",
+    "directed.py": "474bc0dcf26be54843c4a8a09b7bb366c6f756fedd846d3bd6f4542bf2df1461",
+    "action_receipt.py": "0511b9f0b30c79249512dc42131f50c8cc9f049dc82c481a80702e5416730912",
+    "disc_board.py": "2321480757c79a6db8890bc5d372e33f05cc22c86bd0c9d8d606e412ddc215cf"
+  },
+  "native": {
+    "change_grid_v1.so": "0adfa88233a25152a8835673cf7b7d86a9bb3365a78bac3dcf08d71cc810d596",
+    "clear_search_v1.so": "c8065be207e18fdab4a1c7891265bc6033032f309a28253d181685c556184863",
+    "disc_search_v1.so": "e6cb14258afdbf34fec81af2ce7182d99745afd4ef72ae047dd3225f410cb9a3",
+    "fifteen_walk_v1.so": "480ae48d9dc4688bf4d576ef68c878eac3b29d2f669c984a71f38c9534f06d19",
+    "jpeg_rows_v1.so": "0d50dbccd11471ab39d201f5c7ef161bcbafcc238499a62b6915928bab338450",
+    "mask_windows_v1.so": "634fc94a7c900907a5031a39cdf2b552562457778110c9991a4eb2f7588ce13a",
+    "merge_board_v1.so": "8a0bee794fc161b8ae27548f83ee52931f4035a995217fb55a7f0feb078f9be4",
+    "race_resize_v1.so": "a94a0e365f716b17a7a75767b7a96c51ef88890691e652b0894f2c430ce6e94c"
+  },
+  "games": {
+    "birch": {
+      "seed": 2814910005,
+      "calls": 149,
+      "matching_actions": 149,
+      "verified_pictures": 596,
+      "receipts": 148,
+      "controls": {
+        "skip": 137,
+        "press_key": 12
+      },
+      "ordered_requests": "ad5e529f592f93a9c8f6111976f558dc2ad0c46ec7b62ad124499c1efccdd751",
+      "evidence": {
+        "camera-requests.jsonl": "92ef35ce0d9fb551ba180a5b1bc988685e8bd2b32dbf229bb559b31467f59814",
+        "turns.jsonl": "9d980bd6a6258d00efadef0894916e7617d4a579ebd84a96f9002198a50c2895",
+        "pictures.json": "e3dbe3dd6ffd02c63d5ea8fcc163531ba7b9c84da784b796c9e8f87d99030c92",
+        "practice.json": "3f136c58d2bfe10665972cf4a1c30f45961e333fc3107163987ee98a35156396"
+      },
+      "opening_readers": [
+        {
+          "file": "group_puzzle.py",
+          "function": "swap_gesture",
+          "line": 162,
+          "bound": false
+        },
+        {
+          "file": "moving_lanes.py",
+          "function": "crossing_keys",
+          "line": 21,
+          "bound": false
+        }
+      ],
+      "decision_paths": [
+        {
+          "tool": "skip",
+          "count": 126,
+          "returns": [
+            {
+              "file": "moving_lanes.py",
+              "function": "RoadCrossing.decide",
+              "line": 1365
+            },
+            {
+              "file": "agent.py",
+              "function": "UnfamiliarGame.decide",
+              "line": 8800
+            },
+            {
+              "file": "agent.py",
+              "function": "Agent.step",
+              "line": 9161
+            }
+          ]
+        },
+        {
+          "tool": "press_key",
+          "count": 12,
+          "returns": [
+            {
+              "file": "moving_lanes.py",
+              "function": "RoadCrossing.decide",
+              "line": 1367
+            },
+            {
+              "file": "agent.py",
+              "function": "UnfamiliarGame.decide",
+              "line": 8800
+            },
+            {
+              "file": "agent.py",
+              "function": "Agent.step",
+              "line": 9161
+            }
+          ]
+        },
+        {
+          "tool": "skip",
+          "count": 11,
+          "returns": [
+            {
+              "file": "moving_lanes.py",
+              "function": "RoadCrossing.decide",
+              "line": 1357
+            },
+            {
+              "file": "agent.py",
+              "function": "UnfamiliarGame.decide",
+              "line": 8800
+            },
+            {
+              "file": "agent.py",
+              "function": "Agent.step",
+              "line": 9161
+            }
+          ]
+        }
+      ]
+    },
+    "dune": {
+      "seed": 2668747018,
+      "calls": 149,
+      "matching_actions": 149,
+      "verified_pictures": 596,
+      "receipts": 148,
+      "controls": {
+        "skip": 139,
+        "press_key": 10
+      },
+      "ordered_requests": "c6380e0db8b66f0d13c73a975ded9bbf5cf421f84dff3ecc282b185e82a97f4e",
+      "evidence": {
+        "camera-requests.jsonl": "7ae683f1f637f011b046e841224dbbe72bacbe41aa1206a43dd523fd8f12d78a",
+        "turns.jsonl": "77483721f1bf6549a7d6f48de9deec5b3063dc749d4e1a5f38922ffc5a5e28dd",
+        "pictures.json": "8028c82529e0d2a026fda0dcde92fe0e650a5398078b8591542ee3bde63b30c1",
+        "practice.json": "15c11b28b1814fd8d6a2a488edd3a777f268a1de7ebeed6877e2c1227696558e"
+      },
+      "opening_readers": [
+        {
+          "file": "group_puzzle.py",
+          "function": "swap_gesture",
+          "line": 162,
+          "bound": false
+        },
+        {
+          "file": "moving_lanes.py",
+          "function": "crossing_keys",
+          "line": 21,
+          "bound": false
+        }
+      ],
+      "decision_paths": [
+        {
+          "tool": "skip",
+          "count": 129,
+          "returns": [
+            {
+              "file": "moving_lanes.py",
+              "function": "RoadCrossing.decide",
+              "line": 1365
+            },
+            {
+              "file": "agent.py",
+              "function": "UnfamiliarGame.decide",
+              "line": 8800
+            },
+            {
+              "file": "agent.py",
+              "function": "Agent.step",
+              "line": 9161
+            }
+          ]
+        },
+        {
+          "tool": "press_key",
+          "count": 10,
+          "returns": [
+            {
+              "file": "moving_lanes.py",
+              "function": "RoadCrossing.decide",
+              "line": 1367
+            },
+            {
+              "file": "agent.py",
+              "function": "UnfamiliarGame.decide",
+              "line": 8800
+            },
+            {
+              "file": "agent.py",
+              "function": "Agent.step",
+              "line": 9161
+            }
+          ]
+        },
+        {
+          "tool": "skip",
+          "count": 10,
+          "returns": [
+            {
+              "file": "moving_lanes.py",
+              "function": "RoadCrossing.decide",
+              "line": 1357
+            },
+            {
+              "file": "agent.py",
+              "function": "UnfamiliarGame.decide",
+              "line": 8800
+            },
+            {
+              "file": "agent.py",
+              "function": "Agent.step",
+              "line": 9161
+            }
+          ]
+        }
+      ]
+    },
+    "kite": {
+      "seed": 1650682259,
+      "calls": 149,
+      "matching_actions": 149,
+      "verified_pictures": 596,
+      "receipts": 148,
+      "controls": {
+        "skip": 141,
+        "press_key": 8
+      },
+      "ordered_requests": "db29211060a75b5e04d019f1fc2897952e1121c84c99f411ec321900d704dd28",
+      "evidence": {
+        "camera-requests.jsonl": "5c6bfef47aba7294428fb76e0b1b9a14b88ac1cbf9eb7e15d2158a6f1481d0c5",
+        "turns.jsonl": "38156cf2b519d855d31ce57a1050992d55b78fffa722a919862e4f75a6695b5b",
+        "pictures.json": "c1e5cff0a2e7e24498f24da3c9e0d8934b684ea9d19e164570bcbc28d247c4e9",
+        "practice.json": "450fa1edc28611a53df8f1e93c6c16c3a900829d02b02992dd07488bcb0a3c2a"
+      },
+      "opening_readers": [
+        {
+          "file": "group_puzzle.py",
+          "function": "swap_gesture",
+          "line": 162,
+          "bound": false
+        },
+        {
+          "file": "moving_lanes.py",
+          "function": "crossing_keys",
+          "line": 21,
+          "bound": false
+        }
+      ],
+      "decision_paths": [
+        {
+          "tool": "skip",
+          "count": 133,
+          "returns": [
+            {
+              "file": "moving_lanes.py",
+              "function": "RoadCrossing.decide",
+              "line": 1365
+            },
+            {
+              "file": "agent.py",
+              "function": "UnfamiliarGame.decide",
+              "line": 8800
+            },
+            {
+              "file": "agent.py",
+              "function": "Agent.step",
+              "line": 9161
+            }
+          ]
+        },
+        {
+          "tool": "press_key",
+          "count": 8,
+          "returns": [
+            {
+              "file": "moving_lanes.py",
+              "function": "RoadCrossing.decide",
+              "line": 1367
+            },
+            {
+              "file": "agent.py",
+              "function": "UnfamiliarGame.decide",
+              "line": 8800
+            },
+            {
+              "file": "agent.py",
+              "function": "Agent.step",
+              "line": 9161
+            }
+          ]
+        },
+        {
+          "tool": "skip",
+          "count": 8,
+          "returns": [
+            {
+              "file": "moving_lanes.py",
+              "function": "RoadCrossing.decide",
+              "line": 1357
+            },
+            {
+              "file": "agent.py",
+              "function": "UnfamiliarGame.decide",
+              "line": 8800
+            },
+            {
+              "file": "agent.py",
+              "function": "Agent.step",
+              "line": 9161
+            }
+          ]
+        }
+      ]
+    },
+    "rush": {
+      "seed": 1807663592,
+      "calls": 149,
+      "matching_actions": 149,
+      "verified_pictures": 596,
+      "receipts": 148,
+      "controls": {
+        "skip": 140,
+        "press_key": 9
+      },
+      "ordered_requests": "4f37ed00365582aa4ed34514bd68267009c0039e51643a918af5339ca634ed18",
+      "evidence": {
+        "camera-requests.jsonl": "5dbf0ae2aac6f8869ce881601c30b3b052de25f1f8c98fe50ff2b91433b07841",
+        "turns.jsonl": "0cacbd59ff97bdb432f81cade81a489baee0aa6382b5f4f084335417262f4da3",
+        "pictures.json": "173a36566d3178b0a1cccd95d82bcf76d71a4cec501ba8f3e5575fd0684e00ec",
+        "practice.json": "30e6137660ed403f1dd5211bdfa4f9e99183a4517feea5363878eecc132ad84b"
+      },
+      "opening_readers": [
+        {
+          "file": "group_puzzle.py",
+          "function": "swap_gesture",
+          "line": 162,
+          "bound": false
+        },
+        {
+          "file": "moving_lanes.py",
+          "function": "crossing_keys",
+          "line": 21,
+          "bound": false
+        }
+      ],
+      "decision_paths": [
+        {
+          "tool": "skip",
+          "count": 132,
+          "returns": [
+            {
+              "file": "moving_lanes.py",
+              "function": "RoadCrossing.decide",
+              "line": 1365
+            },
+            {
+              "file": "agent.py",
+              "function": "UnfamiliarGame.decide",
+              "line": 8800
+            },
+            {
+              "file": "agent.py",
+              "function": "Agent.step",
+              "line": 9161
+            }
+          ]
+        },
+        {
+          "tool": "press_key",
+          "count": 9,
+          "returns": [
+            {
+              "file": "moving_lanes.py",
+              "function": "RoadCrossing.decide",
+              "line": 1367
+            },
+            {
+              "file": "agent.py",
+              "function": "UnfamiliarGame.decide",
+              "line": 8800
+            },
+            {
+              "file": "agent.py",
+              "function": "Agent.step",
+              "line": 9161
+            }
+          ]
+        },
+        {
+          "tool": "skip",
+          "count": 8,
+          "returns": [
+            {
+              "file": "moving_lanes.py",
+              "function": "RoadCrossing.decide",
+              "line": 1357
+            },
+            {
+              "file": "agent.py",
+              "function": "UnfamiliarGame.decide",
+              "line": 8800
+            },
+            {
+              "file": "agent.py",
+              "function": "Agent.step",
+              "line": 9161
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "loaded": [
+    "action_receipt.py",
+    "agent.py",
+    "card_pairs.py",
+    "change_scan.py",
+    "clear_search.py",
+    "column_game.py",
+    "corridor.py",
+    "crate_puzzle.py",
+    "directed.py",
+    "disc_board.py",
+    "falling_blocks.py",
+    "flap_flight.py",
+    "flash_sequence.py",
+    "flood_puzzle.py",
+    "grid_routes.py",
+    "group_puzzle.py",
+    "growing_trail.py",
+    "hexagon.py",
+    "jpeg_rows.py",
+    "line_board.py",
+    "mask_windows.py",
+    "merge_board.py",
+    "minefield.py",
+    "moving_lanes.py",
+    "numbered_tile_fonts.py",
+    "odd_color.py",
+    "paddle.py",
+    "ring_stack.py",
+    "targeting.py",
+    "thrust_flight.py",
+    "tile_toggle.py"
+  ],
+  "calls": 596,
+  "matching_actions": 596,
+  "verified_pictures": 2384,
+  "receipts": 592
+}
