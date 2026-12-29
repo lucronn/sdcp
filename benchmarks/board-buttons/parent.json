@@ -1,0 +1,92 @@
+{
+  "notebook": "912e362af6460b1412b4bd34f5e206d4d48f55b92180bd7eb3a47abda1f9043f",
+  "agent": "b6df48b5969aa48cf75f0dccd0d50f269c2f3de36ed7c6949414b74b7ef151fd",
+  "api": "1.3",
+  "protocol": "73cb5a7adfc55544d8d6a1e328858a3adc4719aa09b0631ee1a27f59f40d93a6",
+  "font": "d72db21f9242aedd6b917d8549ad5921766b24d5f8d0becfda2ff4c620b3c2e0",
+  "freeze": "04908f312bf6eb930c9c48a4c87bc0b62ca1e907206d69a1ed4ec241a4a8351e",
+  "games": {
+    "crates": {
+      "description": "Push all the crates onto the marked goal squares. Crates cannot be pulled or pushed through walls or other crates.",
+      "controls": "Click Play to start. Use the arrow keys to walk one square per press and push a crate in front of you.",
+      "viewport": [
+        960,
+        800
+      ],
+      "title": "fa928fce48c9441dba094568ec4187d115bf6442eba28e0f3971403f04fd4b0f",
+      "planner": "CratePlayer",
+      "calls": 99,
+      "skips": 99,
+      "actions": []
+    },
+    "columns": {
+      "description": "Play against the computer. Connect four of your discs horizontally, vertically or diagonally before the opponent does.",
+      "controls": "Click Play to start. Click a column to drop one disc into its lowest empty space. Take your turn on the empty board and after each computer reply. Keep the default settings.",
+      "viewport": [
+        1200,
+        900
+      ],
+      "title": "05bb9430ec7559fee031707b6ea59c503e1c498ab4f63c7d34522985f660a626",
+      "planner": "ColumnGame",
+      "calls": 99,
+      "skips": 99,
+      "actions": []
+    },
+    "minefield": {
+      "description": "Clear every square that does not contain a mine. Each revealed number tells you how many of its eight neighboring squares contain mines.",
+      "controls": "Click Play to start. Left-click a covered square to reveal it.",
+      "viewport": [
+        900,
+        760
+      ],
+      "title": "1876bed0f0dca855db9d0f83bf7861e431a095090b606eed7825940a97dad8cd",
+      "planner": "Minefield",
+      "calls": 99,
+      "skips": 99,
+      "actions": []
+    },
+    "discs": {
+      "description": "You play black. Finish with more discs than white. Bracket one or more white discs in a straight line between two black discs to flip them.",
+      "controls": "Click Play to start. Click an empty square on the board to place a black disc. The computer plays white.",
+      "viewport": [
+        900,
+        820
+      ],
+      "title": "16923bc1f41e84b6d4bcb06ab9d2161f690a791285d12f66eb860d9f1a3cdaa9",
+      "planner": "DiscPlayer",
+      "calls": 199,
+      "skips": 199,
+      "actions": []
+    }
+  },
+  "pointer_openings": {
+    "seed": 252661220261563,
+    "target": {
+      "cases": 48,
+      "decisions": 348,
+      "results": {
+        "hit": 48
+      },
+      "success_rate": 1.0,
+      "held": 96,
+      "replaced": 0,
+      "released": 48,
+      "passed": true
+    },
+    "drag": {
+      "cases": 56,
+      "decisions": 774,
+      "results": {
+        "hit": 56
+      },
+      "success_rate": 1.0,
+      "held": 328,
+      "replaced": 0,
+      "released": 56,
+      "passed": true
+    }
+  },
+  "calls": 496,
+  "skips": 496,
+  "clicks": 0
+}

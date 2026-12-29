@@ -1,0 +1,42 @@
+--- a/ring_stack.py
++++ b/ring_stack.py
+@@ -30,6 +30,7 @@
+ 
+ def right_destination(text):
+     """Require a unique absolute target. Moving right by one peg is a different task."""
++    text = re.sub(r"\bright (?:hand )?side\b", "right", text)
+     # These relative descriptions resolve to a single goal on a three-peg board.
+     text = re.sub(rf"\bthird {PEG} from (?:the )?left\b", "rightmost peg", text)
+     text = re.sub(rf"\b{PEG} (?:immediately )?to the right of (?:the )?"
+@@ -65,11 +66,19 @@
+         return True
+     named = rf"(?:{OTHER}|right(?:most| hand)?|starting|destination|outer|outside|end) {PEG}s?"
+     location = rf"(?:the |that |a |an )?(?:two )?(?:{named}|{PEG}s?)"
++    # Check the original sentence before right_destination strips the origin.
++    # An overall trip from left to right is valid. A rule banning even one
++    # directed transfer changes the legal graph used by next_transfer.
++    edge = rf"\bfrom {location} (?:straight |directly )?(?:to|onto) {location}\b"
++    for clause in re.split(r"[.,;!?]|\b(?:and|but)\b", text):
++        if re.search(edge, clause) and (PROHIBITION.search(clause) or re.search(
++                r"\b(?:off limits|blocked|restricted|only from)\b", clause)):
++            return True
+     if re.search(rf"\b(?:avoid|skip|bypass|(?:without|never|not|don't|cannot|can't) (?:ever )?"
+                  rf"(?:us(?:e|ing)|touch(?:ing)?|visit(?:ing)?|cross(?:ing)?|jump(?:ing)? across)) {location}\b",
+                  text):
+         return True
+-    if re.search(rf"\b(?:via|through|between|involve|only|directly (?:from|to)) {location}\b|"
++    if re.search(rf"\b(?:via|through|between|involve|only) {location}\b|"
+                  rf"\b{named} (?:for|on|in) (?:each|every|all) (?:move|turn)s?\b|"
+                  rf"\bno (?:moves?|transfers?) (?:are |is )?(?:allowed )?(?:from|to|between)\b|"
+                  rf"\b{location} (?:is |must (?:remain|be) )?(?:off limits|forbidden|unused|blocked)\b", text):
+@@ -121,6 +130,10 @@
+ def size_describes_upper(clause, size):
+     """Locate the compared ring, independently of which size the rule allows."""
+     before, after = clause[:size.start()], clause[size.end():]
++    if re.search(r"\b(?:ring|one|dis[ck]) (?:that )?you(?: are|'re)? "
++                 r"(?:moving|placing|holding|carrying|lifting|dropping|hold|carry|lift|move|place|drop) "
++                 r"(?:is|must be|has to be|should be) (?:strictly )?$", before):
++        return True
+     if size.group().endswith("est"):
+         endpoint = after.split(" to ")[0]
+         if re.search(r"\b(?:top|uppermost)\b", endpoint):

@@ -30,7 +30,9 @@ I published a hash for each player and each independent test before opening that
 
 The video uses the fourth build. Its one false accept was item 18. It read “keep the smallest ring at the bottom” as a prohibition because the next clause began with “don’t.” [All results](wording.json) · [Fourth set](prompts.json) · [Earlier decisions](parent.json) · [Revised decisions](revised.json)
 
-I [split the clauses](followup/clauses.patch) and added several ways of describing which ring supports the other. I had seen all four sets by then. The [follow-up](followup/build.json) matched 96 of 96 openings, rejected all 96 conflicts and passed [1,112 installed tests](followup/tests.json). Those are regression results. I still need an independent test for this revision. [First](followup/first.json) · [Second](followup/second.json) · [Third](followup/third.json) · [Fourth](followup/final.json)
+I [split the clauses](followup/clauses.patch) and added several ways of describing which ring supports the other. I had seen all four sets by then. The [follow-up](followup/build.json) matched 96 of 96 openings, rejected all 96 conflicts and passed [1,112 installed tests](followup/tests.json). Those are regression results. [First](followup/first.json) · [Second](followup/second.json) · [Third](followup/third.json) · [Fourth](followup/final.json)
+
+On a fresh set, that repair matched 20 of 24 openings and accepted three incompatible instructions. Two later revisions each accepted at least one conflict. I kept the compact practice player. [Three further blind tests and two browser comparisons](audits/README.md)
 
 ## What else I checked on the fourth build
 

@@ -2,15 +2,25 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## I taught it to click Play
+
+My player knew how to win at Reversi. I put a Play button in front of it and it sat there for 40 seconds.
+
+I changed how it starts a game. Same strategies. It won Reversi **43–21**, won Four in a Row and parked all seven crates in Sokoban. It opened 69 of 80 safe squares in Minesweeper and ran out of ideas.
+
+I downloaded the new player after a private Kaggle run. It repeated all 496 decisions. I’m using it for practice.
+
+[Watch all four comparisons](media/practice-demos/board-buttons/buttons.mp4) · [Game results](benchmarks/board-buttons/comparison.json) · [How I checked](benchmarks/board-buttons/README.md) · [Kaggle download](benchmarks/board-buttons/download.json) · [Practice build](benchmarks/board-buttons/selection.json) · [Issue 377](https://github.com/lucronn/sdcp/issues/377)
+
 ## I lost a puzzle before the first move
 
 I reworded the rules. My player spent a minute admiring the rings.
 
 I changed how it reads which ring can go on top. It solved three rings in **10.9 seconds** and five in **50.1**. Both took the fewest possible moves.
 
-On the latest blind test it understood **18 of 24** ways to say the same thing, up from six. It also accepted one rule that would put the smallest ring on the bottom. I needed zero. The fix passed all 192 examples after I’d seen them. It still needs a fresh test.
+I tried seven versions on seven fresh sets of instructions. The fourth one is in the video. The seventh understood **21 of 24** ways to explain the puzzle, up from 12. It also agreed to two sets of rules that would make its moves illegal. I kept the previous player.
 
-[Watch both players](media/practice-demos/ring-rules/rings.mp4) · [Game results](benchmarks/ring-rules/comparison.json) · [All four blind tests](benchmarks/ring-rules/wording.json) · [How I checked](benchmarks/ring-rules/README.md) · [Kaggle download](benchmarks/ring-rules/download.json) · [Issue 376](https://github.com/lucronn/sdcp/issues/376)
+[Watch both players](media/practice-demos/ring-rules/rings.mp4) · [Game results](benchmarks/ring-rules/comparison.json) · [First four tests](benchmarks/ring-rules/wording.json) · [Three follow-ups](benchmarks/ring-rules/audits/README.md) · [How I checked](benchmarks/ring-rules/README.md) · [Kaggle download](benchmarks/ring-rules/download.json) · [Issue 376](https://github.com/lucronn/sdcp/issues/376)
 
 ## I had 13 KB left for new game skills
 

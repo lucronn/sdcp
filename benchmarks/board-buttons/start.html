@@ -1,0 +1,21 @@
+<!-- Offline practice cover. Keep the original page and its clock running. -->
+<script>
+(() => {
+    const cover = document.createElement("div");
+    cover.style.cssText = "all:initial;position:fixed;inset:0;z-index:2147483647;background:#15314a";
+    const button = document.createElement("button");
+    button.type = "button";
+    button.style.cssText = [
+        "all:initial", "position:absolute", "left:BUTTON_LEFTpx", "top:BUTTON_TOPpx",
+        "width:240px", "height:80px", "display:grid", "place-items:center",
+        "background:#16834e", "color:white", "font:bold 40px Arial", "border-radius:12px"
+    ].join(";");
+    button.textContent = "BUTTON_LABEL";
+    cover.appendChild(button);
+    document.body.appendChild(cover);
+    button.addEventListener("click", event => {
+        event.stopPropagation();
+        cover.remove();
+    }, {once: true});
+})();
+</script>

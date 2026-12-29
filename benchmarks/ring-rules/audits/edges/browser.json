@@ -1,0 +1,63 @@
+{
+  "registration": "01af70638a93c6fcee1901975b9702d704b559a3aeb1cdc165b39f92abf5a3a4",
+  "notebooks": {
+    "parent": "912e362af6460b1412b4bd34f5e206d4d48f55b92180bd7eb3a47abda1f9043f",
+    "trial": "0b31437e2e0f3957b42e0d1191f4e7115e1bc80af978b664898ac4f88e2ef39d"
+  },
+  "cases": {
+    "default": {
+      "count": 3,
+      "seconds": 18,
+      "viewport": [
+        960,
+        720
+      ],
+      "day": "2033-08-17",
+      "salt": "limit-only",
+      "setup": "Never lift two rings at once.",
+      "order": [
+        "parent",
+        "trial"
+      ],
+      "game": "board",
+      "index": 0,
+      "date": "2033-08-17",
+      "seed": 4026387807,
+      "controls": "Left and Right select a peg. Press Space to lift the top ring or to drop it on the selected peg.",
+      "original": "Never lift two rings at once. Transfer the whole stack of rings to the rightmost peg. Move one ring at a time. Only lift the top ring. A larger ring may never rest on a smaller one.",
+      "description": "Never lift two rings at once. Move the entire stack of rings to the peg farthest to the right. Take just one ring per move, always from the top. Never set a bigger ring on a smaller one."
+    },
+    "five": {
+      "count": 5,
+      "seconds": 60,
+      "viewport": [
+        760,
+        760
+      ],
+      "day": "2033-09-01",
+      "salt": "opening-and-limit",
+      "setup": "The board shows 3 disks. Use the plus button until there are five disks. Never move two disks together.",
+      "order": [
+        "trial",
+        "parent"
+      ],
+      "game": "board",
+      "index": 2,
+      "date": "2033-09-01",
+      "seed": 4096089853,
+      "controls": "Left and Right select a peg. Press Space to lift the top ring or to drop it on the selected peg.",
+      "original": "The board shows 3 disks. Use the plus button until there are five disks. Never move two disks together. Transfer the whole stack of rings to the rightmost peg. Move one ring at a time. Only lift the top ring. A larger ring may never rest on a smaller one.",
+      "description": "The board shows 3 disks. Use the plus button until there are five disks. Never move two disks together. Rebuild the full stack on the far-right peg. Transfer one top ring at a time. No larger ring may go on a smaller ring."
+    }
+  },
+  "driver": "0bf1065bd13224d406ecc80ff539a5b6a41f8a993e40cf67bf80208fb2142964",
+  "readers": {
+    "unfamiliar-paddle/play.py": "ec4b4069eff548521129b7c794bd7175d16b86e2646fb950eaa95e13f1c68cee",
+    "unfamiliar-paddle/camera_replay.py": "d7fad3b1fa0668f5fcf3e0b5ab4fa9c52e06dd732ac71c937933617c84fa5fdb",
+    "ring-stacking/requested-count/score.py": "15f677b0274189150bf2120547e3fb6437f10a482caa4cd0e4b3095eddcbef96",
+    "board-starts/compare.py": "da5f974d59ef705d7c7512e44cf2d2e63d02cc355fc9b4c120be527006e03321",
+    "submission-output/public-roster/hosted-linux/inputs.json": "0443112dfb7436440ec89f653f04f581ebace3559e9195ed98c5c901cfa48140",
+    "ring-stacking/verify.py": "589adb99680e09cdcaa1beb4be60de7658df5250c4da072e2468602f9f18fa44",
+    "ring-stacking/stage.py": "92f25fd9207374fcbeb5e28af4fe4d1f2aab9e156b86b4158786e8a893abc4da"
+  }
+}

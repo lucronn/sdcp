@@ -1,0 +1,113 @@
+--- a/agent.py
++++ b/agent.py
+@@ -8152,24 +8152,62 @@
+         return tool, params
+ 
+ 
++def board_button(jpeg, label):
++    """Require one distinct printed label, including fonts with touching letters."""
++    gray = game_thumbnail(jpeg, 896).convert("L")
++    _, shapes, serif = label_shapes(label)
++    letters = len(label.replace(" ", ""))
++    match = None
++    for plane in (gray, ImageChops.invert(gray)):
++        lo, hi = plane.getextrema()
++        ink = plane.point(threshold(round(lo + 0.6 * (hi - lo))))
++        for l, t, r, b in component_boxes(ink, join_letters=True):
++            if b - t < 8 or r - l < letters * 3:
++                continue
++            patch = plane.crop((l - 3, t - 3, r + 3, b + 3))
++            score, bounds, separated, _ = print_match(patch, shapes, letters, serif)
++            # Tight letter spacing can merge glyphs. A second plausible label
++            # still vetoes a click even if it scores below the first one.
++            if bounds is None or score >= 0.45:
++                continue
++            if match is not None:
++                return None
++            match = (score, separated, (l + r) / (2 * gray.width), (t + b) / (2 * gray.height))
++    if match is None:
++        return None
++    score, separated, x, y = match
++    if score < (0.41 if separated else 0.36):
++        return x, y
++    return None
++
++
+ class BoardStart:
+-    """Wait for a playable board after one documented keyboard start."""
++    """Wait for delivery and a playable board after one documented start."""
+ 
+     @classmethod
+     def from_controls(cls, controls, board):
++        starts = [clause.strip() for clause in re.split(r'[.!?;\n]+', controls)
++                  if re.search(r'\b(?:start|begin|launch)(?:s|ing)?\b|\bto play\b|'
++                               r"""\b(?:click|tap|select) (?:the )?['"]?play\b""", clause)]
++        if len(starts) != 1 or re.search(r'\bany key\b', starts[0]):
++            return None
+         key, _ = round_binding(controls)
+-        if key not in ("Space", "Enter"):
++        opening = documented_start(starts[0])
++        if opening and opening[1]:
++            label = opening[1]
++            command = rf"""(?:click|tap|select) (?:the )?['"]?{re.escape(label)}['"]?(?: button)?"""
++            purpose = r"(?: to (?:start|begin|play)(?: the (?:game|round))?)?"
++            if key or not re.fullmatch(command + purpose, starts[0]):
++                return None
++            return cls(board, label=label)
++        if key not in ("Space", "Enter") or round_binding(starts[0])[0] != key:
+             return None
+-        starts = [clause.strip() for clause in re.split(r'[.!?;\n]+', controls)
+-                  if re.search(r'\b(?:start|begin|launch)(?:s|ing)?\b|\bto play\b', clause)]
+-        if len(starts) != 1 or round_binding(starts[0])[0] != key:
+-            return None
+-        if re.search(r'\bany key\b', starts[0]):
+-            return None
+-        return cls(key, board)
+-
+-    def __init__(self, key, board):
++        return cls(board, key=key)
++
++    def __init__(self, board, *, key=None, label=None):
+         self.key = key
++        self.label = label
++        self.pointer = None
+         self.board = board
+         self.sent = None
+         self.accepted = False
+@@ -8194,10 +8232,18 @@
+         if np is None or not all(type(n) is int and n > 0 for n in (frame, grid, fps)):
+             return skip
+         if self.sent is not None and not self.accepted:
+-            tick = (obs.last_action or {}).get("run_frame")
+-            if (frame != self.sent + grid or not merge_receipt(obs, "press_key")
+-                    or type(tick) is not int or not self.sent < tick <= frame):
++            if frame != self.sent + grid:
+                 return skip
++            if self.pointer:
++                from action_receipt import applied
++                if (not applied(obs.last_action or {}, "click", self.sent, frame)
++                        or obs.held.get("pointer") != self.pointer):
++                    return skip
++            else:
++                tick = (obs.last_action or {}).get("run_frame")
++                if (not merge_receipt(obs, "press_key") or type(tick) is not int
++                        or not self.sent < tick <= frame):
++                    return skip
+             self.accepted = True
+         if (obs.program_left_s > 0 or obs.held.get("keys") or obs.held.get("buttons")
+                 or any(step.get("keys") or step.get("buttons") for step in obs.program)):
+@@ -8219,6 +8265,14 @@
+                 low, high = round_scene(image).convert("L").getextrema()
+                 if high - low < 40:
+                     return skip
++                if self.label:
++                    point = board_button(obs.image, self.label)
++                    if point is None:
++                        return skip
++                    x, y = round(point[0] * image.width), round(point[1] * image.height)
++                    self.pointer = [x, y]
++                    self.sent = frame
++                    return "click", {"x": x, "y": y}
+         except (OSError, ValueError, Image.DecompressionBombError):
+             return skip
+         self.sent = frame
