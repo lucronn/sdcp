@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Lunar Commute</title>
+<style>
+  html, body { margin: 0; background: #0e0d22; }
+  canvas { display: block; width: 640px; height: 400px; }
+</style>
+<canvas width="640" height="400" aria-label="Lunar Commute"></canvas>
+<script>
+'use strict';
+const ctx = document.querySelector('canvas').getContext('2d');
+const night = '#0e0d22';
+const blue = '#70efff';
+const lime = '#beff39';
+const lanes = [
+  // From the loading dock up to the terminal. Velocity is in pixels per second.
+  {y: 330, origin:  12, interval: 240, velocity: -94, width: 62, hull: '#a487ff'},
+  {y: 292, origin:  88, interval: 260, velocity: 117, width: 56, hull: '#fb9166'},
+  {y: 254, origin:  22, interval: 220, velocity:  82, width: 80, hull: '#39ccec'},
+  {y: 216, origin: 165, interval: 196, velocity: -136, width: 46, hull: '#ff6ba9'},
+  {y: 178, origin: 116, interval: 263, velocity: -75, width: 86, hull: '#a78bff'},
+  {y: 140, origin:  53, interval: 202, velocity: -108, width: 52, hull: '#59c6ff'},
+  {y: 102, origin: 148, interval: 237, velocity: 128, width: 66, hull: '#f276a6'}
+];
+const stops = [375, ...lanes.map(lane => lane.y), 57];
+let tick = 0;
+let row = 0;
+let column = 0;
+let best = 0;
+
+function rect(x, y, w, h, paint) {
+  ctx.fillStyle = paint;
+  ctx.fillRect(x, y, w, h);
+}
+
+function panel(paint, ...coords) {
+  ctx.fillStyle = paint;
+  ctx.beginPath();
+  ctx.moveTo(coords[0], coords[1]);
+  for (let i = 2; i < coords.length; i += 2) ctx.lineTo(coords[i], coords[i + 1]);
+  ctx.closePath();
+  ctx.fill();
+}
+
+function display() {
+  rect(0, 0, 640, 32, night);
+  panel('#bca5ff', 10,16, 18,7, 26,16, 18,25);
+  panel(night, 14,16, 18,12, 22,16, 18,20);
+  ctx.fillStyle = '#e9e6ff';
+  ctx.font = 'bold 14px monospace';
+  ctx.textAlign = 'left';
+  ctx.fillText('LUNAR COMMUTE', 34, 21);
+  for (let i = 0; i < 8; i++) {
+    rect(199 + 32 * i, 8, 18, 16, i < best ? '#ffffff' : '#434853');
+  }
+  const rotations = [-1, 0, 2, 1];
+  rotations.forEach((quarterTurns, index) => {
+    ctx.save();
+    ctx.translate(533 + 28 * index, 16);
+    ctx.rotate(quarterTurns * Math.PI / 2);
+    panel(quarterTurns === 0 ? lime : '#c1bddc', -7,-1, 0,-8, 7,-1, 2,-1, 2,7, -2,7, -2,-1);
+    ctx.restore();
+  });
+}
+
+function dock(top, accent) {
+  ctx.save();
+  ctx.translate(0, top);
+  rect(0, 0, 640, 51, '#282745');
+  for (let x = 0; x < 640; x += 80) {
+    panel('#393961', x,0, x+77,0, x+77,37, x+65,50, x,50);
+    rect(x + 5, 4, 24, 2, '#52537a');
+    for (let i = 0; i < 4; i++) {
+      const slot = x + 52 + i * 5;
+      panel('#181930', slot,9, slot+3,9, slot-2,18, slot-5,18);
+    }
+  }
+  panel(night, 183,0, 457,0, 436,18, 436,34, 457,51, 183,51, 204,34, 204,18);
+  panel('#242646', 191,0, 449,0, 431,16, 431,36, 449,51, 191,51, 209,36, 209,16);
+  for (const x of [230, 260, 380, 410]) {
+    panel(accent, x-8,30, x-8,25, x,17, x+8,25, x+8,30, x,23);
+  }
+  const rail = top === 32 ? 45 : 0;
+  rect(0, rail, 640, 6, night);
+  for (let x = 0; x < 640; x += 32) rect(x + 3, rail + 2, 26, 2, accent);
+  ctx.restore();
+}
+
+function causeway() {
+  dock(32, blue);
+  dock(349, '#9d8acb');
+  for (const lane of lanes) {
+    const top = lane.y - 19;
+    rect(0, top, 640, 38, '#16172f');
+    rect(0, top + 3, 640, 32, '#1d203c');
+    rect(0, top + 8, 640, 22, '#232545');
+    for (let x = -70; x < 640; x += 96) {
+      const seam = x + lane.y % 72;
+      panel('#191b34', seam,top+3, seam+2,top+3, seam+16,top+35, seam+14,top+35);
+      rect(seam + 20, top, 52, 1, '#585079');
+      rect(seam + 20, top, 7, 1, '#9b8bd0');
+    }
+    const sign = Math.sign(lane.velocity);
+    for (const end of [12, 628]) {
+      const y = lane.y;
+      panel('#635c89', end-6*sign,y-6, end-2*sign,y-6, end+4*sign,y,
+            end-2*sign,y+6, end-6*sign,y+6, end,y);
+    }
+  }
+}
+
+function shuttle(lane, x) {
+  ctx.save();
+  ctx.translate(Math.round(x), lane.y);
+  ctx.scale(Math.sign(lane.velocity), 1);
+  const front = lane.width / 2;
+  const tail = -front;
+  // Twin thrusters sit behind the armored hull.
+  for (const y of [-8, 8]) {
+    panel('#51caff44', tail-13,y, tail+1,y-3, tail+1,y+3);
+    rect(tail - 4, y - 1, 6, 2, blue);
+  }
+  panel(night, tail,-12, front-13,-12, front+1,-5, front+1,5,
+        front-13,12, tail,12, tail+3,0);
+  panel(lane.hull, tail+2,-10, front-14,-10, front-1,-4, front-1,4,
+        front-14,10, tail+2,10, tail+5,0);
+  rect(tail + 3, -10, lane.width - 18, 2, '#ffffff99');
+  rect(tail + 3, 7, lane.width - 18, 3, '#1a123651');
+  panel('#161632', front-19,-8, front-12,-7, front-6,-3,
+        front-6,3, front-12,7, front-19,8, front-16,0);
+  panel('#92b5df', front-16,-6, front-12,-5, front-8,-2, front-15,-2);
+  rect(front - 3, -3, 2, 6, '#fff4e1');
+  if (lane.width >= 80) {
+    rect(tail + 8, -12, 51, 24, night);
+    for (let i = 0; i < 3; i++) {
+      const crate = tail + 10 + i * 16;
+      rect(crate, -10, 15, 20, lane.hull);
+      rect(crate + 2, -8, 11, 16, '#2c245265');
+      rect(crate + 4, -7, 7, 2, '#d8f3ffbb');
+      rect(crate + 4, 5, 7, 2, '#2c24528c');
+    }
+  } else {
+    for (const side of [-1, 1]) {
+      const edge = side * 7;
+      panel(lane.hull, tail+6,edge, tail+3,side*13, tail+12,side*13, tail+22,edge);
+    }
+    rect(tail + 5, -5, 9, 10, '#353159');
+    rect(tail + 6, -4, 2, 8, blue);
+    rect(tail + 10, -4, 2, 8, blue);
+    panel('#ffffff9c', tail+15,-3, front-20,0, tail+15,3);
+  }
+  ctx.restore();
+}
+
+function robot(x, y) {
+  ctx.save();
+  ctx.translate(x, y);
+  rect(-14, 10, 28, 6, '#09091777');
+  for (const side of [-1, 1]) {
+    rect(side * 6 - 4, 7, 8, 8, night);
+    rect(side * 6 - 3, 10, 6, 4, '#c1d6e2');
+    rect(side * 12 - 4, -1, 8, 11, night);
+    rect(side * 12 - 2, 1, 4, 7, lime);
+  }
+  rect(-10, -4, 20, 16, night);
+  rect(-8, 1, 16, 9, '#8cca1e');
+  rect(-4, 5, 8, 3, night);
+  rect(-3, 6, 4, 1, blue);
+  panel(night, -13,-9, -8,-15, 8,-15, 13,-9, 13,1, 9,5, -9,5, -13,1);
+  panel(lime, -11,-8, -7,-13, 7,-13, 11,-8, 11,0, 8,3, -8,3, -11,0);
+  rect(-6, -12, 10, 2, '#f4ffa5');
+  rect(-9, -8, 18, 8, '#24213e');
+  rect(-6, -6, 3, 4, '#e4fffa');
+  rect(3, -6, 3, 4, '#e4fffa');
+  ctx.restore();
+}
+
+function paint() {
+  const playerX = 320 + 32 * column;
+  let hit = false;
+  causeway();
+  for (const lane of lanes) {
+    const offset = (lane.origin + tick * lane.velocity / 20) % lane.interval;
+    for (let x = offset - lane.interval; x < 700; x += lane.interval) {
+      if (x < -60) continue;
+      shuttle(lane, x);
+      if (stops[row] === lane.y && Math.abs(x - playerX) < lane.width / 2 + 10) hit = true;
+    }
+  }
+  if (hit) {
+    column = 0;
+    row = 0;
+  }
+  best = Math.max(best, row);
+  robot(320 + 32 * column, stops[row]);
+  display();
+  if (best === 8) {
+    panel(blue, 184,185, 478,185, 456,247, 162,247);
+    panel(night, 186,188, 474,188, 454,244, 166,244);
+    ctx.fillStyle = lime;
+    ctx.font = 'bold 25px monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText('DOCKING COMPLETE', 320, 224);
+  }
+}
+
+window.addEventListener('keydown', event => {
+  if (!['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+  event.preventDefault();
+  if (event.repeat || best === 8) return;
+  switch (event.key) {
+    case 'ArrowUp': row++; break;
+    case 'ArrowDown': row = Math.max(0, row - 1); break;
+    case 'ArrowLeft': column = Math.max(-9, column - 1); break;
+    case 'ArrowRight': column = Math.min(9, column + 1); break;
+  }
+  paint();
+});
+
+function animate() {
+  if (best === 8) return;
+  tick++;
+  paint();
+  requestAnimationFrame(animate);
+}
+paint();
+requestAnimationFrame(animate);
+</script>
+</html>

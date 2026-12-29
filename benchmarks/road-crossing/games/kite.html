@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Cabana Crab</title>
+<style>
+  html, body { margin: 0; background: #18313c; }
+  canvas { display: block; width: 640px; height: 400px; }
+</style>
+<canvas width="640" height="400" aria-label="Cabana Crab"></canvas>
+<script>
+'use strict';
+const pen = document.querySelector('canvas').getContext('2d');
+const ink = '#18313c';
+const cream = '#fff1cb';
+const crabPink = '#ff2895';
+const rows = [
+  // Start offset, separation, pixels per second, length, paint, vehicle type.
+  {start: 144, gap: 252, speed:  66, length: 68, paint: '#16c2be', van: true},
+  {start:  18, gap: 226, speed: -89, length: 52, paint: '#ffc850', van: false},
+  {start: 210, gap: 243, speed: -58, length: 76, paint: '#ff8255', van: true},
+  {start: 162, gap: 187, speed:  97, length: 48, paint: '#87dce5', van: false},
+  {start:  60, gap: 222, speed:  76, length: 58, paint: '#ffa35d', van: false},
+  {start:  92, gap: 254, speed: -71, length: 70, paint: '#44cba2', van: true},
+  {start: 133, gap: 210, speed: 104, length: 54, paint: '#ffcf42', van: false}
+];
+let frame = 0;
+let x = 320;
+let row = 0;
+let lights = 0;
+let splash = null;
+
+function box(x, y, w, h, color, radius = 0) {
+  pen.fillStyle = color;
+  if (!radius) {
+    pen.fillRect(x, y, w, h);
+    return;
+  }
+  pen.beginPath();
+  pen.roundRect(x, y, w, h, radius);
+  pen.fill();
+}
+
+function oval(x, y, rx, ry, color, tilt = 0) {
+  pen.fillStyle = color;
+  pen.beginPath();
+  pen.ellipse(x, y, rx, ry, tilt, 0, Math.PI * 2);
+  pen.fill();
+}
+
+function scoreboard() {
+  box(0, 0, 640, 32, ink);
+  pen.textAlign = 'left';
+  pen.fillStyle = cream;
+  pen.font = 'italic 900 18px sans-serif';
+  pen.fillText('CABANA CRAB', 14, 23);
+  for (let i = 0; i < 8; i++) {
+    box(199 + i * 32, 8, 18, 16, i < lights ? '#ffffff' : '#434853');
+  }
+  pen.font = 'bold 13px sans-serif';
+  pen.textAlign = 'center';
+  for (let i = 0; i < 4; i++) {
+    box(516 + i * 28, 6, 22, 20, i === 2 ? '#78e5c9' : cream, 4);
+    pen.fillStyle = ink;
+    pen.fillText('WASD'[i], 527 + i * 28, 21);
+  }
+}
+
+function parasol(x, y, stripe) {
+  oval(x + 4, y + 5, 17, 14, '#6f593644');
+  for (let i = 0; i < 10; i++) {
+    pen.fillStyle = i % 2 ? cream : stripe;
+    pen.beginPath();
+    pen.moveTo(x, y);
+    pen.arc(x, y, 16, i * Math.PI / 5, (i + 1) * Math.PI / 5 + 0.01);
+    pen.fill();
+  }
+  oval(x, y, 3, 3, ink);
+}
+
+function promenade() {
+  box(0, 32, 640, 44, '#f4cb92');
+  for (let i = 0; i < 640; i += 16) {
+    box(i, 32, 1, 38, '#dfb076');
+    box(i + 2, 35, 2, 2, '#cd9861');
+    box(i + 12, 65, 2, 2, '#cd9861');
+  }
+  for (const side of [0, 1]) {
+    pen.save();
+    pen.translate(side * 640, 32);
+    pen.scale(side ? -1 : 1, 1);
+    for (let i = 0; i < 7; i++) {
+      const angle = i * 0.42 - 0.48;
+      oval(16 + 20 * Math.cos(angle), 4 + 15 * Math.sin(angle),
+           21, 5, i % 2 ? '#2b9379' : '#157364', angle);
+    }
+    for (const offset of [90, 142, 194, 246]) {
+      pen.strokeStyle = '#b17044';
+      pen.lineWidth = 3;
+      pen.beginPath();
+      pen.moveTo(offset - 6, 16);
+      pen.lineTo(offset, 22);
+      pen.lineTo(offset + 6, 16);
+      pen.stroke();
+    }
+    pen.restore();
+  }
+
+  box(0, 356, 640, 44, '#ffdb94');
+  box(0, 390, 640, 10, '#43c4cb');
+  for (let i = 0; i < 656; i += 16) {
+    oval(i, 390, 10, 3, '#fff4d3');
+    oval(i, 393, 10, 3, '#87dfd5');
+    oval(i + 3, 398, 7, 1, '#b7f4e6');
+  }
+  for (let i = 52; i < 600; i += 52) {
+    const h = 368 + (i / 4) % 15;
+    oval(i, h, 2, 1, '#dea354');
+    oval(i + 5, h + 3, 1, 1, '#dea354');
+  }
+  parasol(23, 380, '#ee644e');
+  parasol(617, 380, '#149b96');
+  for (let x = 0; x < 640; x += 20) {
+    const color = x % 40 ? cream : '#279c97';
+    box(x, 70, 20, 6, color);
+    box(x, 356, 20, 6, color);
+  }
+}
+
+function road() {
+  for (let lane = 0; lane < 7; lane++) {
+    const top = 76 + lane * 40;
+    box(0, top, 640, 40, lane % 2 ? '#556c78' : '#506774');
+    box(0, top + 10, 640, 4, '#253a4814');
+    box(0, top + 26, 640, 4, '#253a4814');
+    if (lane === 0) continue;
+    if (rows[lane].speed * rows[lane - 1].speed < 0) {
+      box(0, top - 2, 640, 1, '#ffdc84');
+      box(0, top + 1, 640, 1, '#ffdc84');
+    } else {
+      for (let x = 7; x < 640; x += 36) box(x, top - 1, 17, 2, '#c8d9d9');
+    }
+  }
+  box(0, 76, 640, 3, '#1936465c');
+}
+
+function vehicle(lane, center, y) {
+  pen.save();
+  pen.translate(Math.round(center), y);
+  pen.scale(Math.sign(lane.speed), 1);
+  const length = lane.length;
+  const nose = length / 2;
+  const rear = -nose;
+  const height = lane.van ? 13 : 11;
+  box(rear - 1, 4 - height, length + 2, height * 2, '#152e4266', 8);
+  for (const side of [-1, 1]) {
+    box(rear + 8, side * height - 2, 10, 4, ink, 2);
+    box(nose - 18, side * height - 2, 10, 4, ink, 2);
+  }
+  box(rear - 1, -height - 1, length + 2, height * 2 + 2, ink, 7);
+  box(rear, -height, length, height * 2, lane.paint, 6);
+  box(rear + 3, -height, length - 6, 2, '#ffffffaa', 1);
+  box(rear + 6, 3 - height, length - 16, height * 2 - 6, '#254657', 4);
+  box(nose - 16, 5 - height, 3, height + 1, '#88c8cb', 1);
+  if (lane.van) {
+    box(rear + 10, -10, length - 28, 20, cream, 4);
+    for (const rack of [-14, 7]) box(rack, -11, 3, 22, ink, 1);
+    oval(-4, 0, 22, 5, '#bd713e');
+    oval(-4, -1, 22, 5, '#ffd168');
+    box(-23, -2, 39, 2, '#e1673c');
+  } else {
+    box(rear + 12, -9, length - 30, 18, lane.paint, 4);
+    box(rear + 16, -6, length - 38, 3, '#fff3c2aa', 1);
+  }
+  for (const y of [-8, 4]) {
+    box(nose - 4, y, 4, 4, '#fff9d6', 1);
+    box(rear, y, 3, 4, '#d33e35', 1);
+  }
+  pen.restore();
+}
+
+function crab() {
+  pen.save();
+  pen.translate(x, 56 + 40 * row);
+  oval(0, 8, 14, 6, '#152a4066');
+  for (const side of [-1, 1]) {
+    pen.save();
+    pen.scale(side, 1);
+    for (let i = 0; i < 3; i++) {
+      oval(10 - i * 2, 4 + i * 3, 6, 2.5, ink, 0.45);
+      oval(10 - i * 2, 4 + i * 3, 5, 1.3, crabPink, 0.45);
+    }
+    oval(12, -3, 3, 7, ink, 0.5);
+    oval(12, -3, 2, 6, crabPink, 0.5);
+    oval(14, -8, 5.5, 6, ink);
+    oval(14, -8, 4, 4.5, crabPink);
+    oval(15, -12, 1, 3, ink, 0.3);
+    pen.restore();
+  }
+  oval(0, 1, 13, 10, ink);
+  oval(0, 1, 11.5, 8.5, crabPink);
+  oval(0, 5, 7, 2.5, '#ff82ba');
+  for (const eye of [-5, 5]) {
+    oval(eye, -6, 4.5, 5.5, ink);
+    oval(eye, -6, 3.2, 4.2, '#fff');
+    oval(eye, -5, 1.7, 2.5, ink);
+  }
+  oval(0, 2, 2.5, 1.5, ink);
+  pen.restore();
+}
+
+function carOffset(lane) {
+  return (lane.start + frame * lane.speed / 20) % lane.gap;
+}
+
+function checkLanding() {
+  const lane = rows[row - 1];
+  if (lane) {
+    const offset = x - carOffset(lane);
+    const distance = Math.abs(offset - Math.round(offset / lane.gap) * lane.gap);
+    if (distance < lane.length / 2 + 10) {
+      splash = {x, y: 56 + row * 40, start: frame};
+      row = 0;
+      x = 320;
+    }
+  }
+  lights = Math.max(lights, row);
+}
+
+function draw() {
+  promenade();
+  road();
+  rows.forEach((lane, index) => {
+    for (let cx = carOffset(lane) - lane.gap; cx < 680; cx += lane.gap) {
+      if (cx >= -40) vehicle(lane, cx, 96 + 40 * index);
+    }
+  });
+  if (splash && frame - splash.start < 10) {
+    const age = frame - splash.start;
+    pen.globalAlpha = 1 - age / 10;
+    for (let i = 0; i < 8; i++) {
+      const angle = i * Math.PI / 4;
+      oval(splash.x + (age + 9) * Math.cos(angle),
+           splash.y + (age + 9) * Math.sin(angle), 3, 1.5, cream, angle);
+    }
+    pen.globalAlpha = 1;
+  }
+  crab();
+  scoreboard();
+  if (lights === 8) {
+    box(183, 180, 274, 72, ink, 16);
+    box(188, 185, 264, 62, cream, 12);
+    pen.fillStyle = ink;
+    pen.textAlign = 'center';
+    pen.font = 'italic 900 32px sans-serif';
+    pen.fillText('Beach time!', 320, 227);
+  }
+}
+
+window.addEventListener('keydown', event => {
+  const key = event.key.toLowerCase();
+  if (!['w', 'a', 's', 'd'].includes(key)) return;
+  event.preventDefault();
+  if (event.repeat || lights === 8) return;
+  if (key === 'w') row = Math.max(0, row - 1);
+  if (key === 's') row++;
+  if (key === 'a' && x > 20) x -= 30;
+  if (key === 'd' && x < 620) x += 30;
+  checkLanding();
+  draw();
+});
+
+function advance() {
+  if (lights === 8) return;
+  frame++;
+  checkLanding();
+  draw();
+  requestAnimationFrame(advance);
+}
+draw();
+requestAnimationFrame(advance);
+</script>
+</html>

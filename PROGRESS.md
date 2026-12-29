@@ -2,6 +2,24 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## I taught SDCP to cross the road
+
+My player spent 30 seconds waiting for a log to float past. It was a road.
+
+I taught it to track the trucks and wait for a gap. **Eight taps, 9.45 seconds, all the way across.** Then I tried four new games. Four ties. I needed two wins.
+
+It could see the traffic. It couldn't tell what the instructions meant. I fixed that and repeated the same four games with the original wording. The score went from **2 to 20 rows out of 32**. It finished Cabana Crab in 10 seconds. Quay Shift still has its number.
+
+Kaggle still listed #389, entry **60649316**, as pending at 07:38 UTC on December 29. The **0.164** on the leaderboard belongs to the December 28 entry.
+
+[Parcel Dash](media/practice-demos/road-crossing/rematch.mp4) · [First attempts](media/practice-demos/road-crossing/transfer.mp4) · [Familiar rematch](media/practice-demos/road-crossing/followup.mp4) · [How it works](benchmarks/road-crossing/README.md) · [Scores and checks](benchmarks/road-crossing/summary.json) · [41 earlier wins](benchmarks/road-crossing/history.json) · [Issue #397](https://github.com/lucronn/sdcp/issues/397)
+
+[Parcel Dash settings](benchmarks/road-crossing/rematch/registration.json) · [Parcel Dash results](benchmarks/road-crossing/rematch/results.json) · [Parcel Dash decisions](benchmarks/road-crossing/rematch/trial-replay.json)
+
+[First test settings](benchmarks/road-crossing/transfer/registration.json) · [First test results](benchmarks/road-crossing/transfer/results.json) · [First test decisions](benchmarks/road-crossing/transfer/trial-replay.json)
+
+[Rematch settings](benchmarks/road-crossing/followup/registration.json) · [Rematch results](benchmarks/road-crossing/followup/results.json) · [Rematch decisions](benchmarks/road-crossing/followup/trial-replay.json)
+
 ## I told SDCP it couldn't push a crate through a wall
 
 It spent all 20 seconds at the title screen. I fixed how it reads the rule. Same board, same instructions, **seven crates parked in 14 seconds**.

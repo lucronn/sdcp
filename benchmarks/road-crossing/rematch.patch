@@ -1,0 +1,23 @@
+--- a/archive.py
++++ b/archive.py
+@@ -1,2 +1,2 @@
+-"""Pack the new camera records. Include both notebooks and the opening control."""
++"""Pack only the new trial. The proof and parent come from the first test."""
+ from argparse import ArgumentParser
+@@ -15,3 +15,3 @@
+ GAMES, PLAYERS = driver["GAMES"], driver["PLAYERS"]
+-ROLES = ("proof", *PLAYERS)
++ROLES = ("trial",)
+ FILES = ("practice.json", "gga_run_details.json", "submission.parquet", "turns.jsonl",
+--- a/film.py
++++ b/film.py
+@@ -16,3 +16,3 @@
+ BLUE, GREEN = "#244bd4", "#00705f"
+-PLAYERS = {"parent": (32, "Ranked player #389", INK), "trial": (688, "Traffic reader", BLUE)}
++PLAYERS = {"parent": (32, "Ranked player #389", INK), "trial": (688, "Revised reader", BLUE)}
+
+@@ -96,3 +96,3 @@
+         "rematch": ("Can SDCP cross the road?", "I gave both players the same 30 seconds to dodge the trucks."),
+-        "transfer": ("Four roads SDCP has never seen", "Three authors built these games after I froze both players."),
++        "transfer": ("I tried the same four roads again", "I changed how SDCP reads the rules. The #389 runs are replays."),
+     }[group]

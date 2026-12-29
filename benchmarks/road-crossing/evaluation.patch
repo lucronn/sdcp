@@ -1,0 +1,155 @@
+--- a/circuit.py
++++ b/circuit.py
+@@ -14,8 +14,8 @@
+ HERE = Path(__file__).resolve().parent
+ SERIES = json.loads((HERE / "series.json").read_bytes())
+ GROUPS = {
+-    "rematch": ("iris", "ochre", "pearl", "plum"),
+-    "transfer": ("ash", "clay", "fern", "opal"),
++    "rematch": ("cross",),
++    "transfer": ("birch", "dune", "kite", "rush"),
+ }
+ GAMES = GROUPS[SERIES["set"]]
+ PLAYERS = {
+--- a/film.py
++++ b/film.py
+@@ -14,7 +14,7 @@
+ SIZE, FPS = (1360, 960), 20
+ PAPER, INK, SUB = "#f6f7fa", "#101f35", "#445773"
+ BLUE, GREEN = "#244bd4", "#00705f"
+-PLAYERS = {"parent": (32, "Ranked entry   /   #389", INK), "trial": (688, "Challenger   /   #395", BLUE)}
++PLAYERS = {"parent": (32, "Ranked player #389", INK), "trial": (688, "Traffic reader", BLUE)}
+
+
+ def fonts(folder):
+@@ -93,26 +93,27 @@
+     group = plan["series"]["set"]
+     four = len(plan["cases"]) == 4
+     title, question = {
+-        "rematch": ("Can SDCP find the target?", "Both players skipped every turn in the last two aiming games."),
+-        "transfer": ("Three new shooting games and a paddle", "Three authors wrote these after I froze the players."),
++        "rematch": ("Can SDCP cross the road?", "I gave both players the same 30 seconds to dodge the trucks."),
++        "transfer": ("Four roads SDCP has never seen", "Three authors built these games after I froze both players."),
+     }[group]
+     frame, _, text = page(faces, title)
+     text(32, 172, question, "name")
+     for i, (name, case) in enumerate(plan["cases"].items()):
+         frames, _ = camera(lab, name, "proof", controls["observations"][name])
+-        cols = 2 if four else 3
+-        x = (160 + 600 * (i % cols)) if four else (32 + 436 * (i % cols))
+-        y = 220 + 317 * (i // cols)
+-        frame.paste(picture(frames[4], 420), (x, y))
+-        text(x, y + 296, case["registry"]["title"], "bold", INK, 420)
+-    text(32, 917, "30 seconds each   /   Same opening, seed and rules   /   Each white light is one point.", "text", SUB)
++        width = 420 if four else 896
++        x = 160 + 600 * (i % 2) if four else (SIZE[0] - width) // 2
++        y = 220 + 317 * (i // 2)
++        opening = picture(frames[4], width)
++        frame.paste(opening, (x, y))
++        text(x, y + opening.height + 33, case["registry"]["title"], "bold", INK, width)
++    text(32, 917, "Each new row earns one white light. Eight lights mark a complete crossing.", "text", SUB)
+     yield frame.tobytes(), 84
+
+
+-def clip(lab, faces, case, proof, result):
++def clip(lab, faces, case, proof, result, speed):
+     name = case["game"]
+     base, draw, text = page(faces, case["registry"]["title"])
+-    text(1328, 42, "BOTH PLAYERS    /    4× SPEED", "label", SUB, 460, "rs")
++    text(1328, 42, f"BOTH PLAYERS    /    {speed}× SPEED", "label", SUB, 460, "rs")
+     frames, rows = {}, {}
+     for role, (x, title, color) in PLAYERS.items():
+         text(x, 174, title, "name", color)
+@@ -124,7 +125,7 @@
+     paragraph(draw, faces, 398, 785, case["registry"]["description"], 890)
+     text(398, 901, proof_actions, "bold", INK, 890)
+     count = dict.fromkeys(PLAYERS, 0)
+-    for i, tick in enumerate(range(4, 600, 4)):
++    for tick in range(4, 597, speed):
+         frame = base.copy()
+         draw = ImageDraw.Draw(frame)
+         draw.text((1328, 108), f"{tick/FPS:.1f} / 30 s", font=faces["large"], fill=SUB, anchor="rs")
+@@ -133,10 +134,10 @@
+             score = sum(item["frame"] <= tick for item in card["events"])
+             draw.text((x + 638, 174), f"{score} / 8", font=faces["name"], fill=color, anchor="rs")
+             frame.paste(picture(frames[role][tick]), (x, 196))
+-            row = rows[role][i]
+-            assert row["frame"] == tick
++            row = rows[role][tick // 4 - 1]
++            assert row["frame"] == tick - tick % 4
+             active = row["tool"] != "skip"
+-            count[role] += int(active)
++            count[role] += int(active and tick == row["frame"])
+             status = request(row) if active else "Wait"
+             draw.text((x, 641), status, font=faces["bold"], fill=color if active else SUB, anchor="ls")
+             total = f"{count[role]} input" + ("" if count[role] == 1 else "s")
+@@ -147,7 +148,7 @@
+                 for radius, ink in ((12, INK), (10, "white")):
+                     draw.ellipse((cx - radius, cy - radius, cx + radius, cy + radius), outline=ink, width=2)
+             draw.text((x + 638, 641), total, font=faces["text"], fill=SUB, anchor="rs")
+-        example_tick = min(i + 1, len(examples))
++        example_tick = min((tick - 4) // speed + 1, len(examples))
+         frame.paste(picture(examples[example_tick], 320), (54, 707))
+         if proof["events"][0]["frame"] <= example_tick:
+             draw.text((1302, 741), "1 POINT VERIFIED", font=faces["label"], fill=GREEN, anchor="rs")
+@@ -157,23 +158,38 @@
+
+
+ def summary(faces, plan, results):
+-    frame, draw, text = page(faces, "How many times did SDCP hit or return?")
+-    text(32, 184, "Visible progress", "bold", SUB)
++    frame, draw, text = page(faces, "How far did each player get?")
++    single = len(results["games"]) == 1
++    text(32, 184, "Parcel Dash" if single else "Furthest row", "bold", SUB)
+     for x, (_, title, color) in zip((970, 1328), PLAYERS.values(), strict=True):
+         text(x, 184, title, "bold", color, 320, "rs")
+-    for i, (name, game) in enumerate(results["games"].items()):
+-        y = 258 + 80 * i
+-        draw.line((32, y - 50, 1328, y - 50), "#c6d0dd", 2)
+-        text(32, y, plan["cases"][name]["registry"]["title"], "name")
++    if single:
++        text(32, 258, "Longest reply", "name")
++        text(32, 362, "Inputs sent", "name")
++        text(32, 466, "First row reached", "name")
++        text(32, 570, "Crossing completed", "name")
+         for x, (role, (_, _, color)) in zip((970, 1328), PLAYERS.items(), strict=True):
+-            value = game["players"][role]["score"]
+-            text(x, y, f"{value} / 8", "name", color, 230, "rs")
++            card = results["games"]["cross"]["players"][role]
++            text(x, 258, f"{card['relay_ms']['maximum']:.1f} ms", "name", color, 230, "rs")
++            text(x, 362, str(card["active"]), "name", color, 230, "rs")
++            for y, index in ((466, 0), (570, 7)):
++                events = card["events"]
++                when = f"{events[index]['frame'] / FPS:g} s" if len(events) > index else "—"
++                text(x, y, when, "name", color, 230, "rs")
++    else:
++        for i, (name, game) in enumerate(results["games"].items()):
++            y = 258 + 104 * i
++            draw.line((32, y - 50, 1328, y - 50), "#c6d0dd", 2)
++            text(32, y, plan["cases"][name]["registry"]["title"], "name")
++            for x, (role, (_, _, color)) in zip((970, 1328), PLAYERS.items(), strict=True):
++                value = game["players"][role]["score"]
++                text(x, y, f"{value} / 8", "name", color, 230, "rs")
+     draw.rectangle((32, 699, 1328, 810), fill=INK)
+-    text(54, 769, "Total points", "name", "white")
++    text(54, 769, "Rows reached", "name", "white")
+     for x, role in zip((970, 1306), PLAYERS, strict=True):
+         text(x, 769, f"{sum(game['players'][role]['score'] for game in results['games'].values())} / {8 * len(results['games'])}", "large", "white", 230, "rs")
+-    text(32, 881, "Each white light is a hit or return. The clock measures the full round trip per reply.", "text", SUB)
+-    text(32, 924, "Local practice   /   I used the first eight points in each game.", "label", BLUE)
++    text(32, 881, "I counted the lights on screen. Reaching the same row twice earns one point.", "text", SUB)
++    text(32, 924, "Local practice   /   30 seconds per game   /   200 ms per decision", "label", BLUE)
+     yield frame.tobytes(), 120
+
+
+@@ -183,8 +199,9 @@
+     assert results == read(lab / "results.json")
+     faces = fonts(benchmarks.parent / "site/fonts")
+     scenes = [introduction(lab, faces, plan, controls)]
++    speed = 1 if len(plan["cases"]) == 1 else 2
+     for name, case in plan["cases"].items():
+-        scenes.append(clip(lab, faces, case, controls["observations"][name], results["games"][name]))
++        scenes.append(clip(lab, faces, case, controls["observations"][name], results["games"][name], speed))
+     scenes.append(summary(faces, plan, results))
+     with TemporaryDirectory(dir=output.parent) as temp:
+         movie = Path(temp) / "circuit.mp4"

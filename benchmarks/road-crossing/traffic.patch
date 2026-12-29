@@ -1,0 +1,401 @@
+--- a/agent.py
++++ b/agent.py
+@@ -8535,6 +8535,11 @@
+         from moving_lanes import LaneCrossing, crossing_keys
+         crossing = crossing_keys(controls, goal)
+         self.crossing = LaneCrossing(crossing) if crossing else None
++        if self.crossing is None:
++            from moving_lanes import RoadCrossing, road_instructions
++            step = road_instructions(controls, goal)
++            if step:
++                self.crossing = RoadCrossing(*step)
+         if self.crossing is not None:
+             return
+         from flash_sequence import AddedLightSequence, FlashSequence, GrowingPattern, MenuGrowingPattern
+--- a/moving_lanes.py
++++ b/moving_lanes.py
+@@ -866,3 +866,384 @@
+                 return 'press_key', {'key': self.keys[direction], 'hold_ms': round(1000/fps)}
+             return 'press_key', {'key': self.keys[direction]}
+         return 'skip', {}
++
++
++_ROAD_COLORS = r"(?:white|yellow|cyan|lime|green|blue|purple|pink|orange|red|magenta)"
++_ROAD_SIDES = {
++    "Up": "top|north(?:ern)?|up(?:wards?)?",
++    "Down": "bottom|south(?:ern)?|down(?:wards?)?",
++    "Left": "left(?:wards?)?|west(?:ern)?",
++    "Right": "right(?:wards?)?|east(?:ern)?",
++}
++
++
++def _road_marker(text):
++    """Bind a color to the actor, excluding traffic and destination markings."""
++    actor = (r"(?:player|avatar|character|marker|token|pawn|piece|square|dot|circle|triangle|"
++             r"robot|bot|runner|courier|pedestrian|walker|frog|duck|chicken|traveler)")
++    role = (r"(?:your|you are|you're|you play(?: as)?|as|guide|lead|control|take|move|"
++            r"pilot|steer|get|bring|escort|help|send|walk|hop|drive|navigate|"
++            rf"(?:your |the )?{actor} is)")
++    owner = rf"\b{role} (?:(?:a|an|the|your|little|small|tiny|bright|round|single) ){{0,3}}"
++    other = (r"(?:truck|car|vehicle|van|bus|traffic|obstacle|hazard|barrier|light|lamp|"
++             r"stripe|finish|goal|target|side|curb|edge|line|zone|lane|road|flag|pad)s?")
++    colors = set(re.findall(owner + rf"({_ROAD_COLORS})\b(?! {other}\b)", text))
++    colors.update(re.findall(rf"\b({_ROAD_COLORS}) (?:\w+ )?{actor} "
++                             r"(?:starts?|must|needs?|has to|is you|is yours|crosses|hops|moves)\b", text))
++    if re.search(rf"\b{_ROAD_COLORS} (?:{actor} )?(?:or|and) (?:the )?{_ROAD_COLORS}\b", text):
++        return None
++    if len(colors) == 1:
++        return colors.pop()
++
++
++def _road_heading(text):
++    """Separate the destination from the starting edge and the direction of traffic."""
++    headings = set()
++    for clause in re.split(r"[.!?;,]|\b(?:while|avoiding|dodging)\b", text):
++        if not re.search(r"\b(?:guide|go|take|bring|head|reach|cross|across|towards?|navigate|"
++                         r"from|finish|goal|move|travel|deliver|make it|get|lead|escort|hop)\b", clause):
++            continue
++        if re.search(r"\b(?:cars?|trucks?|traffic|vehicles?) (?:mov|flow|go|run|travel)\w*\b|"
++                     r"\b(?:back to|return|reset)\b", clause):
++            continue
++        if re.search(r"\b(?:arrow\w*|wasd)\b", clause) and not re.search(
++                r"\b(?:from|cross|across|reach|goal|edge|side|curb|finish)\b", clause):
++            continue
++        clause = re.sub(r"\b(?:from|start(?:s|ing)? (?:on|at|in)) (?:the )?(?:far )?"
++                        r"(?:top|bottom|left|right|north|south|east|west)\b", "", clause)
++        for direction, names in _ROAD_SIDES.items():
++            target = rf"(?:{names})"
++            if re.search(rf"\b(?:to|towards?|onto|reach|head|for|or|at) (?:[a-z]+ ){{0,2}}{target}\b|"
++                         rf"\b{target} (?:across|through|past|the (?:road|screen|lanes))\b|"
++                         rf"\b{_ROAD_COLORS} \w+ {target}\s*$|"
++                         rf"\b(?:finish|goal|destination|curb|edge|side|line) (?:is )?on (?:the )?{target}\b|"
++                         rf"\b{target}[- ](?:edge|side|curb|finish|goal|bank|end)\b", clause):
++                headings.add(direction)
++    if len(headings) == 1:
++        return headings.pop()
++
++
++def _road_key(text, heading):
++    arrows = r"(?:arrows?|arrow(?:up|down|left|right))"
++    wasd = r"(?:wasd|w[ ,/]+a[ ,/]+s[ ,/]+(?:(?:and|or) )?d)"
++    motion = (r"\b(?:hop|step|tap|press|jump|move|walk|steer|advance|navigate|control|use|"
++              r"keypress|one (?:tile|lane|space|square|cell))\w*\b")
++    keys = set()
++    for clause in re.split(r"[.!?;]", text):
++        if not re.search(motion, clause):
++            continue
++        if re.search(rf"\b{arrows}\b", clause):
++            listed = re.findall(r"\barrow(up|down|left|right)\b", clause)
++            if not listed and re.search(r"\b(?:up|down|left|right) arrows?\b", clause):
++                listed = re.findall(r"\b(up|down|left|right)\b", clause)
++            if listed and heading.lower() not in listed:
++                return None
++            keys.add("Arrow" + heading)
++        if re.search(rf"\b{wasd}\b", clause):
++            keys.add({"Up": "w", "Left": "a", "Down": "s", "Right": "d"}[heading])
++    if len(keys) != 1:
++        return None
++    # A key legend can override the usual mapping. Never assume a remap.
++    for direction, key in zip(("up", "left", "down", "right"), "wasd"):
++        label = rf"(?:arrow ?{direction}|{direction} arrows?|(?:tap|press) {direction}|{key})"
++        if re.search(rf"\b{label}\s*(?:[:=]|means|moves?|goes|for|to (?:move|go|hop|jump|step))\s*"
++                     rf"(?:(?:one|a|1) (?:tile|square|space|cell|row|lane) )?"
++                     rf"(?!{direction}\b)(?:up|down|left|right)\b", text):
++            return None
++    return keys.pop()
++
++
++def road_instructions(controls, goal):
++    """Resolve one documented step toward the far edge of a traffic crossing."""
++    text = " ".join((controls + ". " + goal).lower().replace("’", "'").split())
++    if (not re.search(r"\b(?:traffic|cars?|vehicles?|trucks?|buses|vans?|trains?)\b", text)
++            or not re.search(r"\b(?:tap|press|hop|step|jump)\w*\b|\b(?:one|1|a) (?:tile|row|cell|lane|space|square)\b", text)
++            or re.search(r"\b(?:river|water|logs?|rafts?|platforms?|camera|cursor|pan|scroll|"
++                         r"inverted|reversed|swapped|disabled|forbidden|unless|instead|twice|"
++                         r"hold (?:the )?(?:arrow\w*|wasd)|(?:horizontal|vertical) arrows?|"
++                         r"only (?:if|when|after)|(?:using|use) [wasd] only|"
++                         r"lose (?:by|if you) (?:cross\w*|reach\w*)|makes? you lose|"
++                         r"wait for (?:the )?(?:signal|light))\b", text)
++            or re.search(r"\b(?:not|never|don't|can't|cannot|avoid|without|no) (?:ever )?"
++                         r"(?:mov\w*|tap\w*|press\w*|us\w*|hop\w*|stepp?\w*|go\w*|reach\w*|"
++                         r"cross\w*|walk\w*|jump\w*|arrows?|wasd|up|down|left|right)\b", text)):
++        return None
++    color = _road_marker(text)
++    heading = _road_heading(text)
++    if color and heading:
++        key = _road_key(text, heading)
++        if key:
++            return key, color
++
++
++# Normalized chroma directions let a highlighted marker vary in brightness.
++_ROAD_CHROMA = {
++    "red": (1, 0, 0), "orange": (1, .48, 0), "yellow": (1, .9, 0),
++    "green": (0, 1, .25), "lime": (.33, 1, 0), "cyan": (0, .94, 1),
++    "blue": (0, .4, 1), "purple": (.55, 0, 1), "magenta": (1, 0, .95),
++    "pink": (1, 0, .54),
++}
++
++
++def road_picture(jpeg, size, key):
++    # Orient all crossings with forward along increasing rows.
++    with Image.open(BytesIO(jpeg)) as image:
++        if image.size != size:
++            raise ValueError("Inconsistent camera dimensions")
++        picture = np.asarray(image.convert("RGB"), dtype=np.int16)
++    if key in ("ArrowLeft", "ArrowRight", "a", "d"):
++        picture = picture.swapaxes(0, 1)
++    if key in ("ArrowUp", "ArrowLeft", "w", "a"):
++        picture = picture[::-1]
++    return picture
++
++
++def road_centers(before, now):
++    """Estimate one regular row lattice from the bands of horizontal motion."""
++    changing = np.max(np.abs(now - before), axis=2) > 34
++    counts = changing.sum(axis=1)
++    active = counts >= max(4, round(now.shape[1] * .012))
++    # Bridge a narrow gap through a window or painted stripe.
++    active[1:-1] |= active[:-2] & active[2:]
++    bands = [(a, b) for a, b in runs(active) if b - a >= 5]
++    if not 3 <= len(bands) <= 24:
++        return None
++    centers = np.array([(a + b - 1) / 2 for a, b in bands])
++    pitch = (centers[-1] - centers[0]) / (len(centers) - 1)
++    if pitch < 12 or not all(.13 * pitch < b - a < pitch for a, b in bands):
++        return None
++    if np.max(np.abs(np.diff(centers) - pitch)) > pitch * .20:
++        return None
++    origin = centers[0] - pitch
++    finish = centers[-1] + pitch
++    if origin < 0 or finish >= len(now):
++        return None
++    return (origin, *centers, finish), pitch
++
++
++def road_marker(band, color):
++    low = band.min(axis=2)
++    high = band.max(axis=2)
++    spread = high - low
++    if color == "white":
++        return (low >= 180) & (spread < 68)
++    chroma = (band - low[:, :, None]) / np.maximum(spread, 1)[:, :, None]
++    error = np.abs(chroma - _ROAD_CHROMA[color]).max(axis=2)
++    return (high > 128) & (spread > 70) & (error <= .40)
++
++
++def road_pieces(picture, center, pitch, color, x=None):
++    """Find compact marker-sized regions, allowing holes within an icon."""
++    top = max(0, round(center - .41 * pitch))
++    bottom = round(center + .41 * pitch) + 1
++    left = 0 if x is None else max(0, round(x - pitch))
++    right = picture.shape[1] if x is None else round(x + pitch)
++    mask = road_marker(picture[top:bottom, left:right], color)
++    spans = []
++    for a, b in runs(mask.sum(axis=0) >= max(2, round(.07 * pitch))):
++        if spans and a - spans[-1][1] < .23 * pitch:
++            a, _ = spans.pop()
++        spans.append((a, b))
++    pieces = []
++    for a, b in spans:
++        if not .19 * pitch <= b - a <= 1.07 * pitch:
++            continue
++        ys, xs = np.nonzero(mask[:, a:b])
++        height = np.ptp(ys) + 1
++        mid = left + a + (b - a - 1) / 2
++        if (len(xs) >= pitch ** 2 * .06 and .44 <= (b - a) / height <= 1.9
++                and abs(top + np.median(ys) - center) < .22 * pitch
++                and (x is None or abs(x - mid) <= .26 * pitch)):
++            pieces.append((mid, b - a))
++    return pieces
++
++
++def road_traffic(picture, center, pitch):
++    pad = round(.17 * pitch)
++    y = round(center)
++    band = picture[y - pad:y + pad + 1]
++    background = common_color(band[::3, ::3])
++    occupied = (color_distance(band, background) > 34).mean(axis=0) > .22
++    spans = []
++    for a, b in runs(occupied):
++        if spans and a - spans[-1][1] <= .18 * pitch:
++            a, _ = spans.pop()
++        spans.append((a, b))
++    return [(a, b) for a, b in spans if b - a >= .20 * pitch]
++
++
++def traffic_lane(before, now, center, pitch, seconds):
++    """Track same-facing vehicle edges. Border clips are not motion samples."""
++    earlier = road_traffic(before, center, pitch)
++    later = road_traffic(now, center, pitch)
++    width = now.shape[1]
++    shifts = []
++    for edge in (0, 1):
++        old = [span[edge] for span in earlier if 2 < span[edge] < width - 2]
++        for span in later:
++            end = span[edge]
++            if not old or not 2 < end < width - 2:
++                continue
++            change = min((end - start for start in old), key=abs)
++            if 0 < abs(change) < pitch * 1.35:
++                shifts.append(change)
++    if not shifts:
++        return None
++    shift = float(np.median(shifts))
++    support = sum(abs(delta - shift) <= 2 for delta in shifts)
++    if abs(shift) < 1 or support < max(2, len(shifts) * .6):
++        return None
++    starts = [0] + [b for _, b in later]
++    stops = [a for a, _ in later] + [width]
++    return Lane("road", shift / seconds, list(zip(starts, stops)))
++
++
++def road_window(lanes, x, radius, step, tick, max_wait):
++    """Compare departures by furthest safe row, then by earliest arrival."""
++    # The SDK applies a tap on the next decision grid. Its key is still held
++    # on that request. A second tap can first take effect two grids later.
++    horizon = 2 * len(lanes) + 5
++    best = (0, 0, False)
++    for start in range(max_wait + 1):
++        reachable = {start}
++        for count, lane in enumerate(lanes, 1):
++            if lane is None:
++                break
++            following = set()
++            for depart in sorted(reachable):
++                begin = (depart + 1) * step
++                for leave in range(depart + 2, horizon + 1):
++                    finish = (leave + 1) * step + tick
++                    # Project one pixel of measurement error per sample interval.
++                    margin = radius + 1 + finish / (step - tick)
++                    if lane.clearance(x, begin, finish) < margin:
++                        break
++                    following.add(leave)
++                    best = max(best, (count, -leave, start == 0))
++            if not following:
++                break
++            reachable = following
++    return best[0], best[2]
++
++
++class RoadCrossing:
++    """Advance one visible row at a time and reconcile each command on camera."""
++
++    def __init__(self, key, color):
++        self.key = key
++        self.color = color
++        self.centers = ()
++        self.row = 0
++        self.pending = None
++        self.last_frame = 0
++        self.acknowledged = False
++        self.entered = None
++        self.curb_since = None
++
++    def calibrate(self, before, now):
++        layout = road_centers(before, now)
++        if layout is None:
++            return False
++        centers, pitch = layout
++        pieces = road_pieces(now, centers[0], pitch, self.color)
++        earlier = road_pieces(before, centers[0], pitch, self.color)
++        if len(pieces) != 1 or len(earlier) != 1 or abs(pieces[0][0] - earlier[0][0]) > pitch * .08:
++            return False
++        self.x, width = pieces[0]
++        self.radius = max(.30 * pitch, width / 2)
++        self.centers, self.pitch = centers, pitch
++        return True
++
++    def locate(self, now):
++        # The routes are straight. A reset may move the marker back to the curb.
++        possible = {0, self.row}
++        if self.pending is not None:
++            possible.add(self.row + 1)
++        found = []
++        for row in possible:
++            x = self.x if row else None
++            pieces = road_pieces(now, self.centers[row], self.pitch, self.color, x)
++            if len(pieces) > 1:
++                return False
++            if pieces and abs(pieces[0][0] - self.x) <= .26 * self.pitch:
++                found.append(row)
++        if len(found) != 1:
++            return False
++        row = found[0]
++        if self.pending is not None:
++            if row == self.row + 1:
++                self.entered = self.pending[1:]
++            elif row != 0:
++                return False
++            self.pending = None
++        if row == 0:
++            self.entered = None
++        self.row = row
++        return True
++
++    def advance(self, before, now, seconds, step, tick, elapsed):
++        if not self.centers and not self.calibrate(before, now):
++            return False
++        if not self.locate(now) or self.row == len(self.centers) - 1:
++            return False
++        ahead = self.centers[self.row + 1:-1]
++        # The final step leaves traffic for the far curb.
++        lanes = [traffic_lane(before, now, y, self.pitch, seconds) for y in ahead[:5]]
++        if lanes:
++            if lanes[0] is None:
++                return False
++            max_wait = 5
++            if self.entered:
++                lane, arrival = self.entered
++                age = elapsed - arrival
++                while max_wait:
++                    leave = age + (max_wait + 1) * step + tick
++                    if lane.clearance(self.x, age, leave) >= self.radius + 1 + leave / seconds:
++                        break
++                    max_wait -= 1
++            depth, go = road_window(lanes, self.x, self.radius, step, tick, max_wait)
++            if not go:
++                return False
++            # The curb is safe. Prefer a continuous run to short gaps that
++            # leave us stuck in traffic. Shorten the horizon after a long wait.
++            if not self.row:
++                if self.curb_since is None:
++                    self.curb_since = elapsed
++                patience = int((elapsed - self.curb_since) / (30 * step))
++                if depth < min(len(lanes), max(1, 4 - 2 * patience)):
++                    return False
++        self.curb_since = None
++        self.pending = (self.last_frame, lanes[0] if lanes else None, elapsed)
++        return True
++
++    def decide(self, obs):
++        from action_receipt import applied
++
++        skip = "skip", {}
++        frame, fps = obs.frame, obs.info.get("fps")
++        grid = obs.info.get("grid_frames")
++        if (type(frame) is not int or frame <= self.last_frame or type(fps) is not int or fps <= 0
++                or type(grid) is not int or grid < 3):
++            return skip
++        self.last_frame = frame
++        if self.pending is not None and not self.acknowledged:
++            sent = self.pending[0]
++            if frame != sent + grid or not applied(obs.last_action or {}, "press_key", sent, frame):
++                return skip
++            self.acknowledged = True
++        recent = obs.frames
++        if (obs.program_left_s or obs.held.get("keys") or obs.held.get("buttons")
++                or not recent or len(recent) != grid or not obs.image or recent[-1][1] != obs.image
++                or any(not jpeg or abs(t * fps - (frame - grid + i)) > .001
++                       for i, (t, jpeg) in enumerate(recent, 1))):
++            return skip
++        size = obs.info.get("width"), obs.info.get("height")
++        try:
++            before = road_picture(recent[0][1], size, self.key)
++            now = road_picture(obs.image, size, self.key)
++        except (OSError, ValueError, Image.DecompressionBombError):
++            return skip
++        if not self.advance(before, now, (grid - 1) / fps, grid / fps, 1 / fps, frame / fps):
++            return skip
++        self.acknowledged = False
++        return "press_key", {"key": self.key, "hold_ms": max(1, round(1000 / fps))}
