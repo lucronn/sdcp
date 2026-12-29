@@ -1,0 +1,335 @@
+--- a/agent.py
++++ b/agent.py
+@@ -6653,6 +6653,15 @@
+     return None
+
+
++def runner_lane(image, floor, depth):
++    top = max(0, floor - depth)
++    lane = image.crop((0, top, image.width, floor - 1))
++    backdrop = lane.resize((1, lane.height), Image.Resampling.BOX).resize(lane.size, Image.Resampling.NEAREST)
++    red, green, blue = ImageChops.difference(lane, backdrop).split()
++    figures = ImageChops.lighter(ImageChops.lighter(red, green), blue).point(threshold(44))
++    return top, component_boxes(figures)
++
++
+ def runner_objects(image):
+     """Find a continuous floor edge and silhouettes intersecting the running lane."""
+     w, h = image.size
+@@ -6675,12 +6684,17 @@
+     crop = ink.crop((0, top, w, floor - 1))
+     parts = component_boxes(crop)
+     if any(right - left > .8 * w and low >= crop.height - 1 for left, _, right, low in parts):
+-        top = max(0, floor - round(h * .1))
+-        lane = image.crop((0, top, w, floor - 1))
+-        backdrop = lane.resize((1, lane.height), Image.Resampling.BOX).resize(lane.size, Image.Resampling.NEAREST)
+-        red, green, blue = ImageChops.difference(lane, backdrop).split()
+-        figures = ImageChops.lighter(ImageChops.lighter(red, green), blue).point(threshold(44))
+-        parts = component_boxes(figures)
++        top, parts = runner_lane(image, floor, round(h * .1))
++        # A thick track can put its lower edge below every visible foot.
++        # Recover clipped figures only if several share a full-width seam.
++        feet = max((low + top for _, _, _, low in parts), default=floor)
++        if (floor - feet > max(3, round(h * .035))
++                and sum(high == 0 and low + top == feet for _, high, _, low in parts) >= 2):
++            rows = image.crop((0, feet - 1, w, feet + 1)).convert("L")
++            contrast = ImageChops.difference(rows, ImageChops.offset(rows, 0, 1))
++            if sum(contrast.histogram()[40:]) >= .75 * w * 2:
++                floor = feet
++                top, parts = runner_lane(image, floor, round(h * .15))
+     boxes = []
+     for left, high, right, low in parts:
+         high += top
+@@ -8204,7 +8218,7 @@
+     pickup = re.fullmatch(
+         rf"(?:{hold} {obj}|(?:grab|pick up) {obj} with {button})"
+         r"(?:,? (?:and |then )?|\. )"
+-        rf"(?:(?:drag|move|slide) it {onto} {obj}(?:,? (?:and |then )?|\. ){release}(?: there)?"
++        rf"(?:(?:drag|move|slide) (?:it|its cent(?:er|re)) {onto} {obj}(?:,? (?:and |then )?|\. ){release}(?: there)?"
+         rf"|keep it down as you slide across\. {release} {onto} {obj})(?: to (?:score|deliver|drop))?", gesture)
+     if pickup:
+         source.append(pickup.group(1, 2) if pickup[2] else pickup.group(3, 4))
+@@ -8215,8 +8229,9 @@
+             return
+         source.append(drag.groups())
+     clauses = text.split(". ")
+-    relocation = (r"(?:each|every) (?:successful )?(?:drop|delivery) moves both (?:objects|pieces) "
+-                  r"to (?:fresh|new|different) (?:locations|spots|positions)")
++    outcome = r"(?:each|every) (?:successful )?(?:drop|delivery)"
++    relocation = (rf"{outcome} moves both (?:objects|pieces) to (?:fresh|new|different) (?:locations|spots|positions)"
++                  rf"|both(?: objects| pieces)? (?:move|relocate) after {outcome}")
+     if len(clauses) > 1 and re.fullmatch(relocation, clauses[-1]):
+         clauses.pop()
+     for clause in clauses:
+@@ -8229,7 +8244,7 @@
+         clause = re.sub(r"^(?:make as many deliveries as (?:you can|possible) by |"
+                         r"score a point (?:every time|when) you )", "", clause)
+         move = re.fullmatch(
+-            rf"(?:(?:drop|move|moving|deliver|place|put|bring|drag) {obj}|{obj} belongs?) {onto} {obj}"
++            rf"(?:(?:drop|dropping|mov(?:e|ing)|deliver|plac(?:e|ing)|put|bring|drag) {obj}|{obj} belongs?) {onto} {obj}"
+             r"(?: to score(?: and get another delivery)?| again and again)?", clause)
+         if not move:
+             return
+@@ -8251,13 +8266,18 @@
+     """Require one literal click, motion, and agreement on every named role."""
+     from targeting import CLICK, MOTION, NOUN, PRIMARY, singular
+     obj = rf"(?:(?:a|each|every|all|the|as many) )?(?:{MOTION} )?{COLOR_NAME} ({NOUN}|ones?)"
+-    strike = r"(?:shoot|hit|tag|pop|strike)"
++    strike = r"(?:shoot|hit|tag|pop|strike|catch)"
+     keep = r"(?:keep your (?:streak|combo) (?:alive|going)|maintain your (?:streak|combo))"
+     brief = gesture + ". " + text
+     hit, avoid, names = set(), set(), set()
+     click = moving = False
+     for clause in re.split(r"\. |,? and (?=avoid |ignore |leave |let |spare )", brief):
+         if not clause:
++            continue
++        loss = re.fullmatch(rf"(?:a miss or )?a {COLOR_NAME} (?:hit|shot|click) "
++                            r"(?:breaks|resets|ends) your (?:streak|combo)", clause)
++        if loss:
++            avoid.add(loss[1])
+             continue
+         if re.fullmatch(rf"(?:follow|track) the {MOTION} targets with (?:your|the) mouse", clause):
+             names.add("target")
+@@ -8269,10 +8289,10 @@
+             continue
+         for role, pattern in (
+             (hit, rf"{CLICK} (?:on )?{obj}(?: for (?:points|a hit)| to {strike} (?:it|them))?"),
+-            (hit, rf"(?:score|earn|get) (?:a|one) (?:point|hit) for {obj} you {strike}"),
++            (hit, rf"(?:score|earn|get) (?:a|one) (?:point|hit) for {obj} you {strike}(?: in motion| while moving)?"),
+             (hit, rf"(?:shoot|hit|pick off|tag) {obj}(?: as (?:possible|you can|they move across the screen)| for points)?"),
+             (hit, rf"(?:see how many )?{obj} you (?:can hit|hit earns a point)"),
+-            (avoid, rf"(?:ignore|avoid|spare|keep your fire off) {obj}(?: to {keep})?"),
++            (avoid, rf"(?:ignore|avoid|spare|keep your fire off) {obj}(?: (?:to|and try to|and) {keep})?"),
+             (avoid, rf"(?:let|leave) {obj} (?:alone|pass|go by)"),
+             (avoid, rf"{obj}(?: and empty (?:water|space|air))? count as misses"),
+         ):
+@@ -8282,7 +8302,7 @@
+         else:
+             return
+         click |= bool(re.match(CLICK, clause))
+-        if role is hit and re.search(rf"\b(?:{MOTION}|move)\b", clause):
++        if role is hit and re.search(rf"\b(?:{MOTION}|move|in motion)\b", clause):
+             moving = True
+         role.add(match[1])
+         if match[2] not in ("one", "ones"):
+@@ -8517,12 +8537,22 @@
+     trigger = (rf"{ENTRY_EVENT}|{PLAY_SYMBOL}|"
+                rf"{BUTTON_MENTION}|^(?:hit|press|tap|use) (?:the )?(?:enter|space(?: bar)?) first$")
+     cue = r"\b(?:press|click\w*|hit|tap|push|space|enter|return|key|button|use|select)\b"
++    outcome = r"(?:(?:a|the) )?(?:win|loss|draw|defeat|mine strike)"
++    replay = rf"{CLICK_VERB} (?:the )?new (?:board|field|game)(?: button)?"
++    after = rf"after {outcome}(?: or {outcome})?"
++    later_round = False
+     found = []
+     parts = [[], []]
+     for index, field in enumerate((controls, goal)):
+         for clause in re.split(r"[.!?;\n]+", field):
+             clause = " ".join(clause.split())
+             if not clause:
++                continue
++            # Only a complete, outcome-bound replay belongs to a later round.
++            if board and re.fullmatch(rf"(?:{replay} {after}|{after},? {replay}) to play again", clause):
++                if later_round:
++                    return None
++                later_round = True
+                 continue
+             first, _, follow = clause.partition(", then ")
+             # A continuing drag or the opponent's next turn concerns gameplay.
+@@ -8554,13 +8584,15 @@
+             if follow:
+                 parts[index].append(follow)
+     if not found:
+-        return ordinary
++        return None if later_round else ordinary
+     if re.search(r"\b(?:wait (?:for|until)|(?:never|do not|don['’]t) (?:press|tap|hit|click|use) "
+                  r"(?:the )?(?:space|enter|return|start|play))\b", goal):
+         return None
+     # Waiting after a placement remains part of the gameplay instructions.
++    reply = rf"(?: to play|['’]s (?:(?:{COLOR_NAME}|black|white|gold) )?dis[ck] to (?:land|settle))"
+     restrictions = re.sub(
+-        r"(\b(?:drop|place)\b[^.]*\bdisc\b), then wait for (?:the )?(?:computer|opponent) to play(?=\.|$)",
++        r"(\b(?:drop|place)\b[^.]*\bdis[ck]\b[^.,;!?]*), then wait for "
++        rf"(?:the )?(?:computer|opponent){reply}(?=\.|$)",
+         r"\1", controls)
+     if len(found) != 1 or re.search(
+             r"\b(?:never|do not|don't|only if|unless|except|instead|disabled|wait for|wait until|"
+@@ -8706,7 +8738,7 @@
+     return None
+
+
+-def key_prompt(jpeg, key):
++def key_prompt(jpeg, key, *, positions=False):
+     """Check the printed key, including captions above a sparse playfield."""
+     if key not in ("Space", "Enter"):
+         return board_button(jpeg, key.lower()) is not None
+@@ -8770,6 +8802,15 @@
+             margin = .03 if score < .33 else .06
+             if any(label_error(readings, label_shapes(other)[1]) < score + margin for other in alternatives):
+                 continue
++            # A faint five-letter match may be a longer HUD word. If a
++            # thinner mask separates more letters, keep only a local veto.
++            if word != key and not separate and score >= .30:
++                dark, bright = patch.getextrema()
++                ink = patch.point(threshold(round(dark + .72 * (bright - dark))))
++                columns = ink.resize((ink.width, 1), Image.Resampling.BOX).point(threshold(8))
++                if sum(1 for _ in WHITE_RUNS.finditer(columns.tobytes())) > 5:
++                    choices.append((l, t, r, b))
++                    continue
+             # A marginal reading can veto another key but cannot trigger a tap.
+             if word != key or abs(space_score - enter_score) < .03:
+                 return False
+@@ -8781,13 +8822,18 @@
+             # Require the connector on the same line and next to a key.
+             if top <= (t + b) / 2 <= bottom and 0 <= max(l - right, left - r) <= max(2 * height, r - l):
+                 return False
++    if positions:
++        w, h = gray.size
++        return frozenset((l / w, t / h, r / w, b / h) for l, t, r, b in keys)
+     return bool(keys)
+
+
+ class RoundEntry:
+     """Send one command. Let gameplay see only a released, acknowledged playfield."""
+-    def __init__(self, command, board):
++    def __init__(self, command, board, *, shared_jump=False):
+         self.opening = command
++        self.shared_jump = shared_jump
++        self.legend = frozenset()
+         self.actor = None
+         self.board = board
+         self.preview = False
+@@ -8828,8 +8874,10 @@
+                     scene = round_scene(image)
+                     if not round_scene_changed(self.title, scene):
+                         return skip
+-                    if tool == "press_key" and key_prompt(obs.image, value):
+-                        return skip
++                    if tool == "press_key":
++                        prompts = key_prompt(obs.image, value, positions=self.shared_jump)
++                        if prompts and prompts != self.legend:
++                            return skip
+                     if tool == "click" and opening_point(obs, game_thumbnail(obs.image, 256), value):
+                         return skip
+                     return None
+@@ -8844,8 +8892,15 @@
+                     if args is None:
+                         return skip
+                 else:
+-                    if not key_prompt(obs.image, value):
++                    prompts = key_prompt(obs.image, value, positions=self.shared_jump)
++                    if not prompts:
+                         return None if visible else skip
++                    if self.shared_jump:
++                        # A persistent jump legend can duplicate the start key.
++                        # Require a separate prompt in the playfield to disappear.
++                        footer = frozenset(box for box in prompts if box[1] >= .8)
++                        if footer < prompts:
++                            self.legend = footer
+                     # A still preview can already contain a complete, legal board.
+                     self.preview = bool(visible)
+                     args = {"key": value}
+@@ -8897,6 +8952,37 @@
+         'x': min(obs.info['width'] - 1, round(x * obs.info['width'])),
+         'y': min(obs.info['height'] - 1, round(y * obs.info['height'])),
+     }
++
++
++def posted_drag_key(jpeg, key):
++    """Read a complete start caption when a five-letter key alone is uncertain."""
++    if key_prompt(jpeg, key):
++        return True
++    if key not in ("Space", "Enter") or key_prompt(jpeg, "Enter" if key == "Space" else "Space"):
++        return False
++    gray = game_thumbnail(jpeg, 512).convert("L")
++    found = []
++    for plane in (gray, ImageChops.invert(gray)):
++        mask = plane.point(threshold(round(sum(plane.getextrema()) / 2)))
++        boxes = sorted(component_boxes(mask, join_letters=True))
++        for left, top, right, bottom in boxes:
++            height = bottom - top
++            if not 2 < (right - left) / height < 6:
++                continue
++            row = [b for b in boxes if top <= (b[1] + b[3]) / 2 <= bottom]
++            if len(row) != 4 or row[1][0] != left:
++                continue
++            patches = [plane.crop((l-3, t-3, r+3, b+3)) for l, t, r, b in row]
++            reading = glyph_readings(patches[1])
++            if not reading or not reading[1]:
++                continue
++            def error(index, word):
++                _, shapes, serif = label_shapes(word)
++                return print_match(patches[index], shapes, len(word), serif)[0]
++            if (error(0, "press") < .46 and error(2, "to") < .4
++                    and min(error(3, "start"), error(3, "begin")) < .36):
++                found.append(reading[0])
++    return found == [key]
+
+
+ class PointerOpening:
+@@ -8947,11 +9033,16 @@
+         frame, fps = obs.frame, obs.info['fps']
+         scene = round_scene(image)
+         stamp = game_stamp(scene)
++        posted = False
++        if guarded and tool == "press_key" and self.controls.startswith("drag ") and self.applied is None:
++            if not entry_frames(obs) or not posted_drag_key(obs.image, value):
++                return skip
++            posted = True
+         if self.title is None:
+             if not guarded and any(jpeg != obs.image for _, jpeg in obs.frames):
+                 return skip
+             self.title = stamp
+-            if guarded and not (tool == "press_key" and key_prompt(obs.image, value)):
++            if guarded and not posted and not (tool == "press_key" and key_prompt(obs.image, value)):
+                 self.next_try = frame + round(.8 * fps)
+                 earlier = round_scene(game_thumbnail(obs.frames[0][1], 256))
+                 if round_scene_changed(earlier, scene):
+@@ -9000,7 +9091,7 @@
+                 colors = requested_pair(self.controls, obs.info["description"], COLOR_NAME)
+                 size = obs.info["width"], obs.info["height"]
+                 pair = colors and locate(obs.image, size, colors, hue_mask, component_boxes)
+-                if key_prompt(obs.image, value):
++                if posted or key_prompt(obs.image, value):
+                     if pair and value in ("Space", "Enter"):
+                         self.shown_drop = colors, pair
+                 elif not pair or key_prompt(obs.image, "Enter" if value == "Space" else "Space"):
+@@ -9167,6 +9258,21 @@
+
+ def mouse_instructions(controls, goal):
+     """Split a primary mouse binding from the object it acts on, retaining its modifiers."""
++    if "open " in controls + goal and "drag " in controls + goal:
++        # A work area can name the activity only with a fully resolved delivery.
++        # The subject form keeps the key guarded by the printed start prompt.
++        command = (r"(?:press|tap|hit) (?:the )?(space(?:[ -]?bar)?|enter|return)(?: key)? to open "
++                   r"(?:the|your) (?:sorting|packing|delivery|dispatch|loading|matching) "
++                   r"(?:desk|station|counter|table|bench|area|yard)")
++        for field, other in ((controls, goal), (goal, controls)):
++            launch, _, rest = field.partition(". ")
++            start = re.fullmatch(command, launch)
++            if not start:
++                continue
++            play, objective = (rest, other) if field == controls else (other, rest)
++            gesture, rule = pointer_phrases(play, objective)
++            if gesture.startswith("drag ") and (gesture, rule) != (play, objective):
++                return f"{start[1]} to start. {gesture}", rule
+     drop = re.fullmatch(r"((?:use |hold )?(?:the )?(?:left|primary) mouse button to )"
+                         r"drag ([^.!?]+) and (drop|release) it (on|over|onto|in|into) ([^.!?]+)[.!]?", goal)
+     if drop:
+@@ -9244,6 +9350,7 @@
+
+     def configure(self, controls, goal):
+         self.original = self.brief = controls, goal
++        self.runner = None
+         self.board_start = self.pointer_start = self.entry = None
+         gesture = swap_gesture(controls, goal)
+         self.swaps = LineSwap(gesture) if gesture else None
+@@ -9540,7 +9647,8 @@
+                 tool, value = command[0]
+                 explicit = value or re.search(PLAY_SYMBOL, " ".join(original))
+                 if self.pointer_start is None or (explicit and not self.pointer_start.controls):
+-                    self.entry = RoundEntry(command[0], self.board_start)
++                    shared = self.runner is not None and command[0] == ("press_key", self.runner.key)
++                    self.entry = RoundEntry(command[0], self.board_start, shared_jump=shared)
+                     self.board_start = self.opening = None
+                 else:
+                     self.opening, guarded = command

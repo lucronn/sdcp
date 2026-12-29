@@ -1,0 +1,131 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Strata</title>
+<style>
+  body { margin: 0; background: #ffefcf }
+  canvas { display: block }
+</style>
+<canvas width="640" height="400"></canvas>
+<script>
+"use strict";
+const canvas = document.querySelector("canvas");
+const pen = canvas.getContext("2d");
+const mines = new Set([4, 9, 11, 16, 23, 28, 35, 40, 42, 49, 57, 64, 71, 78]);
+const open = new Set();
+const navy = "#162841", paper = "#ffefcf", orange = "#da4c25";
+let started = false, released = false, points = 0, hit = -1;
+const complete = () => open.size === 80 - mines.size;
+
+function nearby(index) {
+  const row = Math.floor(index / 10), col = index % 10;
+  const neighbors = [];
+  for (let y = Math.max(0, row - 1); y <= Math.min(7, row + 1); y++) {
+    for (let x = Math.max(0, col - 1); x <= Math.min(9, col + 1); x++) {
+      if (y * 10 + x !== index) neighbors.push(y * 10 + x);
+    }
+  }
+  return neighbors;
+}
+function count(index) {
+  return nearby(index).filter(i => mines.has(i)).length;
+}
+function reveal(index) {
+  if (open.has(index)) return;
+  if (!open.size && mines.has(index)) {
+    let spare = 0;
+    while (mines.has(spare)) spare++;
+    mines.delete(index);
+    mines.add(spare);
+  }
+  if (mines.has(index)) {
+    hit = index;
+    return;
+  }
+  points++;
+  const pending = [index];
+  while (pending.length) {
+    const cell = pending.pop();
+    if (open.has(cell)) continue;
+    open.add(cell);
+    if (!count(cell)) pending.push(...nearby(cell));
+  }
+}
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Enter" && !event.repeat) started = true;
+});
+document.addEventListener("keyup", event => {
+  if (started && event.key === "Enter") released = true;
+});
+canvas.addEventListener("click", event => {
+  if (event.button || !released || hit !== -1 || complete()) return;
+  const x = Math.floor((event.offsetX - 216) / 40);
+  const y = Math.floor((event.offsetY - 56) / 40);
+  if (x >= 0 && x < 10 && y >= 0 && y < 8) reveal(y * 10 + x);
+});
+
+function rect(x, y, w, h, color) {
+  pen.fillStyle = color;
+  pen.fillRect(x, y, w, h);
+}
+function text(value, x, y, font, color = navy) {
+  pen.fillStyle = color;
+  pen.font = font;
+  pen.fillText(value, x, y);
+}
+function tile(i) {
+  const x = 216 + 40 * (i % 10), y = 56 + 40 * Math.floor(i / 10);
+  if (mines.has(i) && (hit >= 0 || complete())) {
+    rect(x + 1, y + 1, 38, 38, i === hit ? orange : "#ffbb54");
+    pen.fillStyle = navy;
+    pen.beginPath();
+    pen.arc(x + 20, y + 20, 9, 0, Math.PI * 2);
+    pen.fill();
+    rect(x + 19, y + 6, 2, 28, navy);
+    rect(x + 6, y + 19, 28, 2, navy);
+  } else if (open.has(i)) {
+    rect(x + 1, y + 1, 38, 38, "#fff9ec");
+    const neighbors = count(i);
+    const colors = [navy, "#2163af", "#19714b", "#ad371a", "#6e40a0"];
+    if (neighbors) text(neighbors, x + 13, y + 29, "bold 25px monospace", colors[neighbors] || navy);
+  } else {
+    rect(x + 1, y + 1, 38, 38, "#42607d");
+    rect(x + 1, y + 1, 38, 34, "#6d96b6");
+    rect(x + 1, y + 1, 38, 2, "#a5c6db");
+    rect(x + 18, y + 17, 4, 4, "#537799");
+  }
+}
+function draw() {
+  rect(0, 32, 640, 368, paper);
+  for (let i = 0; i < 5; i++) {
+    pen.beginPath();
+    pen.moveTo(24, 93 - i * 7);
+    pen.lineTo(71, 67 - i * 7);
+    pen.lineTo(124, 98 - i * 7);
+    pen.lineTo(182, 76 - i * 7);
+    pen.strokeStyle = i < 3 ? orange : navy;
+    pen.lineWidth = 4;
+    pen.stroke();
+  }
+  text("Strata", 21, 150, "bold 51px sans-serif");
+  text("14 mines", 26, 185, "bold 20px monospace", orange);
+  text(open.size + " / 66 clear", 26, 212, "17px monospace");
+  let caption = started ? "Survey active" : "Enter to start";
+  if (hit >= 0) caption = "Mine hit";
+  if (complete()) caption = "Field clear";
+  rect(24, 240, 164, 43, hit >= 0 ? orange : navy);
+  pen.textAlign = "center";
+  text(caption, 106, 268, "bold 18px sans-serif", paper);
+  pen.textAlign = "left";
+  text("Left-click to uncover.", 24, 316, "16px sans-serif");
+  text("Numbers count mines", 24, 342, "16px sans-serif");
+  text("in all eight directions.", 24, 363, "16px sans-serif");
+  rect(211, 51, 410, 330, navy);
+  for (let i = 0; i < 80; i++) tile(i);
+  rect(0, 0, 640, 32, navy);
+  rect(16, 8, 16, 16, started ? "#fafafa" : "#454545");
+  for (let i = 0; i < 8; i++) rect(200 + 32 * i, 8, 16, 16, points > i ? "#fafafa" : "#454545");
+  requestAnimationFrame(draw);
+}
+draw();
+</script>

@@ -1,0 +1,138 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Dusk Dash</title>
+<style>body{margin:0}canvas{display:block}</style>
+<canvas width="640" height="400"></canvas>
+<script>
+"use strict";
+const ctx = document.querySelector("canvas").getContext("2d");
+const floor = 309, fox = 110, speed = 160;
+let running = false, held = false, time = 0, previous;
+let jump = -2, points = 0, impact = -2;
+const gates = [430, 830, 1300].map(x => ({x, hit:false, done:false}));
+
+function rect(x,y,w,h,color) {
+  ctx.fillStyle = color;
+  ctx.fillRect(x,y,w,h);
+}
+function shape(color, ...coords) {
+  ctx.beginPath();
+  for (let i=0; i<coords.length; i+=2) ctx.lineTo(coords[i], coords[i+1]);
+  ctx.closePath();
+  ctx.fillStyle = color;
+  ctx.fill();
+}
+function label(text,x,y,font,color) {
+  ctx.font = font;
+  ctx.textAlign = "center";
+  ctx.fillStyle = color;
+  ctx.fillText(text,x,y);
+}
+function height() {
+  const phase = (time-jump)/1.1;
+  return Math.max(0, 440*phase*(1-phase));
+}
+document.addEventListener("keydown", event => {
+  if (event.code !== "Space" || held || event.repeat) return;
+  held = true;
+  if (!running) running = true;
+  else if (height() === 0) jump = time;
+});
+document.addEventListener("keyup", event => {
+  if (event.code === "Space") held = false;
+});
+
+function update(dt) {
+  time += dt;
+  const lift = height();
+  for (const gate of gates) {
+    gate.x -= dt*speed;
+    if (!gate.done && Math.abs(gate.x-fox) <= 34 && lift < 39) {
+      if (!gate.hit) impact = time;
+      gate.hit = true;
+    }
+    if (!gate.done && gate.x < fox-34) {
+      gate.done = true;
+      if (!gate.hit && lift > 0) points++;
+    }
+    if (gate.x < -26) {
+      gate.x += 1270;
+      gate.hit = gate.done = false;
+    }
+  }
+}
+function skyline() {
+  const sky = ctx.createLinearGradient(0,32,0,floor);
+  sky.addColorStop(0,"#242749");
+  sky.addColorStop(.6,"#b66980");
+  sky.addColorStop(1,"#ffba78");
+  rect(0,32,640,300,sky);
+  for (let i=0; i<38; i++) rect(i*227%640, 40+i*37%112, 2,2,"#f8dcc1");
+  ctx.fillStyle = "#ffe5ab";
+  ctx.beginPath();
+  ctx.arc(538,152,53,0,2*Math.PI);
+  ctx.fill();
+  for (let i=-1; i<5; i++) {
+    const x = i*192 - time*12%192;
+    shape("#655078",x-120,282,x,158,x+145,282);
+    shape("#e6a19b",x-45,205,x,158,x+58,208,x+6,185,x-6,194,x-14,188);
+  }
+  for (let i=-1; i<11; i++) {
+    const x = i*72 - time*49%72;
+    shape("#2c3956",x-47,298,x,231,x+44,298);
+    shape("#2c3956",x-29,258,x,211,x+29,258);
+  }
+  rect(0,291,640,20,"#2c3956");
+  rect(0,floor,640,91,"#142338");
+  rect(0,floor,640,6,"#8ae5dc");
+  for (let i=0; i<16; i++) rect(i*46-time*speed%46,322,25,3,"#406072");
+}
+function drawFox() {
+  const lift = height();
+  const stride = running && !lift ? Math.sin(time*19)*6 : 0;
+  ctx.save();
+  ctx.translate(fox,floor-lift);
+  const fur = time-impact < .32 ? "#ff6756" : "#f8faf0";
+  shape(fur,-10,-8,-35,-7,-52,-22,-28,-21,-14,-16);
+  rect(-17,-24,33,18,fur);
+  rect(-14+stride,-9,8,9,fur);
+  rect(6-stride,-9,8,9,fur);
+  shape(fur,0,-19,0,-45,10,-36,19,-45,20,-30,32,-27,23,-18);
+  rect(14,-30,4,4,"#192539");
+  shape("#1ec6c5",6,-24,-25,-34,-41,-30,-22,-29,5,-17);
+  ctx.restore();
+}
+function drawGate(gate) {
+  const x = Math.round(gate.x);
+  ctx.save();
+  ctx.translate(x,floor);
+  if (gate.hit) ctx.scale(1,.25);
+  rect(-16,-34,8,34,"#f56b37");
+  rect(8,-34,8,34,"#f56b37");
+  rect(-19,-39,38,16,"#ff7434");
+  for (const offset of [-18,-4,10]) {
+    shape("#fff4ba",offset,-23,offset+7,-39,offset+14,-39,offset+7,-23);
+  }
+  ctx.restore();
+}
+function frame(now) {
+  if (running && previous !== undefined) update((now-previous)/1000);
+  previous = now;
+  skyline();
+  gates.forEach(drawGate);
+  drawFox();
+  if (!running) {
+    label("DUSK DASH",320,115,"900 54px sans-serif","#ffecd1");
+    rect(204,136,232,43,"#142338");
+    label("SPACE to start",320,164,"bold 21px monospace","#88f7e0");
+  } else {
+    label(Math.floor(time*speed/10)+" m",320,88,"bold 32px monospace","#fff1cf");
+  }
+  label("SPACE   /   Jump the orange gates",320,368,"bold 17px monospace","#a9dedc");
+  rect(0,0,640,32,"#101924");
+  rect(16,8,16,16,running ? "#fafafa" : "#454545");
+  for (let i=0;i<8;i++) rect(200+i*32,8,16,16,i<points ? "#fafafa" : "#454545");
+  requestAnimationFrame(frame);
+}
+frame();
+</script>

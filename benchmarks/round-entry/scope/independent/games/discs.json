@@ -1,0 +1,25 @@
+{
+  "title": "Jade Turn",
+  "description": "Play black against the computer on an 8 by 8 board. You go first. Win by holding more discs than White when neither side can move.",
+  "controls": "Press Space to begin. Click an empty square to trap white discs in a straight line between your black discs and flip them. Gold dots mark legal moves. A side with no move passes automatically.",
+  "genre": "Disc reversal",
+  "unit": "One legal black placement that flips at least one white disc.",
+  "proof": [
+    [
+      4,
+      "press_key",
+      {
+        "key": "Space",
+        "hold_ms": 100
+      }
+    ],
+    [
+      16,
+      "click",
+      {
+        "x": 180,
+        "y": 156
+      }
+    ]
+  ]
+}

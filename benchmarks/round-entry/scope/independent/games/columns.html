@@ -1,0 +1,179 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Plum Four</title>
+<style>body{margin:0}canvas{display:block}</style>
+<canvas width="640" height="400"></canvas>
+<script>
+"use strict";
+const canvas = document.querySelector("canvas");
+const ctx = canvas.getContext("2d");
+const ink = "#2d223a";
+const paper = "#fff4dc";
+const colors = [paper, "#b32e79", "#ffb72f"];
+const pitch = 44;
+const left = 166;
+const topEdge = 95;
+let columns;
+let started = false;
+let clock = 0;
+let drops = 0;
+let turn;
+let nextAt;
+let falling;
+let result;
+let line;
+
+function newBoard() {
+  columns = Array.from({length: 7}, () => []);
+  turn = 1;
+  falling = null;
+  result = "";
+  line = [];
+}
+
+function four(col, row, player) {
+  for (const [dx, dy] of [[1, 0], [0, 1], [1, 1], [1, -1]]) {
+    const run = [[col, row]];
+    for (const sign of [-1, 1]) {
+      let x = col + sign * dx;
+      let y = row + sign * dy;
+      while (columns[x]?.[y] === player) {
+        run.push([x, y]);
+        x += sign * dx;
+        y += sign * dy;
+      }
+    }
+    if (run.length >= 4) return run;
+  }
+  return [];
+}
+
+function computerMove() {
+  const choices = [3, 2, 4, 1, 5, 0, 6].filter(c => columns[c].length < 6);
+  for (const player of [2, 1]) {
+    for (const c of choices) {
+      if (four(c, columns[c].length, player).length) return c;
+    }
+  }
+  return choices[0];
+}
+
+function drop(col) {
+  falling = {col, row: columns[col].length, time: clock};
+}
+
+function advance() {
+  if (result) {
+    if (clock >= nextAt) newBoard();
+  } else if (falling) {
+    const {col, row, time} = falling;
+    if (clock - time < 300) return;
+    columns[col].push(turn);
+    if (turn === 1) drops++;
+    falling = null;
+    line = four(col, row, turn);
+    if (line.length) result = turn === 1 ? "You win!" : "Computer wins";
+    else if (columns.every(c => c.length === 6)) result = "Draw";
+    turn = 3 - turn;
+    nextAt = clock + (result ? 1800 : 350);
+  } else if (turn === 2 && clock >= nextAt) {
+    drop(computerMove());
+  }
+}
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Enter" && !event.repeat && !started) {
+    started = true;
+    newBoard();
+  }
+});
+canvas.addEventListener("click", event => {
+  if (!started || event.button !== 0 || turn !== 1 || falling || result) return;
+  const col = Math.floor((event.offsetX - left) / pitch);
+  if (event.offsetY < topEdge || event.offsetY >= topEdge + 6 * pitch) return;
+  if (columns[col]?.length < 6) drop(col);
+});
+
+function panel(x, y, w, h, radius, color) {
+  ctx.beginPath();
+  ctx.roundRect(x, y, w, h, radius);
+  ctx.fillStyle = color;
+  ctx.fill();
+}
+
+function label(text, x, y, size, color = ink) {
+  ctx.fillStyle = color;
+  ctx.textAlign = "center";
+  ctx.font = "bold " + size + "px Arial, sans-serif";
+  ctx.fillText(text, x, y);
+}
+
+function disc(x, y, player, won = false) {
+  ctx.fillStyle = colors[player];
+  ctx.beginPath();
+  ctx.arc(x, y, 18, 0, Math.PI * 2);
+  ctx.fill();
+  if (player) {
+    ctx.strokeStyle = won ? "white" : "#3414333b";
+    ctx.lineWidth = won ? 5 : 2;
+    ctx.beginPath();
+    ctx.arc(x, y, 12, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+}
+
+function opening() {
+  for (let i = 0; i < 4; i++) {
+    disc(254 + i * pitch, 87, 1);
+    disc(254 + i * pitch, 338, 2);
+  }
+  label("PLUM FOUR", 320, 163, 52);
+  label("Default game   /   You first   /   vs computer", 320, 201, 17);
+  panel(184, 230, 272, 64, 14, ink);
+  label("Press Enter to play", 320, 270, 23, paper);
+}
+
+function board() {
+  label(result || (turn === 1 ? "Your turn" : "Computer's turn"), 320, 69, 24);
+  panel(left - 8, topEdge - 8, pitch * 7 + 16, pitch * 6 + 16, 16, ink);
+  for (let c = 0; c < 7; c++) {
+    for (let r = 0; r < 6; r++) {
+      const won = line.some(([x, y]) => x === c && y === r);
+      disc(left + (c + 0.5) * pitch, topEdge + (5.5 - r) * pitch, columns[c][r] || 0, won);
+    }
+  }
+  if (falling) {
+    const {col, row, time} = falling;
+    const fraction = ((clock - time) / 300) ** 2;
+    disc(left + (col + 0.5) * pitch, topEdge + (0.5 + (5 - row) * fraction) * pitch, turn);
+  }
+  disc(80, 182, 1);
+  label("YOU", 80, 228, 17);
+  label(drops + " placed", 80, 256, 15);
+  disc(560, 182, 2);
+  label("CPU", 560, 228, 17);
+  label(result ? "New board shortly" : "Click a column to drop a disc", 320, 390, 15);
+}
+
+function draw(ms) {
+  clock = ms;
+  ctx.fillStyle = paper;
+  ctx.fillRect(0, 32, 640, 368);
+  if (started) {
+    advance();
+    board();
+  } else {
+    opening();
+  }
+  ctx.fillStyle = ink;
+  ctx.fillRect(0, 0, 640, 32);
+  ctx.fillStyle = started ? "#fafafa" : "#454545";
+  ctx.fillRect(16, 8, 16, 16);
+  for (let i = 0; i < 8; i++) {
+    ctx.fillStyle = drops > i ? "#fafafa" : "#454545";
+    ctx.fillRect(200 + 32 * i, 8, 16, 16);
+  }
+  requestAnimationFrame(draw);
+}
+draw(0);
+</script>

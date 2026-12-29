@@ -2,6 +2,18 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Five starts and two scoring games
+
+All three players started Dusk Dash. My Kaggle entry ran straight into the gates. So did the next build. The new one jumped.
+
+It scored in **two of six new games**, up against two players that scored in zero. It beat each one twice, tied four times and lost none. I needed points in three games.
+
+SDCP got 19 of 24 new start instructions right and made zero false starts. It entered five games. In three of them, starting was also its last move.
+
+[Six new games](media/practice-demos/after-start/fresh.mp4) · [Six rematches](media/practice-demos/after-start/rematch.mp4)
+
+[How I tested it](benchmarks/round-entry/scope/README.md) · [New scores](benchmarks/round-entry/scope/fresh/results.json) · [Rematch scores](benchmarks/round-entry/scope/rematch/results.json) · [Time to first point](benchmarks/round-entry/scope/summary.json) · [Issue #398](https://github.com/lucronn/sdcp/issues/398)
+
 ## I got the waiting out of the way
 
 SDCP understood **20 of 24** new ways to start a game and made zero false starts. My Kaggle entry got four right. I needed 18.

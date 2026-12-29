@@ -1,0 +1,25 @@
+{
+  "title": "Strata",
+  "description": "Clear all 66 safe squares without uncovering a mine. Numbers count mines among the eight surrounding squares, including diagonals.",
+  "controls": "Tap Enter to start the survey. Left-click a covered square to reveal it. The first reveal is safe. Clear patches open together.",
+  "genre": "Minefield",
+  "unit": "One left click that uncovers a previously covered safe square, including any automatic expansion as part of that click.",
+  "proof": [
+    [
+      4,
+      "press_key",
+      {
+        "key": "Enter",
+        "hold_ms": 100
+      }
+    ],
+    [
+      16,
+      "click",
+      {
+        "x": 236,
+        "y": 76
+      }
+    ]
+  ]
+}

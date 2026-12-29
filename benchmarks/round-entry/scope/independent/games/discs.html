@@ -1,0 +1,146 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Jade Turn</title>
+<style>
+  body { margin: 0; background: #102823 }
+  canvas { display: block }
+</style>
+<canvas width="640" height="400"></canvas>
+<script>
+"use strict";
+const canvas = document.querySelector("canvas");
+const ink = canvas.getContext("2d");
+const black = 1, white = -1;
+const cells = Array(64).fill(0);
+cells[27] = cells[36] = white;
+cells[28] = cells[35] = black;
+let turn = black, started = false, released = false, finished = false;
+let points = 0, last = -1, clock = 0, replyAt = 0;
+
+function captures(index, side) {
+  if (cells[index]) return [];
+  const result = [];
+  for (let dx = -1; dx <= 1; dx++) {
+    for (let dy = -1; dy <= 1; dy++) {
+      if (!dx && !dy) continue;
+      const line = [];
+      let x = index % 8 + dx, y = Math.floor(index / 8) + dy;
+      while (x >= 0 && x < 8 && y >= 0 && y < 8) {
+        const next = y * 8 + x;
+        if (cells[next] !== -side) {
+          if (cells[next] === side) result.push(...line);
+          break;
+        }
+        line.push(next);
+        x += dx;
+        y += dy;
+      }
+    }
+  }
+  return result;
+}
+
+function moves(side) {
+  return cells.map((_, index) => index).filter(index => captures(index, side).length);
+}
+
+function place(index) {
+  const flip = captures(index, turn);
+  if (!flip.length) return;
+  cells[index] = turn;
+  for (const target of flip) cells[target] = turn;
+  last = index;
+  if (turn === black) points++;
+  turn = -turn;
+  if (!moves(turn).length) turn = -turn;
+  finished = !moves(turn).length;
+  replyAt = clock + 600;
+}
+
+document.addEventListener("keydown", event => {
+  if (event.code === "Space" || event.key === " ") {
+    event.preventDefault();
+    if (!event.repeat) started = true;
+  }
+});
+document.addEventListener("keyup", event => {
+  if (started && (event.code === "Space" || event.key === " ")) released = true;
+});
+canvas.addEventListener("click", event => {
+  if (event.button || !released || finished || turn !== black) return;
+  const col = Math.floor((event.offsetX - 40) / 40);
+  const row = Math.floor((event.offsetY - 56) / 40);
+  if (col >= 0 && col < 8 && row >= 0 && row < 8) place(row * 8 + col);
+});
+
+function box(x, y, w, h, color) {
+  ink.fillStyle = color;
+  ink.fillRect(x, y, w, h);
+}
+function label(value, x, y, font, color = "#faf0d3") {
+  ink.fillStyle = color;
+  ink.font = font;
+  ink.fillText(value, x, y);
+}
+function circle(x, y, r, color) {
+  ink.beginPath();
+  ink.arc(x, y, r, 0, 2 * Math.PI);
+  ink.fillStyle = color;
+  ink.fill();
+}
+function disc(x, y, side) {
+  circle(x, y + 2, 16, "#0e372e");
+  circle(x, y, 16, side === black ? "#080e13" : "#d2ceb8");
+  circle(x, y - 1, 15, side === black ? "#1b2228" : "#fff9e5");
+  circle(x - 5, y - 6, 4, side === black ? "#303a40" : "#ffffff");
+}
+function draw() {
+  box(0, 32, 640, 368, "#102823");
+  box(32, 48, 336, 336, "#b89e61");
+  box(34, 50, 332, 332, "#0f423a");
+  for (let i = 0; i < 64; i++) {
+    const row = Math.floor(i / 8), col = i % 8;
+    const x = 40 + 40 * col, y = 56 + 40 * row;
+    box(x, y, 39, 39, (row + col) % 2 ? "#309674" : "#2c8f70");
+    if (cells[i]) disc(x + 20, y + 20, cells[i]);
+    if (started && !finished && turn === black && captures(i, black).length) {
+      circle(x + 20, y + 20, 4, "#f6df89");
+    }
+    if (last === i) circle(x + 20, y + 20, 3, "#ef895b");
+  }
+  label("Jade Turn", 398, 101, "bold 43px Georgia, serif");
+  box(400, 120, 204, 1, "#b89e61");
+  const yours = cells.filter(side => side === black).length;
+  const theirs = cells.filter(side => side === white).length;
+  for (const [side, name, total, y] of [[black, "You", yours, 160], [white, "Computer", theirs, 207]]) {
+    disc(418, y, side);
+    label(name, 446, y + 6, "17px sans-serif");
+    label(total, 574, y + 7, "bold 21px sans-serif");
+  }
+  box(400, 246, 204, 46, "#f6df89");
+  let status = "Space to begin";
+  if (started) status = turn === black ? "Your move" : "White to play";
+  if (finished) status = yours > theirs ? "You win" : yours < theirs ? "White wins" : "Draw";
+  ink.textAlign = "center";
+  label(status, 502, 276, "bold 19px sans-serif", "#102823");
+  ink.textAlign = "left";
+  label(started ? "Gold dots show legal moves." : "You play black and go first.", 400, 327, "15px sans-serif");
+  label("Finish with more discs.", 400, 350, "15px sans-serif");
+  box(0, 0, 640, 32, "#102823");
+  box(16, 8, 16, 16, started ? "#fafafa" : "#454545");
+  for (let i = 0; i < 8; i++) box(200 + i * 32, 8, 16, 16, points > i ? "#fafafa" : "#454545");
+}
+
+function tick(now) {
+  clock = now;
+  if (!finished && turn === white && clock >= replyAt) {
+    const choices = moves(white);
+    choices.sort((a, b) => captures(b, white).length - captures(a, white).length);
+    place(choices[0]);
+  }
+  draw();
+  requestAnimationFrame(tick);
+}
+draw();
+requestAnimationFrame(tick);
+</script>
