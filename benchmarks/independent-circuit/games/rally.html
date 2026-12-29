@@ -1,0 +1,160 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Breakwater Rally</title>
+<style>
+  body { margin: 0; background: #102b36 }
+  canvas { display: block }
+</style>
+<canvas width="640" height="400"></canvas>
+<script>
+(() => {
+  const ctx = document.querySelector('canvas').getContext('2d');
+  const held = new Set();
+  const trail = [];
+  const paddle = { y: 202, half: 43 };
+  const ball = { x: 498, y: 258, vx: -16, vy: -5 };
+  const top = 68, bottom = 336, left = 66, right = 598;
+  let returns = 0;
+  let tap = 0;
+  let flash = 0;
+
+  addEventListener('keydown', event => {
+    if (event.key !== 'ArrowUp' && event.key !== 'ArrowDown') return;
+    event.preventDefault();
+    if (event.repeat) return;
+    held.add(event.key);
+    tap = event.key === 'ArrowUp' ? -1 : 1;
+  });
+  addEventListener('keyup', event => held.delete(event.key));
+  addEventListener('blur', () => {
+    held.clear();
+    tap = 0;
+  });
+
+  function serve() {
+    // A serve always crosses the far half of the receiver's court.
+    const high = paddle.y >= 202;
+    ball.x = 498;
+    ball.y = high ? 258 : 146;
+    ball.vx = -16;
+    ball.vy = high ? -5 : 5;
+    trail.length = 0;
+  }
+
+  function rebound() {
+    returns++;
+    flash = 6;
+    ball.vx = 19;
+    // In 56 ticks the ball visits one rail and the far wall. Aim the
+    // incoming bounce outside the reach of the current paddle position.
+    const high = paddle.y >= 202;
+    const target = high ? 95 + Math.random() * 40 : 269 + Math.random() * 40;
+    const rail = high ? top : bottom;
+    ball.vy = (2 * rail - target - ball.y) / 56;
+  }
+
+  function step() {
+    const direction = tap || Number(held.has('ArrowDown')) - Number(held.has('ArrowUp'));
+    tap = 0;
+    paddle.y = Math.max(101, Math.min(303, paddle.y + 10 * direction));
+    if (flash > 0) flash--;
+    trail.unshift({ x: ball.x, y: ball.y });
+    if (trail.length > 5) trail.pop();
+    ball.x += ball.vx;
+    ball.y += ball.vy;
+    if (ball.y < top || ball.y > bottom) {
+      const rail = ball.y < top ? top : bottom;
+      ball.y = 2 * rail - ball.y;
+      ball.vy *= -1;
+    }
+    if (ball.x === right) ball.vx *= -1;
+    if (ball.x === left && Math.abs(ball.y - paddle.y) <= paddle.half + 7) rebound();
+    if (ball.x < -10) serve();
+  }
+
+  function disk(x, y, radius, color) {
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.arc(x, y, radius, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  function rect(x, y, w, h, color, radius = 0) {
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.roundRect(x, y, w, h, radius);
+    ctx.fill();
+  }
+
+  const floor = ctx.createLinearGradient(0, 58, 0, 346);
+  floor.addColorStop(0, '#126477');
+  floor.addColorStop(1, '#0c495e');
+
+  function drawCourt() {
+    rect(0, 32, 640, 368, '#102b36');
+    rect(20, 54, 592, 296, '#a0e2d7', 6);
+    rect(20, 58, 588, 288, floor);
+    rect(20, 58, 6, 288, '#138898');
+    rect(20, 58, 588, 32, '#06233742');
+    rect(20, 314, 588, 32, '#06233742');
+    for (const y of [90, 313]) rect(20, y, 588, 2, '#74c4c583');
+    for (const x of [159, 479]) rect(x, 90, 2, 224, '#74c4c583');
+    rect(160, 201, 320, 2, '#74c4c583');
+    rect(316, 56, 8, 292, '#0c4056');
+    for (let y = 59; y < 346; y += 12) rect(318, y, 4, 8, '#a0e2d7', 1);
+    for (let y = 62; y < 346; y += 24) rect(611, y, 8, 17, '#6aa5a3', 2);
+    rect(608, 56, 5, 292, '#d6f7e9', 2);
+    for (const y of [54, 350]) disk(320, y, 6, '#d6f7e9');
+    rect(6, paddle.y - 14, 5, 28, '#ffc64e', 2);
+    rect(44, paddle.y - 39, 15, 86, '#0b243b70', 6);
+    rect(40, paddle.y - 43, 16, 86, flash ? '#ffffff' : '#ffbd38', 6);
+    rect(42, paddle.y - 40, 4, 80, '#fff0a6', 2);
+    for (const dy of [-6, 0, 6]) rect(48, paddle.y + dy, 6, 2, '#b56622');
+    for (let i = trail.length - 1; i >= 0; i--) {
+      disk(trail[i].x, trail[i].y, 6 - i, '#ff986d85');
+    }
+    disk(ball.x + 2, ball.y + 4, 10, '#041f3880');
+    disk(ball.x, ball.y, 10, '#fff5e8');
+    disk(ball.x, ball.y, 8, '#ff5946');
+    disk(ball.x - 2, ball.y - 3, 2.5, '#ffb99a');
+  }
+
+  function draw() {
+    drawCourt();
+    ctx.textBaseline = 'middle';
+    ctx.textAlign = 'center';
+    ctx.font = 'bold 18px sans-serif';
+    for (const [x, label] of [[36, '↑'], [70, '↓']]) {
+      rect(x - 14, 362, 28, 27, '#245161', 5);
+      ctx.fillStyle = '#ffe398';
+      ctx.fillText(label, x, 375);
+    }
+    ctx.font = 'bold 15px sans-serif';
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#dbf3ed';
+    ctx.fillText(returns === 8 ? 'Rally complete' : 'Move the paddle', 96, 376);
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#a0e2d7';
+    ctx.fillText(returns + ' / 8  RETURNS', 615, 376);
+    rect(0, 0, 640, 32, '#10171f');
+    for (let i = 0; i < 8; i++) {
+      disk(208 + i * 32, 16, 9, i < returns ? '#ffffff' : '#41474e');
+    }
+  }
+
+  let previous;
+  let elapsed = 0;
+  function animate(now) {
+    elapsed += now - (previous ?? now);
+    previous = now;
+    while (elapsed >= 50 && returns < 8) {
+      step();
+      elapsed -= 50;
+    }
+    draw();
+    if (returns < 8) requestAnimationFrame(animate);
+  }
+  draw();
+  requestAnimationFrame(animate);
+})();
+</script>

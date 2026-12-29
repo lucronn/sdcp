@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Aurora Range</title>
+<style>
+  body { margin: 0; overflow: hidden; background: #111925; }
+  canvas { display: block; cursor: crosshair; touch-action: none; }
+</style>
+<canvas width="640" height="400"></canvas>
+<script>
+(() => {
+  const canvas = document.querySelector("canvas");
+  const ctx = canvas.getContext("2d");
+  const scenery = document.createElement("canvas");
+  scenery.width = canvas.width;
+  scenery.height = canvas.height;
+  const sky = scenery.getContext("2d");
+
+  function polygon(color, points) {
+    sky.beginPath();
+    for (const [x, y] of points) sky.lineTo(x, y);
+    sky.fillStyle = color;
+    sky.fill();
+  }
+
+  function paintRange() {
+    const dusk = sky.createLinearGradient(0, 32, 0, 360);
+    dusk.addColorStop(0, "#172444");
+    dusk.addColorStop(0.46, "#226381");
+    dusk.addColorStop(0.8, "#9edfd7");
+    dusk.addColorStop(1, "#ded7ef");
+    sky.fillStyle = dusk;
+    sky.fillRect(0, 0, 640, 400);
+    for (let i = 0; i < 80; i++) {
+      sky.fillStyle = i % 5 ? "#aad2ee80" : "#edfaff";
+      sky.fillRect(i * 197 % 640, 38 + i * i * 17 % 155, 2, 2);
+    }
+    const lights = sky.createLinearGradient(0, 36, 0, 190);
+    lights.addColorStop(0, "#62f7da00");
+    lights.addColorStop(1, "#62f7da85");
+    for (const offset of [0, 26]) {
+      sky.beginPath();
+      sky.moveTo(0, 116 + offset);
+      sky.bezierCurveTo(210, 224 + offset, 396, 14 + offset, 640, 106 + offset);
+      sky.lineTo(640, 32);
+      sky.lineTo(0, 32);
+      sky.fillStyle = lights;
+      sky.fill();
+    }
+    for (const [x, y, w] of [[52, 190, 154], [318, 204, 136], [541, 143, 205], [190, 155, 200]]) {
+      polygon("#536d99", [[x-w, 358], [x, y], [x+w, 358]]);
+      polygon("#364e78", [[x, y], [x+w, 358], [x+w/4, 358]]);
+      const half = (y + 358) / 2;
+      polygon("#c9e5f5", [[x-w/2, half], [x, y], [x+w/2, half],
+        [x+w/5, half-28], [x+w/9, half-13], [x, half-40], [x-w/5, half-19]]);
+    }
+    for (let row = 0; row < 2; row++) {
+      const color = row ? "#15283f" : "#253e60";
+      for (let x = -12; x < 668; x += 24) {
+        const y = 260 + row * 43 + Math.sin(x / 67 + row) * 24 + (x * 19 % 31);
+        for (let j = 0; j < 4; j++) {
+          const w = 13 + j * 4;
+          const top = y + j * 18;
+          polygon(color, [[x-w, top+46], [x, top], [x+w, top+46]]);
+        }
+        sky.fillStyle = color;
+        sky.fillRect(x-13, y+96, 26, 110);
+      }
+    }
+    for (const y of [108, 218, 328]) {
+      sky.fillStyle = "#101a30";
+      sky.fillRect(0, y-49, 640, 6);
+      sky.fillStyle = "#9fb8d7";
+      sky.fillRect(0, y-49, 640, 2);
+    }
+  }
+
+  function disk(x, y, radius, color) {
+    ctx.beginPath();
+    ctx.arc(x, y, radius, 0, Math.PI * 2);
+    ctx.fillStyle = color;
+    ctx.fill();
+  }
+
+  function drawPlate(x, y, gold) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.fillStyle = "#141e35";
+    ctx.fillRect(-6, -46, 12, 20);
+    disk(0, -46, 9, "#141e35");
+    disk(0, -46, 4, "#a2b8d3");
+    disk(0, 3, 39, "#0f172b");
+    disk(0, 0, 38, "#152138");
+    disk(0, 0, 35, gold ? "#fff3af" : "#ffb3a6");
+    disk(0, 0, 32, gold ? "#ffbd18" : "#ed425e");
+    if (gold && tick < lockedUntil) {
+      ctx.strokeStyle = ctx.fillStyle = "#542641";
+      ctx.lineWidth = 6;
+      ctx.beginPath();
+      ctx.arc(0, -5, 10, Math.PI, 2 * Math.PI);
+      ctx.stroke();
+      ctx.fillRect(-16, -6, 32, 23);
+    } else if (gold) {
+      disk(0, 0, 23, "#67351e");
+      disk(0, 0, 17, "#ffda38");
+      disk(0, 0, 8, "#fffdea");
+    } else {
+      ctx.strokeStyle = "#661938";
+      ctx.lineWidth = 10;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(-13, -13);
+      ctx.lineTo(13, 13);
+      ctx.moveTo(13, -13);
+      ctx.lineTo(-13, 13);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  let tick = 0;
+  let hits = 0;
+  let goldLane = 0;
+  let lockedUntil = 0;
+  let burst;
+
+  function plateX(lane) {
+    const start = [62, 660, 234][lane];
+    const speed = [4, 5, 3][lane];
+    const travel = (start + tick * speed) % 1056;
+    return 584 - Math.abs(travel - 528);
+  }
+
+  function render() {
+    ctx.drawImage(scenery, 0, 0);
+    for (let lane = 0; lane < 3; lane++) {
+      drawPlate(plateX(lane), 108 + 110 * lane, lane === goldLane);
+    }
+    if (burst && tick - burst.tick < 8) {
+      const age = tick - burst.tick;
+      for (let i = 0; i < 12; i++) {
+        const angle = i * Math.PI / 6;
+        const r = 46 + 4 * age;
+        disk(burst.x + r * Math.cos(angle), burst.y + r * Math.sin(angle),
+          4 - age / 2, i % 2 ? "#ffdf44" : "#ffffff");
+      }
+    }
+    ctx.fillStyle = "#111925";
+    ctx.fillRect(0, 0, 640, 32);
+    for (let i = 0; i < 8; i++) {
+      disk(208 + i * 32, 16, 9, i < hits ? "#ffffff" : "#41474e");
+    }
+  }
+
+  canvas.addEventListener("pointerdown", event => {
+    if (event.button !== 0 || hits === 8 || tick < lockedUntil) return;
+    for (let lane = 0; lane < 3; lane++) {
+      const x = plateX(lane);
+      const y = 108 + 110 * lane;
+      if (Math.hypot(event.offsetX - x, event.offsetY - y) > 38) continue;
+      if (lane === goldLane) {
+        hits++;
+        burst = {x, y, tick};
+        if (hits < 8) goldLane = (lane + 1 + Math.floor(Math.random() * 2)) % 3;
+      } else {
+        lockedUntil = tick + 16;
+      }
+      render();
+      break;
+    }
+  });
+
+  let startTime;
+  function advance(now) {
+    if (hits === 8) return;
+    startTime ??= now;
+    const nextTick = Math.floor((now - startTime) / 50);
+    if (nextTick !== tick) {
+      tick = nextTick;
+      render();
+    }
+    requestAnimationFrame(advance);
+  }
+  paintRange();
+  render();
+  requestAnimationFrame(advance);
+})();
+</script>
+</html>

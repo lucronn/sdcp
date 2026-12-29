@@ -1,0 +1,191 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Jewel Trays</title>
+<style>
+  body { margin: 0; background: #241633; }
+  canvas { display: block; cursor: pointer; user-select: none; }
+</style>
+<canvas width="640" height="400"></canvas>
+<script>
+(() => {
+  "use strict";
+  const canvas = document.querySelector("canvas");
+  const ctx = canvas.getContext("2d");
+  const trays = [
+    ["00102341", "24314230", "13024002", "31132412", "04201334"],
+    ["20231043", "02124031", "21340420", "40413132", "03324214"],
+    ["24312014", "33201302", "12032300", "00344031", "34120034"],
+    ["04032124", "41200213", "12043002", "20131431", "21404314"],
+    ["42310201", "31402041", "23041034", "43120214", "04034140"],
+    ["12143120", "30310204", "44021343", "02443024", "21004310"],
+    ["24201341", "02421002", "42432130", "10202423", "01134110"],
+    ["32101203", "23012142", "30422431", "43204322", "10431103"]
+  ];
+  const columns = 8;
+  const pitch = 60;
+  const left = 80;
+  const top = 48;
+  const prompt = "Swap neighbors to line up 3 or more identical jewels";
+  let message = prompt;
+  let score = 0;
+  let jewels = trays[0].join("").split("");
+  let selected = -1;
+  let pressed = -1;
+  let dragged = false;
+
+  const cuts = [
+    ["#ff99a5", "#fc3e62", "#ac173f", "M0 -23 L22 -1 L0 23 L-22 -1 Z"],
+    ["#fffbb1", "#ffbe2e", "#d6650f", "M0 -22 L7 -9 L22 -7 L11 4 L14 20 L0 12 L-14 20 L-11 4 L-22 -7 L-7 -9 Z"],
+    ["#a0ffd4", "#22dd94", "#008160", "M-11 -19 H11 L22 0 L11 19 H-11 L-22 0 Z"],
+    ["#adf8ff", "#2cb9ff", "#2452c1", "M0 -23 C7 -15 19 -4 19 4 A19 18 0 1 1 -19 4 C-19 -4 -7 -15 0 -23 Z"],
+    ["#f8b1ff", "#c06bfd", "#7e2ad7", "M-18 -10 Q-18 -18 -10 -18 H10 Q18 -18 18 -10 V10 Q18 18 10 18 H-10 Q-18 18 -18 10 Z"]
+  ].map(([light, middle, dark, path]) => ({ light, middle, dark, shape: new Path2D(path) }));
+  const sparkle = new Path2D("M0 -10 Q1 -1 8 0 Q1 1 0 10 Q-1 1 -8 0 Q-1 -1 0 -10 Z");
+
+  function panel(x, y, width, height, radius, color) {
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.roundRect(x, y, width, height, radius);
+    ctx.fill();
+  }
+
+  function drawJewel(index, cut) {
+    const x = left + (index % columns) * pitch;
+    const y = top + Math.floor(index / columns) * pitch;
+    const active = selected === index || pressed === index;
+    panel(x + 1, y + 1, 58, 58, 11, active ? "#ffed97" : "#584069");
+    panel(x + 3, y + 3, 54, 53, 10, active ? "#8c526b" : "#271935");
+    ctx.save();
+    ctx.translate(x + 30, y + 31);
+    ctx.fillStyle = cut.dark;
+    ctx.fill(cut.shape);
+    ctx.translate(0, -4);
+    const surface = ctx.createLinearGradient(-6, -18, 6, 19);
+    surface.addColorStop(0, cut.light);
+    surface.addColorStop(0.47, cut.middle);
+    surface.addColorStop(1, cut.dark);
+    ctx.fillStyle = surface;
+    ctx.fill(cut.shape);
+    ctx.lineJoin = "round";
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = cut.light;
+    ctx.stroke(cut.shape);
+    ctx.clip(cut.shape);
+    ctx.fillStyle = "#ffffff38";
+    ctx.beginPath();
+    ctx.moveTo(-22, 7);
+    ctx.lineTo(20, -12);
+    ctx.lineTo(-16, -25);
+    ctx.fill();
+    ctx.translate(-6, -6);
+    ctx.scale(0.65, 0.65);
+    ctx.fillStyle = "white";
+    ctx.fill(sparkle);
+    ctx.restore();
+  }
+
+  function paint() {
+    const velvet = ctx.createRadialGradient(320, 195, 100, 320, 195, 370);
+    velvet.addColorStop(0, "#673873");
+    velvet.addColorStop(1, "#23142f");
+    ctx.fillStyle = velvet;
+    ctx.fillRect(0, 32, 640, 368);
+    for (const x of [34, 606]) {
+      panel(x - 1, 82, 2, 232, 1, "#985e76");
+      for (const y of [82, 198, 314]) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.fillStyle = "#ffd98b";
+        ctx.fill(sparkle);
+        ctx.restore();
+      }
+    }
+    panel(73, 41, 494, 317, 18, "#a9634f");
+    panel(73, 41, 494, 314, 18, "#f6c875");
+    panel(76, 44, 488, 308, 15, "#1c132c");
+    jewels.forEach((kind, index) => drawJewel(index, cuts[kind]));
+    ctx.fillStyle = "#fff1d7";
+    ctx.textAlign = "center";
+    ctx.font = "bold 17px sans-serif";
+    ctx.fillText(message, 320, 385);
+
+    ctx.fillStyle = "#101419";
+    ctx.fillRect(0, 0, 640, 32);
+    for (let i = 0; i < 8; i++) {
+      ctx.fillStyle = i < score ? "#ffffff" : "#41474e";
+      ctx.beginPath();
+      ctx.arc(208 + i * 32, 16, 9, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  function neighbors(a, b) {
+    const dx = Math.abs(a % columns - b % columns);
+    const dy = Math.abs(Math.floor(a / columns) - Math.floor(b / columns));
+    return dx + dy === 1;
+  }
+
+  function hasLine() {
+    return jewels.some((gem, i) => {
+      const across = i % columns < columns - 2 && gem === jewels[i + 1] && gem === jewels[i + 2];
+      const down = gem === jewels[i + columns] && gem === jewels[i + 2 * columns];
+      return across || down;
+    });
+  }
+
+  function swap(a, b) {
+    selected = -1;
+    if (!neighbors(a, b)) {
+      message = "Use two jewels that share an edge";
+      return;
+    }
+    [jewels[a], jewels[b]] = [jewels[b], jewels[a]];
+    if (!hasLine()) {
+      [jewels[a], jewels[b]] = [jewels[b], jewels[a]];
+      message = "No line yet. Try a different pair";
+      return;
+    }
+    score++;
+    if (score < trays.length) {
+      jewels = trays[score].join("").split("");
+      message = prompt;
+    } else {
+      message = "All eight trays complete!";
+    }
+  }
+
+  function cell(event) {
+    const x = Math.floor((event.clientX - left) / pitch);
+    const y = Math.floor((event.clientY - top) / pitch);
+    if (x < 0 || x >= columns || y < 0 || y >= jewels.length / columns) return -1;
+    return y * columns + x;
+  }
+
+  canvas.addEventListener("mousedown", event => {
+    if (score === trays.length || event.button !== 0) return;
+    dragged = false;
+    pressed = cell(event);
+    paint();
+  });
+  window.addEventListener("mouseup", event => {
+    if (pressed < 0 || event.button !== 0) return;
+    const end = cell(event);
+    dragged = end !== pressed;
+    if (dragged && end >= 0) swap(pressed, end);
+    pressed = -1;
+    paint();
+  });
+  canvas.addEventListener("click", event => {
+    if (dragged || score === trays.length) return;
+    const index = cell(event);
+    if (selected < 0 || index < 0 || selected === index) {
+      selected = selected === index ? -1 : index;
+      message = selected < 0 ? prompt : "Choose a jewel next to the highlighted one";
+    } else {
+      swap(selected, index);
+    }
+    paint();
+  });
+  paint();
+})();
+</script>

@@ -2,6 +2,18 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Two players, 894 identical decisions
+
+I froze both versions of SDCP and had three coding agents write six games. The player I submitted to Kaggle and the newer one each solved three warehouse puzzles. They spent the other five games watching.
+
+I checked all **894 decisions** side by side. They agreed on every one. A fairly expensive way to get a second opinion.
+
+The newer player ran its mouse code in two games that use arrow keys. Its slowest reply across all six took **32.2 ms**. It had 200 ms. I need to get it to pick the right controls.
+
+This was one local attempt per game. My Kaggle score is **0.164**.
+
+[Watch the comparison](media/practice-demos/independent-circuit/circuit.mp4) · [What went wrong](benchmarks/independent-circuit/README.md) · [Scores](benchmarks/independent-circuit/results.json) · [Opening checks](benchmarks/independent-circuit/controls.json) · [Test settings](benchmarks/independent-circuit/registration.json) · [Ranked replay](benchmarks/independent-circuit/ranked-replay.json) · [Practice replay](benchmarks/independent-circuit/practice-replay.json) · [Issue #387](https://github.com/lucronn/sdcp/issues/387)
+
 ## I taught it to understand me
 
 I changed how SDCP works out what to drag, where to drop it and what to avoid. In two 30-second games, it made **8 drops and 14 hits**. The previous player stayed on both start screens.

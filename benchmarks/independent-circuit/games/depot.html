@@ -1,0 +1,256 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Night Shift Freight</title>
+<style>
+  body { margin: 0; background: #0b1823; }
+  canvas { display: block; }
+</style>
+<canvas width="640" height="400"></canvas>
+<script>
+(() => {
+  "use strict";
+  const ctx = document.querySelector("canvas").getContext("2d");
+  const bays = [
+    [
+      "############",
+      "#...##.....#",
+      "#........#.#",
+      "#..@$.o....#",
+      "#.#.....#..#",
+      "#...##.....#",
+      "############"
+    ],
+    [
+      "############",
+      "#..#...o...#",
+      "#......$...#",
+      "#..#.#.....#",
+      "#..#...@.#.#",
+      "#....#...#.#",
+      "############"
+    ],
+    [
+      "############",
+      "#..........#",
+      "#.#..#..#..#",
+      "#.o..$..@..#",
+      "#...##.##..#",
+      "#..........#",
+      "############"
+    ],
+    [
+      "############",
+      "#...#......#",
+      "#.@.$..#...#",
+      "#.#....#...#",
+      "#..##.o..#.#",
+      "#..........#",
+      "############"
+    ],
+    [
+      "############",
+      "#..........#",
+      "#..#.o...###",
+      "#....#.$...#",
+      "#.##.....@.#",
+      "#....#.....#",
+      "############"
+    ],
+    [
+      "############",
+      "#.#........#",
+      "#...o......#",
+      "#.##...$...#",
+      "#....#..#..#",
+      "#.@..#.....#",
+      "############"
+    ],
+    [
+      "############",
+      "#.....#..@.#",
+      "#..........#",
+      "#.o#..$..#.#",
+      "#...#..#...#",
+      "#..........#",
+      "############"
+    ],
+    [
+      "############",
+      "#...#......#",
+      "#...#..$...#",
+      "#.@....##..#",
+      "#.##.#.....#",
+      "#..o....#..#",
+      "############"
+    ]
+  ];
+  const width = 12;
+  const tile = 44;
+  const steps = new Map([
+    ["ArrowLeft", -1], ["ArrowRight", 1],
+    ["ArrowUp", -width], ["ArrowDown", width]
+  ]);
+  let score = 0;
+  let floor, worker, crate, pad;
+
+  function loadBay() {
+    floor = bays[score].join("");
+    worker = floor.indexOf("@");
+    crate = floor.indexOf("$");
+    pad = floor.indexOf("o");
+  }
+
+  function move(step) {
+    const next = worker + step;
+    if (floor[next] === "#") return;
+    if (next === crate) {
+      const beyond = crate + step;
+      if (floor[beyond] === "#") return;
+      crate = beyond;
+    }
+    worker = next;
+    if (crate === pad) {
+      score++;
+      if (score < bays.length) loadBay();
+    }
+  }
+
+  function box(x, y, w, h, color, radius = 0) {
+    ctx.fillStyle = color;
+    if (radius === 0) {
+      ctx.fillRect(x, y, w, h);
+      return;
+    }
+    ctx.beginPath();
+    ctx.roundRect(x, y, w, h, radius);
+    ctx.fill();
+  }
+
+  function wall() {
+    box(1, 1, 42, 42, "#162838", 5);
+    box(1, 1, 42, 35, "#5e7c94", 5);
+    box(2, 4, 40, 34, "#385268", 4);
+    box(6, 8, 32, 25, "#2d4457", 3);
+    for (const x of [9, 32]) {
+      for (const y of [11, 26]) box(x, y, 3, 3, "#658297");
+    }
+  }
+
+  function target() {
+    box(1, 1, 42, 42, "#104e45", 5);
+    for (let i = 0; i < 4; i++) {
+      ctx.save();
+      ctx.translate(22, 22);
+      ctx.rotate(i * Math.PI / 2);
+      box(-20, -20, 14, 4, "#80ffc2");
+      box(-20, -20, 4, 14, "#80ffc2");
+      ctx.restore();
+    }
+    ctx.beginPath();
+    ctx.arc(22, 22, 10, 0, Math.PI * 2);
+    ctx.strokeStyle = "#62ff9a";
+    ctx.lineWidth = 4;
+    ctx.stroke();
+    box(19, 19, 6, 6, "#62ff9a", 3);
+  }
+
+  function cargo() {
+    box(3, 4, 38, 39, "#612d17", 4);
+    box(3, 2, 38, 36, "#ffbd56", 4);
+    box(7, 6, 30, 28, "#c46c27", 2);
+    for (const x of [14, 21, 28]) box(x, 6, 2, 28, "#934319");
+    ctx.beginPath();
+    ctx.moveTo(6, 5);
+    ctx.lineTo(38, 35);
+    ctx.moveTo(38, 5);
+    ctx.lineTo(6, 35);
+    ctx.lineWidth = 5;
+    ctx.strokeStyle = "#ffce73";
+    ctx.stroke();
+    box(6, 2, 32, 2, "#ffebad");
+    for (const x of [5, 36]) {
+      for (const y of [4, 33]) box(x, y, 3, 3, "#94491c");
+    }
+  }
+
+  function robot() {
+    box(6, 32, 32, 10, "#0c111b", 5);
+    for (const x of [4, 32]) {
+      box(x, 18, 8, 21, "#080f17", 3);
+      for (const y of [21, 27, 33]) box(x, y, 8, 3, "#568eab");
+    }
+    box(10, 15, 24, 25, "#178cc7", 6);
+    box(14, 32, 16, 4, "#74eeff", 2);
+    box(18, 2, 8, 9, "#ff6d4f", 4);
+    box(19, 2, 6, 3, "#ffdb9e", 1);
+    box(7, 8, 30, 23, "#b2d7ec", 8);
+    box(7, 7, 30, 21, "#f7ffff", 8);
+    box(10, 12, 24, 13, "#082e50", 6);
+    for (const x of [15, 25]) box(x, 15, 4, 7, "#65f6ff", 2);
+  }
+
+  function paint() {
+    box(0, 32, 640, 368, "#0b1823");
+    for (const x of [23, 607]) {
+      box(x, 49, 10, 302, "#223342");
+      for (let y = 55; y < 350; y += 16) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.transform(1, -0.5, 0, 1, 0, 0);
+        box(0, 0, 10, 8, "#dca454");
+        ctx.restore();
+      }
+    }
+    box(52, 42, 536, 316, "#182c3c", 7);
+    for (let index = 0; index < floor.length; index++) {
+      const x = index % width;
+      const y = Math.floor(index / width);
+      ctx.save();
+      ctx.translate(56 + x * tile, 46 + y * tile);
+      if (floor[index] === "#") {
+        wall();
+      } else {
+        box(1, 1, 43, 43, (x + y) % 2 ? "#263949" : "#293e4e");
+        box(21, 21, 3, 3, "#415668");
+        if (index === pad) target();
+        if (index === crate) cargo();
+        if (index === worker) robot();
+      }
+      ctx.restore();
+    }
+    ctx.textAlign = "center";
+    if (score < bays.length) {
+      ctx.font = "bold 14px monospace";
+      ctx.fillStyle = "#8de5ff";
+      ctx.fillText("ARROWS  Move", 94, 385);
+      ctx.fillText("R  Restart", 547, 385);
+    }
+    ctx.fillStyle = "#f3fbff";
+    ctx.font = "bold 16px sans-serif";
+    ctx.fillText(score === bays.length ? "All eight crates delivered!" : "Push the crate onto the green pad", 320, 385);
+
+    box(0, 0, 640, 32, "#101419");
+    for (let i = 0; i < 8; i++) {
+      ctx.fillStyle = i < score ? "#ffffff" : "#41474e";
+      ctx.beginPath();
+      ctx.arc(208 + i * 32, 16, 9, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  window.addEventListener("keydown", event => {
+    if (score === bays.length || event.repeat) return;
+    if (event.key === "r" || event.key === "R") {
+      loadBay();
+    } else if (steps.has(event.key)) {
+      move(steps.get(event.key));
+    } else {
+      return;
+    }
+    event.preventDefault();
+    paint();
+  });
+  loadBay();
+  paint();
+})();
+</script>

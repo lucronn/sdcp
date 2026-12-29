@@ -1,0 +1,179 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Parcel Dash</title>
+<style>
+  body { margin: 0; background: #212131 }
+  canvas { display: block }
+</style>
+<canvas width="640" height="400"></canvas>
+<script>
+(() => {
+  const ctx = document.querySelector('canvas').getContext('2d');
+  // Traffic runs from the loading bay at the bottom toward the finish rows.
+  const lanes = [
+    { start: 150, speed:  4, gap: 318, length: 56, paint: '#ff8359' },
+    { start: 463, speed: -5, gap: 266, length: 52, paint: '#a98afd' },
+    { start: 193, speed:  6, gap: 330, length: 66, paint: '#ffbf51' },
+    { start: 310, speed: -3, gap: 252, length: 78, paint: '#f26884' },
+    { start: 138, speed:  4, gap: 288, length: 56, paint: '#ffbf51' },
+    { start: 630, speed: -5, gap: 320, length: 60, paint: '#ff8359' },
+    { start: 170, speed:  6, gap: 296, length: 54, paint: '#a98afd' }
+  ];
+  const directions = new Map([
+    ['ArrowUp', [0, 1]], ['ArrowDown', [0, -1]],
+    ['ArrowLeft', [-40, 0]], ['ArrowRight', [40, 0]]
+  ]);
+  const robot = { x: 320, row: 0 };
+  const moves = [];
+  let best = 0;
+  let tick = 0;
+  let crash;
+
+  addEventListener('keydown', event => {
+    if (!directions.has(event.key)) return;
+    event.preventDefault();
+    if (!event.repeat) moves.push(directions.get(event.key));
+  });
+
+  function rowY(row) {
+    return 376 - row * 40;
+  }
+
+  function firstCar(lane) {
+    const offset = lane.start + lane.speed * tick;
+    return (offset % lane.gap + lane.gap) % lane.gap - lane.gap;
+  }
+
+  function step() {
+    tick++;
+    if (moves.length) {
+      const [dx, dy] = moves.shift();
+      robot.x = Math.max(40, Math.min(600, robot.x + dx));
+      robot.row = Math.max(0, Math.min(8, robot.row + dy));
+    }
+    const lane = lanes[robot.row - 1];
+    if (lane) {
+      for (let x = firstCar(lane); x < 680; x += lane.gap) {
+        if (Math.abs(x - robot.x) < lane.length / 2 + 12) {
+          crash = { x: robot.x, y: rowY(robot.row), tick };
+          robot.row = 0;
+          robot.x = 320;
+          moves.length = 0;
+          return;
+        }
+      }
+    }
+    best = Math.max(best, robot.row);
+  }
+
+  function box(x, y, w, h, color, radius = 0) {
+    ctx.fillStyle = color;
+    if (!radius) {
+      ctx.fillRect(x, y, w, h);
+      return;
+    }
+    ctx.beginPath();
+    ctx.roundRect(x, y, w, h, radius);
+    ctx.fill();
+  }
+
+  function circle(x, y, radius, color) {
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.arc(x, y, radius, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  function truck(x, y, lane) {
+    ctx.save();
+    ctx.translate(x, y);
+    if (lane.speed < 0) ctx.scale(-1, 1);
+    const r = lane.length / 2;
+    box(-r, -10, lane.length, 26, '#11112399', 7);
+    for (const side of [-1, 1]) {
+      box(-r + 7, side * 13 - 2, 10, 4, '#121327', 2);
+      box(r - 17, side * 13 - 2, 10, 4, '#121327', 2);
+    }
+    box(-r, -13, lane.length, 26, lane.paint, 6);
+    box(-r + 5, -11, lane.length - 12, 2, '#ffffff55', 1);
+    box(-r + 4, -8, lane.length - 30, 16, '#39163940', 3);
+    box(r - 23, -10, 14, 20, '#242943', 4);
+    box(r - 20, -8, 9, 6, '#5a6688', 2);
+    for (const dy of [-7, 7]) {
+      box(r - 4, dy - 3, 4, 6, '#fff6b9', 2);
+      box(-r, dy - 3, 4, 6, '#b22b43', 1);
+    }
+    ctx.restore();
+  }
+
+  function courier(x, y) {
+    ctx.save();
+    ctx.translate(x, y);
+    circle(0, 1, 18, '#142432');
+    box(-14, -6, 28, 14, '#64f9d0', 5);
+    box(-9, 8, 7, 7, '#88e9d2', 2);
+    box(2, 8, 7, 7, '#88e9d2', 2);
+    box(-11, -12, 22, 23, '#ffffff', 6);
+    box(-9, -9, 18, 12, '#122738', 4);
+    for (const dx of [-5, 3]) box(dx, -6, 3, 6, '#63ffcc', 1);
+    box(-6, 5, 12, 4, '#13bea5', 2);
+    box(-1, -16, 2, 5, '#ffffff');
+    circle(0, -16, 3, '#63ffcc');
+    ctx.restore();
+  }
+
+  function draw() {
+    box(0, 32, 640, 368, '#282939');
+    box(0, 32, 640, 44, '#13635d');
+    for (let i = 0; i < 40; i++) {
+      box(i * 16, 38 + 16 * (i % 2), 16, 16, '#88edc4');
+    }
+    box(0, 72, 640, 4, '#bedbc6');
+    box(0, 356, 640, 44, '#177a74');
+    box(0, 356, 640, 4, '#bedbc6');
+    for (let i = 0; i < lanes.length; i++) {
+      const lane = lanes[i];
+      const y = rowY(i + 1);
+      if (i % 2 === 0) box(0, y - 20, 640, 40, '#313246');
+      if (i > 0) {
+        for (let x = 0; x < 640; x += 40) box(x + 6, y + 19, 24, 2, '#76758a');
+      }
+      for (let x = firstCar(lane); x < 680; x += lane.gap) truck(x, y, lane);
+    }
+    if (crash && tick - crash.tick < 8) {
+      ctx.beginPath();
+      ctx.arc(crash.x, crash.y, 9 + 3 * (tick - crash.tick), 0, 2 * Math.PI);
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = '#ff685d';
+      ctx.stroke();
+    }
+    ctx.fillStyle = '#d0fff2';
+    ctx.font = 'bold 15px sans-serif';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(best === 8 ? 'Parcel delivered' : '↑ ↓ ← →   Hop', 22, 379);
+    ctx.textAlign = 'right';
+    ctx.fillText(best + ' / 8  ROWS', 618, 379);
+    ctx.textAlign = 'left';
+    courier(robot.x, rowY(robot.row));
+    box(0, 0, 640, 32, '#10171f');
+    for (let i = 0; i < 8; i++) {
+      circle(208 + i * 32, 16, 9, i < best ? '#ffffff' : '#41474e');
+    }
+  }
+
+  let previous;
+  let elapsed = 0;
+  function animate(now) {
+    elapsed += now - (previous ?? now);
+    previous = now;
+    while (elapsed >= 50 && best < 8) {
+      step();
+      elapsed -= 50;
+    }
+    draw();
+    if (best < 8) requestAnimationFrame(animate);
+  }
+  draw();
+  requestAnimationFrame(animate);
+})();
+</script>

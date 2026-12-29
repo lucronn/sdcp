@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Orchard Ferry</title>
+<style>
+  body { margin: 0; overflow: hidden; background: #10272b; }
+  canvas { display: block; touch-action: none; }
+</style>
+<canvas width="640" height="400"></canvas>
+<script>
+(() => {
+  const canvas = document.querySelector("canvas");
+  const ctx = canvas.getContext("2d");
+
+  function oval(x, y, rx, ry, color, rotation = 0) {
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.ellipse(x, y, rx, ry, rotation, 0, 2 * Math.PI);
+    ctx.fill();
+  }
+
+  function fill(shape, color) {
+    ctx.fillStyle = color;
+    ctx.fill(new Path2D(shape));
+  }
+
+  function line(shape, color, width) {
+    ctx.strokeStyle = color;
+    ctx.lineWidth = width;
+    ctx.stroke(new Path2D(shape));
+  }
+
+  function orchard() {
+    ctx.fillStyle = "#86cc75";
+    ctx.fillRect(0, 0, 640, 400);
+    for (let i = 1; i < 100; i++) {
+      const x = i * 199 % 640;
+      const y = i * 163 % 400;
+      oval(x, y, 3, 7, "#65b865", -0.5);
+      oval(x+6, y-2, 2, 8, "#b0de7e", 0.4);
+    }
+    for (const [x, y] of [[56, 132], [28, 256], [186, 354], [458, 65], [604, 304], [564, 153]]) {
+      for (let i = 0; i < 5; i++) {
+        const angle = i * Math.PI * 2 / 5;
+        oval(x + 6 * Math.cos(angle), y + 6 * Math.sin(angle), 4, 4, "#fffcec");
+      }
+      oval(x, y, 4, 4, "#f7b137");
+    }
+    const stream = "M287 0 C174 177 362 212 252 445 L370 445 C484 209 306 170 410 0Z";
+    line(stream, "#67b361", 42);
+    line(stream, "#f8df9a", 25);
+    line(stream, "#bcf4e7", 10);
+    fill(stream, "#4bc5d5");
+    line("M344 0 C238 180 420 207 310 445", "#37b6cf", 62);
+    for (const [x, y] of [[296, 76], [315, 180], [367, 268], [344, 336]]) {
+      ctx.save();
+      ctx.translate(x, y);
+      line("M-16 0 q8 6 16 0 q8 6 16 0 M6 12 q7 5 14 0", "#a7eeeb", 3);
+      ctx.restore();
+    }
+    for (const [x, y] of [[272, 127], [382, 240], [291, 371]]) {
+      oval(x, y+3, 15, 11, "#198c9e");
+      oval(x, y, 15, 11, "#298562");
+      oval(x-2, y-2, 10, 7, "#5ab65a");
+      oval(x+17, y+14, 7, 6, "#298562");
+    }
+  }
+
+  function fruit(x, y, apple) {
+    ctx.save();
+    ctx.translate(x, y);
+    oval(0, 31, 37, 11, "#1c482e3d");
+    line("M0 -12 Q-3 -36 9 -44", "#63381d", 7);
+    oval(-12, -36, 17, 8, "#1a633e", 0.49);
+    oval(-12, -38, 14, 5, "#419546", 0.49);
+    if (apple) {
+      const skin = "M0 -25 C-35 -43 -49 -9 -30 22 Q-18 42 0 34 Q19 42 31 21 C48 -12 32 -43 0 -25Z";
+      line(skin, "#94293c", 5);
+      fill(skin, "#d32941");
+      fill("M0 -25 C-35 -42 -43 -4 -26 17 C-7 40 33 11 32 -12 Q29 -36 0 -25Z", "#ff4342");
+      oval(-20, -12, 5, 10, "#ffbab0", 0.5);
+    } else {
+      const skin = "M0 -29 C20 -29 14 -13 27 3 C50 40 -48 47 -28 4 C-15 -14 -19 -29 0 -29Z";
+      line(skin, "#4c7636", 5);
+      fill(skin, "#91b939");
+      oval(-4, 11, 23, 17, "#b2d849");
+      oval(0, -5, 13, 22, "#b2d849");
+      oval(-12, 4, 4, 8, "#e1ed85", 0.6);
+    }
+    ctx.restore();
+  }
+
+  function basket(x, y) {
+    ctx.save();
+    ctx.translate(x, y);
+    oval(0, 42, 64, 13, "#1c482e3d");
+    const handle = "M-50 0 C-50 -75 50 -75 50 0";
+    line(handle, "#783a1f", 15);
+    line(handle, "#ffc459", 8);
+    line("M-51 -5 C-45 -68 38 -72 50 -10", "#ffe2a1", 3);
+    const body = "M-61 -5 L-47 39 Q0 55 47 39 L61 -5Z";
+    line(body, "#783a1f", 7);
+    fill(body, "#e88e35");
+    line("M-51 20 Q0 35 51 20 M-48 32 Q0 47 48 32", "#ffc95b", 6);
+    line("M-37 5 L-30 42 M-13 5 L-10 44 M13 5 L10 44 M37 5 L30 42", "#a25223", 5);
+    oval(0, -4, 68, 22, "#783a1f");
+    oval(0, -5, 64, 19, "#ffce66");
+    oval(0, -6, 56, 13, "#77391e");
+    if (delivered === 8) {
+      fruit(0, -19, true);
+      line("M-60 -2 Q0 31 60 -2", "#ffce66", 9);
+    }
+    ctx.restore();
+  }
+
+  let delivered = 0;
+  let appleRow = 1;
+  let basketRow = 1;
+  let drag;
+
+  function fruitX(row) {
+    const x = [126, 176, 118][row];
+    return delivered % 2 ? 640 - x : x;
+  }
+
+  function basketX() {
+    return delivered % 2 ? 152 : 488;
+  }
+
+  function rowY(row) {
+    return 108 + row * 108;
+  }
+
+  function render() {
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    orchard();
+    basket(basketX(), rowY(basketRow));
+    for (let row = 0; row < 3; row++) {
+      if (row === appleRow && (drag || delivered === 8)) continue;
+      fruit(fruitX(row), rowY(row), row === appleRow);
+    }
+    if (drag) fruit(drag.x, drag.y, true);
+    ctx.fillStyle = "#10272b";
+    ctx.fillRect(0, 0, 640, 32);
+    for (let i = 0; i < 8; i++) {
+      oval(208 + i * 32, 16, 9, 9, i < delivered ? "#ffffff" : "#41474e");
+    }
+  }
+
+  canvas.addEventListener("pointerdown", event => {
+    if (delivered === 8 || drag || event.button !== 0) return;
+    const x = fruitX(appleRow);
+    const y = rowY(appleRow);
+    const dx = x - event.clientX;
+    const dy = y - event.clientY;
+    if (Math.hypot(dx, dy) > 43) return;
+    drag = {id: event.pointerId, x, y, dx, dy};
+    canvas.setPointerCapture(event.pointerId);
+    canvas.style.cursor = "grabbing";
+  });
+
+  canvas.addEventListener("pointermove", event => {
+    if (!drag || drag.id !== event.pointerId) return;
+    drag.x = event.clientX + drag.dx;
+    drag.y = event.clientY + drag.dy;
+    render();
+  });
+
+  function inBasket(x, y) {
+    return Math.abs(x - basketX()) <= 67 && Math.abs(y - rowY(basketRow)) <= 55;
+  }
+
+  canvas.addEventListener("pointerup", event => {
+    if (!drag || drag.id !== event.pointerId) return;
+    const x = event.clientX;
+    const y = event.clientY;
+    if (inBasket(x, y) || inBasket(x + drag.dx, y + drag.dy)) {
+      delivered++;
+      if (delivered < 8) {
+        appleRow = Math.floor(Math.random() * 3);
+        basketRow = Math.floor(Math.random() * 3);
+      }
+    }
+    drag = undefined;
+    canvas.style.cursor = "default";
+    render();
+  });
+
+  canvas.addEventListener("lostpointercapture", event => {
+    if (!drag || drag.id !== event.pointerId) return;
+    drag = undefined;
+    canvas.style.cursor = "default";
+    render();
+  });
+  render();
+})();
+</script>
+</html>
