@@ -1,0 +1,164 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Jade &amp; Ivory</title>
+<style>body { margin: 0 } canvas { display: block }</style>
+<canvas width="640" height="400"></canvas>
+<script>
+"use strict";
+const canvas = document.querySelector("canvas");
+const ctx = canvas.getContext("2d");
+const left = 282, topY = 48, cell = 42;
+const black = 1, white = -1;
+const board = Array(64).fill(0);
+board[28] = board[35] = black;
+board[27] = board[36] = white;
+let started = false, released = false, points = 0;
+let turn = black, lastMove = -1, now = 0, replyAt = 0;
+
+function captures(square, color) {
+  if (board[square]) return [];
+  const result = [];
+  for (let dy = -1; dy <= 1; dy++) {
+    for (let dx = -1; dx <= 1; dx++) {
+      if (!dx && !dy) continue;
+      let x = square % 8 + dx, y = Math.floor(square / 8) + dy;
+      const row = [];
+      while (x >= 0 && x < 8 && y >= 0 && y < 8) {
+        const index = 8 * y + x;
+        if (board[index] === color) result.push(...row);
+        if (board[index] !== -color) break;
+        row.push(index);
+        x += dx;
+        y += dy;
+      }
+    }
+  }
+  return result;
+}
+
+function choices(color) {
+  const moves = [];
+  for (let index = 0; index < 64; index++) {
+    const flips = captures(index, color);
+    if (flips.length) moves.push({index, flips});
+  }
+  return moves;
+}
+let moves = choices(turn);
+
+function place(move) {
+  board[move.index] = turn;
+  for (const index of move.flips) board[index] = turn;
+  lastMove = move.index;
+  if (turn === black) points = Math.min(8, points + 1);
+  turn = -turn;
+  moves = choices(turn);
+  if (!moves.length) {
+    turn = -turn;
+    moves = choices(turn);
+    if (!moves.length) turn = 0;
+  }
+  replyAt = now + 650;
+}
+
+document.addEventListener("keydown", event => {
+  if (event.code !== "Space" || event.repeat || started) return;
+  event.preventDefault();
+  started = true;
+});
+document.addEventListener("keyup", event => {
+  if (event.code === "Space" && started) released = true;
+});
+canvas.addEventListener("click", event => {
+  if (event.button !== 0 || !released || turn !== black) return;
+  const x = Math.floor((event.offsetX - left) / cell);
+  const y = Math.floor((event.offsetY - topY) / cell);
+  if (x < 0 || x >= 8 || y < 0 || y >= 8) return;
+  const move = moves.find(option => option.index === x + 8 * y);
+  if (move) place(move);
+});
+
+function rect(x, y, w, h, color) {
+  ctx.fillStyle = color;
+  ctx.fillRect(x, y, w, h);
+}
+function circle(x, y, radius, color) {
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.arc(x, y, radius, 0, 2 * Math.PI);
+  ctx.fill();
+}
+function disc(x, y, color) {
+  circle(x, y + 2, 17, "#063b3380");
+  circle(x, y, 17, color === black ? "#09211f" : "#d5c7a8");
+  const glaze = ctx.createRadialGradient(x - 6, y - 9, 0, x, y, 18);
+  glaze.addColorStop(0, color === black ? "#374344" : "#ffffff");
+  glaze.addColorStop(1, color === black ? "#080f12" : "#f8edda");
+  circle(x, y - 1, 16, glaze);
+}
+function label(text, x, y, font, color = "#163e35") {
+  ctx.font = font;
+  ctx.fillStyle = color;
+  ctx.fillText(text, x, y);
+}
+function drawBoard() {
+  rect(left - 6, topY - 6, 348, 348, "#143f35");
+  rect(left - 3, topY - 3, 342, 342, "#cfa85b");
+  rect(left - 1, topY - 1, 338, 338, "#154c41");
+  board.forEach((color, index) => {
+    const col = index % 8, row = Math.floor(index / 8);
+    const x = left + col * cell, y = topY + row * cell;
+    rect(x, y, 41, 41, (col + row) % 2 ? "#419678" : "#469e80");
+    if (color) disc(x + 21, y + 21, color);
+    if (index === lastMove) circle(x + 21, y + 21, 3, "#dd9740");
+  });
+  if (started && turn === black) {
+    for (const move of moves) {
+      circle(left + (move.index % 8) * cell + 21,
+             topY + Math.floor(move.index / 8) * cell + 21, 5, "#fff0ae");
+    }
+  }
+}
+function drawPanel() {
+  const dark = board.filter(value => value === black).length;
+  const light = board.filter(value => value === white).length;
+  label("Jade & Ivory", 22, 94, "italic bold 39px Georgia, serif");
+  rect(24, 114, 220, 2, "#c49e57");
+  disc(44, 156, black);
+  disc(44, 204, white);
+  label("You", 77, 162, "bold 18px Arial");
+  label("Computer", 77, 210, "bold 18px Arial");
+  label(String(dark).padStart(2, "0"), 204, 164, "bold 25px Georgia");
+  label(String(light).padStart(2, "0"), 204, 212, "bold 25px Georgia");
+  rect(24, 244, 220, 1, "#c4b794");
+  let status = "Press Space to play";
+  if (started) {
+    if (turn === black) status = "Your move";
+    else if (turn === white) status = "White to play";
+    else status = dark === light ? "Draw" : dark > light ? "You win" : "White wins";
+  }
+  rect(24, 266, 220, 46, "#163e35");
+  label(status, 40, 296, "bold 18px Arial", "#fff4d4");
+  if (turn) {
+    label(started ? "Click a dot to trap white." : "Black goes first.", 24, 344, "17px Arial");
+    label("Most discs wins.", 24, 368, "17px Arial");
+  }
+}
+function frame(time) {
+  now = time;
+  if (turn === white && now >= replyAt) {
+    const best = moves.reduce((a, b) => a.flips.length >= b.flips.length ? a : b);
+    place(best);
+  }
+  rect(0, 32, 640, 368, "#f6eed7");
+  drawBoard();
+  drawPanel();
+  rect(0, 0, 640, 32, "#141919");
+  rect(16, 8, 16, 16, started ? "#fafafa" : "#454545");
+  for (let i = 0; i < 8; i++) {
+    rect(200 + 32 * i, 8, 16, 16, i < points ? "#fafafa" : "#454545");
+  }
+  requestAnimationFrame(frame);
+}
+frame(0);
+</script>

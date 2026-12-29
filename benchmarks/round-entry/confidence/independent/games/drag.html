@@ -1,0 +1,147 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Parcel Press</title>
+<style>body { margin: 0 } canvas { display: block }</style>
+<canvas width="640" height="400"></canvas>
+<script>
+'use strict';
+const board = document.querySelector('canvas');
+const pen = board.getContext('2d');
+const layouts = [
+  [164, 248, 476, 188], [518, 283, 197, 174],
+  [278, 151, 404, 294], [114, 172, 532, 248],
+  [460, 162, 276, 292], [185, 280, 340, 158],
+  [525, 229, 128, 260], [372, 285, 228, 160]
+];
+let [x, y, destX, destY] = layouts[0];
+let started = false;
+let unlocked = false;
+let grab = null;
+let deliveries = 0;
+let now = 0;
+let sealTime = -1000;
+let sealX, sealY;
+
+document.addEventListener('keydown', event => {
+  if (event.code === 'Space' && !event.repeat) {
+    event.preventDefault();
+    started = true;
+  }
+});
+document.addEventListener('keyup', event => {
+  if (started && event.code === 'Space') unlocked = true;
+});
+
+function onStamp() {
+  return Math.abs(x-destX) <= 40 && Math.abs(y-destY) <= 40;
+}
+board.addEventListener('mousedown', event => {
+  if (!unlocked || event.button !== 0 || grab) return;
+  if (Math.hypot(event.clientX - x, event.clientY - y) <= 27) {
+    grab = {dx: x-event.clientX, dy: y-event.clientY};
+  }
+});
+function move(event) {
+  if (!grab) return;
+  x = Math.max(27, Math.min(613, event.clientX + grab.dx));
+  y = Math.max(100, Math.min(345, event.clientY + grab.dy));
+}
+board.addEventListener('mousemove', move);
+board.addEventListener('mouseup', event => {
+  if (!grab || event.button !== 0) return;
+  move(event);
+  if (onStamp()) {
+    sealX = destX;
+    sealY = destY;
+    sealTime = now;
+    deliveries++;
+  }
+  grab = null;
+  [x, y, destX, destY] = layouts[deliveries % layouts.length];
+});
+board.addEventListener('mouseleave', () => {
+  grab = null;
+  [x, y] = layouts[deliveries % layouts.length];
+});
+
+function rect(x, y, w, h, color) {
+  pen.fillStyle = color;
+  pen.fillRect(x, y, w, h);
+}
+function circle(x, y, radius, color) {
+  pen.beginPath();
+  pen.arc(x, y, radius, 0, 2*Math.PI);
+  pen.fillStyle = color;
+  pen.fill();
+}
+function label(text, x, y, font, color) {
+  pen.fillStyle = color;
+  pen.font = font;
+  pen.fillText(text, x, y);
+}
+function drawStamp() {
+  const left = destX - 40;
+  const top = destY - 40;
+  rect(left - 4, top - 4, 88, 88, grab && onStamp() ? '#0e8965' : '#fffdf1');
+  rect(left, top, 80, 80, '#1762e0');
+  pen.strokeStyle = '#c8ecff';
+  pen.setLineDash([5, 5]);
+  pen.lineWidth = 2;
+  pen.strokeRect(left + 6, top + 6, 68, 68);
+  pen.setLineDash([]);
+}
+function drawBall() {
+  circle(x+2, y+(grab ? 11 : 4), 27, '#795e3a40');
+  circle(x, y, 27, '#ad2326');
+  circle(x, y-2, 25, '#f83730');
+  circle(x-8, y-12, 5, '#ffb49b');
+}
+function frame(timestamp) {
+  now = timestamp;
+  rect(0, 32, 640, 368, '#f6eed6');
+  const ink = '#243c36';
+  for (let col = 20; col < 640; col += 20) {
+    for (let row = 112; row < 352; row += 20) rect(col, row, 2, 2, '#dacfaf');
+  }
+  rect(0, 32, 640, 58, ink);
+  label('Parcel Press', 24, 72, 'bold 32px Georgia, serif', '#fff5da');
+  if (started) {
+    label('DELIVERED   ' + deliveries, 432, 68, 'bold 19px monospace', '#ffda80');
+    const age = (now - sealTime) / 480;
+    if (age < 1) {
+      pen.globalAlpha = 1-age;
+      circle(sealX, sealY, 36+age*16, '#277858');
+      label('+1', sealX-14, sealY+7, 'bold 23px monospace', '#fffdf1');
+      pen.globalAlpha = 1;
+    }
+    drawStamp();
+    drawBall();
+  } else {
+    pen.textAlign = 'center';
+    pen.save();
+    pen.translate(320, 169);
+    pen.rotate(-.07);
+    rect(-87, -48, 174, 96, '#d6c6a3');
+    rect(-90, -53, 174, 96, '#fffdf2');
+    pen.strokeStyle = '#af956c';
+    pen.lineWidth = 2;
+    pen.beginPath();
+    pen.moveTo(-90, -53);
+    pen.lineTo(-3, 7);
+    pen.lineTo(84, -53);
+    pen.stroke();
+    circle(-3, 4, 16, '#c8492f');
+    circle(-3, 1, 13, '#f65f3c');
+    pen.restore();
+    label('Press Space to start', 320, 285, 'bold 34px Georgia, serif', ink);
+    pen.textAlign = 'left';
+  }
+  rect(0, 353, 640, 47, '#fbd68a');
+  label('Drag the red ball onto the blue square and release.', 24, 383, 'bold 18px sans-serif', ink);
+  rect(0, 0, 640, 32, '#191f1c');
+  rect(16, 8, 16, 16, started ? '#fafafa' : '#454545');
+  for (let i = 0; i < 8; i++) rect(200 + i*32, 8, 16, 16, i < deliveries ? '#fafafa' : '#454545');
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>

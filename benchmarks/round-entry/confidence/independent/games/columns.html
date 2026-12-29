@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Fourfold</title>
+<style>
+  body { margin: 0; background: #ffefd4 }
+  canvas { display: block }
+</style>
+<canvas width="640" height="400"></canvas>
+<script>
+const canvas = document.querySelector("canvas");
+const ctx = canvas.getContext("2d");
+const paper = "#ffefd4";
+const pine = "#153935";
+const human = 1;
+const machine = 2;
+const colors = [paper, "#ffbe29", "#509aff"];
+const grid = Array.from({ length: 7 }, () => []);
+const priority = [3, 2, 4, 1, 5, 0, 6];
+let live = false;
+let points = 0;
+let turn = human;
+let clock = 0;
+let nextAt = 0;
+let falling;
+let result = "";
+let winning = [];
+
+function lineThrough(col, row, side) {
+  for (const [dx, dy] of [[1, 0], [0, 1], [1, 1], [1, -1]]) {
+    const line = [[col, row]];
+    for (const direction of [-1, 1]) {
+      let x = col + direction * dx;
+      let y = row + direction * dy;
+      while (grid[x]?.[y] === side) {
+        line.push([x, y]);
+        x += direction * dx;
+        y += direction * dy;
+      }
+    }
+    if (line.length >= 4) return line;
+  }
+  return [];
+}
+
+function chooseColumn() {
+  const free = priority.filter(col => grid[col].length < 6);
+  for (const side of [machine, human]) {
+    for (const col of free) {
+      if (lineThrough(col, grid[col].length, side).length) return col;
+    }
+  }
+  return free[0];
+}
+
+function drop(col) {
+  const row = grid[col].length;
+  falling = { col, row, start: clock, duration: 135 + 35 * (5 - row) };
+}
+
+function settle() {
+  const { col, row } = falling;
+  falling = null;
+  grid[col].push(turn);
+  if (turn === human) ++points;
+  winning = lineThrough(col, row, turn);
+  if (winning.length) result = turn === human ? "You won!" : "Blue won";
+  else if (grid.every(stack => stack.length === 6)) result = "Draw";
+  if (result) {
+    nextAt = clock + 1900;
+  } else {
+    turn = turn === human ? machine : human;
+    nextAt = clock + 360;
+  }
+}
+
+function advance() {
+  if (falling) {
+    if (clock - falling.start >= falling.duration) settle();
+  } else if (clock >= nextAt) {
+    if (result) {
+      for (const stack of grid) stack.length = 0;
+      result = "";
+      winning = [];
+      turn = human;
+    } else if (turn === machine) {
+      drop(chooseColumn());
+    }
+  }
+}
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Enter" && !event.repeat) live = true;
+});
+canvas.addEventListener("click", event => {
+  if (!live || falling || result || turn !== human || event.button !== 0) return;
+  const col = Math.floor((event.offsetX - 30) / 52);
+  if (event.offsetY < 64 || event.offsetY >= 376 || !grid[col]) return;
+  if (grid[col].length < 6) drop(col);
+});
+
+function box(x, y, width, height, radius, color) {
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.roundRect(x, y, width, height, radius);
+  ctx.fill();
+}
+
+function circle(x, y, radius, color) {
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.arc(x, y, radius, 0, Math.PI * 2);
+  ctx.fill();
+}
+
+function token(x, y, side) {
+  circle(x, y, 21, pine);
+  circle(x, y, 19, colors[side]);
+  circle(x, y, 14, side === human ? "#d99119" : "#2a6ecb");
+  circle(x, y + 1, 12, colors[side]);
+}
+
+function board() {
+  box(20, 59, 384, 332, 21, pine);
+  box(20, 54, 384, 332, 21, "#287568");
+  for (let col = 0; col < 7; ++col) {
+    for (let row = 0; row < 6; ++row) {
+      const x = 56 + 52 * col;
+      const y = 350 - 52 * row;
+      circle(x, y - 2, 22, pine);
+      circle(x, y + 1, 21, paper);
+      if (grid[col][row]) token(x, y, grid[col][row]);
+    }
+  }
+  if (falling) {
+    const progress = (clock - falling.start) / falling.duration;
+    const end = 350 - 52 * falling.row;
+    token(56 + 52 * falling.col, 67 + (end - 67) * progress * progress, turn);
+  }
+  for (const [col, row] of winning) circle(56 + 52 * col, 350 - 52 * row, 7, pine);
+}
+
+function label(text, x, y, font, color = pine) {
+  ctx.fillStyle = color;
+  ctx.font = font;
+  ctx.fillText(text, x, y);
+}
+
+function panel() {
+  label("Fourfold", 423, 98, "bold 48px serif");
+  label("First to four in a line", 425, 128, "17px sans-serif");
+  token(447, 173, human);
+  token(447, 225, machine);
+  label("You", 482, 180, "bold 20px sans-serif");
+  label("Computer", 482, 232, "bold 20px sans-serif");
+  box(424, 264, 195, 3, 1, "#d6bfa0");
+  if (!live) {
+    label("You play first", 427, 299, "bold 21px sans-serif");
+    box(425, 317, 194, 53, 9, pine);
+    label("Enter to start", 443, 351, "bold 22px sans-serif", paper);
+    return;
+  }
+  const status = turn === machine ? "Blue plays" : falling ? "Dropping…" : "Your move";
+  label(result || status, 425, 316, "bold 29px serif");
+  const hint = result ? "New board soon" : turn === machine || falling ? "Watch the board" : "Click a column";
+  label(hint, 427, 350, "18px sans-serif");
+}
+
+function frame(now) {
+  clock = now;
+  if (live) advance();
+  ctx.fillStyle = paper;
+  ctx.fillRect(0, 32, 640, 368);
+  board();
+  panel();
+  ctx.fillStyle = "#102a27";
+  ctx.fillRect(0, 0, 640, 32);
+  ctx.fillStyle = live ? "#fafafa" : "#454545";
+  ctx.fillRect(16, 8, 16, 16);
+  for (let i = 0; i < 8; ++i) {
+    ctx.fillStyle = i < points ? "#fafafa" : "#454545";
+    ctx.fillRect(200 + 32 * i, 8, 16, 16);
+  }
+  requestAnimationFrame(frame);
+}
+frame(0);
+</script>
+</html>

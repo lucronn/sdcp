@@ -1,0 +1,171 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Deep Survey</title>
+<style>body { margin: 0 } canvas { display: block }</style>
+<canvas width="640" height="400"></canvas>
+<script>
+"use strict";
+const canvas = document.querySelector("canvas");
+const ctx = canvas.getContext("2d");
+const cols = 12, rows = 9, count = cols * rows;
+const left = 16, topY = 76, step = 34;
+const sites = [2, 8, 12, 18, 23, 27, 34, 37, 44, 58, 62, 67, 76, 81, 84, 90, 99, 107];
+const mines = new Set(sites);
+const open = new Set();
+let started = false, released = false, points = 0;
+let field = 1, hit = -1, cleared = false;
+
+function neighbors(index) {
+  const x = index % cols, y = Math.floor(index / cols);
+  const result = [];
+  for (let row = Math.max(0, y - 1); row <= Math.min(rows - 1, y + 1); row++) {
+    for (let col = Math.max(0, x - 1); col <= Math.min(cols - 1, x + 1); col++) {
+      const nearby = row * cols + col;
+      if (nearby !== index) result.push(nearby);
+    }
+  }
+  return result;
+}
+const adjacent = Array.from({length: count}, (_, i) => neighbors(i));
+function clue(index) {
+  return adjacent[index].filter(i => mines.has(i)).length;
+}
+function reveal(index) {
+  if (open.has(index)) return;
+  if (!open.size && mines.has(index)) {
+    let other = (index + 53) % count;
+    while (mines.has(other)) other = (other + 1) % count;
+    mines.delete(index);
+    mines.add(other);
+  }
+  if (mines.has(index)) {
+    hit = index;
+    return;
+  }
+  const frontier = [index];
+  while (frontier.length) {
+    const current = frontier.pop();
+    if (open.has(current)) continue;
+    open.add(current);
+    if (!clue(current)) frontier.push(...adjacent[current]);
+  }
+  points = Math.min(8, points + 1);
+  cleared = open.size === count - mines.size;
+}
+function nextField() {
+  hit = -1;
+  cleared = false;
+  open.clear();
+  mines.clear();
+  for (const site of sites) mines.add((site + 17 * field) % count);
+  field++;
+}
+
+document.addEventListener("keydown", event => {
+  if (event.code !== "Enter" || event.repeat || started) return;
+  event.preventDefault();
+  started = true;
+});
+document.addEventListener("keyup", event => {
+  if (event.code === "Enter" && started) released = true;
+});
+canvas.addEventListener("click", event => {
+  if (!released || event.button !== 0) return;
+  const x = event.offsetX, y = event.offsetY;
+  if (hit >= 0 || cleared) {
+    if (x >= 444 && x < 624 && y >= 331 && y < 379) nextField();
+    return;
+  }
+  const col = Math.floor((x - left) / step), row = Math.floor((y - topY) / step);
+  if (col >= 0 && col < cols && row >= 0 && row < rows) reveal(row * cols + col);
+});
+
+function rect(x, y, w, h, color) {
+  ctx.fillStyle = color;
+  ctx.fillRect(x, y, w, h);
+}
+function label(text, x, y, font, color, align = "left") {
+  ctx.font = font;
+  ctx.textAlign = align;
+  ctx.fillStyle = color;
+  ctx.fillText(text, x, y);
+}
+function mine(x, y) {
+  ctx.save();
+  ctx.translate(x, y);
+  for (let n = 0; n < 4; n++) {
+    rect(-1, -12, 2, 24, "#121c33");
+    ctx.rotate(Math.PI / 4);
+  }
+  ctx.beginPath();
+  ctx.arc(0, 0, 8, 0, 2 * Math.PI);
+  ctx.fillStyle = "#121c33";
+  ctx.fill();
+  rect(-4, -4, 4, 4, "white");
+  ctx.restore();
+}
+function drawTiles() {
+  const ink = ["", "#1853ad", "#00734c", "#b6342c", "#5532a6", "#921856",
+               "#006373", "#161d34", "#484f5c"];
+  for (let i = 0; i < count; i++) {
+    const x = left + i % cols * step;
+    const y = topY + Math.floor(i / cols) * step;
+    if (open.has(i)) {
+      rect(x, y, 33, 33, "#e6f0ec");
+      const n = clue(i);
+      if (n) label(n, x + 16, y + 25, "bold 24px Arial", ink[n], "center");
+    } else if ((hit >= 0 || cleared) && mines.has(i)) {
+      rect(x, y, 33, 33, i === hit ? "#ff664f" : "#fec85e");
+      mine(x + 16, y + 16);
+    } else {
+      rect(x, y, 32, 32, "#164990");
+      rect(x, y, 32, 28, "#7dc3ef");
+      rect(x + 2, y + 2, 30, 27, "#377fca");
+      rect(x + 13, y + 14, 6, 2, "#86c3f2");
+    }
+  }
+}
+function drawSurvey() {
+  label("DEEP SURVEY", 16, 62, "900 25px Arial", "#fed05b");
+  label("FIELD " + String(field).padStart(2, "0"), 422, 60, "bold 16px monospace", "#91c8fb", "right");
+  rect(444, 76, 180, 91, "#203557");
+  for (let x = 450; x < 624; x += 19) rect(x, 76, 10, 5, "#fed05b");
+  label("SAFE SQUARES", 457, 106, "bold 15px monospace", "#a6d6ff");
+  label(open.size + " / " + (count - mines.size), 456, 149, "bold 35px monospace", "white");
+  label(mines.size + " mines", 444, 205, "bold 23px Arial", "#fed05b");
+  label("Numbers count mines", 444, 238, "16px Arial", "#ebf4ff");
+  label("beside a tile, including", 444, 259, "16px Arial", "#ebf4ff");
+  label("the diagonals.", 444, 280, "16px Arial", "#ebf4ff");
+  let status = "First pick is safe";
+  let action = "Left-click a tile";
+  if (cleared || hit >= 0) {
+    status = cleared ? "Field clear!" : "Mine struck!";
+    action = "New field";
+  } else if (open.size) {
+    status = "Survey in progress";
+  }
+  label(status, 534, 318, "bold 16px Arial", hit >= 0 ? "#ff9576" : "#b4e3ff", "center");
+  if (!started) return;
+  rect(444, 331, 180, 48, hit < 0 && !cleared ? "#a3ddff" : "#fed05b");
+  label(action, 534, 361, "bold 19px Arial", "#101d36", "center");
+}
+function frame() {
+  rect(0, 32, 640, 368, "#101d36");
+  drawTiles();
+  drawSurvey();
+  if (!started) {
+    rect(15, 74, 410, 309, "#0c20467a");
+    rect(64, 186, 310, 84, "#0b1a34");
+    rect(64, 186, 6, 84, "#fed05b");
+    label("Press Enter", 219, 225, "bold 30px Arial", "#fed05b", "center");
+    label("to begin your survey", 219, 251, "18px Arial", "white", "center");
+  }
+  rect(0, 0, 640, 32, "#0b101c");
+  rect(16, 8, 16, 16, started ? "#fafafa" : "#454545");
+  for (let i = 0; i < 8; i++) {
+    rect(200 + 32 * i, 8, 16, 16, i < points ? "#fafafa" : "#454545");
+  }
+  requestAnimationFrame(frame);
+}
+frame();
+</script>

@@ -1,0 +1,269 @@
+--- a/agent.py
++++ b/agent.py
+@@ -8194,7 +8194,10 @@
+ def delivery_roles(gesture, text, button, noun):
+     """Bind mentions by pickup and landing role, including uncolored references."""
+     obj = rf"(?:(?:the|a|each|every|as many) )?(?:{COLOR_NAME} )?({noun})s?"
+-    onto = r"(?:to|on|in|onto|over|inside|into)"
++    # A geometric endpoint is verifiable by the same center-to-center drag.
++    # Keep temporal conditions outside this grammar.
++    onto = (r"(?:to|on|in|onto|over|inside|into|to the cent(?:er|re) of|"
++            r"(?:until|so) its cent(?:er|re) (?:is|lies|lands) (?:inside|in|within|over|on))")
+     source, destination = [], []
+     hold = rf"(?:(?:press and )?hold {button}(?: down)? on|left[- ]click and hold)"
+     release = r"(?:release|let go)(?: it|(?: of)? the button)?"
+@@ -8202,7 +8205,7 @@
+         rf"(?:{hold} {obj}|(?:grab|pick up) {obj} with {button})"
+         r"(?:,? (?:and |then )?|\. )"
+         rf"(?:(?:drag|move|slide) it {onto} {obj}(?:,? (?:and |then )?|\. ){release}(?: there)?"
+-        rf"|keep it down as you slide across\. {release} {onto} {obj})(?: to score)?", gesture)
++        rf"|keep it down as you slide across\. {release} {onto} {obj})(?: to (?:score|deliver|drop))?", gesture)
+     if pickup:
+         source.append(pickup.group(1, 2) if pickup[2] else pickup.group(3, 4))
+         destination.append(pickup.group(5, 6) if pickup[6] else pickup.group(7, 8))
+@@ -8211,10 +8214,17 @@
+         if not drag:
+             return
+         source.append(drag.groups())
+-    for clause in text.split(". "):
+-        count = re.fullmatch(rf"(?:deliver|move|drop) {obj} as (?:you can|possible)", clause)
++    clauses = text.split(". ")
++    relocation = (r"(?:each|every) (?:successful )?(?:drop|delivery) moves both (?:objects|pieces) "
++                  r"to (?:fresh|new|different) (?:locations|spots|positions)")
++    if len(clauses) > 1 and re.fullmatch(relocation, clauses[-1]):
++        clauses.pop()
++    for clause in clauses:
++        count = re.fullmatch(rf"(?:deliver|move|drop|place) {obj} as (?:you can|possible)(?: {onto} {obj})?", clause)
+         if count:
+-            source.append(count.groups())
++            source.append(count.group(1, 2))
++            if count[4]:
++                destination.append(count.group(3, 4))
+             continue
+         clause = re.sub(r"^(?:make as many deliveries as (?:you can|possible) by |"
+                         r"score a point (?:every time|when) you )", "", clause)
+@@ -8240,7 +8250,9 @@
+ def shot_roles(gesture, text):
+     """Require one literal click, motion, and agreement on every named role."""
+     from targeting import CLICK, MOTION, NOUN, PRIMARY, singular
+-    obj = rf"(?:(?:a|each|all|the|as many) )?(?:{MOTION} )?{COLOR_NAME} ({NOUN}|ones?)"
++    obj = rf"(?:(?:a|each|every|all|the|as many) )?(?:{MOTION} )?{COLOR_NAME} ({NOUN}|ones?)"
++    strike = r"(?:shoot|hit|tag|pop|strike)"
++    keep = r"(?:keep your (?:streak|combo) (?:alive|going)|maintain your (?:streak|combo))"
+     brief = gesture + ". " + text
+     hit, avoid, names = set(), set(), set()
+     click = moving = False
+@@ -8256,10 +8268,11 @@
+             click = True
+             continue
+         for role, pattern in (
+-            (hit, rf"{CLICK} (?:on )?{obj}(?: for (?:points|a hit))?"),
++            (hit, rf"{CLICK} (?:on )?{obj}(?: for (?:points|a hit)| to {strike} (?:it|them))?"),
++            (hit, rf"(?:score|earn|get) (?:a|one) (?:point|hit) for {obj} you {strike}"),
+             (hit, rf"(?:shoot|hit|pick off|tag) {obj}(?: as (?:possible|you can|they move across the screen)| for points)?"),
+             (hit, rf"(?:see how many )?{obj} you (?:can hit|hit earns a point)"),
+-            (avoid, rf"(?:ignore|avoid|spare|keep your fire off) {obj}"),
++            (avoid, rf"(?:ignore|avoid|spare|keep your fire off) {obj}(?: to {keep})?"),
+             (avoid, rf"(?:let|leave) {obj} (?:alone|pass|go by)"),
+             (avoid, rf"{obj}(?: and empty (?:water|space|air))? count as misses"),
+         ):
+@@ -8376,7 +8389,8 @@
+ PLAY_SYMBOL = (
+     # Without an explicit Play name require both a light colour and orientation.
+     rf"\b(?:play, (?:the )?)?(?:(?:white|bright),? {RIGHT_MODIFIER} triangle|"
+-    rf"{RIGHT_MODIFIER},? (?:white|bright) triangle|(?:white|bright) triangle {POINTS_RIGHT})\b|"
++    rf"{RIGHT_MODIFIER},? (?:white|bright) triangle|(?:white|bright) triangle {POINTS_RIGHT})"
++    r"(?: on (?:the )?play button)?\b|"
+     rf"\b(?:(?:white|bright|{RIGHT_MODIFIER}|triangular),? ){{0,3}}"
+     rf"(?:play (?:triangle|symbol|icon)|triangular play button)"
+     rf"(?: shaped like (?:a )?(?:{RIGHT_MODIFIER} )?triangle)?(?: {POINTS_RIGHT})?\b"
+@@ -8384,19 +8398,29 @@
+ # Only a described play symbol can open a playing area. A key named
+ # beside a location or a command to open a menu is not a launch.
+ PLAY_AREA = (r"(?:arena|field|park|course|range|court|track|pitch|ring|stadium|rink|"
+-             r"lake|river|pond|pool|bay|sea|ocean|forest|garden|valley|desert|island)")
++             r"lake|river|pond|pool|bay|sea|ocean|forest|garden|valley|desert|island|"
++             r"(?:shooting|target|practice) (?:gallery|range|arena))")
+ ROUND_NOUN = (r"(?:game|round|match|level|run|play|board|session|contest|challenge|puzzle|"
+               r"race|course|range|dash|sprint|survey|expedition|adventure|stage|mission)")
+ ROUND_SUBJECT = rf"(?:(?:the|this|your|a) )?(?:(?:new|first) )?{ROUND_NOUN}"
+ MOTION_START = rf"(?:(?:(?:{ROUND_SUBJECT}|you|us) )?(?:underway|going|started)|(?:the|your) runner moving)"
+-OPEN_PURPOSE = rf"(?:opens? {ROUND_SUBJECT}|{ROUND_SUBJECT} opens|gets? {MOTION_START}|set off)"
++IN_PLAY = rf"{ROUND_SUBJECT} (?:in|into) play"
++RUN_MOTION = r"(?:you|(?:the|your) runner) (?:running|in motion)"
++OPEN_PURPOSE = (rf"(?:opens? {ROUND_SUBJECT}|{ROUND_SUBJECT} opens|gets? {MOTION_START}|set off|"
++                rf"puts? {IN_PLAY}|(?:send|set)s? {RUN_MOTION})")
++# A round can be named by its activity. Keep the object of an activity
++# separate from the object of an individual move or an auxiliary control.
++ACTIVITY = (r"(?:(?:the|a|your|this) (?:sweep|search|hunt|patrol|exploration)|"
++            r"(?:sweeping|searching|hunting|patrolling|exploring|surveying)"
++            r"(?: (?:the|your) (?:board|field|grid|area|map))?)")
++ROUND_EVENT = rf"(?:{ROUND_SUBJECT}|{ACTIVITY})"
+ ENTRY_EVENT = (rf"\b(?:start(?:s|ing)?|begin(?:s|ning)?|launch(?:es)?|"
+                rf"to play(?! (?:a|the|your) turn)|{OPEN_PURPOSE})\b")
+
+
+ def launch_subject(clause):
+     """Unify the event and its input without losing a temporal prerequisite."""
+-    event = rf"{ROUND_SUBJECT} (?:starts|begins|opens|launches)"
++    event = rf"(?:{ROUND_EVENT} (?:starts|begins|launches)|{ROUND_SUBJECT} opens)"
+     clause = re.sub(rf"^{event} (with|by) ", r"start \1 ", clause)
+     clause = re.sub(rf"^{event} when you ", "to start, ", clause)
+     clause = re.sub(rf",? and {event}$", " to start", clause)
+@@ -8409,11 +8433,11 @@
+     return clause
+
+
+-def launch_phrase(clause):
++def launch_phrase(clause, runner=False):
+     """Bind the command, keeping a following instruction separate from its conditions."""
+     clause = re.sub(r"^(?:first,? |please )", "", clause)
+-    defaults = r"(?:the )?(?:(?:current )?defaults|(?:default|standard|preset) (?:settings|options|setup))"
+-    setup = rf"(?:{defaults}(?: (?:left )?in place| unchanged| as (?:they are|is))?|(?:the )?(?:settings|options) as they are)"
++    defaults = r"(?:the )?(?:(?:current )?defaults|(?:default|standard|preset) (?:settings|options|setup|choices))"
++    setup = rf"(?:{defaults}(?: (?:left )?in place| unchanged| as (?:they are|is))?|(?:the )?(?:settings|options|choices) as they are)"
+     clause = re.sub(rf"^(?:(?:leave|keep|use) {setup},? (?:and |then )|with {setup}, )", "", clause)
+     clause = re.sub(rf" (?:with {setup}|against (?:the )?(?:computer|cpu))$", "", clause)
+     clause = re.sub(rf"^(?:to )?({ROUND_PURPOSE}),? (?:accept|confirm|use) {defaults} by ", r"\1 by ", clause)
+@@ -8424,8 +8448,11 @@
+     clause = launch_subject(clause)
+     clause = re.sub(rf"\bopen(s?) (?={ROUND_SUBJECT}\b)", r"start\1 ", clause)
+     clause = re.sub(rf"\bget(s?) {MOTION_START}\b", r"start\1", clause)
++    clause = re.sub(rf"\bput(s?) {IN_PLAY}\b", r"start\1", clause)
++    if runner:
++        clause = re.sub(rf"\b(?:send|set)(s?) {RUN_MOTION}\b", r"start\1", clause)
+     clause = re.sub(r"\bset off\b", "start", clause)
+-    clause = re.sub(rf"\b(starts?|begins?|launch(?:es)?) {ROUND_SUBJECT}\b", r"\1 the game", clause)
++    clause = re.sub(rf"\b(starts?|begins?|launch(?:es)?) {ROUND_EVENT}\b", r"\1 the game", clause)
+     if re.fullmatch(rf"(?:the )?{ROUND_KEY}(?: key)? (?:starts|begins|launches)", clause):
+         clause += " the game"
+     key, direct = round_binding(clause)
+@@ -8434,10 +8461,10 @@
+     # Keep a printed Play label distinct from a uniquely pictured play symbol.
+     button = re.sub(PLAY_SYMBOL, "play", clause)
+     symbol = button != clause
+-    if symbol and re.fullmatch(rf"{CLICK_VERB} (?:the )?play to open the {PLAY_AREA}", button):
+-        return ("click", None), False
+-    if symbol and "play" not in clause and not re.search(ENTRY_EVENT, clause):
+-        return None
++    if symbol:
++        button = re.sub(rf"\bopen the {PLAY_AREA}\b", "start", button)
++        if "play" not in clause and not re.search(ENTRY_EVENT, button):
++            return None
+     button = re.sub(rf"^{CLICK_GERUND} (?:on )?((?:the )?play) (?:starts|begins|launches) the game$",
+                     r"click \1 to start", button)
+     button = re.sub(rf"^{CLICK_NOUN} on ((?:the )?play) (?:starts|begins|launches) the game$",
+@@ -8471,7 +8498,7 @@
+     board = (flips or re.search(r"\b(?:mines?|minefield|dis[ck]s?|connect four|four in a row)\b", text)
+              and re.search(r"\b(?:board|column|flip|square|tiles?|cells?|slots?|in a row|bracket|diagonal|vacant|trap)\w*\b", text))
+     mouse = (re.search(COLOR_NAME, text) and re.search(r"\b(?:mouse|left button|click\w*|tap|drag\w*)\b", text)
+-             and re.search(r"\b(?:drag\w*|release|shoot\w*|fire|shots?|targets?|hit|aim\w*)\b", text))
++             and re.search(r"\b(?:drag\w*|release|let go|shoot\w*|fire|shots?|targets?|hit|aim\w*)\b", text))
+     from targeting import immediate_click
+     if not (runner or board or mouse) or immediate_click(controls, goal):
+         return ordinary
+@@ -8479,8 +8506,8 @@
+     # A condition may be stated separately from the key, including in the other field.
+     restriction = (r"\b(?:(?:only|never|cannot|do not|don['’]t|can['’]t|must not) "
+                    r"(?:start|begin|launch|open play|get started)|"
+-                   rf"(?:starting|launching|{ROUND_SUBJECT}|space(?:[ -]?bar)?|enter|return)(?: key)? "
+-                   r"(?:(?:is|remains) )?(?:disabled|locked|unavailable|not (?:yet )?(?:ready|enabled))|"
++                   rf"(?:(?:start|launch)(?:ing)?|{ROUND_EVENT}|space(?:[ -]?bar)?|enter|return)(?: key)? "
++                   r"(?:(?:is|remains) )?(?:disabled|locked|unavailable|forbidden|prohibited|not (?:yet )?(?:ready|enabled))|"
+                    r"(?:starts?|begins?|launch(?:es)?) (?:only |once |after |if |unless |on (?:green|red|a signal))|"
+                    r"(?:start|begin|launch) when |(?:starting|launching) (?:requires|depends on) )")
+     if re.search(restriction, text):
+@@ -8514,7 +8541,7 @@
+             if not re.search(trigger, first):
+                 parts[index].append(clause)
+                 continue
+-            command = launch_phrase(first)
++            command = launch_phrase(first, runner)
+             if not command:
+                 if re.search(cue, first) or re.search(BUTTON_MENTION, first) or re.search(
+                         r"\b(?:when|once|after|unless|requires|before|until|if|provided)\b", first):
+@@ -8628,9 +8655,24 @@
+             for word in words}
+
+
+-def glyph_readings(patch):
++def glyph_match(ink, groups):
++    glyphs = [glyph_shape(ink.crop((left, 0, right, ink.height))) for left, right in groups]
++
++    def cost(seen, shapes):
++        return min((seen ^ shape).bit_count() / max(1, (seen | shape).bit_count()) for shape in shapes)
++
++    scores = []
++    for word, cases in key_glyphs().items():
++        error = min(sum(cost(glyph, shapes) for glyph, shapes in zip(glyphs, case)) for case in cases)
++        scores.append((error / 5, word))
++    (best, word), (other, _) = sorted(scores)[:2]
++    return word, best, other - best
++
++
++def glyph_readings(patch, *, standalone=False):
+     """Compare a five-letter run in order, with competing controls and HUD words."""
+     low, high = patch.getextrema()
++    tentative = None
+     for fraction in (.30, .46, .60, .72):
+         ink = patch.point(threshold(round(low + fraction * (high - low))))
+         ink = ink.crop(ink.getbbox())
+@@ -8646,22 +8688,21 @@
+                 mid = (start + end) // 2
+                 index = groups.index((start, end))
+                 groups[index:index + 1] = [(start, mid), (mid, end)]
+-        if len(groups) == 5:
+-            break
+-    else:
+-        return None
+-    glyphs = [glyph_shape(ink.crop((left, 0, right, ink.height))) for left, right in groups]
+-
+-    def cost(seen, shapes):
+-        return min((seen ^ shape).bit_count() / max(1, (seen | shape).bit_count()) for shape in shapes)
+-
+-    scores = []
+-    for word, cases in key_glyphs().items():
+-        error = min(sum(cost(glyph, shapes) for glyph, shapes in zip(glyphs, case)) for case in cases)
+-        scores.append((error / 5, word))
+-    (best, word), (other, _) = sorted(scores)[:2]
+-    if word in ("space", "enter") and best < .50 and other - best > .03:
+-        return word.title(), not split and best < .38 and other - best > .05
++        if len(groups) != 5:
++            continue
++        word, best, margin = glyph_match(ink, groups)
++        if word not in ("space", "enter") or best >= .50 or (tentative and tentative != word):
++            return None
++        if not split and best < .38 and margin > .05:
++            # A retried word in a longer caption may veto a competing key.
++            return word.title(), tentative is None or standalone
++        if not tentative and margin > .03:
++            return word.title(), False
++        # A heavy first mask can make a key resemble a HUD label. A later
++        # mask must resolve the same five letters without a guessed split.
++        if split or best >= .38:
++            return None
++        tentative = word
+     return None
+
+
+@@ -8680,7 +8721,7 @@
+         boxes = list(key_word_boxes(mask))
+         if not boxes:
+             mask = plane.point(threshold(round(low + .60 * (high - low))))
+-            boxes = key_word_boxes(mask)
++            boxes = list(key_word_boxes(mask))
+         for l, t, r, b in boxes:
+             aspect = (r - l) / (b - t)
+             if not 0.9 < aspect < 7:
+@@ -8696,7 +8737,10 @@
+             score = min(space_score, enter_score)
+             # In unfamiliar fonts, spacing can spoil a whole-word match.
+             if score >= .30 and (separate or (2.4 < aspect and score < .60)):
+-                recognized = glyph_readings(patch)
++                # A second threshold must not promote one half of a choice.
++                standalone = not any(t <= (y + end) / 2 <= b and (x < l or right > r)
++                                     for x, y, right, end in boxes)
++                recognized = glyph_readings(patch, standalone=standalone)
+                 if recognized:
+                     guess, certain = recognized
+                     if certain:

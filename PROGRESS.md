@@ -2,6 +2,18 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## I got the waiting out of the way
+
+SDCP understood **20 of 24** new ways to start a game and made zero false starts. My Kaggle entry got four right. I needed 18.
+
+Then I gave it six new games. It scored in **one**.
+
+In Fourfold it read the instruction to press Enter. It also read “wait for the computer’s blue disc to land.” That part came after my turn. SDCP decided to get the waiting out of the way first.
+
+[Six first attempts](media/practice-demos/first-reply/fresh.mp4) · [Five scoring rematches](media/practice-demos/first-reply/rematch.mp4)
+
+[How I tested it](benchmarks/round-entry/confidence/README.md) · [Opening replies](benchmarks/round-entry/confidence/trial-openings.json) · [New scores](benchmarks/round-entry/confidence/fresh/results.json) · [Rematch scores](benchmarks/round-entry/confidence/rematch/results.json) · [72 consecutive hits](benchmarks/round-entry/confidence/rematch/aim-596.jpg) · [Issue #398](https://github.com/lucronn/sdcp/issues/398)
+
 ## Is that board ready to play?
 
 SDCP kept clicking a perfectly good board while the game waited for Enter. I taught it to check the sign first, press the key and wait for the game to respond.

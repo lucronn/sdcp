@@ -1,0 +1,155 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Mesa Mail</title>
+<style>body { margin: 0 } canvas { display: block }</style>
+<canvas width="640" height="400"></canvas>
+<script>
+'use strict';
+const pen = document.querySelector('canvas').getContext('2d');
+const foot = 307;
+const courier = 110;
+let started = false;
+let spaceHeld = false;
+let previous = null;
+let time = 0;
+let jump = -2;
+let score = 0;
+let message = '';
+let feedbackUntil = 0;
+let crate = 444;
+let crossed = 0;
+let hit = false;
+const gaps = [390, 456, 347, 402, 366];
+
+document.addEventListener('keydown', event => {
+  if (event.code !== 'Space' || event.repeat || spaceHeld) return;
+  event.preventDefault();
+  spaceHeld = true;
+  if (!started) started = true;
+  else if (time - jump >= 1) jump = time;
+});
+document.addEventListener('keyup', event => {
+  if (event.code === 'Space') spaceHeld = false;
+});
+
+function box(x, y, w, h, color) {
+  pen.fillStyle = color;
+  pen.fillRect(Math.round(x), Math.round(y), w, h);
+}
+function label(text, x, y, size, color) {
+  pen.fillStyle = color;
+  pen.font = 'bold ' + size + 'px monospace';
+  pen.fillText(text, x, y);
+}
+
+function landscape(distance) {
+  const sky = pen.createLinearGradient(0, 32, 0, 280);
+  sky.addColorStop(0, '#693f80');
+  sky.addColorStop(.62, '#ef7972');
+  sky.addColorStop(1, '#ffcf84');
+  box(0, 32, 640, 280, sky);
+  pen.fillStyle = '#ffe594';
+  pen.beginPath();
+  pen.arc(510, 168, 79, 0, 2 * Math.PI);
+  pen.fill();
+  for (let i = 0; i < 6; i++) box(430, 170 + 13*i, 160, i+1, '#fb9974');
+  for (let i = 0; i < 22; i++) {
+    box((i * 173 + 640 - distance * .012 % 640) % 640, 48 + i * 53 % 94, 2, 2, '#ffdbbd');
+  }
+  for (let i = 0; i < 5; i++) {
+    const x = 224*i - 180 - distance * .12 % 224;
+    box(x, 229, 224, 78, '#b45062');
+    box(x + 10, 207, 124, 23, '#b45062');
+    box(x + 25, 179, 96, 31, '#b45062');
+    box(x + 40, 164, 32, 20, '#b45062');
+    box(x + 64, 185, 53, 7, '#cc6062');
+    box(x + 150, 188, 26, 46, '#b45062');
+    box(x + 155, 176, 15, 17, '#b45062');
+  }
+  for (let i = 0; i < 5; i++) {
+    const x = 208*i - 154 - distance * .38 % 208;
+    box(x, 268, 208, 41, '#6d3d5a');
+    box(x+42, 254, 113, 19, '#6d3d5a');
+    box(x+61, 238, 72, 18, '#6d3d5a');
+    box(x+13, 216, 9, 55, '#6d3d5a');
+    box(x+2, 240, 30, 7, '#6d3d5a');
+    box(x+2, 229, 6, 14, '#6d3d5a');
+    box(x+28, 222, 6, 23, '#6d3d5a');
+  }
+  box(0, foot, 640, 93, '#302641');
+  box(0, foot, 640, 7, '#ffd58a');
+  box(0, foot+7, 640, 14, '#d66b54');
+  for (let i = 0; i < 13; i++) {
+    const x = 58*i - distance % 58;
+    box(x, 318, 23, 4, '#aa4650');
+    box(x+22, 332, 12, 4, '#67394d');
+  }
+}
+
+function drawCourier(rise) {
+  const y = foot - rise;
+  const step = rise > 0 ? 6 : Math.round(6 * Math.sin(time*19));
+  const ink = '#251e39';
+  box(courier-17, foot-4, 34, 4, ink);
+  box(courier-7-step, y-12, 9, 12, ink);
+  box(courier+3+step, y-12, 9, 12, ink);
+  box(courier-13, y-33, 26, 23, ink);
+  box(courier-10, y-30, 19, 16, '#35d8ba');
+  box(courier-32, y-36, 30, 6, '#ffc74c');
+  box(courier-39, y-41, 15, 6, '#ffc74c');
+  box(courier-13, y-56, 30, 25, ink);
+  box(courier-10, y-53, 24, 19, '#fff2c2');
+  box(courier+7, y-46, 4, 8, ink);
+  box(courier-16, y-58, 34, 10, '#30d7bf');
+  box(courier-14, y-52, 38, 5, ink);
+  box(courier-19, y-29, 18, 14, '#fff5d8');
+  box(courier-15, y-25, 10, 3, '#d45b50');
+}
+
+function frame(now) {
+  if (started && previous !== null) time += (now - previous) / 1000;
+  previous = now;
+  const distance = 176 * time;
+  const age = time - jump;
+  const rise = Math.max(0, 396 * age * (1-age));
+  const x = crate - distance;
+  if (Math.abs(x - courier) <= 29 && rise < 34 && !hit) {
+    hit = true;
+    message = 'BUMP!';
+    feedbackUntil = time + .55;
+  }
+  if (x < courier - 29 && !hit && rise > 0) {
+    score++;
+    message = 'CLEAR +1';
+    feedbackUntil = time + .65;
+    hit = true;
+  }
+  landscape(distance);
+  for (let i = 0, bx = x; bx < 660; i++, bx += gaps[(crossed+i-1)%gaps.length]) {
+    box(bx-16, foot-34, 32, 34, '#291d37');
+    box(bx-12, foot-30, 24, 26, '#ff8b38');
+    box(bx-12, foot-25, 24, 7, '#fff3ba');
+    box(bx-12, foot-12, 24, 5, '#fff3ba');
+  }
+  if (x < -18) {
+    crate += gaps[crossed % gaps.length];
+    crossed++;
+    hit = false;
+  }
+  drawCourier(rise);
+  if (!started) {
+    label('MESA MAIL', 32, 98, 50, '#fff5ca');
+    label('Press Space to start', 35, 134, 22, '#fffaf1');
+  } else {
+    label(Math.floor(distance / 10) + ' m', 32, 79, 29, '#fff5ca');
+    label(score + ' CLEARED', 32, 105, 16, '#fff5ca');
+    if (time < feedbackUntil) label(message, 76, 134, 20, '#fffaf1');
+  }
+  label('Space   /   Jump the barriers', 32, 377, 18, '#ffeabc');
+  box(0, 0, 640, 32, '#18141f');
+  box(16, 8, 16, 16, started ? '#fafafa' : '#454545');
+  for (let i = 0; i < 8; i++) box(200 + i*32, 8, 16, 16, i < score ? '#fafafa' : '#454545');
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
