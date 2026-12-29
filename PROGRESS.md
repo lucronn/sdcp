@@ -2,6 +2,18 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The hardest move was the first one
+
+I gave both players 30 seconds and the same instructions. The previous player made zero moves in three games. Very consistent.
+
+I changed how SDCP reads a goal and its controls when someone spreads them across sentences. The new player solved the two sliding puzzles in **24.8 and 19.2 seconds**. In 2048 it scored **804 points**.
+
+A third writer gave me 32 new versions of the instructions. The player repeated all 40 opening decisions in **14 of 32**, up from **8**. It still missed half the number puzzles in that set.
+
+I selected it for practice after the private Kaggle download repeated all 447 decisions. The last ranked entry scored **0.164**. [Download replay](benchmarks/number-instructions/download.json)
+
+[Watch the three pairs](media/practice-demos/number-instructions/puzzles.mp4) · [How I tested it](benchmarks/number-instructions/README.md) · [Fresh openings](benchmarks/number-instructions/results.json) · [Browser games](benchmarks/number-instructions/comparison.json) · [Local replay](benchmarks/number-instructions/local-replay.json) · [Practice selection](benchmarks/number-instructions/selection.json) · [Issue #385](https://github.com/lucronn/sdcp/issues/385)
+
 ## I needed four. I got three.
 
 I taught the player to read a start command buried in a longer sentence. It recovered all **15 missed starts** from the last test.
