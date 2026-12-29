@@ -2,6 +2,18 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Six mines in three squares
+
+I taught SDCP that a blank square meant zero. I forgot to teach it what a zero looked like.
+
+It read a printed zero as a six and spent 28 seconds waiting for the other three squares to turn up.
+
+The new reader fills the hole in the digit and checks how far it extends. In Moon Survey it saw three safe moves and asked for the next square in **2.4 milliseconds**. It opened **25 safe squares**, up from one, and hit zero mines. The [slow replay](media/practice-demos/printed-zero/six-mines-three-squares.mp4) shows the original pixels and gives the click twenty times as much screen time.
+
+It read **119 of 120** new zeroes correctly. It called the other one an eight. Across 19 familiar practice fields the score rose from **31 to 45 out of 152**. Two games improved and the other 17 repeated every move. My practice judge only counts the first eight safe clicks per game.
+
+[Comparison](benchmarks/round-entry/printed-zero/README.md) · [Measurements](benchmarks/round-entry/printed-zero/summary.json) · [Clicks and clues](benchmarks/round-entry/printed-zero/readings.json) · [Registered test](https://github.com/lucronn/sdcp/issues/399#issuecomment-8200416519)
+
 ## The second Space
 
 The game said “Press Space to run, then tap Space to jump.” SDCP got the first part right and spent the next 148 turns watching a hare hit crates.

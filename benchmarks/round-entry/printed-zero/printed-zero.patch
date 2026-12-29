@@ -1,0 +1,66 @@
+--- a/minefield.py
++++ b/minefield.py
+@@ -5,7 +5,7 @@
+ from itertools import combinations
+ import re
+ 
+-from PIL import Image
++from PIL import Image, ImageDraw
+ from action_receipt import applied as action_applied
+ from numbered_tile_fonts import counter_alphabet, serif_flag_letters
+ 
+@@ -199,6 +199,9 @@
+     padx, pady = max(2, w//inset), max(2, h//inset)
+     face = picture.crop((x+padx, y+pady, x+w-padx, y+h-pady))
+     number = read_number(face, 3)
++    # The shared puzzle reader models blank space and digits 1 through 8.
++    if number in (None, 6, 8) and printed_zero(face):
++        return 0
+     return number if number is not None and 0 <= number <= 8 else UNREAD
+ 
+ 
+@@ -355,6 +358,44 @@
+     if scores[0][0] > .36 or scores[1][0] - scores[0][0] < .045:
+         return None
+     return scores[0][1]
++
++
++def printed_zero(face):
++    """Check for a tall enclosed hole and a match to the printed digit."""
++    pixels = np.asarray(face, dtype=np.int16)
++    paper = np.median(pixels[[0, 0, -1, -1], [0, -1, 0, -1]], axis=0)
++    contrast = np.abs(pixels - paper).max(axis=2)
++    peak = contrast.max()
++    if peak < 40:
++        return False
++    h, w = contrast.shape
++    votes = 0
++    for level in (.36, .46, .56):
++        ink = contrast >= level * peak
++        rows, cols = np.nonzero(ink)
++        top, left = rows.min(), cols.min()
++        bottom, right = rows.max() + 1, cols.max() + 1
++        if (top == 0 or left == 0 or bottom == h or right == w
++                or bottom - top < 9 or abs(left + right - w) > .28 * w):
++            return False
++        cx, cy = int((left + right) // 2), int((top + bottom) // 2)
++        if ink[cy, cx]:
++            return False
++        # A break connects the hole to the outside. Six and eight have
++        # smaller holes, even where compression obscures a middle stroke.
++        mask = Image.frombytes("L", (w, h), ink.tobytes())
++        ImageDraw.floodfill(mask, (cx, cy), 2)
++        if mask.getpixel((0, 0)) == 2:
++            return False
++        hole = np.asarray(mask) == 2
++        if 2 * hole.any(axis=1).sum() < bottom - top:
++            return False
++        digit = printed_digit(glyph_shape(ink))
++        if digit == 0:
++            votes += 1
++        elif digit is not None:
++            return False
++    return votes >= 2
+ 
+ 
+ def flag_balance(gray, grid):
