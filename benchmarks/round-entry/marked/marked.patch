@@ -1,0 +1,132 @@
+diff --git a/disc_board.py b/disc_board.py
+--- a/disc_board.py
++++ b/disc_board.py
+@@ -199,7 +199,28 @@
+     return [(int(run[0]), int(run[-1]) + 1) for run in runs if len(run) and run[-1] - run[0] >= 80]
+
+
+-def read_cells(rgb, box, with_rings=False):
++def disc_colors(pixels):
++    hi, lo = pixels.max(axis=-1), pixels.min(axis=-1)
++    return (hi < 105) & (hi - lo < 54), (lo > 152) & (hi - lo < 64)
++
++
++def marked_disc(ring, surface, centers, unknown, opponent):
++    """A last-move dot can obscure the center, but a hint lacks the surrounding disc."""
++    possible = unknown & (np.ptp(centers, axis=-1) >= 60)
++    possible &= np.abs(centers - surface).max(axis=-1) >= 60
++    if not possible.any():
++        return None
++    for a, b in ((.24, .17), (.29, .205)):
++        band = ring(a, b)
++        face = disc_colors(band)[opponent]
++        face &= np.abs(band - surface).max(axis=-1) >= 58
++        face &= np.abs(band - centers).max(axis=-1) >= 58
++        possible &= face.all(axis=0)
++    indices = np.flatnonzero(possible)
++    return int(indices[0]) if len(indices) == 1 else None
++
++
++def read_cells(rgb, box, with_rings=False, *, reply=None):
+     x, y, w, h = box
+     # Check that the same playing surface surrounds all 64 centers.
+     def samples(offsets):
+@@ -212,11 +233,13 @@
+     highlight = on_field < 3
+     if surface.max() - surface.min() < 32 or highlight.sum() > 1:
+         return None
+-    centers = samples([(-.13, 0), (.13, 0), (0, -.13), (0, .13),
+-                       (-.1, -.1), (-.1, .1), (.1, -.1), (.1, .1)])
+-    hi, lo = centers.max(axis=-1), centers.min(axis=-1)
+-    dark = ((hi < 105) & (hi - lo < 54)).sum(axis=0)
+-    light = ((lo > 152) & (hi - lo < 64)).sum(axis=0)
++
++    def ring(a, b):
++        return samples([(-a, 0), (a, 0), (0, -a), (0, a),
++                        (-b, -b), (-b, b), (b, -b), (b, b)])
++
++    centers = ring(.13, .1)
++    dark, light = (face.sum(axis=0) for face in disc_colors(centers))
+     field = np.abs(centers - surface).max(axis=-1) < 58
+     blank = field.sum(axis=0)
+     # A narrow outline can cover all eight samples. Only clear a disc
+@@ -228,11 +251,7 @@
+     dark[hollow] = light[hollow] = 0
+     known = (dark >= 6).astype(int) + (light >= 6) + (blank >= 6)
+     if np.any(known == 0):
+-        inside = samples([(-.06, 0), (.06, 0), (0, -.06), (0, .06),
+-                          (-.06, -.06), (-.06, .06), (.06, -.06), (.06, .06)])
+-        inner_hi, inner_lo = inside.max(axis=-1), inside.min(axis=-1)
+-        inner_dark = ((inner_hi < 105) & (inner_hi - inner_lo < 54)).sum(axis=0)
+-        inner_light = ((inner_lo > 152) & (inner_hi - inner_lo < 64)).sum(axis=0)
++        inner_dark, inner_light = (face.sum(axis=0) for face in disc_colors(ring(.06, .06)))
+         # A small disc still needs evidence on both rings. Preserve ambiguous colors.
+         dark = np.where((known == 0) & (dark >= 4) & (light == 0) & (inner_dark >= 7), 8, dark)
+         light = np.where((known == 0) & (light >= 4) & (dark == 0) & (inner_light >= 7), 8, light)
+@@ -249,17 +268,31 @@
+     board = tuple(sum(1 << int(i) for i in np.flatnonzero(count >= 6)) for count in (dark, light))
+
+     def contrast(a, b):
+-        pixels = samples([(-a, 0), (a, 0), (0, -a), (0, a),
+-                          (-b, -b), (-b, b), (b, -b), (b, b)])
+-        return np.abs(pixels - surface).max(axis=3) >= 58
++        return np.abs(ring(a, b) - surface).max(axis=3) >= 58
+
+     # Wide rings can leave all eight center samples the color of an empty cell.
+     rim = (~field | contrast(.11, .08) | contrast(.16, .11) | contrast(.20, .14)).sum(axis=0)
+     unknown = (known == 0) | ((blank >= 6) & (rim >= 7))
+     rings = 0
++    if reply is not None:
++        previous, opponent = reply
++        index = marked_disc(ring, surface, centers_rgb, unknown & (blank < 6), opponent)
++        if index is None:
++            return None
++        bit = 1 << index
++        # Compare every observed disc, including the flips, with a single
++        # opposing move from the position we saw after our previous click.
++        observed = board[opponent] | bit, board[1 - opponent]
++        if place(*previous[::-1], bit) != observed:
++            return None
++        board = observed if opponent == 0 else observed[::-1]
++        unknown.flat[index] = False
++        (dark, light)[opponent].flat[index] = 8
+     if np.any(unknown):
+         hints = sum(1 << int(i) for i in np.flatnonzero(unknown))
+         moves = legal(*board), legal(*board[::-1])
++        if reply is not None and hints & ~moves[1 - opponent]:
++            return None
+         if all(hints & ~side for side in moves):
+             return None
+         dots = centers_rgb[unknown]
+@@ -407,6 +440,20 @@
+     def __init__(self, side):
+         self.side = side
+         self.picture = self.reading = self.expected = None
++        self.viewport = self.read_frame = None
++
++    def marked_reply(self, image, frame, viewport):
++        if (self.expected is None or self.viewport != viewport or type(frame) is not int
++                or type(self.read_frame) is not int or frame <= self.read_frame):
++            return None
++        board, box = self.reading
++        opponent = 1 if self.side == 'black' else 0
++        witnessed = board if opponent == 1 else board[::-1]
++        if witnessed != self.expected:
++            return None
++        rgb = np.asarray(image.convert('RGB'), dtype=np.int16)
++        result = read_cells(rgb, box, True, reply=(witnessed, opponent))
++        return (result, box) if result is not None else None
+
+     def decide(self, obs, thumbnail):
+         if (not obs.image or self.picture == obs.image or obs.held.get('keys') or obs.held.get('buttons')
+@@ -417,6 +464,10 @@
+         image = thumbnail(obs.image, min(512, width))
+         previous = self.reading[1] if self.reading and image.size == self.size else None
+         reading = read_board(image, previous, with_rings=True)
++        frame = getattr(obs, 'frame', None)
++        if reading is None and previous:
++            reading = self.marked_reply(image, frame, (width, height))
++        self.viewport, self.read_frame = (width, height), frame
+         self.size = image.size
+         if reading is None:
+             self.reading = None

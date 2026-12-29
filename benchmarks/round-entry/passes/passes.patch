@@ -1,0 +1,110 @@
+diff --git a/agent.py b/agent.py
+--- a/agent.py
++++ b/agent.py
+@@ -10632,8 +10632,11 @@
+                     receipt, "click", self.board_click, obs.frame):
+                 self.board_invalid = True
+                 return skip
+-            if due and not self.discs:
+-                self.columns.observe_drop(obs)
++            if due:
++                if self.discs:
++                    self.discs.confirmed_click = self.board_click
++                else:
++                    self.columns.observe_drop(obs)
+             self.board_click = None
+         if (obs.held.get("keys") or obs.held.get("buttons") or obs.program_left_s > 0
+                 or any(s.get("keys") or s.get("buttons") for s in obs.program)):
+diff --git a/disc_board.py b/disc_board.py
+--- a/disc_board.py
++++ b/disc_board.py
+@@ -204,7 +204,7 @@
+     return (hi < 105) & (hi - lo < 54), (lo > 152) & (hi - lo < 64)
+
+
+-def marked_disc(ring, surface, centers, unknown, opponent):
++def marked_disc(ring, surface, centers, unknown, owner):
+     """A last-move dot can obscure the center, but a hint lacks the surrounding disc."""
+     possible = unknown & (np.ptp(centers, axis=-1) >= 60)
+     possible &= np.abs(centers - surface).max(axis=-1) >= 60
+@@ -212,7 +212,7 @@
+         return None
+     for a, b in ((.24, .17), (.29, .205)):
+         band = ring(a, b)
+-        face = disc_colors(band)[opponent]
++        face = disc_colors(band)[owner]
+         face &= np.abs(band - surface).max(axis=-1) >= 58
+         face &= np.abs(band - centers).max(axis=-1) >= 58
+         possible &= face.all(axis=0)
+@@ -275,23 +275,22 @@
+     unknown = (known == 0) | ((blank >= 6) & (rim >= 7))
+     rings = 0
+     if reply is not None:
+-        previous, opponent = reply
+-        index = marked_disc(ring, surface, centers_rgb, unknown & (blank < 6), opponent)
++        previous, owner, next_side = reply
++        index = marked_disc(ring, surface, centers_rgb, unknown & (blank < 6), owner)
+         if index is None:
+             return None
+         bit = 1 << index
+-        # Compare every observed disc, including the flips, with a single
+-        # opposing move from the position we saw after our previous click.
+-        observed = board[opponent] | bit, board[1 - opponent]
+-        if place(*previous[::-1], bit) != observed:
+-            return None
+-        board = observed if opponent == 0 else observed[::-1]
++        # The last move may be ours if the opponent has to pass.
++        observed = board[owner] | bit, board[1 - owner]
++        if place(*previous, bit) != observed:
++            return None
++        board = observed if owner == 0 else observed[::-1]
+         unknown.flat[index] = False
+-        (dark, light)[opponent].flat[index] = 8
++        (dark, light)[owner].flat[index] = 8
+     if np.any(unknown):
+         hints = sum(1 << int(i) for i in np.flatnonzero(unknown))
+         moves = legal(*board), legal(*board[::-1])
+-        if reply is not None and hints & ~moves[1 - opponent]:
++        if reply is not None and hints & ~moves[next_side]:
+             return None
+         if all(hints & ~side for side in moves):
+             return None
+@@ -441,19 +440,32 @@
+         self.side = side
+         self.picture = self.reading = self.expected = None
+         self.viewport = self.read_frame = None
++        self.confirmed_click = None
+
+     def marked_reply(self, image, frame, viewport):
+         if (self.expected is None or self.viewport != viewport or type(frame) is not int
+                 or type(self.read_frame) is not int or frame <= self.read_frame):
+             return None
+         board, box = self.reading
+-        opponent = 1 if self.side == 'black' else 0
+-        witnessed = board if opponent == 1 else board[::-1]
+-        if witnessed != self.expected:
+-            return None
++        side = 0 if self.side == 'black' else 1
++        witnessed = board if side == 0 else board[::-1]
++        ours = witnessed != self.expected
++        if ours:
++            if self.confirmed_click != self.read_frame:
++                return None
++            next_side = 1 - side if legal(*self.expected[::-1]) else side
++            reply = witnessed, side, next_side
++        else:
++            reply = witnessed[::-1], 1 - side, side
+         rgb = np.asarray(image.convert('RGB'), dtype=np.int16)
+-        result = read_cells(rgb, box, True, reply=(witnessed, opponent))
+-        return (result, box) if result is not None else None
++        result = read_cells(rgb, box, True, reply=reply)
++        if result is None:
++            return None
++        if ours:
++            pictured = result[0] if side == 0 else result[0][::-1]
++            if pictured != self.expected:
++                return None
++        return result, box
+
+     def decide(self, obs, thumbnail):
+         if (not obs.image or self.picture == obs.image or obs.held.get('keys') or obs.held.get('buttons')

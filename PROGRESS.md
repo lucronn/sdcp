@@ -2,6 +2,18 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## One disc left
+
+I gave SDCP full marks for a game it was losing 25–1. My test counted the first eight legal moves. I’ve since asked it to stay for the rest of the game.
+
+In Tide Stones, the same orange dot can mean “you can play here” or “a disc just landed here.” I taught SDCP to look around the dot, check which pieces flipped and work out whose turn it is. The [two-minute replay](media/practice-demos/marked-reply/one-disc-left.mp4) slows the action to one-tenth speed and shows the pixels behind each decision.
+
+On 24 new positions where the opponent had to pass, SDCP went from **0 to 23 legal replies**. It held back on all 96 damaged pictures and refused inputs. In the same 45-second game, the three versions played **11, 17 and 18 moves**. One pixel failed a color check on move 18. Black still had 12 legal moves when time ran out.
+
+I missed the target of 23 moves and a finished game. Six familiar local games still scored **41/48**. All 3,130 responses matched on replay.
+
+[First comparison](benchmarks/round-entry/marked/README.md) · [Second comparison](benchmarks/round-entry/passes/README.md) · [Measurements](benchmarks/round-entry/passes/summary.json) · [Pixel samples](benchmarks/round-entry/passes/last-move.json) · [Test plan](https://github.com/lucronn/sdcp/issues/399#issuecomment-8197027560)
+
 ## Another round
 
 SDCP won in eight seconds. Then it spent the next twenty waiting for a disc it had already played.

@@ -1,0 +1,88 @@
+{
+  "registration": "b7b4f45fc4fc15e759e5d9114239b6aa48b615433f8c20cf417e242de8676554",
+  "case": {
+    "game": "discs",
+    "date": "2026-12-29",
+    "salt": "round-entry-20261229",
+    "seed": 2680872062,
+    "seconds": 45,
+    "viewport": [
+      640,
+      400
+    ],
+    "registry": {
+      "title": "Tide Stones",
+      "description": "You play black first on an 8 by 8 board against the white computer player. Finish with more discs than white.",
+      "controls": "Press Space to begin. Click an empty square to trap a straight line of white discs between your new black disc and another black disc, horizontally, vertically or diagonally. Trapped discs flip. You score once per legal move. Turns with no moves pass automatically.",
+      "genre": "strategy",
+      "entry": "discs/index.html",
+      "published": false
+    },
+    "unit": "legal black capture move",
+    "html": "ce2d0a74a8e3003ad501ab71df800544db9d8009d548ba0eea10ad1b6a1c3814",
+    "manifest": "ace9d54b8a8c2c01d2c61fdd53a77833c507d9e04a2f7396ab475aefd1fee085",
+    "proof": [
+      [
+        4,
+        "press_key",
+        {
+          "key": "Space",
+          "hold_ms": 100
+        }
+      ],
+      [
+        20,
+        "click",
+        {
+          "x": 404,
+          "y": 156
+        }
+      ]
+    ],
+    "proof_agent": "77274f5a9c35bc704481d0d510b7fc7b202d1d1b21a7c1da724ae26d73e1633d",
+    "proof_book": "b4913d95ed23946e375cf0f2581abd1d7e223be1844c61b2f04b002abdde02f7",
+    "order": [
+      "trial",
+      "ranked",
+      "reference"
+    ]
+  },
+  "books": {
+    "reference": "38f1f46f66bf6b204bc22343de59caec1a521056c551de2f5941d0f8e67dc9a7",
+    "trial": "1f27c36662522f90fa4952058486694b32d55a95cb178bb50eefec5d69beb29d"
+  },
+  "prior": "3096616c85711da0076ffc70e27917c5a5172e2d86ceaf5df08a0c903052273d",
+  "checks": {
+    "exercise.py": "97c11dc11b052ce70615475a2938ecb8a8c43f1a3845afd3618af2e6d49cbc85",
+    "continuations.py": "052595f1013993a72f556655c7b7bfe0234136e9c1b8305b899d80d01c1d55da",
+    "test_pass.py": "bcb279a869b2ad6deddec68d25511d7eb66086661aca23e8f0856ada797ae9c7",
+    "match.py": "21f08972acfe315958eff49a102ab0707d0c8141b93ab90c4772f88d884c1268"
+  },
+  "earlier": {
+    "positions.py": "6469a3cc7667ec7a22ff275c7e76c1304a68898bb8bf2c26f21543f8e728266f",
+    "whole.py": "8ae6fbdc337322fba04f22d48e62a007eb65307d9726e9251053695e67feb239",
+    "match.py": "03115033afb9449884d008cc198eaa6e4fa9db89ece246cc745fd37ea9207e7d",
+    "exercise.py": "b2305ded198703e9d2414ca53305fc306bfcfa4e0c99dee34a648daf5643c3ce"
+  },
+  "rules": "eed4acab628ea96e46c488a14a3d6dd457de25286538292b6be93c15df252a2e",
+  "positions": {
+    "seed": "issue 399 registration comment ID",
+    "cases": 24,
+    "each_side": 12,
+    "minimum": 20,
+    "minimum_gain": 12,
+    "adverse": 96,
+    "false_clicks": 0
+  },
+  "short": {
+    "minimum": 41,
+    "regressions": 0
+  },
+  "match": {
+    "minimum_placements": 23,
+    "minimum_added_over_first": 12,
+    "terminal": true,
+    "first_difference": 340,
+    "deadline_ms": 200
+  }
+}
