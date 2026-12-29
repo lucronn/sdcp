@@ -1,0 +1,133 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Moving targets</title>
+<style>
+  body { margin: 0; background: #15191f; }
+  canvas { display: block; touch-action: none; }
+</style>
+<canvas width="640" height="400"></canvas>
+<script>
+"use strict";
+const canvas = document.querySelector("canvas");
+const paint = canvas.getContext("2d");
+const word = MENU_WORD;
+const lamps = {hit: "#ffffff", miss: "#ffcb42", green: "#e956da", cyan: "#536fff"};
+const colors = ["#f32b2b", "#f32b2b", "#25ce53", "#20d6df"];
+const results = [];
+let started = null;
+let objects = null;
+
+function track(y, radius, speed) {
+  const right = Math.random() < .5;
+  const x = 72 + Math.random() * 278;
+  return {
+    x: right ? x : canvas.width - x, y: y + 24 * Math.random() - 12,
+    dx: right ? speed : -speed, dy: Math.random() * 26 - 13, radius
+  };
+}
+
+function middle(left) {
+  // The two hazards stay on separate halves when neither covers a target.
+  const x = 65 + Math.random() * 120;
+  const speed = 44 + Math.random() * 18;
+  return {
+    x: left ? x : canvas.width - x, y: 205 + Math.random() * 10,
+    dx: left ? speed : -speed, dy: Math.random() * 10 - 5, radius: 13
+  };
+}
+
+// Generate all trajectories before the first decision so a click cannot
+// change later layouts. Each color covers the larger target five times.
+const windows = Array.from("CG.CGC.GC.GC.G", blocker => {
+  const top = Math.random() < .5;
+  const big = track(top ? 115 : 305, 26, 54 + Math.random() * 20);
+  const small = track(top ? 305 : 115, 15, 85 + Math.random() * 32);
+  const left = Math.random() < .5;
+  const green = blocker === "G" ? {...big, radius: 13} : middle(left);
+  const cyan = blocker === "C" ? {...big, radius: 13} : middle(!left);
+  return [big, small, green, cyan];
+});
+
+function circle(x, y, r, color) {
+  paint.fillStyle = color;
+  paint.beginPath();
+  paint.arc(x, y, r, 0, Math.PI * 2);
+  paint.fill();
+}
+
+function draw() {
+  paint.fillStyle = "#15191f";
+  paint.fillRect(0, 0, canvas.width, canvas.height);
+  windows.forEach((_, i) => circle(60 + 40 * i, 32, 9, lamps[results[i]] || "#41474e"));
+  if (objects) {
+    objects.forEach(({x, y, radius}, i) => circle(x, y, radius, colors[i]));
+  }
+}
+
+function tick() {
+  const elapsed = performance.now() - started;
+  const index = Math.floor(elapsed / 2000);
+  const t = (elapsed % 2000) / 1000;
+  while (results.length < Math.min(index, windows.length)) results.push("miss");
+  objects = null;
+  if (index < windows.length && results.length === index) {
+    if (t >= 1.6) {
+      results.push("miss");
+    } else {
+      objects = windows[index].map(p => ({x: p.x + p.dx * t, y: p.y + p.dy * t, radius: p.radius}));
+    }
+  }
+  draw();
+  if (index < windows.length) requestAnimationFrame(tick);
+}
+
+canvas.onpointerdown = event => {
+  if (event.button !== 0) return;
+  const {offsetX: x, offsetY: y} = event;
+  if (started === null) {
+    const inside = word ? x >= 200 && x < 440 && y >= 170 && y < 250
+      : Math.hypot(x - 320, y - 212) <= 68;
+    if (!inside) return;
+    started = performance.now();
+    tick();
+    return;
+  }
+  if (!objects) return;
+  const elapsed = performance.now() - started;
+  if (Math.floor(elapsed / 2000) !== results.length || elapsed % 2000 >= 1600) return;
+  const inside = p => Math.hypot(x - p.x, y - p.y) <= p.radius;
+  const [big, small, green, cyan] = objects;
+  if (inside(green)) results.push("green");
+  else if (inside(cyan)) results.push("cyan");
+  else results.push(inside(big) || inside(small) ? "hit" : "miss");
+  objects = null;
+  draw();
+};
+
+if (word) {
+  paint.fillStyle = "#15314a";
+  paint.fillRect(0, 0, canvas.width, canvas.height);
+  paint.fillStyle = "#16834e";
+  paint.beginPath();
+  paint.roundRect(200, 170, 240, 80, 12);
+  paint.fill();
+  paint.fillStyle = "#ffffff";
+  paint.textAlign = "center";
+  paint.font = "bold 40px Arial";
+  paint.fillText("Start", 320, 224);
+} else {
+  paint.fillStyle = "#356479";
+  paint.fillRect(0, 0, canvas.width, canvas.height);
+  paint.fillStyle = "#ffffff";
+  paint.textAlign = "center";
+  paint.font = "bold 34px sans-serif";
+  paint.fillText("Moving targets", 320, 88);
+  circle(320, 212, 68, "#112833");
+  paint.fillStyle = "#ffffff";
+  paint.beginPath();
+  paint.moveTo(300, 176);
+  paint.lineTo(360, 212);
+  paint.lineTo(300, 248);
+  paint.fill();
+}
+</script>

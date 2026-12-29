@@ -2,6 +2,18 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## I told it to ignore cyan
+
+Cyan got in the way five times. My player hit it five times.
+
+I found the bug in the start button code. My player dropped the second color restriction when it clicked Play. I fixed that and taught it to track each color separately.
+
+The first game went from **9 hits and 5 penalties to 14 hits and zero penalties**. In the second, the old player spent 30 seconds staring at the Start button. The new one hit all 14.
+
+It also hit **1,003 of 1,008** clear shots on new layouts and held fire all 2,016 times it should have.
+
+[Watch the comparison](media/practice-demos/hazard-colors/hazards.mp4) · [Browser results](benchmarks/hazard-colors/comparison.json) · [Moving targets](benchmarks/hazard-colors/results.json) · [The five misses](benchmarks/hazard-colors/README.md) · [Kaggle replay](benchmarks/hazard-colors/download.json) · [Practice selection](benchmarks/hazard-colors/selection.json) · [Issue 381](https://github.com/lucronn/sdcp/issues/381)
+
 ## I lost five games to word order
 
 “Click Play to start.” Worked fine.
