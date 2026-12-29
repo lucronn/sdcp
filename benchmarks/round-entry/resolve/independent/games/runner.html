@@ -1,0 +1,201 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Dune Post</title>
+<style>
+  body { margin: 0; background: #251e34; }
+  canvas { display: block; }
+</style>
+<canvas width="640" height="400"></canvas>
+<script>
+const ctx = document.querySelector("canvas").getContext("2d");
+const foxX = 112;
+const ground = 300;
+let running = false;
+let elapsed = 0;
+let previous = null;
+let held = false;
+let points = 0;
+let distanceLost = 0;
+let jumpStart = -2;
+let hurtUntil = 0;
+let clearedAt = -2;
+let crateX = 506;
+let collided = false;
+let jumped = false;
+let credited = false;
+let released = false;
+let index = 0;
+
+document.addEventListener("keydown", event => {
+  if (event.code !== "Space" && event.key !== " ") return;
+  event.preventDefault();
+  if (event.repeat || held) return;
+  held = true;
+  if (!running) {
+    running = true;
+    previous = null;
+  } else if (elapsed - jumpStart >= 1) {
+    jumpStart = elapsed;
+    released = false;
+  }
+});
+document.addEventListener("keyup", event => {
+  if (event.code === "Space" || event.key === " ") {
+    held = false;
+    released = true;
+  }
+});
+
+function height() {
+  const t = elapsed - jumpStart;
+  return t < 1 ? 420 * t * (1 - t) : 0;
+}
+
+function advance(dt) {
+  elapsed += dt;
+  crateX -= 192 * dt;
+  const gap = crateX - foxX;
+  if (Math.abs(gap) <= 36) {
+    if (height() > 38) {
+      jumped = true;
+    } else if (!collided) {
+      collided = true;
+      distanceLost += 10;
+      hurtUntil = elapsed + 0.45;
+    }
+  }
+  if (gap < -36 && jumped && !collided && !credited && released) {
+    points++;
+    credited = true;
+    clearedAt = elapsed;
+  }
+  if (crateX < -24) {
+    crateX = 664 + [0, 80, 24, 56][index++ % 4];
+    collided = jumped = credited = false;
+  }
+}
+
+function rect(x, y, w, h, color) {
+  ctx.fillStyle = color;
+  ctx.fillRect(x, y, w, h);
+}
+function disk(x, y, radius, color) {
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.arc(x, y, radius, 0, Math.PI * 2);
+  ctx.fill();
+}
+function polygon(color, ...vertices) {
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  for (const [x, y] of vertices) ctx.lineTo(x, y);
+  ctx.closePath();
+  ctx.fill();
+}
+function label(value, x, y, size, color, align = "center") {
+  ctx.textAlign = align;
+  ctx.font = "bold " + size + "px sans-serif";
+  ctx.fillStyle = color;
+  ctx.fillText(value, x, y);
+}
+
+const sky = ctx.createLinearGradient(0, 32, 0, ground);
+sky.addColorStop(0, "#955981");
+sky.addColorStop(0.61, "#ff9772");
+sky.addColorStop(1, "#ffe8ab");
+
+function desert() {
+  rect(0, 32, 640, 368, sky);
+  disk(506, 152, 58, "#ffedb9");
+  for (let i = 0; i < 5; i++) {
+    rect(440, 162 + 10 * i, 135, i + 1, "#ffab79");
+  }
+  for (let x = -((elapsed * 12) % 300); x < 640; x += 300) {
+    polygon("#ce6566", [x, 245], [x + 85, 171], [x + 132, 170],
+      [x + 163, 224], [x + 219, 200], [x + 300, 245], [x + 300, 300], [x, 300]);
+    polygon("#a9475c", [x, 245], [x + 85, 171], [x + 67, 217]);
+  }
+  for (let x = -((elapsed * 35) % 250); x < 640; x += 250) {
+    polygon("#703953", [x, 256], [x + 120, 233], [x + 250, 256],
+      [x + 250, 300], [x, 300]);
+    rect(x + 47, 210, 8, 40, "#703953");
+    rect(x + 36, 218, 6, 15, "#703953");
+    rect(x + 36, 228, 15, 6, "#703953");
+  }
+  rect(0, ground, 640, 100, "#37273f");
+  rect(0, ground, 640, 6, "#ffdc95");
+  rect(0, ground + 6, 640, 8, "#d97656");
+  for (let x = -(elapsed * 192 % 72); x < 640; x += 72) {
+    rect(x, 315, 40, 4, "#834456");
+    rect(x + 42, 326, 12, 4, "#834456");
+  }
+}
+
+function fox() {
+  ctx.save();
+  ctx.translate(foxX, ground - height());
+  const fur = elapsed < hurtUntil ? "#ff6069" : "#f87529";
+  const stride = height() ? 8 : Math.sin(elapsed * 21) * 7;
+  polygon(fur, [-9,-8], [-38,-14], [-52,-36], [-22,-31]);
+  polygon("#fff2d1", [-52,-36], [-43,-20], [-34,-32]);
+  rect(-14 - stride, -13, 10, 13, "#241b31");
+  rect(6 + stride, -13, 10, 13, "#241b31");
+  rect(-19, -28, 36, 20, fur);
+  polygon(fur, [-1,-20], [0,-52], [12,-40], [26,-51], [26,-31], [34,-24], [18,-15]);
+  polygon("#fff2d1", [5,-27], [34,-24], [15,-13]);
+  rect(17,-35,5,5,"#241b31");
+  rect(31,-27,6,5,"#241b31");
+  rect(-21,-31,24,18,"#251e34");
+  rect(-18,-28,18,12,"#ffecba");
+  polygon("#db794f", [-18,-28], [-9,-20], [0,-28]);
+  ctx.restore();
+}
+
+function crate() {
+  ctx.save();
+  ctx.translate(Math.round(crateX), ground);
+  if (collided) ctx.scale(1, 0.42);
+  rect(-19,-38,38,38,"#2d2035");
+  rect(-16,-35,32,32,"#ffce76");
+  rect(-12,-31,24,24,"#a4473b");
+  polygon("#ffce76", [-13,-12], [7,-32], [13,-32], [13,-26], [-8,-6], [-13,-6]);
+  ctx.restore();
+}
+
+function draw() {
+  desert();
+  crate();
+  fox();
+  if (running) {
+    label("DUNE  POST", 24, 70, 21, "#fff4cb", "left");
+    label(Math.floor(20 * elapsed - distanceLost) + " m", 614, 70, 23, "#fff4cb", "right");
+    if (elapsed < hurtUntil) label("−10 m", foxX, 222, 21, "#351f37");
+    if (elapsed - clearedAt < 0.55) label("+1", foxX, 125, 23, "#351f37");
+    label("SPACE   /   Jump", 320, 371, 18, "#ffdfae");
+  } else {
+    label("DUNE POST", 237, 120, 52, "#321f37");
+    label("Jump the crates to deliver the mail", 237, 153, 18, "#321f37");
+    rect(176, 339, 288, 46, "#ffdb93");
+    label("Press Space to start", 320, 369, 22, "#321f37");
+  }
+  rect(0, 0, 640, 32, "#211b2e");
+  rect(16, 8, 16, 16, running ? "#fafafa" : "#454545");
+  for (let i = 0; i < 8; i++) rect(200 + 32 * i, 8, 16, 16, i < points ? "#fafafa" : "#454545");
+}
+
+function frame(now) {
+  if (running && previous !== null) {
+    let remaining = (now - previous) / 1000;
+    while (remaining > 0) {
+      const step = Math.min(remaining, 0.025);
+      advance(step);
+      remaining -= step;
+    }
+  }
+  previous = now;
+  draw();
+  requestAnimationFrame(frame);
+}
+draw();
+requestAnimationFrame(frame);
+</script>

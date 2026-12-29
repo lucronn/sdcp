@@ -1,0 +1,151 @@
+--- a/agent.py
++++ b/agent.py
+@@ -8320,10 +8320,10 @@
+
+     # Tally and relocation clauses may surround the direction. Consume only
+     # complete statements so a condition on the drop cannot disappear.
+-    context = (rf"(?:make|complete|score) as many (?:deliveries|drops) as (?:possible|you can)"
++    context = (rf"(?:make|complete|score) as many(?: deliveries| drops)? as (?:possible|you can)"
+                rf"(?: (?:as|while) {pair} (?:move|change|relocate))?"
+                rf"|(?:both|{pair}|the (?:pickup and landing|start and end) {places})"
+-               rf" (?:move|change|relocate) after {outcome}"
++               rf" (?:move|change|relocate)(?: to {fresh} {places})? after {outcome}"
+                rf"|{respawn}(?: after {outcome})?|after {outcome},? {respawn}"
+                rf"|(?:find|look for|locate) (?:both|{pair}|the next pair|their {fresh} {places})(?: again| {elsewhere})? after {outcome}"
+                rf"|(?:collect|earn|score) points with deliveries|maximi[zs]e your score")
+@@ -8337,17 +8337,19 @@
+     source, destination = [], []
+     hold = rf"(?:(?:press and )?hold (?:down )?{button}(?: down)? on|left[- ]click and hold)"
+     release = rf"(?:release|let go)(?: it|(?: of)? (?:the (?:mouse )?button|{button}))?"
+-    purpose = (rf" to (?:score|deliver|drop|(?:complete|finish|make) (?:the|a|your) {event_name}"
++    purpose = (rf" to (?:score|(?:deliver|drop)(?: it)?|(?:complete|finish|make) (?:the|a|your) {event_name}"
+                rf"|(?:earn|score) {VALUE})")
+     # "Release with its centre inside the container" describes the endpoint.
+     # Resolve any named objects against the pickup, the motion and the goal.
+     landing = re.search(
+-        rf"\b{release} (?:with|when) (?:its cent(?:er|re)|the cent(?:er|re) of {obj})"
++        rf"\b{release} (?:with|when) (?:its cent(?:er|re)|the cent(?:er|re) of {obj}|{obj}['’]s cent(?:er|re))"
+         rf"(?: is| lies)? (?:inside|within|in|over|on) {obj}(?:{purpose})?$", gesture)
+     if landing:
+         if landing[2]:
+             source.append(landing.group(1, 2))
+-        destination.append(landing.group(3, 4))
++        elif landing[4]:
++            source.append(landing.group(3, 4))
++        destination.append(landing.group(5, 6))
+         gesture = gesture[:landing.start()] + "release"
+         # A final scoring sentence may also have been carried into the goal.
+         text = text.removesuffix(". " + landing[0])
+@@ -8530,6 +8532,9 @@
+                 rewards.add(color[1])
+             continue
+         loss = re.fullmatch(rf"(?:a miss or )?(?:a|each|every) {COLOR_NAME} {EVENT} {cost}", clause)
++        if not loss:
++            loss = re.fullmatch(rf"(?:(?:a|each|every|any) )?{COLOR_NAME} {EVENT} "
++                                r"(?:counts?|registers?) as (?:a miss|misses)", clause)
+         if loss:
+             avoid.add(loss[1])
+             continue
+@@ -9258,7 +9263,7 @@
+     return word, best, other - best
+
+
+-def glyph_readings(patch, *, standalone=False):
++def glyph_readings(patch, *, standalone=False, candidates=("space", "enter")):
+     """Compare a five-letter run in order, with competing controls and HUD words."""
+     low, high = patch.getextrema()
+     tentative = None
+@@ -9280,7 +9285,7 @@
+         if len(groups) != 5:
+             continue
+         word, best, margin = glyph_match(ink, groups)
+-        if word not in ("space", "enter") or best >= .50 or (tentative and tentative != word):
++        if word not in candidates or best >= .50 or (tentative and tentative != word):
+             return None
+         if not split and best < .38 and margin > .05:
+             # Five components can include a joined pair in a longer word.
+@@ -9297,6 +9302,24 @@
+             return None
+         tentative = word
+     return None
++
++
++def press_key_caption(plane, boxes, key_box, patch, word):
++    """Resolve a near tie with a status word only on a two-word command."""
++    left, top, _, bottom = key_box
++    height = bottom - top
++    row = [box for box in boxes if top <= (box[1] + box[3]) / 2 <= bottom]
++    if len(row) != 2:
++        return False
++    l, t, r, b = min(row)
++    if not (0 < left - r <= 2 * height and .6 * height <= b - t <= 1.5 * height):
++        return False
++    verb = plane.crop((l - 3, t - 3, r + 3, b + 3))
++    if glyph_readings(verb, standalone=True, candidates=("press",)) != ("Press", True):
++        return False
++    # Slightly smaller letters can separate strokes joined by interpolation.
++    size = tuple(round(n * .75) for n in patch.size)
++    return glyph_readings(patch.resize(size, Image.Resampling.BILINEAR), standalone=True) == (word, True)
+
+
+ def launch_caption(plane, boxes, key_box, *, delivery=False):
+@@ -9419,7 +9442,10 @@
+             margin = .03 if score < .33 else .06
+             if any(label_error(readings, label_shapes(other)[1]) < score + margin for other in alternatives):
+                 # A second key caption can resemble a status word as a whole.
+-                if not (word == key and separate and score < .30 and glyph_readings(patch) == (word, True)):
++                if not separate or score >= .36:
++                    continue
++                certain = word == key and score < .30 and glyph_readings(patch) == (word, True)
++                if not certain and not press_key_caption(plane, boxes, (l, t, r, b), patch, word):
+                     continue
+             # Even a strong silhouette can hide a sixth letter if strokes join.
+             # Check the thinner mask before accepting an unsegmented reading.
+--- a/minefield.py
++++ b/minefield.py
+@@ -124,7 +124,10 @@
+         xs = fences(gray[ys[0]:ys[-1], :], 1)
+     else:
+         return None
+-    grid = covered_grid(gray, xs, ys)
++    return uniform_faces(covered_grid(gray, xs, ys), gray)
++
++
++def uniform_faces(grid, gray):
+     if grid is None:
+         return None
+     # Mixed pieces can have matching bevels. Check every projected face.
+@@ -133,6 +136,15 @@
+         h, w = tile.shape
+         faces.append(np.median(tile[h//4:3*h//4, w//4:3*w//4]))
+     return grid if np.ptp(faces) < 24 else None
++
++
++def matching_rims(band, edges, end):
++    # Each cut includes one pixel of dark gap. The rest precedes the rim.
++    gap = edges[-1] - end + 1
++    if not 2 <= gap <= 4 or edges[0] <= gap:
++        return False
++    near, face, far = np.median(band[[edges[0]-gap-1, edges[-2], edges[-1]]], axis=1)
++    return abs(near - far) <= 15 and face - far > 15
+
+
+ def covered_grid(gray, xs, ys):
+@@ -153,6 +165,17 @@
+         # Reject a partial extension only when the outer cells support it.
+         if any(covers[-full.width:]) or any(covers[full.width - 1::full.width]):
+             return None
++    # A raised rim can contribute a final peak just beyond the last gap.
++    # Distinguish it from a clipped row or column using the opposite rim.
++    rim = Grid(cuts(xs[:-1]), cuts(ys[:-1]), True)
++    if rim.xs[-1] <= gray.shape[1] and rim.ys[-1] <= gray.shape[0]:
++        covers = [raised(tile, True) for tile in rim.tiles(gray)]
++        if any(covers[:rim.width]) or any(covers[::rim.width]):
++            if not (all(covers)
++                    and matching_rims(gray[:, xs[0]:xs[-1]], ys, rim.ys[-1])
++                    and matching_rims(gray.T[:, ys[0]:ys[-1]], xs, rim.xs[-1])):
++                return None
++            return uniform_faces(rim, gray)
+     grid = Grid(xs, ys)
+     if all(raised(tile) for tile in grid.tiles(gray)):
+         return grid

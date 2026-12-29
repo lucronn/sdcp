@@ -1,0 +1,170 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Laurel Club</title>
+<style>
+  body { margin: 0; }
+  canvas { display: block; }
+</style>
+<canvas width="640" height="400"></canvas>
+<script>
+const canvas = document.querySelector('canvas');
+const ctx = canvas.getContext('2d');
+const ink = '#142622', paper = '#f7f0da', brass = '#dfb358';
+const black = 1, white = -1;
+const board = new Int8Array(64);
+board[27] = board[36] = white;
+board[28] = board[35] = black;
+let phase = 'ready';
+let points = 0;
+let replyAt = 0;
+let gameTime = 0;
+let last = -1;
+
+function legalMoves(side) {
+  const moves = new Map();
+  for (let at = 0; at < 64; at++) {
+    if (board[at]) continue;
+    const captured = [];
+    for (let dy = -1; dy <= 1; dy++) {
+      for (let dx = -1; dx <= 1; dx++) {
+        if (!dx && !dy) continue;
+        const line = [];
+        let x = at % 8 + dx, y = Math.floor(at / 8) + dy;
+        while (x >= 0 && x < 8 && y >= 0 && y < 8) {
+          const i = 8 * y + x;
+          if (board[i] !== -side) {
+            if (board[i] === side) captured.push(...line);
+            break;
+          }
+          line.push(i);
+          x += dx;
+          y += dy;
+        }
+      }
+    }
+    if (captured.length) moves.set(at, captured);
+  }
+  return moves;
+}
+let options = legalMoves(black);
+
+function play(at) {
+  const side = phase === 'black' ? black : white;
+  board[at] = side;
+  for (const target of options.get(at)) board[target] = side;
+  if (side === black) points++;
+  last = at;
+  let next = -side;
+  options = legalMoves(next);
+  if (!options.size) {
+    next = side;
+    options = legalMoves(next);
+  }
+  if (!options.size) phase = 'over';
+  else if (next === black) phase = 'black';
+  else {
+    phase = 'white';
+    replyAt = gameTime + 650;
+  }
+}
+
+document.addEventListener('keydown', event => {
+  if (event.code === 'Space' || event.key === ' ') {
+    event.preventDefault();
+    if (phase === 'ready' && !event.repeat) phase = 'black';
+  }
+});
+canvas.addEventListener('click', event => {
+  if (phase !== 'black' || event.button !== 0) return;
+  const x = Math.floor((event.clientX - 24) / 40);
+  const y = Math.floor((event.clientY - 56) / 40);
+  if (x < 0 || x >= 8 || y < 0 || y >= 8) return;
+  const at = y * 8 + x;
+  if (options.has(at)) play(at);
+});
+
+function box(x, y, w, h, color) {
+  ctx.fillStyle = color;
+  ctx.fillRect(x, y, w, h);
+}
+function circle(x, y, r, color) {
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.arc(x, y, r, 0, Math.PI * 2);
+  ctx.fill();
+}
+function text(value, x, y, font, color = ink) {
+  ctx.fillStyle = color;
+  ctx.font = font;
+  ctx.textAlign = 'center';
+  ctx.fillText(value, x, y);
+}
+function coin(x, y, side) {
+  circle(x, y + 2, 16, '#103631');
+  circle(x, y, 16, side === black ? '#070e10' : '#dddbce');
+  circle(x, y - 1, 14, side === black ? '#1c2426' : '#fffef8');
+}
+function renderBoard() {
+  box(16, 48, 336, 336, ink);
+  box(20, 52, 328, 328, brass);
+  box(22, 54, 324, 324, '#143f34');
+  for (let i = 0; i < board.length; i++) {
+    const x = 44 + (i % 8) * 40;
+    const y = 76 + Math.floor(i / 8) * 40;
+    box(x - 19, y - 19, 38, 38, '#318064');
+    if (board[i]) coin(x, y, board[i]);
+    if (i === last) circle(x, y, 4, brass);
+    if (phase === 'black' && options.has(i)) {
+      circle(x, y, 6, '#f4d785');
+      circle(x, y, 4, '#318064');
+    }
+  }
+}
+function renderPanel() {
+  const mine = board.filter(side => side === black).length;
+  const theirs = board.filter(side => side === white).length;
+  box(380, 73, 230, 2, brass);
+  circle(495, 74, 19, paper);
+  circle(488, 74, 12, ink);
+  circle(501, 74, 12, brass);
+  text('Laurel Club', 495, 127, 'bold 40px Georgia, serif');
+  box(380, 150, 230, 84, '#e8dfc7');
+  box(494, 161, 1, 62, '#bfaf8d');
+  text('YOU', 437, 174, 'bold 13px sans-serif');
+  text('COMPUTER', 552, 174, 'bold 13px sans-serif');
+  coin(415, 202, black);
+  coin(530, 202, white);
+  text(mine, 459, 214, 'bold 32px sans-serif');
+  text(theirs, 574, 214, 'bold 32px sans-serif');
+  text('Trap white between black', 495, 266, '17px Georgia, serif');
+  text('to turn the line your way.', 495, 289, '17px Georgia, serif');
+  let status = 'Press Space to start';
+  if (phase === 'black') status = 'Your turn';
+  if (phase === 'white') status = 'White to play';
+  if (phase === 'over') status = mine === theirs ? 'Draw' : mine > theirs ? 'You win' : 'White wins';
+  box(380, 313, 230, 52, ink);
+  text(status, 495, 346, 'bold 19px sans-serif', paper);
+}
+function draw(time) {
+  gameTime = time;
+  if (phase === 'white' && time >= replyAt) {
+    let best, value = -1;
+    for (const [at, captures] of options) {
+      const score = captures.length + ([0, 7, 56, 63].includes(at) ? 20 : 0);
+      if (score > value) {
+        value = score;
+        best = at;
+      }
+    }
+    play(best);
+  }
+  box(0, 32, 640, 368, paper);
+  renderBoard();
+  renderPanel();
+  box(0, 0, 640, 32, '#16201e');
+  box(16, 8, 16, 16, phase === 'ready' ? '#454545' : '#fafafa');
+  for (let i = 0; i < 8; i++) box(200 + i * 32, 8, 16, 16, i < points ? '#fafafa' : '#454545');
+  requestAnimationFrame(draw);
+}
+draw(0);
+</script>

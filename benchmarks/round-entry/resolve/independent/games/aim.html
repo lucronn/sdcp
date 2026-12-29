@@ -1,0 +1,170 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Lantern Bay</title>
+<style>
+  body { margin: 0; background: #122835; }
+  canvas { display: block; cursor: crosshair; }
+</style>
+<canvas width="640" height="400"></canvas>
+<script>
+"use strict";
+const canvas = document.querySelector("canvas");
+const c = canvas.getContext("2d");
+const lanterns = [
+  {x: 119, y: 133, range: 52, speed: 0.90, red: true},
+  {x: 315, y: 163, range: 59, speed: -1.27, red: false},
+  {x: 502, y: 120, range: 69, speed: 1.11, red: true},
+  {x: 196, y: 293, range: 124, speed: -0.74, red: false},
+  {x: 455, y: 303, range: 70, speed: -1.47, red: true}
+];
+let launched = null;
+let time = 0;
+let latestFrame = 0;
+let hits = 0;
+let flash;
+
+function circle(x, y, r, color) {
+  c.beginPath();
+  c.arc(x, y, r, 0, 2 * Math.PI);
+  c.fillStyle = color;
+  c.fill();
+}
+
+function polygon(color, ...points) {
+  c.beginPath();
+  for (const [x, y] of points) c.lineTo(x, y);
+  c.closePath();
+  c.fillStyle = color;
+  c.fill();
+}
+
+function label(value, y, size, color, face = "sans-serif") {
+  c.font = "bold " + size + "px " + face;
+  c.textAlign = "center";
+  c.fillStyle = color;
+  c.fillText(value, 320, y);
+}
+
+function harbour() {
+  const sky = c.createLinearGradient(0, 32, 0, 255);
+  sky.addColorStop(0, "#52869c");
+  sky.addColorStop(.59, "#ffc99e");
+  sky.addColorStop(1, "#ff9467");
+  c.fillStyle = sky;
+  c.fillRect(0, 32, 640, 225);
+  circle(494, 191, 49, "#fff1be");
+  polygon("#947483", [0, 202], [85, 141], [230, 238], [370, 198],
+          [424, 229], [582, 164], [640, 188], [640, 257], [0, 257]);
+  polygon("#365368", [0, 185], [56, 214], [125, 208], [210, 253],
+          [388, 255], [605, 199], [640, 204], [640, 270], [0, 270]);
+  c.fillStyle = "#205269";
+  c.fillRect(0, 255, 640, 145);
+  for (let i = 0; i < 92; i++) {
+    c.fillStyle = i % 3 ? "#30657a" : "#447587";
+    c.fillRect((i * 93) % 640, 257 + (i * 17) % 143, 15 + i % 24, 2);
+  }
+  for (let i = 0; i < 15; i++) {
+    c.fillStyle = i % 2 ? "#efaa77" : "#efc381";
+    c.fillRect(494 - i * 2 + 8 * Math.sin(i), 257 + i * 7, 6 + i * 4, 2);
+  }
+  polygon("#fae6ca", [56, 145], [74, 145], [83, 232], [47, 232]);
+  polygon("#ab5954", [53, 175], [77, 175], [79, 195], [51, 195]);
+  c.fillStyle = "#132f41";
+  c.fillRect(51, 128, 28, 20);
+  c.fillStyle = "#ffe998";
+  c.fillRect(56, 132, 18, 11);
+  polygon("#132f41", [46, 128], [65, 113], [84, 128]);
+  polygon("#163748", [0, 208], [86, 225], [156, 267], [0, 276]);
+  polygon("#132f41", [530, 286], [613, 286], [599, 298], [543, 298]);
+  polygon("#e3bfa3", [571, 226], [571, 280], [535, 280]);
+  polygon("#fce4bf", [578, 236], [607, 280], [578, 280]);
+}
+
+function position(lamp) {
+  const phase = time * lamp.speed;
+  return [lamp.x + lamp.range * Math.sin(phase), lamp.y + 14 * Math.sin(2 * phase)];
+}
+
+function drawLantern(lamp) {
+  const [x, y] = position(lamp);
+  c.fillStyle = "#563c37";
+  c.fillRect(x - 10, y - 33, 20, 66);
+  c.fillStyle = "#ffbf54";
+  c.fillRect(x - 3, y + 33, 6, 10);
+  circle(x, y, 30, "#643e3d");
+  circle(x, y, 28, "#ffe5b0");
+  circle(x, y, 26, lamp.red ? "#ec243a" : "#10b766");
+  c.beginPath();
+  c.ellipse(x, y, 16, 26, 0, 0, 2 * Math.PI);
+  c.strokeStyle = "#fff6bf5c";
+  c.lineWidth = 2;
+  c.stroke();
+  circle(x - 9, y - 12, 4, "#fffadcaa");
+}
+
+function draw() {
+  harbour();
+  if (launched === null) {
+    c.fillStyle = "#143448ed";
+    c.beginPath();
+    c.roundRect(114, 72, 412, 270, 24);
+    c.fill();
+    label("Lantern Bay", 135, 52, "#fff1d4", "Georgia, serif");
+    label("Catch red lanterns   •   Spare green ones", 171, 17, "#ffd29d");
+    circle(320, 239, 48, "#e9b96e");
+    circle(320, 239, 45, "#0a1d2b");
+    polygon("#ffffff", [306, 214], [306, 264], [346, 239]);
+    label("Click to play", 318, 18, "#fff1d4");
+  } else {
+    for (const lamp of lanterns) {
+      if (!(time < lamp.hiddenUntil)) drawLantern(lamp);
+    }
+    if (flash && time < flash.until) {
+      c.fillStyle = flash.hit ? "#fff0bc" : "#132f41";
+      c.textAlign = "center";
+      c.font = "bold 22px sans-serif";
+      c.fillText(flash.hit ? "+1" : "Miss", flash.x, flash.y);
+    }
+    label("Lantern Bay    /    " + hits + " caught", 385, 17, "#fff2d0");
+  }
+  c.fillStyle = "#102536";
+  c.fillRect(0, 0, 640, 32);
+  for (let i = -1; i < 8; i++) {
+    c.fillStyle = (i < 0 ? launched !== null : hits > i) ? "#fafafa" : "#454545";
+    c.fillRect(i < 0 ? 16 : 200 + 32 * i, 8, 16, 16);
+  }
+}
+
+canvas.addEventListener("click", event => {
+  if (event.button !== 0) return;
+  const {offsetX: x, offsetY: y} = event;
+  if (launched === null) {
+    if (x >= 306 && x <= 346 && Math.abs(y - 239) <= (346 - x) * 25 / 40) {
+      launched = latestFrame;
+      draw();
+    }
+    return;
+  }
+  const target = lanterns.find(lamp => {
+    if (time < lamp.hiddenUntil) return false;
+    const [cx, cy] = position(lamp);
+    return Math.hypot(cx - x, cy - y) <= 30;
+  });
+  const hit = Boolean(target && target.red);
+  if (hit) {
+    hits++;
+    target.hiddenUntil = time + .65;
+  }
+  flash = {hit, x, y, until: time + .35};
+  draw();
+});
+
+function frame(now) {
+  latestFrame = now;
+  if (launched !== null) time = Math.max(0, (now - launched) / 1000);
+  draw();
+  requestAnimationFrame(frame);
+}
+draw();
+requestAnimationFrame(frame);
+</script>

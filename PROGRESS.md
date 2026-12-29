@@ -2,6 +2,18 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## 72 hits and two missed starts
+
+I got [72 hits and zero misses](benchmarks/round-entry/resolve/rematch/aim-596.jpg) in Cloud Patrol and [22 deliveries](benchmarks/round-entry/resolve/rematch/drag-596.jpg) in Parcel Press. Revision 17 got zero in both. The six rematches went from 23 to 40 points out of 48.
+
+Then I gave both players six new games. They made the same 894 decisions and scored in two. SDCP spent an entire minute looking at two signs that said “Press Space to start.” [Dune Post](benchmarks/round-entry/resolve/fresh/runner-596.jpg) · [Laurel Club](benchmarks/round-entry/resolve/fresh/discs-596.jpg)
+
+I tried 12 JPEG quality settings on 54 opening screens, keeping the instructions and dimensions fixed. Five screens changed the first decision. Seven starts gained, seven lost. A fairly expensive way to get back to zero. [Measurements](benchmarks/round-entry/resolve/caption-stability.json)
+
+[Six unfamiliar games](media/practice-demos/resolve-play/fresh.mp4) · [Six rematches](media/practice-demos/resolve-play/rematch.mp4)
+
+[How I tested it](benchmarks/round-entry/resolve/README.md) · [First attempts](benchmarks/round-entry/resolve/fresh/results.json) · [Rematches](benchmarks/round-entry/resolve/rematch/results.json) · [Combined result](benchmarks/round-entry/resolve/summary.json) · [Issue #399](https://github.com/lucronn/sdcp/issues/399)
+
 ## One square left at 57 to 6
 
 I watched SDCP go from [3–15 down](benchmarks/round-entry/intent/rematch/discs-156.jpg) to [57–6 up](benchmarks/round-entry/intent/rematch/discs-596.jpg) on Sunpass. One square was still empty when time ran out. Last time, it counted two hollow hints as discs and spent the entire round admiring the board.

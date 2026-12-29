@@ -1,0 +1,1583 @@
+{
+  "notebook": "55ff98cf590ca5a7148b9c9dbaf9682474a5580b7467986ec83dafa001817955",
+  "code": "c4dad27f757af3f122431bb179c644cb77be2750f346f5581a96e5b8dcda7dd6",
+  "judge": "9d83e83a6684af582f169b0732a1f3be0677ba1188c1a84de8020a8f386869f1",
+  "fresh": "490276fb82a784047a9e8fe49154065e695bb3c95fcd31d8592306cce53467de",
+  "inputs": {
+    "rewritten-controls/openings.tar.xz": "0f0df44689ccfc47dd57b855a30b0a6d2bdffe2d08efa9d11e119dcbf5e15ec5",
+    "rewritten-controls/transfer.py": "181f93a0393e7bf5b56aa2485ce75b52efab6f56b1d8459a51220acb50b47d38",
+    "rewritten-objectives/openings.tar.xz": "9198e966830142ae2f0eeaf5166087323f6d73d0891528c79227eced85c22389",
+    "rewritten-objectives/transfer.py": "339e7b34513b03be06c64b08826f327d9ea79835f35019b79e261fdc9cf54134",
+    "submission-output/compact-policy-sources/notebook_imports.py": "bad891f84a8d1cefef1fa8b272dddc952ea4c70feec6ae5f7c219f2afa7710c7",
+    "notebook-receipts/replay.py": "68f60c7ce9a437c2d1e52ed19d855fcaa0f18a4bdfe6fa375ebaa9a4212d127b",
+    "disc-captures/proof.py": "091df0a640430ff56885922a2030b606102ba4e2c74e6b7974c0411b382b7e25",
+    "unfamiliar-paddle/camera_replay.py": "d7fad3b1fa0668f5fcf3e0b5ab4fa9c52e06dd732ac71c937933617c84fa5fdb"
+  },
+  "sdk": {
+    "gga/protocol.py": "73cb5a7adfc55544d8d6a1e328858a3adc4719aa09b0631ee1a27f59f40d93a6",
+    "kaggle_evaluation/core/relay.py": "e86bc7173bb89abc74b927a4c1f81ecc0e13ad2768569ac6ef67eeeafca30358"
+  },
+  "modules": {
+    "agent.py": "c11b701fd488ea05d56588d20291d32ef3d2c0df0a9418cbdafbbdea6a07b2e6",
+    "flood_puzzle.py": "95923b82d9f387e8ca391005c6ee3dca10193d3e8077a31edbc293f41426eae2",
+    "flap_flight.py": "228ff42435af27624b3bc843e3dd9e213e61e9faca03cb3fe92b923ff88ed429",
+    "thrust_flight.py": "e26f473fc8fc69c8b6b3da6699a1c13e0c79c8b7fc1b619757645ddc62cd074f",
+    "hexagon.py": "facb7276a79e10420f265880388f546d0f9110a2272d5121e0360819ac3e6276",
+    "paddle.py": "eb771002f7e51be3473355b38f7f379cec5cb52e1e4fb9cefc85be91ce569319",
+    "card_pairs.py": "d008b68b4386740bcb85bba5fe1944e124058670c0951cf437ee7098da905b6e",
+    "column_game.py": "636a0fc5ec0cc7753b1bec36bf981fa07051430d1e87a7c94b4ab42be3fc0fd5",
+    "line_board.py": "29efe98623c55a00bb047b72c5c1e967e5518c21fd34f0feb6a0f58dd45e64a9",
+    "corridor.py": "992dd5e2b64b0adacdb36609ee6ade9264d1f6ef24e846623a472dbfe101c994",
+    "moving_lanes.py": "720aea8e81aa89f3e2073a8907a873419e4309c607895c932ccaac8953131692",
+    "flash_sequence.py": "8613294f099249eaf4c36362c24ea0ce8fa0a4aab79b8a593d19a7a154543d38",
+    "button_print.py": "0958b8d46b8c6430a694577192de1de05b6bf8497d464c717488c75fc44b842a",
+    "menu_label.py": "1901af8a060e481668ea896698043775b724478a6fed07ebb5c6590c2c3a5558",
+    "odd_color.py": "5fcb8ca26d82ed4b49bcebb62b7b45681d4344fb5f21900adde17eb1aa5baa44",
+    "ring_stack.py": "0a73e143e6b2a04c999f40ee36fab44da009ff8dea96fc2aa8e265c77fb3d4b6",
+    "minefield.py": "4bbcd70cb3229b2154cb4236a107e2e22795d86135dc82fc7883fc187347473c",
+    "numbered_tile_fonts.py": "4d488a7a9d9c403515fd62767ecddb0eec57797d3c277d30aac1dead64fd37d4",
+    "crate_puzzle.py": "cd302ad703d51d7a31f8eabe0656d3596b1dd3a95367f5d9601b4432bdba03d6",
+    "growing_trail.py": "602853db5051b7045358172a6b76e33d311a87a89968a9c7ba053143a97c80bb",
+    "falling_blocks.py": "58385c27bb1e99f01d127186c690639abb9d6ce440b3b504301e6929062966ff",
+    "clear_search.py": "8044a46a5cecab1546c4a337205c56dea7c0ab023d90fb5d5583d78b20c91bf1",
+    "group_puzzle.py": "aefa1036b281e9ee5927a034d758798b59e5c725cad9af80d4be065dab8768d0",
+    "tile_toggle.py": "f78f25326c203d178c8291745c18798fc66994c99c321506f399d9e2ece27cd3",
+    "mask_windows.py": "efadb1004813225798153eea153cbc1133d84b2ed328a6626c54bedd9f9a75fd",
+    "merge_board.py": "892edf8187ff151b16d1c0098c524aef9db4aae17d6d1f96d420e049e7486952",
+    "change_scan.py": "d45c32f96e2d3ae26666c661bf162c7bf804dbe4e1df57005a0d88fe5a9d2ef7",
+    "grid_routes.py": "60c83cc3800c08e6365e6559ceef27736b78dda372b063c930bf954142a59de7",
+    "jpeg_rows.py": "f65392cf0f340fe15f76c3620afbf0293f073422c6e5c9cef4ab0faed043c438",
+    "movement.py": "5f573f0bfeb328bac75b9f6f4fbe17db6c52714e1ab1712a5519d8ae91d4fe38",
+    "targeting.py": "edb7a081861e7ff5722bb1c211dee83d8a2d4d21ef0e3b8462101a91f4cf43cc",
+    "directed.py": "8a0586e41b4478cf68089f9d661502829850fd37ef98b5b4e5f07e25b78450f0",
+    "action_receipt.py": "0511b9f0b30c79249512dc42131f50c8cc9f049dc82c481a80702e5416730912",
+    "disc_board.py": "009ac528bd18876fdd5c56597680f0351569a91c4422562a5042e2caea15d79a"
+  },
+  "helpers": {
+    "change_grid_v1.so": "5e7f236a3d5b77ed0b08c761ceb552fd638dac41d04fb5fab63b37a473514e25",
+    "clear_search_v1.so": "7a17dec406439bda65bbe21c9c15fb6443d513a8faff60fe5c8436f825606b3f",
+    "disc_search_v1.so": "bbabf1a15438448b446b07c31778e9402928fc63d1dfae0ed47ca971661ad23b",
+    "fifteen_walk_v1.so": "a153199eed975b7ce4f41a8632a4086682fa19cb325303cfffe359d7b0f940ce",
+    "jpeg_rows_v1.so": "c714b2035fb48165d9f5cbc3548961e8e9f7b6c3e02c1ef3f7b05917e6d27c1e",
+    "mask_windows_v1.so": "fbcfa1c5d26cfa11f9d05a81e5bc5883e8903e7460a4f954246b589d6c787343",
+    "merge_board_v1.so": "30813fafa43f99d0ecc96758da8e48ae4335ee93eaf9e8499cd6d440fdf218b2",
+    "race_resize_v1.so": "2fa004383496a0367d6738d96f426ab8beab44871f8712a0439d9daecda5047d"
+  },
+  "loaded": {
+    "jpeg_rows.py": "f65392cf0f340fe15f76c3620afbf0293f073422c6e5c9cef4ab0faed043c438",
+    "change_scan.py": "d45c32f96e2d3ae26666c661bf162c7bf804dbe4e1df57005a0d88fe5a9d2ef7",
+    "column_game.py": "636a0fc5ec0cc7753b1bec36bf981fa07051430d1e87a7c94b4ab42be3fc0fd5",
+    "disc_board.py": "009ac528bd18876fdd5c56597680f0351569a91c4422562a5042e2caea15d79a",
+    "line_board.py": "29efe98623c55a00bb047b72c5c1e967e5518c21fd34f0feb6a0f58dd45e64a9",
+    "grid_routes.py": "60c83cc3800c08e6365e6559ceef27736b78dda372b063c930bf954142a59de7",
+    "flood_puzzle.py": "95923b82d9f387e8ca391005c6ee3dca10193d3e8077a31edbc293f41426eae2",
+    "action_receipt.py": "0511b9f0b30c79249512dc42131f50c8cc9f049dc82c481a80702e5416730912",
+    "clear_search.py": "8044a46a5cecab1546c4a337205c56dea7c0ab023d90fb5d5583d78b20c91bf1",
+    "group_puzzle.py": "aefa1036b281e9ee5927a034d758798b59e5c725cad9af80d4be065dab8768d0",
+    "tile_toggle.py": "f78f25326c203d178c8291745c18798fc66994c99c321506f399d9e2ece27cd3",
+    "mask_windows.py": "efadb1004813225798153eea153cbc1133d84b2ed328a6626c54bedd9f9a75fd",
+    "merge_board.py": "892edf8187ff151b16d1c0098c524aef9db4aae17d6d1f96d420e049e7486952",
+    "agent.py": "c11b701fd488ea05d56588d20291d32ef3d2c0df0a9418cbdafbbdea6a07b2e6",
+    "numbered_tile_fonts.py": "4d488a7a9d9c403515fd62767ecddb0eec57797d3c277d30aac1dead64fd37d4",
+    "targeting.py": "edb7a081861e7ff5722bb1c211dee83d8a2d4d21ef0e3b8462101a91f4cf43cc",
+    "directed.py": "8a0586e41b4478cf68089f9d661502829850fd37ef98b5b4e5f07e25b78450f0",
+    "odd_color.py": "5fcb8ca26d82ed4b49bcebb62b7b45681d4344fb5f21900adde17eb1aa5baa44",
+    "ring_stack.py": "0a73e143e6b2a04c999f40ee36fab44da009ff8dea96fc2aa8e265c77fb3d4b6",
+    "thrust_flight.py": "e26f473fc8fc69c8b6b3da6699a1c13e0c79c8b7fc1b619757645ddc62cd074f",
+    "flap_flight.py": "228ff42435af27624b3bc843e3dd9e213e61e9faca03cb3fe92b923ff88ed429",
+    "corridor.py": "992dd5e2b64b0adacdb36609ee6ade9264d1f6ef24e846623a472dbfe101c994",
+    "moving_lanes.py": "720aea8e81aa89f3e2073a8907a873419e4309c607895c932ccaac8953131692",
+    "flash_sequence.py": "8613294f099249eaf4c36362c24ea0ce8fa0a4aab79b8a593d19a7a154543d38",
+    "minefield.py": "4bbcd70cb3229b2154cb4236a107e2e22795d86135dc82fc7883fc187347473c",
+    "card_pairs.py": "d008b68b4386740bcb85bba5fe1944e124058670c0951cf437ee7098da905b6e",
+    "growing_trail.py": "602853db5051b7045358172a6b76e33d311a87a89968a9c7ba053143a97c80bb",
+    "falling_blocks.py": "58385c27bb1e99f01d127186c690639abb9d6ce440b3b504301e6929062966ff",
+    "paddle.py": "eb771002f7e51be3473355b38f7f379cec5cb52e1e4fb9cefc85be91ce569319",
+    "hexagon.py": "facb7276a79e10420f265880388f546d0f9110a2272d5121e0360819ac3e6276",
+    "crate_puzzle.py": "cd302ad703d51d7a31f8eabe0656d3596b1dd3a95367f5d9601b4432bdba03d6",
+    "button_print.py": "0958b8d46b8c6430a694577192de1de05b6bf8497d464c717488c75fc44b842a",
+    "menu_label.py": "1901af8a060e481668ea896698043775b724478a6fed07ebb5c6590c2c3a5558"
+  },
+  "cases": {
+    "slide": {
+      "requests": "e3d26c843c02ba2c6d3a2c6e99eb3b566d5a89d08f86e5a796315dfcd0e498d2",
+      "moves": 20,
+      "results": {
+        "original": {
+          "brief": {
+            "description": "Slide the tiles into numerical order from the top left, with the hole in the bottom right corner.",
+            "controls": "Use the arrow keys to slide the pieces."
+          },
+          "matched": true,
+          "decisions": 40,
+          "calls": 40,
+          "median_ms": 1.737896,
+          "p95_ms": 12.097083,
+          "max_ms": 26.121291
+        },
+        "move_control": {
+          "brief": {
+            "description": "Use the arrow keys to slide the pieces. Slide the tiles into numerical order from the top left, with the hole in the bottom right corner.",
+            "controls": ""
+          },
+          "matched": true,
+          "decisions": 40,
+          "calls": 40,
+          "median_ms": 1.6744795,
+          "p95_ms": 9.196333,
+          "max_ms": 17.293375
+        },
+        "move_rule": {
+          "brief": {
+            "description": "",
+            "controls": "Use the arrow keys to slide the pieces. Slide the tiles into numerical order from the top left, with the hole in the bottom right corner."
+          },
+          "matched": true,
+          "decisions": 40,
+          "calls": 40,
+          "median_ms": 1.673479,
+          "p95_ms": 9.192791,
+          "max_ms": 16.99225
+        },
+        "swap": {
+          "brief": {
+            "description": "Use the arrow keys to slide the pieces.",
+            "controls": "Slide the tiles into numerical order from the top left, with the hole in the bottom right corner."
+          },
+          "matched": true,
+          "decisions": 40,
+          "calls": 40,
+          "median_ms": 1.662771,
+          "p95_ms": 9.185,
+          "max_ms": 16.902042
+        },
+        "fresh_1": {
+          "brief": {
+            "description": "Arrange the tiles in ascending numerical order, starting in the upper left. Leave the lower right corner empty.",
+            "controls": "Press the arrow keys to slide tiles."
+          },
+          "matched": true,
+          "decisions": 40,
+          "calls": 40,
+          "median_ms": 1.645791,
+          "p95_ms": 9.148084,
+          "max_ms": 16.884167
+        },
+        "fresh_2": {
+          "brief": {
+            "description": "You want the numbers to go in order starting at the top left. When you're done, the gap should be at the bottom right.",
+            "controls": "Use the arrows on your keyboard to slide the pieces around."
+          },
+          "matched": false,
+          "frame": 4,
+          "expected": [
+            "press_key",
+            {
+              "key": "ArrowUp"
+            }
+          ],
+          "actual": [
+            "skip",
+            {}
+          ],
+          "calls": 1,
+          "median_ms": 0.607667,
+          "p95_ms": 0.607667,
+          "max_ms": 0.607667
+        }
+      }
+    },
+    "line": {
+      "requests": "c76f7aee1e663c3b8f61139570d1b6a71c6eb38b0a7f655715c54947f8cd42be",
+      "moves": 20,
+      "results": {
+        "original": {
+          "brief": {
+            "description": "Slide the tiles into numerical order from the top left, with the hole in the bottom right corner.",
+            "controls": "Click a tile to slide it toward the blank. A click in the same row or column as the blank moves all the tiles between the blank and the clicked tile."
+          },
+          "matched": true,
+          "decisions": 40,
+          "calls": 40,
+          "median_ms": 5.191292000000001,
+          "p95_ms": 9.638417,
+          "max_ms": 38.680625
+        },
+        "move_control": {
+          "brief": {
+            "description": "Click a tile to slide it toward the blank. Slide the tiles into numerical order from the top left, with the hole in the bottom right corner.",
+            "controls": "A click in the same row or column as the blank moves all the tiles between the blank and the clicked tile."
+          },
+          "matched": true,
+          "decisions": 40,
+          "calls": 40,
+          "median_ms": 5.196646,
+          "p95_ms": 9.639417,
+          "max_ms": 37.826625
+        },
+        "move_rule": {
+          "brief": {
+            "description": "",
+            "controls": "Click a tile to slide it toward the blank. A click in the same row or column as the blank moves all the tiles between the blank and the clicked tile. Slide the tiles into numerical order from the top left, with the hole in the bottom right corner."
+          },
+          "matched": true,
+          "decisions": 40,
+          "calls": 40,
+          "median_ms": 5.1564375,
+          "p95_ms": 9.593625,
+          "max_ms": 37.700959
+        },
+        "swap": {
+          "brief": {
+            "description": "Click a tile to slide it toward the blank. A click in the same row or column as the blank moves all the tiles between the blank and the clicked tile.",
+            "controls": "Slide the tiles into numerical order from the top left, with the hole in the bottom right corner."
+          },
+          "matched": true,
+          "decisions": 40,
+          "calls": 40,
+          "median_ms": 5.1156250000000005,
+          "p95_ms": 9.53125,
+          "max_ms": 37.330709
+        },
+        "fresh_1": {
+          "brief": {
+            "description": "Slide the numbered tiles into ascending order beginning at the upper left. The empty space belongs at the lower right.",
+            "controls": "Click a tile to slide it toward the gap. If the tile shares a row or column with the gap, every intervening tile moves with it."
+          },
+          "matched": true,
+          "decisions": 40,
+          "calls": 40,
+          "median_ms": 5.121625000000001,
+          "p95_ms": 9.76825,
+          "max_ms": 37.552916
+        },
+        "fresh_2": {
+          "brief": {
+            "description": "Start the count in the top left corner and get all the numbers in order. You should end up with a gap in the bottom right corner.",
+            "controls": "Click the tile you want to move toward the empty spot. If it's in the same row or column as that spot, the tiles in between come along too."
+          },
+          "matched": false,
+          "frame": 4,
+          "expected": [
+            "click",
+            {
+              "y": 269,
+              "x": 396
+            }
+          ],
+          "actual": [
+            "skip",
+            {}
+          ],
+          "calls": 1,
+          "median_ms": 16.620833,
+          "p95_ms": 16.620833,
+          "max_ms": 16.620833
+        }
+      }
+    },
+    "paddle": {
+      "requests": "1af754900c62ce2721c8408602d19fe063db4eede4004528cdefaa41eae8fb47",
+      "moves": 32,
+      "results": {
+        "original": {
+          "brief": {
+            "description": "Use both paddles to keep the ball in play. Return it at each end of the court.",
+            "controls": "Use the up and down arrow keys to move the right paddle. Use W and S to move the left paddle up and down."
+          },
+          "matched": true,
+          "decisions": 40,
+          "calls": 40,
+          "median_ms": 1.9832505,
+          "p95_ms": 2.040459,
+          "max_ms": 3.702709
+        },
+        "move_control": {
+          "brief": {
+            "description": "Use the up and down arrow keys to move the right paddle. Use both paddles to keep the ball in play. Return it at each end of the court.",
+            "controls": "Use W and S to move the left paddle up and down."
+          },
+          "matched": true,
+          "decisions": 40,
+          "calls": 40,
+          "median_ms": 1.9645835,
+          "p95_ms": 2.048917,
+          "max_ms": 3.091916
+        },
+        "move_rule": {
+          "brief": {
+            "description": "Use both paddles to keep the ball in play.",
+            "controls": "Use the up and down arrow keys to move the right paddle. Use W and S to move the left paddle up and down. Return it at each end of the court."
+          },
+          "matched": true,
+          "decisions": 40,
+          "calls": 40,
+          "median_ms": 2.014167,
+          "p95_ms": 2.164667,
+          "max_ms": 3.192459
+        },
+        "swap": {
+          "brief": {
+            "description": "Use the up and down arrow keys to move the right paddle. Use W and S to move the left paddle up and down.",
+            "controls": "Use both paddles to keep the ball in play. Return it at each end of the court."
+          },
+          "matched": true,
+          "decisions": 40,
+          "calls": 40,
+          "median_ms": 1.9912915,
+          "p95_ms": 2.045709,
+          "max_ms": 3.060166
+        },
+        "fresh_1": {
+          "brief": {
+            "description": "Keep the ball in play by controlling both paddles and returning the ball at each end of the court.",
+            "controls": "Move the right paddle with Up and Down. For the left paddle, press W to move up and S to move down."
+          },
+          "matched": false,
+          "frame": 8,
+          "expected": [
+            "hold_keys",
+            {
+              "duration_ms": 150,
+              "keys": [
+                "s"
+              ]
+            }
+          ],
+          "actual": [
+            "skip",
+            {}
+          ],
+          "calls": 2,
+          "median_ms": 0.210542,
+          "p95_ms": 0.402834,
+          "max_ms": 0.402834
+        },
+        "fresh_2": {
+          "brief": {
+            "description": "You're playing both ends of the court. Use each paddle to send the ball back when it comes your way and keep the rally going.",
+            "controls": "W takes the left paddle up and S takes it down. The up and down arrows do the same for the paddle on the right."
+          },
+          "matched": false,
+          "frame": 8,
+          "expected": [
+            "hold_keys",
+            {
+              "duration_ms": 150,
+              "keys": [
+                "s"
+              ]
+            }
+          ],
+          "actual": [
+            "skip",
+            {}
+          ],
+          "calls": 2,
+          "median_ms": 0.3282085,
+          "p95_ms": 0.636542,
+          "max_ms": 0.636542
+        }
+      }
+    },
+    "memory": {
+      "requests": "1f9d2e7cc60422a62dcc925d01b8e24055c31a0eec60353dbbbe94af30288030",
+      "moves": 9,
+      "results": {
+        "original": {
+          "brief": {
+            "description": "Repeat the growing pattern of flashing pads in order.",
+            "controls": "Click Hard Mode to start. Click the colored pads in order."
+          },
+          "matched": true,
+          "decisions": 40,
+          "calls": 40,
+          "median_ms": 0.026875,
+          "p95_ms": 1.012417,
+          "max_ms": 9.340791
+        },
+        "move_control": {
+          "brief": {
+            "description": "Click Hard Mode to start. Repeat the growing pattern of flashing pads in order.",
+            "controls": "Click the colored pads in order."
+          },
+          "matched": true,
+          "decisions": 40,
+          "calls": 40,
+          "median_ms": 0.0261875,
+          "p95_ms": 0.990209,
+          "max_ms": 6.274833
+        },
+        "move_rule": {
+          "brief": {
+            "description": "",
+            "controls": "Click Hard Mode to start. Click the colored pads in order. Repeat the growing pattern of flashing pads in order."
+          },
+          "matched": true,
+          "decisions": 40,
+          "calls": 40,
+          "median_ms": 0.030208,
+          "p95_ms": 0.984541,
+          "max_ms": 6.293583
+        },
+        "swap": {
+          "brief": {
+            "description": "Click Hard Mode to start. Click the colored pads in order.",
+            "controls": "Repeat the growing pattern of flashing pads in order."
+          },
+          "matched": true,
+          "decisions": 40,
+          "calls": 40,
+          "median_ms": 0.025875,
+          "p95_ms": 0.978541,
+          "max_ms": 6.213375
+        },
+        "fresh_1": {
+          "brief": {
+            "description": "Reproduce the sequence of pad flashes in the order shown as the sequence grows.",
+            "controls": "Select Hard Mode with a click to begin. Click the colored pads in sequence."
+          },
+          "matched": true,
+          "decisions": 40,
+          "calls": 40,
+          "median_ms": 0.021666499999999998,
+          "p95_ms": 0.994833,
+          "max_ms": 6.237209
+        },
+        "fresh_2": {
+          "brief": {
+            "description": "Watch which pads light up, then copy the pattern in the same order. It gets longer as you go.",
+            "controls": "Start by clicking Hard Mode. Then click the colored pads in the order you saw them flash."
+          },
+          "matched": true,
+          "decisions": 40,
+          "calls": 40,
+          "median_ms": 0.0282295,
+          "p95_ms": 0.991917,
+          "max_ms": 6.258667
+        }
+      }
+    },
+    "runner": {
+      "requests": "fbd7f0f28a3b94f4de46c65b6a5e6f39bd5ebb705023c23aa16094ce406e664e",
+      "moves": 5,
+      "results": {
+        "original": {
+          "brief": {
+            "description": "The runner moves automatically. Jump over obstacles and travel as far as possible.",
+            "controls": "Press Space to play. Use Space to jump."
+          },
+          "matched": true,
+          "decisions": 40,
+          "calls": 40,
+          "median_ms": 1.0451455,
+          "p95_ms": 2.520208,
+          "max_ms": 26.24075
+        },
+        "move_control": {
+          "brief": {
+            "description": "Press Space to play. The runner moves automatically. Jump over obstacles and travel as far as possible.",
+            "controls": "Use Space to jump."
+          },
+          "matched": true,
+          "decisions": 40,
+          "calls": 40,
+          "median_ms": 1.0461455,
+          "p95_ms": 2.503458,
+          "max_ms": 8.205875
+        },
+        "move_rule": {
+          "brief": {
+            "description": "The runner moves automatically.",
+            "controls": "Press Space to play. Use Space to jump. Jump over obstacles and travel as far as possible."
+          },
+          "matched": true,
+          "decisions": 40,
+          "calls": 40,
+          "median_ms": 1.040875,
+          "p95_ms": 2.489166,
+          "max_ms": 8.51425
+        },
+        "swap": {
+          "brief": {
+            "description": "Press Space to play. Use Space to jump.",
+            "controls": "The runner moves automatically. Jump over obstacles and travel as far as possible."
+          },
+          "matched": true,
+          "decisions": 40,
+          "calls": 40,
+          "median_ms": 1.040583,
+          "p95_ms": 2.503917,
+          "max_ms": 8.174625
+        },
+        "fresh_1": {
+          "brief": {
+            "description": "Cover as much distance as possible by jumping over obstacles. Forward movement is automatic.",
+            "controls": "Press Space to begin, then press Space for each jump."
+          },
+          "matched": true,
+          "decisions": 40,
+          "calls": 40,
+          "median_ms": 1.0436874999999999,
+          "p95_ms": 2.498125,
+          "max_ms": 10.074792
+        },
+        "fresh_2": {
+          "brief": {
+            "description": "You'll run on your own. Try to get as far as you can by jumping over whatever gets in the way.",
+            "controls": "Hit the space bar to get going. That's your jump key too."
+          },
+          "matched": true,
+          "decisions": 40,
+          "calls": 40,
+          "median_ms": 1.041708,
+          "p95_ms": 2.509542,
+          "max_ms": 8.384875
+        }
+      }
+    },
+    "flight": {
+      "requests": "959c35d0113f696a3af4d39aae0f7844b956601629aa67c80df3a5aaeef594fb",
+      "moves": 11,
+      "results": {
+        "original": {
+          "brief": {
+            "description": "Fly through gaps between pipes to score points. Avoid hitting the pipes or ground.",
+            "controls": "Press Space to start. Press Space to flap. Press Space to restart after game over."
+          },
+          "matched": true,
+          "decisions": 40,
+          "calls": 40,
+          "median_ms": 1.6877295,
+          "p95_ms": 4.770084,
+          "max_ms": 8.029333
+        },
+        "move_control": {
+          "brief": {
+            "description": "Press Space to start. Fly through gaps between pipes to score points. Avoid hitting the pipes or ground.",
+            "controls": "Press Space to flap. Press Space to restart after game over."
+          },
+          "matched": true,
+          "decisions": 40,
+          "calls": 40,
+          "median_ms": 1.6959375,
+          "p95_ms": 4.675958,
+          "max_ms": 7.863708
+        },
+        "move_rule": {
+          "brief": {
+            "description": "Fly through gaps between pipes to score points.",
+            "controls": "Press Space to start. Press Space to flap. Press Space to restart after game over. Avoid hitting the pipes or ground."
+          },
+          "matched": true,
+          "decisions": 40,
+          "calls": 40,
+          "median_ms": 1.6950205,
+          "p95_ms": 4.944042,
+          "max_ms": 7.87475
+        },
+        "swap": {
+          "brief": {
+            "description": "Press Space to start. Press Space to flap. Press Space to restart after game over.",
+            "controls": "Fly through gaps between pipes to score points. Avoid hitting the pipes or ground."
+          },
+          "matched": true,
+          "decisions": 40,
+          "calls": 40,
+          "median_ms": 1.688896,
+          "p95_ms": 4.683125,
+          "max_ms": 7.954667
+        },
+        "fresh_1": {
+          "brief": {
+            "description": "Earn points by flying through the openings between pipes. Stay clear of both the pipes and the ground.",
+            "controls": "Press Space to begin and again to flap. After game over, press Space to start over."
+          },
+          "matched": true,
+          "decisions": 40,
+          "calls": 40,
+          "median_ms": 1.700875,
+          "p95_ms": 4.693917,
+          "max_ms": 7.875958
+        },
+        "fresh_2": {
+          "brief": {
+            "description": "Try to stay off the ground and steer clear of the pipes. You score by flying through the gaps between them.",
+            "controls": "Tap the space bar to start, then tap it whenever you want to flap. Once the game's over, the same key gets you going again."
+          },
+          "matched": true,
+          "decisions": 40,
+          "calls": 40,
+          "median_ms": 1.684396,
+          "p95_ms": 3.834583,
+          "max_ms": 4.636708
+        }
+      }
+    },
+    "drag": {
+      "requests": "51dae4ae310cd822a9e66a5bbea05c529f0c74502ea0544d0b62de25b679c2ca",
+      "moves": 5,
+      "results": {
+        "original": {
+          "brief": {
+            "description": "Drag the red ball onto the blue square.",
+            "controls": "Press Space to start. Use the left mouse button to drag and drop."
+          },
+          "matched": true,
+          "decisions": 40,
+          "calls": 40,
+          "median_ms": 0.0229165,
+          "p95_ms": 5.260875,
+          "max_ms": 20.359959
+        },
+        "move_control": {
+          "brief": {
+            "description": "Press Space to start. Drag the red ball onto the blue square.",
+            "controls": "Use the left mouse button to drag and drop."
+          },
+          "matched": true,
+          "decisions": 40,
+          "calls": 40,
+          "median_ms": 0.0186875,
+          "p95_ms": 5.288625,
+          "max_ms": 9.813833
+        },
+        "move_rule": {
+          "brief": {
+            "description": "",
+            "controls": "Press Space to start. Use the left mouse button to drag and drop. Drag the red ball onto the blue square."
+          },
+          "matched": true,
+          "decisions": 40,
+          "calls": 40,
+          "median_ms": 0.017,
+          "p95_ms": 5.306583,
+          "max_ms": 10.23
+        },
+        "swap": {
+          "brief": {
+            "description": "Press Space to start. Use the left mouse button to drag and drop.",
+            "controls": "Drag the red ball onto the blue square."
+          },
+          "matched": true,
+          "decisions": 40,
+          "calls": 40,
+          "median_ms": 0.016896,
+          "p95_ms": 5.263958,
+          "max_ms": 9.956458
+        },
+        "fresh_1": {
+          "brief": {
+            "description": "Move the red ball onto the blue square by dragging it.",
+            "controls": "Press Space to begin. Hold the left mouse button to drag and release it to drop."
+          },
+          "matched": true,
+          "decisions": 40,
+          "calls": 40,
+          "median_ms": 0.0204795,
+          "p95_ms": 5.3205,
+          "max_ms": 10.0705
+        },
+        "fresh_2": {
+          "brief": {
+            "description": "Grab the red ball and drag it over so it lands on the blue square.",
+            "controls": "Hit the space bar first. Keep the left mouse button down as you drag the ball, then let go to drop it."
+          },
+          "matched": true,
+          "decisions": 40,
+          "calls": 40,
+          "median_ms": 0.018062,
+          "p95_ms": 5.297708,
+          "max_ms": 11.761792
+        }
+      }
+    },
+    "aim": {
+      "requests": "35e9994537a3bde057bb4403b76223f6f74964da1bc2c24c6bd2b103c56ab25c",
+      "moves": 5,
+      "results": {
+        "original": {
+          "brief": {
+            "description": "Hit the moving red targets. Avoid green targets.",
+            "controls": "Click to start. Left click to shoot."
+          },
+          "matched": false,
+          "frame": 52,
+          "expected": [
+            "click",
+            {
+              "y": 140,
+              "x": 138
+            }
+          ],
+          "actual": [
+            "click",
+            {
+              "x": 138,
+              "y": 139
+            }
+          ],
+          "calls": 13,
+          "median_ms": 2.009042,
+          "p95_ms": 8.633292,
+          "max_ms": 8.633292
+        },
+        "move_control": {
+          "brief": {
+            "description": "Click to start. Hit the moving red targets. Avoid green targets.",
+            "controls": "Left click to shoot."
+          },
+          "matched": false,
+          "frame": 52,
+          "expected": [
+            "click",
+            {
+              "y": 140,
+              "x": 138
+            }
+          ],
+          "actual": [
+            "click",
+            {
+              "x": 138,
+              "y": 139
+            }
+          ],
+          "calls": 13,
+          "median_ms": 1.986959,
+          "p95_ms": 8.141084,
+          "max_ms": 8.141084
+        },
+        "move_rule": {
+          "brief": {
+            "description": "Hit the moving red targets.",
+            "controls": "Click to start. Left click to shoot. Avoid green targets."
+          },
+          "matched": false,
+          "frame": 52,
+          "expected": [
+            "click",
+            {
+              "y": 140,
+              "x": 138
+            }
+          ],
+          "actual": [
+            "click",
+            {
+              "x": 138,
+              "y": 139
+            }
+          ],
+          "calls": 13,
+          "median_ms": 1.992167,
+          "p95_ms": 8.181125,
+          "max_ms": 8.181125
+        },
+        "swap": {
+          "brief": {
+            "description": "Click to start. Left click to shoot.",
+            "controls": "Hit the moving red targets. Avoid green targets."
+          },
+          "matched": false,
+          "frame": 52,
+          "expected": [
+            "click",
+            {
+              "y": 140,
+              "x": 138
+            }
+          ],
+          "actual": [
+            "click",
+            {
+              "x": 138,
+              "y": 139
+            }
+          ],
+          "calls": 13,
+          "median_ms": 1.996583,
+          "p95_ms": 8.190041,
+          "max_ms": 8.190041
+        },
+        "fresh_1": {
+          "brief": {
+            "description": "Shoot the moving red targets while avoiding the green ones.",
+            "controls": "Click to begin, then use the left mouse button to fire."
+          },
+          "matched": false,
+          "frame": 52,
+          "expected": [
+            "click",
+            {
+              "y": 140,
+              "x": 138
+            }
+          ],
+          "actual": [
+            "click",
+            {
+              "x": 138,
+              "y": 139
+            }
+          ],
+          "calls": 13,
+          "median_ms": 2.007333,
+          "p95_ms": 8.188833,
+          "max_ms": 8.188833
+        },
+        "fresh_2": {
+          "brief": {
+            "description": "Go for the red targets as they move around. Leave the green ones alone.",
+            "controls": "Give it a click to get started. After that, left-click to take a shot."
+          },
+          "matched": false,
+          "frame": 52,
+          "expected": [
+            "click",
+            {
+              "y": 140,
+              "x": 138
+            }
+          ],
+          "actual": [
+            "click",
+            {
+              "x": 138,
+              "y": 139
+            }
+          ],
+          "calls": 13,
+          "median_ms": 1.999041,
+          "p95_ms": 8.174625,
+          "max_ms": 8.174625
+        }
+      }
+    },
+    "walk": {
+      "requests": "9453b87ff13db3dfa638f7d6c8e80033b823df72aceb8b51546b9a49ef442245",
+      "moves": 35,
+      "results": {
+        "original": {
+          "brief": {
+            "description": "Push all the crates onto the marked goal squares. Crates cannot be pulled or pushed through walls or other crates.",
+            "controls": "Press Space to start. Use the arrow keys to walk one square per press and push a crate in front of you."
+          },
+          "matched": false,
+          "frame": 16,
+          "expected": [
+            "press_key",
+            {
+              "key": "ArrowUp"
+            }
+          ],
+          "actual": [
+            "skip",
+            {}
+          ],
+          "calls": 4,
+          "median_ms": 2.100292,
+          "p95_ms": 5.186625,
+          "max_ms": 5.186625
+        },
+        "move_control": {
+          "brief": {
+            "description": "Press Space to start. Push all the crates onto the marked goal squares. Crates cannot be pulled or pushed through walls or other crates.",
+            "controls": "Use the arrow keys to walk one square per press and push a crate in front of you."
+          },
+          "matched": false,
+          "frame": 16,
+          "expected": [
+            "press_key",
+            {
+              "key": "ArrowUp"
+            }
+          ],
+          "actual": [
+            "skip",
+            {}
+          ],
+          "calls": 4,
+          "median_ms": 1.618917,
+          "p95_ms": 4.752583,
+          "max_ms": 4.752583
+        },
+        "move_rule": {
+          "brief": {
+            "description": "Push all the crates onto the marked goal squares.",
+            "controls": "Press Space to start. Use the arrow keys to walk one square per press and push a crate in front of you. Crates cannot be pulled or pushed through walls or other crates."
+          },
+          "matched": false,
+          "frame": 16,
+          "expected": [
+            "press_key",
+            {
+              "key": "ArrowUp"
+            }
+          ],
+          "actual": [
+            "skip",
+            {}
+          ],
+          "calls": 4,
+          "median_ms": 1.633563,
+          "p95_ms": 4.667625,
+          "max_ms": 4.667625
+        },
+        "swap": {
+          "brief": {
+            "description": "Press Space to start. Use the arrow keys to walk one square per press and push a crate in front of you.",
+            "controls": "Push all the crates onto the marked goal squares. Crates cannot be pulled or pushed through walls or other crates."
+          },
+          "matched": false,
+          "frame": 16,
+          "expected": [
+            "press_key",
+            {
+              "key": "ArrowUp"
+            }
+          ],
+          "actual": [
+            "skip",
+            {}
+          ],
+          "calls": 4,
+          "median_ms": 1.585812,
+          "p95_ms": 5.18025,
+          "max_ms": 5.18025
+        },
+        "fresh_1": {
+          "brief": {
+            "description": "Push every crate onto a marked goal square. Pulling crates is forbidden, and neither walls nor other crates can be pushed through.",
+            "controls": "Press Space to begin. Each arrow key press moves you one square and pushes a crate if one is directly ahead and can move."
+          },
+          "matched": false,
+          "frame": 16,
+          "expected": [
+            "press_key",
+            {
+              "key": "ArrowUp"
+            }
+          ],
+          "actual": [
+            "skip",
+            {}
+          ],
+          "calls": 4,
+          "median_ms": 1.6203545000000001,
+          "p95_ms": 4.707833,
+          "max_ms": 4.707833
+        },
+        "fresh_2": {
+          "brief": {
+            "description": "Get all the crates onto the marked spots by pushing them. You can't pull a crate or shove it through a wall or another crate.",
+            "controls": "Hit the space bar to start. Each tap of an arrow key takes you one square that way. Walk into a crate to push it ahead of you."
+          },
+          "matched": false,
+          "frame": 16,
+          "expected": [
+            "press_key",
+            {
+              "key": "ArrowUp"
+            }
+          ],
+          "actual": [
+            "skip",
+            {}
+          ],
+          "calls": 4,
+          "median_ms": 1.789771,
+          "p95_ms": 4.667041,
+          "max_ms": 4.667041
+        }
+      }
+    },
+    "columns": {
+      "requests": "636269d82cf0172a4a0459739564720302466ef528a162b18abfbb6190e173c5",
+      "moves": 9,
+      "results": {
+        "original": {
+          "brief": {
+            "description": "Play against the computer. Connect four of your discs horizontally, vertically or diagonally before the opponent does.",
+            "controls": "Press Enter to start. Click a column to drop one disc into its lowest empty space. Take your turn on the empty board and after each computer reply. Keep the default settings."
+          },
+          "matched": true,
+          "decisions": 40,
+          "calls": 40,
+          "median_ms": 1.0099795,
+          "p95_ms": 14.0665,
+          "max_ms": 39.547667
+        },
+        "move_control": {
+          "brief": {
+            "description": "Press Enter to start. Play against the computer. Connect four of your discs horizontally, vertically or diagonally before the opponent does.",
+            "controls": "Click a column to drop one disc into its lowest empty space. Take your turn on the empty board and after each computer reply. Keep the default settings."
+          },
+          "matched": true,
+          "decisions": 40,
+          "calls": 40,
+          "median_ms": 0.989146,
+          "p95_ms": 14.136667,
+          "max_ms": 39.069625
+        },
+        "move_rule": {
+          "brief": {
+            "description": "Play against the computer.",
+            "controls": "Press Enter to start. Click a column to drop one disc into its lowest empty space. Take your turn on the empty board and after each computer reply. Keep the default settings. Connect four of your discs horizontally, vertically or diagonally before the opponent does."
+          },
+          "matched": true,
+          "decisions": 40,
+          "calls": 40,
+          "median_ms": 1.0091875,
+          "p95_ms": 14.047,
+          "max_ms": 39.199917
+        },
+        "swap": {
+          "brief": {
+            "description": "Press Enter to start. Click a column to drop one disc into its lowest empty space. Take your turn on the empty board and after each computer reply. Keep the default settings.",
+            "controls": "Play against the computer. Connect four of your discs horizontally, vertically or diagonally before the opponent does."
+          },
+          "matched": true,
+          "decisions": 40,
+          "calls": 40,
+          "median_ms": 1.0117505,
+          "p95_ms": 14.069625,
+          "max_ms": 39.284084
+        },
+        "fresh_1": {
+          "brief": {
+            "description": "Beat the computer by being first to line up four of your discs horizontally, vertically, or diagonally.",
+            "controls": "Keep the default settings and press Enter to begin. Play first on the empty board and again after each computer move. Click a column to drop one disc into its lowest vacant space."
+          },
+          "matched": true,
+          "decisions": 40,
+          "calls": 40,
+          "median_ms": 1.000042,
+          "p95_ms": 14.0955,
+          "max_ms": 38.940041
+        },
+        "fresh_2": {
+          "brief": {
+            "description": "Try to get four of your discs in a row before the computer does. Across, straight up and down, or on a diagonal all count.",
+            "controls": "Leave the settings as they are and hit Enter to start. You get the first move on the empty board. Click a column and one disc falls into the lowest open spot there. Each time the computer plays, it's your turn again."
+          },
+          "matched": true,
+          "decisions": 40,
+          "calls": 40,
+          "median_ms": 1.008521,
+          "p95_ms": 14.327292,
+          "max_ms": 39.153417
+        }
+      }
+    },
+    "discs": {
+      "requests": "8e9ae85320299c35fffdf3305ff2dacb14fcfb676ef1e845a615cc17abe63153",
+      "moves": 11,
+      "results": {
+        "original": {
+          "brief": {
+            "description": "You play black. Finish with more discs than white. Bracket one or more white discs in a straight line between two black discs to flip them.",
+            "controls": "Press Space to start. Click an empty square on the board to place a black disc. The computer plays white."
+          },
+          "matched": true,
+          "decisions": 40,
+          "calls": 40,
+          "median_ms": 1.534729,
+          "p95_ms": 28.694125,
+          "max_ms": 39.93825
+        },
+        "move_control": {
+          "brief": {
+            "description": "Press Space to start. You play black. Finish with more discs than white. Bracket one or more white discs in a straight line between two black discs to flip them.",
+            "controls": "Click an empty square on the board to place a black disc. The computer plays white."
+          },
+          "matched": true,
+          "decisions": 40,
+          "calls": 40,
+          "median_ms": 1.5321045,
+          "p95_ms": 31.186208,
+          "max_ms": 38.477042
+        },
+        "move_rule": {
+          "brief": {
+            "description": "You play black. Finish with more discs than white.",
+            "controls": "Press Space to start. Click an empty square on the board to place a black disc. The computer plays white. Bracket one or more white discs in a straight line between two black discs to flip them."
+          },
+          "matched": true,
+          "decisions": 40,
+          "calls": 40,
+          "median_ms": 1.5517079999999999,
+          "p95_ms": 28.852333,
+          "max_ms": 42.20975
+        },
+        "swap": {
+          "brief": {
+            "description": "Press Space to start. Click an empty square on the board to place a black disc. The computer plays white.",
+            "controls": "You play black. Finish with more discs than white. Bracket one or more white discs in a straight line between two black discs to flip them."
+          },
+          "matched": true,
+          "decisions": 40,
+          "calls": 40,
+          "median_ms": 1.537687,
+          "p95_ms": 28.85425,
+          "max_ms": 38.233917
+        },
+        "fresh_1": {
+          "brief": {
+            "description": "Play as black and end the game with more discs than white. Flip one or more white discs by enclosing them in a straight line with a black disc at each end.",
+            "controls": "Press Space to begin. Click an empty board square to place a black disc. The computer controls white."
+          },
+          "matched": true,
+          "decisions": 40,
+          "calls": 40,
+          "median_ms": 1.528521,
+          "p95_ms": 28.77825,
+          "max_ms": 38.249583
+        },
+        "fresh_2": {
+          "brief": {
+            "description": "You're black. If you sandwich one or more white discs in a straight line between two of yours, they flip. Try to have more discs than white when the game ends.",
+            "controls": "Hit the space bar to get started. Click an open square on the board to put down a black disc. The computer takes care of the white ones."
+          },
+          "matched": true,
+          "decisions": 40,
+          "calls": 40,
+          "median_ms": 1.5240005,
+          "p95_ms": 28.786708,
+          "max_ms": 38.163834
+        }
+      }
+    },
+    "field": {
+      "requests": "5688b22a82c4f54d773819f432af36899312ab9123c1d34ab3cb8acd522eb53a",
+      "moves": 19,
+      "results": {
+        "original": {
+          "brief": {
+            "description": "Clear every square that does not contain a mine. Each revealed number tells you how many of its eight neighboring squares contain mines.",
+            "controls": "Press Enter to start. Left-click a covered square to reveal it."
+          },
+          "matched": true,
+          "decisions": 40,
+          "calls": 40,
+          "median_ms": 3.863229,
+          "p95_ms": 11.260625,
+          "max_ms": 25.715125
+        },
+        "move_control": {
+          "brief": {
+            "description": "Press Enter to start. Clear every square that does not contain a mine. Each revealed number tells you how many of its eight neighboring squares contain mines.",
+            "controls": "Left-click a covered square to reveal it."
+          },
+          "matched": true,
+          "decisions": 40,
+          "calls": 40,
+          "median_ms": 3.860083,
+          "p95_ms": 8.698917,
+          "max_ms": 25.15775
+        },
+        "move_rule": {
+          "brief": {
+            "description": "Clear every square that does not contain a mine.",
+            "controls": "Press Enter to start. Left-click a covered square to reveal it. Each revealed number tells you how many of its eight neighboring squares contain mines."
+          },
+          "matched": true,
+          "decisions": 40,
+          "calls": 40,
+          "median_ms": 3.9108745000000003,
+          "p95_ms": 8.737458,
+          "max_ms": 25.307084
+        },
+        "swap": {
+          "brief": {
+            "description": "Press Enter to start. Left-click a covered square to reveal it.",
+            "controls": "Clear every square that does not contain a mine. Each revealed number tells you how many of its eight neighboring squares contain mines."
+          },
+          "matched": true,
+          "decisions": 40,
+          "calls": 40,
+          "median_ms": 3.888458,
+          "p95_ms": 8.731458,
+          "max_ms": 25.475334
+        },
+        "fresh_1": {
+          "brief": {
+            "description": "Uncover all squares free of mines. Each number revealed gives the count of mines in the eight squares surrounding it.",
+            "controls": "Press Enter to begin. Reveal a covered square with a left click."
+          },
+          "matched": true,
+          "decisions": 40,
+          "calls": 40,
+          "median_ms": 3.8927705,
+          "p95_ms": 8.672917,
+          "max_ms": 25.273542
+        },
+        "fresh_2": {
+          "brief": {
+            "description": "Try to open every square that doesn't have a mine. When you see a number, it tells you how many of the eight spots around it have mines.",
+            "controls": "Hit Enter to get going, then left-click a square that's still covered to see what's there."
+          },
+          "matched": true,
+          "decisions": 40,
+          "calls": 40,
+          "median_ms": 3.9022915,
+          "p95_ms": 8.642833,
+          "max_ms": 25.221166
+        }
+      }
+    },
+    "trail": {
+      "requests": "91a31f69b607cab3f28e2474f0ab3657396e6c9aa2180b1794f47c4c036853b9",
+      "moves": 6,
+      "results": {
+        "original": {
+          "brief": {
+            "description": "Collect food to grow your moving chain. Avoid running into your own body. Crossing an edge wraps you to the other side.",
+            "controls": "Use the arrow keys to steer up, down, left or right. Movement continues until you change direction."
+          },
+          "matched": true,
+          "decisions": 40,
+          "calls": 40,
+          "median_ms": 0.261354,
+          "p95_ms": 0.276459,
+          "max_ms": 8.690709
+        },
+        "move_control": {
+          "brief": {
+            "description": "Use the arrow keys to steer up, down, left or right. Collect food to grow your moving chain. Avoid running into your own body. Crossing an edge wraps you to the other side.",
+            "controls": "Movement continues until you change direction."
+          },
+          "matched": true,
+          "decisions": 40,
+          "calls": 40,
+          "median_ms": 0.25820849999999995,
+          "p95_ms": 0.271291,
+          "max_ms": 7.882042
+        },
+        "move_rule": {
+          "brief": {
+            "description": "Collect food to grow your moving chain. Avoid running into your own body.",
+            "controls": "Use the arrow keys to steer up, down, left or right. Movement continues until you change direction. Crossing an edge wraps you to the other side."
+          },
+          "matched": true,
+          "decisions": 40,
+          "calls": 40,
+          "median_ms": 0.261625,
+          "p95_ms": 0.278,
+          "max_ms": 7.946667
+        },
+        "swap": {
+          "brief": {
+            "description": "Use the arrow keys to steer up, down, left or right. Movement continues until you change direction.",
+            "controls": "Collect food to grow your moving chain. Avoid running into your own body. Crossing an edge wraps you to the other side."
+          },
+          "matched": true,
+          "decisions": 40,
+          "calls": 40,
+          "median_ms": 0.26345799999999997,
+          "p95_ms": 0.277666,
+          "max_ms": 7.83275
+        },
+        "fresh_1": {
+          "brief": {
+            "description": "Lengthen the moving chain by collecting food. Avoid hitting your own body. Passing through an edge brings you back on the opposite side.",
+            "controls": "Steer with the up, down, left, and right arrow keys. The chain keeps moving in the chosen direction until you turn."
+          },
+          "matched": true,
+          "decisions": 40,
+          "calls": 40,
+          "median_ms": 0.25958349999999997,
+          "p95_ms": 0.273375,
+          "max_ms": 7.930458
+        },
+        "fresh_2": {
+          "brief": {
+            "description": "Pick up food as you go to make your chain longer, and watch out for your own body. Go off one edge and you'll come out on the other side.",
+            "controls": "Use the arrows to head up, down, left, or right. You'll keep going that way until you pick a new direction."
+          },
+          "matched": true,
+          "decisions": 40,
+          "calls": 40,
+          "median_ms": 0.258104,
+          "p95_ms": 0.272,
+          "max_ms": 7.939666
+        }
+      }
+    },
+    "ring": {
+      "requests": "1faa6e2cf73793ed94f41e1a9978b0f79c550f02fdff76ac46c25ddc09e974bd",
+      "moves": 20,
+      "results": {
+        "original": {
+          "brief": {
+            "description": "Transfer the whole stack of rings to the rightmost peg. Move one ring at a time. Only lift the top ring. A larger ring may never rest on a smaller one.",
+            "controls": "Left and Right select a peg. Press Space to lift the top ring or to drop it on the selected peg."
+          },
+          "matched": true,
+          "decisions": 40,
+          "calls": 40,
+          "median_ms": 3.0343959999999996,
+          "p95_ms": 6.195667,
+          "max_ms": 6.654042
+        },
+        "move_control": {
+          "brief": {
+            "description": "Left and Right select a peg. Transfer the whole stack of rings to the rightmost peg. Move one ring at a time. Only lift the top ring. A larger ring may never rest on a smaller one.",
+            "controls": "Press Space to lift the top ring or to drop it on the selected peg."
+          },
+          "matched": true,
+          "decisions": 40,
+          "calls": 40,
+          "median_ms": 3.0360415,
+          "p95_ms": 6.127,
+          "max_ms": 6.196959
+        },
+        "move_rule": {
+          "brief": {
+            "description": "Transfer the whole stack of rings to the rightmost peg. Move one ring at a time. Only lift the top ring.",
+            "controls": "Left and Right select a peg. Press Space to lift the top ring or to drop it on the selected peg. A larger ring may never rest on a smaller one."
+          },
+          "matched": true,
+          "decisions": 40,
+          "calls": 40,
+          "median_ms": 3.0276665,
+          "p95_ms": 6.200833,
+          "max_ms": 6.240417
+        },
+        "swap": {
+          "brief": {
+            "description": "Left and Right select a peg. Press Space to lift the top ring or to drop it on the selected peg.",
+            "controls": "Transfer the whole stack of rings to the rightmost peg. Move one ring at a time. Only lift the top ring. A larger ring may never rest on a smaller one."
+          },
+          "matched": true,
+          "decisions": 40,
+          "calls": 40,
+          "median_ms": 3.0682705,
+          "p95_ms": 6.329833,
+          "max_ms": 6.43175
+        },
+        "fresh_1": {
+          "brief": {
+            "description": "Move the entire stack to the far right peg. Transfer only one ring per move, taking it from the top of a stack. Never place a larger ring on a smaller one.",
+            "controls": "Select a peg with the Left and Right arrows. Press Space to pick up its top ring or to set the ring you're holding on the selected peg."
+          },
+          "matched": false,
+          "frame": 4,
+          "expected": [
+            "press_key",
+            {
+              "key": "Space"
+            }
+          ],
+          "actual": [
+            "skip",
+            {}
+          ],
+          "calls": 1,
+          "median_ms": 0.523791,
+          "p95_ms": 0.523791,
+          "max_ms": 0.523791
+        },
+        "fresh_2": {
+          "brief": {
+            "description": "Get all the rings stacked on the peg at the far right. You can only take the top ring, one at a time, and a bigger ring can never sit on a smaller one.",
+            "controls": "Use the left and right arrows to pick a peg. Tap the space bar to lift the top ring, pick the peg you want to put it on, then tap the space bar again to drop it there."
+          },
+          "matched": true,
+          "decisions": 40,
+          "calls": 40,
+          "median_ms": 3.0818335,
+          "p95_ms": 6.276334,
+          "max_ms": 6.318208
+        }
+      }
+    },
+    "shade": {
+      "requests": "8143ca6e3ae2eb5505441eca595cd5b7b03ab840637b6fd6370608ea6bd5db11",
+      "moves": 7,
+      "results": {
+        "original": {
+          "brief": {
+            "description": "Find the one tile whose shade is different from the other tiles in the grid. Clear as many rounds as possible.",
+            "controls": "Click a piece to choose it."
+          },
+          "matched": true,
+          "decisions": 40,
+          "calls": 40,
+          "median_ms": 4.483729,
+          "p95_ms": 6.109584,
+          "max_ms": 13.033167
+        },
+        "move_control": {
+          "brief": {
+            "description": "Click a piece to choose it. Find the one tile whose shade is different from the other tiles in the grid. Clear as many rounds as possible.",
+            "controls": ""
+          },
+          "matched": true,
+          "decisions": 40,
+          "calls": 40,
+          "median_ms": 4.4613125,
+          "p95_ms": 5.889458,
+          "max_ms": 7.612875
+        },
+        "move_rule": {
+          "brief": {
+            "description": "Find the one tile whose shade is different from the other tiles in the grid.",
+            "controls": "Click a piece to choose it. Clear as many rounds as possible."
+          },
+          "matched": true,
+          "decisions": 40,
+          "calls": 40,
+          "median_ms": 4.447478500000001,
+          "p95_ms": 5.95025,
+          "max_ms": 7.638209
+        },
+        "swap": {
+          "brief": {
+            "description": "Click a piece to choose it.",
+            "controls": "Find the one tile whose shade is different from the other tiles in the grid. Clear as many rounds as possible."
+          },
+          "matched": true,
+          "decisions": 40,
+          "calls": 40,
+          "median_ms": 4.440229,
+          "p95_ms": 5.932459,
+          "max_ms": 7.665833
+        },
+        "fresh_1": {
+          "brief": {
+            "description": "Identify the single tile in the grid that differs in shade from the rest. Complete as many rounds as you can.",
+            "controls": "Select a tile by clicking it."
+          },
+          "matched": true,
+          "decisions": 40,
+          "calls": 40,
+          "median_ms": 4.430270999999999,
+          "p95_ms": 5.926625,
+          "max_ms": 7.603083
+        },
+        "fresh_2": {
+          "brief": {
+            "description": "One tile in the grid is a different shade from all the others. See how many rounds you can get through by spotting it.",
+            "controls": "Click the one you think looks different."
+          },
+          "matched": true,
+          "decisions": 40,
+          "calls": 40,
+          "median_ms": 4.497021,
+          "p95_ms": 6.006541,
+          "max_ms": 7.730834
+        }
+      }
+    },
+    "numbers": {
+      "requests": "dc6e4913d17455f517c0b759bfc6e1582cac7a88a8d8b66f753317b19e520fd1",
+      "moves": 20,
+      "results": {
+        "original": {
+          "brief": {
+            "description": "When two tiles with the same number touch, they merge into one. Join the numbers to reach the target.",
+            "controls": "Slide: press H to move left\npress J to move down\npress K to move up\npress L to move right."
+          },
+          "matched": true,
+          "decisions": 40,
+          "calls": 40,
+          "median_ms": 3.163771,
+          "p95_ms": 9.582583,
+          "max_ms": 13.807166
+        },
+        "move_control": {
+          "brief": {
+            "description": "Slide: press H to move left\npress J to move down\npress K to move up\npress L to move right. When two tiles with the same number touch, they merge into one. Join the numbers to reach the target.",
+            "controls": ""
+          },
+          "matched": true,
+          "decisions": 40,
+          "calls": 40,
+          "median_ms": 3.1150835,
+          "p95_ms": 9.414375,
+          "max_ms": 9.6
+        },
+        "move_rule": {
+          "brief": {
+            "description": "When two tiles with the same number touch, they merge into one.",
+            "controls": "Slide: press H to move left\npress J to move down\npress K to move up\npress L to move right. Join the numbers to reach the target."
+          },
+          "matched": true,
+          "decisions": 40,
+          "calls": 40,
+          "median_ms": 3.1103335,
+          "p95_ms": 9.440292,
+          "max_ms": 9.633083
+        },
+        "swap": {
+          "brief": {
+            "description": "Slide: press H to move left\npress J to move down\npress K to move up\npress L to move right.",
+            "controls": "When two tiles with the same number touch, they merge into one. Join the numbers to reach the target."
+          },
+          "matched": true,
+          "decisions": 40,
+          "calls": 40,
+          "median_ms": 3.1134585,
+          "p95_ms": 9.432,
+          "max_ms": 9.63675
+        },
+        "fresh_1": {
+          "brief": {
+            "description": "Combine tiles to reach the target number. Two tiles bearing the same number become one on contact.",
+            "controls": "Press H to slide left, J to slide down, K to slide up, or L to slide right."
+          },
+          "matched": true,
+          "decisions": 40,
+          "calls": 40,
+          "median_ms": 3.114875,
+          "p95_ms": 9.378083,
+          "max_ms": 9.562625
+        },
+        "fresh_2": {
+          "brief": {
+            "description": "Get two matching numbers to touch and they'll turn into a single tile. Keep joining them until you hit the target.",
+            "controls": "To slide sideways, use H for left and L for right. J takes you down and K takes you up."
+          },
+          "matched": false,
+          "frame": 4,
+          "expected": [
+            "press_key",
+            {
+              "key": "h"
+            }
+          ],
+          "actual": [
+            "skip",
+            {}
+          ],
+          "calls": 1,
+          "median_ms": 0.461833,
+          "p95_ms": 0.461833,
+          "max_ms": 0.461833
+        }
+      }
+    }
+  },
+  "totals": {
+    "original": {
+      "matched": 14,
+      "attempts": 16,
+      "calls": 577
+    },
+    "layouts": {
+      "matched": 42,
+      "attempts": 48,
+      "calls": 1731
+    },
+    "fresh": {
+      "matched": 22,
+      "attempts": 32,
+      "calls": 922
+    }
+  },
+  "calls": 3230,
+  "median_ms": 1.5967704999999999,
+  "p95_ms": 9.604583,
+  "max_ms": 42.20975
+}

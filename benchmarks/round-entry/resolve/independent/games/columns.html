@@ -1,0 +1,205 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Orchid Falls</title>
+<style>
+  body { margin: 0; background: #19112e; }
+  canvas { display: block; }
+</style>
+<canvas width="640" height="400"></canvas>
+<script>
+"use strict";
+const canvas = document.querySelector("canvas");
+const c = canvas.getContext("2d");
+const colors = ["#201338", "#54efcd", "#ff9b62"];
+const board = Array.from({length: 7}, () => []);
+let stage = "waiting";
+let result = "";
+let points = 0;
+let falling;
+let now = 0;
+let deadline = 0;
+let winningLine = [];
+
+function lineThrough(col, row, player) {
+  for (const [dx, dy] of [[1, 0], [0, 1], [1, 1], [1, -1]]) {
+    const line = [[col, row]];
+    for (const direction of [-1, 1]) {
+      let x = col + dx * direction;
+      let y = row + dy * direction;
+      while (board[x]?.[y] === player) {
+        line.push([x, y]);
+        x += dx * direction;
+        y += dy * direction;
+      }
+    }
+    if (line.length >= 4) return line;
+  }
+  return [];
+}
+
+function computerChoice() {
+  const options = [3, 2, 4, 1, 5, 0, 6].filter(col => board[col].length < 6);
+  for (const player of [2, 1]) {
+    for (const col of options) {
+      if (lineThrough(col, board[col].length, player).length) return col;
+    }
+  }
+  return options[0];
+}
+
+function drop(col, player) {
+  stage = "falling";
+  falling = {col, player, start: now, row: board[col].length};
+  deadline = now + 260;
+}
+
+function settle() {
+  const {player, col, row} = falling;
+  board[col].push(player);
+  if (player === 1) points++;
+  winningLine = lineThrough(col, row, player);
+  if (winningLine.length || board.every(column => column.length === 6)) {
+    result = winningLine.length ? (player === 1 ? "You win!" : "Computer wins") : "Draw";
+    stage = "finished";
+    deadline = now + 2200;
+  } else if (player === 1) {
+    stage = "thinking";
+    deadline = now + 440;
+  } else {
+    stage = "human";
+  }
+}
+
+function panel(x, y, w, h, color, radius = 16) {
+  c.fillStyle = color;
+  c.beginPath();
+  c.roundRect(x, y, w, h, radius);
+  c.fill();
+}
+
+function label(text, x, y, size, color = "#fff4fc") {
+  c.fillStyle = color;
+  c.textAlign = "center";
+  c.font = "bold " + size + "px sans-serif";
+  c.fillText(text, x, y);
+}
+
+function disc(x, y, player, winner = false) {
+  c.beginPath();
+  c.arc(x, y, 20, 0, Math.PI * 2);
+  c.fillStyle = colors[player];
+  c.fill();
+  c.lineWidth = winner ? 4 : 2;
+  c.strokeStyle = winner ? "#ffffff" : "#9864bc";
+  c.stroke();
+  if (player) {
+    c.beginPath();
+    c.arc(x, y, 14, 0, Math.PI * 2);
+    c.strokeStyle = "#39144345";
+    c.stroke();
+  }
+}
+
+function garden(x, y, scale) {
+  c.save();
+  c.translate(x, y);
+  c.scale(scale, scale);
+  c.strokeStyle = "#89579b";
+  c.lineWidth = 3;
+  c.beginPath();
+  c.moveTo(12, 220);
+  c.quadraticCurveTo(-40, 56, 0, 0);
+  c.stroke();
+  for (let i = 0; i < 5; i++) {
+    c.rotate(Math.PI * 2 / 5);
+    c.beginPath();
+    c.ellipse(0, -24, 15, 26, 0, 0, Math.PI * 2);
+    c.fillStyle = i % 2 ? "#8e4f96" : "#ac548f";
+    c.fill();
+  }
+  c.beginPath();
+  c.arc(0, 0, 9, 0, Math.PI * 2);
+  c.fillStyle = "#ffbc85";
+  c.fill();
+  c.restore();
+}
+
+function draw() {
+  const background = c.createLinearGradient(0, 32, 0, 400);
+  background.addColorStop(0, "#19112e");
+  background.addColorStop(1, "#552657");
+  c.fillStyle = background;
+  c.fillRect(0, 32, 640, 368);
+  garden(60, 294, 1.16);
+  garden(126, 348, .8);
+  garden(584, 320, 1.35);
+  garden(531, 267, .64);
+  panel(142, 87, 356, 308, "#321649");
+  panel(142, 82, 356, 308, "#734499");
+  for (let col = 0; col < 7; col++) {
+    for (let row = 0; row < 6; row++) {
+      const winner = winningLine.some(([x, y]) => x === col && y === row);
+      disc(176 + col * 48, 356 - row * 48, board[col][row] || 0, winner);
+    }
+  }
+  if (stage === "falling") {
+    const progress = (now - falling.start) / 260;
+    disc(176 + falling.col * 48, 86 + (270 - falling.row * 48) * progress ** 2, falling.player);
+  }
+  disc(70, 137, 1);
+  disc(570, 137, 2);
+  label("You", 70, 187, 19, colors[1]);
+  label("Computer", 570, 187, 18, colors[2]);
+  if (stage === "waiting") {
+    label("Orchid Falls", 320, 68, 30);
+    panel(157, 139, 326, 180, "#231239");
+    label("Four in a line wins", 320, 179, 25);
+    label("Default game   •   You go first", 320, 211, 17, "#eab9fe");
+    panel(190, 237, 260, 54, colors[1], 12);
+    label("Press Enter to start", 320, 271, 21, "#1f1331");
+  } else {
+    let status = "Computer's turn";
+    if (stage === "human") status = "Your turn";
+    if (stage === "falling" && falling.player === 1) status = "Your disc";
+    if (stage === "finished") status = result;
+    label(status, 320, 67, 25);
+  }
+  c.fillStyle = "#151026";
+  c.fillRect(0, 0, 640, 32);
+  for (let i = -1; i < 8; i++) {
+    c.fillStyle = (i < 0 ? stage !== "waiting" : points > i) ? "#fafafa" : "#454545";
+    c.fillRect(i < 0 ? 16 : 200 + 32 * i, 8, 16, 16);
+  }
+}
+
+document.addEventListener("keydown", event => {
+  if (stage === "waiting" && event.key === "Enter") {
+    stage = "human";
+    draw();
+  }
+});
+canvas.addEventListener("click", event => {
+  if (stage !== "human" || event.button !== 0) return;
+  const col = Math.floor((event.offsetX - 152) / 48);
+  if (event.offsetY >= 82 && event.offsetY < 390 && board[col]?.length < 6) {
+    drop(col, 1);
+  }
+});
+
+function frame(timestamp) {
+  now = timestamp;
+  if (now >= deadline) {
+    if (stage === "falling") settle();
+    else if (stage === "thinking") drop(computerChoice(), 2);
+    else if (stage === "finished") {
+      for (const column of board) column.length = 0;
+      winningLine = [];
+      stage = "human";
+    }
+  }
+  draw();
+  requestAnimationFrame(frame);
+}
+draw();
+requestAnimationFrame(frame);
+</script>

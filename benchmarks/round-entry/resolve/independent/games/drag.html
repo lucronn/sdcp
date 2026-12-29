@@ -1,0 +1,133 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Orb Foundry</title>
+<style>
+  body { margin: 0; background: #13282b; }
+  canvas { display: block; touch-action: none; }
+</style>
+<canvas width="640" height="400"></canvas>
+<script>
+const board = document.querySelector("canvas");
+const ctx = board.getContext("2d");
+const layouts = [
+  [140,246,446,164], [512,268,235,204], [300,154,115,279], [157,173,521,256],
+  [429,254,198,153], [265,287,487,148], [527,179,140,239], [325,165,437,284]
+];
+let started = false;
+let score = 0;
+let [x,y,goalX,goalY] = layouts[0];
+let grab = null;
+let burst = null;
+let now = 0;
+
+document.addEventListener("keydown", event => {
+  if (event.code === "Space" || event.key === " ") {
+    event.preventDefault();
+    if (!event.repeat) started = true;
+  }
+});
+
+board.addEventListener("pointerdown", event => {
+  if (!started || grab || !event.isPrimary || event.button !== 0) return;
+  if (Math.hypot(event.clientX - x, event.clientY - y) > 24) return;
+  grab = {id: event.pointerId, dx: x - event.clientX, dy: y - event.clientY};
+  board.setPointerCapture(grab.id);
+});
+
+function drag(event) {
+  if (event.pointerId !== grab?.id) return;
+  x = Math.max(50, Math.min(590, event.clientX + grab.dx));
+  y = Math.max(121, Math.min(315, event.clientY + grab.dy));
+}
+board.addEventListener("pointermove", drag);
+board.addEventListener("pointerup", event => {
+  if (event.pointerId !== grab?.id) return;
+  drag(event);
+  if (Math.abs(x - goalX) <= 38 && Math.abs(y - goalY) <= 38) {
+    burst = {x: goalX, y: goalY, time: now};
+    score++;
+  }
+  grab = null;
+  [x,y,goalX,goalY] = layouts[score % layouts.length];
+});
+board.addEventListener("lostpointercapture", event => {
+  if (event.pointerId !== grab?.id) return;
+  grab = null;
+  [x,y,goalX,goalY] = layouts[score % layouts.length];
+});
+
+function rect(x, y, width, height, color) {
+  ctx.fillStyle = color;
+  ctx.fillRect(x, y, width, height);
+}
+function circle(x, y, radius, color) {
+  ctx.beginPath();
+  ctx.arc(x, y, radius, 0, Math.PI * 2);
+  ctx.fillStyle = color;
+  ctx.fill();
+}
+function caption(text, x, y, size, color, align = "center") {
+  ctx.fillStyle = color;
+  ctx.textAlign = align;
+  ctx.font = "bold " + size + "px monospace";
+  ctx.fillText(text, x, y);
+}
+function panel() {
+  rect(0, 32, 640, 368, "#173336");
+  caption("ORB FOUNDRY", 26, 71, 27, "#f8df9d", "left");
+  caption(started ? "DELIVERIES  " + score : "STANDBY", 612, 69, 17, "#acdcc7", "right");
+  rect(16, 87, 608, 263, "#749e89");
+  rect(20, 91, 600, 255, "#0d2528");
+  rect(24, 95, 592, 247, "#25494a");
+  for (let i = 40; i < 616; i += 24) {
+    for (let j = 110; j < 342; j += 24) circle(i, j, 1.4, "#59847b");
+  }
+  for (const i of [36,604]) {
+    for (const j of [107,330]) {
+      circle(i, j, 7, "#122e31");
+      circle(i, j, 5, "#8fb3a0");
+      rect(i - 3, j - 1, 6, 2, "#214344");
+    }
+  }
+  if (!started) {
+    rect(183, 356, 274, 38, "#f8cf79");
+    caption("Press Space to start", 320, 382, 19, "#112d30");
+  } else {
+    caption("Drag the red ball onto the blue square", 320, 381, 17, "#cde7cf");
+  }
+}
+function pieces() {
+  rect(goalX - 44, goalY - 40, 88, 88, "#0c252d");
+  rect(goalX - 42, goalY - 42, 84, 84, "#a0deff");
+  rect(goalX - 38, goalY - 38, 76, 76, "#2068e6");
+  rect(goalX - 34, goalY - 34, 68, 68, "#277bfb");
+  circle(x, y + (grab ? 12 : 5), 25, "#112d32");
+  circle(x, y, 25, "#ffe1a8");
+  const glaze = ctx.createRadialGradient(x - 7, y - 8, 1, x, y, 24);
+  glaze.addColorStop(0, "#ff6660");
+  glaze.addColorStop(0.55, "#f92726");
+  glaze.addColorStop(1, "#b4071f");
+  circle(x, y, 24, glaze);
+  circle(x - 8, y - 10, 4, "#ffe0c4");
+}
+function paint() {
+  panel();
+  pieces();
+  if (burst && now - burst.time < 480) {
+    const t = (now - burst.time) / 480;
+    ctx.globalAlpha = 1 - t;
+    caption("+1", burst.x, burst.y - 32 * t, 27, "#ffdf96");
+    ctx.globalAlpha = 1;
+  }
+  rect(0, 0, 640, 32, "#102528");
+  rect(16, 8, 16, 16, started ? "#fafafa" : "#454545");
+  for (let i = 0; i < 8; i++) rect(200 + 32 * i, 8, 16, 16, i < score ? "#fafafa" : "#454545");
+}
+function frame(time) {
+  now = time;
+  paint();
+  requestAnimationFrame(frame);
+}
+paint();
+requestAnimationFrame(frame);
+</script>

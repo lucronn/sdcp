@@ -1,0 +1,137 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Violet Ridge</title>
+<style>
+  body { margin: 0; }
+  canvas { display: block; }
+</style>
+<canvas width="640" height="400"></canvas>
+<script>
+const canvas = document.querySelector('canvas');
+const ctx = canvas.getContext('2d');
+const night = '#181631', frost = '#eeefff', peach = '#ffaf94';
+const mines = new Set([4, 8, 13, 26, 30, 34, 39, 42, 47, 55, 61, 68, 73]);
+const opened = new Set();
+const safeTotal = 80 - mines.size;
+let phase = 'ready';
+let points = 0;
+
+function neighbors(index) {
+  const row = Math.floor(index / 10), col = index % 10;
+  const cells = [];
+  for (let y = Math.max(0, row - 1); y <= Math.min(row + 1, 7); y++) {
+    for (let x = Math.max(0, col - 1); x <= Math.min(col + 1, 9); x++) {
+      const at = 10 * y + x;
+      if (at !== index) cells.push(at);
+    }
+  }
+  return cells;
+}
+const counts = Array.from({length: 80}, (_, i) => neighbors(i).filter(n => mines.has(n)).length);
+
+function uncover(at) {
+  if (opened.has(at)) return;
+  if (mines.has(at)) {
+    phase = 'lost';
+    return;
+  }
+  points++;
+  const stack = [at];
+  while (stack.length) {
+    const next = stack.pop();
+    if (opened.has(next)) continue;
+    opened.add(next);
+    if (counts[next] === 0) stack.push(...neighbors(next));
+  }
+  if (opened.size === safeTotal) phase = 'clear';
+}
+
+document.addEventListener('keydown', event => {
+  if (event.key === 'Enter' && phase === 'ready' && !event.repeat) phase = 'playing';
+});
+canvas.addEventListener('click', event => {
+  if (phase !== 'playing' || event.button !== 0) return;
+  const x = Math.floor((event.clientX - 236) / 38);
+  const y = Math.floor((event.clientY - 64) / 38);
+  if (x >= 0 && x < 10 && y >= 0 && y < 8) uncover(10 * y + x);
+});
+
+function box(x, y, w, h, color) {
+  ctx.fillStyle = color;
+  ctx.fillRect(x, y, w, h);
+}
+function text(value, x, y, font, color = frost) {
+  ctx.fillStyle = color;
+  ctx.font = font;
+  ctx.textAlign = 'center';
+  ctx.fillText(value, x, y);
+}
+function peak(x, y, width, color) {
+  ctx.beginPath();
+  ctx.moveTo(x - width, 171);
+  ctx.lineTo(x, y);
+  ctx.lineTo(x + width, 171);
+  ctx.fillStyle = color;
+  ctx.fill();
+}
+function landscape() {
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(22, 60, 180, 111);
+  ctx.clip();
+  box(22, 60, 180, 111, '#463b81');
+  ctx.beginPath();
+  ctx.arc(152, 105, 28, 0, Math.PI * 2);
+  ctx.fillStyle = peach;
+  ctx.fill();
+  peak(66, 84, 84, '#b8aaff');
+  peak(182, 100, 70, '#a698eb');
+  peak(103, 106, 66, '#7461bd');
+  peak(40, 130, 79, '#29234c');
+  peak(160, 133, 72, '#29234c');
+  ctx.restore();
+}
+function renderSidebar() {
+  landscape();
+  text('Violet Ridge', 112, 205, 'bold 29px sans-serif');
+  text(mines.size + ' MINES', 112, 236, 'bold 15px monospace', peach);
+  text(opened.size + ' / ' + safeTotal, 112, 274, 'bold 29px monospace');
+  text('SAFE TILES OPEN', 112, 295, 'bold 14px monospace', '#bfb4ed');
+  const status = {ready: 'Press Enter', playing: 'Pick a tile', lost: 'Mine hit', clear: 'Ridge clear'};
+  box(22, 319, 180, 48, phase === 'playing' ? '#b7ffeb' : peach);
+  text(status[phase], 112, 350, 'bold 20px sans-serif', night);
+}
+const colors = ['', '#1d45a5', '#087354', '#b4263f', '#5933a3', '#763218', '#0c4549', '#3f305f', night];
+function renderField() {
+  box(228, 56, 396, 320, '#37305c');
+  for (let i = 0; i < 80; i++) {
+    const x = 236 + (i % 10) * 38, y = 64 + Math.floor(i / 10) * 38;
+    if (phase === 'lost' && mines.has(i)) {
+      box(x + 1, y + 1, 36, 36, peach);
+      ctx.beginPath();
+      ctx.arc(x + 19, y + 19, 9, 0, Math.PI * 2);
+      ctx.fillStyle = night;
+      ctx.fill();
+      box(x + 17, y + 6, 4, 26, night);
+      box(x + 6, y + 17, 26, 4, night);
+    } else if (opened.has(i)) {
+      box(x + 1, y + 1, 36, 36, frost);
+      if (counts[i]) text(counts[i], x + 19, y + 27, 'bold 23px sans-serif', colors[counts[i]]);
+    } else {
+      box(x + 1, y + 1, 36, 36, '#6151a3');
+      box(x + 1, y + 1, 36, 32, '#9986e6');
+      box(x + 2, y + 1, 34, 2, '#c2b4ff');
+    }
+  }
+}
+function draw() {
+  box(0, 32, 640, 368, night);
+  renderSidebar();
+  renderField();
+  box(0, 0, 640, 32, '#100e20');
+  box(16, 8, 16, 16, phase === 'ready' ? '#454545' : '#fafafa');
+  for (let i = 0; i < 8; i++) box(200 + i * 32, 8, 16, 16, i < points ? '#fafafa' : '#454545');
+  requestAnimationFrame(draw);
+}
+draw();
+</script>
