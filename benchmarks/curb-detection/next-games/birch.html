@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Rush Hour Crab</title>
+  <style>
+    html, body { margin: 0; background: #142536; }
+    canvas { display: block; width: 640px; height: 400px; }
+  </style>
+</head>
+<body>
+<canvas width="640" height="400"></canvas>
+<script>
+(() => {
+  "use strict";
+
+  const ctx = document.querySelector("canvas").getContext("2d");
+  const lanes = [
+    { y: 155, gap: 270, speed: -3 },
+    { y: 192, gap: 246, speed: 3.5 },
+    { y: 25,  gap: 284, speed: -4 },
+    { y: 54,  gap: 242, speed: 3 },
+    { y: 179, gap: 256, speed: -3.5 },
+    { y: 115, gap: 278, speed: 4.5 },
+    { y: 68,  gap: 260, speed: -3 }
+  ];
+  const paints = ["#72cabb", "#c2a3db", "#77b4e3", "#debe69", "#c9d5da"];
+  const traffic = lanes.flatMap((lane, index) =>
+    [0, 1].map(slot => ({
+      row: index + 1,
+      y: lane.y + slot * lane.gap,
+      speed: lane.speed,
+      loop: lane.gap * 2,
+      paint: paints[(index + slot * 3) % paints.length],
+      van: (index + slot * 2) % 3 === 0
+    }))
+  );
+  let row = 0;
+  let height = 216;
+  let lights = 0;
+
+  function column(rowNumber) {
+    return 600 - 70 * rowNumber;
+  }
+
+  function box(x, y, width, size, color) {
+    ctx.fillStyle = color;
+    ctx.fillRect(x, y, width, size);
+  }
+
+  function label(text, x, y, size, color) {
+    ctx.fillStyle = color;
+    ctx.font = "bold " + size + "px monospace";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(text, x, y);
+  }
+
+  function deck(x, finish) {
+    const wood = finish ? ["#459587", "#4d9d8d"] : ["#b58157", "#bd895d"];
+    for (let i = 0; i < 16; i++) {
+      const y = 32 + i * 23;
+      box(x, y, 75, 22, wood[i % 2]);
+      box(x, y, 75, 2, "#ffffff29");
+      box(x + 14 + (i * 7) % 19, y + 15, 23, 1, "#19253630");
+      for (const edge of [6, 66]) {
+        box(x + edge, y + 9, 3, 3, "#2735418a");
+      }
+    }
+    const cx = x + (finish ? 32 : 43);
+    for (const y of [64, 368]) {
+      box(cx - 13, y - 9, 26, 21, "#1e3443");
+      box(cx - 9, y - 13, 18, 28, "#1e3443");
+      box(cx - 11, y - 7, 22, 14, "#edcb83");
+      box(cx - 7, y - 11, 14, 22, "#edcb83");
+      box(cx - 3, y - 11, 6, 22, "#fff4d2");
+      box(cx - 11, y - 3, 22, 6, "#fff4d2");
+      box(cx - 5, y - 5, 10, 10, "#294151");
+    }
+    box(cx - 27, 94, 54, 22, "#233a44");
+    label(finish ? "PIER" : "DOCK", cx, 106, 14, "#ffe7aa");
+    for (const y of [155, 216, 277]) {
+      box(cx - 8, y - 3, 21, 6, "#fff3c598");
+      for (let i = 0; i < 4; i++) {
+        box(cx - 13 + i * 3, y - 3 - i * 3, 6, 6, "#fff3c5");
+        box(cx - 13 + i * 3, y - 3 + i * 3, 6, 6, "#fff3c5");
+      }
+    }
+    if (finish) {
+      for (let i = 0; i < 46; i++) {
+        box(59, 32 + i * 8, 8, 8, i % 2 ? "#293e49" : "#f7efcd");
+        box(67, 32 + i * 8, 8, 8, i % 2 ? "#f7efcd" : "#293e49");
+      }
+    }
+  }
+
+  function road() {
+    box(0, 32, 640, 368, "#1e3040");
+    deck(0, true);
+    deck(565, false);
+    lanes.forEach((lane, index) => {
+      const x = column(index + 1);
+      box(x - 35, 32, 70, 368, index % 2 ? "#354459" : "#38495f");
+      for (const offset of [-18, 13]) {
+        box(x + offset, 32, 6, 368, "#172a391d");
+      }
+      if (index > 0) {
+        for (let y = 40; y < 400; y += 32) {
+          box(x + 34, y, 2, 16, "#8697a7");
+        }
+      }
+      const direction = Math.sign(lane.speed);
+      for (const y of [76, 356]) {
+        box(x - 3, y - 10, 6, 20, "#607389");
+        for (let i = 0; i < 4; i++) {
+          box(x - 2 - 3 * i, y + direction * (10 - 3 * i) - 2, 4 + 6 * i, 4, "#607389");
+        }
+      }
+    });
+    for (const x of [75, 559]) {
+      box(x, 32, 6, 368, "#1a293a");
+      box(x + 2, 32, 2, 368, "#f3c168");
+    }
+  }
+
+  function vehicle(car) {
+    const length = car.van ? 36 : 29;
+    ctx.save();
+    ctx.translate(column(car.row), Math.round(car.y));
+    box(-17, -length + 2, 38, 2 * length + 2, "#1323328f");
+    if (car.speed > 0) ctx.scale(-1, -1);
+    box(-18, -length + 3, 36, length * 2 - 6, "#132436");
+    box(-14, -length, 28, length * 2, "#132436");
+    for (const x of [-20, 15]) {
+      box(x, -length + 8, 5, 11, "#101f2b");
+      box(x, length - 18, 5, 11, "#101f2b");
+    }
+    box(-16, -length + 5, 32, length * 2 - 10, car.paint);
+    box(-12, -length + 2, 24, length * 2 - 4, car.paint);
+    box(-16, -length + 6, 3, length * 2 - 12, "#ffffff41");
+    box(13, -length + 6, 3, length * 2 - 12, "#18314252");
+    for (const x of [-13, 7]) {
+      box(x, -length + 3, 6, 4, "#fff0b2");
+      box(x, length - 7, 6, 4, "#c35752");
+    }
+    box(-13, -length + 12, 26, 10, "#193446");
+    box(-11, -length + 13, 22, 3, "#6190a1");
+    if (car.van) {
+      box(-14, -10, 28, 40, "#3444566b");
+      box(-13, -9, 26, 36, "#f0e6c7");
+      for (let i = 0; i < 4; i++) {
+        box(-10 + i * 6, -6, 2, 29, "#c7bfaa");
+      }
+    } else {
+      box(-13, 10, 26, 8, "#193446");
+      box(-9, 12, 18, 2, "#50788b");
+      for (const x of [-14, 10]) box(x, -5, 4, 13, "#224051");
+      box(-7, -4, 14, 2, "#ffffff55");
+    }
+    ctx.restore();
+  }
+
+  function crab() {
+    ctx.save();
+    ctx.translate(column(row), height);
+    const ink = "#411f28";
+    const shell = "#ff741c";
+    const shine = "#ffc04c";
+    box(-16, 5, 32, 12, "#1123306e");
+    for (const side of [-1, 1]) {
+      ctx.save();
+      ctx.scale(side, 1);
+      for (let i = 0; i < 3; i++) {
+        box(9, i * 5, 10 - i * 2, 5, ink);
+        box(15 - i * 2, 3 + i * 5, 4, 5, ink);
+        box(11, 1 + i * 5, 7 - i * 2, 2, shell);
+      }
+      box(9, -9, 10, 9, ink);
+      box(12, -16, 11, 12, ink);
+      box(11, -7, 8, 5, shell);
+      box(14, -14, 7, 8, shell);
+      box(16, -16, 3, 6, ink);
+      box(19, -14, 2, 5, shine);
+      box(3, -13, 8, 10, ink);
+      box(4, -12, 6, 7, "#fff9db");
+      box(4, -10, 3, 4, ink);
+      ctx.restore();
+    }
+    box(-13, -5, 26, 15, ink);
+    box(-9, 9, 18, 4, ink);
+    box(-11, -3, 22, 11, shell);
+    box(-8, 8, 16, 3, "#e84c19");
+    box(-8, -2, 16, 3, shine);
+    box(-5, 3, 2, 2, ink);
+    box(3, 3, 2, 2, ink);
+    box(-3, 5, 6, 2, ink);
+    ctx.restore();
+  }
+
+  function draw() {
+    road();
+    traffic.forEach(vehicle);
+    crab();
+    box(0, 0, 640, 32, "#152435");
+    label("RUSH HOUR CRAB", 95, 17, 16, "#ffaf55");
+    for (let i = 0; i < 8; i++) {
+      box(199 + 32 * i, 8, 18, 16, i < lights ? "#ffffff" : "#434853");
+    }
+    label(lights + " / 8 ROWS", 551, 17, 15, "#d8e5df");
+    if (lights === 8) {
+      box(178, 177, 284, 82, "#122231");
+      box(182, 181, 276, 74, "#ffbf68");
+      box(185, 184, 270, 68, "#1a3b48");
+      label("PIER REACHED!", 320, 208, 26, "#ffbe60");
+      label("All eight lights aglow", 320, 235, 15, "#fff2cb");
+    }
+  }
+
+  function checkTraffic() {
+    for (const car of traffic) {
+      const clearance = (car.van ? 36 : 29) + 15;
+      if (row === car.row && Math.abs(height - car.y) < clearance) {
+        row = 0;
+        height = 216;
+        return;
+      }
+    }
+    lights = Math.max(lights, row);
+  }
+
+  window.addEventListener("keydown", event => {
+    if (event.repeat || lights === 8) return;
+    switch (event.key.toLowerCase()) {
+      case "a": row = Math.min(8, row + 1); break;
+      case "d": row = Math.max(0, row - 1); break;
+      case "w": height = Math.max(56, height - 40); break;
+      case "s": height = Math.min(376, height + 40); break;
+      default: return;
+    }
+    checkTraffic();
+    draw();
+  });
+
+  function tick() {
+    if (lights === 8) return;
+    for (const car of traffic) {
+      car.y += car.speed;
+      if (car.y < -18) car.y += car.loop;
+      if (car.y >= car.loop - 18) car.y -= car.loop;
+    }
+    checkTraffic();
+    draw();
+    requestAnimationFrame(tick);
+  }
+
+  draw();
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Parcel Patrol</title>
+<style>
+  body, html { margin: 0; background-color: #131025; }
+  canvas { display: block; width: 640px; height: 400px; }
+</style>
+<canvas width="640" height="400" aria-label="Parcel Patrol"></canvas>
+<script>
+(() => {
+  "use strict";
+
+  const pen = document.querySelector("canvas").getContext("2d");
+  const routes = [
+    { origin: 280, velocity: -3,   pitch: 252, size: 60, color: "#ec7958" },
+    { origin:  31, velocity:  2.5, pitch: 250, size: 74, color: "#7c97ff" },
+    { origin: 304, velocity: -4,   pitch: 328, size: 56, color: "#d779cf" },
+    { origin:  34, velocity:  3.5, pitch: 294, size: 66, color: "#ffae51" },
+    { origin: 258, velocity: -2,   pitch: 258, size: 78, color: "#9a86ed" },
+    { origin: 180, velocity:  4.5, pitch: 340, size: 56, color: "#e55f87" },
+    { origin:  -3, velocity:  3,   pitch: 330, size: 68, color: "#65b1f4" }
+  ];
+  const arrows = new Map([
+    ["ArrowRight", [1, 0]], ["ArrowUp", [0, -40]],
+    ["ArrowLeft", [-1, 0]], ["ArrowDown", [0, 40]]
+  ]);
+  let column = 0;
+  let robotY = 216;
+  let record = 0;
+  let tick = 0;
+
+  function rect(x, y, width, height, fill) {
+    pen.fillStyle = fill;
+    pen.fillRect(x, y, width, height);
+  }
+
+  function polygon(points, color) {
+    pen.fillStyle = color;
+    pen.beginPath();
+    for (const [x, y] of points) pen.lineTo(x, y);
+    pen.closePath();
+    pen.fill();
+  }
+
+  function type(text, x, y, size, color) {
+    pen.fillStyle = color;
+    pen.font = "bold " + size + "px monospace";
+    pen.textAlign = "center";
+    pen.textBaseline = "middle";
+    pen.fillText(text, x, y);
+  }
+
+  function panel() {
+    rect(0, 0, 640, 32, "#131025");
+    type("PARCEL PATROL", 94, 17, 18, "#7de8fa");
+    for (let i = 0; i < 8; i++) {
+      rect(199 + i * 32, 8, 18, 16, i < record ? "#ffffff" : "#434853");
+    }
+    if (record === 8) {
+      type("DELIVERED!", 542, 17, 20, "#acff49");
+    } else {
+      type("←  ↑  ↓  →", 542, 16, 21, "#e1d8fc");
+    }
+  }
+
+  function dock(right) {
+    const center = right ? 608 : 32;
+    const stripe = right ? "#4de5f5" : "#9676d9";
+    const edge = right ? 574 : 60;
+    rect(center - 36, 32, 72, 368, "#3d365a");
+    for (let y = 36; y <= 396; y += 40) {
+      rect(center - 27, y, 54, 2, "#201d36");
+      rect(center - 27, y + 2, 54, 1, "#635a79");
+      for (const bolt of [-24, 22]) {
+        rect(center + bolt, y + 6, 2, 2, "#9b91ad");
+        rect(center + bolt, y + 34, 2, 2, "#9b91ad");
+      }
+    }
+    rect(edge, 32, 6, 368, "#201d36");
+    for (let y = 34; y < 400; y += 20) {
+      polygon([[edge, y], [edge + 6, y + 6], [edge + 6, y + 16], [edge, y + 10]], stripe);
+    }
+    for (const y of [56, 376]) {
+      rect(center - 19, y - 13, 38, 29, "#17152d");
+      rect(center - 17, y - 13, 34, 25, "#6b5b87");
+      rect(center - 14, y - 10, 28, 19, "#473a64");
+      rect(center - 4, y - 13, 8, 25, "#8d78aa");
+      rect(center - 2, y - 13, 4, 6, "#dbbdde");
+    }
+    for (const y of [136, 296]) {
+      for (const x of [center - 15, center]) {
+        polygon([[x, y - 12], [x + 8, y - 12], [x + 18, y],
+                 [x + 8, y + 12], [x, y + 12], [x + 10, y]], stripe);
+      }
+    }
+    rect(center - 24, 194, 48, 44, stripe);
+    rect(center - 22, 196, 44, 40, "#25213c");
+    if (right) type("DROP", center, 217, 15, stripe);
+  }
+
+  function yard() {
+    rect(0, 32, 640, 368, "#201e36");
+    for (let i = 0; i < 7; i++) {
+      const left = 68 + 72 * i;
+      rect(left, 32, 72, 368, i % 2 ? "#29253f" : "#302b48");
+      for (const rail of [left + 12, left + 57]) {
+        rect(rail, 32, 3, 368, "#221f38");
+      }
+      if (i) {
+        for (let y = 36; y < 400; y += 24) {
+          rect(left - 1, y, 2, 12, "#756d92");
+        }
+      }
+    }
+    dock(false);
+    dock(true);
+  }
+
+  function truck(route, x, y) {
+    pen.save();
+    pen.translate(x, y);
+    if (route.velocity < 0) pen.rotate(Math.PI);
+    const end = route.size / 2;
+    const rear = -end;
+    rect(-19, rear, 38, route.size, "#161328");
+    for (const offset of [rear + 6, end - 15]) {
+      rect(-22, offset, 44, 9, "#131025");
+      rect(-21, offset + 1, 42, 2, "#4d4562");
+    }
+    rect(-18, rear + 1, 36, route.size - 25, route.color);
+    rect(-16, rear + 3, 32, route.size - 29, "#21184266");
+    for (let rib = rear + 5; rib < end - 26; rib += 6) {
+      rect(-14, rib, 28, 3, route.color);
+    }
+    rect(-18, rear + 1, 3, route.size - 25, "#ffffff55");
+    polygon([[-18, end - 22], [18, end - 22], [18, end - 7], [12, end],
+             [-12, end], [-18, end - 7]], route.color);
+    polygon([[-15, end - 13], [15, end - 13], [12, end - 6], [-12, end - 6]], "#1d1a35");
+    rect(-10, end - 11, 9, 2, "#6881a3");
+    rect(-13, end - 3, 7, 3, "#fff3bb");
+    rect(6, end - 3, 7, 3, "#fff3bb");
+    pen.restore();
+  }
+
+  function robot() {
+    pen.save();
+    pen.translate(32 + column * 72, robotY);
+    rect(-14, -13, 28, 28, "#111025");
+    rect(-18, -6, 36, 14, "#111025");
+    rect(-16, -4, 32, 10, "#70ce39");
+    rect(-8, -18, 4, 7, "#111025");
+    rect(-9, -18, 6, 5, "#b7ff4b");
+    rect(-12, -11, 24, 23, "#afff40");
+    rect(-12, -11, 24, 3, "#e7ff92");
+    rect(-10, -6, 20, 11, "#111b27");
+    rect(-5, -4, 3, 6, "#c2ff6b");
+    rect(4, -4, 3, 6, "#c2ff6b");
+    rect(-6, 8, 12, 2, "#45853c");
+    rect(-11, 13, 8, 3, "#70ce39");
+    rect(3, 13, 8, 3, "#70ce39");
+    pen.restore();
+  }
+
+  function truckPositions(route, visit) {
+    const { origin, velocity, pitch, size } = route;
+    const phase = (origin + tick * velocity) % pitch;
+    const top = 32 - size / 2;
+    const first = phase + Math.ceil((top - phase) / pitch) * pitch;
+    for (let y = first; y < 400 + size / 2; y += pitch) visit(y);
+  }
+
+  function paint() {
+    yard();
+    routes.forEach((route, i) => {
+      truckPositions(route, y => truck(route, 104 + 72 * i, y));
+    });
+    robot();
+    panel();
+  }
+
+  function settle() {
+    const route = routes[column - 1];
+    if (route) {
+      truckPositions(route, y => {
+        if (Math.abs(y - robotY) < route.size / 2 + 13) {
+          column = 0;
+          robotY = 216;
+        }
+      });
+    }
+    record = Math.max(column, record);
+    paint();
+  }
+
+  window.addEventListener("keydown", event => {
+    const hop = arrows.get(event.key);
+    if (!hop || event.repeat || record === 8) return;
+    event.preventDefault();
+    column = Math.min(8, Math.max(0, column + hop[0]));
+    robotY = Math.min(376, Math.max(56, robotY + hop[1]));
+    settle();
+  });
+
+  function advance() {
+    if (record === 8) return;
+    tick++;
+    settle();
+    requestAnimationFrame(advance);
+  }
+
+  paint();
+  requestAnimationFrame(advance);
+})();
+</script>
+</html>

@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Fennec Run</title>
+  <style>
+    html, body { margin: 0; padding: 0; }
+    canvas { display: block; width: 640px; height: 400px; }
+  </style>
+</head>
+<body>
+<canvas width="640" height="400" aria-label="Fennec Run"></canvas>
+<script>
+"use strict";
+
+const ctx = document.querySelector("canvas").getContext("2d");
+const stepSeconds = 1 / 20;
+const laneHeight = 40;
+const startY = 376;
+const goal = 8;
+const fox = { x: 320, row: 0 };
+let best = 0;
+let tick = 0;
+
+// Lanes run from the near curb to the far curb. Speeds are pixels per second.
+const lanes = [
+  { origin: 247, pitch: 236, speed:  40, length: 54, paint: "#ef645b", trim: "#ffab81" },
+  { origin:  96, pitch: 248, speed: -50, length: 64, paint: "#20b9ba", trim: "#88e1d8" },
+  { origin: 243, pitch: 218, speed:  60, length: 54, paint: "#8c7edb", trim: "#c7afff" },
+  { origin:  90, pitch: 266, speed: -40, length: 72, paint: "#dc528a", trim: "#ff9dba" },
+  { origin: 200, pitch: 252, speed:  70, length: 54, paint: "#4a98dc", trim: "#99cdf6" },
+  { origin: 203, pitch: 232, speed: -60, length: 64, paint: "#e46c4c", trim: "#ffb084" },
+  { origin:  40, pitch: 232, speed:  50, length: 58, paint: "#27ad94", trim: "#8ce0b8" }
+];
+
+function eachVehicle(lane, visit) {
+  const offset = (lane.origin + tick * lane.speed * stepSeconds) % lane.pitch;
+  for (let x = offset - lane.pitch; x < 640 + lane.length / 2; x += lane.pitch) {
+    if (x + lane.length / 2 > 0) visit(Math.round(x));
+  }
+}
+
+function checkLanding() {
+  const lane = lanes[fox.row - 1];
+  if (lane) {
+    eachVehicle(lane, x => {
+      if (Math.abs(x - fox.x) < lane.length / 2 + 13) {
+        fox.row = 0;
+        fox.x = 320;
+      }
+    });
+  }
+  best = Math.max(best, fox.row);
+}
+
+function block(x, y, w, h, color) {
+  ctx.fillStyle = color;
+  ctx.fillRect(x, y, w, h);
+}
+
+// Hand-set lettering for the two signs.
+const letters = {
+  A: [14,17,17,31,17,17,17], C: [15,16,16,16,16,16,15],
+  E: [31,16,16,30,16,16,31], F: [31,16,16,30,16,16,16],
+  H: [17,17,17,31,17,17,17], M: [17,27,21,21,17,17,17],
+  N: [17,25,25,21,19,19,17], O: [14,17,17,17,17,17,14],
+  R: [30,17,17,30,20,18,17], S: [15,16,16,14,1,1,30],
+  U: [17,17,17,17,17,17,14]
+};
+
+function sign(words, x, y, size, color) {
+  for (const letter of words) {
+    if (letter !== " ") {
+      letters[letter].forEach((bits, row) => {
+        for (let i = 0; i < 5; i++) {
+          if (bits & (16 >> i)) block(x + i * size, y + row * size, size, size, color);
+        }
+      });
+    }
+    x += size * 6;
+  }
+}
+
+function drawHeader() {
+  block(0, 0, 640, 32, "#201b36");
+  sign("FENNEC RUN", 18, 9, 2, "#ffb691");
+  for (let i = 0; i < goal; i++) {
+    block(199 + 32 * i, 8, 18, 16, i < best ? "#ffffff" : "#434853");
+  }
+  for (const [x, y] of [[493,17], [535,9], [565,21], [620,12]]) {
+    block(x - 2, y, 6, 2, "#dba6bc");
+    block(x, y - 2, 2, 6, "#dba6bc");
+  }
+  block(589, 7, 10, 18, "#ffce9c");
+  block(585, 11, 18, 10, "#ffce9c");
+  block(587, 9, 14, 14, "#ffce9c");
+  block(592, 6, 13, 11, "#201b36");
+  block(595, 17, 9, 3, "#201b36");
+}
+
+function cactus(x, y, h) {
+  block(x - 8, y - 2, 30, 4, "#ba6361");
+  block(x - 4, y - h, 8, h, "#225463");
+  block(x - 2, y - h - 2, 4, h, "#347871");
+  block(x - 2, y - h, 2, h - 4, "#6ba281");
+  block(x - 12, y - 12, 12, 5, "#225463");
+  block(x - 14, y - 20, 6, 12, "#225463");
+  block(x - 12, y - 20, 2, 10, "#6ba281");
+  block(x + 3, y - 16, 8, 5, "#225463");
+  block(x + 8, y - 24, 6, 12, "#225463");
+  block(x + 10, y - 24, 2, 9, "#6ba281");
+}
+
+function drawCurb(top) {
+  const y = top ? 32 : 356;
+  block(0, y, 640, 44, "#e6926c");
+  for (let x = 0; x < 640; x += 80) {
+    block(x + 6, y + 13, 14, 2, "#f3a775");
+    block(x + 49, y + 25, 6, 3, "#c4765e");
+    block(x + 59, y + 29, 10, 2, "#f3a775");
+    block(x + 34, y + 18, 4, 2, "#cf7659");
+  }
+  const edge = top ? 68 : 356;
+  block(0, edge, 640, 8, "#894558");
+  for (let x = 0; x < 640; x += 32) {
+    block(x, edge, 16, 6, "#ffd398");
+    block(x + 16, edge, 16, 6, top ? "#88465a" : "#cb6c59");
+  }
+  const base = top ? 64 : 396;
+  cactus(top ? 46 : 96, base, 28);
+  cactus(top ? 558 : 608, base, 26);
+  if (top) {
+    for (const x of [132, 226, 320, 414, 508]) {
+      for (let i = 0; i < 5; i++) {
+        block(x - 3 - 2 * i, 44 + 2 * i, 6, 6, "#984a50");
+        block(x - 3 + 2 * i, 44 + 2 * i, 6, 6, "#984a50");
+      }
+    }
+  }
+}
+
+function drawVehicle(lane, x, y) {
+  const half = lane.length / 2;
+  const ink = "#191c32";
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(Math.sign(lane.speed), 1);
+  block(-half + 2, -9, lane.length - 2, 24, "#22213a");
+  for (const wheel of [-half + 7, half - 16]) {
+    block(wheel, -14, 10, 28, ink);
+  }
+  block(-half, -9, lane.length, 18, ink);
+  block(-half + 3, -12, lane.length - 6, 24, ink);
+  block(-half + 2, -7, lane.length - 4, 14, lane.paint);
+  block(-half + 5, -10, lane.length - 10, 20, lane.paint);
+  block(-half + 6, -10, lane.length - 14, 2, lane.trim);
+  block(-half + 6, 8, lane.length - 14, 2, "#773751");
+  const nose = half - 10;
+  const cab = lane.length >= 64 ? nose - 19 : -half + 9;
+  block(cab, -9, nose - cab, 18, "#253951");
+  block(cab + 2, -6, 5, 12, "#507189");
+  block(cab + 7, -8, nose - cab - 15, 16, lane.trim);
+  block(cab + 7, -5, nose - cab - 15, 12, lane.paint);
+  block(nose - 6, -7, 5, 14, "#5c94a6");
+  block(nose - 6, -6, 4, 4, "#b5e2df");
+  if (lane.length === 64) {
+    block(-half + 5, -8, 26, 16, "#36314d");
+    for (let i = -5; i <= 5; i += 5) block(-half + 7, i, 21, 2, "#59516a");
+  } else if (lane.length === 72) {
+    block(-half + 4, -11, 35, 22, "#bb4976");
+    block(-half + 4, -11, 35, 19, lane.trim);
+    block(-half + 12, -11, 4, 19, lane.paint);
+    block(-half + 27, -11, 4, 19, lane.paint);
+  }
+  for (const light of [-7, 3]) {
+    block(half - 5, light, 4, 4, "#ffe9bc");
+    block(-half + 1, light, 3, 4, "#ff4053");
+  }
+  ctx.restore();
+}
+
+const foxPixels = [
+  ".##..........##.",
+  ".#y#........#y#.",
+  ".#yy#......#yy#.",
+  ".#ypy######ypy#.",
+  ".#yppyyyyyyppy#.",
+  "..#yyyyyyyyyy#..",
+  ".#yyyyyyyyyyyy#.",
+  ".#yy##yyyy##yy#.",
+  ".#yy##yyyy##yy#.",
+  ".#wwyywwwwyyww#.",
+  "..#wwwy##ywww#..",
+  "...##wwwwww##...",
+  "..#yy######yy#..",
+  "..#yy#ywwy#yy#..",
+  "...##yywwyy##...",
+  "....#yy##yy#....",
+  "....###..###...."
+];
+const fur = { "#": "#251a36", y: "#ffed23", p: "#ec8550", w: "#fff4c9" };
+
+function drawFox() {
+  const y = startY - laneHeight * fox.row;
+  block(fox.x - 12, y + 12, 24, 5, "#46263a");
+  foxPixels.forEach((pixels, row) => {
+    for (let i = 0; i < pixels.length; i++) {
+      const color = fur[pixels[i]];
+      if (color) block(fox.x - 16 + i * 2, y - 17 + row * 2, 2, 2, color);
+    }
+  });
+}
+
+function draw() {
+  drawHeader();
+  drawCurb(true);
+  drawCurb(false);
+  lanes.forEach((lane, i) => {
+    const y = startY - laneHeight * (i + 1);
+    block(0, y - 20, 640, 40, i % 2 ? "#39374e" : "#353449");
+    if (i > 0) {
+      for (let x = 6; x < 640; x += 40) block(x, y + 19, 21, 2, "#827483");
+    }
+    eachVehicle(lane, x => drawVehicle(lane, x, y));
+  });
+  drawFox();
+  if (best === goal) {
+    block(184, 173, 272, 72, "#1d192e");
+    block(188, 177, 264, 64, "#ffac83");
+    block(192, 181, 256, 56, "#30263f");
+    sign("HOME SAFE", 214, 195, 4, "#ffe8a6");
+  }
+}
+
+window.addEventListener("keydown", event => {
+  if (event.repeat || best === goal) return;
+  switch (event.key) {
+    case "ArrowUp": fox.row++; break;
+    case "ArrowDown": fox.row = Math.max(0, fox.row - 1); break;
+    case "ArrowLeft": fox.x = Math.max(40, fox.x - 40); break;
+    case "ArrowRight": fox.x = Math.min(600, fox.x + 40); break;
+    default: return;
+  }
+  event.preventDefault();
+  checkLanding();
+  draw();
+});
+
+function advance() {
+  if (best === goal) return;
+  tick++;
+  checkLanding();
+  draw();
+  requestAnimationFrame(advance);
+}
+
+draw();
+requestAnimationFrame(advance);
+</script>
+</body>
+</html>

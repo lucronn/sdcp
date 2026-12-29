@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Mesa Skitter</title>
+<style>
+  html, body { margin: 0; background: #241e30; }
+  canvas { display: block; width: 640px; height: 400px; }
+</style>
+<canvas width="640" height="400" aria-label="Mesa Skitter"></canvas>
+<script>
+(() => {
+  "use strict";
+  const ctx = document.querySelector("canvas").getContext("2d");
+  const lanes = [
+    { first: 150, speed: -3,   gap: 270, length: 64, paint: "#f67757" },
+    { first: 57,  speed:  3.6, gap: 240, length: 74, paint: "#ffbb49" },
+    { first: 116, speed: -4,   gap: 250, length: 62, paint: "#f6ddc0" },
+    { first: 221, speed:  2.8, gap: 292, length: 86, paint: "#e85d50" },
+    { first: 94,  speed: -3.1, gap: 256, length: 74, paint: "#ed9e73" },
+    { first: 238, speed:  4.2, gap: 236, length: 62, paint: "#ffbc49" },
+    { first: 146, speed: -3.5, gap: 276, length: 86, paint: "#f4d1aa" }
+  ];
+  const xAt = row => 592 - row * 68;
+  let frame = 0;
+  let row = 0;
+  let y = 216;
+  let lamps = 0;
+
+  function rect(x, y, w, h, color, radius = 0) {
+    ctx.fillStyle = color;
+    if (!radius) {
+      ctx.fillRect(x, y, w, h);
+      return;
+    }
+    ctx.beginPath();
+    ctx.roundRect(x, y, w, h, radius);
+    ctx.fill();
+  }
+
+  function oval(x, y, rx, ry, color) {
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.ellipse(x, y, rx, ry, 0, 0, 2 * Math.PI);
+    ctx.fill();
+  }
+
+  function stroke(color, width) {
+    ctx.strokeStyle = color;
+    ctx.lineWidth = width;
+    ctx.stroke();
+  }
+
+  function roadside() {
+    rect(0, 32, 640, 368, "#e7a568");
+    for (const side of [0, 640]) {
+      ctx.save();
+      ctx.translate(side, 32);
+      if (side) ctx.scale(-1, 1);
+      for (let i = 0; i < 8; i++) {
+        const top = i * 53 - 13;
+        ctx.beginPath();
+        ctx.moveTo(0, top);
+        ctx.quadraticCurveTo(28, top + 24, 71, top + 14);
+        stroke("#efb876", 6);
+        const rock = 10 + (i * 13) % 26;
+        oval(rock, top + 31, 7, 4, "#c67e55");
+        oval(rock - 1, top + 29, 6, 3, "#f7c885");
+        oval(rock + 8, top + 24, 2, 1.5, "#bd714d");
+      }
+      rect(72, 0, 10, 368, "#ad5c49");
+      for (let top = 0; top < 368; top += 32) {
+        rect(72, top, 8, 30, "#ffe0a3");
+        rect(72, top + 16, 8, 14, "#db7052");
+      }
+      ctx.restore();
+    }
+    for (let i = 0; i < 31; i++) {
+      for (let j = 0; j < 2; j++) {
+        rect(48 + j * 12, 32 + i * 12, 12, 12, (i + j) % 2 ? "#4a3546" : "#fff2ce");
+      }
+    }
+    rect(82, 32, 476, 368, "#443f50");
+    for (let i = 0; i < lanes.length; i++) {
+      const x = xAt(i + 1);
+      for (const offset of [-15, 15]) rect(x + offset - 5, 32, 10, 368, "#403b4c");
+      if (i > 0) {
+        for (let top = 37; top < 400; top += 33) rect(x + 33, top, 2, 15, "#93818a");
+      }
+      const sign = Math.sign(lanes[i].speed);
+      for (const center of [77, 355]) {
+        ctx.beginPath();
+        ctx.moveTo(x - 8, center - sign * 4);
+        ctx.lineTo(x, center + sign * 3);
+        ctx.lineTo(x + 8, center - sign * 4);
+        stroke("#60576a", 3);
+      }
+    }
+    for (const edge of [84, 553]) rect(edge, 32, 3, 368, "#e6b262");
+  }
+
+  function vehicle(lane, x, center) {
+    const half = lane.length / 2;
+    ctx.save();
+    ctx.translate(x, center);
+    rect(-18, -half + 4, 42, lane.length, "#302b3d", 10);
+    if (lane.speed > 0) ctx.rotate(Math.PI);
+    for (const wheel of [-21, 15]) {
+      rect(wheel, -half + 8, 6, 14, "#211f2e", 2);
+      rect(wheel, half - 22, 6, 14, "#211f2e", 2);
+    }
+    rect(-19, -half, 38, lane.length, "#282435", 9);
+    rect(-17, -half + 2, 34, lane.length - 4, lane.paint, 7);
+    rect(-14, -half + 3, 8, 4, "#fff2c1", 2);
+    rect(6, -half + 3, 8, 4, "#fff2c1", 2);
+    rect(-15, -half + 14, 30, 29, "#203542", 5);
+    rect(-12, -half + 16, 24, 6, "#578192", 2);
+    rect(-10, -half + 16, 7, 6, "#92afb3", 1);
+    rect(-12, -half + 24, 24, 14, lane.paint, 3);
+    rect(-10, -half + 25, 20, 2, "#fff0c3", 1);
+    if (lane.length > 70) {
+      rect(-14, -half + 45, 28, lane.length - 53, "#744b49", 3);
+      for (let slat = -10; slat <= 10; slat += 5) {
+        rect(slat - 1, -half + 47, 2, lane.length - 57, "#ac6b51");
+      }
+    } else {
+      rect(-10, half - 16, 20, 2, "#ffedc0");
+    }
+    for (const light of [-14, 7]) rect(light, half - 7, 7, 4, "#ad3643", 1);
+    ctx.restore();
+  }
+
+  function gecko() {
+    const lime = "#adff30";
+    const ink = "#1b302b";
+    ctx.save();
+    ctx.translate(xAt(row), y);
+    oval(2, 4, 19, 11, "#35293680");
+    ctx.lineJoin = ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.moveTo(4, 0);
+    ctx.bezierCurveTo(17, 0, 15, 13, 24, 7);
+    ctx.quadraticCurveTo(29, 3, 24, -3);
+    stroke(ink, 7);
+    stroke(lime, 3.5);
+    for (const side of [-1, 1]) {
+      for (const leg of [-1, 1]) {
+        ctx.beginPath();
+        ctx.moveTo(leg * 4, side * 3);
+        ctx.lineTo(leg * 4, side * 11);
+        ctx.lineTo(leg * 10, side * 14);
+        stroke(ink, 7);
+        stroke(lime, 3.5);
+        for (const toe of [-1, 1]) oval(leg * 11 + toe * 2, side * 15, 2, 2, lime);
+      }
+    }
+    oval(0, 0, 13, 9, ink);
+    oval(-11, 0, 11, 11, ink);
+    oval(0, 0, 11, 7, lime);
+    oval(-11, 0, 9, 9, lime);
+    for (const side of [-1, 1]) {
+      oval(-14, side * 5, 3, 3, ink);
+      oval(-15, side * 5 - 1, 1, 1, "#fff8ce");
+    }
+    for (const spot of [-2, 4]) oval(spot, 0, 2, 2.5, "#66b831");
+    ctx.restore();
+  }
+
+  function draw() {
+    roadside();
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, 32, 640, 368);
+    ctx.clip();
+    for (let i = 0; i < lanes.length; i++) {
+      const lane = lanes[i];
+      const offset = (lane.first + frame * lane.speed) % lane.gap;
+      for (let center = offset - lane.gap; center < 450; center += lane.gap) {
+        if (center > -16) vehicle(lane, xAt(i + 1), center);
+      }
+    }
+    gecko();
+    ctx.restore();
+    rect(0, 0, 640, 32, "#241e30");
+    ctx.fillStyle = "#ffd897";
+    ctx.font = "bold 14px sans-serif";
+    ctx.textAlign = "left";
+    ctx.fillText("MESA SKITTER", 16, 21);
+    ctx.textAlign = "right";
+    ctx.fillText(lamps + " / 8", 624, 21);
+    for (let i = 0; i < 8; i++) rect(199 + 32 * i, 8, 18, 16, i < lamps ? "#ffffff" : "#434853");
+    if (lamps === 8) {
+      rect(205, 181, 230, 70, "#ffcb75", 12);
+      rect(208, 184, 224, 64, "#241e30", 10);
+      ctx.fillStyle = "#adff30";
+      ctx.font = "bold 26px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("ACROSS!", 320, 225);
+    }
+  }
+
+  function checkPosition() {
+    if (row >= 1 && row <= 7) {
+      const lane = lanes[row - 1];
+      const delta = y - lane.first - frame * lane.speed;
+      const distance = Math.abs(delta - lane.gap * Math.round(delta / lane.gap));
+      if (distance < lane.length / 2 + 10) {
+        row = 0;
+        y = 216;
+      }
+    }
+    lamps = Math.max(lamps, row);
+  }
+
+  window.addEventListener("keydown", event => {
+    if (event.repeat || lamps === 8) return;
+    switch (event.key) {
+      case "ArrowLeft": row++; break;
+      case "ArrowRight": row = Math.max(0, row - 1); break;
+      case "ArrowUp": y = Math.max(60, y - 26); break;
+      case "ArrowDown": y = Math.min(372, y + 26); break;
+      default: return;
+    }
+    event.preventDefault();
+    checkPosition();
+    draw();
+  });
+
+  function tick() {
+    if (lamps === 8) return;
+    frame++;
+    checkPosition();
+    draw();
+    requestAnimationFrame(tick);
+  }
+  draw();
+  requestAnimationFrame(tick);
+})();
+</script>
+</html>

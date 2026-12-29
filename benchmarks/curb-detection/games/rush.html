@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Volt After Dark</title>
+<style>
+  body { margin: 0; background: #170f2e }
+  canvas { display: block; width: 640px; height: 400px }
+</style>
+</head>
+<body>
+<canvas width="640" height="400" aria-label="Volt After Dark"></canvas>
+<script>
+"use strict";
+
+const ctx = document.querySelector("canvas").getContext("2d");
+const avenues = [
+  { origin: 135, step:  3, separation: 268, width: 62, color: "#ff7368" },
+  { origin:  90, step: -4, separation: 248, width: 70, color: "#80c7ff" },
+  { origin:  80, step:  4, separation: 302, width: 96, color: "#da95ff" },
+  { origin: 220, step: -5, separation: 236, width: 56, color: "#fa698d" },
+  { origin: 165, step:  4, separation: 258, width: 66, color: "#86a8ff" },
+  { origin: 245, step: -3, separation: 310, width: 90, color: "#ff8964" },
+  { origin:  54, step:  5, separation: 244, width: 58, color: "#3cdaee" }
+];
+const directions = new Map([
+  ["ArrowDown", [0, 1]],
+  ["ArrowUp", [0, -1]],
+  ["ArrowLeft", [-40, 0]],
+  ["ArrowRight", [40, 0]]
+]);
+let frame = 0;
+let column = 320;
+let row = 0;
+let lights = 0;
+
+function rect(x, y, width, height, color) {
+  ctx.fillStyle = color;
+  ctx.fillRect(x, y, width, height);
+}
+
+function pavement() {
+  rect(0, 76, 640, 280, "#211a3a");
+  for (let y = 76; y < 356; y += 40) {
+    rect(0, y + 4, 640, 5, "#2c2148");
+    rect(0, y + 32, 640, 5, "#2c2148");
+    if (y > 76) {
+      for (let x = 6; x < 640; x += 28) {
+        rect(x, y - 1, 14, 2, "#79659c");
+      }
+    }
+  }
+  rect(0, 32, 640, 44, "#403262");
+  rect(0, 356, 640, 44, "#ed993f");
+  for (let x = 0; x < 640; x += 40) {
+    rect(x + 1, 36, 38, 34, "#56497e");
+    rect(x + 1, 36, 38, 3, "#726198");
+    rect(x + 1, 363, 38, 34, "#ffcc60");
+    rect(x + 1, 363, 38, 3, "#ffe992");
+  }
+  for (let x = 80; x < 640; x += 160) {
+    for (let i = 0; i < 5; i++) {
+      rect(x - 10 + 2 * i, 51 + 2 * i, 4, 5, "#b9afff");
+      rect(x + 6 - 2 * i, 51 + 2 * i, 4, 5, "#b9afff");
+    }
+    rect(x - 2, 46, 4, 16, "#b9afff");
+  }
+  rect(0, 71, 640, 3, "#b183ff");
+  for (let x = 0; x < 640; x += 16) {
+    rect(x, 356, 16, 8, "#493456");
+    rect(x, 356, 8, 4, "#ffe3a8");
+    rect(x + 8, 360, 8, 4, "#ffe3a8");
+  }
+}
+
+function speeder(x, y, car) {
+  const half = car.width / 2;
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(Math.sign(car.step), 1);
+  rect(-half - 9, -7, 11, 3, "#fc578c78");
+  rect(-half - 9, 4, 11, 3, "#fc578c78");
+  rect(half, -9, 9, 4, "#b0d7ff55");
+  rect(half, 5, 9, 4, "#b0d7ff55");
+  rect(-half + 2, -12, car.width - 6, 26, "#110c26");
+  rect(-half, -9, car.width - 1, 20, "#110c26");
+  rect(-half + 4, -11, car.width - 10, 22, car.color);
+  rect(-half + 1, -8, car.width - 2, 16, car.color);
+  rect(-half + 5, -11, car.width - 14, 2, "#ffeaf866");
+  rect(-half + 6, 8, car.width - 12, 3, "#22134266");
+  rect(-half, -7, 3, 5, "#ff3c67");
+  rect(-half, 2, 3, 5, "#ff3c67");
+  rect(half - 4, -8, 4, 5, "#ffefbf");
+  rect(half - 4, 3, 4, 5, "#ffefbf");
+  const glass = "#251b49";
+  if (car.width >= 90) {
+    rect(-half + 7, -8, car.width - 15, 16, glass);
+    for (let i = -half + 11; i < half - 17; i += 12) {
+      rect(i, -6, 8, 12, "#817cc0");
+      rect(i, -6, 8, 3, "#b2a5eb");
+    }
+  } else {
+    rect(-half + 10, -7, car.width - 22, 14, glass);
+    rect(-half + 17, -7, car.width - 37, 14, car.color);
+    rect(half - 18, -5, 3, 10, "#645fa2");
+    rect(-half + 7, -12, 3, 24, glass);
+  }
+  ctx.restore();
+}
+
+function volt() {
+  ctx.save();
+  ctx.translate(column, 56 + row * 40);
+  const lime = "#b5ff19";
+  const shade = "#79c215";
+  const outline = "#12102b";
+  rect(-13, 13, 26, 3, "#120d3166");
+  rect(-9, 6, 7, 9, outline);
+  rect(2, 6, 7, 9, outline);
+  rect(-16, 1, 32, 9, outline);
+  rect(-14, 3, 28, 5, shade);
+  rect(-10, 0, 20, 12, outline);
+  rect(-8, 3, 16, 7, lime);
+  rect(-3, 6, 6, 2, "#437326");
+  rect(-1, -17, 2, 8, outline);
+  rect(-3, -18, 6, 5, lime);
+  rect(-14, -12, 28, 17, outline);
+  rect(-12, -10, 24, 13, lime);
+  rect(-10, -10, 20, 2, "#e4ff91");
+  rect(-9, -7, 18, 8, outline);
+  rect(-6, -5, 3, 4, "#cbff45");
+  rect(3, -5, 3, 4, "#cbff45");
+  ctx.restore();
+}
+
+function dashboard() {
+  rect(0, 0, 640, 32, "#170f2e");
+  ctx.fillStyle = "#b6dafe";
+  ctx.font = "bold 15px monospace";
+  ctx.textAlign = "left";
+  ctx.fillText("VOLT AFTER DARK", 14, 21);
+  ctx.textAlign = "right";
+  ctx.fillText("ARROW KEYS", 626, 21);
+  for (let i = 0; i < 8; i++) {
+    rect(199 + 32 * i, 8, 18, 16, i < lights ? "#ffffff" : "#434853");
+  }
+}
+
+function render() {
+  pavement();
+  let hit = false;
+  avenues.forEach((car, index) => {
+    const offset = (car.origin + frame * car.step) % car.separation;
+    for (let x = offset - car.separation; x < 700; x += car.separation) {
+      if (x < -60) continue;
+      speeder(x, 96 + index * 40, car);
+      if (row === index + 1 && Math.abs(x - column) < car.width / 2 + 12) {
+        hit = true;
+      }
+    }
+  });
+  if (hit) {
+    row = 0;
+    column = 320;
+  }
+  lights = Math.max(row, lights);
+  volt();
+  dashboard();
+  if (row === 8) {
+    rect(165, 179, 310, 74, "#ffd36c");
+    rect(169, 183, 302, 66, "#170f2e");
+    ctx.font = "bold 26px monospace";
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#ffdf83";
+    ctx.fillText("SHIFT COMPLETE", 320, 225);
+  }
+}
+
+window.addEventListener("keydown", event => {
+  const move = directions.get(event.key);
+  if (!move) return;
+  event.preventDefault();
+  if (event.repeat || row === 8) return;
+  column = Math.max(40, Math.min(600, column + move[0]));
+  row = Math.max(0, row + move[1]);
+  render();
+});
+
+function drive() {
+  if (row === 8) return;
+  frame++;
+  render();
+  requestAnimationFrame(drive);
+}
+
+render();
+requestAnimationFrame(drive);
+</script>
+</body>
+</html>

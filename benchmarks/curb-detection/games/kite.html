@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pip at the Port</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #112b3d; }
+  canvas { width: 640px; height: 400px; display: block; }
+</style>
+</head>
+<body>
+<canvas width="640" height="400" aria-label="Pip at the Port"></canvas>
+<script>
+"use strict";
+
+const pen = document.querySelector("canvas").getContext("2d");
+const trucks = [
+  { y: 70,  speed:  1.9, gap: 250, length: 66, paint: "#ffa543" },
+  { y: 260, speed: -2.8, gap: 232, length: 60, paint: "#76d8ed" },
+  { y: 30,  speed:  1.8, gap: 274, length: 86, paint: "#e6d6a7" },
+  { y: 245, speed:  3.2, gap: 216, length: 58, paint: "#78c4fa" },
+  { y: 113, speed: -2.2, gap: 258, length: 82, paint: "#f7b04d" },
+  { y: 200, speed: -2.6, gap: 236, length: 68, paint: "#acabe9" },
+  { y: 82,  speed:  2.4, gap: 228, length: 64, paint: "#61d6d2" }
+];
+let lane = 0;
+let height = 216;
+let best = 0;
+
+function block(x, y, w, h, color, radius = 0) {
+  pen.fillStyle = color;
+  if (radius === 0) {
+    pen.fillRect(x, y, w, h);
+    return;
+  }
+  pen.beginPath();
+  pen.roundRect(x, y, w, h, radius);
+  pen.fill();
+}
+
+function oval(x, y, w, h, color) {
+  pen.fillStyle = color;
+  pen.beginPath();
+  pen.ellipse(x, y, w, h, 0, 0, Math.PI * 2);
+  pen.fill();
+}
+
+function triangle(x, y, size, color) {
+  pen.fillStyle = color;
+  pen.beginPath();
+  pen.moveTo(x, y - size);
+  pen.lineTo(x + size, y);
+  pen.lineTo(x, y + size);
+  pen.fill();
+}
+
+function pier(startX, arrival) {
+  block(startX, 32, 75, 368, "#146b82");
+  const edge = arrival ? 628 : 0;
+  for (let y = 46; y < 400; y += 34) {
+    block(edge + 2, y, 7, 3, "#61c9c6", 1);
+    block(edge + 5, y + 5, 7, 2, "#33a0ad", 1);
+  }
+  const side = arrival ? 565 : 12;
+  block(side, 32, 63, 368, arrival ? "#47987e" : "#ab8862");
+  for (let y = 32; y < 400; y += 23) {
+    block(side, y, 63, 21, arrival ? "#8de0ae" : "#e7c79a");
+    block(side, y, 63, 2, arrival ? "#aff0c9" : "#f7dfb1");
+    for (const x of [side + 6, side + 54]) {
+      block(x, y + 10, 3, 3, "#796f61", 1);
+    }
+  }
+  for (let y = 49; y < 400; y += 82) {
+    const post = arrival ? 625 : 15;
+    oval(post, y + 2, 7, 7, "#173b4b");
+    oval(post, y, 6, 6, "#426171");
+    oval(post, y - 2, 4, 3, "#98b8b6");
+  }
+  if (arrival) {
+    for (let i = 0; i < 46; i++) {
+      const y = 32 + i * 8;
+      block(side, y, 16, 8, "#e8f6dd");
+      block(side + (i % 2) * 8, y, 8, 8, "#205650");
+    }
+  } else {
+    block(68, 32, 7, 368, "#f7db6f");
+    for (let y = 32; y < 400; y += 24) block(68, y, 7, 12, "#47515a");
+    for (const y of [136, 296]) {
+      block(28, y - 4, 16, 8, "#815c39");
+      triangle(43, y, 12, "#815c39");
+    }
+  }
+}
+
+function harbor() {
+  block(75, 32, 490, 368, "#416073");
+  for (let i = 0; i < trucks.length; i++) {
+    const left = 75 + 70 * i;
+    if (i % 2) block(left, 32, 70, 368, "#3d586a");
+    if (i > 0) {
+      for (let y = 41; y < 400; y += 33) {
+        block(left - 1, y, 2, 15, "#93a5a7");
+      }
+    }
+    for (const y of [93, 339]) {
+      pen.save();
+      pen.translate(left + 35, y);
+      pen.rotate(Math.sign(trucks[i].speed) * Math.PI / 2);
+      triangle(-4, 0, 9, "#637f8b");
+      pen.restore();
+    }
+  }
+  pier(0, false);
+  pier(565, true);
+}
+
+function truck(x, y, vehicle) {
+  const length = vehicle.length;
+  const top = -length / 2;
+  const front = length / 2;
+  const paint = vehicle.paint;
+  block(x - 19, y + top + 3, 44, length, "#273f50", 6);
+  pen.save();
+  pen.translate(x, y);
+  if (vehicle.speed < 0) pen.rotate(Math.PI);
+  for (const wheel of [-22, 15]) {
+    block(wheel, top + 8, 7, 12, "#112637", 2);
+    block(wheel, front - 18, 7, 12, "#112637", 2);
+  }
+  block(-20, top, 40, length, "#162d40", 5);
+  block(-18, top + 2, 36, length - 27, paint, 3);
+  block(-16, top + 4, 32, 2, "#f2edca");
+  for (let j = top + 8; j < front - 27; j += 6) {
+    block(-14, j, 28, 2, "#153d513d");
+  }
+  block(-18, front - 23, 36, 21, paint, 5);
+  block(-16, front - 15, 32, 8, "#1d405a", 3);
+  block(-13, front - 14, 19, 2, "#8caebd");
+  block(-15, front - 5, 7, 4, "#fff3b3", 1);
+  block(8, front - 5, 7, 4, "#fff3b3", 1);
+  pen.restore();
+}
+
+function pip() {
+  pen.save();
+  pen.translate(40 + 70 * lane, height);
+  const ink = "#341a3c";
+  const pink = "#ff329e";
+  oval(1, 17, 18, 5, "#18283166");
+  for (const side of [-1, 1]) {
+    oval(8 * side, 15, 8, 5, ink);
+    oval(8 * side, 15, 6, 3, "#ffb044");
+    oval(15 * side, 5, 6, 9, ink);
+    oval(15 * side, 5, 4, 7, pink);
+  }
+  oval(0, -1, 17, 20, ink);
+  oval(0, -1, 15, 18, pink);
+  oval(2, 6, 10, 9, "#ffe8d9");
+  oval(-4, -7, 3, 4, ink);
+  oval(9, -7, 3, 4, ink);
+  oval(-3, -8, 1, 1, "#ffede1");
+  oval(10, -8, 1, 1, "#ffede1");
+  triangle(1, -1, 6, ink);
+  triangle(2, -1, 4, "#ffc248");
+  pen.restore();
+}
+
+function draw() {
+  harbor();
+  trucks.forEach((vehicle, index) => {
+    for (let y = vehicle.y - vehicle.gap; y < 450; y += vehicle.gap) {
+      truck(110 + 70 * index, Math.round(y), vehicle);
+    }
+  });
+  pip();
+  block(0, 0, 640, 32, "#112b3d");
+  pen.textAlign = "left";
+  pen.font = "bold 15px sans-serif";
+  pen.fillStyle = "#f8e8c3";
+  pen.fillText("PIP AT THE PORT", 16, 22);
+  pen.textAlign = "right";
+  pen.fillText("W  A  S  D", 622, 22);
+  for (let i = 0; i < 8; i++) {
+    block(199 + 32 * i, 8, 18, 16, i < best ? "#ffffff" : "#434853");
+  }
+  if (best === 8) {
+    block(187, 177, 266, 78, "#112b3d", 14);
+    pen.textAlign = "center";
+    pen.fillStyle = "#a4f6c2";
+    pen.font = "bold 26px sans-serif";
+    pen.fillText("Pip made it!", 320, 225);
+  }
+}
+
+function checkLanding() {
+  const traffic = trucks[lane - 1];
+  if (traffic) {
+    const nearest = traffic.y + Math.round((height - traffic.y) / traffic.gap) * traffic.gap;
+    if (Math.abs(height - nearest) < traffic.length / 2 + 16) {
+      lane = 0;
+      height = 216;
+      return;
+    }
+  }
+  best = Math.max(best, lane);
+}
+
+window.addEventListener("keydown", event => {
+  if (event.repeat || best === 8) return;
+  switch (event.key.toLowerCase()) {
+    case "d": lane++; break;
+    case "a": lane = Math.max(0, lane - 1); break;
+    case "w": height = Math.max(56, height - 40); break;
+    case "s": height = Math.min(376, height + 40); break;
+    default: return;
+  }
+  event.preventDefault();
+  checkLanding();
+  draw();
+});
+
+function tick() {
+  if (best === 8) return;
+  for (const traffic of trucks) {
+    traffic.y = (traffic.y + traffic.speed + traffic.gap) % traffic.gap;
+  }
+  checkLanding();
+  draw();
+  requestAnimationFrame(tick);
+}
+
+draw();
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>

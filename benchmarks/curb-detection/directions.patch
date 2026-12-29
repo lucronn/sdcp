@@ -1,0 +1,247 @@
+--- a/moving_lanes.py
++++ b/moving_lanes.py
+@@ -870,14 +870,22 @@
+
+ _ROAD_COLORS = r"(?:white|yellow|cyan|lime|green|blue|purple|pink|orange|red|magenta)"
+ _ROAD_SIDES = {
+-    "Up": "top|above|north(?:ern)?|up(?:wards?)?",
+-    "Down": "bottom|below|south(?:ern)?|down(?:wards?)?",
++    "Up": "top|above|upper|north(?:ern)?|up(?:wards?)?",
++    "Down": "bottom|below|lower|south(?:ern)?|down(?:wards?)?",
+     "Left": "left(?:wards?)?|west(?:ern)?",
+     "Right": "right(?:wards?)?|east(?:ern)?",
+ }
+ _ROAD_WASD = {"w": "up", "a": "left", "s": "down", "d": "right"}
++_ROAD_OPPOSITE = {"up": "down", "down": "up", "left": "right", "right": "left"}
+ _ROAD_DIRECTION = r"(?:up|left|down|right)"
++_ROAD_EFFECT = "(?:" + "|".join(_ROAD_SIDES.values()) + ")"
+ _ROAD_LABEL = rf"(?:[wasd]|arrow ?{_ROAD_DIRECTION}|{_ROAD_DIRECTION}(?: arrows?)?)"
++_ROAD_SEPARATOR = r"(?:, *(?:(?:and|or) )?| (?:and|or) |/)"
++_ROAD_LIST = re.compile(
++    rf"\b(wasd|{_ROAD_LABEL}(?:{_ROAD_SEPARATOR}{_ROAD_LABEL}){{2,3}}) "
++    r"(?:to )?(?:move|hop|jump|step|walk|go)(?: [\w-]+){0,5}? "
++    rf"({_ROAD_DIRECTION}(?:{_ROAD_SEPARATOR}{_ROAD_DIRECTION})+)\b"
++)
+ _ROAD_PAIR = re.compile(
+     rf"\b({_ROAD_LABEL}) (?:and|or) ({_ROAD_LABEL}) (?:to )?"
+     rf"(?:(?:go|move|step|hop) ({_ROAD_DIRECTION}) (?:and|or) ({_ROAD_DIRECTION})|"
+@@ -891,15 +899,18 @@
+     actor = (r"(?:player|avatar|character|marker|token|pawn|piece|square|dot|circle|triangle|"
+              r"robot|bot|runner|courier|pedestrian|walker|frog|duck|chicken|traveler)")
+     role = (r"(?:your|you are|you're|you play(?: as)?|as|guide|lead|control|take|move|"
+-            r"pilot|steer|get|bring|escort|help|send|walk|hop|drive|navigate|"
++            r"pilot|steer|get|bring|escort|help|send|walk|hop|drive|navigate|deliver|carry|"
+             rf"(?:your |the )?{actor} is)")
+     owner = rf"\b{role} (?:(?:a|an|the|your|little|small|tiny|bright|round|single) ){{0,3}}"
+-    other = (r"(?:truck|car|vehicle|van|bus|traffic|obstacle|hazard|barrier|light|lamp|"
++    other = (r"(?:truck|car|vehicle|van|bus|traffic|obstacle|hazard|barrier|light|lamp|rival|opponent|"
+              r"stripe|finish|goal|target|side|curb|edge|line|zone|lane|road|flag|pad)s?")
++    text = re.sub(r"\blime[ -]green\b", "lime", text)
+     colors = set(re.findall(owner + rf"({_ROAD_COLORS})\b(?! {other}\b)", text))
++    colors.update(re.findall(rf"\b({_ROAD_COLORS}) (?!{other}\b)[\w-]+ "
++                             rf"(?:is (?:your {actor}|you|yours)|starts? (?:at|on|from))\b", text))
+     colors.update(re.findall(rf"\b({_ROAD_COLORS}) (?:\w+ )?{actor} "
+                              r"(?:starts?|must|needs?|has to|is you|is yours|crosses|hops|moves)\b", text))
+-    if re.search(rf"\b{_ROAD_COLORS} (?:{actor} )?(?:or|and) (?:the )?{_ROAD_COLORS}\b", text):
++    if re.search(rf"\b{_ROAD_COLORS} (?:[\w-]+ )?(?:or|and) (?:the )?{_ROAD_COLORS}\b", text):
+         return None
+     if len(colors) == 1:
+         return colors.pop()
+@@ -909,58 +920,85 @@
+     """Separate the destination from the starting edge and the direction of traffic."""
+     text = text.replace(", or ", " or ")
+     headings = set()
+-    for clause in re.split(r"[.!?;,]|\b(?:while|avoiding|dodging)\b", text):
++    starts = set()
++    source = re.compile(r"\b(?:from|start(?:s|ing)? (?:on|at|in))\b.*?"
++                        r"(?=\b(?:to|towards?|onto|across|and|then|reach|head)\b|$)")
++    for clause in re.split(r"[.!?;,]|\b(?:while|avoiding|dodging|but|then)\b", text):
++        if re.search(r"\b(?:cars?|trucks?|traffic|vehicles?) (?:mov|flow|go|run|travel|cross|drive)\w*\b|"
++                     r"\b(?:back to|returns?|resets?)\b", clause):
++            continue
++        for origin in source.findall(clause):
++            for direction, names in _ROAD_SIDES.items():
++                if re.search(rf"\b(?:{names})\b", origin):
++                    starts.add(direction)
+         if not re.search(r"\b(?:guide|go|take|bring|head|reach|cross|across|towards?|navigate|"
+-                         r"from|finish|goal|move|travel|deliver|make it|get|lead|escort|hop)\b", clause):
+-            continue
+-        if re.search(r"\b(?:cars?|trucks?|traffic|vehicles?) (?:mov|flow|go|run|travel)\w*\b|"
+-                     r"\b(?:back to|return|reset)\b", clause):
++                         r"from|finish|goal|move|travel|deliver|make it|get|lead|escort|hop|"
++                         r"destination|exit|board|catch|arrive|walk|carry|help)\b", clause):
+             continue
+         if re.search(r"\b(?:arrow\w*|wasd)\b", clause) and not re.search(
+                 r"\b(?:from|cross|across|reach|goal|edge|side|curb|finish)\b", clause):
+             continue
+-        clause = re.sub(r"\b(?:from|start(?:s|ing)? (?:on|at|in)) (?:the )?(?:far )?"
+-                        r"(?:top|bottom|left|right|north|south|east|west)\b", "", clause)
++        # A destination may be a named place with a location several words later.
++        # Only inspect its side after the source span has been removed.
++        clause = source.sub("", clause)
++        destination = re.search(r"\b(?:to|towards?|onto|reach|head|for|goal|finish|destination|"
++                                r"exit|board|catch|arrive)\b", clause)
+         for direction, names in _ROAD_SIDES.items():
+             target = rf"(?:{names})"
+-            if re.search(rf"\b(?:to|towards?|onto|reach|head|for|or|at) (?:[a-z]+ ){{0,2}}{target}\b|"
+-                         rf"\b(?:to|towards?|reach) (?:[a-z]+ ){{1,3}}(?:on|at) (?:the )?{target}\b|"
+-                         rf"\b{target} (?:across|through|past|the (?:road|screen|lanes))\b|"
++            if destination and re.search(rf"\b{target}\b", clause[destination.end():]):
++                headings.add(direction)
++            if re.search(rf"\b{target} (?:across|through|past|the (?:road|screen|lanes))\b|"
+                          rf"\b{_ROAD_COLORS} \w+ {target}\s*$|"
+-                         rf"\b(?:finish|goal|destination|curb|edge|side|line) (?:is )?on (?:the )?{target}\b|"
+-                         rf"\b{target}[- ](?:edge|side|curb|finish|goal|bank|end)\b", clause):
++                         rf"\b{target}[- ](?:finish|goal|exit)\b", clause):
+                 headings.add(direction)
+     if len(headings) == 1:
+-        return headings.pop()
++        heading = headings.pop()
++        if not starts or starts == {_ROAD_OPPOSITE[heading.lower()].title()}:
++            return heading
+
+
+ def _road_key(text):
+     # Resolve the goal from prose outside the key legend, then verify
+     # each documented effect against that direction.
+     legend = re.sub(r"\bdodge\b", "sidestep", text)
++
++    def direction(label):
++        return _ROAD_WASD.get(label) or re.search(_ROAD_DIRECTION, label)[0]
++
++    # A parallel list is a legend even if an actor appears before the effects.
++    # Validate the order before hiding the list from the destination reader.
++    for labels, effects in _ROAD_LIST.findall(legend):
++        labels = list(labels) if labels == "wasd" else re.split(_ROAD_SEPARATOR, labels)
++        if [direction(label) for label in labels] != re.split(_ROAD_SEPARATOR, effects):
++            return None
++    legend = _ROAD_LIST.sub(r"\1 to move", legend)
+     pairs = _ROAD_PAIR.findall(legend)
+     singles = _ROAD_PAIR.sub("", legend)
++    if re.search(rf"\b{_ROAD_LABEL} (?:to )?(?:restart|reset|shoot|fire|pause|quit)s?\b|"
++                 r"\b(?:press|tap|use) (?![wasd]\b)[a-z] to\b", singles):
++        return None
+     mapping = re.compile(
+-        rf"\b({_ROAD_LABEL})\b\s*(?:[:=]|means|for|(?:to )?(?:moves?|go(?:es)?|hops?|jumps?|steps?)|"
++        rf"\b({_ROAD_LABEL})\b\s*(?:[:=]|means|for|"
++        r"(?:to )?(?:moves?|go(?:es)?|hops?|jumps?|steps?|heads?|steers?|sends?)|"
+         r"to (?=advance|retreat)|(?=toward|advance|retreat))\s*"
++        rf"(?:you |(?:the|your) (?:{_ROAD_COLORS} )?[\w-]+ )?"
+         r"(?:(?:one|a|1) (?:tile|square|space|cell|row|lane) )?"
+-        rf"({_ROAD_DIRECTION}|towards?|advance|forward|back|retreat)\b")
++        rf"(?:to the )?({_ROAD_EFFECT}|towards?|advance|forward|back|retreat)\b")
+     heading = _road_heading(mapping.sub("", singles))
+     if not heading:
+         return None
+
+     arrows = r"(?:arrows?|arrow(?:up|down|left|right))"
+-    wasd = r"(?:wasd|w[ ,/]+a[ ,/]+s[ ,/]+(?:(?:and|or) )?d)"
++    wasd = rf"(?:wasd|[wasd](?:(?:{_ROAD_SEPARATOR}| )[wasd]){{3}})"
+     motion = (r"\b(?:hop|step|tap|press|jump|move|walk|steer|advance|navigate|control|use|"
+               r"keypress|one (?:tile|lane|space|square|cell))\w*\b")
+     keys = set()
+     forward = heading.lower()
+-    backward = {"up": "down", "down": "up", "left": "right", "right": "left"}[forward]
++    backward = _ROAD_OPPOSITE[forward]
+     letters = set()
+     named = set(re.findall(rf"\b({_ROAD_DIRECTION}) to (?:hop|jump|move|step|walk)\b", singles))
+-    separator = r"(?:, *(?:(?:and|or) )?| (?:and|or) |/)"
+     listings = re.findall(
+-        rf"\b(?:tap|press|use) (?:the )?({_ROAD_DIRECTION}(?:{separator}{_ROAD_DIRECTION})*)\b"
++        rf"\b(?:tap|press|use) (?:the )?({_ROAD_DIRECTION}(?:{_ROAD_SEPARATOR}{_ROAD_DIRECTION})*)\b"
+         r"(?=$|[.!?;,]| (?:keys?|(?:to )?(?:hop|jump|step|move|walk|advance|retreat|sidestep))\b)", legend)
+     for group in listings:
+         named.update(re.findall(_ROAD_DIRECTION, group))
+@@ -974,13 +1012,12 @@
+             if listed and heading.lower() not in listed:
+                 return None
+             keys.add("Arrow" + heading)
+-        if re.search(rf"\b{wasd}\b", clause):
++        for group in re.findall(rf"\b{wasd}\b", clause):
++            if group != "wasd" and set(re.findall(r"\b[wasd]\b", group)) != _ROAD_WASD.keys():
++                return None
+             letters.update(_ROAD_WASD)
+
+     # Check both sides of a paired legend before reading single-key overrides.
+-    def direction(label):
+-        return _ROAD_WASD.get(label) or re.search(_ROAD_DIRECTION, label)[0]
+-
+     def register(label):
+         if label in _ROAD_WASD:
+             letters.add(label)
+@@ -998,13 +1035,15 @@
+         register(second)
+     for effect in mapping.finditer(singles):
+         label, action = effect.groups()
+-        if re.match(rf" (?:or|and) {_ROAD_DIRECTION}\b(?! (?:to|for)\b)", singles[effect.end():]):
++        if re.match(rf" (?:or|and) {_ROAD_EFFECT}\b(?! (?:to|for)\b)", singles[effect.end():]):
+             return None
+         expected = direction(label)
+         if action in ("forward", "toward", "towards", "advance"):
+             action = forward
+-        if action in ("back", "retreat"):
++        elif action in ("back", "retreat"):
+             action = backward
++        else:
++            action = next(name.lower() for name, words in _ROAD_SIDES.items() if re.fullmatch(words, action))
+         if action != expected:
+             return None
+         register(label)
+@@ -1018,18 +1057,29 @@
+         return keys.pop()
+
+
++_ROAD_EVASION = re.compile(
++    r"\b(?:avoid|dodge|weave through|gaps between|clear of|without hitting) (?:the |any )?"
++    rf"(?:moving|passing|rolling|sliding|speeding|oncoming) (?:{_ROAD_COLORS} )?[\w-]+s\b"
++)
++
++
+ def _road_hazards(text):
+     if re.search(r"\b(?:traffic|cars?|vehicles?|trucks?|buses|vans?|trains?)\b", text):
++        return True
++    # An unfamiliar moving object is a hazard when the route calls for
++    # evading it. A moving decoration alone is insufficient.
++    if _ROAD_EVASION.search(text):
+         return True
+     row = r"(?:(?:best|safe) )?(?:row|lane)"
+     visit = r"(?: (?:you (?:reach|enter|cross|visit)|reached|entered|crossed|visited)(?: safely)?)?"
+     progress = (rf"(?:(?:each|every) (?:new {row}{visit}|{row}{visit} for the first time)|"
+                 rf"first visit to (?:a|each|any) {row})")
+-    reward = r"(?:lights?|lamps?|points?)"
+-    gain = rf"(?:lights?|earns?|scores?|adds?|awards?|gives?|turns? on) (?:you )?(?:(?:a|one|another) )?{reward}"
+-    impact = r"(?:hits?|crash(?:es)?|collisions?|impacts?)"
+-    reset = (r"(?:(?:sends?|puts?|takes?) you back|returns? you to|resets? you|"
+-             r"you (?:go back|return to|start over|are sent back))")
++    reward = rf"(?:{_ROAD_COLORS} )?(?:lights?|lamps?|points?|stars?)"
++    gain = (rf"(?:lights?|earns?|scores?|adds?|awards?|gives?|turns? on) "
++            rf"(?:you )?(?:(?:a|one|another) )?{reward}")
++    impact = r"(?:hits?|bumps?|crash(?:es)?|collisions?|impacts?|getting (?:hit|bumped))"
++    reset = (r"(?:(?:sends?|puts?|takes?|knocks?) you back|returns? you to|resets? you|"
++             r"you (?:go back|return to|start over|are sent back|respawn))")
+     return (re.search(rf"\b(?:{progress} {gain}|{reward} for {progress})\b", text)
+             and re.search(rf"\b{impact},? {reset}\b", text))
+
+@@ -1040,15 +1090,17 @@
+     if (not _road_hazards(text)
+             or not re.search(r"\b(?:tap|press|hop|step|jump)\w*\b|\b(?:one|1|a) (?:tile|row|cell|lane|space|square)\b", text)
+             or re.search(r"\b(?:river|water|logs?|rafts?|platforms?|camera|cursor|pan|scroll|"
+-                         r"inverted|reversed|swapped|disabled|forbidden|unless|instead|twice|"
+-                         r"unmapped|unbound|unavailable|inactive|ignored|has no effect|doesn't work|"
++                         r"inverted|reversed|swapped|shuffled|randomized|disabled|forbidden|unless|instead|twice|"
++                         r"unmapped|not mapped|unbound|unavailable|inactive|ignored|has no effect|doesn't work|"
+                          r"hold (?:the )?(?:arrow\w*|wasd)|(?:horizontal|vertical) arrows?|"
+                          r"only (?:if|when|after)|(?:using|use) [wasd] only|"
+                          r"lose (?:by|if you) (?:cross\w*|reach\w*)|makes? you lose|"
+-                         r"wait for (?:the )?(?:signal|light))\b", text)
++                         r"ends? (?:the )?(?:round|game)|wait for (?:the )?(?:signal|light|whistle)|"
++                         r"before (?:tapping|pressing|moving|hopping))\b", text)
+             or re.search(r"\b(?:not|never|don't|can't|cannot|avoid|without|no) (?:ever )?"
+-                         r"(?:mov\w*|tap\w*|press\w*|us\w*|hop\w*|stepp?\w*|go\w*|reach\w*|"
+-                         rf"cross\w*|walk\w*|jump\w*|arrow\w*|wasd|[wasd](?! [a-z])|{_ROAD_DIRECTION})\b", text)):
++                         r"(?:mov\w*|tap\w*|press\w*|us\w*|hop\w*|stepp?\w*|go\w*|reach\w*|head\w*|"
++                         rf"cross\w*|walk\w*|jump\w*|arrow\w*|wasd|[wasd](?! [a-z])|{_ROAD_DIRECTION})\b",
++                         _ROAD_EVASION.sub("", text))):
+         return None
+     color = _road_marker(text)
+     if color:

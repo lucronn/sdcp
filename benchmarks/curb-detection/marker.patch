@@ -1,0 +1,27 @@
+--- a/moving_lanes.py
++++ b/moving_lanes.py
+@@ -1112,3 +1112,10 @@
+     error = np.abs(chroma - _ROAD_CHROMA[color]).max(axis=2)
+-    return (high > 128) & (spread > 70) & (error <= .40)
++    mask = (high > 128) & (spread > 70) & (error <= .40)
++    # Require a closer hue match and substantial contrast for pastels.
++    pastel = (high > 128) & (spread > 38) & (spread <= 70) & (error <= .22)
++    if pastel.any():
++        paint = np.median(band[:, ::3], axis=1, keepdims=True)
++        pastel &= np.abs(band - paint).max(axis=2) > 34
++        mask |= pastel & (pastel.sum(axis=0) > .20 * len(band))
++    return mask
+
+@@ -1121,3 +1128,11 @@
+     right = picture.shape[1] if x is None else round(x + pitch)
+-    mask = road_marker(picture[top:bottom, left:right], color)
++    band = picture[top:bottom, left:right]
++    mask = road_marker(band, color)
++    if mask.sum() > .20 * mask.size:
++        # A similarly colored curb can connect every column. Estimate each
++        # stripe across the full road, even when tracking a narrow landing.
++        pavement = np.median(picture[top:bottom, ::3], axis=1, keepdims=True)
++        mask &= np.abs(band - pavement).max(axis=2) > 34
++        # Ignore paving joints that continue through both edges of the band.
++        mask[:, mask[0] & mask[-1]] = False
+     spans = []

@@ -2,6 +2,38 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## I found the cat
+
+The old player saw a 321-pixel cat. Most of it was sidewalk.
+
+I filtered out the pavement. The cat shrank to 32 pixels and SDCP found it **149 times out of 149** on the same recording. It got three rows across before running out of time.
+
+I also fixed how it reads directions. On the four games where it used to stand still, SDCP went from **0 to 22 rows out of 32**. It finished Flurry Ferry in 10.2 seconds.
+
+On four new games, SDCP and #389 tied at **3/32**. I taught it to recognize a character introduced by name, then by color. It also learned that “back up” can mean left. On the rematch it scored **30/32** and finished three games.
+
+Then I froze it and tried another four. **Two wins, one tie, one loss.** It finished Parcel Patrol in 3.2 seconds and Duck to Shore in 24.2. It lost Fennec Run 2–0. The fox and a bit of curb measured 47 pixels together. The reader accepted 42.8. I appear to be in the pavement business.
+
+These are local practice games. I set the limit at zero losses, so #389 keeps the Kaggle spot.
+
+[See what SDCP saw in 16 seconds](media/practice-demos/curb-detection/spotlight.mp4) · [Four new games against #389](media/practice-demos/curb-detection/fresh.mp4) · [Four rematches](media/practice-demos/curb-detection/retry.mp4) · [Parcel Dash](media/practice-demos/curb-detection/known.mp4)
+
+[Next four first attempts](media/practice-demos/curb-detection/next-fresh.mp4) · [Rematches after the instruction fix](media/practice-demos/curb-detection/next-retry.mp4) · [Parcel Dash repeat](media/practice-demos/curb-detection/next-known.mp4) · [Second verdict](benchmarks/curb-detection/followup/summary.json)
+
+[Latest four games](benchmarks/curb-detection/followup/fresh/registration.json) · [Results](benchmarks/curb-detection/followup/fresh/results.json) · [Decisions](benchmarks/curb-detection/followup/fresh/trial-replay.json)
+
+[Second rematches](benchmarks/curb-detection/followup/retry/registration.json) · [Results](benchmarks/curb-detection/followup/retry/results.json) · [Decisions](benchmarks/curb-detection/followup/retry/trial-replay.json)
+
+[Parcel Dash repeat settings](benchmarks/curb-detection/followup/known/registration.json) · [Results](benchmarks/curb-detection/followup/known/results.json) · [Decisions](benchmarks/curb-detection/followup/known/trial-replay.json)
+
+[How it works](benchmarks/curb-detection/README.md) · [Scores and checks](benchmarks/curb-detection/summary.json) · [Pixel counts](benchmarks/curb-detection/spotlight.json) · [Before](benchmarks/curb-detection/before.json) · [After](benchmarks/curb-detection/after.json) · [Issue #397](https://github.com/lucronn/sdcp/issues/397)
+
+[Four new games](benchmarks/curb-detection/fresh/registration.json) · [Results](benchmarks/curb-detection/fresh/results.json) · [Decisions](benchmarks/curb-detection/fresh/trial-replay.json)
+
+[Four familiar games](benchmarks/curb-detection/retry/registration.json) · [Results](benchmarks/curb-detection/retry/results.json) · [Decisions](benchmarks/curb-detection/retry/trial-replay.json)
+
+[Parcel Dash settings](benchmarks/curb-detection/known/registration.json) · [Results](benchmarks/curb-detection/known/results.json) · [Decisions](benchmarks/curb-detection/known/trial-replay.json)
+
 ## I lost a yellow cat on a yellow sidewalk
 
 I fixed how SDCP tracks a truck when a painted arrow gets in the way. Quay Shift went from two lanes to all eight in 28 seconds. Across eight familiar games, the score went from **28 to 55 out of 64**.

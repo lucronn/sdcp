@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Duck to Shore</title>
+<style>
+  html, body { margin: 0; background: #11243b; }
+  canvas { display: block; width: 640px; height: 400px; }
+</style>
+<canvas width="640" height="400" aria-label="Duck to Shore"></canvas>
+<script>
+(() => {
+  "use strict";
+
+  const ctx = document.querySelector("canvas").getContext("2d");
+  const lanes = [
+    { x: 252, speed:  3, gap: 264, length: 52, paint: "#fc6955" },
+    { x: 600, speed: -4, gap: 328, length: 62, paint: "#81e5cf" },
+    { x: 298, speed:  2, gap: 244, length: 72, paint: "#c3a1fc" },
+    { x: 464, speed: -3, gap: 288, length: 54, paint: "#7fbeff" },
+    { x: 350, speed: -5, gap: 380, length: 50, paint: "#ff8ab2" },
+    { x:  50, speed:  3, gap: 313, length: 64, paint: "#f3ebdd" },
+    { x: 564, speed: -4, gap: 350, length: 66, paint: "#ed8161" }
+  ];
+  const moves = new Map([
+    ["w", [0, -1]], ["a", [-32, 0]], ["s", [0, 1]], ["d", [32, 0]]
+  ]);
+  let x = 320;
+  let row = 0;
+  let lights = 0;
+
+  function box(left, top, width, height, color, radius = 0) {
+    ctx.fillStyle = color;
+    if (!radius) {
+      ctx.fillRect(left, top, width, height);
+      return;
+    }
+    ctx.beginPath();
+    ctx.roundRect(left, top, width, height, radius);
+    ctx.fill();
+  }
+
+  function oval(cx, cy, rx, ry, color) {
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  function label(text, cx, cy, size, color) {
+    ctx.fillStyle = color;
+    ctx.font = "bold " + size + "px sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(text, cx, cy);
+  }
+
+  function score() {
+    box(0, 0, 640, 32, "#11243b");
+    label("DUCK TO SHORE", 93, 17, 17, "#a5ecdf");
+    for (let i = 0; i < 8; i++) {
+      box(199 + 32 * i, 8, 18, 16, i < lights ? "#ffffff" : "#434853");
+    }
+    if (lights === 8) {
+      label("BEACH REACHED!", 546, 17, 16, "#a5ecdf");
+    } else {
+      for (let i = 0; i < 4; i++) {
+        box(487 + 31 * i, 5, 25, 22, "#28506a", 5);
+        label("WASD"[i], 500 + 31 * i, 17, 14, "#dcfbff");
+      }
+    }
+  }
+
+  function waterfront() {
+    box(0, 32, 640, 44, "#a86544");
+    for (let i = 0; i < 20; i++) {
+      const left = i * 32;
+      box(left + 1, 32, 31, 39, i % 2 ? "#dda574" : "#e9b783");
+      box(left + 2, 32, 2, 39, "#edc396");
+      box(left + 15, 36, 2, 2, "#ab764f");
+      box(left + 15, 66, 2, 2, "#ab764f");
+    }
+    for (const cx of [120, 520]) {
+      box(cx - 43, 40, 86, 23, "#764632", 6);
+      label("BEACH ↓", cx, 52, 15, "#ffedd0");
+    }
+
+    box(0, 356, 640, 44, "#f1ce96");
+    box(0, 389, 640, 11, "#46c5c3");
+    for (let cx = 0; cx <= 640; cx += 32) {
+      const crest = 391 + 2 * Math.cos(cx / 32);
+      oval(cx, crest, 20, 6, "#fff5d5");
+      oval(cx, crest + 4, 21, 7, "#46c5c3");
+      box(cx + 5, 368 + (cx % 7), 3, 2, "#daaa6e");
+    }
+    for (const cx of [62, 204, 436, 578]) {
+      box(cx - 2, 361, 4, 22, "#825841");
+      box(cx - 3, 361, 22, 12, "#ef544b", 2);
+      box(cx + 6, 361, 4, 12, "#fff0c8");
+    }
+
+    box(0, 76, 640, 280, "#344557");
+    for (let line = 1; line < 7; line++) {
+      for (let left = 8; left < 640; left += 40) {
+        box(left, 75 + line * 40, 24, 2, "#75818e");
+      }
+    }
+    for (let left = 0; left < 640; left += 20) {
+      const stripe = left % 40 ? "#f7e5cc" : "#308e99";
+      box(left, 71, 20, 5, stripe);
+      box(left, 356, 20, 5, stripe);
+    }
+  }
+
+  function car(lane, cx, cy) {
+    const half = lane.length / 2;
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.scale(Math.sign(lane.speed), 1);
+    box(-half, -12, lane.length, 29, "#202e40", 9);
+    for (const side of [-1, 1]) {
+      for (const axle of [-half + 10, half - 10]) {
+        box(axle - 5, side * 13 - 3, 10, 6, "#11243b", 2);
+      }
+    }
+    box(-half, -14, lane.length, 28, lane.paint, 9);
+    box(-half + 4, -12, lane.length - 8, 3, "#ffffff55", 2);
+    box(-half + 4, 9, lane.length - 8, 4, "#18213844", 2);
+    box(-half + 8, -11, lane.length - 20, 22, "#203348", 6);
+    box(-half + 13, -9, lane.length - 34, 18, lane.paint, 4);
+    box(half - 19, -8, 4, 13, "#63849a", 2);
+    for (const side of [-1, 1]) {
+      box(half - 5, side * 7 - 3, 4, 6, "#fffbdb", 2);
+      box(-half + 1, side * 7 - 3, 4, 6, "#b52640", 2);
+    }
+    ctx.restore();
+  }
+
+  function duck() {
+    ctx.save();
+    ctx.translate(x, 56 + 40 * row);
+    oval(0, 5, 16, 13, "#142a3e70");
+    oval(0, -2, 15, 15, "#442e23");
+    oval(-11, 1, 6, 9, "#442e23");
+    oval(11, 1, 6, 9, "#442e23");
+    oval(-11, 1, 4, 7, "#ffb617");
+    oval(11, 1, 4, 7, "#ffb617");
+    oval(0, -2, 13, 13, "#ffe827");
+    oval(-4, -10, 4, 2, "#fff994");
+    for (const side of [-1, 1]) {
+      oval(6 * side, 1, 2.5, 3, "#272120");
+      oval(6 * side + 0.5, 0, 0.9, 0.9, "#fff9da");
+    }
+    oval(0, 10, 9, 6, "#693829");
+    oval(0, 10, 7.5, 4.5, "#ff851d");
+    box(-4, 10, 8, 1, "#a23f22");
+    ctx.restore();
+  }
+
+  function draw() {
+    waterfront();
+    lanes.forEach((lane, index) => {
+      for (let cx = lane.x - lane.gap; cx < 640 + lane.length / 2; cx += lane.gap) {
+        if (cx > -lane.length / 2) car(lane, cx, 96 + 40 * index);
+      }
+    });
+    duck();
+    score();
+  }
+
+  function checkLanding() {
+    const lane = lanes[row - 1];
+    if (lane) {
+      const nearest = lane.x + Math.round((x - lane.x) / lane.gap) * lane.gap;
+      if (Math.abs(nearest - x) < lane.length / 2 + 12) {
+        x = 320;
+        row = 0;
+        return;
+      }
+    }
+    lights = Math.max(lights, row);
+  }
+
+  for (const lane of lanes) lane.x %= lane.gap;
+  window.addEventListener("keydown", event => {
+    const move = moves.get(event.key.toLowerCase());
+    if (!move || event.repeat || lights === 8) return;
+    event.preventDefault();
+    x = Math.max(32, Math.min(608, x + move[0]));
+    row = Math.max(0, Math.min(8, row + move[1]));
+    checkLanding();
+    draw();
+  });
+
+  function step() {
+    if (lights === 8) return;
+    for (const lane of lanes) {
+      lane.x = (lane.x + lane.speed + lane.gap) % lane.gap;
+    }
+    checkLanding();
+    draw();
+    requestAnimationFrame(step);
+  }
+
+  draw();
+  requestAnimationFrame(step);
+})();
+</script>
+</html>

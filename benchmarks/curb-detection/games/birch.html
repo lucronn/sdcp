@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Pip's Pier Run</title>
+  <style>
+    html, body { margin: 0; background: #142138; }
+    canvas { display: block; width: 640px; height: 400px; }
+  </style>
+</head>
+<body>
+<canvas width="640" height="400" aria-label="Pip's Pier Run"></canvas>
+<script>
+'use strict';
+
+const ctx = document.querySelector('canvas').getContext('2d');
+const ink = '#101c32';
+const cream = '#fff1d3';
+const gold = '#ffda32';
+const lanes = [
+  { start: 144, gap: 264, speed:  2,    width: 56, body: 'car' },
+  { start: 226, gap: 300, speed: -2.25, width: 78, body: 'van' },
+  { start:  58, gap: 248, speed:  1.5,  width: 66, body: 'pickup' },
+  { start:  33, gap: 252, speed: -2.75, width: 58, body: 'car' },
+  { start: 106, gap: 288, speed:  1.75, width: 78, body: 'van' },
+  { start:  18, gap: 224, speed: -2,    width: 56, body: 'car' },
+  { start: 149, gap: 258, speed:  2.25, width: 66, body: 'pickup' }
+];
+const paint = [
+  ['#eb5951', '#ff9a82', '#ac3541'],
+  ['#46c8b6', '#9af5dd', '#208d8e'],
+  ['#7798e8', '#c1d6ff', '#4659a0'],
+  ['#ee889d', '#ffc6bc', '#a95178'],
+  ['#b199e9', '#eedaff', '#7556af']
+];
+
+let tick = 0;
+let column = 8;
+let row = 0;
+let best = 0;
+
+function box(x, y, width, height, color) {
+  ctx.fillStyle = color;
+  ctx.fillRect(x, y, width, height);
+}
+
+const letters = {
+  A: ['01110','10001','10001','11111','10001','10001','10001'],
+  D: ['11110','10001','10001','10001','10001','10001','11110'],
+  E: ['11111','10000','10000','11110','10000','10000','11111'],
+  I: ['11111','00100','00100','00100','00100','00100','11111'],
+  M: ['10001','11011','10101','10101','10001','10001','10001'],
+  N: ['10001','11001','11001','10101','10011','10011','10001'],
+  P: ['11110','10001','10001','11110','10000','10000','10000'],
+  R: ['11110','10001','10001','11110','10100','10010','10001'],
+  S: ['01111','10000','10000','01110','00001','00001','11110'],
+  T: ['11111','00100','00100','00100','00100','00100','00100'],
+  U: ['10001','10001','10001','10001','10001','10001','01110'],
+  W: ['10001','10001','10001','10101','10101','11011','10001'],
+  "'": ['00110','00110','00100','01000','00000','00000','00000'],
+  '!': ['00100','00100','00100','00100','00100','00000','00100']
+};
+
+function label(text, x, y, size, color) {
+  for (const ch of text) {
+    if (ch !== ' ') {
+      letters[ch].forEach((line, dy) => {
+        for (let dx = 0; dx < line.length; dx++) {
+          if (line[dx] === '1') box(x + dx * size, y + dy * size, size, size, color);
+        }
+      });
+    }
+    x += size * 6;
+  }
+}
+
+function arrow(x, y, angle, color) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(angle * Math.PI / 2);
+  box(-1, -5, 2, 12, color);
+  for (let d = 0; d < 3; d++) {
+    box(-2 - d * 2, -6 + d * 2, 4, 3, color);
+    box(-2 + d * 2, -6 + d * 2, 4, 3, color);
+  }
+  ctx.restore();
+}
+
+function statusBar() {
+  box(0, 0, 640, 32, '#142138');
+  label("PIP'S", 16, 9, 2, gold);
+  label('PIER RUN', 86, 9, 2, cream);
+  for (let i = 0; i < 8; i++) {
+    box(199 + 32 * i, 8, 18, 16, i < best ? '#ffffff' : '#434853');
+  }
+  for (let i = 0; i < 4; i++) {
+    const x = 465 + i * 42;
+    label('WASD'[i], x, 9, 2, cream);
+    arrow(x + 22, 16, -i, '#74d6ca');
+  }
+}
+
+function street() {
+  // Water, planks and the two mooring posts at the end of the pier.
+  box(0, 32, 640, 44, '#1ca89e');
+  for (let x = 0; x < 640; x += 48) {
+    box(x, 36, 18, 2, '#78e5ce');
+    box(x + 26, 40, 12, 2, '#53cbbc');
+  }
+  for (let x = 0; x < 640; x += 32) {
+    box(x, 45, 32, 31, '#92565a');
+    box(x + 1, 45, 30, 27, '#e8a679');
+    box(x + 1, 45, 30, 3, '#ffcf96');
+    box(x + 4, 67, 2, 2, '#b9725e');
+    box(x + 26, 67, 2, 2, '#b9725e');
+  }
+  for (let x = 80; x < 640; x += 80) arrow(x, 58, 0, '#8b5049');
+  for (const x of [14, 626]) {
+    box(x - 8, 42, 16, 24, '#643e48');
+    box(x - 10, 50, 20, 4, cream);
+    box(x - 10, 38, 20, 10, '#b76f55');
+    box(x - 8, 38, 16, 6, '#ffd69e');
+  }
+
+  for (let i = 0; i < 7; i++) {
+    const y = 336 - 40 * i;
+    box(0, y - 20, 640, 40, i % 2 ? '#374559' : '#324054');
+    const right = lanes[i].speed > 0;
+    for (const x of [22, 618]) arrow(x, y, right ? 1 : -1, '#647286');
+    if (i > 0) {
+      for (let x = 9; x < 640; x += 40) box(x, y + 19, 22, 2, '#7e8c98');
+    }
+  }
+  box(0, 77, 640, 2, '#e6cf9c');
+  box(0, 353, 640, 2, '#e6cf9c');
+
+  box(0, 356, 640, 44, '#9c5c54');
+  for (let i = 0; i < 3; i++) {
+    const y = 356 + 16 * i;
+    for (let x = -24 * (i % 2); x < 640; x += 48) {
+      box(x, y, 46, 14, i === 0 ? '#e69874' : '#d27c65');
+      box(x, y, 46, 2, i === 0 ? '#ffc893' : '#e99471');
+    }
+  }
+  for (const x of [5, 615]) {
+    box(x, 378, 20, 16, '#6f4145');
+    box(x + 2, 378, 16, 12, '#9a5450');
+    box(x - 2, 375, 24, 6, '#ffc38f');
+    box(x + 7, 362, 6, 13, '#216755');
+    box(x, 367, 6, 5, '#16836f');
+    box(x + 4, 371, 7, 5, '#16836f');
+    box(x + 10, 371, 7, 5, '#44bb87');
+    box(x + 15, 365, 6, 7, '#44bb87');
+  }
+}
+
+function vehicle(lane, x, y, colors) {
+  const [base, highlight, shade] = colors;
+  const half = lane.width / 2;
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(Math.sign(lane.speed), 1);
+  box(-half + 2, -10, lane.width - 4, 27, '#233043');
+  for (const wheel of [-half + 7, half - 17]) box(wheel, -16, 10, 32, ink);
+  box(-half, -11, lane.width, 22, ink);
+  box(-half + 3, -14, lane.width - 6, 28, ink);
+  box(-half + 2, -9, lane.width - 4, 18, base);
+  box(-half + 5, -12, lane.width - 10, 24, base);
+  box(-half + 5, -12, lane.width - 10, 3, highlight);
+  box(-half + 5, 9, lane.width - 10, 3, shade);
+  for (const light of [-9, 4]) {
+    box(half - 4, light, 4, 5, cream);
+    box(-half, light, 3, 5, '#fd583a');
+  }
+  const windshield = half - 18;
+  box(windshield, -10, 9, 20, ink);
+  box(windshield + 2, -8, 5, 16, '#29506c');
+  box(windshield + 2, -8, 5, 4, '#8ccbd2');
+  if (lane.body === 'van') {
+    box(-half + 2, -14, 46, 28, '#344054');
+    box(-half + 4, -12, 42, 24, '#efe1c9');
+    box(-half + 4, -12, 42, 3, cream);
+    // Fish emblem on the market vans.
+    box(-28, -5, 3, 10, base);
+    box(-25, -3, 4, 6, base);
+    box(-21, -5, 12, 10, base);
+    box(-9, -3, 3, 6, base);
+    box(-12, -2, 2, 2, ink);
+  } else if (lane.body === 'pickup') {
+    box(-half + 5, -10, 29, 20, ink);
+    for (let rib = -8; rib < 10; rib += 5) box(-half + 7, rib, 25, 3, shade);
+    box(3, -9, 3, 18, ink);
+  } else {
+    box(-half + 9, -10, 7, 20, ink);
+    box(-half + 11, -8, 3, 16, '#45718b');
+    box(-half + 16, -9, 20, 3, highlight);
+    box(-half + 16, 6, 20, 3, shade);
+  }
+  ctx.restore();
+}
+
+const pip = [
+  '.......##.##......',
+  '......#yy#y#......',
+  '.....##yyyy##.....',
+  '....#yhhyyyyy#....',
+  '...#yhyyyyyyyy#...',
+  '...#yy##yy##yy#...',
+  '...#yy##yy##yy#...',
+  '...#ypyyooyypy#...',
+  '...#yyyooooyyy#...',
+  '....#yyyyyyyy#....',
+  '.###.##gggg##.....',
+  '#rrr#rrrrrrrr#....',
+  '.##rr#ssssss##....',
+  '...#yy#yyyy#yy#...',
+  '...#yg#yyyy#gy#...',
+  '....##gggggg##....',
+  '.....#oo##oo#.....',
+  '.....########.....'
+];
+const feathers = {
+  '#': ink, y: gold, h: '#fff7a9', g: '#eda622', o: '#ff741b',
+  p: '#ff9c60', r: '#fd413e', s: '#ac263e'
+};
+
+function drawPip() {
+  const x = column * 40;
+  const y = 376 - row * 40;
+  box(x - 12, y + 13, 24, 5, '#15253666');
+  pip.forEach((line, dy) => {
+    for (let dx = 0; dx < line.length; dx++) {
+      if (line[dx] !== '.') box(x - 18 + 2 * dx, y - 18 + 2 * dy, 2, 2, feathers[line[dx]]);
+    }
+  });
+}
+
+function phase(lane) {
+  return Math.round(lane.start + tick * lane.speed);
+}
+
+function collision() {
+  const lane = lanes[row - 1];
+  if (!lane) return false;
+  const dx = column * 40 - phase(lane);
+  const distance = Math.abs(dx - Math.round(dx / lane.gap) * lane.gap);
+  return distance < lane.width / 2 + 11;
+}
+
+function render() {
+  street();
+  lanes.forEach((lane, i) => {
+    const offset = phase(lane);
+    const first = Math.ceil((-lane.width / 2 - offset) / lane.gap);
+    for (let n = first; offset + n * lane.gap < 640 + lane.width / 2; n++) {
+      const color = ((n + i) % paint.length + paint.length) % paint.length;
+      vehicle(lane, offset + n * lane.gap, 336 - i * 40, paint[color]);
+    }
+  });
+  drawPip();
+  statusBar();
+  if (best === 8) {
+    box(142, 182, 356, 76, ink);
+    box(146, 186, 348, 68, '#56dec1');
+    box(150, 190, 340, 60, '#14394c');
+    label('PIP MADE IT!', 178, 206, 4, cream);
+  }
+}
+
+function update() {
+  if (collision()) {
+    row = 0;
+    column = 8;
+  }
+  best = Math.max(best, row);
+  render();
+}
+
+window.addEventListener('keydown', event => {
+  if (event.repeat || best === 8) return;
+  switch (event.key.toLowerCase()) {
+    case 'w': row++; break;
+    case 's': row = Math.max(0, row - 1); break;
+    case 'a': column = Math.max(1, column - 1); break;
+    case 'd': column = Math.min(15, column + 1); break;
+    default: return;
+  }
+  event.preventDefault();
+  update();
+});
+
+function step() {
+  if (best === 8) return;
+  tick++;
+  update();
+  requestAnimationFrame(step);
+}
+
+render();
+requestAnimationFrame(step);
+</script>
+</body>
+</html>
