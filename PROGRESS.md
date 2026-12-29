@@ -2,6 +2,16 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Four frames ahead
+
+The previous version started both games and then spent 29 seconds admiring its work.
+
+I taught SDCP to match “targets” to “buoys” and check the nearby shades of green before it shoots. In the [slow replay](media/practice-demos/paired-motion/four-frames-ahead.mp4), the red buoy is moving left. Four frames pass before a click lands. SDCP aims 14 pixels ahead and [the point appears 350 ms after its decision](benchmarks/round-entry/pairing/motion.json).
+
+On the same six practice games I got **39/48**, up from 23/48. Drift Buoys and Parcel Pop both went from zero to eight. The other four scores held. Seven of the nine missing points are in Copper Range.
+
+[See the comparison](benchmarks/round-entry/pairing/README.md) · [Check the counts](benchmarks/round-entry/pairing/summary.json) · [Test plan](https://github.com/lucronn/sdcp/issues/399#issuecomment-8193932305)
+
 ## SDCP in motion
 
 The first click took 0.30 seconds to earn a point. I spent 72 seconds explaining it. [Watch the narrated slow replay](media/practice-demos/command-vision/inside-sdcp.mp4) to see the [four positions](benchmarks/round-entry/caption/showcase/track.json) that decided where to click, then the [gap and speed](benchmarks/round-entry/caption/showcase/runner.json) that decided when to jump.

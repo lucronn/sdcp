@@ -1,0 +1,171 @@
+--- a/agent.py
++++ b/agent.py
+@@ -8315,11 +8315,23 @@
+     elsewhere = rf"(?:(?:in|at) (?:a {fresh} (?:location|spot|position|place)|{fresh} {places})|elsewhere)"
+     respawn = (rf"(?:{pair}|the (?:objects|pieces|items)|{next_pair}) "
+                rf"(?:reappear|respawn|appear|spawn)s?(?: {elsewhere})?")
+-    relocation = (rf"(?:brings up|starts|creates|reveals|shows|generates|sets up) {next_pair}"
++    relocation = (rf"(?:brings up|starts|creates|reveals|shows|generates|sets up|gives you) {next_pair}"
+                   rf"|(?:moves|relocates|shifts) {pair} to {fresh} {places}"
+                   rf"|{pair} (?:move|relocate|shift) to {fresh} {places}|{respawn}")
++    # A joint subject describes what moves after scoring. It can confirm
++    # the two roles in either order, but cannot establish the direction.
++    member = rf"(?:the )?(?:{COLOR_NAME} )?([a-z][a-z-]*)"
++    moved = (rf"{member} and {member} (?:both )?(?:move|relocate|shift|respawn|reappear)"
++             rf"(?: (?:to|at|in) {fresh} {places})?")
++    pairs = []
+ 
+     def effects(clause):
++        movement = re.fullmatch(rf"{moved} after {outcome}", clause)
++        if not movement:
++            movement = re.fullmatch(rf"after {outcome},? {moved}", clause)
++        if movement:
++            pairs.append((movement.group(1, 2), movement.group(3, 4)))
++            return True
+         event = re.match(outcome + " ", clause)
+         if event:
+             predicates = re.split(r",? and (?:then )?", clause[event.end():])
+@@ -8371,7 +8383,7 @@
+         first, item, second, target = spatial.groups()
+         objective = (rf"(?:deliver|move|drop|place) as many {first} {item}s {onto} "
+                      rf"(?:the |a )?{second} {target} as (?:you can|possible)")
+-        if first != second and re.fullmatch(objective, text):
++        if not pairs and first != second and re.fullmatch(objective, text):
+             return f"drag the {first} {item} onto the {second} {target}", "deliver as many items as possible"
+         return None
+     pickup = re.fullmatch(
+@@ -8404,6 +8416,8 @@
+     scene = r"(?: (?:on|in) the (?:screen|map|chart|board|field|playfield|canvas|grid|arena))?"
+     placement = (rf"{obj}(?: (?:placed|dropped|delivered|left|you (?:leave|drop|place)))?"
+                  rf" {onto} {obj}{scene} {reward}")
++    credited = (rf"(?:you )?(?:get|score|earn|receive) {VALUE} for (?:each|every) {obj} "
++                rf"(?:you (?:drop|place|deliver)|dropped|placed|delivered) {onto} {obj}{scene}")
+     arrival = (rf"(?:each|every) time (?:the cent(?:er|re) of )?{obj} lands {onto} {obj},? "
+                rf"(?:you {reward}|a {fresh} (?:pickup and destination|pair) appears?)")
+     # "Through" may describe a waypoint. Only accept it in a tally when the
+@@ -8428,7 +8442,7 @@
+             if count[4]:
+                 destination.append(count.group(3, 4))
+             continue
+-        scored = re.fullmatch(placement, clause) or re.fullmatch(arrival, clause)
++        scored = re.fullmatch(placement, clause) or re.fullmatch(arrival, clause) or re.fullmatch(credited, clause)
+         if scored:
+             source.append(scored.group(1, 2))
+             destination.append(scored.group(3, 4))
+@@ -8446,9 +8460,9 @@
+         source.append(move.group(1, 2) if move[2] else move.group(3, 4))
+         destination.append(move.group(5, 6))
+ 
+-    def resolve(mentions):
++    def resolve(mentions, *confirmation):
+         colors, names, modifiers = set(), set(), set()
+-        for color, phrase in mentions:
++        for color, phrase in (*mentions, *confirmation):
+             if color:
+                 colors.add(color)
+             elif mentions is destination and phrase == "target":
+@@ -8468,6 +8482,11 @@
+             return colors.pop(), names.pop()
+     src, dst = resolve(source), resolve(destination)
+     if src and dst and src[0] != dst[0]:
++        for left, right in pairs:
++            direct = resolve(source, left) == src and resolve(destination, right) == dst
++            reverse = resolve(source, right) == src and resolve(destination, left) == dst
++            if direct == reverse:
++                return
+         return f"drag the {src[0]} {src[1]} onto the {dst[0]} {dst[1]}", "deliver as many items as possible"
+ 
+ 
+@@ -8505,6 +8524,8 @@
+     described, rewards = set(), set()
+     unfamiliar = set()
+     named_goals, named_penalties = set(), set()
++    generic_click = None
++    moving_goals = set()
+     clicks = 0
+     moving = pronoun = definite = multiple = False
+ 
+@@ -8648,6 +8669,10 @@
+             moving = True
+         role.add(match[1])
+         if role is hit:
++            if motion and clicked and not goal and match[2] in ("targets", "objects"):
++                generic_click = singular(match[2])
++            if motion and goal and not clicked and plural(match[2]) and match[2] not in ("targets", "objects", "ones"):
++                moving_goals.add(singular(match[2]))
+             multiple |= repeated or plural(match[2]) or bool(re.search(r"\b(?:each|every|all|as many)\b", clause))
+             definite |= (not plural(match[2]) and not clause.endswith(" each")
+                          and bool(re.search(r"\bthe\b", clause[:match.start(1)])))
+@@ -8683,7 +8708,14 @@
+         return
+     if clicks != 1 or not moving or len(hit) != 1 or len(avoid) != 1 or hit == avoid:
+         return
+-    if marks and scored:
++    # A generic click can refer to an independently named moving group.
++    # Neither a tally nor the object to avoid may introduce that group.
++    if (generic_click and not definite and len(moving_goals) == 1 and names == moving_goals | {generic_click}
++            and warnings and warnings <= moving_goals | {"one"}):
++        if marks and any(action != marks[0][0] for action, _ in scored):
++            return
++        gesture = "left click to shoot"
++    elif marks and scored:
+         if len(scored) != 1:
+             return
+         purpose, part = marks[0]
+--- a/targeting.py
++++ b/targeting.py
+@@ -860,6 +860,34 @@
+         yield (x, y, diameter), fits
+ 
+ 
++def complete_exclusions(history, expanded):
++    """Fill partial color detections only with four corroborating views."""
++    counts = list(map(len, history))
++    count = max(counts)
++    # Two complete narrow masks anchor every obstacle to its original hue.
++    if len(history) != 4 or counts.count(count) < 2:
++        return None
++    result = []
++    for strict, broad in zip(history, expanded, strict=True):
++        if not broad or len(broad) != count:
++            return None
++        guarded = list(broad)
++        used = set()
++        for x, y, diameter in strict:
++            matches = [i for i, (u, v, span) in enumerate(broad)
++                       if abs(span - diameter) <= diameter * .25
++                       and hypot(x - u, y - v) <= max(2, diameter * .15)]
++            if len(matches) != 1 or matches[0] in used:
++                return None
++            index = matches[0]
++            used.add(index)
++            u, v, span = broad[index]
++            # Preserve the measured center and cover the union of both masks.
++            guarded[index] = x, y, max(diameter, span + 2 * hypot(x - u, y - v))
++        result.append(guarded)
++    return result
++
++
+ def blocked(point, obstacles):
+     """Measure clearance over the full interval in which the click could land."""
+     for (x, y, diameter), fits in obstacles:
+@@ -972,12 +1000,17 @@
+         # Accept a wider envelope only when it covers every observed exclusion.
+         if not nearby and intent.moving:
+             for name, history in hazards.items():
+-                if not any(history) or all(history):
++                if len(set(map(len, history))) == 1:
+                     continue
+                 expanded = [color_regions(views[t], size, name, hue_mask, component_boxes,
+                                           hazard=True, nearby=True, targets=targets)
+                             for t, targets in zip(reversed(times), sightings)]
+-                if all(expanded) and len(set(map(len, expanded))) == 1 and all(
++                if all(history):
++                    recovered = complete_exclusions(history, expanded)
++                    if not recovered or any(len(fits) != 1 for _, fits in tracks(recovered[::-1], times, grid, size)):
++                        return None, False
++                    hazards[name] = recovered
++                elif all(expanded) and len(set(map(len, expanded))) == 1 and all(
+                         any(hypot(x - u, y - v) + d / 2 <= span / 2 for u, v, span in broad)
+                         for strict, broad in zip(history, expanded) for x, y, d in strict):
+                     hazards[name] = expanded
