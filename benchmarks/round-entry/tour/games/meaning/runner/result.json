@@ -1,0 +1,125 @@
+{
+  "registration": "cd45f7cd404443637532b219339be9ab33db5b6f96b4ee3fd4f6512c3fbbde60",
+  "group": "meaning",
+  "game": "runner",
+  "title": "Frostbound",
+  "players": {
+    "ranked": {
+      "camera": "ranked",
+      "active": 1,
+      "entry_frame": 9,
+      "first_point_frame": null,
+      "score": 0,
+      "calls": {
+        "press_key": 1,
+        "skip": 148
+      },
+      "ordered_requests": "518fb80d79775802feea5bf2622d0b04407fdc80e4f6481fb2b65c28c1c0cfb0"
+    },
+    "r19": {
+      "camera": "reference",
+      "active": 1,
+      "entry_frame": 9,
+      "first_point_frame": null,
+      "score": 0,
+      "calls": {
+        "press_key": 1,
+        "skip": 148
+      },
+      "ordered_requests": "efde0b9177a04c5150a77d42c05749d0d43fa7790037a8a75b71e9467d9be190"
+    },
+    "r24": {
+      "camera": "reference",
+      "active": 1,
+      "entry_frame": 9,
+      "first_point_frame": null,
+      "score": 0,
+      "calls": {
+        "press_key": 1,
+        "skip": 148
+      },
+      "ordered_requests": "efde0b9177a04c5150a77d42c05749d0d43fa7790037a8a75b71e9467d9be190"
+    }
+  },
+  "comparisons": {
+    "ranked-r19": {
+      "first_change": null,
+      "common_pictures": 596
+    },
+    "ranked-r24": {
+      "first_change": null,
+      "common_pictures": 596
+    },
+    "r19-r24": {
+      "first_change": null,
+      "common_pictures": 596
+    }
+  },
+  "attempts": {
+    "r19": [
+      {
+        "camera": "trial",
+        "requests": "7a9cba6ce6bf57a027e8b4e03f2722fd3d3de0551d7867b0ca8dbb71ed644e78",
+        "turns": 6,
+        "change": {
+          "frame": 24,
+          "expected": [
+            "sequence",
+            {
+              "steps": [
+                {
+                  "duration_frames": 2,
+                  "keys": []
+                },
+                {
+                  "duration_frames": 8,
+                  "keys": [
+                    "Space"
+                  ]
+                },
+                {
+                  "duration_frames": 0,
+                  "keys": []
+                }
+              ]
+            }
+          ],
+          "actual": [
+            "skip",
+            {}
+          ]
+        },
+        "timing": {
+          "max_ms": 37.365,
+          "total_ms": 77.3,
+          "at_least_200_ms": 0
+        }
+      },
+      {
+        "camera": "reference",
+        "requests": "efde0b9177a04c5150a77d42c05749d0d43fa7790037a8a75b71e9467d9be190",
+        "turns": 149,
+        "change": null,
+        "timing": {
+          "max_ms": 18.459,
+          "total_ms": 1526.123,
+          "at_least_200_ms": 0
+        }
+      }
+    ],
+    "r24": [
+      {
+        "camera": "reference",
+        "requests": "efde0b9177a04c5150a77d42c05749d0d43fa7790037a8a75b71e9467d9be190",
+        "turns": 149,
+        "change": null,
+        "timing": {
+          "max_ms": 38.096,
+          "total_ms": 1453.397,
+          "at_least_200_ms": 0
+        }
+      }
+    ]
+  },
+  "added": {}
+}

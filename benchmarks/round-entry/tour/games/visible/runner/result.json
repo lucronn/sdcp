@@ -1,0 +1,265 @@
+{
+  "registration": "cd45f7cd404443637532b219339be9ab33db5b6f96b4ee3fd4f6512c3fbbde60",
+  "group": "visible",
+  "game": "runner",
+  "title": "Dune Courier",
+  "players": {
+    "ranked": {
+      "camera": "ranked",
+      "active": 0,
+      "entry_frame": null,
+      "first_point_frame": null,
+      "score": 0,
+      "calls": {
+        "skip": 149
+      },
+      "ordered_requests": "669832dddd42a701704a9b8cc8bb816c0a9978f24ee082611411d44779bb64ac"
+    },
+    "r19": {
+      "camera": "r19",
+      "active": 4,
+      "entry_frame": 9,
+      "first_point_frame": 53,
+      "score": 2,
+      "calls": {
+        "press_key": 1,
+        "skip": 145,
+        "sequence": 3
+      },
+      "ordered_requests": "2a70c2dcb007dc46efa9171195e1f72f808ee8bd847debcb6f9e10d47f4ca368"
+    },
+    "r24": {
+      "camera": "r19",
+      "active": 4,
+      "entry_frame": 9,
+      "first_point_frame": 53,
+      "score": 2,
+      "calls": {
+        "press_key": 1,
+        "skip": 145,
+        "sequence": 3
+      },
+      "ordered_requests": "2a70c2dcb007dc46efa9171195e1f72f808ee8bd847debcb6f9e10d47f4ca368"
+    }
+  },
+  "comparisons": {
+    "ranked-r19": {
+      "first_change": 4,
+      "common_pictures": 4
+    },
+    "ranked-r24": {
+      "first_change": 4,
+      "common_pictures": 4
+    },
+    "r19-r24": {
+      "first_change": null,
+      "common_pictures": 596
+    }
+  },
+  "attempts": {
+    "r19": [
+      {
+        "camera": "trial",
+        "requests": "55b7830714e88fed4251cda09a225f5edfe6901f8e07ab7a57844f76de44bc84",
+        "turns": 7,
+        "change": {
+          "frame": 28,
+          "expected": [
+            "sequence",
+            {
+              "steps": [
+                {
+                  "duration_frames": 3,
+                  "keys": []
+                },
+                {
+                  "duration_frames": 8,
+                  "keys": [
+                    "Space"
+                  ]
+                },
+                {
+                  "duration_frames": 0,
+                  "keys": []
+                }
+              ]
+            }
+          ],
+          "actual": [
+            "sequence",
+            {
+              "steps": [
+                {
+                  "duration_frames": 3,
+                  "keys": []
+                },
+                {
+                  "duration_frames": 2,
+                  "keys": [
+                    "Space"
+                  ]
+                },
+                {
+                  "duration_frames": 0,
+                  "keys": []
+                }
+              ]
+            }
+          ]
+        },
+        "timing": {
+          "max_ms": 23.71,
+          "total_ms": 44.352,
+          "at_least_200_ms": 0
+        }
+      },
+      {
+        "camera": "reference",
+        "requests": "584904382d00d3a390ab3a3fc141eef9b1efa4ed33a28513c89aa250cd33d965",
+        "turns": 1,
+        "change": {
+          "frame": 4,
+          "expected": [
+            "skip",
+            {}
+          ],
+          "actual": [
+            "press_key",
+            {
+              "key": "Space"
+            }
+          ]
+        },
+        "timing": {
+          "max_ms": 22.272,
+          "total_ms": 22.272,
+          "at_least_200_ms": 0
+        }
+      },
+      {
+        "camera": "ranked",
+        "requests": "584904382d00d3a390ab3a3fc141eef9b1efa4ed33a28513c89aa250cd33d965",
+        "turns": 1,
+        "change": {
+          "frame": 4,
+          "expected": [
+            "skip",
+            {}
+          ],
+          "actual": [
+            "press_key",
+            {
+              "key": "Space"
+            }
+          ]
+        },
+        "timing": {
+          "max_ms": 21.174,
+          "total_ms": 21.174,
+          "at_least_200_ms": 0
+        }
+      },
+      {
+        "camera": "r19",
+        "requests": "2a70c2dcb007dc46efa9171195e1f72f808ee8bd847debcb6f9e10d47f4ca368",
+        "turns": 149,
+        "change": null,
+        "timing": {
+          "max_ms": 27.328,
+          "total_ms": 405.814,
+          "at_least_200_ms": 0
+        }
+      }
+    ],
+    "r24": [
+      {
+        "camera": "r19",
+        "requests": "2a70c2dcb007dc46efa9171195e1f72f808ee8bd847debcb6f9e10d47f4ca368",
+        "turns": 149,
+        "change": null,
+        "timing": {
+          "max_ms": 22.526,
+          "total_ms": 333.576,
+          "at_least_200_ms": 0
+        }
+      }
+    ]
+  },
+  "added": {
+    "r19": {
+      "sha256": "7ec4e10c72d1814ad5678170a06fc5654bbde153903fb1b3395e9169cd1baba0",
+      "archive_bytes": 44092,
+      "standalone_bytes": 5975728,
+      "reused": 589,
+      "added": 0,
+      "metadata_files": 6,
+      "evidence": {
+        "practice.json": "426c173a3f1ad59e708aeff7437072ac3a60e37d563176c57103fe0e0be33d22",
+        "gga_run_details.json": "23b46a2f8a8c908b88dfb20e6703a405373a7d3d216de620d619651231dd218a",
+        "submission.parquet": "eaa5fab177493093cf597085160cdc0cc02ec272aabc8ff54e93c0a63e301a48",
+        "turns.jsonl": "2cf2be34719b48b1536da4d880694d0953a8f8abfd475ca76470df43433c2a60",
+        "pictures.json": "16b9e643768380188df01e1f485958b0b6184ad8aed89d9381364beb2439ee08",
+        "camera-requests.jsonl": "711292aea30b17d1cc48fd4c5fc94b5acaea96c7fec9aa028a5cfd486007626f"
+      },
+      "events": [
+        {
+          "frame": 53,
+          "score": 1,
+          "request": 28,
+          "receipt": 32,
+          "effect": 35,
+          "tool": "sequence",
+          "params": {
+            "steps": [
+              {
+                "keys": [],
+                "duration_frames": 3
+              },
+              {
+                "keys": [
+                  "Space"
+                ],
+                "duration_frames": 2
+              },
+              {
+                "keys": [],
+                "duration_frames": 0
+              }
+            ]
+          }
+        },
+        {
+          "frame": 250,
+          "score": 2,
+          "request": 228,
+          "receipt": 232,
+          "effect": 234,
+          "tool": "sequence",
+          "params": {
+            "steps": [
+              {
+                "keys": [],
+                "duration_frames": 2
+              },
+              {
+                "keys": [
+                  "Space"
+                ],
+                "duration_frames": 2
+              },
+              {
+                "keys": [],
+                "duration_frames": 0
+              }
+            ]
+          }
+        }
+      ],
+      "relay_ms": {
+        "median": 3.341,
+        "p95": 9.098,
+        "maximum": 48.239
+      }
+    }
+  }
+}

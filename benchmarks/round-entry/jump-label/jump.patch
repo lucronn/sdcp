@@ -1,0 +1,152 @@
+--- a/agent.py
++++ b/agent.py
+@@ -9629,8 +9629,8 @@
+     return bool(keys)
+
+
+-def jump_hint(image, key):
+-    """Find a compact key and action legend, independent of the key's position."""
++def key_strip(image, key):
++    """Normalize the line through a recognized key, retaining the original ink."""
+     gray = image.resize((896, round(896 * image.height / image.width)), Image.Resampling.BILINEAR).convert("L")
+     left, top, right, bottom = (round(f * n) for f, n in zip(key, gray.size * 2))
+     height = bottom - top
+@@ -9639,6 +9639,25 @@
+     mask = strip.point(threshold(level))
+     if mask.histogram()[255] > strip.width * strip.height / 2:
+         mask = ImageChops.invert(mask)
++    return strip, mask, left, right, height
++
++
++def jump_word(strip, box):
++    l, t, r, b = box
++    patch = strip.crop((l - 3, t - 3, r + 3, b + 3))
++    _, _, _, samples = print_match(patch, label_shapes("jump")[1], 4)
++    if not samples:
++        return None
++    score, word = min((label_error(samples, label_shapes(w)[1]), w) for w in ("jump", "hop", "leap"))
++    if score < .34 and all(score + .05 < label_error(samples, label_shapes(w)[1])
++                           for w in ("play", "start", "begin", "press", "wait")):
++        return word
++    return None
++
++
++def jump_hint(image, key):
++    """Find a compact key and action legend, independent of the key's position."""
++    strip, mask, left, right, height = key_strip(image, key)
+     # Extra words can describe a condition or a start command. Do not act on them.
+     words = set()
+     for l, t, r, b in key_word_boxes(mask):
+@@ -9651,13 +9670,57 @@
+     l, t, r, b = words.pop()
+     if max(l - right, left - r) > 8 * height:
+         return False
++    return jump_word(strip, (l, t, r, b)) is not None
++
++
++def repeated_key(mask, boxes, left, right, height):
++    """Check for a second print of this key using the same font on this line."""
++    shape = label_shape(mask.crop((left, height, right, 2 * height)))
++    template = [(shape, (right - left) / height)]
++    for l, t, r, b in boxes:
++        if r > left or max(abs(t - height), abs(b - 2 * height), abs(r - l - (right - left))) > height / 4:
++            continue
++        # Use one baseline so a faint top row cannot stretch just one copy.
++        reading = label_shape(mask.crop((l, height, r, 2 * height))), (r - l) / height
++        if label_error([reading], template) < .20:
++            return True
++    return False
++
++
++def jump_suffix(image, key, *, standalone):
++    """Read the two words after a key in a phrase like 'Space to jump'."""
++    strip, mask, left, right, height = key_strip(image, key)
++    boxes = sorted((l, t, r, b) for l, t, r, b in component_boxes(mask, join_letters=True)
++                   if height <= (t + b) / 2 <= 2 * height and b - t >= height / 2)
++    # The reminder must be its own phrase. A separated status display is fine.
++    if standalone:
++        if any(0 <= left - r < 2 * height for _, _, r, _ in boxes):
++            return None
++    elif not repeated_key(mask, boxes, left, right, height):
++        return None
++    after = [box for box in boxes if box[0] >= right]
++    if len(after) < 2 or (len(after) > 2 and after[2][0] - after[1][2] < 2 * height):
++        return None
++    l, t, r, b = after[0]
++    if max(l - right, after[1][0] - r) > height:
++        return None
+     patch = strip.crop((l - 3, t - 3, r + 3, b + 3))
+-    _, _, _, samples = print_match(patch, label_shapes("jump")[1], 4)
+-    if not samples:
++    score, _, _, samples = print_match(patch, label_shapes("to")[1], 2)
++    if score >= .30 or any(label_error(samples, label_shapes(w)[1]) <= score + .05
++                           for w in ("no", "not", "if", "or", "do")):
++        return None
++    return jump_word(strip, after[1])
++
++
++def same_jump_hint(jpeg, image, key, current, action):
++    """Require the same standalone instruction at both ends of the moving strip."""
++    prompts = key_prompt(jpeg, key, positions=True)
++    if not prompts or len(prompts) != 1:
+         return False
+-    action = min(label_error(samples, label_shapes(w)[1]) for w in ("jump", "hop", "leap"))
+-    return action < .34 and all(action + .05 < label_error(samples, label_shapes(w)[1])
+-                                for w in ("play", "start", "begin", "press", "wait"))
++    previous, = prompts
++    tolerance = (current[3] - current[1]) / 4
++    return (all(abs(a - b) <= tolerance for a, b in zip(previous, current))
++            and jump_suffix(image, previous, standalone=True) == action)
+
+
+ class RoundEntry:
+@@ -9668,6 +9731,7 @@
+         self.legend = frozenset()
+         self.footer = None
+         self.jump_label = False
++        self.repeated_jump = None
+         self.actor = None
+         self.board = board
+         self.preview = False
+@@ -9722,18 +9786,25 @@
+                             return skip
+                         if prompts and prompts != self.legend:
+                             # A lone start key can move to a separate jump legend.
+-                            if not self.footer or len(prompts) != 1:
++                            if not (self.footer or self.repeated_jump) or len(prompts) != 1:
+                                 return skip
+                             current, = prompts
+                             left, top, right, _ = current
+                             if top < .8:
+                                 return skip
+-                            if right >= self.footer[0] and left <= self.footer[2]:
++                            if self.repeated_jump:
++                                if jump_suffix(image, current, standalone=True) != self.repeated_jump:
++                                    return skip
++                            elif right >= self.footer[0] and left <= self.footer[2]:
+                                 # A key can stay in place when its neighboring text changes.
+                                 if self.jump_label or not jump_hint(image, current):
+                                     return skip
+-                            with Image.open(BytesIO(obs.frames[-obs.info["grid_frames"]][1])) as prior:
++                            earlier = obs.frames[-obs.info["grid_frames"]][1]
++                            with Image.open(BytesIO(earlier)) as prior:
+                                 if not round_scene_changed(round_scene(prior), scene):
++                                    return skip
++                                if self.repeated_jump and not same_jump_hint(
++                                        earlier, prior, value, current, self.repeated_jump):
+                                     return skip
+                     if tool == "click" and opening_point(obs, game_thumbnail(obs.image, 256), value):
+                         return skip
+@@ -9762,7 +9833,11 @@
+                         # A persistent jump legend can duplicate the start key.
+                         # Require a separate prompt in the playfield to disappear.
+                         footer = frozenset(box for box in prompts if box[1] >= .8)
+-                        if len(footer) == 1:
++                        if footer == prompts and len(footer) <= 2:
++                            # A softened copy of the first key may have missed
++                            # recognition. Compare it with the final key directly.
++                            self.repeated_jump = jump_suffix(image, max(footer), standalone=False)
++                        if len(footer) == 1 and not self.repeated_jump:
+                             self.footer, = footer
+                             self.jump_label = jump_hint(image, self.footer)
+                             # Tiny scenery can resemble a key. Require a comparable

@@ -1,0 +1,139 @@
+{
+  "registration": "cd45f7cd404443637532b219339be9ab33db5b6f96b4ee3fd4f6512c3fbbde60",
+  "group": "pairing",
+  "game": "drag",
+  "title": "Parcel Pop",
+  "players": {
+    "ranked": {
+      "camera": "ranked",
+      "active": 0,
+      "entry_frame": null,
+      "first_point_frame": null,
+      "score": 0,
+      "calls": {
+        "skip": 149
+      },
+      "ordered_requests": "cfe9153db219e4f067a6d299cbcc772ee4335ef9f703aec93bb83b5b84330f05"
+    },
+    "r19": {
+      "camera": "reference",
+      "active": 1,
+      "entry_frame": 9,
+      "first_point_frame": null,
+      "score": 0,
+      "calls": {
+        "press_key": 1,
+        "skip": 148
+      },
+      "ordered_requests": "af41e0b6e7716bb4bd0a0402082b61224c95c81e90b4b1390bbe33f74f37b203"
+    },
+    "r24": {
+      "camera": "trial",
+      "active": 23,
+      "entry_frame": 9,
+      "first_point_frame": 35,
+      "score": 8,
+      "calls": {
+        "press_key": 1,
+        "skip": 126,
+        "drag": 22
+      },
+      "ordered_requests": "cd822089a4940b6628466c3fdc340f5b6efe6c29efb3c898c378997a550fe24b"
+    }
+  },
+  "comparisons": {
+    "ranked-r19": {
+      "first_change": 4,
+      "common_pictures": 4
+    },
+    "ranked-r24": {
+      "first_change": 4,
+      "common_pictures": 4
+    },
+    "r19-r24": {
+      "first_change": 12,
+      "common_pictures": 12
+    }
+  },
+  "attempts": {
+    "r19": [
+      {
+        "camera": "trial",
+        "requests": "cc53bc13ae1c612a2355be7d49b119e1f29f19808760790164cc846d86bf5e1b",
+        "turns": 3,
+        "change": {
+          "frame": 12,
+          "expected": [
+            "drag",
+            {
+              "x": 158,
+              "y": 238,
+              "y2": 193,
+              "x2": 464
+            }
+          ],
+          "actual": [
+            "skip",
+            {}
+          ]
+        },
+        "timing": {
+          "max_ms": 19.614,
+          "total_ms": 22.173,
+          "at_least_200_ms": 0
+        }
+      },
+      {
+        "camera": "reference",
+        "requests": "af41e0b6e7716bb4bd0a0402082b61224c95c81e90b4b1390bbe33f74f37b203",
+        "turns": 149,
+        "change": null,
+        "timing": {
+          "max_ms": 14.483,
+          "total_ms": 257.773,
+          "at_least_200_ms": 0
+        }
+      }
+    ],
+    "r24": [
+      {
+        "camera": "reference",
+        "requests": "e0a4ede734d3255d3e9013cf88583a8cd83201797147322dbeb336271e21f121",
+        "turns": 3,
+        "change": {
+          "frame": 12,
+          "expected": [
+            "skip",
+            {}
+          ],
+          "actual": [
+            "drag",
+            {
+              "x": 158,
+              "y": 238,
+              "x2": 464,
+              "y2": 193
+            }
+          ]
+        },
+        "timing": {
+          "max_ms": 28.187,
+          "total_ms": 47.495,
+          "at_least_200_ms": 0
+        }
+      },
+      {
+        "camera": "trial",
+        "requests": "cd822089a4940b6628466c3fdc340f5b6efe6c29efb3c898c378997a550fe24b",
+        "turns": 149,
+        "change": null,
+        "timing": {
+          "max_ms": 25.205,
+          "total_ms": 431.308,
+          "at_least_200_ms": 0
+        }
+      }
+    ]
+  },
+  "added": {}
+}

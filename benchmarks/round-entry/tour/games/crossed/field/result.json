@@ -1,0 +1,181 @@
+{
+  "registration": "cd45f7cd404443637532b219339be9ab33db5b6f96b4ee3fd4f6512c3fbbde60",
+  "group": "crossed",
+  "game": "field",
+  "title": "Sonar Shelf",
+  "players": {
+    "ranked": {
+      "camera": "ranked",
+      "active": 1,
+      "entry_frame": null,
+      "first_point_frame": null,
+      "score": 0,
+      "calls": {
+        "skip": 148,
+        "click": 1
+      },
+      "ordered_requests": "057bde356f15ace37a34590b61ca9f967fc20c27398ac003265765b9360ffe59"
+    },
+    "r19": {
+      "camera": "r19",
+      "active": 1,
+      "entry_frame": 9,
+      "first_point_frame": null,
+      "score": 0,
+      "calls": {
+        "press_key": 1,
+        "skip": 148
+      },
+      "ordered_requests": "a39306d5036c28749504491e956793afe738efa0e03f0fd109168ef9cdcbef8c"
+    },
+    "r24": {
+      "camera": "r19",
+      "active": 1,
+      "entry_frame": 9,
+      "first_point_frame": null,
+      "score": 0,
+      "calls": {
+        "press_key": 1,
+        "skip": 148
+      },
+      "ordered_requests": "a39306d5036c28749504491e956793afe738efa0e03f0fd109168ef9cdcbef8c"
+    }
+  },
+  "comparisons": {
+    "ranked-r19": {
+      "first_change": 4,
+      "common_pictures": 4
+    },
+    "ranked-r24": {
+      "first_change": 4,
+      "common_pictures": 4
+    },
+    "r19-r24": {
+      "first_change": null,
+      "common_pictures": 596
+    }
+  },
+  "attempts": {
+    "r19": [
+      {
+        "camera": "trial",
+        "requests": "f2985356463e7ef6f3e74bb07c7c8e39550cbad5054f82d87108fd5473989fe8",
+        "turns": 4,
+        "change": {
+          "frame": 16,
+          "expected": [
+            "click",
+            {
+              "y": 77,
+              "x": 235
+            }
+          ],
+          "actual": [
+            "skip",
+            {}
+          ]
+        },
+        "timing": {
+          "max_ms": 16.363,
+          "total_ms": 25.946,
+          "at_least_200_ms": 0
+        }
+      },
+      {
+        "camera": "reference",
+        "requests": "f664534114df4985487f349c2e91e05b545bf39ea568180ecfd029b6d7368d09",
+        "turns": 4,
+        "change": {
+          "frame": 16,
+          "expected": [
+            "click",
+            {
+              "y": 77,
+              "x": 235
+            }
+          ],
+          "actual": [
+            "skip",
+            {}
+          ]
+        },
+        "timing": {
+          "max_ms": 15.806,
+          "total_ms": 25.551,
+          "at_least_200_ms": 0
+        }
+      },
+      {
+        "camera": "ranked",
+        "requests": "9df8dc61cf2f4d99d8c753204447cd59d615233c959d26320e7841ebfbb1acf8",
+        "turns": 1,
+        "change": {
+          "frame": 4,
+          "expected": [
+            "skip",
+            {}
+          ],
+          "actual": [
+            "press_key",
+            {
+              "key": "Enter"
+            }
+          ]
+        },
+        "timing": {
+          "max_ms": 18.394,
+          "total_ms": 18.394,
+          "at_least_200_ms": 0
+        }
+      },
+      {
+        "camera": "r19",
+        "requests": "a39306d5036c28749504491e956793afe738efa0e03f0fd109168ef9cdcbef8c",
+        "turns": 149,
+        "change": null,
+        "timing": {
+          "max_ms": 20.279,
+          "total_ms": 662.607,
+          "at_least_200_ms": 0
+        }
+      }
+    ],
+    "r24": [
+      {
+        "camera": "r19",
+        "requests": "a39306d5036c28749504491e956793afe738efa0e03f0fd109168ef9cdcbef8c",
+        "turns": 149,
+        "change": null,
+        "timing": {
+          "max_ms": 16.825,
+          "total_ms": 650.006,
+          "at_least_200_ms": 0
+        }
+      }
+    ]
+  },
+  "added": {
+    "r19": {
+      "sha256": "8c031cd540b5ea3897d41bdf90d4d6edf48f69e6913f0546c789dbec579ee073",
+      "archive_bytes": 743944,
+      "standalone_bytes": 774508,
+      "reused": 15,
+      "added": 574,
+      "metadata_files": 6,
+      "evidence": {
+        "practice.json": "28c806d71cc2c182c5118f69bc4804f0ae4f6545ff8cab4a55df4164fad85c96",
+        "gga_run_details.json": "6ec3ec7a9920b990aa6576c4703e071795991102667aa87a2e32ae155a2796fe",
+        "submission.parquet": "2dbb57aef99e3cf67853f9dd820dbca47fdacc834fbd5b0b3d7e9f98e08c163d",
+        "turns.jsonl": "81f14154593a11ffa4c20ac63f15e549a378ba9a3dd87deb162f6ccf7344ad78",
+        "pictures.json": "27a935cebd3db353fda9b5e3e615ea98bfc87578e5261308989b08b61a210bf2",
+        "camera-requests.jsonl": "8db1c2b33d7e4edbe20c3be1aa14d4126ee80351e71d3b388bd3fd2dd00cf543"
+      },
+      "events": [],
+      "relay_ms": {
+        "median": 5.188,
+        "p95": 9.196,
+        "maximum": 42.294
+      }
+    }
+  }
+}

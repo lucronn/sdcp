@@ -1,0 +1,197 @@
+{
+  "registration": "cd45f7cd404443637532b219339be9ab33db5b6f96b4ee3fd4f6512c3fbbde60",
+  "group": "followup",
+  "game": "field",
+  "title": "Slate Hollow",
+  "players": {
+    "ranked": {
+      "camera": "ranked",
+      "active": 0,
+      "entry_frame": null,
+      "first_point_frame": null,
+      "score": 0,
+      "calls": {
+        "skip": 149
+      },
+      "ordered_requests": "c673a9350f0d0edcd42d185ab506387cb2c77c342188e8658ae215e15e79c4fb"
+    },
+    "r19": {
+      "camera": "r19",
+      "active": 2,
+      "entry_frame": 8,
+      "first_point_frame": 22,
+      "score": 1,
+      "calls": {
+        "press_key": 1,
+        "skip": 147,
+        "click": 1
+      },
+      "ordered_requests": "0be89336fbe82179a7a65fe5f4f677e2a02511e3554b1047206dad29a6c1a3e6"
+    },
+    "r24": {
+      "camera": "r19",
+      "active": 2,
+      "entry_frame": 8,
+      "first_point_frame": 22,
+      "score": 1,
+      "calls": {
+        "press_key": 1,
+        "skip": 147,
+        "click": 1
+      },
+      "ordered_requests": "0be89336fbe82179a7a65fe5f4f677e2a02511e3554b1047206dad29a6c1a3e6"
+    }
+  },
+  "comparisons": {
+    "ranked-r19": {
+      "first_change": 4,
+      "common_pictures": 4
+    },
+    "ranked-r24": {
+      "first_change": 4,
+      "common_pictures": 4
+    },
+    "r19-r24": {
+      "first_change": null,
+      "common_pictures": 596
+    }
+  },
+  "attempts": {
+    "r19": [
+      {
+        "camera": "trial",
+        "requests": "2e0e3a3c29130bfd7f63c5352ad0a7466e759314a201528865372e2d658912d7",
+        "turns": 4,
+        "change": {
+          "frame": 16,
+          "expected": [
+            "click",
+            {
+              "x": 45,
+              "y": 77
+            }
+          ],
+          "actual": [
+            "click",
+            {
+              "x": 44,
+              "y": 76
+            }
+          ]
+        },
+        "timing": {
+          "max_ms": 24.702,
+          "total_ms": 54.889,
+          "at_least_200_ms": 0
+        }
+      },
+      {
+        "camera": "reference",
+        "requests": "a7743036cf5c8b1ffcf29cae29650b8a58e130d957d597e41bc415416e325e07",
+        "turns": 1,
+        "change": {
+          "frame": 4,
+          "expected": [
+            "skip",
+            {}
+          ],
+          "actual": [
+            "press_key",
+            {
+              "key": "Enter"
+            }
+          ]
+        },
+        "timing": {
+          "max_ms": 32.14,
+          "total_ms": 32.14,
+          "at_least_200_ms": 0
+        }
+      },
+      {
+        "camera": "ranked",
+        "requests": "a7743036cf5c8b1ffcf29cae29650b8a58e130d957d597e41bc415416e325e07",
+        "turns": 1,
+        "change": {
+          "frame": 4,
+          "expected": [
+            "skip",
+            {}
+          ],
+          "actual": [
+            "press_key",
+            {
+              "key": "Enter"
+            }
+          ]
+        },
+        "timing": {
+          "max_ms": 30.523,
+          "total_ms": 30.523,
+          "at_least_200_ms": 0
+        }
+      },
+      {
+        "camera": "r19",
+        "requests": "0be89336fbe82179a7a65fe5f4f677e2a02511e3554b1047206dad29a6c1a3e6",
+        "turns": 149,
+        "change": null,
+        "timing": {
+          "max_ms": 34.613,
+          "total_ms": 182.115,
+          "at_least_200_ms": 0
+        }
+      }
+    ],
+    "r24": [
+      {
+        "camera": "r19",
+        "requests": "0be89336fbe82179a7a65fe5f4f677e2a02511e3554b1047206dad29a6c1a3e6",
+        "turns": 149,
+        "change": null,
+        "timing": {
+          "max_ms": 38.97,
+          "total_ms": 243.065,
+          "at_least_200_ms": 0
+        }
+      }
+    ]
+  },
+  "added": {
+    "r19": {
+      "sha256": "bcc605f90e6bb6171306cd724b038981d9a12f5ace7ec75f4167c5ec1356cf05",
+      "archive_bytes": 16764,
+      "standalone_bytes": 87348,
+      "reused": 3,
+      "added": 0,
+      "metadata_files": 6,
+      "evidence": {
+        "practice.json": "60746a211b0fb644edbefc7c4cb10d7426ed6325d683ae8155446dfccf577895",
+        "gga_run_details.json": "07c2050502d3a5bac09b249860d6e9974d3f91b9cc028b555efb320d1f2f273e",
+        "submission.parquet": "2dbb57aef99e3cf67853f9dd820dbca47fdacc834fbd5b0b3d7e9f98e08c163d",
+        "turns.jsonl": "b624b484cb48e3848d8fb77a420c9d85799b8a1b6fedf0601ae56784c9b853d8",
+        "pictures.json": "07df4ada8f70219a70d2b5932cfd170b976ebb242f58315525f04365ff6177e7",
+        "camera-requests.jsonl": "47e5b0982f756f9d730fed7f3a49ad4988d45d0d7c15c3c177a23196c0fe6f3d"
+      },
+      "events": [
+        {
+          "frame": 22,
+          "score": 1,
+          "request": 16,
+          "receipt": 20,
+          "effect": 20,
+          "tool": "click",
+          "params": {
+            "y": 76,
+            "x": 44
+          }
+        }
+      ],
+      "relay_ms": {
+        "median": 2.486,
+        "p95": 4.616,
+        "maximum": 49.588
+      }
+    }
+  }
+}

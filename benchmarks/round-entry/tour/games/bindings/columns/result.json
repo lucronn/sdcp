@@ -1,0 +1,261 @@
+{
+  "registration": "cd45f7cd404443637532b219339be9ab33db5b6f96b4ee3fd4f6512c3fbbde60",
+  "group": "bindings",
+  "game": "columns",
+  "title": "Kiln Four",
+  "players": {
+    "ranked": {
+      "camera": "ranked",
+      "active": 1,
+      "entry_frame": null,
+      "first_point_frame": null,
+      "score": 0,
+      "calls": {
+        "click": 1,
+        "skip": 148
+      },
+      "ordered_requests": "c8e6076fd5ec1896b2627aa50e8b690e54295cffac1f8dd6bd6e600476c97c67"
+    },
+    "r19": {
+      "camera": "r19",
+      "active": 7,
+      "entry_frame": 9,
+      "first_point_frame": 26,
+      "score": 6,
+      "calls": {
+        "press_key": 1,
+        "skip": 142,
+        "click": 6
+      },
+      "ordered_requests": "f8f078092f6b4a60970e14e0233e969843b44b6129b858d1a95f041e768248c6"
+    },
+    "r24": {
+      "camera": "r19",
+      "active": 7,
+      "entry_frame": 9,
+      "first_point_frame": 26,
+      "score": 6,
+      "calls": {
+        "press_key": 1,
+        "skip": 142,
+        "click": 6
+      },
+      "ordered_requests": "f8f078092f6b4a60970e14e0233e969843b44b6129b858d1a95f041e768248c6"
+    }
+  },
+  "comparisons": {
+    "ranked-r19": {
+      "first_change": 4,
+      "common_pictures": 4
+    },
+    "ranked-r24": {
+      "first_change": 4,
+      "common_pictures": 4
+    },
+    "r19-r24": {
+      "first_change": null,
+      "common_pictures": 596
+    }
+  },
+  "attempts": {
+    "r19": [
+      {
+        "camera": "trial",
+        "requests": "d86a1bcec32097a9ba3d8e3b3d56362c4d1b8fc504f93426302539fcd189882a",
+        "turns": 23,
+        "change": {
+          "frame": 92,
+          "expected": [
+            "click",
+            {
+              "y": 354,
+              "x": 365
+            }
+          ],
+          "actual": [
+            "skip",
+            {}
+          ]
+        },
+        "timing": {
+          "max_ms": 56.724,
+          "total_ms": 140.797,
+          "at_least_200_ms": 0
+        }
+      },
+      {
+        "camera": "reference",
+        "requests": "d9dbbd9cd3ed12f4ae44405998b84756864fc49dbf84ffc83268e5183ff80e2c",
+        "turns": 1,
+        "change": {
+          "frame": 4,
+          "expected": [
+            "click",
+            {
+              "x": 417,
+              "y": 354
+            }
+          ],
+          "actual": [
+            "press_key",
+            {
+              "key": "Enter"
+            }
+          ]
+        },
+        "timing": {
+          "max_ms": 38.78,
+          "total_ms": 38.78,
+          "at_least_200_ms": 0
+        }
+      },
+      {
+        "camera": "ranked",
+        "requests": "d9dbbd9cd3ed12f4ae44405998b84756864fc49dbf84ffc83268e5183ff80e2c",
+        "turns": 1,
+        "change": {
+          "frame": 4,
+          "expected": [
+            "click",
+            {
+              "x": 417,
+              "y": 354
+            }
+          ],
+          "actual": [
+            "press_key",
+            {
+              "key": "Enter"
+            }
+          ]
+        },
+        "timing": {
+          "max_ms": 42.078,
+          "total_ms": 42.078,
+          "at_least_200_ms": 0
+        }
+      },
+      {
+        "camera": "r19",
+        "requests": "f8f078092f6b4a60970e14e0233e969843b44b6129b858d1a95f041e768248c6",
+        "turns": 149,
+        "change": null,
+        "timing": {
+          "max_ms": 65.153,
+          "total_ms": 551.886,
+          "at_least_200_ms": 0
+        }
+      }
+    ],
+    "r24": [
+      {
+        "camera": "r19",
+        "requests": "f8f078092f6b4a60970e14e0233e969843b44b6129b858d1a95f041e768248c6",
+        "turns": 149,
+        "change": null,
+        "timing": {
+          "max_ms": 71.164,
+          "total_ms": 566.231,
+          "at_least_200_ms": 0
+        }
+      }
+    ]
+  },
+  "added": {
+    "r19": {
+      "sha256": "7d2aa48c4e7f33a89747493129b401de1cbbba6eac09aa5386a32c2330c2531d",
+      "archive_bytes": 21412,
+      "standalone_bytes": 607192,
+      "reused": 78,
+      "added": 0,
+      "metadata_files": 6,
+      "evidence": {
+        "practice.json": "edafdd1b1a8607bc9c43d97829c7640f934461aa83243fd51e4128c573639fe8",
+        "gga_run_details.json": "3f54f486e69666ac4ed2a7b10f49694758f73400cf5e7aa1614c55f33b061197",
+        "submission.parquet": "2657ee3510d1f2c203c3413e11b894d7bb393142fcb46d0d376cdd85f9ca1dc6",
+        "turns.jsonl": "cbbaf6d4df783676490998d57b618bc1ef4214a307911ffe9069466c1814aac2",
+        "pictures.json": "1cb936c571a55793e7f34c88871ac307c386a4e1e1d59ece02093a1d8543ef12",
+        "camera-requests.jsonl": "4a1e1ea3842bbdf7102782f2ddaf8d4bf068f4e20c29e18b426320252610d4dd"
+      },
+      "events": [
+        {
+          "frame": 26,
+          "score": 1,
+          "request": 12,
+          "receipt": 16,
+          "effect": 16,
+          "tool": "click",
+          "params": {
+            "y": 354,
+            "x": 417
+          }
+        },
+        {
+          "frame": 56,
+          "score": 2,
+          "request": 44,
+          "receipt": 48,
+          "effect": 48,
+          "tool": "click",
+          "params": {
+            "y": 354,
+            "x": 417
+          }
+        },
+        {
+          "frame": 82,
+          "score": 3,
+          "request": 72,
+          "receipt": 76,
+          "effect": 76,
+          "tool": "click",
+          "params": {
+            "y": 354,
+            "x": 417
+          }
+        },
+        {
+          "frame": 110,
+          "score": 4,
+          "request": 96,
+          "receipt": 100,
+          "effect": 100,
+          "tool": "click",
+          "params": {
+            "y": 354,
+            "x": 365
+          }
+        },
+        {
+          "frame": 142,
+          "score": 5,
+          "request": 128,
+          "receipt": 132,
+          "effect": 132,
+          "tool": "click",
+          "params": {
+            "y": 354,
+            "x": 469
+          }
+        },
+        {
+          "frame": 178,
+          "score": 6,
+          "request": 164,
+          "receipt": 168,
+          "effect": 168,
+          "tool": "click",
+          "params": {
+            "y": 354,
+            "x": 522
+          }
+        }
+      ],
+      "relay_ms": {
+        "median": 4.064,
+        "p95": 10.398,
+        "maximum": 66.248
+      }
+    }
+  }
+}

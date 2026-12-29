@@ -1,0 +1,134 @@
+{
+  "registration": "cd45f7cd404443637532b219339be9ab33db5b6f96b4ee3fd4f6512c3fbbde60",
+  "group": "pairing",
+  "game": "aim",
+  "title": "Drift Buoys",
+  "players": {
+    "ranked": {
+      "camera": "ranked",
+      "active": 0,
+      "entry_frame": null,
+      "first_point_frame": null,
+      "score": 0,
+      "calls": {
+        "skip": 149
+      },
+      "ordered_requests": "443bab3535d897fcbde18afc43a22f6210f7d1285d089e64559f49364ae0a38c"
+    },
+    "r19": {
+      "camera": "reference",
+      "active": 1,
+      "entry_frame": 11,
+      "first_point_frame": null,
+      "score": 0,
+      "calls": {
+        "click": 1,
+        "skip": 148
+      },
+      "ordered_requests": "84f9b3f2abfa2cb2011d3e4eacbb65db0fc007e5f0d17734934f3a4d535d8fb4"
+    },
+    "r24": {
+      "camera": "trial",
+      "active": 61,
+      "entry_frame": 11,
+      "first_point_frame": 23,
+      "score": 8,
+      "calls": {
+        "click": 61,
+        "skip": 88
+      },
+      "ordered_requests": "bd0091889a0d89b384ccd4669a410e39ccc306a57d58417295471b58c1764bc7"
+    }
+  },
+  "comparisons": {
+    "ranked-r19": {
+      "first_change": 4,
+      "common_pictures": 4
+    },
+    "ranked-r24": {
+      "first_change": 4,
+      "common_pictures": 4
+    },
+    "r19-r24": {
+      "first_change": 16,
+      "common_pictures": 16
+    }
+  },
+  "attempts": {
+    "r19": [
+      {
+        "camera": "trial",
+        "requests": "b57de7e5962523aae86e53f227c91bd2cc1ba6e27ed5ebc32e3347dbaf28ef28",
+        "turns": 4,
+        "change": {
+          "frame": 16,
+          "expected": [
+            "click",
+            {
+              "x": 492,
+              "y": 234
+            }
+          ],
+          "actual": [
+            "skip",
+            {}
+          ]
+        },
+        "timing": {
+          "max_ms": 6.148,
+          "total_ms": 14.225,
+          "at_least_200_ms": 0
+        }
+      },
+      {
+        "camera": "reference",
+        "requests": "84f9b3f2abfa2cb2011d3e4eacbb65db0fc007e5f0d17734934f3a4d535d8fb4",
+        "turns": 149,
+        "change": null,
+        "timing": {
+          "max_ms": 4.969,
+          "total_ms": 162.357,
+          "at_least_200_ms": 0
+        }
+      }
+    ],
+    "r24": [
+      {
+        "camera": "reference",
+        "requests": "ff410617b413fdb9964338a866f464eda003be78f261d4a69469e01caaeb84ad",
+        "turns": 4,
+        "change": {
+          "frame": 16,
+          "expected": [
+            "skip",
+            {}
+          ],
+          "actual": [
+            "click",
+            {
+              "x": 492,
+              "y": 234
+            }
+          ]
+        },
+        "timing": {
+          "max_ms": 17.313,
+          "total_ms": 37.167,
+          "at_least_200_ms": 0
+        }
+      },
+      {
+        "camera": "trial",
+        "requests": "bd0091889a0d89b384ccd4669a410e39ccc306a57d58417295471b58c1764bc7",
+        "turns": 149,
+        "change": null,
+        "timing": {
+          "max_ms": 16.389,
+          "total_ms": 1255.64,
+          "at_least_200_ms": 0
+        }
+      }
+    ]
+  },
+  "added": {}
+}

@@ -2,6 +2,20 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The second Space
+
+The game said “Press Space to run, then tap Space to jump.” SDCP got the first part right and spent the next 148 turns watching a hare hit crates.
+
+I found that bug by trying two recent players on **114 familiar practice games**. Revision 24 scored **716/912**, up from **696** for revision 19. It did better in four games and tied the other 110. Both scored zero on a game an older build had already beaten.
+
+The word “Space” stayed on screen after the game started. I taught SDCP to check the words beside it, confirm the key was up and look for movement. It tracked the gap to the crate from 114 pixels down to 49, estimated it had 0.45 seconds left and sent a jump command in **4.8 ms**.
+
+The new player cleared **13 crates**. My test stops counting at eight. The [slow replay](media/practice-demos/second-space/the-second-space.mp4) gives the first jump twenty times as much screen time as the hare got.
+
+Revision 25 made the jump on 24 of 24 altered layouts, waited on all 96 misleading ones and repeated every move on the other 18 runners. These are local practice results. The 114-game check needed 34 new recordings. Reusing identical pictures brought them down from 49.8 MB to **19.4 MB**.
+
+[Jump comparison](benchmarks/round-entry/jump-label/README.md) · [What SDCP saw](benchmarks/round-entry/jump-label/sight.json) · [All 19 runners](benchmarks/round-entry/jump-label/summary.json) · [114-game replay](benchmarks/round-entry/tour/README.md) · [All 342 scores](benchmarks/round-entry/tour/summary.json) · [Test plan](https://github.com/lucronn/sdcp/issues/399#issuecomment-8199417334)
+
 ## Eight more pixels
 
 I changed how SDCP reads one blurry pixel. It went from stalling at 13–26 to winning **61–3**. My practice test gave both versions a perfect score. It only counted the first eight moves.

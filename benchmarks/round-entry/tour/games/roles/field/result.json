@@ -1,0 +1,198 @@
+{
+  "registration": "cd45f7cd404443637532b219339be9ab33db5b6f96b4ee3fd4f6512c3fbbde60",
+  "group": "roles",
+  "game": "field",
+  "title": "Strata",
+  "players": {
+    "ranked": {
+      "camera": "ranked",
+      "active": 1,
+      "entry_frame": null,
+      "first_point_frame": null,
+      "score": 0,
+      "calls": {
+        "skip": 148,
+        "click": 1
+      },
+      "ordered_requests": "b9e3d779932f1af615c5c562840176dfc0dc407348d214f3637a5e2e55f3fce2"
+    },
+    "r19": {
+      "camera": "r19",
+      "active": 2,
+      "entry_frame": 9,
+      "first_point_frame": 23,
+      "score": 1,
+      "calls": {
+        "press_key": 1,
+        "skip": 147,
+        "click": 1
+      },
+      "ordered_requests": "dd9794f9a591eb3b36afaa3d3bd5ff0c1c43b6df84176180aa588e09c0eb64d6"
+    },
+    "r24": {
+      "camera": "r19",
+      "active": 2,
+      "entry_frame": 9,
+      "first_point_frame": 23,
+      "score": 1,
+      "calls": {
+        "press_key": 1,
+        "skip": 147,
+        "click": 1
+      },
+      "ordered_requests": "dd9794f9a591eb3b36afaa3d3bd5ff0c1c43b6df84176180aa588e09c0eb64d6"
+    }
+  },
+  "comparisons": {
+    "ranked-r19": {
+      "first_change": 4,
+      "common_pictures": 4
+    },
+    "ranked-r24": {
+      "first_change": 4,
+      "common_pictures": 4
+    },
+    "r19-r24": {
+      "first_change": null,
+      "common_pictures": 596
+    }
+  },
+  "attempts": {
+    "r19": [
+      {
+        "camera": "trial",
+        "requests": "4a790efe5282af6f71d54aa6f11e390f01656e292fdc6ba8210ce8064876b529",
+        "turns": 4,
+        "change": {
+          "frame": 16,
+          "expected": [
+            "click",
+            {
+              "x": 237,
+              "y": 77
+            }
+          ],
+          "actual": [
+            "click",
+            {
+              "y": 76,
+              "x": 236
+            }
+          ]
+        },
+        "timing": {
+          "max_ms": 21.825,
+          "total_ms": 44.727,
+          "at_least_200_ms": 0
+        }
+      },
+      {
+        "camera": "reference",
+        "requests": "6dc07f1551a4bd0f092ccfa7616f95f65536e26aa3fb98ae8c6f06003ab9ff02",
+        "turns": 1,
+        "change": {
+          "frame": 4,
+          "expected": [
+            "skip",
+            {}
+          ],
+          "actual": [
+            "press_key",
+            {
+              "key": "Enter"
+            }
+          ]
+        },
+        "timing": {
+          "max_ms": 17.283,
+          "total_ms": 17.283,
+          "at_least_200_ms": 0
+        }
+      },
+      {
+        "camera": "ranked",
+        "requests": "6dc07f1551a4bd0f092ccfa7616f95f65536e26aa3fb98ae8c6f06003ab9ff02",
+        "turns": 1,
+        "change": {
+          "frame": 4,
+          "expected": [
+            "skip",
+            {}
+          ],
+          "actual": [
+            "press_key",
+            {
+              "key": "Enter"
+            }
+          ]
+        },
+        "timing": {
+          "max_ms": 18.028,
+          "total_ms": 18.028,
+          "at_least_200_ms": 0
+        }
+      },
+      {
+        "camera": "r19",
+        "requests": "dd9794f9a591eb3b36afaa3d3bd5ff0c1c43b6df84176180aa588e09c0eb64d6",
+        "turns": 149,
+        "change": null,
+        "timing": {
+          "max_ms": 20.968,
+          "total_ms": 127.905,
+          "at_least_200_ms": 0
+        }
+      }
+    ],
+    "r24": [
+      {
+        "camera": "r19",
+        "requests": "dd9794f9a591eb3b36afaa3d3bd5ff0c1c43b6df84176180aa588e09c0eb64d6",
+        "turns": 149,
+        "change": null,
+        "timing": {
+          "max_ms": 21.566,
+          "total_ms": 125.384,
+          "at_least_200_ms": 0
+        }
+      }
+    ]
+  },
+  "added": {
+    "r19": {
+      "sha256": "382fd7c97562dc55f16adf4f4f93079f12bdf98629eea3cc99ea2123b9106b60",
+      "archive_bytes": 16704,
+      "standalone_bytes": 74348,
+      "reused": 3,
+      "added": 0,
+      "metadata_files": 6,
+      "evidence": {
+        "practice.json": "b2f65b4a702b6f466bef3c22406685bd6f438b1376847dfa4d92ea19dc726dc3",
+        "gga_run_details.json": "9d677a46273c521014dd0de31b043eb54193974fb06fa0ce5dcd8664d7714062",
+        "submission.parquet": "2dbb57aef99e3cf67853f9dd820dbca47fdacc834fbd5b0b3d7e9f98e08c163d",
+        "turns.jsonl": "7fc3e9fddd0ec71881b8aa881180ee178ff4e77e261118fc8e2bd542c5dae8b7",
+        "pictures.json": "02d9818e4458c29448a3d67c0ad307bffed5dab34a36b5198f3927dab8f9ce8f",
+        "camera-requests.jsonl": "e11437f2fb62671146cdf68a7f25170225e28b7b760319e356942bac5ab69835"
+      },
+      "events": [
+        {
+          "frame": 23,
+          "score": 1,
+          "request": 16,
+          "receipt": 20,
+          "effect": 20,
+          "tool": "click",
+          "params": {
+            "x": 236,
+            "y": 76
+          }
+        }
+      ],
+      "relay_ms": {
+        "median": 1.871,
+        "p95": 5.287,
+        "maximum": 47.143
+      }
+    }
+  }
+}
