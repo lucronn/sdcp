@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Second Kaggle score
+
+My December 29 entry scored **0.161**, down 0.003 from the first one. The public leaderboard kept my better score of **0.164**. At 12:39 UTC that put me **2,596th of 3,932 teams**. The leader had 0.588.
+
+[Both scores and standings](benchmarks/first-moves/leaderboard.json) · [Submitted player and practice results](benchmarks/first-moves/README.md) · [Kaggle leaderboard](https://www.kaggle.com/competitions/generalist-gaming-agent/leaderboard) · [Issue #389](https://github.com/lucronn/sdcp/issues/389#issuecomment-8185766603)
+
 ## Nine barriers and four start screens
 
 I shortened “Click the white play triangle pointing right to begin your watch” to “Click the white play triangle pointing right to begin.” Same picture. This time SDCP clicked Play. Apparently it didn’t fancy the shift.

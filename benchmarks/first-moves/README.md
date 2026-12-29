@@ -71,7 +71,9 @@ I selected #389 for local practice. It has a weakness in a separate test with tw
 
 I also ran the two aiming tests alongside other jobs. One of 504 replies in the short test and six of 3,024 in the larger test exceeded 200 ms. That cost two hits. I kept both failures and repeated each test separately with the same pictures. The actions and coordinates matched, all replies arrived on time and the player hit 168 of 168 and 990 of 1,008. It also made all 120 optimal tile swaps. [All runs and late replies](compatibility.json)
 
-Kaggle completed a private offline CPU save. The download preserved all 36 cell sources, the five changed Python outputs and eight compiled helpers. Running the downloaded code locally reproduced 2,086 decisions in these games plus all 447 earlier puzzle decisions. The submission rehearsal used a simulated request. The official Kaggle score is still **0.164** from entry 60604440.
+Kaggle completed a private offline CPU save. The download preserved all 36 cell sources, the five changed Python outputs and eight compiled helpers. Running the downloaded code locally reproduced 2,086 decisions in these games plus all 447 earlier puzzle decisions. The submission rehearsal used a simulated request.
+
+I submitted this player to Kaggle on December 29 as entry **60649316**. It scored **0.161**. My December 28 entry, 60604440, kept the higher public score of **0.164**. [Both scores and standings](leaderboard.json) · [Issue #389](https://github.com/lucronn/sdcp/issues/389#issuecomment-8185766603)
 
 [Upload](serialization.json) · [Private save](hosted.json) · [Returned sources](returned-files.json) · [Original six](known/download.json) · [Rematches](fresh/download.json) · [New four](unseen/download.json) · [Puzzle replay](download.json) · [Rehearsal](rehearsal.json)
 
