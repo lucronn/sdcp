@@ -1,0 +1,185 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Clay Lines</title>
+<style>
+  body { margin: 0; background: #f6e8cf }
+  canvas { display: block }
+</style>
+<canvas width="640" height="400"></canvas>
+<script>
+const canvas = document.querySelector("canvas");
+const ctx = canvas.getContext("2d");
+const left = 219;
+const topEdge = 54;
+const cell = 54;
+const ink = "#3e2925";
+const cream = "#fff6dc";
+const colors = ["#6d3527", "#ffc349", "#19565f"];
+const grid = Array.from({length: 7}, () => []);
+let started = false;
+let points = 0;
+let falling = null;
+let winner = null;
+let winningLine = [];
+let replyAt = null;
+let resetAt = null;
+let now = 0;
+
+function lineFor(column, row, player) {
+  for (const [dx, dy] of [[1,0], [0,1], [1,1], [1,-1]]) {
+    const line = [[column, row]];
+    for (const direction of [-1, 1]) {
+      let x = column + direction * dx;
+      let y = row + direction * dy;
+      while (grid[x]?.[y] === player) {
+        line.push([x, y]);
+        x += direction * dx;
+        y += direction * dy;
+      }
+    }
+    if (line.length >= 4) return line;
+  }
+  return [];
+}
+
+function chooseColumn() {
+  const open = [3, 2, 4, 1, 5, 0, 6].filter(column => grid[column].length < 6);
+  for (const side of [2, 1]) {
+    for (const column of open) {
+      if (lineFor(column, grid[column].length, side).length) return column;
+    }
+  }
+  return open[0];
+}
+
+function drop(column, player) {
+  falling = {column, player, row: grid[column].length, start: now};
+}
+
+function advance() {
+  if (resetAt !== null && now >= resetAt) {
+    grid.forEach(column => column.length = 0);
+    resetAt = null;
+    winner = null;
+    winningLine = [];
+  }
+  if (replyAt !== null && now >= replyAt) {
+    replyAt = null;
+    drop(chooseColumn(), 2);
+  }
+  if (!falling || now - falling.start < 250) return;
+  const {column, row, player} = falling;
+  falling = null;
+  grid[column].push(player);
+  if (player === 1) points++;
+  winningLine = lineFor(column, row, player);
+  if (winningLine.length || grid.every(stack => stack.length === 6)) {
+    winner = winningLine.length ? player : 0;
+    resetAt = now + 2300;
+  } else if (player === 1) {
+    replyAt = now + 350;
+  }
+}
+
+function disc(x, y, player, radius, highlighted = false) {
+  ctx.beginPath();
+  ctx.arc(x, y, radius, 0, Math.PI * 2);
+  ctx.fillStyle = colors[player];
+  ctx.fill();
+  ctx.beginPath();
+  ctx.arc(x, y, radius - 4, 0, Math.PI * 2);
+  ctx.lineWidth = highlighted ? 4 : 2;
+  ctx.strokeStyle = highlighted ? "#ffffff" : (player ? "#ffefd854" : "#49231a");
+  ctx.stroke();
+}
+
+function label(text, y, font, color = ink) {
+  ctx.fillStyle = color;
+  ctx.textAlign = "center";
+  ctx.font = font;
+  ctx.fillText(text, 104, y);
+}
+
+function board() {
+  ctx.fillStyle = "#f6e8cf";
+  ctx.fillRect(0, 32, 640, 368);
+  ctx.beginPath();
+  ctx.roundRect(left - 9, topEdge - 8, cell * 7 + 18, cell * 6 + 20, 18);
+  ctx.fillStyle = "#873f30";
+  ctx.fill();
+  ctx.beginPath();
+  ctx.roundRect(left - 9, topEdge - 10, cell * 7 + 18, cell * 6 + 18, 18);
+  ctx.fillStyle = "#c95e3e";
+  ctx.fill();
+  for (const [x, column] of grid.entries()) {
+    for (let y = 0; y < 6; y++) {
+      const won = winningLine.some(([cx, cy]) => cx === x && cy === y);
+      disc(left + cell * (x + 0.5), topEdge + cell * (5.5 - y), column[y] ?? 0, 22, won);
+    }
+  }
+  if (falling) {
+    const {column, row, player, start} = falling;
+    const fraction = Math.min(1, (now - start) / 250);
+    disc(left + cell * (column + 0.5), topEdge + cell * (5.5 - row) * fraction ** 2, player, 22);
+  }
+}
+
+function draw() {
+  board();
+  label("Clay Lines", 99, "bold 35px Georgia, serif");
+  label("First to four", 127, "italic 20px Georgia, serif");
+  disc(59, 181, 1, 17);
+  disc(149, 181, 2, 17);
+  ctx.font = "bold 15px sans-serif";
+  ctx.fillStyle = ink;
+  ctx.fillText("You", 59, 220);
+  ctx.fillText("CPU", 149, 220);
+  if (!started) {
+    label("Standard  ·  You first", 269, "15px sans-serif");
+    ctx.beginPath();
+    ctx.roundRect(37, 286, 134, 49, 10);
+    ctx.fillStyle = ink;
+    ctx.fill();
+    label("Enter", 319, "bold 24px monospace", cream);
+    label("Press to start", 359, "15px sans-serif");
+  } else if (winner !== null) {
+    label(["Draw", "You win!", "CPU wins"][winner], 290, "bold 25px Georgia, serif");
+    label("Next match shortly", 320, "16px sans-serif");
+  } else {
+    const cpu = replyAt !== null || falling?.player === 2;
+    label(cpu ? "CPU turn" : "Your turn", 290, "bold 25px Georgia, serif");
+    if (!cpu && !falling) label("Click a column", 320, "16px sans-serif");
+  }
+  ctx.fillStyle = "#171717";
+  ctx.fillRect(0, 0, 640, 32);
+  ctx.fillStyle = started ? "#fafafa" : "#454545";
+  ctx.fillRect(16, 8, 16, 16);
+  for (let i = 0; i < 8; i++) {
+    ctx.fillStyle = i < points ? "#fafafa" : "#454545";
+    ctx.fillRect(200 + i * 32, 8, 16, 16);
+  }
+}
+
+document.addEventListener("keydown", event => {
+  if (!started && event.key === "Enter" && !event.repeat) {
+    started = true;
+    draw();
+  }
+});
+canvas.addEventListener("click", event => {
+  if (!started || winner !== null || falling || replyAt !== null || event.button !== 0) return;
+  const column = Math.floor((event.offsetX - left) / cell);
+  if (event.offsetY < topEdge || event.offsetY >= topEdge + cell * 6) return;
+  if (grid[column]?.length < 6) drop(column, 1);
+});
+function tick(timestamp) {
+  now = timestamp;
+  if (started) {
+    advance();
+    draw();
+  }
+  requestAnimationFrame(tick);
+}
+draw();
+requestAnimationFrame(tick);
+</script>

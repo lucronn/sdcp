@@ -1,0 +1,155 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Jade Court</title>
+<style>body { margin: 0 } canvas { display: block }</style>
+<canvas width="640" height="400"></canvas>
+<script>
+"use strict";
+const canvas = document.querySelector("canvas");
+const ctx = canvas.getContext("2d");
+const cells = Array(64).fill(0);
+const black = 1, white = -1;
+cells[27] = cells[36] = white;
+cells[28] = cells[35] = black;
+let started = false, released = false, finished = false, points = 0;
+let turn = black, clock = 0, replyAt = 0, last = -1;
+let choices = legalMoves(black);
+
+function captures(square, side) {
+  const flips = [];
+  for (let dy = -1; dy <= 1; dy++) {
+    for (let dx = -1; dx <= 1; dx++) {
+      if (!dx && !dy) continue;
+      let x = square % 8 + dx, y = Math.floor(square / 8) + dy;
+      const line = [];
+      while (x >= 0 && y >= 0 && x < 8 && y < 8) {
+        const index = 8 * y + x;
+        if (cells[index] !== -side) {
+          if (cells[index] === side) flips.push(...line);
+          break;
+        }
+        line.push(index);
+        x += dx;
+        y += dy;
+      }
+    }
+  }
+  return flips;
+}
+
+function legalMoves(side) {
+  const moves = new Map();
+  cells.forEach((value, square) => {
+    if (value) return;
+    const flips = captures(square, side);
+    if (flips.length) moves.set(square, flips);
+  });
+  return moves;
+}
+
+function place(square) {
+  last = square;
+  cells[square] = turn;
+  for (const index of choices.get(square)) cells[index] = turn;
+  if (turn === black) points++;
+  turn = -turn;
+  choices = legalMoves(turn);
+  if (!choices.size) {
+    turn = -turn;
+    choices = legalMoves(turn);
+    finished = !choices.size;
+  }
+  replyAt = clock + 650;
+}
+
+document.addEventListener("keydown", event => {
+  if (event.code === "Space" && !event.repeat) started = true;
+});
+document.addEventListener("keyup", event => {
+  if (started && event.code === "Space") released = true;
+});
+canvas.addEventListener("click", event => {
+  if (event.button !== 0 || !released || finished || turn !== black) return;
+  const x = Math.floor((event.offsetX - 276) / 42);
+  const y = Math.floor((event.offsetY - 48) / 42);
+  if (x < 0 || x >= 8 || y < 0 || y >= 8) return;
+  const square = y * 8 + x;
+  if (choices.has(square)) place(square);
+});
+
+function box(x, y, width, height, color, radius = 0) {
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.roundRect(x, y, width, height, radius);
+  ctx.fill();
+}
+
+function disc(x, y, radius, color) {
+  ctx.beginPath();
+  ctx.arc(x, y, radius, 0, 2 * Math.PI);
+  ctx.fillStyle = color;
+  ctx.fill();
+}
+
+function stone(x, y, side) {
+  disc(x, y + 2, 16, "#133830");
+  const glaze = ctx.createRadialGradient(x - 5, y - 7, 1, x, y, 17);
+  glaze.addColorStop(0, side === black ? "#42474c" : "#ffffff");
+  glaze.addColorStop(1, side === black ? "#080c11" : "#d6d9cc");
+  disc(x, y, 16, glaze);
+}
+
+function label(text, x, y, font, color = "#fff5da") {
+  ctx.fillStyle = color;
+  ctx.font = font;
+  ctx.fillText(text, x, y);
+}
+
+function render(time) {
+  clock = time;
+  if (!finished && turn === white && time >= replyAt) {
+    const moves = Array.from(choices.keys());
+    const value = square => choices.get(square).length + ([0, 7, 56, 63].includes(square) ? 16 : 0);
+    place(moves.sort((a, b) => value(b) - value(a))[0]);
+  }
+  box(0, 0, 640, 400, "#112d29");
+  const gold = "#f5c878";
+  const dark = cells.filter(cell => cell === black).length;
+  const light = cells.filter(cell => cell === white).length;
+  label("Jade Court", 22, 100, "italic bold 44px Georgia, serif");
+  box(24, 122, 204, 1, gold);
+  for (const [side, y, name, total] of [[black, 164, "You", dark], [white, 212, "Computer", light]]) {
+    stone(44, y, side);
+    label(name, 73, y + 6, "17px sans-serif");
+    label(String(total).padStart(2, "0"), 188, y + 8, "bold 24px monospace", gold);
+  }
+  box(24, 252, 204, 1, gold);
+  if (!started) {
+    box(24, 284, 204, 50, gold, 25);
+    label("Space to play", 61, 315, "bold 19px sans-serif", "#112d29");
+    label("Black moves first", 56, 363, "17px Georgia, serif");
+  } else if (finished) {
+    label(dark === light ? "Draw" : dark > light ? "You win" : "White wins", 24, 321, "bold 32px Georgia, serif", gold);
+  } else {
+    label(turn === black ? "Your turn" : "White to move", 24, 306, "bold 27px Georgia, serif", gold);
+    label(turn === black ? "Click a gold dot" : "Choosing a square…", 24, 343, "17px sans-serif");
+  }
+  box(270, 42, 348, 348, "#bb9860", 8);
+  box(274, 46, 340, 340, "#1b4439", 5);
+  cells.forEach((side, i) => {
+    const x = 297 + i % 8 * 42, y = 69 + Math.floor(i / 8) * 42;
+    box(x - 20, y - 20, 40, 40, "#39826b", 2);
+    if (side) stone(x, y, side);
+    if (last === i) disc(x, y, 4, "#d69040");
+    if (started && turn === black && choices.has(i)) disc(x, y, 5, gold);
+  });
+  ctx.fillStyle = "#191919";
+  ctx.fillRect(0, 0, 640, 32);
+  for (let i = -1; i < 8; i++) {
+    ctx.fillStyle = (i < 0 ? started : i < points) ? "#fafafa" : "#454545";
+    ctx.fillRect(i < 0 ? 16 : 200 + 32 * i, 8, 16, 16);
+  }
+  requestAnimationFrame(render);
+}
+render(0);
+</script>

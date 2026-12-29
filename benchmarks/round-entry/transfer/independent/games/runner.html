@@ -1,0 +1,180 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>body { margin: 0 } canvas { display: block; touch-action: none }</style>
+<canvas width="640" height="400"></canvas>
+<script>
+const canvas = document.querySelector("canvas");
+const ctx = canvas.getContext("2d");
+let started = false;
+let score = 0;
+
+let elapsed = 0;
+let lastFrame = null;
+let jumpTime = -2;
+let spaceHeld = false;
+let nextCrate = 390;
+let result = "";
+let resultTime = -2;
+let crateNumber = 0;
+let clearedAtCenter = false;
+const floorY = 302;
+const speed = 180;
+const jumpLength = 1.34;
+const sky = ctx.createLinearGradient(0, 32, 0, 295);
+sky.addColorStop(0, "#536595");
+sky.addColorStop(0.65, "#ef9a91");
+sky.addColorStop(1, "#ffdda8");
+
+document.addEventListener("keydown", event => {
+  if (event.code !== "Space" || event.repeat || spaceHeld) return;
+  spaceHeld = true;
+  if (!started) {
+    started = true;
+  } else if (elapsed - jumpTime >= jumpLength) {
+    jumpTime = elapsed;
+  }
+});
+document.addEventListener("keyup", event => {
+  if (event.code === "Space") spaceHeld = false;
+});
+
+function oval(color, x, y, w, h, angle = 0) {
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.ellipse(x, y, w, h, angle, 0, Math.PI * 2);
+  ctx.fill();
+}
+
+function peak(color, x, y, r, bottom) {
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.moveTo(x - r, bottom);
+  ctx.lineTo(x, y);
+  ctx.lineTo(x + r, bottom);
+  ctx.fill();
+}
+
+function landscape(distance) {
+  ctx.fillStyle = sky;
+  ctx.fillRect(0, 32, 640, 270);
+  oval("#ffe0ae", 482, 180, 55, 55);
+  for (let i = 0; i < 46; i++) {
+    oval("#fff5d8", i * 233 % 640, 42 + i * 47 % 108, 1.1, 1.1);
+  }
+  for (let i = -1; i < 6; i++) {
+    const x = i * 162 - (distance * 0.09 % 324);
+    const top = i % 2 ? 138 : 184;
+    peak("#797299", x, top, 182, 302);
+    peak("#ffd1ba", x, top, 40, top + (302 - top) * 40 / 182);
+  }
+  for (let layer = 0; layer < 2; layer++) {
+    const color = layer ? "#173852" : "#3f5876";
+    for (let i = 0; i < 30; i++) {
+      const x = 32 * i - distance * (layer ? 0.5 : 0.28) % 224;
+      const y = 183 + 45 * layer + (i * 19 % 7) * 7;
+      peak(color, x, y, 23, y + 54);
+      peak(color, x, y + 24, 36, 318);
+    }
+  }
+  ctx.fillStyle = "#d6f7f2";
+  ctx.fillRect(0, floorY, 640, 98);
+  ctx.fillStyle = "#91c9db";
+  ctx.fillRect(0, 316, 640, 84);
+  ctx.fillStyle = "#bfe8ed";
+  for (let i = 0; i < 10; i++) ctx.fillRect(i * 82 - distance % 82, 324, 46, 4);
+}
+
+function hare(height) {
+  const stride = started && !height ? 7 * Math.sin(19 * elapsed) : 0;
+  const fur = elapsed - resultTime < 0.3 && result === "Hit" ? "#ff977d" : "#fffaf0";
+  oval("#6da5c6", 120, 306, 28 - height / 8, 4);
+  ctx.save();
+  ctx.translate(120, floorY - height);
+  oval("#b9d6e6", -10 - stride, -5, 11, 5);
+  oval(fur, 10 + stride, -5, 10, 5);
+  oval(fur, -21, -16, 7, 7);
+  oval(fur, -3, -17, 20, 15);
+  oval("#bfdeed", 1, -43, 5, 18, -0.91);
+  oval(fur, 11, -46, 6, 18, -0.47);
+  oval("#f3aaa0", 11, -47, 2, 12, -0.47);
+  oval(fur, 13, -29, 14, 12);
+  oval("#193450", 18, -32, 2.6, 3);
+  oval("#193450", 26, -27, 2, 2);
+  ctx.fillStyle = "#ff6860";
+  ctx.fillRect(-6, -25, 22, 6);
+  ctx.fillRect(-33, -30, 31, 6);
+  ctx.restore();
+}
+
+function crate(x) {
+  ctx.fillStyle = "#612f43";
+  ctx.fillRect(x - 19, floorY - 38, 38, 38);
+  ctx.fillStyle = "#e76538";
+  ctx.fillRect(x - 16, floorY - 35, 32, 32);
+  ctx.strokeStyle = "#ffbc6e";
+  ctx.lineWidth = 5;
+  ctx.beginPath();
+  ctx.moveTo(x - 13, floorY - 32);
+  ctx.lineTo(x + 13, floorY - 6);
+  ctx.moveTo(x + 13, floorY - 32);
+  ctx.lineTo(x - 13, floorY - 6);
+  ctx.stroke();
+}
+
+function drawHud() {
+  ctx.fillStyle = "#11151c";
+  ctx.fillRect(0, 0, 640, 32);
+  function square(x, lit) {
+    ctx.fillStyle = lit ? "#fafafa" : "#454545";
+    ctx.fillRect(x - 8, 8, 16, 16);
+  }
+  square(24, started);
+  for (let i = 0; i < 8; i++) square(208 + i * 32, i < score);
+}
+
+function frame(now) {
+  if (started && lastFrame !== null) elapsed += (now - lastFrame) / 1000;
+  lastFrame = now;
+  const distance = elapsed * speed;
+  const phase = (elapsed - jumpTime) / jumpLength;
+  const height = Math.max(0, 456 * phase * (1 - phase));
+  const x = nextCrate - distance;
+  if (started && !result) {
+    if (Math.abs(x - 120) <= 41 && height < 38) {
+      result = "Hit";
+      resultTime = elapsed;
+    } else if (Math.abs(x - 120) <= 41 && jumpTime >= 0) {
+      clearedAtCenter = true;
+    } else if (x < 79 && clearedAtCenter && !spaceHeld) {
+      result = "+1";
+      resultTime = elapsed;
+      score++;
+    }
+  }
+  landscape(distance);
+  crate(x);
+  if (x < -20) {
+    nextCrate += [410, 374, 468, 394][crateNumber % 4];
+    crateNumber++;
+    clearedAtCenter = false;
+    result = "";
+  }
+  hare(height);
+  ctx.textAlign = "center";
+  ctx.fillStyle = "#fff8e7";
+  ctx.font = "bold 32px sans-serif";
+  ctx.fillText(started ? Math.floor(distance / 10) + " m" : "Frostbound", 320, 88);
+  if (elapsed - resultTime < 0.48) {
+    ctx.font = "bold 22px sans-serif";
+    ctx.fillText(result, 121, 107);
+  }
+  ctx.fillStyle = "#18354f";
+  ctx.fillRect(0, 338, 640, 62);
+  ctx.fillStyle = "#e5f8f5";
+  ctx.font = "bold 19px sans-serif";
+  ctx.fillText(started ? "Space to jump    •    " + score + " cleared" : "Press Space to run, then tap Space to jump", 320, 376);
+  drawHud();
+  requestAnimationFrame(frame);
+}
+frame(null);
+</script>

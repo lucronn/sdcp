@@ -1,0 +1,147 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>body { margin: 0 } canvas { display: block; touch-action: none }</style>
+<canvas width="640" height="400"></canvas>
+<script>
+const canvas = document.querySelector("canvas");
+const ctx = canvas.getContext("2d");
+let started = false;
+let score = 0;
+
+const layouts = [
+  [150, 248, 474, 168],
+  [384, 149, 120, 221],
+  [276, 270, 532, 200],
+  [526, 141, 215, 249],
+  [116, 158, 398, 260],
+  [466, 252, 308, 142],
+  [244, 164, 481, 245],
+  [470, 215, 151, 165]
+];
+let [ballX, ballY, targetX, targetY] = layouts[0];
+let grab = null;
+let ready = false;
+let elapsed = 0;
+let lastFrame = null;
+let delivery = null;
+
+document.addEventListener("keydown", event => {
+  if (event.code === "Space" && !event.repeat) started = true;
+});
+document.addEventListener("keyup", event => {
+  if (started && event.code === "Space") ready = true;
+});
+
+canvas.addEventListener("mousedown", event => {
+  if (!ready || event.button !== 0 || grab) return;
+  const dx = event.clientX - ballX;
+  const dy = event.clientY - ballY;
+  if (Math.hypot(dx, dy) <= 25) grab = {dx, dy};
+});
+
+function moveBall(event) {
+  ballX = event.clientX - grab.dx;
+  ballY = event.clientY - grab.dy;
+}
+
+function onTarget() {
+  return Math.abs(ballX - targetX) <= 39 && Math.abs(ballY - targetY) <= 39;
+}
+
+canvas.addEventListener("mousemove", event => {
+  if (grab) moveBall(event);
+});
+
+document.addEventListener("mouseup", event => {
+  if (!grab || event.button !== 0) return;
+  moveBall(event);
+  grab = null;
+  if (onTarget()) {
+    score++;
+    delivery = {x: targetX, y: targetY, time: elapsed};
+  }
+  [ballX, ballY, targetX, targetY] = layouts[score % layouts.length];
+});
+
+function disc(color, x, y, radius) {
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.arc(x, y, radius, 0, Math.PI * 2);
+  ctx.fill();
+}
+
+function table() {
+  ctx.fillStyle = "#163e36";
+  ctx.fillRect(0, 32, 640, 368);
+  ctx.fillStyle = "#fbf0d5";
+  ctx.fillRect(18, 92, 604, 230);
+  ctx.fillStyle = "#d5c9ab";
+  for (let x = 32; x < 620; x += 24) {
+    for (let y = 110; y < 320; y += 24) ctx.fillRect(x, y, 2, 2);
+  }
+  ctx.strokeStyle = "#c0b597";
+  ctx.lineWidth = 2;
+  ctx.setLineDash([6, 9]);
+  ctx.beginPath();
+  ctx.moveTo(ballX, ballY);
+  ctx.lineTo(targetX, targetY);
+  ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle = "#fdf0cb";
+  ctx.textAlign = "left";
+  ctx.font = "bold 30px Georgia, serif";
+  ctx.fillText("Parcel Press", 24, 72);
+  ctx.textAlign = "right";
+  ctx.font = "bold 18px monospace";
+  ctx.fillText(score + " DELIVERED", 615, 70);
+  ctx.textAlign = "center";
+  ctx.font = "bold 19px sans-serif";
+  ctx.fillStyle = started ? "#cbefc0" : "#ffd472";
+  ctx.fillText(started ? "Drag the red ball onto the blue square and release" : "Press Space to start deliveries", 320, 368);
+}
+
+function pieces() {
+  ctx.fillStyle = "#143d97";
+  ctx.fillRect(targetX - 39, targetY - 36, 78, 79);
+  ctx.fillStyle = "#2163e4";
+  ctx.fillRect(targetX - 39, targetY - 39, 78, 78);
+  ctx.strokeStyle = grab && onTarget() ? "#fff383" : "#85b9ff";
+  ctx.lineWidth = 3;
+  ctx.strokeRect(targetX - 33, targetY - 33, 66, 66);
+  disc("#452b2150", ballX + 2, ballY + (grab ? 11 : 5), 25);
+  disc("#9f1f28", ballX, ballY, 25);
+  disc("#ef3032", ballX, ballY - 2, 23);
+  disc("#ff9990", ballX - 8, ballY - 11, 5);
+  if (delivery) {
+    const age = elapsed - delivery.time;
+    if (age >= 0.5) {
+      delivery = null;
+    } else {
+      ctx.fillStyle = "#154739";
+      ctx.font = "bold 24px monospace";
+      ctx.fillText("+1", delivery.x, delivery.y - 45 * age);
+    }
+  }
+}
+
+function drawHud() {
+  ctx.fillStyle = "#11151c";
+  ctx.fillRect(0, 0, 640, 32);
+  function square(x, lit) {
+    ctx.fillStyle = lit ? "#fafafa" : "#454545";
+    ctx.fillRect(x - 8, 8, 16, 16);
+  }
+  square(24, started);
+  for (let i = 0; i < 8; i++) square(208 + i * 32, i < score);
+}
+
+function frame(now) {
+  if (started && lastFrame !== null) elapsed += (now - lastFrame) / 1000;
+  lastFrame = now;
+  table();
+  pieces();
+  drawHud();
+  requestAnimationFrame(frame);
+}
+frame(null);
+</script>

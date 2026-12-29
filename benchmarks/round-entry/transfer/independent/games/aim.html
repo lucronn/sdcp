@@ -1,0 +1,136 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Signal Pond</title>
+<style>
+  body { margin: 0; background: #102130 }
+  canvas { display: block; cursor: crosshair }
+</style>
+<canvas width="640" height="400"></canvas>
+<script>
+const canvas = document.querySelector("canvas");
+const ctx = canvas.getContext("2d");
+const lanes = [
+  { x: 120, y: 117, speed: 64, red: true },
+  { x: 498, y: 175, speed: -95, red: false },
+  { x: 357, y: 233, speed: -82, red: true },
+  { x: 74, y: 291, speed: 106, red: false },
+  { x: 466, y: 349, speed: 72, red: true }
+];
+let started = false;
+let hits = 0;
+let misses = 0;
+let lastFrame;
+const play = new Path2D("M 301 185 L 350 213 L 301 241 Z");
+const water = ctx.createLinearGradient(0, 82, 0, 400);
+water.addColorStop(0, "#14516a");
+water.addColorStop(1, "#09263f");
+
+function label(value, x, y, font, color, align = "center") {
+  ctx.fillStyle = color;
+  ctx.font = font;
+  ctx.textAlign = align;
+  ctx.fillText(value, x, y);
+}
+
+function disk(x, y, radius, color) {
+  ctx.beginPath();
+  ctx.arc(x, y, radius, 0, 2 * Math.PI);
+  ctx.fillStyle = color;
+  ctx.fill();
+}
+
+function paintWater() {
+  ctx.fillStyle = water;
+  ctx.fillRect(0, 32, 640, 368);
+  for (let i = 0; i < 88; i++) {
+    const x = (i * 147) % 640;
+    const y = 85 + (i * 79) % 309;
+    ctx.fillStyle = "#95e5ef25";
+    ctx.fillRect(x, y, 14 + (i % 8) * 5, 2);
+    ctx.fillRect(x + 15, y + 6, 9, 2);
+  }
+}
+
+function target(lane) {
+  const {x, y, red} = lane;
+  ctx.strokeStyle = "#b5faff65";
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.ellipse(x, y + 12, 34, 12, 0, 0, Math.PI * 2);
+  ctx.stroke();
+  disk(x, y + 3, 25, "#082238");
+  disk(x, y, 25, red ? "#ff3945" : "#2ad584");
+  disk(x, y, 16, red ? "#ab1435" : "#057858");
+  disk(x, y, 12, red ? "#ff3945" : "#2ad584");
+  disk(x, y, 4, red ? "#ffe7df" : "#defde0");
+}
+
+function draw() {
+  paintWater();
+  ctx.fillStyle = "#092132";
+  ctx.fillRect(0, 32, 640, 50);
+  label("SIGNAL POND", 24, 65, "bold 23px sans-serif", "#ecfaff", "left");
+  if (started) {
+    label(hits + " hits     " + misses + " misses", 615, 64, "bold 18px monospace", "#9fe7f2", "right");
+    for (const lane of lanes) target(lane);
+  } else {
+    label("Click the triangle to play", 320, 134, "bold 26px sans-serif", "#e4faff");
+    disk(320, 218, 56, "#061929");
+    disk(320, 213, 56, "#5ed7e6");
+    disk(320, 213, 52, "#071c31");
+    ctx.fillStyle = "#ffffff";
+    ctx.fill(play);
+    target({x: 151, y: 330, red: true});
+    target({x: 370, y: 330, red: false});
+    label("Hit red", 194, 337, "bold 20px sans-serif", "#f3fbff", "left");
+    label("Spare green", 413, 337, "bold 20px sans-serif", "#f3fbff", "left");
+  }
+  ctx.fillStyle = "#171717";
+  ctx.fillRect(0, 0, 640, 32);
+  ctx.fillStyle = started ? "#fafafa" : "#454545";
+  ctx.fillRect(16, 8, 16, 16);
+  for (let i = 0; i < 8; i++) {
+    ctx.fillStyle = i < hits ? "#fafafa" : "#454545";
+    ctx.fillRect(200 + 32 * i, 8, 16, 16);
+  }
+}
+
+canvas.addEventListener("click", event => {
+  if (event.button !== 0) return;
+  const x = event.offsetX;
+  const y = event.offsetY;
+  if (!started) {
+    if (!ctx.isPointInPath(play, x, y)) return;
+    started = true;
+    lastFrame = undefined;
+  } else {
+    const hit = lanes.find(lane => Math.hypot(lane.x - x, lane.y - y) <= 25);
+    if (hit && hit.red) {
+      hits++;
+      hit.x = hit.x < 320 ? 564 : 76;
+      hit.speed = hit.x < 320 ? Math.abs(hit.speed) : -Math.abs(hit.speed);
+    } else {
+      misses++;
+    }
+  }
+  draw();
+});
+
+function tick(now) {
+  const elapsed = (now - (lastFrame ?? now)) / 1000;
+  lastFrame = now;
+  if (started) {
+    for (const lane of lanes) {
+      lane.x += lane.speed * elapsed;
+      if (lane.x < 38 || lane.x > 602) {
+        lane.x = Math.max(38, Math.min(602, lane.x));
+        lane.speed *= -1;
+      }
+    }
+    draw();
+  }
+  requestAnimationFrame(tick);
+}
+draw();
+requestAnimationFrame(tick);
+</script>

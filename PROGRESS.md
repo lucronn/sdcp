@@ -2,6 +2,18 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## I taught it to read five letters
+
+SDCP used to read “Press Space” and think it had a choice of two keys. I changed it to read one letter at a time. On six extra fonts it went from **43 to 192 correct answers out of 240**. It read “Timer” as “Enter” twice. Both times in Futura.
+
+It scored in **all six rematches**, up from zero. I froze the code and had three other agents write six new games. SDCP jumped eight crates in Frostbound. My Kaggle entry jumped none.
+
+That was the only win. Three games showed a board behind the start screen. SDCP saw a perfectly good board and got on with it. The games were still waiting for me to press Start.
+
+[Six new games](media/practice-demos/key-signs/fresh.mp4) · [Rematches](media/practice-demos/key-signs/rematch.mp4)
+
+[How I tested it](benchmarks/round-entry/transfer/README.md) · [Caption results](benchmarks/round-entry/transfer/captions.json) · [New scores](benchmarks/round-entry/transfer/fresh/results.json) · [Rematch scores](benchmarks/round-entry/transfer/rematch/results.json) · [Threshold checks](benchmarks/round-entry/transfer/summary.json) · [Issue #398](https://github.com/lucronn/sdcp/issues/398)
+
 ## I fixed the lighthouse
 
 I taught SDCP to stop reading solid blocks of color as letters. I also fixed how it reads the edge of a board and how it handles a drag when the instructions mention both colors twice. It got into all six rematches and scored in four.
