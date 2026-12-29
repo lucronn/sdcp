@@ -1,0 +1,153 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Tide Stones</title>
+<style>body { margin: 0; background: #113538 } canvas { display: block }</style>
+<canvas width="640" height="400"></canvas>
+<script>
+"use strict";
+const canvas = document.querySelector("canvas");
+const g = canvas.getContext("2d");
+const black = 1, white = -1;
+const board = Array(64).fill(0);
+board[27] = board[36] = white;
+board[28] = board[35] = black;
+let started = false, turn = black, points = 0, lastMove = -1;
+let time = 0, replyAt = 0;
+const left = 264, topEdge = 56, pitch = 40;
+const ink = "#10393a", paper = "#fff5d8", gold = "#ffbd61";
+
+function movesFor(side) {
+  const choices = [];
+  for (let i = 0; i < 64; i++) {
+    if (board[i]) continue;
+    const flips = [];
+    for (let dx = -1; dx <= 1; dx++) {
+      for (let dy = -1; dy <= 1; dy++) {
+        if (!dx && !dy) continue;
+        let x = i % 8 + dx, y = Math.floor(i / 8) + dy;
+        const run = [];
+        while (x >= 0 && x < 8 && y >= 0 && y < 8) {
+          const j = 8 * y + x;
+          if (board[j] !== -side) {
+            if (board[j] === side) flips.push(...run);
+            break;
+          }
+          run.push(j);
+          x += dx;
+          y += dy;
+        }
+      }
+    }
+    if (flips.length) choices.push({i, flips});
+  }
+  return choices;
+}
+let choices = movesFor(black);
+
+function play(move) {
+  board[move.i] = turn;
+  lastMove = move.i;
+  for (const i of move.flips) board[i] = turn;
+  if (turn === black) points++;
+  turn = -turn;
+  choices = movesFor(turn);
+  if (!choices.length) {
+    turn = -turn;
+    choices = movesFor(turn);
+    if (!choices.length) turn = 0;
+  }
+  if (turn === white) replyAt = time + 700;
+}
+document.addEventListener("keydown", event => {
+  if (event.code === "Space" || event.key === " ") {
+    event.preventDefault();
+    if (!event.repeat) started = true;
+  }
+});
+canvas.addEventListener("click", event => {
+  if (!started || turn !== black || event.button !== 0) return;
+  const x = Math.floor((event.offsetX - left) / pitch);
+  const y = Math.floor((event.offsetY - topEdge) / pitch);
+  if (x < 0 || x > 7 || y < 0 || y > 7) return;
+  const move = choices.find(m => m.i === 8 * y + x);
+  if (move) play(move);
+});
+
+function box(x,y,w,h,c) {
+  g.fillStyle = c;
+  g.fillRect(x,y,w,h);
+}
+function circle(x,y,r,c) {
+  g.fillStyle = c;
+  g.beginPath();
+  g.arc(x,y,r,0,Math.PI * 2);
+  g.fill();
+}
+function label(text,x,y,font,c = paper) {
+  g.font = font;
+  g.fillStyle = c;
+  g.fillText(text,x,y);
+}
+function stone(x,y,side) {
+  circle(x,y+2,16,"#14514d");
+  circle(x,y,16,side === black ? "#05141e" : "#d6ceb5");
+  circle(x,y-1,15,side === black ? "#26333e" : "#fffcef");
+  circle(x-5,y-7,3,side === black ? "#45565f" : "#ffffff");
+}
+function draw() {
+  box(0,0,640,400,ink);
+  circle(164,98,37,gold);
+  for (let line = 0; line < 6; line++) {
+    g.strokeStyle = "#559b91";
+    g.lineWidth = 2;
+    g.beginPath();
+    for (let x = 0; x <= 228; x++) {
+      const y = 102 + line * 7 + 5 * Math.sin(x / 19 + line / 4);
+      if (!line) box(x,Math.floor(y),1,39,ink);
+      g.lineTo(x,y);
+    }
+    g.stroke();
+  }
+  label("Tide Stones",23,190,"bold 35px Georgia");
+  const b = board.filter(v => v === black).length;
+  const w = board.filter(v => v === white).length;
+  stone(41,230,black);
+  stone(41,275,white);
+  label("YOU",70,235,"bold 14px sans-serif");
+  label("COMPUTER",70,280,"bold 14px sans-serif");
+  label(String(b),175,237,"bold 21px monospace",gold);
+  label(String(w),175,282,"bold 21px monospace",gold);
+  box(23,313,192,46,gold);
+  const result = b === w ? "Draw" : b > w ? "You win" : "White wins";
+  const status = turn === black ? "Your move" : "White plays";
+  g.textAlign = "center";
+  label(!started ? "Space to start" : turn ? status : result,119,342,"bold 19px sans-serif",ink);
+  g.textAlign = "left";
+  box(left-5,topEdge-5,330,330,"#58968b");
+  for (let i = 0; i < 64; i++) {
+    const col = i % 8, row = Math.floor(i / 8);
+    const x = left + col * pitch, y = topEdge + row * pitch;
+    box(x,y,40,40,"#175453");
+    box(x+1,y+1,38,38,(col+row)%2 ? "#358277" : "#3d8b7f");
+    if (board[i]) stone(x+20,y+20,board[i]);
+    if (i === lastMove) circle(x+20,y+20,4,"#e4803c");
+    if (started && turn === black && choices.some(m => m.i === i))
+      circle(x+20,y+20,5,gold);
+  }
+  box(0,0,640,32,"#142329");
+  box(16,8,16,16,started ? "#fafafa" : "#454545");
+  for (let i = 0; i < 8; i++)
+    box(200+i*32,8,16,16,i < points ? "#fafafa" : "#454545");
+}
+function frame(now) {
+  time = now;
+  if (started && turn === white && time >= replyAt) {
+    const best = choices.reduce((a,b) => b.flips.length > a.flips.length ? b : a);
+    play(best);
+  }
+  draw();
+  requestAnimationFrame(frame);
+}
+draw();
+requestAnimationFrame(frame);
+</script>

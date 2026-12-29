@@ -1,0 +1,162 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Drift Buoys</title>
+<style>
+  body { margin: 0; background: #082332 }
+  canvas { display: block; cursor: crosshair }
+</style>
+<canvas width="640" height="400"></canvas>
+<script>
+"use strict";
+const canvas = document.querySelector("canvas");
+const ctx = canvas.getContext("2d");
+let entry = null;
+let now = 0;
+let hits = 0;
+let misses = 0;
+let splash = null;
+const buoys = [
+  { x: 142, y: 140, speed: 48, red: true },
+  { x: 418, y: 140, speed: 48, red: false },
+  { x: 242, y: 229, speed: -65, red: false },
+  { x: 526, y: 229, speed: -65, red: true },
+  { x: 76, y: 321, speed: 78, red: true },
+  { x: 368, y: 321, speed: 78, red: false }
+];
+
+function label(words, x, y, font, color) {
+  ctx.fillStyle = color;
+  ctx.font = font;
+  ctx.textAlign = "center";
+  ctx.fillText(words, x, y);
+}
+
+function disc(x, y, r, color) {
+  ctx.beginPath();
+  ctx.arc(x, y, r, 0, Math.PI * 2);
+  ctx.fillStyle = color;
+  ctx.fill();
+}
+
+function chart() {
+  ctx.fillStyle = "#105165";
+  ctx.fillRect(0, 32, 640, 368);
+  ctx.strokeStyle = "#236074";
+  ctx.beginPath();
+  for (let x = 0; x < 640; x += 40) {
+    ctx.moveTo(x, 32);
+    ctx.lineTo(x, 400);
+  }
+  for (let y = 40; y < 400; y += 40) {
+    ctx.moveTo(0, y);
+    ctx.lineTo(640, y);
+  }
+  ctx.stroke();
+  ctx.strokeStyle = "#368193";
+  ctx.beginPath();
+  for (let i = 0; i < 50; i++) {
+    const x = (i * 173) % 640;
+    const y = 40 + (i * 89) % 355;
+    ctx.moveTo(x, y);
+    ctx.quadraticCurveTo(x + 5, y + 6, x + 10, y);
+    ctx.quadraticCurveTo(x + 15, y + 6, x + 20, y);
+  }
+  ctx.stroke();
+}
+
+function buoy(x, y, red) {
+  const paint = red ? "#f43949" : "#1bbe70";
+  disc(x, y + 5, 30, "#092c3e");
+  disc(x, y, 30, "#fff3d1");
+  disc(x, y, 27, paint);
+  disc(x, y, 17, "#fff3d1");
+  disc(x, y, 13, paint);
+}
+
+function opening() {
+  label("H A R B O R    •    T A R G E T    R A N G E", 320, 82, "bold 14px monospace", "#91e0da");
+  label("Drift Buoys", 320, 150, "italic bold 68px Georgia", "#fff3d1");
+  label("CLICK TO PLAY", 320, 193, "bold 16px monospace", "#fff3d1");
+  disc(320, 245, 42, "#f4be68");
+  disc(320, 245, 39, "#071d2f");
+  ctx.fillStyle = "#ffffff";
+  ctx.beginPath();
+  ctx.moveTo(307, 221);
+  ctx.lineTo(348, 245);
+  ctx.lineTo(307, 269);
+  ctx.closePath();
+  ctx.fill();
+  buoy(155, 338, true);
+  buoy(388, 338, false);
+  label("Hit red", 235, 345, "bold 20px sans-serif", "#fff3d1");
+  label("Avoid green", 495, 345, "bold 20px sans-serif", "#fff3d1");
+}
+
+function position(buoy, time) {
+  const distance = buoy.x + time * buoy.speed;
+  return {
+    x: ((distance % 640) + 640) % 640,
+    y: buoy.y + 7 * Math.sin(distance / 57)
+  };
+}
+
+function play(time) {
+  ctx.fillStyle = "#092d40";
+  ctx.fillRect(0, 32, 640, 50);
+  label("Drift Buoys", 93, 65, "italic bold 25px Georgia", "#fff3d1");
+  label("HITS  " + hits, 398, 63, "bold 18px monospace", "#fff3d1");
+  label("MISSES  " + misses, 545, 63, "bold 18px monospace", "#91e0da");
+  for (const target of buoys) {
+    if (target.until > time) continue;
+    const { x, y } = position(target, time);
+    buoy(x, y, target.red);
+  }
+  if (splash && time - splash.time < 0.4) {
+    const rise = 40 * (time - splash.time);
+    label(splash.text, splash.x, splash.y - rise, "bold 24px monospace", "#fff3d1");
+  }
+  label("CLICK RED    /    AVOID GREEN", 320, 386, "bold 14px monospace", "#a2ede1");
+}
+
+canvas.addEventListener("click", event => {
+  if (event.button !== 0) return;
+  const x = event.offsetX;
+  const y = event.offsetY;
+  if (entry === null) {
+    if (x >= 307 && x <= 348 && Math.abs(y - 245) <= (348 - x) * 24 / 41) {
+      entry = now;
+    }
+    return;
+  }
+  const time = (now - entry) / 1000;
+  const target = buoys.find(item => {
+    const p = position(item, time);
+    return !(item.until > time) && Math.hypot(x - p.x, y - p.y) <= 30;
+  });
+  if (target) target.until = time + 0.85;
+  if (target && target.red) {
+    hits++;
+    splash = { x, y, time, text: "+1" };
+  } else {
+    misses++;
+    splash = { x, y, time, text: "MISS" };
+  }
+});
+
+function frame(timestamp) {
+  now = timestamp;
+  chart();
+  if (entry === null) opening();
+  else play((now - entry) / 1000);
+  ctx.fillStyle = "#092332";
+  ctx.fillRect(0, 0, 640, 32);
+  ctx.fillStyle = entry === null ? "#454545" : "#fafafa";
+  ctx.fillRect(16, 8, 16, 16);
+  for (let i = 0; i < 8; i++) {
+    ctx.fillStyle = hits > i ? "#fafafa" : "#454545";
+    ctx.fillRect(200 + i * 32, 8, 16, 16);
+  }
+  requestAnimationFrame(frame);
+}
+frame(0);
+</script>

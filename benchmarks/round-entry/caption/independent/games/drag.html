@@ -1,0 +1,124 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Parcel Pop</title>
+<style>body{margin:0}canvas{display:block;touch-action:none}</style>
+<canvas width="640" height="400"></canvas>
+<script>
+const canvas = document.querySelector('canvas');
+const ctx = canvas.getContext('2d');
+const ink = '#193038';
+const routes = [
+  [158,238,464,190], [509,256,221,168], [324,154,118,272],
+  [94,177,533,228], [410,272,240,151], [191,162,442,267],
+  [528,172,314,271], [248,266,482,160], [406,159,114,229]
+];
+let started = false, points = 0, grip = null, flash = 0, lastFrame;
+let [x,y,goalX,goalY] = routes[0];
+document.addEventListener('keydown', event => {
+  if (event.code !== 'Space' || event.repeat || started) return;
+  event.preventDefault();
+  started = true;
+});
+canvas.addEventListener('pointerdown', event => {
+  if (!started || event.button !== 0 || grip || !event.isPrimary) return;
+  if (Math.hypot(event.clientX-x,event.clientY-y)>26) return;
+  grip = {id:event.pointerId,dx:event.clientX-x,dy:event.clientY-y};
+  canvas.setPointerCapture(event.pointerId);
+});
+function move(event) {
+  x = event.clientX-grip.dx;
+  y = event.clientY-grip.dy;
+}
+canvas.addEventListener('pointermove', event => {
+  if (grip && event.pointerId === grip.id) move(event);
+});
+function reset() {
+  grip = null;
+  [x,y,goalX,goalY] = routes[points % routes.length];
+}
+canvas.addEventListener('pointerup', event => {
+  if (!grip || event.pointerId !== grip.id || event.button !== 0) return;
+  move(event);
+  if (Math.abs(x-goalX)<=41 && Math.abs(y-goalY)<=41) {
+    points++;
+    flash = 0.65;
+  }
+  reset();
+});
+canvas.addEventListener('lostpointercapture', event => {
+  if (grip && event.pointerId === grip.id) reset();
+});
+
+function rect(x,y,w,h,color,radius = 0) {
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.roundRect(x,y,w,h,radius);
+  ctx.fill();
+}
+function disc(x,y,r,color) {
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.arc(x,y,r,0,2*Math.PI);
+  ctx.fill();
+}
+function label(text,x,y,font,color,align = 'center') {
+  ctx.fillStyle = color;
+  ctx.textAlign = align;
+  ctx.font = font;
+  ctx.fillText(text,x,y);
+}
+function board() {
+  rect(0,32,640,368,ink);
+  rect(14,96,612,232,'#97baab',18);
+  rect(14,92,612,231,'#fcf5dc',18);
+  for (let i=40;i<620;i+=20) {
+    for (let j=108;j<320;j+=20) disc(i,j,1.2,'#d6d9c2');
+  }
+  for(const a of [27,613]) {
+    for(const b of [106,309]) {
+      disc(a,b,4,'#b6b9a5');
+      rect(a-2.5,b-1,5,2,'#f5efdb');
+    }
+  }
+  rect(goalX-41,goalY-36,82,82,'#194496',5);
+  rect(goalX-41,goalY-41,82,82,'#1668ec',4);
+  ctx.strokeStyle = '#a0cdff';
+  ctx.lineWidth = 2;
+  ctx.setLineDash([5,5]);
+  ctx.strokeRect(goalX-34,goalY-34,68,68);
+  ctx.setLineDash([]);
+  if(grip) disc(x+7,y+11,27,'#31313133');
+  else disc(x+2,y+5,26,'#31313133');
+  const red = ctx.createRadialGradient(x-9,y-11,2,x,y,26);
+  red.addColorStop(0,'#ff6250');
+  red.addColorStop(0.62,'#f12d32');
+  red.addColorStop(1,'#c91928');
+  disc(x,y,26,red);
+  disc(x-9,y-11,4,'#ffb7a0');
+}
+function draw() {
+  board();
+  label('Parcel Pop',23,75,'900 35px sans-serif','#ffe690','left');
+  label('Deliveries  '+points,614,72,'bold 21px monospace',flash>0 ? '#8af4b5':'#fff9db','right');
+  if (started) {
+    label(flash>0 ? 'Delivered!' : 'Drag the red ball onto the blue square and release',320,372,'bold 20px sans-serif',flash>0 ? '#8af4b5':'#fff9db');
+  } else {
+    rect(191,340,258,44,'#ffe690',9);
+    label('Press Space to start',320,370,'bold 22px sans-serif',ink);
+  }
+  ctx.fillStyle = '#11252c';
+  ctx.fillRect(0,0,640,32);
+  for(let i=-1;i<8;i++) {
+    ctx.fillStyle = (i<0 ? started : i<points) ? '#fafafa' : '#454545';
+    ctx.fillRect(i<0 ? 16 : 200+32*i,8,16,16);
+  }
+}
+function frame(now) {
+  if(lastFrame !== undefined) flash = Math.max(0, flash-(now-lastFrame)/1000);
+  lastFrame = now;
+  draw();
+  requestAnimationFrame(frame);
+}
+draw();
+requestAnimationFrame(frame);
+</script>

@@ -1,0 +1,148 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Copper Range</title>
+<style>body { margin:0; background:#202038 } canvas { display:block }</style>
+<canvas width="640" height="400"></canvas>
+<script>
+"use strict";
+const canvas = document.querySelector("canvas");
+const ctx = canvas.getContext("2d");
+const cols = 12, rows = 8, cells = cols * rows;
+const left = 24, topEdge = 92, pitch = 35;
+const deposits = [3,10,13,18,23,32,38,40,46,54,60,64,69,75,83,89,94];
+const mines = new Set(deposits), open = new Set();
+const midnight = "#202038", lavender = "#bab3da", peach = "#ffb578";
+let state = "waiting", points = 0, hit = -1, attempt = 0;
+
+function neighbors(i) {
+  const x = i % cols, y = Math.floor(i / cols);
+  const near = [];
+  for (let row = Math.max(y-1,0); row <= Math.min(y+1,rows-1); row++) {
+    for (let col = Math.max(x-1,0); col <= Math.min(x+1,cols-1); col++) {
+      const j = row * cols + col;
+      if (i !== j) near.push(j);
+    }
+  }
+  return near;
+}
+const around = Array.from({length:cells}, (_,i) => neighbors(i));
+function count(i) {
+  return around[i].filter(j => mines.has(j)).length;
+}
+function reveal(i) {
+  if (open.has(i)) return;
+  if (!open.size && mines.has(i)) {
+    let replacement = (i + 47) % cells;
+    while (mines.has(replacement)) replacement = (replacement + 1) % cells;
+    mines.delete(i);
+    mines.add(replacement);
+  }
+  if (mines.has(i)) {
+    hit = i;
+    state = "lost";
+    return;
+  }
+  points++;
+  const pending = [i];
+  while (pending.length) {
+    const j = pending.pop();
+    if (open.has(j)) continue;
+    open.add(j);
+    if (count(j) === 0) pending.push(...around[j]);
+  }
+  if (open.size + mines.size === cells) state = "won";
+}
+document.addEventListener("keydown", event => {
+  if (event.key !== "Enter" || event.repeat) return;
+  if (state === "lost") {
+    open.clear();
+    mines.clear();
+    attempt++;
+    for (const i of deposits) mines.add((i + attempt * 19) % cells);
+    hit = -1;
+  }
+  if (state === "waiting" || state === "lost") state = "playing";
+});
+canvas.addEventListener("click", event => {
+  if (state !== "playing" || event.button !== 0) return;
+  const x = Math.floor((event.offsetX - left) / pitch);
+  const y = Math.floor((event.offsetY - topEdge) / pitch);
+  if (x >= 0 && x < cols && y >= 0 && y < rows) reveal(y * cols + x);
+});
+
+function rect(x,y,w,h,color) {
+  ctx.fillStyle = color;
+  ctx.fillRect(x,y,w,h);
+}
+function text(str,x,y,size,color,align="left") {
+  ctx.textAlign = align;
+  ctx.font = "bold " + size + "px monospace";
+  ctx.fillStyle = color;
+  ctx.fillText(str,x,y);
+}
+function peak(x,y,w,h,color) {
+  ctx.beginPath();
+  ctx.moveTo(x,y);
+  ctx.lineTo(x+w/2,y-h);
+  ctx.lineTo(x+w,y);
+  ctx.fillStyle = color;
+  ctx.fill();
+}
+function tile(i) {
+  const x = left + (i % cols) * pitch, y = topEdge + Math.floor(i/cols) * pitch;
+  if (state === "lost" && mines.has(i)) {
+    rect(x+1,y+1,33,33,i === hit ? "#fe625a" : "#edb4a9");
+    rect(x+10,y+10,15,15,midnight);
+    rect(x+16,y+6,3,23,midnight);
+    rect(x+6,y+16,23,3,midnight);
+    rect(x+12,y+12,4,4,"#fff4d8");
+  } else if (open.has(i)) {
+    rect(x+1,y+1,33,33,"#f8ebcc");
+    const n = count(i);
+    const colors = ["","#235da0","#257457","#b54238","#623283","#9b405c"];
+    if (n) text(String(n),x+17.5,y+25,22,colors[n] || midnight,"center");
+  } else {
+    rect(x+1,y+1,33,33,"#9d4e44");
+    rect(x+1,y+1,33,29,"#e98b58");
+    rect(x+1,y+1,33,3,"#ffbd7a");
+    rect(x+1,y+4,3,26,"#f8a163");
+    rect(x+14,y+14,7,4,"#cb704b");
+  }
+}
+function draw() {
+  rect(0,0,640,400,midnight);
+  text("COPPER RANGE",23,73,30,"#fff0c9");
+  text("MINE SURVEY",440,71,16,lavender,"right");
+  rect(20,88,428,288,"#3c3143");
+  for (let i = 0; i < cells; i++) tile(i);
+  ctx.beginPath();
+  ctx.arc(558,108,32,0,Math.PI*2);
+  ctx.fillStyle = peach;
+  ctx.fill();
+  peak(466,159,119,73,"#a9779c");
+  peak(510,159,114,55,"#755a8b");
+  peak(475,159,100,39,"#584b77");
+  rect(466,159,158,3,lavender);
+  text("MINES",471,198,16,lavender);
+  text(String(mines.size),616,198,23,peach,"right");
+  text("SAFE LEFT",471,233,16,lavender);
+  text(String(cells-mines.size-open.size),616,233,23,peach,"right");
+  const messages = {
+    waiting: ["Enter", "to start"],
+    playing: ["Left-click", "to reveal"],
+    lost: ["Mine hit!", "Enter to retry"],
+    won: ["All clear!", "Survey done"]
+  };
+  const [headline, caption] = messages[state];
+  rect(467,268,154,102,"#393653");
+  rect(467,268,154,4,peach);
+  text(headline,544,313,22,"#fff0c9","center");
+  text(caption,544,342,16,lavender,"center");
+  rect(0,0,640,32,"#161625");
+  rect(16,8,16,16,state !== "waiting" ? "#fafafa" : "#454545");
+  for (let i = 0; i < 8; i++)
+    rect(200+32*i,8,16,16,points > i ? "#fafafa" : "#454545");
+  requestAnimationFrame(draw);
+}
+draw();
+</script>

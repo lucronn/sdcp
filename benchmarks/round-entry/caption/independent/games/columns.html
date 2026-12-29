@@ -1,0 +1,209 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Orchard Four</title>
+<style>
+  body { margin: 0; background: #f6ebce }
+  canvas { display: block }
+</style>
+<canvas width="640" height="400"></canvas>
+<script>
+"use strict";
+const canvas = document.querySelector("canvas");
+const ctx = canvas.getContext("2d");
+const spruce = "#15463a";
+const cream = "#fff1cf";
+const peach = "#ffa931";
+const plum = "#a569e8";
+let board = [];
+let state = "opening";
+let moves = 0;
+let humanDrops = 0;
+let now = 0;
+let deadline = 0;
+let drop = null;
+let result = "";
+let line = [];
+
+function newBoard() {
+  board = Array.from({length: 7}, () => []);
+  state = "human";
+  moves = 0;
+  result = "";
+  line = [];
+}
+
+function winningLine(col, row, player) {
+  for (const [dx, dy] of [[1, 0], [0, 1], [1, 1], [1, -1]]) {
+    const cells = [[col, row]];
+    for (const direction of [-1, 1]) {
+      let x = col + dx * direction;
+      let y = row + dy * direction;
+      while (board[x] && board[x][y] === player) {
+        cells.push([x, y]);
+        x += dx * direction;
+        y += dy * direction;
+      }
+    }
+    if (cells.length >= 4) return cells;
+  }
+  return [];
+}
+
+function computerChoice() {
+  const choices = [3, 2, 4, 1, 5, 0, 6].filter(col => board[col].length < 6);
+  for (const side of [2, 1]) {
+    for (const col of choices) {
+      if (winningLine(col, board[col].length, side).length) return col;
+    }
+  }
+  return choices[0];
+}
+
+function release(col, player) {
+  const row = board[col].length;
+  drop = { col, row, player, start: now, duration: 130 + (5 - row) * 30 };
+  state = "falling";
+}
+
+function settle() {
+  const { col, row, player } = drop;
+  board[col].push(player);
+  drop = null;
+  moves++;
+  if (player === 1) humanDrops++;
+  line = winningLine(col, row, player);
+  if (line.length || moves === 42) {
+    state = "finished";
+    result = player === 1 ? "You win!" : "Computer wins";
+    if (!line.length) result = "Draw";
+    deadline = now + 2000;
+  } else if (player === 1) {
+    state = "thinking";
+    deadline = now + 390;
+  } else {
+    state = "human";
+  }
+}
+
+document.addEventListener("keydown", event => {
+  if (state === "opening" && event.key === "Enter" && !event.repeat) newBoard();
+});
+
+canvas.addEventListener("click", event => {
+  if (state !== "human" || event.button !== 0) return;
+  if (event.offsetY < 50 || event.offsetY >= 366) return;
+  const col = Math.floor((event.offsetX - 266) / 50);
+  if (board[col] && board[col].length < 6) release(col, 1);
+});
+
+function label(words, x, y, font, color = spruce) {
+  ctx.fillStyle = color;
+  ctx.font = font;
+  ctx.textAlign = "center";
+  ctx.fillText(words, x, y);
+}
+
+function disc(x, y, radius, color) {
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.arc(x, y, radius, 0, 2 * Math.PI);
+  ctx.fill();
+}
+
+function box(x, y, width, height, radius, color) {
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.roundRect(x, y, width, height, radius);
+  ctx.fill();
+}
+
+function piece(x, y, player) {
+  const gold = player === 1;
+  disc(x, y, 20, gold ? "#c76a1c" : "#693c94");
+  disc(x, y - 2, 19, gold ? peach : plum);
+  disc(x, y - 2, 14, gold ? "#ffd578" : "#cca4fa");
+  disc(x, y - 2, 12, gold ? peach : plum);
+  disc(x - 6, y - 9, 3, gold ? "#ffe9ba" : "#ead8ff");
+}
+
+function sidebar() {
+  ctx.fillStyle = "#f8edce";
+  ctx.fillRect(0, 32, 640, 368);
+  disc(115, 73, 16, "#ed9630");
+  disc(141, 73, 16, "#9355b8");
+  ctx.fillStyle = "#4f8f53";
+  ctx.beginPath();
+  ctx.ellipse(123, 51, 14, 6, 0.45, 0, 2 * Math.PI);
+  ctx.fill();
+  label("Orchard", 128, 130, "bold 45px Georgia");
+  label("Four", 128, 173, "bold 49px Georgia");
+  piece(57, 212, 1);
+  piece(159, 212, 2);
+  label("You", 97, 217, "bold 16px sans-serif");
+  label("CPU", 207, 217, "bold 16px sans-serif");
+  if (state === "opening") {
+    label("Default  •  You go first", 128, 265, "bold 15px sans-serif");
+    box(28, 287, 200, 60, 13, spruce);
+    label("Press Enter", 128, 325, "bold 23px sans-serif", cream);
+    label("to start", 128, 372, "bold 17px sans-serif");
+  } else {
+    let heading = "Computer";
+    let detail = "Waiting for a move";
+    if (state === "finished") {
+      heading = result;
+      detail = "New match shortly";
+    } else if (state === "human") {
+      heading = "Your turn";
+      detail = "Click a column";
+    } else if (drop && drop.player === 1) {
+      heading = "Your disc";
+      detail = "Dropping…";
+    }
+    label(heading, 128, 285, "bold 27px Georgia");
+    label(detail, 128, 315, "bold 16px sans-serif");
+    label("Discs placed  " + humanDrops, 128, 366, "bold 15px monospace");
+  }
+}
+
+function grid() {
+  box(257, 54, 368, 319, 22, "#0a312b");
+  box(257, 48, 368, 319, 22, spruce);
+  for (let col = 0; col < 7; col++) {
+    for (let row = 0; row < 6; row++) {
+      const x = 291 + col * 50;
+      const y = 333 - row * 50;
+      disc(x, y, 21, "#092b29");
+      disc(x, y + 2, 19, "#3b7763");
+      if (board[col] && board[col][row]) piece(x, y, board[col][row]);
+    }
+  }
+  for (const [col, row] of line) {
+    disc(291 + col * 50, 331 - row * 50, 7, cream);
+  }
+  if (drop) {
+    const elapsed = (now - drop.start) / drop.duration;
+    const y = 53 + (280 - drop.row * 50) * elapsed * elapsed;
+    piece(291 + drop.col * 50, y, drop.player);
+  }
+  label("Four across, down or diagonally wins", 441, 392, "bold 15px sans-serif");
+}
+
+function frame(timestamp) {
+  now = timestamp;
+  if (state === "thinking" && now >= deadline) release(computerChoice(), 2);
+  if (state === "finished" && now >= deadline) newBoard();
+  if (drop && now >= drop.start + drop.duration) settle();
+  sidebar();
+  grid();
+  ctx.fillStyle = "#092d28";
+  ctx.fillRect(0, 0, 640, 32);
+  ctx.fillStyle = state === "opening" ? "#454545" : "#fafafa";
+  ctx.fillRect(16, 8, 16, 16);
+  for (let i = 0; i < 8; i++) {
+    ctx.fillStyle = humanDrops > i ? "#fafafa" : "#454545";
+    ctx.fillRect(200 + i * 32, 8, 16, 16);
+  }
+  requestAnimationFrame(frame);
+}
+frame(0);
+</script>

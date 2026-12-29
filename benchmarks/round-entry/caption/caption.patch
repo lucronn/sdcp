@@ -1,0 +1,420 @@
+--- a/agent.py
++++ b/agent.py
+@@ -6697,6 +6697,7 @@
+             return floor, figures, True
+     # A lone horizon can precede the tightly spaced edges of the track.
+     # Examine only the top seam of each band, never a stripe within it.
++    striped_fallback = None
+     for i, floor in enumerate(edges[:-2]):
+         if edges[i + 2] - floor >= h * .08 or (i and floor - edges[i - 1] < h * .08):
+             continue
+@@ -6713,6 +6714,13 @@
+                    and b - t >= h * .025 and 3 <= r - l <= w * .17]
+         if (crowded or i) and len(figures) >= 2:
+             return floor, figures, True
++        # Preserve the palette-based floor and its jump timing when available.
++        # Otherwise three distinct full-width seams can support a grounded pair.
++        if (not i and len(figures) == 2 and min(rows[y] for y in edges[:3]) >= 230
++                and min(edges[1] - floor, edges[2] - edges[1]) >= 2):
++            left, right = sorted(figures)
++            if left[0] > 0 and left[2] < right[0] and right[2] < w and abs(left[3] - right[3]) <= 1:
++                striped_fallback = floor, figures, True
+         if figures and any(t == 0 and top + b >= floor - 3 for _, t, _, b in parts):
+             return floor, figures, False
+         # A sharp double edge can mark the track even without a horizon.
+@@ -6732,7 +6740,7 @@
+     coverage = edge.resize((1, h), Image.Resampling.BOX).tobytes()
+     floor = max(range(h // 4, max(h // 4 + 1, h * 19 // 20)), key=coverage.__getitem__)
+     if coverage[floor] < 53:
+-        return None
++        return striped_fallback
+     top = max(0, floor - round(h * .4))
+     # A differently colored sky or a connected skyline can make the entire
+     # running lane one component. Estimate the background along the ground
+@@ -8398,6 +8406,10 @@
+                  rf" {onto} {obj}{scene} {reward}")
+     arrival = (rf"(?:each|every) time (?:the cent(?:er|re) of )?{obj} lands {onto} {obj},? "
+                rf"(?:you {reward}|a {fresh} (?:pickup and destination|pair) appears?)")
++    # "Through" may describe a waypoint. Only accept it in a tally when the
++    # gesture itself names both endpoints and explicitly releases there.
++    explicit_drop = (len(source) == len(destination) == 1 and source[0][0] and destination[0][0]
++                     and re.search(rf"\b{release} there(?:{purpose})?$", gesture))
+     for clause in text.split(". "):
+         if effects(clause) or re.fullmatch(context, clause):
+             continue
+@@ -8407,6 +8419,10 @@
+             source.append(receiving.group(3, 4))
+             continue
+         count = re.fullmatch(rf"(?:deliver|move|drop|place) {obj} as (?:you can|possible)(?: {onto} {obj})?", clause)
++        if not count and explicit_drop:
++            count = re.fullmatch(
++                rf"(?:send|deliver|move|drop|place) as many {COLOR_NAME} ([a-z]+s) as (?:you can|possible) "
++                rf"(?:through|{onto}) (?:the |an? )?{COLOR_NAME} ([a-z]+)", clause)
+         if count:
+             source.append(count.group(1, 2))
+             if count[4]:
+@@ -8459,9 +8475,9 @@
+     """Require one literal click, motion, and agreement on every named role."""
+     from targeting import (ADVICE, AIMING, CHANGE, CLICK, DURATION, EFFECT, EVENT, INCREMENT, MOTION,
+                            NOUN, OTHER_RULE, PENALTY, PRIMARY, PUNISH, REAPPEAR, RESTRICT, SCORE_EVENT,
+-                           SHADES, SHAPE, SHOT_VERB, TRACK_SHADES, TRAVEL, clauses, neutral_aside, plural,
+-                           reserved_word, reward_action, singular)
+-    gesture = re.sub(rf"^{AIMING},? (?:and |then )(?={CLICK} )", "", gesture)
++                           SHADES, SHAPE, SHOT_VERB, TRACK_SHADES, TRAVEL, neutral_aside, plural,
++                           reserved_word, reward_action, singular, track_clauses)
++    gesture = re.sub(rf"^{AIMING},? (?:and |then )(?={CLICK} |fire )", "", gesture)
+     command, _, warning = gesture.partition(". ")
+     penalty = re.fullmatch(rf"(?:hitting|clicking|shooting) {COLOR_NAME} (?:{PENALTY})",
+                            re.sub(r"\bsights\b", "aim", warning))
+@@ -8477,8 +8493,9 @@
+         rf",? and (?:avoid|ignore) (?:the )?{COLOR_NAME} (?:ones|\2)", gesture)
+     strike = rf"(?:{SHOT_VERB}|photograph|scan|mark)"
+     reward = rf" for (?:points|{INCREMENT}(?: each| apiece)?)"
+-    exclude = (r"(?:ignore|avoid|spare|dodge|steer clear of|stay away from|keep your fire off|"
++    exclude = (r"(?:ignore|avoid|spare|dodge|steer clear of|stay away from|keep clear of|keep your fire off|"
+                rf"(?:never|don't|do not) (?:{CLICK}|{strike}|touch))")
++    passing = r"(?:alone|pass(?: untouched)?|(?:go|pass|fly|float|drift|glide|move|roll|slide) (?:by|past))"
+     # A control can name the clickable part while the goal names the whole.
+     # Require a matching action and motion, plus a separately scored subject.
+     marks, scored, warnings = [], [], set()
+@@ -8492,8 +8509,17 @@
+     moving = pronoun = definite = multiple = False
+
+     def parts():
++        # game_instructions may also include the trailing control in the goal.
++        bindings = set()
+         for field, goal in ((gesture, False), (text, True)):
+-            for clause in clauses(re.sub(r",? and (?=let |spare )", ". ", field)):
++            field = re.sub(r",? and (?=let |spare |keep clear of )", ". ", field)
++            field = re.sub(rf"((?:follow|track) the {MOTION} targets with (?:your|the) (?:mouse|pointer))"
++                           rf" and (?={CLICK} )", r"\1. ", field)
++            for clause in track_clauses(field):
++                if not goal:
++                    bindings.add(clause)
++                elif clause in bindings and re.match(CLICK, clause):
++                    continue
+                 yield clause, goal
+
+     def consequence(effect):
+@@ -8509,11 +8535,38 @@
+                 or re.fullmatch(subject + r" will [a-z]+(?: briefly| temporarily| for " + DURATION + ")?", effect))
+
+     for clause, goal in parts():
++        # "Each target you hit" permits a choice of tracks even when
++        # reducing the relative clause to "hit target" loses the quantifier.
++        original = clause
+         clause = reward_action(clause)
++        repeated = clause != original and original.startswith(("each ", "every "))
++        clause = re.sub(rf"^try to (?={strike} )", "", clause)
++        clause = re.sub(r"^avoid (?:clicking|shooting|hitting|touching) ", "avoid ", clause)
++        clause = re.sub(r"^avoid any (?:of the )?", "avoid ", clause)
++        clause = re.sub(r"^score as many hits on (?:the )?", "hit as many ", clause)
++        clause = re.sub(r" as (?:they cross|it crosses) the ", " moving across the ", clause)
++        clause = re.sub(r" (as they move past) you$", r" \1", clause)
++        clause = re.sub(r" (as (?:possible|you can)) while they move$", r" as they move \1", clause)
++        # A device legend can supply the click, but the goal must still
++        # select a color and agree with the named class of objects.
++        trigger = re.fullmatch(rf"(?:use )?{PRIMARY} to (?:shoot|hit|fire) (?:at )?(.+)", clause)
++        if trigger:
++            item = trigger[1]
++            if re.fullmatch(rf"(?:(?:a|the|each) )?(?:{MOTION} )?targets?", item):
++                names.add("target")
++                clicks += 1
++                moving |= bool(re.search(MOTION, item))
++                continue
++            if not re.fullmatch(subject, item):
++                return
++            clause = "left click " + item
+         clause = re.sub(r" to (?:take|snap) (?:a |the )?(?:photos?|photographs?|pictures?)$",
+                         " to photograph them", clause)
+         # A voluntary purpose still has to resolve to an action on the same object.
+         if re.match(CLICK, clause):
++            clause = re.sub(r" (?:with|using) (?:the |your |a )?left (?:click|(?:mouse )?button)$", "", clause)
++            clause = re.sub(rf"^({CLICK} (?:the )?{MOTION}) targets that are {COLOR_NAME}$", r"\1 \2 targets", clause)
++            clause = re.sub(rf"^({CLICK}) directly on ", r"\1 ", clause)
+             clause = re.sub(r" (?:(?:each|every|any) time|whenever|when) you "
+                             r"(?:want|wish|choose|intend|need) to ", " to ", clause)
+         if re.match(rf"(?:{strike}|{CLICK}) ", clause):
+@@ -8531,6 +8584,7 @@
+             if color:
+                 rewards.add(color[1])
+             continue
++        clause = re.sub(rf"^a hit on {COLOR_NAME} (?=counts as a miss$)", r"a \1 hit ", clause)
+         loss = re.fullmatch(rf"(?:a miss or )?(?:a|each|every) {COLOR_NAME} {EVENT} {cost}", clause)
+         if not loss:
+             loss = re.fullmatch(rf"(?:(?:a|each|every|any) )?{COLOR_NAME} {EVENT} "
+@@ -8538,23 +8592,34 @@
+         if loss:
+             avoid.add(loss[1])
+             continue
+-        if re.fullmatch(rf"(?:follow|track) the {MOTION} targets with (?:your|the) mouse", clause):
++        # An unqualified statement of target motion can bind "ones" in
++        # another clause. Motion confined to a warning never suffices.
++        group_motion = re.fullmatch(
++            rf"(?:follow|track) the {MOTION} targets with (?:your|the) (?:mouse|pointer)|"
++            rf"(?:the )?targets (?:are (?:{MOTION}|on the move)|{TRAVEL}(?: as you shoot)?)", clause)
++        if group_motion:
++            place = group_motion["place"]
++            if place and (reserved_word(place, COLOR_NAME) or OTHER_RULE.fullmatch(place)):
++                return
+             names.add("target")
+             moving = True
+             continue
+-        if re.fullmatch(rf"(?:use )?{PRIMARY} to (?:take a shot|shoot|fire)|"
+-                        rf"(?:shoot|fire) with {PRIMARY}|{CLICK} each target you want to hit", clause):
++        if re.fullmatch(rf"(?:use )?{PRIMARY} (?:to (?:take a shot|shoot|fire)|for each shot)|"
++                        rf"(?:shoot|fire)(?: a single shot)? with {PRIMARY}|{CLICK} each target you want to hit", clause):
+             clicks += 1
+             continue
+         for role, pattern in (
+-            (hit, rf"{CLICK} (?:on )?{subject}(?: for (?:points|a hit)| to score (?:a |one )(?:point|hit)| to {strike} (?:it|them))?"),
+-            (hit, rf"(?:score|earn|get) (?:a|one) (?:point|hit) for {obj} you {strike}(?: in motion| while moving)?"),
++            (hit, rf"{CLICK} (?:on )?{subject}(?: for (?:points|a hit)| to score (?:a |one )(?:point|hit)"
++                  rf"| to {strike} (?:it|them)| as (?:possible|you can))?"),
++            (hit, rf"(?:score|earn|get) (?:a|one) (?:point|hit) for {obj} you (?:{strike}|pick off)(?: in motion| while moving)?"),
+             (hit, rf"(?:{strike}|pick off) {subject}(?: as (?:possible|you can)(?: (?:in|within) {DURATION})?"
+                   rf"|{reward})?"),
+             (described, rf"{obj} {travel}"),
++            (described, rf"a hit on {obj} {CHANGE} {INCREMENT}"),
++            (described, rf"{obj} (?:are worth|earn) (?:points|{INCREMENT}|one hit)(?: apiece)?"),
+             (hit, rf"(?:see how many )?{obj} you (?:can hit|hit earns a point)"),
+             (avoid, rf"{exclude} {obj}(?: (?:to|and try to|and) {keep})?"),
+-            (avoid, rf"(?:let|leave) {obj} (?:alone|pass|go by)"),
++            (avoid, rf"(?:let|leave) {obj} {passing}"),
+             (avoid, rf"{obj}(?: and empty (?:water|space|air))? count as misses"),
+             (avoid, rf"(?:(?:hitting|shooting|clicking|catching) )?{obj} "
+                     rf"(?:{cost}|(?:briefly|temporarily) (?:close|shut down) the (?:range|arena))"),
+@@ -8563,8 +8628,12 @@
+             if match:
+                 break
+         else:
++            # An unresolved input rule can veto a shot without naming a color.
++            rule = (rf"\b(?:{MOTION}|{TRAVEL}|controls?|inputs?|actions?|firing|paused|locked|later|"
++                    r"forbidden|prohibit\w*|disallow\w*|suspend\w*|restrict\w*|ban(?:s|ned|ning)?|"
++                    r"barred|blocked|denied|halted|illegal|unavailable)\b")
+             if (neutral_aside(clause, COLOR_NAME) and not RESTRICT.search(clause)
+-                    and not re.search(rf"\b(?:{MOTION}|{TRAVEL}|controls?|paused|locked|later|forbidden)\b", clause)):
++                    and not re.search(rule, clause)):
+                 continue
+             return
+         clicked = role is hit and bool(re.match(CLICK, clause))
+@@ -8579,7 +8648,7 @@
+             moving = True
+         role.add(match[1])
+         if role is hit:
+-            multiple |= plural(match[2]) or bool(re.search(r"\b(?:each|every|all|as many)\b", clause))
++            multiple |= repeated or plural(match[2]) or bool(re.search(r"\b(?:each|every|all|as many)\b", clause))
+             definite |= (not plural(match[2]) and not clause.endswith(" each")
+                          and bool(re.search(r"\bthe\b", clause[:match.start(1)])))
+             if motion and clicked and (purpose := re.search(rf" to ({strike}) (?:it|them)$", clause)):
+@@ -8612,10 +8681,10 @@
+         names.discard(singular(group[2]))
+     if described - hit or rewards - hit or (penalty and penalty[1] not in avoid):
+         return
+-    if not clicks or not moving or len(hit) != 1 or len(avoid) != 1 or hit == avoid:
++    if clicks != 1 or not moving or len(hit) != 1 or len(avoid) != 1 or hit == avoid:
+         return
+     if marks and scored:
+-        if clicks != 1 or len(scored) != 1:
++        if len(scored) != 1:
+             return
+         purpose, part = marks[0]
+         action, item = scored[0]
+@@ -9192,9 +9261,10 @@
+                     for i, (t, jpeg) in enumerate(frames[-grid:], 1)))
+
+
+-def key_word_boxes(mask):
++def key_word_boxes(mask, boxes=None):
+     """Split or rejoin the fixed-width letter groups using the local type size."""
+-    boxes = sorted(component_boxes(mask, join_letters=True))
++    if boxes is None:
++        boxes = sorted(component_boxes(mask, join_letters=True))
+     for i, (left, top, right, bottom) in enumerate(boxes):
+         height = bottom - top
+         if height < 8:
+@@ -9304,6 +9374,12 @@
+     return None
+
+
++def smaller_key_letters(patch):
++    """Slightly smaller letters can separate strokes joined by interpolation."""
++    size = tuple(round(n * .75) for n in patch.size)
++    return glyph_readings(patch.resize(size, Image.Resampling.BILINEAR), standalone=True)
++
++
+ def press_key_caption(plane, boxes, key_box, patch, word):
+     """Resolve a near tie with a status word only on a two-word command."""
+     left, top, _, bottom = key_box
+@@ -9317,13 +9393,11 @@
+     verb = plane.crop((l - 3, t - 3, r + 3, b + 3))
+     if glyph_readings(verb, standalone=True, candidates=("press",)) != ("Press", True):
+         return False
+-    # Slightly smaller letters can separate strokes joined by interpolation.
+-    size = tuple(round(n * .75) for n in patch.size)
+-    return glyph_readings(patch.resize(size, Image.Resampling.BILINEAR), standalone=True) == (word, True)
++    return smaller_key_letters(patch) == (word, True)
+
+
+ def launch_caption(plane, boxes, key_box, *, delivery=False):
+-    """Corroborate a heavy key face with the separate words on its line."""
++    """Return the separate words supporting a launch key on its line."""
+     _, top, _, bottom = key_box
+     height = bottom - top
+     row = []
+@@ -9344,10 +9418,20 @@
+
+     if delivery and len(row) in (4, 5) and row[-4] == key_box and error(row[-1], "deliveries") < .32:
+         row.pop()
+-    return (len(row) in (3, 4) and row[-3] == key_box
++    if (len(row) in (3, 4) and row[-3] == key_box
+             and (len(row) == 3 or error(row[0], "press") < .36)
+             and error(row[-2], "to") < .35
+-            and min(error(row[-1], word) for word in ("start", "begin", "play")) < .38)
++            and min(error(row[-1], word) for word in ("start", "begin", "play")) < .38):
++        return row
++    return False
++
++
++def joined_words(words, box):
++    """Distinguish joined words from a key with a detached letter."""
++    left, top, right, bottom = box
++    height = bottom - top
++    return any(x == left and top <= y < base <= bottom and min(end - x, right - end) >= height
++               for x, y, end, base in words)
+
+
+ def prose_in_key_box(jpeg, size, box, guess):
+@@ -9369,16 +9453,19 @@
+         return board_button(jpeg, key.lower()) is not None
+     gray = game_thumbnail(jpeg, 896).convert("L")
+     keys, choices = [], []
++    caption_words = set()
++    uncertain_join = False
+     # Both keys have five letters, so extract the two ink masks only once per box.
+     space = label_shapes("space")[1]
+     enter = label_shapes("enter")[1]
+     for plane in (gray, ImageChops.invert(gray)):
+         low, high = plane.getextrema()
+-        mask = plane.point(threshold(round(low + .5 * (high - low))))
+-        boxes = list(key_word_boxes(mask))
+-        if not boxes:
+-            mask = plane.point(threshold(round(low + .60 * (high - low))))
+-            boxes = list(key_word_boxes(mask))
++        for fraction in (.5, .6):
++            mask = plane.point(threshold(round(low + fraction * (high - low))))
++            words = sorted(component_boxes(mask, join_letters=True))
++            boxes = list(key_word_boxes(mask, words))
++            if boxes:
++                break
+         for l, t, r, b in boxes:
+             aspect = (r - l) / (b - t)
+             if not 0.9 < aspect < 7:
+@@ -9398,6 +9485,18 @@
+                 continue
+             enter_score = label_error(readings, enter)
+             score = min(space_score, enter_score)
++            word = "Space" if space_score < enter_score else "Enter"
++            box = l, t, r, b
++            # A joined patch may span several words. Verify the command on
++            # the original line, before using those overlapping hypotheses.
++            if score < .30 and abs(space_score - enter_score) > .08 and box in words:
++                caption = launch_caption(plane, words, box)
++                if caption and (glyph_readings(patch, standalone=True) or smaller_key_letters(patch)) == (word, True):
++                    if word != key:
++                        return False
++                    keys.append(box)
++                    caption_words.update(caption)
++                    continue
+             # In unfamiliar fonts, spacing can spoil a whole-word match.
+             if score >= .30 and (separate or (2.4 < aspect and score < .60)):
+                 # A second threshold must not promote one half of a choice.
+@@ -9412,6 +9511,12 @@
+                         if separate and prose_in_key_box(jpeg, gray.size, (l, t, r, b), guess):
+                             continue
+                         if guess != key:
++                            # A weak reading across two words needs independent
++                            # confirmation to contradict a full command.
++                            if (not separate and score >= .48 and joined_words(words, box)
++                                    and smaller_key_letters(patch) != (guess, True)):
++                                uncertain_join = True
++                                continue
+                             return False
+                         keys.append((l, t, r, b))
+                         continue
+@@ -9437,7 +9542,6 @@
+                 continue
+             # A word like “Press” can fit an Enter silhouette. Compare the
+             # same observations to nearby verbs and common five-letter HUD text.
+-            word = "Space" if space_score < enter_score else "Enter"
+             alternatives = ("press", "start") if word == "Enter" else ("press", "speed", "stage")
+             margin = .03 if score < .33 else .06
+             if any(label_error(readings, label_shapes(other)[1]) < score + margin for other in alternatives):
+@@ -9467,9 +9571,14 @@
+                 return False
+             if score < (.36 if separate and not verify_letters else .30):
+                 keys.append((l, t, r, b))
++    if uncertain_join and not caption_words:
++        return False
+     for left, top, right, bottom in keys:
+         height = bottom - top
+         for l, t, r, b in choices:
++            # Do not count a verified verb a second time as a weak alternative.
++            if (l, t, r, b) in caption_words:
++                continue
+             # Require the connector on the same line and next to a key.
+             if top <= (t + b) / 2 <= bottom and 0 <= max(l - right, left - r) <= max(2 * height, r - l):
+                 return False
+--- a/directed.py
++++ b/directed.py
+@@ -104,6 +104,41 @@
+     return remaining
+
+
++def delivery_boxes(mask, component_boxes):
++    """Check tiny corner boxes for pixels counted twice by rectangular crops."""
++    boxes = trim_borders(mask, component_boxes)
++    large = [box for box in boxes if min(box[2] - box[0], box[3] - box[1]) >= mask.height / 10]
++    if len(large) != 1:
++        return boxes
++    left, top, right, bottom = large[0]
++    width, height = right - left, bottom - top
++    if mask.crop(large[0]).histogram()[255] < .8 * width * height:
++        return boxes
++
++    def supported(box):
++        l, t, r, b = box
++        w, h = r - l, b - t
++        if (min(w, h) < 4 or max(w, h) * 5 > min(width, height)
++                or not (l < left < r or l < right < r) or not (t < top < b or t < bottom < b)):
++            return True
++        # Use the same eight-neighbor connectivity and fill as the region
++        # reader. A second compact piece remains a competing destination.
++        pixels = {(i % w, i // w) for i, value in enumerate(mask.crop(box).tobytes()) if value}
++        while pixels:
++            component = [pixels.pop()]
++            for x, y in component:
++                for u in range(x - 1, x + 2):
++                    for v in range(y - 1, y + 2):
++                        if (u, v) in pixels:
++                            pixels.remove((u, v))
++                            component.append((u, v))
++            if len(component) >= .42 * w * h:
++                return True
++        return False
++
++    return [box for box in boxes if supported(box)]
++
++
+ def contrast_region(hsv, size, color, hue_mask, component_boxes, ordinary):
+     """Separate one bright piece from a noisy or oversized field of its hue."""
+     value = hsv.getchannel("V")
+@@ -143,7 +178,7 @@
+     for color in colors:
+         found = color_regions(hsv, size, color, hue_mask, component_boxes)
+         if not found or len(found) != 1:
+-            found = color_regions(hsv, size, color, hue_mask, lambda m: trim_borders(m, component_boxes))
++            found = color_regions(hsv, size, color, hue_mask, lambda m: delivery_boxes(m, component_boxes))
+             if found and (len(found) != 1 or found[0][2] < size[1] / 10):
+                 return None
+         found = contrast_region(hsv, size, color, hue_mask, component_boxes, found)

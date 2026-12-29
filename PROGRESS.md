@@ -2,6 +2,18 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Six crates cleared and six ties
+
+Last time, SDCP spent 30 seconds reading “Press Space to start.” I fixed the way it reads that line. It started the game and ran straight into a crate.
+
+After a second fix it [cleared six crates](benchmarks/round-entry/caption/rematch/runner-596.jpg). Across six familiar games the score went from 9 to 31 out of 48. I also tried 12 JPEG settings on 54 opening screens. Correct starts went from 624 to 642 out of 648.
+
+Then I tried six new games. Both versions scored 23/48 and made the same 894 decisions. In [Drift Buoys](benchmarks/round-entry/caption/fresh/aim-596.jpg) the player clicked Play and spent the remaining 29 seconds enjoying the view. I missed my target of beating the previous version in at least one new game.
+
+[Six unfamiliar games](media/practice-demos/caption-play/fresh.mp4) · [Six rematches](media/practice-demos/caption-play/rematch.mp4)
+
+[How I tested it](benchmarks/round-entry/caption/README.md) · [First attempts](benchmarks/round-entry/caption/fresh/results.json) · [Rematches](benchmarks/round-entry/caption/rematch/results.json) · [Combined result](benchmarks/round-entry/caption/summary.json) · [Issue #399](https://github.com/lucronn/sdcp/issues/399)
+
 ## 72 hits and two missed starts
 
 I got [72 hits and zero misses](benchmarks/round-entry/resolve/rematch/aim-596.jpg) in Cloud Patrol and [22 deliveries](benchmarks/round-entry/resolve/rematch/drag-596.jpg) in Parcel Press. Revision 17 got zero in both. The six rematches went from 23 to 40 points out of 48.

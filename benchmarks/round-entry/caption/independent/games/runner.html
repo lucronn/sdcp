@@ -1,0 +1,173 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Saffron Sprint</title>
+<style>body{margin:0}canvas{display:block}</style>
+<canvas width="640" height="400"></canvas>
+<script>
+const canvas = document.querySelector('canvas');
+const ctx = canvas.getContext('2d');
+const runnerX = 112, floorY = 314;
+let started = false, held = false, points = 0;
+let distance = 0, elapsed = 0, jumpAt = -2, bumpUntil = 0;
+const gaps = [354, 390, 325, 430, 370];
+let lastFrame, pending = false, barrier = 430, hit = false, index = 0;
+
+document.addEventListener('keydown', event => {
+  if (event.code !== 'Space' || event.repeat || held) return;
+  event.preventDefault();
+  held = true;
+  if (!started) {
+    started = true;
+    lastFrame = undefined;
+  } else if (elapsed - jumpAt >= 1.12 && elapsed >= bumpUntil) {
+    jumpAt = elapsed;
+  }
+});
+document.addEventListener('keyup', event => {
+  if (event.code !== 'Space') return;
+  held = false;
+  if (pending) points++;
+  pending = false;
+});
+
+function height() {
+  const t = (elapsed - jumpAt) / 1.12;
+  return Math.max(0, 400 * t * (1 - t));
+}
+function advance(dt) {
+  elapsed += dt;
+  const previousDx = barrier - distance - runnerX;
+  distance += dt * (elapsed < bumpUntil ? 65 : 168);
+  const dx = barrier - distance - runnerX;
+  if (!hit && Math.abs(dx) <= 28 && height() < 38) {
+    hit = true;
+    bumpUntil = elapsed + 0.45;
+  }
+  if (previousDx >= -28 && dx < -28 && !hit && height() > 0) {
+    if (held) pending = true;
+    else points++;
+  }
+  if (dx < -runnerX - 24) {
+    barrier += gaps[index++ % gaps.length];
+    hit = false;
+  }
+}
+
+function box(x, y, w, h, color, r = 0) {
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.roundRect(x, y, w, h, r);
+  ctx.fill();
+}
+function oval(x,y,w,h,color,angle = 0) {
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.ellipse(x,y,w,h,angle,0,Math.PI*2);
+  ctx.fill();
+}
+function label(text,x,y,font,color,align = 'center') {
+  ctx.font = font;
+  ctx.textAlign = align;
+  ctx.fillStyle = color;
+  ctx.fillText(text,x,y);
+}
+function landscape() {
+  const sky = ctx.createLinearGradient(0,32,0,300);
+  sky.addColorStop(0,'#ff976f');
+  sky.addColorStop(1,'#ffe7a2');
+  box(0,32,640,368,sky);
+  oval(500,173,68,68,'#fff1bd');
+  for(let i=0;i<5;i++) {
+    const x = (i*175 + 875 - distance*0.055) % 875 - 100;
+    const y = 127 + (i*43)%70;
+    box(x,y,88,7,'#fff2c9',4);
+    box(x+22,y-6,36,9,'#fff2c9',5);
+  }
+  for (let layer=0;layer<2;layer++) {
+    const shift = distance * (layer ? 0.32 : 0.14);
+    ctx.fillStyle = layer ? '#c66453' : '#ed9062';
+    ctx.beginPath();
+    ctx.moveTo(0,320);
+    for (let x=0;x<=640;x+=4) {
+      const p = x+shift+layer*87;
+      ctx.lineTo(x,222+layer*44+28*Math.sin(p/84)+9*Math.sin(p/35));
+    }
+    ctx.lineTo(640,320);
+    ctx.fill();
+  }
+  box(0,floorY,640,86,'#4b3048');
+  box(0,floorY,640,7,'#ffcd6b');
+  for(let i=0;i<23;i++) {
+    box(i*31-distance%31,324,19,4,'#ad5755',2);
+  }
+}
+function cactus(x,crashed) {
+  ctx.save();
+  ctx.translate(x,floorY);
+  if (crashed) ctx.rotate(-1.14);
+  box(-10,-39,20,40,'#133e44',9);
+  box(-18,-29,8,20,'#133e44',4);
+  box(-17,-17,32,8,'#133e44',4);
+  box(10,-24,8,15,'#133e44',4);
+  box(-6,-34,5,28,'#57b694',3);
+  oval(1,-39,7,4,'#ff5270');
+  ctx.restore();
+}
+function hare() {
+  const rise = height();
+  const stride = rise ? 1 : Math.sin(distance/7);
+  oval(runnerX, floorY, 25-rise/9,4,'#7e4241');
+  ctx.save();
+  ctx.translate(runnerX,floorY-rise);
+  if (elapsed < bumpUntil) ctx.rotate(-0.38);
+  oval(-18,-14,9,8,'#ffe6c6');
+  oval(-4+stride*10,-4,12,4,'#f5c395');
+  oval(-2,-16,18,14,'#fffaf0');
+  oval(4,-40,5,17,'#fffaf0',-0.75);
+  oval(13,-42,5,17,'#fffaf0',-0.28);
+  oval(13,-42,2,11,'#ec998e',-0.28);
+  oval(11,-28,15,12,'#fffaf0');
+  oval(17,-31,2.6,3,'#35283e');
+  oval(26,-26,2,2,'#664051');
+  box(-9,-25,24,6,'#058e98',3);
+  oval(-20,-25,17,4,'#058e98',0.18+stride*0.09);
+  oval(-6-stride*11,-4,12,4,'#fffaf0');
+  ctx.restore();
+}
+function draw() {
+  landscape();
+  cactus(barrier-distance,hit);
+  cactus(barrier-distance+gaps[index % gaps.length],false);
+  const ink = '#422c43';
+  if (!started) {
+    label('Saffron Sprint',320,101,'italic 900 53px sans-serif',ink);
+    label('Jump the cacti and run as far as you can',320,132,'bold 18px sans-serif',ink);
+    box(200,157,240,54,ink,27);
+    label('Press Space to start',320,191,'bold 21px sans-serif','#fff7d3');
+  } else {
+    label(Math.floor(distance/10)+' m',26,84,'900 36px sans-serif',ink,'left');
+    label('Cleared  '+points,612,80,'bold 21px sans-serif',ink,'right');
+  }
+  hare();
+  label(started && elapsed < bumpUntil ? 'Ouch! Keep running' : 'Tap Space during the run to jump',320,372,'bold 18px sans-serif','#ffdfa0');
+  ctx.fillStyle = '#251f2d';
+  ctx.fillRect(0,0,640,32);
+  for (let i=-1;i<8;i++) {
+    ctx.fillStyle = (i<0 ? started : points>i) ? '#fafafa' : '#454545';
+    ctx.fillRect(i<0 ? 16 : 200+32*i,8,16,16);
+  }
+}
+function frame(now) {
+  let remaining = lastFrame === undefined ? 0 : (now-lastFrame)/1000;
+  lastFrame = now;
+  while(started && remaining>0) {
+    const dt = Math.min(remaining,0.01);
+    advance(dt);
+    remaining -= dt;
+  }
+  draw();
+  requestAnimationFrame(frame);
+}
+draw();
+requestAnimationFrame(frame);
+</script>
