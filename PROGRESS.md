@@ -2,6 +2,14 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## SDCP in motion
+
+I sent GPT-6.2 Sol the same twelve road scenes twice. Once as screenshots, once as positions measured by SDCP. It answered within 1.5 seconds on two screenshots and nine sets of measurements. On turn nine it made exactly the same choice both times. Coast.
+
+At 28 seconds I slow down a shot from the latest offline player. Four frames tell it where a lantern is going. You can check the click against the next four frames.
+
+[Watch the 52-second demo](media/practice-demos/command-vision/sdcp-in-motion.mp4) · [Check the timings and motion trace](benchmarks/round-entry/caption/showcase/README.md)
+
 ## Six crates cleared and six ties
 
 Last time, SDCP spent 30 seconds reading “Press Space to start.” I fixed the way it reads that line. It started the game and ran straight into a crate.
