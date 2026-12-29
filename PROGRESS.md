@@ -2,6 +2,18 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## I needed four. I got three.
+
+I taught the player to read a start command buried in a longer sentence. It recovered all **15 missed starts** from the last test.
+
+In four paired games, the earlier player stayed on the start screens. The trial finished eight memory rounds, cleared five gates in one flight, made eight drops and hit fourteen targets.
+
+Then I gave it 32 introductions from a different writer. It repeated the first 40 moves in **12 games**, up from 9. I’d set the cutoff at 13. Apparently I’m enforcing my own rules now.
+
+I kept the previous player for practice. The ranked score is still **0.164**.
+
+[Watch both players](media/practice-demos/opening-actions/openings.mp4) · [How I tested it](benchmarks/opening-actions/README.md) · [Fresh openings](benchmarks/opening-actions/results.json) · [Four games](benchmarks/opening-actions/comparison.json) · [Local replay](benchmarks/opening-actions/local-replay.json) · [Practice selection](benchmarks/opening-actions/selection.json) · [Issue #384](https://github.com/lucronn/sdcp/issues/384)
+
 ## I broke four games by moving one sentence
 
 I moved the start instruction from “Controls” to “Description.” Same words. My player took the next two minutes and fifteen seconds off.

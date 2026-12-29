@@ -1,0 +1,259 @@
+--- a/agent.py
++++ b/agent.py
+@@ -5598,7 +5598,7 @@
+ 
+ 
+ def round_clauses(controls):
+-    purpose = r"\b(?:starts?|starting|begins?|beginning|launch(?:es|ing)?|to play|get started)\b"
++    purpose = r"\b(?:starts?|starting|begins?|beginning|launch(?:es|ing)?|to play|get started|to challenge the computer)\b"
+     return [clause.strip() for clause in re.split(r'[.!;\n]+', controls)
+             if re.search(purpose, clause) or re.search(BUTTON_MENTION, clause)]
+ 
+@@ -5623,11 +5623,14 @@
+ def round_binding(controls):
+     """Read a complete start binding without borrowing a key from another clause."""
+     key = rf"""(?:the\s+)?['"]?(?P<key>{ROUND_KEY})['"]?(?:\s+key)?"""
+-    purpose = rf'(?:start|begin|launch|play)(?:\s+{ROUND_OBJECT})?'
+-    prefix = r'(?:(?:on|at|from) (?:the )?(?:title|start|opening) (?:screen|menu),?\s+)?'
++    task = (r"(?:clearing|solving|playing) (?:the |a )?(?:board|puzzle|game|round)|"
++            r"(?:as )?(?:black|white)(?: against (?:the )?(?:computer|opponent)(?:['’]s (?:black|white))?)?")
++    purpose = rf'(?:(?:start|begin|launch|play)(?:\s+(?:{ROUND_OBJECT}|{task}))?|challenge the computer)'
++    prefix = (r'(?:(?:on|at|from) (?:the )?(?:title|start|opening) (?:screen|menu),?\s+|'
++              r'(?:keep|leave|use) (?:the )?(?:default settings|settings at (?:their )?defaults),? (?:and |then )?)?')
+     subject = rf'{key}\s+(?:(?:starts|begins|launches)\s+{ROUND_OBJECT}|to\s+{purpose})'
+     instruction = rf'(?:to\s+)?{purpose}(?:\s+with|\s+by (?:pressing|tapping)|,?\s+(?:press|tap|use|hit))\s+{key}'
+-    direct = rf'(?:press|hit|tap|push)\s+{key}\s+(?:to\s+)?{purpose}(?:,? and again after (?:dying|losing))?'
++    direct = rf'(?:press|hit|tap|push)\s+{key}\s+(?:once\s+)?(?:to\s+)?{purpose}(?:,? and again after (?:dying|losing))?'
+     aliases = {'space': 'Space', 'spacebar': 'Space', 'return': 'Enter', 'enter': 'Enter', 'anykey': 'Enter'}
+     bindings = set()
+     direct_command = False
+@@ -6535,8 +6538,8 @@
+ def shared_action_key(controls, action):
+     """Resolve a single button that starts play and also performs an impulse."""
+     words = re.sub(r"\b(\w+)['’]s\b", r"\1 is", controls)
+-    if re.search(r"\b(?:not|never|unless|avoid|instead|except|hold|holding|pause|automatic\w*|"
+-                 r"mouse|click|arrow\w*|enter|return|shift|ctrl|escape|tab|[b-z0-9])\b|n't\b|\|", words):
++    if re.search(r"\b(?:not|never|if|until|unless|avoid|instead|except|hold|holding|pause|automatic\w*|"
++                 r"mouse|click|arrow\w*|enter|return|shift|ctrl|escape|tab|[b-z0-9])\b|n['’]t\b|\|", words):
+         return False
+     key = r"\bspace(?:[ -]?bar)?\b"
+     launch = r"\b(?:start(?:s|ing)?|begin(?:s|ning)?|launch(?:es)?|play|take[ -]?off|get(?:s you)? (?:started|going|airborne))\b"
+@@ -6555,7 +6558,7 @@
+ def mode_for_pattern(controls):
+     """Bind the requested printed menu label separately from later pad clicks."""
+     words = re.sub(r"""['"“”‘’]""", "", controls)
+-    if re.search(r"\b(?:right(?! order\b)|middle|double|disabled|automatic\w*|press|instead|reverse|avoid)\b", words):
++    if re.search(r"\b(?:right(?! order\b)|middle|double|disabled|automatic\w*|press|instead|reverse|avoid|if|until)\b", words):
+         return None
+     modes = re.findall(r"\b([a-z]+ mode)\b", words)
+     if len(modes) != 1 or not re.search(r"\b(?:click|tap|select|choose|pick)\w*\b", words):
+@@ -6616,8 +6619,8 @@
+ 
+ def automatic_runner(text):
+     return re.search(r'\b(?:auto[- ]?runn?(?:er|ing)?|endless runner|'
+-                     r'(?:run\w*|mov\w*|scroll\w*) (?:automatically|on (?:its|their|your) own)|'
+-                     r'automatically (?:runs?|moves?|scrolls?))\b', text)
++                     r'(?:run\w*|mov\w*|scroll\w*|advances?)(?: forward)? (?:automatically|on (?:its|their|your) own)|'
++                     r'automatically (?:runs?|moves?|scrolls?|advances?))\b', text)
+ 
+ 
+ def runner_key(controls, goal):
+@@ -8348,11 +8351,41 @@
+     return bool(CONTROL_CUE.search(sentence))
+ 
+ 
++def opening_clauses(text):
++    """Separate an affirmative launch gesture from a second, independent imperative."""
++    start = (r"(?:(?:click|tap|(?:press|hit|tap) (?:space|enter)) to (?:start|play|begin)|"
++             r"(?:start|begin|play)(?: the (?:game|round))? with (?:space|enter|a click))")
++    action = r"(?:hit|shoot|drag|push|move|place|guide|jump|steer|fly|repeat|match|clear|collect)"
++    split = (r"(^|[.!?]\s+)(" + start + r")(?:,\s*(?:then )?| and (?:then )?)"
++             r"(?=" + action + r"\b)(?![^.!?]*\b(?:if|unless|until|when|instead|provided|except)\b)")
++    return re.sub(split, r"\1\2. ", text)
++
++
++def mouse_instructions(controls, goal):
++    """Split a primary mouse binding from the object it acts on, retaining its modifiers."""
++    drop = re.fullmatch(r"((?:use |hold )?(?:the )?(?:left|primary) mouse button to )"
++                        r"drag ([^.!?]+) and (drop|release) it (on|over|onto|in|into) ([^.!?]+)[.!]?", goal)
++    if drop:
++        method, item, finish, relation, destination = drop.groups()
++        return f"{controls} {method}drag and {finish}.", f"drag {item} {relation} {destination}."
++    shot = re.fullmatch(r"(left[- ]click to (?:shoot|hit|pop)) ([^.!?]+?) "
++                        r"(targets?|dots?|balloons?|objects?)\.\s+"
++                        r"(avoid|ignore) ((?:the )?[a-z]+) (?:ones|\3)[.!]?", goal)
++    if shot:
++        gesture, target, noun, exclusion, other = shot.groups()
++        return f"{controls} {gesture}.", f"hit {target} {noun}. {exclusion} {other} {noun}."
++    return controls, goal
++
++
+ @lru_cache(maxsize=32)
+ def game_instructions(controls, goal):
+     """Recover whole control clauses without splitting a legend or a key's restrictions."""
+     if not controls and not goal:
+         return controls, goal
++    restrictions = r"\b(?:if|unless|instead|never|not|disabled|until|provided|except)\b|n['’]t\b"
++    if not re.search(restrictions, controls + " " + goal):
++        controls, goal = mouse_instructions(controls, goal)
++    controls, goal = opening_clauses(controls), opening_clauses(goal)
+     boundary = r"(?<=[.!?])\s+"
+     parts = re.split(boundary, goal.strip())
+     clauses = re.split(boundary, controls.strip())
+@@ -8425,7 +8458,10 @@
+         from flap_flight import FlapFlight, flap_key
+         from thrust_flight import gap_flight_goal
+         key = flap_key(controls, goal)
+-        shared_flap = gap_flight_goal(goal) and shared_action_key(controls, "flap")
++        impulse = controls
++        if re.search(r"\bflap (?:with|using|by (?:pressing|tapping)) (?:the )?space\b", goal):
++            impulse = controls + ". " + goal
++        shared_flap = gap_flight_goal(goal) and shared_action_key(impulse, "flap")
+         if shared_flap:
+             key = "Space"
+         start = (key, True) if shared_flap else round_binding(controls)
+@@ -8463,13 +8499,15 @@
+             key, direct = round_binding(controls)
+             if key and direct:
+                 self.flash = AddedLightSequence(key, component_boxes)
+-        if (self.flash is None and "flash" in goal
+-                and re.search(r"\b(?:repeat|copy|reproduce)\b", goal)
+-                and re.search(r"\b(?:growing|lengthening|expanding)\s+(?:sequence|pattern)\b", goal)
++        sequence_text = goal + ". " + controls
++        if (self.flash is None and "flash" in sequence_text
++                and re.search(r"\b(?:repeat|copy|reproduce|replay)\b", sequence_text)
++                and re.search(r"\b(?:sequence|pattern)\b", sequence_text)
++                and re.search(r"\b(?:grow(?:s|ing)?|lengthen\w*|expand\w*|gets? longer)\b", sequence_text)
+                 and re.search(r"\b(?:click|tap)\w*\b", controls)
+-                and not re.search(r"\b(?:not|never|random|unless)\b|n't\b", goal + " " + controls)):
++                and not re.search(r"\b(?:not|never|random|reverse\w*|unless|instead|backwards?)\b|n['’]t\b", sequence_text)):
+             key, direct = round_binding(controls)
+-            mode = mode_for_pattern(controls)
++            mode = mode_for_pattern(sequence_text)
+             if mode and key is None:
+                 self.flash = MenuGrowingPattern(component_boxes, lambda jpeg: pictured_mode_start(jpeg, mode))
+             elif key and direct and "mode" not in controls and re.search(
+@@ -8511,7 +8549,11 @@
+         self.merge_keys = sliding_keys(controls, goal)
+         self.keys = self.merge_keys or direction_keys(controls)
+         from crate_puzzle import crate_rule
+-        self.crate_keys = self.keys if self.keys and crate_rule(controls, goal) else ()
++        self.crate_keys = ()
++        if crate_rule(controls, goal):
++            self.crate_keys = self.keys
++            if not self.keys and re.search(r"\barrow (?:key )?press (?:walks|moves) you\b", controls):
++                self.crate_keys = ARROWS
+         self.discrete = bool(
+             re.search(
+                 r'\b(?:grid|per press|turn.based|one tile|one square)\b', controls + ' ' + goal
+@@ -8547,7 +8589,10 @@
+                 and (self.opening or possible_start or re.search(BUTTON_MENTION, controls))):
+             self.pointer_start = PointerOpening(pointer_gameplay(controls, goal, self.opening))
+         self.jump_key = runner_key(controls, goal)
+-        if automatic_runner(goal) and shared_action_key(controls, "jump|hop|leap"):
++        jump = controls
++        if re.search(r"\b(?:jump|hop|leap)(?: over (?:the )?\w+)? (?:with|using) space\b", goal):
++            jump = controls + ". " + goal
++        if automatic_runner(instruction) and shared_action_key(jump, "jump|hop|leap"):
+             self.jump_key = "Space"
+             self.opening = ("press_key", self.jump_key)
+             self.guarded_start = None
+--- a/column_game.py
++++ b/column_game.py
+@@ -26,7 +26,7 @@
+             for pattern in (
+                 r"\b(?:four|4)\b",
+                 r"\bcolumn",
+-                r"\b(?:drop|fall|lowest)\w*\b",
++                r"\b(?:drop|fall|lowest|bottommost)\w*\b",
+                 r"\b(?:disc|disk|checker|counter|token|piece)s?\b",
+                 r"\b(?:click|tap)\b",
+                 r"\b(?:connect\w*|align\w*|lin(?:e|es|ing)|rows?|straight|consecutive)\b",
+@@ -34,7 +34,8 @@
+             )
+         )
+         and re.search(
+-            r"\b(?:you (?:go|move|play|drop) first|(?:your turn|play) on (?:the |an )?empty board)",
++            r"\b(?:you (?:go|move|play|drop) first|(?:your turn|play) on (?:the |an )?empty board|"
++            r"you (?:take|have) the (?:first|opening) (?:turn|move))\b",
+             text,
+         )
+         is not None
+--- a/disc_board.py
++++ b/disc_board.py
+@@ -27,19 +27,21 @@
+     if not (re.search(r'\b(?:click|clicking|tap|tapping)\b', controls)
+             and re.search(r'\b(?:square|cell)s?\b', controls)
+             and re.search(r'\bdis[ck]s?\b', brief)
+-            and re.search(r'\b(?:bracket|surround|enclos|outflank|sandwich|flank|trap|between|bound|pinn|bookend|either end|each end|both ends|in a straight line)\w*', goal)
+-            and re.search(r'\b(?:flip|captur|turn|convert|chang|switch|becom|revers|claim|yours|take over)\w*', goal)
++            and re.search(r'\b(?:bracket|surround|enclos|outflank|sandwich|flank|trap|between|bound|pinn|bookend|either end|each end|both ends|in a straight line)\w*', brief)
++            and re.search(r'\b(?:flip|captur|turn|convert|chang|switch|becom|revers|claim|yours|take over)\w*', brief)
+             and re.search(r'\b(?:most|more|outnumber\w*|majority|greater|larger|higher|exceed\w*)\b', goal)):
+         return None
+-    if re.search(r"\b(?:fewest|fewer|minority|less than|the least|lose by|do not flip|avoid flipping)\b", goal):
++    if re.search(r"\b(?:fewest|fewer|minority|less than|the least|lose by|do not flip|avoid flipping)\b", brief):
+         return None
+     if re.search(r'\b(?:black|white)\s*(?:and|or|/)\s*(?:white|black)\b', brief):
+         return None
+     roles = re.findall(r'(?:\byou (?:play(?: as)?|are)|\byour (?:dis[ck]s|pieces) are|'
+                        r'(?:^|[.!?] )as) (black|white)\b', brief)
+     roles += re.findall(r"\b(?:you['’]re|you control|your colou?r is|you take|you have) (black|white)\b", brief)
++    roles += re.findall(r"\bto play (?:as )?(black|white) against\b", brief)
+     opponent = re.findall(r'\b(?:computer|opponent) (?:plays?(?: as)?|is|uses) (black|white)\b', brief)
+-    placed = re.findall(r'\bplace (?:a |an |your )?(black|white) dis[ck]\b', controls)
++    opponent += re.findall(r"\bagainst (?:the )?(?:computer|opponent)['’]s (black|white)\b", brief)
++    placed = re.findall(r'\b(?:place|put down) (?:a |an |your )?(black|white) dis[ck]\b', controls)
+     # A declared placement and an opposing computer color can assign the side together.
+     if not roles and placed and opponent:
+         roles = placed
+--- a/minefield.py
++++ b/minefield.py
+@@ -19,9 +19,11 @@
+ 
+ def minefield_rules(controls, goal):
+     controls, goal = controls.lower(), goal.lower()
+-    if not re.search(r"\b(?:click|tap)\b", controls) or "reveal" not in controls:
++    if not re.search(r"\b(?:clicks?|taps?)\b", controls) or not re.search(r"\b(?:reveal|uncover|open)\b", controls):
+         return False
+-    if re.search(r"\b(?:detonate|trigger|hit|click|uncover|reveal) (?:every|all|the most) (?:mines?|bombs?)\b", goal):
++    if re.search(r"\b(?:right[- ]click|never|do not|don't|instead|only flag)\b", controls):
++        return False
++    if re.search(r"\b(?:detonate|trigger|hit|click|uncover|reveal) (?:every|all|the most) (?:mines?|bombs?)\b(?!-free)", goal + " " + controls):
+         return False
+     return bool(re.search(r"\b(?:mines?|mined|bombs?)\b", goal)
+                 and re.search(r"\b(?:numbers?|numbered|digits?|numerals?|counts?|tall(?:y|ies)|how many)\b", goal)
+--- a/targeting.py
++++ b/targeting.py
+@@ -15,7 +15,7 @@
+ 
+ def excluded_objects(clause, obj, color_pattern):
+     """A shared noun must close the list, as in 'avoid green and cyan targets'."""
+-    prefix = re.match(r"(?:(?:avoid|ignore)\s+|(?:never|do not|don't)\s+" + AIM + ")", clause)
++    prefix = re.match(r"(?:(?:avoid|ignore|steer clear of|stay away from)\s+|(?:never|do not|don't)\s+" + AIM + ")", clause)
+     if not prefix:
+         return ()
+     parts = re.split(r",\s*(?:(?:and|or)\s+)?|\s+(?:and|or)\s+", clause[prefix.end():])
+@@ -36,8 +36,9 @@
+     excluded = []
+     primary_bound = False
+     obj = OBJECT.format(color_pattern)
+-    positive = AIM + obj
+-    primary = r"(?:left[- ]click|click|(?:use )?(?:the )?left mouse button)(?: to (?:shoot|hit|aim|click))?"
++    positive = AIM + obj + r"(?: as they move)?"
++    primary = (r"(?:left[- ]click|click|(?:use )?(?:the )?left mouse button)(?: to (?:shoot|hit|aim|click))?"
++               r"|(?:shoot|fire|hit) with (?:a |the )?left[- ]click")
+     for is_control, field in ((False, goal), (True, controls)):
+         for raw in re.split(r"[.!;\n]", field):
+             clause = " ".join(raw.split())
+--- a/thrust_flight.py
++++ b/thrust_flight.py
+@@ -8,7 +8,7 @@
+ 
+ 
+ def gap_flight_goal(goal):
+-    return (re.search(r"\b(?:fly|pilot|aircraft|plane|bird|glid\w*)\b", goal)
++    return (re.search(r"\b(?:fly(?:ing)?|pilot|aircraft|plane|bird|glid\w*)\b", goal)
+             and re.search(r"\b(?:openings?|gaps?|gates?)\b", goal))
+ 
+ 
