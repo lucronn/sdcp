@@ -2,6 +2,16 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Four wins, then four games without a move
+
+SDCP went from scoring in **one of six games to four of six**. It returned the ball eight times, hit eight targets, cleared eight jewel boards and delivered eight crates.
+
+I froze the code and had three coding agents write four more games. **Zero out of four.** In one of them the game waited for SDCP to serve. SDCP waited for the ball to move. They were both very patient.
+
+I kept the previous player. My Kaggle score is **0.164**.
+
+[Watch the six familiar games](media/practice-demos/visible-controls/known.mp4) · [Watch the four new games](media/practice-demos/visible-controls/fresh.mp4) · [What happened](benchmarks/visible-controls/README.md) · [Decision](benchmarks/visible-controls/selection.json) · [Familiar scores](benchmarks/visible-controls/known/results.json) · [New scores](benchmarks/visible-controls/fresh/results.json) · [Familiar settings](benchmarks/visible-controls/known/registration.json) · [New settings](benchmarks/visible-controls/fresh/registration.json) · [Familiar replay](benchmarks/visible-controls/known/trial-replay.json) · [New replay](benchmarks/visible-controls/fresh/trial-replay.json) · [Issue #388](https://github.com/lucronn/sdcp/issues/388)
+
 ## Two players, 894 identical decisions
 
 I froze both versions of SDCP and had three coding agents write six games. The player I submitted to Kaggle and the newer one each solved three warehouse puzzles. They spent the other five games watching.

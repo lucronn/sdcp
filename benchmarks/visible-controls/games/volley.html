@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tide Rally</title>
+<style>
+  html, body { margin: 0; background: #081525; overflow: hidden; }
+  canvas { display: block; }
+</style>
+</head>
+<body>
+<canvas id="court" width="640" height="400" aria-label="Tide Rally. Move the paddle with the left and right arrows."></canvas>
+<script>
+"use strict";
+const ctx = document.getElementById("court").getContext("2d");
+const keys = new Set();
+const halfWidth = 58;
+const radius = 9;
+const paddleTop = 346;
+const ceiling = 85;
+const slopes = [4, 3, 5, 4, 5, 3, 4];
+let paddle = 320;
+let returns = 0;
+let ball;
+let inPlay;
+let flash = 0;
+let missed = false;
+let trail = [];
+
+function setServe() {
+  paddle = 320;
+  ball = {x: 156, y: 103, dx: 2, dy: 9};
+  trail = [];
+  inPlay = false;
+}
+setServe();
+
+function handleArrow(event) {
+  if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+  event.preventDefault();
+  if (event.type === "keydown") {
+    keys.add(event.key);
+    if (!event.repeat && returns < 8) {
+      inPlay = true;
+      missed = false;
+    }
+  } else {
+    keys.delete(event.key);
+  }
+}
+window.addEventListener("keydown", handleArrow);
+window.addEventListener("keyup", handleArrow);
+window.addEventListener("blur", () => keys.clear());
+
+function tick() {
+  if (!inPlay) return;
+  const direction = Number(keys.has("ArrowRight")) - Number(keys.has("ArrowLeft"));
+  paddle = Math.max(28 + halfWidth, Math.min(612 - halfWidth, paddle + direction * 8));
+  if (flash > 0) flash--;
+  trail.unshift({x: ball.x, y: ball.y});
+  if (trail.length > 5) trail.pop();
+  ball.x += ball.dx;
+  ball.y += ball.dy;
+  if (ball.y <= ceiling + radius) {
+    ball.y = ceiling + radius;
+    ball.dy = 9;
+  }
+  if (ball.y === paddleTop - radius && Math.abs(ball.x - paddle) <= halfWidth) {
+    returns++;
+    flash = 5;
+    if (returns === 8) {
+      inPlay = false;
+      return;
+    }
+    ball.dy = -9;
+    ball.dx = (ball.x < 320 ? 1 : -1) * slopes[returns - 1];
+  }
+  if (ball.y > 376) {
+    setServe();
+    missed = true;
+  }
+}
+
+function box(x, y, w, h, color) {
+  ctx.fillStyle = color;
+  ctx.fillRect(x, y, w, h);
+}
+function disc(x, y, r, color) {
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.arc(x, y, r, 0, 2 * Math.PI);
+  ctx.fill();
+}
+function label(value, x, y, size, color, align = "left") {
+  ctx.fillStyle = color;
+  ctx.textAlign = align;
+  ctx.font = "bold " + size + "px monospace";
+  ctx.fillText(value, x, y);
+}
+
+function seascape() {
+  const dusk = ctx.createLinearGradient(0, 85, 0, 290);
+  dusk.addColorStop(0, "#14204b");
+  dusk.addColorStop(0.6, "#573765");
+  dusk.addColorStop(1, "#c96972");
+  box(28, 85, 584, 207, dusk);
+  for (let i = 0; i < 43; i++) {
+    box(39 + (i * 127) % 560, 98 + (i * i * 13) % 110, 2, 2, "#ac99c2");
+  }
+  disc(465, 242, 44, "#f78c77");
+  for (let i = 0; i < 7; i++) {
+    box(419, 236 + 8 * i, 92, 1 + i, "#b95e76");
+  }
+  for (let x = 28; x < 612; x += 4) {
+    const ridge = 267 + Math.round(13 * Math.sin(x / 27) + 5 * Math.sin(x / 9));
+    box(x, ridge, 4, 293 - ridge, "#593760");
+    const shore = 282 - Math.round(44 * Math.exp(-(((x - 129) / 61) ** 2)) + 4 * Math.sin(x / 17));
+    box(x, shore, 4, 293 - shore, "#25274b");
+  }
+  box(28, 292, 584, 74, "#102941");
+  for (let i = 0; i < 84; i++) {
+    box(34 + (i * 73) % 552, 294 + (i * 17) % 68, 6 + i % 15, 2, "#23415b");
+  }
+  for (let i = 0; i < 9; i++) {
+    box(443 + (i * 23) % 36, 293 + 5 * i, 36 - 3 * i, 2, "#9f5673");
+  }
+  box(24, 81, 592, 4, "#76a5bf");
+  box(24, 85, 4, 281, "#355373");
+  box(612, 85, 4, 281, "#355373");
+  for (let x = 28; x < 612; x += 24) box(x, 365, 8, 1, "#db7b85");
+}
+
+function draw() {
+  box(0, 0, 640, 400, "#081525");
+  for (let i = 0; i < 8; i++) {
+    disc(208 + 32 * i, 16, 9, i < returns ? "#ffffff" : "#41474e");
+  }
+  label("TIDE RALLY", 24, 65, 23, "#78f2e9");
+  label(returns + " / 8 RETURNS", 616, 64, 16, "#e3f0f9", "right");
+  seascape();
+  const left = paddle - halfWidth;
+  box(left, paddleTop, halfWidth * 2, 12, flash ? "#ffffff" : "#3af1df");
+  box(left, paddleTop, halfWidth * 2, 3, "#ddfffa");
+  box(left + 6, paddleTop + 12, halfWidth * 2 - 12, 3, "#147f95");
+  for (let i = trail.length - 1; i >= 0; i--) {
+    disc(trail[i].x, trail[i].y, 6 - i, "#ffe57588");
+  }
+  disc(ball.x, ball.y, radius + 2, "#18142f");
+  disc(ball.x, ball.y, radius, "#ffef52");
+  disc(ball.x - 3, ball.y - 3, 3, "#ffffe4");
+  if (returns === 8) {
+    box(140, 157, 360, 86, "#081525");
+    label("PERFECT TIDE", 320, 196, 30, "#78f2e9", "center");
+    label("8 RETURNS  /  YOU WIN", 320, 223, 15, "#ffffff", "center");
+    return;
+  }
+  let hint = "LEFT / RIGHT   ·   MOVE TO SERVE";
+  if (missed) hint = "MISSED   ·   MOVE TO SERVE AGAIN";
+  if (inPlay) hint = "LEFT / RIGHT   ·   CATCH THE BALL";
+  label(hint, 320, 389, 14, "#e3f0f9", "center");
+}
+
+let previousTime;
+let elapsed = 0;
+function frame(time) {
+  if (previousTime !== undefined) elapsed += Math.min(150, time - previousTime);
+  previousTime = time;
+  while (elapsed >= 50) {
+    tick();
+    elapsed -= 50;
+  }
+  draw();
+  requestAnimationFrame(frame);
+}
+draw();
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

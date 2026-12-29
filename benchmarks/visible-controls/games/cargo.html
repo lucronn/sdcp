@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Dock Shift</title>
+<style>
+  body { margin: 0; background: #0a293a; }
+  canvas { display: block; }
+</style>
+<canvas width="640" height="400" aria-label="Dock Shift. Use the arrow keys to push the crate onto the target."></canvas>
+<script>
+const canvas = document.querySelector('canvas');
+const ctx = canvas.getContext('2d');
+const docks = [
+  ['##...##', '#.....#', '..#..#.', '.@B.T..', '...#...', '#....##', '##...##'],
+  ['#....##', '#..T..#', '##...#.', '.#.B...', '.....#.', '#...@.#', '##...##'],
+  ['##...##', '...#..#', '#.T...#', '....#..', '.#.B@..', '#....#.', '##..###'],
+  ['###....', '..#.@..', '....B.#', '.##...#', '..T...#', '...#...', '#....##'],
+  ['##..#..', '....T..', '.#...#.', '..B....', '.@.#...', '#....##', '##..###'],
+  ['#....##', '...#...', '#...B.#', '.#...@.', '....#..', '#.T...#', '##...##'],
+  ['##....#', '.@...#.', '..B....', '.#.#..#', '#...T.#', '...#..#', '###...#'],
+  ['##...##', '#...T.#', '..#...#', '.....#.', '..B#...', '.@...#.', '##...##']
+].map(rows => rows.join(''));
+let level = 0;
+let room, robot, box, target;
+let historySteps = [];
+
+function load() {
+  room = docks[level];
+  robot = room.indexOf('@');
+  box = room.indexOf('B');
+  target = room.indexOf('T');
+  historySteps = [];
+}
+
+function tile(x, y, w, h, r, color) {
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.roundRect(x, y, w, h, r);
+  ctx.fill();
+}
+
+function label(text, x, y, size, color = '#f3f7eb') {
+  ctx.font = '900 ' + size + 'px system-ui, sans-serif';
+  ctx.fillStyle = color;
+  ctx.textAlign = 'center';
+  ctx.fillText(text, x, y);
+}
+
+function stripe(x, y, angle, length, width, color) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(angle);
+  tile(-length / 2, -width / 2, length, width, 1, color);
+  ctx.restore();
+}
+
+function drawSquare(i) {
+  const x = 182 + (i % 7) * 46;
+  const y = 78 + Math.floor(i / 7) * 46;
+  if (room[i] === '#') {
+    tile(x - 22, y - 22, 44, 44, 4, '#142c39');
+    tile(x - 22, y - 22, 44, 38, 4, '#3c5561');
+    tile(x - 19, y - 20, 38, 3, 1, '#64808c');
+    for (let k = -1; k <= 1; k++) stripe(x + k * 10, y - 2, 0.95, 19, 4, '#223d49');
+    return;
+  }
+  tile(x - 22, y - 22, 44, 44, 3, '#c4d8cf');
+  tile(x - 19, y - 19, 3, 3, 1, '#91acae');
+  tile(x + 16, y + 16, 3, 3, 1, '#91acae');
+  if (i === target) {
+    tile(x - 20, y - 20, 40, 40, 19, '#a5223a');
+    tile(x - 18, y - 18, 36, 36, 18, '#ff4752');
+    tile(x - 12, y - 12, 24, 24, 12, '#fff6da');
+    tile(x - 7, y - 7, 14, 14, 7, '#ff4752');
+  }
+  if (i === box) {
+    tile(x - 21, y - 21, 42, 42, 4, '#692d14');
+    tile(x - 19, y - 19, 38, 36, 3, '#ffb129');
+    tile(x - 14, y - 14, 28, 26, 1, '#b2530e');
+    for (const angle of [-0.785, 0.785]) stripe(x, y - 1, angle, 42, 6, '#ffcb49');
+    tile(x - 17, y - 18, 34, 2, 1, '#ffec86');
+  }
+  if (i === robot) {
+    tile(x - 11, y - 22, 22, 8, 4, '#153882');
+    tile(x - 20, y - 15, 40, 34, 12, '#102b64');
+    tile(x - 18, y - 15, 36, 30, 11, '#2860ff');
+    tile(x - 15, y - 9, 30, 18, 7, '#072742');
+    for (const dx of [-7, 7]) tile(x + dx - 3, y - 5, 6, 10, 3, '#77ffff');
+  }
+}
+
+function draw() {
+  tile(0, 32, 640, 368, 0, '#0a3546');
+  for (let y = 47; y < 400; y += 28) {
+    for (let x = 0; x < 640; x += 56) {
+      tile(x + y % 56, y, 22, 3, 1, '#114151');
+    }
+  }
+  label('DOCK', 77, 160, 32);
+  label('SHIFT', 77, 196, 33, '#ffcb49');
+  label(level === 8 ? 'DELIVERED' : 'BAY', 77, 248, 15);
+  label(Math.min(level + 1, 8) + ' / 8', 77, 278, 23);
+  label('ARROWS', 564, 145, 18, '#ffcb49');
+  label('Move & push', 564, 169, 16);
+  label('R', 564, 222, 20, '#ffcb49');
+  label('Reset bay', 564, 244, 16);
+  label('Z', 564, 291, 20, '#ffcb49');
+  label('Undo', 564, 313, 16);
+  tile(151, 47, 338, 338, 9, '#577989');
+  tile(155, 51, 330, 330, 6, '#263f4b');
+  for (let i = 0; i < 49; i++) drawSquare(i);
+  tile(0, 0, 640, 32, 0, '#0b1a25');
+  for (let i = 0; i < 8; i++) {
+    ctx.fillStyle = i < level ? '#ffffff' : '#41474e';
+    ctx.beginPath();
+    ctx.arc(208 + 32 * i, 16, 9, 0, 2 * Math.PI);
+    ctx.fill();
+  }
+}
+
+function accessible(from, step) {
+  const to = from + step;
+  return to >= 0 && to < 49 && Math.abs(from % 7 - to % 7) <= 1 && room[to] !== '#';
+}
+
+function move(step) {
+  if (!accessible(robot, step)) return;
+  const pushing = robot + step === box;
+  if (pushing && !accessible(box, step)) return;
+  historySteps.push([robot, box]);
+  robot += step;
+  if (pushing) box += step;
+  if (box === target) {
+    level++;
+    if (level < 8) load();
+  }
+}
+
+const steps = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 };
+window.addEventListener('keydown', event => {
+  if (level === 8 || event.ctrlKey || event.metaKey || event.altKey) return;
+  const key = event.key;
+  if (Object.hasOwn(steps, key)) move(steps[key]);
+  else if (key.toLowerCase() === 'r') load();
+  else if (key.toLowerCase() === 'z' && historySteps.length) [robot, box] = historySteps.pop();
+  else return;
+  event.preventDefault();
+  draw();
+});
+load();
+draw();
+</script>
+</html>

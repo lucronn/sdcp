@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Prism Pact</title>
+<style>
+  body { margin: 0; background: #201739; }
+  canvas { display: block; touch-action: none; cursor: pointer; }
+</style>
+<canvas width="640" height="400" aria-label="Prism Pact. Swap adjacent gems to line up three alike."></canvas>
+<script>
+const canvas = document.querySelector('canvas');
+const ctx = canvas.getContext('2d');
+const boards = [
+  '3410231244100204100423431',
+  '0020333411301002132334103',
+  '2214040324203431223101410',
+  '4410323302302113130221314',
+  '4213340014321224044103221',
+  '3232102103413242421040420',
+  '0244021230103223441434232',
+  '3021301342142010112422430'
+];
+const colors = ['#ff5375', '#25e1d4', '#ffcc43', '#b48aff', '#8ce65f'];
+const sides = [8, 4, 5, 6, 3];
+let level = 0;
+let gems = [...boards[0]];
+let selected = -1;
+let pressed = -1;
+
+function panel(x, y, w, h, r, color) {
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.roundRect(x, y, w, h, r);
+  ctx.fill();
+}
+
+function label(text, x, y, size, color = '#fff8ed') {
+  ctx.fillStyle = color;
+  ctx.font = '900 ' + size + 'px system-ui, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText(text, x, y);
+}
+
+function jewel(kind, radius, fill) {
+  const count = sides[kind];
+  ctx.beginPath();
+  for (let i = 0; i < count; i++) {
+    const angle = i * Math.PI * 2 / count;
+    ctx.lineTo(Math.sin(angle) * radius, -Math.cos(angle) * radius);
+  }
+  ctx.closePath();
+  ctx.fillStyle = fill;
+  ctx.fill();
+}
+
+function drawGem(kind, x, y) {
+  ctx.save();
+  ctx.translate(x, y + (kind === '4' ? 5 : 0));
+  ctx.translate(0, 3);
+  jewel(kind, 24, '#080921');
+  ctx.translate(0, -3);
+  jewel(kind, 24, colors[kind]);
+  jewel(kind, 18, '#27143842');
+  jewel(kind, 15, colors[kind]);
+  ctx.rotate(-0.5);
+  panel(-5, -13, 9, 4, 2, '#ffffffb0');
+  ctx.restore();
+}
+
+function draw() {
+  const bg = ctx.createLinearGradient(0, 32, 640, 400);
+  bg.addColorStop(0, '#362051');
+  bg.addColorStop(1, '#18172f');
+  panel(0, 32, 640, 368, 0, bg);
+  for (let x = 16; x < 640; x += 32) {
+    for (let y = 52; y < 400; y += 32) panel(x, y, 2, 2, 1, '#ffffff25');
+  }
+  label('PRISM', 82, 163, 32);
+  label('PACT', 82, 199, 36, '#ffce67');
+  label(level === 8 ? 'CLEARED' : 'BOARD', 82, 248, 14, '#c6b5e9');
+  label(Math.min(level + 1, 8) + ' / 8', 82, 278, 23);
+  label('SWAP', 558, 165, 19, '#ffce67');
+  label('neighbors', 558, 188, 17);
+  label('LINE UP', 558, 243, 19, '#ffce67');
+  label('3 alike', 558, 267, 17);
+  panel(158, 54, 324, 324, 20, '#715b94');
+  panel(161, 57, 318, 318, 18, '#15142d');
+  gems.forEach((kind, i) => {
+    const x = 200 + 60 * (i % 5);
+    const y = 96 + 60 * Math.floor(i / 5);
+    panel(x - 28, y - 28, 56, 56, 10, '#332e50');
+    drawGem(kind, x, y);
+    if (i === selected) {
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.roundRect(x - 28, y - 28, 56, 56, 10);
+      ctx.stroke();
+    }
+  });
+  panel(0, 0, 640, 32, 0, '#121321');
+  for (let i = 0; i < 8; i++) {
+    ctx.fillStyle = i < level ? '#ffffff' : '#41474e';
+    ctx.beginPath();
+    ctx.arc(208 + 32 * i, 16, 9, 0, 2 * Math.PI);
+    ctx.fill();
+  }
+}
+
+function aligned() {
+  for (let i = 0; i < gems.length; i++) {
+    if (i % 5 < 3 && gems[i] === gems[i + 1] && gems[i] === gems[i + 2]) return true;
+    if (i < 15 && gems[i] === gems[i + 5] && gems[i] === gems[i + 10]) return true;
+  }
+  return false;
+}
+
+function tryPair(a, b) {
+  if (a === b || b === -1) return -1;
+  if (a === -1) return b;
+  const dx = Math.abs(a % 5 - b % 5);
+  const dy = Math.abs(Math.floor(a / 5) - Math.floor(b / 5));
+  if (dx + dy !== 1) return b;
+  [gems[a], gems[b]] = [gems[b], gems[a]];
+  if (aligned()) {
+    level++;
+    if (level < 8) gems = [...boards[level]];
+  } else {
+    [gems[a], gems[b]] = [gems[b], gems[a]];
+  }
+  return -1;
+}
+
+function cell(event) {
+  const x = Math.floor((event.offsetX - 170) / 60);
+  const y = Math.floor((event.offsetY - 66) / 60);
+  return x >= 0 && x < 5 && y >= 0 && y < 5 ? y * 5 + x : -1;
+}
+canvas.addEventListener('pointerdown', event => {
+  if (level === 8 || event.button !== 0) return;
+  canvas.setPointerCapture(event.pointerId);
+  pressed = cell(event);
+});
+canvas.addEventListener('pointercancel', () => { pressed = -1; });
+canvas.addEventListener('pointerup', event => {
+  if (level === 8 || event.button !== 0) return;
+  const end = cell(event);
+  if (pressed === -1) selected = -1;
+  else selected = tryPair(pressed === end ? selected : pressed, end);
+  pressed = -1;
+  draw();
+});
+draw();
+</script>
+</html>

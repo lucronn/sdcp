@@ -1,0 +1,159 @@
+--- a/circuit.py
++++ b/circuit.py
+@@ -12,10 +12,13 @@
+
+
+ HERE = Path(__file__).resolve().parent
+-GAMES = ("aim", "cross", "tiles", "carry", "rally", "depot")
++SERIES = json.loads((HERE / "series.json").read_bytes())
++KNOWN = ("rally", "aim", "tiles", "depot", "cross", "carry")
++FRESH = ("volley", "strike", "align", "cargo")
++GAMES = KNOWN if SERIES["set"] == "known" else FRESH
+ PLAYERS = {
+-    "ranked": "74f5ff0be189bd87abca610dff5d48040c83b156e17f017cf2ecc44571d29b0f",
+-    "practice": "20ad02903e449c418e57c02b1fb8cd13f876a3cfe1499a44bbcd66a4f07d4f72",
++    "parent": "20ad02903e449c418e57c02b1fb8cd13f876a3cfe1499a44bbcd66a4f07d4f72",
++    "trial": SERIES["notebook"],
+ }
+ RECORDER = "unfamiliar-paddle/play.py"
+ READERS = (RECORDER, "unfamiliar-paddle/camera_replay.py", "board-starts/compare.py",
+@@ -88,7 +91,7 @@
+                 manifest=digest(path.with_suffix(".json")), proof=proof,
+                 proof_agent=sha256(proof_source(proof).encode()).hexdigest(),
+                 proof_book=sha256(notebook.encode()).hexdigest(),
+-                order=list(PLAYERS) if GAMES.index(name) % 2 == 0 else list(reversed(PLAYERS)))
++                order=list(PLAYERS) if GAMES == KNOWN or GAMES.index(name) % 2 == 0 else list(reversed(PLAYERS)))
+
+
+ def staged_kit(base, dest, case):
+@@ -117,9 +120,9 @@
+
+
+ def inputs(benchmarks, kit):
+-    return dict(books=PLAYERS, cases={name: case_for(name) for name in GAMES},
++    return dict(series=SERIES, books=PLAYERS, cases={name: case_for(name) for name in GAMES},
+                 control_seconds=PROBE_SECONDS, max_relay_ms=200, fps=20, grid=4, sdk=sdk(kit),
+-                files={name: digest(HERE / name) for name in ("circuit.py", "grade.py")},
++                files={name: digest(HERE / name) for name in ("circuit.py", "grade.py", "series.json")},
+                 readers={name: digest(benchmarks / name) for name in READERS})
+
+
+@@ -167,10 +170,14 @@
+     pairs.mkdir(exist_ok=True)
+     for name in args.games or GAMES:
+         roles = ["proof"] if args.command == "prove" else case_for(name)["order"]
++        if args.role:
++            if args.command != "play" or args.role not in PLAYERS:
++                raise ValueError("Expected a contestant")
++            roles = [args.role]
+         for role in roles:
+             label = f"{name}-{role}"
+             command = [sys.executable, "-I", "-B", __file__, "record", args.lab, args.benchmarks,
+-                       args.kit, args.source, args.ranked, args.practice, "--games", name, "--role", role]
++                       args.kit, args.source, args.parent, args.trial, "--games", name, "--role", role]
+             print("Playing", label, flush=True)
+             with (pairs / (label + ".log")).open("x") as out:
+                 run(command, stdout=out, stderr=out, check=True)
+@@ -180,7 +187,7 @@
+ if __name__ == "__main__":
+     cli = ArgumentParser(description=__doc__)
+     cli.add_argument("command", choices=("prove", "freeze", "play", "record"))
+-    for field in ("lab", "benchmarks", "kit", "source", "ranked", "practice"):
++    for field in ("lab", "benchmarks", "kit", "source", "parent", "trial"):
+         cli.add_argument(field, type=lambda value: Path(value).resolve())
+     cli.add_argument("--games", nargs="+", choices=GAMES)
+     cli.add_argument("--role", choices=["proof", *PLAYERS])
+--- a/grade.py
++++ b/grade.py
+@@ -130,13 +130,13 @@
+     for role, pin in PLAYERS.items():
+         folder = lab / "pairs" / f"{name}-{role}"
+         cards[role], images[role], moves[role] = measure(folder, case, pin, plan["agents"][role]["agent.py"], tools)
+-    assert cards["ranked"]["browser"] == cards["practice"]["browser"]
++    assert cards["parent"]["browser"] == cards["trial"]["browser"]
+     first = next((4 * i for i, (a, b) in enumerate(zip(*moves.values(), strict=True), 1) if a != b), None)
+-    prefix = first or len(images["ranked"])
+-    if images["ranked"][:prefix] != images["practice"][:prefix]:
++    prefix = first or len(images["parent"])
++    if images["parent"][:prefix] != images["trial"][:prefix]:
+         raise ValueError(f"{name}: pictures differ before the first action change")
+-    delta = cards["practice"]["score"] - cards["ranked"]["score"]
+-    result = "practice" if delta > 0 else "ranked" if delta < 0 else "tie"
++    delta = cards["trial"]["score"] - cards["parent"]["score"]
++    result = "trial" if delta > 0 else "parent" if delta < 0 else "tie"
+     return dict(players=cards, first_difference=first, matched_pictures=prefix, winner=result)
+
+
+--- a/replay.py
++++ b/replay.py
+@@ -69,7 +69,7 @@
+     sys.path[:0] = [str(stage), str(args.kit)]
+     code = ["".join(c["source"]) for c in read(book)["cells"] if c["cell_type"] == "code"]
+     native = run_path(str(benchmarks / "disc-captures/proof.py"))["compile_helpers"](code[-2])
+-    assert len(native) == {"ranked": 7, "practice": 8}[role]
++    assert len(native) == 8
+     camera = run_path(str(benchmarks / helpers["CAMERA"]))["camera_turns"]
+     games = {}
+     for name, case in plan["cases"].items():
+@@ -92,7 +92,8 @@
+     loaded = receipts["loaded_files"](stage, modules, args.kit)
+     totals = {key: sum(game[key] for game in games.values())
+               for key in ("calls", "matching_actions", "verified_pictures", "receipts")}
+-    assert tuple(totals.values()) == (894, 894, 3576, 888)
++    n = len(driver["GAMES"])
++    assert tuple(totals.values()) == (149 * n, 149 * n, 596 * n, 148 * n)
+     return dict(role=role, notebook=pin, registration=args.registration, modules=modules,
+                 native=native, games=games, loaded=sorted(loaded), **totals)
+
+--- a/film.py
++++ b/film.py
+@@ -14,7 +14,7 @@
+ SIZE, FPS = (1360, 960), 20
+ PAPER, INK, SUB = "#f6f7fa", "#101f35", "#445773"
+ BLUE, GREEN = "#244bd4", "#00705f"
+-PLAYERS = {"ranked": (32, "Ranked entry", INK), "practice": (688, "Practice #385", BLUE)}
++PLAYERS = {"parent": (32, "Before   /   #385", INK), "trial": (688, "After   /   #388", BLUE)}
+
+
+ def fonts(folder):
+@@ -72,6 +72,9 @@
+
+ def request(row):
+     tool, params = row["tool"], row["params"]
++    if tool == "hold_keys":
++        keys = " + ".join(params["keys"])
++        return f"{keys}   {params['duration_ms']} ms"
+     if tool == "press_key":
+         return params["key"]
+     if tool == "click":
+@@ -82,11 +85,17 @@
+
+
+ def introduction(lab, faces, plan, controls):
+-    frame, _, text = page(faces, "Can the new player handle six unseen games?")
+-    text(32, 172, "I froze both players before three independent authors built the games.", "name")
++    fresh = plan["series"]["set"] == "fresh"
++    title = "Four new games. Same player." if fresh else "Could it get past the first move?"
++    frame, _, text = page(faces, title)
++    question = ("I froze both players before anyone wrote these four games."
++                if fresh else "I used six games from the last test to improve how SDCP plays.")
++    text(32, 172, question, "name")
+     for i, (name, case) in enumerate(plan["cases"].items()):
+         frames, _ = camera(lab, name, "proof", controls["observations"][name])
+-        x, y = 32 + 436 * (i % 3), 220 + 317 * (i // 3)
++        cols = 2 if fresh else 3
++        x = (160 + 600 * (i % cols)) if fresh else (32 + 436 * (i % cols))
++        y = 220 + 317 * (i // cols)
+         frame.paste(picture(frames[4], 420), (x, y))
+         text(x, y + 296, case["registry"]["title"], "bold", INK, 420)
+     text(32, 917, "30 seconds each   /   Same opening, seed and rules   /   Each white light is one point.", "text", SUB)
+@@ -149,7 +158,7 @@
+     draw.rectangle((32, 699, 1328, 810), fill=INK)
+     text(54, 769, "Games with a point", "name", "white")
+     for x, role in zip((970, 1306), PLAYERS, strict=True):
+-        text(x, 769, f"{len(results['progress'][role])} / 6", "large", "white", 230, "rs")
+-    text(32, 881, "Every opening check scored. Each player had one attempt per game.", "text", SUB)
++        text(x, 769, f"{len(results['progress'][role])} / {len(results['games'])}", "large", "white", 230, "rs")
++    text(32, 881, "One 30-second game per player. The score comes from the visible lights.", "text", SUB)
+     text(32, 924, "Local practice   /   Last ranked submission on Kaggle   0.164", "label", BLUE)
+     yield frame.tobytes(), 120

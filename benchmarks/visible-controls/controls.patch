@@ -1,0 +1,751 @@
+--- a/agent.py
++++ b/agent.py
+@@ -6147,6 +6147,9 @@
+             close_columns=bool(re.search(r'columns?[^.;]{0,28}\b(?:left|close|slide)', text)),
+             squared=bool(re.search(r'\b(?:squared|square of|quadratic)\b|n\s*\^\s*2', text)),
+         )
++    # Moving objects need a timed shot and a check for crossing hazards.
++    if re.search(r'\b(?:moving|flying|drifting|sliding|rolling|bouncing)\b', text):
++        return None
+     picks = set()
+     for clause in re.split(r'[.;,]|\b(?:and|but)\b', goal + ';' + ';'.join(playable)):
+         if re.search(r"\b(?:avoid|ignore|never|don't|not|unless|except)\b", clause):
+@@ -8592,12 +8595,13 @@
+                         if ordered_rule(controls, goal) else None)
+         self.merge_keys = sliding_keys(controls, goal)
+         self.keys = self.merge_keys or direction_keys(controls)
+-        from crate_puzzle import crate_rule
++        from crate_puzzle import crate_rule, delivery_brief
+         self.crate_keys = ()
+         if crate_rule(controls, goal):
+             self.crate_keys = self.keys
+             if not self.keys and re.search(r"\barrow (?:key )?press (?:walks|moves) you\b", controls):
+                 self.crate_keys = ARROWS
++        self.unbound_delivery = not self.crate_keys and delivery_brief(goal)
+         self.discrete = bool(
+             re.search(
+                 r'\b(?:grid|per press|turn.based|one tile|one square)\b', controls + ' ' + goal
+@@ -8787,6 +8791,8 @@
+             return self.flash.decide(obs)
+         if self.crates:
+             return self.crates.decide(obs)
++        if self.unbound_delivery:
++            return 'skip', {}
+         if self.minefield:
+             return self.minefield.decide(obs, slide_number)
+         if self.cards:
+--- a/paddle.py
++++ b/paddle.py
+@@ -17,15 +17,54 @@
+     np = None
+
+
++ARROW_SYMBOLS = str.maketrans({"↑": " arrowup ", "↓": " arrowdown ",
++                              "←": " arrowleft ", "→": " arrowright "})
++COMPACT_KEY = re.compile(r"\b(?:arrow[-_]?(up|down|left|right)|(up|down|left|right)[-_]?arrow)\b")
++
++
++def single_paddle_keys(controls, goal):
++    """An axis comes from the key names. A side belongs to the paddle."""
++    named = {a or b for a, b in COMPACT_KEY.findall(controls)}
++    clauses = re.split(r"[.!?;\n]", controls + ". " + goal)
++    restrictions = (r"\b(?:never|unless|instead|not|avoid|disabled|inverted|reversed|automatic|"
++                    r"opponent|volume|menu|camera|speed|zoom|scroll|unavailable)\b|n['’]t\b")
++    if any(re.search(restrictions, clause) and
++           (COMPACT_KEY.search(clause) or re.search(r"\b(?:arrows?|keys?|controls?)\b", clause))
++           for clause in clauses):
++        return None
++    if named == {"up", "down"}:
++        sides, keys = ("left", "right"), ("ArrowUp", "ArrowDown")
++    elif named == {"left", "right"}:
++        sides, keys = ("top", "bottom"), ("ArrowLeft", "ArrowRight")
++    else:
++        return None
++    description = COMPACT_KEY.sub(" ", controls + " " + goal)
++    if re.search(r"\b(?:left|right|top|bottom)\s+(?:or|and)\s+(?:left|right|top|bottom)\b", description):
++        return None
++    locations = set(re.findall(r"\b(left|right|top|bottom)\b(?=[ -](?:side|edge|paddle|wall))", description))
++    locations.update(re.findall(r"\b(?:on|at|guard|defend|along)\s+(?:the )?(left|right|top|bottom)\b", description))
++    options = locations.intersection(sides)
++    if len(options) > 1 or locations.difference(sides):
++        return None
++    opposite = {"up": "down", "down": "up", "left": "right", "right": "left"}
++    if any(re.search(rf"\barrow[-_]?{direction}\s+(?:to |moves? )?{opposite[direction]}\b", controls)
++           for direction in named):
++        return None
++    return next(iter(options), None), keys
++
++
+ def paddle_controls(controls, goal):
+-    controls = controls.lower()
+-    text = (controls + " " + goal).lower()
++    controls = controls.lower().translate(ARROW_SYMBOLS)
++    goal = goal.lower()
++    text = controls + " " + goal
+     if not (
+         re.search(r"\bpaddles?\b", text)
+         and re.search(r"\bballs?\b", text)
+-        and re.search(r"\b(?:bounce|return|defend|keep|hit)\b", text)
++        and re.search(r"\b(?:bounc(?:e|ing)|returns?|defend|keep|hit|reflect|block|intercept|rebound)\b", text)
+     ):
+         return None
++    if COMPACT_KEY.search(controls):
++        return single_paddle_keys(controls, goal)
+     if "arrow" in controls and all(re.search(rf"\b{k}\b", controls) for k in ("up", "down")):
+         if re.search(r"\b(?:on|at|the|your) (?:the )?right\b|\bright paddle\b", text):
+             return "right", ("ArrowUp", "ArrowDown")
+@@ -85,14 +124,18 @@
+     outline = reader.read(gray, EDGE_THRESHOLD) if reader is not None else None
+     if outline is None:
+         outline = court_outline(gray)
++    return classify(outline, boxes)
++
++
++def classify(outline, boxes):
+     paddles, balls = [], []
+-    scale = min(gray.size)
++    scale = min(outline.size)
+     for l, t, r, b in boxes(outline):
+         width, height = r - l, b - t
+         feature = Shape((l + r - 1) / 2, (t + b - 1) / 2, width, height)
+         if (
+-            width >= max(12, 0.035 * gray.width)
+-            and width < 0.40 * gray.width
++            width >= max(12, 0.035 * outline.width)
++            and width < 0.40 * outline.width
+             and 2 <= height <= 0.075 * scale
+             and width >= 3.1 * height
+         ):
+@@ -106,12 +149,44 @@
+     return paddles, balls
+
+
++def edge_objects(image, boxes):
++    """Separate bright players from dim motion trails and thin position markers."""
++    if image.mode != "RGB":
++        return [], []
++    r, g, b = image.split()
++    peak = ImageChops.lighter(r, ImageChops.lighter(g, b))
++    mask = peak.point([0] * 200 + [255] * 56)
++    paddles, balls = classify(mask, boxes)
++    guards = []
++    for paddle in paddles:
++        if abs(paddle.y / image.height - .5) < .30:
++            continue
++        x, y = round(paddle.x), round(paddle.y)
++        center = image.getpixel((x, y))
++        if min(center) + 48 <= max(center):
++            guards.append(paddle)
++    # Some courts mirror the player's position on a small outer scale.
++    def indicator(mark):
++        return any(abs(other.y - image.height / 2) < abs(mark.y - image.height / 2)
++                   and abs(other.x - mark.x) <= .1 * other.width
++                   and other.width >= 2 * mark.width and other.height >= 2 * mark.height
++                   for other in guards)
++
++    return [guard for guard in guards if not indicator(guard)], balls
++
++
+ def court_picture(jpeg, side, thumbnail, boxes, *, enclosed=False, reader=None):
+-    gray = thumbnail(jpeg, 400).convert("L")
++    image = thumbnail(jpeg, 400)
+     if side in ("left", "right"):
+-        gray = gray.transpose(Image.Transpose.TRANSPOSE)
++        image = image.transpose(Image.Transpose.TRANSPOSE)
+     if side in ("left", "top"):
+-        gray = gray.transpose(Image.Transpose.FLIP_TOP_BOTTOM)
++        image = image.transpose(Image.Transpose.FLIP_TOP_BOTTOM)
++    gray = image.convert("L")
++    if enclosed:
++        bright, dots = edge_objects(image, boxes)
++        near = [p for p in bright if p.y > image.height / 2]
++        if len(near) == 1 and dots:
++            return gray, near[0], dots
+     paddles, balls = court_shapes(gray, boxes, reader)
+     guard = max(paddles, key=lambda p: p.y, default=None)
+     if enclosed:
+@@ -180,6 +255,28 @@
+         return gray.width - 1 if direction > 0 else 0
+
+     return limit(-1), limit(1)
++
++
++def long_rails(gray, guard):
++    """Recover narrow boundaries on courts whose background changes gradually."""
++    width, height = gray.size
++    band = gray.crop((0, height // 5, width, 4 * height // 5))
++    columns = band.resize((width, 1), Image.Resampling.BOX).tobytes()
++    threshold = sorted(columns)[width // 2] + 70
++    ridges = []
++    for bright, group in groupby(range(width), key=lambda x: columns[x] >= threshold):
++        if bright:
++            xs = list(group)
++            if 2 <= len(xs) <= guard.height:
++                ridges.append((xs[0], xs[-1]))
++    if len(ridges) != 2:
++        return None
++    (a, left), (right, b) = ridges
++    if abs((left - a) - (b - right)) > 2 or right - left < 2.5 * guard.width:
++        return None
++    if left <= guard.x - guard.width / 2 + 2 and right >= guard.x + guard.width / 2 - 2:
++        return left + .5, right - .5
++    return None
+
+
+ def portable_rail_edges(band, width):
+@@ -343,12 +440,15 @@
+         self.clock = StrokeClock()
+
+     def decide(self, obs, thumbnail, boxes):
+-        held = set((getattr(obs, "held", None) or {}).get("keys") or ())
++        inputs = getattr(obs, "held", None) or {}
++        held = set(inputs.get("keys") or ())
+         idle = (
+             ("wait", {"release_inputs": True, "duration_ms": 1})
+             if held.intersection(self.keys)
+             else ("skip", {})
+         )
++        if self.keys and (inputs.get("buttons") or held.difference(self.keys)):
++            return "skip", {}
+         history = [
+             (t, pic)
+             for t, pic in (getattr(obs, "frames", None) or ())
+@@ -360,6 +460,25 @@
+         stamp, previous = min(
+             history, key=lambda entry: abs(obs.elapsed_s - entry[0] - 0.10)
+         )
++        if self.side is None:
++            # If the brief only gives an axis, require the same single edge
++            # paddle in both pictures before using its direction of approach.
++            near, far = (("left", "right") if self.keys[0] == "ArrowUp" else ("top", "bottom"))
++            sides = []
++            for jpeg in (previous, obs.image):
++                image = thumbnail(jpeg, 400)
++                if near == "left":
++                    image = image.transpose(Image.Transpose.TRANSPOSE)
++                paddles, _ = edge_objects(image, boxes)
++                if not paddles:
++                    paddles, _ = court_shapes(image.convert("L"), boxes, self.outline)
++                edges = [p for p in paddles if abs(p.y / image.height - .5) >= .30]
++                if len(edges) != 1:
++                    return idle
++                sides.append(near if edges[0].y < image.height / 2 else far)
++            if sides[0] != sides[1]:
++                return idle
++            self.side = sides[0]
+         gray, guard, balls = court_picture(obs.image, self.side, thumbnail, boxes,
+                                            enclosed=bool(self.keys), reader=self.outline)
+         old_gray, old_guard, old_balls = court_picture(
+@@ -384,6 +503,10 @@
+             self.pulse = None
+             return idle
+         center_at_start = guard.x
++        if self.keys and rails is None:
++            boundaries = long_rails(gray, guard)
++            if boundaries and boundaries == long_rails(old_gray, old_guard):
++                rails = boundaries
+         if rails:
+             center_at_start = self.clock.next_center(obs, guard, rails, self.keys, self.pulse)
+             self.pulse = None
+@@ -458,7 +581,8 @@
+         if not isfinite(seconds) or seconds <= 0:
+             return idle
+         speed = (self.clock.speed or guard.width * 3) if rails else (self.speed or guard.width * 5)
+-        limit = grid if rails else grid - 1
++        # Reserve one frame for release before the next decision lands.
++        limit = grid - 1
+         frames = max(1, min(limit, round(abs(error) / speed * fps)))
+         duration = round(frames * 1000 / fps)
+         direction = 1 if error > 0 else -1
+--- a/group_puzzle.py
++++ b/group_puzzle.py
+@@ -132,32 +132,59 @@
+                              y=round(ys[target//width]*viewport[1]/image.height))
+
+
++def exchange_alternatives(controls):
++    """Both sides of an explicit choice must describe an exchange."""
++    if re.search(r"\bonly (?:click|tap|drag)\w*\b|\b(?:click|tap|drag)\w* only\b", controls):
++        return False
++    clauses = re.split(r"\b(?:or|alternatively)\b[,\s]+(?:you (?:can|may) )?"
++                       r"(?=(?:left[- ])?(?:drag(?:ging)?|click(?:ing)?|tap(?:ping)?)\b)", controls)
++    if len(clauses) != 2:
++        return False
++    drag, click = clauses
++    if re.search(r"\b(?:click|tap)\w*\b", drag):
++        click, drag = clauses
++    if re.search(r"\bdrag\w*\b", click) or re.search(r"\b(?:click|tap)\w*\b", drag):
++        return False
++    destination = re.search(r"\bdrag\w*\b[^.;!?]{0,72}\b(?:onto|to|over|between|across)\b"
++                            r"(?! (?:swap|exchange|trade)\b)[^.;!?]{0,32}\b"
++                            r"(?:neighbou?r\w*|adjacent|other|second|another)\b", drag)
++    pair = re.search(r"\b(?:click|tap)\w*\b[^.;!?]{0,64}\b(?:two|both|each|2|pair|"
++                     r"neighbou?r\w*|adjacent|other|second|another)\b", click)
++    return bool(destination and pair)
++
++
+ def swap_gesture(controls, goal):
+-    """Accept only a documented exchange that scores straight color matches."""
++    """Accept only a documented exchange that scores matching lines."""
+     controls = controls.casefold()
+     goal = goal.casefold()
+     rules = controls + " " + goal
+-    if not re.search(r"\b(?:swap(?:ping)?|exchang(?:e|ing)|switch(?:ing)?|trade|interchange|transpose)\b", rules):
++    if not re.search(r"\b(?:swap(?:s|ping)?|exchang(?:e|ing)|switch(?:ing)?|trade|interchange|transpose)\b", rules):
+         return None
+     if re.search(r"\b(?:diagonal\w*|exactly|avoid|never|not|unless|instead|except|"
+-                 r"non[- ]?adjacent|forbidden|different colou?rs?|wildcards?|keyboard|"
+-                 r"right[- ]?(?:mouse|click|button)|middle|secondary|double|arrow\w*|keys?)\b|n't\b", rules):
+-        return None
+-    if not re.search(r"\b(?:adjacent|neighbou?rs?|neighbou?ring|next to|side.by.side|touching|"
++                 r"non[- ]?adjacent|forbidden|cannot|disabled|prohibited|banned|wildcards?|keyboard|"
++                 r"(?:no|without|ignore) (?:drag|click|tap|swap)\w*|different (?:colou?rs?|hues?|shades?)|"
++                 r"right[- ]?(?:mouse|click|button)|middle|secondary|double|arrow\w*|keys?)\b|n['’]t\b", rules):
++        return None
++    if not re.search(r"\b(?:adjacent|neighbou?rs?|neighbou?ring|next to|side.by.side|touching|edge[- ]sharing|"
+                      r"share (?:an? )?(?:edge|side))\b", rules):
+         return None
+-    if not (re.search(r"\b(?:3|three)\b", rules)
+-            and re.search(r"\b(?:colou?rs?|colou?red|hues?|shades?)\b", rules)
+-            and re.search(r"\b(?:one|same|matching|match|identical|like|single|uniform|share\w*|equal)\b", goal)
++    colors = (re.search(r"\b(?:colou?rs?|colou?red|hues?|shades?)\b", rules)
++              and re.search(r"\b(?:one|same|matching|match|identical|like|single|uniform|share\w*|equal)\b", goal))
++    pieces = r"(?:jewels|gems|stones|tiles|pieces|crystals|tokens|blocks|beads|orbs|shapes)"
++    identical = re.search(rf"\b(?:(?:identical|matching|like|same) {pieces}|"
++                          rf"match (?:3|three)(?: or more)? {pieces}|(?:3|three) of a kind)\b", goal)
++    if not (re.search(r"\b(?:3|three)\b", rules) and (colors or identical)
+             and re.search(r"\b(?:lines?|rows?|columns?|horizontal\w*|vertical\w*|runs?)\b", rules)):
+         return None
+-    if re.search(r"\b(?:rows?|columns?|horizontally|vertically) only\b|"
++    if re.search(r"\b(?:rows?|columns?|horizontal\w*|vertical\w*) only\b|"
+                  r"\b(?:at least|minimum of) (?:4|5|four|five)\b|"
+                  r"\bonly (?:in )?(?:rows?|columns?|horizontal\w*|vertical\w*)\b", rules):
+         return None
+     drag = re.search(r"\bdrag\w*\b", controls)
+     click = re.search(r"\b(?:click\w*|tap\w*)\b", controls)
+-    if bool(drag) == bool(click):
++    if drag and click:
++        return "drag" if exchange_alternatives(controls) else None
++    if not drag and not click:
+         return None
+     return "drag" if drag else "click"
+
+@@ -211,6 +238,13 @@
+     pitch = (axis[-1] - axis[0]) / (len(axis) - 1)
+     if pitch < 14 or any(abs(x - axis[0] - i * pitch) > 2 for i, x in enumerate(axis)):
+         return None
++    # Component edges can move by a pixel with the shape or JPEG block phase.
++    # Use a shared integer pitch when all measured centers support it.
++    step = round(pitch)
++    start = round(sum(x - i * step for i, x in enumerate(axis)) / len(axis))
++    regular = [start + i * step for i in range(len(axis))]
++    if all(abs(x-y) <= 1 for x, y in zip(axis, regular)):
++        return regular, step
+     return axis, pitch
+
+
+@@ -224,7 +258,8 @@
+     pieces = []
+     for left, top, right, bottom in components(mask):
+         w, h = right - left, bottom - top
+-        if min(w, h) >= 10 and .8 <= w / h <= 1.25:
++        # A square cell may hold a narrower drop or a wider oval.
++        if min(w, h) >= 10 and min(w, h) >= .67 * max(w, h):
+             pieces.append(((left + right - 1) / 2, (top + bottom - 1) / 2, (w + h) / 2))
+     if not 16 <= len(pieces) <= 384:
+         return None
+@@ -247,15 +282,17 @@
+         return None
+     points = [(x, y) for y in ys for x in xs]
+     pigments = []
++    patterns = []
+     board = bytearray()
+-    sample = max(2, round(dx * .12))
+-    pixels = image.load()
++    # Compare the interior pigment and the shape around it. Averaging over
++    # small patches tolerates JPEG noise, highlights and shaded facets.
++    radius = round(dx * .38)
+     for x, y in points:
+-        rgb = pixels[x, y]
+-        if max(rgb) - min(rgb) < 48 or not all(
+-            near(rgb, pixels[x + a, y + b], 38)
+-            for a, b in ((sample, 0), (-sample, 0), (0, sample), (0, -sample))
+-        ):
++        patch = image.crop((x-radius, y-radius, x+radius, y+radius))
++        patch = patch.resize((8, 8), Image.Resampling.BILINEAR)
++        rgb = patch.crop((2, 2, 6, 6)).resize((1, 1), Image.Resampling.BOX).getpixel((0, 0))
++        pattern = patch.tobytes()
++        if max(rgb) - min(rgb) < 48:
+             return None
+         matches = [i for i, color in enumerate(pigments) if near(rgb, color, 32)]
+         if not matches:
+@@ -263,7 +300,8 @@
+                 return None
+             matches.append(len(pigments))
+             pigments.append(rgb)
+-        if len(matches) != 1:
++            patterns.append(pattern)
++        if len(matches) != 1 or dist(pattern, patterns[matches[0]]) > 20 * len(pattern)**.5:
+             return None
+         board.append(matches[0])
+     if len(pigments) < 3:
+--- a/targeting.py
++++ b/targeting.py
+@@ -7,14 +7,25 @@
+ from PIL import Image, ImageChops
+
+
+-OBJECT = (r"(?:(?:the|all|only|every|each|a|any|moving|flying)\s+)*"
+-          r"{}\s+(?:(?:moving|flying)\s+)?"
+-          r"(?:targets?|dots?|balloons?|orbs?|balls?|objects?|enemies|enemy|bubbles?)\b")
+-AIM = r"(?:click|shoot|hit|pop|tap|select|catch)\s+(?:on\s+)?"
++COUNT = r"(?:[1-9]\d*|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)"
++MOTION = r"(?:moving|flying|drifting|rolling|sliding|bouncing)"
++OBJECT = (r"(?:(?:the|all|only|every|each|a|any|" + COUNT + "|" + MOTION + r")\s+)*"
++          r"{}\s+(?:" + MOTION + r"\s+)?(?:{})\b")
++NOUN = (r"targets?|dots?|balloons?|orbs?|balls?|objects?|enemies|enemy|bubbles?|"
++        r"bullseyes?|dis[ck]s?|circles?|squares?|tokens?|stars?|gems?|coins?")
++OBSTACLE = NOUN + r"|x(?:es|['’]?s)?|cross(?:es)?|decoys?|hazards?|bombs?|mines?|obstacles?"
++CLICK = r"(?:(?:left[- ]|single[- ])?click)"
++AIM = r"(?:" + CLICK + r"|shoot|hit|pop|tap|select|catch)\s+(?:on\s+)?"
++PENALTY = (r"(?:locks?|freezes?|disables?|stuns?) (?:you|your (?:aim|pointer|mouse|gun|controls?))"
++           r"(?: for \d+(?:\.\d+)?\s*(?:s|seconds?))?|"
++           r"(?:costs?|loses?|deducts?|removes?) (?:you )?(?:a|" + COUNT + r") (?:life|lives|points?|seconds?)")
+
+
+ def excluded_objects(clause, obj, color_pattern):
+     """A shared noun must close the list, as in 'avoid green and cyan targets'."""
++    penalty = re.fullmatch(r"(?:hitting|clicking|shooting|touching) " + obj + " (?:" + PENALTY + ")", clause)
++    if penalty:
++        return (penalty[1],)
+     prefix = re.match(r"(?:(?:avoid|ignore|steer clear of|stay away from)\s+|(?:never|do not|don't)\s+" + AIM + ")", clause)
+     if not prefix:
+         return ()
+@@ -30,55 +41,63 @@
+     return colors
+
+
+-def with_exclusion(controls, goal, color_pattern):
++@lru_cache(maxsize=64)
++def target_colors(controls, goal, color_pattern):
+     """Require full clauses so a prohibition cannot become a positive command."""
+-    target = None
++    controls, goal = controls.casefold(), goal.casefold()
++    if not re.search(r"\b(?:click|left[- ](?:mouse )?button)\b", controls):
++        return None, None
++    color_pattern = r"(\bgold\b|" + color_pattern + ")"
++    targets = set()
++    described = set()
+     excluded = []
+     primary_bound = False
+-    obj = OBJECT.format(color_pattern)
+-    positive = AIM + obj + r"(?: as they move)?"
+-    primary = (r"(?:left[- ]click|click|(?:use )?(?:the )?left mouse button)(?: to (?:shoot|hit|aim|click))?"
++    obj = OBJECT.format(color_pattern, NOUN)
++    obstacle = OBJECT.format(color_pattern, OBSTACLE)
++    positive = AIM + obj + r"(?: as (?:it moves|they move)| to (?:shoot|hit|score|fire)| (?:with|using) (?:a )?left[- ]click)?"
++    motion = (obj + r" (?:switch(?:es)?|changes?|moves?|bounces?|slides?|drifts?|speeds? up)"
++              r"(?: (?:tracks?|lanes?|direction|around|across the screen|back and forth))?"
++              r"(?: after (?:each|every|a) (?:hit|shot))?")
++    primary = (r"(?:" + CLICK + r"|(?:use )?(?:the )?left (?:mouse )?button)(?: once)?(?: to (?:shoot|hit|aim|click|fire|pop))?"
+                r"|(?:shoot|fire|hit) with (?:a |the )?left[- ]click")
++    score = (r"(?:(?:each|every|a) (?:successful )?(?:hit|shot|click) (?:scores?|earns?|gives?|adds?|lights?) "
++             r"(?:a|one|1) (?:point|light|lamp)|(?:score|get|land) " + COUNT + r" (?:points|hits)(?: to win)?)")
+     for is_control, field in ((False, goal), (True, controls)):
+-        for raw in re.split(r"[.!;\n]", field):
++        field = re.sub(r"\bgolden\b", "gold", field)
++        field = re.sub(r"\s+while avoiding\b", ". avoid", field)
++        field = re.sub(r",?\s+(?:(?:and|but) )?(?=(?:avoid|ignore|never|do not|don't)\b)", ". ", field)
++        for raw in re.split(r"\.(?!\d)|[!;\n]", field):
+             clause = " ".join(raw.split())
+             if not clause:
+                 continue
+             if re.fullmatch(primary, clause):
+                 primary_bound = primary_bound or is_control
+                 continue
++            if not is_control and re.fullmatch(score, clause):
++                continue
+             match = re.fullmatch(positive, clause)
+-            if match and target is None:
+-                target = match[1]
+-                if is_control and clause.startswith("click "):
++            if match:
++                targets.add(match[1])
++                if is_control and re.search(CLICK, clause):
+                     primary_bound = True
+                 continue
+-            colors = excluded_objects(clause, obj, color_pattern)
++            match = re.fullmatch(motion, clause)
++            if match:
++                described.add(match[1])
++                continue
++            colors = excluded_objects(clause, obstacle, color_pattern)
+             if not colors:
+                 return None, None
+             excluded.extend(colors)
+-    if not primary_bound or not target or not excluded or target in excluded:
++    if not primary_bound or len(targets) != 1 or described - targets:
+         return None, None
++    target = targets.pop()
++    if target in excluded:
++        return None, None
++    if not excluded:
++        return target, None
+     unique = tuple(dict.fromkeys(excluded))
+     return target, unique[0] if len(unique) == 1 else unique
+-
+-
+-@lru_cache(maxsize=64)
+-def target_colors(controls, goal, color_pattern):
+-    controls, goal = controls.casefold(), goal.casefold()
+-    text = goal + ". " + controls
+-    if not re.search(r"\b(?:click|left[- ](?:click|mouse button))\b", controls):
+-        return None, None
+-    colors = set(re.findall(color_pattern, text))
+-    if len(colors) >= 2:
+-        return with_exclusion(controls, goal, color_pattern)
+-    if len(colors) != 1 or re.search(
+-        r"\b(?:never|not|except|unless|avoid|ignore|drag|swipe|hold|double|"
+-        r"secondary|right[- ](?:click|mouse)|sequence|in order|ordered|alternate)\b|n't\b", text
+-    ):
+-        return None, None
+-    match = re.search(r"\b" + AIM + OBJECT.format(color_pattern), text)
+-    return (match[1] if match else None), None
+
+
+ def requested_color(controls, goal, color_pattern):
+@@ -104,11 +123,17 @@
+     return color_regions(hsv, size, color, hue_mask, component_boxes) or []
+
+
+-def color_regions(hsv, size, color, hue_mask, component_boxes, *, hazard=False):
++def color_regions(hsv, size, color, hue_mask, component_boxes, *, hazard=False, targets=()):
+     """Use the inscribed diameter for a hit and the enclosing one for an exclusion."""
+     width, height = hsv.size
+     brightness = hsv.getchannel("V").point([0] * 70 + [255] * 186)
+-    mask = ImageChops.darker(hue_mask(hsv, color), brightness)
++    if color == "gold":
++        # Gold straddles the orange/yellow boundary of the shared palette.
++        hue = hsv.getchannel("H").point([255 if 24 <= h <= 42 else 0 for h in range(256)])
++        colored = ImageChops.darker(hue, hsv.getchannel("S").point([0] * 96 + [255] * 160))
++    else:
++        colored = hue_mask(hsv, color)
++    mask = ImageChops.darker(colored, brightness)
+     sx, sy = size[0] / width, size[1] / height
+     objects = []
+     for left, top, right, bottom in component_boxes(mask):
+@@ -117,11 +142,22 @@
+             continue
+         if not hazard and (not 0.45 <= w / h <= 2.2 or w * h > width * height * .08):
+             continue
+-        if mask.crop((left, top, right, bottom)).histogram()[255] < w * h * .42:
++        box = left, top, right, bottom
++        area = mask.crop(box).histogram()[255]
++        if area < w * h * .42:
+             continue
+         # A wide obstacle may cover a shot far from its center.
+         diameter = hypot(w * sx, h * sy) if hazard else min(w * sx, h * sy)
+-        objects.append(((left + right) * sx / 2, (top + bottom) * sy / 2, diameter))
++        x, y = (left + right) * sx / 2, (top + bottom) * sy / 2
++        # Dark outlines can break into tiny colored arcs after JPEG compression.
++        # Only discount sparse fragments fully inside a rim, away from its center.
++        if hazard and area < w * h * .6 and any(
++                diameter < d * .2 and d * .2 < hypot(x - u, y - v) < (d - diameter) / 2
++                for u, v, d in targets):
++            pixels = hsv.crop(box).getchannel("V")
++            if ImageChops.darker(mask.crop(box), pixels).getextrema()[1] < 140:
++                continue
++        objects.append((x, y, diameter))
+         if len(objects) > 16:
+             return None
+     return objects
+@@ -170,11 +206,11 @@
+     return False
+
+
+-def intercept(sightings, times, delay, size, hazards=()):
++def intercept(sightings, times, delay, size, hazards=(), *, moving=False):
+     """Try the largest supported target first, reusing the same obstacle tracks."""
+     candidates = []
+-    for (_, _, diameter), fits in tracks(sightings, times, delay, size):
+-        if len(fits) == 1:
++    for (x, y, diameter), fits in tracks(sightings, times, delay, size):
++        if len(fits) == 1 and (not moving or hypot(fits[0][0] - x, fits[0][1] - y) >= 2):
+             candidates.append((diameter, fits[0]))
+     if not candidates:
+         return None
+@@ -231,14 +267,16 @@
+                 return skip
+             sightings.append(found)
+             for name, history in hazards.items():
+-                other = color_regions(hsv, size, name, hue_mask, component_boxes, hazard=True)
++                other = color_regions(hsv, size, name, hue_mask, component_boxes, hazard=True, targets=found)
+                 if other is None:
+                     return skip
+                 history.append(other)
+     except (OSError, ValueError, Image.DecompressionBombError):
+         return skip
+     histories = [history[::-1] for history in hazards.values()]
+-    point = intercept(sightings[::-1], times, grid, size, histories)
++    words = str(info.get("description", "")) + " " + str(info.get("controls", ""))
++    moving = re.search(r"\b" + MOTION + r"\b", words, re.I)
++    point = intercept(sightings[::-1], times, grid, size, histories, moving=moving)
+     if point is None:
+         return skip
+     return "click", {"x": point[0], "y": point[1]}
+--- a/crate_puzzle.py
++++ b/crate_puzzle.py
+@@ -16,6 +16,16 @@
+     np = None
+
+
++CARGO = r"(?:crates?|box(?:es)?)"
++LANDING = r"(?:pads?|docks?|bays?|sockets?|plates?|zones?)"
++
++
++def delivery_brief(goal):
++    return bool(re.search(rf"\b{CARGO}\b", goal, re.I)
++                and re.search(rf"\b{LANDING}\b", goal, re.I)
++                and re.search(r"\b(?:push|shov|nudg|deliver|park|mov|plac|put|slide|bring|pull)\w*\b", goal, re.I))
++
++
+ def crate_rule(controls, goal):
+     controls, goal = controls.lower(), goal.lower()
+     if np is None or not re.search(r"\b(?:walk|move|arrow|wasd)\w*\b", controls):
+@@ -23,9 +33,16 @@
+     if re.search(r"\b(?:avoid|never|do not|don't) (?:push|mov|plac|park)\w* [^.;!?]*?\b(?:to|onto|on)\b|"
+                  r"\b(?:away from|off (?:all|the)|pull (?:the |each |all )?(?:boxes|crates) (?:onto|to))\b", goal):
+         return False
+-    cargo = re.search(r"\b(?:crates?|box(?:es)?)\b", goal)
++    cargo = re.search(rf"\b{CARGO}\b", goal)
+     destination = re.search(
+         r"\b(?:goals?|targets?|destinations?|storage|marks?|marked|designated|highlighted|outlined)\b", goal)
++    if delivery_brief(goal):
++        if re.search(r"\b(?:never|not|cannot|don't|don’t|can't|avoid|without|no)\b[^.;!?]*?"
++                     rf"\b(?:push\w*|deliver\w*|mov\w*|park\w*|plac\w*|arrows?|wasd|{LANDING})\b|"
++                     rf"\bpull\w*\b[^.;!?]*?\b{CARGO}\b|"
++                     r"\b(?:off|away from|instead of|lose if|forbidden|prohibited)\b", controls + ". " + goal):
++            return False
++        destination = re.search(rf"\b{CARGO}\b[^.;!?]*?\b(?:onto|into|on|to|over)\b[^.;!?]*?\b{LANDING}\b", goal)
+     push = re.search(r"\b(?:push|shov|nudg)\w*", goal)
+     delivery = re.search(r"\b(?:get|park|move|put|cover|place|bring|position|guide|slide|deliver|shift|fill)\b", goal)
+     return bool(cargo and destination and (push or (delivery and "push" in controls)))
+@@ -87,11 +104,94 @@
+     return None
+
+
+-def read_board(jpeg, axes=None):
++def delivery_colors(goal):
++    """Read the three roles independently, allowing different palettes."""
++    from agent import HUES
++
++    colors = "|".join((*HUES, "white"))
++    roles = (r"(?:player|robot|worker|forklift|character|pusher|bot|avatar|man|dot|circle|square)",
++             CARGO, rf"(?:{LANDING}|goals?|targets?|destinations?|marks?)")
++    labels = []
++    for role in roles:
++        matches = set(re.findall(rf"\b({colors})\s+{role}\b", goal.lower()))
++        if len(matches) != 1:
++            return None
++        labels.append(matches.pop())
++    return labels if len(set(labels)) == 3 else None
++
++
++def colored_room(pixels, labels, previous):
++    """Require a regular wall border and a coherent location for each named object."""
++    from agent import hue_mask
++
++    light = pixels.sum(axis=2) // 3
++    hsv = Image.fromarray(pixels.astype(np.uint8)).convert("HSV")
++    bright = pixels.max(axis=2) > 120
++    masks = [pixels.min(axis=2) > 180 if name == "white" else
++             (np.asarray(hue_mask(hsv, name)) > 0) & bright for name in labels]
++    # Split wall faces from tiles and gutters at several scene-relative contrasts.
++    for level in np.percentile(light, [60, 50, 75, 35, 85]):
++        faces = light > level
++        horizontal, vertical = wall_centers(faces), wall_centers(faces.T)
++        if not horizontal or not vertical or abs(horizontal[1] - vertical[1]) > 1.5:
++            continue
++        xs, pitch = horizontal
++        ys = vertical[0]
++        radius = round(pitch * 0.37)
++        if (min(len(xs), len(ys)) < 4 or min(xs[0], ys[0]) < radius
++                or xs[-1] + radius >= light.shape[1] or ys[-1] + radius >= light.shape[0]):
++            continue
++        offsets = np.arange(-radius, radius + 1)
++        y = np.array(ys)[:, None, None, None] + offsets[None, None, :, None]
++        x = np.array(xs)[None, :, None, None] + offsets[None, None, None, :]
++        means = pixels[y, x].mean(axis=(2, 3))
++        border = np.ones(means.shape[:2], dtype=bool)
++        border[1:-1, 1:-1] = False
++        wall_color = np.median(means[border], axis=0)
++        walls = abs(means - wall_color).max(axis=2) <= 9
++        if not walls[border].all():
++            continue
++        person, box, target = [mask[y, x].mean(axis=(2, 3)) >= 0.08 for mask in masks]
++        if (person.sum() != 1 or not 1 <= box.sum() <= 6
++                or (walls & (person | box | target)).any() or (box & (person | target)).any()):
++            continue
++        empty = ~(walls | person | box | target)
++        if not empty.any():
++            continue
++        floor_color = np.median(means[empty], axis=0)
++        floor = empty & (abs(means - floor_color).max(axis=2) <= 12)
++        stride = len(xs) + 2
++
++        def cells(mask):
++            rows, cols = np.nonzero(mask)
++            return frozenset(((rows + 1) * stride + cols + 1).tolist())
++
++        player = next(iter(cells(person)))
++        boxes, goals = cells(box), cells(target)
++        tiles = cells(floor | person | box | target)
++        room = frozenset(walk(tiles, frozenset(), player, (1, stride, -1, -stride)))
++        if player in goals or len(goals) != len(boxes):
++            # A walk may cover a previously seen pad. Require the same room,
++            # stationary crates and every other pad still in its original cell.
++            if not (previous and previous.stride == stride and previous.floor == room
++                    and previous.boxes == boxes and player - previous.player in previous.directions
++                    and player in previous.goals and goals | {player} == previous.goals):
++                continue
++            goals = previous.goals
++        if (boxes | goals) <= room:
++            return Board(stride, room, goals, boxes, player), (xs, ys, radius)
++    return None, None
++
++
++def read_board(jpeg, axes=None, *, description="", previous=None):
+     with Image.open(BytesIO(jpeg)) as im:
+         w, h = im.size
+         im.draft("RGB", (max(1, w // 2), max(1, h // 2)))
+         pixels = np.asarray(im.convert("RGB")).astype(np.int16)
++    if delivery_brief(description):
++        labels = delivery_colors(description)
++        if labels:
++            return colored_room(pixels, labels, previous)
+     if axes is None:
+         axes = geometry(pixels)
+     if not axes:
+@@ -302,7 +402,7 @@
+
+     def fewer_footsteps(self, route, budget=320):
+         """Try other pushes, retaining a complete route as an upper bound on arrow presses."""
+-        if not (2 <= len(self.goals) <= 6 and len(self.floor) <= 100 and 2 <= len(route) <= 40):
++        if not (1 <= len(self.goals) <= 6 and len(self.floor) <= 100 and 2 <= len(route) <= 40):
+             return route
+
+         # A different approach can rejoin a solved suffix from any position
+@@ -488,8 +588,12 @@
+
+     def decide(self, obs):
+         wait = ("skip", {})
++        description = (getattr(obs, "info", None) or {}).get("description", "")
++        if delivery_brief(description) and (obs.program_left_s > 0 or obs.held.get("keys")
++                                            or obs.held.get("buttons")):
++            return wait
+         if obs.image != self.last_jpeg:
+-            self.picture, _ = read_board(obs.image)
++            self.picture, _ = read_board(obs.image, description=description, previous=self.picture)
+             self.last_jpeg = obs.image
+         board = self.picture
+         self.directions.observe(board, obs)
