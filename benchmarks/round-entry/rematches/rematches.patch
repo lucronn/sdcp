@@ -1,0 +1,247 @@
+diff --git a/agent.py b/agent.py
+--- a/agent.py
++++ b/agent.py
+@@ -17,7 +17,7 @@
+ 
+ import change_scan
+ from change_scan import changed_rgb_cells, rgb_coverage, rgb_reader
+-from column_game import ColumnGame, column_rules, opponent_opens
++from column_game import ColumnGame, automatic_matches, column_rules, opponent_opens
+ from disc_board import DiscPlayer, disc_side
+ from line_board import LineBoard, line_role, line_rules, multiple_rounds
+ from flood_puzzle import FloodPuzzle, flood_rule
+@@ -9104,6 +9104,7 @@
+              and re.search(r"\b(?:sandwich|flip|bracket)\w*\b", text))
+     columns = column_rules(controls, goal)
+     alias = None
++    rematches = automatic_matches(controls, goal) if columns else ()
+     if columns:
+         from column_game import column_opponent
+         alias = column_opponent(text)
+@@ -9137,7 +9138,12 @@
+                    r"(?:(?:is|remains) )?(?:disabled|locked|unavailable|forbidden|prohibited|not (?:yet )?(?:ready|enabled))|"
+                    r"(?:starts?|begins?|launch(?:es)?) (?:only |once |after |if |unless |on (?:green|red|a signal))|"
+                    r"(?:start|begin|launch) when |(?:starting|launching) (?:requires|depends on) )")
+-    if re.search(restriction, text) or re.search(
++    # A documented automatic rematch can begin "after each result". Keep
++    # other conditions on the first launch, even across separate sentences.
++    first_round = text
++    if rematches:
++        first_round = ". ".join(s for s in re.split(r"[.!?;\n]", text) if s.strip() not in rematches)
++    if re.search(restriction, first_round) or re.search(
+             r"(?:^|[.!?;\n])\s*(?:only (?:if|once|when|after)|unless|provided that)\b", text):
+         return None
+ 
+@@ -9155,6 +9161,9 @@
+         for clause in re.split(r"[.!?;\n]+", field):
+             clause = " ".join(clause.split())
+             if not clause:
++                continue
++            if clause in rematches:
++                parts[index].append(clause)
+                 continue
+             # Only a complete, outcome-bound replay belongs to a later round.
+             if board and re.fullmatch(rf"(?:{replay} {after}|{after},? {replay}) to play again", clause):
+@@ -10357,7 +10366,7 @@
+                                          r"try again|another (?:game|round)|new (?:game|round))\b", controls):
+                 self.flap.retry = key
+             return
+-        self.columns = ColumnGame() if column_rules(controls, goal) else None
++        self.columns = ColumnGame(controls, goal) if column_rules(controls, goal) else None
+         if self.columns is not None:
+             self.board_start = BoardStart.from_controls(controls, "columns")
+             return
+@@ -10623,6 +10632,8 @@
+                     receipt, "click", self.board_click, obs.frame):
+                 self.board_invalid = True
+                 return skip
++            if due and not self.discs:
++                self.columns.observe_drop(obs)
+             self.board_click = None
+         if (obs.held.get("keys") or obs.held.get("buttons") or obs.program_left_s > 0
+                 or any(s.get("keys") or s.get("buttons") for s in obs.program)):
+diff --git a/column_game.py b/column_game.py
+--- a/column_game.py
++++ b/column_game.py
+@@ -3,6 +3,8 @@
+ from functools import lru_cache
+ from itertools import groupby
+ import re
++
++from action_receipt import applied
+ 
+ try:
+     import numpy as np
+@@ -98,6 +100,30 @@
+     )
+ 
+ 
++@lru_cache(maxsize=64)
++def automatic_matches(controls, goal):
++    """Find complete repeat clauses, retaining every competing instruction."""
++    game = r"(?:game|match|round)"
++    finish = rf"(?:each|every) (?:result|{game}|win or loss)"
++    subject = rf"(?:a (?:new|fresh)|the next|another) {game}"
++    start = r"(?:starts|begins)"
++    automatic = rf"(?:{start} automatically|automatically {start})"
++    repeat = re.compile(
++        rf"{subject} (?:follows {finish}|{automatic}|(?:{automatic}|{start}) after {finish})"
++        rf"|after {finish},? {subject} {automatic}"
++    )
++    clauses = [s.strip() for s in re.split(r"[.!?;\n]", (controls + ". " + goal).lower())]
++    outcomes = frozenset(line for line in clauses if repeat.fullmatch(line))
++    if not outcomes or re.search(
++        rf"\b(?:again|replay|rematch|restart|alternat\w*|switch\w*|wait|unless|except|stop|"
++        rf"never|not|manual\w*|disabled|only once|(?:one|single|next|another|new|last|second|following) {game}|"
++        rf"after (?:a |the |every |each )?(?:win|loss|draw|result|{game}))\b",
++        " ".join(line for line in clauses if line not in outcomes),
++    ):
++        return frozenset()
++    return outcomes
++
++
+ def won(stones):
+     for step in DIRECTIONS:
+         pairs = stones & (stones >> step)
+@@ -336,8 +362,44 @@
+     )
+ 
+ 
++def opening_grid(image, faces):
++    grid = board_grid(image, faces)
++    if grid is None:
++        return None
++    colors = cell_colors(image, grid)
++    if np.ptp(colors, axis=0).max() > 32:
++        # A nearby status strip can extend the edge lattice by a row.
++        # Require all 42 faces to agree on a second, empty grid.
++        grid = face_grid(image, faces)
++        if grid is None:
++            return None
++        colors = cell_colors(image, grid)
++        if np.ptp(colors, axis=0).max() > 32:
++            return None
++    return grid, colors
++
++
++def final_drop(previous, request, mine, other):
++    """The reader has already checked gravity and preserved both players' discs."""
++    before, rival = previous
++    column, level = request
++    if (mine ^ before) != (1 << (column * 7 + level)):
++        return False
++    if won(mine):
++        return other == rival
++    return (other ^ rival).bit_count() == 1 and (won(other) or (mine | other) == PLAYABLE)
++
++
++def stationary(obs):
++    receipt = obs.last_action or {}
++    period = obs.info["grid_frames"]
++    return (obs.program_left_s == 0 and obs.held.get("keys") == [] and obs.held.get("buttons") == []
++            and not receipt.get("refused") and applied(receipt, "skip", obs.frame - period, obs.frame)
++            and all(jpeg == obs.image for _, jpeg in obs.frames[-period:]))
++
++
+ class ColumnGame:
+-    def __init__(self):
++    def __init__(self, controls="", goal=""):
+         self.grid = None
+         self.empty = None
+         self.ours = None
+@@ -345,6 +407,36 @@
+         self.request = None
+         self.confirmed = (0, 0)
+         self.next_scan = 0
++        self.repeat = bool(automatic_matches(controls, goal))
++        self.viewport = None
++        self.target = None
++        self.delivered = None
++        self.finished = None
++        self.cleared = None
++
++    def observe_drop(self, obs):
++        """Check the programmed press on the acknowledged click, before release."""
++        if not self.repeat or not obs.program or obs.last_action.get("refused"):
++            return
++        press = obs.program[0]
++        if (press.get("buttons") == ["left"] and press.get("keys") == []
++                and press.get("start_frame") == obs.frame
++                and (press.get("x"), press.get("y")) == self.target
++                and obs.held.get("buttons") == ["left"] and obs.held.get("keys") == []
++                and tuple(obs.held.get("pointer") or ()) == self.target):
++            self.delivered = obs.frame
++
++    def new_opening(self, obs, image, faces, colors):
++        first, self.cleared = self.cleared, None
++        if (obs.frame <= self.finished or (first and obs.frame <= first[0])
++                or not stationary(obs) or np.max(abs(colors - self.empty)) > 8):
++            return False
++        if first and obs.frame == first[0] + obs.info["grid_frames"] and obs.image == first[1]:
++            return True
++        opening = opening_grid(image, faces)
++        if opening is not None and opening[0] == self.grid:
++            self.cleared = obs.frame, obs.image
++        return False
+ 
+     def decide(self, obs, thumbnail, faces):
+         if np is None:
+@@ -354,21 +446,19 @@
+         image = thumbnail(obs.image, 600)
+         if self.grid is None:
+             self.next_scan = obs.elapsed_s + 0.6
+-            grid = board_grid(image, faces)
+-            if grid is None:
++            opening = opening_grid(image, faces)
++            if opening is None:
+                 return "skip", {}
+-            colors = cell_colors(image, grid)
+-            if np.ptp(colors, axis=0).max() > 32:
+-                # A nearby status strip can extend the edge lattice by a row.
+-                # Require all 42 faces to agree on a second, empty grid.
+-                grid = face_grid(image, faces)
+-                if grid is None:
+-                    return "skip", {}
+-                colors = cell_colors(image, grid)
+-                if np.ptp(colors, axis=0).max() > 32:
+-                    return "skip", {}
+-            self.grid, self.empty = grid, colors
++            self.grid, self.empty = opening
++            self.viewport = obs.info["width"], obs.info["height"]
++        if self.repeat and self.viewport != (obs.info["width"], obs.info["height"]):
++            return "skip", {}
+         colors = cell_colors(image, self.grid)
++        if self.finished is not None:
++            if not self.new_opening(obs, image, faces, colors):
++                return "skip", {}
++            self.ours = self.theirs = self.request = self.finished = None
++            self.confirmed = (0, 0)
+         filled = np.max(abs(colors - self.empty), axis=1) > 38
+         if self.ours is None and self.request is not None:
+             column, level = self.request
+@@ -395,6 +485,12 @@
+                     return "skip", {}
+         previous_mine, previous_other = self.confirmed
+         if previous_mine & ~mine or previous_other & ~other:
++            self.delivered = None
++            return "skip", {}
++        if (self.delivered is not None and obs.frame > self.delivered and stationary(obs)
++                and final_drop(self.confirmed, self.request, mine, other)):
++            self.finished = obs.frame
++            self.delivered = None
+             return "skip", {}
+         if mine.bit_count() != other.bit_count() or won(mine) or won(other):
+             return "skip", {}
+@@ -414,7 +510,8 @@
+         self.confirmed = mine, other
+         self.request = column, ((mine | other) & COLUMNS[column]).bit_count()
+         xs, ys = self.grid
+-        return "click", {
+-            "x": round(xs[column] * obs.info["width"] / image.width),
+-            "y": round(ys[-1] * obs.info["height"] / image.height),
+-        }
++        x = round(xs[column] * obs.info["width"] / image.width)
++        y = round(ys[-1] * obs.info["height"] / image.height)
++        self.target = (x, y)
++        self.delivered = None
++        return "click", {"x": x, "y": y}

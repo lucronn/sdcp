@@ -2,6 +2,16 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Another round
+
+SDCP won in eight seconds. Then it spent the next twenty waiting for a disc it had already played.
+
+I fixed that. When the rules promise another match, SDCP now checks that its last disc finished the game. It looks at all 42 spaces twice. Once it sees the same empty board both times, it plays again. In the [slow replay](media/practice-demos/second-match/another-round.mp4), both versions win the first match. The new one wins two more before the clock runs out.
+
+That took Orchard Four from 6/8 to 8/8 and the same six local practice games from **39/48 to 41/48**. The other five scores held. I also cut the space needed for the new recordings from 20.17 MB to 1.05 MB by reusing pictures from the previous run. All 2,682 decisions matched on replay.
+
+[Comparison](benchmarks/round-entry/rematches/README.md) · [Measurements](benchmarks/round-entry/rematches/summary.json) · [Recorded boards](benchmarks/round-entry/rematches/boundary.json) · [Test plan](https://github.com/lucronn/sdcp/issues/399#issuecomment-8195068714)
+
 ## Four frames ahead
 
 The previous version started both games and then spent 29 seconds admiring its work.
