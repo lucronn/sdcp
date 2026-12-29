@@ -1,0 +1,213 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Sunset Stacks</title>
+<style>
+  body { margin: 0; background: #211c43 }
+  canvas { display: block }
+</style>
+<canvas width="640" height="400"></canvas>
+<script>
+"use strict";
+const canvas = document.querySelector("canvas");
+const ctx = canvas.getContext("2d");
+const ink = "#211c43";
+const paint = ["#151532", "#ffda57", "#f04868"];
+const left = 152, topEdge = 85, step = 48;
+const centerX = col => left + (col + 0.5) * step;
+const centerY = row => topEdge + (row + 0.5) * step;
+const emptyBoard = () => Array.from({length: 7}, () => []);
+let board = emptyBoard();
+let phase = "welcome";
+let now = 0;
+let deadline = 0;
+let falling = null;
+let winningLine = [];
+let outcome = "";
+let placements = 0;
+let round = 1;
+
+function disc(x, y, radius, color) {
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.arc(x, y, radius, 0, Math.PI * 2);
+  ctx.fill();
+}
+
+function box(x, y, w, h, radius, color) {
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.roundRect(x, y, w, h, radius);
+  ctx.fill();
+}
+
+function text(str, x, y, size, color = ink) {
+  ctx.textAlign = "center";
+  ctx.font = "bold " + size + "px sans-serif";
+  ctx.fillStyle = color;
+  ctx.fillText(str, x, y);
+}
+
+function sunset() {
+  const sky = ctx.createLinearGradient(0, 32, 0, 400);
+  sky.addColorStop(0, "#ff9682");
+  sky.addColorStop(0.64, "#ffdfa1");
+  sky.addColorStop(1, "#c17794");
+  ctx.fillStyle = sky;
+  ctx.fillRect(0, 32, 640, 368);
+  disc(516, 183, 77, "#fff2bf");
+  for (const [x, y, scale] of [[81, 85, 1], [596, 117, 0.65], [24, 196, 0.65]]) {
+    disc(x, y, 16 * scale, "#ffe9c7");
+    disc(x - 22 * scale, y + 4 * scale, 12 * scale, "#ffe9c7");
+    box(x - 45 * scale, y + 5 * scale, 100 * scale, 11 * scale, 6, "#ffe9c7");
+  }
+  for (let ridge = 0; ridge < 3; ridge++) {
+    ctx.fillStyle = ["#c77686", "#774a7b", "#392e5e"][ridge];
+    ctx.beginPath();
+    ctx.moveTo(0, 400);
+    for (let x = 0; x <= 640; x += 32) {
+      ctx.lineTo(x, 263 + ridge * 45 + 24 * Math.sin(0.024 * x + ridge * 2.8)
+        + 13 * Math.cos(x * 0.046 + ridge));
+    }
+    ctx.lineTo(640, 400);
+    ctx.fill();
+  }
+}
+
+function token(x, y, side) {
+  disc(x, y, 20, ink);
+  disc(x, y, 18, side === 1 ? "#d48936" : "#af2957");
+  disc(x, y - 2, 17, paint[side]);
+  disc(x - 6, y - 9, 3, "#ffffff9c");
+}
+
+function welcome() {
+  box(103, 66, 434, 295, 27, ink);
+  box(103, 60, 434, 295, 27, "#fff3d7");
+  for (let i = 0; i < 4; i++) token(248 + i * 48, 101, 1);
+  text("Sunset Stacks", 320, 170, 48);
+  text("Line up four discs before the computer.", 320, 204, 18);
+  text("7 × 6 board     •     You go first", 320, 235, 16, "#7f4861");
+  box(193, 259, 254, 68, 16, ink);
+  box(210, 272, 89, 41, 8, paint[1]);
+  text("Enter", 254, 300, 22);
+  text("to start", 368, 300, 22, "#fff3d7");
+}
+
+function drawGame() {
+  const status = {human: "Your turn", computer: "Computer's turn",
+    falling: falling?.side === 1 ? "Your disc" : "Computer's disc", result: outcome};
+  box(140, 42, 360, 345, 16, ink);
+  text(status[phase], 320, 70, 21, "#ffefcc");
+  box(146, 79, 348, 300, 12, "#534c98");
+  for (let col = 0; col < 7; col++) {
+    for (let row = 0; row < 6; row++) {
+      const x = centerX(col), y = centerY(row);
+      disc(x, y + 2, 20, "#7c72ba");
+      disc(x, y, 20, paint[0]);
+      const side = board[col][5 - row];
+      if (side) token(x, y, side);
+    }
+  }
+  for (const [col, height] of winningLine) {
+    disc(centerX(col), centerY(5 - height), 7, "#fff9dc");
+  }
+  if (falling) {
+    const {col, side, began, duration} = falling;
+    const progress = Math.min(1, (now - began) / duration);
+    const y = centerY(0) + step * (5 - board[col].length) * progress ** 2;
+    token(centerX(col), y, side);
+  }
+  for (const side of [1, 2]) {
+    const x = side === 1 ? 70 : 570;
+    box(x - 57, 154, 114, 91, 18, "#ffefcc");
+    token(x, 187, side);
+    text(side === 1 ? "You" : "Computer", x, 228, 17);
+  }
+  text("Round " + round, 70, 369, 16, "#fff3d7");
+  text("Drops " + placements, 570, 369, 16, "#fff3d7");
+}
+
+// Heights count up from the bottom of a column.
+function lineThrough(col, height, side) {
+  for (const [dx, dy] of [[1, 0], [0, 1], [1, 1], [1, -1]]) {
+    const line = [[col, height]];
+    for (const sign of [-1, 1]) {
+      let x = col + sign * dx, y = height + sign * dy;
+      while (board[x]?.[y] === side) {
+        line.push([x, y]);
+        x += sign * dx;
+        y += sign * dy;
+      }
+    }
+    if (line.length >= 4) return line;
+  }
+  return [];
+}
+
+function reply() {
+  const open = [3, 2, 4, 1, 5, 0, 6].filter(col => board[col].length < 6);
+  for (const side of [2, 1]) {
+    for (const col of open) {
+      if (lineThrough(col, board[col].length, side).length) return col;
+    }
+  }
+  return open[0];
+}
+
+function drop(col, side) {
+  phase = "falling";
+  falling = {col, side, began: now, duration: 150 + (5 - board[col].length) * 42};
+}
+
+function settle() {
+  const {col, side} = falling;
+  falling = null;
+  board[col].push(side);
+  if (side === 1) placements++;
+  winningLine = lineThrough(col, board[col].length - 1, side);
+  if (winningLine.length || board.every(stack => stack.length === 6)) {
+    phase = "result";
+    outcome = winningLine.length ? (side === 1 ? "You win!" : "Computer wins") : "Draw";
+    deadline = now + 1700;
+  } else if (side === 1) {
+    phase = "computer";
+    deadline = now + 480;
+  } else {
+    phase = "human";
+  }
+}
+
+document.addEventListener("keydown", event => {
+  if (phase === "welcome" && event.key === "Enter" && !event.repeat) phase = "human";
+});
+canvas.addEventListener("click", event => {
+  if (phase !== "human" || event.button !== 0) return;
+  if (event.offsetY < topEdge || event.offsetY >= topEdge + 6 * step) return;
+  const col = Math.floor((event.offsetX - left) / step);
+  if (board[col]?.length < 6) drop(col, 1);
+});
+
+function frame(ms) {
+  now = ms;
+  if (falling && now - falling.began >= falling.duration) settle();
+  if (phase === "computer" && now >= deadline) drop(reply(), 2);
+  if (phase === "result" && now >= deadline) {
+    board = emptyBoard();
+    winningLine = [];
+    round++;
+    phase = "human";
+  }
+  sunset();
+  if (phase === "welcome") welcome();
+  else drawGame();
+  ctx.fillStyle = ink;
+  ctx.fillRect(0, 0, 640, 32);
+  for (let i = -1; i < 8; i++) {
+    const active = i === -1 ? phase !== "welcome" : i < placements;
+    ctx.fillStyle = active ? "#fafafa" : "#454545";
+    ctx.fillRect(i === -1 ? 16 : 200 + 32 * i, 8, 16, 16);
+  }
+  requestAnimationFrame(frame);
+}
+frame(0);
+</script>

@@ -1,0 +1,191 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Ember Survey</title>
+<style>
+  body {margin:0;background:#151e28}
+  canvas {display:block}
+</style>
+<canvas width="640" height="400"></canvas>
+<script>
+'use strict';
+const canvas = document.querySelector('canvas');
+const ctx = canvas.getContext('2d');
+let started = false;
+let points = 0;
+
+function box(x, y, w, h, color) {
+  ctx.fillStyle = color;
+  ctx.fillRect(x, y, w, h);
+}
+
+function indicators() {
+  box(0, 0, 640, 32, '#151e28');
+  box(16, 8, 16, 16, started ? '#fafafa' : '#454545');
+  for (let i = 0; i < 8; i++) {
+    box(200 + 32 * i, 8, 16, 16, points > i ? '#fafafa' : '#454545');
+  }
+}
+
+const cols = 12;
+const rows = 10;
+const cellSize = 34;
+const fieldX = 212;
+const fieldY = 46;
+const total = cols * rows;
+const mineSites = [6, 10, 16, 20, 26, 35, 41, 48, 55, 62, 70, 76, 81, 90, 97, 107, 111, 116];
+const open = new Set();
+const mines = new Set(mineSites);
+let hit = -1;
+let cleared = false;
+let lastCell = -1;
+let pulseAt = 0;
+let time = 0;
+
+function neighbors(index) {
+  const row = Math.floor(index / cols);
+  const col = index % cols;
+  const cells = [];
+  for (let y = Math.max(0, row - 1); y <= Math.min(rows - 1, row + 1); y++) {
+    for (let x = Math.max(0, col - 1); x <= Math.min(cols - 1, col + 1); x++) {
+      const next = y * cols + x;
+      if (next !== index) cells.push(next);
+    }
+  }
+  return cells;
+}
+
+const adjacent = Array.from({length: total}, (_, i) => neighbors(i));
+function count(index) {
+  return adjacent[index].filter(cell => mines.has(cell)).length;
+}
+
+// The first probe always opens a clearing.
+function prepare(index) {
+  const buffer = new Set([index, ...adjacent[index]]);
+  for (const cell of buffer) mines.delete(cell);
+  for (let i = total - 1; mines.size < mineSites.length; i--) {
+    if (!buffer.has(i)) mines.add(i);
+  }
+}
+
+function reveal(index) {
+  if (open.has(index)) return;
+  if (!open.size) prepare(index);
+  if (mines.has(index)) {
+    hit = index;
+    return;
+  }
+  const pending = [index];
+  while (pending.length) {
+    const current = pending.pop();
+    if (open.has(current)) continue;
+    open.add(current);
+    if (count(current) === 0) pending.push(...adjacent[current]);
+  }
+  points++;
+  lastCell = index;
+  pulseAt = time;
+  cleared = open.size + mines.size === total;
+}
+
+document.addEventListener('keydown', event => {
+  if (event.key === 'Enter') started = true;
+});
+
+canvas.addEventListener('click', event => {
+  if (!started || event.button !== 0) return;
+  if (hit >= 0 || cleared) {
+    if (event.offsetX >= 20 && event.offsetX < 180 && event.offsetY >= 334 && event.offsetY < 372) {
+      hit = lastCell = -1;
+      cleared = false;
+      open.clear();
+      mines.clear();
+      for (const cell of mineSites) mines.add(cell);
+    }
+    return;
+  }
+  const x = Math.floor((event.offsetX - fieldX) / cellSize);
+  const y = Math.floor((event.offsetY - fieldY) / cellSize);
+  if (x >= 0 && x < cols && y >= 0 && y < rows) reveal(y * cols + x);
+});
+
+function print(text, x, y, size, ink, align = 'left', family = 'sans-serif') {
+  ctx.font = 'bold ' + size + 'px ' + family;
+  ctx.textAlign = align;
+  ctx.fillStyle = ink;
+  ctx.fillText(text, x, y);
+}
+
+function polygon(corners, color) {
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  for (const [x, y] of corners) ctx.lineTo(x, y);
+  ctx.closePath();
+  ctx.fill();
+}
+
+function landscape() {
+  box(0, 32, 640, 368, '#111c30');
+  box(0, 32, 200, 116, '#be4842');
+  ctx.fillStyle = '#ffcb74';
+  ctx.beginPath();
+  ctx.arc(143, 86, 37, 0, 2 * Math.PI);
+  ctx.fill();
+  for (let i = 0; i < 5; i++) box(94, 88 + i * 7, 94, 2, '#be4842');
+  polygon([[0, 115], [26, 83], [47, 97], [76, 54], [115, 100],
+    [127, 90], [166, 123], [200, 100], [200, 153], [0, 153]], '#67314a');
+  polygon([[76, 54], [115, 100], [87, 85], [83, 87]], '#ec814f');
+  polygon([[0, 98], [53, 130], [95, 109], [127, 127], [200, 77],
+    [200, 153], [0, 153]], '#372443');
+  polygon([[0, 113], [51, 141], [134, 128], [158, 133], [200, 115],
+    [200, 153], [0, 153]], '#111c30');
+  print('EMBER', 18, 171, 36, '#ffbd65');
+  print('SURVEY', 18, 206, 36, '#ffe9c1');
+  box(20, 220, 160, 2, '#405370');
+  print('SAFE TILES LEFT', 20, 248, 15, '#afc8e3', 'left', 'monospace');
+  print(String(total - mines.size - open.size), 18, 293, 44, '#fff5d9', 'left', 'monospace');
+  if (!started || hit >= 0 || cleared) {
+    const status = !started ? 'Ready to survey' : cleared ? 'Field cleared' : 'Mine struck';
+    print(status, 20, 318, 16, '#ffb76a');
+    box(20, 334, 160, 38, '#ffbb60');
+    print(started ? 'Try again' : 'Enter to start', 100, 359, 18, '#211e35', 'center');
+  } else {
+    print(mines.size + ' mines', 20, 320, 16, '#ffb76a');
+    print('Left-click to dig', 20, 360, 17, '#c3d8e9');
+  }
+}
+
+const colors = ['', '#0a4588', '#006352', '#a53025', '#53369a', '#7c1943', '#205154', '#0c1722', '#513117'];
+function tile(i) {
+  const x = fieldX + i % cols * cellSize;
+  const y = fieldY + Math.floor(i / cols) * cellSize;
+  if (open.has(i)) {
+    box(x + 1, y + 1, 32, 32, '#f2e6cc');
+    const n = count(i);
+    if (n) print(n, x + 17, y + 25, 23, colors[n], 'center', 'monospace');
+    if (lastCell === i && time - pulseAt < 450) {
+      ctx.strokeStyle = '#dc722f';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(x + 3, y + 3, 28, 28);
+    }
+  } else if ((hit >= 0 || cleared) && mines.has(i)) {
+    box(x + 1, y + 1, 32, 32, hit === i ? '#ff4730' : '#783e43');
+    polygon([[x + 17, y + 6], [x + 27, y + 25], [x + 7, y + 25]], '#ffce74');
+    print('!', x + 17, y + 23, 13, '#391b2f', 'center');
+  } else {
+    box(x + 1, y + 1, 32, 32, '#274769');
+    box(x + 1, y + 1, 32, 28, '#527aa1');
+    box(x + 1, y + 1, 32, 2, '#81a8c2');
+    box(x + 15, y + 14, 4, 4, '#3c5f87');
+  }
+}
+
+function update(now) {
+  time = now;
+  landscape();
+  for (let i = 0; i < total; i++) tile(i);
+  indicators();
+  requestAnimationFrame(update);
+}
+update(0);
+</script>

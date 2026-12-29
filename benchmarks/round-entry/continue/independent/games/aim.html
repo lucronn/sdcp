@@ -1,0 +1,167 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Echo Reef</title>
+<style>
+  body { margin: 0; background: #061824 }
+  canvas { display: block; cursor: crosshair }
+</style>
+<canvas width="640" height="400"></canvas>
+<script>
+"use strict";
+const canvas = document.querySelector("canvas");
+const ctx = canvas.getContext("2d");
+const tau = 2 * Math.PI;
+let now = 0;
+let start = null;
+let hits = 0;
+let jamUntil = 0;
+const signals = [
+  [146, 121, 0.82, 0, true], [464, 121, 0.93, 2, false],
+  [146, 220, 1.1, 1, false], [464, 220, 0.87, 4, true],
+  [146, 319, 0.95, 3, true], [464, 319, 1.14, 6, false]
+].map(([x, y, speed, phase, red]) => ({x, y, speed, phase, red, hiddenUntil: 0}));
+
+function circle(x, y, r, color, width = 0) {
+  ctx.beginPath();
+  ctx.arc(x, y, r, 0, tau);
+  if (width) {
+    ctx.strokeStyle = color;
+    ctx.lineWidth = width;
+    ctx.stroke();
+  } else {
+    ctx.fillStyle = color;
+    ctx.fill();
+  }
+}
+
+function label(word, x, y, size, color = "#d7fffb") {
+  ctx.fillStyle = color;
+  ctx.font = "bold " + size + "px monospace";
+  ctx.textAlign = "center";
+  ctx.fillText(word, x, y);
+}
+
+function instruments() {
+  ctx.fillStyle = "#061824";
+  ctx.fillRect(0, 0, 640, 32);
+  for (let i = -1; i < 8; i++) {
+    const active = i === -1 ? start !== null : i < hits;
+    ctx.fillStyle = active ? "#fafafa" : "#454545";
+    ctx.fillRect(i === -1 ? 16 : 200 + i * 32, 8, 16, 16);
+  }
+}
+
+function sea(time) {
+  const wash = ctx.createRadialGradient(320, 220, 0, 320, 220, 355);
+  wash.addColorStop(0, "#105264");
+  wash.addColorStop(1, "#061824");
+  ctx.fillStyle = wash;
+  ctx.fillRect(0, 32, 640, 368);
+  for (let r = 44; r < 400; r += 44) circle(320, 220, r, "#23758277", 1);
+  for (let i = 0; i < 24; i++) {
+    const a = i * tau / 24;
+    ctx.beginPath();
+    ctx.moveTo(320, 220);
+    ctx.lineTo(320 + 400 * Math.cos(a), 220 + 400 * Math.sin(a));
+    ctx.strokeStyle = "#57d8d529";
+    ctx.stroke();
+  }
+  ctx.beginPath();
+  ctx.moveTo(320, 220);
+  ctx.arc(320, 220, 390, time - 0.22, time);
+  ctx.fillStyle = "#6bf7e91e";
+  ctx.fill();
+  for (let i = 1; i < 80; i++) {
+    circle((i * 233) % 640, 35 + (i * i * 19) % 363, i % 3 * 0.5 + 0.5, "#74c9bd90");
+  }
+}
+
+function buoy(x, y, red) {
+  const bright = red ? "#ff4949" : "#26e98a";
+  circle(x, y, 33, bright + "55", 2);
+  circle(x, y, 28, "#091922");
+  circle(x, y, 25, red ? "#e52036" : "#06b464");
+  circle(x, y - 2, 23, bright);
+  circle(x, y - 2, 16, red ? "#ffb6a6" : "#a7ffcc", 2);
+  circle(x, y - 2, 7, red ? "#ffe5dc" : "#005c45");
+}
+
+const play = new Path2D();
+play.moveTo(303, 199);
+play.lineTo(351, 228);
+play.lineTo(303, 257);
+play.closePath();
+
+function title() {
+  label("E C H O   R E E F", 320, 114, 38);
+  label("S O N A R   R A N G E", 320, 145, 15, "#78d9cf");
+  ctx.beginPath();
+  ctx.roundRect(250, 175, 140, 106, 24);
+  ctx.fillStyle = "#04101e";
+  ctx.fill();
+  ctx.strokeStyle = "#72e8df";
+  ctx.lineWidth = 3;
+  ctx.stroke();
+  ctx.fillStyle = "#ffffff";
+  ctx.fill(play);
+  label("Click the triangle to dive", 320, 312, 17);
+  buoy(100, 224, true);
+  buoy(540, 224, false);
+  label("HIT", 100, 281, 16, "#ff998a");
+  label("AVOID", 540, 281, 16, "#89fbae");
+}
+
+function locationAt(s, t) {
+  return [s.x + 76 * Math.sin(t * s.speed + s.phase),
+          s.y + 14 * Math.sin(t * 1.2 + s.phase)];
+}
+
+canvas.addEventListener("click", event => {
+  if (event.button !== 0) return;
+  const {offsetX: x, offsetY: y} = event;
+  if (start === null) {
+    if (ctx.isPointInPath(play, x, y)) start = now;
+    return;
+  }
+  if (now < jamUntil) return;
+  for (const s of signals) {
+    if (now < s.hiddenUntil) continue;
+    const [cx, cy] = locationAt(s, now - start);
+    if (Math.hypot(x - cx, y - cy) > 27) continue;
+    if (s.red) {
+      hits++;
+      s.hiddenUntil = now + 0.85;
+    } else {
+      jamUntil = now + 1.1;
+    }
+    break;
+  }
+});
+
+function frame(ms) {
+  now = ms / 1000;
+  const t = start === null ? 0 : now - start;
+  sea(t);
+  if (start === null) {
+    title();
+  } else {
+    for (const s of signals) {
+      const [x, y] = locationAt(s, t);
+      if (s.hiddenUntil > now) {
+        circle(x, y, 29 + 25 * (0.85 - s.hiddenUntil + now), "#8cded8", 1);
+        label("+1", x, y + 6, 17);
+      } else {
+        buoy(x, y, s.red);
+      }
+    }
+    ctx.fillStyle = "#061824";
+    ctx.fillRect(0, 32, 640, 35);
+    label("ECHO REEF", 78, 56, 17);
+    label(now < jamUntil ? "SONAR JAMMED" : "HIT RED   /   AVOID GREEN", 320, 56, 15, "#80e0d7");
+    label("HITS " + hits, 568, 56, 17);
+  }
+  instruments();
+  requestAnimationFrame(frame);
+}
+frame(0);
+</script>

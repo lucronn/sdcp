@@ -1,0 +1,133 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Garnet Dispatch</title>
+<style>body{margin:0}canvas{display:block;touch-action:none}</style>
+<canvas width="640" height="400"></canvas>
+<script>
+const canvas = document.querySelector("canvas");
+const ctx = canvas.getContext("2d");
+const routes = [
+  [182,250,432,176], [516,161,206,287], [268,148,491,275],
+  [388,294,118,186], [112,272,366,221], [476,253,249,165],
+  [311,210,535,214], [450,157,145,272], [176,173,390,290]
+];
+const ink = "#163930", paper = "#fff5d9";
+let active = false, points = 0, pointer = null;
+let [x,y,targetX,targetY] = routes[0];
+let grabX, grabY, deliveryTime = null;
+
+document.addEventListener("keydown", event => {
+  if (event.code !== "Space" || active || event.repeat || pointer !== null) return;
+  event.preventDefault();
+  active = true;
+});
+canvas.addEventListener("pointerdown", event => {
+  if (!active || pointer !== null || event.button !== 0 || !event.isPrimary) return;
+  if (Math.hypot(event.clientX-x, event.clientY-y) > 27) return;
+  pointer = event.pointerId;
+  grabX = event.clientX - x;
+  grabY = event.clientY - y;
+  canvas.setPointerCapture(pointer);
+});
+function move(event) {
+  x = event.clientX - grabX;
+  y = event.clientY - grabY;
+}
+function inSquare() {
+  return Math.abs(x-targetX) <= 41 && Math.abs(y-targetY) <= 41;
+}
+canvas.addEventListener("pointermove", event => {
+  if (pointer === event.pointerId) move(event);
+});
+function resetRoute() {
+  [x,y,targetX,targetY] = routes[points % routes.length];
+  pointer = null;
+}
+canvas.addEventListener("pointerup", event => {
+  if (pointer !== event.pointerId || event.button !== 0) return;
+  move(event);
+  if (inSquare()) {
+    points++;
+    deliveryTime = null;
+  }
+  resetRoute();
+});
+canvas.addEventListener("lostpointercapture", event => {
+  if (pointer === event.pointerId) resetRoute();
+});
+
+function rect(color, left, top, width, height) {
+  ctx.fillStyle = color;
+  ctx.fillRect(left, top, width, height);
+}
+function circle(color, cx, cy, radius) {
+  ctx.beginPath();
+  ctx.arc(cx,cy,radius,0,Math.PI*2);
+  ctx.fillStyle = color;
+  ctx.fill();
+}
+function label(text, cx, cy, size, color, align = "center") {
+  ctx.font = "bold " + size + "px sans-serif";
+  ctx.textAlign = align;
+  ctx.fillStyle = color;
+  ctx.fillText(text,cx,cy);
+}
+function worktop() {
+  rect(ink,0,32,640,368);
+  rect("#dfb972",18,93,604,260);
+  rect(paper,18,89,604,259);
+  for (let cx = 42; cx < 610; cx += 24) {
+    for (let cy = 109; cy < 347; cy += 24) circle("#d9ccaa",cx,cy,1.4);
+  }
+  for (const cx of [32,608]) {
+    for (const cy of [103,334]) {
+      circle("#bda577",cx,cy,5);
+      rect(paper,cx-3,cy-1,6,2);
+    }
+  }
+}
+function pieces() {
+  rect("#c2b491",targetX-41,targetY-36,82,82);
+  rect("#1645c1",targetX-41,targetY-41,82,82);
+  rect("#2766ed",targetX-37,targetY-37,74,74);
+  ctx.strokeStyle = pointer !== null && inSquare() ? "#ffdf6c" : "#a2cdff";
+  ctx.lineWidth = 2;
+  ctx.setLineDash([6,5]);
+  ctx.strokeRect(targetX-32,targetY-32,64,64);
+  ctx.setLineDash([]);
+  circle("rgba(67,41,17,.21)",x+2,y+(pointer === null ? 5 : 10),27);
+  circle("#af2623",x,y,27);
+  circle("#ef302e",x,y-2,25);
+  circle("#ff9783",x-9,y-12,6);
+}
+function frame(now) {
+  worktop();
+  if (active) {
+    if (deliveryTime === null) deliveryTime = now;
+    label("Packing desk",21,69,23,paper,"left");
+    label(points + " delivered",618,69,22,"#ffda72","right");
+    pieces();
+    const done = points && now-deliveryTime < 450;
+    label(done ? "Delivered!" : "Drag the red ball onto the blue square",320,384,18,paper);
+  } else {
+    label("Garnet Dispatch",320,73,34,"#ffda72");
+    label("Drag the red ball onto the blue square",320,147,22,ink);
+    ctx.save();
+    ctx.translate(0,10);
+    circle("#af2623",197,207,27);
+    circle("#ef302e",197,205,25);
+    circle("#ff9783",188,195,6);
+    for (let i=0; i<8; i++) circle("#968867",250+i*18,207,3);
+    rect("#1645c1",402,166,82,82);
+    rect("#2766ed",406,170,74,74);
+    ctx.restore();
+    label("Release to deliver",320,307,18,ink);
+    label("Press SPACE to begin",320,384,20,paper);
+  }
+  rect("#16231e",0,0,640,32);
+  rect(active ? "#fafafa" : "#454545",16,8,16,16);
+  for (let i=0; i<8; i++) rect(i<points ? "#fafafa" : "#454545",200+32*i,8,16,16);
+  requestAnimationFrame(frame);
+}
+frame(0);
+</script>

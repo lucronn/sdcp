@@ -1,0 +1,172 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Bramble Dash</title>
+<style>body{margin:0}canvas{display:block}</style>
+<canvas width="640" height="400"></canvas>
+<script>
+const ctx = document.querySelector("canvas").getContext("2d");
+const floor = 320;
+const foxX = 128;
+let playing = false, held = false, lastFrame = null;
+let elapsed = 0, points = 0, jumpStart = -2, impact = -2;
+let nextStump = 444, index = 0;
+const stumps = [];
+const gaps = [314, 382, 286, 355, 328];
+
+document.addEventListener("keydown", event => {
+  if (event.code !== "Space" || event.repeat || held) return;
+  event.preventDefault();
+  held = true;
+  if (!playing) {
+    playing = true;
+    lastFrame = null;
+  } else if (elapsed - jumpStart >= 1.1) {
+    jumpStart = elapsed;
+  }
+});
+document.addEventListener("keyup", event => {
+  if (event.code === "Space") held = false;
+});
+
+function height() {
+  const phase = (elapsed - jumpStart) / 1.1;
+  return Math.max(0, 424 * phase * (1 - phase));
+}
+
+function advance(seconds) {
+  elapsed += seconds;
+  const distance = elapsed * 148;
+  while (nextStump - distance < 672) {
+    stumps.push({ position: nextStump, hit: false, passed: false });
+    nextStump += gaps[index++ % gaps.length];
+  }
+  for (const stump of stumps) {
+    const offset = stump.position - distance - foxX;
+    if (Math.abs(offset) <= 34 && !stump.hit && height() < 42) {
+      stump.hit = true;
+      impact = elapsed;
+    }
+    if (offset < -34 && !stump.passed) {
+      stump.passed = true;
+      if (!stump.hit && height() > 0) points++;
+    }
+  }
+  if (stumps[0].position - distance < -40) stumps.shift();
+}
+
+function rect(color, x, y, w, h) {
+  ctx.fillStyle = color;
+  ctx.fillRect(x, y, w, h);
+}
+function disc(color, x, y, radius) {
+  ctx.beginPath();
+  ctx.arc(x, y, radius, 0, Math.PI * 2);
+  ctx.fillStyle = color;
+  ctx.fill();
+}
+function shape(color, ...coords) {
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  for (let i = 0; i < coords.length; i += 2) ctx.lineTo(coords[i], coords[i+1]);
+  ctx.fill();
+}
+function label(words, x, y, size, color, align = "center") {
+  ctx.font = "bold " + size + "px sans-serif";
+  ctx.textAlign = align;
+  ctx.fillStyle = color;
+  ctx.fillText(words, x, y);
+}
+
+function forest(distance) {
+  const sky = ctx.createLinearGradient(0, 32, 0, 300);
+  sky.addColorStop(0, "#ed9071");
+  sky.addColorStop(1, "#ffe59d");
+  rect(sky, 0, 32, 640, 368);
+  disc("#fff1b5", 480, 146, 68);
+  for (let i = 0; i < 8; i++) {
+    const x = i * 119 - distance * .08 % 119 - 80;
+    disc("#c97970", x, 320, 105 + 23 * Math.sin(i * 4));
+  }
+  for (let i = 0; i < 16; i++) {
+    const x = i * 58 - distance * .3 % 174 - 30;
+    const y = [186, 143, 198][i % 3];
+    const pine = i % 3 === 1 ? "#504061" : "#77516a";
+    rect(pine, x-4, y+40, 8, 150);
+    for (let j = 0; j < 3; j++) {
+      const base = y + 70 + j * 36;
+      shape(pine, x, base-72, x-26-j*8, base, x+26+j*8, base);
+    }
+  }
+  for (let i = 0; i < 18; i++) {
+    disc("#352f51", i*48 - distance*.6 % 96, 318, i%2 ? 42 : 28);
+  }
+  rect("#291f3d", 0, floor, 640, 80);
+  rect("#ffbd5b", 0, floor, 640, 6);
+  for (let i = 0; i < 23; i++) {
+    rect("#8f5161", i*30-distance%30, 331, 16, 4);
+  }
+}
+function stump(x) {
+  const bark = "#6d303a";
+  rect(bark, x-16, 280, 32, 40);
+  rect("#b54e39", x-12, 284, 19, 33);
+  rect("#f28641", x-10, 288, 5, 21);
+  rect("#ffd089", x-18, 278, 36, 7);
+  shape(bark, x-24, 320, x-10, 300, x+12, 300, x+24, 320);
+  rect("#974032", x-10, 305, 15, 15);
+}
+function fox() {
+  ctx.save();
+  ctx.translate(foxX, floor-height());
+  const fur = elapsed-impact < .28 ? "#fff4d9" : "#ff742c";
+  const step = height() > 0 ? 6 : Math.sin(elapsed*24)*7;
+  shape(fur, -10,-21, -55,-41, -48,-18, -34,-10, -12,-11);
+  shape("#fff3c9", -55,-41, -39,-34, -46,-15);
+  for (const sign of [-1, 1]) {
+    const x = sign*12;
+    shape(fur, x-6,-15, x+6,-15, x+sign*step+3,0, x+sign*step-4,0);
+  }
+  rect(fur, -22,-29, 41,21);
+  shape(fur, 0,-21, 3,-53, 15,-43, 26,-52, 28,-34, 40,-28, 18,-15);
+  shape("#fff3c9", 4,-30, 38,-28, 12,-12);
+  disc("#291f3d", 22,-35, 2.8);
+  disc("#291f3d", 38,-28, 3.5);
+  rect("#5ac7be", -1,-25, 8,13);
+  ctx.restore();
+}
+
+function paint() {
+  const distance = elapsed * 148;
+  forest(distance);
+  fox();
+  if (playing) {
+    for (const item of stumps) stump(item.position-distance);
+    label(Math.floor(distance/12) + " m", 22, 71, 24, "#342341", "left");
+    label(points + " cleared", 618, 71, 21, "#342341", "right");
+    label("SPACE   /   Jump", 320, 374, 19, "#fff1c0");
+  } else {
+    label("Bramble Dash", 320, 126, 58, "#332642");
+    label("Leap over the stumps", 320, 163, 20, "#332642");
+    stump(444);
+    label("Press SPACE to run", 320, 374, 21, "#fff1c0");
+  }
+  rect("#171622", 0, 0, 640, 32);
+  rect(playing ? "#fafafa" : "#454545", 16, 8, 16, 16);
+  for (let i=0; i<8; i++) rect(i<points ? "#fafafa" : "#454545", 200+32*i, 8, 16, 16);
+}
+function frame(now) {
+  if (playing) {
+    let remaining = lastFrame === null ? 0 : (now-lastFrame)/1000;
+    while (remaining > 0) {
+      const dt = Math.min(remaining, 1/60);
+      advance(dt);
+      remaining -= dt;
+    }
+    lastFrame = now;
+  }
+  paint();
+  requestAnimationFrame(frame);
+}
+paint();
+requestAnimationFrame(frame);
+</script>

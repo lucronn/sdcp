@@ -1,0 +1,495 @@
+--- a/agent.py
++++ b/agent.py
+@@ -8268,5 +8268,33 @@
+ def delivery_roles(gesture, text, button, noun):
+     """Bind mentions by pickup and landing role, including uncolored references."""
+-    from targeting import reserved_word, singular
++    from targeting import CHANGE, VALUE, reserved_word, singular
++
++    outcome = r"(?:each|every|a) (?:successful |correct |clean )?(?:drop|delivery|placement|transfer)"
++    places = r"(?:locations|spots|positions|places)"
++    pair = rf"(?:both|the two) (?:objects|pieces|items|{places})"
++    fresh = r"(?:fresh|new|different|random)"
++    next_pair = (rf"(?:(?:the next|another|a {fresh}) (?:route|delivery|pair(?: of {places})?)"
++                 rf"|{fresh} {places})")
++    # A single event can govern both predicates, in either order. Require
++    # every effect to be descriptive, never a second command or condition.
++    reward = rf"{CHANGE} (?:you )?{VALUE}"
++    relocation = (rf"(?:brings up|starts|creates|reveals|shows|generates|sets up) {next_pair}"
++                  rf"|(?:moves|relocates|shifts) {pair} to {fresh} {places}"
++                  rf"|{pair} (?:move|relocate|shift) to {fresh} {places}")
++
++    def effects(clause):
++        event = re.match(outcome + " ", clause)
++        if event:
++            predicates = re.split(r",? and (?:then )?", clause[event.end():])
++            return all(re.fullmatch(reward, part) or re.fullmatch(relocation, part)
++                       for part in predicates)
++
++    # Tally and relocation clauses may surround the direction. Consume only
++    # complete statements so a condition on the drop cannot disappear.
++    context = (rf"(?:make|complete) as many (?:deliveries|drops) as (?:possible|you can)"
++               rf"(?: (?:as|while) {pair} (?:move|change|relocate))?"
++               rf"|(?:both|{pair}|the (?:pickup and landing|start and end) {places})"
++               rf" (?:move|change|relocate) after {outcome}")
++    gesture = ". ".join(part for part in gesture.split(". ") if not effects(part))
+
+     obj = rf"(?:(?:the|a|each|every|as many) )?(?:{COLOR_NAME} )?([a-z][a-z-]*)"
+@@ -8320,18 +8348,6 @@
+         if drag[4]:
+             destination.append(drag.group(3, 4))
+-    outcome = r"(?:each|every) (?:successful )?(?:drop|delivery)"
+-    places = r"(?:locations|spots|positions)"
+-    pair = rf"(?:both|the two) (?:objects|pieces|{places})"
+-    # Tally and relocation clauses may surround the direction. Consume only
+-    # complete statements so a condition on the drop cannot disappear.
+-    context = (rf"(?:make|complete) as many (?:deliveries|drops) as (?:possible|you can)"
+-               rf"(?: (?:as|while) {pair} (?:move|change|relocate))?"
+-               rf"|{outcome} (?:earns|scores|gives|is worth) (?:one|a) point"
+-               r"(?: and (?:brings up|starts|creates) a new (?:route|delivery|pair))?"
+-               rf"|{outcome} moves both (?:objects|pieces) to (?:fresh|new|different) {places}"
+-               rf"|(?:both|{pair}|the (?:pickup and landing|start and end) {places})"
+-               rf" (?:move|change|relocate) after {outcome}")
+     for clause in text.split(". "):
+-        if re.fullmatch(context, clause):
++        if effects(clause) or re.fullmatch(context, clause):
+             continue
+         receiving = re.fullmatch(rf"{obj} (?:receives?|is the (?:target|destination) for) {obj}", clause)
+@@ -8372,7 +8388,7 @@
+ def shot_roles(gesture, text):
+     """Require one literal click, motion, and agreement on every named role."""
+-    from targeting import (ADVICE, AIMING, CLICK, DURATION, EVENT, MOTION, NOUN, OTHER_RULE,
+-                           PENALTY, PRIMARY, RESTRICT, SCORE_EVENT, SHAPE, TRAVEL, clauses,
+-                           neutral_aside, plural, reserved_word, singular)
++    from targeting import (ADVICE, AIMING, CLICK, DURATION, EVENT, INCREMENT, MOTION, NOUN, OTHER_RULE,
++                           PENALTY, PRIMARY, RESTRICT, SCORE_EVENT, SHAPE, SHOT_VERB, TRAVEL,
++                           clauses, neutral_aside, plural, reserved_word, singular)
+     gesture = re.sub(rf"^{AIMING},? (?:and |then )(?={CLICK} )", "", gesture)
+     command, _, warning = gesture.partition(". ")
+@@ -8389,5 +8405,9 @@
+         rf"{CLICK} (?:on )?(?:the |all )?{MOTION} {COLOR_NAME} (targets|objects)"
+         rf",? and (?:avoid|ignore) (?:the )?{COLOR_NAME} (?:ones|\2)", gesture)
+-    strike = r"(?:shoot|hit|tag|pop|strike|catch|collect|capture)"
++    strike = rf"(?:{SHOT_VERB}|photograph|scan|mark)"
++    reward = rf" for (?:points|{INCREMENT}(?: each)?)"
++    # A control can name the clickable part while the goal names the whole.
++    # Require a matching action and motion, plus a separately scored subject.
++    marks, scored, warnings = [], [], set()
+     keep = r"(?:(?:keep|maintain) your (?:streak|combo)(?: alive| going)?)"
+     cost = rf"(?:{PENALTY}|(?:breaks?|resets?|ends?) your (?:streak|combo))"
+@@ -8396,5 +8416,6 @@
+     unfamiliar = set()
+     named_goals, named_penalties = set(), set()
+-    click = moving = pronoun = definite = multiple = False
++    clicks = 0
++    moving = pronoun = definite = multiple = False
+
+     def parts():
+@@ -8404,4 +8425,6 @@
+
+     for clause, goal in parts():
++        clause = re.sub(r" to (?:take|snap) (?:a |the )?(?:photos?|photographs?|pictures?)$",
++                        " to photograph them", clause)
+         # A colored tally can contradict the target, but cannot authorize a click.
+         color = re.search(rf"{COLOR_NAME} (?={EVENT}\b)", clause)
+@@ -8421,5 +8444,5 @@
+         if re.fullmatch(rf"(?:use )?{PRIMARY} to (?:take a shot|shoot|fire)|"
+                         rf"(?:shoot|fire) with {PRIMARY}|{CLICK} each target you want to hit", clause):
+-            click = True
++            clicks += 1
+             continue
+         for role, pattern in (
+@@ -8427,8 +8450,9 @@
+             (hit, rf"(?:score|earn|get) (?:a|one) (?:point|hit) for {obj} you {strike}(?: in motion| while moving)?"),
+             (hit, rf"(?:{strike}|pick off) {subject}(?: as (?:possible|you can)(?: (?:in|within) {DURATION})?"
+-                  r"| for points)?"),
++                  rf"|{reward})?"),
+             (described, rf"{obj} {travel}"),
+             (hit, rf"(?:see how many )?{obj} you (?:can hit|hit earns a point)"),
+-            (avoid, rf"(?:ignore|avoid|spare|dodge|keep your fire off|(?:never|don't|do not) (?:{CLICK}|{strike}|touch)) "
++            (avoid, rf"(?:ignore|avoid|spare|dodge|steer clear of|stay away from|keep your fire off|"
++                    rf"(?:never|don't|do not) (?:{CLICK}|{strike}|touch)) "
+                     rf"{obj}(?: (?:to|and try to|and) {keep})?"),
+             (avoid, rf"(?:let|leave) {obj} (?:alone|pass|go by)"),
+@@ -8445,5 +8469,6 @@
+                 continue
+             return
+-        click |= role is hit and bool(re.match(CLICK, clause))
++        clicked = role is hit and bool(re.match(CLICK, clause))
++        clicks += clicked
+         path = match.groupdict().get("path")
+         if path:
+@@ -8451,10 +8476,18 @@
+             if place and (reserved_word(place, COLOR_NAME) or OTHER_RULE.fullmatch(place)):
+                 return
+-        if role is not avoid and (path or re.search(rf"\b(?:{MOTION}|in motion)\b", clause)):
++        motion = path or re.search(rf"\b(?:{MOTION}|in motion)\b", clause)
++        if role is not avoid and motion:
+             moving = True
+         role.add(match[1])
+         if role is hit:
+             multiple |= plural(match[2]) or bool(re.search(r"\b(?:each|every|all|as many)\b", clause))
+-            definite |= not plural(match[2]) and bool(re.search(r"\bthe\b", clause[:match.start(1)]))
++            definite |= (not plural(match[2]) and not clause.endswith(" each")
++                         and bool(re.search(r"\bthe\b", clause[:match.start(1)])))
++            if motion and clicked and (purpose := re.search(rf" to ({strike}) (?:it|them)$", clause)):
++                marks.append((purpose[1], singular(match[2])))
++            elif motion and re.search(reward + "$", clause) and (action := re.match(strike, clause)):
++                scored.append((action[0], singular(match[2])))
++        elif role is avoid:
++            warnings.add(singular(match[2]))
+         if match[2] in ("one", "ones"):
+             pronoun |= role is avoid
+@@ -8479,12 +8512,25 @@
+     if paired:
+         names.discard(singular(group[2]))
+-    required = {"goal", "exclude"} if paired else {"click", "goal", "exclude"}
+-    if unfamiliar and unfamiliar != required and not (pronoun and unfamiliar == {"click", "goal"}):
+-        return
+     if described - hit or rewards - hit or (penalty and penalty[1] not in avoid):
+         return
+-    if click and moving and len(hit) == len(avoid) == len(names) == 1 and hit != avoid:
+-        subject = "targets" if multiple and not definite else "target"
+-        return "left click to shoot", f"hit moving {hit.pop()} {subject}. avoid {avoid.pop()} targets."
++    if not clicks or not moving or len(hit) != 1 or len(avoid) != 1 or hit == avoid:
++        return
++    if marks and scored:
++        if clicks != 1 or len(scored) != 1:
++            return
++        purpose, part = marks[0]
++        action, item = scored[0]
++        if purpose != action or warnings != {item} or names != {part, item}:
++            return
++        gesture = "click a target to shoot"
++    else:
++        required = {"goal", "exclude"} if paired else {"click", "goal", "exclude"}
++        if unfamiliar and unfamiliar != required and not (pronoun and unfamiliar == {"click", "goal"}):
++            return
++        if len(names) != 1:
++            return
++        gesture = "left click to shoot"
++    subject = "targets" if multiple and not definite else "target"
++    return gesture, f"hit moving {hit.pop()} {subject}. avoid {avoid.pop()} targets."
+
+
+@@ -8643,4 +8689,19 @@
+
+
++def play_activity(purpose):
++    """Reject unrelated actions, previews and conditions on a named Play symbol."""
++    from targeting import EQUIPMENT, OTHER_RULE, PUNISH, RESTRICT, reserved_word
++    named = re.fullmatch(r"(?:begin|start|launch) your [a-z]{3,24}", purpose)
++    activity = re.sub(r"^(?:begin|start|launch|enter) ", "", purpose)
++    other = (rf"\b(?:{EQUIPMENT}|attack|move|turn|demo|preview|training|practice|tutorial|setup|menu|"
++             r"options|settings|countdown|timer|intro|video|test|calibration|pause|recording|instructions|"
++             r"scoring|change|modes?|help|controls?|exit|quit|cancel|skip|music|audio|locked|unavailable|"
++             r"play|to|at|on|later|again|show|learn|view|review|inspect|read|see|rules?|guide|scoreboard|"
++             r"open|unlock|trigger|toss|throw|photos?|pictures?|[b-z])\b")
++    return not ((not named and OTHER_RULE.search(activity)) or RESTRICT.search(activity)
++                or PUNISH.search(activity) or re.search(other, activity)
++                or any(reserved_word(w, COLOR_NAME) for w in activity.split()))
++
++
+ def launch_phrase(clause, runner=False):
+     """Bind the command, keeping a following instruction separate from its conditions."""
+@@ -8691,13 +8752,11 @@
+         button = re.sub(r"\b(?:begin|start|launch) the chase(?=,|$)", "start", button)
+         button = re.sub(rf"\bopen the {PLAY_AREA}\b", "start", button)
+-        # A named Play symbol supplies the control. The activity following an
+-        # explicit start verb need not have a familiar name.
+-        activity = re.search(r"\b(?:begin|start|launch) your ([a-z]{3,24})(?=,|$)", button)
+-        if activity and "play" in clause:
+-            from targeting import EQUIPMENT, reserved_word
+-            if not (reserved_word(activity[1], COLOR_NAME) or re.fullmatch(
+-                    rf"{EQUIPMENT}|attack|move|turn|demo|preview|training|practice|tutorial|replay|setup|menu|options|settings|"
+-                    r"countdown|timer|intro|video|test|calibration|pause|recording|instructions", activity[1])):
+-                button = button[:activity.start()] + "start" + button[activity.end():]
++        # A named Play symbol identifies the control even when the author
++        # describes entry with a new activity. Keep qualifiers and non-play
++        # purposes intact so the complete command must still pass below.
++        if re.search(r"\bplay\b", re.search(PLAY_SYMBOL, clause)[0]):
++            activity = re.search(r"(?:^| )to ((?:[a-z]{1,24} ){0,3}[a-z]{2,24})(?=,|$)", button)
++            if activity and play_activity(activity[1]):
++                button = button[:activity.start(1)] + "start" + button[activity.end(1):]
+         if "play" not in clause and not re.search(ENTRY_EVENT, button):
+             return None
+@@ -8720,9 +8779,11 @@
+
+
+-def launch_conditions(field, columns, side=None):
++def launch_conditions(field, columns, side=None, alias=None):
+     """Exclude a wait only when the preceding move or an explicit turn binds it."""
+     if "wait " not in field:
+         return field
+     opponent = r"(?:(?:the|your) )?(?:computer|opponent|cpu|ai|rival)"
++    if alias:
++        opponent = rf"(?:{opponent}|(?:the )?{alias})"
+     noun = r"(?:dis[ck]|piece|checker|token|counter)"
+     piece = reply_piece = rf"(?:(?:{COLOR_NAME}|black|white|gold) )?{noun}"
+@@ -8756,6 +8817,13 @@
+
+
++RUNNER_DEPARTURE = (r"(?:send (?:the |your )?(?:runner|character) off|get (?:moving|going)|"
++                    r"set off|take off|start (?:running|moving)) with "
++                    r"(?:(?:a )?(?:press|tap) of )?(?:the )?space(?:[ -]?bar)?(?: key)?")
++
++
+ def running_start(clause):
+     """Separate an automatic motion consequence from a start event."""
++    if re.fullmatch(RUNNER_DEPARTURE, clause):
++        return "press space to start", ""
+     clause = re.sub(r"\b(start|begin|launch) ((?:the|your|a) )?(?:distance|endless|obstacle|timed|long) "
+                     r"(run|race|course|sprint)$", r"\1 \2\3", clause)
+@@ -8795,5 +8863,6 @@
+         airborne = re.search(rf"\b(?:(?:to|each|every|makes you) {action}|{action} (?:over|with))\b", clause)
+         clears = re.search(rf"\b(?:over (?:an? |the )?|for (?:each|every) ){obstacle}\b", clause)
+-        if airborne or clears:
++        approaching = re.search(rf"\b(?:as|when) (?:an?|each|the|every) {obstacle} approaches\b", clause)
++        if airborne or clears or (approaching and re.search(rf"\b{action}\b", objective)):
+             return play + (". tap space to jump" if tap else ". use space to jump")
+     return play
+@@ -8820,12 +8889,21 @@
+     text = controls + ". " + goal
+     ordinary = controls, goal, None
+-    if not re.search(rf"{ENTRY_EVENT}|{PLAY_SYMBOL}|\b(?:play|first)\b", text):
++    if not re.search(rf"{ENTRY_EVENT}|{PLAY_SYMBOL}|\b(?:play|first)\b|{RUNNER_DEPARTURE}", text):
+         return ordinary
+     motion = r"\b(?:jump\w*|hop\w*|leap\w*|hurdles?|(?:send|lift)s? you over|(?:each|every) obstacle)\b"
+     runner = re.search(motion, text) and (automatic_runner(text) or (
+         re.search(r"\b(?:runner|runs?|running|race|sprint)\b", text) and not direction_keys(controls)))
++    if runner and re.search(r"\b(?:track|course|race|run|trail|game) (?:is |remains )?"
++                            r"(?:closed|locked|unavailable|off limits)\b", text):
++        return None
+     flips = (re.search(r"\b(?:black|white) pieces?\b", text)
+              and re.search(r"\b(?:sandwich|flip|bracket)\w*\b", text))
+     columns = column_rules(controls, goal)
++    alias = None
++    if columns:
++        from column_game import column_opponent
++        alias = column_opponent(text)
++        if alias is False:
++            return None
+     side = disc_side(controls, goal, conflict=False)
+     if side is False or (re.search(r"\bcolumns?\b", text) and re.search(r"\b(?:4|four)\b", text)
+@@ -8932,7 +9010,7 @@
+         return None if later_round else ordinary
+     if re.search(r"\b(?:wait (?:for|until)|(?:never|do not|don['’]t) (?:press|tap|hit|click|use) "
+-                 r"(?:the )?(?:space|enter|return|start|play))\b", launch_conditions(goal, columns, side)):
+-        return None
+-    restrictions = launch_conditions(controls, columns, side)
++                 r"(?:the )?(?:space|enter|return|start|play))\b", launch_conditions(goal, columns, side, alias)):
++        return None
++    restrictions = launch_conditions(controls, columns, side, alias)
+     if len(found) != 1 or re.search(
+             r"\b(?:never|do not|don't|only if|unless|except|instead|disabled|wait for|wait until|"
+@@ -9223,7 +9301,11 @@
+             if score >= .30:
+                 dark, bright = patch.getextrema()
+-                ink = patch.point(threshold(round(dark + .72 * (bright - dark))))
+-                columns = ink.resize((ink.width, 1), Image.Resampling.BOX).point(threshold(8))
+-                if sum(1 for _ in WHITE_RUNS.finditer(columns.tobytes())) > 5:
++                def letters(fraction):
++                    ink = patch.point(threshold(round(dark + fraction * (bright - dark))))
++                    columns = ink.resize((ink.width, 1), Image.Resampling.BOX).point(threshold(8))
++                    return [run.end() - run.start() for run in WHITE_RUNS.finditer(columns.tobytes())]
++                # A small join can survive the first mask. Count only substantial
++                # strokes at higher contrast to avoid treating flecks as letters.
++                if len(letters(.72)) > 5 or sum(w > (b - t) / 4 for w in letters(.80)) > 5:
+                     if word != key:
+                         choices.append((l, t, r, b))
+@@ -9246,4 +9328,35 @@
+
+
++def jump_hint(image, key):
++    """Find a compact key and action legend, independent of the key's position."""
++    gray = image.resize((896, round(896 * image.height / image.width)), Image.Resampling.BILINEAR).convert("L")
++    left, top, right, bottom = (round(f * n) for f, n in zip(key, gray.size * 2))
++    height = bottom - top
++    strip = gray.crop((0, top - height, gray.width, bottom + height))
++    level = sum(strip.getextrema()) // 2
++    mask = strip.point(threshold(level))
++    if mask.histogram()[255] > strip.width * strip.height / 2:
++        mask = ImageChops.invert(mask)
++    # Extra words can describe a condition or a start command. Do not act on them.
++    words = set()
++    for l, t, r, b in key_word_boxes(mask):
++        if not height <= (t + b) / 2 <= 2 * height or r - l < height:
++            continue
++        if l >= right or r <= left:
++            words.add((l, t, r, b))
++    if len(words) != 1:
++        return False
++    l, t, r, b = words.pop()
++    if max(l - right, left - r) > 8 * height:
++        return False
++    patch = strip.crop((l - 3, t - 3, r + 3, b + 3))
++    _, _, _, samples = print_match(patch, label_shapes("jump")[1], 4)
++    if not samples:
++        return False
++    action = min(label_error(samples, label_shapes(w)[1]) for w in ("jump", "hop", "leap"))
++    return action < .34 and all(action + .05 < label_error(samples, label_shapes(w)[1])
++                                for w in ("play", "start", "begin", "press", "wait"))
++
++
+ class RoundEntry:
+     """Send one command. Let gameplay see only a released, acknowledged playfield."""
+@@ -9253,4 +9366,5 @@
+         self.legend = frozenset()
+         self.footer = None
++        self.jump_label = False
+         self.actor = None
+         self.board = board
+@@ -9307,7 +9421,12 @@
+                             if not self.footer or len(prompts) != 1:
+                                 return skip
+-                            (left, top, right, _), = prompts
+-                            if top < .8 or not (right < self.footer[0] or left > self.footer[2]):
++                            current, = prompts
++                            left, top, right, _ = current
++                            if top < .8:
+                                 return skip
++                            if right >= self.footer[0] and left <= self.footer[2]:
++                                # A key can stay in place when its neighboring text changes.
++                                if self.jump_label or not jump_hint(image, current):
++                                    return skip
+                             with Image.open(BytesIO(obs.frames[-obs.info["grid_frames"]][1])) as prior:
+                                 if not round_scene_changed(round_scene(prior), scene):
+@@ -9343,4 +9462,5 @@
+                         elif len(footer) == 1:
+                             self.footer, = footer
++                            self.jump_label = jump_hint(image, self.footer)
+                     # A still preview can already contain a complete, legal board.
+                     self.preview = bool(visible)
+@@ -9473,4 +9593,6 @@
+         self.applied = None
+         self.shown_drop = None
++        self.accepted_drop = None
++        self.drop_failed = False
+         self.playing = False
+         self.attempts = 0
+@@ -9479,4 +9601,6 @@
+
+     def advance(self, obs, opening, guarded, drag):
++        from action_receipt import applied
++
+         skip = 'skip', {}
+         frame, fps, grid = obs.frame, obs.info.get('fps'), obs.info.get('grid_frames')
+@@ -9484,8 +9608,7 @@
+                 or type(fps) is not int or fps <= 0 or type(grid) is not int or grid <= 0):
+             return skip
+-        self.last_frame = frame
++        previous, self.last_frame = self.last_frame, frame
+         tool, value = opening
+         if self.pending is not None:
+-            from action_receipt import applied
+             receipt = obs.last_action or {}
+             if (frame < self.pending or not merge_receipt(obs, tool)
+@@ -9496,4 +9619,13 @@
+             self.applied = frame
+             self.pending = None
++        if drag.attempt and not self.drop_failed:
++            # A failed drag stops further drops in this round. Continue
++            # watching for the original title so a new round can start.
++            receipt = obs.last_action or {}
++            if (self.accepted_drop != drag.attempt and applied(receipt, "drag", previous, frame)
++                    and obs.held.get("buttons") == ["left"]):
++                self.accepted_drop = drag.attempt
++            elif not applied(receipt, "skip", previous, frame):
++                self.drop_failed = True
+         if (obs.held.get('buttons') or obs.held.get('keys') or obs.program_left_s > 0
+                 or any(step.get('keys') or step.get('buttons') for step in obs.program)):
+@@ -9535,4 +9667,10 @@
+             self.controls = None
+             return skip
++        if drag.attempt and (change >= 2 or self.shown_drop):
++            point = obs.held.get("pointer")
++            if (self.drop_failed or self.accepted_drop != drag.attempt
++                    or not isinstance(point, (list, tuple)) or len(point) != 2
++                    or any(type(x) is not int or abs(x - y) > 3 for x, y in zip(point, drag.attempt[1]))):
++                return skip
+         # Some games show the same pieces before play and change only the key caption.
+         # Require a known prompt to disappear and the directed pair to survive release.
+@@ -9553,4 +9691,6 @@
+             self.attempts = 0
+             drag.attempt = None
++            self.accepted_drop = None
++            self.drop_failed = False
+             self.next_try = frame + round(.8 * fps) if guarded else frame
+         if change >= 2 and self.applied is not None and frame > self.applied:
+@@ -9586,5 +9726,8 @@
+                 size = obs.info["width"], obs.info["height"]
+                 pair = colors and locate(obs.image, size, colors, hue_mask, component_boxes)
+-                if posted or key_prompt(obs.image, value):
++                prompt = posted or key_prompt(obs.image, value, positions=True)
++                if delivery and prompt is False:
++                    return skip
++                if prompt:
+                     if pair and value in ("Space", "Enter"):
+                         self.shown_drop = colors, pair
+--- a/column_game.py
++++ b/column_game.py
+@@ -29,4 +29,27 @@
+         text,
+     )
++
++
++def column_opponent(text):
++    """Bind a named side to its owner before interpreting waits or move order."""
++    name = r"(?:the )?([a-z]+)\b"
++    ownership = r"(?:plays?(?: as)?|controls?|uses?|is|are)"
++    other = set(re.findall(rf"\b(?:against (?:the |your )?{OPPONENT}['’]s|"
++                           rf"{OPPONENT} {ownership}) {name}(?=[.,;!]|$)", text))
++    if not other:
++        return None
++    own = set(re.findall(rf"\byou (?:{ownership}|(?:move|go|play) first as) "
++                         rf"{name}(?=[.,;!]| against| and|$)", text))
++    own.update(re.findall(rf"\bplay (?:as )?{name} against\b", text))
++    if len(other) != 1 or own & other:
++        return False
++    alias, = other
++    actors = re.sub(rf"\b{alias}\b", "opponent", text)
++    if opponent_opens(actors) or re.search(r"\bopponent (?:starts|begins)\b", actors):
++        return False
++    for side in own:
++        if re.search(rf"\b{side} (?:moves|plays|goes|drops) (?:second|after\b)", text):
++            return False
++    return alias
+
+
+@@ -291,5 +314,6 @@
+ def cell_colors(image, grid):
+     xs, ys = grid
+-    radius = max(1, round((xs[-1] - xs[0]) / 6 * 0.10))
++    # Include the face around a contrasting emblem at the center.
++    radius = max(1, round((xs[-1] - xs[0]) / 6 * 0.26))
+     rgb = np.asarray(image)
+     return np.array(
+--- a/disc_board.py
++++ b/disc_board.py
+@@ -63,5 +63,5 @@
+                         r"(?:(?:is|are) yours|belongs? to you)\b", brief)
+     roles += re.findall(rf"\bto play (?:as )?{color}(?: first)? against\b", brief)
+-    opponent = re.findall(rf"\b{foe}(?:, which| will)? {owns}", brief)
++    opponent = re.findall(rf"\b{foe}(?:, (?:which|who)| will)? {owns}", brief)
+     opponent += re.findall(rf"\b{foe}(?:['’]s(?: (?:dis[ck]s|pieces) are)?)? {color}", brief)
+     opponent += re.findall(rf"\b{color} {foe}\b", brief)
+@@ -210,5 +210,6 @@
+     surface = np.median(background.reshape(-1, 3), axis=0)
+     on_field = (np.abs(background - surface).max(axis=-1) < 65).sum(axis=0)
+-    if surface.max() - surface.min() < 32 or (on_field < 3).any():
++    highlight = on_field < 3
++    if surface.max() - surface.min() < 32 or highlight.sum() > 1:
+         return None
+     centers = samples([(-.13, 0), (.13, 0), (0, -.13), (0, .13),
+@@ -231,4 +232,11 @@
+     if np.any(known > 1):
+         return None
++    # The last move can be highlighted. Require a full disc surrounded by
++    # four corners of one distinct color, never a damaged or empty square.
++    if highlight.any():
++        corners = background[:, highlight]
++        if (on_field[highlight].item() or np.ptp(corners, axis=0).max() > 42
++                or max(dark[highlight].item(), light[highlight].item()) != 8):
++            return None
+     board = tuple(sum(1 << int(i) for i in np.flatnonzero(count >= 6)) for count in (dark, light))
+

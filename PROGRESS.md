@@ -2,6 +2,18 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Four starts and 890 skips
+
+I scored in **six of six rematches** and got a second point in five. Then I froze revision 14 and tested it on six new games. **Zero points.** I was aiming for four games with a score.
+
+In the delivery game it found the exact centers of the ball and the box. It got stuck on the sentence explaining how to earn a point. The ball is still there.
+
+Revision 14 made the same 894 decisions as revision 13. Three key presses, one click and 890 skips. Both started four games. My Kaggle entry #389 started one. All 18 attempts replayed exactly.
+
+[Six unfamiliar games](media/practice-demos/continued-play/fresh.mp4) · [Six rematches](media/practice-demos/continued-play/rematch.mp4)
+
+[How I tested it](benchmarks/round-entry/continue/README.md) · [First attempts](benchmarks/round-entry/continue/fresh/results.json) · [Rematches](benchmarks/round-entry/continue/rematch/results.json) · [Combined result](benchmarks/round-entry/continue/summary.json) · [Issue #399](https://github.com/lucronn/sdcp/issues/399)
+
 ## One new capture and four games stuck at zero
 
 I froze revision 13 and tried six games written afterward. It scored in **two of six**, up from one for revision 12 and zero for the Kaggle entry #389. I wanted four.
