@@ -1,0 +1,162 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Fourfold</title>
+<style>body{margin:0}canvas{display:block}</style>
+<canvas width="640" height="400"></canvas>
+<script>
+const canvas=document.querySelector("canvas");
+const ctx=canvas.getContext("2d");
+const human=1, cpu=2;
+const pieces=["#13296b","#ffbc1b","#ff7061"];
+const grid=Array.from({length:7},()=>[]);
+const priority=[3,2,4,1,5,0,6];
+let started=false, released=false, settled=0, turn=human;
+let clock=0, previous=null, deadline=0, falling=null;
+let winning=[], result="";
+const wins=[0,0,0];
+
+function lineAt(col,row,side) {
+  for (const [dc,dr] of [[1,0],[0,1],[1,1],[1,-1]]) {
+    const line=[[col,row]];
+    for (const sign of [-1,1]) {
+      let x=col+dc*sign, y=row+dr*sign;
+      while (grid[x]?.[y]===side) {
+        line.push([x,y]);
+        x+=dc*sign;
+        y+=dr*sign;
+      }
+    }
+    if (line.length>=4) return line;
+  }
+  return [];
+}
+function computerMove() {
+  const open=priority.filter(col=>grid[col].length<6);
+  for (const side of [cpu,human]) {
+    for (const col of open) {
+      if (lineAt(col,grid[col].length,side).length) return col;
+    }
+  }
+  return open[0];
+}
+function drop(col) {
+  const row=grid[col].length;
+  falling={col,row,start:clock,duration:150+(5-row)*40};
+}
+function settle() {
+  const {col,row}=falling;
+  grid[col].push(turn);
+  falling=null;
+  if (turn===human) settled++;
+  winning=lineAt(col,row,turn);
+  if (winning.length) {
+    result=turn===human ? "You win!" : "CPU wins";
+    wins[turn]++;
+  } else if (grid.every(column=>column.length===6)) {
+    result="Draw";
+  }
+  turn=turn===human ? cpu : human;
+  deadline=clock+(result ? 1600 : 350);
+}
+function update() {
+  if (falling) {
+    if (clock-falling.start>=falling.duration) settle();
+  } else if (result && clock>=deadline) {
+    for (const column of grid) column.length=0;
+    winning=[];
+    result="";
+    turn=human;
+  } else if (!result && turn===cpu && clock>=deadline) {
+    drop(computerMove());
+  }
+}
+
+function box(x,y,w,h,color,radius=0) {
+  ctx.fillStyle=color;
+  ctx.beginPath();
+  ctx.roundRect(x,y,w,h,radius);
+  ctx.fill();
+}
+function circle(x,y,r,color) {
+  ctx.fillStyle=color;
+  ctx.beginPath();
+  ctx.arc(x,y,r,0,Math.PI*2);
+  ctx.fill();
+}
+function text(str,x,y,size,color="#1b2765") {
+  ctx.fillStyle=color;
+  ctx.font="bold "+size+"px sans-serif";
+  ctx.textAlign="center";
+  ctx.fillText(str,x,y);
+}
+function disc(x,y,side) {
+  circle(x,y,21,side===human ? "#b96012" : "#b43249");
+  circle(x,y-2,20,pieces[side]);
+  circle(x,y-2,14,side===human ? "#ffe180" : "#ffb499");
+  circle(x,y-1,12,pieces[side]);
+}
+function draw() {
+  box(0,32,640,368,"#fff2d7");
+  box(224,57,396,326,"#162969",21);
+  box(224,49,396,326,"#3856dc",21);
+  for (let col=0; col<7; col++) {
+    for (let row=0; row<6; row++) {
+      const x=266+col*52, y=342-row*52;
+      circle(x,y+2,23,"#6989ff");
+      circle(x,y,23,pieces[0]);
+      if (winning.some(([c,r])=>c===col && r===row)) circle(x,y,25,"#ffffff");
+      if (grid[col][row]) disc(x,y,grid[col][row]);
+    }
+  }
+  if (falling) {
+    const {col,row,start,duration}=falling;
+    const fraction=(clock-start)/duration;
+    disc(266+col*52,53+(342-row*52-53)*fraction*fraction,turn);
+  }
+  text("Fourfold",111,94,40);
+  text("FOUR IN A ROW",111,123,15,"#485aad");
+  for (const side of [human,cpu]) {
+    const y=113+side*58;
+    disc(47,y,side);
+    text(side===human ? "You" : "CPU",107,y+7,20);
+    text(String(wins[side]),173,y+7,20);
+  }
+  if (started) {
+    box(15,276,193,56,"#1b2765",12);
+    text(result || (turn===human ? "Your turn" : "CPU turn"),111,312,24,"#fff6df");
+    text(result ? "Next board soon" : turn===cpu ? "Computer playing" : "Click a column",111,362,17);
+  } else {
+    box(40,279,142,55,"#17245d",11);
+    box(40,274,142,54,"#3856dc",11);
+    text("Enter",111,310,26,"#ffffff");
+    text("Press to start",111,362,18);
+  }
+  ctx.fillStyle="#151936";
+  ctx.fillRect(0,0,640,32);
+  for (let i=-1; i<8; i++) {
+    const active=i===-1 ? started : i<settled;
+    ctx.fillStyle=active ? "#fafafa" : "#454545";
+    ctx.fillRect(i===-1 ? 16 : 200+32*i,8,16,16);
+  }
+}
+document.addEventListener("keydown",e=>{
+  if (e.key==="Enter" && !e.repeat && !started) started=true;
+});
+document.addEventListener("keyup",e=>{
+  if (e.key==="Enter" && started) released=true;
+});
+canvas.addEventListener("click",e=>{
+  if (e.button!==0 || !released || falling || result || turn!==human) return;
+  const col=Math.floor((e.offsetX-240)/52);
+  if (e.offsetY>=49 && e.offsetY<375 && grid[col]?.length<6) drop(col);
+});
+function frame(now) {
+  if (started && previous!==null) clock+=now-previous;
+  previous=now;
+  if (started) update();
+  draw();
+  requestAnimationFrame(frame);
+}
+draw();
+requestAnimationFrame(frame);
+</script>

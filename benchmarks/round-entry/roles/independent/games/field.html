@@ -1,0 +1,179 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Ochre Ridge</title>
+<style>body{margin:0;background:#21314b}canvas{display:block}</style>
+<canvas width="640" height="400"></canvas>
+<script>
+"use strict";
+const canvas = document.querySelector("canvas");
+const g = canvas.getContext("2d");
+const navy = "#21314b", ivory = "#fff4ce", yellow = "#ffcb65";
+const cols = 12, rows = 8, size = 35, left = 110, topEdge = 98;
+const layout = [1, 9, 15, 18, 25, 35, 40, 43, 48, 57, 62, 66, 75, 82, 85, 92];
+let started = false, released = false, points = 0, now = 0;
+let mines, open, result, resetAt, hit;
+function deal() {
+  mines = new Set(layout);
+  open = new Set();
+  result = "";
+  hit = -1;
+}
+function neighbors(i) {
+  const x = i % cols, y = Math.floor(i / cols);
+  const around = [];
+  for (let row = Math.max(0, y - 1); row <= Math.min(rows - 1, y + 1); row++) {
+    for (let col = Math.max(0, x - 1); col <= Math.min(cols - 1, x + 1); col++) {
+      if (row * cols + col !== i) around.push(row * cols + col);
+    }
+  }
+  return around;
+}
+function clue(i) {
+  return neighbors(i).filter(n => mines.has(n)).length;
+}
+function reveal(i) {
+  if (open.has(i)) return;
+  if (!open.size && mines.has(i)) {
+    let replacement = (i + 1) % (rows * cols);
+    while (mines.has(replacement)) replacement = (replacement + 1) % (rows * cols);
+    mines.delete(i);
+    mines.add(replacement);
+  }
+  if (mines.has(i)) {
+    hit = i;
+    result = "Mine struck";
+  } else {
+    points++;
+    const pending = [i];
+    while (pending.length) {
+      const cell = pending.pop();
+      if (open.has(cell)) continue;
+      open.add(cell);
+      if (clue(cell) === 0) pending.push(...neighbors(cell));
+    }
+    if (open.size + mines.size === rows * cols) result = "All clear!";
+  }
+  if (result) resetAt = now + 1500;
+}
+document.addEventListener("keydown", e => {
+  if (!started && e.key === "Enter" && !e.repeat) {
+    e.preventDefault();
+    started = true;
+  }
+});
+document.addEventListener("keyup", e => {
+  if (started && e.key === "Enter") released = true;
+});
+canvas.addEventListener("pointerdown", e => {
+  if (!released || result || !e.isPrimary || e.button !== 0) return;
+  const col = Math.floor((e.offsetX - left) / size);
+  const row = Math.floor((e.offsetY - topEdge) / size);
+  if (col < 0 || row < 0 || col >= cols || row >= rows) return;
+  reveal(row * cols + col);
+});
+
+function box(x, y, width, height, color) {
+  g.fillStyle = color;
+  g.fillRect(x, y, width, height);
+}
+function circle(x, y, radius, color) {
+  g.fillStyle = color;
+  g.beginPath();
+  g.arc(x, y, radius, 0, Math.PI * 2);
+  g.fill();
+}
+function text(value, x, y, font, color, align = "center") {
+  g.textAlign = align;
+  g.fillStyle = color;
+  g.font = font;
+  g.fillText(value, x, y);
+}
+function ridge(color, heights) {
+  g.beginPath();
+  g.moveTo(0, 400);
+  heights.forEach((height, index) => g.lineTo(index * 40, height));
+  g.lineTo(640, 400);
+  g.closePath();
+  g.fillStyle = color;
+  g.fill();
+}
+function landscape() {
+  const sky = g.createLinearGradient(0, 32, 0, 285);
+  sky.addColorStop(0, "#ffa468");
+  sky.addColorStop(1, "#ffe29b");
+  box(0, 32, 640, 368, sky);
+  circle(588, 119, 33, ivory);
+  ridge("#e98449", [162,109,159,127,169,134,178,125,173,154,160,128,176,140,154,173,139]);
+  ridge("#b25242", [161,189,145,187,219,150,197,207,188,201,162,168,190,211,195,151,187]);
+  ridge("#703447", [222,216,237,220,180,227,193,267,232,231,252,211,230,198,232,196,210]);
+  ridge(navy, [241,261,300,307,297,237,262,267,262,260,318,236,277,273,298,265,256]);
+  for (const [x, y] of [[57,277], [591,292]]) {
+    box(x - 5, y - 77, 10, 97, navy);
+    box(x - 20, y - 37, 25, 8, navy);
+    box(x - 20, y - 58, 8, 22, navy);
+    box(x, y - 48, 19, 8, navy);
+    box(x + 12, y - 66, 7, 20, navy);
+  }
+}
+function mine(x, y) {
+  g.save();
+  g.translate(x, y);
+  for (let n = 0; n < 4; n++) {
+    box(-1.5, -12, 3, 24, navy);
+    g.rotate(Math.PI / 4);
+  }
+  circle(0, 0, 9, navy);
+  circle(-3, -3, 2.5, ivory);
+  g.restore();
+}
+const colors = ["", "#1d4c9f", "#127557", "#b32d21", "#533184", "#82302a", navy, navy, navy];
+function drawBoard() {
+  box(103, 91, 434, 294, navy);
+  box(106, 94, 428, 288, "#8a4c35");
+  for (let i = 0; i < cols * rows; i++) {
+    const x = left + size * (i % cols), y = topEdge + size * Math.floor(i / cols);
+    if (open.has(i)) {
+      const digit = clue(i);
+      box(x, y, 34, 34, "#f6eacb");
+      if (digit) text(digit, x + 17, y + 25, "bold 22px monospace", colors[digit]);
+    } else if (result && mines.has(i)) {
+      box(x, y, 34, 34, i === hit ? "#ff563e" : "#e69a69");
+      mine(x + 17, y + 17);
+    } else {
+      box(x, y, 34, 34, "#c67339");
+      box(x, y, 33, 31, "#ffe6a0");
+      box(x + 2, y + 3, 31, 28, yellow);
+      circle(x + 17, y + 17, 2, "#db8b3e");
+    }
+  }
+  if (!started) {
+    box(162, 195, 316, 86, navy);
+    box(180, 217, 93, 42, ivory);
+    text("Enter", 226, 245, "bold 22px monospace", navy);
+    text("to start", 363, 246, "bold 26px Arial", ivory);
+  }
+}
+function hud() {
+  box(0, 0, 640, 32, "#121921");
+  box(16, 8, 16, 16, started ? "#fafafa" : "#454545");
+  for (let i = 0; i < 8; i++) box(200 + 32 * i, 8, 16, 16, points > i ? "#fafafa" : "#454545");
+}
+function frame(time) {
+  now = time;
+  if (result && now >= resetAt) deal();
+  landscape();
+  text("OCHRE RIDGE", 105, 74, "900 27px Arial", navy, "left");
+  if (result) {
+    text(result, 532, 74, "bold 22px Arial", navy, "right");
+  } else {
+    mine(347, 66);
+    text(mines.size, 381, 73, "bold 20px monospace", navy);
+    text((rows * cols - mines.size - open.size) + " safe left", 533, 73, "bold 17px Arial", navy, "right");
+  }
+  drawBoard();
+  hud();
+  requestAnimationFrame(frame);
+}
+deal();
+frame(0);
+</script>

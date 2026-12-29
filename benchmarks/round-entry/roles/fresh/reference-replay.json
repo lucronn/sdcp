@@ -1,0 +1,662 @@
+{
+  "role": "reference",
+  "notebook": "d8a79e7a25745a919d74ac05962f235624fe8a9e3909efd2b226713c3fbc1649",
+  "registration": "beb63cf46cef54e87daf8990d4f36f24a6f2377470e2596521676f1461d59f8d",
+  "modules": {
+    "agent.py": "d04fad91ec01edf7a271836639c66a5b4ddb3023d00a218ef40a5fcbf9d2cc36",
+    "flood_puzzle.py": "95923b82d9f387e8ca391005c6ee3dca10193d3e8077a31edbc293f41426eae2",
+    "flap_flight.py": "228ff42435af27624b3bc843e3dd9e213e61e9faca03cb3fe92b923ff88ed429",
+    "thrust_flight.py": "e26f473fc8fc69c8b6b3da6699a1c13e0c79c8b7fc1b619757645ddc62cd074f",
+    "hexagon.py": "facb7276a79e10420f265880388f546d0f9110a2272d5121e0360819ac3e6276",
+    "paddle.py": "eb771002f7e51be3473355b38f7f379cec5cb52e1e4fb9cefc85be91ce569319",
+    "card_pairs.py": "d008b68b4386740bcb85bba5fe1944e124058670c0951cf437ee7098da905b6e",
+    "column_game.py": "1fddd07993cd0be92aad187f435e82e3df245274b6e9b696379996d7ecce0587",
+    "line_board.py": "29efe98623c55a00bb047b72c5c1e967e5518c21fd34f0feb6a0f58dd45e64a9",
+    "corridor.py": "992dd5e2b64b0adacdb36609ee6ade9264d1f6ef24e846623a472dbfe101c994",
+    "moving_lanes.py": "720aea8e81aa89f3e2073a8907a873419e4309c607895c932ccaac8953131692",
+    "flash_sequence.py": "8613294f099249eaf4c36362c24ea0ce8fa0a4aab79b8a593d19a7a154543d38",
+    "button_print.py": "0958b8d46b8c6430a694577192de1de05b6bf8497d464c717488c75fc44b842a",
+    "menu_label.py": "1901af8a060e481668ea896698043775b724478a6fed07ebb5c6590c2c3a5558",
+    "odd_color.py": "5fcb8ca26d82ed4b49bcebb62b7b45681d4344fb5f21900adde17eb1aa5baa44",
+    "ring_stack.py": "0a73e143e6b2a04c999f40ee36fab44da009ff8dea96fc2aa8e265c77fb3d4b6",
+    "minefield.py": "f5fd6e1cb148171c89f55895ca4df7635a69e1f332d48b24ccf0426131d2e01c",
+    "numbered_tile_fonts.py": "4d488a7a9d9c403515fd62767ecddb0eec57797d3c277d30aac1dead64fd37d4",
+    "crate_puzzle.py": "cd302ad703d51d7a31f8eabe0656d3596b1dd3a95367f5d9601b4432bdba03d6",
+    "growing_trail.py": "602853db5051b7045358172a6b76e33d311a87a89968a9c7ba053143a97c80bb",
+    "falling_blocks.py": "58385c27bb1e99f01d127186c690639abb9d6ce440b3b504301e6929062966ff",
+    "clear_search.py": "8044a46a5cecab1546c4a337205c56dea7c0ab023d90fb5d5583d78b20c91bf1",
+    "group_puzzle.py": "aefa1036b281e9ee5927a034d758798b59e5c725cad9af80d4be065dab8768d0",
+    "tile_toggle.py": "f78f25326c203d178c8291745c18798fc66994c99c321506f399d9e2ece27cd3",
+    "mask_windows.py": "efadb1004813225798153eea153cbc1133d84b2ed328a6626c54bedd9f9a75fd",
+    "merge_board.py": "892edf8187ff151b16d1c0098c524aef9db4aae17d6d1f96d420e049e7486952",
+    "change_scan.py": "d45c32f96e2d3ae26666c661bf162c7bf804dbe4e1df57005a0d88fe5a9d2ef7",
+    "grid_routes.py": "60c83cc3800c08e6365e6559ceef27736b78dda372b063c930bf954142a59de7",
+    "jpeg_rows.py": "f65392cf0f340fe15f76c3620afbf0293f073422c6e5c9cef4ab0faed043c438",
+    "movement.py": "5f573f0bfeb328bac75b9f6f4fbe17db6c52714e1ab1712a5519d8ae91d4fe38",
+    "targeting.py": "ae3cd7aecfcef7100b78254ebadea7d29be076b7abcda6e5b34550d1d34225c2",
+    "directed.py": "474bc0dcf26be54843c4a8a09b7bb366c6f756fedd846d3bd6f4542bf2df1461",
+    "action_receipt.py": "0511b9f0b30c79249512dc42131f50c8cc9f049dc82c481a80702e5416730912",
+    "disc_board.py": "2321480757c79a6db8890bc5d372e33f05cc22c86bd0c9d8d606e412ddc215cf"
+  },
+  "native": {
+    "change_grid_v1.so": "bc91fe8571b77132cf4778fd9417745e9ec0bf090b736b74130687871ccedd1e",
+    "clear_search_v1.so": "0c8ca364a8c423f562548fad70ea986ee3d80547ada1d020ff4e10553b3af297",
+    "disc_search_v1.so": "cf4414d99c58150f52ef4cf11d664fc48906a05609fe0984837fb236e38de386",
+    "fifteen_walk_v1.so": "4bf79ebf1120e9b6e76d388b07ac2c57ca6a1485c0e204cfa083da32694858f8",
+    "jpeg_rows_v1.so": "9d92edc78a3e07d1601d46d2a7864804ab0d80aadec4512ff4ba5b40989ea74c",
+    "mask_windows_v1.so": "2bd737ac1b8394df762b5c872ff1103741347652f0357810bc3f9dd3621060e1",
+    "merge_board_v1.so": "755f7d060d0ee914fe319ed5930efe005d4d33fe9478df9b7ca2ba000a782952",
+    "race_resize_v1.so": "aba72a5f1d6ba75ffc8280bfaf68f16428fc3c320c904c0c46b4dd4c56fa2524"
+  },
+  "games": {
+    "runner": {
+      "seed": 495410105,
+      "calls": 149,
+      "matching_actions": 149,
+      "verified_pictures": 596,
+      "receipts": 148,
+      "controls": {
+        "skip": 149
+      },
+      "ordered_requests": "86ebcf159853b3faeb25bfd5b4a856f9baf837d6ecf6add919e1b2e99b6a5da4",
+      "evidence": {
+        "camera-requests.jsonl": "b967eea62b2dd988299f232c0dae1322765c9d13077bee4bd944d93500300c84",
+        "turns.jsonl": "1e8ec1db3f7f874a13085245bb2eaf207c5652d6c930e8e0169596194c14282c",
+        "pictures.json": "32f6d730a170722b4cd52a0ab75ed29968a61b01783f6ed283e9b43a18a711e8",
+        "practice.json": "50b964735e3d6863ca011716570eb5a3774da8d0fca4855c92a11752ddd290bd"
+      },
+      "opening_readers": [
+        {
+          "file": "group_puzzle.py",
+          "function": "swap_gesture",
+          "line": 162,
+          "bound": false
+        },
+        {
+          "file": "moving_lanes.py",
+          "function": "crossing_keys",
+          "line": 21,
+          "bound": false
+        },
+        {
+          "file": "paddle.py",
+          "function": "rally_bindings",
+          "line": 1113,
+          "bound": false
+        },
+        {
+          "file": "paddle.py",
+          "function": "paddle_controls",
+          "line": 243,
+          "bound": false
+        },
+        {
+          "file": "crate_puzzle.py",
+          "function": "crate_rule",
+          "line": 102,
+          "bound": false
+        },
+        {
+          "file": "directed.py",
+          "function": "requested_pair",
+          "line": 15,
+          "bound": false
+        }
+      ],
+      "decision_paths": [
+        {
+          "tool": "skip",
+          "count": 149,
+          "returns": [
+            {
+              "file": "directed.py",
+              "function": "DirectedDrag.decide",
+              "line": 62
+            },
+            {
+              "file": "targeting.py",
+              "function": "target_action",
+              "line": 888
+            },
+            {
+              "file": "agent.py",
+              "function": "UnfamiliarGame.decide",
+              "line": 8876
+            },
+            {
+              "file": "agent.py",
+              "function": "Agent.step",
+              "line": 9161
+            }
+          ]
+        }
+      ]
+    },
+    "drag": {
+      "seed": 364401480,
+      "calls": 149,
+      "matching_actions": 149,
+      "verified_pictures": 596,
+      "receipts": 148,
+      "controls": {
+        "skip": 149
+      },
+      "ordered_requests": "f46b99a6d3ba6e9190238e4f7eefe15e93429b29ba46a08c61a85726f6248886",
+      "evidence": {
+        "camera-requests.jsonl": "1386f948e95dca352f213d2ed70e4c1b404c6b90857aae792322d1b7a53d884d",
+        "turns.jsonl": "ca79c2667e7db994ee04c4575289698484113dce9db933c0721807fa45385b3e",
+        "pictures.json": "65c90588793ef50d9eb72a44e820b9202913a373745fabc55b4228936b61a6fb",
+        "practice.json": "f7807d61669e21b2273d38b55e8287932985a659d5a3c4bf1bb88bd5ddacf4a1"
+      },
+      "opening_readers": [
+        {
+          "file": "group_puzzle.py",
+          "function": "swap_gesture",
+          "line": 162,
+          "bound": false
+        },
+        {
+          "file": "moving_lanes.py",
+          "function": "crossing_keys",
+          "line": 21,
+          "bound": false
+        },
+        {
+          "file": "paddle.py",
+          "function": "rally_bindings",
+          "line": 1113,
+          "bound": false
+        },
+        {
+          "file": "paddle.py",
+          "function": "paddle_controls",
+          "line": 243,
+          "bound": false
+        },
+        {
+          "file": "crate_puzzle.py",
+          "function": "crate_rule",
+          "line": 102,
+          "bound": false
+        },
+        {
+          "file": "directed.py",
+          "function": "requested_pair",
+          "line": 19,
+          "bound": false
+        }
+      ],
+      "decision_paths": [
+        {
+          "tool": "skip",
+          "count": 149,
+          "returns": [
+            {
+              "file": "directed.py",
+              "function": "DirectedDrag.decide",
+              "line": 62
+            },
+            {
+              "file": "targeting.py",
+              "function": "target_action",
+              "line": 888
+            },
+            {
+              "file": "agent.py",
+              "function": "UnfamiliarGame.decide",
+              "line": 8876
+            },
+            {
+              "file": "agent.py",
+              "function": "Agent.step",
+              "line": 9161
+            }
+          ]
+        }
+      ]
+    },
+    "aim": {
+      "seed": 3412014150,
+      "calls": 149,
+      "matching_actions": 149,
+      "verified_pictures": 596,
+      "receipts": 148,
+      "controls": {
+        "skip": 149
+      },
+      "ordered_requests": "f028d806793d36f0f2212048be2396baefecd81bea3677f322f00c5f4215eb5c",
+      "evidence": {
+        "camera-requests.jsonl": "0ccba14a735e4432d3b5f28e130140eb32691d9c72e240a0b38c9811363b638d",
+        "turns.jsonl": "5ae9f0342a141239e9aabae0197c9268ecc37f193ebbb89c09aaa288b71be3e4",
+        "pictures.json": "e70da6b6bfb5bfb005dcb69a708729aaaa7c301b84981c4f7448e2c06983aea1",
+        "practice.json": "c4b288f4b9e9ff5ea45857f224364bf43fb0e116e9c04f9da6373da034b53c8f"
+      },
+      "opening_readers": [
+        {
+          "file": "group_puzzle.py",
+          "function": "swap_gesture",
+          "line": 162,
+          "bound": false
+        },
+        {
+          "file": "moving_lanes.py",
+          "function": "crossing_keys",
+          "line": 21,
+          "bound": false
+        },
+        {
+          "file": "paddle.py",
+          "function": "rally_bindings",
+          "line": 1113,
+          "bound": false
+        },
+        {
+          "file": "paddle.py",
+          "function": "paddle_controls",
+          "line": 243,
+          "bound": false
+        },
+        {
+          "file": "crate_puzzle.py",
+          "function": "crate_rule",
+          "line": 102,
+          "bound": false
+        }
+      ],
+      "decision_paths": [
+        {
+          "tool": "skip",
+          "count": 149,
+          "returns": [
+            {
+              "file": "agent.py",
+              "function": "UnfamiliarGame.decide",
+              "line": 8861
+            },
+            {
+              "file": "agent.py",
+              "function": "Agent.step",
+              "line": 9161
+            }
+          ]
+        }
+      ]
+    },
+    "columns": {
+      "seed": 3757472484,
+      "calls": 149,
+      "matching_actions": 149,
+      "verified_pictures": 596,
+      "receipts": 148,
+      "controls": {
+        "click": 1,
+        "skip": 148
+      },
+      "ordered_requests": "7f0482dba63077dedfa2f9041eacba90fe06e787978ce8036653fa2b00f61886",
+      "evidence": {
+        "camera-requests.jsonl": "a9af3ed8fa1a0dbb5b895a5402d7b1a0444a2fdb064e9748ec9189484948dd55",
+        "turns.jsonl": "49b23b771347716d18b2fcb85b25e9d4d6ab3a806e3aca46a085e00d7ffaea59",
+        "pictures.json": "af5b2db6bfb06c7a2bd783af97bdecb38c015aafa6cf2c4d8f4ef41afa82a79b",
+        "practice.json": "dec3e0c157fee3edd41cc15308f8e0f961500f2607e488b3d3b7ad220d93f6a2"
+      },
+      "opening_readers": [
+        {
+          "file": "group_puzzle.py",
+          "function": "swap_gesture",
+          "line": 162,
+          "bound": false
+        }
+      ],
+      "decision_paths": [
+        {
+          "tool": "click",
+          "count": 1,
+          "returns": [
+            {
+              "file": "column_game.py",
+              "function": "ColumnGame.decide",
+              "line": 356
+            },
+            {
+              "file": "agent.py",
+              "function": "UnfamiliarGame.decide",
+              "line": 8794
+            },
+            {
+              "file": "agent.py",
+              "function": "Agent.step",
+              "line": 9150
+            }
+          ]
+        },
+        {
+          "tool": "skip",
+          "count": 148,
+          "returns": [
+            {
+              "file": "column_game.py",
+              "function": "ColumnGame.decide",
+              "line": 315
+            },
+            {
+              "file": "agent.py",
+              "function": "UnfamiliarGame.decide",
+              "line": 8794
+            },
+            {
+              "file": "agent.py",
+              "function": "Agent.step",
+              "line": 9150
+            }
+          ]
+        }
+      ]
+    },
+    "discs": {
+      "seed": 2680872062,
+      "calls": 149,
+      "matching_actions": 149,
+      "verified_pictures": 596,
+      "receipts": 148,
+      "controls": {
+        "press_key": 1,
+        "skip": 148
+      },
+      "ordered_requests": "7b29ef3e872f800e41cef1807a37e0a4ee20be29389996deb8d3147fb5e5d206",
+      "evidence": {
+        "camera-requests.jsonl": "799d87d34a60641d98b1e019f8b8466965dc8501f1ca2ce43fb13d1bbae47997",
+        "turns.jsonl": "61c24eb1c4fe96a2d40b563a81dc66dbba0f25383c9f3e5bae3ba42e87b2f818",
+        "pictures.json": "b9392fd970bab1fd92461b52068daff537d021b758d6427f7787762d731e83a4",
+        "practice.json": "d2cbab512efeefcd12e0511618c23ab867cd3d6d0a0d1ad024d08d6bead7af73"
+      },
+      "opening_readers": [
+        {
+          "file": "group_puzzle.py",
+          "function": "swap_gesture",
+          "line": 162,
+          "bound": false
+        },
+        {
+          "file": "moving_lanes.py",
+          "function": "crossing_keys",
+          "line": 21,
+          "bound": false
+        },
+        {
+          "file": "paddle.py",
+          "function": "rally_bindings",
+          "line": 1113,
+          "bound": false
+        },
+        {
+          "file": "paddle.py",
+          "function": "paddle_controls",
+          "line": 243,
+          "bound": false
+        },
+        {
+          "file": "crate_puzzle.py",
+          "function": "crate_rule",
+          "line": 102,
+          "bound": false
+        }
+      ],
+      "decision_paths": [
+        {
+          "tool": "press_key",
+          "count": 1,
+          "returns": [
+            {
+              "file": "agent.py",
+              "function": "UnfamiliarGame.decide",
+              "line": 8885
+            },
+            {
+              "file": "agent.py",
+              "function": "Agent.step",
+              "line": 9161
+            }
+          ]
+        },
+        {
+          "tool": "skip",
+          "count": 2,
+          "returns": [
+            {
+              "file": "agent.py",
+              "function": "UnfamiliarGame.decide",
+              "line": 8885
+            },
+            {
+              "file": "agent.py",
+              "function": "Agent.step",
+              "line": 9161
+            }
+          ]
+        },
+        {
+          "tool": "skip",
+          "count": 146,
+          "returns": [
+            {
+              "file": "agent.py",
+              "function": "UnfamiliarGame.decide",
+              "line": 8903
+            },
+            {
+              "file": "agent.py",
+              "function": "Agent.step",
+              "line": 9161
+            }
+          ]
+        }
+      ]
+    },
+    "field": {
+      "seed": 4192913876,
+      "calls": 149,
+      "matching_actions": 149,
+      "verified_pictures": 596,
+      "receipts": 148,
+      "controls": {
+        "press_key": 1,
+        "skip": 147,
+        "click": 1
+      },
+      "ordered_requests": "e242394810ce0dd6a0b3f23086677b2cd7ca164665db7f33cfb639bdb66f4287",
+      "evidence": {
+        "camera-requests.jsonl": "59d7ffa4df3fdd51be9a0841141f9f0aaa6d788e090ba45b4e81535850825d38",
+        "turns.jsonl": "e69a46e6a9e222312f0e5114e806898de9222df7e95ffe28d7fb07b7c32fe020",
+        "pictures.json": "2ce22736a72f766a1875924abb370a36eb9a25ac4e3b5b5085723531a8e5298c",
+        "practice.json": "3be173651d37c8a1487a00c1fecb119046c3bdff75a9e1c259c4e5f6ca376f02"
+      },
+      "opening_readers": [
+        {
+          "file": "group_puzzle.py",
+          "function": "swap_gesture",
+          "line": 162,
+          "bound": false
+        },
+        {
+          "file": "moving_lanes.py",
+          "function": "crossing_keys",
+          "line": 21,
+          "bound": false
+        },
+        {
+          "file": "paddle.py",
+          "function": "rally_bindings",
+          "line": 1113,
+          "bound": false
+        },
+        {
+          "file": "paddle.py",
+          "function": "paddle_controls",
+          "line": 243,
+          "bound": false
+        },
+        {
+          "file": "crate_puzzle.py",
+          "function": "crate_rule",
+          "line": 102,
+          "bound": false
+        }
+      ],
+      "decision_paths": [
+        {
+          "tool": "press_key",
+          "count": 1,
+          "returns": [
+            {
+              "file": "agent.py",
+              "function": "UnfamiliarGame.decide",
+              "line": 8781
+            },
+            {
+              "file": "agent.py",
+              "function": "Agent.step",
+              "line": 9161
+            }
+          ]
+        },
+        {
+          "tool": "skip",
+          "count": 1,
+          "returns": [
+            {
+              "file": "agent.py",
+              "function": "UnfamiliarGame.decide",
+              "line": 8781
+            },
+            {
+              "file": "agent.py",
+              "function": "Agent.step",
+              "line": 9161
+            }
+          ]
+        },
+        {
+          "tool": "skip",
+          "count": 1,
+          "returns": [
+            {
+              "file": "minefield.py",
+              "function": "Minefield.decide",
+              "line": 746
+            },
+            {
+              "file": "agent.py",
+              "function": "UnfamiliarGame.decide",
+              "line": 8808
+            },
+            {
+              "file": "agent.py",
+              "function": "Agent.step",
+              "line": 9161
+            }
+          ]
+        },
+        {
+          "tool": "click",
+          "count": 1,
+          "returns": [
+            {
+              "file": "minefield.py",
+              "function": "Minefield.decide",
+              "line": 743
+            },
+            {
+              "file": "agent.py",
+              "function": "UnfamiliarGame.decide",
+              "line": 8808
+            },
+            {
+              "file": "agent.py",
+              "function": "Agent.step",
+              "line": 9161
+            }
+          ]
+        },
+        {
+          "tool": "skip",
+          "count": 2,
+          "returns": [
+            {
+              "file": "minefield.py",
+              "function": "Minefield.decide",
+              "line": 761
+            },
+            {
+              "file": "agent.py",
+              "function": "UnfamiliarGame.decide",
+              "line": 8808
+            },
+            {
+              "file": "agent.py",
+              "function": "Agent.step",
+              "line": 9161
+            }
+          ]
+        },
+        {
+          "tool": "skip",
+          "count": 143,
+          "returns": [
+            {
+              "file": "minefield.py",
+              "function": "Minefield.decide",
+              "line": 763
+            },
+            {
+              "file": "agent.py",
+              "function": "UnfamiliarGame.decide",
+              "line": 8808
+            },
+            {
+              "file": "agent.py",
+              "function": "Agent.step",
+              "line": 9161
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "loaded": [
+    "action_receipt.py",
+    "agent.py",
+    "card_pairs.py",
+    "change_scan.py",
+    "clear_search.py",
+    "column_game.py",
+    "corridor.py",
+    "crate_puzzle.py",
+    "directed.py",
+    "disc_board.py",
+    "falling_blocks.py",
+    "flap_flight.py",
+    "flash_sequence.py",
+    "flood_puzzle.py",
+    "grid_routes.py",
+    "group_puzzle.py",
+    "growing_trail.py",
+    "hexagon.py",
+    "jpeg_rows.py",
+    "line_board.py",
+    "mask_windows.py",
+    "merge_board.py",
+    "minefield.py",
+    "moving_lanes.py",
+    "numbered_tile_fonts.py",
+    "odd_color.py",
+    "paddle.py",
+    "ring_stack.py",
+    "targeting.py",
+    "thrust_flight.py",
+    "tile_toggle.py"
+  ],
+  "calls": 894,
+  "matching_actions": 894,
+  "verified_pictures": 3576,
+  "receipts": 888
+}

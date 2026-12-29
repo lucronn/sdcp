@@ -1,0 +1,210 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Juniper Club</title>
+<style>body{margin:0;background:#112c29}canvas{display:block}</style>
+<canvas width="640" height="400"></canvas>
+<script>
+"use strict";
+const canvas = document.querySelector("canvas");
+const g = canvas.getContext("2d");
+const black = 1, white = 2;
+const left = 44, topEdge = 56, size = 40;
+const ink = "#163531", paper = "#f6eac9", gold = "#f1b758";
+let started = false, released = false, points = 0;
+let board, options, turn, message, deadline = 0, now = 0, last;
+
+function captures(index, color) {
+  const taken = [];
+  if (board[index]) return taken;
+  for (let dy = -1; dy <= 1; dy++) {
+    for (let dx = -1; dx <= 1; dx++) {
+      if (!dx && !dy) continue;
+      const line = [];
+      let x = index % 8 + dx, y = Math.floor(index / 8) + dy;
+      while (x >= 0 && y >= 0 && x < 8 && y < 8) {
+        const cell = y * 8 + x;
+        if (board[cell] === color) taken.push(...line);
+        if (board[cell] !== 3 - color) break;
+        line.push(cell);
+        x += dx;
+        y += dy;
+      }
+    }
+  }
+  return taken;
+}
+
+function legal(color) {
+  const moves = [];
+  for (let i = 0; i < 64; i++) {
+    const flips = captures(i, color);
+    if (flips.length) moves.push({i, flips});
+  }
+  return moves;
+}
+
+function deal() {
+  board = Array(64).fill(0);
+  board[27] = board[36] = white;
+  board[28] = board[35] = black;
+  last = -1;
+  turn = black;
+  options = legal(black);
+  message = "Your move";
+}
+
+function count(color) {
+  return board.filter(piece => piece === color).length;
+}
+
+function place(move) {
+  board[move.i] = turn;
+  for (const i of move.flips) board[i] = turn;
+  last = move.i;
+  if (turn === black) points++;
+  turn = 3 - turn;
+  options = legal(turn);
+  const pass = !options.length;
+  if (pass) {
+    turn = 3 - turn;
+    options = legal(turn);
+  }
+  if (!options.length) {
+    const margin = count(black) - count(white);
+    message = margin === 0 ? "Draw" : margin > 0 ? "You win" : "White wins";
+    turn = 0;
+    deadline = now + 2200;
+  } else if (turn === white) {
+    message = pass ? "Black passes" : "White to play";
+    deadline = now + 650;
+  } else {
+    message = pass ? "White passes" : "Your move";
+  }
+}
+
+function weight(move) {
+  const corner = [0, 7, 56, 63].includes(move.i);
+  return move.flips.length + (corner ? 20 : 0);
+}
+
+document.addEventListener("keydown", e => {
+  if (!started && e.key === " " && !e.repeat) {
+    e.preventDefault();
+    started = true;
+  }
+});
+document.addEventListener("keyup", e => {
+  if (started && e.key === " ") released = true;
+});
+canvas.addEventListener("pointerdown", e => {
+  if (!released || turn !== black || e.button !== 0 || !e.isPrimary) return;
+  const x = Math.floor((e.offsetX - left) / size);
+  const y = Math.floor((e.offsetY - topEdge) / size);
+  if (x < 0 || y < 0 || x >= 8 || y >= 8) return;
+  const move = options.find(move => move.i === 8 * y + x);
+  if (move) place(move);
+});
+
+function rect(x, y, w, h, color, radius = 0) {
+  g.fillStyle = color;
+  g.beginPath();
+  g.roundRect(x, y, w, h, radius);
+  g.fill();
+}
+function circle(x, y, r, fill) {
+  g.fillStyle = fill;
+  g.beginPath();
+  g.arc(x, y, r, 0, 2 * Math.PI);
+  g.fill();
+}
+function label(text, x, y, font, color = paper) {
+  g.textAlign = "center";
+  g.font = font;
+  g.fillStyle = color;
+  g.fillText(text, x, y);
+}
+function disc(x, y, color) {
+  const dark = color === black;
+  circle(x, y + 2, 16, "#09211ec0");
+  circle(x, y, 16, dark ? "#081313" : "#c6c0aa");
+  const sheen = g.createLinearGradient(x, y - 14, x, y + 14);
+  sheen.addColorStop(0, dark ? "#384044" : "#fffefa");
+  sheen.addColorStop(1, dark ? "#0c1114" : "#ece8db");
+  circle(x, y - 1, 15, sheen);
+}
+function drawBoard() {
+  rect(31, 44, 346, 346, "#774b33", 12);
+  rect(31, 42, 346, 345, "#d79e5a", 12);
+  rect(40, 52, 328, 328, ink, 5);
+  for (let i = 0; i < 64; i++) {
+    const x = left + (i % 8) * size, y = topEdge + Math.floor(i / 8) * size;
+    rect(x, y, 39, 39, "#49967e");
+    if (board[i]) disc(x + 20, y + 20, board[i]);
+    if (i === last) circle(x + 20, y + 20, 3, "#df7a36");
+  }
+  for (const x of [124, 284]) for (const y of [136, 296]) circle(x, y, 3, ink);
+  if (started && turn === black) {
+    for (const move of options) {
+      const x = left + move.i % 8 * size + 20;
+      const y = topEdge + Math.floor(move.i / 8) * size + 20;
+      circle(x, y, 8, "#fae4a4");
+      circle(x, y, 6, "#49967e");
+    }
+  }
+  if (!started) {
+    rect(75, 183, 258, 66, ink, 6);
+    rect(99, 197, 84, 37, paper, 5);
+    label("Space", 141, 222, "bold 20px Arial", ink);
+    label("to begin", 251, 223, "italic 25px Georgia");
+  }
+}
+function drawPanel() {
+  const center = 502;
+  for (const offset of [-20, 0, 20]) {
+    g.save();
+    g.translate(center + offset, 67 + Math.abs(offset) / 3);
+    g.rotate(offset / 25);
+    g.scale(0.55, 1);
+    circle(0, 0, 16, gold);
+    g.restore();
+  }
+  label("Juniper", center, 125, "bold 41px Georgia");
+  label("C L U B", center, 151, "bold 16px Arial", gold);
+  rect(411, 173, 182, 1, "#789287");
+  disc(453, 206, black);
+  disc(552, 206, white);
+  label("YOU", 453, 245, "bold 13px Arial");
+  label("CPU", 552, 245, "bold 13px Arial");
+  label(count(black), 453, 288, "bold 35px Georgia");
+  label(count(white), 552, 288, "bold 35px Georgia");
+  rect(411, 306, 182, 1, "#789287");
+  label(started ? message : "Black opens", center, 340, "italic 24px Georgia", gold);
+  let hint = "Hold the most discs";
+  if (started) hint = turn === black ? "Click a ring" : turn === white ? "Thinking…" : "New match shortly";
+  label(hint, center, 365, "15px Arial");
+}
+function hud() {
+  g.fillStyle = "#101717";
+  g.fillRect(0, 0, 640, 32);
+  g.fillStyle = started ? "#fafafa" : "#454545";
+  g.fillRect(16, 8, 16, 16);
+  for (let i = 0; i < 8; i++) {
+    g.fillStyle = points > i ? "#fafafa" : "#454545";
+    g.fillRect(200 + 32 * i, 8, 16, 16);
+  }
+}
+function frame(time) {
+  now = time;
+  if (started && now >= deadline) {
+    if (turn === white) place(options.reduce((a, b) => weight(b) > weight(a) ? b : a));
+    else if (!turn) deal();
+  }
+  rect(0, 32, 640, 368, ink);
+  drawBoard();
+  drawPanel();
+  hud();
+  requestAnimationFrame(frame);
+}
+deal();
+frame(0);
+</script>

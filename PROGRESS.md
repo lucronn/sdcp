@@ -2,6 +2,18 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Six rematches and one new game with points
+
+I got SDCP from zero to 21 deliveries in Parcel Post. In the shooting game it went from zero to 68 hits, with three misses. It scored in **all six rematches**.
+
+Then I changed the games. It scored in **one of six**.
+
+My Kaggle entry found a safe tile in a minefield. The new player spent 30 seconds trying to read Enter. One win, four ties and one loss against each earlier player.
+
+[Six new games](media/practice-demos/first-points/fresh.mp4) · [Six rematches](media/practice-demos/first-points/rematch.mp4)
+
+[How I tested it](benchmarks/round-entry/roles/README.md) · [New scores](benchmarks/round-entry/roles/fresh/results.json) · [Rematch scores](benchmarks/round-entry/roles/rematch/results.json) · [18 correct starts and zero false starts](benchmarks/round-entry/roles/summary.json) · [Issue #398](https://github.com/lucronn/sdcp/issues/398)
+
 ## Five starts and two scoring games
 
 All three players started Dusk Dash. My Kaggle entry ran straight into the gates. So did the next build. The new one jumped.

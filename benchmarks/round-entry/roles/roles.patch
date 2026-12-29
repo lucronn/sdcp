@@ -1,0 +1,211 @@
+--- a/agent.py
++++ b/agent.py
+@@ -8232,6 +8232,13 @@
+     outcome = r"(?:each|every) (?:successful )?(?:drop|delivery)"
+     relocation = (rf"{outcome} moves both (?:objects|pieces) to (?:fresh|new|different) (?:locations|spots|positions)"
+                   rf"|both(?: objects| pieces)? (?:move|relocate) after {outcome}")
++    if len(clauses) > 1 and re.fullmatch(
++            r"(?:make|complete) as many (?:deliveries|drops) as (?:possible|you can)", clauses[-1]):
++        clauses.pop()
++    if len(clauses) > 1 and re.fullmatch(
++            rf"{outcome} (?:earns|scores|gives) (?:one|a) point"
++            r"(?: and (?:brings up|starts|creates) a new (?:route|delivery|pair))?", clauses[-1]):
++        clauses.pop()
+     if len(clauses) > 1 and re.fullmatch(relocation, clauses[-1]):
+         clauses.pop()
+     for clause in clauses:
+@@ -8264,12 +8271,14 @@
+
+ def shot_roles(gesture, text):
+     """Require one literal click, motion, and agreement on every named role."""
+-    from targeting import CLICK, MOTION, NOUN, PRIMARY, singular
+-    obj = rf"(?:(?:a|each|every|all|the|as many) )?(?:{MOTION} )?{COLOR_NAME} ({NOUN}|ones?)"
++    from targeting import AIMING, CLICK, MOTION, NOUN, PRIMARY, reserved_word, singular
++    gesture = re.sub(rf"^{AIMING},? (?:and |then )(?={CLICK} )", "", gesture)
++    obj = rf"(?:(?:a|each|every|all|the|as many) )?(?:{MOTION} )?{COLOR_NAME} ([a-z]+)"
+     strike = r"(?:shoot|hit|tag|pop|strike|catch)"
+     keep = r"(?:keep your (?:streak|combo) (?:alive|going)|maintain your (?:streak|combo))"
+     brief = gesture + ". " + text
+     hit, avoid, names = set(), set(), set()
++    unfamiliar = set()
+     click = moving = False
+     for clause in re.split(r"\. |,? and (?=avoid |ignore |leave |let |spare )", brief):
+         if not clause:
+@@ -8288,7 +8297,7 @@
+             click = True
+             continue
+         for role, pattern in (
+-            (hit, rf"{CLICK} (?:on )?{obj}(?: for (?:points|a hit)| to {strike} (?:it|them))?"),
++            (hit, rf"{CLICK} (?:on )?{obj}(?: for (?:points|a hit)| to score (?:a |one )(?:point|hit)| to {strike} (?:it|them))?"),
+             (hit, rf"(?:score|earn|get) (?:a|one) (?:point|hit) for {obj} you {strike}(?: in motion| while moving)?"),
+             (hit, rf"(?:shoot|hit|pick off|tag) {obj}(?: as (?:possible|you can|they move across the screen)| for points)?"),
+             (hit, rf"(?:see how many )?{obj} you (?:can hit|hit earns a point)"),
+@@ -8307,6 +8316,21 @@
+         role.add(match[1])
+         if match[2] not in ("one", "ones"):
+             names.add(singular(match[2]))
++            if not re.fullmatch(NOUN, match[2]):
++                if reserved_word(match[2], COLOR_NAME) or reserved_word(singular(match[2]), COLOR_NAME):
++                    return
++                if role is avoid:
++                    unfamiliar.add("exclude")
++                elif clause == gesture and re.match(CLICK, clause):
++                    unfamiliar.add("click")
++                elif clause in text:
++                    unfamiliar.add("goal")
++                else:
++                    return
++    # For unfamiliar nouns require the click, objective and exclusion to
++    # independently name the same object, with two positive mentions.
++    if unfamiliar and unfamiliar != {"click", "goal", "exclude"}:
++        return
+     if click and moving and len(hit) == len(avoid) == len(names) == 1 and hit != avoid:
+         return "left click to shoot", f"hit moving {hit.pop()} targets. avoid {avoid.pop()} targets."
+
+@@ -8407,6 +8431,7 @@
+ RIGHT_MODIFIER = r"right(?:ward)?[ -](?:facing|pointing)"
+ POINTS_RIGHT = r"(?:that (?:points|faces)|pointing|facing) (?:to (?:the )?)?right"
+ PLAY_SYMBOL = (
++    rf"\bplay button (?:marked with|showing|with) a (?:white|bright) triangle {POINTS_RIGHT}\b|"
+     # Without an explicit Play name require both a light colour and orientation.
+     rf"\b(?:play, (?:the )?)?(?:(?:white|bright),? {RIGHT_MODIFIER} triangle|"
+     rf"{RIGHT_MODIFIER},? (?:white|bright) triangle|(?:white|bright) triangle {POINTS_RIGHT})"
+@@ -8427,10 +8452,11 @@
+ IN_PLAY = rf"{ROUND_SUBJECT} (?:in|into) play"
+ RUN_MOTION = r"(?:you|(?:the|your) runner) (?:running|in motion)"
+ OPEN_PURPOSE = (rf"(?:opens? {ROUND_SUBJECT}|{ROUND_SUBJECT} opens|gets? {MOTION_START}|set off|"
+-                rf"puts? {IN_PLAY}|(?:send|set)s? {RUN_MOTION})")
++                rf"puts? {IN_PLAY}|(?:get|send|set)s? {RUN_MOTION}|get moving)")
+ # A round can be named by its activity. Keep the object of an activity
+ # separate from the object of an individual move or an auxiliary control.
+ ACTIVITY = (r"(?:(?:the|a|your|this) (?:sweep|search|hunt|patrol|exploration)|"
++            r"clearing (?:the|your) (?:board|field|grid)|"
+             r"(?:sweeping|searching|hunting|patrolling|exploring|surveying)"
+             r"(?: (?:the|your) (?:board|field|grid|area|map))?)")
+ ROUND_EVENT = rf"(?:{ROUND_SUBJECT}|{ACTIVITY})"
+@@ -8456,8 +8482,8 @@
+ def launch_phrase(clause, runner=False):
+     """Bind the command, keeping a following instruction separate from its conditions."""
+     clause = re.sub(r"^(?:first,? |please )", "", clause)
+-    defaults = r"(?:the )?(?:(?:current )?defaults|(?:default|standard|preset) (?:settings|options|setup|choices))"
+-    setup = rf"(?:{defaults}(?: (?:left )?in place| unchanged| as (?:they are|is))?|(?:the )?(?:settings|options|choices) as they are)"
++    defaults = r"(?:the )?(?:(?:current )?defaults|presets|(?:current|default|standard|preset) (?:settings|options|setup|choices))"
++    setup = rf"(?:{defaults}(?: (?:left )?in place| unchanged| as (?:they are|is))?|(?:the )?(?:settings|options|choices) (?:as they are|(?:left )?at their defaults))"
+     clause = re.sub(rf"^(?:(?:leave|keep|use) {setup},? (?:and |then )|with {setup}, )", "", clause)
+     clause = re.sub(rf" (?:with {setup}|against (?:the )?(?:computer|cpu))$", "", clause)
+     clause = re.sub(rf"^(?:to )?({ROUND_PURPOSE}),? (?:accept|confirm|use) {defaults} by ", r"\1 by ", clause)
+@@ -8470,7 +8496,8 @@
+     clause = re.sub(rf"\bget(s?) {MOTION_START}\b", r"start\1", clause)
+     clause = re.sub(rf"\bput(s?) {IN_PLAY}\b", r"start\1", clause)
+     if runner:
+-        clause = re.sub(rf"\b(?:send|set)(s?) {RUN_MOTION}\b", r"start\1", clause)
++        clause = re.sub(rf"\b(?:get|send|set)(s?) {RUN_MOTION}\b", r"start\1", clause)
++        clause = re.sub(r"\bto get moving$", "to start", clause)
+     clause = re.sub(r"\bset off\b", "start", clause)
+     clause = re.sub(rf"\b(starts?|begins?|launch(?:es)?) {ROUND_EVENT}\b", r"\1 the game", clause)
+     if re.fullmatch(rf"(?:the )?{ROUND_KEY}(?: key)? (?:starts|begins|launches)", clause):
+@@ -8482,6 +8509,7 @@
+     button = re.sub(PLAY_SYMBOL, "play", clause)
+     symbol = button != clause
+     if symbol:
++        button = re.sub(r"\bset the targets (?:moving|in motion)$", "start", button)
+         button = re.sub(rf"\bopen the {PLAY_AREA}\b", "start", button)
+         if "play" not in clause and not re.search(ENTRY_EVENT, button):
+             return None
+@@ -8726,6 +8754,9 @@
+         if word not in ("space", "enter") or best >= .50 or (tentative and tentative != word):
+             return None
+         if not split and best < .38 and margin > .05:
++            # Five components can include a joined pair in a longer word.
++            if any(right - left > ink.width / 3 for left, right in groups):
++                return word.title(), False
+             # A retried word in a longer caption may veto a competing key.
+             return word.title(), tentative is None or standalone
+         if not tentative and margin > .03:
+--- a/directed.py
++++ b/directed.py
+@@ -4,7 +4,7 @@
+ import re
+
+ from PIL import Image
+-from targeting import centers
++from targeting import centers, color_regions, thumbnail
+
+
+ @lru_cache(maxsize=64)
+@@ -45,12 +45,39 @@
+     return None
+
+
++def trim_borders(mask, component_boxes):
++    """Recognize repeated small marks spanning opposite margins of a playfield."""
++    boxes = component_boxes(mask)
++    w, h = mask.size
++    remaining = []
++    rows = [[], []]
++    for box in boxes:
++        left, top, right, bottom = box
++        if (bottom - top <= h / 24 and right - left < w / 12
++                and (bottom < h / 7 or top > 6 * h / 7)):
++            if min(right - left, bottom - top) >= 4:
++                rows[top > h / 2].append(box)
++        else:
++            remaining.append(box)
++    for row in rows:
++        if len(row) < 5 or max(b[2] for b in row) - min(b[0] for b in row) < .7 * w:
++            return boxes
++        if max(b[3] for b in row) - min(b[1] for b in row) > h / 20:
++            return boxes
++    return remaining
++
++
+ def locate(jpeg, size, colors, hue_mask, component_boxes):
+     pair = []
+     for color in colors:
+         found = centers(jpeg, size, color, hue_mask, component_boxes)
+         if len(found) != 1:
+-            return None
++            hsv = thumbnail(jpeg, size)
++            if hsv is None:
++                return None
++            found = color_regions(hsv, size, color, hue_mask, lambda m: trim_borders(m, component_boxes))
++            if not found or len(found) != 1 or found[0][2] < size[1] / 10:
++                return None
+         x, y, diameter = found[0]
+         point = round(x), round(y)
+         if not (0 <= point[0] < size[0] and 0 <= point[1] < size[1]):
+--- a/disc_board.py
++++ b/disc_board.py
+@@ -39,7 +39,7 @@
+     roles = re.findall(r'(?:\byou (?:play(?: as)?|are)|\byour (?:dis[ck]s|pieces) are|'
+                        r'(?:^|[.!?] )(?:play )?as) (black|white)\b', brief)
+     roles += re.findall(r"\b(?:you['’]re|you control|your colou?r is|you take|you have) (?:the )?(black|white)\b", brief)
+-    roles += re.findall(r"\bto play (?:as )?(black|white) against\b", brief)
++    roles += re.findall(r"(?:^|[.!?] |\bto )play (?:as )?(black|white) against\b", brief)
+     opponent = re.findall(r'\b(?:computer|opponent) (?:plays?(?: as)?|is|uses|has|controls|takes care of) '
+                           r'(?:the )?(black|white)\b', brief)
+     opponent += re.findall(r"\bagainst (?:the )?(?:computer|opponent)['’]s (black|white)\b", brief)
+@@ -220,11 +220,11 @@
+     return high - low
+
+
+-def inner_grid(field, x, y):
++def inner_grid(field, x, y, tolerance=58):
+     # A colored frame can extend both projections by different amounts.
+     # Require eight bands of one surface with regularly spaced dividers.
+     color = np.median(field[::2, ::2], axis=(0, 1)).astype(np.int16)
+-    surface = np.abs(field - color).max(axis=2) < 58
++    surface = np.abs(field - color).max(axis=2) < tolerance
+     spans = []
+     for axis in (0, 1):
+         bands = surface.mean(axis=axis) > .4
+@@ -280,6 +280,9 @@
+                 if len(found) > before:
+                     continue
+             grid = inner_grid(rgb[y:bottom, x:right], x, y)
++            if grid is None:
++                # Faint dividers can share the surface hue. Require all 16 edges again.
++                grid = inner_grid(rgb[y:bottom, x:right], x, y, 32)
+             if grid is not None:
+                 board = read_cells(rgb, grid)
+                 if board is not None:

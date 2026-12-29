@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Dune Post</title>
+<style>
+  body { margin: 0; overflow: hidden; }
+  canvas { display: block; touch-action: none; }
+</style>
+<canvas width="640" height="400"></canvas>
+<script>
+"use strict";
+const canvas = document.querySelector("canvas");
+const ctx = canvas.getContext("2d");
+let started = false;
+let points = 0;
+
+function box(x, y, width, height, color) {
+  ctx.fillStyle = color;
+  ctx.fillRect(x, y, width, height);
+}
+
+function circle(x, y, radius, color) {
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.arc(x, y, radius, 0, 2 * Math.PI);
+  ctx.fill();
+}
+
+function label(text, x, y, size, color, align = "left") {
+  ctx.fillStyle = color;
+  ctx.font = "bold " + size + "px sans-serif";
+  ctx.textAlign = align;
+  ctx.fillText(text, x, y);
+}
+
+function indicators() {
+  box(0, 0, 640, 32, "#181920");
+  box(16, 8, 16, 16, started ? "#fafafa" : "#454545");
+  for (let i = 0; i < 8; i++) {
+    box(200 + 32 * i, 8, 16, 16, i < points ? "#fafafa" : "#454545");
+  }
+}
+
+const ink = "#30263f";
+const cream = "#fff3d1";
+const ground = 307;
+let movingTime = 0;
+let previous = null;
+let jumpAge = Infinity;
+let held = false;
+let flash = 0;
+let distance = 0;
+const gates = [453, 849, 1281].map(x => ({ x, hit: false, passed: false }));
+
+document.addEventListener("keydown", event => {
+  if (event.code !== "Space" && event.key !== " " && event.key !== "Space") return;
+  event.preventDefault();
+  if (held || event.repeat) return;
+  held = true;
+  if (!started) started = true;
+  else if (jumpAge >= 1.1) jumpAge = 0;
+});
+document.addEventListener("keyup", event => {
+  if (event.code === "Space" || event.key === " " || event.key === "Space") held = false;
+});
+
+function height() {
+  const phase = Math.min(1, jumpAge / 1.1);
+  return 408 * phase * (1 - phase);
+}
+
+function advance(dt) {
+  movingTime += dt;
+  distance += dt * 10;
+  jumpAge += dt;
+  flash = Math.max(0, flash - dt);
+  for (const gate of gates) {
+    gate.x -= 180 * dt;
+    if (gate.x < 136 && gate.x >= 80 && !gate.hit && height() < 38) {
+      gate.hit = true;
+      flash = 0.35;
+      distance = Math.max(0, distance - 5);
+    }
+    if (gate.x < 80 && !gate.passed) {
+      gate.passed = true;
+      if (!gate.hit && height() > 0) points++;
+    }
+    if (gate.x < -24) {
+      gate.x += 1206;
+      gate.hit = gate.passed = false;
+    }
+  }
+}
+
+function landscape() {
+  const sky = ctx.createLinearGradient(0, 32, 0, 260);
+  sky.addColorStop(0, "#ef8073");
+  sky.addColorStop(1, "#ffdb94");
+  box(0, 32, 640, 280, sky);
+  circle(502, 141, 53, "#fff1b3");
+  for (const [speed, line, color] of [[9, 226, "#e58a6b"], [24, 266, "#ba5f59"]]) {
+    for (let i = 0; i < 5; i++) {
+      const x = i * 210 - (speed * movingTime + line) % 210;
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.moveTo(x, line);
+      ctx.lineTo(x + 32, line - 27);
+      ctx.lineTo(x + 41, line - 68);
+      ctx.lineTo(x + 87, line - 68);
+      ctx.lineTo(x + 96, line - 36);
+      ctx.lineTo(x + 147, line - 24);
+      ctx.lineTo(x + 173, line);
+      ctx.fill();
+      box(x, line - 1, 211, 60, color);
+    }
+  }
+  box(0, 266, 640, 41, "#f6af68");
+  box(0, ground, 640, 93, ink);
+  box(0, ground + 4, 640, 31, "#964a47");
+  for (let i = 0; i < 13; i++) {
+    const x = i * 59 - (180 * movingTime) % 59;
+    box(x, 319, 17, 3, "#da7950");
+    box(x + 20, 327, 5, 3, "#da7950");
+  }
+}
+
+function courier() {
+  const y = ground - Math.round(height());
+  const step = height() > 0 ? 7 : Math.round(6 * Math.sin(21 * movingTime));
+  const coat = flash ? "#ff4d49" : "#238585";
+  box(95 - step, y - 14, 10, 14, ink);
+  box(111 + step, y - 14, 11, 14, ink);
+  box(91, y - 34, 31, 24, ink);
+  box(95, y - 32, 23, 18, coat);
+  box(80, y - 31, 16, 19, "#844737");
+  box(82, y - 29, 12, 8, cream);
+  box(62, y - 42, 25, 8, "#ce3436");
+  box(80, y - 37, 41, 7, "#ed493e");
+  box(93, y - 57, 34, 22, ink);
+  box(97, y - 53, 30, 14, cream);
+  box(111, y - 51, 16, 10, ink);
+  box(120, y - 49, 4, 5, "#7df7d5");
+}
+
+function roadblock(x) {
+  box(x - 14, ground - 5, 28, 5, ink);
+  box(x - 6, ground - 36, 12, 34, ink);
+  box(x - 14, ground - 38, 28, 26, ink);
+  box(x - 11, ground - 35, 22, 20, "#ffcb46");
+  box(x - 11, ground - 28, 22, 6, ink);
+}
+
+function draw() {
+  landscape();
+  for (const gate of gates) roadblock(Math.round(gate.x));
+  courier();
+  label("DUNE POST", 24, 75, 30, ink);
+  label(Math.floor(distance) + " m", 616, 71, 22, ink, "right");
+  if (started) {
+    label("Space   /   Jump", 24, 377, 19, cream);
+    label(points + " clear", 616, 377, 19, cream, "right");
+  } else {
+    label("Press Space to run", 320, 379, 24, cream, "center");
+  }
+  indicators();
+}
+
+function frame(now) {
+  let dt = previous === null ? 0 : (now - previous) / 1000;
+  previous = now;
+  while (started && dt > 0) {
+    const step = Math.min(dt, 0.025);
+    advance(step);
+    dt -= step;
+  }
+  draw();
+  requestAnimationFrame(frame);
+}
+
+draw();
+requestAnimationFrame(frame);
+</script>
+</html>

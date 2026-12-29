@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Harbor Lift</title>
+<style>
+  body { margin: 0; overflow: hidden; }
+  canvas { display: block; touch-action: none; }
+</style>
+<canvas width="640" height="400"></canvas>
+<script>
+"use strict";
+const canvas = document.querySelector("canvas");
+const ctx = canvas.getContext("2d");
+let started = false;
+let points = 0;
+
+function box(x, y, width, height, color) {
+  ctx.fillStyle = color;
+  ctx.fillRect(x, y, width, height);
+}
+
+function circle(x, y, radius, color) {
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.arc(x, y, radius, 0, 2 * Math.PI);
+  ctx.fill();
+}
+
+function label(text, x, y, size, color, align = "left") {
+  ctx.fillStyle = color;
+  ctx.font = "bold " + size + "px sans-serif";
+  ctx.textAlign = align;
+  ctx.fillText(text, x, y);
+}
+
+function indicators() {
+  box(0, 0, 640, 32, "#181920");
+  box(16, 8, 16, 16, started ? "#fafafa" : "#454545");
+  for (let i = 0; i < 8; i++) {
+    box(200 + 32 * i, 8, 16, 16, i < points ? "#fafafa" : "#454545");
+  }
+}
+
+const berths = [
+  [146, 254, 475, 176], [508, 279, 212, 159], [316, 145, 103, 298],
+  [175, 185, 516, 300], [422, 242, 130, 156], [101, 294, 375, 151],
+  [531, 140, 346, 308], [238, 301, 505, 200], [441, 157, 228, 249]
+];
+let turn = 0;
+let [x, y, goalX, goalY] = berths[0];
+let grip = null;
+let lastDrop = null;
+let elapsed = 0;
+let previous = null;
+
+document.addEventListener("keydown", event => {
+  if (event.code !== "Space" && event.key !== " " && event.key !== "Space") return;
+  event.preventDefault();
+  if (!event.repeat) started = true;
+});
+
+canvas.addEventListener("mousedown", event => {
+  if (!started || event.button !== 0 || grip) return;
+  const dx = event.clientX - x;
+  const dy = event.clientY - y;
+  if (Math.hypot(dx, dy) <= 26) grip = { dx, dy };
+});
+
+function move(event) {
+  x = event.clientX - grip.dx;
+  y = event.clientY - grip.dy;
+}
+
+canvas.addEventListener("mousemove", event => {
+  if (grip) move(event);
+});
+canvas.addEventListener("mouseup", event => {
+  if (!grip || event.button !== 0) return;
+  move(event);
+  const success = Math.abs(x - goalX) <= 41 && Math.abs(y - goalY) <= 41;
+  if (success) points++;
+  lastDrop = { success, time: elapsed };
+  grip = null;
+  turn = (turn + 1) % berths.length;
+  [x, y, goalX, goalY] = berths[turn];
+});
+canvas.addEventListener("mouseleave", () => {
+  grip = null;
+  [x, y] = berths[turn];
+});
+
+function harbor() {
+  box(0, 32, 640, 368, "#0d2533");
+  box(16, 90, 608, 272, "#154556");
+  for (let i = 0; i < 20; i++) {
+    const left = 16 + i * 31;
+    box(left, 84, 19, 4, "#e0b55e");
+    box(left, 364, 19, 4, "#e0b55e");
+    for (let j = 0; j < 8; j++) {
+      const ripple = Math.sin(i * 3 + j + elapsed * 2);
+      box(left + 5 + 3 * ripple, 113 + j * 31, 9, 2, "#246171");
+    }
+  }
+  label("HARBOR LIFT", 20, 69, 25, "#f1e9c8");
+  label("Delivered   " + points, 620, 68, 19, "#95d7c4", "right");
+}
+
+function draw() {
+  harbor();
+  box(goalX - 44, goalY - 44, 88, 88, "#96deff");
+  box(goalX - 41, goalY - 41, 82, 82, "#1765f5");
+  box(goalX - 13, goalY - 2, 26, 4, "#92caff");
+  box(goalX - 2, goalY - 13, 4, 26, "#92caff");
+  circle(x, y + (grip ? 10 : 4), 27, "#0e2b38");
+  circle(x, y, 26, "#fc3e43");
+  circle(x - 7, y - 9, 7, "#ff9b89");
+  if (started) {
+    let hint = "Drag the red ball onto the blue square";
+    if (lastDrop && elapsed - lastDrop.time < 0.8) {
+      hint = lastDrop.success ? "Delivered!" : "Missed the dock";
+    }
+    label(hint, 320, 390, 16, "#f1e9c8", "center");
+  } else {
+    box(182, 184, 240, 68, "#091e2c");
+    label("Press Space to begin", 302, 225, 20, "#f1e9c8", "center");
+  }
+  indicators();
+}
+
+function frame(now) {
+  if (started && previous !== null) elapsed += (now - previous) / 1000;
+  previous = now;
+  draw();
+  requestAnimationFrame(frame);
+}
+
+draw();
+requestAnimationFrame(frame);
+</script>
+</html>

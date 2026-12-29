@@ -1,0 +1,135 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Buoy Patrol</title>
+<style>body{margin:0}canvas{display:block;cursor:crosshair}</style>
+<canvas width="640" height="400"></canvas>
+<script>
+const canvas = document.querySelector("canvas");
+const ctx = canvas.getContext("2d");
+let started = false, clock = 0, previous = null, hits = 0, lockedUntil = 0;
+const buoys = [
+  {x:132, y:145, phase:0, red:true},
+  {x:322, y:152, phase:2, red:false},
+  {x:514, y:149, phase:4, red:true},
+  {x:132, y:301, phase:3, red:false},
+  {x:322, y:288, phase:5, red:true},
+  {x:514, y:294, phase:1, red:false}
+];
+
+function box(x, y, w, h, color, radius=0) {
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.roundRect(x, y, w, h, radius);
+  ctx.fill();
+}
+function label(text, x, y, font, color="#e3faff") {
+  ctx.fillStyle = color;
+  ctx.font = font;
+  ctx.textAlign = "center";
+  ctx.fillText(text, x, y);
+}
+function ring(x, y, radius, color, width=1) {
+  ctx.beginPath();
+  ctx.arc(x, y, radius, 0, Math.PI * 2);
+  ctx.strokeStyle = color;
+  ctx.lineWidth = width;
+  ctx.stroke();
+}
+function sea() {
+  box(0, 32, 640, 368, "#073746");
+  for (let x=0; x<640; x+=40) box(x, 32, 1, 368, "#114150");
+  for (let y=40; y<400; y+=40) box(0, y, 640, 1, "#114150");
+  for (let i=0; i<65; i++) {
+    const x=(i*133)%640, y=74+(i*57)%320;
+    box(x, y, 17, 2, "#185463");
+    box(x+5, y+5, 7, 2, "#185463");
+  }
+}
+function position(b) {
+  return [b.x+56*Math.sin(clock*1.15+b.phase),
+          b.y+30*Math.sin(clock*1.7+b.phase*3)*Math.sin(clock*1.1+b.phase)];
+}
+function drawBuoy(b) {
+  const [x,y] = position(b);
+  if (clock < b.hiddenUntil) {
+    ring(x, y, 30+30*(clock-b.hiddenUntil+.65), "#77cad8", 2);
+    label("+1", x, y+8, "bold 23px monospace");
+    return;
+  }
+  ring(x,y+5,35,"#26657a",2);
+  ring(x,y+5,41,"#235469");
+  ring(x,y+4,16,"#032532",30);
+  ring(x,y,15,b.red ? "#fa424b" : "#19d483",30);
+  ring(x,y,19,b.red ? "#ffc4bd" : "#a8ffde",3);
+  ring(x,y,3,b.red ? "#a52134" : "#037353",6);
+}
+const play = new Path2D();
+play.moveTo(301,195);
+play.lineTo(301,253);
+play.lineTo(351,224);
+play.closePath();
+
+function draw() {
+  sea();
+  if (!started) {
+    ring(320,224,132,"#236577");
+    ring(320,224,171,"#1a5166");
+    label("B U O Y   P A T R O L",320,113,"bold 34px sans-serif");
+    label("30 SECOND CHALLENGE",320,143,"bold 15px monospace","#71d4dd");
+    box(252,175,136,98,"#5dd3cf",24);
+    box(255,178,130,92,"#031823",21);
+    ctx.fillStyle="#ffffff";
+    ctx.fill(play);
+    label("CLICK TO PLAY",320,304,"bold 17px monospace");
+    label("HIT RED",248,354,"bold 18px sans-serif","#ff8587");
+    label("AVOID GREEN",385,354,"bold 18px sans-serif","#46e4aa");
+  } else {
+    buoys.forEach(drawBuoy);
+    box(0,32,640,42,"#042532");
+    label("BUOY PATROL",96,60,"bold 19px sans-serif");
+    label(clock<lockedUntil ? "SIGHTS LOCKED" : hits+"  HITS",320,60,"bold 18px monospace",
+          clock<lockedUntil ? "#ffb898" : "#8ee4dc");
+    label(Math.ceil(30-clock)+" s",581,60,"bold 20px monospace");
+    if (clock===30) {
+      box(146,172,348,92,"#031823",15);
+      label("Patrol complete",320,211,"bold 26px sans-serif");
+      label(hits+" HITS",320,240,"bold 19px monospace","#8ee4dc");
+    }
+  }
+  ctx.fillStyle="#11181e";
+  ctx.fillRect(0,0,640,32);
+  for (let i=-1; i<8; i++) {
+    const active = i===-1 ? started : i<hits;
+    ctx.fillStyle = active ? "#fafafa" : "#454545";
+    ctx.fillRect(i===-1 ? 16 : 200+32*i,8,16,16);
+  }
+}
+canvas.addEventListener("click", e => {
+  if (e.button!==0) return;
+  const x=e.offsetX, y=e.offsetY;
+  if (!started) {
+    if (ctx.isPointInPath(play,x,y)) started=true;
+    return;
+  }
+  if (clock>=30 || clock<lockedUntil) return;
+  for (const b of buoys) {
+    const [bx,by] = position(b);
+    if (clock<b.hiddenUntil || Math.hypot(bx-x,by-y)>30) continue;
+    if (b.red) {
+      hits++;
+      b.hiddenUntil=clock+.65;
+    } else {
+      lockedUntil=clock+.75;
+    }
+    break;
+  }
+});
+function frame(now) {
+  if (started && previous!==null) clock=Math.min(30,clock+(now-previous)/1000);
+  previous=now;
+  draw();
+  requestAnimationFrame(frame);
+}
+draw();
+requestAnimationFrame(frame);
+</script>

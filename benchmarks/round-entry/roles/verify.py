@@ -1,0 +1,111 @@
+"""Evaluate the seventh revision separately, using the original qualification checks."""
+from hashlib import sha256
+import json
+from pathlib import Path
+from runpy import run_path
+from tempfile import TemporaryDirectory
+
+
+HERE = Path(__file__).resolve().parent
+EARLIER = HERE.parent
+REMATCH = "62e21256e2007d318852fae2bc49deb812120672d5df87f20b6dc2edded3cba1"
+NEW = "beb63cf46cef54e87daf8990d4f36f24a6f2377470e2596521676f1461d59f8d"
+
+
+def read(path):
+    return json.loads(path.read_bytes())
+
+
+def digest(path):
+    return sha256(path.read_bytes()).hexdigest()
+
+
+def qualify(build):
+    tests = run_path(str(EARLIER / "qualification.py"))
+    checks = tests["checks"](HERE, build)
+    extra = {"handoff": 8, "prompt": 7, "grid": 8, "language": 10,
+             "conditions": 10, "sign": 8, "lanes": 4, "play": 8,
+             "gestures": 5, "letters": 5, "intent": 10, "preview": 8, "first_play": 3,
+             "confidence": 5, "launch": 8, "drop": 4, "shot": 4,
+             "board_scope": 6, "mouse": 5, "runner": 5, "poststart": 9}
+    for key, number in extra.items():
+        case = read(HERE / (key + "-tests.json"))
+        assert case["passed"] and case["tests"] == number
+        assert case["modules"] and all(build["files"][k] == pin for k, pin in case["modules"].items())
+    before = read(EARLIER / "scope/trial-audit.json")
+    after = read(HERE / "trial-audit.json")
+    for name, case in before["cases"].items():
+        newer = after["cases"][name]
+        for key, result in case["results"].items():
+            if result["matched"]:
+                assert newer["results"][key]["matched"]
+    with TemporaryDirectory() as temp:
+        root = Path(temp)
+        (root / "reference-audit.json").symlink_to(EARLIER / "reference-audit.json")
+        (root / "trial-audit.json").symlink_to(HERE / "trial-audit.json")
+        comparison = tests["replays"](root, build)
+    assert comparison["passed"] and comparison["current"] >= 78
+    return dict(checks, additional=sum(extra.values()), matches=comparison["current"])
+
+
+def rematch(build):
+    folder = HERE / "rematch"
+    assert digest(folder / "registration.json") == REMATCH
+    plan = read(folder / "registration.json")
+    previous = read(EARLIER / "scope/fresh/registration.json")
+    for key in ("cases", "controls", "readers", "sdk", "fps", "grid"):
+        assert plan[key] == previous[key]
+    report = read(folder / "results.json")
+    assert report["registration"] == REMATCH
+    original = read(EARLIER / "scope/fresh/results.json")
+    replay = read(folder / "trial-replay.json")
+    assert replay["registration"] == REMATCH and replay["notebook"] == build["notebook"]
+    assert replay["matching_actions"] == replay["calls"] == 894
+    outcomes = {}
+    for name, game in report["games"].items():
+        players = game["players"]
+        for key in ("ranked", "reference"):
+            assert players[key] == original["games"][name]["players"][key]
+        card = players["trial"]
+        assert card["notebook"] == build["notebook"] and card["relay_ms"]["maximum"] < 200
+        assert card["ordered_requests"] == replay["games"][name]["ordered_requests"]
+        assert (card["steps"], card["receipts"], card["pictures"]) == (149, 148, 596)
+        outcomes[name] = {k: card[k] for k in ("entry_s", "first_point_s", "score")}
+    assert len(outcomes) == 6
+    return outcomes
+
+
+def evaluate():
+    build = read(HERE / "build.json")
+    assert build["previous"] == read(EARLIER / "scope/build.json")["notebook"]
+    assert build["patches"]["roles.patch"] == digest(HERE / "roles.patch")
+    summary = run_path(str(EARLIER / "summary.py"))
+    plan = read(HERE / "fresh/registration.json")
+    assert plan["books"]["trial"] == build["notebook"]
+    assert plan["series"]["build"] == digest(HERE / "build.json")
+    # Supply the same files under the names the first, frozen judge expects.
+    with TemporaryDirectory() as temp:
+        root = Path(temp)
+        (root / "openings.py").symlink_to(EARLIER / "openings.py")
+        for name in ("prompts", "fresh", "ranked-openings.json", "reference-openings.json", "trial-openings.json"):
+            (root / name).symlink_to(HERE / name)
+        independent = summary["compare"](root, NEW)
+    repeated = {}
+    for label, folder in (("first", EARLIER), ("second", EARLIER / "followup"),
+                          ("third", EARLIER / "transfer"), ("fourth", EARLIER / "meaning"),
+                          ("fifth", EARLIER / "confidence"), ("sixth", EARLIER / "scope")):
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / "openings.py").symlink_to(EARLIER / "openings.py")
+            (root / "prompts").symlink_to(folder / "prompts")
+            (root / "trial-openings.json").symlink_to(HERE / f"{label}.json")
+            repeated[label] = summary["first_turns"](root, plan, "trial")
+            assert repeated[label]["passed"] and repeated[label]["correct"] == 24
+    return dict(notebook=build["notebook"], qualification=qualify(build), repeated_prompts=repeated,
+                rematch=rematch(build), independent=independent, passed=independent["passed"])
+
+
+if __name__ == "__main__":
+    if not __debug__:
+        raise SystemExit("Assertions required")
+    print(json.dumps(evaluate(), indent=2))
