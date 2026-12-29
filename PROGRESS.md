@@ -2,6 +2,20 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Can my AI beat a metronome?
+
+In one game out of six, yes. The metronome taps Space every 0.4 seconds.
+
+I gave SDCP a way to measure what a tap does. In the [slow side-by-side replay](media/practice-demos/one-key-timing/sdcp-vs-a-metronome.mp4), the green blob falls ten pixels before the tap arrives and one pixel after. That gives SDCP enough to time the next jump. In UP SHOT, it works out where a falling target will be when the key goes down.
+
+I used those two games to build it. Then I froze the player and drew six others. My previous version sat through all six. The new one started five and scored in **three**. The timer won four. They tied once.
+
+SDCP beat the timer **31–27** in TEETER. My third player pressed Space once and went home with **35**.
+
+In JUMP ON, SDCP repeated the timing that kept the screen moving longest. It passed up the one that scored twice as much. I wrote that rule.
+
+[All six results](benchmarks/round-entry/one-key/README.md) · [Measurements](benchmarks/round-entry/one-key/summary.json) · [What SDCP saw](benchmarks/round-entry/one-key/moments.json) · [Recorded moves](benchmarks/round-entry/one-key/games) · [Test plan](https://github.com/lucronn/sdcp/issues/399#issuecomment-8203537234)
+
 ## Twenty-seven space bars
 
 I found out why SDCP couldn’t lose at Kiln Four. It never pressed Enter.
