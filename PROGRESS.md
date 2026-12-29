@@ -2,6 +2,18 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## I fixed the lighthouse
+
+I taught SDCP to stop reading solid blocks of color as letters. I also fixed how it reads the edge of a board and how it handles a drag when the instructions mention both colors twice. It got into all six rematches and scored in four.
+
+I counted up to eight points per game for the comparison. The last pictures also show the games’ own counters. SDCP made **20 drops**, hit **73 moving targets** and won the disc game **61–3**. I was feeling pretty good about that.
+
+Then I froze it and tried six new games. **Zero moves in all six.** My Kaggle entry scored in two. On three opening screens the new reader saw “Press SPACE” and decided “Press” was another key. The lighthouse is off the hook. [See what it read](benchmarks/round-entry/followup/key-matches.json)
+
+[Rematches](media/practice-demos/round-entry/rematch.mp4) · [Six more first attempts](media/practice-demos/round-entry/new.mp4)
+
+[How I tested it](benchmarks/round-entry/followup/README.md) · [Last board](benchmarks/round-entry/followup/rematch/discs-596.jpg) · [Rematch scores](benchmarks/round-entry/followup/rematch/results.json) · [New games](benchmarks/round-entry/followup/fresh/results.json) · [Thresholds](benchmarks/round-entry/followup/summary.json) · [Issue #398](https://github.com/lucronn/sdcp/issues/398)
+
 ## The start screen won
 
 I got SDCP to score in **12 of 12 familiar rounds**, up from one. Then I froze the code and asked three other agents to write six new games.

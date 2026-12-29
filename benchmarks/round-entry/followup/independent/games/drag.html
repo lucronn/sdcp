@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Stamp Route</title>
+<style>
+  body { margin: 0; background: #f6efd9; }
+  canvas { display: block; user-select: none; }
+</style>
+<canvas width="640" height="400"></canvas>
+<script>
+"use strict";
+const canvas = document.querySelector("canvas");
+const ctx = canvas.getContext("2d");
+const ink = "#253e39";
+const paper = "#f6efd9";
+const radius = 25;
+const halfSide = 36;
+const routes = [
+  [146, 230, 481, 158],
+  [435, 306, 196, 121],
+  [104, 140, 379, 283],
+  [519, 217, 234, 210],
+  [279, 316, 543, 117],
+  [448, 106, 111, 299],
+  [189, 177, 503, 292],
+  [333, 112, 143, 245]
+];
+let started = false;
+let route = 0;
+let drops = 0;
+let held = null;
+
+function label(text, x, y, size, align = "center") {
+  ctx.textAlign = align;
+  ctx.textBaseline = "middle";
+  ctx.font = 'bold ' + size + 'px "DM Sans", sans-serif';
+  ctx.fillText(text, x, y);
+}
+
+function header() {
+  ctx.fillStyle = "#1b2426";
+  ctx.fillRect(0, 0, 640, 32);
+  ctx.fillStyle = "#f5f5f5";
+  label("ROUND", 42, 17, 12, "left");
+  label("DROPS   " + drops + " / 8", 622, 17, 12, "right");
+  ctx.fillStyle = started ? "#f5f5f5" : "#414650";
+  ctx.fillRect(16, 8, 16, 16);
+  for (let i = 0; i < 8; i++) {
+    ctx.fillStyle = i < drops ? "#f5f5f5" : "#414650";
+    ctx.fillRect(200 + 32 * i, 8, 16, 16);
+  }
+}
+
+function ball(x, y) {
+  ctx.fillStyle = "#253e3930";
+  ctx.beginPath();
+  ctx.arc(x + 2, y + 5, radius, 0, 2 * Math.PI);
+  ctx.fill();
+  ctx.fillStyle = "#e43131";
+  ctx.strokeStyle = "#961f23";
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.arc(x, y, radius, 0, 2 * Math.PI);
+  ctx.fill();
+  ctx.stroke();
+  ctx.fillStyle = "#ff9890";
+  ctx.beginPath();
+  ctx.ellipse(x - 10, y - 11, 7, 4, -0.69, 0, 2 * Math.PI);
+  ctx.fill();
+}
+
+function square(x, y) {
+  const edge = 2 * halfSide;
+  ctx.fillStyle = "#235bdb";
+  ctx.fillRect(x - halfSide, y - halfSide, edge, edge);
+  ctx.strokeStyle = "#83b5ff";
+  ctx.lineWidth = 2;
+  ctx.setLineDash([5, 5]);
+  ctx.strokeRect(x - halfSide + 6, y - halfSide + 6, edge - 12, edge - 12);
+  ctx.setLineDash([]);
+}
+
+function menu() {
+  ctx.fillStyle = ink;
+  label("STAMP ROUTE", 320, 102, 48);
+  label("Deliver the red ball to the blue square.", 320, 146, 18);
+  ctx.strokeStyle = ink;
+  ctx.lineWidth = 3;
+  ctx.setLineDash([7, 7]);
+  ctx.beginPath();
+  ctx.moveTo(213, 230);
+  ctx.bezierCurveTo(255, 164, 338, 286, 421, 220);
+  ctx.stroke();
+  ctx.setLineDash([]);
+  ball(202, 229);
+  square(436, 219);
+  ctx.fillStyle = ink;
+  ctx.fillRect(187, 300, 266, 50);
+  ctx.fillStyle = paper;
+  label("Press SPACE to start", 320, 326, 20);
+}
+
+function draw() {
+  ctx.fillStyle = paper;
+  ctx.fillRect(0, 32, 640, 368);
+  ctx.fillStyle = "#cfcab5";
+  for (let x = 16; x < 640; x += 32) {
+    for (let y = 56; y < 400; y += 32) ctx.fillRect(x, y, 2, 2);
+  }
+  if (started) {
+    const [x, y, tx, ty] = routes[route];
+    square(tx, ty);
+    if (held) ball(held.x, held.y);
+    else ball(x, y);
+    ctx.fillStyle = ink;
+    label("Hold the left mouse button to drag. Release on the square.", 320, 378, 15);
+  } else {
+    menu();
+  }
+  header();
+  requestAnimationFrame(draw);
+}
+
+window.addEventListener("keydown", event => {
+  if (event.code !== "Space" && event.key !== " ") return;
+  event.preventDefault();
+  if (!event.repeat) started = true;
+});
+canvas.addEventListener("mousedown", event => {
+  if (!started || event.button !== 0 || held) return;
+  const [x, y] = routes[route];
+  if (Math.hypot(event.clientX - x, event.clientY - y) <= radius) {
+    held = { x: event.clientX, y: event.clientY };
+  }
+});
+window.addEventListener("mousemove", event => {
+  if (!held) return;
+  held.x = event.clientX;
+  held.y = event.clientY;
+});
+window.addEventListener("mouseup", event => {
+  if (!held || event.button !== 0) return;
+  held = null;
+  const [, , tx, ty] = routes[route];
+  const dx = event.clientX - tx;
+  const dy = event.clientY - ty;
+  if (dx >= -halfSide && dx < halfSide && dy >= -halfSide && dy < halfSide) {
+    drops = Math.min(drops + 1, 8);
+    route = (route + 1) % routes.length;
+  }
+});
+window.addEventListener("blur", () => { held = null; });
+draw();
+</script>
+</html>

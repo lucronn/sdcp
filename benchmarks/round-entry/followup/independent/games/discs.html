@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Tidepool</title>
+<style>
+  body { margin: 0; }
+  canvas { display: block; }
+</style>
+<canvas width="640" height="400" aria-label="Tidepool"></canvas>
+<script>
+  const canvas = document.querySelector('canvas');
+  const ctx = canvas.getContext('2d');
+  const boardX = 160;
+  const boardY = 56;
+  const cell = 40;
+  const black = 1;
+  const white = -1;
+  const paper = '#f9f0db';
+  const ink = '#112529';
+  const gold = '#ffcf62';
+  const board = Array.from({ length: 8 }, () => Array(8).fill(0));
+  board[3][3] = board[4][4] = white;
+  board[3][4] = board[4][3] = black;
+  let turn = null;
+  let points = 0;
+  let moves = [];
+  let replyAt = 0;
+
+  function captures(row, col, side) {
+    const flips = [];
+    for (let dy = -1; dy <= 1; dy++) {
+      for (let dx = -1; dx <= 1; dx++) {
+        if (dy === 0 && dx === 0) continue;
+        let r = row + dy;
+        let c = col + dx;
+        const line = [];
+        while (board[r]?.[c] === -side) {
+          line.push([r, c]);
+          r += dy;
+          c += dx;
+        }
+        if (board[r]?.[c] === side) flips.push(...line);
+      }
+    }
+    return flips;
+  }
+
+  function legalMoves(side) {
+    const options = [];
+    for (let row = 0; row < 8; row++) {
+      for (let col = 0; col < 8; col++) {
+        if (board[row][col]) continue;
+        const flips = captures(row, col, side);
+        if (flips.length) options.push({ row, col, flips });
+      }
+    }
+    return options;
+  }
+
+  function place(move) {
+    board[move.row][move.col] = turn;
+    for (const [row, col] of move.flips) board[row][col] = turn;
+    if (turn === black) points++;
+    turn = -turn;
+    moves = legalMoves(turn);
+    if (!moves.length) {
+      turn = -turn;
+      moves = legalMoves(turn);
+      if (!moves.length) turn = 0;
+    }
+    if (turn === white) replyAt = performance.now() + 550;
+    draw();
+  }
+
+  function computer(now) {
+    if (turn === white && now >= replyAt) {
+      // Prefer the most captures, breaking ties in reading order.
+      const best = moves.reduce((a, b) => b.flips.length > a.flips.length ? b : a);
+      place(best);
+    }
+    requestAnimationFrame(computer);
+  }
+
+  function rect(x, y, w, h, color) {
+    ctx.fillStyle = color;
+    ctx.fillRect(x, y, w, h);
+  }
+
+  function circle(x, y, r, color) {
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, 2 * Math.PI);
+    ctx.fillStyle = color;
+    ctx.fill();
+  }
+
+  function disc(x, y, radius, side) {
+    circle(x, y + 2, radius, '#103d42');
+    circle(x, y, radius, side === black ? '#11151a' : '#fffdf2');
+    circle(x - 2, y - 3, radius - 5, side === black ? '#20242a' : '#f8f5e8');
+  }
+
+  function label(text, x, y, font, color = paper) {
+    ctx.textAlign = 'center';
+    ctx.fillStyle = color;
+    ctx.font = font;
+    ctx.fillText(text, x, y);
+  }
+
+  function tally(side, count) {
+    const x = side === black ? 80 : 560;
+    disc(x, 164, 27, side);
+    label(side === black ? 'YOU' : 'COMPUTER', x, 221, 'bold 15px sans-serif');
+    label(count, x, 268, 'bold 38px serif');
+    if (side === turn) {
+      rect(x - 49, 285, 98, 28, gold);
+      label(side === black ? 'Your turn' : 'Thinking', x, 304, 'bold 15px sans-serif', ink);
+    }
+  }
+
+  function draw() {
+    rect(0, 0, 640, 400, '#17444a');
+    for (let x = 0; x <= 640; x += 40) {
+      circle(x, 398, 22, '#24585b');
+      circle(x, 398, 18, '#17444a');
+      circle(x, 398, 13, '#24585b');
+    }
+    rect(0, 0, 640, 32, ink);
+    rect(16, 8, 16, 16, turn === null ? '#414650' : '#f5f5f5');
+    for (let i = 0; i < 8; i++) {
+      rect(200 + i * 32, 8, 16, 16, i < points ? '#f5f5f5' : '#414650');
+    }
+    if (turn === null) {
+      circle(320, 157, 94, '#246164');
+      circle(320, 157, 86, '#17444a');
+      disc(288, 134, 41, white);
+      disc(352, 174, 41, black);
+      label('Tidepool', 320, 275, 'bold 59px serif');
+      label('Press SPACE to start', 320, 320, 'bold 21px sans-serif', gold);
+      label('Black plays first', 320, 348, '16px sans-serif');
+      return;
+    }
+    const cells = board.flat();
+    const dark = cells.filter(side => side === black).length;
+    const light = cells.filter(side => side === white).length;
+    tally(black, dark);
+    tally(white, light);
+    rect(boardX - 6, boardY - 6, 332, 332, '#ddbb85');
+    rect(boardX - 2, boardY - 2, 324, 324, '#0b3838');
+    for (let row = 0; row < 8; row++) {
+      for (let col = 0; col < 8; col++) {
+        const x = boardX + cell * col;
+        const y = boardY + cell * row;
+        rect(x + 1, y + 1, cell - 2, cell - 2, '#298272');
+        const side = board[row][col];
+        if (side) disc(x + cell / 2, y + cell / 2, 16, side);
+      }
+    }
+    if (turn === black) {
+      for (const {row, col} of moves) {
+        circle(boardX + col * cell + cell / 2, boardY + row * cell + cell / 2, 4, gold);
+      }
+    } else if (turn === 0) {
+      const result = dark === light ? 'Draw' : dark > light ? 'Black wins' : 'White wins';
+      rect(188, 184, 264, 64, ink);
+      label(result, 320, 226, 'bold 30px serif', gold);
+    }
+  }
+
+  document.addEventListener('keydown', event => {
+    if (event.code !== 'Space' || event.repeat || turn !== null) return;
+    event.preventDefault();
+    turn = black;
+    moves = legalMoves(turn);
+    draw();
+  });
+  canvas.addEventListener('click', event => {
+    if (turn !== black || event.button !== 0) return;
+    const row = Math.floor((event.offsetY - boardY) / cell);
+    const col = Math.floor((event.offsetX - boardX) / cell);
+    const move = moves.find(option => row === option.row && col === option.col);
+    if (move) place(move);
+  });
+  draw();
+  requestAnimationFrame(computer);
+</script>
+</html>

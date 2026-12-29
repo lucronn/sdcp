@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Four Afloat</title>
+<style>
+  body { margin: 0; background: #bfe6e2; }
+  canvas { display: block; user-select: none; }
+</style>
+<canvas width="640" height="400"></canvas>
+<script>
+"use strict";
+const canvas = document.querySelector("canvas");
+const ctx = canvas.getContext("2d");
+const navy = "#12324b";
+const ivory = "#fffbea";
+const coral = "#ec503e";
+const gold = "#ffcf32";
+const left = 138;
+const topEdge = 72;
+const pitch = 52;
+const rows = 6;
+const columns = 7;
+const board = Array.from({ length: columns }, () => []);
+let started = false;
+let progress = 0;
+let falling = null;
+let line = [];
+let result = "";
+
+// Ranks run from the bottom of each column upwards.
+function fourAt(column, rank, color) {
+  for (const [dx, dy] of [[1, 0], [0, 1], [1, 1], [1, -1]]) {
+    const cells = [[column, rank]];
+    for (const sign of [-1, 1]) {
+      let x = column + sign * dx;
+      let y = rank + sign * dy;
+      while (board[x]?.[y] === color) {
+        cells.push([x, y]);
+        x += sign * dx;
+        y += sign * dy;
+      }
+    }
+    if (cells.length >= 4) return cells;
+  }
+  return [];
+}
+
+function reply() {
+  const open = [3, 2, 4, 1, 5, 0, 6].filter(x => board[x].length < rows);
+  for (const color of [gold, coral]) {
+    const choice = open.find(x => fourAt(x, board[x].length, color).length > 0);
+    if (choice !== undefined) return choice;
+  }
+  return open.reduce((a, b) => board[a].length <= board[b].length ? a : b);
+}
+
+function settle(now) {
+  const { column, color } = falling;
+  const rank = board[column].length;
+  board[column].push(color);
+  falling = null;
+  if (color === coral) progress = Math.min(8, progress + 1);
+  line = fourAt(column, rank, color);
+  if (line.length) {
+    result = color === coral ? "You win!" : "Computer wins.";
+  } else if (board.every(stack => stack.length === rows)) {
+    result = "Draw.";
+  } else if (color === coral) {
+    falling = { column: reply(), color: gold, start: now + 160 };
+  }
+}
+
+window.addEventListener("keydown", event => {
+  if (!event.repeat && event.key === "Enter") started = true;
+});
+canvas.addEventListener("click", event => {
+  if (!started || falling || event.button !== 0) return;
+  const column = Math.floor((event.clientX - left) / pitch);
+  if (column < 0 || column >= columns) return;
+  if (event.clientY < topEdge || event.clientY >= topEdge + pitch * rows) return;
+  if (result) {
+    for (const stack of board) stack.length = 0;
+    line = [];
+    result = "";
+  }
+  if (board[column].length < rows) {
+    falling = { column, color: coral, start: performance.now() };
+  }
+});
+
+function label(text, x, y, size, align = "center") {
+  ctx.textAlign = align;
+  ctx.textBaseline = "middle";
+  ctx.font = 'bold ' + size + 'px "Barlow", sans-serif';
+  ctx.fillStyle = navy;
+  ctx.fillText(text, x, y);
+}
+
+function header() {
+  ctx.fillStyle = "#102232";
+  ctx.fillRect(0, 0, 640, 32);
+  ctx.font = 'bold 12px "Barlow", sans-serif';
+  ctx.textBaseline = "middle";
+  ctx.textAlign = "left";
+  ctx.fillStyle = ivory;
+  ctx.fillText("MATCH", 42, 17);
+  ctx.textAlign = "right";
+  ctx.fillText("YOUR DISCS   " + progress + " / 8", 622, 17);
+  ctx.fillStyle = started ? "#f5f5f5" : "#414650";
+  ctx.fillRect(16, 8, 16, 16);
+  for (let i = 0; i < 8; i++) {
+    ctx.fillStyle = i < progress ? "#f5f5f5" : "#414650";
+    ctx.fillRect(200 + i * 32, 8, 16, 16);
+  }
+}
+
+function circle(x, y, radius, color) {
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.arc(x, y, radius, 0, 2 * Math.PI);
+  ctx.fill();
+}
+
+function disc(x, y, color) {
+  circle(x, y, 21, navy);
+  circle(x, y, 19, color);
+  ctx.strokeStyle = "#ffffff70";
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.arc(x, y, 14, Math.PI, Math.PI * 1.65);
+  ctx.stroke();
+}
+
+function seascape() {
+  ctx.fillStyle = "#bfe6e2";
+  ctx.fillRect(0, 32, 640, 368);
+  for (let row = 0; row < 3; row++) {
+    const y = 310 + row * 36;
+    ctx.fillStyle = ["#82cec8", "#4eb4b2", "#299aa5"][row];
+    ctx.beginPath();
+    ctx.moveTo(-40, y);
+    for (let x = -40; x < 640; x += 80) {
+      ctx.quadraticCurveTo(x + 40, y - 34, x + 80, y);
+    }
+    ctx.lineTo(640, 400);
+    ctx.lineTo(0, 400);
+    ctx.fill();
+  }
+}
+
+function menu() {
+  for (let i = 0; i < 4; i++) disc(245 + 50 * i, 91, coral);
+  label("FOUR AFLOAT", 320, 158, 52);
+  label("Line up four discs before the computer does.", 320, 209, 19);
+  label("Default match   /   You go first", 320, 242, 16);
+  ctx.fillStyle = ivory;
+  ctx.fillRect(180, 291, 280, 52);
+  label("Press ENTER to start", 320, 318, 21);
+}
+
+function match(now) {
+  if (falling && now >= falling.start + 200) settle(now);
+  let message = "Your turn. Click a column.";
+  if (falling) message = falling.color === coral ? "Your disc" : "Computer's turn";
+  if (result) message = result + " Click a column to open a new match.";
+  label(message, 320, 50, 17);
+  disc(65, 200, coral);
+  label("YOU", 65, 242, 15);
+  disc(575, 200, gold);
+  label("COMPUTER", 575, 242, 15);
+  ctx.fillStyle = navy;
+  ctx.fillRect(left - 6, topEdge - 6, pitch * columns + 12, pitch * rows + 12);
+  for (let column = 0; column < columns; column++) {
+    const x = left + (column + 0.5) * pitch;
+    for (let rank = 0; rank < rows; rank++) {
+      const y = topEdge + (rows - rank - 0.5) * pitch;
+      circle(x, y, 21, ivory);
+      if (board[column][rank]) disc(x, y, board[column][rank]);
+      if (line.some(([c, r]) => c === column && r === rank)) circle(x, y, 6, navy);
+    }
+  }
+  if (falling && now >= falling.start) {
+    const x = left + (falling.column + 0.5) * pitch;
+    const distance = rows - board[falling.column].length - 1;
+    const t = (now - falling.start) / 200;
+    disc(x, topEdge + (0.5 + distance * t * t) * pitch, falling.color);
+  }
+}
+
+function draw() {
+  seascape();
+  if (started) match(performance.now());
+  else menu();
+  header();
+  requestAnimationFrame(draw);
+}
+draw();
+</script>
+</html>

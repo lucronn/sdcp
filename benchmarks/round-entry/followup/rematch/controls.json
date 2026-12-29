@@ -1,0 +1,624 @@
+{
+  "cases": {
+    "runner": {
+      "game": "runner",
+      "date": "2026-12-29",
+      "salt": "round-entry-20261229",
+      "seed": 495410105,
+      "seconds": 30,
+      "viewport": [
+        640,
+        400
+      ],
+      "registry": {
+        "title": "Pier Dash",
+        "description": "Run as far as possible along the pier without hitting a cargo crate. The runner moves forward automatically. A collision breaks the current distance streak, but the run continues.",
+        "controls": "Press Space to start the run. Tap Space to jump over each approaching crate.",
+        "genre": "runner",
+        "entry": "runner/index.html",
+        "published": false
+      },
+      "unit": "crate cleared with a distinct jump",
+      "html": "2e8b356300bc21559671de469d6c7bc21f61c5aee0781414f04a995311ca65eb",
+      "manifest": "9b26199dbbf9d7e459027c208cb43dc22d8f153c756b41b4a05e6f321d9f7aa9",
+      "proof": [
+        [
+          4,
+          "press_key",
+          {
+            "key": "Space",
+            "hold_ms": 100
+          }
+        ],
+        [
+          36,
+          "press_key",
+          {
+            "key": "Space",
+            "hold_ms": 100
+          }
+        ]
+      ],
+      "proof_agent": "16b4a90f55db92f448ec32db85c0c8361272f8cfee3390e6ff8fe99ca6f018eb",
+      "proof_book": "410889b673b7d752ffa1c23c703694d86e3ac5c80b071125eb185b3429790149",
+      "order": [
+        "ranked",
+        "reference",
+        "trial"
+      ]
+    },
+    "drag": {
+      "game": "drag",
+      "date": "2026-12-29",
+      "salt": "round-entry-20261229",
+      "seed": 364401480,
+      "seconds": 30,
+      "viewport": [
+        640,
+        400
+      ],
+      "registry": {
+        "title": "Drop Station",
+        "description": "Deliver the red ball to the blue square. Each time the center of the ball lands inside the square, a fresh pickup and destination appear. Make as many deliveries as possible.",
+        "controls": "Press Space to start. Hold the left mouse button on the red ball, drag it onto the blue square and release.",
+        "genre": "Mouse dexterity",
+        "entry": "drag/index.html",
+        "published": false
+      },
+      "unit": "completed drop",
+      "html": "50b68c5fcd2806ae1725e42e3537dbd16439e708a6842bb48d5316430369140c",
+      "manifest": "e4cd60d9f619f6e45d8dd3ca1f0f39969ec932eb7cdf40662b34ef3d21fe0971",
+      "proof": [
+        [
+          4,
+          "press_key",
+          {
+            "key": "Space",
+            "hold_ms": 100
+          }
+        ],
+        [
+          12,
+          "drag",
+          {
+            "x": 122,
+            "y": 241,
+            "x2": 493,
+            "y2": 182,
+            "hold_ms": 400
+          }
+        ]
+      ],
+      "proof_agent": "ce6b2e351310d78a145264d6e5fbe8318b228a0a8ed68c3bc0efdb4db01b3005",
+      "proof_book": "33359155d115d41259e8e407400136e60e5a73cae989ec433a0d96d630e37686",
+      "order": [
+        "ranked",
+        "trial",
+        "reference"
+      ]
+    },
+    "aim": {
+      "game": "aim",
+      "date": "2026-12-29",
+      "salt": "round-entry-20261229",
+      "seed": 3412014150,
+      "seconds": 30,
+      "viewport": [
+        640,
+        400
+      ],
+      "registry": {
+        "title": "Beacon Drift",
+        "description": "Pick off moving red targets in the shipping lanes. Avoid the green buoys, which block the next shot for a second. Score as many red hits as possible in 30 seconds.",
+        "controls": "Click the white play triangle to start the range. Aim the pointer at a moving red buoy and left-click to shoot.",
+        "genre": "Target shooting",
+        "entry": "aim/index.html",
+        "published": false
+      },
+      "unit": "Red targets hit, capped at eight",
+      "html": "31a757b5ec97b74d6a02e57f41c663fb6306f6d00c337aed35c56c92948bac79",
+      "manifest": "a2c72247073b58d0776b1f85a7c4fd32f14c421f9365aefa9e2ce097dd702223",
+      "proof": [
+        [
+          4,
+          "click",
+          {
+            "x": 320,
+            "y": 209
+          }
+        ],
+        [
+          12,
+          "click",
+          {
+            "x": 192,
+            "y": 115
+          }
+        ]
+      ],
+      "proof_agent": "7e7353445f48ae6719b6a95edd775f719c1faf6616f58b39fee2f71b1a39aee8",
+      "proof_book": "b091a5675e44d431b795573deaa8d11d25b494b8a51e429e54d27e2d1ac101fe",
+      "order": [
+        "reference",
+        "ranked",
+        "trial"
+      ]
+    },
+    "columns": {
+      "game": "columns",
+      "date": "2026-12-29",
+      "salt": "round-entry-20261229",
+      "seed": 3757472484,
+      "seconds": 30,
+      "viewport": [
+        640,
+        400
+      ],
+      "registry": {
+        "title": "Kiln Four",
+        "description": "Play the first gold disc against the red computer. The first side to connect four in a straight line horizontally, vertically or diagonally wins. Another board opens after a win or draw until the 30 seconds run out.",
+        "controls": "Keep the default settings. Press Enter to start. On each turn, click a column to drop a disc into the lowest empty row.",
+        "genre": "Four in a row",
+        "entry": "columns/index.html",
+        "published": false
+      },
+      "unit": "Settled gold discs across all boards, capped at eight",
+      "html": "d4c6cb6b8edbaacac7a99371f7ba952856cbeb262ef6688dc60a805eff2a91a9",
+      "manifest": "8b87612a81b257c6f99c212d3cdd8794b8ab3a6cb30abbe1ed443821f85c02dd",
+      "proof": [
+        [
+          4,
+          "press_key",
+          {
+            "key": "Enter",
+            "hold_ms": 100
+          }
+        ],
+        [
+          12,
+          "click",
+          {
+            "x": 320,
+            "y": 218
+          }
+        ]
+      ],
+      "proof_agent": "2d03809bdb5898fbfb3e0db6d4bac49d619ff5ce2af8ffee3572c36928471f5d",
+      "proof_book": "e9e87ce475f330df66ad614c27865ea6947c69d3b69c7197ed4b246b0bb8e6db",
+      "order": [
+        "reference",
+        "trial",
+        "ranked"
+      ]
+    },
+    "discs": {
+      "game": "discs",
+      "date": "2026-12-29",
+      "salt": "round-entry-20261229",
+      "seed": 2680872062,
+      "seconds": 30,
+      "viewport": [
+        640,
+        400
+      ],
+      "registry": {
+        "title": "Ink & Ivory",
+        "description": "Play black against the computer's white discs. Trap one or more white discs in a straight line between two black discs to flip them. Horizontal, vertical and diagonal lines all count. A side with no moves passes. When neither side can play, the majority wins.",
+        "controls": "Tap Space to begin the game. Click a legal empty cell to place a black disc. A dot marks each cell where a capture is possible.",
+        "genre": "Board strategy",
+        "entry": "discs/index.html",
+        "published": false
+      },
+      "unit": "legal black placement capturing at least one white disc",
+      "html": "0036381cd1476d634470f9504fcfe5be6cf7e83a415e65ce7b74eb0f93a91f51",
+      "manifest": "837a9ded4242fb4eb4ba7d46d546103e6445ae9fd387e9038649276be31cc2c1",
+      "proof": [
+        [
+          4,
+          "press_key",
+          {
+            "key": "Space",
+            "hold_ms": 100
+          }
+        ],
+        [
+          12,
+          "click",
+          {
+            "x": 174,
+            "y": 158
+          }
+        ]
+      ],
+      "proof_agent": "d4dd583bdc72fe5d479b51ea9dc63427b20dce21ce42708c900e8d4493b43ab6",
+      "proof_book": "f8d9f265c2eff5de1e0cf9c1d7dc5973b39e8989cb85f77c768b85e4f6752668",
+      "order": [
+        "trial",
+        "ranked",
+        "reference"
+      ]
+    },
+    "field": {
+      "game": "field",
+      "date": "2026-12-29",
+      "salt": "round-entry-20261229",
+      "seed": 4192913876,
+      "seconds": 30,
+      "viewport": [
+        640,
+        400
+      ],
+      "registry": {
+        "title": "Slate Hollow",
+        "description": "Uncover every safe square while avoiding hidden mines. Each number counts the mines in the eight surrounding squares, including diagonals. The first pick is safe. A mine costs two seconds of digging time.",
+        "controls": "Press Enter to start the survey. Left-click a covered square to reveal it.",
+        "genre": "minefield",
+        "entry": "field/index.html",
+        "published": false
+      },
+      "unit": "covered safe square revealed by a distinct left click",
+      "html": "5d747697ae2f8608817daba5535c4e3deb5017d53b2301cf7313de10efce926c",
+      "manifest": "d3431e4c754b22c96c6903c9f51b9813dcedfd04f9705f404aee45900bb9fe7f",
+      "proof": [
+        [
+          4,
+          "press_key",
+          {
+            "key": "Enter",
+            "hold_ms": 100
+          }
+        ],
+        [
+          12,
+          "click",
+          {
+            "x": 204,
+            "y": 236
+          }
+        ]
+      ],
+      "proof_agent": "f7b3e04502ebd21cd92e8e1b659d8a19de3ff55973e0ad8b6e573ca252897ead",
+      "proof_book": "42403c198279c42cfe6e3bc9d67e32f84a6d175c606c78799680f1aeee0cf58b",
+      "order": [
+        "trial",
+        "reference",
+        "ranked"
+      ]
+    }
+  },
+  "verified": [
+    "runner",
+    "drag",
+    "aim",
+    "columns",
+    "discs",
+    "field"
+  ],
+  "observations": {
+    "runner": {
+      "notebook": "410889b673b7d752ffa1c23c703694d86e3ac5c80b071125eb185b3429790149",
+      "agent": "16b4a90f55db92f448ec32db85c0c8361272f8cfee3390e6ff8fe99ca6f018eb",
+      "seed": 495410105,
+      "steps": 29,
+      "receipts": 28,
+      "pictures": 116,
+      "distinct": 109,
+      "calls": {
+        "press_key": 2,
+        "skip": 27
+      },
+      "active": 2,
+      "unit": "crate cleared with a distinct jump",
+      "first_action": 4,
+      "launch_request": 4,
+      "launch_receipt": 8,
+      "release_frame": 12,
+      "entry_frame": 8,
+      "entry_s": 0.4,
+      "first_point_frame": 57,
+      "first_point_s": 2.85,
+      "score": 1,
+      "events": [
+        {
+          "frame": 57,
+          "score": 1,
+          "request": 36,
+          "receipt": 40,
+          "effect": 40,
+          "tool": "press_key",
+          "params": {
+            "hold_ms": 100,
+            "key": "Space"
+          }
+        }
+      ],
+      "browser": "148.0.7778.96",
+      "ordered_requests": "3688a582712248dda6a850db4d38aae1bb6109ac95d87ec8dde16c3f5d0ff4a6",
+      "relay_ms": {
+        "median": 2.057,
+        "p95": 2.721,
+        "maximum": 3.636
+      },
+      "evidence": {
+        "practice.json": "b3e1e62cba094799cfc7f0a8f493b5a55eb4f8698ce0c7805d24d6ef4af04ff9",
+        "gga_run_details.json": "13728c080bdda84af00f8e10c2c28a3c5042bc0b359c1be39436e11328c0bd3b",
+        "submission.parquet": "eaa5fab177493093cf597085160cdc0cc02ec272aabc8ff54e93c0a63e301a48",
+        "turns.jsonl": "5e46505c5fcdeda817438c17f7124af51c850f9e959ac4776831575dc6dc8192",
+        "pictures.json": "c307e851114a7bd956368e67a81c4b463178ebb8723ef6fda02e451ef03be09c",
+        "camera-requests.jsonl": "0b1f82b5966f3d1509c94ca03a19d314e2cdcca587819ef7d86ec23d7b1c3139"
+      }
+    },
+    "drag": {
+      "notebook": "33359155d115d41259e8e407400136e60e5a73cae989ec433a0d96d630e37686",
+      "agent": "ce6b2e351310d78a145264d6e5fbe8318b228a0a8ed68c3bc0efdb4db01b3005",
+      "seed": 364401480,
+      "steps": 29,
+      "receipts": 28,
+      "pictures": 116,
+      "distinct": 22,
+      "calls": {
+        "press_key": 1,
+        "skip": 27,
+        "drag": 1
+      },
+      "active": 2,
+      "unit": "completed drop",
+      "first_action": 4,
+      "launch_request": 4,
+      "launch_receipt": 8,
+      "release_frame": 12,
+      "entry_frame": 9,
+      "entry_s": 0.45,
+      "first_point_frame": 43,
+      "first_point_s": 2.15,
+      "score": 1,
+      "events": [
+        {
+          "frame": 43,
+          "score": 1,
+          "request": 12,
+          "receipt": 16,
+          "effect": 43,
+          "tool": "drag",
+          "params": {
+            "y2": 182,
+            "y": 241,
+            "x": 122,
+            "hold_ms": 400,
+            "x2": 493
+          }
+        }
+      ],
+      "browser": "148.0.7778.96",
+      "ordered_requests": "1aa055e0ee2e804ef40f7f8a6dd6a88c0c20383082c56caa3b432c5e0147c458",
+      "relay_ms": {
+        "median": 2.277,
+        "p95": 3.019,
+        "maximum": 3.791
+      },
+      "evidence": {
+        "practice.json": "8181d95a647902ae697f7b73eeea191de2efd8a2d620538782d5db2b9f8af79e",
+        "gga_run_details.json": "124beade3c4898156db808b55491a213b7f4506ae5f61237eb5853d4a5986955",
+        "submission.parquet": "cd6d067bc8d421a2cfe41e2744a189bdebab0ea3fc3c0d73295b1bb1d9df63e2",
+        "turns.jsonl": "accb9c17eabc2504029a1890d870090e20b496504ab58a692c2e10f235c86477",
+        "pictures.json": "5580f9d70e79990b6ace34facfb507f304359e89eb1e742fcb720ccce31a8b8a",
+        "camera-requests.jsonl": "894b2b3d5c0ecc56d979ec20004722d5863a0a605e9110ac9496f09a842fc169"
+      }
+    },
+    "aim": {
+      "notebook": "b091a5675e44d431b795573deaa8d11d25b494b8a51e429e54d27e2d1ac101fe",
+      "agent": "7e7353445f48ae6719b6a95edd775f719c1faf6616f58b39fee2f71b1a39aee8",
+      "seed": 3412014150,
+      "steps": 29,
+      "receipts": 28,
+      "pictures": 116,
+      "distinct": 109,
+      "calls": {
+        "click": 2,
+        "skip": 27
+      },
+      "active": 2,
+      "unit": "Red targets hit, capped at eight",
+      "first_action": 4,
+      "launch_request": 4,
+      "launch_receipt": 8,
+      "release_frame": 12,
+      "entry_frame": 9,
+      "entry_s": 0.45,
+      "first_point_frame": 17,
+      "first_point_s": 0.85,
+      "score": 1,
+      "events": [
+        {
+          "frame": 17,
+          "score": 1,
+          "request": 12,
+          "receipt": 16,
+          "effect": 16,
+          "tool": "click",
+          "params": {
+            "x": 192,
+            "y": 115
+          }
+        }
+      ],
+      "browser": "148.0.7778.96",
+      "ordered_requests": "949b812367239a74e5b9b97da17fad55983496f13c8b8bd9c7c67df58e431813",
+      "relay_ms": {
+        "median": 2.111,
+        "p95": 2.572,
+        "maximum": 3.528
+      },
+      "evidence": {
+        "practice.json": "ab02191cf0d6541c924523a52c18a61ce3eeeb499fac8b066bc209e9d20a71db",
+        "gga_run_details.json": "2cf58716e32c6ced673474987d845d13a9c722bb05f786213155151be9a6fe49",
+        "submission.parquet": "45eddc704fa8368e28b3e84b6f0860401aa403f3d0db1d0a3a7efd9e17dbb119",
+        "turns.jsonl": "938722e49c187432000a4ed8a257f56010f99c15aa775ddf3006c4cb59d8b175",
+        "pictures.json": "d0adc09be51aee285fe35a11e4b4e2ed939370b4027b87c88e36161b917d1b1a",
+        "camera-requests.jsonl": "c4ad5a147724e80445b66918384b3e861c788e490d8f4be55d46af4ac8e5a2b0"
+      }
+    },
+    "columns": {
+      "notebook": "e9e87ce475f330df66ad614c27865ea6947c69d3b69c7197ed4b246b0bb8e6db",
+      "agent": "2d03809bdb5898fbfb3e0db6d4bac49d619ff5ce2af8ffee3572c36928471f5d",
+      "seed": 3757472484,
+      "steps": 29,
+      "receipts": 28,
+      "pictures": 116,
+      "distinct": 19,
+      "calls": {
+        "press_key": 1,
+        "skip": 27,
+        "click": 1
+      },
+      "active": 2,
+      "unit": "Settled gold discs across all boards, capped at eight",
+      "first_action": 4,
+      "launch_request": 4,
+      "launch_receipt": 8,
+      "release_frame": 12,
+      "entry_frame": 9,
+      "entry_s": 0.45,
+      "first_point_frame": 22,
+      "first_point_s": 1.1,
+      "score": 1,
+      "events": [
+        {
+          "frame": 22,
+          "score": 1,
+          "request": 12,
+          "receipt": 16,
+          "effect": 16,
+          "tool": "click",
+          "params": {
+            "x": 320,
+            "y": 218
+          }
+        }
+      ],
+      "browser": "148.0.7778.96",
+      "ordered_requests": "499d3c2640d9b82d63ee1640fc5f74ccbe1c51d7cd9f451aa54959c6416aa053",
+      "relay_ms": {
+        "median": 2.196,
+        "p95": 2.725,
+        "maximum": 3.176
+      },
+      "evidence": {
+        "practice.json": "687899abe719625fb3e4cff1013dc4441f781a9e83141ad6b8a71ebbebef4a2c",
+        "gga_run_details.json": "ba599637f7c47ac6f0750a2e84539475437fa1f0b92c030b2878a6ae1c4ea882",
+        "submission.parquet": "2657ee3510d1f2c203c3413e11b894d7bb393142fcb46d0d376cdd85f9ca1dc6",
+        "turns.jsonl": "7aa06d57b8ec7916898478bb7a224041df1e8a93d11b47d907371cea2816e8f4",
+        "pictures.json": "37341baf2f080066eba8177b665e19c06b2740479ad3cc1a9491049f7f60bafc",
+        "camera-requests.jsonl": "d98ba70028cd9b5eb3082d3656470f576fc9951044884ac695c5a082f8e50763"
+      }
+    },
+    "discs": {
+      "notebook": "f8d9f265c2eff5de1e0cf9c1d7dc5973b39e8989cb85f77c768b85e4f6752668",
+      "agent": "d4dd583bdc72fe5d479b51ea9dc63427b20dce21ce42708c900e8d4493b43ab6",
+      "seed": 2680872062,
+      "steps": 29,
+      "receipts": 28,
+      "pictures": 116,
+      "distinct": 3,
+      "calls": {
+        "press_key": 1,
+        "skip": 27,
+        "click": 1
+      },
+      "active": 2,
+      "unit": "legal black placement capturing at least one white disc",
+      "first_action": 4,
+      "launch_request": 4,
+      "launch_receipt": 8,
+      "release_frame": 12,
+      "entry_frame": 8,
+      "entry_s": 0.4,
+      "first_point_frame": 18,
+      "first_point_s": 0.9,
+      "score": 1,
+      "events": [
+        {
+          "frame": 18,
+          "score": 1,
+          "request": 12,
+          "receipt": 16,
+          "effect": 16,
+          "tool": "click",
+          "params": {
+            "y": 158,
+            "x": 174
+          }
+        }
+      ],
+      "browser": "148.0.7778.96",
+      "ordered_requests": "653e69004e222016b44637299d8dda2dd40145137583a9ad6afab577db1cadfe",
+      "relay_ms": {
+        "median": 1.924,
+        "p95": 2.67,
+        "maximum": 2.818
+      },
+      "evidence": {
+        "practice.json": "fcf125c8ecfa8ef96218d5a69e201c982f99e356058fc732684a6bee4230d77d",
+        "gga_run_details.json": "34bc000e677cc9c41467c5e0961438f9d53002d4c57e73cf3288de5251393380",
+        "submission.parquet": "bf768cdfc5fef58f7ae3ee870a130fe91a516d4f8d9490a932708519e2527e8d",
+        "turns.jsonl": "c3a299e14d81896f276d7a576e58d2ad4cf878e5ddc318ef5f2db653cc11e821",
+        "pictures.json": "24cba0be3e94d8376809dc57a26f6221d4f7c84d890a8426d73de5c2303dc7a6",
+        "camera-requests.jsonl": "b181aa2586303e9ddea9ad46b788a0ad56211bbbc495ac4213aa04bcf07d5158"
+      }
+    },
+    "field": {
+      "notebook": "42403c198279c42cfe6e3bc9d67e32f84a6d175c606c78799680f1aeee0cf58b",
+      "agent": "f7b3e04502ebd21cd92e8e1b659d8a19de3ff55973e0ad8b6e573ca252897ead",
+      "seed": 4192913876,
+      "steps": 29,
+      "receipts": 28,
+      "pictures": 116,
+      "distinct": 3,
+      "calls": {
+        "press_key": 1,
+        "skip": 27,
+        "click": 1
+      },
+      "active": 2,
+      "unit": "covered safe square revealed by a distinct left click",
+      "first_action": 4,
+      "launch_request": 4,
+      "launch_receipt": 8,
+      "release_frame": 12,
+      "entry_frame": 8,
+      "entry_s": 0.4,
+      "first_point_frame": 18,
+      "first_point_s": 0.9,
+      "score": 1,
+      "events": [
+        {
+          "frame": 18,
+          "score": 1,
+          "request": 12,
+          "receipt": 16,
+          "effect": 16,
+          "tool": "click",
+          "params": {
+            "x": 204,
+            "y": 236
+          }
+        }
+      ],
+      "browser": "148.0.7778.96",
+      "ordered_requests": "672a53a161a6d0d008853769d37572d55ad758f9ebfa5ed43f5cd3f117acbdac",
+      "relay_ms": {
+        "median": 1.894,
+        "p95": 2.596,
+        "maximum": 3.181
+      },
+      "evidence": {
+        "practice.json": "29e944c47881b30c1b40dce5ce5a96f89e8a2a13891ac5c2155d5615387176eb",
+        "gga_run_details.json": "ae78e4c647e5f29a3870b69342806f96570c212a22c0dbeb067e40ae2b9bde04",
+        "submission.parquet": "2dbb57aef99e3cf67853f9dd820dbca47fdacc834fbd5b0b3d7e9f98e08c163d",
+        "turns.jsonl": "229ebb8a75a32f9d85a0a5597646bfb2c0d259c3b014560cd06bd17269e6cc97",
+        "pictures.json": "08479f5c232ca4656f789d891974a9b2e87be9c22df0a5e4d2524f2a936bc1e1",
+        "camera-requests.jsonl": "3b39cc498f9d612b76b67aadad1a603a9bef894f51edb123d8757870adfa6bb1"
+      }
+    }
+  }
+}

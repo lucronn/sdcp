@@ -1,0 +1,156 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Shale Survey</title>
+<style>
+  html, body { margin: 0; overflow: hidden; background: #181e28; }
+  canvas { display: block; }
+</style>
+<canvas width="640" height="400"></canvas>
+<script>
+"use strict";
+const canvas = document.querySelector("canvas");
+const ctx = canvas.getContext("2d");
+const left = 168;
+const topEdge = 64;
+const size = 38;
+const mines = new Set([2, 10, 22, 25, 30, 35, 43, 49, 53, 61]);
+const revealed = new Set();
+let started = false;
+let result = "";
+let startTime;
+let remaining = 30;
+
+function box(x, y, w, h, color) {
+  ctx.fillStyle = color;
+  ctx.fillRect(x, y, w, h);
+}
+
+function label(text, x, y, size, color = "#f9e6c1") {
+  ctx.textAlign = "center";
+  ctx.font = "bold " + size + "px monospace";
+  ctx.fillStyle = color;
+  ctx.fillText(text, x, y);
+}
+
+function strata() {
+  box(0, 32, 640, 368, "#27303a");
+  const layers = ["#343741", "#544043", "#774c40", "#b76f45", "#734338", "#432f34", "#271f2b"];
+  layers.forEach((color, i) => {
+    ctx.beginPath();
+    ctx.moveTo(0, 400);
+    for (let x = 0; x <= 640; x += 16) {
+      const fold = 38 * Math.cos(x / 66 + i / 5) + 8 * Math.sin(x / 22);
+      ctx.lineTo(x, 112 + i * 38 + fold - x / 14);
+    }
+    ctx.lineTo(640, 400);
+    ctx.fillStyle = color;
+    ctx.fill();
+  });
+  for (let y = 52; y < 390; y += 8) {
+    const width = y % 40 === 12 ? 15 : 7;
+    box(0, y, width, 1, "#fed3a695");
+    box(640 - width, y, width, 1, "#fed3a695");
+  }
+}
+
+function panel() {
+  box(0, 0, 640, 32, "#181e28");
+  label("SHALE SURVEY", 106, 21, 14);
+  label(remaining + " s", 582, 22, 17);
+  const lamp = (x, on) => box(x - 8, 8, 16, 16, on ? "#f5f5f5" : "#414650");
+  lamp(24, started);
+  for (let i = 0; i < 8; i++) lamp(208 + 32 * i, revealed.size > i);
+}
+
+function menu() {
+  strata();
+  box(88, 72, 464, 272, "#181e28");
+  box(88, 72, 464, 4, "#f5b56e");
+  label("SHALE SURVEY", 320, 138, 42);
+  label("8 by 8 grid   /   10 mines", 320, 173, 17, "#eca674");
+  label("Open every safe square.", 320, 218, 17);
+  label("Count mines in all eight directions.", 320, 243, 17);
+  box(175, 273, 290, 44, "#f5b56e");
+  label("Press ENTER to start", 320, 302, 20, "#181e28");
+  panel();
+}
+
+function adjacentMines(col, row) {
+  let count = 0;
+  for (let y = Math.max(0, row - 1); y <= Math.min(7, row + 1); y++) {
+    for (let x = Math.max(0, col - 1); x <= Math.min(7, col + 1); x++) {
+      if (mines.has(8 * y + x)) count++;
+    }
+  }
+  return count;
+}
+
+function board() {
+  strata();
+  box(160, 32, 320, 368, "#181e28");
+  label("10 MINES", 232, 54, 15, "#f5b56e");
+  label(revealed.size + " / 54 SAFE", 398, 54, 15);
+  for (let index = 0; index < 64; index++) {
+    const col = index % 8;
+    const row = Math.floor(index / 8);
+    const x = left + col * size;
+    const y = topEdge + row * size;
+    if (revealed.has(index)) {
+      box(x + 1, y + 1, 36, 36, "#f4e4c3");
+      const count = adjacentMines(col, row);
+      label(count, x + 19, y + 27, 23, count ? "#263a50" : "#927f6a");
+    } else if (result && mines.has(index)) {
+      box(x + 1, y + 1, 36, 36, "#c94632");
+      label("*", x + 19, y + 31, 32);
+    } else {
+      box(x + 1, y + 1, 36, 36, "#344a5a");
+      box(x + 1, y + 1, 34, 33, "#94aeb4");
+      box(x + 4, y + 4, 31, 30, "#587a8c");
+    }
+  }
+  label(result || "Left-click to reveal", 320, 390, 16);
+  panel();
+}
+
+function tick(now) {
+  if (result) return;
+  const seconds = Math.max(0, (now - startTime) / 1000);
+  const next = Math.max(0, 30 - Math.floor(seconds));
+  if (next !== remaining) {
+    remaining = next;
+    if (remaining === 0) result = "Time up";
+    board();
+  }
+  if (!result) requestAnimationFrame(tick);
+}
+
+window.addEventListener("keydown", event => {
+  if (event.key !== "Enter" || event.repeat || started) return;
+  started = true;
+  startTime = performance.now();
+  board();
+  requestAnimationFrame(tick);
+});
+
+canvas.addEventListener("click", event => {
+  if (event.button !== 0 || !started || result) return;
+  const col = Math.floor((event.offsetX - left) / size);
+  const row = Math.floor((event.offsetY - topEdge) / size);
+  if (col < 0 || col > 7 || row < 0 || row > 7) return;
+  const index = 8 * row + col;
+  if (revealed.has(index)) return;
+  if (!revealed.size && mines.has(index)) {
+    // The northwest corner is initially empty and can absorb a first-click mine.
+    mines.delete(index);
+    mines.add(0);
+  }
+  if (mines.has(index)) {
+    result = "Mine struck";
+  } else {
+    revealed.add(index);
+    if (revealed.size === 64 - mines.size) result = "Survey complete";
+  }
+  board();
+});
+menu();
+</script>

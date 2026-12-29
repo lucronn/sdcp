@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Last Car West</title>
+<style>
+  body { margin: 0; }
+  canvas { display: block; }
+</style>
+<canvas width="640" height="400" aria-label="Last Car West"></canvas>
+<script>
+  const ctx = document.querySelector('canvas').getContext('2d');
+  const roof = 300;
+  const runnerX = 108;
+  const runnerRadius = 14;
+  const boxWidth = 32;
+  const boxHeight = 38;
+  const speed = 164;
+  const jumpDuration = 1.24;
+  const gaps = [431, 382, 476, 398, 442];
+  let startedAt = null;
+  let elapsed = 0;
+  let jumpAt = -Infinity;
+  let recoverAt = 0;
+  let distance = 0;
+  let boxX = 415;
+  let split = false;
+  let passed = 0;
+  let cleared = 0;
+
+  function rect(x, y, w, h, color) {
+    ctx.fillStyle = color;
+    ctx.fillRect(Math.round(x), Math.round(y), w, h);
+  }
+
+  function label(text, x, y, size, color, align = 'left') {
+    ctx.font = 'bold ' + size + 'px sans-serif';
+    ctx.fillStyle = color;
+    ctx.textAlign = align;
+    ctx.fillText(text, x, y);
+  }
+
+  function meter() {
+    rect(0, 0, 640, 32, '#161b2c');
+    for (let i = 0; i < 8; i++) {
+      rect(200 + i * 32, 8, 16, 16, i < cleared ? '#f5f5f5' : '#414650');
+    }
+    rect(16, 8, 16, 16, startedAt === null ? '#414650' : '#f5f5f5');
+  }
+
+  function scenery() {
+    const sky = ctx.createLinearGradient(0, 32, 0, roof);
+    sky.addColorStop(0, '#7974b2');
+    sky.addColorStop(0.54, '#ff9473');
+    sky.addColorStop(1, '#ffd28b');
+    rect(0, 32, 640, roof, sky);
+    ctx.fillStyle = '#fff1b3';
+    ctx.beginPath();
+    ctx.arc(493, 153, 56, 0, Math.PI * 2);
+    ctx.fill();
+    for (let i = 0; i < 5; i++) {
+      const x = ((i * 164 + 806 - distance * 0.06) % 820) - 140;
+      const y = 78 + (i * 31) % 85;
+      rect(x, y, 124, 3, '#ffce9a');
+      rect(x + 50, y - 6, 58, 6, '#ffce9a');
+    }
+    for (let x = -Math.round(distance * 0.1 % 300); x < 640; x += 300) {
+      ctx.fillStyle = '#9c6480';
+      ctx.beginPath();
+      ctx.moveTo(x, 250);
+      ctx.lineTo(x + 98, 169);
+      ctx.lineTo(x + 163, 211);
+      ctx.lineTo(x + 205, 184);
+      ctx.lineTo(x + 300, 250);
+      ctx.lineTo(x + 300, roof);
+      ctx.lineTo(x, roof);
+      ctx.fill();
+    }
+    rect(0, 254, 640, 46, '#69517a');
+    for (let x = -Math.round(distance * 0.28 % 164); x < 640; x += 164) {
+      rect(x, 230, 42, 26, '#69517a');
+      rect(x + 5, 216, 8, 16, '#69517a');
+      rect(x + 56, 241, 74, 14, '#69517a');
+    }
+    rect(0, roof, 640, 100, '#22223e');
+    rect(0, roof, 640, 5, '#f8be72');
+    rect(0, roof + 6, 640, 10, '#a34850');
+    for (let x = -Math.round(distance % 112); x < 640; x += 112) {
+      rect(x, 326, 106, 74, '#633954');
+      rect(x + 12, 336, 82, 64, '#282941');
+      rect(x + 18, 342, 70, 58, '#ff9b59');
+      rect(x + 18, 344, 70, 12, '#ffd787');
+      rect(x + 50, 342, 6, 58, '#282941');
+    }
+  }
+
+  function freight(x) {
+    const y = roof - boxHeight;
+    rect(x, y, boxWidth, boxHeight, '#271e38');
+    rect(x + 3, y + 3, 26, 32, '#ffb52f');
+    rect(x + 6, y + 7, 20, 24, '#a33f2e');
+    for (let i = 0; i < 9; i++) {
+      rect(x + 5 + i * 2, y + 6 + i * 3, 6, 4, '#ffb52f');
+      rect(x + 21 - i * 2, y + 6 + i * 3, 6, 4, '#ffb52f');
+    }
+  }
+
+  function height() {
+    const phase = (elapsed - jumpAt) / jumpDuration;
+    return phase < 1 ? 4 * 106 * phase * (1 - phase) : 0;
+  }
+
+  function courier() {
+    const x = runnerX;
+    const y = roof - Math.round(height());
+    const ink = '#151b30';
+    if (elapsed < recoverAt) {
+      rect(x - 19, y - 16, 38, 16, ink);
+      rect(x + 7, y - 24, 16, 12, '#ffc391');
+      rect(x - 14, y - 19, 20, 15, '#14d0c3');
+      return;
+    }
+    const stride = height() > 0 ? 8 : Math.round(5 * Math.sin(distance * 0.12));
+    rect(x - 8 - stride, y - 16, 8, 16, ink);
+    rect(x + stride, y - 16, 10, 16, ink);
+    rect(x - 10, y - 35, 21, 23, ink);
+    rect(x - 6, y - 32, 14, 15, '#14d0c3');
+    rect(x - 15, y - 30, 8, 13, '#bf443d');
+    rect(x + 8, y - 28, 11, 7, ink);
+    rect(x - 6, y - 51, 21, 19, ink);
+    rect(x, y - 45, 15, 9, '#ffc391');
+    rect(x + 8, y - 45, 4, 5, ink);
+    rect(x - 4, y - 55, 16, 6, '#ffce46');
+    rect(x - 7, y - 51, 27, 5, '#ffce46');
+    rect(x - 26, y - 37, 37, 5, '#cf303c');
+    rect(x - 34, y - 41, 16, 5, '#cf303c');
+  }
+
+  function draw() {
+    scenery();
+    if (!split) freight(boxX);
+    if (boxX + gaps[passed % gaps.length] < 640) {
+      freight(boxX + gaps[passed % gaps.length]);
+    }
+    courier();
+    meter();
+    if (startedAt === null || elapsed === 30) {
+      const opening = startedAt === null;
+      rect(80, 83, 480, 130, '#191c35');
+      rect(80, 83, 480, 5, '#ffce46');
+      label(opening ? 'LAST CAR WEST' : 'END OF THE LINE', 320, 134, 34, '#ffe7b7', 'center');
+      const message = opening ? 'Press SPACE to start' : Math.floor(distance / 10) + ' m travelled';
+      label(message, 320, 170, 21, '#65e6d5', 'center');
+      const caption = opening ? 'Jump the boxes with SPACE' : cleared + ' boxes cleared';
+      label(caption, 320, 196, 15, '#fff3e1', 'center');
+    } else {
+      label(Math.floor(distance / 10) + ' m', 48, 22, 16, '#ffe7b7');
+      label(Math.ceil(30 - elapsed) + ' s', 620, 22, 16, '#ffe7b7', 'right');
+    }
+  }
+
+  function advance(now) {
+    if (startedAt === null || elapsed >= 30) return;
+    const previous = elapsed;
+    elapsed = Math.min(30, (now - startedAt) / 1000);
+    const travel = speed * Math.max(0, elapsed - Math.max(previous, recoverAt));
+    distance += travel;
+    boxX -= travel;
+    if (boxX < runnerX + runnerRadius && boxX + boxWidth >= runnerX - runnerRadius) {
+      if (!split && height() < boxHeight) {
+        split = true;
+        recoverAt = elapsed + 0.8;
+        jumpAt = -Infinity;
+      }
+    }
+    if (boxX + boxWidth < runnerX - runnerRadius) {
+      if (!split && height() > 0) cleared++;
+      boxX += gaps[passed % gaps.length];
+      passed++;
+      split = false;
+    }
+  }
+
+  document.addEventListener('keydown', event => {
+    if (event.code !== 'Space' || event.repeat) return;
+    event.preventDefault();
+    if (startedAt === null) {
+      startedAt = performance.now();
+    } else if (elapsed >= recoverAt && elapsed < 30 && height() === 0) {
+      jumpAt = elapsed;
+    }
+  });
+
+  function frame() {
+    advance(performance.now());
+    draw();
+    requestAnimationFrame(frame);
+  }
+  frame();
+</script>
+</html>
