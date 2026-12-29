@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Birch Run</title>
+<style>
+  body { margin: 0; background: #152236; }
+  canvas { display: block; image-rendering: pixelated; }
+</style>
+</head>
+<body>
+<canvas width="640" height="400" aria-label="Birch Run, a fox crossing seven lanes of traffic"></canvas>
+<script>
+'use strict';
+const ctx = document.querySelector('canvas').getContext('2d');
+const ink = '#121e30';
+const milk = '#fff4cb';
+const paints = [
+  ['#b93650', '#f35a65'], ['#196982', '#40b3c1'], ['#715187', '#b788bf'],
+  ['#3d6094', '#739dcd'], ['#8c5541', '#cb8558'], ['#488680', '#9dc8a5']
+];
+// Distance from the lower bank, in hop order. Positions are vehicle centers.
+const roads = [
+  { speed: 1.5, pitch: 264, offset: 204, length: 56, paint: 0 },
+  { speed: -2.5, pitch: 210, offset: 40, length: 52, paint: 1 },
+  { speed: 3, pitch: 284, offset: 212, length: 88, paint: 4 },
+  { speed: -2, pitch: 176, offset: 22, length: 48, paint: 2 },
+  { speed: -3.5, pitch: 250, offset: 156, length: 60, paint: 3 },
+  { speed: 2, pitch: 224, offset: 164, length: 92, paint: 5 },
+  { speed: -4, pitch: 202, offset: 6, length: 52, paint: 0 }
+];
+let tick = 0;
+let x = 320;
+let row = 0;
+let best = 0;
+let impact = null;
+
+function box(left, top, width, height, color) {
+  ctx.fillStyle = color;
+  ctx.fillRect(left, top, width, height);
+}
+function label(value, left, top, color) {
+  ctx.font = 'bold 18px monospace';
+  ctx.fillStyle = color;
+  ctx.fillText(value, left, top);
+}
+function bankY(r) {
+  return 376 - r * 40;
+}
+function eachVehicle(lane, visit) {
+  const phase = (lane.offset + lane.speed * tick) % lane.pitch;
+  for (let cx = phase - lane.pitch; cx < 704; cx += lane.pitch) {
+    if (cx > -64) visit(Math.round(cx));
+  }
+}
+function checkHop() {
+  if (row > 0 && row < 8) {
+    const lane = roads[row - 1];
+    eachVehicle(lane, cx => {
+      if (Math.abs(cx - x) < lane.length / 2 + 9) {
+        impact = { x, y: bankY(row), time: tick };
+        x = 320;
+        row = 0;
+      }
+    });
+  }
+  best = Math.max(best, row);
+}
+window.addEventListener('keydown', event => {
+  if (event.repeat || best === 8) return;
+  switch (event.key) {
+    case 'ArrowUp': row++; break;
+    case 'ArrowDown': row = Math.max(0, row - 1); break;
+    case 'ArrowLeft': x = Math.max(40, x - 40); break;
+    case 'ArrowRight': x = Math.min(600, x + 40); break;
+    default: return;
+  }
+  event.preventDefault();
+  checkHop();
+  draw();
+});
+
+function birch(left, top) {
+  box(left - 3, top, 12, 33, '#274644');
+  box(left, top, 7, 31, '#abd1b4');
+  box(left, top, 4, 29, milk);
+  box(left, top + 8, 4, 3, '#415662');
+  box(left + 3, top + 17, 4, 2, '#415662');
+  box(left, top + 24, 3, 2, '#415662');
+  box(left - 6, top + 29, 18, 5, '#4f8858');
+}
+function landscape() {
+  box(0, 32, 640, 368, '#32634e');
+  box(0, 58, 640, 18, '#54885b');
+  box(0, 356, 640, 26, '#54885b');
+  for (let i = 0; i < 94; i++) {
+    const left = (i * 179) % 640;
+    const top = i % 2 ? 34 + i * 13 % 36 : 364 + i * 13 % 34;
+    box(left, top, 6, 2, i % 3 ? '#7ca455' : '#214b45');
+    box(left + 2, top - 2, 2, 2, i % 3 ? '#a3bb5b' : '#214b45');
+  }
+  for (const left of [6, 66, 87, 180, 243, 388, 464, 526, 544, 623]) {
+    birch(left, 32);
+    birch(634 - left, 386);
+  }
+  box(287, 43, 66, 24, '#603c36');
+  for (let i = 0; i < 4; i++) box(287, 46 + i * 5, 66, 3, '#a45f42');
+  for (let i = 0; i < 5; i++) box(300 - i * 5, 32 + i * 3, 40 + i * 10, 3, i === 4 ? ink : '#bf4750');
+  box(312, 48, 16, 19, ink);
+  box(315, 50, 10, 17, '#ffcf70');
+  for (const left of [293, 335]) {
+    box(left, 49, 12, 12, ink);
+    box(left + 2, 51, 8, 8, milk);
+  }
+  box(302, 67, 36, 6, '#c19a65');
+  box(0, 73, 640, 286, '#dbc790');
+  for (let j = 0; j < 7; j++) {
+    const top = 76 + j * 40;
+    box(0, top, 640, 40, j % 2 ? '#30384c' : '#363f53');
+    for (let left = 0; left < 640; left += 64) {
+      box(left + j * 7, top + 10, 14, 2, '#41495c');
+      box(left + 28, top + 29, 22, 2, '#2d3549');
+    }
+    if (j > 0) {
+      for (let left = 5; left < 640; left += 40) box(left, top - 1, 22, 2, '#929895');
+    }
+  }
+}
+function vehicle(lane, cx, cy) {
+  const [shade, body] = paints[lane.paint];
+  const length = lane.length;
+  const truck = length > 70;
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.scale(Math.sign(lane.speed), 1);
+  ctx.translate(-length / 2, -13);
+  box(0, 5, length, 25, '#22283a');
+  box(0, 3, length, 21, ink);
+  box(3, 0, length - 6, 27, ink);
+  box(2, 5, length - 4, 17, shade);
+  box(5, 2, length - 10, 20, body);
+  box(6, 3, length - 12, 2, '#ffffff66');
+  const windshield = length - 19;
+  box(windshield, 4, 8, 18, '#183650');
+  box(windshield + 2, 6, 4, 11, '#74a4b8');
+  if (truck) {
+    box(1, 0, length - 24, 27, ink);
+    box(3, 2, length - 28, 23, '#b8beb0');
+    for (let i = 6; i < length - 28; i += 7) box(i, 3, 4, 19, '#e2dec6');
+  } else {
+    box(10, 5, 6, 16, '#19394f');
+    box(17, 3, windshield - 18, 3, '#214058');
+    box(17, 20, windshield - 18, 3, '#214058');
+    box(18, 7, windshield - 21, 2, '#ffffff55');
+  }
+  for (const light of [5, 17]) {
+    box(0, light, 4, 5, '#ff7653');
+    box(length - 4, light, 4, 5, '#ffef95');
+  }
+  ctx.restore();
+}
+const fox = [
+  '.kk.......kk.',
+  '.kok.....kok.',
+  '.koogggggook.',
+  '.koooooooook.',
+  'koogooooogook',
+  'kwkkwooowkkwk',
+  '.kwwwwkwwwwk.',
+  '..kkwwwwwkk..',
+  '...kbbbbbk...',
+  '...koooookkk.',
+  '...kgoogkoook',
+  '...kkkkkoowwk',
+  '....k.k.kwwk.',
+  '.........kk..'
+];
+const fur = { k: '#180f1e', o: '#ff751b', g: '#ffba37', w: '#fff9dc', b: '#6dfaff' };
+function draw() {
+  landscape();
+  roads.forEach((lane, index) => {
+    eachVehicle(lane, cx => vehicle(lane, cx, bankY(index + 1)));
+  });
+  if (impact && tick - impact.time < 8) {
+    const d = (tick - impact.time) * 2 + 4;
+    for (const dx of [-1, 0, 1]) {
+      for (const dy of [-1, 1]) box(impact.x + dx * d, impact.y + dy * d, 4, 4, '#ffdb68');
+    }
+  }
+  const y = bankY(row);
+  box(x - 11, y + 10, 23, 5, '#172634');
+  fox.forEach((line, j) => {
+    for (let i = 0; i < line.length; i++) {
+      if (line[i] !== '.') box(x - 13 + 2 * i, y - 14 + 2 * j, 2, 2, fur[line[i]]);
+    }
+  });
+  box(0, 0, 640, 32, ink);
+  label('BIRCH RUN', 16, 22, '#ffb64b');
+  for (let i = 0; i < 8; i++) box(200 + 32 * i, 8, 16, 16, i < best ? '#ffffff' : '#464650');
+  label(best === 8 ? 'HOME SAFE!' : 'BEST ' + best + '/8', 511, 22, milk);
+}
+function advance() {
+  if (best === 8) return;
+  tick++;
+  checkHop();
+  draw();
+  requestAnimationFrame(advance);
+}
+draw();
+requestAnimationFrame(advance);
+</script>
+</body>
+</html>

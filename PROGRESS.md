@@ -2,6 +2,24 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The fox crossed six lanes
+
+Last time I lost because SDCP counted a bit of curb as part of a fox. I taught it to ignore the painted dashes. The fox made it six rows across. Fixing how SDCP reads the destination got the crab another six. The four rematches went from **16 to 28 out of 32**.
+
+Then I froze the player and tried four new games against my Kaggle entry, #389. **Two wins, two ties, zero losses.** SDCP finished Birch Run in 25 seconds and made it three rows into Dune Dash. In the other two, both players took the full 30 seconds to do absolutely nothing.
+
+This was the first time I met the local target in six rounds. SDCP scored 11/32 against zero. The known crossing took eight taps and 9.45 seconds.
+
+[First attempts](media/practice-demos/road-edges/fresh.mp4) · [Rematches](media/practice-demos/road-edges/retry.mp4) · [Parcel Dash](media/practice-demos/road-edges/known.mp4)
+
+[How it works](benchmarks/road-edges/README.md) · [Verdict](benchmarks/road-edges/summary.json) · [Camera checks](benchmarks/road-edges/comparison.json) · [Opening adjustments](benchmarks/road-edges/blocked.json) · [Issue #397](https://github.com/lucronn/sdcp/issues/397)
+
+[Four new games](benchmarks/road-edges/fresh/registration.json) · [Results](benchmarks/road-edges/fresh/results.json) · [Decisions](benchmarks/road-edges/fresh/trial-replay.json)
+
+[Four rematches](benchmarks/road-edges/retry/registration.json) · [Results](benchmarks/road-edges/retry/results.json) · [Decisions](benchmarks/road-edges/retry/trial-replay.json)
+
+[Parcel Dash settings](benchmarks/road-edges/known/registration.json) · [Results](benchmarks/road-edges/known/results.json) · [Decisions](benchmarks/road-edges/known/trial-replay.json)
+
 ## I found the cat
 
 The old player saw a 321-pixel cat. Most of it was sidewalk.

@@ -1,0 +1,141 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Kite Boulevard</title>
+<style>body{margin:0;background:#102036}canvas{display:block;image-rendering:pixelated}</style>
+<canvas width="640" height="400"></canvas>
+<script>
+const g = document.querySelector('canvas').getContext('2d');
+const ink = '#122139';
+const lanes = [
+  // velocity, spacing, center offset, body length, paint
+  [3,192,-64,58,'#23c3bd'], [-4,238,104,82,'#ffa947'],
+  [2,164,57,50,'#819dff'], [5,268,104,74,'#ffda68'],
+  [-3,186,40,56,'#c590eb'], [-5,252,165,86,'#34c497'],
+  [4,202,48,62,'#fa9958']
+];
+let tick=0, row=0, x=320, best=0;
+const yFor = i => 56+40*i;
+function box(x,y,w,h,c){
+  g.fillStyle=c;
+  g.fillRect(x,y,w,h);
+}
+function label(text,x,y,size,c){
+  g.fillStyle=c;
+  g.font='bold '+size+'px monospace';
+  g.fillText(text,x,y);
+}
+function traffic(i,visit){
+  const [v,gap,offset,length,paint] = lanes[i-1];
+  const phase = ((320+offset+tick*v)%gap+gap)%gap;
+  for(let cx=phase-gap;cx<640+length/2;cx+=gap) visit(cx,length,paint,v);
+}
+function resolve(){
+  if(row>0 && row<8){
+    traffic(row,(cx,length)=>{
+      if(Math.abs(cx-x)<length/2+10){
+        row=0;
+        x=320;
+      }
+    });
+  }
+  best=Math.max(row,best);
+}
+addEventListener('keydown',e=>{
+  const delta={w:[0,-1],s:[0,1],a:[-40,0],d:[40,0]}[e.key.toLowerCase()];
+  if(!delta || e.repeat || best===8) return;
+  e.preventDefault();
+  x=Math.min(600,Math.max(40,x+delta[0]));
+  row=Math.min(8,Math.max(0,row+delta[1]));
+  resolve();
+  draw();
+});
+function car(cx,cy,length,paint,v){
+  g.save();
+  g.translate(cx,cy);
+  g.scale(Math.sign(v),1);
+  const h=length/2;
+  box(-h, -10,length,24,ink);
+  for(const wheel of [-h+7,h-17]) box(wheel,-14,10,28,'#091624');
+  box(-h,-9,length,18,paint);
+  box(-h+3,-12,length-6,24,paint);
+  box(-h+4,-11,length-8,3,'#ffffff93');
+  box(-h+4,9,length-8,3,'#00000040');
+  box(h-30,-9,19,18,'#28435c');
+  box(h-17,-7,5,14,'#477891');
+  box(h-27,-10,9,20,paint);
+  for(const t of [-8,4]){
+    box(h-3,t,4,5,'#fffacc');
+    box(-h,t,3,5,'#ff5050');
+  }
+  if(length>70){
+    box(-h+4,-10,length-37,20,'#ffeccc');
+    for(let i=8;i<length-40;i+=6) box(-h+i,-9,2,18,'#e3cfbb');
+  }
+  g.restore();
+}
+function beach(){
+  box(0,32,640,368,'#f6d99b');
+  for(let i=0;i<40;i++){
+    const pos=(i*137)%640;
+    box(pos,38+(i*17)%30,5,2,'#d4aa77');
+    box(pos,366+(i*13)%30,4,3,'#d4aa77');
+    box(i*16,70,16,6,i%2?'#fff0be':'#51ad9c');
+    box(i*16,356,16,6,i%2?'#fff0be':'#51ad9c');
+  }
+  for(const pos of [24,88,528,592]){
+    box(pos-9,39,22,22,'#e2b06a');
+    box(pos-12,41,26,14,'#168e85');
+    box(pos-6,35,14,26,'#168e85');
+    box(pos-6,41,14,14,'#fff4d0');
+    box(pos-2,45,6,6,'#f7a645');
+  }
+  for(let i=0;i<80;i++){
+    box(i*8,388,8,12,'#53cdd1');
+    box(i*8,384+(i%3)*2,8,4,'#f8ffff');
+  }
+  label('BEACH',36,381,16,ink);
+  label('BEACH',552,381,16,ink);
+}
+function kite(){
+  g.save();
+  g.translate(x,yFor(row));
+  box(-3,-18,3,9,ink);
+  box(-7,-17,10,4,'#ff3548');
+  for(let i=-12;i<=14;i+=2){
+    const half=i<=0?14+i:14-i*0.75;
+    const w=Math.round(half);
+    box(-w-2,i,2*w+4,3,ink);
+    box(-w,i,2*w,2,'#ff293f');
+    box(0,i,w,2,'#c90839');
+    if(i<0) box(-w,i,3,2,'#fff4de');
+  }
+  box(-1,-10,2,21,'#ffd1bd');
+  box(-11,0,22,2,'#fff4de');
+  g.restore();
+}
+function draw(){
+  beach();
+  for(let i=1;i<=7;i++){
+    const y=yFor(i);
+    box(0,y-20,640,40,i%2?'#485269':'#434e62');
+    if(i>1){
+      for(let d=0;d<640;d+=40) box(d,y-21,22,2,'#a5adb7');
+    }
+    traffic(i,(cx,len,color,v)=>car(cx,y,len,color,v));
+  }
+  kite();
+  box(0,0,640,32,ink);
+  label('KITE BOULEVARD',12,22,18,'#ffda86');
+  for(let i=0;i<8;i++) box(200+i*32,8,16,16,i<best?'#ffffff':'#464650');
+  label(best===8?'LANDED!':'BEST '+best+' / 8',490,22,18,'white');
+}
+function frame(){
+  if(best===8) return;
+  tick++;
+  resolve();
+  draw();
+  requestAnimationFrame(frame);
+}
+draw();
+requestAnimationFrame(frame);
+</script>

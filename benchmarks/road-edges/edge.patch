@@ -1,0 +1,16 @@
+--- a/moving_lanes.py
++++ b/moving_lanes.py
+@@ -1224,6 +1224,13 @@ def road_pieces(picture, center, pitch, color, x=None):
+         mask &= np.abs(band - pavement).max(axis=2) > 34
+         # Ignore paving joints that continue through both edges of the band.
+         mask[:, mask[0] & mask[-1]] = False
++    elif x is None:
++        # A dashed curb can join the marker to the next dash. Measure paint
++        # only across the full strip. In a tight landing crop the marker
++        # itself could cover more than a quarter of the width.
++        position = (np.arange(len(mask)) + .5) / len(mask)
++        border = np.abs(position - .5) > .25
++        mask[border & (mask.mean(axis=1) > .25)] = False
+     spans = []
+     for a, b in runs(mask.sum(axis=0) >= max(2, round(.07 * pitch))):
+         if spans and a - spans[-1][1] < .23 * pitch:

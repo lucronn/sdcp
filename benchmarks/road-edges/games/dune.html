@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Dune Dash</title>
+<style>
+  body { margin: 0; background: #19172d }
+  canvas { display: block; image-rendering: pixelated }
+</style>
+<canvas width="640" height="400" aria-label="Dune Dash"></canvas>
+<script>
+"use strict";
+const ctx = document.querySelector("canvas").getContext("2d");
+const lanes = [
+  // Speed per tick, spacing, offset, paint, shadow, truck
+  [ 2, 264, -24, "#ff7651", "#b23641", false],
+  [-3, 194,  56, "#72cfff", "#3863ab", false],
+  [ 4, 228, 163, "#ffce58", "#c46a2e", true],
+  [ 3, 158,  71, "#e489da", "#9e437f", false],
+  [-2, 214, 123, "#faf0ce", "#ba8a73", true],
+  [ 5, 196,  28, "#57ded0", "#167d92", false],
+  [-4, 170, 100, "#ff9650", "#ac4242", false]
+];
+const ink = "#201c35";
+let tick = 0, row = 0, y = 216, best = 0, splash = 0;
+let hitX, hitY;
+
+function box(x, y, w, h, color) {
+  ctx.fillStyle = color;
+  ctx.fillRect(x, y, w, h);
+}
+
+function landscape() {
+  box(0, 32, 640, 368, "#f1ae65");
+  for (let i = 0; i < 52; i++) {
+    const x = (i * 37) % 88, y = 34 + (i * 59) % 366;
+    box(x, y, 8, 3, i % 2 ? "#df8852" : "#ffd78a");
+  }
+  for (const [x, y] of [[24, 86], [62, 144], [18, 300], [52, 360]]) {
+    box(x - 8, y, 32, 6, "#ce774b");
+    box(x, y - 34, 10, 36, "#146357");
+    box(x, y - 34, 6, 30, "#35a669");
+    box(x - 10, y - 20, 6, 12, "#23815e");
+    box(x - 10, y - 12, 12, 6, "#23815e");
+    box(x + 8, y - 18, 10, 6, "#146357");
+    box(x + 14, y - 26, 6, 12, "#146357");
+    box(x + 2, y - 38, 6, 6, "#ff5568");
+  }
+  for (let i = 0; i < 23; i++) {
+    const x = 554 + [0, 6, 10, 4][i % 4], y = 32 + 16 * i;
+    box(x, y, 90, 16, "#fce28b");
+    box(x + 6, y, 88, 16, "#78ebca");
+    box(x + 12, y, 86, 16, "#1aadc0");
+    box(x + 20 + (i * 31 + Math.floor(tick / 4)) % 46, y + 6, 14, 2, "#8df8de");
+    if (i % 6 === 2) {
+      box(596, y, 26, 14, "#116c74");
+      box(592, y + 2, 32, 8, "#73c66c");
+      box(596, y - 4, 24, 8, "#97e079");
+      box(604, y - 10, 8, 12, "#fff1db");
+      box(600, y - 6, 16, 6, "#ff92a3");
+    }
+  }
+  box(96, 32, 448, 368, "#484453");
+  for (let lane = 0; lane < 7; lane++) {
+    for (const offset of [12, 42]) box(96 + lane * 64 + offset, 32, 10, 368, "#443f50");
+  }
+  for (let i = 0; i < 24; i++) {
+    for (const x of [88, 544]) box(x, 32 + i * 16, 8, 16, i % 2 ? "#e45d44" : "#fff0be");
+  }
+  for (let i = 1; i < 7; i++) {
+    const x = 96 + 64 * i;
+    if (lanes[i - 1][0] * lanes[i][0] < 0) {
+      for (const dx of [-4, 2]) box(x + dx, 32, 2, 368, "#d9a661");
+    } else {
+      for (let y = 42; y < 400; y += 38) box(x - 2, y, 4, 18, "#d4c5b2");
+    }
+  }
+}
+
+function vehicle(x, y, [speed, , , paint, shade, truck]) {
+  const h = truck ? 36 : 26;
+  ctx.save();
+  ctx.translate(x, y);
+  if (speed < 0) ctx.scale(1, -1);
+  box(-14, -h + 2, 34, 2 * h, "#322c40");
+  for (const wheel of [-18, 12]) {
+    box(wheel, -h + 6, 6, 12, ink);
+    box(wheel, h - 18, 6, 12, ink);
+  }
+  box(-14, -h, 28, 2 * h, ink);
+  box(-16, -h + 4, 32, 2 * h - 8, shade);
+  box(-14, -h + 2, 28, 2 * h - 6, paint);
+  box(-12, -h + 4, 4, 2 * h - 12, "#ffffff66");
+  if (truck) {
+    box(-12, -h + 4, 24, 38, ink);
+    for (let i = 0; i < 3; i++) {
+      box(-10, -h + 6 + i * 12, 20, 10, "#b06143");
+      box(-10, -h + 6 + i * 12, 20, 4, "#e9a566");
+    }
+  } else {
+    box(-10, -h + 8, 20, 8, "#2c354b");
+    box(-12, -8, 24, 14, shade);
+    box(-10, -8, 20, 12, paint);
+  }
+  box(-12, h - 20, 24, 10, ink);
+  box(-10, h - 18, 20, 6, "#47708a");
+  box(-8, h - 18, 6, 6, "#93c8d8");
+  for (const light of [-12, 6]) {
+    box(light, h - 6, 6, 4, "#fffccf");
+    box(light, -h + 2, 6, 4, "#e72c4a");
+  }
+  ctx.restore();
+}
+
+function traffic(draw) {
+  let hit = false;
+  lanes.forEach((lane, i) => {
+    const [speed, gap, phase] = lane;
+    const top = 32 + ((phase + tick * speed) % gap + gap) % gap;
+    for (let cy = top - gap; cy < 438; cy += gap) {
+      if (draw) vehicle(128 + 64 * i, cy, lane);
+      if (row === i + 1 && Math.abs(y - cy) < (lane[5] ? 45 : 35)) hit = true;
+    }
+  });
+  return hit;
+}
+
+function frog() {
+  const x = 64 + 64 * row;
+  box(x - 14, y + 10, 30, 6, "#271e4066");
+  box(x - 12, y - 10, 26, 22, ink);
+  box(x - 10, y - 8, 22, 18, "#abff36");
+  box(x - 8, y + 6, 18, 4, "#64bf24");
+  for (const dy of [-14, 4]) {
+    box(x - 16, y + dy, 12, 10, ink);
+    box(x - 14, y + dy + 2, 8, 6, "#89ee26");
+    box(x + 2, y + dy, 14, 12, ink);
+    box(x + 4, y + dy + 2, 10, 8, "white");
+    box(x + 10, y + dy + 4, 4, 4, ink);
+  }
+  if (splash > 0) {
+    for (const [dx, dy] of [[-1,-1], [1,1], [-1,1], [1,-1]]) {
+      box(hitX + dx * (26 - splash), hitY + dy * (26 - splash), 6, 6, "#ffe878");
+    }
+  }
+}
+
+function render() {
+  landscape();
+  traffic(true);
+  frog();
+  box(0, 0, 640, 32, ink);
+  ctx.font = "bold 18px monospace";
+  ctx.fillStyle = "#ffd878";
+  ctx.fillText("DUNE DASH", 16, 22);
+  ctx.fillText(best === 8 ? "OASIS! 8/8" : "BEST " + best + "/8", 490, 22);
+  for (let i = 0; i < 8; i++) box(200 + i * 32, 8, 16, 16, i < best ? "#ffffff" : "#464650");
+}
+
+function resolveMove() {
+  if (traffic(false)) {
+    hitX = 64 + row * 64;
+    hitY = y;
+    splash = 12;
+    row = 0;
+    y = 216;
+  }
+  best = Math.max(best, row);
+  render();
+}
+
+const moves = {w: [0, -32], a: [-1, 0], s: [0, 32], d: [1, 0]};
+window.addEventListener("keydown", event => {
+  const move = moves[event.key.toLowerCase()];
+  if (!move || event.repeat || best === 8) return;
+  row = Math.max(0, row + move[0]);
+  y = Math.max(56, Math.min(376, y + move[1]));
+  resolveMove();
+});
+
+function step() {
+  if (best === 8) return;
+  tick++;
+  if (splash > 0) splash--;
+  resolveMove();
+  requestAnimationFrame(step);
+}
+render();
+requestAnimationFrame(step);
+</script>
+</html>

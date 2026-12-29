@@ -1,0 +1,19 @@
+--- a/moving_lanes.py
++++ b/moving_lanes.py
+@@ -1105,6 +1105,16 @@
+     progress = (rf"(?:(?:each|every) (?:new {row}{visit}|{row}{visit} for the first time)|"
+                 rf"first visit to (?:a|each|any) {row}|"
+                 rf"(?:each time|whenever) you (?:reach|enter|cross|visit) a new {row})")
++    # Progress can name the destination again before the reward verb.
++    # Only consume a place tied to the documented heading, never arbitrary words.
++    if re.search(r"\b(?:towards?|closer to)\b", text):
++        heading = _road_heading(text)
++        if heading:
++            side = rf"(?:{_ROAD_SIDES[heading]})"
++            places = re.findall(rf"\b(?<!back )(?<!closer )(?:to|onto|reach) (?:the )?{side} ([\w-]+)\b", text)
++            if places:
++                target = "|".join(sorted({re.escape(place) for place in places}))
++                progress += rf"(?: (?:towards?|closer to) (?:the )?(?:{side} )?(?:{target}))?"
+     reward = rf"(?:(?:a|one|another) )?(?:{_ROAD_COLORS} )?(?:lights?|lamps?|points?|stars?)"
+     gain = rf"(?:lights?|earns?|scores?|adds?|awards?|gives?|gets?|keeps?|turns? on) (?:you )?{reward}"
+     # A reward before the row can also stand alone, as in "A point for

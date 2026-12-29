@@ -1,0 +1,145 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Rail Mail Rush</title>
+<style>body{margin:0;background:#170f28}canvas{display:block;image-rendering:pixelated}</style>
+<canvas width="640" height="400"></canvas>
+<script>
+const ctx=document.querySelector('canvas').getContext('2d');
+const night='#160f2b';
+const tracks=[
+  // speed, pitch, offset, engine length, livery
+  [-3,192,64,76,'#ed6187'],
+  [4,224,28,96,'#699bf7'],
+  [5,260,181,118,'#bf7ee9'],
+  [-2,164,75,68,'#41c6b7'],
+  [-5,238,148,104,'#669bf1'],
+  [3,198,65,84,'#f27386'],
+  [-4,216,51,96,'#49cab8']
+];
+let step=0, y=216, time=0, record=0;
+const column = n => 600-70*n;
+function rect(x,y,w,h,color){
+  ctx.fillStyle=color;
+  ctx.fillRect(x,y,w,h);
+}
+function write(words,x,y,color,size=18){
+  ctx.fillStyle=color;
+  ctx.font='bold '+size+'px monospace';
+  ctx.fillText(words,x,y);
+}
+function eachTrain(track,callback){
+  const [speed,pitch,offset,length,color]=tracks[track-1];
+  const first=((216+offset+time*speed)%pitch+pitch)%pitch;
+  for(let pos=first-pitch;pos<400+length/2;pos+=pitch){
+    callback(pos,length,color,speed);
+  }
+}
+function check(){
+  if(step>0 && step<8){
+    eachTrain(step,(pos,length)=>{
+      if(Math.abs(y-pos)<length/2+12){
+        step=0;
+        y=216;
+      }
+    });
+  }
+  record=Math.max(record,step);
+}
+function platform(){
+  rect(0,32,640,368,'#281e40');
+  for(let i=1;i<8;i++){
+    const cx=column(i);
+    rect(cx-27,32,54,368,night);
+    for(let j=36;j<400;j+=16) rect(cx-24,j,48,7,'#49395b');
+    for(const dx of [-15,11]){
+      rect(cx+dx,32,5,368,'#66547a');
+      rect(cx+dx,32,2,368,'#9583a2');
+    }
+  }
+  for(const x of [0,565]){
+    rect(x,32,75,368,'#564271');
+    for(let j=32;j<400;j+=40){
+      rect(x,j,75,2,'#342854');
+      rect(x+4,j+4,3,3,'#9c86be');
+      rect(x+67,j+4,3,3,'#9c86be');
+      rect(x===0?65:x+3,j+2,7,27,'#f9b44f');
+    }
+  }
+  for(let j=56;j<400;j+=40){
+    for(let i=-8;i<=8;i+=2) rect(25+Math.abs(i),j+i,11,2,'#77fadd');
+  }
+  write('POST',579,63,'#ffe38d',16);
+  write('POST',579,382,'#ffe38d',16);
+}
+function train(cx,cy,length,color,speed){
+  const end=length/2;
+  ctx.save();
+  ctx.translate(cx,cy);
+  ctx.scale(1,Math.sign(speed));
+  rect(-22,-end,44,length,night);
+  rect(-18,-end,36,length,color);
+  rect(-21,-end+5,42,length-10,color);
+  rect(-19,-end+5,3,length-10,'#ffffff65');
+  rect(16,-end+5,5,length-10,'#00000038');
+  rect(-15,-end+5,30,length-39,'#38284f');
+  for(let i=-end+9;i<end-36;i+=7) rect(-11,i,22,3,'#826792');
+  rect(-16,end-29,32,16,night);
+  for(const side of [-13,2]){
+    rect(side,end-26,11,8,'#94e2ed');
+    rect(side,end-26,11,3,'#f9ffff');
+    rect(side+1,end-8,9,5,'#ffeab6');
+  }
+  rect(-5,end-3,10,6,'#88819e');
+  ctx.restore();
+}
+function robot(){
+  ctx.save();
+  ctx.translate(column(step),y);
+  rect(-19,-10,38,24,night);
+  rect(-15,-16,30,32,night);
+  rect(-13,-14,26,26,'#ffcb18');
+  rect(-12,-14,24,3,'#fff59b');
+  rect(-13,-9,23,10,night);
+  for(const dx of [-10,0]) rect(dx,-7,4,5,'#80ffdf');
+  for(const side of [-17,13]) rect(side,1,4,9,'#ffac13');
+  rect(-9,3,18,9,'white');
+  for(let i=0;i<5;i++){
+    rect(-10+i*2,3+i,3,2,'#ef5f67');
+    rect(7-i*2,3+i,3,2,'#ef5f67');
+  }
+  ctx.restore();
+}
+function render(){
+  platform();
+  for(let i=1;i<=7;i++){
+    eachTrain(i,(pos,length,color,speed)=>train(column(i),pos,length,color,speed));
+  }
+  robot();
+  rect(0,0,640,32,night);
+  write('RAIL MAIL RUSH',12,22,'#ffd74d');
+  for(let i=0;i<8;i++) rect(200+32*i,8,16,16,i<record?'#ffffff':'#464650');
+  write(record===8?'DELIVERED!':'BEST '+record+' / 8',486,22,'#8df4de');
+}
+addEventListener('keydown',e=>{
+  if(e.repeat || record===8) return;
+  switch(e.key){
+    case 'ArrowLeft': step++; break;
+    case 'ArrowRight': step=Math.max(0,step-1); break;
+    case 'ArrowUp': y=Math.max(56,y-40); break;
+    case 'ArrowDown': y=Math.min(376,y+40); break;
+    default: return;
+  }
+  e.preventDefault();
+  check();
+  render();
+});
+function advance(){
+  if(record===8) return;
+  time++;
+  check();
+  render();
+  requestAnimationFrame(advance);
+}
+render();
+requestAnimationFrame(advance);
+</script>
