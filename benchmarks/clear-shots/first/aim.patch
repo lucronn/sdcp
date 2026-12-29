@@ -1,0 +1,131 @@
+--- a/agent.py
++++ b/agent.py
+@@ -6535,6 +6535,11 @@
+     start = r"\b(?:start(?:s|ing)?|begin(?:s|ning)?|play|launch(?:es)?|get started)\b"
+     if not re.search(start, controls):
+         return None
++    # A named button needs its own full clause and a matching picture. Let
++    # pointer_gameplay verify it instead of treating it as an unlabeled icon.
++    opening = documented_start(controls)
++    if (opening and opening[1]) or re.search(r"\b(?:if|when ready|provided|until)\b", controls):
++        return None
+     primary = r"\b(?:left[ -]?(?:mouse[ -]?)?(?:button|click\w*)|primary (?:mouse )?button|lmb)\b"
+     if not re.search(primary, controls):
+         return None
+@@ -8064,6 +8069,8 @@
+         point = pictured_play_symbol(image)
+     else:
+         point = locate_game_label(game_thumbnail(obs.image, 512), label)
++        if point is None:
++            point = board_button(obs.image, label)
+     if point is None:
+         return None
+     x, y = point
+@@ -8155,7 +8162,7 @@
+ def board_button(jpeg, label):
+     """Require one distinct printed label, including fonts with touching letters."""
+     gray = game_thumbnail(jpeg, 896).convert("L")
+-    _, shapes, serif = label_shapes(label)
++    references, shapes, serif = label_shapes(label)
+     letters = len(label.replace(" ", ""))
+     match = None
+     for plane in (gray, ImageChops.invert(gray)):
+@@ -8163,6 +8170,10 @@
+         ink = plane.point(threshold(round(lo + 0.6 * (hi - lo))))
+         for l, t, r, b in component_boxes(ink, join_letters=True):
+             if b - t < 8 or r - l < letters * 3:
++                continue
++            # Resizing a solid target to the word template can erase its aspect.
++            aspect = (r - l) / (b - t)
++            if not any(0.66 * ratio < aspect < 1.62 * ratio for _, ratio in references):
+                 continue
+             patch = plane.crop((l - 3, t - 3, r + 3, b + 3))
+             score, bounds, separated, _ = print_match(patch, shapes, letters, serif)
+--- a/targeting.py
++++ b/targeting.py
+@@ -134,25 +134,37 @@
+         yield (x, y, diameter), fits
+ 
+ 
+-def intercept(sightings, times, delay, size):
+-    choices = []
++def blocked(point, obstacles):
++    """Measure clearance over the full interval in which the click could land."""
++    for (x, y, diameter), fits in obstacles:
++        if not fits:
++            return True
++        px, py = point[0] - x, point[1] - y
++        radius = diameter / 2 + 2
++        for end_x, end_y in fits:
++            dx, dy = end_x - x, end_y - y
++            length_sq = dx * dx + dy * dy
++            # Project the fixed click onto this obstacle's motion segment.
++            fraction = (px * dx + py * dy) / length_sq if length_sq else 0
++            fraction = min(1, max(0, fraction))
++            if hypot(px - fraction * dx, py - fraction * dy) <= radius:
++                return True
++    return False
++
++
++def intercept(sightings, times, delay, size, hazards=()):
++    """Try the largest supported target first, reusing the same obstacle tracks."""
++    candidates = []
+     for (_, _, diameter), fits in tracks(sightings, times, delay, size):
+         if len(fits) == 1:
+-            choices.append((diameter, fits[0]))
+-    if choices:
+-        return max(choices)[1]
++            candidates.append((diameter, fits[0]))
++    if not candidates:
++        return None
++    obstacles = list(tracks(hazards, times, delay, size)) if hazards else []
++    for _, point in sorted(candidates, reverse=True):
++        if not blocked(point, obstacles):
++            return point
+     return None
+-
+-
+-def blocked(point, sightings, times, delay, size):
+-    """A plausible hit on an excluded object vetoes the shot, even at a crossing."""
+-    for (x, y, diameter), fits in tracks(sightings, times, delay, size):
+-        radius = diameter / 2 + 2
+-        if hypot(point[0] - x, point[1] - y) <= radius:
+-            return True
+-        if not fits or any(hypot(point[0] - u, point[1] - v) <= radius for u, v in fits):
+-            return True
+-    return False
+ 
+ 
+ def target_action(obs, color_pattern, hue_mask, component_boxes):
+@@ -162,16 +174,16 @@
+     color, excluded = target_colors(str(info.get("controls", "")), str(info.get("description", "")), color_pattern)
+     if color is None or not obs.image or len(obs.frames) < 2:
+         return skip
+-    if excluded:
+-        held = getattr(obs, "held", {}) or {}
+-        if held.get("buttons") or held.get("keys") or getattr(obs, "program_left_s", 0) > 0:
+-            return skip
++    held = obs.held or {}
++    if (held.get("buttons") or held.get("keys") or obs.program_left_s > 0
++            or any(step.get("keys") or step.get("buttons") for step in obs.program)):
++        return skip
+     size = info.get("width"), info.get("height")
+     fps, grid = info.get("fps"), info.get("grid_frames")
+     if not all(type(value) is int and value > 0 for value in (*size, fps, grid)):
+         return skip
+     frame = obs.frame if obs.frame is not None else round(obs.elapsed_s * fps)
+-    if excluded and (obs.frames[-1][1] != obs.image or round(obs.frames[-1][0] * fps) != frame):
++    if obs.frames[-1][1] != obs.image or round(obs.frames[-1][0] * fps) != frame:
+         return skip
+     recent = {}
+     for seconds, jpeg in obs.frames[-4:]:
+@@ -200,7 +212,7 @@
+                 hazards.append(other)
+     except (OSError, ValueError, Image.DecompressionBombError):
+         return skip
+-    point = intercept(sightings[::-1], times, grid, size)
+-    if point is None or (excluded and blocked(point, hazards[::-1], times, grid, size)):
++    point = intercept(sightings[::-1], times, grid, size, hazards[::-1])
++    if point is None:
+         return skip
+     return "click", {"x": point[0], "y": point[1]}

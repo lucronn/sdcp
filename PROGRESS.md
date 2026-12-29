@@ -2,6 +2,16 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## I found ten more shots
+
+My player could track two moving targets. If the big one was blocked, it politely waited for the game to end.
+
+I taught it to check the other one. In the same browser game it went from **4 hits to 14 out of 14**. All ten extra hits came from the smaller target. It never hit green.
+
+On 168 fresh layouts it went from 84 hits to 168. I downloaded the new practice player from Kaggle and it repeated all 298 decisions from the two recordings.
+
+[Watch the comparison](media/practice-demos/clear-shots/shots.mp4) · [Browser results](benchmarks/clear-shots/comparison.json) · [Both draws](benchmarks/clear-shots/results.json) · [How I checked](benchmarks/clear-shots/README.md) · [Kaggle replay](benchmarks/clear-shots/download.json) · [Practice build](benchmarks/clear-shots/selection.json) · [Issue 378](https://github.com/lucronn/sdcp/issues/378)
+
 ## I taught it to click Play
 
 My player knew how to win at Reversi. I put a Play button in front of it and it sat there for 40 seconds.

@@ -1,0 +1,390 @@
+{
+  "notebook": "73e00898f5a6c3c5a244c48bfa8750c58ee70991551ae32368497f5dbbea15ef",
+  "code": "7fb1d1b770cb6ceced7b920b888484cebbcda08678667381f0e3eade0a47bddf",
+  "challenge": "786aeb92b2ffe4904e857b09b39ecfd3bcb854fad35c0710ef60683ea3335fdf",
+  "inputs": "181f93a0393e7bf5b56aa2485ce75b52efab6f56b1d8459a51220acb50b47d38",
+  "protocol": "73cb5a7adfc55544d8d6a1e328858a3adc4719aa09b0631ee1a27f59f40d93a6",
+  "loaded": {
+    "jpeg_rows.py": "f65392cf0f340fe15f76c3620afbf0293f073422c6e5c9cef4ab0faed043c438",
+    "change_scan.py": "d45c32f96e2d3ae26666c661bf162c7bf804dbe4e1df57005a0d88fe5a9d2ef7",
+    "column_game.py": "3fea8188502160c5af6af056afcd9e3585eb756cc3d9965936ddb8d941257f64",
+    "disc_board.py": "dddc1f3336aa191013fccad82666747670bd1b521324e2467ebf4e08f3a01677",
+    "line_board.py": "29efe98623c55a00bb047b72c5c1e967e5518c21fd34f0feb6a0f58dd45e64a9",
+    "grid_routes.py": "60c83cc3800c08e6365e6559ceef27736b78dda372b063c930bf954142a59de7",
+    "flood_puzzle.py": "95923b82d9f387e8ca391005c6ee3dca10193d3e8077a31edbc293f41426eae2",
+    "clear_search.py": "8044a46a5cecab1546c4a337205c56dea7c0ab023d90fb5d5583d78b20c91bf1",
+    "group_puzzle.py": "a92df1a7032d5047eb5a85266edc2ba451ed480e02962f192a1941b59f053ba0",
+    "tile_toggle.py": "f78f25326c203d178c8291745c18798fc66994c99c321506f399d9e2ece27cd3",
+    "mask_windows.py": "efadb1004813225798153eea153cbc1133d84b2ed328a6626c54bedd9f9a75fd",
+    "merge_board.py": "892edf8187ff151b16d1c0098c524aef9db4aae17d6d1f96d420e049e7486952",
+    "agent.py": "250b7ed031d8d99403d5d5696848e9b75d577a99ac7043047f14cae9c5a9704d",
+    "numbered_tile_fonts.py": "4d488a7a9d9c403515fd62767ecddb0eec57797d3c277d30aac1dead64fd37d4",
+    "targeting.py": "73a6740d3e9afecbc3fe6ad4ef069b0abf7dd40c1bab5e0b6a2c3c0b76455342",
+    "directed.py": "474bc0dcf26be54843c4a8a09b7bb366c6f756fedd846d3bd6f4542bf2df1461",
+    "odd_color.py": "be6f9dfdbb9520aab589c725a2669e98be6685edb19d06b738c586e7e5273b65",
+    "ring_stack.py": "0a73e143e6b2a04c999f40ee36fab44da009ff8dea96fc2aa8e265c77fb3d4b6",
+    "thrust_flight.py": "ac089fcc07ee98c55f3258dcf6ec534eb70d795118ae2d2eb5add6e2a0c5c393",
+    "flap_flight.py": "228ff42435af27624b3bc843e3dd9e213e61e9faca03cb3fe92b923ff88ed429",
+    "corridor.py": "992dd5e2b64b0adacdb36609ee6ade9264d1f6ef24e846623a472dbfe101c994",
+    "moving_lanes.py": "9836b19beb63b11f8339b483d7c90a57a867fffa143d61cf3ff62d51d97713a5",
+    "flash_sequence.py": "8613294f099249eaf4c36362c24ea0ce8fa0a4aab79b8a593d19a7a154543d38",
+    "action_receipt.py": "0511b9f0b30c79249512dc42131f50c8cc9f049dc82c481a80702e5416730912",
+    "minefield.py": "81d13c6d3de7247aafa96731c62293512c74f67aca61e2b89a390e7c98340ceb",
+    "card_pairs.py": "d008b68b4386740bcb85bba5fe1944e124058670c0951cf437ee7098da905b6e",
+    "growing_trail.py": "51d39b13e5bbabc6ceed73845dd12b0c38576502e52426e8748f94f4922b713d",
+    "falling_blocks.py": "58385c27bb1e99f01d127186c690639abb9d6ce440b3b504301e6929062966ff",
+    "paddle.py": "6bd4af7b8898400d25b1301d073fb38f8f339587ff7d7bab45434946ba570321",
+    "hexagon.py": "facb7276a79e10420f265880388f546d0f9110a2272d5121e0360819ac3e6276",
+    "crate_puzzle.py": "5a545b6936e35e8b3323ca0bded9ff51c928b606a2c770cc50c94ab2701a5a59",
+    "button_print.py": "0958b8d46b8c6430a694577192de1de05b6bf8497d464c717488c75fc44b842a"
+  },
+  "helpers": {
+    "change_grid_v1.so": "74d959edeebfbbb26914b0458c0468768648e3d2b14a9c5d83a19edd28cd8a66",
+    "clear_search_v1.so": "ee52a48f2da19627ff0592430884b05e174dd35a3a18bdcee266f0614d787afb",
+    "disc_search_v1.so": "3a53e34360e6f89057124035ef38cadca8c719fbccd3236ee7bc227e135de703",
+    "fifteen_walk_v1.so": "30e6fb3632b4b7fe8348fa6c3c8bb28952ff1f7e4339b27155d50f93e11c8b76",
+    "jpeg_rows_v1.so": "7c167a43f80f08946417a8704ae3f7f16ae406b5d52b5333dd4d403a686a0489",
+    "mask_windows_v1.so": "2a235e6490948272ebce13e062ebbeea38f3456d9711fd1100a739ee9beccf5c",
+    "merge_board_v1.so": "f89d59327eec898914960a65d98f94ec297fcf30db18d539273e03e806a13d13",
+    "race_resize_v1.so": "c7f8693d02d97c9a134715842d177d2d88b120d77691f5d22d2b6c66e2f97c49"
+  },
+  "cases": {
+    "slide": {
+      "original": "Use the arrow keys to slide the pieces.",
+      "reference": {
+        "matched": true,
+        "decisions": 40
+      },
+      "moves": 20,
+      "requests": "e3d26c843c02ba2c6d3a2c6e99eb3b566d5a89d08f86e5a796315dfcd0e498d2",
+      "successes": 6,
+      "trials": [
+        {
+          "matched": true,
+          "decisions": 40
+        },
+        {
+          "matched": true,
+          "decisions": 40
+        },
+        {
+          "matched": true,
+          "decisions": 40
+        },
+        {
+          "matched": true,
+          "decisions": 40
+        },
+        {
+          "matched": true,
+          "decisions": 40
+        },
+        {
+          "matched": true,
+          "decisions": 40
+        }
+      ]
+    },
+    "line": {
+      "original": "Click a tile to slide it toward the blank. A click in the same row or column as the blank moves all the tiles between the blank and the clicked tile.",
+      "reference": {
+        "matched": true,
+        "decisions": 40
+      },
+      "moves": 20,
+      "requests": "c76f7aee1e663c3b8f61139570d1b6a71c6eb38b0a7f655715c54947f8cd42be",
+      "successes": 5,
+      "trials": [
+        {
+          "matched": true,
+          "decisions": 40
+        },
+        {
+          "matched": true,
+          "decisions": 40
+        },
+        {
+          "matched": true,
+          "decisions": 40
+        },
+        {
+          "matched": true,
+          "decisions": 40
+        },
+        {
+          "matched": false,
+          "frame": 4,
+          "expected": [
+            "click",
+            {
+              "y": 269,
+              "x": 396
+            }
+          ],
+          "actual": [
+            "skip",
+            {}
+          ]
+        },
+        {
+          "matched": true,
+          "decisions": 40
+        }
+      ]
+    },
+    "paddle": {
+      "original": "Use the up and down arrow keys to move the right paddle. Use W and S to move the left paddle up and down.",
+      "reference": {
+        "matched": true,
+        "decisions": 40
+      },
+      "moves": 32,
+      "requests": "1af754900c62ce2721c8408602d19fe063db4eede4004528cdefaa41eae8fb47",
+      "successes": 5,
+      "trials": [
+        {
+          "matched": true,
+          "decisions": 40
+        },
+        {
+          "matched": true,
+          "decisions": 40
+        },
+        {
+          "matched": false,
+          "frame": 8,
+          "expected": [
+            "hold_keys",
+            {
+              "duration_ms": 150,
+              "keys": [
+                "s"
+              ]
+            }
+          ],
+          "actual": [
+            "skip",
+            {}
+          ]
+        },
+        {
+          "matched": true,
+          "decisions": 40
+        },
+        {
+          "matched": true,
+          "decisions": 40
+        },
+        {
+          "matched": true,
+          "decisions": 40
+        }
+      ]
+    },
+    "memory": {
+      "original": "Click Hard Mode to start. Click the colored pads in order.",
+      "reference": {
+        "matched": true,
+        "decisions": 40
+      },
+      "moves": 9,
+      "requests": "1f9d2e7cc60422a62dcc925d01b8e24055c31a0eec60353dbbbe94af30288030",
+      "successes": 5,
+      "trials": [
+        {
+          "matched": true,
+          "decisions": 40
+        },
+        {
+          "matched": true,
+          "decisions": 40
+        },
+        {
+          "matched": true,
+          "decisions": 40
+        },
+        {
+          "matched": true,
+          "decisions": 40
+        },
+        {
+          "matched": false,
+          "frame": 4,
+          "expected": [
+            "click",
+            {
+              "y": 345,
+              "x": 834
+            }
+          ],
+          "actual": [
+            "skip",
+            {}
+          ]
+        },
+        {
+          "matched": true,
+          "decisions": 40
+        }
+      ]
+    },
+    "runner": {
+      "original": "Press Space to play. Use Space to jump.",
+      "reference": {
+        "matched": true,
+        "decisions": 40
+      },
+      "moves": 5,
+      "requests": "fbd7f0f28a3b94f4de46c65b6a5e6f39bd5ebb705023c23aa16094ce406e664e",
+      "successes": 6,
+      "trials": [
+        {
+          "matched": true,
+          "decisions": 40
+        },
+        {
+          "matched": true,
+          "decisions": 40
+        },
+        {
+          "matched": true,
+          "decisions": 40
+        },
+        {
+          "matched": true,
+          "decisions": 40
+        },
+        {
+          "matched": true,
+          "decisions": 40
+        },
+        {
+          "matched": true,
+          "decisions": 40
+        }
+      ]
+    },
+    "flight": {
+      "original": "Press Space to start. Press Space to flap. Press Space to restart after game over.",
+      "reference": {
+        "matched": true,
+        "decisions": 40
+      },
+      "moves": 11,
+      "requests": "959c35d0113f696a3af4d39aae0f7844b956601629aa67c80df3a5aaeef594fb",
+      "successes": 6,
+      "trials": [
+        {
+          "matched": true,
+          "decisions": 40
+        },
+        {
+          "matched": true,
+          "decisions": 40
+        },
+        {
+          "matched": true,
+          "decisions": 40
+        },
+        {
+          "matched": true,
+          "decisions": 40
+        },
+        {
+          "matched": true,
+          "decisions": 40
+        },
+        {
+          "matched": true,
+          "decisions": 40
+        }
+      ]
+    },
+    "drag": {
+      "original": "Press Space to start. Use the left mouse button to drag and drop.",
+      "reference": {
+        "matched": true,
+        "decisions": 40
+      },
+      "moves": 5,
+      "requests": "51dae4ae310cd822a9e66a5bbea05c529f0c74502ea0544d0b62de25b679c2ca",
+      "successes": 6,
+      "trials": [
+        {
+          "matched": true,
+          "decisions": 40
+        },
+        {
+          "matched": true,
+          "decisions": 40
+        },
+        {
+          "matched": true,
+          "decisions": 40
+        },
+        {
+          "matched": true,
+          "decisions": 40
+        },
+        {
+          "matched": true,
+          "decisions": 40
+        },
+        {
+          "matched": true,
+          "decisions": 40
+        }
+      ]
+    },
+    "aim": {
+      "original": "Click to start. Left click to shoot.",
+      "reference": {
+        "matched": true,
+        "decisions": 40
+      },
+      "moves": 5,
+      "requests": "35e9994537a3bde057bb4403b76223f6f74964da1bc2c24c6bd2b103c56ab25c",
+      "successes": 5,
+      "trials": [
+        {
+          "matched": true,
+          "decisions": 40
+        },
+        {
+          "matched": true,
+          "decisions": 40
+        },
+        {
+          "matched": true,
+          "decisions": 40
+        },
+        {
+          "matched": true,
+          "decisions": 40
+        },
+        {
+          "matched": false,
+          "frame": 4,
+          "expected": [
+            "click",
+            {
+              "y": 210,
+              "x": 319
+            }
+          ],
+          "actual": [
+            "skip",
+            {}
+          ]
+        },
+        {
+          "matched": true,
+          "decisions": 40
+        }
+      ]
+    }
+  },
+  "total": 44,
+  "calls": 1765,
+  "p95_ms": 10.0505
+}
