@@ -4,11 +4,11 @@
 
 ## SDCP in motion
 
+The first click took 0.30 seconds to earn a point. I spent 72 seconds explaining it. [Watch the narrated slow replay](media/practice-demos/command-vision/inside-sdcp.mp4) to see the [four positions](benchmarks/round-entry/caption/showcase/track.json) that decided where to click, then the [gap and speed](benchmarks/round-entry/caption/showcase/runner.json) that decided when to jump.
+
 I sent GPT-6.2 Sol the same twelve road scenes twice. Once as screenshots, once as positions measured by SDCP. It answered within 1.5 seconds on two screenshots and nine sets of measurements. On turn nine it made exactly the same choice both times. Coast.
 
-At 28 seconds I slow down a shot from the latest offline player. Four frames tell it where a lantern is going. You can check the click against the next four frames.
-
-[Watch the 52-second demo](media/practice-demos/command-vision/sdcp-in-motion.mp4) · [Check the timings and motion trace](benchmarks/round-entry/caption/showcase/README.md)
+[Watch the 52-second cut](media/practice-demos/command-vision/sdcp-in-motion.mp4) · [Check the timings and replays](benchmarks/round-entry/caption/showcase/README.md) · [Issue #399](https://github.com/lucronn/sdcp/issues/399)
 
 ## Six crates cleared and six ties
 
