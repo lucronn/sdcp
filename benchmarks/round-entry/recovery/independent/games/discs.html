@@ -1,0 +1,197 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+  body { margin: 0 }
+  canvas { display: block }
+</style>
+<canvas width="640" height="400"></canvas>
+<script>
+"use strict";
+const canvas = document.querySelector("canvas");
+const ctx = canvas.getContext("2d");
+let started = false;
+let released = false;
+let points = 0;
+
+const black = 1;
+const white = -1;
+const board = Array.from({length: 8}, () => Array(8).fill(0));
+board[3][3] = board[4][4] = white;
+board[3][4] = board[4][3] = black;
+let side = black;
+let replyAt = null;
+let previousMove = null;
+
+function movesFor(color) {
+  const moves = [];
+  for (let row = 0; row < 8; row++) {
+    for (let col = 0; col < 8; col++) {
+      if (board[row][col]) continue;
+      const flips = [];
+      for (let dy = -1; dy <= 1; dy++) {
+        for (let dx = -1; dx <= 1; dx++) {
+          if (!dx && !dy) continue;
+          const line = [];
+          let x = col + dx;
+          let y = row + dy;
+          while (board[y]?.[x] === -color) {
+            line.push([x, y]);
+            x += dx;
+            y += dy;
+          }
+          if (board[y]?.[x] === color) flips.push(...line);
+        }
+      }
+      if (flips.length) moves.push({row, col, flips});
+    }
+  }
+  return moves;
+}
+
+let choices = movesFor(black);
+function place(move) {
+  board[move.row][move.col] = side;
+  for (const [x, y] of move.flips) board[y][x] = side;
+  previousMove = move;
+  if (side === black) points++;
+  side = -side;
+  choices = movesFor(side);
+  if (!choices.length) {
+    side = -side;
+    choices = movesFor(side);
+    if (!choices.length) side = 0;
+  }
+  replyAt = null;
+}
+
+function isSpace(event) {
+  return event.code === "Space" || event.key === " ";
+}
+
+document.addEventListener("keydown", event => {
+  if (!started && isSpace(event) && !event.repeat) started = true;
+});
+document.addEventListener("keyup", event => {
+  if (started && isSpace(event)) released = true;
+});
+canvas.addEventListener("click", event => {
+  if (event.button !== 0 || !released || side !== black) return;
+  const col = Math.floor((event.offsetX - 264) / 40);
+  const row = Math.floor((event.offsetY - 56) / 40);
+  const choice = choices.find(move => move.col === col && move.row === row);
+  if (choice) place(choice);
+});
+
+function circle(x, y, radius, fill) {
+  ctx.beginPath();
+  ctx.arc(x, y, radius, 0, 2 * Math.PI);
+  ctx.fillStyle = fill;
+  ctx.fill();
+}
+
+function disc(x, y, color) {
+  const dark = color === black;
+  circle(x, y + 2, 16, dark ? "#08141b" : "#b7c6ba");
+  circle(x, y, 16, dark ? "#19272e" : "#fffdef");
+  circle(x - 5, y - 6, 4, dark ? "#344449" : "#ffffff");
+}
+
+function type(text, x, y, font, color = "#173f40") {
+  ctx.fillStyle = color;
+  ctx.font = font;
+  ctx.fillText(text, x, y);
+}
+
+function paintBoard() {
+  ctx.fillStyle = "#123d3d";
+  ctx.fillRect(256, 48, 336, 336);
+  ctx.fillStyle = "#cfb777";
+  ctx.fillRect(261, 53, 326, 326);
+  ctx.fillStyle = "#173f40";
+  ctx.fillRect(263, 55, 322, 322);
+  for (let row = 0; row < 8; row++) {
+    for (let col = 0; col < 8; col++) {
+      const x = 264 + col * 40;
+      const y = 56 + row * 40;
+      ctx.fillStyle = (col + row) % 2 ? "#458777" : "#4a907f";
+      ctx.fillRect(x, y, 39, 39);
+      if (board[row][col]) disc(x + 20, y + 20, board[row][col]);
+    }
+  }
+  if (previousMove) {
+    circle(284 + 40 * previousMove.col, 76 + 40 * previousMove.row, 3, "#ed825d");
+  }
+  if (started && side === black) {
+    for (const move of choices) {
+      circle(284 + move.col * 40, 76 + move.row * 40, 5, "#ffe39e");
+    }
+  }
+}
+
+function landscape() {
+  ctx.fillStyle = "#f6efd8";
+  ctx.fillRect(0, 32, 640, 368);
+  circle(172, 326, 46, "#e78963");
+  for (const [index, shade] of ["#9fb69a", "#477e76", "#173f40"].entries()) {
+    const y = 310 + index * 34;
+    ctx.fillStyle = shade;
+    ctx.beginPath();
+    ctx.moveTo(0, 400);
+    ctx.lineTo(0, y - 30);
+    ctx.bezierCurveTo(100, y - 68, 147, y + 98, 286, y);
+    ctx.lineTo(640, y - 25);
+    ctx.lineTo(640, 400);
+    ctx.fill();
+  }
+}
+
+function frame(time) {
+  if (started && side === white) {
+    if (replyAt === null) replyAt = time + 550;
+    if (time >= replyAt) {
+      const best = choices.reduce((a, b) => b.flips.length > a.flips.length ? b : a);
+      place(best);
+    }
+  }
+  landscape();
+  paintBoard();
+  type("Sable Sound", 23, 91, "bold 35px serif");
+  const cells = board.flat();
+  const yours = cells.filter(cell => cell === black).length;
+  const theirs = cells.filter(cell => cell === white).length;
+  disc(44, 136, black);
+  disc(44, 179, white);
+  type("You", 75, 142, "bold 17px sans-serif");
+  type("Computer", 75, 185, "bold 17px sans-serif");
+  type(String(yours), 194, 143, "bold 22px serif");
+  type(String(theirs), 194, 186, "bold 22px serif");
+  if (!started) {
+    ctx.fillStyle = "#173f40";
+    ctx.fillRect(24, 210, 198, 46);
+    type("Space to begin", 55, 239, "bold 18px sans-serif", "#fffade");
+  } else if (side === black) {
+    type("Your turn", 26, 229, "bold 23px serif");
+    type("Click a gold dot.", 26, 252, "16px sans-serif");
+  } else if (side === white) {
+    type("White's turn", 26, 232, "bold 23px serif");
+  } else {
+    const result = yours === theirs ? "Draw" : yours > theirs ? "You win" : "White wins";
+    type(result, 26, 232, "bold 23px serif");
+  }
+  drawScore();
+  requestAnimationFrame(frame);
+}
+
+function drawScore() {
+  ctx.fillStyle = "#16191c";
+  ctx.fillRect(0, 0, 640, 32);
+  ctx.fillStyle = started ? "#fafafa" : "#454545";
+  ctx.fillRect(16, 8, 16, 16);
+  for (let i = 0; i < 8; i++) {
+    ctx.fillStyle = points > i ? "#fafafa" : "#454545";
+    ctx.fillRect(200 + 32 * i, 8, 16, 16);
+  }
+}
+
+frame(0);
+</script>

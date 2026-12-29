@@ -2,6 +2,18 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## One word stopped a delivery
+
+SDCP found the red ball and the blue square to within two pixels. I told it to send the ball to the square. It waited 30 seconds. I changed “Send” to “Move” in a replay and it picked the correct drag. The post office is particular about wording.
+
+The fixes worked in **all six rematches**. SDCP cleared 13 rocks, hit 72 moving targets, delivered 22 balls and led 57–6 on the disc board.
+
+On six new games it cleared 11 crates and opened one safe square. That’s **two of six**. I wanted four. It tied revision 9 in every game and beat my Kaggle entry in two local games. I kept the original zero for the delivery.
+
+[Six unfamiliar games](media/practice-demos/play-recovery/fresh.mp4) · [Six rematches](media/practice-demos/play-recovery/rematch.mp4)
+
+[How I tested it](benchmarks/round-entry/recovery/README.md) · [First attempts](benchmarks/round-entry/recovery/fresh/results.json) · [Rematches](benchmarks/round-entry/recovery/rematch/results.json) · [Combined result](benchmarks/round-entry/recovery/summary.json) · [Issue #399](https://github.com/lucronn/sdcp/issues/399)
+
 ## Six rematches and a missed jump
 
 SDCP cleared two crates, made 22 deliveries and led 57–6 on the disc board. Last time it scored zero in all three. I used those recordings to fix the player. It scored in **all six rematches**.

@@ -1,0 +1,154 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Sorting Office</title>
+<style>body{margin:0}canvas{display:block}</style>
+<canvas width="640" height="400"></canvas>
+<script>
+'use strict';
+const sheet = document.querySelector('canvas');
+const c = sheet.getContext('2d');
+const pine = '#153f38', paper = '#fff9e7', gold = '#ffc251';
+const layouts = [
+  [148,260,454,166], [526,294,184,176], [278,160,388,285],
+  [109,200,522,275], [435,170,224,278], [312,280,119,164],
+  [190,185,485,222], [520,162,147,268], [279,239,471,293]
+];
+const radius = 26, halfSide = 38;
+let started = false, points = 0, grab = null;
+let [x,y,goalX,goalY] = layouts[0];
+let lastDrop = -1000, now = 0;
+
+function place() {
+  [x,y,goalX,goalY] = layouts[points%layouts.length];
+  grab = null;
+}
+function inSquare() {
+  return Math.abs(x-goalX)<=halfSide && Math.abs(y-goalY)<=halfSide;
+}
+document.addEventListener('keydown', event => {
+  if (event.code !== 'Space' || event.repeat) return;
+  event.preventDefault();
+  started = true;
+});
+sheet.addEventListener('mousedown', event => {
+  if (!started || event.button!==0 || grab) return;
+  if (Math.hypot(event.offsetX-x,event.offsetY-y)>radius) return;
+  grab = {dx:x-event.offsetX, dy:y-event.offsetY};
+});
+function move(event) {
+  x = event.offsetX + grab.dx;
+  y = event.offsetY + grab.dy;
+}
+sheet.addEventListener('mousemove', event => {
+  if (grab) move(event);
+});
+sheet.addEventListener('mouseup', event => {
+  if (!grab || event.button!==0) return;
+  move(event);
+  if (inSquare()) {
+    points++;
+    lastDrop = now;
+  }
+  place();
+});
+sheet.addEventListener('mouseleave', () => {
+  if (grab) place();
+});
+
+function rect(x,y,w,h,color) {
+  c.fillStyle = color;
+  c.fillRect(x,y,w,h);
+}
+function circle(x,y,r,color) {
+  c.fillStyle = color;
+  c.beginPath();
+  c.arc(x,y,r,0,Math.PI*2);
+  c.fill();
+}
+function label(text,x,y,font,color,align='left') {
+  c.fillStyle = color;
+  c.font = font;
+  c.textAlign = align;
+  c.fillText(text,x,y);
+}
+function stationery() {
+  rect(0,32,640,368,pine);
+  rect(16,103,608,245,'#092822');
+  rect(16,99,608,245,paper);
+  for (let y=117;y<344;y+=18) {
+    for (let x=32;x<620;x+=18) circle(x,y,1,'#d9d5bc');
+  }
+  for (let x=30;x<620;x+=24) {
+    circle(x,99,4,pine);
+    circle(x,344,4,pine);
+  }
+  // Folded envelope sign on the counter.
+  rect(24,55,41,26,gold);
+  c.strokeStyle = pine;
+  c.lineWidth = 3;
+  c.beginPath();
+  c.moveTo(22,54);
+  c.lineTo(44,71);
+  c.lineTo(67,54);
+  c.stroke();
+  label('Sorting Office',78,78,'bold 32px Georgia,serif',paper);
+  if (started) {
+    const flash = Math.max(0,1-(now-lastDrop)/600);
+    label('DELIVERED',510,73,'bold 16px monospace',paper,'right');
+    label(String(points).padStart(2,'0'),605,78,'bold 31px monospace',gold,'right');
+    if (flash>0) {
+      c.globalAlpha = flash;
+      label('+1',534,76-14*(1-flash),'bold 19px monospace',gold,'center');
+      c.globalAlpha = 1;
+    }
+    label('Drag the red ball onto the blue square and release.',320,381,
+          'bold 18px sans-serif',paper,'center');
+  } else {
+    rect(425,47,97,39,gold);
+    label('Space',474,74,'bold 22px sans-serif',pine,'center');
+    label('to start',533,74,'bold 20px sans-serif',paper);
+    label('Deliver the red ball to the blue square.',320,381,
+          'bold 19px sans-serif',paper,'center');
+  }
+}
+function destination() {
+  c.save();
+  c.translate(goalX,goalY);
+  rect(-38,-34,76,76,'#c2c4b1');
+  rect(-38,-38,76,76,'#144399');
+  rect(-35,-35,70,70,'#236be0');
+  c.setLineDash([6,4]);
+  c.lineWidth = 2;
+  c.strokeStyle = '#a9dbff';
+  c.strokeRect(-29,-29,58,58);
+  if (grab && inSquare()) {
+    c.setLineDash([]);
+    c.lineWidth = 4;
+    c.strokeStyle = '#168360';
+    c.strokeRect(-41,-41,82,82);
+  }
+  c.restore();
+}
+function parcel() {
+  circle(x+2,y+(grab?10:4),radius,'rgba(59,37,27,0.17)');
+  circle(x,y,radius,'#952622');
+  circle(x,y-2,24,'#ef392e');
+  circle(x-7,y-11,7,'#ff7661');
+  circle(x-10,y-13,3,'#fff2d4');
+}
+function draw() {
+  stationery();
+  destination();
+  parcel();
+  rect(0,0,640,32,'#191919');
+  rect(16,8,16,16,started?'#fafafa':'#454545');
+  for (let i=0;i<8;i++) rect(200+32*i,8,16,16,points>i?'#fafafa':'#454545');
+}
+function frame(time) {
+  now = time;
+  draw();
+  requestAnimationFrame(frame);
+}
+draw();
+requestAnimationFrame(frame);
+</script>

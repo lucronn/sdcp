@@ -1,0 +1,186 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Ember Tide</title>
+<style>
+  body { margin: 0; background: #071628 }
+  canvas { display: block; cursor: crosshair; touch-action: none }
+</style>
+<canvas width="640" height="400"></canvas>
+<script>
+"use strict";
+const canvas = document.querySelector("canvas");
+const g = canvas.getContext("2d");
+const cream = "#fff2c5";
+const gold = "#f4c880";
+let startTime = null;
+let now = 0;
+let hits = 0;
+let streak = 0;
+const lanterns = [
+  {x: 150, y: 112, speed: .8, phase: 0, red: true},
+  {x: 472, y: 112, speed: .9, phase: 2, red: false},
+  {x: 155, y: 214, speed: -.84, phase: 1, red: false},
+  {x: 484, y: 214, speed: -.95, phase: 4, red: true},
+  {x: 162, y: 310, speed: 1.2, phase: 5, red: true},
+  {x: 480, y: 310, speed: .65, phase: 3, red: true}
+];
+
+function circle(x, y, r, color) {
+  g.beginPath();
+  g.arc(x, y, r, 0, Math.PI * 2);
+  g.fillStyle = color;
+  g.fill();
+}
+
+function label(text, x, y, font, color = cream) {
+  g.font = font;
+  g.textAlign = "center";
+  g.fillStyle = color;
+  g.fillText(text, x, y);
+}
+
+function harbor() {
+  const sky = g.createLinearGradient(0, 32, 0, 400);
+  sky.addColorStop(0, "#0d1e40");
+  sky.addColorStop(.55, "#3c627e");
+  sky.addColorStop(.8, "#e1a883");
+  sky.addColorStop(1, "#215367");
+  g.fillStyle = sky;
+  g.fillRect(0, 32, 640, 368);
+  for (let i = 0; i < 62; i++) {
+    circle(i * 157 % 640, 42 + i * i * 23 % 190, i % 3 ? .75 : 1.3, "#ffe6b9a0");
+  }
+  circle(72, 102, 46, "#ffdf9520");
+  circle(72, 102, 35, "#ffdf9540");
+  circle(72, 102, 29, "#ffdea4");
+  for (let layer = 0; layer < 3; layer++) {
+    g.fillStyle = ["#385071", "#203e59", "#102940"][layer];
+    g.beginPath();
+    g.moveTo(0, 358);
+    for (let x = 0; x <= 640; x += 8) {
+      const edge = Math.abs(320 - x) / 320;
+      const ridge = 96 + 17 * Math.cos(x / 17 + layer) + 22 * Math.cos(x / 37 - layer);
+      g.lineTo(x, 316 + layer * 19 - edge * ridge);
+    }
+    g.lineTo(640, 358);
+    g.fill();
+  }
+  g.fillStyle = "#102940";
+  g.fillRect(533, 215, 9, 80);
+  for (let i = 0; i < 3; i++) {
+    const roof = 198 + i * 24;
+    const span = 29 + i * 8;
+    g.beginPath();
+    g.moveTo(537, roof - 22);
+    g.quadraticCurveTo(537, roof, 537 - span, roof - 2);
+    g.quadraticCurveTo(537, roof + 23, 537 + span, roof - 2);
+    g.quadraticCurveTo(537, roof, 537, roof - 22);
+    g.fill();
+    g.fillRect(521, roof + 4, 32, 24);
+    g.fillStyle = gold;
+    for (let dx = -9; dx <= 9; dx += 9) g.fillRect(535 + dx, roof + 9, 4, 7);
+    g.fillStyle = "#102940";
+  }
+  g.fillStyle = "#0e2942";
+  g.fillRect(0, 350, 640, 50);
+  for (let i = 0; i < 70; i++) {
+    g.fillStyle = i % 4 ? "#7eb7c438" : "#ffd3956b";
+    g.fillRect(i * 139 % 640, 351 + i * 29 % 48, 6 + i % 24, 1.5);
+  }
+}
+
+function opening() {
+  label("Ember Tide", 320, 139, "italic bold 65px Georgia, serif");
+  circle(320, 224, 50, gold);
+  circle(320, 224, 47, "#0b172b");
+  g.beginPath();
+  g.moveTo(302, 194);
+  g.lineTo(352, 224);
+  g.lineTo(302, 254);
+  g.fillStyle = "#ffffff";
+  g.fill();
+  g.fillStyle = "#102940";
+  g.beginPath();
+  g.roundRect(151, 298, 338, 38, 19);
+  g.fill();
+  label("Catch the red lanterns. Avoid green.", 320, 323, "bold 17px sans-serif");
+}
+
+function position(lantern) {
+  const t = (now - startTime) / 1000;
+  return {
+    x: lantern.x + 90 * Math.sin(lantern.speed * t + lantern.phase),
+    y: lantern.y + 6 * Math.sin(2 * t + lantern.phase)
+  };
+}
+
+function light(lantern) {
+  const {x, y} = position(lantern);
+  if (lantern.returnAt > now) {
+    const remaining = (lantern.returnAt - now) / 650;
+    g.globalAlpha = remaining;
+    label(lantern.red ? "+1" : "Streak lost", x, y - 24 * (1 - remaining), "bold 23px sans-serif");
+    g.globalAlpha = 1;
+    return;
+  }
+  g.fillStyle = gold;
+  g.fillRect(x - 1, y + 23, 2, 19);
+  g.fillRect(x - 10, y - 32, 20, 64);
+  circle(x, y + 41, 3, gold);
+  circle(x, y, 30, "#122138");
+  circle(x, y, 28, lantern.red ? "#fa383e" : "#21d481");
+  g.strokeStyle = "#53273950";
+  g.lineWidth = 2;
+  for (let radius of [9, 20]) {
+    g.beginPath();
+    g.ellipse(x, y, radius, 27, 0, 0, Math.PI * 2);
+    g.stroke();
+  }
+  circle(x, y, 8, cream);
+  circle(x, y, 5, lantern.red ? "#ed2634" : "#14a667");
+}
+
+canvas.addEventListener("click", event => {
+  if (event.button !== 0) return;
+  const x = event.offsetX;
+  const y = event.offsetY;
+  if (startTime === null) {
+    if (x >= 302 && x <= 352 && Math.abs(y - 224) <= (352 - x) * .6) startTime = now;
+    return;
+  }
+  for (const lantern of lanterns) {
+    if (lantern.returnAt > now) continue;
+    const p = position(lantern);
+    if (Math.hypot(p.x - x, p.y - y) > 28) continue;
+    if (lantern.red) {
+      hits++;
+      streak++;
+    } else {
+      streak = 0;
+    }
+    lantern.returnAt = now + 650;
+    break;
+  }
+});
+
+function frame(time) {
+  now = time;
+  harbor();
+  if (startTime === null) {
+    opening();
+  } else {
+    label("HITS   " + hits + "      /      STREAK   " + streak, 320, 61, "bold 17px monospace");
+    lanterns.forEach(light);
+  }
+  g.fillStyle = "#090f1b";
+  g.fillRect(0, 0, 640, 32);
+  g.fillStyle = startTime === null ? "#454545" : "#fafafa";
+  g.fillRect(16, 8, 16, 16);
+  for (let i = 0; i < 8; i++) {
+    g.fillStyle = i < hits ? "#fafafa" : "#454545";
+    g.fillRect(200 + 32 * i, 8, 16, 16);
+  }
+  requestAnimationFrame(frame);
+}
+frame(0);
+</script>

@@ -1,0 +1,185 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Kiln Four</title>
+<style>
+  body { margin: 0; background: #f7ebd5 }
+  canvas { display: block; touch-action: none }
+</style>
+<canvas width="640" height="400"></canvas>
+<script>
+"use strict";
+const canvas = document.querySelector("canvas");
+const g = canvas.getContext("2d");
+const ink = "#252843";
+const paper = "#f7ebd5";
+const glaze = ["#fff5dd", "#f16231", "#15b7ad"];
+const left = 242;
+const topEdge = 60;
+const pitch = 52;
+const columns = Array.from({length: 7}, () => []);
+let now = 0;
+let started = false;
+let count = 0;
+let turn = 1;
+let falling = null;
+let nextTime = 0;
+let result = "";
+let winningLine = [];
+
+function lineAt(x, y, owner) {
+  for (const [dx, dy] of [[1, 0], [0, 1], [1, 1], [1, -1]]) {
+    const line = [[x, y]];
+    for (const step of [-1, 1]) {
+      let i = x + dx * step;
+      let j = y + dy * step;
+      while (columns[i]?.[j] === owner) {
+        line.push([i, j]);
+        i += dx * step;
+        j += dy * step;
+      }
+    }
+    if (line.length >= 4) return line;
+  }
+  return [];
+}
+
+function chooseColumn() {
+  const open = [3, 2, 4, 1, 5, 0, 6].filter(x => columns[x].length < 6);
+  for (const owner of [2, 1]) {
+    for (const x of open) {
+      if (lineAt(x, columns[x].length, owner).length) return x;
+    }
+  }
+  return open[0];
+}
+
+function drop(x) {
+  const y = columns[x].length;
+  falling = {x, y, start: now, duration: 150 + (5 - y) * 42};
+}
+
+function settle() {
+  const {x, y} = falling;
+  falling = null;
+  columns[x].push(turn);
+  if (turn === 1) count++;
+  winningLine = lineAt(x, y, turn);
+  if (winningLine.length) result = turn === 1 ? "You win!" : "Kiln wins!";
+  else if (columns.every(column => column.length === 6)) result = "Draw";
+  nextTime = now + (result ? 2100 : 460);
+  turn = 3 - turn;
+}
+
+function advance() {
+  if (falling) {
+    if (now - falling.start >= falling.duration) settle();
+  } else if (now >= nextTime) {
+    if (result) {
+      columns.forEach(column => column.length = 0);
+      result = "";
+      winningLine = [];
+      turn = 1;
+    } else if (turn === 2) {
+      drop(chooseColumn());
+    }
+  }
+}
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Enter" && !event.repeat) started = true;
+});
+
+canvas.addEventListener("click", event => {
+  if (event.button !== 0 || !started || falling || result || turn !== 1) return;
+  const x = Math.floor((event.offsetX - left) / pitch);
+  if (event.offsetY < topEdge || event.offsetY >= topEdge + pitch * 6) return;
+  if (columns[x]?.length < 6) drop(x);
+});
+
+function box(x, y, w, h, radius, color) {
+  g.beginPath();
+  g.roundRect(x, y, w, h, radius);
+  g.fillStyle = color;
+  g.fill();
+}
+
+function disc(x, y, owner, radius = 21) {
+  g.beginPath();
+  g.arc(x, y, radius, 0, Math.PI * 2);
+  g.fillStyle = glaze[owner];
+  g.fill();
+  if (owner) {
+    g.beginPath();
+    g.arc(x, y, radius * .71, 0, Math.PI * 2);
+    g.strokeStyle = "#2725414d";
+    g.lineWidth = 2;
+    g.stroke();
+  }
+}
+
+function words(text, x, y, font, color = ink) {
+  g.fillStyle = color;
+  g.font = font;
+  g.fillText(text, x, y);
+}
+
+function panel() {
+  words("Kiln", 27, 120, "900 68px serif");
+  words("Four", 27, 176, "900 68px serif", "#b94425");
+  box(30, 193, 169, 3, 1, ink);
+  disc(44, 221, 1, 13);
+  disc(44, 254, 2, 13);
+  words("You", 68, 227, "bold 18px sans-serif");
+  words("Kiln  /  CPU", 68, 260, "bold 18px sans-serif");
+  if (!started) {
+    words("Default  ·  You first", 31, 300, "15px sans-serif");
+    box(30, 318, 171, 48, 10, ink);
+    words("Enter", 45, 349, "bold 21px monospace", paper);
+    words("to start", 121, 348, "16px sans-serif", paper);
+  } else {
+    const status = turn === 1 ? (falling ? "Dropping…" : "Your turn") : "Kiln’s turn";
+    words(result || status, 30, 319, "bold 29px serif");
+    const hint = result ? "Next board soon" : turn === 2 ? "Computer playing" : "Click a column";
+    words(hint, 31, 348, "16px sans-serif");
+  }
+}
+
+function board() {
+  box(231, 55, 386, 334, 21, "#b5987e");
+  box(231, 49, 386, 334, 21, ink);
+  for (let x = 0; x < 7; x++) {
+    const cx = left + pitch * (x + .5);
+    for (let y = 0; y < 6; y++) {
+      const cy = topEdge + pitch * (5.5 - y);
+      disc(cx, cy, columns[x][y] || 0);
+    }
+  }
+  for (const [x, y] of winningLine) {
+    box(left + pitch * x + 21, topEdge + pitch * (5 - y) + 21, 10, 10, 5, paper);
+  }
+  if (falling) {
+    const progress = (now - falling.start) / falling.duration;
+    const row = (5 - falling.y) * progress * progress;
+    disc(left + pitch * (falling.x + .5), topEdge + pitch * (row + .5), turn);
+  }
+}
+
+function frame(time) {
+  now = time;
+  if (started) advance();
+  g.fillStyle = paper;
+  g.fillRect(0, 32, 640, 368);
+  panel();
+  board();
+  g.fillStyle = "#17182a";
+  g.fillRect(0, 0, 640, 32);
+  g.fillStyle = started ? "#fafafa" : "#454545";
+  g.fillRect(16, 8, 16, 16);
+  for (let i = 0; i < 8; i++) {
+    g.fillStyle = i < count ? "#fafafa" : "#454545";
+    g.fillRect(200 + i * 32, 8, 16, 16);
+  }
+  requestAnimationFrame(frame);
+}
+frame(0);
+</script>

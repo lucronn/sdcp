@@ -1,0 +1,331 @@
+--- a/agent.py
++++ b/agent.py
+@@ -6664,5 +6664,10 @@
+
+ def runner_objects(image):
+-    """Find a continuous floor edge and silhouettes intersecting the running lane."""
++    scene = runner_scene(image)
++    return scene[:2] if scene else None
++
++
++def runner_scene(image):
++    """Find the floor, intersecting silhouettes and whether they share a lower track."""
+     w, h = image.size
+     if w < 32 or h < 16:
+@@ -6674,12 +6679,17 @@
+     rows = contrast.point(threshold(45)).resize((1, h), Image.Resampling.BOX).tobytes()
+     edges = [y for y in range(h // 2, h * 9 // 10) if rows[y] >= 190]
+-    if len(edges) >= 3 and edges[2] - edges[0] < h * .08:
+-        floor = edges[0]
++    # A lone horizon can precede the tightly spaced edges of the track.
++    # Examine only the top seam of each band, never a stripe within it.
++    for i, floor in enumerate(edges[:-2]):
++        if edges[i + 2] - floor >= h * .08 or (i and floor - edges[i - 1] < h * .08):
++            continue
+         # Include enough headroom for a tall actor to separate from the sky.
+         top, parts = runner_lane(image, floor, round(h * .20))
+         figures = [(l, top + t, r, top + b) for l, t, r, b in parts
+                    if t > 0 and floor - (top + b) <= 3 and b - t >= h * .025 and 3 <= r - l <= w * .17]
++        if i and len(figures) >= 2:
++            return floor, figures, True
+         if figures and any(t == 0 and top + b >= floor - 3 for _, t, _, b in parts):
+-            return floor, figures
++            return floor, figures, False
+     palette = image.resize((32, 24), Image.Resampling.BOX).quantize(colors=8)
+     _, index = max(palette.getcolors())
+@@ -6728,5 +6738,5 @@
+                 continue
+         groups.append((left, high, right, low))
+-    return floor, groups
++    return floor, groups, False
+
+
+@@ -6832,5 +6842,5 @@
+
+     def decide(self, image, obs):
+-        scene = runner_objects(image)
++        scene = runner_scene(image)
+         if scene is None and self.first_landing(image, obs.elapsed_s):
+             return "press_key", {"key": self.key}
+@@ -6842,5 +6852,5 @@
+             self.previous_time = None
+             return 'skip', {}
+-        floor, boxes = scene
++        floor, boxes, lower_track = scene
+         w, h = image.size
+         dt = now - self.previous_time if self.previous_time is not None else 0.
+@@ -6894,8 +6904,10 @@
+             crossing = (b[2] - b[0] + aw) / speed
+             candidates.append((gap / speed, speed, crossing, b[3] - b[1]))
+-        if not candidates or now - self.last_jump < self.jump_recovery:
++        if (not candidates or now - self.last_jump < self.jump_recovery
++                or (getattr(obs, 'held', None) or {}).get('keys')
++                or getattr(obs, 'program_left_s', 0) > 0):
+             return 'skip', {}
+         previous_speed = self.speed
+-        contact, self.speed, crossing, _ = min(candidates)
++        contact, self.speed, crossing, obstacle_height = min(candidates)
+         fps = max(1, min(120, obs.info.get('fps', 20)))
+         grid = max(1, min(16, obs.info.get('grid_frames', 4)))
+@@ -6905,7 +6917,11 @@
+         # Broad silhouettes can merge with background objects a turn before
+         # contact. Commit the jump while both motion estimates still agree.
+-        if (crossing > .75 and aw > w * .10 and previous_speed
+-                and abs(previous_speed - self.speed) < .1 * previous_speed):
+-            lead = max(lead, grid / fps)
++        if previous_speed and abs(previous_speed - self.speed) < .1 * previous_speed:
++            if crossing > .75 and aw > w * .10:
++                lead = max(lead, grid / fps)
++            # A tall obstacle spanning two decision intervals needs room
++            # for ascent before its leading edge reaches the runner.
++            elif lower_track and crossing * fps > 2 * grid and obstacle_height >= ah * 2 / 3:
++                lead = max(lead, min(.27, .50 - crossing / 2))
+         wait = round((contact - lead) * fps) - grid
+         # The first long crossing may obscure the runner before we have landing history.
+@@ -6917,5 +6933,7 @@
+         short = short_runner_jump(candidates, ah)
+         self.jump_recovery = .30 if short else .42
+-        hold_frames = max(2, round((.10 if short else .38) * fps))
++        tap = re.search(r'\btap (?:the )?' + re.escape(self.key) + r'(?: key)? to (?:jump|hop|leap)\b',
++                        obs.info.get('controls', ''), re.I)
++        hold_frames = max(2, round((.10 if short or tap else .38) * fps))
+         self.last_jump = now + (grid + wait) / fps
+         steps = [{'keys': [], 'duration_frames': wait}] if wait else []
+@@ -8309,5 +8327,5 @@
+ def shot_roles(gesture, text):
+     """Require one literal click, motion, and agreement on every named role."""
+-    from targeting import AIMING, CLICK, DURATION, MOTION, NOUN, PENALTY, PRIMARY, reserved_word, singular
++    from targeting import AIMING, CLICK, DURATION, MOTION, NOUN, PENALTY, PRIMARY, SCORE_EVENT, reserved_word, singular
+     gesture = re.sub(rf"^{AIMING},? (?:and |then )(?={CLICK} )", "", gesture)
+     command, _, warning = gesture.partition(". ")
+@@ -8317,4 +8335,7 @@
+         gesture = command
+     obj = rf"(?:(?:a|each|every|all|the|as many) )?(?:{MOTION} )?{COLOR_NAME} ([a-z]+)"
++    group = re.fullmatch(
++        rf"{CLICK} (?:on )?(?:the |all )?{MOTION} {COLOR_NAME} (targets|objects)"
++        rf",? and (?:avoid|ignore) (?:the )?{COLOR_NAME} (?:ones|\2)", gesture)
+     strike = r"(?:shoot|hit|tag|pop|strike|catch)"
+     keep = r"(?:keep your (?:streak|combo) (?:alive|going)|maintain your (?:streak|combo))"
+@@ -8322,7 +8343,8 @@
+     hit, avoid, names = set(), set(), set()
+     unfamiliar = set()
++    named_goals, named_penalties = set(), set()
+     click = moving = False
+     for clause in re.split(r"\. |,? and (?=avoid |ignore |leave |let |spare )", brief):
+-        if not clause:
++        if not clause or SCORE_EVENT.fullmatch(clause):
+             continue
+         loss = re.fullmatch(rf"(?:a miss or )?a {COLOR_NAME} (?:hit|shot|click) "
+@@ -8348,4 +8370,5 @@
+             (avoid, rf"(?:let|leave) {obj} (?:alone|pass|go by)"),
+             (avoid, rf"{obj}(?: and empty (?:water|space|air))? count as misses"),
++            (avoid, rf"{obj} (?:{PENALTY}|(?:briefly|temporarily) (?:close|shut down) the (?:range|arena))"),
+         ):
+             match = re.fullmatch(pattern, clause)
+@@ -8360,4 +8383,6 @@
+         if match[2] not in ("one", "ones"):
+             names.add(singular(match[2]))
++            if group and clause in text:
++                (named_goals if role is hit else named_penalties).add(singular(match[2]))
+             if not re.fullmatch(NOUN, match[2]):
+                 if reserved_word(match[2], COLOR_NAME) or reserved_word(singular(match[2]), COLOR_NAME):
+@@ -8371,7 +8396,11 @@
+                 else:
+                     return
+-    # For unfamiliar nouns require the click, objective and exclusion to
+-    # independently name the same object, with two positive mentions.
+-    if unfamiliar and unfamiliar != {"click", "goal", "exclude"}:
++    # Resolve a generic plural only if the goal independently describes both
++    # colors with one shared noun. The final color check rejects a reversal.
++    paired = group and named_goals == named_penalties and len(named_goals) == 1 and names != named_goals
++    if paired:
++        names.discard(singular(group[2]))
++    required = {"goal", "exclude"} if paired else {"click", "goal", "exclude"}
++    if unfamiliar and unfamiliar != required:
+         return
+     if penalty and penalty[1] not in avoid:
+@@ -8429,7 +8458,17 @@
+         rf"(?:hold|press and hold) {button}(?: down)? on (?:the |a )?{COLOR_NAME} ({noun})"
+         rf"(?:,| and) (?:then )?drag it (?:onto|into|to) (?:the |a )?{COLOR_NAME} ({noun})"
+-        r",? (?:and |then )?release(?: it)?(?: there)?(?:\. repeat for the next (?:delivery|drop))?", gesture)
++        r",? (?:and |then )?release(?: it)?(?: there| inside)?(?:\. repeat for the next (?:delivery|drop))?", gesture)
+     if transfer:
+         first, item, second, destination = transfer.groups()
++        # The tally can give the cargo a different name. Require the placement
++        # to repeat both colored objects before accepting an unfamiliar noun.
++        tally = re.fullmatch(
++            rf"(?:deliver|move|drop|place) as many {first} ([a-z]+s) as (?:you can|possible)\. "
++            rf"(?:move|place|drop|put|drag) (?:the |a )?{first} {item} (?:on|onto|to|into|in) "
++            rf"(?:the |a )?{second} {destination} to score"
++            r"(?: and (?:reveal|show|get) (?:the next|a new) (?:pair|delivery))?", text)
++        if (tally and first != second and not reserved_word(tally[1], COLOR_NAME)
++                and (tally[1] == item + "s" or not re.fullmatch(rf"{noun}s?", tally[1]))):
++            return f"drag the {first} {item} onto the {second} {destination}", "deliver as many items as possible"
+         objective = (rf"(?:deliver|move|drop|place) as many {first} {item}s as (?:you can|possible)"
+                      r"(?:\. (?:each|every) (?:successful )?(?:delivery|drop) lights (?:a|one) (?:dot|light|square)"
+@@ -9051,6 +9090,41 @@
+
+
+-def posted_drag_key(jpeg, key, *, caption=False):
++def venue_prompt(jpeg, key, venue):
++    """Read a keycap followed by a reversed-contrast opening instruction."""
++    gray = game_thumbnail(jpeg, 896).convert("L")
++    found = False
++    for plane in (gray, ImageChops.invert(gray)):
++        mask = plane.point(threshold(round(sum(plane.getextrema()) / 2)))
++        for left, top, right, bottom in component_boxes(mask, join_letters=True):
++            height = bottom - top
++            if not 2 < (right - left) / height < 6:
++                continue
++            reading = glyph_readings(plane.crop((left - 3, top - 3, right + 3, bottom + 3)))
++            if not reading:
++                continue
++            if found or reading != (key, True):
++                return False
++            background = ImageChops.invert(mask)
++            caps = [box for box in component_boxes(background)
++                    if box[0] < left and box[1] < top and box[2] > right and box[3] > bottom
++                    and box[2] - box[0] <= 2 * (right - left) and box[3] - box[1] <= 3 * height]
++            if len(caps) != 1:
++                return False
++            row = sorted(box for box in component_boxes(background, join_letters=True)
++                         if box[0] >= caps[0][2] and top <= (box[1] + box[3]) / 2 <= bottom)
++            if len(row) != 3 or row[0][0] - caps[0][2] > 2 * height:
++                return False
++            for (l, t, r, b), word in zip(row, ("to", "open", venue)):
++                patch = plane.crop((l - 3, t - 3, r + 3, b + 3))
++                if print_match(patch, label_shapes(word)[1], len(word))[0] >= .32:
++                    return False
++            found = True
++    return found
++
++
++def posted_drag_key(jpeg, key, *, caption=False, venue=None):
+     """Read a complete start caption when a five-letter key alone is uncertain."""
++    if venue:
++        return venue_prompt(jpeg, key, venue)
+     if not caption and key_prompt(jpeg, key):
+         return True
+@@ -9087,4 +9161,5 @@
+         self.controls = gameplay
+         self.require_caption = False
++        self.venue = None
+         self.title = None
+         self.pending = None
+@@ -9133,5 +9208,6 @@
+         posted = False
+         if guarded and tool == "press_key" and self.controls.startswith("drag ") and self.applied is None:
+-            if not entry_frames(obs) or not posted_drag_key(obs.image, value, caption=self.require_caption):
++            if not entry_frames(obs) or not posted_drag_key(
++                    obs.image, value, caption=self.require_caption, venue=self.venue):
+                 return skip
+             posted = True
+@@ -9173,5 +9249,5 @@
+                 if self.require_caption:
+                     # A footer can look like the key after the full prompt vanished.
+-                    if posted_drag_key(obs.image, value, caption=True):
++                    if posted_drag_key(obs.image, value, caption=True, venue=self.venue):
+                         return skip
+                 elif change < 4.5 and key_prompt(obs.image, value):
+@@ -9359,4 +9435,9 @@
+
+
++OPEN_VENUE = re.compile(
++    r"(?:press|tap|hit) (?:the )?(space(?:[ -]?bar)?|enter|return)(?: key)? to open "
++    r"(?:the|your) (dock|harbou?r|port|station|depot|workshop|warehouse|factory|yard|shop)")
++
++
+ def mouse_instructions(controls, goal):
+     """Split a primary mouse binding from the object it acts on, retaining its modifiers."""
+@@ -9369,5 +9450,5 @@
+         for field, other in ((controls, goal), (goal, controls)):
+             launch, _, rest = field.partition(". ")
+-            start = re.fullmatch(command, launch)
++            start = re.fullmatch(command, launch) or OPEN_VENUE.fullmatch(launch)
+             # Loading an activity needs a complete photographed start caption.
+             if launch.startswith("load ") and not re.search(
+@@ -9761,4 +9842,8 @@
+                     self.guarded_start = value if guarded else None
+                     self.pointer_start.require_caption = any(field.startswith("load ") for field in original)
++                    for field in original:
++                        if venue := OPEN_VENUE.fullmatch(field.partition(". ")[0]):
++                            self.pointer_start.venue = venue[2]
++                            self.pointer_start.require_caption = True
+             self.title = self.attempt = None
+             self.started = False
+--- a/disc_board.py
++++ b/disc_board.py
+@@ -200,30 +200,29 @@
+         return None
+     board = tuple(sum(1 << int(i) for i in np.flatnonzero(count >= 6)) for count in (dark, light))
+-    if np.any(known == 0):
+-        unknown = known == 0
++
++    def contrast(a, b):
++        pixels = samples([(-a, 0), (a, 0), (0, -a), (0, a),
++                          (-b, -b), (-b, b), (b, -b), (b, b)])
++        return np.abs(pixels - surface).max(axis=3) >= 58
++
++    # Wide rings can leave all eight center samples the color of an empty cell.
++    rim = (contrast(.16, .11) | contrast(.20, .14)).sum(axis=0)
++    unknown = (known == 0) | ((blank >= 6) & (rim >= 7))
++    if np.any(unknown):
+         hints = sum(1 << int(i) for i in np.flatnonzero(unknown))
+         moves = legal(*board), legal(*board[::-1])
+         if all(hints & ~side for side in moves):
+             return None
+-
+-        def contrast(radius, diagonal):
+-            a, b = radius, diagonal
+-            pixels = samples([(-a, 0), (a, 0), (0, -a), (0, a),
+-                              (-b, -b), (-b, b), (b, -b), (b, b)])
+-            return np.abs(pixels[:, unknown] - surface).max(axis=2) >= 58
+-
+         dots = samples([(0, 0)])[0][unknown]
+         distance = np.abs(dots - surface).max(axis=1)
+         if np.all(distance >= 60) and np.all(np.ptp(dots, axis=1) >= 64):
+-            if contrast(.24, .17).any():
++            if contrast(.24, .17)[:, unknown].any():
+                 return None
+         else:
+             # Hollow hints must outline exactly one side's legal moves.
+             # Sample the same inner radius on diagonals to stay inside small rings.
+-            if (hints not in moves or np.any(distance >= 58)
+-                    or contrast(.06, .042).any() or contrast(.28, .20).any()):
+-                return None
+-            rim = contrast(.16, .11) | contrast(.20, .14)
+-            if np.any(rim.sum(axis=0) < 7):
++            if (hints not in moves or np.any(distance >= 58) or np.any(rim[unknown] < 7)
++                    or contrast(.06, .042)[:, unknown].any()
++                    or contrast(.28, .20)[:, unknown].any()):
+                 return None
+     return board
+@@ -246,4 +245,13 @@
+         bands = surface.mean(axis=axis) > .4
+         edges = np.flatnonzero(np.diff(bands, prepend=False, append=False))
++        # A painted frame can add a narrow band beyond either outer divider.
++        # Trim only the exterior, up to one eighth of an estimated cell.
++        framed = len(edges) > 16
++        if framed:
++            limit = len(bands) / 64
++            if edges[1] - edges[0] <= limit:
++                edges = edges[2:]
++            if edges[-1] - edges[-2] <= limit:
++                edges = edges[:-2]
+         if len(edges) != 16:
+             return None
+@@ -254,4 +262,14 @@
+         if pitch < 10 or np.abs(dividers - expected).max() > max(2, pitch / 8):
+             return None
++        if framed:
++            # The frame clips the outer cells. Fit the seven divider midpoints
++            # about the middle line, then round the origin and full span once.
++            centers = dividers.mean(axis=1)
++            offsets = np.arange(-3, 4)
++            step = (centers @ offsets) / (offsets @ offsets)
++            start = round(centers.mean() - 4 * step)
++            end = start + round(8 * step)
++            if step < 10 or start < 0 or end > len(bands):
++                return None
+         spans.append((start, end - start))
+     (left, width), (top, height) = spans

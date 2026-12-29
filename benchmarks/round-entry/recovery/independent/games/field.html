@@ -1,0 +1,192 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+  body { margin: 0 }
+  canvas { display: block }
+</style>
+<canvas width="640" height="400"></canvas>
+<script>
+"use strict";
+const canvas = document.querySelector("canvas");
+const ctx = canvas.getContext("2d");
+let started = false;
+let released = false;
+let points = 0;
+
+const columns = 11;
+const rows = 9;
+const size = columns * rows;
+const pattern = [3, 8, 12, 16, 26, 32, 35, 40, 45, 53, 60, 63, 68, 76, 81, 89, 95];
+const open = new Set();
+let round = 0;
+let mines = new Set(pattern);
+let status = "";
+let resetAt = null;
+
+function neighbors(index) {
+  const result = [];
+  const row = Math.floor(index / columns);
+  const col = index % columns;
+  for (let y = Math.max(0, row - 1); y <= Math.min(rows - 1, row + 1); y++) {
+    for (let x = Math.max(0, col - 1); x <= Math.min(columns - 1, col + 1); x++) {
+      const next = y * columns + x;
+      if (next !== index) result.push(next);
+    }
+  }
+  return result;
+}
+
+function nearbyMines(index) {
+  return neighbors(index).filter(tile => mines.has(tile)).length;
+}
+
+function reveal(index) {
+  if (open.has(index) || status) return;
+  if (open.size === 0 && mines.has(index)) {
+    let spare = (index + 37) % size;
+    while (mines.has(spare)) spare = (spare + 1) % size;
+    mines.delete(index);
+    mines.add(spare);
+  }
+  if (mines.has(index)) {
+    status = "Mine struck";
+    return;
+  }
+  const queue = [index];
+  while (queue.length) {
+    const tile = queue.pop();
+    if (open.has(tile)) continue;
+    open.add(tile);
+    if (nearbyMines(tile) === 0) queue.push(...neighbors(tile));
+  }
+  points++;
+  if (open.size === size - mines.size) status = "Field clear";
+}
+
+document.addEventListener("keydown", event => {
+  if (!started && event.key === "Enter" && !event.repeat) started = true;
+});
+document.addEventListener("keyup", event => {
+  if (started && event.key === "Enter") released = true;
+});
+canvas.addEventListener("click", event => {
+  if (!released || event.button !== 0) return;
+  const col = Math.floor((event.offsetX - 24) / 36);
+  const row = Math.floor((event.offsetY - 54) / 36);
+  if (col < 0 || col >= columns || row < 0 || row >= rows) return;
+  reveal(row * columns + col);
+});
+
+function box(x, y, width, height, color) {
+  ctx.fillStyle = color;
+  ctx.fillRect(x, y, width, height);
+}
+
+function label(text, x, y, font, color = "#f2f7f9") {
+  ctx.fillStyle = color;
+  ctx.font = font;
+  ctx.fillText(text, x, y);
+}
+
+function mine(x, y) {
+  ctx.save();
+  ctx.translate(x, y);
+  for (let i = 0; i < 4; i++) {
+    box(-1.5, -12, 3, 24, "#301925");
+    ctx.rotate(Math.PI / 4);
+  }
+  ctx.beginPath();
+  ctx.arc(0, 0, 8, 0, 2 * Math.PI);
+  ctx.fillStyle = "#301925";
+  ctx.fill();
+  ctx.restore();
+  box(x - 4, y - 4, 3, 3, "#ffdf97");
+}
+
+function paintField() {
+  box(18, 48, 406, 334, "#091620");
+  const inks = ["", "#7ad4ff", "#75ecb0", "#ff976a", "#d9acff", "#ffda66"];
+  for (let index = 0; index < size; index++) {
+    const x = 24 + index % columns * 36;
+    const y = 54 + Math.floor(index / columns) * 36;
+    if (open.has(index)) {
+      box(x, y, 34, 34, "#192f40");
+      const count = nearbyMines(index);
+      if (count) label(String(count), x + 10, y + 25, "bold 23px monospace", inks[count]);
+    } else if (status && mines.has(index)) {
+      box(x, y, 34, 34, status === "Field clear" ? "#71d9bc" : "#ff745c");
+      mine(x + 17, y + 17);
+    } else {
+      box(x, y, 34, 34, "#43647b");
+      box(x, y, 34, 31, "#749caf");
+      box(x, y, 34, 2, "#a1c6d3");
+      box(x + 15, y + 14, 4, 4, "#52778c");
+    }
+  }
+}
+
+function paintPanel() {
+  const yellow = "#ffca57";
+  const muted = "#a2bdcf";
+  for (let i = 0; i < 11; i++) {
+    const x = 451 + 15 * i;
+    ctx.beginPath();
+    ctx.moveTo(x, 53);
+    ctx.lineTo(x + 9, 53);
+    ctx.lineTo(x + 3, 64);
+    ctx.lineTo(x - 6, 64);
+    ctx.fillStyle = yellow;
+    ctx.fill();
+  }
+  label("BASALT", 445, 109, "900 39px sans-serif");
+  label("WATCH", 445, 148, "900 39px sans-serif");
+  label("MINES", 447, 187, "bold 15px monospace", muted);
+  label(String(mines.size), 582, 187, "bold 22px monospace", yellow);
+  label("SAFE LEFT", 447, 219, "bold 15px monospace", muted);
+  label(String(size - open.size - mines.size), 582, 219, "bold 22px monospace");
+  box(447, 236, 163, 2, "#466076");
+  label("Clear safe tiles.", 447, 263, "bold 17px sans-serif");
+  label("Avoid the mines.", 447, 286, "bold 17px sans-serif");
+  if (!started) {
+    box(447, 313, 165, 51, yellow);
+    label("Enter to start", 467, 345, "bold 18px sans-serif", "#101f2c");
+  } else if (status) {
+    label(status, 447, 334, "bold 23px sans-serif", yellow);
+    label("New field soon", 447, 360, "16px sans-serif", muted);
+  } else {
+    label("Left-click a tile", 447, 330, "bold 18px sans-serif", yellow);
+    label("to reveal it.", 447, 354, "bold 18px sans-serif", yellow);
+  }
+}
+
+function drawScore() {
+  ctx.fillStyle = "#16191c";
+  ctx.fillRect(0, 0, 640, 32);
+  ctx.fillStyle = started ? "#fafafa" : "#454545";
+  ctx.fillRect(16, 8, 16, 16);
+  for (let i = 0; i < 8; i++) {
+    ctx.fillStyle = points > i ? "#fafafa" : "#454545";
+    ctx.fillRect(200 + 32 * i, 8, 16, 16);
+  }
+}
+
+function frame(time) {
+  if (status) {
+    if (resetAt === null) resetAt = time + 1400;
+    if (time >= resetAt) {
+      round++;
+      mines = new Set(pattern.map(index => (index + round * 17) % size));
+      open.clear();
+      status = "";
+      resetAt = null;
+    }
+  }
+  box(0, 32, 640, 368, "#112535");
+  paintField();
+  paintPanel();
+  drawScore();
+  requestAnimationFrame(frame);
+}
+
+frame(0);
+</script>
