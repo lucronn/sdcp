@@ -1,0 +1,154 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Dusty Paces</title>
+<style>body { margin: 0; } canvas { display:block; }</style>
+<canvas width="640" height="400"></canvas>
+<script>
+const pen = document.querySelector("canvas").getContext("2d");
+const ink = "#26213e";
+const paper = "#fff4cb";
+const ground = 304;
+const courier = 122;
+let running = false;
+let points = 0;
+let time = 0;
+let lastFrame;
+let takeoff = -2;
+let contact = -2;
+let held = false;
+let entering = true;
+let tank = 482;
+let hit = false;
+let index = 0;
+
+document.addEventListener("keydown", event => {
+  if (event.code !== "Space") return;
+  event.preventDefault();
+  if (held || event.repeat) return;
+  held = true;
+  if (!running) running = true;
+  else if (time - takeoff >= 1) takeoff = time;
+});
+document.addEventListener("keyup", event => {
+  if (event.code === "Space") held = false;
+});
+
+function box(x, y, width, height, color, radius = 0) {
+  pen.fillStyle = color;
+  pen.beginPath();
+  pen.roundRect(x, y, width, height, radius);
+  pen.fill();
+}
+function disk(x, y, radius, color) {
+  pen.beginPath();
+  pen.arc(x, y, radius, 0, Math.PI * 2);
+  pen.fillStyle = color;
+  pen.fill();
+}
+function label(text, x, y, size, color = ink) {
+  pen.fillStyle = color;
+  pen.font = "900 " + size + "px sans-serif";
+  pen.fillText(text, x, y);
+}
+function landscape() {
+  const sky = pen.createLinearGradient(0, 32, 0, ground);
+  sky.addColorStop(0, "#f58a64");
+  sky.addColorStop(1, "#ffdea1");
+  box(0, 32, 640, 368, sky);
+  disk(488, 155, 74, "#ffefab");
+  for (let i = 0; i < 8; i++) {
+    const x = (i * 110 + 880 - time * 7 % 880) % 880 - 110;
+    box(x, 68 + i * 21, 34 + i * 5, 4, "#ffdfa0", 2);
+  }
+  for (let layer = 0; layer < 2; layer++) {
+    pen.beginPath();
+    pen.moveTo(0, ground);
+    for (let x = 0; x <= 640; x += 8) {
+      const angle = (x + time * (17 + layer * 15)) / 65 + layer * 4;
+      pen.lineTo(x, 224 + layer * 44 + 24 * Math.sin(angle) + 8 * Math.sin(angle * 2));
+    }
+    pen.lineTo(640, ground);
+    pen.fillStyle = layer ? "#c16055" : "#e3845b";
+    pen.fill();
+  }
+  box(0, ground, 640, 96, "#793e51");
+  box(0, ground, 640, 10, paper);
+  box(0, ground + 10, 640, 9, "#dd885c");
+  for (let i = -1; i <= 9; i++) {
+    const x = i * 76 - time * 180 % 76;
+    box(x, 324, 50, 4, "#b05a54");
+    box(x + 19, 358, 28, 5, "#aa5453");
+  }
+}
+function drawTank() {
+  const x = Math.round(tank);
+  box(x - 9, ground - 39, 18, 9, ink, 2);
+  box(x - 19, ground - 34, 38, 34, ink, 6);
+  box(x - 15, ground - 30, 30, 26, hit ? "#ba6758" : "#2c9992", 4);
+  box(x - 15, ground - 20, 30, 5, "#a1ece0");
+  box(x - 11, ground - 28, 4, 19, "#77d1c6");
+}
+function drawCourier(lift) {
+  const y = ground - Math.round(lift);
+  const stride = lift ? 6 : Math.sin(time * 19) * 7;
+  box(100, 301, 45, 5, "#8b4852", 3);
+  box(107 - stride, y - 16, 11, 16, ink, 4);
+  box(126 + stride, y - 16, 11, 16, ink, 4);
+  box(103, y - 41, 36, 32, ink, 10);
+  box(107, y - 37, 28, 22, "#ffba37", 6);
+  box(86, y - 35, 23, 24, ink, 4);
+  box(89, y - 32, 17, 16, paper, 2);
+  box(71, y - 43, 48, 7, "#ed4933", 3);
+  box(59, y - 38, 27, 5, "#ed4933", 2);
+  box(105, y - 66, 43, 29, ink, 10);
+  box(109, y - 62, 35, 21, paper, 8);
+  box(122, y - 58, 23, 13, ink, 6);
+  box(136, y - 56, 4, 8, "#95e5dc", 2);
+  if (time - contact < 0.55) label("OUCH!", 96, y - 77, 16);
+}
+function draw(timestamp) {
+  if (running && lastFrame !== undefined) time += (timestamp - lastFrame) / 1000;
+  lastFrame = timestamp;
+  const age = time - takeoff;
+  const lift = Math.max(0, 400 * age * (1 - age));
+  if (running) {
+    tank = 482 + index * 414 - 180 * time;
+    if (Math.abs(tank - courier) <= 37 && lift < 39 && !hit) {
+      hit = true;
+      contact = time;
+    }
+    if (tank < courier - 37 && entering) {
+      if (!hit && lift > 0) points++;
+      entering = false;
+    }
+    if (tank < -24) {
+      index++;
+      entering = true;
+      hit = false;
+      tank += 414;
+    }
+  }
+  landscape();
+  drawTank();
+  drawCourier(lift);
+  if (running) {
+    label("DUSTY PACES", 26, 69, 20);
+    label(Math.floor(time * 9) + " m", 525, 69, 21);
+    label("SPACE   /   JUMP", 25, 384, 15, paper);
+    label("CLEARED   " + points, 493, 384, 15, paper);
+  } else {
+    label("DUSTY PACES", 54, 139, 55);
+    label("Carry the mail over the water tanks.", 57, 171, 18);
+    box(57, 191, 223, 42, ink, 10);
+    label("Press Space to start", 75, 219, 19, paper);
+    label("Tap Space again to jump each tank.", 158, 377, 18, paper);
+  }
+  box(0, 0, 640, 32, "#151524");
+  box(16, 8, 16, 16, running ? "#fafafa" : "#454545");
+  for (let i = 0; i < 8; i++) {
+    box(200 + 32 * i, 8, 16, 16, points > i ? "#fafafa" : "#454545");
+  }
+  requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+</script>

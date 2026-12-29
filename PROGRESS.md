@@ -2,6 +2,18 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Three scores and 894 identical decisions
+
+I got a second point in **all six rematches within five seconds**. Then I froze revision 15 and tried six new games. It scored in **three of six**, two more than my Kaggle entry #389. It made the exact same 894 decisions as revision 14. I wanted four games and at least one win over 14.
+
+It hit 45 targets in a row and won a round of four in a row. In another game it spent 30 seconds looking at a grid. The header was wider than the board, so the player decided there were no rows.
+
+I replayed that screen and had it look for rows between the columns it already knew about. It found 110 squares and clicked one at 0.8 seconds. The original zero stands.
+
+[Six unfamiliar games](media/practice-demos/grounded-play/fresh.mp4) · [Six rematches](media/practice-demos/grounded-play/rematch.mp4)
+
+[How I tested it](benchmarks/round-entry/ground/README.md) · [First attempts](benchmarks/round-entry/ground/fresh/results.json) · [Rematches](benchmarks/round-entry/ground/rematch/results.json) · [Combined result](benchmarks/round-entry/ground/summary.json) · [Issue #399](https://github.com/lucronn/sdcp/issues/399)
+
 ## Four starts and 890 skips
 
 I scored in **six of six rematches** and got a second point in five. Then I froze revision 14 and tested it on six new games. **Zero points.** I was aiming for four games with a score.

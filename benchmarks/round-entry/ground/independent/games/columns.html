@@ -1,0 +1,183 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Amber Arcade</title>
+<style>
+  body { margin: 0; background: #23172d; }
+  canvas { display: block; cursor: pointer; }
+</style>
+<canvas width="640" height="400"></canvas>
+<script>
+"use strict";
+const canvas = document.querySelector("canvas");
+const ctx = canvas.getContext("2d");
+const board = Array.from({length: 7}, () => []);
+const amber = 1;
+const violet = 2;
+let state = "menu";
+let held = -1;
+let points = 0;
+let result = "";
+let falling;
+let clock = 0;
+let deadline = 0;
+function four(column, row, player) {
+  for (const [dx, dy] of [[1,0], [0,1], [1,1], [1,-1]]) {
+    let total = 1;
+    for (const step of [-1, 1]) {
+      let x = column + dx * step;
+      let y = row + dy * step;
+      while (board[x]?.[y] === player) {
+        total++;
+        x += dx * step;
+        y += dy * step;
+      }
+    }
+    if (total >= 4) return true;
+  }
+  return false;
+}
+function computerChoice() {
+  const choices = [3, 4, 2, 1, 5, 0, 6].filter(c => board[c].length < 6);
+  for (const player of [violet, amber]) {
+    const win = choices.find(c => four(c, board[c].length, player));
+    if (win !== undefined) return win;
+  }
+  return choices[0];
+}
+function drop(column, player) {
+  state = "fall";
+  falling = {column, player, start: clock, row: board[column].length};
+  deadline = clock + 350;
+}
+function settle() {
+  const {column, player, row} = falling;
+  board[column].push(player);
+  if (player === amber) points++;
+  if (four(column, row, player)) {
+    result = player === amber ? "You win!" : "Computer wins";
+  } else if (board.every(c => c.length === 6)) {
+    result = "Draw";
+  }
+  if (result) {
+    state = "finished";
+    deadline = clock + 2200;
+  } else if (player === amber) {
+    state = "computer";
+    deadline = clock + 650;
+  } else {
+    state = "human";
+  }
+}
+function advance() {
+  if (clock < deadline) return;
+  if (state === "fall") settle();
+  else if (state === "computer") drop(computerChoice(), violet);
+  else if (state === "finished") {
+    for (const column of board) column.length = 0;
+    result = "";
+    state = "human";
+  }
+}
+function text(value, x, y, size, color = "#fff1d2") {
+  ctx.font = "bold " + size + "px sans-serif";
+  ctx.textAlign = "center";
+  ctx.fillStyle = color;
+  ctx.fillText(value, x, y);
+}
+function panel(x, y, w, h, r, color) {
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.roundRect(x, y, w, h, r);
+  ctx.fill();
+}
+function disc(x, y, player) {
+  const gold = player === amber;
+  panel(x - 19, y - 19, 38, 38, 19, gold ? "#ffbe42" : "#b895fa");
+  panel(x - 14, y - 14, 28, 28, 14, gold ? "#b56b12" : "#7442b1");
+  panel(x - 12, y - 11, 24, 24, 12, gold ? "#ffab24" : "#a371e9");
+}
+function menu() {
+  panel(80, 75, 480, 280, 22, "#efa74a");
+  panel(84, 79, 472, 272, 18, "#32203e");
+  text("AMBER ARCADE", 320, 142, 42, "#ffc460");
+  text("Line up four across, down or diagonally.", 320, 180, 18);
+  disc(154, 226, amber);
+  disc(486, 226, violet);
+  text("You first    /    Computer", 320, 232, 17);
+  panel(205, 268, 230, 54, 11, "#ffc460");
+  text("Enter to play", 320, 302, 23, "#33233c");
+}
+function play() {
+  const status = {human: "Your turn", computer: "Computer's turn",
+    finished: result, fall: falling?.player === amber ? "Amber" : "Violet"};
+  text(status[state], 320, 60, 20);
+  panel(144, 70, 352, 304, 14, "#9f5b43");
+  panel(144, 68, 352, 302, 14, "#e79c66");
+  panel(149, 73, 342, 292, 10, "#503650");
+  for (let column = 0; column < 7; column++) {
+    for (let row = 0; row < 6; row++) {
+      const x = 176 + 48 * column;
+      const y = 339 - 48 * row;
+      panel(x - 20, y - 20, 40, 40, 20, "#21162a");
+      if (board[column][row]) disc(x, y, board[column][row]);
+    }
+  }
+  if (state === "fall") {
+    const progress = (clock - falling.start) / 350;
+    const finish = 339 - 48 * falling.row;
+    disc(176 + falling.column * 48, 78 + progress ** 2 * (finish - 78), falling.player);
+  }
+  disc(72, 200, amber);
+  text("YOU", 72, 247, 15);
+  disc(568, 200, violet);
+  text("CPU", 568, 247, 15);
+}
+function draw() {
+  ctx.fillStyle = "#281b31";
+  ctx.fillRect(0, 0, 640, 400);
+  for (let i = -400; i < 640; i += 32) {
+    ctx.strokeStyle = "#382437";
+    ctx.beginPath();
+    ctx.moveTo(i, 400);
+    ctx.lineTo(i + 400, 0);
+    ctx.stroke();
+  }
+  if (state === "menu") menu();
+  else play();
+  ctx.fillStyle = "#1b1320";
+  ctx.fillRect(0, 0, 640, 32);
+  ctx.fillStyle = state === "menu" ? "#454545" : "#fafafa";
+  ctx.fillRect(16, 8, 16, 16);
+  for (let i = 0; i < 8; i++) {
+    ctx.fillStyle = i < points ? "#fafafa" : "#454545";
+    ctx.fillRect(200 + 32 * i, 8, 16, 16);
+  }
+}
+function columnAt(e) {
+  if (e.clientY < 68 || e.clientY >= 370) return -1;
+  const c = Math.floor((e.clientX - 152) / 48);
+  return board[c]?.length < 6 ? c : -1;
+}
+document.addEventListener("keydown", e => {
+  if (state === "menu" && e.key === "Enter" && !e.repeat) {
+    state = "human";
+    draw();
+  }
+});
+canvas.addEventListener("mousedown", e => {
+  if (state === "human" && e.button === 0) held = columnAt(e);
+});
+document.addEventListener("mouseup", e => {
+  if (e.button !== 0) return;
+  if (state === "human" && held >= 0 && held === columnAt(e)) drop(held, amber);
+  held = -1;
+});
+function frame(now) {
+  clock = now;
+  advance();
+  draw();
+  requestAnimationFrame(frame);
+}
+draw();
+requestAnimationFrame(frame);
+</script>

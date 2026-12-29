@@ -1,0 +1,166 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Ochre Dig</title>
+<style>body{margin:0;background:#fff1cb}canvas{display:block}</style>
+<canvas width="640" height="400"></canvas>
+<script>
+"use strict";
+const canvas = document.querySelector("canvas");
+const ctx = canvas.getContext("2d");
+const charcoal = "#372c2a", sand = "#fff1cb", rust = "#ac3824", pine = "#16504b";
+const cols = 11, rows = 10;
+const mineSites = [12, 16, 19, 25, 32, 33, 39, 48, 52, 57, 64, 71, 77, 84, 91, 98, 105];
+const open = new Set();
+const mines = new Set();
+let stage = "waiting", points = 0, round = 0, last = -1, now = 0, openedAt = 0;
+
+function neighbors(index) {
+  const x = index % cols, y = Math.floor(index / cols);
+  const result = [];
+  for (let r = Math.max(0, y - 1); r <= Math.min(rows - 1, y + 1); r++) {
+    for (let c = Math.max(0, x - 1); c <= Math.min(cols - 1, x + 1); c++) {
+      const cell = r * cols + c;
+      if (cell !== index) result.push(cell);
+    }
+  }
+  return result;
+}
+function count(index) {
+  return neighbors(index).filter(cell => mines.has(cell)).length;
+}
+
+document.addEventListener("keydown", event => {
+  if (event.key !== "Enter" || event.repeat || stage === "playing") return;
+  open.clear();
+  mines.clear();
+  for (const site of mineSites) mines.add((site + round * 31) % (rows * cols));
+  round++;
+  stage = "playing";
+  last = -1;
+});
+
+canvas.addEventListener("click", event => {
+  if (event.button !== 0 || stage !== "playing") return;
+  const x = Math.floor((event.offsetX - 24) / 32);
+  const y = Math.floor((event.offsetY - 56) / 32);
+  if (x < 0 || x >= cols || y < 0 || y >= rows) return;
+  const index = x + y * cols;
+  if (open.has(index)) return;
+  last = index;
+  openedAt = now;
+  if (!open.size && mines.has(index)) {
+    let spare = (index + 1) % (rows * cols);
+    while (mines.has(spare)) spare = (spare + 1) % (rows * cols);
+    mines.delete(index);
+    mines.add(spare);
+  }
+  if (mines.has(index)) {
+    stage = "lost";
+    return;
+  }
+  const pending = [index];
+  while (pending.length) {
+    const cell = pending.pop();
+    if (open.has(cell)) continue;
+    open.add(cell);
+    if (count(cell) === 0) pending.push(...neighbors(cell));
+  }
+  points = Math.min(8, points + 1);
+  if (open.size + mines.size === rows * cols) stage = "won";
+});
+
+function rect(x, y, w, h, fill) {
+  ctx.fillStyle = fill;
+  ctx.fillRect(x, y, w, h);
+}
+function text(value, x, y, size, color = charcoal, weight = 600) {
+  ctx.fillStyle = color;
+  ctx.font = weight + " " + size + "px sans-serif";
+  ctx.fillText(value, x, y);
+}
+function disk(x, y, radius, fill) {
+  ctx.beginPath();
+  ctx.arc(x, y, radius, 0, Math.PI*2);
+  ctx.fillStyle = fill;
+  ctx.fill();
+}
+function shape(color, points) {
+  ctx.beginPath();
+  for (const [x,y] of points) ctx.lineTo(x,y);
+  ctx.fillStyle = color;
+  ctx.fill();
+}
+function landscape() {
+  rect(24, 56, 352, 320, "#ffca76");
+  disk(270, 137, 55, sand);
+  for (let i = 0; i < 4; i++) {
+    rect(28, 126 + 12*i, 344, 2 + i, "#ffca76");
+  }
+  shape("#e57f46", [[24,230],[126,122],[171,169],[191,151],[265,227],[321,155],[376,208],[376,376],[24,376]]);
+  shape("#ffde92", [[126,122],[91,159],[121,148],[126,164],[136,149],[171,169]]);
+  shape(rust, [[24,193],[91,229],[214,168],[249,210],[314,233],[376,210],[376,376],[24,376]]);
+  shape(pine, [[24,226],[151,270],[290,235],[376,244],[376,376],[24,376]]);
+  for (const x of [42,64,92,277,301,355]) {
+    const y = x % 3 * 11 + 204;
+    shape(pine, [[x-19,y+54],[x,y],[x+19,y+54]]);
+    rect(x-3, y+52, 6, 25, pine);
+  }
+  rect(80, 296, 240, 51, sand);
+  text("Enter to explore", 110, 329, 21, pine, 800);
+}
+
+function drawField() {
+  rect(22, 54, 356, 324, charcoal);
+  for (let i = 0; i < cols * rows; i++) {
+    const x = 40 + i % cols * 32;
+    const y = 72 + Math.floor(i / cols) * 32;
+    if (open.has(i)) {
+      rect(x-15, y-15, 30, 30, sand);
+      const n = count(i);
+      if (n) text(n, x-6, y+7, 21, [null, "#135c89", pine, rust, "#6b3980"][n] || charcoal, 800);
+    } else if (stage !== "playing" && mines.has(i)) {
+      rect(x-15, y-15, 30, 30, i === last ? "#ed5034" : "#efa449");
+      disk(x,y,8,charcoal);
+      rect(x-11,y-1,22,2,charcoal);
+      rect(x-1,y-11,2,22,charcoal);
+      disk(x-3,y-3,2,sand);
+    } else {
+      rect(x-15, y-15, 30, 30, "#b96636");
+      rect(x-15, y-15, 30, 26, "#eda747");
+      rect(x-13, y-13, 26, 2, "#ffd976");
+      shape("#c67a33", [[x-4,y],[x,y-4],[x+4,y],[x,y+4]]);
+    }
+    if (last === i && now - openedAt < 350) {
+      ctx.strokeStyle = rust;
+      ctx.lineWidth = 2;
+      ctx.strokeRect(x-14, y-14, 28, 28);
+    }
+  }
+}
+
+function frame(time) {
+  now = time;
+  rect(0, 0, 640, 400, sand);
+  if (stage === "waiting") landscape();
+  else drawField();
+  text("OCHRE", 402, 94, 43, pine, 900);
+  text("DIG", 402, 136, 43, pine, 900);
+  rect(405, 152, 206, 3, charcoal);
+  const status = {waiting:"Survey guide", playing:"Safe squares", won:"Ridge cleared!", lost:"Mine struck!"};
+  text(status[stage], 404, 188, 22, rust, 800);
+  if (stage === "playing") {
+    text(open.size + " / " + (rows*cols - mines.size), 405, 225, 24, pine, 800);
+  } else if (stage === "waiting") {
+    text("First dig is safe.", 405, 222, 18, pine);
+  } else {
+    text("Enter to try again", 405, 222, 18, pine);
+  }
+  const lines = ["Left-click a tile to dig.", "Numbers count mines", "in all eight directions.", "Open all safe tiles.", "Avoid the mines."];
+  lines.forEach((line, i) => text(line, 405, 259 + i * 27, 16));
+  rect(0, 0, 640, 32, charcoal);
+  rect(16, 8, 16, 16, stage === "waiting" ? "#454545" : "#fafafa");
+  for (let i = 0; i < 8; i++) rect(200 + 32*i, 8, 16, 16, i < points ? "#fafafa" : "#454545");
+  requestAnimationFrame(frame);
+}
+frame(0);
+</script>

@@ -1,0 +1,172 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Reef Patrol</title>
+<style>
+  body { margin: 0; background: #042333; }
+  canvas { display: block; cursor: crosshair; }
+</style>
+<canvas width="640" height="400"></canvas>
+<script>
+"use strict";
+const canvas = document.querySelector("canvas");
+const ctx = canvas.getContext("2d");
+const water = ctx.createLinearGradient(0, 32, 0, 400);
+water.addColorStop(0, "#187993");
+water.addColorStop(1, "#052736");
+let playing = false;
+let points = 0;
+let streak = 0;
+let seconds = 0;
+let lastFrame;
+let pressed = null;
+const buoys = [
+  { x: 140, y: 128, speed: 56, red: true },
+  { x: 505, y: 128, speed: 56, red: false },
+  { x: 236, y: 218, speed: -69, red: false },
+  { x: 601, y: 218, speed: -69, red: true },
+  { x: 365, y: 308, speed: 82, red: true },
+  { x: 0, y: 308, speed: 82, red: false }
+];
+function circle(x, y, radius, fill) {
+  ctx.fillStyle = fill;
+  ctx.beginPath();
+  ctx.arc(x, y, radius, 0, Math.PI * 2);
+  ctx.fill();
+}
+function label(text, x, y, size, color = "#edffff") {
+  ctx.fillStyle = color;
+  ctx.textAlign = "center";
+  ctx.font = "bold " + size + "px sans-serif";
+  ctx.fillText(text, x, y);
+}
+function reef() {
+  ctx.fillStyle = water;
+  ctx.fillRect(0, 32, 640, 368);
+  for (let x = 40; x < 800; x += 142) {
+    ctx.fillStyle = "#ccffff0a";
+    ctx.beginPath();
+    ctx.moveTo(x, 32);
+    ctx.lineTo(x + 48, 32);
+    ctx.lineTo(x - 98, 400);
+    ctx.lineTo(x - 204, 400);
+    ctx.fill();
+  }
+  for (let i = 0; i < 48; i++) {
+    const x = (i * 227) % 640;
+    const y = 392 - (i * 79 + seconds * (9 + i % 9)) % 354;
+    circle(x, y, 2 + i % 4, "#b6ffff38");
+    circle(x, y, 1 + i % 4, "#10546a");
+  }
+  for (let x = 0; x <= 660; x += 11) {
+    const tip = 373 + Math.sin(x * 17) * 14;
+    ctx.fillStyle = x % 2 ? "#063e46" : "#0e5057";
+    ctx.beginPath();
+    ctx.moveTo(x, 400);
+    ctx.quadraticCurveTo(x - 18, 380, x + 3, tip);
+    ctx.quadraticCurveTo(x + 3, 380, x + 12, 400);
+    ctx.fill();
+  }
+}
+function buoy(x, y, red) {
+  circle(x, y + 4, 31, "#012330");
+  circle(x, y, 31, "#dcfafa");
+  circle(x, y, 28, red ? "#ef3345" : "#21c776");
+  circle(x, y, 17, red ? "#bc122a" : "#09834e");
+  circle(x, y, 14, red ? "#ff4b4b" : "#43eb83");
+  circle(x - 14, y - 15, 4, "#ffffffa0");
+}
+function position(b) {
+  const travel = b.x + b.speed * seconds + 45;
+  return {
+    x: (travel % 730 + 730) % 730 - 45,
+    y: b.y + 7 * Math.sin(2 * seconds + b.y)
+  };
+}
+function title() {
+  label("R E E F   P A T R O L", 320, 113, 36);
+  label("Tag the red buoys. Let the green ones drift by.", 320, 157, 18);
+  buoy(133, 261, true);
+  buoy(507, 261, false);
+  circle(320, 266, 54, "#083444");
+  circle(320, 262, 54, "#81ebdb");
+  circle(320, 262, 50, "#042333");
+  ctx.fillStyle = "#fff";
+  ctx.beginPath();
+  ctx.moveTo(306, 237);
+  ctx.lineTo(347, 262);
+  ctx.lineTo(306, 287);
+  ctx.fill();
+  label("CLICK TO DIVE", 320, 346, 15);
+}
+function instruments() {
+  ctx.fillStyle = "#061a23";
+  ctx.fillRect(0, 0, 640, 32);
+  ctx.fillStyle = playing ? "#fafafa" : "#454545";
+  ctx.fillRect(16, 8, 16, 16);
+  for (let i = 0; i < 8; i++) {
+    ctx.fillStyle = i < points ? "#fafafa" : "#454545";
+    ctx.fillRect(200 + 32 * i, 8, 16, 16);
+  }
+}
+function draw() {
+  reef();
+  if (!playing) {
+    title();
+  } else {
+    label("REEF PATROL", 94, 65, 18);
+    label("HITS   " + points, 321, 65, 18);
+    label("STREAK   " + streak, 538, 65, 18, "#b6f9e5");
+    for (const b of buoys) {
+      const p = position(b);
+      if (b.readyAt > seconds) {
+        const age = seconds - b.readyAt + 1.25;
+        if (age < 0.5) {
+          label(b.red ? "+1" : "MISS", p.x, p.y - age * 32, 22);
+        }
+      } else {
+        buoy(p.x, p.y, b.red);
+      }
+    }
+  }
+  instruments();
+}
+function hit(x, y) {
+  if (!playing) {
+    return x >= 306 && x <= 347 && Math.abs(y - 262) <= (347 - x) * 25 / 41
+      ? "play" : null;
+  }
+  return buoys.find(b => {
+    const p = position(b);
+    return !(b.readyAt > seconds) && Math.hypot(x - p.x, y - p.y) <= 31;
+  });
+}
+canvas.addEventListener("mousedown", e => {
+  if (e.button === 0) pressed = hit(e.clientX, e.clientY);
+});
+document.addEventListener("mouseup", e => {
+  if (e.button !== 0) return;
+  const target = pressed;
+  pressed = null;
+  if (!target || target !== hit(e.clientX, e.clientY)) return;
+  if (target === "play") {
+    playing = true;
+  } else {
+    target.readyAt = seconds + 1.25;
+    if (target.red) {
+      points++;
+      streak++;
+    } else {
+      streak = 0;
+    }
+  }
+  draw();
+});
+function frame(now) {
+  if (playing && lastFrame !== undefined) seconds += (now - lastFrame) / 1000;
+  lastFrame = now;
+  draw();
+  requestAnimationFrame(frame);
+}
+draw();
+requestAnimationFrame(frame);
+</script>

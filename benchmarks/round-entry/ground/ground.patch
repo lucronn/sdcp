@@ -1,0 +1,533 @@
+--- a/agent.py
++++ b/agent.py
+@@ -6629,7 +6629,8 @@
+
+ def automatic_runner(text):
+     return re.search(r'\b(?:auto[- ]?runn?(?:er|ing)?|endless runner|'
+-                     r'(?:run\w*|mov\w*|scroll\w*|advances?)(?: forward)? (?:automatically|on (?:its|their|your) own|by (?:itself|themselves))|'
++                     r'(?:run\w*|mov\w*|scroll\w*|advances?)(?: forward)? (?:automatically|'
++                     r'on (?:its|their|your|her|his) own|by (?:itself|themselves|herself|himself))|'
+                      r'running is automatic|(?:game|runner) (?:handles|takes care of) the (?:running|pace)|'
+                      r'forward (?:movement|motion|travel) is automatic|'
+                      r'automatically (?:runs?|moves?|scrolls?|advances?))\b', text)
+@@ -6704,9 +6705,16 @@
+             continue
+         # Include enough headroom for a tall actor to separate from the sky.
+         top, parts = runner_lane(image, floor, round(h * .20))
++        # Dense scenery joins the moving bodies well above their feet.
++        # Measure just the footprints on the clear strip above the track.
++        middle = (floor - top) // 2
++        crowded = sum(r - l for l, t, r, b in parts if t <= middle < b) > w / 2
++        if crowded:
++            top, parts = runner_lane(image, floor, round(h * .06))
+         figures = [(l, top + t, r, top + b) for l, t, r, b in parts
+-                   if t > 0 and floor - (top + b) <= 3 and b - t >= h * .025 and 3 <= r - l <= w * .17]
+-        if i and len(figures) >= 2:
++                   if (t > 0 or crowded) and floor - (top + b) <= 3
++                   and b - t >= h * .025 and 3 <= r - l <= w * .17]
++        if (crowded or i) and len(figures) >= 2:
+             return floor, figures, True
+         if figures and any(t == 0 and top + b >= floor - 3 for _, t, _, b in parts):
+             return floor, figures, False
+@@ -6859,9 +6867,12 @@
+             return True
+         return False
+
+-    def decide(self, image, obs):
++    def decide(self, image, obs, *, pending=False):
+         scene = runner_scene(image)
+-        if scene is None and self.first_landing(image, obs.elapsed_s):
++        held = getattr(obs, 'held', None) or {}
++        pending = (pending or held.get('keys') or held.get('buttons') or getattr(obs, 'program_left_s', 0) > 0
++                   or any(s.get('keys') or s.get('buttons') for s in getattr(obs, 'program', ())))
++        if scene is None and not pending and self.first_landing(image, obs.elapsed_s):
+             return "press_key", {"key": self.key}
+         if scene is not None:
+             self.takeoff = None
+@@ -6869,6 +6880,11 @@
+         if scene is None:
+             self.previous = []
+             self.previous_time = None
++            return 'skip', {}
++        # A scrolling approach needs fresh motion inside this grid. A launch
++        # jump above a blank course is measured across grids by first_landing.
++        frames = getattr(obs, 'frames', ())
++        if frames and all(jpeg == frames[-1][1] for _, jpeg in frames[-obs.info.get('grid_frames', 4):]):
+             return 'skip', {}
+         floor, boxes, lower_track = scene
+         w, h = image.size
+@@ -6922,9 +6938,9 @@
+                 speed = .65 * self.speed + .35 * speed
+             crossing = (b[2] - b[0] + aw) / speed
+             candidates.append((gap / speed, speed, crossing, b[3] - b[1]))
+-        if (not candidates or now - self.last_jump < self.jump_recovery
+-                or (getattr(obs, 'held', None) or {}).get('keys')
+-                or getattr(obs, 'program_left_s', 0) > 0):
++        # Keep tracking obstacles during a queued jump so the next approach
++        # can be timed as soon as the key is released.
++        if pending or not candidates or now - self.last_jump < self.jump_recovery:
+             return 'skip', {}
+         previous_speed = self.speed
+         contact, self.speed, crossing, obstacle_height = min(candidates)
+@@ -8304,7 +8320,7 @@
+             r"(?:until|so) its cent(?:er|re) (?:is|lies|lands) (?:inside|in|within|over|on))")
+     source, destination = [], []
+     hold = rf"(?:(?:press and )?hold {button}(?: down)? on|left[- ]click and hold)"
+-    release = r"(?:release|let go)(?: it|(?: of)? the button)?"
++    release = rf"(?:release|let go)(?: it|(?: of)? (?:the (?:mouse )?button|{button}))?"
+     # "Release with its centre inside the container" describes the endpoint.
+     # Resolve any named objects against the pickup, the motion and the goal.
+     landing = re.search(
+@@ -8347,6 +8363,35 @@
+         source.append(drag.group(1, 2))
+         if drag[4]:
+             destination.append(drag.group(3, 4))
++    def consequence(clause):
++        """A complete gesture can stand alone. Check its goal for conflicting roles."""
++        if not destination:
++            return False
++        first, second = source[-1], destination[-1]
++        if not first[0] or not second[0] or first[0] == second[0]:
++            return False
++        # Feedback after a completed action describes the next screen. A
++        # condition on the current action still has to be handled explicitly.
++        clause, later = re.subn(rf"\bafter {outcome}\b,?", "", clause)
++        if re.search(r"\b(?:if|unless|when|while|before|after|until|once|only|except|without|"
++                     r"not|no|never|avoid|ignore|instead|swap|reverse|or|but|must|penalt\w*|"
++                     r"forbid\w*|los[et]\w*|cost\w*|wrong|outside|away|via|through|wait|signal|"
++                     r"buttons?|click|hold|press|release|drag|drop|place|move|send|deliver|put)\b"
++                     r"|n['’]t\b", clause):
++            return False
++        colors = re.findall(COLOR_NAME, clause)
++        mentions = re.findall(rf"{COLOR_NAME} ([a-z][a-z-]*)", clause)
++        if len(colors) != len(mentions):
++            return False
++        if mentions:
++            objects = [(c, singular(n)) for c, n in mentions]
++            if objects != [first, second] and objects != [first]:
++                return False
++        if later and re.match(r"(?:find|look for|locate|watch for|check)\b", clause.strip()):
++            return True
++        return re.search(rf"\b(?:{CHANGE}|score|scoring|points?|deliveries|"
++                         rf"reappear\w*|relocate\w*|respawn\w*|{places})\b", clause)
++
+     for clause in text.split(". "):
+         if effects(clause) or re.fullmatch(context, clause):
+             continue
+@@ -8367,6 +8412,8 @@
+             rf"(?:(?:drop|dropping|mov(?:e|ing)|deliver|plac(?:e|ing)|put|bring|drag|send|slide|carry|"
+             rf"guide|transfer|take) {obj}|{obj} (?:belongs?|goes|must (?:go|land|end up))) {onto} {obj}"
+             r"(?: to score(?: and get another delivery)?| again and again| as many times as (?:you can|possible))?", clause)
++        if not move and consequence(clause):
++            continue
+         if not move:
+             return
+         source.append(move.group(1, 2) if move[2] else move.group(3, 4))
+@@ -8387,9 +8434,10 @@
+
+ def shot_roles(gesture, text):
+     """Require one literal click, motion, and agreement on every named role."""
+-    from targeting import (ADVICE, AIMING, CLICK, DURATION, EVENT, INCREMENT, MOTION, NOUN, OTHER_RULE,
+-                           PENALTY, PRIMARY, RESTRICT, SCORE_EVENT, SHAPE, SHOT_VERB, TRAVEL,
+-                           clauses, neutral_aside, plural, reserved_word, singular)
++    from targeting import (ADVICE, AIMING, CHANGE, CLICK, DURATION, EFFECT, EVENT, INCREMENT, MOTION,
++                           NOUN, OTHER_RULE, PENALTY, PRIMARY, PUNISH, REAPPEAR, RESTRICT, SCORE_EVENT,
++                           SHADES, SHAPE, SHOT_VERB, TRACK_SHADES, TRAVEL, clauses, neutral_aside, plural,
++                           reserved_word, reward_action, singular)
+     gesture = re.sub(rf"^{AIMING},? (?:and |then )(?={CLICK} )", "", gesture)
+     command, _, warning = gesture.partition(". ")
+     penalty = re.fullmatch(rf"(?:hitting|clicking|shooting) {COLOR_NAME} (?:{PENALTY})",
+@@ -8405,7 +8453,9 @@
+         rf"{CLICK} (?:on )?(?:the |all )?{MOTION} {COLOR_NAME} (targets|objects)"
+         rf",? and (?:avoid|ignore) (?:the )?{COLOR_NAME} (?:ones|\2)", gesture)
+     strike = rf"(?:{SHOT_VERB}|photograph|scan|mark)"
+-    reward = rf" for (?:points|{INCREMENT}(?: each)?)"
++    reward = rf" for (?:points|{INCREMENT}(?: each| apiece)?)"
++    exclude = (r"(?:ignore|avoid|spare|dodge|steer clear of|stay away from|keep your fire off|"
++               rf"(?:never|don't|do not) (?:{CLICK}|{strike}|touch))")
+     # A control can name the clickable part while the goal names the whole.
+     # Require a matching action and motion, plus a separately scored subject.
+     marks, scored, warnings = [], [], set()
+@@ -8423,13 +8473,38 @@
+             for clause in clauses(re.sub(r",? and (?=let |spare )", ". ", field)):
+                 yield clause, goal
+
++    def consequence(effect):
++        """Account for the whole warning without swallowing another action or reward."""
++        if re.fullmatch(rf"(?:(?:it|they|you) (?:will )?)?{cost}", effect):
++            return True
++        if re.search(COLOR_NAME, effect) or any(w in SHADES or w in TRACK_SHADES for w in effect.split()):
++            return False
++        if RESTRICT.search(effect) or OTHER_RULE.search(effect) or re.search(rf"\b(?:and|{CHANGE})\b", effect):
++            return False
++        subject = r"(?:(?:your|the) [a-z]+|they|it|you)"
++        return (re.match(subject + " ", effect) and PUNISH.search(effect)
++                or re.fullmatch(subject + r" will [a-z]+(?: briefly| temporarily| for " + DURATION + ")?", effect))
++
+     for clause, goal in parts():
++        clause = reward_action(clause)
+         clause = re.sub(r" to (?:take|snap) (?:a |the )?(?:photos?|photographs?|pictures?)$",
+                         " to photograph them", clause)
++        # A voluntary purpose still has to resolve to an action on the same object.
++        if re.match(CLICK, clause):
++            clause = re.sub(r" (?:(?:each|every|any) time|whenever|when) you "
++                            r"(?:want|wish|choose|intend|need) to ", " to ", clause)
++        if re.match(rf"(?:{strike}|{CLICK}) ", clause):
++            clause = EFFECT.sub(" for points", clause)
++        if re.match(exclude + " ", clause):
++            warning = re.split(r",? (?:or|because|since|otherwise) ", clause.replace(", which ", " because they "), 1)
++            if len(warning) == 2:
++                clause, effect = warning
++                if not consequence(effect):
++                    return
+         # A colored tally can contradict the target, but cannot authorize a click.
+         color = re.search(rf"{COLOR_NAME} (?={EVENT}\b)", clause)
+         result = clause[:color.start()] + clause[color.end():] if color else clause
+-        if SCORE_EVENT.fullmatch(result) or ADVICE.fullmatch(result):
++        if SCORE_EVENT.fullmatch(result) or ADVICE.fullmatch(result) or REAPPEAR.fullmatch(result):
+             if color:
+                 rewards.add(color[1])
+             continue
+@@ -8452,9 +8527,7 @@
+                   rf"|{reward})?"),
+             (described, rf"{obj} {travel}"),
+             (hit, rf"(?:see how many )?{obj} you (?:can hit|hit earns a point)"),
+-            (avoid, rf"(?:ignore|avoid|spare|dodge|steer clear of|stay away from|keep your fire off|"
+-                    rf"(?:never|don't|do not) (?:{CLICK}|{strike}|touch)) "
+-                    rf"{obj}(?: (?:to|and try to|and) {keep})?"),
++            (avoid, rf"{exclude} {obj}(?: (?:to|and try to|and) {keep})?"),
+             (avoid, rf"(?:let|leave) {obj} (?:alone|pass|go by)"),
+             (avoid, rf"{obj}(?: and empty (?:water|space|air))? count as misses"),
+             (avoid, rf"(?:(?:hitting|shooting|clicking|catching) )?{obj} "
+@@ -8811,6 +8884,9 @@
+     field = re.sub(rf"({placement}),? (?:and )?then {wait}(?=[.!;]|$)", r"\1", field)
+     if not (columns or side):
+         return field
++    placed = (rf"(?:your|each|every) (?:move|turn|drop|placement)|"
++              rf"(?:(?:placing|dropping|playing)|you (?:place|drop|play)) (?:your|a) {piece}")
++    field = re.sub(rf"(^|[.!;] )after (?:{placed}),? {wait}(?=[.!;]|$)", r"\1", field)
+     field = re.sub(rf"({placement})[.!;] (?:then )?{wait}(?=[.!;]|$)",
+                    r"\1", field)
+     return re.sub(rf"(^|[.!;] )(?:then )?wait {response} {next_move}(?=[.!;]|$)", r"\1", field)
+@@ -8919,6 +8995,12 @@
+                     and re.search(rf"\b(?:{MOTION}|{TRAVEL})\b", text))
+     if not (runner or board or mouse or moving_click) or immediate_click(controls, goal):
+         return ordinary
++    if board and re.search(
++            r"\b(?:(?:do not|never|don['’]t|cannot|must not) (?:left[ -])?(?:click|tap|place|drop|reveal)|"
++            r"(?:your move|clicking|playing) is (?:forbidden|disabled)|right[ -]click|double[ -]click|"
++            r"(?:only when|only after|if|unless)\b[^.;!]*\b(?:click|place|drop|go first|move first)|"
++            r"(?:click|reveal|place|drop)\b[^.;!]*\bonly (?:when|after|if))\b", text):
++        return None
+
+     # A condition may be stated separately from the key, including in the other field.
+     restriction = (r"\b(?:(?:only|never|cannot|do not|don['’]t|can['’]t|must not) "
+@@ -8953,6 +9035,9 @@
+                 later_round = True
+                 continue
+             if board:
++                if "wait " in clause and not launch_conditions(clause, columns, side, alias):
++                    parts[index].append(clause)
++                    continue
+                 clause = re.sub(r",? and (?:then )?(?=(?:click|tap) (?:the |a |any )?column\b)", ", then ", clause)
+             # Keep the release of a launch key with its press.
+             if ", then release " in clause and re.search(ENTRY_EVENT, clause):
+@@ -9219,7 +9304,7 @@
+             and min(error(row[-1], word) for word in ("start", "begin", "play")) < .38)
+
+
+-def key_prompt(jpeg, key, *, positions=False):
++def key_prompt(jpeg, key, *, positions=False, verify_letters=False):
+     """Check the printed key, including captions above a sparse playfield."""
+     if key not in ("Space", "Enter"):
+         return board_button(jpeg, key.lower()) is not None
+@@ -9313,7 +9398,7 @@
+             # A marginal reading can veto another key but cannot trigger a tap.
+             if word != key or abs(space_score - enter_score) < .03:
+                 return False
+-            if score < (.36 if separate else .30):
++            if score < (.36 if separate and not verify_letters else .30):
+                 keys.append((l, t, r, b))
+     for left, top, right, bottom in keys:
+         height = bottom - top
+@@ -9397,7 +9482,8 @@
+                 visible = self.board and self.board.visible(obs.image, image)
+                 # A board preview can show every playable cell. Require the
+                 # key and a stable transition even for a caption at the edge.
+-                board_key = tool == "press_key" and self.board and self.board.board in ("columns", "discs")
++                mines = self.board and self.board.board == "mines"
++                board_key = tool == "press_key" and self.board and self.board.board in ("columns", "discs", "mines")
+                 moving = any(jpeg != obs.image for _, jpeg in obs.frames[-obs.info["grid_frames"]:])
+                 if board_key and moving:
+                     return skip
+@@ -9413,7 +9499,8 @@
+                     if not round_scene_changed(self.title, scene):
+                         return skip
+                     if tool == "press_key":
+-                        prompts = key_prompt(obs.image, value, positions=self.shared_jump or board_key)
++                        prompts = key_prompt(obs.image, value, positions=self.shared_jump or board_key,
++                                             verify_letters=mines)
+                         if (self.shared_jump or board_key) and prompts is False:
+                             return skip
+                         if prompts and prompts != self.legend:
+@@ -9444,7 +9531,8 @@
+                     if args is None:
+                         return skip
+                 else:
+-                    prompts = key_prompt(obs.image, value, positions=self.shared_jump or board_key)
++                    prompts = key_prompt(obs.image, value, positions=self.shared_jump or board_key,
++                                         verify_letters=mines)
+                     if not prompts:
+                         # A live disc board may already be awaiting our move.
+                         # A conflicting key still vetoes the turn caption.
+@@ -9452,16 +9540,21 @@
+                             locate = shared_game_label_reader()
+                             if locate(image, "your turn") or locate(image, "your move"):
+                                 return None
+-                        return None if visible and not board_key else skip
++                        return None if visible and (not board_key or mines and prompts == frozenset()) else skip
+                     if self.shared_jump:
+                         # A persistent jump legend can duplicate the start key.
+                         # Require a separate prompt in the playfield to disappear.
+                         footer = frozenset(box for box in prompts if box[1] >= .8)
+-                        if footer < prompts:
+-                            self.legend = footer
+-                        elif len(footer) == 1:
++                        if len(footer) == 1:
+                             self.footer, = footer
+                             self.jump_label = jump_hint(image, self.footer)
++                            # Tiny scenery can resemble a key. Require a comparable
++                            # caption before accepting an unchanged footer.
++                            height = self.footer[3] - self.footer[1]
++                            if any(b - t >= .7 * height for _, t, _, b in prompts - footer):
++                                self.legend = footer
++                        elif footer < prompts:
++                            self.legend = footer
+                     # A still preview can already contain a complete, legal board.
+                     self.preview = bool(visible)
+                     args = {"key": value}
+@@ -10170,6 +10263,11 @@
+             self.jump_key = "Space"
+             self.opening = ("press_key", self.jump_key)
+             self.guarded_start = None
++        if self.jump_key == "Space" and re.search(
++                r"\b(?:(?:not|never|cannot|don['’]t|can['’]t|[b-z0-9] to|enter to|only) (?:jump|hop|leap)|"
++                r"(?:jump|hop|leap) only (?:after|if|when)|space (?:again )?to (?:duck|crouch|fire|pause|stop))\b",
++                instruction):
++            self.jump_key = None
+         self.colors = color_instructions(goal)
+         self.reset_navigation()
+         if self.crates or self.minefield:
+@@ -10396,6 +10494,23 @@
+         if self.unbound_delivery:
+             return 'skip', {}
+         if self.minefield:
++            if command:
++                from action_receipt import applied
++                sent = self.minefield.sent_frame
++                if self.board_invalid or not entry_frames(obs) or obs.frame <= self.minefield.last_frame:
++                    return "skip", {}
++                self.minefield.last_frame = obs.frame
++                if (not self.minefield.opened and self.minefield.grid and obs.image != self.minefield.last_jpeg
++                        and command[0][0] == "press_key"
++                        and key_prompt(obs.image, command[0][1], positions=True, verify_letters=True) != frozenset()):
++                    return "skip", {}
++                if sent is not None:
++                    if not applied(obs.last_action or {}, "click", sent, obs.frame):
++                        self.board_invalid = True
++                        return "skip", {}
++                elif (obs.held.get("keys") or obs.held.get("buttons") or obs.program_left_s > 0
++                      or any(s.get("keys") or s.get("buttons") for s in obs.program)):
++                    return "skip", {}
+             return self.minefield.decide(obs, slide_number)
+         if self.cards:
+             image = self.cards.thumbnail(obs.image, game_thumbnail)
+@@ -10444,6 +10559,12 @@
+         if ((self.pointer_start or not self.opening) and not self.keys and not self.puzzle
+                 and not self.runner and not self.ordered and not self.flood and not self.group_game and not self.toggles):
+             from targeting import target_action
++            # The camera reporting the shot can still show its button held.
++            if self.target_sent is not None:
++                from action_receipt import applied
++                if type(obs.frame) is not int or not applied(obs.last_action or {}, 'click', self.target_sent, obs.frame):
++                    return 'skip', {}
++                self.target_sent = None
+             if self.pointer_start:
+                 from copy import copy
+                 start = self.pointer_start
+@@ -10456,13 +10577,10 @@
+             gesture = self.drag.decide(obs, COLOR_NAME, hue_mask, component_boxes)
+             if gesture is not None:
+                 return gesture
+-            if self.target_sent is not None:
+-                from action_receipt import applied
+-                if type(obs.frame) is not int or not applied(obs.last_action or {}, 'click', self.target_sent, obs.frame):
+-                    return 'skip', {}
+-                self.target_sent = None
++            if self.pointer_start and not entry_frames(obs):
++                return 'skip', {}
+             action = target_action(obs, COLOR_NAME, hue_mask, component_boxes)
+-            if self.direct_click and action[0] == 'click':
++            if (self.direct_click or self.pointer_start) and action[0] == 'click':
+                 self.target_sent = obs.frame
+             return action
+         width = (min(obs.info['width'], 1024) if self.ordered else 640 if self.flood or self.group_game else 512 if self.sliding
+@@ -10487,7 +10605,8 @@
+         if self.runner:
+             if not entry_frames(obs):
+                 return 'skip', {}
+-            return self.runner.decide(image, obs)
++            pending = command and self.runner.previous_time is not None and not merge_receipt(obs, 'skip')
++            return self.runner.decide(image, obs, pending=pending)
+         if self.puzzle:
+             puzzle_action = self.puzzle.decide(image, obs)
+             if puzzle_action[0] != 'skip' or not self.keys:
+--- a/column_game.py
++++ b/column_game.py
+@@ -17,6 +17,13 @@
+ DIRECTIONS = (1, 6, 7, 8)
+ OPPONENT = r"(?:computer|opponent|cpu|ai|rival)"
+ FIRST_PIECE = r"the (?:first|opening) (?:[a-z]+ )?(?:dis[ck]|checker|piece|token|counter)"
++
++
++def turn_subject(text):
++    """Carry the owner of a named side into a coordinated turn instruction."""
++    return re.sub(rf"\b(you|{OPPONENT}) (?:plays?(?: as)?|controls?|uses?|is|are) "
++                  r"(?:the )?[a-z]+(?: (?:dis[ck]s|pieces|tokens|checkers))?,? and "
++                  r"(?=(?:go(?:es)?|moves?|plays?|drops?|starts?|begins?|opens?)\b)", r"\1 ", text)
+
+
+ def opponent_opens(text):
+@@ -26,7 +33,7 @@
+         rf"\b{OPPONENT} (?:will )?(?:opens?|(?:moves?|plays?|go(?:es)?|drops?|starts?) (?:first|before you)|"
+         rf"(?:places?|plays?|drops?) {FIRST_PIECE}|"
+         r"(?:gets?|takes?|makes?|has) the (?:first|opening) (?:turn|move))\b",
+-        text,
++        turn_subject(text),
+     )
+
+
+@@ -36,20 +43,20 @@
+     ownership = r"(?:plays?(?: as)?|controls?|uses?|is|are)"
+     other = set(re.findall(rf"\b(?:against (?:the |your )?{OPPONENT}['’]s|"
+                            rf"{OPPONENT} {ownership}) {name}(?=[.,;!]|$)", text))
+-    if not other:
+-        return None
+     own = set(re.findall(rf"\byou (?:{ownership}|(?:move|go|play) first as) "
+                          rf"{name}(?=[.,;!]| against| and|$)", text))
+     own.update(re.findall(rf"\bplay (?:as )?{name} against\b", text))
++    for side in own:
++        if re.search(rf"\b{side} (?:moves|plays|goes|drops) (?:second|after\b)", text):
++            return False
++    if not other:
++        return None
+     if len(other) != 1 or own & other:
+         return False
+     alias, = other
+     actors = re.sub(rf"\b{alias}\b", "opponent", text)
+     if opponent_opens(actors) or re.search(r"\bopponent (?:starts|begins)\b", actors):
+         return False
+-    for side in own:
+-        if re.search(rf"\b{side} (?:moves|plays|goes|drops) (?:second|after\b)", text):
+-            return False
+     return alias
+
+
+@@ -77,7 +84,7 @@
+             r"(?:^|[.!?;]\s+)(?:(?:play|move|go|drop) first\b|"
+             r"(?:take|make) the (?:first|opening) (?:turn|move)\b|"
+             rf"(?:play|place|drop) {FIRST_PIECE}\b)",
+-            text,
++            turn_subject(text),
+         )
+         is not None
+         and not opponent_opens(text)
+--- a/minefield.py
++++ b/minefield.py
+@@ -81,6 +81,7 @@
+ class Grid:
+     xs: tuple
+     ys: tuple
++    separated: bool = False
+
+     def center(self, row, col):
+         return {"x": (self.xs[col]+self.xs[col+1])//2,
+@@ -96,10 +97,17 @@
+         return len(self.xs) - 1
+
+
+-def raised(tile):
++def raised(tile, separated=False):
+     h, w = tile.shape
+     inset_y, inset_x = max(1, h//24), max(1, w//24)
+     middle_y, middle_x = slice(h//4, 3*h//4), slice(w//4, 3*w//4)
++    if separated:
++        # A dark gap surrounds each face, even after the bevel disappears.
++        face = np.median(tile[middle_y, middle_x])
++        edges = (tile[0, middle_x], tile[-1, middle_x], tile[middle_y, 0], tile[middle_y, -1])
++        return (np.median(tile[1, middle_x]) > face + 15
++                and np.median(tile[-2, middle_x]) < face - 15
++                and all(np.median(edge) < face - 15 for edge in edges))
+     return (np.median(tile[inset_y, middle_x]) - np.median(tile[-inset_y-1, middle_x]) > 22
+             and np.median(tile[middle_y, inset_x]) - np.median(tile[middle_y, -inset_x-1]) > 22)
+
+@@ -108,6 +116,21 @@
+     xs, ys = fences(gray, 1), fences(gray, 0)
+     if not xs or not ys or abs(np.median(np.diff(xs))-np.median(np.diff(ys))) > 2:
+         return None
++    # On separated tiles each rising edge starts a cell, including the last.
++    # Center the cuts in the gaps and verify the entire projected perimeter.
++    def cuts(edges):
++        end = edges[-1] + round(np.median(np.diff(edges)))
++        return tuple(p - 1 for p in (*edges, end))
++
++    full = Grid(cuts(xs), cuts(ys), True)
++    if full.xs[-1] <= gray.shape[1] and full.ys[-1] <= gray.shape[0]:
++        covers = [raised(tile, True) for tile in full.tiles(gray)]
++        if all(covers):
++            return full
++        # Adjacent bevels can resemble gaps inside a conventional board.
++        # Reject a partial extension only when the outer cells support it.
++        if any(covers[-full.width:]) or any(covers[full.width - 1::full.width]):
++            return None
+     grid = Grid(xs, ys)
+     if all(raised(tile) for tile in grid.tiles(gray)):
+         return grid
+@@ -118,8 +141,8 @@
+ UNREAD = -2
+
+
+-def read_tile(tile, picture, x, y, read_number):
+-    if raised(tile):
++def read_tile(tile, picture, x, y, read_number, separated=False):
++    if raised(tile, separated):
+         return COVERED
+     h, w = tile.shape
+     cy, cx = slice(h//4, 3*h//4), slice(w//4, 3*w//4)
+@@ -127,7 +150,8 @@
+     interior = np.median(tile[h//5:4*h//5, w//5:4*w//5])
+     if not all(interior - np.median(edge) >= 13 for edge in borders):
+         return None
+-    padx, pady = max(2, w//10), max(2, h//10)
++    inset = 6 if separated else 10
++    padx, pady = max(2, w//inset), max(2, h//inset)
+     face = picture.crop((x+padx, y+pady, x+w-padx, y+h-pady))
+     number = read_number(face, 3)
+     return number if number is not None and 0 <= number <= 8 else UNREAD
+@@ -157,7 +181,7 @@
+                 entries.append(pixel_reading)
+                 board.append(pixel_reading[1])
+                 continue
+-        value = read_tile(tile, picture, x, y, read_number)
++        value = read_tile(tile, picture, x, y, read_number, grid.separated)
+         if value is None:
+             if saved is not None:
+                 saved.entries = ()
+@@ -522,6 +546,7 @@
+ class Minefield:
+     def __init__(self):
+         self.grid = None
++        self.last_frame = -1
+         self.opened = False
+         self.size = None
+         self.pending = None

@@ -1,0 +1,142 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Tidal Relay</title>
+<style>body { margin:0; } canvas { display:block; touch-action:none; }</style>
+<canvas width="640" height="400"></canvas>
+<script>
+const chart = document.querySelector("canvas");
+const pen = chart.getContext("2d");
+const navy = "#092d37";
+const foam = "#d8f7e7";
+const routes = [
+  [174, 266, 418, 166], [470, 284, 144, 155], [316, 137, 520, 273],
+  [86, 219, 365, 280], [523, 149, 243, 240], [205, 143, 486, 209],
+  [353, 286, 99, 154], [430, 190, 221, 282], [324, 187, 548, 264]
+];
+let points = 0;
+let playing = false;
+let pointer = null;
+let dx, dy;
+let [x, y, portX, portY] = routes[0];
+let startTime;
+let dropTime = -10;
+let elapsed = 0;
+
+document.addEventListener("keydown", event => {
+  if (event.code === "Space" && !event.repeat) {
+    event.preventDefault();
+    playing = true;
+  }
+});
+chart.addEventListener("pointerdown", event => {
+  if (!playing || pointer !== null || event.button !== 0 || !event.isPrimary) return;
+  if (Math.hypot(event.clientX - x, event.clientY - y) > 23) return;
+  pointer = event.pointerId;
+  chart.setPointerCapture(pointer);
+  dx = event.clientX - x;
+  dy = event.clientY - y;
+});
+function moveBall(event) {
+  x = event.clientX - dx;
+  y = event.clientY - dy;
+}
+chart.addEventListener("pointermove", event => {
+  if (event.pointerId === pointer) moveBall(event);
+});
+function resetBall() {
+  pointer = null;
+  [x, y, portX, portY] = routes[points % routes.length];
+}
+chart.addEventListener("pointerup", event => {
+  if (event.pointerId !== pointer) return;
+  moveBall(event);
+  if (Math.abs(x - portX) <= 36 && Math.abs(y - portY) <= 36) {
+    points++;
+    dropTime = elapsed;
+  }
+  resetBall();
+});
+chart.addEventListener("lostpointercapture", event => {
+  if (event.pointerId === pointer) resetBall();
+});
+
+function box(x, y, w, h, color) {
+  pen.fillStyle = color;
+  pen.fillRect(x, y, w, h);
+}
+function circle(x, y, r, color) {
+  pen.fillStyle = color;
+  pen.beginPath();
+  pen.arc(x, y, r, 0, 2 * Math.PI);
+  pen.fill();
+}
+function text(label, x, y, size, color = foam) {
+  pen.font = "bold " + size + "px monospace";
+  pen.fillStyle = color;
+  pen.fillText(label, x, y);
+}
+function sea() {
+  box(0, 32, 640, 368, "#124450");
+  for (let i = 0; i < 640; i += 32) box(i, 32, 1, 368, "#225560");
+  for (let i = 32; i < 400; i += 32) box(0, i, 640, 1, "#225560");
+  for (let i = 0; i <= 12; i++) {
+    pen.beginPath();
+    for (let u = 0; u <= 640; u += 4) {
+      const v = 46 + i * 28 + 8 * Math.sin(u / 46 + i + elapsed * 0.6);
+      pen.lineTo(u, v);
+    }
+    pen.strokeStyle = "#23606a";
+    pen.stroke();
+  }
+  for (const [cx, cy] of [[58, 341], [599, 82]]) {
+    for (let i = 4; i > 0; i--) {
+      circle(cx, cy, 12 * i, "#1e6871");
+      circle(cx, cy, 12 * i - 2, "#124450");
+    }
+    circle(cx, cy, 11, "#ffcc72");
+  }
+}
+function pieces() {
+  box(portX - 39, portY - 39, 78, 78, "#b5ebff");
+  box(portX - 36, portY - 36, 72, 72, "#1261fc");
+  box(portX - 30, portY - 30, 60, 60, "#478aff");
+  box(portX - 28, portY - 28, 56, 56, "#1261fc");
+  box(portX - 9, portY - 1, 18, 2, "#badfff");
+  box(portX - 1, portY - 9, 2, 18, "#badfff");
+  circle(x + 2, y + 5, 24, navy);
+  circle(x, y, 24, "#ffddd6");
+  circle(x, y, 22, "#bd172e");
+  circle(x - 1, y - 2, 20, "#fa343e");
+  circle(x - 8, y - 10, 5, "#ffb3a3");
+}
+function draw(timestamp) {
+  if (playing) {
+    startTime ??= timestamp;
+    elapsed = (timestamp - startTime) / 1000;
+  }
+  sea();
+  box(0, 32, 640, 47, navy);
+  box(0, 354, 640, 46, navy);
+  if (playing) {
+    text("TIDAL RELAY", 20, 63, 21);
+    text("DELIVERIES   " + points, 454, 62, 17, "#ffcc72");
+    if (elapsed - dropTime < 0.8) text("+1", 301, 62, 20, "#ffcc72");
+    text("Drag the red ball to the blue square and release.", 51, 383, 18);
+    pieces();
+  } else {
+    text("COASTAL SURVEY", 23, 62, 17, "#ffcc72");
+    text("TIDAL RELAY", 145, 160, 53);
+    text("Deliver the red ball to the blue square.", 94, 203, 19);
+    box(182, 246, 276, 52, "#ffcc72");
+    text("Press Space to begin", 200, 279, 20, navy);
+    text("Hold the left mouse button to drag. Release to drop.", 54, 383, 17);
+  }
+  box(0, 0, 640, 32, "#061d24");
+  box(16, 8, 16, 16, playing ? "#fafafa" : "#454545");
+  for (let i = 0; i < 8; i++) {
+    box(200 + 32 * i, 8, 16, 16, points > i ? "#fafafa" : "#454545");
+  }
+  requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+</script>
