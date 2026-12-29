@@ -1,0 +1,1277 @@
+{
+  "plan": "9005e82838dadb3fd840d3bc230ca3b2792900535e06f1fabc61d98d54a19c54",
+  "case": {
+    "game": "discs",
+    "date": "2026-12-29",
+    "salt": "round-entry-20261229",
+    "seed": 2680872062,
+    "seconds": 45,
+    "viewport": [
+      640,
+      400
+    ],
+    "registry": {
+      "title": "Tide Stones",
+      "description": "You play black first on an 8 by 8 board against the white computer player. Finish with more discs than white.",
+      "controls": "Press Space to begin. Click an empty square to trap a straight line of white discs between your new black disc and another black disc, horizontally, vertically or diagonally. Trapped discs flip. You score once per legal move. Turns with no moves pass automatically.",
+      "genre": "strategy",
+      "entry": "discs/index.html",
+      "published": false
+    },
+    "unit": "legal black capture move",
+    "html": "ce2d0a74a8e3003ad501ab71df800544db9d8009d548ba0eea10ad1b6a1c3814",
+    "manifest": "ace9d54b8a8c2c01d2c61fdd53a77833c507d9e04a2f7396ab475aefd1fee085",
+    "proof": [
+      [
+        4,
+        "press_key",
+        {
+          "key": "Space",
+          "hold_ms": 100
+        }
+      ],
+      [
+        20,
+        "click",
+        {
+          "x": 404,
+          "y": 156
+        }
+      ]
+    ],
+    "proof_agent": "77274f5a9c35bc704481d0d510b7fc7b202d1d1b21a7c1da724ae26d73e1633d",
+    "proof_book": "b4913d95ed23946e375cf0f2581abd1d7e223be1844c61b2f04b002abdde02f7",
+    "order": [
+      "trial",
+      "ranked",
+      "reference"
+    ]
+  },
+  "players": {
+    "reference": {
+      "notebook": "1f27c36662522f90fa4952058486694b32d55a95cb178bb50eefec5d69beb29d",
+      "agent": "6ae2c3b247df56abb0e9e2dc1c63301e5838d6394f1e37ed22c67abca9276390",
+      "seed": 2680872062,
+      "steps": 224,
+      "receipts": 223,
+      "pictures": 896,
+      "distinct": 37,
+      "calls": {
+        "press_key": 1,
+        "skip": 205,
+        "click": 18
+      },
+      "active": 19,
+      "unit": "legal black capture move",
+      "first_action": 4,
+      "launch_request": 4,
+      "launch_receipt": 8,
+      "release_frame": 12,
+      "entry_frame": 9,
+      "entry_s": 0.45,
+      "first_point_frame": 19,
+      "first_point_s": 0.95,
+      "score": 8,
+      "events": [
+        {
+          "frame": 19,
+          "score": 1,
+          "request": 12,
+          "receipt": 16,
+          "effect": 16,
+          "tool": "click",
+          "params": {
+            "x": 403,
+            "y": 155
+          }
+        },
+        {
+          "frame": 39,
+          "score": 2,
+          "request": 32,
+          "receipt": 36,
+          "effect": 36,
+          "tool": "click",
+          "params": {
+            "x": 363,
+            "y": 195
+          }
+        },
+        {
+          "frame": 59,
+          "score": 3,
+          "request": 52,
+          "receipt": 56,
+          "effect": 56,
+          "tool": "click",
+          "params": {
+            "x": 485,
+            "y": 195
+          }
+        },
+        {
+          "frame": 79,
+          "score": 4,
+          "request": 72,
+          "receipt": 76,
+          "effect": 76,
+          "tool": "click",
+          "params": {
+            "x": 444,
+            "y": 276
+          }
+        },
+        {
+          "frame": 99,
+          "score": 5,
+          "request": 92,
+          "receipt": 96,
+          "effect": 96,
+          "tool": "click",
+          "params": {
+            "x": 403,
+            "y": 276
+          }
+        },
+        {
+          "frame": 119,
+          "score": 6,
+          "request": 112,
+          "receipt": 116,
+          "effect": 116,
+          "tool": "click",
+          "params": {
+            "x": 485,
+            "y": 276
+          }
+        },
+        {
+          "frame": 139,
+          "score": 7,
+          "request": 132,
+          "receipt": 136,
+          "effect": 136,
+          "tool": "click",
+          "params": {
+            "x": 363,
+            "y": 276
+          }
+        },
+        {
+          "frame": 159,
+          "score": 8,
+          "request": 152,
+          "receipt": 156,
+          "effect": 156,
+          "tool": "click",
+          "params": {
+            "x": 403,
+            "y": 114
+          }
+        }
+      ],
+      "browser": "148.0.7778.96",
+      "ordered_requests": "ebd0fef3ef55bbd929cd7e9097cf3e7fb2e95ae150ea2d2e644152415073033d",
+      "relay_ms": {
+        "median": 2.9320000000000004,
+        "p95": 37.522,
+        "maximum": 50.851
+      },
+      "evidence": {
+        "practice.json": "6020a16d402acd2c78d6d8791983a5008313fcc7b405d0ebef7b2db0cf305a6f",
+        "gga_run_details.json": "aac1386dc253df073cef63df6b2d19eb021a0ae07cd0eca8ded93282b81afcb6",
+        "submission.parquet": "bf768cdfc5fef58f7ae3ee870a130fe91a516d4f8d9490a932708519e2527e8d",
+        "turns.jsonl": "e7a291a9a4662058434b4a6cc04cd1979d6b64eb7e056c08b74bd9985ed4af0e",
+        "pictures.json": "17d86c2d5d3004e8ab623893a22457f2f411a8d81928ec663cb03902cf282835",
+        "camera-requests.jsonl": "275c0f9c8e0cbd09a48c2b515313cb699a30618e0050f4f487ed3aefc8660171"
+      }
+    },
+    "trial": {
+      "notebook": "8a6f43e445b5d8fef58fec74dbe6abd438ed731fa2e6b65c8b520d83549ba072",
+      "agent": "6ae2c3b247df56abb0e9e2dc1c63301e5838d6394f1e37ed22c67abca9276390",
+      "seed": 2680872062,
+      "steps": 224,
+      "receipts": 223,
+      "pictures": 896,
+      "distinct": 62,
+      "calls": {
+        "press_key": 1,
+        "skip": 190,
+        "click": 33
+      },
+      "active": 34,
+      "unit": "legal black capture move",
+      "first_action": 4,
+      "launch_request": 4,
+      "launch_receipt": 8,
+      "release_frame": 12,
+      "entry_frame": 9,
+      "entry_s": 0.45,
+      "first_point_frame": 19,
+      "first_point_s": 0.95,
+      "score": 8,
+      "events": [
+        {
+          "frame": 19,
+          "score": 1,
+          "request": 12,
+          "receipt": 16,
+          "effect": 16,
+          "tool": "click",
+          "params": {
+            "x": 403,
+            "y": 155
+          }
+        },
+        {
+          "frame": 39,
+          "score": 2,
+          "request": 32,
+          "receipt": 36,
+          "effect": 36,
+          "tool": "click",
+          "params": {
+            "x": 363,
+            "y": 195
+          }
+        },
+        {
+          "frame": 59,
+          "score": 3,
+          "request": 52,
+          "receipt": 56,
+          "effect": 56,
+          "tool": "click",
+          "params": {
+            "x": 485,
+            "y": 195
+          }
+        },
+        {
+          "frame": 79,
+          "score": 4,
+          "request": 72,
+          "receipt": 76,
+          "effect": 76,
+          "tool": "click",
+          "params": {
+            "x": 444,
+            "y": 276
+          }
+        },
+        {
+          "frame": 99,
+          "score": 5,
+          "request": 92,
+          "receipt": 96,
+          "effect": 96,
+          "tool": "click",
+          "params": {
+            "x": 403,
+            "y": 276
+          }
+        },
+        {
+          "frame": 119,
+          "score": 6,
+          "request": 112,
+          "receipt": 116,
+          "effect": 116,
+          "tool": "click",
+          "params": {
+            "x": 485,
+            "y": 276
+          }
+        },
+        {
+          "frame": 139,
+          "score": 7,
+          "request": 132,
+          "receipt": 136,
+          "effect": 136,
+          "tool": "click",
+          "params": {
+            "x": 363,
+            "y": 276
+          }
+        },
+        {
+          "frame": 159,
+          "score": 8,
+          "request": 152,
+          "receipt": 156,
+          "effect": 156,
+          "tool": "click",
+          "params": {
+            "x": 403,
+            "y": 114
+          }
+        }
+      ],
+      "browser": "148.0.7778.96",
+      "ordered_requests": "6a585c0a61a4801cb424f60f29b01d1d06baeb74b6b338abe95fd95d3f666520",
+      "relay_ms": {
+        "median": 2.63,
+        "p95": 40.161,
+        "maximum": 58.844
+      },
+      "evidence": {
+        "practice.json": "e1192fa8da8708467c2f943c8e62d4ac85e126f2768e5945e5c6d48df9d57391",
+        "gga_run_details.json": "315200dfa2069f145b8b5b0bfcc25eeb0ab1cfe38af4ba49f79afc9618453e7f",
+        "submission.parquet": "bf768cdfc5fef58f7ae3ee870a130fe91a516d4f8d9490a932708519e2527e8d",
+        "turns.jsonl": "a2978a4c48df5eee348fa615e42934dcb73fedd315876ec4202a5d146e6d7255",
+        "pictures.json": "25824a3170d6f7720d6e5cbecfdc4cfa2f5c12b828f0a0067f856a9f625cdb2d",
+        "camera-requests.jsonl": "d3cd93ab2725146f49233bb8211911e66825d4c24a8152665da65387fc059ea6"
+      }
+    }
+  },
+  "first_difference": 360,
+  "matched_pictures": 360,
+  "boards": {
+    "reference": {
+      "black": 13,
+      "white": 26,
+      "placements": 18,
+      "moves": 35,
+      "legal": {
+        "B": [
+          "b2",
+          "b3",
+          "b4",
+          "b5",
+          "h6",
+          "d7",
+          "f7",
+          "g7",
+          "b8",
+          "c8",
+          "d8",
+          "e8"
+        ],
+        "W": []
+      },
+      "last_change": 360,
+      "passes": [
+        {
+          "frame": 339,
+          "side": "W"
+        }
+      ],
+      "pending": [],
+      "terminal": false,
+      "winner": null,
+      "history": [
+        {
+          "frame": 1,
+          "position": "...........................WB......BW...........................",
+          "jpeg": "95c545a31214058b5589c8e32ffd6649497e99926cb99f2e181797d11db7af9e"
+        },
+        {
+          "frame": 19,
+          "position": "...................B.......BB......BW...........................",
+          "jpeg": "f5320f4b6e63cfe52a1efc22919ab06627f5a6b37f66ed9b2113ad4276418431",
+          "side": "B",
+          "square": "d3",
+          "choices": 4,
+          "request": 12,
+          "receipt": 16
+        },
+        {
+          "frame": 32,
+          "position": "..................WB.......WB......BW...........................",
+          "jpeg": "9220767de222739e3d6ae5f5150a70edd7f9e66cdf2f52a2b811e4671dbf713a",
+          "side": "W",
+          "square": "c3",
+          "choices": 3
+        },
+        {
+          "frame": 39,
+          "position": "..................WB......BBB......BW...........................",
+          "jpeg": "77413f50845220e9e212ffd9fb2dbea56540046e7fd1cf30480be2615643d533",
+          "side": "B",
+          "square": "c4",
+          "choices": 4,
+          "request": 32,
+          "receipt": 36
+        },
+        {
+          "frame": 52,
+          "position": "..................WWW.....BBW......BW...........................",
+          "jpeg": "f5a35b1d8a1026d66c0a1d7ae2d04aa6110fff34f75b782a32e574103e2011ef",
+          "side": "W",
+          "square": "e3",
+          "choices": 2
+        },
+        {
+          "frame": 59,
+          "position": "..................WWW.....BBBB.....BW...........................",
+          "jpeg": "1628b763cd1db0650fb0b83a96b1239915eae00c5a63a60cf1cb7d6bd5277269",
+          "side": "B",
+          "square": "f4",
+          "choices": 9,
+          "request": 52,
+          "receipt": 56
+        },
+        {
+          "frame": 72,
+          "position": "..................WWW.....WWBB....WWW...........................",
+          "jpeg": "3d8df715e049a1dba6d494a6f2dbb1e331f7dcc978fe3331ad7e7346fbbe5490",
+          "side": "W",
+          "square": "c5",
+          "choices": 6
+        },
+        {
+          "frame": 79,
+          "position": "..................WWW.....WWBB....WWB.......B...................",
+          "jpeg": "48c7e918e3c5b0c5b7e4a8575ecd35a68fb389790e63c6d0ad5c0b783b8b9d3f",
+          "side": "B",
+          "square": "e6",
+          "choices": 7,
+          "request": 72,
+          "receipt": 76
+        },
+        {
+          "frame": 92,
+          "position": "..................WWW.....WWWB....WWW.......W.......W...........",
+          "jpeg": "9b920226d1050ab22657d4391733e95a1deb196675c3e8637d49d055107023d3",
+          "side": "W",
+          "square": "e7",
+          "choices": 7
+        },
+        {
+          "frame": 99,
+          "position": "..................WWW.....WWWB....WWB......BW.......W...........",
+          "jpeg": "f1308b7148cfaa64e5c7af9fbe85c90f300712bd01b48c942b805a85a71f8b18",
+          "side": "B",
+          "square": "d6",
+          "choices": 3,
+          "request": 92,
+          "receipt": 96
+        },
+        {
+          "frame": 112,
+          "position": "..................WWW.....WWWWW...WWB......BW.......W...........",
+          "jpeg": "ba0f7820e1a4758291289cd0e8ed3833520055696feb2c89b2dcb76e50ac110c",
+          "side": "W",
+          "square": "g4",
+          "choices": 6
+        },
+        {
+          "frame": 119,
+          "position": "..................WWW.....WWWWW...WWB......BBB......W...........",
+          "jpeg": "31a68f4c11a7c7edfacea6d21d8c5977a3d20dd52796465234ce5208ccf68ec2",
+          "side": "B",
+          "square": "f6",
+          "choices": 9,
+          "request": 112,
+          "receipt": 116
+        },
+        {
+          "frame": 132,
+          "position": "..................WWW.....WWWWW...WWW......WBB....W.W...........",
+          "jpeg": "c35564d95cd3d1282bbaf8f3e50732a7ec32d6b12faf7b139fd54a6a0a112c33",
+          "side": "W",
+          "square": "c7",
+          "choices": 6
+        },
+        {
+          "frame": 139,
+          "position": "..................WWW.....WWWWW...WWW.....BBBB....W.W...........",
+          "jpeg": "620be6df4098b88257fbc59d89c9d1611cbdb290d1481838f1fc6d4938d9cc0b",
+          "side": "B",
+          "square": "c6",
+          "choices": 6,
+          "request": 132,
+          "receipt": 136
+        },
+        {
+          "frame": 152,
+          "position": "..................WWW.....WWWWW...WWW.W...BBBW....W.W...........",
+          "jpeg": "fa31fd034b84bafb46dd01a99ee282a273d7e0ce0abe5cd24c47a246e5d4db05",
+          "side": "W",
+          "square": "g5",
+          "choices": 5
+        },
+        {
+          "frame": 159,
+          "position": "...........B......WBW.....WBWWW...WBW.W...BBBW....W.W...........",
+          "jpeg": "a37f1695b029c02503ef08edd7462427546ea1f867912d024765495638f85d93",
+          "side": "B",
+          "square": "d2",
+          "choices": 12,
+          "request": 152,
+          "receipt": 156
+        },
+        {
+          "frame": 172,
+          "position": "...........B......WBW.....WBWWW...WBW.W..WWWWW....W.W...........",
+          "jpeg": "6253f01b04514fba541994c9a553dd59491a6a97843ea40b1205383caf2d10b1",
+          "side": "W",
+          "square": "b6",
+          "choices": 7
+        },
+        {
+          "frame": 179,
+          "position": "...........B......WBW.....WBBWW...WBBBW..WWWWW....W.W...........",
+          "jpeg": "e4a38b95be088ffbb285250831f2512dd48314ac838902196805dfb4a8605d48",
+          "side": "B",
+          "square": "f5",
+          "choices": 14,
+          "request": 172,
+          "receipt": 176
+        },
+        {
+          "frame": 192,
+          "position": "...W.......W......WWW.....WWBWW...WWBBW..WWWWW....W.W...........",
+          "jpeg": "6597f98f3dda8ef8d226c15458b8227f0fae11f8d48b6c5455bf60f189341350",
+          "side": "W",
+          "square": "d1",
+          "choices": 5
+        },
+        {
+          "frame": 199,
+          "position": "...W.......W......WWWB....WWBBW...WWBBW..WWWWW....W.W...........",
+          "jpeg": "43fac8add3f4bb7231b95ff3f4dd769dd60769853f4ab50a0e599048671fa550",
+          "side": "B",
+          "square": "f3",
+          "choices": 16,
+          "request": 192,
+          "receipt": 196
+        },
+        {
+          "frame": 212,
+          "position": "...W.......W.W....WWWW....WWBWW...WWBWW..WWWWW....W.W...........",
+          "jpeg": "53d6f514fe7ccf5fd6a98ec328f678040b8bdc286bde9aede6ff5093d966796a",
+          "side": "W",
+          "square": "f2",
+          "choices": 5
+        },
+        {
+          "frame": 219,
+          "position": "...W.......W.W....WWWW....WWBWW...WWBBW..WWWWWB...W.W...........",
+          "jpeg": "1a71d2f56c14d0a557286ee2a7bf370f7591d57e4e8777a9f546888ee7248cf5",
+          "side": "B",
+          "square": "g6",
+          "choices": 14,
+          "request": 212,
+          "receipt": 216
+        },
+        {
+          "frame": 232,
+          "position": "...W.......W.W....WWWW....WWWWW...WWBWW..WWWWWW...W.W..W........",
+          "jpeg": "9868f71fd2dbbc2aa5b3f67d415e08b33e90797cb0cc69b815e222fbfb58ae20",
+          "side": "W",
+          "square": "h7",
+          "choices": 3
+        },
+        {
+          "frame": 239,
+          "position": "...W.......W.W....WWWW....WWWWW...WWBBBB.WWWWWW...W.W..W........",
+          "jpeg": "104e37eabf6cdb0d598eb35c92192691ed20c0ae4f51196d18e7636ad6372344",
+          "side": "B",
+          "square": "h5",
+          "choices": 8,
+          "request": 232,
+          "receipt": 236
+        },
+        {
+          "frame": 252,
+          "position": "...W.......W.W....WWWW....WWWWWW..WWBBWB.WWWWWW...W.W..W........",
+          "jpeg": "a400d9f05f8f80448103d6477bc9e576e31ab98a35233bed979a9778ae8502dc",
+          "side": "W",
+          "square": "h4",
+          "choices": 2
+        },
+        {
+          "frame": 259,
+          "position": "...W.......W.W....WWWW.B..WWWWBB..WWBBWB.WWWWWW...W.W..W........",
+          "jpeg": "dd5346c5ee6186bf9ea138c27248c6620c78c64a5a34ee02f6fcabc672019594",
+          "side": "B",
+          "square": "h3",
+          "choices": 12,
+          "request": 252,
+          "receipt": 256
+        },
+        {
+          "frame": 272,
+          "position": "...W.......W.W....WWWWWB..WWWWWB..WWBBWB.WWWWWW...W.W..W........",
+          "jpeg": "53465bccb823b09eb8c870a6e5d3120056a60453ee01549dc140805971a2208b",
+          "side": "W",
+          "square": "g3",
+          "choices": 1
+        },
+        {
+          "frame": 279,
+          "position": "...W.B.....W.B....WWWBWB..WWWBWB..WWBBWB.WWWWWW...W.W..W........",
+          "jpeg": "b111685ee90cc08bea61f5496a7b52f7e002df8516a75240febd8295951aaf30",
+          "side": "B",
+          "square": "f1",
+          "choices": 15,
+          "request": 272,
+          "receipt": 276
+        },
+        {
+          "frame": 292,
+          "position": "...WWB.....W.W....WWWBWB..WWWBWB..WWBBWB.WWWWWW...W.W..W........",
+          "jpeg": "e7fe137d33b4e8baecf5db8699752a2c4491afce482c5aed60d380ddb0d9e937",
+          "side": "W",
+          "square": "e1",
+          "choices": 4
+        },
+        {
+          "frame": 299,
+          "position": "..BBBB.....B.W....WWBBWB..WWWBWB..WWBBWB.WWWWWW...W.W..W........",
+          "jpeg": "9d6d38658b6c5458c5381b3a9fa922b435ae5eb0610affdbee1d9ee319740688",
+          "side": "B",
+          "square": "c1",
+          "choices": 16,
+          "request": 292,
+          "receipt": 296
+        },
+        {
+          "frame": 312,
+          "position": "..BBBB.....BWW....WWWWWB..WWWBWB..WWBBWB.WWWWWW...W.W..W........",
+          "jpeg": "247a68ba0ae9867211f2f9fa4b6034ac5462fa0bb5f5ee879846d2421281c946",
+          "side": "W",
+          "square": "e2",
+          "choices": 2
+        },
+        {
+          "frame": 319,
+          "position": "..BBBB....BBWW....WBWWWB..WWBBWB..WWBBWB.WWWWWW...W.W..W........",
+          "jpeg": "253910875573dca160e6fbdab7f6e2e34193860498fd5719c7f5335fec246905",
+          "side": "B",
+          "square": "c2",
+          "choices": 14,
+          "request": 312,
+          "receipt": 316
+        },
+        {
+          "frame": 332,
+          "position": ".WBBBB....WBWW....WWWWWB..WWWBWB..WWBWWB.WWWWWW...W.W..W........",
+          "jpeg": "0a64614855411db10a916863661eed9125ccccd9607baccf9c9bffc7478313c8",
+          "side": "W",
+          "square": "b1",
+          "choices": 2
+        },
+        {
+          "frame": 339,
+          "position": "BBBBBB....WBWW....WWWWWB..WWWBWB..WWBWWB.WWWWWW...W.W..W........",
+          "jpeg": "c2ff57ab0e95865fc6c73a35587cb06e7622c47d1f899a75444554e5d67525b4",
+          "side": "B",
+          "square": "a1",
+          "choices": 15,
+          "request": 332,
+          "receipt": 336
+        },
+        {
+          "frame": 347,
+          "position": "BBBBBB....WBWW.B..WWWWBB..WWWBWB..WWBWWB.WWWWWW...W.W..W........",
+          "jpeg": "dfe568363a9e4ffc7c869a2ac761a90d528d507667d95437414447ae620fb409",
+          "side": "B",
+          "square": "h2",
+          "choices": 14,
+          "request": 340,
+          "receipt": 344
+        },
+        {
+          "frame": 360,
+          "position": "BBBBBB....WBWWWB..WWWWWB..WWWBWB..WWBWWB.WWWWWW...W.W..W........",
+          "jpeg": "44cf9fb21344faca25045ec0ca362032ced59aa9982bff4338ff4e4953dc58df",
+          "side": "W",
+          "square": "g2",
+          "choices": 1
+        }
+      ]
+    },
+    "trial": {
+      "black": 61,
+      "white": 3,
+      "placements": 33,
+      "moves": 60,
+      "legal": {
+        "B": [],
+        "W": []
+      },
+      "last_change": 599,
+      "passes": [
+        {
+          "frame": 339,
+          "side": "W"
+        },
+        {
+          "frame": 447,
+          "side": "W"
+        },
+        {
+          "frame": 455,
+          "side": "W"
+        },
+        {
+          "frame": 583,
+          "side": "W"
+        },
+        {
+          "frame": 591,
+          "side": "W"
+        }
+      ],
+      "pending": [],
+      "terminal": true,
+      "winner": "B",
+      "history": [
+        {
+          "frame": 1,
+          "position": "...........................WB......BW...........................",
+          "jpeg": "95c545a31214058b5589c8e32ffd6649497e99926cb99f2e181797d11db7af9e"
+        },
+        {
+          "frame": 19,
+          "position": "...................B.......BB......BW...........................",
+          "jpeg": "f5320f4b6e63cfe52a1efc22919ab06627f5a6b37f66ed9b2113ad4276418431",
+          "side": "B",
+          "square": "d3",
+          "choices": 4,
+          "request": 12,
+          "receipt": 16
+        },
+        {
+          "frame": 32,
+          "position": "..................WB.......WB......BW...........................",
+          "jpeg": "9220767de222739e3d6ae5f5150a70edd7f9e66cdf2f52a2b811e4671dbf713a",
+          "side": "W",
+          "square": "c3",
+          "choices": 3
+        },
+        {
+          "frame": 39,
+          "position": "..................WB......BBB......BW...........................",
+          "jpeg": "77413f50845220e9e212ffd9fb2dbea56540046e7fd1cf30480be2615643d533",
+          "side": "B",
+          "square": "c4",
+          "choices": 4,
+          "request": 32,
+          "receipt": 36
+        },
+        {
+          "frame": 52,
+          "position": "..................WWW.....BBW......BW...........................",
+          "jpeg": "f5a35b1d8a1026d66c0a1d7ae2d04aa6110fff34f75b782a32e574103e2011ef",
+          "side": "W",
+          "square": "e3",
+          "choices": 2
+        },
+        {
+          "frame": 59,
+          "position": "..................WWW.....BBBB.....BW...........................",
+          "jpeg": "1628b763cd1db0650fb0b83a96b1239915eae00c5a63a60cf1cb7d6bd5277269",
+          "side": "B",
+          "square": "f4",
+          "choices": 9,
+          "request": 52,
+          "receipt": 56
+        },
+        {
+          "frame": 72,
+          "position": "..................WWW.....WWBB....WWW...........................",
+          "jpeg": "3d8df715e049a1dba6d494a6f2dbb1e331f7dcc978fe3331ad7e7346fbbe5490",
+          "side": "W",
+          "square": "c5",
+          "choices": 6
+        },
+        {
+          "frame": 79,
+          "position": "..................WWW.....WWBB....WWB.......B...................",
+          "jpeg": "48c7e918e3c5b0c5b7e4a8575ecd35a68fb389790e63c6d0ad5c0b783b8b9d3f",
+          "side": "B",
+          "square": "e6",
+          "choices": 7,
+          "request": 72,
+          "receipt": 76
+        },
+        {
+          "frame": 92,
+          "position": "..................WWW.....WWWB....WWW.......W.......W...........",
+          "jpeg": "9b920226d1050ab22657d4391733e95a1deb196675c3e8637d49d055107023d3",
+          "side": "W",
+          "square": "e7",
+          "choices": 7
+        },
+        {
+          "frame": 99,
+          "position": "..................WWW.....WWWB....WWB......BW.......W...........",
+          "jpeg": "f1308b7148cfaa64e5c7af9fbe85c90f300712bd01b48c942b805a85a71f8b18",
+          "side": "B",
+          "square": "d6",
+          "choices": 3,
+          "request": 92,
+          "receipt": 96
+        },
+        {
+          "frame": 112,
+          "position": "..................WWW.....WWWWW...WWB......BW.......W...........",
+          "jpeg": "ba0f7820e1a4758291289cd0e8ed3833520055696feb2c89b2dcb76e50ac110c",
+          "side": "W",
+          "square": "g4",
+          "choices": 6
+        },
+        {
+          "frame": 119,
+          "position": "..................WWW.....WWWWW...WWB......BBB......W...........",
+          "jpeg": "31a68f4c11a7c7edfacea6d21d8c5977a3d20dd52796465234ce5208ccf68ec2",
+          "side": "B",
+          "square": "f6",
+          "choices": 9,
+          "request": 112,
+          "receipt": 116
+        },
+        {
+          "frame": 132,
+          "position": "..................WWW.....WWWWW...WWW......WBB....W.W...........",
+          "jpeg": "c35564d95cd3d1282bbaf8f3e50732a7ec32d6b12faf7b139fd54a6a0a112c33",
+          "side": "W",
+          "square": "c7",
+          "choices": 6
+        },
+        {
+          "frame": 139,
+          "position": "..................WWW.....WWWWW...WWW.....BBBB....W.W...........",
+          "jpeg": "620be6df4098b88257fbc59d89c9d1611cbdb290d1481838f1fc6d4938d9cc0b",
+          "side": "B",
+          "square": "c6",
+          "choices": 6,
+          "request": 132,
+          "receipt": 136
+        },
+        {
+          "frame": 152,
+          "position": "..................WWW.....WWWWW...WWW.W...BBBW....W.W...........",
+          "jpeg": "fa31fd034b84bafb46dd01a99ee282a273d7e0ce0abe5cd24c47a246e5d4db05",
+          "side": "W",
+          "square": "g5",
+          "choices": 5
+        },
+        {
+          "frame": 159,
+          "position": "...........B......WBW.....WBWWW...WBW.W...BBBW....W.W...........",
+          "jpeg": "a37f1695b029c02503ef08edd7462427546ea1f867912d024765495638f85d93",
+          "side": "B",
+          "square": "d2",
+          "choices": 12,
+          "request": 152,
+          "receipt": 156
+        },
+        {
+          "frame": 172,
+          "position": "...........B......WBW.....WBWWW...WBW.W..WWWWW....W.W...........",
+          "jpeg": "6253f01b04514fba541994c9a553dd59491a6a97843ea40b1205383caf2d10b1",
+          "side": "W",
+          "square": "b6",
+          "choices": 7
+        },
+        {
+          "frame": 179,
+          "position": "...........B......WBW.....WBBWW...WBBBW..WWWWW....W.W...........",
+          "jpeg": "e4a38b95be088ffbb285250831f2512dd48314ac838902196805dfb4a8605d48",
+          "side": "B",
+          "square": "f5",
+          "choices": 14,
+          "request": 172,
+          "receipt": 176
+        },
+        {
+          "frame": 192,
+          "position": "...W.......W......WWW.....WWBWW...WWBBW..WWWWW....W.W...........",
+          "jpeg": "6597f98f3dda8ef8d226c15458b8227f0fae11f8d48b6c5455bf60f189341350",
+          "side": "W",
+          "square": "d1",
+          "choices": 5
+        },
+        {
+          "frame": 199,
+          "position": "...W.......W......WWWB....WWBBW...WWBBW..WWWWW....W.W...........",
+          "jpeg": "43fac8add3f4bb7231b95ff3f4dd769dd60769853f4ab50a0e599048671fa550",
+          "side": "B",
+          "square": "f3",
+          "choices": 16,
+          "request": 192,
+          "receipt": 196
+        },
+        {
+          "frame": 212,
+          "position": "...W.......W.W....WWWW....WWBWW...WWBWW..WWWWW....W.W...........",
+          "jpeg": "53d6f514fe7ccf5fd6a98ec328f678040b8bdc286bde9aede6ff5093d966796a",
+          "side": "W",
+          "square": "f2",
+          "choices": 5
+        },
+        {
+          "frame": 219,
+          "position": "...W.......W.W....WWWW....WWBWW...WWBBW..WWWWWB...W.W...........",
+          "jpeg": "1a71d2f56c14d0a557286ee2a7bf370f7591d57e4e8777a9f546888ee7248cf5",
+          "side": "B",
+          "square": "g6",
+          "choices": 14,
+          "request": 212,
+          "receipt": 216
+        },
+        {
+          "frame": 232,
+          "position": "...W.......W.W....WWWW....WWWWW...WWBWW..WWWWWW...W.W..W........",
+          "jpeg": "9868f71fd2dbbc2aa5b3f67d415e08b33e90797cb0cc69b815e222fbfb58ae20",
+          "side": "W",
+          "square": "h7",
+          "choices": 3
+        },
+        {
+          "frame": 239,
+          "position": "...W.......W.W....WWWW....WWWWW...WWBBBB.WWWWWW...W.W..W........",
+          "jpeg": "104e37eabf6cdb0d598eb35c92192691ed20c0ae4f51196d18e7636ad6372344",
+          "side": "B",
+          "square": "h5",
+          "choices": 8,
+          "request": 232,
+          "receipt": 236
+        },
+        {
+          "frame": 252,
+          "position": "...W.......W.W....WWWW....WWWWWW..WWBBWB.WWWWWW...W.W..W........",
+          "jpeg": "a400d9f05f8f80448103d6477bc9e576e31ab98a35233bed979a9778ae8502dc",
+          "side": "W",
+          "square": "h4",
+          "choices": 2
+        },
+        {
+          "frame": 259,
+          "position": "...W.......W.W....WWWW.B..WWWWBB..WWBBWB.WWWWWW...W.W..W........",
+          "jpeg": "dd5346c5ee6186bf9ea138c27248c6620c78c64a5a34ee02f6fcabc672019594",
+          "side": "B",
+          "square": "h3",
+          "choices": 12,
+          "request": 252,
+          "receipt": 256
+        },
+        {
+          "frame": 272,
+          "position": "...W.......W.W....WWWWWB..WWWWWB..WWBBWB.WWWWWW...W.W..W........",
+          "jpeg": "53465bccb823b09eb8c870a6e5d3120056a60453ee01549dc140805971a2208b",
+          "side": "W",
+          "square": "g3",
+          "choices": 1
+        },
+        {
+          "frame": 279,
+          "position": "...W.B.....W.B....WWWBWB..WWWBWB..WWBBWB.WWWWWW...W.W..W........",
+          "jpeg": "b111685ee90cc08bea61f5496a7b52f7e002df8516a75240febd8295951aaf30",
+          "side": "B",
+          "square": "f1",
+          "choices": 15,
+          "request": 272,
+          "receipt": 276
+        },
+        {
+          "frame": 292,
+          "position": "...WWB.....W.W....WWWBWB..WWWBWB..WWBBWB.WWWWWW...W.W..W........",
+          "jpeg": "e7fe137d33b4e8baecf5db8699752a2c4491afce482c5aed60d380ddb0d9e937",
+          "side": "W",
+          "square": "e1",
+          "choices": 4
+        },
+        {
+          "frame": 299,
+          "position": "..BBBB.....B.W....WWBBWB..WWWBWB..WWBBWB.WWWWWW...W.W..W........",
+          "jpeg": "9d6d38658b6c5458c5381b3a9fa922b435ae5eb0610affdbee1d9ee319740688",
+          "side": "B",
+          "square": "c1",
+          "choices": 16,
+          "request": 292,
+          "receipt": 296
+        },
+        {
+          "frame": 312,
+          "position": "..BBBB.....BWW....WWWWWB..WWWBWB..WWBBWB.WWWWWW...W.W..W........",
+          "jpeg": "247a68ba0ae9867211f2f9fa4b6034ac5462fa0bb5f5ee879846d2421281c946",
+          "side": "W",
+          "square": "e2",
+          "choices": 2
+        },
+        {
+          "frame": 319,
+          "position": "..BBBB....BBWW....WBWWWB..WWBBWB..WWBBWB.WWWWWW...W.W..W........",
+          "jpeg": "253910875573dca160e6fbdab7f6e2e34193860498fd5719c7f5335fec246905",
+          "side": "B",
+          "square": "c2",
+          "choices": 14,
+          "request": 312,
+          "receipt": 316
+        },
+        {
+          "frame": 332,
+          "position": ".WBBBB....WBWW....WWWWWB..WWWBWB..WWBWWB.WWWWWW...W.W..W........",
+          "jpeg": "0a64614855411db10a916863661eed9125ccccd9607baccf9c9bffc7478313c8",
+          "side": "W",
+          "square": "b1",
+          "choices": 2
+        },
+        {
+          "frame": 339,
+          "position": "BBBBBB....WBWW....WWWWWB..WWWBWB..WWBWWB.WWWWWW...W.W..W........",
+          "jpeg": "c2ff57ab0e95865fc6c73a35587cb06e7622c47d1f899a75444554e5d67525b4",
+          "side": "B",
+          "square": "a1",
+          "choices": 15,
+          "request": 332,
+          "receipt": 336
+        },
+        {
+          "frame": 347,
+          "position": "BBBBBB....WBWW.B..WWWWBB..WWWBWB..WWBWWB.WWWWWW...W.W..W........",
+          "jpeg": "dfe568363a9e4ffc7c869a2ac761a90d528d507667d95437414447ae620fb409",
+          "side": "B",
+          "square": "h2",
+          "choices": 14,
+          "request": 340,
+          "receipt": 344
+        },
+        {
+          "frame": 360,
+          "position": "BBBBBB....WBWWWB..WWWWWB..WWWBWB..WWBWWB.WWWWWW...W.W..W........",
+          "jpeg": "44cf9fb21344faca25045ec0ca362032ced59aa9982bff4338ff4e4953dc58df",
+          "side": "W",
+          "square": "g2",
+          "choices": 1
+        },
+        {
+          "frame": 367,
+          "position": "BBBBBB....BBWWWB.BBBBBBB..WWWBWB..WWBWWB.WWWWWW...W.W..W........",
+          "jpeg": "bd73d8e4faa13f69a4e124cf0917ccdb12312cd5bac440f53a4ad856ac42fb88",
+          "side": "B",
+          "square": "b3",
+          "choices": 12,
+          "request": 360,
+          "receipt": 364
+        },
+        {
+          "frame": 380,
+          "position": "BBBBBB...WWWWWWB.BWBBBBB..WWWBWB..WWBWWB.WWWWWW...W.W..W........",
+          "jpeg": "a7df42793c2b7ab676bc70011a1cb91c062daa1899bf9f96aada1f8e09f044b4",
+          "side": "W",
+          "square": "b2",
+          "choices": 2
+        },
+        {
+          "frame": 387,
+          "position": "BBBBBB.B.WWWWWBB.BWBBBBB..WWWBWB..WWBWWB.WWWWWW...W.W..W........",
+          "jpeg": "e30336101381d6a3a1c359075bd23cb2bffba9931db9bec2452eb9323e4c5628",
+          "side": "B",
+          "square": "h1",
+          "choices": 16,
+          "request": 380,
+          "receipt": 384
+        },
+        {
+          "frame": 400,
+          "position": "BBBBBBWB.WWWWWWB.BWBBBWB..WWWBWB..WWBWWB.WWWWWW...W.W..W........",
+          "jpeg": "6484bb6e2d4a24cd44531ecd679dfbdcaf4af9e8467b4ff6a61e623fac6bd77d",
+          "side": "W",
+          "square": "g1",
+          "choices": 5
+        },
+        {
+          "frame": 407,
+          "position": "BBBBBBWBBBBBBBBB.BWBBBWB..WWWBWB..WWBWWB.WWWWWW...W.W..W........",
+          "jpeg": "a9e04106b7f7264c11e16af1a608daa1fb4d741a1ac2e550b466799244bad147",
+          "side": "B",
+          "square": "a2",
+          "choices": 14,
+          "request": 400,
+          "receipt": 404
+        },
+        {
+          "frame": 420,
+          "position": "BBBBBBWBBBBBBBBBWWWBBBWB..WWWBWB..WWBWWB.WWWWWW...W.W..W........",
+          "jpeg": "7fd962ba2dc1bcaa4eabb2873c08cce463f7e3cbe4ce8dca7a55a52cc43afb43",
+          "side": "W",
+          "square": "a3",
+          "choices": 1
+        },
+        {
+          "frame": 427,
+          "position": "BBBBBBWBBBBBBBBBWBBBBBWB.BBBBBWB..WWBWWB.WWWWWW...W.W..W........",
+          "jpeg": "d9e508ab86c3078c0634e41eb43bb8cd91205e8d6f3afa02353f2e7115c519bb",
+          "side": "B",
+          "square": "b4",
+          "choices": 13,
+          "request": 420,
+          "receipt": 424
+        },
+        {
+          "frame": 440,
+          "position": "BBBBBBWBBBBBBBBBWBBBBBWBWWWWWWWB..WWBWWB.WWWWWW...W.W..W........",
+          "jpeg": "a521a8ae2dd4d4929036bce4ba8b09d476c551f29f70e1d9510c6787b7241eed",
+          "side": "W",
+          "square": "a4",
+          "choices": 1
+        },
+        {
+          "frame": 447,
+          "position": "BBBBBBWBBBBBBBBBWBBBBBWBWWWWWBWB..WWBWBB.WWWWWWB..W.W..W........",
+          "jpeg": "acdb10b1c88cc7c0f5b73cdc347b27a7642242f24b249841766ce12a0e3534fd",
+          "side": "B",
+          "square": "h6",
+          "choices": 12,
+          "request": 440,
+          "receipt": 444
+        },
+        {
+          "frame": 455,
+          "position": "BBBBBBWBBBBBBBBBWBBBBBWBWWWWWBWB..WWBWBB.WWWWWWB..W.W..B.......B",
+          "jpeg": "4815e5ce13e51b32285e249f5e74daa7fcc1085e4dd1306aaa5e7dcacf663450",
+          "side": "B",
+          "square": "h8",
+          "choices": 13,
+          "request": 448,
+          "receipt": 452
+        },
+        {
+          "frame": 463,
+          "position": "BBBBBBWBBBBBBBBBWBBBBBWBWWWWBBWB..WBBWBB.WBWWWWB.BW.W..B.......B",
+          "jpeg": "aa045d25a8bd12f44a4719084d4d5ba604ed9162a13561bd5bfde33889a95d90",
+          "side": "B",
+          "square": "b7",
+          "choices": 12,
+          "request": 456,
+          "receipt": 460
+        },
+        {
+          "frame": 476,
+          "position": "BBBBBBWBBBBBBBBBWBBBBBWBWWWWBBWB..WBBWBB.WBWWWWBWWW.W..B.......B",
+          "jpeg": "5f9ecc54220ee0262a3e306e4ef103d0781c6d56a5591a8a593d5c8c6948d293",
+          "side": "W",
+          "square": "a7",
+          "choices": 2
+        },
+        {
+          "frame": 483,
+          "position": "BBBBBBWBBBBBBBBBWBBBBBWBWBBWBBWB.BBBBWBB.WBWWWWBWWW.W..B.......B",
+          "jpeg": "c4d89604bbc3bd051fa9e1b5fba14a8e2c32e4d2f248fbd78dd02084ee6bebee",
+          "side": "B",
+          "square": "b5",
+          "choices": 11,
+          "request": 476,
+          "receipt": 480
+        },
+        {
+          "frame": 496,
+          "position": "BBBBBBWBBBBBBBBBWBBBBBWBWBBWBBWBWWWWWWBB.WBWWWWBWWW.W..B.......B",
+          "jpeg": "8a7488c42dd2c96314895f8476701d5331a9e3b5f1f5b244de0ba47f81998d35",
+          "side": "W",
+          "square": "a5",
+          "choices": 2
+        },
+        {
+          "frame": 503,
+          "position": "BBBBBBWBBBBBBBBBWBBBBBWBWBBBBBBBWWWBWBBB.WBBBWWBWWWBW..B.......B",
+          "jpeg": "93ad67e4c4c39e47a7da78c1463bc19f16c4d9774a701f562e6c8eaf513871a2",
+          "side": "B",
+          "square": "d7",
+          "choices": 10,
+          "request": 496,
+          "receipt": 500
+        },
+        {
+          "frame": 516,
+          "position": "BBBBBBWBBBBBBBBBWBBBBBWBWBBBBBBBWWWBWBBB.WWBBWWBWWWWW..B....W..B",
+          "jpeg": "ea4cfed38e33553996d69150c5d50f0addf6b66c6801822108608d4a164f4519",
+          "side": "W",
+          "square": "e8",
+          "choices": 1
+        },
+        {
+          "frame": 523,
+          "position": "BBBBBBWBBBBBBBBBWBBBBBWBWBBBBBBBWWWBWBBB.WBBBWWBWBWWW..BB...W..B",
+          "jpeg": "6512bcaa3e03541a0ca83c51f327d044417235cda06265a6dc70829859d35d5c",
+          "side": "B",
+          "square": "a8",
+          "choices": 8,
+          "request": 516,
+          "receipt": 520
+        },
+        {
+          "frame": 536,
+          "position": "BBBBBBWBBBBBBBBBWBBBBBWBWBBBBBBBWWWBWBBB.WBBBWWBWWWWW..BBW..W..B",
+          "jpeg": "d381545b4268d3afb71426fd13c55c753a51d1de5f5937744c9cfac28ab7dd92",
+          "side": "W",
+          "square": "b8",
+          "choices": 1
+        },
+        {
+          "frame": 543,
+          "position": "BBBBBBWBBBBBBBBBWBBBBBWBWBBBBBBBWWWBWBBB.WBBBWWBWWWWB..BBW..WB.B",
+          "jpeg": "6863b2a88c1e0b54967626bb9e26ef8149260c34c1c8da8c766bc5e68f3aa164",
+          "side": "B",
+          "square": "f8",
+          "choices": 6,
+          "request": 536,
+          "receipt": 540
+        },
+        {
+          "frame": 556,
+          "position": "BBBBBBWBBBBBBBBBWBBBBBWBWBBBBBBBWWWBWBBB.WBBBWWBWWWWWW.BBW..WB.B",
+          "jpeg": "553a14c196b5638bf014e6fb483e89fc888cd7c0c0b7eb4bbe5eb3924619d538",
+          "side": "W",
+          "square": "f7",
+          "choices": 3
+        },
+        {
+          "frame": 563,
+          "position": "BBBBBBWBBBBBBBBBBBBBBBWBBBBBBBBBBBWBWBBBBBBBBWWBBWWWWW.BBW..WB.B",
+          "jpeg": "9e4e4df1022036e7d9d9663f1e1aef7f4a2cb211848fb0a8ab05ccec1d0fee3d",
+          "side": "B",
+          "square": "a6",
+          "choices": 5,
+          "request": 556,
+          "receipt": 560
+        },
+        {
+          "frame": 576,
+          "position": "BBBBBBWBBBBBBBBBBBBBBBWBBBBBBBBBBBWBWBBBBBBBBWWBBWWWWW.BBW..WWWB",
+          "jpeg": "1681f9fca2f49620a6903f4fd09cb3381f1e5c36070754e959a737f004aa55a1",
+          "side": "W",
+          "square": "g8",
+          "choices": 1
+        },
+        {
+          "frame": 583,
+          "position": "BBBBBBWBBBBBBBBBBBBBBBWBBBBBBBBBBBWBWBBBBBBBBWWBBBBBWW.BBBB.WWWB",
+          "jpeg": "a58c6e406a90bcf8a286ca099108f53dd83957e563fb2493c2df181145d2aa87",
+          "side": "B",
+          "square": "c8",
+          "choices": 3,
+          "request": 576,
+          "receipt": 580
+        },
+        {
+          "frame": 591,
+          "position": "BBBBBBWBBBBBBBBBBBBBBBWBBBBBBBBBBBWBBBBBBBBBBBBBBBBBBBBBBBB.WWWB",
+          "jpeg": "e0ef181b4b1897eb04736c4677214e9a2942375b9d9266f935044799ab667966",
+          "side": "B",
+          "square": "g7",
+          "choices": 2,
+          "request": 584,
+          "receipt": 588
+        },
+        {
+          "frame": 599,
+          "position": "BBBBBBWBBBBBBBBBBBBBBBWBBBBBBBBBBBWBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+          "jpeg": "8aaaa03270939edf4455911cee7817daf7ca2b2e501d866604b6228ff218ec29",
+          "side": "B",
+          "square": "d8",
+          "choices": 1,
+          "request": 592,
+          "receipt": 596
+        }
+      ]
+    }
+  }
+}

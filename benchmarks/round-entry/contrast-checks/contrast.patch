@@ -1,0 +1,60 @@
+diff --git a/disc_board.py b/disc_board.py
+--- a/disc_board.py
++++ b/disc_board.py
+@@ -204,19 +204,33 @@
+     return (hi < 105) & (hi - lo < 54), (lo > 152) & (hi - lo < 64)
+
+
+-def marked_disc(ring, surface, centers, unknown, owner):
++def marked_disc(ring, between, surface, centers, unknown, owner):
+     """A last-move dot can obscure the center, but a hint lacks the surrounding disc."""
+     possible = unknown & (np.ptp(centers, axis=-1) >= 60)
+     possible &= np.abs(centers - surface).max(axis=-1) >= 60
+     if not possible.any():
+         return None
+-    for a, b in ((.24, .17), (.29, .205)):
+-        band = ring(a, b)
++
++    def supported(band):
+         face = disc_colors(band)[owner]
+         face &= np.abs(band - surface).max(axis=-1) >= 58
+         face &= np.abs(band - centers).max(axis=-1) >= 58
+-        possible &= face.all(axis=0)
+-    indices = np.flatnonzero(possible)
++        return face
++
++    bands = np.concatenate((ring(.24, .17), ring(.29, .205)))
++    votes = supported(bands).sum(axis=0)
++    matches = possible & (votes == 16)
++    weak = possible & (votes == 15)
++    if weak.any():
++        extra = between()
++        if extra is not None:
++            # A compressed edge may be tinted, but never accept board, dot
++            # or opposite-color pixels in place of the disc.
++            same = bands.max(axis=-1) < 105 if owner == 0 else bands.min(axis=-1) > 152
++            same &= np.abs(bands - surface).max(axis=-1) >= 32
++            same &= np.abs(bands - centers).max(axis=-1) >= 58
++            matches |= weak & same.all(axis=0) & supported(extra).all(axis=0)
++    indices = np.flatnonzero(matches)
+     return int(indices[0]) if len(indices) == 1 else None
+
+
+@@ -275,8 +289,16 @@
+     unknown = (known == 0) | ((blank >= 6) & (rim >= 7))
+     rings = 0
+     if reply is not None:
++        def between():
++            # The closest pair of radial offsets differs by .035 cells.
++            # At 29 pixels per cell all 24 sites round to distinct pixels.
++            if min(w, h) < 8 * 29:
++                return None
++            return samples([(sx * a, sy * b) for a, b in ((.27, .11), (.11, .27))
++                            for sx in (-1, 1) for sy in (-1, 1)])
++
+         previous, owner, next_side = reply
+-        index = marked_disc(ring, surface, centers_rgb, unknown & (blank < 6), owner)
++        index = marked_disc(ring, between, surface, centers_rgb, unknown & (blank < 6), owner)
+         if index is None:
+             return None
+         bit = 1 << index

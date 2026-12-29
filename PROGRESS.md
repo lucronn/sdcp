@@ -2,6 +2,18 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Eight more pixels
+
+I changed how SDCP reads one blurry pixel. It went from stalling at 13–26 to winning **61–3**. My practice test gave both versions a perfect score. It only counted the first eight moves.
+
+An orange dot covered the middle of a black disc. One of the sixteen pixels I checked around it looked too much like the board. I added eight more checks on the same picture. Now SDCP can confirm the disc and follow White’s reply.
+
+At 18 seconds, SDCP found twelve legal moves. It chose one in **46.7 ms**, flipped six pieces and tied the game. The [slow replay](media/practice-demos/eight-more-pixels/one-pixel.mp4) shows the pixels, the move it picked and the six flips at one-twentieth speed.
+
+I also tried sixteen new games against opponents that pick legal moves at random. SDCP finished and won **14**, up from **13**. It still stalled twice, once while leading 46–6. The same six local practice games scored **41/48**. All 3,130 decisions matched on replay.
+
+[How it works](benchmarks/round-entry/contrast-checks/README.md) · [Measurements](benchmarks/round-entry/contrast-checks/summary.json) · [Search and predicted flips](benchmarks/round-entry/contrast-checks/sample-tests.json) · [Registered test](https://github.com/lucronn/sdcp/issues/399#issuecomment-8198104204)
+
 ## One disc left
 
 I gave SDCP full marks for a game it was losing 25–1. My test counted the first eight legal moves. I’ve since asked it to stay for the rest of the game.
