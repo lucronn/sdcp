@@ -1,0 +1,177 @@
+--- a/growing_trail.py
++++ b/growing_trail.py
+@@ -217,6 +217,86 @@
+     return board, left, left << (width - 1)
+ 
+ 
++def expand(layer, size, wrap):
++    width, height = size
++    _, left, right = board_masks(width, height)
++    adjacent = ((layer & ~right) << 1) | ((layer & ~left) >> 1)
++    adjacent |= (layer << width) | (layer >> width)
++    if wrap:
++        across = width - 1
++        vertical = width * (height - 1)
++        adjacent |= ((layer & left) << across) | ((layer & right) >> across)
++        adjacent |= (layer << vertical) | (layer >> vertical)
++    return adjacent
++
++
++def release_layers(chain, goal, size, wrap, limit):
++    """Each layer advances one step. A tail square opens after its departure."""
++    width, height = size
++    board, _, _ = board_masks(width, height)
++    bits = [1 << (y * width + x) for x, y in chain]
++    free = board ^ sum(bits)
++    target = 1 << (goal[1] * width + goal[0])
++    layers = [bits[-1]]
++    for tick in range(limit):
++        step = expand(layers[-1], size, wrap) & free
++        if not step:
++            break
++        if step & target:
++            return layers
++        layers.append(step)
++        free ^= step
++        # A simple path cannot collide with its own new segments.
++        if tick < len(bits) - 1:
++            free |= bits[tick]
++    return []
++
++
++def food_path(layers, goal, direction, size, wrap):
++    """Recover one shortest witnessed path, preferring straight segments."""
++    path = [goal]
++    for layer in reversed(layers[1:]):
++        back = (direction + 2) % 4
++        for turn in (back, (back + 1) % 4, (back - 1) % 4, direction):
++            cell = neighbor(path[-1], turn, size, wrap)
++            if cell is not None and layer & (1 << (cell[1] * size[0] + cell[0])):
++                path.append(cell)
++                direction = (turn + 2) % 4
++                break
++    return tuple(reversed(path))
++
++
++def moving_turn(chain, heading, food, size, wrap):
++    """Prefer a short meal route that still admits an exit after growth."""
++    occupied = set(chain)
++    meals = []
++    exits = []
++    for direction in (heading, (heading + 1) % 4, (heading - 1) % 4):
++        first = neighbor(chain[-1], direction, size, wrap)
++        if first is None or first in occupied:
++            continue
++        advanced = chain[1:] + (first,)
++        tail = release_layers(advanced, advanced[0], size, wrap, 120)
++        if not tail:
++            continue
++        if food is not None and food not in occupied:
++            layers = release_layers(advanced, food, size, wrap, 80) if first != food else []
++            if first == food or layers:
++                path = (first,) if first == food else (first,) + food_path(layers, food, direction, size, wrap)
++                grown = (chain + path)[-len(chain)-1:]
++                if release_layers(grown, grown[0], size, wrap, 80):
++                    # Tuck equal routes against the body to leave open space.
++                    edges = sum(neighbor(first, d, size, wrap) in occupied for d in range(4))
++                    meals.append((len(path), -edges, direction))
++        if first != food:
++            exits.append((len(tail), direction))
++    if meals:
++        return min(meals, key=lambda item: item[:2])[2]
++    if exits:
++        return max(exits, key=lambda item: item[0])[1]
++    return None
++
++
+ def route(head, heading, body, food, size, wrap):
+     width, height = size
+     if food in body or not (0 <= food[0] < width and 0 <= food[1] < height):
+@@ -235,23 +315,16 @@
+     if not targets:
+         return None
+ 
+-    board, left, right = board_masks(width, height)
++    board, _, _ = board_masks(width, height)
+     layer = 1 << (food[1] * width + food[0])
+     occupied = 0
+     for x, y in body:
+         occupied |= 1 << (y * width + x)
+     available = board & ~(occupied | layer)
+-    across = width - 1
+-    vertical = width * (height - 1)
+     while layer:
+         if layer & targets:
+             return next(direction for bit, direction in moves if bit & layer)
+-        adjacent = ((layer & ~right) << 1) | ((layer & ~left) >> 1)
+-        adjacent |= (layer << width) | (layer >> width)
+-        if wrap:
+-            adjacent |= ((layer & left) << across) | ((layer & right) >> across)
+-            adjacent |= (layer << vertical) | (layer >> vertical)
+-        layer = adjacent & available
++        layer = expand(layer, size, wrap) & available
+         available ^= layer
+     return None
+ 
+@@ -402,6 +475,8 @@
+     def clear(self):
+         self.jpeg = self.body = self.food = self.head = self.heading = None
+         self.vacated = None
++        self.chain = ()
++        self.ate = False
+         self.timing = TurnTiming()
+ 
+     def observe(self, rgb, boxes, now):
+@@ -423,6 +498,7 @@
+         if reading is None:
+             self.clear()
+             return
++        old_food = self.food
+         body, self.food = reading
+         if self.body is not None and body != self.body:
+             entered = body - self.body
+@@ -446,6 +522,13 @@
+                 if new_head is not None and len(directions) == 1
+                 else None
+             )
++            self.ate = self.heading is not None and new_head == old_food
++            if self.heading is None or len(body) not in (len(self.body), len(self.body) + 1):
++                self.chain = ()
++            else:
++                # Keep the verified suffix until every segment has been the head.
++                history = (self.chain + (new_head,))[-len(body):]
++                self.chain = history if body.issuperset(history) else (new_head,)
+             self.moved = now
+             self.timing.motion(self.heading)
+         self.body = body
+@@ -471,7 +554,11 @@
+         if not isinstance(fps, (float, int)) or fps <= 0:
+             self.clear()
+             return SKIP
++        issued = self.timing.sent is not None
+         acknowledged = self.timing.receive(obs.frame, obs.last_action or {})
++        if issued and acknowledged is None:
++            self.chain = ()
++            self.timing.samples.clear()
+         for now, jpeg in frames:
+             if now <= self.stamp:
+                 continue
+@@ -500,7 +587,17 @@
+         elif self.timing.watch is not None:
+             return SKIP
+         direction = None
+-        if self.food is not None and self.food != start:
++        if (self.timing.measured_steps() in (0, 1) and len(self.chain) == len(self.body)
++                and set(self.chain) == self.body):
++            chain = self.chain
++            if start != self.head:
++                # One move is already committed. Reserve growth through contact
++                # and the next observation if food has just disappeared.
++                if start != self.food and not self.ate:
++                    chain = chain[1:]
++                chain += (start,)
++            direction = moving_turn(chain, heading, self.food, size, self.wrap)
++        if direction is None and self.food is not None and self.food != start:
+             direction = route(start, heading, occupied, self.food, size, self.wrap)
+             if direction is not None and self.timing.measured_steps() in (0, 1):
+                 direction = avoid_small_region(

@@ -2,6 +2,18 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## My Snake survived all three games and failed the tryout
+
+I taught it to remember where its head had been. Now it can steer toward a square its tail is about to leave.
+
+The old player crashed once in each ten-minute game. The new one survived all three. Its longest run reached **204 squares**.
+
+There was, unfortunately, a second job. Eating.
+
+Halfway through the wide game it led 88 to 85. It finished **156 to 172**. I’d set the minimum at 164, so the previous build keeps its spot.
+
+[Watch the comparison](media/practice-demos/tail-route/route.mp4) · [Three games](benchmarks/tail-route/comparison.json) · [How I tested it](benchmarks/tail-route/README.md) · [Path checks](benchmarks/tail-route/paths.json) · [Replay](benchmarks/tail-route/local-replay.json) · [Selection](benchmarks/tail-route/selection.json) · [Issue 382](https://github.com/lucronn/sdcp/issues/382)
+
 ## I told it to ignore cyan
 
 Cyan got in the way five times. My player hit it five times.
