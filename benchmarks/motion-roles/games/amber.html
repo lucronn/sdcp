@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Last Light</title>
+<style>
+  html, body { margin: 0; overflow: hidden; background: #151223; }
+  canvas { display: block; }
+</style>
+<canvas width="640" height="400" aria-label="Last Light. Move the left paddle with the up and down arrow keys."></canvas>
+<script>
+"use strict";
+const ctx = document.querySelector("canvas").getContext("2d");
+const held = new Set();
+const radius = 10;
+const paddleHalf = 58;
+let paddle = 210;
+let returns = 0;
+let running = false;
+let serveUp = true;
+let x, y, vx, vy;
+
+function serve() {
+  x = 600;
+  y = serveUp ? 276 : 144;
+  vx = -19;
+  vy = serveUp ? -5 : 5;
+  serveUp = !serveUp;
+}
+
+window.addEventListener("keydown", event => {
+  if (event.key === "ArrowUp" || event.key === "ArrowDown") {
+    event.preventDefault();
+    held.add(event.key);
+  }
+});
+window.addEventListener("keyup", event => held.delete(event.key));
+window.addEventListener("blur", () => held.clear());
+
+function tick() {
+  if (returns === 8) return;
+  const direction = Number(held.has("ArrowDown")) - Number(held.has("ArrowUp"));
+  if (direction) running = true;
+  if (!running) return;
+  paddle = Math.max(46 + paddleHalf, Math.min(374 - paddleHalf, paddle + direction * 9));
+
+  x += vx;
+  y += vy;
+  if (y < 56 || y > 364) {
+    const edge = y < 56 ? 56 : 364;
+    y = 2 * edge - y;
+    vy = -vy;
+  }
+  if (x >= 600) {
+    vx = -19;
+  } else if (x === 58 + radius && Math.abs(y - paddle) <= paddleHalf + radius) {
+    returns++;
+    vx = 19;
+  } else if (x < -radius) {
+    serve();
+  }
+}
+
+function rect(color, left, top, width, height) {
+  ctx.fillStyle = color;
+  ctx.fillRect(left, top, width, height);
+}
+
+function disc(color, cx, cy, size) {
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.arc(cx, cy, size, 0, Math.PI * 2);
+  ctx.fill();
+}
+
+function ridge(color, peaks) {
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.moveTo(0, 374);
+  for (const [px, py] of peaks) ctx.lineTo(px, py);
+  ctx.lineTo(640, 374);
+  ctx.fill();
+}
+
+function drawCourt() {
+  const sky = ctx.createLinearGradient(0, 46, 0, 374);
+  sky.addColorStop(0, "#1f1a40");
+  sky.addColorStop(0.68, "#663653");
+  sky.addColorStop(1, "#bd604b");
+  rect(sky, 0, 0, 640, 400);
+  for (let i = 0; i < 37; i++) {
+    rect("#a88298", (i * 237) % 640, 64 + (i * i * 19) % 147, 2, 2);
+  }
+  ridge("#57304a", [[0, 279], [75, 230], [128, 276], [198, 254],
+    [270, 309], [358, 274], [390, 292], [532, 215], [640, 286]]);
+  ridge("#362041", [[0, 314], [98, 279], [205, 317], [263, 312],
+    [332, 347], [423, 279], [464, 303], [580, 267], [640, 301]]);
+  ridge("#211933", [[0, 294], [141, 352], [212, 340], [373, 365],
+    [499, 326], [566, 333], [640, 295]]);
+  for (let py = 54; py < 374; py += 24) rect("#ffffff26", 319, py, 2, 10);
+  rect("#ae6883", 0, 42, 640, 4);
+  rect("#ae6883", 0, 374, 640, 4);
+  rect("#231934", 610, 46, 30, 328);
+  for (let py = 46; py < 374; py += 41) {
+    rect("#d87171", 610, py, 13, 39);
+    rect("#874566", 623, py, 17, 39);
+  }
+}
+
+function draw() {
+  drawCourt();
+  rect("#122338", 39, paddle - paddleHalf - 3, 22, 2 * paddleHalf + 6);
+  rect("#3be7d4", 42, paddle - paddleHalf, 16, 2 * paddleHalf);
+  rect("#c3fff2", 54, paddle - paddleHalf, 4, 2 * paddleHalf);
+  disc("#ff8c3055", x, y, 17);
+  disc("#ff9026", x, y, radius + 2);
+  disc("#ffec75", x, y, radius);
+  disc("#fff9db", x - 2, y - 2, 5);
+
+  rect("#151223", 0, 0, 640, 42);
+  rect("#151223", 0, 378, 640, 22);
+  ctx.font = "bold 16px sans-serif";
+  ctx.fillStyle = "#ffc680";
+  ctx.fillText("LAST LIGHT", 16, 23);
+  ctx.fillStyle = "#e5d6e9";
+  ctx.fillText(returns + " / 8", 567, 23);
+  ctx.font = "bold 14px sans-serif";
+  ctx.fillStyle = "#83f2dd";
+  ctx.fillText("↑ ↓   MOVE PADDLE", 16, 394);
+  ctx.fillStyle = "#ffe6bc";
+  ctx.textAlign = "right";
+  ctx.fillText(returns === 8 ? "DAWN BREAKS!" : "RETURN THE SUN", 624, 394);
+  ctx.textAlign = "left";
+  for (let i = 0; i < 8; i++) {
+    disc(i < returns ? "#ffffff" : "#454e58", 208 + 32 * i, 16, 10);
+  }
+}
+
+function frame() {
+  tick();
+  draw();
+  requestAnimationFrame(frame);
+}
+
+serve();
+draw();
+requestAnimationFrame(frame);
+</script>
+</html>

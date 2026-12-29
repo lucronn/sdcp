@@ -1,0 +1,35 @@
+--- a/circuit.py
++++ b/circuit.py
+@@ -14,8 +14,8 @@
+ HERE = Path(__file__).resolve().parent
+ SERIES = json.loads((HERE / "series.json").read_bytes())
+ GROUPS = {
+-    "rematch": ("court", "range", "return", "flight"),
+-    "transfer": ("north", "east", "south", "west"),
++    "rematch": ("north", "east", "south", "west"),
++    "transfer": ("amber", "indigo", "silver", "teal"),
+ }
+ GAMES = GROUPS[SERIES["set"]]
+ PLAYERS = {
+--- a/film.py
++++ b/film.py
+@@ -14,7 +14,7 @@
+ SIZE, FPS = (1360, 960), 20
+ PAPER, INK, SUB = "#f6f7fa", "#101f35", "#445773"
+ BLUE, GREEN = "#244bd4", "#00705f"
+-PLAYERS = {"parent": (32, "Before   /   #389", INK), "trial": (688, "After   /   #391", BLUE)}
++PLAYERS = {"parent": (32, "Before   /   #389", INK), "trial": (688, "After   /   #392", BLUE)}
+
+
+ def fonts(folder):
+@@ -88,8 +88,8 @@
+     group = plan["series"]["set"]
+     four = len(plan["cases"]) == 4
+     title, question = {
+-        "rematch": ("Four games SDCP sat out", "The previous player waited for all 596 turns. Can it start playing?"),
+-        "transfer": ("Four games written after the freeze", "I gave both players the same view and 200 ms to respond."),
++        "rematch": ("Can SDCP get past the opening?", "The last experiment scored in one of these four games."),
++        "transfer": ("Four games the player has never seen", "I froze both notebooks first. They have 200 ms per decision."),
+     }[group]
+     frame, _, text = page(faces, title)
+     text(32, 172, question, "name")

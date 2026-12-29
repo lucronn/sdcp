@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Mesa Rally</title>
+<style>
+  html, body { margin: 0; overflow: hidden; background: #141426; }
+  canvas { display: block; }
+</style>
+<canvas width="640" height="400" aria-label="Move the paddle with the left and right arrow keys."></canvas>
+<script>
+"use strict";
+const court = document.querySelector("canvas").getContext("2d");
+const held = new Set();
+const paddle = { x: 320, y: 350, halfWidth: 62 };
+const ball = { x: 344, y: 138, vx: -9, vy: 10, radius: 12 };
+let playing = false;
+let serveSide = 1;
+let retry = 0;
+let returns = 0;
+let flash = 0;
+
+window.addEventListener("keydown", event => {
+  if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+    event.preventDefault();
+    held.add(event.key);
+    playing = true;
+  }
+});
+window.addEventListener("keyup", event => held.delete(event.key));
+window.addEventListener("blur", () => held.clear());
+
+function tick() {
+  if (!playing) return;
+  const direction = Number(held.has("ArrowRight")) - Number(held.has("ArrowLeft"));
+  paddle.x = Math.max(72, Math.min(568, paddle.x + 13 * direction));
+  if (flash > 0) flash--;
+  if (retry > 0) {
+    retry--;
+    return;
+  }
+
+  ball.x += ball.vx;
+  ball.y += ball.vy;
+  if (ball.x < 22 || ball.x > 618) {
+    ball.x = ball.x < 22 ? 44 - ball.x : 1236 - ball.x;
+    ball.vx *= -1;
+  }
+  if (ball.y <= 68) ball.vy = 10;
+  const contact = paddle.y - ball.radius;
+  if (ball.y === contact && ball.vy > 0 &&
+      Math.abs(ball.x - paddle.x) <= paddle.halfWidth + 6) {
+    ball.vy = -10;
+    returns++;
+    flash = 6;
+  }
+  if (ball.y - ball.radius >= 400) {
+    serveSide *= -1;
+    ball.x = 320 + serveSide * 24;
+    ball.y = 138;
+    ball.vx = -9 * serveSide;
+    retry = 12;
+  }
+}
+
+function disc(x, y, radius, color) {
+  court.fillStyle = color;
+  court.beginPath();
+  court.arc(x, y, radius, 0, Math.PI * 2);
+  court.fill();
+}
+
+function ridge(color, points) {
+  court.fillStyle = color;
+  court.beginPath();
+  court.moveTo(0, 400);
+  for (const [x, y] of points) court.lineTo(x, y);
+  court.lineTo(640, 400);
+  court.fill();
+}
+
+function drawCanyon() {
+  const sky = court.createLinearGradient(0, 48, 0, 324);
+  sky.addColorStop(0, "#302448");
+  sky.addColorStop(0.63, "#96445b");
+  sky.addColorStop(1, "#e77250");
+  court.fillStyle = sky;
+  court.fillRect(0, 34, 640, 366);
+  court.save();
+  disc(455, 252, 68, "#da735a");
+  court.clip();
+  court.fillStyle = "#b85959";
+  for (let i = 0; i < 6; i++) court.fillRect(380, 236 + 12 * i, 150, i + 1);
+  court.restore();
+  ridge("#723650", [[0, 243], [70, 211], [81, 146], [139, 146], [148, 198],
+    [168, 198], [177, 238], [272, 284], [429, 300], [532, 245], [545, 202],
+    [579, 202], [590, 241], [640, 246]]);
+  ridge("#412643", [[0, 168], [34, 170], [48, 258], [116, 277], [149, 313],
+    [332, 327], [420, 311], [560, 273], [589, 255], [607, 138], [640, 138]]);
+  ridge("#211d34", [[0, 275], [76, 299], [115, 329], [335, 348], [513, 320],
+    [581, 307], [640, 270]]);
+  court.fillStyle = "#141426";
+  court.fillRect(0, 34, 640, 22);
+  court.fillRect(0, 50, 10, 350);
+  court.fillRect(630, 50, 10, 350);
+  court.fillStyle = "#e09480";
+  court.fillRect(8, 53, 624, 3);
+  court.fillRect(7, 56, 3, 344);
+  court.fillRect(630, 56, 3, 344);
+}
+
+function draw() {
+  drawCanyon();
+  for (let i = 4; i > 0; i--) {
+    disc(ball.x - i * ball.vx * 0.7, ball.y - i * ball.vy * 0.7,
+         10 - i * 1.6, "rgba(255,191,65,0.54)");
+  }
+  disc(ball.x, ball.y, ball.radius + 2, "#522439");
+  disc(ball.x, ball.y, ball.radius, "#ffda32");
+  disc(ball.x - 3, ball.y - 3, 6, "#fff7af");
+  court.fillStyle = flash ? "#ffffff" : "#46f3db";
+  court.beginPath();
+  court.roundRect(paddle.x - paddle.halfWidth, paddle.y, 2 * paddle.halfWidth, 16, 7);
+  court.fill();
+  court.fillStyle = "#237e89";
+  court.fillRect(paddle.x - 52, paddle.y + 11, 104, 5);
+  court.fillStyle = "#e1fff9";
+  court.fillRect(paddle.x - 53, paddle.y + 2, 106, 3);
+
+  court.fillStyle = "#10101f";
+  court.fillRect(0, 0, 640, 35);
+  court.font = "bold 16px sans-serif";
+  court.fillStyle = "#ffbe92";
+  court.fillText("MESA RALLY", 16, 23);
+  court.textAlign = "right";
+  court.fillStyle = "#9fffea";
+  const hint = playing ? "←  MOVE  →" : "←  SERVE  →";
+  court.fillText(retry ? "NEW SERVE" : hint, 623, 23);
+  court.textAlign = "left";
+  for (let i = 0; i < 8; i++) {
+    disc(208 + 32 * i, 16, 10, i < returns ? "#ffffff" : "#454e58");
+  }
+}
+
+function frame() {
+  tick();
+  draw();
+  requestAnimationFrame(frame);
+}
+draw();
+requestAnimationFrame(frame);
+</script>
+</html>

@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Abyssal Ping</title>
+<style>
+  html, body { margin: 0; overflow: hidden; background: #04232d; }
+  canvas { display: block; cursor: crosshair; }
+</style>
+<canvas width="640" height="400" aria-label="Click the gold beacon and avoid the red mines."></canvas>
+<script>
+"use strict";
+const canvas = document.querySelector("canvas");
+const sea = canvas.getContext("2d");
+const beacon = { x: 200, y: 170, vx: 5, vy: 3, radius: 36 };
+const mines = [
+  { x: 421, y: 320, vx: -3, vy: 2, radius: 24 },
+  { x: 552, y: 122, vx: -3, vy: -2, radius: 24 },
+  { x: 311, y: 121, vx: 3, vy: -3, radius: 24 }
+];
+const floats = [beacon, ...mines];
+let hits = 0;
+let jammed = 0;
+let ping = 0;
+let age = 0;
+
+canvas.addEventListener("click", event => {
+  if (event.button !== 0 || jammed > 0) return;
+  const touched = body =>
+    Math.hypot(event.offsetX - body.x, event.offsetY - body.y) <= body.radius;
+  if (mines.some(touched)) {
+    jammed = 20;
+  } else if (touched(beacon)) {
+    hits++;
+    ping = 7;
+  }
+});
+
+function drift(body) {
+  body.x += body.vx;
+  body.y += body.vy;
+  const left = 8 + body.radius;
+  const right = 632 - body.radius;
+  const top = 43 + body.radius;
+  const bottom = 392 - body.radius;
+  if (body.x < left || body.x > right) {
+    body.x = Math.min(right, Math.max(left, body.x));
+    body.vx *= -1;
+  }
+  if (body.y < top || body.y > bottom) {
+    body.y = Math.min(bottom, Math.max(top, body.y));
+    body.vy *= -1;
+  }
+}
+
+function rebound(a, b) {
+  const dx = b.x - a.x;
+  const dy = b.y - a.y;
+  const distance = Math.sqrt(dx * dx + dy * dy);
+  const clearance = a.radius + b.radius + 4;
+  if (distance >= clearance) return;
+  const nx = dx / distance;
+  const ny = dy / distance;
+  const push = (clearance - distance) / 2;
+  a.x -= nx * push;
+  a.y -= ny * push;
+  b.x += nx * push;
+  b.y += ny * push;
+
+  // Exchange velocity along the contact normal while preserving tangential motion.
+  const closing = nx * (a.vx - b.vx) + ny * (a.vy - b.vy);
+  if (closing <= 0) return;
+  a.vx -= nx * closing;
+  a.vy -= ny * closing;
+  b.vx += nx * closing;
+  b.vy += ny * closing;
+}
+
+function tick() {
+  age++;
+  if (jammed > 0) jammed--;
+  if (ping > 0) ping--;
+  for (const body of floats) drift(body);
+  for (let i = 0; i < floats.length; i++) {
+    for (let j = i + 1; j < floats.length; j++) rebound(floats[i], floats[j]);
+  }
+}
+
+function disc(x, y, radius, color) {
+  sea.fillStyle = color;
+  sea.beginPath();
+  sea.arc(x, y, radius, 0, Math.PI * 2);
+  sea.fill();
+}
+
+function drawWater() {
+  const depth = sea.createLinearGradient(0, 35, 0, 400);
+  depth.addColorStop(0, "#10636a");
+  depth.addColorStop(0.52, "#07404f");
+  depth.addColorStop(1, "#031a2c");
+  sea.fillStyle = depth;
+  sea.fillRect(0, 35, 640, 365);
+  sea.fillStyle = "rgba(99,219,200,0.075)";
+  for (const x of [55, 156, 375, 513, 570]) {
+    sea.beginPath();
+    sea.moveTo(x, 35);
+    sea.lineTo(x + 38, 35);
+    sea.lineTo(x - 32, 335);
+    sea.lineTo(x - 136, 335);
+    sea.fill();
+  }
+  for (let i = 1; i <= 38; i++) {
+    const y = 406 - (i * 67 + age * 0.6) % 380;
+    const x = (i * 173) % 640 + 5 * Math.sin(age / 30 + i);
+    disc(x, y, 1 + i % 3, "#2a7781");
+    disc(x, y, i % 3, "#115363");
+  }
+  sea.lineCap = "round";
+  for (let i = 0; i < 29; i++) {
+    const x = 23 * i;
+    const height = 27 + i * 37 % 58;
+    const sway = Math.sin(i + age / 25) * 12;
+    sea.strokeStyle = i % 2 ? "#08313b" : "#084044";
+    sea.lineWidth = 7 + i % 5;
+    sea.beginPath();
+    sea.moveTo(x, 402);
+    sea.bezierCurveTo(x - 21, 396 - height * 0.5, x + 23, 405 - height * 0.6,
+                      x + sway, 402 - height);
+    sea.stroke();
+  }
+  for (let i = 0; i < 18; i++) disc(i * 39, 410, 27 + i * 7 % 18, "#031927");
+}
+
+function drawMine({ x, y, radius }) {
+  disc(x, y, radius, "#ff4c58");
+  disc(x, y, radius - 5, "#511830");
+  sea.lineWidth = 7;
+  sea.strokeStyle = "#ff6770";
+  sea.beginPath();
+  sea.moveTo(x - 9, y - 9);
+  sea.lineTo(x + 9, y + 9);
+  sea.moveTo(x - 9, y + 9);
+  sea.lineTo(x + 9, y - 9);
+  sea.stroke();
+}
+
+function drawBeacon() {
+  const { x, y, radius } = beacon;
+  const gold = jammed ? "#a99f74" : "#ffdb32";
+  if (ping > 0) {
+    sea.lineWidth = 3;
+    sea.strokeStyle = "rgba(255,255,211," + ping / 7 + ")";
+    sea.beginPath();
+    sea.arc(x, y, radius + (8 - ping) * 5, 0, Math.PI * 2);
+    sea.stroke();
+  }
+  disc(x, y, radius, gold);
+  disc(x, y, 29, "#4c3818");
+  disc(x, y, 24, gold);
+  disc(x, y, 16, "#4c3818");
+  disc(x, y, 10, jammed ? gold : "#fff4a5");
+}
+
+function draw() {
+  drawWater();
+  drawBeacon();
+  for (const mine of mines) drawMine(mine);
+  sea.fillStyle = "#041621";
+  sea.fillRect(0, 0, 640, 35);
+  sea.font = "bold 16px sans-serif";
+  sea.fillStyle = "#9defdf";
+  sea.fillText("ABYSSAL PING", 16, 23);
+  sea.textAlign = "right";
+  sea.fillStyle = jammed ? "#ff6770" : "#ffdb32";
+  sea.fillText(jammed ? "JAMMED" : "CLICK GOLD", 624, 23);
+  sea.textAlign = "left";
+  for (let i = 0; i < 8; i++) {
+    disc(208 + 32 * i, 16, 10, i < hits ? "#ffffff" : "#454e58");
+  }
+}
+
+function frame() {
+  tick();
+  draw();
+  requestAnimationFrame(frame);
+}
+draw();
+requestAnimationFrame(frame);
+</script>
+</html>

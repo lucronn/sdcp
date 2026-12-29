@@ -2,6 +2,16 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Eight points in every rematch. Four ties on new games.
+
+I cut SDCP’s median aiming time from **48 ms to 11 ms**. It hit **1,002 of 1,008** targets in the two-hazard test. It also scored **8/8** on all four games I used during development.
+
+Then three other agents wrote four new games. The new and previous players made exactly the same **596 decisions**. In the two shooting games they read the instructions and decided against shooting. At least that part was fast.
+
+I needed two new wins. I got zero, so I kept #389. My **0.164** on Kaggle comes from the December 28 entry.
+
+[Watch the rematches](media/practice-demos/motion-roles/rematch.mp4) · [Watch the new games](media/practice-demos/motion-roles/transfer.mp4) · [What failed and why](benchmarks/motion-roles/README.md) · [Rematch scores](benchmarks/motion-roles/rematch/results.json) · [New game scores](benchmarks/motion-roles/transfer/results.json) · [Rematch settings](benchmarks/motion-roles/rematch/registration.json) · [New game settings](benchmarks/motion-roles/transfer/registration.json) · [Rematch replay](benchmarks/motion-roles/rematch/trial-replay.json) · [New game replay](benchmarks/motion-roles/transfer/trial-replay.json) · [27 earlier recordings](benchmarks/motion-roles/history.json) · [Aim test](benchmarks/motion-roles/aim.json) · [Selection](benchmarks/motion-roles/selection.json) · [Issue #392](https://github.com/lucronn/sdcp/issues/392)
+
 ## Four rematches won. One new game won.
 
 Last time SDCP watched four games without moving. This time it scored **8/8 in all four**. Then I froze the code and had three other agents write four more games.

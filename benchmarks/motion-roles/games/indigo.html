@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Flare Bay</title>
+  <style>
+    body { margin: 0; overflow: hidden; background: #081522; }
+    canvas { display: block; cursor: crosshair; }
+  </style>
+</head>
+<body>
+<canvas width="640" height="400" aria-label="Click the moving gold sun. Avoid red mines marked X."></canvas>
+<script>
+  const canvas = document.querySelector('canvas')
+  const ctx = canvas.getContext('2d')
+  const sunRadius = 28
+  const mineRadius = 25
+  let points = 0
+  let jammed = 0
+  let ripple = null
+
+  const sun = { x: 93, y: 132, vx: 3.4, vy: 1.8 }
+  const mines = [[162, 169], [341, 269], [496, 133]]
+
+  function moveSun() {
+    sun.x += sun.vx
+    sun.y += sun.vy
+    if (sun.x < 38 || sun.x > 602) {
+      sun.vx *= -1
+      sun.x = Math.max(38, Math.min(602, sun.x))
+    }
+    if (sun.y < 74 || sun.y > 360) {
+      sun.vy *= -1
+      sun.y = Math.max(74, Math.min(360, sun.y))
+    }
+
+    for (const [x, y] of mines) {
+      const dx = sun.x - x
+      const dy = sun.y - y
+      const distance = Math.hypot(dx, dy)
+      if (distance >= 64) continue
+      const nx = dx / distance
+      const ny = dy / distance
+      const speed = sun.vx * nx + sun.vy * ny
+      sun.x = x + 64 * nx
+      sun.y = y + 64 * ny
+      if (speed < 0) {
+        sun.vx -= 2 * speed * nx
+        sun.vy -= 2 * speed * ny
+      }
+    }
+  }
+
+  canvas.addEventListener('mousedown', event => {
+    if (event.button !== 0 || jammed || points === 8) return
+    const x = event.offsetX
+    const y = event.offsetY
+    ripple = { x, y, age: 0, color: '#84aaba' }
+    if (Math.hypot(x - sun.x, y - sun.y) <= sunRadius) {
+      points++
+      ripple.color = '#fff8ce'
+    } else if (mines.some(([mx, my]) => Math.hypot(x - mx, y - my) <= mineRadius)) {
+      jammed = 14
+      ripple.color = '#ff7569'
+    }
+  })
+
+  function disk(x, y, radius, color) {
+    ctx.fillStyle = color
+    ctx.beginPath()
+    ctx.arc(x, y, radius, 0, Math.PI * 2)
+    ctx.fill()
+  }
+
+  function silhouette(coords, color) {
+    ctx.fillStyle = color
+    ctx.beginPath()
+    for (const [x, y] of coords) ctx.lineTo(x, y)
+    ctx.closePath()
+    ctx.fill()
+  }
+
+  const sky = ctx.createLinearGradient(0, 35, 0, 320)
+  sky.addColorStop(0, '#0f203f')
+  sky.addColorStop(1, '#365480')
+
+  function drawBay() {
+    ctx.fillStyle = sky
+    ctx.fillRect(0, 35, 640, 285)
+    for (let i = 1; i <= 46; i++) {
+      disk((i * 73) % 640, 46 + (i * i * 23) % 195, 0.7 + (i % 3) * 0.25, '#607ca0')
+    }
+    silhouette([[0, 235], [61, 269], [104, 254], [188, 300], [256, 277],
+      [380, 315], [499, 251], [543, 263], [640, 222], [640, 320], [0, 320]], '#213859')
+    silhouette([[0, 276], [89, 288], [114, 309], [201, 320], [0, 320]], '#101f39')
+    silhouette([[452, 320], [543, 294], [572, 295], [640, 255], [640, 320]], '#101f39')
+    silhouette([[49, 291], [55, 233], [69, 233], [75, 291]], '#101f39')
+    ctx.fillStyle = '#6da2b5'
+    ctx.fillRect(56, 223, 12, 10)
+    silhouette([[48, 223], [62, 212], [76, 223]], '#101f39')
+    ctx.fillStyle = '#0d263c'
+    ctx.fillRect(0, 320, 640, 80)
+    ctx.fillStyle = '#20425d'
+    for (let i = 0; i < 75; i++) {
+      ctx.fillRect((i * 137) % 640, 322 + (i * 17) % 80, 6 + i % 19, 2)
+    }
+  }
+
+  function drawMine(x, y) {
+    ctx.save()
+    ctx.translate(x, y)
+    ctx.fillStyle = '#eb4a66'
+    for (let i = 0; i < 8; i++) {
+      ctx.fillRect(-3, -29, 6, 9)
+      ctx.rotate(Math.PI / 4)
+    }
+    disk(0, 0, mineRadius, '#ff7181')
+    disk(0, 0, 22, '#ca2349')
+    ctx.lineCap = 'round'
+    ctx.lineWidth = 6
+    ctx.strokeStyle = '#fff2e8'
+    ctx.beginPath()
+    ctx.moveTo(-10, -10)
+    ctx.lineTo(10, 10)
+    ctx.moveTo(-10, 10)
+    ctx.lineTo(10, -10)
+    ctx.stroke()
+    ctx.restore()
+  }
+
+  function drawSun() {
+    ctx.save()
+    ctx.translate(sun.x, sun.y)
+    ctx.fillStyle = '#ffcd38'
+    for (let i = 0; i < 12; i++) {
+      ctx.fillRect(-2, -35, 4, 5)
+      ctx.rotate(Math.PI / 6)
+    }
+    disk(0, 0, sunRadius, '#fff9b8')
+    disk(0, 0, 25, '#ffd32a')
+    disk(0, 0, 15, '#f18b11')
+    disk(0, 0, 11, '#ffdf45')
+    disk(0, 0, 6, '#fffce5')
+    ctx.restore()
+  }
+
+  function drawPanel() {
+    ctx.fillStyle = '#081522'
+    ctx.fillRect(0, 0, 640, 35)
+    ctx.textBaseline = 'middle'
+    ctx.font = 'bold 17px sans-serif'
+    ctx.fillStyle = '#a5cada'
+    ctx.fillText('FLARE BAY', 16, 18)
+    ctx.fillStyle = jammed ? '#ff7181' : '#ffdc56'
+    ctx.textAlign = 'right'
+    ctx.fillText(points === 8 ? 'ALL LIT' : jammed ? 'JAMMED' : 'CLICK THE SUN', 624, 18)
+    ctx.textAlign = 'left'
+    for (let i = 0; i < 8; i++) {
+      disk(208 + 32 * i, 16, 10, i < points ? '#ffffff' : '#454e58')
+    }
+  }
+
+  function frame() {
+    moveSun()
+    if (jammed > 0) jammed--
+    drawBay()
+    for (const [x, y] of mines) drawMine(x, y)
+    drawSun()
+    if (ripple && ripple.age < 8) {
+      ctx.globalAlpha = 1 - ripple.age / 8
+      ctx.strokeStyle = ripple.color
+      ctx.lineWidth = 3
+      ctx.beginPath()
+      ctx.arc(ripple.x, ripple.y, 8 + 5 * ripple.age, 0, Math.PI * 2)
+      ctx.stroke()
+      ctx.globalAlpha = 1
+      ripple.age++
+    }
+    drawPanel()
+    requestAnimationFrame(frame)
+  }
+
+  requestAnimationFrame(frame)
+</script>
+</body>
+</html>
