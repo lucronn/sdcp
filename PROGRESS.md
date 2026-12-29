@@ -2,6 +2,16 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The controls were Up and Down. SDCP pressed Right.
+
+I fixed a paddle player that kept bouncing the ball off a change in the background color. SDCP won **32–5** across four rematches. In the four new games, both versions scored **zero**.
+
+I replayed the same four pictures from Copper Tide. I took out the number of returns the game asked for and a sentence about a wall. SDCP pressed Up. Apparently the wall had a vote.
+
+The two players made the same 596 decisions on the new games. I needed two wins to replace #389. Its Kaggle entry **60649316** was pending at 06:09 UTC on December 29. My **0.164** came from the day before.
+
+[Watch the rematches](media/practice-demos/motion-evidence/rematch.mp4) · [Watch the new games](media/practice-demos/motion-evidence/transfer.mp4) · [What failed and why](benchmarks/motion-evidence/README.md) · [Rematch scores](benchmarks/motion-evidence/rematch/results.json) · [New game scores](benchmarks/motion-evidence/transfer/results.json) · [Rematch settings](benchmarks/motion-evidence/rematch/registration.json) · [New game settings](benchmarks/motion-evidence/transfer/registration.json) · [Rematch replay](benchmarks/motion-evidence/rematch/trial-replay.json) · [New game replay](benchmarks/motion-evidence/transfer/trial-replay.json) · [31 earlier recordings](benchmarks/motion-evidence/history.json) · [Opening tests](benchmarks/motion-evidence/opening.json) · [Aim test](benchmarks/motion-evidence/aim.json) · [Selection](benchmarks/motion-evidence/selection.json) · [Issue #393](https://github.com/lucronn/sdcp/issues/393)
+
 ## Eight points in every rematch. Four ties on new games.
 
 I cut SDCP’s median aiming time from **48 ms to 11 ms**. It hit **1,002 of 1,008** targets in the two-hazard test. It also scored **8/8** on all four games I used during development.

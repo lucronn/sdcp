@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Thorn Orchard</title>
+<style>
+  body { margin: 0; overflow: hidden; background: #d6f1d9; }
+  canvas { display: block; cursor: crosshair; }
+</style>
+<canvas width="640" height="400" aria-label="Thorn Orchard"></canvas>
+<script>
+'use strict';
+const canvas = document.querySelector('canvas');
+const ctx = canvas.getContext('2d');
+const buds = [
+  { x: 63, y: 176, dx: -1.5, dy: 4 },
+  { x: 240, y: 256, dx: 2, dy: 3 },
+  { x: 434, y: 223, dx: -2.5, dy: -3.5 },
+  { x: 545, y: 114, dx: 1, dy: 4.5 }
+];
+const bloomOrder = [1, 3, 0, 2, 3, 1, 2, 0];
+let blooms = 0;
+let sting = 0;
+
+canvas.addEventListener('mousedown', event => {
+  if (event.button !== 0 || sting || blooms === 8) return;
+  const index = buds.findIndex(bud =>
+    Math.hypot(bud.x - event.offsetX, bud.y - event.offsetY) <= 33
+  );
+  if (index === bloomOrder[blooms]) blooms++;
+  else if (index >= 0) sting = 12;
+});
+
+function step() {
+  if (sting) sting--;
+  // Narrow horizontal ranges keep the flowers clear of neighboring thorns.
+  buds.forEach((bud, index) => {
+    const center = 80 + index * 160;
+    bud.x += bud.dx;
+    bud.y += bud.dy;
+    if (Math.abs(bud.x - center) > 40) {
+      const wall = center + Math.sign(bud.dx) * 40;
+      bud.x = 2 * wall - bud.x;
+      bud.dx = -bud.dx;
+    }
+    if (bud.y < 96 || bud.y > 336) {
+      const wall = bud.y < 96 ? 96 : 336;
+      bud.y = 2 * wall - bud.y;
+      bud.dy = -bud.dy;
+    }
+  });
+}
+
+function disc(x, y, radius, fill) {
+  ctx.fillStyle = fill;
+  ctx.beginPath();
+  ctx.arc(x, y, radius, 0, Math.PI * 2);
+  ctx.fill();
+}
+
+function garden() {
+  ctx.fillStyle = '#d6f1d9';
+  ctx.fillRect(0, 35, 640, 365);
+  ctx.strokeStyle = '#c3e7cd';
+  ctx.lineWidth = 2;
+  for (let x = -384; x < 1024; x += 64) {
+    ctx.beginPath();
+    ctx.moveTo(x, 35);
+    ctx.lineTo(x + 365, 400);
+    ctx.moveTo(x, 35);
+    ctx.lineTo(x - 365, 400);
+    ctx.stroke();
+  }
+  for (let x = 0; x <= 640; x += 20) {
+    ctx.fillStyle = x % 40 ? '#639e78' : '#408569';
+    ctx.beginPath();
+    ctx.ellipse(x, 42, 8, 16, x % 40 ? -0.8 : 0.8, 0, Math.PI * 2);
+    ctx.ellipse(x, 390, 10, 17, x % 40 ? 0.8 : -0.8, 0, Math.PI * 2);
+    ctx.fill();
+  }
+}
+
+function flower() {
+  for (let i = 0; i < 10; i++) {
+    const angle = i * Math.PI / 5;
+    disc(23 * Math.cos(angle), 23 * Math.sin(angle), 12, '#76400e');
+  }
+  for (let i = 0; i < 10; i++) {
+    const angle = i * Math.PI / 5;
+    disc(23 * Math.cos(angle), 23 * Math.sin(angle), 9.5, '#ffbf05');
+  }
+  disc(0, 0, 22, '#874311');
+  disc(0, 0, 19, '#ffda14');
+  disc(-4, -4, 11, '#fff39a');
+}
+
+function thorn() {
+  ctx.beginPath();
+  for (let i = 0; i < 24; i++) {
+    const angle = i * Math.PI / 12;
+    const radius = i % 2 ? 25 : 33;
+    ctx.lineTo(radius * Math.cos(angle), radius * Math.sin(angle));
+  }
+  ctx.closePath();
+  ctx.fillStyle = '#962335';
+  ctx.fill();
+  disc(0, 0, 24, '#d62f45');
+  ctx.strokeStyle = 'white';
+  ctx.lineWidth = 7;
+  ctx.beginPath();
+  ctx.moveTo(-11, -11);
+  ctx.lineTo(11, 11);
+  ctx.moveTo(-11, 11);
+  ctx.lineTo(11, -11);
+  ctx.stroke();
+}
+
+function draw() {
+  garden();
+  buds.forEach((bud, index) => {
+    ctx.save();
+    ctx.translate(bud.x, bud.y);
+    disc(1, 5, 29, '#20483532');
+    if (index === bloomOrder[blooms] || blooms === 8) flower();
+    else thorn();
+    ctx.restore();
+  });
+  ctx.fillStyle = sting ? '#962335' : '#164d40';
+  ctx.fillRect(0, 377, 640, 23);
+  ctx.fillStyle = '#fff9d2';
+  ctx.font = 'bold 15px sans-serif';
+  ctx.textAlign = 'center';
+  let label = 'Pick the gold flower   •   Avoid the red thorns';
+  if (sting) label = 'Stung! Wait a moment';
+  if (blooms === 8) label = 'Bouquet complete!';
+  ctx.fillText(label, 320, 394);
+  ctx.fillStyle = '#10151d';
+  ctx.fillRect(0, 0, 640, 35);
+  for (let i = 0; i < 8; i++) {
+    disc(208 + 32 * i, 16, 10, i < blooms ? '#ffffff' : '#454e58');
+  }
+}
+
+function frame() {
+  step();
+  draw();
+  requestAnimationFrame(frame);
+}
+draw();
+requestAnimationFrame(frame);
+</script>
+</html>

@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Copper Tide</title>
+<style>
+  html, body { margin: 0; overflow: hidden; background: #06171f; }
+  canvas { display: block; }
+</style>
+<canvas width="640" height="400" aria-label="Copper Tide. Use the up and down arrows to return the pearl."></canvas>
+<script>
+"use strict";
+
+const canvas = document.querySelector("canvas");
+const ctx = canvas.getContext("2d");
+const keys = new Set();
+const radius = 10;
+const batFace = 54;
+const halfBat = 52;
+const left = batFace + radius;
+const right = 618 - radius;
+const topLimit = 50 + radius;
+const bottomLimit = 390 - radius;
+let batY = 220;
+let returns = 0;
+let playing = false;
+let pearl = serve();
+
+function serve() {
+  return { x: 424, y: 220, vx: -12, vy: returns % 2 ? 3 : -3 };
+}
+
+window.addEventListener("keydown", event => {
+  if (event.key === "ArrowUp" || event.key === "ArrowDown") {
+    event.preventDefault();
+    keys.add(event.key);
+  }
+});
+window.addEventListener("keyup", event => keys.delete(event.key));
+window.addEventListener("blur", () => keys.clear());
+
+function step() {
+  if (returns === 8) return;
+  const direction = Number(keys.has("ArrowDown")) - Number(keys.has("ArrowUp"));
+  if (direction) {
+    playing = true;
+    batY = Math.max(50 + halfBat, Math.min(390 - halfBat, batY + direction * 8));
+  }
+  if (!playing) return;
+
+  const ball = pearl;
+  const previousX = ball.x;
+  ball.x += ball.vx;
+  ball.y += ball.vy;
+  if (ball.y <= topLimit || ball.y >= bottomLimit) {
+    const edge = ball.y <= topLimit ? topLimit : bottomLimit;
+    ball.y = 2 * edge - ball.y;
+    ball.vy *= -1;
+  }
+  if (ball.x >= right) {
+    ball.x = 2 * right - ball.x;
+    ball.vx *= -1;
+  }
+  if (previousX > left && ball.x <= left && Math.abs(ball.y - batY) <= halfBat + radius) {
+    returns++;
+    ball.x = left;
+    ball.vx = 17;
+    ball.vy = Math.sign(ball.vy) * 4;
+  }
+  if (ball.x < -radius) pearl = serve();
+}
+
+function circle(x, y, r, color) {
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.arc(x, y, r, 0, Math.PI * 2);
+  ctx.fill();
+}
+
+function panel(x, y, width, height, r, color) {
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.roundRect(x, y, width, height, r);
+  ctx.fill();
+}
+
+function drawBasin() {
+  const water = ctx.createRadialGradient(330, 220, 10, 330, 220, 360);
+  water.addColorStop(0, "#14444d");
+  water.addColorStop(1, "#082332");
+  ctx.fillStyle = water;
+  ctx.fillRect(0, 35, 640, 365);
+  ctx.strokeStyle = "#87e5d312";
+  ctx.lineWidth = 1.5;
+  for (let y = 70; y < 390; y += 24) {
+    ctx.beginPath();
+    for (let x = -32; x < 630; x += 48) {
+      ctx.moveTo(x, y);
+      ctx.bezierCurveTo(x + 16, y - 14, x + 32, y + 14, x + 48, y);
+    }
+    ctx.stroke();
+  }
+
+  ctx.save();
+  ctx.translate(330, 220);
+  ctx.strokeStyle = "#286068";
+  for (const r of [75, 84]) {
+    ctx.beginPath();
+    ctx.arc(0, 0, r, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+  for (let i = 0; i < 8; i++) {
+    const length = i % 2 ? 46 : 92;
+    ctx.fillStyle = "#23555e";
+    ctx.beginPath();
+    ctx.moveTo(-11, -11);
+    ctx.lineTo(0, -length);
+    ctx.lineTo(11, -11);
+    ctx.lineTo(0, 0);
+    ctx.fill();
+    ctx.fillStyle = "#113c48";
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.lineTo(0, -length);
+    ctx.lineTo(11, -11);
+    ctx.fill();
+    ctx.rotate(Math.PI / 4);
+  }
+  circle(0, 0, 9, "#286068");
+  circle(0, 0, 5, "#113c48");
+  ctx.restore();
+
+  for (const y of [40, 390]) {
+    panel(0, y, 640, 10, 0, "#7e4639");
+    panel(0, y + 2, 640, 4, 0, "#cf875d");
+  }
+  panel(618, 40, 22, 360, 0, "#8a4b3c");
+  panel(618, 40, 5, 360, 0, "#ffba7c");
+  panel(625, 40, 9, 360, 0, "#c57a54");
+  for (let y = 60; y < 390; y += 40) {
+    circle(629, y, 4, "#6c3a33");
+    circle(629, y - 1, 2, "#f7b880");
+  }
+}
+
+function draw() {
+  drawBasin();
+  const batTop = batY - halfBat;
+  panel(34, batTop, 20, 2 * halfBat, 9, "#baffea");
+  panel(37, batTop + 3, 12, 2 * halfBat - 6, 6, "#29d6bb");
+  for (const y of [batTop + 13, batY + halfBat - 17]) {
+    panel(34, y, 20, 4, 1, "#ffe2a2");
+  }
+  circle(pearl.x, pearl.y, radius + 2, "#472c23");
+  circle(pearl.x, pearl.y, radius, "#ffbd49");
+  circle(pearl.x - 1, pearl.y - 1, 7, "#fff6c6");
+  circle(pearl.x - 3, pearl.y - 3, 3, "#ffffff");
+
+  panel(0, 0, 640, 35, 0, "#06171f");
+  ctx.font = "bold 18px sans-serif";
+  ctx.textAlign = "left";
+  ctx.fillStyle = "#ffbb81";
+  ctx.fillText("COPPER TIDE", 16, 24);
+  ctx.textAlign = "right";
+  ctx.fillStyle = "#baffea";
+  const prompt = playing ? "↑ ↓  MOVE" : "↑ ↓  TO SERVE";
+  ctx.fillText(returns === 8 ? "ALL CLEAR" : prompt, 620, 24);
+  for (let i = 0; i < 8; i++) {
+    circle(208 + 32 * i, 16, 10, i < returns ? "#ffffff" : "#454e58");
+  }
+}
+
+let lastTick;
+function animate(now) {
+  if (lastTick === undefined) lastTick = now;
+  while (now - lastTick >= 50) {
+    step();
+    lastTick += 50;
+  }
+  draw();
+  requestAnimationFrame(animate);
+}
+draw();
+requestAnimationFrame(animate);
+</script>
+</html>

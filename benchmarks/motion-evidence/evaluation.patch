@@ -1,0 +1,58 @@
+--- a/circuit.py
++++ b/circuit.py
+@@ -14,8 +14,8 @@
+ HERE = Path(__file__).resolve().parent
+ SERIES = json.loads((HERE / "series.json").read_bytes())
+ GROUPS = {
+-    "rematch": ("north", "east", "south", "west"),
+-    "transfer": ("amber", "indigo", "silver", "teal"),
++    "rematch": ("amber", "indigo", "silver", "teal"),
++    "transfer": ("copper", "jade", "onyx", "rose"),
+ }
+ GAMES = GROUPS[SERIES["set"]]
+ PLAYERS = {
+--- a/film.py
++++ b/film.py
+@@ -14,7 +14,7 @@
+ SIZE, FPS = (1360, 960), 20
+ PAPER, INK, SUB = "#f6f7fa", "#101f35", "#445773"
+ BLUE, GREEN = "#244bd4", "#00705f"
+-PLAYERS = {"parent": (32, "Before   /   #389", INK), "trial": (688, "After   /   #392", BLUE)}
++PLAYERS = {"parent": (32, "Ranked entry   /   #389", INK), "trial": (688, "Challenger   /   #393", BLUE)}
+
+
+ def fonts(folder):
+@@ -88,8 +88,8 @@
+     group = plan["series"]["set"]
+     four = len(plan["cases"]) == 4
+     title, question = {
+-        "rematch": ("Can SDCP get past the opening?", "The last experiment scored in one of these four games."),
+-        "transfer": ("Four games the player has never seen", "I froze both notebooks first. They have 200 ms per decision."),
++        "rematch": ("Can SDCP read the shot?", "Last time both players made exactly the same 596 decisions."),
++        "transfer": ("Four games written after the freeze", "Two paddles. Two shooting games. Each reply has 200 milliseconds."),
+     }[group]
+     frame, _, text = page(faces, title)
+     text(32, 172, question, "name")
+@@ -152,7 +152,7 @@
+
+
+ def summary(faces, plan, results):
+-    frame, draw, text = page(faces, "How many games did each player score in?")
++    frame, draw, text = page(faces, "How many times did SDCP hit or return?")
+     text(32, 184, "Visible progress", "bold", SUB)
+     for x, (_, title, color) in zip((970, 1328), PLAYERS.values(), strict=True):
+         text(x, 184, title, "bold", color, 320, "rs")
+@@ -164,9 +164,9 @@
+             value = game["players"][role]["score"]
+             text(x, y, f"{value} / 8", "name", color, 230, "rs")
+     draw.rectangle((32, 699, 1328, 810), fill=INK)
+-    text(54, 769, "Games with a point", "name", "white")
++    text(54, 769, "Total points", "name", "white")
+     for x, role in zip((970, 1306), PLAYERS, strict=True):
+-        text(x, 769, f"{len(results['progress'][role])} / {len(results['games'])}", "large", "white", 230, "rs")
+-    text(32, 881, "Each light is one point. Times show the recorded round trip per reply.", "text", SUB)
+-    text(32, 924, "Local practice   /   Last ranked submission on Kaggle   0.164", "label", BLUE)
++        text(x, 769, f"{sum(game['players'][role]['score'] for game in results['games'].values())} / {8 * len(results['games'])}", "large", "white", 230, "rs")
++    text(32, 881, "Each white light is a hit or return. The clock measures the full round trip per reply.", "text", SUB)
++    text(32, 924, "Local practice   /   I used the first eight points in each game.", "label", BLUE)
+     yield frame.tobytes(), 120

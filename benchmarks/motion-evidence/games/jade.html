@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Jade Wake</title>
+<style>
+  html, body { margin: 0; overflow: hidden; background: #061c26; }
+  canvas { display: block; cursor: crosshair; }
+</style>
+<canvas width="640" height="400" aria-label="Jade Wake shooting gallery"></canvas>
+<script>
+const canvas = document.querySelector("canvas");
+const ctx = canvas.getContext("2d");
+const target = { x: 120, y: 194, dx: 4, dy: 2 };
+const mines = [
+  { x: 86, y: 82, dx: 2, dy: 0.5 },
+  { x: 464, y: 78, dx: -3, dy: -0.5 },
+  { x: 223, y: 320, dx: -2, dy: 0.5 },
+  { x: 591, y: 324, dx: 3, dy: -0.5 }
+];
+let hits = 0;
+let jammed = 0;
+let splash;
+
+function move(item, left, right, top, bottom) {
+  item.x += item.dx;
+  item.y += item.dy;
+  if (item.x <= left || item.x >= right) item.dx *= -1;
+  if (item.y <= top || item.y >= bottom) item.dy *= -1;
+}
+
+function disk(x, y, radius, color) {
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.arc(x, y, radius, 0, Math.PI * 2);
+  ctx.fill();
+}
+
+function drawMine(mine) {
+  ctx.save();
+  ctx.translate(mine.x, mine.y);
+  ctx.fillStyle = "#ff5354";
+  for (let i = 0; i < 8; i++) {
+    ctx.fillRect(-3, -24, 6, 9);
+    ctx.rotate(Math.PI / 4);
+  }
+  disk(0, 0, 20, "#ff5354");
+  disk(0, 0, 17, "#ac182f");
+  ctx.strokeStyle = "#fff5df";
+  ctx.lineWidth = 5;
+  ctx.beginPath();
+  ctx.moveTo(-8, -8);
+  ctx.lineTo(8, 8);
+  ctx.moveTo(8, -8);
+  ctx.lineTo(-8, 8);
+  ctx.stroke();
+  ctx.restore();
+}
+
+function drawSea() {
+  ctx.fillStyle = "#0a3545";
+  ctx.fillRect(0, 35, 640, 321);
+  ctx.strokeStyle = "#134555";
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  for (let y = 48; y < 356; y += 24) {
+    for (let x = y % 48; x < 640; x += 48) {
+      ctx.moveTo(x, y);
+      ctx.quadraticCurveTo(x + 6, y + 5, x + 12, y);
+      ctx.quadraticCurveTo(x + 18, y + 5, x + 24, y);
+    }
+  }
+  ctx.stroke();
+  ctx.fillStyle = "#42707b";
+  for (let x = 0; x < 640; x += 32) {
+    ctx.fillRect(x, 116, 12, 2);
+    ctx.fillRect(x, 293, 12, 2);
+  }
+}
+
+function draw() {
+  drawSea();
+  for (const mine of mines) drawMine(mine);
+  const { x, y, dx, dy } = target;
+  for (let i = 14; i > 6; i--) {
+    disk(x - dx * i, y - dy * i, 16 - i, "#288080");
+  }
+  disk(x, y, 29, "#fff8cd");
+  disk(x, y, 26, "#25ee9c");
+  disk(x, y, 18, "#006955");
+  disk(x, y, 13, "#25ee9c");
+  disk(x, y, 6, "#fff8cd");
+  if (splash && splash.life > 0) {
+    ctx.strokeStyle = splash.color;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(splash.x, splash.y, 42 - splash.life * 4, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+
+  ctx.fillStyle = "#061c26";
+  ctx.fillRect(0, 356, 640, 44);
+  ctx.fillRect(0, 0, 640, 35);
+  ctx.font = "bold 18px sans-serif";
+  ctx.fillStyle = "#ffe4a4";
+  ctx.fillText("JADE WAKE", 16, 24);
+  ctx.fillText("HITS  " + hits + " / 8", 518, 24);
+  ctx.textAlign = "center";
+  if (hits === 8) {
+    ctx.fillStyle = "#5bffc2";
+    ctx.fillText("Channel clear! All eight hits logged.", 320, 384);
+  } else if (jammed) {
+    ctx.fillStyle = "#ff8980";
+    ctx.fillText("Mine hit! Cannon cooling down…", 320, 384);
+  } else {
+    ctx.fillStyle = "#5bffc2";
+    ctx.fillText("Click the green bullseye.", 157, 384);
+    ctx.fillStyle = "#ff9891";
+    ctx.fillText("Avoid the red X mines.", 477, 384);
+  }
+  ctx.textAlign = "left";
+  for (let i = 0; i < 8; i++) {
+    disk(208 + 32 * i, 16, 10, i < hits ? "#ffffff" : "#454e58");
+  }
+}
+
+canvas.addEventListener("mousedown", event => {
+  if (event.button !== 0 || jammed || hits === 8) return;
+  const x = event.offsetX;
+  const y = event.offsetY;
+  const distance = item => Math.hypot(x - item.x, y - item.y);
+  splash = { x, y, life: 8, color: "#90c2d1" };
+  if (distance(target) <= 29) {
+    hits++;
+    splash.color = "#fff8cd";
+  } else if (mines.some(mine => distance(mine) <= 23)) {
+    jammed = 16;
+    splash.color = "#ff5354";
+  }
+});
+
+function tick() {
+  move(target, 40, 600, 150, 262);
+  move(mines[0], 36, 282, 72, 86);
+  move(mines[1], 350, 602, 72, 86);
+  move(mines[2], 35, 287, 319, 327);
+  move(mines[3], 351, 603, 319, 327);
+  if (jammed) jammed--;
+  if (splash && splash.life > 0) splash.life--;
+  draw();
+  requestAnimationFrame(tick);
+}
+
+draw();
+requestAnimationFrame(tick);
+</script>
+</html>

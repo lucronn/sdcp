@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Tidekeeper</title>
+<style>
+  body { margin: 0; overflow: hidden; background: #08172b; }
+  canvas { display: block; }
+</style>
+<canvas width="640" height="400" aria-label="Tidekeeper"></canvas>
+<script>
+'use strict';
+const ctx = document.querySelector('canvas').getContext('2d');
+const held = new Set();
+const paddle = { x: 320, y: 352, half: 60 };
+const orb = { x: 343, y: 83, dx: -4, dy: 9, radius: 11 };
+let playing = false;
+let returns = 0;
+let misses = 0;
+
+window.addEventListener('keydown', event => {
+  if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+    event.preventDefault();
+    held.add(event.key);
+    playing = true;
+  }
+});
+window.addEventListener('keyup', event => held.delete(event.key));
+window.addEventListener('blur', () => held.clear());
+
+function step() {
+  if (!playing || returns >= 8) return;
+  const direction = Number(held.has('ArrowRight')) - Number(held.has('ArrowLeft'));
+  paddle.x = Math.max(80, Math.min(560, paddle.x + 10 * direction));
+  orb.x += orb.dx;
+  orb.y += orb.dy;
+  const left = 20 + orb.radius;
+  const right = 620 - orb.radius;
+  if (orb.x < left || orb.x > right) {
+    orb.x = orb.x < left ? 2 * left - orb.x : 2 * right - orb.x;
+    orb.dx = -orb.dx;
+  }
+  if (orb.y < 45 + orb.radius) {
+    orb.y = 45 + orb.radius;
+    orb.dy = -orb.dy;
+  }
+  const contact = paddle.y - orb.radius;
+  if (orb.dy > 0 && orb.y >= contact && orb.y - orb.dy < contact &&
+      Math.abs(orb.x - paddle.x) <= paddle.half) {
+    orb.y = contact;
+    orb.dy = -orb.dy;
+    returns++;
+  }
+  if (orb.y > 400 + orb.radius) {
+    misses++;
+    orb.x = [241, 154, 479, 391][misses % 4];
+    orb.y = 83;
+    orb.dx = misses % 2 ? 4 : -4;
+  }
+}
+
+function disc(x, y, radius, fill) {
+  ctx.fillStyle = fill;
+  ctx.beginPath();
+  ctx.arc(x, y, radius, 0, 2 * Math.PI);
+  ctx.fill();
+}
+
+function scenery() {
+  const dusk = ctx.createLinearGradient(0, 45, 0, 350);
+  dusk.addColorStop(0, '#101734');
+  dusk.addColorStop(0.62, '#593868');
+  dusk.addColorStop(1, '#cd6268');
+  ctx.fillStyle = dusk;
+  ctx.fillRect(0, 35, 640, 365);
+  for (let i = 1; i < 49; i++) {
+    disc(25 + (i * 173) % 591, 54 + (i * i * 13) % 155, 1, '#bd98c7');
+  }
+  disc(475, 287, 66, '#e48178');
+  for (let y = 247; y < 345; y += 10) {
+    ctx.fillStyle = '#733e63';
+    ctx.fillRect(408, y, 134, 3);
+  }
+  ctx.fillStyle = '#33274f';
+  ctx.beginPath();
+  ctx.moveTo(0, 211);
+  for (const [x, y] of [[74, 257], [128, 231], [249, 321], [310, 279],
+      [407, 330], [551, 304], [640, 213], [640, 400], [0, 400]]) {
+    ctx.lineTo(x, y);
+  }
+  ctx.fill();
+  ctx.fillStyle = '#111c3e';
+  ctx.fillRect(0, 326, 640, 74);
+  for (let i = 0; i < 29; i++) {
+    ctx.fillStyle = i % 2 ? '#613b60' : '#3e325b';
+    ctx.fillRect(26 + (i * 133) % 541, 328 + (i * 23) % 44, 46, 2);
+  }
+  ctx.fillStyle = '#080f26';
+  ctx.fillRect(0, 35, 20, 365);
+  ctx.fillRect(620, 35, 20, 365);
+  ctx.fillRect(0, 35, 640, 10);
+  ctx.fillStyle = '#9778b5';
+  ctx.fillRect(17, 42, 606, 3);
+  ctx.fillRect(17, 42, 3, 358);
+  ctx.fillRect(620, 42, 3, 358);
+}
+
+function draw() {
+  scenery();
+  const x = paddle.x - paddle.half;
+  ctx.fillStyle = '#54edff';
+  ctx.fillRect(x, paddle.y, 120, 14);
+  ctx.fillStyle = '#dfffff';
+  ctx.fillRect(x, paddle.y, 120, 4);
+  ctx.fillStyle = '#037eab';
+  ctx.fillRect(x + 8, paddle.y + 10, 104, 4);
+  disc(orb.x, orb.y, orb.radius + 2, '#3d172d');
+  disc(orb.x, orb.y, orb.radius, '#ffda32');
+  disc(orb.x - 2, orb.y - 2, 7, '#fffbc7');
+  ctx.fillStyle = '#081125';
+  ctx.fillRect(0, 375, 640, 25);
+  ctx.fillStyle = '#bdeeff';
+  ctx.font = 'bold 15px sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText(returns === 8 ? 'HARBOR SECURED' : '←   MOVE THE GUARD   →', 320, 393);
+  ctx.fillStyle = '#10151d';
+  ctx.fillRect(0, 0, 640, 35);
+  for (let i = 0; i < 8; i++) {
+    disc(208 + 32 * i, 16, 10, i < returns ? '#ffffff' : '#454e58');
+  }
+}
+
+function frame() {
+  step();
+  draw();
+  requestAnimationFrame(frame);
+}
+draw();
+requestAnimationFrame(frame);
+</script>
+</html>

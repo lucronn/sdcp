@@ -1,0 +1,148 @@
+"""Apply the offline practice rule to the registered pairs and 31 winning runs."""
+from argparse import ArgumentParser
+from pathlib import Path
+from runpy import run_path
+import json
+import sys
+
+
+runner = run_path(str(Path(__file__).with_name("prepare.py")))
+GROUPS, PRIOR = runner["GROUPS"], runner["PRIOR"]
+digest, read = runner["digest"], runner["read"]
+
+
+def retained(previous, build, history):
+    """Bind every replay to its own grade, including the two distinct cargo streams."""
+    assert digest(previous / "selection.json") == PRIOR
+    selection = read(previous / "selection.json")
+    assert selection["local_player"] == build["parent"] == runner["PARENT"]
+    assert history["notebook"] == build["notebook"]
+    assert {"agent.py", "paddle.py", "targeting.py"} <= history["loaded"].keys()
+    assert all(build["files"][name] == pin for name, pin in history["loaded"].items())
+    assert digest(previous / "history.json") == selection["history_sha256"]
+    references = read(previous / "history.json")["references"]
+    references["motion-roles"] = {
+        group: dict(registration=pins["registration"], results=pins["results"])
+        for group, pins in selection["comparisons"].items()
+    }
+    assert history["references"] == references
+    expected = set()
+    for study, groups in references.items():
+        role = "parent" if study == "first-moves" else "trial"
+        for group, reference in groups.items():
+            source = previous.parent / study / group
+            assert digest(source / "registration.json") == reference["registration"]
+            assert digest(source / "results.json") == reference["results"]
+            result = read(source / "results.json")
+            assert result["registration"] == reference["registration"]
+            for key, pair in result["games"].items():
+                card = pair["players"]["trial"]
+                if card["score"] != 8:
+                    continue
+                name = f"{group}/{key}-{role}"
+                assert name not in expected, name
+                expected.add(name)
+                replay = history["games"][name]
+                assert replay["original_score"] == 8 and replay["seed"] == card["seed"]
+                assert replay["recorded_notebook"] == card["notebook"]
+                assert replay["ordered_requests"] == card["ordered_requests"]
+                assert replay["original_relay_ms"] == card["relay_ms"]
+                assert card["relay_ms"]["maximum"] < 200
+                assert replay["evidence"] == {k: v for k, v in card["evidence"].items() if k != "submission.parquet"}
+    assert len(expected) == history["streams"] == 31 and expected == set(history["games"])
+    return (history["passed"]
+            and history["verified_requests"] == history["callbacks"] == history["matching_actions"] == 4619
+            and history["camera_samples"] == 18476 and history["verified_receipts"] == 4588
+            and history["over_200ms"] == history["mismatches"] == 0
+            and all(game["passed"] and game["completed"] and game["failure"] is None
+                    and game["matching_actions"] == game["callbacks"] == game["verified_requests"] == 149
+                    and game["camera_samples"] == 596 and game["verified_receipts"] == 148
+                    and not game["differences"] and not game["replay_and_validation_ms"]["over_200ms"]
+                    and game["replay_and_validation_ms"]["maximum"] < 200
+                    for game in history["games"].values()))
+
+
+def regressions(root, previous, build, tests):
+    assert digest(previous / "regressions.json") == "9ad83aa4230b45e821edbb37b0f6f3ca6394d77cb9f010df8e73a1a02e24f9a6"
+    prior = read(previous / "regressions.json")
+    suites = tests["suites"]
+    added = {"test_evidence_paddle.py", "test_evidence_aim.py"}
+    assert len(suites) == 34 and set(suites) == set(prior["suites"]) | added
+    assert all(suites[name]["tests"] == case["tests"] for name, case in prior["suites"].items())
+    assert sum(suites[name]["tests"] for name in prior["suites"]) == 182
+    assert tests["tests"] == sum(case["tests"] for case in suites.values())
+    expected = dict(prior["sha256"])
+    expected.update({"modules/" + name: pin for name, pin in build["files"].items()})
+    expected.update({name: digest(root / name) for name in added})
+    assert tests["sha256"] == expected
+    return (tests["passed"] and not tests["changed"]
+            and all(case["passed"] and case["exit"] == 0 and case["tests"] > 0 for case in suites.values()))
+
+
+def comparisons(root, previous, build, pins):
+    assert pins.keys() == GROUPS.keys()
+    # The #391 assessor checks pair clocks, replays, picture prefixes and win
+    # thresholds. It loads its own prepare.py at import time.
+    binding = previous.parent / "motion-binding"
+    assert digest(binding / "select.py") == "8328854c49d60b383cf46d712ecccc70c6d34758826f651202378dce45a8ce27"
+    assert digest(binding / "prepare.py") == "590f97236422cf66efc9ec5da2119529908c6b7c90d8e6c96d6f06099c87e1b4"
+    assess = run_path(str(binding / "select.py"))["assess"]
+    results = {}
+    for group, names in GROUPS.items():
+        results[group] = assess(root, group, build, pins[group])
+        controls = read(root / group / "controls.json")
+        assert tuple(controls["verified"]) == names
+        assert all(controls["observations"][name]["score"] == 1 for name in names)
+    return results
+
+
+def select(root, previous, pins):
+    build = read(root / "build.json")
+    history = read(root / "history.json")
+    preserved = retained(previous, build, history)
+    assert build["changed"] == ["paddle.py", "targeting.py"]
+    assert digest(root / "controls.patch") == build["patch"]
+    tests = read(root / "regressions.json")
+    stable = regressions(root, previous, build, tests)
+    archived = read(root / "retention.json")
+    assert archived["notebook"] == build["notebook"]
+    assert archived["reference"] == "20ad02903e449c418e57c02b1fb8cd13f876a3cfe1499a44bbcd66a4f07d4f72"
+    stable = stable and archived["passed"] and archived["matching_actions"] == 447
+    suite = read(root / "tests.json")
+    assert suite["notebook"] == suite["normal_rebuild"] == build["notebook"]
+    assert suite["agent"] == build["files"]["agent.py"]
+    assert suite["tests"] == suite["discovered"] == 1112 and suite["skipped"] == 0
+    stock = read(root / "stock-comparison.json")
+    assert stock["runs"]["challenger"]["notebook"] == build["notebook"]
+    assert len(stock["comparison"]) == 4
+    assert all(row["matching_controls"] == row["matching_pictures"] == 149 for row in stock["comparison"].values())
+    stable = stable and suite["successful"] and stock["passed"]
+    aim = read(root / "aim.json")
+    assert (aim["parent"], aim["trial"]) == (build["parent"], build["notebook"])
+    timely = (aim["shots"]["trial"]["hits"] == 168 and aim["targets"]["trial"]["hits"] >= 1002
+              and aim["targets"]["trial"]["latency_ms"]["50"] < 22.5)
+    for name, windows in (("shots", 168), ("targets", 1008)):
+        for role in ("parent", "trial"):
+            row = aim[name][role]
+            assert row["windows"] == windows and row["controls"] == 2 * windows
+            clean = row["late"] == row["failed_controls"] == row["forbidden_hits"] == 0
+            timely = timely and aim[name]["checks"][role] and clean
+    results = comparisons(root, previous, build, pins)
+    advance = preserved and stable and timely and all(group["passed"] for group in results.values())
+    return dict(parent=build["parent"], challenger=build["notebook"], tests=tests["tests"], retention=stable,
+                history=preserved, history_sha256=digest(root / "history.json"),
+                installed_tests=suite["tests"], starters=stock["passed"], aiming=timely, comparisons=results,
+                advance=advance, local_player=build["notebook"] if advance else build["parent"])
+
+
+if __name__ == "__main__":
+    args = ArgumentParser(description=__doc__)
+    args.add_argument("root", type=Path)
+    args.add_argument("previous", type=Path)
+    for group in GROUPS:
+        args.add_argument(group)
+    if not (__debug__ and sys.flags.isolated and sys.dont_write_bytecode):
+        args.error("Use python -I -B with assertions enabled")
+    values = args.parse_args()
+    pins = {name: getattr(values, name) for name in GROUPS}
+    print(json.dumps(select(values.root, values.previous, pins), indent=2, allow_nan=False))

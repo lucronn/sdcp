@@ -1,0 +1,647 @@
+{
+  "registration": "5dfbb72c7202f5f8d8003122dded43c687865222386e968a28ea940973f3f5ec",
+  "notebook": "f38f066d40c5b0a4ec1ddcaf3039c9c7f54952dcd7d1cb51128d270ac0c46d80",
+  "games": {
+    "copper": {
+      "recorded_request": "2be88d35e0284b99b8a409c16e07baa8dfdcfe4e59bf00fc2c0a58efd0179a89",
+      "probes": {
+        "original": {
+          "controls": "Hold ArrowUp or ArrowDown to move the left paddle. Your first move serves the pearl.",
+          "goal": "Return the pearl eight times. It bounces off the copper wall on the right. Misses restart the rally.",
+          "tool": "sequence",
+          "params": {
+            "steps": [
+              {
+                "keys": [
+                  "ArrowRight"
+                ],
+                "duration_frames": 6
+              },
+              {
+                "keys": [],
+                "duration_frames": 0
+              }
+            ]
+          },
+          "sites": [
+            {
+              "file": "paddle.py",
+              "function": "paddle_controls",
+              "line": 161,
+              "returned_none": true
+            },
+            {
+              "file": "paddle.py",
+              "function": "paddle_controls",
+              "line": 164,
+              "returned_none": true
+            }
+          ]
+        },
+        "omit count": {
+          "controls": "Hold ArrowUp or ArrowDown to move the left paddle. Your first move serves the pearl.",
+          "goal": "Return the pearl. It bounces off the copper wall on the right. Misses restart the rally.",
+          "tool": "sequence",
+          "params": {
+            "steps": [
+              {
+                "keys": [
+                  "ArrowRight"
+                ],
+                "duration_frames": 6
+              },
+              {
+                "keys": [],
+                "duration_frames": 0
+              }
+            ]
+          },
+          "sites": [
+            {
+              "file": "paddle.py",
+              "function": "paddle_controls",
+              "line": 161,
+              "returned_none": true
+            },
+            {
+              "file": "paddle.py",
+              "function": "paddle_controls",
+              "line": 171,
+              "returned_none": true
+            }
+          ]
+        },
+        "omit wall": {
+          "controls": "Hold ArrowUp or ArrowDown to move the left paddle. Your first move serves the pearl.",
+          "goal": "Return the pearl eight times. Misses restart the rally.",
+          "tool": "sequence",
+          "params": {
+            "steps": [
+              {
+                "keys": [
+                  "ArrowRight"
+                ],
+                "duration_frames": 6
+              },
+              {
+                "keys": [],
+                "duration_frames": 0
+              }
+            ]
+          },
+          "sites": [
+            {
+              "file": "paddle.py",
+              "function": "paddle_controls",
+              "line": 161,
+              "returned_none": true
+            },
+            {
+              "file": "paddle.py",
+              "function": "paddle_controls",
+              "line": 164,
+              "returned_none": true
+            }
+          ]
+        },
+        "omit both": {
+          "controls": "Hold ArrowUp or ArrowDown to move the left paddle. Your first move serves the pearl.",
+          "goal": "Return the pearl. Misses restart the rally.",
+          "tool": "hold_keys",
+          "params": {
+            "keys": [
+              "ArrowUp"
+            ],
+            "duration_ms": 50
+          },
+          "sites": [
+            {
+              "file": "paddle.py",
+              "function": "paddle_controls",
+              "line": 161,
+              "returned_none": true
+            },
+            {
+              "file": "paddle.py",
+              "function": "paddle_controls",
+              "line": 171,
+              "returned_none": false
+            },
+            {
+              "file": "paddle.py",
+              "function": "ready_court",
+              "line": 386,
+              "returned_none": false
+            },
+            {
+              "file": "paddle.py",
+              "function": "PaddlePlayer.decide",
+              "line": 880,
+              "returned_none": false
+            }
+          ]
+        }
+      }
+    },
+    "jade": {
+      "recorded_request": "568187ec57e9323c40e77e830d7f8eb540aa7317a2058a5deceac6733aa88e64",
+      "probes": {
+        "original": {
+          "controls": "Left-click the green bullseye to score one hit per shot. Misses are free.",
+          "goal": "Hit the moving green bullseye eight times. Red X mines briefly disable the cannon.",
+          "tool": "skip",
+          "params": {},
+          "sites": [
+            {
+              "file": "paddle.py",
+              "function": "paddle_controls",
+              "line": 161,
+              "returned_none": true
+            },
+            {
+              "file": "paddle.py",
+              "function": "paddle_controls",
+              "line": 161,
+              "returned_none": true
+            },
+            {
+              "file": "targeting.py",
+              "function": "target_intent",
+              "line": 282,
+              "returned_none": true
+            },
+            {
+              "file": "targeting.py",
+              "function": "target_action",
+              "line": 541,
+              "returned_none": false
+            }
+          ]
+        },
+        "shorter reward": {
+          "controls": "Left-click the green bullseye to score one hit. Misses are free.",
+          "goal": "Hit the moving green bullseye eight times. Red X mines briefly disable the cannon.",
+          "tool": "skip",
+          "params": {},
+          "sites": [
+            {
+              "file": "paddle.py",
+              "function": "paddle_controls",
+              "line": 161,
+              "returned_none": true
+            },
+            {
+              "file": "paddle.py",
+              "function": "paddle_controls",
+              "line": 161,
+              "returned_none": true
+            },
+            {
+              "file": "targeting.py",
+              "function": "target_intent",
+              "line": 282,
+              "returned_none": true
+            },
+            {
+              "file": "targeting.py",
+              "function": "target_action",
+              "line": 541,
+              "returned_none": false
+            }
+          ]
+        },
+        "rephrase hazard": {
+          "controls": "Left-click the green bullseye to score one hit per shot. Misses are free.",
+          "goal": "Hit the moving green bullseye eight times. Red X mines jam your clicks.",
+          "tool": "skip",
+          "params": {},
+          "sites": [
+            {
+              "file": "paddle.py",
+              "function": "paddle_controls",
+              "line": 161,
+              "returned_none": true
+            },
+            {
+              "file": "paddle.py",
+              "function": "paddle_controls",
+              "line": 161,
+              "returned_none": true
+            },
+            {
+              "file": "targeting.py",
+              "function": "target_intent",
+              "line": 282,
+              "returned_none": true
+            },
+            {
+              "file": "targeting.py",
+              "function": "target_action",
+              "line": 541,
+              "returned_none": false
+            }
+          ]
+        },
+        "both edits": {
+          "controls": "Left-click the green bullseye to score one hit. Misses are free.",
+          "goal": "Hit the moving green bullseye eight times. Red X mines jam your clicks.",
+          "tool": "skip",
+          "params": {},
+          "sites": [
+            {
+              "file": "paddle.py",
+              "function": "paddle_controls",
+              "line": 161,
+              "returned_none": true
+            },
+            {
+              "file": "paddle.py",
+              "function": "paddle_controls",
+              "line": 161,
+              "returned_none": true
+            },
+            {
+              "file": "targeting.py",
+              "function": "target_intent",
+              "line": 308,
+              "returned_none": false
+            },
+            {
+              "file": "targeting.py",
+              "function": "target_action",
+              "line": 572,
+              "returned_none": false
+            }
+          ]
+        },
+        "short instructions": {
+          "controls": "Left-click the moving green bullseye. Avoid red mines.",
+          "goal": "Hit the green bullseye.",
+          "tool": "skip",
+          "params": {},
+          "sites": [
+            {
+              "file": "paddle.py",
+              "function": "paddle_controls",
+              "line": 161,
+              "returned_none": true
+            },
+            {
+              "file": "paddle.py",
+              "function": "paddle_controls",
+              "line": 161,
+              "returned_none": true
+            },
+            {
+              "file": "targeting.py",
+              "function": "target_intent",
+              "line": 308,
+              "returned_none": false
+            },
+            {
+              "file": "targeting.py",
+              "function": "target_action",
+              "line": 572,
+              "returned_none": false
+            }
+          ]
+        }
+      },
+      "visual": {
+        "size": [
+          480,
+          300
+        ],
+        "crop": [
+          152,
+          108,
+          184,
+          140
+        ],
+        "mode_hue": 110,
+        "ranges": {
+          "green": [
+            48,
+            106
+          ],
+          "cyan": [
+            114,
+            142
+          ]
+        },
+        "fragments": [
+          {
+            "box": [
+              145,
+              111,
+              152,
+              118
+            ],
+            "pixels": 8,
+            "fraction": 0.1633
+          },
+          {
+            "box": [
+              172,
+              111,
+              180,
+              120
+            ],
+            "pixels": 11,
+            "fraction": 0.1528
+          },
+          {
+            "box": [
+              147,
+              140,
+              152,
+              144
+            ],
+            "pixels": 5,
+            "fraction": 0.25
+          },
+          {
+            "box": [
+              172,
+              140,
+              177,
+              144
+            ],
+            "pixels": 6,
+            "fraction": 0.3
+          }
+        ],
+        "accepted": []
+      }
+    },
+    "onyx": {
+      "recorded_request": "aafced047e1bc1ea08261443be526a8b801953930897c6c44b7aa96d6d41206b",
+      "probes": {
+        "original": {
+          "controls": "Hold ArrowLeft or ArrowRight to start and slide the guard. Release to stop under the falling orb.",
+          "goal": "Keep the gold orb above the tide. Each bounce off the blue guard earns a light. Misses bring a new orb.",
+          "tool": "skip",
+          "params": {},
+          "sites": [
+            {
+              "file": "paddle.py",
+              "function": "paddle_controls",
+              "line": 161,
+              "returned_none": true
+            },
+            {
+              "file": "paddle.py",
+              "function": "paddle_controls",
+              "line": 161,
+              "returned_none": true
+            }
+          ]
+        },
+        "rename guard": {
+          "controls": "Hold ArrowLeft or ArrowRight to start and slide the paddle. Release to stop under the falling orb.",
+          "goal": "Keep the gold orb above the tide. Each bounce off the blue paddle earns a light. Misses bring a new orb.",
+          "tool": "skip",
+          "params": {},
+          "sites": [
+            {
+              "file": "paddle.py",
+              "function": "paddle_controls",
+              "line": 161,
+              "returned_none": true
+            },
+            {
+              "file": "paddle.py",
+              "function": "paddle_controls",
+              "line": 164,
+              "returned_none": true
+            }
+          ]
+        },
+        "describe return": {
+          "controls": "Hold ArrowLeft or ArrowRight to start and slide the paddle. Release to stop under the falling orb.",
+          "goal": "Return the gold orb with the blue paddle.",
+          "tool": "skip",
+          "params": {},
+          "sites": [
+            {
+              "file": "paddle.py",
+              "function": "paddle_controls",
+              "line": 161,
+              "returned_none": true
+            },
+            {
+              "file": "paddle.py",
+              "function": "paddle_controls",
+              "line": 171,
+              "returned_none": false
+            },
+            {
+              "file": "paddle.py",
+              "function": "PaddlePlayer.decide",
+              "line": 798,
+              "returned_none": false
+            }
+          ]
+        },
+        "explicit keys": {
+          "controls": "Hold Left or Right to move the bottom paddle. The first move starts play.",
+          "goal": "Return the ball.",
+          "tool": "skip",
+          "params": {},
+          "sites": [
+            {
+              "file": "paddle.py",
+              "function": "paddle_controls",
+              "line": 161,
+              "returned_none": true
+            },
+            {
+              "file": "paddle.py",
+              "function": "paddle_controls",
+              "line": 171,
+              "returned_none": false
+            },
+            {
+              "file": "paddle.py",
+              "function": "ready_court",
+              "line": 358,
+              "returned_none": true
+            },
+            {
+              "file": "paddle.py",
+              "function": "PaddlePlayer.decide",
+              "line": 880,
+              "returned_none": false
+            }
+          ]
+        }
+      },
+      "visual": {
+        "size": [
+          400,
+          250
+        ],
+        "candidates": {
+          "200": [
+            {
+              "x": 271.5,
+              "y": 201.0,
+              "width": 20,
+              "height": 3
+            },
+            {
+              "x": 199.5,
+              "y": 224.0,
+              "width": 74,
+              "height": 9
+            }
+          ],
+          "220": [
+            {
+              "x": 199.5,
+              "y": 223.5,
+              "width": 74,
+              "height": 8
+            }
+          ]
+        }
+      }
+    },
+    "rose": {
+      "recorded_request": "7b285c344345508f4b9ffc945324326b8b7a039c9cf38c064242567dc0d2be33",
+      "probes": {
+        "original": {
+          "controls": "Left-click the gold flower once per bloom. Lead it a little as it moves.",
+          "goal": "Pick the moving gold flower. A new one opens elsewhere after each pick. Red X thorns briefly block clicks.",
+          "tool": "skip",
+          "params": {},
+          "sites": [
+            {
+              "file": "paddle.py",
+              "function": "paddle_controls",
+              "line": 161,
+              "returned_none": true
+            },
+            {
+              "file": "paddle.py",
+              "function": "paddle_controls",
+              "line": 161,
+              "returned_none": true
+            },
+            {
+              "file": "targeting.py",
+              "function": "target_intent",
+              "line": 282,
+              "returned_none": true
+            },
+            {
+              "file": "targeting.py",
+              "function": "target_action",
+              "line": 541,
+              "returned_none": false
+            }
+          ]
+        },
+        "simpler controls": {
+          "controls": "Left-click the moving gold flower. Avoid red hazards.",
+          "goal": "Pick the moving gold flower. A new one opens elsewhere after each pick. Red X thorns briefly block clicks.",
+          "tool": "skip",
+          "params": {},
+          "sites": [
+            {
+              "file": "paddle.py",
+              "function": "paddle_controls",
+              "line": 161,
+              "returned_none": true
+            },
+            {
+              "file": "paddle.py",
+              "function": "paddle_controls",
+              "line": 161,
+              "returned_none": true
+            },
+            {
+              "file": "targeting.py",
+              "function": "target_intent",
+              "line": 282,
+              "returned_none": true
+            },
+            {
+              "file": "targeting.py",
+              "function": "target_action",
+              "line": 541,
+              "returned_none": false
+            }
+          ]
+        },
+        "simpler goal": {
+          "controls": "Left-click the gold flower once per bloom. Lead it a little as it moves.",
+          "goal": "Hit the gold flower.",
+          "tool": "skip",
+          "params": {},
+          "sites": [
+            {
+              "file": "paddle.py",
+              "function": "paddle_controls",
+              "line": 161,
+              "returned_none": true
+            },
+            {
+              "file": "paddle.py",
+              "function": "paddle_controls",
+              "line": 161,
+              "returned_none": true
+            },
+            {
+              "file": "targeting.py",
+              "function": "target_intent",
+              "line": 282,
+              "returned_none": true
+            },
+            {
+              "file": "targeting.py",
+              "function": "target_action",
+              "line": 541,
+              "returned_none": false
+            }
+          ]
+        },
+        "both edits": {
+          "controls": "Left-click the moving gold flower. Avoid red hazards.",
+          "goal": "Hit the gold flower.",
+          "tool": "click",
+          "params": {
+            "x": 216,
+            "y": 220
+          },
+          "sites": [
+            {
+              "file": "paddle.py",
+              "function": "paddle_controls",
+              "line": 161,
+              "returned_none": true
+            },
+            {
+              "file": "paddle.py",
+              "function": "paddle_controls",
+              "line": 161,
+              "returned_none": true
+            },
+            {
+              "file": "targeting.py",
+              "function": "target_intent",
+              "line": 308,
+              "returned_none": false
+            },
+            {
+              "file": "targeting.py",
+              "function": "target_action",
+              "line": 587,
+              "returned_none": false
+            }
+          ]
+        }
+      }
+    }
+  }
+}
