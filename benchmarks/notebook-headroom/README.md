@@ -22,7 +22,7 @@ I built each candidate twice. Both pairs matched byte for byte. For each source 
 - I replayed the [four recorded games](../rewritten-controls/README.md) from 2,684 pictures. All **671 moves** matched. [Replay](local-replay.json)
 - I replayed both wording tests. The player matched **44 of 48** rewritten controls and **36 of 48** rewritten goals. Every first difference also repeated at the same turn, with the same action and arguments. All eight original 40-move openings in each set matched. [Controls](controls.json) · [Goals](objectives.json)
 
-The local checks passed. Kaggle returned HTTP 401 when I checked access for the private run. The [last verified hosted player](../rewritten-controls/hosted.json) is still the one from issue 374. The compact build needs a private run, a comparison of the seven returned files and a replay from the downloaded notebook. [Hosted status](hosted-status.json) · [Local results](qualification.json)
+Kaggle completed the private CPU run after the first access check failed. Version 1 ran offline. I compared all 36 source cells and the seven unpacked files, then ran the downloaded notebook on the same 2,684 pictures. It repeated **671 of 671 moves**. I chose the compact build for hosted practice. The submission rehearsal used a local mock. [Hosted run](hosted.json) · [Seven files](returned-files.json) · [Download replay](download.json) · [Rehearsal](rehearsal.json) · [Hosted status](hosted-status.json) · [Local results](qualification.json)
 
 ## Reproduce
 

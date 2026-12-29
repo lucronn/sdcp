@@ -1,0 +1,44 @@
+--- a/ring_stack.py
++++ b/ring_stack.py
+@@ -11,8 +11,8 @@
+ RIGHT = re.compile(
+     rf"\b(?:rightmost|right most|right hand|right|far right|extreme right)(?: end)? {PEG}\b|"
+     rf"\b{PEG} (?:that (?:is|stands) )?(?:all the way )?(?:(?:on|at|to) (?:the )?)?"
+-    r"(?:(?:furthest|farthest)(?: to the)? |far |extreme )?right(?: hand)?(?: end)?\b|"
+-    r"\b(?:rightmost|far right|extreme right) (?:one|end)\b"
++    r"(?:(?:furthest|farthest)(?: to the)? |far |extreme |very )?right(?: hand)?(?: end)?\b|"
++    r"\b(?:rightmost|far right|extreme right|right hand) (?:one|end)\b"
+ )
+ OTHER = r"(?:left(?:most| hand)?|middle|cent(?:er|re|ral)|first|second)"
+ SIZE = re.compile(r"\b(?:large(?:r|st)?|big(?:ger|gest)?|wide(?:r|st)?|heavier|greater|"
+@@ -103,7 +103,8 @@
+         return True
+     if re.search(rf"\b(?:receiving|destination|empty|bare|target) {PEG}\b.*\b(?:have|has|is)\b", before):
+         return False
+-    if re.search(r"\b(?:beneath|below|underneath|under) (?:it|that|them)\b", before):
++    if re.search(r"\b(?:beneath|below|underneath|under) (?:it|that|them|is|must|has)\b|"
++                 r"\byou (?:put|place|drop|set) (?:it|yours) on\b", before):
+         return False
+     if re.search(r"\b(?:keep|stay|remain|kept) off\b", after) or (
+             re.search(r"\bkeep(?:ing)?\b", before) and " off " in after):
+@@ -121,7 +122,7 @@
+         if re.search(r"\b(?:that|receiving|supporting|lower|bottom|other) (?:ring|one|dis[ck])\b", before):
+             return False
+         if re.search(r"\b(?:top|upper|moving|incoming|lifted|held) (?:ring|one|dis[ck])\b|"
+-                     r"\b(?:one|ring|dis[ck]) you (?:add|place|put|move|drop)\b", before):
++                     r"\b(?:one|ring|dis[ck]) you (?:add|place|put|move|drop)\b|\byours\b", before):
+             return True
+         if re.search(r"\bthan\b.*\btop\b", after):
+             return True
+@@ -175,7 +176,10 @@
+     text = re.sub(r"\b(if [^.,;!?]*?\b(?:smaller|larger|bigger) than [^.,;!?]+), "
+                   r"(?:you )?(?:can't|cannot|mustn't|must not) (?:put|place|stack|set|drop)\b",
+                   r"never \1", text)
+-    clauses = re.split(r"[.,;:!?]|\b(?:but|however|and (?=never|no |only))\b", text)
++    # A later prohibition belongs to its own clause. In particular, it cannot
++    # make an earlier instruction to put the smallest ring at the bottom legal.
++    text = re.sub(r"\bwithout (?:ever )?", ". never ", text)
++    clauses = re.split(r"[.,;:!?]|\b(?:and|but|however)\b", text)
+     return (right_destination(text) and not any(map(incompatible_moves, clauses))
+             and legal_stack_order(clauses))
+ 

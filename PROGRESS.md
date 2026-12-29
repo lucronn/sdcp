@@ -2,13 +2,23 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## I lost a puzzle before the first move
+
+I reworded the rules. My player spent a minute admiring the rings.
+
+I changed how it reads which ring can go on top. It solved three rings in **10.9 seconds** and five in **50.1**. Both took the fewest possible moves.
+
+On the latest blind test it understood **18 of 24** ways to say the same thing, up from six. It also accepted one rule that would put the smallest ring on the bottom. I needed zero. The fix passed all 192 examples after I’d seen them. It still needs a fresh test.
+
+[Watch both players](media/practice-demos/ring-rules/rings.mp4) · [Game results](benchmarks/ring-rules/comparison.json) · [All four blind tests](benchmarks/ring-rules/wording.json) · [How I checked](benchmarks/ring-rules/README.md) · [Kaggle download](benchmarks/ring-rules/download.json) · [Issue 376](https://github.com/lucronn/sdcp/issues/376)
+
 ## I had 13 KB left for new game skills
 
 I packed seven more Python files. That took the space left in my Kaggle upload from **13 KB to 127 KB**. I can fit another skill without evicting one.
 
-The smaller notebook repeated all **596 moves** in the four starter games and **671 moves** from the last four recordings. Kaggle returned HTTP 401, so the private run is pending.
+The smaller notebook repeated all **596 moves** in the four starter games. I downloaded it after a private run on Kaggle. All seven files matched and it repeated **671 of 671 moves** from the last four recordings.
 
-[How I checked](benchmarks/notebook-headroom/README.md) · [Upload sizes](benchmarks/notebook-headroom/measurement.json) · [Starter games](benchmarks/notebook-headroom/stock-comparison.json) · [Replay results](benchmarks/notebook-headroom/local-replay.json) · [Issue 375](https://github.com/lucronn/sdcp/issues/375)
+[How I checked](benchmarks/notebook-headroom/README.md) · [Upload sizes](benchmarks/notebook-headroom/measurement.json) · [Starter games](benchmarks/notebook-headroom/stock-comparison.json) · [Replay results](benchmarks/notebook-headroom/local-replay.json) · [Kaggle download](benchmarks/notebook-headroom/download.json) · [Issue 375](https://github.com/lucronn/sdcp/issues/375)
 
 ## I rearranged a sentence and lost the Start button
 

@@ -1,0 +1,102 @@
+--- a/ring_stack.py
++++ b/ring_stack.py
+@@ -7,21 +7,87 @@
+ from PIL import Image
+ 
+ 
++PEG = r"(?:peg|post|rod|pole|pin|spindle)"
++RIGHT = (rf"\b(?:rightmost|right most|right hand|far right|extreme right|right {PEG}|"
++         r"(?:furthest|farthest)(?: to the)? right|(?:on|at|to) (?:the )?right)\b")
++OTHER = r"(?:left(?:most| hand)?|middle|cent(?:er|re|ral)|first|second)"
++SIZE = re.compile(r"\b(?:larger?|big(?:ger)?|wider?|heavier|greater|small(?:er)?|narrower|lighter|little)\b")
++PLACEMENT = re.compile(
++    r"\b(?P<above>on(?:to)?(?: top of)?|atop|above|over|cover(?:s|ing)?|supported by)\b|"
++    r"\b(?P<below>below|beneath|under(?:neath)?|support(?:s|ing)?|carry|carries|hold(?:s|ing)?)\b"
++)
++PROHIBITION = re.compile(
++    r"\b(?:no|not|never|can't|cannot|mustn't|shouldn't|don't|isn't|aren't|avoid|forbid(?:den)?|"
++    r"prohibited|disallowed|illegal|without|nothing|lose)\b"
++)
++
++
++def right_destination(text):
++    """Ignore an explicit starting position and reject competing destinations."""
++    target = re.sub(rf"\b(?:from|starts? on|begins? on) (?:the )?(?:far )?{OTHER} {PEG}\b", "", text)
++    if not re.search(RIGHT, target):
++        return False
++    if re.search(rf"\b(?:to|onto|on|at|or|and|either) (?:the )?(?:{PEG} )?(?:far )?{OTHER}\b", target):
++        return False
++    if re.search(rf"\b{OTHER} {PEG} (?:is|as) (?:the )?(?:goal|target|destination)\b", target):
++        return False
++    return not re.search(rf"\b(?:from|avoid|except|not|never|off|leave|other than)\b[^.,;]{{0,38}}{RIGHT}", target)
++
++
++def incompatible_moves(clause):
++    """A supported transfer picks one exposed ring and can reach either other peg."""
++    if PROHIBITION.search(clause):
++        return bool(re.search(r"\b(?:never|not|don't) (?:lift|move|take) (?:the |a )?(?:top|uppermost)\b",
++                              clause))
++    if re.search(r"\b(?:adjacent|neighboring|neighbouring|clockwise|counterclockwise|"
++                 r"(?:two|2|multiple) (?:at once|at a time|together|per move)|"
++                 r"from (?:anywhere|any (?:level|position|depth)))\b", clause):
++        return True
++    if re.search(r"\b(?:two|three|2|3|multiple|several|more than one|pairs? of) "
++                 r"(?:top )?(?:rings?|dis[ck]s?)?\s*(?:at (?:a time|once)|together|per (?:turn|move)|"
++                 r"simultaneously|as (?:a pair|one))\b", clause):
++        return True
++    return bool(re.search(r"\b(?:lift|move|pick up|remove|take|transfer|carry|slide|choose)\b.{0,24}"
++                          r"\b(?:bottom|bottommost|lower|buried|covered|any (?:single )?(?:ring|dis[ck])|"
++                          r"a pair|multiple|several|more than one|two (?:top )?(?:rings|dis[ck]s))\b", clause))
++
++
++def legal_stack_order(clauses):
++    """Interpret a placement from either ring's point of view. Contradictions veto the rule."""
++    confirmed = False
++    for clause in clauses:
++        size = SIZE.search(clause)
++        relation = PLACEMENT.search(clause)
++        if not size or not relation:
++            continue
++        # A size before the verb describes the subject. In 'never on a smaller one'
++        # only the supporting ring is described. 'Supports' reverses the two roles.
++        smaller = size.group() in {"small", "smaller", "narrower", "lighter", "little"}
++        describes_subject = size.start() < relation.start()
++        if re.search(r"\b(?:must|has to|should) (?:always )?be\b", clause[relation.end():size.start()]):
++            # 'The ring placed on another must be smaller' describes the moved ring.
++            describes_subject = True
++        subject_above = bool(relation["above"])
++        if "than" in clause[:relation.start()]:
++            # 'Smaller than the one below' refers back to the upper ring.
++            subject_above = not subject_above
++        described_ring_above = subject_above == describes_subject
++        smaller_on_top = smaller == described_ring_above
++        if smaller_on_top == bool(PROHIBITION.search(clause)):
++            return False
++        confirmed = True
++    return confirmed
++
++
+ def ring_task(controls, goal):
+     if not all(word in controls for word in ("left", "right", "space", "lift", "drop")):
+         return False
+-    if re.search(r"\b(?:to|onto|on) (?:the )?(?:leftmost|middle|central|center)\b", goal):
+-        return False
+-    if re.search(r"\b(?:larger|bigger|wider)[^.;]*?\b(?:may|can|must) (?:be |go |sit |rest )*"
+-                 r"(?:placed |stacked )?(?:atop|on|above|over)\b", goal):
+-        return False
+-    return all(re.search(pattern, goal) for pattern in (
+-        r"\b(?:rings?|dis[ck]s?)\b",
+-        r"\b(?:pegs?|posts?|rods?|poles?|pins?|spindles?)\b",
+-        r"\b(?:rightmost|right[- ](?:most|hand)|far right|on (?:the )?right|right (?:peg|post|rod|pole|pin))\b",
+-        r"\b(?:larger|bigger|wider|heavier|large|big)\b",
+-        r"\b(?:smaller|narrower|lighter|small)\b",
+-    ))
++    text = " ".join(goal.lower().replace("’", "'").replace("-", " ").split())
++    if not re.search(r"\b(?:rings?|dis[ck]s?)\b", text) or not re.search(rf"\b{PEG}s?\b", text):
++        return False
++    clauses = re.split(r"[.,;:!?]|\b(?:but|however)\b", text)
++    return (right_destination(text) and not any(map(incompatible_moves, clauses))
++            and legal_stack_order(clauses))
+ 
+ 
+ def next_transfer(positions, target):
