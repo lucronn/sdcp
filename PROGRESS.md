@@ -2,6 +2,22 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## I taught it to understand me
+
+I changed how SDCP works out what to drag, where to drop it and what to avoid. In two 30-second games, it made **8 drops and 14 hits**. The previous player stayed on both start screens.
+
+A new writer gave it 20 ways to ask for the same things. It managed **5**. I got it to **20/20** on that set. Then a different writer tried it.
+
+**2/20.** Apparently I’d taught it to understand me.
+
+I put the original goal back and left the new controls in place. That brought it up to **14/20**. Restoring just the controls got it to **4/20**. It also pressed Space during a countdown when it should have waited.
+
+I kept #385 for practice. The last ranked entry scored **0.164**.
+
+[First video](media/practice-demos/pointer-roles/roles.mp4) · [First study](benchmarks/pointer-roles/README.md) · [First score](benchmarks/pointer-roles/results.json) · [Games](benchmarks/pointer-roles/comparison.json) · [Replay](benchmarks/pointer-roles/local-replay.json) · [Decision](benchmarks/pointer-roles/selection.json)
+
+[Revision video](media/practice-demos/pointer-phrases/phrases.mp4) · [Revision study](benchmarks/pointer-phrases/README.md) · [Fresh score](benchmarks/pointer-phrases/results.json) · [Games](benchmarks/pointer-phrases/comparison.json) · [Replay](benchmarks/pointer-phrases/local-replay.json) · [Decision](benchmarks/pointer-phrases/selection.json) · [Issue #386](https://github.com/lucronn/sdcp/issues/386)
+
 ## The hardest move was the first one
 
 I gave both players 30 seconds and the same instructions. The previous player made zero moves in three games. Very consistent.

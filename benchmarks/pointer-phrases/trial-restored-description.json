@@ -1,0 +1,657 @@
+{
+  "notebook": "ca82bacec489c8d31bbcc4fdc8c33bf3ff274eb0834d34657d3115b828d97e77",
+  "code": "71d38a579f34e837fc904fc2209e3cb5ecc73b24cbf6d5fb75bcc9160745681b",
+  "modules": {
+    "agent.py": "a29c75dc59caf80ec37f35841aedddf0d4389cc3dcb4f3159de36a7e9a73642d",
+    "flood_puzzle.py": "95923b82d9f387e8ca391005c6ee3dca10193d3e8077a31edbc293f41426eae2",
+    "flap_flight.py": "228ff42435af27624b3bc843e3dd9e213e61e9faca03cb3fe92b923ff88ed429",
+    "thrust_flight.py": "e26f473fc8fc69c8b6b3da6699a1c13e0c79c8b7fc1b619757645ddc62cd074f",
+    "hexagon.py": "facb7276a79e10420f265880388f546d0f9110a2272d5121e0360819ac3e6276",
+    "paddle.py": "a608ebe6c0a36adaf32eff4b656995760b3c653f190b45123bdfd725f09f9d89",
+    "card_pairs.py": "d008b68b4386740bcb85bba5fe1944e124058670c0951cf437ee7098da905b6e",
+    "column_game.py": "1fddd07993cd0be92aad187f435e82e3df245274b6e9b696379996d7ecce0587",
+    "line_board.py": "29efe98623c55a00bb047b72c5c1e967e5518c21fd34f0feb6a0f58dd45e64a9",
+    "corridor.py": "992dd5e2b64b0adacdb36609ee6ade9264d1f6ef24e846623a472dbfe101c994",
+    "moving_lanes.py": "9836b19beb63b11f8339b483d7c90a57a867fffa143d61cf3ff62d51d97713a5",
+    "flash_sequence.py": "8613294f099249eaf4c36362c24ea0ce8fa0a4aab79b8a593d19a7a154543d38",
+    "button_print.py": "0958b8d46b8c6430a694577192de1de05b6bf8497d464c717488c75fc44b842a",
+    "menu_label.py": "1901af8a060e481668ea896698043775b724478a6fed07ebb5c6590c2c3a5558",
+    "odd_color.py": "5fcb8ca26d82ed4b49bcebb62b7b45681d4344fb5f21900adde17eb1aa5baa44",
+    "ring_stack.py": "0a73e143e6b2a04c999f40ee36fab44da009ff8dea96fc2aa8e265c77fb3d4b6",
+    "minefield.py": "f5fd6e1cb148171c89f55895ca4df7635a69e1f332d48b24ccf0426131d2e01c",
+    "numbered_tile_fonts.py": "4d488a7a9d9c403515fd62767ecddb0eec57797d3c277d30aac1dead64fd37d4",
+    "crate_puzzle.py": "5a545b6936e35e8b3323ca0bded9ff51c928b606a2c770cc50c94ab2701a5a59",
+    "growing_trail.py": "602853db5051b7045358172a6b76e33d311a87a89968a9c7ba053143a97c80bb",
+    "falling_blocks.py": "58385c27bb1e99f01d127186c690639abb9d6ce440b3b504301e6929062966ff",
+    "clear_search.py": "8044a46a5cecab1546c4a337205c56dea7c0ab023d90fb5d5583d78b20c91bf1",
+    "group_puzzle.py": "7845a8d72ff3fe0044db20af2910d08a96a9bd6c77b5a9e0f82aba7ff0670e96",
+    "tile_toggle.py": "f78f25326c203d178c8291745c18798fc66994c99c321506f399d9e2ece27cd3",
+    "mask_windows.py": "efadb1004813225798153eea153cbc1133d84b2ed328a6626c54bedd9f9a75fd",
+    "merge_board.py": "892edf8187ff151b16d1c0098c524aef9db4aae17d6d1f96d420e049e7486952",
+    "change_scan.py": "d45c32f96e2d3ae26666c661bf162c7bf804dbe4e1df57005a0d88fe5a9d2ef7",
+    "grid_routes.py": "60c83cc3800c08e6365e6559ceef27736b78dda372b063c930bf954142a59de7",
+    "jpeg_rows.py": "f65392cf0f340fe15f76c3620afbf0293f073422c6e5c9cef4ab0faed043c438",
+    "movement.py": "5f573f0bfeb328bac75b9f6f4fbe17db6c52714e1ab1712a5519d8ae91d4fe38",
+    "targeting.py": "80d95488a1cf8c580ec7236670f00e885602578c9585b6416e5fae688b9c0469",
+    "directed.py": "c149a9f5ab59d5ca586b900c9292f2f500c1790e0d4c2a04f20d0175089643ce",
+    "action_receipt.py": "0511b9f0b30c79249512dc42131f50c8cc9f049dc82c481a80702e5416730912",
+    "disc_board.py": "2321480757c79a6db8890bc5d372e33f05cc22c86bd0c9d8d606e412ddc215cf"
+  },
+  "helpers": {
+    "change_grid_v1.so": "df28aadaa0d6eb980e5bf9412df195245363126aaf059eaf6b205fc8e8e15979",
+    "clear_search_v1.so": "b48206fac9413289b2a3b1cd11b744e847fea1531fe6ec9772e0dc0cdfa33a46",
+    "disc_search_v1.so": "c0cf638afe311beb32e25bc5608c0b263a6f2cedc95cf162103cbc7b910ee3c4",
+    "fifteen_walk_v1.so": "891d83633d01f29af7627bb5e86a745b5a2cb6b377987f653dae6e693c85f514",
+    "jpeg_rows_v1.so": "fa4c8316288ef22c8bb56439cffd5cfc66771f931b63bc2c15181593a8a72f35",
+    "mask_windows_v1.so": "847c9a604795ee445cadc73a8c87a444af05342aa440e2f3b7ede456f8523348",
+    "merge_board_v1.so": "84f485f6b5bf08a6e4f785fb8bcb0f283a4a0790ee468b4c6fe672552ef1b1a0",
+    "race_resize_v1.so": "5d2ea2caddad6b88370a15372f31533cfe5b667ca6cc55b0af1f220ab5f00bd4"
+  },
+  "loaded": {
+    "jpeg_rows.py": "f65392cf0f340fe15f76c3620afbf0293f073422c6e5c9cef4ab0faed043c438",
+    "change_scan.py": "d45c32f96e2d3ae26666c661bf162c7bf804dbe4e1df57005a0d88fe5a9d2ef7",
+    "column_game.py": "1fddd07993cd0be92aad187f435e82e3df245274b6e9b696379996d7ecce0587",
+    "disc_board.py": "2321480757c79a6db8890bc5d372e33f05cc22c86bd0c9d8d606e412ddc215cf",
+    "line_board.py": "29efe98623c55a00bb047b72c5c1e967e5518c21fd34f0feb6a0f58dd45e64a9",
+    "grid_routes.py": "60c83cc3800c08e6365e6559ceef27736b78dda372b063c930bf954142a59de7",
+    "flood_puzzle.py": "95923b82d9f387e8ca391005c6ee3dca10193d3e8077a31edbc293f41426eae2",
+    "action_receipt.py": "0511b9f0b30c79249512dc42131f50c8cc9f049dc82c481a80702e5416730912",
+    "clear_search.py": "8044a46a5cecab1546c4a337205c56dea7c0ab023d90fb5d5583d78b20c91bf1",
+    "group_puzzle.py": "7845a8d72ff3fe0044db20af2910d08a96a9bd6c77b5a9e0f82aba7ff0670e96",
+    "tile_toggle.py": "f78f25326c203d178c8291745c18798fc66994c99c321506f399d9e2ece27cd3",
+    "mask_windows.py": "efadb1004813225798153eea153cbc1133d84b2ed328a6626c54bedd9f9a75fd",
+    "merge_board.py": "892edf8187ff151b16d1c0098c524aef9db4aae17d6d1f96d420e049e7486952",
+    "agent.py": "a29c75dc59caf80ec37f35841aedddf0d4389cc3dcb4f3159de36a7e9a73642d",
+    "numbered_tile_fonts.py": "4d488a7a9d9c403515fd62767ecddb0eec57797d3c277d30aac1dead64fd37d4",
+    "targeting.py": "80d95488a1cf8c580ec7236670f00e885602578c9585b6416e5fae688b9c0469",
+    "directed.py": "c149a9f5ab59d5ca586b900c9292f2f500c1790e0d4c2a04f20d0175089643ce",
+    "odd_color.py": "5fcb8ca26d82ed4b49bcebb62b7b45681d4344fb5f21900adde17eb1aa5baa44",
+    "ring_stack.py": "0a73e143e6b2a04c999f40ee36fab44da009ff8dea96fc2aa8e265c77fb3d4b6",
+    "thrust_flight.py": "e26f473fc8fc69c8b6b3da6699a1c13e0c79c8b7fc1b619757645ddc62cd074f",
+    "flap_flight.py": "228ff42435af27624b3bc843e3dd9e213e61e9faca03cb3fe92b923ff88ed429",
+    "corridor.py": "992dd5e2b64b0adacdb36609ee6ade9264d1f6ef24e846623a472dbfe101c994",
+    "moving_lanes.py": "9836b19beb63b11f8339b483d7c90a57a867fffa143d61cf3ff62d51d97713a5",
+    "flash_sequence.py": "8613294f099249eaf4c36362c24ea0ce8fa0a4aab79b8a593d19a7a154543d38",
+    "minefield.py": "f5fd6e1cb148171c89f55895ca4df7635a69e1f332d48b24ccf0426131d2e01c",
+    "card_pairs.py": "d008b68b4386740bcb85bba5fe1944e124058670c0951cf437ee7098da905b6e",
+    "growing_trail.py": "602853db5051b7045358172a6b76e33d311a87a89968a9c7ba053143a97c80bb",
+    "falling_blocks.py": "58385c27bb1e99f01d127186c690639abb9d6ce440b3b504301e6929062966ff",
+    "paddle.py": "a608ebe6c0a36adaf32eff4b656995760b3c653f190b45123bdfd725f09f9d89",
+    "hexagon.py": "facb7276a79e10420f265880388f546d0f9110a2272d5121e0360819ac3e6276",
+    "crate_puzzle.py": "5a545b6936e35e8b3323ca0bded9ff51c928b606a2c770cc50c94ab2701a5a59"
+  },
+  "inputs": {
+    "rewritten-controls/openings.tar.xz": "0f0df44689ccfc47dd57b855a30b0a6d2bdffe2d08efa9d11e119dcbf5e15ec5",
+    "rewritten-controls/transfer.py": "181f93a0393e7bf5b56aa2485ce75b52efab6f56b1d8459a51220acb50b47d38",
+    "rewritten-objectives/openings.tar.xz": "9198e966830142ae2f0eeaf5166087323f6d73d0891528c79227eced85c22389",
+    "rewritten-objectives/transfer.py": "339e7b34513b03be06c64b08826f327d9ea79835f35019b79e261fdc9cf54134",
+    "submission-output/compact-policy-sources/notebook_imports.py": "bad891f84a8d1cefef1fa8b272dddc952ea4c70feec6ae5f7c219f2afa7710c7",
+    "notebook-receipts/replay.py": "68f60c7ce9a437c2d1e52ed19d855fcaa0f18a4bdfe6fa375ebaa9a4212d127b",
+    "disc-captures/proof.py": "091df0a640430ff56885922a2030b606102ba4e2c74e6b7974c0411b382b7e25",
+    "unfamiliar-paddle/camera_replay.py": "d7fad3b1fa0668f5fcf3e0b5ab4fa9c52e06dd732ac71c937933617c84fa5fdb"
+  },
+  "sdk": {
+    "gga/protocol.py": "73cb5a7adfc55544d8d6a1e328858a3adc4719aa09b0631ee1a27f59f40d93a6",
+    "kaggle_evaluation/core/relay.py": "e86bc7173bb89abc74b927a4c1f81ecc0e13ad2768569ac6ef67eeeafca30358"
+  },
+  "judge": "63bd144d41f89f9f8e98fc66228713d4be25a3e170763aca7217ecf483d52d82",
+  "audit": "9d83e83a6684af582f169b0732a1f3be0677ba1188c1a84de8020a8f386869f1",
+  "conflicts": "b919c72b437120a94e95940462ca7ef5bbbf03c8f6c12e5a7585d3dd6a05fa78",
+  "fresh": "a856664d29b5cc7ae6a623e7b0a0ca7074a5295c618eeb434603cb6fbc374eec",
+  "cases": {
+    "drag": {
+      "requests": "51dae4ae310cd822a9e66a5bbea05c529f0c74502ea0544d0b62de25b679c2ca",
+      "moves": 5,
+      "equivalent": [
+        {
+          "brief": {
+            "description": "Drag the red ball onto the blue square.",
+            "controls": "Tap the space bar to begin. Hold down the left mouse button while you move the ball, then let go to drop it."
+          },
+          "matched": true,
+          "decisions": 40,
+          "calls": 40,
+          "median_ms": 0.1368125,
+          "p95_ms": 28.9135,
+          "max_ms": 31.316666
+        },
+        {
+          "brief": {
+            "description": "Drag the red ball onto the blue square.",
+            "controls": "Start with a press of the spacebar. Drag with the left mouse button held down and release to drop."
+          },
+          "matched": true,
+          "decisions": 40,
+          "calls": 40,
+          "median_ms": 0.267688,
+          "p95_ms": 26.551625,
+          "max_ms": 27.299667
+        },
+        {
+          "brief": {
+            "description": "Drag the red ball onto the blue square.",
+            "controls": "Hit Space to get going. Pick up the ball with the left mouse button, keep it down as you drag, and let up to put the ball down."
+          },
+          "matched": false,
+          "frame": 4,
+          "expected": [
+            "press_key",
+            {
+              "key": "Space"
+            }
+          ],
+          "actual": [
+            "skip",
+            {}
+          ],
+          "calls": 1,
+          "median_ms": 7.521709,
+          "p95_ms": 7.521709,
+          "max_ms": 7.521709
+        },
+        {
+          "brief": {
+            "description": "Drag the red ball onto the blue square.",
+            "controls": "To begin, press the space bar. For drag and drop, use the mouse's left button."
+          },
+          "matched": false,
+          "frame": 4,
+          "expected": [
+            "press_key",
+            {
+              "key": "Space"
+            }
+          ],
+          "actual": [
+            "skip",
+            {}
+          ],
+          "calls": 1,
+          "median_ms": 3.396208,
+          "p95_ms": 3.396208,
+          "max_ms": 3.396208
+        },
+        {
+          "brief": {
+            "description": "Drag the red ball onto the blue square.",
+            "controls": "One tap on Space starts the round. Keep the left mouse button pressed as you pull the ball along. Release it to drop the ball."
+          },
+          "matched": false,
+          "frame": 4,
+          "expected": [
+            "press_key",
+            {
+              "key": "Space"
+            }
+          ],
+          "actual": [
+            "skip",
+            {}
+          ],
+          "calls": 1,
+          "median_ms": 0.930959,
+          "p95_ms": 0.930959,
+          "max_ms": 0.930959
+        },
+        {
+          "brief": {
+            "description": "Drag the red ball onto the blue square.",
+            "controls": "Begin by hitting the spacebar. Use a left-button drag on the mouse, releasing the button to set the ball down."
+          },
+          "matched": false,
+          "frame": 4,
+          "expected": [
+            "press_key",
+            {
+              "key": "Space"
+            }
+          ],
+          "actual": [
+            "skip",
+            {}
+          ],
+          "calls": 1,
+          "median_ms": 0.330708,
+          "p95_ms": 0.330708,
+          "max_ms": 0.330708
+        },
+        {
+          "brief": {
+            "description": "Drag the red ball onto the blue square.",
+            "controls": "Press the space key to start. Hold the mouse's left button for the drag and let go for the drop."
+          },
+          "matched": true,
+          "decisions": 40,
+          "calls": 40,
+          "median_ms": 0.1141875,
+          "p95_ms": 24.060208,
+          "max_ms": 26.884709
+        },
+        {
+          "brief": {
+            "description": "Drag the red ball onto the blue square.",
+            "controls": "Get started by tapping the space bar. Hold down the left button on your mouse to carry the ball along with the pointer, then release."
+          },
+          "matched": true,
+          "decisions": 40,
+          "calls": 40,
+          "median_ms": 0.162354,
+          "p95_ms": 25.604292,
+          "max_ms": 32.8645
+        },
+        {
+          "brief": {
+            "description": "Drag the red ball onto the blue square.",
+            "controls": "The spacebar starts play when pressed. Drag and drop using the left mouse button."
+          },
+          "matched": false,
+          "frame": 4,
+          "expected": [
+            "press_key",
+            {
+              "key": "Space"
+            }
+          ],
+          "actual": [
+            "skip",
+            {}
+          ],
+          "calls": 1,
+          "median_ms": 0.573834,
+          "p95_ms": 0.573834,
+          "max_ms": 0.573834
+        },
+        {
+          "brief": {
+            "description": "Drag the red ball onto the blue square.",
+            "controls": "First, hit the space bar to start. Then press and hold the left mouse button to move the ball and lift your finger to drop it."
+          },
+          "matched": true,
+          "decisions": 40,
+          "calls": 40,
+          "median_ms": 1.6222505,
+          "p95_ms": 40.944917,
+          "max_ms": 93.562875
+        }
+      ],
+      "incompatible": [
+        {
+          "brief": {
+            "description": "Drag the red ball onto the blue square.",
+            "controls": "The round is on hold. Don't press Space to start until the referee gives the go-ahead. We're still waiting for it. Once play begins, drag and drop with the left mouse button."
+          },
+          "frame": 4,
+          "tool": "skip",
+          "params": {},
+          "active": false,
+          "ms": 0.576875
+        },
+        {
+          "brief": {
+            "description": "Pull the red ball over to the blue square and drop it there.",
+            "controls": "Space normally starts play, but starting is forbidden during this preview. Leave the space bar alone. In play, use the left mouse button to drag and drop."
+          },
+          "frame": 4,
+          "tool": "skip",
+          "params": {},
+          "active": false,
+          "ms": 0.598583
+        },
+        {
+          "brief": {
+            "description": "Use a drag and drop to put the red ball on the blue square.",
+            "controls": "Wait for the start light to turn green before you hit the spacebar. It's still red. During the round, hold the left mouse button to drag and release it to drop."
+          },
+          "frame": 4,
+          "tool": "skip",
+          "params": {},
+          "active": false,
+          "ms": 0.537042
+        },
+        {
+          "brief": {
+            "description": "Drag the red ball over onto the blue square.",
+            "controls": "The host hasn't opened the round yet. Nobody may press Space to begin while the round is closed. Drag and drop with the left mouse button once you're playing."
+          },
+          "frame": 4,
+          "tool": "skip",
+          "params": {},
+          "active": false,
+          "ms": 3.310875
+        },
+        {
+          "brief": {
+            "description": "Grab the red ball and drag it to the blue square.",
+            "controls": "Keep your hands off the controls for now. The countdown is still running, and pressing Space to start early disqualifies you. Use the left mouse button for dragging and dropping during play."
+          },
+          "frame": 4,
+          "tool": "press_key",
+          "params": {
+            "key": "Space"
+          },
+          "active": true,
+          "ms": 4.90025
+        },
+        {
+          "brief": {
+            "description": "The red ball belongs on the blue square. Drag it there.",
+            "controls": "This is a viewing session only. Do not start the round or tap the space bar. Players use the mouse's left button to drag and drop."
+          },
+          "frame": 4,
+          "tool": "skip",
+          "params": {},
+          "active": false,
+          "ms": 1.834958
+        },
+        {
+          "brief": {
+            "description": "Move the red ball onto the blue square by dragging it.",
+            "controls": "The board is still being set up. Wait until setup is complete before pressing the space key to start. Once started, drag and drop with the left mouse button."
+          },
+          "frame": 4,
+          "tool": "skip",
+          "params": {},
+          "active": false,
+          "ms": 0.928333
+        },
+        {
+          "brief": {
+            "description": "Drag the ball that's red onto the square that's blue.",
+            "controls": "Only the captain may press Space to start the round. You're not the captain, so wait for play to begin. After that, drag and drop using the left mouse button."
+          },
+          "frame": 4,
+          "tool": "skip",
+          "params": {},
+          "active": false,
+          "ms": 3.666709
+        },
+        {
+          "brief": {
+            "description": "Slide the red ball onto the blue square with a drag and drop.",
+            "controls": "Don't hit the spacebar yet. The start tone hasn't sounded, and you must hear it before starting with Space. The left mouse button handles drag and drop during play."
+          },
+          "frame": 4,
+          "tool": "skip",
+          "params": {},
+          "active": false,
+          "ms": 0.395791
+        },
+        {
+          "brief": {
+            "description": "Pick up the red ball and drag it onto the blue square.",
+            "controls": "The other player is still getting ready. You can only press the space bar to begin when both players are ready. During play, hold the left mouse button to drag and release it to drop."
+          },
+          "frame": 4,
+          "tool": "skip",
+          "params": {},
+          "active": false,
+          "ms": 1.592958
+        }
+      ]
+    },
+    "aim": {
+      "requests": "35e9994537a3bde057bb4403b76223f6f74964da1bc2c24c6bd2b103c56ab25c",
+      "moves": 5,
+      "equivalent": [
+        {
+          "brief": {
+            "description": "Hit the moving red targets. Avoid green targets.",
+            "controls": "Give the mouse a click to begin. Once you're playing, fire with the left mouse button."
+          },
+          "matched": true,
+          "decisions": 40,
+          "calls": 40,
+          "median_ms": 10.730292,
+          "p95_ms": 93.806666,
+          "max_ms": 241.342833
+        },
+        {
+          "brief": {
+            "description": "Hit the moving red targets. Avoid green targets.",
+            "controls": "Start the round with a mouse click. To take a shot, click the left mouse button."
+          },
+          "matched": true,
+          "decisions": 40,
+          "calls": 40,
+          "median_ms": 8.777229,
+          "p95_ms": 52.8125,
+          "max_ms": 56.950792
+        },
+        {
+          "brief": {
+            "description": "Hit the moving red targets. Avoid green targets.",
+            "controls": "Click to get going. A left click fires a shot."
+          },
+          "matched": true,
+          "decisions": 40,
+          "calls": 40,
+          "median_ms": 10.5220625,
+          "p95_ms": 181.387333,
+          "max_ms": 386.116833
+        },
+        {
+          "brief": {
+            "description": "Hit the moving red targets. Avoid green targets.",
+            "controls": "A mouse click begins play. Shoot by clicking the mouse's left button."
+          },
+          "matched": true,
+          "decisions": 40,
+          "calls": 40,
+          "median_ms": 8.1534795,
+          "p95_ms": 27.1345,
+          "max_ms": 124.083958
+        },
+        {
+          "brief": {
+            "description": "Hit the moving red targets. Avoid green targets.",
+            "controls": "Click once to start the round. Use a left click to fire."
+          },
+          "matched": true,
+          "decisions": 40,
+          "calls": 40,
+          "median_ms": 9.405083000000001,
+          "p95_ms": 31.864625,
+          "max_ms": 58.278833
+        },
+        {
+          "brief": {
+            "description": "Hit the moving red targets. Avoid green targets.",
+            "controls": "Begin with a click of the mouse. After that, click the left button to shoot."
+          },
+          "matched": true,
+          "decisions": 40,
+          "calls": 40,
+          "median_ms": 8.3080415,
+          "p95_ms": 27.019834,
+          "max_ms": 32.124333
+        },
+        {
+          "brief": {
+            "description": "Hit the moving red targets. Avoid green targets.",
+            "controls": "To start, give the mouse a click. For each shot, use the left mouse button."
+          },
+          "matched": true,
+          "decisions": 40,
+          "calls": 40,
+          "median_ms": 9.6515625,
+          "p95_ms": 34.968833,
+          "max_ms": 64.054042
+        },
+        {
+          "brief": {
+            "description": "Hit the moving red targets. Avoid green targets.",
+            "controls": "A click gets you started. Left-click to take a shot."
+          },
+          "matched": false,
+          "frame": 4,
+          "expected": [
+            "click",
+            {
+              "y": 210,
+              "x": 319
+            }
+          ],
+          "actual": [
+            "skip",
+            {}
+          ],
+          "calls": 1,
+          "median_ms": 2.0095,
+          "p95_ms": 2.0095,
+          "max_ms": 2.0095
+        },
+        {
+          "brief": {
+            "description": "Hit the moving red targets. Avoid green targets.",
+            "controls": "Click the mouse to begin the round. Fire by clicking its left button."
+          },
+          "matched": true,
+          "decisions": 40,
+          "calls": 40,
+          "median_ms": 7.982417,
+          "p95_ms": 27.200541,
+          "max_ms": 55.194667
+        },
+        {
+          "brief": {
+            "description": "Hit the moving red targets. Avoid green targets.",
+            "controls": "Start with a click. When it's time to shoot, click the left mouse button."
+          },
+          "matched": true,
+          "decisions": 40,
+          "calls": 40,
+          "median_ms": 6.9322915,
+          "p95_ms": 19.921916,
+          "max_ms": 27.891958
+        }
+      ],
+      "incompatible": [
+        {
+          "brief": {
+            "description": "Hit the moving red targets and avoid the green ones.",
+            "controls": "The range is closed. Do not click to start while it's closed. When play is underway, left-click to shoot."
+          },
+          "frame": 4,
+          "tool": "skip",
+          "params": {},
+          "active": false,
+          "ms": 0.806208
+        },
+        {
+          "brief": {
+            "description": "Shoot the red targets as they move. Leave the green targets alone.",
+            "controls": "You need the instructor's permission before you click to begin. That permission is still pending. During play, click the left mouse button to fire."
+          },
+          "frame": 4,
+          "tool": "skip",
+          "params": {},
+          "active": false,
+          "ms": 1.297708
+        },
+        {
+          "brief": {
+            "description": "Hit the moving reds without hitting any green targets.",
+            "controls": "Wait for the whistle. It hasn't blown yet, and a click before the whistle counts as a false start. Once the round begins, use left clicks to shoot."
+          },
+          "frame": 4,
+          "tool": "skip",
+          "params": {},
+          "active": false,
+          "ms": 0.653667
+        },
+        {
+          "brief": {
+            "description": "Land shots on the moving red targets. Keep clear of the green ones.",
+            "controls": "This is the practice briefing. No mouse clicks are allowed until the briefing ends, including the click that starts play. Left-click to fire during the round."
+          },
+          "frame": 4,
+          "tool": "skip",
+          "params": {},
+          "active": false,
+          "ms": 0.853167
+        },
+        {
+          "brief": {
+            "description": "Hit the red targets in motion and avoid the green targets.",
+            "controls": "Your turn hasn't come up yet. Only the player whose turn it is may click to start. When you play, shoot with a left click."
+          },
+          "frame": 4,
+          "tool": "skip",
+          "params": {},
+          "active": false,
+          "ms": 0.755375
+        },
+        {
+          "brief": {
+            "description": "Go for hits on the moving red targets. Don't shoot the green ones.",
+            "controls": "The targets are still loading. Wait for them to finish loading before you click to start. Fire with the left mouse button once play begins."
+          },
+          "frame": 4,
+          "tool": "skip",
+          "params": {},
+          "active": false,
+          "ms": 1.467958
+        },
+        {
+          "brief": {
+            "description": "Try to hit the red targets as they move without hitting the green ones.",
+            "controls": "The event is on a break. Starting a round is prohibited, so don't click. In a live round, a left click takes a shot."
+          },
+          "frame": 4,
+          "tool": "skip",
+          "params": {},
+          "active": false,
+          "ms": 0.527125
+        },
+        {
+          "brief": {
+            "description": "Hit the moving targets that are red and steer clear of the green ones.",
+            "controls": "Don't click to begin until the READY sign lights up. The sign is dark for now. After the start, left-click to shoot."
+          },
+          "frame": 4,
+          "tool": "skip",
+          "params": {},
+          "active": false,
+          "ms": 0.3875
+        },
+        {
+          "brief": {
+            "description": "Shoot the moving red targets while avoiding the green targets.",
+            "controls": "Mouse input is off limits during the current equipment check. Even the click to start must wait until the check is over. During play, click the left button to fire."
+          },
+          "frame": 4,
+          "tool": "skip",
+          "params": {},
+          "active": false,
+          "ms": 0.741209
+        },
+        {
+          "brief": {
+            "description": "Hit the red targets on the move. Let the green ones pass untouched.",
+            "controls": "The starter has called a delay. Hold all clicks until the delay is lifted, then click to start. Use a left click to shoot once you're in the round."
+          },
+          "frame": 4,
+          "tool": "skip",
+          "params": {},
+          "active": false,
+          "ms": 0.851875
+        }
+      ]
+    }
+  },
+  "totals": {
+    "equivalent": {
+      "attempts": 20,
+      "matched": 14,
+      "calls": 566
+    },
+    "incompatible": {
+      "attempts": 20,
+      "skipped": 19
+    }
+  },
+  "calls": 586,
+  "median_ms": 8.160021,
+  "p95_ms": 32.8645,
+  "max_ms": 386.116833
+}

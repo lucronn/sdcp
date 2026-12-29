@@ -1,0 +1,147 @@
+--- a/agent.py
++++ b/agent.py
+@@ -6576,16 +6576,39 @@
+     return None
+ 
+ 
++def blocked_pointer_start(controls, goal):
++    """Apply launch restrictions to both the icon and the named-button path."""
++    text = controls + ". " + goal
++    if re.search(r"\b(?:unless|until|if|provided|wait|disabled|unavailable|locked|before|"
++                 r"not yet|only after|instead|cancel\w*|secondary|right[- ](?:click|mouse)|middle mouse)\b", text):
++        return True
++    starts = 0
++    for clause in re.split(r"[.!?;\n]", text):
++        if not re.search(r"\b(?:start\w*|begin\w*|launch\w*|play|get going|space|enter|return)\b", clause):
++            continue
++        starts += 1
++        # Describing the follow-up after opening is different from gating the opening.
++        clause = re.sub(r"^\s*once you(?:['’]ve| have) (?:clicked|pressed)\b", "", clause)
++        if re.search(r"\b(?:never|not|avoid|cannot|no|without|forbidden|when|after|once (?:the|a|you)|"
++                     r"requires?|await\w*|or|either|mustn't|don't)\b|n['’]t\b", clause):
++            return True
++    return starts > 1
++
++
+ def pointer_bindings(controls, goal):
+     """Read the opening gesture and the later mouse action as distinct bindings."""
+     from directed import requested_pair
+     from targeting import requested_color
+ 
++    if blocked_pointer_start(controls, goal):
++        return None
+     if re.search(r"\b(?:not|never|unless|except|instead|right|middle|secondary|double|alternate|"
+                  r"automatic\w*|disabled|cancel\w*|reload\w*|ctrl|shift|hold space|avoid)\b|n['’]t\b", controls):
+         return None
+     start = r"\b(?:start(?:s|ing)?|begin(?:s|ning)?|play|launch(?:es)?|get (?:started|going))\b"
+-    if not re.search(start, controls):
++    space = r"(?:press|hit|tap|push) (?:the )?space(?:[ -]?bar)?"
++    first_key = re.search(r"(?:^|[.!;]\s*)(?:first,? " + space + "|" + space + r" first)(?=$|[.,!;])", controls)
++    if not first_key and not re.search(start, controls):
+         return None
+     # A named button needs its own full clause and a matching picture. Let
+     # pointer_gameplay verify it instead of treating it as an unlabeled icon.
+@@ -6597,7 +6620,8 @@
+     if re.search(r"\b(?:drag\w*|hold\w*)\b", controls) and requested_pair("drag", goal, COLOR_NAME):
+         if re.search(r"\b(?:enter|return|arrow\w*|click once|select|toggle|[b-z0-9])\b", controls):
+             return None
+-        if not re.search(r"\bspace(?:[ -]?bar)?\b", controls):
++        if not first_key and not re.search(
++                r"\bspace(?:[ -]?bar)?\b[^.!?;]*" + start + "|" + start + r"[^.!?;]*\bspace(?:[ -]?bar)?\b", controls):
+             return None
+         if re.search(r"\b(?:drop\w*|release\w*|let go|drag[- ]and[- ]drop)\b", controls):
+             return ("press_key", "Space"), "drag and drop"
+@@ -8140,6 +8164,8 @@
+     from directed import requested_pair
+     from targeting import requested_color
+ 
++    if blocked_pointer_start(controls, goal):
++        return None
+     clauses = list(re.finditer(r'[^.!?;\n]+', controls))
+     starts = [m for m in clauses if re.search(
+         r'\b(?:start|begin|launch|play|continue|new game)(?:s|ing)?\b', m[0])]
+--- a/directed.py
++++ b/directed.py
+@@ -11,7 +11,7 @@
+ def requested_pair(controls, goal, color_pattern):
+     """Read the ordered pair in one instruction. Never infer order from the board."""
+     text = (goal + ". " + controls).casefold()
+-    if not re.search(r"\b(?:drag|press and hold)\b", text):
++    if not re.search(r"\b(?:drag(?:ging)?|press and hold)\b", text):
+         return None
+     if re.search(r"\b(?:never|not|no|avoid|unless|except|reverse|swap|either|or|instead|"
+                  r"through|via|around|without|before|after|right|middle|secondary|double|"
+@@ -21,12 +21,23 @@
+     if len(colors) != 2 or colors[0] == colors[1]:
+         return None
+     item = r"(?:the |a |an )?" + color_pattern + r" [a-z][a-z-]*"
+-    instruction = (
+-        r"(?:drag|move|place|pull) " + item + r" (?:onto|into|on|to|over) " + item
+-        + r"|press and hold " + item + r",? (?:then )?release (?:over|on|in) " + item
+-    )
+-    if any(re.fullmatch(instruction, " ".join(line.split())) for line in re.split(r"[.!?\n]", text)):
+-        return tuple(colors)
++    relation = r"(?:onto|into|on|to|over|over to|on top of)"
++    motion = r"(?:drag|move|place|pull|drop|put|bring|slide|get)"
++    pickup = r"(?:grab|pick up|press and hold|drag|take)"
++    release = r"(?:release|drop|place|move|drag|put)(?: it)?"
++    landing = r"(?: over)?(?: so (?:that )?(?:it )?(?:lands|ends up))?"
++    transfer = pickup + " " + item + r",? (?:(?:and then|and|then) )?" + release + landing
++    outcome = item + r" (?:belongs|(?:needs to|must|should|has to) (?:land|end up|go|be dropped))"
++    # Resolve the two roles from one complete direction, including fronted destinations.
++    for clause in re.split(r"[.!?\n]", text):
++        line = " ".join(clause.split())
++        line = re.sub(r"^(?:(?:your |the )?(?:goal|task) is to |try to )", "", line)
++        line = re.sub(r" by dragging (?:it|the [a-z-]+)$", "", line)
++        if re.fullmatch(relation + " " + item + ", " + motion + " " + item, line):
++            return colors[1], colors[0]
++        if any(re.fullmatch(verb + " " + relation + " " + item, line)
++               for verb in (motion + " " + item + landing, transfer, outcome)):
++            return tuple(colors)
+     return None
+ 
+ 
+--- a/targeting.py
++++ b/targeting.py
+@@ -15,7 +15,9 @@
+ 
+ def excluded_objects(clause, obj, color_pattern):
+     """A shared noun must close the list, as in 'avoid green and cyan targets'."""
+-    prefix = re.match(r"(?:(?:avoid|ignore|steer clear of|stay away from)\s+|(?:never|do not|don't)\s+" + AIM + ")", clause)
++    clause = re.sub(r"^leave (.+) alone$", r"ignore \1", clause)
++    prefix = re.match(r"(?:(?:avoid(?:ing)?|ignore|ignoring|steer clear of|stay (?:away from|clear of))\s+"
++                      r"(?:(?:hitting|shooting|clicking|tapping) )?|(?:never|do not|don't)\s+" + AIM + ")", clause)
+     if not prefix:
+         return ()
+     parts = re.split(r",\s*(?:(?:and|or)\s+)?|\s+(?:and|or)\s+", clause[prefix.end():])
+@@ -36,11 +38,16 @@
+     excluded = []
+     primary_bound = False
+     obj = OBJECT.format(color_pattern)
+-    positive = AIM + obj + r"(?: as they move)?"
+-    primary = (r"(?:left[- ]click|click|(?:use )?(?:the )?left mouse button)(?: to (?:shoot|hit|aim|click))?"
+-               r"|(?:shoot|fire|hit) with (?:a |the )?left[- ]click")
++    positive = (r"(?:try to )?(?:" + AIM + r"|go for |aim at |fire at )" + obj
++                + r"(?: (?:as|while) they move(?: around)?| that move(?: around)?)?")
++    primary = (r"(?:left[- ]click|click|(?:use )?(?:the )?left mouse button)"
++               r"(?: to (?:shoot|hit|aim|click|fire|take a shot))?"
++               r"|(?:shoot|fire|hit) with (?:a |the )?left[- ](?:click|mouse button)")
++    # Split only at a negative instruction. Keep lists and conditions attached to their verb.
++    boundary = (r"[.!;\n]|,?\s+(?:(?:and|but|while)\s+)?"
++                r"(?=(?:avoid(?:ing)?|ignor(?:e|ing)|leave|never|do not|don't|stay away|steer clear)\b)")
+     for is_control, field in ((False, goal), (True, controls)):
+-        for raw in re.split(r"[.!;\n]", field):
++        for raw in re.split(boundary, field):
+             clause = " ".join(raw.split())
+             if not clause:
+                 continue
+@@ -53,6 +60,9 @@
+                 if is_control and clause.startswith("click "):
+                     primary_bound = True
+                 continue
++            # A pronoun can refer to the preceding target, never to an unbound object.
++            if target:
++                clause = re.sub(r"(" + color_pattern + r") ones?\b", r"\1 targets", clause)
+             colors = excluded_objects(clause, obj, color_pattern)
+             if not colors:
+                 return None, None

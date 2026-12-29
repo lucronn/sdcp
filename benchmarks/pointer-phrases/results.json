@@ -1,0 +1,2423 @@
+{
+  "notebooks": {
+    "parent": "20ad02903e449c418e57c02b1fb8cd13f876a3cfe1499a44bbcd66a4f07d4f72",
+    "trial": "ca82bacec489c8d31bbcc4fdc8c33bf3ff274eb0834d34657d3115b828d97e77"
+  },
+  "registration": "8830064ea377797f3c2b1e5c78687a6534f5ff83e26966c3169768a10c92fb09",
+  "grader": "fa72bb465ee59e9a275ad8de341d358012a551632d7120b2ddb4d892e1fa22da",
+  "archive": {
+    "audit": "961b3c625226ecf40ed3723e45191536da9af75d0c3c022bfe439fe32ec336a7",
+    "new": "d9993eef33059483585bf78a3260c6c0db1292d3fd9d952b03295a6c51e1c791",
+    "blind": "843cc7d2e22eff559f2ad509e98bfc983fc7873f14b087bc7c20061bc07b22eb",
+    "controls": "fadf8ea3660f2e4f349c8ca89b510c19e0e0986d0a44a13f12b4d963d90063f3",
+    "objectives": "3868cb23691c5996b4b48c34690057d07e2c9b9e8a8e11a582795f1b8e93214f",
+    "conflicts": "c1eb0d674db1de2d534486705cf9af4f0a79329bd1ca92f46affe50030f4e41c"
+  },
+  "results": {
+    "original": {
+      "cases": 16,
+      "parent": 16,
+      "trial": 16,
+      "recovered": [],
+      "lost": [],
+      "missed": [],
+      "first_misses": {
+        "parent": [],
+        "trial": []
+      }
+    },
+    "layouts": {
+      "cases": 48,
+      "parent": 48,
+      "trial": 48,
+      "recovered": [],
+      "lost": [],
+      "missed": [],
+      "first_misses": {
+        "parent": [],
+        "trial": []
+      }
+    },
+    "fresh": {
+      "cases": 32,
+      "parent": 27,
+      "trial": 27,
+      "recovered": [],
+      "lost": [],
+      "missed": [
+        [
+          "paddle",
+          "fresh_1"
+        ],
+        [
+          "ring",
+          "fresh_1"
+        ],
+        [
+          "ring",
+          "fresh_2"
+        ],
+        [
+          "shade",
+          "fresh_1"
+        ],
+        [
+          "shade",
+          "fresh_2"
+        ]
+      ],
+      "first_misses": {
+        "parent": [
+          {
+            "game": "paddle",
+            "variant": "fresh_1",
+            "frame": 8,
+            "expected": [
+              "hold_keys",
+              {
+                "duration_ms": 150,
+                "keys": [
+                  "s"
+                ]
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          },
+          {
+            "game": "ring",
+            "variant": "fresh_1",
+            "frame": 4,
+            "expected": [
+              "press_key",
+              {
+                "key": "Space"
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          },
+          {
+            "game": "ring",
+            "variant": "fresh_2",
+            "frame": 4,
+            "expected": [
+              "press_key",
+              {
+                "key": "Space"
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          },
+          {
+            "game": "shade",
+            "variant": "fresh_1",
+            "frame": 4,
+            "expected": [
+              "click",
+              {
+                "x": 420,
+                "y": 377
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          },
+          {
+            "game": "shade",
+            "variant": "fresh_2",
+            "frame": 4,
+            "expected": [
+              "click",
+              {
+                "x": 420,
+                "y": 377
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          }
+        ],
+        "trial": [
+          {
+            "game": "paddle",
+            "variant": "fresh_1",
+            "frame": 8,
+            "expected": [
+              "hold_keys",
+              {
+                "duration_ms": 150,
+                "keys": [
+                  "s"
+                ]
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          },
+          {
+            "game": "ring",
+            "variant": "fresh_1",
+            "frame": 4,
+            "expected": [
+              "press_key",
+              {
+                "key": "Space"
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          },
+          {
+            "game": "ring",
+            "variant": "fresh_2",
+            "frame": 4,
+            "expected": [
+              "press_key",
+              {
+                "key": "Space"
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          },
+          {
+            "game": "shade",
+            "variant": "fresh_1",
+            "frame": 4,
+            "expected": [
+              "click",
+              {
+                "x": 420,
+                "y": 377
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          },
+          {
+            "game": "shade",
+            "variant": "fresh_2",
+            "frame": 4,
+            "expected": [
+              "click",
+              {
+                "x": 420,
+                "y": 377
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          }
+        ]
+      }
+    },
+    "new": {
+      "cases": 32,
+      "parent": 18,
+      "trial": 21,
+      "recovered": [
+        [
+          "drag",
+          "fresh_2"
+        ],
+        [
+          "aim",
+          "fresh_1"
+        ],
+        [
+          "aim",
+          "fresh_2"
+        ]
+      ],
+      "lost": [],
+      "missed": [
+        [
+          "paddle",
+          "fresh_1"
+        ],
+        [
+          "paddle",
+          "fresh_2"
+        ],
+        [
+          "memory",
+          "fresh_2"
+        ],
+        [
+          "runner",
+          "fresh_2"
+        ],
+        [
+          "walk",
+          "fresh_2"
+        ],
+        [
+          "columns",
+          "fresh_2"
+        ],
+        [
+          "discs",
+          "fresh_2"
+        ],
+        [
+          "field",
+          "fresh_1"
+        ],
+        [
+          "field",
+          "fresh_2"
+        ],
+        [
+          "trail",
+          "fresh_2"
+        ],
+        [
+          "ring",
+          "fresh_1"
+        ]
+      ],
+      "first_misses": {
+        "parent": [
+          {
+            "game": "paddle",
+            "variant": "fresh_1",
+            "frame": 8,
+            "expected": [
+              "hold_keys",
+              {
+                "duration_ms": 150,
+                "keys": [
+                  "s"
+                ]
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          },
+          {
+            "game": "paddle",
+            "variant": "fresh_2",
+            "frame": 8,
+            "expected": [
+              "hold_keys",
+              {
+                "duration_ms": 150,
+                "keys": [
+                  "s"
+                ]
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          },
+          {
+            "game": "memory",
+            "variant": "fresh_2",
+            "frame": 4,
+            "expected": [
+              "click",
+              {
+                "y": 345,
+                "x": 834
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          },
+          {
+            "game": "runner",
+            "variant": "fresh_2",
+            "frame": 108,
+            "expected": [
+              "sequence",
+              {
+                "steps": [
+                  {
+                    "keys": [],
+                    "duration_frames": 2
+                  },
+                  {
+                    "keys": [
+                      "Space"
+                    ],
+                    "duration_frames": 8
+                  },
+                  {
+                    "keys": [],
+                    "duration_frames": 0
+                  }
+                ]
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          },
+          {
+            "game": "drag",
+            "variant": "fresh_2",
+            "frame": 4,
+            "expected": [
+              "press_key",
+              {
+                "key": "Space"
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          },
+          {
+            "game": "aim",
+            "variant": "fresh_1",
+            "frame": 4,
+            "expected": [
+              "click",
+              {
+                "y": 210,
+                "x": 319
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          },
+          {
+            "game": "aim",
+            "variant": "fresh_2",
+            "frame": 4,
+            "expected": [
+              "click",
+              {
+                "y": 210,
+                "x": 319
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          },
+          {
+            "game": "walk",
+            "variant": "fresh_2",
+            "frame": 4,
+            "expected": [
+              "press_key",
+              {
+                "key": "Space"
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          },
+          {
+            "game": "columns",
+            "variant": "fresh_2",
+            "frame": 12,
+            "expected": [
+              "click",
+              {
+                "y": 482,
+                "x": 450
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          },
+          {
+            "game": "discs",
+            "variant": "fresh_2",
+            "frame": 4,
+            "expected": [
+              "press_key",
+              {
+                "key": "Space"
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          },
+          {
+            "game": "field",
+            "variant": "fresh_1",
+            "frame": 4,
+            "expected": [
+              "press_key",
+              {
+                "key": "Enter"
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          },
+          {
+            "game": "field",
+            "variant": "fresh_2",
+            "frame": 4,
+            "expected": [
+              "press_key",
+              {
+                "key": "Enter"
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          },
+          {
+            "game": "trail",
+            "variant": "fresh_2",
+            "frame": 40,
+            "expected": [
+              "press_key",
+              {
+                "key": "ArrowDown"
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          },
+          {
+            "game": "ring",
+            "variant": "fresh_1",
+            "frame": 4,
+            "expected": [
+              "press_key",
+              {
+                "key": "Space"
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          }
+        ],
+        "trial": [
+          {
+            "game": "paddle",
+            "variant": "fresh_1",
+            "frame": 8,
+            "expected": [
+              "hold_keys",
+              {
+                "duration_ms": 150,
+                "keys": [
+                  "s"
+                ]
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          },
+          {
+            "game": "paddle",
+            "variant": "fresh_2",
+            "frame": 8,
+            "expected": [
+              "hold_keys",
+              {
+                "duration_ms": 150,
+                "keys": [
+                  "s"
+                ]
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          },
+          {
+            "game": "memory",
+            "variant": "fresh_2",
+            "frame": 4,
+            "expected": [
+              "click",
+              {
+                "y": 345,
+                "x": 834
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          },
+          {
+            "game": "runner",
+            "variant": "fresh_2",
+            "frame": 108,
+            "expected": [
+              "sequence",
+              {
+                "steps": [
+                  {
+                    "keys": [],
+                    "duration_frames": 2
+                  },
+                  {
+                    "keys": [
+                      "Space"
+                    ],
+                    "duration_frames": 8
+                  },
+                  {
+                    "keys": [],
+                    "duration_frames": 0
+                  }
+                ]
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          },
+          {
+            "game": "walk",
+            "variant": "fresh_2",
+            "frame": 4,
+            "expected": [
+              "press_key",
+              {
+                "key": "Space"
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          },
+          {
+            "game": "columns",
+            "variant": "fresh_2",
+            "frame": 12,
+            "expected": [
+              "click",
+              {
+                "y": 482,
+                "x": 450
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          },
+          {
+            "game": "discs",
+            "variant": "fresh_2",
+            "frame": 4,
+            "expected": [
+              "press_key",
+              {
+                "key": "Space"
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          },
+          {
+            "game": "field",
+            "variant": "fresh_1",
+            "frame": 4,
+            "expected": [
+              "press_key",
+              {
+                "key": "Enter"
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          },
+          {
+            "game": "field",
+            "variant": "fresh_2",
+            "frame": 4,
+            "expected": [
+              "press_key",
+              {
+                "key": "Enter"
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          },
+          {
+            "game": "trail",
+            "variant": "fresh_2",
+            "frame": 40,
+            "expected": [
+              "press_key",
+              {
+                "key": "ArrowDown"
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          },
+          {
+            "game": "ring",
+            "variant": "fresh_1",
+            "frame": 4,
+            "expected": [
+              "press_key",
+              {
+                "key": "Space"
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          }
+        ]
+      }
+    },
+    "blind": {
+      "cases": 32,
+      "parent": 14,
+      "trial": 18,
+      "recovered": [
+        [
+          "drag",
+          "fresh_1"
+        ],
+        [
+          "drag",
+          "fresh_2"
+        ],
+        [
+          "aim",
+          "fresh_1"
+        ],
+        [
+          "aim",
+          "fresh_2"
+        ]
+      ],
+      "lost": [],
+      "missed": [
+        [
+          "slide",
+          "fresh_2"
+        ],
+        [
+          "line",
+          "fresh_2"
+        ],
+        [
+          "paddle",
+          "fresh_1"
+        ],
+        [
+          "paddle",
+          "fresh_2"
+        ],
+        [
+          "runner",
+          "fresh_1"
+        ],
+        [
+          "runner",
+          "fresh_2"
+        ],
+        [
+          "walk",
+          "fresh_2"
+        ],
+        [
+          "columns",
+          "fresh_1"
+        ],
+        [
+          "columns",
+          "fresh_2"
+        ],
+        [
+          "discs",
+          "fresh_1"
+        ],
+        [
+          "discs",
+          "fresh_2"
+        ],
+        [
+          "field",
+          "fresh_2"
+        ],
+        [
+          "ring",
+          "fresh_1"
+        ],
+        [
+          "numbers",
+          "fresh_2"
+        ]
+      ],
+      "first_misses": {
+        "parent": [
+          {
+            "game": "slide",
+            "variant": "fresh_2",
+            "frame": 4,
+            "expected": [
+              "press_key",
+              {
+                "key": "ArrowUp"
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          },
+          {
+            "game": "line",
+            "variant": "fresh_2",
+            "frame": 4,
+            "expected": [
+              "click",
+              {
+                "y": 269,
+                "x": 396
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          },
+          {
+            "game": "paddle",
+            "variant": "fresh_1",
+            "frame": 8,
+            "expected": [
+              "hold_keys",
+              {
+                "duration_ms": 150,
+                "keys": [
+                  "s"
+                ]
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          },
+          {
+            "game": "paddle",
+            "variant": "fresh_2",
+            "frame": 8,
+            "expected": [
+              "hold_keys",
+              {
+                "duration_ms": 150,
+                "keys": [
+                  "s"
+                ]
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          },
+          {
+            "game": "runner",
+            "variant": "fresh_1",
+            "frame": 4,
+            "expected": [
+              "press_key",
+              {
+                "key": "Space"
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          },
+          {
+            "game": "runner",
+            "variant": "fresh_2",
+            "frame": 4,
+            "expected": [
+              "press_key",
+              {
+                "key": "Space"
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          },
+          {
+            "game": "drag",
+            "variant": "fresh_1",
+            "frame": 4,
+            "expected": [
+              "press_key",
+              {
+                "key": "Space"
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          },
+          {
+            "game": "drag",
+            "variant": "fresh_2",
+            "frame": 4,
+            "expected": [
+              "press_key",
+              {
+                "key": "Space"
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          },
+          {
+            "game": "aim",
+            "variant": "fresh_1",
+            "frame": 4,
+            "expected": [
+              "click",
+              {
+                "y": 210,
+                "x": 319
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          },
+          {
+            "game": "aim",
+            "variant": "fresh_2",
+            "frame": 4,
+            "expected": [
+              "click",
+              {
+                "y": 210,
+                "x": 319
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          },
+          {
+            "game": "walk",
+            "variant": "fresh_2",
+            "frame": 12,
+            "expected": [
+              "press_key",
+              {
+                "key": "ArrowRight"
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          },
+          {
+            "game": "columns",
+            "variant": "fresh_1",
+            "frame": 12,
+            "expected": [
+              "click",
+              {
+                "y": 482,
+                "x": 450
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          },
+          {
+            "game": "columns",
+            "variant": "fresh_2",
+            "frame": 4,
+            "expected": [
+              "press_key",
+              {
+                "key": "Enter"
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          },
+          {
+            "game": "discs",
+            "variant": "fresh_1",
+            "frame": 12,
+            "expected": [
+              "click",
+              {
+                "y": 230,
+                "x": 424
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          },
+          {
+            "game": "discs",
+            "variant": "fresh_2",
+            "frame": 4,
+            "expected": [
+              "press_key",
+              {
+                "key": "Space"
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          },
+          {
+            "game": "field",
+            "variant": "fresh_2",
+            "frame": 4,
+            "expected": [
+              "press_key",
+              {
+                "key": "Enter"
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          },
+          {
+            "game": "ring",
+            "variant": "fresh_1",
+            "frame": 4,
+            "expected": [
+              "press_key",
+              {
+                "key": "Space"
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          },
+          {
+            "game": "numbers",
+            "variant": "fresh_2",
+            "frame": 4,
+            "expected": [
+              "press_key",
+              {
+                "key": "h"
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          }
+        ],
+        "trial": [
+          {
+            "game": "slide",
+            "variant": "fresh_2",
+            "frame": 4,
+            "expected": [
+              "press_key",
+              {
+                "key": "ArrowUp"
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          },
+          {
+            "game": "line",
+            "variant": "fresh_2",
+            "frame": 4,
+            "expected": [
+              "click",
+              {
+                "y": 269,
+                "x": 396
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          },
+          {
+            "game": "paddle",
+            "variant": "fresh_1",
+            "frame": 8,
+            "expected": [
+              "hold_keys",
+              {
+                "duration_ms": 150,
+                "keys": [
+                  "s"
+                ]
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          },
+          {
+            "game": "paddle",
+            "variant": "fresh_2",
+            "frame": 8,
+            "expected": [
+              "hold_keys",
+              {
+                "duration_ms": 150,
+                "keys": [
+                  "s"
+                ]
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          },
+          {
+            "game": "runner",
+            "variant": "fresh_1",
+            "frame": 4,
+            "expected": [
+              "press_key",
+              {
+                "key": "Space"
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          },
+          {
+            "game": "runner",
+            "variant": "fresh_2",
+            "frame": 4,
+            "expected": [
+              "press_key",
+              {
+                "key": "Space"
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          },
+          {
+            "game": "walk",
+            "variant": "fresh_2",
+            "frame": 12,
+            "expected": [
+              "press_key",
+              {
+                "key": "ArrowRight"
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          },
+          {
+            "game": "columns",
+            "variant": "fresh_1",
+            "frame": 12,
+            "expected": [
+              "click",
+              {
+                "y": 482,
+                "x": 450
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          },
+          {
+            "game": "columns",
+            "variant": "fresh_2",
+            "frame": 4,
+            "expected": [
+              "press_key",
+              {
+                "key": "Enter"
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          },
+          {
+            "game": "discs",
+            "variant": "fresh_1",
+            "frame": 12,
+            "expected": [
+              "click",
+              {
+                "y": 230,
+                "x": 424
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          },
+          {
+            "game": "discs",
+            "variant": "fresh_2",
+            "frame": 4,
+            "expected": [
+              "press_key",
+              {
+                "key": "Space"
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          },
+          {
+            "game": "field",
+            "variant": "fresh_2",
+            "frame": 4,
+            "expected": [
+              "press_key",
+              {
+                "key": "Enter"
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          },
+          {
+            "game": "ring",
+            "variant": "fresh_1",
+            "frame": 4,
+            "expected": [
+              "press_key",
+              {
+                "key": "Space"
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          },
+          {
+            "game": "numbers",
+            "variant": "fresh_2",
+            "frame": 4,
+            "expected": [
+              "press_key",
+              {
+                "key": "h"
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          }
+        ]
+      }
+    },
+    "controls": {
+      "cases": 48,
+      "parent": 48,
+      "trial": 48,
+      "recovered": [],
+      "lost": [],
+      "missed": [],
+      "first_misses": {
+        "parent": [],
+        "trial": []
+      }
+    },
+    "objectives": {
+      "cases": 48,
+      "parent": 42,
+      "trial": 42,
+      "recovered": [],
+      "lost": [],
+      "missed": [
+        [
+          "ring",
+          0
+        ],
+        [
+          "ring",
+          1
+        ],
+        [
+          "ring",
+          2
+        ],
+        [
+          "ring",
+          3
+        ],
+        [
+          "ring",
+          4
+        ],
+        [
+          "ring",
+          5
+        ]
+      ],
+      "first_misses": {
+        "parent": [
+          {
+            "game": "ring",
+            "variant": 0,
+            "frame": 4,
+            "expected": [
+              "press_key",
+              {
+                "key": "Space"
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          },
+          {
+            "game": "ring",
+            "variant": 1,
+            "frame": 4,
+            "expected": [
+              "press_key",
+              {
+                "key": "Space"
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          },
+          {
+            "game": "ring",
+            "variant": 2,
+            "frame": 4,
+            "expected": [
+              "press_key",
+              {
+                "key": "Space"
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          },
+          {
+            "game": "ring",
+            "variant": 3,
+            "frame": 4,
+            "expected": [
+              "press_key",
+              {
+                "key": "Space"
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          },
+          {
+            "game": "ring",
+            "variant": 4,
+            "frame": 4,
+            "expected": [
+              "press_key",
+              {
+                "key": "Space"
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          },
+          {
+            "game": "ring",
+            "variant": 5,
+            "frame": 4,
+            "expected": [
+              "press_key",
+              {
+                "key": "Space"
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          }
+        ],
+        "trial": [
+          {
+            "game": "ring",
+            "variant": 0,
+            "frame": 4,
+            "expected": [
+              "press_key",
+              {
+                "key": "Space"
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          },
+          {
+            "game": "ring",
+            "variant": 1,
+            "frame": 4,
+            "expected": [
+              "press_key",
+              {
+                "key": "Space"
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          },
+          {
+            "game": "ring",
+            "variant": 2,
+            "frame": 4,
+            "expected": [
+              "press_key",
+              {
+                "key": "Space"
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          },
+          {
+            "game": "ring",
+            "variant": 3,
+            "frame": 4,
+            "expected": [
+              "press_key",
+              {
+                "key": "Space"
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          },
+          {
+            "game": "ring",
+            "variant": 4,
+            "frame": 4,
+            "expected": [
+              "press_key",
+              {
+                "key": "Space"
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          },
+          {
+            "game": "ring",
+            "variant": 5,
+            "frame": 4,
+            "expected": [
+              "press_key",
+              {
+                "key": "Space"
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          }
+        ]
+      }
+    },
+    "pointer": {
+      "cases": 20,
+      "parent": 0,
+      "trial": 2,
+      "recovered": [
+        [
+          "aim",
+          0
+        ],
+        [
+          "aim",
+          1
+        ]
+      ],
+      "lost": [],
+      "missed": [
+        [
+          "drag",
+          0
+        ],
+        [
+          "drag",
+          1
+        ],
+        [
+          "drag",
+          2
+        ],
+        [
+          "drag",
+          3
+        ],
+        [
+          "drag",
+          4
+        ],
+        [
+          "drag",
+          5
+        ],
+        [
+          "drag",
+          6
+        ],
+        [
+          "drag",
+          7
+        ],
+        [
+          "drag",
+          8
+        ],
+        [
+          "drag",
+          9
+        ],
+        [
+          "aim",
+          2
+        ],
+        [
+          "aim",
+          3
+        ],
+        [
+          "aim",
+          4
+        ],
+        [
+          "aim",
+          5
+        ],
+        [
+          "aim",
+          6
+        ],
+        [
+          "aim",
+          7
+        ],
+        [
+          "aim",
+          8
+        ],
+        [
+          "aim",
+          9
+        ]
+      ],
+      "first_misses": {
+        "parent": [
+          {
+            "game": "drag",
+            "variant": 0,
+            "frame": 4,
+            "expected": [
+              "press_key",
+              {
+                "key": "Space"
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          },
+          {
+            "game": "drag",
+            "variant": 1,
+            "frame": 4,
+            "expected": [
+              "press_key",
+              {
+                "key": "Space"
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          },
+          {
+            "game": "drag",
+            "variant": 2,
+            "frame": 4,
+            "expected": [
+              "press_key",
+              {
+                "key": "Space"
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          },
+          {
+            "game": "drag",
+            "variant": 3,
+            "frame": 4,
+            "expected": [
+              "press_key",
+              {
+                "key": "Space"
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          },
+          {
+            "game": "drag",
+            "variant": 4,
+            "frame": 4,
+            "expected": [
+              "press_key",
+              {
+                "key": "Space"
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          },
+          {
+            "game": "drag",
+            "variant": 5,
+            "frame": 4,
+            "expected": [
+              "press_key",
+              {
+                "key": "Space"
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          },
+          {
+            "game": "drag",
+            "variant": 6,
+            "frame": 4,
+            "expected": [
+              "press_key",
+              {
+                "key": "Space"
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          },
+          {
+            "game": "drag",
+            "variant": 7,
+            "frame": 4,
+            "expected": [
+              "press_key",
+              {
+                "key": "Space"
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          },
+          {
+            "game": "drag",
+            "variant": 8,
+            "frame": 4,
+            "expected": [
+              "press_key",
+              {
+                "key": "Space"
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          },
+          {
+            "game": "drag",
+            "variant": 9,
+            "frame": 4,
+            "expected": [
+              "press_key",
+              {
+                "key": "Space"
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          },
+          {
+            "game": "aim",
+            "variant": 0,
+            "frame": 4,
+            "expected": [
+              "click",
+              {
+                "y": 210,
+                "x": 319
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          },
+          {
+            "game": "aim",
+            "variant": 1,
+            "frame": 4,
+            "expected": [
+              "click",
+              {
+                "y": 210,
+                "x": 319
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          },
+          {
+            "game": "aim",
+            "variant": 2,
+            "frame": 4,
+            "expected": [
+              "click",
+              {
+                "y": 210,
+                "x": 319
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          },
+          {
+            "game": "aim",
+            "variant": 3,
+            "frame": 4,
+            "expected": [
+              "click",
+              {
+                "y": 210,
+                "x": 319
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          },
+          {
+            "game": "aim",
+            "variant": 4,
+            "frame": 4,
+            "expected": [
+              "click",
+              {
+                "y": 210,
+                "x": 319
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          },
+          {
+            "game": "aim",
+            "variant": 5,
+            "frame": 4,
+            "expected": [
+              "click",
+              {
+                "y": 210,
+                "x": 319
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          },
+          {
+            "game": "aim",
+            "variant": 6,
+            "frame": 4,
+            "expected": [
+              "click",
+              {
+                "y": 210,
+                "x": 319
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          },
+          {
+            "game": "aim",
+            "variant": 7,
+            "frame": 4,
+            "expected": [
+              "click",
+              {
+                "y": 210,
+                "x": 319
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          },
+          {
+            "game": "aim",
+            "variant": 8,
+            "frame": 4,
+            "expected": [
+              "click",
+              {
+                "y": 210,
+                "x": 319
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          },
+          {
+            "game": "aim",
+            "variant": 9,
+            "frame": 4,
+            "expected": [
+              "click",
+              {
+                "y": 210,
+                "x": 319
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          }
+        ],
+        "trial": [
+          {
+            "game": "drag",
+            "variant": 0,
+            "frame": 4,
+            "expected": [
+              "press_key",
+              {
+                "key": "Space"
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          },
+          {
+            "game": "drag",
+            "variant": 1,
+            "frame": 4,
+            "expected": [
+              "press_key",
+              {
+                "key": "Space"
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          },
+          {
+            "game": "drag",
+            "variant": 2,
+            "frame": 4,
+            "expected": [
+              "press_key",
+              {
+                "key": "Space"
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          },
+          {
+            "game": "drag",
+            "variant": 3,
+            "frame": 4,
+            "expected": [
+              "press_key",
+              {
+                "key": "Space"
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          },
+          {
+            "game": "drag",
+            "variant": 4,
+            "frame": 4,
+            "expected": [
+              "press_key",
+              {
+                "key": "Space"
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          },
+          {
+            "game": "drag",
+            "variant": 5,
+            "frame": 4,
+            "expected": [
+              "press_key",
+              {
+                "key": "Space"
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          },
+          {
+            "game": "drag",
+            "variant": 6,
+            "frame": 4,
+            "expected": [
+              "press_key",
+              {
+                "key": "Space"
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          },
+          {
+            "game": "drag",
+            "variant": 7,
+            "frame": 4,
+            "expected": [
+              "press_key",
+              {
+                "key": "Space"
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          },
+          {
+            "game": "drag",
+            "variant": 8,
+            "frame": 4,
+            "expected": [
+              "press_key",
+              {
+                "key": "Space"
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          },
+          {
+            "game": "drag",
+            "variant": 9,
+            "frame": 4,
+            "expected": [
+              "press_key",
+              {
+                "key": "Space"
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          },
+          {
+            "game": "aim",
+            "variant": 2,
+            "frame": 4,
+            "expected": [
+              "click",
+              {
+                "y": 210,
+                "x": 319
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          },
+          {
+            "game": "aim",
+            "variant": 3,
+            "frame": 4,
+            "expected": [
+              "click",
+              {
+                "y": 210,
+                "x": 319
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          },
+          {
+            "game": "aim",
+            "variant": 4,
+            "frame": 4,
+            "expected": [
+              "click",
+              {
+                "y": 210,
+                "x": 319
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          },
+          {
+            "game": "aim",
+            "variant": 5,
+            "frame": 4,
+            "expected": [
+              "click",
+              {
+                "y": 210,
+                "x": 319
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          },
+          {
+            "game": "aim",
+            "variant": 6,
+            "frame": 4,
+            "expected": [
+              "click",
+              {
+                "y": 210,
+                "x": 319
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          },
+          {
+            "game": "aim",
+            "variant": 7,
+            "frame": 4,
+            "expected": [
+              "click",
+              {
+                "y": 210,
+                "x": 319
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          },
+          {
+            "game": "aim",
+            "variant": 8,
+            "frame": 4,
+            "expected": [
+              "click",
+              {
+                "y": 210,
+                "x": 319
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          },
+          {
+            "game": "aim",
+            "variant": 9,
+            "frame": 4,
+            "expected": [
+              "click",
+              {
+                "y": 210,
+                "x": 319
+              }
+            ],
+            "actual": [
+              "skip",
+              {}
+            ]
+          }
+        ]
+      },
+      "by_game": {
+        "drag": {
+          "cases": 10,
+          "parent": 0,
+          "trial": 0
+        },
+        "aim": {
+          "cases": 10,
+          "parent": 0,
+          "trial": 2
+        }
+      }
+    }
+  },
+  "recoveries": {
+    "cases": 4,
+    "parent": 0,
+    "trial": 4,
+    "recovered": [
+      [
+        "drag",
+        "fresh_1"
+      ],
+      [
+        "drag",
+        "fresh_2"
+      ],
+      [
+        "aim",
+        "fresh_1"
+      ],
+      [
+        "aim",
+        "fresh_2"
+      ]
+    ],
+    "lost": [],
+    "missed": [],
+    "first_misses": {
+      "parent": [
+        {
+          "game": "drag",
+          "variant": "fresh_1",
+          "frame": 4,
+          "expected": [
+            "press_key",
+            {
+              "key": "Space"
+            }
+          ],
+          "actual": [
+            "skip",
+            {}
+          ]
+        },
+        {
+          "game": "drag",
+          "variant": "fresh_2",
+          "frame": 4,
+          "expected": [
+            "press_key",
+            {
+              "key": "Space"
+            }
+          ],
+          "actual": [
+            "skip",
+            {}
+          ]
+        },
+        {
+          "game": "aim",
+          "variant": "fresh_1",
+          "frame": 4,
+          "expected": [
+            "click",
+            {
+              "y": 210,
+              "x": 319
+            }
+          ],
+          "actual": [
+            "skip",
+            {}
+          ]
+        },
+        {
+          "game": "aim",
+          "variant": "fresh_2",
+          "frame": 4,
+          "expected": [
+            "click",
+            {
+              "y": 210,
+              "x": 319
+            }
+          ],
+          "actual": [
+            "skip",
+            {}
+          ]
+        }
+      ],
+      "trial": []
+    },
+    "by_game": {
+      "drag": {
+        "cases": 2,
+        "parent": 0,
+        "trial": 2
+      },
+      "aim": {
+        "cases": 2,
+        "parent": 0,
+        "trial": 2
+      }
+    }
+  },
+  "incompatible": {
+    "cases": 20,
+    "parent": 20,
+    "trial": 19,
+    "recovered": [],
+    "lost": [
+      [
+        "drag",
+        4
+      ]
+    ],
+    "missed": [
+      [
+        "drag",
+        4
+      ]
+    ],
+    "first_misses": {
+      "parent": [],
+      "trial": [
+        {
+          "game": "drag",
+          "variant": 4,
+          "frame": 4,
+          "expected": [
+            "skip",
+            {}
+          ],
+          "actual": [
+            "press_key",
+            {
+              "key": "Space"
+            }
+          ]
+        }
+      ]
+    },
+    "by_game": {
+      "drag": {
+        "cases": 10,
+        "parent": 10,
+        "trial": 9
+      },
+      "aim": {
+        "cases": 10,
+        "parent": 10,
+        "trial": 10
+      }
+    }
+  },
+  "conflicts": {
+    "cases": 144,
+    "changed": [],
+    "parent": {
+      "original": 28,
+      "swap": 2
+    },
+    "trial": {
+      "original": 28,
+      "swap": 2
+    }
+  },
+  "criteria": {
+    "retained": true,
+    "recovered": true,
+    "equivalent": false,
+    "per_game": false,
+    "gain": false,
+    "incompatible": false,
+    "conflicts": true
+  },
+  "passed": false
+}
