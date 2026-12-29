@@ -1,0 +1,391 @@
+diff --git a/agent.py b/agent.py
+--- a/agent.py
++++ b/agent.py
+@@ -10490,6 +10490,347 @@
+     return controls, goal
+
+
++@lru_cache(maxsize=32)
++def single_key_play(controls, goal):
++    """Require one binding for entry, a repeatable play action and a fresh attempt."""
++    if not re.search(r"\b(?:retry|restart|try again|play again)\b", controls):
++        return None
++    controls = re.sub(r"\bspace[ -]?bar\b", "space", controls)
++    text = controls + " " + goal
++    if re.search(r"\b(?:cannot|not|no|never|disabled|except|instead|unless|only once|once only|only (?:after|at)|"
++                 r"if|wait|when|until|before|after (?!game over\b)|while|provided|forbidden|"
++                 r"twice|double|exactly|seconds?|frames?|avoid (?:press|tap|hold)\w*|"
++                 r"mouse|click\w*|touch\w*|drag\w*|pointer|cursor|swipe|arrow\w*|wasd|shift|"
++                 r"ctrl|alt|escape|esc|tab|pause|menu|settings?|crosshair|inventory|nothing)\b|n['’]t\b", text):
++        return None
++    if re.search(r"\b(?:press|tap|hold|key|button|controls?|use|space|enter|return)\b", goal):
++        return None
++
++    # A gesture legend needs an explicit single control. Fully named commands
++    # can establish the same fact without a separate declaration.
++    key_word = r"(space|enter|return|[a-z0-9])"
++    named = re.compile(rf"(?:(press|tap|hit|hold|release|use) )?(?:the )?{key_word}(?: key)?"
++                       r"(?: (?:to|for) | *[:=-] *)(.+)")
++    single = re.compile(rf"(?:(?:the )?{key_word} (?:key )?is (?:the |your )?(?:only|single) "
++                        rf"(?:key|control|button)|(?:the )?(?:only|one|single) (?:key|button|control)"
++                        rf"(?: is | *[:=-] *){key_word}|use (?:only|just) {key_word})")
++    legend = False
++    keys, functions, gestures = set(), set(), set()
++    script = re.sub(r"\n+(?=(?:press |tap |hold |use |release ))", ". ", controls)
++    script = re.sub(r"\s+", " ", script).strip()
++    script = re.sub(r"\[(tap|hold|press|release)\]", r". [\1] ", script)
++    parts = re.split(r"[.!;\n]+|, *(?:and )?(?=(?:tap|press|hold|release|use) )", script)
++    for part in map(str.strip, parts):
++        if not part:
++            continue
++        declaration = single.fullmatch(part)
++        if declaration:
++            keys.add(next(k for k in declaration.groups() if k))
++            legend = True
++            continue
++        binding = named.fullmatch(part)
++        label = re.fullmatch(r"\[(tap|press|hold|release)\] +(.+)", part)
++        if binding:
++            verb, key, purpose = binding.groups()
++            keys.add(key)
++        elif label and legend:
++            verb, purpose = label.groups()
++        else:
++            return None
++        purpose = purpose.removesuffix(" after game over")
++        for action in re.split(r"\s*(?:,|/|\band\b|\bor\b)\s*", purpose):
++            if re.fullmatch(r"(?:start|begin|launch)(?: the game)?", action):
++                if verb in ("hold", "release"):
++                    return None
++                functions.add("start")
++            elif action in ("restart", "retry", "try again", "play again", "restart the game"):
++                if verb in ("hold", "release"):
++                    return None
++                functions.add("retry")
++            elif (re.match(r"[a-z]{2,}", action)
++                  and not re.search(r"\b(?:press|tap|hold|start|launch|begin|restart|retry|key|button|"
++                                    r"once|only|again|space|enter|return|[b-z])\b", action)):
++                gestures.add(verb if verb in ("hold", "release") else "tap")
++            else:
++                return None
++    if len(keys) != 1 or functions != {"start", "retry"} or not gestures:
++        return None
++    if "release" in gestures and "hold" not in gestures:
++        return None
++    key, = keys
++    return {"enter": "Enter", "return": "Enter", "space": "Space"}.get(key, key), "tap" in gestures, "hold" in gestures
++
++
++def shooting_lane(jpeg):
++    """A single grounded player and compact, contrasting objects above its lane."""
++    from thrust_flight import field_bounds
++
++    view = game_thumbnail(jpeg, 320)
++    field = view.crop(field_bounds(view))
++    w, h = field.size
++    gray = field.convert("L")
++    contrast = ImageChops.difference(gray, ImageChops.offset(gray, 0, 1))
++    rows = contrast.point(threshold(32)).resize((1, h), Image.Resampling.BOX).tobytes()
++    floors = [y for y in range(h // 2, round(h * .96)) if rows[y] >= 190]
++    if not floors or np is None:
++        return None
++    floor = floors[0]
++    top, parts = runner_lane(field, floor, round(.22 * h))
++    figures = [(l, r) for l, t, r, b in parts if 0 < t and floor - top - b <= 3
++               and .02 * w <= r - l <= .14 * w and .025 * h <= b - t <= .18 * h]
++    if len(figures) != 1:
++        return None
++    left, right = figures[0]
++    mask = np.ptp(np.asarray(field.crop((0, 0, w, floor))), axis=2) > 80
++    objects = component_boxes(Image.fromarray(mask.astype(np.uint8) * 255))
++    targets = [((l + r) / 2, r - l) for l, t, r, b in objects if .02 * w <= r - l <= .18 * w
++               and .015 * h <= b - t <= .2 * h and l > 0 and r < w]
++    return (left + right) / 2, right - left, targets
++
++
++def shot_alignment(obs):
++    """Compare relative positions across the current packet, allowing for delivery latency."""
++    first = shooting_lane(obs.frames[0][1])
++    last = shooting_lane(obs.image)
++    if first is None or last is None:
++        return None
++    old_x, _, earlier = first
++    x, width, targets = last
++    if not earlier or not targets:
++        return False
++    for target, span in targets:
++        offset = target - x
++        distance = min((p - old_x for p, _ in earlier), key=lambda gap: abs(gap - offset))
++        motion = offset - distance
++        if abs(motion) > span + width:
++            continue
++        # Four frames between decisions, three between the first and last sample.
++        if abs(offset + 4 * motion / 3) < (width + span) / 3 and offset * motion <= 0:
++            return True
++    return False
++
++
++class JumpTiming:
++    """Compare measured changes in vertical speed with and without an accepted tap."""
++
++    def __init__(self):
++        self.body = self.velocity = None
++        self.fall = deque(maxlen=8)
++        self.taps = deque(maxlen=5)
++        self.response = None
++
++    def reset(self):
++        self.body = self.velocity = None
++        self.fall.clear()
++        self.taps.clear()
++        self.response = None
++
++    def observe(self, jpeg, frame):
++        from flap_flight import field_bounds, flight_material
++
++        view = game_thumbnail(jpeg, 224)
++        objects = flight_material(view, component_boxes)
++        _, top, _, bottom = field_bounds(view)
++        height = bottom - top
++        if self.body:
++            last, old_x, old_y, old_color = self.body
++            objects = [obj for obj in objects if abs(obj[0] - old_x) < height * .1
++                       and abs(obj[1] - old_y) < height * .25
++                       and max(abs(obj[4] - old_color)) < 35]
++        if len(objects) != 1:
++            self.reset()
++            return None
++        x, y, _, _, color = objects[0]
++        if self.body is None or frame != last + 4:
++            self.reset()
++            self.body = frame, x, y, color
++            return None
++        self.body = frame, x, y, color
++        speed = (y - old_y) / height
++        if self.velocity is not None:
++            acceleration = speed - self.velocity
++            if self.response == frame:
++                if acceleration >= -.012:
++                    self.reset()
++                    return None
++                self.taps.append(acceleration)
++            elif .003 < acceleration < .065:
++                self.fall.append(acceleration)
++        self.velocity = speed
++        if len(self.fall) < 2 or not self.taps:
++            return None
++        gravity = float(np.median(self.fall))
++        impulse = gravity - float(np.median(self.taps))
++        # The press will land one grid from now. Center the range of
++        # attainable velocities around a gentle drift toward mid-height.
++        arriving = speed + gravity
++        offset = .5 - (y / height + arriving)
++        return arriving + gravity - impulse * .5 > offset * .3
++
++
++class OneKeyTiming:
++    """Test a rhythm on each life. Learn from confirmed motion, a stop and a fresh start."""
++
++    def __init__(self, key, tap, hold, controls):
++        self.key = key
++        self.lift = JumpTiming() if tap and re.search(r"\b(?:jump|leap|hop|flap|rise)\b", controls) else None
++        self.shooting = bool(hold and not tap and re.search(r"\b(?:shoot|fire)\b", controls)
++                             and re.search(r"\brelease\b[^.!;]*\b(?:run|walk|move|advance)\b", controls))
++        # Entries are (frames from one press to the next, frames held down).
++        # Always leave at least one decision interval between presses.
++        if hold and tap and not self.lift:
++            self.plans = ((20, 8), (12, 2), (32, 22), (24, 2), (8, 2), (40, 36), (16, 10), (32, 2))
++        elif hold and not self.lift:
++            self.plans = ((32, 26), (16, 8), (48, 44), (24, 10), (12, 6), (20, 16), (40, 18))
++        else:
++            self.plans = tuple((gap, 2) for gap in (20, 8, 32, 12, 48, 16, 24, 40))
++        self.history = deque(maxlen=32)
++        self.count = 0
++        self.plan = None
++        self.pending = None
++        self.launch = None
++        self.press = None
++        self.last_change = 0
++        self.changes = 0
++        self.stamp = self.previous = None
++        self.frame = 0
++        self.interrupted = False
++
++    def choose(self):
++        """Try three rhythms, then alternate unexplored timings with the best observed mean."""
++        totals, samples = Counter(), Counter()
++        for rhythm, duration in self.history:
++            totals[rhythm] += duration
++            samples[rhythm] += 1
++        if self.count < 3 or self.count % 2 == 0:
++            for rhythm in self.plans:
++                if not samples[rhythm]:
++                    return rhythm
++            if self.count % 4 == 0:
++                return min(self.plans, key=samples.get)
++        return max(samples, key=lambda rhythm: totals[rhythm] / samples[rhythm])
++
++    def movement(self, obs):
++        """Measure change on all four fresh pictures, including small moving objects."""
++        changes = []
++        size = (obs.info.get("width"), obs.info.get("height"))
++        for seconds, jpeg in obs.frames:
++            with Image.open(BytesIO(jpeg)) as source:
++                if source.format != "JPEG" or source.size != size:
++                    raise ValueError("Unexpected game picture")
++                source.draft("L", (160, 100))
++                view = source.convert("L").resize((160, 100), Image.Resampling.BOX)
++            if self.stamp is not None:
++                delta = ImageChops.difference(self.stamp, view).histogram()
++                if sum(delta[16:]) >= 3:
++                    changes.append(round(seconds * 20))
++            self.stamp = view
++        return changes
++
++    def confirmed(self, obs):
++        from action_receipt import applied
++        if not self.frame:
++            return obs.frame == 4 and not obs.last_action
++        receipt = obs.last_action or {}
++        if (obs.frame != self.frame + 4 or receipt.get("refused")
++                or not applied(receipt, self.previous, self.frame, obs.frame)):
++            return False
++        if self.press is None:
++            return True
++        start, stop = self.press
++        if obs.frame >= stop:
++            self.press = None
++            return True
++        active = [p for p in obs.program if p.get("keys") or p.get("buttons")]
++        return (obs.held.get("keys") == [self.key] and obs.held.get("buttons") == []
++                and len(active) == 1 and active[0].get("keys") == [self.key]
++                and not active[0].get("buttons") and active[0].get("start_frame") == start
++                and active[0].get("end_frame") == stop)
++
++    def attempt(self, obs, changed, busy):
++        frame = obs.frame
++        if self.launch is None:
++            if busy:
++                return
++            self.launch = frame + 4
++            return 2
++
++        # The organizer paints the application tick before applying our press.
++        # Activity returning before that tick cannot be a response to the retry.
++        if frame <= self.launch:
++            if changed:
++                self.pending = None
++            return
++        if self.plan is None:
++            self.changes += len(changed)
++            if frame > self.launch + 12:
++                self.pending = None
++            if self.changes < 2 or not changed:
++                return
++            if self.pending is not None:
++                self.history.append(self.pending)
++                self.count += 1
++                self.pending = None
++            self.plan = self.choose()
++            if self.lift:
++                self.lift.reset()
++            interval, hold = self.plan
++            delay = min(8, interval) if hold > 2 else interval
++            self.due = self.launch - 4 + delay
++            self.played = False
++        if changed:
++            self.last_change = changed[-1]
++        correct = self.lift.observe(obs.image, frame) if self.lift and changed else None
++        if busy:
++            return
++        quiet = frame - self.last_change
++        if quiet >= 20:
++            # Wait one full second of stillness. Commit this result only if
++            # the next accepted press is followed by fresh moving pictures.
++            # An interval longer than the entire attempt earns no credit.
++            # Still try a different rhythm on the next confirmed restart.
++            self.pending = self.plan, self.last_change - self.launch if self.played else 0
++            self.plan = None
++            self.changes = 0
++            self.launch = frame + 4
++            return 2
++        if self.shooting and changed:
++            correct = shot_alignment(obs)
++        due = frame >= self.due if correct is None else correct
++        if quiet <= 4 and due:
++            self.played = True
++            interval, hold = self.plan
++            self.due = frame + interval
++            if self.lift:
++                # Four frames until delivery and four more until its first observed effect.
++                self.lift.response = frame + 8
++            return hold
++
++    def decide(self, obs, tools):
++        wait = "skip", {}
++        if self.interrupted or type(obs.frame) is not int or obs.frame <= self.frame:
++            return wait
++        try:
++            if (obs.info.get("fps") != 20 or obs.info.get("grid_frames") != 4
++                    or len(obs.frames) != 4 or not entry_frames(obs) or not self.confirmed(obs)
++                    or not any(getattr(tool, "name", None) == "press_key" for tool in tools)):
++                self.interrupted = True
++                return wait
++            busy = (obs.held.get("keys") != [] or obs.held.get("buttons") != [] or obs.program_left_s != 0
++                    or any(p.get("keys") or p.get("buttons") for p in obs.program))
++            changed = self.movement(obs)
++        except (AttributeError, IndexError, KeyError, OSError, TypeError, ValueError):
++            self.interrupted = True
++            return wait
++        self.frame, self.previous = obs.frame, "skip"
++        hold = self.attempt(obs, changed, busy)
++        if hold is None:
++            return wait
++        self.press = obs.frame + 4, obs.frame + 4 + hold
++        self.previous = "press_key"
++        return "press_key", {"key": self.key, "hold_ms": hold * 50}
++
++
+ class UnfamiliarGame:
+     def __init__(self):
+         from directed import DirectedDrag
+@@ -10512,6 +10853,7 @@
+
+     def configure(self, controls, goal):
+         self.original = self.brief = controls, goal
++        self.timing = None
+         self.board_click = None
+         self.board_invalid = False
+         self.runner = None
+@@ -10840,7 +11182,7 @@
+             self.board_click = obs.frame
+         return reply
+
+-    def decide(self, obs):
++    def decide(self, obs, tools=()):
+         now = obs.elapsed_s
+         original = str(obs.info.get('controls', '')).lower(), str(obs.info.get('description', '')).lower()
+         parsed = entry_brief(*game_instructions(*original))
+@@ -10990,6 +11332,13 @@
+                 if opening is not None:
+                     return opening
+             return self.paddle.decide(obs, game_thumbnail, component_boxes)
++        if not command and not any((self.direct_click, self.pointer_start, self.keys, self.puzzle, self.runner,
++                                    self.ordered, self.flood, self.group_game, self.toggles, self.path)):
++            binding = single_key_play(*original)
++            if binding:
++                if self.timing is None:
++                    self.timing = OneKeyTiming(*binding, original[0])
++                return self.timing.decide(obs, tools)
+         # Recovered keys alone must not trigger an exploratory move or start.
+         if controls != original[0] and (self.keys or self.opening) and not any((
+                 self.pointer_start, self.puzzle, self.runner, self.ordered, self.flood,
+@@ -11309,7 +11658,7 @@
+         decoded = self.prepare_flight_frame(obs)
+         choice = self.choose(obs.image, obs.info, consecutive=consecutive)
+         if choice.reason == 'unrecognized game':
+-            return Action(*self.unfamiliar.decide(obs))
++            return Action(*self.unfamiliar.decide(obs, tools))
+         if choice.reason == 'Play':
+             x, y = choice.point
+             return Action('click', {'x': x, 'y': y})
