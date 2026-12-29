@@ -2,6 +2,16 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## I got 16 more hits by editing two paragraphs
+
+SDCP won **32–0** in four rematches. I gave it four new games. It won Pearl Tide **8–0**, tied the other paddle game and skipped all 298 turns in the two aiming games.
+
+I rewrote the controls and the goal. Same games, same players. SDCP scored **16 hits in 17 clicks**. I tried editing each field on its own. Zero clicks. Apparently the mouse works.
+
+I needed two wins on the original instructions. I got one, so #389 stays selected. Kaggle was still evaluating entry **60649316** at 06:32 UTC on December 29. My **0.164** came from the day before.
+
+[Watch the rematches](media/practice-demos/motion-tracks/rematch.mp4) · [Watch the new games](media/practice-demos/motion-tracks/transfer.mp4) · [What failed and why](benchmarks/motion-tracks/README.md) · [Rematch scores](benchmarks/motion-tracks/rematch/results.json) · [New game scores](benchmarks/motion-tracks/transfer/results.json) · [Rematch settings](benchmarks/motion-tracks/rematch/registration.json) · [New game settings](benchmarks/motion-tracks/transfer/registration.json) · [Rematch replay](benchmarks/motion-tracks/rematch/trial-replay.json) · [New game replay](benchmarks/motion-tracks/transfer/trial-replay.json) · [35 earlier recordings](benchmarks/motion-tracks/history.json) · [Instruction tests](benchmarks/motion-tracks/trial-phrases.json) · [Rewritten instructions](benchmarks/motion-tracks/shortened/effect.json) · [First moves](benchmarks/motion-tracks/shortened/fields.json) · [Aim test](benchmarks/motion-tracks/aim.json) · [Selection](benchmarks/motion-tracks/selection.json) · [Issue #394](https://github.com/lucronn/sdcp/issues/394)
+
 ## The controls were Up and Down. SDCP pressed Right.
 
 I fixed a paddle player that kept bouncing the ball off a change in the background color. SDCP won **32–5** across four rematches. In the four new games, both versions scored **zero**.

@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Pearl Drift</title>
+<style>
+  html, body { margin: 0; overflow: hidden; background: #071d29; }
+  canvas { display: block; cursor: crosshair; }
+</style>
+<canvas width="640" height="400" aria-label="Left-click the yellow pearl. Avoid the red mines."></canvas>
+<script>
+"use strict";
+
+const canvas = document.querySelector("canvas");
+const ctx = canvas.getContext("2d");
+const turn = 2 * Math.PI;
+const pearlRadius = 24;
+const mineRadius = 23;
+let tick = 0;
+let score = 0;
+let jamUntil = 0;
+let shot = null;
+let splash = null;
+
+function pearlPosition() {
+  const angle = turn * tick / 320 + score * 2.4;
+  return { x: 320 + 223 * Math.cos(angle), y: 205 + 97 * Math.sin(angle) };
+}
+
+function minePositions() {
+  const west = turn * tick / 246;
+  const north = turn * tick / 220;
+  const east = turn * tick / 196;
+  return [
+    { x: 165 + 59 * Math.cos(west), y: 274 + 14 * Math.sin(west) },
+    { x: 320 + 92 * Math.sin(north), y: 141 + 32 * Math.cos(north) },
+    { x: 452 + 40 * Math.sin(east), y: 239 + 50 * Math.cos(east) }
+  ];
+}
+
+canvas.addEventListener("mousedown", event => {
+  if (event.button === 0 && score < 8 && tick >= jamUntil) {
+    shot = { x: event.clientX, y: event.clientY };
+  }
+});
+
+function fire(point) {
+  const distance = object => Math.hypot(point.x - object.x, point.y - object.y);
+  let color = "#99d6e0";
+  if (minePositions().some(mine => distance(mine) <= mineRadius)) {
+    jamUntil = tick + 1 + 20;
+    color = "#ff5b69";
+  } else if (distance(pearlPosition()) <= pearlRadius) {
+    score++;
+    color = "#fff1af";
+  }
+  splash = { ...point, color, start: tick };
+}
+
+function disk(x, y, radius, color) {
+  ctx.beginPath();
+  ctx.arc(x, y, radius, 0, turn);
+  ctx.fillStyle = color;
+  ctx.fill();
+}
+
+const water = ctx.createLinearGradient(0, 32, 0, 400);
+water.addColorStop(0, "#166477");
+water.addColorStop(0.6, "#104054");
+water.addColorStop(1, "#082434");
+
+function drawReef() {
+  ctx.fillStyle = water;
+  ctx.fillRect(0, 0, 640, 400);
+  ctx.fillStyle = "#a9faff0b";
+  for (const x of [110, 170, 396, 568]) {
+    ctx.beginPath();
+    ctx.moveTo(x, 32);
+    ctx.lineTo(x + 40, 32);
+    ctx.lineTo(x - 52, 350);
+    ctx.lineTo(x - 140, 350);
+    ctx.fill();
+  }
+  for (let i = 0; i < 26; i++) {
+    const y = 365 - (i * 83 + tick * 0.45) % 336;
+    const x = (i * 157) % 640 + 6 * Math.sin(y / 26);
+    disk(x, y, 1 + i % 3, "#b0fdff33");
+  }
+  for (const x of [4, 33, 114, 205, 463, 568, 627]) {
+    const height = 36 + Math.abs(x - 320) / 4;
+    for (let leaf = -2; leaf <= 2; leaf++) {
+      const tip = 378 - height / (1 + 0.24 * Math.abs(leaf));
+      const sway = 7 * Math.sin(tick / 31 + x + leaf);
+      ctx.fillStyle = leaf % 2 ? "#0c3947" : "#092e3e";
+      ctx.beginPath();
+      ctx.moveTo(x - 10, 380);
+      ctx.quadraticCurveTo(x + 20 * leaf, tip + 31, x + 21 * leaf + sway, tip);
+      ctx.quadraticCurveTo(x + 11 * leaf + 13, tip + 20, x + 11, 380);
+      ctx.fill();
+    }
+  }
+  ctx.fillStyle = "#071d29";
+  ctx.beginPath();
+  ctx.moveTo(0, 339);
+  ctx.bezierCurveTo(92, 318, 178, 387, 320, 356);
+  ctx.bezierCurveTo(425, 336, 520, 370, 640, 325);
+  ctx.lineTo(640, 400);
+  ctx.lineTo(0, 400);
+  ctx.fill();
+}
+
+function drawPearl({ x, y }) {
+  disk(x, y, 31, "#ffe35d22");
+  disk(x, y, pearlRadius + 2, "#082431");
+  disk(x, y, pearlRadius, "#e5a216");
+  disk(x, y - 2, 22, "#ffdf32");
+  disk(x - 5, y - 7, 13, "#ffea56");
+  disk(x - 8, y - 10, 5, "#fffde3");
+  disk(x + 1, y - 13, 2, "#fffde3");
+}
+
+function drawMine({ x, y }) {
+  ctx.beginPath();
+  for (let i = 0; i < 20; i++) {
+    const angle = i * turn / 20 + tick / 46;
+    const radius = i % 2 ? 15 : mineRadius;
+    ctx.lineTo(x + radius * Math.cos(angle), y + radius * Math.sin(angle));
+  }
+  ctx.closePath();
+  ctx.lineWidth = 3;
+  ctx.lineJoin = "round";
+  ctx.strokeStyle = "#551d32";
+  ctx.stroke();
+  ctx.fillStyle = "#ff4657";
+  ctx.fill();
+  disk(x, y, 12, "#b71838");
+  ctx.strokeStyle = "#ffe5dd";
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(x - 5, y - 5);
+  ctx.lineTo(x + 5, y + 5);
+  ctx.moveTo(x + 5, y - 5);
+  ctx.lineTo(x - 5, y + 5);
+  ctx.stroke();
+}
+
+function drawSplash() {
+  const age = tick - splash.start;
+  ctx.globalAlpha = 1 - age / 10;
+  ctx.lineWidth = 2;
+  ctx.strokeStyle = splash.color;
+  ctx.beginPath();
+  ctx.arc(splash.x, splash.y, 5 + age * 3, 0, turn);
+  ctx.stroke();
+  ctx.globalAlpha = 1;
+}
+
+function drawPanel() {
+  ctx.fillStyle = "#071d29";
+  ctx.fillRect(0, 0, 640, 33);
+  ctx.fillStyle = "#c2edf0";
+  ctx.font = "bold 14px Barlow, sans-serif";
+  ctx.textAlign = "left";
+  ctx.fillText("PEARL DRIFT", 18, 21);
+  for (let i = 0; i < 8; i++) {
+    disk(208 + 32 * i, 16, 10, i < score ? "#ffffff" : "#484e55");
+  }
+  ctx.textAlign = "right";
+  ctx.fillStyle = tick < jamUntil ? "#ff8191" : "#94d3db";
+  const status = tick < jamUntil ? "JAMMED" : "READY";
+  ctx.fillText(score === 8 ? "COMPLETE" : status, 622, 21);
+  ctx.fillStyle = "#c2edf0";
+  ctx.font = "15px Barlow, sans-serif";
+  ctx.textAlign = "center";
+  const hint = "Left-click the yellow pearl. Avoid the red mines.";
+  ctx.fillText(score === 8 ? "All eight pearls recovered!" : hint, 320, 384);
+}
+
+function draw() {
+  drawReef();
+  if (score < 8) drawPearl(pearlPosition());
+  for (const mine of minePositions()) drawMine(mine);
+  if (splash && tick - splash.start < 10) drawSplash();
+  drawPanel();
+}
+
+function frame() {
+  // Test each shot against the picture on screen before moving the objects.
+  if (shot) {
+    fire(shot);
+    shot = null;
+  }
+  tick++;
+  draw();
+  requestAnimationFrame(frame);
+}
+
+draw();
+requestAnimationFrame(frame);
+</script>
+</html>

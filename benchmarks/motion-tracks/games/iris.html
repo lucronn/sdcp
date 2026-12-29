@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Iris Court</title>
+<style>
+  html, body { margin: 0; overflow: hidden; background: #141328; }
+  canvas { display: block; }
+</style>
+<canvas width="640" height="400" aria-label="Iris Court"></canvas>
+<script>
+"use strict";
+const ctx = document.querySelector("canvas").getContext("2d");
+const tau = Math.PI * 2;
+const topY = 54;
+const bottomY = 378;
+const middle = (topY + bottomY) / 2;
+const radius = 11;
+const batX = 37;
+const batWidth = 18;
+const halfBat = 42;
+const contactX = batX + batWidth + radius;
+const farX = 606;
+const speed = 20;
+const rallyTicks = 2 * (farX - contactX) / speed;
+const keys = new Set();
+const ball = {};
+let batY = middle;
+let score = 0;
+let bankServe = false;
+
+function arrow(event) {
+  if (event.key !== "ArrowUp" && event.key !== "ArrowDown") return;
+  event.preventDefault();
+  if (event.type === "keydown") keys.add(event.key);
+  else keys.delete(event.key);
+}
+window.addEventListener("keydown", arrow);
+window.addEventListener("keyup", arrow);
+window.addEventListener("blur", () => keys.clear());
+
+function serve() {
+  const side = score % 2 === 0 ? -1 : 1;
+  ball.x = farX;
+  ball.y = middle + side * (bankServe ? 45 : -45);
+  ball.vx = -speed;
+  ball.vy = side * (bankServe ? 7 : 5);
+}
+
+function returnBall() {
+  const offset = (ball.y - batY) / halfBat;
+  const side = ball.y < middle ? 1 : -1;
+  let aimY = middle + side * 95 + offset * 24;
+  // A glancing hit banks off the near rail before crossing the court.
+  if (offset * side < -0.45) {
+    const rail = side === 1 ? topY : bottomY;
+    aimY = 2 * rail - aimY;
+  }
+  ball.vy = (aimY - ball.y) / rallyTicks;
+  ball.vx = speed;
+  score += 1;
+}
+
+function advance() {
+  if (score === 8) return;
+  const direction = Number(keys.has("ArrowDown")) - Number(keys.has("ArrowUp"));
+  batY += direction * 9;
+  batY = Math.max(topY - radius + halfBat, Math.min(bottomY + radius - halfBat, batY));
+  ball.x += ball.vx;
+  ball.y += ball.vy;
+  if (ball.y < topY || ball.y > bottomY) {
+    const rail = ball.y < topY ? topY : bottomY;
+    ball.y = 2 * rail - ball.y;
+    ball.vy = -ball.vy;
+  }
+  if (ball.x >= farX) ball.vx = -speed;
+  if (ball.x === contactX && ball.vx < 0 && Math.abs(ball.y - batY) <= halfBat) {
+    returnBall();
+  } else if (ball.x < radius) {
+    bankServe = !bankServe;
+    serve();
+  }
+}
+
+function disc(x, y, r, color) {
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.arc(x, y, r, 0, tau);
+  ctx.fill();
+}
+
+function flower(x, y, size, fill, edge) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.fillStyle = fill;
+  ctx.strokeStyle = edge;
+  for (let i = 0; i < 8; i++) {
+    ctx.rotate(tau / 8);
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.quadraticCurveTo(-size * 0.43, -size * 0.58, 0, -size);
+    ctx.quadraticCurveTo(size * 0.43, -size * 0.58, 0, 0);
+    ctx.fill();
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+const night = ctx.createRadialGradient(320, middle, 0, 320, middle, 342);
+night.addColorStop(0, "#30254c");
+night.addColorStop(1, "#141328");
+
+function drawCourt() {
+  ctx.fillStyle = night;
+  ctx.fillRect(0, 0, 640, 400);
+  flower(320, middle, 111, "#302951", "#41345f");
+  ctx.strokeStyle = "#453861";
+  ctx.beginPath();
+  ctx.arc(320, middle, 121, 0, tau);
+  ctx.stroke();
+  disc(320, middle, 20, "#322958");
+  flower(320, middle, 16, "#4f3c70", "#4f3c70");
+  ctx.fillStyle = "#46345d";
+  for (let y = 56; y <= 376; y += 16) {
+    const length = (y - middle) % 80 === 0 ? 12 : 5;
+    ctx.fillRect(10, y, length, 2);
+    ctx.fillRect(616 - length, y, length, 2);
+  }
+  ctx.strokeStyle = "#756191";
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(10, 42);
+  ctx.lineTo(608, 42);
+  ctx.quadraticCurveTo(618, 42, 618, 52);
+  ctx.lineTo(618, 380);
+  ctx.quadraticCurveTo(618, 390, 608, 390);
+  ctx.lineTo(10, 390);
+  ctx.stroke();
+  ctx.lineWidth = 1;
+}
+
+function drawHud() {
+  ctx.fillStyle = "#100f20";
+  ctx.fillRect(0, 0, 640, 34);
+  flower(24, 17, 11, "#d0afff", "#d0afff");
+  ctx.fillStyle = "#e5dcff";
+  ctx.font = "bold 14px sans-serif";
+  ctx.fillText("IRIS COURT", 45, 22);
+  ctx.font = "bold 13px sans-serif";
+  ctx.textAlign = "right";
+  ctx.fillText(score === 8 ? "COURT CLEAR" : "↑   ↓    MOVE", 618, 22);
+  ctx.textAlign = "left";
+  for (let i = 0; i < 8; i++) {
+    disc(208 + i * 32, 16, 10, i < score ? "#ffffff" : "#484e55");
+  }
+}
+
+function draw() {
+  drawCourt();
+  ctx.save();
+  ctx.shadowBlur = 14;
+  ctx.shadowColor = "#48edc477";
+  ctx.fillStyle = "#50efc5";
+  ctx.beginPath();
+  ctx.roundRect(batX, batY - halfBat, batWidth, 2 * halfBat, 6);
+  ctx.fill();
+  ctx.shadowColor = "#ff833a99";
+  disc(ball.x, ball.y, radius, "#ff993f");
+  ctx.restore();
+  ctx.fillStyle = "#c1ffeb";
+  ctx.fillRect(batX + batWidth - 4, batY - halfBat + 6, 2, halfBat * 2 - 12);
+  disc(ball.x - 3, ball.y - 4, 3, "#ffe2a0");
+  drawHud();
+}
+
+function tick() {
+  advance();
+  draw();
+  requestAnimationFrame(tick);
+}
+
+serve();
+draw();
+requestAnimationFrame(tick);
+</script>
+</html>

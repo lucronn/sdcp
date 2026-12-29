@@ -1,0 +1,110 @@
+{
+  "games": {
+    "ochre": {
+      "original_request": "ddc550942bd57c94af7c8bca57e3836ceaade85cdade6de0bb290bf4380516c4",
+      "tests": [
+        {
+          "controls": "Aim with the mouse and left-click the yellow pearl to fire your harpoon.",
+          "description": "Catch eight yellow pearls as they drift past. Shooting a red mine jams your harpoon for a second.",
+          "params": {},
+          "target_checks": [
+            null
+          ],
+          "tool": "skip"
+        },
+        {
+          "controls": "Aim with the mouse and left-click the yellow pearl to fire your harpoon.",
+          "description": "Hit the yellow pearl.",
+          "params": {},
+          "target_checks": [
+            null
+          ],
+          "tool": "skip"
+        },
+        {
+          "controls": "Left-click the moving yellow pearl. Avoid red mines.",
+          "description": "Catch eight yellow pearls as they drift past. Shooting a red mine jams your harpoon for a second.",
+          "params": {},
+          "target_checks": [
+            null
+          ],
+          "tool": "skip"
+        },
+        {
+          "controls": "Left-click the moving yellow pearl. Avoid red mines.",
+          "description": "Hit the yellow pearl.",
+          "params": {
+            "x": 538,
+            "y": 184
+          },
+          "target_checks": [
+            {
+              "color": "yellow",
+              "excluded": [
+                "red"
+              ],
+              "learned": true,
+              "moving": true,
+              "unique": true
+            }
+          ],
+          "tool": "click"
+        }
+      ]
+    },
+    "plum": {
+      "original_request": "19866b2ac90cb2f529bcb7957642ea9563b20d65a42989e3cb28c6d4b9781ebc",
+      "tests": [
+        {
+          "controls": "Left-click the round body of a moving lantern.",
+          "description": "Hit the green lantern eight times. The green light jumps on each hit. Red lanterns block your clicks for one second.",
+          "params": {},
+          "target_checks": [
+            null
+          ],
+          "tool": "skip"
+        },
+        {
+          "controls": "Left-click the round body of a moving lantern.",
+          "description": "Hit the green lantern.",
+          "params": {},
+          "target_checks": [
+            null
+          ],
+          "tool": "skip"
+        },
+        {
+          "controls": "Left-click the moving green lantern. Avoid red lanterns.",
+          "description": "Hit the green lantern eight times. The green light jumps on each hit. Red lanterns block your clicks for one second.",
+          "params": {},
+          "target_checks": [
+            null
+          ],
+          "tool": "skip"
+        },
+        {
+          "controls": "Left-click the moving green lantern. Avoid red lanterns.",
+          "description": "Hit the green lantern.",
+          "params": {
+            "x": 303,
+            "y": 174
+          },
+          "target_checks": [
+            {
+              "color": "green",
+              "excluded": [
+                "red"
+              ],
+              "learned": true,
+              "moving": true,
+              "unique": true
+            }
+          ],
+          "tool": "click"
+        }
+      ]
+    }
+  },
+  "notebook": "5a6dca4dde3f5cd1727b4d25dbd58aca1c53368193e9bf44da864fb975f4c373",
+  "registration": "526886be8099070059c64e15de696cc0ca9d63849408bd8a58461af7740ddf53"
+}

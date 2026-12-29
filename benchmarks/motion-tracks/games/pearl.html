@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Pearl Tide</title>
+<style>
+  body { margin: 0; overflow: hidden; background: #161d39; }
+  canvas { display: block; }
+</style>
+<canvas width="640" height="400" aria-label="Pearl Tide"></canvas>
+<script>
+"use strict";
+const ctx = document.querySelector("canvas").getContext("2d");
+const held = new Set();
+const paddle = { x: 320, y: 360, half: 52 };
+const ball = { x: 320, y: 60, vx: -5, vy: 12, radius: 12 };
+let returns = 0;
+
+window.addEventListener("keydown", event => {
+  if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+    event.preventDefault();
+    held.add(event.key);
+  }
+});
+window.addEventListener("keyup", event => held.delete(event.key));
+window.addEventListener("blur", () => held.clear());
+
+function advance() {
+  const direction = Number(held.has("ArrowRight")) - Number(held.has("ArrowLeft"));
+  paddle.x = Math.max(60, Math.min(580, paddle.x + direction * 15));
+  ball.x += ball.vx;
+  ball.y += ball.vy;
+  if (ball.x === 20 || ball.x === 620) ball.vx *= -1;
+  if (ball.y === 60) ball.vy = 12;
+
+  if (ball.y + ball.radius === paddle.y && Math.abs(ball.x - paddle.x) <= paddle.half) {
+    ball.vy = -12;
+    returns++;
+  }
+  if (ball.y - ball.radius > 400) {
+    // Serve into the open side of the court.
+    ball.x = 320;
+    ball.y = 60;
+    ball.vx = paddle.x < 320 ? 5 : -5;
+  }
+}
+
+function disc(x, y, radius, color) {
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.arc(x, y, radius, 0, 2 * Math.PI);
+  ctx.fill();
+}
+
+function island(color, points) {
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.moveTo(points[0], 238);
+  for (let i = 0; i < points.length; i += 2) ctx.lineTo(points[i], points[i + 1]);
+  ctx.lineTo(points[points.length - 2], 238);
+  ctx.fill();
+}
+
+function coast() {
+  const sky = ctx.createLinearGradient(0, 48, 0, 238);
+  sky.addColorStop(0, "#393969");
+  sky.addColorStop(0.65, "#ab6086");
+  sky.addColorStop(1, "#ed8b72");
+  ctx.fillStyle = sky;
+  ctx.fillRect(0, 48, 640, 190);
+  disc(437, 237, 60, "#fcb77c");
+  ctx.fillStyle = "#df807a";
+  for (let i = 0; i < 4; i++) ctx.fillRect(375, 204 + i * 9, 124, i + 1);
+
+  island("#794f7e", [0, 151, 94, 193, 119, 185, 239, 212, 252, 219, 353, 238]);
+  island("#664676", [640, 164, 566, 196, 539, 194, 491, 227, 435, 238]);
+  island("#37345e", [0, 127, 41, 150, 69, 182, 117, 196, 145, 225, 214, 238]);
+  island("#333257", [640, 190, 607, 206, 572, 207, 545, 231, 511, 238]);
+
+  const sea = ctx.createLinearGradient(0, 238, 0, 400);
+  sea.addColorStop(0, "#525185");
+  sea.addColorStop(0.65, "#22446a");
+  sea.addColorStop(1, "#152b49");
+  ctx.fillStyle = sea;
+  ctx.fillRect(0, 238, 640, 162);
+  for (let i = 0; i < 58; i++) {
+    ctx.fillStyle = "#8072a34d";
+    ctx.fillRect(i * 197 % 640, 241 + i * 37 % 155, 8 + i * 17 % 32, 2);
+  }
+  for (let i = 0; i < 17; i++) {
+    const width = 76 - 4 * i;
+    ctx.fillStyle = i < 7 ? "#e9918799" : "#c77c9255";
+    ctx.fillRect(437 - width / 2 + 11 * Math.sin(i * 7), 240 + 5 * i, width, 2);
+  }
+  ctx.fillStyle = "#181f40";
+  ctx.fillRect(0, 48, 8, 352);
+  ctx.fillRect(632, 48, 8, 352);
+}
+
+function draw() {
+  coast();
+  const left = paddle.x - paddle.half;
+  ctx.fillStyle = "#14213e";
+  ctx.fillRect(left - 2, paddle.y - 2, 108, 22);
+  ctx.fillStyle = "#ffbf39";
+  ctx.fillRect(left, paddle.y, 104, 16);
+  ctx.fillStyle = "#fff29b";
+  ctx.fillRect(left, paddle.y, 104, 4);
+  ctx.fillStyle = "#cf702c";
+  ctx.fillRect(left, paddle.y + 13, 104, 3);
+  for (const offset of [6, 94]) ctx.fillRect(left + offset, paddle.y + 4, 4, 9);
+
+  disc(ball.x, ball.y, ball.radius, "#2b2851");
+  disc(ball.x, ball.y, 10, "#c3ddff");
+  disc(ball.x - 1, ball.y - 2, 8, "#ffffff");
+
+  ctx.fillStyle = "#141b36";
+  ctx.fillRect(0, 0, 640, 48);
+  ctx.fillStyle = "#ffcb80";
+  ctx.font = "italic bold 20px sans-serif";
+  ctx.fillText("Pearl Tide", 19, 29);
+  ctx.fillStyle = "#f3eafb";
+  ctx.font = "bold 14px sans-serif";
+  ctx.textAlign = "right";
+  ctx.fillText(returns === 8 ? "Eight returns!" : "←   →    Move", 620, 28);
+  ctx.textAlign = "left";
+  for (let i = 0; i < 8; i++) disc(208 + 32 * i, 16, 10, i < returns ? "#ffffff" : "#484e55");
+}
+
+function frame() {
+  if (returns < 8) advance();
+  draw();
+  requestAnimationFrame(frame);
+}
+draw();
+requestAnimationFrame(frame);
+</script>
+</html>

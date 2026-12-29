@@ -1,0 +1,53 @@
+--- a/circuit.py
++++ b/circuit.py
+@@ -14,8 +14,8 @@
+ HERE = Path(__file__).resolve().parent
+ SERIES = json.loads((HERE / "series.json").read_bytes())
+ GROUPS = {
+-    "rematch": ("amber", "indigo", "silver", "teal"),
+-    "transfer": ("copper", "jade", "onyx", "rose"),
++    "rematch": ("copper", "jade", "onyx", "rose"),
++    "transfer": ("iris", "ochre", "pearl", "plum"),
+ }
+ GAMES = GROUPS[SERIES["set"]]
+ PLAYERS = {
+--- a/film.py
++++ b/film.py
+@@ -14,7 +14,7 @@
+ SIZE, FPS = (1360, 960), 20
+ PAPER, INK, SUB = "#f6f7fa", "#101f35", "#445773"
+ BLUE, GREEN = "#244bd4", "#00705f"
+-PLAYERS = {"parent": (32, "Ranked entry   /   #389", INK), "trial": (688, "Challenger   /   #393", BLUE)}
++PLAYERS = {"parent": (32, "Ranked entry   /   #389", INK), "trial": (688, "Challenger   /   #394", BLUE)}
+
+
+ def fonts(folder):
+@@ -72,11 +72,16 @@
+
+ def request(row):
+     tool, params = row["tool"], row["params"]
++    if tool == "sequence":
++        for step in params["steps"]:
++            if step.get("keys"):
++                keys = " + ".join(step["keys"])
++                return f"{keys}   {step['duration_frames'] * 50} ms"
+     if tool == "hold_keys":
+         keys = " + ".join(params["keys"])
+         return f"{keys}   {params['duration_ms']} ms"
+     if tool == "press_key":
+-        return params["key"]
++        return f"{params['key']}   {params['hold_ms']} ms" if "hold_ms" in params else params["key"]
+     if tool == "click":
+         return f"Click ({params['x']}, {params['y']})"
+     if tool == "drag":
+@@ -88,8 +93,8 @@
+     group = plan["series"]["set"]
+     four = len(plan["cases"]) == 4
+     title, question = {
+-        "rematch": ("Can SDCP read the shot?", "Last time both players made exactly the same 596 decisions."),
+-        "transfer": ("Four games written after the freeze", "Two paddles. Two shooting games. Each reply has 200 milliseconds."),
++        "rematch": ("Which object can SDCP control?", "Last time both players scored zero on all four games."),
++        "transfer": ("Can SDCP play four new games?", "Three other agents wrote these after I froze both players."),
+     }[group]
+     frame, _, text = page(faces, title)
+     text(32, 172, question, "name")

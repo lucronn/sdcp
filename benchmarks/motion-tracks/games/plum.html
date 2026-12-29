@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Lantern Relay</title>
+<style>
+  body { margin: 0; overflow: hidden; background: #0c1821; }
+  canvas { display: block; cursor: crosshair; }
+</style>
+<canvas width="640" height="400" aria-label="Lantern Relay"></canvas>
+<script>
+"use strict";
+const canvas = document.querySelector("canvas");
+const ctx = canvas.getContext("2d");
+const lights = [
+  { x: 438, y: 91, speed: -3 },
+  { x: 128, y: 174, speed: 4 },
+  { x: 356, y: 257, speed: -4 },
+  { x: 56, y: 340, speed: 3 }
+];
+const relay = [1, 3, 0, 2];
+const radius = 28;
+let hits = 0;
+let blocked = 0;
+
+canvas.addEventListener("click", event => {
+  if (event.button !== 0 || blocked || hits === 8) return;
+  const index = lights.findIndex(light =>
+    Math.hypot(event.clientX - light.x, event.clientY - light.y) <= radius
+  );
+  if (index < 0) return;
+  if (index === relay[hits % relay.length]) hits++;
+  else blocked = 20;
+});
+
+function circle(x, y, r, color) {
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.arc(x, y, r, 0, 2 * Math.PI);
+  ctx.fill();
+}
+
+function bamboo(x, tilt, width, color) {
+  ctx.save();
+  ctx.translate(x, 400);
+  ctx.rotate(tilt);
+  ctx.fillStyle = color;
+  for (let y = 0; y > -400; y -= 73) {
+    ctx.fillRect(-width / 2, y - 71, width, 71);
+    ctx.fillRect(-width / 2 - 2, y - 4, width + 4, 4);
+    const side = (y / 73) % 2 ? 1 : -1;
+    for (const angle of [0.25, 0.75, 1.2]) {
+      ctx.save();
+      ctx.translate(0, y);
+      ctx.rotate(side * angle);
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.quadraticCurveTo(-10, -22, 0, -49);
+      ctx.quadraticCurveTo(8, -21, 0, 0);
+      ctx.fill();
+      ctx.restore();
+    }
+  }
+  ctx.restore();
+}
+
+function grove() {
+  const mist = ctx.createLinearGradient(0, 40, 0, 400);
+  mist.addColorStop(0, "#112335");
+  mist.addColorStop(0.63, "#2a4850");
+  mist.addColorStop(1, "#11282c");
+  ctx.fillStyle = mist;
+  ctx.fillRect(0, 40, 640, 360);
+  for (let i = 0; i < 9; i++) {
+    bamboo(62 + 71 * i, 0.15 * Math.sin(i * 2), 7, "#12283155");
+  }
+  bamboo(12, 0.12, 16, "#0c1c25");
+  bamboo(82, -0.23, 12, "#10242b");
+  bamboo(620, -0.09, 14, "#0c1c25");
+  bamboo(566, 0.24, 11, "#132630");
+  for (let i = 0; i < 42; i++) {
+    circle(23 + i * 137 % 602, 53 + i * 87 % 338, i % 3 ? 1 : 1.5, "#ffda8877");
+  }
+}
+
+function lantern(light, green) {
+  ctx.save();
+  ctx.translate(light.x, light.y);
+  ctx.strokeStyle = "#c69b5a";
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.arc(0, -28, 7, Math.PI, Math.PI * 2);
+  ctx.stroke();
+  ctx.fillStyle = "#f5bc60";
+  ctx.fillRect(-2, 28, 4, 10);
+  ctx.fillRect(-4, 34, 8, 5);
+  const glow = ctx.createRadialGradient(0, 0, 24, 0, 0, 40);
+  glow.addColorStop(0, green ? "#46ff7899" : "#ff415942");
+  glow.addColorStop(1, "transparent");
+  circle(0, 0, 40, glow);
+  circle(0, 0, radius, green ? "#baff90" : "#ff9380");
+  circle(0, 0, radius - 2, green ? "#45ed65" : "#f0444c");
+  ctx.lineWidth = 2;
+  ctx.strokeStyle = green ? "#168138" : "#b71e36";
+  ctx.beginPath();
+  ctx.ellipse(0, 0, 18, 26, 0, 0, Math.PI * 2);
+  ctx.stroke();
+  for (const y of [-30, 25]) {
+    ctx.fillStyle = "#48312e";
+    ctx.fillRect(-12, y, 24, 5);
+    ctx.fillStyle = "#ffc67b";
+    ctx.fillRect(-10, y + 1, 20, 2);
+  }
+  if (green) {
+    ctx.fillStyle = "#084526";
+    ctx.beginPath();
+    for (let i = 0; i < 8; i++) {
+      const r = i % 2 ? 6 : 15;
+      const angle = i * Math.PI / 4;
+      ctx.lineTo(r * Math.cos(angle), r * Math.sin(angle));
+    }
+    ctx.fill();
+  } else {
+    ctx.rotate(Math.PI / 4);
+    ctx.fillStyle = "#671827";
+    ctx.fillRect(-3, -13, 6, 26);
+    ctx.fillRect(-13, -3, 26, 6);
+  }
+  ctx.restore();
+}
+
+function draw() {
+  grove();
+  lights.forEach((light, index) => lantern(light, index === relay[hits % relay.length]));
+  ctx.fillStyle = "#0c1821";
+  ctx.fillRect(0, 0, 640, 40);
+  ctx.fillStyle = "#ffe2a3";
+  ctx.font = "bold 19px serif";
+  ctx.fillText("Lantern Relay", 16, 26);
+  ctx.font = "bold 14px sans-serif";
+  ctx.textAlign = "right";
+  ctx.fillStyle = blocked ? "#ff9380" : "#baff90";
+  let status = "Click green";
+  if (blocked) status = "Wait  " + (blocked / 20).toFixed(1) + " s";
+  if (hits === 8) status = "Relay complete";
+  ctx.fillText(status, 622, 25);
+  ctx.textAlign = "left";
+  for (let i = 0; i < 8; i++) circle(208 + 32 * i, 16, 10, i < hits ? "#ffffff" : "#484e55");
+}
+
+function frame() {
+  if (blocked) blocked--;
+  if (hits < 8) {
+    lights.forEach((light, index) => {
+      light.x += light.speed;
+      if (light.x <= 56 || light.x >= 584) light.speed *= -1;
+      light.y = 91 + 83 * index + Math.round(5 * Math.sin(light.x / 48));
+    });
+  }
+  draw();
+  requestAnimationFrame(frame);
+}
+draw();
+requestAnimationFrame(frame);
+</script>
+</html>

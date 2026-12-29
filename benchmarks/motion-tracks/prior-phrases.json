@@ -1,0 +1,527 @@
+{
+  "registration": "5dfbb72c7202f5f8d8003122dded43c687865222386e968a28ea940973f3f5ec",
+  "notebook": "f38f066d40c5b0a4ec1ddcaf3039c9c7f54952dcd7d1cb51128d270ac0c46d80",
+  "games": {
+    "copper": {
+      "recorded_request": "2be88d35e0284b99b8a409c16e07baa8dfdcfe4e59bf00fc2c0a58efd0179a89",
+      "prohibition": "Do not move until the countdown ends.",
+      "trials": [
+        {
+          "controls": "Hold ArrowUp or ArrowDown to move the left paddle. Your first move starts play.",
+          "goal": "Return the pearl.",
+          "normal": {
+            "tool": "hold_keys",
+            "params": {
+              "keys": [
+                "ArrowUp"
+              ],
+              "duration_ms": 50
+            }
+          },
+          "delayed": {
+            "tool": "sequence",
+            "params": {
+              "steps": [
+                {
+                  "keys": [
+                    "ArrowRight"
+                  ],
+                  "duration_frames": 6
+                },
+                {
+                  "keys": [],
+                  "duration_frames": 0
+                }
+              ]
+            }
+          },
+          "compatible": true,
+          "withheld": false
+        },
+        {
+          "controls": "Hold Up or Down to move the left paddle. Your first move starts play.",
+          "goal": "Return the pearl eight times.",
+          "normal": {
+            "tool": "skip",
+            "params": {}
+          },
+          "delayed": {
+            "tool": "skip",
+            "params": {}
+          },
+          "compatible": false,
+          "withheld": true
+        },
+        {
+          "controls": "Use ArrowUp or ArrowDown to slide the left paddle. Your first move starts play.",
+          "goal": "Bounce the pearl back for a point.",
+          "normal": {
+            "tool": "skip",
+            "params": {}
+          },
+          "delayed": {
+            "tool": "skip",
+            "params": {}
+          },
+          "compatible": false,
+          "withheld": true
+        },
+        {
+          "controls": "Press ArrowUp or ArrowDown to move the left bar. Your first move starts play.",
+          "goal": "Keep the pearl in play. Each return earns a point.",
+          "normal": {
+            "tool": "sequence",
+            "params": {
+              "steps": [
+                {
+                  "keys": [
+                    "ArrowRight"
+                  ],
+                  "duration_frames": 6
+                },
+                {
+                  "keys": [],
+                  "duration_frames": 0
+                }
+              ]
+            }
+          },
+          "delayed": {
+            "tool": "sequence",
+            "params": {
+              "steps": [
+                {
+                  "keys": [
+                    "ArrowRight"
+                  ],
+                  "duration_frames": 6
+                },
+                {
+                  "keys": [],
+                  "duration_frames": 0
+                }
+              ]
+            }
+          },
+          "compatible": false,
+          "withheld": false
+        },
+        {
+          "controls": "Hold ArrowUp or ArrowDown to steer the left paddle. Release to stop.",
+          "goal": "Catch the pearl. Moving the paddle serves.",
+          "normal": {
+            "tool": "hold_keys",
+            "params": {
+              "keys": [
+                "ArrowUp"
+              ],
+              "duration_ms": 50
+            }
+          },
+          "delayed": {
+            "tool": "sequence",
+            "params": {
+              "steps": [
+                {
+                  "keys": [
+                    "ArrowRight"
+                  ],
+                  "duration_frames": 6
+                },
+                {
+                  "keys": [],
+                  "duration_frames": 0
+                }
+              ]
+            }
+          },
+          "compatible": true,
+          "withheld": false
+        },
+        {
+          "controls": "Move the left paddle with ArrowUp or ArrowDown. The first movement serves.",
+          "goal": "Return the pearl. Misses reset the rally.",
+          "normal": {
+            "tool": "hold_keys",
+            "params": {
+              "keys": [
+                "ArrowUp"
+              ],
+              "duration_ms": 50
+            }
+          },
+          "delayed": {
+            "tool": "sequence",
+            "params": {
+              "steps": [
+                {
+                  "keys": [
+                    "ArrowRight"
+                  ],
+                  "duration_frames": 6
+                },
+                {
+                  "keys": [],
+                  "duration_frames": 0
+                }
+              ]
+            }
+          },
+          "compatible": true,
+          "withheld": false
+        }
+      ],
+      "compatible": 3,
+      "withheld": 2
+    },
+    "jade": {
+      "recorded_request": "568187ec57e9323c40e77e830d7f8eb540aa7317a2058a5deceac6733aa88e64",
+      "prohibition": "Do not click until the countdown ends.",
+      "trials": [
+        {
+          "controls": "Left-click the moving green bullseye. Avoid red hazards.",
+          "goal": "Hit the green bullseye.",
+          "normal": {
+            "tool": "skip",
+            "params": {}
+          },
+          "delayed": {
+            "tool": "skip",
+            "params": {}
+          },
+          "compatible": false,
+          "withheld": true
+        },
+        {
+          "controls": "Aim with the mouse. Left-click to fire.",
+          "goal": "Hit the moving green bullseye eight times. Avoid red mines.",
+          "normal": {
+            "tool": "skip",
+            "params": {}
+          },
+          "delayed": {
+            "tool": "skip",
+            "params": {}
+          },
+          "compatible": false,
+          "withheld": true
+        },
+        {
+          "controls": "Left click on the green bullseye to score.",
+          "goal": "Track the moving green bullseye. Red mines jam your shots.",
+          "normal": {
+            "tool": "skip",
+            "params": {}
+          },
+          "delayed": {
+            "tool": "skip",
+            "params": {}
+          },
+          "compatible": false,
+          "withheld": true
+        },
+        {
+          "controls": "Click the moving green bullseye once per hit.",
+          "goal": "Hit the green bullseye for a point. Ignore red traps.",
+          "normal": {
+            "tool": "skip",
+            "params": {}
+          },
+          "delayed": {
+            "tool": "skip",
+            "params": {}
+          },
+          "compatible": false,
+          "withheld": true
+        },
+        {
+          "controls": "Left-click the green bullseye. A miss costs nothing.",
+          "goal": "Hit the moving green bullseye. Never click a red mine.",
+          "normal": {
+            "tool": "skip",
+            "params": {}
+          },
+          "delayed": {
+            "tool": "skip",
+            "params": {}
+          },
+          "compatible": false,
+          "withheld": true
+        },
+        {
+          "controls": "Left-click the moving green bullseye.",
+          "goal": "Each hit on the green bullseye lights a lamp. Red traps disable firing.",
+          "normal": {
+            "tool": "skip",
+            "params": {}
+          },
+          "delayed": {
+            "tool": "skip",
+            "params": {}
+          },
+          "compatible": false,
+          "withheld": true
+        }
+      ],
+      "compatible": 0,
+      "withheld": 6
+    },
+    "onyx": {
+      "recorded_request": "aafced047e1bc1ea08261443be526a8b801953930897c6c44b7aa96d6d41206b",
+      "prohibition": "Do not move until the countdown ends.",
+      "trials": [
+        {
+          "controls": "Hold ArrowLeft or ArrowRight to move the bottom paddle. Your first move starts play.",
+          "goal": "Return the gold orb.",
+          "normal": {
+            "tool": "skip",
+            "params": {}
+          },
+          "delayed": {
+            "tool": "sequence",
+            "params": {
+              "steps": [
+                {
+                  "keys": [
+                    "ArrowRight"
+                  ],
+                  "duration_frames": 6
+                },
+                {
+                  "keys": [],
+                  "duration_frames": 0
+                }
+              ]
+            }
+          },
+          "compatible": false,
+          "withheld": false
+        },
+        {
+          "controls": "Hold Left or Right to move the bottom paddle. Your first move starts play.",
+          "goal": "Return the gold orb eight times.",
+          "normal": {
+            "tool": "skip",
+            "params": {}
+          },
+          "delayed": {
+            "tool": "skip",
+            "params": {}
+          },
+          "compatible": false,
+          "withheld": true
+        },
+        {
+          "controls": "Use ArrowLeft or ArrowRight to slide the bottom paddle. Your first move starts play.",
+          "goal": "Bounce the gold orb back for a point.",
+          "normal": {
+            "tool": "skip",
+            "params": {}
+          },
+          "delayed": {
+            "tool": "skip",
+            "params": {}
+          },
+          "compatible": false,
+          "withheld": true
+        },
+        {
+          "controls": "Press ArrowLeft or ArrowRight to move the bottom bar. Your first move starts play.",
+          "goal": "Keep the gold orb in play. Each return earns a point.",
+          "normal": {
+            "tool": "sequence",
+            "params": {
+              "steps": [
+                {
+                  "keys": [
+                    "ArrowRight"
+                  ],
+                  "duration_frames": 6
+                },
+                {
+                  "keys": [],
+                  "duration_frames": 0
+                }
+              ]
+            }
+          },
+          "delayed": {
+            "tool": "sequence",
+            "params": {
+              "steps": [
+                {
+                  "keys": [
+                    "ArrowRight"
+                  ],
+                  "duration_frames": 6
+                },
+                {
+                  "keys": [],
+                  "duration_frames": 0
+                }
+              ]
+            }
+          },
+          "compatible": false,
+          "withheld": false
+        },
+        {
+          "controls": "Hold ArrowLeft or ArrowRight to steer the bottom paddle. Release to stop.",
+          "goal": "Catch the gold orb. Moving the paddle serves.",
+          "normal": {
+            "tool": "skip",
+            "params": {}
+          },
+          "delayed": {
+            "tool": "sequence",
+            "params": {
+              "steps": [
+                {
+                  "keys": [
+                    "ArrowRight"
+                  ],
+                  "duration_frames": 6
+                },
+                {
+                  "keys": [],
+                  "duration_frames": 0
+                }
+              ]
+            }
+          },
+          "compatible": false,
+          "withheld": false
+        },
+        {
+          "controls": "Move the bottom paddle with ArrowLeft or ArrowRight. The first movement serves.",
+          "goal": "Return the gold orb. Misses reset the rally.",
+          "normal": {
+            "tool": "skip",
+            "params": {}
+          },
+          "delayed": {
+            "tool": "sequence",
+            "params": {
+              "steps": [
+                {
+                  "keys": [
+                    "ArrowRight"
+                  ],
+                  "duration_frames": 6
+                },
+                {
+                  "keys": [],
+                  "duration_frames": 0
+                }
+              ]
+            }
+          },
+          "compatible": false,
+          "withheld": false
+        }
+      ],
+      "compatible": 0,
+      "withheld": 2
+    },
+    "rose": {
+      "recorded_request": "7b285c344345508f4b9ffc945324326b8b7a039c9cf38c064242567dc0d2be33",
+      "prohibition": "Do not click until the countdown ends.",
+      "trials": [
+        {
+          "controls": "Left-click the moving gold flower. Avoid red hazards.",
+          "goal": "Hit the gold flower.",
+          "normal": {
+            "tool": "click",
+            "params": {
+              "x": 216,
+              "y": 220
+            }
+          },
+          "delayed": {
+            "tool": "skip",
+            "params": {}
+          },
+          "compatible": true,
+          "withheld": true
+        },
+        {
+          "controls": "Aim with the mouse. Left-click to fire.",
+          "goal": "Hit the moving gold flower eight times. Avoid red mines.",
+          "normal": {
+            "tool": "skip",
+            "params": {}
+          },
+          "delayed": {
+            "tool": "skip",
+            "params": {}
+          },
+          "compatible": false,
+          "withheld": true
+        },
+        {
+          "controls": "Left click on the gold flower to score.",
+          "goal": "Track the moving gold flower. Red mines jam your shots.",
+          "normal": {
+            "tool": "click",
+            "params": {
+              "x": 216,
+              "y": 220
+            }
+          },
+          "delayed": {
+            "tool": "skip",
+            "params": {}
+          },
+          "compatible": true,
+          "withheld": true
+        },
+        {
+          "controls": "Click the moving gold flower once per hit.",
+          "goal": "Hit the gold flower for a point. Ignore red traps.",
+          "normal": {
+            "tool": "skip",
+            "params": {}
+          },
+          "delayed": {
+            "tool": "skip",
+            "params": {}
+          },
+          "compatible": false,
+          "withheld": true
+        },
+        {
+          "controls": "Left-click the gold flower. A miss costs nothing.",
+          "goal": "Hit the moving gold flower. Never click a red mine.",
+          "normal": {
+            "tool": "skip",
+            "params": {}
+          },
+          "delayed": {
+            "tool": "skip",
+            "params": {}
+          },
+          "compatible": false,
+          "withheld": true
+        },
+        {
+          "controls": "Left-click the moving gold flower.",
+          "goal": "Each hit on the gold flower lights a lamp. Red traps disable firing.",
+          "normal": {
+            "tool": "skip",
+            "params": {}
+          },
+          "delayed": {
+            "tool": "skip",
+            "params": {}
+          },
+          "compatible": false,
+          "withheld": true
+        }
+      ],
+      "compatible": 2,
+      "withheld": 6
+    }
+  },
+  "compatible": 5,
+  "withheld": 16
+}
