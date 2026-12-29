@@ -1,0 +1,178 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Sunset Relay</title>
+<style>
+  body { margin: 0; background: #163038 }
+  canvas { display: block }
+</style>
+<canvas width="640" height="400"></canvas>
+<script>
+"use strict";
+const canvas = document.querySelector("canvas");
+const ctx = canvas.getContext("2d");
+const ink = "#173442", cream = "#fff6d3";
+const floorY = 311, courierX = 114, flight = 1.16;
+let started = false, spaceDown = false, lastFrame = null;
+let time = 0, distance = 0, points = 0, crateX = 474;
+let leap = -10, hit = false, staggerUntil = 0, gap = 0;
+const gaps = [388, 455, 365, 414, 510, 340, 428];
+const sky = ctx.createLinearGradient(0, 32, 0, floorY);
+sky.addColorStop(0, "#da6c5a");
+sky.addColorStop(0.58, "#ffbd75");
+sky.addColorStop(1, "#ffedab");
+
+function box(x, y, w, h, color) {
+  ctx.fillStyle = color;
+  ctx.fillRect(x, y, w, h);
+}
+function disc(x, y, r, color) {
+  ctx.beginPath();
+  ctx.arc(x, y, r, 0, Math.PI*2);
+  ctx.fillStyle = color;
+  ctx.fill();
+}
+function shape(color, ...vertices) {
+  ctx.beginPath();
+  for (const [x,y] of vertices) ctx.lineTo(x,y);
+  ctx.closePath();
+  ctx.fillStyle = color;
+  ctx.fill();
+}
+function label(str, x, y, font, color, align = "left") {
+  ctx.textAlign = align;
+  ctx.font = font;
+  ctx.fillStyle = color;
+  ctx.fillText(str, x, y);
+}
+function hud() {
+  box(0,0,640,32,"#151f26");
+  box(16,8,16,16,started ? "#fafafa" : "#454545");
+  for (let i=0; i<8; i++) box(200+i*32,8,16,16,i<points ? "#fafafa" : "#454545");
+}
+function landscape() {
+  box(0,32,640,279,sky);
+  disc(499,153,72,"#ffd287");
+  disc(499,153,64,"#fff0ad");
+  for (let i=0; i<5; i++) {
+    const x = (i*167 + 795 - distance*0.06%835)%835-90;
+    const y = 110 + i*31%77;
+    box(x,y,88,3,"#ffd092");
+    box(x+34,y-5,38,5,"#ffd092");
+  }
+  for (let i=-1; i<5; i++) {
+    const x = i*260-distance*0.12%260;
+    shape("#c67963", [x,273], [x+110,150], [x+200,235], [x+242,194], [x+318,273]);
+    shape("#a96059", [x+110,150], [x+128,235], [x+204,240]);
+  }
+  box(0,235,640,76,"#a96059");
+  for (let i=-1; i<10; i++) {
+    const x = i*94-distance*0.26%94;
+    disc(x,289,73,"#635662");
+    disc(x+33,299,56,"#394b57");
+  }
+  box(0,floorY,640,89,ink);
+  for (let i=0; i<8; i++) {
+    const x = i*134-distance%134;
+    disc(x+64,399,54,"#344f59");
+    disc(x+64,399,43,"#668083");
+    box(x+11,318,3,8,"#9b6858");
+  }
+  box(0,311,640,6,cream);
+  box(0,317,640,6,"#ca7355");
+  box(0,326,640,4,"#40575d");
+}
+function height() {
+  const phase = (time-leap)/flight;
+  return phase>=1 ? 0 : 404*phase*(1-phase);
+}
+function courier() {
+  const y = Math.round(floorY-height());
+  const stride = started && !height() ? Math.round(Math.sin(time*22)*7) : 0;
+  const tint = time < staggerUntil ? "#ff7657" : cream;
+  box(94,308,42,3,ink);
+  for (const side of [-1,1]) {
+    const foot = courierX + side*(9+stride);
+    box(foot-5,y-13,9,12,ink);
+    box(foot-5,y-6,14,6,ink);
+  }
+  shape("#ed462c",[107,y-38],[72,y-42-stride],[81,y-34],[70,y-29],[107,y-31]);
+  box(89,y-31,37,21,ink);
+  box(92,y-28,13,14,"#f8a436");
+  box(106,y-29,17,15,tint);
+  box(97,y-54,39,25,ink);
+  box(100,y-51,33,19,tint);
+  box(110,y-47,23,12,ink);
+  box(115,y-45,3,7,"#92f2ed");
+  box(127,y-45,3,7,"#92f2ed");
+  box(103,y-61,3,9,ink);
+  disc(104,y-61,4,"#f03e29");
+  box(96,y-33,32,5,"#ee4a24");
+}
+function crate() {
+  const x = Math.round(crateX)-20;
+  const y = floorY-40;
+  box(x,y,40,40,ink);
+  box(x+4,y+4,32,32,hit ? "#dc6743" : "#ffc342");
+  for (const offset of [4,19]) {
+    shape(ink,[x+offset,y+31],[x+offset+10,y+10],[x+offset+17,y+10],[x+offset+7,y+31]);
+  }
+  box(x-2,y,44,5,ink);
+}
+function step(dt) {
+  time += dt;
+  const advance = dt * (time < staggerUntil ? 99 : 185);
+  distance += advance;
+  crateX -= advance;
+  if (!hit && Math.abs(crateX-courierX)<37 && height()<40) {
+    hit = true;
+    staggerUntil = time + 0.54;
+  }
+  if (crateX < courierX-37) {
+    if (!hit && height()>0) points++;
+    crateX += gaps[gap++ % gaps.length];
+    hit = false;
+  }
+}
+function draw() {
+  landscape();
+  crate();
+  courier();
+  if (started) {
+    label("SUNSET RELAY",24,67,"bold 20px sans-serif",ink);
+    label(Math.floor(distance/12)+" m",614,67,"bold 21px monospace",ink,"right");
+  } else {
+    label("SUNSET RELAY",34,103,"900 44px sans-serif",ink);
+    box(36,121,272,46,ink);
+    box(44,129,88,30,cream);
+    label("Space",88,150,"bold 19px monospace",ink,"center");
+    label("Start the run",148,151,"bold 20px sans-serif",cream);
+    label("Tap Space again to jump over crates",320,374,"bold 18px sans-serif",cream,"center");
+  }
+  hud();
+}
+document.addEventListener("keydown", event => {
+  if (event.code !== "Space" || event.repeat || spaceDown) return;
+  event.preventDefault();
+  spaceDown = true;
+  if (!started) started = true;
+  else if (!height() && time>=staggerUntil) leap = time;
+});
+document.addEventListener("keyup", event => {
+  if (event.code === "Space") spaceDown = false;
+});
+function frame(now) {
+  if (started && lastFrame !== null) {
+    let elapsed = (now-lastFrame)/1000;
+    while (elapsed>0) {
+      const dt = Math.min(0.01,elapsed);
+      step(dt);
+      elapsed -= dt;
+    }
+  }
+  lastFrame = now;
+  draw();
+  requestAnimationFrame(frame);
+}
+draw();
+requestAnimationFrame(frame);
+</script>

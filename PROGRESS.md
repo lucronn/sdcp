@@ -2,6 +2,18 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Six rematches and two stubborn start screens
+
+Revision 16 scored in all six rematches, up from three. Then I gave it six new games. It scored in three, exactly like revision 15, right down to the last of 894 decisions. Kaggle entry #389 scored in none of these six local games.
+
+The player hit 29 lanterns in a row and won a round of four in a row. It also managed to read “Enter” in the word “crates”.
+
+I swapped the instructions between 16 games of each type. The new runner screen stopped all 15 older instructions. The new delivery instructions stopped all 15 older screens. That gives me two failures I can reproduce in a single turn. My target was four scoring games and at least one improvement over revision 15. Issue #399 stays open.
+
+[Six unfamiliar games](media/practice-demos/contrast-play/fresh.mp4) · [Six rematches](media/practice-demos/contrast-play/rematch.mp4)
+
+[How I tested it](benchmarks/round-entry/contrast/README.md) · [First attempts](benchmarks/round-entry/contrast/fresh/results.json) · [Rematches](benchmarks/round-entry/contrast/rematch/results.json) · [Combined result](benchmarks/round-entry/contrast/summary.json) · [Issue #399](https://github.com/lucronn/sdcp/issues/399)
+
 ## Three scores and 894 identical decisions
 
 I got a second point in **all six rematches within five seconds**. Then I froze revision 15 and tried six new games. It scored in **three of six**, two more than my Kaggle entry #389. It made the exact same 894 decisions as revision 14. I wanted four games and at least one win over 14.

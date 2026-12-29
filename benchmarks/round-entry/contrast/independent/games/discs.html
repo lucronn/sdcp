@@ -1,0 +1,171 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Sunpass</title>
+<style>body {margin:0} canvas {display:block}</style>
+<canvas width="640" height="400"></canvas>
+<script>
+"use strict";
+const canvas = document.querySelector("canvas");
+const ctx = canvas.getContext("2d");
+const left = 292, topEdge = 56, pitch = 40;
+const black = 1, white = -1;
+const cells = new Array(64).fill(0);
+cells[27] = cells[36] = white;
+cells[28] = cells[35] = black;
+let started = false, released = false, points = 0;
+let turn = black, replyAt = 0, now = 0, latest = -1;
+
+function moves(side) {
+  const options = new Map();
+  for (let index = 0; index < 64; index++) {
+    if (cells[index]) continue;
+    const flips = [];
+    for (let dy = -1; dy <= 1; dy++) {
+      for (let dx = -1; dx <= 1; dx++) {
+        if (dx === 0 && dy === 0) continue;
+        const line = [];
+        let x = index % 8 + dx, y = Math.floor(index / 8) + dy;
+        while (x >= 0 && x < 8 && y >= 0 && y < 8) {
+          const pos = y * 8 + x;
+          if (cells[pos] !== -side) {
+            if (cells[pos] === side) flips.push(...line);
+            break;
+          }
+          line.push(pos);
+          x += dx;
+          y += dy;
+        }
+      }
+    }
+    if (flips.length) options.set(index, flips);
+  }
+  return options;
+}
+
+let legal = moves(black);
+function play(index) {
+  const flips = legal.get(index);
+  if (!flips) return;
+  latest = index;
+  for (const pos of [index, ...flips]) cells[pos] = turn;
+  if (turn === black) points = Math.min(8, points + 1);
+  turn = -turn;
+  legal = moves(turn);
+  if (!legal.size) {
+    turn = -turn;
+    legal = moves(turn);
+    if (!legal.size) turn = 0;
+  }
+  if (turn === white) replyAt = now + 700;
+}
+
+function computer() {
+  let best, value = -1;
+  for (const [index, flips] of legal) {
+    const corner = [0, 7, 56, 63].includes(index);
+    const score = flips.length + (corner ? 10 : 0);
+    if (score > value) {
+      best = index;
+      value = score;
+    }
+  }
+  play(best);
+}
+
+document.addEventListener("keydown", event => {
+  if (event.code === "Space" || event.key === " ") {
+    event.preventDefault();
+    started = true;
+  }
+});
+document.addEventListener("keyup", event => {
+  if (event.code === "Space" || event.key === " ") released = started;
+});
+canvas.addEventListener("click", event => {
+  if (!released || turn !== black || event.button !== 0) return;
+  const x = Math.floor((event.offsetX - left) / pitch);
+  const y = Math.floor((event.offsetY - topEdge) / pitch);
+  if (x >= 0 && y >= 0 && x < 8 && y < 8) play(y * 8 + x);
+});
+
+function box(x, y, w, h, color) {
+  ctx.fillStyle = color;
+  ctx.fillRect(x, y, w, h);
+}
+function dot(x, y, r, color) {
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.arc(x, y, r, 0, Math.PI * 2);
+  ctx.fill();
+}
+function label(value, x, y, font, color) {
+  ctx.fillStyle = color;
+  ctx.font = font;
+  ctx.fillText(value, x, y);
+}
+function ridge(color, peaks) {
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.moveTo(0, 400);
+  for (const [x, y] of peaks) ctx.lineTo(x, y);
+  ctx.lineTo(640, 400);
+  ctx.fill();
+}
+function stone(x, y, side) {
+  dot(x, y + 2, 16, "#14383288");
+  dot(x, y, 16, side === black ? "#0d1618" : "#c0b994");
+  dot(x, y - 1, 15, side === black ? "#1a2428" : "#fffbea");
+  dot(x - 6, y - 7, 3, side === black ? "#445153" : "#ffffff");
+}
+const ink = "#173735", cream = "#fff2cd";
+const sky = ctx.createLinearGradient(0, 32, 0, 380);
+sky.addColorStop(0, cream);
+sky.addColorStop(1, "#e99a64");
+function landscape() {
+  box(0, 32, 640, 368, sky);
+  dot(216, 306, 48, "#e6653f");
+  ridge("#bb7150", [[0, 299], [72, 260], [162, 320], [273, 278], [640, 345]]);
+  ridge("#42716a", [[0, 345], [118, 298], [184, 349], [360, 240], [640, 320]]);
+  ridge(ink, [[0, 313], [62, 335], [132, 356], [211, 326], [333, 354], [640, 232]]);
+}
+function board() {
+  box(left - 6, topEdge - 6, 332, 332, ink);
+  for (let i = 0; i < 64; i++) {
+    const x = left + pitch * (i % 8), y = topEdge + pitch * Math.floor(i / 8);
+    box(x + 1, y + 1, 38, 38, "#85b9a1");
+    if (cells[i]) {
+      stone(x + 20, y + 20, cells[i]);
+      if (i === latest) dot(x + 20, y + 20, 4, "#ef7443");
+    } else if (started && turn === black && legal.has(i)) {
+      dot(x + 20, y + 20, 7, ink);
+      dot(x + 20, y + 20, 5, "#85b9a1");
+    }
+  }
+}
+function draw(nowMs) {
+  now = nowMs;
+  if (turn === white && now >= replyAt) computer();
+  const yours = cells.filter(value => value === black).length;
+  const theirs = cells.filter(value => value === white).length;
+  landscape();
+  label("Sunpass", 24, 100, "bold 50px Georgia, serif", ink);
+  label("YOU", 28, 136, "bold 13px sans-serif", ink);
+  label("COMPUTER", 147, 136, "bold 13px sans-serif", ink);
+  stone(44, 165, black);
+  stone(163, 165, white);
+  label(yours, 72, 175, "bold 28px sans-serif", ink);
+  label(theirs, 191, 175, "bold 28px sans-serif", ink);
+  let status = "Press Space to play";
+  if (started) status = turn === black ? "Your move" : "White is thinking";
+  if (!turn) status = yours === theirs ? "Draw" : yours > theirs ? "You win" : "White wins";
+  box(26, 205, 222, 44, ink);
+  label(status, 40, 233, "bold 18px sans-serif", cream);
+  label("Click a ring to flip a line.", 25, 379, "16px sans-serif", cream);
+  board();
+  box(0, 0, 640, 32, "#161616");
+  box(16, 8, 16, 16, started ? "#fafafa" : "#454545");
+  for (let i = 0; i < 8; i++) box(200 + 32 * i, 8, 16, 16, i < points ? "#fafafa" : "#454545");
+  requestAnimationFrame(draw);
+}
+draw(0);
+</script>

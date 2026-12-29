@@ -1,0 +1,185 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Lantern Tide</title>
+<style>
+  body { margin: 0; background: #151426 }
+  canvas { display: block; cursor: crosshair }
+</style>
+<canvas width="640" height="400"></canvas>
+<script>
+'use strict';
+const canvas = document.querySelector('canvas');
+const ctx = canvas.getContext('2d');
+let started = false;
+let released = true;
+let hits = 0;
+let streak = 0;
+let elapsed = 0;
+let launchTime;
+let burst;
+const lanterns = [
+  { origin: 100, lane: 0, red: true },
+  { origin: 345, lane: 0, red: false },
+  { origin: 590, lane: 0, red: true },
+  { origin: 202, lane: 1, red: false },
+  { origin: 447, lane: 1, red: true },
+  { origin: 692, lane: 1, red: false }
+];
+
+function rect(x, y, w, h, color) {
+  ctx.fillStyle = color;
+  ctx.fillRect(x, y, w, h);
+}
+
+function oval(x, y, rx, ry, color) {
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.ellipse(x, y, rx, ry, 0, 0, 2 * Math.PI);
+  ctx.fill();
+}
+
+function label(text, x, y, font, color = '#ffeed6') {
+  ctx.textAlign = 'center';
+  ctx.fillStyle = color;
+  ctx.font = font;
+  ctx.fillText(text, x, y);
+}
+
+function sky() {
+  const dusk = ctx.createLinearGradient(0, 32, 0, 340);
+  dusk.addColorStop(0, '#272451');
+  dusk.addColorStop(0.58, '#8d567e');
+  dusk.addColorStop(1, '#ffa470');
+  rect(0, 32, 640, 368, dusk);
+  for (let i = 0; i < 50; i++) {
+    rect((127 * i) % 639, 42 + (i * i * 13) % 158, 2, 2, '#ffdfbe99');
+  }
+  oval(539, 117, 61, 61, '#ffcb911c');
+  oval(539, 117, 48, 48, '#ffd49d');
+  for (const [x, y, width] of [[428, 123, 100], [561, 139, 83], [398, 128, 42]]) {
+    rect(x, y, width, 3, '#a46d95');
+  }
+  for (let i = 0; i < 32; i++) {
+    const y = 287 + (i * 13) % 47;
+    rect(i * 21, y, 22, 350 - y, '#563954');
+    for (let j = y + 6; j < 339; j += 11) rect(i * 21 + 4, j, 5, 5, '#f8ac87');
+  }
+  for (let i = 0; i < 19; i++) {
+    const y = 305 + (i * 23) % 40;
+    rect(i * 35, y, 36, 350 - y, '#282035');
+    rect(i * 35 + 4, y - 10, 6, 12, '#282035');
+  }
+  rect(0, 350, 640, 50, '#312644');
+  for (let i = 0; i < 60; i++) {
+    rect((i * 83) % 640, 353 + (i * 13) % 46, 12 + i % 22, 2, '#ab6d8080');
+  }
+  for (let i = 0; i < 8; i++) {
+    rect(502 + (i * 17) % 46, 353 + i * 6, 44 - 4 * i, 2, '#ffb881');
+  }
+}
+
+function lantern(x, y, red) {
+  const rim = red ? '#8c152e' : '#085549';
+  const paper = red ? '#f42b39' : '#20c779';
+  rect(x - 2, y + 29, 4, 20, '#ffbc65');
+  rect(x - 5, y + 42, 10, 10, '#ffbc65');
+  rect(x - 13, y - 36, 26, 72, '#281b31');
+  oval(x, y, 36, 32, rim);
+  oval(x, y - 2, 34, 29, paper);
+  for (const dy of [-16, -6, 4, 14]) rect(x - 29, y + dy, 58, 1, '#33213550');
+  oval(x - 16, y - 13, 4, 8, '#fff6e068');
+  rect(x - 9, y - 34, 18, 2, '#ffd795');
+  rect(x - 9, y + 32, 18, 2, '#ffd795');
+}
+
+function opening() {
+  for (const [x, y, red] of [[76, 134, true], [157, 225, false], [551, 247, true]]) {
+    rect(x, 32, 2, y - 62, '#251d34');
+    lantern(x, y, red);
+  }
+  label('Lantern Tide', 318, 120, 'bold 48px Georgia, serif');
+  label('Hit red lanterns • Avoid green', 320, 151, 'bold 17px sans-serif');
+  oval(320, 222, 48, 48, '#7c3a52');
+  oval(320, 218, 48, 48, '#ffc386');
+  oval(320, 218, 44, 44, '#201b36');
+  ctx.fillStyle = '#ffffff';
+  ctx.beginPath();
+  ctx.moveTo(307, 196);
+  ctx.lineTo(343, 218);
+  ctx.lineTo(307, 240);
+  ctx.closePath();
+  ctx.fill();
+  label('Click to play', 320, 293, 'bold 17px sans-serif', '#261930');
+}
+
+function position(target) {
+  const travel = elapsed * (target.lane === 0 ? 45 : -56);
+  const x = ((target.origin + travel + 48) % 735 + 735) % 735 - 48;
+  const y = 148 + target.lane * 122 + 9 * Math.sin(elapsed + target.origin / 88);
+  return { x, y };
+}
+
+function play() {
+  label('Hits   ' + hits, 84, 69, 'bold 21px sans-serif');
+  label('Streak   ' + streak, 309, 69, 'bold 21px sans-serif');
+  for (const target of lanterns) {
+    if (target.hiddenUntil > elapsed) continue;
+    const {x, y} = position(target);
+    rect(x, 85 + 122 * target.lane, 1, y - 119 - 122 * target.lane, '#281d37');
+    lantern(x, y, target.red);
+  }
+  for (const y of [85, 207]) rect(0, y, 640, 2, '#281d37');
+  if (burst && elapsed - burst.time < 0.5) {
+    const radius = 20 + 70 * (elapsed - burst.time);
+    for (let i = 0; i < 12; i++) {
+      const angle = i * Math.PI / 6;
+      oval(burst.x + radius * Math.cos(angle), burst.y + radius * Math.sin(angle), 3, 3, '#ffdd95');
+    }
+    label(burst.red ? '+1' : 'Streak lost', burst.x, burst.y + 6, 'bold 18px sans-serif');
+  }
+}
+
+document.addEventListener('mouseup', event => {
+  if (event.button === 0) released = true;
+});
+canvas.addEventListener('mousedown', event => {
+  if (event.button !== 0 || !released) return;
+  released = false;
+  const x = event.offsetX;
+  const y = event.offsetY;
+  if (!started) {
+    if (x >= 307 && x <= 343 && Math.abs(y - 218) <= (343 - x) * 22 / 36) started = true;
+    return;
+  }
+  for (const target of lanterns) {
+    if (target.hiddenUntil > elapsed) continue;
+    const center = position(target);
+    if (((x - center.x) / 36) ** 2 + ((y - center.y) / 32) ** 2 > 1) continue;
+    target.hiddenUntil = elapsed + 1.3;
+    burst = { ...center, time: elapsed, red: target.red };
+    if (target.red) {
+      hits++;
+      streak++;
+    } else {
+      streak = 0;
+    }
+    break;
+  }
+});
+
+function draw(now) {
+  sky();
+  if (started) {
+    if (launchTime === undefined) launchTime = now;
+    elapsed = (now - launchTime) / 1000;
+    play();
+  } else {
+    opening();
+  }
+  rect(0, 0, 640, 32, '#171721');
+  rect(16, 8, 16, 16, started ? '#fafafa' : '#454545');
+  for (let i = 0; i < 8; i++) rect(200 + i * 32, 8, 16, 16, hits > i ? '#fafafa' : '#454545');
+  requestAnimationFrame(draw);
+}
+draw(0);
+</script>

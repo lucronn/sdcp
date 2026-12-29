@@ -1,0 +1,138 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Spool Drop</title>
+<style>
+  body { margin: 0; background: #193731 }
+  canvas { display: block; touch-action: none; }
+</style>
+<canvas width="640" height="400"></canvas>
+<script>
+"use strict";
+const canvas = document.querySelector("canvas");
+const ctx = canvas.getContext("2d");
+const green = "#1f4840", paper = "#faf2d8", gold = "#ffcc5c";
+const patterns = [
+  [156,244,472,196], [492,295,206,162], [360,152,108,289],
+  [227,303,551,178], [548,234,264,209], [128,145,419,293],
+  [302,236,510,146], [444,178,158,316], [204,184,363,314]
+];
+let [x,y,squareX,squareY] = patterns[0];
+let points = 0, started = false, spaceDown = false, dragging = false;
+let offsetX = 0, offsetY = 0;
+const radius = 26, halfSize = 37;
+
+function rect(x,y,w,h,color) {
+  ctx.fillStyle = color;
+  ctx.fillRect(x,y,w,h);
+}
+function dot(x,y,r,color) {
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.arc(x,y,r,0,Math.PI*2);
+  ctx.fill();
+}
+function text(label,x,y,font,color,align="left") {
+  ctx.fillStyle = color;
+  ctx.font = font;
+  ctx.textAlign = align;
+  ctx.fillText(label,x,y);
+}
+function hud() {
+  rect(0,0,640,32,"#142823");
+  rect(16,8,16,16,started ? "#fafafa" : "#454545");
+  for (let i=0; i<8; i++) rect(200+i*32,8,16,16,i<points ? "#fafafa" : "#454545");
+}
+function table() {
+  rect(0,32,640,368,green);
+  rect(22,97,596,273,"#14342f");
+  rect(18,93,596,273,paper);
+  for (let x=26; x<614; x+=16) rect(x,93,1,273,"#eee4c6");
+  for (let y=101; y<366; y+=16) rect(18,y,596,1,"#eee4c6");
+  ctx.lineWidth = 2;
+  ctx.strokeStyle = "#b0ab8e";
+  ctx.setLineDash([5,6]);
+  ctx.strokeRect(28,103,576,253);
+  ctx.setLineDash([]);
+  for (const x of [37,595]) {
+    for (const y of [112,347]) {
+      dot(x,y,6,"#c48529");
+      dot(x,y-1,5,gold);
+      dot(x-1,y-3,1.5,paper);
+    }
+  }
+  rect(0,379,640,21,gold);
+  for (let x=0; x<640; x+=8) rect(x,379,1,x%40 ? 6 : 13,green);
+  text("Spool Drop",26,75,"bold italic 37px serif",paper);
+  if (started) {
+    text("Drag the red ball to the blue square",610,68,"bold 17px sans-serif",paper,"right");
+  } else {
+    rect(343,44,98,36,gold);
+    text("Space",392,69,"bold 21px monospace",green,"center");
+    text("Open the table",455,69,"bold 20px sans-serif",paper);
+  }
+}
+function patch() {
+  const left = squareX-halfSize, top = squareY-halfSize;
+  rect(left+3,top+4,74,74,"#d1c4a3");
+  rect(left,top,74,74,"#195ada");
+  ctx.lineWidth = 1.5;
+  ctx.strokeStyle = "#a9d8ff";
+  ctx.setLineDash([4,4]);
+  ctx.strokeRect(left+6,top+6,62,62);
+  ctx.setLineDash([]);
+}
+function ball() {
+  dot(x+2,y+(dragging ? 9 : 4),radius,"#54331a35");
+  dot(x,y,radius,"#bd2725");
+  dot(x,y-2,radius-2,"#ec3830");
+  ctx.lineWidth = 3;
+  ctx.strokeStyle = "#ff7462";
+  ctx.beginPath();
+  ctx.arc(x,y,18,Math.PI*1.13,Math.PI*1.57);
+  ctx.stroke();
+}
+function draw() {
+  table();
+  patch();
+  ball();
+  if (!started) {
+    text("Drag the red ball onto the blue square and release.",320,327,"bold 17px sans-serif",green,"center");
+  }
+  hud();
+  requestAnimationFrame(draw);
+}
+document.addEventListener("keydown", event => {
+  if (event.code !== "Space" || event.repeat) return;
+  event.preventDefault();
+  spaceDown = true;
+  started = true;
+});
+document.addEventListener("keyup", event => {
+  if (event.code === "Space") spaceDown = false;
+});
+canvas.addEventListener("mousedown", event => {
+  if (!started || spaceDown || event.button !== 0 || dragging) return;
+  offsetX = x-event.offsetX;
+  offsetY = y-event.offsetY;
+  dragging = Math.hypot(offsetX,offsetY) <= radius;
+});
+function move(event) {
+  x = event.offsetX + offsetX;
+  y = Math.max(32+radius, event.offsetY + offsetY);
+}
+function resetPair() {
+  dragging = false;
+  [x,y,squareX,squareY] = patterns[points % patterns.length];
+}
+canvas.addEventListener("mousemove", event => {
+  if (dragging) move(event);
+});
+canvas.addEventListener("mouseleave", resetPair);
+canvas.addEventListener("mouseup", event => {
+  if (!dragging || event.button !== 0) return;
+  move(event);
+  if (Math.abs(x-squareX)<=halfSize && Math.abs(y-squareY)<=halfSize) points++;
+  resetPair();
+});
+draw();
+</script>

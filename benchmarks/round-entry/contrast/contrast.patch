@@ -1,0 +1,436 @@
+--- a/agent.py
++++ b/agent.py
+@@ -6599,18 +6599,12 @@
+     if not re.search(primary, controls):
+         return None
+     if re.search(r"\b(?:drag\w*|hold\w*)\b", controls) and requested_pair("drag", goal, COLOR_NAME):
+-        # This shorthand discards the gesture. If it names either endpoint,
+-        # let pointer_gameplay reconcile the full instruction instead.
+         # game_instructions can also expose the final control sentence as the goal.
++        # Even a short mouse binding must agree with both roles and conditions.
+         gesture = controls.removesuffix(". " + goal)
+-        if re.search(COLOR_NAME, gesture) or re.search(r"\b(?:if|until|provided|unless|wait)\b", goal):
+-            return None
+-        if re.search(r"\b(?:enter|return|arrow\w*|click once|select|toggle|[b-z0-9])\b", controls):
+-            return None
+-        if not re.search(r"\bspace(?:[ -]?bar)?\b", controls):
+-            return None
+-        if re.search(r"\b(?:drop\w*|release\w*|let go|drag[- ]and[- ]drop)\b", controls):
+-            return ("press_key", "Space"), "drag and drop"
++        opening = "press_key", "Space"
++        if not re.search(COLOR_NAME, gesture) and (play := pointer_gameplay(gesture, goal, opening)):
++            return opening, play
+     if re.search(r"\b(?:shoot\w*|shots?|fires?|firing|hit\w*)\b", controls):
+         if re.search(r"\b(?:space\w*|enter|return|press [a-z]|hold|drag|menu|pause|select|click (?:on )?(?:the )?targets?)\b", controls):
+             return None
+@@ -6718,6 +6712,14 @@
+             return floor, figures, True
+         if figures and any(t == 0 and top + b >= floor - 3 for _, t, _, b in parts):
+             return floor, figures, False
++        # A sharp double edge can mark the track even without a horizon.
++        # Measure the feet below a connected skyline, not the clipped heights.
++        if not i and edges[1] == floor + 1:
++            top, parts = runner_lane(image, floor, round(h * .10))
++            feet = [(l, top + t, r, top + b) for l, t, r, b in parts
++                    if floor - (top + b) <= 3 and b - t >= h * .025 and 3 <= r - l <= w * .17]
++            if len(feet) >= 2:
++                return floor, feet, False
+     palette = image.resize((32, 24), Image.Resampling.BOX).quantize(colors=8)
+     _, index = max(palette.getcolors())
+     background = palette.getpalette()[3 * index:3 * index + 3]
+@@ -8283,7 +8285,7 @@
+
+ def delivery_roles(gesture, text, button, noun):
+     """Bind mentions by pickup and landing role, including uncolored references."""
+-    from targeting import CHANGE, VALUE, reserved_word, singular
++    from targeting import CHANGE, OTHER_RULE, PUNISH, RESTRICT, SHADES, TRACK_SHADES, VALUE, reserved_word, singular
+
+     outcome = r"(?:each|every|a) (?:successful |correct |clean )?(?:drop|delivery|placement|transfer)"
+     places = r"(?:locations|spots|positions|places)"
+@@ -8293,10 +8295,13 @@
+                  rf"|{fresh} {places})")
+     # A single event can govern both predicates, in either order. Require
+     # every effect to be descriptive, never a second command or condition.
+-    reward = rf"{CHANGE} (?:you )?{VALUE}"
++    reward = rf"(?:{CHANGE} (?:you )?{VALUE}|adds? to your score|counts? as (?:a|one) delivery)"
++    elsewhere = rf"(?:(?:in|at) (?:a {fresh} (?:location|spot|position|place)|{fresh} {places})|elsewhere)"
++    respawn = (rf"(?:{pair}|the (?:objects|pieces|items)|{next_pair}) "
++               rf"(?:reappear|respawn|appear)s?(?: {elsewhere})?")
+     relocation = (rf"(?:brings up|starts|creates|reveals|shows|generates|sets up) {next_pair}"
+                   rf"|(?:moves|relocates|shifts) {pair} to {fresh} {places}"
+-                  rf"|{pair} (?:move|relocate|shift) to {fresh} {places}")
++                  rf"|{pair} (?:move|relocate|shift) to {fresh} {places}|{respawn}")
+
+     def effects(clause):
+         event = re.match(outcome + " ", clause)
+@@ -8307,19 +8312,21 @@
+
+     # Tally and relocation clauses may surround the direction. Consume only
+     # complete statements so a condition on the drop cannot disappear.
+-    context = (rf"(?:make|complete) as many (?:deliveries|drops) as (?:possible|you can)"
++    context = (rf"(?:make|complete|score) as many (?:deliveries|drops) as (?:possible|you can)"
+                rf"(?: (?:as|while) {pair} (?:move|change|relocate))?"
+                rf"|(?:both|{pair}|the (?:pickup and landing|start and end) {places})"
+-               rf" (?:move|change|relocate) after {outcome}")
+-    gesture = ". ".join(part for part in gesture.split(". ") if not effects(part))
+-
+-    obj = rf"(?:(?:the|a|each|every|as many) )?(?:{COLOR_NAME} )?([a-z][a-z-]*)"
++               rf" (?:move|change|relocate) after {outcome}|{respawn}"
++               rf"|(?:find|look for|locate) (?:both|{pair}|the next pair|their {fresh} {places})(?: again| {elsewhere})? after {outcome}"
++               rf"|(?:collect|earn|score) points with deliveries|maximi[zs]e your score")
++    gesture = ". ".join(part for part in gesture.split(". ") if not effects(part) and not re.fullmatch(context, part))
++
++    obj = rf"(?:(?:the|an?|each|every|as many) )?(?:{COLOR_NAME} )?((?:[a-z]+ )??[a-z][a-z-]*)"
+     # A geometric endpoint is verifiable by the same center-to-center drag.
+     # Keep temporal conditions outside this grammar.
+     onto = (r"(?:to|on|in|onto|over|inside|into|to the cent(?:er|re) of|"
+             r"(?:until|so) its cent(?:er|re) (?:is|lies|lands) (?:inside|in|within|over|on))")
+     source, destination = [], []
+-    hold = rf"(?:(?:press and )?hold {button}(?: down)? on|left[- ]click and hold)"
++    hold = rf"(?:(?:press and )?hold (?:down )?{button}(?: down)? on|left[- ]click and hold)"
+     release = rf"(?:release|let go)(?: it|(?: of)? (?:the (?:mouse )?button|{button}))?"
+     # "Release with its centre inside the container" describes the endpoint.
+     # Resolve any named objects against the pickup, the motion and the goal.
+@@ -8349,53 +8356,39 @@
+     pickup = re.fullmatch(
+         rf"(?:{hold} {obj}|(?:grab|pick up) {obj} with {button})"
+         r"(?:,? (?:and |then )?|\. )"
+-        rf"(?:(?:drag|move|slide) (?:it|its cent(?:er|re)) {onto} {obj}(?:,? (?:and |then )?|\. ){release}(?: there)?"
++        rf"(?:(?:drag|move|slide|carry|pull) (?:it|its cent(?:er|re)) {onto} {obj}(?:,? (?:and |then )?|\. ){release}(?: there)?"
+         rf"|keep it down as you slide across\. {release} {onto} {obj})(?: to (?:score|deliver|drop))?", gesture)
+     if pickup:
+         source.append(pickup.group(1, 2) if pickup[2] else pickup.group(3, 4))
+         destination.append(pickup.group(5, 6) if pickup[6] else pickup.group(7, 8))
++        if ". " in gesture:
++            # game_instructions can copy the final release into the objective.
++            text = text.removesuffix(". " + gesture.rsplit(". ", 1)[1])
++    elif re.fullmatch(rf"(?:pick up and )?drag with {button},? (?:then|and) {release} to drop", gesture):
++        pass  # The goal must supply both endpoints.
+     else:
+         drag = re.fullmatch(
+-            rf"(?:(?:hold|use) {button} to |with {button},? )drag(?: and drop)? {obj}"
+-            rf"(?: {onto} {obj}(?: and {release}(?: there)?)?)?", gesture)
++            rf"(?:(?:(?:hold|use) {button} to |with {button},? )drag(?: and drop)?|"
++            rf"keep {button} down as you (?:drag|move)) {obj}"
++            rf"(?: (?:and {release} )?{onto} {obj}(?: and {release}(?: there)?)?"
++            rf"|,? (?:then|and) {release} at the destination)?", gesture)
+         if not drag:
+             return
+         source.append(drag.group(1, 2))
+         if drag[4]:
+             destination.append(drag.group(3, 4))
+-    def consequence(clause):
+-        """A complete gesture can stand alone. Check its goal for conflicting roles."""
+-        if not destination:
+-            return False
+-        first, second = source[-1], destination[-1]
+-        if not first[0] or not second[0] or first[0] == second[0]:
+-            return False
+-        # Feedback after a completed action describes the next screen. A
+-        # condition on the current action still has to be handled explicitly.
+-        clause, later = re.subn(rf"\bafter {outcome}\b,?", "", clause)
+-        if re.search(r"\b(?:if|unless|when|while|before|after|until|once|only|except|without|"
+-                     r"not|no|never|avoid|ignore|instead|swap|reverse|or|but|must|penalt\w*|"
+-                     r"forbid\w*|los[et]\w*|cost\w*|wrong|outside|away|via|through|wait|signal|"
+-                     r"buttons?|click|hold|press|release|drag|drop|place|move|send|deliver|put)\b"
+-                     r"|n['’]t\b", clause):
+-            return False
+-        colors = re.findall(COLOR_NAME, clause)
+-        mentions = re.findall(rf"{COLOR_NAME} ([a-z][a-z-]*)", clause)
+-        if len(colors) != len(mentions):
+-            return False
+-        if mentions:
+-            objects = [(c, singular(n)) for c, n in mentions]
+-            if objects != [first, second] and objects != [first]:
+-                return False
+-        if later and re.match(r"(?:find|look for|locate|watch for|check)\b", clause.strip()):
+-            return True
+-        return re.search(rf"\b(?:{CHANGE}|score|scoring|points?|deliveries|"
+-                         rf"reappear\w*|relocate\w*|respawn\w*|{places})\b", clause)
+-
++
++    # A scored placement is also directional, even with neither colour repeated.
++    # A location identifies the playing surface, never a third endpoint.
++    scene = r"(?: (?:on|in) the (?:screen|map|chart|board|field|playfield|canvas|grid|arena))?"
++    placement = (rf"{obj}(?: (?:placed|dropped|delivered|left|you (?:leave|drop|place)))?"
++                 rf" {onto} {obj}{scene} {reward}")
++    arrival = (rf"(?:each|every) time (?:the cent(?:er|re) of )?{obj} lands {onto} {obj},? "
++               rf"(?:you {reward}|a {fresh} (?:pickup and destination|pair) appears?)")
+     for clause in text.split(". "):
+         if effects(clause) or re.fullmatch(context, clause):
+             continue
+-        receiving = re.fullmatch(rf"{obj} (?:receives?|is the (?:target|destination) for) {obj}", clause)
++        receiving = re.fullmatch(rf"{obj} (?:receives?|is the (?:target|destination|drop zone) for) {obj}{scene}", clause)
+         if receiving:
+             destination.append(receiving.group(1, 2))
+             source.append(receiving.group(3, 4))
+@@ -8406,26 +8399,43 @@
+             if count[4]:
+                 destination.append(count.group(3, 4))
+             continue
+-        clause = re.sub(r"^(?:make as many deliveries as (?:you can|possible) by |"
+-                        r"score a point (?:every time|when) you )", "", clause)
++        scored = re.fullmatch(placement, clause) or re.fullmatch(arrival, clause)
++        if scored:
++            source.append(scored.group(1, 2))
++            destination.append(scored.group(3, 4))
++            continue
++        clause = re.sub(r"^(?:make as many deliveries as (?:you can|possible) by |score by |"
++                        r"(?:score|earn) a point (?:each time|every time|when) you )", "", clause)
+         move = re.fullmatch(
+             rf"(?:(?:drop|dropping|mov(?:e|ing)|deliver|plac(?:e|ing)|put|bring|drag|send|slide|carry|"
+-            rf"guide|transfer|take) {obj}|{obj} (?:belongs?|goes|must (?:go|land|end up))) {onto} {obj}"
+-            r"(?: to score(?: and get another delivery)?| again and again| as many times as (?:you can|possible))?", clause)
+-        if not move and consequence(clause):
+-            continue
++            rf"guide|transfer|take|return|transport|route|get|land) {obj}|"
++            rf"{obj} (?:belongs?|goes|must (?:go|land|end up|be (?:placed|delivered)))) {onto} {obj}{scene}"
++            rf"(?: to score(?: and get another delivery)?| to (?:earn|score) {VALUE}| for {VALUE}"
++            r"| again and again| as (?:many times|often) as (?:you can|possible))?", clause)
+         if not move:
+             return
+         source.append(move.group(1, 2) if move[2] else move.group(3, 4))
+         destination.append(move.group(5, 6))
+
+     def resolve(mentions):
+-        if any(not re.fullmatch(rf"(?:{noun})s?", name) and reserved_word(name, COLOR_NAME)
+-               for _, name in mentions):
+-            return
+-        colors = {color for color, name in mentions if color}
+-        names = {singular(name) for color, name in mentions if color or name != "target" or mentions is source}
+-        if len(colors) == len(names) == 1:
++        colors, names, modifiers = set(), set(), set()
++        for color, phrase in mentions:
++            if color:
++                colors.add(color)
++            elif mentions is destination and phrase == "target":
++                continue
++            modifier, _, head = phrase.rpartition(" ")
++            if not re.fullmatch(rf"(?:{noun})s?", head) and reserved_word(head, COLOR_NAME):
++                return
++            if modifier:
++                if (reserved_word(modifier, COLOR_NAME) or modifier in SHADES or modifier in TRACK_SHADES
++                        or re.fullmatch(rf"{noun}|black|white|gr[ae]y|other|alternate|locked|paused|forbidden|"
++                                        r"blocked|delayed|closed|outside|near|opposite|inactive", modifier)
++                        or RESTRICT.search(modifier) or OTHER_RULE.search(modifier) or PUNISH.search(modifier)):
++                    return
++                modifiers.add(modifier)
++            names.add(singular(head))
++        if len(colors) == len(names) == 1 and len(modifiers) <= 1:
+             return colors.pop(), names.pop()
+     src, dst = resolve(source), resolve(destination)
+     if src and dst and src[0] != dst[0]:
+@@ -8649,7 +8659,7 @@
+         if match and match[1] != target and not re.search(
+                 r"\b(?:if|unless|except|only|instead|never|not|when|before|after|until|or)\b", text):
+             return "left click to shoot", f"hit moving {target} targets. avoid {match[1]} targets."
+-    button = r"(?:the )?(?:left|primary) (?:mouse )?button"
++    button = r"(?:the )?(?:left|primary|main) (?:mouse )?button"
+     # The gesture can give both endpoints while the objective counts only the source.
+     noun = rf"(?:{NOUN}|tile|pad|box|bin|slot|block|piece|zone|ring|marker)"
+     transfer = re.fullmatch(
+@@ -8703,7 +8713,7 @@
+             text = text[:warning.start("pronoun")] + subjects[0]["noun"] + text[warning.end():]
+         if requested_color("left click to fire", text, COLOR_NAME):
+             return "left click to fire", text
+-    if re.search(r"\b(?:drag|hold|pick up|grab)\b", gesture):
++    if re.search(rf"\b(?:drag|hold|pick up|grab|keep {button})\b", gesture):
+         return delivery_roles(gesture, text, button, noun) or (controls, goal)
+     if re.search(r"\b(?:click|button)\b", gesture + " " + text):
+         return shot_roles(gesture, text) or (controls, goal)
+@@ -8797,6 +8807,7 @@
+     clause = re.sub(rf"\bput(s?) {IN_PLAY}\b", r"start\1", clause)
+     if runner:
+         clause = re.sub(rf"\b(?:get|send|set)(s?) {RUN_MOTION}\b", r"start\1", clause)
++        clause = re.sub(r"\b(start|begin|launch) ((?:the|your|a) )?route$", r"\1 \2course", clause)
+         clause = re.sub(r"\bto get moving$", "to start", clause)
+         clause = re.sub(r"\b(start|begin) running$", r"\1 the run", clause)
+     clause = re.sub(r"\bset off\b", "start", clause)
+@@ -8969,7 +8980,7 @@
+     motion = r"\b(?:jump\w*|hop\w*|leap\w*|hurdles?|(?:send|lift)s? you over|(?:each|every) obstacle)\b"
+     runner = re.search(motion, text) and (automatic_runner(text) or (
+         re.search(r"\b(?:runner|runs?|running|race|sprint)\b", text) and not direction_keys(controls)))
+-    if runner and re.search(r"\b(?:track|course|race|run|trail|game) (?:is |remains )?"
++    if runner and re.search(r"\b(?:track|course|route|race|run|trail|game) (?:is |remains )?"
+                             r"(?:closed|locked|unavailable|off limits)\b", text):
+         return None
+     flips = (re.search(r"\b(?:black|white) pieces?\b", text)
+@@ -9304,6 +9315,19 @@
+             and min(error(row[-1], word) for word in ("start", "begin", "play")) < .38)
+
+
++def prose_in_key_box(jpeg, size, box, guess):
++    """Require a distinct five-letter reading at native resolution."""
++    if np is None:
++        return False
++    from button_print import printed_label
++    with Image.open(BytesIO(jpeg)) as image:
++        left, top, right, bottom = (round(p * n / d) for p, n, d in zip(box, image.size * 2, size * 2))
++        patch = image.crop((left - 3, top - 3, right + 3, bottom + 3))
++        word = printed_label(patch.convert("L"))
++    return (word and len(word) == 5 and word.isalpha() and word not in ("space", "enter")
++            and sum(a != b for a, b in zip(word, guess.lower())) >= 2)
++
++
+ def key_prompt(jpeg, key, *, positions=False, verify_letters=False):
+     """Check the printed key, including captions above a sparse playfield."""
+     if key not in ("Space", "Enter"):
+@@ -9350,6 +9374,8 @@
+                     if not certain and not standalone and launch_caption(plane, boxes, (l, t, r, b)):
+                         certain = glyph_readings(patch, standalone=True) == (guess, True)
+                     if certain:
++                        if separate and prose_in_key_box(jpeg, gray.size, (l, t, r, b), guess):
++                            continue
+                         if guess != key:
+                             return False
+                         keys.append((l, t, r, b))
+@@ -9380,7 +9406,9 @@
+             alternatives = ("press", "start") if word == "Enter" else ("press", "speed", "stage")
+             margin = .03 if score < .33 else .06
+             if any(label_error(readings, label_shapes(other)[1]) < score + margin for other in alternatives):
+-                continue
++                # A second key caption can resemble a status word as a whole.
++                if not (word == key and separate and score < .30 and glyph_readings(patch) == (word, True)):
++                    continue
+             # A faint five-letter match may be a longer HUD word. If a
+             # thinner mask separates more letters, keep only a local veto.
+             if score >= .30:
+--- a/directed.py
++++ b/directed.py
+@@ -3,8 +3,8 @@
+ from math import ceil, dist
+ import re
+
+-from PIL import Image
+-from targeting import centers, color_regions, thumbnail
++from PIL import Image, ImageChops
++from targeting import color_regions, thumbnail
+
+
+ @lru_cache(maxsize=64)
+@@ -28,9 +28,10 @@
+             r"hold (?:down )?(?:the )?left (?:mouse )?button on (?P<src>" + item + r")"
+             r"(?:,| and) drag it (?:onto|into|to) (?P<dest>" + item + r")"
+             r",? (?:and |then )?release(?: it)?[.!]?", controls.strip().casefold())
+-        if hold and re.match(
++        if hold and re.fullmatch(
+                 r"(?:move|deliver|bring|drag|place|put) " + re.escape(hold["src"])
+-                + r" (?:onto|into|to|on) " + re.escape(hold["dest"]) + r"(?:[.!]|$)", goal.strip().casefold()):
++                + r" (?:onto|into|to|on) " + re.escape(hold["dest"])
++                + r"(?:[.!] score as many deliveries as (?:possible|you can))?[.!]?", goal.strip().casefold()):
+             return tuple(colors[:2])
+         return None
+     if len(colors) != 2 or colors[0] == colors[1]:
+@@ -40,7 +41,21 @@
+         r"(?:drag|move|place|pull) " + item + r" (?:onto|into|on|to|over) " + item
+         + r"|press and hold " + item + r",? (?:then )?release (?:over|on|in) " + item
+     )
+-    if any(re.fullmatch(instruction, " ".join(line.split())) for line in re.split(r"[.!?\n]", text)):
++    lines = [" ".join(line.split()) for line in re.split(r"[.!?\n]", text) if line.strip()]
++    direction = next((line for line in lines if re.fullmatch(instruction, line)), None)
++    if not direction:
++        return None
++    # The literal fallback must not discard a qualification or an uncoloured
++    # reversal in another sentence when the full gesture reader declined it.
++    source, target = (match[0].split()[-1] for match in re.finditer(color_pattern + r" [a-z][a-z-]*", direction))
++    button = r"(?:the )?(?:left|primary) (?:mouse )?button"
++    context = (rf"(?:(?:hold|keep|use) {button}(?: down)? (?:to|as you|while you) )?"
++               rf"drag(?: with {button}| (?:the )?{source})?"
++               rf"(?:,? (?:and |then )?(?:drop|release|let go)(?: it)?(?: to drop(?: it)?)?)?"
++               rf"|(?:left|primary)(?: mouse)?(?: button)? drag(?: and drop)?"
++               rf"|deliver as many (?:items|{source}s) as possible"
++               rf"|a drop outside the {target} misses")
++    if all(line == direction or re.fullmatch(context, line) for line in lines):
+         return tuple(colors)
+     return None
+
+@@ -89,17 +104,51 @@
+     return remaining
+
+
++def contrast_region(hsv, size, color, hue_mask, component_boxes, ordinary):
++    """Separate one bright piece from a noisy or oversized field of its hue."""
++    value = hsv.getchannel("V")
++    hue = hue_mask(hsv, color)
++    mask = ImageChops.darker(hue, value.point([0] * 70 + [255] * 186))
++    boxes = component_boxes(mask)
++    w, h = mask.size
++    if (ordinary or len(boxes) <= 16) and all((r - l) * (b - t) <= w * h * .08 for l, t, r, b in boxes):
++        return ordinary
++    core = ImageChops.darker(hue, value.point([0] * 160 + [255] * 96))
++    found = color_regions(hsv, size, color, lambda *_: core, component_boxes)
++    if found == []:
++        return ordinary
++    if not found or len(found) != 1:
++        return None
++    x, y, _ = found[0]
++    x, y = x * w / size[0], y * h / size[1]
++    # A separate, dim piece is still a competing destination.
++    for l, t, r, b in boxes:
++        if l <= x < r and t <= y < b:
++            continue
++        if min(r - l, b - t) >= h / 20 and .45 <= (r - l) / (b - t) <= 2.2:
++            if mask.crop((l, t, r, b)).histogram()[255] >= (r - l) * (b - t) * .42:
++                return None
++    if ordinary:
++        if dist(ordinary[0][:2], found[0][:2]) > ordinary[0][2] / 2:
++            return None
++        return ordinary
++    return found if found[0][2] >= size[1] / 10 else None
++
++
+ def locate(jpeg, size, colors, hue_mask, component_boxes):
++    hsv = thumbnail(jpeg, size)
++    if hsv is None:
++        return None
+     pair = []
+     for color in colors:
+-        found = centers(jpeg, size, color, hue_mask, component_boxes)
+-        if len(found) != 1:
+-            hsv = thumbnail(jpeg, size)
+-            if hsv is None:
++        found = color_regions(hsv, size, color, hue_mask, component_boxes)
++        if not found or len(found) != 1:
++            found = color_regions(hsv, size, color, hue_mask, lambda m: trim_borders(m, component_boxes))
++            if found and (len(found) != 1 or found[0][2] < size[1] / 10):
+                 return None
+-            found = color_regions(hsv, size, color, hue_mask, lambda m: trim_borders(m, component_boxes))
+-            if not found or len(found) != 1 or found[0][2] < size[1] / 10:
+-                return None
++        found = contrast_region(hsv, size, color, hue_mask, component_boxes, found)
++        if not found:
++            return None
+         x, y, diameter = found[0]
+         point = round(x), round(y)
+         if not (0 <= point[0] < size[0] and 0 <= point[1] < size[1]):
+--- a/minefield.py
++++ b/minefield.py
+@@ -114,6 +114,28 @@
+
+ def opening_grid(gray):
+     xs, ys = fences(gray, 1), fences(gray, 0)
++    if xs and ys:
++        return covered_grid(gray, xs, ys)
++    # A long header or side panel can dominate one contrast profile.
++    # Retry only the missing axis within the span of the visible edges.
++    if xs:
++        ys = fences(gray[:, xs[0]:xs[-1]], 0)
++    elif ys:
++        xs = fences(gray[ys[0]:ys[-1], :], 1)
++    else:
++        return None
++    grid = covered_grid(gray, xs, ys)
++    if grid is None:
++        return None
++    # Mixed pieces can have matching bevels. Check every projected face.
++    faces = []
++    for tile in grid.tiles(gray):
++        h, w = tile.shape
++        faces.append(np.median(tile[h//4:3*h//4, w//4:3*w//4]))
++    return grid if np.ptp(faces) < 24 else None
++
++
++def covered_grid(gray, xs, ys):
+     if not xs or not ys or abs(np.median(np.diff(xs))-np.median(np.diff(ys))) > 2:
+         return None
+     # On separated tiles each rising edge starts a cell, including the last.

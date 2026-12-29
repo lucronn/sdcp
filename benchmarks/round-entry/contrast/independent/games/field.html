@@ -1,0 +1,147 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Drift Patrol</title>
+<style>body {margin:0} canvas {display:block}</style>
+<canvas width="640" height="400"></canvas>
+<script>
+"use strict";
+const canvas = document.querySelector("canvas");
+const ctx = canvas.getContext("2d");
+const cols = 14, rows = 6, count = cols * rows;
+const left = 26, firstRow = 95, size = 42;
+const pattern = [2, 10, 15, 19, 22, 27, 34, 39, 43, 51, 59, 68, 74, 79];
+const mines = new Set(pattern);
+const open = new Set();
+const safeCount = count - mines.size;
+let started = false, released = false, score = 0;
+let round = 0, now = 0, resetAt = 0, hit = -1;
+
+function neighbors(index) {
+  const x = index % cols, y = Math.floor(index / cols);
+  const nearby = [];
+  for (let row = Math.max(0, y - 1); row <= Math.min(rows - 1, y + 1); row++) {
+    for (let col = Math.max(0, x - 1); col <= Math.min(cols - 1, x + 1); col++) {
+      const other = row * cols + col;
+      if (other !== index) nearby.push(other);
+    }
+  }
+  return nearby;
+}
+function clue(index) {
+  return neighbors(index).filter(pos => mines.has(pos)).length;
+}
+function reveal(index) {
+  if (open.has(index)) return;
+  if (!open.size && mines.has(index)) {
+    let substitute = (index + 37) % count;
+    while (mines.has(substitute)) substitute = (substitute + 1) % count;
+    mines.delete(index);
+    mines.add(substitute);
+  }
+  if (mines.has(index)) {
+    hit = index;
+    resetAt = now + 1600;
+    return;
+  }
+  const pending = [index];
+  while (pending.length) {
+    const pos = pending.pop();
+    if (open.has(pos)) continue;
+    open.add(pos);
+    if (!clue(pos)) pending.push(...neighbors(pos));
+  }
+  score = Math.min(8, score + 1);
+  if (open.size === safeCount) resetAt = now + 2000;
+}
+function refresh() {
+  round++;
+  open.clear();
+  mines.clear();
+  for (const pos of pattern) mines.add((pos + 23 * round) % count);
+  hit = -1;
+  resetAt = 0;
+}
+document.addEventListener("keydown", event => {
+  if (event.key === "Enter") started = true;
+});
+document.addEventListener("keyup", event => {
+  if (event.key === "Enter") released = started;
+});
+canvas.addEventListener("click", event => {
+  if (!released || resetAt || event.button !== 0) return;
+  const col = Math.floor((event.offsetX - left) / size);
+  const row = Math.floor((event.offsetY - firstRow) / size);
+  if (col >= 0 && col < cols && row >= 0 && row < rows) reveal(row * cols + col);
+});
+
+function rect(x, y, w, h, color) {
+  ctx.fillStyle = color;
+  ctx.fillRect(x, y, w, h);
+}
+function text(value, x, y, font, color, align = "left") {
+  ctx.textAlign = align;
+  ctx.font = font;
+  ctx.fillStyle = color;
+  ctx.fillText(value, x, y);
+}
+function circle(x, y, radius, color) {
+  ctx.beginPath();
+  ctx.arc(x, y, radius, 0, 2 * Math.PI);
+  ctx.fillStyle = color;
+  ctx.fill();
+}
+const night = "#10162e", mint = "#6af5d7", ice = "#e0f1ff", coral = "#ff7769";
+const colors = [ice, "#76d8ff", mint, "#ffb56b", "#d9acff", coral];
+function panel(i) {
+  const x = left + (i % cols) * size, y = firstRow + Math.floor(i / cols) * size;
+  if (open.has(i)) {
+    rect(x + 1, y + 1, 40, 40, "#202f50");
+    const number = clue(i);
+    if (number) text(number, x + 21, y + 29, "bold 24px monospace", colors[number] || ice, "center");
+  } else if (resetAt && mines.has(i)) {
+    rect(x + 1, y + 1, 40, 40, i === hit ? coral : "#913c5e");
+    rect(x + 19, y + 7, 4, 28, night);
+    rect(x + 7, y + 19, 28, 4, night);
+    circle(x + 21, y + 21, 10, night);
+    circle(x + 18, y + 18, 3, ice);
+  } else {
+    rect(x + 1, y + 1, 40, 40, "#344e88");
+    rect(x + 1, y + 1, 40, 36, "#577bb9");
+    rect(x + 2, y + 1, 38, 2, "#88ace7");
+    circle(x + 21, y + 19, 3, "#3c609e");
+  }
+}
+function draw(time) {
+  now = time;
+  if (resetAt && now >= resetAt) refresh();
+  rect(0, 32, 640, 368, night);
+  for (let i = 0; i < 56; i++) {
+    const x = (i * 137) % 640;
+    const y = 33 + (i * 47) % 312;
+    rect(x, y, 2, 2, "#637294");
+  }
+  circle(47, 64, 16, mint);
+  circle(41, 60, 4, "#40b4b4");
+  circle(49, 72, 3, "#40b4b4");
+  ctx.beginPath();
+  ctx.ellipse(47, 64, 25, 6, -0.42, 0, Math.PI * 2);
+  ctx.strokeStyle = ice;
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  text("DRIFT PATROL", 84, 74, "bold 27px sans-serif", ice);
+  text(mines.size + " MINES", 450, 70, "bold 16px monospace", coral, "right");
+  text(open.size + "/" + safeCount + " SAFE", 612, 70, "bold 16px monospace", mint, "right");
+  for (let i = 0; i < count; i++) panel(i);
+  let status = "Press Enter to start";
+  if (started) status = "Left-click to reveal";
+  if (resetAt) status = hit < 0 ? "Sector clear!" : "Mine hit!";
+  rect(26, 357, 217, 34, hit < 0 ? mint : coral);
+  text(status, 134, 380, "bold 17px sans-serif", night, "center");
+  text("Each number counts all adjacent mines.", 612, 380, "16px sans-serif", ice, "right");
+  rect(0, 0, 640, 32, "#161616");
+  rect(16, 8, 16, 16, started ? "#fafafa" : "#454545");
+  for (let i = 0; i < 8; i++) rect(200 + 32 * i, 8, 16, 16, i < score ? "#fafafa" : "#454545");
+  requestAnimationFrame(draw);
+}
+draw(0);
+</script>
