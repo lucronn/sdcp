@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Garden Four</title>
+<style>
+  body { margin: 0; background: #ffefce; }
+  canvas { display: block; }
+</style>
+<canvas width="640" height="400"></canvas>
+<script>
+"use strict";
+const canvas = document.querySelector("canvas");
+const ctx = canvas.getContext("2d");
+const ink = "#143d39";
+const green = "#267566";
+const coral = "#e84737";
+const yellow = "#ffcf39";
+const paper = "#ffefce";
+const pitch = 46;
+const left = 159;
+const topEdge = 94;
+let playing = false;
+let now = 0;
+let placements = 0;
+let board, turn, falling, due, result, line;
+
+function newBoard() {
+  board = Array.from({length: 7}, () => []);
+  turn = 1;
+  falling = null;
+  result = "";
+  line = [];
+}
+function label(words, x, y, size, color = ink, family = "sans-serif") {
+  ctx.textAlign = "center";
+  ctx.fillStyle = color;
+  ctx.font = "bold " + size + "px " + family;
+  ctx.fillText(words, x, y);
+}
+function disk(x, y, r, color) {
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.arc(x, y, r, 0, 2 * Math.PI);
+  ctx.fill();
+}
+function panel(x, y, w, h, r, color) {
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.roundRect(x, y, w, h, r);
+  ctx.fill();
+}
+function flower(x, y, color) {
+  for (let i = 0; i < 8; i++) {
+    const a = i * Math.PI / 4;
+    disk(x + Math.sin(a) * 17, y + Math.cos(a) * 17, 10, color);
+  }
+  disk(x, y, 11, ink);
+  disk(x, y, 7, paper);
+}
+function disc(x, y, player) {
+  const color = player === 1 ? coral : yellow;
+  disk(x, y, 19, player === 1 ? "#a82b1b" : "#b77419");
+  disk(x, y - 1, 18, color);
+  disk(x, y - 1, 13, player === 1 ? "#c73826" : "#ec9e1a");
+  disk(x, y, 11, color);
+}
+function startCard() {
+  panel(47, 63, 546, 303, 36, green);
+  panel(51, 61, 538, 298, 32, "#fff9e9");
+  flower(105, 124, coral);
+  flower(535, 124, yellow);
+  label("Garden Four", 320, 136, 52, ink, "Georgia, serif");
+  label("Line up four discs in any direction.", 320, 180, 20);
+  label("7 × 6 board    •    Computer rival    •    You first", 320, 214, 16, green);
+  panel(211, 244, 218, 62, 15, ink);
+  panel(211, 239, 218, 61, 15, yellow);
+  label("Press Enter", 320, 278, 26);
+  label("Start with default options", 320, 333, 15, green);
+}
+
+function winningLine(col, row, side) {
+  for (const [dx, dy] of [[1,0], [0,1], [1,1], [1,-1]]) {
+    const run = [[col, row]];
+    for (const direction of [-1, 1]) {
+      let x = col + direction * dx;
+      let y = row + direction * dy;
+      while (board[x]?.[y] === side) {
+        run.push([x, y]);
+        x += direction * dx;
+        y += direction * dy;
+      }
+    }
+    if (run.length >= 4) return run;
+  }
+  return [];
+}
+function opponent() {
+  const legal = [3, 2, 4, 1, 5, 0, 6].filter(col => board[col].length < 6);
+  for (const side of [2, 1]) {
+    for (const col of legal) {
+      if (winningLine(col, board[col].length, side).length) return col;
+    }
+  }
+  return legal[0];
+}
+function columnX(col) {
+  return left + (col + 0.5) * pitch;
+}
+function rowY(row) {
+  return topEdge + (5.5 - row) * pitch;
+}
+function drop(col) {
+  const row = board[col].length;
+  falling = {col, row, start: now, length: 160 + 32 * (5 - row)};
+}
+function advance() {
+  if (result) {
+    if (now >= due) newBoard();
+    return;
+  }
+  if (!falling && turn === 2 && now >= due) drop(opponent());
+  if (!falling || now < falling.start + falling.length) return;
+  const {col, row} = falling;
+  falling = null;
+  board[col].push(turn);
+  if (turn === 1) placements++;
+  line = winningLine(col, row, turn);
+  if (line.length) result = turn === 1 ? "You win!" : "Computer wins";
+  else if (board.every(stack => stack.length === 6)) result = "Draw";
+  if (result) {
+    due = now + 2400;
+  } else {
+    turn = 3 - turn;
+    due = now + 450;
+  }
+}
+function match() {
+  const message = turn === 2 ? "Computer’s turn" : falling ? "Dropping…" : "Click a column";
+  label(result || message, 320, 68, 24, ink, "Georgia, serif");
+  flower(74, 143, coral);
+  flower(566, 143, yellow);
+  label("You", 74, 202, 20);
+  label("Computer", 566, 202, 19);
+  disc(74, 245, 1);
+  disc(566, 245, 2);
+  panel(left - 9, topEdge - 7, 340, 298, 18, ink);
+  panel(left - 9, topEdge - 11, 340, 294, 18, green);
+  for (let col = 0; col < 7; col++) {
+    for (let row = 0; row < 6; row++) {
+      const x = columnX(col);
+      const y = rowY(row);
+      disk(x, y, 20, ink);
+      disk(x, y + 1, 18, paper);
+      if (board[col][row]) disc(x, y, board[col][row]);
+    }
+  }
+  for (const [col, row] of line) disk(columnX(col), rowY(row), 6, ink);
+  if (falling) {
+    const progress = (now - falling.start) / falling.length;
+    const y = rowY(5) + (rowY(falling.row) - rowY(5)) * progress ** 2;
+    disc(columnX(falling.col), y, turn);
+  }
+}
+document.addEventListener("keydown", event => {
+  if (event.key === "Enter" && !event.repeat && !playing) {
+    playing = true;
+    newBoard();
+  }
+});
+canvas.addEventListener("click", event => {
+  if (event.button !== 0 || !playing || falling || result || turn !== 1) return;
+  if (event.offsetY < topEdge - 11 || event.offsetY >= topEdge + 283) return;
+  const col = Math.floor((event.offsetX - left) / pitch);
+  if (board[col]?.length < 6) drop(col);
+});
+function draw(time) {
+  now = time;
+  ctx.fillStyle = paper;
+  ctx.fillRect(0, 32, 640, 368);
+  if (playing) {
+    advance();
+    match();
+  } else {
+    startCard();
+  }
+  ctx.fillStyle = ink;
+  ctx.fillRect(0, 0, 640, 32);
+  ctx.fillStyle = playing ? "#fafafa" : "#454545";
+  ctx.fillRect(16, 8, 16, 16);
+  for (let i = 0; i < 8; i++) {
+    ctx.fillStyle = placements > i ? "#fafafa" : "#454545";
+    ctx.fillRect(200 + 32 * i, 8, 16, 16);
+  }
+  requestAnimationFrame(draw);
+}
+draw(0);
+</script>
+</html>

@@ -1,0 +1,141 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Parcel Dot</title>
+<style>
+  body { margin: 0; background: #163f39; }
+  canvas { display: block; }
+</style>
+<canvas width="640" height="400"></canvas>
+<script>
+"use strict";
+const board = document.querySelector("canvas");
+const c = board.getContext("2d");
+const ink = "#163f39";
+const paper = "#faf4dd";
+const radius = 26;
+const half = 43;
+const routes = [
+  [146,230,464,205], [518,296,218,166], [134,144,356,300],
+  [306,282,528,182], [434,164,106,292], [252,182,496,304],
+  [124,272,398,144], [522,222,202,254], [302,316,106,154]
+];
+let points = 0;
+let active = false;
+let ready = false;
+let grip = null;
+let time = 0;
+let receipt = null;
+let [x, y, dockX, dockY] = routes[0];
+
+function inside() {
+  return Math.abs(x-dockX) <= half && Math.abs(y-dockY) <= half;
+}
+
+document.addEventListener("keydown", event => {
+  if (event.code !== "Space" && event.key !== " ") return;
+  event.preventDefault();
+  if (!event.repeat && !active) active = true;
+});
+document.addEventListener("keyup", event => {
+  if (active && (event.code === "Space" || event.key === " ")) ready = true;
+});
+board.addEventListener("mousedown", event => {
+  if (!ready || event.button !== 0 || grip) return;
+  const dx = x - event.clientX;
+  const dy = y - event.clientY;
+  if (Math.hypot(dx,dy) <= radius) grip = {dx, dy};
+});
+function move(event) {
+  if (!grip) return;
+  x = Math.min(640-radius,Math.max(radius,event.clientX+grip.dx));
+  y = Math.min(400-radius,Math.max(90+radius,event.clientY+grip.dy));
+}
+board.addEventListener("mousemove",move);
+document.addEventListener("mouseup", event => {
+  if (!grip || event.button !== 0) return;
+  move(event);
+  grip = null;
+  if (inside()) {
+    receipt = {x:dockX, y:dockY, at:time};
+    points++;
+  }
+  [x, y, dockX, dockY] = routes[points % routes.length];
+});
+
+function box(x,y,w,h,color) {
+  c.fillStyle = color;
+  c.fillRect(x,y,w,h);
+}
+function dot(x,y,r,color) {
+  c.beginPath();
+  c.arc(x,y,r,0,Math.PI*2);
+  c.fillStyle = color;
+  c.fill();
+}
+function text(words,x,y,size,color,align="left") {
+  c.textAlign = align;
+  c.fillStyle = color;
+  c.font = "bold "+size+"px sans-serif";
+  c.fillText(words,x,y);
+}
+function table() {
+  box(0,32,640,368,paper);
+  for (let row=104;row<400;row+=20) {
+    for (let col=20;col<640;col+=20) box(col-1,row-1,2,2,"#d0d4ba");
+  }
+  box(0,32,640,56,ink);
+  for (let i=0; i<3; ++i) box(23+9*i,48,5,24,"#a8e3ab");
+  text("Parcel Dot",63,69,26,paper);
+  text(active ? "Delivered  "+points : "Sorting desk",614,67,17,"#a8e3ab","right");
+}
+function pieces() {
+  if (receipt && time-receipt.at < 0.55) {
+    const age = (time-receipt.at)/0.55;
+    c.globalAlpha = 1-age;
+    dot(receipt.x,receipt.y-age*26,24,"#1c8d69");
+    text("+1",receipt.x,receipt.y+7-age*26,19,"white","center");
+    c.globalAlpha = 1;
+  }
+  box(dockX-half+3,dockY-half+5,86,86,"#c2c9bd");
+  box(dockX-half,dockY-half,86,86,"#1758dc");
+  c.strokeStyle = inside() ? "#ffffff" : "#86bdff";
+  c.lineWidth = 3;
+  c.setLineDash([6,5]);
+  c.strokeRect(dockX-35,dockY-35,70,70);
+  c.setLineDash([]);
+  box(dockX-10,dockY-2,20,4,"#c1e3ff");
+  box(dockX-2,dockY-10,4,20,"#c1e3ff");
+  dot(x+3,y+(grip ? 11 : 5),radius,"#05251933");
+  dot(x,y,radius,"#bd1c2c");
+  dot(x,y-2,radius-2,"#ef3136");
+  dot(x-8,y-11,6,"#ffaaa1");
+}
+function waiting() {
+  box(100,137,452,190,"#c6d1ba");
+  box(94,130,452,190,ink);
+  box(97,133,446,184,"#fffdf2");
+  dot(238,176,17,"#ef3136");
+  box(385,156,40,40,"#1758dc");
+  box(275,174,82,4,ink);
+  c.beginPath();
+  c.moveTo(347,165);
+  c.lineTo(364,176);
+  c.lineTo(347,187);
+  c.fillStyle = ink;
+  c.fill();
+  text("Drag the red ball to the blue square",320,231,21,ink,"center");
+  box(206,253,228,45,"#a8e3ab");
+  text("Space to begin",320,283,22,ink,"center");
+}
+function frame(ms) {
+  time = ms / 1000;
+  table();
+  if (active) pieces();
+  else waiting();
+  box(0,0,640,32,"#122824");
+  box(16,8,16,16,active ? "#fafafa" : "#454545");
+  for (let i=0; i<8; ++i) box(200+32*i,8,16,16,i<points ? "#fafafa" : "#454545");
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>

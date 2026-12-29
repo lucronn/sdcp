@@ -1,0 +1,170 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Blast Basin</title>
+<style>body {margin:0} canvas {display:block}</style>
+<canvas width="640" height="400"></canvas>
+<script>
+"use strict";
+const canvas = document.querySelector("canvas");
+const ctx = canvas.getContext("2d");
+const ink = "#102a3c", yellow = "#ffcc41", paper = "#eff5ea";
+const cols = 12, rows = 9, count = cols * rows;
+const layout = [3, 8, 13, 18, 23, 27, 33, 37, 41, 52, 57, 60, 66, 70, 75, 80, 90, 97, 106];
+let mines = new Set(layout);
+const opened = new Set();
+let started = false, ready = false, points = 0, result = "";
+function neighbors(cell) {
+    const row = Math.floor(cell / cols), col = cell % cols;
+    const adjacent = [];
+    for (let y = Math.max(0, row - 1); y <= Math.min(rows - 1, row + 1); y++) {
+        for (let x = Math.max(0, col - 1); x <= Math.min(cols - 1, col + 1); x++) {
+            if (y * cols + x !== cell) adjacent.push(y * cols + x);
+        }
+    }
+    return adjacent;
+}
+function clue(cell) {
+    return neighbors(cell).filter(i => mines.has(i)).length;
+}
+function uncover(cell) {
+    if (opened.has(cell)) return;
+    if (!opened.size && mines.has(cell)) {
+        let reserve = count - 1;
+        while (mines.has(reserve)) reserve--;
+        mines.delete(cell);
+        mines.add(reserve);
+    }
+    if (mines.has(cell)) {
+        result = "Blast!";
+        return;
+    }
+    const pending = [cell];
+    while (pending.length) {
+        const next = pending.pop();
+        if (opened.has(next)) continue;
+        opened.add(next);
+        if (clue(next) === 0) pending.push(...neighbors(next));
+    }
+    points = Math.min(points + 1, 8);
+    if (opened.size === count - mines.size) result = "Cleared!";
+}
+document.addEventListener("keydown", event => {
+    if (!event.repeat && event.code === "Enter") started = true;
+});
+document.addEventListener("keyup", event => {
+    if (started && event.code === "Enter") ready = true;
+});
+canvas.addEventListener("click", event => {
+    if (event.button !== 0 || !ready) return;
+    const x = event.offsetX, y = event.offsetY;
+    if (result) {
+        if (x >= 16 && x < 168 && y >= 326 && y < 374) {
+            opened.clear();
+            mines = new Set(layout);
+            result = "";
+        }
+        return;
+    }
+    const col = Math.floor((x - 192) / 36), row = Math.floor((y - 54) / 36);
+    if (col >= 0 && col < cols && row >= 0 && row < rows) uncover(row * cols + col);
+});
+
+function box(x, y, w, h, color) {
+    ctx.fillStyle = color;
+    ctx.fillRect(x, y, w, h);
+}
+function label(value, x, y, size, color = ink) {
+    ctx.fillStyle = color;
+    ctx.font = "bold " + size + "px monospace";
+    ctx.fillText(value, x, y);
+}
+function mine(x, y, color) {
+    ctx.save();
+    ctx.translate(x, y);
+    for (let i = 0; i < 4; i++) {
+        ctx.rotate(Math.PI / 4);
+        box(-1.5, -14, 3, 28, color);
+    }
+    ctx.beginPath();
+    ctx.arc(0, 0, 9, 0, Math.PI * 2);
+    ctx.fill();
+    box(-5, -5, 4, 4, paper);
+    ctx.restore();
+}
+function survey() {
+    box(192, 54, 432, 324, "#14394e");
+    for (let x = 210; x < 624; x += 36) {
+        for (let y = 72; y < 378; y += 36) box(x, y, 2, 2, "#7dbec4");
+    }
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(192, 54, 432, 324);
+    ctx.clip();
+    ctx.strokeStyle = "#48949b";
+    for (let level = 1; level < 20; level++) {
+        ctx.beginPath();
+        for (let i = 0; i <= 240; i++) {
+            const a = i * Math.PI / 120;
+            const r = 15 * level * (1 + .19 * Math.cos(3 * a) + .1 * Math.sin(5 * a));
+            ctx.lineTo(395 + r * Math.cos(a), 220 + .82 * r * Math.sin(a));
+        }
+        ctx.closePath();
+        ctx.stroke();
+    }
+    ctx.restore();
+    for (const [x, y] of [[252, 307], [535, 104], [574, 291], [311, 115]]) mine(x, y, yellow);
+    box(268, 185, 280, 62, ink);
+    box(264, 180, 280, 62, yellow);
+    label("Enter to start", 286, 220, 28);
+}
+function grid() {
+    const colors = ["", "#0852aa", "#09714c", "#c43526", "#68278d", "#8f4304", "#075c6e", ink, ink];
+    for (let cell = 0; cell < count; cell++) {
+        const x = 192 + (cell % cols) * 36, y = 54 + Math.floor(cell / cols) * 36;
+        if (result && mines.has(cell)) {
+            box(x, y, 35, 35, result === "Blast!" ? "#ff795c" : yellow);
+            mine(x + 17, y + 17, ink);
+        } else if (opened.has(cell)) {
+            box(x, y, 35, 35, paper);
+            const n = clue(cell);
+            if (n) label(n, x + 10, y + 26, 24, colors[n]);
+        } else {
+            box(x, y, 35, 35, "#224e64");
+            box(x, y, 34, 31, "#86d8d1");
+            box(x + 2, y + 2, 32, 29, "#3e8e9e");
+            box(x + 15, y + 14, 4, 4, "#287181");
+        }
+    }
+}
+function frame() {
+    box(0, 32, 640, 368, ink);
+    box(0, 32, 180, 368, yellow);
+    for (let x = 0; x < 180; x += 20) {
+        for (let y = 0; y < 9; y++) box(x + 9 - y, 42 + y, 10, 1, ink);
+    }
+    label("BLAST", 16, 102, 44);
+    label("BASIN", 16, 142, 44);
+    box(16, 163, 148, 3, ink);
+    mine(32, 197, ink);
+    label(mines.size + " MINES", 57, 204, 19);
+    label("SAFE GROUND", 16, 254, 17);
+    label(opened.size + " / " + (count - mines.size), 16, 289, 29);
+    if (!started) survey();
+    else {
+        grid();
+        if (result) {
+            label(result, 16, 317, 21);
+            box(16, 326, 152, 48, ink);
+            label("Try again", 34, 357, 21, paper);
+        } else {
+            label("Left click", 16, 344, 19);
+            label("to uncover", 16, 366, 19);
+        }
+    }
+    box(0, 0, 640, 32, "#102331");
+    box(16, 8, 16, 16, started ? "#fafafa" : "#454545");
+    for (let i = 0; i < 8; i++) box(200 + 32 * i, 8, 16, 16, i < points ? "#fafafa" : "#454545");
+    requestAnimationFrame(frame);
+}
+frame();
+</script>

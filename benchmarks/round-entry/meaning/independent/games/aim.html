@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Orbital Patrol</title>
+<style>
+  body { margin: 0; background: #0b182a; }
+  canvas { display: block; cursor: crosshair; }
+</style>
+<canvas width="640" height="400"></canvas>
+<script>
+"use strict";
+const canvas = document.querySelector("canvas");
+const ctx = canvas.getContext("2d");
+const cream = "#fff4df";
+const blue = "#142942";
+const amber = "#ffbf66";
+let launched = false;
+let now = 0;
+let epoch = 0;
+let hits = 0;
+let streak = 0;
+let flash = null;
+
+function disk(x, y, radius, color) {
+  ctx.beginPath();
+  ctx.arc(x, y, radius, 0, 2 * Math.PI);
+  ctx.fillStyle = color;
+  ctx.fill();
+}
+function ring(x, y, radius, color, width = 1) {
+  ctx.beginPath();
+  ctx.arc(x, y, radius, 0, 2 * Math.PI);
+  ctx.strokeStyle = color;
+  ctx.lineWidth = width;
+  ctx.stroke();
+}
+function label(text, x, y, size, color = cream, align = "center") {
+  ctx.fillStyle = color;
+  ctx.textAlign = align;
+  ctx.font = "bold " + size + "px sans-serif";
+  ctx.fillText(text, x, y);
+}
+
+const triangle = new Path2D();
+triangle.moveTo(304, 226);
+triangle.lineTo(348, 252);
+triangle.lineTo(304, 278);
+triangle.closePath();
+function sky() {
+  ctx.fillStyle = "#0b182a";
+  ctx.fillRect(0, 32, 640, 368);
+  for (let i = 1; i <= 140; i++) {
+    disk((i * 317) % 640, 34 + (i * i * 89) % 365, i % 4 === 0 ? 1.4 : 0.7, "#779bad");
+  }
+}
+function welcome() {
+  for (let i = 0; i < 4; i++) {
+    ring(320, 214, 167 + i * 28, "#29435e");
+  }
+  disk(320, 214, 163, "#f4ca88");
+  disk(320, 214, 157, "#f4af63");
+  ctx.fillStyle = blue;
+  ctx.fillRect(0, 118, 640, 71);
+  label("O R B I T A L   P A T R O L", 320, 162, 29);
+  label("CLICK TO LAUNCH", 320, 211, 14, blue);
+  ctx.fillStyle = "#0b182a";
+  ctx.beginPath();
+  ctx.roundRect(265, 218, 110, 68, 20);
+  ctx.fill();
+  ctx.fillStyle = "white";
+  ctx.fill(triangle);
+  label("Shoot red targets", 320, 316, 18, blue);
+  label("Spare the green ones", 320, 340, 15, blue);
+  target(97, 252, true);
+  target(543, 252, false);
+}
+function target(x, y, red) {
+  const paint = red ? "#ff404e" : "#31d783";
+  ring(x, y, 30, red ? "#af404d" : "#208f6f", 1.5);
+  disk(x, y, 25, paint);
+  if (red) {
+    ring(x, y, 15, "#ffe2cb", 3);
+    disk(x, y, 5, "#ffe2cb");
+  } else {
+    ctx.fillStyle = "#09463f";
+    ctx.fillRect(x - 11, y - 3, 22, 6);
+    ctx.fillRect(x - 3, y - 11, 6, 22);
+  }
+}
+const objects = [
+  {x: 116, y: 154, red: true, phase: 0},
+  {x: 320, y: 154, red: false, phase: 2},
+  {x: 524, y: 154, red: true, phase: 4},
+  {x: 116, y: 303, red: false, phase: 3},
+  {x: 320, y: 303, red: true, phase: 1},
+  {x: 524, y: 303, red: false, phase: 5}
+];
+function position(body) {
+  const angle = body.phase + (now - epoch) / 1100;
+  return [body.x + 64 * Math.sin(angle), body.y + 35 * Math.sin(1.7 * angle)];
+}
+function patrol() {
+  ctx.fillStyle = blue;
+  ctx.fillRect(0, 32, 640, 41);
+  label("ORBITAL PATROL", 20, 59, 17, amber, "left");
+  label("Hits  " + hits + "      Streak  " + streak, 620, 59, 17, cream, "right");
+  for (const body of objects) {
+    if (body.respawn > now) continue;
+    const [x, y] = position(body);
+    target(x, y, body.red);
+  }
+  if (flash && now - flash.time < 300) {
+    ring(flash.x, flash.y, 10 + (now - flash.time) / 9, flash.color, 2);
+  }
+  label("Click red targets   /   Green breaks your streak", 320, 387, 15, "#b1cddd");
+}
+canvas.addEventListener("click", event => {
+  if (event.button !== 0) return;
+  const x = event.offsetX;
+  const y = event.offsetY;
+  if (!launched) {
+    if (ctx.isPointInPath(triangle, x, y)) {
+      launched = true;
+      epoch = now;
+    }
+    return;
+  }
+  for (const body of objects) {
+    if (body.respawn > now) continue;
+    const [cx, cy] = position(body);
+    if (Math.hypot(x - cx, y - cy) > 25) continue;
+    if (body.red) {
+      hits++;
+      streak++;
+    } else {
+      streak = 0;
+    }
+    body.respawn = now + 750;
+    body.phase += Math.PI;
+    flash = {x, y, time: now, color: body.red ? amber : "#31d783"};
+    return;
+  }
+  streak = 0;
+  flash = {x, y, time: now, color: "#8fa3bf"};
+});
+function draw(time) {
+  now = time;
+  sky();
+  if (launched) patrol();
+  else welcome();
+  ctx.fillStyle = "#0a1120";
+  ctx.fillRect(0, 0, 640, 32);
+  ctx.fillStyle = launched ? "#fafafa" : "#454545";
+  ctx.fillRect(16, 8, 16, 16);
+  for (let i = 0; i < 8; i++) {
+    ctx.fillStyle = hits > i ? "#fafafa" : "#454545";
+    ctx.fillRect(200 + 32 * i, 8, 16, 16);
+  }
+  requestAnimationFrame(draw);
+}
+draw(0);
+</script>
+</html>

@@ -2,6 +2,18 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Is that board ready to play?
+
+SDCP kept clicking a perfectly good board while the game waited for Enter. I taught it to check the sign first, press the key and wait for the game to respond.
+
+I froze the code and tried six new games. **Two wins, four ties, no losses** against my Kaggle entry. Same result against the newer reference. In Garden Four, SDCP placed six discs. The other two players spent 30 seconds admiring the garden.
+
+It scored in three games, enough to pass the play test. It understood 16 of 24 new ways to say “start.” I need 18. Apparently that part of the English language is quite large.
+
+[Six first attempts](media/practice-demos/board-previews/fresh.mp4) · [Rematches](media/practice-demos/board-previews/rematch.mp4)
+
+[Results and replay instructions](benchmarks/round-entry/meaning/README.md) · [Scores](benchmarks/round-entry/meaning/fresh/results.json) · [Rematch scores](benchmarks/round-entry/meaning/rematch/results.json) · [71 hits, zero misses](benchmarks/round-entry/meaning/rematch/aim-596.jpg) · [Thresholds](benchmarks/round-entry/meaning/summary.json) · [Issue #398](https://github.com/lucronn/sdcp/issues/398)
+
 ## I taught it to read five letters
 
 SDCP used to read “Press Space” and think it had a choice of two keys. I changed it to read one letter at a time. On six extra fonts it went from **43 to 192 correct answers out of 240**. It read “Timer” as “Enter” twice. Both times in Futura.

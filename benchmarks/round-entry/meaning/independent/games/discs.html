@@ -1,0 +1,171 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Pine &amp; Ink</title>
+<style>body {margin:0} canvas {display:block}</style>
+<canvas width="640" height="400"></canvas>
+<script>
+"use strict";
+const canvas = document.querySelector("canvas");
+const ctx = canvas.getContext("2d");
+const board = Array(64).fill(0);
+const black = 1, white = -1;
+board[27] = board[36] = white;
+board[28] = board[35] = black;
+let started = false, ready = false, turn = 0, score = 0;
+let replyAt = null, last = -1;
+
+function captures(index, side) {
+    if (board[index]) return [];
+    const flips = [];
+    for (let dy = -1; dy <= 1; dy++) {
+        for (let dx = -1; dx <= 1; dx++) {
+            if (!dx && !dy) continue;
+            const line = [];
+            let x = index % 8 + dx, y = Math.floor(index / 8) + dy;
+            while (x >= 0 && x < 8 && y >= 0 && y < 8) {
+                const next = 8 * y + x;
+                if (board[next] !== -side) {
+                    if (board[next] === side) flips.push(...line);
+                    break;
+                }
+                line.push(next);
+                x += dx;
+                y += dy;
+            }
+        }
+    }
+    return flips;
+}
+
+function legal(side) {
+    return board.map((_, index) => index).filter(index => captures(index, side).length);
+}
+
+function put(index) {
+    const flips = captures(index, turn);
+    if (!flips.length) return;
+    if (turn === black) score = Math.min(8, score + 1);
+    for (const cell of [index, ...flips]) board[cell] = turn;
+    last = index;
+    if (legal(-turn).length) turn = -turn;
+    else if (!legal(turn).length) turn = 0;
+    replyAt = null;
+}
+
+document.addEventListener("keydown", event => {
+    if (!started && !event.repeat && event.code === "Space") {
+        started = true;
+        turn = black;
+    }
+});
+document.addEventListener("keyup", event => {
+    if (started && event.code === "Space") ready = true;
+});
+canvas.addEventListener("click", event => {
+    if (!ready || turn !== black || event.button !== 0) return;
+    const x = Math.floor((event.offsetX - 24) / 40);
+    const y = Math.floor((event.offsetY - 56) / 40);
+    if (x >= 0 && x < 8 && y >= 0 && y < 8) put(y * 8 + x);
+});
+
+function box(x, y, w, h, color) {
+    ctx.fillStyle = color;
+    ctx.fillRect(x, y, w, h);
+}
+function circle(x, y, r, color) {
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fillStyle = color;
+    ctx.fill();
+}
+function label(value, x, y, font, color) {
+    ctx.font = font;
+    ctx.fillStyle = color;
+    ctx.fillText(value, x, y);
+}
+function disc(x, y, side) {
+    circle(x, y + 2, 16, "#133b35");
+    circle(x, y, 16, side === black ? "#0f1b1d" : "#f8f1da");
+    circle(x - 4, y - 5, 6, side === black ? "#223234" : "#fffdf4");
+}
+function landscape() {
+    box(24, 56, 320, 320, "#f4e8c8");
+    circle(220, 154, 67, "#e76d49");
+    for (let layer = 0; layer < 3; layer++) {
+        const ink = ["#a3bf9d", "#538c78", "#246257"][layer];
+        for (let i = 0; i < 320; i++) {
+            const top = 194 + 37 * layer + 38 * Math.sin(i / 64 + layer * 2)
+                + 9 * Math.sin(i / 18 + layer) + 2 * Math.sin(i / 3);
+            box(24 + i, Math.floor(top), 1, 376 - Math.floor(top), ink);
+        }
+    }
+    for (const [x, y] of [[64, 310], [102, 337], [297, 325]]) {
+        box(x - 2, y - 85, 4, 376 - y + 85, "#103f38");
+        for (let tier = 0; tier < 5; tier++) {
+            const size = 16 + 6 * tier;
+            const base = y - 56 + 18 * tier;
+            ctx.beginPath();
+            ctx.moveTo(x, base - 39);
+            ctx.lineTo(x - size, base + 7);
+            ctx.lineTo(x + size, base + 7);
+            ctx.fill();
+        }
+    }
+}
+function judge() {
+    box(0, 0, 640, 32, "#142825");
+    box(16, 8, 16, 16, started ? "#fafafa" : "#454545");
+    for (let i = 0; i < 8; i++) box(200 + 32 * i, 8, 16, 16, i < score ? "#fafafa" : "#454545");
+}
+function paint(now) {
+    if (turn === white) {
+        if (replyAt === null) replyAt = now + 440;
+        if (now >= replyAt) {
+            const moves = legal(white);
+            moves.sort((a, b) => captures(b, white).length - captures(a, white).length);
+            put(moves[0]);
+        }
+    }
+    const cream = "#f6ebcd", mint = "#9dd6bc", dark = "#132f2c";
+    box(0, 32, 640, 368, dark);
+    box(20, 52, 328, 328, "#b59964");
+    box(22, 54, 324, 324, "#153a34");
+    if (!started) landscape();
+    else {
+        const hints = turn === black ? legal(black) : [];
+        board.forEach((side, i) => {
+            const x = 24 + i % 8 * 40, y = 56 + Math.floor(i / 8) * 40;
+            box(x, y, 39, 39, "#57997f");
+            if (side) disc(x + 20, y + 20, side);
+            if (hints.includes(i)) circle(x + 20, y + 20, 4, "#f6dc9d");
+            if (last === i) circle(x + 20, y + 20, 4, "#e67448");
+        });
+    }
+    const b = board.filter(v => v === black).length;
+    const w = board.filter(v => v === white).length;
+    label("Pine & Ink", 378, 103, "italic 48px Georgia, serif", cream);
+    box(380, 127, 229, 1, "#5f877a");
+    for (const [y, side, who, total] of [[168, black, "You", b], [219, white, "Computer", w]]) {
+        disc(398, y, side);
+        label(who, 430, y + 6, "18px sans-serif", mint);
+        label(total, 572, y + 8, "bold 25px serif", cream);
+    }
+    box(380, 257, 229, 1, "#5f877a");
+    if (!started) {
+        label("Black moves first", 380, 299, "22px serif", cream);
+        box(380, 321, 229, 47, "#f2ca88");
+        label("Space  /  Start match", 400, 351, "bold 17px sans-serif", dark);
+    } else {
+        const result = b > w ? "You win" : b < w ? "White wins" : "Draw";
+        label(turn === black ? "Your turn" : turn === white ? "White to play" : result,
+            380, 310, "32px serif", cream);
+        if (turn === black) label("Click a gold dot to place.", 381, 347, "16px sans-serif", mint);
+    }
+    judge();
+}
+function frame(now) {
+    paint(now);
+    requestAnimationFrame(frame);
+}
+frame(0);
+</script>
