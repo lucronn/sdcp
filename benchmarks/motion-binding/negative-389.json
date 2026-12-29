@@ -1,0 +1,2465 @@
+{
+  "notebook": "34ba5f74331404a30becdd0f58142ab0566c4cdf056124175f63f7c8af242baa",
+  "references": {
+    "first-moves": {
+      "known": {
+        "registration": "4af64a85330ff02d16e05e6c5fd0c788ea4205c0094304be487788af074d657e",
+        "results": "5ba78dccee9b0d66e9433510f7aa416521cbd4afc0c2069197f88eddea813fbe"
+      },
+      "fresh": {
+        "registration": "72fac103db3423dc0247f9e0ab272963d5fe2d5db0c894d19986a2dcbc7775d0",
+        "results": "9c6d58aad46d30c57b7a302edd15d4480933dcca665688028a3aa7d6b396b1bf"
+      },
+      "unseen": {
+        "registration": "46005126152db83b99b7a8965da91dd92ca8e50ae3c45c6fc7110f1dbbf164a7",
+        "results": "3bc72ffecd0c11d5e8e9cbc5145a2bdbc5cf28833b48d4a95c15b2e8821d3a91"
+      }
+    },
+    "motion-controls": {
+      "known": {
+        "registration": "cb63274bfca6ec910c102d6e890d371dd33e981ce2a5dea30afc5c2b222b7008",
+        "results": "4194dcf726d1fef41ed122dfa0df9c30c3fc9dbcff8fe740fe7a81295352920a"
+      },
+      "fresh": {
+        "registration": "4b56129e946148a846ea6e175cf08b73a65cc27b0b217db1e3f2cfcb2f29c8bc",
+        "results": "5174a7e29b249cdeb4abea9255869088a6fd53a2ae30c8404a5cc715ce31b4dd"
+      },
+      "unseen": {
+        "registration": "3d2d0e230fd913e2084a2ede3625c610aabaa2a5e428bf79c2549ce7b6a51d01",
+        "results": "1bd4063e4a110b8bb165e8f31ebcc54d9c60cd91de6ba8002673223baa6412ec"
+      }
+    }
+  },
+  "native": {
+    "change_grid_v1.so": "35190df784ed02c0a323447a69d2874a420ac2a43b0e1dc340a6e35b953c591f",
+    "clear_search_v1.so": "ff882eccc2edebd0ba74571d5ec90f6ab027d57b9ae3f717b200ad5997c96f34",
+    "disc_search_v1.so": "5976575cedccdb34ded865e374c0361a83f0fb570c56d07395cf5e9f8b30a399",
+    "fifteen_walk_v1.so": "eed035d53f93d58114693c47da4db462e1bf81dc08cdb4fc1d0499c0e8e1f105",
+    "jpeg_rows_v1.so": "f46ed506ed50900f2c4bb84485d7f771ff8ebf8b73f9236468c3245ee5094922",
+    "mask_windows_v1.so": "c20f9c0affb422850e306574b23af8ca2234b4e3b5a8de461e262096fc4e6c09",
+    "merge_board_v1.so": "4be83a5c8c71384d9d5b9dad1dd9e0be1253beac9f7cfe7d3b95a307e7a0321d",
+    "race_resize_v1.so": "b46ebe660c70edadfd2d992cb0bc46767bfd37e70a6bc9d8dfec8fc5a7560624"
+  },
+  "loaded": {
+    "jpeg_rows.py": "f65392cf0f340fe15f76c3620afbf0293f073422c6e5c9cef4ab0faed043c438",
+    "change_scan.py": "d45c32f96e2d3ae26666c661bf162c7bf804dbe4e1df57005a0d88fe5a9d2ef7",
+    "column_game.py": "1fddd07993cd0be92aad187f435e82e3df245274b6e9b696379996d7ecce0587",
+    "disc_board.py": "2321480757c79a6db8890bc5d372e33f05cc22c86bd0c9d8d606e412ddc215cf",
+    "line_board.py": "29efe98623c55a00bb047b72c5c1e967e5518c21fd34f0feb6a0f58dd45e64a9",
+    "grid_routes.py": "60c83cc3800c08e6365e6559ceef27736b78dda372b063c930bf954142a59de7",
+    "flood_puzzle.py": "95923b82d9f387e8ca391005c6ee3dca10193d3e8077a31edbc293f41426eae2",
+    "action_receipt.py": "0511b9f0b30c79249512dc42131f50c8cc9f049dc82c481a80702e5416730912",
+    "clear_search.py": "8044a46a5cecab1546c4a337205c56dea7c0ab023d90fb5d5583d78b20c91bf1",
+    "group_puzzle.py": "aefa1036b281e9ee5927a034d758798b59e5c725cad9af80d4be065dab8768d0",
+    "tile_toggle.py": "f78f25326c203d178c8291745c18798fc66994c99c321506f399d9e2ece27cd3",
+    "mask_windows.py": "efadb1004813225798153eea153cbc1133d84b2ed328a6626c54bedd9f9a75fd",
+    "merge_board.py": "892edf8187ff151b16d1c0098c524aef9db4aae17d6d1f96d420e049e7486952",
+    "agent.py": "bdf326bafb6da637d3314afc74c50253bbebd13f32c5b1e07dd1742fb31bf860",
+    "numbered_tile_fonts.py": "4d488a7a9d9c403515fd62767ecddb0eec57797d3c277d30aac1dead64fd37d4",
+    "targeting.py": "ba265be2742bdf6e1a34157d7544b84a0f156fe5d8e1edf7c48b318722b25e50",
+    "directed.py": "474bc0dcf26be54843c4a8a09b7bb366c6f756fedd846d3bd6f4542bf2df1461",
+    "odd_color.py": "5fcb8ca26d82ed4b49bcebb62b7b45681d4344fb5f21900adde17eb1aa5baa44",
+    "ring_stack.py": "0a73e143e6b2a04c999f40ee36fab44da009ff8dea96fc2aa8e265c77fb3d4b6",
+    "thrust_flight.py": "e26f473fc8fc69c8b6b3da6699a1c13e0c79c8b7fc1b619757645ddc62cd074f",
+    "flap_flight.py": "228ff42435af27624b3bc843e3dd9e213e61e9faca03cb3fe92b923ff88ed429",
+    "corridor.py": "992dd5e2b64b0adacdb36609ee6ade9264d1f6ef24e846623a472dbfe101c994",
+    "moving_lanes.py": "9836b19beb63b11f8339b483d7c90a57a867fffa143d61cf3ff62d51d97713a5",
+    "flash_sequence.py": "8613294f099249eaf4c36362c24ea0ce8fa0a4aab79b8a593d19a7a154543d38",
+    "minefield.py": "f5fd6e1cb148171c89f55895ca4df7635a69e1f332d48b24ccf0426131d2e01c",
+    "card_pairs.py": "d008b68b4386740bcb85bba5fe1944e124058670c0951cf437ee7098da905b6e",
+    "growing_trail.py": "602853db5051b7045358172a6b76e33d311a87a89968a9c7ba053143a97c80bb",
+    "falling_blocks.py": "58385c27bb1e99f01d127186c690639abb9d6ce440b3b504301e6929062966ff",
+    "paddle.py": "99408f27636ff81a98634f9b4d02cc2c9c6205dea2e83e42eda37e9df893d900",
+    "hexagon.py": "facb7276a79e10420f265880388f546d0f9110a2272d5121e0360819ac3e6276",
+    "crate_puzzle.py": "f6d576c3d9bf5b62c54725588c86787edc7ab67ad8d94ce470a8e00af9c682ba"
+  },
+  "games": {
+    "known/rally-parent": {
+      "recorded_notebook": "34ba5f74331404a30becdd0f58142ab0566c4cdf056124175f63f7c8af242baa",
+      "seed": 4178318111,
+      "evidence": {
+        "practice.json": "49c651a42e7de497ecf733e795fe0da91a88f39acca312b3bedd3df663e1ee2d",
+        "gga_run_details.json": "0224ab822e068654447dc78ecf12d6772d50fc9848b3ff0bb8185b9e3f2d5131",
+        "turns.jsonl": "a0a53ff635f63f05159cefb449c7b53bdb06ddde20543f5b60805581e4746485",
+        "pictures.json": "f7862450c7be0bfa3d32524125bdaba37da2c733354ac61623cb328b5d2e915d",
+        "camera-requests.jsonl": "01161c6280db66aff6406fb35361c751351540b1404382806c1e1ea2d1e28884"
+      },
+      "verified_requests": 149,
+      "camera_samples": 596,
+      "verified_receipts": 148,
+      "callbacks": 149,
+      "matching_actions": 149,
+      "differences": [],
+      "failure": null,
+      "completed": true,
+      "passed": true,
+      "ordered_requests": "737ba7ebc6d16821d63f9f5164c231e43af4d80bd21e69e9da081b2b06b9a667",
+      "replay_and_validation_ms": {
+        "mean": 2.114,
+        "maximum": 7.07,
+        "slowest_frame": 4,
+        "over_200ms": 0
+      },
+      "original_score": 8,
+      "original_relay_ms": {
+        "median": 4.558,
+        "p95": 9.232,
+        "maximum": 22.769
+      }
+    },
+    "known/aim-parent": {
+      "recorded_notebook": "34ba5f74331404a30becdd0f58142ab0566c4cdf056124175f63f7c8af242baa",
+      "seed": 3638694153,
+      "evidence": {
+        "practice.json": "e8881fe401760d1d2b645f21080bb50cde73ecbe0a335b07cbba03e3e7693359",
+        "gga_run_details.json": "6455613fde9d90967b2c9f1ede880e72fa70915bde4910fd371a290a6cf68f3c",
+        "turns.jsonl": "dc6fdf046058ba971cfdeed6e304bfca37338017dff5978e613c9f10105079fe",
+        "pictures.json": "ecf94e0c19f1be66dcf17908ad4b483eeca31760fefa081f34558d1d45682d84",
+        "camera-requests.jsonl": "9f49322061c40cbcd90f6d08f1c09958f42a1a9ec3d4b3d26cb291b50542f6fd"
+      },
+      "verified_requests": 149,
+      "camera_samples": 596,
+      "verified_receipts": 148,
+      "callbacks": 149,
+      "matching_actions": 149,
+      "differences": [],
+      "failure": null,
+      "completed": true,
+      "passed": false,
+      "ordered_requests": "74680e660caf90f895391adafbec81221ac308501fccdad669668df23b67b306",
+      "replay_and_validation_ms": {
+        "mean": 39.645,
+        "maximum": 372.976,
+        "slowest_frame": 436,
+        "over_200ms": 1
+      },
+      "original_score": 8,
+      "original_relay_ms": {
+        "median": 32.218,
+        "p95": 52.211,
+        "maximum": 70.122
+      }
+    },
+    "known/tiles-parent": {
+      "recorded_notebook": "34ba5f74331404a30becdd0f58142ab0566c4cdf056124175f63f7c8af242baa",
+      "seed": 2196741127,
+      "evidence": {
+        "practice.json": "aaa784209979f17ec29304b25650f05156b9c026b91c6eea82cafcb8b88fe1bd",
+        "gga_run_details.json": "00c0ad908a73a889a51289eee30b2645ba3fb8fe967a43dd0253c6f37d385464",
+        "turns.jsonl": "430b7ab927e64250f09dc606340e415f46b240b1de74bafa7ea1a571bc5e79c3",
+        "pictures.json": "5fd790cdd77228548077d502016730e5350d92702a13793ff90c8905a120b11d",
+        "camera-requests.jsonl": "266567065892194e15563ea5704a61a8273b8a767468aa2f32ed3e12ad323c1d"
+      },
+      "verified_requests": 149,
+      "camera_samples": 596,
+      "verified_receipts": 148,
+      "callbacks": 149,
+      "matching_actions": 149,
+      "differences": [],
+      "failure": null,
+      "completed": true,
+      "passed": true,
+      "ordered_requests": "71123484ff61d2c323ee00265c29d3633266407132ada715c63e68af68fd12d2",
+      "replay_and_validation_ms": {
+        "mean": 1.617,
+        "maximum": 3.537,
+        "slowest_frame": 4,
+        "over_200ms": 0
+      },
+      "original_score": 8,
+      "original_relay_ms": {
+        "median": 4.517,
+        "p95": 9.569,
+        "maximum": 21.034
+      }
+    },
+    "known/depot-parent": {
+      "recorded_notebook": "34ba5f74331404a30becdd0f58142ab0566c4cdf056124175f63f7c8af242baa",
+      "seed": 3647902464,
+      "evidence": {
+        "practice.json": "669a8ba9d0753d593360ca4ad37b646a055274ea57133ef4b606d6b3b404d8dc",
+        "gga_run_details.json": "9e90dbad5992ea372fa9b02086669e94774146bc36f2f5dcc9b2676cd3f91ea1",
+        "turns.jsonl": "51f23b3d9ffc3ee989cc3420e1b1c4ab03b31747b24501490ee2df9691e9d7d1",
+        "pictures.json": "1a9672191375cc25cbbd9a7c33e382cb724aa8932972e698700fe6e77805efbf",
+        "camera-requests.jsonl": "66b9e146cd8a3bcb761c24dcaac91ff5b1f6fd559400954c464cd7d325a9fd44"
+      },
+      "verified_requests": 149,
+      "camera_samples": 596,
+      "verified_receipts": 148,
+      "callbacks": 149,
+      "matching_actions": 149,
+      "differences": [],
+      "failure": null,
+      "completed": true,
+      "passed": true,
+      "ordered_requests": "9181b84e2fd0ea8b919983639b80828a6904ab6b2d765e522c6ee6323641e63b",
+      "replay_and_validation_ms": {
+        "mean": 2.117,
+        "maximum": 8.436,
+        "slowest_frame": 588,
+        "over_200ms": 0
+      },
+      "original_score": 8,
+      "original_relay_ms": {
+        "median": 4.988,
+        "p95": 9.139,
+        "maximum": 36.997
+      }
+    },
+    "fresh/volley-parent": {
+      "recorded_notebook": "34ba5f74331404a30becdd0f58142ab0566c4cdf056124175f63f7c8af242baa",
+      "seed": 3036448473,
+      "evidence": {
+        "practice.json": "1522bc321cab977017eb20e4dc781761b09b4ade4b76d55bd083ce10813334f7",
+        "gga_run_details.json": "a017a647bd74537734b90491258eae12420e21bffd45836539d264b810f7d59e",
+        "turns.jsonl": "34b620b7476f4b668ff27411c1ed8e9eea2f2da78d0df62c39f5411dd753108e",
+        "pictures.json": "3403b39405da3c9a18fdfbcec501c55f837bfa107becb93944ab4ca2697828bb",
+        "camera-requests.jsonl": "2d36a1ccd944bd0d0b90a4f49176271017aaaf9d65f9d648e58abefcca45a672"
+      },
+      "verified_requests": 149,
+      "camera_samples": 596,
+      "verified_receipts": 148,
+      "callbacks": 149,
+      "matching_actions": 149,
+      "differences": [],
+      "failure": null,
+      "completed": true,
+      "passed": true,
+      "ordered_requests": "f0ce199600fe3471b00d3c1ce6fde15831ef74044cbae51859fae0fe42c9b8b2",
+      "replay_and_validation_ms": {
+        "mean": 3.279,
+        "maximum": 6.949,
+        "slowest_frame": 144,
+        "over_200ms": 0
+      },
+      "original_score": 8,
+      "original_relay_ms": {
+        "median": 5.113,
+        "p95": 12.29,
+        "maximum": 45.942
+      }
+    },
+    "fresh/strike-parent": {
+      "recorded_notebook": "34ba5f74331404a30becdd0f58142ab0566c4cdf056124175f63f7c8af242baa",
+      "seed": 3482198655,
+      "evidence": {
+        "practice.json": "299ef1af20b3bebac2a70d96099846af39895c392263d4b3e66792220c1a1507",
+        "gga_run_details.json": "7ce1ffa2f198ee3eb63c30c7bb928993e29da1186645d9b9188e2ecf8d8aeb31",
+        "turns.jsonl": "4222fa9b845ab9b82d82ab3de76c512ec37c836d23472688652ec97ff5f29697",
+        "pictures.json": "529c76aff0fe98fda4182cc8ef7bd6216750361bf8c3c4ff8e0cac89c04d3b47",
+        "camera-requests.jsonl": "ea1be88c3c892cb5e6e179e9830f5c4cced6bee526db07ebeb880f6345d3ac89"
+      },
+      "verified_requests": 149,
+      "camera_samples": 596,
+      "verified_receipts": 148,
+      "callbacks": 149,
+      "matching_actions": 149,
+      "differences": [],
+      "failure": null,
+      "completed": true,
+      "passed": true,
+      "ordered_requests": "b16259d9bcb6dd24bc16a03dda5a599744132a1f924aeccaf2dfc39f0bff74c7",
+      "replay_and_validation_ms": {
+        "mean": 27.281,
+        "maximum": 50.056,
+        "slowest_frame": 476,
+        "over_200ms": 0
+      },
+      "original_score": 8,
+      "original_relay_ms": {
+        "median": 30.734,
+        "p95": 51.801,
+        "maximum": 74.756
+      }
+    },
+    "fresh/align-parent": {
+      "recorded_notebook": "34ba5f74331404a30becdd0f58142ab0566c4cdf056124175f63f7c8af242baa",
+      "seed": 1254799479,
+      "evidence": {
+        "practice.json": "a68a48a81ae3bfc5da24678adbf3663fe73d1ee7f8b16096df021d07e79efb07",
+        "gga_run_details.json": "a74895afae5481acbfc492af66944af097295b7b896a115cd96af5ab9d27b3a5",
+        "turns.jsonl": "2a038ab63af461927fed557909c2d1d06690e2270012ee035a05c2d5642ecca9",
+        "pictures.json": "9eee54dc6d182df9c7e351dc7c131ad621dff3a7940a6c53873bc81b977662ff",
+        "camera-requests.jsonl": "b5db1b24386612f8a355654ab17c9bf6bc1f914de425cf3c6c7bea51c65b5a27"
+      },
+      "verified_requests": 149,
+      "camera_samples": 596,
+      "verified_receipts": 148,
+      "callbacks": 149,
+      "matching_actions": 149,
+      "differences": [],
+      "failure": null,
+      "completed": true,
+      "passed": true,
+      "ordered_requests": "a8c28be4e311bcca492dff519ad078886a79f2fe7954e859b6c8bf7b08c7e694",
+      "replay_and_validation_ms": {
+        "mean": 1.246,
+        "maximum": 2.208,
+        "slowest_frame": 568,
+        "over_200ms": 0
+      },
+      "original_score": 8,
+      "original_relay_ms": {
+        "median": 3.585,
+        "p95": 9.562,
+        "maximum": 17.22
+      }
+    },
+    "fresh/cargo-parent": {
+      "recorded_notebook": "34ba5f74331404a30becdd0f58142ab0566c4cdf056124175f63f7c8af242baa",
+      "seed": 2769571789,
+      "evidence": {
+        "practice.json": "ce06ceaf4d213edb39fc9262458a5c671da9682e5d50fccacbf8b78c4250b3fe",
+        "gga_run_details.json": "aa925807df193d3e9bc1229a40e54e88665ebce18ced5bfe0a8081fa7c1ab808",
+        "turns.jsonl": "66f784837d3bcb95e97e0c9b515626220a186fb0cfb2a589a79067c3b6a542b7",
+        "pictures.json": "c2aa6465df296901f5a6e2f6b5d4f9283c3a62cb3df89ee362951ea0cab86514",
+        "camera-requests.jsonl": "b763682bafe1fa66b20039acd6acd6d13f9828af3b889aefd146dfbf70b3327c"
+      },
+      "verified_requests": 149,
+      "camera_samples": 596,
+      "verified_receipts": 148,
+      "callbacks": 149,
+      "matching_actions": 149,
+      "differences": [],
+      "failure": null,
+      "completed": true,
+      "passed": true,
+      "ordered_requests": "6656d134b774ee5bd38d41d6357373a729dca9479341679026790c699535c281",
+      "replay_and_validation_ms": {
+        "mean": 1.432,
+        "maximum": 4.763,
+        "slowest_frame": 492,
+        "over_200ms": 0
+      },
+      "original_score": 8,
+      "original_relay_ms": {
+        "median": 2.74,
+        "p95": 11.841,
+        "maximum": 17.74
+      }
+    },
+    "unseen/match-parent": {
+      "recorded_notebook": "34ba5f74331404a30becdd0f58142ab0566c4cdf056124175f63f7c8af242baa",
+      "seed": 3835813305,
+      "evidence": {
+        "practice.json": "c0eff8ecac80dfaf1a84bb42f4324c77bd9f36d011c76ae766af36c411a18d5f",
+        "gga_run_details.json": "526ff84f777eee0c027a7122537613a3b463ec348e4bdf6df034e2e9d2bcd05d",
+        "turns.jsonl": "ccd75859a4b6c8a625516ed8b60bccc77c96a3d6241058f0c837ace4fcc914ec",
+        "pictures.json": "11d79997c1f68939190c5dfa1efd29c6c36b47e35ad357325529426b197cc3cd",
+        "camera-requests.jsonl": "48b1fa4d923c168947cf53fd42e36a8304a24d6a4452e151203117900be6406a"
+      },
+      "verified_requests": 149,
+      "camera_samples": 596,
+      "verified_receipts": 148,
+      "callbacks": 149,
+      "matching_actions": 149,
+      "differences": [],
+      "failure": null,
+      "completed": true,
+      "passed": true,
+      "ordered_requests": "957f69cf6b64a3589ac064d8e6abd17573aa15ea04c6066c80c91b4ac4659635",
+      "replay_and_validation_ms": {
+        "mean": 1.248,
+        "maximum": 2.159,
+        "slowest_frame": 116,
+        "over_200ms": 0
+      },
+      "original_score": 8,
+      "original_relay_ms": {
+        "median": 4.109,
+        "p95": 6.311,
+        "maximum": 12.321
+      }
+    },
+    "unseen/push-parent": {
+      "recorded_notebook": "34ba5f74331404a30becdd0f58142ab0566c4cdf056124175f63f7c8af242baa",
+      "seed": 3249998179,
+      "evidence": {
+        "practice.json": "7903167b962c8adaebb3cbd4b81b60d310499109b774b90399fd52d20b02d203",
+        "gga_run_details.json": "5838f5578ac0db5e609ea259bf706c031310d34af1f6ce6b6835c7a3a77ba77d",
+        "turns.jsonl": "4755f706d9800e2ef4666e156a494d5afa32ade4722d3f56aa42dd6e6f35e4df",
+        "pictures.json": "9ec038fa6fd70d510c1706f5b19b38ccb9ef71be9ea8ccff3e51df408f9b9dd4",
+        "camera-requests.jsonl": "e3496558b3f2975544be1b99ca36bc530a28ff26e3456e93453ac3eb14f39ed2"
+      },
+      "verified_requests": 149,
+      "camera_samples": 596,
+      "verified_receipts": 148,
+      "callbacks": 149,
+      "matching_actions": 149,
+      "differences": [],
+      "failure": null,
+      "completed": true,
+      "passed": true,
+      "ordered_requests": "4f4836739104b37d55840f806514b112be57b050fa9715714e8bda0ae602eca2",
+      "replay_and_validation_ms": {
+        "mean": 1.367,
+        "maximum": 10.071,
+        "slowest_frame": 252,
+        "over_200ms": 0
+      },
+      "original_score": 8,
+      "original_relay_ms": {
+        "median": 2.452,
+        "p95": 11.353,
+        "maximum": 24.315
+      }
+    },
+    "known/rally-trial": {
+      "recorded_notebook": "d10acad36844bbd46e9927ca8ffb5be1fa93a4e4d35a299b4912008b83a0e4b2",
+      "seed": 4178318111,
+      "evidence": {
+        "practice.json": "51339a477f1055fd1c4b57f69594907d34293fdd5a372310a5036b9a07c6e96d",
+        "gga_run_details.json": "7897994c1d632fd457def2bc57cb5073f8ac25585896d58d33b7823ff40d590f",
+        "turns.jsonl": "56afe427518252e9bdffde0d292e2fff7e624a271a9206520cb581c56b5f5b84",
+        "pictures.json": "f7862450c7be0bfa3d32524125bdaba37da2c733354ac61623cb328b5d2e915d",
+        "camera-requests.jsonl": "fe5fcf8daa840016f1bf8f029f7fcb9ac4e95e37a8188f3cc516d68f1f0ddd83"
+      },
+      "verified_requests": 149,
+      "camera_samples": 596,
+      "verified_receipts": 148,
+      "callbacks": 149,
+      "matching_actions": 149,
+      "differences": [],
+      "failure": null,
+      "completed": true,
+      "passed": true,
+      "ordered_requests": "f76c07b18a785d4e8d08b0272fa42b58936e3accf3f715b0b8e535fea5c3ba41",
+      "replay_and_validation_ms": {
+        "mean": 2.402,
+        "maximum": 5.889,
+        "slowest_frame": 352,
+        "over_200ms": 0
+      },
+      "original_score": 8,
+      "original_relay_ms": {
+        "median": 4.063,
+        "p95": 7.4,
+        "maximum": 9.552
+      }
+    },
+    "known/aim-trial": {
+      "recorded_notebook": "d10acad36844bbd46e9927ca8ffb5be1fa93a4e4d35a299b4912008b83a0e4b2",
+      "seed": 3638694153,
+      "evidence": {
+        "practice.json": "d318786a18f61c408353555d07e70fff7d4f726e70da765d7316b1f889dc695d",
+        "gga_run_details.json": "deb9bc9ce59ee97772f98f9a784498390c39b964bcd2528f95a30efe2db4e904",
+        "turns.jsonl": "2a2995cb55aa7c17b210e54c81d9f29479e0ffbafc2b1aa84aa88a7d418ef4aa",
+        "pictures.json": "ecf94e0c19f1be66dcf17908ad4b483eeca31760fefa081f34558d1d45682d84",
+        "camera-requests.jsonl": "b9c73074afa0ae6255dae6f4088fec66c4c3da8e500e4e284a87b11f40af81f3"
+      },
+      "verified_requests": 149,
+      "camera_samples": 596,
+      "verified_receipts": 148,
+      "callbacks": 149,
+      "matching_actions": 149,
+      "differences": [],
+      "failure": null,
+      "completed": true,
+      "passed": true,
+      "ordered_requests": "785a4403c1a93aad73688a89b0ca6a9e72c657ba3863d3d518385d066ebb6d70",
+      "replay_and_validation_ms": {
+        "mean": 29.113,
+        "maximum": 50.757,
+        "slowest_frame": 88,
+        "over_200ms": 0
+      },
+      "original_score": 8,
+      "original_relay_ms": {
+        "median": 11.612,
+        "p95": 18.884,
+        "maximum": 42.438
+      }
+    },
+    "known/tiles-trial": {
+      "recorded_notebook": "d10acad36844bbd46e9927ca8ffb5be1fa93a4e4d35a299b4912008b83a0e4b2",
+      "seed": 2196741127,
+      "evidence": {
+        "practice.json": "b7e176280dece03cce4136e78195d24563cbb1c554a56799a215975f85a79921",
+        "gga_run_details.json": "3860fbabac0d50d710c4d44d5252c51f8a47a3b4745d2bc6b19500fa0bebc49e",
+        "turns.jsonl": "4b2c460d55e946d287de1a1c41f8a13596f8df259cdc6794eb7f33930b58c306",
+        "pictures.json": "5fd790cdd77228548077d502016730e5350d92702a13793ff90c8905a120b11d",
+        "camera-requests.jsonl": "c25dd6e8c59807e7ead878b37df7e22197e9d055815043522e05cc253f1a266b"
+      },
+      "verified_requests": 149,
+      "camera_samples": 596,
+      "verified_receipts": 148,
+      "callbacks": 149,
+      "matching_actions": 149,
+      "differences": [],
+      "failure": null,
+      "completed": true,
+      "passed": true,
+      "ordered_requests": "3edbc2cc64c0b09ef29b8cef0864ff1647c3f50b6b959c7d6d1bc2e6f4d1ba4f",
+      "replay_and_validation_ms": {
+        "mean": 1.584,
+        "maximum": 2.565,
+        "slowest_frame": 500,
+        "over_200ms": 0
+      },
+      "original_score": 8,
+      "original_relay_ms": {
+        "median": 4.759,
+        "p95": 10.709,
+        "maximum": 27.495
+      }
+    },
+    "known/depot-trial": {
+      "recorded_notebook": "d10acad36844bbd46e9927ca8ffb5be1fa93a4e4d35a299b4912008b83a0e4b2",
+      "seed": 3647902464,
+      "evidence": {
+        "practice.json": "9b780eb4bfef4d4a02c2d1c538391256ad14459fe879dab0d9f3cf7b81e7db0b",
+        "gga_run_details.json": "3b10f0d9871c7655f49a31de4390041d05bc76ca0ae2d802af23ac329df8184c",
+        "turns.jsonl": "6d68bec0f4a7281230f84a126ffc621efe16333a5df6cbe51101b7ea065e4c8e",
+        "pictures.json": "1a9672191375cc25cbbd9a7c33e382cb724aa8932972e698700fe6e77805efbf",
+        "camera-requests.jsonl": "e3f56cb726f5b40e17e4ec6849ef00dbc740ad8a83e1517c1728f09e9cbc6af9"
+      },
+      "verified_requests": 149,
+      "camera_samples": 596,
+      "verified_receipts": 148,
+      "callbacks": 149,
+      "matching_actions": 149,
+      "differences": [],
+      "failure": null,
+      "completed": true,
+      "passed": true,
+      "ordered_requests": "ec93793a3806d87d7791add77a94f3dc329191f9dc727cde8de5ee847273edcb",
+      "replay_and_validation_ms": {
+        "mean": 2.017,
+        "maximum": 5.777,
+        "slowest_frame": 588,
+        "over_200ms": 0
+      },
+      "original_score": 8,
+      "original_relay_ms": {
+        "median": 5.343,
+        "p95": 14.437,
+        "maximum": 26.707
+      }
+    },
+    "fresh/volley-trial": {
+      "recorded_notebook": "d10acad36844bbd46e9927ca8ffb5be1fa93a4e4d35a299b4912008b83a0e4b2",
+      "seed": 3036448473,
+      "evidence": {
+        "practice.json": "22ea6f1949707755c0f2a451b42ae6bfdef809940101f48feee22b9739ef7f5f",
+        "gga_run_details.json": "b3583d43795ac0c8497b48d51e16dc8ac2ae419da22f0ab7a016b21e76245595",
+        "turns.jsonl": "6f05f3ead7faee1b5456a15a7ef6c28a4cf97afeb6df9a8b39eb5904de2c4ac3",
+        "pictures.json": "3403b39405da3c9a18fdfbcec501c55f837bfa107becb93944ab4ca2697828bb",
+        "camera-requests.jsonl": "f739914363c371e5f5c815159798ce494195cbfe9283ff26877f899b2bef21ca"
+      },
+      "verified_requests": 149,
+      "camera_samples": 596,
+      "verified_receipts": 148,
+      "callbacks": 149,
+      "matching_actions": 149,
+      "differences": [],
+      "failure": null,
+      "completed": true,
+      "passed": true,
+      "ordered_requests": "0f26748ef89b9f5536332b1d499b7aba912f0960097bb137ad31d0278e60c73c",
+      "replay_and_validation_ms": {
+        "mean": 3.104,
+        "maximum": 6.244,
+        "slowest_frame": 360,
+        "over_200ms": 0
+      },
+      "original_score": 8,
+      "original_relay_ms": {
+        "median": 4.794,
+        "p95": 9.072,
+        "maximum": 18.467
+      }
+    },
+    "fresh/strike-trial": {
+      "recorded_notebook": "d10acad36844bbd46e9927ca8ffb5be1fa93a4e4d35a299b4912008b83a0e4b2",
+      "seed": 3482198655,
+      "evidence": {
+        "practice.json": "823652a05d1ce0ba48f8a2835f275ee1bf6d4004f75c77fb7cd6599dff0e937d",
+        "gga_run_details.json": "80151c131a2923ac0f7c72eec0da5fad321e58ce5f71cd844646c76fb738cbb6",
+        "turns.jsonl": "4fd776d458946092d0f857f31b8fd0033a543e8a082dabda2c4947dd7ae7a54e",
+        "pictures.json": "529c76aff0fe98fda4182cc8ef7bd6216750361bf8c3c4ff8e0cac89c04d3b47",
+        "camera-requests.jsonl": "2b6785d7ec2a634f4073a2cb04c11e24f546566ab78379a92564e2c9ccd6fe23"
+      },
+      "verified_requests": 149,
+      "camera_samples": 596,
+      "verified_receipts": 148,
+      "callbacks": 149,
+      "matching_actions": 149,
+      "differences": [],
+      "failure": null,
+      "completed": true,
+      "passed": true,
+      "ordered_requests": "8d92a40a1c69a45a2c00e14629770b5e48839cb52aa4b7f3a2e917c64805aa2e",
+      "replay_and_validation_ms": {
+        "mean": 28.394,
+        "maximum": 46.883,
+        "slowest_frame": 440,
+        "over_200ms": 0
+      },
+      "original_score": 8,
+      "original_relay_ms": {
+        "median": 10.839,
+        "p95": 19.788,
+        "maximum": 33.489
+      }
+    },
+    "fresh/align-trial": {
+      "recorded_notebook": "d10acad36844bbd46e9927ca8ffb5be1fa93a4e4d35a299b4912008b83a0e4b2",
+      "seed": 1254799479,
+      "evidence": {
+        "practice.json": "8ecb90ac3e009ccad2b97c43448851cb59aeded047fad375c725bafebd09253c",
+        "gga_run_details.json": "9b5a8bb1762662c32a9ba88cd6bfd3406cf8359f32655ecbe2efbe113124c02f",
+        "turns.jsonl": "5b37c10df4bec36f605a9b8d14746047d5a0ad57e9cafb24f4aff20eec8c10e6",
+        "pictures.json": "9eee54dc6d182df9c7e351dc7c131ad621dff3a7940a6c53873bc81b977662ff",
+        "camera-requests.jsonl": "7f52f631d0611b7d9ec3cbc5bbf694607187bb044e1bf27e4b12d0c85c7bf132"
+      },
+      "verified_requests": 149,
+      "camera_samples": 596,
+      "verified_receipts": 148,
+      "callbacks": 149,
+      "matching_actions": 149,
+      "differences": [],
+      "failure": null,
+      "completed": true,
+      "passed": true,
+      "ordered_requests": "4dbea110a1e14579e5541ef890a81677e04feedf746202d981d976d998f6d574",
+      "replay_and_validation_ms": {
+        "mean": 1.582,
+        "maximum": 3.117,
+        "slowest_frame": 360,
+        "over_200ms": 0
+      },
+      "original_score": 8,
+      "original_relay_ms": {
+        "median": 4.343,
+        "p95": 11.106,
+        "maximum": 58.058
+      }
+    },
+    "fresh/cargo-trial": {
+      "recorded_notebook": "d10acad36844bbd46e9927ca8ffb5be1fa93a4e4d35a299b4912008b83a0e4b2",
+      "seed": 2769571789,
+      "evidence": {
+        "practice.json": "02e55923c8bf67414fd5a8fc59720005792158f731242df852e04c508f316636",
+        "gga_run_details.json": "dc333537230c1bd56aaec8fb3e870d5def47f62e37c273941f526ec4c8d02a0b",
+        "turns.jsonl": "34b80f29187176086be83db68d1dd55290d2d57f3ba63fecdec8f5178e68d080",
+        "pictures.json": "8cbb3687d0ced453ba81a65f2e8f7195fb6f02738fdea3e26ce7bf39da4a0ec8",
+        "camera-requests.jsonl": "73769a9b9b624e69b95a2b40b87cbf05410b969ca7dd54f056c779e49f41b724"
+      },
+      "verified_requests": 149,
+      "camera_samples": 596,
+      "verified_receipts": 148,
+      "callbacks": 149,
+      "matching_actions": 149,
+      "differences": [],
+      "failure": null,
+      "completed": true,
+      "passed": true,
+      "ordered_requests": "e580c38ffd0e919b8f67e63db464af51e19aeac0fd59a3fe81ab797444bc00d5",
+      "replay_and_validation_ms": {
+        "mean": 1.593,
+        "maximum": 6.211,
+        "slowest_frame": 492,
+        "over_200ms": 0
+      },
+      "original_score": 8,
+      "original_relay_ms": {
+        "median": 2.856,
+        "p95": 9.695,
+        "maximum": 23.096
+      }
+    },
+    "unseen/serve-trial": {
+      "recorded_notebook": "d10acad36844bbd46e9927ca8ffb5be1fa93a4e4d35a299b4912008b83a0e4b2",
+      "seed": 4187653398,
+      "evidence": {
+        "practice.json": "12817d202953278b8cb4323be49b3a5d2798b347c9d52af8425c83f7140d612a",
+        "gga_run_details.json": "59f08737f71a88d31ea1c5346bce0a9d4fba87bded3aca68085dd95a1e06f793",
+        "turns.jsonl": "d952bc75b463d76db38dbbe961a2304914084b1daf51277d90e4f0c16dd2cb89",
+        "pictures.json": "b1591d7cc1eb98b989ceab24925b26d312bdeec2f570bed6134e6e41d9a942ea",
+        "camera-requests.jsonl": "5af9e8ebfbf239bf83122d8601ac524be7556e911f245aae32a113d2e7a29c43"
+      },
+      "verified_requests": 149,
+      "camera_samples": 596,
+      "verified_receipts": 148,
+      "callbacks": 149,
+      "matching_actions": 77,
+      "differences": [
+        {
+          "recorded": {
+            "frame": 4,
+            "tool": "hold_keys",
+            "params": {
+              "keys": [
+                "ArrowRight"
+              ],
+              "duration_ms": 50
+            }
+          },
+          "replay": {
+            "frame": 4,
+            "tool": "sequence",
+            "params": {
+              "steps": [
+                {
+                  "keys": [
+                    "ArrowRight"
+                  ],
+                  "duration_frames": 6
+                },
+                {
+                  "keys": [],
+                  "duration_frames": 0
+                }
+              ]
+            }
+          }
+        },
+        {
+          "recorded": {
+            "frame": 16,
+            "tool": "hold_keys",
+            "params": {
+              "keys": [
+                "ArrowRight"
+              ],
+              "duration_ms": 150
+            }
+          },
+          "replay": {
+            "frame": 16,
+            "tool": "skip",
+            "params": {}
+          }
+        },
+        {
+          "recorded": {
+            "frame": 20,
+            "tool": "skip",
+            "params": {}
+          },
+          "replay": {
+            "frame": 20,
+            "tool": "sequence",
+            "params": {
+              "steps": [
+                {
+                  "keys": [
+                    "ArrowDown"
+                  ],
+                  "duration_frames": 6
+                },
+                {
+                  "keys": [],
+                  "duration_frames": 0
+                }
+              ]
+            }
+          }
+        },
+        {
+          "recorded": {
+            "frame": 24,
+            "tool": "hold_keys",
+            "params": {
+              "keys": [
+                "ArrowRight"
+              ],
+              "duration_ms": 100
+            }
+          },
+          "replay": {
+            "frame": 24,
+            "tool": "skip",
+            "params": {}
+          }
+        },
+        {
+          "recorded": {
+            "frame": 32,
+            "tool": "hold_keys",
+            "params": {
+              "keys": [
+                "ArrowRight"
+              ],
+              "duration_ms": 150
+            }
+          },
+          "replay": {
+            "frame": 32,
+            "tool": "skip",
+            "params": {}
+          }
+        },
+        {
+          "recorded": {
+            "frame": 36,
+            "tool": "hold_keys",
+            "params": {
+              "keys": [
+                "ArrowLeft"
+              ],
+              "duration_ms": 150
+            }
+          },
+          "replay": {
+            "frame": 36,
+            "tool": "sequence",
+            "params": {
+              "steps": [
+                {
+                  "keys": [
+                    "ArrowLeft"
+                  ],
+                  "duration_frames": 6
+                },
+                {
+                  "keys": [],
+                  "duration_frames": 0
+                }
+              ]
+            }
+          }
+        },
+        {
+          "recorded": {
+            "frame": 40,
+            "tool": "hold_keys",
+            "params": {
+              "keys": [
+                "ArrowRight"
+              ],
+              "duration_ms": 150
+            }
+          },
+          "replay": {
+            "frame": 40,
+            "tool": "skip",
+            "params": {}
+          }
+        },
+        {
+          "recorded": {
+            "frame": 44,
+            "tool": "hold_keys",
+            "params": {
+              "keys": [
+                "ArrowRight"
+              ],
+              "duration_ms": 150
+            }
+          },
+          "replay": {
+            "frame": 44,
+            "tool": "skip",
+            "params": {}
+          }
+        },
+        {
+          "recorded": {
+            "frame": 48,
+            "tool": "hold_keys",
+            "params": {
+              "keys": [
+                "ArrowRight"
+              ],
+              "duration_ms": 150
+            }
+          },
+          "replay": {
+            "frame": 48,
+            "tool": "skip",
+            "params": {}
+          }
+        },
+        {
+          "recorded": {
+            "frame": 52,
+            "tool": "skip",
+            "params": {}
+          },
+          "replay": {
+            "frame": 52,
+            "tool": "sequence",
+            "params": {
+              "steps": [
+                {
+                  "keys": [
+                    "ArrowUp"
+                  ],
+                  "duration_frames": 6
+                },
+                {
+                  "keys": [],
+                  "duration_frames": 0
+                }
+              ]
+            }
+          }
+        },
+        {
+          "recorded": {
+            "frame": 64,
+            "tool": "hold_keys",
+            "params": {
+              "keys": [
+                "ArrowRight"
+              ],
+              "duration_ms": 150
+            }
+          },
+          "replay": {
+            "frame": 64,
+            "tool": "skip",
+            "params": {}
+          }
+        },
+        {
+          "recorded": {
+            "frame": 68,
+            "tool": "hold_keys",
+            "params": {
+              "keys": [
+                "ArrowRight"
+              ],
+              "duration_ms": 150
+            }
+          },
+          "replay": {
+            "frame": 68,
+            "tool": "skip",
+            "params": {}
+          }
+        },
+        {
+          "recorded": {
+            "frame": 72,
+            "tool": "hold_keys",
+            "params": {
+              "keys": [
+                "ArrowRight"
+              ],
+              "duration_ms": 150
+            }
+          },
+          "replay": {
+            "frame": 72,
+            "tool": "sequence",
+            "params": {
+              "steps": [
+                {
+                  "keys": [
+                    "ArrowRight"
+                  ],
+                  "duration_frames": 6
+                },
+                {
+                  "keys": [],
+                  "duration_frames": 0
+                }
+              ]
+            }
+          }
+        },
+        {
+          "recorded": {
+            "frame": 76,
+            "tool": "hold_keys",
+            "params": {
+              "keys": [
+                "ArrowRight"
+              ],
+              "duration_ms": 150
+            }
+          },
+          "replay": {
+            "frame": 76,
+            "tool": "skip",
+            "params": {}
+          }
+        },
+        {
+          "recorded": {
+            "frame": 88,
+            "tool": "skip",
+            "params": {}
+          },
+          "replay": {
+            "frame": 88,
+            "tool": "sequence",
+            "params": {
+              "steps": [
+                {
+                  "keys": [
+                    "ArrowDown"
+                  ],
+                  "duration_frames": 6
+                },
+                {
+                  "keys": [],
+                  "duration_frames": 0
+                }
+              ]
+            }
+          }
+        },
+        {
+          "recorded": {
+            "frame": 92,
+            "tool": "hold_keys",
+            "params": {
+              "keys": [
+                "ArrowLeft"
+              ],
+              "duration_ms": 150
+            }
+          },
+          "replay": {
+            "frame": 92,
+            "tool": "skip",
+            "params": {}
+          }
+        },
+        {
+          "recorded": {
+            "frame": 96,
+            "tool": "hold_keys",
+            "params": {
+              "keys": [
+                "ArrowLeft"
+              ],
+              "duration_ms": 150
+            }
+          },
+          "replay": {
+            "frame": 96,
+            "tool": "skip",
+            "params": {}
+          }
+        },
+        {
+          "recorded": {
+            "frame": 100,
+            "tool": "hold_keys",
+            "params": {
+              "keys": [
+                "ArrowLeft"
+              ],
+              "duration_ms": 150
+            }
+          },
+          "replay": {
+            "frame": 100,
+            "tool": "skip",
+            "params": {}
+          }
+        },
+        {
+          "recorded": {
+            "frame": 108,
+            "tool": "skip",
+            "params": {}
+          },
+          "replay": {
+            "frame": 108,
+            "tool": "sequence",
+            "params": {
+              "steps": [
+                {
+                  "keys": [
+                    "ArrowLeft"
+                  ],
+                  "duration_frames": 6
+                },
+                {
+                  "keys": [],
+                  "duration_frames": 0
+                }
+              ]
+            }
+          }
+        },
+        {
+          "recorded": {
+            "frame": 124,
+            "tool": "hold_keys",
+            "params": {
+              "keys": [
+                "ArrowLeft"
+              ],
+              "duration_ms": 150
+            }
+          },
+          "replay": {
+            "frame": 124,
+            "tool": "skip",
+            "params": {}
+          }
+        },
+        {
+          "recorded": {
+            "frame": 128,
+            "tool": "skip",
+            "params": {}
+          },
+          "replay": {
+            "frame": 128,
+            "tool": "sequence",
+            "params": {
+              "steps": [
+                {
+                  "keys": [
+                    "ArrowUp"
+                  ],
+                  "duration_frames": 6
+                },
+                {
+                  "keys": [],
+                  "duration_frames": 0
+                }
+              ]
+            }
+          }
+        },
+        {
+          "recorded": {
+            "frame": 132,
+            "tool": "hold_keys",
+            "params": {
+              "keys": [
+                "ArrowLeft"
+              ],
+              "duration_ms": 150
+            }
+          },
+          "replay": {
+            "frame": 132,
+            "tool": "skip",
+            "params": {}
+          }
+        },
+        {
+          "recorded": {
+            "frame": 144,
+            "tool": "hold_keys",
+            "params": {
+              "keys": [
+                "ArrowLeft"
+              ],
+              "duration_ms": 150
+            }
+          },
+          "replay": {
+            "frame": 144,
+            "tool": "skip",
+            "params": {}
+          }
+        },
+        {
+          "recorded": {
+            "frame": 148,
+            "tool": "hold_keys",
+            "params": {
+              "keys": [
+                "ArrowLeft"
+              ],
+              "duration_ms": 150
+            }
+          },
+          "replay": {
+            "frame": 148,
+            "tool": "sequence",
+            "params": {
+              "steps": [
+                {
+                  "keys": [
+                    "ArrowRight"
+                  ],
+                  "duration_frames": 6
+                },
+                {
+                  "keys": [],
+                  "duration_frames": 0
+                }
+              ]
+            }
+          }
+        },
+        {
+          "recorded": {
+            "frame": 152,
+            "tool": "hold_keys",
+            "params": {
+              "keys": [
+                "ArrowLeft"
+              ],
+              "duration_ms": 150
+            }
+          },
+          "replay": {
+            "frame": 152,
+            "tool": "skip",
+            "params": {}
+          }
+        },
+        {
+          "recorded": {
+            "frame": 168,
+            "tool": "skip",
+            "params": {}
+          },
+          "replay": {
+            "frame": 168,
+            "tool": "sequence",
+            "params": {
+              "steps": [
+                {
+                  "keys": [
+                    "ArrowDown"
+                  ],
+                  "duration_frames": 6
+                },
+                {
+                  "keys": [],
+                  "duration_frames": 0
+                }
+              ]
+            }
+          }
+        },
+        {
+          "recorded": {
+            "frame": 172,
+            "tool": "hold_keys",
+            "params": {
+              "keys": [
+                "ArrowLeft"
+              ],
+              "duration_ms": 150
+            }
+          },
+          "replay": {
+            "frame": 172,
+            "tool": "skip",
+            "params": {}
+          }
+        },
+        {
+          "recorded": {
+            "frame": 180,
+            "tool": "hold_keys",
+            "params": {
+              "keys": [
+                "ArrowLeft"
+              ],
+              "duration_ms": 150
+            }
+          },
+          "replay": {
+            "frame": 180,
+            "tool": "skip",
+            "params": {}
+          }
+        },
+        {
+          "recorded": {
+            "frame": 188,
+            "tool": "skip",
+            "params": {}
+          },
+          "replay": {
+            "frame": 188,
+            "tool": "sequence",
+            "params": {
+              "steps": [
+                {
+                  "keys": [
+                    "ArrowLeft"
+                  ],
+                  "duration_frames": 6
+                },
+                {
+                  "keys": [],
+                  "duration_frames": 0
+                }
+              ]
+            }
+          }
+        },
+        {
+          "recorded": {
+            "frame": 192,
+            "tool": "hold_keys",
+            "params": {
+              "keys": [
+                "ArrowLeft"
+              ],
+              "duration_ms": 150
+            }
+          },
+          "replay": {
+            "frame": 192,
+            "tool": "skip",
+            "params": {}
+          }
+        },
+        {
+          "recorded": {
+            "frame": 208,
+            "tool": "skip",
+            "params": {}
+          },
+          "replay": {
+            "frame": 208,
+            "tool": "sequence",
+            "params": {
+              "steps": [
+                {
+                  "keys": [
+                    "ArrowUp"
+                  ],
+                  "duration_frames": 6
+                },
+                {
+                  "keys": [],
+                  "duration_frames": 0
+                }
+              ]
+            }
+          }
+        },
+        {
+          "recorded": {
+            "frame": 212,
+            "tool": "hold_keys",
+            "params": {
+              "keys": [
+                "ArrowLeft"
+              ],
+              "duration_ms": 100
+            }
+          },
+          "replay": {
+            "frame": 212,
+            "tool": "skip",
+            "params": {}
+          }
+        },
+        {
+          "recorded": {
+            "frame": 228,
+            "tool": "hold_keys",
+            "params": {
+              "keys": [
+                "ArrowRight"
+              ],
+              "duration_ms": 150
+            }
+          },
+          "replay": {
+            "frame": 228,
+            "tool": "sequence",
+            "params": {
+              "steps": [
+                {
+                  "keys": [
+                    "ArrowRight"
+                  ],
+                  "duration_frames": 6
+                },
+                {
+                  "keys": [],
+                  "duration_frames": 0
+                }
+              ]
+            }
+          }
+        },
+        {
+          "recorded": {
+            "frame": 236,
+            "tool": "hold_keys",
+            "params": {
+              "keys": [
+                "ArrowRight"
+              ],
+              "duration_ms": 100
+            }
+          },
+          "replay": {
+            "frame": 236,
+            "tool": "skip",
+            "params": {}
+          }
+        },
+        {
+          "recorded": {
+            "frame": 244,
+            "tool": "hold_keys",
+            "params": {
+              "keys": [
+                "ArrowRight"
+              ],
+              "duration_ms": 150
+            }
+          },
+          "replay": {
+            "frame": 244,
+            "tool": "skip",
+            "params": {}
+          }
+        },
+        {
+          "recorded": {
+            "frame": 248,
+            "tool": "skip",
+            "params": {}
+          },
+          "replay": {
+            "frame": 248,
+            "tool": "sequence",
+            "params": {
+              "steps": [
+                {
+                  "keys": [
+                    "ArrowDown"
+                  ],
+                  "duration_frames": 6
+                },
+                {
+                  "keys": [],
+                  "duration_frames": 0
+                }
+              ]
+            }
+          }
+        },
+        {
+          "recorded": {
+            "frame": 252,
+            "tool": "hold_keys",
+            "params": {
+              "keys": [
+                "ArrowRight"
+              ],
+              "duration_ms": 150
+            }
+          },
+          "replay": {
+            "frame": 252,
+            "tool": "skip",
+            "params": {}
+          }
+        },
+        {
+          "recorded": {
+            "frame": 256,
+            "tool": "hold_keys",
+            "params": {
+              "keys": [
+                "ArrowRight"
+              ],
+              "duration_ms": 150
+            }
+          },
+          "replay": {
+            "frame": 256,
+            "tool": "skip",
+            "params": {}
+          }
+        },
+        {
+          "recorded": {
+            "frame": 264,
+            "tool": "hold_keys",
+            "params": {
+              "keys": [
+                "ArrowRight"
+              ],
+              "duration_ms": 100
+            }
+          },
+          "replay": {
+            "frame": 264,
+            "tool": "skip",
+            "params": {}
+          }
+        },
+        {
+          "recorded": {
+            "frame": 268,
+            "tool": "skip",
+            "params": {}
+          },
+          "replay": {
+            "frame": 268,
+            "tool": "sequence",
+            "params": {
+              "steps": [
+                {
+                  "keys": [
+                    "ArrowLeft"
+                  ],
+                  "duration_frames": 6
+                },
+                {
+                  "keys": [],
+                  "duration_frames": 0
+                }
+              ]
+            }
+          }
+        },
+        {
+          "recorded": {
+            "frame": 280,
+            "tool": "hold_keys",
+            "params": {
+              "keys": [
+                "ArrowRight"
+              ],
+              "duration_ms": 150
+            }
+          },
+          "replay": {
+            "frame": 280,
+            "tool": "skip",
+            "params": {}
+          }
+        },
+        {
+          "recorded": {
+            "frame": 288,
+            "tool": "hold_keys",
+            "params": {
+              "keys": [
+                "ArrowRight"
+              ],
+              "duration_ms": 100
+            }
+          },
+          "replay": {
+            "frame": 288,
+            "tool": "sequence",
+            "params": {
+              "steps": [
+                {
+                  "keys": [
+                    "ArrowUp"
+                  ],
+                  "duration_frames": 6
+                },
+                {
+                  "keys": [],
+                  "duration_frames": 0
+                }
+              ]
+            }
+          }
+        },
+        {
+          "recorded": {
+            "frame": 296,
+            "tool": "hold_keys",
+            "params": {
+              "keys": [
+                "ArrowRight"
+              ],
+              "duration_ms": 150
+            }
+          },
+          "replay": {
+            "frame": 296,
+            "tool": "skip",
+            "params": {}
+          }
+        },
+        {
+          "recorded": {
+            "frame": 304,
+            "tool": "hold_keys",
+            "params": {
+              "keys": [
+                "ArrowRight"
+              ],
+              "duration_ms": 100
+            }
+          },
+          "replay": {
+            "frame": 304,
+            "tool": "skip",
+            "params": {}
+          }
+        },
+        {
+          "recorded": {
+            "frame": 308,
+            "tool": "hold_keys",
+            "params": {
+              "keys": [
+                "ArrowRight"
+              ],
+              "duration_ms": 150
+            }
+          },
+          "replay": {
+            "frame": 308,
+            "tool": "sequence",
+            "params": {
+              "steps": [
+                {
+                  "keys": [
+                    "ArrowRight"
+                  ],
+                  "duration_frames": 6
+                },
+                {
+                  "keys": [],
+                  "duration_frames": 0
+                }
+              ]
+            }
+          }
+        },
+        {
+          "recorded": {
+            "frame": 312,
+            "tool": "hold_keys",
+            "params": {
+              "keys": [
+                "ArrowRight"
+              ],
+              "duration_ms": 150
+            }
+          },
+          "replay": {
+            "frame": 312,
+            "tool": "skip",
+            "params": {}
+          }
+        },
+        {
+          "recorded": {
+            "frame": 328,
+            "tool": "skip",
+            "params": {}
+          },
+          "replay": {
+            "frame": 328,
+            "tool": "sequence",
+            "params": {
+              "steps": [
+                {
+                  "keys": [
+                    "ArrowDown"
+                  ],
+                  "duration_frames": 6
+                },
+                {
+                  "keys": [],
+                  "duration_frames": 0
+                }
+              ]
+            }
+          }
+        },
+        {
+          "recorded": {
+            "frame": 332,
+            "tool": "hold_keys",
+            "params": {
+              "keys": [
+                "ArrowRight"
+              ],
+              "duration_ms": 150
+            }
+          },
+          "replay": {
+            "frame": 332,
+            "tool": "skip",
+            "params": {}
+          }
+        },
+        {
+          "recorded": {
+            "frame": 336,
+            "tool": "hold_keys",
+            "params": {
+              "keys": [
+                "ArrowRight"
+              ],
+              "duration_ms": 100
+            }
+          },
+          "replay": {
+            "frame": 336,
+            "tool": "skip",
+            "params": {}
+          }
+        },
+        {
+          "recorded": {
+            "frame": 340,
+            "tool": "hold_keys",
+            "params": {
+              "keys": [
+                "ArrowRight"
+              ],
+              "duration_ms": 150
+            }
+          },
+          "replay": {
+            "frame": 340,
+            "tool": "skip",
+            "params": {}
+          }
+        },
+        {
+          "recorded": {
+            "frame": 344,
+            "tool": "hold_keys",
+            "params": {
+              "keys": [
+                "ArrowRight"
+              ],
+              "duration_ms": 150
+            }
+          },
+          "replay": {
+            "frame": 344,
+            "tool": "sequence",
+            "params": {
+              "steps": [
+                {
+                  "keys": [
+                    "ArrowLeft"
+                  ],
+                  "duration_frames": 6
+                },
+                {
+                  "keys": [],
+                  "duration_frames": 0
+                }
+              ]
+            }
+          }
+        },
+        {
+          "recorded": {
+            "frame": 360,
+            "tool": "hold_keys",
+            "params": {
+              "keys": [
+                "ArrowLeft"
+              ],
+              "duration_ms": 150
+            }
+          },
+          "replay": {
+            "frame": 360,
+            "tool": "sequence",
+            "params": {
+              "steps": [
+                {
+                  "keys": [
+                    "ArrowUp"
+                  ],
+                  "duration_frames": 6
+                },
+                {
+                  "keys": [],
+                  "duration_frames": 0
+                }
+              ]
+            }
+          }
+        },
+        {
+          "recorded": {
+            "frame": 364,
+            "tool": "hold_keys",
+            "params": {
+              "keys": [
+                "ArrowLeft"
+              ],
+              "duration_ms": 150
+            }
+          },
+          "replay": {
+            "frame": 364,
+            "tool": "skip",
+            "params": {}
+          }
+        },
+        {
+          "recorded": {
+            "frame": 372,
+            "tool": "hold_keys",
+            "params": {
+              "keys": [
+                "ArrowLeft"
+              ],
+              "duration_ms": 100
+            }
+          },
+          "replay": {
+            "frame": 372,
+            "tool": "skip",
+            "params": {}
+          }
+        },
+        {
+          "recorded": {
+            "frame": 376,
+            "tool": "skip",
+            "params": {}
+          },
+          "replay": {
+            "frame": 376,
+            "tool": "sequence",
+            "params": {
+              "steps": [
+                {
+                  "keys": [
+                    "ArrowRight"
+                  ],
+                  "duration_frames": 6
+                },
+                {
+                  "keys": [],
+                  "duration_frames": 0
+                }
+              ]
+            }
+          }
+        },
+        {
+          "recorded": {
+            "frame": 388,
+            "tool": "hold_keys",
+            "params": {
+              "keys": [
+                "ArrowLeft"
+              ],
+              "duration_ms": 150
+            }
+          },
+          "replay": {
+            "frame": 388,
+            "tool": "skip",
+            "params": {}
+          }
+        },
+        {
+          "recorded": {
+            "frame": 392,
+            "tool": "skip",
+            "params": {}
+          },
+          "replay": {
+            "frame": 392,
+            "tool": "sequence",
+            "params": {
+              "steps": [
+                {
+                  "keys": [
+                    "ArrowDown"
+                  ],
+                  "duration_frames": 6
+                },
+                {
+                  "keys": [],
+                  "duration_frames": 0
+                }
+              ]
+            }
+          }
+        },
+        {
+          "recorded": {
+            "frame": 400,
+            "tool": "hold_keys",
+            "params": {
+              "keys": [
+                "ArrowLeft"
+              ],
+              "duration_ms": 150
+            }
+          },
+          "replay": {
+            "frame": 400,
+            "tool": "skip",
+            "params": {}
+          }
+        },
+        {
+          "recorded": {
+            "frame": 408,
+            "tool": "hold_keys",
+            "params": {
+              "keys": [
+                "ArrowLeft"
+              ],
+              "duration_ms": 150
+            }
+          },
+          "replay": {
+            "frame": 408,
+            "tool": "skip",
+            "params": {}
+          }
+        },
+        {
+          "recorded": {
+            "frame": 412,
+            "tool": "hold_keys",
+            "params": {
+              "keys": [
+                "ArrowLeft"
+              ],
+              "duration_ms": 150
+            }
+          },
+          "replay": {
+            "frame": 412,
+            "tool": "sequence",
+            "params": {
+              "steps": [
+                {
+                  "keys": [
+                    "ArrowLeft"
+                  ],
+                  "duration_frames": 6
+                },
+                {
+                  "keys": [],
+                  "duration_frames": 0
+                }
+              ]
+            }
+          }
+        },
+        {
+          "recorded": {
+            "frame": 416,
+            "tool": "hold_keys",
+            "params": {
+              "keys": [
+                "ArrowLeft"
+              ],
+              "duration_ms": 150
+            }
+          },
+          "replay": {
+            "frame": 416,
+            "tool": "skip",
+            "params": {}
+          }
+        },
+        {
+          "recorded": {
+            "frame": 420,
+            "tool": "hold_keys",
+            "params": {
+              "keys": [
+                "ArrowLeft"
+              ],
+              "duration_ms": 100
+            }
+          },
+          "replay": {
+            "frame": 420,
+            "tool": "skip",
+            "params": {}
+          }
+        },
+        {
+          "recorded": {
+            "frame": 432,
+            "tool": "skip",
+            "params": {}
+          },
+          "replay": {
+            "frame": 432,
+            "tool": "sequence",
+            "params": {
+              "steps": [
+                {
+                  "keys": [
+                    "ArrowUp"
+                  ],
+                  "duration_frames": 6
+                },
+                {
+                  "keys": [],
+                  "duration_frames": 0
+                }
+              ]
+            }
+          }
+        },
+        {
+          "recorded": {
+            "frame": 444,
+            "tool": "hold_keys",
+            "params": {
+              "keys": [
+                "ArrowRight"
+              ],
+              "duration_ms": 150
+            }
+          },
+          "replay": {
+            "frame": 444,
+            "tool": "skip",
+            "params": {}
+          }
+        },
+        {
+          "recorded": {
+            "frame": 452,
+            "tool": "skip",
+            "params": {}
+          },
+          "replay": {
+            "frame": 452,
+            "tool": "sequence",
+            "params": {
+              "steps": [
+                {
+                  "keys": [
+                    "ArrowRight"
+                  ],
+                  "duration_frames": 6
+                },
+                {
+                  "keys": [],
+                  "duration_frames": 0
+                }
+              ]
+            }
+          }
+        },
+        {
+          "recorded": {
+            "frame": 472,
+            "tool": "skip",
+            "params": {}
+          },
+          "replay": {
+            "frame": 472,
+            "tool": "sequence",
+            "params": {
+              "steps": [
+                {
+                  "keys": [
+                    "ArrowDown"
+                  ],
+                  "duration_frames": 6
+                },
+                {
+                  "keys": [],
+                  "duration_frames": 0
+                }
+              ]
+            }
+          }
+        },
+        {
+          "recorded": {
+            "frame": 492,
+            "tool": "skip",
+            "params": {}
+          },
+          "replay": {
+            "frame": 492,
+            "tool": "sequence",
+            "params": {
+              "steps": [
+                {
+                  "keys": [
+                    "ArrowLeft"
+                  ],
+                  "duration_frames": 6
+                },
+                {
+                  "keys": [],
+                  "duration_frames": 0
+                }
+              ]
+            }
+          }
+        },
+        {
+          "recorded": {
+            "frame": 512,
+            "tool": "skip",
+            "params": {}
+          },
+          "replay": {
+            "frame": 512,
+            "tool": "sequence",
+            "params": {
+              "steps": [
+                {
+                  "keys": [
+                    "ArrowUp"
+                  ],
+                  "duration_frames": 6
+                },
+                {
+                  "keys": [],
+                  "duration_frames": 0
+                }
+              ]
+            }
+          }
+        },
+        {
+          "recorded": {
+            "frame": 532,
+            "tool": "skip",
+            "params": {}
+          },
+          "replay": {
+            "frame": 532,
+            "tool": "sequence",
+            "params": {
+              "steps": [
+                {
+                  "keys": [
+                    "ArrowRight"
+                  ],
+                  "duration_frames": 6
+                },
+                {
+                  "keys": [],
+                  "duration_frames": 0
+                }
+              ]
+            }
+          }
+        },
+        {
+          "recorded": {
+            "frame": 552,
+            "tool": "skip",
+            "params": {}
+          },
+          "replay": {
+            "frame": 552,
+            "tool": "sequence",
+            "params": {
+              "steps": [
+                {
+                  "keys": [
+                    "ArrowDown"
+                  ],
+                  "duration_frames": 6
+                },
+                {
+                  "keys": [],
+                  "duration_frames": 0
+                }
+              ]
+            }
+          }
+        },
+        {
+          "recorded": {
+            "frame": 572,
+            "tool": "skip",
+            "params": {}
+          },
+          "replay": {
+            "frame": 572,
+            "tool": "sequence",
+            "params": {
+              "steps": [
+                {
+                  "keys": [
+                    "ArrowLeft"
+                  ],
+                  "duration_frames": 6
+                },
+                {
+                  "keys": [],
+                  "duration_frames": 0
+                }
+              ]
+            }
+          }
+        },
+        {
+          "recorded": {
+            "frame": 592,
+            "tool": "skip",
+            "params": {}
+          },
+          "replay": {
+            "frame": 592,
+            "tool": "sequence",
+            "params": {
+              "steps": [
+                {
+                  "keys": [
+                    "ArrowUp"
+                  ],
+                  "duration_frames": 6
+                },
+                {
+                  "keys": [],
+                  "duration_frames": 0
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "failure": null,
+      "completed": true,
+      "passed": false,
+      "ordered_requests": "2b0cc259031b49711f4608e2211ef76a0b4d21d4e92547959fa9268916b54805",
+      "replay_and_validation_ms": {
+        "mean": 0.645,
+        "maximum": 1.77,
+        "slowest_frame": 532,
+        "over_200ms": 0
+      },
+      "original_score": 8,
+      "original_relay_ms": {
+        "median": 4.087,
+        "p95": 6.847,
+        "maximum": 11.781
+      }
+    },
+    "unseen/track-trial": {
+      "recorded_notebook": "d10acad36844bbd46e9927ca8ffb5be1fa93a4e4d35a299b4912008b83a0e4b2",
+      "seed": 1209655322,
+      "evidence": {
+        "practice.json": "05321ee16705fc6f32e91919f0473ef38d2d7132a09e201d61ec70086a6fe67e",
+        "gga_run_details.json": "0946030ee42721849aa9b1c953210f25b3ae26f3cf313095c44f8f752955c1ac",
+        "turns.jsonl": "3cec74a66afb1530e3c7df58197167abe7ec41795dd647edf9b79d69047c9dcd",
+        "pictures.json": "02216aefbb69598f7b00c309c4f46bff3bd2afa3e66bf424361acabe77be7250",
+        "camera-requests.jsonl": "3ecf010df73a509e0af7cbb58246ca109d8a14b06c26dc0fcc7098ff9e1ab020"
+      },
+      "verified_requests": 149,
+      "camera_samples": 596,
+      "verified_receipts": 148,
+      "callbacks": 149,
+      "matching_actions": 141,
+      "differences": [
+        {
+          "recorded": {
+            "frame": 4,
+            "tool": "click",
+            "params": {
+              "y": 163,
+              "x": 158
+            }
+          },
+          "replay": {
+            "frame": 4,
+            "tool": "skip",
+            "params": {}
+          }
+        },
+        {
+          "recorded": {
+            "frame": 16,
+            "tool": "click",
+            "params": {
+              "y": 282,
+              "x": 472
+            }
+          },
+          "replay": {
+            "frame": 16,
+            "tool": "skip",
+            "params": {}
+          }
+        },
+        {
+          "recorded": {
+            "frame": 28,
+            "tool": "click",
+            "params": {
+              "y": 165,
+              "x": 511
+            }
+          },
+          "replay": {
+            "frame": 28,
+            "tool": "skip",
+            "params": {}
+          }
+        },
+        {
+          "recorded": {
+            "frame": 40,
+            "tool": "click",
+            "params": {
+              "y": 279,
+              "x": 126
+            }
+          },
+          "replay": {
+            "frame": 40,
+            "tool": "skip",
+            "params": {}
+          }
+        },
+        {
+          "recorded": {
+            "frame": 52,
+            "tool": "click",
+            "params": {
+              "y": 330,
+              "x": 304
+            }
+          },
+          "replay": {
+            "frame": 52,
+            "tool": "skip",
+            "params": {}
+          }
+        },
+        {
+          "recorded": {
+            "frame": 64,
+            "tool": "click",
+            "params": {
+              "y": 93,
+              "x": 476
+            }
+          },
+          "replay": {
+            "frame": 64,
+            "tool": "skip",
+            "params": {}
+          }
+        },
+        {
+          "recorded": {
+            "frame": 76,
+            "tool": "click",
+            "params": {
+              "y": 348,
+              "x": 162
+            }
+          },
+          "replay": {
+            "frame": 76,
+            "tool": "skip",
+            "params": {}
+          }
+        },
+        {
+          "recorded": {
+            "frame": 88,
+            "tool": "click",
+            "params": {
+              "y": 88,
+              "x": 344
+            }
+          },
+          "replay": {
+            "frame": 88,
+            "tool": "skip",
+            "params": {}
+          }
+        }
+      ],
+      "failure": null,
+      "completed": true,
+      "passed": false,
+      "ordered_requests": "a9ce557904d8f6f79e41be40b1002ba4c916ac979145e63c926c17d82aa8aab7",
+      "replay_and_validation_ms": {
+        "mean": 0.052,
+        "maximum": 0.543,
+        "slowest_frame": 4,
+        "over_200ms": 0
+      },
+      "original_score": 8,
+      "original_relay_ms": {
+        "median": 11.569,
+        "p95": 20.137,
+        "maximum": 38.63
+      }
+    },
+    "unseen/match-trial": {
+      "recorded_notebook": "d10acad36844bbd46e9927ca8ffb5be1fa93a4e4d35a299b4912008b83a0e4b2",
+      "seed": 3835813305,
+      "evidence": {
+        "practice.json": "c180ff5e1b8f5e690168c2a640d30a6cebbb294a56c055abde31448eb6345111",
+        "gga_run_details.json": "b0d10846447811db87c480c739c7495179bcbf8f9a90b120f76715de126fdcbe",
+        "turns.jsonl": "22567f19159f2443898a6f5fbfaab34f746ddcdfeb42abe087604db85ef95619",
+        "pictures.json": "11d79997c1f68939190c5dfa1efd29c6c36b47e35ad357325529426b197cc3cd",
+        "camera-requests.jsonl": "0adc90936b254ecd8d23b4424edc8a89a9b832852fbe9d84ac137d9cfac95a73"
+      },
+      "verified_requests": 149,
+      "camera_samples": 596,
+      "verified_receipts": 148,
+      "callbacks": 149,
+      "matching_actions": 149,
+      "differences": [],
+      "failure": null,
+      "completed": true,
+      "passed": true,
+      "ordered_requests": "d1c97aa6a3cf1387c7eae0bf5523084b3c37c6f70ffa16d43e55b1db6a79b041",
+      "replay_and_validation_ms": {
+        "mean": 1.616,
+        "maximum": 3.357,
+        "slowest_frame": 108,
+        "over_200ms": 0
+      },
+      "original_score": 8,
+      "original_relay_ms": {
+        "median": 3.274,
+        "p95": 7.233,
+        "maximum": 31.59
+      }
+    },
+    "unseen/push-trial": {
+      "recorded_notebook": "d10acad36844bbd46e9927ca8ffb5be1fa93a4e4d35a299b4912008b83a0e4b2",
+      "seed": 3249998179,
+      "evidence": {
+        "practice.json": "2b55705eed2a0707dd2148bbb89ae8b3d3ffecf23dfadfeb36a8bb53ac1583e8",
+        "gga_run_details.json": "8f8aae9d286499c36d7d0d5f7e98688220acfbea059230258c3684cb7c04dee5",
+        "turns.jsonl": "6eb599f686e375a0ff11b6ffffbfad43f2044af95c93aaa4efe64e0c3670c681",
+        "pictures.json": "9ec038fa6fd70d510c1706f5b19b38ccb9ef71be9ea8ccff3e51df408f9b9dd4",
+        "camera-requests.jsonl": "8d853dcc7c75fa70c52c1d0fd2b388daffe988a7dd534eab2047e84d6a8b75c1"
+      },
+      "verified_requests": 149,
+      "camera_samples": 596,
+      "verified_receipts": 148,
+      "callbacks": 149,
+      "matching_actions": 149,
+      "differences": [],
+      "failure": null,
+      "completed": true,
+      "passed": true,
+      "ordered_requests": "1cdff2bbb770fbf9bb1966663c2d7958ea3e95f24369b1a8055312f9f4ea7b68",
+      "replay_and_validation_ms": {
+        "mean": 0.973,
+        "maximum": 5.8,
+        "slowest_frame": 252,
+        "over_200ms": 0
+      },
+      "original_score": 8,
+      "original_relay_ms": {
+        "median": 2.397,
+        "p95": 9.575,
+        "maximum": 27.345
+      }
+    }
+  },
+  "streams": 22,
+  "verified_requests": 3278,
+  "camera_samples": 13112,
+  "verified_receipts": 3256,
+  "callbacks": 3278,
+  "matching_actions": 3198,
+  "mismatches": 80,
+  "over_200ms": 1,
+  "passed": false
+}

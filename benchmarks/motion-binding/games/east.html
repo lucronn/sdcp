@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Tideglow</title>
+<style>
+  html, body { margin: 0; background: #061522; overflow: hidden; }
+  canvas { display: block; cursor: crosshair; }
+</style>
+<canvas width="640" height="400" aria-label="Tideglow pearl hunt"></canvas>
+<script>
+"use strict";
+const sea = document.querySelector("canvas");
+const pen = sea.getContext("2d");
+const mines = [[135, 151], [156, 297], [489, 158], [300, 295]];
+const launches = [
+  [268, 204, 2, 1],
+  [580, 215, -1.8, 1.5],
+  [238, 92, 2, 1.3],
+  [70, 220, 2.1, -1.1],
+  [462, 330, -1.3, -1.8],
+  [300, 180, -1.75, 1.4]
+];
+let launch = 0;
+let [x, y, vx, vy] = launches[launch];
+let pearls = 0;
+let frozen = 0;
+let ripple = null;
+
+sea.addEventListener("mousedown", event => {
+  if (event.button !== 0 || frozen) return;
+  const px = event.offsetX;
+  const py = event.offsetY;
+  for (const [mx, my] of mines) {
+    if (Math.hypot(px - mx, py - my) <= 28) {
+      frozen = 16;
+      return;
+    }
+  }
+  if (Math.hypot(px - x, py - y) <= 28) {
+    pearls++;
+    ripple = { x, y, age: 0 };
+    do {
+      launch = (launch + 1) % launches.length;
+      [x, y, vx, vy] = launches[launch];
+    } while (Math.hypot(x - px, y - py) < 150);
+  }
+});
+
+function advance() {
+  if (frozen) frozen--;
+  if (ripple && ++ripple.age > 10) ripple = null;
+  x += vx;
+  y += vy;
+  if (x < 40 || x > 600) {
+    x = x < 40 ? 80 - x : 1200 - x;
+    vx = -vx;
+  }
+  if (y < 80 || y > 360) {
+    y = y < 80 ? 160 - y : 720 - y;
+    vy = -vy;
+  }
+  for (const [mx, my] of mines) {
+    const distance = Math.hypot(x - mx, y - my);
+    if (distance >= 60) continue;
+    const nx = (x - mx) / distance;
+    const ny = (y - my) / distance;
+    const speedInward = vx * nx + vy * ny;
+    x += (60 - distance) * nx;
+    y += (60 - distance) * ny;
+    vx -= 2 * speedInward * nx;
+    vy -= 2 * speedInward * ny;
+  }
+}
+
+function disc(cx, cy, radius, color) {
+  pen.beginPath();
+  pen.arc(cx, cy, radius, 0, Math.PI * 2);
+  pen.fillStyle = color;
+  pen.fill();
+}
+
+const water = pen.createLinearGradient(0, 35, 0, 400);
+water.addColorStop(0, "#155270");
+water.addColorStop(1, "#061b32");
+function drawWater() {
+  pen.fillStyle = water;
+  pen.fillRect(0, 35, 640, 365);
+  pen.fillStyle = "#a0ebff0c";
+  for (const start of [130, 205, 498, 615]) {
+    pen.beginPath();
+    pen.moveTo(start, 35);
+    pen.lineTo(start + 32, 35);
+    pen.lineTo(start - 65, 400);
+    pen.lineTo(start - 175, 400);
+    pen.fill();
+  }
+  for (let i = 0; i < 64; i++) {
+    disc(i * 127 % 640, 40 + i * i * 29 % 355, 1 + i % 3 / 2, "#73afc348");
+  }
+  pen.fillStyle = "#04172a";
+  pen.beginPath();
+  pen.moveTo(0, 400);
+  for (let i = 0; i <= 640; i += 20) {
+    pen.lineTo(i, 385 + Math.sin(i / 45) * 7 + Math.sin(i / 7) * 4);
+  }
+  pen.lineTo(640, 400);
+  pen.fill();
+}
+
+function drawMine(mx, my) {
+  pen.save();
+  pen.translate(mx, my);
+  pen.fillStyle = "#f64a51";
+  for (let i = 0; i < 8; i++) {
+    pen.fillRect(-4, -28, 8, 9);
+    pen.rotate(Math.PI / 4);
+  }
+  disc(0, 0, 24, "#650e28");
+  disc(0, 0, 22, "#ff6166");
+  disc(0, 0, 19, "#d61f38");
+  pen.strokeStyle = "#ffffff";
+  pen.lineWidth = 6;
+  pen.lineCap = "round";
+  pen.beginPath();
+  pen.moveTo(-8, -8);
+  pen.lineTo(8, 8);
+  pen.moveTo(8, -8);
+  pen.lineTo(-8, 8);
+  pen.stroke();
+  pen.restore();
+}
+
+function drawPearl() {
+  if (ripple) {
+    pen.strokeStyle = "rgba(152,255,214," + (1 - ripple.age / 10) + ")";
+    pen.lineWidth = 2;
+    pen.beginPath();
+    pen.arc(ripple.x, ripple.y, 22 + ripple.age * 2, 0, Math.PI * 2);
+    pen.stroke();
+  }
+  disc(x, y, 30, "#003939");
+  disc(x, y, 28, "#b0ffbe");
+  disc(x, y, 25, "#007b61");
+  const sheen = pen.createRadialGradient(x - 7, y - 10, 2, x, y, 23);
+  sheen.addColorStop(0, "#efffd1");
+  sheen.addColorStop(0.5, "#76ff87");
+  sheen.addColorStop(1, "#00df89");
+  disc(x, y, 22, sheen);
+  disc(x - 7, y - 10, 5, "#ffffff");
+}
+
+function drawPanel() {
+  pen.fillStyle = "#061522";
+  pen.fillRect(0, 0, 640, 35);
+  pen.font = "bold 16px sans-serif";
+  pen.fillStyle = "#9fffd8";
+  pen.fillText("TIDEGLOW", 16, 23);
+  pen.textAlign = "right";
+  pen.fillStyle = frozen ? "#ff898d" : "#d0ecf6";
+  pen.fillText(frozen ? "FROZEN" : "PEARLS  " + pearls, 624, 23);
+  pen.textAlign = "left";
+  for (let i = 0; i < 8; i++) {
+    disc(208 + 32 * i, 16, 10, i < pearls ? "#ffffff" : "#454e58");
+  }
+}
+
+let previous;
+function frame(time) {
+  if (previous === undefined) previous = time - 50;
+  while (time - previous >= 50) {
+    advance();
+    previous += 50;
+  }
+  drawWater();
+  for (const [mx, my] of mines) drawMine(mx, my);
+  drawPearl();
+  drawPanel();
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</html>

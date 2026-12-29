@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Skyfair</title>
+<style>
+  body { margin: 0; overflow: hidden; background: #f8ebc8; }
+  canvas { display: block; cursor: crosshair; }
+</style>
+<canvas width="640" height="400"></canvas>
+<script>
+"use strict";
+const canvas = document.querySelector("canvas");
+const ctx = canvas.getContext("2d");
+const mark = { x: 169, y: 153, vx: -5, vy: -3, top: 137, bottom: 299 };
+const dangers = [
+  { x: 516, y: 70, vx: 7, vy: 1, top: 60, bottom: 88 },
+  { x: 278, y: 354, vx: -4, vy: 2, top: 348, bottom: 374 }
+];
+let hits = 0;
+let stunned = 0;
+let sparkle = 0;
+
+function bounce(disc) {
+  disc.x += disc.vx;
+  disc.y += disc.vy;
+  if (disc.x < 40 || disc.x > 600) {
+    const edge = disc.x < 40 ? 40 : 600;
+    disc.x = 2 * edge - disc.x;
+    disc.vx *= -1;
+  }
+  if (disc.y < disc.top || disc.y > disc.bottom) {
+    const edge = disc.y < disc.top ? disc.top : disc.bottom;
+    disc.y = 2 * edge - disc.y;
+    disc.vy *= -1;
+  }
+}
+
+canvas.addEventListener("mousedown", event => {
+  if (event.button !== 0 || stunned) return;
+  const distance = disc => Math.hypot(event.offsetX - disc.x, event.offsetY - disc.y);
+  if (distance(mark) <= 23) {
+    hits++;
+    sparkle = 5;
+  } else if (dangers.some(disc => distance(disc) <= 22)) {
+    stunned = 16;
+  }
+});
+
+function circle(x, y, radius, fill) {
+  ctx.fillStyle = fill;
+  ctx.beginPath();
+  ctx.arc(x, y, radius, 0, 2 * Math.PI);
+  ctx.fill();
+}
+
+const sky = ctx.createLinearGradient(0, 35, 0, 350);
+sky.addColorStop(0, "#84c7d5");
+sky.addColorStop(1, "#fff1ce");
+
+function landscape() {
+  ctx.fillStyle = sky;
+  ctx.fillRect(0, 35, 640, 365);
+  for (const [x, y] of [[60, 127], [371, 78], [556, 217]]) {
+    ctx.fillStyle = "#fff9e4";
+    ctx.beginPath();
+    ctx.moveTo(x - 76, y);
+    ctx.quadraticCurveTo(x - 60, y - 20, x - 32, y - 13);
+    ctx.bezierCurveTo(x - 18, y - 47, x + 25, y - 47, x + 36, y - 12);
+    ctx.quadraticCurveTo(x + 60, y - 16, x + 73, y);
+    ctx.fill();
+  }
+  ctx.fillStyle = "#e1c68e";
+  ctx.beginPath();
+  ctx.moveTo(0, 271);
+  ctx.quadraticCurveTo(136, 350, 314, 304);
+  ctx.quadraticCurveTo(505, 256, 640, 317);
+  ctx.lineTo(640, 400);
+  ctx.lineTo(0, 400);
+  ctx.fill();
+  ctx.fillStyle = "#b9966e";
+  ctx.beginPath();
+  ctx.moveTo(0, 354);
+  ctx.bezierCurveTo(180, 245, 358, 442, 640, 295);
+  ctx.lineTo(640, 400);
+  ctx.lineTo(0, 400);
+  ctx.fill();
+}
+
+function drawMark() {
+  circle(mark.x, mark.y, 23, "#103d36");
+  circle(mark.x, mark.y, 21, "#00a651");
+  circle(mark.x, mark.y, 15, "#fffee4");
+  circle(mark.x, mark.y, 10, "#008743");
+  if (!sparkle) return;
+  ctx.save();
+  ctx.translate(mark.x, mark.y);
+  ctx.fillStyle = "#066749";
+  for (let i = 0; i < 8; i++) {
+    ctx.rotate(Math.PI / 4);
+    ctx.fillRect(-2, 37 - sparkle * 2, 4, sparkle + 2);
+  }
+  ctx.restore();
+}
+
+function drawDanger(disc) {
+  circle(disc.x, disc.y, 22, "#782332");
+  circle(disc.x, disc.y, 20, "#e83839");
+  ctx.save();
+  ctx.translate(disc.x, disc.y);
+  ctx.rotate(Math.PI / 4);
+  ctx.fillStyle = "#fff9ed";
+  ctx.fillRect(-13, -3, 26, 6);
+  ctx.fillRect(-3, -13, 6, 26);
+  ctx.restore();
+}
+
+function panel() {
+  ctx.fillStyle = "#222936";
+  ctx.fillRect(0, 0, 640, 35);
+  ctx.fillStyle = "#fff1ce";
+  ctx.font = "bold 21px serif";
+  ctx.fillText("SKYFAIR", 18, 24);
+  ctx.fillStyle = stunned ? "#ff8685" : "#dbffe5";
+  ctx.font = "bold 15px sans-serif";
+  ctx.textAlign = "right";
+  ctx.fillText(stunned ? "STUNNED" : "HIT GREEN", 622, 23);
+  ctx.textAlign = "start";
+  for (let i = 0; i < 8; i++) {
+    circle(208 + 32 * i, 16, 10, i < hits ? "#ffffff" : "#454e58");
+  }
+}
+
+function draw() {
+  landscape();
+  drawMark();
+  dangers.forEach(drawDanger);
+  panel();
+}
+
+function frame() {
+  bounce(mark);
+  dangers.forEach(bounce);
+  if (stunned) stunned--;
+  if (sparkle) sparkle--;
+  draw();
+  requestAnimationFrame(frame);
+}
+draw();
+requestAnimationFrame(frame);
+</script>
+</html>

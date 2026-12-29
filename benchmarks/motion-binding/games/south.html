@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Glass Tide</title>
+<style>
+  body { margin: 0; overflow: hidden; background: #071625; }
+  canvas { display: block; }
+</style>
+<canvas width="640" height="400"></canvas>
+<script>
+"use strict";
+const ctx = document.querySelector("canvas").getContext("2d");
+const held = new Set();
+const ball = { x: 295, y: 98, vx: -4, vy: 10 };
+let paddle = 320;
+let running = false;
+let returns = 0;
+let misses = 0;
+let flash = 0;
+
+window.addEventListener("keydown", event => {
+  if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+    event.preventDefault();
+    held.add(event.key);
+    running = true;
+  }
+});
+window.addEventListener("keyup", event => held.delete(event.key));
+window.addEventListener("blur", () => held.clear());
+
+function advance() {
+  if (!running) return;
+  const direction = Number(held.has("ArrowRight")) - Number(held.has("ArrowLeft"));
+  paddle = Math.max(71, Math.min(569, paddle + 12 * direction));
+  if (flash) flash--;
+  ball.x += ball.vx;
+  ball.y += ball.vy;
+  if (ball.x < 24 || ball.x > 616) {
+    const wall = ball.x < 24 ? 24 : 616;
+    ball.x = 2 * wall - ball.x;
+    ball.vx *= -1;
+  }
+  if (ball.y === 58) ball.vy = 10;
+  if (ball.y === 348 && Math.abs(ball.x - paddle) <= 60) {
+    ball.vy = -10;
+    returns++;
+    flash = 6;
+  }
+  if (ball.y > 411) {
+    misses++;
+    const side = misses % 2 ? 1 : -1;
+    ball.x = 320 + side * 25;
+    ball.y = 98;
+    ball.vx = side * 4;
+  }
+}
+
+function disc(x, y, radius, color) {
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.arc(x, y, radius, 0, Math.PI * 2);
+  ctx.fill();
+}
+
+const water = ctx.createLinearGradient(0, 34, 0, 400);
+water.addColorStop(0, "#164762");
+water.addColorStop(1, "#071627");
+
+function drawTank() {
+  ctx.fillStyle = water;
+  ctx.fillRect(0, 34, 640, 366);
+  ctx.fillStyle = "#95f8f70b";
+  for (let x = 30; x < 710; x += 142) {
+    ctx.beginPath();
+    ctx.moveTo(x, 47);
+    ctx.lineTo(x + 36, 47);
+    ctx.lineTo(x - 28, 310);
+    ctx.lineTo(x - 114, 310);
+    ctx.fill();
+  }
+  ctx.fillStyle = "#081c30";
+  ctx.beginPath();
+  ctx.moveTo(0, 266);
+  ctx.bezierCurveTo(96, 257, 141, 363, 320, 332);
+  ctx.bezierCurveTo(487, 301, 520, 337, 640, 259);
+  ctx.lineTo(640, 400);
+  ctx.lineTo(0, 400);
+  ctx.fill();
+  ctx.fillStyle = "#427d94";
+  ctx.fillRect(9, 43, 622, 4);
+  for (const x of [9, 627]) {
+    ctx.fillRect(x, 43, 4, 341);
+    for (let y = 65; y < 380; y += 22) ctx.fillRect(x - 4, y, 12, 2);
+  }
+}
+
+function drawPaddle() {
+  ctx.save();
+  ctx.translate(paddle, 359);
+  ctx.fillStyle = flash ? "#bffff5" : "#42d9ff";
+  ctx.beginPath();
+  ctx.moveTo(-58, 0);
+  ctx.lineTo(58, 0);
+  ctx.lineTo(58, 10);
+  ctx.lineTo(50, 17);
+  ctx.lineTo(-50, 17);
+  ctx.lineTo(-58, 10);
+  ctx.fill();
+  ctx.fillStyle = "#d2ffff";
+  ctx.fillRect(-58, 0, 116, 3);
+  ctx.fillStyle = "#125681";
+  for (let i = -2; i <= 2; i++) ctx.fillRect(i * 7 - 1, 6, 3, 7);
+  ctx.restore();
+}
+
+function drawPanel() {
+  ctx.fillStyle = "#08121e";
+  ctx.fillRect(0, 0, 640, 35);
+  ctx.fillStyle = "#a6e4ff";
+  ctx.font = "bold 16px sans-serif";
+  ctx.fillText("GLASS TIDE", 18, 23);
+  ctx.fillText("RETURNS", 535, 23);
+  for (let i = 0; i < 8; i++) {
+    disc(208 + 32 * i, 16, 10, i < returns ? "#ffffff" : "#454e58");
+  }
+}
+
+function draw() {
+  drawTank();
+  if (!running) {
+    ctx.textAlign = "center";
+    ctx.font = "bold 16px sans-serif";
+    ctx.fillStyle = "#c5efff";
+    ctx.fillText("Move left or right to serve", 320, 320);
+    ctx.textAlign = "start";
+  }
+  drawPaddle();
+  disc(ball.x, ball.y, 11, "#ffed98");
+  disc(ball.x, ball.y, 9, "#ffab22");
+  disc(ball.x - 3, ball.y - 4, 3, "#fff7cf");
+  drawPanel();
+}
+
+function frame() {
+  advance();
+  draw();
+  requestAnimationFrame(frame);
+}
+draw();
+requestAnimationFrame(frame);
+</script>
+</html>

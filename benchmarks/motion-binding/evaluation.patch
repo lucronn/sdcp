@@ -1,0 +1,106 @@
+--- a/circuit.py
++++ b/circuit.py
+@@ -13,11 +13,11 @@
+
+ HERE = Path(__file__).resolve().parent
+ SERIES = json.loads((HERE / "series.json").read_bytes())
+-KNOWN = ("rally", "aim", "tiles", "depot", "cross", "carry")
+-FRESH = ("volley", "strike", "align", "cargo")
+-UNSEEN = ("serve", "track", "match", "push")
+-MOTION = ("court", "range", "return", "flight")
+-GAMES = {"known": KNOWN, "fresh": FRESH, "unseen": UNSEEN, "motion": MOTION}[SERIES["set"]]
++GROUPS = {
++    "rematch": ("court", "range", "return", "flight"),
++    "transfer": ("north", "east", "south", "west"),
++}
++GAMES = GROUPS[SERIES["set"]]
+ PLAYERS = {
+     "parent": "34ba5f74331404a30becdd0f58142ab0566c4cdf056124175f63f7c8af242baa",
+     "trial": SERIES["notebook"],
+@@ -93,7 +93,7 @@
+                 manifest=digest(path.with_suffix(".json")), proof=proof,
+                 proof_agent=sha256(proof_source(proof).encode()).hexdigest(),
+                 proof_book=sha256(notebook.encode()).hexdigest(),
+-                order=list(PLAYERS) if GAMES == KNOWN or GAMES.index(name) % 2 == 0 else list(reversed(PLAYERS)))
++                order=list(PLAYERS) if GAMES.index(name) % 2 == 0 else list(reversed(PLAYERS)))
+
+
+ def staged_kit(base, dest, case):
+--- a/archive.py
++++ b/archive.py
+@@ -1,4 +1,4 @@
+-"""Pack the new camera records. The three earlier sets reuse verified #389 files."""
++"""Pack the new camera records. Include both notebooks and the opening control."""
+ from argparse import ArgumentParser
+ from hashlib import sha256
+ from io import BytesIO
+@@ -13,7 +13,7 @@
+
+ driver = run_path(str(Path(__file__).with_name("circuit.py")))
+ GAMES, PLAYERS = driver["GAMES"], driver["PLAYERS"]
+-ROLES = ("proof", *PLAYERS) if driver["SERIES"]["set"] == "motion" else ("trial",)
++ROLES = ("proof", *PLAYERS)
+ FILES = ("practice.json", "gga_run_details.json", "submission.parquet", "turns.jsonl",
+          "pictures.json", "camera-requests.jsonl")
+ PRIVATE = re.compile(rb"/(?:Users|home|root|var|tmp|private|srv|mnt)/|file://|Bearer\s|"
+--- a/film.py
++++ b/film.py
+@@ -14,7 +14,7 @@
+ SIZE, FPS = (1360, 960), 20
+ PAPER, INK, SUB = "#f6f7fa", "#101f35", "#445773"
+ BLUE, GREEN = "#244bd4", "#00705f"
+-PLAYERS = {"parent": (32, "Before   /   #389", INK), "trial": (688, "After   /   #390", BLUE)}
++PLAYERS = {"parent": (32, "Before   /   #389", INK), "trial": (688, "After   /   #391", BLUE)}
+
+
+ def fonts(folder):
+@@ -88,10 +88,8 @@
+     group = plan["series"]["set"]
+     four = len(plan["cases"]) == 4
+     title, question = {
+-        "known": ("Can it keep the earlier wins?", "The last build scored in four of these six games."),
+-        "fresh": ("Can it still clear all four?", "The previous player scored 32 points out of 32."),
+-        "unseen": ("Two games without a point", "Can SDCP read the controls in time to serve and shoot?"),
+-        "motion": ("Four new motion games", "I froze both players before anyone wrote these games."),
++        "rematch": ("Four games SDCP sat out", "The previous player waited for all 596 turns. Can it start playing?"),
++        "transfer": ("Four games written after the freeze", "I gave both players the same view and 200 ms to respond."),
+     }[group]
+     frame, _, text = page(faces, title)
+     text(32, 172, question, "name")
+@@ -137,6 +135,12 @@
+             status = request(row) if active else "Wait"
+             draw.text((x, 641), status, font=faces["bold"], fill=color if active else SUB, anchor="ls")
+             total = f"{count[role]} input" + ("" if count[role] == 1 else "s")
++            total += f"   /   {row['relay_ms']:.1f} ms"
++            assert faces["bold"].getlength(status) + faces["text"].getlength(total) < 634
++            if row["tool"] == "click":
++                cx, cy = x + row["params"]["x"], 196 + row["params"]["y"]
++                for radius, ink in ((12, INK), (10, "white")):
++                    draw.ellipse((cx - radius, cy - radius, cx + radius, cy + radius), outline=ink, width=2)
+             draw.text((x + 638, 641), total, font=faces["text"], fill=SUB, anchor="rs")
+         example_tick = min(i + 1, len(examples))
+         frame.paste(picture(examples[example_tick], 320), (54, 707))
+@@ -163,7 +167,7 @@
+     text(54, 769, "Games with a point", "name", "white")
+     for x, role in zip((970, 1306), PLAYERS, strict=True):
+         text(x, 769, f"{len(results['progress'][role])} / {len(results['games'])}", "large", "white", 230, "rs")
+-    text(32, 881, "One 30-second game per player. The score comes from the visible lights.", "text", SUB)
++    text(32, 881, "Each light is one point. Times show the recorded round trip per reply.", "text", SUB)
+     text(32, 924, "Local practice   /   Last ranked submission on Kaggle   0.164", "label", BLUE)
+     yield frame.tobytes(), 120
+
+--- a/test_circuit.py
++++ b/test_circuit.py
+@@ -38,9 +38,10 @@
+                 grade["lamps"](picture(states))
+
+     def test_corrupt_control(self):
+-        case = grade["driver"]["case_for"]("carry")
++        name = grade["GAMES"][0]
++        case = grade["driver"]["case_for"](name)
+         with TemporaryDirectory() as temp:
+-            root = copytree(args.lab / "pairs/carry-proof", Path(temp) / "test")
++            root = copytree(args.lab / "pairs" / (name + "-proof"), Path(temp) / "test")
+
+             def check():
+                 return grade["measure"](root, case, case["proof_book"], case["proof_agent"], tools, proof=True)

@@ -2,6 +2,16 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Four rematches won. One new game won.
+
+Last time SDCP watched four games without moving. This time it scored **8/8 in all four**. Then I froze the code and had three other agents write four more games.
+
+It got **8/8 on Glass Tide**. In Floe Volley it waited for the ball to move. The ball was waiting for SDCP.
+
+The other two games tripped up the instruction reader. I needed two new wins and got one, so I kept the previous player. My Kaggle score is **0.164**.
+
+[Watch the rematches](media/practice-demos/motion-binding/rematch.mp4) · [Watch the new games](media/practice-demos/motion-binding/transfer.mp4) · [What failed and why](benchmarks/motion-binding/README.md) · [Rematch scores](benchmarks/motion-binding/rematch/results.json) · [New game scores](benchmarks/motion-binding/transfer/results.json) · [Rematch settings](benchmarks/motion-binding/rematch/registration.json) · [New game settings](benchmarks/motion-binding/transfer/registration.json) · [Rematch replay](benchmarks/motion-binding/rematch/trial-replay.json) · [New game replay](benchmarks/motion-binding/transfer/trial-replay.json) · [22 earlier recordings](benchmarks/motion-binding/history.json) · [Aim test](benchmarks/motion-binding/aim.json) · [Selection](benchmarks/motion-binding/selection.json) · [Issue #391](https://github.com/lucronn/sdcp/issues/391)
+
 ## Four times faster at aiming. Still has to decide to shoot.
 
 I cut the median time to aim from **45 ms to 11 ms** on the same two-hazard test. SDCP hit **1,002 of 1,008** targets, up from 990. It also went from zero to eight returns in Neon Squash and zero to eight hits in Ion Drift.

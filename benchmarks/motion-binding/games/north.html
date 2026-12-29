@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Floe Volley</title>
+<style>
+  html, body { margin: 0; overflow: hidden; background: #0b1523; }
+  canvas { display: block; }
+</style>
+<canvas width="640" height="400" aria-label="Floe Volley. Use the up and down arrows to return the ball."></canvas>
+<script>
+"use strict";
+
+const ctx = document.querySelector("canvas").getContext("2d");
+const topRail = 48;
+const bottomRail = 388;
+const backWall = 610;
+const radius = 10;
+const paddle = { x: 36, y: 220, width: 14, halfHeight: 44 };
+const ball = { x: 546, y: 220, vx: -18, vy: -4 };
+const front = paddle.x + paddle.width + radius;
+const held = new Set();
+let started = false;
+let returns = 0;
+let misses = 0;
+
+window.addEventListener("keydown", event => {
+  if (event.key === "ArrowUp" || event.key === "ArrowDown") {
+    event.preventDefault();
+    held.add(event.key);
+  }
+});
+window.addEventListener("keyup", event => held.delete(event.key));
+window.addEventListener("blur", () => held.clear());
+
+function step() {
+  const direction = Number(held.has("ArrowDown")) - Number(held.has("ArrowUp"));
+  if (!started && !direction) return;
+  started = true;
+  paddle.y = Math.max(topRail + paddle.halfHeight,
+    Math.min(bottomRail - paddle.halfHeight, paddle.y + 11 * direction));
+
+  ball.x += ball.vx;
+  ball.y += ball.vy;
+  if (ball.y < topRail + radius || ball.y > bottomRail - radius) {
+    const limit = ball.vy < 0 ? topRail + radius : bottomRail - radius;
+    ball.y = 2 * limit - ball.y;
+    ball.vy = -ball.vy;
+  }
+  if (ball.x >= backWall - radius) {
+    ball.x = 2 * (backWall - radius) - ball.x;
+    ball.vx = -ball.vx;
+  }
+  if (ball.vx < 0 && ball.x === front && Math.abs(ball.y - paddle.y) <= paddle.halfHeight) {
+    ball.vx = -ball.vx;
+    returns++;
+  }
+  if (ball.x < -radius) {
+    misses++;
+    Object.assign(ball, { x: 546, y: 220, vx: -18, vy: misses % 2 ? 4 : -4 });
+  }
+}
+
+function polygon(color, points) {
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  for (const [x, y] of points) ctx.lineTo(x, y);
+  ctx.closePath();
+  ctx.fill();
+}
+
+function disc(x, y, r, color) {
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.arc(x, y, r, 0, Math.PI * 2);
+  ctx.fill();
+}
+
+function drawCourt() {
+  const sky = ctx.createLinearGradient(0, topRail, 0, bottomRail);
+  sky.addColorStop(0, "#101e36");
+  sky.addColorStop(1, "#154252");
+  ctx.fillStyle = sky;
+  ctx.fillRect(0, 34, 640, 366);
+
+  // The coastline sits behind the ice, just above the lower rail.
+  polygon("#1a5062", [
+    [0, 343], [71, 309], [125, 340], [189, 316], [238, 354], [346, 328],
+    [381, 338], [487, 281], [517, 305], [533, 299], [610, 344], [610, 388], [0, 388]
+  ]);
+  polygon("#286276", [[381, 338], [487, 281], [453, 318], [449, 312]]);
+  polygon("#286276", [[0, 343], [71, 309], [55, 331], [41, 327]]);
+  polygon("#123245", [
+    [0, 351], [138, 366], [247, 342], [348, 358], [473, 331], [610, 353], [610, 388], [0, 388]
+  ]);
+  polygon("#215264", [[394, 367], [490, 362], [561, 369], [466, 371]]);
+  polygon("#215264", [[93, 376], [162, 371], [223, 375], [154, 378]]);
+
+  ctx.fillStyle = "#2b5062";
+  for (let y = 57; y < bottomRail; y += 23) ctx.fillRect(319, y, 2, 11);
+  ctx.fillStyle = "#0c1b2c";
+  ctx.fillRect(0, 34, 640, 10);
+  ctx.fillRect(0, 392, 640, 8);
+  ctx.fillRect(616, 34, 24, 366);
+  ctx.fillStyle = "#548295";
+  ctx.fillRect(0, 44, 616, 4);
+  ctx.fillRect(0, 388, 616, 4);
+  ctx.fillRect(610, 44, 6, 348);
+  for (let y = 55; y < bottomRail; y += 22) ctx.fillRect(616, y, 7, 3);
+}
+
+function draw() {
+  drawCourt();
+  const top = paddle.y - paddle.halfHeight;
+  ctx.fillStyle = "#4bf2e3";
+  ctx.fillRect(paddle.x, top, paddle.width, 2 * paddle.halfHeight);
+  ctx.fillStyle = "#c7fff7";
+  ctx.fillRect(paddle.x + 11, top, 3, 2 * paddle.halfHeight);
+  disc(ball.x, ball.y, radius, "#ffb438");
+  disc(ball.x - 3, ball.y - 3, 3, "#fff0af");
+
+  ctx.fillStyle = "#081320";
+  ctx.fillRect(0, 0, 640, 34);
+  polygon("#4bf2e3", [[14, 24], [26, 8], [29, 19], [34, 13], [43, 24]]);
+  ctx.font = "bold italic 17px sans-serif";
+  ctx.fillStyle = "#d7f4fc";
+  ctx.fillText("FLOE VOLLEY", 50, 23);
+  ctx.font = "bold 16px sans-serif";
+  ctx.fillText("↑  ↓   MOVE", 529, 23);
+  for (let i = 0; i < 8; i++) {
+    disc(208 + 32 * i, 16, 10, i < returns ? "#ffffff" : "#454e58");
+  }
+}
+
+let lastTime;
+let elapsed = 0;
+function frame(time) {
+  if (lastTime !== undefined) elapsed += time - lastTime;
+  lastTime = time;
+  while (elapsed >= 50) {
+    step();
+    elapsed -= 50;
+  }
+  draw();
+  requestAnimationFrame(frame);
+}
+draw();
+requestAnimationFrame(frame);
+</script>
+</html>
