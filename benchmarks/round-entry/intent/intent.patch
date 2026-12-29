@@ -1,0 +1,381 @@
+--- a/agent.py
++++ b/agent.py
+@@ -6639,6 +6639,7 @@
+         return None
+     key = r'(space\s?bar|space|up[- ]arrow|arrow\s?up|w|z|x|j)'
+     jump = r'(?:jump|hop|leap)'
++    found = None
+     for clause in re.split(r'[.;!\n]', controls):
+         if re.search(r"\b(?:do not|don't|cannot|never)\b[^,]{0,35}\b" + jump, clause):
+             continue
+@@ -6648,11 +6649,13 @@
+         if match:
+             name = match.group(1)
+             if name.startswith('space'):
+-                return 'Space'
+-            if 'up' in name:
+-                return 'ArrowUp'
+-            return name
+-    return None
++                name = 'Space'
++            elif 'up' in name:
++                name = 'ArrowUp'
++            if found and found != name:
++                return None
++            found = name
++    return found
+
+
+ def runner_lane(image, floor, depth):
+@@ -6960,6 +6963,10 @@
+             # one body width for ascent before the leading edges overlap.
+             elif lower_track and crossing * fps > 2 * grid and obstacle_height >= ah / 2:
+                 lead = max(lead, min(.35, aw / self.speed))
++            # Before the first takeoff there is no landing history. Allow for
++            # the runner's silhouette to widen again as the obstacle approaches.
++            elif self.last_jump < 0 and actor[2] - actor[0] > aw:
++                lead += (actor[2] - actor[0] - aw) / self.speed
+         wait = round((contact - lead) * fps) - grid
+         # The first long crossing may obscure the runner before we have landing history.
+         if self.last_jump < 0 and wait == grid and crossing * fps > 2 * grid:
+@@ -8287,7 +8294,8 @@
+     """Bind mentions by pickup and landing role, including uncolored references."""
+     from targeting import CHANGE, OTHER_RULE, PUNISH, RESTRICT, SHADES, TRACK_SHADES, VALUE, reserved_word, singular
+
+-    outcome = r"(?:each|every|a) (?:successful |correct |clean )?(?:drop|delivery|placement|transfer)"
++    event_name = r"(?:drop|delivery|placement|transfer)"
++    outcome = rf"(?:each|every|a) (?:successful |correct |clean )?{event_name}"
+     places = r"(?:locations|spots|positions|places)"
+     pair = rf"(?:both|the two) (?:objects|pieces|items|{places})"
+     fresh = r"(?:fresh|new|different|random)"
+@@ -8298,7 +8306,7 @@
+     reward = rf"(?:{CHANGE} (?:you )?{VALUE}|adds? to your score|counts? as (?:a|one) delivery)"
+     elsewhere = rf"(?:(?:in|at) (?:a {fresh} (?:location|spot|position|place)|{fresh} {places})|elsewhere)"
+     respawn = (rf"(?:{pair}|the (?:objects|pieces|items)|{next_pair}) "
+-               rf"(?:reappear|respawn|appear)s?(?: {elsewhere})?")
++               rf"(?:reappear|respawn|appear|spawn)s?(?: {elsewhere})?")
+     relocation = (rf"(?:brings up|starts|creates|reveals|shows|generates|sets up) {next_pair}"
+                   rf"|(?:moves|relocates|shifts) {pair} to {fresh} {places}"
+                   rf"|{pair} (?:move|relocate|shift) to {fresh} {places}|{respawn}")
+@@ -8315,7 +8323,8 @@
+     context = (rf"(?:make|complete|score) as many (?:deliveries|drops) as (?:possible|you can)"
+                rf"(?: (?:as|while) {pair} (?:move|change|relocate))?"
+                rf"|(?:both|{pair}|the (?:pickup and landing|start and end) {places})"
+-               rf" (?:move|change|relocate) after {outcome}|{respawn}"
++               rf" (?:move|change|relocate) after {outcome}"
++               rf"|{respawn}(?: after {outcome})?|after {outcome},? {respawn}"
+                rf"|(?:find|look for|locate) (?:both|{pair}|the next pair|their {fresh} {places})(?: again| {elsewhere})? after {outcome}"
+                rf"|(?:collect|earn|score) points with deliveries|maximi[zs]e your score")
+     gesture = ". ".join(part for part in gesture.split(". ") if not effects(part) and not re.fullmatch(context, part))
+@@ -8328,11 +8337,13 @@
+     source, destination = [], []
+     hold = rf"(?:(?:press and )?hold (?:down )?{button}(?: down)? on|left[- ]click and hold)"
+     release = rf"(?:release|let go)(?: it|(?: of)? (?:the (?:mouse )?button|{button}))?"
++    purpose = (rf" to (?:score|deliver|drop|(?:complete|finish|make) (?:the|a|your) {event_name}"
++               rf"|(?:earn|score) {VALUE})")
+     # "Release with its centre inside the container" describes the endpoint.
+     # Resolve any named objects against the pickup, the motion and the goal.
+     landing = re.search(
+         rf"\b{release} (?:with|when) (?:its cent(?:er|re)|the cent(?:er|re) of {obj})"
+-        rf"(?: is| lies)? (?:inside|within|in|over|on) {obj}(?: to (?:score|deliver|drop))?$", gesture)
++        rf"(?: is| lies)? (?:inside|within|in|over|on) {obj}(?:{purpose})?$", gesture)
+     if landing:
+         if landing[2]:
+             source.append(landing.group(1, 2))
+@@ -8357,21 +8368,21 @@
+         rf"(?:{hold} {obj}|(?:grab|pick up) {obj} with {button})"
+         r"(?:,? (?:and |then )?|\. )"
+         rf"(?:(?:drag|move|slide|carry|pull) (?:it|its cent(?:er|re)) {onto} {obj}(?:,? (?:and |then )?|\. ){release}(?: there)?"
+-        rf"|keep it down as you slide across\. {release} {onto} {obj})(?: to (?:score|deliver|drop))?", gesture)
++        rf"|keep it down as you slide across\. {release} {onto} {obj})(?:{purpose})?", gesture)
+     if pickup:
+         source.append(pickup.group(1, 2) if pickup[2] else pickup.group(3, 4))
+         destination.append(pickup.group(5, 6) if pickup[6] else pickup.group(7, 8))
+         if ". " in gesture:
+             # game_instructions can copy the final release into the objective.
+             text = text.removesuffix(". " + gesture.rsplit(". ", 1)[1])
+-    elif re.fullmatch(rf"(?:pick up and )?drag with {button},? (?:then|and) {release} to drop", gesture):
++    elif re.fullmatch(rf"(?:pick up and )?drag with {button},? (?:then|and) {release}{purpose}", gesture):
+         pass  # The goal must supply both endpoints.
+     else:
+         drag = re.fullmatch(
+             rf"(?:(?:(?:hold|use) {button} to |with {button},? )drag(?: and drop)?|"
+             rf"keep {button} down as you (?:drag|move)) {obj}"
+-            rf"(?: (?:and {release} )?{onto} {obj}(?: and {release}(?: there)?)?"
+-            rf"|,? (?:then|and) {release} at the destination)?", gesture)
++            rf"(?: (?:and {release} )?{onto} {obj}(?: and {release}(?: there)?(?:{purpose})?)?"
++            rf"|,? (?:then|and) {release} at the destination(?:{purpose})?)?", gesture)
+         if not drag:
+             return
+         source.append(drag.group(1, 2))
+@@ -9288,7 +9299,7 @@
+     return None
+
+
+-def launch_caption(plane, boxes, key_box):
++def launch_caption(plane, boxes, key_box, *, delivery=False):
+     """Corroborate a heavy key face with the separate words on its line."""
+     _, top, _, bottom = key_box
+     height = bottom - top
+@@ -9300,8 +9311,6 @@
+         if row and l < row[-1][2]:
+             continue
+         row.append((l, t, r, b))
+-    if len(row) not in (3, 4) or row[-3] != key_box:
+-        return False
+     if any(second[0] - first[2] > 2 * height for first, second in zip(row, row[1:])):
+         return False
+
+@@ -9310,7 +9319,10 @@
+         patch = plane.crop((l - 3, t - 3, r + 3, b + 3))
+         return print_match(patch, label_shapes(word)[1], len(word))[0]
+
+-    return ((len(row) == 3 or error(row[0], "press") < .36)
++    if delivery and len(row) in (4, 5) and row[-4] == key_box and error(row[-1], "deliveries") < .32:
++        row.pop()
++    return (len(row) in (3, 4) and row[-3] == key_box
++            and (len(row) == 3 or error(row[0], "press") < .36)
+             and error(row[-2], "to") < .35
+             and min(error(row[-1], word) for word in ("start", "begin", "play")) < .38)
+
+@@ -9409,9 +9421,9 @@
+                 # A second key caption can resemble a status word as a whole.
+                 if not (word == key and separate and score < .30 and glyph_readings(patch) == (word, True)):
+                     continue
+-            # A faint five-letter match may be a longer HUD word. If a
+-            # thinner mask separates more letters, keep only a local veto.
+-            if score >= .30:
++            # Even a strong silhouette can hide a sixth letter if strokes join.
++            # Check the thinner mask before accepting an unsegmented reading.
++            if score >= .30 or not separate:
+                 dark, bright = patch.getextrema()
+                 def letters(fraction):
+                     ink = patch.point(threshold(round(dark + fraction * (bright - dark))))
+@@ -9419,7 +9431,8 @@
+                     return [run.end() - run.start() for run in WHITE_RUNS.finditer(columns.tobytes())]
+                 # A small join can survive the first mask. Count only substantial
+                 # strokes at higher contrast to avoid treating flecks as letters.
+-                if len(letters(.72)) > 5 or sum(w > (b - t) / 4 for w in letters(.80)) > 5:
++                if (score >= .30 and len(letters(.72)) > 5
++                        or sum(w > (b - t) / 4 for w in letters(.80)) > 5):
+                     if word != key:
+                         choices.append((l, t, r, b))
+                     continue
+@@ -9661,28 +9674,45 @@
+                          if box[0] >= caps[0][2] and top <= (box[1] + box[3]) / 2 <= bottom)
+             if len(row) not in (2, 3) or row[0][0] - caps[0][2] > 2 * height:
+                 return False
+-            caption = (("to",), ("open",), (venue,)) if len(row) == 3 else (("to",), ("start", "begin", "play"))
+-            for (l, t, r, b), alternatives in zip(row, caption):
++            def matches(box, *words):
++                l, t, r, b = box
+                 patch = plane.crop((l - 3, t - 3, r + 3, b + 3))
+-                if min(print_match(patch, label_shapes(word)[1], len(word))[0] for word in alternatives) >= .32:
++                return any(print_match(patch, label_shapes(w)[1], len(w))[0] < .32 for w in words)
++
++            if not matches(row[0], "to"):
++                return False
++            if matches(row[1], "start", "begin", "play"):
++                if len(row) == 3 and not matches(row[2], "deliveries"):
+                     return False
++            elif not (venue and len(row) == 3 and matches(row[1], "open") and matches(row[2], venue)):
++                return False
+             found = True
+     return found
+
+
+ def posted_drag_key(jpeg, key, *, caption=False, venue=None):
+     """Read a complete start caption when a five-letter key alone is uncertain."""
+-    if venue:
+-        return venue_prompt(jpeg, key, venue)
++    if caption and venue_prompt(jpeg, key, venue):
++        return True
+     if not caption and key_prompt(jpeg, key):
+         return True
+     if key not in ("Space", "Enter") or key_prompt(jpeg, "Enter" if key == "Space" else "Space"):
+         return False
++    # An ordinary start instruction can introduce a named activity. Require
++    # the same unique key and its entire caption on one line.
++    if caption:
++        keys = key_prompt(jpeg, key, positions=True)
++        if not keys or len(keys) != 1:
++            return False
+     gray = game_thumbnail(jpeg, 896 if caption else 512).convert("L")
+     found = []
+     for plane in (gray, ImageChops.invert(gray)):
+         mask = plane.point(threshold(round(sum(plane.getextrema()) / 2)))
+         boxes = sorted(component_boxes(mask, join_letters=True))
++        if caption:
++            box = tuple(round(p * size) for p, size in zip(next(iter(keys)), gray.size * 2))
++            if box in boxes and launch_caption(plane, boxes, box, delivery=True):
++                return True
+         for left, top, right, bottom in boxes:
+             height = bottom - top
+             if not 2 < (right - left) / height < 6:
+@@ -10025,11 +10055,17 @@
+         # A work area can name the activity only with a fully resolved delivery.
+         # The subject form keeps the key guarded by the printed start prompt.
+         command = (r"(?:press|tap|hit) (?:the )?(space(?:[ -]?bar)?|enter|return)(?: key)? to open "
+-                   r"(?:the|your) (?:sorting|packing|delivery|dispatch|loading|matching|post|mail|parcel) "
++                   r"(?:the|your) ([a-z]{3,24}) "
+                    r"(?:desk|station|counter|table|bench|area|yard|office|depot|room)")
+         for field, other in ((controls, goal), (goal, controls)):
+             launch, _, rest = field.partition(". ")
+-            start = re.fullmatch(command, launch) or OPEN_VENUE.fullmatch(launch)
++            start = re.fullmatch(command, launch)
++            if start:
++                if not play_activity(start[2]) or re.fullmatch(
++                        r"next|previous|prior|new|saved?|profile|inventory|option|admin|payment|account|debug|tools", start[2]):
++                    continue
++            else:
++                start = OPEN_VENUE.fullmatch(launch)
+             # Loading an activity needs a complete photographed start caption.
+             if launch.startswith("load ") and not re.search(
+                     r"\b(?:saved?|settings?|menu|help|tutorial|profile|level|option|preview|next|previous)\b", launch):
+@@ -10291,8 +10327,10 @@
+             self.jump_key = "Space"
+             self.opening = ("press_key", self.jump_key)
+             self.guarded_start = None
++        other_key = r"(?:[b-z0-9]|enter|return|arrow ?up|up arrow)"
+         if self.jump_key == "Space" and re.search(
+-                r"\b(?:(?:not|never|cannot|don['’]t|can['’]t|[b-z0-9] to|enter to|only) (?:jump|hop|leap)|"
++                rf"\b(?:(?:not|never|cannot|don['’]t|can['’]t|{other_key} to|only) (?:jump|hop|leap)|"
++                rf"(?:jump|hop|leap) (?:with|using) (?:the )?{other_key}|"
+                 r"(?:jump|hop|leap) only (?:after|if|when)|space (?:again )?to (?:duck|crouch|fire|pause|stop))\b",
+                 instruction):
+             self.jump_key = None
+--- a/disc_board.py
++++ b/disc_board.py
+@@ -199,7 +199,7 @@
+     return [(int(run[0]), int(run[-1]) + 1) for run in runs if len(run) and run[-1] - run[0] >= 80]
+
+
+-def read_cells(rgb, box):
++def read_cells(rgb, box, with_rings=False):
+     x, y, w, h = box
+     # Check that the same playing surface surrounds all 64 centers.
+     def samples(offsets):
+@@ -217,7 +217,15 @@
+     hi, lo = centers.max(axis=-1), centers.min(axis=-1)
+     dark = ((hi < 105) & (hi - lo < 54)).sum(axis=0)
+     light = ((lo > 152) & (hi - lo < 64)).sum(axis=0)
+-    blank = (np.abs(centers - surface).max(axis=-1) < 58).sum(axis=0)
++    field = np.abs(centers - surface).max(axis=-1) < 58
++    blank = field.sum(axis=0)
++    # A narrow outline can cover all eight samples. Only clear a disc
++    # reading for a close surface match, since a last-move dot can be tinted.
++    centers_rgb = samples([(0, 0)])[0]
++    center_distance = np.abs(centers_rgb - surface).max(axis=-1)
++    # Preserve the ambiguity check when the surface itself looks like a disc.
++    hollow = (center_distance < 32) & (blank < 6)
++    dark[hollow] = light[hollow] = 0
+     known = (dark >= 6).astype(int) + (light >= 6) + (blank >= 6)
+     if np.any(known == 0):
+         inside = samples([(-.06, 0), (.06, 0), (0, -.06), (0, .06),
+@@ -246,23 +254,23 @@
+         return np.abs(pixels - surface).max(axis=3) >= 58
+
+     # Wide rings can leave all eight center samples the color of an empty cell.
+-    rim = (contrast(.16, .11) | contrast(.20, .14)).sum(axis=0)
++    rim = (~field | contrast(.11, .08) | contrast(.16, .11) | contrast(.20, .14)).sum(axis=0)
+     unknown = (known == 0) | ((blank >= 6) & (rim >= 7))
++    rings = 0
+     if np.any(unknown):
+         hints = sum(1 << int(i) for i in np.flatnonzero(unknown))
+         moves = legal(*board), legal(*board[::-1])
+         if all(hints & ~side for side in moves):
+             return None
+-        centers_rgb = samples([(0, 0)])[0]
+         dots = centers_rgb[unknown]
+-        distance = np.abs(dots - surface).max(axis=1)
++        distance = center_distance[unknown]
+         if np.all(distance >= 60) and np.all(np.ptp(dots, axis=1) >= 64):
+             if contrast(.24, .17)[:, unknown].any():
+                 return None
+         elif np.all(distance >= 60):
+             # Small pale dots can miss most of the inner samples. Require a
+             # complete set of legal hints with clear surface around every dot.
+-            marked = (np.abs(centers_rgb - surface).max(axis=2) >= 60) & (dark < 6) & (light < 6)
++            marked = (center_distance >= 60) & (dark < 6) & (light < 6)
+             targets = sum(1 << int(i) for i in np.flatnonzero(marked))
+             if (targets not in moves or np.ptp(centers_rgb[marked], axis=0).max() > 42
+                     or contrast(.21, .15)[:, marked].any()):
+@@ -274,7 +282,8 @@
+                     or contrast(.06, .042)[:, unknown].any()
+                     or contrast(.28, .20)[:, unknown].any()):
+                 return None
+-    return board
++            rings = hints
++    return (board, rings) if with_rings else board
+
+
+ def rgb_spread(rgb):
+@@ -327,10 +336,10 @@
+     return x + left, y + top, width, height
+
+
+-def read_board(image, previous=None):
++def read_board(image, previous=None, *, with_rings=False):
+     rgb = np.asarray(image.convert('RGB'), dtype=np.int16)
+     if previous is not None:
+-        board = read_cells(rgb, previous)
++        board = read_cells(rgb, previous, with_rings)
+         if board is not None:
+             return board, previous
+     spread = rgb_spread(rgb)
+@@ -347,7 +356,7 @@
+                 continue
+             if .94 <= width / height <= 1.06:
+                 box = x, y, width, height
+-                board = read_cells(rgb, box)
++                board = read_cells(rgb, box, with_rings)
+                 if board is not None:
+                     found.append((board, box))
+                     continue
+@@ -357,7 +366,7 @@
+                 before = len(found)
+                 for left, top in sorted({(x, y), (right - side, bottom - side)}):
+                     square = left, top, side, side
+-                    board = read_cells(rgb, square)
++                    board = read_cells(rgb, square, with_rings)
+                     if board is not None:
+                         found.append((board, square))
+                 if len(found) > before:
+@@ -367,7 +376,7 @@
+                 # Faint dividers can share the surface hue. Require all 16 edges again.
+                 grid = inner_grid(rgb[y:bottom, x:right], x, y, 32)
+             if grid is not None:
+-                board = read_cells(rgb, grid)
++                board = read_cells(rgb, grid, with_rings)
+                 if board is not None:
+                     found.append((board, grid))
+     return found[0] if len(found) == 1 else None
+@@ -407,11 +416,15 @@
+         width, height = obs.info['width'], obs.info['height']
+         image = thumbnail(obs.image, min(512, width))
+         previous = self.reading[1] if self.reading and image.size == self.size else None
+-        self.reading = read_board(image, previous)
++        reading = read_board(image, previous, with_rings=True)
+         self.size = image.size
+-        if self.reading is None:
++        if reading is None:
++            self.reading = None
+             return 'skip', {}
+-        (black, white), (x, y, w, h) = self.reading
++        (board, rings), box = reading
++        self.reading = board, box
++        black, white = board
++        x, y, w, h = box
+         mine, theirs = (black, white) if self.side == 'black' else (white, black)
+         seen = mine, theirs
+         if self.expected is None:
+@@ -427,6 +440,9 @@
+             ready = our_turn_after(*self.expected, seen)
+         if not ready:
+             return 'skip', {}
++        if rings or re.search(r'\bring(?:s|ed)?\b', obs.info.get('controls', ''), re.I):
++            if rings != legal(mine, theirs):
++                return 'skip', {}
+         move = choose(mine, theirs)
+         if not move:
+             return 'skip', {}

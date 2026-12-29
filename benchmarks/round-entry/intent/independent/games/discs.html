@@ -1,0 +1,148 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Jade Court</title>
+<style>body{margin:0}canvas{display:block}</style>
+<canvas width="640" height="400"></canvas>
+<script>
+'use strict'
+const canvas = document.querySelector('canvas')
+const g = canvas.getContext('2d')
+const ink = '#133d39', cream = '#f8efd9', gold = '#ffcd76'
+let started = false, released = false, score = 0, clock = 0
+let board, turn, choices, due, last
+function opening() {
+    board = Array(64).fill(0)
+    board[27] = board[36] = -1
+    board[28] = board[35] = 1
+    turn = 1
+    choices = moves(turn)
+    last = -1
+}
+function moves(side) {
+    const result = new Map()
+    board.forEach((piece, i) => {
+        if (piece) return
+        const flips = []
+        for (let dx = -1; dx <= 1; dx++) {
+            for (let dy = -1; dy <= 1; dy++) {
+                if (!dx && !dy) continue
+                let x = i % 8 + dx, y = Math.floor(i / 8) + dy
+                const line = []
+                while (x >= 0 && x < 8 && y >= 0 && y < 8) {
+                    const p = y * 8 + x
+                    if (board[p] !== -side) {
+                        if (board[p] === side) flips.push(...line)
+                        break
+                    }
+                    line.push(p)
+                    x += dx
+                    y += dy
+                }
+            }
+        }
+        if (flips.length) result.set(i, flips)
+    })
+    return result
+}
+function play(i) {
+    board[i] = turn
+    last = i
+    for (const p of choices.get(i)) board[p] = turn
+    if (turn === 1) score = Math.min(8, score + 1)
+    turn = -turn
+    choices = moves(turn)
+    if (!choices.size) {
+        turn = -turn
+        choices = moves(turn)
+        if (!choices.size) turn = 0
+    }
+    due = clock + (turn ? 650 : 3000)
+}
+opening()
+document.addEventListener('keydown', e => {
+    if (e.code === 'Space' || e.key === ' ' || e.key === 'Space') started = true
+})
+document.addEventListener('keyup', e => {
+    if (started && (e.code === 'Space' || e.key === ' ' || e.key === 'Space')) released = true
+})
+canvas.addEventListener('mousedown', e => {
+    if (!released || e.button !== 0 || turn !== 1) return
+    const x = Math.floor((e.offsetX - 32) / 40)
+    const y = Math.floor((e.offsetY - 56) / 40)
+    if (x >= 0 && x < 8 && y >= 0 && y < 8 && choices.has(y*8+x)) play(y*8+x)
+})
+function box(x,y,w,h,c) {
+    g.fillStyle = c
+    g.fillRect(x,y,w,h)
+}
+function dot(x,y,r,c) {
+    g.fillStyle = c
+    g.beginPath()
+    g.arc(x,y,r,0,Math.PI*2)
+    g.fill()
+}
+function disc(x,y,side) {
+    dot(x,y+2,16,'#093a36')
+    dot(x,y,16,side === 1 ? '#101b1c' : '#fcf8e9')
+    dot(x-3,y-4,10,side === 1 ? '#1e2d2c' : '#fffef8')
+}
+function text(s,x,y,font,c=ink) {
+    g.font = font
+    g.fillStyle = c
+    g.fillText(s,x,y)
+}
+function frame(t) {
+    clock = t
+    if (started && !turn && t >= due) opening()
+    if (started && turn === -1 && t >= due) {
+        let best = -1, value = -1
+        for (const [i, flips] of choices) {
+            const weight = flips.length + ([0,7,56,63].includes(i) ? 12 : 0)
+            if (weight > value) {
+                best = i
+                value = weight
+            }
+        }
+        play(best)
+    }
+    box(0,32,640,368,cream)
+    box(24,48,336,336,ink)
+    box(29,53,326,326,'#d3ba7d')
+    box(31,55,322,322,ink)
+    board.forEach((side,i) => {
+        const x = 52 + 40*(i%8), y = 76 + 40*Math.floor(i/8)
+        box(x-20,y-20,39,39,'#2b8774')
+        if (side) disc(x,y,side)
+        if (last === i) dot(x,y,4,'#e68642')
+        if (started && turn === 1 && choices.has(i)) {
+            g.strokeStyle = gold
+            g.lineWidth = 2
+            g.beginPath()
+            g.arc(x,y,7,0,2*Math.PI)
+            g.stroke()
+        }
+    })
+    text('Jade Court',389,99,'bold 42px Georgia')
+    box(391,115,218,2,'#c5aa70')
+    const black = board.filter(p => p === 1).length
+    const white = board.filter(p => p === -1).length
+    for (const [side,label,count,y] of [[1,'You',black,152],[-1,'Computer',white,196]]) {
+        disc(408,y,side)
+        text(label,438,y+6,'18px Arial')
+        text(String(count).padStart(2,'0'),573,y+7,'bold 23px monospace')
+    }
+    text('Trap white in a straight line.',391,250,'17px Arial')
+    text('Finish with the most discs.',391,274,'17px Arial')
+    box(390,309,221,54,ink)
+    let message = turn === 1 ? 'Your move' : 'White is playing'
+    if (!turn) message = black === white ? 'Draw' : black > white ? 'You win' : 'White wins'
+    g.textAlign = 'center'
+    text(started ? message : 'Press Space to play',500,343,'bold 19px Arial',gold)
+    g.textAlign = 'left'
+    box(0,0,640,32,'#202020')
+    box(16,8,16,16,started ? '#fafafa' : '#454545')
+    for (let i=0;i<8;i++) box(200+32*i,8,16,16,i<score ? '#fafafa' : '#454545')
+    requestAnimationFrame(frame)
+}
+frame(0)
+</script>

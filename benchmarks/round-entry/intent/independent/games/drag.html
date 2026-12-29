@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Parcel Press</title>
+<style>
+  body { margin: 0; background: #163e3a }
+  canvas { display: block; cursor: default }
+</style>
+<canvas width="640" height="400"></canvas>
+<script>
+"use strict";
+const canvas = document.querySelector("canvas");
+const ctx = canvas.getContext("2d");
+const routes = [
+  [142,274,480,158], [534,250,186,176], [296,153,447,287],
+  [90,163,367,248], [356,289,541,153], [493,167,129,265],
+  [200,160,407,190], [318,248,93,169], [548,283,232,152]
+];
+const ink = "#173934";
+const paper = "#ffefc9";
+let started = false;
+let score = 0;
+let [x, y, goalX, goalY] = routes[0];
+let held = false;
+let offsetX = 0;
+let offsetY = 0;
+let now = 0;
+let lastDrop = -2000;
+
+document.addEventListener("keydown", event => {
+  if (event.code !== "Space" && event.key !== " ") return;
+  event.preventDefault();
+  if (!event.repeat) started = true;
+});
+canvas.addEventListener("mousedown", event => {
+  if (!started || event.button !== 0 || held) return;
+  if (Math.hypot(event.clientX - x, event.clientY - y) > 24) return;
+  held = true;
+  offsetX = event.clientX - x;
+  offsetY = event.clientY - y;
+  canvas.style.cursor = "grabbing";
+});
+function move(event) {
+  x = event.clientX - offsetX;
+  y = event.clientY - offsetY;
+}
+document.addEventListener("mousemove", event => {
+  if (held) move(event);
+});
+document.addEventListener("mouseup", event => {
+  if (!held || event.button !== 0) return;
+  move(event);
+  held = false;
+  canvas.style.cursor = "default";
+  if (Math.abs(x - goalX) <= 34 && Math.abs(y - goalY) <= 34) {
+    score++;
+    lastDrop = now;
+  }
+  [x, y, goalX, goalY] = routes[score % routes.length];
+});
+
+function rect(color, left, top, width, height) {
+  ctx.fillStyle = color;
+  ctx.fillRect(left, top, width, height);
+}
+function circle(color, cx, cy, radius) {
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+  ctx.fill();
+}
+function label(text, cx, cy, font, color) {
+  ctx.fillStyle = color;
+  ctx.font = "bold " + font;
+  ctx.textAlign = "center";
+  ctx.fillText(text, cx, cy);
+}
+function desk() {
+  rect(ink, 0, 32, 640, 368);
+  label("PARCEL PRESS", 148, 72, "29px serif", paper);
+  label("DELIVERIES  " + String(score).padStart(2, "0"), 519, 70, "18px monospace", paper);
+  rect(paper, 21, 91, 598, 251);
+  for (let i = 0; i < 30; i++) {
+    for (const edge of [91, 342]) circle(ink, 30 + i * 20, edge, 4);
+  }
+  for (let i = 0; i < 14; i++) {
+    for (const edge of [21, 619]) circle(ink, edge, 106 + i * 17, 4);
+  }
+  ctx.strokeStyle = "#cca972";
+  ctx.lineWidth = 2;
+  ctx.strokeRect(33, 103, 574, 227);
+  for (let i = 51; i < 605; i += 24) {
+    for (let j = 120; j < 330; j += 24) circle("#e3cfa5", i, j, 1.3);
+  }
+}
+function parcel() {
+  rect("#ad986d", goalX-34, goalY-30, 68, 68);
+  rect("#1855e0", goalX-34, goalY-34, 68, 68);
+  ctx.save();
+  ctx.setLineDash([5, 4]);
+  ctx.strokeStyle = "#a4cef9";
+  ctx.strokeRect(goalX-28, goalY-28, 56, 56);
+  ctx.restore();
+  circle("#b69e70", x+2, y+(held ? 8 : 4), 24);
+  circle("#ae1925", x, y, 24);
+  circle("#ee2835", x, y-2, 22);
+  circle("#ff9b84", x-9, y-11, 5);
+}
+function camera() {
+  rect("#112723", 0, 0, 640, 32);
+  rect(started ? "#fafafa" : "#454545", 16, 8, 16, 16);
+  for (let i = 0; i < 8; i++) {
+    rect(score > i ? "#fafafa" : "#454545", 200 + 32*i, 8, 16, 16);
+  }
+}
+function draw(timestamp) {
+  now = timestamp;
+  desk();
+  if (started) {
+    parcel();
+    const age = now - lastDrop;
+    if (age < 800) label("+1", 370, 78 - age/40, "24px monospace", "#ffe078");
+    label("Drag the red ball onto the blue square and release", 320, 378, "18px sans-serif", paper);
+  } else {
+    label("Open the mailroom", 320, 178, "38px serif", ink);
+    rect(ink, 201, 202, 238, 53);
+    label("Press Space", 320, 236, "24px monospace", paper);
+    label("One point for each delivery", 320, 298, "18px sans-serif", ink);
+    label("Drag the red ball onto the blue square and release", 320, 378, "18px sans-serif", paper);
+  }
+  camera();
+  requestAnimationFrame(draw);
+}
+draw(0);
+</script>
+</html>

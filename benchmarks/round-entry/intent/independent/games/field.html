@@ -1,0 +1,127 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Reef Survey</title>
+<style>body{margin:0}canvas{display:block}</style>
+<canvas width="640" height="400"></canvas>
+<script>
+'use strict'
+const canvas = document.querySelector('canvas')
+const g = canvas.getContext('2d')
+const cyan = '#86e3d7', gold = '#ffc269', white = '#effbff'
+let started = false, released = false, score = 0, clock = 0
+let round = 0, next = 0, hit = false
+const open = new Set(), mines = new Set()
+function neighbors(i) {
+    const near = []
+    const col = i%10, row = Math.floor(i/10)
+    for (let y = Math.max(0,row-1); y <= Math.min(7,row+1); y++) {
+        for (let x = Math.max(0,col-1); x <= Math.min(9,col+1); x++) {
+            if (10*y+x !== i) near.push(10*y+x)
+        }
+    }
+    return near
+}
+function count(i) {
+    return neighbors(i).filter(p => mines.has(p)).length
+}
+function reveal(i) {
+    if (!mines.size) {
+        const safe = new Set([i,...neighbors(i)])
+        let p = (round*11+12)%80
+        while (mines.size < 12) {
+            if (!safe.has(p)) mines.add(p)
+            p = (p+37)%80
+        }
+    }
+    hit = mines.has(i)
+    if (!hit) {
+        const queue = [i]
+        while (queue.length) {
+            const cell = queue.pop()
+            if (open.has(cell)) continue
+            open.add(cell)
+            if (count(cell) === 0) queue.push(...neighbors(cell))
+        }
+        score = Math.min(8,score+1)
+    }
+    if (hit || open.size === 68) next = clock + 2200
+}
+document.addEventListener('keydown', e => {
+    if (e.key === 'Enter') started = true
+})
+document.addEventListener('keyup', e => {
+    if (started && e.key === 'Enter') released = true
+})
+canvas.addEventListener('mousedown', e => {
+    if (!released || next || e.button !== 0) return
+    const x = Math.floor((e.offsetX-232)/38)
+    const y = Math.floor((e.offsetY-64)/38)
+    const i = 10*y+x
+    if (x>=0 && y>=0 && x<10 && y<8 && !open.has(i)) reveal(i)
+})
+function rect(x,y,w,h,c) {
+    g.fillStyle = c
+    g.fillRect(x,y,w,h)
+}
+function circle(x,y,r,c) {
+    g.strokeStyle = c
+    g.beginPath()
+    g.arc(x,y,r,0,Math.PI*2)
+    g.stroke()
+}
+function label(s,x,y,font,c) {
+    g.fillStyle = c
+    g.font = font
+    g.fillText(s,x,y)
+}
+function draw(t) {
+    clock = t
+    if (next && t >= next) {
+        round++
+        open.clear()
+        mines.clear()
+        next = 0
+        hit = false
+    }
+    rect(0,32,640,368,'#0b1c32')
+    g.textAlign = 'left'
+    for (const r of [14,23,32]) circle(58,94,r,'#368396')
+    rect(22,94,73,1,'#368396')
+    rect(58,58,1,73,'#368396')
+    rect(69,77,6,6,gold)
+    rect(44,100,4,4,cyan)
+    label('12 MINES',108,100,'bold 16px monospace',gold)
+    label('REEF',24,174,'bold 44px Arial',white)
+    label('SURVEY',24,214,'bold 44px Arial',cyan)
+    label('Reveal safe squares.',26,250,'16px Arial',white)
+    label('Count nearby mines',26,274,'16px Arial',white)
+    label('in all eight directions.',26,295,'16px Arial',white)
+    g.textAlign = 'center'
+    rect(24,323,182,45,started ? '#193c54' : gold)
+    const status = next ? (hit ? 'Mine hit' : 'Reef clear') : (68-open.size)+' safe left'
+    label(started ? status : 'Press Enter',115,352,'bold 19px Arial',started ? gold : '#0b1c32')
+    rect(225,57,394,318,'#21435a')
+    rect(230,62,384,308,'#09172b')
+    for (let i=0;i<80;i++) {
+        const x = 251+(i%10)*38, y = 83+Math.floor(i/10)*38
+        if (open.has(i)) {
+            rect(x-18,y-18,36,36,'#18364c')
+            const n = count(i)
+            if (n) label(n,x,y+8,'bold 23px monospace',[null,cyan,gold,'#ffa396','#d6b6ff'][n] || white)
+        } else if (next && mines.has(i)) {
+            rect(x-18,y-18,36,36,'#a8454a')
+            label('✹',x,y+9,'26px Arial',white)
+        } else {
+            rect(x-18,y-18,36,36,started ? '#337f94' : '#254661')
+            rect(x-18,y-18,36,3,started ? '#74c9d2' : '#3c6680')
+            rect(x-18,y+14,36,4,'#16304d')
+            circle(x,y,3,started ? '#89d4da' : '#50728b')
+        }
+    }
+    rect(0,0,640,32,'#202020')
+    rect(16,8,16,16,started ? '#fafafa' : '#454545')
+    for (let i=0;i<8;i++) rect(200+32*i,8,16,16,i<score ? '#fafafa' : '#454545')
+    requestAnimationFrame(draw)
+}
+draw(0)
+</script>

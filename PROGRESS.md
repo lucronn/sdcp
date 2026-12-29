@@ -2,6 +2,18 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## One square left at 57 to 6
+
+I watched SDCP go from [3–15 down](benchmarks/round-entry/intent/rematch/discs-156.jpg) to [57–6 up](benchmarks/round-entry/intent/rematch/discs-596.jpg) on Sunpass. One square was still empty when time ran out. Last time, it counted two hollow hints as discs and spent the entire round admiring the board.
+
+Revision 17 scored in all six rematches and four of six new games. That's the first time I've seen four on a fresh set. Revision 16 managed four too, with the same 894 decisions. My Kaggle entry #389 scored in none of these six. I still need a win over revision 16 to close #399.
+
+The new player made 90 accurate drags out of 96 on the older recordings, up from 74. On a [new delivery game](benchmarks/round-entry/intent/fresh/drag-596.jpg), it couldn't tell whether the five letters after “Press” said “Space” or “speed”.
+
+[Six unfamiliar games](media/practice-demos/intent-play/fresh.mp4) · [Six rematches](media/practice-demos/intent-play/rematch.mp4)
+
+[How I tested it](benchmarks/round-entry/intent/README.md) · [First attempts](benchmarks/round-entry/intent/fresh/results.json) · [Rematches](benchmarks/round-entry/intent/rematch/results.json) · [Combined result](benchmarks/round-entry/intent/summary.json) · [Issue #399](https://github.com/lucronn/sdcp/issues/399)
+
 ## Six rematches and two stubborn start screens
 
 Revision 16 scored in all six rematches, up from three. Then I gave it six new games. It scored in three, exactly like revision 15, right down to the last of 894 decisions. Kaggle entry #389 scored in none of these six local games.

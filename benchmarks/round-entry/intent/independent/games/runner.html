@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Saltwind</title>
+<style>
+  body { margin: 0; background: #18213a }
+  canvas { display: block }
+</style>
+<canvas width="640" height="400"></canvas>
+<script>
+"use strict";
+const ctx = document.querySelector("canvas").getContext("2d");
+const ground = 308;
+const hareX = 116;
+const speed = 156;
+const airtime = 1.22;
+const intervals = [358, 402, 333, 385, 367];
+let running = false;
+let spaceDown = false;
+let lastFrame;
+let time = 0;
+let jumpStart = -10;
+let points = 0;
+let hitUntil = -1;
+let clearUntil = -1;
+let nextX = 428;
+let gap = 0;
+const hurdles = [];
+
+function fill(color, x, y, width, height) {
+  ctx.fillStyle = color;
+  ctx.fillRect(x, y, width, height);
+}
+function polygon(color, ...points) {
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  for (const [x, y] of points) ctx.lineTo(x, y);
+  ctx.closePath();
+  ctx.fill();
+}
+function oval(color, x, y, rx, ry, angle = 0) {
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.ellipse(x, y, rx, ry, angle, 0, Math.PI * 2);
+  ctx.fill();
+}
+function label(text, x, y, size, color = "#202442") {
+  ctx.fillStyle = color;
+  ctx.font = "bold " + size + "px sans-serif";
+  ctx.textAlign = "center";
+  ctx.fillText(text, x, y);
+}
+function jumpHeight() {
+  const phase = (time - jumpStart) / airtime;
+  return Math.max(0, 400 * phase * (1 - phase));
+}
+document.addEventListener("keydown", event => {
+  if (event.code !== "Space" && event.key !== " ") return;
+  event.preventDefault();
+  if (event.repeat || spaceDown) return;
+  spaceDown = true;
+  if (!running) {
+    running = true;
+  } else if (!jumpHeight()) {
+    jumpStart = time;
+  }
+});
+document.addEventListener("keyup", event => {
+  if (event.code === "Space" || event.key === " ") spaceDown = false;
+});
+
+function advance() {
+  while (nextX - speed * time <= 680) {
+    hurdles.push({ position: nextX, passed: false, hit: false, jumped: false });
+    nextX += intervals[gap++ % intervals.length];
+  }
+  while (hurdles[0].position - speed * time < -40) hurdles.shift();
+  for (const hurdle of hurdles) {
+    const dx = hurdle.position - speed * time - hareX;
+    if (Math.abs(dx) <= 31) {
+      if (jumpHeight() < 39) {
+        if (!hurdle.hit) hitUntil = time + 0.42;
+        hurdle.hit = true;
+      } else {
+        hurdle.jumped = true;
+      }
+    }
+    if (dx < -31 && !hurdle.passed) {
+      hurdle.passed = true;
+      if (hurdle.jumped && !hurdle.hit) {
+        points++;
+        clearUntil = time + 0.6;
+      }
+    }
+  }
+}
+
+function landscape() {
+  const sky = ctx.createLinearGradient(0, 32, 0, 260);
+  sky.addColorStop(0, "#849ed7");
+  sky.addColorStop(0.58, "#ffc0a3");
+  sky.addColorStop(1, "#ffe1a6");
+  fill(sky, 0, 32, 640, 260);
+  oval("#fff1af", 507, 138, 52, 52);
+  for (let i = 0; i < 6; i++) {
+    const x = (i * 151 + 800 - (time * 12) % 820) % 820 - 100;
+    const y = 78 + i % 3 * 31;
+    fill("#ffdfc4", x, y, 72, 3);
+    fill("#ffdfc4", x + 51, y - 5, 37, 2);
+  }
+  for (let x = -(time * 17 % 340); x < 640; x += 340) {
+    polygon("#a57d9d", [x, 242], [x, 212], [x+51, 191], [x+93, 144],
+      [x+120, 158], [x+161, 204], [x+230, 180], [x+340, 212], [x+340, 242]);
+    polygon("#c98c96", [x+93, 144], [x+108, 183], [x+161, 204], [x+120, 158]);
+  }
+  fill("#f8ceac", 0, 230, 640, 84);
+  for (let x = -(time * 46 % 280); x < 640; x += 280) {
+    polygon("#795f86", [x, 251], [x, 227], [x+42, 204], [x+103, 209],
+      [x+141, 239], [x+240, 226], [x+280, 227], [x+280, 251]);
+    fill("#ffebc4", x + 83, 265, 135, 3);
+    fill("#ffebc4", x + 15, 274, 94, 2);
+  }
+  fill("#fff3d4", 0, ground, 640, 9);
+  fill("#493e66", 0, ground+9, 640, 83);
+  for (let x = -(time * speed % 96); x < 640; x += 96) {
+    fill("#967a94", x, 322, 67, 3);
+    fill("#69597e", x+41, 338, 31, 3);
+    fill("#69597e", x+73, 370, 53, 3);
+  }
+}
+
+function drawHurdle(hurdle) {
+  const x = Math.round(hurdle.position - time * speed);
+  const dark = hurdle.hit ? "#887083" : "#262644";
+  fill(dark, x-13, ground-35, 6, 35);
+  fill(dark, x+7, ground-35, 6, 35);
+  fill(dark, x-17, ground-39, 34, 22);
+  fill("#fa573a", x-14, ground-36, 28, 16);
+  for (const left of [x-14, x]) {
+    polygon("#fff4bd", [left, ground-20], [left+7, ground-36],
+      [left+14, ground-36], [left+7, ground-20]);
+  }
+}
+
+function drawHare() {
+  const lift = jumpHeight();
+  const step = running && !lift ? Math.sin(time * 24) : 0;
+  const fur = time < hitUntil ? "#ff6d50" : "#fffdf3";
+  oval("#cc9b94", hareX, ground-1, 25-lift*0.1, 4);
+  ctx.save();
+  ctx.translate(hareX, ground - lift - 2);
+  oval(fur, -21, -16, 7, 7);
+  oval(fur, -3, -16, 20, 13, -0.28);
+  oval(fur, -10-step*7, -3, 10, 4, -step*0.4);
+  oval(fur, 11+step*6, -4, 8, 4, step*0.5);
+  oval(fur, 3, -43, 5, 16, -0.86);
+  oval(fur, 13, -44, 5, 17, -0.38);
+  oval("#e99487", 13, -45, 2, 12, -0.38);
+  oval(fur, 16, -28, 13, 12);
+  oval("#24253f", 20, -30, 3, 3);
+  oval("#24253f", 28, -25, 2, 2);
+  polygon("#137985", [-28,-26], [4,-26], [10,-19], [-9,-20], [-22,-16], [-18,-22]);
+  ctx.restore();
+  if (time < clearUntil) label("+1", hareX, ground - lift - 72, 23);
+}
+
+function camera() {
+  fill("#191d32", 0, 0, 640, 32);
+  fill(running ? "#fafafa" : "#454545", 16, 8, 16, 16);
+  for (let i = 0; i < 8; i++) {
+    fill(points > i ? "#fafafa" : "#454545", 200 + i*32, 8, 16, 16);
+  }
+}
+
+function draw(now) {
+  if (running && lastFrame !== undefined) time += (now - lastFrame) / 1000;
+  lastFrame = now;
+  advance();
+  landscape();
+  hurdles.forEach(drawHurdle);
+  drawHare();
+  if (!running) {
+    label("SALTWIND", 302, 104, 52);
+    fill("#202442", 194, 123, 216, 43);
+    label("Space to run", 302, 152, 22, "#fff5d2");
+    label("Tap Space again to jump each barricade", 320, 371, 18, "#fff5d2");
+  } else {
+    label(Math.floor(time * 10) + " m", 62, 71, 22);
+    label(points + " cleared", 551, 71, 20);
+    label(time < hitUntil ? "Clipped!" : "Space to jump", 320, 371, 18, "#fff5d2");
+  }
+  camera();
+  requestAnimationFrame(draw);
+}
+draw(0);
+</script>
+</html>

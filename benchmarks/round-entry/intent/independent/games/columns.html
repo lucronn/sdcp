@@ -1,0 +1,182 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Kiln Row</title>
+<style>
+  body { margin: 0; background: #221c32; }
+  canvas { display: block; }
+</style>
+<canvas width="640" height="400"></canvas>
+<script>
+const canvas = document.querySelector("canvas");
+const ctx = canvas.getContext("2d");
+const ink = "#221c32";
+const plum = "#49324a";
+const cream = "#ffefd5";
+const clay = "#ff6949";
+const honey = "#ffce57";
+const order = [3,2,4,1,5,0,6];
+const board = order.map(() => []);
+let started = false;
+let enterHeld = false;
+let placed = 0;
+let now = 0;
+let turn = 1;
+let falling = null;
+let result = "";
+let nextMove = 0;
+let winning = [];
+let round = 1;
+
+function rect(x,y,w,h,fill,radius=0) {
+  ctx.beginPath();
+  ctx.roundRect(x,y,w,h,radius);
+  ctx.fillStyle = fill;
+  ctx.fill();
+}
+function dot(x,y,r,fill) {
+  ctx.beginPath();
+  ctx.arc(x,y,r,0,Math.PI*2);
+  ctx.fillStyle = fill;
+  ctx.fill();
+}
+function text(value,x,y,size,fill=cream,font="sans-serif") {
+  ctx.font = "bold " + size + "px " + font;
+  ctx.fillStyle = fill;
+  ctx.textAlign = "center";
+  ctx.fillText(value,x,y);
+}
+function indicators() {
+  rect(0,0,640,32,ink);
+  rect(16,8,16,16,started ? "#fafafa" : "#454545");
+  for (let i=0; i<8; i++) {
+    rect(200+32*i,8,16,16,placed>i ? "#fafafa" : "#454545");
+  }
+}
+function four(column,row,player) {
+  for (const [dx,dy] of [[1,0],[0,1],[1,1],[1,-1]]) {
+    const line = [[column,row]];
+    for (const step of [-1,1]) {
+      let x = column+step*dx;
+      let y = row+step*dy;
+      while (board[x]?.[y] === player) {
+        line.push([x,y]);
+        x += step*dx;
+        y += step*dy;
+      }
+    }
+    if (line.length>=4) return line;
+  }
+  return [];
+}
+function chooseColumn() {
+  const open = order.filter(c => board[c].length<6);
+  for (const player of [2,1]) {
+    for (const c of open) {
+      if (four(c,board[c].length,player).length) return c;
+    }
+  }
+  return open[0];
+}
+function drop(column) {
+  falling = {column, row:board[column].length, start:now};
+}
+function update() {
+  if (result) {
+    if (now<nextMove) return;
+    for (const column of board) column.length=0;
+    winning = [];
+    result = "";
+    turn = 1;
+    round++;
+  }
+  if (!falling && turn===2 && now>=nextMove) drop(chooseColumn());
+  if (!falling || now-falling.start<300) return;
+  const {column,row} = falling;
+  falling = null;
+  board[column].push(turn);
+  if (turn===1) placed++;
+  winning = four(column,row,turn);
+  if (winning.length) result = turn===1 ? "You win!" : "Computer wins";
+  else if (board.every(c => c.length===6)) result = "Draw";
+  turn = 3-turn;
+  nextMove = now + (result ? 1800 : 500);
+}
+function disc(x,y,player) {
+  const color = player===1 ? clay : honey;
+  dot(x,y,19,color);
+  dot(x,y,14,player===1 ? "#c94034" : "#cf8328");
+  dot(x,y,12,color);
+}
+function drawBoard() {
+  rect(144,85,352,306,"#331f32",19);
+  rect(144,80,352,306,"#ac6964",19);
+  rect(148,84,344,298,"#87525a",16);
+  for (let c=0; c<7; c++) {
+    for (let r=0; r<6; r++) {
+      const x = 176+48*c;
+      const y = 353-48*r;
+      dot(x,y+2,21,"#b66c67");
+      dot(x,y,21,ink);
+      if (winning.some(([cx,cy]) => cx===c && cy===r)) dot(x,y,22,cream);
+      if (board[c][r]) disc(x,y,board[c][r]);
+    }
+  }
+  if (falling) {
+    const progress = (now-falling.start)/300;
+    disc(176+48*falling.column,93+(260-48*falling.row)*progress**2,turn);
+  }
+}
+function panel(x,player) {
+  const current = started && !result && turn===player;
+  rect(x-58,153,116,142,current ? "#684353" : plum,50);
+  disc(x,194,player);
+  text(player===1 ? "YOU" : "CPU",x,240,18);
+  if (current) text("●",x,273,20,player===1 ? clay : honey);
+}
+function welcome() {
+  rect(128,111,384,246,ink,18);
+  rect(128,106,384,246,cream,18);
+  text("Kiln Row",320,166,48,ink,"serif");
+  text("7 × 6    /    Computer    /    You first",320,202,16,plum);
+  text("Line up four across, down or diagonally.",320,235,16,plum);
+  rect(208,258,224,64,ink,12);
+  text("Enter",320,299,30,cream);
+}
+function draw(time) {
+  now = time;
+  if (started) update();
+  rect(0,32,640,368,ink);
+  for (let x=0; x<640; x+=40) {
+    for (let y=54; y<400; y+=40) dot(x,y,2,plum);
+  }
+  panel(72,1);
+  panel(568,2);
+  drawBoard();
+  if (started) {
+    text("Kiln Row",72,83,26,cream,"serif");
+    text("Round " + round,568,81,16);
+    const status = turn===2 ? "Computer's turn" : falling ? "Dropping…" : "Your turn · Click a column";
+    text(result || status,320,63,21);
+  } else {
+    welcome();
+  }
+  indicators();
+  requestAnimationFrame(draw);
+}
+document.addEventListener("keydown", event => {
+  if (event.key==="Enter" && !event.repeat && !started) {
+    started = true;
+    enterHeld = true;
+  }
+});
+document.addEventListener("keyup", event => {
+  if (event.key==="Enter") enterHeld = false;
+});
+canvas.addEventListener("click", event => {
+  if (event.button!==0 || !started || enterHeld || result || falling || turn!==1) return;
+  if (event.offsetY<80 || event.offsetY>=386) return;
+  const column = Math.floor((event.offsetX-152)/48);
+  if (board[column]?.length<6) drop(column);
+});
+draw(0);
+</script>

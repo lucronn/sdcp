@@ -1,0 +1,25 @@
+{
+  "title": "Jade Court",
+  "description": "You move first as black on an 8 by 8 board against the white computer. Finish with more discs than white.",
+  "controls": "Press Space to begin. Click an empty square to trap a line of white discs between black discs, flipping them. A side with no move passes.",
+  "genre": "board",
+  "unit": "One legal capture move by black, regardless of the number of discs flipped.",
+  "proof": [
+    [
+      4,
+      "press_key",
+      {
+        "key": "Space",
+        "hold_ms": 100
+      }
+    ],
+    [
+      16,
+      "click",
+      {
+        "x": 172,
+        "y": 156
+      }
+    ]
+  ]
+}
