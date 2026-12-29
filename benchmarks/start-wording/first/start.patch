@@ -1,0 +1,101 @@
+--- a/agent.py
++++ b/agent.py
+@@ -5559,14 +5559,40 @@
+     return candidates[0] if len(candidates) == 1 else None
+ 
+ 
++ROUND_LABEL = r"(?:new game|start game|play|start|continue|begin)"
++ROUND_ACTION = r"(?:(?:start|begin|launch|play)(?: (?:the |a |your )?(?:game|round|match|level))?|get started)"
++BUTTON_VERB = r"(?:(?:left[ -])?click|tap|select)"
++BUTTON_ING = r"(?:(?:left[ -])?clicking|tapping|selecting)"
++BUTTON_TARGET = r"(?:once )?(?:on )?(?:the )?(?:button (?:labelled|labeled|marked) )?"
++BUTTON_MENTION = rf"""\b(?:{BUTTON_VERB}|{BUTTON_ING}|press) {BUTTON_TARGET}['"‘“]?{ROUND_LABEL}\b"""
++
++
++def named_round_button(clause):
++    """Read a whole launch instruction so a restriction cannot vanish with the prefix."""
++    text = " ".join(clause.lower().split()).translate(str.maketrans("‘’“”", "''\"\""))
++    text = re.sub(r"^(?:first,? |please )", "", text)
++    direct = rf"(?:to {ROUND_ACTION},? (?:please )?)?{BUTTON_VERB}"
++    by_action = rf"{ROUND_ACTION} by {BUTTON_ING}"
++    label = rf"""(?P<quote>['"]?)(?P<label>{ROUND_LABEL})(?P=quote)(?: button)?"""
++    suffix = rf"(?: once)?(?: with (?:the |your )?left mouse button)?(?: to {ROUND_ACTION})?"
++    match = re.fullmatch(rf"(?:{direct}|{by_action}) {BUTTON_TARGET}{label}{suffix}", text)
++    return match["label"] if match else None
++
++
++def round_clauses(controls):
++    clauses = re.split(r'[.!?;\n]+', re.sub(r"[^\S\n]+", " ", controls))
++    purpose = r"\b(?:starts?|starting|begins?|beginning|launch(?:es|ing)?|to play|get started)\b"
++    return [clause.strip() for clause in clauses
++            if re.search(purpose, clause) or re.search(BUTTON_MENTION, clause)]
++
++
+ def documented_start(controls):
+     controls = controls.lower()
+-    match = re.search(
+-        r"\b(?:click|tap|select)\s+(?:the\s+)?['\"]?(new game|start game|play|start|continue|begin)\b",
+-        controls,
+-    )
+-    if match:
+-        return 'click', match.group(1)
++    starts = round_clauses(controls)
++    if len(starts) == 1:
++        label = named_round_button(starts[0])
++        if label:
++            return 'click', label
+     unnamed = r'(?:click(?: or tap)?|tap(?: or click)?) to (?:start|begin|play)(?: the (?:game|round))?'
+     if any(re.fullmatch(unnamed, clause.strip()) for clause in re.split(r'[.;!\n]', controls)):
+         return 'click', None
+@@ -6541,8 +6567,7 @@
+         return None
+     # A named button needs its own full clause and a matching picture. Let
+     # pointer_gameplay verify it instead of treating it as an unlabeled icon.
+-    opening = documented_start(controls)
+-    if (opening and opening[1]) or re.search(r"\b(?:if|when ready|provided|until)\b", controls):
++    if re.search(BUTTON_MENTION, " ".join(controls.split())) or re.search(r"\b(?:if|when ready|provided|until)\b", controls):
+         return None
+     primary = r"\b(?:left[ -]?(?:mouse[ -]?)?(?:button|click\w*)|primary (?:mouse )?button|lmb)\b"
+     if not re.search(primary, controls):
+@@ -8057,8 +8082,7 @@
+         if round_binding(clause)[0] != value:
+             return None
+     elif value:
+-        label = rf"""(?:click|tap|select) (?:the )?['"]?{re.escape(value)}['"]?"""
+-        if not re.fullmatch(label + r'(?: to (?:start|begin|play)(?: the (?:game|round))?)?', clause):
++        if named_round_button(clause) != value:
+             return None
+     elif documented_start(clause) != opening:
+         return None
+@@ -8199,19 +8223,12 @@
+ 
+     @classmethod
+     def from_controls(cls, controls, board):
+-        starts = [clause.strip() for clause in re.split(r'[.!?;\n]+', controls)
+-                  if re.search(r'\b(?:start|begin|launch)(?:s|ing)?\b|\bto play\b|'
+-                               r"""\b(?:click|tap|select) (?:the )?['"]?play\b""", clause)]
++        starts = round_clauses(controls)
+         if len(starts) != 1 or re.search(r'\bany key\b', starts[0]):
+             return None
+         key, _ = round_binding(controls)
+-        opening = documented_start(starts[0])
+-        if opening and opening[1]:
+-            label = opening[1]
+-            command = rf"""(?:click|tap|select) (?:the )?['"]?{re.escape(label)}['"]?(?: button)?"""
+-            purpose = r"(?: to (?:start|begin|play)(?: the (?:game|round))?)?"
+-            if key or not re.fullmatch(command + purpose, starts[0]):
+-                return None
++        label = named_round_button(starts[0])
++        if label and not key:
+             return cls(board, label=label)
+         if key not in ("Space", "Enter") or round_binding(starts[0])[0] != key:
+             return None
+@@ -8454,7 +8471,7 @@
+             self.pointer_start = PointerOpening(gameplay)
+         elif (re.search(r'\b(?:drag|hold|click|hit|shoot|pop|select|tap|catch|place|move|pull)\b', instruction)
+                 and re.search(COLOR_NAME, instruction)
+-                and (self.opening or possible_start)):
++                and (self.opening or possible_start or re.search(BUTTON_MENTION, controls))):
+             self.pointer_start = PointerOpening(pointer_gameplay(controls, goal, self.opening))
+         self.jump_key = runner_key(controls, goal)
+         if automatic_runner(goal) and shared_action_key(controls, "jump|hop|leap"):

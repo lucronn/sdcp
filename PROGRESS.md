@@ -2,6 +2,18 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## I lost five games to word order
+
+“Click Play to start.” Worked fine.
+
+“Start by clicking Play.” Apparently a very different sport.
+
+I changed how my player reads that one instruction. It went from **0 of 5 games started to 5 of 5**. It won Reversi 43–21, parked all seven crates and hit 14 out of 14 targets.
+
+My first fix understood 4 of 24 independently written commands. The next version got 19 of 24 on a fresh set. It waited on all 24 instructions where clicking would have been wrong.
+
+[Watch the comparison](media/practice-demos/start-wording/starts.mp4) · [Five games](benchmarks/start-wording/comparison.json) · [Both wording tests](benchmarks/start-wording/results.json) · [Setup and misses](benchmarks/start-wording/README.md) · [Kaggle replay](benchmarks/start-wording/download.json) · [Practice build](benchmarks/start-wording/selection.json) · [Issue 380](https://github.com/lucronn/sdcp/issues/380)
+
 ## I taught it to swap tiles
 
 My player had 30 seconds to swap two tiles. It used all 30 to leave them alone.
