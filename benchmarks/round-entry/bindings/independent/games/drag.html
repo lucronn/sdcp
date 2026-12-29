@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Pocket Press</title>
+<style>body{margin:0}canvas{display:block;touch-action:none}</style>
+<canvas width="640" height="400"></canvas>
+<script>
+"use strict";
+const canvas = document.querySelector("canvas");
+const ctx = canvas.getContext("2d");
+let started = false;
+let startTime = null;
+let elapsed = 0;
+let points = 0;
+
+function rect(x, y, w, h, color) {
+  ctx.fillStyle = color;
+  ctx.fillRect(x, y, w, h);
+}
+
+function circle(x, y, r, color) {
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.arc(x, y, r, 0, Math.PI * 2);
+  ctx.fill();
+}
+
+function label(text, x, y, font, color, align = "left") {
+  ctx.fillStyle = color;
+  ctx.font = font;
+  ctx.textAlign = align;
+  ctx.fillText(text, x, y);
+}
+
+function judge() {
+  rect(0, 0, 640, 32, "#151923");
+  rect(16, 8, 16, 16, started ? "#fafafa" : "#454545");
+  for (let i = 0; i < 8; i++) {
+    rect(200 + i * 32, 8, 16, 16, i < points ? "#fafafa" : "#454545");
+  }
+}
+
+function frame(now) {
+  if (started) {
+    if (startTime === null) startTime = now;
+    elapsed = (now - startTime) / 1000;
+    update();
+  }
+  draw();
+  judge();
+  requestAnimationFrame(frame);
+}
+
+const spots = [
+  [157, 240, 461, 184],
+  [516, 293, 243, 163],
+  [289, 182, 114, 284],
+  [441, 139, 313, 288],
+  [115, 157, 494, 287],
+  [547, 200, 250, 253],
+  [185, 288, 349, 149],
+  [232, 195, 515, 269],
+  [426, 285, 139, 176]
+];
+let [ballX, ballY, goalX, goalY] = spots[0];
+let pointer = null;
+let flash = null;
+let spaceDown = false;
+
+document.addEventListener("keydown", event => {
+  if (event.code !== "Space" || event.repeat) return;
+  event.preventDefault();
+  spaceDown = true;
+  started = true;
+});
+document.addEventListener("keyup", event => {
+  if (event.code === "Space") spaceDown = false;
+});
+canvas.addEventListener("pointerdown", event => {
+  if (!started || spaceDown || event.button !== 0 || pointer !== null) return;
+  if (Math.hypot(event.clientX - ballX, event.clientY - ballY) > 26) return;
+  pointer = event.pointerId;
+  canvas.setPointerCapture(pointer);
+});
+canvas.addEventListener("pointermove", event => {
+  if (event.pointerId !== pointer) return;
+  ballX = event.clientX;
+  ballY = event.clientY;
+});
+
+function resetPieces() {
+  pointer = null;
+  [ballX, ballY, goalX, goalY] = spots[points % spots.length];
+}
+
+canvas.addEventListener("pointerup", event => {
+  if (event.pointerId !== pointer || event.button !== 0) return;
+  if (onTarget(event.clientX, event.clientY)) {
+    points++;
+    flash = {x: goalX, y: goalY, time: elapsed};
+  }
+  resetPieces();
+});
+canvas.addEventListener("lostpointercapture", event => {
+  if (event.pointerId === pointer) resetPieces();
+});
+
+function onTarget(x, y) {
+  return Math.abs(x - goalX) <= 37 && Math.abs(y - goalY) <= 37;
+}
+
+function update() {
+  if (flash && elapsed - flash.time > 0.45) flash = null;
+}
+
+const ink = "#232d31";
+const paper = "#fff7de";
+
+function draw() {
+  rect(0, 32, 640, 368, paper);
+  for (let x = 16; x < 640; x += 16) rect(x, 95, 1, 248, "#e9e1c7");
+  for (let y = 103; y < 344; y += 16) rect(0, y, 640, 1, "#e9e1c7");
+  rect(0, 92, 640, 3, ink);
+  rect(0, 343, 640, 57, ink);
+  for (let x = 0; x < 640; x += 8) rect(x, 95, 1, x % 40 ? 5 : 12, ink);
+  label("Pocket Press", 23, 76, "bold 36px Georgia", ink);
+  label("DROPS   " + String(points).padStart(2, "0"), 615, 72, "bold 20px monospace", ink, "right");
+  const over = pointer !== null && onTarget(ballX, ballY);
+  const lift = pointer !== null ? 10 : 5;
+  rect(goalX - 36, goalY - 34, 78, 78, ink);
+  rect(goalX - 39, goalY - 39, 78, 78, ink);
+  rect(goalX - 37, goalY - 37, 74, 74, over ? "#13aba2" : "#1764e6");
+  ctx.strokeStyle = "#bde2ff";
+  ctx.lineWidth = 2;
+  ctx.setLineDash([5, 5]);
+  ctx.strokeRect(goalX - 30, goalY - 30, 60, 60);
+  ctx.setLineDash([]);
+  circle(ballX + lift * 0.6, ballY + lift, 26, ink);
+  circle(ballX, ballY, 27, ink);
+  circle(ballX, ballY, 25, "#ed272e");
+  circle(ballX - 9, ballY - 10, 6, "#ffb5a0");
+  if (flash) {
+    const progress = (elapsed - flash.time) / 0.45;
+    ctx.globalAlpha = 1 - progress;
+    label("+1", flash.x, flash.y - 25 * progress, "bold 32px monospace", ink, "center");
+    ctx.globalAlpha = 1;
+  }
+  const instruction = !started ? "Press SPACE to start" :
+    over ? "Release the ball" : "Drag the red ball onto the blue square";
+  label(instruction, 320, 379, "bold 21px sans-serif", paper, "center");
+}
+
+requestAnimationFrame(frame);
+</script>
+</html>

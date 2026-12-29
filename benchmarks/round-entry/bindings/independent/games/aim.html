@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Ember Drift</title>
+<style>
+  html, body { margin: 0; background: #111323; }
+  canvas { display: block; cursor: crosshair; }
+</style>
+<canvas width="640" height="400"></canvas>
+<script>
+"use strict";
+const canvas = document.querySelector("canvas");
+const ctx = canvas.getContext("2d");
+const gold = "#ffcf87";
+const paper = "#fff1d3";
+let playing = false;
+let hits = 0;
+let streak = 0;
+let now = 0;
+let launch = 0;
+let burst;
+
+const lanterns = [
+  {start: 136, speed: 52, height: 123, red: true},
+  {start: 496, speed: 52, height: 123, red: false},
+  {start: 72, speed: -64, height: 216, red: false},
+  {start: 432, speed: -64, height: 216, red: true},
+  {start: 258, speed: 78, height: 310, red: true},
+  {start: 618, speed: 78, height: 310, red: false}
+];
+
+function circle(x, y, radius, color) {
+  ctx.beginPath();
+  ctx.arc(x, y, radius, 0, 2 * Math.PI);
+  ctx.fillStyle = color;
+  ctx.fill();
+}
+
+function type(words, x, y, font, color = paper) {
+  ctx.fillStyle = color;
+  ctx.font = font;
+  ctx.textAlign = "center";
+  ctx.fillText(words, x, y);
+}
+
+function landscape() {
+  const sky = ctx.createLinearGradient(0, 32, 0, 400);
+  sky.addColorStop(0, "#16162f");
+  sky.addColorStop(0.62, "#42406b");
+  sky.addColorStop(1, "#cf8270");
+  ctx.fillStyle = sky;
+  ctx.fillRect(0, 32, 640, 368);
+  for (let i = 0; i < 84; i++) {
+    const x = (i * 197) % 640;
+    const y = 43 + (i * i * 37) % 255;
+    circle(x, y, i % 5 ? 0.7 : 1.4, "#ffedc794");
+  }
+  circle(541, 130, 65, "#ffdeaf0c");
+  circle(541, 130, 49, "#ffdeaf14");
+  circle(541, 130, 37, "#ffdfab");
+  for (let ridge = 0; ridge < 3; ridge++) {
+    ctx.fillStyle = ["#514364", "#363356", "#211f3b"][ridge];
+    ctx.beginPath();
+    ctx.moveTo(0, 400);
+    for (let x = 0; x <= 640; x += 16) {
+      const slope = Math.cos(x / 62 + ridge * 4) * 30 + Math.sin(x / 24 + ridge) * 8;
+      ctx.lineTo(x, 301 + ridge * 37 + slope);
+    }
+    ctx.lineTo(640, 400);
+    ctx.fill();
+  }
+  for (let i = 0; i < 57; i++) {
+    const x = (i * 79) % 640;
+    const y = 359 + (i * i * 19) % 40;
+    ctx.fillStyle = "#17172c";
+    ctx.fillRect(x, y, 16, 400 - y);
+    ctx.fillStyle = "#ffd692";
+    ctx.fillRect(x + 4, y + 5, 3, 4);
+    ctx.fillRect(x + 10, y + 5, 3, 4);
+  }
+}
+
+function lantern(x, y, red) {
+  ctx.save();
+  ctx.translate(x, y);
+  const tint = red ? "#ff3844" : "#25d382";
+  circle(0, 0, 32, red ? "#ff383820" : "#25d38220");
+  ctx.fillStyle = gold;
+  ctx.fillRect(-1, 25, 2, 12);
+  ctx.fillRect(-3, 33, 6, 7);
+  circle(0, 0, 27, red ? "#a31a33" : "#0e7759");
+  circle(0, -1, 25, tint);
+  ctx.strokeStyle = "#39183642";
+  ctx.lineWidth = 1.5;
+  for (const width of [8, 18]) {
+    ctx.beginPath();
+    ctx.ellipse(0, 0, width, 25, 0, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+  ctx.fillStyle = gold;
+  ctx.fillRect(-11, -29, 22, 5);
+  ctx.fillRect(-11, 24, 22, 5);
+  circle(0, 0, 6, red ? "#ffbbb0" : "#a5ffb7");
+  ctx.restore();
+}
+
+function opening() {
+  lantern(83, 193, true);
+  lantern(558, 247, false);
+  type("Ember Drift", 320, 112, "bold 52px Georgia, serif");
+  type("Catch the red lanterns. Let the green ones pass.", 320, 148, "17px sans-serif", gold);
+  circle(320, 232, 57, "#100e25");
+  circle(320, 228, 57, gold);
+  circle(320, 228, 54, "#101029");
+  ctx.fillStyle = "#ffffff";
+  ctx.beginPath();
+  ctx.moveTo(301, 194);
+  ctx.lineTo(357, 228);
+  ctx.lineTo(301, 262);
+  ctx.fill();
+  type("Click the triangle to play", 320, 318, "bold 17px sans-serif");
+}
+
+function flight() {
+  const elapsed = now - launch;
+  for (const item of lanterns) {
+    const shift = item.start + item.speed * elapsed + 40;
+    item.x = ((shift % 720) + 720) % 720 - 40;
+    item.y = item.height + 8 * Math.sin(elapsed * 1.7 + item.start - 136);
+    if (item.hiddenUntil > now) continue;
+    lantern(item.x, item.y, item.red);
+  }
+  if (burst && now - burst.time < 0.6) {
+    const age = (now - burst.time) / 0.6;
+    ctx.globalAlpha = 1 - age;
+    for (let i = 0; i < 12; i++) {
+      const angle = i * Math.PI / 6;
+      const radius = 22 + 27 * age;
+      circle(burst.x + radius * Math.cos(angle), burst.y + radius * Math.sin(angle), 2.5, gold);
+    }
+    type(burst.red ? "+1" : "Streak lost", burst.x, burst.y - 20 * age, "bold 18px sans-serif");
+    ctx.globalAlpha = 1;
+  }
+  type("HITS   " + hits, 66, 62, "bold 17px sans-serif");
+  type("STREAK   " + streak, 555, 62, "bold 17px sans-serif", gold);
+}
+
+function judge() {
+  ctx.fillStyle = "#111323";
+  ctx.fillRect(0, 0, 640, 32);
+  ctx.fillStyle = playing ? "#fafafa" : "#454545";
+  ctx.fillRect(16, 8, 16, 16);
+  for (let i = 0; i < 8; i++) {
+    ctx.fillStyle = i < hits ? "#fafafa" : "#454545";
+    ctx.fillRect(200 + 32 * i, 8, 16, 16);
+  }
+}
+
+canvas.addEventListener("click", event => {
+  if (event.button !== 0) return;
+  const x = event.offsetX;
+  const y = event.offsetY;
+  if (!playing) {
+    if (x >= 301 && Math.abs(y - 228) <= (357 - x) * 34 / 56) {
+      playing = true;
+      launch = now;
+    }
+    return;
+  }
+  for (const item of lanterns) {
+    if (item.hiddenUntil > now || item.x === undefined) continue;
+    if (Math.hypot(x - item.x, y - item.y) > 27) continue;
+    burst = {x: item.x, y: item.y, red: item.red, time: now};
+    item.hiddenUntil = now + 1.15;
+    if (item.red) {
+      hits++;
+      streak++;
+    } else {
+      streak = 0;
+    }
+    break;
+  }
+});
+
+function paint(milliseconds) {
+  now = milliseconds / 1000;
+  landscape();
+  if (playing) flight();
+  else opening();
+  judge();
+  requestAnimationFrame(paint);
+}
+paint(0);
+</script>
+</html>

@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Copper Sweep</title>
+<style>
+  body { margin: 0; }
+  canvas { display: block; }
+</style>
+<canvas width="640" height="400"></canvas>
+<script>
+"use strict";
+const canvas = document.querySelector("canvas");
+const ctx = canvas.getContext("2d");
+const cols = 12, rows = 8, step = 36;
+const left = 20, boardTop = 90;
+const mineSites = [3,10,14,18,25,32,35,40,46,50,54,60,69,75,79,85,89,94];
+const safeTotal = cols * rows - mineSites.length;
+const mines = new Set(mineSites);
+const opened = new Set();
+const chalk = "#fff4d2", dark = "#201e2c", lemon = "#ffd45a";
+let started = false, points = 0, struck = -1, retryAt = 0;
+let lastOpened = -1, openedAt = 0;
+
+function neighbors(cell) {
+  const row = Math.floor(cell / cols), col = cell % cols;
+  const nearby = [];
+  for (let y = Math.max(0,row-1); y <= Math.min(rows-1,row+1); y++) {
+    for (let x = Math.max(0,col-1); x <= Math.min(cols-1,col+1); x++) {
+      if (row !== y || col !== x) nearby.push(y * cols + x);
+    }
+  }
+  return nearby;
+}
+function count(cell) {
+  return neighbors(cell).filter(other => mines.has(other)).length;
+}
+
+function dig(cell, now) {
+  if (opened.has(cell)) return;
+  if (!opened.size && mines.has(cell)) {
+    let spare = (cell + 37) % (cols * rows);
+    while (mines.has(spare)) spare = (spare + 1) % (cols * rows);
+    mines.delete(cell);
+    mines.add(spare);
+  }
+  if (mines.has(cell)) {
+    struck = cell;
+    retryAt = now + 1400;
+    return;
+  }
+  const queue = [cell];
+  while (queue.length) {
+    const next = queue.pop();
+    if (opened.has(next)) continue;
+    opened.add(next);
+    if (!count(next)) queue.push(...neighbors(next));
+  }
+  points = Math.min(8, points + 1);
+  openedAt = now;
+  lastOpened = cell;
+}
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Enter" && !event.repeat) {
+    event.preventDefault();
+    started = true;
+  }
+});
+canvas.addEventListener("click", event => {
+  if (!started || event.button !== 0 || struck >= 0 || opened.size === safeTotal) return;
+  const x = Math.floor((event.offsetX - left) / step);
+  const y = Math.floor((event.offsetY - boardTop) / step);
+  if (x >= 0 && x < cols && y >= 0 && y < rows) dig(y * cols + x, performance.now());
+});
+
+function rect(x,y,w,h,color) {
+  ctx.fillStyle = color;
+  ctx.fillRect(x,y,w,h);
+}
+function print(value,x,y,font,color=chalk,align="left") {
+  ctx.font = font;
+  ctx.fillStyle = color;
+  ctx.textAlign = align;
+  ctx.fillText(value,x,y);
+}
+function mine(x,y,color) {
+  ctx.save();
+  ctx.translate(x,y);
+  for (let i = 0; i < 4; i++) {
+    rect(-1,-12,2,24,color);
+    ctx.rotate(Math.PI/4);
+  }
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.arc(0,0,8,0,2*Math.PI);
+  ctx.fill();
+  rect(-4,-4,3,3,chalk);
+  ctx.restore();
+}
+function plate(x,y) {
+  rect(x+1,y+1,34,34,"#98452e");
+  rect(x+1,y+1,34,30,"#ffbd70");
+  rect(x+3,y+3,31,28,"#df7847");
+  rect(x+3,y+3,29,26,"#ec9253");
+  rect(x+5,y+5,3,3,"#ffcc82");
+  rect(x+26,y+24,3,3,"#bb633c");
+}
+function panel() {
+  print("COPPER SWEEP",19,71,"900 30px sans-serif");
+  rect(326,45,294,34,started ? "#38354b" : lemon);
+  let status = "Press Enter to start";
+  if (started) status = opened.size ? "Survey in progress" : "Choose your first tile";
+  if (struck >= 0) status = "Mine hit! Resetting field";
+  if (opened.size === safeTotal) status = "All safe tiles cleared!";
+  print(status,473,68,"bold 18px sans-serif",started ? chalk : dark,"center");
+  rect(468,90,152,288,"#322f41");
+  for (let i = 0; i < 9; i++) {
+    ctx.beginPath();
+    ctx.moveTo(470+16*i,101);
+    ctx.lineTo(476+16*i,93);
+    ctx.lineTo(485+16*i,93);
+    ctx.lineTo(479+16*i,101);
+    ctx.fillStyle = lemon;
+    ctx.fill();
+  }
+  mine(491,128,lemon);
+  print("18 MINES",512,133,"bold 15px monospace",lemon);
+  print("SAFE TILES",483,172,"bold 15px monospace");
+  print(opened.size + " / " + safeTotal,483,204,"bold 26px monospace");
+  rect(483,217,122,6,dark);
+  rect(483,217,122 * opened.size / safeTotal,6,"#7ed9c1");
+  const lines = ["Left-click tiles","to uncover them.","Each digit counts","nearby mines,","even diagonally.","Avoid every mine."];
+  lines.forEach((line,i) => print(line,482,251+i*21,"14px sans-serif"));
+}
+
+function render(now) {
+  if (struck >= 0 && now >= retryAt) {
+    opened.clear();
+    lastOpened = struck = -1;
+    mines.clear();
+    for (const cell of mineSites) mines.add(cell);
+  }
+  rect(0,32,640,368,dark);
+  panel();
+  rect(left-3,boardTop-3,cols*step+6,rows*step+6,"#150f1b");
+  for (let cell = 0; cell < cols*rows; cell++) {
+    const x = left + step * (cell % cols), y = boardTop + step * Math.floor(cell/cols);
+    if (opened.has(cell)) {
+      const value = count(cell);
+      const colors = ["","#156098","#10684c","#a73c24","#4b3487","#8b2153"];
+      rect(x+1,y+1,34,34,"#f8e8c9");
+      if (cell === lastOpened && now - openedAt < 300) {
+        rect(x+1,y+1,34,34-34*(now-openedAt)/300,"#a8e3c3");
+      }
+      if (value) print(value,x+18,y+26,"bold 24px monospace",colors[value] || dark,"center");
+    } else if ((struck >= 0 || opened.size === safeTotal) && mines.has(cell)) {
+      rect(x+1,y+1,34,34,cell === struck ? "#ff4d42" : lemon);
+      mine(x+18,y+18,dark);
+    } else {
+      plate(x,y);
+    }
+  }
+  rect(0,0,640,32,"#15141d");
+  rect(16,8,16,16,started ? "#fafafa" : "#454545");
+  for (let i = 0; i < 8; i++) rect(200+32*i,8,16,16,i < points ? "#fafafa" : "#454545");
+  requestAnimationFrame(render);
+}
+render(performance.now());
+</script>
+</html>

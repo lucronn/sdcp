@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Tide Stones</title>
+<style>
+  body { margin: 0; }
+  canvas { display: block; }
+</style>
+<canvas width="640" height="400"></canvas>
+<script>
+"use strict";
+const canvas = document.querySelector("canvas");
+const ctx = canvas.getContext("2d");
+const ink = "#0c3033", paper = "#fff3d7", gold = "#ffcf74";
+const black = 1, white = -1;
+const board = Array(64).fill(0);
+board[27] = board[36] = white;
+board[28] = board[35] = black;
+let started = false, points = 0, turn = black;
+let computerAt = 0, latest = -1, message = "";
+let changed = [], changedAt = 0;
+
+function captures(index, side) {
+  if (board[index]) return [];
+  const result = [];
+  for (let dy = -1; dy <= 1; dy++) {
+    for (let dx = -1; dx <= 1; dx++) {
+      if (!dx && !dy) continue;
+      let col = index % 8 + dx, row = Math.floor(index / 8) + dy;
+      const line = [];
+      while (col >= 0 && col < 8 && row >= 0 && row < 8) {
+        const next = row * 8 + col;
+        if (board[next] !== -side) {
+          if (board[next] === side) result.push(...line);
+          break;
+        }
+        line.push(next);
+        col += dx;
+        row += dy;
+      }
+    }
+  }
+  return result;
+}
+
+function moves(side) {
+  const choices = [];
+  for (let i = 0; i < board.length; i++) {
+    const flips = captures(i, side);
+    if (flips.length) choices.push({index: i, flips});
+  }
+  return choices;
+}
+
+function play(move, now) {
+  changed = move.flips;
+  changedAt = now;
+  latest = move.index;
+  board[latest] = turn;
+  for (const cell of changed) board[cell] = turn;
+  if (turn === black) points = Math.min(8, points + 1);
+  turn = -turn;
+  message = "";
+  if (!moves(turn).length) {
+    message = turn === white ? "White passes" : "Black passes";
+    turn = -turn;
+    if (!moves(turn).length) {
+      turn = 0;
+      const result = board.reduce((sum, value) => sum + value, 0);
+      message = result > 0 ? "You win" : result < 0 ? "White wins" : "Draw";
+    }
+  }
+  computerAt = now + 800;
+}
+
+document.addEventListener("keydown", event => {
+  if (event.code === "Space" || event.key === " ") {
+    event.preventDefault();
+    if (!event.repeat) started = true;
+  }
+});
+
+canvas.addEventListener("click", event => {
+  if (event.button !== 0 || !started || turn !== black) return;
+  const col = Math.floor((event.offsetX - 24) / 40);
+  const row = Math.floor((event.offsetY - 56) / 40);
+  if (col < 0 || col > 7 || row < 0 || row > 7) return;
+  const index = row * 8 + col;
+  const flips = captures(index, black);
+  if (flips.length) play({index, flips}, performance.now());
+});
+
+function rect(x,y,w,h,color) {
+  ctx.fillStyle = color;
+  ctx.fillRect(x,y,w,h);
+}
+function circle(x,y,r,color) {
+  ctx.beginPath();
+  ctx.arc(x,y,r,0,Math.PI * 2);
+  ctx.fillStyle = color;
+  ctx.fill();
+}
+function label(value,x,y,font,color=ink) {
+  ctx.fillStyle = color;
+  ctx.font = font;
+  ctx.fillText(value,x,y);
+}
+function stone(x,y,side) {
+  circle(x,y+2,16,"#10393588");
+  circle(x,y,16,side === black ? "#061215" : "#cfceb8");
+  circle(x,y-1,15,side === black ? "#162326" : "#fffef4");
+  ctx.beginPath();
+  ctx.arc(x,y-1,12,3.6,4.9);
+  ctx.strokeStyle = side === black ? "#485659" : "#eee6d2";
+  ctx.lineWidth = 1.6;
+  ctx.stroke();
+}
+
+function coast() {
+  rect(364,32,276,368,paper);
+  circle(556,102,48,"#fa996d");
+  for (let layer = 0; layer < 3; layer++) {
+    const y = 109 + layer * 13;
+    ctx.fillStyle = ["#87c8b3","#429990","#145b5c"][layer];
+    ctx.beginPath();
+    ctx.moveTo(364,y);
+    ctx.bezierCurveTo(435,y-47+13*layer,513,y+42,640,y-18);
+    ctx.lineTo(640,151);
+    ctx.lineTo(364,151);
+    ctx.fill();
+  }
+  ctx.strokeStyle = ink;
+  ctx.lineWidth = 2;
+  for (const [x,y] of [[460,59],[486,71],[443,74]]) {
+    ctx.beginPath();
+    ctx.moveTo(x-9,y-3);
+    ctx.quadraticCurveTo(x-3,y-4,x,y);
+    ctx.quadraticCurveTo(x+3,y-4,x+9,y-3);
+    ctx.stroke();
+  }
+  label("Tide Stones",389,193,"bold 38px Georgia, serif");
+  stone(405,229,black);
+  stone(525,229,white);
+  label("YOU",431,222,"bold 11px sans-serif");
+  label("CPU",551,222,"bold 11px sans-serif");
+  label(board.filter(v => v === black).length,430,245,"bold 22px sans-serif");
+  label(board.filter(v => v === white).length,550,245,"bold 22px sans-serif");
+  rect(388,263,228,46,started ? ink : gold);
+  ctx.textAlign = "center";
+  const status = turn === black ? "Your turn" : turn === white ? "White to play" : message;
+  label(started ? status : "Press Space to start",502,292,"bold 19px sans-serif",started ? paper : ink);
+  ctx.textAlign = "left";
+  const tip = turn === black ? "Click a gold dot to trap white." : "Bracket white to flip the line.";
+  label(!started ? "You move first with black." : turn ? tip : "Final disc count",388,338,"15px sans-serif");
+  label(turn && message ? message : "Finish with the most discs.",388,362,"15px sans-serif");
+}
+
+function render(now) {
+  if (started && turn === white && now >= computerAt) {
+    const options = moves(white);
+    options.sort((a,b) => b.flips.length - a.flips.length);
+    play(options[0],now);
+  }
+  rect(0,32,640,368,ink);
+  rect(20,52,328,328,"#78b8a0");
+  for (let i = 0; i < 64; i++) {
+    const row = Math.floor(i/8), col = i%8;
+    const x = 44+40*col, y = 76+40*row;
+    rect(x-20,y-20,40,40,ink);
+    rect(x-19,y-19,38,38,(row+col)%2 ? "#267b6c" : "#2e8471");
+    if (board[i]) {
+      ctx.save();
+      ctx.translate(x,y);
+      if (changed.includes(i) && now-changedAt < 260) {
+        ctx.scale(1,Math.abs(Math.cos(Math.PI * (now-changedAt) / 260)));
+      }
+      stone(0,0,board[i]);
+      ctx.restore();
+      if (i === latest) circle(x,y,3,"#f79157");
+    } else if (started && turn === black && captures(i,black).length) {
+      circle(x,y,5,gold);
+    }
+  }
+  coast();
+  rect(0,0,640,32,"#111b20");
+  rect(16,8,16,16,started ? "#fafafa" : "#454545");
+  for (let i = 0; i < 8; i++) rect(200+32*i,8,16,16,i < points ? "#fafafa" : "#454545");
+  requestAnimationFrame(render);
+}
+render(performance.now());
+</script>
+</html>

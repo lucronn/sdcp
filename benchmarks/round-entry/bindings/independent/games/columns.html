@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Mesa Four</title>
+<style>
+  html, body { margin: 0; background: #17282e; }
+  canvas { display: block; }
+</style>
+<canvas width="640" height="400"></canvas>
+<script>
+"use strict";
+const canvas = document.querySelector("canvas");
+const ctx = canvas.getContext("2d");
+const ink = "#15343d";
+const sun = "#ffbf37";
+const clay = "#ed5650";
+const board = Array.from({length: 6}, () => Array(7).fill(0));
+const centerOrder = [3, 2, 4, 1, 5, 0, 6];
+let now = 0;
+let started = false;
+let turn = 1;
+let landed = 0;
+let phase = "ready";
+let falling = null;
+let nextAt = 0;
+let line = [];
+let message = "";
+
+function emptyRow(column) {
+  for (let row = 5; row >= 0; row--) {
+    if (!board[row][column]) return row;
+  }
+  return -1;
+}
+
+function connected(row, column, side) {
+  for (const [dr, dc] of [[1, 0], [0, 1], [1, 1], [1, -1]]) {
+    const cells = [[row, column]];
+    for (const direction of [-1, 1]) {
+      let r = row + direction * dr;
+      let c = column + direction * dc;
+      while (board[r]?.[c] === side) {
+        cells.push([r, c]);
+        r += direction * dr;
+        c += direction * dc;
+      }
+    }
+    if (cells.length >= 4) return cells;
+  }
+  return [];
+}
+
+function reply() {
+  const legal = centerOrder.filter(column => emptyRow(column) >= 0);
+  for (const side of [2, 1]) {
+    for (const column of legal) {
+      if (connected(emptyRow(column), column, side).length) return column;
+    }
+  }
+  return legal[0];
+}
+
+function drop(column) {
+  const row = emptyRow(column);
+  if (row < 0) return;
+  falling = {row, column, time: now, duration: 0.15 + row * 0.045};
+  phase = "falling";
+}
+
+function settle() {
+  const {row, column} = falling;
+  falling = null;
+  board[row][column] = turn;
+  if (turn === 1) landed++;
+  line = connected(row, column, turn);
+  if (line.length || board[0].every(Boolean)) {
+    message = turn === 1 ? "You win!" : "Computer wins";
+    if (!line.length) message = "Draw";
+    phase = "result";
+    nextAt = now + 2.4;
+    return;
+  }
+  turn = 3 - turn;
+  phase = turn === 1 ? "choose" : "thinking";
+  nextAt = now + 0.42;
+}
+
+function newBoard() {
+  for (const row of board) row.fill(0);
+  line = [];
+  turn = 1;
+  phase = "choose";
+}
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Enter" && !event.repeat && !started) {
+    started = true;
+    newBoard();
+  }
+});
+
+canvas.addEventListener("click", event => {
+  if (event.button !== 0 || phase !== "choose") return;
+  const column = Math.floor((event.offsetX - 252) / 50);
+  if (column < 0 || column > 6 || event.offsetY < 40 || event.offsetY >= 377) return;
+  drop(column);
+});
+
+function disc(x, y, r, color) {
+  ctx.beginPath();
+  ctx.arc(x, y, r, 0, Math.PI * 2);
+  ctx.fillStyle = color;
+  ctx.fill();
+}
+
+function panel(x, y, width, height, radius, color) {
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.roundRect(x, y, width, height, radius);
+  ctx.fill();
+}
+
+function type(words, x, y, font, color = ink) {
+  ctx.font = font;
+  ctx.textAlign = "center";
+  ctx.fillStyle = color;
+  ctx.fillText(words, x, y);
+}
+
+function desert() {
+  const sky = ctx.createLinearGradient(0, 32, 0, 400);
+  sky.addColorStop(0, "#f5dfbc");
+  sky.addColorStop(0.62, "#ffd3a2");
+  sky.addColorStop(1, "#ec946c");
+  ctx.fillStyle = sky;
+  ctx.fillRect(0, 32, 640, 368);
+  disc(149, 330, 48, "#fff3c5");
+  ctx.fillStyle = "#d58357";
+  ctx.beginPath();
+  ctx.moveTo(0, 304);
+  ctx.lineTo(52, 304);
+  ctx.lineTo(61, 335);
+  ctx.lineTo(83, 340);
+  ctx.lineTo(94, 355);
+  ctx.lineTo(188, 344);
+  ctx.lineTo(202, 311);
+  ctx.lineTo(221, 311);
+  ctx.lineTo(224, 293);
+  ctx.lineTo(640, 293);
+  ctx.lineTo(640, 400);
+  ctx.lineTo(0, 400);
+  ctx.fill();
+  ctx.fillStyle = "#914d40";
+  ctx.beginPath();
+  ctx.moveTo(0, 333);
+  ctx.quadraticCurveTo(120, 388, 270, 352);
+  ctx.lineTo(640, 351);
+  ctx.lineTo(640, 400);
+  ctx.lineTo(0, 400);
+  ctx.fill();
+  for (const [x, y, scale] of [[69, 369, 1], [164, 379, 0.56]]) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(scale, scale);
+    panel(-6, -75, 12, 80, 6, ink);
+    panel(1, -39, 20, 10, 5, ink);
+    panel(12, -59, 10, 30, 5, ink);
+    panel(-22, -26, 20, 10, 5, ink);
+    panel(-23, -46, 10, 30, 5, ink);
+    ctx.restore();
+  }
+  ctx.fillStyle = ink;
+  ctx.beginPath();
+  ctx.moveTo(0, 358);
+  ctx.quadraticCurveTo(152, 385, 270, 369);
+  ctx.lineTo(640, 374);
+  ctx.lineTo(640, 400);
+  ctx.lineTo(0, 400);
+  ctx.fill();
+}
+
+function status() {
+  type("Mesa Four", 122, 90, "bold 39px Georgia, serif");
+  type("First to four in a line", 122, 116, "16px sans-serif");
+  panel(20, 136, 204, 132, 15, "#fff3d9");
+  if (!started) {
+    type("You go first", 122, 164, "bold 17px sans-serif");
+    panel(61, 179, 122, 46, 9, "#a97e58");
+    panel(61, 176, 122, 45, 9, ink);
+    type("Enter", 122, 207, "bold 25px sans-serif", "#fff3d9");
+    type("Start with defaults", 122, 249, "15px sans-serif");
+    return;
+  }
+  disc(42, 158, 10, "#ce871e");
+  disc(42, 157, 8, sun);
+  type("You", 73, 163, "bold 14px sans-serif");
+  disc(119, 158, 10, clay);
+  type("Computer", 173, 163, "bold 14px sans-serif");
+  let title = turn === 1 ? "Your turn" : "Computer";
+  let action = phase === "choose" ? "Click a column" : "Dropping disc";
+  if (phase === "thinking") action = "Choosing a column";
+  if (phase === "result") {
+    title = message;
+    action = "New board coming up";
+  }
+  type(title, 122, 208, "bold 23px sans-serif");
+  type(action, 122, 239, "15px sans-serif");
+}
+
+function piece(x, y, side) {
+  disc(x, y, 20, side === 1 ? "#c47b19" : "#b23a42");
+  disc(x, y - 1, 18.5, side === 1 ? sun : clay);
+  ctx.strokeStyle = "#ffefc882";
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.arc(x, y - 1, 14, 0, 2 * Math.PI);
+  ctx.stroke();
+}
+
+function rack() {
+  panel(241, 68, 372, 325, 20, "#102735");
+  panel(241, 62, 372, 324, 20, "#1e6670");
+  for (let column = 0; column < 7; column++) {
+    const x = 277 + 50 * column;
+    type(String(column + 1), x, 54, "bold 15px sans-serif");
+    for (let row = 0; row < 6; row++) {
+      const y = 99 + 50 * row;
+      disc(x, y + 2, 22, "#37888a");
+      disc(x, y, 22, "#102e39");
+      if (board[row][column]) piece(x, y, board[row][column]);
+    }
+  }
+  for (const [row, column] of line) {
+    disc(277 + 50 * column, 99 + 50 * row, 7, "#fff6dc");
+  }
+  if (falling) {
+    const fraction = (now - falling.time) / falling.duration;
+    const y = 57 + (42 + 50 * falling.row) * fraction * fraction;
+    piece(277 + 50 * falling.column, y, turn);
+  }
+}
+
+function judge() {
+  ctx.fillStyle = "#17282e";
+  ctx.fillRect(0, 0, 640, 32);
+  ctx.fillStyle = started ? "#fafafa" : "#454545";
+  ctx.fillRect(16, 8, 16, 16);
+  for (let i = 0; i < 8; i++) {
+    ctx.fillStyle = i < landed ? "#fafafa" : "#454545";
+    ctx.fillRect(200 + 32 * i, 8, 16, 16);
+  }
+}
+
+function paint(milliseconds) {
+  now = milliseconds / 1000;
+  if (falling && now - falling.time >= falling.duration) settle();
+  if (phase === "thinking" && now >= nextAt) drop(reply());
+  if (phase === "result" && now >= nextAt) newBoard();
+  desert();
+  status();
+  rack();
+  judge();
+  requestAnimationFrame(paint);
+}
+paint(0);
+</script>
+</html>

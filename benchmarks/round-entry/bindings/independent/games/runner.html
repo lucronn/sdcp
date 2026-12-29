@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Dawn Span</title>
+<style>body{margin:0}canvas{display:block;touch-action:none}</style>
+<canvas width="640" height="400"></canvas>
+<script>
+"use strict";
+const canvas = document.querySelector("canvas");
+const ctx = canvas.getContext("2d");
+let started = false;
+let startTime = null;
+let elapsed = 0;
+let points = 0;
+
+function rect(x, y, w, h, color) {
+  ctx.fillStyle = color;
+  ctx.fillRect(x, y, w, h);
+}
+
+function circle(x, y, r, color) {
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.arc(x, y, r, 0, Math.PI * 2);
+  ctx.fill();
+}
+
+function label(text, x, y, font, color, align = "left") {
+  ctx.fillStyle = color;
+  ctx.font = font;
+  ctx.textAlign = align;
+  ctx.fillText(text, x, y);
+}
+
+function judge() {
+  rect(0, 0, 640, 32, "#151923");
+  rect(16, 8, 16, 16, started ? "#fafafa" : "#454545");
+  for (let i = 0; i < 8; i++) {
+    rect(200 + i * 32, 8, 16, 16, i < points ? "#fafafa" : "#454545");
+  }
+}
+
+function frame(now) {
+  if (started) {
+    if (startTime === null) startTime = now;
+    elapsed = (now - startTime) / 1000;
+    update();
+  }
+  draw();
+  judge();
+  requestAnimationFrame(frame);
+}
+
+const floor = 307;
+const runner = 122;
+const speed = 180;
+const gaps = [360, 396, 336, 384, 354];
+let hurdle = 440;
+let index = 0;
+let jump = null;
+let hit = false;
+let hitAt = -10;
+let crossed = false;
+let spaceDown = false;
+let height = 0;
+
+document.addEventListener("keydown", event => {
+  if (event.code !== "Space" || event.repeat || spaceDown) return;
+  event.preventDefault();
+  spaceDown = true;
+  if (!started) {
+    started = true;
+  } else if (!jump || elapsed - jump.at >= 1) {
+    jump = {at: elapsed, released: false};
+  }
+});
+document.addEventListener("keyup", event => {
+  if (event.code !== "Space") return;
+  spaceDown = false;
+  if (jump) jump.released = true;
+});
+
+function update() {
+  const age = jump ? elapsed - jump.at : 1;
+  height = Math.max(0, 420 * age * (1 - age));
+  const x = hurdle - elapsed * speed;
+  if (!hit && Math.abs(x - runner) <= 31 && height < 38) {
+    hit = true;
+    hitAt = elapsed;
+  }
+  if (!crossed && x < runner - 31) {
+    crossed = true;
+    if (!hit && jump && jump.released && age < 1) points++;
+  }
+  if (x < -25) {
+    hurdle += gaps[index++ % gaps.length];
+    hit = false;
+    crossed = false;
+  }
+}
+
+function polygon(color, ...vertices) {
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  for (const [x, y] of vertices) ctx.lineTo(x, y);
+  ctx.closePath();
+  ctx.fill();
+}
+
+function landscape() {
+  const sky = ctx.createLinearGradient(0, 32, 0, 286);
+  sky.addColorStop(0, "#fd8b71");
+  sky.addColorStop(1, "#fff1af");
+  rect(0, 32, 640, 368, sky);
+  circle(497, 150, 62, "#ffefba");
+  for (let i = 0; i < 3; i++) {
+    rect(375 + i * 19, 164 + i * 9, 194 - i * 14, 3, "#ffcc8d");
+  }
+  polygon("#d07879", [0, 192], [90, 145], [235, 222], [361, 158],
+          [406, 185], [449, 168], [640, 233], [640, 310], [0, 310]);
+  for (let i = 0; i < 14; i++) {
+    const x = i * 56 - (elapsed * 14) % 56;
+    const y = 195 + ((i + Math.floor(elapsed / 4)) * 29) % 58;
+    rect(x, y, 54, 128, "#74496a");
+    rect(x + 7, y - 7, 24, 8, "#74496a");
+    for (let k = 0; k < 4; k++) rect(x + 8 + k * 10, y + 9, 4, 7, "#fec991");
+  }
+  for (let x = -(elapsed * 92) % 76; x < 640; x += 76) {
+    rect(x, 267, 6, 40, "#422d51");
+  }
+  rect(0, 266, 640, 5, "#422d51");
+  rect(0, floor, 640, 93, "#281d3a");
+  rect(0, floor, 640, 5, "#ffb66d");
+  for (let x = -(elapsed * speed) % 60; x < 640; x += 60) {
+    rect(x, floor + 13, 36, 3, "#634363");
+  }
+}
+
+function hare() {
+  ctx.save();
+  ctx.translate(runner, floor - height);
+  const coat = elapsed - hitAt < 0.3 ? "#ff8272" : "#fff9dd";
+  const stride = started && !height ? Math.sin(elapsed * 21) * 6 : 0;
+  circle(-18, -18, 7, coat);
+  circle(-5, -17, 15, coat);
+  rect(-16 + stride, -7, 16, 7, coat);
+  rect(4 - stride, -7, 14, 7, coat);
+  polygon(coat, [4, -37], [-20, -58], [-4, -58], [12, -39]);
+  polygon(coat, [10, -36], [3, -64], [12, -60], [18, -36]);
+  circle(10, -31, 14, coat);
+  circle(16, -34, 2.7, "#2d1c39");
+  circle(24, -29, 2, "#2d1c39");
+  polygon("#05c8bd", [11, -19], [-4, -26], [-36, -33 + stride], [-22, -23], [6, -14]);
+  ctx.restore();
+}
+
+function cone(x, knocked) {
+  ctx.save();
+  ctx.translate(x, floor);
+  if (knocked) ctx.rotate(-1.2);
+  polygon("#29193e", [-17, 0], [-6, -40], [6, -40], [17, 0]);
+  polygon("#ff6038", [-13, -4], [-4, -37], [4, -37], [13, -4]);
+  polygon("#fff4da", [-9, -17], [-7, -24], [7, -24], [9, -17]);
+  rect(-20, -6, 40, 6, "#29193e");
+  ctx.restore();
+}
+
+function draw() {
+  landscape();
+  const x = hurdle - elapsed * speed;
+  cone(x, hit);
+  if (x + gaps[index % gaps.length] < 665) cone(x + gaps[index % gaps.length], false);
+  hare();
+  if (!started) {
+    label("Dawn Span", 32, 105, "italic bold 58px Georgia", "#301b39");
+    label("Press SPACE to run", 320, 370, "bold 25px sans-serif", "#fff3d7", "center");
+  } else {
+    label(Math.floor(elapsed * 9) + " m", 26, 75, "bold 26px monospace", "#301b39");
+    label("SPACE   Jump", 26, 372, "bold 19px sans-serif", "#fff3d7");
+    label(points + " cleared", 614, 372, "bold 19px monospace", "#63efda", "right");
+  }
+}
+
+requestAnimationFrame(frame);
+</script>
+</html>

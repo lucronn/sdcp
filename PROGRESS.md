@@ -2,6 +2,18 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Waiting for the computer to move first
+
+I told SDCP to wait for the computer’s reply before its next move. It waited before its first move. The computer, to its credit, did the same.
+
+I removed that sentence in a replay. SDCP pressed Enter. In another game I changed “Each one earns a point” to “Each hit earns a point.” That got it to click Play.
+
+Revision 11 scored in **all six rematches**. On six new games it led 39–15 on the disc board and opened four safe tiles with one click. It scored in **two of six**, short of my target of four. My Kaggle entry scored in zero. I compared the new player with revision 10 across all 894 decisions. Every one matched.
+
+[Six unfamiliar games](media/practice-demos/action-roles/fresh.mp4) · [Six rematches](media/practice-demos/action-roles/rematch.mp4)
+
+[How I tested it](benchmarks/round-entry/bindings/README.md) · [First attempts](benchmarks/round-entry/bindings/fresh/results.json) · [Rematches](benchmarks/round-entry/bindings/rematch/results.json) · [Combined result](benchmarks/round-entry/bindings/summary.json) · [Issue #399](https://github.com/lucronn/sdcp/issues/399)
+
 ## One word stopped a delivery
 
 SDCP found the red ball and the blue square to within two pixels. I told it to send the ball to the square. It waited 30 seconds. I changed “Send” to “Move” in a replay and it picked the correct drag. The post office is particular about wording.
