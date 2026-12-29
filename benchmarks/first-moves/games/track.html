@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Ion Drift</title>
+<style>
+  body { margin: 0; background: #081323; }
+  canvas { display: block; cursor: crosshair; }
+</style>
+<canvas width="640" height="400" aria-label="Ion Drift"></canvas>
+<script>
+"use strict";
+
+const canvas = document.querySelector("canvas");
+const pen = canvas.getContext("2d");
+const tau = Math.PI * 2;
+const orbits = [
+  [140, 134], [485, 312], [503, 134], [130, 309],
+  [305, 300], [470, 123], [172, 318], [329, 117]
+];
+const mines = [[105, 221], [253, 194], [402, 218], [546, 229]];
+const sky = pen.createLinearGradient(0, 32, 0, 400);
+sky.addColorStop(0, "#09172d");
+sky.addColorStop(0.8, "#173b53");
+sky.addColorStop(1, "#286075");
+
+let hits = 0;
+let epoch;
+let deadline;
+let now = 0;
+let target;
+let finished = false;
+
+function disk(x, y, radius, color) {
+  pen.fillStyle = color;
+  pen.beginPath();
+  pen.arc(x, y, radius, 0, tau);
+  pen.fill();
+}
+
+function drawSky() {
+  pen.fillStyle = sky;
+  pen.fillRect(0, 0, 640, 400);
+  for (let i = 0; i < 98; i++) {
+    const x = (i * 317 + i * i * 37) % 640;
+    const y = 58 + (i * 131 + 13 * i * i) % 316;
+    disk(x, y, i % 6 === 0 ? 1.2 : 0.7, "#a1d0e077");
+  }
+  for (let layer = 0; layer < 2; layer++) {
+    pen.fillStyle = layer ? "#0b2032" : "#14354a";
+    pen.beginPath();
+    pen.moveTo(0, 400);
+    for (let x = 0; x <= 640; x += 32) {
+      const ridge = 16 * Math.sin(x / 34 + layer * 4) + 9 * Math.cos(x / 12);
+      pen.lineTo(x, 375 + layer * 18 + ridge);
+    }
+    pen.lineTo(640, 400);
+    pen.fill();
+  }
+}
+
+function drawMine(x, y) {
+  pen.save();
+  pen.translate(x, y);
+  pen.beginPath();
+  for (let i = 0; i < 8; i++) {
+    const angle = tau * (i + 0.5) / 8;
+    pen.lineTo(24 * Math.cos(angle), 24 * Math.sin(angle));
+  }
+  pen.closePath();
+  pen.fillStyle = "#ff514d";
+  pen.fill();
+  pen.rotate(Math.PI / 4);
+  pen.fillStyle = "#650f24";
+  pen.fillRect(-12, -3, 24, 6);
+  pen.fillRect(-3, -12, 6, 24);
+  pen.restore();
+}
+
+function drawIon(seconds) {
+  const [cx, cy] = orbits[hits];
+  const angle = seconds * tau / 5 + hits * 2.3;
+  target = [cx + 54 * Math.sin(angle), cy + 30 * Math.cos(angle)];
+  const [x, y] = target;
+  pen.save();
+  pen.shadowColor = "#00ebfd";
+  pen.shadowBlur = 18;
+  disk(x, y, 27, "#88ffff");
+  pen.restore();
+  disk(x, y, 24, "#00eaff");
+  disk(x - 8, y - 9, 5, "#bcffff");
+}
+
+function drawHeader() {
+  pen.fillStyle = "#081323";
+  pen.fillRect(0, 0, 640, 39);
+  pen.fillStyle = "#a1bed7";
+  pen.font = "bold 15px sans-serif";
+  pen.fillText("ION  DRIFT", 18, 23);
+  const seconds = deadline === undefined ? 30 : Math.ceil((deadline - now) / 1000);
+  pen.textAlign = "right";
+  pen.fillText(Math.max(0, seconds) + " s", 622, 23);
+  pen.textAlign = "left";
+  for (let i = 0; i < 8; i++) {
+    disk(208 + 32 * i, 16, 9, i < hits ? "#ffffff" : "#41474e");
+  }
+}
+
+function frame(timestamp) {
+  epoch ??= timestamp;
+  now = timestamp;
+  finished = hits === 8 || now >= deadline;
+  drawSky();
+  for (const [x, y] of mines) drawMine(x, y);
+  if (finished) {
+    pen.fillStyle = "#e9fbff";
+    pen.font = "bold 26px sans-serif";
+    pen.textAlign = "center";
+    pen.fillText(hits === 8 ? "Orbit clear" : "Time up", 320, 125);
+    pen.textAlign = "left";
+  } else {
+    drawIon((now - epoch) / 1000);
+    requestAnimationFrame(frame);
+  }
+  drawHeader();
+}
+
+canvas.addEventListener("click", event => {
+  if (finished || !target) return;
+  deadline ??= now + 30000;
+  const distance = ([x, y]) => Math.hypot(event.offsetX - x, event.offsetY - y);
+  if (distance(target) <= 27) {
+    hits++;
+    target = undefined;
+  } else if (mines.some(mine => distance(mine) <= 24)) {
+    deadline -= 3000;
+  }
+});
+requestAnimationFrame(frame);
+</script>
+</html>

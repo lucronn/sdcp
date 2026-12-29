@@ -1,0 +1,80 @@
+--- a/circuit.py
++++ b/circuit.py
+@@ -1,4 +1,4 @@
+-"""Freeze six new games and run correct-input controls or paired GGA notebooks."""
++"""Freeze a browser set and run opening controls or paired GGA notebooks."""
+ from argparse import ArgumentParser
+ from hashlib import sha256
+ import json
+@@ -15,7 +15,8 @@
+ SERIES = json.loads((HERE / "series.json").read_bytes())
+ KNOWN = ("rally", "aim", "tiles", "depot", "cross", "carry")
+ FRESH = ("volley", "strike", "align", "cargo")
+-GAMES = KNOWN if SERIES["set"] == "known" else FRESH
++UNSEEN = ("serve", "track", "match", "push")
++GAMES = {"known": KNOWN, "fresh": FRESH, "unseen": UNSEEN}[SERIES["set"]]
+ PLAYERS = {
+     "parent": "20ad02903e449c418e57c02b1fb8cd13f876a3cfe1499a44bbcd66a4f07d4f72",
+     "trial": SERIES["notebook"],
+--- a/archive.py
++++ b/archive.py
+@@ -1,4 +1,4 @@
+-"""Pack or restore the three graded camera recordings for each circuit game."""
++"""Pack the new camera records. The two earlier sets reuse verified #388 files."""
+ from argparse import ArgumentParser
+ from hashlib import sha256
+ from io import BytesIO
+@@ -13,6 +13,7 @@
+
+ driver = run_path(str(Path(__file__).with_name("circuit.py")))
+ GAMES, PLAYERS = driver["GAMES"], driver["PLAYERS"]
++ROLES = ("proof", *PLAYERS) if driver["SERIES"]["set"] == "unseen" else ("trial",)
+ FILES = ("practice.json", "gga_run_details.json", "submission.parquet", "turns.jsonl",
+          "pictures.json", "camera-requests.jsonl")
+ PRIVATE = re.compile(rb"/(?:Users|home|root|var|tmp|private|srv|mnt)/|file://|Bearer\s|"
+@@ -28,7 +29,7 @@
+ def members(game, read, cards=None):
+     """Generate only canonical names. Keep equal JPEGs adjacent for XZ compression."""
+     pictures = []
+-    for role in ("proof", *PLAYERS):
++    for role in ROLES:
+         folder = f"pairs/{game}-{role}"
+         files = {name: read(f"{folder}/{name}") for name in FILES}
+         steps = driver["PROBE_SECONDS"] * 5 - 1 if role == "proof" else 149
+--- a/film.py
++++ b/film.py
+@@ -14,7 +14,7 @@
+ SIZE, FPS = (1360, 960), 20
+ PAPER, INK, SUB = "#f6f7fa", "#101f35", "#445773"
+ BLUE, GREEN = "#244bd4", "#00705f"
+-PLAYERS = {"parent": (32, "Before   /   #385", INK), "trial": (688, "After   /   #388", BLUE)}
++PLAYERS = {"parent": (32, "Before   /   #385", INK), "trial": (688, "After   /   #389", BLUE)}
+
+
+ def fonts(folder):
+@@ -85,16 +85,19 @@
+
+
+ def introduction(lab, faces, plan, controls):
+-    fresh = plan["series"]["set"] == "fresh"
+-    title = "Four new games. Same player." if fresh else "Could it get past the first move?"
++    group = plan["series"]["set"]
++    four = len(plan["cases"]) == 4
++    title, question = {
++        "known": ("Can it keep the earlier wins?", "The last build scored in four of these six games."),
++        "fresh": ("Can it make the first move?", "Last time, both players spent all 596 turns waiting."),
++        "unseen": ("Four more games", "I froze the players before anyone wrote these games."),
++    }[group]
+     frame, _, text = page(faces, title)
+-    question = ("I froze both players before anyone wrote these four games."
+-                if fresh else "I used six games from the last test to improve how SDCP plays.")
+     text(32, 172, question, "name")
+     for i, (name, case) in enumerate(plan["cases"].items()):
+         frames, _ = camera(lab, name, "proof", controls["observations"][name])
+-        cols = 2 if fresh else 3
+-        x = (160 + 600 * (i % cols)) if fresh else (32 + 436 * (i % cols))
++        cols = 2 if four else 3
++        x = (160 + 600 * (i % cols)) if four else (32 + 436 * (i % cols))
+         y = 220 + 317 * (i // cols)
+         frame.paste(picture(frames[4], 420), (x, y))
+         text(x, y + 296, case["registry"]["title"], "bold", INK, 420)

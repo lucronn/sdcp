@@ -1,0 +1,126 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Prism Exchange</title>
+<style>
+  body { margin: 0; background: #130e27 }
+  canvas { display: block; touch-action: none; cursor: pointer }
+</style>
+<canvas width="640" height="400" aria-label="Prism Exchange"></canvas>
+<script>
+const canvas = document.querySelector('canvas')
+const ctx = canvas.getContext('2d')
+const boards = [
+  '140332201242130200043400021212',
+  '311441420201201143403434232211',
+  '001434221021433041303420441232',
+  '304013214330030144423112141023',
+  '414032443102120421130141021323',
+  '141344020312011004323410434224',
+  '321001100323302304131420201142',
+  '433120041124124344313433423211'
+]
+const colors = ['#ff4c7c', '#26d9ff', '#ffc12e', '#52eb96', '#b886ff']
+const columns = 6, size = 56, left = 152, topY = 80
+let score = 0, selected = -1, pressed = -1
+
+function panel(x, y, w, h, radius, color) {
+  ctx.fillStyle = color
+  ctx.beginPath()
+  ctx.roundRect(x, y, w, h, radius)
+  ctx.fill()
+}
+
+function gem(type, x, y) {
+  const sides = [8, 4, 3, 6, 5][type]
+  const radius = [21, 23, 24, 22, 22][type]
+  const start = [-Math.PI/8, 0, 0, Math.PI/6, 0][type]
+  const ring = Array.from({length: sides}, (_, i) => {
+    const angle = start + i * 2 * Math.PI / sides
+    return [radius * Math.sin(angle), -radius * Math.cos(angle)]
+  })
+  const inner = ring.map(([x, y]) => [x * .60, y * .60 - 2])
+  function facet(points, color) {
+    ctx.fillStyle = color
+    ctx.beginPath()
+    for (const point of points) ctx.lineTo(...point)
+    ctx.closePath()
+    ctx.fill()
+  }
+  ctx.save()
+  ctx.translate(x, y + (type === 2 ? 4 : 0))
+  facet(ring, colors[type])
+  for (let i = 0; i < sides; i++) {
+    const next = (i+1) % sides
+    const shade = ring[i][1] + ring[next][1] < 0 ? '#ffffff65' : '#200c5547'
+    facet([ring[i], ring[next], inner[next], inner[i]], shade)
+  }
+  facet([inner[0], inner[1], [0, 0]], '#ffffff35')
+  ctx.restore()
+}
+
+function draw() {
+  ctx.fillStyle = '#130e27'
+  ctx.fillRect(0, 0, 640, 400)
+  ctx.textAlign = 'center'
+  ctx.fillStyle = '#e9daff'
+  ctx.font = 'bold 20px system-ui'
+  ctx.fillText(score === 8 ? 'All prisms cleared!' : 'Prism Exchange', 320, 57)
+  panel(144, 72, 352, 296, 18, '#52406a')
+  const board = boards[Math.min(score, 7)]
+  for (let i = 0; i < board.length; i++) {
+    const x = left + i % columns * size
+    const y = topY + Math.floor(i / columns) * size
+    panel(x+1, y+1, 54, 54, 10, selected === i ? '#ffffff' : '#281f41')
+    if (selected === i) panel(x+4, y+4, 48, 48, 7, '#564479')
+    gem(Number(board[i]), x+28, y+28)
+  }
+  ctx.font = '14px system-ui'
+  ctx.fillStyle = '#c5b7db'
+  ctx.fillText('Swap neighbors to make three in a row', 320, 390)
+  for (let i = 0; i < 8; i++) {
+    ctx.fillStyle = i < score ? '#ffffff' : '#41474e'
+    ctx.beginPath()
+    ctx.arc(208 + 32*i, 16, 9, 0, Math.PI*2)
+    ctx.fill()
+  }
+}
+
+function cell(event) {
+  const x = Math.floor((event.offsetX-left) / size)
+  const y = Math.floor((event.offsetY-topY) / size)
+  return x >= 0 && x < columns && y >= 0 && y < 5 ? y*columns + x : -1
+}
+
+function swap(a, b) {
+  selected = -1
+  if (a < 0 || b < 0 || a === b) return
+  const dx = Math.abs(a%columns - b%columns)
+  const dy = Math.abs(Math.floor(a/columns) - Math.floor(b/columns))
+  if (dx+dy !== 1) {
+    selected = b
+    return
+  }
+  const board = [...boards[score]]
+  ;[board[a], board[b]] = [board[b], board[a]]
+  const match = board.some((v, i) =>
+    (i%columns < 4 && v === board[i+1] && v === board[i+2]) ||
+    (v === board[i+columns] && v === board[i+2*columns]))
+  if (match) score++
+}
+
+canvas.addEventListener('pointerdown', event => {
+  if (score === 8 || event.button !== 0) return
+  canvas.setPointerCapture(event.pointerId)
+  pressed = cell(event)
+})
+canvas.addEventListener('pointerup', event => {
+  if (score === 8 || event.button !== 0) return
+  const target = cell(event)
+  if (pressed !== target) swap(pressed, target)
+  else if (selected >= 0) swap(selected, target)
+  else selected = target
+  pressed = -1
+  draw()
+})
+draw()
+</script>

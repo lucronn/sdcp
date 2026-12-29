@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Neon Squash</title>
+<style>
+  html, body { margin: 0; background: #060c1c; }
+  canvas { display: block; }
+</style>
+<canvas width="640" height="400" aria-label="Neon Squash. Use left and right arrows to serve and return the ball."></canvas>
+<script>
+"use strict";
+
+const ctx = document.querySelector("canvas").getContext("2d");
+const leftWall = 20, rightWall = 620, ceiling = 46;
+const batY = 356, halfWidth = 65, radius = 10;
+const held = new Set();
+let batX = 320, returns = 0, playing = false;
+let x = 320, y = batY - radius, vx = 0, vy = 0;
+let previousTime;
+
+function serve(direction) {
+  batX = x = 320;
+  y = batY - radius;
+  vx = direction * 86;
+  vy = -216;
+  playing = true;
+}
+
+window.addEventListener("keydown", event => {
+  if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+  event.preventDefault();
+  held.add(event.key);
+  if (!playing) serve(event.key === "ArrowLeft" ? -1 : 1);
+});
+window.addEventListener("keyup", event => held.delete(event.key));
+window.addEventListener("blur", () => held.clear());
+
+function advance(seconds) {
+  const direction = Number(held.has("ArrowRight")) - Number(held.has("ArrowLeft"));
+  batX = Math.max(leftWall + halfWidth,
+    Math.min(rightWall - halfWidth, batX + direction * 280 * seconds));
+
+  x += vx * seconds;
+  y += vy * seconds;
+  if (x < leftWall + radius || x > rightWall - radius) {
+    const boundary = vx < 0 ? leftWall + radius : rightWall - radius;
+    x = 2 * boundary - x;
+    vx = -vx;
+  }
+  if (y < ceiling + radius) {
+    y = 2 * (ceiling + radius) - y;
+    vy = -vy;
+  }
+  if (vy > 0 && y >= batY - radius) {
+    if (Math.abs(x - batX) > halfWidth + radius) {
+      serve(vx < 0 ? -1 : 1);
+      return;
+    }
+    returns++;
+    y = 2 * (batY - radius) - y;
+    vy = -vy;
+  }
+}
+
+const court = ctx.createLinearGradient(0, ceiling, 0, 400);
+court.addColorStop(0, "#10244a");
+court.addColorStop(1, "#090e28");
+
+function label(text, x, y, align, color) {
+  ctx.font = "bold 13px monospace";
+  ctx.textAlign = align;
+  ctx.fillStyle = color;
+  ctx.fillText(text, x, y);
+}
+
+function draw() {
+  ctx.fillStyle = "#060c1c";
+  ctx.fillRect(0, 0, 640, 400);
+  label("NEON SQUASH", 18, 21, "left", "#b4ceef");
+  const status = returns === 8 ? "COMPLETE" : playing ? "IN PLAY" : "READY";
+  label(status, 622, 21, "right", "#58f0e6");
+
+  ctx.fillStyle = court;
+  ctx.fillRect(leftWall, ceiling, rightWall - leftWall, 354);
+  ctx.strokeStyle = "#1a2e51";
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  for (let col = 70; col < rightWall; col += 50) {
+    ctx.moveTo(col, ceiling);
+    ctx.lineTo(col, 400);
+  }
+  for (let row = 96; row < 400; row += 50) {
+    ctx.moveTo(leftWall, row);
+    ctx.lineTo(rightWall, row);
+  }
+  ctx.stroke();
+
+  ctx.lineWidth = 4;
+  ctx.strokeStyle = "#4775ac";
+  ctx.beginPath();
+  ctx.moveTo(leftWall - 2, 400);
+  ctx.lineTo(leftWall - 2, ceiling - 2);
+  ctx.lineTo(rightWall + 2, ceiling - 2);
+  ctx.lineTo(rightWall + 2, 400);
+  ctx.stroke();
+  ctx.fillStyle = "#83bdfd";
+  for (const edge of [leftWall - 4, rightWall]) {
+    for (let row = ceiling; row < 400; row += 50) ctx.fillRect(edge, row, 4, 9);
+  }
+
+  ctx.save();
+  ctx.shadowBlur = 14;
+  ctx.shadowColor = ctx.fillStyle = "#42f2df";
+  ctx.beginPath();
+  ctx.roundRect(batX - halfWidth, batY, 2 * halfWidth, 13, 5);
+  ctx.fill();
+  ctx.shadowColor = ctx.fillStyle = "#ffbb42";
+  ctx.beginPath();
+  ctx.arc(x, y, radius, 0, 2 * Math.PI);
+  ctx.fill();
+  ctx.restore();
+
+  if (!playing) label("←  SERVE  →", 320, 389, "center", "#b4ceef");
+  for (let i = 0; i < 8; i++) {
+    ctx.fillStyle = i < returns ? "white" : "#41474e";
+    ctx.beginPath();
+    ctx.arc(208 + 32 * i, 16, 9, 0, 2 * Math.PI);
+    ctx.fill();
+  }
+}
+
+function frame(time) {
+  const seconds = (time - (previousTime ?? time)) / 1000;
+  previousTime = time;
+  if (playing) {
+    // Subdivide delayed frames so each collision stays close to the contact point.
+    const steps = Math.ceil(seconds * 120);
+    for (let i = 0; i < steps && returns < 8; i++) advance(seconds / steps);
+  }
+  draw();
+  if (returns < 8) requestAnimationFrame(frame);
+}
+draw();
+requestAnimationFrame(frame);
+</script>
+</html>

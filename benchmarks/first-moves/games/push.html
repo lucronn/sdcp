@@ -1,0 +1,133 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Dock Shift</title>
+<style>
+  body { margin: 0; background: #102630 }
+  canvas { display: block }
+</style>
+<canvas width="640" height="400" aria-label="Dock Shift"></canvas>
+<script>
+const ctx = document.querySelector('canvas').getContext('2d')
+const boards = [
+  ['.#...#.', '..PC.G.', '......#', '#..#...'],
+  ['...G...', '.#....#', '...C...', '..P..#.'],
+  ['...#..#', '.#..P..', '.G..C..', '...#..#'],
+  ['..#P...', '...C.#.', '..#....', '...G.#.'],
+  ['....#..', '.PC...#', '.#.G...', '.....#.'],
+  ['..#....', '...G.#.', '....CP.', '#.#....'],
+  ['...#...', '.#..G..', '.PC....', '......#'],
+  ['.......', '...C.P.', '.#..#..', '..G....']
+]
+const delta = {ArrowLeft: -1, ArrowRight: 1, ArrowUp: -9, ArrowDown: 9}
+let score = 0, map, robot, crate, target
+
+function loadBoard() {
+  map = '#########' + boards[score].map(row => '#' + row + '#').join('') + '#########'
+  robot = map.indexOf('P')
+  crate = map.indexOf('C')
+  target = map.indexOf('G')
+}
+
+function box(x, y, w, h, radius, color) {
+  ctx.fillStyle = color
+  ctx.beginPath()
+  ctx.roundRect(x, y, w, h, radius)
+  ctx.fill()
+}
+
+function circle(x, y, radius, color) {
+  ctx.fillStyle = color
+  ctx.beginPath()
+  ctx.arc(x, y, radius, 0, Math.PI*2)
+  ctx.fill()
+}
+
+function drawCrate() {
+  box(-22, -21, 44, 45, 5, '#93451e')
+  box(-22, -23, 44, 43, 5, '#ffb843')
+  box(-17, -18, 34, 33, 2, '#de6616')
+  ctx.strokeStyle = '#ffad35'
+  ctx.lineWidth = 6
+  ctx.beginPath()
+  ctx.moveTo(-16, -17)
+  ctx.lineTo(16, 14)
+  ctx.moveTo(16, -17)
+  ctx.lineTo(-16, 14)
+  ctx.stroke()
+  box(-19, -22, 38, 3, 1, '#ffe292')
+}
+
+function drawRobot() {
+  box(-16, 9, 12, 12, 4, '#13416a')
+  box(4, 9, 12, 12, 4, '#13416a')
+  box(-2, -20, 4, 7, 2, '#13416a')
+  circle(0, -20, 4, '#1d78f1')
+  box(-21, -14, 42, 31, 10, '#1756a9')
+  box(-21, -16, 42, 29, 10, '#258cff')
+  box(-15, -9, 30, 16, 6, '#0c2944')
+  circle(-7, -1, 3, '#ffffff')
+  circle(7, -1, 3, '#ffffff')
+}
+
+function draw() {
+  ctx.fillStyle = '#102630'
+  ctx.fillRect(0, 0, 640, 400)
+  ctx.textAlign = 'center'
+  ctx.font = 'bold 19px system-ui'
+  ctx.fillStyle = '#e1f6f4'
+  ctx.fillText(score === 8 ? 'All crates delivered!' : 'Dock Shift', 320, 53)
+  for (let i = 0; i < map.length; i++) {
+    ctx.save()
+    ctx.translate(120 + i%9*50, 89 + Math.floor(i/9)*50)
+    if (map[i] === '#') {
+      box(-24, -24, 48, 48, 5, '#223e50')
+      box(-24, -24, 48, 43, 5, '#365568')
+      box(-20, -22, 40, 3, 1, '#496d80')
+      circle(-16, -13, 2, '#213b4e')
+      circle(16, 10, 2, '#213b4e')
+    } else {
+      box(-25, -25, 50, 50, 0, '#95aaa9')
+      box(-24, -24, 48, 48, 2, '#d4ded9')
+      if (i === target) {
+        circle(0, 0, 22, '#00834b')
+        circle(0, 0, 17, '#56ef89')
+        circle(0, 0, 12, '#00834b')
+        circle(0, 0, 6, '#56ef89')
+      }
+      if (i === crate) drawCrate()
+      if (i === robot) drawRobot()
+    }
+    ctx.restore()
+  }
+  ctx.font = '14px system-ui'
+  ctx.fillStyle = '#c1dbde'
+  ctx.fillText('Arrow keys to move     ·     R to restart this board', 320, 388)
+  for (let i = 0; i < 8; i++) circle(208+32*i, 16, 9, i < score ? '#ffffff' : '#41474e')
+}
+
+window.addEventListener('keydown', event => {
+  if (score === 8 || event.repeat) return
+  if (event.key.toLowerCase() === 'r') {
+    loadBoard()
+    draw()
+    return
+  }
+  const step = delta[event.key]
+  if (!step) return
+  event.preventDefault()
+  const next = robot + step
+  if (map[next] === '#') return
+  if (next === crate) {
+    if (map[crate + step] === '#') return
+    crate += step
+  }
+  robot = next
+  if (crate === target) {
+    score++
+    if (score < 8) loadBoard()
+  }
+  draw()
+})
+loadBoard()
+draw()
+</script>

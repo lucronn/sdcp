@@ -2,6 +2,16 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Eight stars in eight clicks
+
+On the first try SDCP hit all eight stars and then spent the rest of the game shooting the congratulations message. I fixed that.
+
+It now clears **all four games where it used to sit still**. I froze the code and had three coding agents write four more. It cleared eight jewel boards and delivered eight crates. It scored zero in squash and never fired at the moving orbs.
+
+That brings the local result to **10 of 14 games with points**. Four were new to this player. My Kaggle score is **0.164**.
+
+[Watch the four new games](media/practice-demos/first-moves/unseen.mp4) · [Watch the four rematches](media/practice-demos/first-moves/fresh.mp4) · [Watch the original six](media/practice-demos/first-moves/known.mp4) · [What changed](benchmarks/first-moves/README.md) · [Decision](benchmarks/first-moves/selection.json) · [New scores](benchmarks/first-moves/unseen/results.json) · [Rematch scores](benchmarks/first-moves/fresh/results.json) · [Original scores](benchmarks/first-moves/known/results.json) · [New settings](benchmarks/first-moves/unseen/registration.json) · [Rematch settings](benchmarks/first-moves/fresh/registration.json) · [Original settings](benchmarks/first-moves/known/registration.json) · [New replay](benchmarks/first-moves/unseen/trial-replay.json) · [Rematch replay](benchmarks/first-moves/fresh/trial-replay.json) · [Original replay](benchmarks/first-moves/known/trial-replay.json) · [Issue #389](https://github.com/lucronn/sdcp/issues/389)
+
 ## Four wins, then four games without a move
 
 SDCP went from scoring in **one of six games to four of six**. It returned the ball eight times, hit eight targets, cleared eight jewel boards and delivered eight crates.
