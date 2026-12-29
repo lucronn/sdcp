@@ -1,0 +1,172 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>body { margin: 0 } canvas { display: block }</style>
+<canvas width="640" height="400"></canvas>
+<script>
+"use strict";
+const canvas = document.querySelector("canvas");
+const ctx = canvas.getContext("2d");
+let started = false;
+let points = 0;
+let clock = 0;
+
+function rect(x, y, w, h, fill) {
+    ctx.fillStyle = fill;
+    ctx.fillRect(x, y, w, h);
+}
+
+function circle(x, y, radius, fill) {
+    ctx.fillStyle = fill;
+    ctx.beginPath();
+    ctx.arc(x, y, radius, 0, 2 * Math.PI);
+    ctx.fill();
+}
+
+function text(label, x, y, font, color, align = "left") {
+    ctx.font = font;
+    ctx.textAlign = align;
+    ctx.fillStyle = color;
+    ctx.fillText(label, x, y);
+}
+
+function indicators() {
+    rect(0, 0, 640, 32, "#151719");
+    rect(16, 8, 16, 16, started ? "#fafafa" : "#454545");
+    for (let i = 0; i < 8; i++) {
+        rect(200 + 32 * i, 8, 16, 16, i < points ? "#fafafa" : "#454545");
+    }
+}
+
+const cols = 10;
+const rows = 8;
+const exposed = new Set();
+const mines = new Set();
+let survey = 0;
+let result = "";
+let resetAt = 0;
+
+function prepare() {
+    exposed.clear();
+    mines.clear();
+    result = "";
+    let seed = 7183 + survey++;
+    while (mines.size < 12) {
+        seed = (seed * 16807) % 2147483647;
+        mines.add(seed % (cols * rows));
+    }
+}
+
+function neighbors(place) {
+    const cells = [];
+    const x = place % cols;
+    const y = Math.floor(place / cols);
+    for (let row = Math.max(0, y - 1); row <= Math.min(rows - 1, y + 1); row++) {
+        for (let col = Math.max(0, x - 1); col <= Math.min(cols - 1, x + 1); col++) {
+            const next = row * cols + col;
+            if (next !== place) cells.push(next);
+        }
+    }
+    return cells;
+}
+
+function count(place) {
+    return neighbors(place).filter(cell => mines.has(cell)).length;
+}
+
+function reveal(place) {
+    if (exposed.has(place)) return;
+    if (!exposed.size && mines.has(place)) {
+        let replacement = (place + 37) % (rows * cols);
+        while (mines.has(replacement)) replacement = (replacement + 1) % (rows * cols);
+        mines.delete(place);
+        mines.add(replacement);
+    }
+    if (mines.has(place)) {
+        result = "Mine hit";
+    } else {
+        const queue = [place];
+        while (queue.length) {
+            const cell = queue.pop();
+            if (exposed.has(cell)) continue;
+            exposed.add(cell);
+            if (!count(cell)) queue.push(...neighbors(cell));
+        }
+        points = Math.min(8, points + 1);
+        if (exposed.size + mines.size === rows * cols) result = "All clear";
+    }
+    if (result) resetAt = clock + 1800;
+}
+
+prepare();
+document.addEventListener("keydown", event => {
+    if (event.key === "Enter") {
+        event.preventDefault();
+        started = true;
+    }
+});
+canvas.addEventListener("click", event => {
+    if (!started || result || event.button !== 0) return;
+    const x = Math.floor((event.offsetX - 200) / 40);
+    const y = Math.floor((event.offsetY - 56) / 40);
+    if (x >= 0 && y >= 0 && x < cols && y < rows) reveal(y * cols + x);
+});
+
+function tile(place) {
+    const x = 200 + (place % cols) * 40;
+    const y = 56 + Math.floor(place / cols) * 40;
+    if (result && mines.has(place)) {
+        rect(x + 1, y + 1, 38, 38, "#e65847");
+        circle(x + 20, y + 20, 10, "#272136");
+        circle(x + 17, y + 17, 3, "#ffafa2");
+    } else if (exposed.has(place)) {
+        rect(x + 1, y + 1, 38, 38, "#f5e5c5");
+        const clue = count(place);
+        const ink = ["", "#125088", "#007353", "#b03724", "#672476", "#75183b"];
+        if (clue) text(clue, x + 20, y + 28, "bold 24px monospace", ink[clue] || "#252036", "center");
+    } else {
+        rect(x + 2, y + 2, 36, 36, "#a05828");
+        rect(x + 2, y + 2, 36, 32, "#ffb545");
+        rect(x + 3, y + 3, 34, 3, "#ffda82");
+        circle(x + 20, y + 19, 3, "#dd8529");
+    }
+}
+
+function frame(now) {
+    clock = now;
+    if (result && clock >= resetAt) prepare();
+    const amber = "#ffb545";
+    const chalk = "#fff1d3";
+    const night = "#201d37";
+    rect(0, 32, 640, 368, night);
+    for (let radius = 40; radius < 330; radius += 11) {
+        ctx.beginPath();
+        ctx.ellipse(20, 410, radius, radius * 0.52, -0.6, 0, Math.PI * 2);
+        ctx.strokeStyle = "#37304b";
+        ctx.stroke();
+    }
+    text("AMBER", 20, 85, "900 34px sans-serif", amber);
+    text("BASIN", 20, 119, "900 34px sans-serif", chalk);
+    rect(22, 140, 145, 2, "#65526a");
+    text("MINES", 22, 171, "bold 14px monospace", chalk);
+    text(mines.size, 166, 172, "bold 22px monospace", amber, "right");
+    text("SAFE LEFT", 22, 207, "bold 14px monospace", chalk);
+    text(rows * cols - mines.size - exposed.size, 166, 208, "bold 22px monospace", amber, "right");
+    rect(22, 230, 145, 2, "#65526a");
+    if (!started) {
+        rect(22, 270, 143, 48, "#85e9d2");
+        text("Enter", 94, 302, "bold 24px monospace", night, "center");
+        text("Begin survey", 94, 348, "bold 16px sans-serif", chalk, "center");
+    } else {
+        text(result || "Survey live", 21, 285, "bold 21px sans-serif", "#85e9d2");
+        text(result ? "New field soon" : "Click a tile", 21, 317, "16px sans-serif", chalk);
+        if (!result && !exposed.size) text("First pick is safe", 21, 342, "15px sans-serif", chalk);
+    }
+    rect(193, 49, 414, 334, "#695369");
+    rect(196, 52, 408, 328, "#30253a");
+    for (let i = 0; i < rows * cols; i++) tile(i);
+
+    indicators();
+    requestAnimationFrame(frame);
+}
+frame(0);
+</script>

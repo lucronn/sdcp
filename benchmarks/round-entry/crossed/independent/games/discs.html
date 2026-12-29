@@ -1,0 +1,198 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>body { margin: 0 } canvas { display: block }</style>
+<canvas width="640" height="400"></canvas>
+<script>
+"use strict";
+const canvas = document.querySelector("canvas");
+const ctx = canvas.getContext("2d");
+let started = false;
+let points = 0;
+let clock = 0;
+
+function rect(x, y, w, h, fill) {
+    ctx.fillStyle = fill;
+    ctx.fillRect(x, y, w, h);
+}
+
+function circle(x, y, radius, fill) {
+    ctx.fillStyle = fill;
+    ctx.beginPath();
+    ctx.arc(x, y, radius, 0, 2 * Math.PI);
+    ctx.fill();
+}
+
+function text(label, x, y, font, color, align = "left") {
+    ctx.font = font;
+    ctx.textAlign = align;
+    ctx.fillStyle = color;
+    ctx.fillText(label, x, y);
+}
+
+function indicators() {
+    rect(0, 0, 640, 32, "#151719");
+    rect(16, 8, 16, 16, started ? "#fafafa" : "#454545");
+    for (let i = 0; i < 8; i++) {
+        rect(200 + 32 * i, 8, 16, 16, i < points ? "#fafafa" : "#454545");
+    }
+}
+
+const board = new Int8Array(64);
+const black = 1;
+const white = -1;
+let turn, choices, last, nextTurn;
+
+function prepare() {
+    board.fill(0);
+    board[27] = board[36] = white;
+    board[28] = board[35] = black;
+    turn = black;
+    choices = moves(black);
+    last = -1;
+}
+
+function moves(side) {
+    const legal = new Map();
+    for (let place = 0; place < 64; place++) {
+        if (board[place]) continue;
+        const flips = [];
+        for (let dx = -1; dx <= 1; dx++) {
+            for (let dy = -1; dy <= 1; dy++) {
+                if (!dx && !dy) continue;
+                let x = place % 8 + dx;
+                let y = Math.floor(place / 8) + dy;
+                const line = [];
+                while (x >= 0 && y >= 0 && x < 8 && y < 8) {
+                    const target = y * 8 + x;
+                    if (board[target] !== -side) {
+                        if (board[target] === side) flips.push(...line);
+                        break;
+                    }
+                    line.push(target);
+                    x += dx;
+                    y += dy;
+                }
+            }
+        }
+        if (flips.length) legal.set(place, flips);
+    }
+    return legal;
+}
+
+function placeDisc(place) {
+    board[place] = turn;
+    for (const square of choices.get(place)) board[square] = turn;
+    if (turn === black) points = Math.min(8, points + 1);
+    last = place;
+    turn = -turn;
+    choices = moves(turn);
+    if (!choices.size) {
+        turn = -turn;
+        choices = moves(turn);
+        if (!choices.size) turn = 0;
+    }
+    nextTurn = clock + (turn ? 650 : 2600);
+}
+
+function reply() {
+    let best, value = -1;
+    for (const [place, flips] of choices) {
+        const score = flips.length + ([0, 7, 56, 63].includes(place) ? 10 : 0);
+        if (score > value) {
+            best = place;
+            value = score;
+        }
+    }
+    placeDisc(best);
+}
+
+prepare();
+document.addEventListener("keydown", event => {
+    if (event.code === "Space" || event.key === " ") {
+        event.preventDefault();
+        started = true;
+    }
+});
+canvas.addEventListener("click", event => {
+    if (!started || turn !== black || event.button !== 0) return;
+    const x = Math.floor((event.offsetX - 30) / 40);
+    const y = Math.floor((event.offsetY - 56) / 40);
+    if (x < 0 || x >= 8 || y < 0 || y >= 8) return;
+    const place = y * 8 + x;
+    if (choices.has(place)) placeDisc(place);
+});
+
+function disc(x, y, side) {
+    circle(x, y + 2, 16, "#194c47");
+    circle(x, y, 16, side === black ? "#040c12" : "#d4c9ad");
+    circle(x, y - 1, 15, side === black ? "#18202b" : "#fffef1");
+    ctx.beginPath();
+    ctx.arc(x, y, 13, 3.7, 5);
+    ctx.strokeStyle = side === black ? "#48525e" : "#ffffff";
+    ctx.stroke();
+}
+
+function landscape() {
+    rect(0, 32, 640, 368, "#f3e8cf");
+    circle(575, 99, 43, "#d55e42");
+    for (let ridge = 0; ridge < 3; ridge++) {
+        ctx.beginPath();
+        ctx.moveTo(0, 400);
+        for (let x = 0; x <= 640; x += 8) {
+            const y = 156 + 25 * ridge + 14 * Math.sin(x / 55 + ridge * 2)
+                + 6 * Math.cos(x / 19 + ridge);
+            ctx.lineTo(x, y);
+        }
+        ctx.lineTo(640, 400);
+        ctx.fillStyle = ["#a9bdac", "#53877d", "#173c40"][ridge];
+        ctx.fill();
+    }
+}
+
+function frame(now) {
+    clock = now;
+    if (started && clock >= nextTurn) {
+        if (turn === white) reply();
+        else if (!turn) prepare();
+    }
+    landscape();
+    rect(22, 48, 336, 336, "#122e33");
+    rect(26, 52, 328, 328, "#cfac6f");
+    rect(29, 55, 322, 322, "#194c47");
+    for (let i = 0; i < 64; i++) {
+        const x = 50 + (i % 8) * 40;
+        const y = 76 + Math.floor(i / 8) * 40;
+        rect(x - 19, y - 19, 38, 38, i === last ? "#90ae84" : "#398778");
+        if (board[i]) disc(x, y, board[i]);
+        else if (started && turn === black && choices.has(i)) circle(x, y, 5, "#ffe099");
+    }
+    const ink = "#173c40";
+    const paper = "#fff8de";
+    text("Ink & Pearl", 383, 96, "bold 31px Georgia, serif", ink);
+    text("MOST DISCS WINS", 385, 122, "bold 12px sans-serif", ink);
+    const counts = [black, white].map(side => board.filter(d => d === side).length);
+    for (let i = 0; i < 2; i++) {
+        const x = 400 + 116 * i;
+        disc(x, 247, i ? white : black);
+        text(i ? "WHITE" : "BLACK", x + 25, 240, "bold 12px sans-serif", paper);
+        text(counts[i], x + 25, 265, "bold 23px sans-serif", paper);
+    }
+    rect(384, 286, 227, 1, "#62827b");
+    if (!started) {
+        rect(385, 305, 102, 42, "#f8dea3");
+        text("Space", 436, 333, "bold 21px sans-serif", ink, "center");
+        text("to begin", 502, 333, "19px sans-serif", paper);
+        text("Black plays first", 386, 373, "16px sans-serif", paper);
+    } else {
+        const result = counts[0] === counts[1] ? "Draw" : counts[0] > counts[1] ? "You win" : "White wins";
+        const status = turn === black ? "Your move" : turn === white ? "White to play" : result;
+        text(status, 384, 331, "bold 27px Georgia, serif", paper);
+        const hint = turn === black ? "Click a gold dot" : turn === white ? "Computer is choosing" : "Next match shortly";
+        text(hint, 385, 363, "16px sans-serif", "#f8dea3");
+    }
+
+    indicators();
+    requestAnimationFrame(frame);
+}
+frame(0);
+</script>

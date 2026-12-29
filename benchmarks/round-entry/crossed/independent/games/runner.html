@@ -1,0 +1,197 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Quillrush</title>
+<style>
+  body { margin: 0; background: #201c35 }
+  canvas { display: block }
+</style>
+<canvas width="640" height="400"></canvas>
+<script>
+const ctx = document.querySelector("canvas").getContext("2d");
+const ink = "#29203c";
+const sand = "#fff2bd";
+const birdX = 118;
+const ground = 320;
+let running = false;
+let held = false;
+let lastFrame;
+let time = 0;
+let takeoff = -2;
+let points = 0;
+let cactusX = 500;
+let touched = false;
+let jumped = false;
+let nextGap = 0;
+let flashUntil = 0;
+let message = "";
+
+document.addEventListener("keydown", event => {
+  if (event.code !== "Space" && event.key !== " ") return;
+  event.preventDefault();
+  if (event.repeat || held) return;
+  held = true;
+  if (!running) {
+    running = true;
+  } else if (time - takeoff >= 1.2) {
+    takeoff = time;
+  }
+});
+document.addEventListener("keyup", event => {
+  if (event.code === "Space" || event.key === " ") held = false;
+});
+
+function height() {
+  const phase = (time - takeoff) / 1.2;
+  return Math.max(0, 416 * phase * (1 - phase));
+}
+
+function step(dt) {
+  time += dt;
+  cactusX -= dt * 180;
+  if (Math.abs(cactusX - birdX) <= 34) {
+    if (height() < 48) touched = true;
+    else jumped = true;
+  }
+  if (cactusX < birdX - 34 && !message) {
+    const success = jumped && !touched;
+    if (success) points++;
+    message = success ? "+1" : "OUCH";
+    flashUntil = time + 0.68;
+  }
+  if (cactusX < -25) {
+    cactusX += [704, 675, 755, 688][nextGap++ % 4];
+    touched = false;
+    jumped = false;
+    message = "";
+  }
+}
+
+function box(x, y, w, h, color) {
+  ctx.fillStyle = color;
+  ctx.fillRect(x, y, w, h);
+}
+function oval(x, y, rx, ry, color) {
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2);
+  ctx.fill();
+}
+function polygon(color, ...vertices) {
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  for (const [x,y] of vertices) ctx.lineTo(x, y);
+  ctx.closePath();
+  ctx.fill();
+}
+function label(text, x, y, font, color = ink, align = "left") {
+  ctx.fillStyle = color;
+  ctx.font = font;
+  ctx.textAlign = align;
+  ctx.fillText(text, x, y);
+}
+
+function landscape() {
+  const sky = ctx.createLinearGradient(0, 32, 0, ground);
+  sky.addColorStop(0, "#ee8372");
+  sky.addColorStop(0.65, "#ffd18c");
+  sky.addColorStop(1, "#ffedb8");
+  box(0, 32, 640, ground, sky);
+  oval(498, 155, 69, 69, "#fff0ae");
+  for (let i = 0; i < 6; i++) box(412, 161 + i * 10, 180, i + 1, "#ffcc8d");
+  for (let i = 0; i < 2; i++) {
+    const left = i * 720 - time * 9 % 720;
+    ctx.save();
+    ctx.translate(left, 0);
+    polygon("#e5946b", [0,242],[135,208],[151,181],[203,181],[218,211],
+      [300,232],[365,211],[389,160],[405,162],[416,212],[487,241],
+      [550,209],[570,165],[625,163],[653,225],[720,242],[720,320],[0,320]);
+    polygon("#b25655", [0,275],[82,241],[178,268],[309,249],[417,279],
+      [536,250],[556,225],[579,228],[602,248],[720,275],[720,320],[0,320]);
+    ctx.restore();
+  }
+  box(0, 293, 640, 27, "#ffbe76");
+  box(0, 320, 640, 80, "#75394a");
+  box(0, 320, 640, 6, "#ffe296");
+  box(0, 326, 640, 5, "#d0704d");
+  for (let i = 0; i < 24; i++) {
+    const x = (i * 109 + 720 - time * 180 % 720) % 720 - 40;
+    box(x, 338 + i * 17 % 55, 6 + i * 23 % 33, 3, "#aa514c");
+  }
+}
+
+function bird() {
+  const rise = height();
+  const stride = rise ? 6 : Math.sin(time * 23) * 9;
+  oval(birdX, ground - 1, 27 - rise / 8, 4, "#d07d54");
+  ctx.save();
+  ctx.translate(birdX, ground - rise);
+  for (const leg of [-1, 1]) {
+    const foot = leg * (stride + 5);
+    polygon(ink, [leg*6,-20],[foot,-2],[foot+9,0],[foot-4,0],[leg*6-3,-20]);
+  }
+  polygon(ink, [-10,-31],[-51,-48],[-39,-33],[-15,-22]);
+  oval(-4, -27, 23, 15, ink);
+  polygon(ink, [4,-21],[7,-50],[24,-50],[16,-24]);
+  polygon(ink, [23,-55],[0,-67],[10,-55],[-1,-59],[11,-48]);
+  oval(17, -48, 13, 12, ink);
+  polygon("#cf492c", [28,-51],[46,-46],[27,-43]);
+  oval(21, -51, 4, 4, sand);
+  oval(22, -51, 2, 2, ink);
+  polygon("#59c3ba", [7,-29],[-26,-35],[-11,-22]);
+  polygon("#e9432f", [22,-36],[4,-39],[-22,-46],[-17,-39],[-29,-37],[5,-34],[20,-32]);
+  ctx.restore();
+}
+
+function cactus() {
+  const x = Math.round(cactusX);
+  oval(x, ground - 1, 23, 4, "#d07d54");
+  const green = touched ? "#b32c26" : "#145559";
+  box(x - 7, 276, 14, 44, green);
+  oval(x, 276, 7, 7, green);
+  box(x - 18, 286, 8, 15, green);
+  box(x - 18, 295, 19, 7, green);
+  box(x + 11, 280, 8, 14, green);
+  box(x, 289, 19, 7, green);
+  box(x - 4, 276, 3, 37, "#69af88");
+  oval(x + 3, 269, 5, 4, "#ef4b45");
+}
+
+function draw() {
+  landscape();
+  cactus();
+  bird();
+  if (running) {
+    label(Math.floor(time * 9) + " m", 24, 76, "bold 28px monospace");
+    label(points + " CLEAR", 615, 74, "bold 20px monospace", ink, "right");
+    if (time < flashUntil) label(message, birdX, 135, "bold 24px monospace", ink, "center");
+    label("SPACE   /   JUMP", 320, 374, "bold 16px monospace", sand, "center");
+  } else {
+    label("QUILLRUSH", 34, 118, "italic 900 64px sans-serif");
+    label("Jump the cacti. Keep running.", 40, 148, "bold 19px sans-serif");
+    box(42, 174, 114, 42, ink);
+    box(39, 170, 114, 42, sand);
+    label("Space", 96, 198, "bold 24px monospace", ink, "center");
+    label("to set off", 172, 198, "bold 21px sans-serif");
+    label("TAP SPACE AGAIN TO JUMP", 320, 373, "bold 17px monospace", sand, "center");
+  }
+  box(0, 0, 640, 32, "#171627");
+  box(16, 8, 16, 16, running ? "#fafafa" : "#454545");
+  for (let i = 0; i < 8; i++) box(200 + i * 32, 8, 16, 16, i < points ? "#fafafa" : "#454545");
+}
+
+function frame(now) {
+  if (running && lastFrame !== undefined) {
+    let dt = (now - lastFrame) / 1000;
+    while (dt > 0) {
+      const slice = Math.min(dt, 1 / 60);
+      step(slice);
+      dt -= slice;
+    }
+  }
+  lastFrame = now;
+  draw();
+  requestAnimationFrame(frame);
+}
+draw();
+requestAnimationFrame(frame);
+</script>

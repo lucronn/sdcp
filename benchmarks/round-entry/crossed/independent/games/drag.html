@@ -1,0 +1,127 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Parcel Pool</title>
+<style>
+  body { margin: 0; background: #102835 }
+  canvas { display: block; touch-action: none }
+</style>
+<canvas width="640" height="400"></canvas>
+<script>
+const canvas = document.querySelector("canvas");
+const ctx = canvas.getContext("2d");
+const navy = "#102835";
+const cream = "#fcf6dd";
+const layouts = [
+  [164,238,464,186], [492,254,123,147], [250,140,425,271],
+  [102,166,504,229], [377,269,232,154], [530,130,169,268],
+  [270,265,405,144], [371,142,130,203], [121,268,516,153]
+];
+let [x,y,goalX,goalY] = layouts[0];
+let live = false;
+let ready = false;
+let drag = null;
+let points = 0;
+let clock = 0;
+let previous;
+let deliveredAt = -1;
+
+document.addEventListener("keydown", e => {
+  if (e.code === "Space" || e.key === " ") {
+    e.preventDefault();
+    if (!live && !e.repeat) live = true;
+  }
+});
+document.addEventListener("keyup", e => {
+  if (live && (e.code === "Space" || e.key === " ")) ready = true;
+});
+canvas.addEventListener("pointerdown", e => {
+  if (!ready || drag || e.button !== 0 || !e.isPrimary) return;
+  if (Math.hypot(e.clientX-x, e.clientY-y) > 29) return;
+  drag = {id: e.pointerId, dx: x-e.clientX, dy: y-e.clientY};
+  canvas.setPointerCapture(e.pointerId);
+});
+function move(e) {
+  if (!drag || drag.id !== e.pointerId) return;
+  x = Math.max(54, Math.min(586, e.clientX + drag.dx));
+  y = Math.max(119, Math.min(292, e.clientY + drag.dy));
+}
+function inside() {
+  return Math.abs(x-goalX) <= 42 && Math.abs(y-goalY) <= 42;
+}
+canvas.addEventListener("pointermove", move);
+canvas.addEventListener("pointerup", e => {
+  if (!drag || drag.id !== e.pointerId || e.button !== 0) return;
+  move(e);
+  if (inside()) {
+    points++;
+    deliveredAt = clock;
+  }
+  drag = null;
+  [x,y,goalX,goalY] = layouts[points % layouts.length];
+});
+canvas.addEventListener("lostpointercapture", e => {
+  if (drag && e.pointerId === drag.id) {
+    drag = null;
+    [x,y,goalX,goalY] = layouts[points % layouts.length];
+  }
+});
+
+function rect(x, y, w, h, color) {
+  ctx.fillStyle = color;
+  ctx.fillRect(x,y,w,h);
+}
+function dot(x, y, r, color) {
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.arc(x,y,r,0,Math.PI*2);
+  ctx.fill();
+}
+function text(value, x, y, font, color, align = "left") {
+  ctx.fillStyle = color;
+  ctx.font = font;
+  ctx.textAlign = align;
+  ctx.fillText(value,x,y);
+}
+function board() {
+  rect(0, 32, 640, 368, navy);
+  text("Parcel Pool", 24, 69, "bold 30px sans-serif", cream);
+  text(live ? "DELIVERED  " + points : "DELIVERY DESK", 615, 64, "bold 16px monospace", "#9ae5c6", "right");
+  rect(16, 84, 608, 248, "#63ab99");
+  rect(21, 89, 598, 236, "#fbf5dd");
+  for (let row = 0; row < 9; row++) {
+    for (let col = 0; col < 24; col++) dot(44 + col * 24, 111 + row * 24, 1.5, "#c1cfb9");
+  }
+  const rim = drag && inside() ? "#27d991" : "#14368c";
+  rect(goalX-46, goalY-46, 92, 96, rim);
+  rect(goalX-42, goalY-42, 84, 84, "#176ced");
+  ctx.strokeStyle = "#8fceff";
+  ctx.lineWidth = 2;
+  ctx.setLineDash([7,5]);
+  ctx.strokeRect(goalX-34,goalY-34,68,68);
+  ctx.setLineDash([]);
+  dot(x+3, y+(drag ? 11 : 5), 29, "#192d3944");
+  dot(x, y, 29, "#971b31");
+  dot(x, y-3, 26, "#ef2e3d");
+  dot(x-10, y-14, 6, "#ffb9a1");
+  if (live) {
+    const recent = clock - deliveredAt < 0.7;
+    const caption = recent ? "Delivered!   +1" : "Drag the red ball onto the blue square and release";
+    text(caption,320,373,"bold 18px sans-serif",recent ? "#9ae5c6" : cream,"center");
+  } else {
+    rect(151,346,100,40,"#9ae5c6");
+    text("Space",201,373,"bold 22px monospace",navy,"center");
+    text("to begin deliveries",266,373,"bold 21px sans-serif",cream);
+  }
+  rect(0,0,640,32,"#081720");
+  rect(16,8,16,16,live ? "#fafafa" : "#454545");
+  for (let i = 0; i < 8; i++) rect(200+32*i,8,16,16,i < points ? "#fafafa" : "#454545");
+}
+function frame(now) {
+  if (live && previous !== undefined) clock += (now - previous) / 1000;
+  previous = now;
+  board();
+  requestAnimationFrame(frame);
+}
+board();
+requestAnimationFrame(frame);
+</script>

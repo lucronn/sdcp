@@ -1,0 +1,181 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Solstice</title>
+<style>body{margin:0;background:#fff4db}canvas{display:block}</style>
+<canvas width="640" height="400"></canvas>
+<script>
+"use strict";
+const canvas = document.querySelector("canvas");
+const ctx = canvas.getContext("2d");
+const ink = "#322844";
+const paper = "#fff4db";
+const colors = ["#574969", "#ffb62c", "#a4ddff"];
+const left = 247, topEdge = 60, size = 52;
+const board = Array.from({length:7}, () => []);
+let started = false;
+let enterDown = false;
+let points = 0;
+let time = 0;
+let turn = 1;
+let falling;
+let nextTime = 0;
+let result = "";
+let line = [];
+function disc(x,y,r,color) {
+  ctx.beginPath();
+  ctx.arc(x,y,r,0,2*Math.PI);
+  ctx.fillStyle = color;
+  ctx.fill();
+}
+function tile(x,y,w,h,r,color) {
+  ctx.beginPath();
+  ctx.roundRect(x,y,w,h,r);
+  ctx.fillStyle = color;
+  ctx.fill();
+}
+function label(text,x,y,font,color = ink) {
+  ctx.textAlign = "center";
+  ctx.font = font;
+  ctx.fillStyle = color;
+  ctx.fillText(text,x,y);
+}
+function piece(x,y,side) {
+  disc(x,y,21,colors[side]);
+  if (side === 1) {
+    for (let i = 0; i < 10; i++) {
+      const angle = i*Math.PI/5;
+      disc(x+13*Math.cos(angle),y+13*Math.sin(angle),1.7,ink);
+    }
+    disc(x,y,8,ink);
+  } else {
+    disc(x,y,12,ink);
+    disc(x+5,y-4,10,colors[2]);
+  }
+}
+function four(col,row,side) {
+  for (const [dx,dy] of [[1,0],[0,1],[1,1],[1,-1]]) {
+    const run = [[col,row]];
+    for (const sign of [-1,1]) {
+      let x = col + sign*dx;
+      let y = row + sign*dy;
+      while (board[x]?.[y] === side) {
+        run.push([x,y]);
+        x += sign*dx;
+        y += sign*dy;
+      }
+    }
+    if (run.length >= 4) return run;
+  }
+  return [];
+}
+function chooseColumn() {
+  const open = [3,2,4,1,5,0,6].filter(col => board[col].length < 6);
+  for (const side of [2,1]) {
+    const move = open.find(col => four(col,board[col].length,side).length);
+    if (move !== undefined) return move;
+  }
+  return open[0];
+}
+function drop(col) {
+  falling = {col, row:board[col].length, start:time};
+}
+function update() {
+  if (result) {
+    if (time < nextTime) return;
+    for (const stack of board) stack.length = 0;
+    line = [];
+    result = "";
+    turn = 1;
+    return;
+  }
+  if (!falling) {
+    if (turn === 2 && time >= nextTime) drop(chooseColumn());
+    return;
+  }
+  if (time-falling.start < 320) return;
+  const {col,row} = falling;
+  board[col].push(turn);
+  if (turn === 1) points++;
+  falling = undefined;
+  line = four(col,row,turn);
+  if (line.length) result = turn === 1 ? "You win!" : "Moon wins";
+  else if (board.every(stack => stack.length === 6)) result = "Draw";
+  nextTime = time + (result ? 2000 : 450);
+  turn = 3-turn;
+}
+function panel() {
+  label("Solstice",116,100,"bold 47px Georgia");
+  label("FOUR IN A ROW",116,126,"bold 16px monospace");
+  piece(64,177,1);
+  piece(168,177,2);
+  label("YOU",64,221,"bold 14px sans-serif");
+  label("CPU",168,221,"bold 14px sans-serif");
+  if (!started) {
+    label("Default • You go first",116,258,"16px sans-serif");
+    tile(51,276,130,52,12,ink);
+    tile(51,272,130,51,12,"#ffb62c");
+    label("Enter",116,305,"bold 23px sans-serif");
+    label("Press to start",116,354,"bold 16px sans-serif");
+  } else {
+    tile(19,254,194,55,13,ink);
+    const status = result || (turn === 2 ? "Moon's turn" : falling ? "Dropping" : "Your turn");
+    label(status,116,289,"bold 23px Georgia",paper);
+    label(result ? "Next match soon" : turn === 2 || falling ? "Please wait" : "Click a column",116,339,"17px sans-serif");
+    label("Discs placed   "+points,116,372,"14px monospace");
+  }
+}
+function grid() {
+  tile(235,51,388,338,18,"#bf795f");
+  tile(235,48,388,336,18,ink);
+  for (let col = 0; col < 7; col++) {
+    const x = left+(col+0.5)*size;
+    for (let row = 0; row < 6; row++) {
+      const y = topEdge+(5.5-row)*size;
+      disc(x,y,22,colors[0]);
+      if (line.some(([c,r]) => c === col && r === row)) disc(x,y,25,paper);
+      if (board[col][row]) piece(x,y,board[col][row]);
+    }
+  }
+  if (falling) {
+    const progress = (time-falling.start)/320;
+    const y = topEdge+size/2+(5-falling.row)*size*progress**2;
+    piece(left+(falling.col+0.5)*size,y,turn);
+  }
+}
+function hud() {
+  ctx.fillStyle = "#21192f";
+  ctx.fillRect(0,0,640,32);
+  ctx.fillStyle = started ? "#fafafa" : "#454545";
+  ctx.fillRect(16,8,16,16);
+  for (let i = 0; i < 8; i++) {
+    ctx.fillStyle = points > i ? "#fafafa" : "#454545";
+    ctx.fillRect(200+i*32,8,16,16);
+  }
+}
+document.addEventListener("keydown", event => {
+  if (event.key === "Enter" && !event.repeat) {
+    enterDown = true;
+    started = true;
+  }
+});
+document.addEventListener("keyup", event => {
+  if (event.key === "Enter") enterDown = false;
+});
+canvas.addEventListener("click", event => {
+  if (!started || enterDown || event.button !== 0 || turn !== 1 || falling || result) return;
+  if (event.offsetY < topEdge || event.offsetY >= topEdge+6*size) return;
+  const col = Math.floor((event.offsetX-left)/size);
+  if (board[col]?.length < 6) drop(col);
+});
+function draw(now) {
+  time = now;
+  if (started) update();
+  ctx.fillStyle = paper;
+  ctx.fillRect(0,32,640,368);
+  panel();
+  grid();
+  hud();
+  requestAnimationFrame(draw);
+}
+draw(0);
+</script>

@@ -2,6 +2,20 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## One new capture and four games stuck at zero
+
+I froze revision 13 and tried six games written afterward. It scored in **two of six**, up from one for revision 12 and zero for the Kaggle entry #389. I wanted four.
+
+The difference was one legal capture. Four more moves were sitting there in gold dots. I gave it 30 seconds to admire them.
+
+On the six games I used during development it scored in all six. In the new runner it recognized Space, started running, then treated the jump reminder as a reason to keep waiting. Every cactus got its turn.
+
+I replayed all 2,682 first-attempt decisions. The slowest reply took 63.7 ms. These are local practice results.
+
+[Six unfamiliar games](media/practice-demos/crossed-screens/fresh.mp4) · [Six rematches](media/practice-demos/crossed-screens/rematch.mp4)
+
+[How I tested it](benchmarks/round-entry/crossed/README.md) · [First attempts](benchmarks/round-entry/crossed/fresh/results.json) · [Rematches](benchmarks/round-entry/crossed/rematch/results.json) · [Combined result](benchmarks/round-entry/crossed/summary.json) · [Issue #399](https://github.com/lucronn/sdcp/issues/399)
+
 ## Second Kaggle score
 
 My December 29 entry scored **0.161**, down 0.003 from the first one. The public leaderboard kept my better score of **0.164**. At 12:39 UTC that put me **2,596th of 3,932 teams**. The leader had 0.588.

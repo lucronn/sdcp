@@ -1,0 +1,25 @@
+{
+  "title": "Amber Basin",
+  "description": "Survey every safe square and avoid the hidden mines. Numbers count mines among the eight neighboring squares, including diagonals.",
+  "controls": "Tap Enter to begin. Left-click a covered tile to reveal it. The first click is safe. Empty ground opens in groups. A mine ends the survey and a fresh one follows.",
+  "genre": "puzzle",
+  "unit": "successful clicks revealing safe ground",
+  "proof": [
+    [
+      4,
+      "press_key",
+      {
+        "key": "Enter",
+        "hold_ms": 100
+      }
+    ],
+    [
+      16,
+      "click",
+      {
+        "x": 380,
+        "y": 196
+      }
+    ]
+  ]
+}

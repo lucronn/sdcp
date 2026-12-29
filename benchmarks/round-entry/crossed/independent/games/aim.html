@@ -1,0 +1,162 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Jelly Census</title>
+<style>body{margin:0;background:#07172a}canvas{display:block;cursor:crosshair}</style>
+<canvas width="640" height="400"></canvas>
+<script>
+"use strict";
+const canvas = document.querySelector("canvas");
+const ctx = canvas.getContext("2d");
+const sea = ctx.createLinearGradient(0, 32, 0, 400);
+sea.addColorStop(0, "#146583");
+sea.addColorStop(1, "#06172e");
+const jellyfish = [
+  {x:173, y:131, phase:0, red:true},
+  {x:469, y:131, phase:3, red:false},
+  {x:173, y:224, phase:1, red:false},
+  {x:469, y:224, phase:2, red:true},
+  {x:173, y:317, phase:5, red:true},
+  {x:469, y:317, phase:4, red:false}
+];
+let started = false;
+let origin;
+let elapsed = 0;
+let points = 0;
+let feedback;
+function circle(x, y, radius, color) {
+  ctx.beginPath();
+  ctx.arc(x, y, radius, 0, 2*Math.PI);
+  ctx.fillStyle = color;
+  ctx.fill();
+}
+function label(text, x, y, font, color = "#f5fdff") {
+  ctx.font = font;
+  ctx.fillStyle = color;
+  ctx.textAlign = "center";
+  ctx.fillText(text, x, y);
+}
+function underwater() {
+  ctx.fillStyle = sea;
+  ctx.fillRect(0, 32, 640, 368);
+  ctx.fillStyle = "#91ffff0b";
+  for (let x = 48; x < 800; x += 157) {
+    ctx.beginPath();
+    ctx.moveTo(x,32);
+    ctx.lineTo(x+57,32);
+    ctx.lineTo(x-65,400);
+    ctx.lineTo(x-212,400);
+    ctx.fill();
+  }
+  for (let i = 0; i < 49; i++) {
+    const x = (113*i+22)%640;
+    const y = 32 + ((i*67+368-elapsed*8)%368+368)%368;
+    ctx.beginPath();
+    ctx.arc(x, y, i%5+1, 0, 2*Math.PI);
+    ctx.strokeStyle = "#9aebff46";
+    ctx.lineWidth = 1;
+    ctx.stroke();
+  }
+  for (let i = 0; i < 38; i++) {
+    const x = i*18;
+    const h = 12 + 55*Math.cos(i*0.49)**2;
+    ctx.fillStyle = i%2 ? "#125068" : "#0c3a52";
+    ctx.beginPath();
+    ctx.moveTo(x-9,400);
+    ctx.quadraticCurveTo(x+14,395-h/2,x-6,400-h);
+    ctx.quadraticCurveTo(x+26,390-h/2,x+7,400);
+    ctx.fill();
+  }
+}
+function jelly(x, y, red, phase) {
+  const color = red ? "#fa3947" : "#30d98a";
+  ctx.strokeStyle = red ? "#ff8993" : "#80ebbd";
+  ctx.lineWidth = 3;
+  ctx.lineCap = "round";
+  for (let i = -2; i <= 2; i++) {
+    const dx = x+i*8;
+    const sway = 9*Math.sin(phase+i+elapsed*4);
+    ctx.beginPath();
+    ctx.moveTo(dx,y+10);
+    ctx.bezierCurveTo(dx+sway,y+27,dx-sway,y+33,dx,y+44-3*Math.abs(i));
+    ctx.stroke();
+  }
+  circle(x,y,29,"#042138");
+  circle(x,y,27,color);
+  ctx.beginPath();
+  ctx.arc(x,y,20,3.6,4.5);
+  ctx.strokeStyle = "#ffffffa8";
+  ctx.stroke();
+  for (const offset of [-8,8]) circle(x+offset,y+3,3,"#210f30");
+}
+function launch() {
+  jelly(91,179,true,1);
+  jelly(552,242,false,4);
+  label("FIELD NOTES   /   PELAGIC ZONE",320,96,"bold 13px monospace","#a7eaff");
+  label("Jelly Census",320,157,"bold 54px Georgia");
+  label("Photograph red jellies. Avoid green.",320,188,"17px sans-serif");
+  circle(320,252,43,"#7cecff");
+  circle(320,252,40,"#09152c");
+  ctx.beginPath();
+  ctx.moveTo(308,231);
+  ctx.lineTo(343,252);
+  ctx.lineTo(308,273);
+  ctx.closePath();
+  ctx.fillStyle = "#fff";
+  ctx.fill();
+  label("Click the triangle to dive",320,326,"bold 16px sans-serif");
+}
+function play() {
+  label("JELLY CENSUS",101,64,"bold 17px monospace");
+  label("Left-click red • Avoid green",322,64,"15px sans-serif");
+  label("PHOTOS  "+points,550,64,"bold 17px monospace");
+  for (const fish of jellyfish) {
+    fish.cx = fish.x + 93*Math.sin(0.86*elapsed+fish.phase);
+    fish.cy = fish.y + 11*Math.sin(2*elapsed+fish.phase);
+    if (elapsed >= (fish.hiddenUntil || 0)) jelly(fish.cx,fish.cy,fish.red,fish.phase);
+  }
+  if (feedback && elapsed < feedback.until) {
+    label(feedback.text,feedback.x,feedback.y,"bold 20px sans-serif");
+  }
+}
+function hud() {
+  ctx.fillStyle = "#061224";
+  ctx.fillRect(0,0,640,32);
+  ctx.fillStyle = started ? "#fafafa" : "#454545";
+  ctx.fillRect(16,8,16,16);
+  for (let i = 0; i < 8; i++) {
+    ctx.fillStyle = points > i ? "#fafafa" : "#454545";
+    ctx.fillRect(200+i*32,8,16,16);
+  }
+}
+canvas.addEventListener("click", event => {
+  if (event.button !== 0) return;
+  const x = event.offsetX;
+  const y = event.offsetY;
+  if (!started) {
+    if (x >= 308 && x <= 343 && Math.abs(y-252) <= (343-x)*0.6) started = true;
+    return;
+  }
+  for (const fish of jellyfish) {
+    if (fish.cx === undefined || elapsed < fish.hiddenUntil) continue;
+    if (Math.hypot(x-fish.cx,y-fish.cy) > 27) continue;
+    if (fish.red) {
+      points++;
+      fish.hiddenUntil = elapsed+0.9;
+    }
+    feedback = {x, y:fish.cy-31, text:fish.red ? "+1" : "Skip green", until:elapsed+0.5};
+    return;
+  }
+});
+function draw(now) {
+  if (started) {
+    if (origin === undefined) origin = now;
+    elapsed = (now-origin)/1000;
+  }
+  underwater();
+  if (started) play();
+  else launch();
+  hud();
+  requestAnimationFrame(draw);
+}
+draw(0);
+</script>

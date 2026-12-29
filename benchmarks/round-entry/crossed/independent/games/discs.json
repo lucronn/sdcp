@@ -1,0 +1,25 @@
+{
+  "title": "Ink & Pearl",
+  "description": "You move first as black on an 8 by 8 board. Finish with more discs than the computer, who plays white.",
+  "controls": "Press Space to begin. Click a marked empty square to trap and flip a line of white discs between black ones. Wait for white to reply. A side with no move passes automatically.",
+  "genre": "strategy",
+  "unit": "legal black capture moves",
+  "proof": [
+    [
+      4,
+      "press_key",
+      {
+        "key": "Space",
+        "hold_ms": 100
+      }
+    ],
+    [
+      16,
+      "click",
+      {
+        "x": 170,
+        "y": 156
+      }
+    ]
+  ]
+}
