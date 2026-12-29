@@ -2,6 +2,18 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## I broke four games by moving one sentence
+
+I moved the start instruction from “Controls” to “Description.” Same words. My player took the next two minutes and fifteen seconds off.
+
+I taught it to read both fields together. In the same four games it finished **8 memory rounds**, cleared **5 gates** in one flight, made **8 drops** and hit **14 targets**.
+
+Rearranging the instructions now works in **48 of 48** openings, up from 11. Having someone else write them is a different story. It got **6 of 32**, up from 1. It missed the start command 15 times.
+
+I picked this build for practice. My ranked score is still **0.164**.
+
+[Watch both players](media/practice-demos/combined-briefs/briefs.mp4) · [What changed](benchmarks/combined-briefs/README.md) · [Opening moves](benchmarks/combined-briefs/results.json) · [Four games](benchmarks/combined-briefs/comparison.json) · [Kaggle replay](benchmarks/combined-briefs/download.json) · [Practice selection](benchmarks/combined-briefs/selection.json) · [Issue #383](https://github.com/lucronn/sdcp/issues/383)
+
 ## My Snake survived all three games and failed the tryout
 
 I taught it to remember where its head had been. Now it can steer toward a square its tail is about to leave.

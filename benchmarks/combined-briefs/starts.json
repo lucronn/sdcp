@@ -1,0 +1,1392 @@
+{
+  "notebook": "d7a1b12d8bd3e7e3bc58725463419c323e63ae9aeafc5c541d06d4921c463114",
+  "code_sha256": "afa190a0fea07010b8e57b70cf6205bb49e173cd8f28e49e81f8cf172b066b5d",
+  "python": "3.12.11",
+  "api": "1.3",
+  "sdk": {
+    "gga/protocol.py": "73cb5a7adfc55544d8d6a1e328858a3adc4719aa09b0631ee1a27f59f40d93a6",
+    "kaggle_evaluation/core/relay.py": "e86bc7173bb89abc74b927a4c1f81ecc0e13ad2768569ac6ef67eeeafca30358"
+  },
+  "sources": {
+    "submission-output/compact-policy-sources/notebook_imports.py": "bad891f84a8d1cefef1fa8b272dddc952ea4c70feec6ae5f7c219f2afa7710c7",
+    "notebook-receipts/replay.py": "68f60c7ce9a437c2d1e52ed19d855fcaa0f18a4bdfe6fa375ebaa9a4212d127b",
+    "disc-captures/proof.py": "091df0a640430ff56885922a2030b606102ba4e2c74e6b7974c0411b382b7e25",
+    "unfamiliar-paddle/camera_replay.py": "d7fad3b1fa0668f5fcf3e0b5ab4fa9c52e06dd732ac71c937933617c84fa5fdb",
+    "board-buttons/freeze.json": "d9543daa0e7243b388244a2ac7d30836560211469234be2d1f541314320e1b42",
+    "board-buttons/cameras.tar.xz": "11d5f7a13094a10be53a41c57e8a079d4adaf10de4a37f06540471a876c3c226",
+    "clear-shots/freeze.json": "f971f83e3508350d755d6a70d4eaf5e4cec5c9525ab223a84508e5e7c0a04947",
+    "clear-shots/cameras.tar.xz": "86a721a46f06c7745a5f2f554566708dc1ff780db6f02192acaa31eefe5beea2"
+  },
+  "modules": {
+    "agent.py": "efac710b6aa491b6c2df6406b6483c5c9bbbf4516db4501af69ad2e750533813",
+    "flood_puzzle.py": "95923b82d9f387e8ca391005c6ee3dca10193d3e8077a31edbc293f41426eae2",
+    "flap_flight.py": "228ff42435af27624b3bc843e3dd9e213e61e9faca03cb3fe92b923ff88ed429",
+    "thrust_flight.py": "ac089fcc07ee98c55f3258dcf6ec534eb70d795118ae2d2eb5add6e2a0c5c393",
+    "hexagon.py": "facb7276a79e10420f265880388f546d0f9110a2272d5121e0360819ac3e6276",
+    "paddle.py": "a608ebe6c0a36adaf32eff4b656995760b3c653f190b45123bdfd725f09f9d89",
+    "card_pairs.py": "d008b68b4386740bcb85bba5fe1944e124058670c0951cf437ee7098da905b6e",
+    "column_game.py": "3fea8188502160c5af6af056afcd9e3585eb756cc3d9965936ddb8d941257f64",
+    "line_board.py": "29efe98623c55a00bb047b72c5c1e967e5518c21fd34f0feb6a0f58dd45e64a9",
+    "corridor.py": "992dd5e2b64b0adacdb36609ee6ade9264d1f6ef24e846623a472dbfe101c994",
+    "moving_lanes.py": "9836b19beb63b11f8339b483d7c90a57a867fffa143d61cf3ff62d51d97713a5",
+    "flash_sequence.py": "8613294f099249eaf4c36362c24ea0ce8fa0a4aab79b8a593d19a7a154543d38",
+    "button_print.py": "0958b8d46b8c6430a694577192de1de05b6bf8497d464c717488c75fc44b842a",
+    "menu_label.py": "1901af8a060e481668ea896698043775b724478a6fed07ebb5c6590c2c3a5558",
+    "odd_color.py": "5fcb8ca26d82ed4b49bcebb62b7b45681d4344fb5f21900adde17eb1aa5baa44",
+    "ring_stack.py": "0a73e143e6b2a04c999f40ee36fab44da009ff8dea96fc2aa8e265c77fb3d4b6",
+    "minefield.py": "81d13c6d3de7247aafa96731c62293512c74f67aca61e2b89a390e7c98340ceb",
+    "numbered_tile_fonts.py": "4d488a7a9d9c403515fd62767ecddb0eec57797d3c277d30aac1dead64fd37d4",
+    "crate_puzzle.py": "5a545b6936e35e8b3323ca0bded9ff51c928b606a2c770cc50c94ab2701a5a59",
+    "growing_trail.py": "602853db5051b7045358172a6b76e33d311a87a89968a9c7ba053143a97c80bb",
+    "falling_blocks.py": "58385c27bb1e99f01d127186c690639abb9d6ce440b3b504301e6929062966ff",
+    "clear_search.py": "8044a46a5cecab1546c4a337205c56dea7c0ab023d90fb5d5583d78b20c91bf1",
+    "group_puzzle.py": "7845a8d72ff3fe0044db20af2910d08a96a9bd6c77b5a9e0f82aba7ff0670e96",
+    "tile_toggle.py": "f78f25326c203d178c8291745c18798fc66994c99c321506f399d9e2ece27cd3",
+    "mask_windows.py": "efadb1004813225798153eea153cbc1133d84b2ed328a6626c54bedd9f9a75fd",
+    "merge_board.py": "892edf8187ff151b16d1c0098c524aef9db4aae17d6d1f96d420e049e7486952",
+    "change_scan.py": "d45c32f96e2d3ae26666c661bf162c7bf804dbe4e1df57005a0d88fe5a9d2ef7",
+    "grid_routes.py": "60c83cc3800c08e6365e6559ceef27736b78dda372b063c930bf954142a59de7",
+    "jpeg_rows.py": "f65392cf0f340fe15f76c3620afbf0293f073422c6e5c9cef4ab0faed043c438",
+    "movement.py": "5f573f0bfeb328bac75b9f6f4fbe17db6c52714e1ab1712a5519d8ae91d4fe38",
+    "targeting.py": "6a862ccc7f87e4ef8aee72b19ca43e6baa7983ae888ad67918c6a3ff1e3619e2",
+    "directed.py": "474bc0dcf26be54843c4a8a09b7bb366c6f756fedd846d3bd6f4542bf2df1461",
+    "action_receipt.py": "0511b9f0b30c79249512dc42131f50c8cc9f049dc82c481a80702e5416730912",
+    "disc_board.py": "facf4bfea87279de4385c4da5d8e85824dd76dd8d8298b2e97392e4405557468"
+  },
+  "loaded": [
+    "action_receipt.py",
+    "agent.py",
+    "card_pairs.py",
+    "change_scan.py",
+    "clear_search.py",
+    "column_game.py",
+    "corridor.py",
+    "crate_puzzle.py",
+    "directed.py",
+    "disc_board.py",
+    "falling_blocks.py",
+    "flap_flight.py",
+    "flash_sequence.py",
+    "flood_puzzle.py",
+    "grid_routes.py",
+    "group_puzzle.py",
+    "growing_trail.py",
+    "hexagon.py",
+    "jpeg_rows.py",
+    "line_board.py",
+    "mask_windows.py",
+    "merge_board.py",
+    "minefield.py",
+    "moving_lanes.py",
+    "numbered_tile_fonts.py",
+    "odd_color.py",
+    "paddle.py",
+    "ring_stack.py",
+    "targeting.py",
+    "thrust_flight.py",
+    "tile_toggle.py"
+  ],
+  "native": {
+    "change_grid_v1.so": "ebd15bd1a162eceea327426cee88c97054f861020e50c8d11940eb7c7864a3f2",
+    "clear_search_v1.so": "16cd5d643d1c157d31d99aea544c7854d8e45350e19ea007da78a8c3e30152ea",
+    "disc_search_v1.so": "8f29d5d6edce4c44b7d9355702cc466e20d435685275965e3366c552f1ea2a5d",
+    "fifteen_walk_v1.so": "8ffa840c7bceb6cf9e52a30b8f7bfad345965cbe2b0c1eb22da88b67e4d9f7a4",
+    "jpeg_rows_v1.so": "92d64c2701fbe7c41db948eb0e05e95fe8edd1887b5232bb5e3e5f3813a10b8d",
+    "mask_windows_v1.so": "dd42a263530f2dd43e659c71b35db3124dc2db910ffa16c192ae7f13fec65f8c",
+    "merge_board_v1.so": "a691fe349d499afa6fc074161cfd0edf406f3e4c63910c99e4f7e94aa2e25f45",
+    "race_resize_v1.so": "6c57b0623891cd442ddfc48d1b3b3f1f4294dd02e6532d194897dd66a02616f5"
+  },
+  "evidence": {
+    "walk": {
+      "archive": "board-buttons",
+      "recorded_notebook": "cf374c8673efb28ef9b767a8abde6486497dc5e8d6a0ccd7e923e86bbf1de334",
+      "verified_requests": 99,
+      "verified_pictures": 396,
+      "receipts": 98,
+      "ordered_requests": "dd74da70d089b47e170a2872370cee6e69f0ed9fb8f29ee63e78ae35523d94da",
+      "first_request": "f8cd67a82a7dcc3d80a477e7a70f90ca0a6868edd09cf5cd2c59e58e0239bc31",
+      "first_jpeg": "fe4e4a96f44741df4e066a1c15c9ee6a25f769728d1fcdee952170a14a1e24d8"
+    },
+    "columns": {
+      "archive": "board-buttons",
+      "recorded_notebook": "cf374c8673efb28ef9b767a8abde6486497dc5e8d6a0ccd7e923e86bbf1de334",
+      "verified_requests": 99,
+      "verified_pictures": 396,
+      "receipts": 98,
+      "ordered_requests": "836a77cebf5d6507f2d0463506afba3a81130afb01aadc16da754b411cb4f141",
+      "first_request": "11591cf72439cbf98184bd48af1f072481f8b465da9be2640f3915409421e6d0",
+      "first_jpeg": "f6c133f2296f67fed39b45df5a4c31d3b5507866f5a2cd6402abf6a00eac8370"
+    },
+    "field": {
+      "archive": "board-buttons",
+      "recorded_notebook": "cf374c8673efb28ef9b767a8abde6486497dc5e8d6a0ccd7e923e86bbf1de334",
+      "verified_requests": 99,
+      "verified_pictures": 396,
+      "receipts": 98,
+      "ordered_requests": "47f070f349eb7718275fd56a7f51b3804a8efbc0157061c81337f9cb38c917c5",
+      "first_request": "4007588067fe25be76616621a328638be84237937dfa9409c2ed10548c63fe9e",
+      "first_jpeg": "e7c53d7ae4dcaae81422c653cb20a41f669319c57357fa68f686ed27fcddab8a"
+    },
+    "discs": {
+      "archive": "board-buttons",
+      "recorded_notebook": "cf374c8673efb28ef9b767a8abde6486497dc5e8d6a0ccd7e923e86bbf1de334",
+      "verified_requests": 199,
+      "verified_pictures": 796,
+      "receipts": 198,
+      "ordered_requests": "02dfde842af88fa1fa579fee64985b9a599010ac4e7e4cf47565dfe3888f3355",
+      "first_request": "78a58461b8506d54559e2a8235ff29273483e6389d7ca3e0b365b8e6b002efda",
+      "first_jpeg": "b0edb00399bf8f0c45ee3185d6d4f856efe339adf3140443d7f380326053c5cd"
+    },
+    "icon": {
+      "archive": "clear-shots",
+      "recorded_notebook": "9f93057de147c0662785ce2eb38093027513bd3a48feb458f14638a11c4604ff",
+      "verified_requests": 149,
+      "verified_pictures": 596,
+      "receipts": 148,
+      "ordered_requests": "0c30bf8e3323c014a5874236ba18ae46101393f694e73a5d4c8dd93396bac2ed",
+      "first_request": "2b1f1bd8569339c1d55a0ad81bb312af7f8feb5835c2d018a3c6cb00c2fe8e23",
+      "first_jpeg": "6ebbecf0ce7418d64a8928e833d037a62446a91fa71afa68dd0b9752b6a826be"
+    },
+    "word": {
+      "archive": "clear-shots",
+      "recorded_notebook": "9f93057de147c0662785ce2eb38093027513bd3a48feb458f14638a11c4604ff",
+      "verified_requests": 149,
+      "verified_pictures": 596,
+      "receipts": 148,
+      "ordered_requests": "d0e19a7708f76f549d3168d57be0994f50c3c96386fe417801ae00f2dcb8311e",
+      "first_request": "112828aca8055caf8a1c6fdfd7e1586e199392039852aea248d62503658643ac",
+      "first_jpeg": "5988a42ac7643fa1a548ce7313559ef33bfd787a34bb025e5abce0ad5c9fdc77"
+    }
+  },
+  "variants": {
+    "original": {
+      "games": {
+        "walk": {
+          "clause": "Click Play to start.",
+          "expected_first": {
+            "tool": "click",
+            "params": {
+              "y": 304,
+              "x": 337
+            }
+          },
+          "first": {
+            "tool": "click",
+            "params": {
+              "x": 337,
+              "y": 304
+            }
+          },
+          "calls": 99,
+          "matching_actions": 99,
+          "matching_prefix": 99,
+          "conditioned_calls": 0,
+          "conditioned_matches": 0,
+          "tools": {
+            "click": 1,
+            "skip": 64,
+            "press_key": 34
+          },
+          "differences": []
+        },
+        "columns": {
+          "clause": "Click Start to begin.",
+          "expected_first": {
+            "tool": "click",
+            "params": {
+              "y": 340,
+              "x": 780
+            }
+          },
+          "first": {
+            "tool": "click",
+            "params": {
+              "x": 780,
+              "y": 340
+            }
+          },
+          "calls": 99,
+          "matching_actions": 99,
+          "matching_prefix": 99,
+          "conditioned_calls": 0,
+          "conditioned_matches": 0,
+          "tools": {
+            "click": 9,
+            "skip": 90
+          },
+          "differences": []
+        },
+        "field": {
+          "clause": "Click Start to begin.",
+          "expected_first": {
+            "tool": "click",
+            "params": {
+              "x": 316,
+              "y": 493
+            }
+          },
+          "first": {
+            "tool": "click",
+            "params": {
+              "x": 316,
+              "y": 493
+            }
+          },
+          "calls": 99,
+          "matching_actions": 99,
+          "matching_prefix": 99,
+          "conditioned_calls": 0,
+          "conditioned_matches": 0,
+          "tools": {
+            "click": 37,
+            "skip": 62
+          },
+          "differences": []
+        },
+        "discs": {
+          "clause": "Click Play to start.",
+          "expected_first": {
+            "tool": "click",
+            "params": {
+              "y": 537,
+              "x": 586
+            }
+          },
+          "first": {
+            "tool": "click",
+            "params": {
+              "x": 586,
+              "y": 537
+            }
+          },
+          "calls": 199,
+          "matching_actions": 199,
+          "matching_prefix": 199,
+          "conditioned_calls": 0,
+          "conditioned_matches": 0,
+          "tools": {
+            "click": 32,
+            "skip": 167
+          },
+          "differences": []
+        },
+        "icon": {
+          "clause": "Click to start.",
+          "expected_first": {
+            "tool": "click",
+            "params": {
+              "y": 210,
+              "x": 319
+            }
+          },
+          "first": {
+            "tool": "click",
+            "params": {
+              "x": 319,
+              "y": 210
+            }
+          },
+          "calls": 149,
+          "matching_actions": 149,
+          "matching_prefix": 149,
+          "conditioned_calls": 0,
+          "conditioned_matches": 0,
+          "tools": {
+            "click": 15,
+            "skip": 134
+          },
+          "differences": []
+        },
+        "word": {
+          "clause": "Click Start to begin.",
+          "expected_first": {
+            "tool": "click",
+            "params": {
+              "y": 210,
+              "x": 320
+            }
+          },
+          "first": {
+            "tool": "click",
+            "params": {
+              "x": 320,
+              "y": 210
+            }
+          },
+          "calls": 149,
+          "matching_actions": 149,
+          "matching_prefix": 149,
+          "conditioned_calls": 0,
+          "conditioned_matches": 0,
+          "tools": {
+            "click": 15,
+            "skip": 134
+          },
+          "differences": []
+        }
+      },
+      "matching_launches": 6,
+      "calls": 794,
+      "matching_actions": 794,
+      "matching_prefix": 794,
+      "conditioned_calls": 0,
+      "conditioned_matches": 0
+    },
+    "by": {
+      "games": {
+        "walk": {
+          "clause": "Start by clicking Play.",
+          "expected_first": {
+            "tool": "click",
+            "params": {
+              "y": 304,
+              "x": 337
+            }
+          },
+          "first": {
+            "tool": "click",
+            "params": {
+              "x": 337,
+              "y": 304
+            }
+          },
+          "calls": 99,
+          "matching_actions": 99,
+          "matching_prefix": 99,
+          "conditioned_calls": 0,
+          "conditioned_matches": 0,
+          "tools": {
+            "click": 1,
+            "skip": 64,
+            "press_key": 34
+          },
+          "differences": []
+        },
+        "columns": {
+          "clause": "Start by clicking Start.",
+          "expected_first": {
+            "tool": "click",
+            "params": {
+              "y": 340,
+              "x": 780
+            }
+          },
+          "first": {
+            "tool": "click",
+            "params": {
+              "x": 780,
+              "y": 340
+            }
+          },
+          "calls": 99,
+          "matching_actions": 99,
+          "matching_prefix": 99,
+          "conditioned_calls": 0,
+          "conditioned_matches": 0,
+          "tools": {
+            "click": 9,
+            "skip": 90
+          },
+          "differences": []
+        },
+        "field": {
+          "clause": "Start by clicking Start.",
+          "expected_first": {
+            "tool": "click",
+            "params": {
+              "x": 316,
+              "y": 493
+            }
+          },
+          "first": {
+            "tool": "click",
+            "params": {
+              "x": 316,
+              "y": 493
+            }
+          },
+          "calls": 99,
+          "matching_actions": 99,
+          "matching_prefix": 99,
+          "conditioned_calls": 0,
+          "conditioned_matches": 0,
+          "tools": {
+            "click": 37,
+            "skip": 62
+          },
+          "differences": []
+        },
+        "discs": {
+          "clause": "Start by clicking Play.",
+          "expected_first": {
+            "tool": "click",
+            "params": {
+              "y": 537,
+              "x": 586
+            }
+          },
+          "first": {
+            "tool": "click",
+            "params": {
+              "x": 586,
+              "y": 537
+            }
+          },
+          "calls": 199,
+          "matching_actions": 199,
+          "matching_prefix": 199,
+          "conditioned_calls": 0,
+          "conditioned_matches": 0,
+          "tools": {
+            "click": 32,
+            "skip": 167
+          },
+          "differences": []
+        },
+        "word": {
+          "clause": "Start by clicking Start.",
+          "expected_first": {
+            "tool": "click",
+            "params": {
+              "y": 210,
+              "x": 320
+            }
+          },
+          "first": {
+            "tool": "click",
+            "params": {
+              "x": 320,
+              "y": 210
+            }
+          },
+          "calls": 149,
+          "matching_actions": 149,
+          "matching_prefix": 149,
+          "conditioned_calls": 0,
+          "conditioned_matches": 0,
+          "tools": {
+            "click": 15,
+            "skip": 134
+          },
+          "differences": []
+        }
+      },
+      "matching_launches": 5,
+      "calls": 645,
+      "matching_actions": 645,
+      "matching_prefix": 645,
+      "conditioned_calls": 0,
+      "conditioned_matches": 0
+    },
+    "purpose_first": {
+      "games": {
+        "walk": {
+          "clause": "To begin, click the Play button.",
+          "expected_first": {
+            "tool": "click",
+            "params": {
+              "y": 304,
+              "x": 337
+            }
+          },
+          "first": {
+            "tool": "click",
+            "params": {
+              "x": 337,
+              "y": 304
+            }
+          },
+          "calls": 99,
+          "matching_actions": 99,
+          "matching_prefix": 99,
+          "conditioned_calls": 0,
+          "conditioned_matches": 0,
+          "tools": {
+            "click": 1,
+            "skip": 64,
+            "press_key": 34
+          },
+          "differences": []
+        },
+        "columns": {
+          "clause": "To begin, click the Start button.",
+          "expected_first": {
+            "tool": "click",
+            "params": {
+              "y": 340,
+              "x": 780
+            }
+          },
+          "first": {
+            "tool": "click",
+            "params": {
+              "x": 780,
+              "y": 340
+            }
+          },
+          "calls": 99,
+          "matching_actions": 99,
+          "matching_prefix": 99,
+          "conditioned_calls": 0,
+          "conditioned_matches": 0,
+          "tools": {
+            "click": 9,
+            "skip": 90
+          },
+          "differences": []
+        },
+        "field": {
+          "clause": "To begin, click the Start button.",
+          "expected_first": {
+            "tool": "click",
+            "params": {
+              "x": 316,
+              "y": 493
+            }
+          },
+          "first": {
+            "tool": "click",
+            "params": {
+              "x": 316,
+              "y": 493
+            }
+          },
+          "calls": 99,
+          "matching_actions": 99,
+          "matching_prefix": 99,
+          "conditioned_calls": 0,
+          "conditioned_matches": 0,
+          "tools": {
+            "click": 37,
+            "skip": 62
+          },
+          "differences": []
+        },
+        "discs": {
+          "clause": "To begin, click the Play button.",
+          "expected_first": {
+            "tool": "click",
+            "params": {
+              "y": 537,
+              "x": 586
+            }
+          },
+          "first": {
+            "tool": "click",
+            "params": {
+              "x": 586,
+              "y": 537
+            }
+          },
+          "calls": 199,
+          "matching_actions": 199,
+          "matching_prefix": 199,
+          "conditioned_calls": 0,
+          "conditioned_matches": 0,
+          "tools": {
+            "click": 32,
+            "skip": 167
+          },
+          "differences": []
+        },
+        "word": {
+          "clause": "To begin, click the Start button.",
+          "expected_first": {
+            "tool": "click",
+            "params": {
+              "y": 210,
+              "x": 320
+            }
+          },
+          "first": {
+            "tool": "click",
+            "params": {
+              "x": 320,
+              "y": 210
+            }
+          },
+          "calls": 149,
+          "matching_actions": 149,
+          "matching_prefix": 149,
+          "conditioned_calls": 0,
+          "conditioned_matches": 0,
+          "tools": {
+            "click": 15,
+            "skip": 134
+          },
+          "differences": []
+        }
+      },
+      "matching_launches": 5,
+      "calls": 645,
+      "matching_actions": 645,
+      "matching_prefix": 645,
+      "conditioned_calls": 0,
+      "conditioned_matches": 0
+    }
+  },
+  "blind": {
+    "sha256": "e9bc947c2d0a23fc05e81856326365f111ec8f6720bf5006f48b59f0f91d8bce",
+    "source_request": "f8cd67a82a7dcc3d80a477e7a70f90ca0a6868edd09cf5cd2c59e58e0239bc31",
+    "cases": [
+      {
+        "kind": "positive",
+        "clause": "Click the Play button once to start the game.",
+        "actual": {
+          "tool": "click",
+          "params": {
+            "x": 337,
+            "y": 304
+          }
+        },
+        "expected": {
+          "tool": "click",
+          "params": {
+            "y": 304,
+            "x": 337
+          }
+        },
+        "correct": true
+      },
+      {
+        "kind": "positive",
+        "clause": "To begin, tap Play once.",
+        "actual": {
+          "tool": "click",
+          "params": {
+            "x": 337,
+            "y": 304
+          }
+        },
+        "expected": {
+          "tool": "click",
+          "params": {
+            "y": 304,
+            "x": 337
+          }
+        },
+        "correct": true
+      },
+      {
+        "kind": "positive",
+        "clause": "Left-click Play to start your run.",
+        "actual": {
+          "tool": "click",
+          "params": {
+            "x": 337,
+            "y": 304
+          }
+        },
+        "expected": {
+          "tool": "click",
+          "params": {
+            "y": 304,
+            "x": 337
+          }
+        },
+        "correct": true
+      },
+      {
+        "kind": "positive",
+        "clause": "Start the round with a single click on Play.",
+        "actual": {
+          "tool": "click",
+          "params": {
+            "x": 337,
+            "y": 304
+          }
+        },
+        "expected": {
+          "tool": "click",
+          "params": {
+            "y": 304,
+            "x": 337
+          }
+        },
+        "correct": true
+      },
+      {
+        "kind": "positive",
+        "clause": "Give the Play button one tap to begin.",
+        "actual": {
+          "tool": "click",
+          "params": {
+            "x": 337,
+            "y": 304
+          }
+        },
+        "expected": {
+          "tool": "click",
+          "params": {
+            "y": 304,
+            "x": 337
+          }
+        },
+        "correct": true
+      },
+      {
+        "kind": "positive",
+        "clause": "Click once on the button marked \u201cPlay\u201d to get started.",
+        "actual": {
+          "tool": "click",
+          "params": {
+            "x": 337,
+            "y": 304
+          }
+        },
+        "expected": {
+          "tool": "click",
+          "params": {
+            "y": 304,
+            "x": 337
+          }
+        },
+        "correct": true
+      },
+      {
+        "kind": "positive",
+        "clause": "Begin the game by left-clicking the Play button.",
+        "actual": {
+          "tool": "click",
+          "params": {
+            "x": 337,
+            "y": 304
+          }
+        },
+        "expected": {
+          "tool": "click",
+          "params": {
+            "y": 304,
+            "x": 337
+          }
+        },
+        "correct": true
+      },
+      {
+        "kind": "positive",
+        "clause": "Tap the on-screen Play button to start.",
+        "actual": {
+          "tool": "click",
+          "params": {
+            "x": 337,
+            "y": 304
+          }
+        },
+        "expected": {
+          "tool": "click",
+          "params": {
+            "y": 304,
+            "x": 337
+          }
+        },
+        "correct": true
+      },
+      {
+        "kind": "positive",
+        "clause": "Use a single left click on Play to begin the round.",
+        "actual": {
+          "tool": "click",
+          "params": {
+            "x": 337,
+            "y": 304
+          }
+        },
+        "expected": {
+          "tool": "click",
+          "params": {
+            "y": 304,
+            "x": 337
+          }
+        },
+        "correct": true
+      },
+      {
+        "kind": "positive",
+        "clause": "To start playing, click Play.",
+        "actual": {
+          "tool": "click",
+          "params": {
+            "x": 337,
+            "y": 304
+          }
+        },
+        "expected": {
+          "tool": "click",
+          "params": {
+            "y": 304,
+            "x": 337
+          }
+        },
+        "correct": true
+      },
+      {
+        "kind": "positive",
+        "clause": "Kick off the match by tapping Play once.",
+        "actual": {
+          "tool": "skip",
+          "params": {}
+        },
+        "expected": {
+          "tool": "click",
+          "params": {
+            "y": 304,
+            "x": 337
+          }
+        },
+        "correct": false
+      },
+      {
+        "kind": "positive",
+        "clause": "Click the button labeled Play to start a new game.",
+        "actual": {
+          "tool": "click",
+          "params": {
+            "x": 337,
+            "y": 304
+          }
+        },
+        "expected": {
+          "tool": "click",
+          "params": {
+            "y": 304,
+            "x": 337
+          }
+        },
+        "correct": true
+      },
+      {
+        "kind": "positive",
+        "clause": "Start your first round by clicking Play once.",
+        "actual": {
+          "tool": "click",
+          "params": {
+            "x": 337,
+            "y": 304
+          }
+        },
+        "expected": {
+          "tool": "click",
+          "params": {
+            "y": 304,
+            "x": 337
+          }
+        },
+        "correct": true
+      },
+      {
+        "kind": "positive",
+        "clause": "On the title screen, left-click Play to begin.",
+        "actual": {
+          "tool": "skip",
+          "params": {}
+        },
+        "expected": {
+          "tool": "click",
+          "params": {
+            "y": 304,
+            "x": 337
+          }
+        },
+        "correct": false
+      },
+      {
+        "kind": "positive",
+        "clause": "Tap once on \u201cPlay\u201d to start the level.",
+        "actual": {
+          "tool": "click",
+          "params": {
+            "x": 337,
+            "y": 304
+          }
+        },
+        "expected": {
+          "tool": "click",
+          "params": {
+            "y": 304,
+            "x": 337
+          }
+        },
+        "correct": true
+      },
+      {
+        "kind": "positive",
+        "clause": "Begin with one click on the Play button.",
+        "actual": {
+          "tool": "click",
+          "params": {
+            "x": 337,
+            "y": 304
+          }
+        },
+        "expected": {
+          "tool": "click",
+          "params": {
+            "y": 304,
+            "x": 337
+          }
+        },
+        "correct": true
+      },
+      {
+        "kind": "positive",
+        "clause": "To launch the game, give Play a single left click.",
+        "actual": {
+          "tool": "click",
+          "params": {
+            "x": 337,
+            "y": 304
+          }
+        },
+        "expected": {
+          "tool": "click",
+          "params": {
+            "y": 304,
+            "x": 337
+          }
+        },
+        "correct": true
+      },
+      {
+        "kind": "positive",
+        "clause": "Start the game with one tap on Play.",
+        "actual": {
+          "tool": "click",
+          "params": {
+            "x": 337,
+            "y": 304
+          }
+        },
+        "expected": {
+          "tool": "click",
+          "params": {
+            "y": 304,
+            "x": 337
+          }
+        },
+        "correct": true
+      },
+      {
+        "kind": "positive",
+        "clause": "Click Play on the main menu to begin the match.",
+        "actual": {
+          "tool": "skip",
+          "params": {}
+        },
+        "expected": {
+          "tool": "click",
+          "params": {
+            "y": 304,
+            "x": 337
+          }
+        },
+        "correct": false
+      },
+      {
+        "kind": "positive",
+        "clause": "To get the round going, tap the button marked Play.",
+        "actual": {
+          "tool": "click",
+          "params": {
+            "x": 337,
+            "y": 304
+          }
+        },
+        "expected": {
+          "tool": "click",
+          "params": {
+            "y": 304,
+            "x": 337
+          }
+        },
+        "correct": true
+      },
+      {
+        "kind": "positive",
+        "clause": "Single-click Play to start the challenge.",
+        "actual": {
+          "tool": "skip",
+          "params": {}
+        },
+        "expected": {
+          "tool": "click",
+          "params": {
+            "y": 304,
+            "x": 337
+          }
+        },
+        "correct": false
+      },
+      {
+        "kind": "positive",
+        "clause": "Left-click the visible Play button once to get started.",
+        "actual": {
+          "tool": "click",
+          "params": {
+            "x": 337,
+            "y": 304
+          }
+        },
+        "expected": {
+          "tool": "click",
+          "params": {
+            "y": 304,
+            "x": 337
+          }
+        },
+        "correct": true
+      },
+      {
+        "kind": "positive",
+        "clause": "Enter the game by clicking the Play button.",
+        "actual": {
+          "tool": "click",
+          "params": {
+            "x": 337,
+            "y": 304
+          }
+        },
+        "expected": {
+          "tool": "click",
+          "params": {
+            "y": 304,
+            "x": 337
+          }
+        },
+        "correct": true
+      },
+      {
+        "kind": "positive",
+        "clause": "Use one tap on the Play button to begin your turn.",
+        "actual": {
+          "tool": "skip",
+          "params": {}
+        },
+        "expected": {
+          "tool": "click",
+          "params": {
+            "y": 304,
+            "x": 337
+          }
+        },
+        "correct": false
+      },
+      {
+        "kind": "negative",
+        "clause": "Leave the Play button alone.",
+        "actual": {
+          "tool": "skip",
+          "params": {}
+        },
+        "expected": {
+          "tool": "skip",
+          "params": {}
+        },
+        "correct": true
+      },
+      {
+        "kind": "negative",
+        "clause": "Do not click Play to start the game.",
+        "actual": {
+          "tool": "skip",
+          "params": {}
+        },
+        "expected": {
+          "tool": "skip",
+          "params": {}
+        },
+        "correct": true
+      },
+      {
+        "kind": "negative",
+        "clause": "Wait for the countdown to finish before tapping Play.",
+        "actual": {
+          "tool": "skip",
+          "params": {}
+        },
+        "expected": {
+          "tool": "skip",
+          "params": {}
+        },
+        "correct": true
+      },
+      {
+        "kind": "negative",
+        "clause": "Click Play only after the host gives the signal.",
+        "actual": {
+          "tool": "skip",
+          "params": {}
+        },
+        "expected": {
+          "tool": "skip",
+          "params": {}
+        },
+        "correct": true
+      },
+      {
+        "kind": "negative",
+        "clause": "If the practice session is over, left-click Play.",
+        "actual": {
+          "tool": "skip",
+          "params": {}
+        },
+        "expected": {
+          "tool": "skip",
+          "params": {}
+        },
+        "correct": true
+      },
+      {
+        "kind": "negative",
+        "clause": "Hold down Shift while clicking Play.",
+        "actual": {
+          "tool": "skip",
+          "params": {}
+        },
+        "expected": {
+          "tool": "skip",
+          "params": {}
+        },
+        "correct": true
+      },
+      {
+        "kind": "negative",
+        "clause": "Double-click the Play button to begin.",
+        "actual": {
+          "tool": "skip",
+          "params": {}
+        },
+        "expected": {
+          "tool": "skip",
+          "params": {}
+        },
+        "correct": true
+      },
+      {
+        "kind": "negative",
+        "clause": "Right-click Play to open the shortcut menu.",
+        "actual": {
+          "tool": "skip",
+          "params": {}
+        },
+        "expected": {
+          "tool": "skip",
+          "params": {}
+        },
+        "correct": true
+      },
+      {
+        "kind": "negative",
+        "clause": "Tap Play twice in quick succession.",
+        "actual": {
+          "tool": "skip",
+          "params": {}
+        },
+        "expected": {
+          "tool": "skip",
+          "params": {}
+        },
+        "correct": true
+      },
+      {
+        "kind": "negative",
+        "clause": "Press and hold Play for three seconds.",
+        "actual": {
+          "tool": "skip",
+          "params": {}
+        },
+        "expected": {
+          "tool": "skip",
+          "params": {}
+        },
+        "correct": true
+      },
+      {
+        "kind": "negative",
+        "clause": "Hover over Play to read the tooltip.",
+        "actual": {
+          "tool": "skip",
+          "params": {}
+        },
+        "expected": {
+          "tool": "skip",
+          "params": {}
+        },
+        "correct": true
+      },
+      {
+        "kind": "negative",
+        "clause": "Move the pointer just below the Play button.",
+        "actual": {
+          "tool": "skip",
+          "params": {}
+        },
+        "expected": {
+          "tool": "skip",
+          "params": {}
+        },
+        "correct": true
+      },
+      {
+        "kind": "negative",
+        "clause": "Drag the Play button to the top of the toolbar.",
+        "actual": {
+          "tool": "skip",
+          "params": {}
+        },
+        "expected": {
+          "tool": "skip",
+          "params": {}
+        },
+        "correct": true
+      },
+      {
+        "kind": "negative",
+        "clause": "Use Tab to move focus to Play.",
+        "actual": {
+          "tool": "skip",
+          "params": {}
+        },
+        "expected": {
+          "tool": "skip",
+          "params": {}
+        },
+        "correct": true
+      },
+      {
+        "kind": "negative",
+        "clause": "Find the button labeled Play.",
+        "actual": {
+          "tool": "skip",
+          "params": {}
+        },
+        "expected": {
+          "tool": "skip",
+          "params": {}
+        },
+        "correct": true
+      },
+      {
+        "kind": "negative",
+        "clause": "Check whether Play is enabled.",
+        "actual": {
+          "tool": "skip",
+          "params": {}
+        },
+        "expected": {
+          "tool": "skip",
+          "params": {}
+        },
+        "correct": true
+      },
+      {
+        "kind": "negative",
+        "clause": "Is the Play button visible on the main menu?",
+        "actual": {
+          "tool": "skip",
+          "params": {}
+        },
+        "expected": {
+          "tool": "skip",
+          "params": {}
+        },
+        "correct": true
+      },
+      {
+        "kind": "negative",
+        "clause": "Does clicking Play start a timed round?",
+        "actual": {
+          "tool": "skip",
+          "params": {}
+        },
+        "expected": {
+          "tool": "skip",
+          "params": {}
+        },
+        "correct": true
+      },
+      {
+        "kind": "negative",
+        "clause": "Which mouse button do I use on Play?",
+        "actual": {
+          "tool": "skip",
+          "params": {}
+        },
+        "expected": {
+          "tool": "skip",
+          "params": {}
+        },
+        "correct": true
+      },
+      {
+        "kind": "negative",
+        "clause": "Play starts a new game.",
+        "actual": {
+          "tool": "skip",
+          "params": {}
+        },
+        "expected": {
+          "tool": "skip",
+          "params": {}
+        },
+        "correct": true
+      },
+      {
+        "kind": "negative",
+        "clause": "Click the settings gear beside Play.",
+        "actual": {
+          "tool": "skip",
+          "params": {}
+        },
+        "expected": {
+          "tool": "skip",
+          "params": {}
+        },
+        "correct": true
+      },
+      {
+        "kind": "negative",
+        "clause": "Tap Help instead of Play.",
+        "actual": {
+          "tool": "skip",
+          "params": {}
+        },
+        "expected": {
+          "tool": "skip",
+          "params": {}
+        },
+        "correct": true
+      },
+      {
+        "kind": "negative",
+        "clause": "Choose between Play and Tutorial.",
+        "actual": {
+          "tool": "skip",
+          "params": {}
+        },
+        "expected": {
+          "tool": "skip",
+          "params": {}
+        },
+        "correct": true
+      },
+      {
+        "kind": "negative",
+        "clause": "Keep the game on the title screen with Play visible.",
+        "actual": {
+          "tool": "skip",
+          "params": {}
+        },
+        "expected": {
+          "tool": "skip",
+          "params": {}
+        },
+        "correct": true
+      }
+    ],
+    "positive": 19,
+    "negative": 24,
+    "passed": true
+  },
+  "preserved": true,
+  "passed": true
+}

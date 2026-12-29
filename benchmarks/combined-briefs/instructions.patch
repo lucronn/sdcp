@@ -1,0 +1,218 @@
+--- a/agent.py
++++ b/agent.py
+@@ -6555,7 +6555,7 @@
+ def mode_for_pattern(controls):
+     """Bind the requested printed menu label separately from later pad clicks."""
+     words = re.sub(r"""['"“”‘’]""", "", controls)
+-    if re.search(r"\b(?:right|middle|double|disabled|automatic\w*|press|instead|reverse|avoid)\b", words):
++    if re.search(r"\b(?:right(?! order\b)|middle|double|disabled|automatic\w*|press|instead|reverse|avoid)\b", words):
+         return None
+     modes = re.findall(r"\b([a-z]+ mode)\b", words)
+     if len(modes) != 1 or not re.search(r"\b(?:click|tap|select|choose|pick)\w*\b", words):
+@@ -6566,6 +6566,8 @@
+     choose = r"(?:click(?:ing)?|tap(?:ping)?|select(?:ing)?|choos(?:e|ing)|pick(?:ing)?)"
+     if re.search(r"\b" + choose + r"(?: on)? (?:the )?" + mode + r"\b", words):
+         return modes[0]
++    if re.search(r"\bgive (?:the )?" + mode + r" a (?:click|tap)\b", words):
++        return modes[0]
+     if re.search(mode + r"(?: button)?\s*[:,-]?\s*(?:(?:is )?(?:clicked|selected|first\b)|by " + choose + r" it\b)", words):
+         return modes[0]
+     return None
+@@ -6579,7 +6581,7 @@
+     if re.search(r"\b(?:not|never|unless|except|instead|right|middle|secondary|double|alternate|"
+                  r"automatic\w*|disabled|cancel\w*|reload\w*|ctrl|shift|hold space|avoid)\b|n['’]t\b", controls):
+         return None
+-    start = r"\b(?:start(?:s|ing)?|begin(?:s|ning)?|play|launch(?:es)?|get started)\b"
++    start = r"\b(?:start(?:s|ing)?|begin(?:s|ning)?|play|launch(?:es)?|get (?:started|going))\b"
+     if not re.search(start, controls):
+         return None
+     # A named button needs its own full clause and a matching picture. Let
+@@ -6830,7 +6832,7 @@
+ def sliding_keys(controls, goal):
+     rules = controls + ' ' + goal
+     if not (re.search(r'\b(?:tiles?|blocks?|squares?)\b', rules)
+-            and re.search(r'\b(?:same|equal|identical|match(?:ing)?|like|alike|pairs? of equal value)\b', rules)
++            and re.search(r'\b(?:same|equal|equally numbered|identical|match(?:ing)?|like|alike|pairs? of equal value)\b', rules)
+             and re.search(r'\b(?:merg|combin|doubl|join|fus|collaps|unit(?:e|ing)|become|add together|turn into)\w*', rules)
+             and re.search(r'\b(?:numbers?|numbered|numerals?|values?|valued|digits?|doubles?|powers? of two)\b', rules)):
+         return ()
+@@ -7721,7 +7723,7 @@
+         r"\b(?:click|tap)\w*\b", r"\b(?:tiles?|pieces?|blocks?)\b",
+         r"\b(?:empty|open|vacant|free|hole|gap|blank|space)\b",
+         r"\b(?:mov|slid|shift|push)\w*\b",
+-        r"\b(?:between|intervening|in[- ]between|whole (?:row|line|column)|"
++        r"\b(?:between|intervening|in[- ]between|whole (?:row|line|column|stretch of tiles)|"
+         r"entire (?:row|line|column)|all (?:the |of the )?(?:tiles|pieces)|every (?:tile|piece))\b",
+     ))
+ 
+@@ -8328,6 +8330,56 @@
+             return skip
+         self.sent = frame
+         return "press_key", {"key": self.key}
++
++
++CONTROL_CUE = re.compile(
++    r"\b(?:click\w*|tap(?:s|ping)?|press(?:es|ing)?|mouse|buttons?|arrows?|key(?:s|board)?|"
++    r"wasd|space ?bar|left and right)\b|[←→↑↓]|"
++    r"\b(?:space|enter|return) (?:to|starts?|begins?|launches|plays?)\b|"
++    r"\b(?:use|with|hit|hold|push) (?:the )?(?:space|enter|return|[a-z](?=\s+to\b|[,.!?;]|$))\b|"
++    r"\b[a-z](?:\s+and\s+|\s*/\s*)[a-z]\b"
++)
++
++
++def control_sentence(sentence):
++    # A color-qualified target can itself be the objective of "click".
++    if re.search(COLOR_NAME, sentence) and re.search(r"\b(?:targets?|dots?|balloons?|bubbles?)\b", sentence):
++        return False
++    return bool(CONTROL_CUE.search(sentence))
++
++
++@lru_cache(maxsize=32)
++def game_instructions(controls, goal):
++    """Recover whole control clauses without splitting a legend or a key's restrictions."""
++    if not controls and not goal:
++        return controls, goal
++    boundary = r"(?<=[.!?])\s+"
++    parts = re.split(boundary, goal.strip())
++    clauses = re.split(boundary, controls.strip())
++    bindings = [part for part in parts if control_sentence(part)]
++    if bindings:
++        if controls and not any(map(control_sentence, clauses)) and not re.match(
++                r"(?:movement|it|this|that|they|then|once|after|until)\b", controls):
++            return goal, controls
++        rules = [part for part in parts if part not in bindings]
++        if not rules or any(re.search(r"\b(?:never|avoid|ignore|cannot|not|disabled|instead|unless)\b|n['’]t\b",
++                                      part) for part in bindings):
++            return controls, goal
++        # A start gesture can precede or follow the objective. Keep the input
++        # list intact, including non-imperative qualifications like "only once".
++        clauses = bindings + clauses
++        controls = " ".join(clauses).strip()
++        goal = " ".join(rules)
++
++    # A sentence after the last key assignment may explain the winning rule.
++    # Keep it available to control readers too, so a prohibition cannot vanish.
++    last = max((i for i, part in enumerate(clauses) if control_sentence(part)), default=-1)
++    if 0 <= last < len(clauses) - 1:
++        rest = " ".join(clauses[last + 1:])
++        if not goal or re.search(r"\b(?:each|every|score|target|stack|top|larger|smaller|"
++                                 r"opponent|number\w*|finish|rounds?|neighbou?r\w*|flip\w*)\b", rest):
++            goal = (goal + " " + rest).strip()
++    return controls, goal
+ 
+ 
+ class UnfamiliarGame:
+@@ -8606,8 +8658,12 @@
+ 
+     def decide(self, obs):
+         now = obs.elapsed_s
+-        controls = str(obs.info.get('controls', '')).lower()
+-        goal = str(obs.info.get('description', '')).lower()
++        original = str(obs.info.get('controls', '')).lower(), str(obs.info.get('description', '')).lower()
++        controls, goal = game_instructions(*original)
++        if (controls, goal) != original:
++            from copy import copy
++            obs = copy(obs)
++            obs.info = dict(obs.info, controls=controls, description=goal)
+         if (controls, goal) != self.brief:
+             self.configure(controls, goal)
+             self.title = self.attempt = None
+@@ -8683,6 +8739,11 @@
+                 if opening is not None:
+                     return opening
+             return self.paddle.decide(obs, game_thumbnail, component_boxes)
++        # Recovered keys alone must not trigger an exploratory move or start.
++        if controls != original[0] and (self.keys or self.opening) and not any((
++                self.pointer_start, self.puzzle, self.runner, self.ordered, self.flood,
++                self.group_game, self.toggles, self.sliding, self.path)):
++            return 'skip', {}
+         if ((self.pointer_start or not self.opening) and not self.keys and not self.puzzle
+                 and not self.runner and not self.ordered and not self.flood and not self.group_game and not self.toggles):
+             from targeting import target_action
+--- a/disc_board.py
++++ b/disc_board.py
+@@ -27,7 +27,7 @@
+     if not (re.search(r'\b(?:click|clicking|tap|tapping)\b', controls)
+             and re.search(r'\b(?:square|cell)s?\b', controls)
+             and re.search(r'\bdis[ck]s?\b', brief)
+-            and re.search(r'\b(?:bracket|surround|enclos|outflank|sandwich|flank|trap|between|bound|pinn|bookend|either end|both ends|in a straight line)\w*', goal)
++            and re.search(r'\b(?:bracket|surround|enclos|outflank|sandwich|flank|trap|between|bound|pinn|bookend|either end|each end|both ends|in a straight line)\w*', goal)
+             and re.search(r'\b(?:flip|captur|turn|convert|chang|switch|becom|revers|claim|yours|take over)\w*', goal)
+             and re.search(r'\b(?:most|more|outnumber\w*|majority|greater|larger|higher|exceed\w*)\b', goal)):
+         return None
+--- a/growing_trail.py
++++ b/growing_trail.py
+@@ -46,7 +46,8 @@
+             keys = ()
+     wraps = bool(re.search(
+         r"\b(?:wrap(?:s|ping)?|(?:other|opposite|far) (?:side|edge|end|border|boundary|wall)|"
+-        r"edges? (?:are )?(?:linked|connected))\b", rules
++        r"edges? (?:are )?(?:linked|connected)|edge (?:directly )?across from|"
++        r"edge leads? (?:through )?to (?:the )?one opposite)\b", rules
+     ))
+     if re.search(
+         r"\b(?:no|not|never|cannot|can't|doesn't)\s+wrap|\bwrapping is disabled|"
+--- a/odd_color.py
++++ b/odd_color.py
+@@ -8,6 +8,11 @@
+ 
+ 
+ def shade_task(controls, goal):
++    # A statement about the majority describes the background, provided
++    # the instruction explicitly asks for its one exception.
++    if re.search(r"\b(?:find|choose|select|click|pick) (?:the )?(?:odd|different|unique)\b", goal):
++        goal = re.sub(r"(\ball (?:but|except) one\b[^.!?;]*?\b(?:share|have|are) the )same (?=shade|colou?r|hue)",
++                      r"\1", goal)
+     if "click" not in controls or re.search(
+         r"\b(?:pairs?|two|both|all matching|(?:avoid|ignore|skip) (?:the )?(?:odd|different|unique)|"
+         r"same (?:colou?r|shade|hue)|different (?:symbol|shape|number))\b", goal
+@@ -16,7 +21,7 @@
+     return all(re.search(pattern, goal) for pattern in (
+         r"\b(?:colou?rs?|colou?red|shade[ds]?|hue|tint|tone|shading|lighter|darker|brightness)\b",
+         r"\b(?:different\w*|differs?|distinct\w*|odd|mismatch\w*|unique|unlike|outlier|"
+-        r"stands? out|doesn['’]t match|does not match|off|deviates?|varies|except|departs?|contrast\w*|lighter|darker)\b",
++        r"stands? out|(?:doesn['’]t|does not) (?:quite )?match|off|deviates?|varies|except|departs?|contrast\w*|lighter|darker)\b",
+         r"\b(?:piece|tile|circle|square|cell|block|grid|box|patch)s?\b",
+         r"\b(?:one|single|sole|odd|only|unique|outlier|lone|which|stands? out|doesn['’]t match|does not match)\b",
+     ))
+--- a/paddle.py
++++ b/paddle.py
+@@ -497,6 +497,8 @@
+     if re.search(r"\b(?:not|never|opponent|automatic\w*|instead|speed|volume|unless|disabled)\b|n['’]t\b", words):
+         return {}
+     sides = list(re.finditer(r"\b(?:left|right)\b", words))
++    if len(sides) == 4 and "paddle" in words:
++        return bindings_by_motion(words)
+     if len(sides) != 2 or sides[0][0] == sides[1][0] or "paddle" not in words:
+         return {}
+     # A conjunction can separate the two players or two keys for one player.
+@@ -512,6 +514,29 @@
+         return {}
+     first, second = pairs.pop()
+     return {sides[0][0]: first, sides[1][0]: second}
++
++
++def bindings_by_motion(words):
++    """Read a pair of assignments per direction, with both paddles on each line."""
++    rows = {}
++    for clause in re.split(r"[.!?;\n]+", words):
++        if not clause.strip():
++            continue
++        motion = re.fullmatch(r"\s*(?:to )?(?:move |go )?(up|down)[,: ]+(?:press |use )?(.+)", clause)
++        if not motion or motion[1] in rows:
++            return {}
++        keys = {}
++        for entry in re.split(r"\s+(?:or|and)\s+", motion[2]):
++            binding = re.fullmatch(r"(?:the )?([a-z]|up arrow|down arrow) for (?:the )?(left|right)(?: paddle)?", entry)
++            if not binding or binding[2] in keys:
++                return {}
++            keys[binding[2]] = {"up arrow": "ArrowUp", "down arrow": "ArrowDown"}.get(binding[1], binding[1])
++        if set(keys) != {"left", "right"}:
++            return {}
++        rows[motion[1]] = keys
++    if set(rows) != {"up", "down"} or len({key for row in rows.values() for key in row.values()}) != 4:
++        return {}
++    return {side: (rows["up"][side], rows["down"][side]) for side in ("left", "right")}
+ 
+ 
+ @dataclass(frozen=True)
