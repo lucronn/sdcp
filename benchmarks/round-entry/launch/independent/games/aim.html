@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Beacon Drift</title>
+<style>
+  body { margin: 0; background: #071828 }
+  canvas { display: block; cursor: crosshair }
+</style>
+<canvas width="640" height="400"></canvas>
+<script>
+const canvas = document.querySelector("canvas");
+const ctx = canvas.getContext("2d");
+let startedAt = null;
+let elapsed = 0;
+let hits = 0;
+let lockedUntil = 0;
+let shot = null;
+
+const beacons = [
+  {x: 164, y: 115, speed: 40, red: true},
+  {x: 464, y: 115, speed: 40, red: false},
+  {x: 220, y: 215, speed: -56, red: false},
+  {x: 520, y: 215, speed: -56, red: true},
+  {x: 40, y: 315, speed: 72, red: true},
+  {x: 340, y: 315, speed: 72, red: false}
+];
+
+function circle(x, y, radius, fill, stroke, width = 1) {
+  ctx.beginPath();
+  ctx.arc(x, y, radius, 0, Math.PI * 2);
+  if (fill) {
+    ctx.fillStyle = fill;
+    ctx.fill();
+  }
+  if (stroke) {
+    ctx.strokeStyle = stroke;
+    ctx.lineWidth = width;
+    ctx.stroke();
+  }
+}
+
+function label(message, x, y, size, color, weight = 600) {
+  ctx.fillStyle = color;
+  ctx.font = weight + " " + size + "px sans-serif";
+  ctx.textAlign = "center";
+  ctx.fillText(message, x, y);
+}
+
+const sky = ctx.createLinearGradient(0, 32, 0, 400);
+sky.addColorStop(0, "#0b2040");
+sky.addColorStop(0.6, "#146283");
+sky.addColorStop(1, "#43bcbb");
+
+function sea() {
+  ctx.fillStyle = sky;
+  ctx.fillRect(0, 32, 640, 368);
+  for (let i = 0; i < 55; i++) {
+    circle((i * 173) % 640, 44 + (i * i * 7) % 217, 0.6 + (i % 4) * 0.25, "#bceffd80");
+  }
+  circle(542, 111, 44, "#97e8fc16");
+  circle(542, 111, 36, "#a7ebff27");
+  circle(542, 111, 29, "#c5f3f5");
+  for (let layer = 0; layer < 5; layer++) {
+    ctx.beginPath();
+    ctx.moveTo(0, 400);
+    for (let x = 0; x <= 640; x += 4) {
+      const wave = Math.sin(x / 37 + layer * 4 + elapsed * 0.4) * 7
+        + Math.sin(x / 15 - layer - elapsed * 0.5) * 3;
+      ctx.lineTo(x, 266 + 27 * layer + wave);
+    }
+    ctx.lineTo(640, 400);
+    ctx.fillStyle = ["#288da0", "#19728c", "#165473", "#113b5b", "#08253d"][layer];
+    ctx.fill();
+  }
+}
+
+function opening() {
+  label("N I G H T   S H I F T", 320, 78, 13, "#8debdf");
+  label("Beacon Drift", 320, 137, 52, "#f0fcff", 800);
+  circle(320, 215, 50, "#082137", "#8debdf", 3);
+  ctx.beginPath();
+  ctx.moveTo(304, 187);
+  ctx.lineTo(350, 215);
+  ctx.lineTo(304, 243);
+  ctx.closePath();
+  ctx.fillStyle = "#ffffff";
+  ctx.fill();
+  label("Click to play", 320, 300, 21, "#ffffff");
+  label("Hit the red beacons. Let green pass.", 320, 350, 16, "#cdf5ff");
+}
+
+function position(target) {
+  const phase = (target.x + target.speed * elapsed + 32) % 704;
+  return {
+    x: (phase + 704) % 704 - 32,
+    y: target.y + 5 * Math.sin(elapsed * 2 + target.x)
+  };
+}
+
+function drawBeacon(target) {
+  const {x, y} = position(target);
+  const color = target.red ? "#ff343e" : "#19df7b";
+  circle(x, y, 31, "#03152d55");
+  circle(x, y, 27, color, "#081e35", 3);
+  circle(x, y, 19, null, "#ffffffae", 2);
+  circle(x, y, 7, "#ffffffcd");
+}
+
+function play() {
+  const locked = elapsed < lockedUntil;
+  label(locked ? "Green hit  /  cooling down" : "BEACONS   " + hits, 320, 63, 16, "#dcf7fa");
+  for (const target of beacons) {
+    if (elapsed >= (target.hiddenUntil || 0)) drawBeacon(target);
+  }
+  if (shot && elapsed - shot.time < 0.35) {
+    circle(shot.x, shot.y, 12 + (elapsed - shot.time) * 75, null, "#fff", 2);
+    if (shot.hit) label("+1", shot.x, shot.y + 5, 16, "#fff");
+  }
+}
+
+canvas.addEventListener("click", event => {
+  if (event.button !== 0) return;
+  const x = event.offsetX;
+  const y = event.offsetY;
+  if (startedAt === null) {
+    if (x >= 304 && x <= 350 && Math.abs(y - 215) <= (350 - x) * 28 / 46) {
+      startedAt = performance.now();
+    }
+    return;
+  }
+  if (elapsed < lockedUntil || y < 32) return;
+  shot = {x, y, time: elapsed, hit: false};
+  for (const target of beacons) {
+    if (elapsed < target.hiddenUntil) continue;
+    const center = position(target);
+    if (Math.hypot(x - center.x, y - center.y) > 27) continue;
+    if (target.red) {
+      hits++;
+      shot.hit = true;
+      target.hiddenUntil = elapsed + 0.55;
+    } else {
+      lockedUntil = elapsed + 0.8;
+    }
+    break;
+  }
+});
+
+function draw(time) {
+  if (startedAt !== null) elapsed = Math.max(0, time - startedAt) / 1000;
+  sea();
+  if (startedAt === null) opening();
+  else play();
+  ctx.fillStyle = "#071828";
+  ctx.fillRect(0, 0, 640, 32);
+  ctx.fillStyle = startedAt === null ? "#454545" : "#fafafa";
+  ctx.fillRect(16, 8, 16, 16);
+  for (let i = 0; i < 8; i++) {
+    ctx.fillStyle = hits > i ? "#fafafa" : "#454545";
+    ctx.fillRect(200 + i * 32, 8, 16, 16);
+  }
+  requestAnimationFrame(draw);
+}
+draw(0);
+</script>
+</html>

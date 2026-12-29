@@ -1,0 +1,232 @@
+--- a/agent.py
++++ b/agent.py
+@@ -6630,5 +6630,6 @@
+ def automatic_runner(text):
+     return re.search(r'\b(?:auto[- ]?runn?(?:er|ing)?|endless runner|'
+-                     r'(?:run\w*|mov\w*|scroll\w*|advances?)(?: forward)? (?:automatically|on (?:its|their|your) own)|'
++                     r'(?:run\w*|mov\w*|scroll\w*|advances?)(?: forward)? (?:automatically|on (?:its|their|your) own|by (?:itself|themselves))|'
++                     r'running is automatic|(?:game|runner) (?:handles|takes care of) the (?:running|pace)|'
+                      r'forward (?:movement|motion|travel) is automatic|'
+                      r'automatically (?:runs?|moves?|scrolls?|advances?))\b', text)
+@@ -6685,4 +6686,16 @@
+     rows = contrast.point(threshold(45)).resize((1, h), Image.Resampling.BOX).tobytes()
+     edges = [y for y in range(h // 2, h * 9 // 10) if rows[y] >= 190]
++    # A narrow track stripe can sit beneath a fence. Its scrolling posts
++    # touch the ground too, but are much thinner than the foreground bodies.
++    if len(edges) == 2 and edges[1] - edges[0] < h * .04:
++        floor = edges[0]
++        top, parts = runner_lane(image, floor, round(h * .26))
++        feet = [(l, top + t, r, top + b) for l, t, r, b in parts
++                if floor - (top + b) <= 3 and b - t >= h * .04]
++        posts = [t for l, t, r, b in feet if r - l <= (b - t) / 4]
++        if len(posts) >= 3 and max(posts) - min(posts) <= 3:
++            figures = [(l, t, r, b) for l, t, r, b in feet
++                       if w * .02 <= r - l <= w * .17 and r - l > (b - t) / 4]
++            return floor, figures, True
+     # A lone horizon can precede the tightly spaced edges of the track.
+     # Examine only the top seam of each band, never a stripe within it.
+@@ -6926,8 +6939,8 @@
+             if crossing > .75 and aw > w * .10:
+                 lead = max(lead, grid / fps)
+-            # A tall obstacle spanning two decision intervals needs room
+-            # for ascent before its leading edge reaches the runner.
+-            elif lower_track and crossing * fps > 2 * grid and obstacle_height >= ah * 2 / 3:
+-                lead = max(lead, min(.27, .50 - crossing / 2))
++            # For a long crossing with at least half a body to clear, leave
++            # one body width for ascent before the leading edges overlap.
++            elif lower_track and crossing * fps > 2 * grid and obstacle_height >= ah / 2:
++                lead = max(lead, min(.35, aw / self.speed))
+         wait = round((contact - lead) * fps) - grid
+         # The first long crossing may obscure the runner before we have landing history.
+@@ -8354,6 +8367,6 @@
+     detail = rf"(?:(?:{MOTION}|{SHAPE}) ){{0,2}}"
+     obj = rf"(?:(?:a|each|every|all|the|as many) )?{detail}{COLOR_NAME} {detail}([a-z]+)"
+-    travel = (rf"(?P<path>(?:(?:as|while) (?:it|they) |that )?{TRAVEL}|"
+-              rf"{MOTION}(?: (?:across|through|over|along|around|above|in) the (?P<scene>[a-z]+))?)")
++    travel = (rf"(?P<path>(?:(?:as|while) (?:it|they) |that )?(?:{TRAVEL}|pass(?:es)?)(?: by| past)?|"
++              rf"{MOTION}(?: by| past| (?:across|through|over|along|around|above|in) the (?P<scene>[a-z]+))?)")
+     subject = rf"{obj}(?: {travel})?"
+     group = re.fullmatch(
+@@ -8602,5 +8615,5 @@
+     clause = re.sub(rf",? and {event}$", " to start", clause)
+     key = rf"(?:the )?{ROUND_KEY}(?: key)?"
+-    nominal = r"(?:a (?:single )?|one )(?:tap|press) (?:on|of)"
++    nominal = r"(?:a (?:single )?|one |(?:the|your) first )(?:tap|press) (?:on|of)"
+     clause = re.sub(rf"\b{nominal} (?={key}\b)", "", clause)
+     clause = re.sub(rf"\b(?:an?|one) ({ROUND_KEY})(?: key)? (?:press|tap)\b", r"\1", clause)
+@@ -8615,4 +8628,6 @@
+     defaults = r"(?:the )?(?:(?:current )?defaults|presets|(?:current|default|standard|preset) (?:settings|options|setup|choices))"
+     setup = rf"(?:{defaults}(?: (?:left )?in place| unchanged| as (?:they are|is|shown))?|(?:the )?(?:settings|options|choices) (?:as (?:they are|shown)|(?:left )?at their defaults))"
++    clause = re.sub(rf"\bto (?:keep|accept|confirm|use) {defaults} and (?=(?:start|begin|play|launch)\b)",
++                    "to ", clause)
+     clause = re.sub(rf"^(?:(?:leave|keep|use) {setup},? (?:and |then )|with {setup}, )", "", clause)
+     clause = re.sub(rf" (?:(?:with|using|and keep) {setup}|against (?:the )?(?:computer|cpu))$", "", clause)
+@@ -8633,4 +8648,14 @@
+     clause = re.sub(r"\bset off\b", "start", clause)
+     clause = re.sub(rf"\b(starts?|begins?|launch(?:es)?) {ROUND_EVENT}\b", r"\1 the game", clause)
++    # A press followed by its own release is one tap. Keep the complete
++    # purpose and any conditions for round_binding, then require a visible key.
++    if "release" in clause:
++        key = r"(?:the )?(?:space ?bar|space|enter|return)(?: key)?"
++        join = r" (?:and|then) "
++        tap = re.sub(rf"\bpress(?:{join}release ({key})| ({key}){join}release (?:it|the key))\b",
++                     lambda m: "tap " + (m[1] or m[2]), clause)
++        if tap != clause:
++            value, _ = round_binding(tap)
++            return (("press_key", value), True) if value else None
+     if re.fullmatch(rf"(?:the )?{ROUND_KEY}(?: key)? (?:starts|begins|launches)", clause):
+         clause += " the game"
+@@ -8642,5 +8667,6 @@
+     symbol = button != clause
+     if symbol:
+-        button = re.sub(r"\bset the targets (?:moving|in motion)$", "start", button)
++        button = re.sub(r"\b(?:get|set) the targets (?:moving|in motion)(?=,|$)", "start", button)
++        button = re.sub(r"\b(?:begin|start|launch) the chase(?=,|$)", "start", button)
+         button = re.sub(rf"\bopen the {PLAY_AREA}\b", "start", button)
+         if "play" not in clause and not re.search(ENTRY_EVENT, button):
+@@ -8664,4 +8690,40 @@
+
+
++def launch_conditions(field, columns):
++    """Exclude a wait only when the preceding move or an explicit turn binds it."""
++    if "wait " not in field:
++        return field
++    opponent = r"(?:(?:the|your) )?(?:computer|opponent|cpu)"
++    piece = rf"(?:(?:{COLOR_NAME}|black|white|gold) )?(?:dis[ck]|piece|checker|token)"
++    response = (rf"{opponent}(?: to (?:move|play|reply|respond|take its turn)"
++                rf"|['’]s (?:(?:reply|response|move|turn)|{piece} to (?:land|settle)))")
++    next_move = r"before (?:your (?:next|second) (?:move|turn|drop)|(?:clicking|playing|moving) again)"
++    wait = rf"wait for {response}(?: {next_move})?"
++    # Match the complete instruction. Preserve any trailing condition, and keep
++    # the original wording in the brief used by the board controller.
++    placement = rf"\b(?:drop|place|put)\b[^.;!?,]*\b{piece}\b[^.;!?,]*"
++    field = re.sub(rf"({placement}),? (?:and )?then {wait}(?=[.!;]|$)", r"\1", field)
++    if not columns:
++        return field
++    field = re.sub(rf"({placement})[.!;] (?:then )?{wait}(?=[.!;]|$)",
++                   r"\1", field)
++    return re.sub(rf"(^|[.!;] )wait for {response} {next_move}(?=[.!;]|$)", r"\1", field)
++
++
++def launch_and_goal(clause):
++    """Split coordinated objectives without discarding an input or prerequisite."""
++    command, conjunction, goal = clause.partition(" and ")
++    if not conjunction or not re.match(r"(?:try (?:to|for)|see how far|aim to|go for) ", goal):
++        return clause, ""
++    if not re.search(r"\b(?:distance|far|ground|score|record|best)\b", goal):
++        return clause, ""
++    if re.search(r"\b(?:after|before|once|when|while|if|unless|only|until|except|without pressing|"
++                 r"wait|signal|ready|first|never|not|instead|start|begin|launch|play)\b|n['’]t\b", goal):
++        return clause, ""
++    if control_sentence(goal):
++        return clause, ""
++    return command, goal
++
++
+ @lru_cache(maxsize=64)
+ def entry_brief(controls, goal):
+@@ -8671,10 +8733,11 @@
+     if not re.search(rf"{ENTRY_EVENT}|{PLAY_SYMBOL}|\b(?:play|first)\b", text):
+         return ordinary
+-    motion = r"\b(?:jump\w*|hop\w*|leap\w*|hurdles?|(?:send|lift)s? you over)\b"
++    motion = r"\b(?:jump\w*|hop\w*|leap\w*|hurdles?|(?:send|lift)s? you over|(?:each|every) obstacle)\b"
+     runner = re.search(motion, text) and (automatic_runner(text) or (
+         re.search(r"\b(?:runner|runs?|running|race|sprint)\b", text) and not direction_keys(controls)))
+     flips = (re.search(r"\b(?:black|white) pieces?\b", text)
+              and re.search(r"\b(?:sandwich|flip|bracket)\w*\b", text))
+-    board = (flips or column_rules(controls, goal)
++    columns = column_rules(controls, goal)
++    board = (flips or columns
+              or re.search(r"\b(?:mines?|minefield|dis[ck]s?|connect four|four in a row)\b", text)
+              and re.search(r"\b(?:board|column|flip|square|tiles?|cells?|slots?|in a row|bracket|diagonal|vacant|trap)\w*\b", text))
+@@ -8694,5 +8757,6 @@
+                    r"(?:starts?|begins?|launch(?:es)?) (?:only |once |after |if |unless |on (?:green|red|a signal))|"
+                    r"(?:start|begin|launch) when |(?:starting|launching) (?:requires|depends on) )")
+-    if re.search(restriction, text):
++    if re.search(restriction, text) or re.search(
++            r"(?:^|[.!?;\n])\s*(?:only (?:if|once|when|after)|unless|provided that)\b", text):
+         return None
+
+@@ -8720,4 +8784,7 @@
+             if board:
+                 clause = re.sub(r",? and (?:then )?(?=(?:click|tap) (?:the |a |any )?column\b)", ", then ", clause)
++            # Keep the release of a launch key with its press.
++            if ", then release " in clause and re.search(ENTRY_EVENT, clause):
++                clause = re.sub(rf"\b(press(?: (?:the )?{ROUND_KEY}(?: key)?)?), then release ", r"\1 then release ", clause)
+             first, _, follow = clause.partition(", then ")
+             # A continuing drag or the opponent's next turn concerns gameplay.
+@@ -8725,4 +8792,11 @@
+                 first = first.removeprefix("to play, ")
+             if runner:
++                if not follow:
++                    first, follow = launch_and_goal(first)
++                # A stated initial key press can double as the later jump key.
++                first = re.sub(r"^((?:the|your) first (?:tap|press) of space) gets you moving$",
++                               r"\1 starts the run", first)
++                first = re.sub(r"^((?:press|hit|tap|use) space to (?:begin|start)(?: the run)?) and let go$",
++                               r"\1", first)
+                 first = re.sub(r" and doubles as (?:the|your) (jump|hop|leap) key$", r" and \1", first)
+                 running = re.fullmatch(r"(.+?) and ((?:you|your \w+) will (?:keep )?(?:run|running) .+)", first)
+@@ -8752,12 +8826,7 @@
+         return None if later_round else ordinary
+     if re.search(r"\b(?:wait (?:for|until)|(?:never|do not|don['’]t) (?:press|tap|hit|click|use) "
+-                 r"(?:the )?(?:space|enter|return|start|play))\b", goal):
+-        return None
+-    # Waiting after a placement remains part of the gameplay instructions.
+-    reply = rf"(?: to play|['’]s (?:(?:{COLOR_NAME}|black|white|gold) )?dis[ck] to (?:land|settle))"
+-    restrictions = re.sub(
+-        r"(\b(?:drop|place)\b[^.]*\bdis[ck]\b[^.,;!?]*), then wait for "
+-        rf"(?:the )?(?:computer|opponent){reply}(?=\.|$)",
+-        r"\1", controls)
++                 r"(?:the )?(?:space|enter|return|start|play))\b", launch_conditions(goal, columns)):
++        return None
++    restrictions = launch_conditions(controls, columns)
+     if len(found) != 1 or re.search(
+             r"\b(?:never|do not|don't|only if|unless|except|instead|disabled|wait for|wait until|"
+@@ -8780,7 +8849,21 @@
+         if not re.search(r"\b(?:enter|return|shift|arrow\w*|control|[b-z0-9])\b", play):
+             play = re.sub(r"\b(?:the same|that|this) key to (jump|hop|leap)\b", r"space to \1", play)
++            play = re.sub(r"\bspace (?:press|tap) to (jump|hop|leap)\b", r"space to \1", play)
++            play = re.sub(r"\b(?:press|tap) it again (?:each time you need )?to (jump|hop|leap)\b",
++                          r"tap space to \1", play)
++            play = re.sub(r"\bfor (?:each|every) (?:obstacle|hurdle), (?:press and release|tap|press) "
++                          r"space again to clear it\b", "tap space to jump", play)
+     if (mouse or moving_click) and not board and not runner:
++        # A unique Play symbol can launch a moving-target round even when
++        # the later shot cannot be resolved. Keep any start veto in force.
++        symbol = tool == "click" and value is None and re.search(PLAY_SYMBOL, text)
++        if symbol and re.search(
++                rf"{ENTRY_EVENT}(?! {MOTION}\b)|\b(?:if|unless|until|wait|signal|locked|disabled|forbidden|"
++                r"unavailable|closed|paused|restricted|automatically|only (?:when|after)|"
++                r"press|enter|space ?bar|ready|bell|buzzer|countdown|play (?:only|is|after)|"
++                r"(?:never|not|don['’]t) [^.]*\b(?:play|triangle|button))\b", play + ". " + objective):
++            return None
+         resolved = pointer_phrases(play, objective)
+-        if not mouse and resolved == (play, objective):
++        if not mouse and not symbol and resolved == (play, objective):
+             return ordinary
+         play, objective = resolved
+@@ -9001,4 +9084,9 @@
+                 if score < .43 and abs(space_score - enter_score) > .12:
+                     if ("Space" if space_score < enter_score else "Enter") != key:
++                        # Check the leading verb before a weak Enter-shaped
++                        # silhouette can veto a separately recognized key.
++                        if (enter_score < space_score
++                                and label_error(readings, label_shapes("press")[1]) + .08 < score):
++                            continue
+                         choices.append((l, t, r, b))
+                     continue
+@@ -9097,5 +9185,5 @@
+                     if tool == "press_key":
+                         prompts = key_prompt(obs.image, value, positions=self.shared_jump or columns)
+-                        if columns and prompts is False:
++                        if (self.shared_jump or columns) and prompts is False:
+                             return skip
+                         if prompts and prompts != self.legend:
+@@ -10081,4 +10169,6 @@
+             return self.sliding.decide(image, now, obs)
+         if self.runner:
++            if not entry_frames(obs):
++                return 'skip', {}
+             return self.runner.decide(image, obs)
+         if self.puzzle:

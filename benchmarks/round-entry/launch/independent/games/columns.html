@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Saffron Four</title>
+<style>
+  body { margin: 0; background: #f7e6c4 }
+  canvas { display: block; cursor: pointer }
+</style>
+<canvas width="640" height="400"></canvas>
+<script>
+const canvas = document.querySelector("canvas");
+const ctx = canvas.getContext("2d");
+const ink = "#38283b";
+const paper = "#fff3d9";
+const colors = [paper, "#f49b20", "#8c3364"];
+const pitch = 52;
+const left = 138;
+const topEdge = 69;
+let playing = false;
+let placed = 0;
+let falling = null;
+let replyAt = null;
+let nextRound = null;
+let status = "Your turn";
+const board = Array.from({length: 7}, () => []);
+
+function four(column, player) {
+  const row = board[column].length;
+  for (const [dx, dy] of [[1,0],[0,1],[1,1],[1,-1]]) {
+    let length = 1;
+    for (const step of [-1,1]) {
+      let x = column + dx * step;
+      let y = row + dy * step;
+      while (board[x]?.[y] === player) {
+        length++;
+        x += dx * step;
+        y += dy * step;
+      }
+    }
+    if (length >= 4) return true;
+  }
+  return false;
+}
+
+function drop(column, player, now) {
+  falling = {column, player, start: now};
+}
+
+function update(now) {
+  if (nextRound !== null && now >= nextRound) {
+    for (const column of board) column.length = 0;
+    nextRound = null;
+    status = "Your turn";
+  }
+  if (replyAt !== null && now >= replyAt) {
+    const open = [3,2,4,1,5,0,6].filter(x => board[x].length < 6);
+    const choice = open.find(x => four(x, 2)) ?? open.find(x => four(x, 1)) ?? open[0];
+    drop(choice, 2, now);
+    replyAt = null;
+  }
+  if (!falling || now - falling.start < 260) return;
+  const {column, player} = falling;
+  falling = null;
+  const won = four(column, player);
+  board[column].push(player);
+  if (player === 1) placed++;
+  if (won || board.every(stack => stack.length === 6)) {
+    status = won ? (player === 1 ? "You win!" : "Computer wins") : "Draw";
+    nextRound = now + 2200;
+  } else if (player === 1) {
+    status = "Computer's turn";
+    replyAt = now + 500;
+  } else {
+    status = "Your turn";
+  }
+}
+
+document.addEventListener("keydown", event => {
+  if (!playing && !event.repeat && event.key === "Enter") playing = true;
+});
+canvas.addEventListener("click", event => {
+  if (!playing || event.button !== 0 || falling || replyAt !== null || nextRound !== null) return;
+  if (event.offsetY < topEdge || event.offsetY >= topEdge + pitch * 6) return;
+  const column = Math.floor((event.offsetX - left) / pitch);
+  if (board[column]?.length < 6) drop(column, 1, performance.now());
+});
+
+function disc(x, y, radius, color) {
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.arc(x, y, radius, 0, Math.PI * 2);
+  ctx.fill();
+}
+
+function label(words, x, y, font, color = ink) {
+  ctx.fillStyle = color;
+  ctx.font = font;
+  ctx.textAlign = "center";
+  ctx.fillText(words, x, y);
+}
+
+function panel(x, y, w, h, color) {
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.roundRect(x, y, w, h, 13);
+  ctx.fill();
+}
+
+function landscape() {
+  ctx.fillStyle = "#f7e6c4";
+  ctx.fillRect(0, 32, 640, 368);
+  disc(533, 121, 70, "#f7b444");
+  for (let n = 0; n < 5; n++) {
+    ctx.beginPath();
+    ctx.moveTo(0, 400);
+    for (let x = 0; x <= 640; x += 4) {
+      ctx.lineTo(x, 212 + n * 38 + Math.sin(x / 93 + n * 1.3) * 34);
+    }
+    ctx.lineTo(640, 400);
+    ctx.fillStyle = ["#f2bd80","#e48955","#c24f47","#843950",ink][n];
+    ctx.fill();
+  }
+}
+
+function opening() {
+  panel(115, 70, 410, 287, ink);
+  panel(115, 64, 410, 287, paper);
+  for (let i = 0; i < 4; i++) disc(278 + i * 28, 101, 10, colors[1]);
+  label("Saffron Four", 320, 166, "bold 53px serif");
+  label("Four in a line wins", 320, 202, "18px sans-serif");
+  label("Default   /   You first vs computer", 320, 240, "bold 15px sans-serif");
+  panel(214, 264, 212, 58, ink);
+  label("Enter to play", 320, 301, "bold 23px sans-serif", paper);
+}
+
+function match(now) {
+  label(status, 320, 56, "bold 19px sans-serif");
+  panel(left - 6, topEdge - 6, pitch * 7 + 12, pitch * 6 + 12, ink);
+  for (const [player, x, name] of [[1,65,"You"],[2,575,"Computer"]]) {
+    disc(x, 116, 23, ink);
+    disc(x, 116, 20, colors[player]);
+    label(name, x, 166, "bold 16px sans-serif");
+  }
+  for (let column = 0; column < 7; column++) {
+    const x = left + pitch * column + 26;
+    for (let row = 5; row >= 0; row--) {
+      const y = topEdge + pitch * (5 - row) + 26;
+      const owner = board[column][row] || 0;
+      disc(x, y, 21, colors[owner]);
+      if (falling?.column === column && board[column].length === row) {
+        const progress = Math.max(0, (now - falling.start) / 260);
+        disc(x, 87 + (y - 87) * progress ** 2, 21, colors[falling.player]);
+      }
+    }
+  }
+}
+
+function draw(now) {
+  landscape();
+  if (playing) {
+    update(now);
+    match(now);
+  } else opening();
+  ctx.fillStyle = ink;
+  ctx.fillRect(0, 0, 640, 32);
+  ctx.fillStyle = playing ? "#fafafa" : "#454545";
+  ctx.fillRect(16, 8, 16, 16);
+  for (let i = 0; i < 8; i++) {
+    ctx.fillStyle = placed > i ? "#fafafa" : "#454545";
+    ctx.fillRect(200 + i * 32, 8, 16, 16);
+  }
+  requestAnimationFrame(draw);
+}
+draw(0);
+</script>
+</html>

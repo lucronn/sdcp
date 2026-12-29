@@ -1,0 +1,139 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Sonar Shelf</title>
+<style>body{margin:0;background:#07192a}canvas{display:block}</style>
+<canvas width="640" height="400"></canvas>
+<script>
+'use strict';
+const canvas = document.querySelector('canvas');
+const ctx = canvas.getContext('2d');
+const light = '#c5f7ff', aqua = '#43f4cd', ink = '#07192a';
+const mines = new Set([11, 15, 19, 23, 27, 30, 42, 46, 54, 59, 61, 67, 73]);
+const open = new Set();
+let started = false, released = false, score = 0, now = 0, resetAt = 0;
+let result = '';
+const safe = 80 - mines.size;
+
+function adjacent(i) {
+  const cells = [];
+  const x = i % 10, y = Math.floor(i / 10);
+  for (let row = Math.max(0, y - 1); row <= Math.min(7, y + 1); row++) {
+    for (let col = Math.max(0, x - 1); col <= Math.min(9, x + 1); col++) {
+      const cell = row * 10 + col;
+      if (cell !== i) cells.push(cell);
+    }
+  }
+  return cells;
+}
+const neighbors = Array.from({length: 80}, (_, i) => adjacent(i));
+const counts = neighbors.map(cells => cells.filter(i => mines.has(i)).length);
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && !e.repeat) {
+    e.preventDefault();
+    started = true;
+  }
+});
+document.addEventListener('keyup', e => {
+  if (started && e.key === 'Enter') released = true;
+});
+canvas.addEventListener('click', e => {
+  if (!released || result || e.button !== 0) return;
+  const x = Math.floor((e.offsetX - 214) / 40);
+  const y = Math.floor((e.offsetY - 56) / 40);
+  if (x < 0 || x >= 10 || y < 0 || y >= 8) return;
+  const cell = y * 10 + x;
+  if (open.has(cell)) return;
+  if (mines.has(cell)) {
+    result = 'Mine hit';
+  } else {
+    score++;
+    const toOpen = [cell];
+    while (toOpen.length) {
+      const i = toOpen.pop();
+      if (open.has(i)) continue;
+      open.add(i);
+      if (counts[i] === 0) toOpen.push(...neighbors[i]);
+    }
+    if (open.size === safe) result = 'All clear';
+  }
+  if (result) resetAt = now + 2000;
+});
+
+function rect(x, y, w, h, color) {
+  ctx.fillStyle = color;
+  ctx.fillRect(x, y, w, h);
+}
+function text(str, x, y, size, color = light) {
+  ctx.font = 'bold ' + size + 'px sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillStyle = color;
+  ctx.fillText(str, x, y);
+}
+function sonar() {
+  ctx.save();
+  ctx.translate(106, 157);
+  ctx.strokeStyle = '#26707b';
+  for (const radius of [17, 34, 51]) {
+    ctx.beginPath();
+    ctx.arc(0, 0, radius, 0, 2 * Math.PI);
+    ctx.stroke();
+  }
+  rect(-56, 0, 112, 1, '#26707b');
+  rect(0, -56, 1, 112, '#26707b');
+  ctx.rotate(started ? now / 660 : -0.6);
+  ctx.beginPath();
+  ctx.moveTo(0, 0);
+  ctx.arc(0, 0, 51, -0.73, 0);
+  ctx.fillStyle = '#175357';
+  ctx.fill();
+  rect(0, -1, 51, 2, aqua);
+  ctx.restore();
+}
+function draw() {
+  rect(0, 32, 640, 368, ink);
+  text('Sonar Shelf', 106, 78, 28);
+  sonar();
+  text('SAFE SQUARES', 106, 239, 13, aqua);
+  text(open.size + ' / ' + safe, 106, 270, 26);
+  text(mines.size + ' hidden mines', 106, 296, 15);
+  rect(20, 322, 172, 46, result === 'Mine hit' ? '#ff8b70' : aqua);
+  text(started ? result || 'Left-click a tile' : 'Enter to start', 106, 351, 18, ink);
+  rect(209, 51, 410, 330, '#357287');
+  rect(211, 53, 406, 326, '#092638');
+  for (let i = 0; i < 80; i++) {
+    const x = 214 + i % 10 * 40, y = 56 + Math.floor(i / 10) * 40;
+    if (result && mines.has(i)) {
+      rect(x + 1, y + 1, 38, 38, '#ff8b70');
+      ctx.beginPath();
+      ctx.arc(x + 20, y + 20, 9, 0, Math.PI * 2);
+      ctx.fillStyle = ink;
+      ctx.fill();
+      rect(x + 19, y + 7, 2, 26, ink);
+      rect(x + 7, y + 19, 26, 2, ink);
+    } else if (open.has(i)) {
+      rect(x + 1, y + 1, 38, 38, '#0a3448');
+      const colors = [light, '#70c9ff', aqua, '#ffbc64'];
+      if (counts[i]) text(counts[i], x + 20, y + 29, 25, colors[counts[i]] || '#ff9b9c');
+    } else {
+      rect(x + 1, y + 1, 38, 38, '#28667e');
+      rect(x + 1, y + 1, 38, 34, started ? '#77cad3' : '#517f94');
+      rect(x + 2, y + 1, 36, 2, started ? '#adeae8' : '#679bb0');
+    }
+  }
+  rect(0, 0, 640, 32, '#10161b');
+  rect(16, 8, 16, 16, started ? '#fafafa' : '#454545');
+  for (let i = 0; i < 8; i++) rect(200 + i * 32, 8, 16, 16, i < score ? '#fafafa' : '#454545');
+}
+function frame(time) {
+  now = time;
+  if (result && now >= resetAt) {
+    result = '';
+    open.clear();
+  }
+  draw();
+  requestAnimationFrame(frame);
+}
+draw();
+requestAnimationFrame(frame);
+</script>

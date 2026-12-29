@@ -1,0 +1,171 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Copper Moon</title>
+<style>body{margin:0;background:#211724}canvas{display:block}</style>
+<canvas width="640" height="400"></canvas>
+<script>
+'use strict';
+const canvas = document.querySelector('canvas');
+const ctx = canvas.getContext('2d');
+const cream = '#ffecd0', copper = '#ffb375';
+const black = 1, white = -1;
+const grid = new Int8Array(64);
+let started = false, released = false, score = 0, turn = black;
+let now = 0, due = 0, status = '', last = -1;
+
+function deal() {
+  grid.fill(0);
+  grid[27] = grid[36] = white;
+  grid[28] = grid[35] = black;
+  last = -1;
+  turn = black;
+  status = 'Your move';
+}
+
+function capture(index, side) {
+  if (grid[index]) return [];
+  const flips = [];
+  for (let dy = -1; dy <= 1; dy++) {
+    for (let dx = -1; dx <= 1; dx++) {
+      if (!dx && !dy) continue;
+      const row = [];
+      let x = index % 8 + dx, y = Math.floor(index / 8) + dy;
+      while (x >= 0 && x < 8 && y >= 0 && y < 8) {
+        const cell = y * 8 + x;
+        if (grid[cell] !== -side) {
+          if (grid[cell] === side) flips.push(...row);
+          break;
+        }
+        row.push(cell);
+        x += dx;
+        y += dy;
+      }
+    }
+  }
+  return flips;
+}
+
+function moves(side) {
+  const options = [];
+  for (let i = 0; i < 64; i++) {
+    const flips = capture(i, side);
+    if (flips.length) options.push({index: i, flips});
+  }
+  return options;
+}
+
+function place(index, flips) {
+  grid[index] = turn;
+  last = index;
+  for (const cell of flips) grid[cell] = turn;
+  if (turn === black) score++;
+  turn = -turn;
+  if (!moves(turn).length) {
+    turn = -turn;
+    if (!moves(turn).length) {
+      const lead = grid.reduce((a, b) => a + b, 0);
+      status = lead === 0 ? 'Draw' : lead > 0 ? 'Black wins' : 'White wins';
+      turn = 0;
+      due = now + 2800;
+      return;
+    }
+  }
+  status = turn === black ? 'Your move' : 'White to play';
+  due = now + 680;
+}
+
+document.addEventListener('keydown', e => {
+  if (e.code !== 'Space' && e.key !== ' ') return;
+  e.preventDefault();
+  if (!e.repeat && !started) started = true;
+});
+document.addEventListener('keyup', e => {
+  if (started && (e.code === 'Space' || e.key === ' ')) released = true;
+});
+canvas.addEventListener('click', e => {
+  if (!released || turn !== black || e.button !== 0) return;
+  const x = Math.floor((e.offsetX - 24) / 40);
+  const y = Math.floor((e.offsetY - 56) / 40);
+  if (x < 0 || x > 7 || y < 0 || y > 7) return;
+  const index = y * 8 + x;
+  const flips = capture(index, black);
+  if (flips.length) place(index, flips);
+});
+
+function box(x, y, w, h, color) {
+  ctx.fillStyle = color;
+  ctx.fillRect(x, y, w, h);
+}
+function circle(x, y, r, color) {
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.arc(x, y, r, 0, 2 * Math.PI);
+  ctx.fill();
+}
+function label(s, x, y, font, color = cream) {
+  ctx.fillStyle = color;
+  ctx.font = font;
+  ctx.fillText(s, x, y);
+}
+function disc(x, y, side) {
+  circle(x, y + 2, 16, '#462531');
+  const face = ctx.createLinearGradient(x, y - 16, x, y + 16);
+  face.addColorStop(0, side === black ? '#393137' : '#fffdf4');
+  face.addColorStop(1, side === black ? '#0f0c16' : '#efdbc5');
+  circle(x, y, 16, face);
+}
+
+function draw() {
+  box(0, 32, 640, 368, '#291a27');
+  box(18, 50, 332, 332, copper);
+  box(20, 52, 328, 328, '#482437');
+  for (let i = 0; i < 64; i++) {
+    const x = 24 + i % 8 * 40, y = 56 + Math.floor(i / 8) * 40;
+    box(x, y, 39, 39, '#bd7653');
+    box(x, y, 39, 1, '#dc9365');
+    if (grid[i]) disc(x + 20, y + 20, grid[i]);
+    if (i === last) circle(x + 20, y + 20, 3, '#ff8c44');
+    if (started && turn === black && capture(i, black).length) {
+      circle(x + 20, y + 20, 5, '#663634');
+      circle(x + 20, y + 20, 3, cream);
+    }
+  }
+  circle(408, 84, 28, copper);
+  circle(418, 77, 24, '#291a27');
+  for (let j = 0; j < 5; j++) {
+    box(448 + j * 6, 70 + j * 7, 158 - j * 6, 1, '#855043');
+  }
+  label('Copper Moon', 378, 156, 'bold 36px Georgia, serif');
+  disc(398, 198, black);
+  disc(523, 198, white);
+  label('YOU', 422, 193, 'bold 12px sans-serif', copper);
+  label('CPU', 547, 193, 'bold 12px sans-serif', copper);
+  label(String(grid.filter(n => n === black).length), 422, 216, 'bold 21px sans-serif');
+  label(String(grid.filter(n => n === white).length), 547, 216, 'bold 21px sans-serif');
+  box(380, 240, 226, 1, '#805047');
+  label('Enclose a line of white discs', 380, 267, '16px sans-serif');
+  label('to turn them black.', 380, 289, '16px sans-serif');
+  box(380, 313, 226, 52, copper);
+  ctx.textAlign = 'center';
+  label(started ? status : 'Space to start', 493, 346, 'bold 21px sans-serif', '#291a27');
+  ctx.textAlign = 'left';
+  box(0, 0, 640, 32, '#151419');
+  box(16, 8, 16, 16, started ? '#fafafa' : '#454545');
+  for (let i = 0; i < 8; i++) box(200 + i * 32, 8, 16, 16, i < score ? '#fafafa' : '#454545');
+}
+
+function frame(time) {
+  now = time;
+  if (turn === white && now >= due) {
+    const best = moves(white).sort((a, b) => b.flips.length - a.flips.length)[0];
+    place(best.index, best.flips);
+  } else if (turn === 0 && now >= due) {
+    deal();
+  }
+  draw();
+  requestAnimationFrame(frame);
+}
+deal();
+draw();
+requestAnimationFrame(frame);
+</script>

@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Saltwind</title>
+<style>
+  body { margin: 0; background: #122336 }
+  canvas { display: block }
+</style>
+<canvas width="640" height="400"></canvas>
+<script>
+'use strict'
+const ctx = document.querySelector('canvas').getContext('2d')
+const ink = '#15283a'
+const cream = '#fff6d9'
+const road = 315
+const runner = 124
+const flight = 1.16
+const gaps = [425, 470, 390, 525, 455]
+let playing = false
+let held = false
+let elapsed = 0
+let lastTime
+let distance = 0
+let jumpedAt = -flight
+let barrier = 492
+let passed = 0
+let points = 0
+let hit = false
+let staggerUntil = 0
+
+function rect(x, y, w, h, color) {
+  ctx.fillStyle = color
+  ctx.fillRect(x, y, w, h)
+}
+
+function circle(x, y, radius, color) {
+  ctx.fillStyle = color
+  ctx.beginPath()
+  ctx.arc(x, y, radius, 0, Math.PI * 2)
+  ctx.fill()
+}
+
+function text(label, x, y, size, color, align = 'left') {
+  ctx.fillStyle = color
+  ctx.font = 'bold ' + size + 'px sans-serif'
+  ctx.textAlign = align
+  ctx.fillText(label, x, y)
+}
+
+function height() {
+  const t = (elapsed - jumpedAt) / flight
+  return Math.max(0, 404 * t * (1 - t))
+}
+
+document.addEventListener('keydown', event => {
+  if (event.code !== 'Space' || event.repeat || held) return
+  event.preventDefault()
+  held = true
+  if (!playing) {
+    playing = true
+    lastTime = undefined
+  } else if (height() === 0) {
+    jumpedAt = elapsed
+  }
+})
+document.addEventListener('keyup', event => {
+  if (event.code === 'Space') held = false
+})
+
+function step(dt) {
+  elapsed += dt
+  distance += dt * (elapsed < staggerUntil ? 95 : 180)
+  const gap = barrier - distance - runner
+  if (!hit && Math.abs(gap) <= 30 && height() < 36) {
+    hit = true
+    staggerUntil = elapsed + 0.55
+  }
+  if (gap < -30) {
+    if (!hit && height() > 0) points++
+    barrier += gaps[passed % gaps.length]
+    passed++
+    hit = false
+  }
+}
+
+const sky = ctx.createLinearGradient(0, 32, 0, 260)
+sky.addColorStop(0, '#ff8970')
+sky.addColorStop(1, '#ffe7a1')
+function coast() {
+  rect(0, 32, 640, 272, sky)
+  circle(493, 170, 53, '#fff4c0')
+  for (let i = 0; i < 7; i++) {
+    const x = (i * 133 + 900 - distance * 0.035) % 900 - 110
+    const y = 97 + i * 43 % 75
+    rect(x, y, 78, 3, '#ffdcaa')
+    rect(x + 22, y - 5, 30, 5, '#ffdcaa')
+  }
+  for (let i = 0; i < 6; i++) {
+    const x = (i * 177 + 2124 - distance * 0.09) % 1062 - 95
+    const y = 175 + i % 3 * 16
+    const color = '#a45c61'
+    rect(x - 2, y, 4, 245 - y, color)
+    ctx.save()
+    ctx.translate(x, y)
+    ctx.rotate(elapsed * 0.7 + i)
+    for (let blade = 0; blade < 3; blade++) {
+      ctx.beginPath()
+      ctx.moveTo(0, 0)
+      ctx.lineTo(-4, -12)
+      ctx.lineTo(0, -44)
+      ctx.lineTo(2, -12)
+      ctx.fillStyle = color
+      ctx.fill()
+      ctx.rotate(2 * Math.PI / 3)
+    }
+    ctx.restore()
+    circle(x, y, 4, '#743e54')
+    circle(x, 266, 38 + (i % 2) * 6, '#835168')
+  }
+  rect(0, 243, 640, 72, '#428694')
+  for (let i = 0; i < 52; i++) {
+    const x = (i * 127 + 2100 - distance * 0.24) % 700 - 30
+    rect(x, 245 + i * 29 % 68, 12 + i % 24, 2, i % 3 ? '#6bb1af' : '#ffe1a0')
+  }
+  rect(0, road, 640, 85, ink)
+  rect(0, road, 640, 6, '#ffe0aa')
+  rect(0, road + 6, 640, 7, '#bd7d69')
+  for (let x = -(distance % 82); x < 640; x += 82) {
+    rect(x, 330, 78, 27, '#284158')
+    rect(x - 41, 360, 78, 27, '#23394d')
+    circle(x + 10, 343, 3, ink)
+  }
+}
+
+function robot() {
+  const lift = height()
+  const stride = lift ? 7 : Math.sin(distance / 12) * 8
+  ctx.save()
+  ctx.translate(runner, road - lift)
+  if (elapsed < staggerUntil) ctx.rotate(-0.28)
+  for (const sign of [-1, 1]) {
+    const leg = sign * stride
+    rect(leg - 4, -17, 8, 15, ink)
+    rect(leg - 6, -6, 16, 6, '#122032')
+  }
+  rect(-31, -31, 26, 6, '#ff493c')
+  rect(-14, -32, 26, 21, ink)
+  rect(-10, -30, 18, 15, '#ffc335')
+  rect(-7, -57, 3, 10, ink)
+  circle(-6, -57, 4, '#fb4131')
+  rect(-17, -50, 36, 24, ink)
+  rect(-14, -47, 30, 18, '#ffcf53')
+  rect(-3, -44, 22, 12, ink)
+  rect(9, -42, 5, 7, '#9affed')
+  circle(-7, -22, 5, ink)
+  ctx.restore()
+}
+
+function hurdle() {
+  const x = barrier - distance
+  for (const dx of [-12, 7]) rect(x + dx, road - 25, 5, 25, ink)
+  rect(x - 18, road - 36, 36, 23, ink)
+  rect(x - 15, road - 33, 30, 17, '#f84921')
+  for (let i = 0; i < 3; i++) {
+    rect(x - 12 + i * 10, road - 32, 4, 15, cream)
+  }
+}
+
+function draw() {
+  coast()
+  hurdle()
+  robot()
+  if (playing) {
+    text(Math.floor(distance / 16) + ' m', 22, 74, 28, ink)
+    text('Cleared  ' + points, 615, 72, 20, ink, 'right')
+    if (elapsed < staggerUntil) text('Bump!', runner, 226, 18, ink, 'center')
+  } else {
+    text('SALTWIND', 22, 85, 44, ink)
+    rect(22, 101, 280, 49, ink)
+    rect(31, 109, 86, 33, cream)
+    text('Space', 74, 132, 19, ink, 'center')
+    text('Start running', 131, 133, 21, cream)
+    text('Tap Space again to jump each barrier', 320, 370, 19, cream, 'center')
+  }
+  rect(0, 0, 640, 32, '#101a27')
+  rect(16, 8, 16, 16, playing ? '#fafafa' : '#454545')
+  for (let i = 0; i < 8; i++) {
+    rect(200 + 32 * i, 8, 16, 16, points > i ? '#fafafa' : '#454545')
+  }
+}
+
+function frame(now) {
+  if (playing) {
+    let dt = lastTime === undefined ? 0 : (now - lastTime) / 1000
+    lastTime = now
+    while (dt > 0) {
+      const slice = Math.min(dt, 1 / 60)
+      step(slice)
+      dt -= slice
+    }
+    draw()
+  }
+  requestAnimationFrame(frame)
+}
+draw()
+requestAnimationFrame(frame)
+</script>
+</html>

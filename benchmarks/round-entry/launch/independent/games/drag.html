@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Parcel Loom</title>
+<style>
+  body { margin: 0; background: #123633 }
+  canvas { display: block }
+</style>
+<canvas width="640" height="400"></canvas>
+<script>
+'use strict'
+const canvas = document.querySelector('canvas')
+const ctx = canvas.getContext('2d')
+const ink = '#143d39'
+const linen = '#fff6d9'
+const radius = 26
+const halfSide = 41
+const orders = [
+  [146, 250, 481, 182],
+  [501, 276, 227, 166],
+  [261, 295, 412, 157],
+  [120, 170, 490, 280],
+  [421, 174, 172, 280],
+  [298, 152, 400, 271],
+  [540, 209, 100, 215],
+  [171, 163, 341, 292]
+]
+let points = 0
+let [ballX, ballY, dockX, dockY] = orders[0]
+let playing = false
+let held = false
+let grip = null
+let burst = null
+
+function resetOrder() {
+  grip = null
+  const order = orders[points % orders.length]
+  ;[ballX, ballY, dockX, dockY] = order
+}
+
+document.addEventListener('keydown', event => {
+  if (event.code !== 'Space' || event.repeat || playing) return
+  event.preventDefault()
+  playing = true
+  held = true
+})
+document.addEventListener('keyup', event => {
+  if (event.code === 'Space') held = false
+})
+
+canvas.addEventListener('mousedown', event => {
+  if (!playing || held || event.button !== 0 || grip) return
+  const x = event.offsetX - ballX
+  const y = event.offsetY - ballY
+  if (Math.hypot(x, y) <= radius) grip = {x, y}
+})
+
+function follow(event) {
+  if (!grip) return
+  ballX = event.offsetX - grip.x
+  ballY = event.offsetY - grip.y
+}
+
+canvas.addEventListener('mousemove', follow)
+canvas.addEventListener('mouseleave', resetOrder)
+canvas.addEventListener('mouseup', event => {
+  if (!grip || event.button !== 0) return
+  follow(event)
+  if (Math.abs(ballX - dockX) <= halfSide && Math.abs(ballY - dockY) <= halfSide) {
+    points++
+    burst = {x: dockX, y: dockY, time: null}
+  }
+  resetOrder()
+})
+
+function rect(x, y, w, h, color) {
+  ctx.fillStyle = color
+  ctx.fillRect(x, y, w, h)
+}
+
+function disk(x, y, size, color) {
+  ctx.beginPath()
+  ctx.arc(x, y, size, 0, Math.PI * 2)
+  ctx.fillStyle = color
+  ctx.fill()
+}
+
+function text(label, x, y, font, color, align = 'left') {
+  ctx.textAlign = align
+  ctx.fillStyle = color
+  ctx.font = 'bold ' + font
+  ctx.fillText(label, x, y)
+}
+
+function stitches(x, y, w, h, color) {
+  ctx.strokeStyle = color
+  ctx.lineWidth = 2
+  ctx.setLineDash([6, 5])
+  ctx.strokeRect(x, y, w, h)
+  ctx.setLineDash([])
+}
+
+function workshop() {
+  rect(0, 32, 640, 368, ink)
+  text('Parcel Loom', 24, 73, '34px serif', linen)
+  if (playing) {
+    text('Delivered   ' + points, 611, 70, '21px sans-serif', '#fcd376', 'right')
+  } else {
+    rect(402, 43, 87, 36, '#fcd376')
+    text('Space', 445, 68, '21px sans-serif', ink, 'center')
+    text('to start', 502, 68, '21px sans-serif', linen)
+  }
+  rect(15, 92, 610, 263, '#d5e9c7')
+  for (let x = 25; x < 624; x += 20) rect(x, 92, 2, 263, '#c8dfbc')
+  for (let y = 103; y < 355; y += 20) rect(15, y, 610, 2, '#c8dfbc')
+  stitches(25, 102, 590, 243, '#649b80')
+  for (const x of [35, 605]) {
+    for (const y of [112, 335]) {
+      disk(x, y, 6, '#926736')
+      disk(x - 1, y - 1, 5, '#fcd376')
+    }
+  }
+  text('Drag the red ball onto the blue square and release', 320, 384,
+       '18px sans-serif', linen, 'center')
+}
+
+function draw(now) {
+  workshop()
+  if (burst) {
+    if (burst.time === null) burst.time = now
+    const progress = (now - burst.time) / 500
+    if (progress >= 1) {
+      burst = null
+    } else {
+      for (let i = 0; i < 12; i++) {
+        const angle = Math.PI * i / 6
+        const span = 25 + 45 * progress
+        disk(burst.x + Math.cos(angle) * span, burst.y + Math.sin(angle) * span,
+             6 * (1 - progress), '#dd9625')
+      }
+    }
+  }
+  rect(dockX - 43, dockY - 40, 87, 88, '#88aa91')
+  rect(dockX - 43, dockY - 43, 86, 86, '#12377a')
+  rect(dockX - halfSide, dockY - halfSide, 82, 82, '#1665ed')
+  stitches(dockX - 34, dockY - 34, 68, 68, '#b9e4ff')
+  disk(ballX + 3, ballY + (grip ? 11 : 5), radius, '#15372b44')
+  disk(ballX, ballY, radius, '#961c29')
+  disk(ballX, ballY - 2, radius - 2, '#ed282b')
+  disk(ballX - 4, ballY - 7, radius - 8, '#ff3937')
+  disk(ballX - 11, ballY - 12, 5, '#ffaaa0')
+  rect(0, 0, 640, 32, '#0b2323')
+  rect(16, 8, 16, 16, playing ? '#fafafa' : '#454545')
+  for (let i = 0; i < 8; i++) {
+    rect(200 + 32 * i, 8, 16, 16, points > i ? '#fafafa' : '#454545')
+  }
+}
+
+function frame(now) {
+  if (playing) draw(now)
+  requestAnimationFrame(frame)
+}
+draw(0)
+requestAnimationFrame(frame)
+</script>
+</html>

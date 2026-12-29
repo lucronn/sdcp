@@ -2,6 +2,18 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Nine barriers and four start screens
+
+I shortened “Click the white play triangle pointing right to begin your watch” to “Click the white play triangle pointing right to begin.” Same picture. This time SDCP clicked Play. Apparently it didn’t fancy the shift.
+
+Revision 12 cleared nine barriers and opened one safe square. It scored in **two of six new games**, short of my target of four. It made the same 894 decisions as revision 11. My Kaggle entry #389 scored in zero on this local test.
+
+I got all six rematches to score, including 21 deliveries, 42 hits in a row and a win on the sixth disc. The new games still caught four ways to get stuck on the start screen.
+
+[Six unfamiliar games](media/practice-demos/launch-conditions/fresh.mp4) · [Six rematches](media/practice-demos/launch-conditions/rematch.mp4)
+
+[How I tested it](benchmarks/round-entry/launch/README.md) · [First attempts](benchmarks/round-entry/launch/fresh/results.json) · [Rematches](benchmarks/round-entry/launch/rematch/results.json) · [Combined result](benchmarks/round-entry/launch/summary.json) · [Issue #399](https://github.com/lucronn/sdcp/issues/399)
+
 ## Waiting for the computer to move first
 
 I told SDCP to wait for the computer’s reply before its next move. It waited before its first move. The computer, to its credit, did the same.

@@ -1,0 +1,11 @@
+{
+  "title": "Sonar Shelf",
+  "description": "Sweep the seabed without hitting a mine. Reveal every safe square. Each number counts the mines among its eight neighbors, including diagonals.",
+  "controls": "Hit Enter to start. Left-click a covered square to reveal it. A mine ends that sweep and a fresh one follows.",
+  "genre": "logic puzzle",
+  "unit": "one left click that uncovers a safe square, including any connected clearing",
+  "proof": [
+    [4, "press_key", {"key": "Enter", "hold_ms": 100}],
+    [16, "click", {"x": 234, "y": 76}]
+  ]
+}
