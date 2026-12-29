@@ -1,0 +1,95 @@
+--- a/crate_puzzle.py
++++ b/crate_puzzle.py
+@@ -17,7 +17,8 @@
+
+
+ CARGO = r"(?:crates?|box(?:es)?)"
+-LANDING = r"(?:pads?|docks?|bays?|sockets?|plates?|zones?|targets?|goals?|destinations?|marks?|markers?)"
++LANDING = (r"(?:pads?|docks?|bays?|sockets?|plates?|zones?|targets?|goals?|destinations?|marks?|markers?"
++           r"|(?:marked|designated|highlighted) (?:spots?|squares?|tiles?|spaces?))")
+
+
+ def push_keys(controls):
+@@ -34,6 +35,9 @@
+             r"\b(arrows?(?: keys?)?|wasd)\s*(?:to|for|:|-)\s*"
+             r"(?:(?:get|stand|step|position yourself) behind\b[^,;]*?\b(?:and|then|to)\s+)?push\w*\b",
+             clause)
++        if re.search(r"\b(?:tap|press) of (?:an |the )?arrow(?: key)? (?:takes|moves|walks) "
++                     r"(?:you|the player) (?:one|a) (?:square|tile|step)\b", clause):
++            bindings.add(ARROWS)
+         if match:
+             bindings.add(WASD if match[1] == "wasd" else ARROWS)
+     return bindings.pop() if len(bindings) == 1 else ()
+@@ -45,22 +49,55 @@
+                 and re.search(r"\b(?:push|shov|nudg|deliver|park|mov|plac|put|slide|bring|pull|get|guide)\w*\b", goal, re.I))
+
+
++# Physical limits describe a legal move, but cannot supply its objective.
++BOX = rf"(?:(?:a|the|any|one|another|other) )?{CARGO}"
++OBSTACLE = rf"(?:(?:a|the|other|another|any) )?(?:walls?|{CARGO})"
++BARRIER = rf"{OBSTACLE}(?: (?:or|and|nor) {OBSTACLE})?"
++OBJECT = rf"(?: (?:it|them|{BOX}))?"
++PULL = rf"(?:pull(?:ing)?|drag(?:ging)?){OBJECT}(?: back| toward(?:s)? you)?"
++BLOCKED_PUSH = rf"(?:(?:push|shove|pushing|shoving|move|moving){OBJECT}|pass|go) (?:through|into) {BARRIER}"
++NEGATIVE = r"(?:cannot|can not|can't|don't|do not|never|no|without|avoid|may not|must not)"
++RESTRICTION = re.compile(
++    # Active prohibitions, with or without a separate prohibition on pulling.
++    rf"(?:(?:you|they|it|{BOX}|(?:the |your )?(?:[a-z]+ )?(?:player|robot|worker)) )?"
++    rf"(?:{NEGATIVE} (?:by )?|can neither )"
++    rf"(?:{PULL}|(?:{PULL} (?:or|nor|and) )?{BLOCKED_PUSH})"
++    rf"|{BOX} {NEGATIVE} be (?:pulled|(?:pulled (?:or|and) (?:be )?)?"
++    rf"(?:pushed|shoved|moved) (?:through|into) {BARRIER})"
++    rf"|(?:neither {BARRIER} can|{BARRIER} {NEGATIVE}) be (?:pushed|passed) through"
++    rf"|(?:pulling{OBJECT}|pushing{OBJECT} (?:through|into) {BARRIER}) (?:is )?"
++    r"(?:forbidden|prohibited|not allowed|impossible)"
++)
++
++
++def affirmative_clauses(text):
++    """Separate complete mechanical restrictions. Keep ambiguous bans intact."""
++    parts = re.split(r"[.;!?\n]|\bbut\b|, (?:and )?(?=neither |no |never |cannot |since )",
++                     text.lower().replace("’", "'"))
++    kept = []
++    for part in parts:
++        clause = part.strip(" ,").removeprefix("since ")
++        if clause and not RESTRICTION.fullmatch(clause):
++            kept.append(clause)
++    return ". ".join(kept)
++
++
+ def delivery_conflict(instructions):
+-    negative = r"\b(?:never|not|cannot|don't|can't|avoid|without|no)\b"
+-    restricted = (rf"\b(?:push\w*|deliver\w*|mov\w*|walk\w*|park\w*|plac\w*|arrows?|wasd|"
+-                  rf"left|right|up|down|{LANDING})\b")
+-    for clause in re.split(r"[.;!?]|\bbut\b", instructions.replace("’", "'")):
++    negative = r"\b(?:never|not|cannot|don't|can't|avoid|without|no|neither|nor|mustn't)\b"
++    restricted = (rf"\b(?:push\w*|shov\w*|deliver\w*|mov\w*|walk\w*|park\w*|plac\w*|arrows?|wasd|"
++                  rf"left|right|up|down|space|enter|{LANDING})\b")
++    for clause in instructions.split(". "):
+         if re.search(negative + r".*?" + restricted, clause):
+             return True
+-        # Check compound prohibitions before removing a ban on pulling.
+-        allowed = re.sub(negative + r"\s+pull(?:ing)?\b", "", clause)
+-        if re.search(r"\b(?:pull\w*|off|away from|instead of|lose if|forbidden|prohibited|disabled)\b", allowed):
++        if re.search(r"\b(?:pull\w*|off|away from|instead of|lose if|forbidden|prohibited|disabled|"
++                     r"not (?:allowed|permitted)|banned|unless|wait|only (?:when|after|if))\b", clause):
+             return True
+     return False
+
+
+ def crate_rule(controls, goal):
+-    controls, goal = controls.lower(), goal.lower()
++    delivery_task = delivery_brief(goal)
++    controls, goal = affirmative_clauses(controls), affirmative_clauses(goal)
+     if np is None or not re.search(r"\b(?:walk|move|arrow|wasd)\w*\b", controls):
+         return False
+     if re.search(r"\b(?:avoid|never|do not|don't) (?:push|mov|plac|park)\w* [^.;!?]*?\b(?:to|onto|on)\b|"
+@@ -69,7 +106,7 @@
+     cargo = re.search(rf"\b{CARGO}\b", goal)
+     destination = re.search(
+         r"\b(?:goals?|targets?|destinations?|storage|marks?|marked|designated|highlighted|outlined)\b", goal)
+-    if delivery_brief(goal):
++    if delivery_task:
+         if delivery_conflict(controls + ". " + goal):
+             return False
+         destination = re.search(rf"\b{CARGO}\b[^.;!?]*?\b(?:onto|into|on|to|over)\b[^.;!?]*?\b{LANDING}\b", goal)

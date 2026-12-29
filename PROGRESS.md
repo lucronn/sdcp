@@ -2,6 +2,18 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## I told SDCP it couldn't push a crate through a wall
+
+It spent all 20 seconds at the title screen. I fixed how it reads the rule. Same board, same instructions, **seven crates parked in 14 seconds**.
+
+I tried 15 ways of explaining that puzzle. Wins went from **6 to 14**. The new player kept every old win and solved three of the four versions written after I froze the code. It took 6.6 seconds longer on two runs because it waited for each key to come up.
+
+The last version stumped both players. I changed “one another” to “other crates” on the opening frame and the new player pressed Space. The crates needed an introduction.
+
+Kaggle was still evaluating #389, entry **60649316**, at 07:13 UTC on December 29. The **0.164** is from December 28.
+
+[Watch both players](media/practice-demos/wall-rules/warehouse.mp4) · [What changed](benchmarks/wall-rules/README.md) · [All 15 results](benchmarks/wall-rules/results.json) · [Registered pairs](benchmarks/wall-rules/freeze.json) · [#389 replay](benchmarks/wall-rules/parent-replay.json) · [Firing fix replay](benchmarks/wall-rules/pilot-replay.json) · [Crate fix replay](benchmarks/wall-rules/trial-replay.json) · [Movement checks](benchmarks/wall-rules/limits.json) · [41 earlier wins](benchmarks/wall-rules/history.json) · [Issue #396](https://github.com/lucronn/sdcp/issues/396)
+
 ## I taught SDCP when to shoot. Next up, when to stop.
 
 Last time I rewrote the instructions. This time I fixed the player. It got the same **16 hits in 17 clicks** on the original wording and won the rematches **32–8**.
