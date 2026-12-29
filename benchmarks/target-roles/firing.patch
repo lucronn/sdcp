@@ -1,0 +1,45 @@
+--- a/targeting.py
++++ b/targeting.py
+@@ -472,6 +472,10 @@
+ PRIMARY = r"(?:(?:a |the |your )?left[- ](?:mouse )?(?:button|click)|click)"
+ EQUIPMENT = r"(?:gun|weapon|cannon|launcher|harpoon|dart|shot|arrow|bolt|laser|blaster|net|projectile)"
+ FIRE = r"(?:fire|shoot|launch|throw|cast)(?: (?:a|an|the|your) " + EQUIPMENT + r")?"
++POINTER = r"(?: (?:at|towards?|under) (?:the |your )?(?:mouse |aiming )?(?:cursor|pointer|crosshair|reticle))?"
++FIRE_CONTROL = re.compile(
++    r"(?:" + FIRE + POINTER + r" (?:with|using) " + PRIMARY +
++    r"|(?:use )?" + PRIMARY + r"(?: to (?:" + FIRE + POINTER + r"|click|hit))?)")
+ PART = r"(?:(?:round|circular|main|central|lit) )?(?:body|part|core|face|cent(?:er|re))"
+ SHOT_VERB = r"(?:" + ACTION + r"|recover|bring in|gather|pick up|knock out|break|destroy|harpoon|burst|zap|snipe)"
+ TRIGGER = re.compile(r"^(?:use )?" + PRIMARY + r"(?: to (?:" + SHOT_VERB + r"|click|fire))?\b")
+@@ -532,7 +536,9 @@
+             return None
+         clause = clause[verb.end():]
+     clause = re.sub(r"^(?:(?:at|on|inside|in|directly on) )?(?:the |an? )?(?:" + PART + r" of )?", "", clause)
+-    clause = re.sub(r" to " + FIRE + r"$", "", clause)
++    # An object pronoun refers back to the object being clicked. A second named
++    # object still has to survive the one-subject check below.
++    clause = re.sub(r" to (?:" + FIRE + r"|(?:shoot|hit|pop|tag) (?:it|them))$", "", clause)
+     clause = re.sub(r" (?:as|while) (?:it|they) " + TRAVEL + r"(?: past| by)?$", "", clause)
+     clause = re.sub(r"'s " + PART + r"$", "", clause)
+     words = [word for word in clause.split()
+@@ -557,7 +563,7 @@
+     sources = set()
+     for field in (controls, goal):
+         for clause in track_clauses(field):
+-            if RESTRICT.search(clause) or re.search(r"\b(?:when|not|never|only|once per|either|first|last)\b|n't\b", clause):
++            if RESTRICT.search(clause) or re.search(r"\b(?:when|not|never|only|per|for each|either|first|last)\b|n't\b", clause):
+                 return None
+             hazard = danger_subject(clause, palette)
+             if hazard:
+@@ -580,8 +586,9 @@
+                 if event["item"]:
+                     references.add(singular(event["item"]))
+                 continue
+-            if re.fullmatch(FIRE + r" (?:with|using) " + PRIMARY, clause) or re.fullmatch(
+-                    PRIMARY + r"(?: to (?:fire|shoot|click|hit))?", clause):
++            # A device binding supplies no target. Require a separate objective
++            # and leave any target named after the verb for the subject reader.
++            if FIRE_CONTROL.fullmatch(track_directive(clause, palette)):
+                 command = True
+                 sources.add(field)
+                 continue

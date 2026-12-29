@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Canopy Rally</title>
+<style>
+  body { margin: 0; overflow: hidden; background: #071d1c; }
+  canvas { display: block; }
+</style>
+<canvas width="640" height="400" aria-label="Canopy Rally"></canvas>
+<script>
+"use strict";
+const ctx = document.querySelector("canvas").getContext("2d");
+const keys = new Set();
+const serves = [
+  { x: 78, vx: 6 }, { x: 562, vx: -6 },
+  { x: 284, vx: -5 }, { x: 356, vx: 5 },
+  { x: 68, vx: 3 }, { x: 572, vx: -3 }
+];
+const ball = { ...serves[0], y: 70, vy: 11 };
+let serve = 0;
+let paddle = 320;
+let score = 0;
+let flash = 0;
+
+window.addEventListener("keydown", event => {
+  if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+    event.preventDefault();
+    keys.add(event.key);
+  }
+});
+window.addEventListener("keyup", event => keys.delete(event.key));
+window.addEventListener("blur", () => keys.clear());
+
+function step() {
+  const direction = Number(keys.has("ArrowRight")) - Number(keys.has("ArrowLeft"));
+  paddle = Math.max(76, Math.min(564, paddle + direction * 12));
+  flash = Math.max(0, flash - 1);
+  ball.x += ball.vx;
+  ball.y += ball.vy;
+  if (ball.x < 26 || ball.x > 614) {
+    const wall = ball.x < 26 ? 26 : 614;
+    ball.x = 2 * wall - ball.x;
+    ball.vx *= -1;
+  }
+  if (ball.y === 70) ball.vy = 11;
+  if (ball.y !== 345) return;
+
+  const offset = (ball.x - paddle) / 60;
+  if (Math.abs(offset) > 1) {
+    serve = (serve + 1) % serves.length;
+    Object.assign(ball, serves[serve], { y: 70, vy: 11 });
+    paddle = 320;
+    return;
+  }
+
+  score = Math.min(8, score + 1);
+  flash = 6;
+  ball.vy = -11;
+  // The leaf kicks the ball across the court. Its tips give a faster return.
+  const speed = 5.2 + 2.8 * Math.abs(offset);
+  ball.vx = ball.x < 320 ? speed : -speed;
+}
+
+const field = ctx.createLinearGradient(0, 36, 0, 400);
+field.addColorStop(0, "#0a292a");
+field.addColorStop(1, "#154239");
+
+function frond(x, y, angle, size) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(angle);
+  ctx.scale(size, size);
+  ctx.strokeStyle = "#235347";
+  ctx.fillStyle = "#1e4c41";
+  ctx.beginPath();
+  ctx.moveTo(0, 0);
+  ctx.quadraticCurveTo(0, -72, 16, -138);
+  ctx.stroke();
+  for (let i = 1; i <= 10; i++) {
+    const stem = i * i * 0.14;
+    const height = -12 * i;
+    for (const side of [-1, 1]) {
+      const tip = stem + side * (36 - 2.1 * i);
+      ctx.beginPath();
+      ctx.moveTo(stem, height);
+      ctx.quadraticCurveTo(tip, height, tip, height - 19);
+      ctx.quadraticCurveTo(stem, height - 9, stem, height);
+      ctx.fill();
+    }
+  }
+  ctx.restore();
+}
+
+function drawCourt() {
+  ctx.fillStyle = field;
+  ctx.fillRect(0, 0, 640, 400);
+  frond(1, 393, 0.1, 1.35);
+  frond(5, 410, 0.65, 1.65);
+  frond(635, 402, -0.42, 1.55);
+  frond(626, 415, -1, 1.2);
+  ctx.strokeStyle = "#29564d";
+  ctx.beginPath();
+  for (const radius of [80, 148, 216, 284]) {
+    ctx.moveTo(320 - radius, 59);
+    ctx.arc(320, 59, radius, Math.PI, 0, true);
+  }
+  ctx.stroke();
+  ctx.strokeStyle = "#63967c";
+  ctx.beginPath();
+  ctx.moveTo(14.5, 370);
+  ctx.lineTo(14.5, 58.5);
+  ctx.lineTo(625.5, 58.5);
+  ctx.lineTo(625.5, 370);
+  for (let x = 32; x <= 608; x += 24) {
+    ctx.moveTo(x, 382);
+    ctx.lineTo(x, x % 96 === 32 ? 390 : 386);
+  }
+  ctx.stroke();
+}
+
+function drawPlayers() {
+  ctx.save();
+  ctx.translate(paddle, 356);
+  ctx.fillStyle = flash ? "#fffabe" : "#acfa88";
+  ctx.beginPath();
+  ctx.roundRect(-60, 0, 120, 16, 8);
+  ctx.fill();
+  ctx.strokeStyle = "#419560";
+  ctx.beginPath();
+  ctx.moveTo(-52, 8);
+  ctx.lineTo(52, 8);
+  for (let x = -44; x < 48; x += 12) {
+    ctx.moveTo(x + 6, 3);
+    ctx.lineTo(x, 8);
+    ctx.lineTo(x + 6, 13);
+  }
+  ctx.stroke();
+  ctx.restore();
+
+  ctx.fillStyle = "#ffcf42";
+  ctx.strokeStyle = "#fff0a7";
+  ctx.beginPath();
+  ctx.arc(ball.x, ball.y, 11, 0, 2 * Math.PI);
+  ctx.fill();
+  ctx.stroke();
+  ctx.fillStyle = "#fff6c6";
+  ctx.beginPath();
+  ctx.arc(ball.x - 3, ball.y - 4, 3.2, 0, 2 * Math.PI);
+  ctx.fill();
+}
+
+function drawHeader() {
+  ctx.fillStyle = "#071d1c";
+  ctx.fillRect(0, 0, 640, 38);
+  ctx.fillStyle = "#acfa88";
+  ctx.font = "bold 15px sans-serif";
+  ctx.fillText("CANOPY RALLY", 16, 22);
+  ctx.font = "bold 14px sans-serif";
+  ctx.fillStyle = "#b8dcca";
+  ctx.fillText("←   MOVE   →", 527, 22);
+  for (let i = 0; i < 8; i++) {
+    ctx.fillStyle = i < score ? "#ffffff" : "#484e55";
+    ctx.beginPath();
+    ctx.arc(208 + 32 * i, 16, 10, 0, 2 * Math.PI);
+    ctx.fill();
+  }
+}
+
+function frame() {
+  step();
+  drawCourt();
+  drawPlayers();
+  drawHeader();
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</html>

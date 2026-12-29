@@ -2,6 +2,18 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## I taught SDCP when to shoot. Next up, when to stop.
+
+Last time I rewrote the instructions. This time I fixed the player. It got the same **16 hits in 17 clicks** on the original wording and won the rematches **32–8**.
+
+I gave it four new games. It won the paddle game and skipped all 447 turns in the three shooting games. I traced that to how it read the firing instructions. I fixed it and ran the same games again. **24 hits in 26 clicks** to fill the scoreboards.
+
+Then it fired 41 more times in Scrap Orbit. The score was still eight. Very thorough.
+
+I needed two wins on the first attempt. I got one, so #389 stays selected. Kaggle was still evaluating entry **60649316** at 06:57 UTC on December 29. The **0.164** is from December 28.
+
+[Watch the rematches](media/practice-demos/target-roles/rematch.mp4) · [Watch the new games](media/practice-demos/target-roles/transfer.mp4) · [What failed and why](benchmarks/target-roles/README.md) · [Rematch scores](benchmarks/target-roles/rematch/results.json) · [New game scores](benchmarks/target-roles/transfer/results.json) · [Rematch settings](benchmarks/target-roles/rematch/registration.json) · [New game settings](benchmarks/target-roles/transfer/registration.json) · [Rematch replay](benchmarks/target-roles/rematch/trial-replay.json) · [New game replay](benchmarks/target-roles/transfer/trial-replay.json) · [41 earlier recordings](benchmarks/target-roles/history.json) · [Instruction tests](benchmarks/target-roles/trial-phrases.json) · [Watch the firing fix](media/practice-demos/target-roles/followup.mp4) · [Follow-up settings](benchmarks/target-roles/followup/registration.json) · [Follow-up replay](benchmarks/target-roles/followup/trial-replay.json) · [Follow-up scores](benchmarks/target-roles/followup/results.json) · [Click counts](benchmarks/target-roles/followup/shots.json) · [Aim test](benchmarks/target-roles/aim.json) · [Selection](benchmarks/target-roles/selection.json) · [Issue #395](https://github.com/lucronn/sdcp/issues/395)
+
 ## I got 16 more hits by editing two paragraphs
 
 SDCP won **32–0** in four rematches. I gave it four new games. It won Pearl Tide **8–0**, tied the other paddle game and skipped all 298 turns in the two aiming games.

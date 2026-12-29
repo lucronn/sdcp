@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Pearl Drift</title>
+<style>
+  body { margin: 0; overflow: hidden; background: #071726 }
+  canvas { display: block; cursor: crosshair }
+</style>
+<canvas width="640" height="400" aria-label="Pearl Drift"></canvas>
+<script>
+"use strict";
+const sea = document.querySelector("canvas");
+const pen = sea.getContext("2d");
+const turn = 2 * Math.PI;
+const water = pen.createLinearGradient(0, 36, 0, 380);
+water.addColorStop(0, "#13526b");
+water.addColorStop(0.6, "#0c354e");
+water.addColorStop(1, "#081d33");
+
+let tick = 0;
+let score = 0;
+let jammedUntil = 0;
+let ripple = null;
+const pearl = { x: 368, y: 208, speed: 3, radius: 24 };
+const mines = [
+  { x: 144, y: 114, speed: 2, radius: 21 },
+  { x: 512, y: 302, speed: -4, radius: 21 }
+];
+
+function drift(body, middle, amplitude, period) {
+  body.x += body.speed;
+  if (body.x <= 80 || body.x >= 560) body.speed *= -1;
+  body.y = middle + amplitude * Math.sin(turn * tick / period);
+}
+
+function disk(x, y, radius, color) {
+  pen.beginPath();
+  pen.arc(x, y, radius, 0, turn);
+  pen.fillStyle = color;
+  pen.fill();
+}
+
+function drawWater() {
+  pen.fillStyle = water;
+  pen.fillRect(0, 0, 640, 400);
+  pen.fillStyle = "#88e7f00a";
+  for (const x of [75, 180, 428, 502, 684]) {
+    pen.beginPath();
+    pen.moveTo(x, 38);
+    pen.lineTo(x + 40, 38);
+    pen.lineTo(x - 53, 350);
+    pen.lineTo(x - 160, 350);
+    pen.fill();
+  }
+  pen.strokeStyle = "#78bdcd4a";
+  pen.lineWidth = 1;
+  for (let i = 1; i <= 36; i++) {
+    pen.beginPath();
+    pen.arc((i * 107) % 640, 57 + (i * 71) % 292, 1 + i % 4, 0, turn);
+    pen.stroke();
+  }
+  pen.fillStyle = "#071b2c";
+  pen.beginPath();
+  pen.moveTo(0, 320);
+  pen.bezierCurveTo(122, 337, 204, 385, 363, 354);
+  pen.bezierCurveTo(492, 330, 586, 362, 640, 308);
+  pen.lineTo(640, 400);
+  pen.lineTo(0, 400);
+  pen.fill();
+  for (const x of [0, 28, 600, 634]) {
+    for (let i = -2; i <= 2; i++) {
+      const tip = 227 + (x + 11 * i * i) % 85;
+      pen.beginPath();
+      pen.moveTo(x, 350);
+      pen.quadraticCurveTo(x + 15 * i - 15, 300, x + i * 11, tip);
+      pen.quadraticCurveTo(x + 15 * i + 3, 300, x + 7, 350);
+      pen.fill();
+    }
+  }
+}
+
+function drawMine({ x, y, radius }) {
+  pen.save();
+  pen.translate(x, y);
+  pen.fillStyle = "#c1394a";
+  for (let i = 0; i < 8; i++) {
+    pen.rotate(turn / 8);
+    pen.beginPath();
+    pen.moveTo(-6, -18);
+    pen.lineTo(0, -31);
+    pen.lineTo(6, -18);
+    pen.fill();
+  }
+  disk(0, 0, radius, "#ff4155");
+  pen.fillStyle = "#64172c";
+  pen.rotate(turn / 8);
+  pen.fillRect(-3, -12, 6, 24);
+  pen.fillRect(-12, -3, 24, 6);
+  pen.restore();
+}
+
+function drawPearl() {
+  const { x, y, radius } = pearl;
+  disk(x, y + 2, radius + 2, "#051f34");
+  disk(x, y, radius, "#e9ae18");
+  disk(x, y - 2, radius - 2, "#ffdf32");
+  disk(x - 8, y - 10, 5, "#fff9b7");
+  disk(x + 1, y - 15, 2, "#fff9b7");
+}
+
+function drawPanel() {
+  pen.fillStyle = "#061725";
+  pen.fillRect(0, 0, 640, 38);
+  pen.fillRect(0, 366, 640, 34);
+  pen.fillStyle = "#9fd6e2";
+  pen.font = "bold 14px Barlow, sans-serif";
+  pen.textAlign = "left";
+  pen.fillText("PEARL DRIFT", 18, 23);
+  pen.textAlign = "right";
+  const jammed = tick < jammedUntil;
+  pen.fillText(score === 8 ? "FULL" : jammed ? "JAMMED" : "READY", 621, 23);
+  for (let i = 0; i < 8; i++) {
+    disk(208 + i * 32, 16, 10, i < score ? "#ffffff" : "#484e55");
+  }
+  pen.fillStyle = "#e5f3f6";
+  pen.font = "15px Barlow, sans-serif";
+  pen.textAlign = "center";
+  const hint = "Left-click the yellow pearl. Avoid the red mines.";
+  pen.fillText(score === 8 ? "All eight pearls aboard!" : hint, 320, 388);
+}
+
+sea.addEventListener("mousedown", event => {
+  if (event.button !== 0 || tick < jammedUntil || score === 8) return;
+  const x = event.offsetX;
+  const y = event.offsetY;
+  const hit = body => Math.hypot(x - body.x, y - body.y) <= body.radius;
+  if (hit(pearl)) {
+    score++;
+    pearl.x = pearl.x < 320 ? 560 : 80;
+    pearl.speed = pearl.x === 80 ? 3 : -3;
+  } else if (mines.some(hit)) {
+    jammedUntil = tick + 20;
+  }
+  ripple = { x, y, at: tick };
+});
+
+function draw() {
+  drawWater();
+  mines.forEach(drawMine);
+  if (score < 8) drawPearl();
+  if (ripple && tick - ripple.at < 9) {
+    pen.strokeStyle = "#daffffb0";
+    pen.lineWidth = 2;
+    pen.beginPath();
+    pen.arc(ripple.x, ripple.y, 4 * (tick - ripple.at), 0, turn);
+    pen.stroke();
+  }
+  drawPanel();
+}
+
+function step() {
+  tick++;
+  drift(pearl, 208, 24, 100);
+  drift(mines[0], 114, 10, 126);
+  drift(mines[1], 302, 10, 92);
+  draw();
+  requestAnimationFrame(step);
+}
+
+draw();
+requestAnimationFrame(step);
+</script>
+</html>

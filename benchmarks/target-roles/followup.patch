@@ -1,0 +1,66 @@
+--- a/circuit.py
++++ b/circuit.py
+@@ -19,7 +19,7 @@
+ }
+ GAMES = GROUPS[SERIES["set"]]
+ PLAYERS = {
+-    "parent": "34ba5f74331404a30becdd0f58142ab0566c4cdf056124175f63f7c8af242baa",
++    "parent": "9dfac524b34c872bf3c81998edc785f13f0859b736c4c1456cfc0b633e603479",
+     "trial": SERIES["notebook"],
+ }
+ RECORDER = "unfamiliar-paddle/play.py"
+--- a/film.py
++++ b/film.py
+@@ -14,7 +14,7 @@
+ SIZE, FPS = (1360, 960), 20
+ PAPER, INK, SUB = "#f6f7fa", "#101f35", "#445773"
+ BLUE, GREEN = "#244bd4", "#00705f"
+-PLAYERS = {"parent": (32, "Ranked entry   /   #389", INK), "trial": (688, "Challenger   /   #395", BLUE)}
++PLAYERS = {"parent": (32, "Frozen player   /   #395", INK), "trial": (688, "Firing fix", BLUE)}
+
+
+ def fonts(folder):
+@@ -94,7 +94,7 @@
+     four = len(plan["cases"]) == 4
+     title, question = {
+         "rematch": ("Can SDCP find the target?", "Both players skipped every turn in the last two aiming games."),
+-        "transfer": ("Three new shooting games and a paddle", "Three authors wrote these after I froze the players."),
++        "transfer": ("Same games, one change to firing", "I changed the player after seeing the results. Same games and instructions."),
+     }[group]
+     frame, _, text = page(faces, title)
+     text(32, 172, question, "name")
+@@ -173,7 +173,7 @@
+     for x, role in zip((970, 1306), PLAYERS, strict=True):
+         text(x, 769, f"{sum(game['players'][role]['score'] for game in results['games'].values())} / {8 * len(results['games'])}", "large", "white", 230, "rs")
+     text(32, 881, "Each white light is a hit or return. The clock measures the full round trip per reply.", "text", SUB)
+-    text(32, 924, "Local practice   /   I used the first eight points in each game.", "label", BLUE)
++    text(32, 924, "Development replay   /   I tested this change after seeing the results.", "label", BLUE)
+     yield frame.tobytes(), 120
+
+
+--- a/build.py
++++ b/build.py
+@@ -1,4 +1,4 @@
+-"""Build an offline contest player from the issue 389 notebook and a source patch."""
++"""Build an offline contest player from the issue 395 notebook and a source patch."""
+ from argparse import ArgumentParser
+ from hashlib import sha256
+ import json
+@@ -9,7 +9,7 @@
+ from tempfile import TemporaryDirectory
+
+
+-PARENT = "34ba5f74331404a30becdd0f58142ab0566c4cdf056124175f63f7c8af242baa"
++PARENT = "9dfac524b34c872bf3c81998edc785f13f0859b736c4c1456cfc0b633e603479"
+
+
+ def build(parent, source, kit, benchmarks, output):
+@@ -39,7 +39,7 @@
+             cell["source"] = body.splitlines(keepends=True)
+             modules[name] = data
+     updated = (json.dumps(book, indent=1) + "\n").encode()
+-    expected = {"paddle.py", "targeting.py"}
++    expected = {"targeting.py"}
+     if set(changed) != expected or dict(python_cells(json.loads(updated))) != modules:
+         raise ValueError("Module round trip differs")
+     folder = output / "modules"

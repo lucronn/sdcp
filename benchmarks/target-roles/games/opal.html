@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Scrap Orbit</title>
+<style>
+  body { margin: 0; overflow: hidden; background: #0c0b20; }
+  canvas { display: block; cursor: crosshair; }
+</style>
+<canvas width="640" height="400" aria-label="Scrap Orbit"></canvas>
+<script>
+"use strict";
+const canvas = document.querySelector("canvas");
+const ctx = canvas.getContext("2d");
+const turn = Math.PI * 2;
+const drone = { x: 320, y: 213, radius: 27 };
+const mines = [
+  { x: 211, y: 202, radius: 29 },
+  { x: 429, y: 279, radius: 29 }
+];
+let tick = 0;
+let score = 0;
+let phase = 0;
+let jamUntil = 0;
+let shot = null;
+
+function moveObjects() {
+  const angle = turn * (tick + phase) / 300;
+  drone.x = 320 + 225 * Math.sin(angle);
+  drone.y = 213 + 104 * Math.sin(2 * angle);
+  mines[0].x = 173 + 38 * Math.cos(turn * tick / 180);
+  mines[0].y = 202 + 52 * Math.sin(turn * tick / 216);
+  mines[1].x = 467 - 38 * Math.cos(turn * tick / 220);
+  mines[1].y = 214 + 65 * Math.cos(turn * tick / 240);
+}
+
+canvas.addEventListener("click", event => {
+  if (event.button !== 0 || tick < jamUntil) return;
+  const x = event.offsetX;
+  const y = event.offsetY;
+  const hit = object => Math.hypot(x - object.x, y - object.y) <= object.radius;
+  shot = { x, y, tick, color: "#95b9ff" };
+  // Mines pass in front of the drone and intercept shots in the overlap.
+  if (mines.some(hit)) {
+    jamUntil = tick + 20;
+    shot.color = "#ff4151";
+  } else if (hit(drone)) {
+    score = Math.min(8, score + 1);
+    phase += 100;
+    shot.color = "#ffdf24";
+    moveObjects();
+  }
+});
+
+function disc(x, y, radius, color) {
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.arc(x, y, radius, 0, turn);
+  ctx.fill();
+}
+
+const sky = ctx.createLinearGradient(0, 36, 0, 400);
+sky.addColorStop(0, "#0f0f29");
+sky.addColorStop(1, "#31265a");
+
+function drawSpace() {
+  ctx.fillStyle = sky;
+  ctx.fillRect(0, 0, 640, 400);
+  for (let i = 0; i < 103; i++) {
+    const x = (i * 251 + 81) % 640;
+    const y = 44 + (i * i * 23 + i * 17) % 350;
+    const size = i % 8 === 0 ? 2 : 1;
+    ctx.fillStyle = i % 3 ? "#68628a" : "#a099c0";
+    ctx.fillRect(x, y, size, size);
+  }
+  disc(106, 1047, 723, "#65599a");
+  disc(106, 1047, 720, "#463a78");
+  disc(106, 1047, 699, "#342e60");
+  disc(106, 1047, 682, "#2a2652");
+  ctx.strokeStyle = "#49416b";
+  ctx.beginPath();
+  ctx.ellipse(320, 207, 370, 111, -0.41, 0, turn);
+  ctx.stroke();
+}
+
+function drawDrone() {
+  ctx.save();
+  ctx.translate(drone.x, drone.y);
+  disc(0, 0, drone.radius, "#ffbf07");
+  disc(0, -2, 25, "#ffdf24");
+  ctx.fillStyle = "#342539";
+  ctx.beginPath();
+  ctx.roundRect(-18, -9, 36, 16, 8);
+  ctx.fill();
+  ctx.fillStyle = "#fffad3";
+  ctx.fillRect(-10, -5, 4, 8);
+  ctx.fillRect(6, -5, 4, 8);
+  ctx.fillStyle = "#ce8500";
+  for (const x of [-6, -1, 4]) ctx.fillRect(x, 13, 2, 5);
+  ctx.strokeStyle = "#fff8a0";
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.arc(0, 0, 22, 3.9, 4.9);
+  ctx.stroke();
+  ctx.restore();
+}
+
+function drawMine(mine) {
+  ctx.save();
+  ctx.translate(mine.x, mine.y);
+  disc(0, 0, mine.radius, "#bd1836");
+  disc(0, -2, 27, "#ff3547");
+  ctx.fillStyle = "#971c38";
+  for (let i = 0; i < 8; i++) {
+    ctx.fillRect(-3, -26, 6, 5);
+    ctx.rotate(turn / 8);
+  }
+  disc(0, -3, 13, "#48132b");
+  ctx.fillStyle = "#48132b";
+  ctx.fillRect(-8, 4, 16, 10);
+  ctx.fillStyle = "#ff7b77";
+  ctx.fillRect(-9, -5, 7, 5);
+  ctx.fillRect(2, -5, 7, 5);
+  ctx.fillRect(-4, 9, 2, 5);
+  ctx.fillRect(2, 9, 2, 5);
+  ctx.restore();
+}
+
+function drawShot() {
+  if (!shot) return;
+  const age = tick - shot.tick;
+  if (age > 6) return;
+  ctx.save();
+  ctx.globalAlpha = 1 - age / 7;
+  ctx.strokeStyle = shot.color;
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.arc(shot.x, shot.y, 6 + age * 4, 0, turn);
+  ctx.stroke();
+  ctx.restore();
+}
+
+function drawHeader() {
+  ctx.fillStyle = "#0c0b20";
+  ctx.fillRect(0, 0, 640, 39);
+  ctx.fillStyle = "#d8c7ff";
+  ctx.font = "bold 17px monospace";
+  ctx.fillText("SCRAP ORBIT", 16, 23);
+  const jammed = tick < jamUntil;
+  ctx.fillStyle = jammed ? "#ff6572" : "#86e4e4";
+  ctx.font = "bold 14px monospace";
+  ctx.fillText(jammed ? "JAMMED" : "LASER", 507, 22);
+  for (let i = 0; i < 5; i++) {
+    ctx.fillStyle = i * 4 < jamUntil - tick ? "#56233b" : "#86e4e4";
+    ctx.fillRect(569 + 11 * i, 11, 7, 12);
+  }
+  for (let i = 0; i < 8; i++) {
+    disc(208 + 32 * i, 16, 10, i < score ? "#ffffff" : "#484e55");
+  }
+}
+
+function frame() {
+  tick++;
+  moveObjects();
+  drawSpace();
+  drawDrone();
+  mines.forEach(drawMine);
+  drawShot();
+  drawHeader();
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</html>
