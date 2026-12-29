@@ -1,0 +1,491 @@
+--- a/agent.py
++++ b/agent.py
+@@ -6623,6 +6623,7 @@
+ def automatic_runner(text):
+     return re.search(r'\b(?:auto[- ]?runn?(?:er|ing)?|endless runner|'
+                      r'(?:run\w*|mov\w*|scroll\w*|advances?)(?: forward)? (?:automatically|on (?:its|their|your) own)|'
++                     r'forward (?:movement|motion|travel) is automatic|'
+                      r'automatically (?:runs?|moves?|scrolls?|advances?))\b', text)
+ 
+ 
+@@ -6752,9 +6753,48 @@
+         self.speed = None
+         self.last_jump = -2.
+         self.jump_recovery = .42
++        self.takeoff = None
++        self.airborne = False
++
++    @staticmethod
++    def opening_sprite(image):
++        """A lone runner can jump before the scrolling floor fills the viewport."""
++        gray = image.convert("L")
++        w, h = gray.size
++        background = gray.getpixel((0, 0))
++        mask = gray.point([255 if abs(c - background) > 80 else 0 for c in range(256)])
++        boxes = [(l, t, r, b) for l, t, r, b in component_boxes(mask, join_letters=True)
++                 if w * .02 < r - l < w * .2 and h * .03 < b - t < h * .3
++                 and (r < w / 3 or l > 2 * w / 3)]
++        return boxes[0] if len(boxes) == 1 else None
++
++    def first_landing(self, image, now):
++        # A shared key can launch the runner into the air. Measure that flight
++        # before taking the first free jump on a clear, still-opening course.
++        if self.takeoff is None:
++            return False
++        standing, start = self.takeoff
++        actor = self.opening_sprite(image)
++        l, t, r, b = standing
++        if not actor or now - start > 1 or abs(actor[0] - l) > (r - l) / 2:
++            self.takeoff = None
++            return False
++        height = b - t
++        if actor[3] < b - height:
++            self.airborne = True
++        if self.airborne and abs(actor[3] - b) <= .2 * height:
++            self.takeoff = None
++            self.jump_recovery = now - start
++            self.last_jump = now
++            return True
++        return False
+ 
+     def decide(self, image, obs):
+         scene = runner_objects(image)
++        if scene is None and self.first_landing(image, obs.elapsed_s):
++            return "press_key", {"key": self.key}
++        if scene is not None:
++            self.takeoff = None
+         now = obs.elapsed_s
+         if scene is None:
+             self.previous = []
+@@ -8138,6 +8178,236 @@
+     return None
+ 
+ 
++def pointer_phrases(controls, goal):
++    """Resolve a drop's source or an excluded object's noun before reading the gesture."""
++    from directed import requested_pair
++    from targeting import NOUN, PRIMARY, requested_color
++
++    gesture = " ".join(controls.split()).rstrip(".!")
++    text = " ".join(goal.split()).rstrip(".!")
++    gesture = re.sub(r"^(?:then|after that|next),? ", "", gesture)
++    button = r"(?:the )?(?:left|primary) (?:mouse )?button"
++    hold = re.fullmatch(
++        rf"(?:hold|keep|use|press and hold) {button}(?: down)? (?:to|as you|while you) drag"
++        r"(?: (?:the )?(?P<item>(?!and\b|then\b)[a-z]+))?,? (?:and |then )?"
++        r"(?:drop|release|let go)(?: it)?(?: to drop(?: it)?)?", gesture)
++    if hold:
++        noun = rf"(?:{NOUN}|tile|pad|box|bin|slot|block|piece|zone|ring|marker)"
++        item = rf"(?:the |an? )?{COLOR_NAME} "
++        source = rf"(?P<source>{item}(?P<name>{noun}))"
++        destination = rf"(?:onto|on|into|in|over|to) (?P<dest>{item}{noun})"
++        move = re.fullmatch(
++            rf"(?:move|place|pull|put) {source} {destination} by dragging(?: it)?", text)
++        if not move:
++            move = re.fullmatch(
++                rf"(?:grab|take|pick up|hold) {source},? (?:and |then )?drag it "
++                rf"(?:(?:over )?(?:so it lands|and (?:release|drop) it) )?{destination}", text)
++        if move and hold["item"] in (None, "it", move["name"]):
++            drop = f'drag {move["source"]} onto {move["dest"]}.'
++            if requested_pair(gesture, drop, COLOR_NAME):
++                return gesture, drop
++    elif re.fullmatch(rf"(?:use )?{PRIMARY} to (?:fire|shoot|take a shot)", gesture):
++        # Only bind "ones" in a warning to one previously named class of target.
++        if requested_color(controls, goal, COLOR_NAME):
++            return controls, goal
++        subjects = list(re.finditer(rf"{COLOR_NAME} (?P<noun>{NOUN})\b", text))
++        warning = re.search(rf"\b(?:avoid|avoiding|ignore|leave|dodge) (?:the )?{COLOR_NAME} (?P<pronoun>ones)\b", text)
++        if warning and len(subjects) == 1 and subjects[0].end() <= warning.start():
++            text = text[:warning.start("pronoun")] + subjects[0]["noun"] + text[warning.end():]
++        if requested_color("left click to fire", text, COLOR_NAME):
++            return "left click to fire", text
++    return controls, goal
++
++
++def launch_phrase(clause):
++    """Bind the command, keeping a following instruction separate from its conditions."""
++    clause = re.sub(r"^(?:first,? |please )", "", clause)
++    clause = re.sub(r"^leave (?:the )?settings as they are (?:and |then )", "", clause)
++    key, direct = round_binding(clause)
++    if key:
++        return ("press_key", key), not direct
++    label = named_round_button(clause)
++    if label:
++        return ("click", label), False
++    if re.fullmatch(rf"(?:(?:give it |make |use )?{CLICK_NOUN}|{CLICK_VERB})(?: once)? to {ROUND_PURPOSE}"
++                    rf"|{ROUND_PURPOSE} (?:with {CLICK_NOUN}|by {CLICK_GERUND})", clause):
++        return ("click", None), False
++    key = r"(?:the )?(space[ -]?bar|space|enter|return)(?: key)?"
++    match = re.fullmatch(rf"(?:press|tap|hit|use|push) {key}(?: once)? (?:to {ROUND_PURPOSE}|first)", clause)
++    if not match:
++        match = re.fullmatch(rf"(?:to )?{ROUND_PURPOSE}(?: by (?:pressing|tapping)| with|,? (?:press|hit|tap)) {key}", clause)
++    if match:
++        return ("press_key", "Space" if match[1].startswith("space") else "Enter"), False
++
++
++@lru_cache(maxsize=64)
++def entry_brief(controls, goal):
++    """Read the start independently of how completely we can play the round."""
++    text = controls + ". " + goal
++    ordinary = controls, goal, None
++    if not re.search(r"\b(?:start\w*|begin\w*|launch\w*|play|get going|first)\b", text):
++        return ordinary
++    runner = automatic_runner(text) and re.search(r"\b(?:jump|hop|leap)\w*\b", text)
++    board = (re.search(r"\b(?:mines?|minefield|dis[ck]s?|connect four|four in a row)\b", text)
++             and re.search(r"\b(?:board|column|flip|square|tiles?|cells?|slots?|in a row|bracket|diagonal)\w*\b", text))
++    mouse = (re.search(COLOR_NAME, text) and re.search(r"\b(?:mouse|click\w*|tap|drag\w*)\b", text)
++             and re.search(r"\b(?:drag\w*|shoot\w*|fire|shots?|targets?|hit|aim\w*)\b", text))
++    from targeting import immediate_click
++    if not (runner or board or mouse) or immediate_click(controls, goal):
++        return ordinary
++
++    # Keep a condition attached to the whole instruction, even across a comma.
++    trigger = r"\b(?:start(?:s|ing)?|begin(?:s|ning)?|launch(?:es)?|get (?:started|going)|to play)\b"
++    cue = r"\b(?:press|click|hit|tap|push|space|enter|return|key|button|use|select)\b"
++    found = []
++    parts = [[], []]
++    for index, field in enumerate((controls, goal)):
++        for clause in re.split(r"[.!;\n]+", field):
++            clause = " ".join(clause.split())
++            if not clause:
++                continue
++            first, _, follow = clause.partition(", then ")
++            if runner:
++                shared = re.fullmatch(r"(.+? to (?:start|begin|play)(?: the (?:game|run))?) and "
++                                      r"(?:also )?(?:to )?(jump|hop|leap)", first)
++                if shared and not follow and shared_action_key(first, "jump|hop|leap"):
++                    first, follow = shared[1], "use space to " + shared[2]
++            if not (re.search(trigger, first) or re.search(BUTTON_MENTION, first)
++                    or re.fullmatch(r"(?:hit|press|tap|use) (?:the )?(?:enter|space(?: bar)?) first", first)):
++                parts[index].append(clause)
++                continue
++            command = launch_phrase(first)
++            if not command:
++                if re.search(cue, first) or re.search(BUTTON_MENTION, first):
++                    return None
++                parts[index].append(clause)
++                continue
++            if follow and re.search(trigger + r"|\b(?:if|unless|until|except|instead|when|after|before)\b", follow):
++                return None
++            found.append(command)
++            if follow:
++                parts[index].append(follow)
++    if not found:
++        return ordinary
++    if len(found) != 1 or re.search(
++            r"\b(?:never|do not|don't|only if|unless|except|instead|disabled|wait for|wait until|"
++            r"right[ -]click|double[ -]click|after the (?:bell|signal)|hold space)\b", controls):
++        return None
++    opening, guarded = found[0]
++    tool, value = opening
++    play, objective = (". ".join(sentences) for sentences in parts)
++    if runner and value == "Space":
++        # "That key" must refer to the only control just introduced.
++        play = re.sub(r"^(?:that(?:'s| is)|it(?:'s| is)) (?:your |the )?(jump|hop|leap) key(?: too)?$",
++                      r"use space to \1", play)
++        play = re.sub(r"\bspace(?: bar)? for (?:each |every |a )?(jump|hop|leap)\b", r"space to \1", play)
++    if mouse and not board and not runner:
++        play, objective = pointer_phrases(play, objective)
++    if tool == "press_key":
++        header = f"press {value.lower()} to start"
++    else:
++        header = f"click {value} to start" if value else "click to start"
++    return header + ". " + play, objective, (opening, guarded)
++
++
++def entry_frames(obs, *, pair=False):
++    grid, fps = obs.info.get("grid_frames"), obs.info.get("fps")
++    frames = obs.frames
++    if pair and type(grid) is int:
++        grid = min(len(frames), grid)
++    return (type(grid) is int and grid >= 2 and type(fps) is int and fps > 0
++            and type(obs.frame) is int and obs.frame >= grid and obs.image
++            and len(frames) >= grid and frames[-1][1] == obs.image
++            and round(obs.elapsed_s * fps) == obs.frame
++            and all(jpeg and round(t * fps) == obs.frame - grid + i
++                    for i, (t, jpeg) in enumerate(frames[-grid:], 1)))
++
++
++def key_prompt(jpeg, key):
++    """Check the printed key, including captions above a sparse playfield."""
++    if key not in ("Space", "Enter"):
++        return board_button(jpeg, key.lower()) is not None
++    gray = game_thumbnail(jpeg, 896).convert("L")
++    seen = set()
++    for plane in (gray, ImageChops.invert(gray)):
++        low, high = plane.getextrema()
++        mask = plane.point(threshold(round(low + .60 * (high - low))))
++        for l, t, r, b in component_boxes(mask, join_letters=True):
++            if b - t < 8 or not 1.6 < (r - l) / (b - t) < 4.8:
++                continue
++            patch = plane.crop((l - 3, t - 3, r + 3, b + 3))
++            for word in ("Space", "Enter"):
++                shapes = label_shapes(word.lower())[1]
++                score, _, separate, _ = print_match(patch, shapes, len(word))
++                if score < (.36 if separate else .33):
++                    seen.add(word)
++    return seen == {key}
++
++
++class RoundEntry:
++    """Send one command. Let gameplay see only a released, acknowledged playfield."""
++    def __init__(self, command, board):
++        self.opening = command
++        self.actor = None
++        self.board = board
++        self.title = None
++        self.sent = self.applied = None
++        self.last = -1
++        self.invalid = False
++
++    def advance(self, obs):
++        from action_receipt import applied
++
++        skip = "skip", {}
++        if self.invalid or type(obs.frame) is not int or obs.frame <= self.last:
++            return skip
++        self.last = obs.frame
++        tool, value = self.opening
++        if self.sent is not None and self.applied is None:
++            if not applied(obs.last_action or {}, tool, self.sent, obs.frame):
++                self.invalid = True
++                return skip
++            self.applied = obs.frame
++        if (not entry_frames(obs) or obs.program_left_s > 0 or obs.held.get("keys")
++                or obs.held.get("buttons") or any(s.get("keys") or s.get("buttons") for s in obs.program)):
++            return skip
++        try:
++            with Image.open(BytesIO(obs.image)) as image:
++                if image.size != (obs.info["width"], obs.info["height"]):
++                    return skip
++                if self.board and self.board.visible(obs.image, image):
++                    return None
++                if self.applied is not None:
++                    if self.board or obs.frame <= self.applied:
++                        return skip
++                    scene = round_scene(image)
++                    if not round_scene_changed(self.title, scene):
++                        return skip
++                    if tool == "press_key" and key_prompt(obs.image, value):
++                        return skip
++                    if tool == "click" and opening_point(obs, game_thumbnail(obs.image, 256), value):
++                        return skip
++                    return None
++                if any(jpeg != obs.image for _, jpeg in obs.frames[-obs.info["grid_frames"]:]):
++                    self.invalid = True
++                    return skip
++                if tool == "click":
++                    args = opening_point(obs, game_thumbnail(obs.image, 256), value)
++                    if args is None:
++                        return skip
++                else:
++                    if not key_prompt(obs.image, value):
++                        return skip
++                    args = {"key": value}
++                self.title = round_scene(image)
++                if not self.board and tool == "press_key":
++                    self.actor = Runner.opening_sprite(game_thumbnail(obs.image, 384))
++                self.sent = obs.frame
++                return tool, args
++        except (OSError, ValueError, Image.DecompressionBombError):
++            return skip
++
++
+ def pointer_gameplay(controls, goal, opening):
+     """Remove only an entire, unambiguous start binding. Leave restrictions intact."""
+     from directed import requested_pair
+@@ -8200,13 +8470,17 @@
+         self.last_frame = frame
+         tool, value = opening
+         if self.pending is not None:
+-            if frame < self.pending or not merge_receipt(obs, tool):
++            from action_receipt import applied
++            receipt = obs.last_action or {}
++            if (frame < self.pending or not merge_receipt(obs, tool)
++                    or (("run_frame" in receipt or "received_frame" in receipt)
++                        and not applied(receipt, tool, self.pending - grid, frame))):
+                 self.controls = None
+                 return skip
+             self.applied = frame
+             self.pending = None
+         if (obs.held.get('buttons') or obs.held.get('keys') or obs.program_left_s > 0
+-                or any(step.get('buttons') for step in obs.program)):
++                or any(step.get('keys') or step.get('buttons') for step in obs.program)):
+             return skip
+         if (not obs.frames or not obs.image or obs.frames[-1][1] != obs.image
+                 or round(obs.frames[-1][0] * fps) != frame):
+@@ -8223,6 +8497,8 @@
+         scene = round_scene(image)
+         stamp = game_stamp(scene)
+         if self.title is None:
++            if not guarded and any(jpeg != obs.image for _, jpeg in obs.frames):
++                return skip
+             self.title = stamp
+             if guarded:
+                 self.next_try = frame + round(.8 * fps)
+@@ -8240,20 +8516,35 @@
+             self.attempts = 0
+             drag.attempt = None
+             self.next_try = frame + round(.8 * fps) if guarded else frame
+-        if change >= 4.5 and self.applied is not None and frame > self.applied:
++        if change >= 2 and self.applied is not None and frame > self.applied:
++            if not self.playing and tool == 'press_key' and change < 4.5 and key_prompt(obs.image, value):
++                return skip
+             if not self.playing and tool == 'click' and opening_point(obs, image, value):
+                 return skip
+             self.playing = True
+             return None
+-        if self.playing or change >= 2 or frame < self.next_try or self.attempts >= 2:
++        if self.playing or change >= 2 or frame < self.next_try or self.attempts:
+             return skip
++        if not entry_frames(obs, pair=True) or any(jpeg != obs.image for _, jpeg in obs.frames):
++            return skip
++        if tool == 'press_key':
++            low, high = image.convert("L").getextrema()
++            if high - low > 20 and not key_prompt(obs.image, value):
++                # Some waiting screens already display both pieces. Require
++                # a stationary, explicitly directed pair and no competing key.
++                from directed import locate, requested_pair
++                colors = requested_pair(self.controls, obs.info["description"], COLOR_NAME)
++                size = obs.info["width"], obs.info["height"]
++                if not colors or not locate(obs.image, size, colors, hue_mask, component_boxes):
++                    return skip
++                if key_prompt(obs.image, "Enter" if value == "Space" else "Space"):
++                    return skip
+         params = opening_point(obs, image, value) if tool == 'click' else {'key': value}
+         if params is None:
+             if not self.attempts:
+                 self.title = None
+             return skip
+         self.pending = frame + obs.info['grid_frames']
+-        self.next_try = frame + round(1.6 * fps)
+         self.attempts += 1
+         return tool, params
+ 
+@@ -8432,7 +8723,10 @@
+     restrictions = r"\b(?:if|unless|instead|never|not|disabled|until|provided|except)\b|n['’]t\b"
+     if not re.search(restrictions, controls + " " + goal):
+         controls, goal = mouse_instructions(controls, goal)
+-    controls, goal = opening_clauses(controls), opening_clauses(goal)
++    # A single verb coordinated with a launch can share its key.
++    if not re.search(r"\b(?:start|begin|play) and (?:jump|hop|leap)\b", controls):
++        controls = opening_clauses(controls)
++    goal = opening_clauses(goal)
+     boundary = r"(?<=[.!?])\s+"
+     parts = re.split(boundary, goal.strip())
+     clauses = re.split(boundary, controls.strip())
+@@ -8483,8 +8777,8 @@
+         self.leg = 0
+ 
+     def configure(self, controls, goal):
+-        self.brief = controls, goal
+-        self.board_start = None
++        self.original = self.brief = controls, goal
++        self.board_start = self.pointer_start = self.entry = None
+         gesture = swap_gesture(controls, goal)
+         self.swaps = LineSwap(gesture) if gesture else None
+         if self.swaps is not None:
+@@ -8763,18 +9057,37 @@
+     def decide(self, obs):
+         now = obs.elapsed_s
+         original = str(obs.info.get('controls', '')).lower(), str(obs.info.get('description', '')).lower()
+-        controls, goal = game_instructions(*original)
++        parsed = entry_brief(*game_instructions(*original))
++        if parsed is None:
++            return 'skip', {}
++        controls, goal, command = parsed
+         if (controls, goal) != original:
+             from copy import copy
+             obs = copy(obs)
+             obs.info = dict(obs.info, controls=controls, description=goal)
+-        if (controls, goal) != self.brief:
++        if (controls, goal) != self.brief or original != self.original:
+             self.configure(controls, goal)
++            self.original = original
++            if command:
++                if self.pointer_start is None:
++                    self.entry = RoundEntry(command[0], self.board_start)
++                    self.board_start = self.opening = None
++                else:
++                    self.opening, guarded = command
++                    self.guarded_start = self.opening[1] if guarded else None
+             self.title = self.attempt = None
+             self.started = False
+             self.confirmed_title = False
+             self.start_attempts = 0
+             self.next_look = now
++        if self.entry:
++            response = self.entry.advance(obs)
++            if response is not None:
++                return response
++            if (self.entry.applied and self.entry.actor and getattr(self, "runner", None)
++                    and self.entry.opening == ("press_key", self.runner.key)):
++                self.runner.takeoff = self.entry.actor, self.entry.applied / obs.info["fps"]
++            self.entry = None
+         if self.board_start is not None:
+             response = self.board_start.advance(obs)
+             if response is not None:
+--- a/column_game.py
++++ b/column_game.py
+@@ -35,7 +35,8 @@
+         )
+         and re.search(
+             r"\b(?:you (?:go|move|play|drop) first|(?:your turn|play) on (?:the |an )?empty board|"
+-            r"you (?:take|have) the (?:first|opening) (?:turn|move))\b",
++            r"you (?:take|have|get) the (?:first|opening) (?:turn|move))\b|"
++            r"(?:^|[.!?;]\s+)(?:play|move|go|drop) first\b",
+             text,
+         )
+         is not None
+@@ -43,7 +44,10 @@
+             r"\b(?:avoid|must not|do not|never|don't|lose (?:by|if you))\s+"
+             r"(?:connect|align|make|form|get|build|lin|creat|plac)|"
+             r"\b(?:diagonal\w*|slant\w*)[^.;!]*?\b(?:not|never|invalid|excluded|disabled|forbidden)\b|"
+-            r"\b(?:exclude|except|no|without) diagonal|\byou (?:go|move|play) second|\b(?:computer|opponent) (?:moves?|plays?|goes?) first\b",
++            r"\b(?:exclude|except|no|without) diagonal|\byou (?:go|move|play|drop) second|"
++            r"\byou (?:get|take|have) the second (?:move|turn)\b|"
++            r"\b(?:computer|opponent) (?:(?:moves?|plays?|goes?|drops?) first|"
++            r"(?:gets?|takes?|has) the (?:first|opening) (?:turn|move))\b",
+             text,
+         )
+     )
+--- a/disc_board.py
++++ b/disc_board.py
+@@ -31,15 +31,17 @@
+             and re.search(r'\b(?:flip|captur|turn|convert|chang|switch|becom|revers|claim|yours|take over)\w*', brief)
+             and re.search(r'\b(?:most|more|outnumber\w*|majority|greater|larger|higher|exceed\w*)\b', goal)):
+         return None
+-    if re.search(r"\b(?:fewest|fewer|minority|less than|the least|lose by|do not flip|avoid flipping)\b", brief):
++    if re.search(r"\b(?:fewest|fewer|minority|less than|the least|lose by|avoid flipping|"
++                 r"(?:do not|don't|never) (?:flip|play|place|put down))\b", brief):
+         return None
+     if re.search(r'\b(?:black|white)\s*(?:and|or|/)\s*(?:white|black)\b', brief):
+         return None
+     roles = re.findall(r'(?:\byou (?:play(?: as)?|are)|\byour (?:dis[ck]s|pieces) are|'
+-                       r'(?:^|[.!?] )as) (black|white)\b', brief)
++                       r'(?:^|[.!?] )(?:play )?as) (black|white)\b', brief)
+     roles += re.findall(r"\b(?:you['’]re|you control|your colou?r is|you take|you have) (black|white)\b", brief)
+     roles += re.findall(r"\bto play (?:as )?(black|white) against\b", brief)
+-    opponent = re.findall(r'\b(?:computer|opponent) (?:plays?(?: as)?|is|uses) (black|white)\b', brief)
++    opponent = re.findall(r'\b(?:computer|opponent) (?:plays?(?: as)?|is|uses|controls|takes care of) '
++                          r'(?:the )?(black|white)\b', brief)
+     opponent += re.findall(r"\bagainst (?:the )?(?:computer|opponent)['’]s (black|white)\b", brief)
+     placed = re.findall(r'\b(?:place|put down) (?:a |an |your )?(black|white) dis[ck]\b', controls)
+     # A declared placement and an opposing computer color can assign the side together.
+--- a/minefield.py
++++ b/minefield.py
+@@ -19,7 +19,13 @@
+ 
+ def minefield_rules(controls, goal):
+     controls, goal = controls.lower(), goal.lower()
+-    if not re.search(r"\b(?:clicks?|taps?)\b", controls) or not re.search(r"\b(?:reveal|uncover|open)\b", controls):
++    if not re.search(r"\b(?:clicks?|taps?)\b", controls):
++        return False
++    square = r"(?:square|tile|cell)"
++    covered = rf"(?:covered {square}|{square} that(?:['’]s| is) (?:still )?covered)"
++    if not re.search(r"\b(?:reveal|uncover|open)\b", controls) and not re.search(
++            rf"\b(?:click|tap) (?:a|the|any) {covered} to see what(?:['’]s| is) (?:there|underneath|inside)\b",
++            controls):
+         return False
+     if re.search(r"\b(?:right[- ]click|never|do not|don't|instead|only flag)\b", controls):
+         return False

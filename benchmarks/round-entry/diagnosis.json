@@ -1,0 +1,265 @@
+{
+  "diagnostic": "cf6e75dc74034255edca6bea996d6da78a77b29d5646d9c239678d3221d14c76",
+  "reference": "d8a79e7a25745a919d74ac05962f235624fe8a9e3909efd2b226713c3fbc1649",
+  "trial": "2a314a4b18427c76ea9c05a2ef5f4d34b7dc44531649adc6d032b6630bbbf0b6",
+  "judge": "415f721f25389f34a7f7b4b939a5ce1adeff064b0580bbec351f8f3db07a7fbb",
+  "reference_matches": {
+    "positive": 5,
+    "adverse": 24
+  },
+  "trial_matches": {
+    "positive": 12,
+    "adverse": 24
+  },
+  "positive": {
+    "gained": [
+      "runner-4",
+      "drag-2",
+      "columns-2",
+      "columns-4",
+      "discs-2",
+      "discs-3",
+      "field-3",
+      "field-4"
+    ],
+    "lost": [
+      "drag-3"
+    ],
+    "retained": [
+      "runner-1",
+      "columns-1",
+      "discs-1",
+      "field-1"
+    ],
+    "both_missed": [
+      "runner-2",
+      "runner-3",
+      "drag-1",
+      "drag-4",
+      "aim-1",
+      "aim-2",
+      "aim-3",
+      "aim-4",
+      "columns-3",
+      "discs-4",
+      "field-2"
+    ]
+  },
+  "stages": {
+    "family_filter": 2,
+    "pointer_gameplay": 2,
+    "launch_grammar": 8
+  },
+  "camera_matches": {
+    "press_key": 8,
+    "click": 4
+  },
+  "misses": {
+    "runner-2": {
+      "stage": "family_filter",
+      "expected": [
+        "press_key",
+        {
+          "key": "Space"
+        }
+      ],
+      "camera_match": true,
+      "families": [],
+      "command": null,
+      "entry_return_line": 8257
+    },
+    "runner-3": {
+      "stage": "family_filter",
+      "expected": [
+        "press_key",
+        {
+          "key": "Space"
+        }
+      ],
+      "camera_match": true,
+      "families": [],
+      "command": null,
+      "entry_return_line": 8257
+    },
+    "drag-1": {
+      "stage": "pointer_gameplay",
+      "expected": [
+        "press_key",
+        {
+          "key": "Space"
+        }
+      ],
+      "camera_match": true,
+      "families": [
+        "mouse"
+      ],
+      "command": [
+        [
+          "press_key",
+          "Space"
+        ],
+        false
+      ],
+      "entry_return_line": 8310,
+      "missing_pointer_controls": true,
+      "pointer_return_line": 8469
+    },
+    "drag-3": {
+      "stage": "launch_grammar",
+      "expected": [
+        "press_key",
+        {
+          "key": "Space"
+        }
+      ],
+      "camera_match": true,
+      "unparsed": "to start, hit the space bar once",
+      "families": [
+        "mouse"
+      ],
+      "command": null,
+      "entry_return_line": 8282
+    },
+    "drag-4": {
+      "stage": "pointer_gameplay",
+      "expected": [
+        "press_key",
+        {
+          "key": "Space"
+        }
+      ],
+      "camera_match": true,
+      "families": [
+        "mouse"
+      ],
+      "command": [
+        [
+          "press_key",
+          "Space"
+        ],
+        true
+      ],
+      "entry_return_line": 8310,
+      "missing_pointer_controls": true,
+      "pointer_return_line": 8469
+    },
+    "aim-1": {
+      "stage": "launch_grammar",
+      "expected": [
+        "click",
+        {
+          "y": 210,
+          "x": 319
+        }
+      ],
+      "camera_match": true,
+      "unparsed": "left-click the white play triangle to begin",
+      "families": [
+        "mouse"
+      ],
+      "command": null,
+      "entry_return_line": 8282
+    },
+    "aim-2": {
+      "stage": "launch_grammar",
+      "expected": [
+        "click",
+        {
+          "y": 210,
+          "x": 319
+        }
+      ],
+      "camera_match": true,
+      "unparsed": "start the round by clicking the white play triangle",
+      "families": [
+        "mouse"
+      ],
+      "command": null,
+      "entry_return_line": 8291,
+      "missing_pointer_controls": true,
+      "pointer_return_line": 8469
+    },
+    "aim-3": {
+      "stage": "launch_grammar",
+      "expected": [
+        "click",
+        {
+          "y": 210,
+          "x": 319
+        }
+      ],
+      "camera_match": true,
+      "unparsed": "to start, click the white triangular play button",
+      "families": [
+        "mouse"
+      ],
+      "command": null,
+      "entry_return_line": 8282
+    },
+    "aim-4": {
+      "stage": "launch_grammar",
+      "expected": [
+        "click",
+        {
+          "y": 210,
+          "x": 319
+        }
+      ],
+      "camera_match": true,
+      "unparsed": "click the white play triangle once to start the game",
+      "families": [
+        "mouse"
+      ],
+      "command": null,
+      "entry_return_line": 8282
+    },
+    "columns-3": {
+      "stage": "launch_grammar",
+      "expected": [
+        "press_key",
+        {
+          "key": "Enter"
+        }
+      ],
+      "camera_match": true,
+      "unparsed": "press enter to start with the default settings",
+      "families": [
+        "board"
+      ],
+      "command": null,
+      "entry_return_line": 8282
+    },
+    "discs-4": {
+      "stage": "launch_grammar",
+      "expected": [
+        "press_key",
+        {
+          "key": "Space"
+        }
+      ],
+      "camera_match": true,
+      "unparsed": "a tap on the space bar starts the round",
+      "families": [
+        "board"
+      ],
+      "command": null,
+      "entry_return_line": 8282
+    },
+    "field-2": {
+      "stage": "launch_grammar",
+      "expected": [
+        "press_key",
+        {
+          "key": "Enter"
+        }
+      ],
+      "camera_match": true,
+      "unparsed": "start the puzzle by tapping enter",
+      "families": [
+        "board"
+      ],
+      "command": null,
+      "entry_return_line": 8282
+    }
+  }
+}

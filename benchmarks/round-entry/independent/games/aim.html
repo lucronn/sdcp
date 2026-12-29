@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Beacon Drift</title>
+<style>
+  body { margin: 0; background: #071821; }
+  canvas { display: block; }
+</style>
+<canvas width="640" height="400" aria-label="Beacon Drift shooting range"></canvas>
+<script>
+"use strict";
+const canvas = document.querySelector("canvas");
+const ctx = canvas.getContext("2d");
+const playButton = new Path2D();
+playButton.moveTo(282, 145);
+playButton.lineTo(386, 209);
+playButton.lineTo(282, 273);
+playButton.closePath();
+
+let startTime = null;
+let now = 0;
+let hits = 0;
+let lockedUntil = 0;
+let flash = null;
+const buoys = [
+  { red: true,  x: 160, y: 112, speed: 80 },
+  { red: false, x: 445, y: 184, speed: -106 },
+  { red: true,  x: 498, y: 256, speed: -93 },
+  { red: false, x: 85,  y: 328, speed: 121 }
+];
+
+function label(text, x, y, size, color, align = "center") {
+  ctx.font = "bold " + size + "px sans-serif";
+  ctx.fillStyle = color;
+  ctx.textAlign = align;
+  ctx.fillText(text, x, y);
+}
+
+function circle(x, y, radius, fill) {
+  ctx.beginPath();
+  ctx.arc(x, y, radius, 0, Math.PI * 2);
+  ctx.fillStyle = fill;
+  ctx.fill();
+}
+
+function lights() {
+  ctx.fillStyle = "#071821";
+  ctx.fillRect(0, 0, 640, 32);
+  label("LIVE", 42, 21, 13, "#92b3c1", "left");
+  label("HITS", 185, 21, 13, "#92b3c1", "right");
+  ctx.fillStyle = startTime === null ? "#414650" : "#f5f5f5";
+  ctx.fillRect(16, 8, 16, 16);
+  for (let i = 0; i < 8; i++) {
+    ctx.fillStyle = i < hits ? "#f5f5f5" : "#414650";
+    ctx.fillRect(200 + 32 * i, 8, 16, 16);
+  }
+}
+
+function water() {
+  ctx.fillStyle = "#0c2836";
+  ctx.fillRect(0, 32, 640, 368);
+  ctx.strokeStyle = "#174659";
+  ctx.lineWidth = 2;
+  for (let y = 298; y <= 408; y += 12) {
+    ctx.beginPath();
+    for (let x = 0; x <= 640; x += 4) {
+      const swell = 8 * Math.sin(x / 34 + y / 47) + 10 * Math.cos(x / 64);
+      ctx.lineTo(x, y + swell);
+    }
+    ctx.stroke();
+  }
+}
+
+function menu() {
+  water();
+  label("BEACON DRIFT", 320, 94, 44, "#a8e6e6");
+  label("30 SECOND RANGE", 320, 119, 14, "#85b3bc");
+  ctx.fillStyle = "#ffffff";
+  ctx.fill(playButton);
+  ctx.fillStyle = "#0c2836";
+  ctx.fillRect(100, 299, 440, 62);
+  label("Click the white triangle to start", 320, 324, 21, "#c3e8ed");
+  label("Shoot red buoys. Avoid green buoys.", 320, 347, 15, "#9bc2ce");
+}
+
+function position(buoy) {
+  // Reflect at each end of the channel, keeping the whole target in view.
+  const distance = buoy.x - 40 + buoy.speed * now;
+  const phase = ((distance % 1120) + 1120) % 1120;
+  return {
+    x: 600 - Math.abs(560 - phase),
+    y: buoy.y + 6 * Math.sin(now * 1.6 + buoy.y - 112)
+  };
+}
+
+function drawBuoy(buoy) {
+  const {x, y} = position(buoy);
+  ctx.strokeStyle = "#538897";
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.ellipse(x, y + 14, 37, 12, 0, 0, Math.PI * 2);
+  ctx.stroke();
+  const color = buoy.red ? "#f23340" : "#22cf72";
+  circle(x, y, 26, color);
+  circle(x, y, 17, "#ebf9f0");
+  circle(x, y, 14, color);
+}
+
+function range() {
+  water();
+  ctx.fillStyle = "#0c2836";
+  ctx.fillRect(0, 63, 640, 302);
+  ctx.fillStyle = "#225061";
+  for (let y = 76; y <= 364; y += 72) {
+    ctx.fillRect(0, y, 640, 1);
+    for (let x = 16; x < 640; x += 32) ctx.fillRect(x, y - 3, 2, 7);
+  }
+  label("BEACON DRIFT", 16, 58, 17, "#a8e6e6", "left");
+  label(Math.ceil(30 - now) + "s", 622, 58, 18, "#cee9e9", "right");
+  label(now < lockedUntil ? "Shot blocked" : hits + " hits", 320, 58, 18, "#cee9e9");
+  for (const buoy of buoys) drawBuoy(buoy);
+  if (flash && now - flash.time < 0.3) {
+    const radius = 12 + (now - flash.time) * 80;
+    ctx.strokeStyle = flash.hit ? "#ffda87" : "#a9c8d4";
+    ctx.beginPath();
+    ctx.arc(flash.x, flash.y, radius, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+}
+
+canvas.addEventListener("mousedown", event => {
+  if (event.button !== 0) return;
+  const x = event.offsetX;
+  const y = event.offsetY;
+  if (startTime === null) {
+    if (ctx.isPointInPath(playButton, x, y)) {
+      startTime = performance.now();
+      canvas.style.cursor = "crosshair";
+    }
+    return;
+  }
+  if (now >= 30 || now < lockedUntil) return;
+  flash = {x, y, time: now, hit: false};
+  for (const buoy of buoys) {
+    const target = position(buoy);
+    if (Math.hypot(target.x - x, target.y - y) > 26) continue;
+    if (buoy.red) {
+      hits++;
+      flash.hit = true;
+      // Reappear at the far end without changing the channel speed.
+      buoy.x = (target.x < 320 ? 528 : 112) - buoy.speed * now;
+      lockedUntil = now + 0.12;
+    } else {
+      lockedUntil = now + 1;
+    }
+    break;
+  }
+});
+
+function frame(timestamp) {
+  if (startTime === null) {
+    menu();
+  } else {
+    now = Math.max(0, (timestamp - startTime) / 1000);
+    if (now < 30) {
+      range();
+    } else {
+      water();
+      label("Range closed", 320, 180, 40, "#a8e6e6");
+      label(hits + " red buoys hit", 320, 225, 24, "#c3e8ed");
+    }
+  }
+  lights();
+  requestAnimationFrame(frame);
+}
+frame(0);
+</script>
+</html>

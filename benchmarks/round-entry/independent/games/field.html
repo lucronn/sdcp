@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Slate Hollow</title>
+<style>body { margin: 0 } canvas { display: block }</style>
+<canvas width="640" height="400"></canvas>
+<script>
+"use strict";
+const canvas = document.querySelector("canvas");
+const ctx = canvas.getContext("2d");
+const side = 8;
+const size = 40;
+const left = 24;
+const topEdge = 56;
+const navy = "#152439";
+const cream = "#fff6df";
+const gold = "#f6c66d";
+const red = "#e96755";
+const mines = new Set([2, 6, 9, 20, 23, 26, 33, 38, 43, 45, 55, 58]);
+const safeCount = side * side - mines.size;
+const opened = new Set();
+let active = false;
+let locked = false;
+let safe = 0;
+let picks = 0;
+
+function rect(x, y, w, h, color) {
+  ctx.fillStyle = color;
+  ctx.fillRect(x, y, w, h);
+}
+function text(label, x, y, size, color, align = "left") {
+  ctx.fillStyle = color;
+  ctx.textAlign = align;
+  ctx.font = "bold " + size + "px sans-serif";
+  ctx.fillText(label, x, y);
+}
+function drawMine(x, y) {
+  ctx.save();
+  ctx.translate(x, y);
+  for (let i = 0; i < 4; i++) {
+    rect(-2, -14, 4, 28, navy);
+    ctx.rotate(Math.PI / 4);
+  }
+  ctx.beginPath();
+  ctx.arc(0, 0, 10, 0, Math.PI * 2);
+  ctx.fillStyle = navy;
+  ctx.fill();
+  rect(-5, -5, 4, 4, cream);
+  ctx.restore();
+}
+
+function neighbors(index) {
+  const row = Math.floor(index / side);
+  const col = index % side;
+  const cells = [];
+  for (let y = Math.max(0, row - 1); y <= Math.min(side - 1, row + 1); y++) {
+    for (let x = Math.max(0, col - 1); x <= Math.min(side - 1, col + 1); x++) {
+      const other = y * side + x;
+      if (other !== index) cells.push(other);
+    }
+  }
+  return cells;
+}
+function countMines(index) {
+  return neighbors(index).filter(other => mines.has(other)).length;
+}
+function uncover(index) {
+  if (opened.has(index)) return;
+  opened.add(index);
+  safe++;
+  if (countMines(index) === 0) {
+    for (const next of neighbors(index)) uncover(next);
+  }
+}
+function tile(index) {
+  const x = left + size * (index % side);
+  const y = topEdge + size * Math.floor(index / side);
+  if (!opened.has(index)) {
+    rect(x + 1, y + 1, 38, 38, "#28535f");
+    rect(x + 1, y + 1, 38, 34, "#67b9b1");
+    rect(x + 1, y + 1, 38, 3, "#96d8c9");
+    rect(x + 1, y + 1, 3, 34, "#96d8c9");
+    return;
+  }
+  if (mines.has(index)) {
+    rect(x + 1, y + 1, 38, 38, red);
+    drawMine(x + 20, y + 20);
+    return;
+  }
+  rect(x + 1, y + 1, 38, 38, cream);
+  const count = countMines(index);
+  const colors = [navy, "#18559b", "#13744a", "#be4337", "#633596"];
+  if (count) text(count, x + 20, y + 29, 25, colors[count] || navy, "center");
+}
+function panel() {
+  text("Slate Hollow", 372, 93, 33, cream);
+  rect(374, 113, 228, 2, "#52647a");
+  text("SAFE SQUARES", 374, 146, 14, "#a9d4d2");
+  text(safe + " / " + safeCount, 372, 192, 40, cream);
+  text("12 mines in the field", 374, 221, 18, gold);
+  if (safe === safeCount) {
+    text("Survey complete", 374, 282, 24, gold);
+  } else if (locked) {
+    text("Mine hit", 374, 282, 25, red);
+    text("Digging paused for 2 s", 374, 313, 17, cream);
+  } else {
+    text("Left-click to reveal.", 374, 274, 18, cream);
+    text("Numbers count mines", 374, 310, 16, "#b6c7d8");
+    text("in all eight directions.", 374, 333, 16, "#b6c7d8");
+    text("First pick is safe.", 374, 367, 16, gold);
+  }
+}
+function paint() {
+  rect(0, 0, 640, 400, navy);
+  rect(0, 0, 640, 34, "#0c1829");
+  text("SURVEY", 46, 22, 15, cream);
+  text("8 × 8", 595, 22, 15, cream, "right");
+  for (let i = 0; i < side * side; i++) tile(i);
+  panel();
+  if (!active) {
+    rect(24, 56, 320, 320, "rgba(12,24,41,0.57)");
+    rect(47, 124, 274, 184, navy);
+    rect(47, 124, 274, 4, gold);
+    text("Find every", 184, 171, 28, cream, "center");
+    text("safe square", 184, 204, 28, cream, "center");
+    rect(72, 232, 224, 48, gold);
+    text("Press ENTER to start", 184, 263, 18, navy, "center");
+  }
+  const light = "#f5f5f5";
+  const dark = "#414650";
+  rect(16, 8, 16, 16, active ? light : dark);
+  for (let i = 0; i < 8; i++) {
+    rect(200 + 32 * i, 8, 16, 16, i < picks ? light : dark);
+  }
+}
+window.addEventListener("keydown", event => {
+  if (event.key !== "Enter" && event.code !== "Enter") return;
+  event.preventDefault();
+  if (active || event.repeat) return;
+  active = true;
+  paint();
+});
+canvas.addEventListener("click", event => {
+  if (!active || locked || safe === safeCount || event.button !== 0) return;
+  const col = Math.floor((event.offsetX - left) / size);
+  const row = Math.floor((event.offsetY - topEdge) / size);
+  if (col < 0 || col >= side || row < 0 || row >= side) return;
+  const index = row * side + col;
+  if (opened.has(index)) return;
+  if (opened.size === 0 && mines.delete(index)) {
+    // The spare corner is never mined on the initial board.
+    mines.add(63);
+  }
+  if (mines.has(index)) {
+    opened.add(index);
+    locked = true;
+    setTimeout(() => {
+      locked = false;
+      paint();
+    }, 2000);
+  } else {
+    picks++;
+    uncover(index);
+  }
+  paint();
+});
+paint();
+</script>
+</html>

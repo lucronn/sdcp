@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Kiln Four</title>
+<style>
+  body { margin: 0; background: #16141e; }
+  canvas { display: block; }
+</style>
+<canvas width="640" height="400" aria-label="Kiln Four board"></canvas>
+<script>
+"use strict";
+const canvas = document.querySelector("canvas");
+const ctx = canvas.getContext("2d");
+const HUMAN = 1;
+const CPU = 2;
+const columns = 7;
+const rows = 6;
+const cell = 52;
+const left = 138;
+const topEdge = 62;
+const colors = ["#171629", "#ffbf39", "#ee404e"];
+const board = Array.from({length: columns}, () => []);
+let startTime = null;
+let now = 0;
+let nextMove = 0;
+let player = HUMAN;
+let settled = 0;
+let falling = null;
+let result = "";
+
+function label(text, x, y, size, color = "#ffe9c3") {
+  ctx.fillStyle = color;
+  ctx.font = "bold " + size + "px sans-serif";
+  ctx.textAlign = "center";
+  ctx.fillText(text, x, y);
+}
+
+function circle(x, y, radius, color) {
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.arc(x, y, radius, 0, 2 * Math.PI);
+  ctx.fill();
+}
+
+function disc(x, y, side) {
+  circle(x, y, 21, colors[side]);
+  if (side) {
+    circle(x, y, 16, side === HUMAN ? "#d68921" : "#be233e");
+    circle(x, y, 14, colors[side]);
+  }
+}
+
+function lights() {
+  ctx.fillStyle = "#16141e";
+  ctx.fillRect(0, 0, 640, 32);
+  label("LIVE", 61, 21, 13);
+  label("DROPS", 153, 21, 13);
+  label("KILN FOUR", 575, 21, 14, "#e39e66");
+  ctx.fillStyle = startTime === null ? "#414650" : "#f5f5f5";
+  ctx.fillRect(16, 8, 16, 16);
+  for (let i = 0; i < 8; i++) {
+    ctx.fillStyle = i < settled ? "#f5f5f5" : "#414650";
+    ctx.fillRect(200 + 32 * i, 8, 16, 16);
+  }
+}
+
+function background() {
+  ctx.fillStyle = "#2a2030";
+  ctx.fillRect(0, 32, 640, 368);
+  ctx.fillStyle = "#372736";
+  for (let row = 0; row < 12; row++) {
+    for (let x = row % 2 ? -38 : 0; x < 640; x += 76) {
+      ctx.fillRect(x, 32 + row * 32, 73, 29);
+    }
+  }
+}
+
+function menu() {
+  ctx.fillStyle = "#201c2b";
+  ctx.fillRect(77, 65, 486, 303);
+  for (let i = 0; i < 4; i++) disc(239 + 54 * i, 109, HUMAN);
+  label("KILN FOUR", 320, 190, 54);
+  label("Be first to line up four discs in any direction.", 320, 224, 18);
+  ctx.fillStyle = "#f4a941";
+  ctx.fillRect(166, 250, 308, 52);
+  label("Press Enter to start", 320, 284, 24, "#261b24");
+  label("Default game   ·   First move against the computer", 320, 337, 15);
+}
+
+function xCenter(column) {
+  return left + (column + 0.5) * cell;
+}
+
+function yCenter(level) {
+  return topEdge + (rows - level - 0.5) * cell;
+}
+
+function drawBoard() {
+  ctx.fillStyle = "#24448c";
+  ctx.fillRect(left - 6, topEdge - 6, columns * cell + 12, rows * cell + 14);
+  ctx.fillStyle = "#3665c7";
+  ctx.fillRect(left, topEdge, columns * cell, rows * cell);
+  for (let col = 0; col < columns; col++) {
+    for (let level = 0; level < rows; level++) {
+      const x = xCenter(col);
+      const y = yCenter(level);
+      circle(x, y + 1, 23, "#568bf4");
+      disc(x, y, board[col][level] || 0);
+    }
+  }
+  if (falling) {
+    const progress = (now - falling.start) / falling.duration;
+    const endY = yCenter(board[falling.col].length);
+    const y = yCenter(rows - 1) + (endY - yCenter(rows - 1)) * progress ** 2;
+    disc(xCenter(falling.col), y, player);
+  }
+  disc(66, 171, HUMAN);
+  label("You", 66, 220, 20);
+  disc(574, 171, CPU);
+  label("Computer", 574, 220, 18);
+  if (result) {
+    ctx.fillStyle = "#201c2b";
+    ctx.fillRect(151, 189, 338, 56);
+    label(result, 320, 225, 23);
+  } else {
+    const x = player === HUMAN ? 66 : 574;
+    ctx.fillStyle = colors[player];
+    ctx.fillRect(x - 39, 232, 78, 4);
+    if (player === HUMAN && !falling) {
+      label("Click a", 66, 271, 16);
+      label("column", 66, 292, 16);
+    }
+  }
+  label(Math.max(0, Math.ceil((30000 - now) / 1000)) + "s", 66, 365, 20);
+}
+
+// Count matching neighbors on both sides of a real or proposed disc.
+function connects(col, level, side) {
+  for (const [dx, dy] of [[1, 0], [0, 1], [1, 1], [1, -1]]) {
+    let length = 1;
+    for (const direction of [-1, 1]) {
+      let x = col + direction * dx;
+      let y = level + direction * dy;
+      while (board[x]?.[y] === side) {
+        length++;
+        x += direction * dx;
+        y += direction * dy;
+      }
+    }
+    if (length >= 4) return true;
+  }
+  return false;
+}
+
+function opponentColumn() {
+  const open = [3, 2, 4, 1, 5, 0, 6].filter(col => board[col].length < rows);
+  for (const side of [CPU, HUMAN]) {
+    const winning = open.find(col => connects(col, board[col].length, side));
+    if (winning !== undefined) return winning;
+  }
+  return open[0];
+}
+
+function drop(col) {
+  falling = {col, start: now, duration: 80 + 35 * (rows - board[col].length)};
+}
+
+function settle() {
+  const col = falling.col;
+  const level = board[col].length;
+  board[col].push(player);
+  if (player === HUMAN) settled++;
+  falling = null;
+  if (connects(col, level, player)) {
+    result = player === HUMAN ? "Four in a row! You win" : "Computer wins";
+  } else if (board.every(stack => stack.length === rows)) {
+    result = "Draw";
+  }
+  player = player === HUMAN ? CPU : HUMAN;
+  nextMove = now + (result ? 1500 : 250);
+}
+
+function advance() {
+  if (falling) {
+    if (now >= falling.start + falling.duration) settle();
+  } else if (now >= nextMove) {
+    if (result) {
+      for (const stack of board) stack.length = 0;
+      player = HUMAN;
+      result = "";
+    } else if (player === CPU) {
+      drop(opponentColumn());
+    }
+  }
+}
+
+window.addEventListener("keydown", event => {
+  if (event.key === "Enter" && !event.repeat && startTime === null) {
+    startTime = performance.now();
+  }
+});
+canvas.addEventListener("mousedown", event => {
+  if (event.button !== 0 || startTime === null || now >= 30000) return;
+  if (result || falling || player !== HUMAN) return;
+  if (event.offsetY < topEdge || event.offsetY >= topEdge + rows * cell) return;
+  const col = Math.floor((event.offsetX - left) / cell);
+  if (col >= 0 && col < columns && board[col].length < rows) drop(col);
+});
+
+function frame(timestamp) {
+  background();
+  if (startTime === null) {
+    menu();
+  } else {
+    now = Math.max(0, timestamp - startTime);
+    if (now < 30000) {
+      advance();
+    } else {
+      falling = null;
+      result = "Time up · " + settled + " drops";
+    }
+    drawBoard();
+  }
+  lights();
+  requestAnimationFrame(frame);
+}
+frame(0);
+</script>
+</html>

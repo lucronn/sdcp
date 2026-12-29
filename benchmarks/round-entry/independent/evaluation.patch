@@ -1,0 +1,296 @@
+--- a/circuit.py
++++ b/circuit.py
+@@ -1,5 +1,6 @@
+-"""Freeze six new games and run correct-input controls or paired GGA notebooks."""
++"""Freeze six new games and run correct-input controls or three GGA notebooks."""
+ from argparse import ArgumentParser
+ from hashlib import sha256
++from itertools import permutations
+ import json
+ from pathlib import Path
+@@ -13,8 +14,10 @@
+
+ HERE = Path(__file__).resolve().parent
+-GAMES = ("aim", "cross", "tiles", "carry", "rally", "depot")
++SERIES = json.loads((HERE / "series.json").read_bytes())
++GAMES = ("runner", "drag", "aim", "columns", "discs", "field")
+ PLAYERS = {
+-    "ranked": "74f5ff0be189bd87abca610dff5d48040c83b156e17f017cf2ecc44571d29b0f",
+-    "practice": "20ad02903e449c418e57c02b1fb8cd13f876a3cfe1499a44bbcd66a4f07d4f72",
++    "ranked": "34ba5f74331404a30becdd0f58142ab0566c4cdf056124175f63f7c8af242baa",
++    "reference": "d8a79e7a25745a919d74ac05962f235624fe8a9e3909efd2b226713c3fbc1649",
++    "trial": SERIES["notebook"],
+ }
+ RECORDER = "unfamiliar-paddle/play.py"
+@@ -23,5 +26,5 @@
+            "board-starts/discs.py", "submission-output/compact-policy-sources/notebook_imports.py")
+ DAY = "2026-12-29"
+-SALT = "first-look-20261229-741359"
++SALT = "round-entry-20261229"
+ PROBE_SECONDS = 6
+
+@@ -51,5 +54,5 @@
+
+ def proof_source(moves):
+-    """A tiny separate notebook tests the fixture. Neither player receives this schedule."""
++    """A tiny separate notebook tests the fixture. No player receives this schedule."""
+     plan = {frame: (tool, params) for frame, tool, params in moves}
+     if not plan or len(plan) != len(moves) or not set(plan) <= set(range(4, 104, 4)):
+@@ -83,4 +86,12 @@
+     registry.update(entry=f"{name}/index.html", published=False)
+     proof = data["proof"]
++    assert len(proof) >= 2 and [p[0] for p in proof] == sorted(p[0] for p in proof)
++    tick, tool, params = proof[0]
++    assert tick == 4 and proof[1][0] >= 12
++    if name == "aim":
++        assert tool == "click" and params.get("button", "left") == "left"
++    else:
++        assert tool == "press_key" and params["key"] in ("Space", "Enter")
++    order = list(permutations(PLAYERS))[GAMES.index(name)]
+     notebook = json.dumps(proof_notebook(proof), indent=2) + "\n"
+     return dict(game=name, date=DAY, salt=SALT, seed=crc32(f"{SALT}:{name}".encode()), seconds=30,
+@@ -89,5 +100,5 @@
+                 proof_agent=sha256(proof_source(proof).encode()).hexdigest(),
+                 proof_book=sha256(notebook.encode()).hexdigest(),
+-                order=list(PLAYERS) if GAMES.index(name) % 2 == 0 else list(reversed(PLAYERS)))
++                order=list(order))
+
+
+@@ -118,7 +129,8 @@
+
+ def inputs(benchmarks, kit):
+-    return dict(books=PLAYERS, cases={name: case_for(name) for name in GAMES},
++    files = ("circuit.py", "grade.py", "scoring.py", "replay.py", "archive.py", "test_circuit.py", "series.json")
++    return dict(books=PLAYERS, series=SERIES, cases={name: case_for(name) for name in GAMES},
+                 control_seconds=PROBE_SECONDS, max_relay_ms=200, fps=20, grid=4, sdk=sdk(kit),
+-                files={name: digest(HERE / name) for name in ("circuit.py", "grade.py")},
++                files={name: digest(HERE / name) for name in files},
+                 readers={name: digest(benchmarks / name) for name in READERS})
+
+@@ -168,8 +180,12 @@
+     for name in args.games or GAMES:
+         roles = ["proof"] if args.command == "prove" else case_for(name)["order"]
++        if args.role:
++            assert args.role in roles
++            roles = [args.role]
+         for role in roles:
+             label = f"{name}-{role}"
+             command = [sys.executable, "-I", "-B", __file__, "record", args.lab, args.benchmarks,
+-                       args.kit, args.source, args.ranked, args.practice, "--games", name, "--role", role]
++                       args.kit, args.source, args.ranked, args.reference, args.trial,
++                       "--games", name, "--role", role]
+             print("Playing", label, flush=True)
+             with (pairs / (label + ".log")).open("x") as out:
+@@ -181,5 +197,5 @@
+     cli = ArgumentParser(description=__doc__)
+     cli.add_argument("command", choices=("prove", "freeze", "play", "record"))
+-    for field in ("lab", "benchmarks", "kit", "source", "ranked", "practice"):
++    for field in ("lab", "benchmarks", "kit", "source", "ranked", "reference", "trial"):
+         cli.add_argument(field, type=lambda value: Path(value).resolve())
+     cli.add_argument("--games", nargs="+", choices=GAMES)
+@@ -188,4 +204,6 @@
+     if not __debug__ or not sys.flags.isolated or not sys.dont_write_bytecode:
+         cli.error("Run python -I -B with assertions enabled")
++    if args.lab != HERE:
++        cli.error("Run this lab's staged circuit.py")
+     if args.command == "freeze":
+         path = args.lab / "registration.json"
+@@ -193,4 +211,6 @@
+         controls = read(args.lab / "controls.json")
+         assert controls["cases"] == plan["cases"] and controls["verified"] == list(GAMES)
++        grade = run_path(str(HERE / "grade.py"))
++        assert controls == grade["controls"](args.lab, grade["readers"](args.benchmarks, args.kit))
+         save(path, plan)
+         print(digest(path), plan["books"])
+--- a/grade.py
++++ b/grade.py
+@@ -4,5 +4,5 @@
+ from functools import lru_cache, partial
+ from hashlib import sha256
+-from io import BytesIO
++from itertools import combinations
+ from pathlib import Path
+ from runpy import run_path
+@@ -10,9 +10,9 @@
+ import sys
+
+-from PIL import Image, ImageStat
+-
+
+ HERE = Path(__file__).resolve().parent
+ driver = run_path(str(HERE / "circuit.py"))
++scoring = run_path(str(HERE / "scoring.py"))
++lamps, Round = scoring["lamps"], scoring["Round"]
+ read, digest, save = driver["read"], driver["digest"], driver["save"]
+ GAMES, PLAYERS = driver["GAMES"], driver["PLAYERS"]
+@@ -28,22 +28,4 @@
+
+
+-def lamps(data):
+-    with Image.open(BytesIO(data)) as image:
+-        if image.format != "JPEG" or image.size != (640, 400):
+-            raise ValueError("Expected a 640 by 400 camera JPEG")
+-        image = image.convert("RGB")
+-        count = 0
+-        for i in range(8):
+-            x = 208 + 32 * i
+-            rgb = ImageStat.Stat(image.crop((x - 4, 12, x + 4, 20))).mean
+-            if min(rgb) >= 215:
+-                if count != i:
+-                    raise ValueError("Progress lights contain a gap")
+-                count += 1
+-            elif min(rgb) < 30 or max(rgb) > 115 or max(rgb)-min(rgb) > 42:
+-                raise ValueError(f"Unrecognized lamp {i + 1}: {rgb}")
+-    return count
+-
+-
+ def receipt(obs, previous):
+     tick = obs["frame"]
+@@ -53,4 +35,5 @@
+         return
+     assert ack["tool"] == previous["tool"] and ack["ok"] is True
++    assert all(type(ack[key]) is int for key in ("run_frame", "received_frame", "frame"))
+     assert tick - 4 < ack["run_frame"] <= ack["received_frame"] <= ack["frame"] == tick
+     assert not any(ack.get(k) for k in ("error", "dropped", "refused", "notice", "replaced"))
+@@ -65,9 +48,10 @@
+     steps = practice["steps"]
+     schedule = {tick: (name, params) for tick, name, params in case["proof"]}
+-    visible = lru_cache(maxsize=16)(lamps)
++    visible = lru_cache(maxsize=16)(partial(lamps, include_entry=True))
++    outcome = Round(case)
+     calls, wires = Counter(), sha256()
+-    events, images, moves, times = [], [], [], []
+-    current = size = 0
+-    previous = first = None
++    images, moves, times = [], [], []
++    size = 0
++    previous = None
+     stream = camera(folder, steps, serialize)
+     for tick, (row, context, obs, _, _) in zip(range(4, steps * 4 + 1, 4), stream, strict=True):
+@@ -85,16 +69,13 @@
+             assert seconds == frame / 20
+             images.append(sha256(image).hexdigest())
+-            count = visible(image)
+-            if count != current:
+-                if first is None or frame <= first or count != current + 1:
+-                    raise ValueError(f"Unexplained score in {folder.name} at frame {frame}")
+-                events.append(dict(frame=frame, score=count))
+-                current = count
++            # The new program takes effect on the last picture of this four-frame packet.
++            if frame == tick:
++                outcome.receipt(obs, previous)
++            outcome.see(frame, *visible(image))
+         tool, params = row["tool"], row["params"]
+         assert validate(tool, params, *case["viewport"]) == params
+         if proof:
+             assert (tool, params) == schedule.get(tick, ("skip", {}))
+-        if tool != "skip" and first is None:
+-            first = tick
++        outcome.request(row, obs)
+         calls[tool] += 1
+         times.append(row["relay_ms"])
+@@ -105,9 +86,9 @@
+     assert practice["frame_hashes"] == dict(frames=steps, jpeg_bytes=size)
+     assert calls["skip"] == official["cadence_stats"]["skipped"]
+-    if proof and not events:
++    if proof and not outcome.events:
+         raise ValueError(f"No visible progress for {case['game']} control")
+     card = dict(notebook=pin, agent=agent, seed=case["seed"], steps=steps, receipts=steps - 1,
+-                pictures=len(images), distinct=len(set(images)), calls=dict(calls), first_action=first,
+-                active=steps - calls["skip"], score=current, events=events, unit=case["unit"],
++                pictures=len(images), distinct=len(set(images)), calls=dict(calls), active=steps - calls["skip"],
++                unit=case["unit"], **outcome.result(),
+                 browser=official["render_stats"]["browser"], ordered_requests=wires.hexdigest(),
+                 relay_ms=dict(median=median(times), p95=sorted(times)[(95 * steps - 1)//100], maximum=max(times)),
+@@ -131,12 +112,18 @@
+         folder = lab / "pairs" / f"{name}-{role}"
+         cards[role], images[role], moves[role] = measure(folder, case, pin, plan["agents"][role]["agent.py"], tools)
+-    assert cards["ranked"]["browser"] == cards["practice"]["browser"]
+-    first = next((4 * i for i, (a, b) in enumerate(zip(*moves.values(), strict=True), 1) if a != b), None)
+-    prefix = first or len(images["ranked"])
+-    if images["ranked"][:prefix] != images["practice"][:prefix]:
+-        raise ValueError(f"{name}: pictures differ before the first action change")
+-    delta = cards["practice"]["score"] - cards["ranked"]["score"]
+-    result = "practice" if delta > 0 else "ranked" if delta < 0 else "tie"
+-    return dict(players=cards, first_difference=first, matched_pictures=prefix, winner=result)
++    assert len({card["browser"] for card in cards.values()}) == 1
++    comparisons = {}
++    for left, right in combinations(PLAYERS, 2):
++        pair = zip(moves[left], moves[right], strict=True)
++        first = next((4 * i for i, (a, b) in enumerate(pair, 1) if a != b), None)
++        prefix = first or len(images[left])
++        if images[left][:prefix] != images[right][:prefix]:
++            raise ValueError(f"{name}: {left} and {right} cameras diverge before their decisions")
++        delta = cards[right]["score"] - cards[left]["score"]
++        winner = right if delta > 0 else left if delta < 0 else "tie"
++        idle = cards[left]["active"] == cards[right]["active"] == 0
++        comparisons[f"{left}-{right}"] = dict(first_difference=first, matched_pictures=prefix,
++                                              winner=winner, idle_tie=idle)
++    return dict(players=cards, comparisons=comparisons, winner=comparisons["reference-trial"]["winner"])
+
+
+@@ -153,9 +140,12 @@
+     cards = [player for game in games.values() for player in game["players"].values()]
+     wins = Counter(game["winner"] for game in games.values())
++    ranked = Counter(game["comparisons"]["ranked-trial"]["winner"] for game in games.values())
+     progress = {role: [key for key, game in games.items() if game["players"][role]["score"] > 0]
+                 for role in PLAYERS}
+     totals = {field: sum(card[field] for card in cards) for field in ("steps", "pictures", "receipts")}
++    assert totals == dict(steps=2682, pictures=10728, receipts=2664)
+     return dict(registration=pin, games=games, totals=totals, progress=progress,
+-                outcomes={k: wins[k] for k in (*PLAYERS, "tie")})
++                outcomes={k: wins[k] for k in ("reference", "trial", "tie")},
++                vs_ranked={k: ranked[k] for k in ("ranked", "trial", "tie")})
+
+
+--- a/archive.py
++++ b/archive.py
+@@ -1,3 +1,3 @@
+-"""Pack or restore the three graded camera recordings for each circuit game."""
++"""Pack or restore the four graded camera recordings for each circuit game."""
+ from argparse import ArgumentParser
+ from hashlib import sha256
+--- a/replay.py
++++ b/replay.py
+@@ -70,5 +70,5 @@
+     code = ["".join(c["source"]) for c in read(book)["cells"] if c["cell_type"] == "code"]
+     native = run_path(str(benchmarks / "disc-captures/proof.py"))["compile_helpers"](code[-2])
+-    assert len(native) == {"ranked": 7, "practice": 8}[role]
++    assert len(native) == 8
+     camera = run_path(str(benchmarks / helpers["CAMERA"]))["camera_turns"]
+     games = {}
+--- a/test_circuit.py
++++ b/test_circuit.py
+@@ -38,8 +38,30 @@
+                 grade["lamps"](picture(states))
+
++    def test_credit_needs_entry_and_one_distinct_action_per_point(self):
++        case = grade["driver"]["case_for"]("runner")
++        folder = args.lab / "pairs/runner-proof"
++        card, _, _ = grade["measure"](folder, case, case["proof_book"], case["proof_agent"], tools, proof=True)
++        event = card["events"][0]
++        self.assertEqual(card["launch_request"], 4)
++        self.assertLessEqual(card["launch_receipt"], card["entry_frame"])
++        self.assertLessEqual(max(card["entry_frame"], card["release_frame"]), event["request"])
++        self.assertLessEqual(event["effect"], event["frame"])
++        outcome = grade["Round"](case)
++        with self.assertRaisesRegex(ValueError, "entry without"):
++            outcome.see(card["entry_frame"], True, 0)
++        outcome.accepted = card["launch_receipt"]
++        with self.assertRaisesRegex(ValueError, "unearned"):
++            outcome.see(card["entry_frame"], True, 1)
++        outcome.pending = {key: value for key, value in event.items() if key not in ("frame", "score")}
++        with self.assertRaisesRegex(ValueError, "unearned"):
++            outcome.see(event["effect"] - 1, True, 1)
++        outcome.see(event["frame"], True, 1)
++        with self.assertRaisesRegex(ValueError, "unearned"):
++            outcome.see(event["frame"] + 1, True, 2)
++
+     def test_corrupt_control(self):
+-        case = grade["driver"]["case_for"]("carry")
++        case = grade["driver"]["case_for"]("runner")
+         with TemporaryDirectory() as temp:
+-            root = copytree(args.lab / "pairs/carry-proof", Path(temp) / "test")
++            root = copytree(args.lab / "pairs/runner-proof", Path(temp) / "test")
+
+             def check():

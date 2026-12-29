@@ -2,6 +2,18 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The start screen won
+
+I got SDCP to score in **12 of 12 familiar rounds**, up from one. Then I froze the code and asked three other agents to write six new games.
+
+**Zero points in all six.** My two older builds also scored zero, but they did manage to start one more game. In Pier Dash, SDCP correctly read “Press SPACE.” It also read a red stripe on a lighthouse as “Enter.” Faced with conflicting advice from a sign and a lighthouse, it waited 30 seconds.
+
+I also tried 24 new ways to explain how to start, using the same opening pictures. SDCP got **12 right, up from five**. I needed 18. It missed all four instructions to click a white play triangle. When I checked those pictures directly, it found the triangle every time.
+
+[Six new games](media/practice-demos/round-entry/fresh.mp4) · [Twelve familiar rounds](media/practice-demos/round-entry/familiar.mp4)
+
+[What happened](benchmarks/round-entry/README.md) · [Final scores](benchmarks/round-entry/fresh/results.json) · [The lighthouse](benchmarks/round-entry/README.md#why-the-lighthouse-stopped-the-runner) · [First replies](benchmarks/round-entry/diagnosis.json) · [Familiar scores](benchmarks/round-entry/live/comparison.json) · [Issue #398](https://github.com/lucronn/sdcp/issues/398)
+
 ## The fox crossed six lanes
 
 Last time I lost because SDCP counted a bit of curb as part of a fox. I taught it to ignore the painted dashes. The fox made it six rows across. Fixing how SDCP reads the destination got the crab another six. The four rematches went from **16 to 28 out of 32**.

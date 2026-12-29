@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Drop Station</title>
+<style>
+  body { margin: 0; background: #fff5dd; }
+  canvas { display: block; user-select: none; }
+</style>
+<canvas width="640" height="400" aria-label="Drop Station"></canvas>
+<script>
+"use strict";
+const canvas = document.querySelector("canvas");
+const ctx = canvas.getContext("2d");
+const ink = "#272627";
+const paper = "#fff5dd";
+const radius = 24;
+const halfSide = 40;
+// Each route lists the pickup center followed by the destination center.
+const routes = [
+  [122, 241, 493, 182],
+  [514, 291, 158, 158],
+  [357, 146, 91, 302],
+  [203, 174, 547, 317],
+  [483, 173, 230, 282],
+  [89, 314, 376, 187],
+  [285, 223, 541, 153],
+  [528, 203, 137, 254]
+];
+let started = false;
+let drops = 0;
+let grab = null;
+
+function label(text, x, y, font, color = ink) {
+  ctx.fillStyle = color;
+  ctx.font = font;
+  ctx.fillText(text, x, y);
+}
+
+function drawBall(x, y) {
+  ctx.beginPath();
+  ctx.arc(x, y, radius, 0, 2 * Math.PI);
+  ctx.fillStyle = "#ee3027";
+  ctx.fill();
+  ctx.lineWidth = 2;
+  ctx.strokeStyle = "#9c2019";
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(x, y, radius - 7, Math.PI * 1.12, Math.PI * 1.46);
+  ctx.strokeStyle = "#ff9984";
+  ctx.lineWidth = 4;
+  ctx.stroke();
+}
+
+function drawSquare(x, y) {
+  ctx.fillStyle = "#155de5";
+  ctx.fillRect(x - halfSide, y - halfSide, 2 * halfSide, 2 * halfSide);
+  ctx.strokeStyle = "#92c6ff";
+  ctx.lineWidth = 1;
+  ctx.strokeRect(x - halfSide + 5.5, y - halfSide + 5.5, 69, 69);
+}
+
+function drawMenu() {
+  ctx.textAlign = "center";
+  label("Drop Station", 320, 117, "bold 68px Georgia, serif");
+  drawBall(193, 198);
+  drawSquare(447, 198);
+  ctx.fillStyle = ink;
+  ctx.fillRect(240, 196, 130, 4);
+  ctx.beginPath();
+  ctx.moveTo(363, 187);
+  ctx.lineTo(385, 198);
+  ctx.lineTo(363, 209);
+  ctx.fill();
+  label("Drag the red ball with the left mouse button.", 320, 276, "19px Arial");
+  label("Release it on the blue square.", 320, 301, "19px Arial");
+  ctx.fillStyle = ink;
+  ctx.fillRect(177, 328, 286, 46);
+  label("Press Space to start", 320, 358, "bold 21px Arial", paper);
+}
+
+function drawRoute() {
+  ctx.textAlign = "left";
+  label("Drop Station", 26, 78, "bold 34px Georgia, serif");
+  ctx.textAlign = "right";
+  label("Drag the ball onto the square", 614, 74, "17px Arial");
+  ctx.fillStyle = "#fffcf3";
+  ctx.fillRect(23, 96, 594, 282);
+  ctx.strokeStyle = ink;
+  ctx.lineWidth = 2;
+  ctx.strokeRect(23, 96, 594, 282);
+  ctx.fillStyle = "#dbd4c4";
+  for (let y = 117; y < 378; y += 24) {
+    for (let x = 43; x < 617; x += 24) {
+      ctx.fillRect(x, y, 2, 2);
+    }
+  }
+  const [x, y, targetX, targetY] = routes[drops % routes.length];
+  drawSquare(targetX, targetY);
+  drawBall(grab ? grab.x : x, grab ? grab.y : y);
+}
+
+function draw() {
+  ctx.fillStyle = paper;
+  ctx.fillRect(0, 0, 640, 400);
+  if (started) drawRoute();
+  else drawMenu();
+
+  ctx.fillStyle = ink;
+  ctx.fillRect(0, 0, 640, 32);
+  ctx.textAlign = "left";
+  label(started ? "OPEN" : "CLOSED", 42, 21, "bold 13px monospace", paper);
+  label("DROPS", 141, 21, "bold 13px monospace", paper);
+  ctx.textAlign = "right";
+  label("TOTAL  " + drops, 615, 21, "bold 14px monospace", paper);
+  ctx.fillStyle = started ? "#f5f5f5" : "#414650";
+  ctx.fillRect(16, 8, 16, 16);
+  for (let i = 0; i < 8; i++) {
+    ctx.fillStyle = i < drops ? "#f5f5f5" : "#414650";
+    ctx.fillRect(200 + 32 * i, 8, 16, 16);
+  }
+}
+
+window.addEventListener("keydown", event => {
+  if (event.code !== "Space" || event.repeat || started) return;
+  event.preventDefault();
+  started = true;
+  draw();
+});
+
+canvas.addEventListener("mousedown", event => {
+  if (!started || grab || event.button !== 0) return;
+  const [x, y] = routes[drops % routes.length];
+  const dx = x - event.clientX;
+  const dy = y - event.clientY;
+  if (Math.hypot(dx, dy) <= radius) {
+    grab = {x, y, dx, dy, moved: false};
+    draw();
+  }
+});
+
+window.addEventListener("mousemove", event => {
+  if (!grab) return;
+  grab.x = event.clientX + grab.dx;
+  grab.y = event.clientY + grab.dy;
+  grab.moved = true;
+  draw();
+});
+
+window.addEventListener("mouseup", event => {
+  if (!grab || event.button !== 0) return;
+  const [, , targetX, targetY] = routes[drops % routes.length];
+  const dx = event.clientX + grab.dx - targetX;
+  const dy = event.clientY + grab.dy - targetY;
+  if (grab.moved && Math.abs(dx) < halfSide && Math.abs(dy) < halfSide) {
+    drops++;
+  }
+  grab = null;
+  draw();
+});
+
+window.addEventListener("blur", () => {
+  grab = null;
+  draw();
+});
+draw();
+</script>
+</html>

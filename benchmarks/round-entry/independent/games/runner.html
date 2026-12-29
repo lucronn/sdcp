@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Pier Dash</title>
+<style>body { margin: 0 } canvas { display: block }</style>
+<canvas width="640" height="400"></canvas>
+<script>
+"use strict";
+const ctx = document.querySelector("canvas").getContext("2d");
+const ink = "#132e48";
+const paper = "#fff6d8";
+const deck = 304;
+const runnerX = 112;
+const speed = 150;
+const stride = [424, 862, 1252, 1747, 2202, 2574, 3024, 3414, 3894, 4294, 4724];
+const crates = stride.map(x => ({x, hit: false, passed: false}));
+let active = false;
+let origin = null;
+let seconds = 0;
+let jumpAt = -2;
+let scoredJump = -2;
+let lastHit = -2;
+let best = 0;
+let cleared = 0;
+
+function rect(x, y, w, h, color) {
+  ctx.fillStyle = color;
+  ctx.fillRect(x, y, w, h);
+}
+function text(label, x, y, size, color, align = "left") {
+  ctx.textAlign = align;
+  ctx.fillStyle = color;
+  ctx.font = "bold " + size + "px sans-serif";
+  ctx.fillText(label, x, y);
+}
+function disk(x, y, r, color) {
+  ctx.beginPath();
+  ctx.arc(x, y, r, 0, Math.PI * 2);
+  ctx.fillStyle = color;
+  ctx.fill();
+}
+function line(x, y, endX, endY, width, color) {
+  ctx.beginPath();
+  ctx.moveTo(x, y);
+  ctx.lineTo(endX, endY);
+  ctx.lineWidth = width;
+  ctx.strokeStyle = color;
+  ctx.stroke();
+}
+
+function harbor(travel) {
+  rect(0, 0, 640, 400, "#a6e2e4");
+  disk(519, 143, 58, "#ffe69b");
+  for (const [x, y] of [[84, 94], [330, 78], [435, 122]]) {
+    disk(x, y, 15, paper);
+    disk(x + 17, y + 4, 11, paper);
+    rect(x - 27, y + 4, 64, 11, paper);
+  }
+  for (let i = 0; i < 16; i++) {
+    const x = i * 51 - (travel / 20) % 51;
+    disk(x, 220, [37, 58, 45, 29][i % 4], "#67b7b6");
+  }
+  rect(0, 220, 640, 180, "#27879a");
+  for (let i = 0; i < 41; i++) {
+    rect((i * 173 + 680 - (travel / 9) % 680) % 680 - 40,
+         227 + (i * 47) % 174, 18 + i % 15, 3, "#65c1c0");
+  }
+  rect(557, 152, 22, 68, paper);
+  rect(557, 170, 22, 14, "#d64634");
+  rect(552, 146, 32, 6, ink);
+  rect(557, 131, 22, 15, ink);
+  rect(562, 134, 12, 10, "#ffdf64");
+  rect(552, 125, 32, 6, "#d64634");
+  rect(546, 211, 44, 9, ink);
+  for (let x = 0; x < 760; x += 112) {
+    const post = Math.round(x - travel % 112);
+    rect(post, 327, 16, 61, "#185467");
+    rect(post, 327, 6, 59, ink);
+    line(post + 9, 373, post + 46, 325, 7, "#185467");
+  }
+  rect(0, deck, 640, 28, ink);
+  rect(0, deck, 640, 6, paper);
+  rect(0, deck + 6, 640, 13, "#d48b55");
+  for (let x = 0; x < 720; x += 60) {
+    rect(Math.round(x - travel % 60), deck + 6, 3, 13, "#874b39");
+  }
+}
+
+function drawCrate(x, hit) {
+  rect(x, deck - 34, 30, 34, ink);
+  rect(x + 3, deck - 31, 24, 28, hit ? "#a0665a" : "#f36b32");
+  line(x + 6, deck - 27, x + 24, deck - 7, 4, paper);
+  line(x + 6, deck - 7, x + 24, deck - 27, 4, paper);
+}
+function drawRunner(height) {
+  ctx.save();
+  ctx.translate(runnerX, deck - height);
+  const step = height ? 9 : Math.round(8 * Math.sin(seconds * 18));
+  line(-3, -19, -7 - step, -3, 7, ink);
+  line(3, -19, 7 + step, -3, 7, ink);
+  line(-2, -29, -17, -22, 6, ink);
+  rect(-9, -36, 19, 21, seconds - lastHit < 0.4 ? paper : "#e63f38");
+  rect(-9, -21, 19, 6, ink);
+  line(6, -27, 18, -35, 5, "#784336");
+  disk(4, -45, 10, "#874738");
+  rect(6, -46, 3, 3, ink);
+  rect(-7, -57, 19, 9, "#e63f38");
+  rect(-7, -51, 26, 4, ink);
+  ctx.restore();
+}
+function hud(distance) {
+  rect(0, 0, 640, 34, ink);
+  text("PIER DASH", 47, 22, 15, paper);
+  text("BEST   " + best + " m", 618, 22, 15, paper, "right");
+  if (active) {
+    text(distance + " m", 26, 71, 23, ink);
+    text("SPACE   Jump", 618, 379, 15, paper, "right");
+  } else {
+    rect(138, 81, 364, 142, ink);
+    text("Pier Dash", 320, 137, 44, paper, "center");
+    text("Jump the crates for a longer run", 320, 167, 17, paper, "center");
+    rect(200, 185, 240, 48, "#ffe097");
+    text("Press SPACE to start", 320, 215, 19, ink, "center");
+  }
+  const light = "#f5f5f5";
+  const dark = "#414650";
+  rect(16, 8, 16, 16, active ? light : dark);
+  for (let i = 0; i < 8; i++) {
+    rect(200 + i * 32, 8, 16, 16, i < cleared ? light : dark);
+  }
+}
+
+function paint() {
+  const travel = seconds * speed;
+  const phase = (seconds - jumpAt) / 1.2;
+  const height = Math.round(380 * Math.max(0, phase * (1 - phase)));
+  harbor(travel);
+  for (const crate of crates) {
+    const x = Math.round(crate.x - travel);
+    if (x + 30 < runnerX - 12 && !crate.passed) {
+      crate.passed = true;
+      if (!crate.hit && jumpAt > scoredJump && height > 0) {
+        cleared++;
+        scoredJump = jumpAt;
+      }
+    }
+    if (x + 30 >= runnerX - 12 && x <= runnerX + 12 && height < 34 && !crate.hit) {
+      crate.hit = true;
+      lastHit = seconds;
+    }
+    if (x > -30 && x < 640) drawCrate(x, crate.hit);
+  }
+  drawRunner(height);
+  const distance = Math.floor((seconds - Math.max(0, lastHit)) * 10);
+  best = Math.max(distance, best);
+  hud(distance);
+}
+function animate(timestamp) {
+  if (origin === null) origin = timestamp;
+  seconds = (timestamp - origin) / 1000;
+  paint();
+  requestAnimationFrame(animate);
+}
+window.addEventListener("keydown", event => {
+  if (event.code !== "Space" && event.key !== " " && event.key !== "Space") return;
+  event.preventDefault();
+  if (event.repeat) return;
+  if (!active) {
+    active = true;
+    paint();
+    requestAnimationFrame(animate);
+  } else if (seconds - jumpAt >= 1.2) {
+    jumpAt = seconds;
+  }
+});
+paint();
+</script>
+</html>

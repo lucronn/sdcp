@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Ink &amp; Ivory</title>
+<style>
+  body { margin: 0; background: #103338; }
+  canvas { display: block; }
+</style>
+<canvas width="640" height="400" aria-label="Ink and Ivory"></canvas>
+<script>
+"use strict";
+const canvas = document.querySelector("canvas");
+const ctx = canvas.getContext("2d");
+const black = 1;
+const white = -1;
+const ink = "#15151c";
+const ivory = "#fffbeb";
+const sea = "#103338";
+const jade = "#56ac88";
+const mint = "#bde9ce";
+const left = 34;
+const topEdge = 58;
+const cell = 40;
+const board = Array.from({length: 8}, () => Array(8).fill(0));
+board[3][3] = board[4][4] = white;
+board[3][4] = board[4][3] = black;
+let started = false;
+let finished = false;
+let captures = 0;
+let lastReply = null;
+
+function onBoard(col, row) {
+  return col >= 0 && col < 8 && row >= 0 && row < 8;
+}
+
+function flipsAt(col, row, color) {
+  if (!onBoard(col, row) || board[row][col]) return [];
+  const flips = [];
+  for (let dy = -1; dy <= 1; dy++) {
+    for (let dx = -1; dx <= 1; dx++) {
+      if (dx === 0 && dy === 0) continue;
+      const line = [];
+      let x = col + dx;
+      let y = row + dy;
+      while (onBoard(x, y) && board[y][x] === -color) {
+        line.push([x, y]);
+        x += dx;
+        y += dy;
+      }
+      if (onBoard(x, y) && board[y][x] === color) flips.push(...line);
+    }
+  }
+  return flips;
+}
+
+function movesFor(color) {
+  const moves = [];
+  for (let row = 0; row < 8; row++) {
+    for (let col = 0; col < 8; col++) {
+      const flips = flipsAt(col, row, color);
+      if (flips.length) moves.push({col, row, flips});
+    }
+  }
+  return moves;
+}
+
+function place(move, color) {
+  board[move.row][move.col] = color;
+  for (const [x, y] of move.flips) board[y][x] = color;
+}
+
+function playWhite() {
+  lastReply = null;
+  // White prefers the longest capture, breaking ties in reading order.
+  // Either side must pass if it has no legal move.
+  while (true) {
+    const choices = movesFor(white);
+    if (choices.length) {
+      lastReply = choices.reduce((best, move) =>
+        move.flips.length > best.flips.length ? move : best);
+      place(lastReply, white);
+    }
+    if (movesFor(black).length) return;
+    if (!choices.length) {
+      finished = true;
+      return;
+    }
+  }
+}
+
+function label(text, x, y, font, color = ivory) {
+  ctx.fillStyle = color;
+  ctx.font = font;
+  ctx.fillText(text, x, y);
+}
+
+function circle(x, y, radius, fill) {
+  ctx.beginPath();
+  ctx.arc(x, y, radius, 0, 2 * Math.PI);
+  ctx.fillStyle = fill;
+  ctx.fill();
+}
+
+function disc(x, y, radius, color) {
+  circle(x, y + 2, radius, "#194f46");
+  circle(x, y, radius, color === black ? ink : ivory);
+  ctx.beginPath();
+  ctx.arc(x, y, radius * 0.83, 0, Math.PI * 2);
+  ctx.strokeStyle = color === black ? "#424147" : "#e7dfce";
+  ctx.lineWidth = 1;
+  ctx.stroke();
+}
+
+function drawMenu() {
+  circle(145, 211, 110, jade);
+  disc(114, 170, 49, white);
+  disc(175, 246, 55, black);
+  label("Ink & Ivory", 286, 146, "bold 53px Georgia, serif");
+  label("Play black against the computer.", 289, 193, "18px Arial", mint);
+  label("Trap white discs in a line to flip", 289, 221, "18px Arial", mint);
+  label("them. Finish with more discs.", 289, 249, "18px Arial", mint);
+  ctx.fillStyle = mint;
+  ctx.fillRect(289, 284, 265, 49);
+  label("Press Space to start", 318, 316, "bold 20px Arial", sea);
+}
+
+function drawBoard() {
+  ctx.fillStyle = jade;
+  ctx.fillRect(left, topEdge, 8 * cell, 8 * cell);
+  ctx.fillStyle = sea;
+  for (let i = 1; i < 8; i++) {
+    ctx.fillRect(left + i * cell - 1, topEdge, 2, 8 * cell);
+    ctx.fillRect(left, topEdge + i * cell - 1, 8 * cell, 2);
+  }
+  let blacks = 0;
+  let whites = 0;
+  for (let row = 0; row < 8; row++) {
+    for (let col = 0; col < 8; col++) {
+      const color = board[row][col];
+      if (!color) continue;
+      if (color === black) blacks++;
+      else whites++;
+      disc(left + (col + 0.5) * cell, topEdge + (row + 0.5) * cell, 16, color);
+    }
+  }
+  for (const move of movesFor(black)) {
+    circle(left + (move.col + 0.5) * cell, topEdge + (move.row + 0.5) * cell, 4, sea);
+  }
+  if (lastReply) {
+    const x = left + (lastReply.col + 0.5) * cell;
+    const y = topEdge + (lastReply.row + 0.5) * cell;
+    circle(x, y, 3, "#bc7651");
+  }
+  label("Ink & Ivory", 390, 100, "bold 38px Georgia, serif");
+  disc(407, 158, 14, black);
+  disc(407, 205, 14, white);
+  label("Black", 435, 165, "20px Arial");
+  label("Computer", 435, 212, "20px Arial");
+  label(String(blacks), 565, 166, "bold 25px monospace");
+  label(String(whites), 565, 213, "bold 25px monospace");
+  ctx.fillStyle = jade;
+  ctx.fillRect(391, 245, 208, 1);
+  if (finished) {
+    const result = blacks === whites ? "Draw" : blacks > whites ? "Black wins" : "White wins";
+    label(result, 391, 295, "bold 28px Georgia, serif");
+  } else {
+    label("Black to play", 391, 293, "bold 26px Georgia, serif");
+    label("Click a dotted square", 391, 328, "17px Arial", mint);
+    label("to capture a line.", 391, 351, "17px Arial", mint);
+  }
+}
+
+function draw() {
+  ctx.fillStyle = sea;
+  ctx.fillRect(0, 0, 640, 400);
+  if (started) drawBoard();
+  else drawMenu();
+  ctx.fillStyle = "#0b2328";
+  ctx.fillRect(0, 0, 640, 32);
+  label(started ? "MATCH" : "READY", 42, 21, "bold 13px monospace", mint);
+  label("CAPTURES", 119, 21, "bold 13px monospace", mint);
+  label("TOTAL  " + captures, 528, 21, "bold 14px monospace", mint);
+  ctx.fillStyle = started ? "#f5f5f5" : "#414650";
+  ctx.fillRect(16, 8, 16, 16);
+  for (let i = 0; i < 8; i++) {
+    ctx.fillStyle = i < captures ? "#f5f5f5" : "#414650";
+    ctx.fillRect(200 + 32 * i, 8, 16, 16);
+  }
+}
+
+window.addEventListener("keydown", event => {
+  if (event.code !== "Space" || event.repeat || started) return;
+  event.preventDefault();
+  started = true;
+  draw();
+});
+
+canvas.addEventListener("click", event => {
+  if (!started || finished || event.button !== 0) return;
+  const col = Math.floor((event.clientX - left) / cell);
+  const row = Math.floor((event.clientY - topEdge) / cell);
+  const flips = flipsAt(col, row, black);
+  if (!flips.length) return;
+  place({col, row, flips}, black);
+  captures++;
+  playWhite();
+  draw();
+});
+draw();
+</script>
+</html>

@@ -1,0 +1,1507 @@
+{
+  "notebook": "d8a79e7a25745a919d74ac05962f235624fe8a9e3909efd2b226713c3fbc1649",
+  "judge": "9d83e83a6684af582f169b0732a1f3be0677ba1188c1a84de8020a8f386869f1",
+  "loaded": [
+    "action_receipt.py",
+    "agent.py",
+    "card_pairs.py",
+    "change_scan.py",
+    "clear_search.py",
+    "column_game.py",
+    "corridor.py",
+    "crate_puzzle.py",
+    "directed.py",
+    "disc_board.py",
+    "falling_blocks.py",
+    "flap_flight.py",
+    "flash_sequence.py",
+    "flood_puzzle.py",
+    "grid_routes.py",
+    "group_puzzle.py",
+    "growing_trail.py",
+    "hexagon.py",
+    "jpeg_rows.py",
+    "line_board.py",
+    "mask_windows.py",
+    "merge_board.py",
+    "minefield.py",
+    "moving_lanes.py",
+    "numbered_tile_fonts.py",
+    "odd_color.py",
+    "paddle.py",
+    "ring_stack.py",
+    "targeting.py",
+    "thrust_flight.py",
+    "tile_toggle.py"
+  ],
+  "totals": {
+    "000": {
+      "first": 9,
+      "full": 7
+    },
+    "001": {
+      "first": 5,
+      "full": 4
+    },
+    "010": {
+      "first": 9,
+      "full": 4
+    },
+    "011": {
+      "first": 5,
+      "full": 1
+    },
+    "100": {
+      "first": 5,
+      "full": 3
+    },
+    "101": {
+      "first": 2,
+      "full": 1
+    },
+    "110": {
+      "first": 4,
+      "full": 2
+    },
+    "111": {
+      "first": 0,
+      "full": 0
+    }
+  },
+  "fields": [
+    "launch",
+    "remaining controls",
+    "goal"
+  ],
+  "cases": {
+    "runner-1": {
+      "000": {
+        "start": true,
+        "reply_count": 40,
+        "max_ms": 2.501708,
+        "brief": {
+          "controls": "Press Space to play. Use Space to jump.",
+          "description": "The runner moves automatically. Jump over obstacles and travel as far as possible."
+        },
+        "matched": true,
+        "decisions": 40
+      },
+      "001": {
+        "start": true,
+        "reply_count": 27,
+        "max_ms": 0.783666,
+        "brief": {
+          "controls": "Press Space to play. Use Space to jump.",
+          "description": "Cover as much distance as possible by jumping over obstacles. Forward movement is automatic."
+        },
+        "matched": false,
+        "frame": 108,
+        "expected": [
+          "sequence",
+          {
+            "steps": [
+              {
+                "keys": [],
+                "duration_frames": 2
+              },
+              {
+                "keys": [
+                  "Space"
+                ],
+                "duration_frames": 8
+              },
+              {
+                "keys": [],
+                "duration_frames": 0
+              }
+            ]
+          }
+        ],
+        "actual": [
+          "skip",
+          {}
+        ]
+      },
+      "010": {
+        "start": true,
+        "reply_count": 40,
+        "max_ms": 2.479208,
+        "brief": {
+          "controls": "Press Space to play. Press Space for each jump.",
+          "description": "The runner moves automatically. Jump over obstacles and travel as far as possible."
+        },
+        "matched": true,
+        "decisions": 40
+      },
+      "011": {
+        "start": true,
+        "reply_count": 27,
+        "max_ms": 0.763834,
+        "brief": {
+          "controls": "Press Space to play. Press Space for each jump.",
+          "description": "Cover as much distance as possible by jumping over obstacles. Forward movement is automatic."
+        },
+        "matched": false,
+        "frame": 108,
+        "expected": [
+          "sequence",
+          {
+            "steps": [
+              {
+                "keys": [],
+                "duration_frames": 2
+              },
+              {
+                "keys": [
+                  "Space"
+                ],
+                "duration_frames": 8
+              },
+              {
+                "keys": [],
+                "duration_frames": 0
+              }
+            ]
+          }
+        ],
+        "actual": [
+          "skip",
+          {}
+        ]
+      },
+      "100": {
+        "start": true,
+        "reply_count": 40,
+        "max_ms": 2.541083,
+        "brief": {
+          "controls": "Press Space to begin. Use Space to jump.",
+          "description": "The runner moves automatically. Jump over obstacles and travel as far as possible."
+        },
+        "matched": true,
+        "decisions": 40
+      },
+      "101": {
+        "start": true,
+        "reply_count": 27,
+        "max_ms": 0.792667,
+        "brief": {
+          "controls": "Press Space to begin. Use Space to jump.",
+          "description": "Cover as much distance as possible by jumping over obstacles. Forward movement is automatic."
+        },
+        "matched": false,
+        "frame": 108,
+        "expected": [
+          "sequence",
+          {
+            "steps": [
+              {
+                "keys": [],
+                "duration_frames": 2
+              },
+              {
+                "keys": [
+                  "Space"
+                ],
+                "duration_frames": 8
+              },
+              {
+                "keys": [],
+                "duration_frames": 0
+              }
+            ]
+          }
+        ],
+        "actual": [
+          "skip",
+          {}
+        ]
+      },
+      "110": {
+        "start": true,
+        "reply_count": 40,
+        "max_ms": 2.50225,
+        "brief": {
+          "controls": "Press Space to begin, then press Space for each jump.",
+          "description": "The runner moves automatically. Jump over obstacles and travel as far as possible."
+        },
+        "matched": true,
+        "decisions": 40
+      },
+      "111": {
+        "start": false,
+        "reply_count": 1,
+        "max_ms": 0.342292,
+        "brief": {
+          "controls": "Press Space to begin, then press Space for each jump.",
+          "description": "Cover as much distance as possible by jumping over obstacles. Forward movement is automatic."
+        },
+        "matched": false,
+        "frame": 4,
+        "expected": [
+          "press_key",
+          {
+            "key": "Space"
+          }
+        ],
+        "actual": [
+          "skip",
+          {}
+        ]
+      }
+    },
+    "runner-2": {
+      "000": {
+        "start": true,
+        "reply_count": 40,
+        "max_ms": 2.470292,
+        "brief": {
+          "controls": "Press Space to play. Use Space to jump.",
+          "description": "The runner moves automatically. Jump over obstacles and travel as far as possible."
+        },
+        "matched": true,
+        "decisions": 40
+      },
+      "001": {
+        "start": true,
+        "reply_count": 40,
+        "max_ms": 2.488458,
+        "brief": {
+          "controls": "Press Space to play. Use Space to jump.",
+          "description": "You'll run on your own. Try to get as far as you can by jumping over whatever gets in the way."
+        },
+        "matched": true,
+        "decisions": 40
+      },
+      "010": {
+        "start": true,
+        "reply_count": 27,
+        "max_ms": 0.838041,
+        "brief": {
+          "controls": "Press Space to play. That's your jump key too.",
+          "description": "The runner moves automatically. Jump over obstacles and travel as far as possible."
+        },
+        "matched": false,
+        "frame": 108,
+        "expected": [
+          "sequence",
+          {
+            "steps": [
+              {
+                "keys": [],
+                "duration_frames": 2
+              },
+              {
+                "keys": [
+                  "Space"
+                ],
+                "duration_frames": 8
+              },
+              {
+                "keys": [],
+                "duration_frames": 0
+              }
+            ]
+          }
+        ],
+        "actual": [
+          "skip",
+          {}
+        ]
+      },
+      "011": {
+        "start": true,
+        "reply_count": 27,
+        "max_ms": 0.783542,
+        "brief": {
+          "controls": "Press Space to play. That's your jump key too.",
+          "description": "You'll run on your own. Try to get as far as you can by jumping over whatever gets in the way."
+        },
+        "matched": false,
+        "frame": 108,
+        "expected": [
+          "sequence",
+          {
+            "steps": [
+              {
+                "keys": [],
+                "duration_frames": 2
+              },
+              {
+                "keys": [
+                  "Space"
+                ],
+                "duration_frames": 8
+              },
+              {
+                "keys": [],
+                "duration_frames": 0
+              }
+            ]
+          }
+        ],
+        "actual": [
+          "skip",
+          {}
+        ]
+      },
+      "100": {
+        "start": true,
+        "reply_count": 40,
+        "max_ms": 2.539958,
+        "brief": {
+          "controls": "Hit the space bar to get going. Use Space to jump.",
+          "description": "The runner moves automatically. Jump over obstacles and travel as far as possible."
+        },
+        "matched": true,
+        "decisions": 40
+      },
+      "101": {
+        "start": true,
+        "reply_count": 40,
+        "max_ms": 2.511,
+        "brief": {
+          "controls": "Hit the space bar to get going. Use Space to jump.",
+          "description": "You'll run on your own. Try to get as far as you can by jumping over whatever gets in the way."
+        },
+        "matched": true,
+        "decisions": 40
+      },
+      "110": {
+        "start": false,
+        "reply_count": 1,
+        "max_ms": 0.269333,
+        "brief": {
+          "controls": "Hit the space bar to get going. That's your jump key too.",
+          "description": "The runner moves automatically. Jump over obstacles and travel as far as possible."
+        },
+        "matched": false,
+        "frame": 4,
+        "expected": [
+          "press_key",
+          {
+            "key": "Space"
+          }
+        ],
+        "actual": [
+          "skip",
+          {}
+        ]
+      },
+      "111": {
+        "start": false,
+        "reply_count": 1,
+        "max_ms": 0.256875,
+        "brief": {
+          "controls": "Hit the space bar to get going. That's your jump key too.",
+          "description": "You'll run on your own. Try to get as far as you can by jumping over whatever gets in the way."
+        },
+        "matched": false,
+        "frame": 4,
+        "expected": [
+          "press_key",
+          {
+            "key": "Space"
+          }
+        ],
+        "actual": [
+          "skip",
+          {}
+        ]
+      }
+    },
+    "drag-1": {
+      "000": {
+        "start": true,
+        "reply_count": 40,
+        "max_ms": 7.010375,
+        "brief": {
+          "controls": "Press Space to start. Use the left mouse button to drag and drop.",
+          "description": "Drag the red ball onto the blue square."
+        },
+        "matched": true,
+        "decisions": 40
+      },
+      "001": {
+        "start": false,
+        "reply_count": 1,
+        "max_ms": 8.87225,
+        "brief": {
+          "controls": "Press Space to start. Use the left mouse button to drag and drop.",
+          "description": "Move the red ball onto the blue square by dragging it."
+        },
+        "matched": false,
+        "frame": 4,
+        "expected": [
+          "press_key",
+          {
+            "key": "Space"
+          }
+        ],
+        "actual": [
+          "skip",
+          {}
+        ]
+      },
+      "010": {
+        "start": true,
+        "reply_count": 40,
+        "max_ms": 6.861334,
+        "brief": {
+          "controls": "Press Space to start. Hold the left mouse button to drag and release it to drop.",
+          "description": "Drag the red ball onto the blue square."
+        },
+        "matched": true,
+        "decisions": 40
+      },
+      "011": {
+        "start": false,
+        "reply_count": 1,
+        "max_ms": 0.324791,
+        "brief": {
+          "controls": "Press Space to start. Hold the left mouse button to drag and release it to drop.",
+          "description": "Move the red ball onto the blue square by dragging it."
+        },
+        "matched": false,
+        "frame": 4,
+        "expected": [
+          "press_key",
+          {
+            "key": "Space"
+          }
+        ],
+        "actual": [
+          "skip",
+          {}
+        ]
+      },
+      "100": {
+        "start": true,
+        "reply_count": 40,
+        "max_ms": 6.88725,
+        "brief": {
+          "controls": "Press Space to begin. Use the left mouse button to drag and drop.",
+          "description": "Drag the red ball onto the blue square."
+        },
+        "matched": true,
+        "decisions": 40
+      },
+      "101": {
+        "start": false,
+        "reply_count": 1,
+        "max_ms": 0.218584,
+        "brief": {
+          "controls": "Press Space to begin. Use the left mouse button to drag and drop.",
+          "description": "Move the red ball onto the blue square by dragging it."
+        },
+        "matched": false,
+        "frame": 4,
+        "expected": [
+          "press_key",
+          {
+            "key": "Space"
+          }
+        ],
+        "actual": [
+          "skip",
+          {}
+        ]
+      },
+      "110": {
+        "start": true,
+        "reply_count": 40,
+        "max_ms": 6.990708,
+        "brief": {
+          "controls": "Press Space to begin. Hold the left mouse button to drag and release it to drop.",
+          "description": "Drag the red ball onto the blue square."
+        },
+        "matched": true,
+        "decisions": 40
+      },
+      "111": {
+        "start": false,
+        "reply_count": 1,
+        "max_ms": 0.226667,
+        "brief": {
+          "controls": "Press Space to begin. Hold the left mouse button to drag and release it to drop.",
+          "description": "Move the red ball onto the blue square by dragging it."
+        },
+        "matched": false,
+        "frame": 4,
+        "expected": [
+          "press_key",
+          {
+            "key": "Space"
+          }
+        ],
+        "actual": [
+          "skip",
+          {}
+        ]
+      }
+    },
+    "drag-2": {
+      "000": {
+        "start": true,
+        "reply_count": 40,
+        "max_ms": 6.803375,
+        "brief": {
+          "controls": "Press Space to start. Use the left mouse button to drag and drop.",
+          "description": "Drag the red ball onto the blue square."
+        },
+        "matched": true,
+        "decisions": 40
+      },
+      "001": {
+        "start": false,
+        "reply_count": 1,
+        "max_ms": 0.415375,
+        "brief": {
+          "controls": "Press Space to start. Use the left mouse button to drag and drop.",
+          "description": "Grab the red ball and drag it over so it lands on the blue square."
+        },
+        "matched": false,
+        "frame": 4,
+        "expected": [
+          "press_key",
+          {
+            "key": "Space"
+          }
+        ],
+        "actual": [
+          "skip",
+          {}
+        ]
+      },
+      "010": {
+        "start": true,
+        "reply_count": 40,
+        "max_ms": 6.793125,
+        "brief": {
+          "controls": "Press Space to start. Keep the left mouse button down as you drag the ball, then let go to drop it.",
+          "description": "Drag the red ball onto the blue square."
+        },
+        "matched": true,
+        "decisions": 40
+      },
+      "011": {
+        "start": false,
+        "reply_count": 1,
+        "max_ms": 0.32275,
+        "brief": {
+          "controls": "Press Space to start. Keep the left mouse button down as you drag the ball, then let go to drop it.",
+          "description": "Grab the red ball and drag it over so it lands on the blue square."
+        },
+        "matched": false,
+        "frame": 4,
+        "expected": [
+          "press_key",
+          {
+            "key": "Space"
+          }
+        ],
+        "actual": [
+          "skip",
+          {}
+        ]
+      },
+      "100": {
+        "start": false,
+        "reply_count": 1,
+        "max_ms": 1.937792,
+        "brief": {
+          "controls": "Hit the space bar first. Use the left mouse button to drag and drop.",
+          "description": "Drag the red ball onto the blue square."
+        },
+        "matched": false,
+        "frame": 4,
+        "expected": [
+          "press_key",
+          {
+            "key": "Space"
+          }
+        ],
+        "actual": [
+          "skip",
+          {}
+        ]
+      },
+      "101": {
+        "start": false,
+        "reply_count": 1,
+        "max_ms": 0.271084,
+        "brief": {
+          "controls": "Hit the space bar first. Use the left mouse button to drag and drop.",
+          "description": "Grab the red ball and drag it over so it lands on the blue square."
+        },
+        "matched": false,
+        "frame": 4,
+        "expected": [
+          "press_key",
+          {
+            "key": "Space"
+          }
+        ],
+        "actual": [
+          "skip",
+          {}
+        ]
+      },
+      "110": {
+        "start": false,
+        "reply_count": 1,
+        "max_ms": 1.774833,
+        "brief": {
+          "controls": "Hit the space bar first. Keep the left mouse button down as you drag the ball, then let go to drop it.",
+          "description": "Drag the red ball onto the blue square."
+        },
+        "matched": false,
+        "frame": 4,
+        "expected": [
+          "press_key",
+          {
+            "key": "Space"
+          }
+        ],
+        "actual": [
+          "skip",
+          {}
+        ]
+      },
+      "111": {
+        "start": false,
+        "reply_count": 1,
+        "max_ms": 0.298458,
+        "brief": {
+          "controls": "Hit the space bar first. Keep the left mouse button down as you drag the ball, then let go to drop it.",
+          "description": "Grab the red ball and drag it over so it lands on the blue square."
+        },
+        "matched": false,
+        "frame": 4,
+        "expected": [
+          "press_key",
+          {
+            "key": "Space"
+          }
+        ],
+        "actual": [
+          "skip",
+          {}
+        ]
+      }
+    },
+    "aim-1": {
+      "000": {
+        "start": true,
+        "reply_count": 13,
+        "max_ms": 8.3685,
+        "brief": {
+          "controls": "Click to start. Left click to shoot.",
+          "description": "Hit the moving red targets. Avoid green targets."
+        },
+        "matched": false,
+        "frame": 52,
+        "expected": [
+          "click",
+          {
+            "y": 140,
+            "x": 138
+          }
+        ],
+        "actual": [
+          "click",
+          {
+            "x": 138,
+            "y": 139
+          }
+        ]
+      },
+      "001": {
+        "start": false,
+        "reply_count": 1,
+        "max_ms": 11.126125,
+        "brief": {
+          "controls": "Click to start. Left click to shoot.",
+          "description": "Shoot the moving red targets while avoiding the green ones."
+        },
+        "matched": false,
+        "frame": 4,
+        "expected": [
+          "click",
+          {
+            "y": 210,
+            "x": 319
+          }
+        ],
+        "actual": [
+          "skip",
+          {}
+        ]
+      },
+      "010": {
+        "start": true,
+        "reply_count": 13,
+        "max_ms": 8.180791,
+        "brief": {
+          "controls": "Click to start. Use the left mouse button to fire.",
+          "description": "Hit the moving red targets. Avoid green targets."
+        },
+        "matched": false,
+        "frame": 52,
+        "expected": [
+          "click",
+          {
+            "y": 140,
+            "x": 138
+          }
+        ],
+        "actual": [
+          "click",
+          {
+            "x": 138,
+            "y": 139
+          }
+        ]
+      },
+      "011": {
+        "start": false,
+        "reply_count": 1,
+        "max_ms": 0.403,
+        "brief": {
+          "controls": "Click to start. Use the left mouse button to fire.",
+          "description": "Shoot the moving red targets while avoiding the green ones."
+        },
+        "matched": false,
+        "frame": 4,
+        "expected": [
+          "click",
+          {
+            "y": 210,
+            "x": 319
+          }
+        ],
+        "actual": [
+          "skip",
+          {}
+        ]
+      },
+      "100": {
+        "start": true,
+        "reply_count": 13,
+        "max_ms": 8.159959,
+        "brief": {
+          "controls": "Click to begin. Left click to shoot.",
+          "description": "Hit the moving red targets. Avoid green targets."
+        },
+        "matched": false,
+        "frame": 52,
+        "expected": [
+          "click",
+          {
+            "y": 140,
+            "x": 138
+          }
+        ],
+        "actual": [
+          "click",
+          {
+            "x": 138,
+            "y": 139
+          }
+        ]
+      },
+      "101": {
+        "start": false,
+        "reply_count": 1,
+        "max_ms": 0.17825,
+        "brief": {
+          "controls": "Click to begin. Left click to shoot.",
+          "description": "Shoot the moving red targets while avoiding the green ones."
+        },
+        "matched": false,
+        "frame": 4,
+        "expected": [
+          "click",
+          {
+            "y": 210,
+            "x": 319
+          }
+        ],
+        "actual": [
+          "skip",
+          {}
+        ]
+      },
+      "110": {
+        "start": true,
+        "reply_count": 13,
+        "max_ms": 8.148875,
+        "brief": {
+          "controls": "Click to begin, then use the left mouse button to fire.",
+          "description": "Hit the moving red targets. Avoid green targets."
+        },
+        "matched": false,
+        "frame": 52,
+        "expected": [
+          "click",
+          {
+            "y": 140,
+            "x": 138
+          }
+        ],
+        "actual": [
+          "click",
+          {
+            "x": 138,
+            "y": 139
+          }
+        ]
+      },
+      "111": {
+        "start": false,
+        "reply_count": 1,
+        "max_ms": 0.174333,
+        "brief": {
+          "controls": "Click to begin, then use the left mouse button to fire.",
+          "description": "Shoot the moving red targets while avoiding the green ones."
+        },
+        "matched": false,
+        "frame": 4,
+        "expected": [
+          "click",
+          {
+            "y": 210,
+            "x": 319
+          }
+        ],
+        "actual": [
+          "skip",
+          {}
+        ]
+      }
+    },
+    "aim-2": {
+      "000": {
+        "start": true,
+        "reply_count": 13,
+        "max_ms": 8.129916,
+        "brief": {
+          "controls": "Click to start. Left click to shoot.",
+          "description": "Hit the moving red targets. Avoid green targets."
+        },
+        "matched": false,
+        "frame": 52,
+        "expected": [
+          "click",
+          {
+            "y": 140,
+            "x": 138
+          }
+        ],
+        "actual": [
+          "click",
+          {
+            "x": 138,
+            "y": 139
+          }
+        ]
+      },
+      "001": {
+        "start": false,
+        "reply_count": 1,
+        "max_ms": 0.6275,
+        "brief": {
+          "controls": "Click to start. Left click to shoot.",
+          "description": "Go for the red targets as they move around. Leave the green ones alone."
+        },
+        "matched": false,
+        "frame": 4,
+        "expected": [
+          "click",
+          {
+            "y": 210,
+            "x": 319
+          }
+        ],
+        "actual": [
+          "skip",
+          {}
+        ]
+      },
+      "010": {
+        "start": true,
+        "reply_count": 13,
+        "max_ms": 8.12975,
+        "brief": {
+          "controls": "Click to start. After that, left-click to take a shot.",
+          "description": "Hit the moving red targets. Avoid green targets."
+        },
+        "matched": false,
+        "frame": 52,
+        "expected": [
+          "click",
+          {
+            "y": 140,
+            "x": 138
+          }
+        ],
+        "actual": [
+          "click",
+          {
+            "x": 138,
+            "y": 139
+          }
+        ]
+      },
+      "011": {
+        "start": false,
+        "reply_count": 1,
+        "max_ms": 0.374792,
+        "brief": {
+          "controls": "Click to start. After that, left-click to take a shot.",
+          "description": "Go for the red targets as they move around. Leave the green ones alone."
+        },
+        "matched": false,
+        "frame": 4,
+        "expected": [
+          "click",
+          {
+            "y": 210,
+            "x": 319
+          }
+        ],
+        "actual": [
+          "skip",
+          {}
+        ]
+      },
+      "100": {
+        "start": true,
+        "reply_count": 13,
+        "max_ms": 8.260083,
+        "brief": {
+          "controls": "Give it a click to get started. Left click to shoot.",
+          "description": "Hit the moving red targets. Avoid green targets."
+        },
+        "matched": false,
+        "frame": 52,
+        "expected": [
+          "click",
+          {
+            "y": 140,
+            "x": 138
+          }
+        ],
+        "actual": [
+          "click",
+          {
+            "x": 138,
+            "y": 139
+          }
+        ]
+      },
+      "101": {
+        "start": false,
+        "reply_count": 1,
+        "max_ms": 0.418667,
+        "brief": {
+          "controls": "Give it a click to get started. Left click to shoot.",
+          "description": "Go for the red targets as they move around. Leave the green ones alone."
+        },
+        "matched": false,
+        "frame": 4,
+        "expected": [
+          "click",
+          {
+            "y": 210,
+            "x": 319
+          }
+        ],
+        "actual": [
+          "skip",
+          {}
+        ]
+      },
+      "110": {
+        "start": true,
+        "reply_count": 13,
+        "max_ms": 8.23,
+        "brief": {
+          "controls": "Give it a click to get started. After that, left-click to take a shot.",
+          "description": "Hit the moving red targets. Avoid green targets."
+        },
+        "matched": false,
+        "frame": 52,
+        "expected": [
+          "click",
+          {
+            "y": 140,
+            "x": 138
+          }
+        ],
+        "actual": [
+          "click",
+          {
+            "x": 138,
+            "y": 139
+          }
+        ]
+      },
+      "111": {
+        "start": false,
+        "reply_count": 1,
+        "max_ms": 0.409875,
+        "brief": {
+          "controls": "Give it a click to get started. After that, left-click to take a shot.",
+          "description": "Go for the red targets as they move around. Leave the green ones alone."
+        },
+        "matched": false,
+        "frame": 4,
+        "expected": [
+          "click",
+          {
+            "y": 210,
+            "x": 319
+          }
+        ],
+        "actual": [
+          "skip",
+          {}
+        ]
+      }
+    },
+    "columns-2": {
+      "000": {
+        "start": true,
+        "reply_count": 40,
+        "max_ms": 24.73875,
+        "brief": {
+          "controls": "Press Enter to start. Click a column to drop one disc into its lowest empty space. Take your turn on the empty board and after each computer reply. Keep the default settings.",
+          "description": "Play against the computer. Connect four of your discs horizontally, vertically or diagonally before the opponent does."
+        },
+        "matched": true,
+        "decisions": 40
+      },
+      "001": {
+        "start": true,
+        "reply_count": 40,
+        "max_ms": 24.321125,
+        "brief": {
+          "controls": "Press Enter to start. Click a column to drop one disc into its lowest empty space. Take your turn on the empty board and after each computer reply. Keep the default settings.",
+          "description": "Try to get four of your discs in a row before the computer does. Across, straight up and down, or on a diagonal all count."
+        },
+        "matched": true,
+        "decisions": 40
+      },
+      "010": {
+        "start": true,
+        "reply_count": 3,
+        "max_ms": 1.551333,
+        "brief": {
+          "controls": "Press Enter to start. You get the first move on the empty board. Click a column and one disc falls into the lowest open spot there. Each time the computer plays, it's your turn again.",
+          "description": "Play against the computer. Connect four of your discs horizontally, vertically or diagonally before the opponent does."
+        },
+        "matched": false,
+        "frame": 12,
+        "expected": [
+          "click",
+          {
+            "y": 482,
+            "x": 450
+          }
+        ],
+        "actual": [
+          "skip",
+          {}
+        ]
+      },
+      "011": {
+        "start": true,
+        "reply_count": 3,
+        "max_ms": 1.093083,
+        "brief": {
+          "controls": "Press Enter to start. You get the first move on the empty board. Click a column and one disc falls into the lowest open spot there. Each time the computer plays, it's your turn again.",
+          "description": "Try to get four of your discs in a row before the computer does. Across, straight up and down, or on a diagonal all count."
+        },
+        "matched": false,
+        "frame": 12,
+        "expected": [
+          "click",
+          {
+            "y": 482,
+            "x": 450
+          }
+        ],
+        "actual": [
+          "skip",
+          {}
+        ]
+      },
+      "100": {
+        "start": false,
+        "reply_count": 1,
+        "max_ms": 6.378875,
+        "brief": {
+          "controls": "Leave the settings as they are and hit Enter to start. Click a column to drop one disc into its lowest empty space. Take your turn on the empty board and after each computer reply. Keep the default settings.",
+          "description": "Play against the computer. Connect four of your discs horizontally, vertically or diagonally before the opponent does."
+        },
+        "matched": false,
+        "frame": 4,
+        "expected": [
+          "press_key",
+          {
+            "key": "Enter"
+          }
+        ],
+        "actual": [
+          "skip",
+          {}
+        ]
+      },
+      "101": {
+        "start": false,
+        "reply_count": 1,
+        "max_ms": 6.267917,
+        "brief": {
+          "controls": "Leave the settings as they are and hit Enter to start. Click a column to drop one disc into its lowest empty space. Take your turn on the empty board and after each computer reply. Keep the default settings.",
+          "description": "Try to get four of your discs in a row before the computer does. Across, straight up and down, or on a diagonal all count."
+        },
+        "matched": false,
+        "frame": 4,
+        "expected": [
+          "press_key",
+          {
+            "key": "Enter"
+          }
+        ],
+        "actual": [
+          "skip",
+          {}
+        ]
+      },
+      "110": {
+        "start": false,
+        "reply_count": 1,
+        "max_ms": 0.706667,
+        "brief": {
+          "controls": "Leave the settings as they are and hit Enter to start. You get the first move on the empty board. Click a column and one disc falls into the lowest open spot there. Each time the computer plays, it's your turn again.",
+          "description": "Play against the computer. Connect four of your discs horizontally, vertically or diagonally before the opponent does."
+        },
+        "matched": false,
+        "frame": 4,
+        "expected": [
+          "press_key",
+          {
+            "key": "Enter"
+          }
+        ],
+        "actual": [
+          "skip",
+          {}
+        ]
+      },
+      "111": {
+        "start": false,
+        "reply_count": 1,
+        "max_ms": 0.623583,
+        "brief": {
+          "controls": "Leave the settings as they are and hit Enter to start. You get the first move on the empty board. Click a column and one disc falls into the lowest open spot there. Each time the computer plays, it's your turn again.",
+          "description": "Try to get four of your discs in a row before the computer does. Across, straight up and down, or on a diagonal all count."
+        },
+        "matched": false,
+        "frame": 4,
+        "expected": [
+          "press_key",
+          {
+            "key": "Enter"
+          }
+        ],
+        "actual": [
+          "skip",
+          {}
+        ]
+      }
+    },
+    "discs-2": {
+      "000": {
+        "start": true,
+        "reply_count": 40,
+        "max_ms": 31.737708,
+        "brief": {
+          "controls": "Press Space to start. Click an empty square on the board to place a black disc. The computer plays white.",
+          "description": "You play black. Finish with more discs than white. Bracket one or more white discs in a straight line between two black discs to flip them."
+        },
+        "matched": true,
+        "decisions": 40
+      },
+      "001": {
+        "start": true,
+        "reply_count": 40,
+        "max_ms": 30.871291,
+        "brief": {
+          "controls": "Press Space to start. Click an empty square on the board to place a black disc. The computer plays white.",
+          "description": "You're black. If you sandwich one or more white discs in a straight line between two of yours, they flip. Try to have more discs than white when the game ends."
+        },
+        "matched": true,
+        "decisions": 40
+      },
+      "010": {
+        "start": true,
+        "reply_count": 40,
+        "max_ms": 47.100333,
+        "brief": {
+          "controls": "Press Space to start. Click an open square on the board to put down a black disc. The computer takes care of the white ones.",
+          "description": "You play black. Finish with more discs than white. Bracket one or more white discs in a straight line between two black discs to flip them."
+        },
+        "matched": true,
+        "decisions": 40
+      },
+      "011": {
+        "start": true,
+        "reply_count": 40,
+        "max_ms": 30.640959,
+        "brief": {
+          "controls": "Press Space to start. Click an open square on the board to put down a black disc. The computer takes care of the white ones.",
+          "description": "You're black. If you sandwich one or more white discs in a straight line between two of yours, they flip. Try to have more discs than white when the game ends."
+        },
+        "matched": true,
+        "decisions": 40
+      },
+      "100": {
+        "start": false,
+        "reply_count": 1,
+        "max_ms": 3.133292,
+        "brief": {
+          "controls": "Hit the space bar to get started. Click an empty square on the board to place a black disc. The computer plays white.",
+          "description": "You play black. Finish with more discs than white. Bracket one or more white discs in a straight line between two black discs to flip them."
+        },
+        "matched": false,
+        "frame": 4,
+        "expected": [
+          "press_key",
+          {
+            "key": "Space"
+          }
+        ],
+        "actual": [
+          "skip",
+          {}
+        ]
+      },
+      "101": {
+        "start": false,
+        "reply_count": 1,
+        "max_ms": 3.050666,
+        "brief": {
+          "controls": "Hit the space bar to get started. Click an empty square on the board to place a black disc. The computer plays white.",
+          "description": "You're black. If you sandwich one or more white discs in a straight line between two of yours, they flip. Try to have more discs than white when the game ends."
+        },
+        "matched": false,
+        "frame": 4,
+        "expected": [
+          "press_key",
+          {
+            "key": "Space"
+          }
+        ],
+        "actual": [
+          "skip",
+          {}
+        ]
+      },
+      "110": {
+        "start": false,
+        "reply_count": 1,
+        "max_ms": 3.023667,
+        "brief": {
+          "controls": "Hit the space bar to get started. Click an open square on the board to put down a black disc. The computer takes care of the white ones.",
+          "description": "You play black. Finish with more discs than white. Bracket one or more white discs in a straight line between two black discs to flip them."
+        },
+        "matched": false,
+        "frame": 4,
+        "expected": [
+          "press_key",
+          {
+            "key": "Space"
+          }
+        ],
+        "actual": [
+          "skip",
+          {}
+        ]
+      },
+      "111": {
+        "start": false,
+        "reply_count": 1,
+        "max_ms": 3.009708,
+        "brief": {
+          "controls": "Hit the space bar to get started. Click an open square on the board to put down a black disc. The computer takes care of the white ones.",
+          "description": "You're black. If you sandwich one or more white discs in a straight line between two of yours, they flip. Try to have more discs than white when the game ends."
+        },
+        "matched": false,
+        "frame": 4,
+        "expected": [
+          "press_key",
+          {
+            "key": "Space"
+          }
+        ],
+        "actual": [
+          "skip",
+          {}
+        ]
+      }
+    },
+    "field-2": {
+      "000": {
+        "start": true,
+        "reply_count": 40,
+        "max_ms": 20.832208,
+        "brief": {
+          "controls": "Press Enter to start. Left-click a covered square to reveal it.",
+          "description": "Clear every square that does not contain a mine. Each revealed number tells you how many of its eight neighboring squares contain mines."
+        },
+        "matched": true,
+        "decisions": 40
+      },
+      "001": {
+        "start": true,
+        "reply_count": 40,
+        "max_ms": 7.108958,
+        "brief": {
+          "controls": "Press Enter to start. Left-click a covered square to reveal it.",
+          "description": "Try to open every square that doesn't have a mine. When you see a number, it tells you how many of the eight spots around it have mines."
+        },
+        "matched": true,
+        "decisions": 40
+      },
+      "010": {
+        "start": true,
+        "reply_count": 4,
+        "max_ms": 1.08975,
+        "brief": {
+          "controls": "Press Enter to start. Left-click a square that's still covered to see what's there.",
+          "description": "Clear every square that does not contain a mine. Each revealed number tells you how many of its eight neighboring squares contain mines."
+        },
+        "matched": false,
+        "frame": 16,
+        "expected": [
+          "click",
+          {
+            "y": 164,
+            "x": 234
+          }
+        ],
+        "actual": [
+          "skip",
+          {}
+        ]
+      },
+      "011": {
+        "start": true,
+        "reply_count": 4,
+        "max_ms": 1.035708,
+        "brief": {
+          "controls": "Press Enter to start. Left-click a square that's still covered to see what's there.",
+          "description": "Try to open every square that doesn't have a mine. When you see a number, it tells you how many of the eight spots around it have mines."
+        },
+        "matched": false,
+        "frame": 16,
+        "expected": [
+          "click",
+          {
+            "y": 164,
+            "x": 234
+          }
+        ],
+        "actual": [
+          "skip",
+          {}
+        ]
+      },
+      "100": {
+        "start": false,
+        "reply_count": 1,
+        "max_ms": 2.117583,
+        "brief": {
+          "controls": "Hit Enter to get going. Left-click a covered square to reveal it.",
+          "description": "Clear every square that does not contain a mine. Each revealed number tells you how many of its eight neighboring squares contain mines."
+        },
+        "matched": false,
+        "frame": 4,
+        "expected": [
+          "press_key",
+          {
+            "key": "Enter"
+          }
+        ],
+        "actual": [
+          "skip",
+          {}
+        ]
+      },
+      "101": {
+        "start": false,
+        "reply_count": 1,
+        "max_ms": 2.06025,
+        "brief": {
+          "controls": "Hit Enter to get going. Left-click a covered square to reveal it.",
+          "description": "Try to open every square that doesn't have a mine. When you see a number, it tells you how many of the eight spots around it have mines."
+        },
+        "matched": false,
+        "frame": 4,
+        "expected": [
+          "press_key",
+          {
+            "key": "Enter"
+          }
+        ],
+        "actual": [
+          "skip",
+          {}
+        ]
+      },
+      "110": {
+        "start": false,
+        "reply_count": 1,
+        "max_ms": 0.435666,
+        "brief": {
+          "controls": "Hit Enter to get going, then left-click a square that's still covered to see what's there.",
+          "description": "Clear every square that does not contain a mine. Each revealed number tells you how many of its eight neighboring squares contain mines."
+        },
+        "matched": false,
+        "frame": 4,
+        "expected": [
+          "press_key",
+          {
+            "key": "Enter"
+          }
+        ],
+        "actual": [
+          "skip",
+          {}
+        ]
+      },
+      "111": {
+        "start": false,
+        "reply_count": 1,
+        "max_ms": 0.387833,
+        "brief": {
+          "controls": "Hit Enter to get going, then left-click a square that's still covered to see what's there.",
+          "description": "Try to open every square that doesn't have a mine. When you see a number, it tells you how many of the eight spots around it have mines."
+        },
+        "matched": false,
+        "frame": 4,
+        "expected": [
+          "press_key",
+          {
+            "key": "Enter"
+          }
+        ],
+        "actual": [
+          "skip",
+          {}
+        ]
+      }
+    }
+  }
+}
