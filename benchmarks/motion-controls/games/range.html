@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Orbit Relay</title>
+<style>
+  html, body { margin: 0; width: 640px; height: 400px; overflow: hidden; background: #081325 }
+  canvas { display: block; cursor: crosshair }
+</style>
+<canvas width="640" height="400" aria-label="Orbit Relay. Left-click the mint bullseye eight times in 30 seconds. Red mines cost one light."></canvas>
+<script>
+"use strict";
+const board = document.querySelector("canvas");
+const pen = board.getContext("2d");
+const turn = Math.PI * 2;
+const tracks = [
+  { width: 252, height: 120, start: Math.PI, speed: 0.021 },
+  { width: 158, height: 60, start: 0.45, speed: -0.032 }
+];
+const deadline = 30 * 20;
+let frame = 0;
+let lights = 0;
+let track = 0;
+let slot = 0;
+let penaltyUntil = 0;
+
+function position(index, offset) {
+  const orbit = tracks[index];
+  const angle = orbit.start + frame * orbit.speed + offset;
+  return {
+    x: 320 + orbit.width * Math.cos(angle),
+    y: 198 + orbit.height * Math.sin(angle)
+  };
+}
+
+function target() {
+  return position(track, slot);
+}
+
+function mines() {
+  return tracks.flatMap((_, index) => [
+    position(index, turn / 4), position(index, -turn / 4)
+  ]);
+}
+
+function distance(a, b) {
+  return Math.hypot(a.x - b.x, a.y - b.y);
+}
+
+board.addEventListener("click", event => {
+  if (event.button !== 0 || frame >= deadline || lights === 8) return;
+  const click = { x: event.offsetX, y: event.offsetY };
+  const beacon = target();
+  if (distance(click, beacon) <= 25) {
+    lights++;
+    if (lights < 8) {
+      track = 1 - track;
+      // Choose the farther of the two open positions on the other orbit.
+      slot = distance(beacon, position(track, 0)) > distance(beacon, position(track, Math.PI))
+        ? 0 : Math.PI;
+    }
+  } else if (mines().some(mine => distance(click, mine) <= 21)) {
+    lights = Math.max(0, lights - 1);
+    penaltyUntil = frame + 9;
+  }
+  draw();
+});
+
+function disk(x, y, radius, color) {
+  pen.fillStyle = color;
+  pen.beginPath();
+  pen.arc(x, y, radius, 0, turn);
+  pen.fill();
+}
+
+function label(text, x, y, size, color, align = "center") {
+  pen.fillStyle = color;
+  pen.textAlign = align;
+  pen.textBaseline = "middle";
+  pen.font = "bold " + size + "px system-ui, sans-serif";
+  pen.fillText(text, x, y);
+}
+
+function drawSpace() {
+  const sky = pen.createRadialGradient(320, 198, 15, 320, 198, 340);
+  sky.addColorStop(0, "#1f355c");
+  sky.addColorStop(1, "#071023");
+  pen.fillStyle = sky;
+  pen.fillRect(0, 0, 640, 400);
+  for (let i = 1; i <= 115; i++) {
+    disk((i * 199) % 640, 42 + (i * i * 17) % 311, i % 7 ? 0.7 : 1.3, "#526886");
+  }
+  for (const orbit of tracks) {
+    pen.beginPath();
+    pen.ellipse(320, 198, orbit.width, orbit.height, 0, 0, turn);
+    pen.lineWidth = 1.5;
+    pen.strokeStyle = "#48618a";
+    pen.stroke();
+  }
+  disk(320, 198, 31, "#253964");
+  disk(320, 198, 25, "#4d62a0");
+  disk(327, 202, 22, "#35497a");
+  pen.beginPath();
+  pen.ellipse(320, 198, 43, 8, -0.35, 0, Math.PI);
+  pen.strokeStyle = "#8295cc";
+  pen.lineWidth = 4;
+  pen.stroke();
+}
+
+function drawMine({ x, y }) {
+  disk(x, y, 23, "#380f24");
+  disk(x, y, 21, "#ff5865");
+  pen.lineWidth = 5;
+  pen.lineCap = "round";
+  pen.strokeStyle = "#500f25";
+  pen.beginPath();
+  pen.moveTo(x - 8, y - 8);
+  pen.lineTo(x + 8, y + 8);
+  pen.moveTo(x + 8, y - 8);
+  pen.lineTo(x - 8, y + 8);
+  pen.stroke();
+}
+
+function drawBeacon({ x, y }) {
+  disk(x, y, 30, "#3bf7ac30");
+  disk(x, y, 27, "#0b292f");
+  disk(x, y, 25, "#47ffad");
+  disk(x, y, 14, "#084237");
+  disk(x, y, 9, "#47ffad");
+}
+
+function draw() {
+  drawSpace();
+  mines().forEach(drawMine);
+  if (lights < 8) drawBeacon(target());
+  pen.fillStyle = "#070e1e";
+  pen.fillRect(0, 0, 640, 37);
+  pen.fillRect(0, 360, 640, 40);
+  label("ORBIT RELAY", 16, 18, 15, "#cbd9ff", "left");
+  const seconds = Math.ceil((deadline - frame) / 20);
+  label("0:" + String(seconds).padStart(2, "0"), 622, 18, 18,
+    seconds <= 5 ? "#ff8790" : "#ebf0ff", "right");
+  label("Left-click the mint bullseye", 157, 380, 15, "#83ffca");
+  label("Red mines cost one light", 482, 380, 15, "#ff9097");
+  if (frame < penaltyUntil) {
+    pen.lineWidth = 6;
+    pen.strokeStyle = "#ff5865";
+    pen.strokeRect(3, 40, 634, 317);
+  }
+  if (lights === 8 || frame >= deadline) {
+    pen.fillStyle = "#070e1ef2";
+    pen.fillRect(0, 140, 640, 116);
+    label(lights === 8 ? "Relay complete" : "Time's up", 320, 182, 30, "#ffffff");
+    label(lights + " of 8 lights", 320, 222, 17, "#cbd9ff");
+  }
+  for (let i = 0; i < 8; i++) {
+    disk(208 + 32 * i, 16, 10, i < lights ? "#ffffff" : "#454e58");
+  }
+}
+
+function tick() {
+  if (lights === 8 || frame >= deadline) return;
+  frame++;
+  draw();
+  if (frame < deadline) requestAnimationFrame(tick);
+}
+
+draw();
+requestAnimationFrame(tick);
+</script>
+</html>

@@ -1,0 +1,55 @@
+--- a/circuit.py
++++ b/circuit.py
+@@ -16,9 +16,10 @@
+ KNOWN = ("rally", "aim", "tiles", "depot", "cross", "carry")
+ FRESH = ("volley", "strike", "align", "cargo")
+ UNSEEN = ("serve", "track", "match", "push")
+-GAMES = {"known": KNOWN, "fresh": FRESH, "unseen": UNSEEN}[SERIES["set"]]
++MOTION = ("court", "range", "return", "flight")
++GAMES = {"known": KNOWN, "fresh": FRESH, "unseen": UNSEEN, "motion": MOTION}[SERIES["set"]]
+ PLAYERS = {
+-    "parent": "20ad02903e449c418e57c02b1fb8cd13f876a3cfe1499a44bbcd66a4f07d4f72",
++    "parent": "34ba5f74331404a30becdd0f58142ab0566c4cdf056124175f63f7c8af242baa",
+     "trial": SERIES["notebook"],
+ }
+ RECORDER = "unfamiliar-paddle/play.py"
+--- a/archive.py
++++ b/archive.py
+@@ -1,4 +1,4 @@
+-"""Pack the new camera records. The two earlier sets reuse verified #388 files."""
++"""Pack the new camera records. The three earlier sets reuse verified #389 files."""
+ from argparse import ArgumentParser
+ from hashlib import sha256
+ from io import BytesIO
+@@ -13,7 +13,7 @@
+
+ driver = run_path(str(Path(__file__).with_name("circuit.py")))
+ GAMES, PLAYERS = driver["GAMES"], driver["PLAYERS"]
+-ROLES = ("proof", *PLAYERS) if driver["SERIES"]["set"] == "unseen" else ("trial",)
++ROLES = ("proof", *PLAYERS) if driver["SERIES"]["set"] == "motion" else ("trial",)
+ FILES = ("practice.json", "gga_run_details.json", "submission.parquet", "turns.jsonl",
+          "pictures.json", "camera-requests.jsonl")
+ PRIVATE = re.compile(rb"/(?:Users|home|root|var|tmp|private|srv|mnt)/|file://|Bearer\s|"
+--- a/film.py
++++ b/film.py
+@@ -14,7 +14,7 @@
+ SIZE, FPS = (1360, 960), 20
+ PAPER, INK, SUB = "#f6f7fa", "#101f35", "#445773"
+ BLUE, GREEN = "#244bd4", "#00705f"
+-PLAYERS = {"parent": (32, "Before   /   #385", INK), "trial": (688, "After   /   #389", BLUE)}
++PLAYERS = {"parent": (32, "Before   /   #389", INK), "trial": (688, "After   /   #390", BLUE)}
+
+
+ def fonts(folder):
+@@ -89,8 +89,9 @@
+     four = len(plan["cases"]) == 4
+     title, question = {
+         "known": ("Can it keep the earlier wins?", "The last build scored in four of these six games."),
+-        "fresh": ("Can it make the first move?", "Last time, both players spent all 596 turns waiting."),
+-        "unseen": ("Four more games", "I froze the players before anyone wrote these games."),
++        "fresh": ("Can it still clear all four?", "The previous player scored 32 points out of 32."),
++        "unseen": ("Two games without a point", "Can SDCP read the controls in time to serve and shoot?"),
++        "motion": ("Four new motion games", "I froze both players before anyone wrote these games."),
+     }[group]
+     frame, _, text = page(faces, title)
+     text(32, 172, question, "name")

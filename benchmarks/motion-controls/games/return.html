@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Breakwater</title>
+<style>
+  html, body { margin: 0; width: 640px; height: 400px; overflow: hidden; }
+  canvas { display: block; }
+</style>
+<canvas width="640" height="400" aria-label="Use the arrow keys to return the ball eight times"></canvas>
+<script>
+(() => {
+  const ctx = document.querySelector('canvas').getContext('2d');
+  const keys = new Set();
+  const radius = 11;
+  const deck = 356;
+  const halfWidth = 56;
+  let paddle = 320;
+  let returns = 0;
+  let flash = 0;
+  let ball;
+  const trail = [];
+
+  function serve(direction) {
+    ball = {x: 320 - direction * 30, y: 96, dx: direction * 5, dy: 10};
+    trail.length = 0;
+  }
+
+  for (const type of ['keydown', 'keyup']) {
+    window.addEventListener(type, event => {
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      if (type === 'keydown') keys.add(event.key);
+      else keys.delete(event.key);
+    });
+  }
+  window.addEventListener('blur', () => keys.clear());
+
+  function tick() {
+    const motion = Number(keys.has('ArrowRight')) - Number(keys.has('ArrowLeft'));
+    paddle = Math.max(72, Math.min(568, paddle + 10 * motion));
+    if (flash) flash--;
+    trail.unshift({x: ball.x, y: ball.y});
+    if (trail.length > 5) trail.pop();
+    ball.x += ball.dx;
+    ball.y += ball.dy;
+    if (ball.x <= 16 + radius || ball.x >= 624 - radius) {
+      ball.x = Math.max(16 + radius, Math.min(624 - radius, ball.x));
+      ball.dx *= -1;
+    }
+    if (ball.y <= 48 + radius) {
+      ball.y = 48 + radius;
+      ball.dy = 10;
+    }
+    const bottom = ball.y + radius;
+    if (ball.dy > 0 && bottom >= deck && bottom - ball.dy < deck &&
+        Math.abs(ball.x - paddle) <= halfWidth) {
+      ball.y = deck - radius;
+      ball.dy = -10;
+      returns++;
+      flash = 4;
+    }
+    if (ball.y - radius > 400) serve(paddle > 320 ? -1 : 1);
+  }
+
+  const water = ctx.createLinearGradient(0, 48, 0, 400);
+  water.addColorStop(0, '#124361');
+  water.addColorStop(1, '#071932');
+
+  function disk(x, y, size, color) {
+    ctx.beginPath();
+    ctx.arc(x, y, size, 0, 2 * Math.PI);
+    ctx.fillStyle = color;
+    ctx.fill();
+  }
+
+  function draw() {
+    ctx.fillStyle = '#07192c';
+    ctx.fillRect(0, 0, 640, 400);
+    ctx.fillStyle = water;
+    ctx.fillRect(16, 48, 608, 352);
+    ctx.strokeStyle = '#265069';
+    ctx.lineWidth = 1;
+    for (let row = 0; row < 6; row++) {
+      for (let x = 48 + (row % 2) * 42; x < 608; x += 84) {
+        const y = 84 + row * 48;
+        ctx.beginPath();
+        ctx.moveTo(x - 10, y);
+        ctx.quadraticCurveTo(x - 5, y + 5, x, y);
+        ctx.quadraticCurveTo(x + 5, y + 5, x + 10, y);
+        ctx.stroke();
+      }
+    }
+    ctx.strokeStyle = '#51d9d9';
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(14, 378);
+    ctx.lineTo(14, 46);
+    ctx.lineTo(626, 46);
+    ctx.lineTo(626, 378);
+    ctx.stroke();
+    ctx.font = 'bold 17px sans-serif';
+    ctx.fillStyle = '#88f3eb';
+    ctx.fillText('BREAKWATER', 16, 25);
+    ctx.font = 'bold 14px sans-serif';
+    ctx.fillStyle = '#ddfaff';
+    ctx.fillText('←  MOVE  →', 523, 24);
+
+    trail.forEach((point, i) => disk(point.x, point.y, 8 - i, '#ffcf543b'));
+    disk(ball.x, ball.y, radius, '#fff3b4');
+    disk(ball.x, ball.y, 9, '#ffbd26');
+    disk(ball.x - 3, ball.y - 3, 3, '#fff4cc');
+
+    ctx.beginPath();
+    ctx.roundRect(paddle - halfWidth, deck, halfWidth * 2, 16, 8);
+    ctx.fillStyle = flash ? '#fff6b4' : '#ff6858';
+    ctx.fill();
+    ctx.fillStyle = '#ffe5cd';
+    ctx.fillRect(paddle - 46, deck + 2, 92, 3);
+    if (returns === 8) {
+      ctx.fillStyle = '#fff6b4';
+      ctx.font = 'bold 34px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('EIGHT RETURNS!', 320, 210);
+    }
+    for (let i = 0; i < 8; i++) {
+      disk(208 + 32 * i, 16, 10, i < returns ? '#ffffff' : '#454e58');
+    }
+  }
+
+  function frame() {
+    tick();
+    draw();
+    if (returns < 8) requestAnimationFrame(frame);
+  }
+  serve(1);
+  draw();
+  requestAnimationFrame(frame);
+})();
+</script>
+</html>

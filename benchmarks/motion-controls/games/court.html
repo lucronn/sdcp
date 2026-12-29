@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Wallball</title>
+<style>
+  html, body { margin: 0; width: 640px; height: 400px; overflow: hidden; }
+  canvas { display: block; }
+</style>
+<canvas width="640" height="400" aria-label="Wallball. Move the left paddle with the up and down arrows."></canvas>
+<script>
+"use strict";
+const ctx = document.querySelector("canvas").getContext("2d");
+const ceiling = 44;
+const floor = 388;
+const wall = 620;
+const middle = (ceiling + floor) / 2;
+const paddle = { x: 38, y: middle, width: 14, half: 34, speed: 9 };
+const ball = { x: 468, y: middle, vx: -17, vy: -5, radius: 8 };
+const contact = paddle.x + paddle.width + ball.radius;
+const keys = new Set();
+let serving = true;
+let resetTicks = 0;
+let score = 0;
+let flash = 0;
+
+function input(event) {
+  if (event.key !== "ArrowUp" && event.key !== "ArrowDown") return;
+  event.preventDefault();
+  if (event.type === "keydown") {
+    keys.add(event.key);
+    serving = false;
+  } else {
+    keys.delete(event.key);
+  }
+}
+window.addEventListener("keydown", input);
+window.addEventListener("keyup", input);
+window.addEventListener("blur", () => keys.clear());
+
+function tick() {
+  if (serving || score === 8) return;
+  const direction = Number(keys.has("ArrowDown")) - Number(keys.has("ArrowUp"));
+  paddle.y = Math.max(ceiling + paddle.half,
+    Math.min(floor - paddle.half, paddle.y + direction * paddle.speed));
+  if (resetTicks) {
+    resetTicks--;
+    return;
+  }
+  if (flash) flash--;
+  ball.x += ball.vx;
+  ball.y += ball.vy;
+
+  // Reflect the excess distance so the ball keeps its pace between walls.
+  const top = ceiling + ball.radius;
+  const bottom = floor - ball.radius;
+  if (ball.y < top || ball.y > bottom) {
+    ball.y = 2 * (ball.y < top ? top : bottom) - ball.y;
+    ball.vy *= -1;
+  }
+  if (ball.x >= wall - ball.radius) {
+    ball.x = 2 * (wall - ball.radius) - ball.x;
+    ball.vx *= -1;
+  }
+  if (ball.vx < 0 && ball.x <= contact && ball.x - ball.vx > contact) {
+    const overshoot = (ball.x - contact) / ball.vx;
+    const impactY = ball.y - overshoot * ball.vy;
+    if (Math.abs(impactY - paddle.y) <= paddle.half + ball.radius) {
+      ball.x = 2 * contact - ball.x;
+      ball.vx *= -1;
+      score++;
+      flash = 5;
+    }
+  }
+  if (ball.x < -ball.radius) {
+    ball.x = 468;
+    ball.y = middle;
+    ball.vx = -17;
+    ball.vy = score % 2 ? 5 : -5;
+    resetTicks = 8;
+  }
+}
+
+function rect(x, y, width, height, color) {
+  ctx.fillStyle = color;
+  ctx.fillRect(x, y, width, height);
+}
+
+function disk(x, y, radius, color) {
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.arc(x, y, radius, 0, Math.PI * 2);
+  ctx.fill();
+}
+
+function caption(title, detail) {
+  rect(94, 152, 322, 128, "#0a2233");
+  rect(94, 152, 4, 128, "#55ece0");
+  ctx.fillStyle = "#f1fbff";
+  ctx.font = "900 40px system-ui, sans-serif";
+  ctx.fillText(title, 117, 201);
+  ctx.font = "bold 16px system-ui, sans-serif";
+  ctx.fillStyle = "#55ece0";
+  ctx.fillText(detail, 119, 233);
+  ctx.font = "14px system-ui, sans-serif";
+  ctx.fillStyle = "#c5dce6";
+  if (serving) ctx.fillText("Return the ball eight times", 119, 258);
+}
+
+function draw() {
+  rect(0, 0, 640, 400, "#091625");
+  rect(0, ceiling, wall, floor - ceiling, "#0c293b");
+  for (let x = 60; x < wall; x += 80) {
+    rect(x, ceiling, 40, floor - ceiling, "#0e2c3e");
+  }
+  ctx.strokeStyle = "#214759";
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.arc(320, middle, 78, 0, Math.PI * 2);
+  ctx.stroke();
+  for (let y = ceiling + 4; y < floor; y += 16) {
+    rect(319, y, 2, 8, "#2c5263");
+  }
+  rect(0, ceiling - 3, wall, 3, "#427484");
+  rect(0, floor, wall, 3, "#427484");
+  rect(wall, ceiling - 3, 7, floor - ceiling + 6, "#67a6b5");
+  rect(16, ceiling, 2, floor - ceiling, "#984e58");
+  const edge = paddle.y - paddle.half;
+  rect(paddle.x, edge, paddle.width, paddle.half * 2, flash ? "#ecffff" : "#4aece1");
+  rect(paddle.x + 10, edge, 4, paddle.half * 2, "#d2fffa");
+  disk(ball.x, ball.y, ball.radius, "#ffbe42");
+  disk(ball.x - 2, ball.y - 2, 3, "#fff1ad");
+  if (serving) caption("WALLBALL", "↑  ↓    Move to serve");
+  if (score === 8) caption("GAME WON", "8 returns");
+  if (resetTicks) {
+    ctx.fillStyle = "#ffc6bd";
+    ctx.font = "bold 18px system-ui, sans-serif";
+    ctx.fillText("Miss", 294, 222);
+  }
+  for (let i = 0; i < 8; i++) {
+    disk(208 + 32 * i, 16, 10, i < score ? "#ffffff" : "#454e58");
+  }
+}
+
+function frame() {
+  tick();
+  draw();
+  if (score !== 8) requestAnimationFrame(frame);
+}
+draw();
+requestAnimationFrame(frame);
+</script>
+</html>

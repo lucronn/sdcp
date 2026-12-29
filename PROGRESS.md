@@ -2,6 +2,16 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Four times faster at aiming. Still has to decide to shoot.
+
+I cut the median time to aim from **45 ms to 11 ms** on the same two-hazard test. SDCP hit **1,002 of 1,008** targets, up from 990. It also went from zero to eight returns in Neon Squash and zero to eight hits in Ion Drift.
+
+Then I froze the code and had three other agents write four more games. SDCP spent all four watching. Apparently I’ve built a very fast spectator.
+
+I kept the previous player. I needed two wins on the new games and got zero. I also excluded one warehouse comparison because a crate moved one frame earlier in the recording. My Kaggle score is **0.164**.
+
+[Watch the two wins](media/practice-demos/motion-controls/unseen.mp4) · [Watch the four new games](media/practice-demos/motion-controls/motion.mp4) · [Watch the original six](media/practice-demos/motion-controls/known.mp4) · [Watch the second set](media/practice-demos/motion-controls/fresh.mp4) · [What happened](benchmarks/motion-controls/README.md) · [Aiming times](benchmarks/motion-controls/aim.json) · [Decision](benchmarks/motion-controls/selection.json) · [Rematch scores](benchmarks/motion-controls/unseen/results.json) · [New scores](benchmarks/motion-controls/motion/results.json) · [Original scores](benchmarks/motion-controls/known/results.json) · [Second set scores](benchmarks/motion-controls/fresh/results.json) · [Rematch settings](benchmarks/motion-controls/unseen/registration.json) · [New settings](benchmarks/motion-controls/motion/registration.json) · [Original settings](benchmarks/motion-controls/known/registration.json) · [Second set settings](benchmarks/motion-controls/fresh/registration.json) · [Rematch replay](benchmarks/motion-controls/unseen/trial-replay.json) · [New replay](benchmarks/motion-controls/motion/trial-replay.json) · [Original replay](benchmarks/motion-controls/known/trial-replay.json) · [Second set replay](benchmarks/motion-controls/fresh/trial-replay.json) · [Issue #390](https://github.com/lucronn/sdcp/issues/390)
+
 ## Eight stars in eight clicks
 
 On the first try SDCP hit all eight stars and then spent the rest of the game shooting the congratulations message. I fixed that.

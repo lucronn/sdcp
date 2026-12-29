@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Sky Snap</title>
+<style>
+  html, body { margin: 0; width: 640px; height: 400px; overflow: hidden; }
+  canvas { display: block; }
+</style>
+<canvas width="640" height="400" aria-label="Click the green balloon eight times and avoid the red mines"></canvas>
+<script>
+(() => {
+  const canvas = document.querySelector('canvas');
+  const ctx = canvas.getContext('2d');
+  const fliers = [
+    {x: 108, y: 100, dx: 4},
+    {x: 478, y: 207, dx: -5},
+    {x: 240, y: 314, dx: 6}
+  ];
+  let target = 0;
+  let score = 0;
+  let burst;
+
+  canvas.addEventListener('click', event => {
+    if (score === 8 || event.button !== 0) return;
+    const index = fliers.findIndex(({x, y}) =>
+      Math.hypot(event.offsetX - x, event.offsetY - y) <= 33);
+    if (index < 0) return;
+    const flier = fliers[index];
+    const hit = index === target;
+    burst = {x: flier.x, y: flier.y, hit, age: 0};
+    if (hit) {
+      score++;
+      target = (target + 1) % fliers.length;
+    } else {
+      score = Math.max(0, score - 1);
+    }
+  });
+
+  function tick() {
+    for (const flier of fliers) {
+      flier.x += flier.dx;
+      if (flier.x < 44 || flier.x > 596) {
+        flier.dx *= -1;
+        flier.x += 2 * flier.dx;
+      }
+    }
+    if (burst && ++burst.age > 7) burst = undefined;
+  }
+
+  function disk(x, y, radius, color) {
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.arc(x, y, radius, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  function balloon() {
+    ctx.fillStyle = '#552e36';
+    ctx.fillRect(-10, 25, 3, 17);
+    ctx.fillRect(7, 25, 3, 17);
+    ctx.fillRect(-12, 39, 24, 13);
+    ctx.fillStyle = '#ffd079';
+    ctx.fillRect(-10, 41, 20, 8);
+    disk(0, 0, 34, '#103e53');
+    disk(0, 0, 31, '#1bcf65');
+    ctx.fillStyle = '#87fa55';
+    ctx.beginPath();
+    ctx.ellipse(0, 0, 18, 31, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#f7ffe3';
+    ctx.lineWidth = 5;
+    ctx.beginPath();
+    ctx.arc(0, 0, 23, 3.56, 4.46);
+    ctx.stroke();
+  }
+
+  function mine() {
+    ctx.fillStyle = '#752242';
+    for (let i = 0; i < 8; i++) {
+      ctx.rotate(Math.PI / 4);
+      ctx.fillRect(-4, -33, 8, 13);
+    }
+    disk(0, 0, 28, '#752242');
+    disk(0, 0, 25, '#fa404c');
+    ctx.rotate(Math.PI / 4);
+    ctx.fillStyle = '#fff4df';
+    ctx.fillRect(-4, -15, 8, 30);
+    ctx.fillRect(-15, -4, 30, 8);
+  }
+
+  const sky = ctx.createLinearGradient(0, 38, 0, 400);
+  sky.addColorStop(0, '#4c8dda');
+  sky.addColorStop(1, '#a8e9f6');
+
+  function draw() {
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, 640, 400);
+    for (const [x, y] of [[60, 155], [392, 88], [582, 266], [194, 347]]) {
+      for (const [offset, radius] of [[-40, 20], [0, 32], [34, 16]]) {
+        disk(x + offset, y - radius, radius, '#eaf8ff');
+      }
+      ctx.fillStyle = '#eaf8ff';
+      ctx.fillRect(x - 41, y - 17, 76, 17);
+    }
+    fliers.forEach((flier, index) => {
+      ctx.save();
+      ctx.translate(flier.x, flier.y);
+      if (target === index) balloon();
+      else mine();
+      ctx.restore();
+    });
+    if (burst) {
+      ctx.strokeStyle = burst.hit ? '#daff75' : '#ae1035';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.arc(burst.x, burst.y, 34 + burst.age * 3, 0, 2 * Math.PI);
+      ctx.stroke();
+    }
+    ctx.fillStyle = '#172e57';
+    ctx.fillRect(0, 0, 640, 38);
+    ctx.fillStyle = '#ffedba';
+    ctx.font = 'bold 18px sans-serif';
+    ctx.fillText('SKY SNAP', 16, 25);
+    ctx.fillStyle = '#a4ff87';
+    ctx.font = 'bold 14px sans-serif';
+    ctx.fillText('CLICK GREEN', 518, 24);
+    if (score === 8) {
+      ctx.fillStyle = '#172e57';
+      ctx.fillRect(0, 171, 640, 58);
+      ctx.fillStyle = '#ffedba';
+      ctx.font = 'bold 28px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('EIGHT BALLOONS!', 320, 210);
+    }
+    for (let i = 0; i < 8; i++) {
+      disk(208 + 32 * i, 16, 10, i < score ? '#ffffff' : '#454e58');
+    }
+  }
+
+  function frame() {
+    if (score < 8) tick();
+    draw();
+    if (score < 8) requestAnimationFrame(frame);
+  }
+  draw();
+  requestAnimationFrame(frame);
+})();
+</script>
+</html>
