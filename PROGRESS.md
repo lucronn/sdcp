@@ -2,6 +2,20 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Twenty-seven space bars
+
+I found out why SDCP couldn’t lose at Kiln Four. It never pressed Enter.
+
+It was waiting for a win before starting its first game. When I showed it the board, it saw **27 possible Space labels** in the rims of the empty slots.
+
+I separated the first move from the rematch rule and taught the reader to check the rows of holes. SDCP **won in six moves, 6.5 seconds in**. Then the victory banner covered two discs and it spent the next round admiring its work.
+
+The [slow side-by-side replay](media/practice-demos/board-openings/twenty-seven-space-bars.mp4) also shows how a tiny moving radar kept a perfectly still minefield off limits. It opened one safe square there.
+
+Correct openings on 48 newly drawn boards rose from **5 to 48**. The player waited in all 144 cases where it should. Across 114 familiar local practice games the score went from **738 to 745 out of 912**. The [timing report](benchmarks/round-entry/board-openings/timing.json) includes all eight attempts at the separate four-game check.
+
+[Comparison](benchmarks/round-entry/board-openings/README.md) · [Measurements](benchmarks/round-entry/board-openings/summary.json) · [Winning frame](benchmarks/round-entry/board-openings/photos/columns-last.jpg) · [Recorded moves](benchmarks/round-entry/board-openings/readings.json) · [Registered test](https://github.com/lucronn/sdcp/issues/399#issuecomment-8202374555)
+
 ## Six mines in three squares
 
 I taught SDCP that a blank square meant zero. I forgot to teach it what a zero looked like.

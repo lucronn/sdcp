@@ -1,0 +1,379 @@
+diff --git a/agent.py b/agent.py
+--- a/agent.py
++++ b/agent.py
+@@ -9488,6 +9488,40 @@
+             and sum(a != b for a, b in zip(word, guess.lower())) >= 2)
+
+
++def caption_components(mask):
++    """Keep repeated hollow cell rims out of the letter joining step."""
++    words = sorted(component_boxes(mask, join_letters=True))
++    if len(words) < 6:
++        return words
++    rims = []
++    for box in words:
++        left, top, right, bottom = box
++        width, height = right - left, bottom - top
++        if height < 8 or not height <= width <= 2 * height:
++            continue
++        inner = (left + width // 4, top + height // 4, right - width // 4, bottom - height // 4)
++        if not mask.crop(inner).getbbox() and mask.crop(box).histogram()[255] < .18 * width * height:
++            rims.append(box)
++    if not 6 <= len(rims) <= 128:
++        return words
++    # Insist on repetition in both directions. Leave isolated shapes and
++    # anything with interior lettering in the original caption search.
++    grid = set()
++    for box in rims:
++        left, top, right, bottom = box
++        tolerance = (bottom - top) / 4
++        row = column = 0
++        for x, y, end, base in rims:
++            if abs(end - x - (right - left)) > tolerance or abs(base - y - (bottom - top)) > tolerance:
++                continue
++            row += abs(y - top) <= tolerance
++            column += abs(x - left) <= tolerance
++            if row >= 3 and column >= 2:
++                grid.add(box)
++                break
++    return [box for box in words if box not in grid]
++
++
+ def key_prompt(jpeg, key, *, positions=False, verify_letters=False):
+     """Check the printed key, including captions above a sparse playfield."""
+     if key not in ("Space", "Enter"):
+@@ -9503,7 +9537,7 @@
+         low, high = plane.getextrema()
+         for fraction in (.5, .6):
+             mask = plane.point(threshold(round(low + fraction * (high - low))))
+-            words = sorted(component_boxes(mask, join_letters=True))
++            words = caption_components(mask)
+             boxes = list(key_word_boxes(mask, words))
+             if boxes:
+                 break
+@@ -9723,6 +9757,59 @@
+             and jump_suffix(image, previous, standalone=True) == action)
+
+
++def covered_mine_grid(image):
++    from minefield import opening_grid
++    if np is None:
++        return None
++    return opening_grid(np.asarray(image.convert("L"), dtype=np.int16))
++
++
++def settled_mine_packet(obs, image, grid, prompt, title, previous):
++    """Keep motion inside one small region clear of the board and the old command."""
++    from action_receipt import applied
++
++    period = obs.info["grid_frames"]
++    receipt = obs.last_action or {}
++    if (receipt.get("refused") or not applied(receipt, "skip", obs.frame - period, obs.frame)
++            or obs.held.get("keys") != [] or obs.held.get("buttons") != []):
++        return False
++
++    # A clock or a sweep outside the grid cannot establish the transition.
++    scene = round_scene(image, full=True)
++    command = tuple(round(p * n) for p, n in zip(prompt, title.size * 2))
++    if not round_scene_changed(title.crop(command), scene.crop(command)):
++        return False
++    left, top, right, bottom = grid.xs[0], grid.ys[0], grid.xs[-1], grid.ys[-1]
++    region = (left, top, right, bottom)
++    board = tuple(round(p * n / d) for p, n, d in zip(region, title.size * 2, image.size * 2))
++    change = ImageChops.difference(title.crop(board), scene.crop(board)).convert("L")
++    if sum(change.histogram()[24:]) < change.width * change.height // 2:
++        return False
++
++    earlier = [jpeg for _, jpeg in obs.frames[-period:-1]]
++    if previous and previous[0] == obs.frame - period:
++        earlier.append(previous[1])
++    margin = min(grid.xs[1] - left, grid.ys[1] - top) // 2
++    band = (prompt[1] - 2 * (prompt[3] - prompt[1]), prompt[3] + 2 * (prompt[3] - prompt[1]))
++    now = image.convert("RGB")
++    x0, y0, x1, y1 = image.width, image.height, 0, 0
++    for data in earlier:
++        if data == obs.image:
++            continue
++        with Image.open(BytesIO(data)) as other:
++            if other.size != image.size:
++                return False
++            box = ImageChops.difference(now, other.convert("RGB")).getbbox()
++        if box:
++            x0, y0 = min(x0, box[0]), min(y0, box[1])
++            x1, y1 = max(x1, box[2]), max(y1, box[3])
++    if x1 == 0:
++        return True
++    outside = (x1 <= left - margin or x0 >= right + margin or y1 <= top - margin or y0 >= bottom + margin)
++    return (outside and x1 - x0 <= image.width / 4 and y1 - y0 <= image.height / 3
++            and (y1 <= band[0] * image.height or y0 >= band[1] * image.height))
++
++
+ class RoundEntry:
+     """Send one command. Let gameplay see only a released, acknowledged playfield."""
+     def __init__(self, command, board, *, shared_jump=False):
+@@ -9735,6 +9822,8 @@
+         self.actor = None
+         self.board = board
+         self.preview = False
++        self.mine_preview = None
++        self.local_sample = None
+         self.title = None
+         self.sent = self.applied = None
+         self.last = -1
+@@ -9749,7 +9838,8 @@
+         self.last = obs.frame
+         tool, value = self.opening
+         if self.sent is not None and self.applied is None:
+-            if not applied(obs.last_action or {}, tool, self.sent, obs.frame):
++            receipt = obs.last_action or {}
++            if receipt.get("refused") or not applied(receipt, tool, self.sent, obs.frame):
+                 self.invalid = True
+                 return skip
+             self.applied = obs.frame
+@@ -9760,14 +9850,22 @@
+             with Image.open(BytesIO(obs.image)) as image:
+                 if image.size != (obs.info["width"], obs.info["height"]):
+                     return skip
+-                visible = self.board and self.board.visible(obs.image, image)
+                 # A board preview can show every playable cell. Require the
+                 # key and a stable transition even for a caption at the edge.
+-                mines = self.board and self.board.board == "mines"
+                 board_key = tool == "press_key" and self.board and self.board.board in ("columns", "discs", "mines")
+                 moving = any(jpeg != obs.image for _, jpeg in obs.frames[-obs.info["grid_frames"]:])
+-                if board_key and moving:
++                if board_key and moving and not (self.applied and self.mine_preview):
+                     return skip
++                mines = self.board and self.board.board == "mines"
++                if mines:
++                    grid = covered_mine_grid(image)
++                    visible = grid is not None
++                elif board_key and self.board.board == "columns" and self.applied is None:
++                    # A column preview still needs its printed key. Locate
++                    # the playable slots after delivery, when they can be used.
++                    visible = False
++                else:
++                    visible = self.board and self.board.visible(obs.image, image)
+                 if self.applied is not None:
+                     if self.board:
+                         if not visible:
+@@ -9808,6 +9906,15 @@
+                                     return skip
+                     if tool == "click" and opening_point(obs, game_thumbnail(obs.image, 256), value):
+                         return skip
++                    if self.mine_preview:
++                        previous_grid, prompt, size = self.mine_preview
++                        if moving or (self.local_sample and self.local_sample[2]):
++                            if (self.applied != self.sent + obs.info["grid_frames"]
++                                    or size != image.size or grid != previous_grid):
++                                return skip
++                            if not settled_mine_packet(obs, image, grid, prompt, self.title, self.local_sample):
++                                return skip
++                        self.local_sample = obs.frame, obs.image, moving
+                     return None
+                 if visible and (moving or tool != "press_key"):
+                     return None
+@@ -9849,6 +9956,8 @@
+                             self.legend = footer
+                     # A still preview can already contain a complete, legal board.
+                     self.preview = bool(visible)
++                    if mines and visible and len(prompts) == 1:
++                        self.mine_preview = grid, next(iter(prompts)), image.size
+                     args = {"key": value}
+                 self.title = round_scene(image, full=board_key)
+                 if not self.board and tool == "press_key":
+@@ -10213,8 +10322,7 @@
+         if self.board == "crates":
+             from crate_puzzle import read_board
+             return read_board(jpeg)[0] is not None
+-        from minefield import opening_grid
+-        return opening_grid(np.asarray(image.convert("L"), dtype=np.int16)) is not None
++        return covered_mine_grid(image) is not None
+
+     def advance(self, obs):
+         skip = "skip", {}
+@@ -10785,7 +10893,12 @@
+             if (self.entry.applied and self.entry.actor and getattr(self, "runner", None)
+                     and self.entry.opening == ("press_key", self.runner.key)):
+                 self.runner.takeoff = self.entry.actor, self.entry.applied / obs.info["fps"]
+-            self.entry = None
++            # Side motion can start during either observation. Keep checking
++            # through the second reading that authorizes the opening click.
++            if self.entry.local_sample is None:
++                self.entry = None
++            elif self.minefield.last_frame != obs.frame - obs.info["grid_frames"]:
++                self.minefield.grid = None
+         if self.board_start is not None:
+             response = self.board_start.advance(obs)
+             if response is not None:
+@@ -10822,7 +10935,8 @@
+                 if self.board_invalid or not entry_frames(obs) or obs.frame <= self.minefield.last_frame:
+                     return "skip", {}
+                 self.minefield.last_frame = obs.frame
+-                if (not self.minefield.opened and self.minefield.grid and obs.image != self.minefield.last_jpeg
++                if (not self.entry and not self.minefield.opened and self.minefield.grid
++                        and obs.image != self.minefield.last_jpeg
+                         and command[0][0] == "press_key"
+                         and key_prompt(obs.image, command[0][1], positions=True, verify_letters=True) != frozenset()):
+                     return "skip", {}
+@@ -10833,7 +10947,10 @@
+                 elif (obs.held.get("keys") or obs.held.get("buttons") or obs.program_left_s > 0
+                       or any(s.get("keys") or s.get("buttons") for s in obs.program)):
+                     return "skip", {}
+-            return self.minefield.decide(obs, slide_number)
++            result = self.minefield.decide(obs, slide_number)
++            if self.minefield.opened:
++                self.entry = None
++            return result
+         if self.cards:
+             image = self.cards.thumbnail(obs.image, game_thumbnail)
+             return self.cards.act(image, obs, component_boxes, label_shapes, label_shape, label_error,
+diff --git a/column_game.py b/column_game.py
+--- a/column_game.py
++++ b/column_game.py
+@@ -16,6 +16,7 @@
+ ORDER = (3, 2, 4, 1, 5, 0, 6)
+ COLUMNS = tuple(63 << (7 * x) for x in range(7))
+ PLAYABLE = sum(COLUMNS)
++MATCH_RESULTS = frozenset(("win", "loss", "draw"))
+ DIRECTIONS = (1, 6, 7, 8)
+ OPPONENT = r"(?:computer|opponent|cpu|ai|rival)"
+ FIRST_PIECE = r"the (?:first|opening) (?:[a-z]+ )?(?:dis[ck]|checker|piece|token|counter)"
+@@ -101,8 +102,8 @@
+
+
+ @lru_cache(maxsize=64)
+-def automatic_matches(controls, goal):
+-    """Find complete repeat clauses, retaining every competing instruction."""
++def match_schedule(controls, goal):
++    """Bind a later board to its stated results, separately from the first turn."""
+     game = r"(?:game|match|round)"
+     finish = rf"(?:each|every) (?:result|{game}|win or loss)"
+     subject = rf"(?:a (?:new|fresh)|the next|another) {game}"
+@@ -112,16 +113,38 @@
+         rf"{subject} (?:follows {finish}|{automatic}|(?:{automatic}|{start}) after {finish})"
+         rf"|after {finish},? {subject} {automatic}"
+     )
++    # A clock can limit the round series. A signal, a choice or another
++    # command in this sentence would also qualify the opening.
++    following = rf"(?:a new|a fresh|the next|another) (?:board|{game})"
++    opens = r"(?:opens|appears|starts|begins)"
++    result = r"(?:a )?(?:win|loss|draw)"
++    after = rf"after {result}(?: or {result})?"
++    clock = (r"(?: until (?:time runs out|the (?:clock|timer) (?:expires|runs out)|"
++             r"(?:the )?[1-9]\d* seconds run out))?")
++    later = rf"{following} (?:automatically )?{opens}"
++    named = re.compile(rf"(?:{later} {after}|{after},? {later}){clock}")
+     clauses = [s.strip() for s in re.split(r"[.!?;\n]", (controls + ". " + goal).lower())]
+-    outcomes = frozenset(line for line in clauses if repeat.fullmatch(line))
+-    if not outcomes or re.search(
++    outcomes = set()
++    permitted = MATCH_RESULTS
++    for line in clauses:
++        if not (repeat.fullmatch(line) or named.fullmatch(line)):
++            continue
++        outcomes.add(line)
++        results = re.findall(r"\b(?:win|loss|draw)\b", line)
++        if results:
++            permitted = permitted.intersection(results)
++    if not outcomes or not permitted or re.search(
+         rf"\b(?:again|replay|rematch|restart|alternat\w*|switch\w*|wait|unless|except|stop|"
+-        rf"never|not|manual\w*|disabled|only once|(?:one|single|next|another|new|last|second|following) {game}|"
++        rf"never|not|manual\w*|disabled|only once|(?:one|single|next|another|new|last|second|following) (?:{game}|board)|"
+         rf"after (?:a |the |every |each )?(?:win|loss|draw|result|{game}))\b",
+         " ".join(line for line in clauses if line not in outcomes),
+     ):
+-        return frozenset()
+-    return outcomes
++        return frozenset(), frozenset()
++    return frozenset(outcomes), permitted
++
++
++def automatic_matches(controls, goal):
++    return match_schedule(controls, goal)[0]
+
+
+ def won(stones):
+@@ -367,27 +390,32 @@
+     if grid is None:
+         return None
+     colors = cell_colors(image, grid)
+-    if np.ptp(colors, axis=0).max() > 32:
+-        # A nearby status strip can extend the edge lattice by a row.
+-        # Require all 42 faces to agree on a second, empty grid.
+-        grid = face_grid(image, faces)
+-        if grid is None:
+-            return None
+-        colors = cell_colors(image, grid)
+-        if np.ptp(colors, axis=0).max() > 32:
+-            return None
+-    return grid, colors
+-
+-
+-def final_drop(previous, request, mine, other):
++    spread = np.ptp(colors, axis=0).max()
++    if spread > 8:
++        # A status strip can extend the lattice by a row even when its
++        # color is close to the slots. Prefer a more uniform set of 42 faces.
++        alternative = face_grid(image, faces)
++        if alternative is not None and alternative != grid:
++            samples = cell_colors(image, alternative)
++            variation = np.ptp(samples, axis=0).max()
++            if variation < spread:
++                grid, colors, spread = alternative, samples, variation
++    return (grid, colors) if spread <= 32 else None
++
++
++def final_drop(previous, request, mine, other, permitted=MATCH_RESULTS):
+     """The reader has already checked gravity and preserved both players' discs."""
+     before, rival = previous
+     column, level = request
+     if (mine ^ before) != (1 << (column * 7 + level)):
+         return False
+     if won(mine):
+-        return other == rival
+-    return (other ^ rival).bit_count() == 1 and (won(other) or (mine | other) == PLAYABLE)
++        return other == rival and "win" in permitted
++    if (other ^ rival).bit_count() != 1:
++        return False
++    if won(other):
++        return "loss" in permitted
++    return (mine | other) == PLAYABLE and "draw" in permitted
+
+
+ def stationary(obs):
+@@ -407,7 +435,7 @@
+         self.request = None
+         self.confirmed = (0, 0)
+         self.next_scan = 0
+-        self.repeat = bool(automatic_matches(controls, goal))
++        _, self.repeat_after = match_schedule(controls, goal)
+         self.viewport = None
+         self.target = None
+         self.delivered = None
+@@ -416,7 +444,7 @@
+
+     def observe_drop(self, obs):
+         """Check the programmed press on the acknowledged click, before release."""
+-        if not self.repeat or not obs.program or obs.last_action.get("refused"):
++        if not self.repeat_after or not obs.program or obs.last_action.get("refused"):
+             return
+         press = obs.program[0]
+         if (press.get("buttons") == ["left"] and press.get("keys") == []
+@@ -451,7 +479,7 @@
+                 return "skip", {}
+             self.grid, self.empty = opening
+             self.viewport = obs.info["width"], obs.info["height"]
+-        if self.repeat and self.viewport != (obs.info["width"], obs.info["height"]):
++        if self.repeat_after and self.viewport != (obs.info["width"], obs.info["height"]):
+             return "skip", {}
+         colors = cell_colors(image, self.grid)
+         if self.finished is not None:
+@@ -488,7 +516,7 @@
+             self.delivered = None
+             return "skip", {}
+         if (self.delivered is not None and obs.frame > self.delivered and stationary(obs)
+-                and final_drop(self.confirmed, self.request, mine, other)):
++                and final_drop(self.confirmed, self.request, mine, other, self.repeat_after)):
+             self.finished = obs.frame
+             self.delivered = None
+             return "skip", {}

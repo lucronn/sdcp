@@ -1,0 +1,147 @@
+{
+  "modules": {
+    "agent.py": "ab994ab8aedb5cba73bb85d722d615e2fa29e654c43301cfee6fee2632ea0ba0",
+    "column_game.py": "7b5a31a94235eb57d825de22909c77783d4345274b30b98f8145dd4904b24888",
+    "minefield.py": "892a46c49cd2b3403e3c7da81e7ea85d25b730a51e20872f0f39dbfeb7318cf5"
+  },
+  "columns": {
+    "drops": [
+      {
+        "x": 320,
+        "y": 347
+      },
+      {
+        "x": 320,
+        "y": 347
+      },
+      {
+        "x": 320,
+        "y": 347
+      },
+      {
+        "x": 320,
+        "y": 347
+      },
+      {
+        "x": 320,
+        "y": 347
+      },
+      {
+        "x": 320,
+        "y": 347
+      }
+    ],
+    "blocked": [
+      "The game starts after the signal.",
+      "Wait for the bell.",
+      "The computer goes first.",
+      "Only after you see blue, press Enter to start.",
+      "Press Space to start.",
+      "Do not press Enter.",
+      "Starting is disabled."
+    ],
+    "manual": [
+      "Another board opens after a win or draw if you click.",
+      "Another board opens after a win or a signal.",
+      "A new match starts after the timer expires.",
+      "A fresh board opens after a draw until you press Space.",
+      "The next board opens after a win. The players alternate.",
+      "A fresh board appears after a win. Start the next board manually.",
+      "Another board opens after a loss. The next board is disabled."
+    ],
+    "faults": [
+      "held",
+      "missing",
+      "still_title",
+      "motion",
+      "conflicting_key",
+      "printed_key"
+    ],
+    "finishes": {
+      "win": {
+        "win": true,
+        "loss": false,
+        "draw": false
+      },
+      "loss": {
+        "win": false,
+        "loss": true,
+        "draw": false
+      },
+      "draw": {
+        "win": false,
+        "loss": false,
+        "draw": true
+      }
+    }
+  },
+  "field": {
+    "actions": [
+      [
+        "press_key",
+        {
+          "key": "Enter"
+        }
+      ],
+      [
+        "skip",
+        {}
+      ],
+      [
+        "skip",
+        {}
+      ],
+      [
+        "click",
+        {
+          "x": 234,
+          "y": 76
+        }
+      ]
+    ],
+    "held_back": [
+      "missing",
+      "refused",
+      "dropped",
+      "late",
+      "replaced",
+      "failed",
+      "moving_title",
+      "board-2",
+      "edge-2",
+      "prompt-2",
+      "wide-2",
+      "size-2",
+      "shifted-2",
+      "old_label-2",
+      "receipt-2",
+      "refused-2",
+      "late-2",
+      "held-2",
+      "program-2",
+      "missing_frame-2",
+      "stale-2",
+      "board-3",
+      "edge-3",
+      "prompt-3",
+      "wide-3",
+      "size-3",
+      "shifted-3",
+      "old_label-3",
+      "receipt-3",
+      "refused-3",
+      "late-3",
+      "held-3",
+      "program-3",
+      "missing_frame-3",
+      "stale-3",
+      "unchanged_board",
+      "unchanged_command",
+      "first_motion-3",
+      "first_motion-2"
+    ],
+    "reset": true,
+    "gap": true,
+    "pending": true
+  }
+}

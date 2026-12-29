@@ -1,0 +1,1070 @@
+{
+  "notebook": "0a3ab29b535d622ed94acdaca264efacff43e8151bbcf872ff370ec4441bc875",
+  "earlier_failures": [
+    {
+      "check": "pairing-tests",
+      "log_sha256": "630babe59b2c2ab1644adc48a75788950baa3c06a79ca32539f4d85ac5de0d2c",
+      "limit_ms": 200,
+      "readings": [
+        {
+          "frame": 4,
+          "elapsed_ms": 233.131334
+        }
+      ],
+      "repeated": "pairing-tests.json"
+    },
+    {
+      "check": "ground-board-tests",
+      "log_sha256": "c65f21ae208e023f2e79ecd51297b16d3eca40b63633f57813294a227211b9a1",
+      "limit_ms": 200,
+      "readings": [
+        {
+          "frame": 4,
+          "elapsed_ms": 258.140208
+        }
+      ],
+      "repeated": "ground-board-tests.json"
+    },
+    {
+      "check": "intent-disc-tests",
+      "log_sha256": "596fb12acc1a4dd64b09b3a6b7250513ad680c0a8e0afe2845615f1c914ce86b",
+      "limit_ms": 200,
+      "readings": [
+        {
+          "frame": 4,
+          "elapsed_ms": 211.596625
+        }
+      ],
+      "repeated": "intent-disc-tests.json"
+    },
+    {
+      "check": "caption-drag-tests",
+      "log_sha256": "4e12a9aee486fddb5dd67f1f597c3357af234874e834cb2f4edb2b7f53766c25",
+      "limit_ms": 200,
+      "readings": [
+        {
+          "frame": 12,
+          "elapsed_ms": 205.688917
+        },
+        {
+          "frame": 4,
+          "elapsed_ms": 243.926875
+        },
+        {
+          "frame": 4,
+          "elapsed_ms": 296.104833
+        },
+        {
+          "frame": 4,
+          "elapsed_ms": 293.53775
+        }
+      ],
+      "repeated": "caption-drag-tests.json"
+    },
+    {
+      "check": "sixth",
+      "log_sha256": "9f0696e8d957e21243a9864b9a6235851c749d9c9569f053587f610d0ea4981b",
+      "limit_ms": 200,
+      "readings": [],
+      "repeated": "sixth.json"
+    },
+    {
+      "check": "pairing-tests",
+      "log_sha256": "11169aac39227e04481d3480b3e17bc544d87210d20323d550a79ad6a94610e4",
+      "limit_ms": 200,
+      "readings": [
+        {
+          "frame": 16,
+          "elapsed_ms": 238.979583
+        },
+        {
+          "frame": 12,
+          "elapsed_ms": 258.608708
+        },
+        {
+          "frame": 16,
+          "elapsed_ms": 558.014292
+        },
+        {
+          "frame": 4,
+          "elapsed_ms": 260.755375
+        },
+        {
+          "frame": 4,
+          "elapsed_ms": 204.6325
+        }
+      ],
+      "repeated": "pairing-tests.json"
+    },
+    {
+      "check": "aim-transfer",
+      "log_sha256": "096472cb9a364d7bc8f8b8011aaebeab7c84582a167e0ea9af4624954dee92ea",
+      "limit_ms": 200,
+      "readings": [
+        {
+          "frame": 4,
+          "elapsed_ms": 624.306959
+        }
+      ],
+      "repeated": "aim-transfer.json"
+    }
+  ],
+  "audit": [
+    {
+      "sha256": "44a0ca19dc76c1a8bc944e8089008a1ad54a65ed1d47434ce9cc3339781c06ce",
+      "matches": 78,
+      "maximum_ms": 216.616042,
+      "late_cases": {
+        "columns/fresh_2": 216.616042
+      },
+      "passed": false
+    },
+    {
+      "sha256": "269b5944f1fbfaa01b38527320e08b0a8208f11e38fd95955f2dbd54cb872bc3",
+      "matches": 78,
+      "maximum_ms": 634.108,
+      "late_cases": {
+        "columns/move_control": 230.223083,
+        "columns/swap": 293.176417,
+        "columns/fresh_1": 312.558958,
+        "discs/swap": 330.836167,
+        "discs/fresh_2": 472.06475,
+        "field/original": 634.108,
+        "ring/swap": 364.652167,
+        "ring/fresh_2": 216.819959
+      },
+      "passed": false
+    },
+    {
+      "sha256": "bc162eabde28d51bff4a7473ee292a77cd6e643fe10841aebb6ec01adb4dee82",
+      "matches": 78,
+      "maximum_ms": 2141.142542,
+      "late_cases": {
+        "drag/fresh_1": 302.834542,
+        "columns/move_control": 429.529209,
+        "columns/move_rule": 689.154542,
+        "columns/fresh_1": 217.660167,
+        "columns/fresh_2": 587.574667,
+        "discs/original": 2141.142542,
+        "discs/move_control": 1330.941792,
+        "discs/move_rule": 1794.689583,
+        "discs/fresh_2": 242.073875
+      },
+      "passed": false
+    },
+    {
+      "sha256": "877edc1012e9d35f6c3c9b62b6c8488138cc32e59681af8bc0cf2caefe026040",
+      "matches": 78,
+      "maximum_ms": 167.197709,
+      "late_cases": {},
+      "passed": true
+    }
+  ],
+  "history": [
+    {
+      "sha256": "e08bd8e2b7e376d76cf56b69b4ed0de03753fa3f11233181c1d15c43d9eb9d44",
+      "matches": 6109,
+      "late": 21,
+      "maximum_ms": 2363.699,
+      "late_cases": {
+        "rematch/rose-trial": {
+          "mean": 67.093,
+          "maximum": 706.979,
+          "slowest_frame": 376,
+          "over_200ms": 8
+        },
+        "transfer/iris-trial": {
+          "mean": 78.808,
+          "maximum": 2363.699,
+          "slowest_frame": 136,
+          "over_200ms": 13
+        }
+      },
+      "passed": false
+    },
+    {
+      "sha256": "8fb95e50c1a648e02f519652516d8a564ae70b8314e73240a46eda5ed5149991",
+      "matches": 6109,
+      "late": 29,
+      "maximum_ms": 725.382,
+      "late_cases": {
+        "known/depot-trial": {
+          "mean": 8.225,
+          "maximum": 207.853,
+          "slowest_frame": 180,
+          "over_200ms": 1
+        },
+        "rematch/flight-trial": {
+          "mean": 35.23,
+          "maximum": 342.09,
+          "slowest_frame": 520,
+          "over_200ms": 4
+        },
+        "rematch/east-trial": {
+          "mean": 33.372,
+          "maximum": 725.382,
+          "slowest_frame": 332,
+          "over_200ms": 1
+        },
+        "rematch/south-trial": {
+          "mean": 57.161,
+          "maximum": 440.952,
+          "slowest_frame": 240,
+          "over_200ms": 12
+        },
+        "rematch/west-trial": {
+          "mean": 48.315,
+          "maximum": 707.524,
+          "slowest_frame": 12,
+          "over_200ms": 10
+        },
+        "rematch/silver-trial": {
+          "mean": 18.826,
+          "maximum": 254.115,
+          "slowest_frame": 112,
+          "over_200ms": 1
+        }
+      },
+      "passed": false
+    },
+    {
+      "sha256": "414fee452c2c8f1187abd967e2a61fb638ceeb395162a0ed9ad0b59390d54421",
+      "matches": 6109,
+      "late": 0,
+      "maximum_ms": 56.62,
+      "late_cases": {},
+      "passed": true
+    }
+  ],
+  "starters": [
+    {
+      "sha256": "ff31a5e6bbc675f7b50e61e7b9e0afcd444134aad35f7fcb25068552163da33e",
+      "attempt": 1,
+      "system_temp": false,
+      "application_policy": false,
+      "taskpolicy_tiers": null,
+      "games": {
+        "off_line": {
+          "turns": 149,
+          "matched_actions": 149,
+          "matched_pictures": 149,
+          "max_ms": 42.389
+        },
+        "blarglike": {
+          "turns": 149,
+          "matched_actions": 149,
+          "matched_pictures": 149,
+          "max_ms": 136.846
+        },
+        "cavebots": {
+          "turns": 149,
+          "matched_actions": 149,
+          "matched_pictures": 149,
+          "max_ms": 56.283
+        },
+        "asteroid_capitalist": {
+          "turns": 137,
+          "matched_actions": 19,
+          "matched_pictures": 6,
+          "max_ms": 813.871
+        }
+      },
+      "missed": 12,
+      "interruptions": [
+        {
+          "game": "asteroid_capitalist",
+          "request": 20,
+          "next": 32,
+          "missed": 2,
+          "relay_ms": 514.246,
+          "participant_thread_cpu_ms": 3.028,
+          "participant_wall_ms": 5.197,
+          "preparation_ms": 140.939,
+          "preparation_cpu_ms": 1.407,
+          "wall_limit_ms": [
+            150.0,
+            150.0
+          ]
+        },
+        {
+          "game": "asteroid_capitalist",
+          "request": 32,
+          "next": 52,
+          "missed": 4,
+          "relay_ms": 813.871,
+          "participant_thread_cpu_ms": 3.081,
+          "participant_wall_ms": 79.955,
+          "preparation_ms": 372.801,
+          "preparation_cpu_ms": 1.433,
+          "wall_limit_ms": [
+            150.0,
+            150.0
+          ]
+        },
+        {
+          "game": "asteroid_capitalist",
+          "request": 52,
+          "next": 64,
+          "missed": 2,
+          "relay_ms": 469.041,
+          "participant_thread_cpu_ms": 3.858,
+          "participant_wall_ms": 16.054,
+          "preparation_ms": 0.74,
+          "preparation_cpu_ms": 0.685,
+          "wall_limit_ms": [
+            150.0,
+            150.0
+          ]
+        },
+        {
+          "game": "asteroid_capitalist",
+          "request": 64,
+          "next": 72,
+          "missed": 1,
+          "relay_ms": 235.883,
+          "participant_thread_cpu_ms": 3.719,
+          "participant_wall_ms": 83.391,
+          "preparation_ms": 5.918,
+          "preparation_cpu_ms": 1.321,
+          "wall_limit_ms": [
+            150.0,
+            150.0
+          ]
+        },
+        {
+          "game": "asteroid_capitalist",
+          "request": 72,
+          "next": 88,
+          "missed": 3,
+          "relay_ms": 601.661,
+          "participant_thread_cpu_ms": 3.657,
+          "participant_wall_ms": 160.538,
+          "preparation_ms": 27.151,
+          "preparation_cpu_ms": 0.718,
+          "wall_limit_ms": [
+            150.0,
+            150.0
+          ]
+        }
+      ],
+      "passed": false
+    },
+    {
+      "sha256": "9ac6580d1bc066e529672d77a7279e1e80f17122956cf5cc5c9155a0a299595d",
+      "attempt": 2,
+      "system_temp": false,
+      "application_policy": false,
+      "taskpolicy_tiers": null,
+      "games": {
+        "off_line": {
+          "turns": 148,
+          "matched_actions": 148,
+          "matched_pictures": 148,
+          "max_ms": 176.189
+        },
+        "blarglike": {
+          "turns": 139,
+          "matched_actions": 70,
+          "matched_pictures": 32,
+          "max_ms": 478.928
+        },
+        "cavebots": {
+          "turns": 149,
+          "matched_actions": 149,
+          "matched_pictures": 149,
+          "max_ms": 13.222
+        },
+        "asteroid_capitalist": {
+          "turns": 149,
+          "matched_actions": 149,
+          "matched_pictures": 149,
+          "max_ms": 21.957
+        }
+      },
+      "missed": 11,
+      "interruptions": [
+        {
+          "game": "blarglike",
+          "request": 20,
+          "next": 32,
+          "missed": 2,
+          "relay_ms": 418.671,
+          "participant_thread_cpu_ms": 14.028,
+          "participant_wall_ms": 345.266,
+          "preparation_ms": 0.676,
+          "preparation_cpu_ms": 0.673,
+          "wall_limit_ms": [
+            150.0,
+            150.0
+          ]
+        },
+        {
+          "game": "blarglike",
+          "request": 124,
+          "next": 132,
+          "missed": 1,
+          "relay_ms": 249.29,
+          "participant_thread_cpu_ms": 0.168,
+          "participant_wall_ms": 0.171,
+          "preparation_ms": 0.828,
+          "preparation_cpu_ms": 0.764,
+          "wall_limit_ms": [
+            150.0,
+            200.0
+          ]
+        },
+        {
+          "game": "blarglike",
+          "request": 148,
+          "next": 156,
+          "missed": 1,
+          "relay_ms": 157.987,
+          "participant_thread_cpu_ms": 10.407,
+          "participant_wall_ms": 104.577,
+          "preparation_ms": 0.719,
+          "preparation_cpu_ms": 0.715,
+          "wall_limit_ms": [
+            150.0,
+            150.0
+          ]
+        },
+        {
+          "game": "blarglike",
+          "request": 164,
+          "next": 172,
+          "missed": 1,
+          "relay_ms": 187.67,
+          "participant_thread_cpu_ms": 0.172,
+          "participant_wall_ms": 0.376,
+          "preparation_ms": 108.415,
+          "preparation_cpu_ms": 1.099,
+          "wall_limit_ms": [
+            150.0,
+            150.0
+          ]
+        },
+        {
+          "game": "blarglike",
+          "request": 172,
+          "next": 184,
+          "missed": 2,
+          "relay_ms": 478.928,
+          "participant_thread_cpu_ms": 12.68,
+          "participant_wall_ms": 255.563,
+          "preparation_ms": 41.137,
+          "preparation_cpu_ms": 1.763,
+          "wall_limit_ms": [
+            150.0,
+            150.0
+          ]
+        },
+        {
+          "game": "blarglike",
+          "request": 212,
+          "next": 220,
+          "missed": 1,
+          "relay_ms": 306.243,
+          "participant_thread_cpu_ms": 11.998,
+          "participant_wall_ms": 79.218,
+          "preparation_ms": 1.641,
+          "preparation_cpu_ms": 1.064,
+          "wall_limit_ms": [
+            150.0,
+            150.0
+          ]
+        },
+        {
+          "game": "blarglike",
+          "request": 232,
+          "next": 240,
+          "missed": 1,
+          "relay_ms": 210.215,
+          "participant_thread_cpu_ms": 10.818,
+          "participant_wall_ms": 114.175,
+          "preparation_ms": 3.454,
+          "preparation_cpu_ms": 1.548,
+          "wall_limit_ms": [
+            150.0,
+            150.0
+          ]
+        },
+        {
+          "game": "blarglike",
+          "request": 348,
+          "next": 356,
+          "missed": 1,
+          "relay_ms": 217.481,
+          "participant_thread_cpu_ms": 12.198,
+          "participant_wall_ms": 102.923,
+          "preparation_ms": 82.609,
+          "preparation_cpu_ms": 0.957,
+          "wall_limit_ms": [
+            150.0,
+            150.0
+          ]
+        },
+        {
+          "game": "off_line",
+          "request": 36,
+          "next": 44,
+          "missed": 1,
+          "relay_ms": 176.189,
+          "participant_thread_cpu_ms": 3.521,
+          "participant_wall_ms": 81.82,
+          "preparation_ms": 0.699,
+          "preparation_cpu_ms": 0.569,
+          "wall_limit_ms": [
+            150.0,
+            150.0
+          ]
+        }
+      ],
+      "passed": false
+    },
+    {
+      "sha256": "bb6d7dac2e5ae10b330f45e77d6eebcf85be0ed9cb46dbf15caf28c7b9ca0fdf",
+      "attempt": 3,
+      "system_temp": false,
+      "application_policy": false,
+      "taskpolicy_tiers": null,
+      "games": {
+        "off_line": {
+          "turns": 149,
+          "matched_actions": 149,
+          "matched_pictures": 149,
+          "max_ms": 53.111
+        },
+        "blarglike": {
+          "turns": 149,
+          "matched_actions": 149,
+          "matched_pictures": 149,
+          "max_ms": 85.766
+        },
+        "cavebots": {
+          "turns": 147,
+          "matched_actions": 116,
+          "matched_pictures": 26,
+          "max_ms": 214.823
+        },
+        "asteroid_capitalist": {
+          "turns": 148,
+          "matched_actions": 148,
+          "matched_pictures": 146,
+          "max_ms": 264.669
+        }
+      },
+      "missed": 3,
+      "interruptions": [
+        {
+          "game": "asteroid_capitalist",
+          "request": 408,
+          "next": 416,
+          "missed": 1,
+          "relay_ms": 264.669,
+          "participant_thread_cpu_ms": 3.663,
+          "participant_wall_ms": 62.327,
+          "preparation_ms": 54.775,
+          "preparation_cpu_ms": 1.239,
+          "wall_limit_ms": [
+            150.0,
+            150.0
+          ]
+        },
+        {
+          "game": "cavebots",
+          "request": 104,
+          "next": 112,
+          "missed": 1,
+          "relay_ms": 164.087,
+          "participant_thread_cpu_ms": 5.204,
+          "participant_wall_ms": 44.124,
+          "preparation_ms": 1.08,
+          "preparation_cpu_ms": 0.753,
+          "wall_limit_ms": [
+            150.0,
+            150.0
+          ]
+        },
+        {
+          "game": "cavebots",
+          "request": 112,
+          "next": 120,
+          "missed": 1,
+          "relay_ms": 214.823,
+          "participant_thread_cpu_ms": 3.424,
+          "participant_wall_ms": 32.321,
+          "preparation_ms": 116.05,
+          "preparation_cpu_ms": 1.523,
+          "wall_limit_ms": [
+            150.0,
+            150.0
+          ]
+        }
+      ],
+      "passed": false
+    },
+    {
+      "sha256": "10b4033978e6fc789272ef5e80318778c8f6cfaf363389f3fe34787bd132331f",
+      "attempt": 4,
+      "system_temp": true,
+      "application_policy": false,
+      "taskpolicy_tiers": null,
+      "games": {
+        "off_line": {
+          "turns": 149,
+          "matched_actions": 149,
+          "matched_pictures": 149,
+          "max_ms": 36.238
+        },
+        "blarglike": {
+          "turns": 149,
+          "matched_actions": 149,
+          "matched_pictures": 149,
+          "max_ms": 89.586
+        },
+        "cavebots": {
+          "turns": 149,
+          "matched_actions": 149,
+          "matched_pictures": 149,
+          "max_ms": 21.198
+        },
+        "asteroid_capitalist": {
+          "turns": 144,
+          "matched_actions": 19,
+          "matched_pictures": 11,
+          "max_ms": 490.586
+        }
+      },
+      "missed": 5,
+      "interruptions": [
+        {
+          "game": "asteroid_capitalist",
+          "request": 44,
+          "next": 52,
+          "missed": 1,
+          "relay_ms": 236.64,
+          "participant_thread_cpu_ms": 2.685,
+          "participant_wall_ms": 3.493,
+          "preparation_ms": 3.756,
+          "preparation_cpu_ms": 1.127,
+          "wall_limit_ms": [
+            150.0,
+            150.0
+          ]
+        },
+        {
+          "game": "asteroid_capitalist",
+          "request": 52,
+          "next": 60,
+          "missed": 1,
+          "relay_ms": 153.619,
+          "participant_thread_cpu_ms": 4.09,
+          "participant_wall_ms": 15.196,
+          "preparation_ms": 123.466,
+          "preparation_cpu_ms": 1.256,
+          "wall_limit_ms": [
+            150.0,
+            150.0
+          ]
+        },
+        {
+          "game": "asteroid_capitalist",
+          "request": 60,
+          "next": 72,
+          "missed": 2,
+          "relay_ms": 490.586,
+          "participant_thread_cpu_ms": 4.027,
+          "participant_wall_ms": 227.921,
+          "preparation_ms": 7.867,
+          "preparation_cpu_ms": 1.219,
+          "wall_limit_ms": [
+            150.0,
+            150.0
+          ]
+        },
+        {
+          "game": "asteroid_capitalist",
+          "request": 72,
+          "next": 80,
+          "missed": 1,
+          "relay_ms": 152.486,
+          "participant_thread_cpu_ms": 3.572,
+          "participant_wall_ms": 5.206,
+          "preparation_ms": 2.189,
+          "preparation_cpu_ms": 0.862,
+          "wall_limit_ms": [
+            150.0,
+            150.0
+          ]
+        }
+      ],
+      "passed": false
+    },
+    {
+      "sha256": "adde1ed1df9b564dad2b42cb3de011eb00b882da3881a81e67b384f59f1e97f2",
+      "attempt": 5,
+      "system_temp": true,
+      "application_policy": false,
+      "taskpolicy_tiers": null,
+      "games": {
+        "off_line": {
+          "turns": 149,
+          "matched_actions": 149,
+          "matched_pictures": 149,
+          "max_ms": 41.409
+        },
+        "blarglike": {
+          "turns": 142,
+          "matched_actions": 76,
+          "matched_pictures": 68,
+          "max_ms": 301.409
+        },
+        "cavebots": {
+          "turns": 146,
+          "matched_actions": 104,
+          "matched_pictures": 5,
+          "max_ms": 382.318
+        },
+        "asteroid_capitalist": {
+          "turns": 144,
+          "matched_actions": 35,
+          "matched_pictures": 29,
+          "max_ms": 440.212
+        }
+      },
+      "missed": 15,
+      "interruptions": [
+        {
+          "game": "asteroid_capitalist",
+          "request": 116,
+          "next": 124,
+          "missed": 1,
+          "relay_ms": 299.946,
+          "participant_thread_cpu_ms": 3.341,
+          "participant_wall_ms": 107.953,
+          "preparation_ms": 0.795,
+          "preparation_cpu_ms": 0.73,
+          "wall_limit_ms": [
+            100.0,
+            150.0
+          ]
+        },
+        {
+          "game": "asteroid_capitalist",
+          "request": 136,
+          "next": 148,
+          "missed": 2,
+          "relay_ms": 440.212,
+          "participant_thread_cpu_ms": 3.363,
+          "participant_wall_ms": 94.05,
+          "preparation_ms": 0.714,
+          "preparation_cpu_ms": 0.709,
+          "wall_limit_ms": [
+            150.0,
+            150.0
+          ]
+        },
+        {
+          "game": "asteroid_capitalist",
+          "request": 168,
+          "next": 180,
+          "missed": 2,
+          "relay_ms": 364.27,
+          "participant_thread_cpu_ms": 3.639,
+          "participant_wall_ms": 184.729,
+          "preparation_ms": 0.9,
+          "preparation_cpu_ms": 0.692,
+          "wall_limit_ms": [
+            150.0,
+            150.0
+          ]
+        },
+        {
+          "game": "blarglike",
+          "request": 264,
+          "next": 272,
+          "missed": 1,
+          "relay_ms": 301.409,
+          "participant_thread_cpu_ms": 8.914,
+          "participant_wall_ms": 160.225,
+          "preparation_ms": 1.523,
+          "preparation_cpu_ms": 0.802,
+          "wall_limit_ms": [
+            150.0,
+            150.0
+          ]
+        },
+        {
+          "game": "blarglike",
+          "request": 284,
+          "next": 292,
+          "missed": 1,
+          "relay_ms": 158.181,
+          "participant_thread_cpu_ms": 9.976,
+          "participant_wall_ms": 96.976,
+          "preparation_ms": 0.952,
+          "preparation_cpu_ms": 0.917,
+          "wall_limit_ms": [
+            150.0,
+            150.0
+          ]
+        },
+        {
+          "game": "blarglike",
+          "request": 292,
+          "next": 300,
+          "missed": 1,
+          "relay_ms": 160.284,
+          "participant_thread_cpu_ms": 8.559,
+          "participant_wall_ms": 21.658,
+          "preparation_ms": 3.411,
+          "preparation_cpu_ms": 1.208,
+          "wall_limit_ms": [
+            150.0,
+            150.0
+          ]
+        },
+        {
+          "game": "blarglike",
+          "request": 308,
+          "next": 316,
+          "missed": 1,
+          "relay_ms": 276.008,
+          "participant_thread_cpu_ms": 9.285,
+          "participant_wall_ms": 49.912,
+          "preparation_ms": 8.562,
+          "preparation_cpu_ms": 1.158,
+          "wall_limit_ms": [
+            150.0,
+            150.0
+          ]
+        },
+        {
+          "game": "blarglike",
+          "request": 328,
+          "next": 336,
+          "missed": 1,
+          "relay_ms": 183.689,
+          "participant_thread_cpu_ms": 13.883,
+          "participant_wall_ms": 99.335,
+          "preparation_ms": 0.765,
+          "preparation_cpu_ms": 0.76,
+          "wall_limit_ms": [
+            150.0,
+            150.0
+          ]
+        },
+        {
+          "game": "blarglike",
+          "request": 336,
+          "next": 344,
+          "missed": 1,
+          "relay_ms": 187.195,
+          "participant_thread_cpu_ms": 10.103,
+          "participant_wall_ms": 83.356,
+          "preparation_ms": 0.996,
+          "preparation_cpu_ms": 0.869,
+          "wall_limit_ms": [
+            150.0,
+            150.0
+          ]
+        },
+        {
+          "game": "blarglike",
+          "request": 352,
+          "next": 360,
+          "missed": 1,
+          "relay_ms": 176.079,
+          "participant_thread_cpu_ms": 9.533,
+          "participant_wall_ms": 109.518,
+          "preparation_ms": 2.694,
+          "preparation_cpu_ms": 1.213,
+          "wall_limit_ms": [
+            150.0,
+            150.0
+          ]
+        },
+        {
+          "game": "cavebots",
+          "request": 20,
+          "next": 32,
+          "missed": 2,
+          "relay_ms": 382.318,
+          "participant_thread_cpu_ms": 17.605,
+          "participant_wall_ms": 75.069,
+          "preparation_ms": 162.845,
+          "preparation_cpu_ms": 1.355,
+          "wall_limit_ms": [
+            150.0,
+            150.0
+          ]
+        },
+        {
+          "game": "cavebots",
+          "request": 176,
+          "next": 184,
+          "missed": 1,
+          "relay_ms": 264.088,
+          "participant_thread_cpu_ms": 8.874,
+          "participant_wall_ms": 14.801,
+          "preparation_ms": 0.6,
+          "preparation_cpu_ms": 0.59,
+          "wall_limit_ms": [
+            150.0,
+            150.0
+          ]
+        }
+      ],
+      "passed": false
+    },
+    {
+      "sha256": "82783e2d19d9a49dfaf82e6ae2e04c695948578380b6f6531e877b42a7eddea6",
+      "attempt": 6,
+      "system_temp": true,
+      "application_policy": false,
+      "taskpolicy_tiers": [
+        0,
+        0
+      ],
+      "games": {
+        "off_line": {
+          "turns": 148,
+          "matched_actions": 148,
+          "matched_pictures": 148,
+          "max_ms": 150.785
+        },
+        "blarglike": {
+          "turns": 149,
+          "matched_actions": 149,
+          "matched_pictures": 149,
+          "max_ms": 21.717
+        },
+        "cavebots": {
+          "turns": 149,
+          "matched_actions": 149,
+          "matched_pictures": 149,
+          "max_ms": 13.204
+        },
+        "asteroid_capitalist": {
+          "turns": 149,
+          "matched_actions": 149,
+          "matched_pictures": 149,
+          "max_ms": 12.792
+        }
+      },
+      "missed": 1,
+      "interruptions": [
+        {
+          "game": "off_line",
+          "request": 476,
+          "next": 484,
+          "missed": 1,
+          "relay_ms": 150.785,
+          "participant_thread_cpu_ms": 3.385,
+          "participant_wall_ms": 34.383,
+          "preparation_ms": 74.097,
+          "preparation_cpu_ms": 0.8,
+          "wall_limit_ms": [
+            150.0,
+            150.0
+          ]
+        }
+      ],
+      "passed": false
+    },
+    {
+      "sha256": "b6d3b712f73400382ac247b645f512c1e7b016a84e76d24eba6fafa3663f399d",
+      "attempt": 7,
+      "system_temp": true,
+      "application_policy": false,
+      "taskpolicy_tiers": [
+        0,
+        0
+      ],
+      "games": {
+        "off_line": {
+          "turns": 146,
+          "matched_actions": 141,
+          "matched_pictures": 118,
+          "max_ms": 637.262
+        },
+        "blarglike": {
+          "turns": 149,
+          "matched_actions": 149,
+          "matched_pictures": 149,
+          "max_ms": 64.287
+        },
+        "cavebots": {
+          "turns": 149,
+          "matched_actions": 149,
+          "matched_pictures": 149,
+          "max_ms": 15.151
+        },
+        "asteroid_capitalist": {
+          "turns": 149,
+          "matched_actions": 149,
+          "matched_pictures": 149,
+          "max_ms": 6.996
+        }
+      },
+      "missed": 3,
+      "interruptions": [
+        {
+          "game": "off_line",
+          "request": 400,
+          "next": 416,
+          "missed": 3,
+          "relay_ms": 637.262,
+          "participant_thread_cpu_ms": 4.071,
+          "participant_wall_ms": 228.117,
+          "preparation_ms": 0.622,
+          "preparation_cpu_ms": 0.572,
+          "wall_limit_ms": [
+            150.0,
+            150.0
+          ]
+        }
+      ],
+      "passed": false
+    },
+    {
+      "sha256": "0e5304f3a704ae6c66f27ba383e868656383e17d05c78807eca4f85446c6aac8",
+      "attempt": 8,
+      "system_temp": true,
+      "application_policy": true,
+      "taskpolicy_tiers": [
+        0,
+        0
+      ],
+      "games": {
+        "off_line": {
+          "turns": 149,
+          "matched_actions": 149,
+          "matched_pictures": 149,
+          "max_ms": 37.488
+        },
+        "blarglike": {
+          "turns": 149,
+          "matched_actions": 149,
+          "matched_pictures": 149,
+          "max_ms": 57.179
+        },
+        "cavebots": {
+          "turns": 149,
+          "matched_actions": 149,
+          "matched_pictures": 149,
+          "max_ms": 10.444
+        },
+        "asteroid_capitalist": {
+          "turns": 149,
+          "matched_actions": 149,
+          "matched_pictures": 149,
+          "max_ms": 119.991
+        }
+      },
+      "missed": 0,
+      "interruptions": [],
+      "passed": true
+    }
+  ]
+}

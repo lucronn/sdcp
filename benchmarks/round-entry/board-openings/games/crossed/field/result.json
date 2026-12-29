@@ -1,0 +1,143 @@
+{
+  "registration": "cd45f7cd404443637532b219339be9ab33db5b6f96b4ee3fd4f6512c3fbbde60",
+  "source": "59cdceeb75653ccfbfecd84a1549b812027e42965bf000b1254233b0862fb14c",
+  "baseline": "b2521430c1c5c5d7f80f417cb5c94565110d65a7c7a4ffb9008dca65fd390884",
+  "candidate": "0a3ab29b535d622ed94acdaca264efacff43e8151bbcf872ff370ec4441bc875",
+  "group": "crossed",
+  "game": "field",
+  "title": "Sonar Shelf",
+  "players": {
+    "r26": {
+      "score": 0,
+      "calls": {
+        "press_key": 1,
+        "skip": 148
+      },
+      "entry_frame": 9,
+      "first_point_frame": null,
+      "ordered_requests": "a39306d5036c28749504491e956793afe738efa0e03f0fd109168ef9cdcbef8c",
+      "relay_ms": {
+        "median": 5.188,
+        "p95": 9.196,
+        "maximum": 42.294
+      },
+      "launch_request": 4,
+      "launch_receipt": 8,
+      "release_frame": 12,
+      "events": [],
+      "evidence": {
+        "practice.json": "28c806d71cc2c182c5118f69bc4804f0ae4f6545ff8cab4a55df4164fad85c96",
+        "gga_run_details.json": "6ec3ec7a9920b990aa6576c4703e071795991102667aa87a2e32ae155a2796fe",
+        "submission.parquet": "2dbb57aef99e3cf67853f9dd820dbca47fdacc834fbd5b0b3d7e9f98e08c163d",
+        "turns.jsonl": "81f14154593a11ffa4c20ac63f15e549a378ba9a3dd87deb162f6ccf7344ad78",
+        "pictures.json": "27a935cebd3db353fda9b5e3e615ea98bfc87578e5261308989b08b61a210bf2",
+        "camera-requests.jsonl": "8db1c2b33d7e4edbe20c3be1aa14d4126ee80351e71d3b388bd3fd2dd00cf543"
+      }
+    },
+    "r27": {
+      "score": 1,
+      "calls": {
+        "press_key": 1,
+        "skip": 147,
+        "click": 1
+      },
+      "entry_frame": 9,
+      "first_point_frame": 23,
+      "ordered_requests": "c87948b79aca4df37c90cf3c3cb8cd99fe871a10193ab7bd79cc547d61447e56",
+      "relay_ms": {
+        "median": 3.574,
+        "p95": 5.575,
+        "maximum": 53.958
+      },
+      "launch_request": 4,
+      "launch_receipt": 8,
+      "release_frame": 12,
+      "events": [
+        {
+          "frame": 23,
+          "score": 1,
+          "request": 16,
+          "receipt": 20,
+          "effect": 20,
+          "tool": "click",
+          "params": {
+            "y": 76,
+            "x": 234
+          }
+        }
+      ],
+      "evidence": {
+        "practice.json": "8f7467a296fa676e09fd40c5227979b667f34d292aad8a4a9316d60d49fbbba4",
+        "gga_run_details.json": "0e2bde5dab1443b23c63f8725edceea80716017b226309e39c2dc12df0681239",
+        "submission.parquet": "2dbb57aef99e3cf67853f9dd820dbca47fdacc834fbd5b0b3d7e9f98e08c163d",
+        "turns.jsonl": "833357b421c0fc051a4b4fab85ebe09299c72087055a95d34923eaf12bb1aff8",
+        "pictures.json": "89541407d6c643f397a41bee2b419cc17e82117ef4bba7b516464822da3ec09e",
+        "camera-requests.jsonl": "b77441e3e2f4e0523600eb5e2b62e18bacb61e41d2ff6e7219783ecf880681a2"
+      }
+    }
+  },
+  "pictures": {
+    "first_change": 16,
+    "common_pictures": 16
+  },
+  "attempts": {
+    "r26": [
+      {
+        "camera": "r19",
+        "requests": "a39306d5036c28749504491e956793afe738efa0e03f0fd109168ef9cdcbef8c",
+        "turns": 149,
+        "change": null,
+        "timing": {
+          "max_ms": 15.864,
+          "total_ms": 601.27,
+          "at_least_200_ms": 0
+        }
+      }
+    ],
+    "r27": [
+      {
+        "camera": "r19",
+        "requests": "4c90b1b7dcf90fa9c91ce78f0728ef671c22e3318646c9dfcbfd4b31656b2238",
+        "turns": 4,
+        "change": {
+          "frame": 16,
+          "expected": [
+            "skip",
+            {}
+          ],
+          "actual": [
+            "click",
+            {
+              "x": 234,
+              "y": 76
+            }
+          ]
+        },
+        "timing": {
+          "max_ms": 18.736,
+          "total_ms": 54.175,
+          "at_least_200_ms": 0
+        }
+      },
+      {
+        "camera": "r27",
+        "requests": "c87948b79aca4df37c90cf3c3cb8cd99fe871a10193ab7bd79cc547d61447e56",
+        "turns": 149,
+        "change": null,
+        "timing": {
+          "max_ms": 19.193,
+          "total_ms": 259.925,
+          "at_least_200_ms": 0
+        }
+      }
+    ]
+  },
+  "added": {
+    "sha256": "5f622d542cd8912e43d93883e2895b169be485be9ba251d3450729348316526a",
+    "archive_bytes": 43844,
+    "standalone_bytes": 892188,
+    "reused": 589,
+    "added": 0,
+    "metadata_files": 6
+  }
+}
