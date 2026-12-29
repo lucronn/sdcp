@@ -1,0 +1,162 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Tide &amp; Ink</title>
+<style>body{margin:0}canvas{display:block}</style>
+<canvas width="640" height="400"></canvas>
+<script>
+"use strict";
+const canvas = document.querySelector("canvas");
+const pen = canvas.getContext("2d");
+const ink = "#152625", ivory = "#fff4dc", sea = "#187669", ochre = "#ffbf63";
+const left = 280, topEdge = 48, step = 42;
+const black = 1, white = -1;
+let board, moves, moment = 0, due = 0, points = 0;
+let phase = "cover";
+
+function rectangle(x, y, w, h, color) {
+  pen.fillStyle = color;
+  pen.fillRect(x, y, w, h);
+}
+function circle(x, y, r, color) {
+  pen.fillStyle = color;
+  pen.beginPath();
+  pen.arc(x, y, r, 0, Math.PI * 2);
+  pen.fill();
+}
+function label(title, x, y, font, color = ink) {
+  pen.font = font;
+  pen.fillStyle = color;
+  pen.fillText(title, x, y);
+}
+function stone(x, y, side) {
+  circle(x, y + 2, 17, "#10544b");
+  circle(x, y, 17, side === black ? "#030f12" : "#e4d3b5");
+  circle(x, y - 1, 15.5, side === black ? "#17282b" : "#fff9e7");
+}
+function legal(side) {
+  const choices = new Map();
+  for (let cell = 0; cell < 64; cell++) {
+    if (board[cell]) continue;
+    const captured = [];
+    for (const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,1],[1,-1],[-1,-1]]) {
+      const line = [];
+      let x = cell % 8 + dx, y = Math.floor(cell / 8) + dy;
+      while (x >= 0 && x < 8 && y >= 0 && y < 8) {
+        const next = y * 8 + x;
+        if (board[next] !== -side) {
+          if (board[next] === side) captured.push(...line);
+          break;
+        }
+        line.push(next);
+        x += dx;
+        y += dy;
+      }
+    }
+    if (captured.length) choices.set(cell, captured);
+  }
+  return choices;
+}
+function openBoard() {
+  board = Array(64).fill(0);
+  board[27] = board[36] = white;
+  board[28] = board[35] = black;
+  moves = legal(black);
+  phase = "human";
+}
+function place(cell, side) {
+  board[cell] = side;
+  for (const taken of moves.get(cell)) board[taken] = side;
+  let next = -side;
+  moves = legal(next);
+  if (!moves.size) {
+    next = side;
+    moves = legal(next);
+  }
+  if (!moves.size) {
+    phase = "result";
+    due = moment + 2400;
+  } else if (next === white) {
+    phase = "computer";
+    due = moment + 550;
+  } else {
+    phase = "human";
+  }
+}
+document.addEventListener("keydown", event => {
+  if ((event.code === "Space" || event.key === " ") && !event.repeat && phase === "cover") openBoard();
+});
+canvas.addEventListener("click", event => {
+  if (phase !== "human" || event.button !== 0) return;
+  const col = Math.floor((event.offsetX - left) / step);
+  const row = Math.floor((event.offsetY - topEdge) / step);
+  const cell = row * 8 + col;
+  if (col < 0 || col >= 8 || row < 0 || row >= 8 || !moves.has(cell)) return;
+  place(cell, black);
+  points = Math.min(points + 1, 8);
+});
+
+function printMark() {
+  circle(70, 101, 40, "#df5c3d");
+  for (let i = 0; i < 4; i++) {
+    const y = 94 + i * 13;
+    rectangle(20, y, 105, 5, ivory);
+    rectangle(22 + i * 6, y + 5, 97 - i * 7, 8, sea);
+  }
+  label("Tide & Ink", 23, 200, "bold 43px Georgia,serif");
+}
+function playingBoard() {
+  rectangle(left - 5, topEdge - 5, 346, 346, ink);
+  for (let i = 0; i < 64; i++) {
+    const x = left + step * (i % 8), y = topEdge + step * Math.floor(i / 8);
+    rectangle(x, y, 41, 41, sea);
+    if (board[i]) stone(x + 21, y + 21, board[i]);
+    else if (phase === "human" && moves.has(i)) {
+      circle(x + 21, y + 21, 7, ochre);
+      circle(x + 21, y + 21, 4.5, sea);
+    }
+  }
+  const mine = board.filter(piece => piece === black).length;
+  const cpu = board.filter(piece => piece === white).length;
+  stone(44, 245, black);
+  stone(44, 292, white);
+  label("You", 74, 252, "bold 18px sans-serif");
+  label("Computer", 74, 299, "bold 18px sans-serif");
+  label(mine, 204, 253, "bold 24px monospace");
+  label(cpu, 204, 300, "bold 24px monospace");
+  let caption = phase === "human" ? "Your move" : "White to play";
+  if (phase === "result") caption = mine === cpu ? "Draw" : mine > cpu ? "You win" : "White wins";
+  rectangle(24, 335, 220, 43, ink);
+  label(caption, 40, 363, "bold 19px sans-serif", ivory);
+}
+function cover() {
+  label("Play black against white.", 26, 244, "16px sans-serif");
+  label("Flip a line of discs. Finish", 26, 268, "16px sans-serif");
+  label("with the larger share.", 26, 292, "16px sans-serif");
+  rectangle(24, 330, 221, 48, ink);
+  label("Press Space to play", 42, 361, "bold 19px sans-serif", ivory);
+  rectangle(left, topEdge, 336, 336, sea);
+  for (let i = 0; i < 9; i++) {
+    const x = left + 64 + i % 3 * 104, y = topEdge + 64 + Math.floor(i / 3) * 104;
+    circle(x, y + 4, 45, "#10544b");
+    circle(x, y, 45, [ink, ivory, ink, ivory, "#f36a49", ivory, ink, ivory, ink][i]);
+  }
+}
+function frame(now) {
+  moment = now;
+  if (phase === "computer" && now >= due) {
+    const worth = ([index, flips]) => flips.length + ([0,7,56,63].includes(index) ? 10 : 0);
+    const choice = [...moves].sort((a,b) => worth(b) - worth(a))[0];
+    place(choice[0], white);
+  }
+  if (phase === "result" && now >= due) openBoard();
+  rectangle(0, 32, 640, 368, ivory);
+  printMark();
+  if (phase === "cover") cover();
+  else playingBoard();
+  rectangle(0, 0, 640, 32, "#202020");
+  rectangle(16, 8, 16, 16, phase === "cover" ? "#454545" : "#fafafa");
+  for (let i = 0; i < 8; i++) rectangle(200 + 32 * i, 8, 16, 16, i < points ? "#fafafa" : "#454545");
+  requestAnimationFrame(frame);
+}
+frame(0);
+</script>

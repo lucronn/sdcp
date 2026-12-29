@@ -1,0 +1,244 @@
+--- a/agent.py
++++ b/agent.py
+@@ -6888,6 +6888,9 @@
+         # Center the airborne part of the jump on the whole obstacle.
+         lead = max(.13, min(.27, .32 - crossing / 2))
+         wait = round((contact - lead) * fps) - grid
++        # The first long crossing may obscure the runner before we have landing history.
++        if self.last_jump < 0 and wait == grid and crossing * fps > 2 * grid:
++            wait -= 1
+         if wait >= grid:
+             return 'skip', {}
+         wait = max(0, wait)
+@@ -8239,7 +8242,8 @@
+             rf"{outcome} (?:earns|scores|gives) (?:one|a) point"
+             r"(?: and (?:brings up|starts|creates) a new (?:route|delivery|pair))?", clauses[-1]):
+         clauses.pop()
+-    if len(clauses) > 1 and re.fullmatch(relocation, clauses[-1]):
++    if len(clauses) > 1 and re.fullmatch(
++            rf"{relocation}|the (?:pickup and landing|start and end) (?:spots|positions) move after {outcome}", clauses[-1]):
+         clauses.pop()
+     for clause in clauses:
+         count = re.fullmatch(rf"(?:deliver|move|drop|place) {obj} as (?:you can|possible)(?: {onto} {obj})?", clause)
+@@ -8252,7 +8256,7 @@
+                         r"score a point (?:every time|when) you )", "", clause)
+         move = re.fullmatch(
+             rf"(?:(?:drop|dropping|mov(?:e|ing)|deliver|plac(?:e|ing)|put|bring|drag) {obj}|{obj} belongs?) {onto} {obj}"
+-            r"(?: to score(?: and get another delivery)?| again and again)?", clause)
++            r"(?: to score(?: and get another delivery)?| again and again| as many times as (?:you can|possible))?", clause)
+         if not move:
+             return
+         source.append(move.group(1, 2) if move[2] else move.group(3, 4))
+@@ -8271,8 +8275,13 @@
+
+ def shot_roles(gesture, text):
+     """Require one literal click, motion, and agreement on every named role."""
+-    from targeting import AIMING, CLICK, MOTION, NOUN, PRIMARY, reserved_word, singular
++    from targeting import AIMING, CLICK, DURATION, MOTION, NOUN, PENALTY, PRIMARY, reserved_word, singular
+     gesture = re.sub(rf"^{AIMING},? (?:and |then )(?={CLICK} )", "", gesture)
++    command, _, warning = gesture.partition(". ")
++    penalty = re.fullmatch(rf"(?:hitting|clicking|shooting) {COLOR_NAME} (?:{PENALTY})",
++                           re.sub(r"\bsights\b", "aim", warning))
++    if penalty:
++        gesture = command
+     obj = rf"(?:(?:a|each|every|all|the|as many) )?(?:{MOTION} )?{COLOR_NAME} ([a-z]+)"
+     strike = r"(?:shoot|hit|tag|pop|strike|catch)"
+     keep = r"(?:keep your (?:streak|combo) (?:alive|going)|maintain your (?:streak|combo))"
+@@ -8299,7 +8308,8 @@
+         for role, pattern in (
+             (hit, rf"{CLICK} (?:on )?{obj}(?: for (?:points|a hit)| to score (?:a |one )(?:point|hit)| to {strike} (?:it|them))?"),
+             (hit, rf"(?:score|earn|get) (?:a|one) (?:point|hit) for {obj} you {strike}(?: in motion| while moving)?"),
+-            (hit, rf"(?:shoot|hit|pick off|tag) {obj}(?: as (?:possible|you can|they move across the screen)| for points)?"),
++            (hit, rf"(?:shoot|hit|pick off|tag) {obj}(?: as (?:possible|you can)(?: (?:in|within) {DURATION})?"
++                  r"| as they move across the screen| for points)?"),
+             (hit, rf"(?:see how many )?{obj} you (?:can hit|hit earns a point)"),
+             (avoid, rf"(?:ignore|avoid|spare|keep your fire off) {obj}(?: (?:to|and try to|and) {keep})?"),
+             (avoid, rf"(?:let|leave) {obj} (?:alone|pass|go by)"),
+@@ -8330,6 +8340,8 @@
+     # For unfamiliar nouns require the click, objective and exclusion to
+     # independently name the same object, with two positive mentions.
+     if unfamiliar and unfamiliar != {"click", "goal", "exclude"}:
++        return
++    if penalty and penalty[1] not in avoid:
+         return
+     if click and moving and len(hit) == len(avoid) == len(names) == 1 and hit != avoid:
+         return "left click to shoot", f"hit moving {hit.pop()} targets. avoid {avoid.pop()} targets."
+@@ -8759,7 +8771,8 @@
+                 return word.title(), False
+             # A retried word in a longer caption may veto a competing key.
+             return word.title(), tentative is None or standalone
+-        if not tentative and margin > .03:
++        # A key printed on its own can be checked again at higher contrast.
++        if not tentative and margin > .03 and not standalone:
+             return word.title(), False
+         # A heavy first mask can make a key resemble a HUD label. A later
+         # mask must resolve the same five letters without a guessed split.
+@@ -8865,6 +8878,7 @@
+         self.opening = command
+         self.shared_jump = shared_jump
+         self.legend = frozenset()
++        self.footer = None
+         self.actor = None
+         self.board = board
+         self.preview = False
+@@ -8908,7 +8922,15 @@
+                     if tool == "press_key":
+                         prompts = key_prompt(obs.image, value, positions=self.shared_jump)
+                         if prompts and prompts != self.legend:
+-                            return skip
++                            # A lone start key can move to a separate jump legend.
++                            if not self.footer or len(prompts) != 1:
++                                return skip
++                            (left, top, right, _), = prompts
++                            if top < .8 or not (right < self.footer[0] or left > self.footer[2]):
++                                return skip
++                            with Image.open(BytesIO(obs.frames[-obs.info["grid_frames"]][1])) as prior:
++                                if not round_scene_changed(round_scene(prior), scene):
++                                    return skip
+                     if tool == "click" and opening_point(obs, game_thumbnail(obs.image, 256), value):
+                         return skip
+                     return None
+@@ -8932,6 +8954,8 @@
+                         footer = frozenset(box for box in prompts if box[1] >= .8)
+                         if footer < prompts:
+                             self.legend = footer
++                        elif len(footer) == 1:
++                            self.footer, = footer
+                     # A still preview can already contain a complete, legal board.
+                     self.preview = bool(visible)
+                     args = {"key": value}
+@@ -8985,13 +9009,13 @@
+     }
+
+
+-def posted_drag_key(jpeg, key):
++def posted_drag_key(jpeg, key, *, caption=False):
+     """Read a complete start caption when a five-letter key alone is uncertain."""
+-    if key_prompt(jpeg, key):
++    if not caption and key_prompt(jpeg, key):
+         return True
+     if key not in ("Space", "Enter") or key_prompt(jpeg, "Enter" if key == "Space" else "Space"):
+         return False
+-    gray = game_thumbnail(jpeg, 512).convert("L")
++    gray = game_thumbnail(jpeg, 896 if caption else 512).convert("L")
+     found = []
+     for plane in (gray, ImageChops.invert(gray)):
+         mask = plane.point(threshold(round(sum(plane.getextrema()) / 2)))
+@@ -9020,6 +9044,7 @@
+     """Own a single start until both the organizer and the playfield confirm it."""
+     def __init__(self, gameplay):
+         self.controls = gameplay
++        self.require_caption = False
+         self.title = None
+         self.pending = None
+         self.applied = None
+@@ -9066,7 +9091,7 @@
+         stamp = game_stamp(scene)
+         posted = False
+         if guarded and tool == "press_key" and self.controls.startswith("drag ") and self.applied is None:
+-            if not entry_frames(obs) or not posted_drag_key(obs.image, value):
++            if not entry_frames(obs) or not posted_drag_key(obs.image, value, caption=self.require_caption):
+                 return skip
+             posted = True
+         if self.title is None:
+@@ -9103,8 +9128,13 @@
+             drag.attempt = None
+             self.next_try = frame + round(.8 * fps) if guarded else frame
+         if change >= 2 and self.applied is not None and frame > self.applied:
+-            if not self.playing and tool == 'press_key' and change < 4.5 and key_prompt(obs.image, value):
+-                return skip
++            if not self.playing and tool == 'press_key':
++                if self.require_caption:
++                    # A footer can look like the key after the full prompt vanished.
++                    if posted_drag_key(obs.image, value, caption=True):
++                        return skip
++                elif change < 4.5 and key_prompt(obs.image, value):
++                    return skip
+             if not self.playing and tool == 'click' and opening_point(obs, image, value):
+                 return skip
+             self.playing = True
+@@ -9289,7 +9319,7 @@
+
+ def mouse_instructions(controls, goal):
+     """Split a primary mouse binding from the object it acts on, retaining its modifiers."""
+-    if "open " in controls + goal and "drag " in controls + goal:
++    if "drag " in controls + goal and re.search(r"\b(?:open|load) ", controls + goal):
+         # A work area can name the activity only with a fully resolved delivery.
+         # The subject form keeps the key guarded by the printed start prompt.
+         command = (r"(?:press|tap|hit) (?:the )?(space(?:[ -]?bar)?|enter|return)(?: key)? to open "
+@@ -9298,6 +9328,10 @@
+         for field, other in ((controls, goal), (goal, controls)):
+             launch, _, rest = field.partition(". ")
+             start = re.fullmatch(command, launch)
++            # Loading an activity needs a complete photographed start caption.
++            if launch.startswith("load ") and not re.search(
++                    r"\b(?:saved?|settings?|menu|help|tutorial|profile|level|option|preview|next|previous)\b", launch):
++                start = re.fullmatch(r"load (?:the|your) (?:[a-z]+ ){1,2}by pressing (space|enter)", launch)
+             if not start:
+                 continue
+             play, objective = (rest, other) if field == controls else (other, rest)
+@@ -9684,6 +9718,7 @@
+                 else:
+                     self.opening, guarded = command
+                     self.guarded_start = value if guarded else None
++                    self.pointer_start.require_caption = any(field.startswith("load ") for field in original)
+             self.title = self.attempt = None
+             self.started = False
+             self.confirmed_title = False
+--- a/disc_board.py
++++ b/disc_board.py
+@@ -39,10 +39,11 @@
+     roles = re.findall(r'(?:\byou (?:play(?: as)?|are)|\byour (?:dis[ck]s|pieces) are|'
+                        r'(?:^|[.!?] )(?:play )?as) (black|white)\b', brief)
+     roles += re.findall(r"\b(?:you['’]re|you control|your colou?r is|you take|you have) (?:the )?(black|white)\b", brief)
+-    roles += re.findall(r"(?:^|[.!?] |\bto )play (?:as )?(black|white) against\b", brief)
++    roles += re.findall(r"(?:^|[.!?] |\bto )play (?:as )?(black|white)(?: first)? against\b", brief)
+     opponent = re.findall(r'\b(?:computer|opponent) (?:plays?(?: as)?|is|uses|has|controls|takes care of) '
+                           r'(?:the )?(black|white)\b', brief)
+     opponent += re.findall(r"\bagainst (?:the )?(?:computer|opponent)['’]s (black|white)\b", brief)
++    opponent += re.findall(r"\bagainst (?:the )?(black|white) (?:computer|opponent)\b", brief)
+     placed = re.findall(r'\b(?:place|put down) (?:a |an |your )?(black|white) dis[ck]\b', controls)
+     # A declared placement and an opposing computer color can assign the side together.
+     if not roles and placed and opponent:
+@@ -199,17 +200,31 @@
+         return None
+     board = tuple(sum(1 << int(i) for i in np.flatnonzero(count >= 6)) for count in (dark, light))
+     if np.any(known == 0):
+-        # Small colored hints may cover an empty center. Require clear field
+-        # around each mark and check that one side can legally play every mark.
+-        ring = samples([(-.24, 0), (.24, 0), (0, -.24), (0, .24),
+-                        (-.17, -.17), (-.17, .17), (.17, -.17), (.17, .17)])
+-        dots = samples([(0, 0)])[0][known == 0]
+-        if (np.any(np.ptp(dots, axis=1) < 64) or np.any(np.abs(dots - surface).max(axis=1) < 60)
+-                or np.any(np.abs(ring[:, known == 0] - surface) >= 58)):
++        unknown = known == 0
++        hints = sum(1 << int(i) for i in np.flatnonzero(unknown))
++        moves = legal(*board), legal(*board[::-1])
++        if all(hints & ~side for side in moves):
+             return None
+-        hints = sum(1 << int(i) for i in np.flatnonzero(known == 0))
+-        if hints & ~legal(*board) and hints & ~legal(*board[::-1]):
+-            return None
++
++        def contrast(radius, diagonal):
++            a, b = radius, diagonal
++            pixels = samples([(-a, 0), (a, 0), (0, -a), (0, a),
++                              (-b, -b), (-b, b), (b, -b), (b, b)])
++            return np.abs(pixels[:, unknown] - surface).max(axis=2) >= 58
++
++        dots = samples([(0, 0)])[0][unknown]
++        distance = np.abs(dots - surface).max(axis=1)
++        if np.all(distance >= 60) and np.all(np.ptp(dots, axis=1) >= 64):
++            if contrast(.24, .17).any():
++                return None
++        else:
++            # Hollow hints must outline exactly one side's legal moves.
++            if (hints not in moves or np.any(distance >= 58)
++                    or np.any(np.abs(inside[:, unknown] - surface) >= 58) or contrast(.28, .20).any()):
++                return None
++            rim = contrast(.16, .11) | contrast(.20, .14)
++            if np.any(rim.sum(axis=0) < 7):
++                return None
+     return board
+
+

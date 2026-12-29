@@ -1,0 +1,210 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Tide Four</title>
+<style>
+  body { margin: 0; }
+  canvas { display: block; cursor: pointer; }
+</style>
+<canvas width="640" height="400"></canvas>
+<script>
+"use strict";
+const canvas = document.querySelector("canvas");
+const ctx = canvas.getContext("2d");
+let started = false;
+let score = 0;
+
+function hud() {
+  ctx.fillStyle = "#172232";
+  ctx.fillRect(0, 0, 640, 32);
+  for (let i = -1; i < 8; i++) {
+    ctx.fillStyle = (i < 0 ? started : i < score) ? "#fafafa" : "#454545";
+    const x = i < 0 ? 24 : 208 + 32 * i;
+    ctx.fillRect(x - 8, 8, 16, 16);
+  }
+}
+
+function circle(x, y, radius, color) {
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.arc(x, y, radius, 0, 2 * Math.PI);
+  ctx.fill();
+}
+
+function box(x, y, width, height, radius, color) {
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.roundRect(x, y, width, height, radius);
+  ctx.fill();
+}
+
+function label(text, x, y, font, color) {
+  ctx.textAlign = "center";
+  ctx.font = font;
+  ctx.fillStyle = color;
+  ctx.fillText(text, x, y);
+}
+
+const navy = "#142f45";
+const paper = "#fff5dc";
+const peach = "#ff855f";
+const mint = "#aadfd6";
+const left = 241;
+const topEdge = 59;
+const step = 52;
+const board = Array.from({length: 7}, () => []);
+const order = [3, 2, 4, 1, 5, 0, 6];
+const wins = [0, 0, 0];
+let turn = 1;
+let falling = null;
+let outcome = "";
+let winning = [];
+let nextAt = 0;
+let now = 0;
+
+function four(column, row, side) {
+  for (const [dx, dy] of [[1,0], [0,1], [1,1], [1,-1]]) {
+    const line = [[column, row]];
+    for (const sign of [-1, 1]) {
+      let c = column + sign * dx;
+      let r = row + sign * dy;
+      while (board[c]?.[r] === side) {
+        line.push([c, r]);
+        c += sign * dx;
+        r += sign * dy;
+      }
+    }
+    if (line.length >= 4) return line;
+  }
+  return [];
+}
+
+function reply() {
+  const free = order.filter(c => board[c].length < 6);
+  for (const side of [2, 1]) {
+    const best = free.find(c => four(c, board[c].length, side).length);
+    if (best !== undefined) return best;
+  }
+  return free[0];
+}
+
+function startDrop(column) {
+  const row = board[column].length;
+  falling = { column, row, start: now, duration: 140 + (5 - row) * 40 };
+}
+
+function settle() {
+  const {column, row} = falling;
+  falling = null;
+  board[column].push(turn);
+  if (turn === 1) score++;
+  winning = four(column, row, turn);
+  if (winning.length) {
+    wins[turn]++;
+    outcome = turn === 1 ? "You win!" : "CPU wins";
+  } else if (board.every(stack => stack.length === 6)) {
+    outcome = "Draw";
+  }
+  if (outcome) {
+    nextAt = now + 1800;
+    return;
+  }
+  turn = 3 - turn;
+  nextAt = now + 310;
+}
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Enter" && !event.repeat) started = true;
+});
+
+canvas.addEventListener("click", event => {
+  if (!started || turn !== 1 || falling || outcome || event.button !== 0) return;
+  if (event.offsetY < 40 || event.offsetY >= topEdge + 6 * step) return;
+  const column = Math.floor((event.offsetX - left) / step);
+  if (board[column]?.length < 6) startDrop(column);
+});
+
+function tick() {
+  if (falling) {
+    if (now >= falling.start + falling.duration) settle();
+  } else if (now >= nextAt) {
+    if (outcome) {
+      board.forEach(stack => stack.length = 0);
+      outcome = "";
+      winning = [];
+      turn = 1;
+    } else if (turn === 2) {
+      startDrop(reply());
+    }
+  }
+}
+
+function disc(x, y, side, high = false) {
+  circle(x, y, 21, side === 1 ? "#ac493e" : "#978d77");
+  circle(x, y - 2, 21, side === 1 ? peach : paper);
+  circle(x, y - 2, 14, side === 1 ? "#eb704e" : "#efe3c4");
+  if (high) circle(x, y - 2, 7, navy);
+}
+
+function drawBoard() {
+  box(229, 51, 388, 338, 20, "#327681");
+  box(229, 47, 388, 336, 20, navy);
+  for (let c = 0; c < 7; c++) {
+    const x = left + step * (c + 0.5);
+    for (let r = 0; r < 6; r++) {
+      const y = topEdge + step * (5.5 - r);
+      circle(x, y, 22, "#0a2237");
+      circle(x, y + 2, 20, mint);
+      if (board[c][r]) {
+        const high = winning.some(([col, row]) => col === c && row === r);
+        disc(x, y, board[c][r], high);
+      }
+    }
+  }
+  if (falling) {
+    const progress = (now - falling.start) / falling.duration;
+    const dest = topEdge + step * (5.5 - falling.row);
+    disc(left + step * (falling.column + 0.5), 37 + (dest - 37) * progress ** 2, turn);
+  }
+}
+
+function panel() {
+  circle(115, 100, 42, peach);
+  for (let i = 0; i < 3; i++) {
+    ctx.beginPath();
+    ctx.moveTo(33, 102 + i * 13);
+    for (let x = 33; x < 193; x += 40) {
+      const y = 102 + i * 13;
+      ctx.bezierCurveTo(x + 12, y - 16, x + 28, y + 16, x + 40, y);
+    }
+    ctx.lineWidth = 6;
+    ctx.strokeStyle = navy;
+    ctx.stroke();
+  }
+  label("Tide Four", 114, 181, "bold 40px Georgia", navy);
+  disc(63, 229, 1);
+  disc(163, 229, 2);
+  label("You   " + wins[1], 63, 275, "bold 17px Arial", navy);
+  label("CPU   " + wins[2], 163, 275, "bold 17px Arial", navy);
+  box(22, 300, 184, 55, 12, navy);
+  let status = "Press Enter";
+  let tip = "Standard match";
+  if (started) {
+    status = outcome || (turn === 2 ? "CPU turn" : falling ? "Dropping" : "Your turn");
+    tip = outcome ? "Next match soon" : turn === 1 && !falling ? "Click a column" : "Four in a row wins";
+  }
+  label(status, 114, 335, "bold 23px Arial", paper);
+  label(tip, 114, 378, "16px Arial", navy);
+}
+
+function draw(time) {
+  now = time;
+  if (started) tick();
+  ctx.fillStyle = mint;
+  ctx.fillRect(0, 0, 640, 400);
+  panel();
+  drawBoard();
+  hud();
+  requestAnimationFrame(draw);
+}
+draw(0);
+</script>

@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Berry Post</title>
+<style>
+  body { margin: 0; background: #144840; }
+  canvas { display: block; touch-action: none; }
+</style>
+<canvas width="640" height="400" aria-label="Berry Post"></canvas>
+<script>
+const canvas = document.querySelector("canvas");
+const ctx = canvas.getContext("2d");
+const pine = "#11433e";
+const paper = "#fff8da";
+const routes = [
+  [160, 226, 458, 184],
+  [494, 262, 200, 178],
+  [260, 154, 520, 249],
+  [346, 268, 109, 179],
+  [490, 166, 152, 261],
+  [126, 162, 380, 233],
+  [377, 156, 254, 248],
+  [195, 257, 494, 194]
+];
+let started = false;
+let points = 0;
+let [x, y, targetX, targetY] = routes[0];
+let grab = null;
+let flash = null;
+let clock = 0;
+
+document.addEventListener("keydown", event => {
+  if (event.code === "Space" || event.key === " ") {
+    event.preventDefault();
+    if (!event.repeat) started = true;
+  }
+});
+
+function onTarget() {
+  return Math.abs(x - targetX) <= 42 && Math.abs(y - targetY) <= 42;
+}
+
+function follow(event) {
+  x = event.clientX + grab.dx;
+  y = event.clientY + grab.dy;
+}
+
+canvas.addEventListener("pointerdown", event => {
+  if (!started || grab || !event.isPrimary || event.button !== 0) return;
+  const dx = x - event.clientX;
+  const dy = y - event.clientY;
+  if (Math.hypot(dx, dy) > 25) return;
+  grab = { id: event.pointerId, dx, dy };
+  canvas.setPointerCapture(event.pointerId);
+});
+canvas.addEventListener("pointermove", event => {
+  if (grab && event.pointerId === grab.id) follow(event);
+});
+canvas.addEventListener("pointerup", event => {
+  if (!grab || event.pointerId !== grab.id) return;
+  follow(event);
+  if (onTarget()) {
+    flash = { x: targetX, y: targetY, time: clock };
+    points++;
+  }
+  grab = null;
+  [x, y, targetX, targetY] = routes[points % routes.length];
+});
+canvas.addEventListener("lostpointercapture", event => {
+  if (grab && event.pointerId === grab.id) {
+    grab = null;
+    [x, y, targetX, targetY] = routes[points % routes.length];
+  }
+});
+
+function box(x, y, w, h, color) {
+  ctx.fillStyle = color;
+  ctx.fillRect(x, y, w, h);
+}
+
+function circle(x, y, r, color) {
+  ctx.beginPath();
+  ctx.arc(x, y, r, 0, 2 * Math.PI);
+  ctx.fillStyle = color;
+  ctx.fill();
+}
+
+function label(content, x, y, size, color, align = "left") {
+  ctx.textAlign = align;
+  ctx.font = "bold " + size + "px Arial, sans-serif";
+  ctx.fillStyle = color;
+  ctx.fillText(content, x, y);
+}
+
+function stationery() {
+  box(0, 32, 640, 368, pine);
+  box(19, 92, 602, 236, "#082d2a");
+  box(19, 88, 602, 236, paper);
+  for (let i = 0; i < 25; i++) {
+    const left = 20 + i * 24;
+    const stripe = i % 2 ? "#ef8972" : "#67aea0";
+    for (const top of [88, 316]) {
+      ctx.fillStyle = stripe;
+      ctx.beginPath();
+      ctx.moveTo(left, top+8);
+      ctx.lineTo(left+7, top);
+      ctx.lineTo(left+22, top);
+      ctx.lineTo(left+15, top+8);
+      ctx.fill();
+    }
+  }
+  for (let row = 110; row < 316; row += 16) {
+    for (let col = 35; col < 620; col += 16) {
+      box(col, row, 2, 2, "#e3dfbd");
+    }
+  }
+  box(23, 50, 38, 23, "#f9c557");
+  ctx.strokeStyle = pine;
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(23, 50);
+  ctx.lineTo(42, 65);
+  ctx.lineTo(61, 50);
+  ctx.stroke();
+  ctx.font = "italic bold 32px Georgia, serif";
+  ctx.textAlign = "left";
+  ctx.fillStyle = paper;
+  ctx.fillText("Berry Post", 74, 73);
+  label("Delivered   " + points, 616, 70, 19, paper, "right");
+}
+
+function drawRoute() {
+  ctx.save();
+  ctx.strokeStyle = "#93ac96";
+  ctx.lineWidth = 3;
+  ctx.setLineDash([4, 8]);
+  ctx.beginPath();
+  ctx.moveTo(x, y);
+  ctx.lineTo(targetX, targetY);
+  ctx.stroke();
+  ctx.restore();
+  box(targetX-42, targetY-38, 84, 84, "#a3b6b8");
+  box(targetX-42, targetY-42, 84, 84, "#155fe1");
+  ctx.save();
+  ctx.strokeStyle = "#c3eaff";
+  ctx.setLineDash([6, 4]);
+  ctx.lineWidth = 2;
+  ctx.strokeRect(targetX-35, targetY-35, 70, 70);
+  ctx.restore();
+  if (grab && onTarget()) {
+    ctx.strokeStyle = pine;
+    ctx.strokeRect(targetX-45, targetY-45, 90, 90);
+  }
+  circle(x+2, y + (grab ? 10 : 4), 25, "#39252838");
+  circle(x, y, 25, "#ab1f23");
+  circle(x, y-2, 23, "#ef282d");
+  circle(x-8, y-11, 6, "#ffaf92");
+  circle(x+1, y-14, 2, "#ffdcca");
+}
+
+function judge() {
+  box(0, 0, 640, 32, "#102624");
+  box(16, 8, 16, 16, started ? "#fafafa" : "#454545");
+  for (let i = 0; i < 8; i++) {
+    box(200+32*i, 8, 16, 16, i < points ? "#fafafa" : "#454545");
+  }
+}
+
+function frame(time) {
+  clock = time;
+  stationery();
+  if (flash && time - flash.time < 550) {
+    const lift = (time - flash.time) / 24;
+    label("+1", flash.x, flash.y-lift, 26, pine, "center");
+  }
+  drawRoute();
+  if (started) {
+    const hint = grab && onTarget() ? "Release to deliver" : "Drag the red ball onto the blue square";
+    label(hint, 320, 371, 20, paper, "center");
+  } else {
+    box(162, 342, 108, 40, "#f9c557");
+    label("SPACE", 216, 370, 21, pine, "center");
+    label("Open for deliveries", 286, 369, 20, paper);
+  }
+  judge();
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</html>

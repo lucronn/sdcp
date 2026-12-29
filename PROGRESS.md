@@ -2,6 +2,18 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Nineteen hits and two missed starts
+
+SDCP hit 19 moving red targets without hitting a green one. In two other games, 30 seconds proved insufficient to press Space.
+
+I froze the player before three separate agents wrote the six games. It scored in **three of six**. My Kaggle entry scored in one. The new player won two, tied four and lost zero against each earlier build. Two ties were a collective decision to do nothing.
+
+The same build got **22 of 24** new start instructions right and made **zero false starts**. This is the first time one build passed both tests together.
+
+[Six unfamiliar games](media/practice-demos/play-the-round/fresh.mp4) · [Six rematches](media/practice-demos/play-the-round/rematch.mp4)
+
+[How I tested it](benchmarks/round-entry/readout/README.md) · [First attempts](benchmarks/round-entry/readout/fresh/results.json) · [Rematches](benchmarks/round-entry/readout/rematch/results.json) · [Combined result](benchmarks/round-entry/readout/summary.json) · [Issue #398](https://github.com/lucronn/sdcp/issues/398)
+
 ## Six rematches and one new game with points
 
 I got SDCP from zero to 21 deliveries in Parcel Post. In the shooting game it went from zero to 68 hits, with three misses. It scored in **all six rematches**.

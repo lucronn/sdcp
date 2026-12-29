@@ -1,0 +1,168 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Penny Pop</title>
+<style>
+  body { margin: 0; }
+  canvas { display: block; cursor: pointer; }
+</style>
+<canvas width="640" height="400"></canvas>
+<script>
+"use strict";
+const canvas = document.querySelector("canvas");
+const ctx = canvas.getContext("2d");
+let started = false;
+let score = 0;
+
+function hud() {
+  ctx.fillStyle = "#172232";
+  ctx.fillRect(0, 0, 640, 32);
+  for (let i = -1; i < 8; i++) {
+    ctx.fillStyle = (i < 0 ? started : i < score) ? "#fafafa" : "#454545";
+    const x = i < 0 ? 24 : 208 + 32 * i;
+    ctx.fillRect(x - 8, 8, 16, 16);
+  }
+}
+
+function circle(x, y, radius, color) {
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.arc(x, y, radius, 0, 2 * Math.PI);
+  ctx.fill();
+}
+
+function box(x, y, width, height, radius, color) {
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.roundRect(x, y, width, height, radius);
+  ctx.fill();
+}
+
+function label(text, x, y, font, color) {
+  ctx.textAlign = "center";
+  ctx.font = font;
+  ctx.fillStyle = color;
+  ctx.fillText(text, x, y);
+}
+
+const cream = "#fff1cb";
+const ink = "#271c32";
+const rows = [
+  { origin: 149, speed: 80 },
+  { origin: 57, speed: -115 },
+  { origin: 216, speed: 92 }
+];
+const targets = [];
+for (let row = 0; row < rows.length; row++) {
+  for (let i = 0; i < 4; i++) {
+    targets.push({
+      row, index: i, red: (row + i) % 2 === 0,
+      y: 122 + 103 * row, hiddenUntil: 0
+    });
+  }
+}
+let epoch;
+let elapsed = 0;
+let misses = 0;
+const flashes = [];
+
+function backdrop() {
+  const bg = ctx.createLinearGradient(0, 32, 0, 400);
+  bg.addColorStop(0, "#26495f");
+  bg.addColorStop(1, "#112434");
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 32, 640, 368);
+  for (let i = 0; i < 16; i++) {
+    const paint = i % 2 ? "#ca6742" : cream;
+    circle(i * 40 + 20, 48, 20, paint);
+    ctx.fillStyle = paint;
+    ctx.fillRect(i * 40, 32, 40, 16);
+  }
+  for (let i = 0; i < 3; i++) {
+    const y = 162 + i * 103;
+    box(0, y, 640, 14, 0, "#6c3434");
+    box(0, y, 640, 4, 0, "#e2a455");
+    for (let x = 16; x < 640; x += 32) circle(x, y + 9, 2.5, cream);
+  }
+}
+
+function drawTarget(target) {
+  const row = rows[target.row];
+  const travel = row.origin + row.speed * elapsed + 180 * target.index;
+  const x = ((travel + 40) % 720 + 720) % 720 - 40;
+  const y = target.y;
+  target.x = x;
+  if (elapsed < target.hiddenUntil) return;
+  box(x - 5, y + 9, 10, 31, 1, "#bda27b");
+  circle(x, y + 3, 30, ink);
+  circle(x, y, 30, cream);
+  const fill = target.red ? "#df2638" : "#16ac61";
+  circle(x, y, 27, fill);
+  circle(x, y, 17, cream);
+  circle(x, y, 14, fill);
+  circle(x, y, 4, cream);
+}
+
+function triangle() {
+  ctx.beginPath();
+  ctx.moveTo(299, 188);
+  ctx.lineTo(353, 215);
+  ctx.lineTo(299, 242);
+  ctx.closePath();
+}
+
+function marquee() {
+  box(0, 32, 640, 368, 0, "#101326a8");
+  box(114, 83, 412, 252, 26, "#7c3f30");
+  box(114, 77, 412, 252, 26, "#eba34c");
+  box(121, 84, 398, 238, 20, cream);
+  for (const x of [135, 505]) {
+    for (let y = 105; y <= 305; y += 25) circle(x, y, 4, "#df8645");
+  }
+  label("Penny Pop", 320, 147, "italic bold 54px Georgia", ink);
+  box(260, 164, 120, 102, 30, ink);
+  triangle();
+  ctx.fillStyle = "white";
+  ctx.fill();
+  label("Click red targets. Let green pass.", 320, 302, "bold 19px Arial", ink);
+}
+
+canvas.addEventListener("click", event => {
+  if (event.button !== 0) return;
+  const x = event.offsetX;
+  const y = event.offsetY;
+  if (!started) {
+    triangle();
+    if (ctx.isPointInPath(x, y)) started = true;
+    return;
+  }
+  const hit = targets.find(t => elapsed >= t.hiddenUntil && Math.hypot(t.x - x, t.y - y) <= 30);
+  if (hit && hit.red) {
+    score++;
+    hit.hiddenUntil = elapsed + 1.15;
+    flashes.push({ x: hit.x, y: hit.y, at: elapsed, text: "+1" });
+  } else {
+    misses++;
+    flashes.push({ x, y, at: elapsed, text: "MISS" });
+  }
+});
+
+function draw(now) {
+  if (started) {
+    if (epoch === undefined) epoch = now;
+    elapsed = (now - epoch) / 1000;
+  }
+  backdrop();
+  targets.forEach(drawTarget);
+  if (!started) marquee();
+  else {
+    while (flashes.length && elapsed - flashes[0].at > 0.5) flashes.shift();
+    for (const burst of flashes) {
+      label(burst.text, burst.x, burst.y + 5 - 44 * (elapsed - burst.at), "bold 22px Arial", cream);
+    }
+    label("HITS   " + score + "       /       MISSES   " + misses, 320, 396, "bold 13px monospace", cream);
+  }
+  hud();
+  requestAnimationFrame(draw);
+}
+draw(0);
+</script>
