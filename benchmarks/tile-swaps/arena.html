@@ -1,0 +1,161 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Line up</title>
+<style>
+  body { margin: 0; background: #171b21; }
+  canvas { display: block; touch-action: none; }
+</style>
+<canvas width="640" height="400"></canvas>
+<script>
+"use strict";
+const canvas = document.querySelector("canvas");
+const ctx = canvas.getContext("2d");
+const {cols, rows, left, top: yOrigin, pitch, drag} = GRID_SETTINGS;
+const palette = ["#ff525e", "#37cc85", "#459dfa", "#ffce3d", "#bc70ff", "#ff832f"];
+const cellCount = cols * rows;
+const cells = Array.from({length: cellCount}, (_, i) => i);
+const adjacent = (a, b) => Math.abs(a % cols - b % cols) +
+  Math.abs(Math.floor(a / cols) - Math.floor(b / cols)) === 1;
+
+function lines(grid) {
+  const matched = new Set();
+  for (const i of cells) {
+    if (grid[i] === null) continue;
+    for (const stride of [1, cols]) {
+      if (stride === 1 && i % cols >= cols - 2) continue;
+      if (grid[i] === grid[i + stride] && grid[i] === grid[i + 2 * stride]) {
+        matched.add(i).add(i + stride).add(i + 2 * stride);
+      }
+    }
+  }
+  return matched;
+}
+
+function exchange(grid, a, b) {
+  const result = grid.slice();
+  [result[a], result[b]] = [grid[b], grid[a]];
+  return result;
+}
+
+function playable(grid) {
+  return cells.some(i => [i + 1, i + cols].some(j =>
+    j < cellCount && adjacent(i, j) && lines(exchange(grid, i, j)).size));
+}
+
+// Replace only matched pieces. Reject accidental cascades and dead refills.
+function refill(grid, holes) {
+  for (let attempt = 0; ; attempt++) {
+    // If fixed neighbours leave no live refill, deal a fresh board.
+    if (attempt === 64) holes = cells;
+    const next = grid.slice();
+    for (const i of holes) next[i] = null;
+    for (const i of holes) {
+      const candidates = palette.filter(color => {
+        next[i] = color;
+        return color !== grid[i] && !lines(next).size;
+      });
+      if (!candidates.length) {
+        next[i] = null;
+        break;
+      }
+      next[i] = candidates[Math.floor(Math.random() * candidates.length)];
+    }
+    if (!next.includes(null) && playable(next)) return next;
+  }
+}
+
+let board = refill(Array(cellCount).fill(null), cells);
+let selected = null;
+let swaps = 0;
+let errors = 0;
+let flash = null;
+
+function count(value, y) {
+  const digits = ["abcdef", "bc", "abdeg", "abcdg", "bcfg", "acdfg", "acdefg", "abc", "abcdefg", "abcdfg"];
+  const bars = [[2, 0, 18, 4], [18, 3, 4, 15], [18, 20, 4, 15], [2, 34, 18, 4],
+                [0, 20, 4, 15], [0, 3, 4, 15], [2, 17, 18, 4]];
+  [Math.floor(value / 10), value % 10].forEach((digit, place) => {
+    bars.forEach(([x, dy, w, h], index) => {
+      ctx.fillStyle = digits[digit].includes("abcdefg"[index]) ? "#f5f8fc" : "#292e35";
+      ctx.fillRect(545 + 30 * place + x, y + dy, w, h);
+    });
+  });
+}
+
+function draw() {
+  ctx.fillStyle = "#171b21";
+  ctx.fillRect(0, 0, 640, 400);
+  ctx.fillStyle = "#f4f7fb";
+  ctx.textAlign = "center";
+  ctx.font = "bold 28px sans-serif";
+  ctx.fillText("Line up", 70, 185);
+  ctx.fillStyle = "#bbc4cf";
+  ctx.font = "15px sans-serif";
+  ctx.fillText(drag ? "Drag to swap" : "Click a pair", 70, 216);
+  ctx.fillText("Swaps", 571, 120);
+  ctx.fillText("Errors", 571, 222);
+  count(swaps, 134);
+  count(errors, 236);
+  for (const i of cells) {
+    const x = left + i % cols * pitch;
+    const y = yOrigin + Math.floor(i / cols) * pitch;
+    const shrinking = flash && flash.holes.has(i);
+    const inset = shrinking ? 4 + flash.progress * (pitch / 2 - 10) : 4;
+    ctx.fillStyle = shrinking ? "#ffffff" : board[i];
+    ctx.beginPath();
+    ctx.roundRect(x + inset, y + inset, pitch - 2 * inset, pitch - 2 * inset, 8);
+    ctx.fill();
+    if (i === selected) {
+      ctx.strokeStyle = "#ffffff";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.roundRect(x + 2, y + 2, pitch - 4, pitch - 4, 10);
+      ctx.stroke();
+    }
+  }
+}
+
+function animate() {
+  flash.progress = (performance.now() - flash.start) / 150;
+  if (flash.progress >= 1) flash = null;
+  else requestAnimationFrame(animate);
+  draw();
+}
+
+function finish(target) {
+  const source = selected;
+  selected = null;
+  const next = exchange(board, source, target);
+  const holes = lines(next);
+  if (!adjacent(source, target) || !holes.size) {
+    errors++;
+    draw();
+    return;
+  }
+  board = refill(next, holes);
+  swaps++;
+  flash = {holes, start: performance.now()};
+  animate();
+}
+
+function cell(event) {
+  const x = Math.floor((event.offsetX - left) / pitch);
+  const y = Math.floor((event.offsetY - yOrigin) / pitch);
+  return x >= 0 && x < cols && y >= 0 && y < rows ? y * cols + x : null;
+}
+
+canvas.onpointerdown = event => {
+  const i = cell(event);
+  if (event.button !== 0 || i === null || flash) return;
+  if (selected !== null) finish(i);
+  else {
+    selected = i;
+    draw();
+  }
+};
+canvas.onpointerup = event => {
+  if (!drag || event.button !== 0 || selected === null) return;
+  finish(cell(event) ?? selected);
+};
+draw();
+</script>

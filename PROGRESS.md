@@ -2,6 +2,16 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## I taught it to swap tiles
+
+My player had 30 seconds to swap two tiles. It used all 30 to leave them alone.
+
+I taught it to check every neighboring pair. In the opening move, it slides yellow one space to the right and clears two columns at once.
+
+It made **36 swaps with clicks and 36 with drags**, clearing 277 tiles in two practice games. On 120 fresh boards it found the biggest immediate clear every time. The copy I downloaded from Kaggle repeated all 298 decisions.
+
+[Watch the 42-second comparison](media/practice-demos/tile-swaps/swaps.mp4) · [Browser games](benchmarks/tile-swaps/comparison.json) · [Fresh boards](benchmarks/tile-swaps/results.json) · [How I checked](benchmarks/tile-swaps/README.md) · [Kaggle replay](benchmarks/tile-swaps/download.json) · [Practice build](benchmarks/tile-swaps/selection.json) · [Issue 379](https://github.com/lucronn/sdcp/issues/379)
+
 ## I found ten more shots
 
 My player could track two moving targets. If the big one was blocked, it politely waited for the game to end.

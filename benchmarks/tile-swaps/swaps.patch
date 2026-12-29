@@ -1,0 +1,292 @@
+--- a/agent.py
++++ b/agent.py
+@@ -21,7 +21,7 @@
+ from disc_board import DiscPlayer, disc_side
+ from line_board import LineBoard, line_role, line_rules, multiple_rounds
+ from flood_puzzle import FloodPuzzle, flood_rule
+-from group_puzzle import GroupPuzzle, group_removal_rule
++from group_puzzle import GroupPuzzle, LineSwap, group_removal_rule, swap_gesture
+ from tile_toggle import TogglePuzzle, toggle_goal
+ from grid_routes import corridor_prefix, first_contacts, grid_routes
+ from mask_windows import footprint_route, footprint_rows, native_supported_pixels, shield_centers, supported_pixels, trace_components
+@@ -8315,6 +8315,10 @@
+     def configure(self, controls, goal):
+         self.brief = controls, goal
+         self.board_start = None
++        gesture = swap_gesture(controls, goal)
++        self.swaps = LineSwap(gesture) if gesture else None
++        if self.swaps is not None:
++            return
+         side = disc_side(controls, goal)
+         self.discs = DiscPlayer(side) if side else None
+         if self.discs:
+@@ -8578,6 +8582,8 @@
+             if response is not None:
+                 return response
+             self.board_start = None
++        if self.swaps is not None:
++            return self.swaps.decide(obs, component_boxes)
+         if self.discs:
+             return self.discs.decide(obs, game_thumbnail)
+         if self.shade is not None:
+--- a/group_puzzle.py
++++ b/group_puzzle.py
+@@ -1,8 +1,13 @@
+-"""Confirm highlighted groups and their visible gravity transitions."""
++"""Read colored grids and confirm selections, removals and adjacent exchanges."""
+ 
+ from collections import deque
++from io import BytesIO
++from math import ceil, dist
+ import re
+ 
++from PIL import Image, ImageChops
++
++from action_receipt import applied
+ from flood_puzzle import axis_counts, centers, field_boxes, near, read_field
+ from grid_routes import color_components, settle_columns
+ from clear_search import clear_plan
+@@ -125,3 +130,243 @@
+         self.sent_click = True
+         return 'click', dict(x=round(xs[target%width]*viewport[0]/image.width),
+                              y=round(ys[target//width]*viewport[1]/image.height))
++
++
++def swap_gesture(controls, goal):
++    """Accept only a documented exchange that scores straight color matches."""
++    controls = controls.casefold()
++    goal = goal.casefold()
++    rules = controls + " " + goal
++    if not re.search(r"\b(?:swap(?:ping)?|exchang(?:e|ing)|switch(?:ing)?|trade|interchange|transpose)\b", rules):
++        return None
++    if re.search(r"\b(?:diagonal\w*|exactly|avoid|never|not|unless|instead|except|"
++                 r"non[- ]?adjacent|forbidden|different colou?rs?|wildcards?|keyboard|"
++                 r"right[- ]?(?:mouse|click|button)|middle|secondary|double|arrow\w*|keys?)\b|n't\b", rules):
++        return None
++    if not re.search(r"\b(?:adjacent|neighbou?rs?|neighbou?ring|next to|side.by.side|touching|"
++                     r"share (?:an? )?(?:edge|side))\b", rules):
++        return None
++    if not (re.search(r"\b(?:3|three)\b", rules)
++            and re.search(r"\b(?:colou?rs?|colou?red|hues?|shades?)\b", rules)
++            and re.search(r"\b(?:one|same|matching|match|identical|like|single|uniform|share\w*|equal)\b", goal)
++            and re.search(r"\b(?:lines?|rows?|columns?|horizontal\w*|vertical\w*|runs?)\b", rules)):
++        return None
++    if re.search(r"\b(?:rows?|columns?|horizontally|vertically) only\b|"
++                 r"\b(?:at least|minimum of) (?:4|5|four|five)\b|"
++                 r"\bonly (?:in )?(?:rows?|columns?|horizontal\w*|vertical\w*)\b", rules):
++        return None
++    drag = re.search(r"\bdrag\w*\b", controls)
++    click = re.search(r"\b(?:click\w*|tap\w*)\b", controls)
++    if bool(drag) == bool(click):
++        return None
++    return "drag" if drag else "click"
++
++
++def line_cells(board, width, index):
++    """Return the union of the two runs through one cell, counting a cross once."""
++    cleared = set()
++    column = index % width
++    row = index - column
++    for step, low, high in ((1, row, row + width), (width, column, len(board))):
++        start = stop = index
++        while start - step >= low and board[start - step] == board[index]:
++            start -= step
++        while stop + step < high and board[stop + step] == board[index]:
++            stop += step
++        if stop - start >= 2 * step:
++            cleared.update(range(start, stop + 1, step))
++    return cleared
++
++
++def best_exchange(board, width):
++    # A line already on screen may be in the middle of clearing.
++    if any(line_cells(board, width, i) for i in range(len(board))):
++        return None
++    trial = bytearray(board)
++    best = None
++    score = 0
++    for i in range(len(board)):
++        for j in (i + 1, i + width):
++            if j >= len(board) or (j == i + 1 and j % width == 0) or board[i] == board[j]:
++                continue
++            trial[i], trial[j] = board[j], board[i]
++            cleared = line_cells(trial, width, i) | line_cells(trial, width, j)
++            trial[i], trial[j] = board[i], board[j]
++            if len(cleared) > score:
++                score = len(cleared)
++                best = i, j
++    return best
++
++
++def repeated_centers(coords):
++    """Group JPEG edge jitter, then require a single regularly spaced axis."""
++    groups = []
++    for point in sorted(coords):
++        if not groups or point - groups[-1][0] > 4:
++            groups.append([])
++        groups[-1].append(point)
++    axis = [round(sum(group) / len(group)) for group in groups if len(group) >= 4]
++    if not 4 <= len(axis) <= 16:
++        return None
++    pitch = (axis[-1] - axis[0]) / (len(axis) - 1)
++    if pitch < 14 or any(abs(x - axis[0] - i * pitch) > 2 for i, x in enumerate(axis)):
++        return None
++    return axis, pitch
++
++
++def swap_grid(image, components):
++    """Locate tile centers without including the surrounding score and buttons."""
++    red, green, blue = image.split()
++    high = ImageChops.lighter(ImageChops.lighter(red, green), blue)
++    low = ImageChops.darker(ImageChops.darker(red, green), blue)
++    chroma = ImageChops.subtract(high, low).point([255 * (v >= 64) for v in range(256)])
++    mask = ImageChops.darker(chroma, high.point([255 * (v >= 115) for v in range(256)]))
++    pieces = []
++    for left, top, right, bottom in components(mask):
++        w, h = right - left, bottom - top
++        if min(w, h) >= 10 and .8 <= w / h <= 1.25:
++            pieces.append(((left + right - 1) / 2, (top + bottom - 1) / 2, (w + h) / 2))
++    if not 16 <= len(pieces) <= 384:
++        return None
++    columns = repeated_centers(x for x, y, size in pieces)
++    rows = repeated_centers(y for x, y, size in pieces)
++    if not columns or not rows:
++        return None
++    xs, dx = columns
++    ys, dy = rows
++    if abs(dx - dy) > max(2, .06 * dx):
++        return None
++    # A hole or two competing grids cannot stand in for a filled board.
++    occupied = set()
++    for x, y, size in pieces:
++        col, row = round((x - xs[0]) / dx), round((y - ys[0]) / dy)
++        if (0 <= col < len(xs) and 0 <= row < len(ys) and .45 * dx < size < 1.04 * dx
++                and abs(x - xs[col]) <= 3 and abs(y - ys[row]) <= 3):
++            occupied.add((col, row))
++    if len(occupied) != len(xs) * len(ys):
++        return None
++    points = [(x, y) for y in ys for x in xs]
++    pigments = []
++    board = bytearray()
++    sample = max(2, round(dx * .12))
++    pixels = image.load()
++    for x, y in points:
++        rgb = pixels[x, y]
++        if max(rgb) - min(rgb) < 48 or not all(
++            near(rgb, pixels[x + a, y + b], 38)
++            for a, b in ((sample, 0), (-sample, 0), (0, sample), (0, -sample))
++        ):
++            return None
++        matches = [i for i, color in enumerate(pigments) if near(rgb, color, 32)]
++        if not matches:
++            if len(pigments) >= 10 or any(near(rgb, color, 44) for color in pigments):
++                return None
++            matches.append(len(pigments))
++            pigments.append(rgb)
++        if len(matches) != 1:
++            return None
++        board.append(matches[0])
++    if len(pigments) < 3:
++        return None
++    return len(xs), round(dx), points, bytes(board)
++
++
++def exchange_picture(jpeg, size):
++    with Image.open(BytesIO(jpeg)) as source:
++        if source.size == size:
++            return source.convert("RGB")
++    return None
++
++
++def cell_patch(image, point, pitch):
++    x, y = point
++    radius = pitch // 2
++    return image.crop((x - radius, y - radius, x + radius + 1, y + radius + 1)).convert("L")
++
++
++def selected_cell(before, after):
++    """Look for new border ink around the intended tile, allowing a rounded outline."""
++    changes = ImageChops.difference(before, after).point([255 * (v >= 55) for v in range(256)])
++    side = changes.width
++    band = max(2, side // 5)
++    edges = ((0, 0, side, band), (0, side-band, side, side),
++             (0, 0, band, side), (side-band, 0, side, side))
++    return sum(changes.crop(box).histogram()[255] >= side // 2 for box in edges) >= 3
++
++
++class LineSwap:
++    """One outstanding gesture per board, with a visible selection between clicks."""
++
++    def __init__(self, gesture):
++        self.gesture = gesture
++        self.before = None
++        self.selection = None
++        self.pending = None
++
++    def decide(self, obs, components):
++        idle = "skip", {}
++        size = obs.info.get("width"), obs.info.get("height")
++        fps, grid = obs.info.get("fps"), obs.info.get("grid_frames")
++        if not all(type(v) is int and v > 0 for v in (*size, fps, grid)):
++            return idle
++        frame = obs.frame if obs.frame is not None else round(obs.elapsed_s * fps)
++        if self.pending is not None:
++            if not applied(obs.last_action or {}, self.gesture, self.pending, frame):
++                return idle
++            self.pending = None
++        if (obs.held.get("buttons") or obs.held.get("keys") or obs.program_left_s > 0
++                or any(step.get("buttons") or step.get("keys") for step in obs.program)):
++            return idle
++        if not obs.image or len(obs.frames) < 2 or obs.frames[-1][1] != obs.image:
++            return idle
++        prev, latest = obs.frames[-2:]
++        if round(latest[0] * fps) != frame or round(prev[0] * fps) != frame - 1:
++            return idle
++        try:
++            image = exchange_picture(obs.image, size)
++            if image is None:
++                return idle
++            layout = swap_grid(image, components)
++            if layout is None:
++                return idle
++            width, pitch, points, board = layout
++            if prev[1] != obs.image:
++                prior = exchange_picture(prev[1], size)
++                if prior is None:
++                    return idle
++                x, y = points[0]
++                u, v = points[-1]
++                region = x - pitch//2, y - pitch//2, u + pitch//2, v + pitch//2
++                delta = ImageChops.difference(prior.crop(region), image.crop(region))
++                if any(high > 40 for low, high in delta.getextrema()):
++                    return idle
++        except (OSError, ValueError, Image.DecompressionBombError):
++            return idle
++
++        if self.selection is not None:
++            first, second, start, end, patch = self.selection
++            if (board != self.before or dist(points[first], start) > 2 or dist(points[second], end) > 2
++                    or not selected_cell(patch, cell_patch(image, start, pitch))):
++                return idle
++            self.selection = None
++            self.pending = frame
++            x, y = end
++            return "click", dict(x=x, y=y)
++        if self.before == board or obs.info.get("remaining_s", float("inf")) < 6 * grid / fps:
++            return idle
++        swap = best_exchange(board, width)
++        if swap is None:
++            return idle
++        first, second = swap
++        start, end = points[first], points[second]
++        x, y = start
++        if self.gesture == "drag":
++            if ceil(dist(start, end) / 20) + 2 > obs.info.get("max_steps", 200):
++                return idle
++            result = "drag", dict(x=x, y=y, x2=end[0], y2=end[1])
++        else:
++            self.selection = first, second, start, end, cell_patch(image, start, pitch)
++            result = "click", dict(x=x, y=y)
++        self.before = board
++        self.pending = frame
++        return result
