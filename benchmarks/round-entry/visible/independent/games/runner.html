@@ -1,0 +1,167 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Salt Sprint</title>
+<style>
+body { margin: 0 }
+canvas { display: block }
+</style>
+<canvas width="640" height="400"></canvas>
+<script>
+"use strict";
+const ctx = document.querySelector("canvas").getContext("2d");
+const ink = "#222343";
+const cream = "#fff7db";
+const floor = 308;
+const player = 108;
+const speed = 175;
+const jumpTime = 1.12;
+const gaps = [394, 361, 444, 376, 421];
+let running = false;
+let pressed = false;
+let elapsed = 0;
+let distance = 0;
+let jumped = -10;
+let lastFrame;
+let rock = 430;
+let rockIndex = 0;
+let hit = false;
+let points = 0;
+let feedback = "";
+let feedbackAt = -10;
+
+function rect(x, y, width, height, color) {
+  ctx.fillStyle = color;
+  ctx.fillRect(x, y, width, height);
+}
+function disc(x, y, radius, color) {
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.arc(x, y, radius, 0, Math.PI * 2);
+  ctx.fill();
+}
+function shape(color, vertices) {
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  for (const [x, y] of vertices) ctx.lineTo(x, y);
+  ctx.closePath();
+  ctx.fill();
+}
+function label(value, x, y, size, color) {
+  ctx.fillStyle = color;
+  ctx.font = "900 " + size + "px sans-serif";
+  ctx.fillText(value, x, y);
+}
+function meters() {
+  rect(0, 0, 640, 32, ink);
+  rect(16, 8, 16, 16, running ? "#fafafa" : "#454545");
+  for (let i = 0; i < 8; i++) {
+    rect(200 + i * 32, 8, 16, 16, i < points ? "#fafafa" : "#454545");
+  }
+}
+
+const sky = ctx.createLinearGradient(0, 32, 0, 270);
+sky.addColorStop(0, "#fa876c");
+sky.addColorStop(1, "#ffd48d");
+function desert() {
+  rect(0, 32, 640, 368, sky);
+  disc(509, 154, 74, "#ffedac");
+  for (let i = 0; i < 5; i++) rect(433, 169 + i * 13, 152, i + 1, "#ffbd83");
+  shape("#e38371", [[0, 238], [83, 221], [107, 181], [164, 181],
+    [178, 209], [229, 219], [279, 244], [350, 216], [372, 150],
+    [400, 150], [413, 205], [451, 210], [464, 233], [640, 205], [640, 282], [0, 282]]);
+  shape("#b06069", [[0, 217], [53, 239], [270, 255], [332, 235], [390, 229],
+    [467, 242], [529, 222], [559, 172], [609, 172], [622, 200], [640, 205],
+    [640, 270], [0, 270]]);
+  rect(0, 259, 640, 49, "#ffd89f");
+  rect(0, 263, 640, 6, "#ffe8ae");
+  rect(0, floor, 640, 92, cream);
+  rect(0, floor, 640, 4, ink);
+  for (let i = 0; i < 23; i++) {
+    const x = (i * 191 + 710 - (elapsed * speed) % 710) % 710 - 68;
+    rect(x, floor + 12 + (i * 21) % 64, 12 + i % 6 * 8, 4, "#f2c5a6");
+  }
+}
+
+function runner(height) {
+  const stride = height > 0 ? 8 : Math.sin(elapsed * 19) * 9;
+  const coat = hit ? "#ee553a" : "#166f75";
+  ctx.save();
+  ctx.translate(player, floor - height);
+  shape(ink, [[-10,-17],[9,-17],[stride+4,-5],[stride+8,0],[stride-4,0],[-2,-10],
+              [-stride+4,0],[-stride-9,0],[-stride-6,-5]]);
+  shape(coat, [[-10,-27],[8,-27],[12,-10],[-15,-10]]);
+  shape("#f34e34", [[0,-28],[-21,-31],[-37,-28],[-31,-24],[-18,-26],[0,-21]]);
+  disc(1, -36, 15, ink);
+  disc(2, -36, 12, cream);
+  rect(-1, -41, 16, 10, ink);
+  rect(8, -39, 3, 4, "#99eee1");
+  ctx.restore();
+}
+function obstacle() {
+  ctx.save();
+  ctx.translate(rock, floor);
+  shape(ink, [[-19,0],[-12,-27],[3,-37],[15,-29],[20,0]]);
+  shape("#575171", [[-12,-27],[3,-37],[15,-29],[2,-23]]);
+  shape("#3d3659", [[2,-23],[15,-29],[20,0],[8,0]]);
+  ctx.restore();
+}
+
+document.addEventListener("keydown", event => {
+  if (event.code !== "Space" && event.key !== " ") return;
+  event.preventDefault();
+  if (pressed || event.repeat) return;
+  pressed = true;
+  if (!running) running = true;
+  else if (elapsed - jumped >= jumpTime) jumped = elapsed;
+});
+document.addEventListener("keyup", event => {
+  if (event.code === "Space" || event.key === " ") pressed = false;
+});
+
+function update(dt) {
+  elapsed += dt;
+  distance += dt * 10;
+  rock -= speed * dt;
+  const t = (elapsed - jumped) / jumpTime;
+  const height = Math.max(0, 416 * t * (1 - t));
+  if (!hit && Math.abs(rock - player) < 29 && height < 37) {
+    hit = true;
+    distance = Math.max(0, distance - 5);
+    feedback = "−5 m";
+    feedbackAt = elapsed;
+  }
+  if (rock < player - 29) {
+    if (!hit && !pressed && height > 0) {
+      points++;
+      feedback = "+1";
+      feedbackAt = elapsed;
+    }
+    rock += gaps[rockIndex++ % gaps.length];
+    hit = false;
+  }
+  return height;
+}
+function frame(now) {
+  const dt = Math.min(0.08, (now - (lastFrame ?? now)) / 1000);
+  lastFrame = now;
+  const height = running ? update(dt) : 0;
+  desert();
+  runner(height);
+  obstacle();
+  if (running) {
+    label(Math.floor(distance) + " m", 30, 87, 36, ink);
+    label("Rocks cleared   " + points, 32, 116, 17, ink);
+    const age = elapsed - feedbackAt;
+    if (age < 0.8) label(feedback, 95, 154 - 30 * age, 24, ink);
+  } else {
+    label("SALT SPRINT", 29, 101, 48, ink);
+    rect(32, 122, 118, 46, ink);
+    label("Space", 51, 153, 25, cream);
+    label("to start", 164, 153, 23, ink);
+    label("Tap again to jump over rocks", 32, 366, 20, ink);
+  }
+  meters();
+  requestAnimationFrame(frame);
+}
+frame(0);
+</script>

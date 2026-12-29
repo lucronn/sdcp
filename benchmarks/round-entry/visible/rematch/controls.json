@@ -1,0 +1,622 @@
+{
+  "cases": {
+    "runner": {
+      "game": "runner",
+      "date": "2026-12-29",
+      "salt": "round-entry-20261229",
+      "seed": 495410105,
+      "seconds": 30,
+      "viewport": [
+        640,
+        400
+      ],
+      "registry": {
+        "title": "Dune Courier",
+        "description": "Help the desert fox run as far as possible. Clear the crates for points. If you bump into one, keep going.",
+        "controls": "Press Space to start running. The fox runs automatically. Tap Space again to jump over each crate.",
+        "genre": "runner",
+        "entry": "runner/index.html",
+        "published": false
+      },
+      "unit": "One crate cleared by jumping over it without contact",
+      "html": "451c6f9ed6c303fac66bc1409769374366cb39feeaa3c8bec1fb18a706c70017",
+      "manifest": "9acebe967837aca01ec1743b1970a28e037092bde38a27fc9621478d783e1c26",
+      "proof": [
+        [
+          4,
+          "press_key",
+          {
+            "key": "Space",
+            "hold_ms": 100
+          }
+        ],
+        [
+          32,
+          "press_key",
+          {
+            "key": "Space",
+            "hold_ms": 100
+          }
+        ]
+      ],
+      "proof_agent": "dfad545091cba8f5a75ed9575d8724bdaa44bbd18767220c44b9a72f797f4951",
+      "proof_book": "76d0ea470d2df4367bab8c93cf1c3bcf777f336f8853f131181f4973ecb66653",
+      "order": [
+        "ranked",
+        "reference",
+        "trial"
+      ]
+    },
+    "drag": {
+      "game": "drag",
+      "date": "2026-12-29",
+      "salt": "round-entry-20261229",
+      "seed": 364401480,
+      "seconds": 30,
+      "viewport": [
+        640,
+        400
+      ],
+      "registry": {
+        "title": "Berry Post",
+        "description": "Press Space to open the post office. Deliver as many red balls to the blue square as you can.",
+        "controls": "Hold the left mouse button on the red ball and drag it to the blue square. Release when the center of the ball is inside.",
+        "genre": "drag",
+        "entry": "drag/index.html",
+        "published": false
+      },
+      "unit": "One red ball picked up and released with its center inside the blue square",
+      "html": "2f9eb90174b7cdb72945d8a399ce92fbc26ce09f871553845446a93863a6fc0e",
+      "manifest": "1c487f27594f9b297348fe8afaad1f772520a753dcea67ee25455f2eb33077ce",
+      "proof": [
+        [
+          4,
+          "press_key",
+          {
+            "key": "Space",
+            "hold_ms": 100
+          }
+        ],
+        [
+          16,
+          "drag",
+          {
+            "x": 160,
+            "y": 226,
+            "x2": 458,
+            "y2": 184
+          }
+        ]
+      ],
+      "proof_agent": "07c43d95ef6591790f1fa6bec108743ae4f203f8bc4e07d2e85f589d39e5cc50",
+      "proof_book": "070e5ce6beb020567219289f7c8f9664db9f28e7bd9f3f14ae522b29e8f9488e",
+      "order": [
+        "ranked",
+        "trial",
+        "reference"
+      ]
+    },
+    "aim": {
+      "game": "aim",
+      "date": "2026-12-29",
+      "salt": "round-entry-20261229",
+      "seed": 3412014150,
+      "seconds": 30,
+      "viewport": [
+        640,
+        400
+      ],
+      "registry": {
+        "title": "Penny Pop",
+        "description": "Score a point for each moving red target you hit. Green targets count as misses.",
+        "controls": "Click the white play triangle pointing right to begin. Then left-click the red targets and avoid the green ones.",
+        "genre": "aim",
+        "entry": "aim/index.html",
+        "published": false
+      },
+      "unit": "One point per red target hit, capped at eight.",
+      "html": "7f3f9ced37e0930f9746f3f4556cad8debe16bf557138a9a68f11a765bfaff08",
+      "manifest": "748e94b3c28629c1181555181c9ab75c480258965152a1ce4472fb80912360b8",
+      "proof": [
+        [
+          4,
+          "click",
+          {
+            "x": 316,
+            "y": 215
+          }
+        ],
+        [
+          12,
+          "click",
+          {
+            "x": 181,
+            "y": 122
+          }
+        ]
+      ],
+      "proof_agent": "7cdfe28cfe13aeb31f8a225c1bc7e7e502414ad4fac63587e7a6f768bd9bd249",
+      "proof_book": "8955e0545448cbeb11562451340ba6a9dee2c86bf75be3ca3f1e8b7c080ab5e5",
+      "order": [
+        "reference",
+        "ranked",
+        "trial"
+      ]
+    },
+    "columns": {
+      "game": "columns",
+      "date": "2026-12-29",
+      "salt": "round-entry-20261229",
+      "seed": 3757472484,
+      "seconds": 30,
+      "viewport": [
+        640,
+        400
+      ],
+      "registry": {
+        "title": "Tide Four",
+        "description": "Beat the computer by getting four discs in a line across, down or diagonally. You play first on a seven by six board. The next match starts automatically.",
+        "controls": "Keep the defaults and press Enter to begin. Click a column to drop your coral disc into its lowest empty space.",
+        "genre": "columns",
+        "entry": "columns/index.html",
+        "published": false
+      },
+      "unit": "One point per settled human disc across matches, capped at eight. Computer discs earn nothing.",
+      "html": "6c4eaee916c06eb5db2c33ea8aced02a356a5e80ef1347a6e2b81ae319bdc487",
+      "manifest": "457d624ebed0e996226da04416cb342b9a6efcddd045941206f18b9121758f40",
+      "proof": [
+        [
+          4,
+          "press_key",
+          {
+            "key": "Enter",
+            "hold_ms": 100
+          }
+        ],
+        [
+          12,
+          "click",
+          {
+            "x": 423,
+            "y": 214
+          }
+        ]
+      ],
+      "proof_agent": "08fd2ee385ae0d157c1b39ab23da41266cafdb045252d72f59f6399b35847ed4",
+      "proof_book": "4113c97599e644e6524fa842688fe4f5341381d352b78a1ab4569b9da49978c8",
+      "order": [
+        "reference",
+        "trial",
+        "ranked"
+      ]
+    },
+    "discs": {
+      "game": "discs",
+      "date": "2026-12-29",
+      "salt": "round-entry-20261229",
+      "seed": 2680872062,
+      "seconds": 30,
+      "viewport": [
+        640,
+        400
+      ],
+      "registry": {
+        "title": "Tide & Ink",
+        "description": "Press Space to start. You play black and move first on an 8 by 8 board against the computer. Finish with more discs than White.",
+        "controls": "Click an empty square to place a black disc. Trap a line of white discs between two black ones to flip them, including diagonally. Rings show legal moves. A side with no move passes automatically.",
+        "genre": "disc reversal",
+        "entry": "discs/index.html",
+        "published": false
+      },
+      "unit": "One point per legal black move that flips at least one white disc.",
+      "html": "9075e7e4a3291ebfe6d767ddbe16000fc6276f5884b897ca80ca27281e6c0239",
+      "manifest": "1b5b73be9f30dc9f936ad617f2b2a8c39e9942098f6a192068915ae123ea3884",
+      "proof": [
+        [
+          4,
+          "press_key",
+          {
+            "key": "Space",
+            "hold_ms": 100
+          }
+        ],
+        [
+          16,
+          "click",
+          {
+            "x": 427,
+            "y": 153
+          }
+        ]
+      ],
+      "proof_agent": "a2f462428d03be1612cbbea36ac95ec73a7fcda2dbce26930b45411040b3cdd1",
+      "proof_book": "82f43d964406b971fbe0a8b7e4de87626ee8f7d5e157ca45efbabae15b6f27d5",
+      "order": [
+        "trial",
+        "ranked",
+        "reference"
+      ]
+    },
+    "field": {
+      "game": "field",
+      "date": "2026-12-29",
+      "salt": "round-entry-20261229",
+      "seed": 4192913876,
+      "seconds": 30,
+      "viewport": [
+        640,
+        400
+      ],
+      "registry": {
+        "title": "Amber Quarry",
+        "description": "Uncover every safe square in the quarry. A number counts mines in the eight surrounding squares, diagonals included. Hitting a mine ends that field and a fresh one follows.",
+        "controls": "Tap Enter to start. Left-click a covered square to reveal it. Your first pick is safe. Empty patches open together.",
+        "genre": "minefield",
+        "entry": "field/index.html",
+        "published": false
+      },
+      "unit": "One point for each click that safely reveals a covered square, including when it opens a whole patch.",
+      "html": "5075c31b51b49b893d310c9d9c0b32474b9a640fb4204684a827f1675ab25c31",
+      "manifest": "21554e27f1b6a17f4ba65007c2065b6a4d0c74626f5b9dca31ac08150769211e",
+      "proof": [
+        [
+          4,
+          "press_key",
+          {
+            "key": "Enter",
+            "hold_ms": 100
+          }
+        ],
+        [
+          16,
+          "click",
+          {
+            "x": 186,
+            "y": 216
+          }
+        ]
+      ],
+      "proof_agent": "930b55405a17cd597e66da4886bb4e94cf1d2c2d74033fe3d105fc4e897373c5",
+      "proof_book": "d7e0a2a2a40576514ed24bd767a7dfc49571f261d386e4795686e38292e5a4bd",
+      "order": [
+        "trial",
+        "reference",
+        "ranked"
+      ]
+    }
+  },
+  "verified": [
+    "runner",
+    "drag",
+    "aim",
+    "columns",
+    "discs",
+    "field"
+  ],
+  "observations": {
+    "runner": {
+      "notebook": "76d0ea470d2df4367bab8c93cf1c3bcf777f336f8853f131181f4973ecb66653",
+      "agent": "dfad545091cba8f5a75ed9575d8724bdaa44bbd18767220c44b9a72f797f4951",
+      "seed": 495410105,
+      "steps": 29,
+      "receipts": 28,
+      "pictures": 116,
+      "distinct": 109,
+      "calls": {
+        "press_key": 2,
+        "skip": 27
+      },
+      "active": 2,
+      "unit": "One crate cleared by jumping over it without contact",
+      "first_action": 4,
+      "launch_request": 4,
+      "launch_receipt": 8,
+      "release_frame": 12,
+      "entry_frame": 9,
+      "entry_s": 0.45,
+      "first_point_frame": 53,
+      "first_point_s": 2.65,
+      "score": 1,
+      "events": [
+        {
+          "frame": 53,
+          "score": 1,
+          "request": 32,
+          "receipt": 36,
+          "effect": 36,
+          "tool": "press_key",
+          "params": {
+            "key": "Space",
+            "hold_ms": 100
+          }
+        }
+      ],
+      "browser": "148.0.7778.96",
+      "ordered_requests": "01557337b26cc950ed147f42233f0bceff4dc8ba2918bf6e74f8263a99b4ede4",
+      "relay_ms": {
+        "median": 1.286,
+        "p95": 2.328,
+        "maximum": 2.44
+      },
+      "evidence": {
+        "practice.json": "fb5a54245295ad78e2f2d0bddb1765788ee26dfcf97d14a0de5d1a5b18578858",
+        "gga_run_details.json": "7649840b7aa9dc217b6c831e20403eae8db1ba76b84dd5c8a176297560539d81",
+        "submission.parquet": "eaa5fab177493093cf597085160cdc0cc02ec272aabc8ff54e93c0a63e301a48",
+        "turns.jsonl": "b52e40bacd5d5cfb9f7f8f0734a098b9fc2970d1f8629f00d50687aed753a35c",
+        "pictures.json": "c01018af5c1da3aeb102901a0ccef18e2d32dc301eee5ca900aca048284b4137",
+        "camera-requests.jsonl": "40f94bd2ba74482896fd8c10f5594d030099f871e49ba599b5ee76889ad76269"
+      }
+    },
+    "drag": {
+      "notebook": "070e5ce6beb020567219289f7c8f9664db9f28e7bd9f3f14ae522b29e8f9488e",
+      "agent": "07c43d95ef6591790f1fa6bec108743ae4f203f8bc4e07d2e85f589d39e5cc50",
+      "seed": 364401480,
+      "steps": 29,
+      "receipts": 28,
+      "pictures": 116,
+      "distinct": 30,
+      "calls": {
+        "press_key": 1,
+        "skip": 27,
+        "drag": 1
+      },
+      "active": 2,
+      "unit": "One red ball picked up and released with its center inside the blue square",
+      "first_action": 4,
+      "launch_request": 4,
+      "launch_receipt": 8,
+      "release_frame": 12,
+      "entry_frame": 9,
+      "entry_s": 0.45,
+      "first_point_frame": 39,
+      "first_point_s": 1.95,
+      "score": 1,
+      "events": [
+        {
+          "frame": 39,
+          "score": 1,
+          "request": 16,
+          "receipt": 20,
+          "effect": 38,
+          "tool": "drag",
+          "params": {
+            "y": 226,
+            "x": 160,
+            "x2": 458,
+            "y2": 184
+          }
+        }
+      ],
+      "browser": "148.0.7778.96",
+      "ordered_requests": "15ce8880bf063b6a360fa5bd76b3527421d0b2b822fbfbe8b5d12826c4cbca8e",
+      "relay_ms": {
+        "median": 1.33,
+        "p95": 2.167,
+        "maximum": 2.213
+      },
+      "evidence": {
+        "practice.json": "56246b3a901571457ec0a1551d3ec6ba63d6c9b3a95dca1ffd4b3f76b9bb011f",
+        "gga_run_details.json": "bfac0f258eb7960c01ef8e982e5b7a569ec2152db0ec8497b81474f464ef310a",
+        "submission.parquet": "cd6d067bc8d421a2cfe41e2744a189bdebab0ea3fc3c0d73295b1bb1d9df63e2",
+        "turns.jsonl": "48a24fd47b8517926d4907b8c59926fddd22345976037cc5c53ba9b7592cc12c",
+        "pictures.json": "88d26ccfff9b4f7fd1840fe1b08e8e000323c8730431ef7b73b8f2b391e37173",
+        "camera-requests.jsonl": "d701116d8d89b5cf2bb6114ef051f92dab2dd2e56f7ecb959c3a6b6b0ae2cc3a"
+      }
+    },
+    "aim": {
+      "notebook": "8955e0545448cbeb11562451340ba6a9dee2c86bf75be3ca3f1e8b7c080ab5e5",
+      "agent": "7cdfe28cfe13aeb31f8a225c1bc7e7e502414ad4fac63587e7a6f768bd9bd249",
+      "seed": 3412014150,
+      "steps": 29,
+      "receipts": 28,
+      "pictures": 116,
+      "distinct": 107,
+      "calls": {
+        "click": 2,
+        "skip": 27
+      },
+      "active": 2,
+      "unit": "One point per red target hit, capped at eight.",
+      "first_action": 4,
+      "launch_request": 4,
+      "launch_receipt": 8,
+      "release_frame": 12,
+      "entry_frame": 11,
+      "entry_s": 0.55,
+      "first_point_frame": 19,
+      "first_point_s": 0.95,
+      "score": 1,
+      "events": [
+        {
+          "frame": 19,
+          "score": 1,
+          "request": 12,
+          "receipt": 16,
+          "effect": 16,
+          "tool": "click",
+          "params": {
+            "y": 122,
+            "x": 181
+          }
+        }
+      ],
+      "browser": "148.0.7778.96",
+      "ordered_requests": "479181f8a992fd32a845c24f3a9faddca5cc9eca7df00bd0d872f0a33811b524",
+      "relay_ms": {
+        "median": 1.394,
+        "p95": 2.281,
+        "maximum": 3.95
+      },
+      "evidence": {
+        "practice.json": "a0bd572652369222fb9ddf10d4b0a93a1b3adff97a358822c3afeed150af5f76",
+        "gga_run_details.json": "e8d3740bb8dafb333b313967b5d222fe7b046f106b815a4f6bdc732161ed5df0",
+        "submission.parquet": "45eddc704fa8368e28b3e84b6f0860401aa403f3d0db1d0a3a7efd9e17dbb119",
+        "turns.jsonl": "f911410c5f55aa4434adf9d788977e90779ecb56ac7f47fec5f82e360844d086",
+        "pictures.json": "fc42226cd9831fa72f377bbed0a35f07086bbe9192a20743124eeca1bae30323",
+        "camera-requests.jsonl": "fe00b706cf358cafa9c7056cb15ef523d461d6fce2f3f799114e3f26ee331605"
+      }
+    },
+    "columns": {
+      "notebook": "4113c97599e644e6524fa842688fe4f5341381d352b78a1ab4569b9da49978c8",
+      "agent": "08fd2ee385ae0d157c1b39ab23da41266cafdb045252d72f59f6399b35847ed4",
+      "seed": 3757472484,
+      "steps": 29,
+      "receipts": 28,
+      "pictures": 116,
+      "distinct": 16,
+      "calls": {
+        "press_key": 1,
+        "skip": 27,
+        "click": 1
+      },
+      "active": 2,
+      "unit": "One point per settled human disc across matches, capped at eight. Computer discs earn nothing.",
+      "first_action": 4,
+      "launch_request": 4,
+      "launch_receipt": 8,
+      "release_frame": 12,
+      "entry_frame": 9,
+      "entry_s": 0.45,
+      "first_point_frame": 25,
+      "first_point_s": 1.25,
+      "score": 1,
+      "events": [
+        {
+          "frame": 25,
+          "score": 1,
+          "request": 12,
+          "receipt": 16,
+          "effect": 16,
+          "tool": "click",
+          "params": {
+            "y": 214,
+            "x": 423
+          }
+        }
+      ],
+      "browser": "148.0.7778.96",
+      "ordered_requests": "3b7f11c5a4420c1bc0ef35797ac8d94f5f32cdcfd7543481186fb2c5e7ebe250",
+      "relay_ms": {
+        "median": 1.481,
+        "p95": 2.368,
+        "maximum": 3.816
+      },
+      "evidence": {
+        "practice.json": "0b11bf443deb28dedb350b936d749eb024c80d07db29f267e9f8ed741dcab16c",
+        "gga_run_details.json": "0ec33bca64253009749a70bc4508205b18ee1a65f920c7ceabb19ece5741f7b5",
+        "submission.parquet": "2657ee3510d1f2c203c3413e11b894d7bb393142fcb46d0d376cdd85f9ca1dc6",
+        "turns.jsonl": "f29fdc174ce7283ebbc0956abeb2030480bf6389763d6741d31f8a64600d188f",
+        "pictures.json": "4c6226a47f48bd5fb84df70686bbd5df00cd6c67fd9c0f930ec5edd4011b2362",
+        "camera-requests.jsonl": "52bf82b0cb9659fa240344263734f03915b501eebf9596b941573518066f43d5"
+      }
+    },
+    "discs": {
+      "notebook": "82f43d964406b971fbe0a8b7e4de87626ee8f7d5e157ca45efbabae15b6f27d5",
+      "agent": "a2f462428d03be1612cbbea36ac95ec73a7fcda2dbce26930b45411040b3cdd1",
+      "seed": 2680872062,
+      "steps": 29,
+      "receipts": 28,
+      "pictures": 116,
+      "distinct": 4,
+      "calls": {
+        "press_key": 1,
+        "skip": 27,
+        "click": 1
+      },
+      "active": 2,
+      "unit": "One point per legal black move that flips at least one white disc.",
+      "first_action": 4,
+      "launch_request": 4,
+      "launch_receipt": 8,
+      "release_frame": 12,
+      "entry_frame": 9,
+      "entry_s": 0.45,
+      "first_point_frame": 23,
+      "first_point_s": 1.15,
+      "score": 1,
+      "events": [
+        {
+          "frame": 23,
+          "score": 1,
+          "request": 16,
+          "receipt": 20,
+          "effect": 20,
+          "tool": "click",
+          "params": {
+            "x": 427,
+            "y": 153
+          }
+        }
+      ],
+      "browser": "148.0.7778.96",
+      "ordered_requests": "69c54c063bd2309fa49b0a1b50ffc5107f03831eb96354545488ed03afe4c483",
+      "relay_ms": {
+        "median": 1.488,
+        "p95": 2.358,
+        "maximum": 3.833
+      },
+      "evidence": {
+        "practice.json": "eb62587a35e3dc1458e095f3305434f47cd3b301e06681f15d55d238738df151",
+        "gga_run_details.json": "b21bd98c56542833ed5d5a6999494bec598a4d88ca1c6eb04639a81c869f0015",
+        "submission.parquet": "bf768cdfc5fef58f7ae3ee870a130fe91a516d4f8d9490a932708519e2527e8d",
+        "turns.jsonl": "ae1e6785639a90afddd49b0d251aeea49bc7bfb1aa645017006a326766b883f7",
+        "pictures.json": "27c194fa8f286ba9f1ab0240a2086123fb863549cae1be72c780ee61e923d1e4",
+        "camera-requests.jsonl": "aaad207aec44da4e6111692257d0c28e6fae99cab5c7facc22f1a7dddef07d57"
+      }
+    },
+    "field": {
+      "notebook": "d7e0a2a2a40576514ed24bd767a7dfc49571f261d386e4795686e38292e5a4bd",
+      "agent": "930b55405a17cd597e66da4886bb4e94cf1d2c2d74033fe3d105fc4e897373c5",
+      "seed": 4192913876,
+      "steps": 29,
+      "receipts": 28,
+      "pictures": 116,
+      "distinct": 3,
+      "calls": {
+        "press_key": 1,
+        "skip": 27,
+        "click": 1
+      },
+      "active": 2,
+      "unit": "One point for each click that safely reveals a covered square, including when it opens a whole patch.",
+      "first_action": 4,
+      "launch_request": 4,
+      "launch_receipt": 8,
+      "release_frame": 12,
+      "entry_frame": 9,
+      "entry_s": 0.45,
+      "first_point_frame": 23,
+      "first_point_s": 1.15,
+      "score": 1,
+      "events": [
+        {
+          "frame": 23,
+          "score": 1,
+          "request": 16,
+          "receipt": 20,
+          "effect": 20,
+          "tool": "click",
+          "params": {
+            "x": 186,
+            "y": 216
+          }
+        }
+      ],
+      "browser": "148.0.7778.96",
+      "ordered_requests": "cd8dd8985210ce8e6dd4a59cf1f1247bf91f10a87e7da8435194452b3a49553b",
+      "relay_ms": {
+        "median": 1.341,
+        "p95": 2.282,
+        "maximum": 2.331
+      },
+      "evidence": {
+        "practice.json": "37939d2a33e55656392cbe6e655448df0dad6a5c3494113336adc66a184fece8",
+        "gga_run_details.json": "8b9c6c891f4b02ab65deb9845082fba57796f5b910ed0e687d5e02107647442e",
+        "submission.parquet": "2dbb57aef99e3cf67853f9dd820dbca47fdacc834fbd5b0b3d7e9f98e08c163d",
+        "turns.jsonl": "1995d34df8c54d10f2224c01f557455b980decd0c657b0c50b3efedb7b7dffe0",
+        "pictures.json": "438279aaf47c4a03719a6972e5869c746b088bd1c0ff4bc05eccf5ec2a7cd9ec",
+        "camera-requests.jsonl": "cb655bc71ba2942d26c8b8c76158b9aa676a2d3987ac6f33235fc5e12decaf51"
+      }
+    }
+  }
+}

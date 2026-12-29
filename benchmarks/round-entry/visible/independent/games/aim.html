@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Buoy Bloom</title>
+<style>
+  body { margin: 0; background: #102038; }
+  canvas { display: block; cursor: crosshair; }
+</style>
+<canvas width="640" height="400"></canvas>
+<script>
+const canvas = document.querySelector('canvas');
+const ctx = canvas.getContext('2d');
+let start = null;
+let now = 0;
+let clock = 0;
+let hits = 0;
+let closedUntil = 0;
+let splash = null;
+const buoys = [
+  {x: 139, y: 122, red: true},
+  {x: 451, y: 122, red: false},
+  {x: 175, y: 222, red: false},
+  {x: 467, y: 222, red: true},
+  {x: 148, y: 322, red: true},
+  {x: 480, y: 322, red: false}
+];
+
+function circle(x, y, r, color) {
+  ctx.beginPath();
+  ctx.arc(x, y, r, 0, Math.PI * 2);
+  ctx.fillStyle = color;
+  ctx.fill();
+}
+
+function label(text, x, y, font, color) {
+  ctx.textAlign = 'center';
+  ctx.font = font;
+  ctx.fillStyle = color;
+  ctx.fillText(text, x, y);
+}
+
+function water() {
+  const sea = ctx.createLinearGradient(0, 32, 0, 400);
+  sea.addColorStop(0, '#4abcc6');
+  sea.addColorStop(1, '#07537c');
+  ctx.fillStyle = sea;
+  ctx.fillRect(0, 32, 640, 368);
+  for (let row = 0; row < 10; row++) {
+    for (let column = 0; column < 7; column++) {
+      const x = (column * 101 + row * 43) % 700 - 40;
+      const y = 54 + row * 37 + 6 * Math.sin(column * 5);
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.quadraticCurveTo(x + 10, y + 8, x + 20, y);
+      ctx.quadraticCurveTo(x + 30, y + 8, x + 40, y);
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = '#d0fcff40';
+      ctx.stroke();
+    }
+  }
+}
+
+function target(x, y, red) {
+  ctx.beginPath();
+  ctx.ellipse(x, y + 20, 39, 9, 0, 0, Math.PI * 2);
+  ctx.fillStyle = '#16395f88';
+  ctx.fill();
+  ctx.strokeStyle = '#b2ecf4';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  const paint = red ? '#ea3448' : '#14b968';
+  circle(x, y, 28, '#0c3958');
+  circle(x, y, 25, paint);
+  circle(x, y, 17, '#fff6de');
+  circle(x, y, 12, paint);
+}
+
+function menu() {
+  circle(320, 140, 85, '#ffd488');
+  ctx.fillStyle = '#48b7c1';
+  ctx.fillRect(220, 142, 200, 97);
+  target(84, 230, true);
+  target(556, 230, false);
+  label('BUOY BLOOM', 320, 146, '900 58px sans-serif', '#092d48');
+  circle(320, 235, 49, '#075078');
+  circle(320, 230, 49, '#ffda93');
+  circle(320, 230, 45, '#10243e');
+  ctx.fillStyle = '#ffffff';
+  ctx.beginPath();
+  ctx.moveTo(307, 207);
+  ctx.lineTo(344, 230);
+  ctx.lineTo(307, 253);
+  ctx.closePath();
+  ctx.fill();
+  label('Click the triangle to play', 320, 319, 'bold 22px sans-serif', '#fff6de');
+  label('Hit red buoys. Avoid green.', 320, 349, '17px sans-serif', '#cff7ff');
+}
+
+function position(i) {
+  const buoy = buoys[i];
+  const phase = (now - 0.4) * (1.5 + i * 0.08) + i * 2.6;
+  return [buoy.x + 68 * Math.cos(phase), buoy.y + 14 * Math.sin(phase)];
+}
+
+canvas.addEventListener('click', event => {
+  if (event.button !== 0) return;
+  const x = event.offsetX;
+  const y = event.offsetY;
+  if (start === null) {
+    if (x >= 307 && x <= 344 && Math.abs(y - 230) <= (344 - x) * 23 / 37) {
+      start = clock;
+    }
+    return;
+  }
+  if (now < closedUntil) return;
+  for (const [i, buoy] of buoys.entries()) {
+    if (now < (buoy.hiddenUntil ?? 0)) continue;
+    const [cx, cy] = position(i);
+    if (Math.hypot(x - cx, y - cy) > 28) continue;
+    splash = {x: cx, y: cy, time: now, red: buoy.red};
+    buoy.hiddenUntil = now + 0.75;
+    if (buoy.red) hits++;
+    else closedUntil = now + 0.75;
+    break;
+  }
+});
+
+function play() {
+  for (const [i, buoy] of buoys.entries()) {
+    if (now < (buoy.hiddenUntil ?? 0)) continue;
+    target(...position(i), buoy.red);
+  }
+  if (splash && now - splash.time < 0.6) {
+    const age = now - splash.time;
+    circle(splash.x, splash.y - age * 26, 20, '#10243e');
+    label(splash.red ? '+1' : '!', splash.x, splash.y + 7 - age * 26,
+      'bold 20px sans-serif', '#fff6de');
+  }
+  ctx.fillStyle = '#0d405c';
+  ctx.fillRect(0, 32, 640, 42);
+  label(now < closedUntil ? 'Range closed' : 'BUOY BLOOM', 112, 60,
+    'bold 18px sans-serif', '#ffda93');
+  label('Hits   ' + hits, 559, 60, 'bold 19px sans-serif', '#fff6de');
+}
+
+function frame(timestamp) {
+  clock = timestamp;
+  water();
+  if (start === null) menu();
+  else {
+    now = Math.max(0, timestamp - start) / 1000;
+    play();
+  }
+  ctx.fillStyle = '#102038';
+  ctx.fillRect(0, 0, 640, 32);
+  ctx.fillStyle = start === null ? '#454545' : '#fafafa';
+  ctx.fillRect(16, 8, 16, 16);
+  for (let i = 0; i < 8; i++) {
+    ctx.fillStyle = hits > i ? '#fafafa' : '#454545';
+    ctx.fillRect(200 + 32 * i, 8, 16, 16);
+  }
+  requestAnimationFrame(frame);
+}
+frame(0);
+</script>
+</html>

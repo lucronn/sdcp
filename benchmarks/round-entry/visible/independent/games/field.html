@@ -1,0 +1,159 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Sounding Bay</title>
+<style>body{margin:0}canvas{display:block}</style>
+<canvas width="640" height="400"></canvas>
+<script>
+"use strict";
+const canvas = document.querySelector("canvas");
+const g = canvas.getContext("2d");
+const cols = 9, rows = 8, count = cols*rows;
+const size = 42, left = 228, topY = 48;
+const mines = new Set([4, 7, 11, 21, 25, 27, 32, 40, 44, 47, 51, 55, 61, 66]);
+const open = new Set();
+const adjacent = Array.from({length:count}, (_,i) => {
+  const nearby = [];
+  const x = i%cols, y = Math.floor(i/cols);
+  for (let yy=Math.max(0,y-1); yy<=Math.min(rows-1,y+1); yy++) {
+    for (let xx=Math.max(0,x-1); xx<=Math.min(cols-1,x+1); xx++) {
+      const index = yy*cols+xx;
+      if (index !== i) nearby.push(index);
+    }
+  }
+  return nearby;
+});
+const clues = adjacent.map(list => list.filter(j=>mines.has(j)).length);
+let started = false, hit = false, resetTime = null, points = 0;
+const remaining = () => count-mines.size-open.size;
+
+document.addEventListener("keydown", e => {
+  if (e.key === "Enter" || e.code === "Enter") {
+    e.preventDefault();
+    started = true;
+  }
+});
+canvas.addEventListener("click", e => {
+  if (!started || hit || !remaining() || e.button !== 0) return;
+  const x = Math.floor((e.clientX-left)/size), y = Math.floor((e.clientY-topY)/size);
+  if (x<0 || y<0 || x>=cols || y>=rows) return;
+  const i = y*cols+x;
+  if (open.has(i)) return;
+  if (mines.has(i)) {
+    hit = true;
+    return;
+  }
+  const pending = [i];
+  while (pending.length) {
+    const j = pending.pop();
+    if (open.has(j)) continue;
+    open.add(j);
+    if (!clues[j]) pending.push(...adjacent[j]);
+  }
+  points = Math.min(8,points+1);
+});
+
+function box(x,y,w,h,color) {
+  g.fillStyle = color;
+  g.fillRect(x,y,w,h);
+}
+function label(text,x,y,font,color) {
+  g.fillStyle = color;
+  g.font = font;
+  g.fillText(text,x,y);
+}
+function circle(x,y,r,color) {
+  g.beginPath();
+  g.arc(x,y,r,0,2*Math.PI);
+  g.fillStyle = color;
+  g.fill();
+}
+function buoy(x,y) {
+  circle(x,y,10,"#082b42");
+  circle(x,y,8,"#ffcf56");
+  box(x-8,y-2,16,4,"#fff9dd");
+  box(x-1,y-14,2,7,"#ffcf56");
+}
+function drawMap() {
+  const ink = ["","#046191","#006347","#af2d24","#54259e","#834315","#8a0f66","#101e35","#101e35"];
+  box(222,42,388,346,"#0a263e");
+  g.textAlign = "center";
+  for (let i=0; i<count; i++) {
+    const x = left+i%cols*size, y = topY+Math.floor(i/cols)*size;
+    if (hit && mines.has(i)) {
+      box(x,y,40,40,"#ff826a");
+      for (let a=0; a<Math.PI*2; a+=Math.PI/4) {
+        circle(x+20+11*Math.cos(a),y+20+11*Math.sin(a),2.5,"#152842");
+      }
+      circle(x+20,y+20,10,"#152842");
+      circle(x+17,y+17,2.5,"#ffc6ae");
+    } else if (open.has(i)) {
+      box(x,y,40,40,"#cdece9");
+      if (clues[i]) label(clues[i],x+20,y+29,"bold 25px monospace",ink[clues[i]]);
+    } else {
+      box(x,y,40,40,"#115574");
+      box(x,y,40,37,"#167e99");
+      box(x,y,40,2,"#4ac2c7");
+      if (started && i === 0) buoy(x+20,y+20);
+    }
+  }
+}
+function drawTower() {
+  circle(109,96,39,"#ffcf56");
+  g.fillStyle = "#effbfb";
+  g.beginPath();
+  g.moveTo(98,83);
+  g.lineTo(120,83);
+  g.lineTo(128,138);
+  g.lineTo(90,138);
+  g.fill();
+  box(95,105,28,12,"#ec6b5b");
+  box(94,78,30,6,"#0b2840");
+  box(100,62,18,16,"#ec6b5b");
+  box(104,65,10,10,"#fffae0");
+  box(97,58,24,5,"#ec6b5b");
+  for (let i=0; i<8; i++) {
+    const y = i%2 ? 135 : 130;
+    box(29+20*i,y,20,4,"#50dada");
+    box(29+20*i,268-y,20,3,"#197791");
+  }
+}
+function drawPanel() {
+  const pale="#e0f8fa", sun="#ffcf56";
+  g.textAlign = "center";
+  drawTower();
+  label("Sounding",109,177,"bold 32px sans-serif",pale);
+  label("BAY",109,206,"bold 25px monospace","#62dad6");
+  if (!started) {
+    box(32,230,154,46,sun);
+    label("Enter",109,262,"bold 28px monospace","#08233d");
+    label("Press to survey",109,302,"bold 17px sans-serif",pale);
+    label("Reveal safe water",109,342,"16px sans-serif",pale);
+    label("Avoid the mines",109,366,"16px sans-serif",sun);
+  } else {
+    label(hit ? "Mine hit" : remaining() ? remaining()+" left" : "Bay clear",109,266,"bold 27px sans-serif",hit ? "#ff917d" : sun);
+    label(hit ? "Chart resetting" : remaining() ? "Safe squares" : "Survey complete",109,294,"16px sans-serif",pale);
+    if (remaining() && !hit) {
+      label(open.has(0) ? "Numbers count" : "Yellow buoy",109,341,"bold 16px sans-serif",pale);
+      label(open.has(0) ? "nearby mines" : "marks safe water",109,363,"16px sans-serif",pale);
+    }
+  }
+}
+function frame(now) {
+  if (hit) {
+    if (resetTime === null) resetTime = now+1250;
+    if (now >= resetTime) {
+      open.clear();
+      resetTime = null;
+      hit = false;
+    }
+  }
+  box(0,32,640,368,"#0b354d");
+  drawMap();
+  drawPanel();
+  box(0,0,640,32,"#071d2d");
+  box(16,8,16,16,started ? "#fafafa" : "#454545");
+  for (let i=0; i<8; i++) box(200+32*i,8,16,16,i<points ? "#fafafa" : "#454545");
+  requestAnimationFrame(frame);
+}
+frame(0);
+</script>

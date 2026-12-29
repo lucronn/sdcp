@@ -1,0 +1,136 @@
+--- a/agent.py
++++ b/agent.py
+@@ -6668,4 +6668,18 @@
+     if w < 32 or h < 16:
+         return None
++    # A striped track can have a different dominant sky color every frame.
++    # Use the upper edge of the track and reject scenery clipped by the lane.
++    gray = image.convert("L")
++    contrast = ImageChops.difference(gray, ImageChops.offset(gray, 0, 1))
++    rows = contrast.point(threshold(45)).resize((1, h), Image.Resampling.BOX).tobytes()
++    edges = [y for y in range(h // 2, h * 9 // 10) if rows[y] >= 190]
++    if len(edges) >= 3 and edges[2] - edges[0] < h * .08:
++        floor = edges[0]
++        # Include enough headroom for a tall actor to separate from the sky.
++        top, parts = runner_lane(image, floor, round(h * .20))
++        figures = [(l, top + t, r, top + b) for l, t, r, b in parts
++                   if t > 0 and floor - (top + b) <= 3 and b - t >= h * .025 and 3 <= r - l <= w * .17]
++        if figures and any(t == 0 and top + b >= floor - 3 for _, t, _, b in parts):
++            return floor, figures
+     palette = image.resize((32, 24), Image.Resampling.BOX).quantize(colors=8)
+     _, index = max(palette.getcolors())
+@@ -6882,4 +6896,5 @@
+         if not candidates or now - self.last_jump < self.jump_recovery:
+             return 'skip', {}
++        previous_speed = self.speed
+         contact, self.speed, crossing, _ = min(candidates)
+         fps = max(1, min(120, obs.info.get('fps', 20)))
+@@ -6888,4 +6903,9 @@
+         # Center the airborne part of the jump on the whole obstacle.
+         lead = max(.13, min(.27, .32 - crossing / 2))
++        # Broad silhouettes can merge with background objects a turn before
++        # contact. Commit the jump while both motion estimates still agree.
++        if (crossing > .75 and aw > w * .10 and previous_speed
++                and abs(previous_speed - self.speed) < .1 * previous_speed):
++            lead = max(lead, grid / fps)
+         wait = round((contact - lead) * fps) - grid
+         # The first long crossing may obscure the runner before we have landing history.
+@@ -8219,4 +8239,17 @@
+     hold = rf"(?:(?:press and )?hold {button}(?: down)? on|left[- ]click and hold)"
+     release = r"(?:release|let go)(?: it|(?: of)? the button)?"
++    # A release condition can name just the carried object's center. Bind it
++    # to the pickup and require the objective to repeat both endpoints.
++    spatial = re.fullmatch(
++        rf"{hold} (?:the |a )?{COLOR_NAME} (?P<item>{noun})(?:,| and) drag it {onto} "
++        rf"(?:the |a )?{COLOR_NAME} ({noun})(?:\. |,? (?:and |then )?){release} when "
++        r"(?:its cent(?:er|re)|the cent(?:er|re) of the (?P=item)) (?:is|lies) (?:inside|within)", gesture)
++    if spatial:
++        first, item, second, target = spatial.groups()
++        objective = (rf"(?:deliver|move|drop|place) as many {first} {item}s {onto} "
++                     rf"(?:the |a )?{second} {target} as (?:you can|possible)")
++        if first != second and re.fullmatch(objective, text):
++            return f"drag the {first} {item} onto the {second} {target}", "deliver as many items as possible"
++        return None
+     pickup = re.fullmatch(
+         rf"(?:{hold} {obj}|(?:grab|pick up) {obj} with {button})"
+@@ -8511,4 +8544,5 @@
+         clause = re.sub(rf"\b(?:get|send|set)(s?) {RUN_MOTION}\b", r"start\1", clause)
+         clause = re.sub(r"\bto get moving$", "to start", clause)
++        clause = re.sub(r"\b(start|begin) running$", r"\1 the run", clause)
+     clause = re.sub(r"\bset off\b", "start", clause)
+     clause = re.sub(rf"\b(starts?|begins?|launch(?:es)?) {ROUND_EVENT}\b", r"\1 the game", clause)
+@@ -8647,4 +8681,5 @@
+                       r"use space to \1", play)
+         play = re.sub(r"\bspace(?: bar)? for (?:each |every |a )?(jump|hop|leap)\b", r"space to \1", play)
++        play = re.sub(r"\bspace(?:[ -]?bar)? again to (jump|hop|leap)\b", r"space to \1", play)
+         if not re.search(r"\b(?:enter|return|shift|arrow\w*|control|[b-z0-9])\b", play):
+             play = re.sub(r"\b(?:the same|that|this) key to (jump|hop|leap)\b", r"space to \1", play)
+@@ -8804,5 +8839,11 @@
+                 continue
+             # Exclude solid elements before measuring word silhouettes.
+-            if mask.crop((l, t, r, b)).histogram()[255] > .85 * (r - l) * (b - t):
++            ink = mask.crop((l, t, r, b))
++            if ink.histogram()[255] > .85 * (r - l) * (b - t):
++                continue
++            # Connected bands can mimic a five-letter silhouette. A real word
++            # leaves gaps between its letters across most of its height.
++            rows = ink.resize((1, ink.height), Image.Resampling.BOX).tobytes()
++            if sum(v >= 250 for v in rows) > ink.height / 3:
+                 continue
+             patch = plane.crop((l - 3, t - 3, r + 3, b + 3))
+@@ -9324,6 +9365,6 @@
+         # The subject form keeps the key guarded by the printed start prompt.
+         command = (r"(?:press|tap|hit) (?:the )?(space(?:[ -]?bar)?|enter|return)(?: key)? to open "
+-                   r"(?:the|your) (?:sorting|packing|delivery|dispatch|loading|matching) "
+-                   r"(?:desk|station|counter|table|bench|area|yard)")
++                   r"(?:the|your) (?:sorting|packing|delivery|dispatch|loading|matching|post|mail|parcel) "
++                   r"(?:desk|station|counter|table|bench|area|yard|office|depot|room)")
+         for field, other in ((controls, goal), (goal, controls)):
+             launch, _, rest = field.partition(". ")
+--- a/directed.py
++++ b/directed.py
+@@ -55,5 +55,5 @@
+         left, top, right, bottom = box
+         if (bottom - top <= h / 24 and right - left < w / 12
+-                and (bottom < h / 7 or top > 6 * h / 7)):
++                and (bottom < h / 3 or top > 2 * h / 3)):
+             if min(right - left, bottom - top) >= 4:
+                 rows[top > h / 2].append(box)
+@@ -64,4 +64,26 @@
+             return boxes
+         if max(b[3] for b in row) - min(b[1] for b in row) > h / 20:
++            return boxes
++    # Inset rows could also be playable pieces. Require the same regularly
++    # spaced marks above and below a single, larger interior object.
++    upper, lower = (sorted(row) for row in rows)
++    ceiling = max(b[3] for b in upper)
++    floor = min(b[1] for b in lower)
++    if ceiling >= h / 7 or floor <= 6 * h / 7:
++        if len(upper) != len(lower):
++            return boxes
++        marks = upper + lower
++        for values in ([r - l for l, t, r, b in marks], [b - t for l, t, r, b in marks]):
++            if max(values) - min(values) > 2:
++                return boxes
++        if any(abs(a[0] - b[0]) > 2 for a, b in zip(upper, lower)):
++            return boxes
++        for row in (upper, lower):
++            pitch = (row[-1][0] - row[0][0]) / (len(row) - 1)
++            if any(abs(box[0] - row[0][0] - i * pitch) > 2 or abs(box[1] - row[0][1]) > 2
++                   for i, box in enumerate(row)):
++                return boxes
++        objects = [box for box in remaining if min(box[2] - box[0], box[3] - box[1]) >= 4]
++        if len(objects) != 1 or not (ceiling < objects[0][1] < objects[0][3] < floor):
+             return boxes
+     return remaining
+--- a/disc_board.py
++++ b/disc_board.py
+@@ -220,6 +220,7 @@
+         else:
+             # Hollow hints must outline exactly one side's legal moves.
++            # Sample the same inner radius on diagonals to stay inside small rings.
+             if (hints not in moves or np.any(distance >= 58)
+-                    or np.any(np.abs(inside[:, unknown] - surface) >= 58) or contrast(.28, .20).any()):
++                    or contrast(.06, .042).any() or contrast(.28, .20).any()):
+                 return None
+             rim = contrast(.16, .11) | contrast(.20, .14)

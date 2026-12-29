@@ -1,0 +1,179 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Amber Grove</title>
+<style>body{margin:0}canvas{display:block}</style>
+<canvas width="640" height="400"></canvas>
+<script>
+"use strict";
+const canvas = document.querySelector("canvas");
+const g = canvas.getContext("2d");
+const black = 1, white = -1;
+const size = 42, left = 20, topY = 48;
+const board = Array(64).fill(0);
+board[27] = board[36] = white;
+board[28] = board[35] = black;
+let started = false, points = 0, turn = black, replyTime = null;
+let lastMove = -1;
+const inside = (x,y) => x >= 0 && y >= 0 && x < 8 && y < 8;
+
+function moves(side) {
+  const choices = new Map();
+  for (let i=0; i<64; i++) {
+    if (board[i]) continue;
+    const flips = [];
+    for (let dx=-1; dx<=1; dx++) {
+      for (let dy=-1; dy<=1; dy++) {
+        if (!dx && !dy) continue;
+        let x = i%8 + dx, y = Math.floor(i/8) + dy;
+        const line = [];
+        while (inside(x,y) && board[8*y+x] === -side) {
+          line.push(8*y+x);
+          x += dx;
+          y += dy;
+        }
+        if (inside(x,y) && board[8*y+x] === side) flips.push(...line);
+      }
+    }
+    if (flips.length) choices.set(i,flips);
+  }
+  return choices;
+}
+let legal = moves(turn);
+
+function play(i) {
+  board[i] = turn;
+  for (const j of legal.get(i)) board[j] = turn;
+  if (turn === black) points = Math.min(8, points+1);
+  lastMove = i;
+  turn = -turn;
+  legal = moves(turn);
+  if (!legal.size) {
+    turn = -turn;
+    legal = moves(turn);
+    if (!legal.size) turn = 0;
+  }
+  replyTime = null;
+}
+function reply() {
+  let chosen, best = -1;
+  for (const [i, flips] of legal) {
+    const edgeX = i%8 === 0 || i%8 === 7;
+    const edgeY = i < 8 || i >= 56;
+    const value = flips.length + (edgeX && edgeY ? 25 : 0);
+    if (value > best) {
+      best = value;
+      chosen = i;
+    }
+  }
+  play(chosen);
+}
+document.addEventListener("keydown", e => {
+  if (e.code === "Space" || e.key === " ") {
+    e.preventDefault();
+    started = true;
+  }
+});
+canvas.addEventListener("click", e => {
+  if (!started || turn !== black || e.button !== 0) return;
+  const x = Math.floor((e.clientX-left)/size), y = Math.floor((e.clientY-topY)/size);
+  if (inside(x,y) && legal.has(8*y+x)) play(8*y+x);
+});
+
+function box(x,y,w,h,color) {
+  g.fillStyle = color;
+  g.fillRect(x,y,w,h);
+}
+function disc(x,y,r,color) {
+  g.beginPath();
+  g.arc(x,y,r,0,2*Math.PI);
+  g.fillStyle = color;
+  g.fill();
+}
+function label(str,x,y,font,color) {
+  g.fillStyle = color;
+  g.font = font;
+  g.fillText(str,x,y);
+}
+function stone(x,y,side) {
+  disc(x,y+2,17,"#694e3999");
+  disc(x,y,17,side === black ? "#171918" : "#d2bda1");
+  disc(x,y-1,16,side === black ? "#262425" : "#fffbec");
+  g.strokeStyle = side === black ? "#59504c" : "#ffffff";
+  g.lineWidth = 1.6;
+  g.beginPath();
+  g.arc(x,y-1,13,3.5,5.3);
+  g.stroke();
+}
+function grove() {
+  disc(501,96,45,"#f4aa58");
+  for (let i=0; i<12; i++) {
+    const x = 383+21*i, peak = 72+(i*29)%47;
+    g.fillStyle = i%2 ? "#3e604f" : "#66866a";
+    g.beginPath();
+    g.moveTo(x,peak);
+    g.lineTo(x-21,142);
+    g.lineTo(x+21,142);
+    g.fill();
+  }
+  box(366,136,274,16,"#17332e");
+}
+function drawBoard() {
+  box(15,43,346,346,"#e1a062");
+  box(18,46,340,340,"#66432e");
+  for (let i=0; i<64; i++) {
+    const x = left + i%8*size, y = topY + Math.floor(i/8)*size;
+    box(x,y,41,41,(i+Math.floor(i/8))%2 ? "#cd9052" : "#d89d60");
+    if (board[i]) stone(x+21,y+21,board[i]);
+    if (started && turn === black && legal.has(i)) {
+      g.beginPath();
+      g.arc(x+21,y+21,8,0,Math.PI*2);
+      g.lineWidth = 2.5;
+      g.strokeStyle = "#523420";
+      g.stroke();
+    }
+    if (i === lastMove) disc(x+21,y+21,3,"#ce5c34");
+  }
+}
+function drawPanel() {
+  const ink = "#ffefcf", gold = "#ffc477";
+  const mine = board.filter(v=>v===black).length;
+  const theirs = board.filter(v=>v===white).length;
+  g.textAlign = "center";
+  grove();
+  label("Amber Grove",500,175,"bold 35px Georgia, serif",ink);
+  label("YOU",441,207,"bold 13px sans-serif",gold);
+  label("CPU",560,207,"bold 13px sans-serif",gold);
+  stone(420,234,black);
+  stone(539,234,white);
+  label(mine,463,243,"bold 26px sans-serif",ink);
+  label(theirs,582,243,"bold 26px sans-serif",ink);
+  if (!started) {
+    box(399,269,202,48,gold);
+    label("Space",500,302,"bold 27px sans-serif","#17332e");
+    label("Press to begin as black",500,348,"17px sans-serif",ink);
+    label("Finish with more discs",500,372,"16px Georgia, serif",gold);
+  } else {
+    const result = mine === theirs ? "Draw" : mine > theirs ? "You win" : "White wins";
+    label(turn === black ? "Your move" : turn === white ? "White to play" : result,
+          500,304,"bold 26px Georgia, serif",gold);
+    if (turn) {
+      label("Click a ring to trap",500,343,"17px sans-serif",ink);
+      label("a line of white discs",500,367,"17px sans-serif",ink);
+    }
+  }
+}
+function frame(now) {
+  if (started && turn === white) {
+    if (replyTime === null) replyTime = now + 650;
+    if (now >= replyTime) reply();
+  }
+  box(0,32,640,368,"#17332e");
+  drawBoard();
+  drawPanel();
+  box(0,0,640,32,"#152322");
+  box(16,8,16,16,started ? "#fafafa" : "#454545");
+  for (let i=0; i<8; i++) box(200+32*i,8,16,16,i<points ? "#fafafa" : "#454545");
+  requestAnimationFrame(frame);
+}
+frame(0);
+</script>

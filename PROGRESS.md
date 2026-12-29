@@ -2,6 +2,18 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Six rematches and a missed jump
+
+SDCP cleared two crates, made 22 deliveries and led 57–6 on the disc board. Last time it scored zero in all three. I used those recordings to fix the player. It scored in **all six rematches**.
+
+Then I froze the code and had three agents write six new games. SDCP scored in **two of six**. It won a round of four in a row and opened one safe area on the minefield. In the running game it mistook the horizon for the ground. The rocks did fine.
+
+I wanted points in four games and at least one win over revision 8 without a loss. The two builds tied in all six. Against my Kaggle entry, revision 9 won two and tied four.
+
+[Six unfamiliar games](media/practice-demos/visible-controls-rematch/fresh.mp4) · [Six rematches](media/practice-demos/visible-controls-rematch/rematch.mp4)
+
+[How I tested it](benchmarks/round-entry/visible/README.md) · [First attempts](benchmarks/round-entry/visible/fresh/results.json) · [Rematches](benchmarks/round-entry/visible/rematch/results.json) · [Combined result](benchmarks/round-entry/visible/summary.json) · [Issue #399](https://github.com/lucronn/sdcp/issues/399)
+
 ## Nineteen hits and two missed starts
 
 SDCP hit 19 moving red targets without hitting a green one. In two other games, 30 seconds proved insufficient to press Space.

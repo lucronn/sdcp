@@ -1,0 +1,156 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Pearl Port</title>
+<style>
+body { margin: 0 }
+canvas { display: block }
+</style>
+<canvas width="640" height="400"></canvas>
+<script>
+"use strict";
+const board = document.querySelector("canvas");
+const ctx = board.getContext("2d");
+const navy = "#0b303d";
+const foam = "#d5f7de";
+const brass = "#ffd077";
+const radius = 24;
+const halfSide = 36;
+const berths = [
+  [162, 258, 470, 170],
+  [497, 290, 218, 157],
+  [304, 142, 132, 288],
+  [115, 190, 520, 260],
+  [364, 308, 174, 207],
+  [530, 164, 280, 267],
+  [162, 291, 321, 172],
+  [366, 218, 517, 311],
+  [457, 157, 100, 232],
+  [241, 298, 429, 213]
+];
+let open = false;
+let deliveries = 0;
+let [ballX, ballY, dockX, dockY] = berths[0];
+let held = false;
+let offsetX = 0;
+let offsetY = 0;
+let lastDrop = null;
+
+function box(x, y, w, h, color) {
+  ctx.fillStyle = color;
+  ctx.fillRect(x, y, w, h);
+}
+function disc(x, y, r, color) {
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.arc(x, y, r, 0, 2 * Math.PI);
+  ctx.fill();
+}
+function label(text, x, y, size, color, font = "sans-serif") {
+  ctx.font = "bold " + size + "px " + font;
+  ctx.fillStyle = color;
+  ctx.textAlign = "center";
+  ctx.fillText(text, x, y);
+}
+function deck() {
+  box(0, 32, 640, 368, navy);
+  box(20, 91, 600, 286, "#318680");
+  box(24, 95, 592, 278, "#93d6bf");
+  box(36, 107, 568, 254, foam);
+  for (let x = 64; x < 604; x += 32) {
+    for (let y = 122; y < 360; y += 32) disc(x, y, 1.6, "#aadac9");
+  }
+  for (const x of [30, 610]) {
+    for (const y of [101, 367]) {
+      disc(x, y, 9, navy);
+      disc(x, y, 5, brass);
+      box(x - 3, y - 1, 6, 2, "#9c693b");
+    }
+  }
+}
+function atDock() {
+  return Math.abs(ballX - dockX) <= halfSide && Math.abs(ballY - dockY) <= halfSide;
+}
+function cargo() {
+  const x = dockX - halfSide;
+  const y = dockY - halfSide;
+  box(x - 4, y - 4, 80, 84, held && atDock() ? "#2ba66e" : "#154487");
+  box(x, y, 72, 72, "#176afa");
+  for (const dx of [5, 62]) {
+    for (const dy of [5, 62]) box(x + dx, y + dy, 5, 5, "#93d6ff");
+  }
+  disc(ballX, ballY + (held ? 10 : 5), radius, "#69b7a6");
+  disc(ballX, ballY, radius, "#9f2336");
+  disc(ballX, ballY - 2, radius - 2, "#f12a38");
+  disc(ballX - 7, ballY - 10, 6, "#ffb2aa");
+}
+function manifest() {
+  box(0, 0, 640, 32, navy);
+  box(16, 8, 16, 16, open ? "#fafafa" : "#454545");
+  for (let i = 0; i < 8; i++) {
+    box(200 + i * 32, 8, 16, 16, deliveries > i ? "#fafafa" : "#454545");
+  }
+}
+function waiting() {
+  box(151, 140, 338, 189, "#68b8a4");
+  box(151, 133, 338, 189, navy);
+  label("Pearl Port", 320, 192, 46, brass, "serif");
+  label("Drag the red ball to the blue square", 320, 227, 17, foam);
+  box(201, 252, 107, 44, foam);
+  label("Space", 254, 282, 24, navy);
+  label("to open port", 379, 281, 18, foam);
+}
+function render(now) {
+  deck();
+  if (open) {
+    label("Pearl Port", 105, 72, 30, brass, "serif");
+    label("Delivered   " + deliveries, 521, 70, 20, foam);
+    if (lastDrop) {
+      const t = (now - lastDrop.time) / 550;
+      if (t < 1) {
+        label("+1", lastDrop.x, lastDrop.y - 32 * t, 26, navy);
+      } else {
+        lastDrop = null;
+      }
+    }
+    cargo();
+  } else {
+    waiting();
+  }
+  manifest();
+  requestAnimationFrame(render);
+}
+
+document.addEventListener("keydown", event => {
+  if (event.code !== "Space" && event.key !== " ") return;
+  event.preventDefault();
+  if (!event.repeat) open = true;
+});
+board.addEventListener("mousedown", event => {
+  if (!open || event.button !== 0 || held) return;
+  offsetX = ballX - event.clientX;
+  offsetY = ballY - event.clientY;
+  held = Math.hypot(offsetX, offsetY) <= radius;
+});
+function carry(event) {
+  ballX = event.clientX + offsetX;
+  ballY = event.clientY + offsetY;
+}
+board.addEventListener("mousemove", event => {
+  if (held) carry(event);
+});
+board.addEventListener("mouseup", event => {
+  if (!held || event.button !== 0) return;
+  carry(event);
+  held = false;
+  if (atDock()) {
+    deliveries++;
+    lastDrop = { x: dockX, y: dockY, time: performance.now() };
+  }
+  [ballX, ballY, dockX, dockY] = berths[deliveries % berths.length];
+});
+board.addEventListener("mouseleave", () => {
+  held = false;
+  [ballX, ballY] = berths[deliveries % berths.length];
+});
+render(0);
+</script>
