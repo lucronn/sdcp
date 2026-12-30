@@ -26,8 +26,14 @@ def recheck(args):
     build["helpers"] = sorted(read(args.root / "retention.json")["native"])
     assert len(build["helpers"]) == 8
     successor = getattr(args, "successor", None)
+    reference = RELEASES["r28"]
     if successor:
-        assert build["previous"] == CANDIDATE
+        reference = CANDIDATE
+        if build["previous"] != reference:
+            parent = study / "combined/build.json"
+            assert digest(parent) == "f17f4bf4ba6b56ab1dee8a21e836619391e1446097bfd1d50cf15f42900a39bf"
+            reference = read(parent)["notebook"]
+        assert build["previous"] == reference
     expected = successor or CANDIDATE
     assert build["notebook"] == expected
     if args.release_only:
@@ -60,7 +66,6 @@ def recheck(args):
             compare.tour.installed(path, args.r29, build)
     baseline = read(study / "one-key/familiar.json")
     assert len(rows) == 114 and rows == baseline["recordings"]
-    reference = CANDIDATE if successor else RELEASES["r28"]
     return dict(registration=compare.tour.REGISTRATION, reference=reference, **identity,
                 games=len(rows), matched=sum(item["matched"] for item in rows.values()),
                 confirmed_actions=sum(item["score"] for item in rows.values()), maximum=8 * len(rows),
@@ -70,7 +75,7 @@ def recheck(args):
 if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--release-only", action="store_true", help="Replay the original release before uploading")
-    parser.add_argument("--successor", help="Expected notebook SHA-256 for a direct successor to revision 29")
+    parser.add_argument("--successor", help="Expected notebook SHA-256 for a successor to revision 29 or 30")
     for name in ("root", "benchmarks", "kit", "source", "r19", "r24", "before", "notebook", "current", "r29"):
         parser.add_argument(name, type=lambda path: Path(path).resolve())
     if not (__debug__ and sys.flags.isolated and sys.dont_write_bytecode):

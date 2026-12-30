@@ -1,0 +1,94 @@
+--- a/agent.py
++++ b/agent.py
+@@ -10523,6 +10523,7 @@
+     legend = False
+     keys, functions, gestures = set(), set(), set()
+     holds = []
++    actions = []
+     script = re.sub(r"(\[(?:tap|hold|press|release)\])\s+", r"\1 ", controls)
+     script = re.sub(r"\n+(?=(?:press |tap |hold |use |release ))", ". ", script)
+     script = re.sub(r"\s+", " ", script).strip()
+@@ -10569,6 +10570,7 @@
+                   and not re.search(r"\b(?:press|tap|hold|release|start|launch|begin|restart|retry|key|button|"
+                                     r"once|only|again|space|enter|return|[b-z])\b", action)):
+                 gestures.add(verb if verb in ("hold", "release") else "tap")
++                actions.append((verb, action))
+             else:
+                 return None
+     if len(keys) != 1 or functions != {"start", "retry"} or not gestures:
+@@ -10579,7 +10581,14 @@
+     key = {"enter": "Enter", "return": "Enter", "space": "Space"}.get(key, key)
+     walking = (gestures == {"hold"} and len(holds) == 1
+                and holds[0] in ("walk", "run", "move", "advance"))
+-    return (key, "tap" in gestures, "hold" in gestures), walking
++    paired = None
++    if len(actions) == 2 and len(holds) == 1:
++        if gestures == {"hold", "release"}:
++            paired = "release"
++        elif any(verb in ("press", "tap") and action in ("jump", "hop", "leap")
++                 for verb, action in actions):
++            paired = "jump"
++    return (key, "tap" in gestures, "hold" in gestures), walking, paired
+ 
+ 
+ def shooting_lane(jpeg):
+@@ -11010,9 +11019,12 @@
+ 
+     RELEASED = (0, 0)
+ 
+-    def __init__(self, key, tap, hold, controls, goal, *, walking=False):
++    def __init__(self, key, tap, hold, controls, goal, *, walking=False, paired=None):
+         self.key = key
+         self.scoring = score_objective(goal)
++        self.paired = paired if self.scoring else None
++        self.first_release = None
++        self.repeat_opening = False
+         self.strip = self.points = self.number = None
+         self.scores = {}
+         self.attempts = 0
+@@ -11076,6 +11088,10 @@
+             a, b, c = self.rise
+             if a == b - a == c - b:
+                 return self.RELEASED
++            if self.paired == "jump" and self.lift:
++                return (8, 2)
++        if self.attempts == self.count == 1 and self.repeat_opening:
++            return self.plans[0]
+         if not self.history:
+             # Slow restarts can leave every trial unrated. Still vary the next rhythm.
+             return self.plans[self.attempts % len(self.plans)]
+@@ -11221,6 +11237,14 @@
+             # Still try a different rhythm on the next confirmed restart.
+             duration = self.last_change - self.launch if self.played else 0
+             points = self.points.peak if self.points and self.played else None
++            # Both readings of the new peak must follow the first gameplay release.
++            # Discard a retry that resumes before delivery or lacks a fresh start.
++            self.repeat_opening = (
++                self.paired == "release" and self.attempts == 1 and self.plan == (8, 2)
++                and self.first_release is not None and points is not None and points > 0
++                and self.points.zero is not None and self.points.zero < self.points.at
++                and self.first_release + 1 < self.points.at <= self.last_change + 1
++            )
+             self.pending = self.plan, duration, points
+             self.plan = None
+             self.changes = 0
+@@ -11269,6 +11293,8 @@
+         if self.strip and self.plan is None:
+             self.points = AttemptScore()
+         self.press = obs.frame + 4, obs.frame + 4 + hold
++        if self.paired == "release" and self.plan == (8, 2) and self.first_release is None:
++            self.first_release = self.press[1]
+         self.previous = "press_key"
+         return "press_key", {"key": self.key, "hold_ms": hold * 50}
+ 
+@@ -11779,8 +11805,8 @@
+             plan = single_key_plan(*original)
+             if plan:
+                 if self.timing is None:
+-                    binding, walking = plan
+-                    self.timing = OneKeyTiming(*binding, *original, walking=walking)
++                    binding, walking, paired = plan
++                    self.timing = OneKeyTiming(*binding, *original, walking=walking, paired=paired)
+                 return self.timing.decide(obs, tools)
+         # Recovered keys alone must not trigger an exploratory move or start.
+         if controls != original[0] and (self.keys or self.opening) and not any((

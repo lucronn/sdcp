@@ -1,0 +1,71 @@
+--- a/agent.py
++++ b/agent.py
+@@ -10521,7 +10521,10 @@
+                         rf"(?:key|control|button)|(?:the )?(?:only|one|single) (?:key|button|control)"
+                         rf"(?: is | *[:=-] *){key_word}|use (?:only|just) {key_word})")
+     legend = False
+-    keys, functions, gestures = set(), set(), set()
++    reserved = (r"left|right|up|down|backspace|delete|insert|home|end|"
++                r"control|capslock|pageup|pagedown|release|escape|reset")
++    keys, gestures = set(), set()
++    functions = []
+     holds = []
+     actions = []
+     script = re.sub(r"(\[(?:tap|hold|press|release)\])\s+", r"\1 ", controls)
+@@ -10544,11 +10547,16 @@
+             keys.add(key)
+         elif label and legend:
+             verb, purpose = label.groups()
++            # The release label can itself describe letting go. Require a
++            # single matching hold once all the gameplay actions are known.
++            if verb == purpose == "release":
++                gestures.add(verb)
++                actions.append((verb, purpose))
++                continue
+             # A repeated legend verb can introduce an object, never another command.
+             if purpose.startswith(verb + " "):
+                 obj = re.fullmatch(verb + r" (?:an? |the )?([a-z]{2,})", purpose)
+-                if not obj or re.fullmatch(r"left|right|up|down|backspace|delete|insert|home|end|"
+-                                           r"control|capslock|pageup|pagedown|release|escape|reset", obj[1]):
++                if not obj or re.fullmatch(reserved, obj[1]):
+                     return None
+                 purpose = obj[1]
+         else:
+@@ -10561,11 +10569,11 @@
+             if re.fullmatch(r"(?:start|begin|launch)(?: the game)?", action):
+                 if verb in ("hold", "release"):
+                     return None
+-                functions.add("start")
++                functions.append("start")
+             elif action in ("restart", "retry", "try again", "play again", "restart the game"):
+                 if verb in ("hold", "release"):
+                     return None
+-                functions.add("retry")
++                functions.append("retry")
+             elif (re.match(r"[a-z]{2,}", action)
+                   and not re.search(r"\b(?:press|tap|hold|release|start|launch|begin|restart|retry|key|button|"
+                                     r"once|only|again|space|enter|return|[b-z])\b", action)):
+@@ -10573,7 +10581,7 @@
+                 actions.append((verb, action))
+             else:
+                 return None
+-    if len(keys) != 1 or functions != {"start", "retry"} or not gestures:
++    if len(keys) != 1 or set(functions) != {"start", "retry"} or not gestures:
+         return None
+     if "release" in gestures and "hold" not in gestures:
+         return None
+@@ -10588,6 +10596,14 @@
+         elif any(verb in ("press", "tap") and action in ("jump", "hop", "leap")
+                  for verb, action in actions):
+             paired = "jump"
++    if ("release", "release") in actions:
++        if paired != "release" or len(functions) != 2:
++            return None
++        hold = re.fullmatch(r"(?:hold (?:an? |the )?)?([a-z]{2,})", holds[0])
++        if not hold or re.fullmatch(reserved, hold[1]):
++            return None
++        if re.search(r"\b(?:start|begin|launch)(?: the game)? after game over\b", script):
++            return None
+     return (key, "tap" in gestures, "hold" in gestures), walking, paired
+ 
+ 

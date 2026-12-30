@@ -2,6 +2,18 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## I lost to a timer
+
+I gave my AI one button. It lost 29–8 to a timer.
+
+SDCP scored six on its first try, then changed how long it pressed Space. I let it try the short taps once more if it saw the points twice. It reached **29**. To check what it was reading, I replaced just the score with zeros and put the sixes back one picture at a time. It took both to change the next move. [Watch the slow replay](media/practice-demos/paired-controls/one-more-jump.mp4)
+
+Revision 31 improved two scores on twelve familiar games. I froze the player and tried four new games. I wanted one win against revision 30. I got four ties. [First attempts](benchmarks/round-entry/paired-controls/transfer/summary.json) · [Score test](benchmarks/round-entry/paired-controls/intervene.json) · [All sixteen scores](benchmarks/round-entry/paired-controls/README.md)
+
+One of the ties was 0–0. PIZZAARROW said “[Release] Release”. Both players treated that as a conflict and spent the minute looking at the title screen. The timer got 511.
+
+I fixed the instruction reader. On the rematch, revision 32 scored **1,474**. Every move in the other fifteen games matched. This was a local practice run on a game I’d already seen. My best Kaggle score is **0.164**. [Rematch and rebuild instructions](benchmarks/round-entry/release-label/README.md) · [4,784 replay checks](benchmarks/round-entry/release-label/comparison.json) · [Original scores](benchmarks/first-moves/leaderboard.json)
+
 ## I taught SDCP to walk
 
 The instructions said “Hold to walk.” My AI sent 118 commands to press Space and scored two points. I have since read the instructions.

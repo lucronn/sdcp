@@ -1,4 +1,4 @@
-"""Build the player from the revision 29 notebook and verify its packaged modules."""
+"""Apply one policy patch to a pinned practice notebook and verify its packaged modules."""
 from argparse import ArgumentParser
 from hashlib import sha256
 import json
@@ -11,12 +11,20 @@ from tempfile import TemporaryDirectory
 
 
 HERE = Path(__file__).resolve().parent
-BASE = "8edbdfc3343dc2ade77e1a91498a643da58dac0a36c4df555c694dd87c686170"
+PARENTS = {
+    "score-feedback": ("8edbdfc3343dc2ade77e1a91498a643da58dac0a36c4df555c694dd87c686170",
+                       "2e4b602dc0660fffda9259082ad625b2eaa41456dece28e3f8c178985ab6f1aa"),
+    "combined": ("509ec73c2fb7e0d3987edc45656b1960cc16c8e6921b416e806f178ab83ae0e1",
+                 "f17f4bf4ba6b56ab1dee8a21e836619391e1446097bfd1d50cf15f42900a39bf"),
+    "paired-controls": ("cf0156ab44feef663d4ce5d7fdcbcad71ebca372c1042f531f4353a16fb05ea3",
+                        "9241e5f8ebda6d8c719bd424bbe42841b7a85c4a38be57d31277363c635d3094"),
+}
 
 
-def build(parent, source, kit, benchmarks, output, patch=HERE / "turn.patch"):
+def build(parent, source, kit, benchmarks, output, patch=HERE / "turn.patch", *, family="score-feedback"):
     first = benchmarks / "round-entry"
-    root = first / "score-feedback"
+    root = first / family
+    base, manifest = PARENTS[family]
     helpers = run_path(str(first / "build.py"))
     digest, read, save = helpers["digest"], helpers["read"], helpers["save"]
     if output.exists():
@@ -24,11 +32,11 @@ def build(parent, source, kit, benchmarks, output, patch=HERE / "turn.patch"):
     output.parent.mkdir(exist_ok=True, parents=True)
     with TemporaryDirectory(dir=output.parent) as tmp:
         stage = Path(tmp) / "result"
-        if digest(parent) != BASE:
-            raise ValueError("Expected the original revision 29 notebook")
-        assert digest(root / "build.json") == "2e4b602dc0660fffda9259082ad625b2eaa41456dece28e3f8c178985ab6f1aa"
+        if digest(parent) != base:
+            raise ValueError(f"Expected the original {family} notebook")
+        assert digest(root / "build.json") == manifest
         receipt = read(root / "build.json")
-        assert receipt["notebook"] == BASE
+        assert receipt["notebook"] == base
         sys.path.insert(0, str(source))
         from notebook_imports import packed_source, python_cells
 
@@ -56,7 +64,7 @@ def build(parent, source, kit, benchmarks, output, patch=HERE / "turn.patch"):
         assert not imports["errors"]
         save(stage / "imports.json", imports)
         receipt["patches"][patch.name] = digest(patch)
-        receipt.update(previous=BASE, notebook=digest(notebook), size=notebook.stat().st_size, files=files)
+        receipt.update(previous=base, notebook=digest(notebook), size=notebook.stat().st_size, files=files)
         save(stage / "build.json", receipt)
         stage.rename(output)
         print(receipt["notebook"])
@@ -70,7 +78,11 @@ if __name__ == "__main__":
     patches.add_argument("--patch", type=lambda path: Path(path).resolve(), default=HERE / "turn.patch")
     patches.add_argument("--pilot", action="store_const", dest="patch", const=HERE / "pilot/turn.patch",
                          help="Reproduce the original zero-point trial")
+    cli.add_argument("--base", dest="family", choices=PARENTS, default="score-feedback",
+                     help="Select the parent notebook and its pinned build manifest")
     args = cli.parse_args()
+    if args.family != "score-feedback" and args.patch in (HERE / "turn.patch", HERE / "pilot/turn.patch"):
+        cli.error("Provide the matching --patch for this parent")
     if not (__debug__ and sys.flags.isolated and sys.dont_write_bytecode):
         cli.error("Run python -I -B with assertions enabled")
     build(**vars(args))
