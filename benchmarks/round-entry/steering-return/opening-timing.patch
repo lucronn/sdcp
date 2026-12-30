@@ -1,0 +1,84 @@
+--- a/agent.py
++++ b/agent.py
+@@ -10804,4 +10804,37 @@
+ 
+ 
++def replay_offer(goal):
++    objective = (r"(?:(?:get|reach|achieve) (?:the )?highest (?:possible )?score(?: you can)?|"
++                 r"maximi[sz]e (?:the |your )?score|score as many points as possible)")
++    offer = r"you (?:can|may) (?:play|try) again after (?:a )?game[ -]over"
++    return bool(re.fullmatch(rf"{objective}[.!] {offer}[.!]?", " ".join(goal.split())))
++
++
++@lru_cache(maxsize=32)
++def steering_replay(controls, goal):
++    """Keep the same first turn when a second launch is explicitly described."""
++    parts = labelled_button(controls)
++    if not parts or not SOLE_BUTTON.match(controls.lstrip()) or not replay_offer(goal):
++        return False
++    key, heading, legend = parts
++    if not re.fullmatch(r"\[hold\] (?:turn|steer|rotate|pivot)(?: (?:left|right|clockwise|counterclockwise))?"
++                        r"(?: (?:&|and) (?:speed up|accelerate))?[.!]?", " ".join(legend.split())):
++        return False
++    if declared_round(controls):
++        return True
++
++    # "Another" can repeat a named tap only after the round has ended.
++    clauses = re.split(r"[.!;] +", " ".join(heading.split()).rstrip(".!"))
++    if len(clauses) != 2 or not round_command(clauses[0], key):
++        return False
++    gesture = re.search(r"\b(tap|press|push)\b", clauses[0])
++    event = ROUND_END.match(clauses[1])
++    if not gesture or not event:
++        return False
++    rest = clauses[1][event.end():].lstrip(" ,")
++    repeat = re.fullmatch(r"(another|one more|a second) ((?:starts|begins|launches) .+)", rest)
++    return bool(repeat and round_command(f"{repeat[1]} {gesture[1]} {repeat[2]}", key, retry=True))
++
++
+ def opening_binding(obs, tools, controls, goal):
+     """A valid start and gesture legend do not imply permission to restart."""
+@@ -10817,4 +10850,6 @@
+             return None
+         key, heading, legend = declaration
++        if declared_round(controls) and steering_replay(controls, goal):
++            return single_key_plan(controls, goal)
+         if (not launch_instruction(heading, key)
+                 or re.search(r"\b(?:automatic\w*|on its own|without input|free of input|"
+@@ -12483,12 +12518,8 @@
+         controls, goal = brief
+         _, heading, _ = labelled_button(controls)
+-        # The opening parser can set aside an unresolved clause about a loss.
+-        # Only reuse a standalone start instruction and affirmative replay offer.
+-        if re.search(r"[.!?;]", heading.strip().rstrip(".!")):
++        # Unresolved second sentences cannot authorize another launch.
++        if not replay_offer(goal):
+             return None
+-        objective = (r"(?:(?:get|reach|achieve) (?:the )?highest (?:possible )?score(?: you can)?|"
+-                     r"maximi[sz]e (?:the |your )?score|score as many points as possible)")
+-        offer = r"you (?:can|may) (?:play|try) again after (?:a )?game[ -]over"
+-        if not re.fullmatch(rf"{objective}[.!] {offer}[.!]?", " ".join(goal.split())):
++        if re.search(r"[.!?;]", heading.strip().rstrip(".!")) and not steering_replay(controls, goal):
+             return None
+ 
+@@ -12951,4 +12982,11 @@
+                     self.first_round = FirstRound(binding, *original, obs.info)
+                 return self.first_round.decide(obs, tools)
++            if steering_replay(*original):
++                if self.timing is None:
++                    binding = opening_binding(obs, tools, *original)
++                    if not binding:
++                        return 'skip', {}
++                    self.timing = FirstRound(binding, *original, obs.info)
++                return self.timing.decide(obs, tools)
+             original = scoped, original[1]
+         parsed = entry_brief(*game_instructions(*original))
+@@ -13402,6 +13440,6 @@
+         controls = str(obs.info.get('controls', '')).lower()
+         goal = str(obs.info.get('description', '')).lower()
+-        first_round = self.unfamiliar.first_round
+-        if first_round is not None:
++        first_round = self.unfamiliar.first_round or self.unfamiliar.timing
++        if isinstance(first_round, FirstRound):
+             if (controls, goal) != first_round.brief:
+                 first_round.interrupted = True

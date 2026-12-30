@@ -1,0 +1,177 @@
+{
+  "registration": "750dcb7b33ff0826f5266f5fa60302fa79b15a88e78ad88550c412af73ad60e3",
+  "freeze": "9b3530964ebd54effb6ebd300d6f67c68c6f9b623e05c41f14e6345a5ba2803e",
+  "players": {
+    "parent": "d03f38df19800d5701bbc5cd02c866a086d209c88eee1f52b75441532a774ca9",
+    "candidate": "1cfd98e53d1e3a76611ef86494edd12f8a7b70b3a826cbf59e2c79ab28585a47"
+  },
+  "games": {
+    "notturn": {
+      "group": "hold",
+      "seconds": 60,
+      "seed": 847499957,
+      "order": [
+        "candidate",
+        "parent"
+      ],
+      "live": {
+        "candidate": {
+          "report": "15db00f5814be471a86f63c3aad93ee067187490a7574ba6b31fc16ad1bfd9ba",
+          "archive": {
+            "sha256": "03cfa39e88d2317e4c858ec5c7b198abd2a8f33ef5fa8f0b3f3f1cfe4b432c3f",
+            "bytes": 4379268,
+            "pictures": 810,
+            "roles": 1
+          },
+          "invalid": [
+            {
+              "role": "candidate",
+              "attempt": 1,
+              "reason": "ValueError",
+              "evidence": {
+                "practice.json": "4ed578cc37a37ce9c7bae75ae4c66e1722d9a6f7a2ef229c5629c838df770712",
+                "gga_run_details.json": "099d1ce1c0a7c4c8c8757f0c307dede2bf21ce3732c1133dcaa4ad313bde0f21",
+                "submission.parquet": "68a0663044190a173683f8bcd5bc2ef237176754ceffb773e9418752838f6c2c",
+                "turns.jsonl": "6075a08cfbd1b54c12e98e18b0855f6f46efa49cc72ba1b6c98572c0262f7a1c",
+                "pictures.json": "39d2f68fb20a512027507b6dca0d62425b0342f57be2f5d9054f637712dc88f2",
+                "camera-requests.jsonl": "ab7e21af63a021846f189c8c66b3183165ebe63951c036e2a80dc66398031858"
+              },
+              "log": "52cde707270f4947f2523c0c6f7f55438d3ca0910b9dd3a27f54dfc9ad61d954",
+              "clock": {
+                "steps": 298,
+                "refused": 0,
+                "agent_errors": 0,
+                "dropped": 0,
+                "missed_reply_clocks": {
+                  "gaps": 1,
+                  "measured": 1,
+                  "unavailable": 0,
+                  "missed_observations": 1
+                },
+                "decision_grid": {
+                  "first_frame": 4,
+                  "last_frame": 1196,
+                  "grid_frames": 4,
+                  "observed_points": 298,
+                  "unobserved_points": 1,
+                  "gaps": 1,
+                  "unobserved_with_timed_reply": 1,
+                  "examples": [
+                    {
+                      "first_frame": 132,
+                      "last_frame": 132,
+                      "reply_received_frame": 132
+                    }
+                  ],
+                  "missed_points": {
+                    "already_rendered": 0,
+                    "wall_clock_only": 1,
+                    "unresolved": 0
+                  },
+                  "gap_receipts": [
+                    {
+                      "issued_frame": 128,
+                      "next_frame": 136,
+                      "already_rendered": 0,
+                      "wall_clock_only": 1,
+                      "unresolved": 0,
+                      "handout_frame_range": [
+                        129,
+                        129
+                      ],
+                      "wall_limit_ms_range": [
+                        150.0,
+                        150.0
+                      ],
+                      "run_frame": 131,
+                      "received_frame": 132,
+                      "wall_latency_s": 0.162
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "steps": 299,
+          "receipts": 298,
+          "calls": {
+            "press_key": 71,
+            "skip": 228
+          },
+          "relay_ms": {
+            "median": 3.902,
+            "p95": 6.783,
+            "maximum": 22.432
+          },
+          "points": {
+            "30": 1,
+            "60": 6
+          },
+          "first_action": 4
+        },
+        "parent": {
+          "report": "1dce81e641d73af8b1593f39a87b2f4f1201f85eda38114a7cf5afd8eaf84e45",
+          "archive": {
+            "sha256": "f6a928c36b500a9a4e129c0857e24548378606f3acbd8f3325785175e88bd08a",
+            "bytes": 3424328,
+            "pictures": 596,
+            "roles": 1
+          },
+          "invalid": [],
+          "steps": 299,
+          "receipts": 298,
+          "calls": {
+            "press_key": 40,
+            "skip": 259
+          },
+          "relay_ms": {
+            "median": 3.101,
+            "p95": 10.736,
+            "maximum": 64.775
+          },
+          "points": {
+            "30": 1,
+            "60": 6
+          },
+          "first_action": 4
+        }
+      },
+      "comparison": {
+        "first_difference": 956,
+        "matched_pictures": 960,
+        "first_exact_difference": 956,
+        "first_different_picture": 962,
+        "left_action": [
+          "skip",
+          {}
+        ],
+        "right_action": [
+          "press_key",
+          {
+            "hold_ms": 100,
+            "key": "Space"
+          }
+        ]
+      },
+      "candidate_minus_parent": {
+        "30": 0,
+        "60": 0
+      }
+    }
+  },
+  "totals": {
+    "attempts_with_input_errors": 0,
+    "steps": 598,
+    "receipts": 596,
+    "pictures": 2392,
+    "replayed": 598,
+    "minutes": 2,
+    "invalid_attempts": 1
+  },
+  "outcomes": {
+    "wins": 0,
+    "ties": 1,
+    "losses": 0
+  },
+  "positive_to_zero": 0
+}

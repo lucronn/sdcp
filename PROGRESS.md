@@ -2,6 +2,14 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Same 299 decisions, different score
+
+I gave SDCP two different boards. It pressed Space 76 times on each, for exactly the same lengths of time, at exactly the same moments. It scored **340** on one and **0** on the other. A model of consistency. [Compare all 299 decisions](benchmarks/round-entry/steering-return/rhythm.json)
+
+It did learn to start another round. After 238 identical replies, the old player watched the title screen. The new one pressed Space for 100 milliseconds and got back in. Both finished with six points. [Watch them side by side](media/practice-demos/steering-return/second-turn.mp4) · [Check the frames](benchmarks/round-entry/steering-return/film.json)
+
+Revision 58 won **five of eight** fresh pairs. It also turned a 13 and a 15 into two zeroes. I kept revision 50. [See all eight scores](benchmarks/round-entry/steering-return/README.md) · [Check the decision](benchmarks/round-entry/steering-return/outcome.json) · [Kaggle estimate](benchmarks/round-entry/steering-return/estimate.json)
+
 ## I lost the first round reading about the second
 
 Both players started the game. At **0.60 seconds** the old one held Space for 400 ms. The new one held it for 100 ms. I’d taught it how to retry. It was already planning ahead. [Watch both games at half speed](media/practice-demos/round-permission/one-more-round.mp4) · [Check the recording](benchmarks/round-entry/round-permission/film.json)

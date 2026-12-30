@@ -1,0 +1,199 @@
+{
+  "registration": "e573c2e8e26e90eb38ab037d6d8121fe62d12378c55f53464b9c7bdb3d341406",
+  "freeze": "9b3530964ebd54effb6ebd300d6f67c68c6f9b623e05c41f14e6345a5ba2803e",
+  "players": {
+    "parent": "d03f38df19800d5701bbc5cd02c866a086d209c88eee1f52b75441532a774ca9",
+    "candidate": "1cfd98e53d1e3a76611ef86494edd12f8a7b70b3a826cbf59e2c79ab28585a47"
+  },
+  "games": {
+    "parking": {
+      "group": "hold",
+      "seconds": 60,
+      "seed": 706505423,
+      "order": [
+        "parent",
+        "candidate"
+      ],
+      "live": {
+        "parent": {
+          "report": "17234f19590fb0aa8e6d0d80260c7e4e3c055391a7b1b795e87bc14bd781fed5",
+          "archive": {
+            "sha256": "24d17de977f6e7cfd7c367dc597554356a646a787c260b103c93abe155f4168c",
+            "bytes": 4949328,
+            "pictures": 1161,
+            "roles": 1
+          },
+          "invalid": [],
+          "steps": 299,
+          "receipts": 298,
+          "calls": {
+            "press_key": 140,
+            "skip": 159
+          },
+          "relay_ms": {
+            "median": 3.061,
+            "p95": 6.074,
+            "maximum": 19.918
+          },
+          "points": {
+            "30": 1,
+            "60": 18
+          },
+          "first_action": 4
+        },
+        "candidate": {
+          "report": "a6d097206b22fec35961256b23bf6e2faead88f221ed59ca83c3dd7052999ef0",
+          "archive": {
+            "sha256": "3e207188c69a965810a3f86cf33706fe8604253cbc21cbdc4db550a10c7f0067",
+            "bytes": 4290652,
+            "pictures": 849,
+            "roles": 1
+          },
+          "invalid": [],
+          "steps": 299,
+          "receipts": 298,
+          "calls": {
+            "press_key": 82,
+            "skip": 217
+          },
+          "relay_ms": {
+            "median": 3.486,
+            "p95": 4.382,
+            "maximum": 14.895
+          },
+          "points": {
+            "30": 102,
+            "60": 102
+          },
+          "first_action": 4
+        }
+      },
+      "comparison": {
+        "first_difference": 12,
+        "matched_pictures": 16,
+        "first_exact_difference": 12,
+        "first_different_picture": 19,
+        "left_action": [
+          "press_key",
+          {
+            "hold_ms": 100,
+            "key": "Space"
+          }
+        ],
+        "right_action": [
+          "press_key",
+          {
+            "hold_ms": 400,
+            "key": "Space"
+          }
+        ]
+      },
+      "candidate_minus_parent": {
+        "30": 101,
+        "60": 84
+      }
+    },
+    "notturn": {
+      "group": "hold",
+      "seconds": 60,
+      "seed": 710599080,
+      "order": [
+        "candidate",
+        "parent"
+      ],
+      "live": {
+        "candidate": {
+          "report": "91b2db645c85cfa3f9cc3a180e15129d206256e5580e8e69bad0d3a485ed0ce4",
+          "archive": {
+            "sha256": "4059b5126bdda98628275d2e077bd866475071bf799681e22927e02f3b3a0db8",
+            "bytes": 6669732,
+            "pictures": 1157,
+            "roles": 1
+          },
+          "invalid": [],
+          "steps": 299,
+          "receipts": 298,
+          "calls": {
+            "press_key": 76,
+            "skip": 223
+          },
+          "relay_ms": {
+            "median": 3.042,
+            "p95": 5.964,
+            "maximum": 128.349
+          },
+          "points": {
+            "30": 0,
+            "60": 0
+          },
+          "first_action": 4
+        },
+        "parent": {
+          "report": "5144543486be67c223fe72035cc2d1e921651f34e90e91189f52136e38e04293",
+          "archive": {
+            "sha256": "998b4628de5ca0f7bc813b122351657a9f996fb0b55b323be5deb04940df209e",
+            "bytes": 5772900,
+            "pictures": 1079,
+            "roles": 1
+          },
+          "invalid": [],
+          "steps": 299,
+          "receipts": 298,
+          "calls": {
+            "press_key": 81,
+            "skip": 218
+          },
+          "relay_ms": {
+            "median": 3.657,
+            "p95": 4.734,
+            "maximum": 19.385
+          },
+          "points": {
+            "30": 0,
+            "60": 13
+          },
+          "first_action": 4
+        }
+      },
+      "comparison": {
+        "first_difference": 12,
+        "matched_pictures": 16,
+        "first_exact_difference": 12,
+        "first_different_picture": 20,
+        "left_action": [
+          "press_key",
+          {
+            "hold_ms": 100,
+            "key": "Space"
+          }
+        ],
+        "right_action": [
+          "press_key",
+          {
+            "hold_ms": 400,
+            "key": "Space"
+          }
+        ]
+      },
+      "candidate_minus_parent": {
+        "30": 0,
+        "60": -13
+      }
+    }
+  },
+  "totals": {
+    "attempts_with_input_errors": 0,
+    "steps": 1196,
+    "receipts": 1192,
+    "pictures": 4784,
+    "replayed": 1196,
+    "minutes": 4,
+    "invalid_attempts": 0
+  },
+  "outcomes": {
+    "wins": 1,
+    "ties": 0,
+    "losses": 1
+  },
+  "positive_to_zero": 1
+}
