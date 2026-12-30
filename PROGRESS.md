@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Two lost ships
+
+At 57.8 seconds my arcade pilot lost a ship. At 140.8 it lost another near the same spot, going the same way. I taught revision 36 to remember those losses. When both pilots saw the same picture at 145.8 seconds, revision 35 steered down and revision 36 steered up. The old route kept the next ship for **15.6 seconds**. The pilot taking the detour lost its next ship after **9.2 seconds**. [Watch the two pilots at half speed](media/practice-demos/stock-flight-patrol/two-lost-ships.mp4)
+
+Each pilot had ten minutes on each of two layouts of Asteroid Capitalist. The best single-game balance went from **$3,150 to $3,390** on the original course and **$2,580 to $2,410** on the new seed. My target was to improve at least one without losing ground on the other. Revision 36 missed that target. Kaggle supplies the leaderboard score in a separate ranked run. [See cash, restarts and lost ships](benchmarks/round-entry/stock-flight/grades/outcome.json) · [Regrade the original pictures](benchmarks/round-entry/stock-flight/README.md)
+
 ## Can the player read the start instructions?
 
 I changed how I said “play again” and five one-button games went from scoring to sitting still. I changed how the player reads the start and restart instructions, then ran two of those games again. In one minute DIVARR went from **0 to 244 points** and PARKING from **0 to 30**.

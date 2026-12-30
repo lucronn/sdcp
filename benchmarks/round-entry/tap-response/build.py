@@ -24,6 +24,8 @@ PARENTS = {
                         "86bed35fef13135422abbdd73b7bf8fe856baf64cb916835139eb490a11b0a71"),
     "late-road-reply": ("126f1f6c57d599c4e08c39f85e48a8b904266b225f9187fc55cb06ef842f1293",
                         "982e12f7a3306f96e6514950555f5c32b8e7859877f24a3e7c7627160b77610a"),
+    "round-instructions": ("647872bca94519bf361c98f37bf10a1879757ba7d7d35d6a46a54eb6cbbe0e8f",
+                           "df5314c5bbad8863dca3415a60e177cb0d8cc9e3129ea7948c9981dcaacbcba9"),
 }
 
 

@@ -1,0 +1,109 @@
+{
+  "notebook": "1bf6812eb4119185b97a78512dc35133b63f6269293a15d6972f1fe33f0a5d92",
+  "parent": "647872bca94519bf361c98f37bf10a1879757ba7d7d35d6a46a54eb6cbbe0e8f",
+  "size": 757665,
+  "agent": "d931ac0ca61552ed5e852f623f3bf83181bd2d784dfc56db2b3fb3ef80d731ab",
+  "changed": [
+    "agent.py"
+  ],
+  "patch": "8b2e8aa23971c3c41f18bc06d2320de5c7edb93cf8eef84926d5ae11e6c4880f",
+  "parent_bytes": 755613,
+  "agent_bytes": 598558,
+  "parent_agent_bytes": 592542,
+  "definitions": {
+    "top_level": {
+      "added": [
+        "PatrolLosses",
+        "PatrolRegion",
+        "PatrolSight",
+        "pictured_reserves"
+      ],
+      "removed": [],
+      "changed": [
+        "Agent"
+      ]
+    },
+    "agent_methods": {
+      "added": [
+        "flight_context"
+      ],
+      "removed": [],
+      "changed": [
+        "choose",
+        "movement",
+        "reset_flight",
+        "step"
+      ]
+    }
+  },
+  "clean": 34,
+  "overwritten": 34,
+  "packed": 22,
+  "normal_rebuild": "1bf6812eb4119185b97a78512dc35133b63f6269293a15d6972f1fe33f0a5d92",
+  "patch_builds": 2,
+  "checks": {
+    "tests": 1112,
+    "regressions": 230,
+    "restart": 13
+  },
+  "road_matches_previous": true,
+  "road_reference": "424f376024073e4c4fe1ff4c9e3f829280d06e9772a6e806833f3a00c58c9ac7",
+  "road_behavior": "55d0a9dc0d3c71f7200e04261c0d4164f62c067c1844944feb6e9b27a29e4e4d",
+  "retained_road_tests": {
+    "traffic": 12,
+    "routes": 10,
+    "roles": 10,
+    "strips": 7,
+    "directions": 10,
+    "marker": 6,
+    "grammar": 9,
+    "edge": 6,
+    "route": 7
+  },
+  "round_matching": 144,
+  "round_eligible": 22,
+  "round_false_accepts": 0,
+  "holdout": {
+    "valid": 16,
+    "adverse": 16,
+    "valid_matching_all_legends": 2,
+    "adverse_timed_on_any_legend": 0,
+    "adverse_plan_on_any_legend": 0,
+    "ordinary_opening_on_any_adverse": 4
+  },
+  "patrol_tests": 34,
+  "historical_archive": "5b9636e84969f6818a814d53fb57b88ee4a005dd5615a07a4e3eb92cf1412b81",
+  "historical_ledger": "9d71c2ea9638b4314b57c22ad4fb9757516aaadb38df8dbeb24e0641e79faf3c",
+  "commands": "c0f3b85fd262e511654c6db1ac66f5f4d9d0d1282fbc9088df785b6397b2587a",
+  "qualifier": "c453d62c284e2f71cc911a41304bda06806d42162cbb8b4a5efa5a95a68bbad6",
+  "python": "3.12.11",
+  "platform": "Darwin",
+  "architecture": "arm64",
+  "packages": {
+    "IPython": "9.19.1",
+    "numpy": "2.5.5",
+    "Pillow": "13.0.0",
+    "polars": "2.2.0",
+    "pyarrow": "26.0.1"
+  },
+  "reports": {
+    "directions-tests.json": "2eedb947e3e41dbc53f84788d8f414709a384fdd8d7a2cb7a19bf725e8b5db81",
+    "edge-tests.json": "1b79c620374f964f3258715dcd025e195acee58a9822d722b0272f0af003dddd",
+    "grammar-tests.json": "c29fbad151baf895638504c0dc792d81dd3b90eb1d0c73e9e68451a73b8b3caa",
+    "holdout.json": "3a3782d52d4851a9b96b2004921a607c109c34d6268adf6fd37a34d9e82d91fd",
+    "instructions-candidate.json": "7659b91086dadf1dc802aaf5402ac4dcd69de8ab91540f15d32e041ddc2bf88a",
+    "instructions-parent.json": "7b40e635253bfef26a09890b977f3b417e685e0698a8fc99b879ff4b7f971896",
+    "marker-tests.json": "1b79c620374f964f3258715dcd025e195acee58a9822d722b0272f0af003dddd",
+    "patrol.json": "c4f919754a5980ea5f4be8c96ba272a3f88c464bd343adae34fd13f76b2ced87",
+    "regressions.json": "aa373411c38eec44e778cfed70e14e003daf14e6d4f20e9e3186650207ddad0c",
+    "restart.json": "2778a9a0700a6938f21f7664eff01759d5ca61fc865fe6688d61ab2c52719096",
+    "restore.json": "6bd2a0066ee766642cb29a2f2b691910f85bbbdba4bdeeb52cd134e761c30a10",
+    "road.json": "fa38635313d5a298a3793c12f7e07d498eec8879741480f4a26c237d9101daac",
+    "roles-tests.json": "2eedb947e3e41dbc53f84788d8f414709a384fdd8d7a2cb7a19bf725e8b5db81",
+    "route-tests.json": "58ded1dd1883cc8fd68e2ed880b9b368e6c9453cf2219d920e7f3adedf189f84",
+    "routes-tests.json": "2eedb947e3e41dbc53f84788d8f414709a384fdd8d7a2cb7a19bf725e8b5db81",
+    "strips-tests.json": "58ded1dd1883cc8fd68e2ed880b9b368e6c9453cf2219d920e7f3adedf189f84",
+    "tests.json": "35e666c22b449433cd01e0ab6431f3cd7988a8df9f72fd479ca43d7b8b0d72ef",
+    "traffic-tests.json": "4296979326e03a1e72b90ea8e63527a6727a33290a4b13e6d141ef26ddc00355"
+  }
+}
