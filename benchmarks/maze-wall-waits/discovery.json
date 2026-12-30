@@ -1,0 +1,146 @@
+{
+  "registration": "3db99b1b517d97cf4fa17e6293e528f3786fa8e9fcfe30eafd60f513481c3b34",
+  "comment": 8237553413,
+  "selected": "parent",
+  "transfer": true,
+  "runs": {
+    "parent": {
+      "score": 221,
+      "frame": 9868,
+      "turns": 2999,
+      "receipts": 2998,
+      "missing": [],
+      "max_ms": 40.03,
+      "report": "03296ba401bc6a95e3f194ea26a7555ef57c56ede14c2977394559479f82a337"
+    },
+    "prior": {
+      "score": 221,
+      "frame": 9812,
+      "turns": 2999,
+      "receipts": 2998,
+      "missing": [],
+      "max_ms": 23.212,
+      "report": "eeaa9125ea837ea068c560bcf0f92a71e49ac3c66c42223d8eed6f5dda46bf0f"
+    },
+    "trial": {
+      "score": 238,
+      "frame": 9828,
+      "turns": 2999,
+      "receipts": 2998,
+      "missing": [],
+      "max_ms": 25.01,
+      "report": "5c9df069524881f0c77d58dad2dd80dfabe85057545f2ed194cbf3fdf5aed7f7"
+    }
+  },
+  "changes": {
+    "parent": {
+      "same": 2412,
+      "frame": 9652,
+      "image": "51e79b380e91a8f5947001e4daef3bc2c71a92dff586a21afa9c861c7c3ecbf0",
+      "original": [
+        "press_key",
+        {
+          "key": "ArrowLeft"
+        }
+      ],
+      "candidate": [
+        "press_key",
+        {
+          "key": "ArrowUp"
+        }
+      ]
+    },
+    "previous": {
+      "same": 2438,
+      "frame": 9756,
+      "image": "f30ce9dbb7f269225a6a66efdc73331104eccefda377c3915ec6e3911e0c7b83",
+      "original": [
+        "press_key",
+        {
+          "key": "ArrowRight"
+        }
+      ],
+      "candidate": [
+        "press_key",
+        {
+          "key": "ArrowDown"
+        }
+      ]
+    }
+  },
+  "route": {
+    "prior": {
+      "presses": 7,
+      "key": "ArrowRight",
+      "from_tile": 349,
+      "to_tile": 349,
+      "observed": 9764,
+      "charge_before": 9,
+      "charge_after": 8,
+      "entry": {
+        "frame": 9812,
+        "seconds": 490.6,
+        "battery": 2,
+        "nutrients": 17,
+        "floor": 13,
+        "score": 221
+      }
+    },
+    "trial": {
+      "presses": 6,
+      "key": "ArrowDown",
+      "from_tile": 349,
+      "to_tile": 379,
+      "observed": 9764,
+      "charge_before": 9,
+      "charge_after": 8,
+      "entry": {
+        "frame": 9804,
+        "seconds": 490.2,
+        "battery": 3,
+        "nutrients": 17,
+        "floor": 13,
+        "score": 221
+      }
+    }
+  },
+  "gates": {
+    "charge": true,
+    "nutrients": true,
+    "peak": true
+  },
+  "pairs": [
+    {
+      "day": "2032-07-16",
+      "salt": "maze-wall-waits-8237553413",
+      "order": [
+        "parent",
+        "trial"
+      ]
+    },
+    {
+      "day": "2032-10-13",
+      "salt": "maze-wall-waits-8237553413",
+      "order": [
+        "trial",
+        "parent"
+      ]
+    },
+    {
+      "day": "2032-01-10",
+      "salt": "maze-wall-waits-8237553413",
+      "order": [
+        "parent",
+        "trial"
+      ]
+    },
+    {
+      "day": "2032-04-08",
+      "salt": "maze-wall-waits-8237553413",
+      "order": [
+        "trial",
+        "parent"
+      ]
+    }
+  ]
+}

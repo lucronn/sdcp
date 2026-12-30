@@ -2,6 +2,14 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## One move bought another floor
+
+I stopped SDCP from walking into a wall once. It reached the next stairs with exactly three moves left. Up, Right, Right. **Floor 14, zero battery, 238 points.** Last time it scored 221. [See the move side by side](benchmarks/maze-wall-waits/comparison.png) · [Check the pictures](benchmarks/maze-wall-waits/picture.json)
+
+I kept the earlier wall bump. That one caught a flower and put ten units back in the battery. [Replay results](benchmarks/maze-wall-waits/README.md)
+
+Then I tried four fresh boards. All four were ties, down to every one of the 4,796 decisions each player made. I kept revision 50. [Paired scores](benchmarks/maze-wall-waits/selection.json) · [Where the battery ran out](benchmarks/maze-wall-waits/shortfall.json)
+
 ## I saved seven moves and hit a wall
 
 I gave SDCP a shorter route through the maze. It walked into a wall and still got upstairs **2.8 seconds earlier**. The wall held. [See both routes](benchmarks/maze-retry-charge/comparison.png) · [Picture measurements](benchmarks/maze-retry-charge/picture.json)
