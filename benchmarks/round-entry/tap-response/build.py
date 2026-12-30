@@ -22,6 +22,8 @@ PARENTS = {
                       "7d148ead17fe2f98a458b6a07a953eb3f32ae65e3472ac8dd97c183287809fcd"),
     "restart-phrases": ("c81683654d1c15579ee4da5d97fe278567c49f8eb1f013a2d2bc00ad79938546",
                         "86bed35fef13135422abbdd73b7bf8fe856baf64cb916835139eb490a11b0a71"),
+    "late-road-reply": ("126f1f6c57d599c4e08c39f85e48a8b904266b225f9187fc55cb06ef842f1293",
+                        "982e12f7a3306f96e6514950555f5c32b8e7859877f24a3e7c7627160b77610a"),
 }
 
 

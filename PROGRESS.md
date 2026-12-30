@@ -2,6 +2,16 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Can the player read the start instructions?
+
+I changed how I said “play again” and five one-button games went from scoring to sitting still. I changed how the player reads the start and restart instructions, then ran two of those games again. In one minute DIVARR went from **0 to 244 points** and PARKING from **0 to 30**.
+
+![Actual DIVARR game pictures at the same instant, with the two players’ scores and Space presses.](benchmarks/round-entry/round-instructions/comparison.png)
+
+I froze the notebook and asked two writers for new instructions. My old player understood **0 of 16** valid ways to start and play again. Revision 35 understood **2 of 16**. I wanted 12. Neither switched on its timed controls for any of the 16 misleading instructions. [Read every instruction and see what the player did](benchmarks/round-entry/round-instructions/holdout-candidate.json)
+
+By the draw rules, the two lines it understood were also the ones used for live play. On two previously unused practice games, the one-minute scores went from **1 to 3** in VBOMB and **0 to 0** in DLASER. Revision 35 stays experimental. [Original pictures and game results](benchmarks/round-entry/round-instructions/episodes/summary.json) · [Reproduce all tests](benchmarks/round-entry/round-instructions/README.md) · [Registered comparison](https://github.com/lucronn/sdcp/issues/399#issuecomment-8213830692)
+
 ## One late hop
 
 I held up the first hop in each run of Parcel Dash by a quarter of a second. The game kept moving. The first hop registered for both. My old player waited the other 24 seconds for a receipt it had already seen.

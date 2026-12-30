@@ -14,6 +14,8 @@ SDCP measures the rendered screen on the machine running the application. An age
 
 **What changes if I tap Space?** A small vision model trained on sixteen games cut screen prediction error by 34% on twelve others compared with repeating the last motion. Telling it the next move made the average error 0.9% worse. [Compare forecasts and outcomes](benchmarks/round-entry/press-forecast/README.md) · [Train in Colab](https://colab.research.google.com/github/lucronn/sdcp/blob/main/benchmarks/round-entry/press-forecast/train.ipynb)
 
+**Kaggle practice, revision 35.** Changing how I said “play again” had stopped SDCP from scoring on five games. I changed how it reads the controls and it reproduced all five scoring runs from their recordings. Two independent writers then gave it 16 new ways to say the same thing. It understood **2 of 16**. [See the live games and the missed instructions](benchmarks/round-entry/round-instructions/README.md)
+
 **Kaggle practice, revision 34.** I delayed the first hop in a road game by a quarter of a second. The old player waited out the game after crossing one row. The new player read the late receipt and crossed all eight in **9.5 seconds**. [Watch the 46-second comparison](https://lucronn.github.io/sdcp/#replay-61534605797b257b) · [Run the same delay](benchmarks/round-entry/late-road-reply/README.md) · [Check the measured result](benchmarks/round-entry/late-road-reply/live.json)
 
 I also checked 24 choices on twelve practice games. Tapping once earned more points in 2 cases and skipping it won 5. [See the same pictures and two different choices](benchmarks/round-entry/one-less-tap/README.md)

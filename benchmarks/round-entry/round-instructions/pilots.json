@@ -1,0 +1,61 @@
+{
+  "pilot": {
+    "notebook": "fb31de27cc4adc9d366d1498912ea82586d9d15f375944c474e8d6729178189e",
+    "patch": "36cc25744f033c7f479b6ef408742915750c598908f852cd1ab980adc4d02658",
+    "agent": "721df3796705f36bc961dc9e83831f95a3e4506c12b993429dc555f4cfbbeb92",
+    "focused_tests": 18,
+    "failed_adverse_cases": [
+      "exit clause after legend",
+      "independent setup after legend",
+      "new named key after legend",
+      "exit inside play legend",
+      "auxiliary hold action"
+    ],
+    "failed_check": {
+      "check": "instructions-candidate",
+      "argv": [
+        "python",
+        "-I",
+        "-B",
+        "$ROUND/round-instructions/test_round.py",
+        "candidate",
+        "$BUILD/release",
+        "$KIT",
+        "$BENCH",
+        "$CHECKS/instructions-candidate.json"
+      ],
+      "script": "769999d69a13e1227a20b0de7bc03c4d4241aae8283affac500d8a60578402b6",
+      "exit": 1,
+      "seconds": 5.075,
+      "log": "46ef539b67adc3bddb955598ca918893f414d896967fcaa1ead55a9761ede0ba"
+    },
+    "passed_checks": [
+      "build-release",
+      "build-copy",
+      "normal",
+      "restore",
+      "installed",
+      "regressions",
+      "restart",
+      "road",
+      "traffic",
+      "routes",
+      "roles",
+      "strips",
+      "directions",
+      "marker",
+      "grammar",
+      "edge",
+      "route",
+      "instructions-parent"
+    ]
+  },
+  "incomplete_workspace_recording": {
+    "game": "divarr",
+    "role": "usual",
+    "missing_picture": "9bb308d76adb99b80e732db0dcabbc9c9d4c1140ba8571cf94e91544d735aa3d.jpg",
+    "error": "FileNotFoundError",
+    "log": "166a5b6828675057a7c28c4559493048c2662507c449d3e3c30e918f785c3d59",
+    "recovered_with": "Published pictures.tar.xz, verified against its manifest and restored before each replay."
+  }
+}

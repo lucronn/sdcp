@@ -1,0 +1,147 @@
+--- a/agent.py
++++ b/agent.py
+@@ -10496,6 +10496,112 @@
+     return plan[0] if plan else None
+ 
+ 
++ROUND_UNIT = r"(?:game|round|run|match|attempt|try|turn)"
++ROUND_ARTICLE = r"(?:(?:the|your|a|an|first|initial|very) ){0,3}"
++ROUND_EVENT = (rf"(?:after|upon|on|at) (?:game[ -]over|(?:your |a )?(?:loss|death|defeat)|losing|dying|"
++               rf"(?:the )?end of (?:the |your |a ){ROUND_UNIT})|"
++               rf"(?:once|when(?:ever)?|after|if) (?:you (?:lose|die|fail|are defeated|see game over)|"
++               rf"(?:(?:the |your |a )(?:current )?{ROUND_UNIT}|it) (?:ends|finishes|is over))")
++ROUND_OPEN = (rf"(?:start|begin|launch|enter|play)(?: {ROUND_ARTICLE}{ROUND_UNIT}| playing)?|"
++              rf"get (?:started|going|(?:the |your ){ROUND_UNIT} (?:started|going))|"
++              rf"(?:your |the )?first {ROUND_UNIT}")
++ROUND_RETRY = (rf"(?:restart|retry|replay)(?: (?:it|(?:the |your ){ROUND_UNIT}))?|"
++               rf"(?:start|begin|play|try) (?:again|over|afresh|anew|once more|another)|"
++               rf"(?:(?:start|begin|launch|play|take|have|make|give it) )?"
++               rf"(?:another|(?:a |the )?(?:new|next|fresh|second)) (?:{ROUND_UNIT}|go)|"
++               rf"(?:jump|get) back in(?:to (?:the |a ){ROUND_UNIT})?")
++SOLE_BUTTON = re.compile(r"(?:(?:the )?(?P<first>space|enter|return|[a-z0-9])(?: key)? is "
++                         r"(?:the |your )?(?:only|single) (?:key|control|button)|"
++                         r"(?:the )?(?:only|one|single) (?:key|button|control)(?: is | *[:=-] *)"
++                         r"(?P<last>space|enter|return|[a-z0-9])|use (?:only|just) "
++                         r"(?P<used>space|enter|return|[a-z0-9]))[.!;\n]\s*")
++
++
++def round_command(text, key, *, retry=False, shared=False):
++    """Read a whole command as a bound act and its purpose, in either order."""
++    explicit = rf"(?:the )?{key}(?: (?:key|button))?"
++    subject = (rf"(?:{explicit}|it|(?:the |that |this )?same (?:key|button)|that (?:button|key))"
++               if retry else explicit)
++    stroke = r"(?:press|tap|hit|push|use|pressing|tapping|hitting|pushing|using)"
++    act = (rf"(?:(?:{stroke} )?{subject}|give {subject} (?:a|another|one more) (?:tap|press)|"
++           rf"(?:a|one|your first|another) (?:press|tap) (?:of|on) {subject})(?: (?:once|again|once more))?")
++    if retry:
++        act = rf"(?:{act}|(?:another|one more|a second) (?:tap|press)|(?:{stroke} )?(?:again|once more))"
++    purpose = ROUND_RETRY if retry else ROUND_OPEN
++    finite = (rf"(?:restarts|retries|replays)(?: (?:it|(?:the |your ){ROUND_UNIT}))?|"
++              rf"(?:starts|begins) (?:over|again|another {ROUND_UNIT}|a (?:fresh|new) {ROUND_UNIT})|"
++              rf"(?:gets|puts) you back in|gives you a fresh start" if retry else
++              rf"(?:starts|begins|launches)(?: {ROUND_ARTICLE}{ROUND_UNIT})?|kicks (?:things|it) off")
++    # The game-end event modifies only replay. Removing it cannot prove either
++    # role: the remaining clause must still bind a gesture to the declared key.
++    event = re.search(rf"\b(?:{ROUND_EVENT})\b", text) if retry else None
++    if event:
++        text = ' '.join((text[:event.start()].rstrip(' ,') + ' ' + text[event.end():].lstrip(' ,')).split())
++    if event and re.fullmatch(act, text):
++        return True
++    if shared and retry and re.fullmatch(rf"(?:to )?(?:{purpose}|{finite})", text):
++        return True
++    direct = rf"{act} (?:(?:to |for )?(?:{purpose})|(?:{finite}))"
++    inverted = rf"(?:to |for )?(?:{purpose})(?:,? (?:by |with |when you )?|, ?){act}"
++    if re.fullmatch(direct, text) or re.fullmatch(inverted, text):
++        return True
++    if not retry:
++        return bool(re.fullmatch(rf"{ROUND_ARTICLE}{ROUND_UNIT} (?:starts|begins|launches) when you {act}", text))
++    return False
++
++
++@lru_cache(maxsize=64)
++def declared_round(controls):
++    """Return canonical lifecycle text with the original legend, '' on a conflict,
++    or None for the older, unlabelled binding format."""
++    heading, bracket, tail = controls.partition('[')
++    if not bracket:
++        return None
++    heading = re.sub(r"\bspace[ -]?bar\b", "space", heading.lstrip())
++    declaration = SOLE_BUTTON.match(heading)
++    if declaration is None:
++        return None
++    if len(heading) > 512 or len(tail) > 2048:
++        return ''
++    key = next(v for v in declaration.groups() if v)
++    heading = heading[declaration.end():]
++    legend = bracket + tail
++    # A written hold may precede a labelled release (e.g. Hold X to stretch).
++    # Keep this gameplay binding verbatim for the normal gesture parser.
++    hold = re.search(rf"(?<=[.!;])\s*(hold {key} to [a-z]+)[.!;]\s*$", heading)
++    if hold and re.match(r"\[release\]", legend):
++        legend = hold[1] + '. ' + legend
++        heading = heading[:hold.start()]
++    # Each labelled cell describes its gesture. Another instruction after a
++    # sentence boundary or a separately named key has no such label.
++    if (re.search(r"[.!?;]\s*[a-z0-9]", legend)
++            or re.search(r"[\n,]\s*(?:and )?(?:press|tap|hit|use|push|hold|release) (?:the )?"
++                         r"(?:space|enter|return|[a-z0-9])(?: key)? (?:to|for)\b", legend)
++            or re.search(r"(?:\]\s*|\b(?:to|and|or|then) +)(?:quit|exit|pause|reset|mute|unmute)\b", legend)):
++        return ''
++    heading = re.sub(r',?\s*\n\s*', ' ', heading)
++    phrases = []
++    for part, stop in re.findall(r"([^.!?;]+)([.!?;]*)", heading):
++        part = ' '.join(part.lower().split()).strip(' ,')
++        if '?' in stop:
++            if re.fullmatch(r"(?:are you )?ready(?: to (?:play|start|begin))?", part):
++                continue
++            if re.fullmatch(rf"(?:game[ -]over|lost(?: (?:a|the|your) {ROUND_UNIT})?|died)", part):
++                phrases.append('after game over,')
++                continue
++            return ''
++        if part:
++            phrases.append(part + (';' if stop else ''))
++    text = ' '.join(phrases).rstrip(';')
++    # A single split must account for the complete heading. Extra commands or
++    # conditional qualifications survive on one side and fail its full match.
++    for join in re.finditer(r"\s*;\s*|,?\s+(?:and then|and|then|or)\s+|,\s+", text):
++        left, right = text[:join.start()].strip(' ,;'), text[join.end():].strip(' ,;')
++        if (round_command(left, key) and round_command(right, key, retry=True, shared=';' not in join[0])):
++            return f'{key} is the only button. press {key} to start or retry. ' + legend
++    return ''
++
++
+ def round_replay(controls):
+     """Resolve another press of the launch key at the end of a round."""
+     if "?" in controls or re.search(r"\b(?:any\s+key|default|settings|menu)\b", controls):
+@@ -10552,12 +10658,18 @@
+ @lru_cache(maxsize=32)
+ def single_key_plan(controls, goal):
+     """Require one binding for entry, a repeatable play action and a fresh attempt."""
+-    controls = re.sub(r"\bspace[ -]?bar\b", "space", controls)
+-    original = controls
+-    controls = round_replay(original)
++    scoped = declared_round(controls)
++    original = re.sub(r"\bspace[ -]?bar\b", "space", controls) if scoped is None else controls
++    controls = round_replay(original) if scoped is None else scoped
+     if not re.search(r"\b(?:retry|restart|try again|play again)\b", controls):
+         return None
+     text = controls + " " + goal
++    if scoped and re.search(r"\b(?:only (?:play|act|move|start|enter|retry|restart)|"
++                            r"(?:play|act|move|start|enter|retry|restart) only (?:on|with|during|in)|"
++                            r"(?:open|close|show|hide|toggle|access|display)s? (?:the |your )?"
++                            r"(?:map|help|options|settings|inventory)|(?:mute|unmute)s? (?:the )?"
++                            r"(?:music|sound|audio)|(?:[a-z0-9]|esc|escape|tab) (?:pauses?|toggles?|mutes?))\b", text):
++        return None
+     if re.search(r"\b(?:cannot|not|no|never|disabled|except|instead|unless|only once|once only|only (?:after|at)|"
+                  r"if|wait|when|until|before|after (?!game over\b)|while|provided|forbidden|"
+                  r"twice|double|exactly|seconds?|frames?|avoid (?:press|tap|hold)\w*|"
+@@ -11793,6 +11905,9 @@
+     def decide(self, obs, tools=()):
+         now = obs.elapsed_s
+         original = str(obs.info.get('controls', '')).lower(), str(obs.info.get('description', '')).lower()
++        scoped = declared_round(original[0])
++        if scoped and single_key_plan(*original):
++            original = scoped, original[1]
+         parsed = entry_brief(*game_instructions(*original))
+         if parsed is None:
+             return 'skip', {}
