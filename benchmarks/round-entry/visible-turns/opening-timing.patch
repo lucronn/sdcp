@@ -1,0 +1,230 @@
+--- a/agent.py
++++ b/agent.py
+@@ -10804,4 +10804,45 @@
+ 
+ 
++def replay_offer(goal):
++    objective = (r"(?:(?:get|reach|achieve) (?:the )?highest (?:possible )?score(?: you can)?|"
++                 r"maximi[sz]e (?:the |your )?score|score as many points as possible)")
++    offer = r"you (?:can|may) (?:play|try) again after (?:a )?game[ -]over"
++    return bool(re.fullmatch(rf"{objective}[.!] {offer}[.!]?", " ".join(goal.split())))
++
++
++@lru_cache(maxsize=32)
++def steering_legend(controls, goal):
++    parts = labelled_button(controls)
++    if not parts or not SOLE_BUTTON.match(controls.lstrip()) or not replay_offer(goal):
++        return False
++    _, _, legend = parts
++    if not re.fullmatch(r"\[hold\] (?:turn|steer|rotate|pivot)(?: (?:left|right|clockwise|counterclockwise))?"
++                        r"(?: (?:&|and) (?:speed up|accelerate))?[.!]?", " ".join(legend.split())):
++        return False
++    return True
++
++
++@lru_cache(maxsize=32)
++def steering_replay(controls, goal):
++    """Keep the same first turn when a second launch is explicitly described."""
++    if not steering_legend(controls, goal):
++        return False
++    key, heading, _ = labelled_button(controls)
++    if declared_round(controls):
++        return True
++
++    # "Another" can repeat a named tap only after the round has ended.
++    clauses = re.split(r"[.!;] +", " ".join(heading.split()).rstrip(".!"))
++    if len(clauses) != 2 or not round_command(clauses[0], key):
++        return False
++    gesture = re.search(r"\b(tap|press|push)\b", clauses[0])
++    event = ROUND_END.match(clauses[1])
++    if not gesture or not event:
++        return False
++    rest = clauses[1][event.end():].lstrip(" ,")
++    repeat = re.fullmatch(r"(another|one more|a second) ((?:starts|begins|launches) .+)", rest)
++    return bool(repeat and round_command(f"{repeat[1]} {gesture[1]} {repeat[2]}", key, retry=True))
++
++
+ def opening_binding(obs, tools, controls, goal):
+     """A valid start and gesture legend do not imply permission to restart."""
+@@ -10817,4 +10858,6 @@
+             return None
+         key, heading, legend = declaration
++        if declared_round(controls) and steering_replay(controls, goal):
++            return single_key_plan(controls, goal)
+         if (not launch_instruction(heading, key)
+                 or re.search(r"\b(?:automatic\w*|on its own|without input|free of input|"
+@@ -12017,4 +12060,110 @@
+ 
+ 
++class RouteTurn(NamedTuple):
++    """A junction approaching a compact moving piece on parallel tracks."""
++    side: int
++    gap: float
++    pull: float
++    hold: int
++
++    @staticmethod
++    def spans(mask):
++        edges = np.flatnonzero(np.diff(np.r_[False, mask, False]))
++        return zip(edges[::2].tolist(), edges[1::2].tolist())
++
++    @classmethod
++    def read(cls, jpeg):
++        view = game_thumbnail(jpeg, 320)
++        if not 100 <= view.height <= 480:
++            return None
++        red, green, blue = np.asarray(view, dtype=np.int16).transpose(2, 0, 1)
++        high = np.maximum(np.maximum(red, green), blue)
++        low = np.minimum(np.minimum(red, green), blue)
++        # Infer track spacing from long, evenly spaced strokes on a light field.
++        strokes = (low > 134) & (high < 206) & (high - low < 35)
++        rails = [(a + b - 1) / 2 for a, b in cls.spans(strokes.mean(axis=0) > .63)
++                 if 2 <= b - a <= 16]
++        if not 3 <= len(rails) <= 12:
++            return None
++        pitch = (rails[-1] - rails[0]) / (len(rails) - 1)
++        if not 18 <= pitch <= 80 or max(abs(np.diff(rails) - pitch)) > .12 * pitch:
++            return None
++
++        # Exclude the score band and the margins. Reject extra dark pieces.
++        top = view.height // 6
++        edge = max(0, int(rails[0] - .25 * pitch))
++        ys, xs = np.nonzero(high[top:, edge:int(rails[-1] + .25 * pitch)] < 132)
++        if not .016 * pitch**2 <= len(xs) <= .09 * pitch**2:
++            return None
++        if not (.14 * pitch <= np.ptp(xs) <= .40 * pitch and .12 * pitch <= np.ptp(ys) <= .38 * pitch):
++            return None
++        x = edge + (int(xs.min()) + int(xs.max())) / 2
++        y = top + (int(ys.min()) + int(ys.max())) / 2
++        lane = min(range(len(rails)), key=lambda i: abs(rails[i] - x))
++        center = rails[lane]
++        if abs(center - x) > .075 * pitch:
++            return None
++
++        # A link must span most of the space between two adjacent tracks.
++        choices = []
++        for side in (-1, 1):
++            if not 0 <= lane + side < len(rails):
++                continue
++            left, right = sorted((center, rails[lane + side]))
++            strip = low[:, round(left + .17 * pitch):round(right - .17 * pitch)]
++            for a, b in cls.spans((strip < 194).mean(axis=1) > .70):
++                gap = ((a + b - 1) / 2 - y) / pitch
++                if .075 <= (b - a) / pitch <= .26 and .12 < gap < .91:
++                    choices.append((gap, side))
++        if not choices:
++            return None
++        choices.sort()
++        gap, side = choices[0]
++        if len(choices) > 1 and choices[1][0] - gap < .10:
++            return None
++
++        # A cluster on the approaching branch outweighs more distant marks.
++        color = high - low > 115
++        start = max(top, round(y - .6 * pitch))
++        stop = round(y + 2.6 * pitch)
++        rows, cols = np.nonzero(color[start:stop])
++        if len(cols) < .055 * pitch**2:
++            return None
++        dx = (cols - center) / pitch
++        dy = (rows + start - y) / pitch
++        nearby = (abs(dx) <= 1.15) & (abs(dy - gap) <= .19)
++        linked = nearby & (side * dx > .19) & (side * dx < .87)
++        if np.count_nonzero(linked) >= .032 * pitch**2:
++            pull = float(side)
++        else:
++            weights = 1 / (1 + abs(dx) + 2 * abs(dy - gap))
++            pull = float(np.average(np.clip(dx, -1, 1), weights=weights))
++        return lane, side, gap, pull
++
++    @classmethod
++    def choose(cls, obs):
++        if np is None or obs.history or len(obs.frames) != 4:
++            return None
++        current = cls.read(obs.image)
++        if not current:
++            return None
++        lane, side, gap, pull = current
++        previous = cls.read(obs.frames[0][1])
++        if not previous or previous[:2] != (lane, side):
++            return None
++        closing = (previous[2] - gap) / 3
++        if not 0 < closing <= .09:
++            return None
++        # Leave four ticks for delivery. A held turn can then accelerate.
++        remaining = gap - 4 * closing
++        if not .07 < remaining < .56:
++            return None
++        if min(pull * side, previous[3] * side) > .22:
++            return cls(side, gap, pull, 8)
++        if max(pull * side, previous[3] * side) < -.22:
++            return cls(side, gap, pull, 0)
++        return None
++
++
+ class OneKeyTiming:
+     """Test a rhythm on each life. Learn from confirmed motion, a stop and a fresh start."""
+@@ -12072,4 +12221,5 @@
+         self.interrupted = False
+         self.study_taps = self.scoring and tap and not hold
++        self.follow_route = False
+         self.start_delay = 0
+         self.resume = self.before_turn = self.turn = None
+@@ -12387,4 +12537,14 @@
+             correct = shot_alignment(obs)
+         due = frame >= self.due if correct is None else correct
++        if (self.follow_route and changed and self.watchdog and self.played
++                and self.press and self.press[0] > self.launch):
++            turn = RouteTurn.choose(obs)
++            if turn is not None:
++                if not turn.hold:
++                    return
++                # Keep the original schedule when the visual choice agrees.
++                if not due or self.plan[1] != turn.hold:
++                    self.due = frame + max(self.plan[0], turn.hold + 4)
++                    return turn.hold
+         # An on-time beat can use the last change at the preceding boundary.
+         # A missed beat still requires fresh activity.
+@@ -12483,12 +12643,8 @@
+         controls, goal = brief
+         _, heading, _ = labelled_button(controls)
+-        # The opening parser can set aside an unresolved clause about a loss.
+-        # Only reuse a standalone start instruction and affirmative replay offer.
+-        if re.search(r"[.!?;]", heading.strip().rstrip(".!")):
++        # Unresolved second sentences cannot authorize another launch.
++        if not replay_offer(goal):
+             return None
+-        objective = (r"(?:(?:get|reach|achieve) (?:the )?highest (?:possible )?score(?: you can)?|"
+-                     r"maximi[sz]e (?:the |your )?score|score as many points as possible)")
+-        offer = r"you (?:can|may) (?:play|try) again after (?:a )?game[ -]over"
+-        if not re.fullmatch(rf"{objective}[.!] {offer}[.!]?", " ".join(goal.split())):
++        if re.search(r"[.!?;]", heading.strip().rstrip(".!")) and not steering_replay(controls, goal):
+             return None
+ 
+@@ -12520,4 +12676,5 @@
+         self.size = info.get("width"), info.get("height")
+         self.rhythm = (16, 8) if keys[2] and not keys[1] else (8, 2)
++        self.follow_route = self.scoring and steering_legend(controls, goal)
+         self.title = self.finished = None
+         self.departed = False
+@@ -12951,4 +13108,11 @@
+                     self.first_round = FirstRound(binding, *original, obs.info)
+                 return self.first_round.decide(obs, tools)
++            if steering_replay(*original):
++                if self.timing is None:
++                    binding = opening_binding(obs, tools, *original)
++                    if not binding:
++                        return 'skip', {}
++                    self.timing = FirstRound(binding, *original, obs.info)
++                return self.timing.decide(obs, tools)
+             original = scoped, original[1]
+         parsed = entry_brief(*game_instructions(*original))
+@@ -13402,6 +13566,6 @@
+         controls = str(obs.info.get('controls', '')).lower()
+         goal = str(obs.info.get('description', '')).lower()
+-        first_round = self.unfamiliar.first_round
+-        if first_round is not None:
++        first_round = self.unfamiliar.first_round or self.unfamiliar.timing
++        if isinstance(first_round, FirstRound):
+             if (controls, goal) != first_round.brief:
+                 first_round.interrupted = True

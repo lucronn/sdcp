@@ -2,6 +2,14 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## A fifth of a second earlier
+
+I watched SDCP get 0 and 340 by pressing the same key at the same times. I gave it a way to see an approaching turn. This time it scored **15 and 0**. [Watch the turn in slow motion](media/practice-demos/visible-turns/seeing-the-turn.mp4) · [Check the frames](benchmarks/round-entry/visible-turns/film.json)
+
+On the first board, the gap to the crossing shrank from 40 pixels to 32. Revision 59 asked to turn **200 milliseconds earlier**. A second and a half later, the two players were 12 pixels apart. On six fresh boards it led five at 30 seconds. At one minute it had **two wins, three losses and one tie**. I kept revision 50. [See both checkpoints](benchmarks/round-entry/visible-turns/README.md) · [Selection evidence](benchmarks/round-entry/visible-turns/outcome.json)
+
+I submitted **revision 50** to Kaggle on December 30. Entry **60736555** was pending at the time of the receipt. My estimate going in was **0.1625**, with two previous scores to work from. [Submission receipt](benchmarks/round-entry/visible-turns/submission-r50.json) · [Forecast](benchmarks/public-calibration/r50.json)
+
 ## Same 299 decisions, different score
 
 I gave SDCP two different boards. It pressed Space 76 times on each, for exactly the same lengths of time, at exactly the same moments. It scored **340** on one and **0** on the other. A model of consistency. [Compare all 299 decisions](benchmarks/round-entry/steering-return/rhythm.json)
